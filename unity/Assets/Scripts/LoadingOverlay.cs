@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Keep a black Canvas during initial loading and Tips display; reveal the world on game:reveal.
+/// Keep the loading overlay visible during initial loading and Tips display; reveal the world on game:reveal.
 /// Keep Camera.main enabled during loading because LOD generation uses it. Disable rendering only before the game starts.
 /// Use CanvasGroup so this component stays enabled and can receive notifications for the next session.
 /// </summary>
@@ -10,6 +10,7 @@ public class LoadingOverlay : MonoBehaviour
 {
     private CanvasGroup _canvasGroup;
     private Camera _cachedCamera;
+    private LoadingDust _dust;
 
     private void Awake()
     {
@@ -19,6 +20,7 @@ public class LoadingOverlay : MonoBehaviour
             _canvasGroup = gameObject.AddComponent<CanvasGroup>();
         }
         _cachedCamera = Camera.main;
+        _dust = LoadingDust.Create(transform);
     }
 
     private void OnEnable()
@@ -86,7 +88,7 @@ public class LoadingOverlay : MonoBehaviour
     }
 
     /// <summary>
-    /// Synchronize the black overlay and camera enabled state independently.
+    /// Synchronize overlay visibility and camera rendering independently.
     /// </summary>
     private void SyncVisibility()
     {
@@ -97,6 +99,7 @@ public class LoadingOverlay : MonoBehaviour
             _canvasGroup.alpha = targetAlpha;
         }
         _canvasGroup.blocksRaycasts = shouldShow;
+        if (_dust.enabled != shouldShow) _dust.enabled = shouldShow;
 
         bool renderWorld = OpeningMovie.IsVisible || (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted());
         if (_cachedCamera != null) _cachedCamera.enabled = renderWorld;
