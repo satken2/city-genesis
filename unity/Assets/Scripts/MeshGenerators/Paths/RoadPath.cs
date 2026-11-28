@@ -430,6 +430,7 @@ public class RoadPath : IPathMeshGenerator
         float pivotCompensationX = 0f;
         // Pivot-correction reference following deformation scale (bounds center × lateral scale).
         float warpPivotX = 0f;
+        float splineLen = spline.CalculateLength();
 
         if(mf != null && mf.sharedMesh != null)
         {
@@ -476,6 +477,17 @@ public class RoadPath : IPathMeshGenerator
                     cachedMaterials[i] = GetOrCreatePartMaterial(originalMaterials[i], PathDrawContext.PaintColor);
                 }
                 targetMr.sharedMaterials = cachedMaterials;
+                if (isBody && meshToUse.subMeshCount == 1 && cachedMaterials.Length > 0 &&
+                    cachedMaterials[0] != null && cachedMaterials[0].IsKeywordEnabled("_DIRT_WHEEL_TRACKS"))
+                {
+                    // 轍の横位置は元タイルの頂点だけで決める。UVにはスプライン全長と全体での位置を渡し、LOD区間の境界でも轍をつなぐ。
+                    var tile = channel.GetMesh(0);
+                    for (int i = 0; i < tile.vertices.Length; i++)
+                        tile.colors[i].r = Mathf.InverseLerp(fittingBounds.min.x, fittingBounds.max.x, tile.vertices[i].x);
+                    channel.overrideUVs = SplineMesh.Channel.UVOverride.ClampV;
+                    channel.uvScale = new Vector2(0f, 1f);
+                    channel.uvOffset = new Vector2(splineLen, 0f);
+                }
                 UnityLog.If(LocalConstants.UNITY_LOG_ROAD, () => $"[RoadPath]   マテリアル割当完了: {cachedMaterials.Length}件");
             }
             else
@@ -497,7 +509,6 @@ public class RoadPath : IPathMeshGenerator
         {
             float offsetX = centerOffsetX + pivotCompensationX;
             splineMesh.offset = new Vector3(offsetX, offsetY, 0f);
-            float splineLen = spline.CalculateLength();
 
             // Actual Z length (for tile/dash-length calculations).
             float meshLenZ = 1.0f;

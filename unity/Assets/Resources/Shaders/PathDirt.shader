@@ -4,7 +4,7 @@
 // AlphaTest キューの各パスとして、URP のライティング系キーワードを宣言して
 // PathDirt.hlsl を include する。
 //
-//  - 土の色ムラ・砂利斑・凹凸法線をワールドXZ座標の手続きノイズで作り、
+//  - 土色と小石はワールドXZ、轍は道路の横断方向に合わせる。
 //    頂点カラーのアルファを縁マスクにして路肩をアルファクリップで溶かす。
 //    詳細と頂点カラーの規約は PathDirt.hlsl のヘッダ参照。
 //  - 4パス構成: ForwardLit / ShadowCaster / DepthOnly / DepthNormals。
@@ -12,7 +12,7 @@
 //    要求するため必須で、省くと未舗装路だけ SSAO と深度テクスチャから抜け落ちる。
 //    切り抜きの輪郭が食い違わないよう、全パスが同じ PathDirtClip を通る。
 //
-// 用途: 未舗装路(path_variant 201)の body。マテリアルは Resources/PATH_SAND.mat。
+// 用途: 未舗装路(path_variant 201)の body と道路工事の土。轍は PATH_SAND.mat で有効にする。
 //       **頂点カラーのアルファを縁マスクとして読むため、このシェーダーは
 //       規約どおりに頂点カラーを持つメッシュ専用**(他の道路 body へ流用しないこと)。
 Shader "Custom/PathDirt"
@@ -25,12 +25,12 @@ Shader "Custom/PathDirt"
         [Header(Dirt Colors)]
         _BaseColor("Base Color", Color) = (0.66, 0.58, 0.43, 1)
         _SecondColor("Second Color", Color) = (0.52, 0.45, 0.32, 1)
-        _GravelColor("Gravel Color", Color) = (0.78, 0.72, 0.58, 1)
 
         [Header(Surface Noise)]
         _MacroNoiseScale("Macro Noise Scale (1/m)", Float) = 0.08
-        _DetailNoiseScale("Detail Noise Scale (1/m)", Float) = 1.2
-        _GravelAmount("Gravel Amount", Range(0.0, 1.0)) = 0.35
+
+        [Toggle(_DIRT_WHEEL_TRACKS)] _DirtWheelTracks("Compacted Wheel Tracks", Float) = 0
+        [NoScaleOffset] _DirtDetailMap("Dirt Detail (RG Slopes, B Tone)", 2D) = "gray" {}
 
         [Header(Edge Erosion)]
         _EdgeNoiseScale("Edge Noise Scale (1/m)", Float) = 2.5
@@ -69,6 +69,7 @@ Shader "Custom/PathDirt"
 
             #pragma vertex PathDirtVertex
             #pragma fragment PathDirtFragment
+            #pragma shader_feature_local _DIRT_WHEEL_TRACKS
 
             #pragma multi_compile_instancing
 
@@ -151,6 +152,7 @@ Shader "Custom/PathDirt"
 
             #pragma vertex PathDirtDepthVertex
             #pragma fragment PathDirtDepthNormalsFragment
+            #pragma shader_feature_local _DIRT_WHEEL_TRACKS
 
             #pragma multi_compile_instancing
 

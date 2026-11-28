@@ -4,14 +4,8 @@
 // ================================================================
 // 未舗装路の路面シェーディング(Custom/PathDirt の本体)
 // ================================================================
-// 舗装路のようにベタ塗りの帯にせず、「地面に踏み固められた土の道」に見せるための
-// 手続きシェーディング。テクスチャは一切使わない。
-//
-//  1. 土の色ムラ:  ワールドXZ座標の fbm で主色↔副色を混ぜ、明るい砂利の斑を散らす。
-//                   UVを使わないためタイリングの継ぎ目も反復パターンも出ない。
-//  2. 細かい凹凸:  同じノイズの勾配で法線を微小に傾け、平面のノッペリ感を消す。
-//  3. 縁の侵食:    頂点カラーのアルファを「縁マスク」として、ワールド座標のノイズで
-//                   アルファクリップし、路肩をギザギザに溶かして地面へなじませる。
+// 未舗装道路と道路工事の土は、土色・小石の明暗・凹凸を同じワールドXZ座標で描く。
+// 完成した未舗装の路面では、スプラインに沿う轍の内側が踏み固められる。
 //
 // 【頂点カラーの規約(モデル側の契約)】
 //   α = 1.0  路面の中核。絶対に抜けない。
@@ -36,10 +30,7 @@
 CBUFFER_START(UnityPerMaterial)
     float4 _BaseColor;              // 砂の主色(乾いた地面)
     float4 _SecondColor;            // 砂の副色(踏み固められた締まった地面)。主色との差を広げすぎると湿った土に見える
-    float4 _GravelColor;            // 明るい砂利の斑の色
     float  _MacroNoiseScale;        // 主色↔副色の大きなムラの空間周期(1/m)
-    float  _DetailNoiseScale;       // 砂利斑と凹凸法線の空間周期(1/m)
-    float  _GravelAmount;           // 砂利斑の量(0で斑なし)
     float  _EdgeNoiseScale;         // 縁のギザギザの粒度(1/m)。大きいほど細かい
     float  _EdgeSoftness;           // 頂点αのうち侵食対象とする帯の幅(1でα全域)
     float  _EdgeErosion;            // 帯の外端をどこまで削るか(1で外端は消える)
@@ -48,6 +39,9 @@ CBUFFER_START(UnityPerMaterial)
     float  _Smoothness;             // 土なので低め
     float  _Metallic;               // 土は誘電体なので0
 CBUFFER_END
+
+TEXTURE2D(_DirtDetailMap);
+SAMPLER(sampler_DirtDetailMap);
 
 // URP がシャドウキャスター描画時に設定する光源パラメータ(ShadowCaster パス専用)。
 float3 _LightDirection;
@@ -91,6 +85,7 @@ float PathDirtFbm(float2 p)
 // SSAOや影に抜けたはずの路肩が残る)。
 void PathDirtClip(float vertexAlpha, float3 positionWS)
 {
+    if (vertexAlpha >= _EdgeSoftness) return;
     // α が _EdgeSoftness 以上の領域は帯の外＝絶対に抜けない中核。
     float band = saturate(vertexAlpha / max(_EdgeSoftness, 0.001));
     float dissolve = (1.0 - band) * _EdgeErosion;
@@ -109,34 +104,29 @@ void PathDirtClip(float vertexAlpha, float3 positionWS)
 
 // ---------------- 土の色と凹凸 ----------------
 
-// detailHeight は凹凸法線の中心サンプルとして再利用するため出力で返す。
-float3 PathDirtAlbedo(float3 positionWS, out float detailHeight)
+// 横位置は路面幅の0～1、縦位置はスプライン両端からの距離(m)。白い頂点色の交差点・乗入口には轍が出ない。
+float3 PathDirtRoadCoordinates(float across, float2 uv)
 {
-    float2 p = positionWS.xz;
-    float macro = PathDirtFbm(p * _MacroNoiseScale);
-    detailHeight = PathDirtFbm(p * _DetailNoiseScale);
-
-    float3 albedo = lerp(_BaseColor.rgb, _SecondColor.rgb, macro);
-    float gravel = saturate((detailHeight - (1.0 - _GravelAmount)) / max(_GravelAmount, 0.001));
-    return lerp(albedo, _GravelColor.rgb, gravel);
+    return float3(across, uv.x * uv.y, uv.x * (1.0 - uv.y));
 }
 
-// 細かい凹凸の陰影。路面はほぼ水平なので、高さ場の勾配を水平成分としてそのまま
-// 幾何法線へ足す近似で足りる(スカートの傾き程度では破綻しない)。
-float3 PathDirtPerturbNormal(float3 normalWS, float3 positionWS, float centerHeight)
+void PathDirtSurface(float3 positionWS, float3 road, inout float3 normalWS, out float3 albedo)
 {
-    if (_NormalStrength <= 0.0)
-    {
-        return normalWS;
-    }
+    float macro = PathDirtFbm(positionWS.xz * _MacroNoiseScale);
+    float track = 0.0;
+#if defined(_DIRT_WHEEL_TRACKS)
+    float trackOffset = abs(road.x - 0.5 + (macro - 0.5) * 0.20);
+    track = 1.0 - smoothstep(0.035, 0.115, abs(trackOffset - 0.245));
+    track *= smoothstep(0.0, 2.0, min(road.y, road.z)) * smoothstep(0.33, 0.58, macro);
+#endif
 
-    float2 p = positionWS.xz * _DetailNoiseScale;
-    float e = 0.4 * _DetailNoiseScale; // 前進差分の刻み(ワールドで0.4m相当)
-    float hx = PathDirtFbm(p + float2(e, 0.0));
-    float hz = PathDirtFbm(p + float2(0.0, e));
-
-    float3 perturb = float3(centerHeight - hx, 0.0, centerHeight - hz) * _NormalStrength;
-    return normalize(normalWS + perturb);
+    // 2m周期の線形データ。色と傾きを一緒にフィルタするので、遠景では細粒の陰影も平均化される。
+    float3 detail = SAMPLE_TEXTURE2D(_DirtDetailMap, sampler_DirtDetailMap, positionWS.xz * 0.5).rgb;
+    float loose = 1.0 - 0.65 * track;
+    albedo = lerp(_BaseColor.rgb, _SecondColor.rgb, macro)
+           * (1.0 - 0.16 * track + (detail.b - 0.5) * 0.85 * loose);
+    float3 slope = float3(detail.r * 2.0 - 1.0, 0.0, detail.g * 2.0 - 1.0);
+    normalWS = normalize(normalWS + (slope - normalWS * dot(normalWS, slope)) * (_NormalStrength * loose));
 }
 
 // ---------------- ForwardLit ----------------
@@ -146,6 +136,7 @@ struct Attributes
     float4 positionOS : POSITION;
     float3 normalOS   : NORMAL;
     float4 color      : COLOR;
+    float2 uv         : TEXCOORD0;
     UNITY_VERTEX_INPUT_INSTANCE_ID
 };
 
@@ -158,6 +149,7 @@ struct Varyings
     float3 normalWS   : TEXCOORD1;
     float  fogFactor  : TEXCOORD2;
     float  edgeMask   : TEXCOORD3;
+    float3 road       : TEXCOORD4;
     UNITY_VERTEX_INPUT_INSTANCE_ID
 };
 
@@ -173,6 +165,7 @@ Varyings PathDirtVertex(Attributes IN)
     OUT.normalWS = TransformObjectToWorldNormal(IN.normalOS);
     OUT.fogFactor = ComputeFogFactor(vpi.positionCS.z);
     OUT.edgeMask = IN.color.a;
+    OUT.road = PathDirtRoadCoordinates(IN.color.r, IN.uv);
     return OUT;
 }
 
@@ -183,9 +176,9 @@ half4 PathDirtFragment(Varyings IN) : SV_Target
     float3 positionWS = IN.positionWS;
     PathDirtClip(IN.edgeMask, positionWS);
 
-    float detailHeight;
-    float3 albedo = PathDirtAlbedo(positionWS, detailHeight);
-    float3 normalWS = PathDirtPerturbNormal(NormalizeNormalPerPixel(IN.normalWS), positionWS, detailHeight);
+    float3 albedo;
+    float3 normalWS = NormalizeNormalPerPixel(IN.normalWS);
+    PathDirtSurface(positionWS, IN.road, normalWS, albedo);
 
     SurfaceData surfaceData = (SurfaceData)0;
     surfaceData.albedo = albedo;
@@ -265,6 +258,7 @@ struct DepthVaryings
     float3 positionWS : TEXCOORD0;
     float3 normalWS   : TEXCOORD1;
     float  edgeMask   : TEXCOORD2;
+    float3 road       : TEXCOORD3;
     UNITY_VERTEX_INPUT_INSTANCE_ID
 };
 
@@ -279,6 +273,7 @@ DepthVaryings PathDirtDepthVertex(Attributes IN)
     OUT.positionWS = vpi.positionWS;
     OUT.normalWS = TransformObjectToWorldNormal(IN.normalOS);
     OUT.edgeMask = IN.color.a;
+    OUT.road = PathDirtRoadCoordinates(IN.color.r, IN.uv);
     return OUT;
 }
 
@@ -294,8 +289,9 @@ half4 PathDirtDepthNormalsFragment(DepthVaryings IN) : SV_Target
     UNITY_SETUP_INSTANCE_ID(IN);
     PathDirtClip(IN.edgeMask, IN.positionWS);
 
-    float detailHeight = PathDirtFbm(IN.positionWS.xz * _DetailNoiseScale);
-    float3 normalWS = PathDirtPerturbNormal(NormalizeNormalPerPixel(IN.normalWS), IN.positionWS, detailHeight);
+    float3 albedo;
+    float3 normalWS = NormalizeNormalPerPixel(IN.normalWS);
+    PathDirtSurface(IN.positionWS, IN.road, normalWS, albedo);
     return half4(normalWS, 0.0);
 }
 
