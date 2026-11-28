@@ -278,7 +278,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
                 if (!shadows && !GeometryUtility.TestPlanesAABB(planes, batch.bounds)) continue;
                 var parameters = new RenderParams(UndergroundMaterials.ForSurface(batch.part.material))
                 {
-                    camera = cam, worldBounds = batch.bounds, receiveShadows = true,
+                    camera = OpeningMovie.InstanceDrawCamera(cam), worldBounds = batch.bounds, receiveShadows = true,
                     shadowCastingMode = shadows ? ShadowCastingMode.On : ShadowCastingMode.Off
                 };
                 Graphics.RenderMeshInstanced(parameters, batch.part.mesh, batch.part.submesh, batch.matrices);

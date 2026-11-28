@@ -9,7 +9,8 @@
       "image": "Görseller ve simgeler",
       "font": "Yazı tipleri",
       "model": "3D modeller",
-      "texture": "Dokular"
+      "texture": "Dokular",
+      "terrain": "Arazi verileri"
     }
   }
 }

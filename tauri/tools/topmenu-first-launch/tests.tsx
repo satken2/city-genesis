@@ -67,12 +67,12 @@ if (mode === "no-graphic") {
       await click(".opening-skip");
       assert.deepEqual(stages, [0, -1]);
     } else {
-      for (let stage = 0; stage < 3; stage++) {
+      for (let stage = 0; stage < 4; stage++) {
         await click(".opening-next");
         assert.equal(stages.at(-1), stage, "一度目のクリックで字幕が全文表示される");
         assert.equal(surface.querySelector("p")?.textContent, Object.values(jaWindow.opening)[stage]);
         await click(".opening-next");
-        const next = stage === 2 ? -1 : stage + 1;
+        const next = stage === 3 ? -1 : stage + 1;
         assert.equal(stages.at(-1), next);
         await click(".opening-next");
         assert.equal(stages.length, stage + 2, "重複クリックで場面を飛ばさない");

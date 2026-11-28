@@ -98,7 +98,7 @@ public class LoadingOverlay : MonoBehaviour
         }
         _canvasGroup.blocksRaycasts = shouldShow;
 
-        bool renderWorld = GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted();
+        bool renderWorld = OpeningMovie.IsVisible || (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted());
         if (_cachedCamera != null) _cachedCamera.enabled = renderWorld;
     }
 }

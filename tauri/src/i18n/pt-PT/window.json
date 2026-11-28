@@ -160,9 +160,10 @@
     "menuCitizenList": "Lista de cidadãos"
   },
   "opening": {
-    "plain": "Vais governar a cidade que aqui nascerá. Por onde traçarias a primeira estrada?",
-    "village": "Uma estrada e algumas casas. Para quem aqui vive, isto já é uma aldeia.",
-    "city": "Tu decides que cidade vai crescer aqui.",
+    "welcome": "Boas-vindas a City Genesis.\nEstás à frente da câmara municipal. Com quem aqui se instalar, vais fazer crescer a cidade.",
+    "plain": "Ainda não há estradas nem casas.\nAs árvores balançam ao vento e ouve-se o canto dos pássaros entre os ramos.",
+    "village": "Uma estrada e algumas casas. Assim nasce uma vila.\nSe o dinheiro escassear e a indústria tardar a crescer, o que vais apoiar primeiro? As tuas escolhas traçarão o rumo da vila.",
+    "city": "Tudo começou com uma única estrada.\nQue cidade vais construir aqui?",
     "skip": "Saltar"
   },
   "topmenu": {

@@ -160,9 +160,10 @@
     "menuCitizenList": "Kaupunkilaisluettelo"
   },
   "opening": {
-    "plain": "Sinusta tulee tänne syntyvän kaupungin pormestari. Mihin rakentaisit ensimmäisen tien?",
-    "village": "Yksi tie ja muutama talo. Täällä asuville ihmisille tämä on jo kylä.",
-    "city": "Sinä päätät, millainen kaupunki tänne kasvaa.",
+    "welcome": "Tervetuloa City Genesisiin.\nOlet pormestari. Yhdessä tänne asettuvien ihmisten kanssa saat kaupungin kasvamaan.",
+    "plain": "Täällä ei vielä ole teitä eikä taloja.\nPuut huojuvat tuulessa ja oksilla kaikuu linnunlaulu.",
+    "village": "Yksi tie ja muutama talo. Näin saa kylä alkunsa.\nKun rahat ovat vähissä ja teollisuus yskii, mitä tuet ensin? Valintasi ohjaavat kylän kasvua.",
+    "city": "Kaikki alkoi yhdestä tiestä.\nMillaisen kaupungin sinä rakennat tänne?",
     "skip": "Ohita"
   },
   "topmenu": {

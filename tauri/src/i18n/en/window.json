@@ -160,9 +160,10 @@
     "menuCitizenList": "Citizen list"
   },
   "opening": {
-    "plain": "You will be the mayor of the city that grows here. Where would you lay the first road?",
-    "village": "One road and a handful of homes. To the people who live here, this is already a town.",
-    "city": "What kind of city grows here next is up to you.",
+    "welcome": "Welcome to City Genesis.\nYou’re the mayor. Together with the people who settle here, you’ll grow a city.",
+    "plain": "There are no roads or houses yet.\nThe trees sway in the wind, and birdsong carries through the branches.",
+    "village": "One road and a handful of homes. A town begins.\nWhen money is tight and industry struggles, what will you support first? Your choices shape its growth.",
+    "city": "This all began with a single road.\nWhat kind of city will you build here?",
     "skip": "Skip"
   },
   "topmenu": {

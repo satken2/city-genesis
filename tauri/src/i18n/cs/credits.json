@@ -9,7 +9,8 @@
       "image": "Obrázky a ikony",
       "font": "Písma",
       "model": "3D modely",
-      "texture": "Textury"
+      "texture": "Textury",
+      "terrain": "Údaje o terénu"
     }
   }
 }

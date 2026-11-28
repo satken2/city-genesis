@@ -9,7 +9,8 @@
       "image": "Imej & ikon",
       "font": "Fon",
       "model": "Model 3D",
-      "texture": "Tekstur"
+      "texture": "Tekstur",
+      "terrain": "Data rupa bumi"
     }
   }
 }

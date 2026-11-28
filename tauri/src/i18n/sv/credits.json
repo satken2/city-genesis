@@ -9,7 +9,8 @@
       "image": "Bilder och ikoner",
       "font": "Typsnitt",
       "model": "3D-modeller",
-      "texture": "Texturer"
+      "texture": "Texturer",
+      "terrain": "Terrängdata"
     }
   }
 }

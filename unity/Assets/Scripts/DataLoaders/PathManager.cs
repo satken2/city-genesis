@@ -922,7 +922,7 @@ public partial class PathManager : BaseApiDataManager
     /// Core of DeterminePathDrawLod. limitClose=true allows Close only for the nearest close-up candidates (closeRanking);
     /// false evaluates the close-up condition alone to build that ranking.
     /// </summary>
-    private DrawLod EvaluatePathDrawLod(PathSummary path, Vector3 camPos, bool limitClose, out float distance)
+    internal DrawLod EvaluatePathDrawLod(PathSummary path, Vector3 camPos, bool limitClose, out float distance)
     {
         using var scope = evaluateDrawLodMarker.Auto();
         distance = float.MaxValue;
@@ -2539,7 +2539,7 @@ public partial class PathManager : BaseApiDataManager
         }
     }
 
-    private void CreateOrUpdateFarPath(PathSummary path, bool forceRebuild = false)
+    internal void CreateOrUpdateFarPath(PathSummary path, bool forceRebuild = false)
     {
         using var scope = createOrUpdateFarMarker.Auto();
         SavePathToCache(path);

@@ -160,9 +160,10 @@
     "menuCitizenList": "Borgerliste"
   },
   "opening": {
-    "plain": "Du bliver borgmester i den by, der skal vokse frem her. Hvor ville du anlægge den første vej?",
-    "village": "En vej og en håndfuld huse. For dem, der bor her, er det allerede en landsby.",
-    "city": "Det er op til dig, hvilken by der vokser frem her.",
+    "welcome": "Velkommen til City Genesis.\nDu er borgmester. Sammen med dem, der slår sig ned her, skal du få byen til at vokse.",
+    "plain": "Her er endnu hverken veje eller huse.\nTræerne svajer i vinden, og fuglene synger i grenene.",
+    "village": "En vej og nogle få huse. Sådan begynder en by.\nNår pengene er små, og industrien har det svært, hvad vil du så støtte først? Dine valg former byens udvikling.",
+    "city": "Det hele begyndte med en enkelt vej.\nHvilken by vil du bygge her?",
     "skip": "Spring over"
   },
   "topmenu": {

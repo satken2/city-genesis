@@ -104,14 +104,18 @@ public class WaterSurfaceManager : MonoBehaviour
             yield break;
         }
 
+        BuildSurfaces(response.water_surfaces);
+        Debug.Log($"WaterSurfaceManager: 水面を{waterObjects.Count}枚生成しました。");
+    }
+
+    internal void BuildSurfaces(IEnumerable<WaterSurfaceDto> surfaces)
+    {
         Material mat = ResolveWaterMaterial();
-        foreach (var ws in response.water_surfaces)
+        foreach (var ws in surfaces)
         {
             if (ws == null) continue;
             BuildOneWaterSurface(ws, mat);
         }
-
-        Debug.Log($"WaterSurfaceManager: 水面を{waterObjects.Count}枚生成しました。");
     }
 
     /// <summary>
@@ -332,7 +336,7 @@ public class WaterSurfaceManager : MonoBehaviour
     }
 
     [System.Serializable]
-    private class WaterSurfaceDto
+    internal class WaterSurfaceDto
     {
         public string id;
         public float water_level;

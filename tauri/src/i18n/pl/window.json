@@ -160,9 +160,10 @@
     "menuCitizenList": "Lista obywateli"
   },
   "opening": {
-    "plain": "To ty staniesz na czele miasta, które tu powstanie. Gdzie wytyczysz pierwszą drogę?",
-    "village": "Jedna droga i kilka domów. Dla ludzi, którzy tu mieszkają, to już osada.",
-    "city": "To od ciebie zależy, jakie miasto tu wyrośnie.",
+    "welcome": "Witaj w City Genesis.\nObejmujesz urząd burmistrza. Wraz z ludźmi, którzy tu zamieszkają, rozwiniesz miasto.",
+    "plain": "Nie ma tu jeszcze dróg ani domów.\nDrzewa kołyszą się na wietrze, a wśród gałęzi słychać śpiew ptaków.",
+    "village": "Jedna droga i kilka domów. Tak rodzi się osada.\nGdy zabraknie pieniędzy, a przemysł napotka trudności, co wesprzesz w pierwszej kolejności? Twoje decyzje pokierują rozwojem osady.",
+    "city": "Wszystko zaczęło się od jednej drogi.\nJakie miasto tu zbudujesz?",
     "skip": "Pomiń"
   },
   "topmenu": {

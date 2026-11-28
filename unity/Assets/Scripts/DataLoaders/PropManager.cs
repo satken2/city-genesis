@@ -267,6 +267,12 @@ public class PropManager : BaseApiDataManager
             if (revision != overviewRevision) yield break;
             if (response == null) yield return new WaitForSecondsRealtime(2);
         }
+        yield return ApplyForestOverview(response, revision);
+        overviewLoading = null;
+    }
+
+    private IEnumerator ApplyForestOverview(ForestOverviewResponse response, int revision)
+    {
         overviewCancel?.Dispose();
         overviewCancel = new System.Threading.CancellationTokenSource();
         var token = overviewCancel.Token;
@@ -287,7 +293,15 @@ public class PropManager : BaseApiDataManager
             appliedForestStateVersion = -1;
             overviewDirty = false;
         }
-        overviewLoading = null;
+    }
+
+    internal IEnumerator ShowSnapshot(ForestOverviewResponse response, List<Vector2Int> cells)
+    {
+        loadedCells.UnionWith(cells);
+        nearCells.UnionWith(cells);
+        var props = new PropListResponse { scatters = response.scatters, obstacles = response.obstacles, instances = new() };
+        yield return ApplySnapshot(props, cells, false, generation, null);
+        yield return ApplyForestOverview(response, overviewRevision);
     }
 
     private IEnumerator Load(List<Vector2Int> cells, bool force, int serial, LoadBatch batch)
@@ -799,7 +813,9 @@ public class PropManager : BaseApiDataManager
                         if (!patch.dirty && !chunk.heightDirty && chunk.offset == Offset) continue;
                         if (terrainManager == null) terrainManager = FindAnyObjectByType<TerrainManager>();
                         if (terrainManager == null) continue;
-                        bool isCity = terrainManager.IsCityCell(chunk.spec.cell);
+                        var center = chunk.spec.rect.center;
+                        var point = new Vector3(center.x, 0f, center.y);
+                        bool isCity = terrainManager.IsCityCell(chunk.spec.cell) || OpeningMovie.TryGetTerrain(point, out _);
                         Terrain terrain = null;
                         Texture2D bgTex = null;
                         Vector2 bgOrigin = default, bgSize = default;
@@ -807,7 +823,8 @@ public class PropManager : BaseApiDataManager
                         float bgMin = 0f, bgMax = 0f;
                         if (isCity)
                         {
-                            if (!terrainManager.LoadedTerrainTiles.TryGetValue(chunk.spec.cell, out terrain)) continue;
+                            terrain = terrainManager.GetTerrainAtPosition(point);
+                            if (terrain == null) continue;
                         }
                         else if (!terrainManager.TryGetBackgroundHeightTexture(out bgTex, out bgOrigin, out bgSize, out bgRes, out bgMin, out bgMax))
                         {
@@ -826,7 +843,8 @@ public class PropManager : BaseApiDataManager
                             if (terrainManager == null) continue;
                             if (isCity)
                             {
-                                if (!terrainManager.LoadedTerrainTiles.TryGetValue(chunk.spec.cell, out terrain)) continue;
+                                terrain = terrainManager.GetTerrainAtPosition(point);
+                                if (terrain == null) continue;
                             }
                             else if (!terrainManager.TryGetBackgroundHeightTexture(out bgTex, out bgOrigin, out bgSize, out bgRes, out bgMin, out bgMax))
                             {
@@ -1104,7 +1122,7 @@ public class PropManager : BaseApiDataManager
             bool shadows = GraphicsConfig.PropShadows && batch.shadows;
             if (chunk.offset != Offset || !shadows && !GeometryUtility.TestPlanesAABB(planes, batch.bounds)) continue;
             if (shadows) shadowInstances += batch.matrices.Length;
-            var parameters = new RenderParams(UndergroundMaterials.ForSurface(batch.part.material)) { worldBounds = batch.bounds, camera = cam,
+            var parameters = new RenderParams(UndergroundMaterials.ForSurface(batch.part.material)) { worldBounds = batch.bounds, camera = OpeningMovie.InstanceDrawCamera(cam),
                 shadowCastingMode = shadows ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.Off,
                 receiveShadows = true };
             Graphics.RenderMeshInstanced(parameters, batch.part.mesh, batch.part.submesh, batch.matrices);

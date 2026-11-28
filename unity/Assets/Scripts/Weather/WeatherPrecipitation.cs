@@ -163,8 +163,8 @@ public sealed class WeatherPrecipitation : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (view == null) view = Camera.main;
-        bool started = view != null && GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted();
+        if (view == null || !view.isActiveAndEnabled) view = Camera.main;
+        bool started = view != null && (OpeningMovie.HasLandscape || (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted()));
         if (!started) { StopAll(); return; }
         Vector3 focus = view.transform.position + view.transform.forward * 20f;
         Place(rain, ref rainEmitting, rainLevel > 0.01f && visibility > 0.01f, focus + Vector3.up * 22f);

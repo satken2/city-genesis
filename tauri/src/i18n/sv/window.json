@@ -160,9 +160,10 @@
     "menuCitizenList": "Medborgarlista"
   },
   "opening": {
-    "plain": "Du blir borgmästare i staden som ska växa fram här. Var skulle du dra den första vägen?",
-    "village": "En väg och några hus. För dem som bor här är det redan en by.",
-    "city": "Vilken sorts stad som växer fram här är upp till dig.",
+    "welcome": "Välkommen till City Genesis.\nDu är borgmästare. Tillsammans med dem som slår sig ner här får du staden att växa.",
+    "plain": "Här finns ännu varken vägar eller hus.\nTräden vajar i vinden och fåglar sjunger bland grenarna.",
+    "village": "En väg och några hus. Så föds en by.\nNär pengarna tryter och industrin har det svårt, vad stöttar du först? Dina beslut formar byns utveckling.",
+    "city": "Allt började med en enda väg.\nVad för slags stad vill du bygga här?",
     "skip": "Hoppa över"
   },
   "topmenu": {

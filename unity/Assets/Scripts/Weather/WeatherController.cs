@@ -415,7 +415,9 @@ public sealed class WeatherController : MonoBehaviour
     private void ApplyEnvironment()
     {
         Look look = Blended();
-        float elevation = Clock.Elevation, darkness = Clock.Darkness;
+        // 導入では保存都市の昼景を見せる。本編のエポック時計はそのまま進行を管理する。
+        float phase = OpeningMovie.IsVisible ? .5f : Clock.Phase;
+        float elevation = WeatherClock.ElevationAt(phase), darkness = Clock.Darkness;
         // Blend toward sunset colors as the sun lowers, and night colors during darkness/twilight. Thick cloud weakens sunset coloration.
         float golden = (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(2f, 22f, elevation))) * (1f - 0.8f * look.Coverage);
         Color zenith = Color.Lerp(Color.Lerp(look.Zenith, LowSunZenith, golden), NightZenith, darkness);
@@ -427,7 +429,7 @@ public sealed class WeatherController : MonoBehaviour
         float lowSun = Mathf.Lerp(0.6f, 1f, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, 30f, elevation)));
         // Snap directional light rotation to discrete intervals during normal daytime to prevent continuous shadow-map texel swimming;
         // keep epoch sunset/sunrise transitions smooth.
-        float lightPhase = Clock.IsPresenting ? Clock.Phase : SnapSunPhase(Clock.Phase);
+        float lightPhase = Clock.IsPresenting ? phase : SnapSunPhase(phase);
         // Bearing points toward the sun, whereas Light.forward follows the light, so reverse it. Do not illuminate from below the horizon.
         sun.transform.rotation = Quaternion.Euler(Mathf.Max(WeatherClock.ElevationAt(lightPhase), 2f), WeatherClock.AzimuthAt(lightPhase) + 180f, 0f);
         sun.color = sunlight;

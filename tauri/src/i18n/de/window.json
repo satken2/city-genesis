@@ -160,9 +160,10 @@
     "menuCitizenList": "Bürgerliste"
   },
   "opening": {
-    "plain": "Du wirst die Stadt regieren, die hier entsteht. Wo würdest du die erste Straße anlegen?",
-    "village": "Eine Straße und ein paar Häuser. Für die Menschen, die hier leben, ist das schon ein Dorf.",
-    "city": "Du entscheidest, was für eine Stadt hier wächst.",
+    "welcome": "Willkommen bei City Genesis.\nDu leitest die Stadt. Gemeinsam mit den Menschen, die sich hier niederlassen, lässt du sie wachsen.",
+    "plain": "Noch gibt es weder Straßen noch Häuser.\nDie Bäume wiegen sich im Wind, und in den Zweigen singen Vögel.",
+    "village": "Eine Straße, ein paar Häuser. So beginnt eine Stadt.\nWenn das Geld knapp ist und die Betriebe kämpfen, was förderst du zuerst? Deine Entscheidungen prägen die Stadt.",
+    "city": "Das alles begann mit einer einzigen Straße.\nWas für eine Stadt wirst du hier bauen?",
     "skip": "Überspringen"
   },
   "topmenu": {

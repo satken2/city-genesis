@@ -263,25 +263,28 @@ public class MasterDataStore : MonoBehaviour
 	private Dictionary<int, ParcelTypeItem> parcelTypesById = new Dictionary<int, ParcelTypeItem>();
 	private Dictionary<int, AgentTypeItem> agentTypesById = new Dictionary<int, AgentTypeItem>();
 
-	// 起動演出の同期メッシュ生成だけに同梱の描画定義を渡す。コルーチンへ戻る前に都市側の参照を復元する。
-	internal void WithRenderingMasters(Dictionary<int, AgentMasterItem> agents, Dictionary<int, PathMasterItem> paths, Action render)
+	/// <summary>導入の間は遅延描画も同梱マスターを参照する。返した処理で本編のマスターと初期化状態へ戻す。</summary>
+	internal Action UseRenderingMasters(Dictionary<int, AgentMasterItem> agents, Dictionary<int, PathMasterItem> paths,
+		Dictionary<int, SubBuildingMasterItem> subBuildings, GeneralParamsItem parameters)
 	{
 		var previousAgents = agentMasterById;
 		var previousPaths = pathMasterById;
+		var previousSubBuildings = subBuildingMasterById;
+		var previousParameters = GeneralParams;
 		bool initialized = IsInitialized;
-		try
-		{
-			agentMasterById = agents;
-			pathMasterById = paths;
-			IsInitialized = true;
-			render();
-		}
-		finally
+		agentMasterById = agents;
+		pathMasterById = paths;
+		subBuildingMasterById = subBuildings;
+		GeneralParams = parameters;
+		IsInitialized = true;
+		return () =>
 		{
 			agentMasterById = previousAgents;
 			pathMasterById = previousPaths;
+			subBuildingMasterById = previousSubBuildings;
+			GeneralParams = previousParameters;
 			IsInitialized = initialized;
-		}
+		};
 	}
 
 	private void Awake()

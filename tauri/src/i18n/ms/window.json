@@ -160,9 +160,10 @@
     "menuCitizenList": "Senarai warga kota"
   },
   "opening": {
-    "plain": "Anda akan menjadi datuk bandar bagi bandar yang bakal terbina di sini. Di manakah anda akan membina jalan pertama?",
-    "village": "Sebatang jalan dan beberapa buah rumah. Bagi penduduknya, tempat ini sudah menjadi sebuah kampung.",
-    "city": "Anda yang menentukan rupa bandar yang bakal berkembang di sini.",
+    "welcome": "Selamat datang ke City Genesis.\nAnda datuk bandar. Bersama penduduk yang bakal menetap di sini, anda akan membangunkan sebuah bandar.",
+    "plain": "Belum ada jalan atau rumah di sini.\nPepohon berayun ditiup angin, sementara burung berkicau di celah dahan.",
+    "village": "Sebatang jalan dan beberapa buah rumah. Begitulah bermulanya sebuah pekan.\nApabila wang tidak mencukupi dan industri sukar berkembang, apa yang akan anda bantu dahulu? Pilihan anda menentukan masa depannya.",
+    "city": "Semuanya bermula dengan sebatang jalan.\nBandar apakah yang akan anda bina di sini?",
     "skip": "Langkau"
   },
   "topmenu": {

@@ -160,9 +160,10 @@
     "menuCitizenList": "Burgerlijst"
   },
   "opening": {
-    "plain": "Jij wordt de burgemeester van de stad die hier zal ontstaan. Waar zou je de eerste weg aanleggen?",
-    "village": "Eén weg en een paar huizen. Voor de mensen die hier wonen is het al een dorp.",
-    "city": "Jij bepaalt wat voor stad hier groeit.",
+    "welcome": "Welkom bij City Genesis.\nJij bent de burgemeester. Samen met de mensen die hier komen wonen, laat je de stad groeien.",
+    "plain": "Er zijn nog geen wegen of huizen.\nDe bomen wiegen in de wind en tussen de takken zingen vogels.",
+    "village": "Eén weg en een paar huizen. Zo begint een dorp.\nAls het geld schaars is en de industrie moeizaam groeit, wat steun je dan eerst? Jouw keuzes bepalen hoe het dorp groeit.",
+    "city": "Dit alles begon met één weg.\nWat voor stad ga jij hier bouwen?",
     "skip": "Overslaan"
   },
   "topmenu": {

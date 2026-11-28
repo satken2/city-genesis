@@ -2551,6 +2551,7 @@ public partial class TerrainManager : BaseApiDataManager
     /// </summary>
     public Terrain GetTerrainAtPosition(Vector3 position)
     {
+        if (OpeningMovie.TryGetTerrain(position, out var openingTile)) return openingTile;
         int cx = Mathf.FloorToInt(position.x / terrainSize.x);
         int cz = Mathf.FloorToInt(position.z / terrainSize.z);
         if (TryGetVisibleTile(cx, cz, out Terrain terrain)) return terrain;
@@ -2920,7 +2921,7 @@ public partial class TerrainManager : BaseApiDataManager
     {
         get
         {
-            int groundCover = groundCoverPreview != 0 ? groundCoverPreview : cityGroundCover;
+            int groundCover = groundCoverPreview != 0 ? groundCoverPreview : OpeningMovie.GroundCover ?? cityGroundCover;
             if (groundCoverPalette == null && !groundCoverPaletteResolved)
             {
                 groundCoverPaletteResolved = true;

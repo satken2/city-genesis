@@ -9,7 +9,8 @@
       "image": "Hình ảnh và biểu tượng",
       "font": "Phông chữ",
       "model": "Mô hình 3D",
-      "texture": "Texture"
+      "texture": "Texture",
+      "terrain": "Dữ liệu địa hình"
     }
   }
 }

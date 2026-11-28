@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { resolveIntlLocale } from "../../utils/locale";
 import "./OpeningCaption.css";
 
-const lines = ["opening.plain", "opening.village", "opening.city"];
+const lines = ["opening.welcome", "opening.plain", "opening.village", "opening.city"];
 
 export function OpeningCaption() {
   const [stage, setStage] = useState<number | null>(null);
@@ -66,7 +66,7 @@ function CaptionPage({ stage }: { stage: number }) {
       </p>
       <div className="opening-caption-actions">
         <button type="button" className="opening-skip" onClick={() => advance(true)}>{t("opening.skip")}</button>
-        <button type="button" className="opening-next" onClick={() => advance(false)}>{t("common.next")}</button>
+        <button type="button" className="opening-next" onClick={() => advance(false)}>{t("common.next")} {complete && <span aria-hidden="true">▼</span>}</button>
       </div>
     </section>
   );

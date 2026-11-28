@@ -9,7 +9,8 @@
       "image": "Gambar & ikon",
       "font": "Font",
       "model": "Model 3D",
-      "texture": "Tekstur"
+      "texture": "Tekstur",
+      "terrain": "Data medan"
     }
   }
 }

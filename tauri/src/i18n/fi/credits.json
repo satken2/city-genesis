@@ -9,7 +9,8 @@
       "image": "Kuvat ja kuvakkeet",
       "font": "Fontit",
       "model": "3D-mallit",
-      "texture": "Tekstuurit"
+      "texture": "Tekstuurit",
+      "terrain": "Maastotiedot"
     }
   }
 }

@@ -9,7 +9,8 @@
       "image": "Afbeeldingen en iconen",
       "font": "Lettertypen",
       "model": "3D-modellen",
-      "texture": "Texturen"
+      "texture": "Texturen",
+      "terrain": "Terreingegevens"
     }
   }
 }

@@ -745,7 +745,7 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
         return parcelData.usage_id;
     }
 
-    private void CreateOrUpdateParcelObject(ParcelSummary parcelData)
+    internal void CreateOrUpdateParcelObject(ParcelSummary parcelData)
     {
         float[][] polygon = parcelData.GetPolygonArray();
         float[] centerPoint = parcelData.GetCenterPointArray();

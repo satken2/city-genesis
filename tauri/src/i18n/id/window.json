@@ -160,9 +160,10 @@
     "menuCitizenList": "Daftar warga"
   },
   "opening": {
-    "plain": "Anda akan menjadi wali kota dari kota yang akan tumbuh di sini. Di mana Anda akan membangun jalan pertama?",
-    "village": "Satu jalan dan beberapa rumah. Bagi orang yang tinggal di sini, sebuah desa sudah terbentuk.",
-    "city": "Anda yang menentukan seperti apa kota ini kelak.",
+    "welcome": "Selamat datang di City Genesis.\nAnda adalah wali kota. Bersama orang-orang yang menetap di sini, Anda akan menumbuhkan sebuah kota.",
+    "plain": "Belum ada jalan ataupun rumah di sini.\nPepohonan bergoyang tertiup angin, dan kicau burung terdengar dari balik dahan.",
+    "village": "Satu jalan dan beberapa rumah. Begitulah sebuah kota bermula.\nSaat dana menipis dan industri sulit berkembang, apa yang akan Anda dukung lebih dulu? Pilihan Anda menentukan masa depannya.",
+    "city": "Semua ini bermula dari satu jalan.\nKota seperti apa yang akan Anda bangun di sini?",
     "skip": "Lewati"
   },
   "topmenu": {

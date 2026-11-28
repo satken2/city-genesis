@@ -160,9 +160,10 @@
     "menuCitizenList": "Liste des citoyens"
   },
   "opening": {
-    "plain": "Vous serez à la tête de la ville qui naîtra ici. Où traceriez-vous la toute première route ?",
-    "village": "Une route, quelques maisons. Pour celles et ceux qui y vivent, c’est déjà un village.",
-    "city": "À vous de décider quelle ville grandira ici.",
+    "welcome": "Bienvenue dans City Genesis.\nVous êtes maire. Avec les habitants qui s’installeront ici, vous ferez grandir la ville.",
+    "plain": "Il n’y a encore ni routes ni maisons.\nLes arbres se balancent au vent et les oiseaux chantent dans les branches.",
+    "village": "Une route et quelques maisons. Une ville est née.\nSi l’argent manque et que les entreprises peinent, que soutiendrez-vous en premier ? Vos choix guideront son essor.",
+    "city": "Tout a commencé par une simple route.\nQuelle ville bâtirez-vous ici ?",
     "skip": "Passer"
   },
   "topmenu": {

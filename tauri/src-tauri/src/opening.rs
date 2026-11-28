@@ -21,7 +21,7 @@ impl Phase {
 
     fn advance(self, from: u8, skip: bool) -> Option<Self> {
         if self != Self::Scene(from) { return None; }
-        Some(if skip || from == 2 { Self::Ending } else { Self::Scene(from + 1) })
+        Some(if skip || from == 3 { Self::Ending } else { Self::Scene(from + 1) })
     }
 }
 
@@ -141,7 +141,8 @@ mod tests {
         assert_eq!(Phase::Scene(0).advance(0, false), Some(Phase::Scene(1)));
         assert_eq!(Phase::Scene(1).advance(0, false), None);
         assert_eq!(Phase::Scene(1).advance(1, false), Some(Phase::Scene(2)));
-        assert_eq!(Phase::Scene(2).advance(2, false), Some(Phase::Ending));
+        assert_eq!(Phase::Scene(2).advance(2, false), Some(Phase::Scene(3)));
+        assert_eq!(Phase::Scene(3).advance(3, false), Some(Phase::Ending));
         assert_eq!(Phase::Scene(0).advance(0, true), Some(Phase::Ending));
         assert_eq!(Phase::Ending.stage(), Some(-1));
         assert_eq!(Phase::Menu.stage(), None);

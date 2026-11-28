@@ -160,9 +160,10 @@
     "menuCitizenList": "Polgárlista"
   },
   "opening": {
-    "plain": "Te leszel az itt születő város polgármestere. Merre vezetne az első út?",
-    "village": "Egy út és néhány ház. Az itt élőknek ez már egy falu.",
-    "city": "Rajtad áll, milyen város nő itt fel.",
+    "welcome": "Üdvözlünk a City Genesisben!\nTe vagy a polgármester. Az ide költözőkkel együtt építheted fel a várost.",
+    "plain": "Itt még nincsenek utak vagy házak.\nA fák hajladoznak a szélben, az ágakról madárdal hallatszik.",
+    "village": "Egy út és néhány ház. Így születik egy falu.\nHa kevés a pénz és nehezen fejlődik az ipar, mit támogatsz először? Döntéseid alakítják a falu jövőjét.",
+    "city": "Mindez egyetlen úttal kezdődött.\nTe milyen várost építesz itt?",
     "skip": "Kihagyás"
   },
   "topmenu": {

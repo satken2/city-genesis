@@ -160,9 +160,10 @@
     "menuCitizenList": "Vatandaş listesi"
   },
   "opening": {
-    "plain": "Burada kurulacak şehrin belediye başkanı siz olacaksınız. İlk yolu nereden geçirirdiniz?",
-    "village": "Bir yol ve birkaç ev. Burada yaşayanlar için burası şimdiden bir kasaba.",
-    "city": "Burada nasıl bir şehrin yükseleceğine siz karar vereceksiniz.",
+    "welcome": "City Genesis’e hoş geldiniz.\nBelediye başkanı sizsiniz. Buraya yerleşen insanlarla birlikte şehri büyüteceksiniz.",
+    "plain": "Henüz ne yol var ne de ev.\nAğaçlar rüzgârda sallanıyor, dalların arasından kuş sesleri yükseliyor.",
+    "village": "Bir yol ve birkaç ev. Bir kasaba böyle doğar.\nPara kıtken ve sanayi gelişmekte zorlanırken önce neyi destekleyeceksiniz? Kasabanın gelişimine kararlarınız yön verecek.",
+    "city": "Her şey tek bir yolla başladı.\nBurada nasıl bir şehir kuracaksınız?",
     "skip": "Atla"
   },
   "topmenu": {

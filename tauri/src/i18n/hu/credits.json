@@ -9,7 +9,8 @@
       "image": "Képek és ikonok",
       "font": "Betűtípusok",
       "model": "3D-modellek",
-      "texture": "Textúrák"
+      "texture": "Textúrák",
+      "terrain": "Domborzati adatok"
     }
   }
 }

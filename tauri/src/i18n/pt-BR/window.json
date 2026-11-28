@@ -160,9 +160,10 @@
     "menuCitizenList": "Lista de cidadãos"
   },
   "opening": {
-    "plain": "Você vai governar a cidade que nascerá aqui. Por onde passaria a primeira estrada?",
-    "village": "Uma estrada e algumas casas. Para quem mora aqui, isso já é um povoado.",
-    "city": "Você decide que tipo de cidade vai crescer aqui.",
+    "welcome": "Boas-vindas a City Genesis.\nVocê está à frente da prefeitura. Junto com quem vier morar aqui, vai fazer a cidade crescer.",
+    "plain": "Ainda não há estradas nem casas.\nAs árvores balançam ao vento e o canto dos pássaros ecoa entre os galhos.",
+    "village": "Uma estrada e algumas casas. Assim nasce uma cidade.\nSe o dinheiro apertar e a indústria tiver dificuldades, o que você vai apoiar primeiro? Suas escolhas guiarão o crescimento.",
+    "city": "Tudo começou com uma única estrada.\nQue cidade você vai construir aqui?",
     "skip": "Pular"
   },
   "topmenu": {

@@ -9,7 +9,8 @@
       "image": "Imagini și pictograme",
       "font": "Fonturi",
       "model": "Modele 3D",
-      "texture": "Texturi"
+      "texture": "Texturi",
+      "terrain": "Date de relief"
     }
   }
 }

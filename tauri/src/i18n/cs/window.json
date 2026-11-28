@@ -160,9 +160,10 @@
     "menuCitizenList": "Seznam občanů"
   },
   "opening": {
-    "plain": "Stanete se starostou města, které tu vyroste. Kudy povede první silnice?",
-    "village": "Jedna silnice a pár domů. Pro lidi, kteří tu žijí, už je to vesnice.",
-    "city": "Je na vás, jaké město tu vyroste.",
+    "welcome": "Vítejte v City Genesis.\nStojíte v čele města. Spolu s lidmi, kteří se tu usadí, mu pomůžete růst.",
+    "plain": "Zatím tu nejsou cesty ani domy.\nStromy se pohupují ve větru a ve větvích zpívají ptáci.",
+    "village": "Jedna cesta a pár domů. Tak začíná obec.\nAž budou peníze scházet a průmyslu se nebude dařit, co podpoříte jako první? Vaše volby určí, jak obec poroste.",
+    "city": "To vše začalo jedinou cestou.\nJaké město tu vybudujete?",
     "skip": "Přeskočit"
   },
   "topmenu": {

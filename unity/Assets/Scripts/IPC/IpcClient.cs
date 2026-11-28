@@ -338,7 +338,7 @@ public class IpcClient : MonoBehaviour
             {
                 case "opening:stage":
                     int stage = GetParamInt(payload, "stage");
-                    if (stage >= -1 && stage <= 2) StartCoroutine(PresentOpeningStage(stage));
+                    if (stage >= -1 && stage <= 3) StartCoroutine(PresentOpeningStage(stage));
                     break;
 
                 case "tutorial:apply":

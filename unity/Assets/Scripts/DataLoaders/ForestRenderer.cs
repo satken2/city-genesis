@@ -327,7 +327,7 @@ public sealed class ForestRenderer : IDisposable
             g.properties.SetInt("_ForestLod", lod);
             g.properties.SetMatrix("_PartLocal", part.local);
             g.properties.SetMatrix("_PartNormal", part.local.inverse.transpose);
-            var rp = new RenderParams(MaterialFor(part.material)) { camera = camera, worldBounds = g.bounds,
+            var rp = new RenderParams(MaterialFor(part.material)) { camera = OpeningMovie.InstanceDrawCamera(camera), worldBounds = g.bounds,
                 matProps = g.properties, receiveShadows = true,
                 shadowCastingMode = shadows ? ShadowCastingMode.On : ShadowCastingMode.Off };
             Graphics.RenderMeshPrimitives(rp, part.mesh, part.submesh, g.instanceCount);

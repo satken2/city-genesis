@@ -160,9 +160,10 @@
     "menuCitizenList": "Innbyggerliste"
   },
   "opening": {
-    "plain": "Du blir ordfører i byen som skal vokse fram her. Hvor ville du lagt den første veien?",
-    "village": "Én vei og noen få hus. For dem som bor her, er det allerede en landsby.",
-    "city": "Hva slags by som vokser fram her, er opp til deg.",
+    "welcome": "Velkommen til City Genesis.\nDu er ordfører. Sammen med dem som slår seg ned her, skal du få byen til å vokse.",
+    "plain": "Her finnes det verken veier eller hus ennå.\nTrærne vaier i vinden, og fuglene synger i greinene.",
+    "village": "Én vei og noen få hus. Slik begynner et tettsted.\nNår pengene ikke strekker til og industrien sliter, hva vil du støtte først? Valgene dine former stedet.",
+    "city": "Alt begynte med én eneste vei.\nHva slags by vil du bygge her?",
     "skip": "Hopp over"
   },
   "topmenu": {

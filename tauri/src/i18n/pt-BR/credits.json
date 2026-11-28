@@ -9,7 +9,8 @@
       "image": "Imagens e ícones",
       "font": "Fontes",
       "model": "Modelos 3D",
-      "texture": "Texturas"
+      "texture": "Texturas",
+      "terrain": "Dados de terreno"
     }
   }
 }

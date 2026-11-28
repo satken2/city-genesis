@@ -35,7 +35,7 @@ export function startWithoutOpening(): void {
 
 export function advanceOpening(stage: number, skip: boolean): void {
   if (phase !== stage || stage < 0) return;
-  const next = skip || stage === 2 ? -1 : stage + 1;
+  const next = skip || stage === 3 ? -1 : stage + 1;
   sendUiAction("opening", null, "opening:stage", { stage: next });
   phase = next;
 }

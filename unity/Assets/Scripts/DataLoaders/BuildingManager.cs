@@ -1325,7 +1325,7 @@ public class BuildingManager : BaseApiDataManager
     /// Desired building render LOD, determined solely by projected ratio (screen size), independent of cell tier (per E_LOD処理.md).
     /// Use the existing object's render LOD as the hysteresis reference.
     /// </summary>
-    private DrawLod DetermineDesiredDrawLod(BuildingSummary data, Vector3 camPos, float tanHalfFov, bool orthographic)
+    internal DrawLod DetermineDesiredDrawLod(BuildingSummary data, Vector3 camPos, float tanHalfFov, bool orthographic)
     {
         float[] cp = data.centerPointArray;
         if (cp == null || cp.Length < 2) return DrawLod.Normal;
@@ -1877,7 +1877,7 @@ public class BuildingManager : BaseApiDataManager
         return true;
     }
 
-    private void CreateFarBuildingObject(BuildingSummary buildingData)
+    internal void CreateFarBuildingObject(BuildingSummary buildingData)
     {
         using var scope = createFarMarker.Auto();
         string renderKey = BuildingRenderKey(buildingData, DrawLod.Far);

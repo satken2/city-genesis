@@ -25,10 +25,9 @@
  * Credit categories. `CREDIT_CATEGORY_ORDER` defines window order; i18n key `credits.categories.<category>`
  * supplies headings. Covers assets only, excluding game engines and OSS libraries. Bundle their copyright
  * notices and license text separately (see `city-genesis/docs/ja/contributing/素材クレジット管理.md`).
- * Terrain and geographic data are credited by each scenario (`scenario_credits`), not here, because maps are
- * added, removed and downloaded independently of the game.
+ * ダウンロードする地図の出典は各シナリオに含める。ゲームに同梱する導入用地形の出典はここに掲載する。
  */
-export type CreditCategory = "bgm" | "sfx" | "image" | "font" | "model" | "texture";
+export type CreditCategory = "bgm" | "sfx" | "image" | "font" | "model" | "texture" | "terrain";
 
 /** Category display order. */
 export const CREDIT_CATEGORY_ORDER: CreditCategory[] = [
@@ -38,6 +37,7 @@ export const CREDIT_CATEGORY_ORDER: CreditCategory[] = [
   "font",
   "model",
   "texture",
+  "terrain",
 ];
 
 export type CreditEntry = {
@@ -80,6 +80,20 @@ export type CreditEntry = {
  * ```
  */
 export const CREDIT_ENTRIES: CreditEntry[] = [
+  {
+    title: "久米島 · 地理院タイル",
+    category: "terrain",
+    author: "国土地理院",
+    url: "https://maps.gsi.go.jp/development/ichiran.html",
+    requiredText: "地理院タイル（標高タイル（基盤地図情報数値標高モデル））を加工して作成\n国土地理院 地理院タイル — https://maps.gsi.go.jp/development/ichiran.html\n国土地理院コンテンツ利用規約 — https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+  },
+  {
+    title: "Kumejima · GEBCO_2026 Grid",
+    category: "terrain",
+    author: "GEBCO Bathymetric Compilation Group",
+    url: "https://doi.org/10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa",
+    requiredText: "Bathymetry: GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid - a continuous terrain model for oceans and land at 15 arc-second intervals. NERC EDS British Oceanographic Data Centre NOC. doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa GEBCO terms: https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use. The former synthetic sea floor has been replaced with interpolated bathymetry, blended into the existing shoreline. Existing land elevations are unchanged. Not for navigation.",
+  },
   {
     title: "Explode001",
     category: "sfx",

@@ -160,9 +160,10 @@
     "menuCitizenList": "Lista cetățenilor"
   },
   "opening": {
-    "plain": "Vei fi primarul orașului care se va naște aici. Pe unde ai trasa primul drum?",
-    "village": "Un drum și câteva case. Pentru oamenii care trăiesc aici, acesta e deja un sat.",
-    "city": "Tu hotărăști ce fel de oraș va crește aici.",
+    "welcome": "Bun venit în City Genesis!\nEști la conducerea primăriei. Împreună cu oamenii care se vor stabili aici, vei face orașul să crească.",
+    "plain": "Încă nu sunt nici drumuri, nici case.\nCopacii se leagănă în vânt, iar printre ramuri se aud păsările cântând.",
+    "village": "Un drum și câteva case. Așa ia naștere o așezare.\nCând banii sunt puțini și industria se dezvoltă greu, ce vei sprijini mai întâi? Alegerile tale îi vor hotărî viitorul.",
+    "city": "Totul a început cu un singur drum.\nCe fel de oraș vei construi aici?",
     "skip": "Sari peste"
   },
   "topmenu": {

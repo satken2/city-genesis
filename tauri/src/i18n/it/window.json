@@ -160,9 +160,10 @@
     "menuCitizenList": "Elenco cittadini"
   },
   "opening": {
-    "plain": "Guiderai la città che nascerà qui. Dove tracceresti la prima strada?",
-    "village": "Una strada e qualche casa. Per chi ci abita, è già un paese.",
-    "city": "Sta a te decidere che città crescerà qui.",
+    "welcome": "Benvenuto in City Genesis.\nSei alla guida della città. Insieme a chi verrà a vivere qui, la farai crescere.",
+    "plain": "Non ci sono ancora strade né case.\nGli alberi ondeggiano al vento e tra i rami cantano gli uccelli.",
+    "village": "Una strada e poche case. Così nasce una città.\nSe i fondi scarseggiano e le imprese faticano, cosa sosterrai per primo? Le tue scelte guideranno la crescita.",
+    "city": "Tutto è cominciato da una sola strada.\nChe città costruirai qui?",
     "skip": "Salta"
   },
   "topmenu": {

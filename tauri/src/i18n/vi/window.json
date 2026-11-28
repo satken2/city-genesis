@@ -160,9 +160,10 @@
     "menuCitizenList": "Danh sách công dân"
   },
   "opening": {
-    "plain": "Bạn sẽ là thị trưởng của thành phố hình thành ở đây. Bạn sẽ mở con đường đầu tiên ở đâu?",
-    "village": "Một con đường và vài mái nhà. Với những người sống ở đây, thế là đã thành một ngôi làng.",
-    "city": "Thành phố này mai sau sẽ ra sao là do bạn quyết định.",
+    "welcome": "Chào mừng đến với City Genesis.\nBạn là thị trưởng. Cùng những người đến đây sinh sống, bạn sẽ gây dựng một thành phố.",
+    "plain": "Nơi đây vẫn chưa có đường sá hay nhà cửa.\nCây đung đưa trong gió, tiếng chim hót vang giữa những tán lá.",
+    "village": "Một con đường và vài mái nhà. Một thị trấn ra đời.\nKhi ngân quỹ eo hẹp và công nghiệp chậm phát triển, bạn sẽ ưu tiên giúp gì trước? Lựa chọn ấy sẽ định hình thị trấn.",
+    "city": "Tất cả bắt đầu từ một con đường.\nBạn sẽ xây dựng thành phố như thế nào ở đây?",
     "skip": "Bỏ qua"
   },
   "topmenu": {

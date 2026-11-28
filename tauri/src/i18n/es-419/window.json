@@ -160,9 +160,10 @@
     "menuCitizenList": "Lista de ciudadanos"
   },
   "opening": {
-    "plain": "Vas a gobernar la ciudad que nacerá aquí. ¿Por dónde trazarías la primera calle?",
-    "village": "Una calle y unas cuantas casas. Para quienes viven aquí, esto ya es un pueblo.",
-    "city": "Tú decides en qué clase de ciudad se convertirá.",
+    "welcome": "Te damos la bienvenida a City Genesis.\nEstás al frente de la alcaldía. Junto con quienes lleguen a vivir aquí, harás crecer la ciudad.",
+    "plain": "Todavía no hay caminos ni casas.\nLos árboles se mecen con el viento y entre las ramas cantan los pájaros.",
+    "village": "Un camino y unas pocas casas. Así nace un pueblo.\nSi falta dinero y a la industria le cuesta crecer, ¿qué apoyarás primero? Tus decisiones marcarán el rumbo.",
+    "city": "Todo empezó con un solo camino.\n¿Qué ciudad vas a construir aquí?",
     "skip": "Saltar"
   },
   "topmenu": {
