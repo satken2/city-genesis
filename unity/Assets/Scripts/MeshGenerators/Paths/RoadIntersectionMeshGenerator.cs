@@ -44,6 +44,8 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
             // Terrain-based generation would put aerial intersections on the ground, and assigning cut points
             // would pull road ends down there too.
             bool horizontalPlane = nodeRelativeY != 0f;
+            bool elevatedNode = nodeRelativeY > TunnelSectionUtil.GROUND_SNAP_EPSILON
+                || nodePosition.y - Utils.GetGroundHeight(nodePosition) > TunnelSectionUtil.GROUND_SNAP_EPSILON;
 
             // Prioritize motorway main lines. With only absorbable ramps, omit plates and join main lines at the node.
             MotorwayMergeLayout merge = MotorwayMergeLayout.Create(nodeId, paths, pointResolver, cutLimitResolver);
@@ -91,7 +93,9 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
             foreach (var path in paths)
             {
                 if (!roadResult.Sections.TryGetValue(path.path_id, out var section)) continue;
-                GameObject body = ModelManager.Instance?.GetModel($"{PathParts.Folder(path)}/body", suppressWarning: true)
+                string folder = PathParts.Folder(path);
+                GameObject body = (elevatedNode ? ModelManager.Instance?.GetModel($"{folder}/body_elevated", suppressWarning: true) : null)
+                    ?? ModelManager.Instance?.GetModel($"{folder}/body", suppressWarning: true)
                     ?? ModelManager.Instance?.GetModel($"Models/Paths/p{path.path_type}/body");
                 var source = body != null ? body.GetComponent<MeshFilter>()?.sharedMesh : null;
                 section.BodyDepth = source != null ? source.bounds.size.y : 0f;
@@ -109,7 +113,7 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
             }
 
             sidewalkConnectors ??= new List<SidewalkConnectorSpec>();
-            BuildBoundaryParts(nodeId, nodePosition, horizontalPlane, paths, roadResult.Sections, sidewalkConnectors, roadResult.Corners);
+            BuildBoundaryParts(nodeId, nodePosition, horizontalPlane, elevatedNode, paths, roadResult.Sections, sidewalkConnectors, roadResult.Corners);
             // For nodes connecting at least two track paths (PATH_TRACK/PATH_MONORAIL),
             // represent switches/at-grade crossings by joining direction-selected track ends with rail connectors
             // for every movement satisfying turn constraints and traffic direction (see TrackIntersectionMeshGenerator).
@@ -198,8 +202,11 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
         return new SidewalkConnectorSpec(points,widths,aFolder,aType) { Part=part, Directions=directions,
             StartDirection=directions[0], EndDirection=directions[directions.Count-1], EndPrefabFolder=bFolder, EndFallbackType=bType };
     }
-    private static float ResolveWallWidth(PathSummary path, int nodeId, bool outwardLeft)
+    private static float ResolveWallWidth(PathSummary path, int nodeId, bool outwardLeft, bool elevatedNode)
     {
+        // Variants with body_elevated (unified streets and tracks) place parapets only on elevated sections.
+        if (!elevatedNode && ModelManager.Instance?.GetModel($"{PathParts.Folder(path)}/body_elevated", true) != null)
+            return 0f;
         var master = MasterDataStore.Instance?.GetPathMaster(path.path_variant);
         if (TrackIntersectionMeshGenerator.IsTrackType(path.path_type))
         {
@@ -222,7 +229,7 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
             }
         return false;
     }
-    private static void BuildBoundaryParts(int nodeId, Vector3 node, bool horizontalPlane, List<PathSummary> paths,
+    private static void BuildBoundaryParts(int nodeId, Vector3 node, bool horizontalPlane, bool elevatedNode, List<PathSummary> paths,
         Dictionary<int, PathEndSection> sections, List<SidewalkConnectorSpec> specs, List<IntersectionCorner> corners)
     {
         var ordered = new List<PathSummary>();
@@ -235,7 +242,7 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
             var sa = sections[a.path_id]; var sb = sections[b.path_id];
 
 
-            float wa = ResolveWallWidth(a, nodeId, true), wb = ResolveWallWidth(b, nodeId, false);
+            float wa = ResolveWallWidth(a, nodeId, true, elevatedNode), wb = ResolveWallWidth(b, nodeId, false, elevatedNode);
             Vector2 start = sa.Center + sa.Left * (sa.Width + wa) * 0.5f;
             Vector2 end = sb.Center - sb.Left * (sb.Width + wb) * 0.5f;
             if (wa > 0f && wb > 0f)
@@ -276,17 +283,19 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
             var other = throughA != null && (path == throughA || path == throughB)
                 ? (path == throughA ? throughB : throughA) : null;
             float otherWidth = other != null ? Mathf.Max(0f, MasterDataStore.Instance?.GetPathMaster(other.path_variant)?.center_width ?? 0f) : 0f;
+            string centerPart = elevatedNode && ModelManager.Instance?.GetModel($"{PathParts.Folder(path)}/center_elevated", true) != null
+                ? "center_elevated" : "center";
             if (otherWidth > 0f)
             {
                 if (path != throughA) continue;
                 var otherSection = sections[other.path_id];
                 var spec = MakeConnector(section.Center, otherSection.Center, -section.Direction, otherSection.Direction,
-                    width, otherWidth, PathParts.Folder(path), path.path_type, node, horizontalPlane, "center");
+                    width, otherWidth, PathParts.Folder(path), path.path_type, node, horizontalPlane, centerPart);
                 spec.EndPrefabFolder = PathParts.Folder(other); spec.EndFallbackType = other.path_type;
                 specs.Add(spec);
             }
             else specs.Add(MakeConnector(section.Center, section.Center - section.Direction * Mathf.Min(width * 2f, section.Distance * 0.5f),
-                -section.Direction, -section.Direction, width, 0f, PathParts.Folder(path), path.path_type, node, horizontalPlane, "center"));
+                -section.Direction, -section.Direction, width, 0f, PathParts.Folder(path), path.path_type, node, horizontalPlane, centerPart));
         }
         if (throughA != null && !TrackIntersectionMeshGenerator.IsTrackType(throughA.path_type) && !TrackIntersectionMeshGenerator.IsTrackType(throughB.path_type))
         {

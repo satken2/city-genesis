@@ -275,7 +275,8 @@ public static class UndergroundQA
             var roadMaterials=proxyRenderers.SelectMany(renderer=>renderer.sharedMaterials).ToArray();
             Check(roadMaterials.All(material=>material!=null && material.shader.name!="CityGenesis/UndergroundGhost"),"underground models retain opaque original materials");
             var setback=Activator.CreateInstance(T("SidewalkSetback"));
-            var reference=Static("PathMeshFactory","GeneratePathMesh",road,new List<Vector3>{new Vector3(-70,0,-25),new Vector3(70,0,-25)},setback,setback);
+            Vector3 GroundPoint(float x) => new Vector3(x, terrain.SampleHeight(new Vector3(x, 0, -25)) + terrain.transform.position.y, -25);
+            var reference=Static("PathMeshFactory","GeneratePathMesh",road,new List<Vector3>{GroundPoint(-70),GroundPoint(70)},setback,setback);
             var referenceGO=(GameObject)reference.GetType().GetProperty("GeneratedObject").GetValue(reference);
             var referenceMaterials=referenceGO.GetComponentsInChildren<MeshRenderer>().SelectMany(renderer=>renderer.sharedMaterials).ToArray();
             var undergroundSurfaceMaterials=proxyRenderers.Where(renderer=>!renderer.name.EndsWith("/wall_underground") && !renderer.name.EndsWith("/ceiling_underground")).SelectMany(renderer=>renderer.sharedMaterials).ToArray();

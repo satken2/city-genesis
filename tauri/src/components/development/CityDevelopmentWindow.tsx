@@ -50,7 +50,7 @@ export function CityDevelopmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const choices = useMemo(
     () =>
       buildCategoryVariants(buildablePathMaster(masterData, scenarioMode), PATH_STREET)
-        .filter(({ data }) => !data.height_editable && data.frontage_allowed),
+        .filter(({ data }) => data.follow_terrain !== false && data.frontage_allowed),
     [masterData, scenarioMode],
   );
 

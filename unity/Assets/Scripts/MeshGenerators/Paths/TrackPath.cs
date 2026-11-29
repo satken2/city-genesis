@@ -750,9 +750,8 @@ public class TrackPath : IPathMeshGenerator
                 () => PathTunnelParts.GenerateCeiling(container, spline, pathData, ceilingLeft, ceilingRight, tunnels));
         }
 
-        // Elevated piers share road logic. Omit underground (see RoadPath rationale).
-        if (!constructionOnly && heightEditable && pillarSpacing.HasValue && pillarSpacing.Value > 0f
-            && !TunnelSectionUtil.IsUndergroundPath(pathData))
+        // Elevated piers share road logic; PlacePillar skips points at or below ground, so mixed elevated/underground paths only support elevated spans.
+        if (!constructionOnly && heightEditable && pillarSpacing.HasValue && pillarSpacing.Value > 0f)
         {
             // Only one of directly joined paths places endpoint piers at plate-free straight joins.
             RoadEndJoin startJoin = RoadAdjacency.EndJoin(pathData, true), endJoin = RoadAdjacency.EndJoin(pathData, false);
@@ -1519,6 +1518,13 @@ public class TrackPath : IPathMeshGenerator
     /// Far plates use the same ranges (PathManager.GetFarElevatedRanges) so distant tracks change look where detailed ones do.
     /// </summary>
     public static List<TrackCorridorInfo.PercentRange> GetElevatedPercentRanges(List<Vector3> points, float baseHeight)
+        => GetPredicatePercentRanges(points, i => points[i].y - baseHeight - Utils.GetGroundHeight(points[i]) > TunnelSectionUtil.GROUND_SNAP_EPSILON);
+
+    /// <summary>Return continuous point intervals away from terrain (elevated or below ground by more than GROUND_SNAP_EPSILON).</summary>
+    internal static List<TrackCorridorInfo.PercentRange> GetNonGroundPercentRanges(List<Vector3> points, float baseHeight)
+        => GetPredicatePercentRanges(points, i => Mathf.Abs(points[i].y - baseHeight - Utils.GetGroundHeight(points[i])) > TunnelSectionUtil.GROUND_SNAP_EPSILON);
+
+    private static List<TrackCorridorInfo.PercentRange> GetPredicatePercentRanges(List<Vector3> points, System.Func<int, bool> predicate)
     {
         var result = new List<TrackCorridorInfo.PercentRange>();
         int n = points.Count;
@@ -1530,14 +1536,12 @@ public class TrackPath : IPathMeshGenerator
         float total = cumulative[n - 1];
         if (total <= 0f) return result;
 
-        bool Elevated(int i) => points[i].y - baseHeight - Utils.GetGroundHeight(points[i]) > TunnelSectionUtil.GROUND_SNAP_EPSILON;
-
         int idx = 0;
         while (idx < n)
         {
-            if (!Elevated(idx)) { idx++; continue; }
+            if (!predicate(idx)) { idx++; continue; }
             int s = idx;
-            while (idx < n && Elevated(idx)) idx++;
+            while (idx < n && predicate(idx)) idx++;
             int e = idx - 1;
             float fromLen = (s == 0) ? 0f : (cumulative[s - 1] + cumulative[s]) * 0.5f;
             float toLen = (e == n - 1) ? total : (cumulative[e] + cumulative[e + 1]) * 0.5f;
@@ -1547,7 +1551,7 @@ public class TrackPath : IPathMeshGenerator
     }
 
     /// <summary>Complement of sorted, nonoverlapping percent intervals within [0,1].</summary>
-    private static List<TrackCorridorInfo.PercentRange> ComplementRanges(List<TrackCorridorInfo.PercentRange> ranges)
+    internal static List<TrackCorridorInfo.PercentRange> ComplementRanges(List<TrackCorridorInfo.PercentRange> ranges)
     {
         var result = new List<TrackCorridorInfo.PercentRange>();
         double cursor = 0.0;
@@ -1561,7 +1565,7 @@ public class TrackPath : IPathMeshGenerator
     }
 
     /// <summary>Intersection of two percent-interval sequences, excluding empty intervals.</summary>
-    private static List<TrackCorridorInfo.PercentRange> IntersectRanges(List<TrackCorridorInfo.PercentRange> a, List<TrackCorridorInfo.PercentRange> b)
+    internal static List<TrackCorridorInfo.PercentRange> IntersectRanges(IEnumerable<TrackCorridorInfo.PercentRange> a, IEnumerable<TrackCorridorInfo.PercentRange> b)
     {
         var result = new List<TrackCorridorInfo.PercentRange>();
         foreach (var x in a)

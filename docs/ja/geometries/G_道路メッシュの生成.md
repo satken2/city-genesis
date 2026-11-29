@@ -29,11 +29,11 @@
 
 | パーツ名 | 役割 |
 | --- | --- |
-| `body` | 路面 |
+| `body`・`body_elevated` | 路面（`body_elevated` を持つバリアントは高架区間で切り替える） |
 | `line` | 区画線(路面のシェーダーで標示を描かないパス) |
 | `sidewalk` | 歩道 |
 | `wall` | 防音壁・ガードレール・高欄 |
-| `center`・`center_start`・`center_end` | 中央分離帯と、その丸めた端 |
+| `center`・`center_elevated`・`center_start`・`center_end` | 中央分離帯（`center_elevated` は高架区間用）と、その丸めた端 |
 | `wall_underground`・`ceiling_underground` | トンネル内の側壁と天井 |
 | `pillar`・`pillar_cap` | 高架の柱と、その上に載るキャップ |
 | `pillar_leg`・`pillar_crossbeam` | 門型橋脚の柱と横梁 |
@@ -52,13 +52,13 @@
 
 ## 高架と地下
 
-`height_editable` で `pillar_spacing` を持つバリアントは、アンカーと一定の間隔ごとに、路面の下へキャップと地面まで伸ばした柱を立てる。柱は他のパスの車道・線路と、足元より高い路面(高架の床版)を避け、道路の歩道と中央分離帯(マスターの `sidewalk_width`・`center_width`)には立てる。避けられない柱は門型橋脚に替えるか省く。キャップと門型の横梁は、下の通行空間の上へ張り出してよい。`single_span` のバリアントは、アンカーの間ごとに路面を1枚で架ける。`base_height` は描画だけの高さのずらしで、パスは相対高さから `base_height` を引いた高さに描く。送電線のように、モデル自体が地上からの高さを持つバリアントで使う。
+`height_editable` で `pillar_spacing` を持つバリアントは、アンカーと一定の間隔ごとに、路面の下へキャップと地面まで伸ばした柱を立てる。柱は他のパスの車道・線路と、足元より高い路面(高架の床版)を避け、道路の歩道と中央分離帯(マスターの `sidewalk_width`・`center_width`)には立てる。避けられない柱は門型橋脚に替えるか省く。キャップと門型の横梁は、下の通行空間の上へ張り出してよい。`body_elevated` を持つ道路バリアントは、地表より高い区間だけ `body_elevated`・`center_elevated`・`wall`・`span` を描き、地上・地下区間では高欄や橋の構造を省く。`single_span` のバリアントは、アンカーの間ごとに路面を1枚で架ける。`base_height` は描画だけの高さのずらしで、パスは相対高さから `base_height` を引いた高さに描く。送電線のように、モデル自体が地上からの高さを持つバリアントで使う。
 
 地下を通るパスの開削区間とトンネルは、取得した地形と路面の形状をもとに、同じ生成器で描き分ける。トンネルは地形の下に隠れ、外からは坑口を通してだけ見える。坑口の切土面を覆う坑門(面壁・アーチの縁・笠石)はパーツではなく地形から生成し、坑門の厚みの範囲で内空に入る地形は地形シェーダーが描かない。坑内をクリックで選べるのは、地形を透かす地下表示([Unity表示モード](../programs/Unity表示モード.md))のときだけである。
 
 ## 沿道設備
 
-沿道設備はパスごとの保存値(項目の一覧は共有定数 `PATH_EQUIPMENT_FIELDS`)で選ぶ。値は `PATH_EQUIPMENT_NONE`(なし)か `PATH_EQUIPMENT_STANDARD`(標準)で、配線の `utility_mode` だけは `PATH_UTILITY_NONE`・`PATH_UTILITY_OVERHEAD`(架空)・`PATH_UTILITY_UNDERGROUND`(地中)をとる。マスターの `*_allowed` はそのバリアントに置けるか、`default_*` は新設時の値である。設備は描画専用で、経済に影響しない。
+沿道設備はパスごとの保存値(項目の一覧は共有定数 `PATH_EQUIPMENT_FIELDS`)で選ぶ。値は `PATH_EQUIPMENT_NONE`(なし)か `PATH_EQUIPMENT_STANDARD`(標準)で、配線の `utility_mode` だけは `PATH_UTILITY_NONE`・`PATH_UTILITY_OVERHEAD`(架空)・`PATH_UTILITY_UNDERGROUND`(地中)をとる。マスターの `*_allowed` はそのバリアントに置けるか、`default_*` は新設時の値である。設備は描画専用で、経済に影響しない。沿道設備は地上区間だけに置き、高架・開削・トンネル区間では省く。
 
 植え込み(`planter_type`)は、点のモデル `planter` を持つ道路では一定間隔の点設備、帯のモデル `hedge`・`center_hedge` を持つ道路では歩道の縁と中央分離帯に沿う帯になる。
 

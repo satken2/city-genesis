@@ -157,10 +157,36 @@ public static class ConstructionPathBuilder
             }
             else
             {
-                // Variants with base_height preserve model ground clearance as when completed (see RoadPath.CreateRoadParts).
-                GameObject body = RoadPath.CreateSplineMesh(complete, roadSpline, variant + "/body", width, 0,
-                    RoadPartHeights.BODY_ABOVE_SPLINE, fallbackPrefabName: type + "/body", singleSpan: singleSpan,
-                    roadSurface: baseHeight <= 0f && path.path_type != Constants.PATH_WATER);
+                // Variants with body_elevated switch deck and parapet rendering by above-terrain intervals as when completed.
+                bool hasElevatedBody = ModelManager.Instance != null && ModelManager.Instance.GetModel(variant + "/body_elevated", true) != null;
+                List<TrackCorridorInfo.PercentRange> elevatedRanges = hasElevatedBody ? TrackPath.GetElevatedPercentRanges(run, baseHeight) : null;
+                List<TrackCorridorInfo.PercentRange> groundRanges = hasElevatedBody ? TrackPath.ComplementRanges(elevatedRanges) : null;
+                bool isRoadSurface = baseHeight <= 0f && path.path_type != Constants.PATH_WATER;
+                GameObject body = null;
+                if (hasElevatedBody)
+                {
+                    foreach (var range in groundRanges)
+                    {
+                        GameObject part = RoadPath.CreateSplineMesh(complete, roadSpline, variant + "/body", width, 0,
+                            RoadPartHeights.BODY_ABOVE_SPLINE, fallbackPrefabName: type + "/body",
+                            clipFrom: range.From, clipTo: range.To, singleSpan: singleSpan, roadSurface: isRoadSurface);
+                        if (body == null) body = part;
+                    }
+                    foreach (var range in elevatedRanges)
+                    {
+                        GameObject part = RoadPath.CreateSplineMesh(complete, roadSpline, variant + "/body_elevated", width, 0,
+                            RoadPartHeights.BODY_ABOVE_SPLINE, fallbackPrefabName: type + "/body",
+                            clipFrom: range.From, clipTo: range.To, singleSpan: singleSpan, roadSurface: isRoadSurface);
+                        if (body == null) body = part;
+                    }
+                }
+                else
+                {
+                    // Variants with base_height preserve model ground clearance as when completed (see RoadPath.CreateRoadParts).
+                    body = RoadPath.CreateSplineMesh(complete, roadSpline, variant + "/body", width, 0,
+                        RoadPartHeights.BODY_ABOVE_SPLINE, fallbackPrefabName: type + "/body", singleSpan: singleSpan,
+                        roadSurface: isRoadSurface);
+                }
                 if (sidewalk > 0f)
                 {
                     for (int side = -1; side <= 1; side += 2)
@@ -169,10 +195,13 @@ public static class ConstructionPathBuilder
                             mirrorX: side > 0, fallbackPrefabName: type + "/sidewalk");
                 }
                 var tunnels = PathTunnelParts.Ranges(roadSpline, path);
-                if (wallWidth > 0f)
+                if (wallWidth > 0f && (!hasElevatedBody || elevatedRanges.Count > 0))
                 {
+                    IEnumerable<TrackCorridorInfo.PercentRange> wallSpans = hasElevatedBody
+                        ? TrackPath.IntersectRanges(PathTunnelParts.Outside(0, 1, tunnels), elevatedRanges)
+                        : PathTunnelParts.Outside(0, 1, tunnels);
                     for (int side = -1; side <= 1; side += 2)
-                        foreach (var range in PathTunnelParts.Outside(0, 1, tunnels))
+                        foreach (var range in wallSpans)
                             RoadPath.CreateSplineMesh(complete, roadSpline, variant + "/wall", wallWidth,
                                 side * (width + wallWidth) * .5f, RoadPartHeights.WALL_ABOVE_SPLINE,
                                 mirrorX: side < 0, fallbackPrefabName: type + "/wall", clipFrom: range.From, clipTo: range.To);

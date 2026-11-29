@@ -13,7 +13,7 @@ export async function createEnvironment(base: string, saveId: string, bindings: 
   const root = `${base.replace(/\/+$/, "")}/api/v1`;
   assertCurrent();
   // Resolve a ground-level two-lane street using language-independent attributes; stop preparation if ambiguous.
-  const streets = Object.entries(master.paths).filter(([, p]) => p.type === constants.PATH_STREET && p.lanes === 2 && !p.height_editable && p.frontage_allowed);
+  const streets = Object.entries(master.paths).filter(([, p]) => p.type === constants.PATH_STREET && p.lanes === 2 && p.follow_terrain !== false && p.frontage_allowed);
   if (streets.length !== 1) throw new Error("Tutorial requires exactly one ground-level two-lane street");
   const request = (resource: Resource, id?: number) => `${root}/${id && resource === "buildings" ? "agents" : routes[resource]}${id ? `/${id}` : ""}`;
   async function assertSession() {

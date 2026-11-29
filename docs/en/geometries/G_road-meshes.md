@@ -29,11 +29,11 @@ Models use `Models/Paths/p{path_variant}/{part}`, falling back to `Models/Paths/
 
 | Part | Role |
 | --- | --- |
-| `body` | Road surface |
+| `body`, `body_elevated` | Road surface (variants with `body_elevated` switch to it on elevated sections) |
 | `line` | Markings for paths not using shader markings |
 | `sidewalk` | Sidewalk |
 | `wall` | Noise barriers, guardrails, parapets |
-| `center`, `center_start`, `center_end` | Median and rounded ends |
+| `center`, `center_elevated`, `center_start`, `center_end` | Median (`center_elevated` for elevated sections) and rounded ends |
 | `wall_underground`, `ceiling_underground` | Tunnel walls and ceiling |
 | `pillar`, `pillar_cap` | Elevated support and cap |
 | `pillar_leg`, `pillar_crossbeam` | Portal-frame support legs and beam |
@@ -52,7 +52,7 @@ Draw LOD follows camera distance per path or per section for long roads ([LOD](E
 
 ## Elevated and underground paths
 
-Variants with `height_editable` and `pillar_spacing` place caps and ground-reaching pillars at anchors and regular intervals. Supports avoid other paths' carriageways and tracks and road surfaces above their feet, but may stand on sidewalks and medians defined by `sidewalk_width` and `center_width`. Conflicting pillars become portal frames or are omitted. Caps and crossbeams may project above traffic clearance. `single_span` variants bridge each anchor interval with one surface span.
+Variants with `height_editable` and `pillar_spacing` place caps and ground-reaching pillars at anchors and regular intervals. Supports avoid other paths' carriageways and tracks and road surfaces above their feet, but may stand on sidewalks and medians defined by `sidewalk_width` and `center_width`. Conflicting pillars become portal frames or are omitted. Caps and crossbeams may project above traffic clearance. Road variants with `body_elevated` draw `body_elevated`, `center_elevated`, `wall`, and `span` only on sections above terrain, omitting parapets and bridge spans on ground and underground sections. `single_span` variants bridge each anchor interval with one surface span.
 
 `base_height` is a visual offset: render at relative height minus `base_height`. It serves models such as power lines whose geometry already includes height above ground.
 
@@ -60,7 +60,7 @@ The same generator renders underground-path cuttings and tunnels according to th
 
 ## Roadside equipment
 
-Saved per-path values select equipment; `PATH_EQUIPMENT_FIELDS` lists fields. Values are `PATH_EQUIPMENT_NONE` or `PATH_EQUIPMENT_STANDARD`, except `utility_mode`, which uses `PATH_UTILITY_NONE`, `PATH_UTILITY_OVERHEAD`, or `PATH_UTILITY_UNDERGROUND`. Master `*_allowed` fields permit equipment and `default_*` fields set new-path defaults. Equipment is visual only and does not affect the economy.
+Saved per-path values select equipment; `PATH_EQUIPMENT_FIELDS` lists fields. Values are `PATH_EQUIPMENT_NONE` or `PATH_EQUIPMENT_STANDARD`, except `utility_mode`, which uses `PATH_UTILITY_NONE`, `PATH_UTILITY_OVERHEAD`, or `PATH_UTILITY_UNDERGROUND`. Master `*_allowed` fields permit equipment and `default_*` fields set new-path defaults. Equipment is visual only and does not affect the economy. Roadside equipment is placed only on ground-level sections and omitted on elevated, cutting, and tunnel sections.
 
 Planters (`planter_type`) become point equipment at regular intervals on roads that have the point model `planter`, and continuous strips along the sidewalk edge and the median on roads that have the strip models `hedge` and `center_hedge`.
 

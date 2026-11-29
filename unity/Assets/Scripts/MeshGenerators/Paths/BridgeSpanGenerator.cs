@@ -23,6 +23,9 @@ public static class BridgeSpanGenerator
         for (int i = 1; i < piers.Count; i++)
         {
             if (piers[i] - piers[i - 1] < 1e-6) continue;
+            // Unified road variants may have both ground and elevated spans; draw bridge structures only on elevated spans.
+            Vector3 midpoint = spline.EvaluatePosition(RoadPath.ClampSplinePercent((piers[i - 1] + piers[i]) * 0.5));
+            if (midpoint.y - baseHeight - Utils.GetGroundHeight(midpoint) <= TunnelSectionUtil.GROUND_SNAP_EPSILON) continue;
             RoadPath.CreateSplineMesh(parent, spline, name, 0f, 0f, RoadPartHeights.BODY_ABOVE_SPLINE, stretchToWidth: false,
                 clipFrom: piers[i - 1], clipTo: piers[i], singleSpan: true, roadSurface: false);
         }

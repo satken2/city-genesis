@@ -685,12 +685,14 @@ public class RoadPath : IPathMeshGenerator
         SealSplineMesh(splineMesh);
 
         if (!singleSpan && !isDashed && (prefabName.EndsWith("/body", StringComparison.Ordinal)
+            || prefabName.EndsWith("/body_elevated", StringComparison.Ordinal)
             || prefabName.EndsWith("/sidewalk", StringComparison.Ordinal) || prefabName.EndsWith("/lrt_track", StringComparison.Ordinal)
             || prefabName.EndsWith("/wall", StringComparison.Ordinal)))
             using (splineMeshCapsMarker.Auto())
                 RemoveInternalTileCaps(go.GetComponent<MeshFilter>()?.sharedMesh, channel);
 
-        if (roadSurface && prefabName.EndsWith("/body", StringComparison.Ordinal))
+        if (roadSurface && (prefabName.EndsWith("/body", StringComparison.Ordinal)
+            || prefabName.EndsWith("/body_elevated", StringComparison.Ordinal)))
             parent.GetComponentInParent<RoadMarkingContext>()?.Apply(go);
 
         if (mf != null && mf.sharedMesh != null)
@@ -1209,13 +1211,41 @@ public class RoadPath : IPathMeshGenerator
         RoadEndJoin startJoin = ResolveEndJoin(pathData, true, startApproach, controlPoints);
         RoadEndJoin endJoin = ResolveEndJoin(pathData, false, endApproach, controlPoints);
 
+        // Variants providing body_elevated (unified streets) switch deck/median/parapet rendering by above-terrain intervals,
+        // matching TrackPath: ground and underground sections use standard body without parapets, elevated sections use bridge parts.
+        bool hasElevatedBody = ModelManager.Instance != null && ModelManager.Instance.GetModel($"{variantBase}/body_elevated", true) != null;
+        List<TrackCorridorInfo.PercentRange> elevatedRanges = hasElevatedBody
+            ? TrackPath.GetElevatedPercentRanges(controlPoints, baseHeight)
+            : null;
+        List<TrackCorridorInfo.PercentRange> groundRanges = hasElevatedBody
+            ? TrackPath.ComplementRanges(elevatedRanges)
+            : null;
+
         // Road Body
         // Raise body above spline to prevent burial from terrain-resolution limits/Z-fighting.
         // single_span=true stretches one body without tiling (straight span between anchors).
         // 路面・道床は上面が原点。管・鉄塔・駅舎など地表原点の構造も、モデルの相対高さをそのまま使う。
         bool ropeway = IsRopewayVariant(pathData.path_variant);
         Material bodyMaterial = ResolveBodyMaterial(pathData.path_variant, pathData.appearance, pathData.path_type);
-        GameObject roadBody = CreateSplineMesh(container, spline, $"{variantBase}/body", width, 0f, RoadPartHeights.BODY_ABOVE_SPLINE, false, $"{typeBase}/body", singleSpan: singleSpan, roadSurface: baseHeight <= 0f && pathData.path_type != Constants.PATH_WATER);
+        bool isRoadSurface = baseHeight <= 0f && pathData.path_type != Constants.PATH_WATER;
+        GameObject roadBody = null;
+        if (hasElevatedBody)
+        {
+            foreach (var range in groundRanges)
+            {
+                GameObject part = CreateSplineMesh(container, spline, $"{variantBase}/body", width, 0f, RoadPartHeights.BODY_ABOVE_SPLINE, false, $"{typeBase}/body", clipFrom: range.From, clipTo: range.To, singleSpan: singleSpan, roadSurface: isRoadSurface);
+                if (roadBody == null) roadBody = part;
+            }
+            foreach (var range in elevatedRanges)
+            {
+                GameObject part = CreateSplineMesh(container, spline, $"{variantBase}/body_elevated", width, 0f, RoadPartHeights.BODY_ABOVE_SPLINE, false, $"{typeBase}/body", clipFrom: range.From, clipTo: range.To, singleSpan: singleSpan, roadSurface: isRoadSurface);
+                if (roadBody == null) roadBody = part;
+            }
+        }
+        else
+        {
+            roadBody = CreateSplineMesh(container, spline, $"{variantBase}/body", width, 0f, RoadPartHeights.BODY_ABOVE_SPLINE, false, $"{typeBase}/body", singleSpan: singleSpan, roadSurface: isRoadSurface);
+        }
         if (ropeway)
             CreateSplineMesh(container, spline, $"{variantBase}/station_shell", width, 0f, RoadPartHeights.BODY_ABOVE_SPLINE,
                 stretchToWidth: false, maxTileLength: 0, roadSurface: false);
@@ -1229,7 +1259,7 @@ public class RoadPath : IPathMeshGenerator
             UnityLog.If(LocalConstants.UNITY_LOG_ROAD, () => $"[RoadPath] body: モデルなしのため白い板にフォールバック");
         }
         if (corridor != null && !ramp) CreateMergeFillers(container, corridor, width * 0.5f, bodyMaterial);
-        access.GenerateSurface(container, bodyMaterial ?? roadBody.GetComponent<MeshRenderer>()?.sharedMaterial);
+        access.GenerateSurface(container, bodyMaterial ?? roadBody?.GetComponent<MeshRenderer>()?.sharedMaterial);
 
         // Shared-street LRT tracks and platforms. 303 excludes roadside equipment in platform intervals (RoadEquipmentGenerator below).
         List<LrtPlatformParts.Span> lrtPlatforms = segmentPlatformZones == null
@@ -1281,16 +1311,51 @@ public class RoadPath : IPathMeshGenerator
             double to = roundEnd ? ClampSplinePercent(spline.Travel(1, centerWidth * .5f, Spline.Direction.Backward)) : 1;
             // Avoid overlapping semicircles on short cuts; leave passage clear. Create no new ends at LOD boundaries.
             bool fits = !rounded || length > centerWidth + .1f;
-            GameObject centerObj = fits ? CreateSplineMesh(container, spline, $"{variantBase}/center", centerWidth, 0f, RoadPartHeights.BODY_ABOVE_SPLINE, false, $"{typeBase}/center", clipFrom: from, clipTo: to) : null;
-            if (rounded && fits)
+            bool hasElevatedCenter = hasElevatedBody && ModelManager.Instance != null
+                && ModelManager.Instance.GetModel($"{variantBase}/center_elevated", true) != null;
+            GameObject centerObj = null;
+            if (hasElevatedCenter)
             {
-                // End parts stretch as single pieces over [0, from]/[to, 1]; author rounded sides toward −Z for center_start, +Z for center_end.
-                if (roundStart && PathDrawContext.IntersectDetailRange(0, from, out _, out _))
-                    CreateSplineMesh(container, spline, $"{variantBase}/center_start", centerWidth, 0f, RoadPartHeights.BODY_ABOVE_SPLINE,
-                    fallbackPrefabName: $"{typeBase}/center_start", clipFrom: 0, clipTo: from, maxTileLength: 0, singleSpan: true);
-                if (roundEnd && PathDrawContext.IntersectDetailRange(to, 1, out _, out _))
-                    CreateSplineMesh(container, spline, $"{variantBase}/center_end", centerWidth, 0f, RoadPartHeights.BODY_ABOVE_SPLINE,
-                    fallbackPrefabName: $"{typeBase}/center_end", clipFrom: to, clipTo: 1, maxTileLength: 0, singleSpan: true);
+                if (fits)
+                {
+                    foreach (var range in groundRanges)
+                    {
+                        bool capStart = roundStart && range.From <= 1e-6;
+                        bool capEnd = roundEnd && range.To >= 1.0 - 1e-6;
+                        double segFrom = capStart ? from : range.From;
+                        double segTo = capEnd ? to : range.To;
+                        if (segTo > segFrom + 1e-6)
+                        {
+                            GameObject part = CreateSplineMesh(container, spline, $"{variantBase}/center", centerWidth, 0f, RoadPartHeights.BODY_ABOVE_SPLINE, false, $"{typeBase}/center", clipFrom: segFrom, clipTo: segTo);
+                            if (centerObj == null) centerObj = part;
+                        }
+                        if (capStart && PathDrawContext.IntersectDetailRange(0, from, out _, out _))
+                            CreateSplineMesh(container, spline, $"{variantBase}/center_start", centerWidth, 0f, RoadPartHeights.BODY_ABOVE_SPLINE,
+                                fallbackPrefabName: $"{typeBase}/center_start", clipFrom: 0, clipTo: from, maxTileLength: 0, singleSpan: true);
+                        if (capEnd && PathDrawContext.IntersectDetailRange(to, 1, out _, out _))
+                            CreateSplineMesh(container, spline, $"{variantBase}/center_end", centerWidth, 0f, RoadPartHeights.BODY_ABOVE_SPLINE,
+                                fallbackPrefabName: $"{typeBase}/center_end", clipFrom: to, clipTo: 1, maxTileLength: 0, singleSpan: true);
+                    }
+                }
+                foreach (var range in elevatedRanges)
+                {
+                    GameObject part = CreateSplineMesh(container, spline, $"{variantBase}/center_elevated", centerWidth, 0f, RoadPartHeights.BODY_ABOVE_SPLINE, false, $"{typeBase}/center", clipFrom: range.From, clipTo: range.To);
+                    if (centerObj == null) centerObj = part;
+                }
+            }
+            else
+            {
+                centerObj = fits ? CreateSplineMesh(container, spline, $"{variantBase}/center", centerWidth, 0f, RoadPartHeights.BODY_ABOVE_SPLINE, false, $"{typeBase}/center", clipFrom: from, clipTo: to) : null;
+                if (rounded && fits)
+                {
+                    // End parts stretch as single pieces over [0, from]/[to, 1]; author rounded sides toward −Z for center_start, +Z for center_end.
+                    if (roundStart && PathDrawContext.IntersectDetailRange(0, from, out _, out _))
+                        CreateSplineMesh(container, spline, $"{variantBase}/center_start", centerWidth, 0f, RoadPartHeights.BODY_ABOVE_SPLINE,
+                        fallbackPrefabName: $"{typeBase}/center_start", clipFrom: 0, clipTo: from, maxTileLength: 0, singleSpan: true);
+                    if (roundEnd && PathDrawContext.IntersectDetailRange(to, 1, out _, out _))
+                        CreateSplineMesh(container, spline, $"{variantBase}/center_end", centerWidth, 0f, RoadPartHeights.BODY_ABOVE_SPLINE,
+                        fallbackPrefabName: $"{typeBase}/center_end", clipFrom: to, clipTo: 1, maxTileLength: 0, singleSpan: true);
+                }
             }
             if (centerObj == null && hasLine)
             {
@@ -1337,9 +1402,9 @@ public class RoadPath : IPathMeshGenerator
             UnityLog.If(LocalConstants.UNITY_LOG_ROAD, "[RoadPath] sidewalkWidth <= 0: 歩道なし");
         }
 
-        // Wall (sound barriers/guardrails).
+        // Wall (sound barriers/guardrails/elevated parapets).
         var tunnels = PathTunnelParts.Ranges(spline, pathData);
-        if (wallWidth > 0f)
+        if (wallWidth > 0f && (!hasElevatedBody || elevatedRanges.Count > 0))
         {
             // Walls stand outside roads at [width/2, width/2 + wallWidth].
             // Right-side part convention: source on right, X-mirror on left
@@ -1347,19 +1412,22 @@ public class RoadPath : IPathMeshGenerator
             // Omit intervening walls and walls overlapping neighboring surfaces at main-line/ramp joins.
             float wallCenterOffset = (width * 0.5f) + (wallWidth * 0.5f);
             var walls = new List<PartPlacement>();
-            foreach (var range in WallRanges(corridor, left: true))
+            var leftWallRanges = hasElevatedBody ? TrackPath.IntersectRanges(WallRanges(corridor, left: true), elevatedRanges) : WallRanges(corridor, left: true);
+            var rightWallRanges = hasElevatedBody ? TrackPath.IntersectRanges(WallRanges(corridor, left: false), elevatedRanges) : WallRanges(corridor, left: false);
+            foreach (var range in leftWallRanges)
                 foreach (var ground in PathTunnelParts.Outside(range.From, range.To, tunnels))
                     foreach (var remaining in access.Remaining(-1, ground.From, ground.To))
                         walls.Add(new PartPlacement(-wallCenterOffset, true, remaining.x, remaining.y));
-            foreach (var range in WallRanges(corridor, left: false))
+            foreach (var range in rightWallRanges)
                 foreach (var ground in PathTunnelParts.Outside(range.From, range.To, tunnels))
                     foreach (var remaining in access.Remaining(1, ground.From, ground.To))
                         walls.Add(new PartPlacement(wallCenterOffset, false, remaining.x, remaining.y));
-            CreateSplineMeshes(container, spline, $"{variantBase}/wall", wallWidth, RoadPartHeights.WALL_ABOVE_SPLINE, $"{typeBase}/wall", walls);
+            if (walls.Count > 0)
+                CreateSplineMeshes(container, spline, $"{variantBase}/wall", wallWidth, RoadPartHeights.WALL_ABOVE_SPLINE, $"{typeBase}/wall", walls);
         }
         else
         {
-            UnityLog.If(LocalConstants.UNITY_LOG_ROAD, "[RoadPath] wallWidth <= 0: 壁なし");
+            UnityLog.If(LocalConstants.UNITY_LOG_ROAD, "[RoadPath] wallWidth <= 0 または地上区間のみ: 壁なし");
         }
 
         PathTunnelParts.GenerateWall(container, spline, pathData, width * .5f, wallWidth, true, tunnels, WallRanges(corridor, true));
@@ -1374,10 +1442,10 @@ public class RoadPath : IPathMeshGenerator
         SuspensionBridgeGenerator.GenerateTruss(container, spline, pathData, width);
 
         // Posts.
-        // Underground paths (negative relative Y) lie below ground and need no surface-support posts
-        // (cuttings rest on excavated ground; mixed elevated/underground paths are unsupported and omit posts).
+        // PlacePillar skips points at or below ground, so mixed elevated/underground paths place piers only on elevated spans.
+        // Skip entirely for terrain-following ground paths with no base_height clearance.
         if (heightEditable && pillarSpacing.HasValue && pillarSpacing.Value > 0
-            && !TunnelSectionUtil.IsUndergroundPath(pathData))
+            && (baseHeight > 0f || !PathManager.LiesOnTerrain(pathData)))
         {
             UnityLog.If(LocalConstants.UNITY_LOG_ROAD, () => $"[RoadPath] 柱: spacing={pillarSpacing.Value}m, base_height={baseHeight}m で配置開始");
             // At direct main-line continuations, only one connected path places join piers.
@@ -1387,7 +1455,7 @@ public class RoadPath : IPathMeshGenerator
         }
         else
         {
-            UnityLog.If(LocalConstants.UNITY_LOG_ROAD, "[RoadPath] 柱: height_editable=false/地下パス/spacing未指定のためスキップ");
+            UnityLog.If(LocalConstants.UNITY_LOG_ROAD, "[RoadPath] 柱: height_editable=false/地上追従/spacing未指定のためスキップ");
         }
 
         // Output overall generation summary only when verbose road logging is enabled.

@@ -2737,6 +2737,34 @@ public partial class PathManager : BaseApiDataManager
     }
 
     /// <summary>
+    /// Whether the path has at least one span lying on terrain (terrain-following with both span endpoints at base_height).
+    /// Mirrors backend geo_path_depth.path_has_grounded_span.
+    /// </summary>
+    public static bool HasGroundedSpan(PathSummary path)
+    {
+        if (path == null || !GetPathFollowTerrain(path)) return false;
+        float baseHeight = GetPathBaseHeight(path.path_variant);
+        var start = path.GetStartPointList();
+        var end = path.GetEndPointList();
+        var waypoints = path.GetWaypointList();
+        int anchorCount = 2 + (waypoints?.Count ?? 0);
+        bool IsGroundAnchor(int index)
+        {
+            float relY = index == 0
+                ? (start != null && start.Count >= 3 ? start[1] : 0f)
+                : index == anchorCount - 1
+                    ? (end != null && end.Count >= 3 ? end[1] : 0f)
+                    : waypoints[index - 1].GetRelativeHeight();
+            return Mathf.Abs(relY - baseHeight) <= 0.01f;
+        }
+        for (int i = 0; i < anchorCount - 1; i++)
+        {
+            if (IsGroundAnchor(i) && IsGroundAnchor(i + 1)) return true;
+        }
+        return false;
+    }
+
+    /// <summary>
     /// Elevated spans of the Far plate, judged on the detailed track centerline by the same rule (TrackPath.GetElevatedPercentRanges).
     /// Null when no span can look different from afar, skipping the centerline calculation.
     /// </summary>
@@ -5130,9 +5158,10 @@ public partial class PathManager : BaseApiDataManager
     private bool HasDetailedObject(int pathId) =>
         pathObjectsCache.TryGetValue(pathId, out GameObject go) && go != null && !(go.GetComponent<ObjectIdInfo>()?.isFarObject ?? false);
 
-    /// <summary>Whether a variant permits height editing or does not follow terrain. Other variants follow ground and cannot pass above other paths.</summary>
+    /// <summary>Whether this path can pass above other paths (not lying strictly on terrain, and variant permits leaving ground).</summary>
     private static bool CanLeaveGround(PathSummary path)
     {
+        if (LiesOnTerrain(path)) return false;
         var master = MasterDataStore.Instance?.GetPathMaster(path.path_variant);
         return master != null && (master.height_editable == true || master.follow_terrain == false);
     }
@@ -5159,6 +5188,7 @@ public partial class PathManager : BaseApiDataManager
             if (!pathDataCache.TryGetValue(id, out var neighbor)) continue;
             var master = MasterDataStore.Instance?.GetPathMaster(neighbor.path_variant);
             bool supported = (master?.height_editable ?? false)
+                && ((master.base_height ?? 0f) > 0f || !LiesOnTerrain(neighbor))
                 && ((master.pillar_spacing ?? 0f) > 0f || BrickArcadeGenerator.HasArcade(neighbor));
             bool equipped = canPassAbove && RoadEquipmentGenerator.HasOutdoorEquipment(neighbor)
                 && (!HasDetailedObject(id) || EquipmentNear(neighbor));

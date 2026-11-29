@@ -32,7 +32,7 @@ public static partial class VehicleQA
         {
             var item = New("MasterDataStore+TransitMasterItem");
             Set(item, "transit_path_id", path); Set(item, "vehicle_type", vehicle);
-            if (path == 1003) Set(item, "route_path_variants", new List<int> { 222, 234, 242, 244, 303, 431 });
+            if (path == 1003) Set(item, "route_path_variants", new List<int> { 222, 242, 303, 431 });
             transit[id] = item;
         }
     }

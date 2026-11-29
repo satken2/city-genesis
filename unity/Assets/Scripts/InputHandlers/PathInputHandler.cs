@@ -274,7 +274,7 @@ public class PathInputHandler : MonoBehaviour, IInputHandler
 
     /// <summary>
     /// Tests whether this path is selectable for roadside parcel creation.
-    /// Only active streets supporting road access are selectable. Bridges are excluded even at ground level.
+    /// Only active streets with frontage allowed and at least one grounded span are selectable.
     /// </summary>
     private bool IsPathSelectableForParcelCreation()
     {
@@ -285,7 +285,7 @@ public class PathInputHandler : MonoBehaviour, IInputHandler
         }
         var master = MasterDataStore.Instance?.GetPathMaster(pathData.path_variant);
         return pathData.status == Constants.STATUS_ACTIVE && pathData.path_type == Constants.PATH_STREET
-            && master != null && master.frontage_allowed;
+            && master != null && master.frontage_allowed && PathManager.HasGroundedSpan(pathData);
     }
 
     /// <summary>

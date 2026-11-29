@@ -35,7 +35,7 @@ public static class LrtQA
         type.GetField("<GeneralParams>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(store, values);
         var lrt = Activator.CreateInstance(asm.GetType("MasterDataStore+TransitMasterItem"));
         Set(lrt, "transit_path_id", 1003); Set(lrt, "vehicle_type", 14);
-        Set(lrt, "route_path_variants", new List<int> { 222, 234, 242, 244, 303, 431 });
+        Set(lrt, "route_path_variants", new List<int> { 222, 242, 303, 431 });
         ((IDictionary)type.GetField("transitMasterById", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(store))[2] = lrt;
     }
     public static void Run()

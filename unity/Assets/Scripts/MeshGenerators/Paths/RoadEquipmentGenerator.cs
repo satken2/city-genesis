@@ -48,10 +48,22 @@ public static class RoadEquipmentGenerator
         }
         float length = spline.CalculateLength();
         if (length <= EndClearance * 2f) return;
-        // Omit outdoor lighting/planting/wiring in tunnels and beneath other roads/tracks. Use saved equipment choices elsewhere.
-        var outdoorClear = keepClear != null ? new List<Vector2>(keepClear) : new List<Vector2>();
+        // Omit roadside equipment in tunnels and on elevated/underground spans; outdoor lighting/planting/wiring also avoids keepClear and overhead paths.
+        var structureClear = new List<Vector2>();
         foreach (var tunnel in PathTunnelParts.Ranges(spline, path))
-            outdoorClear.Add(new Vector2((float)tunnel.From * length, (float)tunnel.To * length));
+            structureClear.Add(new Vector2((float)tunnel.From * length, (float)tunnel.To * length));
+        if (master.height_editable == true && !PathManager.LiesOnTerrain(path))
+        {
+            float baseHeight = master.base_height.GetValueOrDefault();
+            int samples = Mathf.Max(2, Mathf.CeilToInt(length / PathManager.TERRAIN_SAMPLE_INTERVAL) + 1);
+            var sampled = new List<Vector3>(samples);
+            for (int i = 0; i < samples; i++)
+                sampled.Add(spline.EvaluatePosition((double)i / (samples - 1)));
+            foreach (var range in TrackPath.GetNonGroundPercentRanges(sampled, baseHeight))
+                structureClear.Add(new Vector2((float)range.From * length, (float)range.To * length));
+        }
+        var outdoorClear = keepClear != null ? new List<Vector2>(keepClear) : new List<Vector2>();
+        outdoorClear.AddRange(structureClear);
         var above = OverheadProvider?.Invoke(path);
         // Grade-separated overhead paths exceed own occupancy height; use half that as threshold to distinguish neighboring roads at terrain-induced height differences.
         float rise = master.height.GetValueOrDefault() * .5f;
@@ -91,12 +103,14 @@ public static class RoadEquipmentGenerator
         {
             bool overhead = path.utility_mode == Constants.PATH_UTILITY_OVERHEAD;
             string utilityPart = overhead ? "utility_pole" : "utility_box";
+            float utilitySpacing = overhead ? PoleSpacing : BoxSpacing;
             Vector3? previous = null;
-            foreach (float distance in Distances(length, overhead ? PoleSpacing : BoxSpacing, 0f, outdoorClear))
+            for (float distance = EndClearance; distance <= length - EndClearance; distance += utilitySpacing)
             {
+                if (LrtPlatformParts.Contains(outdoorClear, distance)) { previous = null; continue; }
                 if (access?.Blocks(1, distance, 1f) == true) continue;
                 Pose pose = Sample(spline, distance, offset, surface);
-                // Do not connect across omitted poles, preventing wires from piercing overhead paths.
+                // Do not connect across omitted poles, preventing wires from piercing overhead paths, bridges, or tunnels.
                 if (Covered(utilityPart, pose)) { previous = null; continue; }
                 if (!Reserve(occupied, pose.position, 2f)) continue;
                 if (!PlacePrefab(parent, Prefab(utilityPart), pose, sink))
@@ -185,7 +199,7 @@ public static class RoadEquipmentGenerator
                 float start = d;
                 d = Mathf.Min(d + PanelLength, to);
                 float middle = (start + d) * .5f;
-                if (LrtPlatformParts.Contains(keepClear, middle)) continue;
+                if (LrtPlatformParts.Contains(outdoorClear, middle)) continue;
                 if (side != 0 && access?.Blocks(side, middle, (d - start) * .5f + .05f) == true) continue;
                 PlacePanel(parent, Prefab(part), Sample(spline, start, lateral, height).position, Sample(spline, d, lateral, height).position, sink);
             }
@@ -198,7 +212,7 @@ public static class RoadEquipmentGenerator
             if (prefab == null) return;
             bool pair = !centralMall || part == "bench";
             float lateral = centralMall ? (pair ? .95f : 0f) : offset;
-            foreach (float distance in Distances(length, spacing, phase, keepClear))
+            foreach (float distance in Distances(length, spacing, phase, outdoorClear))
                 for (int side = pair ? -1 : 1; side <= 1; side += 2)
                 {
                     if (access?.Blocks(side, distance, clearance) == true) continue;
@@ -221,7 +235,7 @@ public static class RoadEquipmentGenerator
             for (int side = -1; side <= 1; side += 2)
             {
                 Pose previous = Sample(spline, EndClearance, side * fenceOffset, fenceSurface);
-                if (access?.Blocks(side, EndClearance, .05f) != true)
+                if (!LrtPlatformParts.Contains(structureClear, EndClearance) && access?.Blocks(side, EndClearance, .05f) != true)
                     metal.Box(previous, new Vector3(0f, 0.5f, 0f), new Vector3(0.07f, 1f, 0.07f));
                 // Close fence ends independently of sidewalks. No automatic connection across intersections, preserving access.
                 for (float d = EndClearance; d < length - EndClearance;)
@@ -229,9 +243,10 @@ public static class RoadEquipmentGenerator
                     float previousDistance = d;
                     d = Mathf.Min(d + PanelLength, length - EndClearance);
                     Pose next = Sample(spline, d, side * fenceOffset, fenceSurface);
-                    if (access?.Blocks(side, d, .05f) != true)
+                    float middle = (d + previousDistance) * .5f;
+                    if (!LrtPlatformParts.Contains(structureClear, d) && access?.Blocks(side, d, .05f) != true)
                         metal.Box(next, new Vector3(0f, 0.5f, 0f), new Vector3(0.07f, 1f, 0.07f));
-                    if (access?.Blocks(side, (d + previousDistance) * .5f, (d - previousDistance) * .5f + .05f) == true)
+                    if (LrtPlatformParts.Contains(structureClear, middle) || access?.Blocks(side, middle, (d - previousDistance) * .5f + .05f) == true)
                     { previous = next; continue; }
                     if (!PlacePanel(parent, Prefab("fence"), previous.position, next.position, sink))
                     {

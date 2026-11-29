@@ -10,7 +10,7 @@ Paths have a broad `type` (`PATH_*`) and a more specific `variant`.
 
 | Category | Constant | Meaning |
 | --- | --- | --- |
-| Street | `PATH_STREET` | Roads for cars and pedestrians. Parcels can be created alongside and front onto only variants whose `path_master.frontage_allowed` is true |
+| Street | `PATH_STREET` | Roads for cars and pedestrians. Parcels can be created alongside and front onto only grounded sections of variants whose `path_master.frontage_allowed` is true |
 | Motorway | `PATH_MOTORWAY` | Roads for motor vehicles only, including interchange ramps |
 | Walkway | `PATH_WALKWAY` | Pedestrian-only paths |
 | Track | `PATH_TRACK` | Railway tracks, station platforms, and dedicated LRT tracks. Variants with `infra_products` also carry electricity ([supply and transport](17_supply-and-transport.md)) |
