@@ -13,6 +13,9 @@ using GeneratedModels;
 ///   matching modular mid-level conventions.
 /// - top-prebuilt  … top, placed at actual size (spires or complete models).
 ///
+/// Exterior models: visual_variant selects the numbered folder; each level is taken from the highest folder at or below it that has the part.
+/// Site decorations come from folder 0 whichever exterior is drawn.
+///
 /// Stacking rules:
 /// - base/top each consume one logical floor (floors); mid repeats for remaining floors.
 /// - Part Y always follows the floor-height grid (level × floor height). Unscaled base/top
@@ -54,9 +57,11 @@ public class PreBuiltBuildingMeshBuilder : IBuildingMeshGenerator
         float floorHeight = BuildingMeshUtils.GetFloorHeight(buildingData);
         string glbPrefix = BuildingMeshUtils.GetGlbPrefix1(buildingData);
 
-        GameObject baseModule = BuildingMeshUtils.GetPartNoPosition(glbPrefix, "base-prebuilt", 0, true);
-        GameObject middleModule = BuildingMeshUtils.GetPartNoPosition(glbPrefix, "mid-prebuilt", 0, true);
-        GameObject topModule = BuildingMeshUtils.GetPartNoPosition(glbPrefix, "top-prebuilt", 0, true);
+        int modelId = BuildingMeshUtils.ResolveModelId(glbPrefix, buildingData.visual_variant);
+
+        GameObject baseModule = BuildingMeshUtils.GetPartBySuffixScan(glbPrefix, "base-prebuilt", modelId);
+        GameObject middleModule = BuildingMeshUtils.GetPartBySuffixScan(glbPrefix, "mid-prebuilt", modelId);
+        GameObject topModule = BuildingMeshUtils.GetPartBySuffixScan(glbPrefix, "top-prebuilt", modelId);
 
         if (baseModule == null && middleModule == null && topModule == null)
         {

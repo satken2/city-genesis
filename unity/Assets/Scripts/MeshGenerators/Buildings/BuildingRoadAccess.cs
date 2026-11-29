@@ -81,9 +81,15 @@ public static class BuildingRoadAccess
         if (footprint == null || footprint.Length < 3) return result;
         string prefix = BuildingMeshUtils.GetGlbPrefix1(data);
         // Standard models define openings. Do not change marker selection with camera distance.
-        var baseModel = ModelManager.Instance?.GetModel($"Models/Buildings/{prefix}/0/base-prebuilt", true);
-        var midModel = ModelManager.Instance?.GetModel($"Models/Buildings/{prefix}/0/mid-prebuilt", true);
-        var topModel = ModelManager.Instance?.GetModel($"Models/Buildings/{prefix}/0/top-prebuilt", true);
+        int modelId = BuildingMeshUtils.ResolveModelId(prefix, data.visual_variant);
+        GameObject Level(string part)
+        {
+            int suffix = BuildingMeshUtils.FindPartSuffix(prefix, part, modelId);
+            return suffix < 0 ? null : ModelManager.Instance?.GetModel(BuildingMeshUtils.PartPath(prefix, part, suffix), true);
+        }
+        var baseModel = Level("base-prebuilt");
+        var midModel = Level("mid-prebuilt");
+        var topModel = Level("top-prebuilt");
         int midCount = Mathf.Max(0, Mathf.Max(1, data.floors ?? 1) - (baseModel != null ? 1 : 0) - (topModel != null ? 1 : 0));
         var model = baseModel != null ? baseModel : midModel != null && midCount > 0 ? midModel : topModel;
         result = ReadModel(model, PrebuiltRotation(footprint));

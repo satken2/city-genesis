@@ -12,6 +12,7 @@ using UnityEngine;
 ///   where the normal assembly draws the wing (MashupBuildingMeshBuilder.ResolveDrawnPlacement).
 ///   Wings without distant models stretch a unit cube to the occupied cells (sub-building master width×height cells).
 /// - Plant unit: draw `{part}_far` at its authored size, scaled as the plan scales the unit, where the plan places it. Units without distant models are left out.
+///   A unit span (<see cref="OpenSpaceLayout.Span.Unit"/>) draws `{part}_far` and its legs' `{leg}_far` piece by piece as the detailed mesh lays them.
 /// Resolve models by scanning exterior model-number folders.
 /// Fit height above the model origin (contact plane), so underground/underwater geometry below origin scales identically.
 /// Keep the model's materials and UVs; triangles sharing a material go into one submesh across wings.
@@ -33,13 +34,33 @@ public static class FarBuildingMeshBuilder
         if (OpenSpaceLayout.IsFacilityModel(modelType))
         {
             BuildingMeshUtils.ResolveParcelContext(buildingData, out _, out Vector3 center);
-            foreach (OpenSpaceLayout.Prop unit in OpenSpaceBuildingMeshBuilder.FacilityPlan(buildingData, modelType).Props)
+            float Ground(Vector2 at) => Utils.GetGroundHeight(new Vector3(center.x + at.x, 1000f, center.z + at.y)) - center.y;
+            OpenSpaceLayout.Plan plan = OpenSpaceBuildingMeshBuilder.FacilityPlan(buildingData, modelType);
+            foreach (OpenSpaceLayout.Prop unit in plan.Props)
             {
                 GameObject model = unit.Unit ? BuildingMeshUtils.GetPartBySuffixScan(prefix, unit.Part + "_far", variantNumber) : null;
                 if (model == null) continue;
-                float baseY = Utils.GetGroundHeight(new Vector3(center.x + unit.Position.x, 1000f, center.z + unit.Position.y)) - center.y;
                 AddStretched(model, null, 0f, Quaternion.LookRotation(new Vector3(unit.Forward.x, 0f, unit.Forward.y)),
-                    new Vector3(unit.Position.x, baseY, unit.Position.y), parts, unit.Scale);
+                    new Vector3(unit.Position.x, Ground(unit.Ground ?? unit.Position) + unit.Lift, unit.Position.y), parts, unit.Scale);
+            }
+            var pieces = new List<Matrix4x4>();
+            var legs = new List<Matrix4x4>();
+            foreach (OpenSpaceLayout.Span span in plan.Spans)
+            {
+                GameObject model = span.Unit ? BuildingMeshUtils.GetPartBySuffixScan(prefix, span.Part + "_far", variantNumber) : null;
+                if (model == null) continue;
+                GameObject leg = span.Leg != null ? BuildingMeshUtils.GetPartBySuffixScan(prefix, span.Leg + "_far", variantNumber) : null;
+                Mesh body = BuildingMeshUtils.CombineModuleMeshes(model, out Material[] bodyMaterials);
+                Material[] supportMaterials = null;
+                Mesh support = leg != null ? BuildingMeshUtils.CombineModuleMeshes(leg, out supportMaterials) : null;
+                if (body == null) continue;
+                pieces.Clear();
+                legs.Clear();
+                OpenSpaceBuildingMeshBuilder.SpanTransforms(span, 2f * Mathf.Max(-body.bounds.min.x, body.bounds.max.x), support != null ? support.bounds.max.y : 0f, Ground, pieces, legs);
+                foreach (Matrix4x4 matrix in pieces) AddTransformed(body, bodyMaterials, matrix, parts);
+                if (support != null) foreach (Matrix4x4 matrix in legs) AddTransformed(support, supportMaterials, matrix, parts);
+                Object.Destroy(body);
+                if (support != null) Object.Destroy(support);
             }
         }
         else if (buildingData.sub_buildings != null && buildingData.sub_buildings.Count > 0)
@@ -164,6 +185,21 @@ public static class FarBuildingMeshBuilder
         if (source != null)
         {
             Object.Destroy(source);
+        }
+    }
+
+    /// <summary>Add a mesh through a transform relative to the building (a span's piece or leg, which is sheared or stretched).</summary>
+    private static void AddTransformed(Mesh mesh, Material[] materials, Matrix4x4 matrix, Parts parts)
+    {
+        int first = parts.vertices.Count;
+        foreach (Vector3 v in mesh.vertices) parts.vertices.Add(matrix.MultiplyPoint3x4(v));
+        Vector2[] uv = mesh.uv;
+        parts.uvs.AddRange(uv.Length == mesh.vertexCount ? uv : new Vector2[mesh.vertexCount]);
+        for (int s = 0; s < mesh.subMeshCount; s++)
+        {
+            Material material = materials != null && materials.Length > 0 ? materials[Mathf.Min(s, materials.Length - 1)] : null;
+            List<int> triangles = parts.TrianglesFor(material);
+            foreach (int index in mesh.GetTriangles(s)) triangles.Add(first + index);
         }
     }
 

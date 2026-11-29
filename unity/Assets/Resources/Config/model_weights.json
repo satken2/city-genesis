@@ -1,5 +1,5 @@
 {
-  "Models/Buildings/a100": { "0": 1000 },
+  "Models/Buildings/a100": { "0": 400, "400": 300, "700": 300 },
   "Models/Buildings/a1000": { "0": 300, "300": 300, "600": 300 },
   "Models/Buildings/a1001": { "0": 1000 },
   "Models/Buildings/a1002": { "0": 500, "500": 500 },

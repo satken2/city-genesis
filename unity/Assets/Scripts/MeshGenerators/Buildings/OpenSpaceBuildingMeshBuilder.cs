@@ -95,6 +95,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         string signature=key.ToString();
         if(sizedPlans.TryGetValue(data.agent_id,out var cached) && cached.signature==signature)return cached.plan;
         var sizes=new Dictionary<string,Vector2>();
+        var heights=new Dictionary<string,float>();
         foreach(var pair in paths)
         {
             var model=InstancedPartRenderer.GetModel(pair.Value);
@@ -102,9 +103,10 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             // Parts are authored with the origin at their horizontal center; measure the farthest reach from the origin so an off-center model still fits.
             Bounds b=model.layout;
             sizes[pair.Key]=new Vector2(2*Mathf.Max(-b.min.x,b.max.x),2*Mathf.Max(-b.min.z,b.max.z));
+            heights[pair.Key]=b.max.y;
         }
         var plan=lot?OpenSpaceLayout.CreateLot(site,footprint,data.visual_variant2,sizes)
-            :OpenSpaceLayout.Create(site,modelType,data.visual_variant2,data.visual_variant3,sizes);
+            :OpenSpaceLayout.Create(site,modelType,data.visual_variant2,data.visual_variant3,sizes,heights);
         if(sizedPlans.Count>=SizedPlanCacheSize)sizedPlans.Clear();
         sizedPlans[data.agent_id]=(signature,plan);
         return plan;
@@ -241,7 +243,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 if(!prop.Fitted && !OpenSpaceLayout.ContainsPolygon(plan.Polygon,rect))continue;
                 Vector2 foot=prop.Ground??prop.Position;
                 float y=terrain?Utils.GetGroundHeight(new Vector3(center.x+foot.x,1000,center.z+foot.y))-center.y:0f;
-                var position=new Vector3(prop.Position.x,y+.02f+PropLift(raised,prop.Position),prop.Position.y);
+                var position=new Vector3(prop.Position.x,y+.02f+PropLift(raised,prop.Position)+prop.Lift,prop.Position.y);
                 var matrix=Matrix4x4.TRS(position,rotation,prop.Scale);
                 if(mesh==null)sink.Add(new InstancedPartRenderer.Instance {path=path,local=matrix,use=prop.Use});
                 else
@@ -252,7 +254,42 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 // A car that comes and goes is not part of what a click on the building hits.
                 if(prop.Use>0f)continue;
                 var collider=BuildingMeshBuilder.GenerateColliderMesh(rect,Mathf.Max(.1f,b.max.y*prop.Scale.y));
-                if(collider!=null){owned.Add(collider);colliders.Add(new CombineInstance {mesh=collider,transform=Matrix4x4.Translate(new Vector3(0,y,0))});}
+                if(collider!=null){owned.Add(collider);colliders.Add(new CombineInstance {mesh=collider,transform=Matrix4x4.Translate(new Vector3(0,y+prop.Lift,0))});}
+            }
+            // Spans: pieces and legs go the way props do, combined for units and instanced for the rest. They take no collider; a click passes to the ground under them.
+            float GroundAt(Vector2 at)=>(terrain?Utils.GetGroundHeight(new Vector3(center.x+at.x,1000,center.z+at.y))-center.y:0f)+.02f;
+            var pieces=new List<Matrix4x4>();var legs=new List<Matrix4x4>();
+            foreach(var span in plan.Spans)
+            {
+                // Returns the part's extent, or null when the model folder lacks it.
+                Bounds? Extent(string part,out Mesh mesh,out string path)
+                {
+                    mesh=null;path=null;
+                    if(part==null || !parts.TryGetValue(part,out var prefab))return null;
+                    if(sink!=null && !span.Unit && paths.TryGetValue(part,out path))return InstancedPartRenderer.GetModel(path)?.render!=null?InstancedPartRenderer.GetModel(path).layout:(Bounds?)null;
+                    if(!loaded.TryGetValue(part,out mesh))
+                    {
+                        mesh=BuildingMeshUtils.CombineModuleMeshes(prefab,out Material[] partMaterials);
+                        if(mesh==null)return null;
+                        owned.Add(mesh);loaded[part]=mesh;loadedMaterials[part]=partMaterials;
+                    }
+                    return mesh.bounds;
+                }
+                void Place(string part,Mesh mesh,string path,List<Matrix4x4> transforms)
+                {
+                    foreach(var matrix in transforms)
+                    {
+                        if(mesh==null)sink.Add(new InstancedPartRenderer.Instance {path=path,local=matrix});
+                        else Append(mesh,loadedMaterials[part],matrix);
+                    }
+                }
+                Bounds? body=Extent(span.Part,out Mesh bodyMesh,out string bodyPath);
+                if(body==null)continue;
+                Bounds? leg=Extent(span.Leg,out Mesh legMesh,out string legPath);
+                pieces.Clear();legs.Clear();
+                SpanTransforms(span,2*Mathf.Max(-body.Value.min.x,body.Value.max.x),leg?.max.y??0f,GroundAt,pieces,legs);
+                Place(span.Part,bodyMesh,bodyPath,pieces);
+                if(leg!=null)Place(span.Leg,legMesh,legPath,legs);
             }
             // Lanes follow the terrain like fences, deferred with the other site decorations while a shown building is generated.
             if(plan.Lanes.Count>0 && parts.TryGetValue("lane",out var lane))
@@ -277,6 +314,37 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(result,materials.ToArray(),collision));
         }
         finally {foreach(var mesh in owned)Object.Destroy(mesh);}
+    }
+    /// <summary>
+    /// Transforms, relative to the building, of a span's pieces and of the legs under its joints (see <see cref="OpenSpaceLayout.Span"/>).
+    /// length is the part's authored length along X and legHeight the leg's authored height (0 stands no legs); ground reads the
+    /// ground height at a point of the plan. A whole number of pieces fills the span, each stretched along X to its share and sheared
+    /// to the rise between its two joints. A leg is stretched in height from the ground under its joint to the span's line.
+    /// </summary>
+    public static void SpanTransforms(OpenSpaceLayout.Span span,float length,float legHeight,System.Func<Vector2,float> ground,List<Matrix4x4> pieces,List<Matrix4x4> legs)
+    {
+        Vector2 along=span.B-span.A;
+        float run=along.magnitude;
+        if(run<.01f || length<.01f)return;
+        along/=run;
+        int count=Mathf.Max(1,Mathf.RoundToInt(run/length));
+        float piece=run/count;
+        // The model's +X runs from A to B.
+        Quaternion rotation=Quaternion.LookRotation(new Vector3(-along.y,0,along.x));
+        float startY=ground(span.GroundA??span.A)+span.LiftA,endY=ground(span.GroundB??span.B)+span.LiftB;
+        float Joint(int i)=>span.Follow?ground(span.A+along*(piece*i))+span.LiftA:Mathf.Lerp(startY,endY,i/(float)count);
+        for(int i=0;i<count;i++)
+        {
+            float y0=Joint(i),y1=Joint(i+1);
+            Vector2 at=span.A+along*(piece*(i+.5f));
+            Matrix4x4 shear=Matrix4x4.identity;
+            shear.m10=(y1-y0)/piece;
+            pieces.Add(Matrix4x4.TRS(new Vector3(at.x,(y0+y1)*.5f,at.y),rotation,Vector3.one)*shear*Matrix4x4.Scale(new Vector3(piece/length,1f,1f)));
+            if(i==0 || legHeight<=0f || span.Follow)continue;
+            Vector2 joint=span.A+along*(piece*i);
+            float foot=ground(joint);
+            if(y0-foot>.5f)legs.Add(Matrix4x4.TRS(new Vector3(joint.x,foot,joint.y),rotation,new Vector3(1f,(y0-foot)/legHeight,1f)));
+        }
     }
     /// <summary>
     /// The ground panel's triangles, bucketed in plan for laying flat surfaces on them (<see cref="Drape"/>). A surface cut by the

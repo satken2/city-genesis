@@ -22,9 +22,9 @@ FBX files live at `Assets/Models/Buildings/{prefix}/{number}/{part}.fbx`, with m
 | `tile` / `scatter{n}` / `scatter-single{n}` | Ground tiles and plants, vehicles, or materials scattered over the vacant site (`scatter-single` at most once per building) |
 | `fill{n}` | Fill parts, such as shacks, covering the whole site |
 | `base-prebuilt` / `mid-prebuilt` / `top-prebuilt` | Prebuilt tiers; mashup wings use names such as `mashup-{model_prefix}-base-prebuilt` |
-| `port_*` / `yard_*` / `site_*` | Port, depot, open-space, utility-plant, open-pit, quarry, gas-station, hut, and building parking-lot parts |
+| `port_*` / `yard_*` / `site_*` | Port, depot, open-space, utility-plant, open-pit, quarry, gas-station, hut, connected-works, and building parking-lot parts |
 | `scaffold-*` / `crane-*` / `demo-*` / `excavator` | Construction and demolition sites |
-| `far` / `mashup-{model_prefix}-far` / `site_{name}_far` | Far models for whole buildings, individual wings, individual utility-plant, open-pit, quarry, and gas-station units, or individual huts |
+| `far` / `mashup-{model_prefix}-far` / `site_{name}_far` | Far models for whole buildings, individual wings, individual utility-plant, open-pit, quarry, gas-station, and connected-works units, or individual huts |
 | `{part}_close` | Close-up model |
 | `road_access_{type}_{identifier}` | Empty model objects marking road-access frontages |
 | Names starting with `rotor` | Child meshes in a model that spin with the utilization of an operating building (wind turbine blades) |
@@ -32,7 +32,7 @@ FBX files live at `Assets/Models/Buildings/{prefix}/{number}/{part}.fbx`, with m
 
 ## Appearance variants and fallback
 
-`{number}` is a folder for one appearance model. A building picks one number from the model table of its prefix folder and `visual_variant` ([asset packs](X_asset-packs.md)). Parts come from the largest folder at or below that number that contains the part, and the building-type shared folder (`b{bd_type}`) is searched with the same number. Modular buildings choose one folder for the whole building based on `mid-w1` (ground assets, which have no walls, use the selected number); other methods choose per part, except prebuilt buildings and depots, which always use `0`.
+`{number}` is a folder for one appearance model. A building picks one number from the model table of its prefix folder and `visual_variant` ([asset packs](X_asset-packs.md)). Parts come from the largest folder at or below that number that contains the part, and the building-type shared folder (`b{bd_type}`) is searched with the same number. Modular buildings choose one folder for the whole building based on `mid-w1` (ground assets, which have no walls, use the selected number); other methods choose per part, except depots, which always use `0`. Prebuilt buildings also look up each tier by the selected number, but site decorations such as fences and gates come from folder `0` whichever appearance is drawn.
 
 For missing walls and corners, search the same folder in this order: position 1 at the same level, the same position at `mid`, then `mid` position 1. Omit corners if none exists. Fences search only down to position 1 and never substitute building walls or corners. `floor` and construction parts also search `common`. Buildings with nothing renderable use a white extruded-footprint box to show location.
 

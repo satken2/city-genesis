@@ -3,7 +3,27 @@ guid: b490731a637c1e74ca472059100aa8e8
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_LIMESTONE_CREAM
+    second: {fileID: 2100000, guid: 2890d208949a9e72590cfd6dac35b54c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_COPPER_PATINA
+    second: {fileID: 2100000, guid: cdc0ad6639dd21b8fd126fbc6981263f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_GRANITE_PAVER
+    second: {fileID: 2100000, guid: 10d3560257638f8e757dca61aad7881d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_WINDOW_CIVIC
+    second: {fileID: 2100000, guid: c2dfd75eaa25f80f3777782ea73ca603, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

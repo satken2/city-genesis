@@ -30,12 +30,29 @@ public static partial class OpenSpaceLayout
         public bool Unit;          // A plant's building or equipment, or a civic square's flagpole: always combined into the building mesh. A plant's unit has its own distant model.
         public float Use;          // Drawn only while the building's operation rate (0-1) exceeds this. 0 draws always.
         public Vector2? Ground;    // Where the ground height is read for a part fixed to another unit (that unit's position). Null reads it at Position.
+        public float Lift;         // Height of the part's origin above that ground (m), for a part stacked on another.
+    }
+    /// <summary>
+    /// A part laid between two points: a pipe rack, a conveyor, a duct, overhead wires. The part is authored along its X with the
+    /// origin at mid-length on the line the span follows. It repeats end to end, stretched along X so a whole number fills the
+    /// span, and each piece is sheared (not turned) to the slope, so its uprights stay upright.
+    /// </summary>
+    public sealed class Span
+    {
+        public string Part;
+        public Vector2 A, B;
+        public float LiftA, LiftB;        // Height of the line above the ground at each end (m).
+        public Vector2? GroundA, GroundB; // Where an end's ground height is read (the unit it joins). Null reads it at the end.
+        public bool Follow;               // The line keeps LiftA above the ground under each joint (a run on its own legs) instead of running straight between the ends.
+        public string Leg;                // Support stood under each joint between pieces and stretched up to the line. Null stands none.
+        public bool Unit;                 // Combined into the building mesh and drawn in the distant mesh, as a unit prop is.
     }
     public sealed class Plan
     {
         public Vector2[] Polygon;
         public readonly List<Surface> Surfaces = new List<Surface>();
         public readonly List<Prop> Props = new List<Prop>();
+        public readonly List<Span> Spans = new List<Span>();
         public readonly List<Vector2[]> ParkingBays = new List<Vector2[]>();
         public readonly List<Vector2> AccessCells = new List<Vector2>();
         public readonly List<BuildingRoadOpening> Openings = new List<BuildingRoadOpening>();
@@ -67,8 +84,10 @@ public static partial class OpenSpaceLayout
     /// <summary>
     /// visualVariant2 seeds the layout. Parks also take visualVariant3 (tree density). Parks, civic squares and plants take the actual sizes
     /// (X width, Z depth) of the parts in the model folder; without sizes a park or a civic square gets its ground only and a plant nothing.
+    /// Works (<see cref="IsWorksModel"/>) also take the parts' heights above their origins.
     /// </summary>
-    public static Plan Create(Vector2[] polygon, int modelType, float visualVariant2, float visualVariant3 = .5f, IReadOnlyDictionary<string, Vector2> partSizes = null)
+    public static Plan Create(Vector2[] polygon, int modelType, float visualVariant2, float visualVariant3 = .5f, IReadOnlyDictionary<string, Vector2> partSizes = null,
+        IReadOnlyDictionary<string, float> partHeights = null)
     {
         var plan = new Plan { Polygon = polygon };
         if (polygon == null || polygon.Length < 3) return plan;
@@ -83,6 +102,7 @@ public static partial class OpenSpaceLayout
         if (modelType == Constants.MODEL_GAS_STATION) { GasStation(plan, seed, partSizes); return plan; }
         if (modelType == Constants.MODEL_HUTS) { Huts(plan, seed, partSizes); return plan; }
         if (modelType == Constants.MODEL_PLAZA) { Plaza(plan, partSizes); return plan; }
+        if (IsWorksModel(modelType)) { Works(plan, modelType, seed, partSizes, partHeights); return plan; }
         var grid = MakeGrid(polygon);
         if (grid.Entry < 0) return plan;
         if (modelType == Constants.MODEL_PARKING) Parking(plan, grid);

@@ -9,6 +9,8 @@ agents:
     prebuilt: true
     variants:
       - 0
+      - 400
+      - 700
   200:
     model: true
     prebuilt: true

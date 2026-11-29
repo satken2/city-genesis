@@ -32,14 +32,21 @@ public static partial class OpenSpaceLayout
         "site_crusher", "site_conveyor", "site_rom", "site_workshop", "site_pond",
         "site_excavator", "site_truck", "site_loader", "site_pickup", "site_drill",
         "site_canopy", "site_fascia", "site_store", "site_sign", "site_fill", "site_vent", "site_air", "site_dumpster", "site_tanker",
-        "site_bollard", "site_stop", "site_pad", "site_joint", "site_paving", "site_curb", "site_grass", "site_marking", "lane" };
+        "site_bollard", "site_stop", "site_pad", "site_joint", "site_paving", "site_curb", "site_grass", "site_marking", "lane",
+        "site_turbine", "site_boiler", "site_stack", "site_duct", "site_trestle", "site_wire", "site_riser",
+        "site_rack", "site_rackbridge", "site_branch", "site_dike", "site_reactor", "site_cooling", "site_cwpipe",
+        "site_furnace", "site_meltshop", "site_mill", "site_hopper", "site_rail", "site_torpedo", "site_gasmain", "site_gaspipe", "site_holder",
+        "site_column_base", "site_column_mid", "site_column_top", "site_sphere", "site_silo", "site_screw", "site_mixer",
+        "site_switchbay", "site_watertank", "site_treatment", "site_crane", "site_reclaimer", "site_belt", "site_coke", "site_sinter",
+        "site_loco", "site_portal", "site_utility", "site_loading" };
     /// <summary>Numbered parts the plant plans place: as many as are numbered consecutively from 1.</summary>
-    public static readonly string[] FacilitySeries = { "site_stockpile", "site_rock", "site_heap", "site_clutter", "site_car", "site_shrub", "site_tree", "site_hut" };
+    public static readonly string[] FacilitySeries = { "site_stockpile", "site_rock", "site_heap", "site_clutter", "site_car", "site_shrub", "site_tree", "site_hut",
+        "site_ore", "site_vessel", "site_bay", "site_wagon", "site_coil" };
 
     public static bool IsFacilityModel(int modelType) => modelType == Constants.MODEL_SUBSTATION
         || modelType == Constants.MODEL_WATER_STATION || modelType == Constants.MODEL_SEWAGE_PLANT || modelType == Constants.MODEL_WASTE_PLANT
         || modelType == Constants.MODEL_OPEN_PIT || modelType == Constants.MODEL_QUARRY || modelType == Constants.MODEL_GAS_STATION
-        || modelType == Constants.MODEL_HUTS;
+        || modelType == Constants.MODEL_HUTS || IsWorksModel(modelType);
 
     /// <summary>Where the front of a building in a <see cref="FacilityYard.ListRow"/> points.</summary>
     enum Face { Street, Spine, Yard }
@@ -48,6 +55,7 @@ public static partial class OpenSpaceLayout
     {
         public Plan Plan; public Frame F;
         public IReadOnlyDictionary<string, Vector2> Sizes;
+        public IReadOnlyDictionary<string, float> Heights;  // Heights of the parts above their origins, for plans that stack or join parts (works). Null elsewhere.
         public Geometry Site;
         public Geometry Field;          // Where units may stand: the site inside the edge strip, without the spine and ring roads.
         public Envelope Env;            // Extent of the site inside the edge strip.
@@ -59,6 +67,11 @@ public static partial class OpenSpaceLayout
         IPreparedGeometry field, run;
         // Rectangles of the placed units and loose props, bucketed in plan so a site littered with rocks stays quick to test.
         readonly Dictionary<long, List<Geometry>> taken = new Dictionary<long, List<Geometry>>();
+        readonly List<Geometry> claimed = new List<Geometry>();  // The same rectangles in the order taken, for the open ground left over.
+        Geometry covered;               // Union of the first merged rectangles of claimed.
+        int merged;
+        Geometry roadArea;              // The road area as last computed, with a key of the cross roads and the spine's reach it was computed for.
+        double roadKey;
         // Clear runs behind the claimed rectangles, bucketed the same way. Runs may overlap each other, but nothing is claimed in one.
         readonly Dictionary<long, List<Geometry>> runs = new Dictionary<long, List<Geometry>>();
         const double TakenCell = 16;
@@ -122,7 +135,37 @@ public static partial class OpenSpaceLayout
             run.Covers(ParkBox(s, t, 0, 1, w, d)) && !Taken(ParkBox(s, t, 0, 1, w - .04, d - .04));
 
         /// <summary>Keep an area clear of everything placed after.</summary>
-        public void Take(Geometry box) => Mark(taken, box);
+        public void Take(Geometry box) { Mark(taken, box); claimed.Add(box); }
+
+        /// <summary>The ground of the field that nothing stands on and no road crosses.</summary>
+        public Geometry Open()
+        {
+            // Only the rectangles taken since the last call are merged into the covered ground.
+            if (claimed.Count > merged)
+            {
+                // A rectangle taken whole (a parking lot) stands for everything taken inside it (its stalls).
+                var fresh = new List<Geometry>();
+                for (int i = merged; i < claimed.Count; i++)
+                {
+                    bool inside = false;
+                    Envelope e = claimed[i].EnvelopeInternal;
+                    for (int k = merged; k < claimed.Count && !inside; k++)
+                    {
+                        if (k == i || !claimed[k].IsRectangle) continue;
+                        Envelope whole = claimed[k].EnvelopeInternal;
+                        inside = whole.MinX <= e.MinX + 1e-6 && whole.MaxX >= e.MaxX - 1e-6 && whole.MinY <= e.MinY + 1e-6 && whole.MaxY >= e.MaxY - 1e-6
+                            && (k > i || whole.Area > e.Area + 1e-6);
+                    }
+                    if (!inside) fresh.Add(claimed[i]);
+                }
+                Geometry union = NetTopologySuite.Operation.Union.UnaryUnionOp.Union(fresh);
+                covered = covered == null ? union : Union(covered, union);
+                merged = claimed.Count;
+            }
+            Geometry open = covered != null ? Minus(Field, covered) : Field;
+            Geometry road = RoadArea();
+            return road != null && !road.IsEmpty ? Minus(open, road) : open;
+        }
 
         bool Taken(Geometry box) => Hit(taken, box);
 
@@ -196,9 +239,9 @@ public static partial class OpenSpaceLayout
         /// <summary>
         /// Row across the site at depth t: repeat the part, centered in each free stretch of the band, with the given gap between
         /// neighbors or, with pitch, one per pitch-wide slot (rows sharing a pitch line up behind each other).
-        /// Returns the depth taken (0 when nothing fit); centers go to placed.
+        /// Returns the depth taken (0 when nothing fit); centers go to placed. face -1 turns the fronts to the street, 1 to the rear.
         /// </summary>
-        public double Row(double t, string part, double gap, double pitch = 0, List<Coordinate> placed = null)
+        public double Row(double t, string part, double gap, double pitch = 0, List<Coordinate> placed = null, double face = -1)
         {
             if (!Sizes.TryGetValue(part, out var size) || t + size.y > Env.MaxY + 1e-6) return 0;
             double depth = size.y, slot = pitch > 0 ? pitch : size.x + gap, spare = pitch > 0 ? 0 : gap;
@@ -214,7 +257,7 @@ public static partial class OpenSpaceLayout
                 for (int i = 0; i < n; i++)
                 {
                     double s = first + i * slot, at = t + depth * .5;
-                    if (Put(part, s, at, 0, -1)) { count++; placed?.Add(new Coordinate(s, at)); }
+                    if (Put(part, s, at, 0, face)) { count++; placed?.Add(new Coordinate(s, at)); }
                 }
             }
             return count > 0 ? depth : 0;
@@ -262,6 +305,10 @@ public static partial class OpenSpaceLayout
         Geometry RoadArea()
         {
             if (!Roads) return null;
+            // Scattering asks for the roads once per region, so the area is kept while the roads stay as they are.
+            double key = spineEnd;
+            foreach (double t in crossRoads) key = key * 31 + t;
+            if (roadArea != null && roadKey == key) return roadArea;
             double half = FacilityRoad * .5;
             var parts = new List<Geometry> { Rect(GateS - half, -.5, GateS + half, Math.Max(spineEnd, FacilityRoad)) };
             foreach (double t in crossRoads) parts.Add(Rect(Env.MinX - Edge + 1, t, Env.MaxX + Edge - 1, t + FacilityRoad));
@@ -269,7 +316,8 @@ public static partial class OpenSpaceLayout
                 parts.Add(Rect(RingS - half, crossRoads[0], RingS + half, crossRoads[crossRoads.Count - 1] + FacilityRoad));
             // Dilating and eroding rounds the inside corners where roads meet.
             Geometry road = OverlayNGRobust.Union(parts).Buffer(half, Round()).Buffer(-half, Round());
-            return And(road, Union(Site.Buffer(-1), And(Site, Rect(GateS - half, -.5, GateS + half, 2))));
+            roadKey = key;
+            return roadArea = And(road, Union(Site.Buffer(-1), And(Site, Rect(GateS - half, -.5, GateS + half, 2))));
         }
 
         /// <summary>The numbered parts of a series present in the model folder, each with an equal part of share.</summary>
@@ -343,8 +391,11 @@ public static partial class OpenSpaceLayout
     /// <summary>Width of the strip along the site edge that units keep out of (m): wider on larger sites.</summary>
     static double FacilityEdge(Geometry site) => Math.Max(.6, Math.Min(2.0, Math.Sqrt(site.Area) * .03));
 
-    /// <summary>depth limits where units may stand to that far in from the road-facing edge; roads still span the whole site.</summary>
-    static FacilityYard OpenYard(Plan p, uint seed, IReadOnlyDictionary<string, Vector2> sizes, bool ring = false, double depth = double.NaN)
+    /// <summary>
+    /// depth limits where units may stand to that far in from the road-facing edge; roads still span the whole site.
+    /// roads false leaves the service roads out even where the site has room for them.
+    /// </summary>
+    static FacilityYard OpenYard(Plan p, uint seed, IReadOnlyDictionary<string, Vector2> sizes, bool ring = false, double depth = double.NaN, bool roads = true)
     {
         if (sizes == null || sizes.Count == 0) return null;
         Frame f = FacilityFrame(p, seed);
@@ -356,7 +407,7 @@ public static partial class OpenSpaceLayout
         var env = inner.EnvelopeInternal;
         double halfFront = Vector2.Distance(p.Polygon[0], p.Polygon[1]) * .5;
         var yard = new FacilityYard { Plan = p, F = f, Sizes = sizes, Site = site, Env = env, Edge = edge, Field = inner,
-            Roads = env.Width >= 24 && env.Height >= 24 && halfFront * 2 >= FacilityRoad + 2 * edge + 2 };
+            Roads = roads && env.Width >= 24 && env.Height >= 24 && halfFront * 2 >= FacilityRoad + 2 * edge + 2 };
         if (!double.IsNaN(depth)) yard.Field = And(yard.Field, Rect(env.MinX - 1, env.MinY - 1, env.MaxX + 1, depth));
         if (yard.Roads)
         {

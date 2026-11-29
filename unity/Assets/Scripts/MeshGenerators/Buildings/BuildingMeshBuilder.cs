@@ -199,6 +199,11 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
             case Constants.MODEL_QUARRY:
             case Constants.MODEL_GAS_STATION:
             case Constants.MODEL_HUTS:
+            case Constants.MODEL_THERMAL_PLANT:
+            case Constants.MODEL_NUCLEAR_PLANT:
+            case Constants.MODEL_STEEL_WORKS:
+            case Constants.MODEL_CHEMICAL_PLANT:
+            case Constants.MODEL_CONCRETE_PLANT:
                 using (openSpaceMarker.Auto())
                     result = openSpaceGenerator.Generate(buildingData, isDynamic);
                 break;
