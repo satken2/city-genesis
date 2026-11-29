@@ -6,6 +6,7 @@ public sealed class LoadingDust : MaskableGraphic
 {
     private const int ParticleCount = 84;
     private const float Diagonal = .7071068f;
+    private static readonly Color DimColor = new Color(.48f, .48f, .48f, .18f);
     private static readonly Vector2[] Directions =
     {
         Vector2.right, new Vector2(Diagonal, Diagonal),
@@ -85,22 +86,21 @@ public sealed class LoadingDust : MaskableGraphic
                                      rect.yMin + rect.height * height);
 
             float pulse = .5f + .5f * Mathf.Sin(time * particle.TwinkleSpeed + particle.Phase);
-            float opacity = fade * Mathf.Lerp(.28f, .90f, pulse * pulse);
-            float glint = Mathf.InverseLerp(.88f, 1f, pulse) * Mathf.InverseLerp(2.8f, 4f, particle.Radius);
-            AddParticle(mesh, center, particle.Radius * scale, opacity, glint);
+            Color tint = Color.Lerp(DimColor, Color.white, pulse * pulse);
+            tint.a *= fade;
+            AddParticle(mesh, center, particle.Radius * scale, tint);
         }
     }
 
-    private static void AddParticle(VertexHelper mesh, Vector2 center, float radius, float opacity, float glint)
+    private static void AddParticle(VertexHelper mesh, Vector2 center, float radius, Color tint)
     {
         int start = mesh.currentVertCount;
-        mesh.AddVert(center, new Color(1f, .94f, .82f, opacity), Vector2.zero);
+        mesh.AddVert(center, tint, Vector2.zero);
 
-        Color edge = new Color(1f, .80f, .55f, 0f);
+        tint.a = 0f;
         for (int i = 0; i < Directions.Length; i++)
         {
-            float reach = Mathf.Lerp(1f, i % 2 == 0 ? 1.9f : .55f, glint);
-            mesh.AddVert(center + Directions[i] * (radius * reach), edge, Vector2.zero);
+            mesh.AddVert(center + Directions[i] * radius, tint, Vector2.zero);
             mesh.AddTriangle(start, start + 1 + i, start + 1 + (i + 1) % Directions.Length);
         }
     }
