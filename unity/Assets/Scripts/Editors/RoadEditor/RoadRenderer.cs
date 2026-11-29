@@ -14,6 +14,11 @@ public partial class RoadRenderer : MonoBehaviour
     private Material previewMaterial;
     private GameObject currentPreviewObject;
 
+    // プレビュー中の地形追従設定(-1=既定/0=非追従/1=追従)と、全アンカーが地表の追従パスか。
+    // GroundedPreview が null のときは点列から判定する従来互換の挙動を使う。
+    public int FollowTerrain = Constants.VALUE_NONE;
+    public bool? GroundedPreview;
+
     // Most recently generated preview geometry and parameters.
     // Used to detect duplicates and avoid destruction/regeneration when called again with identical geometry.
     private List<Vector3> lastPreviewPoints;
@@ -23,6 +28,8 @@ public partial class RoadRenderer : MonoBehaviour
     private int lastPlatformSide;
     private string lastHouseEnds;
     private string lastPassageMode;
+    private int lastFollowTerrain = Constants.VALUE_NONE;
+    private bool? lastGroundedPreview;
 
     private void OnGUI()
     {
@@ -108,6 +115,7 @@ public partial class RoadRenderer : MonoBehaviour
             lastPathType == pathType && lastPathSubtype == pathSubtype &&
             lastCurved == curved &&
             lastPlatformSide == platformSide && lastHouseEnds == houseEnds && lastPassageMode == passageMode &&
+            lastFollowTerrain == FollowTerrain && lastGroundedPreview == GroundedPreview &&
             OffsetsApproximatelyEqual(lastLateralOffsets, lateralOffsets) &&
             IntArraysEqual(lastTravelDirections, travelDirections) &&
             PointsApproximatelyEqual(lastPreviewPoints, subdividePoints))
@@ -157,6 +165,8 @@ public partial class RoadRenderer : MonoBehaviour
         lastPlatformSide = platformSide;
         lastHouseEnds = houseEnds;
         lastPassageMode = passageMode;
+        lastFollowTerrain = FollowTerrain;
+        lastGroundedPreview = GroundedPreview;
         lastLateralOffsets = lateralOffsets != null ? (float[])lateralOffsets.Clone() : null;
         lastTravelDirections = travelDirections != null ? (int[])travelDirections.Clone() : null;
         lastProfiles = profiles;
@@ -175,7 +185,7 @@ public partial class RoadRenderer : MonoBehaviour
     /// </summary>
     private void GenerateComponentPreview(List<Vector3> componentPoints, List<Vector3> anchorLine, int pathType, int pathSubtype, bool curved, int platformSide, int travelDirection, Material previewMaterial, GameObject parent, string houseEnds, bool designed = false, string passageMode = "elevated", int componentIndex = 0)
     {
-        PathSummary tempPathData = BuildPreviewSummary(componentPoints, anchorLine, pathType, pathSubtype, curved, platformSide, travelDirection, houseEnds, designed, passageMode);
+        PathSummary tempPathData = BuildPreviewSummary(componentPoints, anchorLine, pathType, pathSubtype, curved, platformSide, travelDirection, houseEnds, designed, passageMode, FollowTerrain, GroundedPreview);
         // Give each track a unique negative path_id matching its provisional registration (RegisterPreviewTracks).
         tempPathData.path_id = PreviewPathId(componentIndex, pathType);
         PathMeshResult meshResult = PathMeshFactory.GeneratePathMesh(tempPathData, ToDrawPoints(componentPoints, pathSubtype));
@@ -249,14 +259,17 @@ public partial class RoadRenderer : MonoBehaviour
     /// Waypoints are the interior points of anchorLine (the line's anchors); componentPoints are the drawn points.
     /// Tracks retain endpoint directions as endpoint controls even on curves, for node direction checks (junction S-curves and plateless straight connections).
     /// </summary>
-    private static PathSummary BuildPreviewSummary(List<Vector3> componentPoints, List<Vector3> anchorLine, int pathType, int pathSubtype, bool curved, int platformSide, int travelDirection, string houseEnds, bool designed, string passageMode)
+    private static PathSummary BuildPreviewSummary(List<Vector3> componentPoints, List<Vector3> anchorLine, int pathType, int pathSubtype, bool curved, int platformSide, int travelDirection, string houseEnds, bool designed, string passageMode, int followTerrain = Constants.VALUE_NONE, bool? groundedPreview = null)
     {
         Vector3 startPos = componentPoints[0];
         Vector3 endPos = componentPoints[componentPoints.Count - 1];
         float startGroundY = Utils.GetPathSurfaceHeight(startPos);
         float endGroundY = Utils.GetPathSurfaceHeight(endPos);
-        float startRelY = startPos.y - startGroundY;
-        float endRelY = endPos.y - endGroundY;
+        float baseHeight = PathManager.GetPathBaseHeight(pathSubtype);
+        // 地表追従の盛土プレビューでは、造成後の路面高と元地形の差を高架アンカー高さと誤認しないよう基準高を保つ。
+        bool forceGround = groundedPreview == true;
+        float startRelY = forceGround ? baseHeight : startPos.y - startGroundY;
+        float endRelY = forceGround ? baseHeight : endPos.y - endGroundY;
 
         List<object> waypointsList = new List<object>();
         if (!curved)
@@ -265,11 +278,17 @@ public partial class RoadRenderer : MonoBehaviour
             {
                 Vector3 wpPos = anchorLine[i];
                 float wpGroundY = Utils.GetPathSurfaceHeight(wpPos);
-                float wpRelY = wpPos.y - wpGroundY;
+                float wpRelY = forceGround ? baseHeight : wpPos.y - wpGroundY;
                 // GetWaypointList reads only {position:[x,relY,z]} dictionaries (raw arrays are silently discarded).
                 waypointsList.Add(new Dictionary<string, object> { ["position"] = new List<object> { (object)wpPos.x, (object)wpRelY, (object)wpPos.z } });
             }
         }
+
+        // 追従の地上パスは設計縦断の有無によらず follow_terrain を保持し、橋パーツ・橋脚を出さない。
+        // 非地上パスは曲線で中間アンカーだけ浮く場合もあるため 0(非追従) として高架・地下描画を維持する。
+        int resolvedFollowTerrain = groundedPreview.HasValue
+            ? (groundedPreview.Value ? followTerrain : 0)
+            : (designed ? 0 : followTerrain);
 
         PathSummary tempPathData = new PathSummary
         {
@@ -283,7 +302,7 @@ public partial class RoadRenderer : MonoBehaviour
             house_ends = houseEnds,
             passage_mode = passageMode,
             travel_direction = travelDirection,
-            follow_terrain = Constants.VALUE_NONE, // Explicitly mark unset because the int default 0 means non-following.
+            follow_terrain = resolvedFollowTerrain,
             start_point = new List<object> { (object)startPos.x, (object)startRelY, (object)startPos.z },
             end_point = new List<object> { (object)endPos.x, (object)endRelY, (object)endPos.z }
         };
@@ -297,7 +316,6 @@ public partial class RoadRenderer : MonoBehaviour
         if (designed)
         {
             // Prevent the generator from reprojecting post-earthworks design samples onto raw terrain.
-            tempPathData.follow_terrain = 0;
             tempPathData.station_grade_profile = new List<object>();
             foreach (var p in componentPoints)
                 tempPathData.station_grade_profile.Add(new List<object> { p.x, p.y, p.z });
@@ -325,7 +343,7 @@ public partial class RoadRenderer : MonoBehaviour
             ClearPreviewTracks();
             return;
         }
-        int hash = PreviewInputHash(centerPoints, pathSubtype, curved, platformSide, lateralOffsets, travelDirections, excludedPathId, profiles);
+        int hash = PreviewInputHash(centerPoints, pathSubtype, curved, platformSide, lateralOffsets, travelDirections, excludedPathId, profiles, FollowTerrain, GroundedPreview);
         if (registeredPreviewTracks && hash == registeredPreviewHash) return;
 
         int count = profiles != null ? profiles.Count : lateralOffsets != null && lateralOffsets.Length > 0 ? lateralOffsets.Length : 1;
@@ -338,7 +356,7 @@ public partial class RoadRenderer : MonoBehaviour
             List<Vector3> component = profiles != null ? profiles[i] : anchorLine;
             if (component == null || component.Count < 2) continue;
             int direction = travelDirections != null && i < travelDirections.Length ? travelDirections[i] : Constants.DIR_BOTH;
-            PathSummary summary = BuildPreviewSummary(component, anchorLine, pathType, pathSubtype, curved, platformSide, direction, houseEnds, profiles != null, passageMode);
+            PathSummary summary = BuildPreviewSummary(component, anchorLine, pathType, pathSubtype, curved, platformSide, direction, houseEnds, profiles != null, passageMode, FollowTerrain, GroundedPreview);
             summary.path_id = PreviewPathId(i, pathType);
             summaries.Add(summary);
             drawPoints.Add(ToDrawPoints(component, pathSubtype));
@@ -359,10 +377,11 @@ public partial class RoadRenderer : MonoBehaviour
         PreviewTrackSink?.Invoke(null, null, 0);
     }
 
-    private static int PreviewInputHash(List<Vector3> points, int variant, bool curved, int platformSide, float[] offsets, int[] directions, int excluded, List<List<Vector3>> profiles)
+    private static int PreviewInputHash(List<Vector3> points, int variant, bool curved, int platformSide, float[] offsets, int[] directions, int excluded, List<List<Vector3>> profiles, int followTerrain, bool? groundedPreview)
     {
         var hash = new System.HashCode();
         hash.Add(variant); hash.Add(curved); hash.Add(platformSide); hash.Add(excluded);
+        hash.Add(followTerrain); hash.Add(groundedPreview);
         hash.Add(points.Count);
         foreach (var p in points) { hash.Add(Mathf.RoundToInt(p.x * 10f)); hash.Add(Mathf.RoundToInt(p.y * 10f)); hash.Add(Mathf.RoundToInt(p.z * 10f)); }
         if (offsets != null) foreach (float o in offsets) hash.Add(Mathf.RoundToInt(o * 100f));

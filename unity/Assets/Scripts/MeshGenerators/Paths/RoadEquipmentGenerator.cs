@@ -52,7 +52,7 @@ public static class RoadEquipmentGenerator
         var structureClear = new List<Vector2>();
         foreach (var tunnel in PathTunnelParts.Ranges(spline, path))
             structureClear.Add(new Vector2((float)tunnel.From * length, (float)tunnel.To * length));
-        if (master.height_editable == true && !PathManager.LiesOnTerrain(path))
+        if (master.height_editable == true && !PathManager.IsGroundedPath(path))
         {
             float baseHeight = master.base_height.GetValueOrDefault();
             int samples = Mathf.Max(2, Mathf.CeilToInt(length / PathManager.TERRAIN_SAMPLE_INTERVAL) + 1);

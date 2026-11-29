@@ -425,9 +425,9 @@ public partial class RoadPlanManager
                 if (river == null) continue;
                 float terrainY = Utils.GetGroundHeight(new Vector3(x, 0f, z));
                 float roadY = seg.HeightAt(t, terrainY);
-                if (terrainY - roadY > clearance) continue; // Fully buried tunnel
+                if (!seg.follows && terrainY - roadY > clearance) continue; // Fully buried tunnel
                 float waterY = river.WaterLevelAt(x, z);
-                if (roadY >= waterY + Constants.WATER_BRIDGE_MIN_CLEARANCE) continue; // Bridge
+                if (!seg.follows && roadY >= waterY + Constants.WATER_BRIDGE_MIN_CLEARANCE) continue; // Bridge
                 if (!byRiver.TryGetValue(river, out var list))
                 {
                     list = new List<Vector3>();
@@ -497,8 +497,8 @@ public partial class RoadPlanManager
                 float terrainY = Utils.GetGroundHeight(new Vector3(x, 0f, z));
                 if (!Utils.IsOnWater(x, z, terrainY, out float waterY)) continue;
                 float roadY = seg.HeightAt(t, waterY);
-                if (terrainY - roadY > clearance) continue; // Fully buried tunnel
-                if (roadY >= waterY + Constants.WATER_BRIDGE_MIN_CLEARANCE) continue; // Bridge
+                if (!seg.follows && terrainY - roadY > clearance) continue; // Fully buried tunnel
+                if (!seg.follows && roadY >= waterY + Constants.WATER_BRIDGE_MIN_CLEARANCE) continue; // Bridge
                 float half = 0.5f / steps;
                 violations.Add((RoadPoint(seg, Mathf.Max(0f, t - half)), RoadPoint(seg, Mathf.Min(1f, t + half))));
             }

@@ -483,6 +483,7 @@ public partial class RoadPlanManager : MonoBehaviour
     /// </summary>
     public void InitializeRoadPlacement(int? existingPathId = null, float? initialHeight = null, float? initialEmbankment = null, bool? initialCurved = null, int? initialFollowTerrain = null)
     {
+        earthworkPreview?.Clear();
         routeUndoPoints = null;
         ResetParallelSnap();
         hasRawSnapPosition = false;

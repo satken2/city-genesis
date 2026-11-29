@@ -246,6 +246,7 @@ public class RoadPath : IPathMeshGenerator
             float startRelY = (startList != null && startList.Count >= 3) ? startList[1] : 0f;
             float endRelY = (endList != null && endList.Count >= 3) ? endList[1] : 0f;
             bool followTerrain = PathManager.GetPathFollowTerrain(pathData)
+                && (pathData.station_grade_profile == null || pathData.station_grade_profile.Count < 2)
                 && startRelY == baseHeight && endRelY == baseHeight;
             points = PathManager.SubdividePointsWithTerrain(points, PathManager.TERRAIN_SAMPLE_INTERVAL, followTerrain);
         }
@@ -1216,9 +1217,11 @@ public class RoadPath : IPathMeshGenerator
 
         // Variants providing body_elevated (unified streets) switch deck/median/parapet rendering by above-terrain intervals,
         // matching TrackPath: ground and underground sections use standard body without parapets, elevated sections use bridge parts.
+        // 地形追従の地表パスは造成（盛土・切土）で地面と一体になるため、造成前のプレビューや計画中でも高架パーツにしない。
+        bool grounded = PathManager.IsGroundedPath(pathData);
         bool hasElevatedBody = ModelManager.Instance != null && ModelManager.Instance.GetModel($"{variantBase}/body_elevated", true) != null;
         List<TrackCorridorInfo.PercentRange> elevatedRanges = hasElevatedBody
-            ? TrackPath.GetElevatedPercentRanges(controlPoints, baseHeight)
+            ? (grounded ? new List<TrackCorridorInfo.PercentRange>() : TrackPath.GetElevatedPercentRanges(controlPoints, baseHeight))
             : null;
         List<TrackCorridorInfo.PercentRange> groundRanges = hasElevatedBody
             ? TrackPath.ComplementRanges(elevatedRanges)
@@ -1448,7 +1451,7 @@ public class RoadPath : IPathMeshGenerator
         // PlacePillar skips points at or below ground, so mixed elevated/underground paths place piers only on elevated spans.
         // Skip entirely for terrain-following ground paths with no base_height clearance.
         if (heightEditable && pillarSpacing.HasValue && pillarSpacing.Value > 0
-            && (baseHeight > 0f || !PathManager.LiesOnTerrain(pathData)))
+            && (baseHeight > 0f || !grounded))
         {
             UnityLog.If(LocalConstants.UNITY_LOG_ROAD, () => $"[RoadPath] 柱: spacing={pillarSpacing.Value}m, base_height={baseHeight}m で配置開始");
             // At direct main-line continuations, only one connected path places join piers.

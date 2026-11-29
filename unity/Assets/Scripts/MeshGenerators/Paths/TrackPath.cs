@@ -563,7 +563,11 @@ public class TrackPath : IPathMeshGenerator
         // Surface/elevated/underground status follows anchor heights, not variants; select girder/slab-track/parapet
         // rendering by above-terrain percent intervals. Surface sections (including cuttings) use standard parts;
         // elevated sections use `{part}_elevated`, falling back to standard.
-        List<TrackCorridorInfo.PercentRange> elevatedRanges = GetElevatedPercentRanges(points, baseHeight);
+        // 地形追従の地表パスは造成で地面と一体になるため、造成前のプレビューや計画中でも高架パーツにしない。
+        bool grounded = PathManager.IsGroundedPath(pathData);
+        List<TrackCorridorInfo.PercentRange> elevatedRanges = grounded
+            ? new List<TrackCorridorInfo.PercentRange>()
+            : GetElevatedPercentRanges(points, baseHeight);
         List<TrackCorridorInfo.PercentRange> groundRanges = ComplementRanges(elevatedRanges);
 
         // S joins (TrackEndTransition). Exterior parts shift by outer-track displacement; beds/girders/arches resize accordingly.
@@ -751,7 +755,8 @@ public class TrackPath : IPathMeshGenerator
         }
 
         // Elevated piers share road logic; PlacePillar skips points at or below ground, so mixed elevated/underground paths only support elevated spans.
-        if (!constructionOnly && heightEditable && pillarSpacing.HasValue && pillarSpacing.Value > 0f)
+        if (!constructionOnly && heightEditable && pillarSpacing.HasValue && pillarSpacing.Value > 0f
+            && (baseHeight > 0f || !grounded))
         {
             // Only one of directly joined paths places endpoint piers at plate-free straight joins.
             RoadEndJoin startJoin = RoadAdjacency.EndJoin(pathData, true), endJoin = RoadAdjacency.EndJoin(pathData, false);

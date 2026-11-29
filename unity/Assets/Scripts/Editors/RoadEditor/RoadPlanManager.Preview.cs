@@ -62,10 +62,29 @@ public partial class RoadPlanManager
     /// Segment structure: P0[i].control_out → P1[i+1].control_in → P1[i+1].position
     /// Uses linear interpolation without controls.
     /// </summary>
+    private bool IsGroundedPreview()
+    {
+        if (!EffectiveFollowTerrain()) return false;
+        float baseHeight = PathManager.GetPathBaseHeight(PathSubtype);
+        foreach (var pt in points)
+        {
+            float relY = pt.position.y - Utils.GetPathSurfaceHeight(pt.position);
+            if (Mathf.Abs(relY - baseHeight) > RoadShapeGeometry.GroundSpanTolerance) return false;
+        }
+        if (phase == RoadEditorPhase.Placing && points.Count > 0)
+        {
+            var hover = GetHoverPoint();
+            float relY = hover.position.y - Utils.GetPathSurfaceHeight(hover.position);
+            if (Mathf.Abs(relY - baseHeight) > RoadShapeGeometry.GroundSpanTolerance) return false;
+        }
+        return true;
+    }
+
     private void Update3DPreview()
     {
         if (IsGridBuild)
         {
+            earthworkPreview?.Clear();
             UpdateGridPreview();
             return;
         }
@@ -73,6 +92,9 @@ public partial class RoadPlanManager
         // Recalculate warnings from the same geometry when the expected completed profile arrives asynchronously.
         cachedAlignmentViolations = null;
         if (roadRenderer == null) return;
+
+        roadRenderer.FollowTerrain = PathFollowTerrainOverride;
+        roadRenderer.GroundedPreview = IsGroundedPreview();
 
         // After input stops, use post-earthworks elevations for the whole path. Continue lightweight local display while fetching/dragging.
         var profiles = earthworkPreview?.PathProfiles;

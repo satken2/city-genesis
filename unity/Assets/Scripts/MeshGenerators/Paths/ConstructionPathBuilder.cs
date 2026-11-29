@@ -158,8 +158,11 @@ public static class ConstructionPathBuilder
             else
             {
                 // Variants with body_elevated switch deck and parapet rendering by above-terrain intervals as when completed.
+                bool grounded = PathManager.IsGroundedPath(path);
                 bool hasElevatedBody = ModelManager.Instance != null && ModelManager.Instance.GetModel(variant + "/body_elevated", true) != null;
-                List<TrackCorridorInfo.PercentRange> elevatedRanges = hasElevatedBody ? TrackPath.GetElevatedPercentRanges(run, baseHeight) : null;
+                List<TrackCorridorInfo.PercentRange> elevatedRanges = hasElevatedBody
+                    ? (grounded ? new List<TrackCorridorInfo.PercentRange>() : TrackPath.GetElevatedPercentRanges(run, baseHeight))
+                    : null;
                 List<TrackCorridorInfo.PercentRange> groundRanges = hasElevatedBody ? TrackPath.ComplementRanges(elevatedRanges) : null;
                 bool isRoadSurface = baseHeight <= 0f && path.path_type != Constants.PATH_WATER;
                 GameObject body = null;

@@ -2754,6 +2754,24 @@ public partial class PathManager : BaseApiDataManager
     }
 
     /// <summary>
+    /// パス全体が地形追従の地表パス（盛土・切土の造成対象）か。
+    /// コアの geo_path_depth.path_is_grounded と同一定義で、保存縦断(station_grade_profile)の有無には依らない。
+    /// 造成前のプレビューや計画中でも、盛土対象の地表パスを高架・橋として描かないために使う。
+    /// </summary>
+    public static bool IsGroundedPath(PathSummary path)
+    {
+        if (path == null || !GetPathFollowTerrain(path)) return false;
+        float baseHeight = GetPathBaseHeight(path.path_variant);
+        var start = path.GetStartPointList();
+        var end = path.GetEndPointList();
+        float startY = start != null && start.Count >= 3 ? start[1] : 0f;
+        float endY = end != null && end.Count >= 3 ? end[1] : 0f;
+        if (Mathf.Abs(startY - baseHeight) > 0.01f || Mathf.Abs(endY - baseHeight) > 0.01f) return false;
+        var waypoints = path.GetWaypointList();
+        return waypoints == null || waypoints.TrueForAll(wp => Mathf.Abs(wp.GetRelativeHeight() - baseHeight) <= 0.01f);
+    }
+
+    /// <summary>
     /// Whether the path has at least one span lying on terrain (terrain-following with both span endpoints at base_height).
     /// Mirrors backend geo_path_depth.path_has_grounded_span.
     /// </summary>
@@ -2787,7 +2805,7 @@ public partial class PathManager : BaseApiDataManager
     /// </summary>
     public List<TrackCorridorInfo.PercentRange> GetFarElevatedRanges(PathSummary path)
     {
-        if (LiesOnTerrain(path) || !PathFarModel.HasElevatedLook(path.path_variant, path.appearance, path.width)) return null;
+        if (IsGroundedPath(path) || !PathFarModel.HasElevatedLook(path.path_variant, path.appearance, path.width)) return null;
         List<Vector3> points = CalculatePathPoints(path);
         if (points.Count < 2) return null;
         return TrackPath.GetElevatedPercentRanges(TrackPath.RenderPoints(path, points), GetPathBaseHeight(path.path_variant));
@@ -5185,7 +5203,7 @@ public partial class PathManager : BaseApiDataManager
     /// <summary>Whether this path can pass above other paths (not lying strictly on terrain, and variant permits leaving ground).</summary>
     private static bool CanLeaveGround(PathSummary path)
     {
-        if (LiesOnTerrain(path)) return false;
+        if (IsGroundedPath(path)) return false;
         var master = MasterDataStore.Instance?.GetPathMaster(path.path_variant);
         return master != null && (master.height_editable == true || master.follow_terrain == false);
     }

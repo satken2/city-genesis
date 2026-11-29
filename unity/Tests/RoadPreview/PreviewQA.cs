@@ -94,7 +94,8 @@ public static class PreviewQA
             CheckMaxSpan(asm, item);
             CheckSeaLakeCrossings(asm);
             CheckPowerLinePreview(asm, renderer);
-            File.WriteAllText(result, "PASS: 100 preview updates; shared render, elevation and saved geometry; hidden controls and endpoint snaps; height and embankment preview updates; alignment curves, grades and controls; route proposal apply, undo, fixed endpoints, stale revisions, generated-point promotion and editing phase; sea and lake crossings; base_height power line preview height and waypoint pass-through; rebuild width clearance and material colors.");
+            CheckGroundedAndEarthworkPreview(asm);
+            File.WriteAllText(result, "PASS: 100 preview updates; shared render, elevation and saved geometry; hidden controls and endpoint snaps; height and embankment preview updates; alignment curves, grades and controls; route proposal apply, undo, fixed endpoints, stale revisions, generated-point promotion and editing phase; sea and lake crossings; base_height power line preview height and waypoint pass-through; grounded path preview and 3D earthwork overlay; rebuild width clearance and material colors.");
             EditorApplication.Exit(0);
         }
         catch (Exception ex)
@@ -106,6 +107,19 @@ public static class PreviewQA
     private static void Require(bool condition, string message)
     {
         if (!condition) throw new Exception(message);
+    }
+
+    private static object GetMember(Type type, object instance, string name)
+    {
+        var field = type.GetField(name);
+        return field != null ? field.GetValue(instance) : type.GetProperty(name).GetValue(instance);
+    }
+
+    private static void SetMember(Type type, object instance, string name, object value)
+    {
+        var field = type.GetField(name);
+        if (field != null) field.SetValue(instance, value);
+        else type.GetProperty(name).SetValue(instance, value);
     }
 
     private static void CheckRebuildPreview(Assembly asm)
@@ -213,12 +227,12 @@ public static class PreviewQA
         Require(movingPoints.Exists(p => p.x < -0.1f), "Preceding span did not bend toward hover tangent");
         Require(movingPoints.Exists(p => p.z > 120 && Math.Abs(p.x - 2 * (p.z - 120)) > 0.1f), "Hover span is still a straight chord");
         Require(movingPoints[movingPoints.Count - 1] == curveSamples[103], "Curve missed hover endpoint");
-        Require(pointType.GetField("control_in").GetValue(anchors[6]) == null, "Hover changed saved controls");
+        Require(GetMember(pointType, anchors[6], "control_in") == null, "Hover changed saved controls");
         curveSamples[103] += Vector3.right * 10;
         update.Invoke(manager, new object[] { curveSamples });
         Require(prefix == (GameObject)previewField.GetValue(sections.GetValue(0)), "Bezier hover rebuilt stable detail");
         type.GetMethod("RecomputeAllControlPoints", flags).Invoke(manager, new object[] { false });
-        Require(pointType.GetField("control_in").GetValue(anchors[6]) != null, "Placed waypoint has no incoming control");
+        Require(GetMember(pointType, anchors[6], "control_in") != null, "Placed waypoint has no incoming control");
     }
     private static void CheckAlignment(Assembly asm, object master)
     {
@@ -256,8 +270,8 @@ public static class PreviewQA
             Clear(true);
             var a = Add(new Vector3(0, 6, 0), "Start");
             var b = Add(new Vector3(1000 * scale, 6, 100 * scale), "End");
-            pt.GetField("control_out").SetValue(a, new Vector3(1000f / 3 * scale, 6, 0));
-            pt.GetField("control_in").SetValue(b, new Vector3(2000f / 3 * scale, 6, 100 * scale));
+            SetMember(pt, a, "control_out", new Vector3(1000f / 3 * scale, 6, 0));
+            SetMember(pt, b, "control_in", new Vector3(2000f / 3 * scale, 6, 100 * scale));
             anchors[0] = a;
             anchors[1] = b;
         }
@@ -275,11 +289,11 @@ public static class PreviewQA
             for (int i = 0; i < anchors.Count; i++)
             {
                 var a = anchors[i];
-                pt.GetField("position").SetValue(a, (Vector3)pt.GetField("position").GetValue(a) + shift);
+                SetMember(pt, a, "position", (Vector3)GetMember(pt, a, "position") + shift);
                 foreach (string key in new[] { "control_in", "control_out" })
                 {
-                    var c = pt.GetField(key).GetValue(a);
-                    if (c != null) pt.GetField(key).SetValue(a, (Vector3)c + shift);
+                    var c = GetMember(pt, a, key);
+                    if (c != null) SetMember(pt, a, key, (Vector3)c + shift);
                 }
                 anchors[i] = a;
             }
@@ -368,11 +382,11 @@ public static class PreviewQA
         var anchors = (IList)type.GetField("points", flags).GetValue(manager);
         void Add(Vector3 position, string name) => anchors.Add(Activator.CreateInstance(pt, position, Enum.Parse(role, name)));
         object Call(string name, params object[] args) => type.GetMethod(name, flags).Invoke(manager, args);
-        Vector3 Get(int index, string field) => (Vector3)pt.GetField(field).GetValue(anchors[index]);
+        Vector3 Get(int index, string field) => (Vector3)GetMember(pt, anchors[index], field);
         void Set(int index, string field, object value)
         {
             object point = anchors[index];
-            pt.GetField(field).SetValue(point, value);
+            SetMember(pt, point, field, value);
             anchors[index] = point;
         }
         float Grade(Vector3 from, Vector3 to) => (to.y - from.y) / new Vector2(to.x - from.x, to.z - from.z).magnitude;
@@ -440,16 +454,16 @@ public static class PreviewQA
         void Point(int i, string name, object value)
         {
             object point = anchors[i];
-            pt.GetField(name).SetValue(point, value);
+            SetMember(pt, point, name, value);
             anchors[i] = point;
         }
         void Add(Vector3 position, string name) => anchors.Add(Activator.CreateInstance(pt, position, Enum.Parse(role, name)));
-        Vector3 Position(int i) => (Vector3)pt.GetField("position").GetValue(anchors[i]);
+        Vector3 Position(int i) => (Vector3)GetMember(pt, anchors[i], "position");
         float SegmentHeight(object segment, string name) => (float)segment.GetType().GetField(name).GetValue(segment);
         List<object> Coordinates(Vector3 position) => new List<object> { position.x, position.y - Ground(position), position.z };
         List<object> Control(int i, string name)
         {
-            Vector3 value = (Vector3)pt.GetField(name).GetValue(anchors[i]);
+            Vector3 value = (Vector3)GetMember(pt, anchors[i], name);
             return new List<object> { value.x, value.y - Ground(Position(i)), value.z };
         }
         object oldEditable = master.GetType().GetField("height_editable").GetValue(master);
@@ -568,7 +582,7 @@ public static class PreviewQA
         var anchors = (IList)type.GetField("points", flags).GetValue(manager);
         object Call(string name, params object[] args) => type.GetMethod(name, flags).Invoke(manager, args);
         void Add(Vector3 p, string role) => anchors.Add(Activator.CreateInstance(pointType, p, Enum.Parse(roleType, role)));
-        Vector3 Get(int i, string field) => (Vector3)pointType.GetField(field).GetValue(anchors[i]);
+        Vector3 Get(int i, string field) => (Vector3)GetMember(pointType, anchors[i], field);
         var snapType = asm.GetType("TerrainInputHandler");
         var snapFlag = snapType.GetField("EnableStraightLineSnapping");
         bool oldSnap = (bool)snapFlag.GetValue(null);
@@ -652,6 +666,11 @@ public static class PreviewQA
         Set("phase", Enum.Parse(asm.GetType("RoadEditorPhase"), "Editing"));
         try
         {
+            var initialHeights = new float[65, 65];
+            for (int z = 0; z < 65; z++)
+            for (int x = 0; x < 65; x++) initialHeights[z, x] = 0.2f;
+            data.SetHeights(0, 0, initialHeights);
+            Invalidate();
             foreach (bool curved in new[] { false, true })
             foreach (bool follows in new[] { false, true })
             foreach (float slope in new[] { 0f, 0.02f, 0.04f, 0.045f, 0.05f, 0.07f })
@@ -663,8 +682,8 @@ public static class PreviewQA
                 var b = new Vector3(400, 60 + 400 * slope, 100);
                 var start = Activator.CreateInstance(pt, a, Enum.Parse(role, "Start"));
                 var end = Activator.CreateInstance(pt, b, Enum.Parse(role, "End"));
-                pt.GetField("control_out").SetValue(start, Vector3.Lerp(a, b, 1f / 3));
-                pt.GetField("control_in").SetValue(end, Vector3.Lerp(a, b, 2f / 3));
+                SetMember(pt, start, "control_out", Vector3.Lerp(a, b, 1f / 3));
+                SetMember(pt, end, "control_in", Vector3.Lerp(a, b, 2f / 3));
                 anchors.Add(start);
                 anchors.Add(end);
                 List<Vector3> baseline = null;
@@ -856,7 +875,7 @@ public static class PreviewQA
             Require(points.Count == 3, "Proposal was not applied");
             Require((bool)pointType.GetField("proposalGenerated").GetValue(points[1]), "Generated point lost provenance");
             Require((bool)pointType.GetField("control_out_manual").GetValue(points[0]), "Optimizer controls will be overwritten");
-            Require(((Vector3)pointType.GetField("control_out").GetValue(points[0])).y == 11, "Proposal control height changed");
+            Require(((Vector3)GetMember(pointType, points[0], "control_out")).y == 11, "Proposal control height changed");
             Require((bool)pointType.GetField("control_height_manual").GetValue(points[0]), "Proposal control height is not fixed");
             Command("undo_route", before);
             Require(points.Count == 3, "Stale undo changed shape");
@@ -871,7 +890,7 @@ public static class PreviewQA
             Require(points.Count == 3, "Undo erased a later manual edit");
             phase.SetValue(manager, Enum.Parse(phase.FieldType, "Placing"));
             Command("apply_route", Revision(), json);
-            Require(((Vector3)pointType.GetField("position").GetValue(points[1])).y == 13, "Proposal applied in placing phase");
+            Require(((Vector3)GetMember(pointType, points[1], "position")).y == 13, "Proposal applied in placing phase");
         }
         finally { UnityEngine.Object.DestroyImmediate(manager.gameObject); }
     }
@@ -899,9 +918,12 @@ public static class PreviewQA
         var utils = asm.GetType("Utils");
         var terrainManagerType = asm.GetType("TerrainManager");
         var terrainManager = new GameObject("SeaLakeTerrainManager").AddComponent(terrainManagerType);
-        utils.GetMethod("RegisterTerrainManager").Invoke(null, new object[] { null });
+        utils.GetMethod("RegisterTerrainManager").Invoke(null, new object[] { terrainManager });
+        var tiles = (IDictionary)terrainManagerType.GetField("terrainTiles", flags).GetValue(terrainManager);
+        tiles[Vector2Int.zero] = terrain.GetComponent<Terrain>();
         var settingsField = terrainManagerType.GetField("terrainSettings", flags);
         var settings = Activator.CreateInstance(settingsField.FieldType);
+        settings.GetType().GetField("cell_size").SetValue(settings, 500);
         void MapSize(int size)
         {
             settings.GetType().GetField("map_width").SetValue(settings, size);
@@ -949,9 +971,9 @@ public static class PreviewQA
             Variant(900, true, false);
             Variant(901, false, false);
             Variant(902, true, true);
-            coastline.GetMethod("SetFromGeoJson").Invoke(null, new[] { Json(
+            coastline.GetMethod("SetFromGeoJson").Invoke(null, new object[] { Json(
                 "[[[-500,-500],[500,-500],[500,500],[-500,500]],[[135,10],[265,10],[265,390],[135,390]],"
-                + "[[62.5,62.5],[106.25,62.5],[106.25,106.25],[62.5,106.25]]]") });
+                + "[[62.5,62.5],[106.25,62.5],[106.25,106.25],[62.5,106.25]]]"), null });
             var lake = Activator.CreateInstance(asm.GetType("WaterSurfaceRecord"));
             lake.GetType().GetField("Id").SetValue(lake, "lake_qa");
             lake.GetType().GetField("Level").SetValue(lake, 8f);
@@ -977,12 +999,28 @@ public static class PreviewQA
             Require(Evaluate(900, 1, new Vector3(140, 0.2f, 50), new Vector3(140, 0.2f, 350)).Count == 0, "Dry beach outside the simplified coastline must pass");
             Require(Evaluate(900, 1, new Vector3(200, -3, 50), new Vector3(200, -3, 350)).Count > 0, "Road on the bay floor must be rejected");
             Require(Evaluate(900, 11, west, east).Count == 0, "Infra path must be exempt");
-            Require(Evaluate(902, 1, west, east).Count == 0, "over_water_allowed variant must be exempt");
+            int pathFerry = (int)asm.GetType("Constants").GetField("PATH_FERRY").GetRawConstantValue();
+            Require(Evaluate(902, pathFerry, west, east).Count == 0, "Ferry path must be exempt");
+            Require(Evaluate(902, 1, west, east).Count > 0, "Ground over_water_allowed road must still be rejected");
             riverStore.GetMethod("SetFromJson").Invoke(null, new[] { Json(
                 "[{\"id\":\"river_qa\",\"polygon\":{\"type\":\"Polygon\",\"coordinates\":[[[135,150],[265,150],[265,250],[135,250]]]},"
                 + "\"profile\":[[200,0.2,150],[200,0.2,250]]}]") });
             Require(Evaluate(900, 1, west, east).Count == 0, "River range must be left to the river check");
             Require(((IList)type.GetMethod("CheckRiverCrossings", flags).Invoke(manager, null)).Count == 1, "River check must report the crossing");
+            // 地形追従のまま盛土で高さを水面以上に上げても、川・湖の横断は拒否される。
+            for (int i = 0; i < anchors.Count; i++)
+            {
+                object a = anchors[i];
+                SetMember(pt, a, "embankmentHeight", 5f);
+                anchors[i] = a;
+            }
+            type.GetMethod("InvalidateShapeCache", flags).Invoke(manager, null);
+            Require(((IList)type.GetMethod("CheckRiverCrossings", flags).Invoke(manager, null)).Count == 1, "Embankment on terrain-following road must still be rejected over river");
+            // 地形追従をオフ(0)にすれば、同じ地上アンカーでも橋として横断できる。
+            type.GetField("PathFollowTerrainOverride").SetValue(manager, 0);
+            type.GetMethod("InvalidateShapeCache", flags).Invoke(manager, null);
+            Require(((IList)type.GetMethod("CheckRiverCrossings", flags).Invoke(manager, null)).Count == 0, "Non-following override over river must pass as bridge");
+            type.GetField("PathFollowTerrainOverride").SetValue(manager, -1);
             riverStore.GetMethod("Clear").Invoke(null, null);
             MapSize(280);
             Require(Evaluate(900, 1, west, east).Count == 0, "Outside the city must not be treated as sea");
@@ -998,6 +1036,7 @@ public static class PreviewQA
             foreach (int id in new[] { 900, 901, 902 }) dict.Remove(id);
             UnityEngine.Object.DestroyImmediate(manager.gameObject);
             UnityEngine.Object.DestroyImmediate(terrainManager.gameObject);
+            utils.GetMethod("RegisterTerrainManager").Invoke(null, new object[] { null });
             UnityEngine.Object.DestroyImmediate(terrain);
             UnityEngine.Object.DestroyImmediate(data);
             utils.GetMethod("InvalidateHeightCache").Invoke(null, null);
@@ -1127,6 +1166,88 @@ public static class PreviewQA
             UnityEngine.Object.DestroyImmediate(terrain);
             UnityEngine.Object.DestroyImmediate(data);
             utils.GetMethod("InvalidateHeightCache").Invoke(null, null);
+        }
+    }
+
+    private static void CheckGroundedAndEarthworkPreview(Assembly asm)
+    {
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+        var masterType = asm.GetType("MasterDataStore");
+        var master = masterType.GetField("<Instance>k__BackingField", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
+        var dict = (IDictionary)masterType.GetField("pathMasterById", flags).GetValue(master);
+        var itemType = asm.GetType("PathMasterItem");
+        var item = Activator.CreateInstance(itemType);
+        const int variant = 2219;
+        itemType.GetField("width").SetValue(item, 12f);
+        itemType.GetField("follow_terrain").SetValue(item, true);
+        itemType.GetField("height_editable").SetValue(item, true);
+        dict[variant] = item;
+
+        var overlayType = asm.GetType("OverlayMeshRenderer");
+        var shaderField = overlayType.GetField("overlayLineShader", flags);
+        var oldShader = shaderField.GetValue(null);
+        if (oldShader == null) shaderField.SetValue(null, Shader.Find("Unlit/Color"));
+
+        var camObj = new GameObject("EarthworkTestCamera");
+        var cam = camObj.AddComponent<Camera>();
+        var previewObj = new GameObject("EarthworkTestObj");
+        try
+        {
+            var pathManagerType = asm.GetType("PathManager");
+            var isGrounded = pathManagerType.GetMethod("IsGroundedPath", flags);
+            var liesOnTerrain = pathManagerType.GetMethod("LiesOnTerrain", flags);
+            var buildSummary = asm.GetType("RoadRenderer").GetMethod("BuildPreviewSummary", flags);
+
+            // 造成後プロファイルで地面より高く浮く地上追従パスでも、IsGroundedPath=true / LiesOnTerrain=false を保つ。
+            var raisedProfile = new List<Vector3> { new Vector3(0, 12f, 0), new Vector3(50, 12f, 0), new Vector3(100, 12f, 0) };
+            var groundedSummary = buildSummary.Invoke(null, new object[] {
+                raisedProfile, raisedProfile, 1, variant, true, 0, 0, "both", true, "elevated", -1, (bool?)true });
+            Require((bool)isGrounded.Invoke(null, new[] { groundedSummary }), "Grounded designed preview lost grounded status");
+            Require(!(bool)liesOnTerrain.Invoke(null, new[] { groundedSummary }), "Grounded designed preview must keep station_grade_profile");
+
+            // 非追従(0)に切り替えたプレビューは高架・橋として扱われる。
+            var bridgeSummary = buildSummary.Invoke(null, new object[] {
+                raisedProfile, raisedProfile, 1, variant, true, 0, 0, "both", true, "elevated", 0, (bool?)false });
+            Require(!(bool)isGrounded.Invoke(null, new[] { bridgeSummary }), "Non-following preview was treated as grounded");
+
+            // RoadEarthworkPreview は cells から盛土(造成後高さ)と切土(元地形上)のメッシュを作り、Clear で消す。
+            var earthworkType = asm.GetType("RoadEarthworkPreview");
+            var earthwork = previewObj.AddComponent(earthworkType);
+            var resultType = earthworkType.GetNestedType("Result", BindingFlags.Public);
+            var res = Activator.CreateInstance(resultType);
+            resultType.GetField("path_profiles").SetValue(res, new List<List<List<float>>> {
+                new List<List<float>> { new List<float> { 0f, 12f, 0f }, new List<float> { 100f, 12f, 0f } }
+            });
+            resultType.GetField("cells").SetValue(res, new List<List<List<float>>> {
+                // 盛土セル: 元標高 2m → 造成後 12m
+                new List<List<float>> {
+                    new List<float> { 0f, 0f, 2f, 12f }, new List<float> { 0f, 4f, 2f, 12f },
+                    new List<float> { 4f, 4f, 2f, 12f }, new List<float> { 4f, 0f, 2f, 12f },
+                },
+                // 切土セル: 元標高 15m → 造成後 10m
+                new List<List<float>> {
+                    new List<float> { 10f, 0f, 15f, 10f }, new List<float> { 10f, 4f, 15f, 10f },
+                    new List<float> { 14f, 4f, 15f, 10f }, new List<float> { 14f, 0f, 15f, 10f },
+                },
+            });
+            earthworkType.GetMethod("ApplyProfiles", flags).Invoke(earthwork, new[] { res });
+            var overlay = (Component)earthworkType.GetField("earthworkOverlay", flags).GetValue(earthwork);
+            Require(overlay != null, "Earthwork overlay was not created");
+            var mesh = overlay.GetComponent<MeshFilter>().sharedMesh;
+            Require(mesh != null && mesh.vertexCount == 12, "Expected 12 vertices for 1 fill + 1 cut cell, got " + (mesh?.vertexCount ?? -1));
+            var verts = mesh.vertices;
+            Require(verts[0].y > 11.5f && verts[0].y < 12.1f, "Fill cell was not placed at working elevation: " + verts[0].y);
+            Require(verts[6].y > 15.0f && verts[6].y < 15.2f, "Cut cell was not placed above original terrain: " + verts[6].y);
+
+            earthworkType.GetMethod("Clear").Invoke(earthwork, null);
+            Require(mesh.vertexCount == 0, "Clear did not empty earthwork overlay mesh");
+        }
+        finally
+        {
+            dict.Remove(variant);
+            shaderField.SetValue(null, oldShader);
+            UnityEngine.Object.DestroyImmediate(previewObj);
+            UnityEngine.Object.DestroyImmediate(camObj);
         }
     }
 }
