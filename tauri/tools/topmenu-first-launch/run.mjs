@@ -23,7 +23,7 @@ await build({
   format: "esm",
   packages: "external",
   define: { "import.meta.env": JSON.stringify({ DEV: true, VITE_CORE_API_URL: "http://localhost" }) },
-  loader: { ".css": "empty", ".png": "dataurl", ".svg": "dataurl" },
+  loader: { ".css": "empty", ".png": "dataurl", ".svg": "dataurl", ".opus": "file" },
   alias: {
     "@tauri-apps/api/core": runtime,
     "@tauri-apps/api/event": runtime,

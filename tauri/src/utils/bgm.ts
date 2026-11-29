@@ -1,26 +1,36 @@
+import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { loadAppSettings, type AppSettings } from "./settings";
 import { parseDaysSinceEpoch } from "./date";
 
 import bgmDefault from "../assets/sounds/bgm-default.opus";
 import bgm01 from "../assets/sounds/bgm-01.opus";
+import bgm02 from "../assets/sounds/bgm-02.opus";
 import bgm04 from "../assets/sounds/bgm-04.opus";
 import bgm05 from "../assets/sounds/bgm-05.opus";
+import bgm06 from "../assets/sounds/bgm-06.opus";
 import bgm07 from "../assets/sounds/bgm-07.opus";
+import bgm08 from "../assets/sounds/bgm-08.opus";
 import bgm09 from "../assets/sounds/bgm-09.opus";
 import bgm10 from "../assets/sounds/bgm-10.opus";
 import bgm12 from "../assets/sounds/bgm-12.opus";
 import bgmResult from "../assets/sounds/bgm-result.opus";
+import bgmOpeningCity from "../assets/sounds/bgm-opening-city.opus";
 
 const BGM_TRACKS: Record<string, string> = {
   default: bgmDefault,
   result: bgmResult,
+  "opening-city": bgmOpeningCity,
   "01": bgm01,
+  "02": bgm02,
   "04": bgm04,
   "05": bgm05,
+  "06": bgm06,
   "07": bgm07,
+  "08": bgm08,
   "09": bgm09,
   "10": bgm10,
+  "11": bgm06,
   "12": bgm12,
 };
 
@@ -41,7 +51,7 @@ export type SessionStatePayload = {
 export class BgmManager {
   private audio: HTMLAudioElement | null = null;
   private currentTrackKey: string | null = null;
-  private isPlaying: boolean = false;
+  private openingStage: number | null = null;
 
   private masterVolume: number = 80;
   private bgmVolume: number = 60;
@@ -103,6 +113,23 @@ export class BgmManager {
       } else {
         this.unlistenFns.push(unlisten);
       }
+    }).catch(console.error);
+
+    // 購読前に導入が始まっていても、描画済みの場面を取得して再生する。
+    let receivedOpeningStage = false;
+    listen<number | null>("opening-stage", ({ payload }) => {
+      if (this.destroyed) return;
+      receivedOpeningStage = true;
+      this.setOpeningStage(payload);
+    }).then((unlisten) => {
+      if (this.destroyed) {
+        unlisten();
+        return;
+      }
+      this.unlistenFns.push(unlisten);
+      return invoke<number | null>("get_opening_stage").then(stage => {
+        if (!this.destroyed && !receivedOpeningStage) this.setOpeningStage(stage);
+      });
     }).catch(console.error);
 
     // Listen to BGM request override event
@@ -203,15 +230,23 @@ export class BgmManager {
     this.evaluateTrack();
   }
 
+  private setOpeningStage(stage: number | null) {
+    if (stage === this.openingStage) return;
+    this.openingStage = stage;
+    this.evaluateTrack();
+  }
+
   private evaluateTrack() {
-    if (!this.isGameActive) {
+    if (!this.isGameActive && this.openingStage === null) {
       this.stop();
       return;
     }
 
     let targetTrackKey = "default";
 
-    if (this.overrideStack.length > 0) {
+    if (!this.isGameActive) {
+      targetTrackKey = this.openingStage === 3 ? "opening-city" : "02";
+    } else if (this.overrideStack.length > 0) {
       targetTrackKey = this.overrideStack[0].track;
     } else if (this.currentMonth !== null) {
       const monthStr = this.currentMonth.toString().padStart(2, "0");
@@ -225,7 +260,7 @@ export class BgmManager {
       return;
     }
 
-    if (this.currentTrackKey === targetTrackKey && this.isPlaying) {
+    if (this.currentTrackKey === targetTrackKey) {
       return;
     }
 
@@ -236,19 +271,16 @@ export class BgmManager {
     if (this.destroyed) return;
     const src = BGM_TRACKS[trackKey] || BGM_TRACKS.default;
 
-    if (this.audio) {
-      this.audio.pause();
-      this.audio = null;
-    }
-
-    this.audio = new Audio(src);
-    this.audio.loop = true;
+    this.stop();
+    const audio = new Audio(src);
+    this.audio = audio;
+    this.currentTrackKey = trackKey;
+    audio.loop = true;
     this.updateVolume();
 
-    this.audio.play().then(() => {
-      this.isPlaying = true;
-      this.currentTrackKey = trackKey;
-    }).catch((err) => {
+    void audio.play().catch((err) => {
+      if (this.audio !== audio) return;
+      this.stop();
       console.error(`[BgmManager] Failed to play BGM track: ${trackKey}`, err);
     });
   }
@@ -258,7 +290,6 @@ export class BgmManager {
       this.audio.pause();
       this.audio = null;
     }
-    this.isPlaying = false;
     this.currentTrackKey = null;
   }
 

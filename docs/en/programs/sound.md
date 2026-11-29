@@ -6,7 +6,7 @@ Sound presents city and interaction state without changing simulation or saves. 
 
 Unity handles nearby ambience, weather, construction, and vehicles. Avoid giving every city entity a sound source. Rendering range and shared source management prevent playback cost from scaling directly with city size.
 
-Tauri centralizes background music. Screens and effects submit requests with priorities and release them when finished; windows do not play independent music. One-shot UI sounds also use shared playback.
+Tauri centralizes background music. During gameplay, screens and effects submit requests with priorities and release them when finished. On first launch, the same player switches music when Unity confirms that an opening scene is ready. One-shot UI sounds also use shared playback.
 
 ## Settings synchronization
 

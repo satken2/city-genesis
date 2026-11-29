@@ -94,6 +94,7 @@ pub struct AppState {
     /// such as load screens opened by users in the UI before Unity started.
     pub graphic_ready_seen: bool,
     pub opening: crate::opening::Phase,
+    pub opening_presented_stage: Option<i64>,
     /// Whether Graphic (Unity) is currently connected. Set by
     /// system:graphic_ready; cleared by system:graphic_stopped (normal exit or
     /// stopping Editor Play). Crashes do not clear it, but the restarted Unity's
@@ -160,6 +161,7 @@ impl SharedState {
             hidden_lru: VecDeque::new(),
             graphic_ready_seen: false,
             opening: crate::opening::Phase::Setup,
+            opening_presented_stage: None,
             graphic_connected: false,
             graphic_contract_error: None,
             graphic_version: None,

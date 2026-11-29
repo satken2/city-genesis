@@ -1,4 +1,4 @@
-import { emitTo } from "./events";
+import { emit } from "./events";
 import * as host from "./host";
 import { sendUiAction } from "./ipc";
 import { loadSettings, saveSettings } from "./settings";
@@ -6,7 +6,13 @@ import { state } from "./state";
 
 // 数値は Unity に要求した場面。-1 は演出の終了応答待ち。
 let phase: "splash" | "menu" | number = "splash";
-export const getOpeningStage = () => typeof phase === "number" ? phase : null;
+let presentedStage: number | null = null;
+export const getOpeningStage = () => presentedStage;
+
+function presentStage(stage: number | null): void {
+  presentedStage = stage;
+  emit("opening-stage", stage);
+}
 
 export function showMenu(): void {
   if (phase === "menu" && !state.isLoading && state.lastSessionId === null) host.show("topmenu");
@@ -14,6 +20,7 @@ export function showMenu(): void {
 
 export function hideOpeningForCity(): void {
   if (typeof phase === "number") phase = "menu";
+  if (presentedStage !== null) presentStage(null);
   host.hide("opening-caption");
   host.hide("topmenu");
 }
@@ -41,20 +48,21 @@ export function advanceOpening(stage: number, skip: boolean): void {
 }
 
 export function openingShown(stage: unknown): void {
-  if (phase !== stage || typeof phase !== "number") return;
-  if (phase === -1) {
+  if (typeof stage !== "number" || phase !== stage) return;
+  if (stage === -1) {
     phase = "menu";
+    presentStage(null);
     host.hide("opening-caption");
     showMenu();
     return;
   }
-  if (phase === 0) {
+  if (stage === 0) {
     const settings = loadSettings();
     if (!settings.first_launch_presented) {
       try { saveSettings({ ...settings, first_launch_presented: true }); }
       catch (error) { console.error("初回案内を保存できません", error); }
     }
   }
-  emitTo("opening-caption", "opening-stage", stage);
+  presentStage(stage);
   host.show("opening-caption");
 }

@@ -82,6 +82,9 @@ pub fn shown(app: &AppHandle, state: &SharedState, stage: i64) {
         let mut guard = state.lock();
         if guard.opening.stage() != Some(stage) { return; }
         if guard.opening == Phase::Ending { guard.opening = Phase::Menu; }
+        // 要求中の番号と区別し、字幕とBGMは同じ描画完了通知で切り替える。
+        guard.opening_presented_stage = (stage >= 0).then_some(stage);
+        let _ = app.emit("opening-stage", guard.opening_presented_stage);
     }
     let Some(caption) = app.get_webview_window("opening-caption") else { return };
     if stage == -1 {
@@ -95,14 +98,13 @@ pub fn shown(app: &AppHandle, state: &SharedState, stage: i64) {
                 if let Err(error) = settings::save_settings(app, &saved) { log::error!("初回案内を保存できません: {error}"); }
             }
         }
-        let _ = caption.emit("opening-stage", stage);
         let _ = caption.show();
     }
 }
 
 #[tauri::command]
 pub fn get_opening_stage(state: tauri::State<'_, SharedState>) -> Option<i64> {
-    state.lock().opening.stage()
+    state.lock().opening_presented_stage
 }
 
 #[tauri::command]
@@ -124,6 +126,9 @@ pub fn advance_opening(state: tauri::State<'_, SharedState>, stage: u8, skip: bo
 pub fn hide_for_city(app: &AppHandle, state: &SharedState) {
     let mut guard = state.lock();
     if guard.opening.stage().is_some() { guard.opening = Phase::Menu; }
+    if guard.opening_presented_stage.take().is_some() {
+        let _ = app.emit("opening-stage", Option::<i64>::None);
+    }
     drop(guard);
     for label in ["topmenu", "opening-caption"] {
         if let Some(window) = app.get_webview_window(label) { let _ = window.hide(); }

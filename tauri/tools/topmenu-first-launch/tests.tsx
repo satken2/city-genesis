@@ -3,13 +3,15 @@ import React, { act } from "react";
 import { createRoot } from "react-dom/client";
 import i18next from "i18next";
 import { I18nextProvider } from "react-i18next";
+import { BgmManager } from "../../src/utils/bgm";
 import { OpeningCaption } from "../../src/components/topmenu/OpeningCaption";
 import { ConfirmDialogWindow } from "../../src/components/common/ConfirmDialogWindow";
 import { installGraphicBridge, makeEnvelope } from "../../web/shell/ipc";
 import * as host from "../../web/shell/host";
 import { createStartupWindows } from "../../web/shell/windows";
 import { loadSettings } from "../../web/shell/settings";
-import { showMenu, startWithoutOpening } from "../../web/shell/opening";
+import { emit } from "../../web/shell/events";
+import { getOpeningStage, showMenu, startWithoutOpening } from "../../web/shell/opening";
 import { definition } from "../../web/shell/version";
 import { markGraphicLoaded } from "../../web/shell/process";
 import { closeTipsAndReveal, sendGameStartIpc } from "../../web/shell/session";
@@ -22,6 +24,17 @@ const tick = () => new Promise(resolve => setTimeout(resolve, 10));
 const storageKey = "city-genesis.settings";
 if (mode === "legacy") localStorage.setItem(storageKey, JSON.stringify({ first_launch_tutorial_prompted: true }));
 else if (mode !== "returning") localStorage.removeItem(storageKey);
+
+const played: TestAudio[] = [];
+class TestAudio {
+  paused = true;
+  loop = false;
+  volume = 1;
+  constructor(readonly src: string) {}
+  async play() { this.paused = false; played.push(this); }
+  pause() { this.paused = true; }
+}
+Object.assign(globalThis, { Audio: TestAudio });
 
 const layer = document.createElement("div");
 document.body.append(layer);
@@ -44,7 +57,10 @@ const ready = () => fromUnity("system:graphic_ready", { ...definition(), core_co
 const acknowledge = (stage: number) => fromUnity("opening:shown", { stage });
 const menu = () => host.isVisible("topmenu");
 const caption = () => host.isVisible("opening-caption");
+const bgm = new BgmManager();
+await tick();
 showMenu();
+assert.deepEqual(played, []);
 assert.ok(!menu() && !caption(), "スプラッシュ中はどちらの窓も隠す");
 
 if (mode === "no-graphic") {
@@ -55,11 +71,17 @@ if (mode === "no-graphic") {
   if (mode === "returning" || mode === "legacy") {
     assert.ok(menu() && !caption());
     assert.deepEqual(stages, []);
+    assert.deepEqual(played, []);
   } else {
     assert.ok(!menu() && !caption());
     assert.deepEqual(stages, [0]);
     await acknowledge(0);
     assert.ok(!menu() && caption() && loadSettings().first_launch_presented);
+    assert.match(played[0].src, /bgm-02-/);
+    assert.ok(played[0].loop && !played[0].paused);
+    emit("settings-updated", { volumes: { master: 50, bgm: 40 } });
+    await tick();
+    assert.equal(played[0].volume, .2);
 
     const i18n = i18next.createInstance();
     await i18n.init({ lng: "ja", resources: { ja: { translation: { ...jaCommon, ...jaWindow } } } });
@@ -115,7 +137,15 @@ if (mode === "no-graphic") {
         assert.equal(stages.length, stage + 2, "重複クリックで場面を飛ばさない");
         await acknowledge(stage);
         assert.ok(!menu(), "前の場面からの遅延応答でメニューを出さない");
+        assert.equal(getOpeningStage(), stage, "描画の応答前は現在の場面を維持する");
+        assert.equal(played.length, 1);
         await acknowledge(next);
+        if (next === 3) {
+          assert.equal(played.length, 2);
+          assert.match(played[1].src, /bgm-opening-city-/);
+          assert.equal(played[1].volume, .2);
+          assert.ok(played[0].paused && !played[1].paused);
+        }
       }
     }
     if (mode === "skip") {
@@ -123,10 +153,19 @@ if (mode === "no-graphic") {
       await acknowledge(-1);
       assert.ok(menu() && !caption());
     }
+    assert.equal(getOpeningStage(), null);
+    assert.ok(played.every(audio => audio.paused));
     await act(async () => root.unmount());
     surface.remove();
   }
 }
+if (mode === "first") {
+  for (const [month, track] of [[2, "02"], [3, "default"], [6, "06"], [8, "08"], [10, "10"], [11, "06"]] as const) {
+    bgm.updateGameState(true, month);
+    assert.match(played.at(-1)!.src, new RegExp("bgm-" + track + "-"));
+  }
+}
+bgm.destroy();
 layer.remove();
 // 4. ConfirmDialogWindow が cancelLabel を表示し、未指定時は既定のキャンセルを使う。
 if (mode === "first") {
