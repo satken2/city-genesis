@@ -30,6 +30,7 @@ const quote = (variant: number) => ({ path_id: 7, current_variant: 201, rebuild_
   available_funds: 100000, removable_parcel_ids: [], shavable_parcel_ids: [] });
 let preview = async (variant: number) => Response.json(quote(variant));
 let failCommit = false;
+let committedParcels = { removable_parcel_ids: [] as number[], shavable_parcel_ids: [] as number[] };
 const commits: unknown[] = [];
 const signals: AbortSignal[] = [];
 const interference: unknown[] = [];
@@ -48,7 +49,7 @@ globalThis.fetch = async (input, init) => {
   }
   commits.push(body);
   return failCommit ? Response.json({ code: "CONFLICT", params: {} }, { status: 409 })
-    : Response.json(quote(body.path_variant));
+    : Response.json({ ...quote(body.path_variant), ...committedParcels });
 };
 const container = document.createElement("div");
 document.body.append(container);
@@ -132,15 +133,25 @@ assert.deepEqual(commits, [
 ]);
 assert.equal(closed, 1);
 assert.ok(state.emitted.includes(PATH_REBUILD_CHANGED_EVENT));
-assert.ok(state.calls.some(call => call.args?.action === "session:reload"));
+assert.ok(state.calls.every(call => !["session:reload", "world:objects_committed", "world:refresh_roads"].includes(call.args?.action)));
 assert.equal(state.calls.some(call => call.args?.action === "world:change_state"), false);
 console.log("PASS: failed orders stay open; accepted orders refresh the views once without entering construction mode");
 
 await render(2);
 await select(202);
+committedParcels = { removable_parcel_ids: [15], shavable_parcel_ids: [16] };
+await act(async () => confirm().click());
+assert.equal(closed, 2);
+assert.deepEqual(state.calls.find(call => call.args?.action === "world:objects_committed")?.args?.params,
+  { parcel_ids: [16], agent_id: 0 });
+assert.ok(state.calls.every(call => call.args?.action !== "session:reload"));
+console.log("PASS: only orders that affect parcels request a graphics synchronization");
+
+await render(3);
+await select(202);
 state.errors.send_window_action = "IPC disconnected";
 await act(async () => confirm().click());
-assert.equal(closed, 1);
+assert.equal(closed, 2);
 assert.equal(confirm(), null, "an accepted order cannot be submitted again if refresh fails");
 assert.ok(container.querySelector('[role="alert"]')?.textContent?.includes("path.rebuild.refreshFailed"));
 delete state.errors.send_window_action;

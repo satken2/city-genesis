@@ -250,6 +250,9 @@ public class RoadPath : IPathMeshGenerator
             points = PathManager.SubdividePointsWithTerrain(points, PathManager.TERRAIN_SAMPLE_INTERVAL, followTerrain);
         }
 
+        if (PathDrawContext.RebuildPreview && PathManager.LiesOnTerrain(pathData))
+            points = RebuildSurfacePreviewPoints(points, width);
+
         // Create container.
         GameObject container = new GameObject($"Road_{pathData.path_id}");
         UnityLog.If(LocalConstants.UNITY_LOG_ROAD, () => $"[RoadPath] コンテナ作成: {container.name}");
@@ -1835,6 +1838,8 @@ public class RoadPath : IPathMeshGenerator
                 List<Vector3> anchorPoints = new List<Vector3> { segStart, segEnd };
                 splinePoints = PathManager.SubdividePointsWithTerrain(anchorPoints, PathManager.TERRAIN_SAMPLE_INTERVAL, PathManager.LinearSpanFollowsTerrain(pathData, firstSpan + i));
             }
+            if (PathDrawContext.RebuildPreview && PathManager.LinearSpanFollowsTerrain(pathData, firstSpan + i))
+                splinePoints = RebuildSurfacePreviewPoints(splinePoints, width);
             allSubdividedPoints.AddRange(splinePoints);
             segmentPoints[i] = splinePoints;
         }
@@ -1864,6 +1869,32 @@ public class RoadPath : IPathMeshGenerator
         }
 
         return new PathMeshResult(colliderMesh, true, container);
+    }
+
+    /// <summary>
+    /// 拡幅前の地形は旧幅で造成されているため、断面を中心線の高さだけで描くと新しい路肩が地面に隠れる。
+    /// 地表のプレビューに限り、断面を水平に保ったまま、幅全体が見える高さへ上げる。
+    /// </summary>
+    internal static List<Vector3> RebuildSurfacePreviewPoints(List<Vector3> points, float width)
+    {
+        if (points == null || points.Count < 2) return points;
+        var result = PathManager.SubdividePointsWithTerrain(points, followTerrain: false);
+        int strips = Mathf.Max(2, Mathf.CeilToInt(width / 2f));
+        for (int i = 0; i < result.Count; i++)
+        {
+            Vector3 point = result[i];
+            Vector3 tangent = result[Mathf.Min(i + 1, result.Count - 1)] - result[Mathf.Max(i - 1, 0)];
+            Vector3 across = new Vector3(tangent.z, 0f, -tangent.x).normalized;
+            float ground = point.y - RoadPartHeights.ROAD_SPLINE_OFFSET;
+            for (int strip = 0; strip <= strips; strip++)
+            {
+                Vector3 sample = point + across * (width * (strip / (float)strips - 0.5f));
+                ground = Mathf.Max(ground, Utils.GetGroundHeight(sample));
+            }
+            point.y = ground + RoadPartHeights.ROAD_SPLINE_OFFSET;
+            result[i] = point;
+        }
+        return result;
     }
 
     /// <summary>

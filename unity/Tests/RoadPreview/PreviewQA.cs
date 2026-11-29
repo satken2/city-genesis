@@ -80,6 +80,8 @@ public static class PreviewQA
             type.GetMethod("ResetPreview").Invoke(renderer, null);
             Require(filter.sharedMesh == null, "Reset left moving mesh attached");
             Require(before.Count == 2, "Reset mutated source points");
+            CheckRebuildPreview(asm);
+            Debug.Log("PASS: rebuild width clearance and material colors.");
             CheckManager(asm, renderer);
             CheckAlignment(asm, item);
             CheckControlHeights(asm);
@@ -92,7 +94,7 @@ public static class PreviewQA
             CheckMaxSpan(asm, item);
             CheckSeaLakeCrossings(asm);
             CheckPowerLinePreview(asm, renderer);
-            File.WriteAllText(result, "PASS: 100 preview updates; shared render, elevation and saved geometry; hidden controls and endpoint snaps; height and embankment preview updates; alignment curves, grades and controls; route proposal apply, undo, fixed endpoints, stale revisions, generated-point promotion and editing phase; sea and lake crossings; base_height power line preview height and waypoint pass-through.");
+            File.WriteAllText(result, "PASS: 100 preview updates; shared render, elevation and saved geometry; hidden controls and endpoint snaps; height and embankment preview updates; alignment curves, grades and controls; route proposal apply, undo, fixed endpoints, stale revisions, generated-point promotion and editing phase; sea and lake crossings; base_height power line preview height and waypoint pass-through; rebuild width clearance and material colors.");
             EditorApplication.Exit(0);
         }
         catch (Exception ex)
@@ -104,6 +106,45 @@ public static class PreviewQA
     private static void Require(bool condition, string message)
     {
         if (!condition) throw new Exception(message);
+    }
+
+    private static void CheckRebuildPreview(Assembly asm)
+    {
+        var data = new TerrainData { heightmapResolution = 65, size = new Vector3(64, 32, 64) };
+        var heights = new float[65, 65];
+        for (int z = 0; z < 65; z++)
+        for (int x = 0; x < 65; x++)
+            heights[z, x] = x / 64f;
+        data.SetHeights(0, 0, heights);
+        var terrain = Terrain.CreateTerrainGameObject(data);
+        var utils = asm.GetType("Utils");
+        utils.GetMethod("InvalidateHeightCache").Invoke(null, null);
+        var source = new Material(Shader.Find("Standard")) { color = new Color(.18f, .18f, .18f, .7f), mainTexture = Texture2D.grayTexture };
+        try
+        {
+            var points = new List<Vector3> { new Vector3(32, 16.1f, 8), new Vector3(32, 16.1f, 56) };
+            var road = asm.GetType("RoadPath");
+            var fit = road.GetMethod("RebuildSurfacePreviewPoints", BindingFlags.Static | BindingFlags.NonPublic);
+            var preview = (List<Vector3>)fit.Invoke(null, new object[] { points, 24f });
+            Require(preview.Count > 2 && preview.TrueForAll(p => Mathf.Abs(p.x - 32f) < 0.001f && p.y > 22f),
+                "Widened road must clear the uphill shoulder across the full span");
+            Require(points.Count == 2 && Mathf.Abs(points[0].y - 16.1f) < 0.001f, "Preview modified source elevations");
+
+            var tint = asm.GetType("PathPreviewLook").GetMethod("GetRebuildTint");
+            var tinted = (Material)tint.Invoke(null, new object[] { source });
+            Require(tinted != source && tinted.shader == source.shader && tinted.mainTexture == source.mainTexture,
+                "Preview must retain the shader and texture");
+            Require(tinted.color.r > source.color.r && tinted.color.r > tinted.color.b && tinted.color.a == source.color.a,
+                "Preview tint must brighten and warm the source color while retaining alpha");
+            Require(source.color.r == .18f, "Preview modified the shared material");
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(source);
+            UnityEngine.Object.DestroyImmediate(terrain);
+            UnityEngine.Object.DestroyImmediate(data);
+            utils.GetMethod("InvalidateHeightCache").Invoke(null, null);
+        }
     }
 
     private static void CheckManager(Assembly asm, Component renderer)

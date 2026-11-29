@@ -572,6 +572,9 @@ export function closeWindowByLabel(label: string): void {
   } else if (windowType === "path_detail") {
     sendQuietly(windowType, "world:clear_highlights", { source: "path_detail" });
     sendQuietly(windowType, "edit_path:cancel_topology_edit", {});
+  } else if (windowType === "path_rebuild") {
+    sendQuietly(windowType, "path_rebuild:clear_preview", {});
+    sendQuietly(windowType, "world:clear_highlights", { source: "path_rebuild" });
   } else if (windowType === "asset_manager") {
     sendQuietly(windowType, "asset_manager:preview_close", {});
   }

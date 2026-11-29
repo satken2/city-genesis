@@ -56,6 +56,8 @@ public static class PathDrawContext
     /// <summary>Paint color of the current path (API `color`) for RoadPath.GetOrCreatePartMaterial; null keeps model colors.</summary>
     public static Color? PaintColor { get; set; }
 
+    public static bool RebuildPreview { get; private set; }
+
     /// <summary>
     /// 生成物を自分の材質のまま都市に表示するので、描画をまとめる。沿道設備は共有モデルのインスタンシング
     /// (<see cref="InstancedPartRenderer"/>)にし、左右や出入口で分かれた同じ部品は1つのレンダラーにする。
@@ -92,6 +94,7 @@ public static class PathDrawContext
         PathAppearance = Constants.PATH_APPEARANCE_STANDARD;
         PathWidth = 0f;
         PaintColor = null;
+        RebuildPreview = false;
         BatchedDrawing = false;
     }
 
@@ -108,17 +111,19 @@ public static class PathDrawContext
         PathAppearance = Constants.PATH_APPEARANCE_STANDARD;
         PathWidth = 0f;
         PaintColor = null;
+        RebuildPreview = false;
         BatchedDrawing = false;
     }
 
     /// <summary>Set the path being drawn (its variant, appearance, width, and paint color) after <see cref="Begin"/>.</summary>
-    public static void SetPath(GeneratedModels.PathSummary path)
+    public static void SetPath(GeneratedModels.PathSummary path, bool rebuildPreview = false)
     {
         PathVariant = path.path_variant;
         PathAppearance = path.appearance;
         PathWidth = path.width;
         PaintColor = RoadPath.PaintColorOf(path);
-        BatchedDrawing = path.status != Constants.STATUS_TEMPORARY && path.status != Constants.STATUS_SCHEDULED_CONSTRUCTION
+        RebuildPreview = rebuildPreview;
+        BatchedDrawing = !rebuildPreview && path.status != Constants.STATUS_TEMPORARY && path.status != Constants.STATUS_SCHEDULED_CONSTRUCTION
             && path.status != Constants.STATUS_PENDING;
     }
 

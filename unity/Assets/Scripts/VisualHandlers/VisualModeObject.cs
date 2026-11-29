@@ -71,7 +71,7 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
     private int objectStatus = Constants.STATUS_ACTIVE; // Object status.
 
     private bool isHovered = false;
-    private Material previewOverride; // Construction-preview material (a road being rebuilt); null when not a preview.
+    private bool rebuildPreview;
     // Whether ObjectVisibilityFilter hides this object.
     // Independent of color modes/flags, taking highest priority while set.
     private bool isFilterHidden = false;
@@ -234,11 +234,10 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
         UpdateVisuals();
     }
 
-    /// <summary>Show this object with a construction-preview material over every other look; null ends the preview.</summary>
-    public void SetPreview(Material material)
+    /// <summary>変更工事のプレビューを通常の色分けより優先して表示する。</summary>
+    public void SetRebuildPreview()
     {
-        if (previewOverride == material) return;
-        previewOverride = material;
+        rebuildPreview = true;
         UpdateVisuals();
     }
 
@@ -307,10 +306,10 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
         }
 
         // 1. Preview mode.
-        if (previewOverride != null)
+        if (rebuildPreview)
         {
             SetRenderersEnabled(true);
-            if (!preventMaterialChange) ApplyMaterialToAllSubmeshes(previewOverride);
+            if (!preventMaterialChange) ApplyMappedMaterials(PathPreviewLook.GetRebuildTint);
             return;
         }
 
@@ -692,14 +691,16 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
     }
 
     /// <summary>一時的な色分けを解除してから、元の材質の明るい共有版へ切り替える。</summary>
-    private void ApplyHoverMaterials()
+    private void ApplyHoverMaterials() => ApplyMappedMaterials(HoverMaterials.Get);
+
+    private void ApplyMappedMaterials(System.Func<Material, Material> map)
     {
         RestoreOriginalMaterials();
         foreach (var info in targetRenderers)
         {
             if (info.renderer == null || info.preventMaterialChange) continue;
             var materials = new Material[info.originalMaterials.Length];
-            for (int i = 0; i < materials.Length; i++) materials[i] = HoverMaterials.Get(info.originalMaterials[i]);
+            for (int i = 0; i < materials.Length; i++) materials[i] = map(info.originalMaterials[i]);
             info.renderer.sharedMaterials = materials;
         }
     }

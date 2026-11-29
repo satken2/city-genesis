@@ -5,7 +5,7 @@ import { describeError } from "../../utils/errors";
  * Validate and estimate each candidate with dry_run; the API validates again on confirmation.
  * Roads whose width changes can widen one side; the path line and nodes stay put and the roadway shifts sideways.
  * Each choice is previewed in 3D (the road drawn as rebuilt) with the same interference highlights as new construction;
- * the window's close handler (Rust) clears both because hidden windows do not unmount.
+ * the window's close handler clears both because hidden windows do not unmount.
  */
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -15,7 +15,7 @@ import { usePlayMode } from "../../hooks/usePlayMode";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import type { PathData } from "../../types";
 import { fetchApi } from "../../utils/api";
-import { sendClearHighlights, sendHighlightObjects, sendPathRebuildClearPreview, sendPathRebuildPreview, sendSessionReload } from "../../utils/ipc";
+import { sendClearHighlights, sendHighlightObjects, sendObjectsCommitted, sendPathRebuildClearPreview, sendPathRebuildPreview } from "../../utils/ipc";
 import { ConstructionInfoCard } from "../common/ConstructionInfoCard";
 import { Money } from "../common/Money";
 import { notifyRoadsChanged } from "../road/roadApi";
@@ -80,7 +80,7 @@ export function PathRebuildPanel({ apiBaseUrl, initialEntityId, onClose }: Props
   // 3D preview and interference highlights of the chosen shape. Shown even when the rebuild would be refused,
   // so the player can see which parcels or buildings block it.
   useEffect(() => {
-    if (!path || selectedVariant == null) return;
+    if (!path || selectedVariant == null || submitted) return;
     const controller = new AbortController();
     fetchPathRebuildInterference(apiBaseUrl, path.path_id, selectedVariant, side, controller.signal)
       .then(data => {
@@ -94,7 +94,7 @@ export function PathRebuildPanel({ apiBaseUrl, initialEntityId, onClose }: Props
         void sendPathRebuildClearPreview();
       });
     return () => controller.abort();
-  }, [apiBaseUrl, path, selectedVariant, side]);
+  }, [apiBaseUrl, path, selectedVariant, side, submitted]);
 
   const variants = path ? buildCategoryVariants(buildablePathMaster(masterData, scenarioMode), path.path_type)
     .filter(({ id }) => id !== path.path_variant) : [];
@@ -113,14 +113,15 @@ export function PathRebuildPanel({ apiBaseUrl, initialEntityId, onClose }: Props
     setSaving(true);
     setError(null);
     try {
-      await requestPathRebuild(apiBaseUrl, path.path_id, selectedVariant, side, false);
+      const order = await requestPathRebuild(apiBaseUrl, path.path_id, selectedVariant, side, false);
       // A failed notification after acceptance must not allow the same work to be ordered again.
       setSubmitted(true);
-      const results = await Promise.allSettled([
-        emit(PATH_REBUILD_CHANGED_EVENT, { path_id: path.path_id }),
-        sendSessionReload(),
-        notifyRoadsChanged(undefined, "path_rebuild"),
-      ]);
+      const refreshes = [emit(PATH_REBUILD_CHANGED_EVENT, { path_id: path.path_id })];
+      // 着工時の路面と地形はそのまま。区画を削除・削り取りした場合だけ、区画と周辺の描画を同期する。
+      if (order.removable_parcel_ids.length || order.shavable_parcel_ids.length) {
+        refreshes.push(sendObjectsCommitted(order.shavable_parcel_ids), notifyRoadsChanged(undefined, "path_rebuild"));
+      }
+      const results = await Promise.allSettled(refreshes);
       if (results.some(result => result.status === "rejected")) {
         setError(t("path.rebuild.refreshFailed"));
       } else {
@@ -144,42 +145,47 @@ export function PathRebuildPanel({ apiBaseUrl, initialEntityId, onClose }: Props
             <h3>{t("path.rebuild.current")}</h3>
             {current && <PathVariantCard variantId={path.path_variant} entry={current} />}
           </section>
-          <section>
-            <label className="path-rebuild__label" htmlFor="rebuild-variant">{t("path.rebuild.target")}</label>
-            <select id="rebuild-variant" value={selectedVariant ?? ""} disabled={!eligible || saving || submitted}
-              data-guide="path.rebuild.variant"
-              onChange={event => {
-                setSelectedVariant(event.target.value === "" ? null : Number(event.target.value));
-                setPreview(null);
-                setError(null);
-              }}>
-              <option value="" disabled>{t("path.rebuild.select")}</option>
-              {variants.map(({ id, data }) => <option key={id} value={id}>{data.display_name}</option>)}
-            </select>
-            {target && <PathVariantCard variantId={selectedVariant!} entry={target} />}
-            {sideSelectable && <>
-              <label className="path-rebuild__label" htmlFor="rebuild-side">{t("path.rebuild.side")}</label>
-              <select id="rebuild-side" value={widenSide} disabled={saving || submitted}
+          <span className="path-rebuild__arrow rtl-mirror" aria-hidden="true" />
+          <section className="path-rebuild__target">
+            <div className="path-rebuild__field">
+              <label htmlFor="rebuild-variant">{t("path.rebuild.target")}</label>
+              <select id="rebuild-variant" value={selectedVariant ?? ""} disabled={!eligible || saving || submitted}
+                data-guide="path.rebuild.variant"
                 onChange={event => {
-                  setWidenSide(event.target.value as WidenSide);
+                  setSelectedVariant(event.target.value === "" ? null : Number(event.target.value));
                   setPreview(null);
                   setError(null);
                 }}>
-                <option value="both">{t("path.rebuild.sideBoth")}</option>
-                <option value="left">{t("path.rebuild.sideLeft")}</option>
-                <option value="right">{t("path.rebuild.sideRight")}</option>
+                <option value="" disabled>{t("path.rebuild.select")}</option>
+                {variants.map(({ id, data }) => <option key={id} value={id}>{data.display_name}</option>)}
               </select>
-              <p className="path-rebuild__hint">{t("path.rebuild.sideHint")}</p>
-            </>}
+            </div>
+            {target && <PathVariantCard variantId={selectedVariant!} entry={target} />}
             {variants.length === 0 && <p>{t("path.rebuild.noVariants")}</p>}
           </section>
         </div>
+        {sideSelectable && <div className="path-rebuild__widening">
+          <div className="path-rebuild__field">
+            <label htmlFor="rebuild-side">{t("path.rebuild.side")}</label>
+            <select id="rebuild-side" value={widenSide} disabled={saving || submitted} aria-describedby="rebuild-side-hint"
+              onChange={event => {
+                setWidenSide(event.target.value as WidenSide);
+                setPreview(null);
+                setError(null);
+              }}>
+              <option value="both">{t("path.rebuild.sideBoth")}</option>
+              <option value="left">{t("path.rebuild.sideLeft")}</option>
+              <option value="right">{t("path.rebuild.sideRight")}</option>
+            </select>
+          </div>
+          <p id="rebuild-side-hint" className="path-rebuild__hint">{t("path.rebuild.sideHint")}</p>
+        </div>}
         {rebuilding ? (
           <p role="alert">{t("path.rebuild.alreadyInProgress", { target: rebuildingName })}</p>
         ) : !eligible && (
           <p role="alert">{t("path.rebuild.unavailable")}</p>
         )}
-        {path.under_maintenance && <p className="path-rebuild__hint">{t("path.rebuild.repairNotice")}</p>}
+        {Boolean(path.under_maintenance) && <p className="path-rebuild__hint">{t("path.rebuild.repairNotice")}</p>}
         {selectedVariant != null && <ConstructionInfoCard
           estimatedCost={estimate?.estimated_construction_cost ?? null}
           standardCost={null}

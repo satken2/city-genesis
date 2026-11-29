@@ -2616,7 +2616,11 @@ public partial class PathManager : BaseApiDataManager
         
         pathGO.tag = PATH_TAG;
 
-        List<Vector3> points = CalculateFarPoints(path);
+        bool surfaceRebuildPreview = ReferenceEquals(path, rebuildPreviewStandIn)
+            && System.Array.IndexOf(Constants.PATH_TYPES_SECTION_OFFSET, path.path_type) >= 0 && LiesOnTerrain(path);
+        List<Vector3> points = surfaceRebuildPreview
+            ? RoadPath.RebuildSurfacePreviewPoints(CalculatePathPoints(path), path.width)
+            : CalculateFarPoints(path);
         if (points == null)
         {
             Destroy(pathGO);
@@ -2668,7 +2672,11 @@ public partial class PathManager : BaseApiDataManager
         visual.navigationGuideOnly = IsNavigationGuide(path);
         visual.SetStatus(status);
         visual.SetFilterHidden(ObjectVisibilityFilter.IsHidden(InputObjectType.PATH, path.path_id));
-        if (ReferenceEquals(path, rebuildPreviewStandIn)) visual.SetPreview(PathPreviewLook.Material);
+        if (ReferenceEquals(path, rebuildPreviewStandIn))
+        {
+            visual.InitializeMaterials();
+            visual.SetRebuildPreview();
+        }
 
         SavePathToCache(path);
         RegisterPathCells(path);
@@ -3872,19 +3880,20 @@ public partial class PathManager : BaseApiDataManager
         // so do not apply to section-split generation (tunnels/construction); render all sections at the same detail.
         PathMeshResult meshResult;
         bool usePartialRange = false;
+        bool rebuildPreview = ReferenceEquals(path, rebuildPreviewStandIn);
         var genWatch = System.Diagnostics.Stopwatch.StartNew();
         try
         {
             if (PowerLinePath.Handles(path))
             {
                 PathDrawContext.Begin(drawLod);
-                PathDrawContext.SetPath(path);
+                PathDrawContext.SetPath(path, rebuildPreview);
                 meshResult = PathMeshFactory.GeneratePathMesh(path, points);
             }
             else if (status == Constants.STATUS_CONSTRUCTING && PathMeshFactory.GetModelType(path) != "none")
             {
                 PathDrawContext.Begin(drawLod);
-                PathDrawContext.SetPath(path);
+                PathDrawContext.SetPath(path, rebuildPreview);
                 meshResult = GenerateConstructingPathMesh(path, points);
             }
             else if (UsesTunnelMesh(path, points))
@@ -3892,13 +3901,13 @@ public partial class PathManager : BaseApiDataManager
                 // Do not apply sidewalk setbacks to paths containing tunnel sections because rendering is split into sections
                 // (underground road intersection end caps are currently out of scope).
                 PathDrawContext.Begin(drawLod);
-                PathDrawContext.SetPath(path);
+                PathDrawContext.SetPath(path, rebuildPreview);
                 meshResult = GenerateSectionedPathMesh(path, points);
             }
             else
             {
                 PathDrawContext.Begin(drawLod, detailFrom, detailTo);
-                PathDrawContext.SetPath(path);
+                PathDrawContext.SetPath(path, rebuildPreview);
                 pathStartSidewalkSetbacks.TryGetValue(path.path_id, out SidewalkSetback startSetback);
                 pathEndSidewalkSetbacks.TryGetValue(path.path_id, out SidewalkSetback endSetback);
                 meshResult = PathMeshFactory.GeneratePathMesh(path, points, startSetback, endSetback);
@@ -3926,7 +3935,10 @@ public partial class PathManager : BaseApiDataManager
         drawInfo.detailTo = usePartialRange ? (float)detailTo : 1f;
         if (usePartialRange)
         {
-            AddFarRemainders(pathGO, path, points, detailFrom, detailTo);
+            var remainderPoints = rebuildPreview && System.Array.IndexOf(Constants.PATH_TYPES_SECTION_OFFSET, path.path_type) >= 0 && LiesOnTerrain(path)
+                ? RoadPath.RebuildSurfacePreviewPoints(points, path.width)
+                : points;
+            AddFarRemainders(pathGO, path, remainderPoints, detailFrom, detailTo);
         }
 
         mf.mesh = meshResult?.Mesh;
@@ -4915,7 +4927,7 @@ public partial class PathManager : BaseApiDataManager
         visualModeObject.navigationGuideOnly = IsNavigationGuide(path);
         visualModeObject.InitializeMaterials();
 
-        if (ReferenceEquals(path, rebuildPreviewStandIn)) visualModeObject.SetPreview(PathPreviewLook.Material);
+        if (ReferenceEquals(path, rebuildPreviewStandIn)) visualModeObject.SetRebuildPreview();
 
         var stats = pathGO.AddComponent<VisualPathStats>();
         stats.InitFrom(path);

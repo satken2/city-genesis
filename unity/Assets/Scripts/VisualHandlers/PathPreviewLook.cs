@@ -1,9 +1,8 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Look shared by every road construction preview (placement and rebuild): bright yellow whose glow pulses.
-/// All previews use one runtime copy of Resources/PathPreviewMaterial, so the pulse runs once per frame here
-/// and the asset itself is never modified. Kept apart from the shavable-parcel yellow by its brightness and glow.
+/// 敷設プレビューの発光と、変更工事プレビューの材質別の色調を管理する。
 /// </summary>
 public class PathPreviewLook : MonoBehaviour
 {
@@ -13,6 +12,39 @@ public class PathPreviewLook : MonoBehaviour
     private static Material material;
     private static Color baseEmission;
     private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
+    private static readonly Color RebuildTint = new Color(1.45f, 1.38f, 1.10f, 1f);
+    private static readonly Color RebuildGlow = new Color(.055f, .045f, .006f, 0f);
+    private static readonly Dictionary<Material, Material> rebuildMaterials = new Dictionary<Material, Material>();
+
+    static PathPreviewLook()
+    {
+        AssetPackStore.CityChanging += ClearRebuildMaterials;
+        Application.quitting += ClearRebuildMaterials;
+    }
+
+    /// <summary>元のシェーダーとテクスチャを保ち、白線や材質ごとの違いが分かる強さで暖色を足す。</summary>
+    public static Material GetRebuildTint(Material source)
+    {
+        if (source == null) return null;
+        if (rebuildMaterials.TryGetValue(source, out Material tinted) && tinted != null) return tinted;
+        tinted = new Material(source) { name = source.name + " (Rebuild preview)", hideFlags = HideFlags.DontSave };
+        HoverMaterials.ApplyTint(source, tinted, RebuildTint, RebuildGlow);
+        rebuildMaterials[source] = tinted;
+        return tinted;
+    }
+
+    internal static void RefreshRebuildTint(Material source)
+    {
+        if (!rebuildMaterials.TryGetValue(source, out Material tinted) || tinted == null) return;
+        tinted.CopyPropertiesFromMaterial(source);
+        HoverMaterials.ApplyTint(source, tinted, RebuildTint, RebuildGlow);
+    }
+
+    private static void ClearRebuildMaterials()
+    {
+        foreach (Material tinted in rebuildMaterials.Values) if (tinted != null) Destroy(tinted);
+        rebuildMaterials.Clear();
+    }
 
     public static Material Material
     {
