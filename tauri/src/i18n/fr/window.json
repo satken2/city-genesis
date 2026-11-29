@@ -162,8 +162,12 @@
   "opening": {
     "welcome": "Bienvenue dans City Genesis.\nVous êtes maire. Avec les habitants qui s’installeront ici, vous ferez grandir la ville.",
     "plain": "Il n’y a encore ni routes ni maisons.\nLes arbres se balancent au vent et les oiseaux chantent dans les branches.",
-    "village": "Une route et quelques maisons. Une ville est née.\nSi l’argent manque et que les entreprises peinent, que soutiendrez-vous en premier ? Vos choix guideront son essor.",
+    "firstRoad": "Par où feriez-vous passer la première route ?\nPeut-être le long de la lisière, ou tout droit vers la mer.",
+    "village": "Une route et quelques maisons. Un village est né.\nLes habitants vivent de ce qu’ils cultivent sur de petites parcelles.",
+    "cityChoice": "Bâtirez-vous un bourg où quelques habitants mènent une vie tranquille, ou une métropole aux rues bordées de tours ?\nEn tant que maire, c’est à vous de choisir.",
     "city": "Tout a commencé par une simple route.\nQuelle ville bâtirez-vous ici ?",
+    "ready": "Tout est prêt ?\nSélectionnez « $t(opening.start) » pour lancer le jeu.",
+    "start": "Commencer à bâtir ma ville",
     "skip": "Passer"
   },
   "topmenu": {

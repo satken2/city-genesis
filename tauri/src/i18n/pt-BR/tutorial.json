@@ -42,7 +42,7 @@
         "road": "“Vias, ferrovias e infraestrutura” é o botão para criar os caminhos por onde chegam pessoas, mercadorias, eletricidade e água. Ligue moradias e locais de trabalho com vias, conecte lugares distantes com vias férreas e interligue as instalações com linhas de transmissão e tubulações de água. Use-o para sustentar a circulação dos moradores, o comércio das empresas e o fornecimento de eletricidade e água.",
         "land": "“Lotes” é o botão para preparar terrenos para edifícios. Só ter terra não basta para que surjam edifícios. Seja para aumentar as moradias, seja para receber grandes instalações, é preciso um terreno de tamanho adequado.",
         "landDevelopment": "Depois de preparados, os lotes podem ser usados pela cidade para construir edifícios e também se tornam espaço para o surgimento de moradias e empresas privadas. Os edifícios privados surgem conforme a demanda e os regulamentos de construção do bairro. Quando quiser mais moradias ou locais de trabalho, verifique também se há lotes vagos suficientes.",
-        "district": "“Bairro” é o botão para administrar partes da cidade como uma unidade. Você pode definir diretrizes diferentes para cada lugar, como uma área predominantemente residencial ou uma área para concentrar fábricas. Como é possível restringir os tipos de edifícios permitidos em cada bairro, você pode definir uma política de construção adequada para toda a região.",
+        "district": "“$t(taskbar.menuDistrict)” é o botão para administrar partes da cidade como uma unidade. Você pode definir diretrizes diferentes para cada lugar, como uma área predominantemente residencial ou uma área para concentrar fábricas. Como é possível restringir os tipos de edifícios permitidos em cada bairro, você pode definir uma política de construção adequada para toda a região.",
         "districtRules": "Nos detalhes do bairro, você define os tipos de edifícios que podem ser construídos. Use isso de acordo com a cidade que quer desenvolver, por exemplo, para evitar fábricas no meio das áreas residenciais. Também é possível comparar a população e as condições de vida de cada bairro, o que ajuda a decidir quais regiões precisam de apoio.",
         "construction": "“Construção” é o botão para a cidade planejar os edifícios de que precisa. Você pode construir moradias, locais de trabalho, hospitais, escolas, usinas de energia e muito mais. Use-o para aumentar as moradias e os empregos ou suprir serviços que faltam na cidade, como saúde, educação e eletricidade.",
         "transport": "“Transporte público” é o botão para apoiar a locomoção dos moradores com ônibus e trens. Você define linhas e paradas e ajusta as tarifas e os intervalos entre partidas. Use-o para ligar as moradias aos locais de trabalho e às escolas e reduzir o peso dos deslocamentos diários.",
@@ -67,7 +67,7 @@
       },
       "step8": {
         "title": "Veja o limite da cidade",
-        "description": "Levamos a câmera até a extremidade leste da cidade. A área que pode ser usada como cidade é este retângulo, onde há terreno detalhado. A câmera também não consegue sair desse limite. A explicação da tela e dos controles termina aqui. Agora, vamos criar de verdade uma nova área residencial. Clique em “Próximo”."
+        "description": "A câmera está no limite leste da cidade. Você pode construir dentro do retângulo em que o terreno aparece em detalhe. A câmera também fica dentro desse limite. Clique em “$t(tutorial.nextButton)” para começar a traçar um bairro."
       },
       "step9": {
         "title": "Deixe a cidade crescer sozinha",
@@ -92,7 +92,7 @@
       },
       "step13": {
         "title": "Crie um bairro",
-        "description": "Antes de construir, defina o que esta rua vai se tornar. Sem uma diretriz, uma fábrica pode surgir bem ao lado das casas. As diretrizes de cada lugar são definidas por “bairro”. Os bairros são atribuídos via por via, e cada lote pertence ao bairro da via para a qual está voltado. Clique em “Bairro” no painel de ícones para abrir a janela de edição de bairros: você verá que, por enquanto, a cidade inteira é um único bairro.",
+        "description": "Antes de construir, defina o que esta rua vai se tornar. Sem uma diretriz, uma fábrica pode surgir bem ao lado das casas. As diretrizes de cada lugar são definidas por “bairro”. Os bairros são atribuídos via por via, e cada lote pertence ao bairro da via para a qual está voltado. Clique em “$t(taskbar.menuDistrict)” no painel de ícones para abrir a janela de edição de bairros: você verá que, por enquanto, a cidade inteira é um único bairro.",
         "create": "Use o modo de pintura “Por lado da via”. Mude a ferramenta para “Criar novo bairro” e, segurando Ctrl, arraste ao longo da via que você prolongou. Os dois lados da via traçada e os lotes voltados para ela formarão um novo bairro."
       },
       "step14": {
@@ -176,7 +176,7 @@
     },
     "scenario4": {
       "title": "Construa uma ferrovia",
-      "description": "Queremos ligar a área residencial aos locais de trabalho por ferrovia, mas no traçado previsto há edifícios privados e um hospital público. Neste tutorial, você vai aprender sobre aquisição de terrenos, remoção de instalações públicas, trechos elevados sobre as vias, construção de plataformas, edifício da estação e depósito, ajuste de curvas e inclinações, e todo o processo da alimentação elétrica até a inauguração da linha.",
+      "description": "Queremos ligar a área residencial aos locais de trabalho por ferrovia, mas no traçado previsto há edifícios privados e um hospital público. Compre os terrenos e demola o hospital para abrir espaço para os trilhos. Cruze a rua com um viaduto, de olho nas curvas e inclinações. Com as estações e o pátio prontos, ligue a ferrovia à rede elétrica e coloque os trens em circulação.",
       "step1": {
         "title": "Instale as plataformas elevadas",
         "description": "Em “Vias, ferrovias e infraestrutura” → Ferrovias, construa “Plataforma lateral elevada” no lado oeste da cidade e “Plataformas laterais para via dupla” no lado leste. Clique com o botão esquerdo nos pontos inicial e final marcados por círculos, defina a forma com o botão direito e confirme. As duas ficam a 6 m de altura.",
@@ -347,7 +347,7 @@
     },
     "trade": {
       "title": "Faça comércio internacional",
-      "description": "Uma fábrica local quer vender seus produtos no exterior. Neste tutorial, você vai aprender a exportar alimentos por um porto e a importar mercadorias por uma ferrovia de cargas ligada ao país vizinho.",
+      "description": "Uma fábrica local quer vender seus produtos no exterior. Exporte os alimentos da fábrica pelo porto e traga do país vizinho, por trem de carga, as mercadorias que faltam na cidade.",
       "step1": {
         "description": "É preciso um cais de exportação para enviar ao exterior os alimentos produzidos nesta ilha. Construa um “terminal de contêineres” no lote à beira-mar com o marcador amarelo. Como é um tutorial, o prazo de construção será pulado.",
         "title": "Construa um porto de contêineres"
@@ -392,7 +392,7 @@
     },
     "highway": {
       "title": "Construa uma via expressa",
-      "description": "Para acompanhar o crescimento da cidade, os carros precisam de um novo caminho. Neste tutorial, você vai aprender a construir uma via expressa elevada que passa por cima de uma via comum e a ligar as duas com rampas para criar um trevo.",
+      "description": "Para acompanhar o crescimento da cidade, os carros precisam de um novo caminho. Passe a rodovia por cima da via local e construa as rampas de acesso para ligá-la à cidade.",
       "step1": {
         "title": "Cruze por cima com um elevado",
         "open": "Vamos passar por cima da via comum do centro com uma via expressa elevada. Abra “Vias, ferrovias e infraestrutura” no painel de ícones e, em “Vias expressas”, escolha “Auto-estrada de 2 pistas”.",
@@ -415,7 +415,7 @@
     },
     "mining": {
       "title": "Extraia recursos naturais",
-      "description": "A ilha guarda recursos valiosos, mas não há como escoá-los. Neste tutorial, você vai aprender todo o processo de montar uma mina, uma ferrovia de cargas e um porto para extrair o minério, transportá-lo e exportá-lo para o exterior.",
+      "description": "A ilha guarda recursos valiosos, mas não há como escoá-los. Abra uma mina na montanha e leve o minério de trem até o porto para que a ilha possa exportá-lo.",
       "step1": {
         "description": "Ative a exibição de recursos naturais e abra o painel de detalhes do veio de minério a sudeste.",
         "title": "Confira o veio de minério"
@@ -474,7 +474,7 @@
     },
     "tourism": {
       "title": "Desenvolva o turismo",
-      "description": "A ilha não tem porto nem hospedagem para receber os visitantes de suas ruínas, nem uma linha de ônibus para eles. Neste tutorial, você vai aprender a construir um hotel e um terminal de navios de cruzeiro, criar uma linha de ônibus e conferir a chegada de turistas, as vendas dos restaurantes e o uso dos ônibus.",
+      "description": "A ilha não tem porto nem hospedagem para receber os visitantes de suas ruínas, nem uma linha de ônibus para eles. Construa um hotel perto das ruínas e crie uma linha de ônibus do terminal de passageiros até lá. Quando os turistas chegarem, confira quantos usam o ônibus e quanto vende o restaurante em frente às ruínas.",
       "step1": {
         "description": "Construa um “Hotel resort” no lote com o marcador amarelo a oeste das ruínas antigas. Como é um tutorial, o prazo de construção será pulado.",
         "title": "Construa um hotel perto das ruínas"
@@ -497,19 +497,19 @@
       }
     },
     "intro": {
-      "controls": "Você acaba de assumir como prefeito, e pedimos que construa uma cidade onde os moradores possam viver com tranquilidade. Esta cidade ainda não tem moradias para receber novos moradores, nem a eletricidade e a água encanada indispensáveis ao dia a dia. Neste tutorial, você vai aprender o papel do prefeito, como avançar o tempo, como interpretar a situação da cidade e como usar os botões e a câmera; depois, vai conhecer todo o processo de construção da cidade: preparar vias e lotes, definir a diretriz do bairro, construir moradias e levar eletricidade e água.",
-      "scenario4": "Queremos ligar a área residencial aos locais de trabalho por ferrovia, mas no traçado previsto há edifícios privados e um hospital público. Neste tutorial, você vai aprender a aquisição de terrenos e a remoção de instalações públicas, o elevado construído sobre as vias, a construção de plataformas, edifícios de estação e depósito, o ajuste de curvas e inclinações e tudo o que vai da alimentação elétrica à inauguração da linha.",
-      "trade": "Uma fábrica de alimentos local pediu ajuda para levar seus produtos também ao exterior. Também seria bom criar uma rota para trazer do exterior as mercadorias de que a cidade precisa. Neste tutorial, você vai aprender a exportar alimentos por um porto e a importar mercadorias por uma ferrovia de cargas ligada ao país vizinho.",
-      "highway": "À medida que a cidade crescer, haverá cada vez mais veículos transportando pessoas e mercadorias. Para que nem os carros que só estão de passagem se concentrem nas vias comuns, é bom preparar desde já um caminho alternativo. Neste tutorial, você vai aprender a construir uma via expressa elevada que passa por cima de uma via comum e a ligar as duas com rampas para criar um trevo.",
-      "mining": "Esta ilha guarda recursos valiosos. Mas, sem um meio de levá-los da montanha até o porto, essa riqueza não está sendo aproveitada pela indústria da ilha. Neste tutorial, você vai aprender todo o processo de montar uma mina, uma ferrovia de cargas e um porto para extrair o minério, transportá-lo e exportá-lo para o exterior.",
-      "tourism": "Os habitantes da ilha querem que mais pessoas conheçam as ruínas antigas do interior. Mas não há porto nem hospedagem para receber os visitantes, nem uma linha de ônibus do porto até a cidade. Neste tutorial, você vai aprender a construir um hotel e um terminal de navios de cruzeiro, criar uma linha de ônibus e conferir a chegada de turistas, as vendas dos restaurantes e o uso dos ônibus.",
+      "controls": "Você acaba de assumir como prefeito, e pedimos que construa uma cidade onde os moradores possam viver com tranquilidade. Esta cidade ainda não tem moradias para receber novos moradores, nem a eletricidade e a água encanada indispensáveis ao dia a dia. Prolongue a estrada, trace um bairro e leve água e energia às novas casas.",
+      "scenario4": "Queremos ligar a área residencial aos locais de trabalho por ferrovia, mas no traçado previsto há edifícios privados e um hospital público. Compre os terrenos e demola o hospital para abrir espaço para os trilhos. Cruze a rua com um viaduto, de olho nas curvas e inclinações. Com as estações e o pátio prontos, ligue a ferrovia à rede elétrica e coloque os trens em circulação.",
+      "trade": "Uma fábrica de alimentos local pediu ajuda para levar seus produtos também ao exterior. Também seria bom criar uma rota para trazer do exterior as mercadorias de que a cidade precisa. Exporte os alimentos da fábrica pelo porto e traga do país vizinho, por trem de carga, as mercadorias que faltam na cidade.",
+      "highway": "À medida que a cidade crescer, haverá cada vez mais veículos transportando pessoas e mercadorias. Para que nem os carros que só estão de passagem se concentrem nas vias comuns, é bom preparar desde já um caminho alternativo. Passe a rodovia por cima da via local e construa as rampas de acesso para ligá-la à cidade.",
+      "mining": "Esta ilha guarda recursos valiosos. Mas, sem um meio de levá-los da montanha até o porto, essa riqueza não está sendo aproveitada pela indústria da ilha. Abra uma mina na montanha e leve o minério de trem até o porto para que a ilha possa exportá-lo.",
+      "tourism": "Os habitantes da ilha querem que mais pessoas conheçam as ruínas antigas do interior. Mas não há porto nem hospedagem para receber os visitantes, nem uma linha de ônibus do porto até a cidade. Construa um hotel perto das ruínas e crie uma linha de ônibus do terminal de passageiros até lá. Quando os turistas chegarem, confira quantos usam o ônibus e quanto vende o restaurante em frente às ruínas.",
       "heading": "Um pedido ao prefeito",
       "windowTitle": "Tutorial",
-      "marine": "Esta cidade à beira da baía ainda não tem porto nem instalações de petróleo. Neste tutorial, você vai aprender todo o processo de aterrar o mar e construir um cais de tanques, erguer uma ponte de suspensão na entrada da baía, extrair petróleo bruto de um campo submarino e enviá-lo por oleoduto para exportação, e ligar uma ilha afastada à cidade por balsa."
+      "marine": "Esta cidade à beira da baía ainda não tem porto nem instalações de petróleo. Aterre uma área no mar para construir um píer para petroleiros e leve até ele, por oleoduto, o petróleo do campo submarino para exportação. Construa uma ponte pênsil na entrada da baía e ligue a ilha à cidade por balsa."
     },
     "marine": {
       "title": "Desenvolva o mar",
-      "description": "Esta cidade à beira da baía ainda não tem porto nem instalações de petróleo. Neste tutorial, você vai aprender todo o processo de aterrar o mar e construir um cais de tanques, erguer uma ponte de suspensão na entrada da baía, extrair petróleo bruto de um campo submarino e enviá-lo por oleoduto para exportação, e ligar uma ilha afastada à cidade por balsa.",
+      "description": "Esta cidade à beira da baía ainda não tem porto nem instalações de petróleo. Aterre uma área no mar para construir um píer para petroleiros e leve até ele, por oleoduto, o petróleo do campo submarino para exportação. Construa uma ponte pênsil na entrada da baía e ligue a ilha à cidade por balsa.",
       "step1": {
         "title": "Planeje uma obra de aterro",
         "description": "Para fazer um porto, é preciso um cais onde navios grandes possam atracar e terreno para construir as instalações. Aterre o mar no fundo da baía para criar o terreno do porto. Clique no ícone de Terraplenagem, clique com o botão esquerdo nos 4 marcadores amarelos em ordem para desenhar a área e clique com o botão direito para fechá-la. Verifique se o tipo de orçamento está como “Aterro” e confirme a obra."

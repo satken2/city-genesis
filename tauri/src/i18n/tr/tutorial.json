@@ -42,11 +42,11 @@
         "road": "“Yol, demiryolu ve altyapı”, insanların, malların, elektriğin ve suyun ulaşacağı güzergâhları oluşturmaya yarayan düğmedir. Yollarla konutları ve iş yerlerini, demiryolu hatlarıyla uzak yerleri birbirine bağlar; elektrik hatları ve su borularıyla tesisleri birbirine bağlarsınız. Sakinlerin ulaşımını, şirketlerin ticaretini ve elektrik ile su arzını desteklemek için kullanılır.",
         "land": "“Parseller”, binalar için inşaat alanı hazırlamaya yarayan düğmedir. Yalnızca arazinin olması binaların yapılması için yetmez. Konutları artırmak için de büyük tesisleri getirmek için de onlara uygun büyüklükte inşaat alanı gerekir.",
         "landDevelopment": "Hazırladığınız parseller, belediyenin bina inşa edeceği yer olarak kullanılabildiği gibi özel konutların ve şirketlerin gelişeceği yer de olur. Özel binalar talebe ve mahallenin yapı yönetmeliklerine göre inşa edilir. Konut veya iş yeri artırmak istediğinizde yeterince boş parsel olup olmadığını da kontrol edin.",
-        "district": "“Mahalleler”, şehrin bir bölümünü bir bütün olarak yönetmeye yarayan düğmedir. Konutların ağırlıkta olduğu bölgeler veya fabrikaları toplamak istediğiniz bölgeler gibi, yerlere göre farklı politikalar belirleyebilirsiniz. Her mahallede yapılabilecek bina türlerini sınırlayabildiğiniz için bölgenin bütününe uygun bir yapılaşma politikası belirleyebilirsiniz.",
+        "district": "“$t(taskbar.menuDistrict)”, şehrin bir bölümünü bir bütün olarak yönetmeye yarayan düğmedir. Konutların ağırlıkta olduğu bölgeler veya fabrikaları toplamak istediğiniz bölgeler gibi, yerlere göre farklı politikalar belirleyebilirsiniz. Her mahallede yapılabilecek bina türlerini sınırlayabildiğiniz için bölgenin bütününe uygun bir yapılaşma politikası belirleyebilirsiniz.",
         "districtRules": "Mahalle ayrıntılarında yapılabilecek bina türlerini belirleyebilirsiniz. Konut bölgesine fabrikaların karışmasını önlemek gibi, şehrinizi nasıl büyütmek istediğinize göre kullanın. Mahallelerin nüfusunu ve yaşam koşullarını da karşılaştırabildiğiniz için hangi bölgenin desteğe ihtiyacı olduğunu düşünürken ipucu edinirsiniz.",
         "construction": "“İnşaat”, belediyenin ihtiyaç duyduğu binaları planlamaya yarayan düğmedir. Konut, iş yeri, hastane, okul, enerji santrali gibi binalar inşa edebilirsiniz. Konutları ve istihdamı artırmak ya da sağlık, eğitim, elektrik gibi şehirde eksik olan hizmetleri tamamlamak için kullanılır.",
         "transport": "“Toplu taşıma”, otobüs ve trenle sakinlerin ulaşımını desteklemeye yarayan düğmedir. Hatları ve durakları belirleyip bilet ücretlerini ve sefer aralıklarını ayarlayabilirsiniz. Konutları iş yerleri ve okullarla bağlayarak işe ve okula gidiş gelişin yükünü azaltmak için kullanılır.",
-        "propPlacement": "“Dekor nesnesi yerleştirme”, ağaç, kaya gibi nesneler yerleştirerek şehrin manzarasını güzelleştirmeye yarayan düğmedir. Sokaklara yeşillik katmak veya araziyi süslemek istediğinizde kullanın.",
+        "propPlacement": "“$t(taskbar.menuPropPlacement)”, ağaç, kaya gibi nesneler yerleştirerek şehrin manzarasını güzelleştirmeye yarayan düğmedir. Sokaklara yeşillik katmak veya araziyi süslemek istediğinizde kullanın.",
         "cityDevelopment": "“Otomatik şehir geliştirme”, geniş bir alana yolları ve parselleri toplu olarak planlamaya yarayan düğmedir. Haritada geliştirmek istediğiniz alanı boyayıp bir yerleşim düzeni seçtiğinizde yollar ve parseller tek seferde hazırlanır. Yeni bir konut bölgesini veya şehir merkezini sıfırdan açarken kullanın.",
         "constructionProjects": "“İnşaat projeleri” bölümünde planlanan ve süren inşaat işlerini topluca görebilirsiniz. Hangi işlerin ilerlediğine ve nereye para harcandığına bakarak hangi işleri sürdüreceğinize karar verin.",
         "regulation": "“Yönetmelikler”, şehirde yaşamanın ve çalışmanın kurallarını belirlediğiniz yerdir. Hız sınırı, çalışma saatleri, göçmen kabulü ve sosyal güvenlik gibi ayarları yapabilirsiniz. Güvenliğe mi, yaşam rahatlığına mı, yoksa şehrin büyümesine mi öncelik vereceğinizi düşünüp duruma göre ayarlayın.",
@@ -67,7 +67,7 @@
       },
       "step8": {
         "title": "Şehrin sınırına göz atın",
-        "description": "Kamerayı şehrin doğu ucuna taşıdık. Şehir olarak kullanabileceğiniz alan, ayrıntılı arazinin oluşturulduğu bu dikdörtgen alanın içidir. Kamera da bu sınırın dışına çıkamaz. Ekran ve kontrollerle ilgili açıklamalar bu kadar. Şimdi sıra gerçekten yeni bir konut bölgesi kurmakta. “İleri” düğmesine basın."
+        "description": "Kamera şehrin doğu sınırında. Arazinin ayrıntılı göründüğü dikdörtgen alanın içine yapı inşa edebilirsiniz. Kamera da bu sınırlar içinde hareket eder. Yeni bir konut bölgesi kurmaya başlamak için “$t(tutorial.nextButton)” düğmesine basın."
       },
       "step9": {
         "title": "Şehir kendi kendine büyüsün",
@@ -92,7 +92,7 @@
       },
       "step13": {
         "title": "Mahalle oluşturun",
-        "description": "Bina yapmadan önce bu caddeyi nasıl bir yere dönüştüreceğinize karar verin. Bir politika belirlemezseniz konutların hemen yanına fabrika yapılabilir. Yerlere göre politikalar “Mahalle” birimiyle belirlenir. Mahalleler yol yol atanır; parseller baktıkları yolun mahallesine dahil olur. Simge panelindeki “Mahalleler” düğmesine basıp mahalle düzenleme penceresini açtığınızda şu anda tüm kasabanın tek bir mahalle olduğunu görürsünüz.",
+        "description": "Bina yapmadan önce bu caddeyi nasıl bir yere dönüştüreceğinize karar verin. Bir politika belirlemezseniz konutların hemen yanına fabrika yapılabilir. Yerlere göre politikalar “Mahalle” birimiyle belirlenir. Mahalleler yol yol atanır; parseller baktıkları yolun mahallesine dahil olur. Simge panelindeki “$t(taskbar.menuDistrict)” düğmesine basıp mahalle düzenleme penceresini açtığınızda şu anda tüm kasabanın tek bir mahalle olduğunu görürsünüz.",
         "create": "Boyama yöntemi olarak “Yol kenarı” seçeneğini seçin. Aracı “Yeni mahalle oluştur” olarak değiştirin ve Ctrl tuşunu basılı tutarak uzattığınız yolun üzerinden geçin. Üzerinden geçtiğiniz yolun iki yakası ve bu yola bakan parseller yeni mahalle olur."
       },
       "step14": {
@@ -176,7 +176,7 @@
     },
     "scenario4": {
       "title": "Demiryolu inşa edin",
-      "description": "Konut bölgesini ve iş yerlerini demiryoluyla bağlamak istiyoruz, ancak planlanan güzergâhta özel binalar ve bir kamu hastanesi var. Bu eğitimde arazi edinimini ve kamu tesislerinin kaldırılmasını, yolun üzerinden geçen yükseltilmiş hatları, peron, istasyon binası ve depo inşasını, eğri ve eğimlerin ayarlanmasını, elektrik beslemesinden hattın hizmete açılmasına kadar olan süreci öğrenebilirsiniz.",
+      "description": "Konut bölgesini ve iş yerlerini demiryoluyla bağlamak istiyoruz, ancak planlanan güzergâhta özel binalar ve bir kamu hastanesi var. Raylara yer açmak için arsaları satın alıp hastaneyi yıkın. Virajları ve eğimi kontrol ederek hattı bir viyadükle yolun üzerinden geçirin. İstasyonlar ve depo hazır olduğunda hatta elektrik verip tren seferlerini başlatın.",
       "step1": {
         "title": "Yükseltilmiş peronları yerleştirin",
         "description": "“Yol, demiryolu ve altyapı” → Demiryolu bölümünden kasabanın batısına “Yükseltilmiş yan peron”, doğusuna “Çift hatlı yan peronlar” inşa edin. Daireyle işaretli başlangıç ve bitiş noktalarına sol tıklayın; sağ tıklayarak şekli belirleyip onaylayın. İkisinin de yüksekliği 6 m.",
@@ -347,7 +347,7 @@
     },
     "trade": {
       "title": "Uluslararası ticaret yapalım",
-      "description": "Yerel bir fabrika ürünlerini yurt dışında satmak istiyor. Bu eğitimde bir limandan gıda ihraç etmeyi ve komşu ülkeye uzanan yük demiryoluyla mal ithal etmeyi öğrenebilirsiniz.",
+      "description": "Yerel bir fabrika ürünlerini yurt dışında satmak istiyor. Fabrikanın gıda ürünlerini limandan ihraç edin. Kasabada eksik olan malları da komşu ülkeden yük treniyle getirin.",
       "step1": {
         "description": "Bu adada üretilen gıdaları ihraç etmek için bir ihracat rıhtımı gerekiyor. Kıyıdaki sarı işaretli parsele “konteyner terminal” inşa edin. Bu bir eğitim olduğu için inşaat süresi atlanır.",
         "title": "Konteyner limanı kurun"
@@ -392,7 +392,7 @@
     },
     "highway": {
       "title": "Otoyol yapalım",
-      "description": "Kasabanın büyümesine hazırlık olarak araçlar için yeni bir geçiş yolu gerekiyor. Bu eğitimde normal yolun üzerinden viyadükle geçen bir otoyol yapmayı ve rampalarla bağlayarak otoyol kavşağı oluşturmayı öğrenebilirsiniz.",
+      "description": "Kasabanın büyümesine hazırlık olarak araçlar için yeni bir geçiş yolu gerekiyor. Otoyolu yerel yolun üzerinden geçirin ve kasabaya ulaşım için giriş ve çıkış rampaları kurun.",
       "step1": {
         "title": "Viyadükle üstten geçin",
         "open": "Ortadaki normal yolun üzerinden viyadüklü bir otoyolla geçeceğiz. Simge panelinde “Yol, demiryolu ve altyapı” bölümünü açın ve “Otoyollar” altından “2 şeritli otoyol” seçeneğini seçin.",
@@ -415,7 +415,7 @@
     },
     "mining": {
       "title": "Kaynak çıkaralım",
-      "description": "Adada değerli kaynaklar yatıyor ama onları dışarı taşımanın bir yolu yok. Bu eğitimde bir maden, yük demiryolu ve liman kurarak cevheri çıkarıp taşımaktan yurt dışına ihraç etmeye kadar tüm süreci öğrenebilirsiniz.",
+      "description": "Adada değerli kaynaklar yatıyor ama onları dışarı taşımanın bir yolu yok. Dağda bir maden ocağı açın ve cevheri ihraç edebilmek için yük treniyle limana taşıyın.",
       "step1": {
         "description": "Doğal kaynakları görünür yapın ve güneydoğudaki maden damarının ayrıntı panelini açın.",
         "title": "Maden damarını inceleyin"
@@ -474,7 +474,7 @@
     },
     "tourism": {
       "title": "Turizmi geliştirelim",
-      "description": "Adadaki antik kalıntılara gelecek ziyaretçileri karşılayacak bir liman ve konaklama yeri yok; ziyaretçiler için bir otobüs hattı da bulunmuyor. Bu eğitimde bir otel ve yolcu gemisi terminali inşa etmeyi, bir otobüs hattı oluşturmayı ve turistlerin gelişini, restoranların satışlarını ve otobüs kullanımını kontrol etmeyi öğrenebilirsiniz.",
+      "description": "Adadaki antik kalıntılara gelecek ziyaretçileri karşılayacak bir liman ve konaklama yeri yok; ziyaretçiler için bir otobüs hattı da bulunmuyor. Kalıntıların yakınına bir otel kurun ve yolcu terminalinden oraya bir otobüs hattı açın. Turistler geldiğinde otobüse kaç kişinin bindiğine ve kalıntıların önündeki restoranın satışlarına bakın.",
       "step1": {
         "description": "Antik kalıntıların batısındaki sarı işaretli parsele “Tatil oteli” inşa edin. Bu bir eğitim olduğu için inşaat süresi atlanır.",
         "title": "Kalıntıların yanına otel inşa edin"
@@ -497,19 +497,19 @@
       }
     },
     "intro": {
-      "controls": "Yeni belediye başkanımız olarak sizden, sakinlerin güven içinde yaşayabileceği bir şehir kurmanızı rica ediyoruz. Bu kasabada henüz yeni sakinleri karşılayacak konutlar da, yaşam için vazgeçilmez olan elektrik ve su da yok. Bu eğitimde önce belediye başkanının rolünü, zamanın nasıl ilerletildiğini, şehrin durumunu nasıl okuyacağınızı, düğme ve kamera kontrollerini öğrenecek; ardından yolları ve parselleri hazırlamaktan, mahallenin gelişim yönünü belirleyip konut inşa etmeye ve elektrik ile suyu ulaştırmaya kadar şehir kurmanın akışını öğrenebileceksiniz.",
-      "scenario4": "Konut bölgesini iş yerlerine demiryoluyla bağlamak istiyoruz, ancak planlanan alanda özel binalar ve bir kamu hastanesi bulunuyor. Bu eğitimde arazi edinimini ve kamu tesislerinin kaldırılmasını, yolların üzerinden geçen viyadükleri, peron, istasyon binası ve depo inşasını, eğri ve eğim ayarlarını, elektrik bağlantısından hattın hizmete açılmasına kadar her şeyi öğrenebilirsiniz.",
-      "trade": "Yerel bir gıda fabrikası, ürünlerini yurt dışına da ulaştırmak istediğini söyleyerek bize danıştı. Kasabanın ihtiyaç duyduğu malları yurt dışından getirmek için bir tedarik yolu da kurmak istiyoruz. Bu eğitimde bir limandan gıda ihraç etmeyi ve komşu ülkeye uzanan yük demiryoluyla mal ithal etmeyi öğrenebilirsiniz.",
-      "highway": "Kasaba büyüdükçe insan ve yük taşıyan araçların sayısı da artacak. Kasabadan yalnızca geçip giden araçlar da normal yollara yığılmasın diye şimdiden ayrı bir geçiş yolu hazırlamak istiyoruz. Bu eğitimde normal yolun üzerinden viyadükle geçen bir otoyol yapmayı ve rampalarla bağlayarak otoyol kavşağı oluşturmayı öğrenebilirsiniz.",
-      "mining": "Bu adada değerli kaynaklar yatıyor. Ancak onları dağdan limana taşımanın bir yolu olmadığı için bu kıymetli kaynaklar adanın sanayisine kazandırılamıyor. Bu eğitimde bir maden, yük demiryolu ve liman kurarak cevheri çıkarıp taşımaktan yurt dışına ihraç etmeye kadar tüm süreci öğrenebilirsiniz.",
-      "tourism": "Ada halkı, iç kesimlerdeki antik kalıntıları daha çok insanın görmesini istiyor. Ancak ziyaretçileri karşılayacak bir liman ve konaklama yeri yok; limandan kasabaya giden bir otobüs hattı da henüz bulunmuyor. Bu eğitimde bir otel ve yolcu gemisi terminali inşa etmeyi, bir otobüs hattı oluşturmayı ve turistlerin gelişini, restoranların satışlarını ve otobüs kullanımını kontrol etmeyi öğrenebilirsiniz.",
+      "controls": "Yeni belediye başkanımız olarak sizden, sakinlerin güven içinde yaşayabileceği bir şehir kurmanızı rica ediyoruz. Bu kasabada henüz yeni sakinleri karşılayacak konutlar da, yaşam için vazgeçilmez olan elektrik ve su da yok. Yolu uzatıp bir konut bölgesi kurun ve yeni evlere su ve elektrik götürün.",
+      "scenario4": "Konut bölgesini iş yerlerine demiryoluyla bağlamak istiyoruz, ancak planlanan alanda özel binalar ve bir kamu hastanesi bulunuyor. Raylara yer açmak için arsaları satın alıp hastaneyi yıkın. Virajları ve eğimi kontrol ederek hattı bir viyadükle yolun üzerinden geçirin. İstasyonlar ve depo hazır olduğunda hatta elektrik verip tren seferlerini başlatın.",
+      "trade": "Yerel bir gıda fabrikası, ürünlerini yurt dışına da ulaştırmak istediğini söyleyerek bize danıştı. Kasabanın ihtiyaç duyduğu malları yurt dışından getirmek için bir tedarik yolu da kurmak istiyoruz. Fabrikanın gıda ürünlerini limandan ihraç edin. Kasabada eksik olan malları da komşu ülkeden yük treniyle getirin.",
+      "highway": "Kasaba büyüdükçe insan ve yük taşıyan araçların sayısı da artacak. Kasabadan yalnızca geçip giden araçlar da normal yollara yığılmasın diye şimdiden ayrı bir geçiş yolu hazırlamak istiyoruz. Otoyolu yerel yolun üzerinden geçirin ve kasabaya ulaşım için giriş ve çıkış rampaları kurun.",
+      "mining": "Bu adada değerli kaynaklar yatıyor. Ancak onları dağdan limana taşımanın bir yolu olmadığı için bu kıymetli kaynaklar adanın sanayisine kazandırılamıyor. Dağda bir maden ocağı açın ve cevheri ihraç edebilmek için yük treniyle limana taşıyın.",
+      "tourism": "Ada halkı, iç kesimlerdeki antik kalıntıları daha çok insanın görmesini istiyor. Ancak ziyaretçileri karşılayacak bir liman ve konaklama yeri yok; limandan kasabaya giden bir otobüs hattı da henüz bulunmuyor. Kalıntıların yakınına bir otel kurun ve yolcu terminalinden oraya bir otobüs hattı açın. Turistler geldiğinde otobüse kaç kişinin bindiğine ve kalıntıların önündeki restoranın satışlarına bakın.",
       "heading": "Belediye başkanına bir rica",
       "windowTitle": "Eğitim",
-      "marine": "Körfeze bakan bu kasabada henüz ne bir liman ne de petrol tesisi var. Bu eğitimde denizi doldurarak bir tanker iskelesi kurmaktan körfez ağzına asma köprü yapmaya, deniz tabanındaki petrol sahasından çıkarılan ham petrolü boru hattıyla taşıyıp ihraç etmeye ve açıktaki adayı kasabaya feribotla bağlamaya kadar tüm süreci öğrenebilirsiniz."
+      "marine": "Körfeze bakan bu kasabada henüz ne bir liman ne de petrol tesisi var. Denizi doldurarak tanker iskelesine yer açın ve deniz altındaki sahadan çıkan ham petrolü ihraç etmek için iskeleye boru hattıyla taşıyın. Körfezin girişine bir asma köprü kurun ve kasaba ile ada arasında feribot seferleri başlatın."
     },
     "marine": {
       "title": "Denizi değerlendirelim",
-      "description": "Körfeze bakan bu kasabada henüz ne bir liman ne de petrol tesisi var. Bu eğitimde denizi doldurarak bir tanker iskelesi kurmaktan körfez ağzına asma köprü yapmaya, deniz tabanındaki petrol sahasından çıkarılan ham petrolü boru hattıyla taşıyıp ihraç etmeye ve açıktaki adayı kasabaya feribotla bağlamaya kadar tüm süreci öğrenebilirsiniz.",
+      "description": "Körfeze bakan bu kasabada henüz ne bir liman ne de petrol tesisi var. Denizi doldurarak tanker iskelesine yer açın ve deniz altındaki sahadan çıkan ham petrolü ihraç etmek için iskeleye boru hattıyla taşıyın. Körfezin girişine bir asma köprü kurun ve kasaba ile ada arasında feribot seferleri başlatın.",
       "step1": {
         "title": "Dolgu çalışmasını planlayalım",
         "description": "Liman kurmak için büyük gemilerin yanaşabileceği bir rıhtım ve tesislerin inşa edileceği arazi gerekir. Körfezin iç kısmındaki denizi doldurarak limanın kurulacağı araziyi oluşturalım. Toprak işleri simgesine basın, dört sarı işarete sırayla sol tıklayarak alanı çizin ve sağ tıklayarak kapatın. Maliyet tahmininde türün “Dolgu” olarak göründüğünü kontrol edip çalışmayı onaylayın."

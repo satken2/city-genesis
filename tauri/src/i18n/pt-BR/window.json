@@ -162,8 +162,12 @@
   "opening": {
     "welcome": "Boas-vindas a City Genesis.\nVocê está à frente da prefeitura. Junto com quem vier morar aqui, vai fazer a cidade crescer.",
     "plain": "Ainda não há estradas nem casas.\nAs árvores balançam ao vento e o canto dos pássaros ecoa entre os galhos.",
-    "village": "Uma estrada e algumas casas. Assim nasce uma cidade.\nSe o dinheiro apertar e a indústria tiver dificuldades, o que você vai apoiar primeiro? Suas escolhas guiarão o crescimento.",
+    "firstRoad": "Por onde você traçaria a primeira estrada?\nEla poderia contornar a mata ou seguir direto até o mar.",
+    "village": "Uma estrada e algumas casas. Assim nasce um povoado.\nAs pessoas daqui vivem do cultivo de pequenos lotes de terra.",
+    "cityChoice": "Você vai criar uma cidade pequena, onde poucos moradores levam a vida sem pressa, ou uma metrópole com ruas ladeadas de prédios altos?\nVocê está à frente da prefeitura. A escolha é sua.",
     "city": "Tudo começou com uma única estrada.\nQue cidade você vai construir aqui?",
+    "ready": "Tudo pronto?\nSelecione “$t(opening.start)” para iniciar o jogo.",
+    "start": "Começar a construir minha cidade",
     "skip": "Pular"
   },
   "topmenu": {

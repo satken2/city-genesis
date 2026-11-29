@@ -67,7 +67,7 @@
       },
       "step8": {
         "title": "Se stadens gräns",
-        "description": "Nu har vi flyttat kameran till stadens östra kant. Det du kan använda som stad är den här rektangeln, där detaljerad terräng finns, och kameran kan inte heller lämna den. Det var allt om skärmen och styrningen. Nu ska vi anlägga ett nytt bostadsområde på riktigt. Tryck på ”Nästa”."
+        "description": "Kameran är vid stadens östra gräns. Du kan bygga inom den rektangel där terrängen visas i detalj. Även kameran håller sig inom den gränsen. Tryck på ”$t(tutorial.nextButton)” för att börja bygga ett nytt bostadsområde."
       },
       "step9": {
         "title": "Låt staden växa av sig själv",
@@ -176,7 +176,7 @@
     },
     "scenario4": {
       "title": "Bygg en järnväg",
-      "description": "Vi vill knyta ihop bostadsområdet och arbetsplatserna med järnväg, men längs den planerade sträckan ligger privata byggnader och ett offentligt sjukhus. I den här handledningen lär du dig om markförvärv och rivning av offentliga anläggningar, upphöjda spår ovanför vägar, att bygga plattformar, stationsbyggnader och depåer, att justera kurvor och lutning samt allt från elförsörjning till att öppna en linje.",
+      "description": "Vi vill knyta ihop bostadsområdet och arbetsplatserna med järnväg, men längs den planerade sträckan ligger privata byggnader och ett offentligt sjukhus. Köp in marken och riv sjukhuset för att ge plats åt spåren. Dra banan på en viadukt över vägen och håll ett öga på kurvor och lutningar. När stationerna och depån är klara kan du koppla in strömmen och börja köra tågen.",
       "step1": {
         "title": "Bygg upphöjda plattformar",
         "description": "Öppna ”Vägar, järnväg och infrastruktur” → ”Järnväg” och bygg ”Upphöjd sidoplattform” på stadens västra sida och ”Dubbelspår med sidoplattformar” på den östra. Vänsterklicka på start- och slutpunkten i cirklarna, högerklicka för att bestämma formen och bekräfta. Båda ska ligga på 6 m höjd.",
@@ -347,7 +347,7 @@
     },
     "trade": {
       "title": "Börja med internationell handel",
-      "description": "En lokal fabrik vill hitta kunder utomlands. I den här handledningen lär du dig att exportera livsmedel via en hamn och att importera varor med godståg från grannlandet.",
+      "description": "En lokal fabrik vill hitta kunder utomlands. Skeppa ut fabrikens livsmedel via hamnen och hämta de varor staden saknar med godståg från grannlandet.",
       "step1": {
         "description": "För att kunna exportera livsmedlen som produceras på ön behövs en exportkaj. Bygg en ”Containerterminal” på tomten vid kusten med den gula markören. Eftersom det här är en handledning hoppas byggtiden över.",
         "title": "Bygg en containerhamn"
@@ -392,7 +392,7 @@
     },
     "highway": {
       "title": "Bygg en motorväg",
-      "description": "När staden växer behövs en ny väg för bilarna. I den här handledningen lär du dig att bygga en motorväg som korsar en vanlig väg på en viadukt och att ansluta dem med ramper till en trafikplats.",
+      "description": "När staden växer behövs en ny väg för bilarna. Dra motorvägen över den lokala vägen och bygg på- och avfarter så att bilisterna kan ta sig till staden.",
       "step1": {
         "title": "Korsa på viadukt",
         "open": "Den vanliga vägen i mitten ska korsas av en upphöjd motorväg. Öppna ”Vägar, järnväg och infrastruktur” i ikonpanelen och välj ”Tvåfilig motorväg” under ”Motorvägar”.",
@@ -415,7 +415,7 @@
     },
     "mining": {
       "title": "Utvinn naturresurser",
-      "description": "Under ön finns värdefulla resurser, men det finns inget sätt att frakta ut dem. I den här handledningen lär du dig att bygga upp en gruva, en godsjärnväg och en hamn, och följer hela kedjan från brytning och transport av malm till export utomlands.",
+      "description": "Under ön finns värdefulla resurser, men det finns inget sätt att frakta ut dem. Öppna en gruva i bergen och kör malmen med godståg till hamnen så att ön kan exportera den.",
       "step1": {
         "description": "Slå på visningen av naturresurser och öppna detaljpanelen för malmfyndigheten i sydost.",
         "title": "Undersök malmfyndigheten"
@@ -474,7 +474,7 @@
     },
     "tourism": {
       "title": "Utveckla turismen",
-      "description": "Det saknas både hamn och boende för att ta emot resenärer till öns ruiner, och det finns ingen busslinje för turister. I den här handledningen lär du dig att bygga ett hotell och en passagerarterminal, lägga upp en busslinje och kontrollera turisternas ankomst, restaurangens försäljning och hur bussen används.",
+      "description": "Det saknas både hamn och boende för att ta emot resenärer till öns ruiner, och det finns ingen busslinje för turister. Bygg ett hotell vid ruinerna och ordna en busslinje dit från passagerarterminalen. När turisterna kommer kan du se hur många som tar bussen och hur mycket restaurangen vid ruinerna säljer för.",
       "step1": {
         "description": "Bygg ett ”Turisthotell” på tomten med den gula markören väster om de antika ruinerna. Eftersom det här är en handledning hoppas byggtiden över.",
         "title": "Bygg ett hotell vid ruinerna"
@@ -497,19 +497,19 @@
       }
     },
     "intro": {
-      "controls": "Som nyvald borgmästare får du i uppdrag att bygga en stad där invånarna kan leva tryggt. Här finns ännu inga bostäder för nya invånare, och inte heller el eller vatten som vardagen kräver. I den här handledningen lär du dig först borgmästarens roll, hur du låter tiden gå, hur du läser av stadens tillstånd och hur knappar och kamera fungerar. Sedan går du igenom hela stadsbyggandet: att förbereda vägar och tomter, bestämma inriktning för en stadsdel, bygga bostäder och leverera el och vatten.",
-      "scenario4": "Vi vill knyta ihop bostadsområdet och arbetsplatserna med järnväg, men längs den planerade sträckan ligger privata byggnader och ett offentligt sjukhus. I den här handledningen lär du dig om markförvärv och rivning av offentliga anläggningar, upphöjda spår ovanför vägar, att bygga plattformar, stationsbyggnader och depåer, att justera kurvor och lutning samt allt från elförsörjning till att öppna en linje.",
-      "trade": "Den lokala livsmedelsfabriken vill gärna sälja sina varor även utomlands. Staden vill också kunna ta in varor den behöver från andra länder. I den här handledningen lär du dig att exportera livsmedel via en hamn och att importera varor med godståg från grannlandet.",
-      "highway": "När staden växer blir det fler fordon som fraktar människor och varor. För att inte all genomfartstrafik ska hamna på de vanliga vägarna vill staden redan nu ordna en alternativ väg. I den här handledningen lär du dig att bygga en motorväg som korsar en vanlig väg på en viadukt och att ansluta dem med ramper till en trafikplats.",
-      "mining": "Under den här ön finns värdefulla resurser. Men det finns inget sätt att frakta dem från berget till hamnen, så öns näringsliv kan inte dra nytta av rikedomen. I den här handledningen lär du dig att bygga upp en gruva, en godsjärnväg och en hamn, och följer hela kedjan från brytning och transport av malm till export utomlands.",
-      "tourism": "Öborna önskar att fler fick se de antika ruinerna inne på ön. Men det finns varken hamn eller boende för resenärer, och ingen busslinje från hamnen in till staden. I den här handledningen lär du dig att bygga ett hotell och en passagerarterminal, lägga upp en busslinje och kontrollera turisternas ankomst, restaurangens försäljning och hur bussen används.",
+      "controls": "Som nyvald borgmästare får du i uppdrag att bygga en stad där invånarna kan leva tryggt. Här finns ännu inga bostäder för nya invånare, och inte heller el eller vatten som vardagen kräver. Förläng vägen, anlägg ett bostadsområde och ordna el och vatten till de nya husen.",
+      "scenario4": "Vi vill knyta ihop bostadsområdet och arbetsplatserna med järnväg, men längs den planerade sträckan ligger privata byggnader och ett offentligt sjukhus. Köp in marken och riv sjukhuset för att ge plats åt spåren. Dra banan på en viadukt över vägen och håll ett öga på kurvor och lutningar. När stationerna och depån är klara kan du koppla in strömmen och börja köra tågen.",
+      "trade": "Den lokala livsmedelsfabriken vill gärna sälja sina varor även utomlands. Staden vill också kunna ta in varor den behöver från andra länder. Skeppa ut fabrikens livsmedel via hamnen och hämta de varor staden saknar med godståg från grannlandet.",
+      "highway": "När staden växer blir det fler fordon som fraktar människor och varor. För att inte all genomfartstrafik ska hamna på de vanliga vägarna vill staden redan nu ordna en alternativ väg. Dra motorvägen över den lokala vägen och bygg på- och avfarter så att bilisterna kan ta sig till staden.",
+      "mining": "Under den här ön finns värdefulla resurser. Men det finns inget sätt att frakta dem från berget till hamnen, så öns näringsliv kan inte dra nytta av rikedomen. Öppna en gruva i bergen och kör malmen med godståg till hamnen så att ön kan exportera den.",
+      "tourism": "Öborna önskar att fler fick se de antika ruinerna inne på ön. Men det finns varken hamn eller boende för resenärer, och ingen busslinje från hamnen in till staden. Bygg ett hotell vid ruinerna och ordna en busslinje dit från passagerarterminalen. När turisterna kommer kan du se hur många som tar bussen och hur mycket restaurangen vid ruinerna säljer för.",
       "heading": "En vädjan till borgmästaren",
       "windowTitle": "Handledning",
-      "marine": "Den här staden vid viken har ännu varken hamn eller oljeanläggningar. I den här handledningen fyller du ut havet och bygger en tankerkaj, slår en hängbro över vikens mynning, pumpar upp råolja ur ett oljefält under havsbotten och skickar den i en rörledning för export, och knyter ihop en ö utanför kusten med staden med färja."
+      "marine": "Den här staden vid viken har ännu varken hamn eller oljeanläggningar. Fyll ut ett område i havet för en tankfartygskaj och led råolja från fältet under havsbotten till kajen för export. Bygg en hängbro över inloppet till bukten och ordna en färjeförbindelse mellan staden och ön."
     },
     "marine": {
       "title": "Utveckla havet",
-      "description": "Den här staden vid viken har ännu varken hamn eller oljeanläggningar. I den här handledningen fyller du ut havet och bygger en tankerkaj, slår en hängbro över vikens mynning, pumpar upp råolja ur ett oljefält under havsbotten och skickar den i en rörledning för export, och knyter ihop en ö utanför kusten med staden med färja.",
+      "description": "Den här staden vid viken har ännu varken hamn eller oljeanläggningar. Fyll ut ett område i havet för en tankfartygskaj och led råolja från fältet under havsbotten till kajen för export. Bygg en hängbro över inloppet till bukten och ordna en färjeförbindelse mellan staden och ön.",
       "step1": {
         "title": "Planera en utfyllnad",
         "description": "En hamn behöver en kaj där stora fartyg kan lägga till och mark att bygga anläggningarna på. Fyll ut havet längst in i viken för att skapa mark för en hamn. Tryck på ikonen ”Markarbeten”, vänsterklicka på de fyra gula markörerna i tur och ordning för att rita området och högerklicka för att sluta det. Kontrollera att kostnadsberäkningen gäller ”Utfyllnad” och bekräfta arbetet."

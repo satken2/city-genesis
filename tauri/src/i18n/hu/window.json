@@ -162,8 +162,12 @@
   "opening": {
     "welcome": "Üdvözlünk a City Genesisben!\nTe vagy a polgármester. Az ide költözőkkel együtt építheted fel a várost.",
     "plain": "Itt még nincsenek utak vagy házak.\nA fák hajladoznak a szélben, az ágakról madárdal hallatszik.",
-    "village": "Egy út és néhány ház. Így születik egy falu.\nHa kevés a pénz és nehezen fejlődik az ipar, mit támogatsz először? Döntéseid alakítják a falu jövőjét.",
+    "firstRoad": "Merre vezetnéd az első utat?\nTalán az erdő szélén, vagy egyenesen le a tengerhez.",
+    "village": "Egy út és néhány ház. Így születik egy falu.\nAz itt élők kis földjeik megműveléséből tartják fenn magukat.",
+    "cityChoice": "Kisvárost építesz, ahol maroknyi ember élhet nyugalomban, vagy nagyvárost, ahol az utcákat toronyházak szegélyezik?\nTe vagy a polgármester, a döntés a tiéd.",
     "city": "Mindez egyetlen úttal kezdődött.\nTe milyen várost építesz itt?",
+    "ready": "Készen állsz?\nA játék elindításához nyomd meg a „$t(opening.start)” gombot.",
+    "start": "Városépítés megkezdése",
     "skip": "Kihagyás"
   },
   "topmenu": {

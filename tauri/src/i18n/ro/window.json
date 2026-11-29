@@ -162,8 +162,12 @@
   "opening": {
     "welcome": "Bun venit în City Genesis!\nEști la conducerea primăriei. Împreună cu oamenii care se vor stabili aici, vei face orașul să crească.",
     "plain": "Încă nu sunt nici drumuri, nici case.\nCopacii se leagănă în vânt, iar printre ramuri se aud păsările cântând.",
-    "village": "Un drum și câteva case. Așa ia naștere o așezare.\nCând banii sunt puțini și industria se dezvoltă greu, ce vei sprijini mai întâi? Alegerile tale îi vor hotărî viitorul.",
+    "firstRoad": "Pe unde ai trasa primul drum?\nPoate pe la marginea pădurii sau de-a dreptul spre mare.",
+    "village": "Un drum și câteva case. Așa se naște o așezare.\nOamenii de aici își câștigă traiul cultivând mici parcele de pământ.",
+    "cityChoice": "Vei construi un orășel în care o mână de oameni să ducă o viață tihnită sau o metropolă cu străzi mărginite de clădiri înalte?\nCa primar, tu alegi.",
     "city": "Totul a început cu un singur drum.\nCe fel de oraș vei construi aici?",
+    "ready": "Ești gata?\nApasă pe „$t(opening.start)” pentru a începe jocul.",
+    "start": "Începe să construiești orașul",
     "skip": "Sari peste"
   },
   "topmenu": {

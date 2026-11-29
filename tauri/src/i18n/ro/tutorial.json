@@ -17,9 +17,9 @@
         "tracking": "„Lista cetățenilor” te ajută să cauți locuitori după nume sau alte criterii și să revii mai târziu la viața și naveta celor care te interesează. Dacă adaugi pe cineva la urmărire din detaliile cetățeanului, îi poți deschide informațiile de aici. Folosește-o când vrei să cunoști viața fiecărui om, pe care cifrele generale ale orașului nu o arată.",
         "bulldozer": "„Buldozerul” șterge parcelele libere și anulează clădirile sau drumurile planificate. Apasă butonul, fă clic pe obiect în vederea 3D, iar când termini, apasă din nou butonul ca să-l dezactivezi. Ca să înlături o clădire sau un drum deja finalizat, deschide detaliile lui și alege dărâmarea.",
         "services": "Indicatoarele cu fulger, picătură și navă arată câtă rezervă de capacitate mai ai la curent, la apă și la import-export. Cu cât se apropie de maxim, cu atât cererea sau volumul operat crește și rezerva scade. Apasă pe ele ca să vezi facilitățile publice și punctele de import-export. Înainte să extinzi orașul, verifică dacă nu trebuie să construiești facilități noi.",
-        "score": "„Scorul” arată, pe ansamblu, cât de mulțumiți sunt locuitorii de viața în oraș. Cu cât e mai mare, cu atât orașul e mai plăcut de locuit. Îl îmbunătățești asigurând locuințe, locuri de muncă, îngrijire medicală și un mediu de viață bun. Când scade, caută ce le lipsește locuitorilor.",
-        "budget": "„Bugetul” arată cheltuielile estimate pentru luna următoare față de veniturile din luna trecută. Când acul indicatorului se duce spre dreapta, cheltuielile depășesc veniturile. Când se duce spre stânga, rămân bani în plus. Verifică-l înainte să dai timpul înainte.",
-        "budget_week": "„Bugetul” arată cheltuielile estimate pentru săptămâna următoare față de veniturile din săptămâna trecută. Când acul indicatorului se duce spre dreapta, cheltuielile depășesc veniturile. Când se duce spre stânga, rămân bani în plus. Verifică-l înainte să dai timpul înainte.",
+        "score": "Indicatorul „$t(taskbar.scoreMeterLabel)” arată, pe ansamblu, cât de mulțumiți sunt locuitorii de viața în oraș. Cu cât e mai mare, cu atât orașul e mai plăcut de locuit. Îl îmbunătățești asigurând locuințe, locuri de muncă, îngrijire medicală și un mediu de viață bun. Când scade, caută ce le lipsește locuitorilor.",
+        "budget": "Indicatorul „$t(taskbar.budgetMeterLabel)” arată cheltuielile estimate pentru luna următoare față de veniturile din luna trecută. Când acul indicatorului se duce spre dreapta, cheltuielile depășesc veniturile. Când se duce spre stânga, rămân bani în plus. Verifică-l înainte să dai timpul înainte.",
+        "budget_week": "Indicatorul „$t(taskbar.budgetMeterLabel)” arată cheltuielile estimate pentru săptămâna următoare față de veniturile din săptămâna trecută. Când acul indicatorului se duce spre dreapta, cheltuielile depășesc veniturile. Când se duce spre stânga, rămân bani în plus. Verifică-l înainte să dai timpul înainte.",
         "budgetChanges": "Dacă pornești mai multe lucrări la drumuri și facilități sau mărești nivelul de funcționare al facilităților ori ritmul lucrărilor, ai nevoie de mai mulți bani și indicatorul bugetului urcă. Reducând funcționarea sau ritmul lucrărilor, scazi cheltuielile estimate. Dacă veniturile din impozite cresc, aceleași cheltuieli coboară indicatorul.",
         "budgetPlanning": "Dacă indicatorul e jos, ai bani de cheltuit pentru oraș. Gândește-te să investești în serviciile care lipsesc sau în facilitățile de care vei avea nevoie.",
         "date": "Data arată cât de departe a ajuns timpul în oraș. Folosește-o ca reper pentru progresul construcțiilor și schimbările de sezon. Cât timp planifici, data stă pe loc; se actualizează când dai timpul înainte cu „Start”.",
@@ -67,7 +67,7 @@
       },
       "step8": {
         "title": "Vezi limitele orașului",
-        "description": "Am mutat camera la marginea de est a orașului. Pentru oraș poți folosi doar suprafața din interiorul acestui pătrat, unde relieful este generat în detaliu. Nici camera nu poate ieși dincolo de această limită. Cu asta am terminat explicațiile despre ecran și comenzi. Acum hai să creăm un cartier rezidențial nou. Apasă „Următorul”."
+        "description": "Camera se află la marginea de est a orașului. Poți construi în interiorul dreptunghiului în care terenul se vede în detaliu. Și camera rămâne în aceste limite. Apasă „$t(tutorial.nextButton)” pentru a începe amenajarea unui cartier."
       },
       "step9": {
         "title": "Lasă orașul să crească singur",
@@ -176,7 +176,7 @@
     },
     "scenario4": {
       "title": "Construiește o cale ferată",
-      "description": "Vrem să legăm cartierul de locuințe de zona cu locuri de muncă printr-o cale ferată, dar pe traseul planificat se află clădiri private și un spital public. În acest tutorial vei învăța achiziția de terenuri și demolarea facilităților publice, construcția pe viaduct deasupra drumului, construirea peroanelor, a clădirilor stațiilor și a depoului, ajustarea curbelor și a pantelor, iar la final alimentarea cu energie și deschiderea liniei.",
+      "description": "Vrem să legăm cartierul de locuințe de zona cu locuri de muncă printr-o cale ferată, dar pe traseul planificat se află clădiri private și un spital public. Cumpără terenurile și demolează spitalul pentru a face loc căii ferate. Traversează drumul pe un viaduct, ținând cont de curbe și de pante. Când gările și depoul sunt gata, electrifică linia și pune trenurile în circulație.",
       "step1": {
         "title": "Amplasează peroanele înălțate",
         "description": "Din „Drumuri, căi ferate și infrastructură” → „Căi ferate”, construiește „Peron pe viaduct (lateral)” în vestul orașului și „Peron de cale dublă (lateral)” în estul orașului. Fă clic stânga pe punctul de început și pe cel de sfârșit marcate cu cercuri, apoi clic dreapta ca să fixezi forma și confirmă. Ambele se construiesc la 6 m înălțime.",
@@ -347,7 +347,7 @@
     },
     "trade": {
       "title": "Pornește comerțul internațional",
-      "description": "O fabrică locală vrea să-și vândă produsele peste hotare. În acest tutorial vei învăța cum să exporți alimente printr-un port și cum să imporți mărfuri pe o cale ferată de marfă legată de țara vecină.",
+      "description": "O fabrică locală vrea să-și vândă produsele peste hotare. Trimite la export alimentele fabricii prin port și adu din țara vecină, cu trenul de marfă, bunurile care lipsesc în oraș.",
       "step1": {
         "description": "Ca să exporți alimentele produse pe această insulă, ai nevoie de un terminal de export. Construiește „Terminal de containere” pe parcela de pe coastă marcată cu galben. Fiind un tutorial, durata lucrărilor se omite.",
         "title": "Construiește un port de containere"
@@ -392,7 +392,7 @@
     },
     "highway": {
       "title": "Construiește o autostradă",
-      "description": "Pe măsură ce orașul se dezvoltă, mașinile au nevoie de o nouă rută. În acest tutorial vei învăța cum să construiești o autostradă pe viaduct peste un drum obișnuit și cum s-o legi de el cu bretele, formând un nod rutier.",
+      "description": "Pe măsură ce orașul se dezvoltă, mașinile au nevoie de o nouă rută. Treci autostrada peste drumul local și construiește bretele de acces care să o lege de oraș.",
       "step1": {
         "title": "Treci pe viaduct peste drum",
         "open": "Drumul obișnuit din centru va fi traversat de o autostradă pe viaduct. Deschide „Drumuri, căi ferate și infrastructură” din panoul de pictograme și alege „Autostradă cu 2 benzi” din „Autostrăzi”.",
@@ -415,7 +415,7 @@
     },
     "mining": {
       "title": "Exploatează resursele",
-      "description": "Sub insulă zac resurse prețioase, dar nu există niciun mijloc de a le scoate de acolo. În acest tutorial vei învăța să pregătești o mină, o cale ferată de marfă și un port, ca să extragi minereul, să-l transporți și să-l exporți peste hotare.",
+      "description": "Sub insulă zac resurse prețioase, dar nu există niciun mijloc de a le scoate de acolo. Deschide o mină în munți și transportă minereul cu trenul la port, ca insula să îl poată exporta.",
       "step1": {
         "description": "Activează afișarea resurselor naturale și deschide panoul de detalii al zăcământului de minereu din sud-est.",
         "title": "Examinează zăcământul"
@@ -474,7 +474,7 @@
     },
     "tourism": {
       "title": "Dezvoltă turismul",
-      "description": "Pe insulă nu există un port și cazare pentru turiștii care vin la ruine și nici o linie de autobuz pentru ei. În acest tutorial vei învăța să construiești un hotel și un terminal de croazieră, să creezi o linie de autobuz și să verifici sosirea turiștilor, vânzările restaurantului și folosirea autobuzului.",
+      "description": "Pe insulă nu există un port și cazare pentru turiștii care vin la ruine și nici o linie de autobuz pentru ei. Construiește un hotel lângă ruine și deschide o linie de autobuz de la terminalul de pasageri până acolo. După ce sosesc turiștii, verifică numărul călătorilor și încasările restaurantului din fața ruinelor.",
       "step1": {
         "description": "Construiește „Hotel turistic” pe parcela marcată cu galben din vestul ruinelor antice. Fiind un tutorial, durata lucrărilor se omite.",
         "title": "Construiește un hotel lângă ruine"
@@ -497,19 +497,19 @@
       }
     },
     "intro": {
-      "controls": "Ca nou primar, ți se cere să construiești un oraș în care locuitorii să trăiască liniștiți. Orașul acesta nu are încă locuințe pentru noii veniți și nici curent electric sau apă, de care viața de zi cu zi nu se poate lipsi. În acest tutorial vei învăța rolul de primar, cum să avansezi timpul, cum să citești starea orașului și cum să folosești butoanele și camera, apoi vei parcurge etapele construirii orașului: pregătirea drumurilor și a parcelelor, stabilirea direcției unui cartier, construirea locuințelor și aducerea curentului și a apei.",
-      "scenario4": "Vrem să legăm cartierul de locuințe de zona cu locuri de muncă printr-o cale ferată, dar pe traseul planificat se află clădiri private și un spital public. În acest tutorial vei învăța achiziția de terenuri și demolarea facilităților publice, construcția pe viaduct deasupra drumului, construirea peroanelor, a clădirilor stațiilor și a depoului, ajustarea curbelor și a pantelor, iar la final alimentarea cu energie și deschiderea liniei.",
-      "trade": "O fabrică locală de alimente ți-a cerut ajutorul ca să-și vândă produsele și peste hotare. Ar fi bine ca orașul să aibă și o cale de a aduce din străinătate mărfurile de care are nevoie. În acest tutorial vei învăța cum să exporți alimente printr-un port și cum să imporți mărfuri pe o cale ferată de marfă legată de țara vecină.",
-      "highway": "Pe măsură ce orașul se dezvoltă, vor fi tot mai multe mașini care transportă oameni și mărfuri. Ca nu cumva și traficul de tranzit să se înghesuie pe drumurile obișnuite, ar fi bine să pregătești de pe acum o altă rută. În acest tutorial vei învăța cum să construiești o autostradă pe viaduct peste un drum obișnuit și cum s-o legi de el cu bretele, formând un nod rutier.",
-      "mining": "Sub această insulă zac resurse prețioase. Dar nu există niciun mijloc de a le transporta de la munte la port, iar insula nu le poate pune în folosul industriei sale. În acest tutorial vei învăța să pregătești o mină, o cale ferată de marfă și un port, ca să extragi minereul, să-l transporți și să-l exporți peste hotare.",
-      "tourism": "Locuitorii insulei vor ca tot mai mulți oameni să le vadă ruinele antice din interior. Dar nu există un port și cazare pentru turiști și nici o linie de autobuz de la port spre oraș. În acest tutorial vei învăța să construiești un hotel și un terminal de croazieră, să creezi o linie de autobuz și să verifici sosirea turiștilor, vânzările restaurantului și folosirea autobuzului.",
+      "controls": "Ca nou primar, ți se cere să construiești un oraș în care locuitorii să trăiască liniștiți. Orașul acesta nu are încă locuințe pentru noii veniți și nici curent electric sau apă, de care viața de zi cu zi nu se poate lipsi. Prelungește drumul, amenajează un cartier și racordează noile locuințe la apă și electricitate.",
+      "scenario4": "Vrem să legăm cartierul de locuințe de zona cu locuri de muncă printr-o cale ferată, dar pe traseul planificat se află clădiri private și un spital public. Cumpără terenurile și demolează spitalul pentru a face loc căii ferate. Traversează drumul pe un viaduct, ținând cont de curbe și de pante. Când gările și depoul sunt gata, electrifică linia și pune trenurile în circulație.",
+      "trade": "O fabrică locală de alimente ți-a cerut ajutorul ca să-și vândă produsele și peste hotare. Ar fi bine ca orașul să aibă și o cale de a aduce din străinătate mărfurile de care are nevoie. Trimite la export alimentele fabricii prin port și adu din țara vecină, cu trenul de marfă, bunurile care lipsesc în oraș.",
+      "highway": "Pe măsură ce orașul se dezvoltă, vor fi tot mai multe mașini care transportă oameni și mărfuri. Ca nu cumva și traficul de tranzit să se înghesuie pe drumurile obișnuite, ar fi bine să pregătești de pe acum o altă rută. Treci autostrada peste drumul local și construiește bretele de acces care să o lege de oraș.",
+      "mining": "Sub această insulă zac resurse prețioase. Dar nu există niciun mijloc de a le transporta de la munte la port, iar insula nu le poate pune în folosul industriei sale. Deschide o mină în munți și transportă minereul cu trenul la port, ca insula să îl poată exporta.",
+      "tourism": "Locuitorii insulei vor ca tot mai mulți oameni să le vadă ruinele antice din interior. Dar nu există un port și cazare pentru turiști și nici o linie de autobuz de la port spre oraș. Construiește un hotel lângă ruine și deschide o linie de autobuz de la terminalul de pasageri până acolo. După ce sosesc turiștii, verifică numărul călătorilor și încasările restaurantului din fața ruinelor.",
       "heading": "O rugăminte pentru primar",
       "windowTitle": "Tutorial",
-      "marine": "Acest oraș de la malul golfului nu are încă nici port, nici instalații petroliere. În acest tutorial vei învăța să câștigi teren din mare și să construiești o dană pentru petroliere, să arunci un pod suspendat peste gura golfului, să trimiți printr-o conductă petrolieră spre export țițeiul extras dintr-un zăcământ submarin și să legi o insulă din larg de oraș cu un feribot."
+      "marine": "Acest oraș de la malul golfului nu are încă nici port, nici instalații petroliere. Câștigă teren din mare pentru un cheu de petroliere și adu acolo prin conductă țițeiul din zăcământul submarin, pentru export. Construiește un pod suspendat la intrarea în golf și leagă insula de oraș printr-o linie de feribot."
     },
     "marine": {
       "title": "Valorifică marea",
-      "description": "Acest oraș de la malul golfului nu are încă nici port, nici instalații petroliere. În acest tutorial vei învăța să câștigi teren din mare și să construiești o dană pentru petroliere, să arunci un pod suspendat peste gura golfului, să trimiți printr-o conductă petrolieră spre export țițeiul extras dintr-un zăcământ submarin și să legi o insulă din larg de oraș cu un feribot.",
+      "description": "Acest oraș de la malul golfului nu are încă nici port, nici instalații petroliere. Câștigă teren din mare pentru un cheu de petroliere și adu acolo prin conductă țițeiul din zăcământul submarin, pentru export. Construiește un pod suspendat la intrarea în golf și leagă insula de oraș printr-o linie de feribot.",
       "step1": {
         "title": "Planifică lucrările de umplere",
         "description": "Un port are nevoie de un cheu la care să poată acosta navele mari și de teren pentru facilități. Umple marea din fundul golfului ca să creezi teren pentru port. Apasă pe pictograma „Terasamente”, fă clic stânga pe rând pe cele 4 marcaje galbene ca să desenezi zona și închide-o cu clic dreapta. Verifică dacă tipul din deviz este „Umplere” și confirmă lucrarea."

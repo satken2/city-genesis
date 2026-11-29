@@ -67,7 +67,7 @@
       },
       "step8": {
         "title": "Bekijk de stadsgrens",
-        "description": "We hebben de camera naar de oostrand van de stad verplaatst. Je kunt als stad alleen dit rechthoekige gebied gebruiken waar gedetailleerd terrein is, en ook de camera kan er niet buiten. Dat was alles over het scherm en de bediening. Nu ga je echt een nieuwe woonwijk aanleggen. Klik op “Volgende”."
+        "description": "De camera staat aan de oostgrens van de stad. Je kunt bouwen binnen de rechthoek waar het terrein in detail te zien is. Ook de camera blijft binnen die grens. Klik op “$t(tutorial.nextButton)” om een nieuwe woonwijk aan te leggen."
       },
       "step9": {
         "title": "Laat de stad zelf groeien",
@@ -176,7 +176,7 @@
     },
     "scenario4": {
       "title": "Bouw een spoorlijn",
-      "description": "We willen de woonwijk en de werkplekken per spoor verbinden, maar op het geplande tracé staan particuliere gebouwen en een openbaar ziekenhuis. In deze tutorial leer je grond verwerven, openbare voorzieningen weghalen, verhoogd spoor boven een weg aanleggen, perrons, stationsgebouwen en een depot bouwen, bochten en hellingen bijstellen, en alles van stroomvoorziening tot het openen van een lijn.",
+      "description": "We willen de woonwijk en de werkplekken per spoor verbinden, maar op het geplande tracé staan particuliere gebouwen en een openbaar ziekenhuis. Koop de grond aan en sloop het ziekenhuis om ruimte te maken voor het spoor. Steek de weg over met een viaduct en let op de bochten en hellingen. Zodra de stations en het depot klaar zijn, sluit je het spoor aan op het stroomnet en kunnen de treinen gaan rijden.",
       "step1": {
         "title": "Verhoogde perrons plaatsen",
         "description": "Bouw via “Wegen, spoor en infrastructuur” → Spoorwegen aan de westkant van de stad een “Verhoogd zijperron (hoogwaardig)” en aan de oostkant een “Zijperrons dubbelspoor”. Klik met links op het begin- en eindpunt in de cirkels, klik met rechts om de vorm vast te leggen en bevestig. Beide liggen op 6 m hoogte.",
@@ -347,7 +347,7 @@
     },
     "trade": {
       "title": "Begin met internationale handel",
-      "description": "Een plaatselijke fabriek zoekt afzet in het buitenland. In deze tutorial leer je voedsel via een haven exporteren en goederen importeren via een goederenspoorlijn naar het buurland.",
+      "description": "Een plaatselijke fabriek zoekt afzet in het buitenland. Verscheep de producten van de voedselfabriek via de haven en haal de goederen die de stad nodig heeft per goederentrein uit het buurland.",
       "step1": {
         "description": "Om het voedsel van dit eiland te exporteren, is een exportkade nodig. Bouw een “Containerterminal” op het perceel aan de kust met de gele markering. Omdat dit een tutorial is, wordt de bouwtijd overgeslagen.",
         "title": "Een containerhaven bouwen"
@@ -392,7 +392,7 @@
     },
     "highway": {
       "title": "Leg een snelweg aan",
-      "description": "Nu de stad groeit, is er een nieuwe route voor auto’s nodig. In deze tutorial leer je een snelweg aanleggen die een gewone weg via een viaduct kruist, en die met op- en afritten tot een knooppunt verbinden.",
+      "description": "Nu de stad groeit, is er een nieuwe route voor auto’s nodig. Leid de snelweg over de lokale weg en verbind ze met op- en afritten, zodat automobilisten de stad kunnen bereiken.",
       "step1": {
         "title": "Verhoogd kruisen",
         "open": "Kruis de gewone weg in het midden met een verhoogde snelweg. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel en kies bij “Snelwegen” de “2-strookssnelweg”.",
@@ -415,7 +415,7 @@
     },
     "mining": {
       "title": "Win grondstoffen",
-      "description": "Onder het eiland liggen waardevolle grondstoffen, maar er is geen manier om ze af te voeren. In deze tutorial leer je een mijn, een goederenspoorlijn en een haven op te zetten, en zie je hoe erts wordt gewonnen, vervoerd en naar het buitenland geëxporteerd.",
+      "description": "Onder het eiland liggen waardevolle grondstoffen, maar er is geen manier om ze af te voeren. Open een mijn in de bergen en breng het erts per goederentrein naar de haven, zodat het eiland het kan exporteren.",
       "step1": {
         "description": "Zet de weergave van natuurlijke hulpbronnen aan en open het detailpaneel van de ertsader in het zuidoosten.",
         "title": "De ertsader bekijken"
@@ -474,7 +474,7 @@
     },
     "tourism": {
       "title": "Ontwikkel het toerisme",
-      "description": "Er is geen haven en geen onderdak voor bezoekers van de ruïnes op het eiland, en ook geen buslijn voor toeristen. In deze tutorial leer je een hotel en een cruiseterminal bouwen, een buslijn aanleggen en controleren of er toeristen aankomen, hoeveel omzet de horeca maakt en of de bus wordt gebruikt.",
+      "description": "Er is geen haven en geen onderdak voor bezoekers van de ruïnes op het eiland, en ook geen buslijn voor toeristen. Bouw een hotel bij de ruïnes en laat er vanaf de passagiersterminal een bus naartoe rijden. Kijk zodra de toeristen aankomen hoeveel mensen de bus nemen en wat de omzet is van het restaurant bij de ruïnes.",
       "step1": {
         "description": "Bouw een “Toeristenhotel” op het perceel met de gele markering ten westen van de oude ruïnes. Omdat dit een tutorial is, wordt de bouwtijd overgeslagen.",
         "title": "Een hotel bij de ruïnes bouwen"
@@ -497,19 +497,19 @@
       }
     },
     "intro": {
-      "controls": "Welkom, nieuwe burgemeester! We vragen je een stad te bouwen waar inwoners veilig en zorgeloos kunnen wonen. Deze stad heeft nog geen woningen voor nieuwe inwoners, en ook geen elektriciteit of drinkwater, die onmisbaar zijn om te leven. In deze tutorial leer je eerst wat de burgemeester doet, hoe je de tijd laat verstrijken, hoe je de toestand van de stad afleest en hoe de knoppen en de camera werken. Daarna doorloop je de opbouw van een stad: wegen en percelen aanleggen, de koers van een wijk bepalen, woningen bouwen en elektriciteit en water leveren.",
-      "scenario4": "We willen de woonwijk en de werkplekken per spoor verbinden, maar op het geplande tracé staan particuliere gebouwen en een openbaar ziekenhuis. In deze tutorial leer je grond verwerven, openbare voorzieningen weghalen, verhoogd spoor boven een weg aanleggen, perrons, stationsgebouwen en een depot bouwen, bochten en hellingen bijstellen, en alles van stroomvoorziening tot het openen van een lijn.",
-      "trade": "Een plaatselijke voedselfabriek wil haar producten ook in het buitenland verkopen. En de stad wil een manier om goederen die ze nodig heeft uit het buitenland te halen. In deze tutorial leer je voedsel via een haven exporteren en goederen importeren via een goederenspoorlijn naar het buurland.",
-      "highway": "Als de stad groeit, komen er ook meer auto’s die mensen en goederen vervoeren. Om te voorkomen dat zelfs het doorgaande verkeer zich op de gewone wegen ophoopt, wil de stad nu alvast een andere route klaarzetten. In deze tutorial leer je een snelweg aanleggen die een gewone weg via een viaduct kruist, en die met op- en afritten tot een knooppunt verbinden.",
-      "mining": "Onder dit eiland liggen waardevolle grondstoffen. Maar er is geen manier om ze van de berg naar de haven te brengen, dus de industrie op het eiland heeft er niets aan. In deze tutorial leer je een mijn, een goederenspoorlijn en een haven op te zetten, en zie je hoe erts wordt gewonnen, vervoerd en naar het buitenland geëxporteerd.",
-      "tourism": "De eilanders willen dat meer mensen hun oude ruïnes in het binnenland komen bekijken. Maar er is geen haven en geen onderdak voor bezoekers, en ook nog geen buslijn van de haven naar de stad. In deze tutorial leer je een hotel en een cruiseterminal bouwen, een buslijn aanleggen en controleren of er toeristen aankomen, hoeveel omzet de horeca maakt en of de bus wordt gebruikt.",
+      "controls": "Welkom, nieuwe burgemeester! We vragen je een stad te bouwen waar inwoners veilig en zorgeloos kunnen wonen. Deze stad heeft nog geen woningen voor nieuwe inwoners, en ook geen elektriciteit of drinkwater, die onmisbaar zijn om te leven. Trek de weg door, leg een woonwijk aan en sluit de nieuwe huizen aan op water en elektriciteit.",
+      "scenario4": "We willen de woonwijk en de werkplekken per spoor verbinden, maar op het geplande tracé staan particuliere gebouwen en een openbaar ziekenhuis. Koop de grond aan en sloop het ziekenhuis om ruimte te maken voor het spoor. Steek de weg over met een viaduct en let op de bochten en hellingen. Zodra de stations en het depot klaar zijn, sluit je het spoor aan op het stroomnet en kunnen de treinen gaan rijden.",
+      "trade": "Een plaatselijke voedselfabriek wil haar producten ook in het buitenland verkopen. En de stad wil een manier om goederen die ze nodig heeft uit het buitenland te halen. Verscheep de producten van de voedselfabriek via de haven en haal de goederen die de stad nodig heeft per goederentrein uit het buurland.",
+      "highway": "Als de stad groeit, komen er ook meer auto’s die mensen en goederen vervoeren. Om te voorkomen dat zelfs het doorgaande verkeer zich op de gewone wegen ophoopt, wil de stad nu alvast een andere route klaarzetten. Leid de snelweg over de lokale weg en verbind ze met op- en afritten, zodat automobilisten de stad kunnen bereiken.",
+      "mining": "Onder dit eiland liggen waardevolle grondstoffen. Maar er is geen manier om ze van de berg naar de haven te brengen, dus de industrie op het eiland heeft er niets aan. Open een mijn in de bergen en breng het erts per goederentrein naar de haven, zodat het eiland het kan exporteren.",
+      "tourism": "De eilanders willen dat meer mensen hun oude ruïnes in het binnenland komen bekijken. Maar er is geen haven en geen onderdak voor bezoekers, en ook nog geen buslijn van de haven naar de stad. Bouw een hotel bij de ruïnes en laat er vanaf de passagiersterminal een bus naartoe rijden. Kijk zodra de toeristen aankomen hoeveel mensen de bus nemen en wat de omzet is van het restaurant bij de ruïnes.",
       "heading": "Een verzoek aan de burgemeester",
       "windowTitle": "Tutorial",
-      "marine": "Deze stad aan de baai heeft nog geen haven en geen olievoorzieningen. In deze tutorial win je land op de zee en bouw je een tankerpier, overspan je de monding van de baai met een hangbrug, pomp je ruwe olie op uit een olieveld onder de zeebodem en stuur je die via een pijpleiding naar de export, en verbind je een afgelegen eiland met de stad via een veerdienst."
+      "marine": "Deze stad aan de baai heeft nog geen haven en geen olievoorzieningen. Win land op zee voor een tankersteiger en leg vanaf het olieveld onder de zeebodem een pijpleiding naar de steiger voor de export. Bouw een hangbrug over de monding van de baai en laat een veerboot varen tussen de stad en het eiland."
     },
     "marine": {
       "title": "Ontwikkel de zee",
-      "description": "Deze stad aan de baai heeft nog geen haven en geen olievoorzieningen. In deze tutorial win je land op de zee en bouw je een tankerpier, overspan je de monding van de baai met een hangbrug, pomp je ruwe olie op uit een olieveld onder de zeebodem en stuur je die via een pijpleiding naar de export, en verbind je een afgelegen eiland met de stad via een veerdienst.",
+      "description": "Deze stad aan de baai heeft nog geen haven en geen olievoorzieningen. Win land op zee voor een tankersteiger en leg vanaf het olieveld onder de zeebodem een pijpleiding naar de steiger voor de export. Bouw een hangbrug over de monding van de baai en laat een veerboot varen tussen de stad en het eiland.",
       "step1": {
         "title": "Landaanwinning plannen",
         "description": "Een haven heeft een kade nodig waar grote schepen kunnen aanleggen, en grond om voorzieningen op te bouwen. Win land op de zee achter in de baai om ruimte voor een haven te maken. Klik op het pictogram Grondwerk, klik de vier gele markeringen een voor een met links aan om het gebied te tekenen en sluit het met rechts. Controleer dat de raming het type “Landaanwinning” heeft en bevestig het werk."

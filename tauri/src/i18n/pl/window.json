@@ -162,8 +162,12 @@
   "opening": {
     "welcome": "Witaj w City Genesis.\nObejmujesz urząd burmistrza. Wraz z ludźmi, którzy tu zamieszkają, rozwiniesz miasto.",
     "plain": "Nie ma tu jeszcze dróg ani domów.\nDrzewa kołyszą się na wietrze, a wśród gałęzi słychać śpiew ptaków.",
-    "village": "Jedna droga i kilka domów. Tak rodzi się osada.\nGdy zabraknie pieniędzy, a przemysł napotka trudności, co wesprzesz w pierwszej kolejności? Twoje decyzje pokierują rozwojem osady.",
+    "firstRoad": "Którędy poprowadzisz pierwszą drogę?\nMoże skrajem lasu, a może prosto w stronę morza?",
+    "village": "Jedna droga i kilka domów. Tak powstaje osada.\nTutejsi mieszkańcy utrzymują się z uprawy niewielkich pól.",
+    "cityChoice": "Zbudujesz miasteczko, w którym garstka ludzi może żyć bez pośpiechu, czy metropolię z rzędami wieżowców wzdłuż ulic?\nJako burmistrz to ty decydujesz.",
     "city": "Wszystko zaczęło się od jednej drogi.\nJakie miasto tu zbudujesz?",
+    "ready": "Możemy zaczynać?\nWybierz „$t(opening.start)”, aby rozpocząć grę.",
+    "start": "Zacznij budować miasto",
     "skip": "Pomiń"
   },
   "topmenu": {

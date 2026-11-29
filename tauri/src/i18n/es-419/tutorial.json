@@ -59,7 +59,7 @@
       },
       "step6": {
         "title": "Mueve la cámara",
-        "description": "Así puedes mover la cámara: arrastra con el botón izquierdo para desplazar la vista, arrastra con el derecho para girar, usa W/A/S/D (o las flechas) para moverte, Q/E para girar, R/F para cambiar la altura y la rueda del ratón para acercar o alejar. Pruébalo con libertad y luego pulsa «Siguiente»."
+        "description": "Así puedes mover la cámara: arrastra con el botón izquierdo para desplazar la vista, arrastra con el derecho para girar, usa W/A/S/D (o las flechas) para moverte, Q/E para girar, R/F para cambiar la altura y la rueda del ratón para acercar o alejar. Prueba los controles de la cámara y luego pulsa «Siguiente»."
       },
       "step7": {
         "title": "Modo vuelo y modo cine",
@@ -67,7 +67,7 @@
       },
       "step8": {
         "title": "Mira el límite de la ciudad",
-        "description": "Movimos la cámara al extremo este de la ciudad. El área que puedes usar como ciudad es este rectángulo donde existe terreno detallado, y la cámara tampoco puede salir de él. Eso es todo sobre la pantalla y los controles. Ahora vamos a crear de verdad un nuevo barrio residencial. Pulsa «Siguiente»."
+        "description": "La cámara está en el extremo este del pueblo. Puedes construir dentro del rectángulo donde el terreno se ve en detalle. La cámara también se mueve dentro de esos límites. Selecciona «$t(tutorial.nextButton)» para empezar a trazar un barrio."
       },
       "step9": {
         "title": "Deja que la ciudad crezca sola",
@@ -176,7 +176,7 @@
     },
     "scenario4": {
       "title": "Construyamos un ferrocarril",
-      "description": "Queremos conectar la zona residencial y los lugares de trabajo con un ferrocarril, pero hay edificios privados y un hospital público en el trazado previsto. En este tutorial aprenderás adquisición de terrenos y demolición de instalaciones públicas, vías sobre avenidas, plataformas, estaciones, depósito, curvas y pendientes, electricidad y apertura de la línea.",
+      "description": "Queremos conectar la zona residencial y los lugares de trabajo con un ferrocarril, pero hay edificios privados y un hospital público en el trazado previsto. Compra los terrenos y demuele el hospital para abrir paso a las vías. Cruza la calle con un viaducto y revisa las curvas y las pendientes. Cuando estén listas las estaciones y el depósito, conecta la línea a la red eléctrica y pon los trenes en marcha.",
       "step1": {
         "title": "Coloca plataformas elevadas",
         "description": "Abre Calles, ferrocarril e infraestructura → Ferrocarril. Construye las plataformas laterales elevadas de alto estándar en el lado oeste de la ciudad y las plataformas laterales de vía doble en el lado este. Coloca los dos extremos marcados a 6m con clic izquierdo, termina la forma con clic derecho y confirma.",
@@ -347,7 +347,7 @@
     },
     "trade": {
       "title": "Iniciar el comercio internacional",
-      "description": "Una fábrica local busca clientes en el extranjero. En este tutorial aprenderás a exportar alimentos por un puerto e importar mercancías por un ferrocarril de carga conectado al país vecino.",
+      "description": "Una fábrica local busca clientes en el extranjero. Exporta por el puerto los alimentos de la fábrica y trae del país vecino, en tren de carga, lo que le falta al pueblo.",
       "step1": {
         "description": "Se necesita una terminal de exportación para enviar al extranjero los alimentos producidos en esta isla. Construye una «Terminal de contenedores» en la parcela costera del marcador amarillo. Como es un tutorial, se omitirá el plazo de obra.",
         "title": "Construir un puerto de contenedores"
@@ -392,7 +392,7 @@
     },
     "highway": {
       "title": "Construir una autopista",
-      "description": "El pueblo necesitará otra vía para los vehículos a medida que crezca. En este tutorial aprenderás a construir una autopista elevada sobre una calle local y conectarlas con rampas para crear un enlace vial.",
+      "description": "El pueblo necesitará otra vía para los vehículos a medida que crezca. Haz que la autopista cruce por encima de la calle y construye rampas de acceso para conectarla con el pueblo.",
       "step1": {
         "title": "Cruzar la calle con un viaducto",
         "open": "Cruza la calle central con una autopista elevada. Abre «Calles, ferrocarril e infraestructura» en el panel de iconos y elige la autopista de dos carriles en «Autopistas».",
@@ -415,7 +415,7 @@
     },
     "mining": {
       "title": "Extraer recursos",
-      "description": "La isla tiene recursos valiosos, pero no hay cómo transportarlos. En este tutorial aprenderás a preparar una mina, un ferrocarril de carga y un puerto para extraer mineral, transportarlo y exportarlo al extranjero.",
+      "description": "La isla tiene recursos valiosos, pero no hay cómo transportarlos. Abre una mina en la montaña y lleva el mineral en tren de carga al puerto para que la isla pueda exportarlo.",
       "step1": {
         "description": "Activa Recursos naturales y abre el panel de detalle del yacimiento de mineral del sureste.",
         "title": "Inspeccionar la veta mineral"
@@ -474,7 +474,7 @@
     },
     "tourism": {
       "title": "Desarrollar el turismo",
-      "description": "La isla necesita un puerto, alojamiento y una ruta de autobús para recibir visitantes en sus ruinas. Aprende a construir un hotel y una terminal de pasajeros, crear una ruta de autobús y revisar las llegadas de turistas, las ventas de los restaurantes y el uso del autobús.",
+      "description": "La isla necesita un puerto, alojamiento y una ruta de autobús para recibir visitantes en sus ruinas. Construye un hotel cerca de las ruinas y conecta la terminal de pasajeros con las ruinas mediante una ruta de autobús. Cuando lleguen los turistas, revisa cuántos toman el autobús y cuánto vende el restaurante frente a las ruinas.",
       "step1": {
         "description": "Construye un Hotel turístico en el terreno marcado en amarillo al oeste de las ruinas antiguas. Como es un tutorial, se omite el plazo de obra.",
         "title": "Construye un hotel junto a las ruinas"
@@ -497,19 +497,19 @@
       }
     },
     "intro": {
-      "controls": "Como nuevo alcalde, te pedimos construir una ciudad donde los habitantes vivan bien y seguros. Este pueblo todavía no tiene viviendas para recibir a nuevos habitantes, ni electricidad ni agua potable. En este tutorial aprenderás tu papel como alcalde, cómo avanzar el tiempo, cómo leer el estado de la ciudad y los botones y controles de cámara; después prepararás calles y parcelas, definirás la orientación de un distrito, construirás viviendas y llevarás electricidad y agua.",
-      "scenario4": "Queremos conectar la zona residencial y los lugares de trabajo con un ferrocarril, pero hay edificios privados y un hospital público en el trazado previsto. En este tutorial aprenderás adquisición de terrenos y demolición de instalaciones públicas, vías sobre avenidas, plataformas, estaciones, depósito, curvas y pendientes, electricidad y apertura de la línea.",
-      "trade": "Una fábrica de alimentos pide ayuda para vender sus productos en el extranjero. El pueblo también quiere contar con una vía para traer los productos que necesita de otros países. En este tutorial aprenderás a exportar alimentos por un puerto e importar mercancías por un ferrocarril de carga conectado al país vecino.",
-      "highway": "A medida que crezca el pueblo, aumentarán los vehículos que transportan personas y mercancías. Hace falta preparar otra vía para que el tránsito de paso no se concentre en la calle local. En este tutorial aprenderás a construir una autopista elevada sobre una calle local y conectarlas con rampas para crear un enlace vial.",
-      "mining": "Esta isla tiene recursos valiosos bajo tierra, pero no hay cómo llevarlos de la montaña al puerto. Sin transporte, la isla no puede convertir esa riqueza en una industria. En este tutorial aprenderás a preparar una mina, un ferrocarril de carga y un puerto para extraer mineral, transportarlo y exportarlo al extranjero.",
-      "tourism": "Los habitantes quieren compartir sus antiguas ruinas del interior con más visitantes, pero no cuentan con un puerto de pasajeros, alojamiento ni una ruta de autobús al pueblo. En este tutorial aprenderás a construir un hotel y una terminal, crear una ruta de autobús y revisar la llegada de turistas, las ventas del restaurante y el uso del autobús.",
+      "controls": "Como nuevo alcalde, te pedimos construir una ciudad donde los habitantes vivan bien y seguros. Este pueblo todavía no tiene viviendas para recibir a nuevos habitantes, ni electricidad ni agua potable. Alarga el camino, traza un barrio y lleva agua y electricidad a las nuevas viviendas.",
+      "scenario4": "Queremos conectar la zona residencial y los lugares de trabajo con un ferrocarril, pero hay edificios privados y un hospital público en el trazado previsto. Compra los terrenos y demuele el hospital para abrir paso a las vías. Cruza la calle con un viaducto y revisa las curvas y las pendientes. Cuando estén listas las estaciones y el depósito, conecta la línea a la red eléctrica y pon los trenes en marcha.",
+      "trade": "Una fábrica de alimentos pide ayuda para vender sus productos en el extranjero. El pueblo también quiere contar con una vía para traer los productos que necesita de otros países. Exporta por el puerto los alimentos de la fábrica y trae del país vecino, en tren de carga, lo que le falta al pueblo.",
+      "highway": "A medida que crezca el pueblo, aumentarán los vehículos que transportan personas y mercancías. Hace falta preparar otra vía para que el tránsito de paso no se concentre en la calle local. Haz que la autopista cruce por encima de la calle y construye rampas de acceso para conectarla con el pueblo.",
+      "mining": "Esta isla tiene recursos valiosos bajo tierra, pero no hay cómo llevarlos de la montaña al puerto. Sin transporte, la isla no puede convertir esa riqueza en una industria. Abre una mina en la montaña y lleva el mineral en tren de carga al puerto para que la isla pueda exportarlo.",
+      "tourism": "Los habitantes quieren compartir sus antiguas ruinas del interior con más visitantes, pero no cuentan con un puerto de pasajeros, alojamiento ni una ruta de autobús al pueblo. Construye un hotel cerca de las ruinas y conecta la terminal de pasajeros con las ruinas mediante una ruta de autobús. Cuando lleguen los turistas, revisa cuántos toman el autobús y cuánto vende el restaurante frente a las ruinas.",
       "heading": "Un pedido para la alcaldía",
       "windowTitle": "Tutorial",
-      "marine": "Este pueblo junto a la bahía todavía no tiene puerto ni instalaciones petroleras. En este tutorial aprenderás a ganar terreno al mar y construir un muelle para petroleros, tender un puente colgante sobre la boca de la bahía, extraer crudo de un yacimiento submarino y enviarlo por oleoducto para exportarlo, y unir una isla cercana con el pueblo mediante un ferri."
+      "marine": "Este pueblo junto a la bahía todavía no tiene puerto ni instalaciones petroleras. Gana terreno al mar para construir un muelle para buques petroleros. Lleva el crudo del yacimiento submarino hasta el muelle por un oleoducto para exportarlo. Tiende un puente colgante sobre la entrada de la bahía y conecta la isla con el pueblo por ferry."
     },
     "marine": {
       "title": "Desarrolla el mar",
-      "description": "Este pueblo junto a la bahía todavía no tiene puerto ni instalaciones petroleras. En este tutorial aprenderás a ganar terreno al mar y construir un muelle para petroleros, tender un puente colgante sobre la boca de la bahía, extraer crudo de un yacimiento submarino y enviarlo por oleoducto para exportarlo, y unir una isla cercana con el pueblo mediante un ferri.",
+      "description": "Este pueblo junto a la bahía todavía no tiene puerto ni instalaciones petroleras. Gana terreno al mar para construir un muelle para buques petroleros. Lleva el crudo del yacimiento submarino hasta el muelle por un oleoducto para exportarlo. Tiende un puente colgante sobre la entrada de la bahía y conecta la isla con el pueblo por ferry.",
       "step1": {
         "title": "Planifica un relleno costero",
         "description": "Un puerto necesita un muelle donde atraquen barcos grandes y terreno para sus instalaciones. Gana terreno al mar en el fondo de la bahía para abrir un puerto. Abre la herramienta de movimiento de tierras, haz clic izquierdo en los cuatro marcadores amarillos en orden para dibujar el área y ciérrala con clic derecho. Comprueba que el presupuesto sea de relleno costero y confirma el proyecto."

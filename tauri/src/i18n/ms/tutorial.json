@@ -67,7 +67,7 @@
       },
       "step8": {
         "title": "Lihat sempadan bandar",
-        "description": "Kamera telah dialihkan ke hujung timur bandar. Kawasan yang boleh digunakan sebagai bandar ialah segi empat ini, tempat rupa bumi terperinci tersedia, dan kamera juga tidak boleh keluar dari sempadan ini. Itu sahaja penerangan tentang skrin dan kawalan. Seterusnya, mari kita bina kawasan kediaman baharu. Tekan “Seterusnya”."
+        "description": "Kamera kini berada di sempadan timur bandar. Anda boleh membina di dalam kawasan segi empat tepat yang memaparkan rupa bumi secara terperinci. Kamera juga hanya bergerak di dalam sempadan ini. Tekan “$t(tutorial.nextButton)” untuk mula membina kawasan perumahan."
       },
       "step9": {
         "title": "Biarkan bandar berkembang sendiri",
@@ -176,7 +176,7 @@
     },
     "scenario4": {
       "title": "Bina kereta api",
-      "description": "Kami mahu menghubungkan kawasan perumahan dengan tempat kerja melalui kereta api, tetapi di tapak yang dirancang terdapat bangunan swasta dan sebuah hospital awam. Dalam tutorial ini, anda akan belajar tentang pengambilan tanah, pemindahan kemudahan awam, landasan layang di atas jalan, pembinaan platform, bangunan stesen dan depoh, pelarasan lengkung dan kecerunan, serta bekalan elektrik hingga laluan dibuka.",
+      "description": "Kami mahu menghubungkan kawasan perumahan dengan tempat kerja melalui kereta api, tetapi di tapak yang dirancang terdapat bangunan swasta dan sebuah hospital awam. Beli tanah yang diperlukan dan robohkan hospital untuk memberi laluan kepada landasan. Bina landasan bertingkat merentasi jalan dan periksa selekoh serta kecerunannya. Apabila stesen dan depoh siap, bekalkan elektrik ke landasan dan mulakan perkhidmatan kereta api.",
       "step1": {
         "title": "Letakkan platform layang",
         "description": "Dalam “Jalan, kereta api & infrastruktur” → “Kereta api”, bina “Platform jejambat (sisi)” di sebelah barat bandar dan “Platform landasan berkembar (sisi)” di sebelah timur bandar. Klik kiri pada titik mula dan titik akhir dalam bulatan, klik kanan untuk menetapkan bentuk, kemudian sahkan. Kedua-duanya pada ketinggian 6m.",
@@ -347,7 +347,7 @@
     },
     "trade": {
       "title": "Mulakan perdagangan antarabangsa",
-      "description": "Sebuah kilang tempatan mahu menjual produknya ke luar negara. Dalam tutorial ini, anda akan belajar cara mengeksport makanan melalui pelabuhan dan mengimport barangan melalui kereta api kargo yang bersambung ke negara jiran.",
+      "description": "Sebuah kilang tempatan mahu menjual produknya ke luar negara. Eksport makanan dari kilang melalui pelabuhan dan bawa masuk barangan yang diperlukan oleh bandar dengan kereta api barang dari negara jiran.",
       "step1": {
         "description": "Terminal eksport diperlukan untuk mengeksport makanan yang dihasilkan di pulau ini. Bina “Terminal kontena” di lot tepi laut yang bertanda kuning. Oleh sebab ini tutorial, tempoh pembinaan dilangkau.",
         "title": "Bina pelabuhan kontena"
@@ -392,7 +392,7 @@
     },
     "highway": {
       "title": "Bina lebuh raya",
-      "description": "Bandar ini memerlukan laluan baharu untuk kereta seiring dengan pembangunannya. Dalam tutorial ini, anda akan belajar cara membina lebuh raya layang yang merentasi jalan biasa, lalu menyambungkannya dengan susur untuk membentuk persimpangan bertingkat.",
+      "description": "Bandar ini memerlukan laluan baharu untuk kereta seiring dengan pembangunannya. Bina lebuh raya bertingkat merentasi jalan tempatan dan sediakan susur masuk serta susur keluar yang menghubungkannya dengan bandar.",
       "step1": {
         "title": "Lintasi jalan secara layang",
         "open": "Lintasi jalan biasa di tengah dengan lebuh raya layang. Buka “Jalan, kereta api & infrastruktur” pada panel ikon, kemudian pilih “Lebuh raya 2 lorong” di bawah “Lebuh raya”.",
@@ -415,7 +415,7 @@
     },
     "mining": {
       "title": "Lombong sumber asli",
-      "description": "Pulau ini kaya dengan sumber berharga, tetapi tiada cara untuk mengangkutnya keluar. Dalam tutorial ini, anda akan belajar keseluruhan proses menyediakan lombong, kereta api kargo dan pelabuhan, melombong bijih, mengangkutnya dan mengeksportnya ke luar negara.",
+      "description": "Pulau ini kaya dengan sumber berharga, tetapi tiada cara untuk mengangkutnya keluar. Buka lombong di kawasan pergunungan dan angkut bijih dengan kereta api barang ke pelabuhan supaya pulau ini dapat mengeksportnya.",
       "step1": {
         "description": "Hidupkan paparan sumber asli dan buka panel butiran urat bijih di tenggara.",
         "title": "Semak urat bijih"
@@ -474,7 +474,7 @@
     },
     "tourism": {
       "title": "Majukan pelancongan",
-      "description": "Pulau ini tiada pelabuhan dan penginapan untuk menyambut pelancong ke tapak runtuhannya, dan tiada juga laluan bas untuk pelancong. Dalam tutorial ini, anda akan belajar cara membina hotel dan terminal penumpang kapal, menyediakan laluan bas, serta menyemak ketibaan pelancong, jualan restoran dan penggunaan bas.",
+      "description": "Pulau ini tiada pelabuhan dan penginapan untuk menyambut pelancong ke tapak runtuhannya, dan tiada juga laluan bas untuk pelancong. Bina hotel berhampiran runtuhan purba dan sediakan laluan bas ke sana dari terminal penumpang. Apabila pelancong tiba, semak bilangan penumpang bas dan jualan restoran di hadapan runtuhan itu.",
       "step1": {
         "description": "Bina “Hotel peranginan” di lot bertanda kuning di sebelah barat runtuhan purba. Oleh sebab ini tutorial, tempoh pembinaan dilangkau.",
         "title": "Bina hotel berhampiran runtuhan"
@@ -497,19 +497,19 @@
       }
     },
     "intro": {
-      "controls": "Sebagai datuk bandar yang baru dilantik, kami harap anda dapat membina bandar tempat penduduk boleh hidup dengan tenang. Bandar ini belum mempunyai kediaman untuk menyambut penduduk baharu, malah belum ada bekalan elektrik dan air yang penting untuk kehidupan. Dalam tutorial ini, anda akan belajar tentang peranan datuk bandar, cara memajukan masa, cara membaca keadaan bandar, serta penggunaan butang dan kamera. Selepas itu, anda akan melalui proses membina bandar: menyediakan jalan dan lot, menetapkan hala tuju daerah, membina rumah, dan menyalurkan elektrik serta air.",
-      "scenario4": "Kami mahu menghubungkan kawasan perumahan dengan tempat kerja melalui kereta api, tetapi di tapak yang dirancang terdapat bangunan swasta dan sebuah hospital awam. Dalam tutorial ini, anda akan belajar tentang pengambilan tanah, pemindahan kemudahan awam, landasan layang di atas jalan, pembinaan platform, bangunan stesen dan depoh, pelarasan lengkung dan kecerunan, serta bekalan elektrik hingga laluan dibuka.",
-      "trade": "Sebuah kilang makanan tempatan meminta bantuan untuk menjual produknya ke luar negara. Bandar ini juga mahu menyediakan cara untuk membawa masuk barangan yang diperlukan dari luar negara. Dalam tutorial ini, anda akan belajar cara mengeksport makanan melalui pelabuhan dan mengimport barangan melalui kereta api kargo yang bersambung ke negara jiran.",
-      "highway": "Apabila bandar ini berkembang, semakin banyak kenderaan akan mengangkut orang dan barangan. Supaya kenderaan yang sekadar melalui bandar tidak tertumpu di jalan biasa, eloklah laluan lain disediakan dari sekarang. Dalam tutorial ini, anda akan belajar cara membina lebuh raya layang yang merentasi jalan biasa, lalu menyambungkannya dengan susur untuk membentuk persimpangan bertingkat.",
-      "mining": "Pulau ini kaya dengan sumber berharga. Namun, tiada cara untuk mengangkutnya dari gunung ke pelabuhan, jadi sumber yang bernilai itu tidak dapat dimanfaatkan oleh industri pulau. Dalam tutorial ini, anda akan belajar keseluruhan proses menyediakan lombong, kereta api kargo dan pelabuhan, melombong bijih, mengangkutnya dan mengeksportnya ke luar negara.",
-      "tourism": "Penduduk pulau ini mahu lebih ramai orang melihat runtuhan purba di kawasan pedalaman. Namun, belum ada pelabuhan dan penginapan untuk menyambut pelancong, dan belum ada juga laluan bas dari pelabuhan ke bandar. Dalam tutorial ini, anda akan belajar cara membina hotel dan terminal penumpang kapal, menyediakan laluan bas, serta menyemak ketibaan pelancong, jualan restoran dan penggunaan bas.",
+      "controls": "Sebagai datuk bandar yang baru dilantik, kami harap anda dapat membina bandar tempat penduduk boleh hidup dengan tenang. Bandar ini belum mempunyai kediaman untuk menyambut penduduk baharu, malah belum ada bekalan elektrik dan air yang penting untuk kehidupan. Panjangkan jalan, sediakan kawasan perumahan dan salurkan air serta elektrik ke rumah baharu.",
+      "scenario4": "Kami mahu menghubungkan kawasan perumahan dengan tempat kerja melalui kereta api, tetapi di tapak yang dirancang terdapat bangunan swasta dan sebuah hospital awam. Beli tanah yang diperlukan dan robohkan hospital untuk memberi laluan kepada landasan. Bina landasan bertingkat merentasi jalan dan periksa selekoh serta kecerunannya. Apabila stesen dan depoh siap, bekalkan elektrik ke landasan dan mulakan perkhidmatan kereta api.",
+      "trade": "Sebuah kilang makanan tempatan meminta bantuan untuk menjual produknya ke luar negara. Bandar ini juga mahu menyediakan cara untuk membawa masuk barangan yang diperlukan dari luar negara. Eksport makanan dari kilang melalui pelabuhan dan bawa masuk barangan yang diperlukan oleh bandar dengan kereta api barang dari negara jiran.",
+      "highway": "Apabila bandar ini berkembang, semakin banyak kenderaan akan mengangkut orang dan barangan. Supaya kenderaan yang sekadar melalui bandar tidak tertumpu di jalan biasa, eloklah laluan lain disediakan dari sekarang. Bina lebuh raya bertingkat merentasi jalan tempatan dan sediakan susur masuk serta susur keluar yang menghubungkannya dengan bandar.",
+      "mining": "Pulau ini kaya dengan sumber berharga. Namun, tiada cara untuk mengangkutnya dari gunung ke pelabuhan, jadi sumber yang bernilai itu tidak dapat dimanfaatkan oleh industri pulau. Buka lombong di kawasan pergunungan dan angkut bijih dengan kereta api barang ke pelabuhan supaya pulau ini dapat mengeksportnya.",
+      "tourism": "Penduduk pulau ini mahu lebih ramai orang melihat runtuhan purba di kawasan pedalaman. Namun, belum ada pelabuhan dan penginapan untuk menyambut pelancong, dan belum ada juga laluan bas dari pelabuhan ke bandar. Bina hotel berhampiran runtuhan purba dan sediakan laluan bas ke sana dari terminal penumpang. Apabila pelancong tiba, semak bilangan penumpang bas dan jualan restoran di hadapan runtuhan itu.",
       "heading": "Permintaan kepada Datuk Bandar",
       "windowTitle": "Tutorial",
-      "marine": "Bandar di tepi teluk ini belum mempunyai pelabuhan atau kemudahan minyak. Dalam tutorial ini, anda akan belajar keseluruhan proses menambak laut untuk membina dermaga kapal tangki, merentangkan jambatan gantung di muara teluk, mengepam minyak mentah dari medan minyak dasar laut dan menghantarnya melalui saluran paip untuk dieksport, serta menghubungkan pulau terpencil dengan bandar menggunakan feri."
+      "marine": "Bandar di tepi teluk ini belum mempunyai pelabuhan atau kemudahan minyak. Tambak sebahagian kawasan laut untuk membina dermaga kapal tangki. Salurkan minyak mentah dari medan minyak bawah laut ke dermaga melalui saluran paip untuk dieksport. Bina jambatan gantung di muara teluk dan hubungkan pulau dengan bandar melalui perkhidmatan feri."
     },
     "marine": {
       "title": "Bangunkan laut",
-      "description": "Bandar di tepi teluk ini belum mempunyai pelabuhan atau kemudahan minyak. Dalam tutorial ini, anda akan belajar keseluruhan proses menambak laut untuk membina dermaga kapal tangki, merentangkan jambatan gantung di muara teluk, mengepam minyak mentah dari medan minyak dasar laut dan menghantarnya melalui saluran paip untuk dieksport, serta menghubungkan pulau terpencil dengan bandar menggunakan feri.",
+      "description": "Bandar di tepi teluk ini belum mempunyai pelabuhan atau kemudahan minyak. Tambak sebahagian kawasan laut untuk membina dermaga kapal tangki. Salurkan minyak mentah dari medan minyak bawah laut ke dermaga melalui saluran paip untuk dieksport. Bina jambatan gantung di muara teluk dan hubungkan pulau dengan bandar melalui perkhidmatan feri.",
       "step1": {
         "title": "Rancang kerja tebus guna tanah",
         "description": "Pelabuhan memerlukan dermaga tempat kapal besar boleh berlabuh dan tanah untuk membina kemudahan. Tambak laut di hujung dalam teluk untuk mewujudkan tanah bagi pelabuhan. Tekan ikon kerja tanah, klik kiri empat penanda kuning mengikut urutan untuk melukis kawasan, kemudian klik kanan untuk menutupnya. Pastikan jenis anggaran kos ialah “Tebus guna tanah”, kemudian sahkan kerja tersebut."

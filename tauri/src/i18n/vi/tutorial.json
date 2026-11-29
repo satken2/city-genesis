@@ -6,7 +6,7 @@
       "description": "Tìm hiểu mục tiêu xây dựng thành phố của một thị trưởng và cách chơi “lập kế hoạch trước, cho thời gian trôi sau”. Sau khi nắm ý nghĩa các thông tin trên màn hình, công dụng của từng nút và cách điều khiển camera, bạn sẽ thực hành kéo dài một con đường để tạo khu dân cư mới, rồi xây nhà ở và đưa điện, nước đến đó.",
       "step1": {
         "title": "Bắt đầu xây dựng thành phố với vai trò thị trưởng",
-        "role": "City Genesis là trò chơi bạn phát triển thành phố trong vai thị trưởng. Bạn lập kế hoạch xây đường sá và công trình, quyết định cách sử dụng đất, thuế và ngân sách cho dịch vụ công. Việc của thị trưởng là tạo môi trường giúp cư dân và doanh nghiệp sinh sống, hoạt động. Nhấn “Tiếp theo” để đọc tiếp.",
+        "role": "City Genesis là trò chơi bạn phát triển thành phố trong vai thị trưởng. Bạn lập kế hoạch xây đường sá và công trình, quyết định cách sử dụng đất, thuế và ngân sách cho dịch vụ công. Việc của thị trưởng là tạo môi trường giúp cư dân và doanh nghiệp sinh sống, hoạt động. Nhấn “$t(tutorial.nextButton)” để đọc tiếp.",
         "goal": "Mục tiêu là một thành phố nơi cư dân có cuộc sống sung túc và an tâm. Hãy tăng thêm chỗ ở và việc làm, đưa điện, nước, y tế… đến với mọi người. Mở rộng thành phố cũng cần tiền. Hãy cân nhắc cả đời sống cư dân lẫn tài chính của thành phố khi quyết định cần cải thiện điều gì.",
         "epoch": "Trong trò chơi này, thời gian trôi theo từng tháng. Trước tiên, hãy quyết định ngân sách và kế hoạch xây dựng, khi đã sẵn sàng thì nhấn “Bắt đầu”. Khi nhấn nút, thời gian trôi đi, công trình được thi công, cư dân và doanh nghiệp hoạt động; bạn xem kết quả rồi tính kế hoạch tiếp theo. Ngày tháng không thay đổi cho đến khi bạn nhấn “Bắt đầu”, nên cứ thong thả suy nghĩ.",
         "epoch_week": "Trong trò chơi này, thời gian trôi theo từng tuần. Trước tiên, hãy quyết định ngân sách và kế hoạch xây dựng, khi đã sẵn sàng thì nhấn “Bắt đầu”. Khi nhấn nút, thời gian trôi đi, công trình được thi công, cư dân và doanh nghiệp hoạt động; bạn xem kết quả rồi tính kế hoạch tiếp theo. Ngày tháng không thay đổi cho đến khi bạn nhấn “Bắt đầu”, nên cứ thong thả suy nghĩ."
@@ -33,8 +33,8 @@
       "step3": {
         "title": "Đổi chế độ hiển thị để tìm vấn đề",
         "open": "Chỉ nhìn bề ngoài thì khó biết thành phố đang thiếu điện hay kẹt xe. Hãy dùng “Hiển thị” để thấy thông tin cần biết ngay trên bản đồ. Nhấn “Hiển thị” trên buồng lái để mở bảng.",
-        "tabs": "Với các thẻ xếp dọc, bạn có thể chọn đối tượng cần xem như tòa nhà, đường, lô đất, khu vực… Khi thông tin chồng lên nhau khó nhìn, bạn cũng có thể ẩn những đối tượng không cần. Nhấn “Tiếp theo” để xem cách dùng chế độ hiển thị.",
-        "modes": "Các nút trong mỗi thẻ cho phép chọn tô màu đối tượng theo thông tin nào. Hãy tìm những con đường đang kẹt xe hay tòa nhà đang có vấn đề để làm manh mối tìm giải pháp. Có thể nhấp vào đối tượng trên màn hình 3D để xem kỹ hơn. Nhấn “Tiếp theo”."
+        "tabs": "Với các thẻ xếp dọc, bạn có thể chọn đối tượng cần xem như tòa nhà, đường, lô đất, khu vực… Khi thông tin chồng lên nhau khó nhìn, bạn cũng có thể ẩn những đối tượng không cần. Nhấn “$t(tutorial.nextButton)” để xem cách dùng chế độ hiển thị.",
+        "modes": "Các nút trong mỗi thẻ cho phép chọn tô màu đối tượng theo thông tin nào. Hãy tìm những con đường đang kẹt xe hay tòa nhà đang có vấn đề để làm manh mối tìm giải pháp. Có thể nhấp vào đối tượng trên màn hình 3D để xem kỹ hơn. Nhấn “$t(tutorial.nextButton)”."
       },
       "step4": {
         "title": "Làm quen với công cụ xây dựng thành phố",
@@ -55,19 +55,19 @@
       "step5": {
         "title": "Thực hiện kế hoạch và xem kết quả",
         "flow": "Sau khi xem tình hình thành phố và tính toán việc xây dựng, phân bổ ngân sách cần thiết, hãy nhấn “Bắt đầu” trên buồng lái để cho thời gian trôi. Công trình được thi công, cư dân đi làm, doanh nghiệp sản xuất, thu chi và điểm của thành phố thay đổi. Có khi phải mất vài tháng kế hoạch mới phát huy tác dụng.",
-        "execute": "Sau khi cho thời gian trôi, hãy xem kết quả và thông báo. Nếu có vấn đề, hãy xử lý trong kế hoạch tiếp theo rồi lại cho thời gian trôi. Bạn phát triển thành phố bằng cách lặp lại “lập kế hoạch → cho thời gian trôi → xem kết quả”. Lúc này chưa cần nhấn “Bắt đầu”. Nhấn “Tiếp theo” để chuyển sang phần điều khiển camera."
+        "execute": "Sau khi cho thời gian trôi, hãy xem kết quả và thông báo. Nếu có vấn đề, hãy xử lý trong kế hoạch tiếp theo rồi lại cho thời gian trôi. Bạn phát triển thành phố bằng cách lặp lại “lập kế hoạch → cho thời gian trôi → xem kết quả”. Lúc này chưa cần nhấn “Bắt đầu”. Nhấn “$t(tutorial.nextButton)” để chuyển sang phần điều khiển camera."
       },
       "step6": {
         "title": "Di chuyển camera",
-        "description": "Bạn có thể điều khiển camera như sau: kéo chuột trái để dời góc nhìn, kéo chuột phải để xoay, W, A, S, D (phím mũi tên) để di chuyển, Q, E để xoay, R, F để đổi độ cao, cuộn chuột để phóng to/thu nhỏ. Thử di chuyển thoải mái rồi nhấn “Tiếp theo” nhé."
+        "description": "Bạn có thể điều khiển camera như sau: kéo chuột trái để dời góc nhìn, kéo chuột phải để xoay, W, A, S, D (phím mũi tên) để di chuyển, Q, E để xoay, R, F để đổi độ cao, cuộn chuột để phóng to/thu nhỏ. Hãy thử di chuyển camera rồi nhấn “$t(tutorial.nextButton)”."
       },
       "step7": {
         "title": "Chế độ bay và chế độ quay phim",
-        "description": "Camera có hai chế độ đặc biệt. Vào “chế độ bay” bằng Shift+F: dùng W, A, S, D để tiến theo hướng nhìn, chuột để nhìn quanh, R, F để bay lên, hạ xuống, và Esc để thoát. “Chế độ quay phim” bắt đầu bằng nút ở góc trên bên trái màn hình, giúp bạn vừa bay vòng quanh vừa ngắm thành phố: dùng chuột để nhìn quanh, Shift để chuyển giữa bay vòng và di chuyển, Space để tạm dừng, Backspace để phát ngược, Esc để kết thúc. Trong cả hai chế độ, các bảng trên màn hình sẽ ẩn đi và hiện lại khi nhấn Esc để thoát. Thử xong, hãy thoát cả hai chế độ rồi nhấn “Tiếp theo” nhé."
+        "description": "Camera có hai chế độ đặc biệt. Vào “chế độ bay” bằng Shift+F: dùng W, A, S, D để tiến theo hướng nhìn, chuột để nhìn quanh, R, F để bay lên, hạ xuống, và Esc để thoát. “Chế độ quay phim” bắt đầu bằng nút ở góc trên bên trái màn hình, giúp bạn vừa bay vòng quanh vừa ngắm thành phố: dùng chuột để nhìn quanh, Shift để chuyển giữa bay vòng và di chuyển, Space để tạm dừng, Backspace để phát ngược, Esc để kết thúc. Trong cả hai chế độ, các bảng trên màn hình sẽ ẩn đi và hiện lại khi nhấn Esc để thoát. Sau khi thử các chế độ, nhấn Esc để trở lại màn hình chính rồi nhấn “$t(tutorial.nextButton)”."
       },
       "step8": {
         "title": "Xem ranh giới thành phố",
-        "description": "Camera đã được đưa đến rìa phía đông của thành phố. Phần có thể dùng làm thành phố là vùng hình vuông có địa hình chi tiết này, và camera cũng không thể ra ngoài ranh giới đó. Phần giới thiệu màn hình và thao tác đến đây là hết. Tiếp theo, hãy thử tạo một khu dân cư mới nhé. Nhấn “Tiếp theo” nào."
+        "description": "Camera đang ở rìa phía đông thị trấn. Bạn có thể xây dựng trong vùng hình chữ nhật hiển thị địa hình chi tiết. Camera cũng chỉ di chuyển trong vùng này. Nhấn “$t(tutorial.nextButton)” để bắt đầu xây khu dân cư."
       },
       "step9": {
         "title": "Để thành phố tự mở rộng",
@@ -171,12 +171,12 @@
       },
       "step32": {
         "title": "Đã nắm được những điều cơ bản",
-        "description": "Nước đã đến trạm bơm cấp nước, nên các hộ gia đình xung quanh cũng có thể dùng nước máy. Làm đường, chuẩn bị lô đất, đặt định hướng cho khu vực, xây nhà ở, rồi đưa điện và nước đến. Đó là trình tự cơ bản của việc xây dựng thành phố. Nhấn “Tiếp theo” để hoàn tất phần hướng dẫn thao tác cơ bản."
+        "description": "Nước đã đến trạm bơm cấp nước, nên các hộ gia đình xung quanh cũng có thể dùng nước máy. Làm đường, chuẩn bị lô đất, đặt định hướng cho khu vực, xây nhà ở, rồi đưa điện và nước đến. Đó là trình tự cơ bản của việc xây dựng thành phố. Nhấn “$t(tutorial.nextButton)” để hoàn tất phần hướng dẫn thao tác cơ bản."
       }
     },
     "scenario4": {
       "title": "Xây dựng đường sắt",
-      "description": "Chúng ta muốn nối khu dân cư với nơi làm việc bằng đường sắt, nhưng trên khu đất dự kiến lại có các tòa nhà tư nhân và một bệnh viện công. Trong phần hướng dẫn này, bạn sẽ học cách thu mua đất và dỡ bỏ công trình công cộng, làm cầu cạn phía trên đường, xây sân ga, nhà ga và depot, điều chỉnh đường cong và độ dốc, rồi cấp điện cho đến khi khai trương tuyến.",
+      "description": "Chúng ta muốn nối khu dân cư với nơi làm việc bằng đường sắt, nhưng trên khu đất dự kiến lại có các tòa nhà tư nhân và một bệnh viện công. Hãy mua đất và tháo dỡ bệnh viện để lấy chỗ đặt đường ray. Cho đường sắt vượt qua đường bộ bằng cầu cạn, chú ý các khúc cua và độ dốc. Khi nhà ga và khu đầu máy đã sẵn sàng, hãy cấp điện cho tuyến và cho tàu chạy.",
       "step1": {
         "title": "Đặt sân ga trên cao",
         "description": "Vào “Đường, đường sắt và hạ tầng” → đường sắt, xây “Sân ga trên cao tiêu chuẩn cao (hai bên)” ở phía tây thị trấn và “Sân ga đường ray đôi (hai bên)” ở phía đông. Nhấp chuột trái vào điểm đầu và điểm cuối trong các vòng tròn, nhấp chuột phải để chốt hình dạng rồi xác nhận. Cả hai đều ở độ cao 6m.",
@@ -347,7 +347,7 @@
     },
     "trade": {
       "title": "Giao thương quốc tế",
-      "description": "Một nhà máy địa phương đang tìm đầu ra ở nước ngoài. Trong phần hướng dẫn này, bạn sẽ học cách xuất khẩu thực phẩm qua cảng và nhập khẩu hàng hóa bằng đường sắt chở hàng nối sang nước láng giềng.",
+      "description": "Một nhà máy địa phương đang tìm đầu ra ở nước ngoài. Hãy đưa thực phẩm của nhà máy ra cảng để xuất khẩu và chở những mặt hàng thị trấn còn thiếu về bằng tàu hàng từ nước láng giềng.",
       "step1": {
         "description": "Cần có bến xuất khẩu để đưa thực phẩm sản xuất trên đảo này ra nước ngoài. Hãy xây “Cảng container” trên lô đất ven biển có điểm đánh dấu màu vàng. Vì đây là hướng dẫn nên thời gian thi công sẽ được bỏ qua.",
         "title": "Xây cảng container"
@@ -392,7 +392,7 @@
     },
     "highway": {
       "title": "Làm đường cao tốc",
-      "description": "Để chuẩn bị cho sự phát triển của thị trấn, cần có thêm một lối đi mới cho xe cộ. Trong phần hướng dẫn này, bạn sẽ học cách làm đường cao tốc trên cao vượt qua đường thường, rồi nối chúng bằng nhánh nối để tạo nút giao liên thông.",
+      "description": "Để chuẩn bị cho sự phát triển của thị trấn, cần có thêm một lối đi mới cho xe cộ. Hãy xây đường cao tốc vượt qua đường địa phương, rồi làm các nhánh lên xuống để xe ra vào thị trấn.",
       "step1": {
         "title": "Vượt qua bằng cầu cạn",
         "open": "Dùng đường cao tốc trên cao để vượt qua con đường thường ở giữa. Mở “Đường, đường sắt và hạ tầng” trên bảng biểu tượng, rồi chọn “Đường cao tốc 2 làn” trong mục “Đường cao tốc”.",
@@ -415,7 +415,7 @@
     },
     "mining": {
       "title": "Khai thác tài nguyên",
-      "description": "Hòn đảo ẩn chứa nguồn tài nguyên quý giá nhưng lại không có cách nào chở ra ngoài. Trong phần hướng dẫn này, bạn sẽ học toàn bộ quy trình: xây mỏ, đường sắt chở hàng và cảng, khai thác quặng, vận chuyển rồi xuất khẩu ra nước ngoài.",
+      "description": "Hòn đảo ẩn chứa nguồn tài nguyên quý giá nhưng lại không có cách nào chở ra ngoài. Hãy mở mỏ trên núi và chở quặng bằng tàu hàng ra cảng để đảo có thể xuất khẩu quặng.",
       "step1": {
         "description": "Bật hiển thị tài nguyên thiên nhiên và mở bảng chi tiết của mạch quặng ở phía đông nam.",
         "title": "Kiểm tra mạch quặng"
@@ -474,7 +474,7 @@
     },
     "tourism": {
       "title": "Phát triển du lịch",
-      "description": "Hòn đảo chưa có cảng và chỗ nghỉ để đón du khách đến thăm khu di tích, cũng chưa có tuyến xe buýt dành cho du khách. Trong phần hướng dẫn này, bạn sẽ học cách xây khách sạn và bến tàu khách, mở tuyến xe buýt, rồi kiểm tra lượng du khách đến, doanh thu của quán ăn và lượng người đi xe buýt.",
+      "description": "Hòn đảo chưa có cảng và chỗ nghỉ để đón du khách đến thăm khu di tích, cũng chưa có tuyến xe buýt dành cho du khách. Hãy xây khách sạn gần khu di tích và mở tuyến xe buýt từ bến tàu khách đến đó. Khi du khách tới, hãy xem có bao nhiêu người đi xe buýt và quán ăn trước khu di tích bán được bao nhiêu.",
       "step1": {
         "description": "Hãy xây “Khách sạn du lịch” trên lô đất có điểm đánh dấu màu vàng ở phía tây khu di tích cổ. Vì đây là hướng dẫn nên thời gian thi công sẽ được bỏ qua.",
         "title": "Xây khách sạn cạnh khu di tích"
@@ -497,19 +497,19 @@
       }
     },
     "intro": {
-      "controls": "Bạn vừa nhậm chức thị trưởng, và người dân mong bạn xây dựng một thành phố nơi họ có thể sống yên ổn. Thị trấn này chưa có nhà ở để đón cư dân mới, cũng chưa có điện và nước, những thứ không thể thiếu trong cuộc sống. Trong phần hướng dẫn này, bạn sẽ tìm hiểu vai trò của thị trưởng, cách cho thời gian trôi, cách nắm bắt tình trạng thành phố, cách dùng các nút và điều khiển camera; sau đó lần lượt học quy trình xây dựng thành phố: chuẩn bị đường và lô đất, định hướng cho khu vực, xây nhà ở rồi đưa điện và nước đến.",
-      "scenario4": "Chúng ta muốn nối khu dân cư với nơi làm việc bằng đường sắt, nhưng trên khu đất dự kiến lại có các tòa nhà tư nhân và một bệnh viện công. Trong phần hướng dẫn này, bạn sẽ học cách thu mua đất và dỡ bỏ công trình công cộng, làm cầu cạn phía trên đường, xây sân ga, nhà ga và depot, điều chỉnh đường cong và độ dốc, rồi cấp điện cho đến khi khai trương tuyến.",
-      "trade": "Nhà máy thực phẩm địa phương muốn đưa sản phẩm ra cả thị trường nước ngoài. Thị trấn cũng cần có đường để nhập về từ nước ngoài những mặt hàng mình cần. Trong phần hướng dẫn này, bạn sẽ học cách xuất khẩu thực phẩm qua cảng và nhập khẩu hàng hóa bằng đường sắt chở hàng nối sang nước láng giềng.",
-      "highway": "Khi thị trấn phát triển, xe chở người và hàng hóa cũng sẽ ngày một nhiều. Để cả những xe chỉ đi ngang qua thị trấn không dồn hết vào đường thường, cần chuẩn bị sẵn một lối đi khác ngay từ bây giờ. Trong phần hướng dẫn này, bạn sẽ học cách làm đường cao tốc trên cao vượt qua đường thường, rồi nối chúng bằng nhánh nối để tạo nút giao liên thông.",
-      "mining": "Hòn đảo này ẩn chứa nguồn tài nguyên quý giá. Thế nhưng không có cách nào chở chúng từ núi ra cảng, nên tài nguyên quý ấy vẫn chưa thể phục vụ các ngành nghề của đảo. Trong phần hướng dẫn này, bạn sẽ học toàn bộ quy trình: xây mỏ, đường sắt chở hàng và cảng, khai thác quặng, vận chuyển rồi xuất khẩu ra nước ngoài.",
-      "tourism": "Người dân trên đảo mong có thêm nhiều người đến thăm khu di tích cổ trong đất liền. Nhưng đảo chưa có cảng và chỗ nghỉ để đón du khách, cũng chưa có tuyến xe buýt từ cảng vào thị trấn. Trong phần hướng dẫn này, bạn sẽ học cách xây khách sạn và bến tàu khách, mở tuyến xe buýt, rồi kiểm tra lượng du khách đến, doanh thu của quán ăn và lượng người đi xe buýt.",
+      "controls": "Bạn vừa nhậm chức thị trưởng, và người dân mong bạn xây dựng một thành phố nơi họ có thể sống yên ổn. Thị trấn này chưa có nhà ở để đón cư dân mới, cũng chưa có điện và nước, những thứ không thể thiếu trong cuộc sống. Hãy nối dài con đường, quy hoạch một khu dân cư và đưa điện, nước đến những ngôi nhà mới.",
+      "scenario4": "Chúng ta muốn nối khu dân cư với nơi làm việc bằng đường sắt, nhưng trên khu đất dự kiến lại có các tòa nhà tư nhân và một bệnh viện công. Hãy mua đất và tháo dỡ bệnh viện để lấy chỗ đặt đường ray. Cho đường sắt vượt qua đường bộ bằng cầu cạn, chú ý các khúc cua và độ dốc. Khi nhà ga và khu đầu máy đã sẵn sàng, hãy cấp điện cho tuyến và cho tàu chạy.",
+      "trade": "Nhà máy thực phẩm địa phương muốn đưa sản phẩm ra cả thị trường nước ngoài. Thị trấn cũng cần có đường để nhập về từ nước ngoài những mặt hàng mình cần. Hãy đưa thực phẩm của nhà máy ra cảng để xuất khẩu và chở những mặt hàng thị trấn còn thiếu về bằng tàu hàng từ nước láng giềng.",
+      "highway": "Khi thị trấn phát triển, xe chở người và hàng hóa cũng sẽ ngày một nhiều. Để cả những xe chỉ đi ngang qua thị trấn không dồn hết vào đường thường, cần chuẩn bị sẵn một lối đi khác ngay từ bây giờ. Hãy xây đường cao tốc vượt qua đường địa phương, rồi làm các nhánh lên xuống để xe ra vào thị trấn.",
+      "mining": "Hòn đảo này ẩn chứa nguồn tài nguyên quý giá. Thế nhưng không có cách nào chở chúng từ núi ra cảng, nên tài nguyên quý ấy vẫn chưa thể phục vụ các ngành nghề của đảo. Hãy mở mỏ trên núi và chở quặng bằng tàu hàng ra cảng để đảo có thể xuất khẩu quặng.",
+      "tourism": "Người dân trên đảo mong có thêm nhiều người đến thăm khu di tích cổ trong đất liền. Nhưng đảo chưa có cảng và chỗ nghỉ để đón du khách, cũng chưa có tuyến xe buýt từ cảng vào thị trấn. Hãy xây khách sạn gần khu di tích và mở tuyến xe buýt từ bến tàu khách đến đó. Khi du khách tới, hãy xem có bao nhiêu người đi xe buýt và quán ăn trước khu di tích bán được bao nhiêu.",
       "heading": "Lời đề nghị gửi thị trưởng",
       "windowTitle": "Hướng dẫn",
-      "marine": "Thị trấn bên vịnh này vẫn chưa có cảng cũng như cơ sở dầu mỏ. Trong phần hướng dẫn này, bạn sẽ học toàn bộ quy trình: lấn biển để xây cầu cảng dầu, bắc cầu treo qua cửa vịnh, đưa dầu thô bơm lên từ mỏ dầu dưới đáy biển qua đường ống để xuất khẩu, và nối hòn đảo ngoài khơi với thị trấn bằng phà."
+      "marine": "Thị trấn bên vịnh này vẫn chưa có cảng cũng như cơ sở dầu mỏ. Hãy lấn biển lấy chỗ xây cầu cảng cho tàu dầu, rồi dẫn dầu thô từ mỏ dưới đáy biển về cảng bằng đường ống để xuất khẩu. Bắc cầu treo qua cửa vịnh và mở tuyến phà nối đảo với thị trấn."
     },
     "marine": {
       "title": "Phát triển vùng biển",
-      "description": "Thị trấn bên vịnh này vẫn chưa có cảng cũng như cơ sở dầu mỏ. Trong phần hướng dẫn này, bạn sẽ học toàn bộ quy trình: lấn biển để xây cầu cảng dầu, bắc cầu treo qua cửa vịnh, đưa dầu thô bơm lên từ mỏ dầu dưới đáy biển qua đường ống để xuất khẩu, và nối hòn đảo ngoài khơi với thị trấn bằng phà.",
+      "description": "Thị trấn bên vịnh này vẫn chưa có cảng cũng như cơ sở dầu mỏ. Hãy lấn biển lấy chỗ xây cầu cảng cho tàu dầu, rồi dẫn dầu thô từ mỏ dưới đáy biển về cảng bằng đường ống để xuất khẩu. Bắc cầu treo qua cửa vịnh và mở tuyến phà nối đảo với thị trấn.",
       "step1": {
         "title": "Quy hoạch công trình lấn biển",
         "description": "Muốn có cảng thì cần bờ kè cho tàu lớn cập vào và đất để xây các công trình. Hãy lấn biển ở phía trong vịnh để tạo đất mở cảng. Nhấn biểu tượng san lấp mặt bằng, lần lượt nhấp chuột trái vào bốn điểm đánh dấu màu vàng để vẽ phạm vi, rồi nhấp chuột phải để khép lại. Kiểm tra loại dự toán là “Lấn biển” rồi xác nhận công trình."

@@ -8,7 +8,13 @@ import { showNotice } from "../../utils/confirmDialog";
 import { describeError } from "../../utils/errors";
 import "./OpeningCaption.css";
 
-const lines = ["opening.welcome", "opening.plain", "opening.village", "opening.city"];
+// 同じ場面の字幕は Tauri 内で送り、最後の一枚を読み終えたときだけ次の景色を要求する。
+const captionsByStage = [
+  ["opening.welcome"],
+  ["opening.plain", "opening.firstRoad"],
+  ["opening.village", "opening.cityChoice"],
+  ["opening.city", "opening.ready"],
+];
 
 export function OpeningCaption() {
   const [stage, setStage] = useState<number | null>(null);
@@ -28,13 +34,24 @@ export function OpeningCaption() {
       void listener.then(stop => stop());
     };
   }, []);
-  if (stage === null || !lines[stage]) return null;
-  return <CaptionPage key={stage} stage={stage} />;
+  if (stage === null || !captionsByStage[stage]) return null;
+  return <CaptionStage key={stage} stage={stage} />;
 }
 
-function CaptionPage({ stage }: { stage: number }) {
+function CaptionStage({ stage }: { stage: number }) {
+  const [page, setPage] = useState(0);
+  const captions = captionsByStage[stage];
+  return <CaptionPage
+    key={page}
+    stage={stage}
+    captionKey={captions[page]}
+    nextPage={page + 1 < captions.length ? () => setPage(page + 1) : undefined}
+  />;
+}
+
+function CaptionPage({ stage, captionKey, nextPage }: { stage: number; captionKey: string; nextPage?: () => void }) {
   const { t, i18n } = useTranslation();
-  const line = t(lines[stage]);
+  const line = t(captionKey);
   const ends = useMemo(() => {
     if (!Intl.Segmenter) return [line.length];
     const segmenter = new Intl.Segmenter(resolveIntlLocale(i18n.language), { granularity: "grapheme" });
@@ -44,6 +61,7 @@ function CaptionPage({ stage }: { stage: number }) {
   const [revealed, setRevealed] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const complete = revealed || count >= ends.length;
+  const startsGame = stage === captionsByStage.length - 1 && !nextPage;
   useEffect(() => {
     if (revealed) return;
     const start = performance.now();
@@ -60,10 +78,10 @@ function CaptionPage({ stage }: { stage: number }) {
   async function advance(skip: boolean) {
     if (leaving) return;
     if (!skip && !complete) { setRevealed(true); return; }
-    const lastPage = stage === lines.length - 1;
-    if (lastPage || skip) setLeaving(true);
+    if (!skip && nextPage) { nextPage(); return; }
+    if (startsGame || skip) setLeaving(true);
     try {
-      if (lastPage && !skip) {
+      if (startsGame && !skip) {
         await invoke("create_session", {
           scenarioId: "bundled~starting_village",
           language: resolveSupportedLanguage(i18n.language),
@@ -84,7 +102,9 @@ function CaptionPage({ stage }: { stage: number }) {
       </p>
       <div className="opening-caption-actions">
         <button type="button" className="opening-skip" disabled={leaving} onClick={() => advance(true)}>{t("opening.skip")}</button>
-        <button type="button" className="opening-next" disabled={leaving} onClick={() => advance(false)}>{t("common.next")} {complete && <span aria-hidden="true">▼</span>}</button>
+        <button type="button" className="opening-next" disabled={leaving} onClick={() => advance(false)}>
+          {t(startsGame && complete ? "opening.start" : "common.next")} {complete && !startsGame && <span aria-hidden="true">▼</span>}
+        </button>
       </div>
     </section>
   );

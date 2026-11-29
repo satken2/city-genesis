@@ -67,7 +67,7 @@
       },
       "step8": {
         "title": "Prohlédněte si hranici města",
-        "description": "Kamera se přesunula k východnímu okraji města. Jako město lze využít jen tento obdélník, ve kterém je vytvořen podrobný terén, a kamera ho také nemůže opustit. Tím končí popis obrazovky a ovládání. Teď si vyzkoušíte založit novou obytnou čtvrť. Stiskněte „Další“."
+        "description": "Kamera je na východním okraji města. Stavět můžete v obdélníku s podrobně vykresleným terénem. Ani kamera se za jeho hranice nedostane. Stiskněte „$t(tutorial.nextButton)“ a pusťte se do stavby obytné čtvrti."
       },
       "step9": {
         "title": "Nechte město růst samo",
@@ -176,7 +176,7 @@
     },
     "scenario4": {
       "title": "Postavte železnici",
-      "description": "Chceme železnicí propojit obytnou zástavbu s pracovišti, jenže v plánované trase stojí soukromé budovy a veřejná nemocnice. V tomto tutoriálu se naučíte vykupovat pozemky, odstraňovat veřejná zařízení, vést estakádu nad silnicí, stavět nástupiště, nádražní budovy a depo, upravovat oblouky a sklon trati a nakonec zajistit napájení a zahájit provoz linky.",
+      "description": "Chceme železnicí propojit obytnou zástavbu s pracovišti, jenže v plánované trase stojí soukromé budovy a veřejná nemocnice. Vykupte pozemky a zbourejte nemocnici, aby vzniklo místo pro koleje. Silnici překonejte po viaduktu a pohlídejte si oblouky a sklon trati. Až budou stanice a depo hotové, přiveďte k trati elektřinu a vypravte vlaky.",
       "step1": {
         "title": "Postavte nástupiště na estakádě",
         "description": "V nabídce „Silnice, železnice a infrastruktura“ → „Železnice“ postavte na západní straně města „Vnější nástupiště na estakádě“ a na východní straně „Dvoukolejné nástupiště (vnější)“. Levým tlačítkem klikněte na počáteční a koncový bod v kruzích, pravým tlačítkem dokončete tvar a potvrďte. Obě nástupiště jsou ve výšce 6 m.",
@@ -347,7 +347,7 @@
     },
     "trade": {
       "title": "Zahajte mezinárodní obchod",
-      "description": "Místní továrna hledá odbyt v zahraničí. V tomto tutoriálu se naučíte vyvážet potraviny přes přístav a dovážet zboží nákladní železnicí ze sousední země.",
+      "description": "Místní továrna hledá odbyt v zahraničí. Potraviny z továrny vyvážejte přes přístav. Co městu schází, přivezte ze sousední země nákladním vlakem.",
       "step1": {
         "description": "K vývozu potravin vyrobených na tomto ostrově je potřeba vývozní terminál. Na pobřežní parcele se žlutou značkou postavte „Kontejnerový terminál“. V tutoriálu se doba výstavby přeskakuje.",
         "title": "Postavte kontejnerový přístav"
@@ -392,7 +392,7 @@
     },
     "highway": {
       "title": "Postavte dálnici",
-      "description": "S rozvojem města bude potřeba nová cesta pro auta. V tomto tutoriálu se naučíte postavit dálnici na estakádě přes běžnou silnici, propojit je rampami a vytvořit mimoúrovňovou křižovatku.",
+      "description": "S rozvojem města bude potřeba nová cesta pro auta. Veďte dálnici nad místní silnicí a propojte je nájezdy a sjezdy, aby se řidiči dostali do města.",
       "step1": {
         "title": "Křížení na estakádě",
         "open": "Centrální silnici překlenete dálnicí na estakádě. Na panelu ikon otevřete „Silnice, železnice a infrastruktura“ a v části „Dálnice“ vyberte „Dvoupruhová dálnice“.",
@@ -415,7 +415,7 @@
     },
     "mining": {
       "title": "Těžte nerostné suroviny",
-      "description": "Pod ostrovem leží cenné suroviny, ale není jak je odvézt. V tomto tutoriálu se naučíte vybudovat důl, nákladní železnici a přístav a projdete celým postupem od těžby rudy přes přepravu až po vývoz do zahraničí.",
+      "description": "Pod ostrovem leží cenné suroviny, ale není jak je odvézt. Otevřete v horách důl a dopravte rudu nákladním vlakem do přístavu, odkud ji ostrov může vyvážet.",
       "step1": {
         "description": "Zapněte zobrazení přírodních zdrojů a otevřete panel s detaily ložiska rudy na jihovýchodě.",
         "title": "Prohlédněte si ložisko rudy"
@@ -474,7 +474,7 @@
     },
     "tourism": {
       "title": "Rozviňte cestovní ruch",
-      "description": "Ostrov nemá přístav ani ubytování pro návštěvníky svých ruin a chybí i autobusová linka pro turisty. V tomto tutoriálu se naučíte postavit hotel a terminál výletních lodí, zřídit autobusovou linku a sledovat příjezdy turistů, tržby restaurací a využití autobusu.",
+      "description": "Ostrov nemá přístav ani ubytování pro návštěvníky svých ruin a chybí i autobusová linka pro turisty. Postavte u zříceniny hotel a zaveďte k ní autobus od osobního přístavního terminálu. Až turisté dorazí, podívejte se, kolik lidí jezdí autobusem a jaké tržby má restaurace u zříceniny.",
       "step1": {
         "description": "Na parcele se žlutou značkou západně od starověkých ruin postavte „Rekreační hotel“. V tutoriálu se doba výstavby přeskakuje.",
         "title": "Postavte hotel u ruin"
@@ -497,19 +497,19 @@
       }
     },
     "intro": {
-      "controls": "Ujímáte se úřadu starosty a obyvatelé od vás čekají město, kde se dá klidně a bezpečně žít. V tomto městě zatím nejsou domovy pro nové obyvatele a chybí i elektřina a voda, bez nichž se žít nedá. V tomto tutoriálu se seznámíte s úlohou starosty, s ovládáním času, se čtením stavu města i s tlačítky a ovládáním kamery. Potom projdete celým postupem budování města: připravíte silnice a parcely, určíte zaměření čtvrti, postavíte domy a přivedete elektřinu a vodu.",
-      "scenario4": "Chceme železnicí propojit obytnou zástavbu s pracovišti, jenže v plánované trase stojí soukromé budovy a veřejná nemocnice. V tomto tutoriálu se naučíte vykupovat pozemky, odstraňovat veřejná zařízení, vést estakádu nad silnicí, stavět nástupiště, nádražní budovy a depo, upravovat oblouky a sklon trati a nakonec zajistit napájení a zahájit provoz linky.",
-      "trade": "Místní potravinářská továrna by ráda prodávala své výrobky i v zahraničí. Město by také potřebovalo cestu, jak dovážet zboží, které mu chybí. V tomto tutoriálu se naučíte vyvážet potraviny přes přístav a dovážet zboží nákladní železnicí ze sousední země.",
-      "highway": "Jak bude město růst, přibude i aut, která vozí lidi a zboží. Aby se tranzitní doprava nehrnula na běžné silnice, je dobré včas připravit jinou cestu. V tomto tutoriálu se naučíte postavit dálnici na estakádě přes běžnou silnici, propojit je rampami a vytvořit mimoúrovňovou křižovatku.",
-      "mining": "Pod tímto ostrovem leží cenné suroviny. Není však jak je dopravit z hor do přístavu, a tak z nich ostrovní průmysl nemá žádný užitek. V tomto tutoriálu se naučíte vybudovat důl, nákladní železnici a přístav a projdete celým postupem od těžby rudy přes přepravu až po vývoz do zahraničí.",
-      "tourism": "Ostrované by rádi ukázali starověké ruiny ve vnitrozemí více lidem. Chybí však přístav a ubytování pro návštěvníky a není ani autobusová linka z přístavu do města. V tomto tutoriálu se naučíte postavit hotel a terminál výletních lodí, zřídit autobusovou linku a sledovat příjezdy turistů, tržby restaurací a využití autobusu.",
+      "controls": "Ujímáte se úřadu starosty a obyvatelé od vás čekají město, kde se dá klidně a bezpečně žít. V tomto městě zatím nejsou domovy pro nové obyvatele a chybí i elektřina a voda, bez nichž se žít nedá. Prodlužte cestu, vytyčte obytnou čtvrť a přiveďte do nových domů vodu a elektřinu.",
+      "scenario4": "Chceme železnicí propojit obytnou zástavbu s pracovišti, jenže v plánované trase stojí soukromé budovy a veřejná nemocnice. Vykupte pozemky a zbourejte nemocnici, aby vzniklo místo pro koleje. Silnici překonejte po viaduktu a pohlídejte si oblouky a sklon trati. Až budou stanice a depo hotové, přiveďte k trati elektřinu a vypravte vlaky.",
+      "trade": "Místní potravinářská továrna by ráda prodávala své výrobky i v zahraničí. Město by také potřebovalo cestu, jak dovážet zboží, které mu chybí. Potraviny z továrny vyvážejte přes přístav. Co městu schází, přivezte ze sousední země nákladním vlakem.",
+      "highway": "Jak bude město růst, přibude i aut, která vozí lidi a zboží. Aby se tranzitní doprava nehrnula na běžné silnice, je dobré včas připravit jinou cestu. Veďte dálnici nad místní silnicí a propojte je nájezdy a sjezdy, aby se řidiči dostali do města.",
+      "mining": "Pod tímto ostrovem leží cenné suroviny. Není však jak je dopravit z hor do přístavu, a tak z nich ostrovní průmysl nemá žádný užitek. Otevřete v horách důl a dopravte rudu nákladním vlakem do přístavu, odkud ji ostrov může vyvážet.",
+      "tourism": "Ostrované by rádi ukázali starověké ruiny ve vnitrozemí více lidem. Chybí však přístav a ubytování pro návštěvníky a není ani autobusová linka z přístavu do města. Postavte u zříceniny hotel a zaveďte k ní autobus od osobního přístavního terminálu. Až turisté dorazí, podívejte se, kolik lidí jezdí autobusem a jaké tržby má restaurace u zříceniny.",
       "heading": "Prosba pro starostu",
       "windowTitle": "Tutoriál",
-      "marine": "Toto město na břehu zálivu zatím nemá přístav ani ropná zařízení. V tomto tutoriálu se naučíte získat půdu navážkou do moře a postavit tankerové molo, přemostit ústí zálivu visutým mostem, dopravit ropu čerpanou z podmořského ložiska ropovodem k vývozu a spojit vzdálený ostrov s městem trajektem."
+      "marine": "Toto město na břehu zálivu zatím nemá přístav ani ropná zařízení. Získejte násypem v moři místo pro tankerové molo a přiveďte k němu ropovod z podmořského ložiska, aby se ropa mohla vyvážet. Přes ústí zálivu postavte visutý most a spojte město s ostrovem trajektem."
     },
     "marine": {
       "title": "Využijte moře",
-      "description": "Toto město na břehu zálivu zatím nemá přístav ani ropná zařízení. V tomto tutoriálu se naučíte získat půdu navážkou do moře a postavit tankerové molo, přemostit ústí zálivu visutým mostem, dopravit ropu čerpanou z podmořského ložiska ropovodem k vývozu a spojit vzdálený ostrov s městem trajektem.",
+      "description": "Toto město na břehu zálivu zatím nemá přístav ani ropná zařízení. Získejte násypem v moři místo pro tankerové molo a přiveďte k němu ropovod z podmořského ložiska, aby se ropa mohla vyvážet. Přes ústí zálivu postavte visutý most a spojte město s ostrovem trajektem.",
       "step1": {
         "title": "Naplánujte navážku",
         "description": "Přístav potřebuje nábřeží, u kterého mohou kotvit velké lodě, a pozemky pro svá zařízení. Navezte zeminu do moře v hloubi zálivu a vytvořte tak půdu pro přístav. Stiskněte ikonu „Zemní práce“, postupně klikněte levým tlačítkem na čtyři žluté značky, vyznačte tak oblast a pravým tlačítkem ji uzavřete. Ověřte, že odhad je pro typ „Navážka“, a stavbu potvrďte."

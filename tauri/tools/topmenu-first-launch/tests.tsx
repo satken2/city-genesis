@@ -94,11 +94,30 @@ if (mode === "no-graphic") {
       await click(".opening-skip");
       assert.deepEqual(stages, [0, -1]);
     } else {
-      for (let stage = 0; stage < 4; stage++) {
-        await click(".opening-next");
-        assert.equal(stages.at(-1), stage, "一度目のクリックで字幕が全文表示される");
-        assert.equal(surface.querySelector("p")?.textContent, Object.values(jaWindow.opening)[stage]);
-        if (stage === 3) {
+      const { welcome, plain, firstRoad, village, cityChoice, city, start } = jaWindow.opening;
+      const startPrompt = i18n.t("opening.ready");
+      assert.ok(startPrompt.includes(`「${start}」`), "開始案内には実際のボタン名を表示する");
+      const captions = [[welcome], [plain, firstRoad], [village, cityChoice], [city, startPrompt]];
+      const nextLabel = () => surface.querySelector(".opening-next")?.textContent?.trim();
+      for (const [stage, pages] of captions.entries()) {
+        for (const [page, line] of pages.entries()) {
+          assert.equal(nextLabel(), jaCommon.common.next);
+          await click(".opening-next");
+          assert.equal(surface.querySelector("p")?.textContent, line, "一度目のクリックで今の字幕を全文表示する");
+          assert.equal(stages.length, stage + 1);
+          assert.ok(!actions.includes("game:loading"));
+          if (line === startPrompt) {
+            assert.equal(nextLabel(), start);
+          } else {
+            assert.equal(nextLabel(), jaCommon.common.next + " ▼");
+          }
+          if (page + 1 < pages.length) {
+            await click(".opening-next");
+            assert.equal(surface.querySelector("p")?.getAttribute("aria-label"), pages[page + 1]);
+            assert.equal(stages.length, stage + 1, "同じ景色の字幕送りで場面を切り替えない");
+          }
+        }
+        if (stage === captions.length - 1) {
           state.backendHealth.connected = true;
           markGraphicLoaded();
           const requests: string[] = [];

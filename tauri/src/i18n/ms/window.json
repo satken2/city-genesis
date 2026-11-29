@@ -162,8 +162,12 @@
   "opening": {
     "welcome": "Selamat datang ke City Genesis.\nAnda datuk bandar. Bersama penduduk yang bakal menetap di sini, anda akan membangunkan sebuah bandar.",
     "plain": "Belum ada jalan atau rumah di sini.\nPepohon berayun ditiup angin, sementara burung berkicau di celah dahan.",
-    "village": "Sebatang jalan dan beberapa buah rumah. Begitulah bermulanya sebuah pekan.\nApabila wang tidak mencukupi dan industri sukar berkembang, apa yang akan anda bantu dahulu? Pilihan anda menentukan masa depannya.",
+    "firstRoad": "Di manakah anda akan membina jalan pertama?\nMungkin menyusuri pinggir hutan, atau terus menuju ke laut.",
+    "village": "Sebatang jalan dan beberapa buah rumah. Begitulah bermulanya sebuah petempatan.\nPenduduk di sini mencari nafkah dengan mengusahakan tanah pertanian yang kecil.",
+    "cityChoice": "Adakah anda akan membina pekan kecil tempat segelintir penduduk hidup dengan tenang, atau bandar raya dengan deretan bangunan tinggi?\nSebagai datuk bandar, pilihan di tangan anda.",
     "city": "Semuanya bermula dengan sebatang jalan.\nBandar apakah yang akan anda bina di sini?",
+    "ready": "Sudah bersedia?\nTekan “$t(opening.start)” untuk memulakan permainan.",
+    "start": "Mula membina bandar",
     "skip": "Langkau"
   },
   "topmenu": {

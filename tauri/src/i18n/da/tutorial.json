@@ -67,7 +67,7 @@
       },
       "step8": {
         "title": "Se byens grænse",
-        "description": "Vi har flyttet kameraet til byens østlige kant. Det område, du kan bruge til byen, er dette rektangel, hvor der findes detaljeret terræn, og kameraet kan heller ikke komme uden for det. Det var alt om skærmen og styringen. Nu skal du anlægge et rigtigt nyt boligområde. Tryk på »Næste«."
+        "description": "Kameraet er ved byens østlige grænse. Du kan bygge inden for rektanglet, hvor terrænet er tegnet i detaljer. Kameraet bliver også inden for grænsen. Tryk på »$t(tutorial.nextButton)« for at begynde på et nyt boligkvarter."
       },
       "step9": {
         "title": "Lad byen vokse af sig selv",
@@ -176,7 +176,7 @@
     },
     "scenario4": {
       "title": "Byg en jernbane",
-      "description": "Vi vil gerne forbinde boligkvarteret og arbejdspladserne med jernbane, men på det planlagte tracé står der private bygninger og et offentligt hospital. I denne tutorial lærer du om arealerhvervelse, fjernelse af offentlige anlæg, højbane over veje, opførelse af perroner, stationsbygninger og depot, justering af kurver og stigninger samt elforsyning og åbning af en linje.",
+      "description": "Vi vil gerne forbinde boligkvarteret og arbejdspladserne med jernbane, men på det planlagte tracé står der private bygninger og et offentligt hospital. Køb jorden, og riv hospitalet ned for at gøre plads til sporene. Før banen over vejen på en viadukt, og hold øje med kurver og stigninger. Når stationerne og depotet er klar, kan du sætte strøm til banen og lade togene køre.",
       "step1": {
         "title": "Placer højbaneperroner",
         "description": "Åbn »Veje, jernbane og infrastruktur« → »Jernbane«, og byg en »Højbaneperron af høj standard (sideperroner)« i byens vestlige del og en »Dobbeltsporet perron (sideperroner)« i den østlige del. Venstreklik på cirklernes start- og slutpunkt, højreklik for at fastlægge formen, og bekræft. Begge skal ligge i 6 m højde.",
@@ -347,7 +347,7 @@
     },
     "trade": {
       "title": "Kom i gang med international handel",
-      "description": "En lokal fabrik vil gerne sælge til udlandet. I denne tutorial lærer du at eksportere fødevarer fra en havn og importere varer med godstog fra nabolandet.",
+      "description": "En lokal fabrik vil gerne sælge til udlandet. Udskib fabrikkens fødevarer fra havnen, og hent de varer, byen mangler, med godstog fra nabolandet.",
       "step1": {
         "description": "Der skal bruges en eksportkaj for at sende øens fødevarer til udlandet. Byg en »Containerhavn« på parcellen med den gule markør ved kysten. Da det er en tutorial, springes byggetiden over.",
         "title": "Byg en containerhavn"
@@ -392,7 +392,7 @@
     },
     "highway": {
       "title": "Byg en motorvej",
-      "description": "Byen får brug for en ny vej til bilerne, når den vokser. I denne tutorial lærer du at bygge en motorvej på højbane hen over en almindelig vej og forbinde dem med ramper, så der opstår et motorvejskryds.",
+      "description": "Byen får brug for en ny vej til bilerne, når den vokser. Før motorvejen over den lokale vej, og anlæg til- og frakørsler, så bilisterne kan komme ind til byen.",
       "step1": {
         "title": "Kryds vejen på højbane",
         "open": "Den almindelige vej i midten skal krydses af en motorvej på højbane. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, og vælg »Tosporet motorvej« under »Motorvej«.",
@@ -415,7 +415,7 @@
     },
     "mining": {
       "title": "Udvind råstoffer",
-      "description": "Under øen ligger værdifulde råstoffer, men der er ingen måde at få dem fragtet væk på. I denne tutorial lærer du at anlægge en mine, en godsbane og en havn og følger malmen hele vejen fra udvinding og transport til eksport.",
+      "description": "Under øen ligger værdifulde råstoffer, men der er ingen måde at få dem fragtet væk på. Åbn en mine i bjergene, og kør malmen til havnen med godstog, så øen kan eksportere den.",
       "step1": {
         "description": "Slå visning af naturressourcer til, og åbn detaljepanelet for malmforekomsten i sydøst.",
         "title": "Undersøg malmforekomsten"
@@ -474,7 +474,7 @@
     },
     "tourism": {
       "title": "Udvikl turismen",
-      "description": "Der er hverken havn eller overnatning til rejsende, der vil se øens ruiner, og der er heller ingen buslinje for turister. I denne tutorial lærer du at bygge et hotel og en krydstogtterminal, oprette en buslinje og tjekke turisternes ankomst, restaurantens omsætning og brugen af bussen.",
+      "description": "Der er hverken havn eller overnatning til rejsende, der vil se øens ruiner, og der er heller ingen buslinje for turister. Byg et hotel ved ruinerne, og sæt en bus ind fra passagerterminalen. Når turisterne kommer, så se, hvor mange der tager bussen, og hvor meget restauranten ved ruinerne sælger.",
       "step1": {
         "description": "Byg et »Ferieresort« på parcellen med den gule markør vest for oldtidsruinerne. Da det er en tutorial, springes byggetiden over.",
         "title": "Byg et hotel ved ruinerne"
@@ -497,19 +497,19 @@
       }
     },
     "intro": {
-      "controls": "Som nyvalgt borgmester beder vi dig skabe en by, hvor indbyggerne kan leve trygt. Byen har endnu hverken boliger til nye indbyggere eller den el og det vand, man ikke kan undvære i hverdagen. I denne tutorial lærer du først om borgmesterens rolle, hvordan tiden går, hvordan du aflæser byens tilstand, og hvordan knapper og kamera betjenes. Derefter følger du hele forløbet: Du anlægger veje og parceller, fastlægger en retning for en bydel, bygger boliger og sørger for el og vand.",
-      "scenario4": "Vi vil gerne forbinde boligkvarteret og arbejdspladserne med jernbane, men på det planlagte tracé står der private bygninger og et offentligt hospital. I denne tutorial lærer du om arealerhvervelse, fjernelse af offentlige anlæg, højbane over veje, opførelse af perroner, stationsbygninger og depot, justering af kurver og stigninger samt elforsyning og åbning af en linje.",
-      "trade": "En lokal fødevarefabrik har spurgt, om den kan få hjælp til også at sælge sine varer i udlandet. Byen vil samtidig gerne have en vej til at hente de varer hjem fra udlandet, som den har brug for. I denne tutorial lærer du at eksportere fødevarer fra en havn og importere varer med godstog fra nabolandet.",
-      "highway": "Når byen vokser, kommer der også flere biler, der fragter folk og varer. For at den gennemkørende trafik ikke skal havne på de almindelige veje, vil byen gerne have en alternativ rute klar i god tid. I denne tutorial lærer du at bygge en motorvej på højbane hen over en almindelig vej og forbinde dem med ramper, så der opstår et motorvejskryds.",
-      "mining": "Under øen ligger værdifulde råstoffer. Men der er ingen måde at fragte dem fra bjerget til havnen, så øens erhvervsliv kan ikke få glæde af dem. I denne tutorial lærer du at anlægge en mine, en godsbane og en havn og følger malmen hele vejen fra udvinding og transport til eksport.",
-      "tourism": "Øboerne ønsker, at flere skal se oldtidsruinerne inde i landet. Men der er hverken havn eller overnatning til de rejsende, og der går endnu ingen buslinje fra havnen til byen. I denne tutorial lærer du at bygge et hotel og en krydstogtterminal, oprette en buslinje og tjekke turisternes ankomst, restaurantens omsætning og brugen af bussen.",
+      "controls": "Som nyvalgt borgmester beder vi dig skabe en by, hvor indbyggerne kan leve trygt. Byen har endnu hverken boliger til nye indbyggere eller den el og det vand, man ikke kan undvære i hverdagen. Forlæng vejen, anlæg et boligkvarter, og sørg for strøm og vand til de nye huse.",
+      "scenario4": "Vi vil gerne forbinde boligkvarteret og arbejdspladserne med jernbane, men på det planlagte tracé står der private bygninger og et offentligt hospital. Køb jorden, og riv hospitalet ned for at gøre plads til sporene. Før banen over vejen på en viadukt, og hold øje med kurver og stigninger. Når stationerne og depotet er klar, kan du sætte strøm til banen og lade togene køre.",
+      "trade": "En lokal fødevarefabrik har spurgt, om den kan få hjælp til også at sælge sine varer i udlandet. Byen vil samtidig gerne have en vej til at hente de varer hjem fra udlandet, som den har brug for. Udskib fabrikkens fødevarer fra havnen, og hent de varer, byen mangler, med godstog fra nabolandet.",
+      "highway": "Når byen vokser, kommer der også flere biler, der fragter folk og varer. For at den gennemkørende trafik ikke skal havne på de almindelige veje, vil byen gerne have en alternativ rute klar i god tid. Før motorvejen over den lokale vej, og anlæg til- og frakørsler, så bilisterne kan komme ind til byen.",
+      "mining": "Under øen ligger værdifulde råstoffer. Men der er ingen måde at fragte dem fra bjerget til havnen, så øens erhvervsliv kan ikke få glæde af dem. Åbn en mine i bjergene, og kør malmen til havnen med godstog, så øen kan eksportere den.",
+      "tourism": "Øboerne ønsker, at flere skal se oldtidsruinerne inde i landet. Men der er hverken havn eller overnatning til de rejsende, og der går endnu ingen buslinje fra havnen til byen. Byg et hotel ved ruinerne, og sæt en bus ind fra passagerterminalen. Når turisterne kommer, så se, hvor mange der tager bussen, og hvor meget restauranten ved ruinerne sælger.",
       "heading": "En bøn til borgmesteren",
       "windowTitle": "Tutorial",
-      "marine": "Byen ved bugten har endnu hverken havn eller olieanlæg. I denne tutorial følger du hele forløbet: Du skaber nyt land ved opfyldning og bygger en tankskibshavn, slår en hængebro over bugtens munding, pumper råolie op fra et oliefelt under havbunden og sender den gennem en rørledning til eksport og forbinder en ø ud for kysten med byen med færge."
+      "marine": "Byen ved bugten har endnu hverken havn eller olieanlæg. Indvind land til en kaj for tankskibe, og før råolien fra feltet under havbunden til kajen gennem en rørledning, så den kan eksporteres. Byg en hængebro over indsejlingen til bugten, og opret en færgeforbindelse mellem byen og øen."
     },
     "marine": {
       "title": "Tag havet i brug",
-      "description": "Byen ved bugten har endnu hverken havn eller olieanlæg. I denne tutorial følger du hele forløbet: Du skaber nyt land ved opfyldning og bygger en tankskibshavn, slår en hængebro over bugtens munding, pumper råolie op fra et oliefelt under havbunden og sender den gennem en rørledning til eksport og forbinder en ø ud for kysten med byen med færge.",
+      "description": "Byen ved bugten har endnu hverken havn eller olieanlæg. Indvind land til en kaj for tankskibe, og før råolien fra feltet under havbunden til kajen gennem en rørledning, så den kan eksporteres. Byg en hængebro over indsejlingen til bugten, og opret en færgeforbindelse mellem byen og øen.",
       "step1": {
         "title": "Planlæg en opfyldning",
         "description": "En havn kræver en kaj, hvor store skibe kan lægge til, og land til anlæggene. Fyld havet op inderst i bugten, så der bliver land til en havn. Tryk på ikonet for jordarbejde, venstreklik på de fire gule markører i rækkefølge for at tegne området, og højreklik for at lukke det. Tjek, at overslaget er af typen »Opfyldning«, og bekræft arbejdet."

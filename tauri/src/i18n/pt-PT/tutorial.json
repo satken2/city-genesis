@@ -67,7 +67,7 @@
       },
       "step8": {
         "title": "Veja o limite da cidade",
-        "description": "A câmara foi levada para o extremo leste da cidade. A área que pode usar para a cidade é este retângulo onde existe terreno detalhado, e a câmara também não pode sair dele. Terminámos a explicação do ecrã e dos controlos. A seguir, vamos criar mesmo um novo bairro residencial. Clique em «Seguinte»."
+        "description": "A câmara está no limite leste da vila. Pode construir dentro do retângulo onde o terreno aparece em pormenor. A câmara também só se move dentro destes limites. Clique em «$t(tutorial.nextButton)» para começar a traçar um bairro."
       },
       "step9": {
         "title": "Deixe a cidade crescer sozinha",
@@ -176,7 +176,7 @@
     },
     "scenario4": {
       "title": "Construir um caminho de ferro",
-      "description": "Queremos ligar a zona residencial às zonas de emprego por caminho de ferro, mas no local previsto há edifícios privados e um hospital público. Neste tutorial vai aprender a adquirir terrenos e a remover equipamentos públicos, a construir em viaduto por cima das estradas, a construir plataformas, edifícios da estação e um depósito, a ajustar curvas e inclinações e a tratar de tudo, desde a alimentação elétrica até à abertura da linha.",
+      "description": "Queremos ligar a zona residencial às zonas de emprego por caminho de ferro, mas no local previsto há edifícios privados e um hospital público. Adquira os terrenos e mande demolir o hospital para abrir espaço para a linha. Atravesse a estrada em viaduto, tendo em conta as curvas e os declives. Quando as estações e o depósito estiverem prontos, eletrifique a linha e ponha os comboios a circular.",
       "step1": {
         "title": "Colocar plataformas elevadas",
         "description": "Em «Estradas, ferrovia e infraestruturas» → «Ferrovia», construa as «Plataformas laterais elevadas» no lado oeste da cidade e as «Plataformas laterais (via dupla)» no lado leste. Clique com o botão esquerdo nos pontos inicial e final assinalados pelos círculos, clique com o botão direito para definir a forma e confirme. Ambas ficam a 6 m de altura.",
@@ -347,7 +347,7 @@
     },
     "trade": {
       "title": "Iniciar o comércio internacional",
-      "description": "Uma fábrica local procura mercados no estrangeiro. Neste tutorial vai aprender a exportar alimentos a partir de um porto e a importar mercadorias por uma linha ferroviária de mercadorias ligada ao país vizinho.",
+      "description": "Uma fábrica local procura mercados no estrangeiro. Exporte pelo porto os alimentos da fábrica e traga do país vizinho, em comboios de mercadorias, o que falta à vila.",
       "step1": {
         "description": "É preciso um cais de exportação para exportar os alimentos produzidos nesta ilha. Construa um «Terminal de contentores» no lote costeiro com o marcador amarelo. Como se trata de um tutorial, a duração da obra é saltada.",
         "title": "Construir um porto de contentores"
@@ -392,7 +392,7 @@
     },
     "highway": {
       "title": "Construir uma autoestrada",
-      "description": "Para preparar o crescimento da cidade, é preciso um novo percurso para os automóveis. Neste tutorial vai aprender a construir uma autoestrada em viaduto por cima de uma estrada comum e a ligá-las com ramais de acesso para criar um nó.",
+      "description": "Para preparar o crescimento da cidade, é preciso um novo percurso para os automóveis. Faça passar a autoestrada por cima da estrada local e construa os ramais de acesso que a vão ligar à vila.",
       "step1": {
         "title": "Cruzar em viaduto",
         "open": "Vai atravessar a estrada comum central com uma autoestrada em viaduto. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones e selecione «Autoestrada de 2 faixas» em «Autoestradas».",
@@ -415,7 +415,7 @@
     },
     "mining": {
       "title": "Extrair recursos",
-      "description": "A ilha guarda recursos valiosos, mas não há forma de os levar para fora. Neste tutorial vai aprender todo o processo: preparar uma mina, uma linha ferroviária de mercadorias e um porto, extrair o minério, transportá-lo e exportá-lo para o estrangeiro.",
+      "description": "A ilha guarda recursos valiosos, mas não há forma de os levar para fora. Abra uma mina na serra e leve o minério de comboio até ao porto para que a ilha o possa exportar.",
       "step1": {
         "description": "Ative a apresentação dos recursos naturais e abra o painel de detalhes do filão a sudeste.",
         "title": "Examinar o filão"
@@ -474,7 +474,7 @@
     },
     "tourism": {
       "title": "Desenvolver o turismo",
-      "description": "A ilha não tem porto nem alojamento para receber os visitantes das suas ruínas, nem carreiras de autocarro para turistas. Neste tutorial vai aprender a construir um hotel e um terminal de cruzeiros, criar uma carreira de autocarro e verificar a chegada de turistas, as vendas dos restaurantes e a utilização do autocarro.",
+      "description": "A ilha não tem porto nem alojamento para receber os visitantes das suas ruínas, nem carreiras de autocarro para turistas. Construa um hotel perto das ruínas e ligue-as ao terminal de passageiros com uma carreira de autocarro. Quando chegarem os turistas, veja quantos usam o autocarro e quanto fatura o restaurante em frente às ruínas.",
       "step1": {
         "description": "Construa um «Hotel turístico» no lote com o marcador amarelo a oeste das ruínas antigas. Como se trata de um tutorial, a duração da obra é saltada.",
         "title": "Construir um hotel junto às ruínas"
@@ -497,19 +497,19 @@
       }
     },
     "intro": {
-      "controls": "Acabou de tomar posse como presidente da câmara e pedimos-lhe que construa uma cidade onde os moradores possam viver com tranquilidade. Esta cidade ainda não tem casas para receber novos moradores, nem a eletricidade e a água indispensáveis ao dia a dia. Neste tutorial vai aprender o papel do presidente da câmara, como avançar o tempo, como interpretar o estado da cidade e como usar os botões e controlar a vista; depois, vai seguir o processo de construção da cidade: preparar estradas e lotes, definir a orientação de um bairro, construir habitações e levar-lhes eletricidade e água.",
-      "scenario4": "Queremos ligar a zona residencial às zonas de emprego por caminho de ferro, mas no local previsto há edifícios privados e um hospital público. Neste tutorial vai aprender a adquirir terrenos e a remover equipamentos públicos, a construir em viaduto por cima das estradas, a construir plataformas, edifícios da estação e um depósito, a ajustar curvas e inclinações e a tratar de tudo, desde a alimentação elétrica até à abertura da linha.",
-      "trade": "Uma fábrica de alimentos local pediu ajuda para vender os seus produtos também no estrangeiro. A cidade também gostaria de ter uma forma de trazer do estrangeiro os produtos de que precisa. Neste tutorial vai aprender a exportar alimentos a partir de um porto e a importar mercadorias por uma linha ferroviária de mercadorias ligada ao país vizinho.",
-      "highway": "À medida que a cidade se desenvolver, vão aumentar os veículos que transportam pessoas e mercadorias. Para que o tráfego de passagem não se concentre todo nas estradas comuns, convém preparar desde já um percurso alternativo. Neste tutorial vai aprender a construir uma autoestrada em viaduto por cima de uma estrada comum e a ligá-las com ramais de acesso para criar um nó.",
-      "mining": "Esta ilha guarda recursos valiosos. No entanto, não há forma de os levar da montanha até ao porto, e esta riqueza continua por aproveitar na indústria da ilha. Neste tutorial vai aprender todo o processo: preparar uma mina, uma linha ferroviária de mercadorias e um porto, extrair o minério, transportá-lo e exportá-lo para o estrangeiro.",
-      "tourism": "Os habitantes da ilha querem mostrar as ruínas antigas do interior a mais visitantes. No entanto, falta um porto e alojamento para receber os viajantes, e ainda não existe uma carreira de autocarro entre o porto e a cidade. Neste tutorial vai aprender a construir um hotel e um terminal de cruzeiros, criar uma carreira de autocarro e verificar a chegada de turistas, as vendas dos restaurantes e a utilização do autocarro.",
+      "controls": "Acabou de tomar posse como presidente da câmara e pedimos-lhe que construa uma cidade onde os moradores possam viver com tranquilidade. Esta cidade ainda não tem casas para receber novos moradores, nem a eletricidade e a água indispensáveis ao dia a dia. Prolongue a estrada, trace um bairro e leve água e eletricidade às novas casas.",
+      "scenario4": "Queremos ligar a zona residencial às zonas de emprego por caminho de ferro, mas no local previsto há edifícios privados e um hospital público. Adquira os terrenos e mande demolir o hospital para abrir espaço para a linha. Atravesse a estrada em viaduto, tendo em conta as curvas e os declives. Quando as estações e o depósito estiverem prontos, eletrifique a linha e ponha os comboios a circular.",
+      "trade": "Uma fábrica de alimentos local pediu ajuda para vender os seus produtos também no estrangeiro. A cidade também gostaria de ter uma forma de trazer do estrangeiro os produtos de que precisa. Exporte pelo porto os alimentos da fábrica e traga do país vizinho, em comboios de mercadorias, o que falta à vila.",
+      "highway": "À medida que a cidade se desenvolver, vão aumentar os veículos que transportam pessoas e mercadorias. Para que o tráfego de passagem não se concentre todo nas estradas comuns, convém preparar desde já um percurso alternativo. Faça passar a autoestrada por cima da estrada local e construa os ramais de acesso que a vão ligar à vila.",
+      "mining": "Esta ilha guarda recursos valiosos. No entanto, não há forma de os levar da montanha até ao porto, e esta riqueza continua por aproveitar na indústria da ilha. Abra uma mina na serra e leve o minério de comboio até ao porto para que a ilha o possa exportar.",
+      "tourism": "Os habitantes da ilha querem mostrar as ruínas antigas do interior a mais visitantes. No entanto, falta um porto e alojamento para receber os viajantes, e ainda não existe uma carreira de autocarro entre o porto e a cidade. Construa um hotel perto das ruínas e ligue-as ao terminal de passageiros com uma carreira de autocarro. Quando chegarem os turistas, veja quantos usam o autocarro e quanto fatura o restaurante em frente às ruínas.",
       "heading": "Um pedido ao presidente da câmara",
       "windowTitle": "Tutorial",
-      "marine": "Esta cidade à beira da baía ainda não tem porto nem instalações petrolíferas. Neste tutorial vai aprender todo o processo: fazer um aterro no mar e construir um terminal petroleiro, lançar uma ponte suspensa sobre a entrada da baía, bombear crude de uma jazida submarina e enviá-lo por oleoduto para exportação e ligar à cidade, por ferry, uma ilha ao largo."
+      "marine": "Esta cidade à beira da baía ainda não tem porto nem instalações petrolíferas. Conquiste terreno ao mar para instalar um cais para petroleiros. Leve o crude da jazida submarina até ao cais por oleoduto para o exportar. Construa uma ponte suspensa à entrada da baía e ligue a ilha à vila por ferry."
     },
     "marine": {
       "title": "Desenvolver o mar",
-      "description": "Esta cidade à beira da baía ainda não tem porto nem instalações petrolíferas. Neste tutorial vai aprender todo o processo: fazer um aterro no mar e construir um terminal petroleiro, lançar uma ponte suspensa sobre a entrada da baía, bombear crude de uma jazida submarina e enviá-lo por oleoduto para exportação e ligar à cidade, por ferry, uma ilha ao largo.",
+      "description": "Esta cidade à beira da baía ainda não tem porto nem instalações petrolíferas. Conquiste terreno ao mar para instalar um cais para petroleiros. Leve o crude da jazida submarina até ao cais por oleoduto para o exportar. Construa uma ponte suspensa à entrada da baía e ligue a ilha à vila por ferry.",
       "step1": {
         "title": "Planear uma obra de aterro",
         "description": "Para criar um porto, é preciso um cais onde possam atracar navios grandes e terreno para construir as instalações. Vamos fazer um aterro no mar, ao fundo da baía, para criar o terreno do porto. Prima o ícone de terraplenagem, clique com o botão esquerdo nos 4 marcadores amarelos por ordem para desenhar a área e clique com o botão direito para a fechar. Verifique se o tipo de estimativa é «Aterro» e confirme a obra."

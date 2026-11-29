@@ -67,7 +67,7 @@
       },
       "step8": {
         "title": "A város határa",
-        "description": "A kamerát a város keleti szélére vittük. Városként csak ezt a téglalap alakú területet használhatod, ahol részletes terep készült, és a kamera sem léphet ki ebből a határból. Ennyit a képernyőről és a kezelésről. Most pedig hozzunk létre egy új lakóterületet! Nyomd meg a „Tovább” gombot."
+        "description": "A kamera a város keleti szélén van. A részletesen kirajzolt téglalapon belül építkezhetsz, és a kamera is csak ezen belül mozog. Nyomd meg a „$t(tutorial.nextButton)” gombot, és kezdj bele egy új lakónegyed építésébe."
       },
       "step9": {
         "title": "Hadd nőjön a város magától",
@@ -176,7 +176,7 @@
     },
     "scenario4": {
       "title": "Építsünk vasutat!",
-      "description": "A lakónegyedet és a munkahelyeket vasúttal kötnénk össze, de a tervezett nyomvonalon magánépületek és egy kórház áll. Ebben az oktatóanyagban megtanulod a telekvásárlást, a közlétesítmények elbontását, az utak fölötti emelt vasút építését, a peronok, az állomásépületek és a járműtelep építését, az ívek és emelkedők beállítását, végül az áramellátást és a vonal indítását.",
+      "description": "A lakónegyedet és a munkahelyeket vasúttal kötnénk össze, de a tervezett nyomvonalon magánépületek és egy kórház áll. Vásárold meg a szükséges telkeket, és bontsd le a kórházat, hogy legyen hely a síneknek. Az út fölött viadukton vezesd át a pályát, ügyelve az ívekre és az emelkedőkre. Ha elkészültek az állomások és a járműtelep, gondoskodj a vonal áramellátásáról, és indítsd el a vonatokat.",
       "step1": {
         "title": "Emelt peronok építése",
         "description": "Nyisd meg az „Utak, vasút, infrastruktúra” → Vasút menüt, és építs egy „Magasvasúti oldalperon (nagy kapacitású)” elemet a város nyugati oldalán, valamint egy „Kétvágányú oldalperon” elemet a keleti oldalán. Bal kattintással tedd le a körrel jelölt kezdő- és végpontot, jobb kattintással véglegesítsd az alakot, majd hagyd jóvá. Mindkettő 6 m magasan legyen.",
@@ -347,7 +347,7 @@
     },
     "trade": {
       "title": "Kezdjünk nemzetközi kereskedelembe!",
-      "description": "Egy helyi gyár külföldi piacot keres. Ebben az oktatóanyagban megtanulod, hogyan exportálj élelmiszert kikötőn keresztül, és hogyan importálj árut a szomszédos országba vezető teherszállító vasúton.",
+      "description": "Egy helyi gyár külföldi piacot keres. A gyár élelmiszereit a kikötőből hajózd ki, a városból hiányzó árukat pedig tehervonattal hozd be a szomszédos országból.",
       "step1": {
         "description": "A szigeten megtermelt élelmiszer exportjához exportmóló kell. Építs „Konténerterminál” létesítményt a sárga jelölővel ellátott parti telekre. Mivel ez oktatóanyag, az építési időt átugorjuk.",
         "title": "Konténerkikötő építése"
@@ -392,7 +392,7 @@
     },
     "highway": {
       "title": "Építsünk autópályát!",
-      "description": "A város fejlődéséhez új útvonal kell a járműveknek. Ebben az oktatóanyagban megtanulod, hogyan építs a helyi utat felüljáróval keresztező autópályát, és hogyan alakíts ki felhajtókkal csomópontot.",
+      "description": "A város fejlődéséhez új útvonal kell a járműveknek. Vezesd át az autópályát a helyi út fölött, és építs fel- és lehajtókat, hogy az autósok elérjék a várost.",
       "step1": {
         "title": "Keresztezés felüljáróval",
         "open": "A középen futó helyi utat emelt autópályával keresztezzük. Nyisd meg az ikonpanelen az „Utak, vasút, infrastruktúra” menüt, és az „Autópályák” alatt válaszd a „Kétsávos autópálya” elemet.",
@@ -415,7 +415,7 @@
     },
     "mining": {
       "title": "Bányásszunk nyersanyagot!",
-      "description": "A sziget mélyén értékes nyersanyagok rejlenek, de nincs mivel elszállítani őket. Ebben az oktatóanyagban megtanulod, hogyan építs ki bányát, teherszállító vasutat és kikötőt, hogy a kitermelt ércet elszállítsd és külföldre exportáld.",
+      "description": "A sziget mélyén értékes nyersanyagok rejlenek, de nincs mivel elszállítani őket. Nyiss bányát a hegyen, és szállítsd az ércet tehervonattal a kikötőbe, hogy a sziget exportálhassa.",
       "step1": {
         "description": "Kapcsold be a természeti erőforrások megjelenítését, és nyisd meg a délkeleti érclelőhely adatlapját.",
         "title": "Az érclelőhely megtekintése"
@@ -474,7 +474,7 @@
     },
     "tourism": {
       "title": "Fejlesszük a turizmust!",
-      "description": "A sziget romjaihoz érkező utazókat nem várja sem kikötő, sem szállás, és buszjárat sincs számukra. Ebben az oktatóanyagban megtanulod, hogyan építs szállodát és utasterminált, hogyan hozz létre buszvonalat, és hogyan ellenőrizd a turisták érkezését, az éttermek bevételét és a busz kihasználtságát.",
+      "description": "A sziget romjaihoz érkező utazókat nem várja sem kikötő, sem szállás, és buszjárat sincs számukra. Építs szállodát a romok közelében, és indíts oda buszjáratot a hajóállomástól. Ha megérkeztek a turisták, nézd meg, hányan buszoznak, és mennyi a romoknál lévő étterem bevétele.",
       "step1": {
         "description": "Építs „Üdülőszálló” létesítményt az ókori romoktól nyugatra lévő, sárga jelölővel ellátott telekre. Mivel ez oktatóanyag, az építési időt átugorjuk.",
         "title": "Szálloda építése a romok mellé"
@@ -497,19 +497,19 @@
       }
     },
     "intro": {
-      "controls": "Új polgármesterként arra kérünk, építs olyan várost, ahol a lakók biztonságban élhetnek. Ebben a városban még nincsenek otthonok az új lakóknak, és nincs áram- és vízellátás sem. Ebben az oktatóanyagban megismered a polgármester feladatait, az idő múlatását, a város állapotának leolvasását, valamint a gombok és a kamera kezelését, utána pedig végigjárod a városépítés menetét: utakat és telkeket készítesz elő, meghatározod egy kerület irányát, lakóházakat építesz, végül eljuttatod az áramot és a vizet.",
-      "scenario4": "A lakónegyedet és a munkahelyeket vasúttal kötnénk össze, de a tervezett nyomvonalon magánépületek és egy kórház áll. Ebben az oktatóanyagban megtanulod a telekvásárlást, a közlétesítmények elbontását, az utak fölötti emelt vasút építését, a peronok, az állomásépületek és a járműtelep építését, az ívek és emelkedők beállítását, végül az áramellátást és a vonal indítását.",
-      "trade": "Egy helyi élelmiszergyár azzal keresett meg, hogy külföldre is szeretné szállítani a termékeit. A városnak is jól jönne egy útvonal, amelyen a szükséges árukat külföldről hozhatja be. Ebben az oktatóanyagban megtanulod, hogyan exportálj élelmiszert kikötőn keresztül, és hogyan importálj árut a szomszédos országba vezető teherszállító vasúton.",
-      "highway": "Ahogy a város fejlődik, egyre több jármű szállít embereket és árut. Jó lenne már most kiépíteni egy másik útvonalat, hogy az átmenő forgalom ne a helyi utakat terhelje. Ebben az oktatóanyagban megtanulod, hogyan építs a helyi utat felüljáróval keresztező autópályát, és hogyan alakíts ki felhajtókkal csomópontot.",
-      "mining": "Ennek a szigetnek a mélyén értékes nyersanyagok rejlenek. Csakhogy nincs mivel elszállítani őket a hegyről a kikötőbe, így a sziget ipara nem tudja kihasználni ezt a kincset. Ebben az oktatóanyagban megtanulod, hogyan építs ki bányát, teherszállító vasutat és kikötőt, hogy a kitermelt ércet elszállítsd és külföldre exportáld.",
-      "tourism": "A sziget lakói szeretnék, ha minél többen látnák a szárazföld belsejében fekvő ókori romokat. Csakhogy nincs kikötő és szállás az utazóknak, és buszjárat sem visz a kikötőből a városba. Ebben az oktatóanyagban megtanulod, hogyan építs szállodát és utasterminált, hogyan hozz létre buszvonalat, és hogyan ellenőrizd a turisták érkezését, az éttermek bevételét és a busz kihasználtságát.",
+      "controls": "Új polgármesterként arra kérünk, építs olyan várost, ahol a lakók biztonságban élhetnek. Ebben a városban még nincsenek otthonok az új lakóknak, és nincs áram- és vízellátás sem. Hosszabbítsd meg az utat, alakíts ki egy lakónegyedet, és vezesd be a vizet és az áramot az új házakba.",
+      "scenario4": "A lakónegyedet és a munkahelyeket vasúttal kötnénk össze, de a tervezett nyomvonalon magánépületek és egy kórház áll. Vásárold meg a szükséges telkeket, és bontsd le a kórházat, hogy legyen hely a síneknek. Az út fölött viadukton vezesd át a pályát, ügyelve az ívekre és az emelkedőkre. Ha elkészültek az állomások és a járműtelep, gondoskodj a vonal áramellátásáról, és indítsd el a vonatokat.",
+      "trade": "Egy helyi élelmiszergyár azzal keresett meg, hogy külföldre is szeretné szállítani a termékeit. A városnak is jól jönne egy útvonal, amelyen a szükséges árukat külföldről hozhatja be. A gyár élelmiszereit a kikötőből hajózd ki, a városból hiányzó árukat pedig tehervonattal hozd be a szomszédos országból.",
+      "highway": "Ahogy a város fejlődik, egyre több jármű szállít embereket és árut. Jó lenne már most kiépíteni egy másik útvonalat, hogy az átmenő forgalom ne a helyi utakat terhelje. Vezesd át az autópályát a helyi út fölött, és építs fel- és lehajtókat, hogy az autósok elérjék a várost.",
+      "mining": "Ennek a szigetnek a mélyén értékes nyersanyagok rejlenek. Csakhogy nincs mivel elszállítani őket a hegyről a kikötőbe, így a sziget ipara nem tudja kihasználni ezt a kincset. Nyiss bányát a hegyen, és szállítsd az ércet tehervonattal a kikötőbe, hogy a sziget exportálhassa.",
+      "tourism": "A sziget lakói szeretnék, ha minél többen látnák a szárazföld belsejében fekvő ókori romokat. Csakhogy nincs kikötő és szállás az utazóknak, és buszjárat sem visz a kikötőből a városba. Építs szállodát a romok közelében, és indíts oda buszjáratot a hajóállomástól. Ha megérkeztek a turisták, nézd meg, hányan buszoznak, és mennyi a romoknál lévő étterem bevétele.",
       "heading": "Kérés a polgármesterhez",
       "windowTitle": "Oktatóanyag",
-      "marine": "Ennek az öböl partján fekvő városnak még nincs kikötője, és olajipari létesítményei sincsenek. Ebben az oktatóanyagban végigjárod a teljes folyamatot: feltöltéssel földet nyersz a tengertől és tartályhajó-mólót építesz, függőhidat emelsz az öböl bejárata fölé, a tenger alatti olajmezőből kitermelt nyersolajat csővezetéken szállítod és exportálod, végül komppal kötöd össze a távoli szigetet a várossal."
+      "marine": "Ennek az öböl partján fekvő városnak még nincs kikötője, és olajipari létesítményei sincsenek. Tölts fel egy partszakaszt a tartályhajók kikötőjének, és vezesd oda csővezetéken a tenger alatti mezőről kitermelt nyersolajat, hogy hajóra kerülhessen. Építs függőhidat az öböl bejárata fölé, a várost és a szigetet pedig kösd össze komppal."
     },
     "marine": {
       "title": "Hódítsuk meg a tengert!",
-      "description": "Ennek az öböl partján fekvő városnak még nincs kikötője, és olajipari létesítményei sincsenek. Ebben az oktatóanyagban végigjárod a teljes folyamatot: feltöltéssel földet nyersz a tengertől és tartályhajó-mólót építesz, függőhidat emelsz az öböl bejárata fölé, a tenger alatti olajmezőből kitermelt nyersolajat csővezetéken szállítod és exportálod, végül komppal kötöd össze a távoli szigetet a várossal.",
+      "description": "Ennek az öböl partján fekvő városnak még nincs kikötője, és olajipari létesítményei sincsenek. Tölts fel egy partszakaszt a tartályhajók kikötőjének, és vezesd oda csővezetéken a tenger alatti mezőről kitermelt nyersolajat, hogy hajóra kerülhessen. Építs függőhidat az öböl bejárata fölé, a várost és a szigetet pedig kösd össze komppal.",
       "step1": {
         "title": "Tervezzünk tengerfeltöltést!",
         "description": "A kikötőhöz olyan rakpart kell, ahol nagy hajók is kiköthetnek, valamint föld a létesítményeknek. Töltsük fel a tengert az öböl belső részén, hogy legyen hely a kikötőnek! Kattints a földmunka ikonra, bal kattintással jelöld ki sorban a négy sárga jelölőt a terület megrajzolásához, majd jobb kattintással zárd le. Ellenőrizd, hogy a költségbecslés típusa „Feltöltés”, majd hagyd jóvá a munkát."

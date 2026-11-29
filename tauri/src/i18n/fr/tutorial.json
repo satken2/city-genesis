@@ -59,7 +59,7 @@
       },
       "step6": {
         "title": "Déplacer la caméra",
-        "description": "Voici comment déplacer la caméra : faites glisser avec le bouton gauche pour déplacer la vue, avec le bouton droit pour la faire pivoter, utilisez W/A/S/D (ou les flèches) pour avancer, Q/E pour pivoter, R/F pour changer la hauteur et la molette de la souris pour zoomer. Essayez librement, puis appuyez sur « Suivant »."
+        "description": "Voici comment déplacer la caméra : faites glisser avec le bouton gauche pour déplacer la vue, avec le bouton droit pour la faire pivoter, utilisez W/A/S/D (ou les flèches) pour avancer, Q/E pour pivoter, R/F pour changer la hauteur et la molette de la souris pour zoomer. Essayez de déplacer la caméra, puis appuyez sur « Suivant »."
       },
       "step7": {
         "title": "Mode vol et mode cinéma",
@@ -67,7 +67,7 @@
       },
       "step8": {
         "title": "Voir les limites de la ville",
-        "description": "Nous avons déplacé la caméra vers le bord est de la ville. La zone utilisable comme ville est ce rectangle où existe un terrain détaillé, et la caméra ne peut pas en sortir non plus. C'est tout pour l'écran et les commandes. Passons maintenant à la création d'un vrai quartier résidentiel. Appuyez sur « Suivant »."
+        "description": "La caméra se trouve à la limite est de la ville. Le rectangle où le terrain apparaît en détail délimite la zone constructible. La caméra reste elle aussi dans ce périmètre. Appuyez sur « $t(tutorial.nextButton) » pour commencer à aménager un quartier."
       },
       "step9": {
         "title": "Laisser la ville s’étendre toute seule",
@@ -176,7 +176,7 @@
     },
     "scenario4": {
       "title": "Construisons un chemin de fer",
-      "description": "Nous voulons relier la zone résidentielle et les lieux de travail par un chemin de fer, mais des bâtiments privés et un hôpital public occupent le tracé prévu. Ce tutoriel enseigne acquisition foncière et démolition d’équipements publics, voies au-dessus des routes, quais, gares, dépôt, réglage des courbes et pentes, alimentation et ouverture du service.",
+      "description": "Nous voulons relier la zone résidentielle et les lieux de travail par un chemin de fer, mais des bâtiments privés et un hôpital public occupent le tracé prévu. Achetez les terrains et démolissez l’hôpital pour faire passer la voie. Franchissez la route en viaduc en surveillant les courbes et les pentes. Une fois les gares et le dépôt en place, alimentez la ligne en électricité et faites circuler les trains.",
       "step1": {
         "title": "Poser les quais surélevés",
         "description": "Ouvrez Routes, voies ferrées et infrastructures → Chemin de fer. Construisez les quais latéraux surélevés à haut standard à l’ouest de la ville et les quais latéraux à double voie à l’est de la ville. Cliquez à gauche sur les deux extrémités marquées à 6m, terminez la forme avec un clic droit puis confirmez.",
@@ -347,7 +347,7 @@
     },
     "trade": {
       "title": "Développer le commerce international",
-      "description": "Une usine locale cherche des clients à l'étranger. Ce tutoriel vous permettra d'apprendre à exporter des aliments par un port et à importer des marchandises par un chemin de fer de fret relié au pays voisin.",
+      "description": "Une usine locale cherche des clients à l'étranger. Expédiez les produits de l’usine par le port. Faites venir du pays voisin, par train de marchandises, ce qui manque en ville.",
       "step1": {
         "description": "Un terminal d'exportation est nécessaire pour expédier à l'étranger les aliments produits sur cette île. Construisez un « Terminal à conteneurs » sur la parcelle côtière au repère jaune. Comme il s'agit d'un tutoriel, la durée du chantier est ignorée.",
         "title": "Construire un port à conteneurs"
@@ -392,7 +392,7 @@
     },
     "highway": {
       "title": "Construire une autoroute",
-      "description": "La ville aura besoin d'un autre itinéraire pour ses véhicules en grandissant. Ce tutoriel vous permettra d'apprendre à faire passer une autoroute au-dessus d'une route locale et à les relier par des bretelles pour créer un échangeur.",
+      "description": "La ville aura besoin d'un autre itinéraire pour ses véhicules en grandissant. Faites passer l’autoroute au-dessus de la route locale et reliez-les par des bretelles pour que les voitures puissent rejoindre la ville.",
       "step1": {
         "title": "Croiser la rue en viaduc",
         "open": "Franchissez la rue centrale avec une autoroute surélevée. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes et choisissez l’autoroute à deux voies dans « Autoroutes ».",
@@ -415,7 +415,7 @@
     },
     "mining": {
       "title": "Extraire des ressources",
-      "description": "L'île possède des ressources précieuses, mais aucun moyen de les acheminer. Ce tutoriel vous permettra d'apprendre à aménager une mine, un chemin de fer de fret et un port pour extraire, transporter et exporter du minerai.",
+      "description": "L'île possède des ressources précieuses, mais aucun moyen de les acheminer. Ouvrez une mine en montagne et acheminez le minerai par train jusqu’au port pour l’exporter.",
       "step1": {
         "description": "Activez les ressources naturelles et ouvrez le panneau de détail du gisement au sud-est.",
         "title": "Inspecter le filon"
@@ -474,7 +474,7 @@
     },
     "tourism": {
       "title": "Développer le tourisme",
-      "description": "L’île a besoin d’un port, d’hébergements et d’une ligne de bus pour accueillir les visiteurs de ses ruines. Apprenez à construire un hôtel et un terminal de passagers, à créer une ligne de bus et à vérifier les arrivées de touristes, les ventes des restaurants et l’utilisation du bus.",
+      "description": "L’île a besoin d’un port, d’hébergements et d’une ligne de bus pour accueillir les visiteurs de ses ruines. Construisez un hôtel près des ruines et ouvrez une ligne de bus depuis le terminal passagers. À l’arrivée des touristes, regardez combien prennent le bus et suivez le chiffre d’affaires du restaurant devant les ruines.",
       "step1": {
         "description": "Construisez un Hôtel touristique sur la parcelle marquée en jaune à l’ouest des ruines antiques. Comme il s’agit d’un tutoriel, la durée du chantier est ignorée.",
         "title": "Construire un hôtel près des ruines"
@@ -497,19 +497,19 @@
       }
     },
     "intro": {
-      "controls": "Nouveau maire, nous vous confions une ville où les habitants vivent bien et en sécurité. Cette ville n’a encore ni logements pour accueillir de nouveaux habitants, ni électricité, ni eau courante. Ce tutoriel vous apprend votre rôle de maire, comment faire avancer le temps, lire l’état de la ville et utiliser les boutons et la caméra, puis vous guide pour préparer routes et parcelles, fixer l’orientation d’un quartier, construire des logements et apporter l’électricité et l’eau.",
-      "scenario4": "Nous voulons relier la zone résidentielle et les lieux de travail par un chemin de fer, mais des bâtiments privés et un hôpital public occupent le tracé prévu. Ce tutoriel enseigne acquisition foncière et démolition d’équipements publics, voies au-dessus des routes, quais, gares, dépôt, réglage des courbes et pentes, alimentation et ouverture du service.",
-      "trade": "Une usine alimentaire locale souhaite vendre ses produits à l'étranger. La ville voudrait aussi disposer d'un moyen de faire venir les biens dont elle a besoin. Ce tutoriel vous permettra d'apprendre à exporter des aliments par un port et à importer des marchandises par une voie ferrée reliée au pays voisin.",
-      "highway": "Avec le développement de la ville, davantage de véhicules transporteront personnes et marchandises. Il faut prévoir un autre itinéraire pour que le trafic de transit ne se concentre pas sur la route locale. Ce tutoriel vous permettra d'apprendre à faire passer une autoroute au-dessus d'une route locale et à les relier par des bretelles pour créer un échangeur.",
-      "mining": "Des ressources précieuses dorment sous cette île, mais aucun moyen de transport ne relie la montagne au port. Sans ce lien, l'île ne peut pas en faire une industrie. Ce tutoriel vous permettra d'apprendre à aménager une mine, un chemin de fer de fret et un port pour extraire, transporter et exporter du minerai.",
-      "tourism": "Les habitants souhaitent faire découvrir leurs ruines antiques situées à l’intérieur des terres. Mais il manque un port de passagers, des hébergements et une ligne de bus vers le village. Ce tutoriel vous apprend à construire un hôtel et un terminal, créer une ligne de bus et vérifier les arrivées de touristes, les ventes du restaurant et l’utilisation du bus.",
+      "controls": "Nouveau maire, nous vous confions une ville où les habitants vivent bien et en sécurité. Cette ville n’a encore ni logements pour accueillir de nouveaux habitants, ni électricité, ni eau courante. Prolongez la route, aménagez un quartier et raccordez les nouvelles maisons à l’eau et à l’électricité.",
+      "scenario4": "Nous voulons relier la zone résidentielle et les lieux de travail par un chemin de fer, mais des bâtiments privés et un hôpital public occupent le tracé prévu. Achetez les terrains et démolissez l’hôpital pour faire passer la voie. Franchissez la route en viaduc en surveillant les courbes et les pentes. Une fois les gares et le dépôt en place, alimentez la ligne en électricité et faites circuler les trains.",
+      "trade": "Une usine alimentaire locale souhaite vendre ses produits à l'étranger. La ville voudrait aussi disposer d'un moyen de faire venir les biens dont elle a besoin. Expédiez les produits de l’usine par le port. Faites venir du pays voisin, par train de marchandises, ce qui manque en ville.",
+      "highway": "Avec le développement de la ville, davantage de véhicules transporteront personnes et marchandises. Il faut prévoir un autre itinéraire pour que le trafic de transit ne se concentre pas sur la route locale. Faites passer l’autoroute au-dessus de la route locale et reliez-les par des bretelles pour que les voitures puissent rejoindre la ville.",
+      "mining": "Des ressources précieuses dorment sous cette île, mais aucun moyen de transport ne relie la montagne au port. Sans ce lien, l'île ne peut pas en faire une industrie. Ouvrez une mine en montagne et acheminez le minerai par train jusqu’au port pour l’exporter.",
+      "tourism": "Les habitants souhaitent faire découvrir leurs ruines antiques situées à l’intérieur des terres. Mais il manque un port de passagers, des hébergements et une ligne de bus vers le village. Construisez un hôtel près des ruines et ouvrez une ligne de bus depuis le terminal passagers. À l’arrivée des touristes, regardez combien prennent le bus et suivez le chiffre d’affaires du restaurant devant les ruines.",
       "heading": "Une demande au maire",
       "windowTitle": "Tutoriel",
-      "marine": "Cette ville au bord de la baie n’a encore ni port ni installation pétrolière. Ce tutoriel vous permettra d’apprendre à gagner du terrain sur la mer pour y bâtir un quai pétrolier, à franchir l’entrée de la baie par un pont suspendu, à pomper le pétrole d’un gisement sous-marin et à l’acheminer par oléoduc pour l’exporter, puis à relier une île voisine à la ville par ferry."
+      "marine": "Cette ville au bord de la baie n’a encore ni port ni installation pétrolière. Gagnez du terrain sur la mer pour y aménager un quai pétrolier. Acheminez-y par oléoduc le brut du gisement sous-marin pour l’exporter. Construisez un pont suspendu à l’entrée de la baie et reliez l’île à la ville par ferry."
     },
     "marine": {
       "title": "Développer la mer",
-      "description": "Cette ville au bord de la baie n’a encore ni port ni installation pétrolière. Ce tutoriel vous permettra d’apprendre à gagner du terrain sur la mer pour y bâtir un quai pétrolier, à franchir l’entrée de la baie par un pont suspendu, à pomper le pétrole d’un gisement sous-marin et à l’acheminer par oléoduc pour l’exporter, puis à relier une île voisine à la ville par ferry.",
+      "description": "Cette ville au bord de la baie n’a encore ni port ni installation pétrolière. Gagnez du terrain sur la mer pour y aménager un quai pétrolier. Acheminez-y par oléoduc le brut du gisement sous-marin pour l’exporter. Construisez un pont suspendu à l’entrée de la baie et reliez l’île à la ville par ferry.",
       "step1": {
         "title": "Planifier un remblaiement",
         "description": "Un port a besoin d’un quai où les grands navires peuvent accoster et de terrain pour ses installations. Remblayez la mer au fond de la baie pour créer le terrain d’un port. Ouvrez l’outil de terrassement, cliquez avec le bouton gauche sur les quatre repères jaunes dans l’ordre pour dessiner la zone, puis fermez-la avec un clic droit. Vérifiez que le devis concerne un remblaiement et confirmez le projet."

@@ -59,15 +59,15 @@
       },
       "step6": {
         "title": "Move the camera",
-        "description": "You can move the camera like this: drag with the left button to move the view, drag with the right button to rotate, W/A/S/D (or the arrow keys) to move, Q/E to rotate, R/F to change the height, and the mouse wheel to zoom. Try it freely, then press \"Next\"."
+        "description": "You can move the camera like this: drag with the left button to move the view, drag with the right button to rotate, W/A/S/D (or the arrow keys) to move, Q/E to rotate, R/F to change the height, and the mouse wheel to zoom. Try moving the camera, then press “$t(tutorial.nextButton)”."
       },
       "step7": {
         "title": "Fly mode and cinema mode",
-        "description": "The camera has two special modes. \"Fly mode\" starts with Shift+F: move along your view with W/A/S/D, look around with the mouse, and go up or down with R/F. Press Esc to leave it. \"Cinema mode\" starts from the button in the top-left corner of the screen and lets you circle around the city. Look around with the mouse; Shift switches between orbiting and travelling, Space pauses, Backspace reverses, and Esc exits. The on-screen panels are hidden while either mode is on and come back when you press Esc. When you've tried them, exit both modes and press \"Next\"."
+        "description": "The camera has two special modes. \"Fly mode\" starts with Shift+F: move along your view with W/A/S/D, look around with the mouse, and go up or down with R/F. Press Esc to leave it. \"Cinema mode\" starts from the button in the top-left corner of the screen and lets you circle around the city. Look around with the mouse; Shift switches between orbiting and travelling, Space pauses, Backspace reverses, and Esc exits. The on-screen panels are hidden while either mode is on and come back when you press Esc. When you’re done, press Esc to return to the normal view, then select “$t(tutorial.nextButton)”."
       },
       "step8": {
         "title": "See the city boundary",
-        "description": "We moved the camera to the east edge of the city. The area you can use as a city is this rectangle where detailed terrain exists, and the camera cannot leave it either. That's all for the screen and controls. Next, let's actually create a new residential area. Press “Next”."
+        "description": "The camera is at the eastern edge of town. The rectangle of detailed terrain is where you can build. The camera stays inside it, too. Select “$t(tutorial.nextButton)” to start laying out a neighborhood."
       },
       "step9": {
         "title": "Let the City Expand Itself",
@@ -176,7 +176,7 @@
     },
     "scenario4": {
       "title": "Build a Railway",
-      "description": "We want to connect the residential area and workplaces by railway, but private buildings and a public hospital obstruct the route. In this tutorial you will learn land acquisition, public-facility demolition, elevated track above roads, platforms and stations, a depot, curve and grade adjustment, power connection and opening a service.",
+      "description": "We want to connect the residential area and workplaces by railway, but private buildings and a public hospital obstruct the route. Buy the land and clear the hospital to make room for the tracks. Carry the line over the road on a viaduct, checking the curves and gradients. Once the stations and depot are ready, connect the power and start running trains.",
       "step1": {
         "title": "Lay elevated platforms",
         "description": "Open Roads, Rail & Infrastructure → Railways. Build the high-standard elevated side platforms on the west side of town and the double-track side platforms on the east side. Left-click both marked endpoints at 6m, right-click to finish the shape, then confirm.",
@@ -347,7 +347,7 @@
     },
     "trade": {
       "title": "Start international trade",
-      "description": "A local factory wants to reach overseas customers. In this tutorial, you'll learn how to export food through a port and import goods by freight rail from a neighboring country.",
+      "description": "A local factory wants to reach overseas customers. Ship the factory’s food out through the port and bring in the goods the town needs by freight train from across the border.",
       "step1": {
         "description": "An export terminal is needed to ship the food produced on this island overseas. Build a \"Container Terminal\" on the coastal parcel with the yellow marker. Since this is a tutorial, the construction period is skipped.",
         "title": "Build a container port"
@@ -392,7 +392,7 @@
     },
     "highway": {
       "title": "Build a motorway",
-      "description": "The town needs another route for vehicles as it grows. In this tutorial, you'll learn how to build an elevated highway over a local road and connect them with ramps to create an interchange.",
+      "description": "The town needs another route for vehicles as it grows. Take the highway over the local road and build ramps so drivers can get into town.",
       "step1": {
         "title": "Cross above the street",
         "open": "Cross the central street with an elevated motorway. Open \"Roads, Rail & Infrastructure\" on the icon panel and choose the two-lane motorway under \"Motorways\".",
@@ -415,7 +415,7 @@
     },
     "mining": {
       "title": "Mine resources",
-      "description": "Valuable resources lie beneath the island, but there's no way to haul them out. In this tutorial, you'll learn how to set up a mine, freight railway, and port to extract ore, transport it, and export it overseas.",
+      "description": "Valuable resources lie beneath the island, but there's no way to haul them out. Open a mine in the mountains and run a freight line to the port so the island can export its ore.",
       "step1": {
         "description": "Enable natural resources and open the detail panel of the southeastern ore deposit.",
         "title": "Inspect the ore vein"
@@ -474,7 +474,7 @@
     },
     "tourism": {
       "title": "Develop tourism",
-      "description": "The island needs a harbor, accommodation, and a bus route to welcome visitors to its ruins. Learn to build a hotel and passenger terminal, create a bus route, and check tourist arrivals, restaurant sales, and bus use.",
+      "description": "The island needs a harbor, accommodation, and a bus route to welcome visitors to its ruins. Build a hotel near the ruins and run a bus from the passenger terminal. Once visitors arrive, check how many ride the bus and how much the restaurant by the ruins sells.",
       "step1": {
         "description": "Build a Tourist Hotel on the lot marked in yellow west of the ancient ruins. Since this is a tutorial, construction time is skipped.",
         "title": "Build a hotel beside the ruins"
@@ -497,19 +497,19 @@
       }
     },
     "intro": {
-      "controls": "As the new mayor, help build a city where residents can live well and feel safe. This town has no homes for newcomers yet, and no electricity or water supply. This tutorial teaches your role as mayor, how to advance time, how to read the city’s condition, and the buttons and camera controls, then walks you through preparing roads and parcels, setting a district’s direction, building homes, and supplying electricity and water.",
-      "scenario4": "We want to connect the residential area and workplaces by railway, but private buildings and a public hospital obstruct the route. In this tutorial you will learn land acquisition, public-facility demolition, elevated track above roads, platforms and stations, a depot, curve and grade adjustment, power connection and opening a service.",
-      "trade": "A local food factory has asked for help selling its products overseas. The town also wants a way to bring in goods it needs from abroad. In this tutorial, you'll learn how to export food through a port and import goods by freight rail from a neighboring country.",
-      "highway": "As the town grows, more vehicles will carry people and goods through it. The town wants another route ready so through traffic won't all end up on the local road. In this tutorial, you'll learn how to build an elevated highway over a local road and connect them with ramps to create an interchange.",
-      "mining": "Valuable resources lie beneath this island, but there is no way to haul them from the mountain to the port. Without transport, the island can't turn that wealth into an industry. In this tutorial, you'll learn how to set up a mine, freight railway, and port to extract ore, transport it, and export it overseas.",
-      "tourism": "The islanders want to share their ancient inland ruins with more visitors. But they lack a passenger harbor, accommodation, and a bus route from the harbor to town. In this tutorial, you will learn to build a hotel and passenger terminal, create a bus route, and check tourist arrivals, restaurant sales, and bus use.",
+      "controls": "As the new mayor, help build a city where residents can live well and feel safe. This town has no homes for newcomers yet, and no electricity or water supply. Extend the road, lay out a neighborhood and bring power and water to the new homes.",
+      "scenario4": "We want to connect the residential area and workplaces by railway, but private buildings and a public hospital obstruct the route. Buy the land and clear the hospital to make room for the tracks. Carry the line over the road on a viaduct, checking the curves and gradients. Once the stations and depot are ready, connect the power and start running trains.",
+      "trade": "A local food factory has asked for help selling its products overseas. The town also wants a way to bring in goods it needs from abroad. Ship the factory’s food out through the port and bring in the goods the town needs by freight train from across the border.",
+      "highway": "As the town grows, more vehicles will carry people and goods through it. The town wants another route ready so through traffic won't all end up on the local road. Take the highway over the local road and build ramps so drivers can get into town.",
+      "mining": "Valuable resources lie beneath this island, but there is no way to haul them from the mountain to the port. Without transport, the island can't turn that wealth into an industry. Open a mine in the mountains and run a freight line to the port so the island can export its ore.",
+      "tourism": "The islanders want to share their ancient inland ruins with more visitors. But they lack a passenger harbor, accommodation, and a bus route from the harbor to town. Build a hotel near the ruins and run a bus from the passenger terminal. Once visitors arrive, check how many ride the bus and how much the restaurant by the ruins sells.",
       "heading": "A Request for the Mayor",
       "windowTitle": "Tutorial",
-      "marine": "This bayside town has no port and no oil facilities yet. In this tutorial, you will reclaim land from the sea and build a tanker pier, span the mouth of the bay with a suspension bridge, pump crude oil from an undersea oil field and send it by pipeline for export, and link an outlying island to the town by ferry."
+      "marine": "This bayside town has no port and no oil facilities yet. Reclaim land for a tanker pier and pipe crude oil to it from the offshore field for export. Span the mouth of the bay with a suspension bridge, then link the town to the island by ferry."
     },
     "marine": {
       "title": "Develop the sea",
-      "description": "This bayside town has no port and no oil facilities yet. In this tutorial, you will reclaim land from the sea and build a tanker pier, span the mouth of the bay with a suspension bridge, pump crude oil from an undersea oil field and send it by pipeline for export, and link an outlying island to the town by ferry.",
+      "description": "This bayside town has no port and no oil facilities yet. Reclaim land for a tanker pier and pipe crude oil to it from the offshore field for export. Span the mouth of the bay with a suspension bridge, then link the town to the island by ferry.",
       "step1": {
         "title": "Plan a reclamation project",
         "description": "A port needs a quay where large ships can berth and land for its facilities. Reclaim the sea at the head of the bay to create land for a port. Open the Earthworks tool, left-click the four yellow markers in order to draw the area, and right-click to close it. Check that the estimate is for reclamation, then confirm the project."

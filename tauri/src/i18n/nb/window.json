@@ -162,8 +162,12 @@
   "opening": {
     "welcome": "Velkommen til City Genesis.\nDu er ordfører. Sammen med dem som slår seg ned her, skal du få byen til å vokse.",
     "plain": "Her finnes det verken veier eller hus ennå.\nTrærne vaier i vinden, og fuglene synger i greinene.",
-    "village": "Én vei og noen få hus. Slik begynner et tettsted.\nNår pengene ikke strekker til og industrien sliter, hva vil du støtte først? Valgene dine former stedet.",
+    "firstRoad": "Hvor ville du lagt den første veien?\nKanskje langs skogkanten, eller rett ned til sjøen.",
+    "village": "En vei og noen få hus. Slik blir et lite samfunn til.\nFolk her lever av å dyrke små jordlapper.",
+    "cityChoice": "Vil du bygge en småby der en håndfull mennesker kan leve i fred og ro, eller en storby med høyhus på rekke og rad?\nSom ordfører er valget ditt.",
     "city": "Alt begynte med én eneste vei.\nHva slags by vil du bygge her?",
+    "ready": "Er du klar?\nVelg «$t(opening.start)» for å starte spillet.",
+    "start": "Begynn å bygge byen din",
     "skip": "Hopp over"
   },
   "topmenu": {

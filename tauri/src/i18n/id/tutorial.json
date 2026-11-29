@@ -59,15 +59,15 @@
       },
       "step6": {
         "title": "Gerakkan kamera",
-        "description": "Kamera bisa digerakkan dengan cara berikut: seret dengan tombol kiri mouse untuk menggeser sudut pandang, seret dengan tombol kanan untuk memutar, W/A/S/D (tombol panah) untuk bergerak, Q/E untuk memutar, R/F untuk mengubah ketinggian, dan roda mouse untuk zoom. Silakan coba gerakkan sesuka Anda, lalu tekan “Berikutnya”."
+        "description": "Kamera bisa digerakkan dengan cara berikut: seret dengan tombol kiri mouse untuk menggeser sudut pandang, seret dengan tombol kanan untuk memutar, W/A/S/D (tombol panah) untuk bergerak, Q/E untuk memutar, R/F untuk mengubah ketinggian, dan roda mouse untuk zoom. Coba gerakkan kamera, lalu tekan “$t(tutorial.nextButton)”."
       },
       "step7": {
         "title": "Mode terbang dan mode sinema",
-        "description": "Kamera punya dua mode khusus. “Mode terbang” diaktifkan dengan Shift+F: maju ke arah pandangan dengan W/A/S/D, lihat sekeliling dengan mouse, dan naik/turun dengan R/F. Tekan Esc untuk keluar. “Mode sinema” dimulai dengan tombol di kiri atas layar, dan Anda bisa memandangi kota sambil berputar mengelilinginya. Lihat sekeliling dengan mouse, ganti antara mengorbit dan bergerak dengan Shift, jeda dengan Space, putar mundur dengan Backspace, dan keluar dengan Esc. Selama kedua mode ini aktif, panel di layar disembunyikan dan akan muncul kembali saat Anda keluar dengan Esc. Setelah selesai mencoba, keluar dari kedua mode, lalu tekan “Berikutnya”."
+        "description": "Kamera memiliki dua mode khusus. “Mode terbang” diaktifkan dengan Shift+F: maju ke arah pandangan dengan W/A/S/D, lihat sekeliling dengan mouse, dan naik/turun dengan R/F. Tekan Esc untuk keluar. “Mode sinema” dimulai dengan tombol di kiri atas layar, dan Anda bisa memandangi kota sambil berputar mengelilinginya. Lihat sekeliling dengan mouse, ganti antara mengorbit dan bergerak dengan Shift, jeda dengan Space, putar mundur dengan Backspace, dan keluar dengan Esc. Saat salah satu mode ini aktif, panel di layar disembunyikan dan akan muncul kembali saat Anda keluar dengan Esc. Setelah selesai mencoba, keluar dari kedua mode, lalu tekan “Berikutnya”."
       },
       "step8": {
         "title": "Lihat batas kota",
-        "description": "Kamera sudah dipindahkan ke ujung timur kota. Area yang bisa digunakan sebagai kota adalah bagian dalam persegi ini, tempat medan detail telah dibuat. Kamera juga tidak bisa keluar dari batas ini. Sekian penjelasan tentang layar dan kontrol. Selanjutnya, mari langsung mencoba membuat kawasan perumahan baru. Tekan “Berikutnya”, ya."
+        "description": "Kamera berada di batas timur kota. Anda dapat membangun di dalam area persegi panjang yang menampilkan medan secara terperinci. Kamera juga hanya bergerak di dalam batas ini. Tekan “$t(tutorial.nextButton)” untuk mulai membangun kawasan perumahan."
       },
       "step9": {
         "title": "Biarkan kota berkembang sendiri",
@@ -176,7 +176,7 @@
     },
     "scenario4": {
       "title": "Bangun jalur kereta api",
-      "description": "Kita ingin menghubungkan kawasan perumahan dan tempat kerja dengan kereta api, tetapi di lokasi yang direncanakan terdapat bangunan swasta dan rumah sakit umum. Dalam tutorial ini, Anda dapat mempelajari pengadaan lahan, pembongkaran fasilitas umum, rel layang di atas jalan, pembangunan peron, bangunan stasiun, dan depo, penyesuaian lengkung dan kemiringan, hingga penyaluran listrik dan pembukaan rute.",
+      "description": "Kita ingin menghubungkan kawasan perumahan dan tempat kerja dengan kereta api, tetapi di lokasi yang direncanakan terdapat bangunan swasta dan rumah sakit umum. Beli lahan dan bongkar rumah sakit untuk membuka jalur rel. Lintasi jalan dengan jalur layang, sambil memeriksa tikungan dan kemiringannya. Setelah stasiun dan depo siap, sambungkan listrik dan jalankan kereta.",
       "step1": {
         "title": "Pasang peron layang",
         "description": "Buka “Jalan, rel, dan infrastruktur”→Kereta api, lalu bangun “Peron samping layang” di sisi barat kota dan “Peron samping untuk rel ganda” di sisi timur kota. Klik kiri titik awal dan titik akhir yang ditandai lingkaran, lalu klik kanan untuk menentukan bentuk dan konfirmasi. Keduanya setinggi 6 m.",
@@ -347,7 +347,7 @@
     },
     "trade": {
       "title": "Mari mulai perdagangan internasional",
-      "description": "Pabrik lokal sedang mencari pasar di luar negeri. Dalam tutorial ini, Anda dapat mempelajari cara mengekspor makanan melalui pelabuhan dan mengimpor barang lewat kereta barang yang terhubung ke negara tetangga.",
+      "description": "Pabrik lokal sedang mencari pasar di luar negeri. Ekspor makanan dari pabrik melalui pelabuhan. Datangkan barang yang masih dibutuhkan kota dengan kereta barang dari negara tetangga.",
       "step1": {
         "description": "Diperlukan dermaga ekspor untuk mengekspor makanan yang diproduksi di pulau ini. Bangun “Terminal peti kemas” di kavling tepi laut yang bertanda kuning. Karena ini tutorial, durasi pembangunan dilewati.",
         "title": "Bangun pelabuhan peti kemas"
@@ -392,7 +392,7 @@
     },
     "highway": {
       "title": "Mari bangun jalan tol",
-      "description": "Sebagai persiapan menghadapi perkembangan kota, diperlukan jalan baru bagi kendaraan. Dalam tutorial ini, Anda dapat mempelajari cara membangun jalan tol layang yang melintas di atas jalan biasa, lalu menyambungkannya dengan jalan penghubung untuk membuat simpang susun.",
+      "description": "Sebagai persiapan menghadapi perkembangan kota, diperlukan jalan baru bagi kendaraan. Bangun jalan bebas hambatan di atas jalan setempat, lalu buat jalur masuk dan keluar yang menghubungkannya dengan kota.",
       "step1": {
         "title": "Melintas di atas dengan jalan layang",
         "open": "Lintasi jalan biasa di tengah dengan jalan tol layang. Buka “Jalan, rel, dan infrastruktur” di panel ikon, lalu pilih “Jalan tol 2 jalur” dari “Jalan tol”.",
@@ -415,7 +415,7 @@
     },
     "mining": {
       "title": "Mari menambang sumber daya",
-      "description": "Pulau ini menyimpan sumber daya berharga, tetapi belum ada cara untuk mengangkutnya keluar. Dalam tutorial ini, Anda dapat mempelajari alur mulai dari menyiapkan tambang, kereta barang, dan pelabuhan, lalu menambang bijih dan mengangkutnya, hingga mengekspornya ke luar negeri.",
+      "description": "Pulau ini menyimpan sumber daya berharga, tetapi belum ada cara untuk mengangkutnya keluar. Buka tambang di pegunungan dan angkut bijihnya dengan kereta barang ke pelabuhan agar pulau ini bisa mengekspornya.",
       "step1": {
         "description": "Nyalakan tampilan sumber daya alam, lalu buka panel detail urat bijih di tenggara.",
         "title": "Periksa urat bijih"
@@ -474,7 +474,7 @@
     },
     "tourism": {
       "title": "Mari kembangkan pariwisata",
-      "description": "Belum ada pelabuhan dan penginapan untuk menyambut wisatawan ke situs reruntuhan di pulau ini, dan belum ada rute bus untuk wisatawan. Dalam tutorial ini, Anda dapat mempelajari cara membangun hotel dan terminal kapal pesiar, menempatkan rute bus, lalu memeriksa kedatangan wisatawan, penjualan restoran, dan penggunaan bus.",
+      "description": "Belum ada pelabuhan dan penginapan untuk menyambut wisatawan ke situs reruntuhan di pulau ini, dan belum ada rute bus untuk wisatawan. Bangun hotel di dekat reruntuhan dan buka rute bus ke sana dari terminal penumpang. Saat wisatawan tiba, periksa jumlah penumpang bus dan penjualan restoran di depan reruntuhan.",
       "step1": {
         "description": "Bangun “Hotel resor” di kavling bertanda kuning di sebelah barat situs reruntuhan kuno. Karena ini tutorial, durasi pembangunan dilewati.",
         "title": "Bangun hotel di dekat situs reruntuhan"
@@ -497,19 +497,19 @@
       }
     },
     "intro": {
-      "controls": "Sebagai wali kota yang baru menjabat, kami meminta Anda membangun kota tempat penduduk dapat hidup dengan tenang. Kota ini belum memiliki tempat tinggal untuk menyambut penduduk baru, juga belum ada listrik dan air bersih yang penting bagi kehidupan. Dalam tutorial ini, setelah mempelajari peran wali kota, cara memajukan waktu, cara membaca kondisi kota, serta pengoperasian tombol dan kamera, Anda dapat mempelajari alur pembangunan kota: menyiapkan jalan dan kavling, menentukan arah kebijakan distrik, membangun perumahan, hingga menyalurkan listrik dan air bersih.",
-      "scenario4": "Kami ingin menghubungkan kawasan permukiman dan tempat kerja dengan kereta api, tetapi di lokasi rencana ada bangunan swasta dan rumah sakit umum. Dalam tutorial ini, Anda dapat mempelajari pengadaan lahan dan pembongkaran fasilitas umum, rel layang yang memanfaatkan ruang di atas jalan, pembangunan peron, bangunan stasiun, dan depo, penyesuaian lengkungan dan kemiringan, hingga pasokan listrik dan pembukaan rute.",
-      "trade": "Pabrik makanan lokal meminta bantuan agar produknya juga bisa dijual ke luar negeri. Kota ini juga ingin menyiapkan sarana untuk mendatangkan barang yang dibutuhkan dari luar negeri. Dalam tutorial ini, Anda dapat mempelajari cara mengekspor makanan melalui pelabuhan dan mengimpor barang lewat kereta barang yang terhubung ke negara tetangga.",
-      "highway": "Jika kota ini berkembang, kendaraan yang mengangkut orang dan barang juga akan bertambah. Agar kendaraan yang sekadar melintasi kota tidak ikut menumpuk di jalan biasa, sebaiknya jalan alternatif disiapkan sejak sekarang. Dalam tutorial ini, Anda dapat mempelajari cara membangun jalan tol layang yang melintas di atas jalan biasa, lalu menyambungkannya dengan jalan penghubung untuk membuat simpang susun.",
-      "mining": "Pulau ini menyimpan sumber daya berharga. Namun, belum ada cara untuk mengangkutnya dari gunung ke pelabuhan, sehingga sumber daya yang berharga itu belum dapat dimanfaatkan untuk industri pulau. Dalam tutorial ini, Anda dapat mempelajari alur mulai dari menyiapkan tambang, kereta barang, dan pelabuhan, lalu menambang bijih dan mengangkutnya, hingga mengekspornya ke luar negeri.",
-      "tourism": "Penduduk pulau berharap situs reruntuhan kuno di pedalaman dapat dilihat oleh lebih banyak orang. Namun, belum ada pelabuhan dan penginapan untuk menyambut wisatawan, dan belum ada rute bus dari pelabuhan ke kota. Dalam tutorial ini, Anda dapat mempelajari cara membangun hotel dan terminal kapal pesiar, menempatkan rute bus, lalu memeriksa kedatangan wisatawan, penjualan restoran, dan penggunaan bus.",
+      "controls": "Sebagai wali kota yang baru menjabat, kami meminta Anda membangun kota tempat penduduk dapat hidup dengan tenang. Kota ini belum memiliki tempat tinggal untuk menyambut penduduk baru, juga belum ada listrik dan air bersih yang penting bagi kehidupan. Perpanjang jalan, siapkan kawasan perumahan, lalu alirkan listrik dan air ke rumah-rumah baru.",
+      "scenario4": "Kami ingin menghubungkan kawasan permukiman dan tempat kerja dengan kereta api, tetapi di lokasi rencana ada bangunan swasta dan rumah sakit umum. Beli lahan dan bongkar rumah sakit untuk membuka jalur rel. Lintasi jalan dengan jalur layang, sambil memeriksa tikungan dan kemiringannya. Setelah stasiun dan depo siap, sambungkan listrik dan jalankan kereta.",
+      "trade": "Pabrik makanan lokal meminta bantuan agar produknya juga bisa dijual ke luar negeri. Kota ini juga ingin menyiapkan sarana untuk mendatangkan barang yang dibutuhkan dari luar negeri. Ekspor makanan dari pabrik melalui pelabuhan. Datangkan barang yang masih dibutuhkan kota dengan kereta barang dari negara tetangga.",
+      "highway": "Jika kota ini berkembang, kendaraan yang mengangkut orang dan barang juga akan bertambah. Agar kendaraan yang sekadar melintasi kota tidak ikut menumpuk di jalan biasa, sebaiknya jalan alternatif disiapkan sejak sekarang. Bangun jalan bebas hambatan di atas jalan setempat, lalu buat jalur masuk dan keluar yang menghubungkannya dengan kota.",
+      "mining": "Pulau ini menyimpan sumber daya berharga. Namun, belum ada cara untuk mengangkutnya dari gunung ke pelabuhan, sehingga sumber daya yang berharga itu belum dapat dimanfaatkan untuk industri pulau. Buka tambang di pegunungan dan angkut bijihnya dengan kereta barang ke pelabuhan agar pulau ini bisa mengekspornya.",
+      "tourism": "Penduduk pulau berharap situs reruntuhan kuno di pedalaman dapat dilihat oleh lebih banyak orang. Namun, belum ada pelabuhan dan penginapan untuk menyambut wisatawan, dan belum ada rute bus dari pelabuhan ke kota. Bangun hotel di dekat reruntuhan dan buka rute bus ke sana dari terminal penumpang. Saat wisatawan tiba, periksa jumlah penumpang bus dan penjualan restoran di depan reruntuhan.",
       "heading": "Permohonan kepada Wali Kota",
       "windowTitle": "Tutorial",
-      "marine": "Kota di tepi teluk ini belum memiliki pelabuhan maupun fasilitas minyak. Dalam tutorial ini, Anda dapat mempelajari alur mulai dari mereklamasi laut untuk membangun dermaga tanker, membentangkan jembatan gantung di mulut teluk, menyalurkan minyak mentah yang dipompa dari ladang minyak bawah laut lewat pipa untuk diekspor, hingga menghubungkan pulau terpencil dengan kota menggunakan feri."
+      "marine": "Kota di tepi teluk ini belum memiliki pelabuhan maupun fasilitas minyak. Reklamasi sebagian pesisir untuk dermaga kapal tanker, lalu alirkan minyak mentah dari ladang lepas pantai ke dermaga melalui pipa untuk diekspor. Bangun jembatan gantung di mulut teluk dan hubungkan kota dengan pulau itu melalui layanan feri."
     },
     "marine": {
       "title": "Mari kembangkan laut",
-      "description": "Kota di tepi teluk ini belum memiliki pelabuhan maupun fasilitas minyak. Dalam tutorial ini, Anda dapat mempelajari alur mulai dari mereklamasi laut untuk membangun dermaga tanker, membentangkan jembatan gantung di mulut teluk, menyalurkan minyak mentah yang dipompa dari ladang minyak bawah laut lewat pipa untuk diekspor, hingga menghubungkan pulau terpencil dengan kota menggunakan feri.",
+      "description": "Kota di tepi teluk ini belum memiliki pelabuhan maupun fasilitas minyak. Reklamasi sebagian pesisir untuk dermaga kapal tanker, lalu alirkan minyak mentah dari ladang lepas pantai ke dermaga melalui pipa untuk diekspor. Bangun jembatan gantung di mulut teluk dan hubungkan kota dengan pulau itu melalui layanan feri.",
       "step1": {
         "title": "Mari rencanakan pekerjaan reklamasi",
         "description": "Untuk membangun pelabuhan, diperlukan tembok dermaga tempat kapal besar dapat bersandar dan lahan untuk mendirikan fasilitas. Reklamasi laut di ujung dalam teluk untuk membuat lahan bagi pelabuhan. Tekan ikon pekerjaan tanah, klik kiri keempat penanda kuning secara berurutan untuk menggambar area, lalu klik kanan untuk menutupnya. Pastikan jenis perkiraan biayanya “Reklamasi”, lalu konfirmasi pekerjaannya."

@@ -67,7 +67,7 @@
       },
       "step8": {
         "title": "Zobacz granicę miasta",
-        "description": "Przenieśliśmy kamerę na wschodni skraj miasta. Jako miasto możesz wykorzystać tylko ten prostokątny obszar, na którym przygotowano szczegółowy teren. Kamera też nie może wyjść poza tę granicę. To koniec objaśnień ekranu i sterowania. Teraz spróbujmy stworzyć nowe osiedle mieszkaniowe. Naciśnij „Dalej”."
+        "description": "Kamera znajduje się na wschodnim skraju miasta. Budować można w obrębie prostokąta, w którym widać szczegóły terenu. Kamera również porusza się tylko w tych granicach. Naciśnij „$t(tutorial.nextButton)”, aby rozpocząć budowę osiedla."
       },
       "step9": {
         "title": "Niech miasto rozrasta się samo",
@@ -176,7 +176,7 @@
     },
     "scenario4": {
       "title": "Zbuduj kolej",
-      "description": "Chcemy połączyć koleją osiedle mieszkaniowe z miejscami pracy, ale na planowanej trasie stoją prywatne budynki i publiczny szpital. W tym samouczku nauczysz się wykupu gruntów, rozbiórki obiektów publicznych, budowy toru na estakadzie nad drogą, budowy peronów, budynków stacji i zajezdni, dostosowywania łuków i nachyleń, a także doprowadzenia zasilania i uruchomienia linii.",
+      "description": "Chcemy połączyć koleją osiedle mieszkaniowe z miejscami pracy, ale na planowanej trasie stoją prywatne budynki i publiczny szpital. Wykup działki i wyburz szpital, żeby zrobić miejsce na tory. Poprowadź linię wiaduktem nad drogą, zwracając uwagę na łuki i nachylenie torów. Gdy stacje i zajezdnia będą gotowe, podłącz zasilanie i uruchom pociągi.",
       "step1": {
         "title": "Ułóż perony na estakadzie",
         "description": "Otwórz „Drogi, kolej i infrastruktura” → Kolej i zbuduj po zachodniej stronie miasta „Naziemny podwyższony peron boczny”, a po wschodniej – „Perony boczne przy dwóch torach”. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Oba perony mają wysokość 6 m.",
@@ -347,7 +347,7 @@
     },
     "trade": {
       "title": "Rozpocznij handel międzynarodowy",
-      "description": "Miejscowa fabryka szuka rynków zbytu za granicą. W tym samouczku nauczysz się eksportować żywność przez port i importować towary koleją towarową łączącą miasto z sąsiednim krajem.",
+      "description": "Miejscowa fabryka szuka rynków zbytu za granicą. Wyślij żywność z fabryki za granicę przez port, a brakujące w mieście towary sprowadź pociągiem towarowym z sąsiedniego kraju.",
       "step1": {
         "description": "Do eksportu żywności produkowanej na tej wyspie potrzebne jest nabrzeże eksportowe. Zbuduj „Terminal kontenerowy” na nadmorskiej działce oznaczonej żółtym znacznikiem. To samouczek, więc czas budowy zostanie pominięty.",
         "title": "Zbuduj port kontenerowy"
@@ -392,7 +392,7 @@
     },
     "highway": {
       "title": "Zbuduj autostradę",
-      "description": "Rozwijające się miasto potrzebuje nowej trasy dla samochodów. W tym samouczku nauczysz się budować autostradę przecinającą zwykłą drogę na estakadzie oraz łączyć je rampami w węzeł drogowy.",
+      "description": "Rozwijające się miasto potrzebuje nowej trasy dla samochodów. Poprowadź autostradę nad drogą lokalną i zbuduj łącznice, aby kierowcy mogli dojechać do miasta.",
       "step1": {
         "title": "Przetnij drogę estakadą",
         "open": "Przeprowadź autostradę na estakadzie nad zwykłą drogą biegnącą przez środek. W panelu ikon otwórz menu „Drogi, kolej i infrastruktura” i w kategorii „Autostrady” wybierz wariant „Autostrada 2-pasowa”.",
@@ -415,7 +415,7 @@
     },
     "mining": {
       "title": "Rozpocznij wydobycie surowców",
-      "description": "Na wyspie kryją się cenne surowce, ale nie ma jak ich wywieźć. W tym samouczku poznasz cały proces: od przygotowania kopalni, kolei towarowej i portu, przez wydobycie i transport rudy, aż po jej eksport za granicę.",
+      "description": "Na wyspie kryją się cenne surowce, ale nie ma jak ich wywieźć. Otwórz kopalnię w górach i przewoź rudę koleją do portu, skąd wyspa będzie mogła ją eksportować.",
       "step1": {
         "description": "Włącz wyświetlanie zasobów naturalnych i otwórz panel szczegółów żyły rudy na południowym wschodzie.",
         "title": "Sprawdź żyłę rudy"
@@ -474,7 +474,7 @@
     },
     "tourism": {
       "title": "Rozwiń turystykę",
-      "description": "Na wyspie brakuje portu i noclegów dla turystów odwiedzających ruiny, a także linii autobusowej dla podróżnych. W tym samouczku nauczysz się budować hotel i terminal statków wycieczkowych, tworzyć linię autobusową oraz sprawdzać przyjazdy turystów, obroty lokali gastronomicznych i korzystanie z autobusów.",
+      "description": "Na wyspie brakuje portu i noclegów dla turystów odwiedzających ruiny, a także linii autobusowej dla podróżnych. Zbuduj hotel przy ruinach i uruchom linię autobusową z terminalu pasażerskiego do ruin. Gdy pojawią się turyści, sprawdź liczbę pasażerów autobusu i obroty restauracji przy ruinach.",
       "step1": {
         "description": "Zbuduj „Hotel wypoczynkowy” na działce oznaczonej żółtym znacznikiem na zachód od starożytnych ruin. To samouczek, więc czas budowy zostanie pominięty.",
         "title": "Zbuduj hotel obok ruin"
@@ -497,19 +497,19 @@
       }
     },
     "intro": {
-      "controls": "Obejmujesz właśnie urząd burmistrza – prosimy cię o zbudowanie miasta, w którym mieszkańcy będą mogli żyć spokojnie i bezpiecznie. W tym mieście nie ma jeszcze mieszkań dla nowych mieszkańców ani niezbędnego do życia prądu i wody. W tym samouczku poznasz rolę burmistrza, sposób przesuwania czasu, odczytywanie stanu miasta oraz obsługę przycisków i kamery, a następnie przejdziesz przez cały proces rozwoju miasta: przygotowanie dróg i działek, ustalenie kierunku rozwoju dzielnicy, budowę domów oraz doprowadzenie prądu i wody.",
-      "scenario4": "Chcemy połączyć koleją osiedle mieszkaniowe z miejscami pracy, ale na planowanej trasie stoją prywatne budynki i publiczny szpital. W tym samouczku poznasz wykup gruntu i usuwanie obiektów publicznych, budowę estakady nad drogą, budowę peronów, budynków stacji i zajezdni, dopasowywanie łuków i nachylenia, a także wszystkie kroki od doprowadzenia zasilania po uruchomienie linii.",
-      "trade": "Miejscowa fabryka żywności zwróciła się z prośbą o pomoc w sprzedaży swoich produktów za granicą. Przydałby się też sposób sprowadzania z zagranicy towarów potrzebnych w mieście. W tym samouczku nauczysz się eksportować żywność przez port i importować towary koleją towarową łączącą miasto z sąsiednim krajem.",
-      "highway": "Wraz z rozwojem miasta przybędzie samochodów przewożących ludzi i towary. Aby pojazdy przejeżdżające tranzytem nie tłoczyły się na zwykłych drogach, warto już teraz przygotować dla nich osobną trasę. W tym samouczku nauczysz się budować autostradę przecinającą zwykłą drogę na estakadzie oraz łączyć je rampami w węzeł drogowy.",
-      "mining": "Na tej wyspie kryją się cenne surowce. Nie ma jednak jak przewieźć ich z gór do portu, więc wyspa nie może wykorzystać tego bogactwa w swoim przemyśle. W tym samouczku poznasz cały proces: od przygotowania kopalni, kolei towarowej i portu, przez wydobycie i transport rudy, aż po jej eksport za granicę.",
-      "tourism": "Mieszkańcy wyspy chcieliby, aby starożytne ruiny w głębi lądu mogło zobaczyć więcej osób. Brakuje jednak portu i noclegów dla podróżnych, a z portu do miasta nie kursuje jeszcze żadna linia autobusowa. W tym samouczku nauczysz się budować hotel i terminal statków wycieczkowych, tworzyć linię autobusową oraz sprawdzać przyjazdy turystów, obroty lokali gastronomicznych i korzystanie z autobusów.",
+      "controls": "Obejmujesz właśnie urząd burmistrza – prosimy cię o zbudowanie miasta, w którym mieszkańcy będą mogli żyć spokojnie i bezpiecznie. W tym mieście nie ma jeszcze mieszkań dla nowych mieszkańców ani niezbędnego do życia prądu i wody. Przedłuż drogę, wytycz osiedle i doprowadź do nowych domów prąd i wodę.",
+      "scenario4": "Chcemy połączyć koleją osiedle mieszkaniowe z miejscami pracy, ale na planowanej trasie stoją prywatne budynki i publiczny szpital. Wykup działki i wyburz szpital, żeby zrobić miejsce na tory. Poprowadź linię wiaduktem nad drogą, zwracając uwagę na łuki i nachylenie torów. Gdy stacje i zajezdnia będą gotowe, podłącz zasilanie i uruchom pociągi.",
+      "trade": "Miejscowa fabryka żywności zwróciła się z prośbą o pomoc w sprzedaży swoich produktów za granicą. Przydałby się też sposób sprowadzania z zagranicy towarów potrzebnych w mieście. Wyślij żywność z fabryki za granicę przez port, a brakujące w mieście towary sprowadź pociągiem towarowym z sąsiedniego kraju.",
+      "highway": "Wraz z rozwojem miasta przybędzie samochodów przewożących ludzi i towary. Aby pojazdy przejeżdżające tranzytem nie tłoczyły się na zwykłych drogach, warto już teraz przygotować dla nich osobną trasę. Poprowadź autostradę nad drogą lokalną i zbuduj łącznice, aby kierowcy mogli dojechać do miasta.",
+      "mining": "Na tej wyspie kryją się cenne surowce. Nie ma jednak jak przewieźć ich z gór do portu, więc wyspa nie może wykorzystać tego bogactwa w swoim przemyśle. Otwórz kopalnię w górach i przewoź rudę koleją do portu, skąd wyspa będzie mogła ją eksportować.",
+      "tourism": "Mieszkańcy wyspy chcieliby, aby starożytne ruiny w głębi lądu mogło zobaczyć więcej osób. Brakuje jednak portu i noclegów dla podróżnych, a z portu do miasta nie kursuje jeszcze żadna linia autobusowa. Zbuduj hotel przy ruinach i uruchom linię autobusową z terminalu pasażerskiego do ruin. Gdy pojawią się turyści, sprawdź liczbę pasażerów autobusu i obroty restauracji przy ruinach.",
       "heading": "Prośba do burmistrza",
       "windowTitle": "Samouczek",
-      "marine": "To miasto nad zatoką nie ma jeszcze ani portu, ani instalacji naftowych. W tym samouczku poznasz cały proces: od zasypania części zatoki i budowy mola dla tankowców, przez przerzucenie mostu wiszącego nad wejściem do zatoki oraz przesłanie rurociągiem na eksport ropy wydobytej z podmorskiego złoża, aż po połączenie wyspy z miastem promem."
+      "marine": "To miasto nad zatoką nie ma jeszcze ani portu, ani instalacji naftowych. Usyp w morzu teren pod nabrzeże dla tankowców i doprowadź do niego rurociąg z podmorskiego złoża, aby eksportować ropę. Przerzuć most wiszący nad wejściem do zatoki i połącz wyspę z miastem promem."
     },
     "marine": {
       "title": "Zagospodaruj morze",
-      "description": "To miasto nad zatoką nie ma jeszcze ani portu, ani instalacji naftowych. W tym samouczku poznasz cały proces: od zasypania części zatoki i budowy mola dla tankowców, przez przerzucenie mostu wiszącego nad wejściem do zatoki oraz przesłanie rurociągiem na eksport ropy wydobytej z podmorskiego złoża, aż po połączenie wyspy z miastem promem.",
+      "description": "To miasto nad zatoką nie ma jeszcze ani portu, ani instalacji naftowych. Usyp w morzu teren pod nabrzeże dla tankowców i doprowadź do niego rurociąg z podmorskiego złoża, aby eksportować ropę. Przerzuć most wiszący nad wejściem do zatoki i połącz wyspę z miastem promem.",
       "step1": {
         "title": "Zaplanuj zasypywanie akwenu",
         "description": "Port potrzebuje nabrzeża, przy którym mogą cumować duże statki, oraz terenu pod obiekty. Zasyp akwen w głębi zatoki, aby powstał teren pod port. Kliknij ikonę robót ziemnych, klikaj po kolei lewym przyciskiem myszy cztery żółte znaczniki, aby wyznaczyć obszar, i zamknij go prawym przyciskiem. Sprawdź, czy w kosztorysie jako rodzaj robót widnieje „Zasypywanie akwenu”, i zatwierdź prace."

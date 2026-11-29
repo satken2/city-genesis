@@ -42,7 +42,7 @@
         "road": "“Strade, ferrovie e infrastrutture” serve a creare i collegamenti attraverso cui arrivano persone, merci, elettricità e acqua. Collega abitazioni e luoghi di lavoro con le strade, unisci luoghi lontani con i binari e connetti le strutture con linee elettriche e condotte idriche. Questi collegamenti sostengono gli spostamenti dei residenti, gli scambi delle imprese e la fornitura di elettricità e acqua.",
         "land": "“Lotti” serve a preparare le aree edificabili per gli edifici. Il terreno da solo non basta perché vi sorga un edificio. Sia per aumentare le abitazioni sia per accogliere grandi strutture servono aree edificabili delle dimensioni adatte.",
         "landDevelopment": "Una volta preparati, i lotti possono essere usati dal comune per costruire i propri edifici e diventano anche lo spazio in cui crescono abitazioni e imprese private. Gli edifici privati sorgono in base alla domanda e alle norme edilizie del quartiere. Quando vuoi più abitazioni o posti di lavoro, controlla anche che ci siano abbastanza lotti liberi.",
-        "district": "“Quartieri” serve a gestire parti della città come un insieme. Puoi dare un indirizzo diverso a ogni zona, ad esempio un'area prevalentemente residenziale o una in cui concentrare le fabbriche. Poiché in ogni quartiere puoi limitare i tipi di edifici costruibili, puoi stabilire un indirizzo edilizio adatto a tutta la zona.",
+        "district": "“$t(taskbar.menuDistrict)” serve a gestire parti della città come un insieme. Puoi dare un indirizzo diverso a ogni zona, ad esempio un'area prevalentemente residenziale o una in cui concentrare le fabbriche. Poiché in ogni quartiere puoi limitare i tipi di edifici costruibili, puoi stabilire un indirizzo edilizio adatto a tutta la zona.",
         "districtRules": "Nei dettagli del quartiere puoi decidere quali tipi di edifici si possono costruire. Usali in base alla città che vuoi far crescere, ad esempio per evitare che le fabbriche finiscano in mezzo alle case. Puoi anche confrontare la popolazione e le condizioni di vita dei vari quartieri: ti aiuta a capire quali zone hanno bisogno di sostegno.",
         "construction": "“Costruzione” serve a pianificare gli edifici di cui il comune ha bisogno. Puoi costruire abitazioni, luoghi di lavoro, ospedali, scuole, centrali elettriche e altro. Usalo per aumentare alloggi e posti di lavoro o per colmare le carenze di servizi come sanità, istruzione ed elettricità.",
         "transport": "“Trasporto pubblico” serve a sostenere gli spostamenti dei residenti in autobus e treno. Puoi definire linee e fermate e regolare tariffe e intervalli tra le corse. Usalo per collegare le abitazioni ai luoghi di lavoro e alle scuole e rendere meno faticosi gli spostamenti casa-lavoro e casa-scuola.",
@@ -67,7 +67,7 @@
       },
       "step8": {
         "title": "Guarda il confine della città",
-        "description": "Abbiamo spostato la telecamera all'estremità est della città. L'area utilizzabile per la città è questo rettangolo, dove è stato generato il terreno dettagliato. Nemmeno la telecamera può uscire da questo confine. La spiegazione dello schermo e dei comandi finisce qui. Ora proviamo a creare davvero una nuova zona residenziale. Premi “Avanti”."
+        "description": "La telecamera si trova al confine est della città. Puoi costruire nel rettangolo dove il terreno è visibile in dettaglio. Anche la telecamera si muove entro questi limiti. Premi “$t(tutorial.nextButton)” per iniziare a costruire un quartiere."
       },
       "step9": {
         "title": "Lascia che la città cresca da sola",
@@ -92,7 +92,7 @@
       },
       "step13": {
         "title": "Crea un quartiere",
-        "description": "Prima di costruire, decidi che cosa dovrà diventare questa via. Senza un indirizzo preciso, una fabbrica potrebbe sorgere proprio accanto alle case. L'indirizzo di ogni zona si stabilisce a livello di “Quartiere”. I quartieri si assegnano strada per strada e ogni lotto appartiene al quartiere della strada su cui si affaccia. Premi “Quartieri” nel pannello delle icone per aprire la finestra di modifica dei quartieri: vedrai che per ora l'intera cittadina è un unico quartiere.",
+        "description": "Prima di costruire, decidi che cosa dovrà diventare questa via. Senza un indirizzo preciso, una fabbrica potrebbe sorgere proprio accanto alle case. L'indirizzo di ogni zona si stabilisce a livello di “Quartiere”. I quartieri si assegnano strada per strada e ogni lotto appartiene al quartiere della strada su cui si affaccia. Premi “$t(taskbar.menuDistrict)” nel pannello delle icone per aprire la finestra di modifica dei quartieri: vedrai che per ora l'intera cittadina è un unico quartiere.",
         "create": "Come modalità di pittura scegli “Per lato di strada”. Passa allo strumento “Crea nuovo quartiere” e, tenendo premuto Ctrl, trascina lungo la strada che hai prolungato. Entrambi i lati della strada tracciata e i lotti che vi si affacciano diventano un nuovo quartiere."
       },
       "step14": {
@@ -176,7 +176,7 @@
     },
     "scenario4": {
       "title": "Costruisci una ferrovia",
-      "description": "Vogliamo collegare la zona residenziale e i luoghi di lavoro con una ferrovia, ma nell'area prevista ci sono edifici privati e un ospedale pubblico. In questo tutorial imparerai l'acquisizione dei terreni, la rimozione delle strutture pubbliche, i binari sopraelevati sopra le strade, la costruzione di banchine, fabbricati di stazione e depositi, la regolazione di curve e pendenze, fino all'alimentazione elettrica e all'apertura della linea.",
+      "description": "Vogliamo collegare la zona residenziale e i luoghi di lavoro con una ferrovia, ma nell'area prevista ci sono edifici privati e un ospedale pubblico. Acquista i terreni e demolisci l’ospedale per fare spazio ai binari. Supera la strada con un viadotto, controllando curve e pendenze. Quando le stazioni e il deposito saranno pronti, alimenta la linea e fai partire i treni.",
       "step1": {
         "title": "Posa le banchine sopraelevate",
         "description": "In “Strade, ferrovie e infrastrutture” → Ferrovia, costruisci “Banchina laterale sopraelevata” sul lato ovest della città e “Banchine laterali per doppio binario” sul lato est. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Entrambe vanno a 6 m di altezza.",
@@ -347,7 +347,7 @@
     },
     "trade": {
       "title": "Avvia il commercio internazionale",
-      "description": "Una fabbrica locale cerca sbocchi commerciali all'estero. In questo tutorial imparerai a esportare alimenti da un porto e a importare merci con una ferrovia merci collegata al paese confinante.",
+      "description": "Una fabbrica locale cerca sbocchi commerciali all'estero. Spedisci dal porto gli alimenti della fabbrica e fai arrivare dal paese vicino, con i treni merci, quello che manca in città.",
       "step1": {
         "description": "Serve un molo da cui esportare gli alimenti prodotti su quest'isola. Costruisci un “Terminale per container” sul lotto costiero con l'indicatore giallo. Trattandosi di un tutorial, il tempo di costruzione viene saltato.",
         "title": "Costruisci un porto container"
@@ -392,7 +392,7 @@
     },
     "highway": {
       "title": "Costruisci un'autostrada",
-      "description": "In vista della crescita della città serve una nuova via di transito per i veicoli. In questo tutorial imparerai a costruire un'autostrada sopraelevata che scavalca una strada ordinaria e a collegarle con una rampa per creare uno svincolo.",
+      "description": "In vista della crescita della città serve una nuova via di transito per i veicoli. Fai passare l’autostrada sopra la strada locale e costruisci le rampe per collegarla al paese.",
       "step1": {
         "title": "Scavalca la strada con un viadotto",
         "open": "Scavalcherai la strada ordinaria al centro con un'autostrada sopraelevata. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone e scegli “Autostrada a 2 corsie” in “Autostrade”.",
@@ -415,7 +415,7 @@
     },
     "mining": {
       "title": "Estrai le risorse",
-      "description": "Sull'isola si nascondono risorse preziose, ma non c'è modo di trasportarle altrove. In questo tutorial imparerai l'intero processo: realizzare miniera, ferrovia merci e porto, estrarre il minerale, trasportarlo ed esportarlo all'estero.",
+      "description": "Sull'isola si nascondono risorse preziose, ma non c'è modo di trasportarle altrove. Apri una miniera in montagna e trasporta il minerale al porto con i treni merci per poterlo esportare.",
       "step1": {
         "description": "Attiva la visualizzazione delle risorse naturali e apri il pannello dei dettagli del filone a sud-est.",
         "title": "Esamina il filone"
@@ -474,7 +474,7 @@
     },
     "tourism": {
       "title": "Sviluppa il turismo",
-      "description": "Mancano un porto e degli alloggi per accogliere i viaggiatori diretti alle rovine dell'isola, e non c'è nemmeno una linea di autobus per loro. In questo tutorial imparerai a costruire un hotel e un terminal per navi da crociera, a creare una linea di autobus e a verificare l'arrivo dei turisti, le vendite dei ristoranti e l'uso dell'autobus.",
+      "description": "Mancano un porto e degli alloggi per accogliere i viaggiatori diretti alle rovine dell'isola, e non c'è nemmeno una linea di autobus per loro. Costruisci un albergo vicino alle rovine e collegale al terminal passeggeri con una linea di autobus. Quando arrivano i turisti, controlla quanti prendono l’autobus e quanto incassa il ristorante davanti alle rovine.",
       "step1": {
         "description": "Costruisci un “Hotel di villeggiatura” sul lotto con l'indicatore giallo a ovest delle rovine antiche. Trattandosi di un tutorial, il tempo di costruzione viene saltato.",
         "title": "Costruisci un hotel vicino alle rovine"
@@ -497,19 +497,19 @@
       }
     },
     "intro": {
-      "controls": "Sei il nuovo sindaco: ti chiediamo di costruire una città in cui i residenti possano vivere sereni. Questa cittadina non ha ancora né abitazioni per accogliere nuovi residenti né l'elettricità e l'acqua corrente indispensabili alla vita quotidiana. In questo tutorial imparerai il ruolo del sindaco, come far avanzare il tempo, come leggere lo stato della città e come usare i pulsanti e la telecamera; poi seguirai l'intero percorso di sviluppo urbano: preparare strade e lotti, definire l'indirizzo di un quartiere, costruire abitazioni e portare elettricità e acqua.",
-      "scenario4": "Vorremmo collegare con la ferrovia la zona residenziale e i luoghi di lavoro, ma nell'area prevista sorgono edifici privati e un ospedale pubblico. In questo tutorial imparerai l'acquisizione dei terreni e la rimozione di strutture pubbliche, la costruzione di viadotti sopra le strade, di banchine, fabbricati di stazione e depositi, la regolazione di curve e pendenze, fino all'alimentazione elettrica e all'inaugurazione della linea.",
-      "trade": "Una fabbrica alimentare locale ti ha chiesto aiuto per vendere i suoi prodotti anche all'estero. Sarebbe utile anche predisporre una via per far arrivare dall'estero le merci di cui la città ha bisogno. In questo tutorial imparerai a esportare alimenti da un porto e a importare merci con una ferrovia merci collegata al paese confinante.",
-      "highway": "Man mano che la città crescerà, aumenteranno anche i veicoli che trasportano persone e merci. Per evitare che anche il traffico di attraversamento si concentri sulle strade ordinarie, conviene preparare fin da ora una via alternativa. In questo tutorial imparerai a costruire un'autostrada sopraelevata che scavalca una strada ordinaria e a collegarle con una rampa per creare uno svincolo.",
-      "mining": "Quest'isola custodisce risorse preziose. Tuttavia non c'è modo di trasportarle dalla montagna al porto, e queste ricchezze restano inutilizzate per l'economia dell'isola. In questo tutorial imparerai l'intero processo: realizzare miniera, ferrovia merci e porto, estrarre il minerale, trasportarlo ed esportarlo all'estero.",
-      "tourism": "Gli abitanti dell'isola vorrebbero che sempre più persone visitassero le antiche rovine dell'entroterra. Però mancano un porto e degli alloggi per accogliere i viaggiatori, e non c'è ancora una linea di autobus dal porto alla città. In questo tutorial imparerai a costruire un hotel e un terminal per navi da crociera, a creare una linea di autobus e a verificare l'arrivo dei turisti, le vendite dei ristoranti e l'uso dell'autobus.",
+      "controls": "Sei il nuovo sindaco: ti chiediamo di costruire una città in cui i residenti possano vivere sereni. Questa cittadina non ha ancora né abitazioni per accogliere nuovi residenti né l'elettricità e l'acqua corrente indispensabili alla vita quotidiana. Prolunga la strada, ricava un quartiere residenziale e porta acqua ed elettricità alle nuove case.",
+      "scenario4": "Vorremmo collegare con la ferrovia la zona residenziale e i luoghi di lavoro, ma nell'area prevista sorgono edifici privati e un ospedale pubblico. Acquista i terreni e demolisci l’ospedale per fare spazio ai binari. Supera la strada con un viadotto, controllando curve e pendenze. Quando le stazioni e il deposito saranno pronti, alimenta la linea e fai partire i treni.",
+      "trade": "Una fabbrica alimentare locale ti ha chiesto aiuto per vendere i suoi prodotti anche all'estero. Sarebbe utile anche predisporre una via per far arrivare dall'estero le merci di cui la città ha bisogno. Spedisci dal porto gli alimenti della fabbrica e fai arrivare dal paese vicino, con i treni merci, quello che manca in città.",
+      "highway": "Man mano che la città crescerà, aumenteranno anche i veicoli che trasportano persone e merci. Per evitare che anche il traffico di attraversamento si concentri sulle strade ordinarie, conviene preparare fin da ora una via alternativa. Fai passare l’autostrada sopra la strada locale e costruisci le rampe per collegarla al paese.",
+      "mining": "Quest'isola custodisce risorse preziose. Tuttavia non c'è modo di trasportarle dalla montagna al porto, e queste ricchezze restano inutilizzate per l'economia dell'isola. Apri una miniera in montagna e trasporta il minerale al porto con i treni merci per poterlo esportare.",
+      "tourism": "Gli abitanti dell'isola vorrebbero che sempre più persone visitassero le antiche rovine dell'entroterra. Però mancano un porto e degli alloggi per accogliere i viaggiatori, e non c'è ancora una linea di autobus dal porto alla città. Costruisci un albergo vicino alle rovine e collegale al terminal passeggeri con una linea di autobus. Quando arrivano i turisti, controlla quanti prendono l’autobus e quanto incassa il ristorante davanti alle rovine.",
       "heading": "Una richiesta per il sindaco",
       "windowTitle": "Tutorial",
-      "marine": "Questa cittadina affacciata sulla baia non ha ancora né un porto né impianti petroliferi. In questo tutorial imparerai l'intero processo: ricavare terreno dal mare con una colmata per costruire un molo per petroliere, gettare un ponte sospeso sull'imboccatura della baia, estrarre il greggio da un giacimento sottomarino e trasportarlo con un oleodotto per esportarlo, e collegare con un traghetto un'isola vicina alla città."
+      "marine": "Questa cittadina affacciata sulla baia non ha ancora né un porto né impianti petroliferi. Ricava dal mare il terreno per un attracco per petroliere e portaci il greggio del giacimento sottomarino con un oleodotto per esportarlo. Costruisci un ponte sospeso all’imbocco della baia e collega l’isola al paese con un traghetto."
     },
     "marine": {
       "title": "Sviluppa il mare",
-      "description": "Questa cittadina affacciata sulla baia non ha ancora né un porto né impianti petroliferi. In questo tutorial imparerai l'intero processo: ricavare terreno dal mare con una colmata per costruire un molo per petroliere, gettare un ponte sospeso sull'imboccatura della baia, estrarre il greggio da un giacimento sottomarino e trasportarlo con un oleodotto per esportarlo, e collegare con un traghetto un'isola vicina alla città.",
+      "description": "Questa cittadina affacciata sulla baia non ha ancora né un porto né impianti petroliferi. Ricava dal mare il terreno per un attracco per petroliere e portaci il greggio del giacimento sottomarino con un oleodotto per esportarlo. Costruisci un ponte sospeso all’imbocco della baia e collega l’isola al paese con un traghetto.",
       "step1": {
         "title": "Pianifica una colmata",
         "description": "Per costruire un porto servono una banchina portuale dove possano attraccare le grandi navi e del terreno su cui costruire le strutture. Ricava dal mare il terreno per il porto colmando il fondo della baia. Premi l'icona Movimento terra, fai clic sinistro sui quattro indicatori gialli nell'ordine per tracciare l'area e fai clic destro per chiuderla. Verifica che il tipo di preventivo sia “Colmata” e conferma i lavori."
