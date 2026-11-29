@@ -41,6 +41,11 @@ agents:
     prebuilt: true
     variants:
       - 0
+  407:
+    model: true
+    prebuilt: false
+    variants:
+      - 0
   1000:
     model: true
     prebuilt: false

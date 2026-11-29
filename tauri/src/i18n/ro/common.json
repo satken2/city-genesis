@@ -176,6 +176,7 @@
     "BUILDING_OVERLAP_SLUM": "Se suprapune cu o mahala",
     "BUILDING_NOT_CITY_LAND": "Se suprapune cu o parcelă care nu aparține municipalității",
     "BUILDING_TOO_SMALL": "Amprenta are {{area}} m², sub suprafața construită minimă a acestei clădiri, de {{minimum}} m²",
+    "BUILDING_TOO_LARGE": "Amprenta are {{area}} m², peste suprafața construită maximă a acestei clădiri, de {{maximum}} m²",
     "PARCEL_MERGE_BLOCKED": "Pot fi modificate doar terenurile libere ale municipalității",
     "UNVERIFIED_POPULATION_LIMIT": "Autentificarea Steam nu a putut fi confirmată, așa că nu mai poți rula epoci. (Fără autentificare, poți juca până la o populație de {{limit}}.)",
     "EPOCH_ALREADY_RUNNING": "Rulează o epocă. Încearcă din nou după ce se termină.",

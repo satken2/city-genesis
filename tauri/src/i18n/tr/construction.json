@@ -123,6 +123,7 @@
       "insufficient_water_depth": "Bu konumdaki rıhtımda su derinliği yaklaşık {{depth}} m. Bu bina için en az {{required}} m gerekir",
       "not_city_land": "Belediye yönetimine ait olmayan bir parselle çakışıyor",
       "too_small": "Taban alanı {{area}} m². Bu bina için en az {{minimum}} m² taban alanı gerekir",
+      "too_large": "Taban alanı {{area}} m². Bu bina için taban alanı en fazla {{maximum}} m² olabilir",
       "generic": "Buraya inşa edilemez"
     },
     "directAcquisitionRequired": "Özel mülkiyetteki {{count}} parselle çakışıyor (onaylanınca arazi otomatik olarak edinilir)",
@@ -141,6 +142,7 @@
       "insufficient_water_depth": "Bu konumdaki rıhtımda su derinliği yaklaşık {{depth}} m. Bu bina için en az {{required}} m gerekir",
       "regulation": "Yapı yönetmeliklerine aykırı olduğu için inşa edilemez",
       "too_small": "Taban alanı {{area}} m². Bu bina için en az {{minimum}} m² taban alanı gerekir",
+      "too_large": "Taban alanı {{area}} m². Bu bina için taban alanı en fazla {{maximum}} m² olabilir",
       "generic": "Bu parsele inşa edilemez"
     }
   },

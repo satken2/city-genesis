@@ -123,6 +123,7 @@
       "insufficient_water_depth": "Hloubka vody u tohoto nábřeží je asi {{depth}} m. Tato budova potřebuje alespoň {{required}} m",
       "not_city_land": "Překrývá se s parcelou, která nepatří městu",
       "too_small": "Půdorys má {{area}} m², méně než minimální zastavěná plocha této budovy {{minimum}} m²",
+      "too_large": "Půdorys má {{area}} m², více než maximální zastavěná plocha této budovy {{maximum}} m²",
       "generic": "Zde nelze stavět"
     },
     "directAcquisitionRequired": "Překrývá se se soukromými parcelami (počet: {{count}}); potvrzením se automaticky vykoupí",
@@ -141,6 +142,7 @@
       "insufficient_water_depth": "Hloubka vody u tohoto nábřeží je asi {{depth}} m. Tato budova potřebuje alespoň {{required}} m",
       "regulation": "Stavbu nelze postavit kvůli stavebním regulacím",
       "too_small": "Půdorys má {{area}} m², méně než minimální zastavěná plocha této budovy {{minimum}} m²",
+      "too_large": "Půdorys má {{area}} m², více než maximální zastavěná plocha této budovy {{maximum}} m²",
       "generic": "Na této parcele nelze stavět"
     }
   },

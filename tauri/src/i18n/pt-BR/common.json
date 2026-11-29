@@ -176,6 +176,7 @@
     "BUILDING_OVERLAP_SLUM": "Sobrepõe-se a uma favela",
     "BUILDING_NOT_CITY_LAND": "Sobrepõe-se a um lote que não pertence ao governo municipal",
     "BUILDING_TOO_SMALL": "A base tem {{area}} m², abaixo da área de projeção mínima deste edifício, {{minimum}} m²",
+    "BUILDING_TOO_LARGE": "A base tem {{area}} m², acima da área de projeção máxima deste edifício, {{maximum}} m²",
     "PARCEL_MERGE_BLOCKED": "Só é possível editar lotes vazios do governo municipal",
     "UNVERIFIED_POPULATION_LIMIT": "Não foi possível confirmar a autenticação da Steam, por isso não é possível executar mais épocas. (Sem autenticação, é possível jogar até uma população de {{limit}} pessoas.)",
     "EPOCH_ALREADY_RUNNING": "Uma época está em execução. Tente novamente quando ela terminar.",

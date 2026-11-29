@@ -176,6 +176,7 @@
     "BUILDING_OVERLAP_SLUM": "Překrývá se se slumem",
     "BUILDING_NOT_CITY_LAND": "Překrývá se s parcelou, která nepatří městu",
     "BUILDING_TOO_SMALL": "Půdorys má {{area}} m², méně než minimální zastavěná plocha této budovy {{minimum}} m²",
+    "BUILDING_TOO_LARGE": "Půdorys má {{area}} m², více než maximální zastavěná plocha této budovy {{maximum}} m²",
     "PARCEL_MERGE_BLOCKED": "Upravovat lze jen volné parcely ve vlastnictví města",
     "UNVERIFIED_POPULATION_LIMIT": "Ověření přes Steam se nepodařilo potvrdit, další epochy proto nelze spustit. (Bez ověření lze hrát do počtu obyvatel {{limit}}.)",
     "EPOCH_ALREADY_RUNNING": "Právě probíhá epocha. Zkuste to znovu, až skončí.",

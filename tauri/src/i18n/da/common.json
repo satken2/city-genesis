@@ -176,6 +176,7 @@
     "BUILDING_OVERLAP_SLUM": "Overlapper et slumkvarter",
     "BUILDING_NOT_CITY_LAND": "Overlapper en parcel, som kommunen ikke ejer",
     "BUILDING_TOO_SMALL": "Grundplanen er {{area}} m², hvilket er under bygningens mindste bebyggede areal på {{minimum}} m²",
+    "BUILDING_TOO_LARGE": "Grundplanen er {{area}} m², hvilket er over bygningens største bebyggede areal på {{maximum}} m²",
     "PARCEL_MERGE_BLOCKED": "Kun ledige parceller ejet af kommunen kan redigeres.",
     "UNVERIFIED_POPULATION_LIMIT": "Steam-godkendelsen kunne ikke bekræftes, så der kan ikke køres flere epoker. (Uden godkendelse kan du spille op til et indbyggertal på {{limit}}.)",
     "EPOCH_ALREADY_RUNNING": "En epoke kører. Prøv igen, når den er færdig.",

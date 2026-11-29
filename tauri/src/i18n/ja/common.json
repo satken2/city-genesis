@@ -176,6 +176,7 @@
     "BUILDING_OVERLAP_SLUM": "スラムと重なっています",
     "BUILDING_NOT_CITY_LAND": "市政府所有でない土地区画と重なっています",
     "BUILDING_TOO_SMALL": "底面が{{area}}m²で、この建物の最低建築面積{{minimum}}m²に足りません",
+    "BUILDING_TOO_LARGE": "底面が{{area}}m²で、この建物の最大建築面積{{maximum}}m²を超えています",
     "PARCEL_MERGE_BLOCKED": "市政府所有の空き地のみ編集できます",
     "UNVERIFIED_POPULATION_LIMIT": "Steamの認証が確認できないため、これ以上エポックを実行できません。(未認証では人口{{limit}}人までプレイできます)",
     "EPOCH_ALREADY_RUNNING": "エポックを実行中です。終わってからもう一度お試しください。",

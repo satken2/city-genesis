@@ -176,6 +176,7 @@
     "BUILDING_OVERLAP_SLUM": "Bir gecekondu bölgesiyle çakışıyor",
     "BUILDING_NOT_CITY_LAND": "Belediye yönetimine ait olmayan bir parselle çakışıyor",
     "BUILDING_TOO_SMALL": "Taban alanı {{area}} m². Bu bina için en az {{minimum}} m² taban alanı gerekir",
+    "BUILDING_TOO_LARGE": "Taban alanı {{area}} m². Bu bina için taban alanı en fazla {{maximum}} m² olabilir",
     "PARCEL_MERGE_BLOCKED": "Yalnızca belediye yönetimine ait boş parseller düzenlenebilir",
     "UNVERIFIED_POPULATION_LIMIT": "Steam kimlik doğrulaması onaylanamadığından daha fazla dönem çalıştırılamaz. (Doğrulama olmadan nüfus {{limit}} kişiye ulaşana kadar oynayabilirsiniz.)",
     "EPOCH_ALREADY_RUNNING": "Bir dönem çalışıyor. Bittikten sonra tekrar deneyin.",

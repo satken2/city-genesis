@@ -176,6 +176,7 @@
     "BUILDING_OVERLAP_SLUM": "Bertumpang tindih dengan permukiman kumuh",
     "BUILDING_NOT_CITY_LAND": "Bertumpang tindih dengan kavling yang bukan milik pemerintah kota",
     "BUILDING_TOO_SMALL": "Luas tapak {{area}} m², kurang dari luas dasar minimum bangunan ini, yaitu {{minimum}} m²",
+    "BUILDING_TOO_LARGE": "Luas tapak {{area}} m², melebihi luas dasar maksimum bangunan ini, yaitu {{maximum}} m²",
     "PARCEL_MERGE_BLOCKED": "Hanya kavling kosong milik pemerintah kota yang dapat diedit",
     "UNVERIFIED_POPULATION_LIMIT": "Autentikasi Steam tidak dapat dikonfirmasi, sehingga siklus tidak dapat dijalankan lagi. (Tanpa autentikasi, Anda dapat bermain hingga populasi {{limit}} orang.)",
     "EPOCH_ALREADY_RUNNING": "Siklus sedang berjalan. Coba lagi setelah selesai.",

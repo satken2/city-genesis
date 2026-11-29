@@ -176,6 +176,7 @@
     "BUILDING_OVERLAP_SLUM": "Overlapt met een sloppenwijk",
     "BUILDING_NOT_CITY_LAND": "Overlapt met een perceel dat geen eigendom van de gemeente is",
     "BUILDING_TOO_SMALL": "Het grondvlak is {{area}} m², minder dan het minimale bebouwde oppervlak van {{minimum}} m² voor dit gebouw",
+    "BUILDING_TOO_LARGE": "Het grondvlak is {{area}} m², meer dan het maximale bebouwde oppervlak van {{maximum}} m² voor dit gebouw",
     "PARCEL_MERGE_BLOCKED": "Alleen lege percelen van de gemeente kunnen worden bewerkt.",
     "UNVERIFIED_POPULATION_LIMIT": "De verificatie via Steam kon niet worden bevestigd, dus je kunt geen tijdvakken meer uitvoeren. (Zonder verificatie kun je spelen tot een bevolking van {{limit}}.)",
     "EPOCH_ALREADY_RUNNING": "Er wordt een tijdvak uitgevoerd. Probeer het opnieuw als dat klaar is.",

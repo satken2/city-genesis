@@ -176,6 +176,7 @@
     "BUILDING_OVERLAP_SLUM": "Menee slummin päälle",
     "BUILDING_NOT_CITY_LAND": "Menee tontille, joka ei ole kaupungin omistuksessa",
     "BUILDING_TOO_SMALL": "Pohjan ala on {{area}} m², mikä alittaa rakennuksen vähimmäisrakennusalan {{minimum}} m²",
+    "BUILDING_TOO_LARGE": "Pohjan ala on {{area}} m², mikä ylittää rakennuksen enimmäisrakennusalan {{maximum}} m²",
     "PARCEL_MERGE_BLOCKED": "Vain kaupungin omistamia tyhjiä tontteja voi muokata.",
     "UNVERIFIED_POPULATION_LIMIT": "Steam-tunnistautumista ei voitu vahvistaa, joten kausia ei voi ajaa enempää. (Ilman tunnistautumista voit pelata {{limit}} asukkaan väkilukuun asti.)",
     "EPOCH_ALREADY_RUNNING": "Kausi on käynnissä. Yritä uudelleen, kun se on päättynyt.",

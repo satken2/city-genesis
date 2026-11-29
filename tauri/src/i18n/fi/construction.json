@@ -123,6 +123,7 @@
       "insufficient_water_depth": "Veden syvyys tämän laiturin kohdalla on noin {{depth}} m. Rakennus vaatii vähintään {{required}} m",
       "not_city_land": "Menee tontille, joka ei ole kaupungin omistuksessa",
       "too_small": "Pohjan ala on {{area}} m², mikä alittaa rakennuksen vähimmäisrakennusalan {{minimum}} m²",
+      "too_large": "Pohjan ala on {{area}} m², mikä ylittää rakennuksen enimmäisrakennusalan {{maximum}} m²",
       "generic": "Tähän ei voi rakentaa"
     },
     "directAcquisitionRequired": "Menee yksityisten tonttien päälle: {{count}} kpl (vahvistus käynnistää automaattisen maanhankinnan)",
@@ -141,6 +142,7 @@
       "insufficient_water_depth": "Veden syvyys tämän laiturin kohdalla on noin {{depth}} m. Rakennus vaatii vähintään {{required}} m",
       "regulation": "Rakentaminen ei ole mahdollista rakennusmääräysten vuoksi",
       "too_small": "Pohjan ala on {{area}} m², mikä alittaa rakennuksen vähimmäisrakennusalan {{minimum}} m²",
+      "too_large": "Pohjan ala on {{area}} m², mikä ylittää rakennuksen enimmäisrakennusalan {{maximum}} m²",
       "generic": "Tälle tontille ei voi rakentaa"
     }
   },

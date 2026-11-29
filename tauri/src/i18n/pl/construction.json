@@ -123,6 +123,7 @@
       "insufficient_water_depth": "Głębokość wody przy nabrzeżu w tym miejscu wynosi ok. {{depth}} m. Ten budynek wymaga co najmniej {{required}} m",
       "not_city_land": "Nakłada się na działkę, która nie należy do urzędu miasta",
       "too_small": "Podstawa ma {{area}} m², czyli mniej niż minimalna powierzchnia zabudowy tego budynku ({{minimum}} m²)",
+      "too_large": "Podstawa ma {{area}} m², czyli więcej niż maksymalna powierzchnia zabudowy tego budynku ({{maximum}} m²)",
       "generic": "Nie można tu budować"
     },
     "directAcquisitionRequired": "Nakłada się na działki prywatne: {{count}} (zatwierdzenie oznacza automatyczny wykup)",
@@ -141,6 +142,7 @@
       "insufficient_water_depth": "Głębokość wody przy nabrzeżu w tym miejscu wynosi ok. {{depth}} m. Ten budynek wymaga co najmniej {{required}} m",
       "regulation": "Nie można budować – naruszenie przepisów budowlanych",
       "too_small": "Podstawa ma {{area}} m², czyli mniej niż minimalna powierzchnia zabudowy tego budynku ({{minimum}} m²)",
+      "too_large": "Podstawa ma {{area}} m², czyli więcej niż maksymalna powierzchnia zabudowy tego budynku ({{maximum}} m²)",
       "generic": "Nie można budować na tej działce"
     }
   },

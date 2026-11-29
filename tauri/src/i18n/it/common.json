@@ -176,6 +176,7 @@
     "BUILDING_OVERLAP_SLUM": "Si sovrappone a un insediamento informale",
     "BUILDING_NOT_CITY_LAND": "Si sovrappone a un lotto non di proprietà dell'amministrazione comunale",
     "BUILDING_TOO_SMALL": "La superficie di base è di {{area}} m², inferiore alla superficie coperta minima di questo edificio ({{minimum}} m²)",
+    "BUILDING_TOO_LARGE": "La superficie di base è di {{area}} m², superiore alla superficie coperta massima di questo edificio ({{maximum}} m²)",
     "PARCEL_MERGE_BLOCKED": "Si possono modificare solo i lotti liberi di proprietà dell'amministrazione comunale.",
     "UNVERIFIED_POPULATION_LIMIT": "Impossibile verificare l'autenticazione Steam: non puoi eseguire altre epoche. (Senza autenticazione puoi giocare fino a {{limit}} abitanti.)",
     "EPOCH_ALREADY_RUNNING": "È in esecuzione un'epoca. Riprova quando sarà terminata.",

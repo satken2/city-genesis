@@ -123,6 +123,7 @@
       "insufficient_water_depth": "Kedalaman air di dinding dermaga lokasi ini sekitar {{depth}} m. Bangunan ini memerlukan setidaknya {{required}} m",
       "not_city_land": "Bertumpang tindih dengan kavling yang bukan milik pemerintah kota",
       "too_small": "Luas tapak {{area}} m², kurang dari luas dasar minimum bangunan ini, yaitu {{minimum}} m²",
+      "too_large": "Luas tapak {{area}} m², melebihi luas dasar maksimum bangunan ini, yaitu {{maximum}} m²",
       "generic": "Tidak dapat dibangun di sini"
     },
     "directAcquisitionRequired": "Bertumpang tindih dengan {{count}} kavling milik swasta (pengadaan lahan otomatis saat dikonfirmasi)",
@@ -141,6 +142,7 @@
       "insufficient_water_depth": "Kedalaman air di dinding dermaga lokasi ini sekitar {{depth}} m. Bangunan ini memerlukan setidaknya {{required}} m",
       "regulation": "Tidak dapat dibangun karena melanggar peraturan bangunan",
       "too_small": "Luas tapak {{area}} m², kurang dari luas dasar minimum bangunan ini, yaitu {{minimum}} m²",
+      "too_large": "Luas tapak {{area}} m², melebihi luas dasar maksimum bangunan ini, yaitu {{maximum}} m²",
       "generic": "Tidak dapat dibangun di kavling ini"
     }
   },

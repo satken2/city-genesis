@@ -123,6 +123,7 @@
       "insufficient_water_depth": "Das Wasser an der Kaimauer ist hier etwa {{depth}} m tief. Dieses Gebäude benötigt mindestens {{required}} m",
       "not_city_land": "Überschneidet sich mit einem Grundstück, das nicht der Stadtverwaltung gehört",
       "too_small": "Die Grundfläche beträgt {{area}} m² und unterschreitet die Mindestbebauungsfläche dieses Gebäudes von {{minimum}} m²",
+      "too_large": "Die Grundfläche beträgt {{area}} m² und überschreitet die maximale Bebauungsfläche dieses Gebäudes von {{maximum}} m²",
       "generic": "Hier kann nicht gebaut werden"
     },
     "directAcquisitionRequired": "Überschneidet sich mit privaten Grundstücken: {{count}} (bei Bestätigung erfolgt der Grunderwerb automatisch)",
@@ -141,6 +142,7 @@
       "insufficient_water_depth": "Das Wasser an der Kaimauer ist hier etwa {{depth}} m tief. Dieses Gebäude benötigt mindestens {{required}} m",
       "regulation": "Verstößt gegen die Bauvorschriften und kann nicht gebaut werden",
       "too_small": "Die Grundfläche beträgt {{area}} m² und unterschreitet die Mindestbebauungsfläche dieses Gebäudes von {{minimum}} m²",
+      "too_large": "Die Grundfläche beträgt {{area}} m² und überschreitet die maximale Bebauungsfläche dieses Gebäudes von {{maximum}} m²",
       "generic": "Auf diesem Grundstück kann nicht gebaut werden"
     }
   },

@@ -123,6 +123,7 @@
       "insufficient_water_depth": "Vattendjupet vid kajen här är ca {{depth}} m. Den här byggnaden behöver minst {{required}} m",
       "not_city_land": "Överlappar en tomt som inte ägs av stadsförvaltningen",
       "too_small": "Grundytan är {{area}} m², vilket är mindre än byggnadens minsta byggnadsarea på {{minimum}} m²",
+      "too_large": "Grundytan är {{area}} m², vilket är mer än byggnadens största byggnadsarea på {{maximum}} m²",
       "generic": "Det går inte att bygga här"
     },
     "directAcquisitionRequired": "Överlappar privatägda tomter: {{count}} st. (de förvärvas automatiskt när du bekräftar)",
@@ -141,6 +142,7 @@
       "insufficient_water_depth": "Vattendjupet vid kajen här är ca {{depth}} m. Den här byggnaden behöver minst {{required}} m",
       "regulation": "Kan inte byggas eftersom det strider mot byggreglerna",
       "too_small": "Grundytan är {{area}} m², vilket är mindre än byggnadens minsta byggnadsarea på {{minimum}} m²",
+      "too_large": "Grundytan är {{area}} m², vilket är mer än byggnadens största byggnadsarea på {{maximum}} m²",
       "generic": "Det går inte att bygga på den här tomten"
     }
   },

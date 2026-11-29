@@ -123,6 +123,7 @@
       "insufficient_water_depth": "Adâncimea apei la acest cheu este de aproximativ {{depth}} m. Clădirea are nevoie de cel puțin {{required}} m",
       "not_city_land": "Se suprapune cu o parcelă care nu aparține municipalității",
       "too_small": "Amprenta are {{area}} m², sub suprafața construită minimă a acestei clădiri, de {{minimum}} m²",
+      "too_large": "Amprenta are {{area}} m², peste suprafața construită maximă a acestei clădiri, de {{maximum}} m²",
       "generic": "Nu se poate construi aici"
     },
     "directAcquisitionRequired": "Se suprapune cu parcele private: {{count}} (la confirmare se achiziționează automat)",
@@ -141,6 +142,7 @@
       "insufficient_water_depth": "Adâncimea apei la acest cheu este de aproximativ {{depth}} m. Clădirea are nevoie de cel puțin {{required}} m",
       "regulation": "Construcția încalcă reglementările urbanistice",
       "too_small": "Amprenta are {{area}} m², sub suprafața construită minimă a acestei clădiri, de {{minimum}} m²",
+      "too_large": "Amprenta are {{area}} m², peste suprafața construită maximă a acestei clădiri, de {{maximum}} m²",
       "generic": "Nu se poate construi pe această parcelă"
     }
   },

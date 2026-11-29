@@ -121,11 +121,15 @@ function berthDepthText(water: number, required: number): { depth: string; requi
   };
 }
 
-// Interpolation values of the too_small reason: the footprint area and the building's minimum building area (m²).
-function footprintAreaText(area: number, minimum: number): { area: string; minimum: string } {
+// Building area range (m²) of a building. maximum is null when the building has no upper limit.
+type BuildingAreaRange = { minimum: number; maximum: number | null };
+
+// Interpolation values of the too_small / too_large reasons: the footprint area and the building's area range (m²).
+function footprintAreaText(area: number, range: BuildingAreaRange): { area: string; minimum: string; maximum: string } {
   return {
     area: area.toLocaleString(undefined, { maximumFractionDigits: 1 }),
-    minimum: minimum.toLocaleString(undefined, { maximumFractionDigits: 1 }),
+    minimum: range.minimum.toLocaleString(undefined, { maximumFractionDigits: 1 }),
+    maximum: (range.maximum ?? 0).toLocaleString(undefined, { maximumFractionDigits: 1 }),
   };
 }
 
@@ -203,8 +207,8 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
   // Water depth just outside the quay and the building's required berth depth (m) from the latest direct/copy preview,
   // interpolated into the insufficient_water_depth reason.
   const [berthDepths, setBerthDepths] = useState<{ water: number; required: number }>({ water: 0, required: 0 });
-  // Minimum building area (m²) of the building in the latest direct/copy preview, interpolated into the too_small reason.
-  const [minBuildingArea, setMinBuildingArea] = useState(0);
+  // Building area range (m²) of the building in the latest direct/copy preview, interpolated into the too_small / too_large reasons.
+  const [buildingAreaRange, setBuildingAreaRange] = useState<BuildingAreaRange>({ minimum: 0, maximum: null });
   // Confirmation allowed if automatic land acquisition resolves overlaps with private parcels
   // (preview-direct requires_acquisition). The button stays enabled but opens confirmation before committing.
   const [directRequiresAcquisition, setDirectRequiresAcquisition] = useState(false);
@@ -569,6 +573,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
           berth_depth?: number;
           berth_line?: number[] | null;
           min_building_area?: number;
+          max_building_area?: number | null;
           site_invalid_reason?: string | null;
           requires_acquisition?: boolean;
           acquisition?: { count: number; estimated_cost: number } | null;
@@ -585,7 +590,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
             setCopyValid(data.valid ?? false);
             setCopyInvalidReason(data.invalid_reason ?? null);
             setBerthDepths({ water: data.water_depth ?? 0, required: data.berth_depth ?? 0 });
-            setMinBuildingArea(data.min_building_area ?? 0);
+            setBuildingAreaRange({ minimum: data.min_building_area ?? 0, maximum: data.max_building_area ?? null });
           }
           if (editAgentId == null) {
             setSiteInvalidReason(data.site_invalid_reason ?? null);
@@ -856,6 +861,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
       berth_depth?: number;
       berth_line?: number[] | null;
       min_building_area?: number;
+      max_building_area?: number | null;
       requires_acquisition?: boolean;
       acquisition?: {
         blocking_parcel_ids: number[];
@@ -894,7 +900,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
         setValidatedDirectKey(directRequestKey);
         setDirectInvalidReason(data.invalid_reason ?? null);
         setBerthDepths({ water: data.water_depth ?? 0, required: data.berth_depth ?? 0 });
-        setMinBuildingArea(data.min_building_area ?? 0);
+        setBuildingAreaRange({ minimum: data.min_building_area ?? 0, maximum: data.max_building_area ?? null });
         setDirectRequiresAcquisition(data.requires_acquisition === true);
         setDirectAcquisition(
           data.requires_acquisition === true && data.acquisition
@@ -1803,7 +1809,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
                         ? t(`building_construction.directInvalid.${directInvalidReason}`, {
                             defaultValue: t("building_construction.directInvalid.generic"),
                             ...berthDepthText(berthDepths.water, berthDepths.required),
-                            ...footprintAreaText(buildingPreview?.area ?? 0, minBuildingArea),
+                            ...footprintAreaText(buildingPreview?.area ?? 0, buildingAreaRange),
                           })
                         : t("building_construction.directInvalid.generic")}
                     </span>
@@ -1831,7 +1837,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
                         ? t(`building_construction.copyInvalid.${copyInvalidReason}`, {
                             defaultValue: t("building_construction.copyInvalid.generic"),
                             ...berthDepthText(berthDepths.water, berthDepths.required),
-                            ...footprintAreaText(buildingPreview?.area ?? 0, minBuildingArea),
+                            ...footprintAreaText(buildingPreview?.area ?? 0, buildingAreaRange),
                           })
                         : t("building_construction.copyInvalid.generic")}
                     </span>

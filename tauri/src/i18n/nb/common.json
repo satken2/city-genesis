@@ -176,6 +176,7 @@
     "BUILDING_OVERLAP_SLUM": "Overlapper en slum",
     "BUILDING_NOT_CITY_LAND": "Overlapper en parsell som ikke eies av kommunen",
     "BUILDING_TOO_SMALL": "Grunnflaten er {{area}} m², under minste bebygde areal for denne bygningen på {{minimum}} m²",
+    "BUILDING_TOO_LARGE": "Grunnflaten er {{area}} m², over største bebygde areal for denne bygningen på {{maximum}} m²",
     "PARCEL_MERGE_BLOCKED": "Bare ledige parseller som kommunen eier, kan redigeres.",
     "UNVERIFIED_POPULATION_LIMIT": "Steam-autentiseringen kunne ikke bekreftes, så du kan ikke kjøre flere epoker. (Uten autentisering kan du spille opp til en befolkning på {{limit}}.)",
     "EPOCH_ALREADY_RUNNING": "En epoke kjører. Prøv igjen når den er ferdig.",

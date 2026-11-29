@@ -176,6 +176,7 @@
     "BUILDING_OVERLAP_SLUM": "與棚戶區重疊",
     "BUILDING_NOT_CITY_LAND": "與非市政府所有的地塊重疊",
     "BUILDING_TOO_SMALL": "底面積為{{area}}m²，低於此建築的最小建築面積{{minimum}}m²",
+    "BUILDING_TOO_LARGE": "底面積為{{area}}m²，超過此建築的最大建築面積{{maximum}}m²",
     "PARCEL_MERGE_BLOCKED": "僅可編輯市政府所有的空地",
     "UNVERIFIED_POPULATION_LIMIT": "無法確認Steam認證，因此無法繼續執行紀元。（未認證狀態下可遊玩至人口{{limit}}人）",
     "EPOCH_ALREADY_RUNNING": "紀元正在執行。請在其完成後再試。",

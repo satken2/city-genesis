@@ -123,6 +123,7 @@
       "insufficient_water_depth": "Kedalaman air di tembok dermaga ini lebih kurang {{depth}} m. Bangunan ini memerlukan sekurang-kurangnya {{required}} m",
       "not_city_land": "Bertindih dengan lot yang bukan milik kerajaan tempatan",
       "too_small": "Keluasan tapak asas {{area}} m², kurang daripada keluasan binaan minimum bangunan ini iaitu {{minimum}} m²",
+      "too_large": "Keluasan tapak asas {{area}} m², melebihi keluasan binaan maksimum bangunan ini iaitu {{maximum}} m²",
       "generic": "Tidak boleh dibina di sini"
     },
     "directAcquisitionRequired": "Bertindih dengan {{count}} lot milik swasta (pengambilan tanah dibuat secara automatik apabila disahkan)",
@@ -141,6 +142,7 @@
       "insufficient_water_depth": "Kedalaman air di tembok dermaga ini lebih kurang {{depth}} m. Bangunan ini memerlukan sekurang-kurangnya {{required}} m",
       "regulation": "Tidak boleh dibina kerana melanggar peraturan bangunan",
       "too_small": "Keluasan tapak asas {{area}} m², kurang daripada keluasan binaan minimum bangunan ini iaitu {{minimum}} m²",
+      "too_large": "Keluasan tapak asas {{area}} m², melebihi keluasan binaan maksimum bangunan ini iaitu {{maximum}} m²",
       "generic": "Tidak boleh dibina pada lot ini"
     }
   },

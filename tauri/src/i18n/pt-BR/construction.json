@@ -123,6 +123,7 @@
       "insufficient_water_depth": "A profundidade da água neste cais é de cerca de {{depth}} m. Este edifício precisa de pelo menos {{required}} m",
       "not_city_land": "Sobrepõe-se a um lote que não pertence ao governo municipal",
       "too_small": "A base tem {{area}} m², abaixo da área de projeção mínima deste edifício, {{minimum}} m²",
+      "too_large": "A base tem {{area}} m², acima da área de projeção máxima deste edifício, {{maximum}} m²",
       "generic": "Não é possível construir aqui"
     },
     "directAcquisitionRequired": "Sobrepõe-se a {{count}} lote(s) privado(s) (ao confirmar, eles serão adquiridos automaticamente)",
@@ -141,6 +142,7 @@
       "insufficient_water_depth": "A profundidade da água neste cais é de cerca de {{depth}} m. Este edifício precisa de pelo menos {{required}} m",
       "regulation": "Não é possível construir porque viola as normas de construção",
       "too_small": "A base tem {{area}} m², abaixo da área de projeção mínima deste edifício, {{minimum}} m²",
+      "too_large": "A base tem {{area}} m², acima da área de projeção máxima deste edifício, {{maximum}} m²",
       "generic": "Não é possível construir neste lote"
     }
   },

@@ -176,6 +176,7 @@
     "BUILDING_OVERLAP_SLUM": "Chồng lên khu ổ chuột",
     "BUILDING_NOT_CITY_LAND": "Chồng lên lô đất không thuộc sở hữu của chính quyền thành phố",
     "BUILDING_TOO_SMALL": "Diện tích đáy là {{area}} m², chưa đạt diện tích xây dựng tối thiểu {{minimum}} m² của tòa nhà này",
+    "BUILDING_TOO_LARGE": "Diện tích đáy là {{area}} m², vượt quá diện tích xây dựng tối đa {{maximum}} m² của tòa nhà này",
     "PARCEL_MERGE_BLOCKED": "Chỉ có thể chỉnh sửa đất trống thuộc sở hữu của chính quyền thành phố.",
     "UNVERIFIED_POPULATION_LIMIT": "Không xác minh được xác thực Steam nên không thể chạy thêm kỳ. (Khi chưa xác thực, bạn có thể chơi đến dân số {{limit}} người.)",
     "EPOCH_ALREADY_RUNNING": "Đang chạy một kỳ. Hãy thử lại khi kỳ đó kết thúc.",

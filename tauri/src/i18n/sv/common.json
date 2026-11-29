@@ -176,6 +176,7 @@
     "BUILDING_OVERLAP_SLUM": "Överlappar ett slumområde",
     "BUILDING_NOT_CITY_LAND": "Överlappar en tomt som inte ägs av stadsförvaltningen",
     "BUILDING_TOO_SMALL": "Grundytan är {{area}} m², vilket är mindre än byggnadens minsta byggnadsarea på {{minimum}} m²",
+    "BUILDING_TOO_LARGE": "Grundytan är {{area}} m², vilket är mer än byggnadens största byggnadsarea på {{maximum}} m²",
     "PARCEL_MERGE_BLOCKED": "Bara tomma tomter som ägs av stadsförvaltningen kan redigeras.",
     "UNVERIFIED_POPULATION_LIMIT": "Steam-verifieringen kunde inte bekräftas, så det går inte att köra fler epoker. (Utan verifiering kan du spela upp till en befolkning på {{limit}}.)",
     "EPOCH_ALREADY_RUNNING": "En epok körs. Försök igen när den är klar.",

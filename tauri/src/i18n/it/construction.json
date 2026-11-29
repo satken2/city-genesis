@@ -123,6 +123,7 @@
       "insufficient_water_depth": "Qui il fondale presso il muro di sponda è profondo circa {{depth}} m. Questo edificio richiede almeno {{required}} m",
       "not_city_land": "Si sovrappone a un lotto non di proprietà dell'amministrazione comunale",
       "too_small": "La superficie di base è di {{area}} m², inferiore alla superficie coperta minima di questo edificio ({{minimum}} m²)",
+      "too_large": "La superficie di base è di {{area}} m², superiore alla superficie coperta massima di questo edificio ({{maximum}} m²)",
       "generic": "Non puoi costruire qui"
     },
     "directAcquisitionRequired": "Lotti privati sovrapposti: {{count}} (confermando verranno acquisiti automaticamente)",
@@ -141,6 +142,7 @@
       "insufficient_water_depth": "Qui il fondale presso il muro di sponda è profondo circa {{depth}} m. Questo edificio richiede almeno {{required}} m",
       "regulation": "Costruzione impossibile: viola le norme edilizie",
       "too_small": "La superficie di base è di {{area}} m², inferiore alla superficie coperta minima di questo edificio ({{minimum}} m²)",
+      "too_large": "La superficie di base è di {{area}} m², superiore alla superficie coperta massima di questo edificio ({{maximum}} m²)",
       "generic": "Non puoi costruire su questo lotto"
     }
   },

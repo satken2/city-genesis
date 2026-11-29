@@ -123,6 +123,7 @@
       "insufficient_water_depth": "Vanndybden ved kaien her er ca. {{depth}} m. Denne bygningen trenger minst {{required}} m",
       "not_city_land": "Overlapper en parsell som ikke eies av kommunen",
       "too_small": "Grunnflaten er {{area}} m², under minste bebygde areal for denne bygningen på {{minimum}} m²",
+      "too_large": "Grunnflaten er {{area}} m², over største bebygde areal for denne bygningen på {{maximum}} m²",
       "generic": "Kan ikke bygge her"
     },
     "directAcquisitionRequired": "Overlapper {{count}} private parseller (grunnerverv skjer automatisk når du bekrefter)",
@@ -141,6 +142,7 @@
       "insufficient_water_depth": "Vanndybden ved kaien her er ca. {{depth}} m. Denne bygningen trenger minst {{required}} m",
       "regulation": "Kan ikke bygges fordi det strider mot reguleringen",
       "too_small": "Grunnflaten er {{area}} m², under minste bebygde areal for denne bygningen på {{minimum}} m²",
+      "too_large": "Grunnflaten er {{area}} m², over største bebygde areal for denne bygningen på {{maximum}} m²",
       "generic": "Kan ikke bygge på denne parsellen"
     }
   },

@@ -123,6 +123,7 @@
       "insufficient_water_depth": "Vanddybden ved kajen her er ca. {{depth}} m. Denne bygning kræver mindst {{required}} m",
       "not_city_land": "Overlapper en parcel, som kommunen ikke ejer",
       "too_small": "Grundplanen er {{area}} m², hvilket er under bygningens mindste bebyggede areal på {{minimum}} m²",
+      "too_large": "Grundplanen er {{area}} m², hvilket er over bygningens største bebyggede areal på {{maximum}} m²",
       "generic": "Kan ikke bygges her"
     },
     "directAcquisitionRequired": "Overlapper {{count}} privatejede parceller (de erhverves automatisk, når du bekræfter)",
@@ -141,6 +142,7 @@
       "insufficient_water_depth": "Vanddybden ved kajen her er ca. {{depth}} m. Denne bygning kræver mindst {{required}} m",
       "regulation": "Kan ikke opføres, fordi det strider mod bebyggelsesbestemmelserne",
       "too_small": "Grundplanen er {{area}} m², hvilket er under bygningens mindste bebyggede areal på {{minimum}} m²",
+      "too_large": "Grundplanen er {{area}} m², hvilket er over bygningens største bebyggede areal på {{maximum}} m²",
       "generic": "Kan ikke bygges på denne parcel"
     }
   },
