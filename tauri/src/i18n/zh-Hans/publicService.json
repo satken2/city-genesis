@@ -35,7 +35,7 @@
     "laborWelfareTitle": "劳动与社会保障",
     "trafficTitle": "交通法规",
     "speedLimitTitle": "限速",
-    "speedLimitDescription": "设置各道路变体的限速。已建成的路径同样适用（单独指定了限速的路径除外）。",
+    "speedLimitDescription": "设置各道路类型的限速。已建成的路径同样适用（单独指定了限速的路径除外）。",
     "speedUnit": "km/h",
     "unknownType": "未知",
     "buildingRegulationTitle": "建筑法规",

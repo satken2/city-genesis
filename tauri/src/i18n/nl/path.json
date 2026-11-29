@@ -76,17 +76,22 @@
       "cancel": "Annuleren"
     },
     "rebuild": {
-      "title": "Variant wijzigen",
-      "current": "Huidige variant",
-      "target": "Nieuwe variant",
-      "select": "Kies een nieuwe variant",
-      "noVariants": "Er zijn geen andere varianten beschikbaar.",
+      "title": "Wegtype wijzigen",
+      "current": "Huidig type",
+      "target": "Nieuw type",
+      "select": "Kies een nieuw type",
+      "noVariants": "Er zijn geen andere typen beschikbaar.",
       "unavailable": "Alleen tracés die in gebruik zijn, kunnen worden gewijzigd.",
       "confirm": "Ombouw starten",
       "repairNotice": "Er loopt een herstel; als je de ombouw start, wordt het herstel stopgezet.",
       "parcelNotice": "Bij de start van de werkzaamheden worden {{removed}} lege gemeentepercelen verwijderd en {{shaved}} percelen deels afgesneden.",
       "accepted": "Ombouw gestart.",
-      "refreshFailed": "De werkzaamheden zijn aangenomen, maar de weergave kon niet worden bijgewerkt. Open het venster opnieuw."
+      "refreshFailed": "De werkzaamheden zijn aangenomen, maar de weergave kon niet worden bijgewerkt. Open het venster opnieuw.",
+      "inProgress": "Ombouw bezig: {{target}}",
+      "cancelButton": "Ombouw annuleren",
+      "cancelTitle": "Ombouw annuleren",
+      "cancelConfirm": "De ombouw naar \"{{target}}\" annuleren? Alle tot nu toe geboekte voortgang gaat verloren en kosten worden niet terugbetaald.",
+      "alreadyInProgress": "De ombouw naar \"{{target}}\" is al bezig. Om een ander type te kiezen, annuleer je eerst de lopende werkzaamheden in het detailpaneel."
     },
     "topology": {
       "mergeTitle": "Tracés samenvoegen",

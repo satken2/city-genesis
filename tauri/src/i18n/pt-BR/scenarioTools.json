@@ -29,12 +29,12 @@
       "other": "outro"
     },
     "agentCreation": {
-      "hint": "Escolha o tipo e a variante, clique em “Selecionar edifício” e depois clique, na visão 3D, no edifício que ele vai ocupar.",
+      "hint": "Escolha o tipo e a categoria, clique em “Selecionar edifício” e depois clique, na visão 3D, no edifício que ele vai ocupar.",
       "agentType": "Tipo",
       "typeStandard": "Instalação privada",
       "typeTrade": "Polo de comércio exterior",
-      "variant": "Variante",
-      "noVariants": "Nenhuma variante disponível",
+      "variant": "Categoria",
+      "noVariants": "Nenhuma opção disponível",
       "building": "Edifício de destino",
       "pickBuilding": "Selecionar edifício",
       "picking": "Clique em um edifício na visualização 3D…",

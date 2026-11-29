@@ -45,7 +45,7 @@
     "performance": "Desempenho da operação",
     "vehicleCost": "Leasing de veículos",
     "noStops": "Não há paradas.",
-    "noVariants": "Não há variantes de transporte público.",
+    "noVariants": "Não há tipos de transporte público.",
     "autoPlatformNote": "Ao criar a linha, plataformas são construídas automaticamente na posição de cada parada, dos dois lados, por fora dos trilhos (nas ruas, elas viram ilhas de segurança dentro da pista, logo ao lado dos trilhos). O comprimento das plataformas acompanha o do trem, então não é preciso construí-las separadamente.",
     "stopCountLabel": "Paradas posicionadas",
     "waypointCountLabel": "Pontos de passagem posicionados",

@@ -29,12 +29,12 @@
       "other": "その他"
     },
     "agentCreation": {
-      "hint": "種別とバリアントを選び、「建物を選択」を押してから3Dビューで入居先の建物をクリックしてください。",
+      "hint": "種別と種類を選び、「建物を選択」を押してから3Dビューで入居先の建物をクリックしてください。",
       "agentType": "種別",
       "typeStandard": "民間施設",
       "typeTrade": "輸出入拠点",
-      "variant": "バリアント",
-      "noVariants": "選択できるバリアントがありません",
+      "variant": "種類",
+      "noVariants": "選択できる種類がありません",
       "building": "入居先の建物",
       "pickBuilding": "建物を選択",
       "picking": "3Dビューで建物をクリックしてください…",

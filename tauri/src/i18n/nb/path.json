@@ -76,17 +76,22 @@
       "cancel": "Avbryt"
     },
     "rebuild": {
-      "title": "Bytt variant",
-      "current": "Nåværende variant",
-      "target": "Ny variant",
-      "select": "Velg ny variant",
-      "noVariants": "Ingen andre varianter er tilgjengelige.",
+      "title": "Bytt veitype",
+      "current": "Nåværende type",
+      "target": "Ny type",
+      "select": "Velg ny type",
+      "noVariants": "Ingen andre typer er tilgjengelige.",
       "unavailable": "Bare traseer i drift kan endres.",
       "confirm": "Start ombygging",
       "repairNotice": "Traseen er under reparasjon. Starter du ombyggingen, avbrytes reparasjonen.",
       "parcelNotice": "Når arbeidet starter, fjernes {{removed}} ubebygde kommunale parseller, og {{shaved}} parseller blir delvis avskåret.",
       "accepted": "Ombyggingen er startet.",
-      "refreshFailed": "Arbeidet ble godtatt, men visningen kunne ikke oppdateres. Åpne vinduet på nytt."
+      "refreshFailed": "Arbeidet ble godtatt, men visningen kunne ikke oppdateres. Åpne vinduet på nytt.",
+      "inProgress": "Omgjøring pågår: {{target}}",
+      "cancelButton": "Avbryt omgjøring",
+      "cancelTitle": "Avbryt omgjøring",
+      "cancelConfirm": "Avbryte omgjøringen til «{{target}}»? All fremdrift så langt går tapt, og kostnadene refunderes ikke.",
+      "alreadyInProgress": "Omgjøring til «{{target}}» pågår allerede. For å velge en annen type må du først avbryte det pågående arbeidet i detaljpanelet."
     },
     "topology": {
       "mergeTitle": "Slå sammen traseer",

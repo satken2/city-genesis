@@ -35,7 +35,7 @@
     "laborWelfareTitle": "Labor & Social Security",
     "trafficTitle": "Traffic Regulations",
     "speedLimitTitle": "Speed Limits",
-    "speedLimitDescription": "Set speed limits for each road variant. These limits also apply to paths already built, except those with an individually assigned limit.",
+    "speedLimitDescription": "Set speed limits for each road type. These limits also apply to paths already built, except those with an individually assigned limit.",
     "speedUnit": "km/h",
     "unknownType": "Unknown",
     "buildingRegulationTitle": "Building Regulations",

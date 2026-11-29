@@ -76,17 +76,22 @@
       "cancel": "Peruuta"
     },
     "rebuild": {
-      "title": "Vaihda muunnelma",
-      "current": "Nykyinen muunnelma",
-      "target": "Uusi muunnelma",
-      "select": "Valitse uusi muunnelma",
-      "noVariants": "Muita muunnelmia ei ole saatavilla.",
+      "title": "Vaihda tietyyppi",
+      "current": "Nykyinen tyyppi",
+      "target": "Uusi tyyppi",
+      "select": "Valitse uusi tyyppi",
+      "noVariants": "Muita tyyppejä ei ole saatavilla.",
       "unavailable": "Vain käytössä olevia väyliä voi muuttaa.",
       "confirm": "Aloita muutostyö",
       "repairNotice": "Väylää korjataan parhaillaan. Jos aloitat muutostyön, korjaus keskeytetään.",
       "parcelNotice": "Kun työ alkaa, kaupungin omistamia tyhjiä tontteja poistetaan {{removed}} kpl ja {{shaved}} kpl pienennetään.",
       "accepted": "Muutostyö aloitettu.",
-      "refreshFailed": "Työ hyväksyttiin, mutta näkymän päivitys epäonnistui. Avaa ikkuna uudelleen."
+      "refreshFailed": "Työ hyväksyttiin, mutta näkymän päivitys epäonnistui. Avaa ikkuna uudelleen.",
+      "inProgress": "Muutostyö käynnissä: {{target}}",
+      "cancelButton": "Peru muutostyö",
+      "cancelTitle": "Muutostyön peruutus",
+      "cancelConfirm": "Perutaanko muutostyö kohteeseen ”{{target}}”? Tähänastinen edistyminen menetetään eikä kustannuksia palauteta.",
+      "alreadyInProgress": "Muutostyö kohteeseen ”{{target}}” on jo käynnissä. Jos haluat valita toisen tyypin, peru nykyinen työ ensin väylän tietopaneelista."
     },
     "topology": {
       "mergeTitle": "Yhdistä väylät",

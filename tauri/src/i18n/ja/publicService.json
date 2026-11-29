@@ -35,7 +35,7 @@
     "laborWelfareTitle": "労働・社会保障",
     "trafficTitle": "交通規制",
     "speedLimitTitle": "制限速度",
-    "speedLimitDescription": "道路バリアントごとの制限速度を設定します。敷設済みのパスにも適用されます（個別に制限速度を指定したパスを除く）。",
+    "speedLimitDescription": "道路の種類ごとの制限速度を設定します。敷設済みのパスにも適用されます（個別に制限速度を指定したパスを除く）。",
     "speedUnit": "km/h",
     "unknownType": "不明",
     "buildingRegulationTitle": "建築規制",

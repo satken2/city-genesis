@@ -45,7 +45,7 @@
     "performance": "行駛實績",
     "vehicleCost": "車輛租賃費",
     "noStops": "沒有停靠站。",
-    "noVariants": "沒有大眾運輸的變體。",
+    "noVariants": "沒有大眾運輸的類型。",
     "autoPlatformNote": "建立路線後，會在各停靠站位置的軌道兩外側自動建成月台（在街道上則是車道內緊鄰軌道的安全島）。月台長度依編組長度決定，無需另行鋪設。",
     "stopCountLabel": "已放置的停靠站",
     "waypointCountLabel": "已放置的途經點",

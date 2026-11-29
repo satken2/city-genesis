@@ -942,6 +942,8 @@ export type PathData = {
   end_node_id?: number;
   /** ID of the path attached under this one (suspension bridge lower deck). VALUE_NONE when none. */
   attached_path_id?: number | null;
+  /** Target path variant while a rebuild is in progress. VALUE_NONE when not rebuilding. */
+  rebuild_variant?: number | null;
 };
 
 /**

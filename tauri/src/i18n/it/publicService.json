@@ -35,7 +35,7 @@
     "laborWelfareTitle": "Lavoro e previdenza sociale",
     "trafficTitle": "Norme sulla circolazione",
     "speedLimitTitle": "Limiti di velocità",
-    "speedLimitDescription": "Imposta i limiti di velocità per ogni variante di strada. Si applicano anche ai tracciati già posati (tranne quelli con un limite di velocità impostato singolarmente).",
+    "speedLimitDescription": "Imposta i limiti di velocità per ogni tipo di strada. Si applicano anche ai tracciati già posati (tranne quelli con un limite di velocità impostato singolarmente).",
     "speedUnit": "km/h",
     "unknownType": "Sconosciuto",
     "buildingRegulationTitle": "Norme edilizie",

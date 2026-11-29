@@ -29,12 +29,12 @@
       "other": "khác"
     },
     "agentCreation": {
-      "hint": "Chọn loại và biến thể, nhấn “Chọn tòa nhà”, rồi nhấp vào tòa nhà sẽ vào thuê trong chế độ xem 3D.",
+      "hint": "Chọn loại và phân loại, nhấn “Chọn tòa nhà”, rồi nhấp vào tòa nhà sẽ vào thuê trong chế độ xem 3D.",
       "agentType": "Loại",
       "typeStandard": "Cơ sở tư nhân",
       "typeTrade": "Đầu mối xuất nhập khẩu",
-      "variant": "Biến thể",
-      "noVariants": "Không có biến thể nào để chọn",
+      "variant": "Phân loại",
+      "noVariants": "Không có mục nào để chọn",
       "building": "Tòa nhà vào thuê",
       "pickBuilding": "Chọn tòa nhà",
       "picking": "Hãy nhấp vào một tòa nhà trong chế độ xem 3D…",

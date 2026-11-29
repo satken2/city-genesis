@@ -45,7 +45,7 @@
     "performance": "Prestasi operasi",
     "vehicleCost": "Kos pajakan kenderaan",
     "noStops": "Tiada hentian.",
-    "noVariants": "Tiada varian pengangkutan awam.",
+    "noVariants": "Tiada jenis pengangkutan awam.",
     "autoPlatformNote": "Apabila laluan dibuka, platform dibina secara automatik di setiap hentian, di luar landasan pada kedua-dua belah (di jalan raya, platform ini menjadi pulau keselamatan di dalam jalan, betul-betul di sebelah landasan). Panjang platform mengikut panjang tren, jadi anda tidak perlu membina platform secara berasingan.",
     "stopCountLabel": "Hentian diletakkan",
     "waypointCountLabel": "Titik laluan diletakkan",

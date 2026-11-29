@@ -35,7 +35,7 @@
     "laborWelfareTitle": "Ketenagakerjaan & jaminan sosial",
     "trafficTitle": "Peraturan lalu lintas",
     "speedLimitTitle": "Batas kecepatan",
-    "speedLimitDescription": "Atur batas kecepatan untuk setiap varian jalan. Batas ini juga berlaku untuk jalur yang sudah dibangun (kecuali jalur yang batas kecepatannya diatur secara individual).",
+    "speedLimitDescription": "Atur batas kecepatan untuk setiap jenis jalan. Batas ini juga berlaku untuk jalur yang sudah dibangun (kecuali jalur yang batas kecepatannya diatur secara individual).",
     "speedUnit": "km/jam",
     "unknownType": "Tidak diketahui",
     "buildingRegulationTitle": "Peraturan bangunan",

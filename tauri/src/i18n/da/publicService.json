@@ -35,7 +35,7 @@
     "laborWelfareTitle": "Arbejde og social sikring",
     "trafficTitle": "Trafikregler",
     "speedLimitTitle": "Hastighedsgrænser",
-    "speedLimitDescription": "Indstil hastighedsgrænsen for hver vejvariant. Grænserne gælder også for tracéer, der allerede er anlagt, undtagen dem med en individuel grænse.",
+    "speedLimitDescription": "Indstil hastighedsgrænsen for hver vejtype. Grænserne gælder også for tracéer, der allerede er anlagt, undtagen dem med en individuel grænse.",
     "speedUnit": "km/h",
     "unknownType": "Ukendt",
     "buildingRegulationTitle": "Byggebestemmelser",

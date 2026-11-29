@@ -29,12 +29,12 @@
       "other": "lainnya"
     },
     "agentCreation": {
-      "hint": "Pilih jenis dan varian, tekan “Pilih bangunan”, lalu klik bangunan tujuan yang akan ditempati di tampilan 3D.",
+      "hint": "Pilih jenis dan subjenis, tekan “Pilih bangunan”, lalu klik bangunan tujuan yang akan ditempati di tampilan 3D.",
       "agentType": "Jenis",
       "typeStandard": "Fasilitas swasta",
       "typeTrade": "Pusat ekspor-impor",
-      "variant": "Varian",
-      "noVariants": "Tidak ada varian yang dapat dipilih",
+      "variant": "Subjenis",
+      "noVariants": "Tidak ada pilihan yang tersedia",
       "building": "Bangunan tujuan",
       "pickBuilding": "Pilih bangunan",
       "picking": "Klik bangunan di tampilan 3D…",

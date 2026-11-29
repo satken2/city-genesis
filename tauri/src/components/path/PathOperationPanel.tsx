@@ -15,6 +15,7 @@ import {
 } from "../../constants";
 import { sendSessionReload } from "../../utils/ipc";
 import { notifyRoadsChanged } from "../road/roadApi";
+import { isPathRebuilding } from "./pathRebuildApi";
 import type { PathTopologyEditMode } from "./PathTopologyEditPanel";
 import trashIcon from "../../assets/images/ui/trash.png";
 import bulldozeIcon from "../../assets/images/bulldoze.png";
@@ -70,6 +71,7 @@ export function PathOperationPanel({
   const isPreConstruction = PRE_CONSTRUCTION.has(path.status);
   // Collapsed paths are reconstructed rather than repaired.
   const isCollapsed = path.status === STATUS_COLLAPSED;
+  const isRebuilding = isPathRebuilding(path);
 
   async function handleToggleStatus() {
     setLoading(true);
@@ -281,7 +283,7 @@ export function PathOperationPanel({
               className="operation-btn"
               type="button"
               title={t("path.action.repair")}
-              disabled={loading || !!path.under_maintenance}
+              disabled={loading || !!path.under_maintenance || isRebuilding}
               onClick={() => void handleRepair()}
             >
               <img src={repairIcon} alt={t("path.action.repair")} />
@@ -293,7 +295,7 @@ export function PathOperationPanel({
               {path.path_type !== PATH_TRANSPORT && (
                 <button className="operation-btn" type="button"
                   title={t("path.rebuild.title")} aria-label={t("path.rebuild.title")}
-                  data-guide="path.rebuild.open" disabled={loading}
+                  data-guide="path.rebuild.open" disabled={loading || isRebuilding}
                   onClick={() => {
                     void invoke("open_registered_window", {
                       windowType: "path_rebuild", entityId: String(path.path_id),

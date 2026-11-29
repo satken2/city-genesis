@@ -29,12 +29,12 @@
       "other": "altele"
     },
     "agentCreation": {
-      "hint": "Alege tipul și varianta, apasă „Alege clădirea”, apoi dă clic în vizualizarea 3D pe clădirea în care se va muta.",
+      "hint": "Alege tipul și categoria, apasă „Alege clădirea”, apoi dă clic în vizualizarea 3D pe clădirea în care se va muta.",
       "agentType": "Tip",
       "typeStandard": "Facilitate privată",
       "typeTrade": "Nod de import-export",
-      "variant": "Variantă",
-      "noVariants": "Nu există variante disponibile",
+      "variant": "Categorie",
+      "noVariants": "Nu există opțiuni disponibile",
       "building": "Clădirea de destinație",
       "pickBuilding": "Alege clădirea",
       "picking": "Dă clic pe o clădire în vizualizarea 3D…",

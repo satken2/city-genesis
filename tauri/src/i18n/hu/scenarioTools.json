@@ -29,12 +29,12 @@
       "other": "egyéb"
     },
     "agentCreation": {
-      "hint": "Válassz típust és változatot, nyomd meg az „Épület kiválasztása” gombot, majd kattints a 3D nézetben arra az épületre, ahová be kell költöznie.",
+      "hint": "Válassz típust és fajtát, nyomd meg az „Épület kiválasztása” gombot, majd kattints a 3D nézetben arra az épületre, ahová be kell költöznie.",
       "agentType": "Típus",
       "typeStandard": "Magánvállalkozás",
       "typeTrade": "Kereskedelmi csomópont",
-      "variant": "Változat",
-      "noVariants": "Nincs választható változat",
+      "variant": "Fajta",
+      "noVariants": "Nincs választható lehetőség",
       "building": "Célépület",
       "pickBuilding": "Épület kiválasztása",
       "picking": "Kattints egy épületre a 3D nézetben…",

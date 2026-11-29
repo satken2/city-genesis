@@ -45,7 +45,7 @@
     "performance": "Kinerja operasional",
     "vehicleCost": "Biaya sewa kendaraan",
     "noStops": "Tidak ada halte.",
-    "noVariants": "Tidak ada varian transportasi umum.",
+    "noVariants": "Tidak ada jenis transportasi umum.",
     "autoPlatformNote": "Saat rute dibuat, peron akan dibuat otomatis di kedua sisi luar rel pada setiap posisi halte (di jalan kota, peron berupa pulau pengaman di badan jalan, tepat di samping rel). Panjang peron menyesuaikan panjang kereta, sehingga Anda tidak perlu membangunnya secara terpisah.",
     "stopCountLabel": "Halte yang telah ditempatkan",
     "waypointCountLabel": "Titik singgah yang telah ditempatkan",

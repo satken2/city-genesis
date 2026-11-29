@@ -76,17 +76,22 @@
       "cancel": "Hủy"
     },
     "rebuild": {
-      "title": "Đổi biến thể",
-      "current": "Biến thể hiện tại",
-      "target": "Biến thể mới",
-      "select": "Chọn biến thể mới",
-      "noVariants": "Không có biến thể nào khác để đổi.",
+      "title": "Đổi loại đường",
+      "current": "Loại hiện tại",
+      "target": "Loại mới",
+      "select": "Chọn loại mới",
+      "noVariants": "Không có loại nào khác để đổi.",
       "unavailable": "Chỉ có thể đổi đường dẫn đang hoạt động.",
       "confirm": "Bắt đầu thi công chuyển đổi",
       "repairNotice": "Đường dẫn đang được sửa chữa; nếu bắt đầu thi công chuyển đổi, việc sửa chữa sẽ bị hủy.",
       "parcelNotice": "Khi bắt đầu thi công, {{removed}} lô đất trống của thành phố sẽ bị dỡ bỏ và {{shaved}} lô sẽ bị cắt bớt một phần.",
       "accepted": "Đã bắt đầu thi công chuyển đổi.",
-      "refreshFailed": "Công trình đã được chấp nhận nhưng không thể cập nhật hiển thị. Hãy mở lại cửa sổ."
+      "refreshFailed": "Công trình đã được chấp nhận nhưng không thể cập nhật hiển thị. Hãy mở lại cửa sổ.",
+      "inProgress": "Đang chuyển đổi sang: {{target}}",
+      "cancelButton": "Hủy chuyển đổi",
+      "cancelTitle": "Hủy chuyển đổi",
+      "cancelConfirm": "Hủy chuyển đổi sang \"{{target}}\"? Mọi tiến độ thi công từ trước đến nay sẽ bị mất và không được hoàn tiền.",
+      "alreadyInProgress": "Quá trình chuyển đổi sang \"{{target}}\" đang diễn ra. Để chọn loại khác, hãy hủy công trình hiện tại từ bảng chi tiết trước."
     },
     "topology": {
       "mergeTitle": "Gộp đường dẫn",

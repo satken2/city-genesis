@@ -8,7 +8,7 @@ import { useMasterData } from "../../contexts/MasterDataContext";
 import { setHintbarText } from "../../utils/hintbar";
 import { showNotification } from "../../utils/notification";
 import { resolveLedgerIcon } from "../../utils/ledgerIcon";
-import { STATUS_CONSTRUCTING } from "../../constants";
+import { STATUS_ACTIVE, STATUS_CONSTRUCTING } from "../../constants";
 import type { BudgetCategoryEntry } from "../../types";
 import { formatEpochDateRange } from "../../utils/date";
 import { resolveIntlLocale } from "../../utils/locale";
@@ -1186,7 +1186,7 @@ export function CityBudgetWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
                 <tr key={agent.rowKeyStr} className="budget-agent-table__row">
                   <td className="budget-agent-table__cell budget-agent-table__cell--name" title={agent.name}>
                     <div className="budget-agent-name-line">{agent.name}</div>
-                    {agent.status === STATUS_CONSTRUCTING && agent.remaining_epochs != null && (
+                    {(agent.status === STATUS_CONSTRUCTING || (agent.kind === "path" && agent.status === STATUS_ACTIVE)) && agent.remaining_epochs != null && (
                       <div className="budget-util-note">
                         {t("budget.remainingEpochs", {
                           defaultValue: "残り約{{n}}エポック",

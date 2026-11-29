@@ -527,6 +527,8 @@ namespace GeneratedModels
         public string color;
         /// <summary>ID of the child path attached to this structure, such as the lower deck of a suspension bridge. A value of -1 (VALUE_NONE) means there is no attached path.</summary>
         public int? attached_path_id;
+        /// <summary>Target path variant while a rebuild is in progress. A value of -1 (VALUE_NONE) means no rebuild is in progress.</summary>
+        public int? rebuild_variant;
     }
 
     [Serializable]

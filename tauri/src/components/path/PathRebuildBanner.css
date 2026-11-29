@@ -1,0 +1,83 @@
+/**
+ * パス詳細パネルの変更工事中バナーのスタイル。
+ */
+
+.path-rebuild-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-block-start: 10px;
+  margin-block-end: 4px;
+  padding: 10px 14px;
+  background: rgba(255, 159, 26, 0.08);
+  border: 1px solid rgba(255, 159, 26, 0.3);
+  border-radius: 6px;
+}
+
+.path-rebuild-banner__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffb03a;
+  text-align: start;
+}
+
+.path-rebuild-banner__progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.path-rebuild-banner__track {
+  flex: 1;
+  height: 0.65rem;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.path-rebuild-banner__fill {
+  height: 100%;
+  background: #ff9f1a;
+  transition: width 0.2s ease;
+}
+
+.path-rebuild-banner__pct {
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: #e6eef7;
+  min-width: 3rem;
+  text-align: end;
+}
+
+.path-rebuild-banner__actions {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.path-rebuild-banner__cancel-btn {
+  padding: 5px 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffd5d5;
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.path-rebuild-banner__cancel-btn:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.3);
+  border-color: rgba(239, 68, 68, 0.7);
+}
+
+.path-rebuild-banner__cancel-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.path-rebuild-banner__error {
+  font-size: 1rem;
+  color: #ff7171;
+  text-align: start;
+}

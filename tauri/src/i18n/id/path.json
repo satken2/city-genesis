@@ -76,17 +76,22 @@
       "cancel": "Batal"
     },
     "rebuild": {
-      "title": "Ubah varian",
-      "current": "Varian saat ini",
-      "target": "Varian tujuan",
-      "select": "Pilih varian tujuan",
-      "noVariants": "Tidak ada varian lain yang dapat dipilih.",
+      "title": "Ubah jenis jalan",
+      "current": "Jenis saat ini",
+      "target": "Jenis tujuan",
+      "select": "Pilih jenis tujuan",
+      "noVariants": "Tidak ada jenis lain yang dapat dipilih.",
       "unavailable": "Hanya jalur yang beroperasi yang dapat diubah.",
       "confirm": "Mulai pekerjaan perubahan",
       "repairNotice": "Jalur ini sedang diperbaiki; jika pekerjaan perubahan dimulai, perbaikan akan dibatalkan.",
       "parcelNotice": "Saat pekerjaan dimulai, {{removed}} kavling kosong milik kota akan dihapus dan {{shaved}} kavling akan dipangkas sebagian.",
       "accepted": "Pekerjaan perubahan telah dimulai.",
-      "refreshFailed": "Pekerjaan telah diterima, tetapi tampilan gagal diperbarui. Buka kembali jendelanya."
+      "refreshFailed": "Pekerjaan telah diterima, tetapi tampilan gagal diperbarui. Buka kembali jendelanya.",
+      "inProgress": "Sedang diubah ke: {{target}}",
+      "cancelButton": "Batalkan pengubahan",
+      "cancelTitle": "Batalkan pengubahan",
+      "cancelConfirm": "Batalkan pengubahan ke \"{{target}}\"? Semua progres pekerjaan sejauh ini akan hilang dan biaya tidak dikembalikan.",
+      "alreadyInProgress": "Pengubahan ke \"{{target}}\" sedang berlangsung. Untuk memilih jenis lain, batalkan pekerjaan saat ini terlebih dahulu di panel detail jalur."
     },
     "topology": {
       "mergeTitle": "Penggabungan jalur",

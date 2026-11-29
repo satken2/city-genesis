@@ -45,7 +45,7 @@
     "performance": "Driftsresultater",
     "vehicleCost": "Leasingkostnad for kjøretøy",
     "noStops": "Ingen holdeplasser.",
-    "noVariants": "Ingen varianter for kollektivtransport er tilgjengelige.",
+    "noVariants": "Ingen typer for kollektivtransport er tilgjengelige.",
     "autoPlatformNote": "Når linjen opprettes, bygges det automatisk plattformer ved hver holdeplass, rett utenfor skinnene på begge sider (i gater blir det trafikkøyer i kjørebanen, tett inntil skinnene). Lengden tilpasses togsettets lengde, så du trenger ikke legge plattformer separat.",
     "stopCountLabel": "Plasserte holdeplasser",
     "waypointCountLabel": "Plasserte via-punkter",

@@ -45,7 +45,7 @@
     "performance": "Desempenho",
     "vehicleCost": "Custo de aluguer dos veículos",
     "noStops": "Não há paragens.",
-    "noVariants": "Não há variantes de transportes públicos.",
+    "noVariants": "Não há tipos de transportes públicos.",
     "autoPlatformNote": "Ao criar a linha, são construídas automaticamente plataformas em cada paragem, logo do lado de fora dos carris, de ambos os lados (nas ruas, são ilhas de segurança dentro da faixa de rodagem, mesmo junto aos carris). O comprimento acompanha o da composição, pelo que não é preciso construir plataformas à parte.",
     "stopCountLabel": "Paragens colocadas",
     "waypointCountLabel": "Pontos de passagem colocados",

@@ -29,12 +29,12 @@
       "other": "other"
     },
     "agentCreation": {
-      "hint": "Choose a type and variant, press \"Pick building\", then click the destination building in the 3D view.",
+      "hint": "Choose a type and kind, press \"Pick building\", then click the destination building in the 3D view.",
       "agentType": "Type",
       "typeStandard": "Private business",
       "typeTrade": "Trade hub",
-      "variant": "Variant",
-      "noVariants": "No variants available",
+      "variant": "Kind",
+      "noVariants": "No options available",
       "building": "Destination building",
       "pickBuilding": "Pick building",
       "picking": "Click a building in the 3D view…",

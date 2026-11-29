@@ -76,17 +76,22 @@
       "cancel": "Cancelar"
     },
     "rebuild": {
-      "title": "Alterar variante",
-      "current": "Variante atual",
-      "target": "Nova variante",
-      "select": "Selecionar a nova variante",
-      "noVariants": "Não há outra variante disponível.",
+      "title": "Alterar tipo de via",
+      "current": "Tipo atual",
+      "target": "Novo tipo",
+      "select": "Selecionar o novo tipo",
+      "noVariants": "Não há outro tipo disponível.",
       "unavailable": "Só é possível alterar vias em operação.",
       "confirm": "Iniciar obra de conversão",
       "repairNotice": "A via está em reparo; ao iniciar a obra de conversão, o reparo será cancelado.",
       "parcelNotice": "Ao iniciar a obra, {{removed}} lotes vazios municipais serão removidos e {{shaved}} lotes serão parcialmente recortados.",
       "accepted": "Obra de conversão iniciada.",
-      "refreshFailed": "A obra foi aceita, mas não foi possível atualizar a exibição. Abra a janela novamente."
+      "refreshFailed": "A obra foi aceita, mas não foi possível atualizar a exibição. Abra a janela novamente.",
+      "inProgress": "Conversão em andamento: {{target}}",
+      "cancelButton": "Cancelar conversão",
+      "cancelTitle": "Cancelar conversão",
+      "cancelConfirm": "Cancelar a conversão para \"{{target}}\"? Todo o progresso da obra até o momento será perdido e não haverá reembolso.",
+      "alreadyInProgress": "A conversão para \"{{target}}\" já está em andamento. Para escolher outro tipo, cancele primeiro a obra atual no painel de detalhes."
     },
     "topology": {
       "mergeTitle": "Unir vias",

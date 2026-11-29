@@ -76,17 +76,22 @@
       "cancel": "Abbrechen"
     },
     "rebuild": {
-      "title": "Variante ändern",
-      "current": "Aktuelle Variante",
-      "target": "Neue Variante",
-      "select": "Neue Variante wählen",
-      "noVariants": "Keine anderen Varianten verfügbar.",
+      "title": "Straßentyp ändern",
+      "current": "Aktueller Typ",
+      "target": "Neuer Typ",
+      "select": "Neuen Typ wählen",
+      "noVariants": "Keine anderen Typen verfügbar.",
       "unavailable": "Nur Trassen in Betrieb können geändert werden.",
       "confirm": "Umbau starten",
       "repairNotice": "Die Trasse wird gerade repariert. Beim Start des Umbaus wird die Reparatur abgebrochen.",
       "parcelNotice": "Bei Arbeitsbeginn werden freie städtische Grundstücke entfernt: {{removed}}, teilweise beschnitten: {{shaved}}.",
       "accepted": "Der Umbau wurde gestartet.",
-      "refreshFailed": "Die Arbeiten wurden angenommen, die Anzeige konnte aber nicht aktualisiert werden. Öffnen Sie das Fenster erneut."
+      "refreshFailed": "Die Arbeiten wurden angenommen, die Anzeige konnte aber nicht aktualisiert werden. Öffnen Sie das Fenster erneut.",
+      "inProgress": "Umbau läuft: {{target}}",
+      "cancelButton": "Umbau abbrechen",
+      "cancelTitle": "Umbau abbrechen",
+      "cancelConfirm": "Soll der Umbau zu „{{target}}“ abgebrochen werden? Der bisherige Baufortschritt geht verloren und Kosten werden nicht erstattet.",
+      "alreadyInProgress": "Der Umbau zu „{{target}}“ läuft bereits. Um einen anderen Typ zu wählen, brechen Sie zunächst die laufende Maßnahme im Detailfenster ab."
     },
     "topology": {
       "mergeTitle": "Trassen verbinden",

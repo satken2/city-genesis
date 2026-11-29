@@ -45,7 +45,7 @@
     "performance": "Sefer performansı",
     "vehicleCost": "Araç kiralama maliyeti",
     "noStops": "Durak yok.",
-    "noVariants": "Toplu taşıma varyantı yok.",
+    "noVariants": "Toplu taşıma türü yok.",
     "autoPlatformNote": "Hat oluşturulduğunda her durağın konumunda, rayların iki dış yanına otomatik olarak peron yapılır (caddelerde, taşıt yolunun içinde rayların hemen yanındaki güvenlik adası olur). Peron uzunluğu tren uzunluğuna göre belirlendiğinden ayrıca peron döşemenize gerek yoktur.",
     "stopCountLabel": "Yerleştirilen duraklar",
     "waypointCountLabel": "Yerleştirilen ara noktalar",

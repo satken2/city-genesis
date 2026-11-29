@@ -65,6 +65,7 @@ import { PathTopologyEditPanel } from "./PathTopologyEditPanel";
 import { PathAttachDeckSection } from "./PathAttachDeckSection";
 import type { PathTopologyEditMode } from "./PathTopologyEditPanel";
 import { PathConstructionInfoPanel } from "./PathConstructionInfoPanel";
+import { PathRebuildBanner } from "./PathRebuildBanner";
 import { PATH_REBUILD_CHANGED_EVENT } from "./pathRebuildApi";
 import shortageIcon from "../../assets/images/ui/agent_panel/bribery.png";
 import accidentIcon from "../../assets/images/ui/agent_panel/car-accident.png";
@@ -507,6 +508,13 @@ export function PathDetailPanel({
           </div>
         );
       })()}
+
+      {/* 変更工事中の進捗表示と取り消し操作。 */}
+      <PathRebuildBanner
+        path={pathData}
+        apiBaseUrl={apiBaseUrl}
+        onCancelled={() => setRefreshKey((k) => k + 1)}
+      />
 
       {/* Warning banner for construction not started (on hold). */}
       {pathData.status === STATUS_PENDING && (

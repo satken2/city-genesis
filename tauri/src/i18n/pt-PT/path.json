@@ -76,17 +76,22 @@
       "cancel": "Cancelar"
     },
     "rebuild": {
-      "title": "Mudar variante",
-      "current": "Variante atual",
-      "target": "Nova variante",
-      "select": "Escolha a nova variante",
-      "noVariants": "Não há outras variantes disponíveis.",
+      "title": "Mudar tipo de estrada",
+      "current": "Tipo atual",
+      "target": "Novo tipo",
+      "select": "Escolha o novo tipo",
+      "noVariants": "Não há outro tipo disponível.",
       "unavailable": "Só é possível mudar traçados em funcionamento.",
       "confirm": "Iniciar obra de conversão",
       "repairNotice": "Está em curso uma reparação, que será cancelada se iniciar a obra de conversão.",
       "parcelNotice": "Ao iniciar a obra, serão removidos lotes vagos do Município ({{removed}}) e outros lotes serão parcialmente cortados ({{shaved}}).",
       "accepted": "Obra de conversão iniciada.",
-      "refreshFailed": "A obra foi aceite, mas não foi possível atualizar a apresentação. Volte a abrir a janela."
+      "refreshFailed": "A obra foi aceite, mas não foi possível atualizar a apresentação. Volte a abrir a janela.",
+      "inProgress": "Conversão em curso: {{target}}",
+      "cancelButton": "Cancelar conversão",
+      "cancelTitle": "Cancelar conversão",
+      "cancelConfirm": "Cancelar a conversão para «{{target}}»? Todo o progresso da obra até agora será perdido e não haverá reembolso.",
+      "alreadyInProgress": "A conversão para «{{target}}» já está em curso. Para escolher outro tipo, cancele primeiro a obra atual no painel de detalhes."
     },
     "topology": {
       "mergeTitle": "Unir traçados",

@@ -35,7 +35,7 @@
     "laborWelfareTitle": "Lao động và an sinh xã hội",
     "trafficTitle": "Quy định giao thông",
     "speedLimitTitle": "Tốc độ giới hạn",
-    "speedLimitDescription": "Đặt tốc độ giới hạn cho từng biến thể đường. Áp dụng cả cho đường dẫn đã xây (trừ đường dẫn đã được đặt tốc độ giới hạn riêng).",
+    "speedLimitDescription": "Đặt tốc độ giới hạn cho từng loại đường. Áp dụng cả cho đường dẫn đã xây (trừ đường dẫn đã được đặt tốc độ giới hạn riêng).",
     "speedUnit": "km/h",
     "unknownType": "Không rõ",
     "buildingRegulationTitle": "Quy định xây dựng",

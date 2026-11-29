@@ -45,7 +45,7 @@
     "performance": "Kết quả vận hành",
     "vehicleCost": "Chi phí thuê phương tiện",
     "noStops": "Không có điểm dừng.",
-    "noVariants": "Không có biến thể giao thông công cộng nào.",
+    "noVariants": "Không có loại giao thông công cộng nào.",
     "autoPlatformNote": "Khi tạo tuyến, sân ga sẽ tự động được xây ở hai bên phía ngoài đường ray tại vị trí mỗi điểm dừng (trên đường phố, đó là đảo an toàn nằm trong lòng đường, ngay sát đường ray). Chiều dài sân ga được tính theo chiều dài đoàn tàu, nên không cần xây sân ga riêng.",
     "stopCountLabel": "Điểm dừng đã đặt",
     "waypointCountLabel": "Điểm đi qua đã đặt",

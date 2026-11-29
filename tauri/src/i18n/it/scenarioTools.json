@@ -29,12 +29,12 @@
       "other": "altro"
     },
     "agentCreation": {
-      "hint": "Scegli tipo e variante, premi “Scegli edificio” e poi clicca nella vista 3D sull'edificio di destinazione.",
+      "hint": "Scegli tipo e genere, premi “Scegli edificio” e poi clicca nella vista 3D sull'edificio di destinazione.",
       "agentType": "Tipo",
       "typeStandard": "Struttura privata",
       "typeTrade": "Polo di import-export",
-      "variant": "Variante",
-      "noVariants": "Nessuna variante selezionabile",
+      "variant": "Genere",
+      "noVariants": "Nessuna opzione selezionabile",
       "building": "Edificio di destinazione",
       "pickBuilding": "Scegli edificio",
       "picking": "Fai clic su un edificio nella vista 3D…",

@@ -29,12 +29,12 @@
       "other": "diğer"
     },
     "agentCreation": {
-      "hint": "Türü ve varyantı seçin, “Bina seç” düğmesine basın, ardından 3D görünümde yerleşilecek binaya tıklayın.",
+      "hint": "Türü ve çeşidi seçin, “Bina seç” düğmesine basın, ardından 3D görünümde yerleşilecek binaya tıklayın.",
       "agentType": "Tür",
       "typeStandard": "Özel tesis",
       "typeTrade": "Dış ticaret merkezi",
-      "variant": "Varyant",
-      "noVariants": "Seçilebilecek varyant yok",
+      "variant": "Çeşit",
+      "noVariants": "Seçilebilecek seçenek yok",
       "building": "Yerleşilecek bina",
       "pickBuilding": "Bina seç",
       "picking": "3D görünümde bir binaya tıklayın…",

@@ -45,7 +45,7 @@
     "performance": "Liikennöinnin tulokset",
     "vehicleCost": "Kaluston leasingkulut",
     "noStops": "Ei pysäkkejä.",
-    "noVariants": "Joukkoliikenteen muunnelmia ei ole.",
+    "noVariants": "Joukkoliikenteen tyyppejä ei ole.",
     "autoPlatformNote": "Kun linja perustetaan, jokaiselle pysäkille rakennetaan automaattisesti laiturit raiteiden kummallekin ulkopuolelle (kaduilla ne ovat ajoradalla raiteiden vieressä olevia turvakorokkeita). Laiturin pituus määräytyy junan pituuden mukaan, joten laitureita ei tarvitse rakentaa erikseen.",
     "stopCountLabel": "Sijoitetut pysäkit",
     "waypointCountLabel": "Sijoitetut välipisteet",

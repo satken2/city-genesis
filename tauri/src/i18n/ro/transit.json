@@ -45,7 +45,7 @@
     "performance": "Activitate",
     "vehicleCost": "Cost leasing vehicule",
     "noStops": "Nu există stații.",
-    "noVariants": "Nu există variante de transport public.",
+    "noVariants": "Nu există tipuri de transport public.",
     "autoPlatformNote": "Când creezi linia, la fiecare stație se construiesc automat peroane de ambele părți, chiar lângă șine (pe străzi devin refugii pentru pietoni pe carosabil, imediat lângă șine). Lungimea peroanelor se potrivește cu lungimea garniturii, așa că nu trebuie să le construiești separat.",
     "stopCountLabel": "Stații plasate",
     "waypointCountLabel": "Puncte intermediare plasate",

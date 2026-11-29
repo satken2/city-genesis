@@ -45,7 +45,7 @@
     "performance": "Betriebsleistung",
     "vehicleCost": "Fahrzeugleasingkosten",
     "noStops": "Keine Haltestellen.",
-    "noVariants": "Keine Varianten des öffentlichen Verkehrs verfügbar.",
+    "noVariants": "Keine Arten des öffentlichen Verkehrs verfügbar.",
     "autoPlatformNote": "Beim Einrichten der Linie werden an jeder Haltestelle automatisch Bahnsteige beidseitig außerhalb der Gleise angelegt (auf Stadtstraßen als Haltestelleninseln in der Fahrbahn direkt neben den Gleisen). Die Bahnsteiglänge richtet sich nach der Zuglänge, Sie müssen sie also nicht separat bauen.",
     "stopCountLabel": "Platzierte Haltestellen",
     "waypointCountLabel": "Platzierte Wegpunkte",

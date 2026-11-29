@@ -35,7 +35,7 @@
     "laborWelfareTitle": "Práce a sociální zabezpečení",
     "trafficTitle": "Dopravní regulace",
     "speedLimitTitle": "Rychlostní limity",
-    "speedLimitDescription": "Nastavte rychlostní limity pro jednotlivé varianty silnic. Platí i pro již postavené liniové stavby, kromě těch s individuálně nastaveným limitem.",
+    "speedLimitDescription": "Nastavte rychlostní limity pro jednotlivé typy silnic. Platí i pro již postavené liniové stavby, kromě těch s individuálně nastaveným limitem.",
     "speedUnit": "km/h",
     "unknownType": "Neznámé",
     "buildingRegulationTitle": "Stavební regulace",

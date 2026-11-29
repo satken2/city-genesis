@@ -29,12 +29,12 @@
       "other": "inne"
     },
     "agentCreation": {
-      "hint": "Wybierz typ i wariant, naciśnij „Wybierz budynek”, a następnie kliknij w widoku 3D budynek, w którym podmiot ma się ulokować.",
+      "hint": "Wybierz rodzaj i typ, naciśnij „Wybierz budynek”, a następnie kliknij w widoku 3D budynek, w którym podmiot ma się ulokować.",
       "agentType": "Rodzaj",
       "typeStandard": "Obiekt prywatny",
       "typeTrade": "Węzeł handlowy",
-      "variant": "Wariant",
-      "noVariants": "Brak dostępnych wariantów",
+      "variant": "Typ",
+      "noVariants": "Brak dostępnych opcji",
       "building": "Budynek docelowy",
       "pickBuilding": "Wybierz budynek",
       "picking": "Kliknij budynek w widoku 3D…",

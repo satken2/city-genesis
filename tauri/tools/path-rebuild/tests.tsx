@@ -4,9 +4,10 @@ import i18n from "i18next";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { PathRebuildPanel } from "../../src/components/path/PathRebuildPanel";
+import { PathRebuildBanner } from "../../src/components/path/PathRebuildBanner";
 import { PathOperationPanel } from "../../src/components/path/PathOperationPanel";
 import { PATH_REBUILD_CHANGED_EVENT } from "../../src/components/path/pathRebuildApi";
-import { PATH_STREET, PATH_TRACK, PATH_TRANSPORT, STATUS_ACTIVE, STATUS_PENDING } from "../../src/constants";
+import { PATH_STREET, PATH_TRACK, PATH_TRANSPORT, STATUS_ACTIVE, STATUS_PENDING, VALUE_NONE } from "../../src/constants";
 import type { MasterData, PathData } from "../../src/types";
 import { master } from "./mock-master";
 import { state } from "../scenarios/mock-runtime";
@@ -130,11 +131,72 @@ const operations = async (data: PathData) => {
 };
 const open = await operations(path);
 assert.ok(open);
+assert.equal(open.disabled, false);
 await act(async () => open.click());
 assert.deepEqual(state.calls.at(-1), { command: "open_registered_window", args: {
   windowType: "path_rebuild", entityId: "7",
 } });
+const rebuildingOpen = await operations({ ...path, rebuild_variant: 202 });
+assert.ok(rebuildingOpen?.disabled, "rebuilding path disables the conversion open button");
+const repairBtn = container.querySelector<HTMLButtonElement>('button[title="path.action.repair"]');
+assert.ok(repairBtn?.disabled, "rebuilding path disables the repair button");
 assert.equal(await operations({ ...path, status: STATUS_PENDING }), null);
 assert.equal(await operations({ ...path, path_type: PATH_TRANSPORT }), null);
 await act(async () => operationRoot.unmount());
 console.log("PASS: only active physical paths expose the conversion window with the correct entity");
+
+// PathRebuildPanel shows already-in-progress warning when opened for a rebuilding path.
+const rebuildingPath = { ...path, rebuild_variant: 202, construction_progress: 37.6 } as PathData;
+globalThis.fetch = async () => Response.json(rebuildingPath);
+const panelRoot = createRoot(container);
+await act(async () => panelRoot.render(<PathRebuildPanel apiBaseUrl="http://test/" initialEntityId="7" onClose={() => {}} />));
+assert.ok(container.querySelector('[role="alert"]')?.textContent?.includes("path.rebuild.alreadyInProgress"));
+assert.ok(container.querySelector<HTMLButtonElement>('[data-guide="path.rebuild.confirm"]')?.disabled);
+await act(async () => panelRoot.unmount());
+
+// PathRebuildBanner displays progress and handles cancel confirmation, failure, and success.
+let deleteCalls = 0;
+let failDelete = false;
+globalThis.fetch = async (_input, init) => {
+  if (init?.method === "DELETE") {
+    deleteCalls++;
+    return failDelete
+      ? Response.json({ code: "VALIDATION_ERROR", params: {} }, { status: 400 })
+      : Response.json({ path_id: 7, cancelled_variant: 202 });
+  }
+  return Response.json(rebuildingPath);
+};
+let cancelledCount = 0;
+const bannerRoot = createRoot(container);
+await act(async () => bannerRoot.render(
+  <PathRebuildBanner path={{ ...path, rebuild_variant: VALUE_NONE }} apiBaseUrl="http://test/" onCancelled={() => { cancelledCount++; }} />,
+));
+assert.equal(container.querySelector(".path-rebuild-banner"), null, "no banner when not rebuilding");
+
+await act(async () => bannerRoot.render(
+  <PathRebuildBanner path={rebuildingPath} apiBaseUrl="http://test/" onCancelled={() => { cancelledCount++; }} />,
+));
+assert.ok(container.textContent?.includes("path.rebuild.inProgress"));
+assert.equal(container.querySelector('[role="progressbar"]')?.getAttribute("aria-valuenow"), "38");
+const cancelBtn = () => container.querySelector<HTMLButtonElement>('[data-guide="path.rebuild.cancel"]')!;
+
+state.confirmed = false;
+await act(async () => cancelBtn().click());
+assert.equal(deleteCalls, 0, "declining confirmation must not cancel the rebuild");
+assert.equal(cancelledCount, 0);
+
+state.confirmed = true;
+failDelete = true;
+await act(async () => cancelBtn().click());
+assert.equal(deleteCalls, 1);
+assert.equal(cancelledCount, 0);
+assert.ok(container.querySelector('[role="alert"]')?.textContent?.includes(i18n.t("errors.VALIDATION_ERROR")));
+
+failDelete = false;
+const callsBefore = state.calls.length;
+await act(async () => cancelBtn().click());
+assert.equal(deleteCalls, 2);
+assert.equal(cancelledCount, 1);
+assert.ok(state.calls.slice(callsBefore).some(call => call.args?.action === "session:reload"));
+await act(async () => bannerRoot.unmount());
+console.log("PASS: rebuild banner shows progress, respects confirmation, reports failure, and cancels with reload");

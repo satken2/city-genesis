@@ -45,7 +45,7 @@
     "performance": "Performance",
     "vehicleCost": "Vehicle lease cost",
     "noStops": "No stops.",
-    "noVariants": "No public transit variants available.",
+    "noVariants": "No public transit types available.",
     "autoPlatformNote": "When the line is created, platforms are built automatically at each stop, just outside the rails on both sides (on streets they are safety islands inside the roadway, right next to the rails). Their length follows the train length, so you don't need to lay platforms separately.",
     "stopCountLabel": "Placed stops",
     "waypointCountLabel": "Placed waypoints",

@@ -45,7 +45,7 @@
     "performance": "Driftsresultater",
     "vehicleCost": "Leasing af køretøjer",
     "noStops": "Ingen stoppesteder.",
-    "noVariants": "Der er ingen varianter for kollektiv trafik.",
+    "noVariants": "Der er ingen typer for kollektiv trafik.",
     "autoPlatformNote": "Når linjen oprettes, anlægges der automatisk perroner ved hvert stoppested lige uden for skinnerne på begge sider (på gader bliver det helleperroner i kørebanen tæt ved skinnerne). Perronernes længde følger togsættets længde, så du behøver ikke anlægge dem separat.",
     "stopCountLabel": "Placerede stoppesteder",
     "waypointCountLabel": "Placerede viapunkter",

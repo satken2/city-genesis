@@ -45,7 +45,7 @@
     "performance": "Trafikresultat",
     "vehicleCost": "Leasingkostnad för fordon",
     "noStops": "Inga hållplatser.",
-    "noVariants": "Det finns inga varianter för kollektivtrafik.",
+    "noVariants": "Det finns inga typer för kollektivtrafik.",
     "autoPlatformNote": "När linjen skapas byggs plattformar automatiskt vid varje hållplats, strax utanför rälsen på båda sidor (på gator blir de refuger i körbanan, alldeles intill rälsen). Plattformarnas längd anpassas efter tågsättets längd, så du behöver inte bygga dem separat.",
     "stopCountLabel": "Placerade hållplatser",
     "waypointCountLabel": "Placerade passagepunkter",

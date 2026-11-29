@@ -76,17 +76,22 @@
       "cancel": "Cancelar"
     },
     "rebuild": {
-      "title": "Cambiar variante",
-      "current": "Variante actual",
-      "target": "Variante de destino",
-      "select": "Selecciona una variante",
-      "noVariants": "No hay otras variantes disponibles.",
+      "title": "Cambiar tipo de carretera",
+      "current": "Tipo actual",
+      "target": "Tipo de destino",
+      "select": "Selecciona un tipo",
+      "noVariants": "No hay otros tipos disponibles.",
       "unavailable": "Solo se pueden cambiar las vías activas.",
       "confirm": "Iniciar conversión",
       "repairNotice": "Iniciar la conversión cancelará la reparación en curso.",
       "parcelNotice": "Al iniciar la obra se eliminarán {{removed}} parcelas municipales vacías y se recortarán {{shaved}} parcelas.",
       "accepted": "Conversión iniciada.",
-      "refreshFailed": "Se aceptó la obra, pero no se pudo actualizar la vista. Vuelve a abrir la ventana."
+      "refreshFailed": "Se aceptó la obra, pero no se pudo actualizar la vista. Vuelve a abrir la ventana.",
+      "inProgress": "En conversión a: {{target}}",
+      "cancelButton": "Cancelar conversión",
+      "cancelTitle": "Cancelar conversión",
+      "cancelConfirm": "¿Cancelar la conversión a \"{{target}}\"? Se perderá el avance de obra acumulado y no se reembolsará el gasto.",
+      "alreadyInProgress": "La conversión a \"{{target}}\" ya está en curso. Para elegir otro tipo, cancela primero la obra actual desde el panel de detalles."
     },
     "topology": {
       "mergeTitle": "Unión de vías",

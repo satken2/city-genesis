@@ -35,7 +35,7 @@
     "laborWelfareTitle": "Arbete och social trygghet",
     "trafficTitle": "Trafikregler",
     "speedLimitTitle": "Hastighetsgränser",
-    "speedLimitDescription": "Ställ in hastighetsgränsen för varje vägvariant. Gränserna gäller även redan byggda sträckningar, utom de som har en egen hastighetsgräns.",
+    "speedLimitDescription": "Ställ in hastighetsgränsen för varje vägtyp. Gränserna gäller även redan byggda sträckningar, utom de som har en egen hastighetsgräns.",
     "speedUnit": "km/h",
     "unknownType": "Okänd",
     "buildingRegulationTitle": "Byggregler",

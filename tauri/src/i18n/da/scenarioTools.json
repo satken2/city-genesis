@@ -29,12 +29,12 @@
       "other": "andet"
     },
     "agentCreation": {
-      "hint": "Vælg type og variant, tryk på »Vælg bygning«, og klik så på bygningen, aktøren skal flytte ind i, i 3D-visningen.",
+      "hint": "Vælg type og slags, tryk på »Vælg bygning«, og klik så på bygningen, aktøren skal flytte ind i, i 3D-visningen.",
       "agentType": "Type",
       "typeStandard": "Privat virksomhed",
       "typeTrade": "Handelsknudepunkt",
-      "variant": "Variant",
-      "noVariants": "Der er ingen varianter at vælge",
+      "variant": "Slags",
+      "noVariants": "Ingen muligheder at vælge",
       "building": "Bygning at flytte ind i",
       "pickBuilding": "Vælg bygning",
       "picking": "Klik på en bygning i 3D-visningen…",

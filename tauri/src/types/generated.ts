@@ -510,6 +510,8 @@ export type PathData = {
   color?: string;
   /** ID of the child path attached to this structure, such as the lower deck of a suspension bridge. A value of -1 (VALUE_NONE) means there is no attached path. */
   attached_path_id?: number;
+  /** Target path variant while a rebuild is in progress. A value of -1 (VALUE_NONE) means no rebuild is in progress. */
+  rebuild_variant?: number;
 };
 
 export type ParcelSummary = {

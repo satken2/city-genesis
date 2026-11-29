@@ -29,12 +29,12 @@
       "other": "sonstige"
     },
     "agentCreation": {
-      "hint": "Wählen Sie Typ und Variante, klicken Sie auf „Gebäude auswählen“ und dann in der 3D-Ansicht auf das Gebäude, in das der Akteur einziehen soll.",
+      "hint": "Wählen Sie Art und Typ, klicken Sie auf „Gebäude auswählen“ und dann in der 3D-Ansicht auf das Gebäude, in das der Akteur einziehen soll.",
       "agentType": "Art",
       "typeStandard": "Private Einrichtung",
       "typeTrade": "Handelsstützpunkt",
-      "variant": "Variante",
-      "noVariants": "Keine Varianten verfügbar",
+      "variant": "Typ",
+      "noVariants": "Keine Optionen verfügbar",
       "building": "Zielgebäude",
       "pickBuilding": "Gebäude auswählen",
       "picking": "Klicken Sie in der 3D-Ansicht auf ein Gebäude …",

@@ -45,7 +45,7 @@
     "performance": "运行实绩",
     "vehicleCost": "车辆租赁费",
     "noStops": "没有停靠站。",
-    "noVariants": "没有公共交通的变体。",
+    "noVariants": "没有公共交通的类型。",
     "autoPlatformNote": "创建线路后，会在各停靠站位置的轨道两外侧自动建成站台（在街道上则是车行道内紧挨轨道的安全岛）。站台长度根据编组长度确定，无需另行铺设。",
     "stopCountLabel": "已放置的停靠站",
     "waypointCountLabel": "已放置的途经点",

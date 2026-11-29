@@ -76,17 +76,22 @@
       "cancel": "Zrušit"
     },
     "rebuild": {
-      "title": "Změna varianty",
-      "current": "Aktuální varianta",
-      "target": "Cílová varianta",
-      "select": "Vyberte cílovou variantu",
-      "noVariants": "Žádná jiná varianta není k dispozici.",
+      "title": "Změna typu silnice",
+      "current": "Aktuální typ",
+      "target": "Cílový typ",
+      "select": "Vyberte cílový typ",
+      "noVariants": "Žádný jiný typ není k dispozici.",
       "unavailable": "Změnit lze jen liniové stavby v provozu.",
       "confirm": "Zahájit přestavbu",
       "repairNotice": "Probíhá oprava. Zahájením přestavby se oprava zruší.",
       "parcelNotice": "Při zahájení prací se odstraní volné parcely města (počet: {{removed}}) a část se odřízne z dalších parcel (počet: {{shaved}}).",
       "accepted": "Přestavba byla zahájena.",
-      "refreshFailed": "Práce byly přijaty, ale zobrazení se nepodařilo aktualizovat. Otevřete okno znovu."
+      "refreshFailed": "Práce byly přijaty, ale zobrazení se nepodařilo aktualizovat. Otevřete okno znovu.",
+      "inProgress": "Probíhá přestavba na: {{target}}",
+      "cancelButton": "Zrušit přestavbu",
+      "cancelTitle": "Zrušení přestavby",
+      "cancelConfirm": "Opravdu chcete zrušit přestavbu na „{{target}}“? Dosavadní postup se ztratí a vynaložené prostředky se nevrací.",
+      "alreadyInProgress": "Přestavba na „{{target}}“ už probíhá. Chcete-li zvolit jiný typ, zrušte nejprve probíhající práce v panelu detailů trasy."
     },
     "topology": {
       "mergeTitle": "Sloučení liniových staveb",

@@ -76,17 +76,22 @@
       "cancel": "Anulează"
     },
     "rebuild": {
-      "title": "Schimbă varianta",
-      "current": "Varianta actuală",
-      "target": "Varianta nouă",
-      "select": "Alege varianta nouă",
-      "noVariants": "Nu există alte variante disponibile.",
+      "title": "Schimbă tipul de drum",
+      "current": "Tipul actual",
+      "target": "Tipul nou",
+      "select": "Alege tipul nou",
+      "noVariants": "Nu există alte tipuri disponibile.",
       "unavailable": "Se pot schimba doar traseele în funcțiune.",
       "confirm": "Începe lucrările de transformare",
       "repairNotice": "Traseul este în reparație; dacă începi transformarea, reparația se anulează.",
       "parcelNotice": "La începerea lucrărilor se vor elimina parcele libere ale municipalității: {{removed}}, iar alte parcele vor fi micșorate: {{shaved}}.",
       "accepted": "Lucrările de transformare au început.",
-      "refreshFailed": "Lucrarea a fost acceptată, dar afișajul nu a putut fi actualizat. Redeschide fereastra."
+      "refreshFailed": "Lucrarea a fost acceptată, dar afișajul nu a putut fi actualizat. Redeschide fereastra.",
+      "inProgress": "Conversie în curs: {{target}}",
+      "cancelButton": "Anulează conversia",
+      "cancelTitle": "Anulare conversie",
+      "cancelConfirm": "Anulezi conversia la „{{target}}”? Progresul lucrărilor de până acum se va pierde, iar costurile nu vor fi rambursate.",
+      "alreadyInProgress": "Conversia la „{{target}}” este deja în curs. Pentru a alege un alt tip, anulează mai întâi lucrarea curentă din panoul de detalii."
     },
     "topology": {
       "mergeTitle": "Unirea traseelor",

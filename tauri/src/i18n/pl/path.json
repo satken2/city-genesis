@@ -76,17 +76,22 @@
       "cancel": "Anuluj"
     },
     "rebuild": {
-      "title": "Zmiana wariantu",
-      "current": "Obecny wariant",
-      "target": "Wariant docelowy",
-      "select": "Wybierz wariant docelowy",
-      "noVariants": "Brak innych wariantów, na które można zmienić.",
+      "title": "Zmiana typu drogi",
+      "current": "Obecny typ",
+      "target": "Typ docelowy",
+      "select": "Wybierz typ docelowy",
+      "noVariants": "Brak innych typów, na które można zmienić.",
       "unavailable": "Zmieniać można tylko działające trasy infrastruktury.",
       "confirm": "Rozpocznij przebudowę",
       "repairNotice": "Trwa naprawa – rozpoczęcie przebudowy przerwie naprawę.",
       "parcelNotice": "Po rozpoczęciu prac zostaną usunięte puste działki miejskie (liczba: {{removed}}), a części innych działek zostaną odcięte (liczba: {{shaved}}).",
       "accepted": "Rozpoczęto przebudowę.",
-      "refreshFailed": "Prace zostały przyjęte, ale nie udało się odświeżyć widoku. Otwórz okno ponownie."
+      "refreshFailed": "Prace zostały przyjęte, ale nie udało się odświeżyć widoku. Otwórz okno ponownie.",
+      "inProgress": "Trwa przebudowa na: {{target}}",
+      "cancelButton": "Anuluj przebudowę",
+      "cancelTitle": "Anulowanie przebudowy",
+      "cancelConfirm": "Anulować przebudowę na „{{target}}”? Dotychczasowy postęp prac przepadnie, a poniesione koszty nie zostaną zwrócone.",
+      "alreadyInProgress": "Przebudowa na „{{target}}” już trwa. Aby wybrać inny typ, najpierw anuluj obecne prace w panelu szczegółów trasy."
     },
     "topology": {
       "mergeTitle": "Łączenie tras infrastruktury",

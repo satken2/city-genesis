@@ -45,7 +45,7 @@
     "performance": "Dati di esercizio",
     "vehicleCost": "Costo di leasing dei veicoli",
     "noStops": "Nessuna fermata.",
-    "noVariants": "Nessuna variante di trasporto pubblico disponibile.",
+    "noVariants": "Nessun tipo di trasporto pubblico disponibile.",
     "autoPlatformNote": "Quando crei la linea, in corrispondenza di ogni fermata vengono costruite automaticamente banchine su entrambi i lati esterni dei binari (sulle strade diventano isole salvagente nella carreggiata, accanto ai binari). La loro lunghezza segue quella del treno, quindi non serve posarle separatamente.",
     "stopCountLabel": "Fermate posizionate",
     "waypointCountLabel": "Punti di passaggio posizionati",

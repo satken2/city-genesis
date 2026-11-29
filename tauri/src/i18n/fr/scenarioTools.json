@@ -29,12 +29,12 @@
       "other": "autre"
     },
     "agentCreation": {
-      "hint": "Choisissez un type et une variante, appuyez sur « Choisir un bâtiment », puis cliquez sur le bâtiment de destination dans la vue 3D.",
+      "hint": "Choisissez un type et une catégorie, appuyez sur « Choisir un bâtiment », puis cliquez sur le bâtiment de destination dans la vue 3D.",
       "agentType": "Type",
       "typeStandard": "Entreprise privée",
       "typeTrade": "Plateforme d’import-export",
-      "variant": "Variante",
-      "noVariants": "Aucune variante disponible",
+      "variant": "Catégorie",
+      "noVariants": "Aucune option disponible",
       "building": "Bâtiment de destination",
       "pickBuilding": "Choisir un bâtiment",
       "picking": "Cliquez sur un bâtiment dans la vue 3D…",

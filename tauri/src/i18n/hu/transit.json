@@ -45,7 +45,7 @@
     "performance": "Teljesítmény",
     "vehicleCost": "Járműbérleti díj",
     "noStops": "Nincsenek megállók.",
-    "noVariants": "Nincs elérhető tömegközlekedési változat.",
+    "noVariants": "Nincs elérhető tömegközlekedési típus.",
     "autoPlatformNote": "A vonal létrehozásakor minden megállónál automatikusan peron épül a sínek két külső oldalán (utcán a sínek mellett, az úttesten belüli járdaszigetként). A peron hossza a szerelvény hosszához igazodik, így külön nem kell megépíteni.",
     "stopCountLabel": "Elhelyezett megállók",
     "waypointCountLabel": "Elhelyezett köztes pontok",

@@ -35,7 +35,7 @@
     "laborWelfareTitle": "Werk en sociale zekerheid",
     "trafficTitle": "Verkeersregels",
     "speedLimitTitle": "Maximumsnelheden",
-    "speedLimitDescription": "Stel per wegvariant de maximumsnelheid in. Dit geldt ook voor al aangelegde tracés, behalve tracés met een eigen maximumsnelheid.",
+    "speedLimitDescription": "Stel per wegtype de maximumsnelheid in. Dit geldt ook voor al aangelegde tracés, behalve tracés met een eigen maximumsnelheid.",
     "speedUnit": "km/h",
     "unknownType": "Onbekend",
     "buildingRegulationTitle": "Bouwvoorschriften",

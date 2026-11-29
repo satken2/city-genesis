@@ -29,12 +29,12 @@
       "other": "其他"
     },
     "agentCreation": {
-      "hint": "选择种类和变体，按下“选择建筑”，然后在3D视图中点击要入驻的建筑。",
+      "hint": "选择种类和类型，按下“选择建筑”，然后在3D视图中点击要入驻的建筑。",
       "agentType": "种类",
       "typeStandard": "民间设施",
       "typeTrade": "进出口据点",
-      "variant": "变体",
-      "noVariants": "没有可选择的变体",
+      "variant": "类型",
+      "noVariants": "没有可选择的类型",
       "building": "入驻建筑",
       "pickBuilding": "选择建筑",
       "picking": "请在3D视图中点击建筑…",

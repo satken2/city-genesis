@@ -35,7 +35,7 @@
     "laborWelfareTitle": "Muncă și asigurări sociale",
     "trafficTitle": "Reglementări de trafic",
     "speedLimitTitle": "Limite de viteză",
-    "speedLimitDescription": "Setează limita de viteză pentru fiecare variantă de drum. Se aplică și traseelor deja construite, cu excepția celor care au o limită setată individual.",
+    "speedLimitDescription": "Setează limita de viteză pentru fiecare tip de drum. Se aplică și traseelor deja construite, cu excepția celor care au o limită setată individual.",
     "speedUnit": "km/h",
     "unknownType": "Necunoscut",
     "buildingRegulationTitle": "Reglementări de construcție",

@@ -35,7 +35,7 @@
     "laborWelfareTitle": "Munka és szociális ellátás",
     "trafficTitle": "Közlekedési szabályok",
     "speedLimitTitle": "Sebességkorlátok",
-    "speedLimitDescription": "Útváltozatonkénti sebességkorlát beállítása. A már megépült nyomvonalakra is vonatkozik (kivéve az egyedi sebességkorláttal rendelkezőket).",
+    "speedLimitDescription": "Úttípusonkénti sebességkorlát beállítása. A már megépült nyomvonalakra is vonatkozik (kivéve az egyedi sebességkorláttal rendelkezőket).",
     "speedUnit": "km/h",
     "unknownType": "Ismeretlen",
     "buildingRegulationTitle": "Építési szabályozás",

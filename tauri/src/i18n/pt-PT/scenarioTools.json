@@ -29,12 +29,12 @@
       "other": "outro motivo"
     },
     "agentCreation": {
-      "hint": "Escolha o tipo e a variante, carregue em «Escolher edifício» e clique na vista 3D no edifício de destino.",
+      "hint": "Escolha o tipo e a categoria, carregue em «Escolher edifício» e clique na vista 3D no edifício de destino.",
       "agentType": "Tipo",
       "typeStandard": "Estabelecimento privado",
       "typeTrade": "Entreposto comercial",
-      "variant": "Variante",
-      "noVariants": "Não há variantes disponíveis",
+      "variant": "Categoria",
+      "noVariants": "Não há opções disponíveis",
       "building": "Edifício de destino",
       "pickBuilding": "Escolher edifício",
       "picking": "Clique num edifício na vista 3D…",

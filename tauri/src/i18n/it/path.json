@@ -76,17 +76,22 @@
       "cancel": "Annulla"
     },
     "rebuild": {
-      "title": "Cambio di variante",
-      "current": "Variante attuale",
-      "target": "Nuova variante",
-      "select": "Seleziona la nuova variante",
-      "noVariants": "Non ci sono altre varianti disponibili.",
+      "title": "Cambio tipo di strada",
+      "current": "Tipo attuale",
+      "target": "Nuovo tipo",
+      "select": "Seleziona il nuovo tipo",
+      "noVariants": "Non ci sono altri tipi disponibili.",
       "unavailable": "Si possono modificare solo i tracciati attivi.",
       "confirm": "Avvia la conversione",
       "repairNotice": "Il tracciato è in riparazione: avviando la conversione, la riparazione verrà annullata.",
       "parcelNotice": "All'avvio dei lavori verranno rimossi lotti comunali liberi ({{removed}}) e ridotti in parte altri lotti ({{shaved}}).",
       "accepted": "Conversione avviata.",
-      "refreshFailed": "I lavori sono stati accettati, ma non è stato possibile aggiornare la visualizzazione. Riapri la finestra."
+      "refreshFailed": "I lavori sono stati accettati, ma non è stato possibile aggiornare la visualizzazione. Riapri la finestra.",
+      "inProgress": "Conversione in corso: {{target}}",
+      "cancelButton": "Annulla conversione",
+      "cancelTitle": "Annulla conversione",
+      "cancelConfirm": "Annullare la conversione in «{{target}}»? I progressi dei lavori finora ottenuti andranno persi e le spese non saranno rimborsate.",
+      "alreadyInProgress": "La conversione in «{{target}}» è già in corso. Per scegliere un altro tipo, annulla prima i lavori attuali dal pannello dei dettagli."
     },
     "topology": {
       "mergeTitle": "Unione di tracciati",

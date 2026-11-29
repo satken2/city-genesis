@@ -35,7 +35,7 @@
     "laborWelfareTitle": "Trabalho e segurança social",
     "trafficTitle": "Regras de trânsito",
     "speedLimitTitle": "Limites de velocidade",
-    "speedLimitDescription": "Define o limite de velocidade de cada variante de estrada. Os limites aplicam-se também aos traçados já construídos, exceto aos que têm um limite próprio.",
+    "speedLimitDescription": "Define o limite de velocidade de cada tipo de estrada. Os limites aplicam-se também aos traçados já construídos, exceto aos que têm um limite próprio.",
     "speedUnit": "km/h",
     "unknownType": "Desconhecido",
     "buildingRegulationTitle": "Regulamentos de construção",

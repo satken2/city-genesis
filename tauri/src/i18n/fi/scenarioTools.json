@@ -29,12 +29,12 @@
       "other": "muu"
     },
     "agentCreation": {
-      "hint": "Valitse tyyppi ja muunnelma, paina ”Valitse rakennus” ja napsauta sitten kohderakennusta 3D-näkymässä.",
+      "hint": "Valitse tyyppi ja laji, paina ”Valitse rakennus” ja napsauta sitten kohderakennusta 3D-näkymässä.",
       "agentType": "Tyyppi",
       "typeStandard": "Yksityinen yritys",
       "typeTrade": "Tuonti- ja vientikeskus",
-      "variant": "Muunnelma",
-      "noVariants": "Valittavia muunnelmia ei ole",
+      "variant": "Laji",
+      "noVariants": "Valittavia vaihtoehtoja ei ole",
       "building": "Kohderakennus",
       "pickBuilding": "Valitse rakennus",
       "picking": "Napsauta rakennusta 3D-näkymässä…",

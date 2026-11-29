@@ -17,7 +17,7 @@ import { ConstructionInfoCard } from "../common/ConstructionInfoCard";
 import { Money } from "../common/Money";
 import { notifyRoadsChanged } from "../road/roadApi";
 import { buildCategoryVariants, buildablePathMaster } from "./pathBuildCategories";
-import { PATH_REBUILD_CHANGED_EVENT, requestPathRebuild, type PathRebuildEstimate } from "./pathRebuildApi";
+import { isPathRebuilding, PATH_REBUILD_CHANGED_EVENT, requestPathRebuild, type PathRebuildEstimate } from "./pathRebuildApi";
 import { PathVariantCard } from "./PathVariantCard";
 import "./PathRebuildPanel.css";
 
@@ -70,7 +70,11 @@ export function PathRebuildPanel({ apiBaseUrl, initialEntityId, onClose }: Props
     .filter(({ id }) => id !== path.path_variant) : [];
   const current = path && masterData?.paths[path.path_variant];
   const target = selectedVariant != null ? masterData?.paths[selectedVariant] : null;
-  const eligible = path?.status === STATUS_ACTIVE && path.path_type !== PATH_TRANSPORT;
+  const rebuilding = isPathRebuilding(path);
+  const rebuildingName = rebuilding
+    ? masterData?.paths[path!.rebuild_variant!]?.display_name ?? `#${path!.rebuild_variant}`
+    : null;
+  const eligible = path?.status === STATUS_ACTIVE && path.path_type !== PATH_TRANSPORT && !rebuilding;
   // Do not use the previous candidate's estimate for confirmation, even on the render immediately after selection.
   const estimate = preview?.rebuild_variant === selectedVariant ? preview : null;
   const canSubmit = eligible && target && estimate?.affordable && !checking && !saving && !submitted;
@@ -128,7 +132,11 @@ export function PathRebuildPanel({ apiBaseUrl, initialEntityId, onClose }: Props
             {variants.length === 0 && <p>{t("path.rebuild.noVariants")}</p>}
           </section>
         </div>
-        {!eligible && <p role="alert">{t("path.rebuild.unavailable")}</p>}
+        {rebuilding ? (
+          <p role="alert">{t("path.rebuild.alreadyInProgress", { target: rebuildingName })}</p>
+        ) : !eligible && (
+          <p role="alert">{t("path.rebuild.unavailable")}</p>
+        )}
         {path.under_maintenance && <p className="path-rebuild__hint">{t("path.rebuild.repairNotice")}</p>}
         {selectedVariant != null && <ConstructionInfoCard
           estimatedCost={estimate?.estimated_construction_cost ?? null}

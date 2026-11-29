@@ -45,7 +45,7 @@
     "performance": "Provozní výsledky",
     "vehicleCost": "Leasing vozů",
     "noStops": "Žádné zastávky.",
-    "noVariants": "Nejsou k dispozici žádné varianty veřejné dopravy.",
+    "noVariants": "Nejsou k dispozici žádné typy veřejné dopravy.",
     "autoPlatformNote": "Po zřízení linky se u každé zastávky automaticky vytvoří nástupiště po obou vnějších stranách kolejí (na ulici jde o nástupní ostrůvky ve vozovce hned vedle kolejí). Délka nástupišť se řídí délkou soupravy, takže je není nutné stavět zvlášť.",
     "stopCountLabel": "Umístěné zastávky",
     "waypointCountLabel": "Umístěné průjezdní body",

@@ -45,7 +45,7 @@
     "performance": "Wyniki kursowania",
     "vehicleCost": "Koszt leasingu pojazdów",
     "noStops": "Brak przystanków.",
-    "noVariants": "Brak wariantów transportu publicznego.",
+    "noVariants": "Brak typów transportu publicznego.",
     "autoPlatformNote": "Po utworzeniu linii przy każdym przystanku po obu zewnętrznych stronach toru automatycznie powstaną perony (na ulicach będą to wysepki w jezdni tuż obok szyn). Długość peronów zależy od długości pociągu, więc nie trzeba ich budować osobno.",
     "stopCountLabel": "Umieszczone przystanki",
     "waypointCountLabel": "Umieszczone punkty pośrednie",

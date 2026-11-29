@@ -29,12 +29,12 @@
       "other": "jiné"
     },
     "agentCreation": {
-      "hint": "Vyberte druh a variantu, stiskněte „Vybrat budovu“ a pak ve 3D zobrazení klikněte na budovu, do které se má subjekt nastěhovat.",
+      "hint": "Vyberte druh a typ, stiskněte „Vybrat budovu“ a pak ve 3D zobrazení klikněte na budovu, do které se má subjekt nastěhovat.",
       "agentType": "Druh",
       "typeStandard": "Soukromé zařízení",
       "typeTrade": "Obchodní uzel",
-      "variant": "Varianta",
-      "noVariants": "Žádné varianty k výběru",
+      "variant": "Typ",
+      "noVariants": "Žádné možnosti k výběru",
       "building": "Cílová budova",
       "pickBuilding": "Vybrat budovu",
       "picking": "Klikněte na budovu ve 3D zobrazení…",

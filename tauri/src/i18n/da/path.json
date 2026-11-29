@@ -76,17 +76,22 @@
       "cancel": "Annuller"
     },
     "rebuild": {
-      "title": "Skift variant",
-      "current": "Nuværende variant",
-      "target": "Ny variant",
-      "select": "Vælg ny variant",
-      "noVariants": "Der er ingen andre varianter at skifte til.",
+      "title": "Skift vejtype",
+      "current": "Nuværende type",
+      "target": "Ny type",
+      "select": "Vælg ny type",
+      "noVariants": "Der er ingen andre typer at skifte til.",
       "unavailable": "Kun tracéer i drift kan ændres.",
       "confirm": "Start ombygning",
       "repairNotice": "Tracéet er under reparation. Starter du ombygningen, stoppes reparationen.",
       "parcelNotice": "Når arbejdet starter, fjernes {{removed}} ubebyggede kommunale parceller, og {{shaved}} parceller beskæres.",
       "accepted": "Ombygningen er startet.",
-      "refreshFailed": "Arbejdet er godkendt, men visningen kunne ikke opdateres. Åbn vinduet igen."
+      "refreshFailed": "Arbejdet er godkendt, men visningen kunne ikke opdateres. Åbn vinduet igen.",
+      "inProgress": "Omlægges til: {{target}}",
+      "cancelButton": "Annuller omlægning",
+      "cancelTitle": "Annuller omlægning",
+      "cancelConfirm": "Vil du annullere omlægningen til \"{{target}}\"? Al hidtidig fremgang går tabt, og udgifter refunderes ikke.",
+      "alreadyInProgress": "Omlægning til \"{{target}}\" er allerede i gang. Hvis du vil vælge en anden type, skal du først annullere det igangværende arbejde fra rutedetaljepanelet."
     },
     "topology": {
       "mergeTitle": "Sammenlæg tracéer",

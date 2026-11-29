@@ -76,17 +76,22 @@
       "cancel": "キャンセル"
     },
     "rebuild": {
-      "title": "バリアント変更",
-      "current": "現在のバリアント",
-      "target": "変更先のバリアント",
+      "title": "道路の種類を変更",
+      "current": "現在の種類",
+      "target": "変更先の種類",
       "select": "変更先を選択",
-      "noVariants": "変更できる別のバリアントがありません。",
+      "noVariants": "変更できる別の種類がありません。",
       "unavailable": "稼働中のパスのみ変更できます。",
       "confirm": "変更工事を開始",
       "repairNotice": "修繕中のため、変更工事を開始すると修繕は中止されます。",
       "parcelNotice": "工事開始時に市有空き区画を{{removed}}件撤去し、{{shaved}}件の一部を削り取ります。",
       "accepted": "変更工事を開始しました。",
-      "refreshFailed": "工事は受理されましたが、表示の更新に失敗しました。ウィンドウを開き直してください。"
+      "refreshFailed": "工事は受理されましたが、表示の更新に失敗しました。ウィンドウを開き直してください。",
+      "inProgress": "変更工事中：{{target}}",
+      "cancelButton": "変更工事を取り消す",
+      "cancelTitle": "変更工事の取り消し",
+      "cancelConfirm": "「{{target}}」への変更工事を取り消しますか？これまでの工事の進捗は失われ、費用の返金はされません。",
+      "alreadyInProgress": "「{{target}}」への変更工事が進行中です。種類を選び直す場合は、パスの詳細パネルから現在の工事を取り消してください。"
     },
     "topology": {
       "mergeTitle": "パスの結合",

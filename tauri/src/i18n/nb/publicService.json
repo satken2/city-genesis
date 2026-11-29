@@ -35,7 +35,7 @@
     "laborWelfareTitle": "Arbeid og trygd",
     "trafficTitle": "Trafikkregulering",
     "speedLimitTitle": "Fartsgrenser",
-    "speedLimitDescription": "Angi fartsgrensen for hver veivariant. Den gjelder også traseer som allerede er bygd, unntatt dem som har fått en egen fartsgrense.",
+    "speedLimitDescription": "Angi fartsgrensen for hver veitype. Den gjelder også traseer som allerede er bygd, unntatt dem som har fått en egen fartsgrense.",
     "speedUnit": "km/h",
     "unknownType": "Ukjent",
     "buildingRegulationTitle": "Byggeregulering",

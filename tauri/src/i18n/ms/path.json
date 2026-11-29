@@ -76,17 +76,22 @@
       "cancel": "Batal"
     },
     "rebuild": {
-      "title": "Tukar varian",
-      "current": "Varian semasa",
-      "target": "Varian baharu",
-      "select": "Pilih varian baharu",
-      "noVariants": "Tiada varian lain yang boleh dipilih.",
+      "title": "Tukar jenis jalan",
+      "current": "Jenis semasa",
+      "target": "Jenis baharu",
+      "select": "Pilih jenis baharu",
+      "noVariants": "Tiada jenis lain yang boleh dipilih.",
       "unavailable": "Hanya jajaran yang sedang beroperasi boleh ditukar.",
       "confirm": "Mula kerja penukaran",
       "repairNotice": "Jajaran ini sedang dibaiki. Jika kerja penukaran dimulakan, pembaikan akan dibatalkan.",
       "parcelNotice": "Apabila kerja dimulakan, {{removed}} lot kosong milik kerajaan tempatan akan dibuang dan sebahagian daripada {{shaved}} lot akan dipotong.",
       "accepted": "Kerja penukaran telah dimulakan.",
-      "refreshFailed": "Kerja telah diterima, tetapi paparan gagal dikemas kini. Buka semula tetingkap."
+      "refreshFailed": "Kerja telah diterima, tetapi paparan gagal dikemas kini. Buka semula tetingkap.",
+      "inProgress": "Sedang ditukar kepada: {{target}}",
+      "cancelButton": "Batalkan penukaran",
+      "cancelTitle": "Batalkan penukaran",
+      "cancelConfirm": "Batalkan penukaran kepada \"{{target}}\"? Segala kemajuan kerja setakat ini akan hilang dan tiada bayaran balik dibuat.",
+      "alreadyInProgress": "Penukaran kepada \"{{target}}\" sedang dijalankan. Untuk memilih jenis lain, batalkan kerja semasa terlebih dahulu dari panel butiran laluan."
     },
     "topology": {
       "mergeTitle": "Gabung jajaran",

@@ -35,7 +35,7 @@
     "laborWelfareTitle": "Arbeit und soziale Sicherheit",
     "trafficTitle": "Verkehrsregeln",
     "speedLimitTitle": "Tempolimits",
-    "speedLimitDescription": "Legt das Tempolimit für jede Straßenvariante fest. Es gilt auch für bereits gebaute Trassen (außer Trassen mit individuell festgelegtem Tempolimit).",
+    "speedLimitDescription": "Legt das Tempolimit für jeden Straßentyp fest. Es gilt auch für bereits gebaute Trassen (außer Trassen mit individuell festgelegtem Tempolimit).",
     "speedUnit": "km/h",
     "unknownType": "Unbekannt",
     "buildingRegulationTitle": "Bauvorschriften",

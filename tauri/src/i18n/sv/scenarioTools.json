@@ -29,12 +29,12 @@
       "other": "övrigt"
     },
     "agentCreation": {
-      "hint": "Välj typ och variant, tryck på ”Välj byggnad” och klicka sedan på byggnaden som aktören ska flytta in i 3D-vyn.",
+      "hint": "Välj typ och kategori, tryck på ”Välj byggnad” och klicka sedan på byggnaden som aktören ska flytta in i 3D-vyn.",
       "agentType": "Typ",
       "typeStandard": "Privat verksamhet",
       "typeTrade": "Handelsnav",
-      "variant": "Variant",
-      "noVariants": "Inga varianter att välja",
+      "variant": "Kategori",
+      "noVariants": "Inga alternativ att välja",
       "building": "Byggnad att flytta in i",
       "pickBuilding": "Välj byggnad",
       "picking": "Klicka på en byggnad i 3D-vyn…",

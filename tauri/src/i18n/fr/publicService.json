@@ -35,7 +35,7 @@
     "laborWelfareTitle": "Travail et protection sociale",
     "trafficTitle": "Réglementation de la circulation",
     "speedLimitTitle": "Limitations de vitesse",
-    "speedLimitDescription": "Définit la limitation de vitesse de chaque variante de route. Elle s'applique aussi aux voies déjà construites, sauf celles dotées d'une limitation définie individuellement.",
+    "speedLimitDescription": "Définit la limitation de vitesse de chaque type de route. Elle s'applique aussi aux voies déjà construites, sauf celles dotées d'une limitation définie individuellement.",
     "speedUnit": "km/h",
     "unknownType": "Inconnu",
     "buildingRegulationTitle": "Réglementation de construction",

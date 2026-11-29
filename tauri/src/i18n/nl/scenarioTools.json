@@ -29,12 +29,12 @@
       "other": "overig"
     },
     "agentCreation": {
-      "hint": "Kies een type en variant, klik op “Gebouw kiezen” en klik daarna in de 3D-weergave op het gebouw waar de actor in trekt.",
+      "hint": "Kies een type en soort, klik op “Gebouw kiezen” en klik daarna in de 3D-weergave op het gebouw waar de actor in trekt.",
       "agentType": "Type",
       "typeStandard": "Privaat bedrijf",
       "typeTrade": "Handelsknooppunt",
-      "variant": "Variant",
-      "noVariants": "Geen varianten beschikbaar",
+      "variant": "Soort",
+      "noVariants": "Geen opties beschikbaar",
       "building": "Gebouw om in te trekken",
       "pickBuilding": "Gebouw kiezen",
       "picking": "Klik op een gebouw in de 3D-weergave…",

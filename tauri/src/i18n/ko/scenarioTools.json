@@ -29,12 +29,12 @@
       "other": "기타"
     },
     "agentCreation": {
-      "hint": "종별과 바리안트를 고르고 「건물 선택」을 누른 뒤 3D 뷰에서 입주할 건물을 클릭하세요.",
+      "hint": "종별과 종류를 고르고 「건물 선택」을 누른 뒤 3D 뷰에서 입주할 건물을 클릭하세요.",
       "agentType": "종별",
       "typeStandard": "민간 시설",
       "typeTrade": "수출입 거점",
-      "variant": "바리안트",
-      "noVariants": "선택할 수 있는 바리안트가 없습니다",
+      "variant": "종류",
+      "noVariants": "선택할 수 있는 종류가 없습니다",
       "building": "입주할 건물",
       "pickBuilding": "건물 선택",
       "picking": "3D 뷰에서 건물을 클릭하세요…",

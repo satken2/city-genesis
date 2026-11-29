@@ -29,12 +29,12 @@
       "other": "其他"
     },
     "agentCreation": {
-      "hint": "選擇種類與變體，按下「選擇建築」，然後在3D檢視中點擊要進駐的建築。",
+      "hint": "選擇種類與類型，按下「選擇建築」，然後在3D檢視中點擊要進駐的建築。",
       "agentType": "種類",
       "typeStandard": "民間設施",
       "typeTrade": "進出口據點",
-      "variant": "變體",
-      "noVariants": "沒有可選擇的變體",
+      "variant": "類型",
+      "noVariants": "沒有可選擇的類型",
       "building": "進駐建築",
       "pickBuilding": "選擇建築",
       "picking": "請在3D檢視中點擊建築…",

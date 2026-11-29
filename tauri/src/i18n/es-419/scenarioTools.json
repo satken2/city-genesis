@@ -29,12 +29,12 @@
       "other": "otros"
     },
     "agentCreation": {
-      "hint": "Elige un tipo y una variante, pulsa \"Seleccionar edificio\" y luego haz clic en el edificio de destino en la vista 3D.",
+      "hint": "Elige un tipo y una clase, pulsa \"Seleccionar edificio\" y luego haz clic en el edificio de destino en la vista 3D.",
       "agentType": "Tipo",
       "typeStandard": "Negocio privado",
       "typeTrade": "Centro de comercio exterior",
-      "variant": "Variante",
-      "noVariants": "No hay variantes disponibles",
+      "variant": "Clase",
+      "noVariants": "No hay opciones disponibles",
       "building": "Edificio de destino",
       "pickBuilding": "Seleccionar edificio",
       "picking": "Haz clic en un edificio en la vista 3D…",

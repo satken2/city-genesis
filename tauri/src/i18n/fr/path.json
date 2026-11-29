@@ -76,17 +76,22 @@
       "cancel": "Annuler"
     },
     "rebuild": {
-      "title": "Changer de variante",
-      "current": "Variante actuelle",
-      "target": "Nouvelle variante",
-      "select": "Choisir une variante",
-      "noVariants": "Aucune autre variante disponible.",
+      "title": "Changer le type de route",
+      "current": "Type actuel",
+      "target": "Nouveau type",
+      "select": "Choisir un type",
+      "noVariants": "Aucun autre type disponible.",
       "unavailable": "Seules les voies en service peuvent être modifiées.",
       "confirm": "Lancer la transformation",
       "repairNotice": "Le lancement de la transformation annulera la réparation en cours.",
       "parcelNotice": "Au démarrage, {{removed}} parcelles municipales vacantes seront supprimées et {{shaved}} parcelles seront partiellement réduites.",
       "accepted": "Transformation lancée.",
-      "refreshFailed": "Les travaux ont été acceptés, mais l’affichage n’a pas pu être actualisé. Rouvrez la fenêtre."
+      "refreshFailed": "Les travaux ont été acceptés, mais l’affichage n’a pas pu être actualisé. Rouvrez la fenêtre.",
+      "inProgress": "Transformation en cours : {{target}}",
+      "cancelButton": "Annuler la transformation",
+      "cancelTitle": "Annuler la transformation",
+      "cancelConfirm": "Annuler la transformation en « {{target}} » ? L'avancement réalisé jusqu'ici sera perdu et aucun remboursement ne sera effectué.",
+      "alreadyInProgress": "La transformation en « {{target}} » est déjà en cours. Pour choisir un autre type, annulez d'abord les travaux actuels depuis le panneau de détails."
     },
     "topology": {
       "mergeTitle": "Fusion de voies",

@@ -45,7 +45,7 @@
     "performance": "Résultats d'exploitation",
     "vehicleCost": "Coût de location des véhicules",
     "noStops": "Aucun arrêt.",
-    "noVariants": "Aucune variante de transport public disponible.",
+    "noVariants": "Aucun type de transport public disponible.",
     "autoPlatformNote": "À la création de la ligne, des quais sont construits automatiquement à chaque arrêt, juste à l'extérieur des rails de part et d'autre (dans les rues, ce sont des refuges sur la chaussée, le long des rails). Leur longueur suit celle de la rame : inutile de poser des quais séparément.",
     "stopCountLabel": "Arrêts placés",
     "waypointCountLabel": "Points de passage placés",

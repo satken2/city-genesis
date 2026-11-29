@@ -35,7 +35,7 @@
     "laborWelfareTitle": "Praca i zabezpieczenie społeczne",
     "trafficTitle": "Przepisy ruchu drogowego",
     "speedLimitTitle": "Ograniczenia prędkości",
-    "speedLimitDescription": "Ustaw ograniczenie prędkości dla każdego wariantu drogi. Obowiązuje ono także na już wybudowanych trasach (z wyjątkiem tras z indywidualnie ustawionym ograniczeniem).",
+    "speedLimitDescription": "Ustaw ograniczenie prędkości dla każdego typu drogi. Obowiązuje ono także na już wybudowanych trasach (z wyjątkiem tras z indywidualnie ustawionym ograniczeniem).",
     "speedUnit": "km/h",
     "unknownType": "Nieznany",
     "buildingRegulationTitle": "Przepisy budowlane",

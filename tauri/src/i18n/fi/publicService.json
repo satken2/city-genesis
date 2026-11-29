@@ -35,7 +35,7 @@
     "laborWelfareTitle": "Työ ja sosiaaliturva",
     "trafficTitle": "Liikennesäännöt",
     "speedLimitTitle": "Nopeusrajoitukset",
-    "speedLimitDescription": "Aseta nopeusrajoitus kullekin tiemuunnelmalle. Rajoitukset koskevat myös jo rakennettuja väyliä, paitsi niitä, joille on asetettu oma rajoitus.",
+    "speedLimitDescription": "Aseta nopeusrajoitus kullekin tietyypille. Rajoitukset koskevat myös jo rakennettuja väyliä, paitsi niitä, joille on asetettu oma rajoitus.",
     "speedUnit": "km/h",
     "unknownType": "Tuntematon",
     "buildingRegulationTitle": "Rakentamismääräykset",

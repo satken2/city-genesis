@@ -35,7 +35,7 @@
     "laborWelfareTitle": "Buruh dan keselamatan sosial",
     "trafficTitle": "Peraturan lalu lintas",
     "speedLimitTitle": "Had laju",
-    "speedLimitDescription": "Tetapkan had laju bagi setiap varian jalan. Had ini juga digunakan pada jajaran yang sudah dibina, kecuali jajaran yang mempunyai had laju sendiri.",
+    "speedLimitDescription": "Tetapkan had laju bagi setiap jenis jalan. Had ini juga digunakan pada jajaran yang sudah dibina, kecuali jajaran yang mempunyai had laju sendiri.",
     "speedUnit": "km/h",
     "unknownType": "Tidak diketahui",
     "buildingRegulationTitle": "Peraturan bangunan",

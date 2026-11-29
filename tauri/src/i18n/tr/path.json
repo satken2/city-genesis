@@ -76,17 +76,22 @@
       "cancel": "İptal"
     },
     "rebuild": {
-      "title": "Varyantı değiştir",
-      "current": "Mevcut varyant",
-      "target": "Hedef varyant",
-      "select": "Hedef varyantı seçin",
-      "noVariants": "Değiştirilebilecek başka varyant yok.",
+      "title": "Yol türünü değiştir",
+      "current": "Mevcut tür",
+      "target": "Hedef tür",
+      "select": "Hedef türü seçin",
+      "noVariants": "Değiştirilebilecek başka tür yok.",
       "unavailable": "Yalnızca faaliyetteki güzergâhlar değiştirilebilir.",
       "confirm": "Dönüştürme çalışmasını başlat",
       "repairNotice": "Şu anda onarım yapılıyor; dönüştürme çalışmasını başlatırsanız onarım iptal edilir.",
       "parcelNotice": "Çalışma başlarken belediyeye ait {{removed}} boş parsel kaldırılacak ve {{shaved}} parselin bir kısmı kesilecek.",
       "accepted": "Dönüştürme çalışması başlatıldı.",
-      "refreshFailed": "Çalışma kabul edildi, ancak görünüm güncellenemedi. Pencereyi yeniden açın."
+      "refreshFailed": "Çalışma kabul edildi, ancak görünüm güncellenemedi. Pencereyi yeniden açın.",
+      "inProgress": "Dönüşüm sürüyor: {{target}}",
+      "cancelButton": "Dönüşümü iptal et",
+      "cancelTitle": "Dönüşümü iptal et",
+      "cancelConfirm": "\"{{target}}\" türüne dönüşüm iptal edilsin mi? Şimdiye kadarki ilerleme kaybolur ve ücret iadesi yapılmaz.",
+      "alreadyInProgress": "\"{{target}}\" türüne dönüşüm zaten sürüyor. Başka bir tür seçmek için önce yol ayrıntı panelinden mevcut çalışmayı iptal edin."
     },
     "topology": {
       "mergeTitle": "Güzergâhları birleştir",

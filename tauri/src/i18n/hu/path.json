@@ -76,17 +76,22 @@
       "cancel": "Mégse"
     },
     "rebuild": {
-      "title": "Változat módosítása",
-      "current": "Jelenlegi változat",
-      "target": "Új változat",
-      "select": "Válaszd ki az új változatot",
-      "noVariants": "Nincs más választható változat.",
+      "title": "Úttípus módosítása",
+      "current": "Jelenlegi típus",
+      "target": "Új típus",
+      "select": "Válaszd ki az új típust",
+      "noVariants": "Nincs más választható típus.",
       "unavailable": "Csak üzemelő nyomvonal módosítható.",
       "confirm": "Átépítés indítása",
       "repairNotice": "Felújítás van folyamatban: az átépítés indításával a felújítás megszakad.",
       "parcelNotice": "A munka indításakor {{removed}} üres önkormányzati telek megszűnik, {{shaved}} telek pedig részben lecsökken.",
       "accepted": "Az átépítés elkezdődött.",
-      "refreshFailed": "A munkát elfogadtuk, de a megjelenítést nem sikerült frissíteni. Nyisd meg újra az ablakot."
+      "refreshFailed": "A munkát elfogadtuk, de a megjelenítést nem sikerült frissíteni. Nyisd meg újra az ablakot.",
+      "inProgress": "Átalakítás folyamatban: {{target}}",
+      "cancelButton": "Átalakítás visszavonása",
+      "cancelTitle": "Átalakítás visszavonása",
+      "cancelConfirm": "Visszavonod az átalakítást erre: „{{target}}”? Az eddigi előrehaladás elvész, és a költségeket nem térítik vissza.",
+      "alreadyInProgress": "Az átalakítás már folyamatban van erre: „{{target}}”. Másik típus választásához előbb vond vissza a jelenlegi munkát az adatlapról."
     },
     "topology": {
       "mergeTitle": "Nyomvonalak összevonása",

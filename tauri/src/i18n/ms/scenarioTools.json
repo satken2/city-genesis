@@ -29,12 +29,12 @@
       "other": "lain-lain"
     },
     "agentCreation": {
-      "hint": "Pilih jenis dan varian, tekan “Pilih bangunan”, kemudian klik bangunan yang akan dihuni dalam paparan 3D.",
+      "hint": "Pilih jenis dan subjenis, tekan “Pilih bangunan”, kemudian klik bangunan yang akan dihuni dalam paparan 3D.",
       "agentType": "Jenis",
       "typeStandard": "Kemudahan swasta",
       "typeTrade": "Hab perdagangan",
-      "variant": "Varian",
-      "noVariants": "Tiada varian yang boleh dipilih",
+      "variant": "Subjenis",
+      "noVariants": "Tiada pilihan yang tersedia",
       "building": "Bangunan yang akan dihuni",
       "pickBuilding": "Pilih bangunan",
       "picking": "Klik bangunan dalam paparan 3D…",

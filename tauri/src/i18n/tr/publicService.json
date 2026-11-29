@@ -35,7 +35,7 @@
     "laborWelfareTitle": "Çalışma ve sosyal güvenlik",
     "trafficTitle": "Trafik düzenlemeleri",
     "speedLimitTitle": "Hız sınırları",
-    "speedLimitDescription": "Her yol varyantı için hız sınırını belirler. Ayrıca hız sınırı atanmış güzergâhlar hariç, döşenmiş güzergâhlara da uygulanır.",
+    "speedLimitDescription": "Her yol türü için hız sınırını belirler. Ayrıca hız sınırı atanmış güzergâhlar hariç, döşenmiş güzergâhlara da uygulanır.",
     "speedUnit": "km/sa",
     "unknownType": "Bilinmiyor",
     "buildingRegulationTitle": "Yapı yönetmelikleri",

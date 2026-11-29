@@ -35,7 +35,7 @@
     "laborWelfareTitle": "Trabalho e seguridade social",
     "trafficTitle": "Regulamentação de trânsito",
     "speedLimitTitle": "Limites de velocidade",
-    "speedLimitDescription": "Define o limite de velocidade de cada variante de via. Também vale para as vias já implantadas (exceto aquelas com limite de velocidade definido individualmente).",
+    "speedLimitDescription": "Define o limite de velocidade de cada tipo de via. Também vale para as vias já implantadas (exceto aquelas com limite de velocidade definido individualmente).",
     "speedUnit": "km/h",
     "unknownType": "Desconhecido",
     "buildingRegulationTitle": "Normas de construção",
