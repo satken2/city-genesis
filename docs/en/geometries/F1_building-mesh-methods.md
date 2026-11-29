@@ -57,11 +57,9 @@ Around them stand the price sign `site_sign`, the underground tanks' fill covers
 
 ## Huts
 
-Huts (`MODEL_HUTS`) line up many single-story houses on one parcel. The backend does not send the placement, and players cannot edit it. As with gas stations, the whole parcel is the site instead of the footprint.
+Huts (`MODEL_HUTS`) are a cluster of single-story homes on a whole parcel. Unity generates the layout. Lanes (`lane`) lead in from the street. Where a hut fits at its authored size along a lane or the street, its entrance faces that frontage.
 
-Huts stand in rows along the road-facing edge. The number of rows and the number of huts in each row follow from the parcel's depth and frontage so that the huts stretch as little as possible. The parcel's remainder is taken up by the gaps between huts and by stretching each hut, earthen pad included, along its width and depth. Along a slanted edge the huts shrink, and where even a shrunk hut does not fit, the ground stays empty. Every hut faces the road, and a lane `lane` runs between neighboring huts.
-
-The huts use the numbered parts `site_hut1`…, as many as are numbered consecutively from 1, mixed within the parcel. Parts are held as for utility plants: huts are combined into the building mesh, and the distant view places each hut's `_far` with the same placement and stretch. No ground panel is laid; the site shows the terrain.
+A parcel mixes the numbered `site_hut1`… parts. Each hut model includes its household items. The terrain shows through between huts, with patches of weeds on open ground. The distant view places each hut’s `_far` at the same position and orientation.
 
 ## Works whose units connect
 

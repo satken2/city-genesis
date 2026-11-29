@@ -1,197 +1,211 @@
-using System;
 using System.Collections.Generic;
-using NetTopologySuite.Geometries;
 using UnityEngine;
 
-/// <summary>
-/// Placement plan for huts (MODEL_HUTS): huts in rows filling the parcel, which keeps its bare ground.
-/// One rule fills a length with huts along either axis. Of the hut counts, take the one whose huts stretch the least; give each hut
-/// an equal slot; let the gap between pads take up to HutGap of the slot, and stretch the hut for the rest. A length too short for a
-/// hut shrunk to HutShrink stays empty.
-/// Rows lie along the road-facing edge and are counted over the parcel's depth. Along a row, huts fill each stretch where the row has
-/// room for a shrunk hut, aiming at the row's stretch so a hut keeps its proportions where it can. Each hut then takes the depth its
-/// slot has inside the parcel, so an edge slanting across a row shrinks the huts along it and leaves a strip where they no longer fit.
-/// Huts face the road. Lanes run down the middle of the gaps between neighboring huts: those between rows run through, those between
-/// the huts of a row stop half a lane width short of them.
-/// The huts are the numbered parts site_hut1… (as many as are numbered consecutively from 1), drawn per slot by the seed.
-/// Built in local coordinates relative to the road-facing edge (s along the edge, t inward), mirrored left/right by the seed.
-/// </summary>
+/// <summary>Full-parcel housing. All placement uses the normal models' dimensions and the road-facing edge.</summary>
 public static partial class OpenSpaceLayout
 {
-    const double HutGap = 4;      // Widest gap between neighboring huts' pads (m). A hut at the parcel edge keeps half of it there.
-    const double HutShrink = .8;  // Smallest stretch of a hut.
-    const double HutProbe = .25;  // Step (m) along a row when finding where it has room for a hut.
-    const double HutEdge = .01;   // Inset (m) of a slot's sides when testing it against the parcel, so a side lying on the parcel edge does not count as outside.
-
-    struct HutSlot { public double S0, S1, T0, T1; }
-
-    static void Huts(Plan p, uint seed, IReadOnlyDictionary<string, Vector2> sizes)
+    static void Huts(Plan plan, uint seed, IReadOnlyDictionary<string, Vector2> sizes)
     {
-        p.Bare = true;
-        var huts = new List<string>();
-        Vector2 hut = Vector2.zero;
-        for (int n = 1; sizes != null && sizes.TryGetValue("site_hut" + n, out var size); n++) { huts.Add("site_hut" + n); hut = Vector2.Max(hut, size); }
-        if (huts.Count == 0) return;
-        Frame f = FacilityFrame(p, seed);
-        Geometry site = LocalSite(p, f);
-        if (site == null) return;
-        var env = site.EnvelopeInternal;
-        var (rows, rowPitch, rowStretch) = HutFill(env.Height, hut.y, 1);
-        var placed = new List<List<HutSlot>>();
-        int drawn = 0;
-        for (int r = 0; r < rows; r++)
+        plan.Bare = true;
+        var parts = ParkSeries(sizes, "site_hut");
+        if (parts.Count == 0) return;
+
+        Vector2 origin = (plan.Polygon[0] + plan.Polygon[1]) * .5f;
+        Vector2 axis = (plan.Polygon[1] - plan.Polygon[0]).normalized;
+        Vector2 inward = new Vector2(-axis.y, axis.x);
+        Vector2 World(Vector2 v) => origin + axis * v.x + inward * v.y;
+        var site = new Vector2[plan.Polygon.Length];
+        for (int i = 0; i < site.Length; i++)
         {
-            double t0 = env.MinY + r * rowPitch, t1 = t0 + rowPitch;
-            var row = new List<HutSlot>();
-            foreach (var (s0, s1) in HutRuns(site, env, t0, t1, hut.y * HutShrink))
+            Vector2 offset = plan.Polygon[i] - origin;
+            site[i] = new Vector2(Vector2.Dot(offset, axis), Vector2.Dot(offset, inward));
+        }
+        var grid = MakeGrid(site);
+        float halfLane = sizes.TryGetValue("lane", out var lane) ? lane.y * .5f : .6f;
+        var lanes = HutPaths(site, grid, halfLane, seed);
+        var occupied = new List<UnityEngine.Rect>();
+        foreach (var (a, b) in lanes) occupied.Add(HutStrip(a, b, halfLane));
+
+        int roll = 0;
+        float Draw() => Rand(seed, ++roll);
+        bool FitsSite(UnityEngine.Rect r)
+        {
+            foreach (var other in occupied) if (r.Overlaps(other)) return false;
+            return ContainsPolygon(site, HutCorners(r));
+        }
+
+        // Every frontage is straight in this frame. The same fit check works on the public road and both sides of a lane.
+        float Frontage(Vector2 a, Vector2 b, Vector2 front, float gap)
+        {
+            float length = Vector2.Distance(a, b);
+            if (length < 1f) return 0;
+            float lastDoor = 0;
+            Vector2 along = (b - a) / length;
+            float start = Mathf.Min(.1f + .8f * Draw(), length * .025f);
+            string previous = null;
+            for (int attempt = 0; attempt < MaxAxis && start < length && plan.Props.Count < 160; attempt++)
             {
-                var (count, pitch, stretch) = HutFill(s1 - s0, hut.x, rowStretch);
-                for (int i = 0; i < count; i++)
+                int first = Mathf.Min(parts.Count - 1, (int)(Draw() * parts.Count));
+                if (parts[first] == previous) first = (first + 1) % parts.Count;
+                float setback = gap > 0 ? gap + .2f + .55f * Draw() : .18f;
+                float advance = CellSize;
+                for (int k = 0; k < parts.Count; k++)
                 {
-                    var slot = new HutSlot { S0 = s0 + i * pitch, S1 = s0 + (i + 1) * pitch };
-                    if (!HutDepth(site, slot.S0, slot.S1, t0, t1, out slot.T0, out slot.T1)) continue;
-                    double depth = slot.T1 - slot.T0;
-                    if (depth < hut.y * HutShrink) continue;
-                    double across = Math.Max(Math.Min(stretch, depth / hut.y), (depth - HutGap) / hut.y);
-                    string part = huts[Math.Min(huts.Count - 1, (int)(Rand(seed, 100 + drawn++) * huts.Count))];
-                    Vector2 own = sizes[part];
-                    p.Props.Add(new Prop { Part = part, Position = f.World((slot.S0 + slot.S1) * .5, (slot.T0 + slot.T1) * .5), Forward = f.Dir(0, -1),
-                        Scale = new Vector3((float)(stretch * hut.x / own.x), (float)Math.Sqrt(stretch * across), (float)(across * hut.y / own.y)),
-                        Fitted = true, Unit = true });
-                    row.Add(slot);
+                    string part = parts[(first + k) % parts.Count];
+                    Vector2 size = sizes[part];
+                    if (size.x <= 0 || size.y <= 0 || start + size.x > length) continue;
+                    Vector2 center = a + along * (start + size.x * .5f) - front * (setback + size.y * .5f);
+                    Vector2 extent = Mathf.Abs(along.x) > .5f ? size : new Vector2(size.y, size.x);
+                    var rect = new UnityEngine.Rect(center - extent * .5f, extent);
+                    if (!FitsSite(rect)) continue;
+                    occupied.Add(rect);
+                    previous = part;
+                    lastDoor = start + size.x * .5f;
+                    plan.Props.Add(new Prop { Part = part, Position = World(center), Forward = axis * front.x + inward * front.y, Unit = true, Fitted = true });
+                    advance = size.x + .65f + Draw();
+                    break;
                 }
+                start += advance;
             }
-            placed.Add(row);
+            return lastDoor;
         }
-        if (sizes.TryGetValue("lane", out var lane)) HutLanes(p, f, placed, env.MinY, rowPitch, lane.y * .5);
-    }
 
-    /// <summary>
-    /// Fill a length with huts of the given size: the count, the slot pitch, and the huts' stretch, which comes as near target as the
-    /// gap allows. The count whose stretch is nearest target wins, then the one nearest the authored size. No huts when even one
-    /// would shrink below HutShrink.
-    /// </summary>
-    static (int count, double pitch, double stretch) HutFill(double length, double size, double target)
-    {
-        (int count, double pitch, double stretch) best = (0, 0, 0);
-        double bestOff = double.MaxValue, bestSize = double.MaxValue;
-        for (int n = 1; length / n >= size * HutShrink; n++)
+        for (int i = 0; i < lanes.Count; i++)
         {
-            double pitch = length / n, stretch = Math.Max(Math.Min(target, pitch / size), (pitch - HutGap) / size);
-            double off = Math.Round(Math.Abs(Math.Log(stretch / target)), 6), fromSize = Math.Abs(Math.Log(stretch));
-            if (off > bestOff || (off == bestOff && fromSize >= bestSize)) continue;
-            best = (n, pitch, stretch); bestOff = off; bestSize = fromSize;
-        }
-        return best;
-    }
-
-    /// <summary>
-    /// Stretches of the band t0–t1 where some line across it holds at least need of the parcel: probed every HutProbe and
-    /// refined at the ends.
-    /// </summary>
-    static List<(double s0, double s1)> HutRuns(Geometry site, Envelope env, double t0, double t1, double need)
-    {
-        var runs = new List<(double, double)>();
-        bool Open(double s) => HutCross(site, s, t0, t1) >= need;
-        double Edge(double open, double shut)
-        {
-            for (int k = 0; k < 20; k++) { double mid = (open + shut) * .5; if (Open(mid)) open = mid; else shut = mid; }
-            return open;
-        }
-        int steps = Math.Max(1, (int)Math.Ceiling(env.Width / HutProbe));
-        double step = env.Width / steps, start = double.NaN;
-        for (int i = 0; i <= steps; i++)
-        {
-            double s = env.MinX + i * step;
-            bool open = Open(s);
-            if (open && double.IsNaN(start)) start = i == 0 ? s : Edge(s, s - step);
-            if (!open && !double.IsNaN(start)) { runs.Add((start, Edge(s - step, s))); start = double.NaN; }
-        }
-        if (!double.IsNaN(start)) runs.Add((start, env.MaxX));
-        return runs;
-    }
-
-    /// <summary>Longest piece of the parcel on the line across the band t0–t1 at s.</summary>
-    static double HutCross(Geometry site, double s, double t0, double t1)
-    {
-        var crossings = new List<double>();
-        void Ring(LineString ring)
-        {
-            var c = ring.Coordinates;
-            for (int i = 0; i + 1 < c.Length; i++)
-                if ((c[i].X <= s) != (c[i + 1].X <= s)) crossings.Add(c[i].Y + (c[i + 1].Y - c[i].Y) * (s - c[i].X) / (c[i + 1].X - c[i].X));
-        }
-        foreach (var polygon in Polygons(site))
-        {
-            Ring(polygon.ExteriorRing);
-            for (int h = 0; h < polygon.NumInteriorRings; h++) Ring(polygon.GetInteriorRingN(h));
-        }
-        crossings.Sort();
-        double longest = 0;
-        for (int i = 0; i + 1 < crossings.Count; i += 2)
-            longest = Math.Max(longest, Math.Min(crossings[i + 1], t1) - Math.Max(crossings[i], t0));
-        return longest;
-    }
-
-    /// <summary>The longest depth in the band t0–t1 over which the slot's whole width s0–s1 lies in the parcel. False when there is none.</summary>
-    static bool HutDepth(Geometry site, double s0, double s1, double t0, double t1, out double from, out double to)
-    {
-        var blocked = new List<(double lo, double hi)>();
-        foreach (var piece in Polygons(Minus(Rect(s0 + HutEdge, t0, s1 - HutEdge, t1), site)))
-            if (piece.Area > 1e-6) blocked.Add((piece.EnvelopeInternal.MinY, piece.EnvelopeInternal.MaxY));
-        blocked.Sort((a, b) => a.lo.CompareTo(b.lo));
-        from = to = t0;
-        double cursor = t0;
-        foreach (var (lo, hi) in blocked)
-        {
-            if (lo - cursor > to - from) { from = cursor; to = lo; }
-            cursor = Math.Max(cursor, hi);
-        }
-        if (t1 - cursor > to - from) { from = cursor; to = t1; }
-        return to > from;
-    }
-
-    /// <summary>
-    /// Lanes down the gaps between neighboring huts. Between rows, along the row boundary where huts on both sides reach it.
-    /// Between neighboring huts of a row, along their shared slot side over the depth both have, stopping half a lane width short of a lane between rows.
-    /// </summary>
-    static void HutLanes(Plan p, Frame f, List<List<HutSlot>> rows, double front, double rowPitch, double halfWidth)
-    {
-        const double eps = 1e-6;
-        var across = new List<(double t, double s0, double s1)>();
-        for (int r = 0; r + 1 < rows.Count; r++)
-        {
-            double t = front + (r + 1) * rowPitch;
-            var pieces = new List<(double s0, double s1)>();
-            foreach (var lower in rows[r])
-                foreach (var upper in rows[r + 1])
-                {
-                    double s0 = Math.Max(lower.S0, upper.S0), s1 = Math.Min(lower.S1, upper.S1);
-                    if (s1 - s0 > eps && Math.Abs(lower.T1 - t) < eps && Math.Abs(upper.T0 - t) < eps) pieces.Add((s0, s1));
-                }
-            pieces.Sort((a, b) => a.s0.CompareTo(b.s0));
-            for (int i = 0; i < pieces.Count; i++)
+            var (a, b) = lanes[i];
+            Vector2 along = (b - a).normalized;
+            Vector2 facing = new Vector2(-along.y, along.x);
+            float lastDoor = Mathf.Max(Frontage(a, b, facing, halfLane), Frontage(a, b, -facing, halfLane));
+            Vector2 end = b;
+            if (lastDoor > 0 && lastDoor + halfLane < Vector2.Distance(a, b))
             {
-                double s0 = pieces[i].s0, s1 = pieces[i].s1;
-                while (i + 1 < pieces.Count && pieces[i + 1].s0 <= s1 + eps) s1 = Math.Max(s1, pieces[++i].s1);
-                across.Add((t, s0, s1));
-                p.Lanes.Add((f.World(s0, t), f.World(s1, t)));
+                // A blind alley ends at the last entrance. Keep its full length when it serves another lane farther on.
+                Vector2 stop = a + along * (lastDoor + halfLane);
+                var tail = HutStrip(stop, b + along * halfLane, halfLane);
+                bool through = false;
+                for (int j = 0; j < lanes.Count; j++)
+                    if (j != i && tail.Overlaps(occupied[j])) { through = true; break; }
+                if (!through) end = stop;
             }
+            lanes[i] = (a, end);
         }
-        bool Crossed(double s, double t)
+        if (plan.Props.Count == 0)
         {
-            foreach (var lane in across) if (Math.Abs(lane.t - t) < eps && s >= lane.s0 - eps && s <= lane.s1 + eps) return true;
-            return false;
+            occupied.Clear();
+            lanes.Clear();
         }
-        foreach (var row in rows)
-            for (int i = 0; i + 1 < row.Count; i++)
+        for (int i = 0; i < lanes.Count; i++)
+        {
+            var (a, b) = lanes[i];
+            occupied[i] = HutStrip(a, b, halfLane);
+            plan.Lanes.Add((World(a), World(b)));
+        }
+        Frontage(site[0], site[1], Vector2.down, 0f);
+
+        // One inexpensive, instanced clump per accepted sample, with a parcel-wide budget even on very large sites.
+        if (!sizes.TryGetValue("site_shrub1", out var weeds)) return;
+        int tries = Mathf.Min(160, grid.Inside.Length);
+        for (int i = 0; i < tries; i++)
+        {
+            Vector2 at = grid.Point(Draw() * grid.Width, Draw() * grid.Height);
+            float scale = .8f + Draw() * .5f;
+            float diameter = weeds.magnitude * scale;
+            var rect = new UnityEngine.Rect(at - Vector2.one * (diameter * .5f), Vector2.one * diameter);
+            if (!FitsSite(rect)) continue;
+            float angle = Draw() * Mathf.PI * 2;
+            occupied.Add(rect);
+            plan.Props.Add(new Prop { Part = "site_shrub1", Position = World(at), Forward = axis * Mathf.Cos(angle) + inward * Mathf.Sin(angle),
+                Scale = Vector3.one * scale, Fitted = true, NoCollider = true });
+        }
+    }
+
+    static Vector2[] HutCorners(UnityEngine.Rect r) => new[] { r.min, new Vector2(r.xMax, r.yMin), r.max, new Vector2(r.xMin, r.yMax) };
+
+    static UnityEngine.Rect HutStrip(Vector2 a, Vector2 b, float radius)
+    {
+        Vector2 side = Mathf.Abs(b.y - a.y) > Mathf.Abs(b.x - a.x) ? new Vector2(radius, 0) : new Vector2(0, radius);
+        return UnityEngine.Rect.MinMaxRect(Mathf.Min(a.x, b.x) - side.x, Mathf.Min(a.y, b.y) - side.y,
+            Mathf.Max(a.x, b.x) + side.x, Mathf.Max(a.y, b.y) + side.y);
+    }
+
+    // Route once from the street on the shared coarse grid. Nearby destination cells share the entire approach through a narrow neck.
+    static List<(Vector2 a, Vector2 b)> HutPaths(Vector2[] site, Grid g, float halfLane, uint seed)
+    {
+        var paths = new List<(Vector2, Vector2)>();
+        if (g.Entry < 0 || halfLane * 2 > CellSize) return paths;
+        int bands = Mathf.Max(1, Mathf.RoundToInt(g.Width * CellSize / 22f));
+        int rows = Mathf.Max(1, Mathf.RoundToInt(g.Height * CellSize / 22f));
+        float frontage = site[1].x - site[0].x;
+        bool singleSided = g.Width * CellSize < 16;
+        float side = Rand(seed, 0) < .5f ? 0f : 1f;
+        float entryX = singleSided ? Mathf.Lerp(site[0].x + halfLane, site[1].x - halfLane, side) : 0f;
+        if (frontage < 2 * halfLane) return paths;
+        Vector2 street = default, turn = default;
+        int entry = -1;
+        float best = float.PositiveInfinity;
+        for (int i = 0; i < g.Inside.Length; i++)
+        {
+            if (!g.Inside[i]) continue;
+            Vector2 at = g.Center(i);
+            float distance = (at - new Vector2(entryX, 0)).sqrMagnitude;
+            if (distance >= best || at.y <= 0) continue;
+            float x = Mathf.Clamp(at.x, site[0].x + halfLane, site[1].x - halfLane);
+            var mouth = new Vector2(x, 0);
+            var bend = new Vector2(x, at.y);
+            if (!ContainsPolygon(site, HutCorners(HutStrip(mouth, bend, halfLane)))) continue;
+            if (bend != at && !ContainsPolygon(site, HutCorners(HutStrip(bend, at, halfLane)))) continue;
+            entry = i;
+            best = distance;
+            street = mouth;
+            turn = bend;
+        }
+        if (entry < 0) return paths;
+        int[] parent = Flood(g, g.Inside, entry);
+        var goals = new int[bands * rows];
+        var scores = new float[goals.Length];
+        for (int i = 0; i < goals.Length; i++) { goals[i] = -1; scores[i] = float.PositiveInfinity; }
+        for (int i = 0; i < parent.Length; i++)
+        {
+            if (parent[i] < 0) continue;
+            int x = i % g.Width, y = i / g.Width, band = x * bands / g.Width, row = y * rows / g.Height;
+            int group = row * bands + band;
+            float goalX = (band + (singleSided ? side : .5f)) * g.Width / bands;
+            float goalY = (row + 1f) * g.Height / rows - .5f;
+            float score = (new Vector2(x + .5f - goalX, y + .5f - goalY)).sqrMagnitude;
+            if (score < scores[group]) { scores[group] = score; goals[group] = i; }
+        }
+
+        // Coalesce straight runs so a whole row of homes can face one lane even when it passes a junction.
+        var vertical = new bool[parent.Length];
+        var horizontal = new bool[parent.Length];
+        var reached = new bool[parent.Length];
+        reached[entry] = true;
+        foreach (int goal in goals)
+            for (int i = goal; i >= 0 && !reached[i]; i = parent[i])
             {
-                HutSlot a = row[i], b = row[i + 1];
-                if (Math.Abs(a.S1 - b.S0) > eps) continue;
-                double s = a.S1, t0 = Math.Max(a.T0, b.T0), t1 = Math.Min(a.T1, b.T1);
-                if (Crossed(s, t0)) t0 += halfWidth;
-                if (Crossed(s, t1)) t1 -= halfWidth;
-                if (t1 - t0 > eps) p.Lanes.Add((f.World(s, t0), f.World(s, t1)));
+                reached[i] = true;
+                int p = parent[i];
+                if (i % g.Width == p % g.Width) vertical[Mathf.Min(i, p)] = true;
+                else horizontal[Mathf.Min(i, p)] = true;
             }
+        bool straightEntry = g.Center(entry) == turn;
+        for (int i = 0; i < parent.Length; i++)
+        {
+            if (vertical[i])
+            {
+                int end = i;
+                while (vertical[end]) { vertical[end] = false; end += g.Width; }
+                paths.Add((i == entry && straightEntry ? street : g.Center(i), g.Center(end)));
+            }
+            if (horizontal[i])
+            {
+                int end = i;
+                while (horizontal[end]) { horizontal[end] = false; end++; }
+                paths.Add((g.Center(i), g.Center(end)));
+            }
+        }
+        if (!paths.Exists(p => p.Item1 == street)) paths.Add((street, turn));
+        if (!straightEntry) paths.Add((turn, g.Center(entry)));
+        return paths;
     }
 }

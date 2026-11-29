@@ -252,7 +252,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                     if(prop.Unit)BuildingMotionParts.Collect(prefab,prefab.transform,matrix,rotation);
                 }
                 // A car that comes and goes is not part of what a click on the building hits.
-                if(prop.Use>0f)continue;
+                if(prop.Use>0f || prop.NoCollider)continue;
                 var collider=BuildingMeshBuilder.GenerateColliderMesh(rect,Mathf.Max(.1f,b.max.y*prop.Scale.y));
                 if(collider!=null){owned.Add(collider);colliders.Add(new CombineInstance {mesh=collider,transform=Matrix4x4.Translate(new Vector3(0,y+prop.Lift,0))});}
             }

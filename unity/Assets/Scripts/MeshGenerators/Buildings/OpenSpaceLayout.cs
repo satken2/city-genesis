@@ -28,6 +28,7 @@ public static partial class OpenSpaceLayout
         public Vector3 Scale = Vector3.one;  // Along the model's own axes (X width, Y height, Z depth).
         public bool Fitted;        // Placed from the actual model size, so the renderer skips its protrusion recheck.
         public bool Unit;          // A plant's building or equipment, or a civic square's flagpole: always combined into the building mesh. A plant's unit has its own distant model.
+        public bool NoCollider;    // Ground cover is picked through to the parcel collider below it.
         public float Use;          // Drawn only while the building's operation rate (0-1) exceeds this. 0 draws always.
         public Vector2? Ground;    // Where the ground height is read for a part fixed to another unit (that unit's position). Null reads it at Position.
         public float Lift;         // Height of the part's origin above that ground (m), for a part stacked on another.
