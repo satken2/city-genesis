@@ -10,21 +10,21 @@
     "estimatedDuration": "Construction Period",
     "estimatedCost": "Estimated Cost",
     "estimatedMaintenanceCost": "Estimated Upkeep",
-    "revenueRatio": "({{percent}}% of this epoch's revenue)",
+    "revenueRatio": "({{percent}}% of this turn's revenue)",
     "durationDays": "{{value}} days",
     "expectedDuration": "Expected Construction Period",
     "expectedDurationDays": "~{{value}} days",
     "supplyShortageMild": "Construction services are in somewhat short supply in this city. Construction will likely take longer than estimated.",
     "supplyShortageSevere": "The construction industry is not developed in this city, so work will progress only a little at a time.",
-    "budgetRatioNote": "{{percent}}% of next epoch construction budget",
+    "budgetRatioNote": "{{percent}}% of next turn construction budget",
     "availableFunds": "Available funds",
     "insufficientFunds": "Cannot place this order: insufficient funds (short by {{value}})",
     "variantUnaffordable": "Insufficient funds",
-    "constructionCostPerEpoch": "Construction Cost / Epoch",
-    "demolitionCostPerEpoch": "Demolition Cost / Epoch",
+    "constructionCostPerEpoch": "Construction Cost / Turn",
+    "demolitionCostPerEpoch": "Demolition Cost / Turn",
     "remainingConstruction": "Remaining Duration",
     "remainingDemolition": "Remaining Demolition",
-    "remainingEpochs": "~{{n}} epochs"
+    "remainingEpochs": "~{{n}} turns"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "incl. Labor",
     "runningCostMaterial": "incl. Materials",
     "runningCostBudget": "Funded by",
-    "runningCostNote": "Running cost is an estimate per epoch ({{days}} days) at full operation",
-    "runningCostNoteNoDays": "Running cost is an estimate per epoch at full operation",
+    "runningCostNote": "Running cost is an estimate per turn ({{days}} days) at full operation",
+    "runningCostNoteNoDays": "Running cost is an estimate per turn at full operation",
     "unitPeopleValue": "{{value}} people",
     "effectRangeTitle": "Effect Range",
     "effectRangeArea": "Area reached by supply",
@@ -178,7 +178,7 @@
       },
       "river": {
         "name": "River",
-        "note": "A water source defined by its flow (1 unit = 1 m³). The cap is 30 days of withdrawable water and refills every epoch."
+        "note": "A water source defined by its flow (1 unit = 1 m³). The cap is 30 days of withdrawable water and refills every turn."
       },
       "lake": {
         "name": "Lake / reservoir",

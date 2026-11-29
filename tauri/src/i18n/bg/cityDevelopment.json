@@ -54,7 +54,7 @@
       "legendArterial": "Главна улица",
       "legendLane": "Местна улица",
       "legendParcel": "Нови парцели",
-      "suppressLabel": "Не предлагай отново известно време ({{epochs}} епохи)"
+      "suppressLabel": "Не предлагай отново известно време ({{epochs}} хода)"
     }
   }
 }

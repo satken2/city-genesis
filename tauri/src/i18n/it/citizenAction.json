@@ -28,7 +28,7 @@
     },
     "relocate": {
       "label": "Proponi una nuova casa",
-      "message": "Vuoi sfrattare il nucleo familiare di {{name}} dalla sua abitazione attuale?\nNella prossima epoca il nucleo cercherà una nuova casa.",
+      "message": "Vuoi sfrattare il nucleo familiare di {{name}} dalla sua abitazione attuale?\nNel prossimo turno il nucleo cercherà una nuova casa.",
       "confirm": "Sfratta",
       "results": {
         "0": "La famiglia di {{name}} è stata cacciata di casa. I mobili sono ammucchiati sul ciglio della strada.",

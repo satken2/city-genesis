@@ -28,7 +28,7 @@
     },
     "relocate": {
       "label": "Új otthon felajánlása",
-      "message": "Kilakoltatod {{name}} háztartását a jelenlegi otthonából?\nA háztartás a következő korszakban új otthont keres.",
+      "message": "Kilakoltatod {{name}} háztartását a jelenlegi otthonából?\nA háztartás a következő körben új otthont keres.",
       "confirm": "Kilakoltatás",
       "results": {
         "0": "{{name}} családját kitették az otthonából. A bútoraik az út szélén tornyosulnak.",

@@ -28,7 +28,7 @@
     },
     "relocate": {
       "label": "Föreslå ett nytt boende",
-      "message": "Vill du vräka hushållet {{name}} från sitt nuvarande hem?\nHushållet letar efter ett nytt boende nästa epok.",
+      "message": "Vill du vräka hushållet {{name}} från sitt nuvarande hem?\nHushållet letar efter ett nytt boende nästa omgång.",
       "confirm": "Vräk",
       "results": {
         "0": "Familjen {{name}} har blivit utkastad. Möblerna står staplade vid vägkanten.",

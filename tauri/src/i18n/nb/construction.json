@@ -10,21 +10,21 @@
     "estimatedDuration": "Byggetid",
     "estimatedCost": "Anslått kostnad",
     "estimatedMaintenanceCost": "Anslått vedlikehold",
-    "revenueRatio": "({{percent}} % av inntektene denne epoken)",
+    "revenueRatio": "({{percent}} % av inntektene denne runden)",
     "durationDays": "{{value}} dager",
     "expectedDuration": "Forventet byggetid",
     "expectedDurationDays": "ca. {{value}} dager",
     "supplyShortageMild": "Byen har noe for lite byggetjenester. Byggetiden blir trolig lengre enn anslått.",
     "supplyShortageSevere": "Byggebransjen i denne byen er lite utviklet, så arbeidet går bare litt fremover om gangen.",
-    "budgetRatioNote": "{{percent}} % av neste epokes byggebudsjett",
+    "budgetRatioNote": "{{percent}} % av neste rundes byggebudsjett",
     "availableFunds": "Tilgjengelige midler",
     "insufficientFunds": "Kan ikke bestille: ikke nok midler (mangler {{value}})",
     "variantUnaffordable": "Ikke nok midler",
-    "constructionCostPerEpoch": "Byggekostnad per epoke",
-    "demolitionCostPerEpoch": "Rivekostnad per epoke",
+    "constructionCostPerEpoch": "Byggekostnad per runde",
+    "demolitionCostPerEpoch": "Rivekostnad per runde",
     "remainingConstruction": "Gjenstående byggetid",
     "remainingDemolition": "Gjenstående rivetid",
-    "remainingEpochs": "ca. {{n}} epoker"
+    "remainingEpochs": "ca. {{n}} runder"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "herav lønn",
     "runningCostMaterial": "herav råvarer",
     "runningCostBudget": "Finansieres av",
-    "runningCostNote": "Driftskostnaden er anslått per epoke ({{days}} dager) ved full drift",
-    "runningCostNoteNoDays": "Driftskostnaden er anslått per epoke ved full drift",
+    "runningCostNote": "Driftskostnaden er anslått per runde ({{days}} dager) ved full drift",
+    "runningCostNoteNoDays": "Driftskostnaden er anslått per runde ved full drift",
     "unitPeopleValue": "{{value}} pers.",
     "effectRangeTitle": "Virkeområde",
     "effectRangeArea": "Område som nås av tilbudet",
@@ -178,7 +178,7 @@
       },
       "river": {
         "name": "Elv",
-        "note": "En vannkilde bestemt av vannføringen (1 enhet = 1 m³). Taket er 30 dagers uttak, og den fylles helt opp igjen hver epoke."
+        "note": "En vannkilde bestemt av vannføringen (1 enhet = 1 m³). Taket er 30 dagers uttak, og den fylles helt opp igjen hver runde."
       },
       "lake": {
         "name": "Innsjø/demning",

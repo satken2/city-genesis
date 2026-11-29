@@ -73,7 +73,7 @@
       "targetCount": "Số người sau khi áp dụng",
       "currentMajor": "{{count}} người ({{ratio}}%)",
       "ratioSum": "Tổng tỷ lệ: {{ratio}}% (phải bằng 100%)",
-      "applyHelp": "Nhấn “Áp dụng” để thay đổi một lần. Khi giảm tỷ lệ, kỹ năng cũng giảm theo; với người đổi chuyên ngành, các kỹ năng chuyên môn khác cũng được điều chỉnh. Việc chuyển chỗ làm diễn ra ở kỳ tiếp theo.",
+      "applyHelp": "Nhấn “Áp dụng” để thay đổi một lần. Khi giảm tỷ lệ, kỹ năng cũng giảm theo; với người đổi chuyên ngành, các kỹ năng chuyên môn khác cũng được điều chỉnh. Việc chuyển chỗ làm diễn ra ở lượt tiếp theo.",
       "apply": "Áp dụng",
       "applied": "Đã thay đổi kỹ năng của {{count}} người",
       "running": "Đang thực hiện…",

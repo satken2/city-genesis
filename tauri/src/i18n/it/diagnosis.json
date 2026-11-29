@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Ripeti la diagnosi",
-    "note": "Ripercorre le cause del problema a partire dall'ultimo risultato della simulazione. Dopo aver risolto, esegui l'epoca successiva per aggiornare il risultato.",
+    "note": "Ripercorre le cause del problema a partire dall'ultimo risultato della simulazione. Dopo aver risolto, esegui il turno successivo per aggiornare il risultato.",
     "noProblem": {
       "title": "Nessun problema rilevato",
       "description": "Al momento non ci sono problemi da segnalare per questo agente economico."
@@ -47,7 +47,7 @@
       },
       "material_unmet_unknown": {
         "title": "Impossibile individuare la materia prima mancante",
-        "description": "Può succedere, ad esempio, subito dopo un calo della domanda. Controlla il risultato dell'epoca successiva."
+        "description": "Può succedere, ad esempio, subito dopo un calo della domanda. Controlla il risultato del turno successivo."
       },
       "infra_disconnected": {
         "title": "Non collegato alla rete: {{product_name}}",
@@ -107,7 +107,7 @@
       },
       "infra_unexplained": {
         "title": "La rete sembra in buono stato",
-        "description": "Produzione e collegamenti sono sufficienti, quindi la carenza potrebbe essere stata temporanea. Controlla il risultato dell'epoca successiva."
+        "description": "Produzione e collegamenti sono sufficienti, quindi la carenza potrebbe essere stata temporanea. Controlla il risultato del turno successivo."
       },
       "market_no_supplier": {
         "title": "Nessun fornitore di {{product_name}} in città",
@@ -195,7 +195,7 @@
       },
       "transit_unexplained": {
         "title": "I depositi sembrano in buono stato",
-        "description": "Fornitura e collegamenti sono sufficienti, quindi la carenza potrebbe essere stata temporanea. Controlla il risultato dell'epoca successiva."
+        "description": "Fornitura e collegamenti sono sufficienti, quindi la carenza potrebbe essere stata temporanea. Controlla il risultato del turno successivo."
       }
     }
   }

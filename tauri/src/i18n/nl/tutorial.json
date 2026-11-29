@@ -73,7 +73,7 @@
         "title": "Laat de stad zelf groeien",
         "run": "Laten we eerst de tijd laten lopen. Klik één keer op “Starten” in de cockpit.",
         "result": "De tijd is verstreken. Sluit het resultatenvenster nadat je de resultaten hebt bekeken.",
-        "proposal": "Als minder dan 10% van de bebouwbare percelen vrij is, stelt de stad aan het eind van een tijdvak voor om het wegennet uit te breiden. Op de kaart zijn de lijnen nieuwe wegen en de vierkanten de percelen die ontstaan wanneer de wegen zijn opgeleverd. Controleer de geschatte kosten en klik op “OK” om het voorstel goed te keuren.",
+        "proposal": "Als minder dan 10% van de bebouwbare percelen vrij is, stelt de stad aan het eind van een beurt voor om het wegennet uit te breiden. Op de kaart zijn de lijnen nieuwe wegen en de vierkanten de percelen die ontstaan wanneer de wegen zijn opgeleverd. Controleer de geschatte kosten en klik op “OK” om het voorstel goed te keuren.",
         "explain": "Goedgekeurde wegen krijgen de status “Bouw gepland”. Zodra ze klaar zijn, ontstaan er percelen langs de weg en beginnen inwoners en bedrijven te bouwen. Je hoeft niet op een voorstel te wachten: je kunt ook een gebied inkleuren met “Automatische stadsontwikkeling” in het pictogrampaneel om de stad uit te breiden. Laten we nu zelf een weg aanleggen. Klik op “Volgende”."
       },
       "step10": {

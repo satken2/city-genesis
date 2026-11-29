@@ -4415,7 +4415,7 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Parece que as reservas de {{target}} se esgotam daqui a umas {{remaining_epochs}} épocas. E depois?",
+            "0": "Parece que as reservas de {{target}} se esgotam daqui a uns {{remaining_epochs}} turnos. E depois?",
             "1": "Diz-se que {{target}} está quase a chegar ao fim. Presidente, tem um plano B?",
             "2": "Ouvi dizer que já se tirou quase tudo de {{target}}. Os montes até parecem tristes.",
             "3": "Dizem que, a este ritmo, {{target}} não dura muito. Espero que o meu emprego não vá atrás.",

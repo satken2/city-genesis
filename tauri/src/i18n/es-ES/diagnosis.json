@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Volver a diagnosticar",
-    "note": "Rastrea las causas del problema a partir del último resultado de simulación. Tras corregir, ejecuta la siguiente época para actualizar.",
+    "note": "Rastrea las causas del problema a partir del último resultado de simulación. Tras corregir, ejecuta el siguiente turno para actualizar.",
     "noProblem": {
       "title": "No se encontraron problemas",
       "description": "No hay nada que informar sobre este agente por ahora."
@@ -47,7 +47,7 @@
       },
       "material_unmet_unknown": {
         "title": "No se identificó el material faltante",
-        "description": "Puede ocurrir justo después de que baje la demanda. Revisa el resultado de la próxima época."
+        "description": "Puede ocurrir justo después de que baje la demanda. Revisa el resultado del próximo turno."
       },
       "infra_disconnected": {
         "title": "No conectado a la red de {{product_name}}",
@@ -107,7 +107,7 @@
       },
       "infra_unexplained": {
         "title": "La red parece en buen estado",
-        "description": "Producción y conectividad son suficientes; la escasez pudo ser transitoria. Revisa el resultado de la próxima época."
+        "description": "Producción y conectividad son suficientes; la escasez pudo ser transitoria. Revisa el resultado del próximo turno."
       },
       "market_no_supplier": {
         "title": "No hay proveedores de {{product_name}} en la ciudad",
@@ -195,7 +195,7 @@
       },
       "transit_unexplained": {
         "title": "Las cocheras parecen en buen estado",
-        "description": "Oferta y conectividad son suficientes; la escasez pudo ser transitoria. Revisa el resultado de la próxima época."
+        "description": "Oferta y conectividad son suficientes; la escasez pudo ser transitoria. Revisa el resultado del próximo turno."
       }
     }
   }

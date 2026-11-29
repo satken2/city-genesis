@@ -4,7 +4,7 @@
     "empty": "Ingen problemer krever handling akkurat nå",
     "loadFailed": "Kunne ikke hente varsler",
     "types": {
-      "resource_runway": "Ressursen «{{name}}» er etter planen tømt om ca. {{remaining_epochs}} epoker",
+      "resource_runway": "Ressursen «{{name}}» er etter planen tømt om ca. {{remaining_epochs}} runder",
       "resource_depleted": "Ressursen «{{name}}» er tømt",
       "facility_inoperative": "Det offentlige anlegget «{{name}}» er ikke i drift",
       "facility_inoperative_labor": "Det offentlige anlegget «{{name}}» er ikke i drift på grunn av mangel på arbeidskraft",

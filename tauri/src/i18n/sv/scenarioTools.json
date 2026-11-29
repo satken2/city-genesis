@@ -73,7 +73,7 @@
       "targetCount": "Antal efteråt",
       "currentMajor": "{{count}} ({{ratio}} %)",
       "ratioSum": "Summa av andelarna: {{ratio}} % (måste bli 100 %)",
-      "applyHelp": "”Verkställ” ändrar kompetensen en gång. Om en andel sänks kan kompetensen sjunka, och när någon byter specialisering justeras även deras övriga höga kompetenser. Anställningar ändras under nästa epok.",
+      "applyHelp": "”Verkställ” ändrar kompetensen en gång. Om en andel sänks kan kompetensen sjunka, och när någon byter specialisering justeras även deras övriga höga kompetenser. Anställningar ändras under nästa omgång.",
       "apply": "Verkställ",
       "applied": "Kompetensen har ändrats för {{count}} invånare",
       "running": "Kör…",

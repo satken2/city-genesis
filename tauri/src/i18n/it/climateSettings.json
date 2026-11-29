@@ -8,7 +8,7 @@
     "preset": "Preset climatico",
     "current": "Impostazioni attuali",
     "chartHint": "Seleziona una voce nella legenda e trascina in alto o in basso i punti di ogni mese per regolarli.",
-    "averageHint": "Temperatura, precipitazioni e soleggiamento sono medie mensili. I valori effettivi di ogni epoca variano attorno a queste medie.",
+    "averageHint": "Temperatura, precipitazioni e soleggiamento sono medie mensili. I valori effettivi di ogni turno variano attorno a queste medie.",
     "apply": "Applica",
     "chart": "Diagramma termopluviometrico mensile"
   }

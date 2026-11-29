@@ -73,7 +73,7 @@
       "targetCount": "Anzahl nach Anwendung",
       "currentMajor": "{{count}} ({{ratio}} %)",
       "ratioSum": "Summe der Aufteilung: {{ratio}} % (muss 100 % ergeben)",
-      "applyHelp": "„Anwenden“ ändert die Werte einmalig. Wird ein Anteil gesenkt, sinken auch die Qualifikationen; bei Personen, deren Fachgebiet geändert wird, werden zudem die übrigen hohen Qualifikationen angepasst. Arbeitsplatzwechsel erfolgen in der nächsten Epoche.",
+      "applyHelp": "„Anwenden“ ändert die Werte einmalig. Wird ein Anteil gesenkt, sinken auch die Qualifikationen; bei Personen, deren Fachgebiet geändert wird, werden zudem die übrigen hohen Qualifikationen angepasst. Arbeitsplatzwechsel erfolgen in der nächsten Runde.",
       "apply": "Anwenden",
       "applied": "Qualifikationen von {{count}} Einwohnern geändert",
       "running": "Wird ausgeführt …",

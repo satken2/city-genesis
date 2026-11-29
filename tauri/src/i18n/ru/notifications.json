@@ -4,7 +4,7 @@
     "empty": "Сейчас нет проблем, требующих внимания",
     "loadFailed": "Не удалось загрузить уведомления",
     "types": {
-      "resource_runway": "Ресурс «{{name}}» скоро будет исчерпан (осталось эпох: около {{remaining_epochs}})",
+      "resource_runway": "Ресурс «{{name}}» скоро будет исчерпан (осталось ходов: около {{remaining_epochs}})",
       "resource_depleted": "Ресурс «{{name}}» исчерпан",
       "facility_inoperative": "Муниципальный объект «{{name}}» не может работать",
       "facility_inoperative_labor": "Муниципальный объект «{{name}}» не может работать из-за нехватки рабочей силы",

@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Diagnosoi uudelleen",
-    "note": "Jäljittää ongelman syyt vaihe vaiheelta edellisen simulaation tulosten perusteella. Kun olet korjannut ongelman, aja seuraava kausi, niin tulokset päivittyvät.",
+    "note": "Jäljittää ongelman syyt vaihe vaiheelta edellisen simulaation tulosten perusteella. Kun olet korjannut ongelman, aja seuraava vuoro, niin tulokset päivittyvät.",
     "noProblem": {
       "title": "Ongelmia ei löytynyt",
       "description": "Tällä taloustoimijalla ei ole tällä hetkellä raportoitavia ongelmia."
@@ -47,7 +47,7 @@
       },
       "material_unmet_unknown": {
         "title": "Puuttuvaa raaka-ainetta ei voitu tunnistaa",
-        "description": "Näin voi käydä esimerkiksi heti kysynnän pienennyttyä. Tarkista seuraavan kauden tulos."
+        "description": "Näin voi käydä esimerkiksi heti kysynnän pienennyttyä. Tarkista seuraavan vuoron tulos."
       },
       "infra_disconnected": {
         "title": "Ei liitetty verkkoon: {{product_name}}",
@@ -107,7 +107,7 @@
       },
       "infra_unexplained": {
         "title": "Verkko näyttää olevan kunnossa",
-        "description": "Tuotanto ja liitännät riittävät, joten puute saattoi olla tilapäinen. Tarkista seuraavan kauden tulos."
+        "description": "Tuotanto ja liitännät riittävät, joten puute saattoi olla tilapäinen. Tarkista seuraavan vuoron tulos."
       },
       "market_no_supplier": {
         "title": "Kaupungissa ei ole toimittajaa: {{product_name}}",
@@ -195,7 +195,7 @@
       },
       "transit_unexplained": {
         "title": "Varikot näyttävät olevan kunnossa",
-        "description": "Tarjonta ja liitännät riittävät, joten puute saattoi olla tilapäinen. Tarkista seuraavan kauden tulos."
+        "description": "Tarjonta ja liitännät riittävät, joten puute saattoi olla tilapäinen. Tarkista seuraavan vuoron tulos."
       }
     }
   }

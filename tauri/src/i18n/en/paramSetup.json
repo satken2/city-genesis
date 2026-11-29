@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "Equipment Depreciation Rate",
-        "desc": "Rate at which the capital stock from equipment investment depreciates each epoch."
+        "desc": "Rate at which the capital stock from equipment investment depreciates each turn."
       },
       "ELEMENTARY_START_AGE": {
         "label": "Elementary Education Start Age",

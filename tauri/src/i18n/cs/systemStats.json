@@ -2,9 +2,9 @@
   "systemStats": {
     "load": {
       "title": "Zátěž simulace",
-      "heading": "Doba výpočtu poslední epochy (dní: {{days}})",
+      "heading": "Doba výpočtu posledního kola (dní: {{days}})",
       "noData": "Žádná naměřená data",
-      "note": "Při spuštění několika epoch za sebou se zobrazují hodnoty poslední z nich. Počet operací je hrubý odhad počtu kombinací v hlavních porovnáních, odvozený z velikosti města.",
+      "note": "Při spuštění několika kol za sebou se zobrazují hodnoty posledního z nich. Počet operací je hrubý odhad počtu kombinací v hlavních porovnáních, odvozený z velikosti města.",
       "colGroup": "Proces",
       "colTime": "Čas",
       "colWorkload": "Počet operací",
@@ -56,10 +56,10 @@
       "title": "Zjednodušení simulace",
       "intro": "Pro velká města se chystají nastavení, která zjednoduší výpočty. Zatím je nelze měnit.",
       "warning": "Může to ovlivnit herní vyváženost. Změnu nelze vrátit zpět",
-      "irreversible": "Změny způsobené zjednodušením přetrvají i v dalších epochách. Zapnuté zjednodušení nelze vypnout ani zmírnit.",
+      "irreversible": "Změny způsobené zjednodušením přetrvají i v dalších kolech. Zapnuté zjednodušení nelze vypnout ani zmírnit.",
       "undecided": "Neurčeno",
       "candidates": "kandidátů max.",
-      "epochs": "epoch mezi revizemi",
+      "epochs": "kol mezi revizemi",
       "off": "Vypnuto",
       "on": "Zapnuto",
       "goods": {

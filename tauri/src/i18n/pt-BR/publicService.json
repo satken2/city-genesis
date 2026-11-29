@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "Requisitos de qualificação",
     "immigrationSkillHint": "Só são aceitos chefes de domicílio que atendam a pelo menos uma das qualificações (condição OU). Chefes de domicílio imigrantes costumam ter qualificação de 1.0 ou menos",
     "immigrationQuota": "Limite de admissão",
-    "immigrationQuotaUnit": "pessoas / época",
+    "immigrationQuotaUnit": "pessoas / turno",
     "immigrationQuotaHint": "0 = ilimitado",
     "welfareTitle": "Seguridade social",
     "welfareDescription": "Define as políticas de transferência de renda do governo municipal aos domicílios (seguro-desemprego, aposentadoria, pagamento em dinheiro e auxílio de subsistência). Os benefícios são pagos dentro do orçamento de seguridade social e, se a proporção do orçamento for reduzida, diminuem na mesma proporção.",

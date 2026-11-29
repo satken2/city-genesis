@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "Afschrijving bedrijfsmiddelen",
-        "desc": "Percentage waarmee de kapitaalvoorraad uit investeringen elk tijdvak wordt afgeschreven."
+        "desc": "Percentage waarmee de kapitaalvoorraad uit investeringen elke beurt wordt afgeschreven."
       },
       "ELEMENTARY_START_AGE": {
         "label": "Beginleeftijd basisonderwijs",

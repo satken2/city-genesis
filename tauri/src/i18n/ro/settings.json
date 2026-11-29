@@ -56,8 +56,8 @@
       "description": "Card din colțul din dreapta sus al ecranului care afișează pe rând replicile locuitorilor"
     },
     "epochInterval": {
-      "label": "Intervalul dintre epoci",
-      "description": "Cât timp curge timpul, următoarea epocă începe automat la acest interval",
+      "label": "Intervalul dintre ture",
+      "description": "Cât timp curge timpul, următoarea tură începe automat la acest interval",
       "minutes": "{{minutes}} min"
     },
     "language": {

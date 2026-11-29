@@ -28,7 +28,7 @@
     },
     "relocate": {
       "label": "Ehdota uutta kotia",
-      "message": "Häädetäänkö kaupunkilaisen {{name}} kotitalous nykyisestä kodistaan?\nKotitalous etsii uutta kotia seuraavalla kaudella.",
+      "message": "Häädetäänkö kaupunkilaisen {{name}} kotitalous nykyisestä kodistaan?\nKotitalous etsii uutta kotia seuraavalla vuorolla.",
       "confirm": "Häädä",
       "results": {
         "0": "Kaupunkilaisen {{name}} perhe on heitetty ulos kodistaan. Huonekalut on kasattu tien varteen.",

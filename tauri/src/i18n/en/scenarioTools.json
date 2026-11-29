@@ -73,7 +73,7 @@
       "targetCount": "Residents after applying",
       "currentMajor": "{{count}} ({{ratio}}%)",
       "ratioSum": "Total specialty share: {{ratio}}% (must be 100%)",
-      "applyHelp": "Apply changes skills once. Reducing a share can lower skills, and changing a specialty adjusts other high skills. Employment changes during the next epoch.",
+      "applyHelp": "Apply changes skills once. Reducing a share can lower skills, and changing a specialty adjusts other high skills. Employment changes during the next turn.",
       "apply": "Apply",
       "applied": "Updated skills for {{count}} residents",
       "running": "Running…",

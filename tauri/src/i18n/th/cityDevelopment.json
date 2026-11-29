@@ -54,7 +54,7 @@
       "legendArterial": "ถนนสายหลัก",
       "legendLane": "ถนนซอย",
       "legendParcel": "แปลงใหม่",
-      "suppressLabel": "ไม่ต้องแนะนำสักพัก ({{epochs}} รอบ)"
+      "suppressLabel": "ไม่ต้องแนะนำสักพัก ({{epochs}} เทิร์น)"
     }
   }
 }

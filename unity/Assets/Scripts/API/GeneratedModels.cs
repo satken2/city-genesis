@@ -354,6 +354,8 @@ namespace GeneratedModels
         public List<object> center_point;
         /// <summary>Width (m).</summary>
         public float width;
+        /// <summary>Sideways shift (m) of the roadway cross-section from the path line; positive is to the right looking from start to end. The line and its nodes stay in place, so a road widened on one side has a nonzero value.</summary>
+        public float section_offset;
         /// <summary>Noise level.</summary>
         public float noise;
         /// <summary>Utilization rate (traffic volume divided by capacity).</summary>
@@ -485,6 +487,8 @@ namespace GeneratedModels
         public List<object> center_point;
         /// <summary>Width (m).</summary>
         public float width;
+        /// <summary>Sideways shift (m) of the roadway cross-section from the path line; positive is to the right looking from start to end. The line and its nodes stay in place, so a road widened on one side has a nonzero value.</summary>
+        public float section_offset;
         /// <summary>Physical path length (m).</summary>
         public float length;
         /// <summary>Streetlight type (0 = none, 1 = standard). Saved for each road.</summary>

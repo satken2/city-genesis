@@ -2,9 +2,9 @@
   "systemStats": {
     "load": {
       "title": "Simuleringsbelastning",
-      "heading": "Beregningstid for siste epoke ({{days}} dager)",
+      "heading": "Beregningstid for siste runde ({{days}} dager)",
       "noData": "Ingen måledata",
-      "note": "Når flere epoker kjøres etter hverandre, vises verdien for den siste. Antall operasjoner er et grovt anslag over antall kombinasjoner i de viktigste sammenligningene, basert på byens størrelse.",
+      "note": "Når flere runder kjøres etter hverandre, vises verdien for den siste. Antall operasjoner er et grovt anslag over antall kombinasjoner i de viktigste sammenligningene, basert på byens størrelse.",
       "colGroup": "Prosess",
       "colTime": "Tid",
       "colWorkload": "Operasjoner",
@@ -56,10 +56,10 @@
       "title": "Forenkling av simuleringen",
       "intro": "Det kommer innstillinger som forenkler beregningene for store byer. Foreløpig kan de ikke endres.",
       "warning": "Dette kan påvirke spillbalansen. Det kan ikke angres.",
-      "irreversible": "Endringer som skyldes forenkling, blir værende i senere epoker. En forenkling som er slått på, kan ikke slås av eller reduseres.",
+      "irreversible": "Endringer som skyldes forenkling, blir værende i senere runder. En forenkling som er slått på, kan ikke slås av eller reduseres.",
       "undecided": "Ikke avgjort",
       "candidates": "kandidater maks.",
-      "epochs": "epoker mellom hver vurdering",
+      "epochs": "runder mellom hver vurdering",
       "off": "Av",
       "on": "På",
       "goods": {

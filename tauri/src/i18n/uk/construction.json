@@ -10,21 +10,21 @@
     "estimatedDuration": "Термін будівництва",
     "estimatedCost": "Орієнтовна вартість",
     "estimatedMaintenanceCost": "Орієнтовні витрати на утримання",
-    "revenueRatio": "({{percent}}% доходу цієї епохи)",
+    "revenueRatio": "({{percent}}% доходу цього ходу)",
     "durationDays": "{{value}} дн.",
     "expectedDuration": "Очікуваний термін будівництва",
     "expectedDurationDays": "~{{value}} дн.",
     "supplyShortageMild": "У місті дещо бракує будівельних послуг. Ймовірно, будівництво триватиме довше, ніж розраховано.",
     "supplyShortageSevere": "Будівельна галузь у місті не розвинена, тому роботи просуваються дуже повільно.",
-    "budgetRatioNote": "{{percent}}% будівельного бюджету наступної епохи",
+    "budgetRatioNote": "{{percent}}% будівельного бюджету наступного ходу",
     "availableFunds": "Доступні кошти",
     "insufficientFunds": "Недостатньо коштів для замовлення (бракує {{value}})",
     "variantUnaffordable": "Бракує коштів",
-    "constructionCostPerEpoch": "Вартість будівництва за епоху",
-    "demolitionCostPerEpoch": "Вартість знесення за епоху",
+    "constructionCostPerEpoch": "Вартість будівництва за хід",
+    "demolitionCostPerEpoch": "Вартість знесення за хід",
     "remainingConstruction": "До завершення будівництва",
     "remainingDemolition": "До завершення знесення",
-    "remainingEpochs": "Епох: ~{{n}}"
+    "remainingEpochs": "Ходів: ~{{n}}"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "зокрема оплата праці",
     "runningCostMaterial": "зокрема сировина",
     "runningCostBudget": "Джерело фінансування",
-    "runningCostNote": "Експлуатаційні витрати — орієнтовна сума за одну епоху ({{days}} дн.) за повного завантаження",
-    "runningCostNoteNoDays": "Експлуатаційні витрати — орієнтовна сума за одну епоху за повного завантаження",
+    "runningCostNote": "Експлуатаційні витрати — орієнтовна сума за один хід ({{days}} дн.) за повного завантаження",
+    "runningCostNoteNoDays": "Експлуатаційні витрати — орієнтовна сума за один хід за повного завантаження",
     "unitPeopleValue": "Осіб: {{value}}",
     "effectRangeTitle": "Зона дії",
     "effectRangeArea": "Зона постачання",
@@ -178,7 +178,7 @@
       },
       "river": {
         "name": "Річка",
-        "note": "Джерело води, що залежить від витрати річки (1 одиниця = 1 м³). Максимум — обсяг води, який можна забрати за 30 днів; щоепохи запас повністю відновлюється."
+        "note": "Джерело води, що залежить від витрати річки (1 одиниця = 1 м³). Максимум — обсяг води, який можна забрати за 30 днів; кожного ходу запас повністю відновлюється."
       },
       "lake": {
         "name": "Озеро / водосховище",

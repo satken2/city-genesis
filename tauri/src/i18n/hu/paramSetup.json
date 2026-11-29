@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "Eszközök értékcsökkenési rátája",
-        "desc": "A beruházásokból származó tőkeállomány korszakonkénti értékcsökkenési rátája."
+        "desc": "A beruházásokból származó tőkeállomány körönkénti értékcsökkenési rátája."
       },
       "ELEMENTARY_START_AGE": {
         "label": "Alapfokú oktatás kezdőkora",

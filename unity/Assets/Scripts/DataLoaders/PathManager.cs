@@ -1475,6 +1475,7 @@ public partial class PathManager : BaseApiDataManager
         pathStartSidewalkSetbacks.Clear();
         pathEndSidewalkSetbacks.Clear();
         pathSegmentsByPathId.Clear();
+        rebuildPreviewOriginal = rebuildPreviewStandIn = null;
         pathIdsByCell.Clear();
         pathCellsById.Clear();
         pathCellsVersion.Clear();
@@ -2667,6 +2668,7 @@ public partial class PathManager : BaseApiDataManager
         visual.navigationGuideOnly = IsNavigationGuide(path);
         visual.SetStatus(status);
         visual.SetFilterHidden(ObjectVisibilityFilter.IsHidden(InputObjectType.PATH, path.path_id));
+        if (ReferenceEquals(path, rebuildPreviewStandIn)) visual.SetPreview(PathPreviewLook.Material);
 
         SavePathToCache(path);
         RegisterPathCells(path);
@@ -2723,12 +2725,9 @@ public partial class PathManager : BaseApiDataManager
         if (path.curved || hasWaypoints)
         {
             List<Vector3> curvePoints = CalculatePathPoints(path);
-            if (curvePoints.Count >= 2)
-            {
-                points = DecimatePolyline(curvePoints, FAR_SAMPLE_INTERVAL);
-            }
+            if (curvePoints.Count >= 2) return DecimatePolyline(curvePoints, FAR_SAMPLE_INTERVAL);
         }
-        return points;
+        return PathSectionOffset.Apply(path, points);
     }
 
     /// <summary>
@@ -4577,7 +4576,8 @@ public partial class PathManager : BaseApiDataManager
     /// </summary>
     private List<Vector3> ComputeUntrimmedPathPoints(PathSummary path)
     {
-        List<Vector3> points = ComputeDesignedPathPoints(path);
+        // The roadway is drawn on the line shifted by its cross-section offset; heights stay those of the line because the section is level.
+        List<Vector3> points = PathSectionOffset.Apply(path, ComputeDesignedPathPoints(path));
         if (points == null || points.Count < 2 || !RoadAdjacency.IsRamp(path)) return points;
         var neighbors = GetAdjacentRoadNeighbors(path);
         if (neighbors.Count == 0) return points;
@@ -4914,6 +4914,8 @@ public partial class PathManager : BaseApiDataManager
         visualModeObject.ignoreSelfRenderer = true;
         visualModeObject.navigationGuideOnly = IsNavigationGuide(path);
         visualModeObject.InitializeMaterials();
+
+        if (ReferenceEquals(path, rebuildPreviewStandIn)) visualModeObject.SetPreview(PathPreviewLook.Material);
 
         var stats = pathGO.AddComponent<VisualPathStats>();
         stats.InitFrom(path);
@@ -6270,6 +6272,54 @@ public partial class PathManager : BaseApiDataManager
         }
 
         return defaultBackendWidth;
+    }
+
+    // Rebuild preview: the received record and the stand-in drawn in its place (null when no preview is shown).
+    private PathSummary rebuildPreviewOriginal;
+    private PathSummary rebuildPreviewStandIn;
+
+    /// <summary>
+    /// While the rebuild window is open, draw the path as the chosen variant and cross-section shift in the road-preview look.
+    /// The stand-in goes through the normal pipeline, so the junctions at both ends are rebuilt around it, and it replaces
+    /// the record in the city cache so LOD redraws keep it until ClearRebuildPreview.
+    /// </summary>
+    public void ShowRebuildPreview(int pathId, int variant, float sectionOffset)
+    {
+        ClearRebuildPreview();
+        var master = MasterDataStore.Instance?.GetPathMaster(variant);
+        if (master == null || !pathDataCache.TryGetValue(pathId, out PathSummary original) || original == null) return;
+        var standIn = (PathSummary)MemberwiseCloneMethod.Invoke(original, null);
+        standIn.path_variant = variant;
+        standIn.width = master.width;
+        standIn.section_offset = sectionOffset;
+        standIn.version = original.version + 1;
+        rebuildPreviewOriginal = original;
+        rebuildPreviewStandIn = standIn;
+        DrawInPlace(standIn);
+    }
+
+    /// <summary>
+    /// Put the received record back and redraw. A newer record that arrived meanwhile has already replaced the stand-in;
+    /// it is redrawn as is (without the preview look). A path no longer loaded is only restored in the city cache.
+    /// </summary>
+    public void ClearRebuildPreview()
+    {
+        if (rebuildPreviewOriginal == null) return;
+        PathSummary original = rebuildPreviewOriginal, standIn = rebuildPreviewStandIn;
+        rebuildPreviewOriginal = rebuildPreviewStandIn = null;
+        if (!pathDataCache.TryGetValue(original.path_id, out PathSummary current) || current == null)
+        {
+            if (original is ConstructionPathSummary record) CityDataCache.Ensure().ReplacePath(record);
+            return;
+        }
+        DrawInPlace(ReferenceEquals(current, standIn) ? original : current);
+    }
+
+    /// <summary>Forced rebuild advances the geometry revision, so a pooled stand-in object is never reused for real data of the same version.</summary>
+    private void DrawInPlace(PathSummary path)
+    {
+        if (path is ConstructionPathSummary record) CityDataCache.Ensure().ReplacePath(record);
+        CreateOrUpdatePath(path, forceRebuild: true);
     }
 
     /// <summary>Refetch one path in the list form (the same form the city cache holds) and redraw it.</summary>

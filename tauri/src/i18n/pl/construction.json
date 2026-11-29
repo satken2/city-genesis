@@ -10,21 +10,21 @@
     "estimatedDuration": "Czas budowy",
     "estimatedCost": "Szacowany koszt",
     "estimatedMaintenanceCost": "Szacowany koszt utrzymania",
-    "revenueRatio": "({{percent}}% przychodów w tej epoce)",
+    "revenueRatio": "({{percent}}% przychodów w tej turze)",
     "durationDays": "{{value}} dni",
     "expectedDuration": "Przewidywany czas budowy",
     "expectedDurationDays": "ok. {{value}} dni",
     "supplyShortageMild": "Podaż usług budowlanych w mieście jest nieco niewystarczająca. Budowa prawdopodobnie potrwa dłużej, niż szacowano.",
     "supplyShortageSevere": "Branża budowlana w tym mieście nie jest rozwinięta, więc prace będą postępować bardzo powoli.",
-    "budgetRatioNote": "{{percent}}% budżetu budowlanego na następną epokę",
+    "budgetRatioNote": "{{percent}}% budżetu budowlanego na następną turę",
     "availableFunds": "Dostępne środki",
     "insufficientFunds": "Nie można złożyć zamówienia z powodu braku środków (brakuje {{value}})",
     "variantUnaffordable": "Brak środków",
-    "constructionCostPerEpoch": "Koszt budowy na epokę",
-    "demolitionCostPerEpoch": "Koszt rozbiórki na epokę",
+    "constructionCostPerEpoch": "Koszt budowy na turę",
+    "demolitionCostPerEpoch": "Koszt rozbiórki na turę",
     "remainingConstruction": "Pozostały czas budowy",
     "remainingDemolition": "Pozostały czas rozbiórki",
-    "remainingEpochs": "ok. {{n}} epok"
+    "remainingEpochs": "ok. {{n}} tur"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "w tym płace",
     "runningCostMaterial": "w tym surowce",
     "runningCostBudget": "Finansowane z budżetu",
-    "runningCostNote": "Koszty bieżące to szacunek na jedną epokę ({{days}} dni) przy pełnym wykorzystaniu",
-    "runningCostNoteNoDays": "Koszty bieżące to szacunek na jedną epokę przy pełnym wykorzystaniu",
+    "runningCostNote": "Koszty bieżące to szacunek na jedną turę ({{days}} dni) przy pełnym wykorzystaniu",
+    "runningCostNoteNoDays": "Koszty bieżące to szacunek na jedną turę przy pełnym wykorzystaniu",
     "unitPeopleValue": "{{value}} os.",
     "effectRangeTitle": "Zasięg działania",
     "effectRangeArea": "Obszar, do którego docierają dostawy",
@@ -178,7 +178,7 @@
       },
       "river": {
         "name": "Rzeka",
-        "note": "Źródło wody zależne od przepływu (1 jednostka = 1 m³). Limit to ilość wody możliwa do pobrania w ciągu 30 dni; w każdej epoce uzupełnia się do pełna."
+        "note": "Źródło wody zależne od przepływu (1 jednostka = 1 m³). Limit to ilość wody możliwa do pobrania w ciągu 30 dni; w każdej turze uzupełnia się do pełna."
       },
       "lake": {
         "name": "Jezioro / zbiornik zaporowy",

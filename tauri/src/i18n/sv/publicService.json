@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "Kompetenskrav",
     "immigrationSkillHint": "Endast hushållsföreståndare som uppfyller minst ett av kompetenskraven tas emot (ELLER-villkor). Invandrande hushållsföreståndare har normalt kompetens 1,0 eller lägre",
     "immigrationQuota": "Max antal mottagna",
-    "immigrationQuotaUnit": "personer / epok",
+    "immigrationQuotaUnit": "personer / omgång",
     "immigrationQuotaHint": "0 = obegränsat",
     "welfareTitle": "Social trygghet",
     "welfareDescription": "Ställ in stadens kontantstöd till hushållen (arbetslöshetsersättning, pension, kontantutbetalning och försörjningsstöd). Stöden betalas inom budgeten för social trygghet och sänks proportionellt om budgetandelen minskas.",

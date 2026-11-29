@@ -20,11 +20,11 @@
     "availableFunds": "Fondos disponibles",
     "insufficientFunds": "No se puede realizar el pedido: fondos insuficientes (faltan {{value}})",
     "variantUnaffordable": "Fondos insuficientes",
-    "constructionCostPerEpoch": "Costo de obra por época",
-    "demolitionCostPerEpoch": "Costo de demolición por época",
+    "constructionCostPerEpoch": "Costo de obra por turno",
+    "demolitionCostPerEpoch": "Costo de demolición por turno",
     "remainingConstruction": "Plazo de obra restante",
     "remainingDemolition": "Plazo de demolición restante",
-    "remainingEpochs": "aprox. {{n}} épocas"
+    "remainingEpochs": "aprox. {{n}} turnos"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "incl. mano de obra",
     "runningCostMaterial": "incl. materias primas",
     "runningCostBudget": "Financiado por",
-    "runningCostNote": "El costo de operación es una estimación por época ({{days}} días) a plena operación",
-    "runningCostNoteNoDays": "El costo de operación es una estimación por época a plena operación",
+    "runningCostNote": "El costo de operación es una estimación por turno ({{days}} días) a plena operación",
+    "runningCostNoteNoDays": "El costo de operación es una estimación por turno a plena operación",
     "unitPeopleValue": "{{value}} personas",
     "effectRangeTitle": "Área de influencia",
     "effectRangeArea": "Zona a la que llega el suministro",
@@ -178,7 +178,7 @@
       },
       "river": {
         "name": "Río",
-        "note": "Fuente de agua definida por su caudal (1 unidad = 1 m³). El tope equivale a 30 días de agua captable y se rellena en cada época."
+        "note": "Fuente de agua definida por su caudal (1 unidad = 1 m³). El tope equivale a 30 días de agua captable y se rellena en cada turno."
       },
       "lake": {
         "name": "Lago / embalse",

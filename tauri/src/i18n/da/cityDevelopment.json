@@ -54,7 +54,7 @@
       "legendArterial": "Hovedvej",
       "legendLane": "Lokalgade",
       "legendParcel": "Nye grunde",
-      "suppressLabel": "Foreslå ikke igen i et stykke tid ({{epochs}} epoker)"
+      "suppressLabel": "Foreslå ikke igen i et stykke tid ({{epochs}} runder)"
     }
   }
 }

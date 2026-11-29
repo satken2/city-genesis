@@ -28,7 +28,7 @@
     },
     "relocate": {
       "label": "Sugerir un nuevo hogar",
-      "message": "¿Desalojar al hogar de {{name}} de su vivienda actual?\nBuscará una nueva vivienda en el próximo período.",
+      "message": "¿Desalojar al hogar de {{name}} de su vivienda actual?\nBuscará una nueva vivienda en el próximo turno.",
       "confirm": "Desalojar",
       "results": {
         "0": "La familia de {{name}} fue echada de su casa. Sus muebles están apilados junto a la calle.",

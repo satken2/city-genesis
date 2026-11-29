@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "技能要求",
     "immigrationSkillHint": "仅允许满足其中任一技能的户主（OR条件）。移民户主的技能通常在1.0以下",
     "immigrationQuota": "接收人数上限",
-    "immigrationQuotaUnit": "人 / 纪元",
+    "immigrationQuotaUnit": "人 / 回合",
     "immigrationQuotaHint": "0 = 无限制",
     "welfareTitle": "社会保障",
     "welfareDescription": "设置市政府向家庭发放现金补助（失业救济、养老金、现金发放、生活救助）的政策。补助在社会保障预算范围内支付，降低预算比例时按同一比例缩减。",

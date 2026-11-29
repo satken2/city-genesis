@@ -2,9 +2,9 @@
   "systemStats": {
     "load": {
       "title": "Beban simulasi",
-      "heading": "Waktu komputasi siklus terakhir ({{days}} hari)",
+      "heading": "Waktu komputasi giliran terakhir ({{days}} hari)",
       "noData": "Tidak ada data pengukuran",
-      "note": "Jika beberapa siklus dijalankan berturut-turut, nilai yang ditampilkan adalah siklus terakhir. Jumlah proses adalah perkiraan kasar jumlah kombinasi perbandingan utama berdasarkan skala kota.",
+      "note": "Jika beberapa giliran dijalankan berturut-turut, nilai yang ditampilkan adalah giliran terakhir. Jumlah proses adalah perkiraan kasar jumlah kombinasi perbandingan utama berdasarkan skala kota.",
       "colGroup": "Proses",
       "colTime": "Waktu",
       "colWorkload": "Jumlah proses",
@@ -56,10 +56,10 @@
       "title": "Aproksimasi simulasi",
       "intro": "Pengaturan untuk menyederhanakan perhitungan bagi kota berskala besar akan ditambahkan. Saat ini belum dapat diubah.",
       "warning": "Dapat memengaruhi keseimbangan permainan. Tidak dapat dikembalikan",
-      "irreversible": "Perubahan akibat aproksimasi akan tetap ada di siklus-siklus berikutnya. Aproksimasi yang telah diaktifkan tidak dapat dinonaktifkan atau diturunkan tingkatnya.",
+      "irreversible": "Perubahan akibat aproksimasi akan tetap ada di giliran-giliran berikutnya. Aproksimasi yang telah diaktifkan tidak dapat dinonaktifkan atau diturunkan tingkatnya.",
       "undecided": "Belum ditentukan",
       "candidates": "kandidat maks.",
-      "epochs": "siklus sekali",
+      "epochs": "giliran sekali",
       "off": "Mati",
       "on": "Nyala",
       "goods": {

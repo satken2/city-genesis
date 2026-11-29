@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Diagnostisera igen",
-    "note": "Spårar orsakerna till problemet steg för steg utifrån det senaste simuleringsresultatet. När du har åtgärdat det uppdateras resultatet när du kör nästa epok.",
+    "note": "Spårar orsakerna till problemet steg för steg utifrån det senaste simuleringsresultatet. När du har åtgärdat det uppdateras resultatet när du kör nästa omgång.",
     "noProblem": {
       "title": "Inga problem hittades",
       "description": "Det finns för närvarande inga problem att rapportera för den här ekonomiska aktören."
@@ -47,7 +47,7 @@
       },
       "material_unmet_unknown": {
         "title": "Det gick inte att avgöra vilken råvara som saknades",
-        "description": "Det kan hända t.ex. direkt efter att efterfrågan har minskat. Se resultatet för nästa epok."
+        "description": "Det kan hända t.ex. direkt efter att efterfrågan har minskat. Se resultatet för nästa omgång."
       },
       "infra_disconnected": {
         "title": "Inte ansluten till nätet för {{product_name}}",
@@ -107,7 +107,7 @@
       },
       "infra_unexplained": {
         "title": "Nätet ser ut att fungera normalt",
-        "description": "Både produktion och anslutningar räcker, så bristen kan ha varit tillfällig. Se resultatet för nästa epok."
+        "description": "Både produktion och anslutningar räcker, så bristen kan ha varit tillfällig. Se resultatet för nästa omgång."
       },
       "market_no_supplier": {
         "title": "Det finns ingen leverantör av {{product_name}} i staden",
@@ -195,7 +195,7 @@
       },
       "transit_unexplained": {
         "title": "Depåerna ser ut att fungera normalt",
-        "description": "Både leveranser och anslutningar räcker, så bristen kan ha varit tillfällig. Se resultatet för nästa epok."
+        "description": "Både leveranser och anslutningar räcker, så bristen kan ha varit tillfällig. Se resultatet för nästa omgång."
       }
     }
   }

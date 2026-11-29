@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Kennzahlen",
     "problems": {
-      "resource_runway": "Die Ressource „{{name}}“ wird in etwa {{remaining_epochs}} Epochen erschöpft sein",
+      "resource_runway": "Die Ressource „{{name}}“ wird in etwa {{remaining_epochs}} Runden erschöpft sein",
       "resource_depleted": "Die Ressource „{{name}}“ ist erschöpft",
       "facility_inoperative": "Die öffentliche Einrichtung „{{name}}“ kann nicht betrieben werden",
       "facility_inoperative_labor": "Die öffentliche Einrichtung „{{name}}“ kann wegen Arbeitskräftemangels nicht betrieben werden",

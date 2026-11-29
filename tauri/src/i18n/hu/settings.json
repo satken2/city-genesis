@@ -56,8 +56,8 @@
       "description": "A képernyő jobb felső sarkában a lakosok megszólalásait sorban megjelenítő kártya"
     },
     "epochInterval": {
-      "label": "Korszakok közötti idő",
-      "description": "Amíg az idő halad, a következő korszak ennyi idő után automatikusan elindul",
+      "label": "Körök közötti idő",
+      "description": "Amíg az idő halad, a következő kör ennyi idő után automatikusan elindul",
       "minutes": "{{minutes}} perc"
     },
     "language": {

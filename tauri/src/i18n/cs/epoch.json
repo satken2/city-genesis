@@ -2,17 +2,17 @@
   "epochConfirm": {
     "currentDate": "Aktuální datum",
     "afterDate": "Datum po spuštění",
-    "epochCount": "Počet epoch",
-    "message": "Dokončit práci v tomto tahu a posunout čas?",
+    "epochCount": "Počet kol",
+    "message": "Dokončit práci v tomto kole a posunout čas?",
     "yes": "Ano",
     "no": "Ne",
     "executing": "Probíhá simulace…",
-    "errorSteamLimit": "Ověření přes Steam se nepodařilo potvrdit, další epochy proto nelze spustit. (Bez ověření lze hrát do počtu obyvatel {{limit}}.)",
-    "errorAlreadyRunning": "Již probíhá jiná epocha. Zkuste to znovu, až skončí.",
-    "errorFailed": "Epochu se nepodařilo spustit: {{reason}}"
+    "errorSteamLimit": "Ověření přes Steam se nepodařilo potvrdit, další kola proto nelze spustit. (Bez ověření lze hrát do počtu obyvatel {{limit}}.)",
+    "errorAlreadyRunning": "Již probíhá jiné kolo. Zkuste to znovu, až skončí.",
+    "errorFailed": "Kolo se nepodařilo spustit: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "(počet epoch: {{count}})",
+    "epochCountSuffix": "(počet kol: {{count}})",
     "sectionConstruction": "Stav výstavby",
     "kindPath": "Silnice",
     "kindBuilding": "Zařízení",
@@ -30,7 +30,7 @@
       "locked": "Uzamčeno",
       "failed": "Nesplněno"
     },
-    "trendHint": "Trend za poslední epochy ({{count}}): {{trend}}",
+    "trendHint": "Trend za poslední kola ({{count}}): {{trend}}",
     "trend": {
       "up": "Roste",
       "flat": "Beze změny",
@@ -56,7 +56,7 @@
     "counter": "{{step}} ({{index}}/{{count}})",
     "steps": {
       "route": "Mapování dopravní sítě",
-      "prepare": "Příprava tohoto období",
+      "prepare": "Příprava tohoto kola",
       "transit": "Zajišťování veřejné dopravy",
       "market": "Obchodování se zbožím",
       "production": "Výroba a spotřeba",
@@ -69,7 +69,7 @@
       "relocate": "Stěhování domácností",
       "construction": "Výstavba budov",
       "finance": "Vypořádání financí",
-      "plan": "Plánování dalšího období",
+      "plan": "Plánování dalšího kola",
       "incident": "Zásahy u požárů a nehod",
       "finalize": "Sestavování statistik"
     }

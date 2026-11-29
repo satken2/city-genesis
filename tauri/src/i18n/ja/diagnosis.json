@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "再診断",
-    "note": "前回のシミュレーション結果をもとに、問題の原因を順にたどります。対処後は次のエポックを実行すると結果が更新されます。",
+    "note": "前回のシミュレーション結果をもとに、問題の原因を順にたどります。対処後は次のターンを実行すると結果が更新されます。",
     "noProblem": {
       "title": "問題は見つかりませんでした",
       "description": "現在この経済主体に報告すべき不調はありません。"
@@ -21,7 +21,7 @@
       "producer_ref": { "title": "供給元の施設", "description": "" },
       "material_shortage": { "title": "原材料を調達できていません", "description": "必要な原材料の一部が届かず、生産が計画を下回っています。" },
       "material_unmet": { "title": "{{product_name}}の不足", "description": "必要量 {{demand}} に対して受け取れたのは {{received}}({{ratio}}%)です。" },
-      "material_unmet_unknown": { "title": "不足した原材料を特定できませんでした", "description": "直近の需要が縮小した直後などに起きます。次のエポックの結果を確認してください。" },
+      "material_unmet_unknown": { "title": "不足した原材料を特定できませんでした", "description": "直近の需要が縮小した直後などに起きます。次のターンの結果を確認してください。" },
       "infra_disconnected": { "title": "{{product_name}}の網に接続されていません", "description": "" },
       "infra_no_terminal": { "title": "接続端子がない", "description": "この施設には{{product_name}}の接続端子ノードがない" },
       "infra_terminal_unconnected": { "title": "接続端子にパスが1本も繋がっていない", "description": "" },
@@ -36,7 +36,7 @@
       "infra_tap_missing": { "title": "生産施設側の網と接続されていない", "description": "" },
       "infra_generation_shortage": { "title": "{{product_name}}の生産量が不足している", "description": "この網の生産量 {{supply}} に対して需要は {{demand}}(生産施設 {{producers}}か所)" },
       "infra_transmission_bottleneck": { "title": "網の容量が不足している", "description": "{{count}}本のパスが容量いっぱいまで使われている" },
-      "infra_unexplained": { "title": "網の状態は正常に見えます", "description": "生産量・接続とも足りているため、一時的な不足だった可能性があります。次のエポックの結果を確認してください。" },
+      "infra_unexplained": { "title": "網の状態は正常に見えます", "description": "生産量・接続とも足りているため、一時的な不足だった可能性があります。次のターンの結果を確認してください。" },
       "market_no_supplier": { "title": "{{product_name}}の供給者が都市にいない", "description": "国内に稼働中の生産者がなく、輸入もされていない" },
       "market_supply_insufficient": { "title": "{{product_name}}の供給が需要に届いていない", "description": "供給 {{supply}} に対して都市全体の注文は {{demand}}(生産者 {{producers}}・輸入拠点 {{hubs}})" },
       "market_unmatched": { "title": "{{product_name}}を市場で調達できませんでした", "description": "都市全体では供給 {{supply}} が注文 {{demand}} を満たしていますが、この施設には届きませんでした。距離・価格が原因の可能性があります。" },
@@ -58,7 +58,7 @@
       "transit_depots_unconnected": { "title": "車両基地が走行網に接続されていません", "description": "{{count}}か所の車両基地はどれも線路・街路に繋がっていません。鉄道の場合は本線から基地の接続端子へ引き込み線を敷いてください。" },
       "transit_depot_other_network": { "title": "車両基地が別の走行網にあります", "description": "{{count}}か所の車両基地は、この路線とつながっていない別の線路網に接続されています。線路でつなぐか、この網に基地を建設してください。" },
       "transit_vehicle_insufficient": { "title": "車両の生産量が不足しています", "description": "この走行網の車両基地({{depots}}か所)の供給 {{supply}} 両に対して、路線の必要数は {{demand}} 両です。" },
-      "transit_unexplained": { "title": "車両基地の状態は正常に見えます", "description": "供給・接続とも足りているため、一時的な不足だった可能性があります。次のエポックの結果を確認してください。" }
+      "transit_unexplained": { "title": "車両基地の状態は正常に見えます", "description": "供給・接続とも足りているため、一時的な不足だった可能性があります。次のターンの結果を確認してください。" }
     }
   }
 }

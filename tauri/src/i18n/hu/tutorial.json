@@ -73,7 +73,7 @@
         "title": "Hadd nőjön a város magától",
         "run": "Először léptessük az időt. Nyomd meg egyszer a műszerfalon az „Indítás” gombot.",
         "result": "Telt az idő. Miután átnézted az eredményeket, zárd be az eredményablakot.",
-        "proposal": "Ha a beépíthető telkeknek kevesebb mint 10%-a szabad, a város a korszak végén javasolja az úthálózat bővítését. A térképen a vonalak az új utak, a négyzetek pedig az utak elkészültekor létrejövő telkek. Ellenőrizd a becsült költséget, majd az „OK” gombbal hagyd jóvá a javaslatot.",
+        "proposal": "Ha a beépíthető telkeknek kevesebb mint 10%-a szabad, a város a kör végén javasolja az úthálózat bővítését. A térképen a vonalak az új utak, a négyzetek pedig az utak elkészültekor létrejövő telkek. Ellenőrizd a becsült költséget, majd az „OK” gombbal hagyd jóvá a javaslatot.",
         "explain": "A jóváhagyott utak „Építés tervezve” állapotba kerülnek. Amikor elkészülnek, mentük telkek jönnek létre, és a lakók meg a vállalatok elkezdenek építkezni. Nem kell javaslatra várnod: az ikonpanel „Automatikus városfejlesztés” funkciójával egy területet befestve is bővítheted a várost. Most saját kezűleg építünk utat. Nyomd meg a „Tovább” gombot."
       },
       "step10": {

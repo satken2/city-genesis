@@ -54,7 +54,7 @@
       "legendArterial": "Arterial road",
       "legendLane": "Local street",
       "legendParcel": "New parcels",
-      "suppressLabel": "Don't suggest again for a while ({{epochs}} epochs)"
+      "suppressLabel": "Don't suggest again for a while ({{epochs}} turns)"
     }
   }
 }

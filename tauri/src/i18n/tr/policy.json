@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Göstergeler",
     "problems": {
-      "resource_runway": "“{{name}}” kaynağı yaklaşık {{remaining_epochs}} dönem sonra tükenecek",
+      "resource_runway": "“{{name}}” kaynağı yaklaşık {{remaining_epochs}} tur sonra tükenecek",
       "resource_depleted": "“{{name}}” kaynağı tükendi",
       "facility_inoperative": "“{{name}}” adlı kamu tesisi faaliyet gösteremiyor",
       "facility_inoperative_labor": "“{{name}}” adlı kamu tesisi iş gücü yetersizliği nedeniyle faaliyet gösteremiyor",

@@ -28,7 +28,7 @@
     },
     "relocate": {
       "label": "Proposer un nouveau logement",
-      "message": "Déloger le ménage de {{name}} de son logement actuel ?\nIl cherchera un nouveau logement à la prochaine période.",
+      "message": "Déloger le ménage de {{name}} de son logement actuel ?\nIl cherchera un nouveau logement au prochain tour.",
       "confirm": "Déloger",
       "results": {
         "0": "La famille de {{name}} a été mise à la porte. Ses meubles sont empilés au bord de la rue.",

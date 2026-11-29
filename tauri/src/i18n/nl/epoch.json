@@ -2,17 +2,17 @@
   "epochConfirm": {
     "currentDate": "Huidige datum",
     "afterDate": "Datum na uitvoering",
-    "epochCount": "Aantal tijdvakken",
+    "epochCount": "Aantal beurten",
     "message": "Het werk voor deze beurt afronden en de tijd vooruitzetten?",
     "yes": "Ja",
     "no": "Nee",
     "executing": "Simulatie loopt…",
-    "errorSteamLimit": "De verificatie via Steam kon niet worden bevestigd, dus je kunt geen tijdvakken meer uitvoeren. (Zonder verificatie kun je spelen tot een bevolking van {{limit}}.)",
-    "errorAlreadyRunning": "Er wordt al een ander tijdvak uitgevoerd. Probeer het opnieuw als dat klaar is.",
-    "errorFailed": "Tijdvak uitvoeren mislukt: {{reason}}"
+    "errorSteamLimit": "De verificatie via Steam kon niet worden bevestigd, dus je kunt geen beurten meer uitvoeren. (Zonder verificatie kun je spelen tot een bevolking van {{limit}}.)",
+    "errorAlreadyRunning": "Er wordt al een andere beurt uitgevoerd. Probeer het opnieuw als die klaar is.",
+    "errorFailed": "Beurt uitvoeren mislukt: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "(tijdvakken: {{count}})",
+    "epochCountSuffix": "(beurten: {{count}})",
     "sectionConstruction": "Bouwvoortgang",
     "kindPath": "Weg",
     "kindBuilding": "Voorziening",
@@ -30,7 +30,7 @@
       "locked": "Vergrendeld",
       "failed": "Mislukt"
     },
-    "trendHint": "Trend over de laatste {{count}} tijdvakken: {{trend}}",
+    "trendHint": "Trend over de laatste {{count}} beurten: {{trend}}",
     "trend": {
       "up": "Stijgend",
       "flat": "Stabiel",
@@ -56,7 +56,7 @@
     "counter": "{{step}} ({{index}}/{{count}})",
     "steps": {
       "route": "Vervoersnetwerk in kaart brengen",
-      "prepare": "Deze periode voorbereiden",
+      "prepare": "Deze beurt voorbereiden",
       "transit": "Openbaar vervoer regelen",
       "market": "Goederen verhandelen",
       "production": "Produceren en consumeren",
@@ -69,7 +69,7 @@
       "relocate": "Huishoudens verhuizen",
       "construction": "Gebouwen bouwen",
       "finance": "Geldstromen verwerken",
-      "plan": "Volgende periode plannen",
+      "plan": "Volgende beurt plannen",
       "incident": "Branden en ongevallen afhandelen",
       "finalize": "Statistieken samenstellen"
     }

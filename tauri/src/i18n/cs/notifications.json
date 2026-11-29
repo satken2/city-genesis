@@ -4,7 +4,7 @@
     "empty": "Momentálně nejsou žádné problémy, které by vyžadovaly pozornost",
     "loadFailed": "Oznámení se nepodařilo načíst",
     "types": {
-      "resource_runway": "Surovina „{{name}}“ se podle odhadu brzy vyčerpá (zbývající epochy: cca {{remaining_epochs}})",
+      "resource_runway": "Surovina „{{name}}“ se podle odhadu brzy vyčerpá (zbývající kola: cca {{remaining_epochs}})",
       "resource_depleted": "Surovina „{{name}}“ je vyčerpána",
       "facility_inoperative": "Veřejné zařízení „{{name}}“ není v provozu",
       "facility_inoperative_labor": "Veřejné zařízení „{{name}}“ není v provozu kvůli nedostatku pracovníků",

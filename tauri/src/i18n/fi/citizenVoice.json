@@ -4415,7 +4415,7 @@
         },
         "resource_runway": {
           "0": {
-            "0": "{{target}} ehtyy kuulemma noin {{remaining_epochs}} kauden päästä. Mitä sitten?",
+            "0": "{{target}} ehtyy kuulemma noin {{remaining_epochs}} vuoron päästä. Mitä sitten?",
             "1": "Huhutaan, että {{target}} on kohta tyhjä. Pormestari, onko varasuunnitelmaa?",
             "2": "Kuulin, että {{target}} on kaivettu lähes tyhjiin. Kukkulat näyttävät nyt aika yksinäisiltä.",
             "3": "Sanotaan, ettei {{target}} kestä kauan tällä tahdilla. Toivottavasti työpaikkani ei lähde samalla.",

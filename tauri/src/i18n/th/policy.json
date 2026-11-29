@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "ตัวชี้วัด",
     "problems": {
-      "resource_runway": "ทรัพยากร “{{name}}” จะหมดในอีกประมาณ {{remaining_epochs}} รอบ",
+      "resource_runway": "ทรัพยากร “{{name}}” จะหมดในอีกประมาณ {{remaining_epochs}} เทิร์น",
       "resource_depleted": "ทรัพยากร “{{name}}” หมดแล้ว",
       "facility_inoperative": "อาคารสาธารณะ “{{name}}” ดำเนินงานไม่ได้",
       "facility_inoperative_labor": "อาคารสาธารณะ “{{name}}” ดำเนินงานไม่ได้เพราะขาดแรงงาน",

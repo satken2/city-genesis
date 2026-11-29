@@ -451,7 +451,7 @@ export function PublicFacilityPanel({
       {isConstructing && (
         <div className="agent-detail-grid">
           <span className="agent-detail-label">
-            {t("agent.constructionCostPerEpoch", "1エポックの建設コスト")}
+            {t("agent.constructionCostPerEpoch", "1ターンの建設コスト")}
           </span>
           <span className="agent-detail-value">
             {constructionCostPerEpoch != null
@@ -464,7 +464,7 @@ export function PublicFacilityPanel({
           <span className="agent-detail-value">
             {remainingEpochs != null
               ? t("agent.remainingEpochs", {
-                  defaultValue: "約{{n}}エポック",
+                  defaultValue: "約{{n}}ターン",
                   n: Math.ceil(remainingEpochs),
                 })
               : "—"}

@@ -54,7 +54,7 @@
       "legendArterial": "Κεντρική αρτηρία",
       "legendLane": "Τοπικός δρόμος",
       "legendParcel": "Νέα οικόπεδα",
-      "suppressLabel": "Να μην προταθεί ξανά για λίγο ({{epochs}} περίοδοι)"
+      "suppressLabel": "Να μην προταθεί ξανά για λίγο ({{epochs}} γύροι)"
     }
   }
 }

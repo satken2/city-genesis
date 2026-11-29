@@ -1247,6 +1247,23 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
             // Also notify the closing panel to clear its section editing display and hint bar
             // guidance (it remains mounted while hidden and has no other way to detect closing).
             let _ = app.emit_to(label, "road:panel_closing", json!({}));
+        } else if wt == "path_rebuild" {
+            // When the rebuild panel closes, put the previewed road back and clear its interference
+            // highlights. The window only hides awaiting reuse, so React unmount cleanup does not run.
+            let _ = ipc::send_ui_action(
+                state,
+                wt.clone(),
+                None,
+                "path_rebuild:clear_preview".to_string(),
+                json!({}),
+            );
+            let _ = ipc::send_ui_action(
+                state,
+                wt.clone(),
+                None,
+                "world:clear_highlights".to_string(),
+                json!({ "source": "path_rebuild" }),
+            );
         } else if wt == "path_detail" {
             // When the path detail panel closes, clear interference highlights for
             // paths awaiting construction. The window only hides awaiting reuse and

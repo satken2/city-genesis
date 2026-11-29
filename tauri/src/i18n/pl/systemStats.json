@@ -2,9 +2,9 @@
   "systemStats": {
     "load": {
       "title": "Obciążenie symulacji",
-      "heading": "Czas obliczeń ostatniej epoki (dni: {{days}})",
+      "heading": "Czas obliczeń ostatniej tury (dni: {{days}})",
       "noData": "Brak danych pomiarowych",
-      "note": "Gdy kilka epok jest wykonywanych po kolei, pokazywane są wartości ostatniej z nich. Liczba operacji to orientacyjne oszacowanie liczby kombinacji w głównych porównaniach na podstawie wielkości miasta.",
+      "note": "Gdy kilka tur jest wykonywanych po kolei, pokazywane są wartości ostatniej z nich. Liczba operacji to orientacyjne oszacowanie liczby kombinacji w głównych porównaniach na podstawie wielkości miasta.",
       "colGroup": "Proces",
       "colTime": "Czas",
       "colWorkload": "Liczba operacji",
@@ -56,10 +56,10 @@
       "title": "Przybliżenia symulacji",
       "intro": "Planowane jest dodanie ustawień upraszczających obliczenia dla dużych miast. Obecnie nie można ich zmieniać.",
       "warning": "Może to wpłynąć na balans gry. Nie można tego cofnąć",
-      "irreversible": "Zmiany wynikające z przybliżeń pozostają także w kolejnych epokach. Włączonego przybliżenia nie można wyłączyć ani zmniejszyć jego stopnia.",
+      "irreversible": "Zmiany wynikające z przybliżeń pozostają także w kolejnych turach. Włączonego przybliżenia nie można wyłączyć ani zmniejszyć jego stopnia.",
       "undecided": "Do ustalenia",
       "candidates": "kandydatów maks.",
-      "epochs": "epok między przeglądami",
+      "epochs": "tur między przeglądami",
       "off": "Wył.",
       "on": "Wł.",
       "goods": {

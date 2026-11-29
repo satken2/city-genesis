@@ -54,7 +54,7 @@
       "legendArterial": "Đường trục chính",
       "legendLane": "Đường nhánh",
       "legendParcel": "Lô đất mới",
-      "suppressLabel": "Tạm thời không đề xuất nữa ({{epochs}} chu kỳ)"
+      "suppressLabel": "Tạm thời không đề xuất nữa ({{epochs}} lượt)"
     }
   }
 }

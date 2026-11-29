@@ -73,7 +73,7 @@
       "targetCount": "Pessoas após aplicar",
       "currentMajor": "{{count}} ({{ratio}}%)",
       "ratioSum": "Soma da divisão: {{ratio}}% (deve ser 100%)",
-      "applyHelp": "“Aplicar” faz a alteração uma única vez. Ao reduzir uma proporção, as qualificações também diminuem; para quem mudou de especialidade, as demais qualificações avançadas também são ajustadas. As mudanças de emprego acontecem na próxima época.",
+      "applyHelp": "“Aplicar” faz a alteração uma única vez. Ao reduzir uma proporção, as qualificações também diminuem; para quem mudou de especialidade, as demais qualificações avançadas também são ajustadas. As mudanças de emprego acontecem no próximo turno.",
       "apply": "Aplicar",
       "applied": "Qualificação alterada para {{count}} pessoas",
       "running": "Executando…",

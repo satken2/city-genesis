@@ -56,8 +56,8 @@
       "description": "Ekranın sağ üstünde vatandaşların sözlerini sırayla gösteren karttır"
     },
     "epochInterval": {
-      "label": "Dönem aralığı",
-      "description": "Zaman akarken bir sonraki dönem bu aralıkla otomatik olarak başlar",
+      "label": "Tur aralığı",
+      "description": "Zaman akarken bir sonraki tur bu aralıkla otomatik olarak başlar",
       "minutes": "{{minutes}} dk"
     },
     "language": {

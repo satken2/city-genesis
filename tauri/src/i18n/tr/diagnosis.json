@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Yeniden teşhis et",
-    "note": "Son simülasyon sonucuna göre sorunun nedenlerini adım adım izler. Sorunu giderdikten sonra bir sonraki dönemi çalıştırdığınızda sonuç güncellenir.",
+    "note": "Son simülasyon sonucuna göre sorunun nedenlerini adım adım izler. Sorunu giderdikten sonra bir sonraki turu çalıştırdığınızda sonuç güncellenir.",
     "noProblem": {
       "title": "Sorun bulunamadı",
       "description": "Şu anda bu ekonomik aktör için bildirilecek bir sorun yok."
@@ -47,7 +47,7 @@
       },
       "material_unmet_unknown": {
         "title": "Eksik hammadde belirlenemedi",
-        "description": "Bu durum, örneğin talep yeni azaldığında ortaya çıkabilir. Bir sonraki dönemin sonucunu kontrol edin."
+        "description": "Bu durum, örneğin talep yeni azaldığında ortaya çıkabilir. Bir sonraki turun sonucunu kontrol edin."
       },
       "infra_disconnected": {
         "title": "{{product_name}} ağına bağlı değil",
@@ -107,7 +107,7 @@
       },
       "infra_unexplained": {
         "title": "Ağın durumu normal görünüyor",
-        "description": "Üretim ve bağlantı yeterli olduğundan yetersizlik geçici olabilir. Bir sonraki dönemin sonucunu kontrol edin."
+        "description": "Üretim ve bağlantı yeterli olduğundan yetersizlik geçici olabilir. Bir sonraki turun sonucunu kontrol edin."
       },
       "market_no_supplier": {
         "title": "Şehirde {{product_name}} tedarikçisi yok",
@@ -195,7 +195,7 @@
       },
       "transit_unexplained": {
         "title": "Depoların durumu normal görünüyor",
-        "description": "Arz ve bağlantı yeterli olduğundan yetersizlik geçici olabilir. Bir sonraki dönemin sonucunu kontrol edin."
+        "description": "Arz ve bağlantı yeterli olduğundan yetersizlik geçici olabilir. Bir sonraki turun sonucunu kontrol edin."
       }
     }
   }

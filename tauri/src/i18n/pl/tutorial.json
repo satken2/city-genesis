@@ -73,7 +73,7 @@
         "title": "Niech miasto rozrasta się samo",
         "run": "Najpierw przesuńmy czas. Naciśnij raz „Start” w kokpicie.",
         "result": "Czas się przesunął. Po sprawdzeniu wyników zamknij okno wyników.",
-        "proposal": "Gdy wolnych działek pod zabudowę jest mniej niż 10%, miasto pod koniec epoki proponuje rozbudowę sieci dróg. Na mapie linie to nowe drogi, a kwadraty to działki, które powstaną po ukończeniu dróg. Sprawdź szacowany koszt i naciśnij „OK”, aby zatwierdzić propozycję.",
+        "proposal": "Gdy wolnych działek pod zabudowę jest mniej niż 10%, miasto pod koniec tury proponuje rozbudowę sieci dróg. Na mapie linie to nowe drogi, a kwadraty to działki, które powstaną po ukończeniu dróg. Sprawdź szacowany koszt i naciśnij „OK”, aby zatwierdzić propozycję.",
         "explain": "Zatwierdzone drogi otrzymują status „Budowa w planach”. Po ich ukończeniu wzdłuż nich powstają działki, a mieszkańcy i firmy zaczynają stawiać budynki. Nie musisz czekać na propozycję: możesz też zamalować obszar w „Automatyczna rozbudowa miasta” na panelu ikon, aby rozbudować miasto. Teraz zbuduj drogę własnymi rękami. Naciśnij „Dalej”."
       },
       "step10": {
@@ -755,7 +755,7 @@
     "pathConstructionElevated": "Budowa dróg i torów. Klikaj teren w widoku 3D: lewy przycisk dodaje wierzchołek, prawy zatwierdza kształt, a wierzchołki możesz przeciągać. Przytrzymaj Ctrl, aby otworzyć menu ustawień (łuk/prosta, przyciąganie). PageUp/PageDown lub klawisze 1/2 zmieniają wysokość, a klawisze 3/4 – wysokość nasypu i głębokość wykopu.",
     "bulldozer": "Tryb spychacza. Kliknij lewym przyciskiem myszy, aby usunąć pustą działkę, planowany budynek, planowaną drogę lub obiekt dekoracyjny terenu (obiekty dekoracyjne rozmieszczone obszarowo są po potwierdzeniu usuwane wraz z całym obszarem). Kliknij przycisk ponownie, aby wyjść z trybu.",
     "bulldozerInstant": "Tryb spychacza. Kliknięcie lewym przyciskiem myszy natychmiast i bez potwierdzenia usuwa budynki, drogi, puste działki i obiekty dekoracyjne terenu. Budynki znikają razem z najemcami i obywatelami, a teren nie wraca do poprzedniego stanu (nie można usunąć ratusza, przejścia granicznego ani odcinków transportu publicznego; tylko obiekty dekoracyjne rozmieszczone obszarowo są po potwierdzeniu usuwane wraz z całym obszarem). Kliknij przycisk ponownie, aby wyjść z trybu.",
-    "cityBudget": "Zdecyduj, jak rozdzielić na kolejny okres środki uzyskane z podatków i prowadzonej działalności. Gdy urząd miasta kupuje materiały, np. na budowę dróg czy prowadzenie obiektów publicznych, może to robić tylko w granicach ustalonego tutaj budżetu. Jeśli limit budżetu jest za niski, pracownicy obiektów publicznych mogą zostać zwolnieni.",
+    "cityBudget": "Zdecyduj, jak rozdzielić na kolejną turę środki uzyskane z podatków i prowadzonej działalności. Gdy urząd miasta kupuje materiały, np. na budowę dróg czy prowadzenie obiektów publicznych, może to robić tylko w granicach ustalonego tutaj budżetu. Jeśli limit budżetu jest za niski, pracownicy obiektów publicznych mogą zostać zwolnieni.",
     "resourceEdit": "Tworzenie obszaru zasobów naturalnych. Wybierz rodzaj zasobu, a następnie klikaj teren. Lewy przycisk dodaje wierzchołek, kliknięcie krawędzi wstawia wierzchołek, a prawy przycisk usuwa wierzchołek. Wierzchołki możesz przesuwać, przeciągając je.",
     "grading": "Klikaj lewym przyciskiem myszy, aby stawiać wierzchołki, i kliknij prawym, aby zatwierdzić obszar."
   }

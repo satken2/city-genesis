@@ -10,21 +10,21 @@
     "estimatedDuration": "Tempoh pembinaan",
     "estimatedCost": "Anggaran kos",
     "estimatedMaintenanceCost": "Anggaran kos penyelenggaraan",
-    "revenueRatio": "({{percent}}% daripada hasil epok ini)",
+    "revenueRatio": "({{percent}}% daripada hasil giliran ini)",
     "durationDays": "{{value}} hari",
     "expectedDuration": "Jangkaan tempoh pembinaan",
     "expectedDurationDays": "Kira-kira {{value}} hari",
     "supplyShortageMild": "Bekalan perkhidmatan pembinaan di bandar ini agak kurang. Tempoh pembinaan dijangka lebih lama daripada anggaran.",
     "supplyShortageSevere": "Industri pembinaan di bandar ini belum maju, jadi kerja pembinaan hanya bergerak sedikit demi sedikit.",
-    "budgetRatioNote": "{{percent}}% daripada belanjawan pembinaan epok seterusnya",
+    "budgetRatioNote": "{{percent}}% daripada belanjawan pembinaan giliran seterusnya",
     "availableFunds": "Dana tersedia",
     "insufficientFunds": "Tidak dapat membuat tempahan kerana dana tidak mencukupi (kurang {{value}})",
     "variantUnaffordable": "Dana tidak mencukupi",
-    "constructionCostPerEpoch": "Kos pembinaan / epok",
-    "demolitionCostPerEpoch": "Kos perobohan / epok",
+    "constructionCostPerEpoch": "Kos pembinaan / giliran",
+    "demolitionCostPerEpoch": "Kos perobohan / giliran",
     "remainingConstruction": "Baki tempoh pembinaan",
     "remainingDemolition": "Baki tempoh perobohan",
-    "remainingEpochs": "Kira-kira {{n}} epok"
+    "remainingEpochs": "Kira-kira {{n}} giliran"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "Termasuk kos buruh",
     "runningCostMaterial": "Termasuk kos bahan mentah",
     "runningCostBudget": "Dibiayai oleh",
-    "runningCostNote": "Kos operasi ialah anggaran bagi setiap epok ({{days}} hari) pada operasi penuh",
-    "runningCostNoteNoDays": "Kos operasi ialah anggaran bagi setiap epok pada operasi penuh",
+    "runningCostNote": "Kos operasi ialah anggaran bagi setiap giliran ({{days}} hari) pada operasi penuh",
+    "runningCostNoteNoDays": "Kos operasi ialah anggaran bagi setiap giliran pada operasi penuh",
     "unitPeopleValue": "{{value}} orang",
     "effectRangeTitle": "Julat kesan",
     "effectRangeArea": "Kawasan yang dicapai bekalan",
@@ -178,7 +178,7 @@
       },
       "river": {
         "name": "Sungai",
-        "note": "Sumber air yang ditentukan oleh kadar alirannya (1 unit = 1 m³). Hadnya ialah jumlah air yang boleh diambil selama 30 hari, dan penuh semula setiap epok."
+        "note": "Sumber air yang ditentukan oleh kadar alirannya (1 unit = 1 m³). Hadnya ialah jumlah air yang boleh diambil selama 30 hari, dan penuh semula setiap giliran."
       },
       "lake": {
         "name": "Tasik / empangan",

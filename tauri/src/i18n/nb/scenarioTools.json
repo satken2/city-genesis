@@ -73,7 +73,7 @@
       "targetCount": "Antall etter endring",
       "currentMajor": "{{count}} ({{ratio}}%)",
       "ratioSum": "Sum av andelene: {{ratio}}% (må være 100%)",
-      "applyHelp": "«Bruk» endrer kompetansen én gang. Senker du en andel, kan kompetansen gå ned, og for dem som bytter fagområde, justeres også annen høy kompetanse. Endringer i sysselsettingen skjer i neste epoke.",
+      "applyHelp": "«Bruk» endrer kompetansen én gang. Senker du en andel, kan kompetansen gå ned, og for dem som bytter fagområde, justeres også annen høy kompetanse. Endringer i sysselsettingen skjer i neste runde.",
       "apply": "Bruk",
       "applied": "Beboere med endret kompetanse: {{count}}",
       "running": "Kjører …",

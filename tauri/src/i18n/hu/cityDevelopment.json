@@ -54,7 +54,7 @@
       "legendArterial": "Főút",
       "legendLane": "Mellékutca",
       "legendParcel": "Új telkek",
-      "suppressLabel": "Egy ideig ne javasolja újra ({{epochs}} korszak)"
+      "suppressLabel": "Egy ideig ne javasolja újra ({{epochs}} kör)"
     }
   }
 }

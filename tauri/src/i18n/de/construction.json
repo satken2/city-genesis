@@ -10,21 +10,21 @@
     "estimatedDuration": "Bauzeit",
     "estimatedCost": "Geschätzte Kosten",
     "estimatedMaintenanceCost": "Geschätzte Unterhaltskosten",
-    "revenueRatio": "({{percent}}% der Einnahmen dieser Epoche)",
+    "revenueRatio": "({{percent}}% der Einnahmen dieser Runde)",
     "durationDays": "{{value}} Tage",
     "expectedDuration": "Voraussichtliche Bauzeit",
     "expectedDurationDays": "ca. {{value}} Tage",
     "supplyShortageMild": "Bauleistungen sind in der Stadt etwas knapp. Die Bauzeit wird voraussichtlich länger als geschätzt.",
     "supplyShortageSevere": "In dieser Stadt ist das Baugewerbe nicht entwickelt, daher kommen die Arbeiten nur langsam voran.",
-    "budgetRatioNote": "{{percent}}% des Baubudgets der nächsten Epoche",
+    "budgetRatioNote": "{{percent}}% des Baubudgets der nächsten Runde",
     "availableFunds": "Verfügbare Mittel",
     "insufficientFunds": "Wegen fehlender Mittel kann der Auftrag nicht erteilt werden (Fehlbetrag {{value}})",
     "variantUnaffordable": "Zu wenig Mittel",
-    "constructionCostPerEpoch": "Baukosten pro Epoche",
-    "demolitionCostPerEpoch": "Abrisskosten pro Epoche",
+    "constructionCostPerEpoch": "Baukosten pro Runde",
+    "demolitionCostPerEpoch": "Abrisskosten pro Runde",
     "remainingConstruction": "Verbleibende Bauzeit",
     "remainingDemolition": "Verbleibende Abrisszeit",
-    "remainingEpochs": "ca. {{n}} Epochen"
+    "remainingEpochs": "ca. {{n}} Runden"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "davon Personalkosten",
     "runningCostMaterial": "davon Rohstoffkosten",
     "runningCostBudget": "Finanziert aus",
-    "runningCostNote": "Die Betriebskosten sind ein Schätzwert pro Epoche ({{days}} Tage) bei Volllast",
-    "runningCostNoteNoDays": "Die Betriebskosten sind ein Schätzwert pro Epoche bei Volllast",
+    "runningCostNote": "Die Betriebskosten sind ein Schätzwert pro Runde ({{days}} Tage) bei Volllast",
+    "runningCostNoteNoDays": "Die Betriebskosten sind ein Schätzwert pro Runde bei Volllast",
     "unitPeopleValue": "{{value}} Personen",
     "effectRangeTitle": "Wirkungsbereich",
     "effectRangeArea": "Versorgter Bereich",
@@ -178,7 +178,7 @@
       },
       "river": {
         "name": "Fluss",
-        "note": "Durch die Durchflussmenge bestimmte Wasserquelle (1 Einheit = 1 m³). Die Obergrenze entspricht der entnehmbaren Wassermenge von 30 Tagen; füllt sich in jeder Epoche wieder vollständig auf."
+        "note": "Durch die Durchflussmenge bestimmte Wasserquelle (1 Einheit = 1 m³). Die Obergrenze entspricht der entnehmbaren Wassermenge von 30 Tagen; füllt sich in jeder Runde wieder vollständig auf."
       },
       "lake": {
         "name": "See / Stausee",

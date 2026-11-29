@@ -553,6 +553,8 @@ export const FREE_SUPPLY_OPTIONS: string[] = ["electricity", "water", "garbage",
 
 export const PATH_TYPES_NAMED_ROAD: number[] = [1, 2];
 
+export const PATH_TYPES_SECTION_OFFSET: number[] = [1, 2];
+
 export const ROAD_COLOR_PALETTE: string[] = ["#7F77DD", "#E4572E", "#1D9E75", "#D4537E", "#2E86DE", "#BA7517", "#0F6E56", "#993C1D"];
 
 export const PATH_TYPES_GRID_BUILD: number[] = [1];

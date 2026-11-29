@@ -54,7 +54,7 @@
       "legendArterial": "Jalan utama",
       "legendLane": "Jalan tempatan",
       "legendParcel": "Petak baharu",
-      "suppressLabel": "Jangan cadangkan buat sementara ({{epochs}} epok)"
+      "suppressLabel": "Jangan cadangkan buat sementara ({{epochs}} giliran)"
     }
   }
 }

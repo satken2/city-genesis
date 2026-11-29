@@ -4,7 +4,7 @@
     "empty": "Şu anda ilgilenilmesi gereken bir sorun yok",
     "loadFailed": "Bildirimler alınamadı",
     "types": {
-      "resource_runway": "“{{name}}” kaynağının yaklaşık {{remaining_epochs}} dönem sonra tükenmesi bekleniyor",
+      "resource_runway": "“{{name}}” kaynağının yaklaşık {{remaining_epochs}} tur sonra tükenmesi bekleniyor",
       "resource_depleted": "“{{name}}” kaynağı tükendi",
       "facility_inoperative": "“{{name}}” adlı kamu tesisi faaliyet gösteremiyor",
       "facility_inoperative_labor": "“{{name}}” adlı kamu tesisi iş gücü yetersizliği nedeniyle faaliyet gösteremiyor",

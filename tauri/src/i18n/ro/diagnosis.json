@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Rediagnostichează",
-    "note": "Pe baza rezultatelor ultimei simulări, urmărește pe rând cauzele problemei. După ce rezolvi problema, rulează epoca următoare ca să se actualizeze rezultatul.",
+    "note": "Pe baza rezultatelor ultimei simulări, urmărește pe rând cauzele problemei. După ce rezolvi problema, rulează tura următoare ca să se actualizeze rezultatul.",
     "noProblem": {
       "title": "Nu s-a găsit nicio problemă",
       "description": "Momentan nu există nicio disfuncție de raportat pentru acest agent economic."
@@ -47,7 +47,7 @@
       },
       "material_unmet_unknown": {
         "title": "Materia primă lipsă nu a putut fi identificată",
-        "description": "Se poate întâmpla imediat după o scădere a cererii. Verifică rezultatul epocii următoare."
+        "description": "Se poate întâmpla imediat după o scădere a cererii. Verifică rezultatul turei următoare."
       },
       "infra_disconnected": {
         "title": "Nu este racordată la rețeaua pentru {{product_name}}",
@@ -107,7 +107,7 @@
       },
       "infra_unexplained": {
         "title": "Rețeaua pare să funcționeze normal",
-        "description": "Producția și racordurile sunt suficiente, așa că lipsa a fost probabil temporară. Verifică rezultatul epocii următoare."
+        "description": "Producția și racordurile sunt suficiente, așa că lipsa a fost probabil temporară. Verifică rezultatul turei următoare."
       },
       "market_no_supplier": {
         "title": "Niciun furnizor de {{product_name}} în oraș",
@@ -195,7 +195,7 @@
       },
       "transit_unexplained": {
         "title": "Depourile par să funcționeze normal",
-        "description": "Oferta și legăturile sunt suficiente, așa că lipsa a fost probabil temporară. Verifică rezultatul epocii următoare."
+        "description": "Oferta și legăturile sunt suficiente, așa că lipsa a fost probabil temporară. Verifică rezultatul turei următoare."
       }
     }
   }

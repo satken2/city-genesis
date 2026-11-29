@@ -21,7 +21,7 @@
       "snow": "Snow",
       "blizzard": "Blizzard"
     },
-    "epochClimate": "Epoch climate",
+    "epochClimate": "Climate this turn",
     "temperature": "Temperature",
     "precipitation": "Precipitation",
     "sunlight": "Sunlight intensity",

@@ -8,7 +8,7 @@
     "preset": "Szablon klimatu",
     "current": "Bieżące ustawienia",
     "chartHint": "Wybierz serię w legendzie, a następnie przeciągaj jej punkty miesięczne w górę lub w dół.",
-    "averageHint": "Temperatura, opady i nasłonecznienie to średnie miesięczne. Rzeczywiste wartości w każdej epoce wahają się wokół tych średnich.",
+    "averageHint": "Temperatura, opady i nasłonecznienie to średnie miesięczne. Rzeczywiste wartości w każdej turze wahają się wokół tych średnich.",
     "apply": "Zastosuj",
     "chart": "Miesięczny klimatogram"
   }

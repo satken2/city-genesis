@@ -4,7 +4,7 @@
     "empty": "Derzeit gibt es keine Probleme, die Aufmerksamkeit erfordern",
     "loadFailed": "Meldungen konnten nicht geladen werden",
     "types": {
-      "resource_runway": "Die Ressource „{{name}}“ wird voraussichtlich in etwa {{remaining_epochs}} Epochen erschöpft sein",
+      "resource_runway": "Die Ressource „{{name}}“ wird voraussichtlich in etwa {{remaining_epochs}} Runden erschöpft sein",
       "resource_depleted": "Die Ressource „{{name}}“ ist erschöpft",
       "facility_inoperative": "Die öffentliche Einrichtung „{{name}}“ kann nicht betrieben werden",
       "facility_inoperative_labor": "Die öffentliche Einrichtung „{{name}}“ kann wegen Arbeitskräftemangels nicht betrieben werden",

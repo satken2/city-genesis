@@ -2,17 +2,17 @@
   "epochConfirm": {
     "currentDate": "Date actuelle",
     "afterDate": "Date après exécution",
-    "epochCount": "Nombre d'époques",
+    "epochCount": "Nombre de tours",
     "message": "Terminer le travail de ce tour et faire avancer le temps ?",
     "no": "Non",
     "yes": "Oui",
     "executing": "Exécution de la simulation...",
-    "errorSteamLimit": "L'authentification Steam n'a pas pu être vérifiée : aucune époque supplémentaire ne peut être exécutée. (Sans vérification, vous pouvez jouer jusqu'à une population de {{limit}} habitants.)",
-    "errorAlreadyRunning": "Une autre époque est déjà en cours d’exécution. Réessayez lorsqu’elle sera terminée.",
-    "errorFailed": "Échec de l'exécution de l'époque : {{reason}}"
+    "errorSteamLimit": "L'authentification Steam n'a pas pu être vérifiée : aucun tour supplémentaire ne peut être exécuté. (Sans vérification, vous pouvez jouer jusqu'à une population de {{limit}} habitants.)",
+    "errorAlreadyRunning": "Un autre tour est déjà en cours d’exécution. Réessayez lorsqu’il sera terminé.",
+    "errorFailed": "Échec de l'exécution du tour : {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "({{count}} époques exécutées)",
+    "epochCountSuffix": "({{count}} tours exécutés)",
     "sectionConstruction": "État des chantiers",
     "kindPath": "Route",
     "kindBuilding": "Installation",
@@ -30,7 +30,7 @@
       "locked": "Verrouillé",
       "failed": "Échoué"
     },
-    "trendHint": "Tendance des {{count}} dernières époques : {{trend}}",
+    "trendHint": "Tendance des {{count}} derniers tours : {{trend}}",
     "trend": {
       "up": "En hausse",
       "flat": "Stable",
@@ -56,7 +56,7 @@
     "counter": "{{step}} ({{index}}/{{count}})",
     "steps": {
       "route": "Calcul des itinéraires",
-      "prepare": "Préparation de la période",
+      "prepare": "Préparation du tour",
       "transit": "Organisation des transports publics",
       "market": "Échange de marchandises",
       "production": "Production et consommation",

@@ -16,15 +16,15 @@
     "expectedDurationDays": "نحو {{value}} يوم",
     "supplyShortageMild": "المعروض من خدمات البناء في المدينة غير كافٍ بعض الشيء. يُتوقع أن تطول مدة البناء عن التقدير.",
     "supplyShortageSevere": "قطاع البناء غير متطور في هذه المدينة، لذا لن تتقدم الأعمال إلا قليلًا قليلًا.",
-    "budgetRatioNote": "{{percent}}% من ميزانية البناء للحقبة القادمة",
+    "budgetRatioNote": "{{percent}}% من ميزانية البناء للجولة القادمة",
     "availableFunds": "الأموال المتاحة",
     "insufficientFunds": "لا يمكن الطلب لعدم كفاية الأموال (العجز {{value}})",
     "variantUnaffordable": "أموال غير كافية",
-    "constructionCostPerEpoch": "تكلفة البناء لكل حقبة",
-    "demolitionCostPerEpoch": "تكلفة الهدم لكل حقبة",
+    "constructionCostPerEpoch": "تكلفة البناء لكل جولة",
+    "demolitionCostPerEpoch": "تكلفة الهدم لكل جولة",
     "remainingConstruction": "مدة البناء المتبقية",
     "remainingDemolition": "مدة الهدم المتبقية",
-    "remainingEpochs": "نحو {{n}} حقبة"
+    "remainingEpochs": "نحو {{n}} جولة"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "منها تكاليف العمالة",
     "runningCostMaterial": "منها تكاليف المواد الخام",
     "runningCostBudget": "الميزانية المموِّلة",
-    "runningCostNote": "تكلفة التشغيل مبلغ تقديري لكل حقبة ({{days}} يوم) عند التشغيل الكامل",
-    "runningCostNoteNoDays": "تكلفة التشغيل مبلغ تقديري لكل حقبة عند التشغيل الكامل",
+    "runningCostNote": "تكلفة التشغيل مبلغ تقديري لكل جولة ({{days}} يوم) عند التشغيل الكامل",
+    "runningCostNoteNoDays": "تكلفة التشغيل مبلغ تقديري لكل جولة عند التشغيل الكامل",
     "unitPeopleValue": "{{value}} شخص",
     "effectRangeTitle": "نطاق التأثير",
     "effectRangeArea": "النطاق الذي يصل إليه الإمداد",
@@ -178,7 +178,7 @@
       },
       "river": {
         "name": "نهر",
-        "note": "مصدر مياه يتحدد بتدفقه (الوحدة الواحدة = 1 م³). الحد الأقصى هو كمية المياه القابلة للسحب خلال 30 يومًا، ويمتلئ من جديد في كل حقبة"
+        "note": "مصدر مياه يتحدد بتدفقه (الوحدة الواحدة = 1 م³). الحد الأقصى هو كمية المياه القابلة للسحب خلال 30 يومًا، ويمتلئ من جديد في كل جولة"
       },
       "lake": {
         "name": "بحيرة أو بحيرة سد",

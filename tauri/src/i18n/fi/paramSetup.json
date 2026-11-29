@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "Laitteiden poistoaste",
-        "desc": "Kuinka paljon laiteinvestointien pääomakanta arvoaan menettää joka kausi."
+        "desc": "Kuinka paljon laiteinvestointien pääomakanta arvoaan menettää joka vuoro."
       },
       "ELEMENTARY_START_AGE": {
         "label": "Perusopetuksen aloitusikä",

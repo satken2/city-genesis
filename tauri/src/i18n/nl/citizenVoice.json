@@ -4415,7 +4415,7 @@
         },
         "resource_runway": {
           "0": {
-            "0": "{{target}} schijnt over zo'n {{remaining_epochs}} tijdvakken uitgeput te zijn. En dan?",
+            "0": "{{target}} schijnt over zo'n {{remaining_epochs}} beurten uitgeput te zijn. En dan?",
             "1": "Het gerucht gaat dat {{target}} bijna op is. Burgemeester, hebt u een plan B?",
             "2": "Ik hoor dat er bij {{target}} bijna niks meer te halen valt. De heuvels zien er maar kaal uit.",
             "3": "Ze zeggen dat {{target}} bij dit tempo niet lang meer meegaat. Als mijn baan maar niet meeverdwijnt.",

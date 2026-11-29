@@ -339,6 +339,8 @@ export type PathSummary = {
   center_point: any[];
   /** Width (m). */
   width: number;
+  /** Sideways shift (m) of the roadway cross-section from the path line; positive is to the right looking from start to end. The line and its nodes stay in place, so a road widened on one side has a nonzero value. */
+  section_offset: number;
   /** Noise level. */
   noise: number;
   /** Utilization rate (traffic volume divided by capacity). */
@@ -468,6 +470,8 @@ export type PathData = {
   center_point: any[];
   /** Width (m). */
   width: number;
+  /** Sideways shift (m) of the roadway cross-section from the path line; positive is to the right looking from start to end. The line and its nodes stay in place, so a road widened on one side has a nonzero value. */
+  section_offset: number;
   /** Physical path length (m). */
   length: number;
   /** Streetlight type (0 = none, 1 = standard). Saved for each road. */

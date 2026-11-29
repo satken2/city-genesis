@@ -73,7 +73,7 @@
       "targetCount": "Effectif après application",
       "currentMajor": "{{count}} ({{ratio}} %)",
       "ratioSum": "Total des spécialités : {{ratio}} % (doit être 100 %)",
-      "applyHelp": "Appliquer modifie les compétences une seule fois. Réduire une part peut diminuer les compétences ; changer de spécialité ajuste aussi les autres compétences élevées. Les emplois évoluent à la prochaine époque.",
+      "applyHelp": "Appliquer modifie les compétences une seule fois. Réduire une part peut diminuer les compétences ; changer de spécialité ajuste aussi les autres compétences élevées. Les emplois évoluent au prochain tour.",
       "apply": "Appliquer",
       "applied": "Compétences modifiées pour {{count}} résidents",
       "running": "Exécution…",

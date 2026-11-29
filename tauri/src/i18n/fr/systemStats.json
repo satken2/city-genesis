@@ -2,9 +2,9 @@
   "systemStats": {
     "load": {
       "title": "Charge de simulation",
-      "heading": "Temps de calcul de la dernière époque ({{days}} jours)",
+      "heading": "Temps de calcul du dernier tour ({{days}} jours)",
       "noData": "Aucune donnée de mesure",
-      "note": "Si plusieurs époques sont lancées à la suite, la dernière est affichée. Le nombre d'opérations est une estimation approximative du nombre de combinaisons des principales comparaisons, d'après la taille de la ville.",
+      "note": "Si plusieurs tours sont lancés à la suite, le dernier est affiché. Le nombre d'opérations est une estimation approximative du nombre de combinaisons des principales comparaisons, d'après la taille de la ville.",
       "colGroup": "Traitement",
       "colTime": "Temps",
       "colWorkload": "Nombre d’opérations",
@@ -56,10 +56,10 @@
       "title": "Approximation de la simulation",
       "intro": "Des options pour simplifier les calculs des grandes villes sont prévues. Ces paramètres ne sont pas encore modifiables.",
       "warning": "Ces changements peuvent affecter l’équilibre du jeu. Ils sont irréversibles.",
-      "irreversible": "Les effets de l’approximation persistent au fil des époques. Une fois activée, elle ne pourra être ni désactivée ni réduite.",
+      "irreversible": "Les effets de l’approximation persistent au fil des tours. Une fois activée, elle ne pourra être ni désactivée ni réduite.",
       "undecided": "À définir",
       "candidates": "candidats maximum",
-      "epochs": "époques entre réexamens",
+      "epochs": "tours entre réexamens",
       "off": "Non",
       "on": "Oui",
       "goods": {

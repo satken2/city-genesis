@@ -4,7 +4,7 @@
     "empty": "Er zijn op dit moment geen problemen die aandacht vragen",
     "loadFailed": "Meldingen ophalen mislukt",
     "types": {
-      "resource_runway": "Hulpbron “{{name}}” raakt naar verwachting over ca. {{remaining_epochs}} tijdvak(ken) uitgeput",
+      "resource_runway": "Hulpbron “{{name}}” raakt naar verwachting over ca. {{remaining_epochs}} beurt(en) uitgeput",
       "resource_depleted": "Hulpbron “{{name}}” is uitgeput",
       "facility_inoperative": "Openbare voorziening “{{name}}” functioneert niet",
       "facility_inoperative_labor": "Openbare voorziening “{{name}}” functioneert niet door personeelstekort",

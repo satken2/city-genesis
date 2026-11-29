@@ -8,7 +8,7 @@
     "preset": "Klimaforvalg",
     "current": "Nuværende indstillinger",
     "chartHint": "Vælg en serie i signaturforklaringen, og træk punkterne for hver måned op eller ned.",
-    "averageHint": "Temperatur, nedbør og solskin er månedlige gennemsnit. De faktiske værdier i hver epoke svinger omkring gennemsnittet.",
+    "averageHint": "Temperatur, nedbør og solskin er månedlige gennemsnit. De faktiske værdier i hver runde svinger omkring gennemsnittet.",
     "apply": "Anvend",
     "chart": "Klimadiagram pr. måned"
   }

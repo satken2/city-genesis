@@ -2,17 +2,17 @@
   "epochConfirm": {
     "currentDate": "Tarikh semasa",
     "afterDate": "Tarikh selepas dijalankan",
-    "epochCount": "Bilangan epok",
+    "epochCount": "Bilangan giliran",
     "message": "Selesaikan kerja giliran ini dan majukan masa?",
     "yes": "Ya",
     "no": "Tidak",
     "executing": "Simulasi sedang berjalan...",
-    "errorSteamLimit": "Pengesahan Steam tidak dapat dipastikan, jadi epok tidak boleh dijalankan lagi. (Tanpa pengesahan, anda boleh bermain sehingga penduduk {{limit}} orang.)",
-    "errorAlreadyRunning": "Epok lain sedang berjalan. Cuba lagi selepas ia selesai.",
-    "errorFailed": "Gagal menjalankan epok: {{reason}}"
+    "errorSteamLimit": "Pengesahan Steam tidak dapat dipastikan, jadi giliran tidak boleh dijalankan lagi. (Tanpa pengesahan, anda boleh bermain sehingga penduduk {{limit}} orang.)",
+    "errorAlreadyRunning": "Giliran lain sedang berjalan. Cuba lagi selepas ia selesai.",
+    "errorFailed": "Gagal menjalankan giliran: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "({{count}} epok dijalankan)",
+    "epochCountSuffix": "({{count}} giliran dijalankan)",
     "sectionConstruction": "Status pembinaan",
     "kindPath": "Jalan",
     "kindBuilding": "Kemudahan",
@@ -30,7 +30,7 @@
       "locked": "Belum dibuka",
       "failed": "Gagal"
     },
-    "trendHint": "Trend {{count}} epok terkini: {{trend}}",
+    "trendHint": "Trend {{count}} giliran terkini: {{trend}}",
     "trend": {
       "up": "Meningkat",
       "flat": "Mendatar",

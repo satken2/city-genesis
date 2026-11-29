@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "Képzettségi követelmények",
     "immigrationSkillHint": "Csak az a háztartásfő fogadható be, aki legalább egy képzettségben eléri a küszöböt (VAGY-feltétel). A bevándorló háztartásfők képzettsége általában legfeljebb 1,0",
     "immigrationQuota": "Befogadási keret",
-    "immigrationQuotaUnit": "fő / korszak",
+    "immigrationQuotaUnit": "fő / kör",
     "immigrationQuotaHint": "0 = korlátlan",
     "welfareTitle": "Szociális ellátás",
     "welfareDescription": "Az önkormányzat háztartásoknak nyújtott pénzbeli juttatásainak (munkanélküli-ellátás, nyugdíj, pénzbeli támogatás, létfenntartási segély) beállítása. A juttatásokat a szociális költségvetés keretéből fizetik, és ha a költségvetési arányt csökkented, azonos arányban csökkennek.",

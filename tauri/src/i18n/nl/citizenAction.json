@@ -28,7 +28,7 @@
     },
     "relocate": {
       "label": "Een nieuwe woning voorstellen",
-      "message": "Het huishouden van {{name}} uit de huidige woning zetten?\nHet gaat in het volgende tijdvak op zoek naar een nieuwe woning.",
+      "message": "Het huishouden van {{name}} uit de huidige woning zetten?\nHet gaat in de volgende beurt op zoek naar een nieuwe woning.",
       "confirm": "Uitzetten",
       "results": {
         "0": "Het gezin van {{name}} is uit huis gezet. De meubels staan opgestapeld langs de weg.",

@@ -73,7 +73,7 @@
       "targetCount": "Liczba po zastosowaniu",
       "currentMajor": "{{count}} ({{ratio}}%)",
       "ratioSum": "Suma podziału: {{ratio}}% (musi wynosić 100%)",
-      "applyHelp": "Przycisk „Zastosuj” wprowadza zmiany jednorazowo. Obniżenie udziału obniża też umiejętności, a u osób ze zmienioną specjalizacją dostosowywane są również pozostałe zaawansowane umiejętności. Zmiany zatrudnienia nastąpią w następnej epoce.",
+      "applyHelp": "Przycisk „Zastosuj” wprowadza zmiany jednorazowo. Obniżenie udziału obniża też umiejętności, a u osób ze zmienioną specjalizacją dostosowywane są również pozostałe zaawansowane umiejętności. Zmiany zatrudnienia nastąpią w następnej turze.",
       "apply": "Zastosuj",
       "applied": "Zmieniono umiejętności mieszkańców: {{count}}",
       "running": "Wykonywanie…",

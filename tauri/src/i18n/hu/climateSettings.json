@@ -8,7 +8,7 @@
     "preset": "Éghajlati sablon",
     "current": "Jelenlegi beállítások",
     "chartHint": "Válassz egy adatsort a jelmagyarázatban, majd húzd a havi pontjait fel vagy le.",
-    "averageHint": "A hőmérséklet, a csapadék és a napsütés havi átlagérték. A tényleges értékek korszakonként e körül ingadoznak.",
+    "averageHint": "A hőmérséklet, a csapadék és a napsütés havi átlagérték. A tényleges értékek minden körben ezen átlagok körül ingadoznak.",
     "apply": "Alkalmaz",
     "chart": "Havi klímadiagram"
   }

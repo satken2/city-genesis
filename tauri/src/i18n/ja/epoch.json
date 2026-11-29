@@ -2,14 +2,14 @@
   "epochConfirm": {
     "currentDate": "現在の日付",
     "afterDate": "実行後の日付",
-    "epochCount": "エポック数",
+    "epochCount": "ターン数",
     "message": "このターンの作業を完了して、時間を進めますか？",
     "yes": "はい",
     "no": "いいえ",
     "executing": "シミュレーション実行中...",
-    "errorSteamLimit": "Steamの認証が確認できないため、これ以上エポックを実行できません。(未認証では人口{{limit}}人までプレイできます)",
-    "errorAlreadyRunning": "別のエポックを実行中です。終わってからもう一度実行してください。",
-    "errorFailed": "エポックの実行に失敗しました: {{reason}}"
+    "errorSteamLimit": "Steamの認証が確認できないため、これ以上ターンを実行できません。(未認証では人口{{limit}}人までプレイできます)",
+    "errorAlreadyRunning": "別のターンを実行中です。終わってからもう一度実行してください。",
+    "errorFailed": "ターンの実行に失敗しました: {{reason}}"
   },
   "epochResult": {
     "epochCountSuffix": "({{count}} 期実行)",
@@ -30,7 +30,7 @@
       "locked": "未解放",
       "failed": "失敗"
     },
-    "trendHint": "直近{{count}}エポックの傾向: {{trend}}",
+    "trendHint": "直近{{count}}ターンの傾向: {{trend}}",
     "trend": {
       "up": "上昇傾向",
       "flat": "横ばい",

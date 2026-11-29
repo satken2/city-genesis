@@ -56,8 +56,8 @@
       "description": "Cartão no canto superior direito da tela que mostra, um a um, comentários dos cidadãos"
     },
     "epochInterval": {
-      "label": "Intervalo entre épocas",
-      "description": "Enquanto o tempo corre, a próxima época começa automaticamente nesse intervalo",
+      "label": "Intervalo entre turnos",
+      "description": "Enquanto o tempo corre, o próximo turno começa automaticamente nesse intervalo",
       "minutes": "{{minutes}} min"
     },
     "language": {

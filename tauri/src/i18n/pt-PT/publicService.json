@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "Qualificações exigidas",
     "immigrationSkillHint": "Só são aceites chefes de agregado que cumpram pelo menos uma das qualificações (condição OU). Os chefes de agregado imigrantes têm normalmente qualificações de 1,0 ou menos",
     "immigrationQuota": "Quota de aceitação",
-    "immigrationQuotaUnit": "pessoas / época",
+    "immigrationQuotaUnit": "pessoas / turno",
     "immigrationQuotaHint": "0 = sem limite",
     "welfareTitle": "Segurança social",
     "welfareDescription": "Define as transferências em dinheiro do Município para os agregados (subsídio de desemprego, pensões, apoios em dinheiro e apoio de subsistência). As prestações são pagas dentro do orçamento da segurança social e reduzidas na mesma proporção quando se baixa a percentagem do orçamento.",

@@ -54,7 +54,7 @@
       "legendArterial": "간선 도로",
       "legendLane": "이면 도로",
       "legendParcel": "신규 필지",
-      "suppressLabel": "당분간 제안하지 않기 ({{epochs}}에포크)"
+      "suppressLabel": "당분간 제안하지 않기 ({{epochs}}턴)"
     }
   }
 }

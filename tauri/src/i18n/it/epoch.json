@@ -2,17 +2,17 @@
   "epochConfirm": {
     "currentDate": "Data attuale",
     "afterDate": "Data dopo l'esecuzione",
-    "epochCount": "Numero di epoche",
+    "epochCount": "Numero di turni",
     "message": "Vuoi concludere le operazioni di questo turno e far avanzare il tempo?",
     "no": "No",
     "yes": "Sì",
     "executing": "Simulazione in corso...",
-    "errorSteamLimit": "Impossibile verificare l'autenticazione Steam: non puoi eseguire altre epoche. (Senza autenticazione puoi giocare fino a {{limit}} abitanti.)",
-    "errorAlreadyRunning": "È già in esecuzione un'altra epoca. Riprova quando sarà terminata.",
-    "errorFailed": "Esecuzione dell'epoca non riuscita: {{reason}}"
+    "errorSteamLimit": "Impossibile verificare l'autenticazione Steam: non puoi eseguire altri turni. (Senza autenticazione puoi giocare fino a {{limit}} abitanti.)",
+    "errorAlreadyRunning": "È già in esecuzione un altro turno. Riprova quando sarà terminato.",
+    "errorFailed": "Esecuzione del turno non riuscita: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "({{count}} epoche eseguite)",
+    "epochCountSuffix": "({{count}} turni eseguiti)",
     "sectionConstruction": "Stato dei lavori",
     "kindPath": "Strada",
     "kindBuilding": "Struttura",
@@ -30,7 +30,7 @@
       "locked": "Bloccato",
       "failed": "Fallito"
     },
-    "trendHint": "Tendenza nelle ultime {{count}} epoche: {{trend}}",
+    "trendHint": "Tendenza negli ultimi {{count}} turni: {{trend}}",
     "trend": {
       "up": "In crescita",
       "flat": "Stabile",
@@ -56,7 +56,7 @@
     "counter": "{{step}} ({{index}}/{{count}})",
     "steps": {
       "route": "Analisi della rete dei trasporti",
-      "prepare": "Preparazione del periodo",
+      "prepare": "Preparazione del turno",
       "transit": "Organizzazione del trasporto pubblico",
       "market": "Scambio delle merci",
       "production": "Produzione e consumo",
@@ -69,7 +69,7 @@
       "relocate": "Traslochi",
       "construction": "Costruzione degli edifici",
       "finance": "Regolazione dei flussi di denaro",
-      "plan": "Pianificazione del prossimo periodo",
+      "plan": "Pianificazione del prossimo turno",
       "incident": "Gestione di incendi e incidenti",
       "finalize": "Elaborazione delle statistiche"
     }

@@ -12,6 +12,7 @@ public class IpcEventHandler : MonoBehaviour
     private BuildingPlanManager _buildingPlanManager;
     private ResourceAreaEditManager _resourceAreaEditManager;
     private ParcelManager _parcelManager;
+    private PathManager _pathManager;
     private readonly HighlightManager _highlightManager = new HighlightManager();
 
     private void OnEnable()
@@ -44,6 +45,8 @@ public class IpcEventHandler : MonoBehaviour
             IpcClient.Instance.OnEditBuildingUpdateDirectParams += HandleEditBuildingUpdateDirectParams;
             IpcClient.Instance.OnParcelShowFrontPath += HandleParcelShowFrontPath;
             IpcClient.Instance.OnParcelHideFrontPath += HandleParcelHideFrontPath;
+            IpcClient.Instance.OnPathRebuildPreview += HandlePathRebuildPreview;
+            IpcClient.Instance.OnPathRebuildClearPreview += HandlePathRebuildClearPreview;
             IpcClient.Instance.OnWorldHighlightObjects += HandleWorldHighlightObjects;
             IpcClient.Instance.OnWorldClearHighlights += HandleWorldClearHighlights;
             IpcClient.Instance.OnWorldSetRoadFocus += HandleWorldSetRoadFocus;
@@ -84,6 +87,8 @@ public class IpcEventHandler : MonoBehaviour
             IpcClient.Instance.OnEditBuildingUpdateDirectParams -= HandleEditBuildingUpdateDirectParams;
             IpcClient.Instance.OnParcelShowFrontPath -= HandleParcelShowFrontPath;
             IpcClient.Instance.OnParcelHideFrontPath -= HandleParcelHideFrontPath;
+            IpcClient.Instance.OnPathRebuildPreview -= HandlePathRebuildPreview;
+            IpcClient.Instance.OnPathRebuildClearPreview -= HandlePathRebuildClearPreview;
             IpcClient.Instance.OnWorldHighlightObjects -= HandleWorldHighlightObjects;
             IpcClient.Instance.OnWorldClearHighlights -= HandleWorldClearHighlights;
             IpcClient.Instance.OnWorldSetRoadFocus -= HandleWorldSetRoadFocus;
@@ -539,6 +544,27 @@ public class IpcEventHandler : MonoBehaviour
             _resourceAreaEditManager = FindAnyObjectByType<ResourceAreaEditManager>();
         }
         return _resourceAreaEditManager;
+    }
+
+    /// <summary>path_rebuild:preview → PathManager.ShowRebuildPreview(). Sent whenever the rebuild window's choice changes.</summary>
+    private void HandlePathRebuildPreview(int pathId, int variant, float sectionOffset)
+    {
+        GetPathManager()?.ShowRebuildPreview(pathId, variant, sectionOffset);
+    }
+
+    /// <summary>path_rebuild:clear_preview → PathManager.ClearRebuildPreview(). Sent when the rebuild window closes or the choice is cleared.</summary>
+    private void HandlePathRebuildClearPreview()
+    {
+        GetPathManager()?.ClearRebuildPreview();
+    }
+
+    private PathManager GetPathManager()
+    {
+        if (_pathManager == null)
+        {
+            _pathManager = FindAnyObjectByType<PathManager>();
+        }
+        return _pathManager;
     }
 
     private ParcelManager GetParcelManager()

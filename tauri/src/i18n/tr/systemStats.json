@@ -2,9 +2,9 @@
   "systemStats": {
     "load": {
       "title": "Simülasyon yükü",
-      "heading": "Son dönemin ({{days}} gün) hesaplama süresi",
+      "heading": "Son turun ({{days}} gün) hesaplama süresi",
       "noData": "Ölçüm verisi yok",
-      "note": "Birden çok dönem art arda çalıştırıldığında son dönemin değeri gösterilir. İşlem sayısı, başlıca karşılaştırmaların kombinasyon sayısının şehrin büyüklüğüne göre tahmin edilmiş yaklaşık değeridir.",
+      "note": "Birden çok tur art arda çalıştırıldığında son turun değeri gösterilir. İşlem sayısı, başlıca karşılaştırmaların kombinasyon sayısının şehrin büyüklüğüne göre tahmin edilmiş yaklaşık değeridir.",
       "colGroup": "İşlem",
       "colTime": "Süre",
       "colWorkload": "İşlem sayısı",
@@ -56,10 +56,10 @@
       "title": "Simülasyon yaklaştırması",
       "intro": "Büyük şehirler için hesaplamaları basitleştiren ayarlar eklenecek. Şu anda değiştirilemez.",
       "warning": "Oyun dengesini etkileyebilir. Geri alınamaz",
-      "irreversible": "Yaklaştırmanın yol açtığı değişiklikler sonraki dönemlerde de kalır. Etkinleştirilen yaklaştırma kapatılamaz veya düzeyi düşürülemez.",
+      "irreversible": "Yaklaştırmanın yol açtığı değişiklikler sonraki turlarda da kalır. Etkinleştirilen yaklaştırma kapatılamaz veya düzeyi düşürülemez.",
       "undecided": "Belirlenmedi",
       "candidates": "adaya kadar",
-      "epochs": "dönemde bir",
+      "epochs": "turda bir",
       "off": "Kapalı",
       "on": "Açık",
       "goods": {

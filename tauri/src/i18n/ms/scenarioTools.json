@@ -73,7 +73,7 @@
       "targetCount": "Bilangan selepas digunakan",
       "currentMajor": "{{count}} orang ({{ratio}}%)",
       "ratioSum": "Jumlah pecahan: {{ratio}}% (mesti 100%)",
-      "applyHelp": "“Guna” mengubah kemahiran sekali sahaja. Menurunkan peratusan boleh menurunkan kemahiran, dan menukar bidang kepakaran turut melaraskan kemahiran tinggi yang lain. Perpindahan pekerjaan berlaku pada epok seterusnya.",
+      "applyHelp": "“Guna” mengubah kemahiran sekali sahaja. Menurunkan peratusan boleh menurunkan kemahiran, dan menukar bidang kepakaran turut melaraskan kemahiran tinggi yang lain. Perpindahan pekerjaan berlaku pada giliran seterusnya.",
       "apply": "Guna",
       "applied": "Kemahiran {{count}} orang telah diubah",
       "running": "Sedang dijalankan…",

@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "Tỷ lệ khấu hao thiết bị",
-        "desc": "Tỷ lệ khấu hao mỗi kỳ của vốn tích lũy từ đầu tư thiết bị."
+        "desc": "Tỷ lệ khấu hao mỗi lượt của vốn tích lũy từ đầu tư thiết bị."
       },
       "ELEMENTARY_START_AGE": {
         "label": "Tuổi bắt đầu giáo dục phổ thông",

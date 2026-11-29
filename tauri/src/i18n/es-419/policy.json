@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Indicadores",
     "problems": {
-      "resource_runway": "Se prevé que el recurso «{{name}}» se agote en unas {{remaining_epochs}} épocas",
+      "resource_runway": "Se prevé que el recurso «{{name}}» se agote en unos {{remaining_epochs}} turnos",
       "resource_depleted": "El recurso «{{name}}» se ha agotado",
       "facility_inoperative": "El servicio público «{{name}}» no está operando",
       "facility_inoperative_labor": "El servicio público «{{name}}» no opera por falta de mano de obra",

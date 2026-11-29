@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "Tingkat penyusutan peralatan",
-        "desc": "Tingkat penyusutan per siklus terhadap stok modal dari investasi peralatan."
+        "desc": "Tingkat penyusutan per giliran terhadap stok modal dari investasi peralatan."
       },
       "ELEMENTARY_START_AGE": {
         "label": "Usia mulai pendidikan dasar",

@@ -21,7 +21,7 @@
       "snow": "눈",
       "blizzard": "눈보라"
     },
-    "epochClimate": "에포크 기후",
+    "epochClimate": "턴 기후",
     "temperature": "기온",
     "precipitation": "강수량",
     "sunlight": "일조 강도",

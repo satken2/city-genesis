@@ -2,9 +2,9 @@
   "systemStats": {
     "load": {
       "title": "Simulationslast",
-      "heading": "Rechenzeit der letzten Epoche ({{days}} Tage)",
+      "heading": "Rechenzeit der letzten Runde ({{days}} Tage)",
       "noData": "Keine Messdaten",
-      "note": "Werden mehrere Epochen hintereinander ausgeführt, gilt der Wert der letzten Epoche. Die Anzahl der Operationen ist ein grober, aus der Stadtgröße geschätzter Richtwert für die Anzahl der Kombinationen in den wichtigsten Vergleichen.",
+      "note": "Werden mehrere Runden hintereinander ausgeführt, gilt der Wert der letzten Runde. Die Anzahl der Operationen ist ein grober, aus der Stadtgröße geschätzter Richtwert für die Anzahl der Kombinationen in den wichtigsten Vergleichen.",
       "colGroup": "Prozess",
       "colTime": "Zeit",
       "colWorkload": "Operationen",
@@ -56,10 +56,10 @@
       "title": "Näherungen in der Simulation",
       "intro": "Für große Städte sind Einstellungen geplant, die die Berechnung vereinfachen. Derzeit können sie nicht geändert werden.",
       "warning": "Dies kann die Spielbalance beeinflussen. Es kann nicht rückgängig gemacht werden",
-      "irreversible": "Durch Näherungen entstandene Veränderungen bleiben auch in späteren Epochen bestehen. Aktivierte Näherungen können weder aufgehoben noch abgeschwächt werden.",
+      "irreversible": "Durch Näherungen entstandene Veränderungen bleiben auch in späteren Runden bestehen. Aktivierte Näherungen können weder aufgehoben noch abgeschwächt werden.",
       "undecided": "Noch offen",
       "candidates": "Kandidaten max.",
-      "epochs": "Epochen pro Überprüfung",
+      "epochs": "Runden pro Überprüfung",
       "off": "Aus",
       "on": "Ein",
       "goods": {

@@ -56,8 +56,8 @@
       "description": "Card at the top right of the screen that shows residents' remarks in turn"
     },
     "epochInterval": {
-      "label": "Epoch interval",
-      "description": "While time is running, the next epoch starts automatically at this interval",
+      "label": "Turn interval",
+      "description": "While time is running, the next turn starts automatically at this interval",
       "minutes": "{{minutes}} min"
     },
     "language": {

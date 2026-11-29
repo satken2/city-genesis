@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "Taxa de depreciação de equipamentos",
-        "desc": "Taxa de depreciação, a cada época, do estoque de capital gerado pelo investimento em equipamentos."
+        "desc": "Taxa de depreciação, a cada turno, do estoque de capital gerado pelo investimento em equipamentos."
       },
       "ELEMENTARY_START_AGE": {
         "label": "Idade de início da educação básica",

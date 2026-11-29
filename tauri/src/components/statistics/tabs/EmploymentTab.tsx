@@ -239,7 +239,7 @@ export function EmploymentTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               <KpiCard
                 label={t("statistics.employment.averageWage", "平均賃金単価")}
                 value={formatWage(summary.average_wage, locale)}
-                sub={t("statistics.employment.perEpoch", "/エポック")}
+                sub={t("statistics.employment.perEpoch", "/ターン")}
               />
             </div>
             <div className="emp-unemployed-row">

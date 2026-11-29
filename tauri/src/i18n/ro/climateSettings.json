@@ -8,7 +8,7 @@
     "preset": "Climă presetată",
     "current": "Setări actuale",
     "chartHint": "Alege o serie din legendă, apoi trage punctele lunare în sus sau în jos.",
-    "averageHint": "Temperatura, precipitațiile și însorirea sunt medii lunare. Valorile reale din fiecare epocă variază în jurul acestor medii.",
+    "averageHint": "Temperatura, precipitațiile și însorirea sunt medii lunare. Valorile reale din fiecare tură variază în jurul acestor medii.",
     "apply": "Aplică",
     "chart": "Climatogramă lunară"
   }

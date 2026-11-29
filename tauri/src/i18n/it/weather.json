@@ -21,7 +21,7 @@
       "snow": "Neve",
       "blizzard": "Bufera di neve"
     },
-    "epochClimate": "Clima dell'epoca",
+    "epochClimate": "Clima del turno",
     "temperature": "Temperatura",
     "precipitation": "Precipitazioni",
     "sunlight": "Intensità del sole",

@@ -56,8 +56,8 @@
       "description": "Scheda in alto a destra dello schermo che mostra a turno i commenti dei cittadini"
     },
     "epochInterval": {
-      "label": "Intervallo tra le epoche",
-      "description": "Finché il tempo scorre, l'epoca successiva inizia automaticamente a questo intervallo",
+      "label": "Intervallo tra i turni",
+      "description": "Finché il tempo scorre, il turno successivo inizia automaticamente a questo intervallo",
       "minutes": "{{minutes}} min"
     },
     "language": {

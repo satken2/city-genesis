@@ -4415,7 +4415,7 @@
         },
         "resource_runway": {
           "0": {
-            "0": "{{target}}: pare che tra circa {{remaining_epochs}} epoche non resterà più niente da estrarre. E poi che si fa?",
+            "0": "{{target}}: pare che tra circa {{remaining_epochs}} turni non resterà più niente da estrarre. E poi che si fa?",
             "1": "{{target}}: gira voce che stia per esaurirsi. Sindaco, hai già pensato alla prossima mossa?",
             "2": "{{target}}: ho sentito che a furia di scavare la montagna si sta facendo spoglia.",
             "3": "{{target}}: pare che a questo ritmo finirà presto. Speriamo che non finisca anche il mio lavoro.",

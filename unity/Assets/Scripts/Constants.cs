@@ -561,6 +561,8 @@ public static class Constants
 
     public static readonly int[] PATH_TYPES_NAMED_ROAD = new int[] { PATH_STREET, PATH_MOTORWAY };
 
+    public static readonly int[] PATH_TYPES_SECTION_OFFSET = new int[] { PATH_STREET, PATH_MOTORWAY };
+
     public static readonly string[] ROAD_COLOR_PALETTE = new string[] { "#7F77DD", "#E4572E", "#1D9E75", "#D4537E", "#2E86DE", "#BA7517", "#0F6E56", "#993C1D" };
 
     public static readonly int[] PATH_TYPES_GRID_BUILD = new int[] { PATH_STREET };

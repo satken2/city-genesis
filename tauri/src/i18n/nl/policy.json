@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Indicatoren",
     "problems": {
-      "resource_runway": "Hulpbron “{{name}}” is over ongeveer {{remaining_epochs}} tijdvakken uitgeput",
+      "resource_runway": "Hulpbron “{{name}}” is over ongeveer {{remaining_epochs}} beurten uitgeput",
       "resource_depleted": "Hulpbron “{{name}}” is uitgeput",
       "facility_inoperative": "Openbare voorziening “{{name}}” is niet in bedrijf",
       "facility_inoperative_labor": "Openbare voorziening “{{name}}” is niet in bedrijf door een personeelstekort",

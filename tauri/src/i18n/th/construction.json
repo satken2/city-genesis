@@ -20,11 +20,11 @@
     "availableFunds": "เงินทุนที่ใช้ได้",
     "insufficientFunds": "เงินทุนไม่พอ จึงสั่งงานไม่ได้ (ขาดอีก {{value}})",
     "variantUnaffordable": "เงินทุนไม่พอ",
-    "constructionCostPerEpoch": "ค่าก่อสร้างต่อรอบ",
-    "demolitionCostPerEpoch": "ค่ารื้อถอนต่อรอบ",
+    "constructionCostPerEpoch": "ค่าก่อสร้างต่อเทิร์น",
+    "demolitionCostPerEpoch": "ค่ารื้อถอนต่อเทิร์น",
     "remainingConstruction": "ระยะเวลาก่อสร้างที่เหลือ",
     "remainingDemolition": "ระยะเวลารื้อถอนที่เหลือ",
-    "remainingEpochs": "ประมาณ {{n}} รอบ"
+    "remainingEpochs": "ประมาณ {{n}} เทิร์น"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "เป็นค่าแรง",
     "runningCostMaterial": "เป็นค่าวัตถุดิบ",
     "runningCostBudget": "งบประมาณที่ใช้จ่าย",
-    "runningCostNote": "ค่าดำเนินงานเป็นยอดประมาณต่อ 1 รอบ ({{days}} วัน) เมื่อทำงานเต็มกำลัง",
-    "runningCostNoteNoDays": "ค่าดำเนินงานเป็นยอดประมาณต่อ 1 รอบ เมื่อทำงานเต็มกำลัง",
+    "runningCostNote": "ค่าดำเนินงานเป็นยอดประมาณต่อ 1 เทิร์น ({{days}} วัน) เมื่อทำงานเต็มกำลัง",
+    "runningCostNoteNoDays": "ค่าดำเนินงานเป็นยอดประมาณต่อ 1 เทิร์น เมื่อทำงานเต็มกำลัง",
     "unitPeopleValue": "{{value}} คน",
     "effectRangeTitle": "ระยะให้บริการ",
     "effectRangeArea": "พื้นที่ที่บริการไปถึง",
@@ -178,7 +178,7 @@
       },
       "river": {
         "name": "แม่น้ำ",
-        "note": "แหล่งน้ำที่กำหนดด้วยอัตราการไหล (1 หน่วย = 1 m³) ค่าสูงสุดคือปริมาณน้ำที่สูบได้ 30 วัน และเติมเต็มทุกรอบ"
+        "note": "แหล่งน้ำที่กำหนดด้วยอัตราการไหล (1 หน่วย = 1 m³) ค่าสูงสุดคือปริมาณน้ำที่สูบได้ 30 วัน และเติมเต็มทุกเทิร์น"
       },
       "lake": {
         "name": "ทะเลสาบ/อ่างเก็บน้ำ",

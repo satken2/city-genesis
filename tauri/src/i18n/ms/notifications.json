@@ -4,7 +4,7 @@
     "empty": "Tiada masalah yang perlu ditangani buat masa ini",
     "loadFailed": "Gagal memuatkan pemberitahuan",
     "types": {
-      "resource_runway": "Sumber “{{name}}” dijangka habis dalam kira-kira {{remaining_epochs}} epok",
+      "resource_runway": "Sumber “{{name}}” dijangka habis dalam kira-kira {{remaining_epochs}} giliran",
       "resource_depleted": "Sumber “{{name}}” telah habis",
       "facility_inoperative": "Kemudahan awam “{{name}}” tidak dapat beroperasi",
       "facility_inoperative_labor": "Kemudahan awam “{{name}}” tidak dapat beroperasi kerana kekurangan tenaga kerja",

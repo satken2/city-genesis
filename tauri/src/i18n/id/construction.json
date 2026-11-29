@@ -10,21 +10,21 @@
     "estimatedDuration": "Durasi pembangunan",
     "estimatedCost": "Perkiraan biaya",
     "estimatedMaintenanceCost": "Perkiraan biaya pemeliharaan",
-    "revenueRatio": "({{percent}}% dari pendapatan siklus ini)",
+    "revenueRatio": "({{percent}}% dari pendapatan giliran ini)",
     "durationDays": "{{value}} hari",
     "expectedDuration": "Perkiraan durasi pembangunan",
     "expectedDurationDays": "Sekitar {{value}} hari",
     "supplyShortageMild": "Pasokan layanan konstruksi di kota agak kurang. Durasi pembangunan kemungkinan lebih lama dari perkiraan.",
     "supplyShortageSevere": "Industri konstruksi belum berkembang di kota ini, sehingga pekerjaan hanya berjalan sedikit demi sedikit.",
-    "budgetRatioNote": "{{percent}}% dari anggaran pembangunan siklus berikutnya",
+    "budgetRatioNote": "{{percent}}% dari anggaran pembangunan giliran berikutnya",
     "availableFunds": "Dana tersedia",
     "insufficientFunds": "Dana tidak mencukupi sehingga pesanan tidak dapat dibuat (kurang {{value}})",
     "variantUnaffordable": "Dana kurang",
-    "constructionCostPerEpoch": "Biaya pembangunan per siklus",
-    "demolitionCostPerEpoch": "Biaya pembongkaran per siklus",
+    "constructionCostPerEpoch": "Biaya pembangunan per giliran",
+    "demolitionCostPerEpoch": "Biaya pembongkaran per giliran",
     "remainingConstruction": "Sisa durasi pembangunan",
     "remainingDemolition": "Sisa durasi pembongkaran",
-    "remainingEpochs": "Sekitar {{n}} siklus"
+    "remainingEpochs": "Sekitar {{n}} giliran"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "Termasuk biaya tenaga kerja",
     "runningCostMaterial": "Termasuk biaya bahan baku",
     "runningCostBudget": "Sumber anggaran",
-    "runningCostNote": "Biaya operasional adalah perkiraan per siklus ({{days}} hari) saat beroperasi penuh",
-    "runningCostNoteNoDays": "Biaya operasional adalah perkiraan per siklus saat beroperasi penuh",
+    "runningCostNote": "Biaya operasional adalah perkiraan per giliran ({{days}} hari) saat beroperasi penuh",
+    "runningCostNoteNoDays": "Biaya operasional adalah perkiraan per giliran saat beroperasi penuh",
     "unitPeopleValue": "{{value}} orang",
     "effectRangeTitle": "Jangkauan efek",
     "effectRangeArea": "Area yang terjangkau pasokan",
@@ -178,7 +178,7 @@
       },
       "river": {
         "name": "Sungai",
-        "note": "Sumber air yang ditentukan oleh debitnya (1 unit = 1 m³). Batas atasnya setara dengan air yang dapat diambil selama 30 hari, dan terisi penuh kembali setiap siklus."
+        "note": "Sumber air yang ditentukan oleh debitnya (1 unit = 1 m³). Batas atasnya setara dengan air yang dapat diambil selama 30 hari, dan terisi penuh kembali setiap giliran."
       },
       "lake": {
         "name": "Danau / waduk",

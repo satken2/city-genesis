@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}：{{title}}",
     "indicatorsTitle": "指標",
     "problems": {
-      "resource_runway": "資源「{{name}}」預計再約{{remaining_epochs}}個紀元將枯竭",
+      "resource_runway": "資源「{{name}}」預計再約{{remaining_epochs}}個回合將枯竭",
       "resource_depleted": "資源「{{name}}」已枯竭",
       "facility_inoperative": "公共設施「{{name}}」無法營運",
       "facility_inoperative_labor": "公共設施「{{name}}」因勞動力不足而無法營運",

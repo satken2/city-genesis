@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "Syarat keahlian",
     "immigrationSkillHint": "Hanya kepala rumah tangga yang memenuhi salah satu keahlian yang diizinkan (syarat OR). Kepala rumah tangga pendatang biasanya memiliki keahlian 1,0 atau kurang",
     "immigrationQuota": "Batas jumlah penerimaan",
-    "immigrationQuotaUnit": "orang / siklus",
+    "immigrationQuotaUnit": "orang / giliran",
     "immigrationQuotaHint": "0 = tanpa batas",
     "welfareTitle": "Jaminan sosial",
     "welfareDescription": "Atur kebijakan pemberian uang tunai dari pemerintah kota kepada rumah tangga (tunjangan pengangguran, pensiun, bantuan tunai, bantuan biaya hidup). Tunjangan dibayarkan dalam batas anggaran jaminan sosial, dan jika rasio anggaran diturunkan, tunjangan dikurangi secara proporsional.",

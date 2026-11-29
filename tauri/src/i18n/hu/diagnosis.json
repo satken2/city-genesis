@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Újradiagnosztizálás",
-    "note": "A legutóbbi szimuláció eredménye alapján lépésről lépésre visszavezeti a probléma okait. A javítás után futtasd le a következő korszakot az eredmények frissítéséhez.",
+    "note": "A legutóbbi szimuláció eredménye alapján lépésről lépésre visszavezeti a probléma okait. A javítás után futtasd le a következő kört az eredmények frissítéséhez.",
     "noProblem": {
       "title": "Nem található probléma",
       "description": "Ennél a gazdasági szereplőnél jelenleg nincs jelentendő zavar."
@@ -47,7 +47,7 @@
       },
       "material_unmet_unknown": {
         "title": "Nem azonosítható a hiányzó alapanyag",
-        "description": "Ez például közvetlenül a kereslet csökkenése után fordulhat elő. Nézd meg a következő korszak eredményét."
+        "description": "Ez például közvetlenül a kereslet csökkenése után fordulhat elő. Nézd meg a következő kör eredményét."
       },
       "infra_disconnected": {
         "title": "Nincs bekötve a hálózatba: {{product_name}}",
@@ -107,7 +107,7 @@
       },
       "infra_unexplained": {
         "title": "A hálózat állapota rendben lévőnek tűnik",
-        "description": "A termelés és a kapcsolatok is elegendők, így a hiány átmeneti lehetett. Nézd meg a következő korszak eredményét."
+        "description": "A termelés és a kapcsolatok is elegendők, így a hiány átmeneti lehetett. Nézd meg a következő kör eredményét."
       },
       "market_no_supplier": {
         "title": "Nincs beszállító a városban: {{product_name}}",
@@ -195,7 +195,7 @@
       },
       "transit_unexplained": {
         "title": "A járműtelepek állapota rendben lévőnek tűnik",
-        "description": "A kínálat és a kapcsolatok is elegendők, így a hiány átmeneti lehetett. Nézd meg a következő korszak eredményét."
+        "description": "A kínálat és a kapcsolatok is elegendők, így a hiány átmeneti lehetett. Nézd meg a következő kör eredményét."
       }
     }
   }

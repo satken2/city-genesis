@@ -8,7 +8,7 @@
     "preset": "Predefinição de clima",
     "current": "Definições atuais",
     "chartHint": "Selecione uma série na legenda e arraste os pontos mensais para cima ou para baixo.",
-    "averageHint": "A temperatura, a precipitação e a insolação são médias mensais. Os valores reais de cada época variam em torno destas médias.",
+    "averageHint": "A temperatura, a precipitação e a insolação são médias mensais. Os valores reais de cada turno variam em torno destas médias.",
     "apply": "Aplicar",
     "chart": "Climograma mensal"
   }

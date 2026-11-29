@@ -4,7 +4,7 @@
     "empty": "В момента няма проблеми, които изискват внимание",
     "loadFailed": "Известията не можаха да бъдат заредени",
     "types": {
-      "resource_runway": "Ресурсът „{{name}}“ се очаква да се изчерпа след около {{remaining_epochs}} епохи",
+      "resource_runway": "Ресурсът „{{name}}“ се очаква да се изчерпа след около {{remaining_epochs}} хода",
       "resource_depleted": "Ресурсът „{{name}}“ е изчерпан",
       "facility_inoperative": "Общественият обект „{{name}}“ не работи",
       "facility_inoperative_labor": "Общественият обект „{{name}}“ не работи поради недостиг на работна сила",

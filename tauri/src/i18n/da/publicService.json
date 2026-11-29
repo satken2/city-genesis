@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "Kvalifikationskrav",
     "immigrationSkillHint": "Kun husstandsoverhoveder, der opfylder mindst én af kvalifikationerne, får lov (ELLER-betingelse). Tilflytternes husstandsoverhoveder har normalt kvalifikationer på 1,0 eller derunder",
     "immigrationQuota": "Maks. antal tilflyttere",
-    "immigrationQuotaUnit": "personer / epoke",
+    "immigrationQuotaUnit": "personer / runde",
     "immigrationQuotaHint": "0 = ubegrænset",
     "welfareTitle": "Social sikring",
     "welfareDescription": "Indstil kommunens kontante ydelser til husstandene (dagpenge, pension, kontant udbetaling og forsørgelseshjælp). Ydelserne betales inden for budgettet til social sikring og skaleres forholdsmæssigt ned, hvis budgetandelen sænkes.",

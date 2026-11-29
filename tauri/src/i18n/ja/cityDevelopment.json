@@ -54,7 +54,7 @@
       "legendArterial": "幹線道路",
       "legendLane": "路地",
       "legendParcel": "新規区画",
-      "suppressLabel": "しばらく提案しない（{{epochs}}エポック）"
+      "suppressLabel": "しばらく提案しない（{{epochs}}ターン）"
     }
   }
 }

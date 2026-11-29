@@ -4415,7 +4415,7 @@
         },
         "resource_runway": {
           "0": {
-            "0": "{{target}} yaklaşık {{remaining_epochs}} dönem içinde tükenecekmiş. Sonra ne olacak?",
+            "0": "{{target}} yaklaşık {{remaining_epochs}} tur içinde tükenecekmiş. Sonra ne olacak?",
             "1": "{{target}} yakında dibe vuracakmış. Başkanım, B planınız var mı?",
             "2": "{{target}} fazla sömürülmüş, tepeler artık bomboş görünüyormuş.",
             "3": "Bu gidişle {{target}} yakında tükenecekmiş. Umarım işim de onunla gitmez.",

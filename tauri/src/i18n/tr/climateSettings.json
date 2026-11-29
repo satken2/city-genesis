@@ -8,7 +8,7 @@
     "preset": "İklim ön ayarı",
     "current": "Mevcut ayarlar",
     "chartHint": "Göstergeden bir öğe seçin, ardından her ayın noktasını yukarı veya aşağı sürükleyerek ayarlayın.",
-    "averageHint": "Sıcaklık, yağış ve güneşlenme aylık ortalama değerlerdir. Her dönemin gerçek değerleri bu ortalamaların etrafında değişir.",
+    "averageHint": "Sıcaklık, yağış ve güneşlenme aylık ortalama değerlerdir. Her turun gerçek değerleri bu ortalamaların etrafında değişir.",
     "apply": "Uygula",
     "chart": "Aylık iklim grafiği"
   }

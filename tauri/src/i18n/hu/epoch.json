@@ -2,17 +2,17 @@
   "epochConfirm": {
     "currentDate": "Jelenlegi dátum",
     "afterDate": "Dátum a futtatás után",
-    "epochCount": "Korszakok száma",
+    "epochCount": "Körök száma",
     "message": "Befejezed a kör teendőit, és előrelépteted az időt?",
     "yes": "Igen",
     "no": "Nem",
     "executing": "Szimuláció fut…",
-    "errorSteamLimit": "A Steam-hitelesítés nem erősíthető meg, ezért több korszak nem futtatható. (Hitelesítés nélkül legfeljebb {{limit}} fős népességig lehet játszani.)",
-    "errorAlreadyRunning": "Már fut egy másik korszak. Ha véget ért, próbáld újra.",
-    "errorFailed": "Nem sikerült lefuttatni a korszakot: {{reason}}"
+    "errorSteamLimit": "A Steam-hitelesítés nem erősíthető meg, ezért több kör nem futtatható. (Hitelesítés nélkül legfeljebb {{limit}} fős népességig lehet játszani.)",
+    "errorAlreadyRunning": "Már fut egy másik kör. Ha véget ért, próbáld újra.",
+    "errorFailed": "Nem sikerült lefuttatni a kört: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "({{count}} korszak lefuttatva)",
+    "epochCountSuffix": "({{count}} kör lefuttatva)",
     "sectionConstruction": "Építkezések",
     "kindPath": "Út",
     "kindBuilding": "Létesítmény",
@@ -30,7 +30,7 @@
       "locked": "Zárolva",
       "failed": "Sikertelen"
     },
-    "trendHint": "Az utolsó {{count}} korszak trendje: {{trend}}",
+    "trendHint": "Az utolsó {{count}} kör trendje: {{trend}}",
     "trend": {
       "up": "Emelkedő",
       "flat": "Stagnáló",

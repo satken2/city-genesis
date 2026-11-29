@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "Taxa de amortização dos equipamentos",
-        "desc": "Taxa a que o capital acumulado com o investimento em equipamentos se deprecia em cada época."
+        "desc": "Taxa a que o capital acumulado com o investimento em equipamentos se deprecia em cada turno."
       },
       "ELEMENTARY_START_AGE": {
         "label": "Idade de início do ensino básico",

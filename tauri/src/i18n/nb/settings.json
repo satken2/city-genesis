@@ -56,8 +56,8 @@
       "description": "Kort øverst til høyre på skjermen som viser hva innbyggerne sier, ett utsagn om gangen"
     },
     "epochInterval": {
-      "label": "Epokeintervall",
-      "description": "Mens tiden går, starter neste epoke automatisk med dette intervallet",
+      "label": "Rundeintervall",
+      "description": "Mens tiden går, starter neste runde automatisk med dette intervallet",
       "minutes": "{{minutes}} min"
     },
     "language": {

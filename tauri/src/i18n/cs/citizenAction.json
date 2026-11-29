@@ -28,7 +28,7 @@
     },
     "relocate": {
       "label": "Navrhnout nové bydlení",
-      "message": "Vystěhovat domácnost, ve které žije {{name}}, ze současného bydlení?\nV příští epoše si domácnost začne hledat nové bydlení.",
+      "message": "Vystěhovat domácnost, ve které žije {{name}}, ze současného bydlení?\nV příštím kole si domácnost začne hledat nové bydlení.",
       "confirm": "Vystěhovat",
       "results": {
         "0": "Rodinu, ke které patří {{name}}, vyhodili z domu. Nábytek leží naskládaný u cesty.",

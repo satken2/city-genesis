@@ -28,7 +28,7 @@
     },
     "relocate": {
       "label": "Sugerir uma nova casa",
-      "message": "Pretende despejar o agregado de {{name}} da casa onde vive?\nO agregado vai procurar uma nova casa na próxima época.",
+      "message": "Pretende despejar o agregado de {{name}} da casa onde vive?\nO agregado vai procurar uma nova casa no próximo turno.",
       "confirm": "Despejar",
       "results": {
         "0": "A família de {{name}} foi posta na rua. Os móveis estão empilhados no passeio.",

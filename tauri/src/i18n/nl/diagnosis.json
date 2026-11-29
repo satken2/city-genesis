@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Opnieuw diagnosticeren",
-    "note": "Spoort de oorzaken van het probleem stap voor stap op aan de hand van het laatste simulatieresultaat. Voer na het ingrijpen het volgende tijdvak uit om het resultaat bij te werken.",
+    "note": "Spoort de oorzaken van het probleem stap voor stap op aan de hand van het laatste simulatieresultaat. Voer na het ingrijpen de volgende beurt uit om het resultaat bij te werken.",
     "noProblem": {
       "title": "Geen problemen gevonden",
       "description": "Er valt voor deze economische actor op dit moment niets te melden."
@@ -47,7 +47,7 @@
       },
       "material_unmet_unknown": {
         "title": "De ontbrekende grondstof kon niet worden bepaald",
-        "description": "Dit kan bijvoorbeeld gebeuren vlak nadat de vraag is gedaald. Bekijk het resultaat van het volgende tijdvak."
+        "description": "Dit kan bijvoorbeeld gebeuren vlak nadat de vraag is gedaald. Bekijk het resultaat van de volgende beurt."
       },
       "infra_disconnected": {
         "title": "Niet aangesloten op het net voor {{product_name}}",
@@ -107,7 +107,7 @@
       },
       "infra_unexplained": {
         "title": "Het net lijkt in orde",
-        "description": "Productie en aansluitingen zijn voldoende, dus het tekort was mogelijk tijdelijk. Bekijk het resultaat van het volgende tijdvak."
+        "description": "Productie en aansluitingen zijn voldoende, dus het tekort was mogelijk tijdelijk. Bekijk het resultaat van de volgende beurt."
       },
       "market_no_supplier": {
         "title": "Geen leverancier van {{product_name}} in de stad",
@@ -195,7 +195,7 @@
       },
       "transit_unexplained": {
         "title": "De depots lijken in orde",
-        "description": "Aanbod en aansluitingen zijn voldoende, dus het tekort was mogelijk tijdelijk. Bekijk het resultaat van het volgende tijdvak."
+        "description": "Aanbod en aansluitingen zijn voldoende, dus het tekort was mogelijk tijdelijk. Bekijk het resultaat van de volgende beurt."
       }
     }
   }

@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "Wymagane umiejętności",
     "immigrationSkillHint": "Przyjmowane są tylko gospodarstwa, których głowa spełnia próg co najmniej jednej umiejętności (warunek LUB). Głowy gospodarstw imigrantów mają zwykle umiejętności na poziomie 1.0 lub niższym",
     "immigrationQuota": "Limit przyjęć",
-    "immigrationQuotaUnit": "os. / epokę",
+    "immigrationQuotaUnit": "os. / turę",
     "immigrationQuotaHint": "0 = bez limitu",
     "welfareTitle": "Zabezpieczenie społeczne",
     "welfareDescription": "Ustaw zasady świadczeń pieniężnych wypłacanych przez urząd miasta gospodarstwom domowym (zasiłki dla bezrobotnych, emerytury, wypłaty gotówkowe, pomoc socjalna). Świadczenia są wypłacane w ramach budżetu zabezpieczenia społecznego, a po obniżeniu udziału budżetu zmniejszają się proporcjonalnie.",

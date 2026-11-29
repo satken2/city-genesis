@@ -8,7 +8,7 @@
     "preset": "Clima predefinido",
     "current": "Configuración actual",
     "chartHint": "Selecciona una serie en la leyenda y arrastra sus puntos mensuales verticalmente.",
-    "averageHint": "Temperatura, precipitación y luz solar son promedios mensuales. Los valores reales varían en cada época alrededor de estos promedios.",
+    "averageHint": "Temperatura, precipitación y luz solar son promedios mensuales. Los valores reales varían en cada turno alrededor de estos promedios.",
     "apply": "Aplicar",
     "chart": "Gráfico climático mensual"
   }

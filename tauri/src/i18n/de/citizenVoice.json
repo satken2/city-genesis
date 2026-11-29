@@ -4415,7 +4415,7 @@
         },
         "resource_runway": {
           "0": {
-            "0": "{{target}} soll in etwa {{remaining_epochs}} Epochen ausgebeutet sein. Und was dann?",
+            "0": "{{target}} soll in etwa {{remaining_epochs}} Runden ausgebeutet sein. Und was dann?",
             "1": "Es heißt, {{target}} ist bald erschöpft. Bürgermeister, haben Sie einen Plan B?",
             "2": "Durch den Raubbau an {{target}} sehen die Berge schon ganz kahl aus, habe ich gehört.",
             "3": "{{target}} soll bei diesem Tempo bald erschöpft sein. Hoffentlich verschwindet mein Job nicht gleich mit.",

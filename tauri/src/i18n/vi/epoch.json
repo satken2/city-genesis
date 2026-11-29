@@ -2,17 +2,17 @@
   "epochConfirm": {
     "currentDate": "Ngày hiện tại",
     "afterDate": "Ngày sau khi chạy",
-    "epochCount": "Số kỳ",
+    "epochCount": "Số lượt",
     "message": "Hoàn tất công việc lượt này và cho thời gian trôi tiếp?",
     "yes": "Có",
     "no": "Không",
     "executing": "Đang chạy mô phỏng…",
-    "errorSteamLimit": "Không xác minh được xác thực Steam nên không thể chạy thêm kỳ. (Khi chưa xác thực, bạn có thể chơi đến dân số {{limit}} người.)",
-    "errorAlreadyRunning": "Đang chạy một kỳ khác. Hãy thử lại khi kỳ đó kết thúc.",
-    "errorFailed": "Chạy kỳ thất bại: {{reason}}"
+    "errorSteamLimit": "Không xác minh được xác thực Steam nên không thể chạy thêm lượt. (Khi chưa xác thực, bạn có thể chơi đến dân số {{limit}} người.)",
+    "errorAlreadyRunning": "Đang chạy một lượt khác. Hãy thử lại khi lượt đó kết thúc.",
+    "errorFailed": "Chạy lượt thất bại: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "(chạy {{count}} kỳ)",
+    "epochCountSuffix": "(chạy {{count}} lượt)",
     "sectionConstruction": "Tình hình xây dựng",
     "kindPath": "Đường",
     "kindBuilding": "Công trình",
@@ -30,7 +30,7 @@
       "locked": "Chưa mở khóa",
       "failed": "Thất bại"
     },
-    "trendHint": "Xu hướng {{count}} kỳ gần đây: {{trend}}",
+    "trendHint": "Xu hướng {{count}} lượt gần đây: {{trend}}",
     "trend": {
       "up": "Đang tăng",
       "flat": "Đi ngang",
@@ -56,7 +56,7 @@
     "counter": "{{step}} ({{index}}/{{count}})",
     "steps": {
       "route": "Đang khảo sát mạng lưới giao thông",
-      "prepare": "Đang chuẩn bị cho kỳ này",
+      "prepare": "Đang chuẩn bị cho lượt này",
       "transit": "Đang bố trí giao thông công cộng",
       "market": "Đang giao dịch hàng hóa",
       "production": "Đang sản xuất và tiêu dùng",

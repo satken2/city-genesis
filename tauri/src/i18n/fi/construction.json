@@ -10,21 +10,21 @@
     "estimatedDuration": "Rakennusaika",
     "estimatedCost": "Arvioidut kustannukset",
     "estimatedMaintenanceCost": "Arvioidut ylläpitokulut",
-    "revenueRatio": "({{percent}} % tämän kauden tuloista)",
+    "revenueRatio": "({{percent}} % tämän vuoron tuloista)",
     "durationDays": "{{value}} päivää",
     "expectedDuration": "Arvioitu rakennusaika",
     "expectedDurationDays": "n. {{value}} päivää",
     "supplyShortageMild": "Kaupungissa on jonkin verran pulaa rakennuspalveluista. Rakentaminen kestää todennäköisesti arvioitua kauemmin.",
     "supplyShortageSevere": "Kaupungin rakennusala ei ole kehittynyt, joten työt etenevät vain vähitellen.",
-    "budgetRatioNote": "{{percent}} % seuraavan kauden rakennusbudjetista",
+    "budgetRatioNote": "{{percent}} % seuraavan vuoron rakennusbudjetista",
     "availableFunds": "Käytettävissä olevat varat",
     "insufficientFunds": "Tilausta ei voi tehdä: varat eivät riitä (vajaus {{value}})",
     "variantUnaffordable": "Varat eivät riitä",
-    "constructionCostPerEpoch": "Rakennuskustannus / kausi",
-    "demolitionCostPerEpoch": "Purkukustannus / kausi",
+    "constructionCostPerEpoch": "Rakennuskustannus / vuoro",
+    "demolitionCostPerEpoch": "Purkukustannus / vuoro",
     "remainingConstruction": "Rakennusaikaa jäljellä",
     "remainingDemolition": "Purkuaikaa jäljellä",
-    "remainingEpochs": "n. {{n}} kautta"
+    "remainingEpochs": "n. {{n}} vuoroa"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "josta henkilöstökulut",
     "runningCostMaterial": "josta raaka-ainekulut",
     "runningCostBudget": "Rahoittava budjetti",
-    "runningCostNote": "Käyttökulut ovat arvio kautta ({{days}} päivää) kohden täydellä käyttöasteella",
-    "runningCostNoteNoDays": "Käyttökulut ovat arvio kautta kohden täydellä käyttöasteella",
+    "runningCostNote": "Käyttökulut ovat arvio vuoroa ({{days}} päivää) kohden täydellä käyttöasteella",
+    "runningCostNoteNoDays": "Käyttökulut ovat arvio vuoroa kohden täydellä käyttöasteella",
     "unitPeopleValue": "{{value}} hlö",
     "effectRangeTitle": "Vaikutusalue",
     "effectRangeArea": "Alue, jolle palvelu ulottuu",
@@ -178,7 +178,7 @@
       },
       "river": {
         "name": "Joki",
-        "note": "Virtaaman määräämä vedenlähde (1 yksikkö = 1 m³). Yläraja on 30 päivän otettavissa oleva vesimäärä, ja se täyttyy joka kausi."
+        "note": "Virtaaman määräämä vedenlähde (1 yksikkö = 1 m³). Yläraja on 30 päivän otettavissa oleva vesimäärä, ja se täyttyy joka vuoro."
       },
       "lake": {
         "name": "Järvi / tekojärvi",

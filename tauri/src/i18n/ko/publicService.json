@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "스킬 요건",
     "immigrationSkillHint": "어느 하나의 스킬을 충족하는 가구주만 허가합니다(OR 조건). 이민 가구주의 스킬은 보통 1.0 이하입니다",
     "immigrationQuota": "수용 상한 인원",
-    "immigrationQuotaUnit": "명 / 에포크",
+    "immigrationQuotaUnit": "명 / 턴",
     "immigrationQuotaHint": "0 = 무제한",
     "welfareTitle": "사회보장",
     "welfareDescription": "시 정부가 가구에 지급하는 현금 급여(실업급여·연금·현금 지급·생활보조) 정책을 설정합니다. 급여는 사회보장 예산 범위 내에서 지급되며, 예산 비율을 낮추면 같은 비율로 축소됩니다.",

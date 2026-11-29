@@ -56,8 +56,8 @@
       "description": "Tarjeta en la esquina superior derecha que muestra comentarios de los residentes uno tras otro"
     },
     "epochInterval": {
-      "label": "Intervalo entre épocas",
-      "description": "Mientras el tiempo corre, la siguiente época comienza automáticamente con este intervalo",
+      "label": "Intervalo entre turnos",
+      "description": "Mientras el tiempo corre, el siguiente turno comienza automáticamente con este intervalo",
       "minutes": "{{minutes}} min"
     },
     "language": {

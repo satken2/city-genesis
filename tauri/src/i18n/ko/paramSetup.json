@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "설비 감가상각률",
-        "desc": "설비 투자 자본 스톡에 대한 에포크별 감가상각률."
+        "desc": "설비 투자 자본 스톡에 대한 턴별 감가상각률."
       },
       "ELEMENTARY_START_AGE": {
         "label": "초등 교육 시작 연령",

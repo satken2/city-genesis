@@ -10,21 +10,21 @@
     "estimatedDuration": "Durée du chantier",
     "estimatedCost": "Coût estimé",
     "estimatedMaintenanceCost": "Entretien estimé",
-    "revenueRatio": "({{percent}} % des recettes de cette période)",
+    "revenueRatio": "({{percent}} % des recettes de ce tour)",
     "durationDays": "{{value}} jours",
     "expectedDuration": "Durée prévue du chantier",
     "expectedDurationDays": "environ {{value}} jours",
     "supplyShortageMild": "L'offre de services de construction de la ville est un peu insuffisante. Le chantier devrait durer plus longtemps que l'estimation.",
     "supplyShortageSevere": "Le secteur du bâtiment n'est pas développé dans cette ville : les travaux n'avanceront que très lentement.",
-    "budgetRatioNote": "{{percent}} % du budget de construction de la prochaine période",
+    "budgetRatioNote": "{{percent}} % du budget de construction du prochain tour",
     "availableFunds": "Fonds disponibles",
     "insufficientFunds": "Commande impossible : fonds insuffisants (il manque {{value}})",
     "variantUnaffordable": "Fonds insuffisants",
-    "constructionCostPerEpoch": "Coût de chantier par époque",
-    "demolitionCostPerEpoch": "Coût de démolition par époque",
+    "constructionCostPerEpoch": "Coût de chantier par tour",
+    "demolitionCostPerEpoch": "Coût de démolition par tour",
     "remainingConstruction": "Durée de chantier restante",
     "remainingDemolition": "Durée de démolition restante",
-    "remainingEpochs": "environ {{n}} époques"
+    "remainingEpochs": "environ {{n}} tours"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "dont main-d'œuvre",
     "runningCostMaterial": "dont matières premières",
     "runningCostBudget": "Financé par",
-    "runningCostNote": "Le coût de fonctionnement est une estimation par époque ({{days}} jours) à pleine activité",
-    "runningCostNoteNoDays": "Le coût de fonctionnement est une estimation par époque à pleine activité",
+    "runningCostNote": "Le coût de fonctionnement est une estimation par tour ({{days}} jours) à pleine activité",
+    "runningCostNoteNoDays": "Le coût de fonctionnement est une estimation par tour à pleine activité",
     "unitPeopleValue": "{{value}} personnes",
     "effectRangeTitle": "Zone d'influence",
     "effectRangeArea": "Zone desservie par la fourniture",
@@ -178,7 +178,7 @@
       },
       "river": {
         "name": "Rivière",
-        "note": "Source d'eau définie par son débit (1 unité = 1 m³). Le plafond correspond à 30 jours d'eau prélevable et se remplit à chaque époque."
+        "note": "Source d'eau définie par son débit (1 unité = 1 m³). Le plafond correspond à 30 jours d'eau prélevable et se remplit à chaque tour."
       },
       "lake": {
         "name": "Lac / retenue",

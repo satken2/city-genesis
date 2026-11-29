@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}} : {{title}}",
     "indicatorsTitle": "Indicateurs",
     "problems": {
-      "resource_runway": "La ressource « {{name}} » devrait être épuisée dans environ {{remaining_epochs}} époques",
+      "resource_runway": "La ressource « {{name}} » devrait être épuisée dans environ {{remaining_epochs}} tours",
       "resource_depleted": "La ressource « {{name}} » est épuisée",
       "facility_inoperative": "L'équipement public « {{name}} » ne fonctionne pas",
       "facility_inoperative_labor": "L'équipement public « {{name}} » ne fonctionne pas faute de main-d'œuvre",

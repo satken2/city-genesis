@@ -56,8 +56,8 @@
       "description": "Carte en haut à droite de l'écran qui affiche tour à tour les propos des habitants"
     },
     "epochInterval": {
-      "label": "Intervalle entre les époques",
-      "description": "Tant que le temps s’écoule, l’époque suivante démarre automatiquement à cet intervalle",
+      "label": "Intervalle entre les tours",
+      "description": "Tant que le temps s’écoule, le tour suivant démarre automatiquement à cet intervalle",
       "minutes": "{{minutes}} min"
     },
     "language": {

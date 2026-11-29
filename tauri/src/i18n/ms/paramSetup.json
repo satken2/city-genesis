@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "Kadar susut nilai peralatan",
-        "desc": "Kadar susut nilai stok modal daripada pelaburan peralatan bagi setiap epok."
+        "desc": "Kadar susut nilai stok modal daripada pelaburan peralatan bagi setiap giliran."
       },
       "ELEMENTARY_START_AGE": {
         "label": "Umur mula pendidikan asas",

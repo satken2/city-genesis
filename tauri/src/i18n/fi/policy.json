@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Mittarit",
     "problems": {
-      "resource_runway": "Luonnonvara ”{{name}}” ehtyy noin {{remaining_epochs}} kauden kuluttua",
+      "resource_runway": "Luonnonvara ”{{name}}” ehtyy noin {{remaining_epochs}} vuoron kuluttua",
       "resource_depleted": "Luonnonvara ”{{name}}” on ehtynyt",
       "facility_inoperative": "Julkinen laitos ”{{name}}” ei toimi",
       "facility_inoperative_labor": "Julkinen laitos ”{{name}}” ei toimi työvoimapulan vuoksi",

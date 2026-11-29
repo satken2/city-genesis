@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Показатели",
     "problems": {
-      "resource_runway": "Ресурсът „{{name}}“ ще се изчерпи след около {{remaining_epochs}} епохи",
+      "resource_runway": "Ресурсът „{{name}}“ ще се изчерпи след около {{remaining_epochs}} хода",
       "resource_depleted": "Ресурсът „{{name}}“ е изчерпан",
       "facility_inoperative": "Общественият обект „{{name}}“ не работи",
       "facility_inoperative_labor": "Общественият обект „{{name}}“ не работи поради недостиг на работна ръка",

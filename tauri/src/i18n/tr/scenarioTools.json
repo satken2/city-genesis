@@ -73,7 +73,7 @@
       "targetCount": "Uygulama sonrası kişi sayısı",
       "currentMajor": "{{count}} kişi (%{{ratio}})",
       "ratioSum": "Dağılım toplamı: %{{ratio}} (%100 olmalıdır)",
-      "applyHelp": "“Uygula” değişikliği bir kez uygular. Oranı düşürürseniz beceriler de düşer; uzmanlığı değiştirilen kişilerin diğer ileri düzey becerileri de buna göre ayarlanır. İstihdam değişiklikleri bir sonraki dönemde gerçekleşir.",
+      "applyHelp": "“Uygula” değişikliği bir kez uygular. Oranı düşürürseniz beceriler de düşer; uzmanlığı değiştirilen kişilerin diğer ileri düzey becerileri de buna göre ayarlanır. İstihdam değişiklikleri bir sonraki turda gerçekleşir.",
       "apply": "Uygula",
       "applied": "{{count}} kişinin becerisi değiştirildi",
       "running": "Yürütülüyor…",

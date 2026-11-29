@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "Osaamisvaatimukset",
     "immigrationSkillHint": "Vain päämiehet, joiden osaaminen täyttää vähintään yhden vaatimuksen, hyväksytään (TAI-ehto). Tulomuuttajakotitalouksien päämiesten osaaminen on yleensä enintään 1,0",
     "immigrationQuota": "Vastaanottokiintiö",
-    "immigrationQuotaUnit": "henkeä / kausi",
+    "immigrationQuotaUnit": "henkeä / vuoro",
     "immigrationQuotaHint": "0 = rajoittamaton",
     "welfareTitle": "Sosiaaliturva",
     "welfareDescription": "Aseta kaupungin kotitalouksille maksamat rahaetuudet (työttömyysetuus, eläke, rahasuoritukset ja toimeentulotuki). Etuudet maksetaan sosiaaliturvabudjetin rajoissa, ja ne pienenevät samassa suhteessa, jos budjettiosuutta lasketaan.",

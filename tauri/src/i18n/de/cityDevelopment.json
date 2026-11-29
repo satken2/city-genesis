@@ -54,7 +54,7 @@
       "legendArterial": "Hauptstraße",
       "legendLane": "Nebenstraße",
       "legendParcel": "Neue Parzellen",
-      "suppressLabel": "Eine Weile nicht mehr vorschlagen ({{epochs}} Epochen)"
+      "suppressLabel": "Eine Weile nicht mehr vorschlagen ({{epochs}} Runden)"
     }
   }
 }

@@ -8,7 +8,7 @@
     "preset": "Preset iklim",
     "current": "Pengaturan saat ini",
     "chartHint": "Pilih item pada legenda, lalu seret titik tiap bulan ke atas atau ke bawah untuk menyesuaikan.",
-    "averageHint": "Suhu, curah hujan, dan sinar matahari adalah nilai rata-rata bulanan. Nilai sebenarnya pada setiap siklus berfluktuasi di sekitar rata-rata ini.",
+    "averageHint": "Suhu, curah hujan, dan sinar matahari adalah nilai rata-rata bulanan. Nilai sebenarnya pada setiap giliran berfluktuasi di sekitar rata-rata ini.",
     "apply": "Terapkan",
     "chart": "Grafik suhu dan curah hujan bulanan"
   }

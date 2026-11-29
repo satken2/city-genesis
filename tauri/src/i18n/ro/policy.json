@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Indicatori",
     "problems": {
-      "resource_runway": "Resursa „{{name}}” se va epuiza în aproximativ {{remaining_epochs}} epoci",
+      "resource_runway": "Resursa „{{name}}” se va epuiza în aproximativ {{remaining_epochs}} ture",
       "resource_depleted": "Resursa „{{name}}” s-a epuizat",
       "facility_inoperative": "Facilitatea publică „{{name}}” nu funcționează",
       "facility_inoperative_labor": "Facilitatea publică „{{name}}” nu funcționează din lipsă de forță de muncă",

@@ -28,7 +28,7 @@
     },
     "relocate": {
       "label": "Tawarkan tempat tinggal baru",
-      "message": "Gusur rumah tangga {{name}} dari tempat tinggalnya saat ini?\nRumah tangga ini akan mencari tempat tinggal baru pada siklus berikutnya.",
+      "message": "Gusur rumah tangga {{name}} dari tempat tinggalnya saat ini?\nRumah tangga ini akan mencari tempat tinggal baru pada giliran berikutnya.",
       "confirm": "Gusur",
       "results": {
         "0": "Keluarga {{name}} telah diusir dari rumahnya. Perabotan mereka ditumpuk di pinggir jalan.",

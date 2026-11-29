@@ -73,7 +73,7 @@
       "targetCount": "Jumlah setelah diterapkan",
       "currentMajor": "{{count}} orang ({{ratio}}%)",
       "ratioSum": "Total rincian: {{ratio}}% (harus 100%)",
-      "applyHelp": "Tekan “Terapkan” untuk mengubahnya satu kali. Jika rasio diturunkan, keahlian juga ikut turun, dan keahlian tingkat tinggi lain milik orang yang spesialisasinya diubah juga ikut disesuaikan. Perpindahan kerja terjadi pada siklus berikutnya.",
+      "applyHelp": "Tekan “Terapkan” untuk mengubahnya satu kali. Jika rasio diturunkan, keahlian juga ikut turun, dan keahlian tingkat tinggi lain milik orang yang spesialisasinya diubah juga ikut disesuaikan. Perpindahan kerja terjadi pada giliran berikutnya.",
       "apply": "Terapkan",
       "applied": "Keahlian {{count}} orang telah diubah",
       "running": "Menjalankan…",

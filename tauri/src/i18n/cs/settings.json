@@ -56,8 +56,8 @@
       "description": "Karta vpravo nahoře, na které se postupně zobrazují výroky občanů"
     },
     "epochInterval": {
-      "label": "Interval epoch",
-      "description": "Když čas běží, další epocha začne automaticky po tomto intervalu",
+      "label": "Interval kol",
+      "description": "Když čas běží, další kolo začne automaticky po tomto intervalu",
       "minutes": "{{minutes}} min"
     },
     "language": {
