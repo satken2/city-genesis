@@ -54,7 +54,7 @@
       "legendArterial": "Artère principale",
       "legendLane": "Rue locale",
       "legendParcel": "Nouvelles parcelles",
-      "suppressLabel": "Ne plus proposer pendant un moment ({{epochs}} époques)"
+      "suppressLabel": "Ne plus proposer pendant un moment ({{epochs}} tours)"
     }
   }
 }

@@ -4415,7 +4415,7 @@
         },
         "resource_runway": {
           "0": {
-            "0": "{{target}} skulle være udtømt om cirka {{remaining_epochs}} epoker. Hvad så?",
+            "0": "{{target}} skulle være udtømt om cirka {{remaining_epochs}} runder. Hvad så?",
             "1": "Rygtet siger, at {{target}} snart er opbrugt. Borgmester, har du en plan B?",
             "2": "Jeg hører, at {{target}} næsten er tømt. Bakkerne ser helt ensomme ud nu.",
             "3": "Folk siger, at {{target}} ikke holder længe i det her tempo. Håber ikke, mit job ryger med.",

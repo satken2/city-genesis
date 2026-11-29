@@ -8,7 +8,7 @@
     "preset": "Klimavorlage",
     "current": "Aktuelle Einstellungen",
     "chartHint": "Wählen Sie in der Legende eine Größe aus und ziehen Sie ihre monatlichen Punkte nach oben oder unten.",
-    "averageHint": "Temperatur, Niederschlag und Sonnenschein sind Monatsdurchschnitte. Die tatsächlichen Werte schwanken in jeder Epoche um diese Durchschnitte.",
+    "averageHint": "Temperatur, Niederschlag und Sonnenschein sind Monatsdurchschnitte. Die tatsächlichen Werte schwanken in jeder Runde um diese Durchschnitte.",
     "apply": "Anwenden",
     "chart": "Monatliches Klimadiagramm"
   }

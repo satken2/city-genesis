@@ -10,21 +10,21 @@
     "estimatedDuration": "Byggtid",
     "estimatedCost": "Uppskattad kostnad",
     "estimatedMaintenanceCost": "Uppskattat underhåll",
-    "revenueRatio": "({{percent}} % av epokens intäkter)",
+    "revenueRatio": "({{percent}} % av omgångens intäkter)",
     "durationDays": "{{value}} dagar",
     "expectedDuration": "Förväntad byggtid",
     "expectedDurationDays": "Ca {{value}} dagar",
     "supplyShortageMild": "Det råder viss brist på byggtjänster i staden. Byggtiden blir troligen längre än beräknat.",
     "supplyShortageSevere": "Byggbranschen är inte utvecklad i den här staden, så arbetet går bara framåt lite i taget.",
-    "budgetRatioNote": "{{percent}} % av nästa epoks byggbudget",
+    "budgetRatioNote": "{{percent}} % av nästa omgångs byggbudget",
     "availableFunds": "Tillgängliga medel",
     "insufficientFunds": "Det går inte att beställa eftersom pengarna inte räcker (det fattas {{value}})",
     "variantUnaffordable": "Pengarna räcker inte",
-    "constructionCostPerEpoch": "Byggkostnad per epok",
-    "demolitionCostPerEpoch": "Rivningskostnad per epok",
+    "constructionCostPerEpoch": "Byggkostnad per omgång",
+    "demolitionCostPerEpoch": "Rivningskostnad per omgång",
     "remainingConstruction": "Återstående byggtid",
     "remainingDemolition": "Återstående rivningstid",
-    "remainingEpochs": "Ca {{n}} epoker"
+    "remainingEpochs": "Ca {{n}} omgångar"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "varav personal",
     "runningCostMaterial": "varav råvaror",
     "runningCostBudget": "Belastar budget",
-    "runningCostNote": "Driftkostnaden är en uppskattning per epok ({{days}} dagar) vid full drift",
-    "runningCostNoteNoDays": "Driftkostnaden är en uppskattning per epok vid full drift",
+    "runningCostNote": "Driftkostnaden är en uppskattning per omgång ({{days}} dagar) vid full drift",
+    "runningCostNoteNoDays": "Driftkostnaden är en uppskattning per omgång vid full drift",
     "unitPeopleValue": "{{value}} personer",
     "effectRangeTitle": "Räckvidd",
     "effectRangeArea": "Område som nås av utbudet",
@@ -176,7 +176,7 @@
       },
       "river": {
         "name": "Vattendrag",
-        "note": "En vattentäkt som bestäms av flödet (1 enhet = 1 m³). Taket motsvarar 30 dagars uttagbart vatten och fylls på helt varje epok."
+        "note": "En vattentäkt som bestäms av flödet (1 enhet = 1 m³). Taket motsvarar 30 dagars uttagbart vatten och fylls på helt varje omgång."
       },
       "lake": {
         "name": "Sjö/dammsjö",

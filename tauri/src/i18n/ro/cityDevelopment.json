@@ -54,7 +54,7 @@
       "legendArterial": "Arteră principală",
       "legendLane": "Stradă locală",
       "legendParcel": "Parcele noi",
-      "suppressLabel": "Nu mai propune o vreme ({{epochs}} epoci)"
+      "suppressLabel": "Nu mai propune o vreme ({{epochs}} ture)"
     }
   }
 }

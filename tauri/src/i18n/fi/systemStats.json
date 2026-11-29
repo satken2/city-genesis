@@ -2,9 +2,9 @@
   "systemStats": {
     "load": {
       "title": "Simulaation kuormitus",
-      "heading": "Viimeisimmän kauden laskenta-aika ({{days}} päivää)",
+      "heading": "Viimeisimmän vuoron laskenta-aika ({{days}} päivää)",
       "noData": "Ei mittaustietoja",
-      "note": "Kun useita kausia ajetaan peräkkäin, arvo koskee viimeistä kautta. Käsittelymäärä on kaupungin koosta arvioitu suuntaa-antava määrä tärkeimpien vertailujen yhdistelmistä.",
+      "note": "Kun useita vuoroja ajetaan peräkkäin, arvo koskee viimeistä vuoroa. Käsittelymäärä on kaupungin koosta arvioitu suuntaa-antava määrä tärkeimpien vertailujen yhdistelmistä.",
       "colGroup": "Käsittely",
       "colTime": "Aika",
       "colWorkload": "Käsittelymäärä",
@@ -56,10 +56,10 @@
       "title": "Simulaation yksinkertaistaminen",
       "intro": "Suuria kaupunkeja varten on tulossa asetuksia, jotka yksinkertaistavat laskentaa. Niitä ei voi vielä muuttaa.",
       "warning": "Voi vaikuttaa pelitasapainoon. Muutosta ei voi perua",
-      "irreversible": "Yksinkertaistamisen aiheuttamat muutokset säilyvät myöhemmillä kausilla. Käyttöön otettua yksinkertaistusta ei voi poistaa eikä sen tasoa laskea.",
+      "irreversible": "Yksinkertaistamisen aiheuttamat muutokset säilyvät myöhemmillä vuoroilla. Käyttöön otettua yksinkertaistusta ei voi poistaa eikä sen tasoa laskea.",
       "undecided": "Ei päätetty",
       "candidates": "ehdokasta enintään",
-      "epochs": "kauden välein",
+      "epochs": "vuoron välein",
       "off": "Pois",
       "on": "Päällä",
       "goods": {

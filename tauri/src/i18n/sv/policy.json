@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Indikatorer",
     "problems": {
-      "resource_runway": "Resursen ”{{name}}” väntas ta slut om ungefär {{remaining_epochs}} epoker",
+      "resource_runway": "Resursen ”{{name}}” väntas ta slut om ungefär {{remaining_epochs}} omgångar",
       "resource_depleted": "Resursen ”{{name}}” har tagit slut",
       "facility_inoperative": "Den offentliga anläggningen ”{{name}}” är inte i drift",
       "facility_inoperative_labor": "Den offentliga anläggningen ”{{name}}” är inte i drift på grund av personalbrist",

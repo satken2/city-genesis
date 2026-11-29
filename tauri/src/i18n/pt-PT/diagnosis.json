@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Diagnosticar de novo",
-    "note": "Percorre as causas do problema com base no último resultado da simulação. Depois de resolver, execute a época seguinte para atualizar o resultado.",
+    "note": "Percorre as causas do problema com base no último resultado da simulação. Depois de resolver, execute o turno seguinte para atualizar o resultado.",
     "noProblem": {
       "title": "Não foram encontrados problemas",
       "description": "De momento, não há problemas a assinalar neste agente económico."
@@ -47,7 +47,7 @@
       },
       "material_unmet_unknown": {
         "title": "Não foi possível identificar a matéria-prima em falta",
-        "description": "Pode acontecer, por exemplo, logo após uma redução da procura. Veja o resultado da próxima época."
+        "description": "Pode acontecer, por exemplo, logo após uma redução da procura. Veja o resultado do próximo turno."
       },
       "infra_disconnected": {
         "title": "Sem ligação à rede de {{product_name}}",
@@ -107,7 +107,7 @@
       },
       "infra_unexplained": {
         "title": "A rede parece estar em bom estado",
-        "description": "A produção e as ligações são suficientes, pelo que a falta pode ter sido temporária. Veja o resultado da próxima época."
+        "description": "A produção e as ligações são suficientes, pelo que a falta pode ter sido temporária. Veja o resultado do próximo turno."
       },
       "market_no_supplier": {
         "title": "Não há fornecedores de {{product_name}} na cidade",
@@ -195,7 +195,7 @@
       },
       "transit_unexplained": {
         "title": "Os depósitos parecem estar em bom estado",
-        "description": "A oferta e as ligações são suficientes, pelo que a falta pode ter sido temporária. Veja o resultado da próxima época."
+        "description": "A oferta e as ligações são suficientes, pelo que a falta pode ter sido temporária. Veja o resultado do próximo turno."
       }
     }
   }

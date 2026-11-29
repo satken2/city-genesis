@@ -10,21 +10,21 @@
     "estimatedDuration": "Doba výstavby",
     "estimatedCost": "Odhadované náklady",
     "estimatedMaintenanceCost": "Odhadovaná údržba",
-    "revenueRatio": "({{percent}} % příjmů této epochy)",
+    "revenueRatio": "({{percent}} % příjmů tohoto kola)",
     "durationDays": "{{value}} dní",
     "expectedDuration": "Předpokládaná doba výstavby",
     "expectedDurationDays": "cca {{value}} dní",
     "supplyShortageMild": "Stavebních služeb je ve městě poněkud nedostatek. Výstavba nejspíš potrvá déle, než se odhaduje.",
     "supplyShortageSevere": "Stavebnictví v tomto městě není rozvinuté, takže práce postupují jen pomalu.",
-    "budgetRatioNote": "{{percent}} % rozpočtu na výstavbu v příští epoše",
+    "budgetRatioNote": "{{percent}} % rozpočtu na výstavbu v příštím kole",
     "availableFunds": "Dostupné prostředky",
     "insufficientFunds": "Zakázku nelze zadat kvůli nedostatku prostředků (chybí {{value}})",
     "variantUnaffordable": "Nedostatek prostředků",
-    "constructionCostPerEpoch": "Náklady na výstavbu za epochu",
-    "demolitionCostPerEpoch": "Náklady na demolici za epochu",
+    "constructionCostPerEpoch": "Náklady na výstavbu za kolo",
+    "demolitionCostPerEpoch": "Náklady na demolici za kolo",
     "remainingConstruction": "Zbývající doba výstavby",
     "remainingDemolition": "Zbývající doba demolice",
-    "remainingEpochs": "epoch: cca {{n}}"
+    "remainingEpochs": "kol: cca {{n}}"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "z toho mzdy",
     "runningCostMaterial": "z toho suroviny",
     "runningCostBudget": "Hrazeno z rozpočtu",
-    "runningCostNote": "Provozní náklady jsou odhad za jednu epochu ({{days}} dní) při plném provozu",
-    "runningCostNoteNoDays": "Provozní náklady jsou odhad za jednu epochu při plném provozu",
+    "runningCostNote": "Provozní náklady jsou odhad za jedno kolo ({{days}} dní) při plném provozu",
+    "runningCostNoteNoDays": "Provozní náklady jsou odhad za jedno kolo při plném provozu",
     "unitPeopleValue": "{{value}} os.",
     "effectRangeTitle": "Dosah účinku",
     "effectRangeArea": "Oblast, kam sahají dodávky",
@@ -176,7 +176,7 @@
       },
       "river": {
         "name": "Řeka",
-        "note": "Vodní zdroj určený průtokem (1 jednotka = 1 m³). Horní mez odpovídá 30 dnům odebratelné vody a každou epochu se znovu naplní."
+        "note": "Vodní zdroj určený průtokem (1 jednotka = 1 m³). Horní mez odpovídá 30 dnům odebratelné vody a každé kolo se znovu naplní."
       },
       "lake": {
         "name": "Jezero / přehradní nádrž",

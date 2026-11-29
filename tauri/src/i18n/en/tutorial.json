@@ -73,7 +73,7 @@
         "title": "Let the City Expand Itself",
         "run": "First, let's advance time. Press “Start” in the cockpit to advance time just once.",
         "result": "Time has advanced. After reviewing the results, close the results window.",
-        "proposal": "When fewer than 10% of the parcels you can build on are vacant, the city proposes expanding the road network at the end of an epoch. On the map, the lines are new roads and the squares are the parcels made when the roads are completed. Check the estimated cost, then press “OK” to approve the proposal.",
+        "proposal": "When fewer than 10% of the parcels you can build on are vacant, the city proposes expanding the road network at the end of a turn. On the map, the lines are new roads and the squares are the parcels made when the roads are completed. Check the estimated cost, then press “OK” to approve the proposal.",
         "explain": "Approved roads become “Construction Planned”. Once they are completed, parcels appear along them, and residents and businesses start putting up buildings. You don't have to wait for a proposal: you can also paint an area with “Automatic City Development” on the icon panel to expand the city. Next, let's build a road with your own hands. Press “Next”."
       },
       "step10": {

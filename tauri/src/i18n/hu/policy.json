@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Mutatók",
     "problems": {
-      "resource_runway": "Kb. {{remaining_epochs}} korszak múlva kimerül az erőforrás: „{{name}}”",
+      "resource_runway": "Kb. {{remaining_epochs}} kör múlva kimerül az erőforrás: „{{name}}”",
       "resource_depleted": "Kimerült az erőforrás: „{{name}}”",
       "facility_inoperative": "Nem működik a közlétesítmény: „{{name}}”",
       "facility_inoperative_labor": "Munkaerőhiány miatt nem működik a közlétesítmény: „{{name}}”",

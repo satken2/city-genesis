@@ -56,8 +56,8 @@
       "description": "Karte oben rechts auf dem Bildschirm, die nacheinander Äußerungen der Bürger anzeigt"
     },
     "epochInterval": {
-      "label": "Epochenintervall",
-      "description": "Solange die Zeit läuft, beginnt die nächste Epoche automatisch in diesem Abstand",
+      "label": "Rundenintervall",
+      "description": "Solange die Zeit läuft, beginnt die nächste Runde automatisch in diesem Abstand",
       "minutes": "{{minutes}} Min."
     },
     "language": {

@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "スキル要件",
     "immigrationSkillHint": "いずれかのスキルを満たす世帯主のみ許可します（OR条件）。移民の世帯主は通常スキル1.0以下です",
     "immigrationQuota": "受け入れ上限人数",
-    "immigrationQuotaUnit": "人 / エポック",
+    "immigrationQuotaUnit": "人 / ターン",
     "immigrationQuotaHint": "0 = 無制限",
     "welfareTitle": "社会保障",
     "welfareDescription": "市政府から世帯への現金給付（失業給付・年金・現金の支給・生活扶助）の政策を設定します。給付は社会保障予算の枠内で支払われ、予算比率を下げると同率で按分されます。",

@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Diagnosticer igen",
-    "note": "Følger årsagerne til problemet trin for trin ud fra det seneste simuleringsresultat. Når du har rettet problemet, bliver resultatet opdateret, når du kører næste epoke.",
+    "note": "Følger årsagerne til problemet trin for trin ud fra det seneste simuleringsresultat. Når du har rettet problemet, bliver resultatet opdateret, når du kører næste runde.",
     "noProblem": {
       "title": "Ingen problemer fundet",
       "description": "Der er ingen problemer at rapportere for denne aktør lige nu."
@@ -47,7 +47,7 @@
       },
       "material_unmet_unknown": {
         "title": "Den manglende råvare kunne ikke identificeres",
-        "description": "Det kan ske lige efter, at efterspørgslen er faldet. Se resultatet af næste epoke."
+        "description": "Det kan ske lige efter, at efterspørgslen er faldet. Se resultatet af næste runde."
       },
       "infra_disconnected": {
         "title": "Ikke tilsluttet nettet for {{product_name}}",
@@ -107,7 +107,7 @@
       },
       "infra_unexplained": {
         "title": "Nettet ser ud til at være i orden",
-        "description": "Både produktion og tilslutning er tilstrækkelig, så manglen kan have været midlertidig. Se resultatet af næste epoke."
+        "description": "Både produktion og tilslutning er tilstrækkelig, så manglen kan have været midlertidig. Se resultatet af næste runde."
       },
       "market_no_supplier": {
         "title": "Byen har ingen leverandør af {{product_name}}",
@@ -195,7 +195,7 @@
       },
       "transit_unexplained": {
         "title": "Depoterne ser ud til at være i orden",
-        "description": "Både forsyning og tilslutning er tilstrækkelig, så manglen kan have været midlertidig. Se resultatet af næste epoke."
+        "description": "Både forsyning og tilslutning er tilstrækkelig, så manglen kan have været midlertidig. Se resultatet af næste runde."
       }
     }
   }

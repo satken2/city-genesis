@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Indikatorer",
     "problems": {
-      "resource_runway": "Ressourcen »{{name}}« er opbrugt om ca. {{remaining_epochs}} epoker",
+      "resource_runway": "Ressourcen »{{name}}« er opbrugt om ca. {{remaining_epochs}} runder",
       "resource_depleted": "Ressourcen »{{name}}« er opbrugt",
       "facility_inoperative": "Det offentlige anlæg »{{name}}« er ikke i drift",
       "facility_inoperative_labor": "Det offentlige anlæg »{{name}}« er ikke i drift på grund af mangel på arbejdskraft",

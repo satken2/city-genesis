@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Показники",
     "problems": {
-      "resource_runway": "Ресурс «{{name}}» скоро вичерпається (залишилося приблизно епох: {{remaining_epochs}})",
+      "resource_runway": "Ресурс «{{name}}» скоро вичерпається (залишилося приблизно ходів: {{remaining_epochs}})",
       "resource_depleted": "Ресурс «{{name}}» вичерпано",
       "facility_inoperative": "Муніципальний об'єкт «{{name}}» не працює",
       "facility_inoperative_labor": "Муніципальний об'єкт «{{name}}» не працює через брак робочої сили",

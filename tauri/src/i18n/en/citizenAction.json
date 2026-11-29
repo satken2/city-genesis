@@ -28,7 +28,7 @@
     },
     "relocate": {
       "label": "Suggest a new home",
-      "message": "Evict {{name}}'s household from their current home?\nThey will look for a new home in the next epoch.",
+      "message": "Evict {{name}}'s household from their current home?\nThey will look for a new home in the next turn.",
       "confirm": "Evict",
       "results": {
         "0": "{{name}}'s family has been thrown out of their home. Their furniture is piled up by the road.",

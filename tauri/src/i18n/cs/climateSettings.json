@@ -8,7 +8,7 @@
     "preset": "Předvolba klimatu",
     "current": "Aktuální nastavení",
     "chartHint": "Vyberte položku v legendě a tažením bodů jednotlivých měsíců nahoru a dolů ji upravte.",
-    "averageHint": "Teplota, srážky a sluneční svit jsou měsíční průměry. Skutečné hodnoty v jednotlivých epochách kolem těchto průměrů kolísají.",
+    "averageHint": "Teplota, srážky a sluneční svit jsou měsíční průměry. Skutečné hodnoty v jednotlivých kolech kolem těchto průměrů kolísají.",
     "apply": "Použít",
     "chart": "Klimadiagram podle měsíců"
   }

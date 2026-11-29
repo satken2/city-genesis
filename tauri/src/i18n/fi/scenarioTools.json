@@ -73,7 +73,7 @@
       "targetCount": "Asukkaita käytön jälkeen",
       "currentMajor": "{{count}} ({{ratio}} %)",
       "ratioSum": "Erikoisalojen osuudet yhteensä: {{ratio}} % (oltava 100 %)",
-      "applyHelp": "”Käytä” muuttaa osaamista kerran. Osuuden pienentäminen voi laskea osaamista, ja erikoisalan vaihtaminen säätää muuta korkeaa osaamista. Työpaikat muuttuvat seuraavalla kaudella.",
+      "applyHelp": "”Käytä” muuttaa osaamista kerran. Osuuden pienentäminen voi laskea osaamista, ja erikoisalan vaihtaminen säätää muuta korkeaa osaamista. Työpaikat muuttuvat seuraavalla vuorolla.",
       "apply": "Käytä",
       "applied": "Osaamista muutettu asukkailta: {{count}}",
       "running": "Suoritetaan…",

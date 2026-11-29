@@ -2,9 +2,9 @@
   "systemStats": {
     "load": {
       "title": "Carga da simulação",
-      "heading": "Tempo de cálculo da última época ({{days}} dias)",
+      "heading": "Tempo de cálculo do último turno ({{days}} dias)",
       "noData": "Sem dados de medição",
-      "note": "Quando várias épocas são executadas seguidas, mostra o valor da última. O número de operações é uma estimativa do número de combinações nas principais comparações, calculada a partir do tamanho da cidade.",
+      "note": "Quando vários turnos são executados seguidos, mostra o valor do último. O número de operações é uma estimativa do número de combinações nas principais comparações, calculada a partir do tamanho da cidade.",
       "colGroup": "Processo",
       "colTime": "Tempo",
       "colWorkload": "Nº de operações",
@@ -56,10 +56,10 @@
       "title": "Aproximação da simulação",
       "intro": "Estão previstas opções para simplificar os cálculos em cidades grandes. Por enquanto, não é possível alterá-las.",
       "warning": "Pode afetar o balanceamento do jogo. Não é possível desfazer",
-      "irreversible": "As mudanças causadas pela aproximação permanecem nas épocas seguintes. Depois de ativada, a aproximação não pode ser desativada nem reduzida.",
+      "irreversible": "As mudanças causadas pela aproximação permanecem nos turnos seguintes. Depois de ativada, a aproximação não pode ser desativada nem reduzida.",
       "undecided": "A definir",
       "candidates": "candidatos no máximo",
-      "epochs": "épocas entre revisões",
+      "epochs": "turnos entre revisões",
       "off": "Desligado",
       "on": "Ligado",
       "goods": {

@@ -4415,7 +4415,7 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Det sägs att {{target}} är uttömt om ungefär {{remaining_epochs}} epoker. Vad händer sen?",
+            "0": "Det sägs att {{target}} är uttömt om ungefär {{remaining_epochs}} omgångar. Vad händer sen?",
             "1": "Ryktet säger att {{target}} snart sinar. Borgmästarn, har du en plan B?",
             "2": "Jag hörde att {{target}} nästan är utplundrat. Bergen ser lite ensamma ut nu.",
             "3": "Tydligen räcker {{target}} inte länge i den här takten. Hoppas inte mitt jobb försvinner också.",

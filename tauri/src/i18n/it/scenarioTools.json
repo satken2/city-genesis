@@ -73,7 +73,7 @@
       "targetCount": "Residenti dopo l'applicazione",
       "currentMajor": "{{count}} ({{ratio}}%)",
       "ratioSum": "Totale della ripartizione: {{ratio}}% (deve essere 100%)",
-      "applyHelp": "“Applica” esegue la modifica una sola volta. Riducendo una quota si abbassano anche le competenze; per chi cambia specializzazione vengono adeguate anche le altre competenze avanzate. I cambi di impiego avvengono nell'epoca successiva.",
+      "applyHelp": "“Applica” esegue la modifica una sola volta. Riducendo una quota si abbassano anche le competenze; per chi cambia specializzazione vengono adeguate anche le altre competenze avanzate. I cambi di impiego avvengono nel turno successivo.",
       "apply": "Applica",
       "applied": "Residenti con competenze modificate: {{count}}",
       "running": "In esecuzione…",

@@ -73,7 +73,7 @@
         "title": "Nechte město růst samo",
         "run": "Nejprve posuňte čas. Stiskněte v kokpitu jednou „Spustit“.",
         "result": "Čas se posunul. Až si prohlédnete výsledky, zavřete okno s výsledky.",
-        "proposal": "Když je volných parcel k zastavění méně než 10 %, navrhne město na konci epochy rozšíření silniční sítě. Na mapě jsou čáry nové silnice a čtverce parcely, které vzniknou po dokončení silnic. Zkontrolujte odhadované náklady a stisknutím „OK“ návrh schvalte.",
+        "proposal": "Když je volných parcel k zastavění méně než 10 %, navrhne město na konci kola rozšíření silniční sítě. Na mapě jsou čáry nové silnice a čtverce parcely, které vzniknou po dokončení silnic. Zkontrolujte odhadované náklady a stisknutím „OK“ návrh schvalte.",
         "explain": "Schválené silnice získají stav „Plánovaná výstavba“. Po dokončení podél nich vzniknou parcely a obyvatelé a firmy začnou stavět budovy. Na návrh čekat nemusíte: můžete také vybarvit oblast pomocí „Automatický rozvoj města“ na panelu ikon a město rozšířit. Teď postavíte silnici vlastníma rukama. Stiskněte „Další“."
       },
       "step10": {
@@ -755,7 +755,7 @@
     "pathConstructionElevated": "Stavba silnic a kolejí. Klikněte na terén ve 3D zobrazení: levým kliknutím přidáte vrchol, pravým kliknutím potvrdíte tvar a vrcholy lze přesouvat přetažením. Podržením Ctrl otevřete nabídku nastavení (oblouk/přímka, přichytávání). Klávesami PageUp/PageDown nebo 1/2 měníte výšku, klávesami 3/4 výšku náspu či zářezu.",
     "bulldozer": "Režim buldozeru. Levým kliknutím odstraníte prázdné parcely, plánované budovy, plánované silnice a dekorativní objekty v terénu (plošně rozmístěné objekty se po potvrzení odstraní celé najednou). Dalším stisknutím tlačítka režim ukončíte.",
     "bulldozerInstant": "Režim buldozeru. Levým kliknutím okamžitě a bez potvrzení smažete budovy, silnice, prázdné parcely a dekorativní objekty v terénu. Budovy zmizí i s nájemci a obyvateli a terén se do původního stavu nevrátí (radnici, hraniční přechod a úseky veřejné dopravy smazat nelze; jen plošně rozmístěné objekty se po potvrzení odstraní celé najednou). Dalším stisknutím tlačítka režim ukončíte.",
-    "cityBudget": "Rozhodněte, jak rozdělit prostředky získané z daní a z provozu služeb na další období. Když městská správa nakupuje materiál na stavbu silnic nebo provoz veřejných zařízení, může nakupovat jen v rámci zde stanoveného rozpočtu. Při nedostatečném rozpočtu může dojít i k propouštění zaměstnanců veřejných zařízení.",
+    "cityBudget": "Rozhodněte, jak rozdělit prostředky získané z daní a z provozu služeb na další kolo. Když městská správa nakupuje materiál na stavbu silnic nebo provoz veřejných zařízení, může nakupovat jen v rámci zde stanoveného rozpočtu. Při nedostatečném rozpočtu může dojít i k propouštění zaměstnanců veřejných zařízení.",
     "resourceEdit": "Vytvoření oblasti přírodních zdrojů. Vyberte typ zdroje a klikněte na terén. Levým kliknutím přidáte vrchol, kliknutím na hranu vložíte vrchol a pravým kliknutím vrchol odstraníte. Přetažením vrchol přesunete.",
     "grading": "Levým kliknutím umisťujte vrcholy, pravým kliknutím potvrďte oblast."
   }

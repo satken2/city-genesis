@@ -4415,7 +4415,7 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Állítólag {{target}} készletei kb. {{remaining_epochs}} korszak alatt kimerülnek. És aztán mi lesz?",
+            "0": "Állítólag {{target}} készletei kb. {{remaining_epochs}} kör alatt kimerülnek. És aztán mi lesz?",
             "1": "Azt beszélik, {{target}} hamarosan kimerül. Polgármester, van B terved?",
             "2": "Úgy hallom, {{target}} körül annyit bányásztak, hogy egészen kopárak lettek a hegyek.",
             "3": "Azt mondják, ilyen tempóban {{target}} nem sokáig bírja. Remélem, a munkahelyem nem vész oda vele.",

@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "Compétences exigées",
     "immigrationSkillHint": "Seuls les chefs de ménage remplissant au moins une des compétences sont admis (condition OU). Les chefs de ménage immigrés ont généralement des compétences de 1,0 ou moins",
     "immigrationQuota": "Plafond d'accueil",
-    "immigrationQuotaUnit": "personnes / époque",
+    "immigrationQuotaUnit": "personnes / tour",
     "immigrationQuotaHint": "0 = illimité",
     "welfareTitle": "Protection sociale",
     "welfareDescription": "Définit les transferts en espèces de la ville vers les ménages (allocations chômage, pensions, versements en espèces, aide à la subsistance). Les prestations sont versées dans la limite du budget de protection sociale et réduites proportionnellement si le ratio budgétaire baisse.",

@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Diagnosis semula",
-    "note": "Menjejak punca masalah satu demi satu berdasarkan keputusan simulasi terakhir. Selepas mengambil tindakan, jalankan epok seterusnya untuk mengemas kini keputusan.",
+    "note": "Menjejak punca masalah satu demi satu berdasarkan keputusan simulasi terakhir. Selepas mengambil tindakan, jalankan giliran seterusnya untuk mengemas kini keputusan.",
     "noProblem": {
       "title": "Tiada masalah ditemui",
       "description": "Buat masa ini tiada masalah yang perlu dilaporkan bagi entiti ekonomi ini."
@@ -47,7 +47,7 @@
       },
       "material_unmet_unknown": {
         "title": "Bahan mentah yang kurang tidak dapat dikenal pasti",
-        "description": "Ini boleh berlaku sejurus selepas permintaan menurun. Semak keputusan epok seterusnya."
+        "description": "Ini boleh berlaku sejurus selepas permintaan menurun. Semak keputusan giliran seterusnya."
       },
       "infra_disconnected": {
         "title": "Tidak bersambung ke rangkaian {{product_name}}",
@@ -107,7 +107,7 @@
       },
       "infra_unexplained": {
         "title": "Keadaan rangkaian kelihatan normal",
-        "description": "Pengeluaran dan sambungan mencukupi, jadi kekurangan itu mungkin hanya sementara. Semak keputusan epok seterusnya."
+        "description": "Pengeluaran dan sambungan mencukupi, jadi kekurangan itu mungkin hanya sementara. Semak keputusan giliran seterusnya."
       },
       "market_no_supplier": {
         "title": "Tiada pembekal {{product_name}} di bandar",
@@ -195,7 +195,7 @@
       },
       "transit_unexplained": {
         "title": "Keadaan depoh kelihatan normal",
-        "description": "Bekalan dan sambungan mencukupi, jadi kekurangan itu mungkin hanya sementara. Semak keputusan epok seterusnya."
+        "description": "Bekalan dan sambungan mencukupi, jadi kekurangan itu mungkin hanya sementara. Semak keputusan giliran seterusnya."
       }
     }
   }

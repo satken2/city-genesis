@@ -4415,7 +4415,7 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Visstnok er {{target}} tømt om ca. {{remaining_epochs}} epoker. Hva skjer da?",
+            "0": "Visstnok er {{target}} tømt om ca. {{remaining_epochs}} runder. Hva skjer da?",
             "1": "Ryktet sier at {{target}} snart er tomt. Ordfører, har du en plan B?",
             "2": "Jeg hører at {{target}} er nesten utvunnet. Åsene ser litt ensomme ut nå.",
             "3": "Det sies at {{target}} ikke varer lenge i dette tempoet. Håper ikke jobben min forsvinner samtidig.",

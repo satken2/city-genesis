@@ -21,7 +21,7 @@
       "snow": "Neve",
       "blizzard": "Nevasca"
     },
-    "epochClimate": "Clima da época",
+    "epochClimate": "Clima do turno",
     "temperature": "Temperatura",
     "precipitation": "Precipitação",
     "sunlight": "Intensidade da luz solar",

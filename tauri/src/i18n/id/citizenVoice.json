@@ -4415,7 +4415,7 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Katanya {{target}} bakal habis ditambang sekitar {{remaining_epochs}} siklus lagi. Setelah itu mau bagaimana?",
+            "0": "Katanya {{target}} bakal habis ditambang sekitar {{remaining_epochs}} giliran lagi. Setelah itu mau bagaimana?",
             "1": "Kabarnya {{target}} sebentar lagi habis. Wali Kota, sudah punya rencana cadangan?",
             "2": "Dengar-dengar {{target}} kebanyakan dikeruk, pegunungannya jadi kelihatan gersang.",
             "3": "Katanya dengan laju begini {{target}} cepat habis. Semoga pekerjaanku nggak ikut habis.",

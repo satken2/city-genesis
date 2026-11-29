@@ -4415,7 +4415,7 @@
         },
         "resource_runway": {
           "0": {
-            "0": "{{target}} – podobno do wyczerpania zostało już tylko tyle epok: {{remaining_epochs}}. I co potem?",
+            "0": "{{target}} – podobno do wyczerpania zostało już tylko tyle tur: {{remaining_epochs}}. I co potem?",
             "1": "Krąży plotka, że {{target}} zaraz się wyczerpie. Burmistrzu, masz plan B?",
             "2": "{{target}} – podobno wydobyto już prawie wszystko. Okolica jakoś posmutniała.",
             "3": "{{target}} – podobno przy tym tempie szybko się skończy. Oby moja praca nie skończyła się razem z tym.",

@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "지표",
     "problems": {
-      "resource_runway": "자원 「{{name}}」이(가) 약 {{remaining_epochs}}에포크 후 고갈될 전망임",
+      "resource_runway": "자원 「{{name}}」이(가) 약 {{remaining_epochs}}턴 후 고갈될 전망임",
       "resource_depleted": "자원 「{{name}}」이(가) 고갈됨",
       "facility_inoperative": "공공시설 「{{name}}」이(가) 운영되지 않고 있음",
       "facility_inoperative_labor": "공공시설 「{{name}}」이(가) 노동력 부족으로 운영되지 않고 있음",

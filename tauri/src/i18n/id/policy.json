@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Indikator",
     "problems": {
-      "resource_runway": "Sumber daya “{{name}}” akan habis dalam sekitar {{remaining_epochs}} siklus lagi",
+      "resource_runway": "Sumber daya “{{name}}” akan habis dalam sekitar {{remaining_epochs}} giliran lagi",
       "resource_depleted": "Sumber daya “{{name}}” sudah habis",
       "facility_inoperative": "Fasilitas umum “{{name}}” tidak dapat beroperasi",
       "facility_inoperative_labor": "Fasilitas umum “{{name}}” tidak dapat beroperasi karena kekurangan tenaga kerja",

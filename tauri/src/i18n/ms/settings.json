@@ -56,8 +56,8 @@
       "description": "Kad di penjuru kanan atas skrin yang memaparkan kata-kata warga kota secara bergilir"
     },
     "epochInterval": {
-      "label": "Selang epok",
-      "description": "Selagi masa berjalan, epok seterusnya bermula secara automatik pada selang ini",
+      "label": "Selang giliran",
+      "description": "Selagi masa berjalan, giliran seterusnya bermula secara automatik pada selang ini",
       "minutes": "{{minutes}} min"
     },
     "language": {

@@ -8,7 +8,7 @@
     "preset": "Climate preset",
     "current": "Current settings",
     "chartHint": "Select a series in the legend, then drag its monthly points vertically.",
-    "averageHint": "Temperature, precipitation and sunlight are monthly averages. Actual values vary each epoch around these averages.",
+    "averageHint": "Temperature, precipitation and sunlight are monthly averages. Actual values vary each turn around these averages.",
     "apply": "Apply",
     "chart": "Monthly climate chart"
   }

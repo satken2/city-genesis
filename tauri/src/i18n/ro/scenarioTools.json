@@ -73,7 +73,7 @@
       "targetCount": "Locuitori după aplicare",
       "currentMajor": "{{count}} ({{ratio}}%)",
       "ratioSum": "Total specializări: {{ratio}}% (trebuie să fie 100%)",
-      "applyHelp": "„Aplică” face modificarea o singură dată. Dacă reduci o proporție, scad și calificările, iar la cei cărora li se schimbă specializarea se ajustează și celelalte calificări înalte. Schimbările de loc de muncă au loc în epoca următoare.",
+      "applyHelp": "„Aplică” face modificarea o singură dată. Dacă reduci o proporție, scad și calificările, iar la cei cărora li se schimbă specializarea se ajustează și celelalte calificări înalte. Schimbările de loc de muncă au loc în tura următoare.",
       "apply": "Aplică",
       "applied": "Calificări modificate pentru locuitori: {{count}}",
       "running": "Se execută…",

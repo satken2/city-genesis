@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "Požadavky na kvalifikaci",
     "immigrationSkillHint": "Přijati budou jen ti, jejichž hlava domácnosti splní alespoň jednu kvalifikaci (podmínka NEBO). Hlavy přistěhovalých domácností mají obvykle kvalifikaci 1,0 nebo nižší",
     "immigrationQuota": "Maximální počet přijatých",
-    "immigrationQuotaUnit": "osob / epocha",
+    "immigrationQuotaUnit": "osob / kolo",
     "immigrationQuotaHint": "0 = bez omezení",
     "welfareTitle": "Sociální zabezpečení",
     "welfareDescription": "Nastavte peněžní dávky města domácnostem (podpora v nezaměstnanosti, důchody, peněžní příspěvek, dávky v hmotné nouzi). Dávky se vyplácejí v rámci rozpočtu na sociální zabezpečení; při snížení podílu rozpočtu se poměrně krátí.",

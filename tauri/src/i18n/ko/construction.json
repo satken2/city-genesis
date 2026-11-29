@@ -20,11 +20,11 @@
     "availableFunds": "사용 가능한 자금",
     "insufficientFunds": "자금이 부족하여 발주할 수 없습니다 (부족액 {{value}})",
     "variantUnaffordable": "자금 부족",
-    "constructionCostPerEpoch": "1에포크당 건설 비용",
-    "demolitionCostPerEpoch": "1에포크당 철거 비용",
+    "constructionCostPerEpoch": "1턴당 건설 비용",
+    "demolitionCostPerEpoch": "1턴당 철거 비용",
     "remainingConstruction": "남은 건설 기간",
     "remainingDemolition": "남은 철거 기간",
-    "remainingEpochs": "약 {{n}}에포크"
+    "remainingEpochs": "약 {{n}}턴"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "그중 인건비",
     "runningCostMaterial": "그중 원료비",
     "runningCostBudget": "지출 예산",
-    "runningCostNote": "운영 비용은 1에포크({{days}}일)당 최대 가동 시의 추정액입니다",
-    "runningCostNoteNoDays": "운영 비용은 1에포크당 최대 가동 시의 추정액입니다",
+    "runningCostNote": "운영 비용은 1턴({{days}}일)당 최대 가동 시의 추정액입니다",
+    "runningCostNoteNoDays": "운영 비용은 1턴당 최대 가동 시의 추정액입니다",
     "unitPeopleValue": "{{value}}명",
     "effectRangeTitle": "효과 범위",
     "effectRangeArea": "공급이 닿는 범위",
@@ -176,7 +176,7 @@
       },
       "river": {
         "name": "하천",
-        "note": "유량으로 정해지는 수원(1단위=1m³). 상한은 취수 가능한 수량의 30일분이며, 에포크마다 가득 찬다"
+        "note": "유량으로 정해지는 수원(1단위=1m³). 상한은 취수 가능한 수량의 30일분이며, 턴마다 가득 찬다"
       },
       "lake": {
         "name": "호수・댐호",

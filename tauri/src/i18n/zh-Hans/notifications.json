@@ -4,7 +4,7 @@
     "empty": "目前没有需要处理的问题",
     "loadFailed": "通知获取失败",
     "types": {
-      "resource_runway": "资源「{{name}}」预计还有约{{remaining_epochs}}个纪元将枯竭",
+      "resource_runway": "资源「{{name}}」预计还有约{{remaining_epochs}}个回合将枯竭",
       "resource_depleted": "资源「{{name}}」已枯竭",
       "facility_inoperative": "公共设施「{{name}}」无法运营",
       "facility_inoperative_labor": "公共设施「{{name}}」因劳动力不足而无法运营",

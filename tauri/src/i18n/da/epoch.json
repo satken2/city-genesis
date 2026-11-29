@@ -2,17 +2,17 @@
   "epochConfirm": {
     "currentDate": "Nuværende dato",
     "afterDate": "Dato efter kørslen",
-    "epochCount": "Antal epoker",
+    "epochCount": "Antal runder",
     "message": "Vil du afslutte denne runde og lade tiden gå?",
     "yes": "Ja",
     "no": "Nej",
     "executing": "Simulerer…",
-    "errorSteamLimit": "Steam-godkendelsen kunne ikke bekræftes, så der kan ikke køres flere epoker. (Uden godkendelse kan du spille op til et indbyggertal på {{limit}}.)",
-    "errorAlreadyRunning": "En anden epoke kører allerede. Prøv igen, når den er færdig.",
-    "errorFailed": "Epoken kunne ikke køres: {{reason}}"
+    "errorSteamLimit": "Steam-godkendelsen kunne ikke bekræftes, så der kan ikke køres flere runder. (Uden godkendelse kan du spille op til et indbyggertal på {{limit}}.)",
+    "errorAlreadyRunning": "En anden runde kører allerede. Prøv igen, når den er færdig.",
+    "errorFailed": "Runden kunne ikke køres: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "({{count}} epoker kørt)",
+    "epochCountSuffix": "({{count}} runder kørt)",
     "sectionConstruction": "Byggestatus",
     "kindPath": "Vej",
     "kindBuilding": "Anlæg",
@@ -30,7 +30,7 @@
       "locked": "Låst",
       "failed": "Mislykket"
     },
-    "trendHint": "Udvikling over de seneste {{count}} epoker: {{trend}}",
+    "trendHint": "Udvikling over de seneste {{count}} runder: {{trend}}",
     "trend": {
       "up": "Stigende",
       "flat": "Uændret",

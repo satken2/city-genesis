@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "Stopa amortyzacji wyposażenia",
-        "desc": "Stopa, w jakiej kapitał z inwestycji w wyposażenie amortyzuje się w każdej epoce."
+        "desc": "Stopa, w jakiej kapitał z inwestycji w wyposażenie amortyzuje się w każdej turze."
       },
       "ELEMENTARY_START_AGE": {
         "label": "Wiek rozpoczęcia edukacji podstawowej",

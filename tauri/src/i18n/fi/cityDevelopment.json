@@ -54,7 +54,7 @@
       "legendArterial": "Pääkatu",
       "legendLane": "Paikalliskatu",
       "legendParcel": "Uudet tontit",
-      "suppressLabel": "Älä ehdota hetkeen uudelleen ({{epochs}} jaksoa)"
+      "suppressLabel": "Älä ehdota hetkeen uudelleen ({{epochs}} vuoroa)"
     }
   }
 }

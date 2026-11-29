@@ -4,7 +4,7 @@
     "empty": "Der er ingen problemer, der kræver handling lige nu",
     "loadFailed": "Meddelelserne kunne ikke hentes",
     "types": {
-      "resource_runway": "Ressourcen »{{name}}« forventes at være udtømt om ca. {{remaining_epochs}} epoker",
+      "resource_runway": "Ressourcen »{{name}}« forventes at være udtømt om ca. {{remaining_epochs}} runder",
       "resource_depleted": "Ressourcen »{{name}}« er udtømt",
       "facility_inoperative": "Det offentlige anlæg »{{name}}« er ude af drift",
       "facility_inoperative_labor": "Det offentlige anlæg »{{name}}« er ude af drift på grund af mangel på arbejdskraft",

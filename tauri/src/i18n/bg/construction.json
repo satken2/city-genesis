@@ -10,21 +10,21 @@
     "estimatedDuration": "Срок на строежа",
     "estimatedCost": "Прогнозна стойност",
     "estimatedMaintenanceCost": "Прогнозна поддръжка",
-    "revenueRatio": "({{percent}}% от приходите за текущата епоха)",
+    "revenueRatio": "({{percent}}% от приходите за текущия ход)",
     "durationDays": "{{value}} дни",
     "expectedDuration": "Очакван срок на строежа",
     "expectedDurationDays": "ок. {{value}} дни",
     "supplyShortageMild": "Строителните услуги в града леко не достигат. Строежът вероятно ще отнеме повече време от прогнозното.",
     "supplyShortageSevere": "В този град строителството не е развито, затова работите ще напредват съвсем бавно.",
-    "budgetRatioNote": "{{percent}}% от строителния бюджет за следващата епоха",
+    "budgetRatioNote": "{{percent}}% от строителния бюджет за следващия ход",
     "availableFunds": "Налични средства",
     "insufficientFunds": "Поръчката не може да бъде направена поради недостиг на средства (не достигат: {{value}})",
     "variantUnaffordable": "Недостатъчни средства",
-    "constructionCostPerEpoch": "Разходи за строеж/епоха",
-    "demolitionCostPerEpoch": "Разходи за събаряне/епоха",
+    "constructionCostPerEpoch": "Разходи за строеж/ход",
+    "demolitionCostPerEpoch": "Разходи за събаряне/ход",
     "remainingConstruction": "Оставащ срок на строежа",
     "remainingDemolition": "Оставащ срок на събарянето",
-    "remainingEpochs": "ок. {{n}} епохи"
+    "remainingEpochs": "ок. {{n}} хода"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "в т.ч. заплати",
     "runningCostMaterial": "в т.ч. суровини",
     "runningCostBudget": "Финансира се от",
-    "runningCostNote": "Текущите разходи са прогноза за една епоха ({{days}} дни) при пълна натовареност",
-    "runningCostNoteNoDays": "Текущите разходи са прогноза за една епоха при пълна натовареност",
+    "runningCostNote": "Текущите разходи са прогноза за един ход ({{days}} дни) при пълна натовареност",
+    "runningCostNoteNoDays": "Текущите разходи са прогноза за един ход при пълна натовареност",
     "unitPeopleValue": "{{value}} души",
     "effectRangeTitle": "Обхват на действие",
     "effectRangeArea": "Обхват на снабдяването",
@@ -176,7 +176,7 @@
       },
       "river": {
         "name": "Река",
-        "note": "Воден източник, определен от дебита (1 единица = 1 м³). Горната граница е водата, която може да се черпи за 30 дни; запасът се попълва изцяло всяка епоха."
+        "note": "Воден източник, определен от дебита (1 единица = 1 м³). Горната граница е водата, която може да се черпи за 30 дни; запасът се попълва изцяло всеки ход."
       },
       "lake": {
         "name": "Езеро / язовир",

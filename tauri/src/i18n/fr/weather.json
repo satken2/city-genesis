@@ -21,7 +21,7 @@
       "snow": "Neige",
       "blizzard": "Blizzard"
     },
-    "epochClimate": "Climat de la période",
+    "epochClimate": "Climat du tour",
     "temperature": "Température",
     "precipitation": "Précipitations",
     "sunlight": "Intensité solaire",

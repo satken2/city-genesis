@@ -28,7 +28,7 @@
     },
     "relocate": {
       "label": "Yeni bir ev öner",
-      "message": "{{name}} adlı vatandaşın hanesi şu anki evinden tahliye edilsin mi?\nHane bir sonraki dönemde yeni bir ev arayacak.",
+      "message": "{{name}} adlı vatandaşın hanesi şu anki evinden tahliye edilsin mi?\nHane bir sonraki turda yeni bir ev arayacak.",
       "confirm": "Tahliye et",
       "results": {
         "0": "{{name}} ve ailesi evlerinden atıldı. Eşyaları yol kenarına yığılmış durumda.",

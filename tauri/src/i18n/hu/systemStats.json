@@ -2,9 +2,9 @@
   "systemStats": {
     "load": {
       "title": "Szimulációs terhelés",
-      "heading": "A legutóbbi korszak ({{days}} nap) számítási ideje",
+      "heading": "A legutóbbi kör ({{days}} nap) számítási ideje",
       "noData": "Nincs mérési adat",
-      "note": "Több egymás után futtatott korszak esetén az utolsó értéke látható. A műveletszám a fő összehasonlítások kombinációinak a város méretéből becsült közelítő száma.",
+      "note": "Több egymás után futtatott kör esetén az utolsó értéke látható. A műveletszám a fő összehasonlítások kombinációinak a város méretéből becsült közelítő száma.",
       "colGroup": "Folyamat",
       "colTime": "Idő",
       "colWorkload": "Műveletszám",
@@ -56,10 +56,10 @@
       "title": "Szimulációs közelítés",
       "intro": "Nagy városokhoz a számítást egyszerűsítő beállítások érkeznek majd. Ezek egyelőre nem módosíthatók.",
       "warning": "Hatással lehet a játékegyensúlyra. Nem vonható vissza",
-      "irreversible": "A közelítés okozta változások a későbbi korszakokban is megmaradnak. A bekapcsolt közelítés nem kapcsolható ki, és mértéke sem csökkenthető.",
+      "irreversible": "A közelítés okozta változások a későbbi körökben is megmaradnak. A bekapcsolt közelítés nem kapcsolható ki, és mértéke sem csökkenthető.",
       "undecided": "Nincs eldöntve",
       "candidates": "jelöltig",
-      "epochs": "korszakonként",
+      "epochs": "körönként",
       "off": "Ki",
       "on": "Be",
       "goods": {

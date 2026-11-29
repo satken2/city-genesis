@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Ukazatele",
     "problems": {
-      "resource_runway": "Zdroj „{{name}}“ se vyčerpá přibližně za {{remaining_epochs}} epoch",
+      "resource_runway": "Zdroj „{{name}}“ se vyčerpá přibližně za {{remaining_epochs}} kol",
       "resource_depleted": "Zdroj „{{name}}“ je vyčerpán",
       "facility_inoperative": "Veřejné zařízení „{{name}}“ nefunguje",
       "facility_inoperative_labor": "Veřejné zařízení „{{name}}“ nefunguje kvůli nedostatku pracovní síly",

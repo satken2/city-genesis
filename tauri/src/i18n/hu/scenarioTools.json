@@ -73,7 +73,7 @@
       "targetCount": "Létszám alkalmazás után",
       "currentMajor": "{{count}} fő ({{ratio}}%)",
       "ratioSum": "A megoszlás összesen: {{ratio}}% (100%-nak kell lennie)",
-      "applyHelp": "Az „Alkalmaz” gomb egyszeri módosítást végez. Egy arány csökkentése a képzettséget is csökkentheti, a szakterületet váltók többi magas képzettségét pedig szintén igazítja. A munkahelyváltások a következő korszakban történnek meg.",
+      "applyHelp": "Az „Alkalmaz” gomb egyszeri módosítást végez. Egy arány csökkentése a képzettséget is csökkentheti, a szakterületet váltók többi magas képzettségét pedig szintén igazítja. A munkahelyváltások a következő körben történnek meg.",
       "apply": "Alkalmaz",
       "applied": "{{count}} lakos képzettsége módosult",
       "running": "Végrehajtás…",

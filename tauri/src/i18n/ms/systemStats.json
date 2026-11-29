@@ -2,9 +2,9 @@
   "systemStats": {
     "load": {
       "title": "Beban simulasi",
-      "heading": "Masa pengiraan epok terkini ({{days}} hari)",
+      "heading": "Masa pengiraan giliran terkini ({{days}} hari)",
       "noData": "Tiada data pengukuran",
-      "note": "Jika beberapa epok dijalankan berturut-turut, nilai ini ialah epok yang terakhir. Bilangan operasi ialah anggaran kasar bilangan kombinasi dalam perbandingan utama, berdasarkan saiz bandar.",
+      "note": "Jika beberapa giliran dijalankan berturut-turut, nilai ini ialah giliran yang terakhir. Bilangan operasi ialah anggaran kasar bilangan kombinasi dalam perbandingan utama, berdasarkan saiz bandar.",
       "colGroup": "Proses",
       "colTime": "Masa",
       "colWorkload": "Bil. operasi",
@@ -56,10 +56,10 @@
       "title": "Penghampiran simulasi",
       "intro": "Tetapan untuk meringkaskan pengiraan bagi bandar besar akan ditambah kelak. Tetapan ini belum boleh diubah buat masa ini.",
       "warning": "Perubahan ini mungkin menjejaskan keseimbangan permainan. Ia tidak boleh dibatalkan",
-      "irreversible": "Perubahan akibat penghampiran kekal dalam epok-epok seterusnya. Penghampiran yang telah diaktifkan tidak boleh dimatikan atau dikurangkan tahapnya.",
+      "irreversible": "Perubahan akibat penghampiran kekal dalam giliran-giliran seterusnya. Penghampiran yang telah diaktifkan tidak boleh dimatikan atau dikurangkan tahapnya.",
       "undecided": "Belum ditetapkan",
       "candidates": "calon maks.",
-      "epochs": "epok sekali",
+      "epochs": "giliran sekali",
       "off": "Mati",
       "on": "Hidup",
       "goods": {

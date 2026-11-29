@@ -2,17 +2,17 @@
   "epochConfirm": {
     "currentDate": "Bieżąca data",
     "afterDate": "Data po wykonaniu",
-    "epochCount": "Liczba epok",
+    "epochCount": "Liczba tur",
     "message": "Zakończyć działania w tej turze i przesunąć czas do przodu?",
     "no": "Nie",
     "yes": "Tak",
     "executing": "Trwa symulacja...",
-    "errorSteamLimit": "Nie udało się potwierdzić uwierzytelnienia Steam, więc nie można wykonywać kolejnych epok. (Bez uwierzytelnienia możesz grać, dopóki ludność nie przekroczy {{limit}}).",
-    "errorAlreadyRunning": "Trwa wykonywanie innej epoki. Spróbuj ponownie, gdy się zakończy.",
-    "errorFailed": "Nie udało się wykonać epoki: {{reason}}"
+    "errorSteamLimit": "Nie udało się potwierdzić uwierzytelnienia Steam, więc nie można wykonywać kolejnych tur. (Bez uwierzytelnienia możesz grać, dopóki ludność nie przekroczy {{limit}}).",
+    "errorAlreadyRunning": "Trwa wykonywanie innej tury. Spróbuj ponownie, gdy się zakończy.",
+    "errorFailed": "Nie udało się wykonać tury: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "(wykonane epoki: {{count}})",
+    "epochCountSuffix": "(wykonane tury: {{count}})",
     "sectionConstruction": "Stan budowy",
     "kindPath": "Droga",
     "kindBuilding": "Obiekt",
@@ -30,7 +30,7 @@
       "locked": "Zablokowane",
       "failed": "Nieudane"
     },
-    "trendHint": "Trend z ostatnich {{count}} epok: {{trend}}",
+    "trendHint": "Trend z ostatnich {{count}} tur: {{trend}}",
     "trend": {
       "up": "Wzrostowy",
       "flat": "Stabilny",
@@ -56,7 +56,7 @@
     "counter": "{{step}} ({{index}}/{{count}})",
     "steps": {
       "route": "Badanie sieci transportowej",
-      "prepare": "Przygotowanie bieżącego okresu",
+      "prepare": "Przygotowanie bieżącej tury",
       "transit": "Organizacja transportu publicznego",
       "market": "Handel towarami",
       "production": "Produkcja i konsumpcja",
@@ -69,7 +69,7 @@
       "relocate": "Przeprowadzki",
       "construction": "Wznoszenie budynków",
       "finance": "Rozliczanie przepływów pieniężnych",
-      "plan": "Planowanie następnego okresu",
+      "plan": "Planowanie następnej tury",
       "incident": "Reagowanie na pożary i wypadki",
       "finalize": "Zestawianie statystyk"
     }

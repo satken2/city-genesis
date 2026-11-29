@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Diagnosis ulang",
-    "note": "Menelusuri penyebab masalah secara berurutan berdasarkan hasil simulasi terakhir. Setelah ditangani, jalankan siklus berikutnya untuk memperbarui hasilnya.",
+    "note": "Menelusuri penyebab masalah secara berurutan berdasarkan hasil simulasi terakhir. Setelah ditangani, jalankan giliran berikutnya untuk memperbarui hasilnya.",
     "noProblem": {
       "title": "Tidak ditemukan masalah",
       "description": "Saat ini tidak ada gangguan yang perlu dilaporkan untuk pelaku ekonomi ini."
@@ -47,7 +47,7 @@
       },
       "material_unmet_unknown": {
         "title": "Bahan baku yang kurang tidak dapat diidentifikasi",
-        "description": "Hal ini dapat terjadi, misalnya, tepat setelah permintaan menyusut. Periksa hasil siklus berikutnya."
+        "description": "Hal ini dapat terjadi, misalnya, tepat setelah permintaan menyusut. Periksa hasil giliran berikutnya."
       },
       "infra_disconnected": {
         "title": "Tidak terhubung ke jaringan {{product_name}}",
@@ -107,7 +107,7 @@
       },
       "infra_unexplained": {
         "title": "Kondisi jaringan tampak normal",
-        "description": "Produksi dan sambungan sudah mencukupi, jadi kekurangan ini mungkin hanya sementara. Periksa hasil siklus berikutnya."
+        "description": "Produksi dan sambungan sudah mencukupi, jadi kekurangan ini mungkin hanya sementara. Periksa hasil giliran berikutnya."
       },
       "market_no_supplier": {
         "title": "Tidak ada pemasok {{product_name}} di kota",
@@ -195,7 +195,7 @@
       },
       "transit_unexplained": {
         "title": "Kondisi depo tampak normal",
-        "description": "Pasokan dan sambungan sudah mencukupi, jadi kekurangan ini mungkin hanya sementara. Periksa hasil siklus berikutnya."
+        "description": "Pasokan dan sambungan sudah mencukupi, jadi kekurangan ini mungkin hanya sementara. Periksa hasil giliran berikutnya."
       }
     }
   }

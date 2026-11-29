@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Rediagnostiquer",
-    "note": "Remonte les causes du problème à partir du dernier résultat de simulation. Après correction, lancez l'époque suivante pour actualiser.",
+    "note": "Remonte les causes du problème à partir du dernier résultat de simulation. Après correction, lancez le tour suivant pour actualiser.",
     "noProblem": {
       "title": "Aucun problème détecté",
       "description": "Rien à signaler pour cet agent pour le moment."
@@ -21,7 +21,7 @@
       "producer_ref": { "title": "Installation fournisseuse", "description": "" },
       "material_shortage": { "title": "Matières premières non approvisionnées", "description": "Certaines matières nécessaires ne sont pas arrivées ; la production est inférieure au plan." },
       "material_unmet": { "title": "Pénurie de {{product_name}}", "description": "Reçu {{received}} sur {{demand}} nécessaires ({{ratio}} %)." },
-      "material_unmet_unknown": { "title": "Matière manquante non identifiée", "description": "Cela arrive juste après une baisse de la demande. Vérifiez le résultat de la prochaine époque." },
+      "material_unmet_unknown": { "title": "Matière manquante non identifiée", "description": "Cela arrive juste après une baisse de la demande. Vérifiez le résultat du prochain tour." },
       "infra_disconnected": { "title": "Non raccordé au réseau de {{product_name}}", "description": "" },
       "infra_no_terminal": { "title": "Aucune borne de raccordement", "description": "Cette installation n'a pas de nœud de raccordement pour {{product_name}}." },
       "infra_terminal_unconnected": { "title": "Aucune voie n'atteint la borne de raccordement", "description": "" },
@@ -36,7 +36,7 @@
       "infra_tap_missing": { "title": "Non raccordé au réseau des producteurs", "description": "" },
       "infra_generation_shortage": { "title": "Production de {{product_name}} insuffisante", "description": "Ce réseau produit {{supply}} pour une demande de {{demand}} ({{producers}} producteur(s))." },
       "infra_transmission_bottleneck": { "title": "Capacité du réseau saturée", "description": "{{count}} voie(s) fonctionnent à pleine capacité." },
-      "infra_unexplained": { "title": "Le réseau semble sain", "description": "Production et raccordement suffisent ; la pénurie était peut-être passagère. Vérifiez le résultat de la prochaine époque." },
+      "infra_unexplained": { "title": "Le réseau semble sain", "description": "Production et raccordement suffisent ; la pénurie était peut-être passagère. Vérifiez le résultat du prochain tour." },
       "market_no_supplier": { "title": "Aucun fournisseur de {{product_name}} dans la ville", "description": "Pas de producteur national actif ni d'importation." },
       "market_supply_insufficient": { "title": "L'offre de {{product_name}} ne couvre pas la demande", "description": "Offre {{supply}} pour des commandes totales de {{demand}} ({{producers}} producteur(s), {{hubs}} pôle(s) d'importation)." },
       "market_unmatched": { "title": "Impossible d'acheter {{product_name}} sur le marché", "description": "L'offre totale {{supply}} couvre les commandes de {{demand}}, mais rien n'est parvenu à cette installation. La distance ou le prix en sont peut-être la cause." },
@@ -58,7 +58,7 @@
       "transit_depots_unconnected": { "title": "Dépôts non raccordés au réseau", "description": "Aucun des {{count}} dépôts n'est relié à une voie ou une rue. Pour le rail, posez un embranchement de la ligne principale jusqu'à la borne du dépôt." },
       "transit_depot_other_network": { "title": "Les dépôts sont sur un autre réseau", "description": "{{count}} dépôt(s) sont raccordés à un réseau ferré qui n'atteint pas cette ligne. Reliez les réseaux ou construisez un dépôt sur celui-ci." },
       "transit_vehicle_insufficient": { "title": "Production de véhicules insuffisante", "description": "Les dépôts de ce réseau ({{depots}}) fournissent {{supply}} voitures pour {{demand}} requises par les lignes." },
-      "transit_unexplained": { "title": "Les dépôts semblent sains", "description": "Offre et raccordement suffisent ; la pénurie était peut-être passagère. Vérifiez le résultat de la prochaine époque." }
+      "transit_unexplained": { "title": "Les dépôts semblent sains", "description": "Offre et raccordement suffisent ; la pénurie était peut-être passagère. Vérifiez le résultat du prochain tour." }
     }
   }
 }

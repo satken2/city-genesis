@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "設備折舊率",
-        "desc": "設備投資資本存量每紀元的折舊率。"
+        "desc": "設備投資資本存量每回合的折舊率。"
       },
       "ELEMENTARY_START_AGE": {
         "label": "初等教育開始年齡",

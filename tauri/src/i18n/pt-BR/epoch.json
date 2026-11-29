@@ -2,17 +2,17 @@
   "epochConfirm": {
     "currentDate": "Data atual",
     "afterDate": "Data após a execução",
-    "epochCount": "Número de épocas",
+    "epochCount": "Número de turnos",
     "message": "Concluir o trabalho deste turno e avançar o tempo?",
     "no": "Não",
     "yes": "Sim",
     "executing": "Executando a simulação...",
-    "errorSteamLimit": "Não foi possível confirmar a autenticação da Steam, por isso não é possível executar mais épocas. (Sem autenticação, é possível jogar até uma população de {{limit}} pessoas.)",
-    "errorAlreadyRunning": "Outra época já está em execução. Tente novamente quando ela terminar.",
-    "errorFailed": "Falha ao executar a época: {{reason}}"
+    "errorSteamLimit": "Não foi possível confirmar a autenticação da Steam, por isso não é possível executar mais turnos. (Sem autenticação, é possível jogar até uma população de {{limit}} pessoas.)",
+    "errorAlreadyRunning": "Outro turno já está em execução. Tente novamente quando ele terminar.",
+    "errorFailed": "Falha ao executar o turno: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "({{count}} épocas executadas)",
+    "epochCountSuffix": "({{count}} turnos executados)",
     "sectionConstruction": "Situação das obras",
     "kindPath": "Via",
     "kindBuilding": "Instalação",
@@ -30,7 +30,7 @@
       "locked": "Bloqueada",
       "failed": "Falhou"
     },
-    "trendHint": "Tendência nas últimas {{count}} épocas: {{trend}}",
+    "trendHint": "Tendência nos últimos {{count}} turnos: {{trend}}",
     "trend": {
       "up": "Em alta",
       "flat": "Estável",

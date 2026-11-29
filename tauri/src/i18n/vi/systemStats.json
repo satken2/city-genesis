@@ -2,9 +2,9 @@
   "systemStats": {
     "load": {
       "title": "Tải mô phỏng",
-      "heading": "Thời gian tính toán của kỳ gần nhất ({{days}} ngày)",
+      "heading": "Thời gian tính toán của lượt gần nhất ({{days}} ngày)",
       "noData": "Không có dữ liệu đo",
-      "note": "Khi chạy liên tiếp nhiều kỳ, đây là số liệu của kỳ cuối cùng. Số phép xử lý là con số ước tính số tổ hợp của các phép so sánh chính, dựa trên quy mô thành phố.",
+      "note": "Khi chạy liên tiếp nhiều lượt, đây là số liệu của lượt cuối cùng. Số phép xử lý là con số ước tính số tổ hợp của các phép so sánh chính, dựa trên quy mô thành phố.",
       "colGroup": "Xử lý",
       "colTime": "Thời gian",
       "colWorkload": "Số phép xử lý",
@@ -56,10 +56,10 @@
       "title": "Tính gần đúng trong mô phỏng",
       "intro": "Các tùy chọn đơn giản hóa tính toán cho thành phố lớn sẽ được bổ sung sau. Hiện chưa thể thay đổi.",
       "warning": "Có thể ảnh hưởng đến cân bằng trò chơi. Không thể hoàn tác",
-      "irreversible": "Những thay đổi do tính gần đúng gây ra vẫn còn ở các kỳ sau. Không thể tắt tính gần đúng đã bật hay giảm mức gần đúng.",
+      "irreversible": "Những thay đổi do tính gần đúng gây ra vẫn còn ở các lượt sau. Không thể tắt tính gần đúng đã bật hay giảm mức gần đúng.",
       "undecided": "Chưa quyết định",
       "candidates": "ứng viên tối đa",
-      "epochs": "kỳ một lần",
+      "epochs": "lượt một lần",
       "off": "Tắt",
       "on": "Bật",
       "goods": {

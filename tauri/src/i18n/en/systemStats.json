@@ -2,9 +2,9 @@
   "systemStats": {
     "load": {
       "title": "Simulation load",
-      "heading": "Computation time of the latest epoch ({{days}} days)",
+      "heading": "Computation time of the latest turn ({{days}} days)",
       "noData": "No measurement data",
-      "note": "When several epochs run in a row, this shows the last one. Operation count is a rough estimate of the number of combinations in the main comparisons, based on the size of the city.",
+      "note": "When several turns run in a row, this shows the last one. Operation count is a rough estimate of the number of combinations in the main comparisons, based on the size of the city.",
       "colGroup": "Process",
       "colTime": "Time",
       "colWorkload": "Operation count",
@@ -56,10 +56,10 @@
       "title": "Simulation approximation",
       "intro": "Options to simplify calculations for large cities are planned. These settings cannot be changed yet.",
       "warning": "These changes may affect game balance. They cannot be undone.",
-      "irreversible": "Changes caused by approximation persist in later epochs. Once enabled, approximation cannot be disabled or reduced.",
+      "irreversible": "Changes caused by approximation persist in later turns. Once enabled, approximation cannot be disabled or reduced.",
       "undecided": "TBD",
       "candidates": "candidates max.",
-      "epochs": "epochs between reviews",
+      "epochs": "turns between reviews",
       "off": "Off",
       "on": "On",
       "goods": {

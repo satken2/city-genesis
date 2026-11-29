@@ -10,21 +10,21 @@
     "estimatedDuration": "Prazo de construção",
     "estimatedCost": "Custo estimado",
     "estimatedMaintenanceCost": "Custo de manutenção estimado",
-    "revenueRatio": "({{percent}}% da receita desta época)",
+    "revenueRatio": "({{percent}}% da receita deste turno)",
     "durationDays": "{{value}} dias",
     "expectedDuration": "Prazo de construção previsto",
     "expectedDurationDays": "~{{value}} dias",
     "supplyShortageMild": "A oferta de serviços de construção na cidade está um pouco insuficiente. A obra deve levar mais tempo do que o estimado.",
     "supplyShortageSevere": "A construção civil não é desenvolvida nesta cidade, por isso a obra só avança pouco a pouco.",
-    "budgetRatioNote": "{{percent}}% do orçamento de construção da próxima época",
+    "budgetRatioNote": "{{percent}}% do orçamento de construção do próximo turno",
     "availableFunds": "Recursos disponíveis",
     "insufficientFunds": "Recursos insuficientes para fazer o pedido (faltam {{value}})",
     "variantUnaffordable": "Recursos insuficientes",
-    "constructionCostPerEpoch": "Custo de construção por época",
-    "demolitionCostPerEpoch": "Custo de demolição por época",
+    "constructionCostPerEpoch": "Custo de construção por turno",
+    "demolitionCostPerEpoch": "Custo de demolição por turno",
     "remainingConstruction": "Tempo de construção restante",
     "remainingDemolition": "Tempo de demolição restante",
-    "remainingEpochs": "~{{n}} épocas"
+    "remainingEpochs": "~{{n}} turnos"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "Dos quais: salários",
     "runningCostMaterial": "Dos quais: matérias-primas",
     "runningCostBudget": "Orçamento pagador",
-    "runningCostNote": "O custo operacional é uma estimativa por época ({{days}} dias) em operação plena",
-    "runningCostNoteNoDays": "O custo operacional é uma estimativa por época em operação plena",
+    "runningCostNote": "O custo operacional é uma estimativa por turno ({{days}} dias) em operação plena",
+    "runningCostNoteNoDays": "O custo operacional é uma estimativa por turno em operação plena",
     "unitPeopleValue": "{{value}} pessoas",
     "effectRangeTitle": "Área de efeito",
     "effectRangeArea": "Área alcançada pelo fornecimento",
@@ -176,7 +176,7 @@
       },
       "river": {
         "name": "Rio",
-        "note": "Fonte de água definida pela vazão (1 unidade = 1 m³). O limite equivale a 30 dias de água captável e volta a encher a cada época."
+        "note": "Fonte de água definida pela vazão (1 unidade = 1 m³). O limite equivale a 30 dias de água captável e volta a encher a cada turno."
       },
       "lake": {
         "name": "Lago / represa",

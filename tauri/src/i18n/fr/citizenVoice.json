@@ -4415,7 +4415,7 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Il paraît qu'il ne restera plus rien de « {{target}} » d'ici {{remaining_epochs}} époques environ. Et après, on fait quoi ?",
+            "0": "Il paraît qu'il ne restera plus rien de « {{target}} » d'ici {{remaining_epochs}} tours environ. Et après, on fait quoi ?",
             "1": "On dit qu'on verra bientôt le fond de « {{target}} ». Tu as un plan B, le maire ?",
             "2": "Paraît qu'à force d'extraire « {{target}} », la montagne fait triste mine.",
             "3": "À ce rythme, « {{target}} », ce sera bientôt fini, paraît-il. Pourvu que les emplois ne partent pas avec.",

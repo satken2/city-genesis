@@ -4415,7 +4415,7 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Dizem que {{target}} vai se esgotar em umas {{remaining_epochs}} épocas. E depois, como fica?",
+            "0": "Dizem que {{target}} vai se esgotar em uns {{remaining_epochs}} turnos. E depois, como fica?",
             "1": "Dizem que {{target}} está quase no fim. Prefeito, já pensou num plano B?",
             "2": "Ouvi dizer que exploraram tanto {{target}} que as montanhas estão ficando carecas.",
             "3": "Dizem que, nesse ritmo, {{target}} acaba logo. Tomara que meu emprego não acabe junto.",

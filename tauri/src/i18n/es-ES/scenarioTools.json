@@ -73,7 +73,7 @@
       "targetCount": "Residentes tras aplicar",
       "currentMajor": "{{count}} ({{ratio}}%)",
       "ratioSum": "Total de especialidades: {{ratio}}% (debe ser 100%)",
-      "applyHelp": "Aplicar modifica las habilidades una sola vez. Reducir una proporción puede bajar habilidades, y cambiar de especialidad ajusta otras habilidades altas. Los empleos cambian en la siguiente época.",
+      "applyHelp": "Aplicar modifica las habilidades una sola vez. Reducir una proporción puede bajar habilidades, y cambiar de especialidad ajusta otras habilidades altas. Los empleos cambian en el siguiente turno.",
       "apply": "Aplicar",
       "applied": "Se modificaron las habilidades de {{count}} residentes",
       "running": "Ejecutando…",

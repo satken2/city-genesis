@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "设备折旧率",
-        "desc": "设备投资资本存量每纪元的折旧率。"
+        "desc": "设备投资资本存量每回合的折旧率。"
       },
       "ELEMENTARY_START_AGE": {
         "label": "初等教育开始年龄",

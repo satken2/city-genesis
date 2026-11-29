@@ -2,9 +2,9 @@
   "systemStats": {
     "load": {
       "title": "Simulatiebelasting",
-      "heading": "Rekentijd van het laatste tijdvak ({{days}} dagen)",
+      "heading": "Rekentijd van de laatste beurt ({{days}} dagen)",
       "noData": "Geen meetgegevens",
-      "note": "Als je meerdere tijdvakken achter elkaar uitvoert, zie je hier het laatste. Het aantal bewerkingen is een ruwe schatting van het aantal combinaties in de belangrijkste vergelijkingen, op basis van de grootte van de stad.",
+      "note": "Als je meerdere beurten achter elkaar uitvoert, zie je hier de laatste. Het aantal bewerkingen is een ruwe schatting van het aantal combinaties in de belangrijkste vergelijkingen, op basis van de grootte van de stad.",
       "colGroup": "Proces",
       "colTime": "Tijd",
       "colWorkload": "Bewerkingen",
@@ -56,10 +56,10 @@
       "title": "Simulatiebenadering",
       "intro": "Er komen instellingen om de berekeningen voor grote steden te vereenvoudigen. Ze zijn nog niet te wijzigen.",
       "warning": "Dit kan de spelbalans beïnvloeden. Je kunt het niet ongedaan maken.",
-      "irreversible": "Veranderingen door benadering blijven in latere tijdvakken bestaan. Een ingeschakelde benadering kun je niet uitschakelen of afzwakken.",
+      "irreversible": "Veranderingen door benadering blijven in latere beurten bestaan. Een ingeschakelde benadering kun je niet uitschakelen of afzwakken.",
       "undecided": "Nog niet bepaald",
       "candidates": "kandidaten max.",
-      "epochs": "tijdvakken tussen herzieningen",
+      "epochs": "beurten tussen herzieningen",
       "off": "Uit",
       "on": "Aan",
       "goods": {

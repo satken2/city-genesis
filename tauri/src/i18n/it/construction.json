@@ -10,21 +10,21 @@
     "estimatedDuration": "Durata della costruzione",
     "estimatedCost": "Costo stimato",
     "estimatedMaintenanceCost": "Costo di manutenzione stimato",
-    "revenueRatio": "({{percent}}% delle entrate di quest'epoca)",
+    "revenueRatio": "({{percent}}% delle entrate di questo turno)",
     "durationDays": "{{value}} giorni",
     "expectedDuration": "Durata prevista della costruzione",
     "expectedDurationDays": "Circa {{value}} giorni",
     "supplyShortageMild": "In città l'offerta di servizi edilizi è un po' scarsa. I lavori dureranno probabilmente più del previsto.",
     "supplyShortageSevere": "In questa città il settore edilizio non è sviluppato, quindi i lavori procedono solo poco alla volta.",
-    "budgetRatioNote": "{{percent}}% del budget edilizio della prossima epoca",
+    "budgetRatioNote": "{{percent}}% del budget edilizio del prossimo turno",
     "availableFunds": "Fondi disponibili",
     "insufficientFunds": "Fondi insufficienti: non puoi effettuare l'ordine (mancano {{value}})",
     "variantUnaffordable": "Fondi insufficienti",
-    "constructionCostPerEpoch": "Costo di costruzione per epoca",
-    "demolitionCostPerEpoch": "Costo di demolizione per epoca",
+    "constructionCostPerEpoch": "Costo di costruzione per turno",
+    "demolitionCostPerEpoch": "Costo di demolizione per turno",
     "remainingConstruction": "Tempo di costruzione residuo",
     "remainingDemolition": "Tempo di demolizione residuo",
-    "remainingEpochs": "Circa {{n}} epoche"
+    "remainingEpochs": "Circa {{n}} turni"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "di cui personale",
     "runningCostMaterial": "di cui materie prime",
     "runningCostBudget": "Finanziato da",
-    "runningCostNote": "I costi di gestione sono stimati per epoca ({{days}} giorni) a pieno regime",
-    "runningCostNoteNoDays": "I costi di gestione sono stimati per epoca a pieno regime",
+    "runningCostNote": "I costi di gestione sono stimati per turno ({{days}} giorni) a pieno regime",
+    "runningCostNoteNoDays": "I costi di gestione sono stimati per turno a pieno regime",
     "unitPeopleValue": "{{value}} persone",
     "effectRangeTitle": "Area di effetto",
     "effectRangeArea": "Area raggiunta dalla fornitura",
@@ -176,7 +176,7 @@
       },
       "river": {
         "name": "Fiume",
-        "note": "Fonte d'acqua determinata dalla portata (1 unità = 1 m³). Il limite equivale a 30 giorni di acqua prelevabile e torna al massimo a ogni epoca."
+        "note": "Fonte d'acqua determinata dalla portata (1 unità = 1 m³). Il limite equivale a 30 giorni di acqua prelevabile e torna al massimo a ogni turno."
       },
       "lake": {
         "name": "Lago / bacino artificiale",

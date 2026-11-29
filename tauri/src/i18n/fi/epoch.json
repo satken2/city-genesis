@@ -2,17 +2,17 @@
   "epochConfirm": {
     "currentDate": "Nykyinen päivämäärä",
     "afterDate": "Päivämäärä ajon jälkeen",
-    "epochCount": "Kausia",
+    "epochCount": "Vuoroja",
     "message": "Lopetetaanko tämän vuoron työt ja siirretäänkö aikaa eteenpäin?",
     "yes": "Kyllä",
     "no": "Ei",
     "executing": "Simulaatio käynnissä…",
-    "errorSteamLimit": "Steam-tunnistautumista ei voitu vahvistaa, joten kausia ei voi ajaa enempää. (Ilman tunnistautumista voit pelata {{limit}} asukkaan väkilukuun asti.)",
-    "errorAlreadyRunning": "Toinen kausi on jo käynnissä. Yritä uudelleen, kun se on päättynyt.",
-    "errorFailed": "Kauden ajo epäonnistui: {{reason}}"
+    "errorSteamLimit": "Steam-tunnistautumista ei voitu vahvistaa, joten vuoroja ei voi ajaa enempää. (Ilman tunnistautumista voit pelata {{limit}} asukkaan väkilukuun asti.)",
+    "errorAlreadyRunning": "Toinen vuoro on jo käynnissä. Yritä uudelleen, kun se on päättynyt.",
+    "errorFailed": "Vuoron ajo epäonnistui: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "({{count}} kautta)",
+    "epochCountSuffix": "({{count}} vuoroa)",
     "sectionConstruction": "Rakentamisen tilanne",
     "kindPath": "Tie",
     "kindBuilding": "Laitos",
@@ -30,7 +30,7 @@
       "locked": "Lukittu",
       "failed": "Epäonnistui"
     },
-    "trendHint": "Kehitys viimeisten {{count}} kauden aikana: {{trend}}",
+    "trendHint": "Kehitys viimeisten {{count}} vuoron aikana: {{trend}}",
     "trend": {
       "up": "Nouseva",
       "flat": "Tasainen",
@@ -56,7 +56,7 @@
     "counter": "{{step}} ({{index}}/{{count}})",
     "steps": {
       "route": "Kartoitetaan liikenneverkkoa",
-      "prepare": "Valmistellaan kautta",
+      "prepare": "Valmistellaan vuoroa",
       "transit": "Järjestetään joukkoliikennettä",
       "market": "Käydään kauppaa",
       "production": "Tuotetaan ja kulutetaan",
@@ -69,7 +69,7 @@
       "relocate": "Kotitaloudet muuttavat",
       "construction": "Rakennetaan",
       "finance": "Selvitetään rahavirtoja",
-      "plan": "Suunnitellaan seuraavaa kautta",
+      "plan": "Suunnitellaan seuraavaa vuoroa",
       "incident": "Hoidetaan tulipaloja ja onnettomuuksia",
       "finalize": "Kootaan tilastoja"
     }

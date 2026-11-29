@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "Qualifikationsanforderungen",
     "immigrationSkillHint": "Zugelassen werden nur Haushaltsvorstände, die mindestens eine der Qualifikationsanforderungen erfüllen (ODER-Bedingung). Haushaltsvorstände von Zuwanderern haben meist Qualifikationen von 1,0 oder weniger",
     "immigrationQuota": "Aufnahmeobergrenze",
-    "immigrationQuotaUnit": "Personen / Epoche",
+    "immigrationQuotaUnit": "Personen / Runde",
     "immigrationQuotaHint": "0 = unbegrenzt",
     "welfareTitle": "Soziale Sicherheit",
     "welfareDescription": "Legt die Geldleistungen der Stadtverwaltung an Haushalte fest (Arbeitslosengeld, Rente, Barauszahlung, Sozialhilfe). Die Leistungen werden im Rahmen des Sozialbudgets ausgezahlt und bei Senkung des Budgetanteils im gleichen Verhältnis gekürzt.",

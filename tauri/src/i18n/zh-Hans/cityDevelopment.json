@@ -54,7 +54,7 @@
       "legendArterial": "主干道",
       "legendLane": "支路",
       "legendParcel": "新建地块",
-      "suppressLabel": "暂时不再提示（{{epochs}} 个周期）"
+      "suppressLabel": "暂时不再提示（{{epochs}} 个回合）"
     }
   }
 }

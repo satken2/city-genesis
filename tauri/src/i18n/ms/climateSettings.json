@@ -8,7 +8,7 @@
     "preset": "Pratetap iklim",
     "current": "Tetapan semasa",
     "chartHint": "Pilih item dalam petunjuk, kemudian seret titik bulanan ke atas atau ke bawah untuk melaraskan.",
-    "averageHint": "Suhu, hujan dan cahaya matahari ialah nilai purata bulanan. Nilai sebenar setiap epok berubah-ubah di sekitar purata ini.",
+    "averageHint": "Suhu, hujan dan cahaya matahari ialah nilai purata bulanan. Nilai sebenar setiap giliran berubah-ubah di sekitar purata ini.",
     "apply": "Guna",
     "chart": "Carta iklim bulanan"
   }

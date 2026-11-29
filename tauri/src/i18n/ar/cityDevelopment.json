@@ -54,7 +54,7 @@
       "legendArterial": "طريق رئيسي",
       "legendLane": "شارع محلي",
       "legendParcel": "قطع جديدة",
-      "suppressLabel": "عدم الاقتراح لفترة ({{epochs}} دورات)"
+      "suppressLabel": "عدم الاقتراح لفترة ({{epochs}} جولات)"
     }
   }
 }

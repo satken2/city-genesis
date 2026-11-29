@@ -20,11 +20,11 @@
     "availableFunds": "可用資金",
     "insufficientFunds": "資金不足，無法下達建設指令（缺口 {{value}}）",
     "variantUnaffordable": "資金不足",
-    "constructionCostPerEpoch": "每紀元建設成本",
-    "demolitionCostPerEpoch": "每紀元拆除成本",
+    "constructionCostPerEpoch": "每回合建設成本",
+    "demolitionCostPerEpoch": "每回合拆除成本",
     "remainingConstruction": "剩餘工期",
     "remainingDemolition": "剩餘拆除期",
-    "remainingEpochs": "約{{n}}個紀元"
+    "remainingEpochs": "約{{n}}個回合"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "其中人事費",
     "runningCostMaterial": "其中原料費",
     "runningCostBudget": "支出預算",
-    "runningCostNote": "營運成本為每紀元（{{days}}天）滿載運轉時的估算值",
-    "runningCostNoteNoDays": "營運成本為每紀元滿載運轉時的估算值",
+    "runningCostNote": "營運成本為每回合（{{days}}天）滿載運轉時的估算值",
+    "runningCostNoteNoDays": "營運成本為每回合滿載運轉時的估算值",
     "unitPeopleValue": "{{value}}人",
     "effectRangeTitle": "效果範圍",
     "effectRangeArea": "供給可達範圍",
@@ -176,7 +176,7 @@
       },
       "river": {
         "name": "河川",
-        "note": "由流量決定的水源（1單位=1m³）。上限為可取水量的30天份，每個紀元都會恢復到滿量"
+        "note": "由流量決定的水源（1單位=1m³）。上限為可取水量的30天份，每個回合都會恢復到滿量"
       },
       "lake": {
         "name": "湖泊・水庫",

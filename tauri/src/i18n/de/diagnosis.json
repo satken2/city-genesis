@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Erneut diagnostizieren",
-    "note": "Verfolgt die Ursachen des Problems anhand des letzten Simulationsergebnisses. Führen Sie nach der Behebung die nächste Epoche aus, um das Ergebnis zu aktualisieren.",
+    "note": "Verfolgt die Ursachen des Problems anhand des letzten Simulationsergebnisses. Führen Sie nach der Behebung die nächste Runde aus, um das Ergebnis zu aktualisieren.",
     "noProblem": {
       "title": "Keine Probleme gefunden",
       "description": "Für diesen Wirtschaftsakteur gibt es derzeit keine Störungen zu melden."
@@ -47,7 +47,7 @@
       },
       "material_unmet_unknown": {
         "title": "Der fehlende Rohstoff konnte nicht ermittelt werden",
-        "description": "Das kann z. B. direkt nach einem Rückgang der Nachfrage passieren. Prüfen Sie das Ergebnis der nächsten Epoche."
+        "description": "Das kann z. B. direkt nach einem Rückgang der Nachfrage passieren. Prüfen Sie das Ergebnis der nächsten Runde."
       },
       "infra_disconnected": {
         "title": "Nicht mit dem Netz für {{product_name}} verbunden",
@@ -107,7 +107,7 @@
       },
       "infra_unexplained": {
         "title": "Das Netz scheint in Ordnung zu sein",
-        "description": "Erzeugung und Anschlüsse reichen aus, es handelte sich möglicherweise um einen vorübergehenden Mangel. Prüfen Sie das Ergebnis der nächsten Epoche."
+        "description": "Erzeugung und Anschlüsse reichen aus, es handelte sich möglicherweise um einen vorübergehenden Mangel. Prüfen Sie das Ergebnis der nächsten Runde."
       },
       "market_no_supplier": {
         "title": "Kein Anbieter von {{product_name}} in der Stadt",
@@ -195,7 +195,7 @@
       },
       "transit_unexplained": {
         "title": "Die Betriebshöfe scheinen in Ordnung zu sein",
-        "description": "Angebot und Anschlüsse reichen aus, es handelte sich möglicherweise um einen vorübergehenden Mangel. Prüfen Sie das Ergebnis der nächsten Epoche."
+        "description": "Angebot und Anschlüsse reichen aus, es handelte sich möglicherweise um einen vorübergehenden Mangel. Prüfen Sie das Ergebnis der nächsten Runde."
       }
     }
   }

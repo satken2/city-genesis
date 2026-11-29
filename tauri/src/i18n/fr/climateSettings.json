@@ -8,7 +8,7 @@
     "preset": "Préréglage climatique",
     "current": "Paramètres actuels",
     "chartHint": "Sélectionnez une série dans la légende, puis faites glisser ses points mensuels verticalement.",
-    "averageHint": "La température, les précipitations et l'ensoleillement sont des moyennes mensuelles. Les valeurs réelles varient autour de ces moyennes à chaque époque.",
+    "averageHint": "La température, les précipitations et l'ensoleillement sont des moyennes mensuelles. Les valeurs réelles varient autour de ces moyennes à chaque tour.",
     "apply": "Appliquer",
     "chart": "Diagramme climatique mensuel"
   }

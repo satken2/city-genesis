@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "Tasa de depreciación del equipo",
-        "desc": "Tasa de depreciación por época sobre el stock de capital invertido en equipo."
+        "desc": "Tasa de depreciación por turno sobre el stock de capital invertido en equipo."
       },
       "ELEMENTARY_START_AGE": {
         "label": "Edad de inicio de la educación básica",

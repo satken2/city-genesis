@@ -54,7 +54,7 @@
       "legendArterial": "Магістраль",
       "legendLane": "Провулок",
       "legendParcel": "Нові ділянки",
-      "suppressLabel": "Не пропонувати деякий час ({{epochs}} епох)"
+      "suppressLabel": "Не пропонувати деякий час (ходів: {{epochs}})"
     }
   }
 }

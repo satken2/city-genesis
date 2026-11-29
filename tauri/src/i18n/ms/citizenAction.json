@@ -28,7 +28,7 @@
     },
     "relocate": {
       "label": "Cadangkan kediaman baharu",
-      "message": "Usir isi rumah {{name}} dari kediaman semasa?\nMereka akan mencari kediaman baharu pada epok seterusnya.",
+      "message": "Usir isi rumah {{name}} dari kediaman semasa?\nMereka akan mencari kediaman baharu pada giliran seterusnya.",
       "confirm": "Usir keluar",
       "results": {
         "0": "Keluarga {{name}} telah dihalau dari rumah mereka. Perabot mereka bertimbun di tepi jalan.",

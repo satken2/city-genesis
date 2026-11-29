@@ -73,7 +73,7 @@
       "targetCount": "Antal efter ændring",
       "currentMajor": "{{count}} ({{ratio}} %)",
       "ratioSum": "Fagområdernes samlede andel: {{ratio}} % (skal være 100 %)",
-      "applyHelp": "»Anvend« ændrer kvalifikationerne én gang. Sænker du en andel, kan kvalifikationerne falde, og skifter nogen fagområde, justeres deres øvrige høje kvalifikationer også. Beskæftigelsen ændrer sig i næste epoke.",
+      "applyHelp": "»Anvend« ændrer kvalifikationerne én gang. Sænker du en andel, kan kvalifikationerne falde, og skifter nogen fagområde, justeres deres øvrige høje kvalifikationer også. Beskæftigelsen ændrer sig i næste runde.",
       "apply": "Anvend",
       "applied": "Kvalifikationerne er ændret for {{count}} indbyggere",
       "running": "Kører…",

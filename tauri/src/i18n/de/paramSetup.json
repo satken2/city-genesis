@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "Abschreibungsrate für Anlagen",
-        "desc": "Abschreibungsrate des Kapitalstocks aus Anlageinvestitionen pro Epoche."
+        "desc": "Abschreibungsrate des Kapitalstocks aus Anlageinvestitionen pro Runde."
       },
       "ELEMENTARY_START_AGE": {
         "label": "Alter bei Beginn der Grundbildung",

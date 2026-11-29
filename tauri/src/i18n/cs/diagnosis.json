@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Znovu diagnostikovat",
-    "note": "Na základě posledních výsledků simulace postupně dohledává příčiny problému. Po nápravě spusťte další epochu a výsledek se aktualizuje.",
+    "note": "Na základě posledních výsledků simulace postupně dohledává příčiny problému. Po nápravě spusťte další kolo a výsledek se aktualizuje.",
     "noProblem": {
       "title": "Nebyly nalezeny žádné problémy",
       "description": "U tohoto ekonomického subjektu teď není co hlásit."
@@ -47,7 +47,7 @@
       },
       "material_unmet_unknown": {
         "title": "Chybějící surovinu se nepodařilo určit",
-        "description": "To se může stát například hned po poklesu poptávky. Zkontrolujte výsledek příští epochy."
+        "description": "To se může stát například hned po poklesu poptávky. Zkontrolujte výsledek příštího kola."
       },
       "infra_disconnected": {
         "title": "Nepřipojeno k síti: {{product_name}}",
@@ -107,7 +107,7 @@
       },
       "infra_unexplained": {
         "title": "Síť vypadá v pořádku",
-        "description": "Výroba i připojení jsou dostatečné, šlo tedy možná o přechodný nedostatek. Zkontrolujte výsledek příští epochy."
+        "description": "Výroba i připojení jsou dostatečné, šlo tedy možná o přechodný nedostatek. Zkontrolujte výsledek příštího kola."
       },
       "market_no_supplier": {
         "title": "Ve městě není dodavatel: {{product_name}}",
@@ -195,7 +195,7 @@
       },
       "transit_unexplained": {
         "title": "Depa vypadají v pořádku",
-        "description": "Dodávky i připojení jsou dostatečné, šlo tedy možná o přechodný nedostatek. Zkontrolujte výsledek příští epochy."
+        "description": "Dodávky i připojení jsou dostatečné, šlo tedy možná o přechodný nedostatek. Zkontrolujte výsledek příštího kola."
       }
     }
   }

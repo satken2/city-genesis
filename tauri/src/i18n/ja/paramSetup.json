@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "設備減価償却率",
-        "desc": "設備投資の資本ストックに対する毎エポックの減価償却率。"
+        "desc": "設備投資の資本ストックに対する毎ターンの減価償却率。"
       },
       "ELEMENTARY_START_AGE": {
         "label": "初等教育開始年齢",

@@ -54,7 +54,7 @@
       "legendArterial": "Hlavní silnice",
       "legendLane": "Místní ulice",
       "legendParcel": "Nové parcely",
-      "suppressLabel": "Nějakou dobu znovu nenavrhovat ({{epochs}} epoch)"
+      "suppressLabel": "Nějakou dobu znovu nenavrhovat ({{epochs}} kol)"
     }
   }
 }

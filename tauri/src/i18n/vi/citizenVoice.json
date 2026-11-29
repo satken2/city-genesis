@@ -4415,7 +4415,7 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Nghe nói {{target}} chỉ còn khai thác được khoảng {{remaining_epochs}} kỳ nữa. Rồi sau đó thì sao?",
+            "0": "Nghe nói {{target}} chỉ còn khai thác được khoảng {{remaining_epochs}} lượt nữa. Rồi sau đó thì sao?",
             "1": "Đồn là {{target}} sắp cạn rồi. Thị trưởng có tính sẵn phương án tiếp theo chưa?",
             "2": "Nghe nói {{target}} bị khai thác quá mức, núi đồi trông trơ trọi hẳn.",
             "3": "{{target}} cứ đà này thì chẳng mấy mà hết. Mong là việc làm của tôi không mất theo.",

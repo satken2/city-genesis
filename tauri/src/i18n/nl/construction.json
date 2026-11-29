@@ -10,21 +10,21 @@
     "estimatedDuration": "Bouwtijd",
     "estimatedCost": "Geschatte kosten",
     "estimatedMaintenanceCost": "Geschatte onderhoudskosten",
-    "revenueRatio": "({{percent}}% van de inkomsten dit tijdvak)",
+    "revenueRatio": "({{percent}}% van de inkomsten deze beurt)",
     "durationDays": "{{value}} dagen",
     "expectedDuration": "Verwachte bouwtijd",
     "expectedDurationDays": "ca. {{value}} dagen",
     "supplyShortageMild": "Er is in de stad wat te weinig aanbod van bouwdiensten. De bouw duurt waarschijnlijk langer dan geschat.",
     "supplyShortageSevere": "De bouwsector is in deze stad niet ontwikkeld, dus het werk schiet maar beetje bij beetje op.",
-    "budgetRatioNote": "{{percent}}% van het bouwbudget van het volgende tijdvak",
+    "budgetRatioNote": "{{percent}}% van het bouwbudget van de volgende beurt",
     "availableFunds": "Beschikbare middelen",
     "insufficientFunds": "Opdracht niet mogelijk: onvoldoende middelen (tekort: {{value}})",
     "variantUnaffordable": "Onvoldoende middelen",
-    "constructionCostPerEpoch": "Bouwkosten per tijdvak",
-    "demolitionCostPerEpoch": "Sloopkosten per tijdvak",
+    "constructionCostPerEpoch": "Bouwkosten per beurt",
+    "demolitionCostPerEpoch": "Sloopkosten per beurt",
     "remainingConstruction": "Resterende bouwtijd",
     "remainingDemolition": "Resterende sloopduur",
-    "remainingEpochs": "ca. {{n}} tijdvak(ken)"
+    "remainingEpochs": "ca. {{n}} beurt(en)"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "waarvan loonkosten",
     "runningCostMaterial": "waarvan grondstofkosten",
     "runningCostBudget": "Betaald uit budget",
-    "runningCostNote": "Exploitatiekosten zijn een schatting per tijdvak ({{days}} dagen) bij volledige bedrijfsvoering",
-    "runningCostNoteNoDays": "Exploitatiekosten zijn een schatting per tijdvak bij volledige bedrijfsvoering",
+    "runningCostNote": "Exploitatiekosten zijn een schatting per beurt ({{days}} dagen) bij volledige bedrijfsvoering",
+    "runningCostNoteNoDays": "Exploitatiekosten zijn een schatting per beurt bij volledige bedrijfsvoering",
     "unitPeopleValue": "{{value}} personen",
     "effectRangeTitle": "Bereik",
     "effectRangeArea": "Gebied dat het aanbod bereikt",
@@ -176,7 +176,7 @@
       },
       "river": {
         "name": "Rivier",
-        "note": "Waterbron die door het debiet wordt bepaald (1 eenheid = 1 m³). Het maximum is 30 dagen aan winbaar water en vult elk tijdvak weer helemaal aan."
+        "note": "Waterbron die door het debiet wordt bepaald (1 eenheid = 1 m³). Het maximum is 30 dagen aan winbaar water en vult elke beurt weer helemaal aan."
       },
       "lake": {
         "name": "Meer / stuwmeer",

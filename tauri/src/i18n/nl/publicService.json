@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "Vaardigheidseisen",
     "immigrationSkillHint": "Alleen hoofden van huishoudens die aan minstens één vaardigheidseis voldoen, worden toegelaten (OF-voorwaarde). Hoofden van immigrantenhuishoudens hebben meestal vaardigheden van 1.0 of lager",
     "immigrationQuota": "Toelatingsquotum",
-    "immigrationQuotaUnit": "personen / tijdvak",
+    "immigrationQuotaUnit": "personen / beurt",
     "immigrationQuotaHint": "0 = onbeperkt",
     "welfareTitle": "Sociale zekerheid",
     "welfareDescription": "Stel het beleid in voor geldelijke uitkeringen van de gemeente aan huishoudens (werkloosheidsuitkering, pensioen, geldelijke uitkering voor iedereen, bijstand). Uitkeringen worden betaald binnen het budget voor sociale zekerheid en evenredig verlaagd als je het budgetaandeel verlaagt.",

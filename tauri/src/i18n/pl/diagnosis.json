@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Diagnozuj ponownie",
-    "note": "Na podstawie wyników ostatniej symulacji kolejno śledzi przyczyny problemu. Po wprowadzeniu poprawek wykonaj następną epokę, aby odświeżyć wyniki.",
+    "note": "Na podstawie wyników ostatniej symulacji kolejno śledzi przyczyny problemu. Po wprowadzeniu poprawek wykonaj następną turę, aby odświeżyć wyniki.",
     "noProblem": {
       "title": "Nie znaleziono problemów",
       "description": "Ten podmiot gospodarczy nie ma obecnie żadnych problemów do zgłoszenia."
@@ -47,7 +47,7 @@
       },
       "material_unmet_unknown": {
         "title": "Nie udało się ustalić, którego surowca zabrakło",
-        "description": "Może się tak zdarzyć np. tuż po spadku popytu. Sprawdź wyniki następnej epoki."
+        "description": "Może się tak zdarzyć np. tuż po spadku popytu. Sprawdź wyniki następnej tury."
       },
       "infra_disconnected": {
         "title": "Brak podłączenia do sieci: {{product_name}}",
@@ -107,7 +107,7 @@
       },
       "infra_unexplained": {
         "title": "Sieć wygląda na sprawną",
-        "description": "Produkcja i połączenia są wystarczające, więc niedobór mógł być chwilowy. Sprawdź wyniki następnej epoki."
+        "description": "Produkcja i połączenia są wystarczające, więc niedobór mógł być chwilowy. Sprawdź wyniki następnej tury."
       },
       "market_no_supplier": {
         "title": "Brak dostawców w mieście: {{product_name}}",
@@ -195,7 +195,7 @@
       },
       "transit_unexplained": {
         "title": "Zajezdnie wyglądają na sprawne",
-        "description": "Podaż i połączenia są wystarczające, więc niedobór mógł być chwilowy. Sprawdź wyniki następnej epoki."
+        "description": "Podaż i połączenia są wystarczające, więc niedobór mógł być chwilowy. Sprawdź wyniki następnej tury."
       }
     }
   }

@@ -73,7 +73,7 @@
         "title": "Lasă orașul să crească singur",
         "run": "Mai întâi, hai să dăm timpul înainte. Apasă o singură dată „Start” în cockpit.",
         "result": "Timpul a avansat. După ce verifici rezultatele, închide fereastra cu rezultate.",
-        "proposal": "Când rămân mai puțin de 10% parcele libre pe care se poate construi, orașul propune la sfârșitul unei epoci extinderea rețelei de drumuri. Pe hartă, liniile sunt drumurile noi, iar pătratele sunt parcelele create când drumurile sunt finalizate. Verifică costul estimat, apoi apasă „OK” ca să aprobi propunerea.",
+        "proposal": "Când rămân mai puțin de 10% parcele libre pe care se poate construi, orașul propune la sfârșitul unei ture extinderea rețelei de drumuri. Pe hartă, liniile sunt drumurile noi, iar pătratele sunt parcelele create când drumurile sunt finalizate. Verifică costul estimat, apoi apasă „OK” ca să aprobi propunerea.",
         "explain": "Drumurile aprobate trec în „Construcție planificată”. După finalizare, de-a lungul lor apar parcele, iar locuitorii și firmele încep să ridice clădiri. Nu trebuie să aștepți o propunere: poți și să colorezi o zonă cu „Dezvoltare automată a orașului” din panoul de pictograme ca să extinzi orașul. Acum, hai să construim un drum cu mâna ta. Apasă „Următorul”."
       },
       "step10": {

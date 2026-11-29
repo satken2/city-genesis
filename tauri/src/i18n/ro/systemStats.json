@@ -2,9 +2,9 @@
   "systemStats": {
     "load": {
       "title": "Încărcarea simulării",
-      "heading": "Timpul de calcul al ultimei epoci (zile: {{days}})",
+      "heading": "Timpul de calcul al ultimei ture (zile: {{days}})",
       "noData": "Nu există măsurători",
-      "note": "Dacă rulezi mai multe epoci la rând, se afișează valoarea ultimei epoci. Numărul de operații este o estimare a combinațiilor din principalele comparații, calculată după mărimea orașului.",
+      "note": "Dacă rulezi mai multe ture la rând, se afișează valoarea ultimei ture. Numărul de operații este o estimare a combinațiilor din principalele comparații, calculată după mărimea orașului.",
       "colGroup": "Proces",
       "colTime": "Timp",
       "colWorkload": "Nr. operații",
@@ -56,10 +56,10 @@
       "title": "Aproximarea simulării",
       "intro": "Pentru orașele mari vor fi adăugate setări care simplifică calculele. Momentan nu pot fi modificate.",
       "warning": "Poate afecta echilibrul jocului. Nu poate fi anulat",
-      "irreversible": "Schimbările produse de aproximare rămân și în epocile următoare. O aproximare activată nu mai poate fi dezactivată sau redusă.",
+      "irreversible": "Schimbările produse de aproximare rămân și în turele următoare. O aproximare activată nu mai poate fi dezactivată sau redusă.",
       "undecided": "Nestabilit",
       "candidates": "candidați (max.)",
-      "epochs": "epoci între reevaluări",
+      "epochs": "ture între reevaluări",
       "off": "Dezactivat",
       "on": "Activat",
       "goods": {

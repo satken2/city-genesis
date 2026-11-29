@@ -21,7 +21,7 @@
       "snow": "Sneeuw",
       "blizzard": "Sneeuwstorm"
     },
-    "epochClimate": "Klimaat van dit tijdvak",
+    "epochClimate": "Klimaat van deze beurt",
     "temperature": "Temperatuur",
     "precipitation": "Neerslag",
     "sunlight": "Zonintensiteit",

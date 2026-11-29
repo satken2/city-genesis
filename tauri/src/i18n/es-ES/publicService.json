@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "Requisitos de habilidades",
     "immigrationSkillHint": "Solo se admiten jefes de hogar que cumplan alguna de las habilidades (condición OR). Los jefes de hogar inmigrantes suelen tener habilidades de 1.0 o menos",
     "immigrationQuota": "Cupo máximo de admisión",
-    "immigrationQuotaUnit": "personas / época",
+    "immigrationQuotaUnit": "personas / turno",
     "immigrationQuotaHint": "0 = sin límite",
     "welfareTitle": "Seguridad social",
     "welfareDescription": "Configura las transferencias en efectivo del gobierno municipal a los hogares (prestaciones por desempleo, pensiones, pagos en efectivo, asistencia de subsistencia). Las prestaciones se pagan dentro del presupuesto de seguridad social y se reducen proporcionalmente si baja la proporción presupuestaria.",

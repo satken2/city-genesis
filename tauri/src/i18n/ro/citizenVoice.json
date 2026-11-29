@@ -4415,7 +4415,7 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Se pare că {{target}} se epuizează în vreo {{remaining_epochs}} epoci. Și pe urmă?",
+            "0": "Se pare că {{target}} se epuizează în vreo {{remaining_epochs}} ture. Și pe urmă?",
             "1": "Umblă vorba că {{target}} e pe terminate. Domnule primar, ai un plan B?",
             "2": "Am auzit că la {{target}} s-a scos aproape tot. Dealurile arată cam pustii acum.",
             "3": "Se zice că {{target}} nu mai ține mult în ritmul ăsta. Sper să nu-mi pierd și slujba.",

@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "المؤشرات",
     "problems": {
-      "resource_runway": "سينضب المورد «{{name}}» بعد نحو {{remaining_epochs}} من الحقب",
+      "resource_runway": "سينضب المورد «{{name}}» بعد نحو {{remaining_epochs}} من الجولات",
       "resource_depleted": "نضب المورد «{{name}}»",
       "facility_inoperative": "المنشأة العامة «{{name}}» عاجزة عن العمل",
       "facility_inoperative_labor": "المنشأة العامة «{{name}}» عاجزة عن العمل لنقص الأيدي العاملة",

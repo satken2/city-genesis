@@ -2,17 +2,17 @@
   "epochConfirm": {
     "currentDate": "Data curentă",
     "afterDate": "Data după rulare",
-    "epochCount": "Număr de epoci",
+    "epochCount": "Număr de ture",
     "message": "Închei acțiunile din această tură și dai timpul înainte?",
     "yes": "Da",
     "no": "Nu",
     "executing": "Simularea rulează…",
-    "errorSteamLimit": "Autentificarea Steam nu a putut fi confirmată, așa că nu mai poți rula epoci. (Fără autentificare, poți juca până la o populație de {{limit}}.)",
-    "errorAlreadyRunning": "Rulează deja o altă epocă. Încearcă din nou după ce se termină.",
-    "errorFailed": "Rularea epocii a eșuat: {{reason}}"
+    "errorSteamLimit": "Autentificarea Steam nu a putut fi confirmată, așa că nu mai poți rula ture. (Fără autentificare, poți juca până la o populație de {{limit}}.)",
+    "errorAlreadyRunning": "Rulează deja o altă tură. Încearcă din nou după ce se termină.",
+    "errorFailed": "Rularea turei a eșuat: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "(epoci rulate: {{count}})",
+    "epochCountSuffix": "(ture rulate: {{count}})",
     "sectionConstruction": "Stadiul construcțiilor",
     "kindPath": "Drum",
     "kindBuilding": "Facilitate",
@@ -30,7 +30,7 @@
       "locked": "Blocată",
       "failed": "Eșuată"
     },
-    "trendHint": "Tendința în ultimele epoci ({{count}}): {{trend}}",
+    "trendHint": "Tendința în ultimele ture ({{count}}): {{trend}}",
     "trend": {
       "up": "În creștere",
       "flat": "Constant",

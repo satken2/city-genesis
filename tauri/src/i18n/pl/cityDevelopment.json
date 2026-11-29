@@ -54,7 +54,7 @@
       "legendArterial": "Droga główna",
       "legendLane": "Ulica lokalna",
       "legendParcel": "Nowe działki",
-      "suppressLabel": "Nie proponuj przez jakiś czas ({{epochs}} epok)"
+      "suppressLabel": "Nie proponuj przez jakiś czas ({{epochs}} tur)"
     }
   }
 }

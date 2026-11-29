@@ -4415,7 +4415,7 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Apparently {{target}} will be tapped out in about {{remaining_epochs}} epochs. Then what?",
+            "0": "Apparently {{target}} will be tapped out in about {{remaining_epochs}} turns. Then what?",
             "1": "Rumor has it {{target}} is about to run dry. Mayor, got a plan B?",
             "2": "I hear {{target}} has been picked nearly clean. The hills look kind of lonely now.",
             "3": "Word is {{target}} won't last long at this rate. Hope my job doesn't go with it.",

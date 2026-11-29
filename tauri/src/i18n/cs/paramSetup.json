@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "Míra odpisů zařízení",
-        "desc": "Míra, jakou se kapitál z investic do zařízení odepisuje každou epochu."
+        "desc": "Míra, jakou se kapitál z investic do zařízení odepisuje každé kolo."
       },
       "ELEMENTARY_START_AGE": {
         "label": "Věk zahájení základního vzdělávání",

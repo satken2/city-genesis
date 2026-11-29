@@ -28,7 +28,7 @@
     },
     "relocate": {
       "label": "Propune o locuință nouă",
-      "message": "Evacuezi din locuința actuală gospodăria din care face parte {{name}}?\nÎn epoca următoare, gospodăria își va căuta o locuință nouă.",
+      "message": "Evacuezi din locuința actuală gospodăria din care face parte {{name}}?\nÎn tura următoare, gospodăria își va căuta o locuință nouă.",
       "confirm": "Evacuează",
       "results": {
         "0": "{{name}} și familia sa au fost dați afară din casă. Mobila stă grămadă pe marginea drumului.",

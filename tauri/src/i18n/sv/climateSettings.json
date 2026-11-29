@@ -8,7 +8,7 @@
     "preset": "Klimatförval",
     "current": "Nuvarande inställningar",
     "chartHint": "Välj en serie i teckenförklaringen och dra sedan månadspunkterna uppåt eller nedåt.",
-    "averageHint": "Temperatur, nederbörd och solsken är månadsmedelvärden. De faktiska värdena varierar varje epok kring dessa medelvärden.",
+    "averageHint": "Temperatur, nederbörd och solsken är månadsmedelvärden. De faktiska värdena varierar varje omgång kring dessa medelvärden.",
     "apply": "Verkställ",
     "chart": "Klimatdiagram per månad"
   }

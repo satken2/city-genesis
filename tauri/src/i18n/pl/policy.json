@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Wskaźniki",
     "problems": {
-      "resource_runway": "Zasób „{{name}}” wkrótce się wyczerpie (pozostało epok: ok. {{remaining_epochs}})",
+      "resource_runway": "Zasób „{{name}}” wkrótce się wyczerpie (pozostało tur: ok. {{remaining_epochs}})",
       "resource_depleted": "Zasób „{{name}}” wyczerpał się",
       "facility_inoperative": "Obiekt publiczny „{{name}}” nie może działać",
       "facility_inoperative_labor": "Obiekt publiczny „{{name}}” nie może działać z powodu braku siły roboczej",

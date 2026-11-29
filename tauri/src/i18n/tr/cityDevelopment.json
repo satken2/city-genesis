@@ -54,7 +54,7 @@
       "legendArterial": "Ana cadde",
       "legendLane": "Ara sokak",
       "legendParcel": "Yeni parseller",
-      "suppressLabel": "Bir süre tekrar önerme ({{epochs}} dönem)"
+      "suppressLabel": "Bir süre tekrar önerme ({{epochs}} tur)"
     }
   }
 }

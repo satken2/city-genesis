@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}：{{title}}",
     "indicatorsTitle": "指標",
     "problems": {
-      "resource_runway": "資源「{{name}}」があと約{{remaining_epochs}}エポックで枯渇する",
+      "resource_runway": "資源「{{name}}」があと約{{remaining_epochs}}ターンで枯渇する",
       "resource_depleted": "資源「{{name}}」が枯渇した",
       "facility_inoperative": "公共施設「{{name}}」が運営できていない",
       "facility_inoperative_labor": "公共施設「{{name}}」が労働力不足で運営できていない",

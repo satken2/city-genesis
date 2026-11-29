@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "Avskrivningstakt för utrustning",
-        "desc": "Hur stor del av kapitalet från utrustningsinvesteringar som skrivs av varje epok."
+        "desc": "Hur stor del av kapitalet från utrustningsinvesteringar som skrivs av varje omgång."
       },
       "ELEMENTARY_START_AGE": {
         "label": "Ålder vid skolstart",

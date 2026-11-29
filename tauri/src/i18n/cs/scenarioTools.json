@@ -73,7 +73,7 @@
       "targetCount": "Počet po použití",
       "currentMajor": "{{count}} ({{ratio}} %)",
       "ratioSum": "Součet podílů: {{ratio}} % (musí být 100 %)",
-      "applyHelp": "Tlačítko „Použít“ provede změnu jednorázově. Snížením podílu se může snížit i kvalifikace a lidem se změněným oborem se upraví i ostatní vysoké kvalifikace. Změny zaměstnání proběhnou v příští epoše.",
+      "applyHelp": "Tlačítko „Použít“ provede změnu jednorázově. Snížením podílu se může snížit i kvalifikace a lidem se změněným oborem se upraví i ostatní vysoké kvalifikace. Změny zaměstnání proběhnou v příštím kole.",
       "apply": "Použít",
       "applied": "Změněna kvalifikace obyvatel: {{count}}",
       "running": "Provádění…",

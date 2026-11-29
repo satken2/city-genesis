@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "Taux d'amortissement des équipements",
-        "desc": "Taux d'amortissement par époque du capital investi en équipements."
+        "desc": "Taux d'amortissement par tour du capital investi en équipements."
       },
       "ELEMENTARY_START_AGE": {
         "label": "Âge d'entrée dans l'enseignement primaire",

@@ -54,7 +54,7 @@
       "legendArterial": "Hoofdweg",
       "legendLane": "Lokale straat",
       "legendParcel": "Nieuwe kavels",
-      "suppressLabel": "Even niet opnieuw voorstellen ({{epochs}} epochen)"
+      "suppressLabel": "Even niet opnieuw voorstellen ({{epochs}} beurten)"
     }
   }
 }

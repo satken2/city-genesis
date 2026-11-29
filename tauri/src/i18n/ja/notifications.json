@@ -4,7 +4,7 @@
     "empty": "現在、対処が必要な問題はありません",
     "loadFailed": "通知の取得に失敗しました",
     "types": {
-      "resource_runway": "資源「{{name}}」があと約{{remaining_epochs}}エポックで枯渇する見込みです",
+      "resource_runway": "資源「{{name}}」があと約{{remaining_epochs}}ターンで枯渇する見込みです",
       "resource_depleted": "資源「{{name}}」が枯渇しました",
       "facility_inoperative": "公共施設「{{name}}」が運営できていません",
       "facility_inoperative_labor": "公共施設「{{name}}」が労働力不足で運営できていません",

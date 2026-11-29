@@ -2,17 +2,17 @@
   "epochConfirm": {
     "currentDate": "Bugünkü tarih",
     "afterDate": "Çalıştırma sonrası tarih",
-    "epochCount": "Dönem sayısı",
+    "epochCount": "Tur sayısı",
     "message": "Bu turdaki işlemleri bitirip zamanı ilerletmek istiyor musunuz?",
     "no": "Hayır",
     "yes": "Evet",
     "executing": "Simülasyon çalışıyor...",
-    "errorSteamLimit": "Steam kimlik doğrulaması onaylanamadığından daha fazla dönem çalıştırılamaz. (Doğrulama olmadan nüfus {{limit}} kişiye ulaşana kadar oynayabilirsiniz.)",
-    "errorAlreadyRunning": "Başka bir dönem çalışıyor. Bittikten sonra tekrar çalıştırın.",
-    "errorFailed": "Dönem çalıştırılamadı: {{reason}}"
+    "errorSteamLimit": "Steam kimlik doğrulaması onaylanamadığından daha fazla tur çalıştırılamaz. (Doğrulama olmadan nüfus {{limit}} kişiye ulaşana kadar oynayabilirsiniz.)",
+    "errorAlreadyRunning": "Başka bir tur çalışıyor. Bittikten sonra tekrar çalıştırın.",
+    "errorFailed": "Tur çalıştırılamadı: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "({{count}} dönem çalıştırıldı)",
+    "epochCountSuffix": "({{count}} tur çalıştırıldı)",
     "sectionConstruction": "İnşaat durumu",
     "kindPath": "Yol",
     "kindBuilding": "Tesis",
@@ -30,7 +30,7 @@
       "locked": "Kilitli",
       "failed": "Başarısız"
     },
-    "trendHint": "Son {{count}} dönemin eğilimi: {{trend}}",
+    "trendHint": "Son {{count}} turun eğilimi: {{trend}}",
     "trend": {
       "up": "Yükseliyor",
       "flat": "Yatay",
@@ -56,7 +56,7 @@
     "counter": "{{step}} ({{index}}/{{count}})",
     "steps": {
       "route": "Ulaşım ağı inceleniyor",
-      "prepare": "Bu dönem için hazırlık yapılıyor",
+      "prepare": "Bu tur için hazırlık yapılıyor",
       "transit": "Toplu taşıma düzenleniyor",
       "market": "Mallar alınıp satılıyor",
       "production": "Üretim ve tüketim yapılıyor",

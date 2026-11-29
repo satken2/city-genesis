@@ -2,17 +2,17 @@
   "epochConfirm": {
     "currentDate": "Nuvarande datum",
     "afterDate": "Datum efter körning",
-    "epochCount": "Antal epoker",
-    "message": "Vill du avsluta turens arbete och låta tiden gå?",
+    "epochCount": "Antal omgångar",
+    "message": "Vill du avsluta omgångens arbete och låta tiden gå?",
     "yes": "Ja",
     "no": "Nej",
     "executing": "Kör simuleringen…",
-    "errorSteamLimit": "Steam-verifieringen kunde inte bekräftas, så det går inte att köra fler epoker. (Utan verifiering kan du spela upp till en befolkning på {{limit}}.)",
-    "errorAlreadyRunning": "En annan epok körs redan. Försök igen när den är klar.",
-    "errorFailed": "Det gick inte att köra epoken: {{reason}}"
+    "errorSteamLimit": "Steam-verifieringen kunde inte bekräftas, så det går inte att köra fler omgångar. (Utan verifiering kan du spela upp till en befolkning på {{limit}}.)",
+    "errorAlreadyRunning": "En annan omgång körs redan. Försök igen när den är klar.",
+    "errorFailed": "Det gick inte att köra omgången: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "({{count}} epoker körda)",
+    "epochCountSuffix": "({{count}} omgångar körda)",
     "sectionConstruction": "Byggstatus",
     "kindPath": "Väg",
     "kindBuilding": "Anläggning",
@@ -30,7 +30,7 @@
       "locked": "Låst",
       "failed": "Misslyckat"
     },
-    "trendHint": "Trend de senaste {{count}} epokerna: {{trend}}",
+    "trendHint": "Trend de senaste {{count}} omgångarna: {{trend}}",
     "trend": {
       "up": "Stigande",
       "flat": "Oförändrad",

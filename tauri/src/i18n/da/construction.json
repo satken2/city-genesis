@@ -10,21 +10,21 @@
     "estimatedDuration": "Byggetid",
     "estimatedCost": "Anslåede omkostninger",
     "estimatedMaintenanceCost": "Anslåede vedligeholdelsesudgifter",
-    "revenueRatio": "({{percent}} % af denne epokes indtægter)",
+    "revenueRatio": "({{percent}} % af denne rundes indtægter)",
     "durationDays": "{{value}} dage",
     "expectedDuration": "Forventet byggetid",
     "expectedDurationDays": "ca. {{value}} dage",
     "supplyShortageMild": "Der er lidt for få byggeydelser i byen. Byggeriet vil sandsynligvis tage længere tid end anslået.",
     "supplyShortageSevere": "Byggebranchen er ikke udviklet i denne by, så arbejdet skrider kun langsomt frem.",
-    "budgetRatioNote": "{{percent}} % af næste epokes anlægsbudget",
+    "budgetRatioNote": "{{percent}} % af næste rundes anlægsbudget",
     "availableFunds": "Tilgængelige midler",
     "insufficientFunds": "Ordren kan ikke afgives, fordi der ikke er midler nok (der mangler {{value}})",
     "variantUnaffordable": "Ikke nok midler",
-    "constructionCostPerEpoch": "Byggeomkostninger pr. epoke",
-    "demolitionCostPerEpoch": "Nedrivningsomkostninger pr. epoke",
+    "constructionCostPerEpoch": "Byggeomkostninger pr. runde",
+    "demolitionCostPerEpoch": "Nedrivningsomkostninger pr. runde",
     "remainingConstruction": "Resterende byggetid",
     "remainingDemolition": "Resterende nedrivningstid",
-    "remainingEpochs": "ca. {{n}} epoker"
+    "remainingEpochs": "ca. {{n}} runder"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "heraf løn",
     "runningCostMaterial": "heraf råvarer",
     "runningCostBudget": "Betales af budget",
-    "runningCostNote": "Driftsomkostningerne er anslået pr. epoke ({{days}} dage) ved fuld drift",
-    "runningCostNoteNoDays": "Driftsomkostningerne er anslået pr. epoke ved fuld drift",
+    "runningCostNote": "Driftsomkostningerne er anslået pr. runde ({{days}} dage) ved fuld drift",
+    "runningCostNoteNoDays": "Driftsomkostningerne er anslået pr. runde ved fuld drift",
     "unitPeopleValue": "{{value}} personer",
     "effectRangeTitle": "Virkeområde",
     "effectRangeArea": "Område, som forsyningen når",
@@ -176,7 +176,7 @@
       },
       "river": {
         "name": "Flod",
-        "note": "Vandkilde bestemt af vandføringen (1 enhed = 1 m³). Loftet svarer til 30 dages indvindbart vand og fyldes helt op hver epoke"
+        "note": "Vandkilde bestemt af vandføringen (1 enhed = 1 m³). Loftet svarer til 30 dages indvindbart vand og fyldes helt op hver runde"
       },
       "lake": {
         "name": "Sø/reservoir",

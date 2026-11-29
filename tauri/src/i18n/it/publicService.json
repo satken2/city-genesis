@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "Requisiti di competenza",
     "immigrationSkillHint": "Sono ammessi solo i capofamiglia che soddisfano almeno una delle competenze (condizione OR). Di solito i capofamiglia immigrati hanno competenze pari o inferiori a 1.0",
     "immigrationQuota": "Limite di immigrati accolti",
-    "immigrationQuotaUnit": "persone / epoca",
+    "immigrationQuotaUnit": "persone / turno",
     "immigrationQuotaHint": "0 = illimitato",
     "welfareTitle": "Previdenza sociale",
     "welfareDescription": "Imposta le politiche di trasferimento in denaro dall'Amministrazione comunale ai nuclei familiari (sussidi di disoccupazione, pensioni, contributi in denaro, sostegno al reddito). Le prestazioni sono pagate entro il budget per la previdenza sociale e, se ne riduci la quota, vengono ridotte nella stessa proporzione.",

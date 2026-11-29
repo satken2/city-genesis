@@ -4,7 +4,7 @@
     "empty": "Jelenleg nincs beavatkozást igénylő probléma",
     "loadFailed": "Nem sikerült betölteni az értesítéseket",
     "types": {
-      "resource_runway": "„{{name}}” nyersanyag várhatóan kb. {{remaining_epochs}} korszak múlva kimerül",
+      "resource_runway": "„{{name}}” nyersanyag várhatóan kb. {{remaining_epochs}} kör múlva kimerül",
       "resource_depleted": "„{{name}}” nyersanyag kimerült",
       "facility_inoperative": "„{{name}}” közlétesítmény nem működik",
       "facility_inoperative_labor": "„{{name}}” közlétesítmény munkaerőhiány miatt nem működik",

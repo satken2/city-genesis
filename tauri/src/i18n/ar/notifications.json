@@ -4,7 +4,7 @@
     "empty": "لا توجد حاليًا مشكلات تتطلب المعالجة",
     "loadFailed": "تعذّر جلب الإشعارات",
     "types": {
-      "resource_runway": "الحقب المتبقية قبل نفاد المورد «{{name}}»: نحو {{remaining_epochs}}",
+      "resource_runway": "الجولات المتبقية قبل نفاد المورد «{{name}}»: نحو {{remaining_epochs}}",
       "resource_depleted": "نفد المورد «{{name}}»",
       "facility_inoperative": "المنشأة العامة «{{name}}» لا تعمل",
       "facility_inoperative_labor": "المنشأة العامة «{{name}}» لا تعمل بسبب نقص الأيدي العاملة",

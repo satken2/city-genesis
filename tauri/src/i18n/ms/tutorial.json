@@ -73,7 +73,7 @@
         "title": "Biarkan bandar berkembang sendiri",
         "run": "Mula-mula, mari majukan masa. Tekan “Mula” di kokpit sekali sahaja.",
         "result": "Masa telah maju. Selepas menyemak hasil, tutup tetingkap hasil.",
-        "proposal": "Apabila lot kosong yang boleh dibina tinggal kurang daripada 10%, bandar akan mencadangkan peluasan rangkaian jalan pada akhir epok. Pada peta, garisan ialah jalan baharu dan petak ialah lot yang terhasil apabila jalan siap. Semak anggaran kos, kemudian tekan “OK” untuk meluluskan cadangan.",
+        "proposal": "Apabila lot kosong yang boleh dibina tinggal kurang daripada 10%, bandar akan mencadangkan peluasan rangkaian jalan pada akhir giliran. Pada peta, garisan ialah jalan baharu dan petak ialah lot yang terhasil apabila jalan siap. Semak anggaran kos, kemudian tekan “OK” untuk meluluskan cadangan.",
         "explain": "Jalan yang diluluskan berstatus “Pembinaan dirancang”. Apabila siap, lot terhasil di sepanjang jalan, dan penduduk serta syarikat mula mendirikan bangunan. Anda tidak perlu menunggu cadangan: anda juga boleh mewarnakan kawasan dengan “Pembangunan bandar automatik” pada panel ikon untuk meluaskan bandar. Seterusnya, mari bina jalan dengan tangan anda sendiri. Tekan “Seterusnya”."
       },
       "step10": {

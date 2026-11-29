@@ -4415,7 +4415,7 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Katanya {{target}} akan habis dikorek dalam lebih kurang {{remaining_epochs}} epok. Lepas tu macam mana?",
+            "0": "Katanya {{target}} akan habis dikorek dalam lebih kurang {{remaining_epochs}} giliran. Lepas tu macam mana?",
             "1": "Khabarnya {{target}} hampir kering. Datuk Bandar, dah ada pelan B?",
             "2": "Saya dengar {{target}} dah hampir habis diambil. Bukit-bukau pun nampak sunyi.",
             "3": "Katanya {{target}} tak tahan lama kalau begini. Harap kerja saya tak hilang sekali.",

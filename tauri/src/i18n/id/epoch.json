@@ -2,17 +2,17 @@
   "epochConfirm": {
     "currentDate": "Tanggal saat ini",
     "afterDate": "Tanggal setelah dijalankan",
-    "epochCount": "Jumlah siklus",
+    "epochCount": "Jumlah giliran",
     "message": "Selesaikan pekerjaan giliran ini dan majukan waktu?",
     "no": "Tidak",
     "yes": "Ya",
     "executing": "Menjalankan simulasi...",
-    "errorSteamLimit": "Autentikasi Steam tidak dapat dikonfirmasi, sehingga siklus tidak dapat dijalankan lagi. (Tanpa autentikasi, Anda dapat bermain hingga populasi {{limit}} orang.)",
-    "errorAlreadyRunning": "Siklus lain sedang berjalan. Jalankan lagi setelah selesai.",
-    "errorFailed": "Gagal menjalankan siklus: {{reason}}"
+    "errorSteamLimit": "Autentikasi Steam tidak dapat dikonfirmasi, sehingga giliran tidak dapat dijalankan lagi. (Tanpa autentikasi, Anda dapat bermain hingga populasi {{limit}} orang.)",
+    "errorAlreadyRunning": "Giliran lain sedang berjalan. Jalankan lagi setelah selesai.",
+    "errorFailed": "Gagal menjalankan giliran: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "({{count}} siklus dijalankan)",
+    "epochCountSuffix": "({{count}} giliran dijalankan)",
     "sectionConstruction": "Status pembangunan",
     "kindPath": "Jalan",
     "kindBuilding": "Fasilitas",
@@ -30,7 +30,7 @@
       "locked": "Terkunci",
       "failed": "Gagal"
     },
-    "trendHint": "Tren {{count}} siklus terakhir: {{trend}}",
+    "trendHint": "Tren {{count}} giliran terakhir: {{trend}}",
     "trend": {
       "up": "Cenderung naik",
       "flat": "Stabil",

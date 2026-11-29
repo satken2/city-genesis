@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "다시 진단",
-    "note": "마지막 시뮬레이션 결과를 바탕으로 문제의 원인을 순서대로 추적합니다. 조치 후 다음 에포크를 실행하면 결과가 갱신됩니다.",
+    "note": "마지막 시뮬레이션 결과를 바탕으로 문제의 원인을 순서대로 추적합니다. 조치 후 다음 턴을 진행하면 결과가 갱신됩니다.",
     "noProblem": {
       "title": "문제가 발견되지 않았습니다",
       "description": "현재 이 경제 주체에 보고할 이상이 없습니다."
@@ -21,7 +21,7 @@
       "producer_ref": { "title": "공급원 시설", "description": "" },
       "material_shortage": { "title": "원자재를 조달하지 못했습니다", "description": "필요한 원자재 일부가 도착하지 않아 생산이 계획을 밑돌았습니다." },
       "material_unmet": { "title": "{{product_name}} 부족", "description": "필요량 {{demand}} 중 {{received}}({{ratio}}%)만 받았습니다." },
-      "material_unmet_unknown": { "title": "부족한 원자재를 특정할 수 없습니다", "description": "수요가 줄어든 직후 등에 발생합니다. 다음 에포크 결과를 확인하세요." },
+      "material_unmet_unknown": { "title": "부족한 원자재를 특정할 수 없습니다", "description": "수요가 줄어든 직후 등에 발생합니다. 다음 턴 결과를 확인하세요." },
       "infra_disconnected": { "title": "{{product_name}} 망에 연결되어 있지 않습니다", "description": "" },
       "infra_no_terminal": { "title": "접속 단자가 없음", "description": "이 시설에는 {{product_name}}의 접속 단자 노드가 없음" },
       "infra_terminal_unconnected": { "title": "접속 단자에 경로가 하나도 연결되지 않음", "description": "" },
@@ -36,7 +36,7 @@
       "infra_tap_missing": { "title": "생산 시설 쪽 망과 연결되어 있지 않음", "description": "" },
       "infra_generation_shortage": { "title": "{{product_name}} 생산량이 부족함", "description": "이 망의 생산량 {{supply}}에 비해 수요는 {{demand}}임(생산 시설 {{producers}}곳)" },
       "infra_transmission_bottleneck": { "title": "망의 용량이 부족함", "description": "{{count}}개의 경로가 용량 한계까지 사용되고 있음" },
-      "infra_unexplained": { "title": "망 상태는 정상으로 보입니다", "description": "생산량·연결 모두 충분하므로 일시적인 부족이었을 수 있습니다. 다음 에포크 결과를 확인하세요." },
+      "infra_unexplained": { "title": "망 상태는 정상으로 보입니다", "description": "생산량·연결 모두 충분하므로 일시적인 부족이었을 수 있습니다. 다음 턴 결과를 확인하세요." },
       "market_no_supplier": { "title": "도시에 {{product_name}} 공급자가 없음", "description": "국내에 가동 중인 생산자가 없고 수입도 되지 않음" },
       "market_supply_insufficient": { "title": "{{product_name}} 공급이 수요에 미치지 못함", "description": "공급 {{supply}}에 비해 도시 전체 주문은 {{demand}}임(생산자 {{producers}}, 수입 거점 {{hubs}})" },
       "market_unmatched": { "title": "{{product_name}}을(를) 시장에서 조달하지 못했습니다", "description": "도시 전체로는 공급 {{supply}}이(가) 주문 {{demand}}을(를) 충족하지만 이 시설에는 도달하지 않았습니다. 거리·가격이 원인일 수 있습니다." },
@@ -58,7 +58,7 @@
       "transit_depots_unconnected": { "title": "차량기지가 주행망에 연결되어 있지 않습니다", "description": "{{count}}곳의 차량기지가 모두 선로·도로에 이어져 있지 않습니다. 철도라면 본선에서 기지의 접속 단자까지 인입선을 부설하세요." },
       "transit_depot_other_network": { "title": "차량기지가 다른 주행망에 있습니다", "description": "{{count}}곳의 차량기지가 이 노선과 이어지지 않은 다른 선로망에 연결되어 있습니다. 선로로 잇거나 이 망에 기지를 건설하세요." },
       "transit_vehicle_insufficient": { "title": "차량 생산량이 부족합니다", "description": "이 주행망의 차량기지({{depots}}곳) 공급 {{supply}}량에 비해 노선의 필요량은 {{demand}}량입니다." },
-      "transit_unexplained": { "title": "차량기지 상태는 정상으로 보입니다", "description": "공급·연결 모두 충분하므로 일시적인 부족이었을 수 있습니다. 다음 에포크 결과를 확인하세요." }
+      "transit_unexplained": { "title": "차량기지 상태는 정상으로 보입니다", "description": "공급·연결 모두 충분하므로 일시적인 부족이었을 수 있습니다. 다음 턴 결과를 확인하세요." }
     }
   }
 }

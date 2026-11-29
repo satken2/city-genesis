@@ -56,8 +56,8 @@
       "description": "Kort øverst til højre på skærmen, der viser borgernes bemærkninger på skift"
     },
     "epochInterval": {
-      "label": "Epokeinterval",
-      "description": "Mens tiden går, starter den næste epoke automatisk med dette interval",
+      "label": "Rundeinterval",
+      "description": "Mens tiden går, starter den næste runde automatisk med dette interval",
       "minutes": "{{minutes}} min."
     },
     "language": {

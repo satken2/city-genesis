@@ -28,7 +28,7 @@
     },
     "relocate": {
       "label": "Eine neue Bleibe vorschlagen",
-      "message": "Möchten Sie die Wohnung des Haushalts von {{name}} zwangsräumen lassen?\nDer Haushalt sucht in der nächsten Epoche eine neue Bleibe.",
+      "message": "Möchten Sie die Wohnung des Haushalts von {{name}} zwangsräumen lassen?\nDer Haushalt sucht in der nächsten Runde eine neue Bleibe.",
       "confirm": "Zwangsräumen",
       "results": {
         "0": "Die Familie von {{name}} wurde aus ihrem Zuhause geworfen. Ihre Möbel stapeln sich am Straßenrand.",

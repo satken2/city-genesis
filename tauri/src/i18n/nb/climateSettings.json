@@ -8,7 +8,7 @@
     "preset": "Forhåndsvalgt klima",
     "current": "Gjeldende innstillinger",
     "chartHint": "Velg en serie i forklaringen, og dra punktene for hver måned opp eller ned for å justere.",
-    "averageHint": "Temperatur, nedbør og soltimer er gjennomsnitt per måned. De faktiske verdiene i hver epoke varierer rundt disse gjennomsnittene.",
+    "averageHint": "Temperatur, nedbør og soltimer er gjennomsnitt per måned. De faktiske verdiene i hver runde varierer rundt disse gjennomsnittene.",
     "apply": "Bruk",
     "chart": "Klimadiagram per måned"
   }

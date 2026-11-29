@@ -54,7 +54,7 @@
       "legendArterial": "Hovedvei",
       "legendLane": "Lokalgate",
       "legendParcel": "Nye tomter",
-      "suppressLabel": "Ikke foreslå igjen på en stund ({{epochs}} epoker)"
+      "suppressLabel": "Ikke foreslå igjen på en stund ({{epochs}} runder)"
     }
   }
 }

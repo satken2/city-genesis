@@ -4,7 +4,7 @@
     "empty": "Hiện không có vấn đề nào cần xử lý",
     "loadFailed": "Không tải được thông báo",
     "types": {
-      "resource_runway": "Tài nguyên “{{name}}” dự kiến sẽ cạn kiệt sau khoảng {{remaining_epochs}} kỳ",
+      "resource_runway": "Tài nguyên “{{name}}” dự kiến sẽ cạn kiệt sau khoảng {{remaining_epochs}} lượt",
       "resource_depleted": "Tài nguyên “{{name}}” đã cạn kiệt",
       "facility_inoperative": "Công trình công cộng “{{name}}” không vận hành được",
       "facility_inoperative_labor": "Công trình công cộng “{{name}}” không vận hành được do thiếu lao động",

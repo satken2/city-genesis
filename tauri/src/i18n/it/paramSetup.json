@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "Tasso di ammortamento degli impianti",
-        "desc": "Tasso di ammortamento per epoca dello stock di capitale derivante dagli investimenti in impianti."
+        "desc": "Tasso di ammortamento per turno dello stock di capitale derivante dagli investimenti in impianti."
       },
       "ELEMENTARY_START_AGE": {
         "label": "Età di inizio dell'istruzione di base",

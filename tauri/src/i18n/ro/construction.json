@@ -10,21 +10,21 @@
     "estimatedDuration": "Durata lucrărilor",
     "estimatedCost": "Cost estimat",
     "estimatedMaintenanceCost": "Cost de întreținere estimat",
-    "revenueRatio": "({{percent}}% din veniturile epocii curente)",
+    "revenueRatio": "({{percent}}% din veniturile turei curente)",
     "durationDays": "Zile: {{value}}",
     "expectedDuration": "Durata estimată a lucrărilor",
     "expectedDurationDays": "Aprox. {{value}} zile",
     "supplyShortageMild": "Serviciile de construcții din oraș sunt cam insuficiente. Lucrările vor dura probabil mai mult decât s-a estimat.",
     "supplyShortageSevere": "Industria construcțiilor nu este dezvoltată în acest oraș, așa că lucrările vor avansa doar foarte încet.",
-    "budgetRatioNote": "{{percent}}% din bugetul de construcții al epocii următoare",
+    "budgetRatioNote": "{{percent}}% din bugetul de construcții al turei următoare",
     "availableFunds": "Fonduri disponibile",
     "insufficientFunds": "Fonduri insuficiente pentru a plasa comanda (lipsesc {{value}})",
     "variantUnaffordable": "Fonduri insuficiente",
-    "constructionCostPerEpoch": "Cost de construcție / epocă",
-    "demolitionCostPerEpoch": "Cost de demolare / epocă",
+    "constructionCostPerEpoch": "Cost de construcție / tură",
+    "demolitionCostPerEpoch": "Cost de demolare / tură",
     "remainingConstruction": "Durată rămasă a construcției",
     "remainingDemolition": "Durată rămasă a demolării",
-    "remainingEpochs": "Aprox. {{n}} epoci"
+    "remainingEpochs": "Aprox. {{n}} ture"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "din care salarii",
     "runningCostMaterial": "din care materii prime",
     "runningCostBudget": "Finanțat din bugetul",
-    "runningCostNote": "Costul de funcționare este o estimare pe epocă ({{days}} zile) la capacitate maximă",
-    "runningCostNoteNoDays": "Costul de funcționare este o estimare pe epocă la capacitate maximă",
+    "runningCostNote": "Costul de funcționare este o estimare pe tură ({{days}} zile) la capacitate maximă",
+    "runningCostNoteNoDays": "Costul de funcționare este o estimare pe tură la capacitate maximă",
     "unitPeopleValue": "{{value}} pers.",
     "effectRangeTitle": "Rază de acțiune",
     "effectRangeArea": "Zona acoperită de serviciu",
@@ -176,7 +176,7 @@
       },
       "river": {
         "name": "Râu",
-        "note": "Sursă de apă determinată de debit (1 unitate = 1 m³). Plafonul este apa care poate fi captată în 30 de zile și se umple complet la fiecare epocă."
+        "note": "Sursă de apă determinată de debit (1 unitate = 1 m³). Plafonul este apa care poate fi captată în 30 de zile și se umple complet la fiecare tură."
       },
       "lake": {
         "name": "Lac / lac de acumulare",

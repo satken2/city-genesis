@@ -8,7 +8,7 @@
     "preset": "Ilmastopohja",
     "current": "Nykyiset asetukset",
     "chartHint": "Valitse sarja selitteestä ja säädä vetämällä kuukausittaisia pisteitä pystysuunnassa.",
-    "averageHint": "Lämpötila, sademäärä ja auringonpaiste ovat kuukausittaisia keskiarvoja. Todelliset arvot vaihtelevat kausittain näiden keskiarvojen ympärillä.",
+    "averageHint": "Lämpötila, sademäärä ja auringonpaiste ovat kuukausittaisia keskiarvoja. Todelliset arvot vaihtelevat joka vuoro näiden keskiarvojen ympärillä.",
     "apply": "Käytä",
     "chart": "Kuukausittainen ilmastodiagrammi"
   }

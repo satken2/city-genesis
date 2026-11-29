@@ -2,9 +2,9 @@
   "systemStats": {
     "load": {
       "title": "Simuleringsbelastning",
-      "heading": "Beregningstid for seneste epoke ({{days}} dage)",
+      "heading": "Beregningstid for seneste runde ({{days}} dage)",
       "noData": "Ingen måledata",
-      "note": "Når flere epoker køres i træk, vises tallet for den sidste. Antal operationer er et skøn over antallet af kombinationer i de vigtigste sammenligninger, beregnet ud fra byens størrelse.",
+      "note": "Når flere runder køres i træk, vises tallet for den sidste. Antal operationer er et skøn over antallet af kombinationer i de vigtigste sammenligninger, beregnet ud fra byens størrelse.",
       "colGroup": "Proces",
       "colTime": "Tid",
       "colWorkload": "Operationer",
@@ -56,10 +56,10 @@
       "title": "Tilnærmelse i simuleringen",
       "intro": "Der kommer indstillinger, der forenkler beregningerne for store byer. De kan endnu ikke ændres.",
       "warning": "Det kan påvirke spillets balance. Det kan ikke fortrydes",
-      "irreversible": "Ændringer fra tilnærmelsen bliver i de følgende epoker. En aktiveret tilnærmelse kan hverken slås fra eller gøres mindre grov.",
+      "irreversible": "Ændringer fra tilnærmelsen bliver i de følgende runder. En aktiveret tilnærmelse kan hverken slås fra eller gøres mindre grov.",
       "undecided": "Ikke fastlagt",
       "candidates": "kandidater maks.",
-      "epochs": "epoker mellem gennemgange",
+      "epochs": "runder mellem gennemgange",
       "off": "Fra",
       "on": "Til",
       "goods": {

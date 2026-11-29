@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "Syarat kemahiran",
     "immigrationSkillHint": "Hanya ketua isi rumah yang memenuhi sekurang-kurangnya satu kemahiran diterima (syarat ATAU). Ketua isi rumah imigran biasanya mempunyai kemahiran 1.0 atau kurang",
     "immigrationQuota": "Had bilangan penerimaan",
-    "immigrationQuotaUnit": "orang / epok",
+    "immigrationQuotaUnit": "orang / giliran",
     "immigrationQuotaHint": "0 = tiada had",
     "welfareTitle": "Keselamatan sosial",
     "welfareDescription": "Tetapkan dasar bayaran tunai daripada kerajaan tempatan kepada isi rumah (faedah pengangguran, pencen, bayaran tunai, bantuan sara hidup). Bayaran dibuat dalam had belanjawan keselamatan sosial dan dikurangkan pada kadar yang sama jika nisbah belanjawan diturunkan.",

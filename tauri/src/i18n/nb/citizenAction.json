@@ -28,7 +28,7 @@
     },
     "relocate": {
       "label": "Foreslå en ny bolig",
-      "message": "Vil du kaste ut husholdningen til {{name}} fra boligen deres?\nHusholdningen ser etter en ny bolig i neste epoke.",
+      "message": "Vil du kaste ut husholdningen til {{name}} fra boligen deres?\nHusholdningen ser etter en ny bolig i neste runde.",
       "confirm": "Kast ut",
       "results": {
         "0": "Familien til {{name}} er kastet ut av hjemmet sitt. Møblene står stablet langs veien.",

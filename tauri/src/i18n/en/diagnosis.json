@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Re-diagnose",
-    "note": "Traces the causes of the problem based on the last simulation result. After fixing, run the next epoch to refresh.",
+    "note": "Traces the causes of the problem based on the last simulation result. After fixing, run the next turn to refresh.",
     "noProblem": {
       "title": "No problems found",
       "description": "There is nothing to report for this agent right now."
@@ -21,7 +21,7 @@
       "producer_ref": { "title": "Supplier facility", "description": "" },
       "material_shortage": { "title": "Cannot procure raw materials", "description": "Some required materials did not arrive, so production fell short of plan." },
       "material_unmet": { "title": "Shortage of {{product_name}}", "description": "Received {{received}} of the required {{demand}} ({{ratio}}%)." },
-      "material_unmet_unknown": { "title": "Could not identify the missing material", "description": "This can happen right after demand shrinks. Check the next epoch's result." },
+      "material_unmet_unknown": { "title": "Could not identify the missing material", "description": "This can happen right after demand shrinks. Check the next turn's result." },
       "infra_disconnected": { "title": "Not connected to the {{product_name}} network", "description": "" },
       "infra_no_terminal": { "title": "No connection terminal", "description": "This facility has no terminal node for {{product_name}}." },
       "infra_terminal_unconnected": { "title": "No path reaches the connection terminal", "description": "" },
@@ -36,7 +36,7 @@
       "infra_tap_missing": { "title": "Not tapped into the producers' network", "description": "" },
       "infra_generation_shortage": { "title": "Not enough {{product_name}} is produced", "description": "This network produces {{supply}} against a demand of {{demand}} ({{producers}} producer(s))." },
       "infra_transmission_bottleneck": { "title": "Network capacity is saturated", "description": "{{count}} path(s) are running at full capacity." },
-      "infra_unexplained": { "title": "The network looks healthy", "description": "Production and connectivity are sufficient, so the shortage may have been transient. Check the next epoch's result." },
+      "infra_unexplained": { "title": "The network looks healthy", "description": "Production and connectivity are sufficient, so the shortage may have been transient. Check the next turn's result." },
       "market_no_supplier": { "title": "No supplier of {{product_name}} in the city", "description": "There is no active domestic producer and no import." },
       "market_supply_insufficient": { "title": "Supply of {{product_name}} falls short of demand", "description": "Supply {{supply}} against city-wide orders of {{demand}} ({{producers}} producer(s), {{hubs}} import hub(s))." },
       "market_unmatched": { "title": "Could not procure {{product_name}} on the market", "description": "City-wide supply {{supply}} covers orders of {{demand}}, but it did not reach this facility. Distance or price may be the cause." },
@@ -58,7 +58,7 @@
       "transit_depots_unconnected": { "title": "Depots are not connected to the running network", "description": "None of the {{count}} depots is linked to track or street. For rail, lay a siding from the main line to the depot's terminal." },
       "transit_depot_other_network": { "title": "Depots are on a different network", "description": "{{count}} depot(s) are connected to a track network that does not reach this line. Link the networks or build a depot on this one." },
       "transit_vehicle_insufficient": { "title": "Not enough vehicles are produced", "description": "Depots on this network ({{depots}}) supply {{supply}} cars against {{demand}} required by the lines." },
-      "transit_unexplained": { "title": "Depots look healthy", "description": "Supply and connectivity are sufficient, so the shortage may have been transient. Check the next epoch's result." }
+      "transit_unexplained": { "title": "Depots look healthy", "description": "Supply and connectivity are sufficient, so the shortage may have been transient. Check the next turn's result." }
     }
   }
 }

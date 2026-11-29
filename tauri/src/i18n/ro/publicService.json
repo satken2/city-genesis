@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "Cerințe de calificare",
     "immigrationSkillHint": "Se acceptă doar capii de gospodărie care îndeplinesc cel puțin una dintre calificări (condiție SAU). De obicei, capii gospodăriilor de imigranți au calificări de cel mult 1,0",
     "immigrationQuota": "Număr maxim de imigranți acceptați",
-    "immigrationQuotaUnit": "persoane / epocă",
+    "immigrationQuotaUnit": "persoane / tură",
     "immigrationQuotaHint": "0 = nelimitat",
     "welfareTitle": "Asigurări sociale",
     "welfareDescription": "Setează politicile de transferuri bănești de la municipalitate către gospodării (ajutor de șomaj, pensii, plăți în bani, ajutor social). Prestațiile se plătesc din bugetul pentru asigurări sociale și se reduc proporțional dacă scazi procentul din buget.",

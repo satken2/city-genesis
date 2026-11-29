@@ -20,11 +20,11 @@
     "availableFunds": "利用可能な資金",
     "insufficientFunds": "資金が不足しているため発注できません（不足額 {{value}}）",
     "variantUnaffordable": "資金不足",
-    "constructionCostPerEpoch": "1エポックの建設コスト",
-    "demolitionCostPerEpoch": "1エポックの解体コスト",
+    "constructionCostPerEpoch": "1ターンの建設コスト",
+    "demolitionCostPerEpoch": "1ターンの解体コスト",
     "remainingConstruction": "残り建設期間",
     "remainingDemolition": "残り解体期間",
-    "remainingEpochs": "約{{n}}エポック"
+    "remainingEpochs": "約{{n}}ターン"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "うち人件費",
     "runningCostMaterial": "うち原料費",
     "runningCostBudget": "支出元予算",
-    "runningCostNote": "ランニングコストは1エポック({{days}}日)あたり・フル稼働時の推定額です",
-    "runningCostNoteNoDays": "ランニングコストは1エポックあたり・フル稼働時の推定額です",
+    "runningCostNote": "ランニングコストは1ターン({{days}}日)あたり・フル稼働時の推定額です",
+    "runningCostNoteNoDays": "ランニングコストは1ターンあたり・フル稼働時の推定額です",
     "unitPeopleValue": "{{value}}人",
     "effectRangeTitle": "効果範囲",
     "effectRangeArea": "供給が届く範囲",
@@ -176,7 +176,7 @@
       },
       "river": {
         "name": "河川",
-        "note": "流量で決まる水源(1単位=1m³)。上限は取水できる水量の30日分で、毎エポック満タンに戻る"
+        "note": "流量で決まる水源(1単位=1m³)。上限は取水できる水量の30日分で、毎ターン満タンに戻る"
       },
       "lake": {
         "name": "湖沼・ダム湖",

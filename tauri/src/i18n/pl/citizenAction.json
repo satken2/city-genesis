@@ -28,7 +28,7 @@
     },
     "relocate": {
       "label": "Zaproponuj nowe mieszkanie",
-      "message": "Eksmitować gospodarstwo domowe osoby {{name}} z obecnego mieszkania?\nW następnej epoce gospodarstwo zacznie szukać nowego mieszkania.",
+      "message": "Eksmitować gospodarstwo domowe osoby {{name}} z obecnego mieszkania?\nW następnej turze gospodarstwo zacznie szukać nowego mieszkania.",
       "confirm": "Eksmituj",
       "results": {
         "0": "Rodzinę osoby {{name}} wyrzucono z domu. Jej meble piętrzą się przy drodze.",

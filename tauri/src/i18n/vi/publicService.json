@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "Yêu cầu kỹ năng",
     "immigrationSkillHint": "Chỉ chấp nhận chủ hộ đạt ít nhất một kỹ năng (điều kiện HOẶC). Chủ hộ nhập cư thường có kỹ năng từ 1,0 trở xuống",
     "immigrationQuota": "Số người tiếp nhận tối đa",
-    "immigrationQuotaUnit": "người / kỳ",
+    "immigrationQuotaUnit": "người / lượt",
     "immigrationQuotaHint": "0 = không giới hạn",
     "welfareTitle": "An sinh xã hội",
     "welfareDescription": "Đặt chính sách trợ cấp tiền mặt từ chính quyền thành phố cho hộ gia đình (trợ cấp thất nghiệp, lương hưu, phát tiền mặt, trợ cấp sinh hoạt). Trợ cấp được chi trong phạm vi ngân sách an sinh xã hội; khi giảm tỷ lệ ngân sách, các khoản sẽ bị giảm theo cùng tỷ lệ.",

@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Chỉ số",
     "problems": {
-      "resource_runway": "Tài nguyên “{{name}}” sẽ cạn kiệt sau khoảng {{remaining_epochs}} kỳ nữa",
+      "resource_runway": "Tài nguyên “{{name}}” sẽ cạn kiệt sau khoảng {{remaining_epochs}} lượt nữa",
       "resource_depleted": "Tài nguyên “{{name}}” đã cạn kiệt",
       "facility_inoperative": "Công trình công cộng “{{name}}” không vận hành được",
       "facility_inoperative_labor": "Công trình công cộng “{{name}}” không vận hành được vì thiếu lao động",

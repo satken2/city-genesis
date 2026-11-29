@@ -105,7 +105,7 @@
       },
       "INVESTMENT_DEPRECIATION_RATE": {
         "label": "Afskrivningsrate for udstyr",
-        "desc": "Den rate, som kapitalbeholdningen fra investeringer i udstyr afskrives med hver epoke."
+        "desc": "Den rate, som kapitalbeholdningen fra investeringer i udstyr afskrives med hver runde."
       },
       "ELEMENTARY_START_AGE": {
         "label": "Skolestartsalder",

@@ -4,7 +4,7 @@
     "empty": "De momento, não há problemas que exijam atenção",
     "loadFailed": "Falha ao obter as notificações",
     "types": {
-      "resource_runway": "Prevê-se que o recurso «{{name}}» se esgote dentro de cerca de {{remaining_epochs}} épocas",
+      "resource_runway": "Prevê-se que o recurso «{{name}}» se esgote dentro de cerca de {{remaining_epochs}} turnos",
       "resource_depleted": "O recurso «{{name}}» esgotou-se",
       "facility_inoperative": "O equipamento público «{{name}}» não está a funcionar",
       "facility_inoperative_labor": "O equipamento público «{{name}}» não está a funcionar por falta de mão de obra",

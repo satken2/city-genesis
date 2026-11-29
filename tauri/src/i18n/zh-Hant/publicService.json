@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "技能要求",
     "immigrationSkillHint": "僅允許滿足其中任一技能的戶長（OR條件）。移民戶長的技能通常在1.0以下",
     "immigrationQuota": "接收人數上限",
-    "immigrationQuotaUnit": "人 / 紀元",
+    "immigrationQuotaUnit": "人 / 回合",
     "immigrationQuotaHint": "0 = 無限制",
     "welfareTitle": "社會保障",
     "welfareDescription": "設定市政府向家庭發放現金給付（失業給付、年金、現金發放、生活扶助）的政策。給付在社會保障預算範圍內支付，降低預算比例時按同一比例縮減。",

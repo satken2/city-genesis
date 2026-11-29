@@ -10,21 +10,21 @@
     "estimatedDuration": "Thời gian xây dựng",
     "estimatedCost": "Chi phí ước tính",
     "estimatedMaintenanceCost": "Chi phí duy trì ước tính",
-    "revenueRatio": "(bằng {{percent}}% thu nhập kỳ này)",
+    "revenueRatio": "(bằng {{percent}}% thu nhập lượt này)",
     "durationDays": "{{value}} ngày",
     "expectedDuration": "Thời gian xây dựng dự kiến",
     "expectedDurationDays": "Khoảng {{value}} ngày",
     "supplyShortageMild": "Dịch vụ xây dựng của thành phố đang hơi thiếu. Thời gian thi công có thể kéo dài hơn ước tính.",
     "supplyShortageSevere": "Ngành xây dựng ở thành phố này chưa phát triển nên công trình chỉ tiến triển từng chút một.",
-    "budgetRatioNote": "{{percent}}% ngân sách xây dựng kỳ tới",
+    "budgetRatioNote": "{{percent}}% ngân sách xây dựng lượt tới",
     "availableFunds": "Tiền có thể sử dụng",
     "insufficientFunds": "Không đủ tiền để đặt hàng (thiếu {{value}})",
     "variantUnaffordable": "Thiếu tiền",
-    "constructionCostPerEpoch": "Chi phí xây dựng mỗi kỳ",
-    "demolitionCostPerEpoch": "Chi phí phá dỡ mỗi kỳ",
+    "constructionCostPerEpoch": "Chi phí xây dựng mỗi lượt",
+    "demolitionCostPerEpoch": "Chi phí phá dỡ mỗi lượt",
     "remainingConstruction": "Thời gian thi công còn lại",
     "remainingDemolition": "Thời gian phá dỡ còn lại",
-    "remainingEpochs": "Khoảng {{n}} kỳ"
+    "remainingEpochs": "Khoảng {{n}} lượt"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "Trong đó: nhân công",
     "runningCostMaterial": "Trong đó: nguyên liệu",
     "runningCostBudget": "Ngân sách chi trả",
-    "runningCostNote": "Chi phí vận hành là ước tính cho mỗi kỳ ({{days}} ngày) khi hoạt động hết công suất",
-    "runningCostNoteNoDays": "Chi phí vận hành là ước tính cho mỗi kỳ khi hoạt động hết công suất",
+    "runningCostNote": "Chi phí vận hành là ước tính cho mỗi lượt ({{days}} ngày) khi hoạt động hết công suất",
+    "runningCostNoteNoDays": "Chi phí vận hành là ước tính cho mỗi lượt khi hoạt động hết công suất",
     "unitPeopleValue": "{{value}} người",
     "effectRangeTitle": "Phạm vi phục vụ",
     "effectRangeArea": "Phạm vi cung cấp tới được",
@@ -176,7 +176,7 @@
       },
       "river": {
         "name": "Sông",
-        "note": "Nguồn nước phụ thuộc lưu lượng (1 đơn vị = 1 m³). Giới hạn là lượng nước lấy được trong 30 ngày, đầy lại sau mỗi kỳ."
+        "note": "Nguồn nước phụ thuộc lưu lượng (1 đơn vị = 1 m³). Giới hạn là lượng nước lấy được trong 30 ngày, đầy lại sau mỗi lượt."
       },
       "lake": {
         "name": "Hồ/hồ chứa",

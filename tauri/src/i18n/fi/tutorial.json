@@ -73,7 +73,7 @@
         "title": "Anna kaupungin kasvaa itsestään",
         "run": "Anna ensin ajan edetä. Paina ohjaamon ”Aloita”-painiketta yhden kerran.",
         "result": "Aika on edennyt. Kun olet katsonut tulokset, sulje tulosikkuna.",
-        "proposal": "Kun rakennettavista tonteista alle 10 % on vapaana, kaupunki ehdottaa kauden lopussa tieverkon laajentamista. Kartalla viivat ovat uusia teitä ja neliöt tontteja, jotka syntyvät teiden valmistuessa. Tarkista arvioidut kustannukset ja hyväksy ehdotus painamalla ”OK”.",
+        "proposal": "Kun rakennettavista tonteista alle 10 % on vapaana, kaupunki ehdottaa vuoron lopussa tieverkon laajentamista. Kartalla viivat ovat uusia teitä ja neliöt tontteja, jotka syntyvät teiden valmistuessa. Tarkista arvioidut kustannukset ja hyväksy ehdotus painamalla ”OK”.",
         "explain": "Hyväksytyt tiet saavat tilan ”Rakentaminen suunniteltu”. Kun ne valmistuvat, niiden varrelle syntyy tontteja, ja asukkaat ja yritykset alkavat rakentaa. Ehdotusta ei tarvitse odottaa: voit myös maalata alueen kuvakepaneelin toiminnolla ”Kaupungin automaattinen kehitys” ja laajentaa kaupunkia. Seuraavaksi rakennat tien omin käsin. Paina ”Seuraava”."
       },
       "step10": {
@@ -755,7 +755,7 @@
     "pathConstructionElevated": "Rakenna teitä ja raiteita. Napsauta maastoa 3D-näkymässä: lisää kärkipisteitä hiiren vasemmalla painikkeella, vahvista muoto oikealla painikkeella ja siirrä kärkipisteitä vetämällä. Pitämällä Ctrl-näppäintä painettuna avaat asetusvalikon (kaari/suora ja kiinnitys). Muuta korkeutta näppäimillä PageUp/PageDown tai 1/2 ja penkereen tai leikkauksen korkeutta näppäimillä 3/4.",
     "bulldozer": "Puskutraktoritila. Poista tyhjiä tontteja, suunniteltuja rakennuksia, suunniteltuja teitä ja maaston koriste-esineitä hiiren vasemmalla painikkeella (alueelle sirotellut koriste-esineet poistetaan koko alueelta vahvistuksen jälkeen). Lopeta painamalla painiketta uudelleen.",
     "bulldozerInstant": "Puskutraktoritila. Hiiren vasen painike poistaa rakennukset, tiet, tyhjät tontit ja maaston koriste-esineet heti ilman vahvistusta. Rakennukset katoavat käyttäjineen ja asukkaineen, eikä maastoa palauteta ennalleen (kaupungintaloa, rajanylityspaikkaa ja joukkoliikenteen osuuksia ei voi poistaa; vain alueelle sirotellut koriste-esineet poistetaan koko alueelta vahvistuksen jälkeen). Lopeta painamalla painiketta uudelleen.",
-    "cityBudget": "Päätä, miten verotuloista ja liiketoiminnasta saadut varat jaetaan seuraavalle kaudelle. Kun kaupunki ostaa tarvikkeita esimerkiksi tienrakennukseen tai julkisten laitosten toimintaan, se voi ostaa niitä vain tässä päätetyn budjetin rajoissa. Jos budjetti ei riitä, julkisten laitosten henkilöstöä voidaan myös irtisanoa.",
+    "cityBudget": "Päätä, miten verotuloista ja liiketoiminnasta saadut varat jaetaan seuraavalle vuorolle. Kun kaupunki ostaa tarvikkeita esimerkiksi tienrakennukseen tai julkisten laitosten toimintaan, se voi ostaa niitä vain tässä päätetyn budjetin rajoissa. Jos budjetti ei riitä, julkisten laitosten henkilöstöä voidaan myös irtisanoa.",
     "resourceEdit": "Luo luonnonvara-alue. Valitse luonnonvaran tyyppi ja napsauta sitten maastoa. Lisää kärkipiste hiiren vasemmalla painikkeella, lisää kärkipiste väliin napsauttamalla reunaa ja poista kärkipiste oikealla painikkeella. Siirrä kärkipistettä vetämällä.",
     "grading": "Aseta kärkipisteitä hiiren vasemmalla painikkeella ja vahvista alue oikealla painikkeella."
   }

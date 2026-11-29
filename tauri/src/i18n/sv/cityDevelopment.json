@@ -54,7 +54,7 @@
       "legendArterial": "Huvudgata",
       "legendLane": "Lokalgata",
       "legendParcel": "Nya tomter",
-      "suppressLabel": "Föreslå inte igen på ett tag ({{epochs}} epoker)"
+      "suppressLabel": "Föreslå inte igen på ett tag ({{epochs}} omgångar)"
     }
   }
 }

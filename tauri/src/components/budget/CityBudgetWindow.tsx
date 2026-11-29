@@ -746,7 +746,7 @@ export function CityBudgetWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const netBalance = balanceChart.totalRevenue - balanceChart.totalExpense;
 
   const formatEpochLabel = (label: string | number | undefined) =>
-    t("budget.reservesEpochLabel", { defaultValue: "エポック {{n}}", n: label });
+    t("budget.reservesEpochLabel", { defaultValue: "ターン {{n}}", n: label });
 
   if (error) {
     return <div className="budget-window__error">{error}</div>;
@@ -1011,7 +1011,7 @@ export function CityBudgetWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
                     <Bar
                       dataKey="actual"
                       stackId="reserves"
-                      name={t("budget.reservesActual", { defaultValue: "エポック末実績" })}
+                      name={t("budget.reservesActual", { defaultValue: "ターン末実績" })}
                       fill={COLOR_RESERVES_ACTUAL}
                       isAnimationActive={false}
                     />
@@ -1189,7 +1189,7 @@ export function CityBudgetWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
                     {agent.status === STATUS_CONSTRUCTING && agent.remaining_epochs != null && (
                       <div className="budget-util-note">
                         {t("budget.remainingEpochs", {
-                          defaultValue: "残り約{{n}}エポック",
+                          defaultValue: "残り約{{n}}ターン",
                           n: Math.ceil(agent.remaining_epochs),
                         })}
                       </div>

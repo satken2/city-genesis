@@ -295,7 +295,7 @@
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Indicadores",
     "problems": {
-      "resource_runway": "O recurso «{{name}}» deverá esgotar-se dentro de cerca de {{remaining_epochs}} épocas",
+      "resource_runway": "O recurso «{{name}}» deverá esgotar-se dentro de cerca de {{remaining_epochs}} turnos",
       "resource_depleted": "O recurso «{{name}}» esgotou-se",
       "facility_inoperative": "O equipamento público «{{name}}» não está em funcionamento",
       "facility_inoperative_labor": "O equipamento público «{{name}}» não está em funcionamento por falta de mão de obra",

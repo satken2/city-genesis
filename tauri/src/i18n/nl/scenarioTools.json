@@ -73,7 +73,7 @@
       "targetCount": "Inwoners na toepassen",
       "currentMajor": "{{count}} ({{ratio}}%)",
       "ratioSum": "Totaal aandeel vakgebieden: {{ratio}}% (moet 100% zijn)",
-      "applyHelp": "Met “Toepassen” worden de vaardigheden één keer gewijzigd. Verlaag je een aandeel, dan kunnen vaardigheden dalen; bij wie van vakgebied wisselt, worden ook de andere hoge vaardigheden aangepast. Banen veranderen in het volgende tijdvak.",
+      "applyHelp": "Met “Toepassen” worden de vaardigheden één keer gewijzigd. Verlaag je een aandeel, dan kunnen vaardigheden dalen; bij wie van vakgebied wisselt, worden ook de andere hoge vaardigheden aangepast. Banen veranderen in de volgende beurt.",
       "apply": "Toepassen",
       "applied": "Vaardigheden van {{count}} inwoners gewijzigd",
       "running": "Bezig…",

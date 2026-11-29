@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "Kompetansekrav",
     "immigrationSkillHint": "Bare overhoder som oppfyller minst ett av kompetansekravene, slipper inn (ELLER-vilkår). Innflytternes overhoder har vanligvis kompetanse på 1,0 eller lavere",
     "immigrationQuota": "Mottakskvote",
-    "immigrationQuotaUnit": "pers. / epoke",
+    "immigrationQuotaUnit": "pers. / runde",
     "immigrationQuotaHint": "0 = ubegrenset",
     "welfareTitle": "Trygd og stønader",
     "welfareDescription": "Angi kommunens kontantoverføringer til husholdningene (dagpenger, pensjon, kontantutbetaling og sosialhjelp). Ytelsene betales innenfor trygdebudsjettet og reduseres forholdsmessig når budsjettandelen senkes.",

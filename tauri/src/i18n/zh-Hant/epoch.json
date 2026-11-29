@@ -2,17 +2,17 @@
   "epochConfirm": {
     "currentDate": "目前日期",
     "afterDate": "執行後的日期",
-    "epochCount": "紀元數",
+    "epochCount": "回合數",
     "message": "完成本回合的作業並推進時間嗎？",
     "no": "否",
     "yes": "是",
     "executing": "模擬執行中...",
-    "errorSteamLimit": "無法確認Steam認證，因此無法繼續執行紀元。（未認證狀態下可遊玩至人口{{limit}}人）",
-    "errorAlreadyRunning": "另一個紀元正在執行。請在其完成後再試。",
-    "errorFailed": "紀元執行失敗：{{reason}}"
+    "errorSteamLimit": "無法確認Steam認證，因此無法繼續進行回合。（未認證狀態下可遊玩至人口{{limit}}人）",
+    "errorAlreadyRunning": "另一個回合正在進行中。請在其完成後再試。",
+    "errorFailed": "回合執行失敗：{{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "（執行了{{count}}個紀元）",
+    "epochCountSuffix": "（執行了{{count}}個回合）",
     "sectionConstruction": "建設狀況",
     "kindPath": "道路",
     "kindBuilding": "設施",
@@ -30,7 +30,7 @@
       "locked": "未解鎖",
       "failed": "失敗"
     },
-    "trendHint": "最近{{count}}個紀元的趨勢：{{trend}}",
+    "trendHint": "最近{{count}}個回合的趨勢：{{trend}}",
     "trend": {
       "up": "上升趨勢",
       "flat": "持平",

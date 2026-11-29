@@ -54,7 +54,7 @@
       "legendArterial": "Arteria principale",
       "legendLane": "Strada locale",
       "legendParcel": "Nuovi lotti",
-      "suppressLabel": "Non proporre di nuovo per un po' ({{epochs}} epoche)"
+      "suppressLabel": "Non proporre di nuovo per un po' ({{epochs}} turni)"
     }
   }
 }

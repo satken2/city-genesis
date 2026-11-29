@@ -4415,7 +4415,7 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Ložisko {{target}} se prý vytěží během pár epoch – odhadem {{remaining_epochs}}. A co pak?",
+            "0": "Ložisko {{target}} se prý vytěží během pár kol – odhadem {{remaining_epochs}}. A co pak?",
             "1": "Proslýchá se, že se ložisko {{target}} brzy vyčerpá. Starosto, máš plán B?",
             "2": "Prý se {{target}} těží tak moc, že kopce už vypadají opuštěně.",
             "3": "Prý {{target}} tímhle tempem dlouho nevydrží. Snad nepřijdu o práci.",

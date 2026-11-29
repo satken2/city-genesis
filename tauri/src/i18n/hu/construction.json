@@ -20,11 +20,11 @@
     "availableFunds": "Rendelkezésre álló pénz",
     "insufficientFunds": "Nincs elég pénz a megrendeléshez (hiány: {{value}})",
     "variantUnaffordable": "Nincs elég pénz",
-    "constructionCostPerEpoch": "Építési költség / korszak",
-    "demolitionCostPerEpoch": "Bontási költség / korszak",
+    "constructionCostPerEpoch": "Építési költség / kör",
+    "demolitionCostPerEpoch": "Bontási költség / kör",
     "remainingConstruction": "Hátralévő építési idő",
     "remainingDemolition": "Hátralévő bontási idő",
-    "remainingEpochs": "kb. {{n}} korszak"
+    "remainingEpochs": "kb. {{n}} kör"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "ebből bérköltség",
     "runningCostMaterial": "ebből anyagköltség",
     "runningCostBudget": "Fedezet forrása",
-    "runningCostNote": "A működési költség korszakonkénti ({{days}} nap) becslés, teljes kapacitású működés mellett",
-    "runningCostNoteNoDays": "A működési költség korszakonkénti becslés, teljes kapacitású működés mellett",
+    "runningCostNote": "A működési költség körönkénti ({{days}} nap) becslés, teljes kapacitású működés mellett",
+    "runningCostNoteNoDays": "A működési költség körönkénti becslés, teljes kapacitású működés mellett",
     "unitPeopleValue": "{{value}} fő",
     "effectRangeTitle": "Hatókör",
     "effectRangeArea": "Az ellátás által elért terület",
@@ -176,7 +176,7 @@
       },
       "river": {
         "name": "Folyó",
-        "note": "A vízhozam által meghatározott vízforrás (1 egység = 1 m³). A felső határ a kitermelhető víz 30 napi mennyisége, és minden korszakban újra feltöltődik."
+        "note": "A vízhozam által meghatározott vízforrás (1 egység = 1 m³). A felső határ a kitermelhető víz 30 napi mennyisége, és minden körben újra feltöltődik."
       },
       "lake": {
         "name": "Tó / víztározó",

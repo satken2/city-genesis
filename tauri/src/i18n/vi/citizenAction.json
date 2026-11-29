@@ -28,7 +28,7 @@
     },
     "relocate": {
       "label": "Gợi ý chỗ ở mới",
-      "message": "Buộc hộ của {{name}} dọn khỏi chỗ ở hiện tại?\nHộ này sẽ tìm chỗ ở mới vào kỳ sau.",
+      "message": "Buộc hộ của {{name}} dọn khỏi chỗ ở hiện tại?\nHộ này sẽ tìm chỗ ở mới vào lượt sau.",
       "confirm": "Buộc dọn đi",
       "results": {
         "0": "Gia đình {{name}} đã bị đuổi khỏi nhà. Đồ đạc chất đống bên vệ đường.",

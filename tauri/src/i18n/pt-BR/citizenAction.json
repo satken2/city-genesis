@@ -28,7 +28,7 @@
     },
     "relocate": {
       "label": "Sugerir uma nova moradia",
-      "message": "Despejar o domicílio de {{name}} da moradia atual?\nO domicílio vai procurar uma nova moradia na próxima época.",
+      "message": "Despejar o domicílio de {{name}} da moradia atual?\nO domicílio vai procurar uma nova moradia no próximo turno.",
       "confirm": "Despejar",
       "results": {
         "0": "A família de {{name}} foi posta para fora de casa. Os móveis estão empilhados na beira da rua.",

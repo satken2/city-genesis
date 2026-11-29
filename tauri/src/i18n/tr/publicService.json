@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "Beceri şartları",
     "immigrationSkillHint": "Becerilerden en az birini karşılayan hane reislerine izin verilir (VEYA koşulu). Göçmen hane reislerinin becerisi genellikle 1.0 veya altındadır",
     "immigrationQuota": "Kabul üst sınırı (kişi)",
-    "immigrationQuotaUnit": "kişi / dönem",
+    "immigrationQuotaUnit": "kişi / tur",
     "immigrationQuotaHint": "0 = sınırsız",
     "welfareTitle": "Sosyal güvenlik",
     "welfareDescription": "Belediye yönetiminden hanelere yapılan nakit yardım politikalarını (işsizlik ödeneği, emekli maaşı, nakit ödeme, geçim yardımı) belirler. Yardımlar sosyal güvenlik bütçesi dahilinde ödenir; bütçe oranı düşürülürse aynı oranda azaltılır.",

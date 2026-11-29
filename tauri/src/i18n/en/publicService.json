@@ -63,7 +63,7 @@
     "immigrationSkillThresholds": "Skill Requirements",
     "immigrationSkillHint": "Applicants with at least one skill meeting the threshold are accepted (OR condition). Immigrant household heads usually have skills of 1.0 or less",
     "immigrationQuota": "Acceptance Quota",
-    "immigrationQuotaUnit": "people / epoch",
+    "immigrationQuotaUnit": "people / turn",
     "immigrationQuotaHint": "0 = unlimited",
     "welfareTitle": "Social Security",
     "welfareDescription": "Set the cash transfer policies from the city to households (unemployment benefits, pensions, cash payments, livelihood assistance). Benefits are paid within the social security budget and scaled down proportionally when the budget ratio is reduced.",

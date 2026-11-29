@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Diagnosticar novamente",
-    "note": "Rastreia as causas do problema passo a passo com base no resultado da última simulação. Depois de resolver, execute a próxima época para atualizar o resultado.",
+    "note": "Rastreia as causas do problema passo a passo com base no resultado da última simulação. Depois de resolver, execute o próximo turno para atualizar o resultado.",
     "noProblem": {
       "title": "Nenhum problema encontrado",
       "description": "No momento, não há problemas a relatar para este agente econômico."
@@ -47,7 +47,7 @@
       },
       "material_unmet_unknown": {
         "title": "Não foi possível identificar a matéria-prima em falta",
-        "description": "Isso pode acontecer logo depois de uma queda na demanda recente. Verifique o resultado da próxima época."
+        "description": "Isso pode acontecer logo depois de uma queda na demanda recente. Verifique o resultado do próximo turno."
       },
       "infra_disconnected": {
         "title": "Sem conexão com a rede de {{product_name}}",
@@ -107,7 +107,7 @@
       },
       "infra_unexplained": {
         "title": "A rede parece estar normal",
-        "description": "A produção e as conexões são suficientes, então a falta pode ter sido temporária. Verifique o resultado da próxima época."
+        "description": "A produção e as conexões são suficientes, então a falta pode ter sido temporária. Verifique o resultado do próximo turno."
       },
       "market_no_supplier": {
         "title": "Não há fornecedor de {{product_name}} na cidade",
@@ -195,7 +195,7 @@
       },
       "transit_unexplained": {
         "title": "Os depósitos parecem estar normais",
-        "description": "O fornecimento e as conexões são suficientes, então a falta pode ter sido temporária. Verifique o resultado da próxima época."
+        "description": "O fornecimento e as conexões são suficientes, então a falta pode ter sido temporária. Verifique o resultado do próximo turno."
       }
     }
   }

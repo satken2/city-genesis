@@ -10,21 +10,21 @@
     "estimatedDuration": "İnşaat süresi",
     "estimatedCost": "Tahmini maliyet",
     "estimatedMaintenanceCost": "Tahmini bakım gideri",
-    "revenueRatio": "(bu dönemki gelire oranı: %{{percent}})",
+    "revenueRatio": "(bu turdaki gelire oranı: %{{percent}})",
     "durationDays": "{{value}} gün",
     "expectedDuration": "Beklenen inşaat süresi",
     "expectedDurationDays": "~{{value}} gün",
     "supplyShortageMild": "Şehrin inşaat hizmeti arzı biraz yetersiz. İnşaatın tahminden uzun sürmesi bekleniyor.",
     "supplyShortageSevere": "Bu şehirde inşaat sektörü gelişmediğinden çalışmalar yalnızca azar azar ilerler.",
-    "budgetRatioNote": "Sonraki dönemin inşaat bütçesine oranı: %{{percent}}",
+    "budgetRatioNote": "Sonraki turun inşaat bütçesine oranı: %{{percent}}",
     "availableFunds": "Kullanılabilir fonlar",
     "insufficientFunds": "Fon yetersiz olduğundan sipariş verilemiyor (eksik tutar: {{value}})",
     "variantUnaffordable": "Fon yetersiz",
-    "constructionCostPerEpoch": "Dönem başına inşaat maliyeti",
-    "demolitionCostPerEpoch": "Dönem başına yıkım maliyeti",
+    "constructionCostPerEpoch": "Tur başına inşaat maliyeti",
+    "demolitionCostPerEpoch": "Tur başına yıkım maliyeti",
     "remainingConstruction": "Kalan inşaat süresi",
     "remainingDemolition": "Kalan yıkım süresi",
-    "remainingEpochs": "~{{n}} dönem"
+    "remainingEpochs": "~{{n}} tur"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "Personel gideri payı",
     "runningCostMaterial": "Hammadde gideri payı",
     "runningCostBudget": "Karşılandığı bütçe",
-    "runningCostNote": "İşletme maliyeti, tam kapasitede dönem başına ({{days}} gün) tahmini tutardır",
-    "runningCostNoteNoDays": "İşletme maliyeti, tam kapasitede dönem başına tahmini tutardır",
+    "runningCostNote": "İşletme maliyeti, tam kapasitede tur başına ({{days}} gün) tahmini tutardır",
+    "runningCostNoteNoDays": "İşletme maliyeti, tam kapasitede tur başına tahmini tutardır",
     "unitPeopleValue": "{{value}} kişi",
     "effectRangeTitle": "Etki alanı",
     "effectRangeArea": "Arzın ulaştığı alan",
@@ -176,7 +176,7 @@
       },
       "river": {
         "name": "Nehir",
-        "note": "Debisine göre belirlenen su kaynağı (1 birim = 1 m³). Üst sınır, çekilebilecek suyun 30 günlük miktarıdır ve her dönem yeniden tamamen dolar"
+        "note": "Debisine göre belirlenen su kaynağı (1 birim = 1 m³). Üst sınır, çekilebilecek suyun 30 günlük miktarıdır ve her tur yeniden tamamen dolar"
       },
       "lake": {
         "name": "Göl / baraj gölü",

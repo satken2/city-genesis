@@ -4415,7 +4415,7 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Dicen que en unas {{remaining_epochs}} épocas ya no quedará nada de {{target}} para sacar. ¿Y luego qué?",
+            "0": "Dicen que en unos {{remaining_epochs}} turnos ya no quedará nada de {{target}} para sacar. ¿Y luego qué?",
             "1": "Se rumora que {{target}} está por tocar fondo. Alcalde, ¿ya tienes un plan B?",
             "2": "Escuché que de tanto extraer {{target}} los cerros ya se ven tristes.",
             "3": "{{target}}: dicen que a este ritmo se acaba pronto. Ojalá los empleos no se acaben también.",

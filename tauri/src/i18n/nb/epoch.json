@@ -2,17 +2,17 @@
   "epochConfirm": {
     "currentDate": "Dagens dato",
     "afterDate": "Dato etter kjøring",
-    "epochCount": "Antall epoker",
+    "epochCount": "Antall runder",
     "message": "Vil du avslutte arbeidet denne runden og la tiden gå?",
     "yes": "Ja",
     "no": "Nei",
     "executing": "Kjører simulering …",
-    "errorSteamLimit": "Steam-autentiseringen kunne ikke bekreftes, så du kan ikke kjøre flere epoker. (Uten autentisering kan du spille opp til en befolkning på {{limit}}.)",
-    "errorAlreadyRunning": "En annen epoke kjører allerede. Prøv igjen når den er ferdig.",
-    "errorFailed": "Kunne ikke kjøre epoken: {{reason}}"
+    "errorSteamLimit": "Steam-autentiseringen kunne ikke bekreftes, så du kan ikke kjøre flere runder. (Uten autentisering kan du spille opp til en befolkning på {{limit}}.)",
+    "errorAlreadyRunning": "En annen runde kjører allerede. Prøv igjen når den er ferdig.",
+    "errorFailed": "Kunne ikke kjøre runden: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "(epoker: {{count}})",
+    "epochCountSuffix": "(runder: {{count}})",
     "sectionConstruction": "Byggestatus",
     "kindPath": "Vei",
     "kindBuilding": "Anlegg",
@@ -30,7 +30,7 @@
       "locked": "Låst",
       "failed": "Mislyktes"
     },
-    "trendHint": "Utvikling de siste {{count}} epokene: {{trend}}",
+    "trendHint": "Utvikling de siste {{count}} rundene: {{trend}}",
     "trend": {
       "up": "Stigende",
       "flat": "Stabil",

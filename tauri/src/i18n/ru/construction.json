@@ -10,21 +10,21 @@
     "estimatedDuration": "Срок строительства",
     "estimatedCost": "Примерная стоимость",
     "estimatedMaintenanceCost": "Примерные расходы на содержание",
-    "revenueRatio": "({{percent}}% доходов этой эпохи)",
+    "revenueRatio": "({{percent}}% доходов этого хода)",
     "durationDays": "{{value}} дн.",
     "expectedDuration": "Ожидаемый срок строительства",
     "expectedDurationDays": "Около {{value}} дн.",
     "supplyShortageMild": "Строительных услуг в городе немного не хватает. Строительство, вероятно, займёт больше времени, чем по оценке.",
     "supplyShortageSevere": "Строительная отрасль в этом городе не развита, поэтому работы продвигаются очень медленно.",
-    "budgetRatioNote": "{{percent}}% бюджета на строительство следующей эпохи",
+    "budgetRatioNote": "{{percent}}% бюджета на строительство следующего хода",
     "availableFunds": "Доступные средства",
     "insufficientFunds": "Недостаточно средств для заказа (не хватает {{value}})",
     "variantUnaffordable": "Нехватка средств",
-    "constructionCostPerEpoch": "Стоимость строительства за эпоху",
-    "demolitionCostPerEpoch": "Стоимость сноса за эпоху",
+    "constructionCostPerEpoch": "Стоимость строительства за ход",
+    "demolitionCostPerEpoch": "Стоимость сноса за ход",
     "remainingConstruction": "Оставшийся срок строительства",
     "remainingDemolition": "Оставшийся срок сноса",
-    "remainingEpochs": "Около {{n}} эпох"
+    "remainingEpochs": "Около {{n}} ходов"
   },
   "building_construction": {
     "placement": {
@@ -90,8 +90,8 @@
     "runningCostWage": "в т. ч. оплата труда",
     "runningCostMaterial": "в т. ч. сырьё",
     "runningCostBudget": "Источник финансирования",
-    "runningCostNote": "Эксплуатационные расходы — оценка за 1 эпоху ({{days}} дн.) при полной загрузке",
-    "runningCostNoteNoDays": "Эксплуатационные расходы — оценка за 1 эпоху при полной загрузке",
+    "runningCostNote": "Эксплуатационные расходы — оценка за 1 ход ({{days}} дн.) при полной загрузке",
+    "runningCostNoteNoDays": "Эксплуатационные расходы — оценка за 1 ход при полной загрузке",
     "unitPeopleValue": "{{value}} чел.",
     "effectRangeTitle": "Зона действия",
     "effectRangeArea": "Куда доходит снабжение",
@@ -176,7 +176,7 @@
       },
       "river": {
         "name": "Река",
-        "note": "Источник воды, определяемый расходом (1 единица = 1 м³). Предел — объём воды, доступный для забора за 30 дней; каждую эпоху восстанавливается полностью"
+        "note": "Источник воды, определяемый расходом (1 единица = 1 м³). Предел — объём воды, доступный для забора за 30 дней; каждый ход восстанавливается полностью"
       },
       "lake": {
         "name": "Озеро / водохранилище",

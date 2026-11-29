@@ -4,7 +4,7 @@
     "empty": "Just nu finns det inga problem som kräver åtgärd",
     "loadFailed": "Det gick inte att hämta aviseringarna",
     "types": {
-      "resource_runway": "Resursen ”{{name}}” väntas vara uttömd om ca {{remaining_epochs}} epoker",
+      "resource_runway": "Resursen ”{{name}}” väntas vara uttömd om ca {{remaining_epochs}} omgångar",
       "resource_depleted": "Resursen ”{{name}}” är uttömd",
       "facility_inoperative": "Den offentliga anläggningen ”{{name}}” är inte i drift",
       "facility_inoperative_labor": "Den offentliga anläggningen ”{{name}}” är inte i drift på grund av brist på arbetskraft",

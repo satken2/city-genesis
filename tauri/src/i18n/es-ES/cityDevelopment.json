@@ -54,7 +54,7 @@
       "legendArterial": "Vía arterial",
       "legendLane": "Calle local",
       "legendParcel": "Nuevas parcelas",
-      "suppressLabel": "No volver a sugerir durante un tiempo ({{epochs}} épocas)"
+      "suppressLabel": "No volver a sugerir durante un tiempo ({{epochs}} turnos)"
     }
   }
 }
