@@ -868,7 +868,7 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
         }
     }
 
-    private void RegisterParcelDataForLines(ParcelSummary parcelData)
+    internal void RegisterParcelDataForLines(ParcelSummary parcelData)
     {
         RegisterConvertedParcelData(parcelData, parcelData.GetPolygonArray(), parcelData.GetCenterPointArray());
     }

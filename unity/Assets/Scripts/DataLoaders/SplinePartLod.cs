@@ -120,6 +120,16 @@ public sealed class SplinePartLod : MonoBehaviour
         OnEnable();
     }
 
+    // An inactive stage cannot join the visible-road worker. Build its sections at the fixed movie viewpoint before revealing it.
+    internal IEnumerator PrepareAt(Vector3 cameraPosition)
+    {
+        foreach (var segment in segments)
+        {
+            if (this == null) yield break;
+            if (Apply(segment, cameraPosition)) yield return RenderWorkScheduler.Continue;
+        }
+    }
+
     private void OnEnable()
     {
         if (build == null || !isActiveAndEnabled) return;

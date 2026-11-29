@@ -203,8 +203,39 @@ public class PropManager : BaseApiDataManager
     private float ChunkSize => TerrainManager.CellSize / Mathf.Max(1, subdivisions);
     private Vector3 Offset => anchor != null ? anchor.position : Vector3.zero;
 
+    private bool snapshotOnly, presented = true;
+    internal Vector4 SnapshotClip { get; set; }
+    private Matrix4x4[] clippedMatrices;
+
+    internal PropManager CreateSnapshot(Transform owner)
+    {
+        var holder = new GameObject("Opening forest");
+        holder.SetActive(false);
+        holder.transform.SetParent(owner, false);
+        var next = holder.AddComponent<PropManager>();
+        next.snapshotOnly = true;
+        next.presented = false;
+        next.subdivisions = subdivisions;
+        next.maxResidentCandidates = maxResidentCandidates;
+        next.useGpuForests = useGpuForests;
+        holder.SetActive(true);
+        return next;
+    }
+
+    internal void PresentSnapshot()
+    {
+        presented = true;
+        forestOverview?.Bind();
+    }
+
     private void Awake()
     {
+        if (snapshotOnly)
+        {
+            anchor = Instance.anchor;
+            worker = RenderWorkScheduler.Start(this, DrawWorker(), "Opening forest", () => HasPendingDrawWork);
+            return;
+        }
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
         anchor = GetContainer("PropContainer");
@@ -283,16 +314,22 @@ public class PropManager : BaseApiDataManager
         if (task.IsFaulted) Debug.LogException(task.Exception);
         else if (!task.IsCanceled && revision == overviewRevision && visible)
         {
-            forestOverview ??= new ForestOverview();
-            if (!forestOverview.Ready)
-            {
-                forestOverview.SetLeafColor(1, Model(1));
-                forestOverview.SetLeafColor(2, Model(2));
-            }
-            forestOverview.Publish(task.Result);
-            appliedForestStateVersion = -1;
+            PublishOverview(task.Result);
             overviewDirty = false;
         }
+    }
+
+    private void PublishOverview(ForestOverview.Raster raster)
+    {
+        if (raster == null) return;
+        forestOverview ??= new ForestOverview();
+        if (!forestOverview.Ready)
+        {
+            forestOverview.SetLeafColor(1, Model(1));
+            forestOverview.SetLeafColor(2, Model(2));
+        }
+        forestOverview.Publish(raster, presented);
+        appliedForestStateVersion = -1;
     }
 
     internal IEnumerator ShowSnapshot(ForestOverviewResponse response, List<Vector2Int> cells)
@@ -302,6 +339,7 @@ public class PropManager : BaseApiDataManager
         var props = new PropListResponse { scatters = response.scatters, obstacles = response.obstacles, instances = new() };
         yield return ApplySnapshot(props, cells, false, generation, null);
         yield return ApplyForestOverview(response, overviewRevision);
+        while (HasPendingDrawWork) yield return null;
     }
 
     private IEnumerator Load(List<Vector2Int> cells, bool force, int serial, LoadBatch batch)
@@ -1114,6 +1152,7 @@ public class PropManager : BaseApiDataManager
             }
             forestOverview.UpdateDetail(forestReadyRects, ChunkSize);
         }
+        if (!presented) return;
         GeometryUtility.CalculateFrustumPlanes(cam, planes);
         int shadowInstances = 0;
         foreach (var chunk in chunks.Values) foreach (var batch in chunk.batches)
@@ -1125,10 +1164,25 @@ public class PropManager : BaseApiDataManager
             var parameters = new RenderParams(UndergroundMaterials.ForSurface(batch.part.material)) { worldBounds = batch.bounds, camera = OpeningMovie.InstanceDrawCamera(cam),
                 shadowCastingMode = shadows ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.Off,
                 receiveShadows = true };
-            Graphics.RenderMeshInstanced(parameters, batch.part.mesh, batch.part.submesh, batch.matrices);
-            SubmittedBatchCount++; SubmittedInstanceCount += batch.matrices.Length;
+            var matrices = batch.matrices;
+            int count = matrices.Length;
+            if (SnapshotClip != Vector4.zero)
+            {
+                clippedMatrices ??= new Matrix4x4[BatchSize];
+                count = 0;
+                foreach (var matrix in matrices)
+                    if (Vector4.Dot(SnapshotClip, matrix.GetColumn(3)) >= 0f) clippedMatrices[count++] = matrix;
+                if (count == 0) continue;
+                matrices = clippedMatrices;
+            }
+            Graphics.RenderMeshInstanced(parameters, batch.part.mesh, batch.part.submesh, matrices, count);
+            SubmittedBatchCount++; SubmittedInstanceCount += count;
         }
-        if (forestRenderer != null) SubmittedForestBatches = forestRenderer.Draw(cam, planes, GraphicsConfig.PropShadows, ref shadowInstances);
+        if (forestRenderer != null)
+        {
+            forestRenderer.ClipPlane = SnapshotClip;
+            SubmittedForestBatches = forestRenderer.Draw(cam, planes, GraphicsConfig.PropShadows, ref shadowInstances);
+        }
         SubmittedShadowInstances = shadowInstances;
     }
     public IEnumerator AdjustPropHeightsForCellsCoroutine(List<Vector2Int> cells)

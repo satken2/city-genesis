@@ -46,7 +46,28 @@ public sealed class OpeningMovie : MonoBehaviour
     private readonly Dictionary<Vector2Int, Terrain> tiles = new();
     private City city;
     private Action restoreMasters;
-    private Coroutine warming;
+    private const float WaveDuration = .4f, RiseDuration = .26f, MaxAnimationStep = 1f / 30f;
+
+    private sealed class Stage
+    {
+        public GameObject ground;
+        public PropManager forest;
+        public bool geometryReady, forestReady;
+        public readonly List<BuildingRise> buildings = new();
+    }
+
+    private sealed class BuildingRise
+    {
+        public Transform item;
+        public Vector3 scale;
+        public float delay;
+        public FarBuildingMember far;
+        public InstancedPartMember[] parts;
+    }
+
+    private readonly Stage wilderness = new(), village = new(), metropolis = new();
+    private GameObject villageRoad, trafficRoot;
+    private OpeningTraffic preparedTraffic;
     private readonly List<Vector2Int> forestCells = new();
     private OpeningTraffic traffic;
     private PathManager paths;
@@ -75,7 +96,7 @@ public sealed class OpeningMovie : MonoBehaviour
         {
             instance = new GameObject("Opening Movie").AddComponent<OpeningMovie>();
             instance.PrepareCamera();
-            instance.warming = instance.StartCoroutine(instance.WarmLandscape());
+            RenderWorkScheduler.Start(instance, instance.WarmLandscape(), "Opening landscape");
         }
         var movie = instance;
         movie.targetStage = Mathf.Max(movie.targetStage, stage);
@@ -117,7 +138,10 @@ public sealed class OpeningMovie : MonoBehaviour
     {
         // 最初の字幕を読んでいる間に地形を準備する。カメラは次のページまで黒のまま。
         yield return null;
-        city = JsonConvert.DeserializeObject<City>(Resources.Load<TextAsset>("Config/opening_city").text);
+        var json = Resources.Load<TextAsset>("Config/opening_city").text;
+        var reading = BackgroundWork.Run(() => JsonConvert.DeserializeObject<City>(json));
+        while (!reading.IsCompleted) yield return null;
+        city = reading.GetAwaiter().GetResult();
         restoreMasters = MasterDataStore.Instance.UseRenderingMasters(city.agents, city.paths, city.subBuildings, city.generalParams);
         var shot = city.camera;
         movieCamera.transform.SetPositionAndRotation(new Vector3(shot.x, shot.y, shot.z), Quaternion.Euler(shot.pitch, shot.yaw, 0));
@@ -127,15 +151,139 @@ public sealed class OpeningMovie : MonoBehaviour
         var center = Cell(shot.x, shot.z);
         for (int z = center.y - 1; z <= center.y + 3; z++)
             for (int x = center.x - 2; x <= center.x + 2; x++) forestCells.Add(new Vector2Int(x, z));
-        yield return ShowForest(new List<PropObstacleItem>());
-        warming = null;
+        RenderWorkScheduler.Start(this, PrepareGeometry(), "Opening scenery");
+        yield return PrepareForest(wilderness, null);
+        RenderWorkScheduler.Start(this, PrepareLaterForests(), "Opening forest");
+    }
+
+    private GameObject HiddenRoot(string name)
+    {
+        var root = new GameObject(name);
+        root.SetActive(false);
+        root.transform.SetParent(transform, false);
+        return root;
+    }
+
+    private IEnumerator PrepareLaterForests()
+    {
+        yield return PrepareForest(village, city.villageObstacles);
+        // At most two sets of tree buffers are resident, even if the player stays on the first page.
+        while (shownStage < 2) yield return null;
+        yield return PrepareForest(metropolis, city.obstacles);
+    }
+
+    private IEnumerator PrepareForest(Stage stage, List<PropObstacleItem> exclusions)
+    {
+        var obstacles = new List<PropObstacleItem>(city.waterObstacles);
+        if (exclusions != null) obstacles.AddRange(exclusions);
+        var snapshot = new ForestOverviewResponse { coastline = city.coastline,
+            scatters = new List<PropScatterItem> { city.forest }, obstacles = obstacles };
+        stage.forest = PropManager.Instance.CreateSnapshot(transform);
+        yield return stage.forest.ShowSnapshot(snapshot, forestCells);
+        stage.forestReady = true;
+    }
+
+    private IEnumerator PrepareGeometry()
+    {
+        village.ground = HiddenRoot("Opening village road");
+        metropolis.ground = HiddenRoot("Opening city streets");
+        paths.PresentationRoot = village.ground.transform;
+        foreach (var node in city.nodes)
+            if (node.node_id == city.settlementRoad.start_node_id || node.node_id == city.settlementRoad.end_node_id)
+                paths.CreateOrUpdateNode(node);
+        PrepareRoad(city.settlementRoad);
+        villageRoad = paths.DetachPathVisual(city.settlementRoad.path_id);
+        yield return PrepareRoadSections(village.ground);
+        // Both stages use the same road ID. Keep the finished dirt road in its stage while the manager builds the paved network.
+        paths.ClearAllCells();
+        yield return PrepareBuildings(village, city.settlementHouses);
+        village.geometryReady = true;
+        RenderWorkScheduler.Start(this, PrepareMetropolis(), "Opening city", priority: RenderWorkPriority.Low);
+    }
+
+    private IEnumerator PrepareMetropolis()
+    {
+        paths.PresentationRoot = metropolis.ground.transform;
+        foreach (var node in city.nodes)
+        {
+            paths.CreateOrUpdateNode(node);
+            yield return RenderWorkScheduler.Continue;
+        }
+        foreach (var road in city.roads)
+        {
+            PrepareRoad(road);
+            yield return RenderWorkScheduler.Continue;
+        }
+        foreach (var parcel in city.parcels)
+        {
+            // Buildings read their sites from the parcel index. Individual parcel renderers are hidden and this shot needs no picking colliders.
+            parcels.RegisterParcelDataForLines(parcel);
+            yield return RenderWorkScheduler.Continue;
+        }
+        yield return PrepareRoadSections(metropolis.ground);
+        yield return PrepareBuildings(metropolis, city.buildings);
+        trafficRoot = HiddenRoot("Opening traffic");
+        preparedTraffic = new OpeningTraffic();
+        yield return preparedTraffic.Prepare(trafficRoot.transform, movieCamera, paths, city.roads, city.trainRoute);
+        metropolis.geometryReady = true;
+    }
+
+    private void PrepareRoad(PathSummary road)
+    {
+        var lod = paths.EvaluatePathDrawLod(road, movieCamera.transform.position, true, out _);
+        if (lod == DrawLod.Far) paths.CreateOrUpdateFarPath(road);
+        else if (lod != DrawLod.Hidden) paths.CreateOrUpdatePath(road, drawLod: lod);
+    }
+
+    private IEnumerator PrepareRoadSections(GameObject root)
+    {
+        foreach (var part in root.GetComponentsInChildren<SplinePartLod>(true))
+            if (part != null && !part.IsInitialRenderReady) yield return part.PrepareAt(movieCamera.transform.position);
+    }
+
+    private IEnumerator PrepareBuildings(Stage stage, BuildingSummary[] records)
+    {
+        var manager = BuildingManager.Instance;
+        float tanHalfFov = Mathf.Tan(movieCamera.fieldOfView * .5f * Mathf.Deg2Rad);
+        var planes = GeometryUtility.CalculateFrustumPlanes(movieCamera);
+        foreach (var building in records)
+        {
+            var lod = manager.DetermineDesiredDrawLod(building, movieCamera.transform.position, tanHalfFov, movieCamera.orthographic);
+            if (lod == DrawLod.Far) manager.CreateFarBuildingObject(building);
+            else if (lod != DrawLod.Hidden) manager.CreateOrUpdateBuildingObject(building, false, drawLod: lod);
+            var house = manager.GetBuildingObject(building.agent_id);
+            if (house != null)
+            {
+                house.SetActive(false);
+                if (house.TryGetComponent(out BuildingExteriorRenderer exterior))
+                {
+                    // Site decorations outside the fixed shot can finish on the normal exterior worker after the reveal.
+                    var site = manager.GetBuildingTerrainBounds(building, parcels.GetParcelSummary(building.parcel_id));
+                    float span = Mathf.Max(site.width, site.height);
+                    var bounds = new Bounds(new Vector3(site.center.x, house.transform.position.y, site.center.y),
+                        new Vector3(site.width, span * 2f, site.height));
+                    if (GeometryUtility.TestPlanesAABB(planes, bounds)) yield return exterior.PrepareWhileHidden();
+                }
+                var at = movieCamera.WorldToViewportPoint(house.transform.position);
+                var rise = new BuildingRise { item = house.transform, scale = house.transform.localScale,
+                    delay = Mathf.Clamp01(at.x) * WaveDuration, far = house.GetComponent<FarBuildingMember>(),
+                    parts = house.GetComponentsInChildren<InstancedPartMember>(true) };
+                // Combined meshes and instanced decorations cache their owner's transform. Register them only at the settled height.
+                if (rise.far != null) rise.far.enabled = false;
+                foreach (var part in rise.parts) part.enabled = false;
+                stage.buildings.Add(rise);
+            }
+            yield return RenderWorkScheduler.Continue;
+        }
+        stage.buildings.Sort((a, b) => a.delay.CompareTo(b.delay));
     }
 
     private IEnumerator EnterStage(int stage)
     {
         if (stage == 1)
         {
-            if (warming != null) yield return warming;
+            while (!wilderness.forestReady) yield return null;
+            wilderness.forest.PresentSnapshot();
             SetWeather("overcast");
             movieCamera.clearFlags = worldClear;
             movieCamera.cullingMask = worldMask;
@@ -143,68 +291,24 @@ public sealed class OpeningMovie : MonoBehaviour
         }
 
         bool final = stage == 3;
-        if (final)
-        {
-            BuildingManager.Instance.ClearAllCells();
-            paths.ClearAllCells();
-        }
-        SetWeather(final ? "clear" : "drizzle");
-        yield return ShowForest(final ? city.obstacles : city.villageObstacles);
-        foreach (var node in city.nodes)
-            if (final || node.node_id == city.settlementRoad.start_node_id || node.node_id == city.settlementRoad.end_node_id)
-                paths.CreateOrUpdateNode(node);
-        var roads = final ? city.roads : new[] { city.settlementRoad };
-        var watch = System.Diagnostics.Stopwatch.StartNew();
-        foreach (var road in roads)
-        {
-            var lod = paths.EvaluatePathDrawLod(road, movieCamera.transform.position, true, out _);
-            if (lod == DrawLod.Far) paths.CreateOrUpdateFarPath(road);
-            else if (lod != DrawLod.Hidden) paths.CreateOrUpdatePath(road, drawLod: lod);
-            var roadObject = paths.GetPathObject(road.path_id);
-            if (roadObject != null && lod != DrawLod.Far) StartCoroutine(RaiseRoad(roadObject.transform));
-            if (watch.ElapsedMilliseconds > 14) { yield return null; watch.Restart(); }
-        }
-        if (final)
-        {
-            foreach (var parcel in city.parcels)
-            {
-                parcels.CreateOrUpdateParcelObject(parcel);
-                if (watch.ElapsedMilliseconds > 14) { yield return null; watch.Restart(); }
-            }
-        }
-        var buildings = final ? city.buildings : city.settlementHouses;
-        float tanHalfFov = Mathf.Tan(movieCamera.fieldOfView * .5f * Mathf.Deg2Rad);
-        var reveal = new List<(Transform item, Vector3 scale, float delay)>();
-        foreach (var building in buildings)
-        {
-            var manager = BuildingManager.Instance;
-            var lod = manager.DetermineDesiredDrawLod(building, movieCamera.transform.position, tanHalfFov, movieCamera.orthographic);
-            if (lod == DrawLod.Far) manager.CreateFarBuildingObject(building);
-            else if (lod != DrawLod.Hidden) manager.CreateOrUpdateBuildingObject(building, false, drawLod: lod);
-            var house = manager.GetBuildingObject(building.agent_id);
-            if (house != null)
-            {
-                var item = house.transform;
-                var screen = movieCamera.WorldToViewportPoint(item.position);
-                if (screen.z > 0 && screen.x > -.25f && screen.x < 1.25f)
-                {
-                    reveal.Add((item, item.localScale, Mathf.Clamp01(screen.x) * .4f));
-                    item.localScale = new Vector3(item.localScale.x, .001f, item.localScale.z);
-                }
-            }
-            if (watch.ElapsedMilliseconds > 14) { yield return null; watch.Restart(); }
-        }
-        yield return RevealBuildings(reveal);
-        if (final) traffic = new OpeningTraffic(transform, movieCamera, paths, roads, city.trainRoute);
-    }
+        var next = final ? metropolis : village;
+        var previous = final ? village : wilderness;
+        while (!next.geometryReady || !next.forestReady) yield return null;
 
-    private IEnumerator ShowForest(List<PropObstacleItem> exclusions)
-    {
-        var obstacles = new List<PropObstacleItem>(city.waterObstacles);
-        obstacles.AddRange(exclusions);
-        var snapshot = new ForestOverviewResponse { coastline = city.coastline,
-            scatters = new List<PropScatterItem> { city.forest }, obstacles = obstacles };
-        yield return PropManager.Instance.ShowSnapshot(snapshot, forestCells);
+        next.forest.PresentSnapshot();
+        next.ground.SetActive(true);
+        SetWeather(final ? "clear" : "drizzle");
+        if (final) village.ground.SetActive(false);
+        else if (villageRoad != null) StartCoroutine(RaiseRoad(villageRoad.transform));
+        yield return RevealBuildings(next, previous);
+        previous.forest.gameObject.SetActive(false);
+        next.forest.SnapshotClip = Vector4.zero;
+        Destroy(previous.forest.gameObject);
+        if (final)
+        {
+            trafficRoot.SetActive(true);
+            traffic = preparedTraffic;
+        }
     }
 
     private IEnumerator BuildLandscape()
@@ -212,7 +316,6 @@ public sealed class OpeningMovie : MonoBehaviour
         var owned = gameObject.AddComponent<TerrainTileResources>();
         using var stream = new GZipStream(new MemoryStream(Resources.Load<TextAsset>("Config/opening_heightmap").bytes), CompressionMode.Decompress);
         using var reader = new BinaryReader(stream);
-        var watch = System.Diagnostics.Stopwatch.StartNew();
         foreach (var tile in city.tiles)
         {
             int r = tile.resolution;
@@ -226,7 +329,7 @@ public sealed class OpeningMovie : MonoBehaviour
             terrain.gameObject.layer = LayerMask.NameToLayer("Ground");
             for (int z = tile.z; z < tile.z + tile.depth; z += 500)
                 for (int x = tile.x; x < tile.x + tile.width; x += 500) tiles[Cell(x, z)] = terrain;
-            if (watch.ElapsedMilliseconds > 14) { yield return null; watch.Restart(); }
+            yield return RenderWorkScheduler.Continue;
         }
         CoastlineStore.SetFromGeoJson(city.coastline["coordinates"]);
         RiverStore.SetFromJson(city.rivers);
@@ -237,14 +340,14 @@ public sealed class OpeningMovie : MonoBehaviour
 
     private static float RiseFactor(float elapsed)
     {
-        float t = Mathf.Clamp01(elapsed / .26f) - 1f;
+        float t = Mathf.Clamp01(elapsed / RiseDuration) - 1f;
         return 1f + t * t * (2.5f * t + 1.5f);
     }
 
     private static IEnumerator RaiseRoad(Transform road)
     {
         var position = road.localPosition;
-        for (float t = 0f; t < .26f && road != null; t += Time.unscaledDeltaTime)
+        for (float t = 0f; t < RiseDuration && road != null; t += Mathf.Min(Time.unscaledDeltaTime, MaxAnimationStep))
         {
             road.localPosition = position + Vector3.up * ((RiseFactor(t) - 1f) * 1.2f);
             yield return null;
@@ -252,19 +355,56 @@ public sealed class OpeningMovie : MonoBehaviour
         if (road != null) road.localPosition = position;
     }
 
-    private static IEnumerator RevealBuildings(List<(Transform item, Vector3 scale, float delay)> buildings)
+    private IEnumerator RevealBuildings(Stage next, Stage previous)
     {
-        // 読み込み時間や建物数にかかわらず、画面左端から右端へ一続きの動きにする。
-        for (float t = 0f; t < .66f; t += Mathf.Min(Time.unscaledDeltaTime, .1f))
+        var buildings = next.buildings;
+        var replaced = previous.buildings;
+        int first = 0, started = 0, retired = 0;
+        // A long first GPU frame must not consume the entire rise before the player sees it.
+        float elapsed = 0f;
+        while (first < buildings.Count || retired < replaced.Count)
         {
-            foreach (var (item, scale, delay) in buildings)
+            if (previous.forest.gameObject.activeSelf)
             {
-                if (item == null) continue;
-                item.localScale = new Vector3(scale.x, scale.y * Mathf.Max(.001f, RiseFactor(t - delay)), scale.z);
+                if (elapsed < WaveDuration)
+                {
+                    var ray = movieCamera.ViewportPointToRay(new Vector3(elapsed / WaveDuration, .5f));
+                    var normal = Vector3.Cross(movieCamera.transform.up, ray.direction).normalized;
+                    var plane = new Vector4(normal.x, normal.y, normal.z, -Vector3.Dot(normal, ray.origin));
+                    previous.forest.SnapshotClip = plane;
+                    next.forest.SnapshotClip = -plane;
+                }
+                else
+                {
+                    previous.forest.gameObject.SetActive(false);
+                    next.forest.SnapshotClip = Vector4.zero;
+                }
+            }
+            while (retired < replaced.Count && elapsed >= replaced[retired].delay)
+                replaced[retired++].item.gameObject.SetActive(false);
+            while (started < buildings.Count && elapsed >= buildings[started].delay) started++;
+            for (int index = first; index < started; index++)
+            {
+                var building = buildings[index];
+                float age = elapsed - building.delay;
+                var item = building.item;
+                if (age >= RiseDuration)
+                {
+                    item.localScale = building.scale;
+                    item.gameObject.SetActive(true);
+                    if (building.far != null) building.far.enabled = true;
+                    foreach (var part in building.parts) part.enabled = true;
+                    first++;
+                }
+                else
+                {
+                    item.localScale = new Vector3(building.scale.x, building.scale.y * Mathf.Max(.001f, RiseFactor(age)), building.scale.z);
+                    item.gameObject.SetActive(true);
+                }
             }
             yield return null;
+            elapsed += Mathf.Min(Time.unscaledDeltaTime, MaxAnimationStep);
         }
-        foreach (var (item, scale, _) in buildings) if (item != null) item.localScale = scale;
     }
 
     private void SetWeather(string id)
@@ -284,7 +424,7 @@ public sealed class OpeningMovie : MonoBehaviour
         movie.StopAllCoroutines();
         movie.gameObject.SetActive(false);
         instance = null;
-        if (movie.city != null) PropManager.Instance?.ClearAllCells();
+        if (movie.paths != null) movie.paths.PresentationRoot = null;
         if (movie.city != null)
         {
             BuildingManager.Instance?.ClearAllCells();

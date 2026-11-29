@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using GeneratedModels;
 using UnityEngine;
@@ -27,9 +28,9 @@ internal sealed class OpeningTraffic
     private readonly Transform[] train = new Transform[4];
     private VehiclePolyline railway;
     private float trainPosition, carLength;
-    public Bounds Bounds { get; }
+    public Bounds Bounds { get; private set; }
 
-    public OpeningTraffic(Transform parent, Camera camera, PathManager paths, PathSummary[] records,
+    public IEnumerator Prepare(Transform parent, Camera camera, PathManager paths, PathSummary[] records,
         int[] trainRoute)
     {
         var focus = camera.transform.position;
@@ -39,6 +40,7 @@ internal sealed class OpeningTraffic
         var rails = new Dictionary<int, PathSummary>();
         foreach (var path in records)
         {
+            yield return RenderWorkScheduler.Continue;
             if (path.path_type != Constants.PATH_STREET) { rails[path.path_id] = path; continue; }
             if (!paths.TryGetPathPolyline(path.path_id, out var points, false) || points.Count < 2) continue;
             var line = new VehiclePolyline(points);
@@ -79,6 +81,7 @@ internal sealed class OpeningTraffic
                         car.SetActive(true);
                         body = car.transform;
                     }
+                    yield return RenderWorkScheduler.Continue;
                     travelers.Add(new Traveler { street = street, s = s, forward = forward, model = body,
                         speed = walking ? 1.2f + (float)random.NextDouble() * .4f : 6.5f,
                         variant = seed % 32, walked = s });
@@ -90,7 +93,7 @@ internal sealed class OpeningTraffic
         foreach (int signedId in trainRoute)
         {
             int id = Math.Abs(signedId);
-            if (!rails.TryGetValue(id, out var path) || !paths.TryGetPathPolyline(id, out var points, false) || points.Count < 2) return;
+            if (!rails.TryGetValue(id, out var path) || !paths.TryGetPathPolyline(id, out var points, false) || points.Count < 2) yield break;
             var ordered = new List<Vector3>(points);
             if (signedId < 0) ordered.Reverse();
             TrackPath.GetTrackMasterParams(path, out float width, out int lanes, out _, out _, out _, out _, out _, out _);

@@ -22,7 +22,9 @@ public sealed class ForestOverview : IDisposable
         public Color32[] pixels;
         public ulong hash; // FNV-1a of dimensions, bounds, and pixels, avoiding full texture recreation when refetched contents match
     }
+    private static ForestOverview bound;
     private Texture2D coverage, detail;
+    private Vector4 coverageMapping, detailMapping;
     private int detailHash = int.MinValue;
     private ulong publishedHash;
     public bool Ready => coverage != null;
@@ -185,17 +187,26 @@ public sealed class ForestOverview : IDisposable
 
     private static Vector4 Mapping(Rect r) => new Vector4(r.xMin, r.yMin, 1 / r.width, 1 / r.height);
     private static Texture2D Texture(int width, int height) => new Texture2D(width, height, TextureFormat.RGBA32, false, true) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear, name = "Forest coverage" };
-    public void Publish(Raster raster)
+    public void Publish(Raster raster, bool present = true)
     {
         if (coverage != null && raster.hash == publishedHash) return;
         var next = Texture(raster.width, raster.height);
         next.SetPixels32(raster.pixels); next.Apply(false, true);
         var previous = coverage; coverage = next;
-        Shader.SetGlobalTexture("_ForestCoverage", coverage);
-        Shader.SetGlobalVector("_ForestCoverageRect", Mapping(raster.bounds));
-        Shader.SetGlobalFloat("_ForestOverviewEnabled", 1);
+        coverageMapping = Mapping(raster.bounds);
+        if (present) Bind();
         if (previous != null) UnityEngine.Object.Destroy(previous);
         publishedHash = raster.hash;
+    }
+
+    internal void Bind()
+    {
+        bound = this;
+        Shader.SetGlobalTexture("_ForestCoverage", coverage);
+        Shader.SetGlobalVector("_ForestCoverageRect", coverageMapping);
+        Shader.SetGlobalFloat("_ForestOverviewEnabled", 1);
+        Shader.SetGlobalTexture("_ForestDetail", detail != null ? detail : Texture2D.blackTexture);
+        Shader.SetGlobalVector("_ForestDetailRect", detailMapping);
     }
 
     public void UpdateDetail(List<Rect> rects, float chunkSize)
@@ -238,8 +249,12 @@ public sealed class ForestOverview : IDisposable
             detail = Texture(width, height);
         }
         detail.SetPixels32(pixels); detail.Apply(false, false);
-        Shader.SetGlobalTexture("_ForestDetail", detail);
-        Shader.SetGlobalVector("_ForestDetailRect", Mapping(bounds));
+        detailMapping = Mapping(bounds);
+        if (bound == this)
+        {
+            Shader.SetGlobalTexture("_ForestDetail", detail);
+            Shader.SetGlobalVector("_ForestDetailRect", detailMapping);
+        }
     }
 
     public void SetLeafColor(int type, PropRenderModel model)
@@ -268,9 +283,13 @@ public sealed class ForestOverview : IDisposable
 
     public void Dispose()
     {
-        Shader.SetGlobalFloat("_ForestOverviewEnabled", 0);
-        Shader.SetGlobalTexture("_ForestCoverage", Texture2D.blackTexture);
-        Shader.SetGlobalTexture("_ForestDetail", Texture2D.blackTexture);
+        if (bound == this)
+        {
+            bound = null;
+            Shader.SetGlobalFloat("_ForestOverviewEnabled", 0);
+            Shader.SetGlobalTexture("_ForestCoverage", Texture2D.blackTexture);
+            Shader.SetGlobalTexture("_ForestDetail", Texture2D.blackTexture);
+        }
         if (coverage != null) UnityEngine.Object.Destroy(coverage);
         if (detail != null) UnityEngine.Object.Destroy(detail);
         coverage = detail = null; detailHash = int.MinValue;

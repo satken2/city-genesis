@@ -1396,6 +1396,16 @@ public partial class PathManager : BaseApiDataManager
         }
     }
 
+    // A staged road network keeps its intersections and replacement meshes under the same presentation root.
+    internal Transform PresentationRoot { get; set; }
+
+    internal GameObject DetachPathVisual(int id)
+    {
+        var road = GetPathObject(id);
+        RemovePathObject(id);
+        return road;
+    }
+
     public override void ClearAllCells()
     {
         GetComponent<PathSpeedLimitOverlay>()?.Clear();
@@ -2600,7 +2610,7 @@ public partial class PathManager : BaseApiDataManager
         idInfo.id = path.path_id;
         idInfo.status = status;
         idInfo.isFarObject = true;
-        Transform container = GetContainer("Paths");
+        Transform container = PresentationRoot != null ? PresentationRoot : GetContainer("Paths");
         if (container != null) pathGO.transform.SetParent(container);
         
         pathGO.tag = PATH_TAG;
@@ -3291,7 +3301,7 @@ public partial class PathManager : BaseApiDataManager
             }
         }
         
-        Transform container = GetContainer("Nodes");
+        Transform container = PresentationRoot != null ? PresentationRoot : GetContainer("Nodes");
         if (container != null) nodeGO.transform.SetParent(container);
         
         nodeGO.SetActive(ShowNodes);
@@ -3839,7 +3849,7 @@ public partial class PathManager : BaseApiDataManager
         idInfo.id = path.path_id;
         idInfo.status = status;
         idInfo.isFarObject = false;
-        Transform container = GetContainer("Paths");
+        Transform container = PresentationRoot != null ? PresentationRoot : GetContainer("Paths");
         if (container != null) pathGO.transform.SetParent(container);
 
         pathGO.tag = PATH_TAG;
@@ -5730,6 +5740,7 @@ public partial class PathManager : BaseApiDataManager
         if (!nodeIntersectionMeshes.TryGetValue(nodeId, out var meshGO))
         {
             meshGO = new GameObject($"NodeMesh_{nodeId}");
+            if (PresentationRoot != null) meshGO.transform.SetParent(PresentationRoot, false);
             meshGO.transform.position = absolutePos;
             meshGO.transform.rotation = Quaternion.identity;
 

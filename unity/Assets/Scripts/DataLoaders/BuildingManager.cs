@@ -348,7 +348,7 @@ public class BuildingManager : BaseApiDataManager
     /// <summary>
     /// Area affecting building appearance (building bounding circle and site polygon bounding rectangle). Used for both the reuse key terrain revision and terrain signature.
     /// </summary>
-    private Rect GetBuildingTerrainBounds(BuildingSummary data, ParcelSummary parcel)
+    internal Rect GetBuildingTerrainBounds(BuildingSummary data, ParcelSummary parcel)
     {
         float[] cp = data.centerPointArray;
         float radius = GetBuildingBoundsRadius(data);

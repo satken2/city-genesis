@@ -14,6 +14,7 @@ public sealed class ForestRenderer : IDisposable
     readonly Dictionary<Material, Material> materials = new Dictionary<Material, Material>();
     readonly Dictionary<(Vector2Int cell, int source, int type), Group> groups = new Dictionary<(Vector2Int, int, int), Group>();
     readonly int kernel;
+    internal Vector4 ClipPlane { get; set; }
     public bool Supported => compute != null && shader != null && shader.isSupported;
 
     struct GpuPoint { public Vector4 positionScale, rotationVisible; } // Same layout as ForestPoint in ForestPlacement.compute.
@@ -307,6 +308,7 @@ public sealed class ForestRenderer : IDisposable
         var properties = g.properties;
         properties.SetBuffer("_ForestPoints", g.points);
         properties.SetVector("_ForestCamera", camera.transform.position);
+        properties.SetVector("_ForestClipPlane", ClipPlane);
         properties.SetFloat("_DetailDistance", DetailDistance);
         properties.SetFloat("_TransitionWidth", TransitionWidth);
         properties.SetFloat("_MaxDistance", DrawLodConfig.PropHiddenEnterDistance);
