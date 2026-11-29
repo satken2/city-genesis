@@ -3,7 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useTranslation } from "react-i18next";
-import { resolveIntlLocale } from "../../utils/locale";
+import { resolveIntlLocale, resolveSupportedLanguage } from "../../utils/locale";
+import { showNotice } from "../../utils/confirmDialog";
+import { describeError } from "../../utils/errors";
 import "./OpeningCaption.css";
 
 const lines = ["opening.welcome", "opening.plain", "opening.village", "opening.city"];
@@ -40,6 +42,7 @@ function CaptionPage({ stage }: { stage: number }) {
   }, [line, i18n.language]);
   const [count, setCount] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const complete = revealed || count >= ends.length;
   useEffect(() => {
     if (revealed) return;
@@ -54,9 +57,24 @@ function CaptionPage({ stage }: { stage: number }) {
     return () => window.cancelAnimationFrame(frame);
   }, [ends, revealed]);
 
-  function advance(skip: boolean) {
+  async function advance(skip: boolean) {
+    if (leaving) return;
     if (!skip && !complete) { setRevealed(true); return; }
-    void invoke("advance_opening", { stage, skip }).catch(console.error);
+    const lastPage = stage === lines.length - 1;
+    if (lastPage || skip) setLeaving(true);
+    try {
+      if (lastPage && !skip) {
+        await invoke("create_session", {
+          scenarioId: "bundled~starting_village",
+          language: resolveSupportedLanguage(i18n.language),
+        });
+      } else {
+        await invoke("advance_opening", { stage, skip });
+      }
+    } catch (error) {
+      setLeaving(false);
+      await showNotice({ message: describeError(error, t) });
+    }
   }
 
   return (
@@ -65,8 +83,8 @@ function CaptionPage({ stage }: { stage: number }) {
         <span aria-hidden="true">{complete ? line : line.slice(0, ends[count - 1] ?? 0)}</span>
       </p>
       <div className="opening-caption-actions">
-        <button type="button" className="opening-skip" onClick={() => advance(true)}>{t("opening.skip")}</button>
-        <button type="button" className="opening-next" onClick={() => advance(false)}>{t("common.next")} {complete && <span aria-hidden="true">▼</span>}</button>
+        <button type="button" className="opening-skip" disabled={leaving} onClick={() => advance(true)}>{t("opening.skip")}</button>
+        <button type="button" className="opening-next" disabled={leaving} onClick={() => advance(false)}>{t("common.next")} {complete && <span aria-hidden="true">▼</span>}</button>
       </div>
     </section>
   );

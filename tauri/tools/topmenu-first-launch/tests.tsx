@@ -11,6 +11,9 @@ import { createStartupWindows } from "../../web/shell/windows";
 import { loadSettings } from "../../web/shell/settings";
 import { showMenu, startWithoutOpening } from "../../web/shell/opening";
 import { definition } from "../../web/shell/version";
+import { markGraphicLoaded } from "../../web/shell/process";
+import { closeTipsAndReveal, sendGameStartIpc } from "../../web/shell/session";
+import { state } from "../../web/shell/state";
 import jaWindow from "../../src/i18n/ja/window.json";
 import jaCommon from "../../src/i18n/ja/common.json";
 
@@ -27,8 +30,10 @@ createStartupWindows();
 installGraphicBridge();
 const bridge = (globalThis as any).__genesisGraphicBridge;
 const stages: number[] = [];
+const actions: string[] = [];
 bridge.attach((json: string) => {
   const message = JSON.parse(json);
+  actions.push(message.payload?.action);
   if (message.payload?.action === "opening:stage") stages.push(message.payload.params.stage);
 });
 async function fromUnity(event: string, payload: unknown) {
@@ -71,19 +76,53 @@ if (mode === "no-graphic") {
         await click(".opening-next");
         assert.equal(stages.at(-1), stage, "一度目のクリックで字幕が全文表示される");
         assert.equal(surface.querySelector("p")?.textContent, Object.values(jaWindow.opening)[stage]);
+        if (stage === 3) {
+          state.backendHealth.connected = true;
+          markGraphicLoaded();
+          const requests: string[] = [];
+          const fetch = globalThis.fetch;
+          let finishValidation!: () => void;
+          const validation = new Promise<void>(resolve => { finishValidation = resolve; });
+          globalThis.fetch = async (input, init) => {
+            const url = new URL(String(input));
+            if (url.pathname.endsWith("/validation")) await validation;
+            if (init?.method === "POST") requests.push(url.search);
+            return Response.json({});
+          };
+          try {
+            await click(".opening-next");
+            await click(".opening-next");
+            await act(async () => { finishValidation(); await tick(); });
+          } finally {
+            globalThis.fetch = fetch;
+          }
+          assert.equal(requests.length, 1);
+          const params = new URLSearchParams(requests[0]);
+          assert.equal(params.get("scenario_id"), "bundled~starting_village");
+          assert.equal(params.get("language"), "ja");
+          assert.deepEqual(stages, [0, 1, 2, 3]);
+          assert.ok(actions.includes("game:loading") && host.isVisible("tips") && !menu() && !caption());
+          sendGameStartIpc();
+          await fromUnity("game:loaded", { loading_id: state.loadingId });
+          closeTipsAndReveal();
+          assert.ok(actions.includes("game:reveal") && !host.isVisible("tips") && !menu());
+          break;
+        }
         await click(".opening-next");
-        const next = stage === 3 ? -1 : stage + 1;
+        const next = stage + 1;
         assert.equal(stages.at(-1), next);
         await click(".opening-next");
         assert.equal(stages.length, stage + 2, "重複クリックで場面を飛ばさない");
         await acknowledge(stage);
         assert.ok(!menu(), "前の場面からの遅延応答でメニューを出さない");
-        if (next !== -1) await acknowledge(next);
+        await acknowledge(next);
       }
     }
-    assert.ok(!menu());
-    await acknowledge(-1);
-    assert.ok(menu() && !caption());
+    if (mode === "skip") {
+      assert.ok(!menu());
+      await acknowledge(-1);
+      assert.ok(menu() && !caption());
+    }
     await act(async () => root.unmount());
     surface.remove();
   }
