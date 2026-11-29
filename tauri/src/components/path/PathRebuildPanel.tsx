@@ -3,21 +3,24 @@ import { describeError } from "../../utils/errors";
  * Confirmation screen for rebuilding an existing path as another variant of the same type while preserving its shape.
  * Shares construction-panel cards but does not enter Unity placement mode.
  * Validate and estimate each candidate with dry_run; the API validates again on confirmation.
+ * Roads whose width changes can widen one side; the path line and nodes stay put and the roadway shifts sideways.
+ * Each choice is previewed in 3D (the road drawn as rebuilt) with the same interference highlights as new construction;
+ * the window's close handler (Rust) clears both because hidden windows do not unmount.
  */
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { emit } from "@tauri-apps/api/event";
-import { PATH_TRANSPORT, PLAY_MODE_SCENARIO, STATUS_ACTIVE } from "../../constants";
+import { PATH_TRANSPORT, PATH_TYPES_SECTION_OFFSET, PLAY_MODE_SCENARIO, STATUS_ACTIVE } from "../../constants";
 import { usePlayMode } from "../../hooks/usePlayMode";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import type { PathData } from "../../types";
 import { fetchApi } from "../../utils/api";
-import { sendSessionReload } from "../../utils/ipc";
+import { sendClearHighlights, sendHighlightObjects, sendPathRebuildClearPreview, sendPathRebuildPreview, sendSessionReload } from "../../utils/ipc";
 import { ConstructionInfoCard } from "../common/ConstructionInfoCard";
 import { Money } from "../common/Money";
 import { notifyRoadsChanged } from "../road/roadApi";
 import { buildCategoryVariants, buildablePathMaster } from "./pathBuildCategories";
-import { PATH_REBUILD_CHANGED_EVENT, requestPathRebuild, type PathRebuildEstimate } from "./pathRebuildApi";
+import { fetchPathRebuildInterference, PATH_REBUILD_CHANGED_EVENT, requestPathRebuild, type PathRebuildEstimate, type WidenSide } from "./pathRebuildApi";
 import { PathVariantCard } from "./PathVariantCard";
 import "./PathRebuildPanel.css";
 
@@ -29,6 +32,7 @@ export function PathRebuildPanel({ apiBaseUrl, initialEntityId, onClose }: Props
   const scenarioMode = usePlayMode(apiBaseUrl) === PLAY_MODE_SCENARIO;
   const [path, setPath] = useState<PathData | null>(null);
   const [selectedVariant, setSelectedVariant] = useState<number | null>(null);
+  const [widenSide, setWidenSide] = useState<WidenSide>("both");
   const [preview, setPreview] = useState<PathRebuildEstimate | null>(null);
   const [checking, setChecking] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -48,12 +52,19 @@ export function PathRebuildPanel({ apiBaseUrl, initialEntityId, onClose }: Props
     return () => controller.abort();
   }, [apiBaseUrl, initialEntityId]);
 
+  const current = path && masterData?.paths[path.path_variant];
+  const target = selectedVariant != null ? masterData?.paths[selectedVariant] : null;
+  // The side only matters when the width changes, and only roads can shift their roadway.
+  const sideSelectable = !!path && !!current && !!target && PATH_TYPES_SECTION_OFFSET.includes(path.path_type)
+    && target.width !== current.width;
+  const side: WidenSide = sideSelectable ? widenSide : "both";
+
   useEffect(() => {
     if (!path || selectedVariant == null) return;
     const controller = new AbortController();
     setChecking(true);
     setError(null);
-    requestPathRebuild(apiBaseUrl, path.path_id, selectedVariant, true, controller.signal)
+    requestPathRebuild(apiBaseUrl, path.path_id, selectedVariant, side, true, controller.signal)
       .then(data => {
         if (!controller.signal.aborted) setPreview(data);
       })
@@ -64,12 +75,29 @@ export function PathRebuildPanel({ apiBaseUrl, initialEntityId, onClose }: Props
         if (!controller.signal.aborted) setChecking(false);
       });
     return () => controller.abort();
-  }, [apiBaseUrl, path, selectedVariant]);
+  }, [apiBaseUrl, path, selectedVariant, side]);
+
+  // 3D preview and interference highlights of the chosen shape. Shown even when the rebuild would be refused,
+  // so the player can see which parcels or buildings block it.
+  useEffect(() => {
+    if (!path || selectedVariant == null) return;
+    const controller = new AbortController();
+    fetchPathRebuildInterference(apiBaseUrl, path.path_id, selectedVariant, side, controller.signal)
+      .then(data => {
+        if (controller.signal.aborted) return;
+        void sendHighlightObjects(data, "path_rebuild");
+        void sendPathRebuildPreview(path.path_id, selectedVariant, data.section_offset);
+      })
+      .catch(() => {
+        if (controller.signal.aborted) return;
+        void sendClearHighlights("path_rebuild");
+        void sendPathRebuildClearPreview();
+      });
+    return () => controller.abort();
+  }, [apiBaseUrl, path, selectedVariant, side]);
 
   const variants = path ? buildCategoryVariants(buildablePathMaster(masterData, scenarioMode), path.path_type)
     .filter(({ id }) => id !== path.path_variant) : [];
-  const current = path && masterData?.paths[path.path_variant];
-  const target = selectedVariant != null ? masterData?.paths[selectedVariant] : null;
   const eligible = path?.status === STATUS_ACTIVE && path.path_type !== PATH_TRANSPORT;
   // Do not use the previous candidate's estimate for confirmation, even on the render immediately after selection.
   const estimate = preview?.rebuild_variant === selectedVariant ? preview : null;
@@ -81,7 +109,7 @@ export function PathRebuildPanel({ apiBaseUrl, initialEntityId, onClose }: Props
     setSaving(true);
     setError(null);
     try {
-      await requestPathRebuild(apiBaseUrl, path.path_id, selectedVariant, false);
+      await requestPathRebuild(apiBaseUrl, path.path_id, selectedVariant, side, false);
       // A failed notification after acceptance must not allow the same work to be ordered again.
       setSubmitted(true);
       const results = await Promise.allSettled([
@@ -125,6 +153,20 @@ export function PathRebuildPanel({ apiBaseUrl, initialEntityId, onClose }: Props
               {variants.map(({ id, data }) => <option key={id} value={id}>{data.display_name}</option>)}
             </select>
             {target && <PathVariantCard variantId={selectedVariant!} entry={target} />}
+            {sideSelectable && <>
+              <label className="path-rebuild__label" htmlFor="rebuild-side">{t("path.rebuild.side")}</label>
+              <select id="rebuild-side" value={widenSide} disabled={saving || submitted}
+                onChange={event => {
+                  setWidenSide(event.target.value as WidenSide);
+                  setPreview(null);
+                  setError(null);
+                }}>
+                <option value="both">{t("path.rebuild.sideBoth")}</option>
+                <option value="left">{t("path.rebuild.sideLeft")}</option>
+                <option value="right">{t("path.rebuild.sideRight")}</option>
+              </select>
+              <p className="path-rebuild__hint">{t("path.rebuild.sideHint")}</p>
+            </>}
             {variants.length === 0 && <p>{t("path.rebuild.noVariants")}</p>}
           </section>
         </div>

@@ -28,9 +28,6 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
     [Tooltip("constructionステータス用の黄色いマテリアル")]
     [SerializeField] private Material constructionMaterial;
 
-    [Tooltip("プレビュー表示用のマテリアル")]
-    [SerializeField] private Material previewMaterial;
-
     [Tooltip("道路の交通量・耐久度など数値ベース色分けに使用する白色ベースマテリアル")]
     [SerializeField] private Material pathColorMaterial;
 
@@ -74,7 +71,7 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
     private int objectStatus = Constants.STATUS_ACTIVE; // Object status.
 
     private bool isHovered = false;
-    private bool isPreview = false; // Whether this is preview mode.
+    private Material previewOverride; // Construction-preview material (a road being rebuilt); null when not a preview.
     // Whether ObjectVisibilityFilter hides this object.
     // Independent of color modes/flags, taking highest priority while set.
     private bool isFilterHidden = false;
@@ -193,7 +190,6 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
         if (pendingMaterial == null) pendingMaterial = LoadDefault("PendingMaterial");
         if (plannedMaterial == null) plannedMaterial = LoadDefault("PlannedMaterial");
         if (constructionMaterial == null) constructionMaterial = LoadDefault("ConstructionMaterial");
-        if (previewMaterial == null) previewMaterial = LoadDefault("PreviewBuildingMaterial");
 
         // Material for numeric road color modes.
         if (pathColorMaterial == null) pathColorMaterial = LoadDefault("PathColorMaterial");
@@ -217,9 +213,6 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
         {
             buildingColorFadeMaterial = LoadDefault("BuildingColorFadeMaterial");
         }
-
-        // Fallback.
-        if (previewMaterial == null) previewMaterial = LoadDefault("BuildingMaterial");
     }
 
     public void SetStatus(int status)
@@ -238,6 +231,14 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
         // Use Color? equality to avoid unnecessary redraws.
         if (interferenceColor == color) return;
         interferenceColor = color;
+        UpdateVisuals();
+    }
+
+    /// <summary>Show this object with a construction-preview material over every other look; null ends the preview.</summary>
+    public void SetPreview(Material material)
+    {
+        if (previewOverride == material) return;
+        previewOverride = material;
         UpdateVisuals();
     }
 
@@ -306,10 +307,10 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
         }
 
         // 1. Preview mode.
-        if (isPreview)
+        if (previewOverride != null)
         {
             SetRenderersEnabled(true);
-            if (!preventMaterialChange) ApplyMaterialToAllSubmeshes(previewMaterial);
+            if (!preventMaterialChange) ApplyMaterialToAllSubmeshes(previewOverride);
             return;
         }
 

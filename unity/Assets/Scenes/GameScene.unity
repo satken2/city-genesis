@@ -1313,7 +1313,6 @@ MonoBehaviour:
   parallelSearchRadius: 100
   pathManager: {fileID: 1206205195}
   gameCamera: {fileID: 357067995}
-  previewMaterial: {fileID: 2100000, guid: 933f0648ae24a204a87b9e42a12ddc61, type: 2}
   roadRenderer: {fileID: 492978767}
   snapThreshold: 5
   PathType: 1

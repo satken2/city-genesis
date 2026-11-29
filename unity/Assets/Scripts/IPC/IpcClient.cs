@@ -151,6 +151,9 @@ public class IpcClient : MonoBehaviour
     // Road access (front_path) arrows, corresponding to parcel detail panel opening/closing.
     public event Action<int> OnParcelShowFrontPath;
     public event Action OnParcelHideFrontPath;
+    // Rebuild preview of a road (path id, target variant, cross-section shift), shown while the rebuild window is open.
+    public event Action<int, int, float> OnPathRebuildPreview;
+    public event Action OnPathRebuildClearPreview;
     // Highlight terminal nodes (infra_node_id / depot_node_id).
     // Corresponds to AgentDetailPanel opening/closing or changing displayed agents (read-only emphasis).
     public event Action<int, int, int> OnEditConnectorShow;
@@ -714,6 +717,21 @@ public class IpcClient : MonoBehaviour
                 case "parcel:hide_front_path":
                     Debug.Log("IpcClient: parcel:hide_front_path");
                     OnParcelHideFrontPath?.Invoke();
+                    break;
+
+                case "path_rebuild:preview":
+                    {
+                        int pathId = GetParamInt(payload, "path_id");
+                        int variant = GetParamInt(payload, "path_variant");
+                        float sectionOffset = GetParamFloat(payload, "section_offset");
+                        Debug.Log($"IpcClient: path_rebuild:preview -> path={pathId} variant={variant} offset={sectionOffset}");
+                        OnPathRebuildPreview?.Invoke(pathId, variant, sectionOffset);
+                    }
+                    break;
+
+                case "path_rebuild:clear_preview":
+                    Debug.Log("IpcClient: path_rebuild:clear_preview");
+                    OnPathRebuildClearPreview?.Invoke();
                     break;
 
                 case "world:highlight_objects":

@@ -27,7 +27,6 @@ public partial class RoadPlanManager : MonoBehaviour
     [Header("References")]
     public PathManager pathManager;
     public Camera gameCamera;
-    public Material previewMaterial;
     public RoadRenderer roadRenderer;
 
     [Header("Snapping")]
@@ -292,7 +291,7 @@ public partial class RoadPlanManager : MonoBehaviour
 
         if (roadRenderer != null)
         {
-            roadRenderer.CreatePreviewMeshComponents(previewMaterial);
+            roadRenderer.CreatePreviewMeshComponents(PathPreviewLook.Material);
         }
 
         audioSource = GetComponent<AudioSource>();
@@ -518,7 +517,7 @@ public partial class RoadPlanManager : MonoBehaviour
 
         if (roadRenderer != null)
         {
-            roadRenderer.CreatePreviewMeshComponents(previewMaterial);
+            roadRenderer.CreatePreviewMeshComponents(PathPreviewLook.Material);
         }
 
         if (existingPathId.HasValue && existingPathId.Value > 0)
@@ -738,7 +737,7 @@ public partial class RoadPlanManager : MonoBehaviour
         if (roadRenderer != null)
         {
             roadRenderer.ResetPreview();
-            roadRenderer.CreatePreviewMeshComponents(previewMaterial);
+            roadRenderer.CreatePreviewMeshComponents(PathPreviewLook.Material);
         }
     }
 

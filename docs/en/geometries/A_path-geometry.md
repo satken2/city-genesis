@@ -28,7 +28,7 @@ A design profile (`station_grade_profile`) is a road-surface reference independe
 
 ## Length and occupancy
 
-`length` is the straight-line start–end distance, or the anchor polyline length when `curved` is false, rather than curve length. `polygon` represents the path's horizontal occupancy for overlaps and interference. Road-surface rendering uses the centerline and master dimensions.
+`length` is the straight-line start–end distance, or the anchor polyline length when `curved` is false, rather than curve length. `polygon` represents the path's horizontal occupancy for overlaps and interference. The road surface is drawn with master dimensions around the roadway center, which is the path line shifted sideways by `section_offset` (positive to the right looking from start to end). A road widened on one side keeps its nodes and line in place and shifts only the roadway, so this value is nonzero for it. Every drawing that uses the roadway position, such as junction cuts and lanes, works from the shifted line.
 
 ## Valid shapes
 

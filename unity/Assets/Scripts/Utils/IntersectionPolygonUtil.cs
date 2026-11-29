@@ -248,7 +248,10 @@ public static class IntersectionPolygonUtil
         return result;
     }
 
-    /// <summary>Planar Bezier evaluation prioritizing endpoint controls, for test scenes and virtual polyline nodes.</summary>
+    /// <summary>
+    /// Planar Bezier evaluation prioritizing endpoint controls, for test scenes and virtual polyline nodes.
+    /// Returns the roadway's center line (shifted by PathSectionOffset), like the rendered points.
+    /// </summary>
     public static List<Vector3> SamplePlan(PathSummary path)
     {
         var start = path.GetStartPointList();
@@ -258,7 +261,7 @@ public static class IntersectionPolygonUtil
         var waypoints = path.GetWaypointList();
         if (waypoints != null) foreach (var w in waypoints) anchors.Add(new Vector3(w.position[0], w.position[1], w.position[2]));
         anchors.Add(new Vector3(end[0], end[1], end[2]));
-        if (!path.curved) return anchors;
+        if (!path.curved) return PathSectionOffset.Apply(path, anchors);
         var result = new List<Vector3> { anchors[0] };
         for (int i = 0; i < anchors.Count - 1; i++)
         {
@@ -273,6 +276,6 @@ public static class IntersectionPolygonUtil
             int count = Mathf.Max(2, Mathf.CeilToInt((Vector3.Distance(p0,p1) + Vector3.Distance(p1,p2) + Vector3.Distance(p2,p3)) / 1f));
             for (int j = 1; j <= count; j++) { float t = (float)j / count, u = 1f - t; result.Add(u*u*u*p0 + 3*u*u*t*p1 + 3*u*t*t*p2 + t*t*t*p3); }
         }
-        return result;
+        return PathSectionOffset.Apply(path, result);
     }
 }

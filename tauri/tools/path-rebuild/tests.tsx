@@ -12,10 +12,10 @@ import { master } from "./mock-master";
 import { state } from "../scenarios/mock-runtime";
 
 master.data = { paths: {
-  201: { type: PATH_STREET, display_name: "Current road" },
-  202: { type: PATH_STREET, display_name: "Wider road" },
-  203: { type: PATH_STREET, display_name: "Narrow road" },
-  601: { type: PATH_TRACK, display_name: "Railway" },
+  201: { type: PATH_STREET, width: 10, display_name: "Current road" },
+  202: { type: PATH_STREET, width: 16, display_name: "Wider road" },
+  203: { type: PATH_STREET, width: 6, display_name: "Narrow road" },
+  601: { type: PATH_TRACK, width: 4, display_name: "Railway" },
 } } as unknown as MasterData;
 // describeError translates reason codes through the shared i18next instance, so give it the English resources.
 const i18nFolder = "src/i18n/en";
@@ -31,9 +31,16 @@ let preview = async (variant: number) => Response.json(quote(variant));
 let failCommit = false;
 const commits: unknown[] = [];
 const signals: AbortSignal[] = [];
+const interference: unknown[] = [];
+const offsets: Record<string, number> = { both: 0, left: -3, right: 3 };
 globalThis.fetch = async (input, init) => {
   if (init?.method !== "POST") return Response.json(path);
   const body = JSON.parse(String(init.body));
+  if (String(input).endsWith("/rebuild/interference")) {
+    interference.push(body);
+    return Response.json({ parcels: { blocking: [5], removable: [], shavable: [], exempt: [] }, building_ids: [9],
+      colliding_path_ids: [], colliding_river_ids: [], section_offset: offsets[body.widen_side] });
+  }
   if (body.dry_run) {
     signals.push(init.signal!);
     return preview(body.path_variant);
@@ -69,6 +76,23 @@ assert.ok(container.querySelector('.money[title="20,200円"]'));
 assert.equal(commits.length, 0, "preview must not place an order");
 console.log("PASS: variants stay within the current type; preview shows costs without changing the city");
 
+const lastAction = (action: string) => state.calls.filter(call => call.args?.action === action).at(-1)?.args?.params;
+assert.deepEqual(lastAction("path_rebuild:preview"), { path_id: 7, path_variant: 202, section_offset: 0 });
+assert.equal((lastAction("world:highlight_objects") as { source: string }).source, "path_rebuild");
+const sideSelect = () => container.querySelector<HTMLSelectElement>("#rebuild-side");
+assert.ok(sideSelect(), "a width change offers the side to widen");
+await act(async () => {
+  sideSelect()!.value = "left";
+  sideSelect()!.dispatchEvent(new window.Event("change", { bubbles: true }));
+});
+assert.deepEqual(interference.at(-1), { path_variant: 202, widen_side: "left" });
+assert.deepEqual(lastAction("path_rebuild:preview"), { path_id: 7, path_variant: 202, section_offset: -3 });
+await act(async () => {
+  sideSelect()!.value = "both";
+  sideSelect()!.dispatchEvent(new window.Event("change", { bubbles: true }));
+});
+console.log("PASS: the chosen side is previewed in 3D with the interference highlights of the rebuilt shape");
+
 let resolveOld!: (response: Response) => void;
 let resolveLatest!: (response: Response) => void;
 preview = variant => new Promise(resolve => { if (variant === 203) resolveOld = resolve; else resolveLatest = resolve; });
@@ -103,7 +127,7 @@ assert.equal(state.emitted.length, 0, "a rejected order must not notify or close
 failCommit = false;
 await act(async () => { confirm().click(); confirm().click(); });
 assert.deepEqual(commits, [
-  { path_variant: 203, dry_run: false }, { path_variant: 203, dry_run: false },
+  { path_variant: 203, widen_side: "both", dry_run: false }, { path_variant: 203, widen_side: "both", dry_run: false },
 ]);
 assert.equal(closed, 1);
 assert.ok(state.emitted.includes(PATH_REBUILD_CHANGED_EVENT));

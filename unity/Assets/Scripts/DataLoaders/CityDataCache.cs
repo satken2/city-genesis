@@ -150,6 +150,8 @@ public sealed class CityDataCache : MonoBehaviour
     /// <summary>Register records the managers fetched themselves (single-object refreshes after edits), keeping the newest version.</summary>
     public void Register(BuildingSummary building) { if (buildings.PutIfNotOlder(building)) Revision++; }
     public void Register(ConstructionPathSummary path) { if (paths.PutIfNotOlder(path)) Revision++; }
+    /// <summary>Swap a path record regardless of version: the rebuild preview's stand-in, and putting the received record back.</summary>
+    public void ReplacePath(ConstructionPathSummary path) { paths.Replace(path); Revision++; }
     public void Register(ParcelSummary parcel) { if (parcels.PutIfNotOlder(parcel)) Revision++; }
     public void Register(NodeData node) { nodes.Put(node); Revision++; }
 
