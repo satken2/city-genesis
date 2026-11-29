@@ -11,5 +11,6 @@ const output = resolve("node_modules/.cache/currency-unit-tests.mjs");
 const runtime = resolve("tools/currency-unit/runtime.ts");
 await build({ entryPoints: ["tools/currency-unit/tests.tsx"], outfile: output, bundle: true,
   platform: "node", format: "esm", packages: "external", loader: { ".css": "empty" },
+  define: { "import.meta.glob": "testTranslationGlob" }, inject: [runtime],
   alias: { "@tauri-apps/api/core": runtime, "@tauri-apps/api/event": runtime, "@tauri-apps/plugin-opener": runtime } });
 await import(pathToFileURL(output).href);

@@ -31,7 +31,6 @@ import { requestConfirm } from "../../utils/confirmDialog";
 import { sendMoveGraphicDisplay } from "../../utils/ipc";
 import {
   SUPPORTED_LANGUAGES,
-  isSupportedLanguage,
   resolveSupportedLanguage,
 } from "../../utils/locale";
 import { SettingsRow } from "../common/SettingsRow";
@@ -109,9 +108,6 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     loadAppSettings()
       .then((settings) => {
         if (cancelled) return;
-        if (isSupportedLanguage(settings.language)) {
-          void i18n.changeLanguage(settings.language);
-        }
         setCurrencyUnitInput(settings.currency_unit ?? "");
         if (
           Number.isFinite(settings.font_size) &&
@@ -149,7 +145,7 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     return () => {
       cancelled = true;
     };
-  }, [i18n, setFontSize]);
+  }, [setFontSize]);
 
   /**
    * Persist the current UI state to the settings file.
@@ -298,12 +294,7 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     void persistCurrentSettings({ epoch_interval_minutes: next });
   }
 
-  /**
-   * Language switch handler.
-   * Change i18n language and persist it in settings.
-   */
   function handleChangeLanguage(nextLang: string) {
-    void i18n.changeLanguage(nextLang);
     void persistCurrentSettings({ language: nextLang });
   }
 

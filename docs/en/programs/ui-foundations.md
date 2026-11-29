@@ -39,6 +39,9 @@ Font sizes follow root settings, and dimensions tied to body text generally use 
 ## Languages and author text
 
 UI text belongs in i18n resources. Keep keys and [game terminology](../contributing/glossary.md) aligned across supported languages, using common language and locale definitions.
+
+Each window loads the configured language and its Japanese fallback before its first render. Open windows load the newly selected translations when they receive a settings update.
+
 Spanish uses distinct codes for Spain (`es-ES`) and Latin America (`es-419`). Brazilian Portuguese uses `pt-BR`.
 For right-to-left languages such as Arabic, the content of each window is mirrored, while window placement on screen is not. Write horizontal spacing, positions, and text alignment with logical properties. Charts, maps, canvases, and components that place elements by physical coordinates are not mirrored.
 Request names and descriptions of master data such as building types and products from the core's master data API using the current display language.

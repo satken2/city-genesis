@@ -2,7 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import "./i18n";
+import { initializeDisplaySettings } from "./i18n/displaySettings";
 import App from "./App";
 import { FontSizeProvider } from "./contexts/FontSizeContext";
 
@@ -46,10 +46,12 @@ function setupFrontendErrorLogging() {
 
 setupFrontendErrorLogging();
 
-ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
-  <React.StrictMode>
-    <FontSizeProvider>
-      <App />
-    </FontSizeProvider>
-  </React.StrictMode>,
-);
+void initializeDisplaySettings().then(() => {
+  ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
+    <React.StrictMode>
+      <FontSizeProvider>
+        <App />
+      </FontSizeProvider>
+    </React.StrictMode>,
+  );
+}).catch(console.error);

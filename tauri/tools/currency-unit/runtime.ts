@@ -1,7 +1,19 @@
 import { loadSettings, saveSettings } from "../../web/shell/settings";
 
+export function testTranslationGlob() {
+  return {
+    "./ja/settings.json": () => import("../../src/i18n/ja/settings.json").then((module) => module.default),
+    "./en/settings.json": () => import("../../src/i18n/en/settings.json").then((module) => module.default),
+    "./fr/settings.json": () => import("../../src/i18n/fr/settings.json").then((module) => module.default),
+  };
+}
+
 export const state = { nextLoad: null as Promise<unknown> | null };
 const listeners = new Map<string, Set<(event: any) => void>>();
+export function clearEventListeners() {
+  listeners.clear();
+}
+
 export async function listen(event: string, callback: (event: any) => void) {
   const callbacks = listeners.get(event) ?? new Set();
   callbacks.add(callback);

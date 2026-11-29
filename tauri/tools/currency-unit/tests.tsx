@@ -1,19 +1,16 @@
 import assert from "node:assert/strict";
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
-import i18next from "i18next";
 import { I18nextProvider } from "react-i18next";
 import { SettingsWindow } from "../../src/components/taskbar/SettingsWindow";
 import { Money } from "../../src/components/common/Money";
-import { useAppDisplaySettings } from "../../src/hooks/useAppDisplaySettings";
+import i18n from "../../src/i18n";
+import { initializeDisplaySettings } from "../../src/i18n/displaySettings";
 import { useCurrencyUnit } from "../../src/hooks/useCurrencyUnit";
 import { formatExactAmount, getCurrencyUnit, setCurrencyUnit } from "../../src/utils/money";
 import { languageFromLocaleTag, resolveIntlLocale } from "../../src/utils/locale";
 import { loadSettings } from "../../web/shell/settings";
-import { state, emit } from "./runtime";
-import ja from "../../src/i18n/ja/settings.json";
-import en from "../../src/i18n/en/settings.json";
-import fr from "../../src/i18n/fr/settings.json";
+import { clearEventListeners, state, emit } from "./runtime";
 
 const storageKey = "city-genesis.settings";
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -55,14 +52,13 @@ function UnitLabel() {
   return <span data-unit>{useCurrencyUnit()}</span>;
 }
 function Display() {
-  useAppDisplaySettings();
   return <><input data-draft defaultValue="編集中" /><Money value={75000} unit /><UnitLabel /></>;
 }
 async function mount(settings = true) {
-  const i18n = i18next.createInstance();
-  await i18n.init({ lng: "ja", fallbackLng: "ja", resources: {
-    ja: { translation: ja }, en: { translation: en }, fr: { translation: fr },
-  } });
+  clearEventListeners();
+  i18n.off("languageChanged");
+  i18n.off("failedLoading");
+  await initializeDisplaySettings();
   const host = document.createElement("div");
   document.body.append(host);
   const root = createRoot(host);
@@ -91,6 +87,7 @@ localStorage.setItem(storageKey, JSON.stringify({ language: "en" }));
 assert.equal(loadSettings().currency_unit, null);
 const view = await mount();
 assert.equal(view.i18n.language, "en");
+assert.deepEqual(Object.keys(view.i18n.store.data).sort(), ["en", "ja"]);
 assert.equal(view.host.querySelector("[data-unit]")!.textContent, "$");
 assert.equal(view.host.querySelector<HTMLInputElement>(".settings-currency-unit")!.placeholder, "$");
 const draft = view.host.querySelector("[data-draft]");
@@ -107,6 +104,7 @@ await act(async () => {
   await tick();
 });
 assert.equal(view.i18n.language, "fr");
+assert.deepEqual(Object.keys(view.i18n.store.data).sort(), ["en", "fr", "ja"]);
 assert.equal(loadSettings().currency_unit, "G", "言語の変更で任意単位を上書きしない");
 await edit(view.host, " ");
 assert.equal(loadSettings().currency_unit, null);
@@ -124,13 +122,15 @@ await reopened.close();
 // 起動時の読み込みより先に別ウィンドウの設定通知が届いても、古い値へ戻さない。
 let finishLoad!: (settings: unknown) => void;
 state.nextLoad = new Promise((resolve) => { finishLoad = resolve; });
-const racing = await mount(false);
+const opening = mount(false);
+await tick();
 assert.equal(state.nextLoad, null, "起動時の読み込みを待機させる");
 await act(async () => {
   await emit("settings-updated", { ...loadSettings(), language: "en", currency_unit: "¤" });
   finishLoad({ ...loadSettings(), language: "ja", currency_unit: null });
   await tick();
 });
+const racing = await opening;
 assert.equal(racing.i18n.language, "en");
 assert.equal(racing.host.querySelector("[data-unit]")!.textContent, "¤");
 await racing.close();

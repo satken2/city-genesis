@@ -9,7 +9,6 @@ import "./App.css";
 import closeIcon from "./assets/images/ui/close.png";
 import type { QueryState, QuestNotification, WindowContext, WindowDefinition } from "./types";
 import { buildApiUrl } from "./utils/api";
-import { useAppDisplaySettings } from "./hooks/useAppDisplaySettings";
 
 /**
  * Lazy imports for popup panels. These panels have heavy dependencies (recharts, three.js, etc.) and only one
@@ -111,7 +110,6 @@ const SPECIALIZED_PANEL_TYPES = new Set(["agent_detail", "parcel_detail", "zone_
 
 function App() {
   const { t } = useTranslation();
-  const displaySettingsReady = useAppDisplaySettings();
   const appWindow = useMemo(() => getCurrentWindow(), []);
   const [context, setContext] = useState<WindowContext | null>(null);
   const [apiBaseUrl, setApiBaseUrl] = useState<string>("");
@@ -329,7 +327,7 @@ function App() {
       <div className="connection-content" {...(connectionBlocked ? { inert: "" } : {})}>
       <TutorialLayer windowType={context?.window_type ?? windowKind} entity={context?.entity?.id} />
       {windowKind === "opening-caption" ? (
-        displaySettingsReady && <OpeningCaption />
+        <OpeningCaption />
       ) : windowKind === "topmenu" ? (
         <TopMenu apiBaseUrl={apiBaseUrl} />
       ) : windowKind === "icon-panel" ? (

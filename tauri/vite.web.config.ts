@@ -10,6 +10,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { translationChunk } from "./vite.i18n";
 
 const tauriDir = path.dirname(fileURLToPath(import.meta.url));
 const webDir = path.join(tauriDir, "web");
@@ -79,6 +80,7 @@ export default defineConfig(({ mode }) => ({
     outDir: path.join(tauriDir, mode === "core" ? "dist-web-core" : "dist-web"),
     emptyOutDir: true,
     rollupOptions: {
+      output: { manualChunks: translationChunk },
       input: {
         index: path.join(webDir, "index.html"),
         app: path.join(webDir, "app.html"),
