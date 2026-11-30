@@ -54,6 +54,8 @@ public sealed class WeatherController : MonoBehaviour
     public const float SunRotationIntervalSeconds = 5f;
     private const float ClockToleranceSeconds = 0.5f; // Drift from the UI's local countdown tolerated before resending clock:state.
     private const float GroundAlbedo = 0.2f; // Typical reflectance of streets and vegetation.
+    private const float AdaptationExponent = 0.25f; // Share of the weather's light loss that the eye's adaptation recovers, in log scale.
+    private static readonly float ClearIntensity = WeatherPreset.All[WeatherPreset.IndexOf("clear")].Intensity;
     private static readonly int SunScatterId = Shader.PropertyToID("_SunScatterFraction");
     private static readonly Color LowSunZenith = Hex("696E9B"), LowSunHorizon = Hex("ECA68D"), LowSunLight = Hex("FFA477"), LowSunCloud = Hex("EDB7AB");
     private static readonly Color NightZenith = Hex("05070D"), NightHorizon = Hex("0B1019"), NightCloud = Hex("0C1018");
@@ -433,7 +435,9 @@ public sealed class WeatherController : MonoBehaviour
         // Bearing points toward the sun, whereas Light.forward follows the light, so reverse it. Do not illuminate from below the horizon.
         sun.transform.rotation = Quaternion.Euler(Mathf.Max(WeatherClock.ElevationAt(lightPhase), 2f), WeatherClock.AzimuthAt(lightPhase) + 180f, 0f);
         sun.color = sunlight;
-        sun.intensity = look.Intensity * lowSun * daylight;
+        // Exposure is fixed, so lift light falling on the city under cloud like the eye adapts; the sky keeps its own colors.
+        float adaptation = Mathf.Pow(ClearIntensity / look.Intensity, AdaptationExponent);
+        sun.intensity = look.Intensity * lowSun * daylight * adaptation;
         NightLights.SetLevel(darkness);
         var shadows = !GraphicsConfig.SunShadows ? LightShadows.None : GraphicsConfig.SoftShadows ? LightShadows.Soft : LightShadows.Hard;
         if (sun.shadows != shadows) sun.shadows = shadows;
@@ -454,7 +458,7 @@ public sealed class WeatherController : MonoBehaviour
         // Explicitly provide SH for URP dynamic meshes to reflect overcast diffuse lighting without waiting for a sky rebake.
         // Skylight comes from the upper hemisphere and the ground returns only skylight from below: ambient light shows only in shadow,
         // where the surrounding ground is shaded too. A hemisphere of value S on upward faces evaluates to S(1+n.y)/2, which SH L0 and L1y represent exactly.
-        Color skylight = horizon.linear * Mathf.Lerp(0.28f, 0.48f, look.Coverage) + zenith.linear * 0.12f;
+        Color skylight = (horizon.linear * Mathf.Lerp(0.28f, 0.48f, look.Coverage) + zenith.linear * 0.12f) * adaptation;
         Color bounce = skylight * GroundAlbedo;
         var ambient = new SphericalHarmonicsL2();
         for (int c = 0; c < 3; c++)
