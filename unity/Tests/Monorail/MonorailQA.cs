@@ -39,6 +39,13 @@ public static class MonorailQA
         try
         {
             AssetDatabase.Refresh();
+            var leg = Vertices("Paths/p5/pillar_leg");
+            var beam = Vertices("Paths/p5/pillar_crossbeam");
+            Near(leg.Max(v => v.y), 0, "Portal leg top pivot");
+            Near(beam.Max(v => v.y), 0, "Portal beam top pivot");
+            Near(beam.Min(v => v.y), -.95f, "Portal beam depth");
+            Check(beam.Where(v => v.y == 0).Max(v => v.x) > 1.9f &&
+                  beam.Where(v => v.y == 0).Min(v => v.x) < -1.9f, "Portal seat spans both guideways");
             foreach (int id in new[] {501, 502})
             {
                 // The track component origin is spline + 0.12 m. Its top is spline + 1.2 m and its bottom is spline - 0.3 m (it does not sink into the ground even at ground level 0 m).
@@ -113,6 +120,8 @@ public static class MonorailQA
                 ModelPrefabGenerator.CreateWrapperPrefab(source, wrapper);
             }
             ModelPrefabGenerator.SyncAll();
+            foreach (string part in new[] {"pillar_leg", "pillar_crossbeam"})
+                Check(Resources.Load<GameObject>("Models/Paths/p5/" + part) != null, "Missing shared monorail portal " + part);
             foreach (string relative in new[] {"Paths/p501/track", "Paths/p502/platform", "Vehicles/24/0", "Vehicles/24/middle", "Vehicles/24/0_close", "Vehicles/24/middle_close"})
                 Check(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Models/" + relative + ".prefab") != null, "Missing generated prefab " + relative);
             File.WriteAllText(report, $"PASS monorail: {checks} checks, normal/close FBX, Unity mesh axes, guideway clearance and generated wrappers");

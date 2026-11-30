@@ -77,7 +77,7 @@ description: City Genesisの道路・線路パーツ3Dモデル(body/line/sidewa
 | 街路樹 | `tree` | `tree_spacing` |
 | 歩道の縁・中央分離帯の植え込みの帯 | `hedge` / `center_hedge` | `planter_type_allowed`(中央分離帯は `center_width` も) |
 | 高架にできる道路の柱 | `pillar` (+ `pillar_cap`) | `height_editable=true`, `pillar_spacing` |
-| 他パスをまたぐ門型橋脚 | `pillar_leg`（柱1本） / `pillar_crossbeam`（横梁） | 通常橋脚の干渉時に組み立てる。原点・伸縮方向・幅上限は `PortalPillar.cs` のコメント。現行は鉄道共通 `p4` に無印のみ |
+| 他パスをまたぐ門型橋脚 | `pillar_leg`（柱1本） / `pillar_crossbeam`（横梁） | 通常橋脚の干渉時に組み立てる。原点・伸縮方向・幅上限は `PortalPillar.cs` を参照。鉄道は `p4`、モノレールは `p5` に各タイプ共通の無印を置く |
 | **線路**: 軌道(レール+枕木) | `track` | `lanes` |
 | 分岐器のレールコネクタ | `rail` (無ければ `track` で代用) | — |
 | 電化(架線柱・門型梁) | `pole` / `beam` | `wire_spacing` |
