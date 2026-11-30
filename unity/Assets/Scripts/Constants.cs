@@ -253,6 +253,7 @@ public static class Constants
     public const float RAIL_JUNCTION_ANGLE_TOLERANCE_DEG = 0.1f;
     public const float RAIL_JUNCTION_PLANE_LENGTH = 20.0f;
     public const float RAIL_JUNCTION_PLANE_TOLERANCE = 0.01f;
+    public const float DEPOT_LINK_RADIUS = 20.0f;
     public const int VALUE_INIT = 0;
     public const int VALUE_EMPTY = 1;
     public const int VALUE_MAKING = 2;

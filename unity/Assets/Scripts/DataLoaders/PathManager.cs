@@ -434,6 +434,7 @@ public partial class PathManager : BaseApiDataManager
         RoadAdjacency.EndJoinProvider = GetRoadEndJoin;
         SuspensionBridgeGenerator.JointProvider = GetSuspensionJoints;
         TrackPath.ConnectedPathsProvider = GetTrackPathsAtNode;
+        RailYardBuildingMeshBuilder.NearbyLinkProvider = GetDepotNearbyLink;
         RoadRenderer.PreviewTrackSink = SetPreviewTracks;
         RoadMarkingRules.ConnectedPaths = GetPathsConnectedToNode;
         RoadMarkingRules.IsApproachEndpoint = (path, start, point) =>
@@ -458,6 +459,43 @@ public partial class PathManager : BaseApiDataManager
 
     private List<Vector3> GetPowerLineTrackPolyline(PathSummary path) => CalculatePathPoints(path,false);
     private List<TrackNeighborInfo> GetPowerLineTrackNeighbors(PathSummary path) => BuildAdjacentTrackNeighbors(path,false);
+
+    /// <summary>
+    /// Path a depot terminal links to without a spur: the nearest active path among variants whose rendering centerline
+    /// (same as the drawn track) lies within radius of the terminal. Null when an active path among variants is welded to the terminal.
+    /// </summary>
+    private RailYardBuildingMeshBuilder.NearbyLink GetDepotNearbyLink(int terminalNodeId, ICollection<int> variants, float radius)
+    {
+        NodeData node = GetNodeData(terminalNodeId);
+        if (node == null) return null;
+        foreach (PathSummary welded in GetPathsConnectedToNode(terminalNodeId))
+            if (welded.status == Constants.STATUS_ACTIVE && variants.Contains(welded.path_variant)) return null;
+        Vector3 terminal = node.GetAbsolutePosition();
+        PathSummary bestPath = null;
+        List<Vector3> bestPoints = null;
+        Vector3 bestClosest = default;
+        float bestDistance = radius * radius;
+        foreach (PathSummary path in GetPathsNearCircle(terminal, radius))
+        {
+            if (path.status != Constants.STATUS_ACTIVE || !variants.Contains(path.path_variant)) continue;
+            if (!TryGetPathPolyline(path.path_id, out List<Vector3> points)) continue;
+            for (int i = 1; i < points.Count; i++)
+            {
+                Vector3 closest = PolylineUtils.ClosestPointOnSegmentXZ(terminal, points[i - 1], points[i]);
+                float distance = Utils.XZDistanceSquared(closest, terminal);
+                if (distance > bestDistance) continue;
+                bestDistance = distance;
+                bestPath = path;
+                bestPoints = points;
+                bestClosest = closest;
+            }
+        }
+        if (bestPath == null) return null;
+        return new RailYardBuildingMeshBuilder.NearbyLink
+        {
+            Path = bestPath, Points = bestPoints, Closest = bestClosest, Revision = GetPathGeometryRevision(bestPath.path_id),
+        };
+    }
 
     private Vector3? GetFacilityTerminalPosition(int nodeId)
     {
@@ -494,6 +532,8 @@ public partial class PathManager : BaseApiDataManager
             RoadEquipmentGenerator.OverheadProvider = null;
         if (LrtPlatformParts.PolylineProvider == (Func<int, bool, List<Vector3>>)GetLrtPlatformPolyline)
             LrtPlatformParts.PolylineProvider = null;
+        if (RailYardBuildingMeshBuilder.NearbyLinkProvider == (Func<int, ICollection<int>, float, RailYardBuildingMeshBuilder.NearbyLink>)GetDepotNearbyLink)
+            RailYardBuildingMeshBuilder.NearbyLinkProvider = null;
         TerrainManager.OnTerrainTileReady -= OnTerrainTileReadyHandler;
 
         if (TrackAdjacency.NeighborProvider == (System.Func<PathSummary, List<TrackNeighborInfo>>)GetAdjacentTrackNeighbors)
@@ -3688,17 +3728,25 @@ public partial class PathManager : BaseApiDataManager
     }
 
     /// <summary>
-    /// After track registration, changes, or removal, notify depots if endpoint nodes are depot terminals.
-    /// Depot sidings become single or double track depending on the track count connecting to terminals
+    /// After path registration, changes, or removal, notify depots whose terminal lies within DEPOT_LINK_RADIUS of the path's plan bounds.
+    /// Depot sidings follow the tracks welded to the terminal (single or double) and the nearby path linked without a spur
     /// (BuildingManager.OnDepotTerminalPathsChanged; no rebuild when unchanged).
-    /// On removal, call after removing from pathsByNodeIndex.
+    /// On removal, call after removing from pathsByNodeIndex and before UnregisterPathCells (reads the plan bounds).
     /// </summary>
-    private static void NotifyDepotTerminals(PathSummary path)
+    private void NotifyDepotTerminals(PathSummary path)
     {
         BuildingManager buildings = BuildingManager.Instance;
-        if (!IsTrackTypePath(path) || buildings == null) return;
-        if (buildings.IsDepotTerminalNode(path.start_node_id)) buildings.OnDepotTerminalPathsChanged(path.start_node_id);
-        if (buildings.IsDepotTerminalNode(path.end_node_id)) buildings.OnDepotTerminalPathsChanged(path.end_node_id);
+        if (buildings == null || !pathPlanBoundsById.TryGetValue(path.path_id, out Rect bounds)) return;
+        foreach (int nodeId in buildings.GetDepotTerminalNodeIds())
+        {
+            NodeData node = GetNodeData(nodeId);
+            if (node == null) continue;
+            Vector3 terminal = node.GetAbsolutePosition();
+            float dx = Mathf.Max(Mathf.Max(bounds.xMin - terminal.x, terminal.x - bounds.xMax), 0f);
+            float dz = Mathf.Max(Mathf.Max(bounds.yMin - terminal.z, terminal.z - bounds.yMax), 0f);
+            if (dx * dx + dz * dz <= Constants.DEPOT_LINK_RADIUS * Constants.DEPOT_LINK_RADIUS)
+                buildings.OnDepotTerminalPathsChanged(nodeId);
+        }
     }
 
     /// <summary>

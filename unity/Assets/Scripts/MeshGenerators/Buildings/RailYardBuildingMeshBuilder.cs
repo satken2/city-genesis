@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Globalization;
 using GeneratedModels;
 
 /// <summary>
@@ -20,12 +21,17 @@ using GeneratedModels;
 ///
 /// Resolve terminal position from PathManager's node cache. If unloaded or in test scenes,
 /// fall back to backend initial placement (short-edge midpoint for rectangular parcels; otherwise midpoint of the edge farthest from frontage;
-/// front-edge midpoint for LRT depots).
+/// front-edge midpoint for depots linking to a nearby network, i.e. LRT).
 /// BuildingManager.OnTerminalNodeMoved regenerates this building after confirmed terminal movement.
 ///
 /// If one double-track path connects to the terminal (LRT dedicated track 431 or combined double track), draw the lead
 /// as double track with matching spacing. One track is the ladder lead; the other merges into it through a crossover. When connected tracks change,
 /// BuildingManager.OnDepotTerminalPathsChanged rebuilds this building.
+///
+/// Depots whose network also has non-track paths (LRT) link without a spur to the nearest running-network path within
+/// DEPOT_LINK_RADIUS of the terminal (backend transit_route.depot_nearby_link). While no running path is welded to the terminal,
+/// draw that link as tracks curving from the terminal leads into the path's nearest track. The judgment uses a slightly shorter
+/// radius and requires the path to be at grade, so a drawn link is always one the core counts.
 ///
 /// Plan placement on horizontal local Y=0; terrain conformity (isDynamic) raises each track/wire/post/stop/shed vertex
 /// to terrain elevation at its horizontal position (relative to center_point terrain elevation, preventing buried tracks on slopes).
@@ -79,6 +85,15 @@ public class RailYardBuildingMeshBuilder : IBuildingMeshGenerator
     /// <summary>Collider extrusion height (m), approximately overhead-wire post top.</summary>
     private const float COLLIDER_HEIGHT = 7f;
 
+    /// <summary>Shortfall of the drawn-link radius versus the core's DEPOT_LINK_RADIUS (m), absorbing centerline sampling differences.</summary>
+    private const float LINK_RADIUS_MARGIN = .5f;
+    /// <summary>Minimum run along the path of a link curve (m), keeping a plausible LRT radius when the terminal is close to the track.</summary>
+    private const float LINK_MIN_RUN = 12f;
+    /// <summary>Lift over the path surface (m), avoiding Z-fighting where the link overlaps the path's own track.</summary>
+    private const float LINK_SURFACE_LIFT = .005f;
+    /// <summary>Height tolerance (m) treating the path as at grade where it is nearest the terminal. Elevated/underground paths get no drawn link.</summary>
+    private const float LINK_GRADE_TOLERANCE = 1f;
+
     /// <summary>Rectangle angle tolerance (sin). Same as backend RECTANGLE_ANGLE_TOLERANCE (1°).</summary>
     private static readonly float RECTANGLE_ANGLE_TOLERANCE = Mathf.Sin(1f * Mathf.Deg2Rad);
 
@@ -98,9 +113,25 @@ public class RailYardBuildingMeshBuilder : IBuildingMeshGenerator
     /// <summary>Terminal/lead rendering determined by the depot's running network and connected tracks.</summary>
     private struct YardProfile
     {
-        public bool TerminalOnFrontage; // Initial terminal position is front-edge (vertex 0→1) midpoint.
-        public float LeadHalfSpacing;   // Half track-center spacing of double-track terminal leads. Zero for single track.
+        public bool LinksNearby;            // Links to a nearby path without a spur; initial terminal is the front-edge (vertex 0→1) midpoint.
+        public HashSet<int> RunningVariants; // Path variants of the running network.
+        public float LeadHalfSpacing;       // Half track-center spacing of double-track terminal leads. Zero for single track.
     }
+
+    /// <summary>Nearby path a terminal links to without a spur. Points are the rendering centerline (world); Closest is its point nearest the terminal.</summary>
+    public sealed class NearbyLink
+    {
+        public PathSummary Path;
+        public List<Vector3> Points;
+        public Vector3 Closest;
+        public long Revision;
+    }
+
+    /// <summary>
+    /// (terminal node ID, running variants, radius) → nearest active path among the variants within the radius, or null.
+    /// Null also when an active path among the variants is welded to the terminal. Supplied by PathManager.
+    /// </summary>
+    public static System.Func<int, ICollection<int>, float, NearbyLink> NearbyLinkProvider;
 
     public BuildingMeshResult Generate(BuildingSummary buildingData, bool isDynamic = false)
     {
@@ -130,7 +161,7 @@ public class RailYardBuildingMeshBuilder : IBuildingMeshGenerator
 
         // Terminal local XZ (fallback mimics backend initial placement when unloaded).
         YardProfile profile = ResolveProfile(buildingData);
-        Vector2 nodeLocal = ResolveTerminalNodeLocal(buildingData, centerPointWorld, footprint, siteRing, profile.TerminalOnFrontage);
+        Vector2 nodeLocal = ResolveTerminalNodeLocal(buildingData, centerPointWorld, footprint, siteRing, profile.LinksNearby);
 
         // Local basis: U=track direction toward initial site connection edge; V=left perpendicular.
         Vector2 centroid = Vector2.zero;
@@ -141,7 +172,7 @@ public class RailYardBuildingMeshBuilder : IBuildingMeshGenerator
         centroid /= footprint.Length;
 
         // Use initial connection edge as direction reference so lateral terminal moves do not rotate all tracks.
-        Vector2 u2 = ResolveTerminalNodeLocal(null, centerPointWorld, footprint, siteRing, profile.TerminalOnFrontage) - centroid;
+        Vector2 u2 = ResolveTerminalNodeLocal(null, centerPointWorld, footprint, siteRing, profile.LinksNearby) - centroid;
         if (u2.sqrMagnitude < 1e-4f)
         {
             // Degenerate terminal-at-centroid case: use front-edge (vertex 0→1) normal.
@@ -264,6 +295,7 @@ public class RailYardBuildingMeshBuilder : IBuildingMeshGenerator
         }
         // Bend the second double-track lead directly from the terminal, merging through a crossover.
         float secondMergeU = float.NaN;
+        var leadEnds = new List<(Vector2 end, int side)> { (trunkNode, -1), (trunkNode, 1) };
         if (profile.LeadHalfSpacing > 0f
             && TryPlanSecondLead(uv, rows, nodeUV, trunkNode, out Vector2 secondEnd, out Vector2 secondMerge))
         {
@@ -272,6 +304,19 @@ public class RailYardBuildingMeshBuilder : IBuildingMeshGenerator
                 trackMesh, trackMats, wireMesh, wireMats, tileLength, tileMinZ, wireMinZ,
                 ToLocal3, ToDir3, combineInstances, materials, temporaryMeshes, true);
             secondMergeU = secondMerge.x;
+            leadEnds[1] = (secondEnd, 1);
+        }
+
+        NearbyLink link = ResolveNearbyLink(buildingData, profile);
+        if (link != null)
+        {
+            Vector2 ToUV(Vector3 world)
+            {
+                Vector2 d = new Vector2(world.x - centerPointWorld.x, world.z - centerPointWorld.z) - centroid;
+                return new Vector2(Vector2.Dot(d, u2), Vector2.Dot(d, v2));
+            }
+            PlaceNearbyLink(link, link.Points.ConvertAll(p => ToUV(p)), leadEnds, p => ToUV(p + centerPointWorld),
+                trackMesh, trackMats, wireMesh, wireMats, ToLocal3, ToDir3, combineInstances, materials, temporaryMeshes);
         }
 
         // --- 3. Maintenance shed: cover dead ends of first two tracks (only with sufficient straight-zone length) ---
@@ -567,8 +612,8 @@ public class RailYardBuildingMeshBuilder : IBuildingMeshGenerator
 
     /// <summary>
     /// Derive terminal placement/lead rendering. Terminal position follows the running network of line types using
-    /// the depot's vehicle goods (agent_master.supply). Networks running both weld-requiring tracks and streets (LRT) use front-edge terminals
-    /// (same test as backend transit_route.depot_terminal_on_frontage).
+    /// the depot's vehicle goods (agent_master.supply). Networks with any non-track path (LRT) link to a nearby path and use front-edge terminals
+    /// (same test as backend transit_route.depot_links_nearby).
     /// If connected track paths have at least two tracks, leads are double track with matching spacing
     /// (network alone is insufficient because single/double tracks coexist). With no connected tracks (unconnected/unloaded),
     /// draw using the network's minimum track count (single if available; double for LRT networks with double tracks only).
@@ -581,7 +626,8 @@ public class RailYardBuildingMeshBuilder : IBuildingMeshGenerator
         if (store == null || !store.GetAgentMasterDictionary().TryGetValue(building.variant, out var agent) || agent.supply == null)
             return profile;
         var paths = store.GetPathMasterDictionary();
-        bool guided = false, road = false;
+        var running = new HashSet<int>();
+        bool linksNearby = false;
         float networkLead = float.MaxValue;
         foreach (var transit in store.GetTransitMasterDictionary().Values)
         {
@@ -593,24 +639,153 @@ public class RailYardBuildingMeshBuilder : IBuildingMeshGenerator
                 {
                     if (!paths.TryGetValue(variant, out PathMasterItem path)) continue;
                     bool track = TrackIntersectionMeshGenerator.IsTrackType(path.type);
-                    guided |= track;
-                    road |= path.type == Constants.PATH_STREET || path.type == Constants.PATH_WALKWAY;
+                    running.Add(variant);
+                    linksNearby |= !track;
                     if (track) networkLead = Mathf.Min(networkLead, LeadHalfSpacing(path.width, path.lanes ?? 1, path.center_width ?? 0f));
                 }
             }
         }
-        profile.TerminalOnFrontage = guided && road;
+        profile.LinksNearby = linksNearby;
+        profile.RunningVariants = running;
         profile.LeadHalfSpacing = ConnectedLeadHalfSpacing(building) ?? (networkLead < float.MaxValue ? networkLead : 0f);
         return profile;
     }
 
     /// <summary>
-    /// Lead half track-center spacing (zero for single track). Connected-track changes affect appearance without changing building version,
-    /// so BuildingManager includes this in the reuse key.
+    /// Lead half track-center spacing (zero for single track) and the nearby link's path and centerline revision.
+    /// Connected/nearby path changes affect appearance without changing building version, so BuildingManager includes this in the reuse key.
     /// </summary>
-    public static float ResolveLeadHalfSpacing(BuildingSummary building)
+    public static string ResolveLeadKey(BuildingSummary building)
     {
-        return ResolveProfile(building).LeadHalfSpacing;
+        YardProfile profile = ResolveProfile(building);
+        string spacing = profile.LeadHalfSpacing.ToString("R", CultureInfo.InvariantCulture);
+        NearbyLink link = ResolveNearbyLink(building, profile);
+        if (link == null) return spacing;
+        return string.Concat(spacing, "/", link.Path.path_id.ToString(CultureInfo.InvariantCulture), ":",
+            link.Revision.ToString(CultureInfo.InvariantCulture));
+    }
+
+    /// <summary>Nearby path to draw a link to, or null (spur welded, nothing within the radius, or the path is not at grade there).</summary>
+    private static NearbyLink ResolveNearbyLink(BuildingSummary building, YardProfile profile)
+    {
+        if (!profile.LinksNearby || NearbyLinkProvider == null || building.depot_node_id <= 0) return null;
+        NearbyLink link = NearbyLinkProvider(building.depot_node_id, profile.RunningVariants,
+            Constants.DEPOT_LINK_RADIUS - LINK_RADIUS_MARGIN);
+        if (link == null) return null;
+        float grade = Utils.GetGroundHeight(new Vector3(link.Closest.x, 1000f, link.Closest.z)) + RoadPartHeights.ROAD_SPLINE_OFFSET;
+        return Mathf.Abs(link.Closest.y - grade) <= LINK_GRADE_TOLERANCE ? link : null;
+    }
+
+    /// <summary>
+    /// Draw link tracks from the terminal leads into the link path's nearest track, in UV coordinates (line = path centerline).
+    /// Each lead curves toward its own side along the path (a single lead both ways), meeting the track tangentially
+    /// at least LINK_MIN_RUN along the path. Embedded tracks use the path's lrt_track/lrt_wire; dedicated tracks continue the yard parts.
+    /// Within the path width the link sits on the path surface (carriageway or sidewalk top); outside it stays on the ground.
+    /// </summary>
+    private static void PlaceNearbyLink(NearbyLink link, List<Vector2> line, List<(Vector2 end, int side)> leadEnds,
+        System.Func<Vector3, Vector2> localToUV, Mesh yardTrack, Material[] yardTrackMats, Mesh yardWire, Material[] yardWireMats,
+        System.Func<Vector2, Vector3> toLocal3, System.Func<Vector2, Vector3> toDir3,
+        List<CombineInstance> combineInstances, List<Material> materials, List<Mesh> temporaryMeshes)
+    {
+        if (line.Count < 2) return;
+        PathSummary path = link.Path;
+        bool embedded = LrtRoadParts.IsEmbedded(path.path_variant);
+        Mesh track = yardTrack, wire = yardWire;
+        Material[] trackMats = yardTrackMats, wireMats = yardWireMats;
+        if (embedded)
+        {
+            string folder = PathParts.Folder(path);
+            track = LoadPathPartMesh(folder + "/lrt_track", out trackMats, temporaryMeshes);
+            wire = (MasterDataStore.Instance?.GetPathMaster(path.path_variant)?.wire_spacing ?? 0) > 0
+                ? LoadPathPartMesh(folder + "/lrt_wire", out wireMats, temporaryMeshes) : null;
+            if (track == null) return;
+        }
+        float tileLength = Mathf.Max(track.bounds.size.z, 0.5f);
+
+        RoadPath.GetPathMasterParams(path, out float width, out float sidewalk, out _, out _, out _, out _, out _, out _, out _, out _, out _);
+        float half = width * .5f;
+        float carriage = embedded ? half - sidewalk : half;
+        float surface = RoadPartHeights.ROAD_SPLINE_OFFSET + LINK_SURFACE_LIFT
+            + (embedded ? RoadPartHeights.BODY_ABOVE_SPLINE : RoadPartHeights.TRACK_ABOVE_SPLINE);
+        float walk = embedded
+            ? RoadPartHeights.ROAD_SPLINE_OFFSET + LINK_SURFACE_LIFT + RoadEquipmentGenerator.SurfaceHeight(path, "sidewalk") : surface;
+        float Lift(Vector3 local)
+        {
+            float distance = ProjectOnPolyline(line, localToUV(local), out _, out _);
+            return distance > half ? 0f : distance > carriage ? walk : surface;
+        }
+
+        List<float> laterals = LrtRoadParts.TrackLaterals(path);
+        foreach (var (start, side) in leadEnds)
+        {
+            ProjectOnPolyline(line, start, out int segment, out Vector2 closest);
+            Vector2 tangent = (line[segment + 1] - line[segment]).normalized;
+            float offset = Vector2.Dot(start - closest, new Vector2(tangent.y, -tangent.x));
+            float lateral = laterals[0];
+            foreach (float candidate in laterals)
+                if (Mathf.Abs(offset - candidate) < Mathf.Abs(offset - lateral)) lateral = candidate;
+            // UV +V is the lead's left; side -1 turns toward -V.
+            int sign = Mathf.Abs(tangent.y) < 1e-3f ? side : tangent.y * side > 0f ? 1 : -1;
+            float approach = Mathf.Abs(offset - lateral);
+            float run = Mathf.Max(approach, LINK_MIN_RUN);
+            Vector2 center = WalkPolyline(line, segment, closest, run, sign, out Vector2 endTangent);
+            Vector2 end = center + new Vector2(endTangent.y, -endTangent.x) * lateral;
+            PlaceTilesAlongBezier(start, start + Vector2.right * (approach * .55f), end - endTangent * (sign * run * .55f), end,
+                track, trackMats, wire, wireMats, tileLength, track.bounds.min.z, wire != null ? wire.bounds.min.z : 0f,
+                toLocal3, toDir3, combineInstances, materials, temporaryMeshes, false, Lift);
+        }
+    }
+
+    /// <summary>Distance from point to the polyline, with the nearest segment index and point.</summary>
+    private static float ProjectOnPolyline(List<Vector2> line, Vector2 point, out int segment, out Vector2 closest)
+    {
+        segment = 0;
+        closest = line[0];
+        float best = float.MaxValue;
+        for (int i = 0; i + 1 < line.Count; i++)
+        {
+            Vector2 candidate = PolylineUtils.ClosestPointOnSegment(point, line[i], line[i + 1]);
+            float distance = (candidate - point).sqrMagnitude;
+            if (distance >= best) continue;
+            best = distance;
+            segment = i;
+            closest = candidate;
+        }
+        return Mathf.Sqrt(best);
+    }
+
+    /// <summary>
+    /// Point reached by moving distance along the polyline from a point on segment, forward (sign=1) or backward (-1),
+    /// and the start→end direction of the segment it lands on. Stops at the polyline ends.
+    /// </summary>
+    private static Vector2 WalkPolyline(List<Vector2> line, int segment, Vector2 from, float distance, int sign, out Vector2 tangent)
+    {
+        Vector2 point = from;
+        tangent = (line[segment + 1] - line[segment]).normalized;
+        for (int i = segment; i >= 0 && i + 1 < line.Count; i += sign)
+        {
+            Vector2 a = line[i], b = line[i + 1];
+            if ((b - a).sqrMagnitude > 1e-8f) tangent = (b - a).normalized;
+            Vector2 target = sign > 0 ? b : a;
+            float remaining = Vector2.Distance(point, target);
+            if (distance <= remaining) return point + tangent * (sign * distance);
+            distance -= remaining;
+            point = target;
+        }
+        return point;
+    }
+
+    /// <summary>Path part prefab as a combined mesh with pooled road materials (same materials as the path's own parts). Null if absent.</summary>
+    private static Mesh LoadPathPartMesh(string resourcePath, out Material[] partMaterials, List<Mesh> temporaryMeshes)
+    {
+        partMaterials = null;
+        GameObject prefab = ModelManager.Instance?.GetModel(resourcePath, true);
+        if (prefab == null) return null;
+        Mesh mesh = BuildingMeshUtils.CombineModuleMeshes(prefab, out partMaterials);
+        if (mesh == null) return null;
+        temporaryMeshes.Add(mesh);
+        for (int i = 0; i < partMaterials.Length; i++) partMaterials[i] = RoadPath.GetOrCreateRoadMaterial(partMaterials[i]);
+        return mesh;
     }
 
     /// <summary>Lead half-spacing determined by connected track paths. Null if none connect.</summary>
@@ -753,13 +928,16 @@ public class RailYardBuildingMeshBuilder : IBuildingMeshGenerator
         return nearest<float.MaxValue ? node+direction*nearest : node;
     }
 
-    /// <summary>Bend tile vertices along arc length. Neighboring tile boundaries use identical positions/tangents.</summary>
+    /// <summary>
+    /// Bend tile vertices along arc length. Neighboring tile boundaries use identical positions/tangents.
+    /// lift adds height by each bent vertex's local position.
+    /// </summary>
     private static void PlaceTilesAlongBezier(Vector2 p0, Vector2 p1, Vector2 p2, Vector2 p3,
         Mesh trackMesh, Material[] trackMats, Mesh wireMesh, Material[] wireMats,
         float tileLength, float tileMinZ, float wireMinZ,
         System.Func<Vector2, Vector3> toLocal3, System.Func<Vector2, Vector3> toDir3,
         List<CombineInstance> combineInstances, List<Material> materials, List<Mesh> temporaryMeshes,
-        bool joinsTrack)
+        bool joinsTrack, System.Func<Vector3, float> lift = null)
     {
         const int samples = 96;
         float[] lengths = new float[samples + 1];
@@ -795,6 +973,7 @@ public class RailYardBuildingMeshBuilder : IBuildingMeshGenerator
                     + 6f * (1f - t) * t * (p2 - p1) + 3f * t * t * (p3 - p2);
                 Vector3 right = Vector3.Cross(Vector3.up, toDir3(tangent));
                 vertices[v] = toLocal3(at) + right * local.x + Vector3.up * local.y;
+                if (lift != null) vertices[v].y += lift(vertices[v]);
             }
             mesh.vertices = vertices;
             // Trim at target support-material outer edge, joining branch track bed/sleepers without gaps.
