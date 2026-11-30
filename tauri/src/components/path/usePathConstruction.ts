@@ -73,6 +73,7 @@ import {
   PATH_GRID_BUILD_MAX_DIVISIONS,
   PATH_STATION_HOUSE,
   PATH_TRACK,
+  PATH_VARIANT_ROPEWAY,
   PLATFORM_SIDE_OUTSIDE,
   TRAFFIC_HAND_LEFT,
 } from "../../constants";
@@ -500,6 +501,8 @@ export function usePathConstruction(
   const selectVariant = useCallback((variantId: number) => {
     setSelectedVariant(variantId);
     const variantData = masterData?.paths?.[variantId];
+    const initialHeight = pathId == null && variantId === PATH_VARIANT_ROPEWAY ? 6 : 0;
+    setHeight(initialHeight);
     // Apply defaults only when selecting a type for new construction. Preserve continuous-placement choices and saved existing-path values.
     const initialPassageMode = pathId == null && variantData?.type === PATH_STATION_HOUSE
       ? variantData.default_passage_mode ?? "elevated" : passageMode;
@@ -512,6 +515,7 @@ export function usePathConstruction(
       path_type: variantData?.type ?? null,
       path_variant: variantId,
       path_id: pathId ?? null,
+      initial_height: initialHeight,
       // Initial station platform side, passed when initializing Unity placement.
       // The effect below subsequently applies changes through edit_path:change_platform_side.
       // For variants without side selection, pass the same outside default used when platform_side is omitted.
