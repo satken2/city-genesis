@@ -94,7 +94,7 @@ export function Cockpit() {
   const { visible, apiBaseUrl, isLocked, populationLimitReached, cityName, currentDate, epochExecuting, playMode,
     epochTemperature, epochPrecipitation, epochSunlight, epochWindSpeed, scheduledWorks, pendingWorks } = useHudSession();
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
-  const { weather, failed: weatherFailed, select: selectWeather } = useWeather(visible, scenarioMode);
+  const { weather, failed: weatherFailed, select: selectWeather } = useWeather(visible);
   const mode = useHudMode();
   const panelRef = useRef<HTMLDivElement | null>(null);
   // Used to show the prop type name in the bulldozer deletion confirmation.
@@ -457,7 +457,7 @@ export function Cockpit() {
           <ScoreMiniMeter apiBaseUrl={apiBaseUrl} onOpen={() => void openRegisteredWindow("achievements")} />
           <div className="cockpit-date-weather" data-guide="hud.date">
             <span className="cockpit-date">{formattedDate}</span>
-            <WeatherStatus weather={weather} editable={scenarioMode} failed={weatherFailed} onSelect={selectWeather} />
+            <WeatherStatus weather={weather} failed={weatherFailed} onSelect={selectWeather} />
           </div>
           <BudgetMiniMeter
             apiBaseUrl={apiBaseUrl}

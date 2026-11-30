@@ -16,7 +16,7 @@ Saved climate contains monthly weather proportions, average temperatures, precip
 
 ## Weather selection
 
-Scenario creation mode allows cockpit weather selection and locking. The UI sends a weather ID through `weather:set`, with `null` releasing the lock. On changes and `weather:query`, Unity returns current weather and candidate proportions through `weather:state` ([IPC](../programs/ipc.md)). Unity owns candidates and probabilities; the UI performs no selection draw.
+The cockpit allows weather selection and locking in any play mode, because weather does not affect the simulation. The UI sends a weather ID through `weather:set`, with `null` releasing the lock. On changes and `weather:query`, Unity returns current weather and candidate proportions through `weather:state` ([IPC](../programs/ipc.md)). Unity owns candidates and probabilities; the UI performs no selection draw.
 
 ## Rendering
 

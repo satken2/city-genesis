@@ -11,9 +11,8 @@ const icons: Record<string, string> = {
 };
 
 /** Keep names and automatic-selection state in tooltips/menus so weather names or language do not change the persistent display width. */
-export function WeatherStatus({ weather, editable, failed, onSelect }: {
+export function WeatherStatus({ weather, failed, onSelect }: {
   weather: WeatherState | null;
-  editable: boolean;
   failed: boolean;
   onSelect: (id: string | null) => Promise<void>;
 }) {
@@ -22,11 +21,11 @@ export function WeatherStatus({ weather, editable, failed, onSelect }: {
   const name = (id: string) => `${icons[id] ?? "-"} ${t(`weather.names.${id}`, { defaultValue: t("weather.unknown") })}`;
   const label = weather ? name(weather.id) : t("weather.loading");
   const icon = weather ? icons[weather.id] ?? "-" : "-";
-  const currentLabel = weather && editable && !weather.locked ? t("weather.automatic", { weather: label }) : label;
+  const currentLabel = weather && !weather.locked ? t("weather.automatic", { weather: label }) : label;
   const title = failed ? `${currentLabel}\n${t("weather.failed")}` : currentLabel;
 
   useEffect(() => {
-    if (!editable || !weather) return;
+    if (!weather) return;
     let disposed = false;
     let created: Menu | undefined;
     // Open choices outside the WebView. The browser version uses the same API replacement to display outside the iframe.
@@ -50,9 +49,7 @@ export function WeatherStatus({ weather, editable, failed, onSelect }: {
       setMenu(null);
       void created?.close().catch(console.error);
     };
-  }, [editable, weather, onSelect, t]);
-
-  if (!editable) return <span className="cockpit-weather" role="img" aria-label={currentLabel} title={title}>{icon}</span>;
+  }, [weather, onSelect, t]);
 
   return <button
     type="button"

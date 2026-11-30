@@ -1,12 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
 import { IPC_EVENT_WEATHER_STATE, queryWeather, setWeather, type WeatherState } from "../../utils/ipc";
 import { AmbienceVolumeSync } from "../../utils/weatherAudio";
 
-export function useWeather(visible: boolean, scenarioMode: boolean) {
+export function useWeather(visible: boolean) {
   const [weather, updateWeather] = useState<WeatherState | null>(null);
   const [failed, setFailed] = useState(false);
-  const previousScenarioMode = useRef(scenarioMode);
 
   useEffect(() => {
     const sound = new AmbienceVolumeSync();
@@ -31,17 +30,11 @@ export function useWeather(visible: boolean, scenarioMode: boolean) {
     return () => { disposed = true; unlisten?.(); };
   }, [visible]);
 
-  useEffect(() => {
-    if (previousScenarioMode.current && !scenarioMode && visible)
-      void setWeather(null).catch(() => setFailed(true));
-    previousScenarioMode.current = scenarioMode;
-  }, [scenarioMode, visible]);
-
   const select = useCallback(async (id: string | null) => {
-    if (!scenarioMode || !visible) return;
+    if (!visible) return;
     setFailed(false);
     try { await setWeather(id); } catch { setFailed(true); }
-  }, [scenarioMode, visible]);
+  }, [visible]);
 
   return { weather, failed, select };
 }
