@@ -248,6 +248,7 @@ export const RAIL_JUNCTION_POSITION_TOLERANCE: number = 0.05;
 export const RAIL_JUNCTION_ANGLE_TOLERANCE_DEG: number = 0.1;
 export const RAIL_JUNCTION_PLANE_LENGTH: number = 20.0;
 export const RAIL_JUNCTION_PLANE_TOLERANCE: number = 0.01;
+export const DEPOT_LINK_RADIUS: number = 20.0;
 export const VALUE_INIT: number = 0;
 export const VALUE_EMPTY: number = 1;
 export const VALUE_MAKING: number = 2;

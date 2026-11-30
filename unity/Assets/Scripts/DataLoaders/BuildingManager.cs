@@ -1804,11 +1804,11 @@ public class BuildingManager : BaseApiDataManager
 
     /// <summary>
     /// Render object reuse key. Distinguishes geometry, appearance, status, sub-buildings, parcel, geometry revision, render LOD, underlying terrain revision, reclaimed land revision (port detail only), and
-    /// siding track spacing (depot detail only); version-only changes leave it unchanged.
+    /// siding track spacing and nearby link (depot detail only); version-only changes leave it unchanged.
     /// Identical data always produces the same key (tests calculate and compare keys externally).
     /// Mix in <see cref="ReclaimedLandStore.ContentVersion"/> for port detail because quay geometry and placement depend on whether the parcel faces a reclaimed land quay.
     /// Far ports and non-port buildings do not depend on reclaimed land, so use "-" (avoiding rebuilds on each reclamation).
-    /// Depot sidings switch between single and double track according to the track count connecting to the terminal (distant boxes remain unchanged).
+    /// Depot sidings switch between single and double track according to the track count connecting to the terminal, and draw the link to a nearby path (distant boxes remain unchanged).
     /// </summary>
     private string BuildingRenderKey(BuildingSummary data, DrawLod lod)
     {
@@ -1820,7 +1820,7 @@ public class BuildingManager : BaseApiDataManager
         string reclaimed = modelType == Constants.MODEL_PORT && lod != DrawLod.Far
             ? ReclaimedLandStore.ContentVersion.ToString(CultureInfo.InvariantCulture) : "-";
         string yardLead = modelType == Constants.MODEL_RAIL_YARD && lod != DrawLod.Far
-            ? RailYardBuildingMeshBuilder.ResolveLeadHalfSpacing(data).ToString("R", CultureInfo.InvariantCulture) : "-";
+            ? RailYardBuildingMeshBuilder.ResolveLeadKey(data) : "-";
         return string.Concat(new[]
         {
             data.agent_id.ToString(CultureInfo.InvariantCulture), ":", buildingShapeKeys.GetValue(data, createBuildingShapeKey), ":",
@@ -2180,6 +2180,12 @@ public class BuildingManager : BaseApiDataManager
         return nodeId > 0 && buildingIdByDepotNodeId.ContainsKey(nodeId);
     }
 
+    /// <summary>Depot terminal node IDs of loaded facilities, copied because rebuilding may change the index.</summary>
+    public List<int> GetDepotTerminalNodeIds()
+    {
+        return new List<int>(buildingIdByDepotNodeId.Keys);
+    }
+
     /// <summary>
     /// Called after terminal node movement is committed (PATCH /nodes/{id} succeeds).
     /// Depots (MODEL_RAIL_YARD) build internal tracks from the terminal position,
@@ -2203,8 +2209,9 @@ public class BuildingManager : BaseApiDataManager
     }
 
     /// <summary>
-    /// Called by PathManager when tracks connecting to a depot terminal (depot_node_id) are added, changed, or removed.
-    /// Depot (MODEL_RAIL_YARD) sidings are single or double track depending on the track count connecting to the terminal.
+    /// Called by PathManager when paths within DEPOT_LINK_RADIUS of a depot terminal (depot_node_id) are added, changed, or removed.
+    /// Depot (MODEL_RAIL_YARD) sidings are single or double track depending on the track count connecting to the terminal,
+    /// and draw the link to the nearby path when no spur is welded.
     /// The building version is unchanged, so rebuild visible detail objects only when their reuse key changes.
     /// Parked or ungenerated depots include sidings in their reuse key and take the new shape on next generation.
     /// </summary>
