@@ -73,7 +73,7 @@
         "title": "Låt staden växa av sig själv",
         "run": "Låt först tiden gå. Tryck på ”Start” i cockpiten en enda gång.",
         "result": "Tiden har gått. Stäng resultatfönstret när du har tittat på resultatet.",
-        "proposal": "När färre än 10 % av de bebyggbara tomterna är lediga föreslår staden i slutet av en omgång att vägnätet byggs ut. På kartan är linjerna nya vägar och rutorna de tomter som skapas när vägarna är färdiga. Kontrollera den beräknade kostnaden och tryck sedan på ”OK” för att godkänna förslaget.",
+        "proposal": "När de lediga tomterna börjar ta slut föreslår staden i slutet av en omgång att vägnätet byggs ut. På kartan är linjerna nya vägar och rutorna de tomter som skapas när vägarna är färdiga. Kontrollera den beräknade kostnaden och tryck sedan på ”OK” för att godkänna förslaget.",
         "explain": "Godkända vägar får statusen ”Bygge planerat”. När de är färdiga skapas tomter längs dem, och invånare och företag börjar uppföra byggnader. Du behöver inte vänta på ett förslag: du kan också måla ett område med ”Automatisk stadsutveckling” i ikonpanelen för att bygga ut staden. Nu ska du bygga en väg med egna händer. Tryck på ”Nästa”."
       },
       "step10": {

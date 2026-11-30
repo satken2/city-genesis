@@ -73,7 +73,7 @@
         "title": "Şehir kendi kendine büyüsün",
         "run": "Önce zamanı ilerletelim. Kokpitteki “Başlat” düğmesine bir kez basarak zamanı yalnızca bir kez ilerletin.",
         "result": "Zaman ilerledi. Sonuçları inceledikten sonra sonuç penceresini kapatın.",
-        "proposal": "İnşa edilebilir boş parsellerin oranı %10’un altına düşünce şehir, bir turun sonunda yol ağını genişletmeyi önerir. Haritadaki çizgiler yeni yollar, kareler ise yollar tamamlandığında oluşacak parsellerdir. Tahmini maliyeti kontrol edin ve öneriyi onaylamak için “Tamam” düğmesine basın.",
+        "proposal": "Boş parseller azalınca şehir, bir turun sonunda yol ağını genişletmeyi önerir. Haritadaki çizgiler yeni yollar, kareler ise yollar tamamlandığında oluşacak parsellerdir. Tahmini maliyeti kontrol edin ve öneriyi onaylamak için “Tamam” düğmesine basın.",
         "explain": "Onaylanan yollar “İnşaat planlandı” durumuna geçer. Tamamlandıklarında boylarınca parseller oluşur ve sakinler ile şirketler bina yapmaya başlar. Öneriyi beklemeniz gerekmez: Simge panelindeki “Otomatik şehir geliştirme” ile bir alanı boyayarak da şehri genişletebilirsiniz. Şimdi kendi elinizle bir yol yapalım. “İleri” düğmesine basın."
       },
       "step10": {

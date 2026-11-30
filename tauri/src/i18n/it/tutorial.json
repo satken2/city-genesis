@@ -73,7 +73,7 @@
         "title": "Lascia che la città cresca da sola",
         "run": "Per prima cosa facciamo avanzare il tempo. Premi una sola volta “Avvia” nel cockpit.",
         "result": "Il tempo è avanzato. Dopo aver controllato i risultati, chiudi la finestra dei risultati.",
-        "proposal": "Quando i lotti edificabili liberi scendono sotto il 10%, alla fine di un turno la città propone di ampliare la rete stradale. Sulla mappa le linee sono le nuove strade e i quadrati sono i lotti che nasceranno al completamento delle strade. Controlla il costo stimato, poi premi “OK” per approvare la proposta.",
+        "proposal": "Quando i lotti liberi scarseggiano, alla fine di un turno la città propone di ampliare la rete stradale. Sulla mappa le linee sono le nuove strade e i quadrati sono i lotti che nasceranno al completamento delle strade. Controlla il costo stimato, poi premi “OK” per approvare la proposta.",
         "explain": "Le strade approvate passano a “Costruzione pianificata”. Una volta completate, lungo di esse nascono lotti e residenti e aziende iniziano a costruire edifici. Non serve aspettare una proposta: puoi anche dipingere un’area con “Sviluppo automatico della città” nel pannello delle icone per espandere la città. Ora costruiamo una strada con le tue mani. Premi “Avanti”."
       },
       "step10": {

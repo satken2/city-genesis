@@ -73,7 +73,7 @@
         "title": "Deja que la ciudad crezca sola",
         "run": "Primero, hagamos avanzar el tiempo. Pulsa «Iniciar» en el panel de mando para avanzar el tiempo una sola vez.",
         "result": "El tiempo avanzó. Después de revisar los resultados, cierra la ventana de resultados.",
-        "proposal": "Cuando quedan menos del 10 % de parcelas libres donde se puede construir, la ciudad propone ampliar la red vial al final de un turno. En el mapa, las líneas son calles nuevas y los cuadros son las parcelas que se crearán cuando se terminen las calles. Revisa el costo estimado y pulsa «Aceptar» para aprobar la propuesta.",
+        "proposal": "Cuando quedan pocas parcelas libres, la ciudad propone ampliar la red vial al final de un turno. En el mapa, las líneas son calles nuevas y los cuadros son las parcelas que se crearán cuando se terminen las calles. Revisa el costo estimado y pulsa «Aceptar» para aprobar la propuesta.",
         "explain": "Las calles aprobadas pasan a «Construcción planeada». Al terminarse, aparecen parcelas a lo largo de ellas, y los residentes y las empresas empiezan a levantar edificios. No hace falta esperar una propuesta: también puedes pintar una zona con «Desarrollo urbano automático» en el panel de iconos para ampliar la ciudad. Ahora, construyamos una calle con tus propias manos. Pulsa «Siguiente»."
       },
       "step10": {

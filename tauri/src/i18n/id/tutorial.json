@@ -73,7 +73,7 @@
         "title": "Biarkan kota berkembang sendiri",
         "run": "Pertama, mari majukan waktu. Tekan “Mulai” di kokpit satu kali saja.",
         "result": "Waktu sudah maju. Setelah memeriksa hasilnya, tutup jendela hasil.",
-        "proposal": "Jika kavling kosong yang bisa dibangun tinggal kurang dari 10%, kota akan mengusulkan perluasan jaringan jalan di akhir giliran. Di peta, garis adalah jalan baru dan kotak adalah kavling yang terbentuk saat jalan selesai. Periksa perkiraan biayanya, lalu tekan “OK” untuk menyetujui usulan.",
+        "proposal": "Jika kavling kosong tinggal sedikit, kota akan mengusulkan perluasan jaringan jalan di akhir giliran. Di peta, garis adalah jalan baru dan kotak adalah kavling yang terbentuk saat jalan selesai. Periksa perkiraan biayanya, lalu tekan “OK” untuk menyetujui usulan.",
         "explain": "Jalan yang disetujui berstatus “Pembangunan direncanakan”. Setelah selesai, kavling terbentuk di sepanjang jalan, lalu warga dan perusahaan mulai mendirikan bangunan. Kamu tidak perlu menunggu usulan: kamu juga bisa mewarnai area dengan “Pengembangan kota otomatis” di panel ikon untuk memperluas kota. Berikutnya, mari membangun jalan dengan tanganmu sendiri. Tekan “Berikutnya”."
       },
       "step10": {

@@ -73,7 +73,7 @@
         "title": "La byen vokse av seg selv",
         "run": "La først tiden gå. Trykk på «Start» i cockpiten én gang.",
         "result": "Tiden har gått. Lukk resultatvinduet når du har sett på resultatet.",
-        "proposal": "Når færre enn 10 % av parsellene du kan bygge på er ledige, foreslår byen ved slutten av en runde å bygge ut veinettet. På kartet er linjene nye veier og rutene parsellene som lages når veiene er ferdige. Sjekk den beregnede kostnaden, og trykk deretter på «OK» for å godkjenne forslaget.",
+        "proposal": "Når det blir få ledige parseller, foreslår byen ved slutten av en runde å bygge ut veinettet. På kartet er linjene nye veier og rutene parsellene som lages når veiene er ferdige. Sjekk den beregnede kostnaden, og trykk deretter på «OK» for å godkjenne forslaget.",
         "explain": "Godkjente veier får statusen «Bygging planlagt». Når de er ferdige, lages det parseller langs dem, og innbyggere og bedrifter begynner å sette opp bygninger. Du trenger ikke vente på et forslag: Du kan også male et område med «Automatisk byutvikling» i ikonpanelet for å bygge ut byen. Nå skal du bygge en vei med egne hender. Trykk på «Neste»."
       },
       "step10": {

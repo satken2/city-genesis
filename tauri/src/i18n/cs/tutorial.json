@@ -73,7 +73,7 @@
         "title": "Nechte město růst samo",
         "run": "Nejprve posuňte čas. Stiskněte v kokpitu jednou „Spustit“.",
         "result": "Čas se posunul. Až si prohlédnete výsledky, zavřete okno s výsledky.",
-        "proposal": "Když je volných parcel k zastavění méně než 10 %, navrhne město na konci kola rozšíření silniční sítě. Na mapě jsou čáry nové silnice a čtverce parcely, které vzniknou po dokončení silnic. Zkontrolujte odhadované náklady a stisknutím „OK“ návrh schvalte.",
+        "proposal": "Když docházejí volné parcely, navrhne město na konci kola rozšíření silniční sítě. Na mapě jsou čáry nové silnice a čtverce parcely, které vzniknou po dokončení silnic. Zkontrolujte odhadované náklady a stisknutím „OK“ návrh schvalte.",
         "explain": "Schválené silnice získají stav „Plánovaná výstavba“. Po dokončení podél nich vzniknou parcely a obyvatelé a firmy začnou stavět budovy. Na návrh čekat nemusíte: můžete také vybarvit oblast pomocí „Automatický rozvoj města“ na panelu ikon a město rozšířit. Teď postavíte silnici vlastníma rukama. Stiskněte „Další“."
       },
       "step10": {

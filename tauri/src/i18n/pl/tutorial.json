@@ -73,7 +73,7 @@
         "title": "Niech miasto rozrasta się samo",
         "run": "Najpierw przesuńmy czas. Naciśnij raz „Start” w kokpicie.",
         "result": "Czas się przesunął. Po sprawdzeniu wyników zamknij okno wyników.",
-        "proposal": "Gdy wolnych działek pod zabudowę jest mniej niż 10%, miasto pod koniec tury proponuje rozbudowę sieci dróg. Na mapie linie to nowe drogi, a kwadraty to działki, które powstaną po ukończeniu dróg. Sprawdź szacowany koszt i naciśnij „OK”, aby zatwierdzić propozycję.",
+        "proposal": "Gdy zaczyna brakować wolnych działek, miasto pod koniec tury proponuje rozbudowę sieci dróg. Na mapie linie to nowe drogi, a kwadraty to działki, które powstaną po ukończeniu dróg. Sprawdź szacowany koszt i naciśnij „OK”, aby zatwierdzić propozycję.",
         "explain": "Zatwierdzone drogi otrzymują status „Budowa w planach”. Po ich ukończeniu wzdłuż nich powstają działki, a mieszkańcy i firmy zaczynają stawiać budynki. Nie musisz czekać na propozycję: możesz też zamalować obszar w „Automatyczna rozbudowa miasta” na panelu ikon, aby rozbudować miasto. Teraz zbuduj drogę własnymi rękami. Naciśnij „Dalej”."
       },
       "step10": {

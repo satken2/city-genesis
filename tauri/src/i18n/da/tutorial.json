@@ -73,7 +73,7 @@
         "title": "Lad byen vokse af sig selv",
         "run": "Lad først tiden gå. Tryk på »Start« i cockpittet én gang.",
         "result": "Tiden er gået. Luk resultatvinduet, når du har set resultatet.",
-        "proposal": "Når færre end 10 % af de parceller, du kan bygge på, er ledige, foreslår byen ved slutningen af en runde at udbygge vejnettet. På kortet er stregerne nye veje, og firkanterne er de parceller, der laves, når vejene er færdige. Tjek de anslåede omkostninger, og tryk derefter på »OK« for at godkende forslaget.",
+        "proposal": "Når der bliver få ledige parceller, foreslår byen ved slutningen af en runde at udbygge vejnettet. På kortet er stregerne nye veje, og firkanterne er de parceller, der laves, når vejene er færdige. Tjek de anslåede omkostninger, og tryk derefter på »OK« for at godkende forslaget.",
         "explain": "Godkendte veje får status »Byggeri planlagt«. Når de er færdige, opstår der parceller langs dem, og indbyggere og virksomheder begynder at opføre bygninger. Du behøver ikke vente på et forslag: Du kan også male et område med »Automatisk byudvikling« i ikonpanelet for at udvide byen. Nu skal du selv anlægge en vej. Tryk på »Næste«."
       },
       "step10": {

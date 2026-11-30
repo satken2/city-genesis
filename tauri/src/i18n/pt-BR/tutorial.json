@@ -73,7 +73,7 @@
         "title": "Deixe a cidade crescer sozinha",
         "run": "Primeiro, vamos avançar o tempo. Clique em “Iniciar” no cockpit para avançar o tempo só uma vez.",
         "result": "O tempo avançou. Depois de conferir os resultados, feche a janela de resultados.",
-        "proposal": "Quando menos de 10% dos lotes edificáveis estão vagos, a cidade propõe ampliar a malha viária ao fim de um turno. No mapa, as linhas são as vias novas e os quadrados são os lotes criados quando as vias forem concluídas. Confira o custo estimado e clique em “OK” para aprovar a proposta.",
+        "proposal": "Quando restam poucos lotes vagos, a cidade propõe ampliar a malha viária ao fim de um turno. No mapa, as linhas são as vias novas e os quadrados são os lotes criados quando as vias forem concluídas. Confira o custo estimado e clique em “OK” para aprovar a proposta.",
         "explain": "As vias aprovadas passam para “Construção planejada”. Quando forem concluídas, surgem lotes ao longo delas, e moradores e empresas começam a erguer construções. Não é preciso esperar uma proposta: você também pode pintar uma área com “Desenvolvimento automático da cidade” no painel de ícones para expandir a cidade. Agora, vamos construir uma via com as próprias mãos. Clique em “Próximo”."
       },
       "step10": {
