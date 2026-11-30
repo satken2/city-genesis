@@ -16,7 +16,7 @@ using NetTopologySuite.Geometries;
 ///   (<see cref="ReclaimedLandManager"/> draws top/vertical faces); generate no slab. Water edge = facing quay sections;
 ///   yard = parcel land portion.
 /// - Otherwise (natural coast): backend preserves coastal parcels without coastline clipping (B_土地形状 B.5)
-///   and decides the quay line itself (the parcel's berth_line: the water-edge chord shifted seaward, capped by the parcel),
+///   and decides the quay line itself (the parcel's berth_line: the parcel's seaward edge, kept within the protrusion cap from the water edge),
 ///   because it judges the port's required water depth along that line. Cut the footprint along berth_line and extrude
 ///   a thick board (quay slab); never derive the line here. Water edge = cut-line edges; yard = slab area.
 ///

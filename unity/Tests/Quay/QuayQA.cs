@@ -1107,7 +1107,27 @@ public static class QuayQA
         Chord none = QuayCut(Rect(100, -40, 150, 20), null);
         Require(!none.Valid && SameRing(none.Footprint, Rect(100, -40, 150, 20), 1e-3f),
             $"chord: without berth_line the bottom must stay uncut ({Describe(none.Footprint)})");
-        results.Add("Port chord: the straight cut follows berth_line (20m out / at the parcel's seaward edge); no line leaves the bottom uncut");
+        Require(plain.Waterlines.Length == 1 && Mathf.Abs(plain.Waterlines[0] - 50f) < 1e-2f,
+            $"chord: a plain port must have one 50 m water edge ({DescribeLengths(plain.Waterlines)})");
+        Require(shallow.Waterlines.Length == 1 && Mathf.Abs(shallow.Waterlines[0] - 50f) < 1e-2f,
+            $"chord: a line at the parcel's seaward edge must give one 50 m water edge ({DescribeLengths(shallow.Waterlines)})");
+        // The core returns the parcel's own seaward edge when the parcel stops short of the protrusion cap, even when that edge is not
+        // parallel to the coast, and a full-width line when only one seaward corner lies beyond the cap. The bottom below is a real
+        // 50 m x 32 m wharf rotated against the coast (world coordinates far from the origin, as float precision matters here).
+        var wharfCenter = V(-1573.602f, -43.474f);
+        Vector2[] wharf =
+        {
+            wharfCenter + V(23.644465f, 17.942666f), wharfCenter + V(-26.196300f, 13.955424f),
+            wharfCenter + V(-23.644465f, -17.942666f), wharfCenter + V(26.196300f, -13.955424f),
+        };
+        Chord tilted = QuayCut(wharf, new[] { -1547.4057f, -57.429424f, -1597.2465f, -61.416666f });
+        Require(tilted.Waterlines.Length == 1 && Mathf.Abs(tilted.Waterlines[0] - 50f) < 0.05f,
+            $"chord: a wharf whose seaward edge is the berth_line must have one 50 m water edge ({DescribeLengths(tilted.Waterlines)})");
+        Chord straddling = QuayCut(new[] { V(100, 20), V(100, -28), V(150, -34), V(150, 20) }, new[] { 150f, -30f, 100f, -28f });
+        Require(straddling.Waterlines.Length == 1 && Mathf.Abs(straddling.Waterlines[0] - Mathf.Sqrt(2504f)) < 0.05f,
+            $"chord: a line from the near seaward corner to the cap on the far side must give one full-width water edge ({DescribeLengths(straddling.Waterlines)})");
+        results.Add("Port chord: the straight cut follows berth_line (20m out / at the parcel's seaward edge / along a tilted seaward edge / " +
+            "pulled back at one end) and yields one water edge; no line leaves the bottom uncut");
     }
 
     struct Chord
@@ -1115,7 +1135,11 @@ public static class QuayQA
         public bool Valid;
         public Vector2 Dir, Normal;
         public Vector2[] Footprint;
+        /// <summary>Lengths of the water edges PortBuildingMeshBuilder.EnumerateSeawardWaterlines finds on the cut footprint.</summary>
+        public float[] Waterlines;
     }
+
+    static string DescribeLengths(float[] lengths) => lengths.Length == 0 ? "none" : string.Join(", ", Array.ConvertAll(lengths, l => l.ToString("F3")));
 
     /// <summary>Straight-cut the port bottom (world coordinates) on berthLine (world [A'x, A'z, B'x, B'z]) with PortBuildingMeshBuilder.BuildQuayFootprint.</summary>
     static Chord QuayCut(Vector2[] portWorld, float[] berthLine)
@@ -1133,12 +1157,21 @@ public static class QuayQA
         Type edge = seaward.GetType();
         var world = new Vector2[footprint.Length];
         for (int i = 0; i < footprint.Length; i++) world[i] = footprint[i] + center;
+        MethodInfo enumerate = T("PortBuildingMeshBuilder").GetMethod("EnumerateSeawardWaterlines", BindingFlags.NonPublic | BindingFlags.Static)
+            ?? throw new Exception("PortBuildingMeshBuilder.EnumerateSeawardWaterlines not found");
+        var lengths = new List<float>();
+        foreach (object waterline in (IEnumerable)enumerate.Invoke(null, new object[] { footprint, seaward, 0f }))
+        {
+            Type w = waterline.GetType();
+            lengths.Add(((Vector2)w.GetField("Q").GetValue(waterline) - (Vector2)w.GetField("P").GetValue(waterline)).magnitude);
+        }
         return new Chord
         {
             Valid = (bool)edge.GetField("Valid").GetValue(seaward),
             Dir = (Vector2)edge.GetField("Dir").GetValue(seaward),
             Normal = (Vector2)edge.GetField("Normal").GetValue(seaward),
             Footprint = world,
+            Waterlines = lengths.ToArray(),
         };
     }
 
