@@ -100,9 +100,15 @@ public static class Utils
         waterY = lake != null ? lake.Level : 0f;
         if (groundY >= waterY || !CoastlineStore.HasCoastline) return false;
         // Outside the city there is no coastline data to tell sea from land.
-        if (cachedTerrainManager == null || !cachedTerrainManager.HasTerrainSettings) return false;
-        if (Mathf.Abs(x) > cachedTerrainManager.GetMapWidth() * 0.5f || Mathf.Abs(z) > cachedTerrainManager.GetMapHeight() * 0.5f) return false;
+        if (!IsWithinCityMap(x, z)) return false;
         return RiverStore.FindAt(x, z) == null && !CoastlineStore.IsLand(x, z);
+    }
+
+    public static bool IsWithinCityMap(float x, float z)
+    {
+        return cachedTerrainManager != null && cachedTerrainManager.HasTerrainSettings
+            && Mathf.Abs(x) <= cachedTerrainManager.GetMapWidth() * 0.5f
+            && Mathf.Abs(z) <= cachedTerrainManager.GetMapHeight() * 0.5f;
     }
 
     /// <summary>

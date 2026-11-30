@@ -6671,8 +6671,7 @@ public class PathMasterItem
     public bool frontage_allowed;
 
     /// <summary>
-    /// Whether the variant may be placed outside the coastline (offshore/underwater; submarine power lines and oil pipelines).
-    /// Exempt from sea/lake crossing checks during placement. Same column as backend coastline validation exemptions.
+    /// Whether a variant may place anchors outside the coastline. Spans still follow the applicable water-crossing rules.
     /// </summary>
     public bool over_water_allowed;
 

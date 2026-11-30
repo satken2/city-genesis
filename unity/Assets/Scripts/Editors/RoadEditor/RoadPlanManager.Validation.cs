@@ -5,6 +5,32 @@ using ElevationSegment = RoadShapeGeometry.ElevationSegment;
 
 public partial class RoadPlanManager
 {
+    // Coastline vertices reach Unity as floats. Give points close to the boundary to the core's exact check.
+    private const float CoastlinePlacementTolerance = 0.01f;
+    private Vector3? rejectedAnchorPosition;
+    public string CoastlinePlacementError { private get; set; }
+
+    private bool CanPlaceAnchor(Vector3 position)
+    {
+        // Existing paths use the core's separate shape-edit rules.
+        if (pathId > 0 || !IsAnchorOutsideCoastline(position)) return true;
+
+        rejectedAnchorPosition = position;
+        return false;
+    }
+
+    private bool IsAnchorOutsideCoastline(Vector3 position)
+    {
+        // The core knows whether the session permits placement beyond the city map, where the coastline is clipped.
+        if (!CoastlineStore.HasCoastline || !Utils.IsWithinCityMap(position.x, position.z)) return false;
+
+        var variants = MasterDataStore.Instance?.GetPathMasterDictionary();
+        if (variants == null || !variants.TryGetValue(PathSubtype, out var master) || master.over_water_allowed) return false;
+
+        return !CoastlineStore.IsLand(position.x, position.z)
+            && !CoastlineStore.IsNearCoastline(position.x, position.z, CoastlinePlacementTolerance);
+    }
+
     private List<ElevationSegment> cachedEditingElevationSegments;
     private List<(int segIndex, PathSegment otherSeg)> cachedElevationViolations;
     // Cached local checks for rivers crossed at ground level and their violating sample positions (absolute coordinates).

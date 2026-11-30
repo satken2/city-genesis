@@ -59,13 +59,14 @@ public partial class RoadPlanManager
         DrawNodeNumberLabels(cam);
         CheckAlignmentViolations();
         int labelCount = alignmentLabels.Count + junctionLabels.Count;
-        if (labelCount == 0) return;
+        if (labelCount == 0 && !rejectedAnchorPosition.HasValue) return;
         if (alignmentLabelStyle == null)
             alignmentLabelStyle = new GUIStyle(GUI.skin.label) {
                 font = UiFontProvider.GetFont(13), fontSize = 13, alignment = TextAnchor.MiddleLeft,
                 normal = { textColor = Color.white }
             };
         alignmentLabelRects.Clear();
+        if (rejectedAnchorPosition is Vector3 rejected) DrawRejectedAnchor(cam, rejected);
         Color oldColor = GUI.color;
         foreach (var label in alignmentLabels.Concat(junctionLabels))
         {
@@ -127,6 +128,19 @@ public partial class RoadPlanManager
             GUI.Label(new Rect(box.x + 38, box.y, box.width - 40, box.height), label.text, alignmentLabelStyle);
         }
         GUI.color = oldColor;
+    }
+
+    private void DrawRejectedAnchor(Camera cam, Vector3 position)
+    {
+        position.y = Utils.GetPathSurfaceHeight(position);
+        Vector3 projected = cam.WorldToScreenPoint(position);
+        if (projected.z <= 0) return;
+
+        var anchor = new Vector2(projected.x, Screen.height - projected.y);
+        string message = string.IsNullOrEmpty(CoastlinePlacementError) ? "!" : CoastlinePlacementError;
+        float width = alignmentLabelStyle.CalcSize(new GUIContent(message)).x + 16f;
+        if (WorldCallout.TryPlace(anchor, new Vector2(width, 28f), alignmentLabelRects, out Rect box))
+            WorldCallout.Draw(anchor, box, message, new Color(1f, 0.35f, 0.35f), alignmentLabelStyle);
     }
 
     private static void DrawAlignmentGuiLine(Vector2 a, Vector2 b, float width)

@@ -239,6 +239,10 @@ export function usePathConstruction(
   pathId?: number | null,
 ) {
   const { t } = useTranslation();
+  const sendPlacementState = useCallback((params: Record<string, unknown>) => sendChangeState("STATE_EDIT_PATH", {
+    ...params,
+    outside_coastline_message: t("errors.CREATEPATH_OUTSIDE_COASTLINE"),
+  }), [t]);
   useGuideSnapshot();
   const [selectedVariant, setSelectedVariant] = useState<number | null>(null);
   // Unity is the curve-mode source of truth. Update only from is_curved in update_shape;
@@ -504,7 +508,7 @@ export function usePathConstruction(
     const method = pathId == null && buildMethodsFor(variantData?.type).includes(buildMethod)
       ? buildMethod : PATH_BUILD_METHOD_SINGLE;
     setBuildMethod(method);
-    sendChangeState("STATE_EDIT_PATH", {
+    sendPlacementState({
       path_type: variantData?.type ?? null,
       path_variant: variantId,
       path_id: pathId ?? null,
@@ -524,7 +528,7 @@ export function usePathConstruction(
     }).catch((err) => {
       console.error("[usePathConstruction] sendChangeState failed:", err);
     });
-  }, [masterData, pathId, houseEnds, passageMode, platformSide, lateralOffsetsForVariant, travelDirectionsForVariant, buildMethod, gridDivisions]);
+  }, [masterData, pathId, houseEnds, passageMode, platformSide, lateralOffsetsForVariant, travelDirectionsForVariant, buildMethod, gridDivisions, sendPlacementState]);
 
   /** Clear variant selection and placement state, restoring Unity's normal state (panel back button). */
   const deselectVariant = useCallback(() => {
@@ -633,7 +637,7 @@ export function usePathConstruction(
     setMaintenanceCost(null);
     setEpochRevenue(null);
     setAvailableFunds(null);
-    sendChangeState("STATE_EDIT_PATH", {
+    sendPlacementState({
       path_type: variantData?.type ?? null,
       path_variant: selectedVariant,
       path_id: pathId ?? null,
@@ -651,7 +655,7 @@ export function usePathConstruction(
     }).catch((err) => {
       console.error("[usePathConstruction] sendChangeState (continue) failed:", err);
     });
-  }, [selectedVariant, masterData, pathId, houseEnds, passageMode, platformSide, height, embankmentHeight, curveMode, followTerrain, lateralOffsetsForVariant, travelDirectionsForVariant, buildMethod, gridDivisions, trackSpacingDelta]);
+  }, [selectedVariant, masterData, pathId, houseEnds, passageMode, platformSide, height, embankmentHeight, curveMode, followTerrain, lateralOffsetsForVariant, travelDirectionsForVariant, buildMethod, gridDivisions, trackSpacingDelta, sendPlacementState]);
 
   /** Switch placement methods and ask Unity to restart placement with the new method. */
   const changeBuildMethod = useCallback((method: number) => {

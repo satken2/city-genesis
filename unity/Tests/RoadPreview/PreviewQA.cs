@@ -95,7 +95,7 @@ public static class PreviewQA
             CheckSeaLakeCrossings(asm);
             CheckPowerLinePreview(asm, renderer);
             CheckGroundedAndEarthworkPreview(asm);
-            File.WriteAllText(result, "PASS: 100 preview updates; shared render, elevation and saved geometry; hidden controls and endpoint snaps; height and embankment preview updates; alignment curves, grades and controls; route proposal apply, undo, fixed endpoints, stale revisions, generated-point promotion and editing phase; sea and lake crossings; base_height power line preview height and waypoint pass-through; grounded path preview and 3D earthwork overlay; rebuild width clearance and material colors.");
+            File.WriteAllText(result, "PASS: 100 preview updates; shared render, elevation and saved geometry; hidden controls and endpoint snaps; height and embankment preview updates; alignment curves, grades and controls; route proposal apply, undo, fixed endpoints, stale revisions, generated-point promotion and editing phase; water crossings and anchor placement; base_height power line preview height and waypoint pass-through; grounded path preview and 3D earthwork overlay; rebuild width clearance and material colors.");
             EditorApplication.Exit(0);
         }
         catch (Exception ex)
@@ -1020,6 +1020,30 @@ public static class PreviewQA
             type.GetField("PathFollowTerrainOverride").SetValue(manager, 0);
             type.GetMethod("InvalidateShapeCache", flags).Invoke(manager, null);
             Require(((IList)type.GetMethod("CheckRiverCrossings", flags).Invoke(manager, null)).Count == 0, "Non-following override over river must pass as bridge");
+            object placing = Enum.Parse(asm.GetType("RoadEditorPhase"), "Placing");
+            var phase = type.GetField("phase", flags);
+            var rejection = type.GetField("rejectedAnchorPosition", flags);
+            void Click(string button, Vector3 point) => type.GetMethod($"OnTerrain{button}Click").Invoke(manager, new object[] { point });
+            Vector3 riverCenter = new Vector3(200, 0, 200);
+            anchors.Clear();
+            phase.SetValue(manager, placing);
+            Click("Left", riverCenter);
+            Require(anchors.Count == 0 && rejection.GetValue(manager) != null, "River start must be rejected at the click");
+            Click("Left", west);
+            Click("Left", riverCenter);
+            Require(anchors.Count == 1 && rejection.GetValue(manager) != null, "River waypoint must be rejected at the click");
+            Click("Right", riverCenter);
+            Require(anchors.Count == 1 && Equals(phase.GetValue(manager), placing), "River endpoint must leave placement open for retry");
+            Click("Right", east);
+            Require(anchors.Count == 2 && rejection.GetValue(manager) == null, "Endpoint on the far bank must complete the bridge shape and clear the warning");
+            type.GetMethod("InsertPointOnEdge", flags).Invoke(manager, new object[] { 0, riverCenter });
+            Require(anchors.Count == 2 && rejection.GetValue(manager) != null, "Inserting a waypoint over the river must leave the bridge shape intact");
+            type.GetField("PathSubtype").SetValue(manager, 902);
+            anchors.Clear();
+            phase.SetValue(manager, placing);
+            Click("Left", riverCenter);
+            Require(anchors.Count == 1 && rejection.GetValue(manager) == null, "Water-enabled variant must allow an anchor over the river");
+            phase.SetValue(manager, Enum.Parse(asm.GetType("RoadEditorPhase"), "Editing"));
             type.GetField("PathFollowTerrainOverride").SetValue(manager, -1);
             riverStore.GetMethod("Clear").Invoke(null, null);
             MapSize(280);

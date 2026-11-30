@@ -642,6 +642,9 @@ public class IpcStateCoordinator : MonoBehaviour
                 ? Convert.ToString(he) : "both";
             roadPlanManager.PassageMode = ipcParams != null && ipcParams.TryGetValue("passage_mode", out var pm)
                 ? Convert.ToString(pm) : "elevated";
+            // Use the same localized rejection reason as the construction panel.
+            roadPlanManager.CoastlinePlacementError = ipcParams != null && ipcParams.TryGetValue("outside_coastline_message", out var coastMessage)
+                ? Convert.ToString(coastMessage) : null;
             roadPlanManager.LateralOffsets = lateralOffsets;
             roadPlanManager.TravelDirections = travelDirections;
             // Construction method changes click steps. Default to single if absent; do not retain the previous session method.

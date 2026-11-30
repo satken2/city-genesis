@@ -163,6 +163,7 @@ public partial class RoadPlanManager : MonoBehaviour
 
     private void CommitShapeChange(bool finalized = false)
     {
+        rejectedAnchorPosition = null;
         UpdateShapePreview();
         EmitShapeUpdate(finalized);
     }
@@ -484,6 +485,7 @@ public partial class RoadPlanManager : MonoBehaviour
     public void InitializeRoadPlacement(int? existingPathId = null, float? initialHeight = null, float? initialEmbankment = null, bool? initialCurved = null, int? initialFollowTerrain = null)
     {
         earthworkPreview?.Clear();
+        rejectedAnchorPosition = null;
         routeUndoPoints = null;
         ResetParallelSnap();
         hasRawSnapPosition = false;
@@ -761,26 +763,7 @@ public partial class RoadPlanManager : MonoBehaviour
         }
         if (phase == RoadEditorPhase.Placing)
         {
-            Vector3 snapped = ApplySnapping(worldPos);
-            // Inherit elevation when snapping to an elevated node/path (ResolvePlacementHeight also
-            // synchronizes currentHeight and the UI elevation display). Otherwise use currentHeight.
-            snapped.y = Utils.GetPathSurfaceHeight(snapped)
-                + (TryGetWaterBedHeight(snapped, out float bedHeight) ? bedHeight : ResolvePlacementHeight());
-
-            if (points.Count == 0)
-            {
-                var pt = new PathBuildPoint(snapped, PathPointRole.Start);
-                pt.embankmentHeight = currentEmbankmentHeight;
-                points.Add(pt);
-                Debug.Log($"RoadPlanManager: 始点配置 {snapped}");
-            }
-            else
-            {
-                var pt = new PathBuildPoint(snapped, PathPointRole.Waypoint);
-                pt.embankmentHeight = currentEmbankmentHeight;
-                points.Add(pt);
-                Debug.Log($"RoadPlanManager: ウェイポイント追加 {snapped} (total: {points.Count})");
-            }
+            if (!TryAddPathAnchor(worldPos, points.Count == 0 ? PathPointRole.Start : PathPointRole.Waypoint)) return;
 
             SyncTutorialPlacementHeight();
             ConstrainJunctionPlaneHeights();
@@ -1026,13 +1009,7 @@ public partial class RoadPlanManager : MonoBehaviour
 
         if (points.Count == 1)
         {
-            Vector3 endPos = ApplySnapping(rightClickPos);
-            // Inherit elevation when snapping to an elevated node/path.
-            endPos.y = Utils.GetPathSurfaceHeight(endPos)
-                + (TryGetWaterBedHeight(endPos, out float bedHeight) ? bedHeight : ResolvePlacementHeight());
-            var endPt = new PathBuildPoint(endPos, PathPointRole.End);
-            endPt.embankmentHeight = currentEmbankmentHeight;
-            points.Add(endPt);
+            if (!TryAddPathAnchor(rightClickPos, PathPointRole.End)) return;
         }
         else
         {
@@ -1052,6 +1029,18 @@ public partial class RoadPlanManager : MonoBehaviour
         CommitShapeChange(finalized: true);
         PlaySound(finalizeShapeSound);
         Debug.Log($"RoadPlanManager: 形状確定 ({points.Count}点) → Editingフェーズ");
+    }
+
+    private bool TryAddPathAnchor(Vector3 worldPos, PathPointRole role)
+    {
+        Vector3 position = ApplySnapping(worldPos);
+        if (!CanPlaceAnchor(position)) return false;
+
+        // Inherit the snapped node or path elevation and synchronize the displayed height only for accepted points.
+        position.y = Utils.GetPathSurfaceHeight(position)
+            + (TryGetWaterBedHeight(position, out float bedHeight) ? bedHeight : ResolvePlacementHeight());
+        points.Add(new PathBuildPoint(position, role) { embankmentHeight = currentEmbankmentHeight });
+        return true;
     }
 
     // =====================================================================
@@ -1134,7 +1123,7 @@ public partial class RoadPlanManager : MonoBehaviour
     /// </summary>
     private void InsertPointOnEdge(int edgeIndex, Vector3 worldPos)
     {
-        if (edgeIndex < 0 || edgeIndex >= points.Count - 1) return;
+        if (edgeIndex < 0 || edgeIndex >= points.Count - 1 || !CanPlaceAnchor(worldPos)) return;
 
         worldPos.y = Utils.GetPathSurfaceHeight(worldPos)
             + (TryGetWaterBedHeight(worldPos, out float bedHeight) ? bedHeight : currentHeight);
