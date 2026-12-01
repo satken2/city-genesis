@@ -6,7 +6,7 @@
  * TAP_TOLERANCE_PX 以内のうち最も近いものを選ぶ。指で細い道路も拾えるよう、図形の外側も許容する。
  * 内側(距離0)同士なら先に調べる建物を選ぶ。
  *
- * Unity が受けるセッションの再読み込み(session:reload)は、Web シェルが同じ名前のイベントでこの地図へ渡す。
+ * Unity が受けるセッションの再読み込みと編集の確定は、Web シェルが session:reload にまとめてこの地図へ渡す。
  */
 
 import { useCallback, useEffect, useRef } from "react";

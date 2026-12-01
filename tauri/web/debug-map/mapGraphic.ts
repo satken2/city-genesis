@@ -5,8 +5,9 @@
  * 地図は自分でデータを取りに行き、描画の準備を待たせる必要がないので、Unity が準備を終えて返す合図
  * (起動・初期描画・エポック前の同期・計算後の日没)はすぐに返す。版はこのページと同じビルドなので、互換性は常に合う。
  * 地図のウィンドウは都市を開くたび(game:start)に作り直す(都市が無い間はデータを取れず、前の都市の表示位置も引き継がないため)。
- * 表示するのは都市を見せる間(game:reveal から game:end・session:reset まで)で、Unity が受ける再読み込みは
- * 同じ名前のイベント(session:reload)で地図へ渡す。地図のタップで開く詳細は、地図がウィンドウを開くコマンドで開く。
+ * 表示するのは都市を見せる間(game:reveal から game:end・session:reset まで)で、Unity が受ける再読み込みと
+ * 編集の確定(Unity が都市を描き直す通知)は、同じ名前のイベント(session:reload)で地図へ渡す。
+ * 地図のタップで開く詳細は、地図がウィンドウを開くコマンドで開く。
  */
 import { WINDOW_LABEL_ATTRIBUTE } from "../shared/shellApi";
 import { emitTo, removeListenersOf } from "../shell/events";
@@ -74,6 +75,15 @@ function receive(json: string): void {
     case "session:reload":
     case "session:force_reload":
     case "world:objects_committed":
+    case "building:exploded":
+    case "zone:updated":
+    case "edit_path:finish":
+    case "edit_path:finish_topology_edit":
+    case "edit_parcel:finish_shape_edit":
+    case "edit_resource:finish":
+    case "edit_grading:finish":
+    case "edit_transit:finish":
+    case "edit_prop:finish":
       emitTo(LABEL_DEBUG_MAP, "session:reload", {});
       break;
   }
