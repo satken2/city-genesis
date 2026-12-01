@@ -1154,6 +1154,37 @@ public static class BuildingMeshUtils
     /// <summary>Minimum module height for Y-scale calculations. Prevents division by zero and extreme scaling.</summary>
     private const float MIN_STACKED_MODULE_HEIGHT = 0.01f;
 
+    private static readonly Dictionary<GameObject, float> heightsByOrigin = new Dictionary<GameObject, float>();
+
+    static BuildingMeshUtils() => AssetPackStore.CityChanging += heightsByOrigin.Clear;
+
+    /// <summary>
+    /// Bounds of a part's combined mesh with its separated rotors, and the height the part consumes in a stack before fitting
+    /// (the reference for fitHeight): above the origin with alignByOrigin, otherwise the full mesh height.
+    /// </summary>
+    private static float StackHeight(GameObject prefab, Mesh moduleMesh, bool alignByOrigin, out Bounds bounds)
+    {
+        bounds = moduleMesh.bounds;
+        BuildingMotionParts.EncapsulateSeparated(prefab, ref bounds);
+        return alignByOrigin
+            ? Mathf.Max(bounds.max.y, MIN_STACKED_MODULE_HEIGHT)
+            : Mathf.Max(bounds.size.y, MIN_STACKED_MODULE_HEIGHT);
+    }
+
+    /// <summary>
+    /// Height <see cref="AddStackedModule"/> stacks a part by with alignByOrigin and no fitHeight, without placing it (zero for a part
+    /// without meshes). Kept per part prefab, which does not change, so distant buildings get assembled heights without combining parts each time.
+    /// </summary>
+    public static float StackedHeightByOrigin(GameObject prefab)
+    {
+        if (heightsByOrigin.TryGetValue(prefab, out float height)) return height;
+        Mesh moduleMesh = CombineModuleMeshes(prefab, out _, leaveOutRotors: true);
+        height = moduleMesh != null && moduleMesh.subMeshCount > 0 ? StackHeight(prefab, moduleMesh, true, out _) : 0f;
+        if (moduleMesh != null) Object.Destroy(moduleMesh);
+        heightsByOrigin[prefab] = height;
+        return height;
+    }
+
     /// <summary>
     /// Place a prefab module at the given Y and add it to the CombineInstance list.
     /// Shared by prebuilt building stacks (base/mid/top-prebuilt) and cranes (crane-base/mid/top).
@@ -1187,12 +1218,7 @@ public static class BuildingMeshUtils
             return 0f;
         }
 
-        Bounds bounds = moduleMesh.bounds;
-        BuildingMotionParts.EncapsulateSeparated(prefab, ref bounds);
-        // Reference height for fitHeight: height above origin for alignByOrigin=true; full mesh height otherwise.
-        float refHeight = alignByOrigin
-            ? Mathf.Max(bounds.max.y, MIN_STACKED_MODULE_HEIGHT)
-            : Mathf.Max(bounds.size.y, MIN_STACKED_MODULE_HEIGHT);
+        float refHeight = StackHeight(prefab, moduleMesh, alignByOrigin, out Bounds bounds);
         float scaleY = fitHeight.HasValue ? fitHeight.Value / refHeight : 1f;
         Quaternion rot = rotation ?? Quaternion.identity;
         bool hasRotation = rotation.HasValue;

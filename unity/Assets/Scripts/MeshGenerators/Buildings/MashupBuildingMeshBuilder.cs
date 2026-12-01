@@ -30,7 +30,7 @@ using GeneratedModels;
 /// Extrude the parcel polygon to the maximum rendered height for the collider
 /// (so clicking anywhere in the parcel selects the building).
 ///
-/// For Far, <see cref="FarBuildingMeshBuilder"/> places wing-specific distant models in the same layout.
+/// For Far, <see cref="FarBuildingMeshBuilder"/> places wing-specific distant models in the same layout, stretched to <see cref="WingHeight"/>.
 /// </summary>
 public class MashupBuildingMeshBuilder : IBuildingMeshGenerator
 {
@@ -160,6 +160,48 @@ public class MashupBuildingMeshBuilder : IBuildingMeshGenerator
     }
 
     /// <summary>
+    /// A wing's parts from the bottom, one entry per level: base (first floor), mid (each remaining floor), top.
+    /// Only existing parts take a level, so top alone may represent the complete wing. Empty when the wing has no parts.
+    /// </summary>
+    private static List<GameObject> WingLevels(SubBuildingPlacement placement, string glbPrefix, int variantNumber)
+    {
+        // Resolve each part by independently scanning model-number folders (no common fallback).
+        GameObject baseModule = BuildingMeshUtils.GetPartBySuffixScan(glbPrefix, $"mashup-{placement.model_prefix}-base-prebuilt", variantNumber);
+        GameObject middleModule = BuildingMeshUtils.GetPartBySuffixScan(glbPrefix, $"mashup-{placement.model_prefix}-mid-prebuilt", variantNumber);
+        GameObject topModule = BuildingMeshUtils.GetPartBySuffixScan(glbPrefix, $"mashup-{placement.model_prefix}-top-prebuilt", variantNumber);
+
+        var levels = new List<GameObject>();
+        if (baseModule != null) levels.Add(baseModule);
+        if (middleModule != null)
+        {
+            int midCount = Mathf.Max(0, Mathf.Max(1, placement.floors) - (baseModule != null ? 1 : 0) - (topModule != null ? 1 : 0));
+            for (int i = 0; i < midCount; i++) levels.Add(middleModule);
+        }
+        if (topModule != null) levels.Add(topModule);
+        return levels;
+    }
+
+    /// <summary>Height of the white box drawn for a wing without parts: floors × the wing's height_per_floor (the building's floor height if unset).</summary>
+    private static float WingBoxHeight(SubBuildingPlacement placement, float floorHeight)
+    {
+        float subFloorHeight = placement.height_per_floor is float h && h > 0f ? h : floorHeight;
+        return Mathf.Max(1, placement.floors) * subFloorHeight;
+    }
+
+    /// <summary>
+    /// Height a wing is drawn to above its ground: its levels stacked at authored size, or the white box height without parts.
+    /// The distant model of the wing stretches to it (<see cref="FarBuildingMeshBuilder"/>).
+    /// </summary>
+    public static float WingHeight(SubBuildingPlacement placement, string glbPrefix, int variantNumber, float floorHeight)
+    {
+        List<GameObject> levels = WingLevels(placement, glbPrefix, variantNumber);
+        if (levels.Count == 0) return WingBoxHeight(placement, floorHeight);
+        float height = 0f;
+        foreach (GameObject level in levels) height += BuildingMeshUtils.StackedHeightByOrigin(level);
+        return height;
+    }
+
+    /// <summary>
     /// Stack one sub-building and add it to the CombineInstance list.
     /// </summary>
     /// <returns>Local Y of this wing's top (for collider height).</returns>
@@ -168,17 +210,8 @@ public class MashupBuildingMeshBuilder : IBuildingMeshGenerator
         Vector3 centerPointWorld,
         List<CombineInstance> combineInstances, List<Material> materials, List<Mesh> temporaryMeshes)
     {
-        // Resolve each part by independently scanning model-number folders (no common fallback).
-        GameObject baseModule = BuildingMeshUtils.GetPartBySuffixScan(glbPrefix, $"mashup-{placement.model_prefix}-base-prebuilt", variantNumber);
-        GameObject middleModule = BuildingMeshUtils.GetPartBySuffixScan(glbPrefix, $"mashup-{placement.model_prefix}-mid-prebuilt", variantNumber);
-        GameObject topModule = BuildingMeshUtils.GetPartBySuffixScan(glbPrefix, $"mashup-{placement.model_prefix}-top-prebuilt", variantNumber);
-
+        List<GameObject> levels = WingLevels(placement, glbPrefix, variantNumber);
         ResolveDrawnPlacement(placement, agentId, out Vector2 xzOffset, out float rotationDeg);
-        int floors = Mathf.Max(1, placement.floors);
-        // Used for white-box height when a wing has no parts.
-        float subFloorHeight = (placement.height_per_floor.HasValue && placement.height_per_floor.Value > 0f)
-            ? placement.height_per_floor.Value
-            : floorHeight;
 
         // Apply rotation using the wall/entrance convention (model X axis along the edge).
         // This aligns model X (width in Blender) with the master width cell-allocation direction
@@ -191,55 +224,26 @@ public class MashupBuildingMeshBuilder : IBuildingMeshGenerator
             new Vector3(centerPointWorld.x + xzOffset.x, 1000f, centerPointWorld.z + xzOffset.y));
         float baseY = terrainY - centerPointWorld.y;
 
-        if (baseModule == null && middleModule == null && topModule == null)
+        if (levels.Count == 0)
         {
             Debug.LogWarning(
                 $"MashupBuildingMeshBuilder: サブ建物のプレハブが見つかりませんでした " +
                 $"(prefix={glbPrefix}, model_prefix={placement.model_prefix})。1セル分の白い箱で代替します。");
-            float boxHeight = floors * subFloorHeight;
+            float boxHeight = WingBoxHeight(placement, floorHeight);
             AddFallbackCellBox(xzOffset, rotation, baseY, boxHeight, combineInstances, materials, temporaryMeshes);
             return baseY + boxHeight;
         }
 
         // Stack all parts at actual size (fitHeight=null), with Y determined by cumulative authored height
         // (each actual-size top becomes the next bottom, avoiding gaps or burial).
-        // Advance levels only for existing parts; top rests on the ground when base/mid are absent
-        // (allowing a complete model represented by top alone).
         float stackY = baseY;
-        float maxDrawnTop = baseY;
-
-        if (baseModule != null)
+        foreach (GameObject level in levels)
         {
-            float drawn = BuildingMeshUtils.AddStackedModule(baseModule, stackY, null,
+            stackY += BuildingMeshUtils.AddStackedModule(level, stackY, null,
                 combineInstances, materials, temporaryMeshes,
                 xzOffset: xzOffset, rotation: rotation, alignByOrigin: true);
-            stackY += drawn;
-            maxDrawnTop = Mathf.Max(maxDrawnTop, stackY);
         }
-
-        if (middleModule != null)
-        {
-            // base/top consume one floor each; mid fills remaining floors.
-            int midCount = Mathf.Max(0, floors - (baseModule != null ? 1 : 0) - (topModule != null ? 1 : 0));
-            for (int i = 0; i < midCount; i++)
-            {
-                float drawn = BuildingMeshUtils.AddStackedModule(middleModule, stackY, null,
-                    combineInstances, materials, temporaryMeshes,
-                    xzOffset: xzOffset, rotation: rotation, alignByOrigin: true);
-                stackY += drawn;
-                maxDrawnTop = Mathf.Max(maxDrawnTop, stackY);
-            }
-        }
-
-        if (topModule != null)
-        {
-            float drawn = BuildingMeshUtils.AddStackedModule(topModule, stackY, null,
-                combineInstances, materials, temporaryMeshes,
-                xzOffset: xzOffset, rotation: rotation, alignByOrigin: true);
-            maxDrawnTop = Mathf.Max(maxDrawnTop, stackY + drawn);
-        }
-
-        return maxDrawnTop;
+        return stackY;
     }
 
     /// <summary>

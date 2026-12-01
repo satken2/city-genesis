@@ -8,8 +8,8 @@ using UnityEngine;
 /// buildings without either use the entire building as one unit.
 /// - Whole building: fit `far` to the footprint bounding rectangle aligned to the front edge (vertex 0→1, same as prebuilt) × floors×floor height.
 /// - Wing: draw `mashup-{model_prefix}-far` at its authored XZ size about its origin, as the normal assembly draws the wing's parts
-///   (wings are authored smaller than their cells and the remainder is the gap between wings), × wing floors×floor height,
-///   where the normal assembly draws the wing (MashupBuildingMeshBuilder.ResolveDrawnPlacement).
+///   (wings are authored smaller than their cells and the remainder is the gap between wings), × the wing's assembled height
+///   (MashupBuildingMeshBuilder.WingHeight), where the normal assembly draws the wing (MashupBuildingMeshBuilder.ResolveDrawnPlacement).
 ///   Wings without distant models stretch a unit cube to the occupied cells (sub-building master width×height cells).
 /// - Plant unit: draw `{part}_far` at its authored size, scaled as the plan scales the unit, where the plan places it. Units without distant models are left out.
 ///   A unit span (<see cref="OpenSpaceLayout.Span.Unit"/>) draws `{part}_far` and its legs' `{leg}_far` piece by piece as the detailed mesh lays them.
@@ -79,12 +79,11 @@ public static class FarBuildingMeshBuilder
                 var master = MasterDataStore.Instance?.GetSubBuildingMaster(placement.subbuilding_id);
                 float halfWidth = (master?.width ?? 1f) * Constants.MASHUP_CELL_SIZE * 0.5f;
                 float halfDepth = (master?.height ?? 1f) * Constants.MASHUP_CELL_SIZE * 0.5f;
-                float storyHeight = placement.height_per_floor is float h && h > 0f ? h : floorHeight;
                 MashupBuildingMeshBuilder.ResolveDrawnPlacement(placement, buildingData.agent_id, out Vector2 offset, out float rotation);
                 float baseY = Utils.GetGroundHeight(new Vector3(center.x + offset.x, 1000f, center.y + offset.y)) - centerY;
                 GameObject model = BuildingMeshUtils.GetPartBySuffixScan(prefix, $"mashup-{placement.model_prefix}-far", variantNumber);
                 AddStretched(model, model != null ? (Rect?)null : new Rect(-halfWidth, -halfDepth, halfWidth * 2f, halfDepth * 2f),
-                    Mathf.Max(1, placement.floors) * storyHeight, Quaternion.Euler(0f, -rotation + 180f, 0f),
+                    MashupBuildingMeshBuilder.WingHeight(placement, prefix, variantNumber, floorHeight), Quaternion.Euler(0f, -rotation + 180f, 0f),
                     new Vector3(offset.x, baseY, offset.y), parts);
             }
         }
