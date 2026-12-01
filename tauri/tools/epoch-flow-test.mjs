@@ -226,4 +226,185 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
   await flush();
   assert.deepEqual(events.map(item => item.event), ["epoch:ready", "epoch:darkened"]);
 }
-console.log("PASS: Tips manual start, correlated stage replies, computation/sunset/card/finish order, recovery and Web IPC");
+
+// useEpochClock は受信リスナーの登録完了を待ってから clock:set を送り、都市開始時の 2 連送信(stopped: true→false)を起こさない。
+{
+  const require = createRequire(import.meta.url);
+  const React = require("react");
+  const { createRoot } = require("react-dom/client");
+  const { Window } = require("happy-dom");
+  const clockSource = await readFile(new URL("../src/components/hud/useEpochClock.ts", import.meta.url), "utf8");
+  const clockCode = ts.transpileModule(clockSource, {
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
+  }).outputText;
+
+  const prevWindow = globalThis.window;
+  const prevDocument = globalThis.document;
+  const prevAct = globalThis.IS_REACT_ACT_ENVIRONMENT;
+  const dom = new Window();
+  globalThis.window = dom.window;
+  globalThis.document = dom.window.document;
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+
+  try {
+    for (const strict of [false, true]) {
+      const activeListeners = new Map();
+      const pendingListens = [];
+      const sent = [];
+      const exports = {};
+      vm.runInNewContext(clockCode, {
+        exports,
+        console,
+        performance: { now: () => 1000 },
+        Promise,
+        Number,
+        Math,
+        require: (name) => {
+          if (name === "react") return React;
+          if (name.endsWith("/constants")) return { PLAY_MODE_NORMAL: 0, PLAY_MODE_TUTORIAL: 2 };
+          if (name === "@tauri-apps/api/event") {
+            return {
+              listen: (event, handler) =>
+                new Promise((resolve) => {
+                  pendingListens.push({
+                    event,
+                    complete: () => {
+                      const entry = { handler };
+                      const list = activeListeners.get(event) ?? [];
+                      list.push(entry);
+                      activeListeners.set(event, list);
+                      resolve(() => {
+                        const current = activeListeners.get(event) ?? [];
+                        const idx = current.indexOf(entry);
+                        if (idx >= 0) current.splice(idx, 1);
+                      });
+                    },
+                  });
+                }),
+            };
+          }
+          if (name.endsWith("/ipc")) {
+            return {
+              IPC_EVENT_CLOCK_STATE: "clock:state",
+              IPC_EVENT_EPOCH_DUE: "epoch:due",
+              sendClockSettings: async (cycleSeconds, stopped) => {
+                sent.push({ cycleSeconds, stopped });
+                // Unity の応答を模擬し、送信時点の購読者へ即座に clock:state を返す。
+                const listeners = [...(activeListeners.get("clock:state") ?? [])];
+                for (const entry of listeners) {
+                  entry.handler({ payload: { remaining_seconds: cycleSeconds, running: !stopped } });
+                }
+              },
+            };
+          }
+          if (name.endsWith("/playSound")) return { resolveSfxVolume: () => 0.56 };
+          if (name.endsWith("/settings")) {
+            return { loadAppSettings: async () => ({ epoch_interval_minutes: 10, volumes: { master: 80, sfx: 70 } }) };
+          }
+          throw new Error(`unexpected import: ${name}`);
+        },
+      });
+
+      const drainListens = async (filter) => {
+        const remaining = [];
+        for (const item of pendingListens.splice(0)) {
+          if (!filter || filter(item.event)) item.complete();
+          else remaining.push(item);
+        }
+        pendingListens.push(...remaining);
+        await React.act(async () => {
+          await flush();
+        });
+      };
+
+      let latest;
+      function Harness(props) {
+        latest = exports.useEpochClock(props);
+        return null;
+      }
+      const wrap = (props) => {
+        const el = React.createElement(Harness, props);
+        return strict ? React.createElement(React.StrictMode, null, el) : el;
+      };
+
+      const container = dom.window.document.createElement("div");
+      const root = createRoot(container);
+
+      // プレイモードごとの既定の停止状態。遊ぶモードは進め、作る・見せるモードは止めて始める。
+      assert.equal(exports.defaultStoppedForPlayMode(0), false);
+      assert.equal(exports.defaultStoppedForPlayMode(2), false);
+      assert.equal(exports.defaultStoppedForPlayMode(1), true);
+      assert.equal(exports.defaultStoppedForPlayMode(3), true);
+
+      // 1. トップメニュー相当(visible=false)で起動し、設定読み込みを完了させる。
+      await React.act(async () => {
+        root.render(wrap({ visible: false, playMode: 0, blocked: false, onDue: () => {} }));
+        await flush();
+      });
+      await drainListens();
+      assert.deepEqual(sent, []);
+
+      // 2. 通常モードで都市を開く。clock:state 購読が完了するまでは送信しない。
+      await React.act(async () => {
+        root.render(wrap({ visible: true, playMode: 0, blocked: false, onDue: () => {} }));
+        await flush();
+      });
+      assert.deepEqual(sent, [], `strict=${strict}: must wait for clock:state listener before sending`);
+
+      // clock:state / epoch:due の登録完了後に graphic-reconnected 購読を経て 1 回だけ stopped: false を送る。
+      await drainListens((ev) => ev === "clock:state" || ev === "epoch:due");
+      await drainListens((ev) => ev === "graphic-reconnected");
+      assert.deepEqual(sent, [{ cycleSeconds: 600, stopped: false }], `strict=${strict}: single running clock:set`);
+      assert.equal(latest.stopped, false);
+      assert.equal(latest.clock?.running, true);
+      assert.equal(latest.clock?.remainingSeconds, 600);
+
+      // 3. 手動で一時停止してから都市を閉じ、通常都市を開き直しても初回から stopped: false のみ送る。
+      await React.act(async () => {
+        latest.toggleStopped();
+        await flush();
+      });
+      await drainListens();
+      assert.equal(sent.at(-1)?.stopped, true);
+      assert.equal(latest.clock?.running, false);
+
+      sent.length = 0;
+      await React.act(async () => {
+        root.render(wrap({ visible: false, playMode: 0, blocked: false, onDue: () => {} }));
+        await flush();
+      });
+      await React.act(async () => {
+        root.render(wrap({ visible: true, playMode: 0, blocked: false, onDue: () => {} }));
+        await flush();
+      });
+      assert.deepEqual(sent, []);
+      await drainListens((ev) => ev === "clock:state" || ev === "epoch:due");
+      await drainListens((ev) => ev === "graphic-reconnected");
+      assert.deepEqual(sent, [{ cycleSeconds: 600, stopped: false }]);
+      assert.equal(latest.clock?.running, true);
+
+      // 4. シナリオ作成モードへ切り替えると既定の stopped: true を 1 回だけ送る。
+      sent.length = 0;
+      await React.act(async () => {
+        root.render(wrap({ visible: true, playMode: 1, blocked: false, onDue: () => {} }));
+        await flush();
+      });
+      await drainListens();
+      assert.deepEqual(sent, [{ cycleSeconds: 600, stopped: true }]);
+      assert.equal(latest.stopped, true);
+      assert.equal(latest.clock?.running, false);
+
+      await React.act(async () => {
+        root.unmount();
+        await flush();
+      });
+    }
+  } finally {
+    globalThis.window = prevWindow;
+    globalThis.document = prevDocument;
+    globalThis.IS_REACT_ACT_ENVIRONMENT = prevAct;
+    await dom.close();
+  }
+}
+
+console.log("PASS: Tips manual start, correlated stage replies, computation/sunset/card/finish order, recovery, epoch clock sync and Web IPC");

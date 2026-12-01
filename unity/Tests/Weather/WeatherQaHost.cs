@@ -217,6 +217,15 @@ public sealed class WeatherQaHost : MonoBehaviour
         Check(rush.Phase < WeatherClock.EveningPhase, "the next run is still lowering the sun before its expected time");
         rush.Advance(WeatherClock.DefaultEpochSeconds * 0.2f, true);
         Check(rush.Phase == WeatherClock.EveningPhase, "the next run takes the measured time per epoch for each of its epochs");
+        var aborted = new WeatherClock { Stopped = false };
+        aborted.Advance(aborted.CycleSeconds * 0.25f, false);
+        float phaseBeforeAbort = aborted.Phase;
+        aborted.BeginExecution(1);
+        aborted.Advance(WeatherClock.DefaultEpochSeconds, true);
+        aborted.AbortExecution();
+        aborted.Advance(0f, false);
+        Check(Mathf.Approximately(aborted.Phase, phaseBeforeAbort) && aborted.Running && aborted.RemainingSeconds > 0f,
+            "aborting before sunset restores the daytime phase and resumes the countdown");
         clock.StartMorning();
         Check(clock.Current == WeatherClock.Stage.Day && Mathf.Approximately(clock.Phase, WeatherClock.MorningPhase) && clock.Darkness == 0f, "session start resets to the morning");
 

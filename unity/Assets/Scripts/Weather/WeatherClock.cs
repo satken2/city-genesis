@@ -53,7 +53,7 @@ public sealed class WeatherClock
     private bool dawnRequested, executing;
 
     // Measured from the epoch's start to its sunset request, which includes the city sync before the calculation.
-    private float secondsPerEpoch = DefaultEpochSeconds, executionSeconds, expectedSeconds;
+    private float secondsPerEpoch = DefaultEpochSeconds, executionSeconds, expectedSeconds, preExecutionPhase = MorningPhase;
     private int executionCount = 1;
     private bool measuring;
 
@@ -135,7 +135,16 @@ public sealed class WeatherClock
         executionCount = Mathf.Max(1, count);
         executionSeconds = 0f;
         expectedSeconds = secondsPerEpoch * executionCount;
+        preExecutionPhase = Mathf.Min(Phase, NoonPhase);
         measuring = true;
+    }
+
+    /// <summary>Restore the pre-execution daytime phase when an epoch run ends before sunset (for example, on core error).</summary>
+    public void AbortExecution()
+    {
+        if (!measuring) return;
+        measuring = false;
+        if (Current == Stage.Day) Phase = preExecutionPhase;
     }
 
     public void BeginNight()
@@ -168,6 +177,7 @@ public sealed class WeatherClock
         Darkness = 0f;
         FadeAlpha = 0f;
         dawnRequested = false;
+        measuring = false;
     }
 
     /// <summary>Advance or rewind daytime for capture, only during the day and without passing the evening.</summary>

@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
 using UnityEngine.InputSystem;
+#endif
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
@@ -29,7 +31,7 @@ public sealed class WeatherController : MonoBehaviour
     private IpcClient ipc;
     private GameStateManager state;
     private Coroutine query;
-    private bool pending, suspended, panel, sessionStart = true;
+    private bool pending, suspended, sessionStart = true;
     private bool awaitingDawn, darkenedSent;
     private bool editing, dueSent;
     private bool publishedRunning;
@@ -47,7 +49,10 @@ public sealed class WeatherController : MonoBehaviour
     private float cloudSeed, cookieCoverage = -1f, cookieThickness = -1f;
     private IReadOnlyList<int> weights = WeatherClimate.InitialWeights();
     private EnvironmentSnapshot original;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    private bool panel;
     private GUIStyle panelStyle;
+#endif
     private ReflectionProbe reflection;
     private WeatherPrecipitation precipitation;
 
@@ -170,7 +175,9 @@ public sealed class WeatherController : MonoBehaviour
         }
         if (Clock.FadeAlpha >= 1f && blackFrame < 0) blackFrame = Time.frameCount;
         RefreshSky(false);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
         HandleKeys();
+#endif
     }
 
     private void BindEvents()
@@ -261,7 +268,13 @@ public sealed class WeatherController : MonoBehaviour
 
     private void SetEpochExecuting(bool executing)
     {
-        if (executing || suspended || presentationId == null) return;
+        if (executing || suspended) return;
+        if (presentationId == null)
+        {
+            // Restore the daytime phase if execution ended before sunset so the countdown does not stay stuck at 0:00.
+            Clock.AbortExecution();
+            return;
+        }
         presentationId = null;
         awaitingDawn = true;
         // 新しい月の出現割合を取得してから日の出へ進む。
@@ -521,6 +534,8 @@ public sealed class WeatherController : MonoBehaviour
         sun.cookie = cookie;
     }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    // Debug panel and time/weather shortcuts (F9, F3-F7, F10-F11) are excluded from production builds.
     private void HandleKeys()
     {
         var keyboard = Keyboard.current;
@@ -550,6 +565,7 @@ public sealed class WeatherController : MonoBehaviour
             $"時刻 / Time   {hour:00}:{minute:00}{(Clock.Paused ? "   停止 / Paused" : "")}\n" +
             "F6/F7 天気   F10 固定   F11 再抽選\nF3/F4 時刻を1時間戻す/進める   F5 時刻の停止\nF9 パネルを閉じる（撮影前に非表示）", panelStyle);
     }
+#endif
 
     private void CreateFadeOverlay()
     {

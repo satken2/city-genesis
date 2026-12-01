@@ -444,11 +444,9 @@ fn run_reader_loop(
                     };
 
                     if let Ok(envelope) = serde_json::from_str::<Envelope>(&json_str) {
-                        let app = app.clone();
-                        let state = state.clone();
-                        tauri::async_runtime::spawn(async move {
-                            let _ = handle_incoming_message(app, state, envelope).await;
-                        });
+                        // 状態通知(clock:state 等)や接続通知の順序逆転を防ぐため受信順で処理する。
+                        // ウィンドウ生成だけは受信ループを塞がないよう別タスクで走らせる。
+                        let _ = handle_incoming_message(&app, &state, envelope);
                     }
                 }
                 None => break,
@@ -482,9 +480,9 @@ fn on_graphic_disconnected(app: &AppHandle, state: &SharedState) {
 
 /// Handle a message received from Unity.
 #[cfg(target_os = "windows")]
-pub async fn handle_incoming_message(
-    app: AppHandle,
-    state: SharedState,
+pub fn handle_incoming_message(
+    app: &AppHandle,
+    state: &SharedState,
     envelope: Envelope,
 ) -> Result<(), String> {
     if !envelope.event.starts_with("system:") && !state.lock().graphic_connected {
@@ -494,7 +492,11 @@ pub async fn handle_incoming_message(
         "world:select_object" => {
             let payload: OpenWindowPayload =
                 serde_json::from_value(envelope.payload).map_err(|err| err.to_string())?;
-            window::open_window(app, state, payload).await?;
+            let app = app.clone();
+            let state = state.clone();
+            tauri::async_runtime::spawn(async move {
+                let _ = window::open_window(app, state, payload).await;
+            });
         }
         "game:time_update" => {
             let mut guard = state.lock();
@@ -651,7 +653,7 @@ pub async fn handle_incoming_message(
         "view:ui_visibility" => {
             // Start/end of fly or capture mode. Hide all UI to show only the 3D view while active.
             let visible = envelope.payload.get("visible").and_then(|v| v.as_bool()).unwrap_or(true);
-            window::set_ui_cloaked(&app, !visible);
+            window::set_ui_cloaked(app, !visible);
         }
         "citizen:follow_state" => {
             // Forward citizen following start/end (including Esc or entry into editing mode in Unity) to camera buttons in the citizen panel and tracking list.
@@ -687,7 +689,7 @@ pub async fn handle_incoming_message(
         }
         "system:ping" => {
             send_to_parent(
-                &state,
+                state,
                 make_envelope("tauri", "parent", "system:pong", json!({})),
             )?;
         }
@@ -698,7 +700,7 @@ pub async fn handle_incoming_message(
             // Notification immediately after Unity enters the foreground. Activating Unity as a
             // fullscreen window can make the shell send topmost UI windows behind it, so
             // reassert topmost for all UI afterward. This restores the UI whenever Unity is clicked.
-            window::reassert_topmost(&app);
+            window::reassert_topmost(app);
         }
         "game:loaded" => {
             let loading_id = envelope.payload.get("loading_id").and_then(|v| v.as_u64());
@@ -709,12 +711,12 @@ pub async fn handle_incoming_message(
         }
         "opening:shown" => {
             if let Some(stage) = envelope.payload["stage"].as_i64() {
-                crate::opening::shown(&app, &state, stage);
+                crate::opening::shown(app, state, stage);
             }
         }
         "system:graphic_ready" => {
             // A newly started Unity instance is not in fly or capture mode; restore UI hidden by the previous instance.
-            window::set_ui_cloaked(&app, false);
+            window::set_ui_cloaked(app, false);
             let expected = crate::version::definition();
             let compatible = envelope.payload["ipc_contract_version"] == expected["ipc_contract_version"]
                 && envelope.payload["core_compatible"] == true;
@@ -726,14 +728,14 @@ pub async fn handle_incoming_message(
             }
             let mut reply = expected;
             reply["accepted"] = json!(compatible);
-            send_to_parent(&state, make_envelope("tauri", "parent", "system:ready", reply))?;
+            send_to_parent(state, make_envelope("tauri", "parent", "system:ready", reply))?;
             if !compatible {
                 let _ = app.emit("compatibility-error", "IPC_CONTRACT_MISMATCH");
                 return Ok(());
             }
             let connected = state.lock().backend_health.connected;
-            crate::publish_backend_connection(&app, &state, connected);
-            crate::publish_verification(&state);
+            crate::publish_backend_connection(app, state, connected);
+            crate::publish_verification(state);
 
             // Unity startup completion notification, sent both on first
             // launch and after Tauri automatically restarts Unity following
@@ -752,14 +754,14 @@ pub async fn handle_incoming_message(
                 seen
             };
             if is_reconnect {
-                window::close_all_popup_windows(&app, &state);
+                window::close_all_popup_windows(app, state);
             }
             let (loading, started, has_session) = {
                 let guard = state.lock();
                 (guard.is_loading, guard.loading_started, guard.last_session_id.is_some())
             };
             if loading && started {
-                crate::send_game_start_ipc(&state, &app);
+                crate::send_game_start_ipc(state, app);
             } else if !loading && has_session {
                 let app = app.clone();
                 let state = state.clone();
@@ -769,9 +771,9 @@ pub async fn handle_incoming_message(
                     }
                 });
             }
-            crate::opening::graphic_ready(&app, &state)?;
+            crate::opening::graphic_ready(app, state)?;
             // Unity brings itself to the foreground on startup, which can send the UI behind it.
-            window::reassert_topmost(&app);
+            window::reassert_topmost(app);
             let _ = app.emit("graphic-reconnected", envelope.payload);
         }
         "system:graphic_stopped" => {
@@ -779,7 +781,7 @@ pub async fn handle_incoming_message(
             // crashes. If Unity stops while waiting for rendering during development without a Unity
             // launch, game:loaded will never arrive; immediately switch Tips to the Start button. Restore
             // UI here as well, since stopping in fly or capture mode prevents the usual restore notification.
-            window::set_ui_cloaked(&app, false);
+            window::set_ui_cloaked(app, false);
             let mut guard = state.lock();
             guard.graphic_connected = false;
             #[cfg(all(debug_assertions, dev))]
@@ -796,7 +798,7 @@ pub async fn handle_incoming_message(
         }
         _ => {
             send_to_parent(
-                &state,
+                state,
                 make_envelope(
                     "tauri",
                     "parent",

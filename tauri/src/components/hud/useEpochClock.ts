@@ -18,13 +18,20 @@ import { loadAppSettings, type AppSettings } from "../../utils/settings";
 
 const RUNNING_PLAY_MODES = [PLAY_MODE_NORMAL, PLAY_MODE_TUTORIAL];
 
+/** プレイモードごとの既定の停止状態。遊ぶモードは進め、作る・見せるモードは止めて始める。 */
+export function defaultStoppedForPlayMode(playMode: number): boolean {
+  return !RUNNING_PLAY_MODES.includes(playMode);
+}
+
 /** Unity から受けた残り時間と、受けた時刻(performance.now)。 */
 export type EpochClockSnapshot = { remainingSeconds: number; running: boolean; receivedAt: number };
 
 function subscribe<T>(event: string, handler: (payload: T) => void): () => void {
   let disposed = false;
   let unlisten: UnlistenFn | undefined;
-  listen<T>(event, ({ payload }) => handler(payload))
+  listen<T>(event, ({ payload }) => {
+    if (!disposed) handler(payload);
+  })
     .then((fn) => (disposed ? fn() : (unlisten = fn)))
     .catch(console.error);
   return () => {
@@ -40,16 +47,20 @@ export function useEpochClock(options: {
   onDue: (stop: () => void) => void;
 }) {
   const { visible, playMode, blocked, onDue } = options;
-  const [stopped, setStopped] = useState(true);
+  // 都市を開くたびとモードが変わるたびに、副作用を待たずレンダー中に既定の停止状態へ揃える。
+  // 副作用で戻すと古い停止状態のまま先に clock:set が飛んで 2 連送信になる。
+  const [scope, setScope] = useState({ visible, playMode });
+  const [stopped, setStopped] = useState(() => (visible ? defaultStoppedForPlayMode(playMode) : true));
+  if (scope.visible !== visible || scope.playMode !== playMode) {
+    setScope({ visible, playMode });
+    if (visible) setStopped(defaultStoppedForPlayMode(playMode));
+  }
   const [minutes, setMinutes] = useState<number | null>(null);
   const [clock, setClock] = useState<EpochClockSnapshot | null>(null);
+  const [listening, setListening] = useState(false);
   const onDueRef = useRef(onDue);
   onDueRef.current = onDue;
   const stop = useCallback(() => setStopped(true), []);
-
-  useEffect(() => {
-    if (visible) setStopped(!RUNNING_PLAY_MODES.includes(playMode));
-  }, [visible, playMode]);
 
   useEffect(() => {
     let disposed = false;
@@ -64,29 +75,67 @@ export function useEpochClock(options: {
     };
   }, []);
 
-  const sentStopped = stopped || blocked;
-  useEffect(() => {
-    if (!visible || minutes === null) return;
-    const send = () => void sendClockSettings(minutes * 60, sentStopped).catch(console.error);
-    send();
-    return subscribe("graphic-reconnected", send);
-  }, [visible, minutes, sentStopped]);
-
+  // Unity は clock:set に即座に clock:state で応えるため、受信リスナーの登録完了を待ってから設定を送る。
   useEffect(() => {
     if (!visible) {
       setClock(null);
+      setListening(false);
       return;
     }
-    const unsubscribeState = subscribe<ClockState>(IPC_EVENT_CLOCK_STATE, (payload) => {
-      if (!payload || !Number.isFinite(payload.remaining_seconds)) return;
-      setClock({ remainingSeconds: payload.remaining_seconds, running: payload.running === true, receivedAt: performance.now() });
-    });
-    const unsubscribeDue = subscribe(IPC_EVENT_EPOCH_DUE, () => onDueRef.current(stop));
+    let disposed = false;
+    let unlistenState: UnlistenFn | undefined;
+    let unlistenDue: UnlistenFn | undefined;
+    void Promise.all([
+      listen<ClockState>(IPC_EVENT_CLOCK_STATE, ({ payload }) => {
+        if (disposed || !payload || !Number.isFinite(payload.remaining_seconds)) return;
+        setClock({ remainingSeconds: payload.remaining_seconds, running: payload.running === true, receivedAt: performance.now() });
+      }),
+      listen(IPC_EVENT_EPOCH_DUE, () => {
+        if (!disposed) onDueRef.current(stop);
+      }),
+    ])
+      .then(([fnState, fnDue]) => {
+        if (disposed) {
+          fnState();
+          fnDue();
+          return;
+        }
+        unlistenState = fnState;
+        unlistenDue = fnDue;
+        setListening(true);
+      })
+      .catch(console.error);
     return () => {
-      unsubscribeState();
-      unsubscribeDue();
+      disposed = true;
+      setListening(false);
+      unlistenState?.();
+      unlistenDue?.();
     };
   }, [visible, stop]);
+
+  const sentStopped = stopped || blocked;
+  useEffect(() => {
+    if (!visible || !listening || minutes === null) return;
+    let disposed = false;
+    let unlisten: UnlistenFn | undefined;
+    const send = () => void sendClockSettings(minutes * 60, sentStopped).catch(console.error);
+    void listen("graphic-reconnected", () => {
+      if (!disposed) send();
+    })
+      .then((fn) => {
+        if (disposed) {
+          fn();
+          return;
+        }
+        unlisten = fn;
+        send();
+      })
+      .catch(console.error);
+    return () => {
+      disposed = true;
+      unlisten?.();
+    };
+  }, [visible, listening, minutes, sentStopped]);
 
   const toggleStopped = useCallback(() => setStopped((value) => !value), []);
 
