@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% (do que falta para o custo mínimo de vida)",
     "welfareHint": "O seguro-desemprego é destinado a cidadãos em idade de trabalhar e abaixo da idade de aposentadoria que não trabalham nem estudam; a aposentadoria, a cidadãos que atingiram a idade de aposentadoria. O pagamento em dinheiro vai para todos os moradores, independentemente da idade ou de terem emprego. O auxílio de subsistência cobre a diferença dos domicílios cujo saldo somado aos benefícios não chega ao custo mínimo de vida.",
     "repairTitle": "Configurações de reparo",
-    "repairDescription": "Define o limite de durabilidade a partir do qual começam os reparos de edifícios públicos e vias. Quando a durabilidade fica abaixo do limite, o reparo começa com certa probabilidade.",
+    "repairDescription": "Define o limite de durabilidade a partir do qual começam os reparos de edifícios públicos e vias.",
     "repairThresholdBuilding": "Limite de reparo: edifícios públicos",
     "repairThresholdPath": "Limite de reparo: vias",
     "unsavedChanges": "Há alterações não salvas",

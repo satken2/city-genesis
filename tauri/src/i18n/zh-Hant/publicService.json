@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "%（相對於最低生活費缺口）",
     "welfareHint": "失業給付面向達到工作年齡、未滿退休年齡且既無工作也未就學的市民；年金面向達到退休年齡的市民。現金發放面向全體居民，不論年齡和就業狀況。生活扶助為餘額加給付仍不足最低生活費的家庭補足差額。",
     "repairTitle": "維修設定",
-    "repairDescription": "設定公共建築與道路開始維修的耐久度閾值。耐久度低於閾值時將依機率開始維修。",
+    "repairDescription": "設定公共建築與道路開始維修的耐久度閾值。",
     "repairThresholdBuilding": "公共建築維修閾值",
     "repairThresholdPath": "道路維修閾值",
     "unsavedChanges": "有未儲存的變更",

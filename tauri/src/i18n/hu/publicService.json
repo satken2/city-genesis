@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% (a létminimumtól való elmaradás arányában)",
     "welfareHint": "Munkanélküli-ellátást a munkavállalási korhatárt elért, de nyugdíjkorhatár alatti polgárok kapnak, akiknek nincs munkájuk és nem tanulnak. Nyugdíjat a nyugdíjkorhatárt elért polgárok kapnak. Pénzbeli támogatást életkortól és foglalkoztatástól függetlenül minden lakos kap. A létfenntartási segély azoknak a háztartásoknak pótolja a hiányzó összeget, amelyeknek a megtakarítása és a juttatásai együtt sem érik el a létminimumot.",
     "repairTitle": "Felújítási beállítások",
-    "repairDescription": "Annak a tartóssági küszöbnek a beállítása, amelynél a középületek és utak felújítása megkezdődik. Ha a tartósság a küszöb alá esik, a felújítás valószínűségi alapon indul el.",
+    "repairDescription": "Annak a tartóssági küszöbnek a beállítása, amelynél a középületek és utak felújítása megkezdődik.",
     "repairThresholdBuilding": "Középületek felújítási küszöbe",
     "repairThresholdPath": "Utak felújítási küszöbe",
     "unsavedChanges": "Nem mentett változtatások vannak",

@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% (最低生活費への不足額比)",
     "welfareHint": "失業給付は就労可能年齢以上・退職年齢未満で雇用も就学もない市民、年金は退職年齢以上の市民が対象です。現金の支給は年齢や仕事の有無を問わず住民全員が対象です。生活扶助は残高と給付を合わせても最低生活費に届かない世帯へ不足分を補填します。",
     "repairTitle": "補修設定",
-    "repairDescription": "公共建物・道路の補修を開始する耐久度の閾値を設定します。耐久度が閾値を下回ると確率的に補修が開始されます。",
+    "repairDescription": "公共建物・道路の補修を開始する耐久度の閾値を設定します。",
     "repairThresholdBuilding": "公共建物 補修閾値",
     "repairThresholdPath": "道路 補修閾値",
     "unsavedChanges": "未保存の変更があります",

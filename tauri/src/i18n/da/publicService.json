@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% af manglen op til mindste leveomkostninger",
     "welfareHint": "Dagpenge gives til borgere i den erhvervsaktive alder under pensionsalderen, som hverken har job eller går i skole. Pension gives til borgere på eller over pensionsalderen. Kontant udbetaling gives til alle indbyggere uanset alder og beskæftigelse. Forsørgelseshjælp dækker det, der mangler, for husstande, hvis likvide midler og ydelser tilsammen ikke når op på de mindste leveomkostninger.",
     "repairTitle": "Reparation",
-    "repairDescription": "Indstil den holdbarhedstærskel, hvor reparation af offentlige bygninger og veje begynder. Når holdbarheden kommer under tærsklen, starter reparationen med en vis sandsynlighed.",
+    "repairDescription": "Indstil den holdbarhedstærskel, hvor reparation af offentlige bygninger og veje begynder.",
     "repairThresholdBuilding": "Tærskel for offentlige bygninger",
     "repairThresholdPath": "Tærskel for veje",
     "unsavedChanges": "Du har ændringer, der ikke er gemt",

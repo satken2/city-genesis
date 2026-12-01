@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% av manglende beløp opp til minste levekostnad",
     "welfareHint": "Dagpenger går til innbyggere i yrkesaktiv alder under pensjonsalder som verken har jobb eller går på skole. Pensjon går til innbyggere som har nådd pensjonsalderen. Kontantutbetaling går til alle beboere uansett alder og arbeid. Sosialhjelp dekker det som mangler for husholdninger der saldo og ytelser til sammen ikke når opp til minste levekostnad.",
     "repairTitle": "Vedlikeholdsinnstillinger",
-    "repairDescription": "Angi holdbarhetsterskelen der vedlikehold av offentlige bygninger og veier begynner. Når holdbarheten faller under terskelen, starter vedlikeholdet med en viss sannsynlighet.",
+    "repairDescription": "Angi holdbarhetsterskelen der vedlikehold av offentlige bygninger og veier begynner.",
     "repairThresholdBuilding": "Terskel for offentlige bygninger",
     "repairThresholdPath": "Terskel for veier",
     "unsavedChanges": "Du har ulagrede endringer",

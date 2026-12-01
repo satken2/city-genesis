@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% vajeesta vähimmäiselinkustannuksiin",
     "welfareHint": "Työttömyysetuutta saavat työikäiset, eläkeikää nuoremmat kaupunkilaiset, jotka eivät käy töissä eivätkä koulua. Eläkettä saavat eläkeiän saavuttaneet. Rahasuoritus maksetaan kaikille asukkaille iästä ja työtilanteesta riippumatta. Toimeentulotuki täydentää niiden kotitalouksien tuloja, joiden rahavarat ja etuudet yhteensä jäävät alle vähimmäiselinkustannusten.",
     "repairTitle": "Korjausasetukset",
-    "repairDescription": "Aseta kuntoraja, jonka alittuessa julkisten rakennusten ja teiden korjaus alkaa. Kun kunto laskee rajan alle, korjaus alkaa satunnaisesti.",
+    "repairDescription": "Aseta kuntoraja, jonka alittuessa julkisten rakennusten ja teiden korjaus alkaa.",
     "repairThresholdBuilding": "Julkisten rakennusten raja-arvo",
     "repairThresholdPath": "Teiden raja-arvo",
     "unsavedChanges": "Tallentamattomia muutoksia",

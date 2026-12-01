@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% of shortfall to minimum living cost",
     "welfareHint": "Unemployment benefits go to citizens of working age below retirement age who have neither a job nor a school. Pensions go to citizens at or above retirement age. Cash payments go to every resident regardless of age or employment. Livelihood assistance tops up households whose cash plus benefits fall short of the minimum living cost.",
     "repairTitle": "Maintenance Settings",
-    "repairDescription": "Set the durability threshold at which public buildings and roads begin repair. When durability falls below the threshold, repair starts probabilistically.",
+    "repairDescription": "Set the durability threshold at which public buildings and roads begin repair.",
     "repairThresholdBuilding": "Public Building Threshold",
     "repairThresholdPath": "Road Threshold",
     "unsavedChanges": "You have unsaved changes",

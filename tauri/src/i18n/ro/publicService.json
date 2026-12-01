@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% (din diferența până la costul minim al vieții)",
     "welfareHint": "Ajutorul de șomaj se acordă cetățenilor care au vârsta de muncă, nu au ajuns la vârsta de pensionare și nici nu lucrează, nici nu studiază. Pensia se acordă cetățenilor care au atins vârsta de pensionare. Plățile în bani se acordă tuturor locuitorilor, indiferent de vârstă sau loc de muncă. Ajutorul social acoperă diferența pentru gospodăriile ale căror economii și prestații, adunate, nu ajung la costul minim al vieții.",
     "repairTitle": "Setări de reparații",
-    "repairDescription": "Setează pragul de durabilitate de la care încep reparațiile clădirilor publice și ale drumurilor. Când durabilitatea scade sub prag, reparația începe cu o anumită probabilitate.",
+    "repairDescription": "Setează pragul de durabilitate de la care încep reparațiile clădirilor publice și ale drumurilor.",
     "repairThresholdBuilding": "Prag de reparație – clădiri publice",
     "repairThresholdPath": "Prag de reparație – drumuri",
     "unsavedChanges": "Ai modificări nesalvate",

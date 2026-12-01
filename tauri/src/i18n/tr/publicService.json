@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% (asgari geçim maliyetine göre eksik tutar)",
     "welfareHint": "İşsizlik ödeneği, çalışma yaşında olup emeklilik yaşının altında bulunan, ne çalışan ne de okula giden vatandaşlara; emekli maaşı ise emeklilik yaşındaki ve üzerindeki vatandaşlara verilir. Nakit ödeme, yaşa ve iş durumuna bakılmaksızın tüm sakinlere verilir. Geçim yardımı, bakiyesi ve aldığı yardımların toplamı asgari geçim maliyetine ulaşmayan hanelerin eksiğini kapatır.",
     "repairTitle": "Onarım ayarları",
-    "repairDescription": "Kamu binaları ve yolların onarımına başlanacağı dayanıklılık eşiğini belirler. Dayanıklılık eşiğin altına düştüğünde onarım belirli bir olasılıkla başlar.",
+    "repairDescription": "Kamu binaları ve yolların onarımına başlanacağı dayanıklılık eşiğini belirler.",
     "repairThresholdBuilding": "Kamu binaları onarım eşiği",
     "repairThresholdPath": "Yollar onarım eşiği",
     "unsavedChanges": "Kaydedilmemiş değişiklikler var",

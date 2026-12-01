@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% del déficit respecto al costo mínimo de vida",
     "welfareHint": "La prestación por desempleo se paga a ciudadanos en edad laboral menores de la edad de jubilación sin empleo ni escuela. La pensión se paga a ciudadanos con la edad de jubilación o más. El pago en efectivo se entrega a todos los residentes, sin importar su edad ni su situación laboral. La asistencia de subsistencia cubre la diferencia de los hogares cuyo efectivo más prestaciones no alcanza el costo mínimo de vida.",
     "repairTitle": "Ajustes de reparación",
-    "repairDescription": "Define el umbral de durabilidad a partir del cual se repara un edificio público o una calle. Cuando la durabilidad cae por debajo del umbral, la reparación inicia de forma probabilística.",
+    "repairDescription": "Define el umbral de durabilidad a partir del cual se repara un edificio público o una calle.",
     "repairThresholdBuilding": "Umbral de edificios públicos",
     "repairThresholdPath": "Umbral de calles",
     "unsavedChanges": "Hay cambios sin guardar",

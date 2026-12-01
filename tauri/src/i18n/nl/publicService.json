@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% van het tekort tot het bestaansminimum",
     "welfareHint": "De werkloosheidsuitkering is voor burgers in de werkende leeftijd onder de pensioenleeftijd die geen werk hebben en niet naar school gaan. Het pensioen is voor burgers vanaf de pensioenleeftijd. De geldelijke uitkering gaat naar alle inwoners, ongeacht leeftijd of werk. De bijstand vult huishoudens aan van wie het saldo plus uitkeringen onder het bestaansminimum blijft.",
     "repairTitle": "Herstelinstellingen",
-    "repairDescription": "Stel de duurzaamheidsdrempel in waaronder herstel van openbare gebouwen en wegen begint. Zakt de duurzaamheid onder de drempel, dan begint het herstel met een zekere kans.",
+    "repairDescription": "Stel de duurzaamheidsdrempel in waaronder herstel van openbare gebouwen en wegen begint.",
     "repairThresholdBuilding": "Herstelgrens openbare gebouwen",
     "repairThresholdPath": "Herstelgrens wegen",
     "unsavedChanges": "Je hebt niet-opgeslagen wijzigingen",

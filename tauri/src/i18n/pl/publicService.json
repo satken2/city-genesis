@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% (brakującej kwoty do minimum socjalnego)",
     "welfareHint": "Zasiłek dla bezrobotnych przysługuje obywatelom w wieku produkcyjnym, poniżej wieku emerytalnego, którzy ani nie pracują, ani się nie uczą. Emerytura przysługuje obywatelom, którzy osiągnęli wiek emerytalny. Wypłaty gotówkowe otrzymują wszyscy mieszkańcy niezależnie od wieku i zatrudnienia. Pomoc socjalna uzupełnia brakującą kwotę gospodarstwom domowym, którym oszczędności i świadczenia łącznie nie wystarczają na minimum socjalne.",
     "repairTitle": "Ustawienia napraw",
-    "repairDescription": "Ustaw próg trwałości, przy którym rozpoczyna się naprawa budynków publicznych i dróg. Gdy trwałość spadnie poniżej progu, naprawa rozpoczyna się z pewnym prawdopodobieństwem.",
+    "repairDescription": "Ustaw próg trwałości, przy którym rozpoczyna się naprawa budynków publicznych i dróg.",
     "repairThresholdBuilding": "Próg napraw budynków publicznych",
     "repairThresholdPath": "Próg napraw dróg",
     "unsavedChanges": "Masz niezapisane zmiany",

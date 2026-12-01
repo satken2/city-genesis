@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% av underskottet mot existensminimum",
     "welfareHint": "Arbetslöshetsersättning går till medborgare i arbetsför ålder under pensionsåldern som varken arbetar eller studerar. Pension går till medborgare som har nått pensionsåldern. Kontantutbetalning går till alla invånare oavsett ålder och sysselsättning. Försörjningsstöd fyller ut för hushåll vars pengar och bidrag tillsammans inte når upp till existensminimum.",
     "repairTitle": "Reparationsinställningar",
-    "repairDescription": "Ställ in den hållbarhetsgräns där offentliga byggnader och vägar börjar repareras. När hållbarheten sjunker under gränsen kan en reparation starta slumpmässigt.",
+    "repairDescription": "Ställ in den hållbarhetsgräns där offentliga byggnader och vägar börjar repareras.",
     "repairThresholdBuilding": "Gräns för offentliga byggnader",
     "repairThresholdPath": "Gräns för vägar",
     "unsavedChanges": "Det finns osparade ändringar",

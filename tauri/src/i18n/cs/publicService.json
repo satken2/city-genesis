@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% (z chybějící částky do životního minima)",
     "welfareHint": "Podpora v nezaměstnanosti náleží občanům v produktivním věku pod důchodovým věkem, kteří nepracují ani nestudují; důchod občanům v důchodovém věku a starším. Peněžní příspěvek dostávají všichni obyvatelé bez ohledu na věk či zaměstnání. Dávka v hmotné nouzi doplácí rozdíl domácnostem, kterým ani hotovost a dávky dohromady nestačí na životní minimum.",
     "repairTitle": "Nastavení oprav",
-    "repairDescription": "Nastavte práh životnosti, při kterém se začnou opravovat veřejné budovy a silnice. Když životnost klesne pod práh, oprava se s určitou pravděpodobností zahájí.",
+    "repairDescription": "Nastavte práh životnosti, při kterém se začnou opravovat veřejné budovy a silnice.",
     "repairThresholdBuilding": "Práh oprav veřejných budov",
     "repairThresholdPath": "Práh oprav silnic",
     "unsavedChanges": "Máte neuložené změny",

@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "%（相对于最低生活费缺口）",
     "welfareHint": "失业救济面向达到工作年龄、未满退休年龄且既无工作也未就学的市民；养老金面向达到退休年龄的市民。现金发放面向全体居民，不论年龄和就业状况。生活救助为余额加补助仍不足最低生活费的家庭补足差额。",
     "repairTitle": "维修设置",
-    "repairDescription": "设置公共建筑与道路开始维修的耐久度阈值。耐久度低于阈值时将按概率开始维修。",
+    "repairDescription": "设置公共建筑与道路开始维修的耐久度阈值。",
     "repairThresholdBuilding": "公共建筑维修阈值",
     "repairThresholdPath": "道路维修阈值",
     "unsavedChanges": "有未保存的更改",

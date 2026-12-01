@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% (do que falta para o custo de vida mínimo)",
     "welfareHint": "O subsídio de desemprego destina-se aos cidadãos em idade ativa, abaixo da idade da reforma, que não trabalham nem estudam; a pensão, aos cidadãos com idade igual ou superior à da reforma. O apoio em dinheiro abrange todos os moradores, independentemente da idade ou do emprego. O apoio de subsistência cobre o que falta aos agregados cujo saldo, somado às prestações, não chega ao custo de vida mínimo.",
     "repairTitle": "Reparações",
-    "repairDescription": "Define o limiar de durabilidade a partir do qual os edifícios públicos e as estradas começam a ser reparados. Quando a durabilidade desce abaixo do limiar, a reparação começa de forma aleatória.",
+    "repairDescription": "Define o limiar de durabilidade a partir do qual os edifícios públicos e as estradas começam a ser reparados.",
     "repairThresholdBuilding": "Limiar dos edifícios públicos",
     "repairThresholdPath": "Limiar das estradas",
     "unsavedChanges": "Há alterações por guardar",

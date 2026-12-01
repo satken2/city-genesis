@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% (nisbah kepada kekurangan kos sara hidup minimum)",
     "welfareHint": "Faedah pengangguran diberikan kepada warga kota yang mencapai umur bekerja tetapi belum mencapai umur persaraan dan tidak bekerja atau bersekolah. Pencen diberikan kepada warga kota yang mencapai umur persaraan. Bayaran tunai diberikan kepada semua penduduk tanpa mengira umur atau pekerjaan. Bantuan sara hidup menampung kekurangan bagi isi rumah yang baki wang dan bayarannya masih tidak mencapai kos sara hidup minimum.",
     "repairTitle": "Tetapan pembaikan",
-    "repairDescription": "Tetapkan ambang ketahanan untuk memulakan pembaikan bangunan awam dan jalan. Apabila ketahanan jatuh di bawah ambang, pembaikan dimulakan secara rawak.",
+    "repairDescription": "Tetapkan ambang ketahanan untuk memulakan pembaikan bangunan awam dan jalan.",
     "repairThresholdBuilding": "Ambang pembaikan bangunan awam",
     "repairThresholdPath": "Ambang pembaikan jalan",
     "unsavedChanges": "Ada perubahan yang belum disimpan",

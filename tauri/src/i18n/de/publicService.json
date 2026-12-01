@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% (des Fehlbetrags zum Existenzminimum)",
     "welfareHint": "Arbeitslosengeld erhalten Bürger im erwerbsfähigen Alter unterhalb des Rentenalters, die weder arbeiten noch eine Schule besuchen; Rente erhalten Bürger ab dem Rentenalter. Die Barauszahlung erhalten alle Einwohner unabhängig von Alter und Beschäftigung. Die Sozialhilfe gleicht bei Haushalten, deren Guthaben samt Leistungen das Existenzminimum nicht erreicht, den Fehlbetrag aus.",
     "repairTitle": "Instandsetzung",
-    "repairDescription": "Legt den Haltbarkeitsschwellenwert fest, ab dem öffentliche Gebäude und Straßen instand gesetzt werden. Sinkt die Haltbarkeit unter den Schwellenwert, beginnt die Instandsetzung mit einer gewissen Wahrscheinlichkeit.",
+    "repairDescription": "Legt den Haltbarkeitsschwellenwert fest, ab dem öffentliche Gebäude und Straßen instand gesetzt werden.",
     "repairThresholdBuilding": "Schwellenwert öffentliche Gebäude",
     "repairThresholdPath": "Schwellenwert Straßen",
     "unsavedChanges": "Es gibt ungespeicherte Änderungen",

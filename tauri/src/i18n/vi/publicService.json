@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% (so với phần thiếu hụt chi phí sinh hoạt tối thiểu)",
     "welfareHint": "Trợ cấp thất nghiệp dành cho công dân từ tuổi lao động đến dưới tuổi nghỉ hưu, không đi làm và không đi học. Lương hưu dành cho công dân từ tuổi nghỉ hưu trở lên. Phát tiền mặt dành cho mọi cư dân, không kể tuổi tác hay việc làm. Trợ cấp sinh hoạt bù phần thiếu cho những hộ có số dư cộng trợ cấp vẫn không đủ chi phí sinh hoạt tối thiểu.",
     "repairTitle": "Thiết lập sửa chữa",
-    "repairDescription": "Đặt ngưỡng độ bền để bắt đầu sửa chữa tòa nhà công cộng và đường. Khi độ bền xuống dưới ngưỡng, việc sửa chữa sẽ bắt đầu theo xác suất.",
+    "repairDescription": "Đặt ngưỡng độ bền để bắt đầu sửa chữa tòa nhà công cộng và đường.",
     "repairThresholdBuilding": "Ngưỡng sửa chữa tòa nhà công cộng",
     "repairThresholdPath": "Ngưỡng sửa chữa đường",
     "unsavedChanges": "Có thay đổi chưa lưu",

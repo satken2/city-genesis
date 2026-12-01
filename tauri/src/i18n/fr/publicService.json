@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% du manque par rapport au coût de vie minimal",
     "welfareHint": "L'allocation chômage est versée aux citoyens en âge de travailler, sous l'âge de la retraite, sans emploi ni école. La pension est versée aux citoyens ayant atteint l'âge de la retraite. Le versement en espèces est accordé à tous les résidents, quels que soient leur âge et leur situation professionnelle. L'aide à la subsistance comble l'écart des ménages dont les liquidités et prestations n'atteignent pas le coût de vie minimal.",
     "repairTitle": "Paramètres d'entretien",
-    "repairDescription": "Définit le seuil de durabilité à partir duquel la réparation d'un bâtiment public ou d'une route commence. Sous ce seuil, la réparation démarre de façon probabiliste.",
+    "repairDescription": "Définit le seuil de durabilité à partir duquel la réparation d'un bâtiment public ou d'une route commence.",
     "repairThresholdBuilding": "Seuil des bâtiments publics",
     "repairThresholdPath": "Seuil des routes",
     "unsavedChanges": "Des modifications ne sont pas enregistrées",

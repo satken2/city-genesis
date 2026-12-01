@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% (rispetto a quanto manca al minimo vitale)",
     "welfareHint": "Il sussidio di disoccupazione spetta ai cittadini in età lavorativa, sotto l'età pensionabile, che non lavorano né studiano; la pensione ai cittadini che hanno raggiunto l'età pensionabile. Il contributo in denaro spetta a tutti i residenti, indipendentemente da età e lavoro. Il sostegno al reddito copre la differenza per i nuclei familiari che, sommando saldo e prestazioni, non raggiungono il minimo vitale.",
     "repairTitle": "Impostazioni di riparazione",
-    "repairDescription": "Imposta la soglia di durabilità sotto la quale inizia la riparazione di edifici pubblici e strade. Quando la durabilità scende sotto la soglia, la riparazione inizia con una certa probabilità.",
+    "repairDescription": "Imposta la soglia di durabilità sotto la quale inizia la riparazione di edifici pubblici e strade.",
     "repairThresholdBuilding": "Soglia di riparazione edifici pubblici",
     "repairThresholdPath": "Soglia di riparazione strade",
     "unsavedChanges": "Ci sono modifiche non salvate",

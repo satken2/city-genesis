@@ -77,7 +77,7 @@
     "welfareShortfallRatioUnit": "% (terhadap kekurangan dari biaya hidup minimum)",
     "welfareHint": "Tunjangan pengangguran diberikan kepada warga berusia kerja yang belum mencapai usia pensiun dan tidak bekerja maupun bersekolah, sedangkan pensiun diberikan kepada warga yang telah mencapai usia pensiun. Bantuan tunai diberikan kepada seluruh penduduk tanpa memandang usia atau status pekerjaan. Bantuan biaya hidup menutup kekurangan bagi rumah tangga yang saldo dan tunjangannya digabungkan pun belum mencapai biaya hidup minimum.",
     "repairTitle": "Pengaturan perbaikan",
-    "repairDescription": "Atur ambang daya tahan untuk memulai perbaikan bangunan umum dan jalan. Jika daya tahan turun di bawah ambang, perbaikan akan dimulai dengan peluang tertentu.",
+    "repairDescription": "Atur ambang daya tahan untuk memulai perbaikan bangunan umum dan jalan.",
     "repairThresholdBuilding": "Ambang perbaikan bangunan umum",
     "repairThresholdPath": "Ambang perbaikan jalan",
     "unsavedChanges": "Ada perubahan yang belum disimpan",

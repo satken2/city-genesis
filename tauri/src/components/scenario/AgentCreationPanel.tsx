@@ -5,7 +5,7 @@ import { describeError } from "../../utils/errors";
  * Create one nonbuilding agent (private facility = TYPE_STANDARD / trade hub = TYPE_TRADE) already occupying an
  * existing shared building and active.
  * Normal play uses spawn then relocation; scenario authors need to place facilities directly without waiting.
- * POST /api/v1/scenario-tools/tenant-agent handles creation: occupancy, district/parcel inheritance, rent/wage
+ * POST /api/v1/scenario-tools/tenant-agent handles creation: occupancy, district/parcel inheritance, wage
  * seeding, and activation.
  *
  * Workflow: type → variant dropdown → Select Building → click a building in 3D → occupied floors → Create.
