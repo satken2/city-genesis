@@ -1161,11 +1161,13 @@ fn show_notification(
     message: String,
     icon_path: Option<String>,
     duration_ms: Option<u64>,
+    silent: Option<bool>,
 ) -> Result<(), String> {
     let payload = crate::messages::NotificationPayload {
         message,
         icon_path: icon_path.unwrap_or_else(|| String::new()),
         duration_ms,
+        silent,
     };
     window::enqueue_notification(&app, state.inner(), payload);
     Ok(())

@@ -159,13 +159,12 @@ export class BgmManager {
       }
     }).catch(console.error);
 
-    // Stop BGM during epoch presentation (confirmation through results closure). The core
-    // date advances during execution, so prevent monthly tracks switching mid-presentation.
-    // Use lower priority than the results window's request (10) so its music plays while visible.
+    // エポック実行中は完了まで開始時点のBGMを維持し、処理中の日付進行による途中切替を防ぐ。
+    // 結果ウィンドウの要求(priority: 10)より低い優先度にして、表示中だけ結果BGMへ切り替えられるようにする。
     listen<{ executing: boolean }>("epoch:executing", (event) => {
       if (this.destroyed) return;
       if (event.payload.executing) {
-        this.requestBgm("epoch_executing", "none", 5);
+        this.requestBgm("epoch_executing", this.resolveMonthlyTrack(), 5);
       } else {
         this.releaseBgm("epoch_executing");
       }
@@ -236,6 +235,16 @@ export class BgmManager {
     this.evaluateTrack();
   }
 
+  private resolveMonthlyTrack(): string {
+    if (this.currentMonth !== null) {
+      const monthStr = this.currentMonth.toString().padStart(2, "0");
+      if (BGM_TRACKS[monthStr]) {
+        return monthStr;
+      }
+    }
+    return "default";
+  }
+
   private evaluateTrack() {
     if (!this.isGameActive && this.openingStage === null) {
       this.stop();
@@ -248,11 +257,8 @@ export class BgmManager {
       targetTrackKey = this.openingStage === 3 ? "opening-city" : "02";
     } else if (this.overrideStack.length > 0) {
       targetTrackKey = this.overrideStack[0].track;
-    } else if (this.currentMonth !== null) {
-      const monthStr = this.currentMonth.toString().padStart(2, "0");
-      if (BGM_TRACKS[monthStr]) {
-        targetTrackKey = monthStr;
-      }
+    } else {
+      targetTrackKey = this.resolveMonthlyTrack();
     }
 
     if (targetTrackKey === "none") {

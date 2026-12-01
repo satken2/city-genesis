@@ -37,7 +37,9 @@ public sealed class CameraAmbience : MonoBehaviour
             if (ipc != null) ipc.OnAmbienceVolume += SetVolume;
         }
         var camera = Camera.main;
-        bool active = camera != null && (OpeningMovie.HasLandscape || (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted()));
+        // Silence world ambience while initial loading and Tips hide the scene; start on game:reveal.
+        bool active = camera != null && (OpeningMovie.HasLandscape ||
+            (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted() && GameStateManager.Instance.IsWorldVisible));
         if (!active) { StopAudio(); return; }
         var position = camera.transform.position;
         float proximity = Proximity(RelativeHeight(position.y, Utils.GetGroundHeight(position)));

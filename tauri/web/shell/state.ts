@@ -79,6 +79,7 @@ export interface NotificationPayload {
   message: string;
   icon_path: string;
   duration_ms: number | null;
+  silent?: boolean;
 }
 
 function normalizeDefinition(raw: Record<string, unknown>): WindowDefinition {

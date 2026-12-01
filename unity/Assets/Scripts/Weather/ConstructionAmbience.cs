@@ -131,7 +131,9 @@ public sealed class ConstructionAmbience : MonoBehaviour
             if (ipc != null) ipc.OnAmbienceVolume += SetVolume;
         }
         var camera = Camera.main;
-        bool active = camera != null && GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted();
+        // Silence construction loops while initial loading and Tips hide the scene; start on game:reveal.
+        bool active = camera != null && GameStateManager.Instance != null
+            && GameStateManager.Instance.IsGameStarted() && GameStateManager.Instance.IsWorldVisible;
         if (!active) { StopAudio(); return; }
         running = true;
         Vector3 offset = anchor.position;
@@ -224,6 +226,7 @@ public sealed class ConstructionAmbience : MonoBehaviour
             voice.site = null;
         }
         running = false;
+        nextRefresh = 0f;
     }
 
     private void OnDisable()

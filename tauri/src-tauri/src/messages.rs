@@ -174,4 +174,6 @@ pub struct NotificationPayload {
     pub message: String,
     pub icon_path: String,
     pub duration_ms: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub silent: Option<bool>,
 }

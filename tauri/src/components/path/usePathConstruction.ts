@@ -62,6 +62,7 @@ import {
   IPC_EVENT_EDIT_PATH_UPDATE_SHAPE,
 } from "../../utils/ipc";
 import { describeJunctionLabels, describeMaxSpanViolations, describePathValidation, pathValidationShapeKey, type PathValidationResult } from "./pathValidation";
+import { isConstructionAffordable } from "../../utils/constructionFunding";
 import { fetchApi } from "../../utils/api";
 import { allowsPathBody, GUIDE_QUERY, observe, snapshot } from "../../tutorial/bus";
 import { useGuideSnapshot } from "../../tutorial/TutorialLayer";
@@ -1007,7 +1008,11 @@ export function usePathConstruction(
     // Existing edits change length/shape, and changing away from street/highway variants also removes membership.
     void notifyRoadsChanged(undefined, "path_build");
     if (pathId == null && response?.paths?.length) {
-      void invoke("open_registered_window", { windowType: "path_detail", entityId: String(response.paths[0].path_id) });
+      void invoke("open_registered_window", {
+        windowType: "path_detail",
+        entityId: String(response.paths[0].path_id),
+        params: { extra: { silentOpen: true } },
+      });
     }
     return pathId == null ? (response?.paths ?? []).map((p) => p.path_id) : [];
   }, [apiBaseUrl, constructionBody, canConfirm, validationKey, shapeRevision, pathId, t, validationMessages]);
@@ -1321,6 +1326,20 @@ export function usePathConstruction(
     return () => controller.abort();
   }, [apiBaseUrl, selectedVariant, constructionBody]);
 
+  const alignmentOk = displayAlignment == null || (!displayAlignment.curveViolated && !displayAlignment.gradeViolated);
+  // 確定ボタンを塞ぐ検証・線形・資金エラーの識別キー。同一形状で検証と費用の応答が前後しても二重再生しない。
+  const hasPlacementError = nodes.length >= 2 && (
+    maxSpanViolations.length > 0
+    || (shapePhase === "editing" && (
+      currentLayout?.error !== undefined
+      || currentLayout?.paths?.length === 0
+      || (validation?.key === validationKey && (validation.error !== undefined || validation.result?.is_valid === false))
+      || !alignmentOk
+      || (estimatedCost !== null && !isConstructionAffordable(estimatedCost, availableFunds))
+    ))
+  );
+  const validationErrorToken = hasPlacementError ? (shapeRevision || validationKey) : null;
+
   return {
     selectedVariant,
     height,
@@ -1383,7 +1402,8 @@ export function usePathConstruction(
     isCostLoading,
     pathLength,
     // Alignment.
-    alignmentOk: displayAlignment == null || (!displayAlignment.curveViolated && !displayAlignment.gradeViolated),
+    alignmentOk,
+    validationErrorToken,
     // Selection/placement.
     selectVariant,
     deselectVariant,

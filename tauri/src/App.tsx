@@ -409,6 +409,7 @@ function App() {
                 apiBaseUrl={context.api_base_url}
                 pathTemplate={context.definition.fetch!.path_template}
                 initialEntityId={context.entity?.id ?? ""}
+                silentOpen={windowExtra(context)?.silentOpen === true}
               />
             ) : context.window_type === "citizen_detail" ? (
               <CitizenDetailPanel
@@ -454,6 +455,7 @@ function App() {
                 apiBaseUrl={context.api_base_url}
                 pathTemplate={context.definition.fetch!.path_template}
                 initialEntityId={context.entity?.id ?? ""}
+                silentOpen={windowExtra(context)?.silentOpen === true}
               />
             ) : context.window_type === "path_rebuild" ? (
               <PathRebuildPanel apiBaseUrl={context.api_base_url}

@@ -44,7 +44,7 @@
 import { MAX_UNVERIFIED_POPULATION, PLAY_MODE_SCENARIO } from "../../constants";
 
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useTranslation } from "react-i18next";
@@ -65,6 +65,8 @@ import { setHintbarText } from "../../utils/hintbar";
 import { formatEpochDate } from "../../utils/date";
 import { resolveIntlLocale } from "../../utils/locale";
 import { BgmManager } from "../../utils/bgm";
+import { playSound } from "../../utils/playSound";
+import uiConfirmTickSound from "../../assets/sounds/ui-confirm-tick.opus";
 import { requestConfirm } from "../../utils/confirmDialog";
 import {
   fetchL1Notifications,
@@ -376,6 +378,13 @@ export function Cockpit() {
 
   const { clock, stopped, toggleStopped } = useEpochClock({ visible, playMode, blocked: isLocked, onDue: runDueEpoch });
 
+  const handleCockpitClick = useCallback((event: MouseEvent<HTMLDivElement>) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button");
+    if (button && !button.disabled) {
+      playSound(uiConfirmTickSound);
+    }
+  }, []);
+
   if (!visible) return null;
 
   const locale = resolveIntlLocale(i18n.language);
@@ -394,6 +403,7 @@ export function Cockpit() {
     <div
       ref={panelRef}
       className={`hud-panel cockpit ${mode === "bulldozer" ? "cockpit--bulldozer" : ""} ${dimmed ? "hud-disabled" : ""}`}
+      onClick={handleCockpitClick}
     >
       {scheduledWorks + pendingWorks > 0 && (
         <button

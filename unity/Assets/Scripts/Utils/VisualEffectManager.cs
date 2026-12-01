@@ -163,6 +163,7 @@ public class VisualEffectManager : MonoBehaviour
     private void Play3DSound(AudioClip clip, Vector3 position, float minDistance = -1f, float maxDistance = -1f)
     {
         if (clip == null || settingsVolume <= 0f) return;
+        if (GameStateManager.Instance != null && !GameStateManager.Instance.IsWorldVisible) return;
 
         GameObject audioObj = new GameObject("3D_Sound_Effect");
         audioObj.transform.SetParent(transform, false);

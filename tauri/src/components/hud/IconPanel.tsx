@@ -19,6 +19,8 @@ import { invoke } from "@tauri-apps/api/core";
 import { useTranslation } from "react-i18next";
 
 import { setHintbarText } from "../../utils/hintbar";
+import { playSound } from "../../utils/playSound";
+import uiConfirmTickSound from "../../assets/sounds/ui-confirm-tick.opus";
 import {
   MENU_ICONS,
   iconUrl,
@@ -72,6 +74,8 @@ export function IconPanel() {
 
   const handleIconClick = useCallback(
     async (icon: HudIconDef) => {
+      if (!icon.command && !icon.windowType) return;
+      playSound(uiConfirmTickSound);
       // Icons calling Tauri commands directly do not alter Unity's state, so
       // preserve the persistent mode and hint bar.
       if (icon.command) {

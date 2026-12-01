@@ -37,6 +37,10 @@ import { useMasterData } from "../../contexts/MasterDataContext";
 
 import { setHintbarText } from "../../utils/hintbar";
 import { showNotification } from "../../utils/notification";
+import { playSound } from "../../utils/playSound";
+import confirmHitSound from "../../assets/sounds/hit-impact.opus";
+import errorBeepSound from "../../assets/sounds/5-beep-c.opus";
+import tileClickSound from "../../assets/sounds/ui-click-crisp.opus";
 import { fetchApi } from "../../utils/api";
 import { resolvePathCategoryIcon } from "../../utils/pathCategoryIcon";
 import { usePathConstruction } from "./usePathConstruction";
@@ -217,9 +221,19 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId }: PathC
     }
   }, []);
 
+  const lastErrorTokenRef = useRef<string | null>(null);
+  useEffect(() => {
+    const token = pathConstruction.validationErrorToken;
+    if (token !== null && token !== lastErrorTokenRef.current) {
+      playSound(errorBeepSound);
+    }
+    lastErrorTokenRef.current = token;
+  }, [pathConstruction.validationErrorToken]);
+
   /** Select a variant card. While the tutorial specifies a variant to place, prevent selecting any other. */
   const handleVariantSelect = useCallback((variantId: number) => {
     if (!tutorialVariantAllowed(variantId)) return;
+    playSound(tileClickSound);
     pathConstruction.selectVariant(variantId);
   }, [pathConstruction]);
 
@@ -238,6 +252,7 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId }: PathC
         ...(projectTag ? { tag: projectTag } : {}),
         ...(allowsLots ? { left_lot_area: sentLotAreas.left, right_lot_area: sentLotAreas.right } : {}),
       });
+      playSound(confirmHitSound);
       if (projectTag && createdPathIds.length > 0) {
         void emit(TAGS_CHANGED_EVENT, { tag: projectTag }).catch(console.error);
       }
@@ -265,12 +280,14 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId }: PathC
         void showNotification({
           message: t("path_construction.placedContinue"),
           durationMs: 3000,
+          silent: true,
         });
       }
     } catch (err) {
       setIsConfirming(false);
+      playSound(errorBeepSound);
       const displayMessage = describeError(err, t);
-      void showNotification({ message: displayMessage, durationMs: 8000 });
+      void showNotification({ message: displayMessage, durationMs: 8000, silent: true });
     }
   }, [editPathId, onClose, pathConstruction, projectTag, allowsLots, sentLotAreas.left, sentLotAreas.right, refreshAffordability, t]);
 
@@ -385,7 +402,11 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId }: PathC
                     icon={resolvePathCategoryIcon(category)}
                     name={t(`path_construction.category.${category}`)}
                     disabled={!buildCategoryVariants(choiceMaster, category).some((v) => tutorialVariantAllowed(v.id))}
-                    onClick={() => { setSelectedCategory(category); setSelectedVariantTab(null); }}
+                    onClick={() => {
+                      playSound(tileClickSound);
+                      setSelectedCategory(category);
+                      setSelectedVariantTab(null);
+                    }}
                   />
                 ))}
               </div>

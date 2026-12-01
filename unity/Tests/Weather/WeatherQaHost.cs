@@ -58,6 +58,7 @@ public class GameStateManager : MonoBehaviour
     public static GameStateManager Instance { get; private set; }
     public event Action<GameState> OnStateChanged;
     private void Awake() => Instance = this;
+    public bool IsWorldVisible { get; set; } = true;
     public bool IsGameStarted() => true;
     public void Notify(GameState state) => OnStateChanged?.Invoke(state);
 }

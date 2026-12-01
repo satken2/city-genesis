@@ -18,7 +18,7 @@ using GeneratedModels;
 /// - Unity calls backend DELETE endpoints directly
 ///   (same direct REST approach as NodeInputHandler).
 /// - Deduplicate (type, id) pairs to avoid repeated DELETE requests for the same object.
-/// - Play the trash sound on deletion clicks (clip supplied by IpcStateCoordinator).
+/// - Play the trash sound on deletion clicks (loaded from Resources/Audio/Effects/trash; volume follows ambience:volume).
 /// - After successful deletion, briefly debounce incremental reload (CellDataLoader.ReloadAllData)
 ///   into one call to update 3D data. Parcels are removed locally immediately.
 /// - When a deleted section belonged to a named road,
@@ -62,9 +62,12 @@ public class RemovalManager : MonoBehaviour
     private ParcelManager _parcelManager;
     private PathManager _pathManager;
 
-    // Deletion click sound (set from IpcStateCoordinator's SerializeField).
+    // Deletion click sound (loaded from Resources; volume follows UI settings via ambience:volume).
+    private const string CLICK_SOUND_RESOURCE = "Audio/Effects/trash";
     private AudioSource _audioSource;
     private AudioClip _clickSound;
+    private IpcClient _ipc;
+    private float _soundVolume = 0f;
 
     // Incremental reload debounce control
     private bool _reloadScheduled = false;
@@ -96,16 +99,38 @@ public class RemovalManager : MonoBehaviour
             _audioSource = gameObject.AddComponent<AudioSource>();
         }
         _audioSource.playOnAwake = false;
+        _clickSound = Resources.Load<AudioClip>(CLICK_SOUND_RESOURCE);
+        SyncVolumeSubscription();
     }
 
-    /// <summary>Sets the deletion click sound.</summary>
+    private void Update()
+    {
+        SyncVolumeSubscription();
+    }
+
+    private void SyncVolumeSubscription()
+    {
+        // Re-subscribe if IpcClient is recreated after a restart, matching TransitPlanManager and VisualEffectManager.
+        if (_ipc == IpcClient.Instance) return;
+        if (_ipc != null) _ipc.OnAmbienceVolume -= SetVolume;
+        _ipc = IpcClient.Instance;
+        if (_ipc != null) _ipc.OnAmbienceVolume += SetVolume;
+    }
+
+    private void SetVolume(float value)
+    {
+        _soundVolume = float.IsNaN(value) || float.IsInfinity(value) ? 0f : Mathf.Clamp01(value);
+    }
+
+    /// <summary>Overrides the deletion click sound when an explicit clip is supplied.</summary>
     public void SetClickSound(AudioClip clip)
     {
-        _clickSound = clip;
+        if (clip != null) _clickSound = clip;
     }
 
     private void OnDestroy()
     {
+        if (_ipc != null) _ipc.OnAmbienceVolume -= SetVolume;
         if (Instance == this)
         {
             Instance = null;
@@ -349,12 +374,12 @@ public class RemovalManager : MonoBehaviour
     // Shared
     // ======================================================================
 
-    /// <summary>Plays the deletion click sound (does nothing if unset).</summary>
+    /// <summary>Plays the deletion click sound (does nothing if unset or muted).</summary>
     private void PlayClickSound()
     {
-        if (_clickSound != null && _audioSource != null)
+        if (_clickSound != null && _audioSource != null && _soundVolume > 0f)
         {
-            _audioSource.PlayOneShot(_clickSound);
+            _audioSource.PlayOneShot(_clickSound, _soundVolume);
         }
     }
 

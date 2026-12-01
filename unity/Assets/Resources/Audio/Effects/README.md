@@ -29,3 +29,18 @@ ffmpeg -i 136765__mitchelk__explode001.wav -map_metadata -1 -ac 1 -ar 44100 -c:a
 ```powershell
 ffmpeg -i 188642__nightflame__drip.wav -map_metadata -1 -ac 1 -ar 44100 -c:a libvorbis -q:a 4 transit-point-place.ogg
 ```
+
+## trash.ogg
+
+`trash.ogg` は、ブルドーザー（オブジェクト撤去）モード（`RemovalManager`）で空き区画・計画中オブジェクト・地形プロップを削除したときに再生する。UI の操作音なので 2D で鳴らし、音量は UI の効果音設定（`ambience:volume`）に従う。
+
+- 原音: [trash.wav — dullbananas / Freesound](https://freesound.org/s/540877/)
+- ライセンス: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- 原本: `trash.wav`、48 kHz / 24 bit / mono、0.449秒、64,782 bytes。
+- 配布用: 44.1 kHz / mono / Ogg Vorbis quality 4、9,191 bytes。長さと音量は維持。原本WAVはリポジトリに含めない。
+- Unityでは短い単発音の遅延を避けるため、Decompress On Load・Preload Audio Dataを使用する。
+- ゲーム内の掲載データは `tauri/src/data/credits.ts`。
+
+```powershell
+ffmpeg -i trash.wav -map_metadata -1 -ac 1 -ar 44100 -c:a libvorbis -q:a 4 trash.ogg
+```

@@ -183,6 +183,18 @@ if (mode === "first") {
     bgm.updateGameState(true, month);
     assert.match(played.at(-1)!.src, new RegExp("bgm-" + track + "-"));
   }
+  // エポック実行中はBGMを止めず、完了まで開始時の曲を保つ。
+  const beforeEpoch = played.at(-1)!;
+  emit("epoch:executing", { executing: true });
+  await tick();
+  assert.equal(beforeEpoch.paused, false);
+  bgm.updateGameState(true, 12);
+  assert.equal(played.at(-1), beforeEpoch);
+  assert.equal(beforeEpoch.paused, false);
+  emit("epoch:executing", { executing: false });
+  await tick();
+  assert.match(played.at(-1)!.src, /bgm-12-/);
+  assert.equal(played.at(-1)!.paused, false);
 }
 bgm.destroy();
 layer.remove();

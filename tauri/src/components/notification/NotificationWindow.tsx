@@ -14,6 +14,7 @@ interface NotificationPayload {
   message: string;
   icon_path: string;
   duration_ms?: number;
+  silent?: boolean;
 }
 
 /**
@@ -38,7 +39,9 @@ export function NotificationWindow() {
     listen<NotificationPayload>("notification-show", (event) => {
       setPayload(event.payload);
       setIsVisible(true);
-      playSound(notifySound);
+      if (!event.payload.silent) {
+        playSound(notifySound);
+      }
     }).then((fn) => {
       unlisten = fn;
     });

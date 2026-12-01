@@ -74,18 +74,23 @@ import accidentIcon from "../../assets/images/ui/agent_panel/car-accident.png";
 // styles will be absent in windows that have not loaded that chunk.
 import "../agent/AgentDetailPanel.css";
 import "./PathDetailPanel.css";
+import { playSound } from "../../utils/playSound";
+import notificationSound from "../../assets/sounds/notification.mp3";
 import rocketIcon from "../../assets/images/ui/rocket.png";
 
 type PathDetailPanelProps = {
   apiBaseUrl: string;
   pathTemplate: string;
   initialEntityId: string;
+  /** 道路確定直後の自動表示では確定音と重ならないよう開始音を抑止する。 */
+  silentOpen?: boolean;
 };
 
 export function PathDetailPanel({
   apiBaseUrl,
   pathTemplate,
   initialEntityId,
+  silentOpen = false,
 }: PathDetailPanelProps) {
   const { t } = useTranslation();
   const masterData = useMasterData();
@@ -103,6 +108,10 @@ export function PathDetailPanel({
   const [attachDeckOpen, setAttachDeckOpen] = useState(false);
 
   const url = buildApiUrl(apiBaseUrl, pathTemplate, initialEntityId);
+
+  useEffect(() => {
+    if (!silentOpen) playSound(notificationSound);
+  }, [silentOpen]);
 
   useEffect(() => setAttachDeckOpen(false), [initialEntityId]);
 

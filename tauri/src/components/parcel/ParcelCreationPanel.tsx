@@ -34,6 +34,8 @@ import {
 import { NumberStepper } from "../common/NumberStepper";
 import { SIZE_PRESETS } from "./parcelSizePresets";
 import { showNotification } from "../../utils/notification";
+import { playSound } from "../../utils/playSound";
+import tileClickSound from "../../assets/sounds/ui-click-crisp.opus";
 import { fetchApi, ApiError } from "../../utils/api";
 import "./ParcelCreationPanel.css";
 
@@ -563,6 +565,7 @@ export function ParcelCreationPanel({ apiBaseUrl }: ParcelCreationPanelProps) {
  * Clicking the selected tile again means reselecting: reset selection.
  */
   function handleModeClick(mode: CreationMode) {
+    playSound(tileClickSound);
     if (selectedMode === mode) {
       handleClear();
       return;

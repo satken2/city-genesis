@@ -144,6 +144,7 @@ const commands: Record<string, Command> = {
       message: stringArg(args, "message", "show_notification"),
       icon_path: optionalString(args, "iconPath", "show_notification") ?? "",
       duration_ms: typeof args.durationMs === "number" ? args.durationMs : null,
+      ...(args.silent === true ? { silent: true } : {}),
     }),
   dismiss_notification: () => dismissNotification(),
   resize_notification_window: (_caller, args) => resizeNotificationWindow(Number(args.height)),

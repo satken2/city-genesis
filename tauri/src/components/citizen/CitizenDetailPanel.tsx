@@ -35,7 +35,7 @@ import { describeError } from "../../utils/errors";
  * the 3D camera to them.
  */
 
-import { Fragment, useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useState, type MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import { emit, listen } from "@tauri-apps/api/event";
@@ -49,6 +49,8 @@ import {
 } from "recharts";
 import type { AgentData, AgentResponse, CitizenData, CitizenResponse } from "../../types";
 import { buildApiUrl, fetchApi } from "../../utils/api";
+import { playSound } from "../../utils/playSound";
+import okSound from "../../assets/sounds/ok.mp3";
 import { requestText, showNotice } from "../../utils/confirmDialog";
 import { MEMBER_MARRIED } from "../../constants";
 import { useMasterData } from "../../contexts/MasterDataContext";
@@ -389,7 +391,13 @@ export function CitizenDetailPanel({
 
       {remark && <p className="citizen-detail-voice">{remarkText(remark, t, i18n.language)}</p>}
 
-      <div className="operation-panel">
+      <div
+        className="operation-panel"
+        onClick={(event: MouseEvent<HTMLDivElement>) => {
+          const button = (event.target as HTMLElement).closest<HTMLButtonElement>(".operation-btn");
+          if (button && !button.disabled) playSound(okSound);
+        }}
+      >
         <button
           className={`operation-btn${followed === citizenId ? " operation-btn--active" : ""}`}
           type="button"

@@ -11,6 +11,8 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { buildApiUrl, fetchApi } from "../../utils/api";
+import { playSound } from "../../utils/playSound";
+import tabSound from "../../assets/sounds/object-5.opus";
 import { WellbeingTab } from "./tabs/WellbeingTab";
 import { PopulationTab } from "./tabs/PopulationTab";
 import { IncomeTab } from "./tabs/IncomeTab";
@@ -324,7 +326,10 @@ export function CityStatisticsWindow({ apiBaseUrl, initialTab, initialSubTab }: 
               .filter(Boolean)
               .join(" ")}
             type="button"
-            onClick={() => setActiveTab(tab.id)}
+            onClick={() => {
+              playSound(tabSound);
+              setActiveTab(tab.id);
+            }}
           >
             <TabIcon icon={tab.icon} className="stats-tab__icon" />
             <span className="stats-tab__label">{t(tab.labelKey)}</span>

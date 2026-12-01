@@ -26,6 +26,8 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 
 import { buildApiUrl, fetchApi } from "../../utils/api";
+import { playSound } from "../../utils/playSound";
+import okSound from "../../assets/sounds/ok.mp3";
 import { loadAppSettings, type AppSettings } from "../../utils/settings";
 import { citizenFaceUrl, citySkinTone } from "../../utils/citizenFace";
 import { useCitizenPortraitSettings } from "../../hooks/useCitizenPortraitSettings";
@@ -173,6 +175,7 @@ export function CitizenVoice() {
   const skinTone = useMemo(() => citySkinTone(climate), [climate]);
 
   function handleCardClick(card: Card) {
+    playSound(okSound);
     void invoke("open_registered_window", {
       windowType: "citizen_detail",
       entityId: String(card.citizen_id),

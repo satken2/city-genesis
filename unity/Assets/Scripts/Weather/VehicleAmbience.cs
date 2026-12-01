@@ -155,7 +155,9 @@ public sealed class VehicleAmbience : MonoBehaviour
             if (ipc != null) ipc.OnAmbienceVolume += SetVolume;
         }
         var camera = Camera.main;
-        bool active = camera != null && GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted();
+        // Silence vehicle loops while initial loading and Tips hide the scene; start on game:reveal.
+        bool active = camera != null && GameStateManager.Instance != null
+            && GameStateManager.Instance.IsGameStarted() && GameStateManager.Instance.IsWorldVisible;
         if (!active) { StopAudio(); return; }
         running = true;
         Vector3 listener = camera.transform.position;
@@ -330,6 +332,7 @@ public sealed class VehicleAmbience : MonoBehaviour
         foreach (var voice in carVoices) Stop(voice);
         foreach (var voice in trainVoices) Stop(voice);
         running = false;
+        nextRefresh = 0f;
     }
 
     private static void Stop(Voice voice)

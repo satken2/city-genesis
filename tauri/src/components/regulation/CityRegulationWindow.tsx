@@ -19,6 +19,8 @@ import { describeError } from "../../utils/errors";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { buildApiUrl, fetchApi } from "../../utils/api";
+import { playSound } from "../../utils/playSound";
+import tabSound from "../../assets/sounds/object-5.opus";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import type { PathMasterEntry } from "../../types";
 import type {
@@ -418,7 +420,10 @@ export function CityRegulationWindow({
             ]
               .filter(Boolean)
               .join(" ")}
-            onClick={() => setActiveTab(tab.id)}
+            onClick={() => {
+              playSound(tabSound);
+              setActiveTab(tab.id);
+            }}
           >
             <span className="regulation-tab__label">{t(tab.labelKey)}</span>
             {dirtyTabs[tab.id] && (

@@ -15,7 +15,7 @@ import { describeError } from "../../utils/errors";
 import { PLAY_MODE_SCENARIO } from "../../constants";
 
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { readingArrow } from "../../utils/locale";
 import { invoke } from "@tauri-apps/api/core";
@@ -75,6 +75,9 @@ import { isGradingVariant } from "../grading/grading";
 import "./AgentDetailPanel.css";
 // Import explicitly to reuse icon buttons (.operation-panel / .operation-btn).
 import "./AgentOperationPanel.css";
+import { playSound } from "../../utils/playSound";
+import notificationSound from "../../assets/sounds/notification.mp3";
+import okSound from "../../assets/sounds/ok.mp3";
 import rocketIcon from "../../assets/images/ui/rocket.png";
 
 /** Icon outline during acquisition negotiations. Orange distinguishes it from public facility yellow. */
@@ -99,12 +102,15 @@ type AgentDetailPanelProps = {
   apiBaseUrl: string;
   pathTemplate: string;
   initialEntityId: string;
+  /** 建物確定直後の自動表示では確定音と重ならないよう開始音を抑止する。 */
+  silentOpen?: boolean;
 };
 
 export function AgentDetailPanel({
   apiBaseUrl,
   pathTemplate,
   initialEntityId,
+  silentOpen = false,
 }: AgentDetailPanelProps) {
   const { t, i18n } = useTranslation();
   const masterData = useMasterData();
@@ -135,6 +141,10 @@ export function AgentDetailPanel({
     agentData?.status === STATUS_CONSTRUCTING,
     refreshKey,
   );
+
+  useEffect(() => {
+    if (!silentOpen) playSound(notificationSound);
+  }, [silentOpen]);
 
   useEffect(() => {
     if (agentData && agentData.utilization_target !== undefined) {
@@ -480,8 +490,15 @@ export function AgentDetailPanel({
     }
   }
 
+  function handleOperationClick(event: MouseEvent<HTMLDivElement>) {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>(".operation-panel .operation-btn");
+    if (button && !button.disabled) {
+      playSound(okSound);
+    }
+  }
+
   return (
-    <div className="agent-detail">
+    <div className="agent-detail" onClick={handleOperationClick}>
       {canGoBack && (
         <button
           className="agent-detail-back"

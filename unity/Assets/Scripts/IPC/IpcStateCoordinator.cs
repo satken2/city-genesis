@@ -9,8 +9,8 @@ using GeneratedModels;
 /// </summary>
 public class IpcStateCoordinator : MonoBehaviour
 {
-    // Sound played for click deletion in bulldoze mode.
-    // Assign Assets/Sounds/trash.mp3 in the Inspector.
+    // Optional override for click deletion in bulldoze mode.
+    // RemovalManager loads Resources/Audio/Effects/trash by default because this component is created at runtime.
     [SerializeField] private AudioClip trashSound;
 
     /// <summary>
@@ -403,7 +403,7 @@ public class IpcStateCoordinator : MonoBehaviour
             var go = new GameObject("RemovalManager");
             removalManager = go.AddComponent<RemovalManager>();
         }
-        removalManager.SetClickSound(trashSound);
+        if (trashSound != null) removalManager.SetClickSound(trashSound);
         bool instantRemove = ipcParams != null
             && ipcParams.TryGetValue("instant_remove", out var ir)
             && System.Convert.ToBoolean(ir);

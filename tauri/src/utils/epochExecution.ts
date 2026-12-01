@@ -9,9 +9,11 @@ import { showUnlockedAchievements, takeUnlockedAchievements } from "./achievemen
 import { buildApiUrl, fetchApi } from "./api";
 import { beginEpochPresentation } from "./epochPresentation";
 import { sendSessionReload } from "./ipc";
+import epochStartSound from "../assets/sounds/epoch-start.opus";
 import { resolveLocalizedText } from "./locale";
 import { logInfoToFile } from "./log";
 import { showNotification } from "./notification";
+import { playSound } from "./playSound";
 
 /** Maximum epochs per execution in normal play. Does not apply in scenario mode. */
 export const MAX_EPOCH_COUNT = 10;
@@ -67,6 +69,7 @@ export async function executeEpochs(options: {
   let simulationCompleted = false;
   try {
     presentation = await beginEpochPresentation(count);
+    playSound(epochStartSound);
     options.onStarted?.();
     await presentation.ready;
     if (!await presentation.isCurrent()) return "superseded";

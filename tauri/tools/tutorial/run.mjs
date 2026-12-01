@@ -24,7 +24,7 @@ await build({ entryPoints: ["tools/tutorial/component-tests.tsx"], outfile: comp
 await import(pathToFileURL(componentOutput).href + `?run=${Date.now()}`);
 const playModeOutput = resolve("node_modules/.cache/play-mode-tests.mjs");
 await build({ entryPoints: ["tools/tutorial/play-mode-tests.tsx"], outfile: playModeOutput, bundle: true,
-  platform: "node", format: "esm", packages: "external", loader: { ".css": "empty", ".svg": "empty" },
+  platform: "node", format: "esm", packages: "external", loader: { ".css": "empty", ".svg": "empty", ".opus": "empty", ".mp3": "empty" },
   define: { "import.meta.glob": "globalThis.testImageGlob", "import.meta.env.BASE_URL": "\"/\"" },
   alias: { "@tauri-apps/api/event": mock, "@tauri-apps/api/window": mock, "@tauri-apps/api/core": mock, "react-i18next": mock } });
 // パネル画像の一覧(import.meta.glob)は空にして、アイコンはメニュー画像の URL に倒す。

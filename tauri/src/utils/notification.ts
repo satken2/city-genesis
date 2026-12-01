@@ -14,6 +14,8 @@ export interface ShowNotificationOptions {
    * Delay before automatic hiding in milliseconds. Defaults to five seconds.
    */
   durationMs?: number;
+  /** True when the caller plays its own sound and wants to suppress the default notification chime. */
+  silent?: boolean;
 }
 
 /**
@@ -27,6 +29,7 @@ export function showNotification(options: ShowNotificationOptions): Promise<void
     message: options.message,
     iconPath: options.iconPath,
     durationMs: options.durationMs,
+    silent: options.silent,
   });
 }
 

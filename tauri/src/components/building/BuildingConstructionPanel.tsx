@@ -72,6 +72,10 @@ import { BuildingVariantCard } from "./BuildingVariantCard";
 import { ParcelSpecs } from "./ParcelSpecs";
 import { UnaffordableOverlay } from "../common/UnaffordableOverlay";
 import { showNotification } from "../../utils/notification";
+import { playSound } from "../../utils/playSound";
+import confirmHitSound from "../../assets/sounds/hit-impact.opus";
+import errorBeepSound from "../../assets/sounds/5-beep-c.opus";
+import tileClickSound from "../../assets/sounds/ui-click-crisp.opus";
 import {
   BD_CATEGORY_COMMERCIAL,
   BD_CATEGORY_EDUCATION,
@@ -1176,9 +1180,11 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
           : reason === "not_city_land"
             ? t("building_construction.directInvalid.not_city_land")
             : t("building_construction.invalidParcel");
+        playSound(errorBeepSound);
         showNotification({
           message,
           durationMs: 3000,
+          silent: true,
         }).catch((err) => {
           console.error("[BuildingConstruction] showNotification failed:", err);
         });
@@ -1221,9 +1227,11 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
         const isLandmarkVariant = Object.values(masterData.landmarks ?? {})
           .some((lm) => lm.agent_variant === p.variant);
         if (isLandmarkVariant || entry?.slum || (entry?.template_only && !scenarioMode)) {
+          playSound(errorBeepSound);
           void showNotification({
             message: t("building_construction.copySourceNotAllowed"),
             durationMs: 4000,
+            silent: true,
           });
           return;
         }
@@ -1300,9 +1308,38 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
     return polygonArea(buildingPreview.polygon);
   }, [buildingPreview]);
 
+  // 確定ボタンを塞ぐプレビュー・敷地・資金エラーの識別キー。同一配置に対して1回だけエラー音を鳴らす。
+  const placementErrorToken = (() => {
+    if (selectedVariant === null) return null;
+    if (isDirectMode) {
+      if (pickedPosition === null) return null;
+      const invalid =
+        estimateError !== null
+        || (directPreviewReady && !directValid && !directRequiresAcquisition)
+        || (buildingPreview !== null && requiredTotal !== null && !isAffordable);
+      return invalid ? `direct:${placementRevision}` : null;
+    }
+    if (parcelId === null) return null;
+    const invalid =
+      estimateError !== null
+      || parcelTypeMismatch
+      || siteBlocked
+      || (isCopyMode && buildingPreview !== null && !copyValid)
+      || (buildingPreview !== null && requiredTotal !== null && !isAffordable);
+    return invalid ? `parcel:${parcelId}:${selectedVariant}:${floors}:${landmark ?? ""}` : null;
+  })();
+  const lastPlacementErrorTokenRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (placementErrorToken !== null && placementErrorToken !== lastPlacementErrorTokenRef.current) {
+      playSound(errorBeepSound);
+    }
+    lastPlacementErrorTokenRef.current = placementErrorToken;
+  }, [placementErrorToken]);
+
   /* ---- Handlers ---- */
 
   function handleVariantSelect(variantId: number) {
+    playSound(tileClickSound);
     // When selecting a building variant, initialize floors to the minimum defined in that variant's master data.
     // This produces a valid preview even for buildings that cannot have only one floor, such as high-rises.
     const entry = masterData?.agents[variantId];
@@ -1380,8 +1417,9 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
  */
   function notifyConfirmError(err: unknown) {
     console.error("[BuildingConstruction] confirm failed:", err);
+    playSound(errorBeepSound);
     const displayMessage = describeError(err, t);
-    void showNotification({ message: displayMessage, durationMs: 5000 });
+    void showNotification({ message: displayMessage, durationMs: 5000, silent: true });
   }
 
   /** Clear only the placement position and validation results while retaining building settings. */
@@ -1414,6 +1452,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
  * Finally enable planned-building display so the player can inspect the result, then close the panel.
  */
   async function finishAfterConfirm(agentId: number | undefined, siteParcelId: number | null | undefined) {
+    playSound(confirmHitSound);
     const siteParcelIds = siteParcelId != null ? [siteParcelId] : [];
     await sendEditBuildingUpdateEffectRange(null).catch(() => {});
     await sendClearHighlights(HIGHLIGHT_SOURCE).catch(() => {});
@@ -1502,6 +1541,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
           void invoke("open_registered_window", {
             windowType: "agent_detail",
             entityId: String(created.agent_id),
+            params: { extra: { silentOpen: true } },
           });
         }
       }
@@ -1545,6 +1585,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
         void invoke("open_registered_window", {
           windowType: "agent_detail",
           entityId: String(created.agent_id),
+          params: { extra: { silentOpen: true } },
         });
       }
       await finishAfterConfirm(created?.agent_id, created?.parcel_id);
@@ -1636,7 +1677,10 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
                       category={category}
                       icon={resolveBdCategoryIcon(category)}
                       name={t(`building_construction.category.${category}`)}
-                      onClick={() => setSelectedCategory(category)}
+                      onClick={() => {
+                        playSound(tileClickSound);
+                        setSelectedCategory(category);
+                      }}
                     />
                   ))}
                 </div>

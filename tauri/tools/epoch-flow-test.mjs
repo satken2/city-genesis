@@ -100,7 +100,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
   }).outputText;
   for (const scenario of ["success", "failure", "no-report", "cancel-sunset", "sunset-error", "cancel-achievements", "result-error"]) {
-    const calls = [], exports = {};
+    const calls = [], playedSounds = [], exports = {};
     let resolveReady, resolveCore, resolveSunset, current = true, reloads = 0, finishes = 0, notifications = 0;
     const ready = new Promise(resolve => { resolveReady = resolve; });
     const core = new Promise(resolve => { resolveCore = resolve; });
@@ -141,6 +141,8 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
           showUnlockedAchievements: async () => { calls.push("achievements"); },
         };
         if (name === "./notification") return { showNotification: async () => { notifications++; } };
+        if (name === "./playSound") return { playSound: (src) => { playedSounds.push(src); } };
+        if (name === "../assets/sounds/epoch-start.opus") return { default: "epoch-start.opus" };
         if (name === "./errors") return { describeError: () => "failed" };
         if (name === "./locale") return { resolveLocalizedText: value => value };
         if (name === "./log") return { logInfoToFile: () => {} };
@@ -149,6 +151,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
     });
     const outcome = exports.executeEpochs({ apiBaseUrl: "http://core", count: 3, t: key => key, language: "ja" });
     await flush();
+    assert.deepEqual(playedSounds, ["epoch-start.opus"]);
     assert.deepEqual(calls, []);
     resolveReady();
     await flush();

@@ -21,6 +21,8 @@ import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { buildApiUrl, fetchApi } from "../../utils/api";
+import { playSound } from "../../utils/playSound";
+import tabSound from "../../assets/sounds/object-5.opus";
 import { setHintbarText } from "../../utils/hintbar";
 import { sendViewApplyPreset, VIEW_PRESET_TRANSIT } from "../../utils/ipc";
 import { resolveIntlLocale } from "../../utils/locale";
@@ -191,7 +193,10 @@ export function TransitManagementWindow({ apiBaseUrl }: { apiBaseUrl: string }) 
                 role="tab"
                 aria-selected={active}
                 className={`transit-tab${active ? " transit-tab--active" : ""}`}
-                onClick={() => setActiveTab(tab.key)}
+                onClick={() => {
+                  playSound(tabSound);
+                  setActiveTab(tab.key);
+                }}
               >
                 {tab.icon ? (
                   <img src={tab.icon} alt="" className="transit-tab__icon" draggable={false} />
