@@ -79,7 +79,7 @@ public class ConstructionSiteProfile
         ShrinksWithProgress = shrinksWithProgress;
     }
 
-    /// <summary>Construction (STATUS_CONSTRUCTING): netted scaffolding with an open top lift + tower crane.</summary>
+    /// <summary>Construction (STATUS_CONSTRUCTING): sheeted scaffolding with an open top lift + tower crane.</summary>
     public static readonly ConstructionSiteProfile Construction = new ConstructionSiteProfile(
         scaffoldWallPart: "scaffold-wall",
         scaffoldCornerPart: "scaffold-corner",
