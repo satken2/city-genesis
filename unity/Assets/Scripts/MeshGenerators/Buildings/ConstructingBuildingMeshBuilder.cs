@@ -20,6 +20,9 @@ using GeneratedModels;
 /// - Scaffolding rings: place profile scaffold wall/corner parts around the footprint
 ///   with fence-style logic to make a one-floor ring, then stack vertically for the number of floors matching progress
 ///   (builtFloors; increases during construction and decreases to the remaining fraction during demolition).
+///   The profile's top parts add one actual-size ring above them (the open lift erected ahead of the structure).
+/// - Ground parts: scatter the profile's standard part series (machinery, materials) over the parcel outside the scaffolding,
+///   by the same rule as a building's scatter parts (ModularBodyBuilder.GenerateCommonScatter). Only sites with scaffolding.
 /// - Machinery: selected by profile MachineKind.
 ///   StackedCrane (construction): stack crane-base / crane-mid / crane-top vertically using prebuilt rules.
 ///     Scale base/mid in Y to floor height; top stays actual size. Only buildings meeting MachineMinFloors.
@@ -139,8 +142,12 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
             string prefix = BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix;
             float visualVariant = buildingData.visual_variant;
 
-            AddScaffoldRings(footprint, prefix, visualVariant, floorHeight, builtFloors,
-                profile.ScaffoldWallPart, profile.ScaffoldCornerPart,
+            float scaffoldDepth = AddScaffoldRings(footprint, prefix, visualVariant, floorHeight, builtFloors,
+                combineInstances, allMaterials, temporaryMeshes);
+
+            // Machinery and materials on the site's vacant land, clear of the scaffolding.
+            ModularBodyBuilder.GenerateCommonScatter(profile.GroundPartSeries, parcelFootprint,
+                BuildingMeshUtils.OffsetPolygonOutward(footprint, scaffoldDepth), buildingData.visual_variant2, centerPointWorld, isDynamic,
                 combineInstances, allMaterials, temporaryMeshes);
 
             // Machinery. Selected by profile kind (construction=tower crane / demolition=rooftop excavator).
@@ -207,30 +214,36 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
     // ------------------------------------------------------------------
 
     /// <summary>
-    /// Generate/register builtFloors levels of scaffolding (profile wall/corner parts).
+    /// Generate/register builtFloors levels of scaffolding (profile wall/corner parts) and the profile's top ring on them.
     /// Use the same wall/corner placement logic as normal buildings (ModularBodyBuilder.GenerateScaffoldSegments)
-    /// directly on the footprint. Do nothing if no wall part exists.
+    /// directly on the footprint. Do nothing if no wall part exists. Return the width the scaffolding occupies outside the footprint (m).
     /// </summary>
-    private static void AddScaffoldRings(Vector2[] footprint, string prefix, float visualVariant,
-        float floorHeight, int builtFloors, string wallPart, string cornerPart,
+    private float AddScaffoldRings(Vector2[] footprint, string prefix, float visualVariant,
+        float floorHeight, int builtFloors,
         List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes)
     {
         using var scope = scaffoldMarker.Auto();
-        GameObject wallModule = BuildingMeshUtils.GetPartWithCommonFallback(prefix, wallPart, visualVariant);
+        GameObject wallModule = BuildingMeshUtils.GetPartWithCommonFallback(prefix, profile.ScaffoldWallPart, visualVariant);
         if (wallModule == null)
         {
-            UnityLog.If(LocalConstants.UNITY_LOG_BUILDING, $"[CBMB] 足場: {wallPart} パーツなし (prefix={prefix})。足場をスキップします。");
-            return;
+            UnityLog.If(LocalConstants.UNITY_LOG_BUILDING, $"[CBMB] 足場: {profile.ScaffoldWallPart} パーツなし (prefix={prefix})。足場をスキップします。");
+            return 0f;
         }
-        Material[] wallMaterials = BuildingMeshUtils.GetModuleMaterials(wallModule);
-
-        GameObject cornerModule = BuildingMeshUtils.GetPartWithCommonFallback(prefix, cornerPart, visualVariant);
-        Material[] cornerMaterials = cornerModule != null ? BuildingMeshUtils.GetModuleMaterials(cornerModule) : null;
+        GameObject cornerModule = BuildingMeshUtils.GetPartWithCommonFallback(prefix, profile.ScaffoldCornerPart, visualVariant);
+        GameObject topWallModule = profile.ScaffoldTopWallPart != null
+            ? BuildingMeshUtils.GetPartWithCommonFallback(prefix, profile.ScaffoldTopWallPart, visualVariant) : null;
+        GameObject topCornerModule = profile.ScaffoldTopCornerPart != null
+            ? BuildingMeshUtils.GetPartWithCommonFallback(prefix, profile.ScaffoldTopCornerPart, visualVariant) : null;
 
         ModularBodyBuilder.GenerateScaffoldSegments(
-            footprint, wallModule, wallMaterials, cornerModule, cornerMaterials,
+            footprint, wallModule, ModuleMaterials(wallModule), cornerModule, ModuleMaterials(cornerModule),
+            topWallModule, ModuleMaterials(topWallModule), topCornerModule, ModuleMaterials(topCornerModule),
             floorHeight, builtFloors, combineInstances, allMaterials, temporaryMeshes);
+        return ModularBodyBuilder.WallPartDepth(wallModule);
     }
+
+    private static Material[] ModuleMaterials(GameObject module)
+        => module != null ? BuildingMeshUtils.GetModuleMaterials(module) : null;
 
     /// <summary>
     /// Close the constructed floors' top with a footprint-shaped horizontal panel (hide the construction interior from above).

@@ -26,8 +26,15 @@ public class ConstructionSiteProfile
     public readonly string ScaffoldWallPart;
     /// <summary>Scaffolding corner part name (one part shared by all vertices). Walls only if absent.</summary>
     public readonly string ScaffoldCornerPart;
+    /// <summary>Wall part name of the one actual-size ring placed on the stacked levels. Null omits the ring.</summary>
+    public readonly string ScaffoldTopWallPart;
+    /// <summary>Corner part name of the top ring. Walls only if absent.</summary>
+    public readonly string ScaffoldTopCornerPart;
     /// <summary>Top part name for closing constructed floors (material reference only).</summary>
     public readonly string CeilPart;
+
+    /// <summary>Series name of standard parts scattered over the site's vacant land ({series}1, 2, … / {series}-single1, 2, …).</summary>
+    public readonly string GroundPartSeries;
 
     /// <summary>Machinery type (vertical crane or rooftop machinery).</summary>
     public readonly SiteMachineKind MachineKind;
@@ -51,14 +58,18 @@ public class ConstructionSiteProfile
     public readonly bool ShrinksWithProgress;
 
     private ConstructionSiteProfile(
-        string scaffoldWallPart, string scaffoldCornerPart, string ceilPart,
+        string scaffoldWallPart, string scaffoldCornerPart,
+        string scaffoldTopWallPart, string scaffoldTopCornerPart, string ceilPart, string groundPartSeries,
         SiteMachineKind machineKind,
         string craneBasePart, string craneMidPart, string craneTopPart,
         string roofMachinePart, int machineMinFloors, bool shrinksWithProgress)
     {
         ScaffoldWallPart = scaffoldWallPart;
         ScaffoldCornerPart = scaffoldCornerPart;
+        ScaffoldTopWallPart = scaffoldTopWallPart;
+        ScaffoldTopCornerPart = scaffoldTopCornerPart;
         CeilPart = ceilPart;
+        GroundPartSeries = groundPartSeries;
         MachineKind = machineKind;
         CraneBasePart = craneBasePart;
         CraneMidPart = craneMidPart;
@@ -68,11 +79,14 @@ public class ConstructionSiteProfile
         ShrinksWithProgress = shrinksWithProgress;
     }
 
-    /// <summary>Construction (STATUS_CONSTRUCTING): standard scaffolding + tower crane.</summary>
+    /// <summary>Construction (STATUS_CONSTRUCTING): netted scaffolding with an open top lift + tower crane.</summary>
     public static readonly ConstructionSiteProfile Construction = new ConstructionSiteProfile(
         scaffoldWallPart: "scaffold-wall",
         scaffoldCornerPart: "scaffold-corner",
+        scaffoldTopWallPart: "scaffold-top-wall",
+        scaffoldTopCornerPart: "scaffold-top-corner",
         ceilPart: "ceil",
+        groundPartSeries: "scatter",
         machineKind: SiteMachineKind.StackedCrane,
         craneBasePart: "crane-base",
         craneMidPart: "crane-mid",
@@ -85,7 +99,10 @@ public class ConstructionSiteProfile
     public static readonly ConstructionSiteProfile Demolition = new ConstructionSiteProfile(
         scaffoldWallPart: "demo-scaffold-wall",
         scaffoldCornerPart: "demo-scaffold-corner",
+        scaffoldTopWallPart: null,
+        scaffoldTopCornerPart: null,
         ceilPart: "demo-ceil",
+        groundPartSeries: "demo-scatter",
         machineKind: SiteMachineKind.RoofVehicle,
         craneBasePart: null,
         craneMidPart: null,

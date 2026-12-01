@@ -532,7 +532,16 @@ public static class BuildingMeshUtils
     }
 
     /// <summary>Resource path of a part without a position number, before the render-LOD suffix.</summary>
-    public static string PartPath(string prefix, string partName, int suffix) => $"Models/Buildings/{prefix}/{suffix}/{partName}";
+    public static string PartPath(string prefix, string partName, int suffix) => $"{PartFolder(prefix, suffix)}/{partName}";
+
+    /// <summary>Resource folder holding the parts of one exterior model.</summary>
+    public static string PartFolder(string prefix, int suffix) => $"Models/Buildings/{prefix}/{suffix}";
+
+    /// <summary>Resource folder of standard parts (common). common has no exterior models, so parts sit directly here without a suffix folder.</summary>
+    public static string CommonFolder => $"Models/Buildings/{LocalConstants.CONSTRUCTION_COMMON_PREFIX}";
+
+    /// <summary>Get the part at a resource path for the current rendering LOD. Null if absent.</summary>
+    public static GameObject GetPartAtPath(string path) => GetModelForDrawLod(path, true);
 
     /// <summary>
     /// Select one exterior model number (numbered folder under the prefix folder) using visual_variant (0–1) and prefix-folder weights
@@ -1067,15 +1076,8 @@ public static class BuildingMeshUtils
     /// <summary>Model numbers under the prefix folder (ascending). The bundled ModelWeights table holds the list.</summary>
     public static IReadOnlyList<int> ModelIds(string prefix) => ModelWeights.Ids(BUILDINGS_ROOT + prefix);
 
-    /// <summary>
-    /// Get a standard part (common). As common has no exterior models, place parts directly
-    /// at Models/Buildings/common/{partName} without a suffix folder.
-    /// </summary>
-    private static GameObject GetCommonPart(string partName)
-    {
-        string commonPath = $"Models/Buildings/{LocalConstants.CONSTRUCTION_COMMON_PREFIX}/{partName}";
-        return GetModelForDrawLod(commonPath, true);
-    }
+    /// <summary>Get a standard part (common).</summary>
+    private static GameObject GetCommonPart(string partName) => GetPartAtPath($"{CommonFolder}/{partName}");
 
     /// <summary>
     /// Resolve the ground-panel (floor) material with a{variant} → b{bd_type} → common fallbacks.

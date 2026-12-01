@@ -120,9 +120,11 @@ Construction and demolition use dirt covering the site, with scaffolds and equip
 
 | State | Rendering |
 | --- | --- |
-| Construction (`STATUS_CONSTRUCTING`) | Dirt ground panel, `scaffold-wall` and `scaffold-corner`, and `crane-*` tower cranes above a floor-count threshold |
-| Demolition (`STATUS_DEMOLISHING`) | Dirt ground panel, `demo-scaffold-wall` and `demo-scaffold-corner`, `demo-ceil`, and an `excavator` on top |
+| Construction (`STATUS_CONSTRUCTING`) | Dirt ground panel, `scaffold-wall` and `scaffold-corner`, one ring of `scaffold-top-wall` and `scaffold-top-corner` on top of them, `scatter{n}` and `scatter-single{n}` machinery and materials scattered over vacant land, and `crane-*` tower cranes above a floor-count threshold |
+| Demolition (`STATUS_DEMOLISHING`) | Dirt ground panel, `demo-scaffold-wall` and `demo-scaffold-corner`, `demo-ceil`, an `excavator` on top, and `demo-scatter{n}` and `demo-scatter-single{n}` machinery and rubble scattered over vacant land |
 | Collapse (`STATUS_COLLAPSED`) | A heap of rubble and sand matching the building's volume, settled at the angle of repose. Taller buildings leave higher, wider heaps that spread unevenly past the footprint onto other parcels and roads. Close-ups add broken columns with exposed rebar inside the footprint. `status_reason` equal to `REASON_FIRE` uses burned materials |
 
-Scaffold tiers follow `construction_progress`, the percentage of required construction or demolition volume procured. Construction grows upward with progress; demolition retains floors corresponding to the undemolished portion. Both show at least one floor. Progress and completion advance building versions and trigger diff reloads. Missing construction parts fall back to `common`, then are omitted.
+Scaffold tiers follow `construction_progress`, the percentage of required construction or demolition volume procured. Construction grows upward with progress; demolition retains floors corresponding to the undemolished portion. Both show at least one floor. Progress and completion advance building versions and trigger diff reloads. Construction scaffolding carries one actual-size ring (`scaffold-top-*`), the lift erected ahead of the structure, on the tiers stacked to floor height. Missing construction parts fall back to `common`, then are omitted.
+
+Machinery and materials on vacant land follow the same rule as a building's [scatter parts](F_building-meshes.md), within the parcel outside the scaffolding. `scatter{n}` in a building's folder belongs to the finished site, so construction sites use only the parts in `common`. Sites without scaffolding get none.
 
