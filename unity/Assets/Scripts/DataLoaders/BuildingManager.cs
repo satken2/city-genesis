@@ -1734,7 +1734,6 @@ public class BuildingManager : BaseApiDataManager
         hasher.Add(d.bd_type);
         hasher.Add(d.floors);
         hasher.Add(d.status);
-        hasher.Add(d.status_reason);
         hasher.AddValue(d.construction_progress);
         hasher.Add(d.polygonArray);
         hasher.Add(d.centerPointArray);

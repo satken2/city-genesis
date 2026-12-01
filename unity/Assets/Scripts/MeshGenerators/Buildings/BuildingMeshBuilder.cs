@@ -165,7 +165,6 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         // - Constructing (STATUS_CONSTRUCTING): site dirt + scaffolding + crane.
         // - Demolishing (STATUS_DEMOLISHING): site dirt + scaffolding with sound barriers + rooftop excavator (same builder as construction; height decreases with progress).
         // - Ruins (STATUS_COLLAPSED): rubble and sand piles that grow higher and spread wider with the building's height.
-        //   Fire damage (status_reason == REASON_FIRE) uses charred materials (selected within the builder).
         if (buildingData.status == Constants.STATUS_CONSTRUCTING)
         {
             using (constructingMarker.Auto())
@@ -374,9 +373,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         cachedDefaultBuildingMaterial = null;
         cachedConstructionDirtMaterial = null;
         cachedCollapsedRubbleMaterial = null;
-        cachedBurnedRubbleMaterial = null;
         cachedCollapsedSandMaterial = null;
-        cachedBurnedSandMaterial = null;
         cachedCollapsedRebarMaterial = null;
         cachedCommonConcreteMaterial = null;
     }
@@ -1725,26 +1722,6 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         return cachedCollapsedRubbleMaterial;
     }
 
-    private static Material cachedBurnedRubbleMaterial;
-
-    /// <summary>
-    /// Return the charred rubble material (Resources/CollapsedRubbleBurned) for fire damage (status_reason == REASON_FIRE).
-    /// If the asset is missing, delegate to the regular rubble material (GetCollapsedRubbleMaterial,
-    /// including its further fallbacks) so rendering still works.
-    /// </summary>
-    public static Material GetBurnedRubbleMaterial()
-    {
-        if (cachedBurnedRubbleMaterial != null) return cachedBurnedRubbleMaterial;
-
-        cachedBurnedRubbleMaterial = AssetPackStore.LoadNamedMaterial("CollapsedRubbleBurned");
-        if (cachedBurnedRubbleMaterial == null)
-        {
-            Debug.LogWarning("BuildingMeshBuilder: Resources/CollapsedRubbleBurned が見つかりません。通常の瓦礫マテリアルにフォールバックします。");
-            cachedBurnedRubbleMaterial = GetCollapsedRubbleMaterial();
-        }
-        return cachedBurnedRubbleMaterial;
-    }
-
     private static Material cachedCollapsedSandMaterial;
 
     /// <summary>
@@ -1764,30 +1741,11 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         return cachedCollapsedSandMaterial;
     }
 
-    private static Material cachedBurnedSandMaterial;
-
-    /// <summary>
-    /// Return the ash material (Resources/CollapsedSandBurned) for sand piles of fire damage (status_reason == REASON_FIRE).
-    /// If the asset is missing, delegate to the regular sand material (GetCollapsedSandMaterial, including its further fallbacks).
-    /// </summary>
-    public static Material GetBurnedSandMaterial()
-    {
-        if (cachedBurnedSandMaterial != null) return cachedBurnedSandMaterial;
-
-        cachedBurnedSandMaterial = AssetPackStore.LoadNamedMaterial("CollapsedSandBurned");
-        if (cachedBurnedSandMaterial == null)
-        {
-            Debug.LogWarning("BuildingMeshBuilder: Resources/CollapsedSandBurned が見つかりません。通常の砂マテリアルにフォールバックします。");
-            cachedBurnedSandMaterial = GetCollapsedSandMaterial();
-        }
-        return cachedBurnedSandMaterial;
-    }
-
     private static Material cachedCollapsedRebarMaterial;
 
     /// <summary>
     /// Return the rusted rebar material (Resources/CollapsedRebar) sticking out of broken columns in collapsed buildings.
-    /// Steel does not burn away, so fire damage uses it as well. If the asset is missing, delegate to the rubble material.
+    /// If the asset is missing, delegate to the rubble material.
     /// </summary>
     public static Material GetCollapsedRebarMaterial()
     {

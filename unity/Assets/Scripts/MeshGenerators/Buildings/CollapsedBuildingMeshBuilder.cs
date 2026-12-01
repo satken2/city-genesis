@@ -15,8 +15,7 @@ using GeneratedModels;
 /// by PILE_SPACING of the spread, whose peaks follow the heap and whose sides stand at each material's angle of repose.
 /// Each material is one heightfield; where the two intersect, the higher shows.
 ///
-/// Fire damage (status_reason == REASON_FIRE) uses the charred materials. The collider extrudes the footprint to the heap
-/// height, so debris over roads and neighbors does not take their clicks.
+/// The collider extrudes the footprint to the heap height, so debris over roads and neighbors does not take their clicks.
 ///
 /// Demolition sites (ConstructingBuildingMeshBuilder) lay the same debris, confined to the footprint, on the floor being
 /// broken (BuildDebrisMesh with confined).
@@ -63,11 +62,10 @@ public class CollapsedBuildingMeshBuilder : IBuildingMeshGenerator
         Mesh mesh = BuildDebrisMesh(source, buildingHeight, floorHeight, buildingData.agent_id, centerPointWorld, isDynamic,
             brokenColumns, false, out float heapHeight);
 
-        bool burned = buildingData.status_reason == Constants.REASON_FIRE;
         Material[] materials =
         {
-            burned ? BuildingMeshBuilder.GetBurnedRubbleMaterial() : BuildingMeshBuilder.GetCollapsedRubbleMaterial(),
-            burned ? BuildingMeshBuilder.GetBurnedSandMaterial() : BuildingMeshBuilder.GetCollapsedSandMaterial(),
+            BuildingMeshBuilder.GetCollapsedRubbleMaterial(),
+            BuildingMeshBuilder.GetCollapsedSandMaterial(),
             BuildingMeshBuilder.GetCollapsedRebarMaterial(),
         };
         Mesh colliderMesh = BuildingMeshBuilder.GenerateColliderMesh(source, Mathf.Max(heapHeight, 0.1f));
@@ -84,10 +82,7 @@ public class CollapsedBuildingMeshBuilder : IBuildingMeshGenerator
 
         float buildingHeight = Mathf.Max(1, buildingData.floors ?? 1) * BuildingMeshUtils.GetFloorHeight(buildingData);
         Mesh mesh = BuildFarPlate(source, buildingHeight, buildingData.agent_id, centerPointWorld, true);
-        Material rubble = buildingData.status_reason == Constants.REASON_FIRE
-            ? BuildingMeshBuilder.GetBurnedRubbleMaterial()
-            : BuildingMeshBuilder.GetCollapsedRubbleMaterial();
-        return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(mesh, new[] { rubble }));
+        return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(mesh, new[] { BuildingMeshBuilder.GetCollapsedRubbleMaterial() }));
     }
 
     /// <summary>

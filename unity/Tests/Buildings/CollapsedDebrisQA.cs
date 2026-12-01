@@ -72,11 +72,11 @@ public static class CollapsedDebrisQA
 
     static Mesh Build(Vector2[] footprint, float height, int seed, Vector3 center, bool followTerrain, out float heap, out double ms, bool columns = false)
     {
-        var args = new object[] { footprint, height, FLOOR, seed, center, followTerrain, columns, 0f };
+        var args = new object[] { footprint, height, FLOOR, seed, center, followTerrain, columns, false, 0f };
         var watch = System.Diagnostics.Stopwatch.StartNew();
         var mesh = (Mesh)build.Invoke(null, args);
         ms = watch.Elapsed.TotalMilliseconds;
-        heap = (float)args[7];
+        heap = (float)args[8];
         return mesh;
     }
 
@@ -97,9 +97,7 @@ public static class CollapsedDebrisQA
     {
         var rubble = AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/CollapsedRubble.mat");
         var sand = AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/CollapsedSand.mat");
-        var rubbleBurned = AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/CollapsedRubbleBurned.mat");
-        var sandBurned = AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/CollapsedSandBurned.mat");
-        Require(rubble != null && sand != null && rubbleBurned != null && sandBurned != null, "Missing debris materials");
+        Require(rubble != null && sand != null, "Missing debris materials");
         Require(rubble.GetTexture("_BaseMap") != null && rubble.GetTexture("_BumpMap") != null && rubble.IsKeywordEnabled("_NORMALMAP"), "Rubble textures not bound");
         Require(sand.GetTexture("_BaseMap") != null && sand.GetTexture("_BumpMap") != null && sand.IsKeywordEnabled("_NORMALMAP"), "Sand textures not bound");
         var rebar = AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/CollapsedRebar.mat");
@@ -152,17 +150,16 @@ public static class CollapsedDebrisQA
         UnityEngine.Object.DestroyImmediate(a); UnityEngine.Object.DestroyImmediate(b);
         UnityEngine.Object.DestroyImmediate(close); UnityEngine.Object.DestroyImmediate(closeAgain);
 
-        // Scenes: (name, footprint, parcel, floors, burned)
+        // Scenes: (name, footprint, parcel, floors)
         var lshape = new[] { new Vector2(-14, -12), new Vector2(14, -12), new Vector2(14, 0), new Vector2(0, 0), new Vector2(0, 12), new Vector2(-14, 12) };
-        var scenes = new (string name, Vector2[] footprint, Vector2[] parcel, int floors, bool burned)[]
+        var scenes = new (string name, Vector2[] footprint, Vector2[] parcel, int floors)[]
         {
-            ("house-2F", Box(10, 12), Box(16, 20), 2, false),
-            ("full-parcel-3F", Box(20, 20), Box(20, 20), 3, false),
-            ("full-parcel-10F", Box(20, 20), Box(20, 20), 10, false),
-            ("full-parcel-10F-burned", Box(20, 20), Box(20, 20), 10, true),
-            ("tower-30F", Box(30, 30), Box(36, 36), 30, false),
-            ("warehouse-1F", Box(50, 40), Box(54, 44), 1, false),
-            ("l-shape-5F", lshape, Box(30, 26), 5, false),
+            ("house-2F", Box(10, 12), Box(16, 20), 2),
+            ("full-parcel-3F", Box(20, 20), Box(20, 20), 3),
+            ("full-parcel-10F", Box(20, 20), Box(20, 20), 10),
+            ("tower-30F", Box(30, 30), Box(36, 36), 30),
+            ("warehouse-1F", Box(50, 40), Box(54, 44), 1),
+            ("l-shape-5F", lshape, Box(30, 26), 5),
         };
         foreach (var s in scenes)
         {
@@ -184,7 +181,7 @@ public static class CollapsedDebrisQA
             }
             var debris = new GameObject("Debris");
             debris.AddComponent<MeshFilter>().sharedMesh = mesh;
-            debris.AddComponent<MeshRenderer>().sharedMaterials = s.burned ? new[] { rubbleBurned, sandBurned, rebar } : new[] { rubble, sand, rebar };
+            debris.AddComponent<MeshRenderer>().sharedMaterials = new[] { rubble, sand, rebar };
             objects.Add(debris);
             float radius = mesh.bounds.extents.magnitude;
             Capture(s.name, mesh.bounds.center, radius, 38f, -35f);
