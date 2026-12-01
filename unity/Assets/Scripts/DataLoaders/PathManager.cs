@@ -2775,7 +2775,22 @@ public partial class PathManager : BaseApiDataManager
             List<Vector3> curvePoints = CalculatePathPoints(path);
             if (curvePoints.Count >= 2) return DecimatePolyline(curvePoints, FAR_SAMPLE_INTERVAL);
         }
-        return PathSectionOffset.Apply(path, points);
+        return LevelFerryPath(path.path_type, PathSectionOffset.Apply(path, points));
+    }
+
+    /// <summary>
+    /// Ferry paths ride the water surface. A pier reaches from the water onto land, where relative Y is measured from the terrain,
+    /// so level the whole path at its lowest point (the water surface): the quay and the berthed ship stay horizontal.
+    /// Returns a new list for ferry paths and the given one otherwise.
+    /// </summary>
+    public static List<Vector3> LevelFerryPath(int pathType, List<Vector3> points)
+    {
+        if (pathType != Constants.PATH_FERRY || points == null || points.Count < 2) return points;
+        float water = float.PositiveInfinity;
+        foreach (Vector3 point in points) water = Mathf.Min(water, point.y);
+        var level = new List<Vector3>(points.Count);
+        foreach (Vector3 point in points) level.Add(new Vector3(point.x, water, point.z));
+        return level;
     }
 
     /// <summary>
@@ -4083,8 +4098,10 @@ public partial class PathManager : BaseApiDataManager
     {
         // Station building path walkways always have splines on the ground; their models provide the elevated shape,
         // so depth checks on ground-based points are meaningless. Section splitting would duplicate bridges and buildings
-        // once per section, so exclude them.
-        if (PathMeshFactory.GetModelType(path) == "station_house") return false;
+        // once per section, so exclude them. Piers lie level at the water surface and their landward part is simply buried,
+        // with facilities laid out once along the whole quay.
+        string modelType = PathMeshFactory.GetModelType(path);
+        if (modelType == "station_house" || modelType == "pier") return false;
         if (TunnelSectionUtil.IsUndergroundPath(path)) return true;
         if (GetPathFollowTerrain(path)) return false;
         float clearance = TunnelSectionUtil.GetClearanceHeight(path.path_variant);
@@ -4655,7 +4672,7 @@ public partial class PathManager : BaseApiDataManager
     private List<Vector3> ComputeUntrimmedPathPoints(PathSummary path)
     {
         // The roadway is drawn on the line shifted by its cross-section offset; heights stay those of the line because the section is level.
-        List<Vector3> points = PathSectionOffset.Apply(path, ComputeDesignedPathPoints(path));
+        List<Vector3> points = LevelFerryPath(path.path_type, PathSectionOffset.Apply(path, ComputeDesignedPathPoints(path)));
         if (points == null || points.Count < 2 || !RoadAdjacency.IsRamp(path)) return points;
         var neighbors = GetAdjacentRoadNeighbors(path);
         if (neighbors.Count == 0) return points;

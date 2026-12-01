@@ -275,7 +275,7 @@ Unityが停留所の下地パスへ相対式ホーム（各軌道の外側）を
 
 ## フェリー桟橋702
 
-`model_type` が `pier` のバリアントは `PierPath` が描く。船は中心線上に停まるので、`body` は敷設方向の右側だけの係船岸として、原点=中心線・路面で実寸に著作する(幅の伸縮・横位置の補正をしない)。規約の正は `PierPath.cs` のコメント、著作・寸法・再生成は非公開制作ツールgenesis-galleryの`pipeline/jobs/ferry.md`と`build_ferry_pier.py`。
+`model_type` が `pier` のバリアントは `PierPath` が描く。桟橋は水の上の端の水面の高さで水平に描かれ、船は中心線上に停まる。部品はどれも原点=中心線・水面で、敷設方向の右側だけの係船岸の上に実寸で著作する(幅の伸縮・横位置と高さの補正をしない。係船岸の天端の高さはモデルが持つ)。`body` は係船岸の一様な断面、`far` はその遠景で、係船岸の上の設備(`bollard`・`light`・`gate`・`office`・`parking`・`shelter`)は `PierPath` が1つずつ置く。規約と置き方の正は `PierPath.cs` のコメント、著作・寸法・再生成は非公開制作ツールgenesis-galleryの`pipeline/jobs/ferry.md`と`build_ferry_pier.py`、実FBXでの検証は `unity/Tests/Pier/run.ps1`。
 
 ## 貨物PF（463・464・465）
 

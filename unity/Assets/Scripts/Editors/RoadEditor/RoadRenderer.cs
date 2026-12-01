@@ -188,7 +188,7 @@ public partial class RoadRenderer : MonoBehaviour
         PathSummary tempPathData = BuildPreviewSummary(componentPoints, anchorLine, pathType, pathSubtype, curved, platformSide, travelDirection, houseEnds, designed, passageMode, FollowTerrain, GroundedPreview);
         // Give each track a unique negative path_id matching its provisional registration (RegisterPreviewTracks).
         tempPathData.path_id = PreviewPathId(componentIndex, pathType);
-        PathMeshResult meshResult = PathMeshFactory.GeneratePathMesh(tempPathData, ToDrawPoints(componentPoints, pathSubtype));
+        PathMeshResult meshResult = PathMeshFactory.GeneratePathMesh(tempPathData, ToDrawPoints(PathManager.LevelFerryPath(pathType, componentPoints), pathSubtype));
         if (meshResult == null) return;
         // The generator's band is an unused click mesh when a detailed GameObject exists.
         // This renderer manages its lifetime, including fallback rendering.

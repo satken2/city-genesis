@@ -25,7 +25,7 @@
 ///   - body: pivot=road top (thickness extends downward).
 ///   - line / sidewalk / wall / center: pivot=bottom (extends upward; curb rise is prefab geometry).
 ///   すべてのパーツは原本の原点基準で著作し、実行時に頂点の高さを補正しない。
-///   地表原点の管・鉄塔・駅舎は、構造の高さをモデル自身に持たせる。
+///   地表原点の管・鉄塔・駅舎と、水面原点のフェリー桟橋は、構造の高さをモデル自身に持たせる。
 /// </summary>
 public static class RoadPartHeights
 {
