@@ -72,7 +72,6 @@
       "step9": {
         "title": "Laisser la ville s’étendre toute seule",
         "run": "Commençons par faire avancer le temps. Appuyez une seule fois sur « Démarrer » dans le cockpit.",
-        "result": "Le temps a avancé. Après avoir consulté les résultats, fermez la fenêtre des résultats.",
         "proposal": "Quand les parcelles libres se font rares, la ville propose d’étendre le réseau routier à la fin d’un tour. Sur la carte, les lignes sont les nouvelles routes et les carrés sont les parcelles créées à l’achèvement des routes. Vérifiez le coût estimé, puis appuyez sur « OK » pour approuver la proposition.",
         "explain": "Les routes approuvées passent au statut « Construction planifiée ». Une fois achevées, des parcelles apparaissent le long de leur tracé, et les habitants et les entreprises commencent à y construire. Inutile d’attendre une proposition : vous pouvez aussi peindre une zone avec « Développement urbain automatique » dans le panneau d’icônes pour étendre la ville. Maintenant, construisons une route de vos propres mains. Appuyez sur « Suivant »."
       },

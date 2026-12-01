@@ -18,12 +18,14 @@ pub const LABEL_COCKPIT: &str = "cockpit";
 pub const LABEL_SYSTEM_TRAY: &str = "system-tray";
 pub const LABEL_DISPLAY_TRAY: &str = "display-tray";
 pub const LABEL_CITIZEN_VOICE: &str = "citizen-voice";
-pub const HUD_WINDOW_LABELS: [&str; 5] = [
+pub const LABEL_EPOCH_RESULT_CARD: &str = "epoch-result-card";
+pub const HUD_WINDOW_LABELS: [&str; 6] = [
     LABEL_ICON_PANEL,
     LABEL_COCKPIT,
     LABEL_SYSTEM_TRAY,
     LABEL_DISPLAY_TRAY,
     LABEL_CITIZEN_VOICE,
+    LABEL_EPOCH_RESULT_CARD,
 ];
 
 /// Spacing between HUD panels, screen edges, and other windows.
@@ -56,9 +58,9 @@ pub const SYSTEM_TRAY_HEIGHT: f64 = 40.0;
 pub const DISPLAY_TRAY_WIDTH: f64 = 271.0;
 pub const DISPLAY_TRAY_HEIGHT: f64 = 40.0;
 
-/// Citizen voice card size before React reports it (top right). The window starts at 1×1 and stays there while
-/// there is no card, so an empty window never intercepts Unity clicks.
-pub const CITIZEN_VOICE_EMPTY_SIZE: f64 = 1.0;
+/// Card window size (citizen voice, epoch result) before React reports it. The window starts at 1×1 and stays there
+/// while there is no card, so an empty window never intercepts Unity clicks.
+pub const HUD_CARD_EMPTY_SIZE: f64 = 1.0;
 
 /// Height occupied by the bottom-center cockpit (from the screen bottom to its
 /// top). Shift centered popups and bottom-center panels upward by this amount.
@@ -239,7 +241,8 @@ fn hud_window_spec(label: &str) -> (&'static str, f64, f64) {
         LABEL_ICON_PANEL => ("Genesis Icon Panel", ICON_PANEL_WIDTH, ICON_PANEL_DEFAULT_HEIGHT),
         LABEL_COCKPIT => ("Genesis Cockpit", COCKPIT_WIDTH, COCKPIT_HEIGHT),
         LABEL_DISPLAY_TRAY => ("Genesis Display Tray", DISPLAY_TRAY_WIDTH, DISPLAY_TRAY_HEIGHT),
-        LABEL_CITIZEN_VOICE => ("Genesis Citizen Voice", CITIZEN_VOICE_EMPTY_SIZE, CITIZEN_VOICE_EMPTY_SIZE),
+        LABEL_CITIZEN_VOICE => ("Genesis Citizen Voice", HUD_CARD_EMPTY_SIZE, HUD_CARD_EMPTY_SIZE),
+        LABEL_EPOCH_RESULT_CARD => ("Genesis Epoch Result Card", HUD_CARD_EMPTY_SIZE, HUD_CARD_EMPTY_SIZE),
         _ => ("Genesis System Tray", SYSTEM_TRAY_WIDTH, SYSTEM_TRAY_HEIGHT),
     }
 }
@@ -266,16 +269,17 @@ pub fn create_hud_windows(
             .build()
             .map_err(|e| format!("failed to create {label} window: {e}"))?;
     }
-    layout_hud_windows(app, monitors, monitor_index, None, None, None, None);
+    layout_hud_windows(app, monitors, monitor_index, None, None, None, None, None);
     Ok(())
 }
 
 /// Place HUD windows at fixed positions on the target monitor (left center, bottom center, bottom right, bottom left,
-/// top right).
+/// top right, top left).
 ///
 /// `icon_panel_height` explicitly sets icon panel height, `system_tray_size` the system tray size,
-/// `cockpit_size` the cockpit size, and `citizen_voice_size` the citizen voice card size. None preserves current
-/// dimensions (already measured and reported by React) and only recalculates position.
+/// `cockpit_size` the cockpit size, `citizen_voice_size` the citizen voice card size, and `epoch_result_card_size`
+/// the epoch result card size. None preserves current dimensions (already measured and reported by React) and only
+/// recalculates position.
 pub fn layout_hud_windows(
     app: &AppHandle,
     monitors: &[Monitor],
@@ -284,6 +288,7 @@ pub fn layout_hud_windows(
     system_tray_size: Option<LogicalSize<f64>>,
     cockpit_size: Option<LogicalSize<f64>>,
     citizen_voice_size: Option<LogicalSize<f64>>,
+    epoch_result_card_size: Option<LogicalSize<f64>>,
 ) {
     let Some(monitor) = monitors.get(monitor_index) else {
         return;
@@ -365,14 +370,24 @@ pub fn layout_hud_windows(
         );
     }
 
-    // Citizen voice: top right. Unlike the other panels, keep a 1×1 current size, since that is the empty state.
+    // Cards: citizen voice at the top right, epoch result at the top left. Unlike the other panels, keep a 1×1
+    // current size, since that is the empty state.
+    let card_size = |win: &WebviewWindow, reported: Option<LogicalSize<f64>>| {
+        let size = reported
+            .or_else(|| current_size(win))
+            .unwrap_or(LogicalSize::new(HUD_CARD_EMPTY_SIZE, HUD_CARD_EMPTY_SIZE));
+        LogicalSize::new(
+            size.width.clamp(HUD_CARD_EMPTY_SIZE, m_size.width - HUD_MARGIN * 2.0),
+            size.height.clamp(HUD_CARD_EMPTY_SIZE, m_size.height - HUD_MARGIN * 2.0),
+        )
+    };
     if let Some(win) = app.get_webview_window(LABEL_CITIZEN_VOICE) {
-        let current = current_size(&win)
-            .unwrap_or(LogicalSize::new(CITIZEN_VOICE_EMPTY_SIZE, CITIZEN_VOICE_EMPTY_SIZE));
-        let size = citizen_voice_size.unwrap_or(current);
-        let width = size.width.clamp(CITIZEN_VOICE_EMPTY_SIZE, m_size.width - HUD_MARGIN * 2.0);
-        let height = size.height.clamp(CITIZEN_VOICE_EMPTY_SIZE, m_size.height - HUD_MARGIN * 2.0);
-        place(&win, width, height, m_pos.x + m_size.width - width - HUD_MARGIN, m_pos.y + HUD_MARGIN);
+        let size = card_size(&win, citizen_voice_size);
+        place(&win, size.width, size.height, m_pos.x + m_size.width - size.width - HUD_MARGIN, m_pos.y + HUD_MARGIN);
+    }
+    if let Some(win) = app.get_webview_window(LABEL_EPOCH_RESULT_CARD) {
+        let size = card_size(&win, epoch_result_card_size);
+        place(&win, size.width, size.height, m_pos.x + HUD_MARGIN, m_pos.y + HUD_MARGIN);
     }
 }
 
@@ -503,7 +518,7 @@ pub fn resize_icon_panel(app: &AppHandle, state: &SharedState, height: f64) {
         .unwrap_or_default()
         .into_iter()
         .collect();
-    layout_hud_windows(app, &monitors, monitor_index, Some(height), None, None, None);
+    layout_hud_windows(app, &monitors, monitor_index, Some(height), None, None, None, None);
 }
 
 /// Height occupied by the bottom-right system tray; right side panels and notifications avoid this area.
@@ -531,21 +546,28 @@ pub fn resize_system_tray(app: &AppHandle, state: &SharedState, width: f64, heig
         .unwrap_or_default()
         .into_iter()
         .collect();
-    layout_hud_windows(app, &monitors, monitor_index, None, Some(LogicalSize::new(width, height)), None, None);
+    layout_hud_windows(app, &monitors, monitor_index, None, Some(LogicalSize::new(width, height)), None, None, None);
 }
 
 /// Fit the cockpit to its measured content and realign at the bottom center.
 pub fn resize_cockpit(app: &AppHandle, state: &SharedState, width: f64, height: f64) {
     let monitor_index = state.lock().current_monitor_index;
     let monitors = app.available_monitors().unwrap_or_default();
-    layout_hud_windows(app, &monitors, monitor_index, None, None, Some(LogicalSize::new(width, height)), None);
+    layout_hud_windows(app, &monitors, monitor_index, None, None, Some(LogicalSize::new(width, height)), None, None);
 }
 
 /// Fit the citizen voice window to the measured card (0 while there is no card) and realign at the top right.
 pub fn resize_citizen_voice(app: &AppHandle, state: &SharedState, width: f64, height: f64) {
     let monitor_index = state.lock().current_monitor_index;
     let monitors = app.available_monitors().unwrap_or_default();
-    layout_hud_windows(app, &monitors, monitor_index, None, None, None, Some(LogicalSize::new(width, height)));
+    layout_hud_windows(app, &monitors, monitor_index, None, None, None, Some(LogicalSize::new(width, height)), None);
+}
+
+/// Fit the epoch result card window to the measured card (0 while there is no card) and realign at the top left.
+pub fn resize_epoch_result_card(app: &AppHandle, state: &SharedState, width: f64, height: f64) {
+    let monitor_index = state.lock().current_monitor_index;
+    let monitors = app.available_monitors().unwrap_or_default();
+    layout_hud_windows(app, &monitors, monitor_index, None, None, None, None, Some(LogicalSize::new(width, height)));
 }
 
 /// Whether the layout is docked to a screen edge. Docked windows
@@ -1125,12 +1147,6 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
     };
     if !should_close {
         return Ok(());
-    }
-
-    if window_type.as_deref() == Some("epoch_result") {
-        let id = state.lock().open_windows.get(label)
-            .and_then(|w| w.params.get("extra")?.get("epochPresentationId")?.as_str().map(str::to_owned));
-        if let Some(id) = id { finish_epoch_presentation(app, state, &id); }
     }
 
     // Return to STATE_NORMAL when an editing window closes. Exclusive closing

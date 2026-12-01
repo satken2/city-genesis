@@ -57,8 +57,9 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
     vm.runInNewContext(code, {
       exports, console, crypto: { randomUUID: () => "epoch-id" },
       setTimeout: (fn) => { timeout = fn; return 1; }, clearTimeout: () => {},
-      require: (name) => name.endsWith("/core") ? { invoke: async (requested) => {
+      require: (name) => name.endsWith("/core") ? { invoke: async (requested, args) => {
         assert.equal(eventName, requested === "begin_epoch_sunset" ? "epoch:darkened" : "epoch:ready");
+        if (requested === "begin_epoch_presentation") assert.equal(args.count, 4);
         if (requested !== command) return true;
         if (scenario === "send-error") throw new Error("IPC unavailable");
         return scenario !== "disconnected";
@@ -68,15 +69,15 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
     });
     let presentation;
     if (stage === "sunset") {
-      presentation = await exports.beginEpochPresentation();
+      presentation = await exports.beginEpochPresentation(4);
       listener({ payload: { id: "epoch-id" } });
       await presentation.ready;
       unsubscribed = 0;
     }
     if (scenario === "send-error") {
-      await assert.rejects(stage === "prepare" ? exports.beginEpochPresentation() : presentation.sunset(), /IPC unavailable/);
+      await assert.rejects(stage === "prepare" ? exports.beginEpochPresentation(4) : presentation.sunset(), /IPC unavailable/);
     } else {
-      const ready = stage === "prepare" ? (await exports.beginEpochPresentation()).ready : presentation.sunset();
+      const ready = stage === "prepare" ? (await exports.beginEpochPresentation(4)).ready : presentation.sunset();
       void ready.then(() => { completed = true; });
       await flush();
       if (scenario !== "disconnected") {
@@ -92,6 +93,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
 }
 
 // 計算の成功後だけ日没を始め、暗転の応答より先に再取得・結果表示へ進まない。
+// 結果はカードへ渡し、祝い・実績・拡張提案を出してから、結果の確認を待たずに演出を終える。
 {
   const source = await readFile(new URL("../src/utils/epochExecution.ts", import.meta.url), "utf8");
   const code = ts.transpileModule(source, {
@@ -106,20 +108,24 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
     vm.runInNewContext(code, {
       exports, console: { error: () => {} },
       require: (name) => {
-        if (name.endsWith("/core")) return { invoke: async (_command, args) => {
-          calls.push(args.windowType);
-          if (scenario === "result-error") throw new Error("cannot open results");
+        if (name.endsWith("/core")) return { invoke: async (_command, args) => { calls.push(args.windowType); } };
+        if (name.endsWith("/event")) return { emit: async (event) => {
+          calls.push(event);
+          if (scenario === "result-error") throw new Error("cannot show results");
         } };
-        if (name === "./epochPresentation") return { beginEpochPresentation: async () => ({
-          id: "epoch-id", ready, isCurrent: async () => current,
-          hideProgress: async () => { calls.push("hide-progress"); },
-          sunset: async () => {
-            calls.push("sunset");
-            if (scenario === "sunset-error") throw new Error("IPC unavailable");
-            await sunset;
-          },
-          finish: async () => { finishes++; },
-        }) };
+        if (name === "./epochPresentation") return { beginEpochPresentation: async (count) => {
+          assert.equal(count, 3);
+          return {
+            id: "epoch-id", ready, isCurrent: async () => current,
+            hideProgress: async () => { calls.push("hide-progress"); },
+            sunset: async () => {
+              calls.push("sunset");
+              if (scenario === "sunset-error") throw new Error("IPC unavailable");
+              await sunset;
+            },
+            finish: async () => { finishes++; calls.push("finish"); },
+          };
+        } };
         if (name === "./api") return {
           buildApiUrl: (base, path) => base + path,
           fetchApi: async (url) => {
@@ -132,7 +138,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
         if (name === "./ipc") return { sendSessionReload: async () => { reloads++; calls.push("reload"); } };
         if (name === "./achievements") return {
           takeUnlockedAchievements: async () => { if (scenario === "cancel-achievements") current = false; return []; },
-          showUnlockedAchievements: async () => {},
+          showUnlockedAchievements: async () => { calls.push("achievements"); },
         };
         if (name === "./notification") return { showNotification: async () => { notifications++; } };
         if (name === "./errors") return { describeError: () => "failed" };
@@ -146,14 +152,17 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
     assert.deepEqual(calls, []);
     resolveReady();
     await flush();
-    assert.deepEqual(calls, ["compute"]);
+    assert.deepEqual(calls, scenario === "failure" ? ["compute", "finish"] : ["compute"]);
     if (scenario === "failure") {
       assert.equal(await outcome, "failed");
       assert.equal(finishes, 1);
       assert.equal(notifications, 1);
       continue;
     }
-    resolveCore({ epoch: 3, current_date: 123, epoch_report: scenario === "no-report" ? undefined : {} });
+    resolveCore({
+      epoch: 3, current_date: 123, epoch_report: scenario === "no-report" ? undefined : {},
+      completed_quests: [{ id: 1, name: "q", notify: "modal" }], expansion_proposal: { roads: [] },
+    });
     await flush();
     if (scenario !== "sunset-error") {
       assert.deepEqual(calls, ["compute", "hide-progress", "sunset"]);
@@ -164,8 +173,11 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
     const cancelled = scenario.startsWith("cancel-");
     assert.equal(await outcome, cancelled ? "superseded" : "completed");
     assert.equal(reloads, scenario === "cancel-sunset" ? 0 : 1);
-    assert.equal(calls.includes("epoch_result"), !cancelled && scenario !== "no-report");
-    assert.equal(finishes, scenario === "no-report" || scenario === "result-error" ? 1 : 0);
+    assert.equal(calls.includes("epoch:result"), !cancelled && scenario !== "no-report");
+    assert.equal(finishes, cancelled ? 0 : 1);
+    if (scenario === "success") {
+      assert.deepEqual(calls.slice(-5), ["epoch:result", "quest_complete", "achievements", "city_expansion_proposal", "finish"]);
+    }
   }
 }
 // ブラウザ版も同じ要求と応答を中継し、古い実行IDと未接続時の送信を除外する。
@@ -184,8 +196,9 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
   vm.runInNewContext(ts.transpileModule(source, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
   }).outputText, { exports, console, require: name => modules[name] ?? {} });
-  assert.equal(await exports.runCommand("cockpit", "begin_epoch_presentation", { id: "web-epoch" }), true);
+  assert.equal(await exports.runCommand("cockpit", "begin_epoch_presentation", { id: "web-epoch", count: 2 }), true);
   assert.equal(actions[0].action, "epoch:prepare");
+  assert.equal(actions[0].params.count, 2);
   assert.equal(await exports.runCommand("cockpit", "begin_epoch_sunset", { id: "old" }), false);
   assert.equal(actions.length, 1);
   assert.equal(await exports.runCommand("cockpit", "begin_epoch_sunset", { id: "web-epoch" }), true);
@@ -210,4 +223,4 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
   await flush();
   assert.deepEqual(events.map(item => item.event), ["epoch:ready", "epoch:darkened"]);
 }
-console.log("PASS: Tips manual start, correlated stage replies, computation/sunset/results order, recovery and Web IPC");
+console.log("PASS: Tips manual start, correlated stage replies, computation/sunset/card/finish order, recovery and Web IPC");

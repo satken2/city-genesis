@@ -1,7 +1,8 @@
 /**
  * Epoch results window
  *
- * Opens separately after epoch execution, displaying epoch_report from the backend POST /api/v1/epochs response.
+ * Opened only when the player clicks the result card (`hud/EpochResultCard`) after an epoch run, displaying
+ * epoch_report from the backend POST /api/v1/epochs response.
  *
  * No title bar (registry chromeless); close using the footer button or Esc. Layout: hero, quest strip,
  * two-column main area, footer.
@@ -32,8 +33,7 @@
  *   as 15% unemployment in red. Thresholds are UI constants STAT_*_WARN / STAT_*_DANGER in this file.
  * Draw the same latest trend_window history faintly behind each tile in its arrow color.
  *
- * Closing calls the parent's onClose exactly once. If completed quests have notify="modal", the parent then
- * shows QuestCompleteWindow, sequencing results and celebration.
+ * Closing calls the parent's onClose exactly once.
  */
 import { ReactNode, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -273,7 +273,7 @@ export function EpochResultWindow({
   const [quests, setQuests] = useState<Quest[]>([]);
   const [scoreLatest, setScoreLatest] = useState<ScoreLatest | null>(null);
 
-  // Run close handling (open celebration, then close) only once even if button and Esc overlap.
+  // Run close handling only once even if button and Esc overlap.
   const closingRef = useRef(false);
   const close = useCallback(() => {
     if (closingRef.current) return;
@@ -356,7 +356,7 @@ export function EpochResultWindow({
       )
       .sort((a, b) => b.progress - a.progress)
       .slice(0, 4);
-    // Exclude completedQuests from dependencies: epoch_confirm passes this static array only once.
+    // Exclude completedQuests from dependencies: the window receives this static array only once.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [quests]);
 

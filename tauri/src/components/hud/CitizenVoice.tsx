@@ -16,9 +16,7 @@
  * - Clicking the card opens the citizen detail window with the card's remark, so the window repeats the same words.
  * - `citizen_voice_visible` in settings turns the card off and on, applied at once through `settings-updated`. While
  *   off, it is treated like no session: the deck is dropped and nothing is fetched.
- * - Report the measured size through `resize_citizen_voice` (0×0 without a card). Text metrics make the height
- *   fractional, so round it up to whole device pixels: a window even slightly shorter than the panel shows the
- *   page's scrollbars, which hide the panel's right and bottom edges.
+ * - Report the measured size through `resize_citizen_voice` (0×0 without a card; `useCardWindowSize`).
  */
 import { useCurrencyUnit } from "../../hooks/useCurrencyUnit";
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
@@ -32,6 +30,7 @@ import { loadAppSettings, type AppSettings } from "../../utils/settings";
 import { citizenFaceUrl, citySkinTone } from "../../utils/citizenFace";
 import { useCitizenPortraitSettings } from "../../hooks/useCitizenPortraitSettings";
 import { useHudSession } from "./useHudSession";
+import { useCardWindowSize } from "./useCardWindowSize";
 import { composeRemark, remarkText, type Voice, type VoiceRemark } from "../citizen/citizenVoiceRemark";
 import "./hud.css";
 import "./CitizenVoice.css";
@@ -81,12 +80,6 @@ let nextCardKey = 1;
 function toCard(i18n: I18n, voice: Voice): Card | null {
   const remark = composeRemark(i18n, voice);
   return remark && { ...remark, key: nextCardKey++ };
-}
-
-/** Round a CSS length up to whole device pixels, so the window Rust derives from it is never shorter than the panel. */
-function ceilToDevicePixel(length: number): number {
-  const ratio = window.devicePixelRatio || 1;
-  return Math.ceil(length * ratio) / ratio;
 }
 
 /** Chevron for the slide arrows, drawn here so no asset credit is needed. */
@@ -174,24 +167,7 @@ export function CitizenVoice() {
   }, [counting, currentKey]);
 
   const shown = active && portraitSettings !== undefined && deck.current !== null;
-  useEffect(() => {
-    const element = panelRef.current;
-    if (!shown || !element) {
-      void invoke("resize_citizen_voice", { width: 0, height: 0 }).catch(console.error);
-      return;
-    }
-    let lastSent = { width: 0, height: 0 };
-    const observer = new ResizeObserver(() => {
-      const rect = element.getBoundingClientRect();
-      const width = ceilToDevicePixel(rect.width);
-      const height = ceilToDevicePixel(rect.height);
-      if (width <= 0 || height <= 0 || (width === lastSent.width && height === lastSent.height)) return;
-      lastSent = { width, height };
-      void invoke("resize_citizen_voice", { width, height }).catch(console.error);
-    });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [shown]);
+  useCardWindowSize("resize_citizen_voice", panelRef, shown);
 
   const climate = portraitSettings?.climate;
   const skinTone = useMemo(() => citySkinTone(climate), [climate]);

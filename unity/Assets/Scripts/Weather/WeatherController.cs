@@ -186,6 +186,7 @@ public sealed class WeatherController : MonoBehaviour
                 ipc.OnSessionReset += Suspend;
                 ipc.OnGameEnd += Suspend;
                 ipc.OnGameStart += BeginSession;
+                ipc.OnEpochPrepare += PrepareEpoch;
                 ipc.OnEpochSunset += BeginSunset;
                 ipc.OnEpochExecuting += SetEpochExecuting;
                 ipc.OnWeatherQuery += PublishWeather;
@@ -247,6 +248,8 @@ public sealed class WeatherController : MonoBehaviour
 
     private void RequestCity() { pending = true; retryAt = 0; }
 
+    private void PrepareEpoch(string id) => Clock.BeginExecution(ipc.EpochCount);
+
     private void BeginSunset(string id)
     {
         if (suspended || string.IsNullOrEmpty(id) || presentationId == id) return;
@@ -261,7 +264,7 @@ public sealed class WeatherController : MonoBehaviour
         if (executing || suspended || presentationId == null) return;
         presentationId = null;
         awaitingDawn = true;
-        // 結果をすぐ閉じても、新しい月の出現割合を取得してから日の出へ進む。
+        // 新しい月の出現割合を取得してから日の出へ進む。
         RequestCity();
     }
 
@@ -313,13 +316,13 @@ public sealed class WeatherController : MonoBehaviour
         PublishClock(true);
     }
 
-    /// <summary>Unity's input states other than STATE_NORMAL are all editing; the next epoch waits in the evening until editing ends.</summary>
+    /// <summary>Unity's input states other than STATE_NORMAL are all editing; the next epoch waits at noon until editing ends.</summary>
     private void StateApplied(string value) => editing = value != "STATE_NORMAL";
 
     /// <summary>Report the cycle's end once each time it becomes due, and the countdown whenever it departs from the UI's local count.</summary>
     private void UpdateEpochClock(bool executing)
     {
-        bool due = !suspended && !executing && !editing && !Clock.Stopped && !Clock.Paused && Clock.AtEvening;
+        bool due = !suspended && !executing && !editing && !Clock.Stopped && !Clock.Paused && Clock.AtNoon;
         if (due && !dueSent) ipc?.EmitEpochDue();
         dueSent = due;
         PublishClock(false);
@@ -576,6 +579,7 @@ public sealed class WeatherController : MonoBehaviour
         ipc.OnSessionReset -= Suspend;
         ipc.OnGameEnd -= Suspend;
         ipc.OnGameStart -= BeginSession;
+        ipc.OnEpochPrepare -= PrepareEpoch;
         ipc.OnEpochSunset -= BeginSunset;
         ipc.OnEpochExecuting -= SetEpochExecuting;
         ipc.OnWeatherQuery -= PublishWeather;

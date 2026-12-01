@@ -169,7 +169,7 @@ fn get_connection_status(state: tauri::State<'_, SharedState>) -> Value {
 }
 
 #[tauri::command]
-fn begin_epoch_presentation(app: tauri::AppHandle, state: tauri::State<'_, SharedState>, id: String) -> Result<bool, String> {
+fn begin_epoch_presentation(app: tauri::AppHandle, state: tauri::State<'_, SharedState>, id: String, count: u32) -> Result<bool, String> {
     require_backend(state.inner())?;
     let connected = {
         let mut guard = state.lock();
@@ -180,7 +180,7 @@ fn begin_epoch_presentation(app: tauri::AppHandle, state: tauri::State<'_, Share
         guard.graphic_connected
     };
     if connected {
-        if let Err(error) = ipc::send_ui_action(state.inner(), "".into(), None, "epoch:prepare".into(), serde_json::json!({"id": id})) {
+        if let Err(error) = ipc::send_ui_action(state.inner(), "".into(), None, "epoch:prepare".into(), serde_json::json!({"id": id, "count": count})) {
             window::finish_epoch_presentation(&app, state.inner(), &id);
             return Err(error);
         }
@@ -190,7 +190,7 @@ fn begin_epoch_presentation(app: tauri::AppHandle, state: tauri::State<'_, Share
     Ok(connected)
 }
 
-/// Hide the cockpit's progress once the simulation returns; the HUD stays disabled until the results close.
+/// Hide the cockpit's progress once the simulation returns; the HUD stays disabled until the presentation finishes.
 #[tauri::command]
 fn hide_epoch_progress(app: tauri::AppHandle, state: tauri::State<'_, SharedState>, id: String) {
     if state.lock().epoch_presentation_id.as_deref() != Some(&id) { return; }
@@ -261,6 +261,12 @@ fn resize_citizen_voice(app: tauri::AppHandle, state: tauri::State<'_, SharedSta
     window::resize_citizen_voice(&app, state.inner(), width, height);
 }
 
+/// Fit the epoch result card window to the measured card; React reports 0×0 while there is no card.
+#[tauri::command]
+fn resize_epoch_result_card(app: tauri::AppHandle, state: tauri::State<'_, SharedState>, width: f64, height: f64) {
+    window::resize_epoch_result_card(&app, state.inner(), width, height);
+}
+
 /// Return the top menu's initial state. Called by the
 /// frontend TopMenu component during initialization.
 #[tauri::command]
@@ -302,7 +308,7 @@ fn switch_monitor(app: tauri::AppHandle, state: tauri::State<'_, SharedState>, d
     if let Some(caption) = app.get_webview_window("opening-caption") {
         opening::placement(Some(monitor)).apply(&caption);
     }
-    window::layout_hud_windows(&app, &monitors, new_index, None, None, None, None);
+    window::layout_hud_windows(&app, &monitors, new_index, None, None, None, None, None);
     if let Some(hintbar) = app.get_webview_window("hintbar") {
         hintbar_placement(Some(monitor)).apply(&hintbar);
     }
@@ -1911,7 +1917,8 @@ pub fn run() {
                             | window::LABEL_COCKPIT
                             | window::LABEL_SYSTEM_TRAY
                             | window::LABEL_DISPLAY_TRAY
-                            | window::LABEL_CITIZEN_VOICE => {
+                            | window::LABEL_CITIZEN_VOICE
+                            | window::LABEL_EPOCH_RESULT_CARD => {
                                 api.prevent_close();
                                 let app = window.app_handle().clone();
                                 let state = event_state.clone();
@@ -1987,6 +1994,7 @@ pub fn run() {
             resize_system_tray,
             resize_cockpit,
             resize_citizen_voice,
+            resize_epoch_result_card,
             get_topmenu_state,
             opening::get_opening_stage,
             opening::advance_opening,

@@ -72,7 +72,6 @@
       "step9": {
         "title": "Die Stadt von selbst wachsen lassen",
         "run": "Lassen Sie zuerst die Zeit voranschreiten. Klicken Sie im Cockpit einmal auf „Start“.",
-        "result": "Die Zeit ist vorangeschritten. Schließen Sie das Ergebnisfenster, nachdem Sie die Ergebnisse geprüft haben.",
         "proposal": "Wenn freie Grundstücke knapp werden, schlägt die Stadt am Ende einer Runde vor, das Straßennetz zu erweitern. Auf der Karte sind die Linien neue Straßen und die Vierecke die Grundstücke, die bei Fertigstellung der Straßen entstehen. Prüfen Sie die geschätzten Kosten und klicken Sie dann auf „OK“, um den Vorschlag anzunehmen.",
         "explain": "Angenommene Straßen erhalten den Status „Bau geplant“. Sobald sie fertig sind, entstehen an ihnen Grundstücke, und Einwohner und Unternehmen beginnen zu bauen. Sie müssen nicht auf einen Vorschlag warten: Sie können auch mit „Automatische Stadtentwicklung“ im Symbolfeld einen Bereich bemalen, um die Stadt zu erweitern. Als Nächstes bauen Sie selbst eine Straße. Klicken Sie auf „Weiter“."
       },

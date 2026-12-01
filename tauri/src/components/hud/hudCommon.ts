@@ -1,7 +1,7 @@
 /**
  * Shared HUD definitions (persistent gameplay control panels)
  *
- * The HUD uses five Tauri windows. Transparent areas in a window over Unity still intercept clicks, so each
+ * The HUD uses six Tauri windows. Transparent areas in a window over Unity still intercept clicks, so each
  * window covers only its actual panel.
  *
  * | Window label | Component | Position | Content |
@@ -11,6 +11,7 @@
  * | `system-tray` | `SystemTray` | Bottom right | System statistics, settings, save, reload |
  * | `display-tray` | `DisplayTray` | Bottom left | Quick layer toggles (buildings, paths, props, parcels, terrain, districts) and planned roads and buildings |
  * | `citizen-voice` | `CitizenVoice` | Top right | Sliding cards of citizens' remarks with action buttons |
+ * | `epoch-result-card` | `EpochResultCard` | Top left | Date and population change after an epoch run; opens the full results |
  *
  * Cockpit/system tray icons sit directly on the panel, so individual padding fields compensate for image size
  * differences.

@@ -1,16 +1,18 @@
 using UnityEngine;
 
 /// <summary>
-/// Rendering time doubles as the epoch countdown: one cycle runs from the low morning sun to the low evening sun, and the next epoch
+/// Rendering time doubles as the epoch countdown: one cycle runs from the low morning sun to noon, and the next epoch
 /// starts there (the UI sets the cycle length and whether time is stopped). Night is never shown during play; the sun
-/// sets only after an epoch's calculation finishes, so the city stays viewable while it runs: the evening holds during the
-/// calculation, sunset and darkness follow it, and closing the results brings sunrise and the next cycle's morning.
+/// sets only after an epoch's calculation finishes, so the city stays viewable while it runs: the sun lowers toward the
+/// evening over the time the previous epoch took and holds there, then sets, darkens, and rises into the next cycle's
+/// morning without waiting for the results.
 /// </summary>
 public sealed class WeatherClock
 {
     public const float DefaultCycleSeconds = 600f;
-    public const float EveningPhase = 0.97f;      // End of a cycle: low evening sun (about 5 degrees) that still lights the city.
-    public const float RushSeconds = 1f;          // Time to reach the evening when an epoch starts before the cycle ends.
+    public const float NoonPhase = 0.5f;          // End of a cycle.
+    public const float EveningPhase = 0.97f;      // Where a running epoch holds: low evening sun (about 5 degrees) that still lights the city.
+    public const float DefaultEpochSeconds = 1f;  // Processing time assumed per epoch until one has been measured since Unity started.
     public const float SunsetSeconds = 1f;
     public const float SunriseSeconds = 1.5f;
     public const float FadeSeconds = 0.5f;
@@ -50,16 +52,21 @@ public sealed class WeatherClock
     private float progress, startPhase, startDarkness, startFadeAlpha;
     private bool dawnRequested, executing;
 
-    public float PhasePerSecond => (EveningPhase - MorningPhase) / Mathf.Max(1f, CycleSeconds);
+    // Measured from the epoch's start to its sunset request, which includes the city sync before the calculation.
+    private float secondsPerEpoch = DefaultEpochSeconds, executionSeconds, expectedSeconds;
+    private int executionCount = 1;
+    private bool measuring;
 
-    /// <summary>Real seconds until the evening; 0 outside the day or while the epoch runs.</summary>
-    public float RemainingSeconds => Current == Stage.Day && !executing ? Mathf.Max(0f, EveningPhase - Phase) / PhasePerSecond : 0f;
+    public float PhasePerSecond => (NoonPhase - MorningPhase) / Mathf.Max(1f, CycleSeconds);
+
+    /// <summary>Real seconds until noon; 0 outside the day or while the epoch runs.</summary>
+    public float RemainingSeconds => Current == Stage.Day && !executing ? Mathf.Max(0f, NoonPhase - Phase) / PhasePerSecond : 0f;
 
     /// <summary>Whether the countdown is decreasing now (the UI counts down locally only while this holds).</summary>
-    public bool Running => Current == Stage.Day && !executing && !Stopped && !Paused && Phase < EveningPhase;
+    public bool Running => Current == Stage.Day && !executing && !Stopped && !Paused && Phase < NoonPhase;
 
-    /// <summary>The cycle has ended and the day waits in the evening for the next epoch.</summary>
-    public bool AtEvening => Current == Stage.Day && !executing && Phase >= EveningPhase;
+    /// <summary>The cycle has ended and the day waits at noon for the next epoch.</summary>
+    public bool AtNoon => Current == Stage.Day && !executing && Phase >= NoonPhase;
 
     public float Elevation => ElevationAt(Phase);
 
@@ -79,17 +86,20 @@ public sealed class WeatherClock
     }
 
     /// <summary>
-    /// epochExecuting is true from the epoch's start until its results close. The day then moves to the evening and holds there.
+    /// epochExecuting is true from the epoch's start until its presentation ends. The day then reaches the evening when the
+    /// expected processing time runs out and holds there.
     /// Returns true only as sunrise begins: the boundary for switching weather before the sky brightens.
     /// </summary>
     public bool Advance(float seconds, bool epochExecuting)
     {
         executing = epochExecuting;
+        float left = expectedSeconds - executionSeconds;
+        if (executing) executionSeconds += seconds;
         switch (Current)
         {
             case Stage.Day:
-                if (executing) Phase = Mathf.MoveTowards(Phase, EveningPhase, seconds * (EveningPhase - MorningPhase) / RushSeconds);
-                else if (!Stopped && !Paused) Phase = Mathf.Min(EveningPhase, Phase + seconds * PhasePerSecond);
+                if (executing) Phase = left <= seconds ? EveningPhase : Mathf.Lerp(Phase, EveningPhase, seconds / left);
+                else if (!Stopped && !Paused && Phase < NoonPhase) Phase = Mathf.Min(NoonPhase, Phase + seconds * PhasePerSecond);
                 break;
             case Stage.Dusk:
                 progress += seconds;
@@ -119,9 +129,23 @@ public sealed class WeatherClock
         return false;
     }
 
+    /// <summary>An epoch run of count epochs starts. The sun takes the previous run's time per epoch for each of them.</summary>
+    public void BeginExecution(int count)
+    {
+        executionCount = Mathf.Max(1, count);
+        executionSeconds = 0f;
+        expectedSeconds = secondsPerEpoch * executionCount;
+        measuring = true;
+    }
+
     public void BeginNight()
     {
         dawnRequested = false;
+        if (measuring)
+        {
+            secondsPerEpoch = executionSeconds / executionCount;
+            measuring = false;
+        }
         if (IsDarkening) return;
         // A sun still below the horizon during sunrise moves to the west so the sunset does not cross the daytime sky.
         startPhase = Phase < 0f ? 1f + BelowHorizon : Phase;

@@ -33,6 +33,7 @@ import {
   resetWindowGeometries,
   resizeCitizenVoice,
   resizeCockpit,
+  resizeEpochResultCard,
   resizeIconPanel,
   resizeNotificationWindow,
   resizeSystemTray,
@@ -73,7 +74,7 @@ const commands: Record<string, Command> = {
     const connected = state.graphicConnected;
     if (connected) {
       try {
-        sendUiAction("", null, "epoch:prepare", { id });
+        sendUiAction("", null, "epoch:prepare", { id, count: Number(args.count) });
       } catch (error) {
         finishEpochPresentation(id);
         throw error;
@@ -106,6 +107,7 @@ const commands: Record<string, Command> = {
   resize_system_tray: (_caller, args) => resizeSystemTray(Number(args.width), Number(args.height)),
   resize_cockpit: (_caller, args) => resizeCockpit(Number(args.width), Number(args.height)),
   resize_citizen_voice: (_caller, args) => resizeCitizenVoice(Number(args.width), Number(args.height)),
+  resize_epoch_result_card: (_caller, args) => resizeEpochResultCard(Number(args.width), Number(args.height)),
   get_opening_stage: getOpeningStage,
   advance_opening: (_caller, args) => advanceOpening(Number(args.stage), args.skip === true),
   get_topmenu_state: () => ({ apiBaseUrl: state.apiBaseUrl }),

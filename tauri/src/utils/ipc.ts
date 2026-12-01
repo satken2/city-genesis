@@ -16,11 +16,11 @@ export async function sendTutorialGuide(state: import("../tutorial/model").Snaps
 export const IPC_EVENT_WEATHER_STATE = "weather:state";
 /**
  * 次のエポックまでの残り秒数。running の間だけ UI の手元で減らす。Unity は手元の数え方と食い違ったとき
- * (周期の開始・停止・再開・周期の変更・夕焼けへの到着)だけ送る。
+ * (周期の開始・停止・再開・周期の変更・正午への到着)だけ送る。
  */
 export type ClockState = { remaining_seconds: number; running: boolean };
 export const IPC_EVENT_CLOCK_STATE = "clock:state";
-/** 周期が夕焼けに着き、編集中でもないとき Unity が1回送る。UI は開始ボタンと同じ手順でエポックを始める。 */
+/** 周期が正午に着き、編集中でもないとき Unity が1回送る。UI は開始ボタンと同じ手順でエポックを始める。 */
 export const IPC_EVENT_EPOCH_DUE = "epoch:due";
 /** 周期の長さと時間を止めているかを Unity の時計へ渡す。変わったときと Unity の再起動時だけ送る。Unity は clock:state で応える。 */
 export async function sendClockSettings(cycleSeconds: number, stopped: boolean): Promise<void> {

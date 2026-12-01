@@ -747,32 +747,6 @@
           },
           "until": {
             "type": "window",
-            "window": "epoch_result"
-          }
-        },
-        {
-          "id": "result",
-          "textKey": "tutorial.controls.step9.result",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": []
-          },
-          "world": {
-            "mode": "observe",
-            "camera": {
-              "target": [
-                240,
-                0,
-                -30
-              ],
-              "distance": 520,
-              "yaw": 0,
-              "pitch": 55
-            }
-          },
-          "until": {
-            "type": "window",
             "window": "city_expansion_proposal"
           }
         },

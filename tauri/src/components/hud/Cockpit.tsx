@@ -34,7 +34,8 @@
  *   (opens the confirmation as before, where several epochs can be chosen).
  *   An epoch started by the countdown goes through the same checks as start now, and stops time when it cannot run.
  * - Epoch execution: from start until the simulation returns, an overlay covering the whole panel shows the core's
- *   progress (`epoch:progress_visible` from Rust). Afterwards the panel stays dimmed until the results close.
+ *   progress (`epoch:progress_visible` from Rust). Afterwards the panel stays dimmed through the sunset until the
+ *   presentation finishes.
  *
  * This is the only HUD window guaranteed to exist once, so it owns BGM playback and opening windows for 3D
  * object selections, preventing duplicate playback/opening.

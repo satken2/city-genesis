@@ -25,6 +25,7 @@ export const LABEL_COCKPIT = "cockpit";
 export const LABEL_SYSTEM_TRAY = "system-tray";
 export const LABEL_DISPLAY_TRAY = "display-tray";
 export const LABEL_CITIZEN_VOICE = "citizen-voice";
+export const LABEL_EPOCH_RESULT_CARD = "epoch-result-card";
 
 const HUD_MARGIN = 8;
 const ICON_PANEL_WIDTH = 58;
@@ -35,7 +36,7 @@ const SYSTEM_TRAY_WIDTH = 176;
 const SYSTEM_TRAY_HEIGHT = 40;
 const DISPLAY_TRAY_WIDTH = 271;
 const DISPLAY_TRAY_HEIGHT = 40;
-const CITIZEN_VOICE_EMPTY_SIZE = 1;
+const HUD_CARD_EMPTY_SIZE = 1;
 const HUD_BOTTOM_RESERVED = COCKPIT_HEIGHT + HUD_MARGIN;
 const HUD_LEFT_RESERVED = ICON_PANEL_WIDTH + HUD_MARGIN;
 
@@ -85,7 +86,8 @@ export const DESKTOP_HUD: HudWindowSpec[] = [
   { label: LABEL_COCKPIT, title: "Genesis Cockpit", width: COCKPIT_WIDTH, height: COCKPIT_HEIGHT },
   { label: LABEL_SYSTEM_TRAY, title: "Genesis System Tray", width: SYSTEM_TRAY_WIDTH, height: SYSTEM_TRAY_HEIGHT },
   { label: LABEL_DISPLAY_TRAY, title: "Genesis Display Tray", width: DISPLAY_TRAY_WIDTH, height: DISPLAY_TRAY_HEIGHT },
-  { label: LABEL_CITIZEN_VOICE, title: "Genesis Citizen Voice", width: CITIZEN_VOICE_EMPTY_SIZE, height: CITIZEN_VOICE_EMPTY_SIZE },
+  { label: LABEL_CITIZEN_VOICE, title: "Genesis Citizen Voice", width: HUD_CARD_EMPTY_SIZE, height: HUD_CARD_EMPTY_SIZE },
+  { label: LABEL_EPOCH_RESULT_CARD, title: "Genesis Epoch Result Card", width: HUD_CARD_EMPTY_SIZE, height: HUD_CARD_EMPTY_SIZE },
 ];
 
 let hudLabels: string[] = [];
@@ -180,7 +182,7 @@ export function relayoutForViewport(): void {
 }
 
 /**
- * HUD を定位置(左端中央・下部中央・右下・左下・右上)へ置く。引数はReactが実測した寸法で、
+ * HUD を定位置(左端中央・下部中央・右下・左下・右上・左上)へ置く。引数はReactが実測した寸法で、
  * null なら今の寸法のまま位置だけ取り直す。
  */
 export function layoutHudWindows(
@@ -188,6 +190,7 @@ export function layoutHudWindows(
   systemTraySize: { width: number; height: number } | null,
   cockpitSize: { width: number; height: number } | null = null,
   citizenVoiceSize: { width: number; height: number } | null = null,
+  epochResultCardSize: { width: number; height: number } | null = null,
 ): void {
   const m = host.monitor();
   const iconPanel = host.rect(LABEL_ICON_PANEL);
@@ -234,13 +237,23 @@ export function layoutHudWindows(
       height: DISPLAY_TRAY_HEIGHT,
     });
   }
-  // 市民の声は 1×1 がカードの無い状態なので、ほかのパネルと違って今の寸法をそのまま使う。
+  // カード(右上の市民の声・左上のエポック結果)は 1×1 がカードの無い状態なので、ほかのパネルと違って今の寸法をそのまま使う。
+  const cardSize = (current: { width: number; height: number }, reported: { width: number; height: number } | null) => {
+    const size = reported ?? current;
+    return {
+      width: clamp(size.width, HUD_CARD_EMPTY_SIZE, m.width - HUD_MARGIN * 2),
+      height: clamp(size.height, HUD_CARD_EMPTY_SIZE, m.height - HUD_MARGIN * 2),
+    };
+  };
   const citizenVoice = host.rect(LABEL_CITIZEN_VOICE);
   if (citizenVoice) {
-    const size = citizenVoiceSize ?? citizenVoice;
-    const width = clamp(size.width, CITIZEN_VOICE_EMPTY_SIZE, m.width - HUD_MARGIN * 2);
-    const height = clamp(size.height, CITIZEN_VOICE_EMPTY_SIZE, m.height - HUD_MARGIN * 2);
+    const { width, height } = cardSize(citizenVoice, citizenVoiceSize);
     host.place(LABEL_CITIZEN_VOICE, { x: m.x + m.width - width - HUD_MARGIN, y: m.y + HUD_MARGIN, width, height });
+  }
+  const epochResultCard = host.rect(LABEL_EPOCH_RESULT_CARD);
+  if (epochResultCard) {
+    const { width, height } = cardSize(epochResultCard, epochResultCardSize);
+    host.place(LABEL_EPOCH_RESULT_CARD, { x: m.x + HUD_MARGIN, y: m.y + HUD_MARGIN, width, height });
   }
 }
 
@@ -273,6 +286,10 @@ export function resizeCockpit(width: number, height: number): void {
 
 export function resizeCitizenVoice(width: number, height: number): void {
   layoutHudWindows(null, null, null, { width, height });
+}
+
+export function resizeEpochResultCard(width: number, height: number): void {
+  layoutHudWindows(null, null, null, null, { width, height });
 }
 
 function isDockedLayout(definition: WindowDefinition): boolean {
@@ -541,12 +558,6 @@ export function closeWindowByLabel(label: string): void {
   if (!window || window.hidden) return;
   const windowType = window.windowType;
   const entityId = window.entity?.id && /^-?\d+$/.test(window.entity.id) ? Number(window.entity.id) : null;
-
-  if (windowType === "epoch_result") {
-    const extra = (window.params?.extra ?? null) as Record<string, unknown> | null;
-    const id = extra?.epochPresentationId;
-    if (typeof id === "string") finishEpochPresentation(id);
-  }
 
   if (EDIT_MODE_WINDOW_TYPES.includes(windowType)) {
     sendQuietly(windowType, "world:change_state", { state: "STATE_NORMAL" });

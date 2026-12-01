@@ -1,0 +1,81 @@
+/**
+ * Epoch result card styles (top left)
+ *
+ * The window follows the measured frame, so the frame takes the card's own width rather than the window's. The card
+ * slides in from and out to the screen's left edge, where the window sits, whatever the text direction.
+ */
+
+.epoch-result-card-frame {
+  width: max-content;
+  overflow: hidden;
+}
+
+.epoch-result-card {
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  animation: epoch-result-card-in 0.45s ease-out;
+}
+
+.epoch-result-card--leaving {
+  animation: epoch-result-card-out 0.45s ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes epoch-result-card-in {
+  from {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes epoch-result-card-out {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+}
+
+.epoch-result-card-date {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--flat-text);
+}
+
+.epoch-result-card-population {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.epoch-result-card-label {
+  color: var(--flat-text-label);
+}
+
+.epoch-result-card-delta {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.epoch-result-card-delta--up {
+  color: var(--flat-good);
+}
+
+.epoch-result-card-delta--down {
+  color: var(--flat-danger);
+}
+
+.epoch-result-card-delta--flat {
+  color: var(--flat-text-muted);
+}

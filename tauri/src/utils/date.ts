@@ -38,6 +38,17 @@ function monthName(month: number, locale: string): string {
   );
 }
 
+/** Format only the year and month of a virtual date. */
+export function formatEpochMonth(daysSinceEpoch: number, locale: string): string {
+  const { year, month } = parseDaysSinceEpoch(daysSinceEpoch);
+  const lang = primarySubtag(locale);
+  const cjk = CJK_FORMATS[lang];
+  if (cjk) return `${year}${cjk.y}${month}${cjk.m}`.trimEnd();
+  const name = monthName(month, locale);
+  // Spanish inserts a preposition between month and year.
+  return lang === "es" ? `${name} de ${year}` : `${name} ${year}`;
+}
+
 /**
  * Format a virtual date from elapsed days and language settings. Omit the day when hideDay is true and
  * simulationDays is 30.
@@ -47,22 +58,14 @@ export function formatEpochDate(
   locale: string,
   options?: { hideDay?: boolean; simulationDays?: number }
 ): string {
+  if (options?.hideDay && options?.simulationDays === 30) return formatEpochMonth(daysSinceEpoch, locale);
   const { year, month, day } = parseDaysSinceEpoch(daysSinceEpoch);
-  const shouldHideDay = options?.hideDay && options?.simulationDays === 30;
   const lang = primarySubtag(locale);
 
   const cjk = CJK_FORMATS[lang];
-  if (cjk) {
-    const head = `${year}${cjk.y}${month}${cjk.m}`;
-    return shouldHideDay ? head.trimEnd() : `${head}${day}${cjk.d}`;
-  }
+  if (cjk) return `${year}${cjk.y}${month}${cjk.m}${day}${cjk.d}`;
 
   const name = monthName(month, locale);
-  if (shouldHideDay) {
-    // Spanish/French insert a preposition between month and year.
-    if (lang === "es") return `${name} de ${year}`;
-    return `${name} ${year}`;
-  }
   if (lang === "es") return `${day} de ${name} de ${year}`;
   if (lang === "fr") return `${day} ${name} ${year}`;
   return `${name} ${day}, ${year}`;

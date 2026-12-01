@@ -132,13 +132,15 @@ public class IpcClient : MonoBehaviour
         }
         remove { _onClockSet -= value; }
     }
-    // End of an epoch execution when closing results (false). The start arrives as OnEpochPrepare.
+    // End of an epoch's presentation (false): the city has been refetched after the sunset, or the run failed. The start arrives as OnEpochPrepare.
     public event Action<bool> OnEpochExecuting;
     // Start of an epoch execution (argument: execution ID). The UI starts the HTTP execution after EmitEpochReady returns the ID.
     public event Action<string> OnEpochPrepare;
+    // Number of epochs the run started by epoch:prepare calculates at once.
+    public int EpochCount { get; private set; } = 1;
     // 計算完了後の日没要求。開始時の同期とは区別し、描画済みの暗転をepoch:darkenedで返す。
     public event Action<string> OnEpochSunset;
-    // From epoch:prepare until results close (epoch:executing false). Blocks world input; cleared on session switches and game end.
+    // From epoch:prepare until the presentation ends (epoch:executing false). Blocks world input; cleared on session switches and game end.
     public bool EpochExecuting { get; private set; }
     private string epochPresentationId;
     // Capture request just before saving a game/scenario (argument: request ID). Send the image directly to the core.
@@ -942,6 +944,7 @@ public class IpcClient : MonoBehaviour
                 case "epoch:prepare":
                     EpochExecuting = true;
                     epochPresentationId = GetParamString(payload, "id");
+                    EpochCount = Mathf.Max(1, GetParamInt(payload, "count"));
                     OnEpochPrepare?.Invoke(epochPresentationId);
                     break;
 
@@ -1744,7 +1747,7 @@ public class IpcClient : MonoBehaviour
         SendEnvelope("clock:state", new Dictionary<string, object> { ["remaining_seconds"] = remainingSeconds, ["running"] = running });
     }
 
-    /// <summary>The cycle reached the evening outside editing; the UI starts the epoch as if its start button were pressed.</summary>
+    /// <summary>The cycle reached noon outside editing; the UI starts the epoch as if its start button were pressed.</summary>
     public void EmitEpochDue()
     {
         SendEnvelope("epoch:due", new Dictionary<string, object>());

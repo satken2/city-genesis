@@ -83,12 +83,14 @@ import type { PendingDirectAcquisition } from "./components/building/BuildingDir
 import type { InfoDialogContent } from "./components/common/InfoDialogWindow";
 import type { VoiceRemark } from "./components/citizen/citizenVoiceRemark";
 import { emitConfirmDialogResult, type ConfirmDialogRequest } from "./utils/confirmDialog";
-import { showUnlockedAchievements, type UnlockedAchievement } from "./utils/achievements";
+import type { UnlockedAchievement } from "./utils/achievements";
+import type { EpochResultParams } from "./utils/epochExecution";
 
 import { IconPanel } from "./components/hud/IconPanel";
 import { Cockpit } from "./components/hud/Cockpit";
 import { SystemTray } from "./components/hud/SystemTray";
 import { CitizenVoice } from "./components/hud/CitizenVoice";
+import { EpochResultCard } from "./components/hud/EpochResultCard";
 import { DisplayTray } from "./components/hud/DisplayTray";
 import { OpeningCaption } from "./components/topmenu/OpeningCaption";
 import { TopMenu } from "./components/topmenu/TopMenu";
@@ -116,7 +118,7 @@ function App() {
   const [backendConnected, setConnection] = useState(true);
   const [queryState, setQueryState] = useState<QueryState>({ status: "idle" });
   const [actionState, setActionState] = useState<string>("");
-  const [windowKind, setWindowKind] = useState<"host" | "icon-panel" | "cockpit" | "system-tray" | "display-tray" | "citizen-voice" | "extra" | "topmenu" | "opening-caption" | "popup" | "notification" | "hintbar" | "parameter-setup" | "tutorial" | "tips">("host");
+  const [windowKind, setWindowKind] = useState<"host" | "icon-panel" | "cockpit" | "system-tray" | "display-tray" | "citizen-voice" | "epoch-result-card" | "extra" | "topmenu" | "opening-caption" | "popup" | "notification" | "hintbar" | "parameter-setup" | "tutorial" | "tips">("host");
 
   useEffect(() => {
     let disposed = false;
@@ -143,6 +145,8 @@ function App() {
         setWindowKind("display-tray");
       } else if (label === "citizen-voice") {
         setWindowKind("citizen-voice");
+      } else if (label === "epoch-result-card") {
+        setWindowKind("epoch-result-card");
       } else if (label === "opening-caption") {
         setWindowKind("opening-caption");
       } else if (label === "topmenu") {
@@ -173,7 +177,8 @@ function App() {
       // Windows outside window-registry popups (HUD panels, top menu, notifications, Tips, hint bar, tutorial,
       // initial setup, and entry-point-registered windows) are created directly by the shell and have no context.
       const contextlessLabels = [
-        "main", "icon-panel", "cockpit", "system-tray", "display-tray", "citizen-voice", "topmenu", "opening-caption",
+        "main", "icon-panel", "cockpit", "system-tray", "display-tray", "citizen-voice", "epoch-result-card", "topmenu",
+        "opening-caption",
         "notification", "tips", "hintbar", "tutorial", "parameter-setup",
       ];
       if (!contextlessLabels.includes(label) && !extraWindow(label)) {
@@ -340,6 +345,8 @@ function App() {
         <DisplayTray />
       ) : windowKind === "citizen-voice" ? (
         <CitizenVoice />
+      ) : windowKind === "epoch-result-card" ? (
+        <EpochResultCard />
       ) : windowKind === "extra" && ExtraWindow ? (
         <ExtraWindow apiBaseUrl={apiBaseUrl} />
       ) : windowKind === "hintbar" ? (
@@ -588,16 +595,8 @@ function App() {
               <ConstructionProjectsWindow apiBaseUrl={context.api_base_url} />
             ) : context.window_type === "epoch_result" ? (
               (() => {
-                // Epoch execution results arrive from the epoch_confirm window via params.extra.
-                const extra = ((context.params as Record<string, unknown> | null)?.extra ?? {}) as {
-                  report?: EpochReport;
-                  epochCount?: number;
-                  currentDate?: number;
-                  completedQuests?: QuestNotification[];
-                  failedQuests?: QuestNotification[];
-                  unlockedAchievements?: UnlockedAchievement[];
-                  expansionProposal?: ExpansionProposal | null;
-                };
+                // The result card (hud/EpochResultCard) passes the results through params.extra.
+                const extra = (windowExtra(context) ?? {}) as Partial<EpochResultParams>;
                 return (
                   <EpochResultWindow
                     report={extra.report as EpochReport}
@@ -606,26 +605,7 @@ function App() {
                     apiBaseUrl={context.api_base_url}
                     completedQuests={extra.completedQuests ?? []}
                     failedQuests={extra.failedQuests ?? []}
-                    onClose={async () => {
-                      // When results close, open a celebration window if any completed quest has
-                      // notify="modal" (show the causal results first, then celebrate as a continuous presentation).
-                      const quests = extra.completedQuests ?? [];
-                      if (quests.some((q) => q.notify === "modal")) {
-                        await invoke("open_registered_window", {
-                          windowType: "quest_complete",
-                          params: { extra: { quests, openedAt: Date.now() } },
-                        });
-                      }
-                      // Achievements also wait for the results to close, so the camera button is not hidden behind them.
-                      await showUnlockedAchievements(extra.unlockedAchievements ?? []).catch(console.error);
-                      if (extra.expansionProposal) {
-                        await invoke("open_registered_window", {
-                          windowType: "city_expansion_proposal",
-                          params: { extra: { proposal: extra.expansionProposal } },
-                        });
-                      }
-                      await closeWindow();
-                    }}
+                    onClose={closeWindow}
                   />
                 );
               })()

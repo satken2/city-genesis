@@ -72,7 +72,6 @@
       "step9": {
         "title": "Anna kaupungin kasvaa itsestään",
         "run": "Anna ensin ajan edetä. Paina ohjaamon ”Aloita”-painiketta yhden kerran.",
-        "result": "Aika on edennyt. Kun olet katsonut tulokset, sulje tulosikkuna.",
         "proposal": "Kun vapaat tontit käyvät vähiin, kaupunki ehdottaa vuoron lopussa tieverkon laajentamista. Kartalla viivat ovat uusia teitä ja neliöt tontteja, jotka syntyvät teiden valmistuessa. Tarkista arvioidut kustannukset ja hyväksy ehdotus painamalla ”OK”.",
         "explain": "Hyväksytyt tiet saavat tilan ”Rakentaminen suunniteltu”. Kun ne valmistuvat, niiden varrelle syntyy tontteja, ja asukkaat ja yritykset alkavat rakentaa. Ehdotusta ei tarvitse odottaa: voit myös maalata alueen kuvakepaneelin toiminnolla ”Kaupungin automaattinen kehitys” ja laajentaa kaupunkia. Seuraavaksi rakennat tien omin käsin. Paina ”Seuraava”."
       },

@@ -1,6 +1,7 @@
 import { describeError } from "./errors";
 import type { TFunction } from "i18next";
 import { invoke } from "@tauri-apps/api/core";
+import { emit } from "@tauri-apps/api/event";
 import type { EpochReport } from "../components/taskbar/EpochResultWindow";
 import type { ExpansionProposal } from "../components/development/CityExpansionProposalWindow";
 import type { QuestNotification } from "../types";
@@ -34,12 +35,23 @@ type EpochResponse = {
  */
 export type EpochExecutionOutcome = "completed" | "failed" | "superseded";
 
+/** 左上の結果カード(`hud/EpochResultCard`)へ渡す結果。カードを押すと同じ内容で全画面の結果ウィンドウを開く。 */
+export type EpochResultParams = {
+  report: EpochReport;
+  epochCount: number;
+  /** 実行後の日付(1800年1月1日からの日数) */
+  currentDate: number;
+  completedQuests: QuestNotification[];
+  failedQuests: QuestNotification[];
+};
+export const EPOCH_RESULT_EVENT = "epoch:result";
+
 /**
- * 実行開始から結果を閉じるまでHUDとワールドの操作を止め、計算中は街と進捗を表示する。
+ * 実行開始から演出の終わりまでHUDとワールドの操作を止め、計算中は街と進捗を表示する。
  * Unityが計算中にコアへ問い合わせず描画できるよう、都市の写しの同期完了を待って計算を始める。
- * 計算完了後に日没・暗転を待って都市を再取得し、結果を表示する。結果を閉じると翌朝の演出へ進む。
+ * 計算完了後に日没・暗転を待って都市を再取得し、結果をカードへ渡し、クエスト達成の祝い・実績・道路網拡張の提案を
+ * 出して演出を終える。演出が終わるとUnityは日の出へ進む。結果の確認は待たない。
  *
- * クエスト・実績の通知を結果へ渡し、結果が無い場合は直接通知して演出を終了する。
  * 拒否・通信失敗では演出を解除し、共通のエラー処理で理由を通知する。onStartedは実行の確定時に呼ぶ。
  */
 export async function executeEpochs(options: {
@@ -54,7 +66,7 @@ export async function executeEpochs(options: {
   let presentation: Awaited<ReturnType<typeof beginEpochPresentation>> | undefined;
   let simulationCompleted = false;
   try {
-    presentation = await beginEpochPresentation();
+    presentation = await beginEpochPresentation(count);
     options.onStarted?.();
     await presentation.ready;
     if (!await presentation.isCurrent()) return "superseded";
@@ -77,7 +89,6 @@ export async function executeEpochs(options: {
     });
     if (!await presentation.isCurrent()) return "superseded";
     const failedQuests: QuestNotification[] = data.failed_quests ?? [];
-    const modalQuests = quests.filter((q) => q.notify === "modal");
     const toastQuests = quests.filter((q) => q.notify === "toast");
     for (const q of toastQuests) {
       void showNotification({
@@ -93,39 +104,29 @@ export async function executeEpochs(options: {
     }
 
     if (data.epoch_report) {
-      await invoke("open_registered_window", {
-        windowType: "epoch_result",
-        params: {
-          extra: {
-            epochPresentationId: presentation.id,
-            report: data.epoch_report,
-            epochCount: count,
-            currentDate: Number(data.current_date),
-            completedQuests: quests,
-            failedQuests,
-            unlockedAchievements: achievements,
-            expansionProposal: data.expansion_proposal ?? null,
-          },
-        },
-      });
-      logInfoToFile("epoch execution: epoch_result window opened");
-    } else {
-      if (modalQuests.length > 0) {
-        await invoke("open_registered_window", {
-          windowType: "quest_complete",
-          params: { extra: { quests, openedAt: Date.now() } },
-        });
-      }
-      await showUnlockedAchievements(achievements).catch(console.error);
-      if (data.expansion_proposal) {
-        await invoke("open_registered_window", {
-          windowType: "city_expansion_proposal",
-          params: { extra: { proposal: data.expansion_proposal } },
-        });
-      }
+      const result: EpochResultParams = {
+        report: data.epoch_report,
+        epochCount: count,
+        currentDate: Number(data.current_date),
+        completedQuests: quests,
+        failedQuests,
+      };
+      await emit(EPOCH_RESULT_EVENT, result);
     }
-
-    if (!data.epoch_report) await presentation.finish();
+    if (quests.some((q) => q.notify === "modal")) {
+      await invoke("open_registered_window", {
+        windowType: "quest_complete",
+        params: { extra: { quests, openedAt: Date.now() } },
+      });
+    }
+    await showUnlockedAchievements(achievements).catch(console.error);
+    if (data.expansion_proposal) {
+      await invoke("open_registered_window", {
+        windowType: "city_expansion_proposal",
+        params: { extra: { proposal: data.expansion_proposal } },
+      });
+    }
+    await presentation.finish();
     return "completed";
   } catch (error) {
     console.error("failed to execute epoch", error);
