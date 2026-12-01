@@ -48,7 +48,7 @@
     "remainingEpochs": "약 {{n}}턴",
     "tabBuildingInfo": "건물 정보",
     "tabCargoInfo": "하역 정보",
-    "tabTradeInfo": "수급・거래",
+    "tabTradeInfo": "수급·거래",
     "tabTourismInfo": "관광",
     "tabEmploymentInfo": "고용 정보",
     "action": {
@@ -87,7 +87,7 @@
       },
       "infraDisconnected": {
         "title": "인프라망 미접속",
-        "description": "이 시설의 접속 단자에 인프라 경로가 연결되어 있지 않습니다. 망에 연결될 때까지 공급・수령을 할 수 없습니다."
+        "description": "이 시설의 접속 단자에 인프라 경로가 연결되어 있지 않습니다. 망에 연결될 때까지 공급·수령을 할 수 없습니다."
       },
       "capacityTight": {
         "title": "능력 한계 근접",
@@ -107,11 +107,11 @@
       },
       "laborShortage": {
         "title": "노동력 부족",
-        "description": "종업원이 부족하여 생산・서비스 제공이 계획을 밑돌고 있습니다."
+        "description": "종업원이 부족하여 생산·서비스 제공이 계획을 밑돌고 있습니다."
       },
       "materialShortage": {
         "title": "원자재 부족",
-        "description": "원자재 조달이 부족하여 생산・서비스 제공이 계획을 밑돌고 있습니다."
+        "description": "원자재 조달이 부족하여 생산·서비스 제공이 계획을 밑돌고 있습니다."
       },
       "highSkillShortage": {
         "title": "전문 인력 부족",

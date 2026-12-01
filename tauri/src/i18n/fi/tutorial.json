@@ -226,15 +226,15 @@
       },
       "step5": {
         "title": "Odota osuuden valmistumista",
-        "description": "Kuluta aikaa, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
-        "open": "Kuluta aikaa, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
-        "variant": "Kuluta aikaa, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
-        "start": "Kuluta aikaa, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
-        "end": "Kuluta aikaa, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
-        "confirm": "Kuluta aikaa, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
-        "town": "Kuluta aikaa, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
-        "new": "Kuluta aikaa, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
-        "east": "Kuluta aikaa, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä."
+        "description": "Anna ajan edetä, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
+        "open": "Anna ajan edetä, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
+        "variant": "Anna ajan edetä, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
+        "start": "Anna ajan edetä, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
+        "end": "Anna ajan edetä, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
+        "confirm": "Anna ajan edetä, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
+        "town": "Anna ajan edetä, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
+        "new": "Anna ajan edetä, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
+        "east": "Anna ajan edetä, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä."
       },
       "step6": {
         "title": "Vedä raide pääkadun yläpuolelle",
@@ -298,15 +298,15 @@
       },
       "step11": {
         "title": "Tarkista kalusto ja liikennöinti",
-        "description": "Kuluta aikaa ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
-        "open": "Kuluta aikaa ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
-        "variant": "Kuluta aikaa ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
-        "start": "Kuluta aikaa ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
-        "end": "Kuluta aikaa ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
-        "confirm": "Kuluta aikaa ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
-        "town": "Kuluta aikaa ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
-        "new": "Kuluta aikaa ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
-        "east": "Kuluta aikaa ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä."
+        "description": "Anna ajan edetä ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
+        "open": "Anna ajan edetä ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
+        "variant": "Anna ajan edetä ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
+        "start": "Anna ajan edetä ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
+        "end": "Anna ajan edetä ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
+        "confirm": "Anna ajan edetä ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
+        "town": "Anna ajan edetä ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
+        "new": "Anna ajan edetä ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
+        "east": "Anna ajan edetä ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä."
       },
       "step12": {
         "title": "Rautatien rakentamisen kertaus",
@@ -352,7 +352,7 @@
         "title": "Rakenna konttisatama"
       },
       "step2": {
-        "description": "Tehtaan tuotannon ja kuljetusten käynnistyminen kestää muutaman kuukauden, joten kuluta aikaa ja katso sataman vientiä. Sulje konttiterminaalin tiedot ja avaa ne uudelleen, niin näet viennin ja tuonnin lastinkäsittelyn tiedoista.",
+        "description": "Tehtaan tuotannon ja kuljetusten käynnistyminen kestää muutaman kuukauden, joten anna ajan edetä ja katso sataman vientiä. Sulje konttiterminaalin tiedot ja avaa ne uudelleen, niin näet viennin ja tuonnin lastinkäsittelyn tiedoista.",
         "title": "Tarkista elintarvikkeiden vienti"
       },
       "step3": {
@@ -385,7 +385,7 @@
         "title": "Avaa kansainvälinen rahtilinja"
       },
       "step10": {
-        "description": "Kuluta aikaa ja varmista, että tavarajunat alkavat kulkea kansainvälisellä rahtilinjalla. Varikolta kestää muutaman kuukauden palkata henkilöstö, ostaa tarvikkeet ja valmistella kalusto.",
+        "description": "Anna ajan edetä ja varmista, että tavarajunat alkavat kulkea kansainvälisellä rahtilinjalla. Varikolta kestää muutaman kuukauden palkata henkilöstö, ostaa tarvikkeet ja valmistella kalusto.",
         "title": "Laita tavarajunat liikkeelle"
       }
     },
@@ -420,7 +420,7 @@
         "title": "Tarkista malmio"
       },
       "step2": {
-        "description": "Rakenna ”Kaivos” kaakkoisen malmion päällä olevalle keltaiselle tontille. Koska kyseessä on opetusohjelma, rakennusaika ohitetaan.",
+        "description": "Rakenna ”Metallikaivos” kaakkoisen malmion päällä olevalle keltaiselle tontille. Koska kyseessä on opetusohjelma, rakennusaika ohitetaan.",
         "title": "Rakenna kaivos"
       },
       "step3": {
@@ -463,11 +463,11 @@
         "title": "Avaa malmikuljetuslinja"
       },
       "step12": {
-        "description": "Kuluta aikaa, niin louhinta, lastaus, rautatiekuljetus, purku ja vienti käynnistyvät. Kaluston hankinta ja kuljetusten käynnistyminen vievät muutaman kuukauden.",
-        "title": "Kuluta aikaa"
+        "description": "Anna ajan edetä, niin louhinta, lastaus, rautatiekuljetus, purku ja vienti käynnistyvät. Kaluston hankinta ja kuljetusten käynnistyminen vievät muutaman kuukauden.",
+        "title": "Anna ajan edetä"
       },
       "step13": {
-        "description": "Kuluta aikaa ja tarkista rannikon bulkkisataman tiedoista malmin vastaanotto ja vienti. Kaluston hankinta, louhinta ja kuljetus vievät useita kuukausia.",
+        "description": "Anna ajan edetä ja tarkista rannikon bulkkisataman tiedoista malmin vastaanotto ja vienti. Kaluston hankinta, louhinta ja kuljetus vievät useita kuukausia.",
         "title": "Tarkista malmin vienti"
       }
     },
@@ -487,11 +487,11 @@
         "title": "Perusta bussilinja satamasta raunioille"
       },
       "step4": {
-        "description": "Kuluta aikaa ja ota matkailijat vastaan. Laitosten käynnistyminen ja bussikaluston hankinta vievät muutaman kuukauden.",
-        "title": "Kuluta aikaa"
+        "description": "Anna ajan edetä ja ota matkailijat vastaan. Laitosten käynnistyminen ja bussikaluston hankinta vievät muutaman kuukauden.",
+        "title": "Anna ajan edetä"
       },
       "step5": {
-        "description": "Tarkista raunioiden luona olevan ravintolan myynti ja perustamasi bussilinjan matkustajat. Vaihe on suoritettu, kun matkailijoita on saapunut, ravintolan myynti on kasvanut lähtötasosta ja bussilla on matkustajia. Kuluta tarvittaessa lisää aikaa.",
+        "description": "Tarkista raunioiden luona olevan ravintolan myynti ja perustamasi bussilinjan matkustajat. Vaihe on suoritettu, kun matkailijoita on saapunut, ravintolan myynti on kasvanut lähtötasosta ja bussilla on matkustajia. Anna tarvittaessa ajan edetä lisää.",
         "title": "Tarkista myynti ja bussin matkustajat"
       }
     },
@@ -515,7 +515,7 @@
       },
       "step2": {
         "title": "Viimeistele täyttömaa",
-        "description": "Kuluta aikaa vähintään kuukausi painamalla ”Aloita” ja paina sitten ”Seuraava”. Tässä opetusohjelmassa ei ole rakennusyrityksiä, joten ”Seuraava” ohittaa täyttötyön rakennusajan. Kun työ valmistuu, merestä tulee maata ja sen meren puoleisesta reunasta laituri, johon laivat voivat kiinnittyä."
+        "description": "Anna ajan edetä vähintään kuukauden ajan painamalla ”Aloita” ja paina sitten ”Seuraava”. Tässä opetusohjelmassa ei ole rakennusyrityksiä, joten ”Seuraava” ohittaa täyttötyön rakennusajan. Kun työ valmistuu, merestä tulee maata ja sen meren puoleisesta reunasta laituri, johon laivat voivat kiinnittyä."
       },
       "step3": {
         "title": "Rakenna tie täyttömaalle",
@@ -548,7 +548,7 @@
       },
       "step10": {
         "title": "Vie raakaöljyä",
-        "description": "Öljyterminaali myy vastaanottamansa raakaöljyn markkinoille, ja tankkerilaituri ostaa sen ja vie sen laivoilla ulkomaille. Työntekijöiden saapuminen ja öljyn myynnin alkaminen vievät muutaman kuukauden. Kuluta aikaa muutama kuukausi painamalla ”Aloita” ja paina sitten ”Seuraava”. Jos vientiä ei vielä ole, kuluta vähän lisää aikaa ja paina uudelleen."
+        "description": "Öljyterminaali myy vastaanottamansa raakaöljyn markkinoille, ja tankkerilaituri ostaa sen ja vie sen laivoilla ulkomaille. Työntekijöiden saapuminen ja öljyn myynnin alkaminen vievät muutaman kuukauden. Anna ajan edetä muutaman kuukauden ajan painamalla ”Aloita” ja paina sitten ”Seuraava”. Jos vientiä ei vielä ole, anna ajan edetä vielä vähän ja paina uudelleen."
       },
       "step11": {
         "title": "Rakenna lauttalaituri",
@@ -649,7 +649,7 @@
       },
       "tip21": {
         "title": "Pilvenpiirtäjien varjossa",
-        "description": "Korkeat rakennukset luovat varjon pohjoispuolelleen ja heikentävät lähiympäristön asuinympäristöä. Kiinnitä huomiota rakennusten korkeuteen ja väleihin. Myös vuoret ja muut maastonmuodot luovat varjoa. Kaupungin tulevaisuus voi olla valoisa, vaikka kadulla olisi pilkkopimeää."
+        "description": "Korkeat rakennukset luovat varjon pohjoispuolelleen ja heikentävät naapuruston asuinympäristöä. Kiinnitä huomiota rakennusten korkeuteen ja väleihin. Myös vuoret ja muut maastonmuodot luovat varjoa. Kaupungin tulevaisuus voi olla valoisa, vaikka kadulla olisi pilkkopimeää."
       },
       "tip22": {
         "title": "Kausikortti autoa parempi",

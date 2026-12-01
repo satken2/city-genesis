@@ -23,7 +23,7 @@
         "w": "西",
         "nw": "西北"
       },
-      "sideZone": "{{direction}}・{{zone}}"
+      "sideZone": "{{direction}}·{{zone}}"
     }
   }
 }

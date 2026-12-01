@@ -30,14 +30,14 @@
       "on_water": "No se puede acondicionar un área que está solo sobre el mar. Dibújala de modo que llegue a tierra.",
       "no_land_overlap": "Dibuja el área de modo que se superponga a la tierra (si no, queda una franja de mar entre la costa y el área).",
       "overlaps_parcel": "El área se superpone a una parcela existente.",
-      "overlaps_path": "El área se superpone a una calle, vía u otro trazado.",
+      "overlaps_path": "El área se superpone a una vía, una vía férrea u otro trazado.",
       "overlaps_water": "El área toca un río o un lago.",
       "overlaps_quay_band": "El área se superpone al muelle de un terreno ganado al mar.",
       "invalid_height_offset": "La altura indicada está fuera del rango (hasta ±{{offsetLimit}} m respecto de la altura base).",
       "below_sea_level": "No se puede dejar por debajo del nivel del mar.",
       "too_narrow": "El área es demasiado estrecha; no queda nada que rellenar dentro del muelle.",
       "no_work": "El terreno ya está a la altura objetivo, así que no hace falta ninguna obra.",
-      "insufficient_funds": "Fondos insuficientes para realizar este pedido."
+      "insufficient_funds": "Fondos insuficientes para realizar este encargo."
     },
     "confirm": "Confirmar",
     "confirming": "Confirmando...",

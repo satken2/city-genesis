@@ -12,7 +12,7 @@
   },
   "constructionProjects": {
     "all": "Alle",
-    "empty": "Keine Baumaßnahmen vorhanden. Wählen Sie beim Platzieren im Baufenster einen Tag oder vergeben Sie im Detailfenster einer geplanten oder im Bau befindlichen öffentlichen Einrichtung oder Straße einen Tag, um Baumaßnahmen nach Projekten gebündelt zu überblicken.",
+    "empty": "Keine Baumaßnahmen vorhanden. Wählen Sie beim Platzieren im Baupanel einen Tag oder vergeben Sie im Detailfenster einer geplanten oder im Bau befindlichen öffentlichen Einrichtung oder Straße einen Tag, um Baumaßnahmen nach Projekten gebündelt zu überblicken.",
     "loadFailed": "Bauprojekte konnten nicht geladen werden",
     "totalCost": "Baukosten (geschätzt)",
     "duration": "Bauzeit (verbleibend)",

@@ -47,7 +47,7 @@
     "0": "其他",
     "1": "住宅",
     "2": "商业设施",
-    "3": "仓库・工厂",
+    "3": "仓库·工厂",
     "4": "办公",
     "5": "农场"
   },
@@ -109,7 +109,7 @@
     "SCENARIO_OPTION_FIXED": "无法更改由场景固定的设置。",
     "SCENARIO_OPTION_INVALID": "开局设置的值不正确。",
     "HEIGHTMAP_INVALID": "无法导入此高程文件。请检查格式（灰度 PNG 或 .npy）和输入值。",
-    "TERRAIN_LOCKED": "已有建设物的场景无法保存标高・水面・河流",
+    "TERRAIN_LOCKED": "已有建设物的场景无法保存标高·水面·河流",
     "TERRAIN_INVALID": "地形数据格式无效，无法保存。",
     "TERRAIN_SIZE_MISMATCH": "无法更改地图尺寸。",
     "RESOURCE_VALIDATION_ERROR": "输入内容无效。请检查设置。",

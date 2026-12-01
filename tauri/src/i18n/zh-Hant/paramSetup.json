@@ -11,21 +11,21 @@
     "reloadHint": "在後端初始化完成後重新載入，即可反映最新的數值",
     "fetchError": "參數取得失敗",
     "category": {
-      "population": "人口・移民",
+      "population": "人口·移民",
       "citizen": "市民生活",
       "economy": "經濟",
-      "labor": "勞動・薪資",
+      "labor": "勞動·薪資",
       "education": "教育",
-      "construction": "建設・不動產",
+      "construction": "建設·不動產",
       "environment": "環境",
       "traffic": "交通",
       "general": "通用",
-      "pathfind": "交通・路徑",
-      "building": "建築・建設",
-      "disaster": "災害・治安",
+      "pathfind": "交通·路徑",
+      "building": "建築·建設",
+      "disaster": "災害·治安",
       "slum": "棚戶區",
-      "production": "生產・庫存",
-      "zone": "地區・地塊",
+      "production": "生產·庫存",
+      "zone": "地區·地塊",
       "financial": "金融"
     },
     "param": {
@@ -116,7 +116,7 @@
         "desc": "初等教育結束的年齡（相當於高中畢業）。"
       },
       "UNIVERSITY_END_AGE": {
-        "label": "大學畢業・獨立年齡",
+        "label": "大學畢業·獨立年齡",
         "desc": "完成高等教育並從家庭獨立的年齡。"
       },
       "MIN_WORKING_AGE": {

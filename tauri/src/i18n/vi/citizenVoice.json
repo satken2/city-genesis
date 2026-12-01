@@ -1936,7 +1936,7 @@
             "2": "Nhà tôi gió lùa tứ phía. Nhà thị trưởng có mấy phòng vậy?",
             "3": "Cả nhà sống chung một phòng. Riêng tư là cái gì nhỉ, quên mất rồi.",
             "4": "Trần nhà thấp đến mức đứng lên là cụng đầu.",
-            "5": "Sống ở {{homeKind}}, ngày mưa tôi phải che ô ngay trong nhà.",
+            "5": "{{homeKind}} tôi đang ở ấy à, ngày mưa phải che ô ngay trong nhà.",
             "6": "Chỉ có {{area}} m², trải chăn đệm ra là phủ kín tới tận cửa.",
             "7": "Mỗi người {{perPerson}} m². Mở tủ lạnh là đụng cửa ra vào.",
             "8": "Nhà dột nặng quá, tôi phải đặt bảy cái nồi hứng nước.",
@@ -1960,7 +1960,7 @@
             "0": "Nhà rộng vừa phải. Hóa ra bừa bộn thì không đổ cho thị trưởng được.",
             "1": "Tôi ở nhà {{area}} m². Không hay mà cũng chẳng dở.",
             "2": "Ngày nào tôi cũng nghĩ: giá có thêm một phòng nữa.",
-            "3": "Sống ở {{homeKind}}, quen rồi thì cũng vậy thôi.",
+            "3": "{{homeKind}}: sống quen rồi thì cũng vậy thôi.",
             "4": "Mỗi người {{perPerson}} m². Không rộng cũng không chật.",
             "5": "Nhà bình thường. Giá có thêm chỗ cất đồ.",
             "6": "{{area}} m², dọn gọn thì thấy rộng. Có điều không dọn nổi.",
@@ -2398,7 +2398,7 @@
           },
           "1": {
             "0": "Công việc bận rộn, gần như chẳng có thời gian cho bản thân.",
-            "1": "Làm ở {{employerKind}}, nặng nhọc lắm.",
+            "1": "{{employerKind}}: làm ở đây nặng nhọc lắm.",
             "2": "Mỗi ngày rảnh {{freeHours}} tiếng. Không đủ.",
             "3": "Ngày nghỉ cũng mệt, chỉ biết ngủ.",
             "4": "Tăng ca nhiều, ngày thường gần như chỉ có công việc.",
@@ -2430,7 +2430,7 @@
             "6": "Đồng nghiệp hòa thuận, làm việc dễ chịu.",
             "7": "Tối ngày thường vẫn có thời gian xem phim.",
             "8": "Vẫn còn sức để lên kế hoạch cuối tuần.",
-            "9": "Làm ở {{employerKind}} có vẻ hợp với tôi."
+            "9": "{{employerKind}}: làm ở đây có vẻ hợp với tôi."
           },
           "4": {
             "0": "{{employer}} là chỗ làm tuyệt nhất.",
@@ -3130,20 +3130,20 @@
           "0": {
             "0": "Gần nhà mới có {{place}} ({{placeKind}}) nhỉ. Chúc mừng khai trương thì chúc, còn bực bội chuyện sống ở đây là chuyện khác nhé, thị trưởng.",
             "1": "Có {{place}} thì đã sao, đằng nào cũng chẳng liên quan gì đến tôi.",
-            "2": "Lại là {{placeKind}} nữa à? Còn bao nhiêu thứ cần hơn mà.",
+            "2": "{{placeKind}} nữa à? Còn bao nhiêu thứ cần hơn mà.",
             "3": "Có {{place}} rồi thì cuộc sống của tôi cũng chẳng thay đổi gì.",
-            "4": "Trước khi xây {{placeKind}} mới, còn bao chỗ cần sửa đấy.",
+            "4": "{{placeKind}} mới thì để sau, còn bao chỗ cần sửa trước đấy.",
             "5": "Hồi xây {{place}} ồn kinh khủng. Tôi chỉ nhớ có thế.",
             "6": "Gần nhà có {{place}}. Rồi chỉ thêm đông người, thêm chen chúc.",
             "7": "Nghe nói {{place}} khai trương rồi. Lúc đó tôi đang ngủ.",
-            "8": "Có thêm {{placeKind}} thì ví tiền cũng chẳng dày lên."
+            "8": "{{placeKind}} có mở thêm thì ví tiền cũng chẳng dày lên."
           },
           "1": {
             "0": "Gần nhà mới có {{place}}. Mong là đừng ồn ào.",
             "1": "{{place}} khai trương. Thôi thì cứ chờ xem.",
-            "2": "Có {{placeKind}} mới, mong là đừng sớm dẹp tiệm.",
+            "2": "{{placeKind}} mới mở, mong là đừng sớm dẹp tiệm.",
             "3": "Có {{place}} rồi, lo là xe cộ trước cửa sẽ đông hơn.",
-            "4": "Gần nhà có thêm {{placeKind}}. Không tệ, nhưng tôi cũng chẳng kỳ vọng gì.",
+            "4": "{{placeKind}} ngay gần nhà. Không tệ, nhưng tôi cũng chẳng kỳ vọng gì.",
             "5": "Biết là {{place}} mở cửa rồi. Chưa ghé thôi.",
             "6": "Có {{place}} thì tốt, nhưng hơi xa nhà tôi một chút.",
             "7": "{{place}} mới mở, kiểu chỉ được bàn tán mấy hôm đầu thôi.",
@@ -3153,19 +3153,19 @@
             "0": "Gần nhà mới có {{place}} ({{placeKind}}).",
             "1": "Nghe nói {{place}} mới mở.",
             "2": "Thấy {{place}} mới mở rồi.",
-            "3": "{{place}} là {{placeKind}} kiểu gì nhỉ, tò mò ghê.",
+            "3": "{{placeKind}} tên {{place}} là chỗ thế nào nhỉ, tò mò ghê.",
             "4": "Gần nhà có {{place}}, hôm nào tôi sẽ ghé xem thử.",
             "5": "{{place}} xây xong từ lúc nào chẳng hay.",
-            "6": "Có {{placeKind}} gần nhà thì khu phố cũng đổi khác.",
+            "6": "{{placeKind}} mở gần nhà thì khu phố cũng đổi khác.",
             "7": "Hôm qua tôi mới để ý đến biển hiệu của {{place}}.",
-            "8": "Có {{placeKind}} mới, thế là thêm một cung đường đi dạo."
+            "8": "{{placeKind}} mới mở, thế là thêm một cung đường đi dạo."
           },
           "3": {
             "0": "Gần nhà có {{place}}, tiện hẳn ra.",
             "1": "{{place}} ({{placeKind}}) trông được đấy.",
             "2": "{{place}} mới mở, háo hức được lui tới quá.",
             "3": "Có {{place}} rồi, thấy khu phố như sáng sủa hẳn lên.",
-            "4": "Có {{placeKind}} ở gần thì yên tâm hơn nhiều.",
+            "4": "{{placeKind}} ở gần thì yên tâm hơn nhiều.",
             "5": "Nhờ {{place}} mà chắc người ta sẽ đổ về {{zone}} đây.",
             "6": "{{place}} mới mở, giờ thành chuyện để tôi tán gẫu với hàng xóm.",
             "7": "Có {{place}}, thấy thành phố như tiến thêm được một bước.",
@@ -3174,9 +3174,9 @@
           "4": {
             "0": "Gần nhà có {{place}} rồi! Tuyệt vời!",
             "1": "{{place}} khai trương, cả xóm rộn ràng như hội.",
-            "2": "Có {{placeKind}} rồi, {{zone}} lại càng đáng sống.",
+            "2": "{{placeKind}} mở rồi, {{zone}} lại càng đáng sống.",
             "3": "Có {{place}} rồi! Tin vui nhất tháng này!",
-            "4": "Có {{placeKind}} ngay gần nhà! Thị trưởng hiểu ý dân ghê!",
+            "4": "{{placeKind}} ngay gần nhà! Thị trưởng hiểu ý dân ghê!",
             "5": "Ngày {{place}} khai trương, tôi không nhịn được mà chụp ảnh kỷ niệm.",
             "6": "Có {{place}} rồi, xóm mình lại thêm một thứ để khoe.",
             "7": "{{place}} ({{placeKind}}), ngày nào đi ngang qua cũng thấy vui.",
@@ -4103,10 +4103,10 @@
         "opened": {
           "0": {
             "0": "Nghe nói có {{place}} rồi, nhưng chắc chẳng bao lâu là dẹp tiệm thôi.",
-            "1": "Lại {{placeKind}}. Còn bao nhiêu thứ cần hơn mà.",
+            "1": "{{placeKind}} nữa rồi. Còn bao nhiêu thứ cần hơn mà.",
             "2": "Có {{place}} thì chắc cũng xa nhà tôi lắm.",
             "3": "{{place}} khai trương? Thế thì cuộc sống tôi dễ thở hơn à?",
-            "4": "Thêm một {{placeKind}} thì thành phố cũng chẳng thay đổi gì.",
+            "4": "{{placeKind}} thêm một chỗ thì thành phố cũng chẳng thay đổi gì.",
             "5": "Cắt băng khai trương {{place}}, trông thị trưởng mãn nguyện nhỉ.",
             "6": "Trước khi xây {{place}}, còn bao nhiêu con đường cần sửa.",
             "7": "{{place}} ({{placeKind}})? Cái tên nghe còn chưa bao giờ.",
@@ -4116,34 +4116,34 @@
             "0": "Nghe nói có {{place}} ({{placeKind}}) mới. Tôi chẳng kỳ vọng gì.",
             "1": "{{place}} mới mở, mà tôi chẳng có thời gian đi.",
             "2": "Nghe nói có {{place}} rồi nhỉ. Thôi, lúc nào rảnh có khi ghé xem.",
-            "3": "Có {{placeKind}} mới, chắc lại thêm kẹt xe.",
+            "3": "{{placeKind}} mới mở, chắc lại thêm kẹt xe.",
             "4": "Có nghe đồn về {{place}}. Ngoài ra chẳng quan tâm gì thêm.",
             "5": "{{place}} ({{placeKind}}), mong là làm ăn được.",
             "6": "Giờ tôi mới biết có {{place}}.",
             "7": "{{place}} khai trương thì tốt, nhưng có tuyển đủ người làm không?",
-            "8": "Có {{placeKind}} mới thì xóm tôi cũng chẳng khác gì."
+            "8": "{{placeKind}} mới có mở thì xóm tôi cũng chẳng khác gì."
           },
           "2": {
             "0": "Nghe nói thành phố có {{place}} ({{placeKind}}) mới.",
             "1": "Nghe nói có {{place}} mới đấy.",
             "2": "{{place}} à, tôi mới chỉ nghe qua cái tên.",
-            "3": "Thấy trên thời sự là có {{placeKind}} mới.",
+            "3": "{{placeKind}} mới mở, tôi thấy trên thời sự.",
             "4": "Có {{place}} rồi, thành phố lại đổi khác một chút nhỉ.",
             "5": "{{place}} nằm ở đâu nhỉ, hôm nào tra thử.",
-            "6": "Ở chỗ làm mọi người bàn tán chuyện có {{placeKind}} mới.",
+            "6": "{{placeKind}} mới mở là chuyện mọi người bàn tán ở chỗ làm.",
             "7": "Tin {{place}} khai trương có dán trên bảng tin thành phố.",
-            "8": "Hình như lại có thêm một {{placeKind}} nữa nhỉ."
+            "8": "{{placeKind}} hình như lại có thêm một chỗ nữa nhỉ."
           },
           "3": {
             "0": "Nghe nói có {{place}} rồi. Muốn đi thử quá.",
-            "1": "Có {{placeKind}} mới, háo hức ghê.",
+            "1": "{{placeKind}} mới, háo hức ghê.",
             "2": "Thấy thành phố đang lớn dần. Có {{place}} rồi, vui nhỉ.",
-            "3": "Có {{placeKind}} mới, thành phố sôi động hẳn nhỉ.",
+            "3": "{{placeKind}} mới mở, thành phố sôi động hẳn nhỉ.",
             "4": "Có {{place}}, chắc chỗ làm cũng nhiều thêm.",
             "5": "{{place}} ({{placeKind}}), nghe nói được khen nhiều lắm.",
             "6": "Thành phố lại tiện thêm một chút. Cảm ơn {{place}} nhé.",
             "7": "{{place}} khai trương, cả thành phố đang chú ý.",
-            "8": "Có {{placeKind}} mới, tôi nghĩ thành phố đang cần thứ này."
+            "8": "{{placeKind}} mới này, tôi nghĩ thành phố đang cần thật."
           },
           "4": {
             "0": "Nghe nói có {{place}} rồi! Thành phố ngày càng tốt lên nhỉ.",
@@ -4151,10 +4151,10 @@
             "2": "{{place}} khai trương! {{city}} lại càng tuyệt hơn nữa!",
             "3": "{{place}} ({{placeKind}}), tôi đã kể ngay với bạn bè rồi!",
             "4": "Có cả {{place}} cơ à, thị trưởng giỏi ghê!",
-            "5": "Có {{placeKind}} mới! Thấy rõ thành phố đang lớn lên, vui quá.",
+            "5": "{{placeKind}} mới! Thấy rõ thành phố đang lớn lên, vui quá.",
             "6": "Nghe tin {{place}}, tôi bất giác giơ nắm tay ăn mừng.",
             "7": "{{place}} khai trương, tương lai {{city}} lại sáng thêm.",
-            "8": "{{city}} lại có thêm {{placeKind}} mới! Cứ xây nữa đi!"
+            "8": "{{placeKind}} mới lại mọc lên ở {{city}}! Cứ xây nữa đi!"
           }
         },
         "closed": {
@@ -4162,7 +4162,7 @@
             "0": "Nghe nói {{place}} dẹp tiệm rồi. Thành phố này hết thời rồi à?",
             "1": "{{place}} ({{placeKind}}) đóng cửa. Tiếp theo sẽ đến lượt chỗ nào đây.",
             "2": "Cả {{place}} cũng đóng cửa. Thành phố này lại tắt thêm một ngọn đèn.",
-            "3": "Lại một {{placeKind}} biến mất. Lần sau có khi là chỗ tôi làm.",
+            "3": "{{placeKind}} lại biến mất một chỗ. Lần sau có khi là chỗ tôi làm.",
             "4": "Đến cả {{place}} cũng biến mất. Thị trưởng đã làm gì vậy?",
             "5": "Chỗ kia đóng cửa, chỗ này đóng cửa. {{city}} là thành phố đóng cửa à?",
             "6": "Chỗ đất của {{place}}, chắc lại bỏ hoang thôi.",
@@ -4174,7 +4174,7 @@
             "1": "{{place}} đóng cửa rồi, tiếc thật.",
             "2": "Nghe nói {{place}} đóng cửa rồi, hơi sốc.",
             "3": "{{place}} không còn nữa à. Tôi thích chỗ đó lắm mà.",
-            "4": "Bớt đi một {{placeKind}}, thành phố buồn hẳn nhỉ.",
+            "4": "{{placeKind}} bớt đi một chỗ, thành phố buồn hẳn nhỉ.",
             "5": "{{place}} đóng cửa, người quen từng làm ở đó đang khốn đốn.",
             "6": "{{place}} không còn nữa, lại bất tiện thêm chút.",
             "7": "Thấy người ta tháo biển hiệu {{place}} xuống. Buồn ghê.",
@@ -4185,7 +4185,7 @@
             "1": "Hình như {{place}} ({{placeKind}}) không còn nữa.",
             "2": "Nghe nói {{place}} đã đóng cửa.",
             "3": "{{place}} im ắng từ lúc nào chẳng hay.",
-            "4": "Hóa ra một {{placeKind}} cũng dễ biến mất hơn mình tưởng.",
+            "4": "{{placeKind}} hóa ra cũng dễ biến mất hơn mình tưởng.",
             "5": "Chỗ đất của {{place}}, không biết sắp tới sẽ xây gì nhỉ.",
             "6": "Nghe nói {{place}} đóng cửa. Chắc thời thế nó vậy.",
             "7": "{{place}}, dạo gần đây hình như làm ăn khó khăn.",
@@ -4198,7 +4198,7 @@
             "3": "Dù không còn nữa, tôi sẽ không quên {{place}}.",
             "4": "Mong những người từng làm ở {{place}} sớm tìm được chỗ làm mới.",
             "5": "{{place}}, cảm ơn vì thời gian qua nhé. Vất vả rồi.",
-            "6": "Mấy chỗ như {{placeKind}} thì có cũ có mới thôi. Cùng chờ chỗ tiếp theo nào.",
+            "6": "{{placeKind}} thì có cũ có mới thôi. Cùng chờ chỗ tiếp theo nào.",
             "7": "{{place}} đóng cửa, biết đâu lại là khởi đầu của một điều mới.",
             "8": "{{place}} không còn, chắc những chỗ khác sẽ cố gắng bù vào."
           },
@@ -4208,7 +4208,7 @@
             "2": "Chỗ đất của {{place}} sẽ thành gì, cả xóm đang thi nhau đoán!",
             "3": "{{place}} đóng cửa à? Ở {{city}} thì sẽ sớm có chỗ thay thế thôi.",
             "4": "{{place}}, cảm ơn suốt thời gian qua! Ủng hộ thử thách tiếp theo nhé!",
-            "5": "Dù {{placeKind}} có đóng cửa, thành phố này vẫn đầy chuyện vui.",
+            "5": "{{placeKind}} có đóng cửa thì thành phố này vẫn đầy chuyện vui.",
             "6": "Đóng cửa thì buồn, nhưng đà đi lên của {{city}} không gì cản được!",
             "7": "Chỗ đất của {{place}}, làm luôn thành công viên thì vui biết mấy.",
             "8": "Giữ kỷ niệm về {{place}} trong tim, tôi đi tìm chỗ yêu thích mới!"
@@ -4415,12 +4415,12 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Nghe nói {{target}} chỉ còn khai thác được khoảng {{remaining_epochs}} lượt nữa. Rồi sau đó thì sao?",
-            "1": "Đồn là {{target}} sắp cạn rồi. Thị trưởng có tính sẵn phương án tiếp theo chưa?",
-            "2": "Nghe nói {{target}} bị khai thác quá mức, núi đồi trông trơ trọi hẳn.",
+            "0": "{{target}} nghe nói chỉ còn khai thác được khoảng {{remaining_epochs}} lượt nữa. Rồi sau đó thì sao?",
+            "1": "{{target}} nghe đồn sắp cạn rồi. Thị trưởng có tính sẵn phương án tiếp theo chưa?",
+            "2": "{{target}} bị khai thác quá mức, nghe nói núi đồi giờ trông trơ trọi hẳn.",
             "3": "{{target}} cứ đà này thì chẳng mấy mà hết. Mong là việc làm của tôi không mất theo.",
             "4": "Người ta bảo tài nguyên sắp cạn. Đào lên rồi thì hết, chuyện hiển nhiên mà.",
-            "5": "Nghe nói {{target}} chẳng còn bao nhiêu. Không biết mình để lại gì cho thế hệ sau."
+            "5": "{{target}} nghe nói chẳng còn bao nhiêu. Không biết mình để lại gì cho thế hệ sau."
           }
         },
         "facility_inoperative_labor": {
@@ -4485,12 +4485,12 @@
         },
         "resource_depleted": {
           "1": {
-            "0": "Nghe nói {{target}} cuối cùng cũng cạn kiệt. Kết thúc nhạt nhẽo ghê.",
-            "1": "Nghe nói {{target}} không khai thác được nữa. Người làm ở mỏ rồi sẽ ra sao?",
-            "2": "Tôi nghe {{target}} cạn kiệt rồi. Phải tính kế sinh nhai mới thôi.",
+            "0": "{{target}} nghe nói cuối cùng cũng cạn kiệt. Kết thúc nhạt nhẽo ghê.",
+            "1": "{{target}} nghe bảo không khai thác được nữa. Người làm ở mỏ rồi sẽ ra sao?",
+            "2": "{{target}} cạn kiệt rồi, tôi nghe người ta nói vậy. Phải tính kế sinh nhai mới thôi.",
             "3": "Đồn là có tài nguyên đã cạn. Thị trưởng định nhập khẩu để cầm cự à?",
-            "4": "Nghe nói khu khai thác {{target}} giờ im ắng hẳn.",
-            "5": "Người ta bảo {{target}} chẳng còn gì. Phải chi lúc còn thì biết quý."
+            "4": "{{target}}: nghe nói khu khai thác giờ im ắng hẳn.",
+            "5": "{{target}} giờ chẳng còn gì, người ta bảo vậy. Phải chi lúc còn thì biết quý."
           }
         },
         "facility_inoperative_high_skill": {

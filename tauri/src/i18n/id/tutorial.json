@@ -13,7 +13,7 @@
       },
       "step2": {
         "title": "Pahami kondisi kota dari kokpit",
-        "tools": "Kokpit di bagian bawah layar adalah tempat untuk memeriksa kondisi kota dan memikirkan langkah berikutnya. Di “Tampilan”, Anda dapat mencari tempat yang mengalami kekurangan atau masalah melalui pewarnaan. Di “Peta”, Anda dapat melihat letak berbagai tempat di seluruh kota. Ini membantu Anda menemukan tempat yang dicari meskipun kota sudah meluas.",
+        "tools": "Kokpit di bagian bawah layar adalah tempat untuk memeriksa kondisi kota dan memikirkan langkah berikutnya. Di “Tampilan”, Anda dapat mencari tempat yang mengalami kekurangan atau masalah melalui pewarnaan. Di “Peta”, Anda dapat melihat seluruh kota sekaligus, sehingga tempat yang dicari tetap mudah ditemukan meskipun kota sudah meluas.",
         "tracking": "“Daftar warga” adalah tombol untuk mencari penduduk berdasarkan nama dan lainnya, atau meninjau kembali kehidupan dan perjalanan kerja penduduk yang menarik perhatian Anda. Jika Anda menambahkan seseorang ke pelacakan di detail warga, informasinya dapat dibuka dari sini. Gunakan saat Anda ingin mengenal kehidupan setiap orang, yang tidak terlihat hanya dari angka seluruh kota.",
         "bulldozer": "“Buldoser” digunakan untuk menghapus kavling kosong atau membatalkan bangunan dan jalan yang masih direncanakan. Tekan tombolnya, lalu klik objek di layar 3D. Setelah selesai, tekan tombol itu sekali lagi untuk menonaktifkannya. Untuk menyingkirkan bangunan atau jalan yang sudah selesai, buka detail objek tersebut dan pilih untuk membongkarnya.",
         "services": "Meteran petir, tetes air, dan kapal adalah patokan untuk melihat seberapa besar sisa kapasitas listrik, air bersih, serta ekspor-impor. Semakin mendekati penuh, semakin besar permintaan atau volume yang ditangani, dan semakin sedikit sisa kapasitasnya. Tekan meteran untuk memeriksa fasilitas umum dan pusat ekspor-impor. Sebelum memperluas kota, periksa apakah fasilitas perlu ditambah.",
@@ -34,16 +34,16 @@
         "title": "Ganti tampilan untuk mencari masalah",
         "open": "Kekurangan listrik atau kemacetan lalu lintas sulit diketahui hanya dari penampakan kota. Gunakan “Tampilan” untuk memperlihatkan informasi yang ingin Anda ketahui di peta. Tekan “Tampilan” di kokpit untuk membuka panelnya.",
         "tabs": "Dengan tab yang berjajar vertikal, Anda dapat memilih objek yang ingin diperiksa, seperti bangunan, jalan, kavling, atau distrik. Jika informasi saling bertumpuk dan sulit dilihat, Anda juga dapat menyembunyikan objek yang tidak diperlukan. Tekan “Berikutnya” untuk mempelajari cara menggunakan tampilan.",
-        "modes": "Dengan tombol di setiap tab, Anda dapat memilih informasi yang digunakan untuk mewarnai objek. Cari jalan yang macet atau bangunan yang bermasalah, lalu jadikan petunjuk untuk merencanakan penanganannya. Objek yang ingin diperiksa lebih lanjut dapat diklik di layar 3D. Tekan “Berikutnya”."
+        "modes": "Dengan tombol di setiap tab, Anda dapat memilih informasi yang digunakan untuk mewarnai objek. Cari jalan yang macet atau bangunan yang bermasalah, lalu pikirkan langkah selanjutnya. Objek yang ingin diperiksa lebih lanjut dapat diklik di layar 3D. Tekan “Berikutnya”."
       },
       "step4": {
         "title": "Kenali alat-alat pembangunan kota",
         "grading": "Berikut tombol-tombol di sisi kiri layar, dari atas ke bawah. “Pekerjaan tanah” digunakan untuk meratakan lereng yang sulit didirikan bangunan, atau menimbun laut untuk menambah lahan yang dapat digunakan. Saat Anda ingin menambah perumahan atau tempat kerja tetapi lahannya kurang, alat ini dapat memperluas ruang bagi perkembangan kota.",
         "road": "“Jalan, rel, dan infrastruktur” adalah tombol untuk membuat jalur yang mengantarkan orang, barang, listrik, dan air. Hubungkan perumahan dan tempat kerja dengan jalan, tempat-tempat yang berjauhan dengan rel, serta antarfasilitas dengan saluran listrik dan pipa air. Tombol ini digunakan untuk mendukung perjalanan penduduk, transaksi perusahaan, serta pasokan listrik dan air bersih.",
-        "land": "“Kavling” adalah tombol untuk menyiapkan lahan bangunan. Bangunan tidak akan berdiri hanya karena ada tanah. Baik untuk menambah perumahan maupun untuk menghadirkan fasilitas besar, diperlukan lahan bangunan dengan luas yang sesuai.",
+        "land": "“Kavling” adalah tombol untuk menyiapkan lahan bangunan. Bangunan tidak akan berdiri hanya karena ada tanah. Baik untuk menambah perumahan maupun untuk menampung fasilitas besar, diperlukan lahan bangunan dengan luas yang sesuai.",
         "landDevelopment": "Kavling yang telah disiapkan dapat digunakan kota sebagai tempat mendirikan bangunan, sekaligus menjadi tempat tumbuhnya perumahan dan perusahaan swasta. Bangunan swasta didirikan sesuai permintaan dan peraturan bangunan distrik. Saat ingin menambah perumahan atau tempat kerja, periksa juga apakah kavling kosong tersedia dalam jumlah cukup.",
         "district": "“Distrik” adalah tombol untuk mengelola sebagian kota sebagai satu kesatuan. Anda dapat menetapkan arahan yang berbeda untuk setiap tempat, misalnya kawasan yang berpusat pada perumahan atau kawasan tempat pabrik ingin dikumpulkan. Karena jenis bangunan yang boleh didirikan dapat dibatasi per distrik, Anda dapat menentukan arah pembangunan yang sesuai untuk seluruh kawasan.",
-        "districtRules": "Di detail distrik, Anda dapat menentukan jenis bangunan yang boleh didirikan. Gunakan sesuai dengan kota yang ingin Anda kembangkan, misalnya agar pabrik tidak bercampur dengan kawasan perumahan. Anda juga dapat membandingkan jumlah penduduk dan kondisi kehidupan antardistrik, sehingga dapat menjadi petunjuk kawasan mana yang membutuhkan dukungan.",
+        "districtRules": "Di detail distrik, Anda dapat menentukan jenis bangunan yang boleh didirikan. Gunakan sesuai dengan kota yang ingin Anda kembangkan, misalnya agar pabrik tidak bercampur dengan kawasan perumahan. Anda juga dapat membandingkan jumlah penduduk dan kondisi kehidupan antardistrik untuk mencari kawasan yang membutuhkan bantuan.",
         "construction": "“Konstruksi” adalah tombol bagi kota untuk merencanakan bangunan yang dibutuhkan. Anda dapat membangun perumahan, tempat kerja, rumah sakit, sekolah, pembangkit listrik, dan lainnya. Gunakan untuk menambah tempat tinggal dan lapangan kerja, atau melengkapi layanan yang masih kurang di kota, seperti kesehatan, pendidikan, dan listrik.",
         "transport": "“Transportasi umum” adalah tombol untuk mendukung perjalanan penduduk dengan bus dan kereta. Anda dapat menentukan rute dan halte, serta mengatur tarif dan selang keberangkatan. Gunakan untuk menghubungkan perumahan dengan tempat kerja dan sekolah, sehingga beban perjalanan ke tempat kerja dan sekolah berkurang.",
         "propPlacement": "“Penempatan objek dekoratif” adalah tombol untuk menata pemandangan kota dengan menempatkan pohon, batu, dan lainnya. Gunakan saat Anda ingin menambahkan penghijauan pada lanskap kota atau menghiasi medan.",
@@ -73,12 +73,12 @@
         "title": "Biarkan kota berkembang sendiri",
         "run": "Pertama, mari majukan waktu. Tekan “Mulai” di kokpit satu kali saja.",
         "proposal": "Jika kavling kosong tinggal sedikit, kota akan mengusulkan perluasan jaringan jalan di akhir giliran. Di peta, garis adalah jalan baru dan kotak adalah kavling yang terbentuk saat jalan selesai. Periksa perkiraan biayanya, lalu tekan “OK” untuk menyetujui usulan.",
-        "explain": "Jalan yang disetujui berstatus “Pembangunan direncanakan”. Setelah selesai, kavling terbentuk di sepanjang jalan, lalu warga dan perusahaan mulai mendirikan bangunan. Kamu tidak perlu menunggu usulan: kamu juga bisa mewarnai area dengan “Pengembangan kota otomatis” di panel ikon untuk memperluas kota. Berikutnya, mari membangun jalan dengan tanganmu sendiri. Tekan “Berikutnya”."
+        "explain": "Jalan yang disetujui berstatus “Pembangunan direncanakan”. Setelah selesai, kavling terbentuk di sepanjang jalan, lalu warga dan perusahaan mulai mendirikan bangunan. Anda tidak perlu menunggu usulan: Anda juga bisa mewarnai area dengan “Pengembangan kota otomatis” di panel ikon untuk memperluas kota. Berikutnya, mari membangun jalan dengan tangan Anda sendiri. Tekan “Berikutnya”."
       },
       "step10": {
         "title": "Perpanjang jalan",
         "description": "Sekarang, mari membuat kawasan perumahan untuk menyambut penduduk baru. Tempat tinggal maupun tempat kerja yang tidak terhubung oleh jalan tidak bisa didatangi orang, dan barang pun tidak bisa sampai. Pertama, perpanjang jalan timur-barat kota ke arah barat untuk membuka jalan menuju kawasan perumahan. Tekan “Jalan, rel, dan infrastruktur” di panel ikon untuk membuka panel konstruksi.",
-        "confirm": "Lahan di sepanjang jalan akan dibagi menjadi kavling saat jalan selesai dibangun. Luas setiap kavling dapat dipilih untuk sisi kiri dan kanan jalan di “Kavling tepi jalan yang dibuat saat selesai” pada panel konstruksi. Tentukan berdasarkan bangunan yang ingin Anda hadirkan: kavling yang lebih kecil untuk perumahan, kavling yang luas untuk pabrik atau lahan pertanian. Kali ini kita akan membuat kawasan perumahan, jadi biarkan seperti apa adanya. Tekan “Konfirmasi” di panel konstruksi untuk menyimpan, lalu tekan tombol “Berikutnya”."
+        "confirm": "Lahan di sepanjang jalan akan dibagi menjadi kavling saat jalan selesai dibangun. Luas setiap kavling dapat dipilih untuk sisi kiri dan kanan jalan di “Kavling tepi jalan yang dibuat saat selesai” pada panel konstruksi. Tentukan berdasarkan bangunan yang Anda harapkan berdiri di sana: kavling yang lebih kecil untuk perumahan, kavling yang luas untuk pabrik atau lahan pertanian. Kali ini kita akan membuat kawasan perumahan, jadi biarkan seperti apa adanya. Tekan “Konfirmasi” di panel konstruksi untuk menyimpan, lalu tekan tombol “Berikutnya”."
       },
       "step11": {
         "title": "Selesaikan jalan",
@@ -150,7 +150,7 @@
       "step27": {
         "title": "Cari sumber air",
         "description": "Berikutnya adalah air bersih. Air bersih diperoleh dengan memompa air tanah lalu mengalirkannya ke kota. Pertama, cari tahu di mana lokasi yang airnya dapat dipompa. Tekan “Tampilan” di kokpit untuk membuka panel tampilan.",
-        "show": "Pilih “Sumber daya alam” dari tab yang berjajar vertikal, lalu ubah ke “Ditampilkan”. Sumber air ditandai dengan warna biru muda di peta. Klik sumber air dengan penanda kuning untuk membuka detailnya."
+        "show": "Pilih “Sumber daya alam” dari tab yang berjajar vertikal, lalu ubah ke “Terlihat”. Sumber air ditandai dengan warna biru muda di peta. Klik sumber air dengan penanda kuning untuk membuka detailnya."
       },
       "step28": {
         "title": "Bangun pompa air tanah",
@@ -250,15 +250,15 @@
       },
       "step7": {
         "title": "Bangun depo",
-        "description": "Pilih “Depo kereta api” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
-        "open": "Pilih “Depo kereta api” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
-        "variant": "Pilih “Depo kereta api” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
-        "start": "Pilih “Depo kereta api” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
-        "end": "Pilih “Depo kereta api” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
-        "confirm": "Pilih “Depo kereta api” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
-        "town": "Pilih “Depo kereta api” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
-        "new": "Pilih “Depo kereta api” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
-        "east": "Pilih “Depo kereta api” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya."
+        "description": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
+        "open": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
+        "variant": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
+        "start": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
+        "end": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
+        "confirm": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
+        "town": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
+        "new": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
+        "east": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya."
       },
       "step8": {
         "title": "Atur lengkung dan kemiringan untuk tersambung ke jalur utama",
@@ -310,15 +310,15 @@
       },
       "step12": {
         "title": "Tinjau kembali pembangunan kereta api",
-        "description": "Kamera telah diarahkan ke stasiun barat. Mari lihat kereta yang berhenti di peron. Anda telah menyiapkan peron, bangunan stasiun, jalur utama, depo beserta jalur cabangnya, pasokan listrik, dan pengaturan rute. Anda juga telah menjalani pengadaan lahan milik swasta dan pembongkaran fasilitas umum, serta menghindari pengadaan lahan pada segmen yang memakai ruang tepat di atas jalan. Manfaatkan juga cara menyesuaikan bentuk lintasan sambil memeriksa jari-jari lengkung dan kemiringan untuk pembangunan kereta api lainnya.",
-        "open": "Kamera telah diarahkan ke stasiun barat. Mari lihat kereta yang berhenti di peron. Anda telah menyiapkan peron, bangunan stasiun, jalur utama, depo beserta jalur cabangnya, pasokan listrik, dan pengaturan rute. Anda juga telah menjalani pengadaan lahan milik swasta dan pembongkaran fasilitas umum, serta menghindari pengadaan lahan pada segmen yang memakai ruang tepat di atas jalan. Manfaatkan juga cara menyesuaikan bentuk lintasan sambil memeriksa jari-jari lengkung dan kemiringan untuk pembangunan kereta api lainnya.",
-        "variant": "Kamera telah diarahkan ke stasiun barat. Mari lihat kereta yang berhenti di peron. Anda telah menyiapkan peron, bangunan stasiun, jalur utama, depo beserta jalur cabangnya, pasokan listrik, dan pengaturan rute. Anda juga telah menjalani pengadaan lahan milik swasta dan pembongkaran fasilitas umum, serta menghindari pengadaan lahan pada segmen yang memakai ruang tepat di atas jalan. Manfaatkan juga cara menyesuaikan bentuk lintasan sambil memeriksa jari-jari lengkung dan kemiringan untuk pembangunan kereta api lainnya.",
-        "start": "Kamera telah diarahkan ke stasiun barat. Mari lihat kereta yang berhenti di peron. Anda telah menyiapkan peron, bangunan stasiun, jalur utama, depo beserta jalur cabangnya, pasokan listrik, dan pengaturan rute. Anda juga telah menjalani pengadaan lahan milik swasta dan pembongkaran fasilitas umum, serta menghindari pengadaan lahan pada segmen yang memakai ruang tepat di atas jalan. Manfaatkan juga cara menyesuaikan bentuk lintasan sambil memeriksa jari-jari lengkung dan kemiringan untuk pembangunan kereta api lainnya.",
-        "end": "Kamera telah diarahkan ke stasiun barat. Mari lihat kereta yang berhenti di peron. Anda telah menyiapkan peron, bangunan stasiun, jalur utama, depo beserta jalur cabangnya, pasokan listrik, dan pengaturan rute. Anda juga telah menjalani pengadaan lahan milik swasta dan pembongkaran fasilitas umum, serta menghindari pengadaan lahan pada segmen yang memakai ruang tepat di atas jalan. Manfaatkan juga cara menyesuaikan bentuk lintasan sambil memeriksa jari-jari lengkung dan kemiringan untuk pembangunan kereta api lainnya.",
-        "confirm": "Kamera telah diarahkan ke stasiun barat. Mari lihat kereta yang berhenti di peron. Anda telah menyiapkan peron, bangunan stasiun, jalur utama, depo beserta jalur cabangnya, pasokan listrik, dan pengaturan rute. Anda juga telah menjalani pengadaan lahan milik swasta dan pembongkaran fasilitas umum, serta menghindari pengadaan lahan pada segmen yang memakai ruang tepat di atas jalan. Manfaatkan juga cara menyesuaikan bentuk lintasan sambil memeriksa jari-jari lengkung dan kemiringan untuk pembangunan kereta api lainnya.",
-        "town": "Kamera telah diarahkan ke stasiun barat. Mari lihat kereta yang berhenti di peron. Anda telah menyiapkan peron, bangunan stasiun, jalur utama, depo beserta jalur cabangnya, pasokan listrik, dan pengaturan rute. Anda juga telah menjalani pengadaan lahan milik swasta dan pembongkaran fasilitas umum, serta menghindari pengadaan lahan pada segmen yang memakai ruang tepat di atas jalan. Manfaatkan juga cara menyesuaikan bentuk lintasan sambil memeriksa jari-jari lengkung dan kemiringan untuk pembangunan kereta api lainnya.",
-        "new": "Kamera telah diarahkan ke stasiun barat. Mari lihat kereta yang berhenti di peron. Anda telah menyiapkan peron, bangunan stasiun, jalur utama, depo beserta jalur cabangnya, pasokan listrik, dan pengaturan rute. Anda juga telah menjalani pengadaan lahan milik swasta dan pembongkaran fasilitas umum, serta menghindari pengadaan lahan pada segmen yang memakai ruang tepat di atas jalan. Manfaatkan juga cara menyesuaikan bentuk lintasan sambil memeriksa jari-jari lengkung dan kemiringan untuk pembangunan kereta api lainnya.",
-        "east": "Kamera telah diarahkan ke stasiun barat. Mari lihat kereta yang berhenti di peron. Anda telah menyiapkan peron, bangunan stasiun, jalur utama, depo beserta jalur cabangnya, pasokan listrik, dan pengaturan rute. Anda juga telah menjalani pengadaan lahan milik swasta dan pembongkaran fasilitas umum, serta menghindari pengadaan lahan pada segmen yang memakai ruang tepat di atas jalan. Manfaatkan juga cara menyesuaikan bentuk lintasan sambil memeriksa jari-jari lengkung dan kemiringan untuk pembangunan kereta api lainnya."
+        "description": "Kamera telah diarahkan ke stasiun barat. Mari lihat kereta yang berhenti di peron. Anda telah menyiapkan peron, bangunan stasiun, jalur utama, depo beserta jalur cabangnya, pasokan listrik, dan pengaturan rute. Anda juga telah menjalani pengadaan lahan milik swasta dan pembongkaran fasilitas umum, serta menghindari pengadaan lahan pada segmen yang memakai ruang tepat di atas jalan. Cara menyesuaikan bentuk lintasan sambil memeriksa jari-jari lengkung dan kemiringan ini juga bisa dipakai saat membangun jalur kereta lain.",
+        "open": "Kamera telah diarahkan ke stasiun barat. Mari lihat kereta yang berhenti di peron. Anda telah menyiapkan peron, bangunan stasiun, jalur utama, depo beserta jalur cabangnya, pasokan listrik, dan pengaturan rute. Anda juga telah menjalani pengadaan lahan milik swasta dan pembongkaran fasilitas umum, serta menghindari pengadaan lahan pada segmen yang memakai ruang tepat di atas jalan. Cara menyesuaikan bentuk lintasan sambil memeriksa jari-jari lengkung dan kemiringan ini juga bisa dipakai saat membangun jalur kereta lain.",
+        "variant": "Kamera telah diarahkan ke stasiun barat. Mari lihat kereta yang berhenti di peron. Anda telah menyiapkan peron, bangunan stasiun, jalur utama, depo beserta jalur cabangnya, pasokan listrik, dan pengaturan rute. Anda juga telah menjalani pengadaan lahan milik swasta dan pembongkaran fasilitas umum, serta menghindari pengadaan lahan pada segmen yang memakai ruang tepat di atas jalan. Cara menyesuaikan bentuk lintasan sambil memeriksa jari-jari lengkung dan kemiringan ini juga bisa dipakai saat membangun jalur kereta lain.",
+        "start": "Kamera telah diarahkan ke stasiun barat. Mari lihat kereta yang berhenti di peron. Anda telah menyiapkan peron, bangunan stasiun, jalur utama, depo beserta jalur cabangnya, pasokan listrik, dan pengaturan rute. Anda juga telah menjalani pengadaan lahan milik swasta dan pembongkaran fasilitas umum, serta menghindari pengadaan lahan pada segmen yang memakai ruang tepat di atas jalan. Cara menyesuaikan bentuk lintasan sambil memeriksa jari-jari lengkung dan kemiringan ini juga bisa dipakai saat membangun jalur kereta lain.",
+        "end": "Kamera telah diarahkan ke stasiun barat. Mari lihat kereta yang berhenti di peron. Anda telah menyiapkan peron, bangunan stasiun, jalur utama, depo beserta jalur cabangnya, pasokan listrik, dan pengaturan rute. Anda juga telah menjalani pengadaan lahan milik swasta dan pembongkaran fasilitas umum, serta menghindari pengadaan lahan pada segmen yang memakai ruang tepat di atas jalan. Cara menyesuaikan bentuk lintasan sambil memeriksa jari-jari lengkung dan kemiringan ini juga bisa dipakai saat membangun jalur kereta lain.",
+        "confirm": "Kamera telah diarahkan ke stasiun barat. Mari lihat kereta yang berhenti di peron. Anda telah menyiapkan peron, bangunan stasiun, jalur utama, depo beserta jalur cabangnya, pasokan listrik, dan pengaturan rute. Anda juga telah menjalani pengadaan lahan milik swasta dan pembongkaran fasilitas umum, serta menghindari pengadaan lahan pada segmen yang memakai ruang tepat di atas jalan. Cara menyesuaikan bentuk lintasan sambil memeriksa jari-jari lengkung dan kemiringan ini juga bisa dipakai saat membangun jalur kereta lain.",
+        "town": "Kamera telah diarahkan ke stasiun barat. Mari lihat kereta yang berhenti di peron. Anda telah menyiapkan peron, bangunan stasiun, jalur utama, depo beserta jalur cabangnya, pasokan listrik, dan pengaturan rute. Anda juga telah menjalani pengadaan lahan milik swasta dan pembongkaran fasilitas umum, serta menghindari pengadaan lahan pada segmen yang memakai ruang tepat di atas jalan. Cara menyesuaikan bentuk lintasan sambil memeriksa jari-jari lengkung dan kemiringan ini juga bisa dipakai saat membangun jalur kereta lain.",
+        "new": "Kamera telah diarahkan ke stasiun barat. Mari lihat kereta yang berhenti di peron. Anda telah menyiapkan peron, bangunan stasiun, jalur utama, depo beserta jalur cabangnya, pasokan listrik, dan pengaturan rute. Anda juga telah menjalani pengadaan lahan milik swasta dan pembongkaran fasilitas umum, serta menghindari pengadaan lahan pada segmen yang memakai ruang tepat di atas jalan. Cara menyesuaikan bentuk lintasan sambil memeriksa jari-jari lengkung dan kemiringan ini juga bisa dipakai saat membangun jalur kereta lain.",
+        "east": "Kamera telah diarahkan ke stasiun barat. Mari lihat kereta yang berhenti di peron. Anda telah menyiapkan peron, bangunan stasiun, jalur utama, depo beserta jalur cabangnya, pasokan listrik, dan pengaturan rute. Anda juga telah menjalani pengadaan lahan milik swasta dan pembongkaran fasilitas umum, serta menghindari pengadaan lahan pada segmen yang memakai ruang tepat di atas jalan. Cara menyesuaikan bentuk lintasan sambil memeriksa jari-jari lengkung dan kemiringan ini juga bisa dipakai saat membangun jalur kereta lain."
       }
     },
     "complete": {
@@ -370,7 +370,7 @@
       },
       "step6": {
         "title": "Bangun depo",
-        "description": "Bangun “Depo kereta api” di kavling bertanda kuning di tepi rel. Karena ini tutorial, setelah Anda menekan “Berikutnya”, durasi pembangunan dilewati dan depo langsung selesai."
+        "description": "Bangun “Depo kereta” di kavling bertanda kuning di tepi rel. Karena ini tutorial, setelah Anda menekan “Berikutnya”, durasi pembangunan dilewati dan depo langsung selesai."
       },
       "step7": {
         "title": "Sambungkan depo ke jalur utama",
@@ -420,7 +420,7 @@
         "title": "Periksa urat bijih"
       },
       "step2": {
-        "description": "Bangun “Tambang” di kavling kuning di atas urat bijih tenggara. Karena ini tutorial, durasi pembangunan dilewati.",
+        "description": "Bangun “Tambang logam” di kavling kuning di atas urat bijih tenggara. Karena ini tutorial, durasi pembangunan dilewati.",
         "title": "Bangun tambang"
       },
       "step3": {
@@ -448,7 +448,7 @@
       },
       "step8": {
         "title": "Bangun depo",
-        "description": "Bangun “Depo kereta api” di kavling yang sudah ada di barat daya pelabuhan. Letakkan dengan arah yang memungkinkan jalur cabang ditarik dari titik sambung di ujung timurnya ke peron sisi pelabuhan."
+        "description": "Bangun “Depo kereta” di kavling yang sudah ada di barat daya pelabuhan. Letakkan dengan arah yang memungkinkan jalur cabang ditarik dari titik sambung di ujung timurnya ke peron sisi pelabuhan."
       },
       "step9": {
         "title": "Sambungkan depo ke jalur utama",
@@ -532,7 +532,7 @@
       "step6": {
         "title": "Mari cari ladang minyak bawah laut",
         "description": "Selanjutnya, mari manfaatkan sumber daya laut. Sebelum membangun terminal minyak, pastikan ada ladang minyak di dasar laut terdekat. Tekan “Tampilan” di kokpit untuk membuka panel Tampilan.",
-        "show": "Pilih “Sumber daya alam” dari tab yang berjajar vertikal, lalu ubah menjadi “Ditampilkan”. Anda akan melihat ladang minyak yang membentang di dasar laut di dalam teluk. Klik ladang minyak di sekitar penanda kuning untuk membuka detailnya."
+        "show": "Pilih “Sumber daya alam” dari tab yang berjajar vertikal, lalu ubah menjadi “Terlihat”. Anda akan melihat ladang minyak yang membentang di dasar laut di dalam teluk. Klik ladang minyak di sekitar penanda kuning untuk membuka detailnya."
       },
       "step7": {
         "title": "Mari bangun terminal minyak",
@@ -605,7 +605,7 @@
       },
       "tip10": {
         "title": "Kebakaran besar",
-        "description": "Jika bangunan berdesakan, kebakaran di satu bangunan mudah merambat ke sekitarnya. Selain menyiapkan sistem pemadam kebakaran, menjaga jarak antarbangunan juga membantu mencegah bencana."
+        "description": "Jika bangunan berdesakan, kebakaran di satu bangunan mudah merambat ke sekitarnya. Selain menyiapkan pemadam kebakaran, memberi jarak antarbangunan dapat mencegah api merambat."
       },
       "tip11": {
         "title": "Gali terus!",

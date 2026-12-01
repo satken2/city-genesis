@@ -9,7 +9,7 @@
       },
       "FIRST_OFFSHORE": {
         "name": "La ciudad se extiende al mar",
-        "description": "Completa tu primer parque eólico marino o tu primera plataforma petrolera marina. La industria de tu ciudad se abre paso en el mar."
+        "description": "Completa tu primer parque eólico marino o tu primera plataforma petrolífera marina. La industria de tu ciudad se abre paso en el mar."
       },
       "RAIL_LINES_1": {
         "name": "¡Todos a bordo!",
@@ -44,7 +44,7 @@
         "description": "Opera 20 líneas de tren ligero en una ciudad"
       },
       "POPULATION_10K": {
-        "name": "El hogar de 10,000 personas",
+        "name": "El hogar de 10 000 personas",
         "description": "Alcanza una población de 10 000 habitantes"
       },
       "POPULATION_100K": {

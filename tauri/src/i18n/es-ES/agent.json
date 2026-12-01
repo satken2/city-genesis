@@ -2,7 +2,7 @@
   "agent": {
     "back": "Volver",
     "editAppearance": "Cambiar apariencia",
-    "relocateCityHall": "Trasladar el palacio municipal",
+    "relocateCityHall": "Trasladar el ayuntamiento",
     "publicFacility": "Servicio público",
     "underAcquisition": "Negociando la compra del terreno",
     "publicFacilityPanel": {
@@ -16,7 +16,7 @@
       "arrived": "Llegada",
       "opened": "Apertura",
       "schoolOpened": "Apertura",
-      "completed": "Fin de obra",
+      "completed": "Finalizado",
       "operatingSince": "En operación desde",
       "resumed": "Reanudación",
       "paused": "Detenido desde",
@@ -86,16 +86,16 @@
         "description": "Se produjo un incendio accidental, pero se logró contener."
       },
       "infraDisconnected": {
-        "title": "Sin conexión a la red de infraestructura",
-        "description": "Ninguna vía de infraestructura llega a la terminal de esta instalación. No podrá enviar ni recibir suministros hasta conectarse a la red."
+        "title": "Sin conexión a la red de infraestructuras",
+        "description": "Ningún trazado de infraestructura llega al punto de conexión de esta instalación. No podrá enviar ni recibir suministros hasta conectarse a la red."
       },
       "capacityTight": {
         "title": "Cerca del límite de capacidad",
-        "description": "Esta instalación maneja el 90 % o más de su capacidad. Apenas puede atender más demanda."
+        "description": "Esta instalación funciona al 90 % o más de su capacidad. Apenas puede atender más demanda."
       },
       "nonconforming": {
-        "title": "No cumple las normativas",
-        "description": "Este edificio no cumple las normativas de su parcela. No se reparará y se demolerá cuando se deteriore."
+        "title": "No cumple la normativa",
+        "description": "Este edificio no cumple la normativa de su parcela. No se reparará y se demolerá cuando se deteriore."
       },
       "crime": {
         "title": "Delito cometido",
@@ -103,7 +103,7 @@
       },
       "crimeSign": {
         "title": "Indicios de delincuencia",
-        "description": "Se detectaron indicios de delincuencia en este edificio. Vigila el deterioro de la seguridad."
+        "description": "Se detectaron indicios de delincuencia en este edificio. Vigila el deterioro de la seguridad ciudadana."
       },
       "laborShortage": {
         "title": "Falta de mano de obra",
@@ -115,11 +115,11 @@
       },
       "highSkillShortage": {
         "title": "Falta de personal especializado",
-        "description": "No hay suficiente personal altamente calificado, por lo que la producción se reduce a lo que puede atender el personal disponible."
+        "description": "No hay suficiente personal altamente cualificado, por lo que la producción se reduce a lo que puede atender el personal disponible."
       },
       "budgetCapped": {
         "title": "Presupuesto insuficiente",
-        "description": "El presupuesto asignado está muy por debajo de lo requerido y la operación se ha reducido. Revisa la asignación presupuestal."
+        "description": "El presupuesto asignado está muy por debajo de lo requerido y la operación se ha reducido. Revisa la asignación presupuestaria."
       },
       "facilityWarning": {
         "title": "Instalación pública inoperativa",
@@ -135,11 +135,11 @@
       },
       "farFromRoad": {
         "title": "Lejos de la carretera",
-        "description": "La calle más cercana está a unos {{distance}} m. El acceso para suministros, desplazamientos al trabajo y compras queda muy perjudicado; considera prolongar una calle más cerca de este edificio."
+        "description": "La vía más cercana está a unos {{distance}} m. El acceso para suministros, desplazamientos al trabajo y compras queda muy perjudicado; considera prolongar una vía más cerca de este edificio."
       },
       "noRoadAccess": {
         "title": "Sin acceso por carretera",
-        "description": "Este edificio no tiene ninguna calle a la que conectarse. El acceso para suministros, desplazamientos al trabajo y compras queda muy perjudicado; construye una calle cerca."
+        "description": "Este edificio no tiene ninguna vía a la que conectarse. El acceso para suministros, desplazamientos al trabajo y compras queda muy perjudicado; construye una vía cerca."
       }
     },
     "infra": {
@@ -151,15 +151,15 @@
     "tabConstructionInfo": "Obra",
     "tabEducationInfo": "Educación",
     "education": {
-      "totalStudents": "Estudiantes inscritos",
+      "totalStudents": "Estudiantes matriculados",
       "totalCapacity": "Capacidad total",
       "statusTitle": "Matrícula",
-      "enrolled": "Inscritos",
-      "vacant": "Cupos libres",
+      "enrolled": "Matriculados",
+      "vacant": "Plazas libres",
       "noCapacity": "Sin capacidad",
       "countLabel": "Cantidad",
       "enrollmentBySkill": "Matrícula por habilidad",
-      "settingsTitle": "Cupos de admisión",
+      "settingsTitle": "Plazas de admisión",
       "settingsHint": "Define el peso de asignación de cada habilidad. La capacidad total se reparte en proporción a los pesos.",
       "skillHeader": "Habilidad",
       "weightHeader": "Peso",
@@ -167,7 +167,7 @@
       "save": "Guardar",
       "saving": "Guardando...",
       "saveFailed": "No se pudo guardar",
-      "sumMustBePositive": "La suma de los cupos debe ser al menos 1",
+      "sumMustBePositive": "La suma de las plazas debe ser al menos 1",
       "invalidWeight": "Los pesos deben ser enteros mayores o iguales a 0",
       "studentsList": "Lista de estudiantes",
       "noStudents": "No hay estudiantes",
@@ -183,7 +183,7 @@
     "resultCount": "{{count}} resultados",
     "capped": "(de {{total}} en total)",
     "loading": "Cargando...",
-    "noResults": "No hay agentes que coincidan",
+    "noResults": "No hay agentes económicos que coincidan",
     "colStatus": "Estado",
     "colVariant": "Clase",
     "colName": "Nombre",
@@ -197,7 +197,7 @@
     "colUtilization": "Utilización",
     "colBdType": "Tipo de edificio",
     "colDurability": "Durabilidad",
-    "colRent": "Renta",
+    "colRent": "Alquiler",
     "colFloors": "Pisos",
     "colFloorArea": "Superficie construida",
     "colOccupancy": "Ocupación",

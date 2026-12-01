@@ -34,7 +34,7 @@
         "title": "Schimbă afișarea ca să găsești probleme",
         "open": "Doar privind orașul e greu să-ți dai seama de lipsa de curent sau de aglomerația din trafic. Folosește „Afișare” ca să vezi pe hartă informațiile care te interesează. Apasă „Afișare” în cockpit ca să deschizi panoul.",
         "tabs": "Din filele verticale alegi ce vrei să analizezi: clădiri, drumuri, parcele, cartiere și altele. Dacă informațiile se suprapun și nu se mai vede bine, poți ascunde ce nu-ți trebuie. Apasă „Următorul” ca să vezi cum se folosește afișarea.",
-        "modes": "Cu butoanele din fiecare filă alegi după ce informație se colorează obiectele. Caută drumurile aglomerate sau clădirile cu probleme și folosește-le ca indicii pentru soluții. Pe obiectele pe care vrei să le studiezi poți face clic în vederea 3D. Apasă „Următorul”."
+        "modes": "Cu butoanele din fiecare filă alegi după ce informație se colorează obiectele. Caută drumurile aglomerate sau clădirile cu probleme și hotărăște cum intervii. Pe obiectele pe care vrei să le studiezi poți face clic în vederea 3D. Apasă „Următorul”."
       },
       "step4": {
         "title": "Cunoaște uneltele de construcție",
@@ -71,9 +71,9 @@
       },
       "step9": {
         "title": "Lasă orașul să crească singur",
-        "run": "Mai întâi, hai să dăm timpul înainte. Apasă o singură dată „Start” în cockpit.",
+        "run": "Mai întâi, dă timpul înainte: apasă o singură dată „Start” în cockpit.",
         "proposal": "Când rămân puține parcele libere, orașul propune la sfârșitul unei ture extinderea rețelei de drumuri. Pe hartă, liniile sunt drumurile noi, iar pătratele sunt parcelele create când drumurile sunt finalizate. Verifică costul estimat, apoi apasă „OK” ca să aprobi propunerea.",
-        "explain": "Drumurile aprobate trec în „Construcție planificată”. După finalizare, de-a lungul lor apar parcele, iar locuitorii și firmele încep să ridice clădiri. Nu trebuie să aștepți o propunere: poți și să colorezi o zonă cu „Dezvoltare automată a orașului” din panoul de pictograme ca să extinzi orașul. Acum, hai să construim un drum cu mâna ta. Apasă „Următorul”."
+        "explain": "Drumurile aprobate trec în „Construcție planificată”. După finalizare, de-a lungul lor apar parcele, iar locuitorii și firmele încep să ridice clădiri. Nu trebuie să aștepți o propunere: poți și să colorezi o zonă cu „Dezvoltare automată a orașului” din panoul de pictograme ca să extinzi orașul. Acum construiește tu însuți un drum. Apasă „Următorul”."
       },
       "step10": {
         "title": "Prelungește drumul",
@@ -125,7 +125,7 @@
       },
       "step21": {
         "title": "Verifică dacă ajunge curentul",
-        "description": "Locuința singură nu ajunge: fără curent și apă nu se poate trăi. Orașul nu are încă nici centrală electrică, nici alimentare cu apă. Fă clic pe blocul de locuințe cu marcaj galben, unde locuiesc oamenii orașului, ca să-i deschizi detaliile. Alege unul dintre chiriași în fila „Informații despre clădire”, apoi deschide fila „Cerere, ofertă și tranzacții”: vei vedea că la energie electrică cantitatea obținută este 0."
+        "description": "Locuința singură nu ajunge: fără curent și apă nu se poate trăi. Orașul nu are încă nici centrală electrică, nici alimentare cu apă. Fă clic pe blocul de locuințe cu marcaj galben, unde locuiesc oamenii orașului, ca să-i deschizi detaliile. Alege unul dintre chiriași în fila „Clădire”, apoi deschide fila „Cerere, ofertă și tranzacții”: vei vedea că la energie electrică cantitatea obținută este 0."
       },
       "step22": {
         "title": "Construiește o centrală solară",
@@ -150,7 +150,7 @@
       "step27": {
         "title": "Caută o sursă de apă",
         "description": "Urmează apa. Apa de la robinet este apă subterană pompată la suprafață și trimisă în oraș. Mai întâi află unde se poate pompa apă. Apasă „Afișare” în cockpit ca să deschizi panoul de afișare.",
-        "show": "Din filele verticale alege „Resurse naturale” și comută pe „Afișează”. Sursele de apă apar pe hartă cu albastru deschis. Fă clic pe sursa de apă cu marcaj galben ca să-i deschizi detaliile."
+        "show": "Din filele verticale alege „Resurse naturale” și comută pe „Vizibil”. Sursele de apă apar pe hartă cu albastru deschis. Fă clic pe sursa de apă cu marcaj galben ca să-i deschizi detaliile."
       },
       "step28": {
         "title": "Construiește o pompă de apă subterană",
@@ -420,7 +420,7 @@
         "title": "Examinează zăcământul"
       },
       "step2": {
-        "description": "Construiește „Mină” pe parcela galbenă de deasupra zăcământului din sud-est. Fiind un tutorial, durata lucrărilor se omite.",
+        "description": "Construiește „Mină de metale” pe parcela galbenă de deasupra zăcământului din sud-est. Fiind un tutorial, durata lucrărilor se omite.",
         "title": "Construiește o mină"
       },
       "step3": {
@@ -605,7 +605,7 @@
       },
       "tip10": {
         "title": "Marele incendiu",
-        "description": "Când clădirile sunt înghesuite, focul de la una se întinde ușor la vecine. Pe lângă pompieri, și distanța dintre clădiri contribuie la prevenirea dezastrelor."
+        "description": "Când clădirile sunt înghesuite, focul de la una se întinde ușor la vecine. Pe lângă pompieri, și distanța dintre clădiri împiedică focul să se întindă."
       },
       "tip11": {
         "title": "Sapă, sapă, sapă",

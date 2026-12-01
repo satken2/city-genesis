@@ -69,7 +69,7 @@
       "reverseDescription": "把里程0移到另一端。",
       "reverse": "交换起点与终点",
       "segmentsTitle": "路段",
-      "segmentsSummary": "{{n}}个路段・{{length}}",
+      "segmentsSummary": "{{n}}个路段·{{length}}",
       "editSegments": "编辑路段",
       "traceDescription": "从道路两端出发，把在路口直行延伸、且不属于任何道路的路段作为候选。",
       "trace": "从两端沿直行方向延伸",
@@ -96,7 +96,7 @@
       "stopUnnamed": "站点",
       "branch": "支线 {{name}}",
       "lanes": "{{n}}车道",
-      "trafficValue": "{{traffic}}辆/日・{{vc}}",
+      "trafficValue": "{{traffic}}辆/日·{{vc}}",
       "trafficValueNoVc": "{{traffic}}辆/日",
       "vcValue": "拥堵度 {{vc}}",
       "speedLimit": "限速 {{speed}} km/h",
@@ -107,7 +107,7 @@
       "legendNoCapacity": "无容量",
       "legendInactive": "未运行的路段",
       "legendWidth": "线宽=车道数",
-      "trafficHeader": "交通量・拥堵度"
+      "trafficHeader": "交通量·拥堵度"
     },
     "traffic": {
       "metric": {

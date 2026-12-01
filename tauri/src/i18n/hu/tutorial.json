@@ -286,15 +286,15 @@
       },
       "step10": {
         "title": "A vasútvonal indítása",
-        "description": "A „Tömegközlekedés” → „+ Új vonal” menüben válaszd a „Elővárosi vasútvonal” típust. Helyezz el megállót a nyugati és a keleti emelt peronon, majd kattints az első megállóra a kör bezárásához. A viteldíj legyen 0, a tervezett követési idő 5 perc, végül hagyd jóvá.",
-        "open": "A „Tömegközlekedés” → „+ Új vonal” menüben válaszd a „Elővárosi vasútvonal” típust. Helyezz el megállót a nyugati és a keleti emelt peronon, majd kattints az első megállóra a kör bezárásához. A viteldíj legyen 0, a tervezett követési idő 5 perc, végül hagyd jóvá.",
-        "variant": "A „Tömegközlekedés” → „+ Új vonal” menüben válaszd a „Elővárosi vasútvonal” típust. Helyezz el megállót a nyugati és a keleti emelt peronon, majd kattints az első megállóra a kör bezárásához. A viteldíj legyen 0, a tervezett követési idő 5 perc, végül hagyd jóvá.",
-        "start": "A „Tömegközlekedés” → „+ Új vonal” menüben válaszd a „Elővárosi vasútvonal” típust. Helyezz el megállót a nyugati és a keleti emelt peronon, majd kattints az első megállóra a kör bezárásához. A viteldíj legyen 0, a tervezett követési idő 5 perc, végül hagyd jóvá.",
-        "end": "A „Tömegközlekedés” → „+ Új vonal” menüben válaszd a „Elővárosi vasútvonal” típust. Helyezz el megállót a nyugati és a keleti emelt peronon, majd kattints az első megállóra a kör bezárásához. A viteldíj legyen 0, a tervezett követési idő 5 perc, végül hagyd jóvá.",
-        "confirm": "A „Tömegközlekedés” → „+ Új vonal” menüben válaszd a „Elővárosi vasútvonal” típust. Helyezz el megállót a nyugati és a keleti emelt peronon, majd kattints az első megállóra a kör bezárásához. A viteldíj legyen 0, a tervezett követési idő 5 perc, végül hagyd jóvá.",
-        "town": "A „Tömegközlekedés” → „+ Új vonal” menüben válaszd a „Elővárosi vasútvonal” típust. Helyezz el megállót a nyugati és a keleti emelt peronon, majd kattints az első megállóra a kör bezárásához. A viteldíj legyen 0, a tervezett követési idő 5 perc, végül hagyd jóvá.",
-        "new": "A „Tömegközlekedés” → „+ Új vonal” menüben válaszd a „Elővárosi vasútvonal” típust. Helyezz el megállót a nyugati és a keleti emelt peronon, majd kattints az első megállóra a kör bezárásához. A viteldíj legyen 0, a tervezett követési idő 5 perc, végül hagyd jóvá.",
-        "east": "A „Tömegközlekedés” → „+ Új vonal” menüben válaszd a „Elővárosi vasútvonal” típust. Helyezz el megállót a nyugati és a keleti emelt peronon, majd kattints az első megállóra a kör bezárásához. A viteldíj legyen 0, a tervezett követési idő 5 perc, végül hagyd jóvá."
+        "description": "A „Tömegközlekedés” → „+ Új vonal” menüben válaszd az „Elővárosi vasútvonal” típust. Helyezz el megállót a nyugati és a keleti emelt peronon, majd kattints az első megállóra a kör bezárásához. A viteldíj legyen 0, a tervezett követési idő 5 perc, végül hagyd jóvá.",
+        "open": "A „Tömegközlekedés” → „+ Új vonal” menüben válaszd az „Elővárosi vasútvonal” típust. Helyezz el megállót a nyugati és a keleti emelt peronon, majd kattints az első megállóra a kör bezárásához. A viteldíj legyen 0, a tervezett követési idő 5 perc, végül hagyd jóvá.",
+        "variant": "A „Tömegközlekedés” → „+ Új vonal” menüben válaszd az „Elővárosi vasútvonal” típust. Helyezz el megállót a nyugati és a keleti emelt peronon, majd kattints az első megállóra a kör bezárásához. A viteldíj legyen 0, a tervezett követési idő 5 perc, végül hagyd jóvá.",
+        "start": "A „Tömegközlekedés” → „+ Új vonal” menüben válaszd az „Elővárosi vasútvonal” típust. Helyezz el megállót a nyugati és a keleti emelt peronon, majd kattints az első megállóra a kör bezárásához. A viteldíj legyen 0, a tervezett követési idő 5 perc, végül hagyd jóvá.",
+        "end": "A „Tömegközlekedés” → „+ Új vonal” menüben válaszd az „Elővárosi vasútvonal” típust. Helyezz el megállót a nyugati és a keleti emelt peronon, majd kattints az első megállóra a kör bezárásához. A viteldíj legyen 0, a tervezett követési idő 5 perc, végül hagyd jóvá.",
+        "confirm": "A „Tömegközlekedés” → „+ Új vonal” menüben válaszd az „Elővárosi vasútvonal” típust. Helyezz el megállót a nyugati és a keleti emelt peronon, majd kattints az első megállóra a kör bezárásához. A viteldíj legyen 0, a tervezett követési idő 5 perc, végül hagyd jóvá.",
+        "town": "A „Tömegközlekedés” → „+ Új vonal” menüben válaszd az „Elővárosi vasútvonal” típust. Helyezz el megállót a nyugati és a keleti emelt peronon, majd kattints az első megállóra a kör bezárásához. A viteldíj legyen 0, a tervezett követési idő 5 perc, végül hagyd jóvá.",
+        "new": "A „Tömegközlekedés” → „+ Új vonal” menüben válaszd az „Elővárosi vasútvonal” típust. Helyezz el megállót a nyugati és a keleti emelt peronon, majd kattints az első megállóra a kör bezárásához. A viteldíj legyen 0, a tervezett követési idő 5 perc, végül hagyd jóvá.",
+        "east": "A „Tömegközlekedés” → „+ Új vonal” menüben válaszd az „Elővárosi vasútvonal” típust. Helyezz el megállót a nyugati és a keleti emelt peronon, majd kattints az első megállóra a kör bezárásához. A viteldíj legyen 0, a tervezett követési idő 5 perc, végül hagyd jóvá."
       },
       "step11": {
         "title": "Járművek és forgalom ellenőrzése",
@@ -420,7 +420,7 @@
         "title": "Az érclelőhely megtekintése"
       },
       "step2": {
-        "description": "Építs „Bánya” létesítményt a délkeleti érclelőhelyen lévő sárga telekre. Mivel ez oktatóanyag, az építési időt átugorjuk.",
+        "description": "Építs „Fémbánya” létesítményt a délkeleti érclelőhelyen lévő sárga telekre. Mivel ez oktatóanyag, az építési időt átugorjuk.",
         "title": "Bánya építése"
       },
       "step3": {
@@ -531,7 +531,7 @@
       },
       "step6": {
         "title": "Keressük meg a tenger alatti olajmezőt!",
-        "description": "Most a tenger kincseit fogjuk hasznosítani. Mielőtt olajterminált építenénk, nézzük meg, van-e olajmező a közeli tengerfenék alatt. A megjelenítési panel megnyitásához nyomd meg a vezérlőpulton a „Megjelenítés” gombot.",
+        "description": "Most a tenger kincseit fogjuk hasznosítani. Mielőtt olajterminált építenénk, nézzük meg, van-e olajmező a közeli tengerfenék alatt. Nyomd meg a műszerfalon a „Nézet” gombot a nézetpanel megnyitásához.",
         "show": "A függőleges fülek közül válaszd a „Természeti erőforrások” fület, és kapcsold „Látható” állásba. Látni fogod, hogy az öböl tengerfeneke alatt olajmező terül el. Kattints a sárga jelölő közelében lévő olajmezőre, és nyisd meg az adatlapját."
       },
       "step7": {
@@ -576,7 +576,7 @@
         "description": "A város építkezési kiadásai és a közlétesítmények bérköltségei a vállalatok és a háztartások bevételévé válnak, ami a vásárlásokat és a további termelést is táplálja. Pusztán az adók beszedésével nem pörög a gazdaság. Juttass költségvetést a szükséges szolgáltatásokra és felújításokra, és forgasd vissza a pénzt a városba!"
       },
       "tip2": {
-        "title": "A közbiztonság hosszú harca",
+        "title": "Hosszú harc a közbiztonságért",
         "description": "Azok a polgárok, akik rossz közbiztonságú környezetben nőnek fel, felnőttként is hajlamosabbak a bűnözésre. Folytasd a rendőri fellépést, és közben javítsd a környezetet, amelyben a gyerekek felnőnek. A közbiztonság gyökeres javításához legalább egy nemzedéknyi idő kell."
       },
       "tip3": {
@@ -740,7 +740,7 @@
         "description": "Ha elszaporodik az utcai parkolás, lelassul a forgalom, és nő a balesetveszély. Építs parkolókat, hogy az utcára kiszoruló autóknak legyen helyük. A „csak egy percre” megállás végül az egész várost megállíthatja."
       },
       "tip44": {
-        "title": "Elszigetelt sziget a szárazföldön",
+        "title": "Isten háta mögött",
         "description": "Úttól távol is lehet építeni, de minél messzebb van egy épület az úttól, annál rosszabb a megközelíthetősége. A gyárak és az üzletek lassabban jutnak alapanyaghoz, a lakóházak lakóinak pedig megnő az ingázás és a bevásárlás terhe. Az épületeket út mentén építsd, vagy vezess utat egészen a közelükig."
       }
     }

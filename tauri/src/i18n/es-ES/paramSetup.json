@@ -22,7 +22,7 @@
       "general": "General",
       "pathfind": "Tráfico y rutas",
       "building": "Edificios y construcción",
-      "disaster": "Desastres y seguridad",
+      "disaster": "Desastres y seguridad ciudadana",
       "slum": "Barrios marginales",
       "production": "Producción e inventario",
       "zone": "Distritos y parcelas",
@@ -50,32 +50,32 @@
         "desc": "Edad máxima a la que pueden nacer hijos. Por encima de esta edad no hay nacimientos."
       },
       "INFLOW_MARRIRD_RATIO": {
-        "label": "Tasa de matrimonio de los hogares migrantes",
-        "desc": "Probabilidad de que un hogar migrante que llega a la ciudad sea una pareja."
+        "label": "Tasa de matrimonio de los hogares inmigrantes",
+        "desc": "Probabilidad de que un hogar inmigrante que llega a la ciudad sea una pareja."
       },
       "INFLOW_CHILDREN1_RATIO": {
-        "label": "Probabilidad de 1 hijo (migrantes)",
-        "desc": "Probabilidad de que un hogar migrante aparezca con un hijo."
+        "label": "Probabilidad de 1 hijo (inmigrantes)",
+        "desc": "Probabilidad de que un hogar inmigrante aparezca con un hijo."
       },
       "INFLOW_CHILDREN2_RATIO": {
-        "label": "Probabilidad de 2 hijos (migrantes)",
-        "desc": "Probabilidad de que un hogar migrante aparezca con dos hijos."
+        "label": "Probabilidad de 2 hijos (inmigrantes)",
+        "desc": "Probabilidad de que un hogar inmigrante aparezca con dos hijos."
       },
       "INFLOW_CHILDREN3_RATIO": {
-        "label": "Probabilidad de 3 hijos (migrantes)",
-        "desc": "Probabilidad de que un hogar migrante aparezca con tres hijos."
+        "label": "Probabilidad de 3 hijos (inmigrantes)",
+        "desc": "Probabilidad de que un hogar inmigrante aparezca con tres hijos."
       },
       "IMMIGRATION_ADULT_AGE_MIN": {
-        "label": "Edad mínima de los migrantes adultos",
-        "desc": "Edad mínima de los adultos que llegan como migrantes."
+        "label": "Edad mínima de los inmigrantes adultos",
+        "desc": "Edad mínima de los adultos que llegan como inmigrantes."
       },
       "IMMIGRATION_ADULT_AGE_MAX": {
-        "label": "Edad máxima de los migrantes adultos",
-        "desc": "Edad máxima de los adultos que llegan como migrantes."
+        "label": "Edad máxima de los inmigrantes adultos",
+        "desc": "Edad máxima de los adultos que llegan como inmigrantes."
       },
       "LIFESPAN_FACTOR": {
         "label": "Coeficiente de esperanza de vida",
-        "desc": "Coeficiente aplicado a la vida máxima de los ciudadanos. Con 1.08 el tope es de unos 100 años; con 1.06, de 150.",
+        "desc": "Coeficiente aplicado a la vida máxima de los ciudadanos. Con 1,08 el tope es de unos 100 años; con 1,06, de 150.",
         "graphX": "Edad",
         "graphY": "Probabilidad anual de muerte (salud 1)"
       },
@@ -92,12 +92,12 @@
         "desc": "Superficie habitable que se suma por cada hijo."
       },
       "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Proporción alquiler/ingreso (tope pagable)",
-        "desc": "Proporción máxima del ingreso del hogar que puede destinarse al alquiler. Con 0.3, hasta el 30 % del ingreso."
+        "label": "Proporción alquiler/ingresos (tope pagable)",
+        "desc": "Proporción máxima de los ingresos del hogar que puede destinarse al alquiler. Con 0,3, hasta el 30 % de los ingresos."
       },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Peso del tiempo de viaje al elegir vivienda",
-        "desc": "Al elegir vivienda, cuánto pesa cada minuto de los viajes de ida y vuelta al trabajo, la escuela y las compras, como múltiplo del salario promedio de la ciudad. Con 1, se valora al salario. Cuanto mayor, más se prefieren las viviendas cerca del trabajo y las tiendas."
+        "desc": "Al elegir vivienda, cuánto pesa cada minuto de los viajes de ida y vuelta al trabajo, la escuela y las compras, como múltiplo del salario medio de la ciudad. Con 1, se valora al salario. Cuanto mayor, más se prefieren las viviendas cerca del trabajo y las tiendas."
       },
       "DIVIDEND_ASSET_PROPORTIONAL_RATIO": {
         "label": "Proporción de dividendos según el patrimonio",
@@ -116,12 +116,12 @@
         "desc": "Edad a la que termina la educación básica (equivalente al fin del bachillerato)."
       },
       "UNIVERSITY_END_AGE": {
-        "label": "Edad de egreso universitario e independencia",
+        "label": "Edad de graduación universitaria e independencia",
         "desc": "Edad a la que se concluye la educación superior y se abandona el hogar familiar."
       },
       "MIN_WORKING_AGE": {
         "label": "Edad mínima para trabajar",
-        "desc": "Los ciudadanos menores a esta edad no buscan empleo ni entran en el cálculo del desempleo."
+        "desc": "Los ciudadanos menores de esta edad no buscan empleo ni entran en el cálculo del desempleo."
       },
       "BUILDING_FLOOR_LIMIT": {
         "label": "Pisos máximos (pisos)",
@@ -147,11 +147,11 @@
       },
       "UPKEEP_NEGLECT_AGING_FACTOR": {
         "label": "Multiplicador de envejecimiento sin mantenimiento",
-        "desc": "Velocidad a la que envejece un edificio o una vía que no recibe ningún mantenimiento diario, como múltiplo de su envejecimiento con mantenimiento completo. Varía linealmente de 1 a este valor según la parte del mantenimiento que no recibe."
+        "desc": "Velocidad a la que envejece un edificio o un trazado que no recibe ningún mantenimiento ordinario, como múltiplo de su envejecimiento con mantenimiento completo. Varía linealmente de 1 a este valor según la parte del mantenimiento que no recibe."
       },
       "NOISE_ROAD_TRAFFIC_COEFF": {
-        "label": "Coeficiente de ruido del tránsito vial",
-        "desc": "Coeficiente con que el tránsito vial alimenta el mapa de calor de ruido. Cuanto mayor, más ruidosas resultan las calles."
+        "label": "Coeficiente de ruido del tráfico rodado",
+        "desc": "Coeficiente con que el tráfico rodado alimenta el mapa de calor de ruido. Cuanto mayor, más ruido hay junto a las vías."
       },
       "NOISE_PED_TRAFFIC_COEFF": {
         "label": "Coeficiente de ruido peatonal",
@@ -166,8 +166,8 @@
         "desc": "El ruido se debilita con el cuadrado de la distancia y además cae a 1/e cada vez que se recorre esta distancia (apantallamiento de los edificios, absorción del aire y del suelo). Cuanto menor, más cerca de la fuente se queda."
       },
       "POLLUTION_ROAD_TRAFFIC_COEFF": {
-        "label": "Coeficiente de contaminación del tránsito vial",
-        "desc": "Coeficiente con que el tránsito vial alimenta el mapa de calor de contaminación del aire."
+        "label": "Coeficiente de contaminación del tráfico rodado",
+        "desc": "Coeficiente con que el tráfico rodado alimenta el mapa de calor de contaminación del aire."
       },
       "POLLUTION_ATTENUATION_M": {
         "label": "Distancia de atenuación de la contaminación (m)",
@@ -175,23 +175,23 @@
       },
       "UNEMPLOYMENT_CRIME_WEIGHT": {
         "label": "Peso del desempleo en la delincuencia",
-        "desc": "Peso del desempleo en el mapa de calor de seguridad. Cuanto mayor, más directamente empeora la seguridad."
+        "desc": "Peso del desempleo en el mapa de calor de seguridad ciudadana. Cuanto mayor, más directamente empeora la seguridad ciudadana."
       },
       "CRIME_BLUR_SIGMA_M": {
         "label": "Alcance de dispersión de la delincuencia (m)",
-        "desc": "Radio del desenfoque gaussiano del mapa de calor de seguridad."
+        "desc": "Radio del desenfoque gaussiano del mapa de calor de seguridad ciudadana."
       },
       "PEDESTRIAN_SPEED": {
         "label": "Velocidad peatonal (km/h)",
         "desc": "Velocidad de desplazamiento de los peatones. Se usa para calcular el coste de las rutas."
       },
       "PATH_ACTIVE_HOURS": {
-        "label": "Horas diarias de operación de las calles (h)",
-        "desc": "Horas al día en que la calle está en operación. Se usa para convertir los volúmenes de tránsito."
+        "label": "Horas diarias de operación de las vías (h)",
+        "desc": "Horas al día en que la vía está en operación. Se usa para convertir los volúmenes de tráfico."
       },
       "ROAD_MANY_TRAFFIC_THRESHOLD": {
-        "label": "Umbral de saturación de la bonificación por tránsito vial",
-        "desc": "A partir de este volumen de tránsito vial, la bonificación de tránsito para los comercios llega a su máximo."
+        "label": "Umbral de saturación de la bonificación por tráfico rodado",
+        "desc": "A partir de este volumen de tráfico rodado, la bonificación de tráfico para los comercios llega a su máximo."
       },
       "PED_MANY_TRAFFIC_THRESHOLD": {
         "label": "Umbral de saturación de la bonificación peatonal",
@@ -252,7 +252,7 @@
     "developmentNotice": {
       "heading": "Este juego es una versión experimental en desarrollo",
       "subheading": "Lee esto antes de jugar",
-      "text": "Los parámetros y la lógica de la economía aún se están ajustando, así que es posible que la ciudad no crezca con normalidad. El desempleo puede aumentar e incluso la ciudad puede quebrar, pero eso nunca será culpa de tu forma de jugar. ¡Espera las próximas actualizaciones! ¡Agrega el juego a tu lista de deseados y espera el lanzamiento oficial!"
+      "text": "Los parámetros y la lógica de la economía aún se están ajustando, así que es posible que la ciudad no crezca con normalidad. El desempleo puede aumentar e incluso la ciudad puede quebrar, pero eso nunca será culpa de tu forma de jugar. ¡Espera las próximas actualizaciones! ¡Añade el juego a tu lista de deseados y espera el lanzamiento oficial!"
     }
   }
 }

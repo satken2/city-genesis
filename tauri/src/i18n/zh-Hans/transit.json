@@ -88,7 +88,7 @@
       "vehicles": "所需车辆",
       "vehiclesValue": "{{count}} 辆",
       "roundTrip": "往返一周",
-      "roundTripValue": "{{km}} 公里・{{minutes}} 分钟",
+      "roundTripValue": "{{km}} 公里·{{minutes}} 分钟",
       "operatingCost": "运营成本",
       "revenue": "预计收入",
       "balance": "预计收支",

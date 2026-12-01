@@ -11,21 +11,21 @@
     "reloadHint": "在后端初始化完成后重新载入，即可反映最新的数值",
     "fetchError": "参数获取失败",
     "category": {
-      "population": "人口・移民",
+      "population": "人口·移民",
       "citizen": "市民生活",
       "economy": "经济",
-      "labor": "劳动・工资",
+      "labor": "劳动·工资",
       "education": "教育",
-      "construction": "建设・不动产",
+      "construction": "建设·不动产",
       "environment": "环境",
       "traffic": "交通",
       "general": "通用",
-      "pathfind": "交通・路径",
-      "building": "建筑・建设",
-      "disaster": "灾害・治安",
+      "pathfind": "交通·路径",
+      "building": "建筑·建设",
+      "disaster": "灾害·治安",
       "slum": "棚户区",
-      "production": "生产・库存",
-      "zone": "地区・地块",
+      "production": "生产·库存",
+      "zone": "地区·地块",
       "financial": "金融"
     },
     "param": {
@@ -116,7 +116,7 @@
         "desc": "初等教育结束的年龄（相当于高中毕业）。"
       },
       "UNIVERSITY_END_AGE": {
-        "label": "大学毕业・独立年龄",
+        "label": "大学毕业·独立年龄",
         "desc": "完成高等教育并从家庭独立的年龄。"
       },
       "MIN_WORKING_AGE": {

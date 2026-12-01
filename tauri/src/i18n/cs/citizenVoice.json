@@ -2398,7 +2398,7 @@
           },
           "1": {
             "0": "Práce je tolik, že na sebe skoro nemám čas.",
-            "1": "Moje práce – {{employerKind}} – mi fyzicky dává zabrat.",
+            "1": "Moje práce ({{employerKind}}) mi fyzicky dává zabrat.",
             "2": "Volna mám {{freeHours}} h denně. Nestačí to.",
             "3": "I ve volnu z únavy jen prospím.",
             "4": "Samé přesčasy, ve všední dny je jen práce.",
@@ -2430,7 +2430,7 @@
             "6": "Vztahy v práci jsou dobré, pracuje se mi příjemně.",
             "7": "Ve všední den večer mám čas i na film.",
             "8": "Na víkend mi zbývá energie na plány.",
-            "9": "Moje práce – {{employerKind}} – mi asi sedí."
+            "9": "Moje práce ({{employerKind}}) mi asi sedí."
           },
           "4": {
             "0": "{{employer}} je nejlepší zaměstnavatel.",
@@ -3130,20 +3130,20 @@
           "0": {
             "0": "Takže kousek od nás je nově {{place}} ({{placeKind}}). Oslava otevření ale moje stížnosti na život tady neruší, starosto.",
             "1": "{{place}} má otevřeno? Mně je to stejně k ničemu.",
-            "2": "Zase {{placeKind}}? Potřebujeme přece důležitější věci.",
+            "2": "{{placeKind}}? Zase? Potřebujeme přece důležitější věci.",
             "3": "Ať je tu {{place}}, nebo ne, můj život se ani o chlup nezmění.",
             "4": "{{placeKind}} navíc? Nejdřív by se mělo spravit, co je rozbité.",
             "5": "Stavba, ze které je teď {{place}}, byla strašně hlučná. Nic víc si nepamatuju.",
             "6": "Kousek od nás teď {{place}}. Akorát víc lidí a víc tlačenice.",
             "7": "Prý se slavnostně otevíralo: {{place}}. U mě se slavnostně spalo.",
-            "8": "Ať tu otevřou cokoli, třeba {{placeKind}} – v peněžence mi tím nic nepřibude."
+            "8": "Novinka v okolí: {{placeKind}}. V peněžence mi tím ale nic nepřibude."
           },
           "1": {
             "0": "Kousek od nás je teď {{place}}. Snad tu nebude hluk.",
             "1": "{{place}} má otevřeno. No, uvidíme.",
             "2": "{{placeKind}}, co tu nově otevřeli – snad hned nezkrachuje.",
             "3": "Když je tu teď {{place}}, bojím se, že před domem přibude aut.",
-            "4": "Kousek od nás nově {{placeKind}}. Není to špatné, ale nic od toho nečekám.",
+            "4": "Novinka kousek od nás: {{placeKind}}. Není to špatné, ale nic od toho nečekám.",
             "5": "Vím, že {{place}} má otevřeno. Zatím mě tam nohy nezanesly.",
             "6": "{{place}} je fajn, ale od nás je to tak akorát z ruky.",
             "7": "{{place}} – o tom se bude mluvit tak týden a pak nic.",
@@ -3153,12 +3153,12 @@
             "0": "Kousek od nás je nově {{place}} ({{placeKind}}).",
             "1": "{{place}} má prý otevřeno.",
             "2": "Nově tu je {{place}}.",
-            "3": "{{place}}? Prý {{placeKind}}. Zajímalo by mě, jak to tam vypadá.",
+            "3": "{{place}} ({{placeKind}}) – zajímalo by mě, jak to tam vypadá.",
             "4": "Kousek od nás je teď {{place}}, tak tam někdy nakouknu.",
             "5": "{{place}} – ani nevím, kdy to stihli dostavět.",
-            "6": "Když se v okolí objeví {{placeKind}}, hned to tu vypadá jinak.",
+            "6": "{{placeKind}} kousek od nás – a hned to tu vypadá jinak.",
             "7": "Včera mi poprvé padla do oka cedule s nápisem {{place}}.",
-            "8": "Nově tu je {{placeKind}}, takže mám o jednu trasu na procházky víc."
+            "8": "Přibyla tu novinka ({{placeKind}}), takže mám o jednu trasu na procházky víc."
           },
           "3": {
             "0": "Kousek od nás je teď {{place}}. Hned je to tu pohodlnější.",
@@ -3174,7 +3174,7 @@
           "4": {
             "0": "Kousek od nás je teď {{place}}! Paráda!",
             "1": "{{place}} otevírá a celé okolí slaví jak o pouti.",
-            "2": "Nově {{placeKind}} a ve čtvrti {{zone}} se žije zase o kus líp.",
+            "2": "Novinka: {{placeKind}}. Ve čtvrti {{zone}} se teď žije zase o kus líp.",
             "3": "{{place}} má otevřeno! Nejlepší zpráva měsíce!",
             "4": "{{placeKind}} hned za rohem! Starosto, ty tomu rozumíš!",
             "5": "{{place}} v den otevření – pamětní fotku mám v mobilu.",
@@ -4103,7 +4103,7 @@
         "opened": {
           "0": {
             "0": "{{place}} má prý otevřeno, ale stejně brzy zkrachuje.",
-            "1": "Zase {{placeKind}}. Potřebujeme přece jiné věci.",
+            "1": "{{placeKind}}. Zase. Potřebujeme přece jiné věci.",
             "2": "{{place}}? Stejně to bude daleko od nás.",
             "3": "{{place}} otevírá? A bude se mi díky tomu líp žít?",
             "4": "{{placeKind}} navíc město nezmění.",
@@ -4121,29 +4121,29 @@
             "5": "{{place}} ({{placeKind}}) – snad se tam bude dařit.",
             "6": "Že má {{place}} otevřeno, se dozvídám až teď.",
             "7": "{{place}} má otevřeno, fajn, ale seženou vůbec zaměstnance?",
-            "8": "I když přibude {{placeKind}}, u nás v okolí se nic nezmění."
+            "8": "Ve městě přibylo něco nového ({{placeKind}}), ale u nás v okolí se nic nezmění."
           },
           "2": {
             "0": "Ve městě je nově {{place}} ({{placeKind}}).",
             "1": "{{place}} má prý otevřeno.",
             "2": "{{place}} – to jméno znám jen z doslechu.",
-            "3": "Ve zprávách hlásili, že je ve městě nově {{placeKind}}.",
+            "3": "Ve zprávách hlásili novinku ve městě: {{placeKind}}.",
             "4": "Je tu {{place}} a město se zase trochu změnilo.",
             "5": "{{place}} – musím se podívat, kde to vlastně je.",
-            "6": "V práci se mluvilo o tom, že je ve městě nově {{placeKind}}.",
+            "6": "V práci se mluvilo o novince ve městě: {{placeKind}}.",
             "7": "Na městské nástěnce visí oznámení: {{place}} otevírá.",
             "8": "Další novinka ve městě: {{placeKind}}."
           },
           "3": {
             "0": "{{place}} má otevřeno. Chci se tam podívat.",
-            "1": "Nově {{placeKind}} ve městě. Těším se.",
+            "1": "Novinka ve městě: {{placeKind}}. Těším se.",
             "2": "Město roste, je to znát. {{place}} – to mě těší.",
-            "3": "Když je ve městě nově {{placeKind}}, hned je tu živěji.",
+            "3": "Novinka ve městě ({{placeKind}}) – a hned je tu živěji.",
             "4": "{{place}} má otevřeno, snad přibude i práce.",
             "5": "{{place}} ({{placeKind}}) má prý dobrou pověst.",
             "6": "Město je zase o kus pohodlnější. {{place}}, díky.",
             "7": "{{place}} otevírá a celé město to sleduje.",
-            "8": "Nově {{placeKind}} – myslím, že to město potřebovalo."
+            "8": "{{placeKind}} – to město podle mě potřebovalo."
           },
           "4": {
             "0": "{{place}} má otevřeno! Město je čím dál lepší.",
@@ -4151,10 +4151,10 @@
             "2": "{{place}} otevírá! Město {{city}} je zase o kus úžasnější!",
             "3": "{{place}} ({{placeKind}}) – už to s kamarády probíráme!",
             "4": "{{place}} má otevřeno? Starosto, to se povedlo!",
-            "5": "Nově {{placeKind}}! Je vidět, jak město roste, a to mě těší.",
+            "5": "Novinka: {{placeKind}}! Je vidět, jak město roste, a to mě těší.",
             "6": "{{place}} otevírá? Při té zprávě se nedá nezatnout pěst radostí.",
             "7": "{{place}} otevírá a budoucnost města {{city}} je zase o něco jasnější.",
-            "8": "Ve městě {{city}} zase nově {{placeKind}}! Jen tak dál!"
+            "8": "Ve městě {{city}} zase novinka: {{placeKind}}! Jen tak dál!"
           }
         },
         "closed": {
@@ -4162,7 +4162,7 @@
             "0": "{{place}} prý končí. Není tohle město odepsané?",
             "1": "{{place}} ({{placeKind}}) zavírá. Co zmizí příště?",
             "2": "I {{place}} zavírá. V tomhle městě zase zhaslo jedno světlo.",
-            "3": "Další {{placeKind}} končí. Příště to může být moje práce.",
+            "3": "Zase něco končí: {{placeKind}}. Příště to může být moje práce.",
             "4": "I {{place}} mizí. Starosto, jak se tohle mohlo stát?",
             "5": "Tady zavřeno, tam zavřeno. Je město {{city}} město zavřených dveří?",
             "6": "{{place}} končí a na tom místě stejně zůstane prázdný pozemek.",
@@ -4174,7 +4174,7 @@
             "1": "{{place}} končí? Škoda.",
             "2": "{{place}} má prý zavřeno. To mě trochu zaskočilo.",
             "3": "{{place}} už není. A to bylo moje oblíbené místo.",
-            "4": "Když zmizí další {{placeKind}}, město je hned smutnější.",
+            "4": "{{placeKind}} – když takových ubývá, město je hned smutnější.",
             "5": "{{place}} končí a známý, co tam pracoval, je v úzkých.",
             "6": "{{place}} už není, zase o kus míň pohodlí.",
             "7": "Z budovy {{place}} sundávají ceduli. Bude mi to chybět.",
@@ -4185,7 +4185,7 @@
             "1": "{{place}} ({{placeKind}}) je asi pryč.",
             "2": "Prý {{place}} zavírá.",
             "3": "{{place}} – ani nevím, kdy tam ztichlo.",
-            "4": "I {{placeKind}} může nečekaně zmizet.",
+            "4": "{{placeKind}} – i to může nečekaně zmizet.",
             "5": "Co asi vznikne na pozemku po budově {{place}}?",
             "6": "{{place}} má prý zavřeno. Asi taková doba.",
             "7": "V budově {{place}} se prý poslední dobou nedařilo.",
@@ -4208,7 +4208,7 @@
             "2": "Co přijde na pozemek po budově {{place}}? V okolí se o tom sází!",
             "3": "{{place}} zavírá? Ve městě {{city}} se brzy najde něco dalšího.",
             "4": "{{place}}, díky za ty roky! Držím palce do dalšího dobrodružství!",
-            "5": "I když {{placeKind}} zavírá, v tomhle městě je zábavy dost.",
+            "5": "{{placeKind}} zavírá? Nevadí, v tomhle městě je zábavy dost.",
             "6": "Zavírání je smutné, ale město {{city}} se nezastaví!",
             "7": "Na pozemku po budově {{place}} by se hodil park. To by bylo krásné.",
             "8": "{{place}} zůstane ve vzpomínkách. A teď hledat nové oblíbené místo!"
@@ -4415,12 +4415,12 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Ložisko {{target}} se prý vytěží během pár kol – odhadem {{remaining_epochs}}. A co pak?",
-            "1": "Proslýchá se, že se ložisko {{target}} brzy vyčerpá. Starosto, máš plán B?",
-            "2": "Prý se {{target}} těží tak moc, že kopce už vypadají opuštěně.",
-            "3": "Prý {{target}} tímhle tempem dlouho nevydrží. Snad nepřijdu o práci.",
+            "0": "{{target}}: prý se vytěží během pár kol – odhadem {{remaining_epochs}}. A co pak?",
+            "1": "{{target}}: proslýchá se, že se brzy vyčerpá. Starosto, máš plán B?",
+            "2": "{{target}}: prý se těží tak moc, že kopce už vypadají opuštěně.",
+            "3": "{{target}}: prý tímhle tempem dlouho nevydrží. Snad nepřijdu o práci.",
             "4": "Říká se, že nám docházejí suroviny. Co se vykope, to je pryč. Kdo by to byl řekl.",
-            "5": "Prý už v ložisku {{target}} moc nezbývá. Co necháme dalším generacím?"
+            "5": "{{target}}: prý už tam moc nezbývá. Co necháme dalším generacím?"
           }
         },
         "facility_inoperative_labor": {
@@ -4485,12 +4485,12 @@
         },
         "resource_depleted": {
           "1": {
-            "0": "Ložisko {{target}} je prý definitivně vytěžené. Skončilo to nějak potichu.",
-            "1": "Z ložiska {{target}} už se prý nic nevytěží. Co budou dělat lidi, co tam pracovali?",
-            "2": "Ložisko {{target}} je prý vyčerpané. Chce to začít přemýšlet, čím se živit dál.",
+            "0": "{{target}}: prý už je definitivně vytěženo. Skončilo to nějak potichu.",
+            "1": "{{target}}: prý už se tam nic nevytěží. Co budou dělat lidi, co tam pracovali?",
+            "2": "{{target}}: prý je vyčerpáno. Chce to začít přemýšlet, čím se živit dál.",
             "3": "Proslýchá se, že došla nějaká surovina. Starosto, budeme to dohánět dovozem?",
-            "4": "V ložisku {{target}} je prý najednou úplné ticho.",
-            "5": "Z ložiska {{target}} prý nic nezbylo. Mělo se s ním šetřit, dokud bylo."
+            "4": "{{target}}: prý je tam najednou úplné ticho.",
+            "5": "{{target}}: prý nic nezbylo. Mělo se šetřit, dokud bylo z čeho."
           }
         },
         "facility_inoperative_high_skill": {

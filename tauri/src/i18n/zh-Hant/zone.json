@@ -12,7 +12,7 @@
     "slotStarvationWarning": "「{{tenant}}」進駐需要每棟至少{{required}}m2的樓地板，但此地區的地塊最大只能建{{max}}m2。請準備更大的地塊。",
     "restrictions": "建築法規",
     "restrictionUpdateFailed": "地區法規更新失敗",
-    "restrictionRequired": "建蔽率・容積率・高度不能為空",
+    "restrictionRequired": "建蔽率·容積率·高度不能為空",
     "mergeConfirm": "將把「{{source}}」合併到「{{target}}」。合併來源地區將消失，其法規設定也會一併遺失。",
     "mergeAction": "合併",
     "mergeFailed": "地區合併失敗（不相鄰的地區無法合併）",

@@ -8,7 +8,7 @@
       "colGroup": "Proceso",
       "colTime": "Tiempo",
       "colWorkload": "Cantidad de operaciones",
-      "workloadHint": "Número aproximado de comparaciones principales (elementos de los arreglos). Pasa el cursor sobre un valor para ver el desglose.",
+      "workloadHint": "Número aproximado de comparaciones principales (elementos de las matrices). Pasa el cursor sobre un valor para ver el desglose.",
       "seconds": "{{value}} s",
       "ms": "{{value}} ms"
     },
@@ -17,7 +17,7 @@
       "realestate": "Mercado inmobiliario",
       "labor": "Mercado laboral",
       "building_spawn": "Aparición de edificios",
-      "agent_spawn": "Aparición de agentes",
+      "agent_spawn": "Aparición de agentes económicos",
       "routing": "Búsqueda de rutas de los ciudadanos",
       "transit": "Búsqueda de rutas del transporte público",
       "environment": "Entorno residencial",
@@ -29,7 +29,7 @@
       "labor": "Personas que buscan empleo {{seekers}} × empleadores {{employers}}",
       "building_spawn": "Parcelas candidatas {{parcels}} × tipos de edificio × número de pisos × usos de piso",
       "agent_spawn": "Productos × distritos {{zones}} × distritos {{zones}}",
-      "routing": "2 modos de transporte × distritos {{zones}} × distritos {{zones}} × 3 rutas candidatas × vías {{paths}}",
+      "routing": "2 modos de transporte × distritos {{zones}} × distritos {{zones}} × 3 rutas candidatas × trazados {{paths}}",
       "transit": "Paradas {{stops}} × nodos {{nodes}}",
       "environment": "Cuadrícula {{width}} × {{height}} × posiciones del sol"
     },
@@ -37,7 +37,7 @@
       "colMetric": "Indicador",
       "colCount": "Cantidad",
       "title": "Cantidad de entidades",
-      "agents": "Agentes",
+      "agents": "Agentes económicos",
       "households": "Hogares",
       "businesses": "Negocios",
       "publicFacilities": "Instalaciones públicas",
@@ -46,10 +46,10 @@
       "population": "Población",
       "zones": "Distritos",
       "parcels": "Parcelas",
-      "paths": "Vías",
-      "roads": "Calles",
+      "paths": "Trazados",
+      "roads": "Vías",
       "tracks": "Vías férreas",
-      "infra": "Redes de servicios",
+      "infra": "Redes de infraestructuras",
       "nodes": "Nodos"
     },
     "approximation": {
@@ -68,11 +68,11 @@
       },
       "jobs": {
         "label": "Opciones de empleo",
-        "description": "Limita los empleadores comparados por salario y condiciones de traslado."
+        "description": "Limita los empleadores comparados por salario y condiciones de desplazamiento."
       },
       "housing": {
         "label": "Opciones de vivienda",
-        "description": "Limita las viviendas comparadas por renta y ubicación."
+        "description": "Limita las viviendas comparadas por alquiler y ubicación."
       },
       "interval": {
         "label": "Intervalo de decisiones habituales",

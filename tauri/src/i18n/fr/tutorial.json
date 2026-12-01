@@ -3,7 +3,7 @@
     "startButton": "Commencer",
     "controls": {
       "title": "Commandes de base",
-      "description": "Découvrez la ville que vous visez en tant que maire et comment planifier avant de faire avancer le temps. Après avoir vu ce que signifient les informations à l’écran, ce que permet chaque bouton et comment déplacer la caméra, vous prolongerez une route pour créer un nouveau quartier résidentiel et y apporterez logements, électricité et eau.",
+      "description": "Apprenez quelle ville viser en tant que maire et comment planifier avant de faire avancer le temps. Après avoir vu ce que signifient les informations à l’écran, ce que permet chaque bouton et comment déplacer la caméra, vous prolongerez une route pour créer un nouveau quartier résidentiel et y apporterez logements, électricité et eau.",
       "step1": {
         "title": "Commencez à bâtir en tant que maire",
         "role": "Dans City Genesis, vous développez une ville en tant que maire. Vous planifiez routes et équipements, décidez de l’usage des terrains, fixez les impôts et attribuez les budgets des services publics. Votre rôle est de créer un environnement favorable aux habitants et aux entreprises. Appuyez sur « Suivant ».",
@@ -14,7 +14,7 @@
       "step2": {
         "title": "Comprendre la ville depuis le cockpit",
         "tools": "Le cockpit, en bas de l’écran, vous aide à examiner la ville et à choisir vos prochaines actions. « Affichage » utilise des couleurs pour repérer les pénuries et les problèmes. « Carte » montre la position des lieux et vous aide à vous orienter lorsque la ville grandit.",
-        "tracking": "« Liste des citoyens » permet de rechercher des habitants par leur nom et conserve ceux que vous souhaitez revoir. Ajoutez une personne depuis ses détails, puis utilisez ce bouton pour retrouver ses informations et ses trajets. Découvrez les vies individuelles derrière les chiffres de la ville.",
+        "tracking": "« Liste des citoyens » permet de rechercher des habitants par leur nom et conserve ceux que vous souhaitez revoir. Ajoutez une personne depuis ses détails, puis utilisez ce bouton pour retrouver ses informations et ses trajets. Vous suivez ainsi la vie de chacun, que les chiffres de la ville ne montrent pas.",
         "bulldozer": "« Bulldozer » supprime les parcelles vides et annule les bâtiments et routes en projet. Appuyez sur le bouton, puis sur une cible dans la vue 3D ; appuyez encore pour quitter le mode. Pour retirer un bâtiment ou une route achevés, ouvrez leurs détails et choisissez la démolition.",
         "services": "Les jauges de l’éclair, de la goutte et du navire indiquent la marge disponible pour l’électricité, l’eau et la capacité d’import-export. Plus elles se remplissent, plus la demande ou le volume d’échanges approche de la capacité. Cliquez dessus pour examiner les équipements publics et les plateformes d’import-export, et vérifier s’il faut ajouter des installations avant d’agrandir la ville.",
         "score": "Le « Score » résume la satisfaction des habitants envers la vie dans votre ville. Plus il est élevé, mieux c’est. Logements, emplois, soins et cadre de vie agréable contribuent à l’améliorer. S’il baisse, cherchez les difficultés des habitants.",
@@ -178,15 +178,15 @@
       "description": "Nous voulons relier la zone résidentielle et les lieux de travail par un chemin de fer, mais des bâtiments privés et un hôpital public occupent le tracé prévu. Achetez les terrains et démolissez l’hôpital pour faire passer la voie. Franchissez la route en viaduc en surveillant les courbes et les pentes. Une fois les gares et le dépôt en place, alimentez la ligne en électricité et faites circuler les trains.",
       "step1": {
         "title": "Poser les quais surélevés",
-        "description": "Ouvrez Routes, voies ferrées et infrastructures → Chemin de fer. Construisez les quais latéraux surélevés à haut standard à l’ouest de la ville et les quais latéraux à double voie à l’est de la ville. Cliquez à gauche sur les deux extrémités marquées à 6m, terminez la forme avec un clic droit puis confirmez.",
-        "open": "Ouvrez Routes, voies ferrées et infrastructures → Chemin de fer. Construisez les quais latéraux surélevés à haut standard à l’ouest de la ville et les quais latéraux à double voie à l’est de la ville. Cliquez à gauche sur les deux extrémités marquées à 6m, terminez la forme avec un clic droit puis confirmez.",
-        "variant": "Ouvrez Routes, voies ferrées et infrastructures → Chemin de fer. Construisez les quais latéraux surélevés à haut standard à l’ouest de la ville et les quais latéraux à double voie à l’est de la ville. Cliquez à gauche sur les deux extrémités marquées à 6m, terminez la forme avec un clic droit puis confirmez.",
-        "start": "Ouvrez Routes, voies ferrées et infrastructures → Chemin de fer. Construisez les quais latéraux surélevés à haut standard à l’ouest de la ville et les quais latéraux à double voie à l’est de la ville. Cliquez à gauche sur les deux extrémités marquées à 6m, terminez la forme avec un clic droit puis confirmez.",
-        "end": "Ouvrez Routes, voies ferrées et infrastructures → Chemin de fer. Construisez les quais latéraux surélevés à haut standard à l’ouest de la ville et les quais latéraux à double voie à l’est de la ville. Cliquez à gauche sur les deux extrémités marquées à 6m, terminez la forme avec un clic droit puis confirmez.",
-        "confirm": "Ouvrez Routes, voies ferrées et infrastructures → Chemin de fer. Construisez les quais latéraux surélevés à haut standard à l’ouest de la ville et les quais latéraux à double voie à l’est de la ville. Cliquez à gauche sur les deux extrémités marquées à 6m, terminez la forme avec un clic droit puis confirmez.",
-        "town": "Construisez les quais latéraux surélevés à haut standard à l’ouest, à 6m. Cliquez à gauche sur les extrémités marquées, terminez avec un clic droit puis confirmez.",
-        "new": "Construisez les quais latéraux à double voie à l’est. Cliquez sur Retour pour revenir aux cartes et sélectionnez ce type dans Chemin de fer. Placez les extrémités à 6m d’un clic gauche, terminez avec un clic droit puis confirmez. Si le panneau est fermé, rouvrez Routes, voies ferrées et infrastructures.",
-        "east": "Construisez les quais latéraux à double voie à l’est. Cliquez sur Retour pour revenir aux cartes et sélectionnez ce type dans Chemin de fer. Placez les extrémités à 6m d’un clic gauche, terminez avec un clic droit puis confirmez. Si le panneau est fermé, rouvrez Routes, voies ferrées et infrastructures."
+        "description": "Ouvrez Routes, voies ferrées et infrastructures → Chemin de fer. Construisez les quais latéraux surélevés à haut standard à l’ouest de la ville et les quais latéraux à double voie à l’est de la ville. Cliquez à gauche sur les deux extrémités marquées à 6 m, terminez la forme avec un clic droit puis confirmez.",
+        "open": "Ouvrez Routes, voies ferrées et infrastructures → Chemin de fer. Construisez les quais latéraux surélevés à haut standard à l’ouest de la ville et les quais latéraux à double voie à l’est de la ville. Cliquez à gauche sur les deux extrémités marquées à 6 m, terminez la forme avec un clic droit puis confirmez.",
+        "variant": "Ouvrez Routes, voies ferrées et infrastructures → Chemin de fer. Construisez les quais latéraux surélevés à haut standard à l’ouest de la ville et les quais latéraux à double voie à l’est de la ville. Cliquez à gauche sur les deux extrémités marquées à 6 m, terminez la forme avec un clic droit puis confirmez.",
+        "start": "Ouvrez Routes, voies ferrées et infrastructures → Chemin de fer. Construisez les quais latéraux surélevés à haut standard à l’ouest de la ville et les quais latéraux à double voie à l’est de la ville. Cliquez à gauche sur les deux extrémités marquées à 6 m, terminez la forme avec un clic droit puis confirmez.",
+        "end": "Ouvrez Routes, voies ferrées et infrastructures → Chemin de fer. Construisez les quais latéraux surélevés à haut standard à l’ouest de la ville et les quais latéraux à double voie à l’est de la ville. Cliquez à gauche sur les deux extrémités marquées à 6 m, terminez la forme avec un clic droit puis confirmez.",
+        "confirm": "Ouvrez Routes, voies ferrées et infrastructures → Chemin de fer. Construisez les quais latéraux surélevés à haut standard à l’ouest de la ville et les quais latéraux à double voie à l’est de la ville. Cliquez à gauche sur les deux extrémités marquées à 6 m, terminez la forme avec un clic droit puis confirmez.",
+        "town": "Construisez les quais latéraux surélevés à haut standard à l’ouest, à 6 m. Cliquez à gauche sur les extrémités marquées, terminez avec un clic droit puis confirmez.",
+        "new": "Construisez les quais latéraux à double voie à l’est. Cliquez sur Retour pour revenir aux cartes et sélectionnez ce type dans Chemin de fer. Placez les extrémités à 6 m d’un clic gauche, terminez avec un clic droit puis confirmez. Si le panneau est fermé, rouvrez Routes, voies ferrées et infrastructures.",
+        "east": "Construisez les quais latéraux à double voie à l’est. Cliquez sur Retour pour revenir aux cartes et sélectionnez ce type dans Chemin de fer. Placez les extrémités à 6 m d’un clic gauche, terminez avec un clic droit puis confirmez. Si le panneau est fermé, rouvrez Routes, voies ferrées et infrastructures."
       },
       "step2": {
         "title": "Construire les accès des gares",
@@ -202,15 +202,15 @@
       },
       "step3": {
         "title": "Planifier la section à acquérir",
-        "description": "Choisissez Voie ferrée double et posez-la en ligne droite à 6m, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Les bâtiments imposent une acquisition foncière. Confirmez le plan puis appuyez sur Suivant ; sa construction ne sera pas accélérée.",
-        "open": "Choisissez Voie ferrée double et posez-la en ligne droite à 6m, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Les bâtiments imposent une acquisition foncière. Confirmez le plan puis appuyez sur Suivant ; sa construction ne sera pas accélérée.",
-        "variant": "Choisissez Voie ferrée double et posez-la en ligne droite à 6m, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Les bâtiments imposent une acquisition foncière. Confirmez le plan puis appuyez sur Suivant ; sa construction ne sera pas accélérée.",
-        "start": "Choisissez Voie ferrée double et posez-la en ligne droite à 6m, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Les bâtiments imposent une acquisition foncière. Confirmez le plan puis appuyez sur Suivant ; sa construction ne sera pas accélérée.",
-        "end": "Choisissez Voie ferrée double et posez-la en ligne droite à 6m, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Les bâtiments imposent une acquisition foncière. Confirmez le plan puis appuyez sur Suivant ; sa construction ne sera pas accélérée.",
-        "confirm": "Choisissez Voie ferrée double et posez-la en ligne droite à 6m, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Les bâtiments imposent une acquisition foncière. Confirmez le plan puis appuyez sur Suivant ; sa construction ne sera pas accélérée.",
-        "town": "Choisissez Voie ferrée double et posez-la en ligne droite à 6m, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Les bâtiments imposent une acquisition foncière. Confirmez le plan puis appuyez sur Suivant ; sa construction ne sera pas accélérée.",
-        "new": "Choisissez Voie ferrée double et posez-la en ligne droite à 6m, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Les bâtiments imposent une acquisition foncière. Confirmez le plan puis appuyez sur Suivant ; sa construction ne sera pas accélérée.",
-        "east": "Choisissez Voie ferrée double et posez-la en ligne droite à 6m, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Les bâtiments imposent une acquisition foncière. Confirmez le plan puis appuyez sur Suivant ; sa construction ne sera pas accélérée."
+        "description": "Choisissez Voie ferrée double et posez-la en ligne droite à 6 m, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Les bâtiments imposent une acquisition foncière. Confirmez le plan puis appuyez sur Suivant ; sa construction ne sera pas accélérée.",
+        "open": "Choisissez Voie ferrée double et posez-la en ligne droite à 6 m, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Les bâtiments imposent une acquisition foncière. Confirmez le plan puis appuyez sur Suivant ; sa construction ne sera pas accélérée.",
+        "variant": "Choisissez Voie ferrée double et posez-la en ligne droite à 6 m, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Les bâtiments imposent une acquisition foncière. Confirmez le plan puis appuyez sur Suivant ; sa construction ne sera pas accélérée.",
+        "start": "Choisissez Voie ferrée double et posez-la en ligne droite à 6 m, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Les bâtiments imposent une acquisition foncière. Confirmez le plan puis appuyez sur Suivant ; sa construction ne sera pas accélérée.",
+        "end": "Choisissez Voie ferrée double et posez-la en ligne droite à 6 m, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Les bâtiments imposent une acquisition foncière. Confirmez le plan puis appuyez sur Suivant ; sa construction ne sera pas accélérée.",
+        "confirm": "Choisissez Voie ferrée double et posez-la en ligne droite à 6 m, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Les bâtiments imposent une acquisition foncière. Confirmez le plan puis appuyez sur Suivant ; sa construction ne sera pas accélérée.",
+        "town": "Choisissez Voie ferrée double et posez-la en ligne droite à 6 m, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Les bâtiments imposent une acquisition foncière. Confirmez le plan puis appuyez sur Suivant ; sa construction ne sera pas accélérée.",
+        "new": "Choisissez Voie ferrée double et posez-la en ligne droite à 6 m, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Les bâtiments imposent une acquisition foncière. Confirmez le plan puis appuyez sur Suivant ; sa construction ne sera pas accélérée.",
+        "east": "Choisissez Voie ferrée double et posez-la en ligne droite à 6 m, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Les bâtiments imposent une acquisition foncière. Confirmez le plan puis appuyez sur Suivant ; sa construction ne sera pas accélérée."
       },
       "step4": {
         "title": "Ordonner la démolition de l’hôpital",
@@ -238,14 +238,14 @@
       },
       "step6": {
         "title": "Poser la voie au-dessus de la route",
-        "description": "Posez une voie ferrée double à 6m exactement au-dessus du centre de la route principale, d’ouest en est. Ce corridor évite d’acquérir les parcelles privées voisines. Sortir de la route vers les bâtiments peut imposer une acquisition ou la démolition d’équipements publics.",
-        "open": "Posez une voie ferrée double à 6m exactement au-dessus du centre de la route principale, d’ouest en est. Ce corridor évite d’acquérir les parcelles privées voisines. Sortir de la route vers les bâtiments peut imposer une acquisition ou la démolition d’équipements publics.",
-        "variant": "Posez une voie ferrée double à 6m exactement au-dessus du centre de la route principale, d’ouest en est. Ce corridor évite d’acquérir les parcelles privées voisines. Sortir de la route vers les bâtiments peut imposer une acquisition ou la démolition d’équipements publics.",
-        "start": "Posez une voie ferrée double à 6m exactement au-dessus du centre de la route principale, d’ouest en est. Ce corridor évite d’acquérir les parcelles privées voisines. Sortir de la route vers les bâtiments peut imposer une acquisition ou la démolition d’équipements publics.",
-        "end": "Posez une voie ferrée double à 6m exactement au-dessus du centre de la route principale, d’ouest en est. Ce corridor évite d’acquérir les parcelles privées voisines. Sortir de la route vers les bâtiments peut imposer une acquisition ou la démolition d’équipements publics.",
-        "confirm": "Posez une voie ferrée double à 6m exactement au-dessus du centre de la route principale, d’ouest en est. Ce corridor évite d’acquérir les parcelles privées voisines. Sortir de la route vers les bâtiments peut imposer une acquisition ou la démolition d’équipements publics.",
-        "town": "Posez une voie ferrée double à 6m exactement au-dessus du centre de la route principale, d’ouest en est. Ce corridor évite d’acquérir les parcelles privées voisines. Sortir de la route vers les bâtiments peut imposer une acquisition ou la démolition d’équipements publics.",
-        "new": "Posez une voie ferrée double à 6m exactement au-dessus du centre de la route principale, d’ouest en est. Ce corridor évite d’acquérir les parcelles privées voisines. Sortir de la route vers les bâtiments peut imposer une acquisition ou la démolition d’équipements publics.",
+        "description": "Posez une voie ferrée double à 6 m exactement au-dessus du centre de la route principale, d’ouest en est. Ce corridor évite d’acquérir les parcelles privées voisines. Sortir de la route vers les bâtiments peut imposer une acquisition ou la démolition d’équipements publics.",
+        "open": "Posez une voie ferrée double à 6 m exactement au-dessus du centre de la route principale, d’ouest en est. Ce corridor évite d’acquérir les parcelles privées voisines. Sortir de la route vers les bâtiments peut imposer une acquisition ou la démolition d’équipements publics.",
+        "variant": "Posez une voie ferrée double à 6 m exactement au-dessus du centre de la route principale, d’ouest en est. Ce corridor évite d’acquérir les parcelles privées voisines. Sortir de la route vers les bâtiments peut imposer une acquisition ou la démolition d’équipements publics.",
+        "start": "Posez une voie ferrée double à 6 m exactement au-dessus du centre de la route principale, d’ouest en est. Ce corridor évite d’acquérir les parcelles privées voisines. Sortir de la route vers les bâtiments peut imposer une acquisition ou la démolition d’équipements publics.",
+        "end": "Posez une voie ferrée double à 6 m exactement au-dessus du centre de la route principale, d’ouest en est. Ce corridor évite d’acquérir les parcelles privées voisines. Sortir de la route vers les bâtiments peut imposer une acquisition ou la démolition d’équipements publics.",
+        "confirm": "Posez une voie ferrée double à 6 m exactement au-dessus du centre de la route principale, d’ouest en est. Ce corridor évite d’acquérir les parcelles privées voisines. Sortir de la route vers les bâtiments peut imposer une acquisition ou la démolition d’équipements publics.",
+        "town": "Posez une voie ferrée double à 6 m exactement au-dessus du centre de la route principale, d’ouest en est. Ce corridor évite d’acquérir les parcelles privées voisines. Sortir de la route vers les bâtiments peut imposer une acquisition ou la démolition d’équipements publics.",
+        "new": "Posez une voie ferrée double à 6 m exactement au-dessus du centre de la route principale, d’ouest en est. Ce corridor évite d’acquérir les parcelles privées voisines. Sortir de la route vers les bâtiments peut imposer une acquisition ou la démolition d’équipements publics.",
         "east": "Enfin, posez une voie ferrée double à 6 m, de l’extrémité est de la grande route à l’extrémité ouest du quai est. Une fois les deux quais reliés, Suivant termine les travaux."
       },
       "step7": {
@@ -262,15 +262,15 @@
       },
       "step8": {
         "title": "Régler courbe et pente",
-        "description": "Avec la voie ferrée, partez du terminal est du dépôt au sol, faites une large boucle vers l’est par le repère nord-est et rejoignez le point de jonction de la ligne principale à 6m. Pour respecter les limites de courbure et de pente, placez la voie en vous guidant sur les points intermédiaires jaunes. Après avoir terminé la forme d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les poignées.",
-        "open": "Avec la voie ferrée, partez du terminal est du dépôt au sol, faites une large boucle vers l’est par le repère nord-est et rejoignez le point de jonction de la ligne principale à 6m. Pour respecter les limites de courbure et de pente, placez la voie en vous guidant sur les points intermédiaires jaunes. Après avoir terminé la forme d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les poignées.",
-        "variant": "Avec la voie ferrée, partez du terminal est du dépôt au sol, faites une large boucle vers l’est par le repère nord-est et rejoignez le point de jonction de la ligne principale à 6m. Pour respecter les limites de courbure et de pente, placez la voie en vous guidant sur les points intermédiaires jaunes. Après avoir terminé la forme d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les poignées.",
-        "start": "Avec la voie ferrée, partez du terminal est du dépôt au sol, faites une large boucle vers l’est par le repère nord-est et rejoignez le point de jonction de la ligne principale à 6m. Pour respecter les limites de courbure et de pente, placez la voie en vous guidant sur les points intermédiaires jaunes. Après avoir terminé la forme d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les poignées.",
-        "end": "Avec la voie ferrée, partez du terminal est du dépôt au sol, faites une large boucle vers l’est par le repère nord-est et rejoignez le point de jonction de la ligne principale à 6m. Pour respecter les limites de courbure et de pente, placez la voie en vous guidant sur les points intermédiaires jaunes. Après avoir terminé la forme d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les poignées.",
-        "confirm": "Avec la voie ferrée, partez du terminal est du dépôt au sol, faites une large boucle vers l’est par le repère nord-est et rejoignez le point de jonction de la ligne principale à 6m. Pour respecter les limites de courbure et de pente, placez la voie en vous guidant sur les points intermédiaires jaunes. Après avoir terminé la forme d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les poignées.",
-        "town": "Avec la voie ferrée, partez du terminal est du dépôt au sol, faites une large boucle vers l’est par le repère nord-est et rejoignez le point de jonction de la ligne principale à 6m. Pour respecter les limites de courbure et de pente, placez la voie en vous guidant sur les points intermédiaires jaunes. Après avoir terminé la forme d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les poignées.",
-        "new": "Avec la voie ferrée, partez du terminal est du dépôt au sol, faites une large boucle vers l’est par le repère nord-est et rejoignez le point de jonction de la ligne principale à 6m. Pour respecter les limites de courbure et de pente, placez la voie en vous guidant sur les points intermédiaires jaunes. Après avoir terminé la forme d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les poignées.",
-        "east": "Avec la voie ferrée, partez du terminal est du dépôt au sol, faites une large boucle vers l’est par le repère nord-est et rejoignez le point de jonction de la ligne principale à 6m. Pour respecter les limites de courbure et de pente, placez la voie en vous guidant sur les points intermédiaires jaunes. Après avoir terminé la forme d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les poignées."
+        "description": "Avec la voie ferrée, partez du terminal est du dépôt au sol, faites une large boucle vers l’est par le repère nord-est et rejoignez le point de jonction de la ligne principale à 6 m. Pour respecter les limites de courbure et de pente, placez la voie en vous guidant sur les points intermédiaires jaunes. Après avoir terminé la forme d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les poignées.",
+        "open": "Avec la voie ferrée, partez du terminal est du dépôt au sol, faites une large boucle vers l’est par le repère nord-est et rejoignez le point de jonction de la ligne principale à 6 m. Pour respecter les limites de courbure et de pente, placez la voie en vous guidant sur les points intermédiaires jaunes. Après avoir terminé la forme d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les poignées.",
+        "variant": "Avec la voie ferrée, partez du terminal est du dépôt au sol, faites une large boucle vers l’est par le repère nord-est et rejoignez le point de jonction de la ligne principale à 6 m. Pour respecter les limites de courbure et de pente, placez la voie en vous guidant sur les points intermédiaires jaunes. Après avoir terminé la forme d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les poignées.",
+        "start": "Avec la voie ferrée, partez du terminal est du dépôt au sol, faites une large boucle vers l’est par le repère nord-est et rejoignez le point de jonction de la ligne principale à 6 m. Pour respecter les limites de courbure et de pente, placez la voie en vous guidant sur les points intermédiaires jaunes. Après avoir terminé la forme d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les poignées.",
+        "end": "Avec la voie ferrée, partez du terminal est du dépôt au sol, faites une large boucle vers l’est par le repère nord-est et rejoignez le point de jonction de la ligne principale à 6 m. Pour respecter les limites de courbure et de pente, placez la voie en vous guidant sur les points intermédiaires jaunes. Après avoir terminé la forme d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les poignées.",
+        "confirm": "Avec la voie ferrée, partez du terminal est du dépôt au sol, faites une large boucle vers l’est par le repère nord-est et rejoignez le point de jonction de la ligne principale à 6 m. Pour respecter les limites de courbure et de pente, placez la voie en vous guidant sur les points intermédiaires jaunes. Après avoir terminé la forme d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les poignées.",
+        "town": "Avec la voie ferrée, partez du terminal est du dépôt au sol, faites une large boucle vers l’est par le repère nord-est et rejoignez le point de jonction de la ligne principale à 6 m. Pour respecter les limites de courbure et de pente, placez la voie en vous guidant sur les points intermédiaires jaunes. Après avoir terminé la forme d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les poignées.",
+        "new": "Avec la voie ferrée, partez du terminal est du dépôt au sol, faites une large boucle vers l’est par le repère nord-est et rejoignez le point de jonction de la ligne principale à 6 m. Pour respecter les limites de courbure et de pente, placez la voie en vous guidant sur les points intermédiaires jaunes. Après avoir terminé la forme d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les poignées.",
+        "east": "Avec la voie ferrée, partez du terminal est du dépôt au sol, faites une large boucle vers l’est par le repère nord-est et rejoignez le point de jonction de la ligne principale à 6 m. Pour respecter les limites de courbure et de pente, placez la voie en vous guidant sur les points intermédiaires jaunes. Après avoir terminé la forme d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les poignées."
       },
       "step9": {
         "title": "Alimenter le dépôt",
@@ -286,15 +286,15 @@
       },
       "step10": {
         "title": "Ouvrir la ligne ferroviaire",
-        "description": "Ouvrez Transports publics → Nouvelle ligne, choisissez une ligne ferroviaire de moyenne distance posez un arrêt sur chaque quai surélevé, puis cliquez sur le premier arrêt pour fermer la boucle. Tarif 0 et intervalle cible de 5 minutes, puis confirmez.",
-        "open": "Ouvrez Transports publics → Nouvelle ligne, choisissez une ligne ferroviaire de moyenne distance posez un arrêt sur chaque quai surélevé, puis cliquez sur le premier arrêt pour fermer la boucle. Tarif 0 et intervalle cible de 5 minutes, puis confirmez.",
-        "variant": "Ouvrez Transports publics → Nouvelle ligne, choisissez une ligne ferroviaire de moyenne distance posez un arrêt sur chaque quai surélevé, puis cliquez sur le premier arrêt pour fermer la boucle. Tarif 0 et intervalle cible de 5 minutes, puis confirmez.",
-        "start": "Ouvrez Transports publics → Nouvelle ligne, choisissez une ligne ferroviaire de moyenne distance posez un arrêt sur chaque quai surélevé, puis cliquez sur le premier arrêt pour fermer la boucle. Tarif 0 et intervalle cible de 5 minutes, puis confirmez.",
-        "end": "Ouvrez Transports publics → Nouvelle ligne, choisissez une ligne ferroviaire de moyenne distance posez un arrêt sur chaque quai surélevé, puis cliquez sur le premier arrêt pour fermer la boucle. Tarif 0 et intervalle cible de 5 minutes, puis confirmez.",
-        "confirm": "Ouvrez Transports publics → Nouvelle ligne, choisissez une ligne ferroviaire de moyenne distance posez un arrêt sur chaque quai surélevé, puis cliquez sur le premier arrêt pour fermer la boucle. Tarif 0 et intervalle cible de 5 minutes, puis confirmez.",
-        "town": "Ouvrez Transports publics → Nouvelle ligne, choisissez une ligne ferroviaire de moyenne distance posez un arrêt sur chaque quai surélevé, puis cliquez sur le premier arrêt pour fermer la boucle. Tarif 0 et intervalle cible de 5 minutes, puis confirmez.",
-        "new": "Ouvrez Transports publics → Nouvelle ligne, choisissez une ligne ferroviaire de moyenne distance posez un arrêt sur chaque quai surélevé, puis cliquez sur le premier arrêt pour fermer la boucle. Tarif 0 et intervalle cible de 5 minutes, puis confirmez.",
-        "east": "Ouvrez Transports publics → Nouvelle ligne, choisissez une ligne ferroviaire de moyenne distance posez un arrêt sur chaque quai surélevé, puis cliquez sur le premier arrêt pour fermer la boucle. Tarif 0 et intervalle cible de 5 minutes, puis confirmez."
+        "description": "Ouvrez Transports publics → Nouvelle ligne, choisissez une ligne ferroviaire de moyenne distance, posez un arrêt sur chaque quai surélevé, puis cliquez sur le premier arrêt pour fermer la boucle. Tarif 0 et intervalle cible de 5 minutes, puis confirmez.",
+        "open": "Ouvrez Transports publics → Nouvelle ligne, choisissez une ligne ferroviaire de moyenne distance, posez un arrêt sur chaque quai surélevé, puis cliquez sur le premier arrêt pour fermer la boucle. Tarif 0 et intervalle cible de 5 minutes, puis confirmez.",
+        "variant": "Ouvrez Transports publics → Nouvelle ligne, choisissez une ligne ferroviaire de moyenne distance, posez un arrêt sur chaque quai surélevé, puis cliquez sur le premier arrêt pour fermer la boucle. Tarif 0 et intervalle cible de 5 minutes, puis confirmez.",
+        "start": "Ouvrez Transports publics → Nouvelle ligne, choisissez une ligne ferroviaire de moyenne distance, posez un arrêt sur chaque quai surélevé, puis cliquez sur le premier arrêt pour fermer la boucle. Tarif 0 et intervalle cible de 5 minutes, puis confirmez.",
+        "end": "Ouvrez Transports publics → Nouvelle ligne, choisissez une ligne ferroviaire de moyenne distance, posez un arrêt sur chaque quai surélevé, puis cliquez sur le premier arrêt pour fermer la boucle. Tarif 0 et intervalle cible de 5 minutes, puis confirmez.",
+        "confirm": "Ouvrez Transports publics → Nouvelle ligne, choisissez une ligne ferroviaire de moyenne distance, posez un arrêt sur chaque quai surélevé, puis cliquez sur le premier arrêt pour fermer la boucle. Tarif 0 et intervalle cible de 5 minutes, puis confirmez.",
+        "town": "Ouvrez Transports publics → Nouvelle ligne, choisissez une ligne ferroviaire de moyenne distance, posez un arrêt sur chaque quai surélevé, puis cliquez sur le premier arrêt pour fermer la boucle. Tarif 0 et intervalle cible de 5 minutes, puis confirmez.",
+        "new": "Ouvrez Transports publics → Nouvelle ligne, choisissez une ligne ferroviaire de moyenne distance, posez un arrêt sur chaque quai surélevé, puis cliquez sur le premier arrêt pour fermer la boucle. Tarif 0 et intervalle cible de 5 minutes, puis confirmez.",
+        "east": "Ouvrez Transports publics → Nouvelle ligne, choisissez une ligne ferroviaire de moyenne distance, posez un arrêt sur chaque quai surélevé, puis cliquez sur le premier arrêt pour fermer la boucle. Tarif 0 et intervalle cible de 5 minutes, puis confirmez."
       },
       "step11": {
         "title": "Vérifier les véhicules et le service",
@@ -356,16 +356,16 @@
         "title": "Vérifier les exportations alimentaires"
       },
       "step3": {
-        "description": "Vous disposez maintenant d'un lieu pour importer et exporter par bateau. Créons maintenant un lieu pour importer et exporter des marchandises par chemin de fer. Construisez une « Gare de fret internationale » sur la parcelle au repère jaune le long de la route. À la frontière est se trouvent une voie ferrée qui mène au pays voisin et une gare de fret frontalière.",
+        "description": "Vous disposez maintenant d'un lieu pour importer et exporter par bateau. Créons maintenant un lieu pour importer et exporter des marchandises par chemin de fer. Construisez une « Gare internationale de fret » sur la parcelle au repère jaune le long de la route. À la frontière est se trouvent une voie ferrée qui mène au pays voisin et une gare de fret frontalière.",
         "title": "Construire une gare de fret internationale"
       },
       "step4": {
-        "open": "Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d'icônes et choisissez « Quai de fret pour conteneurs » dans « Chemin de fer ».",
+        "open": "Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d'icônes et choisissez « Quai de fret conteneurs » dans « Chemin de fer ».",
         "place": "Posez un quai au nord de la gare de fret internationale, parallèlement à celle-ci. Faites un clic gauche dans le cercle cyan (ouest) pour placer le début, puis dans le cercle jaune (est) pour placer la fin, et faites un clic droit dans la vue 3D pour terminer le tracé. Réglez le « Côté du quai » sur « Intérieur » et vérifiez que le quai se trouve du côté du bâtiment de la gare (côté sud) avant de valider. Une fois la pose terminée, appuyez sur « Suivant ».",
         "title": "Construire un quai à côté de la gare"
       },
       "step5": {
-        "description": "Appuyez sur « Retour » pour revenir à la liste, choisissez « Voie de chemin de fer » et posez la voie depuis l'extrémité est du quai jusqu'à l'extrémité ouest de la voie qui arrive de la gare de fret frontalière, située hors de la ville.",
+        "description": "Appuyez sur « Retour » pour revenir à la liste, choisissez « Voie ferrée » et posez la voie depuis l'extrémité est du quai jusqu'à l'extrémité ouest de la voie qui arrive de la gare de fret frontalière, située hors de la ville.",
         "title": "Poser la voie jusqu'à la frontière"
       },
       "step6": {
@@ -377,7 +377,7 @@
         "description": "Posez une voie de desserte depuis la borne de raccordement située à l'extrémité est du dépôt jusqu'à la ligne principale. Raccordez-la à la ligne principale non pas à angle droit, mais avec un angle faible en direction de l'est. Une fois la pose terminée, appuyez sur « Suivant »."
       },
       "step8": {
-        "description": "Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d'icônes et, avec « Ligne de transmission » sous « Électricité », reliez la borne de raccordement de la centrale solaire située à l'est de la ville à celle du dépôt.",
+        "description": "Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d'icônes et, avec « Ligne électrique haute tension » sous « Électricité », reliez la borne de raccordement de la centrale solaire située à l'est de la ville à celle du dépôt.",
         "title": "Alimenter le dépôt en électricité"
       },
       "step9": {
@@ -420,7 +420,7 @@
         "title": "Inspecter le filon"
       },
       "step2": {
-        "description": "Construisez une mine sur la parcelle jaune du gisement au sud-est. Comme il s’agit d’un tutoriel, la durée du chantier est ignorée.",
+        "description": "Construisez une « Mine de métaux » sur la parcelle jaune du gisement au sud-est. Comme il s’agit d’un tutoriel, la durée du chantier est ignorée.",
         "title": "Construire une mine"
       },
       "step3": {
@@ -442,8 +442,8 @@
         "title": "Construire des quais à côté des gares"
       },
       "step7": {
-        "town": "Posez la voie ferrée de fret depuis l’extrémité est du quai du port, en passant au sud du point médian de la route, jusqu’à l’extrémité nord-ouest du quai de montagne. La voie n’est pas encore reliée, posez-la donc vous-même. Utilisez des courbes pour aligner le sens de circulation, réglez le suivi du terrain sur « Ne pas suivre » pour la montée et ajustez la pente et le rayon jusqu’à supprimer les violations rouges. Ajoutez des points intermédiaires pour que chaque tronçon fasse 500m au plus.",
-        "climb": "Posez la voie ferrée de fret depuis l’extrémité est du quai du port, en passant au sud du point médian de la route, jusqu’à l’extrémité nord-ouest du quai de montagne. La voie n’est pas encore reliée, posez-la donc vous-même. Utilisez des courbes pour aligner le sens de circulation, réglez le suivi du terrain sur « Ne pas suivre » pour la montée et ajustez la pente et le rayon jusqu’à supprimer les violations rouges. Ajoutez des points intermédiaires pour que chaque tronçon fasse 500m au plus.",
+        "town": "Posez la voie ferrée de fret depuis l’extrémité est du quai du port, en passant au sud du point médian de la route, jusqu’à l’extrémité nord-ouest du quai de montagne. La voie n’est pas encore reliée, posez-la donc vous-même. Utilisez des courbes pour aligner le sens de circulation, réglez le suivi du terrain sur « Ne pas suivre » pour la montée et ajustez la pente et le rayon jusqu’à supprimer les violations rouges. Ajoutez des points intermédiaires pour que chaque tronçon fasse 500 m au plus.",
+        "climb": "Posez la voie ferrée de fret depuis l’extrémité est du quai du port, en passant au sud du point médian de la route, jusqu’à l’extrémité nord-ouest du quai de montagne. La voie n’est pas encore reliée, posez-la donc vous-même. Utilisez des courbes pour aligner le sens de circulation, réglez le suivi du terrain sur « Ne pas suivre » pour la montée et ajustez la pente et le rayon jusqu’à supprimer les violations rouges. Ajoutez des points intermédiaires pour que chaque tronçon fasse 500 m au plus.",
         "title": "Relier les deux gares par le rail"
       },
       "step8": {
@@ -605,7 +605,7 @@
       },
       "tip10": {
         "title": "Ne jouez pas avec le feu",
-        "description": "Dans un bâti dense, le feu se propage plus facilement aux voisins. Outre les services d'incendie, préserver de l'espace entre les bâtiments contribue à protéger la ville."
+        "description": "Dans un bâti dense, le feu se propage plus facilement aux voisins. Outre les services d'incendie, laisser de l'espace entre les bâtiments limite la propagation du feu."
       },
       "tip11": {
         "title": "On creuse, on creuse",
@@ -709,7 +709,7 @@
       },
       "tip36": {
         "title": "Souriez, le maire vous suit",
-        "description": "Cliquez sur un piéton ou une voiture pour ajouter un citoyen à votre liste de suivi. Utilisez-la pour observer un habitant qui vous intéresse. Au-delà des statistiques générales, découvrez la ville à travers le quotidien d'une personne."
+        "description": "Cliquez sur un piéton ou une voiture pour ajouter un citoyen à votre liste de suivi. Utilisez-la pour observer un habitant qui vous intéresse. Outre les statistiques générales, vous pouvez aussi voir la ville à travers le quotidien d'une personne."
       },
       "tip37": {
         "title": "Au cas où la météo boude",

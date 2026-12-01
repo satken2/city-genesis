@@ -81,7 +81,7 @@
   "financialPolicy": {
     "nominalGdp": "名目GDP",
     "realGdp": "實質GDP",
-    "gdpChart": "GDP走勢（實質・名目）",
+    "gdpChart": "GDP走勢（實質·名目）",
     "priceChart": "物價走勢（GDP平減指數）",
     "noData": "執行模擬後將顯示歷史圖表",
     "breakdownEmpty": "進行回合後將顯示GDP構成",

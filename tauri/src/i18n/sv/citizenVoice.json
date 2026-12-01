@@ -3153,19 +3153,19 @@
             "0": "{{place}} ({{placeKind}}) har öppnat här i närheten.",
             "1": "Tydligen har {{place}} öppnat.",
             "2": "{{place}} har visst öppnat.",
-            "3": "{{place}} – vad det är för {{placeKind}}, undrar jag?",
+            "3": "{{place}} ({{placeKind}}) – undrar hur det är där.",
             "4": "{{place}} har öppnat här i närheten, så jag ska titta in nån gång.",
-            "5": "{{place}} blev visst klart utan att jag märkte det.",
+            "5": "Bygget av {{place}} blev visst klart utan att jag märkte det.",
             "6": "Nytt i närheten: {{placeKind}}. Då förändras stadsbilden lite.",
             "7": "Jag såg skylten för {{place}} för första gången i går.",
             "8": "Nytt här: {{placeKind}}. Min promenadrunda blev lite längre."
           },
           "3": {
             "0": "Nu när {{place}} har öppnat här i närheten har det blivit mycket smidigare.",
-            "1": "{{place}} ({{placeKind}}) verkar riktigt trevligt.",
+            "1": "{{place}} ({{placeKind}}) – det verkar riktigt trevligt.",
             "2": "Nya {{place}} – jag ser fram emot att gå dit.",
             "3": "Det känns som att kvarteret har blivit ljusare sedan {{place}} öppnade.",
-            "4": "Skönt att ha nära till {{placeKind}}.",
+            "4": "Här i närheten: {{placeKind}}. Skönt att ha det så nära.",
             "5": "Tack vare {{place}} lär det komma mer folk till {{zone}}.",
             "6": "Nya {{place}} är samtalsämne nummer ett bland grannarna.",
             "7": "Med {{place}} känns det som att stan har tagit ett steg framåt.",
@@ -4106,7 +4106,7 @@
             "1": "{{placeKind}} igen. Det finns väl annat vi behöver mer.",
             "2": "Även om {{place}} öppnar ligger det säkert långt från mig ändå.",
             "3": "Öppnar {{place}}? Blir mitt liv lättare av det?",
-            "4": "En till av sorten {{placeKind}} förändrar inte stan.",
+            "4": "Ett ställe till ({{placeKind}}) förändrar inte stan.",
             "5": "Borgmästarn såg nöjd ut när bandet klipptes på {{place}}.",
             "6": "Innan {{place}} byggs finns det massor av vägar som behöver lagas.",
             "7": "{{place}} ({{placeKind}})? Aldrig hört talas om det.",
@@ -4132,7 +4132,7 @@
             "5": "{{place}} – jag ska kolla var det ligger nån gång.",
             "6": "Det pratades på jobbet om att det har öppnat nytt: {{placeKind}}.",
             "7": "Att {{place}} har öppnat stod på stadens anslagstavla.",
-            "8": "Det verkar ha blivit en till av sorten {{placeKind}}."
+            "8": "Det verkar ha blivit ett ställe till: {{placeKind}}."
           },
           "3": {
             "0": "{{place}} har öppnat, hörde jag. Dit vill jag gå.",
@@ -4162,7 +4162,7 @@
             "0": "{{place}} har visst gått i konkurs. Är det kört för den här stan?",
             "1": "{{place}} ({{placeKind}}) har stängt. Vad försvinner härnäst?",
             "2": "{{place}} har också stängt. Ännu ett ljus har slocknat i den här stan.",
-            "3": "Ännu en av sorten {{placeKind}} försvann. Nästa gång kanske det är min arbetsplats.",
+            "3": "Ännu ett ställe ({{placeKind}}) har försvunnit. Nästa gång kanske det är min arbetsplats.",
             "4": "Till och med {{place}} försvann. Borgmästarn, vad har du hållit på med?",
             "5": "Stängt där, stängt här. Är {{city}} en stad som bara stänger?",
             "6": "Där {{place}} låg blir det väl en tom tomt ändå.",
@@ -4174,7 +4174,7 @@
             "1": "Synd att {{place}} är borta.",
             "2": "Jag hörde att {{place}} har stängt. Lite chockerande.",
             "3": "{{place}} är borta alltså. Jag tyckte så mycket om det.",
-            "4": "När det blir färre av sorten {{placeKind}} blir stan tommare.",
+            "4": "När det blir färre ställen ({{placeKind}}) blir stan tommare.",
             "5": "{{place}} har stängt, och en bekant som jobbade där har det tufft.",
             "6": "{{place}} är borta, och det blir lite krångligare igen.",
             "7": "Jag såg att de tog ner skylten på {{place}}. Jag kommer att sakna det.",
@@ -4185,7 +4185,7 @@
             "1": "{{place}} ({{placeKind}}) verkar inte finnas längre.",
             "2": "Jag hörde att {{place}} har stängt.",
             "3": "{{place}} – plötsligt hade det blivit tyst där.",
-            "4": "Även ett ställe av sorten {{placeKind}} kan försvinna förvånansvärt fort.",
+            "4": "Nedlagt: {{placeKind}}. Sånt kan tydligen försvinna förvånansvärt fort.",
             "5": "Vad det blir av platsen där {{place}} låg, undrar jag?",
             "6": "{{place}} har visst stängt. Det är väl sån tid nu.",
             "7": "{{place}} verkar ha haft det tufft på sistone.",
@@ -4415,12 +4415,12 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Det sägs att {{target}} är uttömt om ungefär {{remaining_epochs}} omgångar. Vad händer sen?",
-            "1": "Ryktet säger att {{target}} snart sinar. Borgmästarn, har du en plan B?",
-            "2": "Jag hörde att {{target}} nästan är utplundrat. Bergen ser lite ensamma ut nu.",
-            "3": "Tydligen räcker {{target}} inte länge i den här takten. Hoppas inte mitt jobb försvinner också.",
+            "0": "{{target}} tar slut om ungefär {{remaining_epochs}} omgångar, sägs det. Vad händer sen?",
+            "1": "{{target}} sinar snart, säger ryktet. Borgmästarn, har du en plan B?",
+            "2": "{{target}}: nästan allt är uttaget, hörde jag. Bergen ser lite ensamma ut nu.",
+            "3": "{{target}} räcker tydligen inte länge i den här takten. Hoppas inte mitt jobb försvinner också.",
             "4": "Folk säger att resurserna håller på att ta slut. Det man gräver upp är borta. Vem kunde ana?",
-            "5": "Det sägs att det inte finns mycket kvar i {{target}}. Vad lämnar vi åt nästa generation?"
+            "5": "{{target}}: det sägs att det inte finns mycket kvar. Vad lämnar vi åt nästa generation?"
           }
         },
         "facility_inoperative_labor": {
@@ -4449,8 +4449,8 @@
             "1": "Ryktet säger att {{target}} står där men inte gör nånting.",
             "2": "Jag hörde att {{target}} krånglar. Borgmästarn, gå och kolla.",
             "3": "Det verkar som att en offentlig anläggning inte går som den ska. Gör skattepengarna nån nytta?",
-            "4": "Det sägs att ingen vet om {{target}} är öppet eller stängt.",
-            "5": "Alla grannar säger att {{target}} är värdelöst."
+            "4": "Det sägs att ingen vet om {{target}} har öppet eller stängt.",
+            "5": "Alla grannar säger att {{target}} inte gör nån nytta."
           }
         },
         "infra_facility_down": {
@@ -4485,12 +4485,12 @@
         },
         "resource_depleted": {
           "1": {
-            "0": "Tydligen är {{target}} äntligen uttömt. Det tog slut utan ett knyst.",
-            "1": "Det sägs att {{target}} inte har nåt mer att ge. Hur går det för dom som jobbade där?",
-            "2": "Jag hörde att {{target}} har sinat. Bäst att börja fundera på nästa sätt att försörja sig.",
+            "0": "{{target}} har tydligen äntligen sinat. Det tog slut utan ett knyst.",
+            "1": "{{target}} har inte nåt mer att ge, sägs det. Hur går det för dom som jobbade där?",
+            "2": "{{target}} har sinat, hörde jag. Bäst att börja fundera på nästa sätt att försörja sig.",
             "3": "Ryktet säger att en resurs har tagit slut. Borgmästarn, ska vi importera oss ur det här?",
-            "4": "Det sägs att det har blivit väldigt tyst vid {{target}}.",
-            "5": "Folk säger att det inte finns nåt kvar av {{target}}. Vi borde ha vårdat det medan vi hade det."
+            "4": "{{target}}: det sägs att det har blivit väldigt tyst där.",
+            "5": "{{target}}: folk säger att det inte finns nåt kvar. Vi borde ha vårdat det medan vi hade det."
           }
         },
         "facility_inoperative_high_skill": {

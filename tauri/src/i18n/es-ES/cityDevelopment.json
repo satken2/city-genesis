@@ -11,9 +11,9 @@
       "planned_city_1": "Ciudad planificada 1",
       "split_1": "División 1"
     },
-    "spacing": "Separación de calles",
+    "spacing": "Separación de vías",
     "blockLength": "Longitud de manzana",
-    "splitHint": "Incluye manzanas completas rodeadas de calles. Las calles paralelas al lado largo de la manzana siguen la separación de calles, y las perpendiculares la longitud de manzana.",
+    "splitHint": "Incluye manzanas completas rodeadas de vías. Las vías paralelas al lado largo de la manzana siguen la separación de vías, y las perpendiculares la longitud de manzana.",
     "createParcels": "Crear parcelas",
     "parcelArea": "Área de parcela",
     "hint": "Mantén Ctrl y arrastra para pintar el área a desarrollar. Arrastra para mover el mapa y usa la rueda para acercar o alejar.",
@@ -22,8 +22,8 @@
     "previewing": "Calculando...",
     "create": "Confirmar",
     "creating": "Creando...",
-    "previewed": "Suaviza un poco el terreno en {{area}} y se pueden planificar {{roads}} tramos de calle y {{parcels}} parcelas ({{rejected}} rechazados)",
-    "created": "Se suavizó el terreno y se planificaron {{roads}} tramos de calle y {{parcels}} parcelas ({{rejected}} rechazados)",
+    "previewed": "Suaviza un poco el terreno en {{area}} y se pueden planificar {{roads}} tramos de vía y {{parcels}} parcelas ({{rejected}} rechazados)",
+    "created": "Se suavizó el terreno y se planificaron {{roads}} tramos de vía y {{parcels}} parcelas ({{rejected}} rechazados)",
     "tabs": {
       "autoGrowth": "Expansión automática",
       "areaFill": "Desarrollo de área"

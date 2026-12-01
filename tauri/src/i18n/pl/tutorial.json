@@ -104,7 +104,7 @@
       },
       "step16": {
         "title": "Przeznacz ją pod zabudowę mieszkaniową",
-        "description": "W przepisach budowlanych na dole panelu wybierasz, jakie budynki wolno stawiać na działkach tej dzielnicy. Ma tu powstać spokojne osiedle mieszkaniowe, więc kliknij wszystkie budynki poza pozycjami „Budynek wielorodzinny” i „Dom jednorodzinny”, aby je wyłączyć."
+        "description": "W przepisach budowlanych na dole panelu wybierasz, jakie budynki wolno stawiać na działkach tej dzielnicy. Ma tu powstać spokojne osiedle mieszkaniowe, więc kliknij wszystkie budynki poza pozycjami „Kompleks mieszkaniowy” i „Dom jednorodzinny”, aby je wyłączyć."
       },
       "step17": {
         "title": "Sprawdź działkę",
@@ -112,7 +112,7 @@
       },
       "step18": {
         "title": "Przepisy obowiązują",
-        "description": "Na dole panelu działki widać, że obowiązują ustalone dla dzielnicy przepisy, które dopuszczają wyłącznie „Budynek wielorodzinny” i „Dom jednorodzinny”. Od teraz na działkach przy tej ulicy mogą powstawać tylko budynki mieszkalne. Nie musisz ustawiać działek po kolei – wystarczy ustalić kierunek dla dzielnicy, a cała ulica będzie się do niego stosować."
+        "description": "Na dole panelu działki widać, że obowiązują ustalone dla dzielnicy przepisy, które dopuszczają wyłącznie „Kompleks mieszkaniowy” i „Dom jednorodzinny”. Od teraz na działkach przy tej ulicy mogą powstawać tylko budynki mieszkalne. Nie musisz ustawiać działek po kolei – wystarczy ustalić kierunek dla dzielnicy, a cała ulica będzie się do niego stosować."
       },
       "step19": {
         "title": "Zbuduj mieszkania",
@@ -137,7 +137,7 @@
       },
       "step24": {
         "title": "Połącz linią energetyczną",
-        "description": "Nawet jeśli elektrownia i podstacja są od siebie oddalone, połączy je trasa przesyłu prądu. Otwórz „Drogi, kolej i infrastruktura” w panelu ikon, w kategorii „Energia elektryczna” wybierz pozycję „Linia wysokiego napięcia” i poprowadź linię od przyłącza elektrowni słonecznej do przyłącza podstacji. Jeśli połączysz przyłącza w linii prostej, wystarczy jeden odcinek."
+        "description": "Nawet jeśli elektrownia i podstacja są od siebie oddalone, połączy je trasa przesyłu prądu. Otwórz „Drogi, kolej i infrastruktura” w panelu ikon, w kategorii „Energia elektryczna” wybierz pozycję „Linia energetyczna” i poprowadź linię od przyłącza elektrowni słonecznej do przyłącza podstacji. Jeśli połączysz przyłącza w linii prostej, wystarczy jeden odcinek."
       },
       "step25": {
         "title": "Sprawdź dostawy prądu",
@@ -178,13 +178,13 @@
       "description": "Chcemy połączyć koleją osiedle mieszkaniowe z miejscami pracy, ale na planowanej trasie stoją prywatne budynki i publiczny szpital. Wykup działki i wyburz szpital, żeby zrobić miejsce na tory. Poprowadź linię wiaduktem nad drogą, zwracając uwagę na łuki i nachylenie torów. Gdy stacje i zajezdnia będą gotowe, podłącz zasilanie i uruchom pociągi.",
       "step1": {
         "title": "Ułóż perony na estakadzie",
-        "description": "Otwórz „Drogi, kolej i infrastruktura” → Kolej i zbuduj po zachodniej stronie miasta „Naziemny podwyższony peron boczny”, a po wschodniej – „Perony boczne przy dwóch torach”. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Oba perony mają wysokość 6 m.",
-        "open": "Otwórz „Drogi, kolej i infrastruktura” → Kolej i zbuduj po zachodniej stronie miasta „Naziemny podwyższony peron boczny”, a po wschodniej – „Perony boczne przy dwóch torach”. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Oba perony mają wysokość 6 m.",
-        "variant": "Otwórz „Drogi, kolej i infrastruktura” → Kolej i zbuduj po zachodniej stronie miasta „Naziemny podwyższony peron boczny”, a po wschodniej – „Perony boczne przy dwóch torach”. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Oba perony mają wysokość 6 m.",
-        "start": "Otwórz „Drogi, kolej i infrastruktura” → Kolej i zbuduj po zachodniej stronie miasta „Naziemny podwyższony peron boczny”, a po wschodniej – „Perony boczne przy dwóch torach”. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Oba perony mają wysokość 6 m.",
-        "end": "Otwórz „Drogi, kolej i infrastruktura” → Kolej i zbuduj po zachodniej stronie miasta „Naziemny podwyższony peron boczny”, a po wschodniej – „Perony boczne przy dwóch torach”. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Oba perony mają wysokość 6 m.",
-        "confirm": "Otwórz „Drogi, kolej i infrastruktura” → Kolej i zbuduj po zachodniej stronie miasta „Naziemny podwyższony peron boczny”, a po wschodniej – „Perony boczne przy dwóch torach”. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Oba perony mają wysokość 6 m.",
-        "town": "Ułóż po zachodniej stronie „Naziemny podwyższony peron boczny”. Na wysokości 6 m kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź.",
+        "description": "Otwórz „Drogi, kolej i infrastruktura” → Kolej i zbuduj po zachodniej stronie miasta „Peron boczny na estakadzie”, a po wschodniej – „Perony boczne przy dwóch torach”. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Oba perony mają wysokość 6 m.",
+        "open": "Otwórz „Drogi, kolej i infrastruktura” → Kolej i zbuduj po zachodniej stronie miasta „Peron boczny na estakadzie”, a po wschodniej – „Perony boczne przy dwóch torach”. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Oba perony mają wysokość 6 m.",
+        "variant": "Otwórz „Drogi, kolej i infrastruktura” → Kolej i zbuduj po zachodniej stronie miasta „Peron boczny na estakadzie”, a po wschodniej – „Perony boczne przy dwóch torach”. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Oba perony mają wysokość 6 m.",
+        "start": "Otwórz „Drogi, kolej i infrastruktura” → Kolej i zbuduj po zachodniej stronie miasta „Peron boczny na estakadzie”, a po wschodniej – „Perony boczne przy dwóch torach”. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Oba perony mają wysokość 6 m.",
+        "end": "Otwórz „Drogi, kolej i infrastruktura” → Kolej i zbuduj po zachodniej stronie miasta „Peron boczny na estakadzie”, a po wschodniej – „Perony boczne przy dwóch torach”. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Oba perony mają wysokość 6 m.",
+        "confirm": "Otwórz „Drogi, kolej i infrastruktura” → Kolej i zbuduj po zachodniej stronie miasta „Peron boczny na estakadzie”, a po wschodniej – „Perony boczne przy dwóch torach”. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Oba perony mają wysokość 6 m.",
+        "town": "Ułóż po zachodniej stronie „Peron boczny na estakadzie”. Na wysokości 6 m kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź.",
         "new": "Teraz strona wschodnia. Przyciskiem „Wstecz” w panelu wróć do listy typów i w kategorii Kolej wybierz „Perony boczne przy dwóch torach”. Na wysokości 6 m kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Jeśli panel został zamknięty, otworzysz go ponownie przyciskiem „Drogi, kolej i infrastruktura”.",
         "east": "Teraz strona wschodnia. Przyciskiem „Wstecz” w panelu wróć do listy typów i w kategorii Kolej wybierz „Perony boczne przy dwóch torach”. Na wysokości 6 m kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Jeśli panel został zamknięty, otworzysz go ponownie przyciskiem „Drogi, kolej i infrastruktura”."
       },
@@ -274,15 +274,15 @@
       },
       "step9": {
         "title": "Doprowadź prąd z istniejącej elektrowni do zajezdni",
-        "description": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia wysokiego napięcia”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
-        "open": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia wysokiego napięcia”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
-        "variant": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia wysokiego napięcia”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
-        "start": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia wysokiego napięcia”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
-        "end": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia wysokiego napięcia”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
-        "confirm": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia wysokiego napięcia”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
-        "town": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia wysokiego napięcia”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
-        "new": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia wysokiego napięcia”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
-        "east": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia wysokiego napięcia”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź."
+        "description": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia energetyczna”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
+        "open": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia energetyczna”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
+        "variant": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia energetyczna”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
+        "start": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia energetyczna”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
+        "end": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia energetyczna”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
+        "confirm": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia energetyczna”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
+        "town": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia energetyczna”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
+        "new": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia energetyczna”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
+        "east": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia energetyczna”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź."
       },
       "step10": {
         "title": "Uruchom linię kolejową",
@@ -356,7 +356,7 @@
         "title": "Sprawdź eksport żywności"
       },
       "step3": {
-        "description": "Masz już miejsce do importu i eksportu drogą morską. Teraz stwórz miejsce do importu i eksportu towarów koleją. Zbuduj „Międzynarodowy magazyn towarowy” na działce przy drodze oznaczonej żółtym znacznikiem. Na wschodniej granicy znajdują się tor prowadzący do sąsiedniego kraju i graniczna stacja towarowa.",
+        "description": "Masz już miejsce do importu i eksportu drogą morską. Teraz stwórz miejsce do importu i eksportu towarów koleją. Zbuduj „Międzynarodowa stacja towarowa” na działce przy drodze oznaczonej żółtym znacznikiem. Na wschodniej granicy znajdują się tor prowadzący do sąsiedniego kraju i graniczna stacja towarowa.",
         "title": "Zbuduj międzynarodową stację towarową"
       },
       "step4": {
@@ -377,7 +377,7 @@
         "description": "Ułóż tor dojazdowy od przyłącza na wschodnim końcu zajezdni do linii głównej. Włącz go do linii głównej nie pod kątem prostym, lecz pod niewielkim kątem, w kierunku wschodnim. Gdy skończysz, kliknij przycisk „Dalej”."
       },
       "step8": {
-        "description": "W panelu ikon otwórz menu „Drogi, kolej i infrastruktura” i za pomocą wariantu „Linia wysokiego napięcia” z kategorii „Energia elektryczna” połącz przyłącze elektrowni słonecznej na wschód od miasta z przyłączem zajezdni.",
+        "description": "W panelu ikon otwórz menu „Drogi, kolej i infrastruktura” i za pomocą wariantu „Linia energetyczna” z kategorii „Energia elektryczna” połącz przyłącze elektrowni słonecznej na wschód od miasta z przyłączem zajezdni.",
         "title": "Doprowadź prąd do zajezdni"
       },
       "step9": {
@@ -404,12 +404,12 @@
         "description": "Drogom można nadawać nazwy, co ułatwia zarządzanie nimi. Na samej górze okna szczegółów zbudowanej autostrady jako droga widnieje teraz „Brak (bezimienna droga)”, więc nadaj jej dowolną nazwę."
       },
       "step3": {
-        "title": "Zbuduj rampę",
-        "description": "Zbuduj rampę łączącą autostradę ze zwykłą drogą. Wybierz rodzaj drogi „Rampa” i poprowadź łagodnie wygiętą rampę od żółtego znacznika na ekranie do autostrady."
+        "title": "Zbuduj łącznicę",
+        "description": "Zbuduj łącznicę łączącą autostradę ze zwykłą drogą. Wybierz rodzaj drogi „Łącznica” i poprowadź łagodnie wygiętą łącznicę od żółtego znacznika na ekranie do autostrady."
       },
       "step4": {
         "title": "Sprawdź węzeł drogowy",
-        "description": "Kliknij „IC1” wyświetlane w pobliżu rampy, aby otworzyć panel szczegółów węzła drogowego. Sprawdź, czy zwykła droga i autostrada są połączone."
+        "description": "Kliknij „IC1” wyświetlane w pobliżu łącznicy, aby otworzyć panel szczegółów węzła drogowego. Sprawdź, czy zwykła droga i autostrada są połączone."
       }
     },
     "mining": {
@@ -420,7 +420,7 @@
         "title": "Sprawdź żyłę rudy"
       },
       "step2": {
-        "description": "Zbuduj obiekt „Kopalnia” na żółtej działce nad żyłą rudy na południowym wschodzie. To samouczek, więc czas budowy zostanie pominięty.",
+        "description": "Zbuduj obiekt „Kopalnia metalu” na żółtej działce nad żyłą rudy na południowym wschodzie. To samouczek, więc czas budowy zostanie pominięty.",
         "title": "Zbuduj kopalnię"
       },
       "step3": {
@@ -523,7 +523,7 @@
       },
       "step4": {
         "title": "Zbuduj molo dla tankowców",
-        "description": "Tankowce przewożące ropę to duże statki, więc port można zbudować tylko tam, gdzie morze przed nabrzeżem jest wystarczająco głębokie. Przed nabrzeżem zasypanego terenu woda jest głęboka, więc to dobre miejsce na port. Kliknij ikonę budynków, w kategorii „Porty” wybierz „Molo cysterny”, kliknij lewym przyciskiem myszy wewnątrz żółtego okręgu na nabrzeżu, aby wskazać miejsce, i kliknij „Zatwierdź” w panelu budowy. Po zbudowaniu portu automatycznie powstanie szlak łączący go ze szlakiem dla dużych statków na otwartym morzu, dzięki czemu statki będą mogły wpływać i wypływać. W tym samouczku czas budowy zostanie pominięty."
+        "description": "Tankowce przewożące ropę to duże statki, więc port można zbudować tylko tam, gdzie morze przed nabrzeżem jest wystarczająco głębokie. Przed nabrzeżem zasypanego terenu woda jest głęboka, więc to dobre miejsce na port. Kliknij ikonę budynków, w kategorii „Porty” wybierz „Nabrzeże tankowców”, kliknij lewym przyciskiem myszy wewnątrz żółtego okręgu na nabrzeżu, aby wskazać miejsce, i kliknij „Zatwierdź” w panelu budowy. Po zbudowaniu portu automatycznie powstanie szlak łączący go ze szlakiem dla dużych statków na otwartym morzu, dzięki czemu statki będą mogły wpływać i wypływać. W tym samouczku czas budowy zostanie pominięty."
       },
       "step5": {
         "title": "Przerzuć most wiszący nad wejściem do zatoki",
@@ -637,7 +637,7 @@
       },
       "tip18": {
         "title": "Piekło dojazdów",
-        "description": "Długie dojazdy do pracy zabierają czas wolny i zmniejszają wydatki, m.in. na rozrywkę. Przyjrzyj się odległości między domami a miejscami pracy oraz korkom na trasach dojazdu. Dla obywateli, którzy wracają do domu tylko po to, żeby się przespać, nawet najbardziej tętniące życiem centrum to tylko widok za oknem pojazdu."
+        "description": "Długie dojazdy do pracy zabierają czas wolny i zmniejszają wydatki, m.in. na rozrywkę. Przyjrzyj się odległości między domami a miejscami pracy oraz korkom na trasach dojazdu. Dla obywateli, którzy wracają do domu tylko po to, żeby się przespać, nawet najgwarniejsze centrum to tylko widok za szybą."
       },
       "tip19": {
         "title": "Dalekowzroczność",

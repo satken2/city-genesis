@@ -1,6 +1,6 @@
 {
   "pathEquipment": {
-    "title": "Equipamiento vial",
+    "title": "Equipamiento viario",
     "streetlight_type": "Alumbrado",
     "fence_type": "Vallas",
     "street_tree_type": "Árboles",
@@ -10,8 +10,8 @@
     "overhead": "Aéreo",
     "underground": "Subterráneo",
     "apply": "Aplicar",
-    "bench_type": "Bancas",
-    "bin_type": "Basureros",
+    "bench_type": "Bancos",
+    "bin_type": "Papeleras",
     "planter_type": "Jardineras",
     "advert_type": "Publicidad"
   }

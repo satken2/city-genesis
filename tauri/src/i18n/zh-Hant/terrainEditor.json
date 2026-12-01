@@ -5,9 +5,9 @@
     "terrainTooLargeForGpu": "地形格線（{{cols}}×{{rows}}）超出 GPU 紋理尺寸上限（{{max}}），無法顯示",
     "toolsTitle": "編輯工具",
     "scenarioHeading": "{{title}} 的地形",
-    "heightsLocked": "此場景中已有建設物，因此無法編輯標高・水面・河流。相機・地表・氣候仍可編輯。",
+    "heightsLocked": "此場景中已有建設物，因此無法編輯標高·水面·河流。相機·地表·氣候仍可編輯。",
     "lockReason": {
-      "PATHS_EXIST": "存在道路・鐵路等",
+      "PATHS_EXIST": "存在道路·鐵路等",
       "BUILDINGS_EXIST": "存在建築",
       "TERRAIN_MODIFIED": "地形已因整地等工程而改變",
       "RECLAIMED_LAND": "存在填海地"
@@ -131,7 +131,7 @@
     "riverComputePreview": "計算流路",
     "riverListTitle": "已建立的河流",
     "riverListEmpty": "沒有已建立的河流",
-    "riverDeleteHint": "刪除僅移除河流資料（水面・儲存對象），已刻蝕的地形不會還原。若要一併還原地形，請使用 Ctrl+Z",
+    "riverDeleteHint": "刪除僅移除河流資料（水面·儲存對象），已刻蝕的地形不會還原。若要一併還原地形，請使用 Ctrl+Z",
     "riverListItem": "河流{{index}}：{{lengthKm}}km / 寬{{minWidth}}〜{{maxWidth}}m",
     "riverStatusCarved": "已刻蝕",
     "riverStatusUncarved": "未刻蝕",
@@ -171,7 +171,7 @@
     "riverRouteHint": "保持起點和終點，在目前路徑兩側尋找較低的地形。僅可在開挖前修正。河寬為參考值，實際河道會隨地形變寬或變窄。",
     "editMetadata": "編輯中繼資料",
     "saveErrors": {
-      "TERRAIN_LOCKED": "已有建設物的場景無法儲存標高・水面・河流",
+      "TERRAIN_LOCKED": "已有建設物的場景無法儲存標高·水面·河流",
       "TERRAIN_INVALID": "地形資料格式無效，無法儲存。",
       "TERRAIN_SIZE_MISMATCH": "無法變更地圖尺寸。",
       "RESOURCE_VALIDATION_ERROR": "部分資源範圍無效（頂點少於 3 個、面積過小等），無法儲存。",

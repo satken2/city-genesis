@@ -28,7 +28,7 @@
     "expandNoCandidates": "결합할 수 있는 인접 구획이 없습니다",
     "expandFailed": "구획 결합에 실패했습니다",
     "crossingPathTitle": "지하/상공에 경로 있음",
-    "crossingPathBody": "이 구획의 지하 또는 상공을 경로(매설 인프라・터널・고가 등)가 가로지릅니다. 민간 건물은 지어지지 않습니다(공공시설은 건설할 수 있습니다).",
+    "crossingPathBody": "이 구획의 지하 또는 상공을 경로(매설 인프라·터널·고가 등)가 가로지릅니다. 민간 건물은 지어지지 않습니다(공공시설은 건설할 수 있습니다).",
     "restrictionOverride": "지구 규제를 개별적으로 재정의",
     "allowedBdMask": "건설 가능 건물",
     "limitCoverageRatio": "건폐율 상한",

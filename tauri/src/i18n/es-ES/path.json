@@ -1,6 +1,6 @@
 {
   "path": {
-    "titleWithId": "Vía n.º {{id}}",
+    "titleWithId": "Trazado n.º {{id}}",
     "titleInRoad": "{{road}} (tramo n.º {{id}})",
     "road": {
       "label": "Carretera",
@@ -27,22 +27,22 @@
     "airPollution": "Contaminación del aire",
     "saturationRatio": "{{label}}: {{percent}} % del nivel de saturación",
     "maxSpeed": "Límite de velocidad",
-    "trafficSettings": "Tránsito y velocidad",
+    "trafficSettings": "Tráfico y velocidad",
     "travelDirection": "Sentido de circulación",
     "citySpeedLimit": "Límite de velocidad de la ciudad",
-    "roadSpeedLimit": "Límite de velocidad de esta calle",
+    "roadSpeedLimit": "Límite de velocidad de esta vía",
     "roadSpeedLimitUnset": "Sin definir",
     "roadSpeedLimitHelp": "Déjalo en blanco para seguir el límite de velocidad de la ciudad. Los cambios se aplican automáticamente tras una breve pausa.",
     "speedLimitSign": "Límite de velocidad {{speed}}",
     "speedLimitSaving": "Aplicando…",
     "speedLimitSaved": "Aplicado",
     "speedLimitSaveFailed": "No se pudo aplicar",
-    "speedLimitInvalid": "Ingresa 0–{{max}}",
+    "speedLimitInvalid": "Introduce 0–{{max}}",
     "baseSpeed": "Velocidad de paso",
     "utilization": "Utilización",
     "streetParking": "Aparcamiento en la calle",
     "streetParkingUsage": "{{parked}} / {{capacity}} coches",
-    "trafficByVehicle": "Tránsito (por día)",
+    "trafficByVehicle": "Tráfico (por día)",
     "trafficUnitPerDay": "/día",
     "trafficAtLeast": "{{count}} o más",
     "vehicles": {
@@ -54,7 +54,7 @@
       "14": "Tren ligero",
       "20": "Metro",
       "21": "Trenes de pasajeros",
-      "22": "Trenes de carga",
+      "22": "Trenes de mercancías",
       "23": "Trenes de alta velocidad",
       "24": "Monorraíl"
     },
@@ -67,8 +67,8 @@
       "stopConstruction": "Suspender obra",
       "bulldoze": "Demoler",
       "cancelBulldoze": "Cancelar demolición",
-      "merge": "Unir con la vía contigua",
-      "split": "Dividir la vía",
+      "merge": "Unir con el trazado contiguo",
+      "split": "Dividir el trazado",
       "attachDeck": "Construir tablero inferior"
     },
     "attachDeck": {
@@ -84,9 +84,9 @@
       "sideBoth": "Ambos lados",
       "sideLeft": "Lado izquierdo",
       "sideRight": "Lado derecho",
-      "sideHint": "Izquierda y derecha se ven desde el inicio de la calle hacia su final.",
+      "sideHint": "Izquierda y derecha se ven desde el inicio de la vía hacia su final.",
       "noVariants": "No hay otros tipos disponibles.",
-      "unavailable": "Solo se pueden cambiar las vías activas.",
+      "unavailable": "Solo se pueden cambiar los trazados activos.",
       "confirm": "Iniciar conversión",
       "repairNotice": "Iniciar la conversión cancelará la reparación en curso.",
       "parcelNotice": "Al iniciar la obra se eliminarán {{removed}} parcelas municipales vacías y se recortarán {{shaved}} parcelas.",
@@ -99,14 +99,14 @@
       "alreadyInProgress": "La conversión a «{{target}}» ya está en curso. Para elegir otro tipo, cancela primero la obra actual desde el panel de detalles."
     },
     "topology": {
-      "mergeTitle": "Unión de vías",
-      "splitTitle": "División de vía",
-      "mergeHint": "Haz clic en la vía con la que deseas unir en la vista 3D. Solo pueden elegirse vías del mismo tipo que comparten un extremo sin otras vías conectadas ahí.",
-      "splitHint": "Haz clic en el punto de división en la vista 3D. El punto se coloca sobre el eje de la vía.",
+      "mergeTitle": "Unión de trazados",
+      "splitTitle": "División de trazado",
+      "mergeHint": "Haz clic en el trazado con el que deseas unir en la vista 3D. Solo pueden elegirse trazados del mismo tipo que comparten un extremo sin otros trazados conectados ahí.",
+      "splitHint": "Haz clic en el punto de división en la vista 3D. El punto se coloca sobre el eje del trazado.",
       "waitingSelection": "Esperando una selección en la vista 3D.",
       "checking": "Comprobando...",
       "submitting": "Ejecutando...",
-      "thisPath": "Esta vía",
+      "thisPath": "Este trazado",
       "mergedLength": "Longitud tras la unión",
       "beforeLength": "Longitud antes de dividir",
       "firstSegment": "Tras dividir (lado inicial)",
@@ -116,15 +116,15 @@
       "confirmSplit": "Dividir",
       "cancel": "Cancelar"
     },
-    "pendingWarning": "Esta calle está en proyecto. Ordena el inicio de la obra.",
+    "pendingWarning": "Esta vía está en proyecto. Ordena el inicio de la obra.",
     "alerts": {
       "constructionShortage": {
         "title": "Falta de servicios de construcción",
         "description": "El presupuesto de obra es insuficiente y los trabajos están retrasados."
       },
       "accident": {
-        "title": "¡Accidente de tránsito!",
-        "description": "Ocurrió un accidente de tránsito en la calle."
+        "title": "¡Accidente de tráfico!",
+        "description": "Ocurrió un accidente de tráfico en la vía."
       },
       "noStationHouse": {
         "title": "No hay edificio de estación",
@@ -139,7 +139,7 @@
   },
   "path_construction": {
     "lots": {
-      "title": "Parcelas junto a la calle al terminarla",
+      "title": "Parcelas junto a la vía al terminarla",
       "both": "Ambos lados",
       "left": "Lado izquierdo",
       "right": "Lado derecho",
@@ -161,15 +161,15 @@
       "divisionsSecond": "Divisiones del lado 2"
     },
     "layoutEmpty": "No hay tramos que se puedan construir. Cambia el área o la configuración.",
-    "gridHint": "Traza calles en cuadrícula. Haz clic izquierdo en un primer y un segundo punto para definir un lado, y en un tercer punto para extender el área en ángulo recto. El área se divide en partes iguales según el número de divisiones.",
+    "gridHint": "Traza vías en cuadrícula. Haz clic izquierdo en un primer y un segundo punto para definir un lado, y en un tercer punto para extender el área en ángulo recto. El área se divide en partes iguales según el número de divisiones.",
     "shapeError": "La forma contiene errores.",
-    "validationMaxSpan": "La distancia entre los nodos {{start}}–{{end}} es de {{distance}}m y supera el límite de {{limit}}m. Agrega un nodo intermedio o reduce la distancia.",
+    "validationMaxSpan": "La distancia entre los nodos {{start}}–{{end}} es de {{distance}}m y supera el límite de {{limit}}m. Añade un nodo intermedio o reduce la distancia.",
     "validationCurve": "Vía {{track}}: el radio es inferior al mínimo entre {{start}} y {{end}} m desde el inicio.",
     "validationGrade": "Vía {{track}}: la pendiente supera el máximo entre {{start}} y {{end}} m desde el inicio.",
     "validationPathCollision": "Los volúmenes de carreteras o vías se superponen. Revisa los volúmenes rojos.",
     "validationRiverCollision": "El trazado cruza un río al nivel del suelo. Ajusta la altura o la ruta.",
     "validationGradingSite": "Un trazado no puede atravesar una obra de movimiento de tierras, ni siquiera en elevado o bajo tierra. Evita la zona hasta que termine la obra.",
-    "validationSlum": "Una vía no puede atravesar un barrio marginal, ni siquiera elevada o subterránea. Trázala rodeándolo.",
+    "validationSlum": "Un trazado no puede atravesar un barrio marginal, ni siquiera elevado o subterráneo. Trázalo rodeándolo.",
     "railJunction": {
       "main_unfinished": "No se puede bifurcar desde una vía inconclusa o en reconstrucción, ni unirse a ella.",
       "reverse_merge": "Una vía existente no puede unirse a la mitad de una vía inconclusa.",
@@ -224,7 +224,7 @@
       "7": "Rutas de los transbordadores que opera la ciudad y de los buques de carga y de pasajeros que llegan desde fuera de la ciudad.",
       "11": "Transporta la electricidad generada en las centrales eléctricas hasta las subestaciones cercanas a los lugares de consumo.",
       "12": "Transporta el agua captada en las instalaciones de toma hasta las instalaciones de distribución cercanas a los lugares de consumo.",
-      "13": "Transporta el petróleo extraído en las plataformas petrolíferas hasta las terminales petroleras de la costa.",
+      "13": "Transporta el petróleo extraído en las plataformas petrolíferas hasta las terminales petrolíferas de la costa.",
       "20": "Edificios y pasarelas que se instalan en las estaciones."
     },
     "shape": "Forma",
@@ -242,8 +242,8 @@
     "noNodesYet": "Traza una vía",
     "costInfo": "Coste de construcción",
     "costRatioHelp": "Construir vías elevadas o subterráneas, o sobre terrenos complejos, aumenta el coste de la obra.",
-    "placedContinue": "Vía colocada. Coloca la siguiente vía.",
-    "stationHouseHint": "Traza la línea del edificio de estación. Los andenes que cruce la línea pertenecerán a esta estación. En ambos extremos de la línea se colocan los edificios y a lo largo de ella se tiende un puente de conexión. El edificio de estación no se ajusta a las vías ni a las calles existentes (solo se aplica el ajuste a la cuadrícula).",
+    "placedContinue": "Trazado colocado. Coloca el siguiente trazado.",
+    "stationHouseHint": "Traza la línea del edificio de estación. Los andenes que cruce la línea pertenecerán a esta estación. En ambos extremos de la línea se colocan los edificios y a lo largo de ella se tiende un puente de conexión. El edificio de estación no se ajusta a las vías ni a las vías férreas existentes (solo se aplica el ajuste a la cuadrícula).",
     "platformSide": "Lado del andén",
     "platformSideOutside": "Exterior",
     "platformSideInside": "Interior",
@@ -278,9 +278,9 @@
   "path_shape_editor": {
     "spanLabel": "Distancia entre nodos {{value}}m\nSupera el límite de {{limit}}m",
     "planTitle": "Forma en planta",
-    "hintInactive": "No hay ninguna vía en construcción",
+    "hintInactive": "No hay ningún trazado en construcción",
     "hintPlacing": "Haz clic derecho en la vista 3D para fijar la forma y luego edítala aquí",
-    "hintEditing": "Arrastrar: mover nodo/control  Clic en borde: agregar nodo  Clic derecho: eliminar nodo",
+    "hintEditing": "Arrastrar: mover nodo/control  Clic en borde: añadir nodo  Clic derecho: eliminar nodo",
     "hintStraight": "(modo recto: sin controles)",
     "fitView": "Ver todo",
     "minRadius": "Radio mín.",

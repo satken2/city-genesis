@@ -3017,7 +3017,7 @@
             "9": "Remélem, mindenki épségben megúszta a tüzet {{place}} épületében.",
             "10": "Amikor meghallottam, hogy {{place}} ég, rohantam ki az utcára.",
             "11": "Mióta {{place}} kigyulladt, lefekvés előtt háromszor ellenőrzöm a gázcsapot.",
-            "12": "Akkora lánggal égett {{place}}, hogy még az én ablakom is vörösen izzott.",
+            "12": "{{place}} akkora lánggal égett, hogy még az én ablakom is vörösen izzott.",
             "13": "Amikor {{place}} égett, egy örökkévalóságnak tűnt, mire odaértek a tűzoltók.",
             "14": "Leégett a közeli {{place}}, és egy hétig érezni lehetett a füstszagot.",
             "15": "A tűz {{place}} épületében engem is elgondolkodtatott. Megnéztem, merre menekülnék."
@@ -3039,7 +3039,7 @@
             "11": "A füstben elsőként a párnámat kaptam fel. Miért pont a párnát?",
             "12": "Leégett a házunk. Polgármester, nem tudnának gyorsabban jönni a tűzoltóautók?",
             "13": "A tűz miatt a lakásunk fele lakhatatlan lett. A biztosítás igenis fontos.",
-            "14": "Álmomban sem gondoltam volna, hogy pont {{home}} fog leégni.",
+            "14": "Hogy {{home}} egyszer leég, azt álmomban sem gondoltam volna.",
             "15": "Nem nálunk ütött ki a tűz, nálunk mégis minden csupa víz. Az oltóvíztől.",
             "16": "Legalább senki sem sérült meg. Ez az egyetlen vigasz."
           }
@@ -3128,55 +3128,55 @@
         },
         "opened": {
           "0": {
-            "0": "Nyílt egy új {{placeKind}} a közelben: {{place}}. Az avató egy dolog, a mindennapi gondjaink meg egy másik, polgármester.",
+            "0": "{{place}} ({{placeKind}}) megnyílt a közelben. Az avató egy dolog, a mindennapi gondjaink meg egy másik, polgármester.",
             "1": "{{place}} megnyílt? Engem úgysem érint.",
-            "2": "Már megint egy {{placeKind}}? Vannak ennél fontosabb dolgok is.",
+            "2": "{{placeKind}}? Már megint? Vannak ennél fontosabb dolgok is.",
             "3": "{{place}} megnyitása az én életemen semmit sem változtat.",
-            "4": "Egy új {{placeKind}} helyett előbb mást kéne rendbe hozni.",
+            "4": "Új létesítmény ({{placeKind}}) helyett előbb mást kéne rendbe hozni.",
             "5": "{{place}} építése iszonyú zajos volt. Csak erre emlékszem.",
             "6": "{{place}} a közelben. Úgyis csak több lesz az ember és a tumultus.",
-            "7": "Hallom, megnyílt {{place}}. Én átaludtam.",
-            "8": "Attól, hogy van egy új {{placeKind}}, nem lesz több pénz a tárcámban."
+            "7": "{{place}} megnyílt, úgy hallom. Én átaludtam.",
+            "8": "Új létesítmény ({{placeKind}})? Attól még nem lesz több pénz a tárcámban."
           },
           "1": {
-            "0": "A közelben megnyílt {{place}}. Csak ne legyen zajos.",
+            "0": "{{place}} megnyílt a közelben. Csak ne legyen zajos.",
             "1": "{{place}} megnyílt. Hát, majd meglátjuk.",
-            "2": "Remélem, az új {{placeKind}} nem megy csődbe egykettőre.",
+            "2": "Új létesítmény ({{placeKind}}) – remélem, nem megy csődbe egykettőre.",
             "3": "{{place}} miatt attól félek, hogy megnő a forgalom a házunk előtt.",
-            "4": "Egy {{placeKind}} a közelben. Nem rossz, de nem is várok tőle sokat.",
+            "4": "{{placeKind}} a közelben. Nem rossz, de nem is várok tőle sokat.",
             "5": "Tudom, hogy {{place}} megnyílt. Még nem jártam ott.",
-            "6": "Jó, hogy van {{place}}, csak épp kicsit messze esik tőlünk.",
+            "6": "{{place}} – jó, hogy megnyílt, csak épp kicsit messze esik tőlünk.",
             "7": "{{place}}: az ilyenről csak az elején beszél mindenki, nem?",
             "8": "{{place}} ({{placeKind}}) – ha munkahelyeket hoz, annak azért örülök."
           },
           "2": {
-            "0": "Nyílt a közelben egy {{placeKind}}: {{place}}.",
-            "1": "Úgy hallom, megnyílt {{place}}.",
+            "0": "Megnyílt a közelben: {{place}} ({{placeKind}}).",
+            "1": "Úgy hallom, {{place}} megnyílt.",
             "2": "Nyílt egy új hely: {{place}}.",
-            "3": "{{place}} – kíváncsi vagyok, milyen {{placeKind}} lesz.",
-            "4": "Megnyílt a közelben {{place}}, egyszer majd benézek.",
+            "3": "{{place}} ({{placeKind}}) – kíváncsi vagyok, milyen lesz.",
+            "4": "{{place}} megnyílt a közelben, egyszer majd benézek.",
             "5": "{{place}} észrevétlenül elkészült.",
-            "6": "Ha egy {{placeKind}} nyílik a közelben, a környék hangulata is megváltozik.",
+            "6": "{{placeKind}} a közelben – ilyenkor a környék hangulata is megváltozik.",
             "7": "{{place}} cégtábláját csak tegnap vettem észre.",
-            "8": "Nyílt egy új {{placeKind}}, eggyel több helyre sétálhatok."
+            "8": "Új létesítmény nyílt ({{placeKind}}), eggyel több helyre sétálhatok."
           },
           "3": {
-            "0": "Megnyílt a közelben {{place}}, sokkal kényelmesebb lett minden.",
+            "0": "{{place}} megnyílt a közelben, sokkal kényelmesebb lett minden.",
             "1": "{{place}} ({{placeKind}}) – nagyon jó.",
             "2": "Alig várom, hogy járhassak az új helyre: {{place}}.",
             "3": "Mióta {{place}} megnyílt, mintha világosabb lenne a környék.",
-            "4": "Megnyugtató, hogy van egy {{placeKind}} a közelben.",
+            "4": "{{placeKind}} a közelben – ez megnyugtató.",
             "5": "{{place}} miatt biztosan többen jönnek majd {{zone}} kerületbe.",
             "6": "{{place}} most a kedvenc beszédtémánk a szomszédokkal.",
             "7": "{{place}} megnyitásával mintha egy lépést előre lépett volna a város.",
             "8": "{{place}} megnyitásának az egész környék örül."
           },
           "4": {
-            "0": "Megnyílt a közelben {{place}}! Szuper!",
+            "0": "{{place}} megnyílt a közelben! Szuper!",
             "1": "{{place}} megnyitója miatt népünnepély van a környéken.",
-            "2": "Megnyílt egy {{placeKind}}, és {{zone}} kerület még élhetőbb lett.",
-            "3": "Kész {{place}}! A hónap legjobb híre!",
-            "4": "Egy {{placeKind}} a közelben! Polgármester, te aztán tudod, mi kell!",
+            "2": "Új létesítmény nyílt ({{placeKind}}), és {{zone}} kerület még élhetőbb lett.",
+            "3": "{{place}} elkészült! A hónap legjobb híre!",
+            "4": "{{placeKind}} a közelben! Polgármester, te aztán tudod, mi kell!",
             "5": "{{place}} megnyitóján muszáj volt emlékfotót csinálnom.",
             "6": "{{place}} megnyitásával eggyel több dologgal büszkélkedhet a környék.",
             "7": "{{place}} ({{placeKind}}) – minden nap örömmel megyek el előtte.",
@@ -4103,58 +4103,58 @@
         "opened": {
           "0": {
             "0": "{{place}} megnyílt, azt mondják, de úgyis hamar bezár.",
-            "1": "Már megint egy {{placeKind}}. Lenne ennél sokkal fontosabb is.",
+            "1": "{{placeKind}}, már megint. Lenne ennél sokkal fontosabb is.",
             "2": "{{place}} megnyílt? Úgyis messze lesz tőlem, mi?",
             "3": "{{place}} megnyitója? És ettől könnyebb lesz az életem?",
-            "4": "Egy újabb {{placeKind}} attól még nem változtatja meg a várost.",
+            "4": "{{placeKind}}: eggyel több lett. Ettől még nem változik meg a város.",
             "5": "{{place}} szalagátvágásán a polgármester elégedettnek tűnt.",
             "6": "{{place}} helyett előbb az utakat kellett volna rendbe hozni.",
             "7": "{{place}} ({{placeKind}})? Még a nevét se hallottam.",
             "8": "{{place}} hírére a szívem meg se rezdül."
           },
           "1": {
-            "0": "Nyílt egy {{placeKind}}: {{place}}. Nem várok tőle sokat.",
+            "0": "Megnyílt: {{place}} ({{placeKind}}). Nem várok tőle sokat.",
             "1": "{{place}} új, de nincs időm elmenni.",
             "2": "{{place}} megnyílt, úgy hallom. Majd egyszer talán megnézem.",
-            "3": "Egy új {{placeKind}}, megint nagyobb lesz a dugó.",
+            "3": "Új létesítmény ({{placeKind}}) – megint nagyobb lesz a dugó.",
             "4": "{{place}} hírét hallottam. Ennél jobban nem érdekel.",
             "5": "{{place}} ({{placeKind}}) – remélem, beválik.",
-            "6": "Csak most tudtam meg, hogy megnyílt {{place}}.",
+            "6": "Csak most tudtam meg, hogy {{place}} megnyílt.",
             "7": "{{place}} megnyílt, rendben, de lesz elég dolgozó?",
-            "8": "Hiába nyílt egy új {{placeKind}}, a mi környékünk ugyanolyan maradt."
+            "8": "Hiába nyílt új létesítmény ({{placeKind}}), a mi környékünk ugyanolyan maradt."
           },
           "2": {
-            "0": "A városban megnyílt egy {{placeKind}}: {{place}}.",
-            "1": "Úgy hallom, megnyílt {{place}}.",
+            "0": "A városban megnyílt: {{place}} ({{placeKind}}).",
+            "1": "Úgy hallom, {{place}} megnyílt.",
             "2": "{{place}} – legalább a nevét hallottam már.",
-            "3": "A hírekben láttam, hogy nyílt egy új {{placeKind}}.",
+            "3": "A hírekben láttam, hogy új létesítmény nyílt ({{placeKind}}).",
             "4": "{{place}} megnyílt, a város megint változott egy kicsit.",
             "5": "{{place}} – majd utánanézek, hol is van.",
-            "6": "A munkahelyen arról beszéltek, hogy nyílt egy új {{placeKind}}.",
+            "6": "A munkahelyen arról beszéltek, hogy új létesítmény nyílt ({{placeKind}}).",
             "7": "{{place}} megnyitója kint volt a városi hirdetőtáblán.",
-            "8": "Úgy tűnik, eggyel több {{placeKind}} van a városban."
+            "8": "{{placeKind}}: úgy tűnik, megint eggyel több van a városban."
           },
           "3": {
-            "0": "Megnyílt {{place}}, azt mondják. El akarok menni.",
-            "1": "Egy új {{placeKind}}, alig várom.",
-            "2": "Érezni, hogy fejlődik a város. Örülök, hogy megnyílt {{place}}.",
-            "3": "Ha nyílik egy új {{placeKind}}, élénkebb lesz a város.",
+            "0": "{{place}} megnyílt, azt mondják. El akarok menni.",
+            "1": "Új létesítmény ({{placeKind}}) – alig várom.",
+            "2": "Érezni, hogy fejlődik a város. Örülök, hogy {{place}} megnyílt.",
+            "3": "Új létesítmény ({{placeKind}}) – ilyenkor élénkebb lesz a város.",
             "4": "{{place}} megnyílt, talán több munkahely is lesz.",
             "5": "{{place}} ({{placeKind}}) – úgy tűnik, jó a híre.",
             "6": "Megint kényelmesebb lett egy kicsit a város. Köszönjük, {{place}}!",
             "7": "{{place}} megnyitására az egész város odafigyel.",
-            "8": "Az új {{placeKind}} szerintem kellett már a városnak."
+            "8": "Új létesítmény ({{placeKind}}) – szerintem kellett már a városnak."
           },
           "4": {
-            "0": "Megnyílt {{place}}! Egyre jobb lesz a város.",
+            "0": "{{place}} megnyílt! Egyre jobb lesz a város.",
             "1": "{{place}} ({{placeKind}}) – gratulálok a megnyitóhoz!",
             "2": "{{place}} megnyílt! {{city}} megint szintet lépett!",
             "3": "{{place}} ({{placeKind}}) – rögtön szóba hoztam a barátaimnak!",
             "4": "{{place}} megnyitása? Polgármester, ez igen!",
-            "5": "Egy új {{placeKind}}! Öröm látni, ahogy fejlődik a város.",
+            "5": "Új létesítmény ({{placeKind}})! Öröm látni, ahogy fejlődik a város.",
             "6": "{{place}} hírére önkéntelenül a levegőbe öklöztem.",
             "7": "{{place}} megnyitásával megint fényesebb lett {{city}} jövője.",
-            "8": "Megint egy új {{placeKind}} {{city}} városában! Csak így tovább!"
+            "8": "{{city}} városában megint új létesítmény nyílt ({{placeKind}})! Csak így tovább!"
           }
         },
         "closed": {
@@ -4162,8 +4162,8 @@
             "0": "{{place}} állítólag tönkrement. Nem ért ez a város a végére?",
             "1": "{{place}} ({{placeKind}}) bezárt. Vajon mi tűnik el legközelebb?",
             "2": "{{place}} is bezárt. Megint kialudt egy fény ebben a városban.",
-            "3": "Megint eltűnt egy {{placeKind}}. Lehet, hogy legközelebb az én munkahelyem jön.",
-            "4": "Hogy még {{place}} is eltűnik… Polgármester, mit csináltál eddig?",
+            "3": "Megint eltűnt egy létesítmény ({{placeKind}}). Lehet, hogy legközelebb az én munkahelyem jön.",
+            "4": "{{place}} is eltűnik? Polgármester, mit csináltál eddig?",
             "5": "Itt bezártak, ott bezártak. {{city}} a bezárások városa?",
             "6": "{{place}} helye úgyis üresen marad, igaz?",
             "7": "Ha már {{place}} is bezár, nagyon lehűlhetett a gazdaság.",
@@ -4174,7 +4174,7 @@
             "1": "Kár, hogy {{place}} megszűnik.",
             "2": "{{place}} bezárt, azt mondják. Ez azért kicsit sokk.",
             "3": "{{place}} megszűnt, igaz? Pedig szerettem.",
-            "4": "Ha egyre kevesebb {{placeKind}} marad, magányosabb lesz a város.",
+            "4": "{{placeKind}}: ha egyre kevesebb marad belőle, magányosabb lesz a város.",
             "5": "{{place}} bezárása miatt bajban van egy ismerősöm, aki ott dolgozott.",
             "6": "{{place}} megszűnt, megint kicsit kényelmetlenebb lesz minden.",
             "7": "Láttam, ahogy leszerelik {{place}} cégtábláját. Szomorú.",
@@ -4182,10 +4182,10 @@
           },
           "2": {
             "0": "{{place}} bezárt, úgy hallom.",
-            "1": "Úgy tűnik, megszűnt {{place}} ({{placeKind}}).",
-            "2": "Azt hallottam, bezárt {{place}}.",
+            "1": "Úgy tűnik, {{place}} ({{placeKind}}) megszűnt.",
+            "2": "Azt hallottam, {{place}} bezárt.",
             "3": "{{place}} – egyszer csak elcsendesedett.",
-            "4": "Úgy látszik, egy {{placeKind}} is könnyebben megszűnik, mint gondoltam.",
+            "4": "{{placeKind}} – úgy látszik, az ilyen is könnyebben megszűnik, mint gondoltam.",
             "5": "Vajon mi lesz {{place}} helyén?",
             "6": "{{place}} bezárt, úgy hallom. Ilyen időket élünk.",
             "7": "{{place}} mostanában nehezen boldogult, úgy tűnik.",
@@ -4198,7 +4198,7 @@
             "3": "Ha meg is szűnt, {{place}} emlékét megőrzöm.",
             "4": "Remélem, {{place}} egykori dolgozói hamar új munkát találnak.",
             "5": "{{place}}, köszönjük az eddigieket. Jó pihenést!",
-            "6": "Hol nyílik, hol bezár egy {{placeKind}}. Várjuk a következőt.",
+            "6": "{{placeKind}} – hol nyílik egy, hol bezár. Várjuk a következőt.",
             "7": "{{place}} bezárása talán valami új kezdete.",
             "8": "Ha {{place}} megszűnt, majd mások hajtanak helyette."
           },
@@ -4208,7 +4208,7 @@
             "2": "Mi kerül {{place}} helyére? Tippversenyt rendezünk a környéken!",
             "3": "{{place}} bezárt? {{city}} városában hamar lesz helyette más.",
             "4": "{{place}}, köszönjük ezt a sok évet! Drukkolunk a következő kihívásnál is!",
-            "5": "Ha be is zár egy {{placeKind}}, ebben a városban rengeteg jó dolog van még.",
+            "5": "Bezárt egy létesítmény ({{placeKind}})? Ebben a városban rengeteg jó dolog van még.",
             "6": "Szomorú a bezárás, de {{city}} lendületét semmi sem állítja meg!",
             "7": "{{place}} helyére bárcsak parkot csinálnának.",
             "8": "{{place}} emlékét a szívemben őrizve új kedvenc helyet keresek!"
@@ -4415,12 +4415,12 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Állítólag {{target}} készletei kb. {{remaining_epochs}} kör alatt kimerülnek. És aztán mi lesz?",
-            "1": "Azt beszélik, {{target}} hamarosan kimerül. Polgármester, van B terved?",
-            "2": "Úgy hallom, {{target}} körül annyit bányásztak, hogy egészen kopárak lettek a hegyek.",
-            "3": "Azt mondják, ilyen tempóban {{target}} nem sokáig bírja. Remélem, a munkahelyem nem vész oda vele.",
+            "0": "{{target}}: állítólag kb. {{remaining_epochs}} kör alatt kimerülnek a készletek. És aztán mi lesz?",
+            "1": "{{target}}: azt beszélik, hamarosan kimerül. Polgármester, van B terved?",
+            "2": "{{target}}: úgy hallom, annyit bányásztak, hogy egészen kopárak lettek a hegyek.",
+            "3": "{{target}}: azt mondják, ilyen tempóban nem sokáig bírja. Remélem, a munkahelyem nem vész oda vele.",
             "4": "Azt beszélik, fogynak a nyersanyagaink. Amit kiásnak, az elfogy. Ki gondolta volna?",
-            "5": "Azt mondják, {{target}} készletei megfogyatkoztak. Mit hagyunk a következő nemzedékre?"
+            "5": "{{target}}: azt mondják, megfogyatkoztak a készletek. Mit hagyunk a következő nemzedékre?"
           }
         },
         "facility_inoperative_labor": {
@@ -4485,12 +4485,12 @@
         },
         "resource_depleted": {
           "1": {
-            "0": "Úgy tűnik, {{target}} végleg kimerült. Elég csendes vége lett.",
-            "1": "Azt mondják, {{target}} már semmit nem ad. Mi lesz azokkal, akik ott dolgoztak?",
-            "2": "Úgy hallom, {{target}} kimerült. Ideje új megélhetésen gondolkodni.",
+            "0": "{{target}}: úgy tűnik, végleg kimerült. Elég csendes vége lett.",
+            "1": "{{target}}: azt mondják, már semmit nem ad. Mi lesz azokkal, akik ott dolgoztak?",
+            "2": "{{target}}: úgy hallom, kimerült. Ideje új megélhetésen gondolkodni.",
             "3": "Azt beszélik, elfogyott egy nyersanyag. Polgármester, importból húzzuk ki?",
-            "4": "Azt beszélik, {{target}} körül nagy csend lett.",
-            "5": "Azt mondják, {{target}} teljesen kiürült. Vigyázhattunk volna rá, amíg volt."
+            "4": "{{target}}: azt beszélik, nagy csend lett a környékén.",
+            "5": "{{target}}: azt mondják, teljesen kiürült. Vigyázhattunk volna rá, amíg volt."
           }
         },
         "facility_inoperative_high_skill": {

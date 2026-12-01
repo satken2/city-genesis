@@ -4,7 +4,7 @@
     "none": "(Sin etiqueta)",
     "createNew": "+ Nueva etiqueta…",
     "newPlaceholder": "Escribe un nombre de etiqueta",
-    "add": "Agregar",
+    "add": "Añadir",
     "cancel": "Cancelar",
     "saveFailed": "No se pudo guardar la etiqueta",
     "showObject": "Mostrar en la vista 3D",
@@ -12,7 +12,7 @@
   },
   "constructionProjects": {
     "all": "Todas",
-    "empty": "Aún no hay obras. Elige una etiqueta al colocar desde un panel de construcción, o añádela desde el panel de detalle de un edificio público o una calle planificados o en construcción, para ver las obras agrupadas por proyecto.",
+    "empty": "Aún no hay obras. Elige una etiqueta al colocar desde un panel de construcción, o añádela desde el panel de detalle de un edificio público o una vía planificados o en construcción, para ver las obras agrupadas por proyecto.",
     "loadFailed": "No se pudieron cargar los proyectos de construcción",
     "totalCost": "Coste estimado",
     "duration": "Tiempo restante",
@@ -29,7 +29,7 @@
     "showObject": "Mostrar en la vista 3D",
     "hideObject": "Ocultar en la vista 3D",
     "deleteTag": "Eliminar la etiqueta",
-    "confirmDeleteTag": "¿Eliminar la etiqueta «{{tag}}»? Se quitará de sus edificios y calles (las obras no se eliminan).",
+    "confirmDeleteTag": "¿Eliminar la etiqueta «{{tag}}»? Se quitará de sus edificios y vías (las obras no se eliminan).",
     "columns": {
       "name": "Objetivo",
       "status": "Estado",

@@ -420,7 +420,7 @@
         "title": "Undersök malmfyndigheten"
       },
       "step2": {
-        "description": "Bygg en ”Gruva” på den gula tomten ovanpå malmfyndigheten i sydost. Eftersom det här är en handledning hoppas byggtiden över.",
+        "description": "Bygg en ”Metallgruva” på den gula tomten ovanpå malmfyndigheten i sydost. Eftersom det här är en handledning hoppas byggtiden över.",
         "title": "Bygg en gruva"
       },
       "step3": {
@@ -473,14 +473,14 @@
     },
     "tourism": {
       "title": "Utveckla turismen",
-      "description": "Det saknas både hamn och boende för att ta emot resenärer till öns ruiner, och det finns ingen busslinje för turister. Bygg ett hotell vid ruinerna och ordna en busslinje dit från passagerarterminalen. När turisterna kommer kan du se hur många som tar bussen och hur mycket restaurangen vid ruinerna säljer för.",
+      "description": "Det saknas både hamn och boende för att ta emot resenärer till öns ruiner, och det finns ingen busslinje för turister. Bygg ett hotell vid ruinerna och ordna en busslinje dit från kryssningsterminalen. När turisterna kommer kan du se hur många som tar bussen och hur mycket restaurangen vid ruinerna säljer för.",
       "step1": {
         "description": "Bygg ett ”Turisthotell” på tomten med den gula markören väster om de antika ruinerna. Eftersom det här är en handledning hoppas byggtiden över.",
         "title": "Bygg ett hotell vid ruinerna"
       },
       "step2": {
         "description": "Det behövs en hamn för att ta emot turister. Bygg en ”Kryssningsterminal” på den markerade tomten i hamnen.",
-        "title": "Bygg en passagerarterminal"
+        "title": "Bygg en kryssningsterminal"
       },
       "step3": {
         "description": "Turisterna har inga egna bilar, så du behöver ordna kollektivtrafik. Välj ”Kollektivtrafik” → ”Ny linje” och välj ”Busslinje”. Placera hållplatser på vägarna vid de gula markörerna i ordningen hamnen → bostäderna → ruinerna → bostäderna, och klicka till sist på hållplatsen vid hamnen för att sluta slingan. Ställ in biljettpriset på 0 och målintervallet för avgångar på 1 minut och bekräfta.",
@@ -501,7 +501,7 @@
       "trade": "Den lokala livsmedelsfabriken vill gärna sälja sina varor även utomlands. Staden vill också kunna ta in varor den behöver från andra länder. Skeppa ut fabrikens livsmedel via hamnen och hämta de varor staden saknar med godståg från grannlandet.",
       "highway": "När staden växer blir det fler fordon som fraktar människor och varor. För att inte all genomfartstrafik ska hamna på de vanliga vägarna vill staden redan nu ordna en alternativ väg. Dra motorvägen över den lokala vägen och bygg på- och avfarter så att bilisterna kan ta sig till staden.",
       "mining": "Under den här ön finns värdefulla resurser. Men det finns inget sätt att frakta dem från berget till hamnen, så öns näringsliv kan inte dra nytta av rikedomen. Öppna en gruva i bergen och kör malmen med godståg till hamnen så att ön kan exportera den.",
-      "tourism": "Öborna önskar att fler fick se de antika ruinerna inne på ön. Men det finns varken hamn eller boende för resenärer, och ingen busslinje från hamnen in till staden. Bygg ett hotell vid ruinerna och ordna en busslinje dit från passagerarterminalen. När turisterna kommer kan du se hur många som tar bussen och hur mycket restaurangen vid ruinerna säljer för.",
+      "tourism": "Öborna önskar att fler fick se de antika ruinerna inne på ön. Men det finns varken hamn eller boende för resenärer, och ingen busslinje från hamnen in till staden. Bygg ett hotell vid ruinerna och ordna en busslinje dit från kryssningsterminalen. När turisterna kommer kan du se hur många som tar bussen och hur mycket restaurangen vid ruinerna säljer för.",
       "heading": "En vädjan till borgmästaren",
       "windowTitle": "Handledning",
       "marine": "Den här staden vid viken har ännu varken hamn eller oljeanläggningar. Fyll ut ett område i havet för en tankfartygskaj och led råolja från fältet under havsbotten till kajen för export. Bygg en hängbro över inloppet till bukten och ordna en färjeförbindelse mellan staden och ön."
@@ -532,7 +532,7 @@
       "step6": {
         "title": "Leta efter oljefältet under havsbotten",
         "description": "Nu ska du använda havets resurser. Innan du bygger en oljeterminal behöver du kontrollera att det finns ett oljefält under havsbotten i närheten. Tryck på ”Visning” i cockpiten för att öppna visningspanelen.",
-        "show": "Välj ”Naturresurser” bland flikarna i kolumnen och växla till ”Visa”. Nu syns ett oljefält som breder ut sig under vikens botten. Klicka på oljefältet vid den gula markören för att öppna detaljerna."
+        "show": "Välj ”Naturresurser” bland flikarna i kolumnen och växla till ”Synlig”. Nu syns ett oljefält som breder ut sig under vikens botten. Klicka på oljefältet vid den gula markören för att öppna detaljerna."
       },
       "step7": {
         "title": "Bygg oljeterminalen",
@@ -741,7 +741,7 @@
       },
       "tip44": {
         "title": "Avskuren från omvärlden",
-        "description": "Du kan bygga även på platser långt från vägar, men ju längre det är till vägen, desto sämre blir tillgängligheten. Fabriker och butiker får längre tid för att skaffa varor, och för bostäder blir pendling och inköp mer betungande. Bygg längs vägarna eller dra en väg ända fram till byggnaden."
+        "description": "Du kan bygga även på platser långt från vägar, men ju längre det är till vägen, desto sämre blir tillgängligheten. Fabriker och butiker behöver längre tid för att skaffa varor, och för bostäder blir pendling och inköp mer betungande. Bygg längs vägarna eller dra en väg ända fram till byggnaden."
       }
     }
   },

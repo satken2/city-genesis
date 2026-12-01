@@ -47,7 +47,7 @@
     "0": "其他",
     "1": "住宅",
     "2": "商業設施",
-    "3": "倉庫・工廠",
+    "3": "倉庫·工廠",
     "4": "辦公",
     "5": "農場"
   },
@@ -109,7 +109,7 @@
     "SCENARIO_OPTION_FIXED": "無法變更由場景固定的設定。",
     "SCENARIO_OPTION_INVALID": "開局設定的值不正確。",
     "HEIGHTMAP_INVALID": "無法匯入此高程檔案。請確認格式（灰階 PNG 或 .npy）與輸入值。",
-    "TERRAIN_LOCKED": "已有建設物的場景無法儲存標高・水面・河流",
+    "TERRAIN_LOCKED": "已有建設物的場景無法儲存標高·水面·河流",
     "TERRAIN_INVALID": "地形資料格式無效，無法儲存。",
     "TERRAIN_SIZE_MISMATCH": "無法變更地圖尺寸。",
     "RESOURCE_VALIDATION_ERROR": "輸入內容無效。請檢查設定。",

@@ -3,7 +3,7 @@
     "startButton": "Start",
     "controls": {
       "title": "Basic Controls",
-      "description": "Learn your goals as mayor and how to plan before advancing time. After exploring what the city’s information means, what each button does and how to move the camera, you will extend a road to create a new residential area and provide it with homes, electricity and water.",
+      "description": "Learn your goals as mayor and how to plan before advancing time. After learning what the on-screen information means, what each button does and how to move the camera, you will extend a road to create a new residential area and provide it with homes, electricity and water.",
       "step1": {
         "title": "Build a city as mayor",
         "role": "In City Genesis, you grow a city as its mayor. You plan roads and facilities, decide how land is used, set taxes and allocate money to public services. Your job is to create the conditions that support residents and businesses. Press “Next” to continue.",
@@ -13,11 +13,11 @@
       },
       "step2": {
         "title": "Read the city from the cockpit",
-        "tools": "The cockpit at the bottom of the screen helps you check the city and decide what to do next. “View” uses colors to help find shortages and problem areas. “Map” shows where places are across the city, helping you find your way as it grows.",
-        "tracking": "“Citizen list” lets you find residents by name and keeps residents you want to revisit. Add someone to tracking from their citizen details, then use this button to return to their information and commutes. Explore individual lives behind the citywide figures.",
+        "tools": "The cockpit at the bottom of the screen helps you check the city and decide what to do next. “View” uses colors to help find shortages and problem areas. “Map” shows the whole city at a glance, so you can find places quickly even as it grows.",
+        "tracking": "“Citizen list” lets you find residents by name and keeps residents you want to revisit. Add someone to tracking from their citizen details, then use this button to return to their information and commutes. Use it to look past the citywide numbers at individual lives.",
         "bulldozer": "“Bulldozer” removes empty parcels and cancels planned buildings and roads. Press the button, then click a target in the 3D view; press it again to leave the mode. To remove a completed building or road, open its details and choose demolition.",
         "services": "The lightning, water-drop and ship gauges show how much room your electricity, water and trade capacities have to grow. As they fill, demand or trade volume is approaching capacity. Click them to review public facilities and trade hubs, and check whether you need more facilities before expanding the city.",
-        "score": "“Score” summarizes how satisfied residents are with life in your city. Higher is better. Homes, jobs, healthcare and a pleasant living environment help improve it. If it falls, look for the difficulties residents are facing.",
+        "score": "“Score” summarizes how satisfied residents are with life in your city. Higher is better. Homes, jobs, healthcare and a pleasant living environment raise it. If it falls, look for the difficulties residents are facing.",
         "budget": "“Budget” shows next month’s expected expenses relative to last month’s income. When the gauge swings to the right, expenses exceed income. Conversely, when it swings to the left, you have money to spare. Check it before advancing time.",
         "budget_week": "“Budget” shows next week’s expected expenses relative to last week’s income. When the gauge swings to the right, expenses exceed income. Conversely, when it swings to the left, you have money to spare. Check it before advancing time.",
         "budgetChanges": "More construction, higher facility operation and faster construction increase the money needed and raise the budget gauge. Lower operation or slower construction can reduce expected costs. When tax revenue increases, the gauge goes down even if expenses stay the same.",
@@ -33,16 +33,16 @@
       "step3": {
         "title": "Change the view to find problems",
         "open": "Power shortages and traffic congestion can be hard to spot from the city’s appearance. Use “View” to show the information you need on the map. Press “View” in the cockpit to open the panel.",
-        "tabs": "The vertical tabs let you choose what to inspect, such as buildings, roads, parcels or districts. You can also hide unwanted objects when overlapping information makes the view hard to read. Press “Next” to explore the display options.",
-        "modes": "The buttons in each tab choose which information colors the objects. Find busy roads or troubled buildings and use them as clues for your next action. Click an object in the 3D view to inspect it further. Press “Next”."
+        "tabs": "The vertical tabs let you choose what to inspect, such as buildings, roads, parcels or districts. You can also hide unwanted objects when overlapping information makes the view hard to read. Press “Next” to see how the view options work.",
+        "modes": "The buttons in each tab choose which information colors the objects. Look for congested roads or problem buildings to decide what to fix next. Click an object in the 3D view to inspect it further. Press “Next”."
       },
       "step4": {
-        "title": "Discover your city-building tools",
-        "grading": "Let’s explore the buttons on the left from top to bottom. “Earthworks” levels slopes for building or reclaims land from the sea. It creates room for growth when you need more homes or workplaces but have too little usable land.",
+        "title": "Get to know your city-building tools",
+        "grading": "Let’s go through the buttons on the left from top to bottom. “Earthworks” levels slopes for building or reclaims land from the sea. It creates room for growth when you need more homes or workplaces but have too little usable land.",
         "road": "“Roads, Rail & Infrastructure” creates routes for people, goods, power and water. Connect homes and workplaces with roads, link distant places with rail, and connect facilities with power lines and pipes. These networks support travel, trade and utility supplies.",
         "land": "“Land Parcels” prepares sites for buildings. Empty land alone is not a building site. More homes and large facilities both need sites with enough room for them.",
         "landDevelopment": "Parcels provide space for city construction and for private homes and businesses to develop. Private buildings grow according to demand and district building rules. When you want more homes or jobs, check that enough vacant parcels are available.",
-        "district": "“District” lets you manage parts of the city with different priorities, such as a residential neighborhood or an industrial area. Each district can restrict the types of buildings allowed, giving the whole neighborhood a suitable direction for development.",
+        "district": "“District” lets you manage parts of the city with different priorities, such as a residential neighborhood or an industrial area. Each district can restrict the types of buildings allowed, so you can decide what kind of place each area becomes.",
         "districtRules": "District details let you choose which types of buildings are allowed. Use them according to the kind of city you want to grow, such as keeping factories out of a residential neighborhood. You can also compare population and living conditions between districts to decide where support is needed.",
         "construction": "“Construction” plans buildings the city needs. You can build homes, workplaces, hospitals, schools and power plants. Use it to provide more housing and jobs or fill gaps in healthcare, education, electricity and other services.",
         "transport": "“Public Transport” helps residents travel by bus or rail. You can set routes and stops, and adjust fares and service intervals. Linking homes with workplaces and schools helps reduce the burden of commuting.",
@@ -310,15 +310,15 @@
       },
       "step12": {
         "title": "Review railway construction",
-        "description": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Use curve-radius and grade feedback in future rail projects.",
-        "open": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Use curve-radius and grade feedback in future rail projects.",
-        "variant": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Use curve-radius and grade feedback in future rail projects.",
-        "start": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Use curve-radius and grade feedback in future rail projects.",
-        "end": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Use curve-radius and grade feedback in future rail projects.",
-        "confirm": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Use curve-radius and grade feedback in future rail projects.",
-        "town": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Use curve-radius and grade feedback in future rail projects.",
-        "new": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Use curve-radius and grade feedback in future rail projects.",
-        "east": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Use curve-radius and grade feedback in future rail projects."
+        "description": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Shaping a line while watching curve radius and grade works the same way for any railway you build later.",
+        "open": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Shaping a line while watching curve radius and grade works the same way for any railway you build later.",
+        "variant": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Shaping a line while watching curve radius and grade works the same way for any railway you build later.",
+        "start": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Shaping a line while watching curve radius and grade works the same way for any railway you build later.",
+        "end": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Shaping a line while watching curve radius and grade works the same way for any railway you build later.",
+        "confirm": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Shaping a line while watching curve radius and grade works the same way for any railway you build later.",
+        "town": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Shaping a line while watching curve radius and grade works the same way for any railway you build later.",
+        "new": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Shaping a line while watching curve radius and grade works the same way for any railway you build later.",
+        "east": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Shaping a line while watching curve radius and grade works the same way for any railway you build later."
       }
     },
     "complete": {
@@ -356,7 +356,7 @@
         "title": "Confirm food exports"
       },
       "step3": {
-        "description": "You now have a place to import and export by ship. Next, let's build a place to import and export goods by rail. Build an \"International Freight Station\" on the parcel with the yellow marker along the road. At the eastern border, there is a railway leading into the neighboring country and a border freight station.",
+        "description": "You now have a place to import and export by ship. Next, let's build a place to import and export goods by rail. Build an \"International Freight Depot\" on the parcel with the yellow marker along the road. At the eastern border, there is a railway leading into the neighboring country and a border freight station.",
         "title": "Build an international freight station"
       },
       "step4": {
@@ -370,14 +370,14 @@
       },
       "step6": {
         "title": "Build a Depot",
-        "description": "Build a \"Rail Depot\" on the parcel with the yellow marker along the track. Press \"Next\" and, since this is a tutorial, the construction period is skipped and the depot is completed."
+        "description": "Build a \"Rail Depot & Yard\" on the parcel with the yellow marker along the track. Press \"Next\" and, since this is a tutorial, the construction period is skipped and the depot is completed."
       },
       "step7": {
         "title": "Connect the Depot to the Main Line",
         "description": "Lay a siding from the connection terminal at the east end of the depot to the main line. Join the main line at a shallow angle heading east rather than at a right angle. When you're done, press \"Next\"."
       },
       "step8": {
-        "description": "Open \"Roads, Rail & Infrastructure\" on the icon panel and use \"Power Line\" under \"Electricity\" to connect the connection terminal of the solar power plant east of town to the depot's connection terminal.",
+        "description": "Open \"Roads, Rail & Infrastructure\" on the icon panel and use \"Power Transmission Line\" under \"Electricity\" to connect the connection terminal of the solar power plant east of town to the depot's connection terminal.",
         "title": "Supply power to the depot"
       },
       "step9": {
@@ -420,7 +420,7 @@
         "title": "Inspect the ore vein"
       },
       "step2": {
-        "description": "Build a Mine on the yellow plot over the southeastern ore vein. Since this is a tutorial, construction time is skipped.",
+        "description": "Build a Metal Mine on the yellow plot over the southeastern ore vein. Since this is a tutorial, construction time is skipped.",
         "title": "Build a mine"
       },
       "step3": {
@@ -605,7 +605,7 @@
       },
       "tip10": {
         "title": "A Little Breathing Room",
-        "description": "Closely packed buildings let a fire spread more easily to their neighbors. Alongside fire services, leaving space between buildings helps protect the city."
+        "description": "Closely packed buildings let a fire spread more easily to their neighbors. Besides fire services, leaving space between buildings keeps a fire from spreading."
       },
       "tip11": {
         "title": "Dig In",

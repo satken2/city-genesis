@@ -234,7 +234,7 @@
     "followTerrainDefault": "기본",
     "followTerrainFollow": "추종",
     "followTerrainNone": "비추종",
-    "followTerrainHelp": "비추종으로 하면 언덕에 걸리는 구간은 자동으로 절토・터널이 되고, 골짜기를 건너는 구간은 다리가 됩니다.",
+    "followTerrainHelp": "비추종으로 하면 언덕에 걸리는 구간은 자동으로 절토·터널이 되고, 골짜기를 건너는 구간은 다리가 됩니다.",
     "confirm": "확정",
     "confirming": "확정 중...",
     "confirmFailedUnknown": "도로 확정에 실패했습니다. 형상을 변경해 다시 시도하세요.",
@@ -259,7 +259,7 @@
       "dirForward": "순방향",
       "dirBackward": "역방향",
       "dirBoth": "양방향",
-      "builtInDoubleTrack": "이 선로는 1개의 경로로 상하행선(복선)을 나타냅니다. 양방향으로 통행하므로 선로 수・진행 방향・선로 간격은 설정할 수 없습니다."
+      "builtInDoubleTrack": "이 선로는 1개의 경로로 상하행선(복선)을 나타냅니다. 양방향으로 통행하므로 선로 수·진행 방향·선로 간격은 설정할 수 없습니다."
     },
     "openShapeEditor": "2D로 편집",
     "spec": {

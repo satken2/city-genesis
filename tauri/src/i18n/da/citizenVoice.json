@@ -3155,14 +3155,14 @@
             "2": "{{place}} er lige åbnet.",
             "3": "{{place}} ({{placeKind}}) – mon hvordan der er?",
             "4": "{{place}} er åbnet her i kvarteret, så jeg kigger forbi en dag.",
-            "5": "{{place}} blev færdig, før jeg havde set mig om.",
+            "5": "Byggeriet af {{place}} blev færdigt, før jeg havde set mig om.",
             "6": "Nyt i nærheden: {{placeKind}}. Sådan noget forandrer kvarteret.",
             "7": "I går lagde jeg mærke til skiltet ved {{place}} for første gang.",
             "8": "Nyt i nærheden: {{placeKind}}. Så har jeg fået en ny gåtur."
           },
           "3": {
             "0": "Nu hvor {{place}} ligger lige i nærheden, er det meget nemmere.",
-            "1": "{{place}} ({{placeKind}}) ser rigtig fint ud.",
+            "1": "{{place}} ({{placeKind}}) – det ser rigtig fint ud.",
             "2": "Jeg glæder mig til at komme i nye {{place}}.",
             "3": "Med {{place}} føles kvarteret lidt lysere.",
             "4": "Nu har vi det her i nærheden: {{placeKind}}. Det er betryggende.",
@@ -4106,7 +4106,7 @@
             "1": "{{placeKind}} igen. Der er da andre ting, vi har mere brug for.",
             "2": "{{place}} er åbnet, men det ligger sikkert langt fra mig alligevel.",
             "3": "{{place}} har åbnet? Bliver mit liv lettere af det?",
-            "4": "Et sted mere af typen {{placeKind}} forandrer ikke byen.",
+            "4": "Ét sted mere ({{placeKind}}) – det forandrer ikke byen.",
             "5": "Borgmesteren så godt tilfreds ud ved snoreklipningen på {{place}}.",
             "6": "Der er mange veje, der trænger til reparation, før man åbner {{place}}.",
             "7": "{{place}} ({{placeKind}})? Aldrig hørt om det.",
@@ -4132,7 +4132,7 @@
             "5": "{{place}} – jeg må finde ud af, hvor det ligger.",
             "6": "Der blev snakket om et nyt sted på arbejdet: {{placeKind}}.",
             "7": "Åbningen af {{place}} hang på byens opslagstavle.",
-            "8": "Så har vi fået et sted mere af typen {{placeKind}}."
+            "8": "Så har vi vist fået et sted mere: {{placeKind}}."
           },
           "3": {
             "0": "{{place}} har åbnet. Det vil jeg gerne prøve.",
@@ -4174,7 +4174,7 @@
             "1": "Ærgerligt, at {{place}} er væk.",
             "2": "Jeg hørte, at {{place}} er lukket. Det var lidt af et chok.",
             "3": "{{place}} er væk. Jeg var ellers så glad for det.",
-            "4": "Når der bliver færre steder af typen {{placeKind}}, bliver byen trist.",
+            "4": "Lukket: {{placeKind}}. Når den slags steder forsvinder, bliver byen trist.",
             "5": "{{place}} er lukket, og en, jeg kender, der arbejdede der, er i knibe.",
             "6": "{{place}} er væk, og så bliver det igen lidt mere besværligt.",
             "7": "Jeg så skiltet blive taget ned ved {{place}}. Jeg kommer til at savne det.",
@@ -4185,7 +4185,7 @@
             "1": "{{place}} ({{placeKind}}) er vist væk.",
             "2": "Jeg hørte, at {{place}} er lukket.",
             "3": "{{place}} er blevet helt stille, uden at jeg opdagede det.",
-            "4": "Selv et sted af typen {{placeKind}} kan forsvinde, før man ved af det.",
+            "4": "Lukket: {{placeKind}}. Den slags kan åbenbart forsvinde, før man ved af det.",
             "5": "Hvad mon der kommer på grunden efter {{place}}?",
             "6": "{{place}} skulle være lukket. Sådan er tiderne vel.",
             "7": "{{place}} havde det vist svært på det seneste.",
@@ -4198,7 +4198,7 @@
             "3": "Selv om det er væk, glemmer jeg aldrig {{place}}.",
             "4": "Jeg håber, dem, der arbejdede på {{place}}, snart finder nyt arbejde.",
             "5": "Tak for alt, {{place}}. Du har fortjent en pause.",
-            "6": "Steder af typen {{placeKind}} kommer og går. Lad os glæde os til det næste.",
+            "6": "Lukket: {{placeKind}}. Den slags kommer og går – lad os glæde os til det næste.",
             "7": "Lukningen af {{place}} kan være begyndelsen på noget nyt.",
             "8": "Nu hvor {{place}} er væk, skal de andre nok tage over."
           },
@@ -4416,11 +4416,11 @@
         "resource_runway": {
           "0": {
             "0": "{{target}} skulle være udtømt om cirka {{remaining_epochs}} runder. Hvad så?",
-            "1": "Rygtet siger, at {{target}} snart er opbrugt. Borgmester, har du en plan B?",
-            "2": "Jeg hører, at {{target}} næsten er tømt. Bakkerne ser helt ensomme ud nu.",
-            "3": "Folk siger, at {{target}} ikke holder længe i det her tempo. Håber ikke, mit job ryger med.",
+            "1": "{{target}} er snart opbrugt, siger rygtet. Borgmester, har du en plan B?",
+            "2": "{{target}} er næsten tømt, hører jeg. Bakkerne ser helt ensomme ud nu.",
+            "3": "{{target}} holder ikke længe i det her tempo, siger folk. Håber ikke, mit job ryger med.",
             "4": "Folk siger, at vores ressourcer slipper op. Når det først er gravet op, er det væk. Hvem skulle have troet det?",
-            "5": "De siger, at der ikke er meget tilbage af {{target}}. Hvad efterlader vi til de næste generationer?"
+            "5": "{{target}}: de siger, at der ikke er meget tilbage. Hvad efterlader vi til de næste generationer?"
           }
         },
         "facility_inoperative_labor": {
@@ -4486,11 +4486,11 @@
         "resource_depleted": {
           "1": {
             "0": "{{target}} skulle endelig være udtømt. Det sluttede uden det store brag.",
-            "1": "De siger, at {{target}} ikke har mere at give. Hvad sker der med dem, der arbejdede der?",
-            "2": "Jeg hørte, at {{target}} er tømt. Vi må hellere begynde at tænke på, hvad vi så skal leve af.",
+            "1": "{{target}} har ikke mere at give, siger de. Hvad sker der med dem, der arbejdede der?",
+            "2": "{{target}} er tømt, hørte jeg. Vi må hellere begynde at tænke på, hvad vi så skal leve af.",
             "3": "Rygtet siger, at en ressource er sluppet op. Borgmester, skal vi importere os ud af det?",
-            "4": "Folk siger, at der er blevet meget stille ved {{target}}.",
-            "5": "Folk siger, at der intet er tilbage af {{target}}. Vi skulle have passet på det, mens vi havde det."
+            "4": "{{target}}: folk siger, at der er blevet meget stille der.",
+            "5": "{{target}}: folk siger, at der intet er tilbage. Vi skulle have passet på det, mens vi havde det."
           }
         },
         "facility_inoperative_high_skill": {

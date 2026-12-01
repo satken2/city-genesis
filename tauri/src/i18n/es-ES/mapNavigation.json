@@ -13,7 +13,7 @@
     "noResults": "No se encontraron lugares",
     "mode": "Modo de viaje",
     "pedestrian": "A pie y transporte",
-    "automobile": "Auto",
+    "automobile": "Coche",
     "pickOrigin": "Elegir origen en el mapa",
     "pickDestination": "Elegir destino en el mapa",
     "swap": "Intercambiar",
@@ -26,7 +26,7 @@
     "mapPoint": "Punto en el mapa",
     "minutes": "Aprox. {{count}} min",
     "unnamed": "{{kind}} {{id}}",
-    "snapshot": "Estimación basada en la red de calles del cálculo de rutas #{{epoch}}. Las líneas punteadas indican tramos a pie y conexiones con las calles.",
+    "snapshot": "Estimación basada en la red viaria del cálculo de rutas #{{epoch}}. Las líneas punteadas indican tramos a pie y conexiones con las vías.",
     "busy": "La simulación está en curso. Los resultados se actualizarán al terminar.",
     "not_ready": "Aún no hay datos de rutas. Ejecuta una simulación en esta ciudad para verlas.",
     "unreachable": "No hay una ruta entre estos lugares.",
@@ -45,8 +45,8 @@
       "walk": "Caminar",
       "drive": "Conducir",
       "transit": "Transporte público",
-      "conveyor": "Transporte de pasajeros",
-      "access": "Conexión con la calle",
+      "conveyor": "Transporte de personas",
+      "access": "Conexión con la vía",
       "turn": "Giro en cruce"
     },
     "picking": {

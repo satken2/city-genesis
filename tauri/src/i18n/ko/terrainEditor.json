@@ -5,9 +5,9 @@
     "terrainTooLargeForGpu": "지형 그리드({{cols}}×{{rows}})가 GPU 텍스처 크기 한도({{max}})를 넘어 표시할 수 없습니다",
     "toolsTitle": "편집 도구",
     "scenarioHeading": "{{title}}의 지형",
-    "heightsLocked": "이 시나리오에는 건설물이 있어 표고・수면・강은 편집할 수 없습니다. 카메라・지표・기후는 편집할 수 있습니다.",
+    "heightsLocked": "이 시나리오에는 건설물이 있어 표고·수면·강은 편집할 수 없습니다. 카메라·지표·기후는 편집할 수 있습니다.",
     "lockReason": {
-      "PATHS_EXIST": "도로・선로 등이 있습니다",
+      "PATHS_EXIST": "도로·선로 등이 있습니다",
       "BUILDINGS_EXIST": "건물이 있습니다",
       "TERRAIN_MODIFIED": "정지 공사 등으로 지형이 바뀌었습니다",
       "RECLAIMED_LAND": "매립지가 있습니다"
@@ -131,7 +131,7 @@
     "riverComputePreview": "유로 계산",
     "riverListTitle": "생성된 강",
     "riverListEmpty": "생성된 강이 없습니다",
-    "riverDeleteHint": "삭제는 강 데이터(수면・저장 대상)만 대상으로 하며, 이미 굴착한 지형은 되돌리지 않습니다. 지형도 되돌리려면 Ctrl+Z를 사용하세요",
+    "riverDeleteHint": "삭제는 강 데이터(수면·저장 대상)만 대상으로 하며, 이미 굴착한 지형은 되돌리지 않습니다. 지형도 되돌리려면 Ctrl+Z를 사용하세요",
     "riverListItem": "강{{index}}: {{lengthKm}}km / 폭 {{minWidth}}〜{{maxWidth}}m",
     "riverStatusCarved": "굴착 완료",
     "riverStatusUncarved": "미굴착",
@@ -171,7 +171,7 @@
     "riverRouteHint": "시작점과 끝점을 유지하고 현재 경로 양쪽에서 낮은 지형을 찾습니다. 굴착 전에만 보정할 수 있습니다. 강폭은 기준값이며 지형에 따라 넓어지거나 좁아집니다.",
     "editMetadata": "메타데이터 편집",
     "saveErrors": {
-      "TERRAIN_LOCKED": "건설물이 있는 시나리오에서는 표고・수면・강을 저장할 수 없습니다",
+      "TERRAIN_LOCKED": "건설물이 있는 시나리오에서는 표고·수면·강을 저장할 수 없습니다",
       "TERRAIN_INVALID": "지형 데이터 형식이 올바르지 않아 저장할 수 없습니다.",
       "TERRAIN_SIZE_MISMATCH": "맵 크기는 변경할 수 없습니다.",
       "RESOURCE_VALIDATION_ERROR": "자원 범위 중 올바르지 않은 것(꼭짓점 3개 미만, 면적이 너무 작음 등)이 있어 저장할 수 없습니다.",

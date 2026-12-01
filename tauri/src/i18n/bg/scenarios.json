@@ -14,7 +14,7 @@
     "byAuthor": "Автор: {{author}}",
     "close": "Затвори",
     "uploadUnconfigured": "Не е зададено място за качване.",
-    "uploadConfirm": "Да се качи ли този сценарий в {{host}}?",
+    "uploadConfirm": "Да се качи ли този сценарий на сървъра {{host}}?",
     "tabScenarios": "Сценарии",
     "tabTerrains": "Импорт на релеф",
     "origin": {

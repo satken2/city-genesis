@@ -1936,7 +1936,7 @@
             "2": "Het tocht hier aan alle kanten. Hoeveel kamers heeft u eigenlijk thuis, burgemeester?",
             "3": "Het hele gezin woont in één kamer. Privacy, wat was dat ook alweer?",
             "4": "Het plafond is zo laag dat ik mijn hoofd stoot als ik opsta.",
-            "5": "Mijn {{homeKind}} lekt zo erg dat ik bij regen binnen een paraplu opzet.",
+            "5": "Mijn woning: {{homeKind}}. Het lekt er zo erg dat ik bij regen binnen een paraplu opzet.",
             "6": "Maar {{area}} m². Als ik het beddengoed uitleg, ligt het tot aan de voordeur.",
             "7": "{{perPerson}} m² per persoon. Als ik de koelkast opendoe, stoot hij tegen de voordeur.",
             "8": "Het lekt zo erg dat er binnen zeven pannen op de grond staan.",
@@ -1960,7 +1960,7 @@
             "0": "Het huis is redelijk ruim. De rommel kan ik helaas niet op de burgemeester afschuiven.",
             "1": "Ik woon op {{area}} m². Niet goed, niet slecht.",
             "2": "Elke dag denk ik: had ik maar één kamer meer.",
-            "3": "Mijn {{homeKind}}: als je eraan gewend bent, valt het best mee.",
+            "3": "Mijn woning: {{homeKind}}. Als je eraan gewend bent, valt het best mee.",
             "4": "{{perPerson}} m² per persoon. Niet ruim, niet krap.",
             "5": "Het huis is gewoon. Iets meer bergruimte zou fijn zijn.",
             "6": "{{area}} m² voelt ruim als ik opruim. Als ik ooit opruim.",
@@ -2398,7 +2398,7 @@
           },
           "1": {
             "0": "Het is zo druk op mijn werk dat ik amper tijd voor mezelf heb.",
-            "1": "Het werk bij mijn {{employerKind}} is lichamelijk zwaar.",
+            "1": "Mijn werkplek: {{employerKind}}. Lichamelijk flink zwaar werk.",
             "2": "{{freeHours}} uur vrije tijd per dag. Te weinig.",
             "3": "Zelfs op vrije dagen ben ik moe en lig ik alleen maar te slapen.",
             "4": "Zoveel overwerk dat mijn doordeweekse dagen alleen uit werk bestaan.",
@@ -2430,13 +2430,13 @@
             "6": "Fijne collega's, dus het werkt prettig.",
             "7": "Ik heb doordeweeks 's avonds tijd voor een film.",
             "8": "Ik heb nog energie om plannen te maken voor het weekend.",
-            "9": "Het werk bij mijn {{employerKind}} past wel bij me."
+            "9": "Mijn werkplek: {{employerKind}}. Het werk past wel bij me, geloof ik."
           },
           "4": {
             "0": "{{employer}} is de beste plek om te werken.",
             "1": "Ik geniet volop van werk én vrije tijd.",
             "2": "Zoveel vrije tijd dat ik er vijf hobby's bij heb genomen.",
-            "3": "Ik heb mijn roeping gevonden: werken bij mijn {{employerKind}}. Geweldig.",
+            "3": "Ik heb mijn roeping gevonden. Mijn werkplek ({{employerKind}}) is geweldig.",
             "4": "Maar liefst {{freeHours}} uur vrije tijd. Ik plan zorgvuldig wat uurtjes in om helemaal niets te doen.",
             "5": "Ik ben vroeg klaar met werken en heb elke middag een picknick.",
             "6": "Ik vind mijn werk zo leuk dat ik het op vrije dagen mis.",
@@ -2592,7 +2592,7 @@
             "6": "Ik begin de stof te snappen en nu wordt het leuk.",
             "7": "Sport en school gaan allebei goed.",
             "8": "De lessen zijn zo interessant dat de dag voorbijvliegt.",
-            "9": "Fijn dat mijn {{schoolKind}} zo goed uitgerust is."
+            "9": "Fijn dat mijn school ({{schoolKind}}) zo goed uitgerust is."
           },
           "4": {
             "0": "{{school}} is de beste school!",
@@ -3130,42 +3130,42 @@
           "0": {
             "0": "Dus {{place}} ({{placeKind}}) is hier in de buurt geopend. Dat feestje maakt mijn klachten over het leven hier niet ongedaan, burgemeester.",
             "1": "Of {{place}} nou opengaat of niet, mij maakt het toch niks uit.",
-            "2": "Alwéér een {{placeKind}}? Er is toch wel iets belangrijkers nodig.",
+            "2": "Alwéér zoiets: {{placeKind}}? Er is toch wel iets belangrijkers nodig.",
             "3": "Ook met {{place}} erbij verandert mijn leven geen steek.",
-            "4": "Er moet toch eerst van alles gerepareerd worden, voor er weer een {{placeKind}} bij komt.",
+            "4": "Weer iets nieuws: {{placeKind}}. Er moet toch eerst van alles gerepareerd worden?",
             "5": "De bouw van {{place}} maakte een hoop herrie. Dat is het enige wat me is bijgebleven.",
             "6": "{{place}} hier in de buurt. Dat betekent alleen maar meer mensen en meer drukte.",
             "7": "{{place}} schijnt geopend te zijn. Ik lag te slapen.",
-            "8": "Een {{placeKind}} erbij maakt mijn portemonnee niet voller."
+            "8": "Nieuw erbij: {{placeKind}}. Mijn portemonnee wordt er niet voller van."
           },
           "1": {
             "0": "{{place}} is hier in de buurt geopend. Als het maar niet te lawaaiig wordt.",
             "1": "{{place}} is open. Nou ja, eerst maar eens afwachten.",
-            "2": "Weer een {{placeKind}} erbij. Hopelijk gaat het niet meteen failliet.",
+            "2": "Nieuw erbij: {{placeKind}}. Hopelijk gaat dat niet meteen weer dicht.",
             "3": "Nu {{place}} er is, vrees ik voor meer auto's in onze straat.",
-            "4": "Een {{placeKind}} in de buurt. Niet slecht, maar ik verwacht er ook niet veel van.",
+            "4": "In de buurt: {{placeKind}}. Niet slecht, maar ik verwacht er ook niet veel van.",
             "5": "Ik weet dat {{place}} open is. Ik ben er nog niet geweest.",
             "6": "Fijn dat {{place}} er is, maar het ligt net te ver van ons huis.",
             "7": "{{place}}… zo'n plek waar iedereen het alleen in het begin over heeft.",
             "8": "{{place}} ({{placeKind}}): als er banen bij komen, ben ik er best blij mee."
           },
           "2": {
-            "0": "Er is hier in de buurt een {{placeKind}} geopend: {{place}}.",
+            "0": "Hier in de buurt is {{place}} ({{placeKind}}) geopend.",
             "1": "{{place}} schijnt open te zijn.",
             "2": "Er is opeens {{place}} bijgekomen.",
-            "3": "Wat voor {{placeKind}} zou {{place}} zijn? Ik ben benieuwd.",
+            "3": "{{place}} ({{placeKind}}): ik ben benieuwd wat dat voor iets is.",
             "4": "{{place}} is hier in de buurt geopend, dus ik ga binnenkort eens kijken.",
             "5": "{{place}} was ineens af, voor ik het wist.",
-            "6": "Met een {{placeKind}} vlakbij verandert de buurt ook een beetje.",
+            "6": "Nieuw vlakbij: {{placeKind}}. Zoiets verandert de buurt ook een beetje.",
             "7": "Gisteren zag ik pas voor het eerst het bord van {{place}}.",
-            "8": "Er is een {{placeKind}} bijgekomen, dus ik heb er een wandelroute bij."
+            "8": "Nieuw erbij: {{placeKind}}. Zo heb ik er een wandelroute bij."
           },
           "3": {
             "0": "Handig, nu {{place}} hier in de buurt zit.",
             "1": "{{place}} ({{placeKind}}) ziet er goed uit.",
             "2": "Ik verheug me er nu al op om naar {{place}} te gaan.",
             "3": "Sinds {{place}} er is, lijkt de buurt wat vrolijker.",
-            "4": "Een {{placeKind}} in de buurt geeft een gerust gevoel.",
+            "4": "In de buurt: {{placeKind}}. Dat geeft een gerust gevoel.",
             "5": "Dankzij {{place}} gaat {{zone}} vast meer mensen trekken.",
             "6": "{{place}} is het gesprek van de dag met de buren.",
             "7": "Met {{place}} erbij zet de stad weer een stapje vooruit.",
@@ -3174,9 +3174,9 @@
           "4": {
             "0": "{{place}} is hier in de buurt geopend! Geweldig!",
             "1": "Bij de opening van {{place}} was het feest in de hele buurt.",
-            "2": "Met een {{placeKind}} erbij is het in {{zone}} nog fijner wonen.",
+            "2": "Nieuw erbij: {{placeKind}}. In {{zone}} is het nog fijner wonen.",
             "3": "{{place}} is open! Het beste nieuws van de maand!",
-            "4": "Een {{placeKind}} in de buurt! Burgemeester, u snapt het!",
+            "4": "In de buurt: {{placeKind}}! Burgemeester, u snapt het!",
             "5": "Op de openingsdag van {{place}} heb ik meteen een foto gemaakt, voor het album.",
             "6": "Met {{place}} hebben we weer iets om over op te scheppen in de buurt.",
             "7": "Ik verheug me er elke dag op om langs {{place}} ({{placeKind}}) te lopen.",
@@ -4103,10 +4103,10 @@
         "opened": {
           "0": {
             "0": "{{place}} schijnt open te zijn, maar dat gaat vast zo weer dicht.",
-            "1": "Alwéér een {{placeKind}}. Er is toch wel iets anders nodig.",
+            "1": "Alwéér zoiets: {{placeKind}}. Er is toch wel iets anders nodig.",
             "2": "Ook al komt {{place}} er, het ligt vast weer ver van mijn huis.",
             "3": "{{place}} geopend? Wordt mijn leven daar makkelijker van?",
-            "4": "Eén {{placeKind}} erbij verandert de stad niet, hoor.",
+            "4": "Eentje erbij: {{placeKind}}. Daar verandert de stad niet van, hoor.",
             "5": "Bij het doorknippen van het lint bij {{place}} keek de burgemeester wel erg tevreden.",
             "6": "Er moeten eerst nog zat wegen gerepareerd worden, en dan pas {{place}}.",
             "7": "{{place}} ({{placeKind}})? Nooit van gehoord.",
@@ -4116,34 +4116,34 @@
             "0": "{{place}} ({{placeKind}}) schijnt geopend te zijn. Ik verwacht er niet veel van.",
             "1": "Naar {{place}} gaan? Daar heb ik geen tijd voor.",
             "2": "{{place}} is geopend, hoorde ik. Misschien ga ik er ooit eens kijken.",
-            "3": "Weer een {{placeKind}}, dus vast weer meer files.",
+            "3": "Weer iets nieuws: {{placeKind}}. Dus vast weer meer files.",
             "4": "Ik heb wel wat over {{place}} gehoord. Verder interesseert het me niet.",
             "5": "{{place}} ({{placeKind}}). Hopelijk loopt het goed.",
             "6": "Ik hoor nu pas dat {{place}} geopend is.",
             "7": "Mooi dat {{place}} open is, maar vinden ze wel genoeg personeel?",
-            "8": "Ook al komt er een {{placeKind}} bij, in onze buurt verandert er niks."
+            "8": "Nieuw: {{placeKind}}. Maar in onze buurt blijft alles bij het oude."
           },
           "2": {
-            "0": "Er is een {{placeKind}} in de stad geopend: {{place}}.",
+            "0": "In de stad is {{place}} ({{placeKind}}) geopend.",
             "1": "{{place}} schijnt geopend te zijn, hoor.",
             "2": "{{place}}… van naam ken ik het wel.",
-            "3": "Ik zag op het nieuws dat er een {{placeKind}} is geopend.",
+            "3": "Ik zag op het nieuws dat er iets nieuws is geopend: {{placeKind}}.",
             "4": "Met {{place}} erbij is de stad weer een beetje veranderd.",
             "5": "Waar {{place}} precies zit, ga ik binnenkort eens opzoeken.",
-            "6": "Op het werk ging het erover dat er een {{placeKind}} bij is gekomen.",
+            "6": "Op het werk ging het erover dat er iets nieuws bij is gekomen: {{placeKind}}.",
             "7": "De opening van {{place}} stond op het prikbord in de stad.",
-            "8": "Er is zo te zien weer een {{placeKind}} bijgekomen."
+            "8": "Er is zo te zien weer eentje bijgekomen: {{placeKind}}."
           },
           "3": {
             "0": "{{place}} is geopend, hoorde ik. Daar wil ik eens heen.",
-            "1": "Weer een {{placeKind}} erbij, daar verheug ik me op.",
+            "1": "Nieuw erbij: {{placeKind}}. Daar verheug ik me op.",
             "2": "De stad groeit, dat voel je. Fijn dat {{place}} er is.",
-            "3": "Met een {{placeKind}} erbij wordt de stad meteen levendiger.",
+            "3": "Nieuw erbij: {{placeKind}}. Zoiets maakt de stad meteen levendiger.",
             "4": "Met {{place}} komen er vast ook meer banen.",
             "5": "{{place}} ({{placeKind}}) schijnt een goede naam te hebben.",
             "6": "De stad is weer wat handiger geworden. Dank je, {{place}}.",
             "7": "De hele stad kijkt uit naar de opening van {{place}}.",
-            "8": "De stad had een {{placeKind}} erbij best nodig, vind ik."
+            "8": "Nieuw: {{placeKind}}. Dat had de stad best nodig, vind ik."
           },
           "4": {
             "0": "{{place}} is geopend! De stad wordt steeds mooier.",
@@ -4151,10 +4151,10 @@
             "2": "{{place}} is open! {{city}} wordt alleen maar geweldiger!",
             "3": "{{place}} ({{placeKind}})! Ik heb het er nu al over met mijn vrienden!",
             "4": "{{place}} geopend? Goed gedaan, burgemeester!",
-            "5": "Weer een {{placeKind}}! Leuk om de stad zo te zien groeien.",
+            "5": "Nieuw: {{placeKind}}! Leuk om de stad zo te zien groeien.",
             "6": "Toen ik het nieuws over {{place}} hoorde, balde ik spontaan mijn vuist.",
             "7": "Met de opening van {{place}} ziet de toekomst van {{city}} er weer zonniger uit.",
-            "8": "Alweer een {{placeKind}} in {{city}}! Meer, meer, meer!"
+            "8": "Alweer iets nieuws in {{city}}: {{placeKind}}! Meer, meer, meer!"
           }
         },
         "closed": {
@@ -4162,7 +4162,7 @@
             "0": "{{place}} schijnt failliet te zijn. Is het einde van deze stad in zicht?",
             "1": "{{place}} ({{placeKind}}) is dicht. Wat verdwijnt er nu weer?",
             "2": "Ook {{place}} is dicht. Er is weer een lichtje uitgegaan in deze stad.",
-            "3": "Weer een {{placeKind}} verdwenen. Misschien is mijn werk de volgende.",
+            "3": "Weer verdwenen: {{placeKind}}. Misschien is mijn werk de volgende.",
             "4": "Zelfs {{place}} is verdwenen. Burgemeester, wat heeft u al die tijd gedaan?",
             "5": "Hier dicht, daar dicht. Is {{city}} een stad van sluitingen?",
             "6": "Waar {{place}} stond, blijft het vast een braakliggend terrein.",
@@ -4174,7 +4174,7 @@
             "1": "Zonde dat {{place}} weg is.",
             "2": "Ik hoorde dat {{place}} dicht is. Dat was wel even schrikken.",
             "3": "{{place}} is er niet meer, hè. Ik vond het er zo fijn.",
-            "4": "Als er een {{placeKind}} verdwijnt, wordt de stad een stuk kaler.",
+            "4": "Eentje minder: {{placeKind}}. Zo wordt de stad wel een stuk kaler.",
             "5": "Een kennis die bij {{place}} werkte, zit door de sluiting nu in de problemen.",
             "6": "{{place}} is weg, en dat maakt het weer wat minder handig.",
             "7": "Ik zag dat het bord van {{place}} werd weggehaald. Ik ga het missen.",
@@ -4185,7 +4185,7 @@
             "1": "{{place}} ({{placeKind}}) is blijkbaar weg.",
             "2": "Ik hoorde dat {{place}} gesloten is.",
             "3": "Bij {{place}} is het opeens stil geworden.",
-            "4": "Zelfs een {{placeKind}} kan zomaar verdwijnen, hè.",
+            "4": "{{placeKind}}: zoiets kan dus zomaar verdwijnen, hè.",
             "5": "Wat zou er komen op de plek waar {{place}} stond?",
             "6": "{{place}} schijnt dicht te zijn. Het zal wel de tijdgeest zijn.",
             "7": "{{place}} had het de laatste tijd blijkbaar moeilijk.",
@@ -4198,7 +4198,7 @@
             "3": "Ook al is het weg, {{place}} vergeet ik nooit.",
             "4": "Ik hoop dat de mensen die bij {{place}} werkten snel ander werk vinden.",
             "5": "{{place}}, bedankt voor alles. Je hebt je rust verdiend.",
-            "6": "Zo gaat dat met een {{placeKind}}: de een gaat, de ander komt. Op naar de volgende.",
+            "6": "{{placeKind}}: zo gaat dat, de een gaat, de ander komt. Op naar de volgende.",
             "7": "De sluiting van {{place}} is misschien het begin van iets nieuws.",
             "8": "Nu {{place}} weg is, zetten de anderen vast een tandje bij."
           },
@@ -4208,7 +4208,7 @@
             "2": "Wat komt er op de plek van {{place}}? In de buurt wordt al druk gegokt!",
             "3": "{{place}} dicht? In {{city}} vind je zo iets nieuws.",
             "4": "{{place}}, bedankt voor al die jaren! Succes met wat er hierna komt!",
-            "5": "Ook al is er een {{placeKind}} dicht, er is in deze stad nog genoeg te beleven.",
+            "5": "Dicht: {{placeKind}}. Maar er is in deze stad nog genoeg te beleven.",
             "6": "Jammer van de sluiting, maar {{city}} is niet te stoppen!",
             "7": "Het zou mooi zijn als er op de plek van {{place}} een park kwam.",
             "8": "Met de herinneringen aan {{place}} in mijn hart ga ik op zoek naar een nieuw favoriet plekje!"
@@ -4415,12 +4415,12 @@
         },
         "resource_runway": {
           "0": {
-            "0": "{{target}} schijnt over zo'n {{remaining_epochs}} beurten uitgeput te zijn. En dan?",
-            "1": "Het gerucht gaat dat {{target}} bijna op is. Burgemeester, hebt u een plan B?",
-            "2": "Ik hoor dat er bij {{target}} bijna niks meer te halen valt. De heuvels zien er maar kaal uit.",
-            "3": "Ze zeggen dat {{target}} bij dit tempo niet lang meer meegaat. Als mijn baan maar niet meeverdwijnt.",
+            "0": "{{target}}: over zo'n {{remaining_epochs}} beurten schijnt er niks meer over te zijn. En dan?",
+            "1": "{{target}}: het gerucht gaat dat de voorraad bijna op is. Burgemeester, hebt u een plan B?",
+            "2": "{{target}}: ik hoor dat er bijna niks meer te halen valt. De heuvels zien er maar kaal uit.",
+            "3": "{{target}}: bij dit tempo gaat de voorraad niet lang meer mee, zeggen ze. Als mijn baan maar niet meeverdwijnt.",
             "4": "Ze zeggen dat onze grondstoffen opraken. Wat je opgraaft, is weg. Wie had dat gedacht?",
-            "5": "Er schijnt niet veel meer over te zijn bij {{target}}. Wat laten we eigenlijk na voor de volgende generatie?"
+            "5": "{{target}}: er schijnt niet veel meer over te zijn. Wat laten we eigenlijk na voor de volgende generatie?"
           }
         },
         "facility_inoperative_labor": {
@@ -4485,12 +4485,12 @@
         },
         "resource_depleted": {
           "1": {
-            "0": "{{target}} is eindelijk uitgeput, hoor ik. Dat was met een sisser afgelopen.",
-            "1": "Ze zeggen dat er bij {{target}} niks meer te halen is. Wat moet er van de mensen die daar werkten worden?",
-            "2": "Ik hoorde dat {{target}} is opgedroogd. We moeten maar eens nadenken over een nieuwe broodwinning.",
+            "0": "{{target}}: eindelijk uitgeput, hoor ik. Dat was met een sisser afgelopen.",
+            "1": "{{target}}: ze zeggen dat er niks meer te halen is. Wat moet er van de mensen die daar werkten worden?",
+            "2": "{{target}}: opgedroogd, hoorde ik. We moeten maar eens nadenken over een nieuwe broodwinning.",
             "3": "Het gerucht gaat dat er een grondstof op is. Burgemeester, gaan we ons hier met import doorheen slaan?",
-            "4": "Het is erg stil geworden bij {{target}}, zeggen ze.",
-            "5": "Er is niks meer over van {{target}}, zeggen ze. Hadden we er maar zuiniger op geweest toen het er nog was."
+            "4": "{{target}}: bij de winning is het erg stil geworden, zeggen ze.",
+            "5": "{{target}}: er is niks meer van over, zeggen ze. Waren we er maar zuiniger op geweest toen er nog wat was."
           }
         },
         "facility_inoperative_high_skill": {

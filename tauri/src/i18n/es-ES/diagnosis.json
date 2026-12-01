@@ -4,17 +4,17 @@
     "note": "Rastrea las causas del problema a partir del último resultado de simulación. Tras corregir, ejecuta el siguiente turno para actualizar.",
     "noProblem": {
       "title": "No se encontraron problemas",
-      "description": "No hay nada que informar sobre este agente por ahora."
+      "description": "No hay nada que informar sobre este agente económico por ahora."
     },
     "target": {
       "agent": "Instalación #{{id}}",
-      "path": "Vía #{{id}}",
+      "path": "Trazado #{{id}}",
       "node": "Empalme #{{id}}",
       "nodeAt": "Punto ({{x}}, {{z}})"
     },
     "nodes": {
       "agent_not_found": {
-        "title": "Agente no encontrado",
+        "title": "Agente económico no encontrado",
         "description": ""
       },
       "cycle": {
@@ -26,7 +26,7 @@
         "description": "La cadena de causas es demasiado larga. Diagnostica la instalación directamente."
       },
       "no_alert": {
-        "title": "Esta instalación no reporta problemas",
+        "title": "Esta instalación no informa de ningún problema",
         "description": "Su producción puede estar limitada solo por su tamaño u objetivo de utilización."
       },
       "facility_inactive": {
@@ -54,20 +54,20 @@
         "description": ""
       },
       "infra_no_terminal": {
-        "title": "Sin terminal de conexión",
-        "description": "Esta instalación no tiene nodo terminal para {{product_name}}."
+        "title": "Sin punto de conexión",
+        "description": "Esta instalación no tiene punto de conexión para {{product_name}}."
       },
       "infra_terminal_unconnected": {
-        "title": "Ninguna vía llega a la terminal de conexión",
+        "title": "Ningún trazado llega al punto de conexión",
         "description": ""
       },
       "infra_link_not_active": {
-        "title": "La vía de acometida aún no está activa",
-        "description": "{{count}} vía(s) que llegan a la terminal están en construcción o sin iniciar."
+        "title": "El trazado de acometida aún no está activo",
+        "description": "{{count}} trazado(s) que llegan al punto de conexión están en construcción o sin iniciar."
       },
       "infra_link_incompatible": {
-        "title": "La vía de acometida no transporta {{product_name}}",
-        "description": "La vía que llega a la terminal es de un tipo que no puede transportar este bien (p. ej., vía no electrificada)."
+        "title": "El trazado de acometida no transporta {{product_name}}",
+        "description": "El trazado que llega al punto de conexión es de un tipo que no puede transportar este bien (p. ej., vía férrea no electrificada)."
       },
       "infra_no_producer": {
         "title": "No hay productores de {{product_name}} en la ciudad",
@@ -86,8 +86,8 @@
         "description": "Los productores de {{product_name}} ({{producers}}) están en otra red. Las dos redes están cortadas o nunca se unieron."
       },
       "infra_link_under_construction": {
-        "title": "Hay una vía de enlace en construcción",
-        "description": "{{count}} vía(s) que se unirán a esta red están pendientes."
+        "title": "Hay un trazado de enlace en construcción",
+        "description": "{{count}} trazado(s) que se unirán a esta red están pendientes."
       },
       "infra_gap_detected": {
         "title": "La red está cortada aquí",
@@ -103,7 +103,7 @@
       },
       "infra_transmission_bottleneck": {
         "title": "Capacidad de la red saturada",
-        "description": "{{count}} vía(s) funcionan a plena capacidad."
+        "description": "{{count}} trazado(s) funcionan a plena capacidad."
       },
       "infra_unexplained": {
         "title": "La red parece en buen estado",
@@ -127,7 +127,7 @@
       },
       "high_skill_shortage": {
         "title": "No se consigue personal especializado",
-        "description": "No hay suficientes trabajadores altamente calificados; el plan de producción se reduce a lo que puede atender el personal disponible. El personal calificado se forma en la universidad: construye una y asigna sus cupos de admisión a la habilidad requerida."
+        "description": "No hay suficientes trabajadores altamente cualificados; el plan de producción se reduce a lo que puede atender el personal disponible. El personal cualificado se forma en la universidad: construye una y asigna sus plazas de admisión a la habilidad requerida."
       },
       "labor_shortage": {
         "title": "Faltan empleados",
@@ -154,12 +154,12 @@
         "description": "Paradas consecutivas del recorrido no están conectadas por vía o calle transitable en el sentido necesario. Reconstruye el tramo cortado o revisa el recorrido. Para retornar en vías de un solo sentido, retorna en una estación de una vía que admita ambos sentidos (como una doble vía de un solo trazado), o permite pasar a la vía opuesta uniendo las vías en un mismo nodo o tendiendo un cambio de vía, y coloca las paradas de regreso en los andenes del sentido opuesto."
       },
       "line_paused_no_underlay": {
-        "title": "La parada no tiene vía de apoyo",
+        "title": "La parada no tiene trazado de apoyo",
         "description": "La vía o calle sobre la que estaba la parada ya no existe."
       },
       "line_paused_train_too_long": {
         "title": "El tren es más largo que el tramo de la parada",
-        "description": "Reduce los coches por tren o prolonga el tramo donde está la parada (el andén de una estación, o un tramo de calle o de vía)."
+        "description": "Reduce los coches por tren o prolonga el tramo donde está la parada (el andén de una estación, o un tramo de vía o de vía férrea)."
       },
       "line_no_vehicle_product": {
         "title": "Este tipo de línea no tiene vehículo definido",
@@ -175,7 +175,7 @@
       },
       "transit_no_depot": {
         "title": "No hay cocheras de {{product_name}} en la ciudad",
-        "description": "Construye una cochera y conéctala a la red de circulación."
+        "description": "Construye unas cocheras y conéctalas a la red de circulación."
       },
       "transit_depots_inactive": {
         "title": "Las cocheras no están operando",
@@ -183,11 +183,11 @@
       },
       "transit_depots_unconnected": {
         "title": "Cocheras no conectadas a la red",
-        "description": "Ninguna de las {{count}} cocheras está enlazada a vía o calle. Para ferrocarril, tiende un ramal desde la línea principal hasta la terminal de la cochera."
+        "description": "Ninguna de las {{count}} cocheras está enlazada a vía o calle. Para ferrocarril, tiende un ramal desde la vía principal hasta el punto de conexión de las cocheras."
       },
       "transit_depot_other_network": {
         "title": "Las cocheras están en otra red",
-        "description": "{{count}} cochera(s) están conectadas a una red ferroviaria que no llega a esta línea. Enlaza las redes o construye una cochera en esta."
+        "description": "{{count}} cochera(s) están conectadas a una red ferroviaria que no llega a esta línea. Enlaza las redes o construye unas cocheras en esta."
       },
       "transit_vehicle_insufficient": {
         "title": "No se producen suficientes vehículos",

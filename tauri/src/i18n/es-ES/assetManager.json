@@ -2,9 +2,9 @@
   "assetManager": {
     "tabs": {
       "buildings": "Edificios",
-      "paths": "Vías",
+      "paths": "Trazados",
       "vehicles": "Vehículos",
-      "props": "Props"
+      "props": "Elementos decorativos"
     },
     "additional": "Modelos adicionales",
     "loading": "Cargando modelos desde la vista 3D…",

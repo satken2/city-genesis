@@ -16,7 +16,7 @@
         "tools": "Kokpit v dolní části obrazovky slouží k tomu, abyste měli přehled o stavu města a mohli se rozhodnout, co dál. V „Zobrazení“ najdete barevně odlišená místa, kde něco chybí nebo kde jsou problémy. „Mapa“ ukazuje polohu míst v celém městě a pomůže vám zorientovat se, i když se město rozroste.",
         "tracking": "„Seznam občanů“ slouží k vyhledání obyvatel podle jména a k pozdějšímu návratu k těm, jejichž život nebo dojíždění chcete sledovat. Když občana v jeho detailu přidáte ke sledování, otevřete odsud jeho údaje. Použijte ho, když chcete poznat životy jednotlivých lidí, které z čísel za celé město nevyčtete.",
         "bulldozer": "„Buldozer“ slouží k odstranění prázdných parcel a ke zrušení plánovaných budov a silnic. Stiskněte tlačítko, klikněte na cíl ve 3D zobrazení a po dokončení režim dalším stisknutím tlačítka vypněte. Dokončenou budovu nebo silnici odstraníte tak, že otevřete její detail a zvolíte zbourání.",
-        "services": "Ukazatele s bleskem, kapkou a lodí ukazují, kolik rezervy zbývá v kapacitě elektřiny, vody a zahraničního obchodu. Čím víc se plní, tím víc roste poptávka nebo objem obchodu a tím menší je rezerva. Kliknutím zobrazíte veřejná zařízení a obchodní centra. Než město rozšíříte, ověřte si, zda není třeba přidat další zařízení.",
+        "services": "Ukazatele s bleskem, kapkou a lodí ukazují, kolik rezervy zbývá v kapacitě elektřiny, vody a zahraničního obchodu. Čím víc se plní, tím víc roste poptávka nebo objem obchodu a tím menší je rezerva. Kliknutím zobrazíte veřejná zařízení a terminály pro dovoz a vývoz. Než město rozšíříte, ověřte si, zda není třeba přidat další zařízení.",
         "score": "„Skóre“ souhrnně vyjadřuje, jak spokojení jsou obyvatelé se životem ve vašem městě. Čím vyšší, tím lépe se ve městě žije. Ke zlepšení vede bydlení, práce, zdravotní péče a příjemné prostředí. Když skóre klesne, zjistěte, co obyvatele trápí.",
         "budget": "„Rozpočet“ ukazuje očekávané výdaje v příštím měsíci vzhledem k příjmům za minulý měsíc. Když ručička ukazuje doprava, výdaje převyšují příjmy. Když naopak ukazuje doleva, peníze vám zbývají. Před posunutím času ho zkontrolujte.",
         "budget_week": "„Rozpočet“ ukazuje očekávané výdaje v příštím týdnu vzhledem k příjmům za minulý týden. Když ručička ukazuje doprava, výdaje převyšují příjmy. Když naopak ukazuje doleva, peníze vám zbývají. Před posunutím času ho zkontrolujte.",
@@ -420,7 +420,7 @@
         "title": "Prohlédněte si ložisko rudy"
       },
       "step2": {
-        "description": "Na žluté parcele nad ložiskem rudy na jihovýchodě postavte „Důl“. V tutoriálu se doba výstavby přeskakuje.",
+        "description": "Na žluté parcele nad ložiskem rudy na jihovýchodě postavte „Rudný důl“. V tutoriálu se doba výstavby přeskakuje.",
         "title": "Postavte důl"
       },
       "step3": {

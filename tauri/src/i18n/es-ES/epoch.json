@@ -14,7 +14,7 @@
   "epochResult": {
     "epochCountSuffix": "({{count}} turnos ejecutados)",
     "sectionConstruction": "Estado de las obras",
-    "kindPath": "Calle",
+    "kindPath": "Vía",
     "kindBuilding": "Instalación",
     "kindProject": "Proyecto",
     "noItems": "Sin elementos",
@@ -47,7 +47,7 @@
     "statNutrition": "Cobertura nutricional",
     "statLeisure": "Ocio",
     "statFire": "Incendios",
-    "statTraffic": "Accidentes de tránsito",
+    "statTraffic": "Accidentes de tráfico",
     "statCrime": "Delitos",
     "questCompleted": "¡Alcanzado!",
     "questFailed": "Plazo vencido"

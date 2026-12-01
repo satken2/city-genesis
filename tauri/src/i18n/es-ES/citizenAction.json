@@ -16,7 +16,7 @@
       "message": "¿Expulsar a {{name}} de la ciudad?",
       "confirm": "Expulsar",
       "results": {
-        "0": "{{name}} empacó sus cosas y dejó la ciudad en silencio. Nadie fue a despedirse.",
+        "0": "{{name}} recogió sus cosas y dejó la ciudad en silencio. Nadie fue a despedirse.",
         "1": "{{name}} cruzó el límite de la ciudad gritando: «¡No vuelvo nunca más!».",
         "2": "Acompañamos amablemente a {{name}} hasta fuera de la ciudad. Le deseamos mucho éxito en otra parte."
       }

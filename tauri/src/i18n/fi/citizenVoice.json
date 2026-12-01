@@ -1936,7 +1936,7 @@
             "2": "Asun talossa, jossa vetää joka raosta. Montako huonetta pormestarin kotona on?",
             "3": "Koko perhe asuu yhdessä huoneessa. Mikä se yksityisyys olikaan?",
             "4": "Katto on niin matala, että lyön pääni aina, kun nousen seisomaan.",
-            "5": "Kotini on {{homeKind}}, ja sadepäivinä pidän sateenvarjoa sisälläkin.",
+            "5": "Kotini: {{homeKind}}. Sadepäivinä pidän sateenvarjoa sisälläkin.",
             "6": "Vain {{area}} m², joten kun patjat levitetään, niitä on eteiseen asti.",
             "7": "{{perPerson}} m² per henki. Kun avaan jääkaapin, se osuu ulko-oveen.",
             "8": "Katto vuotaa niin pahasti, että lattialla on rivissä seitsemän kattilaa.",
@@ -1960,7 +1960,7 @@
             "0": "Asunto on ihan sopivan kokoinen. Sotkua ei sitten voinutkaan pistää pormestarin piikkiin.",
             "1": "Asuntoni on {{area}} m². Ei hyvä eikä huono.",
             "2": "Joka päivä toivon, että olisi yksi huone lisää.",
-            "3": "Kotini on {{homeKind}}. Kun tottuu, ihan kelpo.",
+            "3": "Kotini: {{homeKind}}. Kun tottuu, ihan kelpo.",
             "4": "{{perPerson}} m² per henki. Ei tilava eikä ahdas.",
             "5": "Asunto on ihan tavallinen. Kunpa säilytystilaa olisi vähän enemmän.",
             "6": "{{area}} m² tuntuu tilavalta, kun siivoaa. Kunpa saisi siivottua.",
@@ -2398,7 +2398,7 @@
           },
           "1": {
             "0": "Työt pitävät kiireisenä, eikä omaa aikaa juuri ole.",
-            "1": "Työpaikkani on {{employerKind}}, ja työ on fyysisesti raskasta.",
+            "1": "Työpaikka: {{employerKind}}. Työ on fyysisesti raskasta.",
             "2": "Vapaa-aikaa on {{freeHours}} tuntia päivässä. Ei riitä.",
             "3": "Vapaapäivinäkin olen niin väsynyt, että vain nukun.",
             "4": "Ylitöitä on niin paljon, että arkipäivät ovat pelkkää työtä.",
@@ -2430,13 +2430,13 @@
             "6": "Työpaikan ilmapiiri on hyvä, ja töitä on mukava tehdä.",
             "7": "Arki-iltaisin ehtii katsoa elokuvan.",
             "8": "Viikonlopun suunnitelmiin riittää vielä virtaa.",
-            "9": "Työpaikkani on {{employerKind}}, ja työ tuntuu sopivan minulle."
+            "9": "Työpaikka: {{employerKind}}. Työ tuntuu sopivan minulle."
           },
           "4": {
             "0": "{{employer}} on loistava työpaikka.",
             "1": "Nautin täysillä sekä työstä että vapaa-ajasta.",
             "2": "Vapaa-aikaa on niin paljon, että sain viisi uutta harrastusta.",
-            "3": "Löysin kutsumukseni. Työpaikkani on {{employerKind}}, ja se on parasta.",
+            "3": "Löysin kutsumukseni. {{employerKind}} – ihan parasta.",
             "4": "Vapaa-aikaa on peräti {{freeHours}} tuntia. Suunnittelen huolella aikaa, jolloin en tee yhtään mitään.",
             "5": "Työt loppuvat aikaisin, ja iltapäivisin olen joka päivä piknikillä.",
             "6": "Työ on niin mukavaa, että vapaapäivinä tulee ikävä työpaikkaa.",
@@ -3130,20 +3130,20 @@
           "0": {
             "0": "Lähelle avattiin siis {{place}} ({{placeKind}}). Avajaiset eivät kumoa valituksiani, pormestari.",
             "1": "Vaikka {{place}} avattiin, ei se minua koske.",
-            "2": "Taasko {{placeKind}}? Kai tänne tarvittaisiin muutakin.",
+            "2": "{{placeKind}} – taasko? Kai tänne tarvittaisiin muutakin.",
             "3": "{{place}} avattiin, mutta minun elämäni ei muutu mihinkään.",
-            "4": "Uusi {{placeKind}}? Korjaisit ensin ne vanhat asiat.",
+            "4": "Uusi tulokas: {{placeKind}}. Korjaisit mieluummin ensin ne vanhat asiat.",
             "5": "{{place}} – muistan siitä vain rakennustyömaan metelin.",
             "6": "Lähelle tuli {{place}}. Lisää ihmisiä ja lisää tungosta, muuta ei.",
             "7": "Kuulemma {{place}} avattiin. Minä nukuin.",
-            "8": "Uusi {{placeKind}} ei lompakkoa täytä."
+            "8": "{{placeKind}} avattiin, mutta ei se lompakkoa täytä."
           },
           "1": {
             "0": "Lähelle avattiin {{place}}. Toivottavasti siitä ei tule meteliä.",
             "1": "{{place}} avasi ovensa. No, katsotaan.",
-            "2": "Uusi {{placeKind}}. Toivottavasti se ei mene heti nurin.",
+            "2": "Uusi tulokas: {{placeKind}}. Toivottavasti se ei mene heti nurin.",
             "3": "{{place}} avattiin, ja pelkään, että talon edessä alkaa ajaa entistä enemmän autoja.",
-            "4": "Lähelle tuli {{placeKind}}. Ei huono, mutta en odota paljoa.",
+            "4": "Uutta naapurissa: {{placeKind}}. Ei huono, mutta en odota paljoa.",
             "5": "Tiedän, että {{place}} avattiin. En ole käynyt.",
             "6": "Hyvä, että {{place}} avattiin, mutta se on meiltä vähän hankalan matkan päässä.",
             "7": "{{place}} on varmaan taas sellainen, josta puhutaan vain alkuun.",
@@ -3153,19 +3153,19 @@
             "0": "Lähelle avattiin {{place}} ({{placeKind}}).",
             "1": "Kuulemma {{place}} on avattu.",
             "2": "Huomasin, että {{place}} on avattu.",
-            "3": "{{place}} – millainenkohan {{placeKind}} se on?",
+            "3": "{{place}} ({{placeKind}}) – millainenkohan se on?",
             "4": "Lähelle avattiin {{place}}, joten käyn kurkkaamassa jossain vaiheessa.",
             "5": "{{place}} valmistui ihan huomaamatta.",
-            "6": "Kun lähelle tulee uusi {{placeKind}}, kaupungin ilmekin muuttuu.",
+            "6": "{{placeKind}} tuli lähelle, ja heti kaupungin ilmekin muuttuu.",
             "7": "Huomasin eilen ensimmäistä kertaa kyltin, jossa lukee {{place}}.",
-            "8": "Uusi {{placeKind}} toi kävelylenkille uuden reitin."
+            "8": "{{placeKind}} avattiin, ja kävelylenkille tuli uusi reitti."
           },
           "3": {
             "0": "Lähelle tuli {{place}}, ja arki helpottui.",
             "1": "{{place}} ({{placeKind}}) vaikuttaa mukavalta.",
             "2": "Uusi {{place}}! Odotan, että pääsen käymään.",
             "3": "Tuntuu, että naapurusto piristyi, kun {{place}} avattiin.",
-            "4": "On turvallinen olo, kun lähellä on {{placeKind}}.",
+            "4": "{{placeKind}} ihan lähellä – on turvallinen olo.",
             "5": "{{place}} houkuttelee varmasti väkeä kaupunginosaan {{zone}}.",
             "6": "Uusi {{place}} on naapureiden kanssa vakiopuheenaihe.",
             "7": "{{place}} valmistui, ja kaupunki otti askeleen eteenpäin.",
@@ -3174,9 +3174,9 @@
           "4": {
             "0": "Lähelle avattiin {{place}}! Mahtavaa!",
             "1": "{{place}} avattiin, ja naapurustossa on karnevaalitunnelma.",
-            "2": "Uusi {{placeKind}}, ja {{zone}} on entistäkin parempi paikka asua!",
+            "2": "{{placeKind}} avattiin, ja {{zone}} on entistäkin parempi paikka asua!",
             "3": "{{place}} on avattu! Kuukauden paras uutinen!",
-            "4": "Lähelle tuli {{placeKind}}! Pormestari, sinä tajuat!",
+            "4": "Uutta naapurissa: {{placeKind}}! Pormestari, sinä tajuat!",
             "5": "{{place}} avattiin, ja minun oli ihan pakko ottaa avajaispäivänä muistokuva.",
             "6": "{{place}} avattiin, ja naapurustolla on taas yksi ylpeydenaihe lisää.",
             "7": "{{place}} ({{placeKind}}) – sen ohi on ilo kävellä joka päivä.",
@@ -4103,10 +4103,10 @@
         "opened": {
           "0": {
             "0": "Kuulemma {{place}} avattiin, mutta menee se kuitenkin pian nurin.",
-            "1": "Taas {{placeKind}}. Eikö muuta tarvita?",
+            "1": "{{placeKind}} – taas. Eikö muuta tarvita?",
             "2": "Vaikka {{place}} avattiin, se on varmaan kaukana meiltä.",
             "3": "{{place}} avattiin? Helpottaako se minun elämääni?",
-            "4": "Yksi {{placeKind}} lisää ei kaupunkia muuta.",
+            "4": "{{placeKind}} – yksi lisää ei kaupunkia muuta.",
             "5": "{{place}} avattiin, ja pormestari näytti nauhaa leikatessaan kovin tyytyväiseltä.",
             "6": "Ennen kuin {{place}} rakennettiin, olisi ollut monta tietä korjattavana.",
             "7": "{{place}} ({{placeKind}})? En ole ikinä kuullutkaan.",
@@ -4116,34 +4116,34 @@
             "0": "Kuulemma {{place}} ({{placeKind}}) avattiin. En odota paljoa.",
             "1": "Uusi {{place}}, mutta minulla ei ole aikaa käydä.",
             "2": "Kuulemma {{place}} avattiin. No, ehkä käyn joskus katsomassa.",
-            "3": "Uusi {{placeKind}} – ja taas lisää ruuhkia.",
+            "3": "Uutta kaupungissa: {{placeKind}}. Ja taas lisää ruuhkia.",
             "4": "Olen kuullut, että {{place}} avattiin. Enempää se ei kiinnosta.",
             "5": "{{place}} ({{placeKind}}) – toivottavasti se pärjää.",
             "6": "Kuulin vasta nyt, että {{place}} on avattu.",
             "7": "Hyvä, että {{place}} avattiin, mutta saadaanko sinne työntekijöitä?",
-            "8": "Vaikka uusi {{placeKind}} avattiin, meidän naapurusto pysyy ennallaan."
+            "8": "{{placeKind}} avattiin, mutta meidän naapurusto pysyy ennallaan."
           },
           "2": {
             "0": "Kaupunkiin avattiin {{place}} ({{placeKind}}).",
             "1": "{{place}} on kuulemma avattu.",
             "2": "{{place}}… nimen olen kuullut, en muuta.",
-            "3": "Näin uutisista, että uusi {{placeKind}} on avattu.",
+            "3": "{{placeKind}} on avattu – näin sen uutisista.",
             "4": "{{place}} avattiin, ja kaupunki muuttui taas vähän.",
             "5": "{{place}} – pitää joskus selvittää, missä se on.",
-            "6": "Töissä puhuttiin siitä, että uusi {{placeKind}} on avattu.",
+            "6": "{{placeKind}} on avattu – siitä puhuttiin töissä.",
             "7": "Kaupungin ilmoitustaululla kerrottiin, että {{place}} on avattu.",
-            "8": "Näyttää siltä, että taas yksi {{placeKind}} tuli lisää."
+            "8": "{{placeKind}} – näyttää, että taas yksi tuli lisää."
           },
           "3": {
             "0": "{{place}} avattiin kuulemma. Haluaisin käydä.",
-            "1": "Uusi {{placeKind}}, kivaa.",
+            "1": "Uutta kaupungissa: {{placeKind}}. Kivaa!",
             "2": "Tuntuu, että kaupunki kasvaa. Ilahduttaa, että {{place}} avattiin.",
-            "3": "Kun uusi {{placeKind}} avataan, kaupunki vilkastuu.",
+            "3": "{{placeKind}} avautuu, ja heti kaupunki vilkastuu.",
             "4": "{{place}} avattiin, ja työpaikkojakin taitaa tulla lisää.",
             "5": "{{place}} ({{placeKind}}) näyttää saaneen hyvän maineen.",
             "6": "Kaupunki muuttui taas vähän kätevämmäksi. Kiitos, {{place}}.",
             "7": "Koko kaupunki seuraa, kun {{place}} avautuu.",
-            "8": "Uusi {{placeKind}} oli kyllä kaupungille tarpeen."
+            "8": "{{placeKind}} – juuri sitä kaupunki kaipasi."
           },
           "4": {
             "0": "{{place}} avattiin kuulemma! Kaupunki paranee kohisten.",
@@ -4151,10 +4151,10 @@
             "2": "{{place}} avattiin! {{city}} on taas entistä hienompi!",
             "3": "{{place}} ({{placeKind}}) – juttelen siitä jo ystävien kanssa!",
             "4": "{{place}} avattiin? Hyvin tehty, pormestari!",
-            "5": "Uusi {{placeKind}}! Kaupungin kasvun näkeminen ilahduttaa.",
+            "5": "Uusi tulokas: {{placeKind}}! Kaupungin kasvun näkeminen ilahduttaa.",
             "6": "Kun kuulin, että {{place}} avattiin, tuuletin ihan vaistomaisesti.",
             "7": "{{place}} avattiin, ja {{city}} näyttää taas entistä valoisammalta.",
-            "8": "Taas uusi {{placeKind}}, ja {{city}} vain paranee! Lisää näitä!"
+            "8": "{{placeKind}} – taas uusi, ja {{city}} vain paranee! Lisää näitä!"
           }
         },
         "closed": {
@@ -4162,7 +4162,7 @@
             "0": "Kuulemma {{place}} meni nurin. Onko tämä kaupunki loppu?",
             "1": "{{place}} ({{placeKind}}) suljettiin. Mikähän katoaa seuraavaksi?",
             "2": "Myös {{place}} suljettiin. Taas yksi valo sammui tästä kaupungista.",
-            "3": "Taas yksi {{placeKind}} katosi. Seuraavaksi ehkä minun työpaikkani.",
+            "3": "{{placeKind}} – taas yksi kadonnut. Seuraavaksi ehkä minun työpaikkani.",
             "4": "Jopa {{place}} katosi. Pormestari, mitä olet tehnyt?",
             "5": "Suljettu siellä, suljettu täällä. Onko {{city}} sulkemisten kaupunki?",
             "6": "Siihen kohtaan, jossa {{place}} oli, jää varmaan joutomaata.",
@@ -4174,7 +4174,7 @@
             "1": "Harmi, että {{place}} on poissa.",
             "2": "Kuulemma {{place}} suljettiin. Vähän järkytti.",
             "3": "{{place}} on siis poissa. Pidin siitä.",
-            "4": "Yksi {{placeKind}} vähemmän, ja kaupunki tuntuu tyhjemmältä.",
+            "4": "{{placeKind}} sulki ovensa – yksi vähemmän, ja kaupunki tuntuu tyhjemmältä.",
             "5": "{{place}} suljettiin, ja siellä työskennellyt tuttuni on pulassa.",
             "6": "{{place}} on poissa, ja arki muuttuu taas vähän hankalammaksi.",
             "7": "Näin, kun kyltti otettiin alas. {{place}}, tulee ikävä.",
@@ -4185,7 +4185,7 @@
             "1": "{{place}} ({{placeKind}}) taitaa olla poissa.",
             "2": "Kuulin, että {{place}} suljettiin.",
             "3": "{{place}} oli hiljentynyt ennen kuin huomasinkaan.",
-            "4": "Kyllä {{placeKind}} voi kadota yllättävän äkkiä.",
+            "4": "{{placeKind}} – sellaisetkin voivat kadota yllättävän äkkiä.",
             "5": "Mitähän paikalle tulee nyt, kun {{place}} on poissa?",
             "6": "Kuulemma {{place}} suljettiin. Sellaista aikaa kai elämme.",
             "7": "{{place}} taisi olla viime aikoina ahtaalla.",
@@ -4198,7 +4198,7 @@
             "3": "Vaikka {{place}} on poissa, en unohda sitä.",
             "4": "{{place}} suljettiin. Toivottavasti sen työntekijät löytävät pian uuden työn.",
             "5": "{{place}}, kiitos kaikesta. Olet levon ansainnut.",
-            "6": "Yksi {{placeKind}} väistyy, toinen tulee tilalle. Odotetaan seuraavaa.",
+            "6": "{{placeKind}} – yksi väistyy, toinen tulee tilalle. Odotetaan seuraavaa.",
             "7": "Kun {{place}} sulkee ovensa, se voi olla jonkin uuden alku.",
             "8": "{{place}} on poissa, mutta muut paikkaavat varmasti puutetta."
           },
@@ -4208,7 +4208,7 @@
             "2": "Mitä tulee tilalle, kun {{place}} on poissa? Naapurustossa on käynnissä arvauskisa!",
             "3": "{{place}} suljettiin? {{city}} löytää kyllä pian seuraavan.",
             "4": "{{place}}, kiitos pitkästä yhteisestä taipaleesta! Tsemppiä seuraavaan!",
-            "5": "Vaikka yksi {{placeKind}} sulki ovensa, tässä kaupungissa riittää hauskaa.",
+            "5": "{{placeKind}} sulki ovensa, mutta tässä kaupungissa riittää hauskaa.",
             "6": "Sulkeminen on haikeaa, mutta {{city}} ei hidastu!",
             "7": "Kun {{place}} on poissa, olisi ihanaa, jos paikalle tehtäisiin puisto.",
             "8": "{{place}} jää muistoihin, ja minä etsin uuden lempipaikan!"
@@ -4416,11 +4416,11 @@
         "resource_runway": {
           "0": {
             "0": "{{target}} ehtyy kuulemma noin {{remaining_epochs}} vuoron päästä. Mitä sitten?",
-            "1": "Huhutaan, että {{target}} on kohta tyhjä. Pormestari, onko varasuunnitelmaa?",
-            "2": "Kuulin, että {{target}} on kaivettu lähes tyhjiin. Kukkulat näyttävät nyt aika yksinäisiltä.",
-            "3": "Sanotaan, ettei {{target}} kestä kauan tällä tahdilla. Toivottavasti työpaikkani ei lähde samalla.",
+            "1": "{{target}} on huhujen mukaan kohta tyhjä. Pormestari, onko varasuunnitelmaa?",
+            "2": "{{target}} on kaivettu lähes tyhjiin, kuulin. Kukkulat näyttävät nyt aika yksinäisiltä.",
+            "3": "{{target}} ei kuulemma kestä kauan tällä tahdilla. Toivottavasti työpaikkani ei lähde samalla.",
             "4": "Puhutaan, että luonnonvarat ovat loppumassa. Kun sen kaivaa ylös, se on poissa. Kukapa olisi arvannut.",
-            "5": "Kohteessa {{target}} on kuulemma enää vähän jäljellä. Mitä jätämme seuraavalle sukupolvelle?"
+            "5": "{{target}}: kuulemma enää vähän jäljellä. Mitä jätämme seuraavalle sukupolvelle?"
           }
         },
         "facility_inoperative_labor": {
@@ -4486,11 +4486,11 @@
         "resource_depleted": {
           "1": {
             "0": "{{target}} on kuulemma vihdoin ehtynyt. Loppu tuli aika vähin äänin.",
-            "1": "Sanotaan, ettei {{target}} anna enää mitään. Mitähän siellä työskennelleille tapahtuu?",
-            "2": "Kuulin, että {{target}} on ehtynyt. Pitää alkaa miettiä seuraavaa elinkeinoa.",
+            "1": "{{target}} ei kuulemma anna enää mitään. Mitähän siellä työskennelleille tapahtuu?",
+            "2": "{{target}} on ehtynyt, kuulin. Pitää alkaa miettiä seuraavaa elinkeinoa.",
             "3": "Huhutaan, että jokin luonnonvara on loppunut. Pormestari, selvitäänkö tästä tuonnilla?",
-            "4": "Kohteessa {{target}} on kuulemma käynyt hyvin hiljaiseksi.",
-            "5": "Sanotaan, ettei {{target}} tarjoa enää mitään. Olisi pitänyt vaalia sitä, kun sitä vielä oli."
+            "4": "{{target}}: siellä on kuulemma käynyt hyvin hiljaiseksi.",
+            "5": "{{target}} ei kuulemma tarjoa enää mitään. Olisi pitänyt vaalia sitä, kun sitä vielä oli."
           }
         },
         "facility_inoperative_high_skill": {

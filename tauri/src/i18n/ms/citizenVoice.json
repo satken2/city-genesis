@@ -1936,7 +1936,7 @@
             "2": "Rumah saya berangin dari celah-celah dinding. Rumah Datuk Bandar ada berapa bilik?",
             "3": "Satu keluarga tinggal dalam satu bilik. Privasi tu apa, ya?",
             "4": "Siling rendah sangat, berdiri saja kepala terhantuk.",
-            "5": "Tinggal di {{homeKind}}, hari hujan saya buka payung dalam rumah.",
+            "5": "{{homeKind}} tempat saya tinggal ni, hari hujan saya buka payung dalam rumah.",
             "6": "Cuma {{area}} m². Hamparkan tilam saja dah sampai ke pintu depan.",
             "7": "Seorang {{perPerson}} m². Buka peti sejuk, terkena pintu depan.",
             "8": "Bocor teruk sangat, tujuh periuk saya susun dalam rumah.",
@@ -1960,7 +1960,7 @@
             "0": "Saiz rumah boleh tahan. Rupanya sepah dalam rumah tak boleh disalahkan pada Datuk Bandar.",
             "1": "Saya tinggal di rumah {{area}} m². Tak baik, tak teruk.",
             "2": "Hari-hari saya terfikir, kalaulah ada satu bilik lagi.",
-            "3": "Tinggal di {{homeKind}}, bila dah biasa, beginilah.",
+            "3": "{{homeKind}}: bila dah biasa tinggal di sini, beginilah.",
             "4": "Seorang {{perPerson}} m². Tak luas, tak sempit.",
             "5": "Rumah biasa saja. Kalau ada lebih ruang simpanan, bagus.",
             "6": "{{area}} m², kalau kemas rasa luas. Masalahnya, tak pernah kemas.",
@@ -2398,7 +2398,7 @@
           },
           "1": {
             "0": "Kerja sibuk, masa untuk diri sendiri hampir tiada.",
-            "1": "Kerja di {{employerKind}} memang memenatkan badan.",
+            "1": "{{employerKind}}: kerja di sini memang memenatkan badan.",
             "2": "Masa lapang sehari {{freeHours}} jam. Tak cukup.",
             "3": "Hari cuti pun penat, asyik tidur saja.",
             "4": "Banyak kerja lebih masa, hari bekerja hampir semuanya kerja.",
@@ -2430,13 +2430,13 @@
             "6": "Hubungan dengan rakan sekerja baik, senang nak bekerja.",
             "7": "Malam hari bekerja pun sempat tengok wayang.",
             "8": "Masih ada tenaga nak rancang aktiviti hujung minggu.",
-            "9": "Kerja di {{employerKind}} nampaknya kena dengan jiwa saya."
+            "9": "{{employerKind}}: kerja di sini nampaknya kena dengan jiwa saya."
           },
           "4": {
             "0": "{{employer}} memang tempat kerja terbaik.",
             "1": "Kerja dan bersuka ria, dua-dua saya nikmati sepenuhnya.",
             "2": "Masa lapang banyak, hobi saya bertambah lima.",
-            "3": "Saya dah jumpa kerjaya idaman. Kerja di {{employerKind}} memang terbaik.",
+            "3": "Saya dah jumpa kerjaya idaman. {{employerKind}}, memang terbaik.",
             "4": "Masa lapang sampai {{freeHours}} jam. Saya sedang rancang dengan teliti masa untuk tak buat apa-apa.",
             "5": "Kerja habis awal, setiap petang berkelah.",
             "6": "Seronok kerja, hari cuti pun rindu tempat kerja.",
@@ -2592,7 +2592,7 @@
             "6": "Bila dah faham pelajaran, belajar jadi seronok.",
             "7": "Kokurikulum dan pelajaran, dua-dua berjalan lancar.",
             "8": "Kelas menarik, sehari berlalu sekelip mata.",
-            "9": "Kemudahan di {{schoolKind}} saya lengkap, memang membantu."
+            "9": "{{schoolKind}} saya ni, kemudahannya lengkap, memang membantu."
           },
           "4": {
             "0": "{{school}} sekolah terbaik!",
@@ -3132,18 +3132,18 @@
             "1": "{{place}} dah dibuka? Bukan ada kena-mengena dengan saya pun.",
             "2": "{{placeKind}} lagi? Ada benda lain yang lebih perlu, kan?",
             "3": "{{place}} dah dibuka, tapi hidup saya tetap sama.",
-            "4": "Daripada {{placeKind}} baharu, ada banyak lagi yang perlu dibaiki dulu.",
+            "4": "{{placeKind}} baharu boleh tunggu. Ada banyak lagi yang perlu dibaiki dulu.",
             "5": "Pembinaan {{place}} bising betul. Itu saja yang saya ingat.",
             "6": "{{place}} dekat sini. Nanti makin ramai orang, makin sesak saja.",
             "7": "Katanya {{place}} dah dibuka. Masa tu saya tengah tidur.",
-            "8": "Ada {{placeKind}} baharu pun, duit dalam dompet tak bertambah."
+            "8": "{{placeKind}} baharu dibuka pun, duit dalam dompet tak bertambah."
           },
           "1": {
             "0": "{{place}} dah dibuka dekat sini. Harap tak jadi bising.",
             "1": "{{place}} dah dibuka. Kita tengok dulu.",
             "2": "{{placeKind}} baharu tu, harap tak cepat tutup.",
             "3": "Dengan adanya {{place}}, saya risau kereta di jalan depan rumah bertambah.",
-            "4": "Ada {{placeKind}} dekat sini. Tak teruk, tapi tak berharap sangat.",
+            "4": "{{placeKind}} dekat sini. Tak teruk, tapi tak berharap sangat.",
             "5": "{{place}}? Saya tahu dah dibuka. Belum pergi lagi.",
             "6": "Bagus juga ada {{place}}, tapi agak jauh dari rumah saya.",
             "7": "{{place}} yang baharu tu, orang heboh awal-awal saja, kan?",
@@ -3153,19 +3153,19 @@
             "0": "{{place}} ({{placeKind}}) baru dibuka dekat sini.",
             "1": "Katanya {{place}} dah dibuka.",
             "2": "Ada {{place}} baharu rupanya.",
-            "3": "{{place}} tu {{placeKind}} macam mana agaknya, ya?",
+            "3": "{{placeKind}} yang bernama {{place}} tu macam mana agaknya, ya?",
             "4": "{{place}} dah dibuka dekat sini, nanti saya nak singgah.",
             "5": "Tak sedar pun {{place}} dah siap.",
-            "6": "Bila ada {{placeKind}} dekat sini, suasana kawasan pun berubah.",
+            "6": "{{placeKind}} ada dekat sini, suasana kawasan pun berubah.",
             "7": "Baru semalam saya perasan papan tanda {{place}}.",
-            "8": "Ada {{placeKind}} baharu, laluan saya bersiar-siar pun bertambah satu."
+            "8": "{{placeKind}} baharu dibuka, laluan saya bersiar-siar pun bertambah satu."
           },
           "3": {
             "0": "{{place}} dah dibuka dekat sini. Lebih senang sekarang.",
             "1": "{{place}} ({{placeKind}}) nampak bagus.",
             "2": "{{place}} yang baharu, tak sabar nak selalu ke sana.",
             "3": "Sejak {{place}} dibuka, kawasan ni rasa lebih ceria.",
-            "4": "Ada {{placeKind}} dekat-dekat sini memang melegakan.",
+            "4": "{{placeKind}} ada dekat-dekat sini, memang melegakan.",
             "5": "Terima kasih kepada {{place}}, nampaknya ramai orang akan datang ke {{zone}}.",
             "6": "{{place}} yang baharu jadi bahan bual dengan jiran-jiran.",
             "7": "Dengan adanya {{place}}, bandar ni rasa selangkah ke depan.",
@@ -3174,9 +3174,9 @@
           "4": {
             "0": "{{place}} dah dibuka dekat sini! Terbaik!",
             "1": "Pembukaan {{place}} buat seluruh kawasan meriah macam pesta.",
-            "2": "Ada {{placeKind}} baharu, {{zone}} makin selesa didiami.",
+            "2": "{{placeKind}} baharu dah ada, {{zone}} makin selesa didiami.",
             "3": "{{place}} dah dibuka! Berita paling best bulan ni!",
-            "4": "Ada {{placeKind}} dekat sini! Datuk Bandar memang faham kami!",
+            "4": "{{placeKind}} dekat sini! Datuk Bandar memang faham kami!",
             "5": "Hari pembukaan {{place}}, saya sampai ambil gambar kenangan.",
             "6": "Dengan {{place}}, bertambah lagi satu kebanggaan kawasan kami.",
             "7": "{{place}} ({{placeKind}}), setiap hari seronok lalu depannya.",
@@ -4106,7 +4106,7 @@
             "1": "{{placeKind}} lagi. Ada benda lain yang lebih perlu, kan?",
             "2": "{{place}} dah dibuka pun, mesti jauh dari rumah saya, kan?",
             "3": "{{place}} dibuka? Hidup saya jadi senang ke dengan itu?",
-            "4": "Tambah satu {{placeKind}} saja, bandar takkan berubah.",
+            "4": "{{placeKind}} tambah satu saja, bandar takkan berubah.",
             "5": "Majlis potong reben {{place}}, Datuk Bandar nampak puas hati betul.",
             "6": "Sebelum buka {{place}}, banyak jalan yang perlu dibaiki dulu.",
             "7": "{{place}} ({{placeKind}})? Tak pernah dengar pun nama tu.",
@@ -4121,24 +4121,24 @@
             "5": "{{place}} ({{placeKind}}), harap berjaya.",
             "6": "Baru sekarang saya tahu {{place}} dah dibuka.",
             "7": "Bagus {{place}} dah dibuka, tapi cukup ke pekerjanya?",
-            "8": "Ada {{placeKind}} baharu pun, kawasan saya tetap sama."
+            "8": "{{placeKind}} baharu boleh dibuka, tapi kawasan saya tetap sama."
           },
           "2": {
             "0": "Katanya {{place}} ({{placeKind}}) dah dibuka di bandar.",
             "1": "Dengarnya {{place}} dah dibuka.",
             "2": "{{place}}, namanya saja yang pernah saya dengar.",
-            "3": "Saya tengok dalam berita, ada {{placeKind}} baharu dibuka.",
+            "3": "{{placeKind}} baharu dah dibuka, saya tengok dalam berita.",
             "4": "Dengan adanya {{place}}, bandar berubah sikit lagi.",
             "5": "{{place}} tu di mana, ya? Nanti saya cari.",
-            "6": "Di tempat kerja, orang bercerita pasal {{placeKind}} baharu.",
+            "6": "{{placeKind}} baharu jadi bahan cerita orang di tempat kerja.",
             "7": "Pembukaan {{place}} ada ditampal di papan kenyataan bandar.",
-            "8": "Nampaknya bertambah lagi satu {{placeKind}}."
+            "8": "{{placeKind}} nampaknya bertambah satu lagi."
           },
           "3": {
             "0": "Katanya {{place}} dah dibuka. Teringin nak pergi.",
             "1": "{{placeKind}} baharu, tak sabar rasanya.",
             "2": "Rasa macam bandar ni sedang membesar. Gembira {{place}} dah dibuka.",
-            "3": "Bila ada {{placeKind}} baharu, bandar jadi lebih bertenaga.",
+            "3": "{{placeKind}} baharu dibuka, bandar jadi lebih bertenaga.",
             "4": "Dengan adanya {{place}}, peluang kerja pun mesti bertambah.",
             "5": "{{place}} ({{placeKind}}), nampaknya mendapat sambutan baik.",
             "6": "Bandar dah jadi lebih senang lagi. Terima kasih, {{place}}.",
@@ -4162,7 +4162,7 @@
             "0": "Katanya {{place}} dah tutup. Bandar ni dah tamat riwayat ke?",
             "1": "{{place}} ({{placeKind}}) ditutup. Lepas ni mana pula yang hilang?",
             "2": "{{place}} pun ditutup. Satu lagi cahaya di bandar ni padam.",
-            "3": "Satu lagi {{placeKind}} hilang. Lepas ni mungkin tempat kerja saya.",
+            "3": "{{placeKind}} hilang lagi satu. Lepas ni mungkin tempat kerja saya.",
             "4": "Sampai {{place}} pun hilang? Datuk Bandar buat apa selama ni?",
             "5": "Sana tutup, sini tutup. {{city}} ni bandar yang tutup ke?",
             "6": "Tapak bekas {{place}} tu, mesti dibiarkan kosong, kan?",
@@ -4174,7 +4174,7 @@
             "1": "{{place}} dah tiada? Sayangnya.",
             "2": "Katanya {{place}} dah tutup. Terkejut juga.",
             "3": "{{place}} dah tiada, ya. Padahal saya suka tempat tu.",
-            "4": "Bila {{placeKind}} berkurang, bandar jadi sunyi.",
+            "4": "{{placeKind}} berkurang, bandar jadi sunyi.",
             "5": "{{place}} ditutup, kenalan saya yang kerja di situ susah sekarang.",
             "6": "{{place}} dah tiada, jadi kurang senang sikit lagi.",
             "7": "Saya nampak papan tanda {{place}} diturunkan. Sedih.",
@@ -4415,12 +4415,12 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Katanya {{target}} akan habis dikorek dalam lebih kurang {{remaining_epochs}} giliran. Lepas tu macam mana?",
-            "1": "Khabarnya {{target}} hampir kering. Datuk Bandar, dah ada pelan B?",
-            "2": "Saya dengar {{target}} dah hampir habis diambil. Bukit-bukau pun nampak sunyi.",
-            "3": "Katanya {{target}} tak tahan lama kalau begini. Harap kerja saya tak hilang sekali.",
+            "0": "{{target}} katanya akan habis dikorek dalam lebih kurang {{remaining_epochs}} giliran. Lepas tu macam mana?",
+            "1": "{{target}} khabarnya hampir kering. Datuk Bandar, dah ada pelan B?",
+            "2": "{{target}} dah terlalu banyak dikorek, saya dengar. Bukit-bukau pun dah nampak sunyi.",
+            "3": "{{target}} katanya tak tahan lama kalau begini. Harap kerja saya tak hilang sekali.",
             "4": "Orang kata sumber kita makin habis. Dah dikorek, habislah. Siapa sangka, kan?",
-            "5": "Katanya {{target}} tinggal sikit saja. Apa yang kita nak tinggalkan untuk generasi akan datang?"
+            "5": "{{target}} katanya tinggal sikit saja. Apa yang kita nak tinggalkan untuk generasi akan datang?"
           }
         },
         "facility_inoperative_labor": {
@@ -4485,12 +4485,12 @@
         },
         "resource_depleted": {
           "1": {
-            "0": "Nampaknya {{target}} akhirnya habis dikorek. Berakhir begitu saja.",
-            "1": "Katanya {{target}} dah tiada apa-apa lagi. Apa nasib orang yang bekerja di sana?",
-            "2": "Saya dengar {{target}} dah kering. Kena mula fikir cara lain cari rezeki.",
+            "0": "{{target}} nampaknya dah habis dikorek akhirnya. Berakhir begitu saja.",
+            "1": "{{target}} katanya dah tiada apa-apa lagi. Apa nasib orang yang bekerja di sana?",
+            "2": "{{target}} dah kering, saya dengar. Kena mula fikir cara lain cari rezeki.",
             "3": "Khabarnya ada sumber yang dah habis. Datuk Bandar, kita nak bergantung pada import ke?",
-            "4": "Khabarnya {{target}} dah jadi sunyi sepi.",
-            "5": "Orang kata {{target}} dah tiada apa yang tinggal. Patutnya kita hargai masa masih ada."
+            "4": "{{target}}: khabarnya tapak lombongnya dah jadi sunyi sepi.",
+            "5": "{{target}} dah tak bersisa lagi, orang kata. Patutnya kita hargai masa masih ada."
           }
         },
         "facility_inoperative_high_skill": {

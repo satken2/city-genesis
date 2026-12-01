@@ -3,7 +3,7 @@
     "startButton": "Começar",
     "controls": {
       "title": "Controles básicos",
-      "description": "Aprenda que cidade buscar como prefeito e o jeito de jogar: planejar primeiro e só depois avançar o tempo. Depois de conferir o que significam as informações da tela, o que cada botão faz e como mover a câmera, você vai prolongar uma via para criar uma nova área residencial e levá-la até ter moradias, eletricidade e água.",
+      "description": "Conheça seus objetivos como prefeito e o jeito de jogar: planejar primeiro e só depois avançar o tempo. Depois de conferir o que significam as informações da tela, o que cada botão faz e como mover a câmera, você vai prolongar uma via para criar uma nova área residencial e levá-la até ter moradias, eletricidade e água.",
       "step1": {
         "title": "Comece a construir sua cidade como prefeito",
         "role": "City Genesis é um jogo em que você desenvolve uma cidade como prefeito. Você planeja a construção de vias e instalações e decide o uso do solo, os impostos e o orçamento dos serviços públicos. O trabalho do prefeito é criar as condições que sustentam a vida dos moradores e as atividades das empresas. Clique em “Próximo” para continuar lendo.",
@@ -129,7 +129,7 @@
       },
       "step22": {
         "title": "Construa uma usina de energia solar",
-        "description": "Para levar eletricidade, primeiro é preciso uma usina que a produza. Construa uma “usina de energia solar” no lote com o marcador amarelo. Normalmente leva tempo para ficar pronta, mas, como este é um tutorial, o prazo de construção será pulado e ela será concluída na hora."
+        "description": "Para levar eletricidade, primeiro é preciso uma usina que a produza. Construa uma “Usina de energia solar” no lote com o marcador amarelo. Normalmente leva tempo para ficar pronta, mas, como este é um tutorial, o prazo de construção será pulado e ela será concluída na hora."
       },
       "step23": {
         "title": "Construa uma subestação",
@@ -137,7 +137,7 @@
       },
       "step24": {
         "title": "Conecte com uma linha de transmissão",
-        "description": "Mesmo que a usina e a subestação estejam distantes, elas se conectam se houver um caminho para levar a eletricidade. Abra “Vias, ferrovias e infraestrutura” no painel de ícones, escolha “Linha de transmissão de alta tensão” em “Eletricidade” e trace uma linha do ponto de conexão da usina de energia solar até o ponto de conexão da subestação. Ligando os pontos em linha reta, basta uma única linha."
+        "description": "Mesmo que a usina e a subestação estejam distantes, elas se conectam se houver um caminho para levar a eletricidade. Abra “Vias, ferrovias e infraestrutura” no painel de ícones, escolha “Linha de transmissão” em “Eletricidade” e trace uma linha do ponto de conexão da usina de energia solar até o ponto de conexão da subestação. Ligando os pontos em linha reta, basta uma única linha."
       },
       "step25": {
         "title": "Confira o fornecimento de energia",
@@ -274,15 +274,15 @@
       },
       "step9": {
         "title": "Leve energia da usina existente ao depósito",
-        "description": "Para os trens elétricos circularem, é preciso ligar uma linha de transmissão a partir da usina. Com a “Linha de transmissão de alta tensão”, conecte o ponto de conexão da usina ao ponto de conexão compartilhado no lado leste do depósito e confirme.",
-        "open": "Para os trens elétricos circularem, é preciso ligar uma linha de transmissão a partir da usina. Com a “Linha de transmissão de alta tensão”, conecte o ponto de conexão da usina ao ponto de conexão compartilhado no lado leste do depósito e confirme.",
-        "variant": "Para os trens elétricos circularem, é preciso ligar uma linha de transmissão a partir da usina. Com a “Linha de transmissão de alta tensão”, conecte o ponto de conexão da usina ao ponto de conexão compartilhado no lado leste do depósito e confirme.",
-        "start": "Para os trens elétricos circularem, é preciso ligar uma linha de transmissão a partir da usina. Com a “Linha de transmissão de alta tensão”, conecte o ponto de conexão da usina ao ponto de conexão compartilhado no lado leste do depósito e confirme.",
-        "end": "Para os trens elétricos circularem, é preciso ligar uma linha de transmissão a partir da usina. Com a “Linha de transmissão de alta tensão”, conecte o ponto de conexão da usina ao ponto de conexão compartilhado no lado leste do depósito e confirme.",
-        "confirm": "Para os trens elétricos circularem, é preciso ligar uma linha de transmissão a partir da usina. Com a “Linha de transmissão de alta tensão”, conecte o ponto de conexão da usina ao ponto de conexão compartilhado no lado leste do depósito e confirme.",
-        "town": "Para os trens elétricos circularem, é preciso ligar uma linha de transmissão a partir da usina. Com a “Linha de transmissão de alta tensão”, conecte o ponto de conexão da usina ao ponto de conexão compartilhado no lado leste do depósito e confirme.",
-        "new": "Para os trens elétricos circularem, é preciso ligar uma linha de transmissão a partir da usina. Com a “Linha de transmissão de alta tensão”, conecte o ponto de conexão da usina ao ponto de conexão compartilhado no lado leste do depósito e confirme.",
-        "east": "Para os trens elétricos circularem, é preciso ligar uma linha de transmissão a partir da usina. Com a “Linha de transmissão de alta tensão”, conecte o ponto de conexão da usina ao ponto de conexão compartilhado no lado leste do depósito e confirme."
+        "description": "Para os trens elétricos circularem, é preciso ligar uma linha de transmissão a partir da usina. Com a “Linha de transmissão”, conecte o ponto de conexão da usina ao ponto de conexão compartilhado no lado leste do depósito e confirme.",
+        "open": "Para os trens elétricos circularem, é preciso ligar uma linha de transmissão a partir da usina. Com a “Linha de transmissão”, conecte o ponto de conexão da usina ao ponto de conexão compartilhado no lado leste do depósito e confirme.",
+        "variant": "Para os trens elétricos circularem, é preciso ligar uma linha de transmissão a partir da usina. Com a “Linha de transmissão”, conecte o ponto de conexão da usina ao ponto de conexão compartilhado no lado leste do depósito e confirme.",
+        "start": "Para os trens elétricos circularem, é preciso ligar uma linha de transmissão a partir da usina. Com a “Linha de transmissão”, conecte o ponto de conexão da usina ao ponto de conexão compartilhado no lado leste do depósito e confirme.",
+        "end": "Para os trens elétricos circularem, é preciso ligar uma linha de transmissão a partir da usina. Com a “Linha de transmissão”, conecte o ponto de conexão da usina ao ponto de conexão compartilhado no lado leste do depósito e confirme.",
+        "confirm": "Para os trens elétricos circularem, é preciso ligar uma linha de transmissão a partir da usina. Com a “Linha de transmissão”, conecte o ponto de conexão da usina ao ponto de conexão compartilhado no lado leste do depósito e confirme.",
+        "town": "Para os trens elétricos circularem, é preciso ligar uma linha de transmissão a partir da usina. Com a “Linha de transmissão”, conecte o ponto de conexão da usina ao ponto de conexão compartilhado no lado leste do depósito e confirme.",
+        "new": "Para os trens elétricos circularem, é preciso ligar uma linha de transmissão a partir da usina. Com a “Linha de transmissão”, conecte o ponto de conexão da usina ao ponto de conexão compartilhado no lado leste do depósito e confirme.",
+        "east": "Para os trens elétricos circularem, é preciso ligar uma linha de transmissão a partir da usina. Com a “Linha de transmissão”, conecte o ponto de conexão da usina ao ponto de conexão compartilhado no lado leste do depósito e confirme."
       },
       "step10": {
         "title": "Inaugure a linha ferroviária",
@@ -333,7 +333,7 @@
     "stepProgress": "Etapa {{current}} / {{total}}",
     "guide": {
       "openRoad": "Clique no ícone de vias para abrir o painel de construção.",
-      "selectRoad": "Em “Ruas”, escolha a via de 2 pistas no nível do solo. Só é possível selecionar os tipos permitidos.",
+      "selectRoad": "Em “Ruas”, escolha a via de 2 faixas no nível do solo. Só é possível selecionar os tipos permitidos.",
       "placeStart": "Clique com o botão esquerdo dentro do círculo azul-claro para colocar o início da via.",
       "placeEnd": "Clique com o botão esquerdo dentro do círculo amarelo para colocar o fim da via.",
       "finalizeRoad": "Clique com o botão direito na visualização 3D para confirmar a forma da via.",
@@ -348,7 +348,7 @@
       "title": "Faça comércio internacional",
       "description": "Uma fábrica local quer vender seus produtos no exterior. Exporte os alimentos da fábrica pelo porto e traga do país vizinho, por trem de carga, as mercadorias que faltam na cidade.",
       "step1": {
-        "description": "É preciso um cais de exportação para enviar ao exterior os alimentos produzidos nesta ilha. Construa um “terminal de contêineres” no lote à beira-mar com o marcador amarelo. Como é um tutorial, o prazo de construção será pulado.",
+        "description": "É preciso um cais de exportação para enviar ao exterior os alimentos produzidos nesta ilha. Construa um “Terminal de contêineres” no lote à beira-mar com o marcador amarelo. Como é um tutorial, o prazo de construção será pulado.",
         "title": "Construa um porto de contêineres"
       },
       "step2": {
@@ -356,12 +356,12 @@
         "title": "Confira a exportação de alimentos"
       },
       "step3": {
-        "description": "Agora você já tem um lugar para importar e exportar por navio. Em seguida, vamos criar um lugar para importar e exportar mercadorias por ferrovia. Construa um “depósito internacional de frete” no lote com o marcador amarelo ao lado da via. Na fronteira leste, há uma via férrea que segue para o país vizinho e uma estação de cargas da fronteira.",
-        "title": "Construa o depósito internacional de frete"
+        "description": "Agora você já tem um lugar para importar e exportar por navio. Em seguida, vamos criar um lugar para importar e exportar mercadorias por ferrovia. Construa uma “Estação internacional de cargas” no lote com o marcador amarelo ao lado da via. Na fronteira leste, há uma via férrea que segue para o país vizinho e uma estação de cargas da fronteira.",
+        "title": "Construa a estação internacional de cargas"
       },
       "step4": {
-        "open": "Abra “Vias, ferrovias e infraestrutura” no painel de ícones e, em “Ferrovias”, escolha “Plataforma de frete de contêineres”.",
-        "place": "Construa uma plataforma ao norte do depósito internacional de frete, paralela a ele. Clique com o botão esquerdo dentro do círculo azul-claro (oeste) para colocar o início e dentro do círculo amarelo (leste) para colocar o fim; depois, clique com o botão direito na visualização 3D para confirmar a forma. Mude “Lado da plataforma” para “Interno”, verifique se a plataforma fica do lado do edifício da estação (lado sul) e confirme. Ao terminar, clique no botão “Próximo”.",
+        "open": "Abra “Vias, ferrovias e infraestrutura” no painel de ícones e, em “Ferrovias”, escolha “Plataforma de carga de contêineres”.",
+        "place": "Construa uma plataforma ao norte da estação internacional de cargas, paralela a ela. Clique com o botão esquerdo dentro do círculo azul-claro (oeste) para colocar o início e dentro do círculo amarelo (leste) para colocar o fim; depois, clique com o botão direito na visualização 3D para confirmar a forma. Mude “Lado da plataforma” para “Interno”, verifique se a plataforma fica do lado do edifício da estação (lado sul) e confirme. Ao terminar, clique no botão “Próximo”.",
         "title": "Construa uma plataforma ao lado da estação"
       },
       "step5": {
@@ -377,24 +377,24 @@
         "description": "Construa um ramal do ponto de conexão na ponta leste do depósito até a linha principal. Faça-o entrar na linha principal em um ângulo suave, em direção ao leste, e não em ângulo reto. Ao terminar, clique no botão “Próximo”."
       },
       "step8": {
-        "description": "Abra “Vias, ferrovias e infraestrutura” no painel de ícones e, com a “Linha de transmissão de alta tensão” de “Eletricidade”, ligue o ponto de conexão da usina solar a leste da cidade ao ponto de conexão do depósito.",
+        "description": "Abra “Vias, ferrovias e infraestrutura” no painel de ícones e, com a “Linha de transmissão” de “Eletricidade”, ligue o ponto de conexão da usina solar a leste da cidade ao ponto de conexão do depósito.",
         "title": "Leve eletricidade ao depósito"
       },
       "step9": {
-        "description": "Em “Transporte público”, clique em “Criar linha” e escolha “Linha de frete internacional” como tipo. Coloque paradas nas plataformas do depósito internacional de frete e da estação de cargas da fronteira, clique na primeira parada para fechar o circuito e inaugure a linha. Como a via é única e os trens não podem se cruzar, defina o intervalo entre partidas desejado em 45 minutos, tempo suficiente para um trem fazer a viagem de ida e volta.",
-        "title": "Inaugure a linha de frete internacional"
+        "description": "Em “Transporte público”, clique em “Criar linha” e escolha “Linha internacional de cargas” como tipo. Coloque paradas nas plataformas da estação internacional de cargas e da estação de cargas da fronteira, clique na primeira parada para fechar o circuito e inaugure a linha. Como a via é única e os trens não podem se cruzar, defina o intervalo entre partidas desejado em 45 minutos, tempo suficiente para um trem fazer a viagem de ida e volta.",
+        "title": "Inaugure a linha internacional de cargas"
       },
       "step10": {
-        "description": "Avance o tempo e confirme que os trens de carga começam a circular na linha de frete internacional. O depósito leva alguns meses para contratar pessoal, comprar materiais e preparar os veículos.",
+        "description": "Avance o tempo e confirme que os trens de carga começam a circular na linha internacional de cargas. O depósito leva alguns meses para contratar pessoal, comprar materiais e preparar os veículos.",
         "title": "Coloque os trens de carga em circulação"
       }
     },
     "highway": {
       "title": "Construa uma via expressa",
-      "description": "Para acompanhar o crescimento da cidade, os carros precisam de um novo caminho. Passe a rodovia por cima da via local e construa as rampas de acesso para ligá-la à cidade.",
+      "description": "Para acompanhar o crescimento da cidade, os carros precisam de um novo caminho. Passe a via expressa por cima da via comum e construa as rampas de acesso para ligá-la à cidade.",
       "step1": {
         "title": "Cruze por cima com um elevado",
-        "open": "Vamos passar por cima da via comum do centro com uma via expressa elevada. Abra “Vias, ferrovias e infraestrutura” no painel de ícones e, em “Vias expressas”, escolha “Auto-estrada de 2 pistas”.",
+        "open": "Vamos passar por cima da via comum do centro com uma via expressa elevada. Abra “Vias, ferrovias e infraestrutura” no painel de ícones e, em “Vias expressas”, escolha “Via expressa de 2 faixas”.",
         "start": "Clique com o botão esquerdo dentro do círculo azul-claro para colocar o início da via expressa. O ponto inicial se encaixa no elevado a 7m de altura.",
         "end": "Clique com o botão esquerdo dentro do círculo amarelo para colocar o fim. Ele se encaixa do outro lado da via comum, na mesma altura de 7m.",
         "confirm": "Clique em “Confirmar” no painel de construção para salvar e, depois, clique no botão “Próximo”. Como é um tutorial, o prazo de construção será pulado e a obra ficará pronta."
@@ -420,7 +420,7 @@
         "title": "Confira o veio de minério"
       },
       "step2": {
-        "description": "Construa uma “Mina” no lote amarelo sobre o veio de minério a sudeste. Como é um tutorial, o prazo de construção será pulado.",
+        "description": "Construa uma “Mina de metal” no lote amarelo sobre o veio de minério a sudeste. Como é um tutorial, o prazo de construção será pulado.",
         "title": "Construa a mina"
       },
       "step3": {
@@ -436,9 +436,9 @@
         "title": "Construa o porto de granéis"
       },
       "step6": {
-        "open": "Em Ferrovias, escolha “Plataforma de frete de minério” e ligue os dois marcadores a sudoeste do terminal de carregamento e os dois marcadores ao sul do terminal de descarga. Vire cada plataforma para o lado do respectivo terminal.",
-        "loading": "Em Ferrovias, escolha “Plataforma de frete de minério” e ligue os dois marcadores a sudoeste do terminal de carregamento e os dois marcadores ao sul do terminal de descarga. Vire cada plataforma para o lado do respectivo terminal.",
-        "unloading": "Em Ferrovias, escolha “Plataforma de frete de minério” e ligue os dois marcadores a sudoeste do terminal de carregamento e os dois marcadores ao sul do terminal de descarga. Vire cada plataforma para o lado do respectivo terminal.",
+        "open": "Em Ferrovias, escolha “Plataforma de carga de minério” e ligue os dois marcadores a sudoeste do terminal de carregamento e os dois marcadores ao sul do terminal de descarga. Vire cada plataforma para o lado do respectivo terminal.",
+        "loading": "Em Ferrovias, escolha “Plataforma de carga de minério” e ligue os dois marcadores a sudoeste do terminal de carregamento e os dois marcadores ao sul do terminal de descarga. Vire cada plataforma para o lado do respectivo terminal.",
+        "unloading": "Em Ferrovias, escolha “Plataforma de carga de minério” e ligue os dois marcadores a sudoeste do terminal de carregamento e os dois marcadores ao sul do terminal de descarga. Vire cada plataforma para o lado do respectivo terminal.",
         "title": "Construa uma plataforma ao lado da estação"
       },
       "step7": {
@@ -483,7 +483,7 @@
         "title": "Construa o terminal de navios de cruzeiro"
       },
       "step3": {
-        "description": "Os turistas não têm carro próprio, então é preciso oferecer transporte público. Em “Transporte público” → “Criar linha”, escolha “linha de ônibus”. Nas vias com marcadores amarelos, coloque paradas nesta ordem: porto → em frente às casas → em frente às ruínas → em frente às casas e, por fim, clique na parada do porto para fechar o circuito. Defina a tarifa em 0 e o intervalo entre partidas desejado em 1 minuto e confirme.",
+        "description": "Os turistas não têm carro próprio, então é preciso oferecer transporte público. Em “Transporte público” → “Criar linha”, escolha “Linha de ônibus”. Nas vias com marcadores amarelos, coloque paradas nesta ordem: porto → em frente às casas → em frente às ruínas → em frente às casas e, por fim, clique na parada do porto para fechar o circuito. Defina a tarifa em 0 e o intervalo entre partidas desejado em 1 minuto e confirme.",
         "title": "Crie uma linha de ônibus entre o porto e as ruínas"
       },
       "step4": {
@@ -496,10 +496,10 @@
       }
     },
     "intro": {
-      "controls": "Você acaba de assumir como prefeito, e pedimos que construa uma cidade onde os moradores possam viver com tranquilidade. Esta cidade ainda não tem moradias para receber novos moradores, nem a eletricidade e a água encanada indispensáveis ao dia a dia. Prolongue a estrada, trace um bairro e leve água e energia às novas casas.",
+      "controls": "Você acaba de assumir como prefeito, e pedimos que construa uma cidade onde os moradores possam viver com tranquilidade. Esta cidade ainda não tem moradias para receber novos moradores, nem a eletricidade e a água encanada indispensáveis ao dia a dia. Prolongue a via, trace um bairro e leve água e energia às novas casas.",
       "scenario4": "Queremos ligar a área residencial aos locais de trabalho por ferrovia, mas no traçado previsto há edifícios privados e um hospital público. Compre os terrenos e demola o hospital para abrir espaço para os trilhos. Cruze a rua com um viaduto, de olho nas curvas e inclinações. Com as estações e o pátio prontos, ligue a ferrovia à rede elétrica e coloque os trens em circulação.",
       "trade": "Uma fábrica de alimentos local pediu ajuda para levar seus produtos também ao exterior. Também seria bom criar uma rota para trazer do exterior as mercadorias de que a cidade precisa. Exporte os alimentos da fábrica pelo porto e traga do país vizinho, por trem de carga, as mercadorias que faltam na cidade.",
-      "highway": "À medida que a cidade crescer, haverá cada vez mais veículos transportando pessoas e mercadorias. Para que nem os carros que só estão de passagem se concentrem nas vias comuns, é bom preparar desde já um caminho alternativo. Passe a rodovia por cima da via local e construa as rampas de acesso para ligá-la à cidade.",
+      "highway": "À medida que a cidade crescer, haverá cada vez mais veículos transportando pessoas e mercadorias. Para que nem os carros que só estão de passagem se concentrem nas vias comuns, é bom preparar desde já um caminho alternativo. Passe a via expressa por cima da via comum e construa as rampas de acesso para ligá-la à cidade.",
       "mining": "Esta ilha guarda recursos valiosos. Mas, sem um meio de levá-los da montanha até o porto, essa riqueza não está sendo aproveitada pela indústria da ilha. Abra uma mina na montanha e leve o minério de trem até o porto para que a ilha possa exportá-lo.",
       "tourism": "Os habitantes da ilha querem que mais pessoas conheçam as ruínas antigas do interior. Mas não há porto nem hospedagem para receber os visitantes, nem uma linha de ônibus do porto até a cidade. Construa um hotel perto das ruínas e crie uma linha de ônibus do terminal de passageiros até lá. Quando os turistas chegarem, confira quantos usam o ônibus e quanto vende o restaurante em frente às ruínas.",
       "heading": "Um pedido ao prefeito",
@@ -522,12 +522,12 @@
         "description": "Mesmo que você construa um porto ou um terminal de petróleo no aterro, sem uma via de acesso as pessoas não conseguem chegar para trabalhar e as mercadorias não podem ser transportadas. Construa uma via da ponta da via da cidade até o aterro. Nesta lição, a via fica pronta assim que você a confirma. Clique em “Vias, ferrovias e infraestrutura” no painel de ícones para abrir o painel de construção."
       },
       "step4": {
-        "title": "Construa o cais de tanques",
-        "description": "Os petroleiros que transportam petróleo bruto são navios grandes, por isso um porto só pode ser construído onde o mar diante do cais é profundo o bastante. O cais do aterro dá para águas profundas, o que é ideal para um porto. Clique no ícone de edifícios, escolha “cais de tanques” na categoria “Portos”, clique com o botão esquerdo dentro do círculo amarelo sobre o cais para definir o local e clique em “Confirmar” no painel de construção. Ao construir o porto, uma rota marítima de acesso é traçada automaticamente até a rota de navios de grande porte ao largo, permitindo a entrada e a saída de navios. Nesta lição, o prazo de construção é pulado."
+        "title": "Construa o píer de petroleiros",
+        "description": "Os petroleiros que transportam petróleo bruto são navios grandes, por isso um porto só pode ser construído onde o mar diante do cais é profundo o bastante. O cais do aterro dá para águas profundas, o que é ideal para um porto. Clique no ícone de edifícios, escolha “Píer de petroleiros” na categoria “Portos”, clique com o botão esquerdo dentro do círculo amarelo sobre o cais para definir o local e clique em “Confirmar” no painel de construção. Ao construir o porto, uma rota marítima de acesso é traçada automaticamente até a rota de navios de grande porte ao largo, permitindo a entrada e a saída de navios. Nesta lição, o prazo de construção é pulado."
       },
       "step5": {
         "title": "Construa uma ponte de suspensão na entrada da baía",
-        "description": "A via expressa está interrompida nas duas margens da entrada da baía. A entrada da baía tem 1,6 km de largura, e uma ponte comum apoiada em fileiras de pilares não consegue atravessá-la, então ligue as margens com uma ponte de suspensão, capaz de vencer uma grande distância de uma só vez. Como a rota dos navios de grande porte passa por baixo da ponte, ela precisa ficar alta o bastante para que os navios não batam. As pontas da via expressa nas duas margens já estão nessa altura. Abra “Vias, ferrovias e infraestrutura” no painel de ícones, escolha “Ponte de suspensão de 4 pistas” em “Vias expressas” e trace-a da ponta norte (círculo azul-claro) até a ponta sul (círculo amarelo). Clique com o botão direito para confirmar a forma, clique em “Confirmar” no painel de construção e depois em “Próximo”."
+        "description": "A via expressa está interrompida nas duas margens da entrada da baía. A entrada da baía tem 1,6 km de largura, e uma ponte comum apoiada em fileiras de pilares não consegue atravessá-la, então ligue as margens com uma ponte suspensa, capaz de vencer uma grande distância de uma só vez. Como a rota dos navios de grande porte passa por baixo da ponte, ela precisa ficar alta o bastante para que os navios não batam. As pontas da via expressa nas duas margens já estão nessa altura. Abra “Vias, ferrovias e infraestrutura” no painel de ícones, escolha “Ponte suspensa de 4 faixas” em “Vias expressas” e trace-a da ponta norte (círculo azul-claro) até a ponta sul (círculo amarelo). Clique com o botão direito para confirmar a forma, clique em “Confirmar” no painel de construção e depois em “Próximo”."
       },
       "step6": {
         "title": "Encontre o campo de petróleo submarino",
@@ -544,15 +544,15 @@
       },
       "step9": {
         "title": "Ligue tudo com um oleoduto",
-        "description": "Envie o petróleo bruto extraído pela plataforma até o terminal de petróleo por um oleoduto submarino. Abra “Vias, ferrovias e infraestrutura” no painel de ícones, escolha “oleoduto submarino” em “Petróleo” e trace-o do ponto de conexão da plataforma até o ponto de conexão do terminal de petróleo. Depois de confirmar, clique em “Próximo” e o oleoduto ficará pronto na hora."
+        "description": "Envie o petróleo bruto extraído pela plataforma até o terminal de petróleo por um oleoduto submarino. Abra “Vias, ferrovias e infraestrutura” no painel de ícones, escolha “Oleoduto submarino” em “Petróleo” e trace-o do ponto de conexão da plataforma até o ponto de conexão do terminal de petróleo. Depois de confirmar, clique em “Próximo” e o oleoduto ficará pronto na hora."
       },
       "step10": {
         "title": "Exporte o petróleo bruto",
-        "description": "O terminal de petróleo vende no mercado o petróleo bruto que recebe, e o cais de tanques o compra e o exporta por navio. Leva alguns meses até os trabalhadores chegarem e o petróleo começar a ser vendido. Use “Iniciar” para avançar alguns meses e depois clique em “Próximo”. Se ainda não houver exportação, avance mais um pouco e clique de novo."
+        "description": "O terminal de petróleo vende no mercado o petróleo bruto que recebe, e o píer de petroleiros o compra e o exporta por navio. Leva alguns meses até os trabalhadores chegarem e o petróleo começar a ser vendido. Use “Iniciar” para avançar alguns meses e depois clique em “Próximo”. Se ainda não houver exportação, avance mais um pouco e clique de novo."
       },
       "step11": {
         "title": "Construa um cais de balsa",
-        "description": "A ilha ao largo não tem como chegar à cidade. Para que os moradores da ilha possam ir à cidade, vamos abrir uma linha de balsa. Primeiro, construa um cais de balsa na margem da cidade. Abra “Vias, ferrovias e infraestrutura” no painel de ícones, escolha “cais de balsa” em “Rotas marítimas” e trace-o da terra (círculo azul-claro) até o mar (círculo amarelo). Clique com o botão direito para confirmar a forma, clique em “Confirmar” no painel de construção e depois em “Próximo”."
+        "description": "A ilha ao largo não tem como chegar à cidade. Para que os moradores da ilha possam ir à cidade, vamos abrir uma linha de balsa. Primeiro, construa um cais de balsa na margem da cidade. Abra “Vias, ferrovias e infraestrutura” no painel de ícones, escolha “Cais de balsa” em “Rotas marítimas” e trace-o da terra (círculo azul-claro) até o mar (círculo amarelo). Clique com o botão direito para confirmar a forma, clique em “Confirmar” no painel de construção e depois em “Próximo”."
       },
       "step12": {
         "title": "Trace a rota da balsa",

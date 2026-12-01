@@ -1,13 +1,13 @@
 {
   "building": {
-    "floorConfiguration": "Composición de pisos",
+    "floorConfiguration": "Composición de plantas",
     "parking": "Aparcamiento",
     "type": "Tipo de edificio",
     "durability": "Durabilidad",
     "floors": "Pisos",
     "floorsValue": "{{floors}} pisos (superficie construida {{area, number}} ㎡)",
     "heightLabel": "Altura: {{value}} m",
-    "baseAreaLabel": "Área de desplante: {{area, number}} ㎡",
+    "baseAreaLabel": "Superficie en planta: {{area, number}} ㎡",
     "underMaintenance": "En reparación",
     "parkingCapacity": "Capacidad de aparcamiento",
     "parkingCapacityValue": "{{capacity}} coches",
@@ -17,7 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Apariencia {{index}}",
-    "layoutHint": "Arrastra una tarjeta al predio para colocarla / arrastra para mover / Shift+arrastrar para rotar / tecla Supr para eliminar",
+    "layoutHint": "Arrastra una tarjeta al solar para colocarla / arrastra para mover / Shift+arrastrar para rotar / tecla Supr para eliminar",
     "sizeLabel": "{{width}}×{{height}} m",
     "deleteSelected": "Eliminar el anexo seleccionado",
     "apply": "Aplicar",

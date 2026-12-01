@@ -12,7 +12,7 @@
     "slotStarvationWarning": "「{{tenant}}」이(가) 입주하려면 1개 동당 {{required}}m2 이상의 바닥이 필요하지만, 이 지구의 구획에서 지을 수 있는 최대는 {{max}}m2입니다. 더 큰 토지 구획을 마련하세요.",
     "restrictions": "건축 규제",
     "restrictionUpdateFailed": "지구 규제 갱신에 실패했습니다",
-    "restrictionRequired": "건폐율・용적률・높이는 비워 둘 수 없습니다",
+    "restrictionRequired": "건폐율·용적률·높이는 비워 둘 수 없습니다",
     "mergeConfirm": "「{{source}}」을(를) 「{{target}}」에 통합합니다. 통합 원본 지구는 사라지고 그 규제 설정도 함께 사라집니다.",
     "mergeAction": "통합",
     "mergeFailed": "지구 통합에 실패했습니다(인접하지 않은 지구끼리는 통합할 수 없습니다)",

@@ -234,7 +234,7 @@
     "followTerrainDefault": "默认",
     "followTerrainFollow": "追随",
     "followTerrainNone": "不追随",
-    "followTerrainHelp": "设为不追随后，穿越丘陵的区段会自动变为堑壕・隧道，跨越山谷的区段会变为桥梁。",
+    "followTerrainHelp": "设为不追随后，穿越丘陵的区段会自动变为堑壕·隧道，跨越山谷的区段会变为桥梁。",
     "confirm": "确定",
     "confirming": "确定中...",
     "confirmFailedUnknown": "道路确定失败。请修改形状后重试。",

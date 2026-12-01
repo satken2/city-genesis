@@ -14,7 +14,7 @@
       "step2": {
         "title": "Conoce la ciudad desde el panel de mando",
         "tools": "El panel de mando, abajo en la pantalla, te ayuda a evaluar la ciudad y decidir qué hacer. «Visualización» usa colores para localizar carencias y problemas. «Mapa» muestra dónde están los lugares de la ciudad y te ayuda a orientarte a medida que crece.",
-        "tracking": "«Lista de ciudadanos» te permite buscar habitantes por nombre y guarda los que quieres volver a consultar. Añade a alguien desde sus detalles y usa este botón para revisar su información y sus desplazamientos. Conoce la vida individual detrás de las cifras de la ciudad.",
+        "tracking": "«Lista de ciudadanos» te permite buscar habitantes por nombre y guarda los que quieres volver a consultar. Añade a alguien desde sus detalles y usa este botón para revisar su información y sus desplazamientos. Úsalo para conocer la vida de cada persona, algo que las cifras de la ciudad no muestran.",
         "bulldozer": "«Bulldozer» elimina parcelas vacías y cancela edificios y caminos planeados. Pulsa el botón y luego un objetivo en la vista 3D; vuelve a pulsarlo para salir. Para retirar un edificio o camino terminado, abre sus detalles y elige la demolición.",
         "services": "Los medidores del rayo, la gota y el barco muestran el margen disponible en electricidad, agua y capacidad de comercio exterior. Cuanto más se llenan, más se acerca la demanda o el volumen de comercio a la capacidad. Púlsalos para revisar las instalaciones públicas y los centros de comercio exterior, y ver si necesitas más instalaciones antes de ampliar la ciudad.",
         "score": "«Puntaje» resume qué tan satisfechos están los habitantes con la vida en tu ciudad. Cuanto más alto, mejor. Viviendas, empleos, atención médica y un entorno agradable ayudan a mejorarlo. Si baja, busca las dificultades de los habitantes.",
@@ -238,27 +238,27 @@
       },
       "step6": {
         "title": "Traza la vía sobre la avenida",
-        "description": "Traza Vía férrea doble a 6m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir los lotes privados contiguos. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
-        "open": "Traza Vía férrea doble a 6m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir los lotes privados contiguos. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
-        "variant": "Traza Vía férrea doble a 6m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir los lotes privados contiguos. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
-        "start": "Traza Vía férrea doble a 6m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir los lotes privados contiguos. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
-        "end": "Traza Vía férrea doble a 6m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir los lotes privados contiguos. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
-        "confirm": "Traza Vía férrea doble a 6m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir los lotes privados contiguos. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
-        "town": "Traza Vía férrea doble a 6m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir los lotes privados contiguos. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
-        "new": "Traza Vía férrea doble a 6m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir los lotes privados contiguos. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
+        "description": "Traza Vía férrea doble a 6m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir las parcelas privadas contiguas. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
+        "open": "Traza Vía férrea doble a 6m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir las parcelas privadas contiguas. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
+        "variant": "Traza Vía férrea doble a 6m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir las parcelas privadas contiguas. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
+        "start": "Traza Vía férrea doble a 6m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir las parcelas privadas contiguas. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
+        "end": "Traza Vía férrea doble a 6m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir las parcelas privadas contiguas. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
+        "confirm": "Traza Vía férrea doble a 6m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir las parcelas privadas contiguas. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
+        "town": "Traza Vía férrea doble a 6m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir las parcelas privadas contiguas. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
+        "new": "Traza Vía férrea doble a 6m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir las parcelas privadas contiguas. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
         "east": "Por último, tiende Vía férrea doble a 6 m desde el extremo este de la avenida hasta el extremo oeste del andén oriental. Cuando los dos andenes estén conectados, Siguiente completará la construcción."
       },
       "step7": {
         "title": "Construye el depósito ferroviario",
-        "description": "En Construcción elige Depósito ferroviario y colócalo tú mismo en el lote amarillo al norte. Siguiente completará su obra.",
-        "open": "En Construcción elige Depósito ferroviario y colócalo tú mismo en el lote amarillo al norte. Siguiente completará su obra.",
-        "variant": "En Construcción elige Depósito ferroviario y colócalo tú mismo en el lote amarillo al norte. Siguiente completará su obra.",
-        "start": "En Construcción elige Depósito ferroviario y colócalo tú mismo en el lote amarillo al norte. Siguiente completará su obra.",
-        "end": "En Construcción elige Depósito ferroviario y colócalo tú mismo en el lote amarillo al norte. Siguiente completará su obra.",
-        "confirm": "En Construcción elige Depósito ferroviario y colócalo tú mismo en el lote amarillo al norte. Siguiente completará su obra.",
-        "town": "En Construcción elige Depósito ferroviario y colócalo tú mismo en el lote amarillo al norte. Siguiente completará su obra.",
-        "new": "En Construcción elige Depósito ferroviario y colócalo tú mismo en el lote amarillo al norte. Siguiente completará su obra.",
-        "east": "En Construcción elige Depósito ferroviario y colócalo tú mismo en el lote amarillo al norte. Siguiente completará su obra."
+        "description": "En Construcción elige Depósito ferroviario y colócalo tú mismo en la parcela amarilla al norte. Siguiente completará su obra.",
+        "open": "En Construcción elige Depósito ferroviario y colócalo tú mismo en la parcela amarilla al norte. Siguiente completará su obra.",
+        "variant": "En Construcción elige Depósito ferroviario y colócalo tú mismo en la parcela amarilla al norte. Siguiente completará su obra.",
+        "start": "En Construcción elige Depósito ferroviario y colócalo tú mismo en la parcela amarilla al norte. Siguiente completará su obra.",
+        "end": "En Construcción elige Depósito ferroviario y colócalo tú mismo en la parcela amarilla al norte. Siguiente completará su obra.",
+        "confirm": "En Construcción elige Depósito ferroviario y colócalo tú mismo en la parcela amarilla al norte. Siguiente completará su obra.",
+        "town": "En Construcción elige Depósito ferroviario y colócalo tú mismo en la parcela amarilla al norte. Siguiente completará su obra.",
+        "new": "En Construcción elige Depósito ferroviario y colócalo tú mismo en la parcela amarilla al norte. Siguiente completará su obra.",
+        "east": "En Construcción elige Depósito ferroviario y colócalo tú mismo en la parcela amarilla al norte. Siguiente completará su obra."
       },
       "step8": {
         "title": "Ajusta la curva y la pendiente",
@@ -360,28 +360,28 @@
         "title": "Construir una estación internacional de carga"
       },
       "step4": {
-        "open": "Abre «Calles, ferrocarril e infraestructura» en el panel de iconos y elige «Andén de carga de contenedores» en «Ferrocarril».",
+        "open": "Abre «Calles, ferrocarril e infraestructura» en el panel de iconos y elige «Plataforma de carga de contenedores» en «Ferrocarril».",
         "place": "Tiende un andén al norte de la estación internacional de carga, paralelo a ella. Haz clic izquierdo dentro del círculo celeste (oeste) para colocar el inicio y dentro del círculo amarillo (este) para colocar el final; luego haz clic derecho en la vista 3D para finalizar la forma. Cambia «Lado del andén» a «Interior» y comprueba que el andén quede del lado del edificio de la estación (el lado sur) antes de confirmar. Cuando termines, pulsa «Siguiente».",
         "title": "Construir un andén junto a la estación"
       },
       "step5": {
-        "description": "Pulsa «Volver» para regresar a la lista, elige «Vía de ferrocarril» y tiende la vía desde el extremo este del andén hasta el extremo oeste de la vía que llega desde la estación fronteriza de carga, fuera de la ciudad.",
+        "description": "Pulsa «Volver» para regresar a la lista, elige «Vía férrea» y tiende la vía desde el extremo este del andén hasta el extremo oeste de la vía que llega desde la estación fronteriza de carga, fuera de la ciudad.",
         "title": "Tender la vía hasta la frontera"
       },
       "step6": {
         "title": "Construir el depósito",
-        "description": "Construye un «Depósito ferroviario» en la parcela del marcador amarillo junto a la vía. Al pulsar «Siguiente», como es un tutorial, se omitirá el plazo de obra y se completará el depósito."
+        "description": "Construye un «Depósito de trenes» en la parcela del marcador amarillo junto a la vía. Al pulsar «Siguiente», como es un tutorial, se omitirá el plazo de obra y se completará el depósito."
       },
       "step7": {
         "title": "Conectar el depósito a la línea principal",
         "description": "Tiende una vía de acceso desde el terminal de conexión del extremo este del depósito hasta la línea principal. Empálmala con la línea principal en un ángulo suave hacia el este, no en ángulo recto. Cuando termines, pulsa «Siguiente»."
       },
       "step8": {
-        "description": "Abre «Calles, ferrocarril e infraestructura» en el panel de iconos y, con «Línea de transmisión» de «Electricidad», conecta el terminal de conexión de la central solar del este del pueblo con el terminal de conexión del depósito.",
+        "description": "Abre «Calles, ferrocarril e infraestructura» en el panel de iconos y, con «Línea de transmisión eléctrica» de «Electricidad», conecta el terminal de conexión de la central solar del este del pueblo con el terminal de conexión del depósito.",
         "title": "Llevar electricidad al depósito"
       },
       "step9": {
-        "description": "En «Transporte público», pulsa «＋ Nueva línea» y elige «Línea internacional de carga» como tipo de línea. Coloca paradas sobre los andenes de la estación internacional de carga y de la estación fronteriza de carga, haz clic en la primera parada para cerrar el recorrido e inaugura la línea. Como los trenes no pueden cruzarse en vía única, fija el intervalo objetivo en 45 minutos para que un solo tren haga el viaje de ida y vuelta.",
+        "description": "En «Transporte público», pulsa «＋ Nueva línea» y elige «Línea de carga internacional» como tipo de línea. Coloca paradas sobre los andenes de la estación internacional de carga y de la estación fronteriza de carga, haz clic en la primera parada para cerrar el recorrido e inaugura la línea. Como los trenes no pueden cruzarse en vía única, fija el intervalo objetivo en 45 minutos para que un solo tren haga el viaje de ida y vuelta.",
         "title": "Inaugurar la línea internacional de carga"
       },
       "step10": {
@@ -420,19 +420,19 @@
         "title": "Inspeccionar la veta mineral"
       },
       "step2": {
-        "description": "Construye una mina en el lote amarillo sobre el yacimiento del sureste. Al ser un tutorial, se omite el plazo de obra.",
+        "description": "Construye una «Mina de metales» en la parcela amarilla sobre el yacimiento del sureste. Al ser un tutorial, se omite el plazo de obra.",
         "title": "Construir una mina"
       },
       "step3": {
-        "description": "Construye una estación de carga de mineral en el lote grande existente al sureste de la mina. La estación de carga de mineral permite cargar en los trenes el mineral extraído de la mina.",
+        "description": "Construye una estación de carga de mineral en la parcela grande existente al sureste de la mina. La estación de carga de mineral permite cargar en los trenes el mineral extraído de la mina.",
         "title": "Construir la estación de carga junto a la mina"
       },
       "step4": {
-        "description": "Construye una estación de descarga de mineral en el lote grande existente al sur del puerto. La estación de descarga de mineral permite retirar el mineral transportado en tren.",
+        "description": "Construye una estación de descarga de mineral en la parcela grande existente al sur del puerto. La estación de descarga de mineral permite retirar el mineral transportado en tren.",
         "title": "Construir la estación de descarga cerca del puerto"
       },
       "step5": {
-        "description": "Construye un puerto de graneles en el lote costero amarillo.",
+        "description": "Construye un puerto de graneles en la parcela costera amarilla.",
         "title": "Construir un puerto de graneles"
       },
       "step6": {
@@ -448,7 +448,7 @@
       },
       "step8": {
         "title": "Construir el depósito",
-        "description": "Construye el depósito ferroviario en el lote existente al suroeste del puerto. Oriéntalo de modo que desde el terminal del extremo este se pueda tender una vía hasta el andén del puerto."
+        "description": "Construye el depósito ferroviario en la parcela existente al suroeste del puerto. Oriéntalo de modo que desde el terminal del extremo este se pueda tender una vía hasta el andén del puerto."
       },
       "step9": {
         "title": "Conectar el depósito a la línea principal",
@@ -701,7 +701,7 @@
       },
       "tip34": {
         "title": "Más bombas, la misma agua",
-        "description": "Las fuentes de agua se recuperan, pero extraer más de lo que se repone reduce las reservas. Asegura otras fuentes antes de que crezca la demanda. Más bombas no incluyen más agua."
+        "description": "Las fuentes de agua se recuperan, pero extraer más de lo que se repone reduce las reservas. Asegura otras fuentes antes de que crezca la demanda. Por más bombas que pongas, no habrá más agua."
       },
       "tip35": {
         "title": "Era parte del plan",
@@ -709,7 +709,7 @@
       },
       "tip36": {
         "title": "El alcalde te está mirando",
-        "description": "Haz clic en un peatón o un auto para agregar un ciudadano a tu lista de seguimiento. Úsala para observar la vida de un residente que te interese. Además de las estadísticas generales, puedes conocer la ciudad desde una vida cotidiana."
+        "description": "Haz clic en un peatón o un auto para agregar un ciudadano a tu lista de seguimiento. Úsala para observar la vida de un residente que te interese. Además de las estadísticas generales, puedes ver la ciudad a través de la vida de una persona."
       },
       "tip37": {
         "title": "Por si el clima no coopera",

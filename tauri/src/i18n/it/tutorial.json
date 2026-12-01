@@ -34,7 +34,7 @@
         "title": "Cambia visualizzazione per trovare i problemi",
         "open": "Dall'aspetto della città è difficile capire se manca elettricità o se il traffico è congestionato. Usa “Visualizzazione” per mostrare sulla mappa le informazioni che ti servono. Premi “Visualizzazione” nel cockpit per aprire il pannello.",
         "tabs": "Con le schede disposte in verticale puoi scegliere cosa esaminare: edifici, strade, lotti, quartieri e altro. Se le informazioni si sovrappongono e sono difficili da leggere, puoi anche nascondere ciò che non ti serve. Premi “Avanti” per vedere come si usa la visualizzazione.",
-        "modes": "Con i pulsanti di ogni scheda scegli in base a quale informazione colorare gli oggetti. Cerca strade congestionate o edifici con problemi e usali come indizi per decidere come intervenire. Puoi cliccare nella vista 3D sugli oggetti che vuoi esaminare nel dettaglio. Premi “Avanti”."
+        "modes": "Con i pulsanti di ogni scheda scegli in base a quale informazione colorare gli oggetti. Cerca strade congestionate o edifici con problemi e decidi come intervenire. Puoi cliccare nella vista 3D sugli oggetti che vuoi esaminare nel dettaglio. Premi “Avanti”."
       },
       "step4": {
         "title": "Scopri gli strumenti per costruire la città",
@@ -43,7 +43,7 @@
         "land": "“Lotti” serve a preparare le aree edificabili per gli edifici. Il terreno da solo non basta perché vi sorga un edificio. Sia per aumentare le abitazioni sia per accogliere grandi strutture servono aree edificabili delle dimensioni adatte.",
         "landDevelopment": "Una volta preparati, i lotti possono essere usati dal comune per costruire i propri edifici e diventano anche lo spazio in cui crescono abitazioni e imprese private. Gli edifici privati sorgono in base alla domanda e alle norme edilizie del quartiere. Quando vuoi più abitazioni o posti di lavoro, controlla anche che ci siano abbastanza lotti liberi.",
         "district": "“$t(taskbar.menuDistrict)” serve a gestire parti della città come un insieme. Puoi dare un indirizzo diverso a ogni zona, ad esempio un'area prevalentemente residenziale o una in cui concentrare le fabbriche. Poiché in ogni quartiere puoi limitare i tipi di edifici costruibili, puoi stabilire un indirizzo edilizio adatto a tutta la zona.",
-        "districtRules": "Nei dettagli del quartiere puoi decidere quali tipi di edifici si possono costruire. Usali in base alla città che vuoi far crescere, ad esempio per evitare che le fabbriche finiscano in mezzo alle case. Puoi anche confrontare la popolazione e le condizioni di vita dei vari quartieri: ti aiuta a capire quali zone hanno bisogno di sostegno.",
+        "districtRules": "Nei dettagli del quartiere puoi decidere quali tipi di edifici si possono costruire. Usali in base alla città che vuoi far crescere, ad esempio per evitare che le fabbriche finiscano in mezzo alle case. Puoi anche confrontare la popolazione e le condizioni di vita dei vari quartieri per capire quali zone hanno bisogno di sostegno.",
         "construction": "“Costruzione” serve a pianificare gli edifici di cui il comune ha bisogno. Puoi costruire abitazioni, luoghi di lavoro, ospedali, scuole, centrali elettriche e altro. Usalo per aumentare alloggi e posti di lavoro o per colmare le carenze di servizi come sanità, istruzione ed elettricità.",
         "transport": "“Trasporto pubblico” serve a sostenere gli spostamenti dei residenti in autobus e treno. Puoi definire linee e fermate e regolare tariffe e intervalli tra le corse. Usalo per collegare le abitazioni ai luoghi di lavoro e alle scuole e rendere meno faticosi gli spostamenti casa-lavoro e casa-scuola.",
         "propPlacement": "“Posizionamento elementi decorativi” serve a collocare alberi, rocce e altri elementi per curare il paesaggio della città. Usalo quando vuoi aggiungere del verde alle strade o abbellire il terreno.",
@@ -310,15 +310,15 @@
       },
       "step12": {
         "title": "Riepilogo della costruzione ferroviaria",
-        "description": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Sfrutta anche negli altri progetti ferroviari quello che hai imparato sulla regolazione dell'andamento del binario controllando raggio di curvatura e pendenza.",
-        "open": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Sfrutta anche negli altri progetti ferroviari quello che hai imparato sulla regolazione dell'andamento del binario controllando raggio di curvatura e pendenza.",
-        "variant": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Sfrutta anche negli altri progetti ferroviari quello che hai imparato sulla regolazione dell'andamento del binario controllando raggio di curvatura e pendenza.",
-        "start": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Sfrutta anche negli altri progetti ferroviari quello che hai imparato sulla regolazione dell'andamento del binario controllando raggio di curvatura e pendenza.",
-        "end": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Sfrutta anche negli altri progetti ferroviari quello che hai imparato sulla regolazione dell'andamento del binario controllando raggio di curvatura e pendenza.",
-        "confirm": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Sfrutta anche negli altri progetti ferroviari quello che hai imparato sulla regolazione dell'andamento del binario controllando raggio di curvatura e pendenza.",
-        "town": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Sfrutta anche negli altri progetti ferroviari quello che hai imparato sulla regolazione dell'andamento del binario controllando raggio di curvatura e pendenza.",
-        "new": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Sfrutta anche negli altri progetti ferroviari quello che hai imparato sulla regolazione dell'andamento del binario controllando raggio di curvatura e pendenza.",
-        "east": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Sfrutta anche negli altri progetti ferroviari quello che hai imparato sulla regolazione dell'andamento del binario controllando raggio di curvatura e pendenza."
+        "description": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Potrai regolare allo stesso modo l'andamento del binario anche sulle altre linee, controllando raggio di curvatura e pendenza.",
+        "open": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Potrai regolare allo stesso modo l'andamento del binario anche sulle altre linee, controllando raggio di curvatura e pendenza.",
+        "variant": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Potrai regolare allo stesso modo l'andamento del binario anche sulle altre linee, controllando raggio di curvatura e pendenza.",
+        "start": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Potrai regolare allo stesso modo l'andamento del binario anche sulle altre linee, controllando raggio di curvatura e pendenza.",
+        "end": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Potrai regolare allo stesso modo l'andamento del binario anche sulle altre linee, controllando raggio di curvatura e pendenza.",
+        "confirm": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Potrai regolare allo stesso modo l'andamento del binario anche sulle altre linee, controllando raggio di curvatura e pendenza.",
+        "town": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Potrai regolare allo stesso modo l'andamento del binario anche sulle altre linee, controllando raggio di curvatura e pendenza.",
+        "new": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Potrai regolare allo stesso modo l'andamento del binario anche sulle altre linee, controllando raggio di curvatura e pendenza.",
+        "east": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Potrai regolare allo stesso modo l'andamento del binario anche sulle altre linee, controllando raggio di curvatura e pendenza."
       }
     },
     "complete": {
@@ -348,7 +348,7 @@
       "title": "Avvia il commercio internazionale",
       "description": "Una fabbrica locale cerca sbocchi commerciali all'estero. Spedisci dal porto gli alimenti della fabbrica e fai arrivare dal paese vicino, con i treni merci, quello che manca in città.",
       "step1": {
-        "description": "Serve un molo da cui esportare gli alimenti prodotti su quest'isola. Costruisci un “Terminale per container” sul lotto costiero con l'indicatore giallo. Trattandosi di un tutorial, il tempo di costruzione viene saltato.",
+        "description": "Serve un molo da cui esportare gli alimenti prodotti su quest'isola. Costruisci un “Terminal container” sul lotto costiero con l'indicatore giallo. Trattandosi di un tutorial, il tempo di costruzione viene saltato.",
         "title": "Costruisci un porto container"
       },
       "step2": {
@@ -356,11 +356,11 @@
         "title": "Verifica le esportazioni di alimenti"
       },
       "step3": {
-        "description": "Ora hai un luogo per importare ed esportare via nave. Adesso creiamo un luogo per importare ed esportare merci via ferrovia. Costruisci un “Deposito merci internazionale” sul lotto lungo la strada con l'indicatore giallo. Al confine orientale ci sono un binario che prosegue nel paese confinante e una stazione merci di confine.",
+        "description": "Ora hai un luogo per importare ed esportare via nave. Adesso creiamo un luogo per importare ed esportare merci via ferrovia. Costruisci un “Scalo merci internazionale” sul lotto lungo la strada con l'indicatore giallo. Al confine orientale ci sono un binario che prosegue nel paese confinante e una stazione merci di confine.",
         "title": "Costruisci la stazione merci internazionale"
       },
       "step4": {
-        "open": "Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone e scegli “Piattaforma per il trasporto di container” in “Ferrovie”.",
+        "open": "Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone e scegli “Banchina merci per container” in “Ferrovie”.",
         "place": "Posa una piattaforma a nord della stazione merci internazionale, parallela alla stazione. Fai clic sinistro dentro il cerchio azzurro (ovest) per posizionare l'inizio e dentro il cerchio giallo (est) per posizionare la fine, poi fai clic destro nella vista 3D per confermare la forma. Imposta “Lato banchina” su “Interno”, verifica che la banchina si trovi dal lato del fabbricato di stazione (lato sud) e conferma. Quando hai finito, premi il pulsante “Avanti”.",
         "title": "Costruisci una piattaforma accanto alla stazione"
       },
@@ -381,7 +381,7 @@
         "title": "Porta l'elettricità al deposito"
       },
       "step9": {
-        "description": "In “Trasporto pubblico” premi “+ Nuova linea” e scegli “Linea di trasporto internazionale” come tipo. Posiziona le fermate sulle piattaforme della stazione merci internazionale e della stazione merci di confine, poi clicca sulla prima fermata per chiudere il giro e inaugurare la linea. Su un binario unico i treni non possono incrociarsi, quindi imposta l'intervallo obiettivo tra le corse a 45 minuti, il tempo che serve a un treno per fare andata e ritorno.",
+        "description": "In “Trasporto pubblico” premi “+ Nuova linea” e scegli “Linea merci internazionale” come tipo. Posiziona le fermate sulle piattaforme della stazione merci internazionale e della stazione merci di confine, poi clicca sulla prima fermata per chiudere il giro e inaugurare la linea. Su un binario unico i treni non possono incrociarsi, quindi imposta l'intervallo obiettivo tra le corse a 45 minuti, il tempo che serve a un treno per fare andata e ritorno.",
         "title": "Inaugura la linea merci internazionale"
       },
       "step10": {
@@ -420,7 +420,7 @@
         "title": "Esamina il filone"
       },
       "step2": {
-        "description": "Costruisci una “Miniera” sul lotto giallo sopra il filone a sud-est. Trattandosi di un tutorial, il tempo di costruzione viene saltato.",
+        "description": "Costruisci una “Miniera di metallo” sul lotto giallo sopra il filone a sud-est. Trattandosi di un tutorial, il tempo di costruzione viene saltato.",
         "title": "Costruisci la miniera"
       },
       "step3": {
@@ -436,9 +436,9 @@
         "title": "Costruisci il porto per rinfuse"
       },
       "step6": {
-        "open": "Nella sezione Ferrovie scegli “Piattaforma di trasporto merci minerale” e collega le due coppie di indicatori: a sud-ovest della stazione di carico e a sud della stazione di scarico. Orienta ogni banchina verso la propria struttura.",
-        "loading": "Nella sezione Ferrovie scegli “Piattaforma di trasporto merci minerale” e collega le due coppie di indicatori: a sud-ovest della stazione di carico e a sud della stazione di scarico. Orienta ogni banchina verso la propria struttura.",
-        "unloading": "Nella sezione Ferrovie scegli “Piattaforma di trasporto merci minerale” e collega le due coppie di indicatori: a sud-ovest della stazione di carico e a sud della stazione di scarico. Orienta ogni banchina verso la propria struttura.",
+        "open": "Nella sezione Ferrovie scegli “Banchina merci per minerali” e collega le due coppie di indicatori: a sud-ovest della stazione di carico e a sud della stazione di scarico. Orienta ogni banchina verso la propria struttura.",
+        "loading": "Nella sezione Ferrovie scegli “Banchina merci per minerali” e collega le due coppie di indicatori: a sud-ovest della stazione di carico e a sud della stazione di scarico. Orienta ogni banchina verso la propria struttura.",
+        "unloading": "Nella sezione Ferrovie scegli “Banchina merci per minerali” e collega le due coppie di indicatori: a sud-ovest della stazione di carico e a sud della stazione di scarico. Orienta ogni banchina verso la propria struttura.",
         "title": "Costruisci una piattaforma accanto alla stazione"
       },
       "step7": {
@@ -479,7 +479,7 @@
         "title": "Costruisci un hotel vicino alle rovine"
       },
       "step2": {
-        "description": "Serve un porto per accogliere i turisti. Costruisci un “Terminale delle navi da crociera” sul lotto del porto con l'indicatore.",
+        "description": "Serve un porto per accogliere i turisti. Costruisci un “Terminal crociere” sul lotto del porto con l'indicatore.",
         "title": "Costruisci il terminal per navi da crociera"
       },
       "step3": {
@@ -523,7 +523,7 @@
       },
       "step4": {
         "title": "Costruisci il molo per petroliere",
-        "description": "Le petroliere che trasportano il greggio sono grandi navi, quindi un porto si può costruire solo dove il mare davanti alla banchina portuale è abbastanza profondo. La banchina del terreno di colmata si affaccia su acque profonde ed è adatta a un porto. Premi l'icona degli edifici, scegli “Molo per petroliere” nella categoria “Porto”, fai clic sinistro dentro il cerchio giallo sulla banchina per scegliere la posizione e premi “Conferma” nel pannello di costruzione. Quando costruisci un porto, viene tracciata automaticamente una rotta di collegamento fino alla rotta delle grandi navi al largo, così le navi possono entrare e uscire. In questa lezione il tempo di costruzione viene saltato."
+        "description": "Le petroliere che trasportano il greggio sono grandi navi, quindi un porto si può costruire solo dove il mare davanti alla banchina portuale è abbastanza profondo. La banchina del terreno di colmata si affaccia su acque profonde ed è adatta a un porto. Premi l'icona degli edifici, scegli “Pontile petroliero” nella categoria “Porto”, fai clic sinistro dentro il cerchio giallo sulla banchina per scegliere la posizione e premi “Conferma” nel pannello di costruzione. Quando costruisci un porto, viene tracciata automaticamente una rotta di collegamento fino alla rotta delle grandi navi al largo, così le navi possono entrare e uscire. In questa lezione il tempo di costruzione viene saltato."
       },
       "step5": {
         "title": "Getta un ponte sospeso sull'imboccatura della baia",
@@ -536,7 +536,7 @@
       },
       "step7": {
         "title": "Costruisci il terminal petrolifero",
-        "description": "Il greggio estratto dal giacimento sottomarino viene inviato con un oleodotto al terminal petrolifero sulla costa e da lì immesso sul mercato. Il terminal va costruito affacciato su una banchina portuale, dove può arrivare l'oleodotto. Premi l'icona degli edifici, scegli “Terminale dell'oleodotto” nella categoria “Porto”, fai clic sinistro dentro il cerchio giallo sulla banchina per scegliere la posizione e premi “Conferma” nel pannello di costruzione. In questa lezione il tempo di costruzione viene saltato."
+        "description": "Il greggio estratto dal giacimento sottomarino viene inviato con un oleodotto al terminal petrolifero sulla costa e da lì immesso sul mercato. Il terminal va costruito affacciato su una banchina portuale, dove può arrivare l'oleodotto. Premi l'icona degli edifici, scegli “Terminal dell'oleodotto” nella categoria “Porto”, fai clic sinistro dentro il cerchio giallo sulla banchina per scegliere la posizione e premi “Conferma” nel pannello di costruzione. In questa lezione il tempo di costruzione viene saltato."
       },
       "step8": {
         "title": "Costruisci la piattaforma petrolifera",
@@ -552,7 +552,7 @@
       },
       "step11": {
         "title": "Costruisci un molo per traghetti",
-        "description": "L'isola al largo non ha alcun collegamento con la città. Attiva un servizio di traghetti, così che i suoi residenti possano raggiungere la città. Per prima cosa, costruisci un molo per traghetti sulla costa della città. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Molo di traghetto” in “Rotte marittime” e traccialo dalla riva (cerchio azzurro) verso il mare (cerchio giallo). Fai clic destro per confermare la forma, premi “Conferma” nel pannello di costruzione e poi “Avanti”."
+        "description": "L'isola al largo non ha alcun collegamento con la città. Attiva un servizio di traghetti, così che i suoi residenti possano raggiungere la città. Per prima cosa, costruisci un molo per traghetti sulla costa della città. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Molo dei traghetti” in “Rotte marittime” e traccialo dalla riva (cerchio azzurro) verso il mare (cerchio giallo). Fai clic destro per confermare la forma, premi “Conferma” nel pannello di costruzione e poi “Avanti”."
       },
       "step12": {
         "title": "Traccia la rotta dei traghetti",
@@ -605,7 +605,7 @@
       },
       "tip10": {
         "title": "Il grande incendio",
-        "description": "Quando gli edifici sono ammassati, l'incendio di uno solo si propaga facilmente a quelli vicini. Oltre a un buon servizio antincendio, anche lasciare spazio tra gli edifici aiuta a prevenire i disastri."
+        "description": "Quando gli edifici sono ammassati, l'incendio di uno solo si propaga facilmente a quelli vicini. Oltre a un buon servizio antincendio, lasciare spazio tra gli edifici evita che le fiamme si propaghino."
       },
       "tip11": {
         "title": "Scava senza sosta",

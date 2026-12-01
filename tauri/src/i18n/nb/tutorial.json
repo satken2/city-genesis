@@ -346,7 +346,7 @@
     },
     "trade": {
       "title": "Kom i gang med internasjonal handel",
-      "description": "En lokal fabrikk vil selge til kunder i utlandet. Skip ut matvarene fra fabrikken gjennom havna, og hent varene byen mangler, med godstog fra nabolandet.",
+      "description": "En lokal fabrikk vil selge til kunder i utlandet. Skip ut matvarene fra fabrikken gjennom havnen, og hent varene byen mangler, med godstog fra nabolandet.",
       "step1": {
         "description": "Det trengs en eksportkai for å sende matvarene som produseres på øya, ut av landet. Bygg en «Containerterminal» på parsellen ved kysten med den gule markøren. Siden dette er en opplæring, hoppes byggetiden over.",
         "title": "Bygg en containerhavn"
@@ -414,13 +414,13 @@
     },
     "mining": {
       "title": "Utvinn naturressurser",
-      "description": "Under øya ligger det verdifulle ressurser, men det finnes ingen måte å frakte dem ut på. Åpne en gruve i fjellet og frakt malmen med godstog til havna, slik at øya kan eksportere den.",
+      "description": "Under øya ligger det verdifulle ressurser, men det finnes ingen måte å frakte dem ut på. Åpne en gruve i fjellet og frakt malmen med godstog til havnen, slik at øya kan eksportere den.",
       "step1": {
         "description": "Slå på visning av naturressurser, og åpne detaljpanelet for malmforekomsten i sørøst.",
         "title": "Se på malmforekomsten"
       },
       "step2": {
-        "description": "Bygg en «Gruve» på den gule parsellen over malmforekomsten i sørøst. Siden dette er en opplæring, hoppes byggetiden over.",
+        "description": "Bygg en «Metallgruve» på den gule parsellen over malmforekomsten i sørøst. Siden dette er en opplæring, hoppes byggetiden over.",
         "title": "Bygg en gruve"
       },
       "step3": {
@@ -498,20 +498,20 @@
     "intro": {
       "controls": "Du er nyvalgt ordfører, og vi ber deg bygge en by der beboerne kan leve trygt og godt. Byen har ennå verken boliger til nye beboere eller strøm og vann, som er helt nødvendig i hverdagen. Forleng veien, legg ut et boligområde og sørg for strøm og vann til de nye husene.",
       "scenario4": "Vi vil knytte boligområdet og arbeidsplassene sammen med jernbane, men på den planlagte traseen står det private bygninger og et offentlig sykehus. Kjøp opp tomtene og riv sykehuset for å gi plass til sporet. Før banen over veien på en viadukt, og pass på svinger og stigning. Når stasjonene og depotet er på plass, kan du koble til strømmen og sette togene i drift.",
-      "trade": "En lokal matvarefabrikk ønsker å selge produktene sine også i utlandet. Byen vil dessuten ha en vei for å hente inn varer den trenger fra utlandet. Skip ut matvarene fra fabrikken gjennom havna, og hent varene byen mangler, med godstog fra nabolandet.",
+      "trade": "En lokal matvarefabrikk ønsker å selge produktene sine også i utlandet. Byen vil dessuten ha en vei for å hente inn varer den trenger fra utlandet. Skip ut matvarene fra fabrikken gjennom havnen, og hent varene byen mangler, med godstog fra nabolandet.",
       "highway": "Når byen vokser, blir det flere biler som frakter folk og varer. For at gjennomgangstrafikken ikke skal havne på lokalveiene, vil vi gjerne ha en egen trasé klar i tide. Før motorveien over lokalveien, og bygg av- og påkjøringsramper slik at bilistene kommer seg til byen.",
-      "mining": "Under denne øya ligger det verdifulle ressurser. Men det finnes ingen måte å frakte dem fra fjellet til havnen, så øyas næringsliv får ikke glede av dem. Åpne en gruve i fjellet og frakt malmen med godstog til havna, slik at øya kan eksportere den.",
+      "mining": "Under denne øya ligger det verdifulle ressurser. Men det finnes ingen måte å frakte dem fra fjellet til havnen, så øyas næringsliv får ikke glede av dem. Åpne en gruve i fjellet og frakt malmen med godstog til havnen, slik at øya kan eksportere den.",
       "tourism": "Øyboerne ønsker at flere skal få se de gamle ruinene inne på øya. Men det finnes verken havn eller overnatting for turister, og heller ingen busslinje fra havnen til byen. Bygg et hotell ved ruinene og sett opp en bussrute dit fra passasjerterminalen. Når turistene kommer, sjekk hvor mange som tar bussen og hvor mye restauranten ved ruinene selger.",
       "heading": "En henvendelse til ordføreren",
       "windowTitle": "Opplæring",
-      "marine": "Denne byen ved bukta har ennå verken havn eller oljeanlegg. Fyll ut et område i sjøen til en kai for tankskip, og før råolje fra feltet under havbunnen i rør til kaia for eksport. Bygg en hengebro over innløpet til bukta og opprett et fergesamband mellom byen og øya."
+      "marine": "Denne byen ved bukten har ennå verken havn eller oljeanlegg. Fyll ut et område i sjøen til en kai for tankskip, og før råolje fra feltet under havbunnen i rør til kaien for eksport. Bygg en hengebru over innløpet til bukten og opprett et ferjesamband mellom byen og øya."
     },
     "marine": {
       "title": "Utvikle havet",
-      "description": "Denne byen ved bukta har ennå verken havn eller oljeanlegg. Fyll ut et område i sjøen til en kai for tankskip, og før råolje fra feltet under havbunnen i rør til kaia for eksport. Bygg en hengebro over innløpet til bukta og opprett et fergesamband mellom byen og øya.",
+      "description": "Denne byen ved bukten har ennå verken havn eller oljeanlegg. Fyll ut et område i sjøen til en kai for tankskip, og før råolje fra feltet under havbunnen i rør til kaien for eksport. Bygg en hengebru over innløpet til bukten og opprett et ferjesamband mellom byen og øya.",
       "step1": {
         "title": "Planlegg en utfylling",
-        "description": "En havn trenger en kai der store skip kan legge til, og land til anleggene. Fyll ut sjøen innerst i bukta for å skaffe land til havnen. Trykk på grunnarbeidsikonet, venstreklikk på de fire gule markørene etter tur for å tegne området, og høyreklikk for å lukke det. Kontroller at typen i overslaget er «Utfylling i sjø», og bekreft arbeidet."
+        "description": "En havn trenger en kai der store skip kan legge til, og land til anleggene. Fyll ut sjøen innerst i bukten for å skaffe land til havnen. Trykk på grunnarbeidsikonet, venstreklikk på de fire gule markørene etter tur for å tegne området, og høyreklikk for å lukke det. Kontroller at typen i overslaget er «Utfylling i sjø», og bekreft arbeidet."
       },
       "step2": {
         "title": "Gjør ferdig det utfylte landet",
@@ -527,12 +527,12 @@
       },
       "step5": {
         "title": "Slå en hengebru over innløpet",
-        "description": "Motorveien slutter på begge sider av innløpet til bukta. Innløpet er hele 1,6 km bredt, for bredt for en vanlig bru på rader av brupilarer, så knytt det sammen med en hengebru som krysser lange avstander i ett spenn. Under brua går skipsleden for store skip, så brua må ligge så høyt at skipene kommer under. Motorveiendene på begge sider er allerede lagt i den høyden. Åpne «Vei, jernbane og infrastruktur» i ikonpanelet, velg «4-felts hengebru» under «Motorveier», og trekk den fra nordenden (lyseblå sirkel) til sørenden (gul sirkel). Høyreklikk for å fastsette formen, trykk «Bekreft» i byggepanelet, og trykk deretter «Neste»."
+        "description": "Motorveien slutter på begge sider av innløpet til bukten. Innløpet er hele 1,6 km bredt, for bredt for en vanlig bru på rader av brupilarer, så knytt det sammen med en hengebru som krysser lange avstander i ett spenn. Under brua går skipsleden for store skip, så brua må ligge så høyt at skipene kommer under. Motorveiendene på begge sider er allerede lagt i den høyden. Åpne «Vei, jernbane og infrastruktur» i ikonpanelet, velg «4-felts hengebru» under «Motorveier», og trekk den fra nordenden (lyseblå sirkel) til sørenden (gul sirkel). Høyreklikk for å fastsette formen, trykk «Bekreft» i byggepanelet, og trykk deretter «Neste»."
       },
       "step6": {
         "title": "Finn oljefeltet under havbunnen",
         "description": "Nå skal du ta i bruk havets ressurser. Før du bygger en oljeterminal, må du sjekke at det finnes et oljefelt under havbunnen i nærheten. Trykk «Visning» i cockpiten for å åpne visningspanelet.",
-        "show": "Velg «Naturressurser» blant de loddrette fanene og sett den til «Vis». Nå ser du et oljefelt som brer seg under havbunnen i bukta. Klikk på oljefeltet ved den gule markøren for å åpne detaljene."
+        "show": "Velg «Naturressurser» blant de loddrette fanene og sett den til «Vis». Nå ser du et oljefelt som brer seg under havbunnen i bukten. Klikk på oljefeltet ved den gule markøren for å åpne detaljene."
       },
       "step7": {
         "title": "Bygg oljeterminalen",
@@ -556,7 +556,7 @@
       },
       "step12": {
         "title": "Tegn ferjeleden",
-        "description": "Nå tegner du leden skipet skal seile fra kaien på øya til kaien i byen. En skipsled kan ikke gå over land, så gå rundt nordsiden av øya, under hengebrua ved innløpet og inn i bukta, og venstreklikk underveis for å sette punkter. Velg «Ferjeled» under «Skipsleder», koble spissen av kaien på øya til spissen av kaien i byen, bekreft, og trykk deretter «Neste»."
+        "description": "Nå tegner du leden skipet skal seile fra kaien på øya til kaien i byen. En skipsled kan ikke gå over land, så gå rundt nordsiden av øya, under hengebrua ved innløpet og inn i bukten, og venstreklikk underveis for å sette punkter. Velg «Ferjeled» under «Skipsleder», koble spissen av kaien på øya til spissen av kaien i byen, bekreft, og trykk deretter «Neste»."
       },
       "step13": {
         "title": "Åpne ferjelinjen",
@@ -581,7 +581,7 @@
       },
       "tip3": {
         "title": "Gi plass!",
-        "description": "Brannvesenet er bare til hjelp når det kommer frem. Selv med en brannstasjon i byen sprer skadene seg hvis den ligger for langt unna eller veiene dit er kødannet. Se på plasseringen av stasjonene og veien frem, ikke bare på budsjettet."
+        "description": "Brannvesenet er bare til hjelp når det kommer frem. Selv med en brannstasjon i byen sprer skadene seg hvis den ligger for langt unna eller det er kø på veiene dit. Se på plasseringen av stasjonene og veien frem, ikke bare på budsjettet."
       },
       "tip5": {
         "title": "Tung vei å gå",

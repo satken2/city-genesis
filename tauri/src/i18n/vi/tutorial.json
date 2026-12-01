@@ -14,7 +14,7 @@
       "step2": {
         "title": "Nắm tình hình thành phố qua buồng lái",
         "tools": "Buồng lái ở cuối màn hình là nơi kiểm tra tình hình thành phố và cân nhắc việc cần làm tiếp theo. Với “Hiển thị”, bạn có thể tô màu để tìm những nơi đang thiếu hụt hoặc có vấn đề. Với “Bản đồ”, bạn có thể xem vị trí tương quan của toàn thành phố. Dù thành phố rộng đến đâu, chúng cũng giúp bạn tìm ra nơi cần đến.",
-        "tracking": "“Danh sách công dân” là nút để tìm cư dân theo tên…, hoặc xem lại cuộc sống và việc đi làm của những cư dân bạn quan tâm. Nếu thêm một người vào danh sách theo dõi trong chi tiết công dân, bạn có thể mở thông tin của người đó từ đây. Hãy dùng khi muốn hiểu cuộc sống của từng người mà con số chung của thành phố không cho thấy.",
+        "tracking": "“Danh sách công dân” là nút để tìm cư dân theo tên, hoặc xem lại cuộc sống và việc đi làm của những cư dân bạn quan tâm. Nếu thêm một người vào danh sách theo dõi trong chi tiết công dân, bạn có thể mở thông tin của người đó từ đây. Hãy dùng khi muốn hiểu cuộc sống của từng người mà con số chung của thành phố không cho thấy.",
         "bulldozer": "“Xe ủi” dùng để xóa lô đất trống hoặc hủy tòa nhà, con đường đang quy hoạch. Nhấn nút, rồi nhấp vào đối tượng trên màn hình 3D; xong thì nhấn lại nút để tắt. Muốn dỡ bỏ tòa nhà hoặc con đường đã hoàn công, hãy mở chi tiết của đối tượng đó và chọn giải tỏa.",
         "services": "Các đồng hồ tia sét, giọt nước và con tàu cho biết điện, nước và năng lực xuất nhập khẩu còn dư bao nhiêu. Đồng hồ càng gần đầy thì nhu cầu hoặc lượng xử lý càng lớn và phần dư càng ít. Nhấn vào để xem công trình công cộng và cơ sở xuất nhập khẩu. Trước khi mở rộng thành phố, hãy kiểm tra xem có cần xây thêm cơ sở không.",
         "score": "“Điểm” là chỉ số tổng hợp cho biết cư dân hài lòng với cuộc sống ở thành phố đến mức nào. Điểm càng cao, thành phố càng dễ sống. Cải thiện nhà ở, việc làm, y tế và môi trường sống sẽ giúp tăng điểm. Khi điểm giảm, hãy tìm xem cư dân đang gặp khó khăn gì.",
@@ -125,7 +125,7 @@
       },
       "step21": {
         "title": "Kiểm tra xem điện đã đến chưa",
-        "description": "Có nhà ở mà không có điện, nước thì cuộc sống không thể vận hành. Thị trấn này vẫn chưa có nhà máy điện lẫn hệ thống cấp nước. Hãy nhấp vào chung cư có điểm đánh dấu màu vàng nơi người dân đang sống để mở chi tiết, chọn một bên thuê trong thẻ “Thông tin tòa nhà”, rồi mở thẻ “Cung cầu và giao dịch”; bạn sẽ thấy lượng điện nhận được đang là 0."
+        "description": "Có nhà ở mà không có điện, nước thì cũng không thể sinh sống. Thị trấn này vẫn chưa có nhà máy điện lẫn hệ thống cấp nước. Hãy nhấp vào chung cư có điểm đánh dấu màu vàng nơi người dân đang sống để mở chi tiết, chọn một bên thuê trong thẻ “Thông tin tòa nhà”, rồi mở thẻ “Cung cầu và giao dịch”; bạn sẽ thấy lượng điện nhận được đang là 0."
       },
       "step22": {
         "title": "Xây nhà máy điện mặt trời",
@@ -420,7 +420,7 @@
         "title": "Kiểm tra mạch quặng"
       },
       "step2": {
-        "description": "Hãy xây “Mỏ” trên lô đất màu vàng nằm trên mạch quặng phía đông nam. Vì đây là hướng dẫn nên thời gian thi công sẽ được bỏ qua.",
+        "description": "Hãy xây “Mỏ kim loại” trên lô đất màu vàng nằm trên mạch quặng phía đông nam. Vì đây là hướng dẫn nên thời gian thi công sẽ được bỏ qua.",
         "title": "Xây mỏ"
       },
       "step3": {
@@ -531,7 +531,7 @@
       },
       "step6": {
         "title": "Tìm mỏ dầu dưới đáy biển",
-        "description": "Tiếp theo, hãy tận dụng tài nguyên biển. Trước khi xây trạm dầu, hãy kiểm tra xem dưới đáy biển gần đó có mỏ dầu không. Nhấn “Hiển thị” trên bảng điều khiển để mở bảng hiển thị.",
+        "description": "Tiếp theo, hãy tận dụng tài nguyên biển. Trước khi xây trạm dầu, hãy kiểm tra xem dưới đáy biển gần đó có mỏ dầu không. Nhấn “Hiển thị” trên buồng lái để mở bảng hiển thị.",
         "show": "Chọn “Tài nguyên thiên nhiên” trong các thẻ xếp dọc và chuyển sang “Hiện”. Bạn sẽ thấy mỏ dầu trải rộng dưới đáy vịnh. Nhấp vào mỏ dầu gần điểm đánh dấu màu vàng để mở bảng chi tiết."
       },
       "step7": {
@@ -637,7 +637,7 @@
       },
       "tip18": {
         "title": "Địa ngục đi làm",
-        "description": "Thời gian đi làm dài làm giảm thời gian rảnh, kéo theo chi tiêu cho giải trí. Hãy xem lại khoảng cách giữa nhà và nơi làm việc cũng như tình trạng tắc đường trên đường đi làm. Với người dân chỉ về nhà để ngủ, khu phố sầm uất của bạn cũng chỉ là cảnh vật lướt qua ô cửa xe."
+        "description": "Thời gian đi làm dài làm giảm thời gian rảnh, kéo theo giảm chi tiêu cho giải trí. Hãy xem lại khoảng cách giữa nhà và nơi làm việc cũng như tình trạng tắc đường trên đường đi làm. Với người dân chỉ về nhà để ngủ, khu phố sầm uất của bạn cũng chỉ là cảnh vật lướt qua ô cửa xe."
       },
       "tip19": {
         "title": "Nhìn xa trông rộng",

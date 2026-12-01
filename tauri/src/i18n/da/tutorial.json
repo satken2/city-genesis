@@ -129,7 +129,7 @@
       },
       "step22": {
         "title": "Byg et solcelleanlæg",
-        "description": "For at levere el skal du først have et kraftværk, der producerer den. Byg et »Solcellepark« på parcellen med den gule markør. Normalt tager det tid at bygge, men da det er en tutorial, springes byggetiden over."
+        "description": "For at levere el skal du først have et kraftværk, der producerer den. Byg en »Solcellepark« på parcellen med den gule markør. Normalt tager det tid at bygge, men da det er en tutorial, springes byggetiden over."
       },
       "step23": {
         "title": "Byg en transformerstation",
@@ -420,7 +420,7 @@
         "title": "Undersøg malmforekomsten"
       },
       "step2": {
-        "description": "Byg en »Mine« på den gule parcel oven på malmforekomsten i sydøst. Da det er en tutorial, springes byggetiden over.",
+        "description": "Byg en »Metalmine« på den gule parcel oven på malmforekomsten i sydøst. Da det er en tutorial, springes byggetiden over.",
         "title": "Byg en mine"
       },
       "step3": {
@@ -577,7 +577,7 @@
       },
       "tip2": {
         "title": "Den lange kamp for trygheden",
-        "description": "Borgere, der vokser op i utrygge omgivelser, har også som voksne lettere ved at begå kriminalitet. Hold fast i både politiindsatsen og forbedringen af de miljøer, børnene vokser op i. Det tager mindst en generation at gøre byen tryg fra bunden."
+        "description": "Borgere, der vokser op i utrygge omgivelser, er også som voksne mere tilbøjelige til at begå kriminalitet. Hold fast i både politiindsatsen og forbedringen af de miljøer, børnene vokser op i. Det tager mindst en generation at gøre byen tryg fra bunden."
       },
       "tip3": {
         "title": "Gør plads!",
@@ -721,7 +721,7 @@
       },
       "tip39": {
         "title": "Den service koster",
-        "description": "Offentlig service som spildevandsrensning, affaldshåndtering, kommunikation og sundhed kan være gratis fra start. Sætter du en pris, betaler brugerne en del af driftsudgifterne. Om priserne skal være venlige over for borgerne eller ret selvsikre, er op til borgmesteren."
+        "description": "Offentlig service som spildevandsrensning, affaldshåndtering, kommunikation og sundhed kan være gratis fra start. Sætter du en pris, betaler brugerne en del af driftsudgifterne. Om priserne skal være borgervenlige eller lidt mere saftige, er op til borgmesteren."
       },
       "tip40": {
         "title": "Kopiér, indsæt, by",

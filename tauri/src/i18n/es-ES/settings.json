@@ -22,7 +22,7 @@
       "label": "Tamaño de letra",
       "large": "Grande",
       "medium": "Mediano",
-      "small": "Chico",
+      "small": "Pequeño",
       "custom": "Personalizado",
       "preview": "Tamaño actual"
     },
@@ -62,7 +62,7 @@
     },
     "language": {
       "label": "Idioma",
-      "description": "Idioma de visualización de la interfaz. No es el mismo que el idioma de los datos guardados.",
+      "description": "Idioma de visualización de la interfaz. No es el mismo que el idioma de la partida guardada.",
       "ja": "日本語",
       "en": "English",
       "es-419": "Español (Latinoamérica)",

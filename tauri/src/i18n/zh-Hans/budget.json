@@ -81,7 +81,7 @@
   "financialPolicy": {
     "nominalGdp": "名义GDP",
     "realGdp": "实际GDP",
-    "gdpChart": "GDP走势（实际・名义）",
+    "gdpChart": "GDP走势（实际·名义）",
     "priceChart": "物价走势（GDP平减指数）",
     "noData": "执行模拟后将显示历史图表",
     "breakdownEmpty": "进行回合后将显示GDP构成",

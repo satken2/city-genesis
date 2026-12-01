@@ -81,7 +81,7 @@
   "financialPolicy": {
     "nominalGdp": "명목 GDP",
     "realGdp": "실질 GDP",
-    "gdpChart": "GDP 추이(실질・명목)",
+    "gdpChart": "GDP 추이(실질·명목)",
     "priceChart": "물가 추이(GDP 디플레이터)",
     "noData": "시뮬레이션 실행 후 이력 그래프가 표시됩니다",
     "breakdownEmpty": "턴을 진행하면 GDP 내역이 표시됩니다",

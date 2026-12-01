@@ -11,21 +11,21 @@
     "reloadHint": "백엔드 초기화가 끝난 뒤 다시 불러오면 최신 값이 반영됩니다",
     "fetchError": "파라미터를 가져오지 못했습니다",
     "category": {
-      "population": "인구・이민",
+      "population": "인구·이민",
       "citizen": "시민 생활",
       "economy": "경제",
-      "labor": "노동・임금",
+      "labor": "노동·임금",
       "education": "교육",
-      "construction": "건설・부동산",
+      "construction": "건설·부동산",
       "environment": "환경",
       "traffic": "교통",
       "general": "일반",
-      "pathfind": "교통・경로",
-      "building": "건물・건설",
-      "disaster": "재해・치안",
+      "pathfind": "교통·경로",
+      "building": "건물·건설",
+      "disaster": "재해·치안",
       "slum": "판자촌",
-      "production": "생산・재고",
-      "zone": "지구・구획",
+      "production": "생산·재고",
+      "zone": "지구·구획",
       "financial": "금융"
     },
     "param": {
@@ -116,12 +116,12 @@
         "desc": "초등 교육이 종료되는 연령(고등학교 졸업 상당)."
       },
       "UNIVERSITY_END_AGE": {
-        "label": "대학 졸업・독립 연령",
+        "label": "대학 졸업·독립 연령",
         "desc": "고등 교육을 마치고 가구에서 독립하는 연령."
       },
       "MIN_WORKING_AGE": {
         "label": "취업 가능 최저 연령",
-        "desc": "이 연령 미만의 시민은 구직 대상・실업률 집계 대상에서 제외됩니다."
+        "desc": "이 연령 미만의 시민은 구직 대상·실업률 집계 대상에서 제외됩니다."
       },
       "BUILDING_FLOOR_LIMIT": {
         "label": "최고 층수(층)",
@@ -217,10 +217,10 @@
     "skipConstruction": {
       "label": "건설 기간과 비용 생략",
       "building": "건물",
-      "path": "도로・선로"
+      "path": "도로·선로"
     },
     "freeSupply": {
-      "label": "상품 무한・무료 공급",
+      "label": "상품 무한·무료 공급",
       "electricity": "전력",
       "water": "상수도",
       "garbage": "폐기물 처리",

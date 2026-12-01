@@ -1936,7 +1936,7 @@
             "2": "Locuiesc într-o casă în care trage curentul pe toate părțile. Câte camere are casa primarului?",
             "3": "Toată familia stă într-o singură cameră. Ce mai era aia, intimitate?",
             "4": "Tavanul e atât de jos că mă lovesc cu capul când mă ridic.",
-            "5": "Locuiesc în {{homeKind}} și, când plouă, țin umbrela deschisă și-n casă.",
+            "5": "Locuința mea: {{homeKind}}. Când plouă, țin umbrela deschisă și-n casă.",
             "6": "Doar {{area}} m². Când întind salteaua, ajunge până la ușa de la intrare.",
             "7": "Câte {{perPerson}} m² de om. Când deschid frigiderul, dă de ușa de la intrare.",
             "8": "Plouă în casă așa de rău că am înșirat șapte oale pe jos.",
@@ -1960,7 +1960,7 @@
             "0": "Casa e de mărime decentă. Mi-am dat seama că pentru dezordine nu pot da vina pe primar.",
             "1": "Locuiesc pe {{area}} m². Nici bine, nici rău.",
             "2": "În fiecare zi îmi zic: încă o cameră și-ar fi perfect.",
-            "3": "Locuiesc în {{homeKind}}. După ce te obișnuiești, merge.",
+            "3": "Locuința mea: {{homeKind}}. După ce te obișnuiești, merge.",
             "4": "Câte {{perPerson}} m² de persoană. Nici larg, nici strâmt.",
             "5": "Casa e obișnuită. Măcar de-ar avea ceva mai mult loc de depozitare.",
             "6": "La {{area}} m², dacă fac ordine, pare spațios. Numai că ordinea nu se face singură.",
@@ -2398,7 +2398,7 @@
           },
           "1": {
             "0": "Am mult de lucru și aproape deloc timp pentru mine.",
-            "1": "Munca la {{employerKind}} e grea fizic.",
+            "1": "Locul meu de muncă: {{employerKind}}. Fizic, e o muncă grea.",
             "2": "Timp liber pe zi: {{freeHours}} h. Nu ajunge.",
             "3": "Și în zilele libere mă doboară oboseala și doar dorm.",
             "4": "Atâtea ore suplimentare că în timpul săptămânii doar muncesc.",
@@ -2430,7 +2430,7 @@
             "6": "Colegii sunt de treabă și se lucrează ușor.",
             "7": "Îmi permit să văd un film într-o seară din timpul săptămânii.",
             "8": "Îmi mai rămâne energie să-mi fac planuri de weekend.",
-            "9": "Munca la {{employerKind}} pare să mi se potrivească."
+            "9": "Locul meu de muncă: {{employerKind}}. Se pare că mi se potrivește."
           },
           "4": {
             "0": "{{employer}} – cel mai bun loc de muncă.",
@@ -2592,7 +2592,7 @@
             "6": "Am început să înțeleg lecțiile și acum îmi place.",
             "7": "Și cu cercul, și cu învățatul merge bine.",
             "8": "Orele sunt interesante și ziua trece cât ai clipi.",
-            "9": "Ce bine că la {{schoolKind}} avem toate dotările."
+            "9": "Ce bine că școala mea ({{schoolKind}}) are toate dotările."
           },
           "4": {
             "0": "{{school}} – cea mai tare școală!",
@@ -3130,13 +3130,13 @@
           "0": {
             "0": "S-a deschis {{place}} ({{placeKind}}) aici aproape. Felicitări, dar nemulțumirile mele rămân la dosar separat, domnule primar.",
             "1": "S-a deschis {{place}}? Oricum nu mă privește.",
-            "2": "Iar {{placeKind}}? Sigur avem nevoie de altceva mai urgent.",
+            "2": "Din nou: {{placeKind}}? Sigur avem nevoie de altceva mai urgent.",
             "3": "S-a deschis {{place}}, dar viața mea nu se schimbă deloc.",
-            "4": "Înainte să ne dai {{placeKind}}, ar fi alte lucruri de reparat.",
+            "4": "Un loc nou ({{placeKind}})? Ar fi alte lucruri de reparat mai întâi.",
             "5": "Lucrările de la {{place}} au fost gălăgioase. Asta e tot ce țin minte.",
             "6": "S-a deschis {{place}} aici aproape. Doar mai multă lume și mai multă înghesuială.",
             "7": "Se pare că s-a deschis {{place}}. Eu dormeam.",
-            "8": "Cu sau fără {{placeKind}}, portofelul meu tot gol rămâne."
+            "8": "{{placeKind}}? Cu sau fără, portofelul meu tot gol rămâne."
           },
           "1": {
             "0": "S-a deschis {{place}} aici aproape. Sper să nu fie gălăgie.",
@@ -3153,19 +3153,19 @@
             "0": "S-a deschis {{place}} ({{placeKind}}) aici aproape.",
             "1": "Se pare că s-a deschis {{place}}.",
             "2": "Am văzut că s-a deschis {{place}}.",
-            "3": "Mă întreb ce fel de {{placeKind}} o fi {{place}}.",
+            "3": "{{place}} ({{placeKind}}): mă întreb cum o fi.",
             "4": "S-a deschis {{place}} aici în cartier, o să trec să arunc o privire.",
             "5": "Nici n-am observat când au terminat {{place}}.",
-            "6": "Când ai {{placeKind}} aproape, se schimbă și atmosfera din cartier.",
+            "6": "Un loc nou prin apropiere ({{placeKind}}) schimbă și atmosfera din cartier.",
             "7": "Abia ieri am observat firma de la {{place}}.",
-            "8": "Acum că avem și {{placeKind}} prin apropiere, am încă un traseu de plimbare."
+            "8": "Loc nou prin apropiere: {{placeKind}}. Am încă un traseu de plimbare."
           },
           "3": {
             "0": "S-a deschis {{place}} aici aproape și e mult mai comod acum.",
             "1": "{{place}} ({{placeKind}}) arată bine.",
             "2": "Abia aștept să merg la {{place}}.",
             "3": "De când s-a deschis {{place}}, parcă s-a luminat cartierul.",
-            "4": "E liniștitor să ai {{placeKind}} aproape.",
+            "4": "{{placeKind}} prin apropiere? E liniștitor.",
             "5": "Cu {{place}} în zonă, sigur o să vină mai multă lume în {{zone}}.",
             "6": "Vorbesc cu vecinii despre {{place}}, e noul subiect de discuție.",
             "7": "Odată cu {{place}}, orașul parcă a mai făcut un pas înainte.",
@@ -3174,7 +3174,7 @@
           "4": {
             "0": "S-a deschis {{place}} aici aproape! Super!",
             "1": "S-a deschis {{place}} și tot cartierul e în sărbătoare.",
-            "2": "Acum că avem {{placeKind}}, în {{zone}} se trăiește și mai bine.",
+            "2": "Loc nou: {{placeKind}}. Acum în {{zone}} se trăiește și mai bine.",
             "3": "S-a deschis {{place}}! Cea mai bună veste a lunii!",
             "4": "{{placeKind}} în cartier! Domnule primar, te pricepi!",
             "5": "În ziua în care s-a deschis {{place}}, n-am rezistat și mi-am făcut o poză de amintire.",
@@ -4103,10 +4103,10 @@
         "opened": {
           "0": {
             "0": "Se pare că s-a deschis {{place}}. Oricum o să se închidă curând.",
-            "1": "Iar {{placeKind}}. Sigur ne trebuie altceva mai mult.",
+            "1": "Din nou: {{placeKind}}. Sigur ne trebuie altceva mai mult.",
             "2": "S-a deschis {{place}}? Oricum e departe de casa mea, nu?",
             "3": "S-a deschis {{place}}? Și asta o să-mi ușureze viața?",
-            "4": "Cu {{placeKind}} în plus, orașul tot nu se schimbă.",
+            "4": "Încă un loc nou ({{placeKind}})? Orașul tot nu se schimbă.",
             "5": "La tăierea panglicii de la {{place}}, primarul părea tare mulțumit de sine.",
             "6": "Înainte să construiți {{place}}, erau o grămadă de drumuri de reparat.",
             "7": "{{place}} ({{placeKind}})? N-am auzit în viața mea de numele ăsta.",
@@ -4116,34 +4116,34 @@
             "0": "S-a deschis {{place}} ({{placeKind}}), se zice. Nu-mi fac mari speranțe.",
             "1": "N-am timp să merg la {{place}}, chiar dacă abia s-a deschis.",
             "2": "Se pare că s-a deschis {{place}}. Poate trec într-o zi să văd.",
-            "3": "S-a deschis {{placeKind}}? Iar o să fie mai multe ambuteiaje.",
+            "3": "Loc nou: {{placeKind}}? Iar o să fie mai multe ambuteiaje.",
             "4": "Am auzit de {{place}}. Mai mult nu mă interesează.",
             "5": "{{place}} ({{placeKind}})… sper să meargă bine.",
             "6": "Abia acum am aflat că s-a deschis {{place}}.",
             "7": "E bine că s-a deschis {{place}}, dar o să găsească oameni care să lucreze acolo?",
-            "8": "Chiar dacă se deschide {{placeKind}}, în cartierul meu nu se schimbă nimic."
+            "8": "Loc nou: {{placeKind}}. Dar în cartierul meu nu se schimbă nimic."
           },
           "2": {
             "0": "Se pare că s-a deschis în oraș {{place}} ({{placeKind}}).",
             "1": "Se pare că s-a deschis {{place}}.",
             "2": "{{place}}… am auzit doar de nume.",
-            "3": "Am văzut la știri că s-a deschis {{placeKind}}.",
+            "3": "Am văzut la știri că s-a deschis un loc nou: {{placeKind}}.",
             "4": "Odată cu {{place}}, orașul s-a mai schimbat puțin.",
             "5": "{{place}}… o să caut pe hartă unde e.",
-            "6": "La serviciu se vorbea că s-a deschis {{placeKind}}.",
+            "6": "La serviciu se vorbea de un loc nou: {{placeKind}}.",
             "7": "Deschiderea de la {{place}} a fost anunțată la avizierul orașului.",
-            "8": "Se pare că avem încă o unitate de tip {{placeKind}}."
+            "8": "Încă un loc nou, se pare: {{placeKind}}."
           },
           "3": {
             "0": "S-a deschis {{place}}, se zice. Aș vrea să merg să văd.",
             "1": "Abia aștept să văd noul loc: {{placeKind}}.",
             "2": "Simt că orașul crește. Mă bucur că avem {{place}}.",
-            "3": "Când se deschide ceva nou, ca {{placeKind}}, orașul prinde viață.",
+            "3": "Când se deschide ceva nou ({{placeKind}}), orașul prinde viață.",
             "4": "S-a deschis {{place}}, probabil o să fie și mai multe locuri de muncă.",
             "5": "{{place}} ({{placeKind}}) pare să aibă o reputație bună.",
             "6": "Orașul a devenit încă un pic mai comod. Mulțumim, {{place}}!",
             "7": "Toată lumea din oraș e cu ochii pe deschiderea de la {{place}}.",
-            "8": "Cred că orașul chiar avea nevoie de {{placeKind}}."
+            "8": "Loc nou: {{placeKind}}. Cred că orașul chiar avea nevoie de așa ceva."
           },
           "4": {
             "0": "S-a deschis {{place}}! Orașul e tot mai frumos.",
@@ -4174,7 +4174,7 @@
             "1": "Păcat că s-a închis {{place}}.",
             "2": "Am auzit că s-a închis {{place}}, m-a cam șocat.",
             "3": "S-a închis {{place}}, deci. Și-mi plăcea atât de mult.",
-            "4": "Cu tot mai puține locuri de tip {{placeKind}}, orașul devine trist.",
+            "4": "Încă o închidere ({{placeKind}}) și orașul devine mai trist.",
             "5": "S-a închis {{place}} și un cunoscut care lucra acolo e la ananghie.",
             "6": "S-a închis {{place}}, iar viața devine un pic mai incomodă.",
             "7": "Am văzut cum dădeau jos firma de la {{place}}. O să-mi lipsească.",
@@ -4185,7 +4185,7 @@
             "1": "Pare că {{place}} ({{placeKind}}) nu mai există.",
             "2": "Am auzit că s-a închis {{place}}.",
             "3": "La {{place}}, când m-am uitat, era deja liniște.",
-            "4": "Și {{placeKind}} poate dispărea, cine-ar fi crezut.",
+            "4": "{{placeKind}}: uite că și astfel de locuri pot dispărea, cine-ar fi crezut.",
             "5": "Oare ce o să se construiască unde a fost {{place}}?",
             "6": "Se pare că s-a închis {{place}}. Așa sunt vremurile, probabil.",
             "7": "Se pare că la {{place}} lucrurile mergeau greu în ultima vreme.",
@@ -4198,7 +4198,7 @@
             "3": "Chiar dacă nu mai există, n-o să uit de {{place}}.",
             "4": "Sper ca cei care lucrau la {{place}} să-și găsească repede alt loc de muncă.",
             "5": "{{place}}, mulțumim pentru tot. Ți-ai meritat odihna.",
-            "6": "Locurile de tip {{placeKind}} vin și pleacă. Să vedem ce urmează.",
+            "6": "{{placeKind}}: locurile de felul ăsta vin și pleacă. Să vedem ce urmează.",
             "7": "Închiderea de la {{place}} poate fi începutul a ceva nou.",
             "8": "Acum că nu mai e {{place}}, sigur se vor strădui alții să țină locul."
           },
@@ -4208,7 +4208,7 @@
             "2": "În cartier am făcut concurs de ghicit ce o să apară acolo unde a fost {{place}}!",
             "3": "S-a închis {{place}}? În {{city}} găsești repede altceva.",
             "4": "{{place}}, mulțumim pentru toți anii ăștia! Succes mai departe!",
-            "5": "Chiar dacă s-a închis {{placeKind}}, în orașul ăsta sunt o mulțime de lucruri faine.",
+            "5": "S-a închis un loc ({{placeKind}})? În orașul ăsta sunt oricum o mulțime de lucruri faine.",
             "6": "E trist când se închide ceva, dar {{city}} nu se oprește!",
             "7": "Unde a fost {{place}}, m-aș bucura să facă un parc.",
             "8": "Cu amintirile de la {{place}} în suflet, îmi caut un nou loc preferat!"
@@ -4415,12 +4415,12 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Se pare că {{target}} se epuizează în vreo {{remaining_epochs}} ture. Și pe urmă?",
-            "1": "Umblă vorba că {{target}} e pe terminate. Domnule primar, ai un plan B?",
-            "2": "Am auzit că la {{target}} s-a scos aproape tot. Dealurile arată cam pustii acum.",
-            "3": "Se zice că {{target}} nu mai ține mult în ritmul ăsta. Sper să nu-mi pierd și slujba.",
+            "0": "{{target}}: se pare că se epuizează în vreo {{remaining_epochs}} ture. Și pe urmă?",
+            "1": "{{target}}: umblă vorba că e pe terminate. Domnule primar, ai un plan B?",
+            "2": "{{target}}: am auzit că s-a scos aproape tot. Dealurile arată cam pustii acum.",
+            "3": "{{target}}: se zice că nu mai ține mult în ritmul ăsta. Sper să nu-mi pierd și slujba.",
             "4": "Lumea zice că se termină resursele. Ce-ai scos, nu mai ai. Cine-ar fi crezut?",
-            "5": "Se zice că la {{target}} n-a mai rămas mare lucru. Ce lăsăm generației următoare?"
+            "5": "{{target}}: se zice că n-a mai rămas mare lucru. Ce lăsăm generației următoare?"
           }
         },
         "facility_inoperative_labor": {
@@ -4485,12 +4485,12 @@
         },
         "resource_depleted": {
           "1": {
-            "0": "Se pare că {{target}} s-a epuizat în sfârșit. S-a terminat fără mare tam-tam.",
-            "1": "Zice că la {{target}} nu mai e nimic de scos. Ce se face cu oamenii care lucrau acolo?",
-            "2": "Am auzit că {{target}} a secat. Ar trebui să ne gândim din timp la următoarea sursă de venit.",
+            "0": "{{target}}: se pare că s-a epuizat în sfârșit. S-a terminat fără mare tam-tam.",
+            "1": "{{target}}: se zice că nu mai e nimic de scos. Ce se face cu oamenii care lucrau acolo?",
+            "2": "{{target}}: am auzit că a secat. Ar trebui să ne gândim din timp la următoarea sursă de venit.",
             "3": "Umblă vorba că s-a terminat o resursă. Domnule primar, o scoatem la capăt cu importuri?",
-            "4": "Se zice că la {{target}} s-a făcut liniște de tot.",
-            "5": "Lumea zice că din {{target}} n-a mai rămas nimic. Trebuia să prețuim ce aveam cât încă aveam."
+            "4": "{{target}}: se zice că la exploatare s-a făcut liniște de tot.",
+            "5": "{{target}}: lumea zice că n-a mai rămas nimic. Trebuia să prețuim ce aveam cât încă aveam."
           }
         },
         "facility_inoperative_high_skill": {

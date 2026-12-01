@@ -2398,7 +2398,7 @@
           },
           "1": {
             "0": "W pracy urwanie głowy, prawie nie mam czasu dla siebie.",
-            "1": "Moje miejsce pracy to {{employerKind}}. Fizycznie to ciężka harówka.",
+            "1": "Moje miejsce pracy: {{employerKind}}. Fizycznie to ciężka harówka.",
             "2": "Wolny czas: {{freeHours}} godz. dziennie. Za mało.",
             "3": "W dni wolne tylko odsypiam zmęczenie.",
             "4": "Tyle nadgodzin, że w tygodniu jest prawie tylko praca.",
@@ -2430,7 +2430,7 @@
             "6": "Atmosfera w pracy jest dobra, pracuje się przyjemnie.",
             "7": "W tygodniu wieczorem mam czas obejrzeć film.",
             "8": "Zostaje mi energia na weekendowe plany.",
-            "9": "Moje miejsce pracy to {{employerKind}}. Chyba to praca dla mnie."
+            "9": "Moje miejsce pracy: {{employerKind}}. Chyba to praca dla mnie."
           },
           "4": {
             "0": "{{employer}} to najlepsze miejsce pracy.",
@@ -2592,7 +2592,7 @@
             "6": "Zaczynam rozumieć materiał i nauka zaczyna cieszyć.",
             "7": "I zajęcia pozalekcyjne, i nauka idą dobrze.",
             "8": "Lekcje są tak ciekawe, że dzień mija w mgnieniu oka.",
-            "9": "Moja szkoła to {{schoolKind}}, a wyposażenie ma pierwsza klasa. Bardzo to pomaga."
+            "9": "Moja szkoła: {{schoolKind}}. Wyposażenie pierwsza klasa – bardzo to pomaga."
           },
           "4": {
             "0": "{{school}} to najlepsza szkoła!",
@@ -3130,18 +3130,18 @@
           "0": {
             "0": "W okolicy otwarto nowy obiekt: {{place}} ({{placeKind}}). Gratulacje gratulacjami, ale moje skargi na życie to osobna sprawa, Burmistrzu.",
             "1": "Nowe otwarcie: {{place}}. I tak mnie to nie dotyczy.",
-            "2": "Znowu {{placeKind}}? Są chyba ważniejsze potrzeby.",
+            "2": "{{placeKind}}? Znowu? Są chyba ważniejsze potrzeby.",
             "3": "Niech sobie otwierają: {{place}}. Moje życie i tak się nie zmieni.",
             "4": "Zamiast stawiać nowy obiekt ({{placeKind}}), lepiej najpierw naprawić to, co się sypie.",
             "5": "Pamiętam tylko hałas z budowy. Teraz stoi tam {{place}}.",
             "6": "W okolicy nowy obiekt: {{place}}. Będzie tylko więcej ludzi i tłok.",
             "7": "Podobno było otwarcie: {{place}}. Przespane.",
-            "8": "Nawet jak powstanie {{placeKind}}, w portfelu nie przybędzie."
+            "8": "Nawet jak powstanie nowy obiekt ({{placeKind}}), w portfelu nie przybędzie."
           },
           "1": {
             "0": "Nowość w okolicy: {{place}}. Oby nie zrobiło się głośno.",
             "1": "Otwarcie: {{place}}. Zobaczymy, co z tego będzie.",
-            "2": "Nowy obiekt, {{placeKind}}… Oby szybko nie splajtował.",
+            "2": "Nowy obiekt ({{placeKind}})… Oby szybko nie splajtował.",
             "3": "Otwarcie: {{place}}. Boję się, że pod domem będzie więcej aut.",
             "4": "{{placeKind}} w okolicy. Nie jest źle, ale wielkich nadziei nie mam.",
             "5": "{{place}}? Wiem o otwarciu. Jeszcze nie było okazji zajrzeć.",
@@ -3153,10 +3153,10 @@
             "0": "W okolicy powstał nowy obiekt: {{place}} ({{placeKind}}).",
             "1": "Podobno jest nowe otwarcie: {{place}}.",
             "2": "O, nowe miejsce: {{place}}.",
-            "3": "{{place}}… Ciekawi mnie, co to za {{placeKind}}.",
+            "3": "{{place}} ({{placeKind}})… Ciekawi mnie, co to za miejsce.",
             "4": "Nowe w okolicy: {{place}}. Zajrzę tam przy okazji.",
             "5": "{{place}} – nawet nie wiem, kiedy to zbudowano.",
-            "6": "Kiedy w pobliżu powstaje {{placeKind}}, okolica od razu wygląda inaczej.",
+            "6": "Kiedy w pobliżu powstaje nowy obiekt ({{placeKind}}), okolica od razu wygląda inaczej.",
             "7": "Szyld z napisem „{{place}}” wczoraj pierwszy raz rzucił mi się w oczy.",
             "8": "Powstał nowy obiekt ({{placeKind}}), więc mam o jedną trasę spacerową więcej."
           },
@@ -4103,89 +4103,89 @@
         "opened": {
           "0": {
             "0": "Podobno otworzyli nowy obiekt: {{place}}. I tak zaraz zbankrutuje.",
-            "1": "Znowu {{placeKind}}. Są przecież pilniejsze potrzeby.",
+            "1": "{{placeKind}}, i to znowu. Są przecież pilniejsze potrzeby.",
             "2": "Nowy obiekt: {{place}}? Pewnie i tak daleko od mojego domu.",
             "3": "Otwarcie: {{place}}? I co, od tego łatwiej mi się będzie żyło?",
-            "4": "Jeszcze jeden obiekt typu {{placeKind}} miasta nie zmieni.",
+            "4": "Jeszcze jeden obiekt ({{placeKind}}) miasta nie zmieni.",
             "5": "Przecięcie wstęgi: {{place}}. Zadowolona mina burmistrza mówiła wszystko.",
             "6": "Zanim powstanie {{place}}, jest masa dróg do naprawienia.",
-            "7": "Nowy obiekt typu {{placeKind}}: {{place}}? Pierwsze słyszę.",
+            "7": "Nowy obiekt: {{place}} ({{placeKind}})? Pierwsze słyszę.",
             "8": "{{place}}? Słyszę o tym, ale serce nawet nie drgnie."
           },
           "1": {
-            "0": "Podobno otworzyli nowy obiekt typu {{placeKind}}: {{place}}. Nie spodziewam się wiele.",
+            "0": "Podobno otworzyli nowy obiekt: {{place}} ({{placeKind}}). Nie spodziewam się wiele.",
             "1": "Nowy obiekt, {{place}}, a ja nie mam kiedy tam pójść.",
             "2": "Podobno jest już {{place}}. Może kiedyś zajrzę.",
-            "3": "Nowy obiekt typu {{placeKind}}? Znowu przybędzie korków.",
+            "3": "Nowy obiekt ({{placeKind}})? Znowu przybędzie korków.",
             "4": "{{place}}? Słyszę plotki. Nic więcej mnie to nie obchodzi.",
-            "5": "Nowy obiekt typu {{placeKind}}: {{place}}. Oby się udało.",
+            "5": "Nowy obiekt: {{place}} ({{placeKind}}). Oby się udało.",
             "6": "Że jest już {{place}}, dowiaduję się dopiero teraz.",
             "7": "{{place}} – fajnie, że ruszyło, ale czy znajdą się chętni do pracy?",
-            "8": "Nawet jak powstanie nowy obiekt typu {{placeKind}}, w mojej okolicy nic się nie zmieni."
+            "8": "Nawet jak powstanie nowy obiekt ({{placeKind}}), w mojej okolicy nic się nie zmieni."
           },
           "2": {
-            "0": "Podobno w mieście ruszył nowy obiekt typu {{placeKind}}: {{place}}.",
+            "0": "Podobno w mieście ruszył nowy obiekt: {{place}} ({{placeKind}}).",
             "1": "Podobno już działa: {{place}}.",
             "2": "{{place}}? Znam tylko z nazwy.",
-            "3": "W wiadomościach mówili, że jest nowy obiekt typu {{placeKind}}.",
+            "3": "W wiadomościach mówili, że jest nowy obiekt ({{placeKind}}).",
             "4": "Jest {{place}} i miasto znowu trochę się zmieniło.",
             "5": "{{place}} – sprawdzę kiedyś, gdzie to jest.",
-            "6": "W pracy wszyscy rozmawiali o nowym obiekcie typu {{placeKind}}.",
+            "6": "W pracy wszyscy rozmawiali o nowym obiekcie ({{placeKind}}).",
             "7": "Otwarcie: {{place}} – było ogłoszenie na miejskiej tablicy.",
-            "8": "Wygląda na to, że przybył kolejny obiekt typu {{placeKind}}."
+            "8": "Wygląda na to, że przybył kolejny obiekt ({{placeKind}})."
           },
           "3": {
             "0": "Podobno jest już {{place}}. Chcę tam zajrzeć!",
-            "1": "Nowy obiekt typu {{placeKind}} – nie mogę się doczekać.",
+            "1": "Nowy obiekt ({{placeKind}}) – nie mogę się doczekać.",
             "2": "Czuć, że miasto rośnie. Jest {{place}}, to cieszy.",
-            "3": "Jak powstaje nowy obiekt typu {{placeKind}}, w mieście robi się żywiej.",
+            "3": "Jak powstaje nowy obiekt ({{placeKind}}), w mieście robi się żywiej.",
             "4": "Jest {{place}}, pewnie przybędzie też miejsc pracy.",
-            "5": "Nowy obiekt typu {{placeKind}}: {{place}} – podobno ma dobrą opinię.",
+            "5": "Nowy obiekt: {{place}} ({{placeKind}}) – podobno ma dobrą opinię.",
             "6": "Miasto znowu stało się wygodniejsze. {{place}} – dziękuję.",
             "7": "Otwarcie: {{place}} – całe miasto o tym mówi.",
-            "8": "Nowy obiekt typu {{placeKind}} – myślę, że miasto tego potrzebowało."
+            "8": "Nowy obiekt ({{placeKind}}) – myślę, że miasto tego potrzebowało."
           },
           "4": {
             "0": "Podobno jest już {{place}}! Miasto robi się coraz lepsze.",
-            "1": "Nowy obiekt typu {{placeKind}}: {{place}} – gratulacje z okazji otwarcia!",
+            "1": "Nowy obiekt: {{place}} ({{placeKind}}) – gratulacje z okazji otwarcia!",
             "2": "Otwarcie: {{place}}! Miasto {{city}} znowu robi krok naprzód!",
-            "3": "Nowy obiekt typu {{placeKind}}: {{place}} – już o nim gadamy ze znajomymi!",
+            "3": "Nowy obiekt: {{place}} ({{placeKind}}) – już o nim gadamy ze znajomymi!",
             "4": "Nowy obiekt: {{place}}? Burmistrzu, brawo!",
-            "5": "Nowy obiekt typu {{placeKind}}! Cieszy, że widać, jak miasto rośnie.",
+            "5": "Nowy obiekt ({{placeKind}})! Cieszy, że widać, jak miasto rośnie.",
             "6": "Nowy obiekt: {{place}}? Na tę wieść aż ręce same wyskakują w górę!",
             "7": "Otwarcie: {{place}}, a przyszłość miasta {{city}} znowu jaśniejsza.",
-            "8": "W mieście {{city}} znowu nowy obiekt typu {{placeKind}}! Budujcie więcej!"
+            "8": "W mieście {{city}} znowu nowy obiekt ({{placeKind}})! Budujcie więcej!"
           }
         },
         "closed": {
           "0": {
             "0": "Podobno bankructwo: {{place}}. To miasto chyba się kończy?",
-            "1": "Zamknięto obiekt typu {{placeKind}}: {{place}}. Ciekawe, co zniknie następne.",
+            "1": "Zamknięto: {{place}} ({{placeKind}}). Ciekawe, co zniknie następne.",
             "2": "Zamknięto też: {{place}}. W tym mieście zgasło kolejne światło.",
-            "3": "Znowu zniknął obiekt typu {{placeKind}}. Następne może być moje miejsce pracy.",
+            "3": "Znowu zniknął obiekt ({{placeKind}}). Następne może być moje miejsce pracy.",
             "4": "Że nawet {{place}} zniknie... Burmistrzu, czym ty się w ogóle zajmujesz?",
             "5": "Tu zamknięte, tam zamknięte. {{city}} to miasto zamykanych drzwi?",
             "6": "Teren po obiekcie {{place}} pewnie i tak zostanie pustym placem.",
             "7": "Skoro zamyka się nawet {{place}}, koniunktura musi być naprawdę kiepska.",
-            "8": "Zamknięto obiekt typu {{placeKind}}: {{place}}. Co teraz będzie z ludźmi, którzy tam pracowali?"
+            "8": "Zamknięto: {{place}} ({{placeKind}}). Co teraz będzie z ludźmi, którzy tam pracowali?"
           },
           "1": {
             "0": "Podobno {{place}} już nie istnieje. Smutno.",
             "1": "{{place}} znika? Szkoda.",
             "2": "Podobno zamknięto: {{place}}. Trochę mnie to zaskoczyło.",
             "3": "{{place}} już nie istnieje. A to było moje ulubione miejsce.",
-            "4": "Jak ubywa obiektów typu {{placeKind}}, miasto pustoszeje.",
+            "4": "Jak ubywa takich miejsc ({{placeKind}}), miasto pustoszeje.",
             "5": "Zamknięcie: {{place}} – znajomi, którzy tam pracowali, mają kłopot.",
             "6": "{{place}} znika, znowu będzie trochę mniej wygodnie.",
             "7": "Zdjęto szyld z napisem {{place}}. Będzie mi brakowało tego miejsca.",
-            "8": "Obiekt typu {{placeKind}}: {{place}}... A tyle się z nim wiązało wspomnień."
+            "8": "{{place}} ({{placeKind}})... A tyle wspomnień wiązało się z tym miejscem."
           },
           "2": {
             "0": "Podobno zamknięto: {{place}}.",
-            "1": "Chyba zniknął obiekt typu {{placeKind}}: {{place}}.",
+            "1": "Chyba zniknął obiekt: {{place}} ({{placeKind}}).",
             "2": "Słyszę, że zamknięto: {{place}}.",
             "3": "{{place}} – nawet nie wiadomo kiedy, a już cisza.",
-            "4": "Okazuje się, że nawet obiekt typu {{placeKind}} może tak po prostu zniknąć.",
+            "4": "{{placeKind}} – okazuje się, że i to może tak po prostu zniknąć.",
             "5": "Ciekawe, co powstanie na miejscu obiektu {{place}}.",
             "6": "Podobno zamknięto: {{place}}. Takie czasy, co?",
             "7": "{{place}} – podobno ostatnio ledwo wiązali koniec z końcem.",
@@ -4198,7 +4198,7 @@
             "3": "Choć już tego nie ma, {{place}} zostanie w mojej pamięci.",
             "4": "Oby ci, którzy pracowali w obiekcie {{place}}, szybko znaleźli nową pracę.",
             "5": "{{place}} – dzięki za wszystko. Należy ci się odpoczynek.",
-            "6": "Obiekty typu {{placeKind}} przychodzą i odchodzą. Czekajmy na następny.",
+            "6": "{{placeKind}} – takie miejsca przychodzą i odchodzą. Czekajmy na kolejne.",
             "7": "Zamknięcie: {{place}} – może to początek czegoś nowego.",
             "8": "Zamiast obiektu {{place}} na pewno postarają się inni."
           },
@@ -4208,7 +4208,7 @@
             "2": "Co powstanie na miejscu obiektu {{place}}? W okolicy trwa wielkie zgadywanie!",
             "3": "Zamknięcie: {{place}}? W mieście {{city}} szybko znajdzie się coś nowego.",
             "4": "{{place}} – dzięki za te wszystkie lata! Trzymam kciuki za kolejne wyzwania!",
-            "5": "Nawet jak zamkną obiekt typu {{placeKind}}, w tym mieście nie brakuje atrakcji.",
+            "5": "Nawet jak zamkną jakiś obiekt ({{placeKind}}), w tym mieście nie brakuje atrakcji.",
             "6": "Szkoda, że zamknięte, ale rozpędu miasta {{city}} nic nie zatrzyma!",
             "7": "Byłoby super, gdyby na miejscu obiektu {{place}} zrobili park.",
             "8": "Wspomnienia o obiekcie {{place}} zostaną, a ja ruszam szukać nowych ulubionych miejsc!"
@@ -4416,7 +4416,7 @@
         "resource_runway": {
           "0": {
             "0": "{{target}} – podobno do wyczerpania zostało już tylko tyle tur: {{remaining_epochs}}. I co potem?",
-            "1": "Krąży plotka, że {{target}} zaraz się wyczerpie. Burmistrzu, masz plan B?",
+            "1": "{{target}} – krąży plotka, że zaraz się wyczerpie. Burmistrzu, masz plan B?",
             "2": "{{target}} – podobno wydobyto już prawie wszystko. Okolica jakoś posmutniała.",
             "3": "{{target}} – podobno przy tym tempie szybko się skończy. Oby moja praca nie skończyła się razem z tym.",
             "4": "Mówią, że zasoby się kończą. Jak się wykopie, to już nie ma. Niby oczywiste, co?",

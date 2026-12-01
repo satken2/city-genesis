@@ -150,7 +150,7 @@
       "step27": {
         "title": "Eine Wasserquelle suchen",
         "description": "Als Nächstes ist die Wasserversorgung an der Reihe. Leitungswasser wird aus dem Untergrund hochgepumpt und in den Ort geleitet. Finden Sie zuerst heraus, wo sich Wasser hochpumpen lässt. Klicken Sie im Cockpit auf „Anzeige“, um das Anzeigepanel zu öffnen.",
-        "show": "Wählen Sie in den senkrecht angeordneten Reitern „Natürliche Ressourcen“ und schalten Sie auf „Eingeblendet“ um. Wasserquellen werden auf der Karte hellblau dargestellt. Klicken Sie auf die Wasserquelle mit der gelben Markierung, um ihre Details zu öffnen."
+        "show": "Wählen Sie in den senkrecht angeordneten Reitern „Natürliche Ressourcen“ und schalten Sie auf „Sichtbar“ um. Wasserquellen werden auf der Karte hellblau dargestellt. Klicken Sie auf die Wasserquelle mit der gelben Markierung, um ihre Details zu öffnen."
       },
       "step28": {
         "title": "Eine Grundwasserpumpe bauen",
@@ -310,15 +310,15 @@
       },
       "step12": {
         "title": "Rückblick auf den Bahnbau",
-        "description": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Nutzen Sie die Möglichkeit, die Linienführung anhand von Kurvenradius und Steigung anzupassen, auch bei künftigen Bahnprojekten.",
-        "open": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Nutzen Sie die Möglichkeit, die Linienführung anhand von Kurvenradius und Steigung anzupassen, auch bei künftigen Bahnprojekten.",
-        "variant": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Nutzen Sie die Möglichkeit, die Linienführung anhand von Kurvenradius und Steigung anzupassen, auch bei künftigen Bahnprojekten.",
-        "start": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Nutzen Sie die Möglichkeit, die Linienführung anhand von Kurvenradius und Steigung anzupassen, auch bei künftigen Bahnprojekten.",
-        "end": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Nutzen Sie die Möglichkeit, die Linienführung anhand von Kurvenradius und Steigung anzupassen, auch bei künftigen Bahnprojekten.",
-        "confirm": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Nutzen Sie die Möglichkeit, die Linienführung anhand von Kurvenradius und Steigung anzupassen, auch bei künftigen Bahnprojekten.",
-        "town": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Nutzen Sie die Möglichkeit, die Linienführung anhand von Kurvenradius und Steigung anzupassen, auch bei künftigen Bahnprojekten.",
-        "new": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Nutzen Sie die Möglichkeit, die Linienführung anhand von Kurvenradius und Steigung anzupassen, auch bei künftigen Bahnprojekten.",
-        "east": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Nutzen Sie die Möglichkeit, die Linienführung anhand von Kurvenradius und Steigung anzupassen, auch bei künftigen Bahnprojekten."
+        "description": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Genauso passen Sie auch bei künftigen Bahnprojekten die Linienführung anhand von Kurvenradius und Steigung an.",
+        "open": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Genauso passen Sie auch bei künftigen Bahnprojekten die Linienführung anhand von Kurvenradius und Steigung an.",
+        "variant": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Genauso passen Sie auch bei künftigen Bahnprojekten die Linienführung anhand von Kurvenradius und Steigung an.",
+        "start": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Genauso passen Sie auch bei künftigen Bahnprojekten die Linienführung anhand von Kurvenradius und Steigung an.",
+        "end": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Genauso passen Sie auch bei künftigen Bahnprojekten die Linienführung anhand von Kurvenradius und Steigung an.",
+        "confirm": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Genauso passen Sie auch bei künftigen Bahnprojekten die Linienführung anhand von Kurvenradius und Steigung an.",
+        "town": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Genauso passen Sie auch bei künftigen Bahnprojekten die Linienführung anhand von Kurvenradius und Steigung an.",
+        "new": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Genauso passen Sie auch bei künftigen Bahnprojekten die Linienführung anhand von Kurvenradius und Steigung an.",
+        "east": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Genauso passen Sie auch bei künftigen Bahnprojekten die Linienführung anhand von Kurvenradius und Steigung an."
       }
     },
     "complete": {
@@ -332,12 +332,12 @@
     "completed": "Tutorial abgeschlossen! Gut gemacht.",
     "stepProgress": "Schritt {{current}} / {{total}}",
     "guide": {
-      "openRoad": "Klicken Sie auf das Straßensymbol, um das Baufenster zu öffnen.",
+      "openRoad": "Klicken Sie auf das Straßensymbol, um das Baupanel zu öffnen.",
       "selectRoad": "Wählen Sie unter „Stadtstraßen“ die ebenerdige zweispurige Straße. Nur die freigegebenen Typen sind auswählbar.",
       "placeStart": "Klicken Sie mit der linken Maustaste in den hellblauen Kreis, um den Anfangspunkt der Straße zu setzen.",
       "placeEnd": "Klicken Sie mit der linken Maustaste in den gelben Kreis, um den Endpunkt der Straße zu setzen.",
       "finalizeRoad": "Klicken Sie mit der rechten Maustaste in die 3D-Ansicht, um die Form der Straße festzulegen.",
-      "confirmRoad": "Klicken Sie im Baufenster auf „Bestätigen“, um zu speichern, und dann auf „Weiter“.",
+      "confirmRoad": "Klicken Sie im Baupanel auf „Bestätigen“, um zu speichern, und dann auf „Weiter“.",
       "failed": "Die Vorbereitung oder die Kommunikation ist fehlgeschlagen. Falls ein erneuter Versuch nicht hilft, beenden Sie das Tutorial und starten Sie es in einer neuen Stadt.",
       "retry": "Erneut versuchen",
       "placementRequired": "Bitte verwenden Sie den vorgegebenen Typ und die vorgegebene Position.",
@@ -356,12 +356,12 @@
         "title": "Lebensmittelexporte überprüfen"
       },
       "step3": {
-        "description": "Damit haben Sie einen Ort für den Import und Export per Schiff geschaffen. Als Nächstes bauen Sie einen Ort für den Import und Export von Gütern per Bahn. Bauen Sie auf dem Grundstück mit der gelben Markierung an der Straße ein „Internationales Frachtdepot“. An der Ostgrenze gibt es ein Gleis ins Nachbarland und einen Grenzgüterbahnhof.",
-        "title": "Ein internationales Frachtdepot bauen"
+        "description": "Damit haben Sie einen Ort für den Import und Export per Schiff geschaffen. Als Nächstes bauen Sie einen Ort für den Import und Export von Gütern per Bahn. Bauen Sie auf dem Grundstück mit der gelben Markierung an der Straße einen „Internationalen Güterbahnhof“. An der Ostgrenze gibt es ein Gleis ins Nachbarland und einen Grenzgüterbahnhof.",
+        "title": "Einen internationalen Güterbahnhof bauen"
       },
       "step4": {
         "open": "Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“ und wählen Sie unter „Eisenbahn“ die „Container-Frachtplattform“.",
-        "place": "Legen Sie nördlich des internationalen Frachtdepots parallel dazu eine Plattform an. Setzen Sie mit einem Linksklick in den hellblauen Kreis (Westen) den Anfangspunkt und mit einem Linksklick in den gelben Kreis (Osten) den Endpunkt und legen Sie dann mit einem Rechtsklick in die 3D-Ansicht die Form fest. Stellen Sie „Bahnsteigseite“ auf „Innen“ und vergewissern Sie sich vor dem Bestätigen, dass der Bahnsteig auf der Seite des Bahnhofsgebäudes (Südseite) liegt. Wenn Sie fertig sind, klicken Sie auf „Weiter“.",
+        "place": "Legen Sie nördlich des internationalen Güterbahnhofs parallel dazu eine Plattform an. Setzen Sie mit einem Linksklick in den hellblauen Kreis (Westen) den Anfangspunkt und mit einem Linksklick in den gelben Kreis (Osten) den Endpunkt und legen Sie dann mit einem Rechtsklick in die 3D-Ansicht die Form fest. Stellen Sie „Bahnsteigseite“ auf „Innen“ und vergewissern Sie sich vor dem Bestätigen, dass der Bahnsteig auf der Seite des Bahnhofsgebäudes (Südseite) liegt. Wenn Sie fertig sind, klicken Sie auf „Weiter“.",
         "title": "Eine Plattform neben dem Bahnhof bauen"
       },
       "step5": {
@@ -381,7 +381,7 @@
         "title": "Den Betriebshof mit Strom versorgen"
       },
       "step9": {
-        "description": "Klicken Sie unter „Öffentlicher Verkehr“ auf „Neue Linie“ und wählen Sie als Art „Internationale Güterlinie“. Setzen Sie Haltestellen auf die Plattformen des internationalen Frachtdepots und des Grenzgüterbahnhofs, klicken Sie auf die erste Haltestelle, um den Rundkurs zu schließen, und eröffnen Sie die Linie. Da Züge auf der eingleisigen Strecke nicht kreuzen können, stellen Sie den Ziel-Taktabstand auf 45 Minuten ein, damit ein Zug hin- und zurückfahren kann.",
+        "description": "Klicken Sie unter „Öffentlicher Verkehr“ auf „Neue Linie“ und wählen Sie als Art „Internationale Güterlinie“. Setzen Sie Haltestellen auf die Plattformen des internationalen Güterbahnhofs und des Grenzgüterbahnhofs, klicken Sie auf die erste Haltestelle, um den Rundkurs zu schließen, und eröffnen Sie die Linie. Da Züge auf der eingleisigen Strecke nicht kreuzen können, stellen Sie den Ziel-Taktabstand auf 45 Minuten ein, damit ein Zug hin- und zurückfahren kann.",
         "title": "Die internationale Güterlinie eröffnen"
       },
       "step10": {
@@ -397,7 +397,7 @@
         "open": "Überqueren Sie die normale Straße in der Mitte mit einer aufgeständerten Autobahn. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“ und wählen Sie unter „Autobahnen“ die „2-spurige Autobahn“.",
         "start": "Klicken Sie mit der linken Maustaste in den hellblauen Kreis, um den Anfangspunkt der Autobahn zu setzen. Der Anfangspunkt rastet auf der Hochstraßenhöhe von 7 m ein.",
         "end": "Klicken Sie mit der linken Maustaste in den gelben Kreis, um den Endpunkt zu setzen. Er rastet auf der gegenüberliegenden Seite der normalen Straße in derselben Höhe von 7 m ein.",
-        "confirm": "Klicken Sie im Baufenster auf „Bestätigen“, um zu speichern, und dann auf „Weiter“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen und die Autobahn sofort fertiggestellt."
+        "confirm": "Klicken Sie im Baupanel auf „Bestätigen“, um zu speichern, und dann auf „Weiter“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen und die Autobahn sofort fertiggestellt."
       },
       "step2": {
         "title": "Der Autobahn einen Namen geben",
@@ -420,7 +420,7 @@
         "title": "Die Erzader untersuchen"
       },
       "step2": {
-        "description": "Bauen Sie auf dem gelben Grundstück über der Erzader im Südosten ein „Bergwerk“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen.",
+        "description": "Bauen Sie auf dem gelben Grundstück über der Erzader im Südosten eine „Metallmine“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen.",
         "title": "Ein Bergwerk bauen"
       },
       "step3": {
@@ -519,28 +519,28 @@
       },
       "step3": {
         "title": "Eine Straße zum Neuland bauen",
-        "description": "Auch wenn Sie auf dem Neuland einen Hafen oder ein Ölterminal bauen: Ohne Straßenanbindung können keine Menschen zur Arbeit kommen und keine Güter transportiert werden. Bauen Sie eine Straße vom Ende der Straße in der Stadt bis zum Neuland. In dieser Lektion ist die Straße sofort fertig, sobald Sie sie bestätigen. Klicken Sie in der Symbolleiste auf „Straßen, Bahnen und Infrastruktur“, um das Baufenster zu öffnen."
+        "description": "Auch wenn Sie auf dem Neuland einen Hafen oder ein Ölterminal bauen: Ohne Straßenanbindung können keine Menschen zur Arbeit kommen und keine Güter transportiert werden. Bauen Sie eine Straße vom Ende der Straße in der Stadt bis zum Neuland. In dieser Lektion ist die Straße sofort fertig, sobald Sie sie bestätigen. Klicken Sie in der Symbolleiste auf „Straßen, Bahnen und Infrastruktur“, um das Baupanel zu öffnen."
       },
       "step4": {
         "title": "Einen Tankerpier bauen",
-        "description": "Tanker, die Rohöl transportieren, sind große Schiffe. Deshalb kann ein Hafen nur dort gebaut werden, wo das Wasser vor der Kaimauer tief genug ist. Vor der Kaimauer des Neulands ist das Meer tief, daher eignet sie sich gut für einen Hafen. Klicken Sie auf das Gebäudesymbol, wählen Sie in der Kategorie „Hafen“ den „Tankerpier“, legen Sie den Standort mit einem Linksklick in den gelben Kreis auf der Kaimauer fest und klicken Sie im Baufenster auf „Bestätigen“. Sobald der Hafen gebaut ist, wird automatisch eine Verbindungsroute zur Großschifffahrtsroute vor der Küste gezogen, sodass Schiffe ein- und auslaufen können. In dieser Lektion wird die Bauzeit übersprungen."
+        "description": "Tanker, die Rohöl transportieren, sind große Schiffe. Deshalb kann ein Hafen nur dort gebaut werden, wo das Wasser vor der Kaimauer tief genug ist. Vor der Kaimauer des Neulands ist das Meer tief, daher eignet sie sich gut für einen Hafen. Klicken Sie auf das Gebäudesymbol, wählen Sie in der Kategorie „Hafen“ den „Tankerpier“, legen Sie den Standort mit einem Linksklick in den gelben Kreis auf der Kaimauer fest und klicken Sie im Baupanel auf „Bestätigen“. Sobald der Hafen gebaut ist, wird automatisch eine Verbindungsroute zur Großschifffahrtsroute vor der Küste gezogen, sodass Schiffe ein- und auslaufen können. In dieser Lektion wird die Bauzeit übersprungen."
       },
       "step5": {
         "title": "Eine Hängebrücke über die Buchteinfahrt bauen",
-        "description": "An beiden Ufern der Buchteinfahrt endet die Autobahn. Die Einfahrt ist ganze 1,6 km breit – zu breit für eine gewöhnliche Brücke auf vielen Pfeilern. Verbinden Sie die Ufer deshalb mit einer Hängebrücke, die große Entfernungen in einem Stück überspannt. Unter der Brücke verläuft die Großschifffahrtsroute, daher muss sie so hoch gebaut werden, dass keine Schiffe anstoßen. Die Autobahnenden an beiden Ufern liegen bereits auf dieser Höhe. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Autobahnen“ die „4-spurige Hängebrücke“ und ziehen Sie sie vom nördlichen Ende (hellblauer Kreis) bis zum südlichen Ende (gelber Kreis). Legen Sie die Form mit einem Rechtsklick fest, klicken Sie im Baufenster auf „Bestätigen“ und anschließend auf „Weiter“."
+        "description": "An beiden Ufern der Buchteinfahrt endet die Autobahn. Die Einfahrt ist ganze 1,6 km breit – zu breit für eine gewöhnliche Brücke auf vielen Pfeilern. Verbinden Sie die Ufer deshalb mit einer Hängebrücke, die große Entfernungen in einem Stück überspannt. Unter der Brücke verläuft die Großschifffahrtsroute, daher muss sie so hoch gebaut werden, dass keine Schiffe anstoßen. Die Autobahnenden an beiden Ufern liegen bereits auf dieser Höhe. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Autobahnen“ die „4-spurige Hängebrücke“ und ziehen Sie sie vom nördlichen Ende (hellblauer Kreis) bis zum südlichen Ende (gelber Kreis). Legen Sie die Form mit einem Rechtsklick fest, klicken Sie im Baupanel auf „Bestätigen“ und anschließend auf „Weiter“."
       },
       "step6": {
         "title": "Das Ölfeld unter dem Meer finden",
-        "description": "Als Nächstes nutzen Sie die Ressourcen des Meeres. Prüfen Sie vor dem Bau eines Ölterminals, ob es in der Nähe ein Ölfeld unter dem Meeresboden gibt. Klicken Sie im Cockpit auf „Anzeige“, um das Anzeigefenster zu öffnen.",
-        "show": "Wählen Sie in den senkrecht angeordneten Tabs „Natürliche Ressourcen“ und stellen Sie auf „Eingeblendet“ um. Nun sehen Sie, dass sich unter dem Meeresboden der Bucht ein Ölfeld erstreckt. Klicken Sie auf das Ölfeld bei der gelben Markierung, um die Details zu öffnen."
+        "description": "Als Nächstes nutzen Sie die Ressourcen des Meeres. Prüfen Sie vor dem Bau eines Ölterminals, ob es in der Nähe ein Ölfeld unter dem Meeresboden gibt. Klicken Sie im Cockpit auf „Anzeige“, um das Anzeigepanel zu öffnen.",
+        "show": "Wählen Sie in den senkrecht angeordneten Reitern „Natürliche Ressourcen“ und stellen Sie auf „Sichtbar“ um. Nun sehen Sie, dass sich unter dem Meeresboden der Bucht ein Ölfeld erstreckt. Klicken Sie auf das Ölfeld bei der gelben Markierung, um die Details zu öffnen."
       },
       "step7": {
         "title": "Ein Ölterminal bauen",
-        "description": "Das aus dem Ölfeld unter dem Meer geförderte Rohöl wird per Pipeline zum Ölterminal an Land geleitet und von dort auf den Markt gebracht. Das Ölterminal wird an einer Kaimauer gebaut, an der die Pipeline ankommen kann. Klicken Sie auf das Gebäudesymbol, wählen Sie in der Kategorie „Hafen“ das „Ölleitungsterminal“, legen Sie den Standort mit einem Linksklick in den gelben Kreis auf der Kaimauer fest und klicken Sie im Baufenster auf „Bestätigen“. In dieser Lektion wird die Bauzeit übersprungen."
+        "description": "Das aus dem Ölfeld unter dem Meer geförderte Rohöl wird per Pipeline zum Ölterminal an Land geleitet und von dort auf den Markt gebracht. Das Ölterminal wird an einer Kaimauer gebaut, an der die Pipeline ankommen kann. Klicken Sie auf das Gebäudesymbol, wählen Sie in der Kategorie „Hafen“ das „Ölleitungsterminal“, legen Sie den Standort mit einem Linksklick in den gelben Kreis auf der Kaimauer fest und klicken Sie im Baupanel auf „Bestätigen“. In dieser Lektion wird die Bauzeit übersprungen."
       },
       "step8": {
         "title": "Eine Ölplattform bauen",
-        "description": "Eine Ölplattform, die Rohöl fördert, muss im Meer direkt über dem Ölfeld stehen. Klicken Sie auf das Gebäudesymbol, wählen Sie in der Kategorie „Landwirtschaft & Rohstoffe“ die „Offshore-Ölplattform“, legen Sie den Standort mit einem Linksklick in den gelben Kreis auf dem Meer fest und klicken Sie im Baufenster auf „Bestätigen“. In dieser Lektion wird die Bauzeit übersprungen."
+        "description": "Eine Ölplattform, die Rohöl fördert, muss im Meer direkt über dem Ölfeld stehen. Klicken Sie auf das Gebäudesymbol, wählen Sie in der Kategorie „Landwirtschaft & Rohstoffe“ die „Offshore-Ölplattform“, legen Sie den Standort mit einem Linksklick in den gelben Kreis auf dem Meer fest und klicken Sie im Baupanel auf „Bestätigen“. In dieser Lektion wird die Bauzeit übersprungen."
       },
       "step9": {
         "title": "Mit einer Pipeline verbinden",
@@ -552,7 +552,7 @@
       },
       "step11": {
         "title": "Einen Fähranleger bauen",
-        "description": "Von der vorgelagerten Insel gibt es keine Möglichkeit, in die Stadt überzusetzen. Richten Sie eine Fähre ein, damit die Einwohner der Insel in die Stadt pendeln können. Bauen Sie zunächst einen Fähranleger am Ufer der Stadt. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Wasserweg“ den „Fähranleger“ und ziehen Sie ihn vom Ufer (hellblauer Kreis) aufs Meer hinaus (gelber Kreis). Legen Sie die Form mit einem Rechtsklick fest, klicken Sie im Baufenster auf „Bestätigen“ und anschließend auf „Weiter“."
+        "description": "Von der vorgelagerten Insel gibt es keine Möglichkeit, in die Stadt überzusetzen. Richten Sie eine Fähre ein, damit die Einwohner der Insel in die Stadt pendeln können. Bauen Sie zunächst einen Fähranleger am Ufer der Stadt. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Wasserweg“ den „Fähranleger“ und ziehen Sie ihn vom Ufer (hellblauer Kreis) aufs Meer hinaus (gelber Kreis). Legen Sie die Form mit einem Rechtsklick fest, klicken Sie im Baupanel auf „Bestätigen“ und anschließend auf „Weiter“."
       },
       "step12": {
         "title": "Eine Fährroute ziehen",

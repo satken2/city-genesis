@@ -23,13 +23,13 @@
       "401": "Centrales eléctricas",
       "402": "Instalaciones de captación de agua",
       "403": "Proveedores de petróleo",
-      "404": "Estaciones de carga",
+      "404": "Estaciones de mercancías",
       "405": "Proveedores de mineral",
       "406": "Rutas oceánicas (mar abierto)",
-      "501": "Depósitos ferroviarios",
-      "502": "Depósitos de autobuses",
-      "503": "Depósitos de tren ligero",
-      "504": "Depósitos de monorraíl",
+      "501": "Cocheras ferroviarias",
+      "502": "Cocheras de autobuses",
+      "503": "Cocheras de tren ligero",
+      "504": "Cocheras de monorraíl",
       "505": "Dique de mantenimiento"
     },
     "consumers": {

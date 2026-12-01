@@ -29,7 +29,7 @@
     "showObject": "在3D视图中显示",
     "hideObject": "在3D视图中隐藏",
     "deleteTag": "删除标签",
-    "confirmDeleteTag": "要删除标签「{{tag}}」吗？相关建筑和道路的标签会被移除（工程本身不会消失）。",
+    "confirmDeleteTag": "要删除标签“{{tag}}”吗？相关建筑和道路的标签会被移除（工程本身不会消失）。",
     "columns": {
       "name": "对象",
       "status": "状态",

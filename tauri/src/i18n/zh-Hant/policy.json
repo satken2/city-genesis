@@ -263,7 +263,7 @@
         "title": "準備更大的地塊"
       },
       "transit": {
-        "title": "調整公共交通班次與線路"
+        "title": "調整大眾運輸班次與線路"
       },
       "entity_detail": {
         "title": "開啟詳情"
@@ -306,8 +306,8 @@
       "infra_facility_down": "基礎設施「{{name}}」已停止運轉",
       "infra_disconnected": "有{{count}}處設施未接入基礎設施網路",
       "rail_capacity_exceeded": "有{{count}}段軌道的列車班次超過了軌道容量",
-      "collapse": "有{{count}}處建築・道路倒塌",
-      "collapse_with_deaths": "有{{count}}處建築・道路倒塌，{{deaths}}人死亡",
+      "collapse": "有{{count}}處建築·道路倒塌",
+      "collapse_with_deaths": "有{{count}}處建築·道路倒塌，{{deaths}}人死亡",
       "deaths_traffic": "交通事故導致{{count}}人死亡",
       "tenant_blocked_by_parcel_size": "在地區「{{zone_name}}」無法建造可容納「{{tenant_name}}」的建築（需要{{required}}m2，地塊最大為{{max_capacity}}m2）",
       "unknown": "發生了重大事件",

@@ -3144,7 +3144,7 @@
             "2": "Neu eröffnet – {{placeKind}}. Hoffentlich macht's nicht gleich wieder zu.",
             "3": "Jetzt gibt's {{place}}. Ich fürchte, vor meiner Tür wird bald mehr Verkehr sein.",
             "4": "Neu in der Nachbarschaft: {{placeKind}}. Nicht schlecht, aber große Erwartungen habe ich nicht.",
-            "5": "{{place}} – ich weiß, dass es aufgemacht hat. Hingegangen bin ich noch nicht.",
+            "5": "{{place}} – dass das aufgemacht hat, weiß ich. Hingegangen bin ich noch nicht.",
             "6": "Schön und gut, dass es jetzt {{place}} gibt, aber von mir aus ist es irgendwie ein Stück zu weit.",
             "7": "{{place}}, ganz neu – darüber reden die Leute eh nur am Anfang.",
             "8": "{{place}} ({{placeKind}}): Wenn's da Jobs gibt, freue ich mich ein bisschen."
@@ -4106,7 +4106,7 @@
             "1": "Schon wieder: {{placeKind}}. Es gibt doch wohl Wichtigeres.",
             "2": "Und wenn {{place}} aufmacht – von mir zu Hause ist es bestimmt eh weit weg.",
             "3": "{{place}} eröffnet? Und, wird mein Leben dadurch leichter?",
-            "4": "Einmal {{placeKind}} mehr – die Stadt ändert das auch nicht.",
+            "4": "Noch eine Einrichtung mehr: {{placeKind}}. Davon ändert sich die Stadt auch nicht.",
             "5": "Beim Banddurchschneiden für {{place}} sah der Bürgermeister ja sehr zufrieden aus.",
             "6": "Statt {{place}} hätte ich lieber erst mal die vielen kaputten Straßen repariert gesehen.",
             "7": "{{placeKind}} namens {{place}}? Nie gehört.",
@@ -4132,13 +4132,13 @@
             "5": "{{place}} – wo das wohl liegt? Muss ich mal nachschauen.",
             "6": "Bei der Arbeit wurde über die neue Einrichtung gesprochen: {{placeKind}}.",
             "7": "Die Eröffnung von {{place}} stand am Schwarzen Brett der Stadt.",
-            "8": "Sieht so aus, als gäbe es jetzt einmal {{placeKind}} mehr."
+            "8": "Sieht so aus, als gäbe es noch eine Einrichtung mehr: {{placeKind}}."
           },
           "3": {
             "0": "{{place}} hat aufgemacht, heißt es. Da will ich mal hin.",
             "1": "Neu: {{placeKind}}. Ich freue mich drauf.",
             "2": "Man merkt richtig, wie die Stadt wächst. Schön, dass es jetzt {{place}} gibt.",
-            "3": "Wenn neue Einrichtungen wie {{placeKind}} entstehen, kommt Leben in die Stadt.",
+            "3": "Neu eröffnet: {{placeKind}}. So was bringt Leben in die Stadt.",
             "4": "Mit {{place}} gibt es bestimmt auch mehr Arbeitsplätze.",
             "5": "{{place}} ({{placeKind}}) soll einen guten Ruf haben.",
             "6": "Die Stadt ist wieder ein Stück praktischer geworden. Danke, {{place}}.",
@@ -4162,7 +4162,7 @@
             "0": "{{place}} ist wohl pleite. Ist diese Stadt am Ende?",
             "1": "{{place}} ({{placeKind}}) hat dichtgemacht. Was verschwindet als Nächstes?",
             "2": "Jetzt hat auch {{place}} geschlossen. Wieder geht in dieser Stadt ein Licht aus.",
-            "3": "Wieder einmal {{placeKind}} weniger. Als Nächstes ist vielleicht mein Arbeitsplatz dran.",
+            "3": "Schon wieder weg: {{placeKind}}. Als Nächstes ist vielleicht mein Arbeitsplatz dran.",
             "4": "Sogar {{place}} verschwindet? Bürgermeister, was haben Sie die ganze Zeit gemacht?",
             "5": "Dort geschlossen, hier geschlossen. Ist {{city}} eine Stadt der Schließungen?",
             "6": "Auf dem Gelände von {{place}} bleibt bestimmt eh nur eine Brache.",
@@ -4174,7 +4174,7 @@
             "1": "Schade, dass es {{place}} nicht mehr gibt.",
             "2": "{{place}} hat wohl geschlossen. Das schockiert mich ein bisschen.",
             "3": "{{place}} ist also weg. Dabei war ich so gern dort.",
-            "4": "Wenn es immer weniger Einrichtungen wie {{placeKind}} gibt, wird die Stadt trostloser.",
+            "4": "Geschlossen: {{placeKind}}. Wenn es davon immer weniger gibt, wird die Stadt trostloser.",
             "5": "{{place}} hat geschlossen, und Bekannte von mir, die dort gearbeitet haben, stehen jetzt vor Problemen.",
             "6": "{{place}} gibt es nicht mehr, jetzt ist es wieder ein bisschen unpraktischer.",
             "7": "Ich habe gesehen, wie das Schild von {{place}} abmontiert wurde. Traurig.",
@@ -4185,7 +4185,7 @@
             "1": "{{place}} ({{placeKind}}) gibt es wohl nicht mehr.",
             "2": "Ich habe gehört, dass {{place}} geschlossen hat.",
             "3": "{{place}} – auf einmal ist es dort ganz still geworden.",
-            "4": "Auch Einrichtungen wie {{placeKind}} können überraschend schnell verschwinden.",
+            "4": "Geschlossen: {{placeKind}}. So etwas kann also überraschend schnell verschwinden.",
             "5": "Was wohl als Nächstes auf dem Gelände von {{place}} entsteht?",
             "6": "{{place}} hat wohl geschlossen. So sind wohl die Zeiten.",
             "7": "{{place}} hatte es in letzter Zeit wohl schwer.",
@@ -4195,10 +4195,10 @@
             "0": "{{place}} gibt es nicht mehr, aber es kommt bestimmt etwas Neues.",
             "1": "Schade, dass es {{place}} nicht mehr gibt. Aber die Stadt ist voller Leben.",
             "2": "Ich bin schon gespannt, was auf dem Gelände von {{place}} entsteht.",
-            "3": "Auch wenn es weg ist – {{place}} werde ich nicht vergessen.",
+            "3": "Auch wenn es {{place}} nicht mehr gibt: Vergessen werde ich das nie.",
             "4": "Ich hoffe, die Leute, die bei {{place}} gearbeitet haben, finden schnell eine neue Stelle.",
             "5": "{{place}}, danke für alles. Du hast dir die Ruhe verdient.",
-            "6": "Einrichtungen wie {{placeKind}} kommen und gehen. Freuen wir uns auf die nächste.",
+            "6": "{{placeKind}}: So etwas kommt und geht. Freuen wir uns auf das Nächste.",
             "7": "Die Schließung von {{place}} ist vielleicht der Anfang von etwas Neuem.",
             "8": "Jetzt, wo {{place}} weg ist, legen sich die anderen bestimmt umso mehr ins Zeug."
           },
@@ -4208,7 +4208,7 @@
             "2": "Was wohl auf das Gelände von {{place}} kommt? Die ganze Nachbarschaft schließt schon Wetten ab!",
             "3": "{{place}} geschlossen? In {{city}} findet sich bestimmt schnell was Neues.",
             "4": "{{place}}, danke für die lange Zeit! Viel Erfolg bei allem, was jetzt kommt!",
-            "5": "Auch wenn Einrichtungen wie {{placeKind}} schließen – in dieser Stadt gibt es jede Menge Spaß.",
+            "5": "Geschlossen: {{placeKind}}. Trotzdem gibt es in dieser Stadt jede Menge Spaß.",
             "6": "Die Schließung ist traurig, aber {{city}} ist nicht zu bremsen!",
             "7": "Wenn aus dem Gelände von {{place}} ein Park würde, das wäre schön.",
             "8": "Mit den Erinnerungen an {{place}} im Herzen suche ich mir einen neuen Lieblingsort!"
@@ -4415,12 +4415,12 @@
         },
         "resource_runway": {
           "0": {
-            "0": "{{target}} soll in etwa {{remaining_epochs}} Runden ausgebeutet sein. Und was dann?",
-            "1": "Es heißt, {{target}} ist bald erschöpft. Bürgermeister, haben Sie einen Plan B?",
-            "2": "Durch den Raubbau an {{target}} sehen die Berge schon ganz kahl aus, habe ich gehört.",
-            "3": "{{target}} soll bei diesem Tempo bald erschöpft sein. Hoffentlich verschwindet mein Job nicht gleich mit.",
+            "0": "{{target}}: In etwa {{remaining_epochs}} Runden soll da nichts mehr zu holen sein. Und was dann?",
+            "1": "{{target}}: Gerüchten zufolge sind die Vorräte bald erschöpft. Bürgermeister, haben Sie einen Plan B?",
+            "2": "{{target}}: Durch den Raubbau sehen die Berge schon ganz kahl aus, habe ich gehört.",
+            "3": "{{target}}: Bei diesem Tempo soll bald alles weg sein. Hoffentlich verschwindet mein Job nicht gleich mit.",
             "4": "Es heißt, die Rohstoffe gehen zur Neige. Was man ausgräbt, ist eben weg. Wer hätte das gedacht?",
-            "5": "Bei {{target}} soll nicht mehr viel übrig sein. Was hinterlassen wir eigentlich der nächsten Generation?"
+            "5": "{{target}}: Da soll nicht mehr viel übrig sein. Was hinterlassen wir eigentlich der nächsten Generation?"
           }
         },
         "facility_inoperative_labor": {
@@ -4485,12 +4485,12 @@
         },
         "resource_depleted": {
           "1": {
-            "0": "{{target}} ist wohl endgültig ausgebeutet. So unspektakulär geht es also zu Ende.",
-            "1": "Bei {{target}} ist angeblich nichts mehr zu holen. Was wohl aus den Leuten im Bergbau wird?",
-            "2": "Ich habe gehört, {{target}} ist erschöpft. Wir sollten uns schon mal überlegen, wovon wir künftig leben.",
+            "0": "{{target}}: wohl endgültig ausgebeutet. So unspektakulär geht es also zu Ende.",
+            "1": "{{target}}: Da ist angeblich nichts mehr zu holen. Was wohl aus den Leuten im Bergbau wird?",
+            "2": "{{target}}: erschöpft, habe ich gehört. Wir sollten uns schon mal überlegen, wovon wir künftig leben.",
             "3": "Man munkelt, ein Rohstoff sei aufgebraucht. Bürgermeister, wollen wir uns jetzt mit Importen über Wasser halten?",
-            "4": "Bei {{target}} soll es ganz still geworden sein.",
-            "5": "Von {{target}} ist angeblich nichts mehr übrig. Hätten wir es doch geschätzt, solange es da war."
+            "4": "{{target}}: An der Abbaustelle soll es ganz still geworden sein.",
+            "5": "{{target}}: Angeblich ist nichts mehr übrig. Hätten wir das doch geschätzt, solange noch etwas da war."
           }
         },
         "facility_inoperative_high_skill": {

@@ -1936,7 +1936,7 @@
             "2": "Moro numa casa onde o vento entra por todas as frestas. E a sua casa, prefeito, tem quantos cômodos?",
             "3": "A família inteira mora num cômodo só. Privacidade era o quê, mesmo?",
             "4": "O teto é tão baixo que bato a cabeça quando fico de pé.",
-            "5": "Moradia do tipo {{homeKind}}: em dia de chuva, uso guarda-chuva até dentro de casa.",
+            "5": "Moradia: {{homeKind}}. Em dia de chuva, uso guarda-chuva até dentro de casa.",
             "6": "São só {{area}} m². Quando estico o colchonete, ele vai até a porta de entrada.",
             "7": "{{perPerson}} m² por pessoa. Se abro a geladeira, ela bate na porta de entrada.",
             "8": "As goteiras são tantas que tenho sete panelas espalhadas pela casa.",
@@ -1960,7 +1960,7 @@
             "0": "O tamanho da casa é razoável. Não deu para pôr a culpa da bagunça no prefeito.",
             "1": "Moro numa casa de {{area}} m². Nem boa, nem ruim.",
             "2": "Todo dia eu penso: ah, se tivesse mais um cômodo…",
-            "3": "Moradia do tipo {{homeKind}}: depois que a gente se acostuma, é isso aí.",
+            "3": "Moradia: {{homeKind}}. Depois que a gente se acostuma, é isso aí.",
             "4": "{{perPerson}} m² por pessoa. Nem espaçoso, nem apertado.",
             "5": "A casa é normal. Só queria um pouco mais de armário.",
             "6": "{{area}} m² parecem bastante quando está tudo arrumado. Só que nunca está.",
@@ -2398,7 +2398,7 @@
           },
           "1": {
             "0": "O trabalho é tão corrido que quase não sobra tempo para mim.",
-            "1": "Trabalhar em {{employerKind}} é puxado fisicamente.",
+            "1": "Meu trabalho: {{employerKind}}. É puxado fisicamente.",
             "2": "Tempo livre: {{freeHours}} horas por dia. Não dá.",
             "3": "Até na folga, o cansaço me faz dormir o dia todo.",
             "4": "Tanta hora extra que meus dias úteis são praticamente só trabalho.",
@@ -2430,13 +2430,13 @@
             "6": "O pessoal do trabalho é gente boa. Dá gosto trabalhar.",
             "7": "Sobra tempo para ver um filme à noite, mesmo durante a semana.",
             "8": "Ainda sobra energia para fazer planos no fim de semana.",
-            "9": "Trabalhar em {{employerKind}} parece ter tudo a ver comigo."
+            "9": "Meu trabalho: {{employerKind}}. Parece ter tudo a ver comigo."
           },
           "4": {
             "0": "{{employer}} é o melhor lugar para trabalhar.",
             "1": "Aproveito ao máximo o trabalho e a diversão.",
             "2": "Tenho tanto tempo livre que arrumei mais cinco hobbies.",
-            "3": "Encontrei minha vocação. Trabalhar em {{employerKind}} é demais.",
+            "3": "Encontrei minha vocação: {{employerKind}}. É demais.",
             "4": "Tenho {{freeHours}} horas livres. Estou planejando com todo o cuidado um tempo para não fazer nada.",
             "5": "Saio cedo do trabalho, e toda tarde é piquenique.",
             "6": "Gosto tanto do trabalho que sinto falta dele na folga.",
@@ -2592,7 +2592,7 @@
             "6": "Comecei a entender a matéria, e estudar ficou divertido.",
             "7": "As atividades do clube e os estudos, tudo indo bem.",
             "8": "As aulas são tão legais que o dia passa voando.",
-            "9": "Estudo em {{schoolKind}} com tudo o que é preciso. Ajuda muito."
+            "9": "Minha escola: {{schoolKind}}. Tem tudo o que é preciso, ajuda muito."
           },
           "4": {
             "0": "{{school}} é a melhor escola do mundo!",
@@ -3130,20 +3130,20 @@
           "0": {
             "0": "Então abriu aqui perto {{place}} ({{placeKind}}). Festa de inauguração é uma coisa; minhas queixas sobre a vida aqui são outra, Prefeito.",
             "1": "Abriu {{place}}? Grande coisa, não muda nada para mim.",
-            "2": "Outra vez {{placeKind}}? Tem coisa bem mais necessária, né?",
+            "2": "{{placeKind}}, outra vez? Tem coisa bem mais necessária, né?",
             "3": "Pode abrir {{place}}, que a minha vida não muda em nada.",
-            "4": "Novidade do tipo {{placeKind}}? Tem coisa para consertar antes, né?",
+            "4": "Novidade: {{placeKind}}? Tem coisa para consertar antes, né?",
             "5": "A obra de {{place}} foi barulhenta. É só disso que lembro.",
             "6": "Abriu {{place}} aqui perto. Só vai trazer mais gente e mais aperto.",
             "7": "Parece que inauguraram {{place}}. Eu estava dormindo.",
-            "8": "Abrir {{placeKind}} não enche a minha carteira."
+            "8": "Novidade aqui perto: {{placeKind}}. Mas isso não enche a minha carteira."
           },
           "1": {
             "0": "Abriu {{place}} aqui perto. Tomara que não fique barulhento.",
             "1": "Inauguraram {{place}}. Bom, vamos ver no que dá.",
             "2": "Novidade na área: {{placeKind}}. Tomara que não feche tão cedo.",
             "3": "Abriu {{place}}, e tenho medo de que aumente o movimento de carros na rua aqui da frente.",
-            "4": "Abriu {{placeKind}} aqui perto. Não é ruim, mas também não espero muito.",
+            "4": "Abriu aqui perto: {{placeKind}}. Não é ruim, mas também não espero muito.",
             "5": "Sei que {{place}} abriu. Ir, não fui.",
             "6": "Que bom que abriu {{place}}, mas fica meio longe de casa.",
             "7": "Essa novidade, {{place}}, é daquelas que só dão o que falar no começo, né?",
@@ -3153,19 +3153,19 @@
             "0": "Abriu aqui perto {{place}} ({{placeKind}}).",
             "1": "Parece que abriu {{place}}.",
             "2": "Reparei que abriu {{place}}. Novidade.",
-            "3": "Que tipo de {{placeKind}} será {{place}}? Dá curiosidade.",
+            "3": "{{place}} ({{placeKind}})... Como será? Dá curiosidade.",
             "4": "Abriu {{place}} aqui perto. Qualquer dia vou dar uma espiada.",
             "5": "Quando vi, {{place}} já estava de portas abertas.",
-            "6": "Quando abre {{placeKind}} perto, a cara da cidade muda, né?",
+            "6": "Abriu aqui perto: {{placeKind}}. Quando abre coisa nova, a cara da cidade muda, né?",
             "7": "Só ontem reparei na placa de {{place}}.",
-            "8": "Com a abertura de {{placeKind}}, ganhei mais um roteiro de caminhada."
+            "8": "Novidade aqui perto: {{placeKind}}. Ganhei mais um roteiro de caminhada."
           },
           "3": {
             "0": "Abriu {{place}} aqui perto. Ficou bem mais prático.",
             "1": "Gostei de {{place}} ({{placeKind}}).",
             "2": "Mal posso esperar para frequentar {{place}}, a novidade daqui.",
             "3": "Com {{place}}, a vizinhança parece mais alegre.",
-            "4": "Ter {{placeKind}} por perto dá segurança, né?",
+            "4": "Agora tem por perto: {{placeKind}}. Dá segurança, né?",
             "5": "Graças a {{place}}, acho que {{zone}} vai atrair muita gente.",
             "6": "A novidade, {{place}}, virou assunto com os vizinhos.",
             "7": "Com {{place}}, parece que a cidade deu um passo à frente.",
@@ -3174,9 +3174,9 @@
           "4": {
             "0": "Abriu {{place}} aqui perto! Que demais!",
             "1": "Com a inauguração de {{place}}, a vizinhança virou festa.",
-            "2": "Com a chegada de {{placeKind}}, {{zone}} ficou ainda melhor para morar.",
+            "2": "Novidade: {{placeKind}}. {{zone}} ficou ainda melhor para morar.",
             "3": "Abriu {{place}}! Melhor notícia do mês!",
-            "4": "Agora tem {{placeKind}} aqui perto! Prefeito, você entende do assunto!",
+            "4": "Novidade aqui perto: {{placeKind}}! Prefeito, você entende do assunto!",
             "5": "No dia da inauguração de {{place}}, não resisti e tirei uma foto de lembrança.",
             "6": "Com {{place}}, a vizinhança ganhou mais um motivo de orgulho.",
             "7": "Passar todo dia em frente a {{place}} ({{placeKind}}) é um prazer.",
@@ -4103,10 +4103,10 @@
         "opened": {
           "0": {
             "0": "Dizem que abriu {{place}}, mas aposto que fecha logo.",
-            "1": "De novo {{placeKind}}? Tem coisa bem mais necessária, né.",
+            "1": "{{placeKind}}, de novo? Tem coisa bem mais necessária, né.",
             "2": "Pode abrir {{place}}, que aposto que é longe da minha casa.",
             "3": "Inauguração de {{place}}? E isso vai facilitar a minha vida?",
-            "4": "Não é com mais {{placeKind}} que a cidade vai mudar.",
+            "4": "Mais uma inauguração: {{placeKind}}. Não é isso que vai mudar a cidade.",
             "5": "O prefeito parecia bem contente no corte da fita de {{place}}.",
             "6": "Antes de abrirem {{place}}, tem um monte de rua precisando de conserto.",
             "7": "{{place}} ({{placeKind}})? Nunca ouvi esse nome.",
@@ -4121,29 +4121,29 @@
             "5": "{{place}} ({{placeKind}})... Tomara que dê certo.",
             "6": "Só agora fiquei sabendo que abriu {{place}}.",
             "7": "Abriu {{place}}, que bom, mas será que vai conseguir funcionários?",
-            "8": "Pode abrir {{placeKind}} onde for, aqui na vizinhança nada muda."
+            "8": "Novidade: {{placeKind}}. Pode abrir onde for, aqui na vizinhança nada muda."
           },
           "2": {
             "0": "Parece que abriu {{place}} ({{placeKind}}) na cidade.",
             "1": "Parece que abriu {{place}}.",
             "2": "{{place}}... Só conheço de nome.",
-            "3": "Vi no noticiário que teve inauguração de {{placeKind}}.",
+            "3": "Vi no noticiário uma inauguração: {{placeKind}}.",
             "4": "Com {{place}}, a cidade mudou mais um pouquinho, né.",
             "5": "{{place}}... Qualquer dia vou ver onde fica.",
-            "6": "No trabalho, comentaram sobre a inauguração de {{placeKind}}.",
+            "6": "No trabalho, comentaram de uma inauguração: {{placeKind}}.",
             "7": "A inauguração de {{place}} saiu no mural da cidade.",
-            "8": "Parece que agora tem mais {{placeKind}} na cidade."
+            "8": "Parece que teve mais uma inauguração na cidade: {{placeKind}}."
           },
           "3": {
             "0": "Dizem que abriu {{place}}. Quero ir conhecer.",
             "1": "Novidade na cidade: {{placeKind}}. Mal posso esperar.",
             "2": "Dá pra sentir a cidade crescendo. Que bom que abriu {{place}}.",
-            "3": "Inauguração de {{placeKind}} sempre anima a cidade.",
+            "3": "Inauguração: {{placeKind}}. Coisa nova sempre anima a cidade.",
             "4": "Com {{place}}, as vagas de emprego também devem aumentar.",
             "5": "{{place}} ({{placeKind}}) parece ter boa fama.",
             "6": "A cidade ficou mais prática. {{place}}, valeu!",
             "7": "A cidade toda está de olho na inauguração de {{place}}.",
-            "8": "Acho que a cidade estava precisando de {{placeKind}}."
+            "8": "Novidade: {{placeKind}}. Acho que a cidade estava precisando."
           },
           "4": {
             "0": "Dizem que abriu {{place}}! A cidade está ficando cada vez melhor.",
@@ -4162,7 +4162,7 @@
             "0": "Dizem que {{place}} faliu. Esta cidade não acabou, não?",
             "1": "Fechou {{place}} ({{placeKind}}). Qual será o próximo a sumir?",
             "2": "{{place}} fechou também. Mais uma luz se apagou nesta cidade.",
-            "3": "De novo, {{placeKind}} fechando as portas. O próximo pode ser o meu trabalho.",
+            "3": "Mais um fechamento: {{placeKind}}. O próximo pode ser o meu trabalho.",
             "4": "Até {{place}} sumiu? Prefeito, o que você estava fazendo?",
             "5": "Fechou ali, fechou aqui. {{city}} é a cidade das portas fechadas?",
             "6": "Onde era {{place}}, aposto que vai ficar terreno baldio.",
@@ -4174,7 +4174,7 @@
             "1": "Que pena que {{place}} acabou.",
             "2": "Soube que {{place}} fechou. Que choque.",
             "3": "{{place}} fechou, é? Eu gostava tanto de lá.",
-            "4": "Quando fecha {{placeKind}}, a cidade fica mais triste.",
+            "4": "Fechou: {{placeKind}}. A cidade fica mais triste assim.",
             "5": "Com o fechamento de {{place}}, um conhecido que trabalhava lá está num aperto.",
             "6": "Sem {{place}}, a vida ficou um pouco mais complicada.",
             "7": "Vi tirarem a placa de {{place}}. Vai deixar saudade.",
@@ -4185,7 +4185,7 @@
             "1": "Parece que {{place}} ({{placeKind}}) fechou as portas.",
             "2": "Ouvi dizer que {{place}} fechou.",
             "3": "{{place}}... Quando vi, já estava tudo quieto por lá.",
-            "4": "Até {{placeKind}} fecha assim, de repente, né.",
+            "4": "Fechou: {{placeKind}}. Pois é, até isso fecha de repente, né.",
             "5": "O que será que vão fazer onde era {{place}}?",
             "6": "Parece que {{place}} fechou. São outros tempos, será?",
             "7": "Parece que {{place}} andava em dificuldade ultimamente.",
@@ -4198,7 +4198,7 @@
             "3": "Pode ter fechado, mas nunca vou esquecer {{place}}.",
             "4": "Tomara que quem trabalhava em {{place}} encontre outro emprego logo.",
             "5": "{{place}}, valeu por tudo. Descanse.",
-            "6": "{{placeKind}} é assim mesmo: um fecha, outro abre. Vamos esperar o próximo.",
+            "6": "Fechou: {{placeKind}}. É assim mesmo: uns fecham, outros abrem. Vamos esperar o próximo.",
             "7": "O fechamento de {{place}} pode ser o começo de algo novo.",
             "8": "Sem {{place}}, os outros com certeza vão dar conta do recado."
           },
@@ -4208,7 +4208,7 @@
             "2": "Já tem bolão na vizinhança pra adivinhar o que vai ocupar o lugar de {{place}}!",
             "3": "{{place}} fechou? Em {{city}}, logo, logo aparece outra coisa no lugar.",
             "4": "{{place}}, valeu por tantos anos! Boa sorte no próximo desafio!",
-            "5": "Mesmo fechando {{placeKind}}, esta cidade tem muita coisa divertida.",
+            "5": "Fechou: {{placeKind}}. Mesmo assim, esta cidade tem muita coisa divertida.",
             "6": "Fechamento dá tristeza, mas o embalo de {{city}} não para!",
             "7": "Seria ótimo se transformassem o terreno de {{place}} num parque.",
             "8": "Com as lembranças de {{place}} no coração, vou procurar um novo lugar favorito!"
@@ -4415,12 +4415,12 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Dizem que {{target}} vai se esgotar em uns {{remaining_epochs}} turnos. E depois, como fica?",
-            "1": "Dizem que {{target}} está quase no fim. Prefeito, já pensou num plano B?",
-            "2": "Ouvi dizer que exploraram tanto {{target}} que as montanhas estão ficando carecas.",
-            "3": "Dizem que, nesse ritmo, {{target}} acaba logo. Tomara que meu emprego não acabe junto.",
+            "0": "{{target}}: dizem que vai se esgotar em uns {{remaining_epochs}} turnos. E depois, como fica?",
+            "1": "{{target}}: dizem que está quase no fim. Prefeito, já pensou num plano B?",
+            "2": "{{target}}: ouvi dizer que exploraram tanto que as montanhas estão ficando carecas.",
+            "3": "{{target}}: dizem que, nesse ritmo, acaba logo. Tomara que meu emprego não acabe junto.",
             "4": "Andam dizendo que os recursos estão acabando. Tirou da terra, acabou. Óbvio, né?",
-            "5": "Dizem que resta pouco de {{target}}. O que vamos deixar para as próximas gerações?"
+            "5": "{{target}}: dizem que resta pouco. O que vamos deixar para as próximas gerações?"
           }
         },
         "facility_inoperative_labor": {
@@ -4485,12 +4485,12 @@
         },
         "resource_depleted": {
           "1": {
-            "0": "Parece que {{target}} finalmente se esgotou. Que fim mais sem graça, né.",
-            "1": "Dizem que {{target}} já não dá mais nada. O que será do pessoal que trabalhava lá?",
-            "2": "Ouvi dizer que {{target}} se esgotou. Melhor ir pensando no próximo ganha-pão.",
+            "0": "{{target}}: parece que finalmente se esgotou. Que fim mais sem graça, né.",
+            "1": "{{target}}: dizem que já não dá mais nada. O que será do pessoal que trabalhava lá?",
+            "2": "{{target}}: ouvi dizer que se esgotou. Melhor ir pensando no próximo ganha-pão.",
             "3": "Dizem que um recurso acabou. Prefeito, vamos sobreviver de importação?",
-            "4": "Dizem que a área de extração de {{target}} ficou em silêncio.",
-            "5": "Dizem que não sobrou nada de {{target}}. Devíamos ter cuidado melhor enquanto tinha."
+            "4": "{{target}}: dizem que a área de extração ficou em silêncio.",
+            "5": "{{target}}: dizem que não sobrou nada. Devíamos ter cuidado melhor enquanto tinha."
           }
         },
         "facility_inoperative_high_skill": {

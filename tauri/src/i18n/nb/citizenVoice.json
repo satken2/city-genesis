@@ -3162,7 +3162,7 @@
           },
           "3": {
             "0": "{{place}} har åpnet i nærheten. Så praktisk!",
-            "1": "{{place}} ({{placeKind}}) virker fint.",
+            "1": "{{place}} ({{placeKind}}) – det ser fint ut.",
             "2": "Gleder meg til å besøke {{place}}.",
             "3": "Etter at {{place}} åpnet, føles nabolaget lysere.",
             "4": "Nå har vi dette i nærheten: {{placeKind}}. Det er betryggende.",
@@ -4106,7 +4106,7 @@
             "1": "Igjen: {{placeKind}}. Det finnes vel viktigere ting vi trenger.",
             "2": "{{place}} har åpnet, men det er sikkert langt fra der jeg bor uansett.",
             "3": "{{place}} har åpnet? Blir livet mitt lettere av det?",
-            "4": "Ett sted til av typen {{placeKind}} forandrer ikke byen.",
+            "4": "Ett sted til ({{placeKind}}) forandrer ikke byen.",
             "5": "Ordføreren så fornøyd ut under snorklippingen ved {{place}}.",
             "6": "Før {{place}} ble bygget, var det mange veier som burde vært reparert.",
             "7": "{{place}} ({{placeKind}})? Aldri hørt om det.",
@@ -4174,7 +4174,7 @@
             "1": "Synd at {{place}} er borte.",
             "2": "Jeg hørte at {{place}} har stengt. Litt av et sjokk.",
             "3": "{{place}} er borte. Jeg som likte det så godt.",
-            "4": "Færre steder av typen {{placeKind}} gjør byen tristere.",
+            "4": "Nedlagt: {{placeKind}}. Færre sånne steder gjør byen tristere.",
             "5": "{{place}} har stengt, og en bekjent som jobbet der, sliter.",
             "6": "{{place}} er borte, og hverdagen blir litt mer tungvint.",
             "7": "Jeg så at skiltet ved {{place}} ble tatt ned. Jeg kommer til å savne det.",
@@ -4415,12 +4415,12 @@
         },
         "resource_runway": {
           "0": {
-            "0": "Visstnok er {{target}} tømt om ca. {{remaining_epochs}} runder. Hva skjer da?",
-            "1": "Ryktet sier at {{target}} snart er tomt. Ordfører, har du en plan B?",
-            "2": "Jeg hører at {{target}} er nesten utvunnet. Åsene ser litt ensomme ut nå.",
-            "3": "Det sies at {{target}} ikke varer lenge i dette tempoet. Håper ikke jobben min forsvinner samtidig.",
+            "0": "{{target}} er visstnok tømt om ca. {{remaining_epochs}} runder. Hva skjer da?",
+            "1": "{{target}} tar snart slutt, sier ryktet. Ordfører, har du en plan B?",
+            "2": "{{target}} er nesten utvunnet, hører jeg. Åsene ser litt ensomme ut nå.",
+            "3": "{{target}} varer visst ikke lenge i dette tempoet. Håper ikke jobben min forsvinner samtidig.",
             "4": "Folk sier at ressursene våre er i ferd med å ta slutt. Når man har gravd det opp, er det borte. Hvem skulle trodd?",
-            "5": "De sier det er lite igjen ved {{target}}. Hva etterlater vi oss til neste generasjon?"
+            "5": "{{target}}: de sier det er lite igjen. Hva etterlater vi oss til neste generasjon?"
           }
         },
         "facility_inoperative_labor": {
@@ -4449,7 +4449,7 @@
             "1": "Ryktet sier at {{target}} står der, men ikke gjør noe som helst.",
             "2": "Jeg hørte at {{target}} krangler. Ordfører, dra og se til det.",
             "3": "Et offentlig anlegg går visst ikke som det skal. Gjør skattepengene våre egentlig noe?",
-            "4": "Det sies at ingen vet om {{target}} er åpent eller stengt.",
+            "4": "Det sies at ingen vet om {{target}} har åpent eller stengt.",
             "5": "Hele nabolaget sier at {{target}} er ubrukelig."
           }
         },
@@ -4486,11 +4486,11 @@
         "resource_depleted": {
           "1": {
             "0": "{{target}} er visst endelig tømt. Det endte uten et kny.",
-            "1": "De sier at {{target}} ikke har mer å gi. Hva skjer med folka som jobbet der?",
-            "2": "Jeg hørte at {{target}} er tømt. Best å begynne å tenke på neste levebrød.",
+            "1": "{{target}} har ikke mer å gi, sier de. Hva skjer med folka som jobbet der?",
+            "2": "{{target}} er tømt, hørte jeg. Best å begynne å tenke på neste levebrød.",
             "3": "Ryktet sier at en ressurs er oppbrukt. Ordfører, skal vi importere oss ut av dette?",
-            "4": "Det sies at det er blitt veldig stille ved {{target}}.",
-            "5": "Folk sier at det ikke er noe igjen av {{target}}. Vi burde satt pris på det mens vi hadde det."
+            "4": "{{target}}: det sies at det er blitt veldig stille der.",
+            "5": "{{target}}: folk sier at det ikke er noe igjen. Vi burde satt pris på det mens vi hadde det."
           }
         },
         "facility_inoperative_high_skill": {
