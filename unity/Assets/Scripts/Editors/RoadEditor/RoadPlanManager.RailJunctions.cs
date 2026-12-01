@@ -71,9 +71,12 @@ public partial class RoadPlanManager
     /// <summary>Plane through a branch/merge contact, sloping only along the main line tangent at the main line grade.</summary>
     private struct JunctionPlane
     {
+        /// <summary>Contact on the line at the anchor's height, which snapping sets to the main line's height.</summary>
         public Vector3 origin;
         public Vector3 tangent;
         public float grade;
+        /// <summary>Anchors of the line meeting the main line: the centerline, or a parallel track at its lateral offset.</summary>
+        public List<Vector3> line;
 
         public float HeightAt(Vector3 position) => origin.y + grade * Vector3.Dot(position - origin, tangent);
     }
@@ -99,17 +102,22 @@ public partial class RoadPlanManager
         if (end) ConstrainToJunctionPlane(last, -1, endPlane, start ? 0 : -1);
     }
 
-    /// <summary>Aligns anchors from end in direction step until section starts reach RAIL_JUNCTION_PLANE_LENGTH. stop is the opposite contact.</summary>
+    /// <summary>
+    /// Aligns anchors from end in direction step until section starts along the plane's line reach RAIL_JUNCTION_PLANE_LENGTH. stop is the opposite contact.
+    /// The UI expands parallel tracks keeping each anchor's height above the path surface, so an anchor takes the height
+    /// that puts its point on that line onto the plane.
+    /// </summary>
     private void ConstrainToJunctionPlane(int end, int step, JunctionPlane plane, int stop)
     {
+        var line = plane.line;
         float distance = 0f;
         for (int i = end + step; i >= 0 && i < points.Count && i != stop
             && distance < Constants.RAIL_JUNCTION_PLANE_LENGTH; i += step)
         {
-            distance += Utils.XZDistance(points[i - step].position, points[i].position);
+            distance += Utils.XZDistance(line[i - step], line[i]);
             var point = points[i];
             Vector3 position = point.position;
-            float height = plane.HeightAt(position);
+            float height = plane.HeightAt(line[i]) - (Utils.GetPathSurfaceHeight(line[i]) - Utils.GetPathSurfaceHeight(position));
             if (Mathf.Abs(position.y - height) <= 1e-4f) continue;
             position.y = height;
             point.position = position;
@@ -121,6 +129,8 @@ public partial class RoadPlanManager
 
     /// <summary>
     /// Returns the main line plane if endpoint anchor index meets the same track type at the same height in a branch/merge.
+    /// Parallel tracks are tried track by track at the lateral offsets the UI expands them to (RoadRenderer.OffsetPolylineLateral),
+    /// since a track, not the group's centerline, meets the main line.
     /// Excludes simple endpoint extensions in opposite directions, which the backend also exempts from a common plane. For a main line
     /// split into two paths at a node, use the side that is not an extension.
     /// </summary>
@@ -128,23 +138,29 @@ public partial class RoadPlanManager
     {
         plane = default;
         if (pathManager == null) return false;
-        Vector3 position = points[index].position;
-        Vector3 inward = points[index == 0 ? 1 : index - 1].position - position;
-        inward.y = 0f;
-        var segments = pathManager.QueryNearbySegments(position, snapThreshold);
-        if (segments == null) return false;
-        var seen = new HashSet<int>();
-        foreach (var segment in segments)
+        var anchors = points.ConvertAll(point => point.position);
+        float[] offsets = LateralOffsets != null && LateralOffsets.Length > 0 ? LateralOffsets : new[] { 0f };
+        foreach (float offset in offsets)
         {
-            var path = segment.path;
-            if (path == null || path.path_id == pathId || path.path_type != PathType || !seen.Add(path.path_id)) continue;
-            if (!RailJunctionGeometry.TryProject(path, position, out Vector3 contact, out Vector3 tangent)) continue;
-            if (Utils.XZDistance(contact, position) > Constants.RAIL_JUNCTION_POSITION_TOLERANCE) continue;
-            // Grade-separated crossings sharing only XZ are not connections. Tolerance matches backend connection correction.
-            if (Mathf.Abs(RailSurfaceHeight(path, contact) - position.y) > RoadShapeGeometry.AbsoluteHeightTolerance) continue;
-            if (IsRailExtension(path, contact, tangent, inward)) continue;
-            plane = new JunctionPlane { origin = position, tangent = tangent, grade = RailGrade(path, contact, tangent) };
-            return true;
+            List<Vector3> line = RoadRenderer.OffsetPolylineLateral(anchors, offset);
+            Vector3 position = line[index];
+            Vector3 inward = line[index == 0 ? 1 : index - 1] - position;
+            inward.y = 0f;
+            var segments = pathManager.QueryNearbySegments(position, snapThreshold);
+            if (segments == null) continue;
+            var seen = new HashSet<int>();
+            foreach (var segment in segments)
+            {
+                var path = segment.path;
+                if (path == null || path.path_id == pathId || path.path_type != PathType || !seen.Add(path.path_id)) continue;
+                if (!RailJunctionGeometry.TryProject(path, position, out Vector3 contact, out Vector3 tangent)) continue;
+                if (Utils.XZDistance(contact, position) > Constants.RAIL_JUNCTION_POSITION_TOLERANCE) continue;
+                // Grade-separated crossings sharing only XZ are not connections. Tolerance matches backend connection correction.
+                if (Mathf.Abs(RailSurfaceHeight(path, contact) - position.y) > RoadShapeGeometry.AbsoluteHeightTolerance) continue;
+                if (IsRailExtension(path, contact, tangent, inward)) continue;
+                plane = new JunctionPlane { origin = position, tangent = tangent, grade = RailGrade(path, contact, tangent), line = line };
+                return true;
+            }
         }
         return false;
     }
