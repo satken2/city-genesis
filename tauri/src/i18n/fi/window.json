@@ -250,6 +250,7 @@
     "alertAgentInfraDisconnected": "Laitokset, joilla ei ole yhteyttä infraverkkoon",
     "alertAgentCapacityTight": "Laitokset, jotka käyttävät vähintään 90 % kapasiteetistaan",
     "alertAgentNonconforming": "Rakennukset, jotka eivät täytä rakentamismääräyksiä",
+    "alertAgentRoadFar": "Rakennukset kaukana tiestä",
     "alertPathConstructionShortage": "Tiet, joiden rakentaminen on pysähtynyt rahapulaan",
     "alertPathAccident": "Tiet, joilla on sattunut liikenneonnettomuus",
     "alertPathNoStationHouse": "Laiturit, jotka eivät kuulu asemarakennukseen",

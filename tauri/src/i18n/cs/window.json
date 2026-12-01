@@ -250,6 +250,7 @@
     "alertAgentInfraDisconnected": "Zařízení nepřipojená k infrastrukturní síti",
     "alertAgentCapacityTight": "Zařízení využívající 90 % kapacity a více",
     "alertAgentNonconforming": "Budovy v rozporu se stavebními regulacemi",
+    "alertAgentRoadFar": "Budovy daleko od silnice",
     "alertPathConstructionShortage": "Silnice, jejichž stavba vázne kvůli nedostatku peněz",
     "alertPathAccident": "Silnice s dopravní nehodou",
     "alertPathNoStationHouse": "Nástupiště nepatřící k žádné nádražní budově",

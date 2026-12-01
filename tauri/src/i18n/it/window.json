@@ -250,6 +250,7 @@
     "alertAgentInfraDisconnected": "Strutture non collegate alla rete infrastrutturale",
     "alertAgentCapacityTight": "Strutture che usano il 90% o più della loro capacità",
     "alertAgentNonconforming": "Edifici non conformi alle norme edilizie",
+    "alertAgentRoadFar": "Edifici lontani dalla strada",
     "alertPathConstructionShortage": "Strade bloccate dalla carenza di finanziamenti",
     "alertPathAccident": "Strade con un incidente stradale",
     "alertPathNoStationHouse": "Banchine non appartenenti a un fabbricato di stazione",

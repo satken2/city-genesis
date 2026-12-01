@@ -47,6 +47,8 @@ public class AlertIconFactory : MonoBehaviour
     [SerializeField] private Sprite agentCapacityTightIcon;
     [Tooltip("ALERT_AGENT_NONCONFORMING ビット用アイコン。立地区画の建築規制に合わない民間建物に表示。")]
     [SerializeField] private Sprite agentNonconformingIcon;
+    [Tooltip("ALERT_AGENT_ROAD_FAR ビット用アイコン。接道道路がない、または道路から離れすぎている建物に表示。")]
+    [SerializeField] private Sprite agentRoadFarIcon;
 
     [Header("Path Alert Icons (by bit)")]
     [Tooltip("ALERT_PATH_CONSTRUCTION_SHORTAGE ビット用アイコン。建設サービス財の調達不足に表示。")]
@@ -100,6 +102,7 @@ public class AlertIconFactory : MonoBehaviour
             _alertIcons[("agent", Constants.ALERT_AGENT_INFRA_DISCONNECTED)]    = agentInfraDisconnectedIcon;
             _alertIcons[("agent", Constants.ALERT_AGENT_CAPACITY_TIGHT)]        = agentCapacityTightIcon;
             _alertIcons[("agent", Constants.ALERT_AGENT_NONCONFORMING)]         = agentNonconformingIcon;
+            _alertIcons[("agent", Constants.ALERT_AGENT_ROAD_FAR)]              = agentRoadFarIcon;
             _alertIcons[("path",  Constants.ALERT_PATH_CONSTRUCTION_SHORTAGE)] = pathConstructionShortageIcon;
             _alertIcons[("path",  Constants.ALERT_PATH_ACCIDENT)]              = pathAccidentIcon;
             _alertIcons[("path",  Constants.ALERT_PATH_NO_STATION_HOUSE)]      = pathNoStationHouseIcon;

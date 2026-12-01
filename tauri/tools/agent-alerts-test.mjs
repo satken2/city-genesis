@@ -127,6 +127,15 @@ assert.equal(render({ alert: sanitation, warning: 0 }).innerHTML, "",
   "alertとwarningのビット領域を混同しない");
 
 // 道路アクセス警告(接道距離しきい値・接道なし・除外対象)の判定と描画
+assert.equal(
+  ROAD_ACCESS_WARNING_DISTANCE_M,
+  constants.ALERT_ROAD_ACCESS_WARNING_DISTANCE_M,
+  "詳細パネルと3Dアラートの接道距離しきい値が共有定数で一致する",
+);
+assert.ok(
+  constants.ALERT_AGENT_ICON_BITS.includes(constants.ALERT_AGENT_ROAD_FAR),
+  "道路アクセスアラートが3D表示対象ビットに含まれる",
+);
 const landBuilding = {
   is_bd: true,
   variant: 1001,

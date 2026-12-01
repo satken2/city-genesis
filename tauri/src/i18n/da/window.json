@@ -250,6 +250,7 @@
     "alertAgentInfraDisconnected": "Anlæg, der ikke er tilsluttet infrastrukturnettet",
     "alertAgentCapacityTight": "Anlæg, der bruger mindst 90 % af deres kapacitet",
     "alertAgentNonconforming": "Bygninger, der ikke overholder byggebestemmelserne",
+    "alertAgentRoadFar": "Bygninger langt fra vej",
     "alertPathConstructionShortage": "Veje, hvis byggeri står stille på grund af manglende midler",
     "alertPathAccident": "Veje med trafikulykker",
     "alertPathNoStationHouse": "Perroner, der ikke hører til en stationsbygning",

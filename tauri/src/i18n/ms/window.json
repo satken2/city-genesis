@@ -250,6 +250,7 @@
     "alertAgentInfraDisconnected": "Kemudahan yang tidak bersambung dengan rangkaian infrastruktur",
     "alertAgentCapacityTight": "Kemudahan yang menggunakan 90% atau lebih kapasitinya",
     "alertAgentNonconforming": "Bangunan yang tidak mematuhi peraturan bangunan",
+    "alertAgentRoadFar": "Bangunan yang jauh dari jalan",
     "alertPathConstructionShortage": "Jalan yang pembinaannya tergendala kerana kekurangan dana",
     "alertPathAccident": "Jalan yang berlaku kemalangan",
     "alertPathNoStationHouse": "Platform yang tidak dimiliki oleh bangunan stesen",

@@ -250,6 +250,7 @@
     "alertAgentInfraDisconnected": "Voorzieningen zonder aansluiting op het infrastructuurnet",
     "alertAgentCapacityTight": "Voorzieningen die 90% of meer van hun capaciteit gebruiken",
     "alertAgentNonconforming": "Gebouwen die niet aan de voorschriften voldoen",
+    "alertAgentRoadFar": "Gebouwen ver van de weg",
     "alertPathConstructionShortage": "Wegen waarvan de aanleg stilligt door geldgebrek",
     "alertPathAccident": "Wegen met een verkeersongeval",
     "alertPathNoStationHouse": "Perrons zonder stationsgebouw",

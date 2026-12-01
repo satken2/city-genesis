@@ -250,6 +250,7 @@
     "alertAgentInfraDisconnected": "Cơ sở chưa nối với mạng lưới hạ tầng",
     "alertAgentCapacityTight": "Cơ sở đang dùng từ 90% công suất trở lên",
     "alertAgentNonconforming": "Tòa nhà không phù hợp quy định xây dựng",
+    "alertAgentRoadFar": "Tòa nhà cách xa đường",
     "alertPathConstructionShortage": "Đường bị đình trệ thi công do thiếu vốn",
     "alertPathAccident": "Đường xảy ra tai nạn giao thông",
     "alertPathNoStationHouse": "Sân ga không thuộc nhà ga nào",

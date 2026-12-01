@@ -250,6 +250,7 @@
     "alertAgentInfraDisconnected": "Altyapı ağına bağlı olmayan tesisler",
     "alertAgentCapacityTight": "Kapasitelerinin %90'ı veya daha fazlasını kullanan tesisler",
     "alertAgentNonconforming": "Yapı yönetmeliklerine uymayan binalar",
+    "alertAgentRoadFar": "Yoldan uzak binalar",
     "alertPathConstructionShortage": "Finansman sıkıntısı nedeniyle durmuş yollar",
     "alertPathAccident": "Trafik kazası olan yollar",
     "alertPathNoStationHouse": "Bir istasyon binasına ait olmayan peronlar",

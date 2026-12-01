@@ -250,6 +250,7 @@
     "alertAgentInfraDisconnected": "Facilități neconectate la rețeaua de infrastructură",
     "alertAgentCapacityTight": "Facilități care folosesc cel puțin 90% din capacitate",
     "alertAgentNonconforming": "Clădiri neconforme cu reglementările de construcție",
+    "alertAgentRoadFar": "Clădiri departe de drum",
     "alertPathConstructionShortage": "Drumuri cu construcția blocată din lipsă de fonduri",
     "alertPathAccident": "Drumuri cu accidente rutiere",
     "alertPathNoStationHouse": "Peroane care nu aparțin unei clădiri a stației",

@@ -1,14 +1,16 @@
-import { GRADING_VARIANTS, PARCEL_WATER } from "../constants";
+import {
+  ALERT_ROAD_ACCESS_WARNING_DISTANCE_M,
+  GRADING_VARIANTS,
+  PARCEL_WATER,
+} from "../constants";
 import type { AgentData } from "../types";
 import { buildApiUrl, fetchApi } from "./api";
 
 /**
  * 道路からの離れすぎ警告を出す接道距離(m)のしきい値。
- * コアの接道アクセスペナルティ(既定 1m=1分、上限30分)では10m離れると
- * 通勤・買い物・物資調達に片道10分以上が上乗せされる。路面辺の余裕幅(3m)を
- * 十分に超え、明確に離れすぎている区画だけを対象にする。
+ * コアの共有定数 ALERT_ROAD_ACCESS_WARNING_DISTANCE_M(3Dアラート ALERT_AGENT_ROAD_FAR と同一基準)をそのまま使う。
  */
-export const ROAD_ACCESS_WARNING_DISTANCE_M = 10;
+export const ROAD_ACCESS_WARNING_DISTANCE_M = ALERT_ROAD_ACCESS_WARNING_DISTANCE_M;
 
 export type RoadAccessWarning =
   | { kind: "noRoad" }

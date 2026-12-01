@@ -250,6 +250,7 @@
     "alertAgentInfraDisconnected": "منشآت غير متصلة بشبكة البنية التحتية",
     "alertAgentCapacityTight": "منشآت تستخدم 90% أو أكثر من قدرتها",
     "alertAgentNonconforming": "مبانٍ غير مطابقة للوائح البناء",
+    "alertAgentRoadFar": "مبانٍ بعيدة عن الطريق",
     "alertPathConstructionShortage": "طرق متعثر بناؤها لنقص التمويل",
     "alertPathAccident": "طرق وقع فيها حادث مرور",
     "alertPathNoStationHouse": "أرصفة لا تتبع أي مبنى محطة",

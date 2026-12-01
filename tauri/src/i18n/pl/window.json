@@ -250,6 +250,7 @@
     "alertAgentInfraDisconnected": "Obiekty niepodłączone do sieci infrastrukturalnej",
     "alertAgentCapacityTight": "Obiekty wykorzystujące co najmniej 90% swoich możliwości",
     "alertAgentNonconforming": "Budynki niezgodne z przepisami budowlanymi",
+    "alertAgentRoadFar": "Budynki daleko od drogi",
     "alertPathConstructionShortage": "Drogi, których budowa stoi z braku środków",
     "alertPathAccident": "Drogi, na których doszło do wypadku",
     "alertPathNoStationHouse": "Perony nienależące do budynku stacji",

@@ -250,6 +250,7 @@
     "alertAgentInfraDisconnected": "อาคารที่ไม่ได้เชื่อมกับโครงข่ายสาธารณูปโภค",
     "alertAgentCapacityTight": "อาคารที่ใช้ขีดความสามารถตั้งแต่ 90% ขึ้นไป",
     "alertAgentNonconforming": "อาคารที่ไม่ตรงตามข้อกำหนดการก่อสร้าง",
+    "alertAgentRoadFar": "อาคารที่อยู่ห่างจากถนน",
     "alertPathConstructionShortage": "ถนนที่การก่อสร้างหยุดชะงักเพราะเงินไม่พอ",
     "alertPathAccident": "ถนนที่เกิดอุบัติเหตุจราจร",
     "alertPathNoStationHouse": "ชานชาลาที่ไม่ได้อยู่ในอาคารสถานีใด",

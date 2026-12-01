@@ -250,6 +250,7 @@
     "alertAgentInfraDisconnected": "Об'єкти, не підключені до інфраструктурної мережі",
     "alertAgentCapacityTight": "Об'єкти, що використовують 90% потужності або більше",
     "alertAgentNonconforming": "Будівлі, що не відповідають регулюванню забудови",
+    "alertAgentRoadFar": "Будівлі далеко від дороги",
     "alertPathConstructionShortage": "Дороги, будівництво яких зупинилося через брак коштів",
     "alertPathAccident": "Дороги, де сталася ДТП",
     "alertPathNoStationHouse": "Платформи, що не належать до будівлі станції",

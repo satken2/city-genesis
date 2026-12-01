@@ -250,6 +250,7 @@
     "alertAgentInfraDisconnected": "Facilities not connected to the infrastructure network",
     "alertAgentCapacityTight": "Facilities using 90% or more of their capacity",
     "alertAgentNonconforming": "Buildings that do not meet regulations",
+    "alertAgentRoadFar": "Buildings far from a road",
     "alertPathConstructionShortage": "Roads stalled by funding shortage",
     "alertPathAccident": "Roads with a traffic accident",
     "alertPathNoStationHouse": "Platforms not belonging to a station building",

@@ -250,6 +250,7 @@
     "alertAgentInfraDisconnected": "Εγκαταστάσεις χωρίς σύνδεση με το δίκτυο υποδομών",
     "alertAgentCapacityTight": "Εγκαταστάσεις που χρησιμοποιούν το 90% ή περισσότερο της δυναμικότητάς τους",
     "alertAgentNonconforming": "Κτίρια που δεν πληρούν τους όρους δόμησης",
+    "alertAgentRoadFar": "Κτίρια μακριά από δρόμο",
     "alertPathConstructionShortage": "Δρόμοι με κατασκευή σε στασιμότητα λόγω έλλειψης κεφαλαίων",
     "alertPathAccident": "Δρόμοι όπου σημειώθηκε τροχαίο",
     "alertPathNoStationHouse": "Αποβάθρες που δεν ανήκουν σε κτίριο σταθμού",

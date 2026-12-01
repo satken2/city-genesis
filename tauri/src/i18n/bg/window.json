@@ -250,6 +250,7 @@
     "alertAgentInfraDisconnected": "Обекти, несвързани с инфраструктурната мрежа",
     "alertAgentCapacityTight": "Обекти, използващи 90% или повече от капацитета си",
     "alertAgentNonconforming": "Сгради, които не отговарят на строителните норми",
+    "alertAgentRoadFar": "Сгради, отдалечени от път",
     "alertPathConstructionShortage": "Пътища, чийто строеж е спрял поради липса на средства",
     "alertPathAccident": "Пътища с пътен инцидент",
     "alertPathNoStationHouse": "Перони, които не принадлежат към станционна сграда",
