@@ -1838,8 +1838,9 @@ pub fn reset_window_geometries(app: &AppHandle, state: &SharedState) -> Result<(
 
 #[cfg(test)]
 mod tests {
-    use super::{next_popup_monitor, resolve_popup_monitor, Placement, EDIT_MODE_WINDOW_TYPES};
+    use super::{next_popup_monitor, resolve_popup_monitor, Placement, EDIT_MODE_WINDOW_TYPES, HUD_WINDOW_LABELS};
     use crate::messages::MutexGroups;
+    use serde_json::Value;
     use tauri::{LogicalSize, PhysicalPosition, PhysicalSize};
 
     #[test]
@@ -1890,6 +1891,22 @@ mod tests {
                     "window-mutex-groups.json: {opening} を開いても {other} が閉じない"
                 );
             }
+        }
+    }
+
+    #[test]
+    fn hud_windows_are_in_default_capability() {
+        let capability: Value = serde_json::from_str(include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/capabilities/default.json"
+        )))
+        .unwrap();
+        let windows = capability["windows"].as_array().unwrap();
+        for label in HUD_WINDOW_LABELS {
+            assert!(
+                windows.iter().any(|w| w.as_str() == Some(label)),
+                "capabilities/default.json: HUD ウィンドウ {label} が windows に含まれていない"
+            );
         }
     }
 }

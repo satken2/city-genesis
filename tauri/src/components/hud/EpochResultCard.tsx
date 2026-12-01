@@ -1,28 +1,37 @@
 /**
- * Epoch result card (persistent top-left window)
+ * エポック結果カード(左上の常駐ウィンドウ)
  *
- * After an epoch run, slides in with the resulting year and month and the population change, and slides back out by
- * itself after SHOW_MS. Hovering holds the countdown, which resumes where it stopped on leaving. Clicking opens the
- * full results window (`epoch_result`) with the same results; that window opens only this way.
+ * エポック実行後に、当月の季節イラストを背景にフェード表示しながら、年月と主要3指標(人口と増減・GDP・
+ * 失業率)をアイコン付きで知らせ、SHOW_MS 後に自動で左へスライドアウトする。ホバー中はカウントを止め、
+ * 離れると残り時間から再開する。クリックで同じ結果の全画面ウィンドウ(`epoch_result`)を開く。
  *
- * - Results arrive through EPOCH_RESULT_EVENT from `utils/epochExecution`. A newer result replaces the card on screen.
- * - The card is dropped when the session ends, so it never shows another city's results.
- * - Report the measured size through `resize_epoch_result_card` (0×0 without a card; `useCardWindowSize`).
+ * - 結果は `utils/epochExecution` の EPOCH_RESULT_EVENT で届く。新しい結果が届くと表示中のカードを置き換える。
+ * - セッション終了時はカードを破棄し、別の都市の結果を残さない。
+ * - 実測した寸法は `resize_epoch_result_card` で Rust へ送る(カード無しは 0×0、`useCardWindowSize`)。
  */
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 
+import { useCurrencyUnit } from "../../hooks/useCurrencyUnit";
 import { EPOCH_RESULT_EVENT, type EpochResultParams } from "../../utils/epochExecution";
 import { formatEpochMonth } from "../../utils/date";
 import { resolveIntlLocale } from "../../utils/locale";
+import { formatCompactAmount } from "../../utils/money";
+import { seasonImageUrl } from "../../utils/season";
+import populationIcon from "../../assets/images/stats/population.png";
+import gdpIcon from "../../assets/images/stats/gdp.png";
+import unemploymentIcon from "../../assets/images/stats/unemployment.png";
 import { useHudSession } from "./useHudSession";
 import { useCardWindowSize } from "./useCardWindowSize";
 import "./hud.css";
 import "./EpochResultCard.css";
 
 const SHOW_MS = 10000;
+/** 失業率の警告閾値。全画面の結果ウィンドウ(`EpochResultWindow`)と同じ基準を使う。 */
+const UNEMPLOYMENT_WARN = 0.08;
+const UNEMPLOYMENT_DANGER = 0.15;
 
 type Card = { key: number; result: EpochResultParams };
 
@@ -30,6 +39,7 @@ let nextCardKey = 1;
 
 export function EpochResultCard() {
   const { t, i18n } = useTranslation();
+  useCurrencyUnit();
   const { visible } = useHudSession();
   const [card, setCard] = useState<Card | null>(null);
   const [leaving, setLeaving] = useState(false);
@@ -57,7 +67,7 @@ export function EpochResultCard() {
   }, [visible]);
 
   const cardKey = card?.key;
-  /** Time left on the current card, consumed only while counting, so hovering resumes where it stopped. */
+  /** 表示中カードの残り時間。カウント中だけ消費するので、ホバー解除で止まった位置から再開する。 */
   const remaining = useRef(SHOW_MS);
   useEffect(() => {
     remaining.current = SHOW_MS;
@@ -82,10 +92,17 @@ export function EpochResultCard() {
     setLeaving(true);
   }
 
-  const { report, currentDate } = card.result;
+  const { report, epochCount, currentDate } = card.result;
   const locale = resolveIntlLocale(i18n.language);
+  const backdrop = seasonImageUrl(currentDate);
+  const populationAfter = report.population.after.toLocaleString(locale);
   const delta = report.population.after - report.population.before;
+  const deltaText = delta.toLocaleString(locale, { signDisplay: "exceptZero" });
   const trend = delta > 0 ? "up" : delta < 0 ? "down" : "flat";
+  const gdpText = formatCompactAmount(report.statistics.gdp, locale, true);
+  const unemploymentRate = report.statistics.unemployment_rate;
+  const unemploymentText = `${(unemploymentRate * 100).toFixed(1)}%`;
+  const unemploymentTone = unemploymentRate >= UNEMPLOYMENT_DANGER ? "danger" : unemploymentRate >= UNEMPLOYMENT_WARN ? "warn" : "normal";
 
   return (
     <div ref={panelRef} className="epoch-result-card-frame" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
@@ -96,11 +113,28 @@ export function EpochResultCard() {
         onClick={leaving ? undefined : () => open(card.result)}
         onAnimationEnd={leaving ? (event) => { if (event.target === event.currentTarget) setCard(null); } : undefined}
       >
-        <span className="epoch-result-card-date">{formatEpochMonth(currentDate, locale)}</span>
-        <span className="epoch-result-card-population">
-          <span className="epoch-result-card-label">{t("epochResult.statPopulation")}</span>
-          <span className={`epoch-result-card-delta epoch-result-card-delta--${trend}`}>
-            {delta.toLocaleString(locale, { signDisplay: "exceptZero" })}
+        {backdrop && (
+          <img className="epoch-result-card-backdrop" src={backdrop} alt="" aria-hidden={true} draggable={false} />
+        )}
+        <span className="epoch-result-card-heading">
+          <span className="epoch-result-card-date">{formatEpochMonth(currentDate, locale)}</span>
+          {epochCount > 1 && (
+            <span className="epoch-result-card-count">{t("epochResult.epochCountSuffix", { count: epochCount })}</span>
+          )}
+        </span>
+        <span className="epoch-result-card-stats">
+          <span className="epoch-result-card-stat" title={`${t("epochResult.statPopulation")}: ${populationAfter} (${deltaText})`}>
+            <img className="epoch-result-card-stat-icon" src={populationIcon} alt={t("epochResult.statPopulation")} draggable={false} />
+            <span className="epoch-result-card-stat-value">{populationAfter}</span>
+            <span className={`epoch-result-card-delta epoch-result-card-delta--${trend}`}>{deltaText}</span>
+          </span>
+          <span className="epoch-result-card-stat" title={`${t("epochResult.statGdp")}: ${gdpText}`}>
+            <img className="epoch-result-card-stat-icon" src={gdpIcon} alt={t("epochResult.statGdp")} draggable={false} />
+            <span className="epoch-result-card-stat-value">{gdpText}</span>
+          </span>
+          <span className="epoch-result-card-stat" title={`${t("epochResult.statUnemployment")}: ${unemploymentText}`}>
+            <img className="epoch-result-card-stat-icon" src={unemploymentIcon} alt={t("epochResult.statUnemployment")} draggable={false} />
+            <span className={`epoch-result-card-stat-value epoch-result-card-stat-value--${unemploymentTone}`}>{unemploymentText}</span>
           </span>
         </span>
       </button>

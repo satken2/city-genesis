@@ -1,23 +1,67 @@
 /**
- * Epoch result card styles (top left)
+ * エポック結果カードのスタイル(左上)
  *
- * The window follows the measured frame, so the frame takes the card's own width rather than the window's. The card
- * slides in from and out to the screen's left edge, where the window sits, whatever the text direction.
+ * 右上の市民の声カード(幅30rem、顔9rem+上下余白0.6rem×2)と揃えた寸法にする。ウィンドウは実測した枠に
+ * 追従するため、枠の幅はウィンドウではなくカード側で固定する。月ごとのイラストを文字の終端側へ鮮やかに
+ * 抜けるようフェードさせ、半透明の指標ピルで可読性と華やかさを両立する。
+ * カードの出現・退場は文字の向きによらず、ウィンドウを置く画面左端からスライドする。
  */
 
 .epoch-result-card-frame {
-  width: max-content;
+  width: 30rem;
   overflow: hidden;
 }
 
 .epoch-result-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  min-height: 10.2rem;
   flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.6rem 1rem;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.15rem 1.25rem 1rem;
+  background: linear-gradient(135deg, rgba(16, 26, 42, 0.96) 0%, rgba(10, 18, 30, 0.94) 100%);
+  border: 1px solid rgba(110, 178, 255, 0.24);
   font: inherit;
   text-align: start;
   cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
   animation: epoch-result-card-in 0.45s ease-out;
+}
+
+/* App.css の button:hover が背景を単色白で上書きするのを防ぎ、ホバー時は縁の光彩と背景の明るさで応える。 */
+.hud-panel.epoch-result-card:hover {
+  background: linear-gradient(135deg, rgba(18, 30, 48, 0.96) 0%, rgba(12, 22, 36, 0.94) 100%);
+  border-color: rgba(122, 192, 255, 0.58);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), 0 0 18px rgba(78, 161, 255, 0.18);
+}
+
+/* 文字側の視認性を保つ大気ビネット。イラストの華やかさは残しつつ年月がくっきり浮き上がるようにする。 */
+.epoch-result-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    rgba(10, 18, 30, 0.82) 0%,
+    rgba(10, 18, 30, 0.44) 50%,
+    rgba(10, 18, 30, 0.16) 80%,
+    rgba(10, 18, 30, 0.04) 100%
+  );
+}
+
+[dir="rtl"] .epoch-result-card::after {
+  background: linear-gradient(
+    248deg,
+    rgba(10, 18, 30, 0.82) 0%,
+    rgba(10, 18, 30, 0.44) 50%,
+    rgba(10, 18, 30, 0.16) 80%,
+    rgba(10, 18, 30, 0.04) 100%
+  );
 }
 
 .epoch-result-card--leaving {
@@ -47,25 +91,127 @@
   }
 }
 
-.epoch-result-card-date {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--flat-text);
+/* 当月の季節イラスト。文字を置く始端側をフェードさせ、終端側にかけて鮮やかに抜けるようにする。 */
+.epoch-result-card-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.62;
+  transition: opacity 0.25s ease, transform 0.35s ease;
+  mask-image:
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.1) 0%,
+      rgba(0, 0, 0, 0.32) 36%,
+      rgba(0, 0, 0, 0.78) 72%,
+      rgba(0, 0, 0, 0.92) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      #000 0%,
+      rgba(0, 0, 0, 0.82) 50%,
+      rgba(0, 0, 0, 0.36) 100%
+    );
+  mask-composite: intersect;
 }
 
-.epoch-result-card-population {
+[dir="rtl"] .epoch-result-card-backdrop {
+  mask-image:
+    linear-gradient(
+      to left,
+      rgba(0, 0, 0, 0.1) 0%,
+      rgba(0, 0, 0, 0.32) 36%,
+      rgba(0, 0, 0, 0.78) 72%,
+      rgba(0, 0, 0, 0.92) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      #000 0%,
+      rgba(0, 0, 0, 0.82) 50%,
+      rgba(0, 0, 0, 0.36) 100%
+    );
+}
+
+.epoch-result-card:hover .epoch-result-card-backdrop {
+  opacity: 0.74;
+  transform: scale(1.03);
+}
+
+.epoch-result-card-heading {
   display: flex;
-  gap: 0.5rem;
+  flex-wrap: wrap;
   align-items: baseline;
+  gap: 0.25rem 0.55rem;
 }
 
-.epoch-result-card-label {
-  color: var(--flat-text-label);
+.epoch-result-card-count {
+  font-size: 0.9rem;
+  color: var(--flat-text-body);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+}
+
+.epoch-result-card-date {
+  font-size: 2.55rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: #f6faff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85), 0 0 24px rgba(10, 18, 30, 0.65);
+}
+
+.epoch-result-card-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.epoch-result-card-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 7px;
+  background: rgba(10, 18, 30, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+}
+
+.epoch-result-card-stat-icon {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  object-fit: contain;
+}
+
+.epoch-result-card-stat-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--flat-text);
+  white-space: nowrap;
+}
+
+.epoch-result-card-stat-value--warn {
+  color: var(--flat-warn);
+}
+
+.epoch-result-card-stat-value--danger {
+  color: var(--flat-danger);
 }
 
 .epoch-result-card-delta {
+  font-size: 0.95rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .epoch-result-card-delta--up {
