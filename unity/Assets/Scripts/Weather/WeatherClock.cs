@@ -11,14 +11,14 @@ public sealed class WeatherClock
 {
     public const float DefaultCycleSeconds = 600f;
     public const float NoonPhase = 0.5f;          // End of a cycle.
-    public const float EveningPhase = 0.97f;      // Where a running epoch holds: low evening sun (about 5 degrees) that still lights the city.
+    public const float EveningPhase = 0.954f;     // Where a running epoch holds: low evening sun (about 8 degrees) that still lights the city.
     public const float DefaultEpochSeconds = 1f;  // Processing time assumed per epoch until one has been measured since Unity started.
     public const float SunsetSeconds = 1f;
     public const float SunriseSeconds = 1.5f;
     public const float FadeSeconds = 0.5f;
     public const float DuskSeconds = SunsetSeconds + FadeSeconds;
     public const float DawnSeconds = SunriseSeconds + FadeSeconds;
-    public const float MorningPhase = 0.03f;      // Start of a cycle: low morning sun (about 5 degrees), symmetric with EveningPhase.
+    public const float MorningPhase = 0.046f;     // Start of a cycle: low morning sun (about 8 degrees), symmetric with EveningPhase.
     public const float MaxElevation = 55f;        // Noon sun elevation (degrees).
     public const float BelowHorizon = 0.02f;      // Below-horizon travel after sunset/before sunrise, as a fraction of daytime duration.
     public const float LowestElevation = -6f;     // Lowest below-horizon elevation (degrees).
