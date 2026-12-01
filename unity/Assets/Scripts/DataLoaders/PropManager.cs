@@ -39,6 +39,8 @@ public class PropListResponse
 {
     public List<PropScatterItem> scatters;
     public List<PropInstanceItem> instances;
+    /// <summary>Water areas as the core returns them. The city cache turns them and the developed land into obstacles.</summary>
+    public List<PropObstacleItem> water;
     public List<PropObstacleItem> obstacles;
 }
 
@@ -68,6 +70,8 @@ public class PropManager : BaseApiDataManager
     private System.Threading.CancellationTokenSource overviewCancel;
     private int overviewRevision;
     private bool overviewDirty = true;
+    /// <summary>The overview was built before the city cache held the whole city, so developed land outside the fetched ranges is not cut out yet.</summary>
+    private bool overviewPartial;
     private readonly List<Rect> forestReadyRects = new List<Rect>();
     private TerrainManager terrainManager;
     private bool GpuForests => useGpuForests && (forestRenderer ?? (forestRenderer = new ForestRenderer())).Supported;
@@ -281,7 +285,7 @@ public class PropManager : BaseApiDataManager
 
     public void InvalidateForestOverview()
     {
-        overviewRevision++; overviewDirty = true;
+        overviewRevision++; overviewDirty = true; overviewPartial = false;
         overviewCancel?.Cancel();
         if (overviewLoading != null) RenderWorkScheduler.Stop(this, overviewLoading);
         overviewLoading = null;
@@ -298,8 +302,13 @@ public class PropManager : BaseApiDataManager
             if (revision != overviewRevision) yield break;
             if (response == null) yield return new WaitForSecondsRealtime(2);
         }
+        // The developed land cut out of the forests comes from the city cache. The first view does not wait for the whole city.
+        CityDataCache cache = CityDataCache.Ensure();
+        bool wholeCity = cache.IsComplete;
+        response.obstacles = cache.DevelopedObstacles();
         yield return ApplyForestOverview(response, revision);
         overviewLoading = null;
+        if (revision == overviewRevision) overviewPartial = !wholeCity;
     }
 
     private IEnumerator ApplyForestOverview(ForestOverviewResponse response, int revision)
@@ -1139,6 +1148,11 @@ public class PropManager : BaseApiDataManager
         SubmittedBatchCount = 0; SubmittedInstanceCount = 0; SubmittedShadowInstances = 0;
         SubmittedForestBatches = 0;
         if (!visible) return;
+        if (overviewPartial && CityDataCache.Instance != null && CityDataCache.Instance.IsComplete)
+        {
+            InvalidateForestOverview();
+            if (GpuForests) overviewLoading = RenderWorkScheduler.Start(this, LoadForestOverview(), "ForestOverview");
+        }
         var cam = Camera.main; if (cam == null) return;
         if (forestOverview != null && forestOverview.Ready && forestStateVersion != appliedForestStateVersion)
         {

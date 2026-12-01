@@ -6400,19 +6400,57 @@ public partial class PathManager : BaseApiDataManager
         CreateOrUpdatePath(path, forceRebuild: true);
     }
 
-    /// <summary>Refetch one path in the list form (the same form the city cache holds) and redraw it.</summary>
-    public IEnumerator FetchPath(int pathId)
+    /// <summary>
+    /// Refetch paths in the list form (the same form the city cache holds) with their end nodes, and draw those crossing a loaded cell
+    /// ahead of the next load batch. The others are only registered in the cache; loading their cell draws them.
+    /// </summary>
+    public IEnumerator FetchPaths(IReadOnlyList<int> pathIds)
     {
+        PagedPathListResponse response = null;
         yield return ApiClient.GetBulk<PagedPathListResponse>(
-            $"/paths/?ids={pathId}",
-            response =>
-            {
-                if (response?.paths == null || response.paths.Count == 0) return;
-                CityDataCache.Ensure().Register(response.paths[0]);
-                CreateOrUpdatePath(response.paths[0]);
-            },
-            error => Debug.LogError($"FetchPath({pathId}) failed: {error}")
+            $"/paths/?ids={string.Join(",", pathIds)}",
+            value => response = value,
+            error => Debug.LogError($"FetchPaths failed: {error}")
         );
+        if (response?.paths == null || response.paths.Count == 0) yield break;
+
+        // Only completed paths have end nodes; their intersections need the node data before the path is drawn.
+        var nodeIds = new HashSet<int>();
+        foreach (var path in response.paths)
+        {
+            if (path.start_node_id > 0) nodeIds.Add(path.start_node_id);
+            if (path.end_node_id > 0) nodeIds.Add(path.end_node_id);
+        }
+        if (nodeIds.Count > 0)
+        {
+            NodeGeometryResponse nodes = null;
+            yield return ApiClient.GetBulk<NodeGeometryResponse>($"/nodes?ids={string.Join(",", nodeIds)}", value => nodes = value);
+            if (nodes?.nodes != null)
+            {
+                foreach (var node in nodes.nodes)
+                {
+                    CityDataCache.Ensure().Register(node);
+                    CreateOrUpdateNode(node);
+                }
+            }
+        }
+
+        foreach (var path in response.paths)
+        {
+            CityDataCache.Ensure().Register(path);
+            SavePathToCache(path);
+            RegisterPathCells(path);
+            LodTier? tier = null;
+            foreach (var cell in GetPathCoveredCellsCached(path))
+            {
+                if (cellPathLod.TryGetValue(cell, out LodTier t) && (tier == null || t > tier)) tier = t;
+            }
+            if (tier == null) continue;
+            TryRebuildPathOnce(path, tier.Value, updateIntersections: true, forceRebuild: true, reason: "commit", batchMember: false);
+            // Leave the path unrecorded so the load batch that follows still treats it as new and rebuilds what depends on it
+            // (adjacent tracks, merging roads, depot terminals, intersections).
+            pathVersionCache.Remove(path.path_id);
+        }
     }
 
     private IEnumerator FetchNodeAndUpdateIntersection(int nodeId)

@@ -1423,7 +1423,7 @@ public class IpcStateCoordinator : MonoBehaviour
     /// </summary>
     private void HandleWorldObjectsCommitted(int[] parcelIds, int agentId)
     {
-        CellDataLoader.Instance?.ReloadAfterCommit(parcelIds, agentId);
+        CellDataLoader.Instance?.ReloadAfterCommit(parcelIds, agentId, Array.Empty<int>());
 
         // Reflect the new facility in coverage displays.
         ServiceCoverageOverlay.Instance?.Refresh();

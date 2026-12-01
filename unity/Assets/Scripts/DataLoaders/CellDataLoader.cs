@@ -559,21 +559,22 @@ public class CellDataLoader : MonoBehaviour
     private Coroutine committedReload;
 
     /// <summary>
-    /// ReloadAllData after the UI commits a building or parcels. The synchronization compares the whole city before anything is redrawn,
+    /// ReloadAllData after the UI commits a building, parcels, or paths. The synchronization compares the whole city before anything is redrawn,
     /// so first fetch the committed objects by ID and draw them. The synchronization still follows for what the edit changed
-    /// around them (shaved or removed parcels, props).
+    /// around them (shaved or removed parcels, split paths, props).
     /// </summary>
-    public void ReloadAfterCommit(IReadOnlyList<int> parcelIds, int agentId)
+    public void ReloadAfterCommit(IReadOnlyList<int> parcelIds, int agentId, IReadOnlyList<int> pathIds)
     {
         if (committedReload != null) RenderWorkScheduler.Stop(this, committedReload);
-        committedReload = RenderWorkScheduler.Start(this, DrawCommittedThenReload(parcelIds, agentId), "CellDataLoader");
+        committedReload = RenderWorkScheduler.Start(this, DrawCommittedThenReload(parcelIds, agentId, pathIds), "CellDataLoader");
     }
 
-    private IEnumerator DrawCommittedThenReload(IReadOnlyList<int> parcelIds, int agentId)
+    private IEnumerator DrawCommittedThenReload(IReadOnlyList<int> parcelIds, int agentId, IReadOnlyList<int> pathIds)
     {
         // Buildings read their parcel (base elevation, reuse key), so apply parcels first.
         if (parcelManager != null && parcelIds.Count > 0) yield return parcelManager.FetchParcels(parcelIds);
         if (buildingManager != null && agentId > 0) yield return buildingManager.FetchBuilding(agentId);
+        if (pathManager != null && pathIds.Count > 0) yield return pathManager.FetchPaths(pathIds);
         committedReload = null;
         ReloadAllData();
     }
@@ -759,7 +760,7 @@ public class CellDataLoader : MonoBehaviour
     public void FetchPath(int pathId)
     {
         if (pathManager != null)
-            RenderWorkScheduler.Start(this, pathManager.FetchPath(pathId), "CellDataLoader");
+            RenderWorkScheduler.Start(this, pathManager.FetchPaths(new[] { pathId }), "CellDataLoader");
     }
 
     public void FetchZone(int zoneId)

@@ -869,15 +869,17 @@ export async function sendTransitLinesChanged(): Promise<void> {
 
 /**
  * `edit_path.finish`
- * End path placement; Unity resets editing state and reloads data. Call after Tauri submits directly to the
- * backend.
+ * End path placement; Unity resets editing state, draws the committed paths first, then synchronizes the rest
+ * of the city. Call after Tauri submits directly to the backend.
+ *
+ * @param pathIds Paths the commit created or changed.
  */
-export async function sendEditPathFinish(): Promise<void> {
+export async function sendEditPathFinish(pathIds: number[]): Promise<void> {
   await invoke("send_window_action", {
     windowType: "path_build",
     entity: null,
     action: "edit_path:finish",
-    params: {},
+    params: { path_ids: pathIds },
   });
 }
 

@@ -309,9 +309,10 @@ public static class ConstructionPathBuilder
     }
 }
 
-/// <summary>Rendering extension for lists. Keep progress beside normal PathSummary without editing generated schemas.</summary>
+/// <summary>Rendering extension for lists. Keep progress and the core's fully-buried flag beside normal PathSummary without editing generated schemas.</summary>
 [Serializable]
 public sealed class ConstructionPathSummary : PathSummary
 {
     public float? construction_progress;
+    public int is_underground;
 }

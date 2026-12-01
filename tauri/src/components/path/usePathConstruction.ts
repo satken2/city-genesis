@@ -966,37 +966,36 @@ export function usePathConstruction(
         || currentValidationKey.current !== validationKey || currentShapeRevision.current !== shapeRevision) {
       throw new Error(validationMessages.join("\n") || t("path_construction.collisionChecking"));
     }
-    // Run read-only validation again immediately before sending to catch city changes from other edits.
-    let checked: PathValidationResult;
-    try {
-      checked = await fetchApi<PathValidationResult>(
-        `${apiBaseUrl.replace(/\/+$/, "")}/api/v1/paths/validate`,
-        { method: "POST", headers: { "Content-Type": "application/json" }, body: validationKey }
-      );
-    } catch (error) {
-      const reason = describeError(error);
-      if (currentValidationKey.current === validationKey && currentShapeRevision.current === shapeRevision)
-        setValidation({ key: validationKey, error: reason });
-      throw new Error(t("path_construction.validationFailed", { reason }));
-    }
-    if (!localCanConfirmRef.current || currentValidationKey.current !== validationKey || currentShapeRevision.current !== shapeRevision) {
-      throw new Error(t("path_construction.collisionChecking"));
-    }
-    setValidation({ key: validationKey, result: checked });
-    if (shapeRevision) void sendEditPathAlignment(shapeRevision, checked.alignments, describeJunctionLabels(checked, t)).catch(console.error);
-    void sendHighlightObjects(checked, "path_build").catch(console.error);
-    if (!checked.is_valid) {
-      throw new Error(describePathValidation(checked, t).join("\n"));
-    }
     const submission = { ...constructionBody, paths: constructionBody.paths.map(p => ({ ...p, ...extraFields })) };
     if (!allowsPathBody(submission) || (tutorialState?.active && snapshot()?.runId !== tutorialState.runId)) throw new Error(t("tutorial.guide.placementRequired"));
-    const response = await fetchApi<{ paths: Array<{ path_id: number }> }>(
-      `${apiBaseUrl.replace(/\/+$/, "")}/api/v1/paths/${pathId ?? ""}`,
-      { method: pathId == null ? "POST" : "PATCH", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(pathId == null
-          ? submission
-          : submission.paths[0]) }
-    );
+    let response: { paths: Array<{ path_id: number }> };
+    try {
+      response = await fetchApi<{ paths: Array<{ path_id: number }> }>(
+        `${apiBaseUrl.replace(/\/+$/, "")}/api/v1/paths/${pathId ?? ""}`,
+        { method: pathId == null ? "POST" : "PATCH", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(pathId == null
+            ? submission
+            : submission.paths[0]) }
+      );
+    } catch (submitError) {
+      // Submission validates the shape itself, so a rejection can mean the city changed after the last validation.
+      // Validate again to show the current reasons and highlights.
+      let checked: PathValidationResult;
+      try {
+        checked = await fetchApi<PathValidationResult>(
+          `${apiBaseUrl.replace(/\/+$/, "")}/api/v1/paths/validate`,
+          { method: "POST", headers: { "Content-Type": "application/json" }, body: validationKey }
+        );
+      } catch {
+        throw submitError;
+      }
+      if (currentValidationKey.current !== validationKey || currentShapeRevision.current !== shapeRevision) throw submitError;
+      setValidation({ key: validationKey, result: checked });
+      if (shapeRevision) void sendEditPathAlignment(shapeRevision, checked.alignments, describeJunctionLabels(checked, t)).catch(console.error);
+      void sendHighlightObjects(checked, "path_build").catch(console.error);
+      if (!checked.is_valid) throw new Error(describePathValidation(checked, t).join("\n"));
+      throw submitError;
+    }
     if (pathId == null && tutorialState?.active && snapshot()?.runId === tutorialState.runId) {
       await observe({ savedPaths: (response?.paths ?? []).map(p => p.path_id) });
     }

@@ -172,11 +172,11 @@ public class IpcEventHandler : MonoBehaviour
     }
 
     /// <summary>
-    /// edit_path.finish → RoadPlanManager.FinishRoadPlacement() + CellDataLoader.ReloadAllData()
-    /// Called after Tauri directly submits to the backend; resets Unity editing state
-    /// and fetches current backend data to update the 3D display.
+    /// edit_path.finish → RoadPlanManager.FinishRoadPlacement() + CellDataLoader.ReloadAfterCommit()
+    /// Called after Tauri directly submits to the backend; resets Unity editing state,
+    /// draws the committed paths, and fetches current backend data to update the 3D display.
     /// </summary>
-    private void HandleEditPathFinish()
+    private void HandleEditPathFinish(int[] pathIds)
     {
         var rpm = GetRoadPlanManager();
         if (rpm != null)
@@ -185,7 +185,7 @@ public class IpcEventHandler : MonoBehaviour
         }
         if (CellDataLoader.Instance != null)
         {
-            CellDataLoader.Instance.ReloadAllData();
+            CellDataLoader.Instance.ReloadAfterCommit(Array.Empty<int>(), 0, pathIds);
         }
     }
 

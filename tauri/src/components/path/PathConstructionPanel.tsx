@@ -241,8 +241,8 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId }: PathC
       if (projectTag && createdPathIds.length > 0) {
         void emit(TAGS_CHANGED_EVENT, { tag: projectTag }).catch(console.error);
       }
-      // On success, notify Unity that editing ended and request a data reload.
-      await sendEditPathFinish();
+      // On success, notify Unity that editing ended and which paths to draw.
+      await sendEditPathFinish(editPathId != null ? [editPathId] : createdPathIds);
       // Close the confirmed shape's 2D editor, whose work is complete (no effect if not open).
       void invoke("close_registered_window", { windowType: "path_shape_editor" }).catch(console.error);
       // Ordering increased committed funds, so refresh affordability guides for each standard.

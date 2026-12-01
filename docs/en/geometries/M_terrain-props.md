@@ -10,7 +10,7 @@ Scattering stores no individual coordinates. Unity generates candidates from a w
 
 ## Overlap
 
-Unity hides scattered candidates overlapping parcels, surface or elevated paths, and water when `allow_water` is false. When scattering on water is disabled, density also decreases on land as the water boundary approaches. This is separate from deleting a saved region; removing obstacles restores the same individuals. Intentional individual placements remain visible despite overlap. Fetch obstacles with `include_obstacles` and rebuild exclusions only when their geometric `signature` changes; economic updates do not change it.
+Unity hides scattered candidates overlapping parcels, surface or elevated paths, and water when `allow_water` is false. When scattering on water is disabled, density also decreases on land as the water boundary approaches. This is separate from deleting a saved region; removing obstacles restores the same individuals. Intentional individual placements remain visible despite overlap. Build the parcel and path obstacles from the whole-city copy (skipping fully buried paths by `is_underground` in the path list), and fetch water areas by adding `include_water` to the prop request. Every obstacle carries a `signature` made from its shape alone; rebuild exclusions only when it changes, which economic updates never cause.
 
 Reflect added, changed, and removed placements using reloaded prop data. Distinguish updates to saved data from temporary hiding caused by obstacles.
 

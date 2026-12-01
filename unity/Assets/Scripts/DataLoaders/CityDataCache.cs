@@ -11,10 +11,12 @@ using UnityEngine;
 /// (including while an epoch runs) without requests. Only CellDataLoader.ReloadAllData synchronizes with the core
 /// (load, committed edits, epoch completion, session:reload); nothing here refetches on a timer.
 ///
-/// Synchronization: /…/sync returns every ID with its version and the list fields that change without a version bump.
-/// Refetch only changed or new IDs through the list API's ids query, drop absent IDs, and overwrite the other fields
-/// from the columns. Nodes, props, and travel times are small or change every epoch, so take them whole.
-/// Records are never modified in place (managers compare old and new objects); replacements are new objects.
+/// Synchronization: /…/sync returns every ID with its version and a fingerprint of the list fields that change without
+/// a version bump. Refetch changed or new versions through the list API's ids query, drop absent IDs, and overwrite the
+/// other fields from /…/sync/values only for the records whose fingerprint changed. Travel times follow the path records
+/// refreshed this way. Nodes and props are taken whole. Obstacles for props are the parcels and paths held here plus
+/// the water areas from the core. Records are never modified in place (managers compare old and new objects);
+/// replacements are new objects.
 ///
 /// Until the first synchronization completes, EnsureRect fetches the requested range through the list APIs,
 /// so the first view appears as fast as before the whole city arrives.
@@ -50,8 +52,12 @@ public sealed class CityDataCache : MonoBehaviour
     private readonly SpatialTable<NodeData> nodes = new(n => n.node_id, n => 0, NodeBounds);
     private readonly SpatialTable<PropScatterItem> scatters = new(s => s.prop_scatter_id, s => s.version, ScatterBounds);
     private readonly SpatialTable<PropInstanceItem> instances = new(i => i.prop_instance_id, i => i.version, i => new Rect(i.x, i.z, 0, 0));
-    private readonly List<(PropObstacleItem item, Rect bounds)> obstacles = new();
+    private readonly List<(PropObstacleItem item, Rect bounds)> water = new();
+    /// <summary>Obstacles made from parcel and path records, by ID. Dropped when the record is refetched or removed (its shape may differ).</summary>
+    private readonly Dictionary<int, PropObstacleItem> parcelObstacles = new(), pathObstacles = new();
     private readonly Dictionary<int, RoadMotionData> motion = new();
+    /// <summary>Paths whose records were refreshed but whose travel times were not fetched yet. Kept across failed synchronizations.</summary>
+    private readonly HashSet<int> motionPending = new();
 
     private IpcClient boundIpc;
     /// <summary>epoch:prepare awaiting the reply. The UI starts the epoch on epoch:ready, so reply only once the cache matches the core.</summary>
@@ -72,7 +78,12 @@ public sealed class CityDataCache : MonoBehaviour
         return Instance;
     }
 
-    private void Awake() => Instance = this;
+    private void Awake()
+    {
+        Instance = this;
+        parcels.Removed = id => parcelObstacles.Remove(id);
+        paths.Removed = id => pathObstacles.Remove(id);
+    }
 
     private void OnDestroy()
     {
@@ -112,7 +123,7 @@ public sealed class CityDataCache : MonoBehaviour
         if (syncCoroutine != null) RenderWorkScheduler.Stop(this, syncCoroutine);
         syncCoroutine = null;
         buildings.Clear(); paths.Clear(); parcels.Clear(); nodes.Clear(); scatters.Clear(); instances.Clear();
-        obstacles.Clear(); motion.Clear();
+        water.Clear(); parcelObstacles.Clear(); pathObstacles.Clear(); motion.Clear(); motionPending.Clear();
         MotionActiveHours = 0;
         IsComplete = false;
         completedTicket = requestedTicket;
@@ -132,14 +143,66 @@ public sealed class CityDataCache : MonoBehaviour
     /// <summary>Parcels whose bounds overlap the rectangle.</summary>
     public List<ParcelSummary> ParcelsIn(Rect rect) => parcels.Query(rect);
 
-    /// <summary>Props in the rectangle and obstacles within margin of it, as GET /props?bbox&amp;include_obstacles returns.</summary>
+    /// <summary>
+    /// Props in the rectangle and the obstacles within margin of it: developed land (parcels, and paths on or above the
+    /// ground, the same shapes the core treats as developed) and water.
+    /// </summary>
     public PropListResponse PropsIn(Rect rect, float obstacleMargin)
     {
         var expanded = Rect.MinMaxRect(rect.xMin - obstacleMargin, rect.yMin - obstacleMargin, rect.xMax + obstacleMargin, rect.yMax + obstacleMargin);
         var response = new PropListResponse { scatters = scatters.Query(rect), instances = instances.Query(rect), obstacles = new List<PropObstacleItem>() };
-        foreach (var (item, bounds) in obstacles)
+        foreach (ParcelSummary parcel in parcels.Query(expanded)) AddDeveloped(response.obstacles, parcel);
+        foreach (ConstructionPathSummary path in paths.Query(expanded)) AddDeveloped(response.obstacles, path);
+        foreach (var (item, bounds) in water)
             if (SpatialTable<PropObstacleItem>.Overlaps(bounds, expanded)) response.obstacles.Add(item);
         return response;
+    }
+
+    /// <summary>Developed land of the whole city, for the distant forest mask.</summary>
+    public List<PropObstacleItem> DevelopedObstacles()
+    {
+        var result = new List<PropObstacleItem>();
+        foreach (ParcelSummary parcel in parcels.Rows()) AddDeveloped(result, parcel);
+        foreach (ConstructionPathSummary path in paths.Rows()) AddDeveloped(result, path);
+        return result;
+    }
+
+    private void AddDeveloped(List<PropObstacleItem> result, ParcelSummary parcel)
+    {
+        if (!parcelObstacles.TryGetValue(parcel.parcel_id, out PropObstacleItem item))
+            parcelObstacles[parcel.parcel_id] = item = DevelopedObstacle($"parcel:{parcel.parcel_id}", parcel.GetPolygonArray());
+        if (item.polygon != null) result.Add(item);
+    }
+
+    private void AddDeveloped(List<PropObstacleItem> result, ConstructionPathSummary path)
+    {
+        if (path.is_underground != 0 || path.path_type == Constants.PATH_TRANSPORT) return;
+        if (!pathObstacles.TryGetValue(path.path_id, out PropObstacleItem item))
+            pathObstacles[path.path_id] = item = DevelopedObstacle($"path:{path.path_id}", GeneratedModelUtils.ToFloatJaggedArray(path.polygon));
+        if (item.polygon != null) result.Add(item);
+    }
+
+    /// <summary>
+    /// The signature comes from the shape alone, so a version bump that keeps the shape (owner, usage, status)
+    /// does not make the prop renderer rebuild its exclusions. polygon stays null for fewer than 3 points.
+    /// </summary>
+    private static PropObstacleItem DevelopedObstacle(string key, float[][] points)
+    {
+        var item = new PropObstacleItem { key = key };
+        if (points == null || points.Length < 3) return item;
+        ulong hash = 14695981039346656037UL;
+        var polygon = new List<List<float>>(points.Length);
+        foreach (float[] p in points)
+        {
+            if (p == null || p.Length < 2) return item;
+            float x = p[0], z = p.Length >= 3 ? p[2] : p[1];
+            polygon.Add(new List<float>(2) { x, z });
+            hash = (hash ^ (uint)BitConverter.SingleToInt32Bits(x)) * 1099511628211UL;
+            hash = (hash ^ (uint)BitConverter.SingleToInt32Bits(z)) * 1099511628211UL;
+        }
+        item.polygon = polygon;
+        item.signature = hash.ToString("x");
+        return item;
     }
 
     public bool TryGetBuilding(int agentId, out BuildingSummary building) => buildings.TryGet(agentId, out building);
@@ -195,8 +258,12 @@ public sealed class CityDataCache : MonoBehaviour
                 break;
             case Kind.Props:
                 PropListResponse propResponse = null;
-                yield return ApiClient.GetBulk<PropListResponse>($"/props?bbox={bbox}&include_obstacles=true", r => propResponse = r, isCanceled: canceled);
-                if (!canceled() && propResponse?.obstacles != null) { PutProps(propResponse, false); ok = true; }
+                yield return ApiClient.GetBulk<PropListResponse>($"/props?bbox={bbox}&include_water=true", r => propResponse = r, isCanceled: canceled);
+                if (canceled() || propResponse?.water == null) break;
+                PutProps(propResponse, false);
+                // The developed land among the obstacles comes from the parcels and paths of the same range.
+                yield return EnsureRect(Kind.Parcels, rect, isCanceled, v => ok = v);
+                if (ok) yield return EnsureRect(Kind.Paths, rect, isCanceled, v => ok = v);
                 break;
         }
         if (ok) Revision++;
@@ -243,11 +310,19 @@ public sealed class CityDataCache : MonoBehaviour
     // ================================================================
 
     [Serializable]
-    private sealed class SyncColumns
+    private sealed class SyncRows
     {
         public int count;
         public byte[] id;
         public byte[] version;
+        public byte[] state;
+    }
+
+    [Serializable]
+    private sealed class SyncValues
+    {
+        public int count;
+        public byte[] id;
         public Dictionary<string, List<object>> values;
     }
 
@@ -257,9 +332,9 @@ public sealed class CityDataCache : MonoBehaviour
         try
         {
             Func<bool> canceled = () => expected != generation;
-            yield return SyncTable(buildings, "buildings", ids => $"/buildings/?ids={ids}", (BuildingsListResponse r) => r.buildings, canceled, v => ok = v);
-            if (ok) yield return SyncTable(paths, "paths", ids => $"/paths/?ids={ids}", (PagedPathListResponse r) => r.paths, canceled, v => ok = v);
-            if (ok) yield return SyncTable(parcels, "parcels", ids => $"/parcels/?ids={ids}", (ParcelListResponse r) => r.parcels, canceled, v => ok = v);
+            yield return SyncTable(buildings, "buildings", (BuildingsListResponse r) => r.buildings, null, canceled, v => ok = v);
+            if (ok) yield return SyncTable(paths, "paths", (PagedPathListResponse r) => r.paths, motionPending, canceled, v => ok = v);
+            if (ok) yield return SyncTable(parcels, "parcels", (ParcelListResponse r) => r.parcels, null, canceled, v => ok = v);
             if (ok) yield return SyncNodes(canceled, v => ok = v);
             if (ok) yield return SyncProps(canceled, v => ok = v);
             if (ok) yield return SyncMotion(canceled, v => ok = v);
@@ -277,56 +352,84 @@ public sealed class CityDataCache : MonoBehaviour
         }
     }
 
-    private IEnumerator SyncTable<T, TList>(SpatialTable<T> table, string resource, Func<string, string> idsUrl, Func<TList, List<T>> items,
+    /// <summary>
+    /// Bring one table to the core's current rows. refreshed collects the IDs whose records were replaced or removed.
+    /// A record keeps its fingerprint only while it is the one the fingerprint was listed for, so records registered
+    /// by single-object fetches are compared again here.
+    /// </summary>
+    private IEnumerator SyncTable<T, TList>(SpatialTable<T> table, string resource, Func<TList, List<T>> items, HashSet<int> refreshed,
         Func<bool> canceled, Action<bool> onDone) where T : class where TList : class
     {
-        SyncColumns columns = null;
-        yield return ApiClient.GetBulk<SyncColumns>($"/{resource}/sync", r => columns = r, timeoutSeconds: 60, isCanceled: canceled);
-        if (canceled() || columns?.id == null || columns.version == null) { onDone(false); yield break; }
-        int count = columns.count;
+        SyncRows rows = null;
+        yield return ApiClient.GetBulk<SyncRows>($"/{resource}/sync", r => rows = r, timeoutSeconds: 60, isCanceled: canceled);
+        if (canceled() || rows?.id == null || rows.version == null || rows.state == null) { onDone(false); yield break; }
+        int count = rows.count;
         var ids = new int[count];
         var versions = new int[count];
-        Buffer.BlockCopy(columns.id, 0, ids, 0, count * sizeof(int));
-        Buffer.BlockCopy(columns.version, 0, versions, 0, count * sizeof(int));
+        var states = new long[count];
+        Buffer.BlockCopy(rows.id, 0, ids, 0, count * sizeof(int));
+        Buffer.BlockCopy(rows.version, 0, versions, 0, count * sizeof(int));
+        Buffer.BlockCopy(rows.state, 0, states, 0, count * sizeof(long));
 
+        // A changed or unknown version needs the whole record; a changed fingerprint alone needs only the version-free fields.
         var stale = new List<int>();
+        var drifted = new List<int>();
         var listed = new HashSet<int>(ids);
         for (int i = 0; i < count; i++)
+        {
             if (!table.TryGetVersion(ids[i], out int version) || version != versions[i]) stale.Add(ids[i]);
-        var fetched = new HashSet<int>();
+            else if (!table.TryGetState(ids[i], out long state) || state != states[i]) drifted.Add(ids[i]);
+        }
         for (int i = 0; i < stale.Count; i += IdsPerRequest)
         {
             TList response = null;
             string query = string.Join(",", stale.GetRange(i, Math.Min(IdsPerRequest, stale.Count - i)));
-            yield return ApiClient.GetBulk<TList>(idsUrl(query), r => response = r, timeoutSeconds: 60, isCanceled: canceled);
+            yield return ApiClient.GetBulk<TList>($"/{resource}/?ids={query}", r => response = r, timeoutSeconds: 60, isCanceled: canceled);
             List<T> received = response != null ? items(response) : null;
             if (canceled() || received == null) { onDone(false); yield break; }
-            foreach (var item in received) { table.Put(item); fetched.Add(table.IdOf(item)); }
+            foreach (var item in received) { table.Put(item); refreshed?.Add(table.IdOf(item)); }
             Revision++;
         }
-        foreach (int id in table.Ids()) if (!listed.Contains(id)) table.Remove(id);
-
-        // Overwrite the version-free fields of the records not refetched just now, off the main thread.
-        var targets = new List<(int index, T record)>();
-        for (int i = 0; i < count; i++)
-            if (!fetched.Contains(ids[i]) && table.TryGet(ids[i], out T record)) targets.Add((i, record));
-        Dictionary<string, List<object>> values = columns.values ?? new Dictionary<string, List<object>>();
-        Task<List<T>> apply = BackgroundWork.Run(() =>
+        foreach (int id in table.Ids())
         {
-            var result = new List<T>(targets.Count);
-            var fields = new List<KeyValuePair<string, object>>(values.Count);
-            foreach (var (index, record) in targets)
+            if (listed.Contains(id)) continue;
+            table.Remove(id);
+            refreshed?.Add(id);
+        }
+
+        if (drifted.Count > 0)
+        {
+            // Ask for those rows alone while they fit one ids query, or else for every row.
+            SyncValues columns = null;
+            string query = drifted.Count <= IdsPerRequest ? "?ids=" + string.Join(",", drifted) : "";
+            yield return ApiClient.GetBulk<SyncValues>($"/{resource}/sync/values{query}", r => columns = r, timeoutSeconds: 60, isCanceled: canceled);
+            if (canceled() || columns?.id == null || columns.values == null) { onDone(false); yield break; }
+            var valueIds = new int[columns.count];
+            Buffer.BlockCopy(columns.id, 0, valueIds, 0, columns.count * sizeof(int));
+            var wanted = new HashSet<int>(drifted);
+            var targets = new List<(int index, T record)>();
+            for (int i = 0; i < valueIds.Length; i++)
+                if (wanted.Contains(valueIds[i]) && table.TryGet(valueIds[i], out T record)) targets.Add((i, record));
+            Dictionary<string, List<object>> values = columns.values;
+            // Overwrite the version-free fields off the main thread.
+            Task<List<T>> apply = BackgroundWork.Run(() =>
             {
-                fields.Clear();
-                foreach (var column in values) fields.Add(new KeyValuePair<string, object>(column.Key, column.Value[index]));
-                result.Add(MsgPackDecoder.CloneWithFields(record, fields));
-            }
-            return result;
-        });
-        yield return Utils.WaitTask(apply);
-        if (canceled() || apply.IsFaulted) { onDone(false); yield break; }
-        foreach (T record in apply.Result) table.Replace(record);
-        Revision++;
+                var result = new List<T>(targets.Count);
+                var fields = new List<KeyValuePair<string, object>>(values.Count);
+                foreach (var (index, record) in targets)
+                {
+                    fields.Clear();
+                    foreach (var column in values) fields.Add(new KeyValuePair<string, object>(column.Key, column.Value[index]));
+                    result.Add(MsgPackDecoder.CloneWithFields(record, fields));
+                }
+                return result;
+            });
+            yield return Utils.WaitTask(apply);
+            if (canceled() || apply.IsFaulted) { onDone(false); yield break; }
+            foreach (T record in apply.Result) { table.Replace(record); refreshed?.Add(table.IdOf(record)); }
+            Revision++;
+        }
+        for (int i = 0; i < count; i++) table.SetState(ids[i], states[i]);
         onDone(true);
     }
 
@@ -344,8 +447,8 @@ public sealed class CityDataCache : MonoBehaviour
     private IEnumerator SyncProps(Func<bool> canceled, Action<bool> onDone)
     {
         PropListResponse response = null;
-        yield return ApiClient.GetBulk<PropListResponse>("/props?include_obstacles=true", r => response = r, timeoutSeconds: 60, isCanceled: canceled);
-        if (canceled() || response?.obstacles == null) { onDone(false); yield break; }
+        yield return ApiClient.GetBulk<PropListResponse>("/props?include_water=true", r => response = r, timeoutSeconds: 60, isCanceled: canceled);
+        if (canceled() || response?.water == null) { onDone(false); yield break; }
         PutProps(response, true);
         Revision++;
         onDone(true);
@@ -353,18 +456,23 @@ public sealed class CityDataCache : MonoBehaviour
 
     private void PutProps(PropListResponse response, bool replaceAll)
     {
-        if (replaceAll) { scatters.Clear(); instances.Clear(); obstacles.Clear(); }
+        if (replaceAll) { scatters.Clear(); instances.Clear(); water.Clear(); }
         if (response.scatters != null) foreach (var s in response.scatters) scatters.Put(s);
         if (response.instances != null) foreach (var i in response.instances) instances.Put(i);
         var known = new HashSet<string>();
-        foreach (var (item, _) in obstacles) known.Add(item.key);
-        foreach (var o in response.obstacles)
-            if (known.Add(o.key)) obstacles.Add((o, ObstacleBounds(o)));
+        foreach (var (item, _) in water) known.Add(item.key);
+        foreach (var o in response.water)
+            if (known.Add(o.key)) water.Add((o, ObstacleBounds(o)));
     }
 
+    /// <summary>
+    /// Travel times derive from the path record (traffic, speed, shape), so fetch them only for the paths refreshed since
+    /// the last successful fetch.
+    /// </summary>
     private IEnumerator SyncMotion(Func<bool> canceled, Action<bool> onDone)
     {
-        var ids = new List<int>(paths.Ids());
+        var ids = new List<int>();
+        foreach (int id in motionPending) if (paths.TryGet(id, out _)) ids.Add(id);
         var received = new Dictionary<int, RoadMotionData>();
         float activeHours = 0;
         for (int i = 0; i < ids.Count; i += MotionPerRequest)
@@ -377,8 +485,9 @@ public sealed class CityDataCache : MonoBehaviour
             if (response.paths != null) foreach (var item in response.paths) if (item.Valid) received[item.path_id] = item;
             if (response.active_hours > 0) activeHours = response.active_hours;
         }
-        motion.Clear();
-        foreach (var item in received) motion.Add(item.Key, item.Value);
+        foreach (int id in motionPending) motion.Remove(id);
+        foreach (var item in received) motion[item.Key] = item.Value;
+        motionPending.Clear();
         if (activeHours > 0) MotionActiveHours = activeHours;
         onDone(true);
     }
@@ -463,8 +572,11 @@ public sealed class CityDataCache : MonoBehaviour
         private readonly Func<T, int> versionOf;
         private readonly Func<T, Rect?> boundsOf;
         private readonly Dictionary<int, T> rows = new();
+        private readonly Dictionary<int, long> states = new();
         private readonly Dictionary<int, Rect> bounds = new();
         private readonly Dictionary<Vector2Int, HashSet<int>> grid = new();
+        /// <summary>Called with the ID whenever its record leaves the table, including just before a new record takes its place in Put.</summary>
+        public Action<int> Removed;
 
         public SpatialTable(Func<T, int> idOf, Func<T, int> versionOf, Func<T, Rect?> boundsOf)
         {
@@ -475,7 +587,12 @@ public sealed class CityDataCache : MonoBehaviour
 
         public int IdOf(T item) => idOf(item);
         public IEnumerable<int> Ids() => new List<int>(rows.Keys);
+        public IEnumerable<T> Rows() => rows.Values;
         public bool TryGet(int id, out T item) => rows.TryGetValue(id, out item);
+
+        /// <summary>Fingerprint of the version-free fields the held record was synchronized with. Absent after Put.</summary>
+        public bool TryGetState(int id, out long state) => states.TryGetValue(id, out state);
+        public void SetState(int id, long state) { if (rows.ContainsKey(id)) states[id] = state; }
 
         public bool TryGetVersion(int id, out int version)
         {
@@ -484,7 +601,7 @@ public sealed class CityDataCache : MonoBehaviour
             return found;
         }
 
-        public void Clear() { rows.Clear(); bounds.Clear(); grid.Clear(); }
+        public void Clear() { rows.Clear(); states.Clear(); bounds.Clear(); grid.Clear(); }
 
         public void Put(T item)
         {
@@ -519,6 +636,8 @@ public sealed class CityDataCache : MonoBehaviour
         public void Remove(int id)
         {
             if (!rows.Remove(id)) return;
+            states.Remove(id);
+            Removed?.Invoke(id);
             if (!bounds.TryGetValue(id, out Rect b)) return;
             bounds.Remove(id);
             ForEachSquare(b, square =>

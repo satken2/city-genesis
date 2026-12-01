@@ -59,7 +59,7 @@ public class IpcClient : MonoBehaviour
     // The UI committed a building or parcels to the backend: (parcel IDs to draw first, building agent ID or 0).
     // Leaves display state in place and skips city-level refetches.
     public event Action<int[], int> OnWorldObjectsCommitted;
-    public event Action OnEditPathFinish;
+    public event Action<int[]> OnEditPathFinish;
     // Abort path merge/split selection. Rust (window.rs) sends this when the path detail panel closes.
     // Windows are only hidden, not destroyed, so React unmount does not run;
     // relying on the panel would leave selection mode active and input stuck.
@@ -445,7 +445,7 @@ public class IpcClient : MonoBehaviour
                 case "edit_path:finish":
                     {
                         Debug.Log("IpcClient: edit_path:finish received");
-                        OnEditPathFinish?.Invoke();
+                        OnEditPathFinish?.Invoke(GetParamInt1D(payload, "path_ids") ?? Array.Empty<int>());
                     }
                     break;
 
