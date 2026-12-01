@@ -14,6 +14,7 @@ import { PLAY_MODE_NORMAL, PLAY_MODE_TUTORIAL } from "../../constants";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { IPC_EVENT_CLOCK_STATE, IPC_EVENT_EPOCH_DUE, sendClockSettings, type ClockState } from "../../utils/ipc";
+import { resolveSfxVolume } from "../../utils/playSound";
 import { loadAppSettings, type AppSettings } from "../../utils/settings";
 
 const RUNNING_PLAY_MODES = [PLAY_MODE_NORMAL, PLAY_MODE_TUTORIAL];
@@ -56,6 +57,7 @@ export function useEpochClock(options: {
     if (visible) setStopped(defaultStoppedForPlayMode(playMode));
   }
   const [minutes, setMinutes] = useState<number | null>(null);
+  const [sfxVolume, setSfxVolume] = useState(() => resolveSfxVolume());
   const [clock, setClock] = useState<EpochClockSnapshot | null>(null);
   const [listening, setListening] = useState(false);
   const onDueRef = useRef(onDue);
@@ -65,7 +67,9 @@ export function useEpochClock(options: {
   useEffect(() => {
     let disposed = false;
     const apply = (settings: AppSettings) => {
-      if (!disposed) setMinutes(settings.epoch_interval_minutes);
+      if (disposed) return;
+      setMinutes(settings.epoch_interval_minutes);
+      setSfxVolume(resolveSfxVolume(settings.volumes));
     };
     void loadAppSettings().then(apply).catch(console.error);
     const unsubscribe = subscribe<AppSettings>("settings-updated", apply);
@@ -139,10 +143,11 @@ export function useEpochClock(options: {
 
   const toggleStopped = useCallback(() => setStopped((value) => !value), []);
 
-  return { clock, stopped, toggleStopped };
+  return { clock, stopped, sfxVolume, toggleStopped };
 }
 
 /** 手元で減らした残り秒数。 */
 export function remainingSecondsOf(clock: EpochClockSnapshot, now: number): number {
-  return clock.running ? Math.max(0, clock.remainingSeconds - (now - clock.receivedAt) / 1000) : clock.remainingSeconds;
+  const elapsedSeconds = Math.max(0, now - clock.receivedAt) / 1000;
+  return clock.running ? Math.max(0, clock.remainingSeconds - elapsedSeconds) : clock.remainingSeconds;
 }

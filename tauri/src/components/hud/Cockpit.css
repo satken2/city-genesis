@@ -294,6 +294,12 @@
   border-color: var(--flat-warn);
 }
 
+/* 残り1分を切ったら、横の警告アイコンと同じ赤点滅でまもなく開始することを知らせる。 */
+.cockpit-epoch-time--imminent {
+  border-color: rgba(239, 68, 68, 0.7);
+  animation: cockpit-alert-pulse 1.2s infinite ease-in-out;
+}
+
 .cockpit-epoch-btn {
   width: 52px;
   height: 36px;
