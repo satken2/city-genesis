@@ -243,6 +243,7 @@ public class StationHousePath : IPathMeshGenerator
         if (prefab != null)
         {
             go = Object.Instantiate(prefab, parent);
+            RoadPath.ApplyRoadMaterials(go);
             position = footprint.modelOrigin;
         }
         else
@@ -323,7 +324,7 @@ public class StationHousePath : IPathMeshGenerator
         go.transform.SetParent(parent, false);
         go.transform.localPosition = centerWorld;
         go.AddComponent<MeshFilter>().mesh = mesh;
-        go.AddComponent<MeshRenderer>().sharedMaterial = materials[0];
+        go.AddComponent<MeshRenderer>().sharedMaterial = RoadPath.GetOrCreateRoadMaterial(materials[0]);
     }
 
     /// <summary>
