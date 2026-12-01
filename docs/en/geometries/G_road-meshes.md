@@ -36,7 +36,7 @@ Models use `Models/Paths/p{path_variant}/{part}`, falling back to `Models/Paths/
 | `center`, `center_elevated`, `center_start`, `center_end` | Median (`center_elevated` for elevated sections) and rounded ends |
 | `wall_underground`, `ceiling_underground` | Tunnel walls and ceiling |
 | `pillar`, `pillar_cap` | Elevated support and cap |
-| `pillar_leg`, `pillar_crossbeam` | Portal-frame support legs and beam |
+| `pillar_leg`, `pillar_crossbeam`, `pillar_arm` | Legs assembled where a pillar cannot stand, with the portal-frame beam or the ㄱ-shaped arm |
 | `span` | Bridge structure stretched across each span between piers (trusses, arches, and the like) |
 | `tree`, `center_tree`, `streetlight`, `utility_pole`, `utility_box`, `fence`, `bench`, `bin`, `planter`, `hedge`, `center_hedge`, `advert` | Roadside equipment |
 | `far` | Far model |
@@ -52,7 +52,7 @@ Draw LOD follows camera distance per path or per section for long roads ([LOD](E
 
 ## Elevated and underground paths
 
-Variants with `height_editable` and `pillar_spacing` place caps and ground-reaching pillars at anchors and regular intervals. Supports avoid other paths' carriageways and tracks and road surfaces above their feet, but may stand on sidewalks and medians defined by `sidewalk_width` and `center_width`. Conflicting pillars become portal frames or are omitted. Caps and crossbeams may project above traffic clearance. Road variants with `body_elevated` draw `body_elevated`, `center_elevated`, `wall`, and `span` only on sections above terrain, omitting parapets and bridge spans on ground and underground sections. Terrain-following ground paths (every anchor at base height with terrain following enabled) merge with the terrain through earthworks, so they do not draw elevated parts or pillars even in placement previews or planned states with a saved design profile. `single_span` variants bridge each anchor interval with one surface span.
+Variants with `height_editable` and `pillar_spacing` place caps and ground-reaching pillars at anchors and regular intervals. Supports avoid other paths' carriageways and tracks and road surfaces above their feet, but may stand on sidewalks and medians defined by `sidewalk_width` and `center_width`. Depending on the parts the variant has, a conflicting pillar becomes a portal frame, with legs on both sides carrying a crossbeam, or a ㄱ-shaped support, with a leg on one side carrying an arm from which the cap hangs; otherwise it is omitted. ㄱ-shaped legs stand outside the path's own width. Caps, crossbeams, and arms may project above traffic clearance. Road variants with `body_elevated` draw `body_elevated`, `center_elevated`, `wall`, and `span` only on sections above terrain, omitting parapets and bridge spans on ground and underground sections. Terrain-following ground paths (every anchor at base height with terrain following enabled) merge with the terrain through earthworks, so they do not draw elevated parts or pillars even in placement previews or planned states with a saved design profile. `single_span` variants bridge each anchor interval with one surface span.
 
 `base_height` is a visual offset: render at relative height minus `base_height`. It serves models such as power lines whose geometry already includes height above ground.
 

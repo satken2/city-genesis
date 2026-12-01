@@ -137,7 +137,7 @@ public static class PillarQA
             Check(pending.Contains(4), "Road move invalidates old arcade neighborhood");
             foreach (int id in new[] { 1, 2, 4 }) Call("RemovePathFromCache", id);
             PortalCases(master, masterType, cache);
-            File.WriteAllText(result, "PASS: Unity pillar placement, add/move/remove, data-only neighbor, LOD invalidation, curve cells, registration order, railway; real FBX portal, road widths, low beam, sidewalk legs, median piers, span limit, terrain, construction, preview render");
+            File.WriteAllText(result, "PASS: Unity pillar placement, add/move/remove, data-only neighbor, LOD invalidation, curve cells, registration order, railway; real FBX portal, road widths, low beam, sidewalk legs, median piers, span limit, terrain, construction, preview render, ropeway ㄱ piers");
             EditorApplication.Exit(0);
         }
         catch (Exception ex)
@@ -213,6 +213,100 @@ public static class PillarQA
         UnityEngine.Object.DestroyImmediate(restored);
         CheckUnevenGround(bridge);
         CheckRotatedPortals();
+        RopewayCases(master, masterType, cache);
+    }
+
+    /// <summary>Ropeway towers over a road become ㄱ piers: a post beside the cable band, an arm over the cap, and the cap hung from the arm.</summary>
+    static void RopewayCases(object master, Type masterType, IDictionary cache)
+    {
+        Call("RemovePathFromCache", 10);
+        Call("RemovePathFromCache", 11);
+        foreach (string entry in new[] { "p601/pillar", "p601/pillar_cap", "p601/pillar_leg", "p601/pillar_arm" })
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Models/Paths/" + entry + ".prefab");
+            Check(prefab != null, "Imported prefab " + entry);
+            cache["Models/Paths/" + entry] = prefab;
+        }
+        var item = Activator.CreateInstance(assembly.GetType("PathMasterItem"));
+        Set(item, "width", 8f); Set(item, "height", 7f); Set(item, "pillar_spacing", 100f); Set(item, "height_editable", true);
+        ((IDictionary)masterType.GetField("pathMasterById", Private).GetValue(master)).Add(601, item);
+        var ropeway = Path(20, new Vector3(-20, 15, 0), new Vector3(20, 15, 0), 601);
+        Set(ropeway, "path_type", 6);
+        Call("SavePathToCache", ropeway);
+        Func<GameObject> generate = () =>
+        {
+            var root = new GameObject("Ropeway");
+            var road = assembly.GetType("RoadPath");
+            var spline = road.GetMethod("BuildSpline").Invoke(null, new object[] { root,
+                new List<Vector3> { new Vector3(-20, 15, 0), new Vector3(20, 15, 0) }, false });
+            road.GetMethod("GeneratePillars").Invoke(null, new object[] { root, spline, 20f, 0f, ropeway,
+                "Models/Paths/p601", "Models/Paths/p6", false, false });
+            return root;
+        };
+        Func<MeshFilter[], string, MeshFilter[]> named = (pieces, part) => pieces.Where(f => f.sharedMesh.name.EndsWith(part)).ToArray();
+
+        var root = generate();
+        var plain = root.GetComponentsInChildren<MeshFilter>();
+        Check(plain.Length == 6 && named(plain, "pillar").Length == 3, "Ordinary ropeway towers without road");
+        UnityEngine.Object.DestroyImmediate(root);
+
+        // A 12 m band along the ropeway: posts stand beside it, outside the 8 m ropeway band, with arms within MaxArm.
+        var lower = Path(21, new Vector3(-60, 0, 0), new Vector3(60, 0, 0));
+        Set(lower, "width", 12f); Set(lower, "version", 70); Call("SavePathToCache", lower);
+        root = generate();
+        var pieces = root.GetComponentsInChildren<MeshFilter>();
+        var caps = named(pieces, "pillar_cap");
+        var arms = named(pieces, "pillar_arm");
+        var legs = named(pieces, "pillar_leg");
+        Check(pieces.Length == 12 && caps.Length == 3 && arms.Length == 3 && legs.Length == 6, "Three ㄱ piers above a road: " + pieces.Length);
+        Check(named(pieces, "pillar").Length == 0, "No ordinary post stands in the road");
+        var posts = legs.Where(f => WorldBounds(f).min.y < 1f).ToArray();
+        var hangers = legs.Except(posts).ToArray();
+        Check(posts.Length == 3 && hangers.Length == 3, "One ground post and one hanger per tower");
+        var obstacles = Call("GetPillarObstacles", ropeway);
+        foreach (var post in posts)
+        {
+            var bounds = WorldBounds(post);
+            Check(Mathf.Abs(bounds.min.y) < .005f, "ㄱ post contacts ground");
+            Check(!(bool)assembly.GetType("PillarClearance").GetMethod("Intersects").Invoke(null,
+                new object[] { bounds, obstacles }), "ㄱ post clears the road");
+            Check(Mathf.Abs(bounds.center.z) - bounds.extents.z >= 4f - .005f, "ㄱ post stands outside the ropeway band");
+            float reach = Mathf.Abs(bounds.center.z) + bounds.extents.z;
+            Check(reach <= 12f + .01f, "Arm within MaxArm: " + reach);
+        }
+        float capTop = WorldBounds(caps[0]).max.y, capBottom = WorldBounds(caps[0]).min.y;
+        foreach (var armPiece in arms)
+            Check(Mathf.Abs(WorldBounds(armPiece).min.y - capTop) < .01f, "Arm rests on the cap top, above the cable and grips");
+        foreach (var hanger in hangers)
+        {
+            var bounds = WorldBounds(hanger);
+            Check(Mathf.Abs(bounds.center.z) < .01f, "Hanger stands on the ropeway center");
+            Check(Mathf.Abs(bounds.max.y - capTop) < .01f && Mathf.Abs(bounds.min.y - capBottom) < .01f, "Hanger runs from the arm down to the cap bottom");
+        }
+        UnityEngine.Object.DestroyImmediate(root);
+
+        // Road off to one side: the post goes to the other side with the shorter arm, at the edge of the ropeway band.
+        lower = Path(21, new Vector3(-60, 0, 3), new Vector3(60, 0, 3));
+        Set(lower, "width", 12f); Set(lower, "version", 71); Call("SavePathToCache", lower);
+        root = generate();
+        pieces = root.GetComponentsInChildren<MeshFilter>();
+        posts = named(pieces, "pillar_leg").Where(f => WorldBounds(f).min.y < 1f).ToArray();
+        Check(posts.Length == 3, "ㄱ piers beside an offset road");
+        foreach (var post in posts)
+        {
+            var bounds = WorldBounds(post);
+            Check(bounds.center.z < 0f && Mathf.Abs(Mathf.Abs(bounds.center.z) - bounds.extents.z - 4f) < .01f, "Post takes the side with the shorter arm: " + bounds.center.z);
+        }
+        UnityEngine.Object.DestroyImmediate(root);
+
+        // A 24 m band needs an arm longer than MaxArm, so the towers are omitted.
+        lower = Path(21, new Vector3(-60, 0, 0), new Vector3(60, 0, 0));
+        Set(lower, "width", 24f); Set(lower, "version", 72); Call("SavePathToCache", lower);
+        root = generate();
+        Check(root.GetComponentsInChildren<MeshFilter>().Length == 0, "Towers needing an arm beyond MaxArm are omitted");
+        UnityEngine.Object.DestroyImmediate(root);
+        Call("RemovePathFromCache", 21);
+        Call("RemovePathFromCache", 20);
     }
 
     /// <summary>Collect only the portal-frame pillars and verify ground contact and that they are outside the band where pillars cannot be placed.</summary>

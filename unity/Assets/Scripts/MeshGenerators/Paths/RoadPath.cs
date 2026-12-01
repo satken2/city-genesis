@@ -2310,7 +2310,7 @@ public class RoadPath : IPathMeshGenerator
             obstacles = PillarClearance.NeighborProvider?.Invoke(pathData);
         var pillarBounds = PillarClearance.GetPrefabBounds(pillarPrefab);
         var capBounds = PillarClearance.GetPrefabBounds(pillarCapPrefab);
-        var portal = PortalPillar.Load(variantBase, typeBase);
+        var portal = PortalPillar.Load(variantBase, typeBase, pathData.width);
         int placedCount = 0;
         // Stretch pier beams laterally by local road-width scale (track-join S curves, PathDrawContext.Warp).
         PartWarp warp = PathDrawContext.Warp;
@@ -2432,18 +2432,21 @@ public class RoadPath : IPathMeshGenerator
                 Matrix4x4.TRS(pillarPosition, rotation, pillarScale)), obstacles)
             : capBounds.HasValue && PillarClearance.Intersects(Utils.TransformBounds(capBounds.Value,
                 Matrix4x4.TRS(sample.position, rotation, capScale)), obstacles);
+        bool placed = false;
         if (blocked)
         {
             float top = sample.position.y + (capBounds.HasValue ? capBounds.Value.max.y * capScale.y : 0f);
             float halfWidth = capBounds.HasValue ? capBounds.Value.extents.x * capScale.x : pillarBounds.GetValueOrDefault().extents.x;
             // Portal legs stay within MaxSpan of the pier position, so only passage spaces within that reach matter.
             using (pillarPortalMarker.Auto())
-                return portal != null && portal.TryPlace(container, sample.position, rotation, top, halfWidth,
+                placed = portal != null && portal.TryPlace(container, sample.position, rotation, top, pillarPosition.y, halfWidth,
                     obstacles?.Near(sample.position, PortalPillar.MaxSpan + PillarClearance.Margin));
+            // The portal beam replaces the cap; the ㄱ arm carries the cap in place of the post.
+            if (!placed || !portal.HangsCap) return placed;
+            needsPillar = false;
         }
 
         using var instantiateScope = pillarInstantiateMarker.Auto();
-        bool placed = false;
         if (pillarCapPrefab != null)
         {
             var cap = UnityEngine.Object.Instantiate(pillarCapPrefab, container.transform);
