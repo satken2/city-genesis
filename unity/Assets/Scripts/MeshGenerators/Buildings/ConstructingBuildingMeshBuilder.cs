@@ -7,9 +7,9 @@ using GeneratedModels;
 /// BuildingMeshBuilder.Generate dispatches here by status before any model_type handling,
 /// regardless of model_type (never generates the completed mesh).
 ///
-/// Construction and demolition share composition and stacking logic; only parts, machinery types, and whether scaffolding grows
-/// or shrinks with progress differ. These differences are encapsulated in <see cref="ConstructionSiteProfile"/> (passed to the constructor),
-/// allowing one builder to serve both states.
+/// Construction and demolition share composition and stacking logic; only parts, machinery types, what stands on the top, and
+/// whether scaffolding grows or shrinks with progress differ. These differences are encapsulated in
+/// <see cref="ConstructionSiteProfile"/> (passed to the constructor), allowing one builder to serve both states.
 ///
 /// Output:
 /// - Site dirt: a ground panel covering the entire site (parcel polygon, or footprint if unavailable), drawn by the same rule as
@@ -21,12 +21,17 @@ using GeneratedModels;
 ///   with fence-style logic to make a one-floor ring, then stack vertically for the number of floors matching progress
 ///   (builtFloors; increases during construction and decreases to the remaining fraction during demolition).
 ///   The profile's top parts add one actual-size ring above them (the open lift erected ahead of the structure).
+/// - Site top: a footprint-shaped panel at the last built floor's ceiling (construction), or at the slab of the floor being
+///   broken, one floor below the scaffolding top (demolition; the ground on the last floor).
+///   Construction erects the profile's frame parts on it: columns on a grid along the footprint's longest edge, beams between
+///   neighboring columns, at actual size, so the frame rises above the scaffolding.
+///   Demolition covers it with that floor's debris (CollapsedBuildingMeshBuilder, confined to the footprint).
 /// - Ground parts: scatter the profile's standard part series (machinery, materials) over the parcel outside the scaffolding,
 ///   by the same rule as a building's scatter parts (ModularBodyBuilder.GenerateCommonScatter). Only sites with scaffolding.
 /// - Machinery: selected by profile MachineKind.
 ///   StackedCrane (construction): stack crane-base / crane-mid / crane-top vertically using prebuilt rules.
 ///     Scale base/mid in Y to floor height; top stays actual size. Only buildings meeting MachineMinFloors.
-///   RoofVehicle (demolition): place one actual-size excavator on the scaffolding top (top-down demolition, no floor-count gate).
+///   RoofVehicle (demolition): place one actual-size excavator on the debris (top-down demolition, no floor-count gate).
 ///
 /// Part fallbacks: a{variant} → b{bd_type} (existing prefix resolution) → standard parts.
 /// Models/Buildings/common/（BuildingMeshUtils.GetPartWithCommonFallback）。
@@ -46,6 +51,11 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
     private static readonly StageMarker scaffoldMarker = new StageMarker("Building.Site.Scaffold");
     private static readonly StageMarker craneMarker = new StageMarker("Building.Site.Crane");
     private static readonly StageMarker roofMachineMarker = new StageMarker("Building.Site.RoofMachine");
+    private static readonly StageMarker frameMarker = new StageMarker("Building.Site.Frame");
+    private static readonly StageMarker debrisMarker = new StageMarker("Building.Site.Debris");
+
+    private const int MAX_FRAME_BAYS = 12;       // Wide sites stretch the beams instead of multiplying columns (bounds vertices per site).
+    private const float DEBRIS_STOREY_MAX = 4f;  // Tallest storey (m) counted as floor debris; a prebuilt building's single floor is its whole height.
     private static readonly StageMarker combineMarker = new StageMarker("Building.Site.Combine");
 
     private readonly ConstructionSiteProfile profile;
@@ -150,7 +160,13 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
                 BuildingMeshUtils.OffsetPolygonOutward(footprint, scaffoldDepth), buildingData.visual_variant2, centerPointWorld, isDynamic,
                 combineInstances, allMaterials, temporaryMeshes);
 
-            // Machinery. Selected by profile kind (construction=tower crane / demolition=rooftop excavator).
+            float topY = (profile.BreaksTopFloor ? builtFloors - 1 : builtFloors) * floorHeight;
+            float debrisBed = profile.BreaksTopFloor
+                ? AddFloorDebris(footprint, floorHeight, buildingData.agent_id, topY, combineInstances, allMaterials, temporaryMeshes)
+                : 0f;
+            AddFrame(footprint, prefix, visualVariant, topY, combineInstances, allMaterials, temporaryMeshes);
+
+            // Machinery. Selected by profile kind (construction=tower crane / demolition=excavator on the debris).
             // RoofVehicle has MachineMinFloors=0, so place it regardless of floor count.
             if (floors >= profile.MachineMinFloors)
             {
@@ -162,14 +178,14 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
                 }
                 else // RoofVehicle
                 {
-                    AddRoofMachine(footprint, prefix, visualVariant, buildingData.visual_variant2, builtFloors * floorHeight,
+                    AddRoofMachine(footprint, prefix, visualVariant, buildingData.visual_variant2, topY + debrisBed,
                         profile.RoofMachinePart, combineInstances, allMaterials, temporaryMeshes);
                 }
             }
 
-            // Close the constructed floors' top with a footprint-shaped panel (ceil material).
+            // Close the site top with a footprint-shaped panel (ceil material).
             // Scaffolding rings are hollow; without this, the interior is visible from above.
-            AddConstructionCeil(footprint, prefix, visualVariant, builtFloors * floorHeight,
+            AddConstructionCeil(footprint, prefix, visualVariant, topY,
                 profile.CeilPart, combineInstances, allMaterials, temporaryMeshes);
         }
 
@@ -246,7 +262,106 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         => module != null ? BuildingMeshUtils.GetModuleMaterials(module) : null;
 
     /// <summary>
-    /// Close the constructed floors' top with a footprint-shaped horizontal panel (hide the construction interior from above).
+    /// Erect the structural frame on the site top (profile frame parts; do nothing if the profile or the folders have none).
+    /// Columns stand on a grid along the footprint's longest edge, at the grid points inside the footprint; beams join
+    /// neighboring columns. The beam part's authored length sets the bay: each direction fits whole bays to the footprint's
+    /// extent, inset by the column so the outer columns stand inside the footprint's line, and beams stretch in X to the fitted bay.
+    /// Parts stay at actual height, whatever the floor height.
+    /// </summary>
+    private void AddFrame(Vector2[] footprint, string prefix, float visualVariant, float topY,
+        List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes)
+    {
+        if (profile.FrameColumnPart == null || profile.FrameBeamPart == null) return;
+        using var scope = frameMarker.Auto();
+        Mesh columnMesh = BuildingMeshUtils.CombineModuleMeshes(
+            BuildingMeshUtils.GetPartWithCommonFallback(prefix, profile.FrameColumnPart, visualVariant), out Material[] columnMaterials);
+        Mesh beamMesh = BuildingMeshUtils.CombineModuleMeshes(
+            BuildingMeshUtils.GetPartWithCommonFallback(prefix, profile.FrameBeamPart, visualVariant), out Material[] beamMaterials);
+        if (columnMesh != null) temporaryMeshes.Add(columnMesh);
+        if (beamMesh != null) temporaryMeshes.Add(beamMesh);
+        if (columnMesh == null || beamMesh == null) return;
+
+        CollapsedBuildingMeshBuilder.LongestEdgeFrame(footprint, out Vector2 along, out Vector2 across,
+            out float minA, out float maxA, out float minB, out float maxB);
+        float bay = beamMesh.bounds.size.x;
+        float inset = Mathf.Max(columnMesh.bounds.extents.x, columnMesh.bounds.extents.z);
+        float spanA = maxA - minA - 2f * inset, spanB = maxB - minB - 2f * inset;
+        if (bay <= 0f || spanA <= 0f || spanB <= 0f) return;
+        int baysA = Mathf.Clamp(Mathf.RoundToInt(spanA / bay), 1, MAX_FRAME_BAYS);
+        int baysB = Mathf.Clamp(Mathf.RoundToInt(spanB / bay), 1, MAX_FRAME_BAYS);
+
+        var points = new Vector2[baysA + 1, baysB + 1];
+        var stands = new bool[baysA + 1, baysB + 1];
+        for (int ia = 0; ia <= baysA; ia++)
+        {
+            for (int ib = 0; ib <= baysB; ib++)
+            {
+                points[ia, ib] = along * (minA + inset + spanA * ia / baysA) + across * (minB + inset + spanB * ib / baysB);
+                stands[ia, ib] = PolygonUtils.Contains(footprint, points[ia, ib]);
+            }
+        }
+
+        void Place(Mesh mesh, Material[] materials, Vector2 position, Vector2 direction, float lengthScale)
+        {
+            // Rotation taking the part's X to direction.
+            Matrix4x4 transform = Matrix4x4.TRS(new Vector3(position.x, topY, position.y),
+                Quaternion.LookRotation(new Vector3(-direction.y, 0f, direction.x), Vector3.up), new Vector3(lengthScale, 1f, 1f));
+            for (int subIndex = 0; subIndex < mesh.subMeshCount; subIndex++)
+            {
+                combineInstances.Add(new CombineInstance { mesh = mesh, subMeshIndex = subIndex, transform = transform });
+                allMaterials.Add(materials != null && materials.Length > 0
+                    ? materials[Mathf.Min(subIndex, materials.Length - 1)]
+                    : BuildingMeshBuilder.GetDefaultBuildingMaterial());
+            }
+        }
+
+        for (int ia = 0; ia <= baysA; ia++)
+        {
+            for (int ib = 0; ib <= baysB; ib++)
+            {
+                if (!stands[ia, ib]) continue;
+                Place(columnMesh, columnMaterials, points[ia, ib], along, 1f);
+                if (ia < baysA && stands[ia + 1, ib])
+                    Place(beamMesh, beamMaterials, (points[ia, ib] + points[ia + 1, ib]) * 0.5f, along, spanA / baysA / bay);
+                if (ib < baysB && stands[ia, ib + 1])
+                    Place(beamMesh, beamMaterials, (points[ia, ib] + points[ia, ib + 1]) * 0.5f, across, spanB / baysB / bay);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Lay the debris of the floor being broken on the site top: one storey's worth of collapse debris
+    /// (CollapsedBuildingMeshBuilder), held inside the footprint by the walls and scaffolding still standing around it.
+    /// Broken columns are close-up detail, as in a collapse. The seed (agent_id) keeps the layout as floors come down.
+    /// Return the rubble bed's height above the top, where machinery stands.
+    /// </summary>
+    private static float AddFloorDebris(Vector2[] footprint, float floorHeight, int seed, float topY,
+        List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes)
+    {
+        using var scope = debrisMarker.Auto();
+        float storey = Mathf.Min(floorHeight, DEBRIS_STOREY_MAX);
+        Mesh debris = CollapsedBuildingMeshBuilder.BuildDebrisMesh(footprint, storey, storey, seed, Vector3.zero, false,
+            BuildingMeshUtils.CurrentDrawLod == DrawLod.Close, true, out float heapHeight);
+        temporaryMeshes.Add(debris);
+
+        Material[] materials =
+        {
+            BuildingMeshBuilder.GetCollapsedRubbleMaterial(),
+            BuildingMeshBuilder.GetCollapsedSandMaterial(),
+            BuildingMeshBuilder.GetCollapsedRebarMaterial(),
+        };
+        Matrix4x4 lift = Matrix4x4.Translate(new Vector3(0f, topY, 0f));
+        for (int subIndex = 0; subIndex < debris.subMeshCount && subIndex < materials.Length; subIndex++)
+        {
+            if (debris.GetSubMesh(subIndex).indexCount == 0) continue;
+            combineInstances.Add(new CombineInstance { mesh = debris, subMeshIndex = subIndex, transform = lift });
+            allMaterials.Add(materials[subIndex]);
+        }
+        return heapHeight * CollapsedBuildingMeshBuilder.BED_SHARE;
+    }
+
+    /// <summary>
+    /// Close the site top with a footprint-shaped horizontal panel (hide the construction interior from above).
     /// Get the material from ceil parts (a{variant}→b{bd_type}→common); if unavailable,
     /// fall back to the default building material.
     /// </summary>
@@ -366,7 +481,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
     }
 
     /// <summary>
-    /// Place one actual-size rooftop machine (e.g. demolition excavator) on the scaffolding top (same height as AddConstructionCeil panel).
+    /// Place one actual-size machine (e.g. demolition excavator) on the site top at topY (the rubble bed during demolition).
     /// Do not stack levels or scale Y as for cranes. Position/orientation use the same seeded logic as cranes.
     /// Do nothing if the part is absent (optional).
     /// </summary>

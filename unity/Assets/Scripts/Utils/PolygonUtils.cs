@@ -124,4 +124,23 @@ public static class PolygonUtils
         }
         return Mathf.Sqrt(minDistanceSq);
     }
+
+    /// <summary>Point on the polygon boundary closest to a point, regardless of containment.</summary>
+    public static Vector2 ClosestBoundaryPoint(IReadOnlyList<Vector2> polygon, Vector2 point)
+    {
+        Vector2 closest = point;
+        float minDistanceSq = float.MaxValue;
+        int n = polygon.Count;
+        for (int i = 0, j = n - 1; i < n; j = i++)
+        {
+            Vector2 candidate = PolylineUtils.ClosestPointOnSegment(point, polygon[j], polygon[i]);
+            float distanceSq = (point - candidate).sqrMagnitude;
+            if (distanceSq < minDistanceSq)
+            {
+                minDistanceSq = distanceSq;
+                closest = candidate;
+            }
+        }
+        return closest;
+    }
 }

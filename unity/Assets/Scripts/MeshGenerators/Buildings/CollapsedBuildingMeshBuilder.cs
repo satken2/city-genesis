@@ -17,6 +17,9 @@ using GeneratedModels;
 ///
 /// Fire damage (status_reason == REASON_FIRE) uses the charred materials. The collider extrudes the footprint to the heap
 /// height, so debris over roads and neighbors does not take their clicks.
+///
+/// Demolition sites (ConstructingBuildingMeshBuilder) lay the same debris, confined to the footprint, on the floor being
+/// broken (BuildDebrisMesh with confined).
 /// </summary>
 public class CollapsedBuildingMeshBuilder : IBuildingMeshGenerator
 {
@@ -25,7 +28,7 @@ public class CollapsedBuildingMeshBuilder : IBuildingMeshGenerator
     private const float SAND_REPOSE_DEG = 33f;       // Angle of repose of sand and crushed fines.
     private const float SAND_PILE_SHARE = 0.3f;      // Share of piles made of sand and fines.
     private const float SAND_PEAK = 0.8f;            // Sand pile peaks relative to rubble piles.
-    private const float BED_SHARE = 0.4f;            // Rubble-bed height relative to the heap, keeping ground hidden between piles.
+    internal const float BED_SHARE = 0.4f;           // Rubble-bed height relative to the heap, keeping ground hidden between piles.
     private const float PILE_SPACING = 0.7f;         // Pile spacing relative to the spread.
     private const float PEAK_MIN = 0.6f;             // Pile peak relative to the heap height at the pile center (lower bound).
     private const float PEAK_MAX = 1.2f;             // Pile peak relative to the heap height at the pile center (upper bound).
@@ -58,7 +61,7 @@ public class CollapsedBuildingMeshBuilder : IBuildingMeshGenerator
         float buildingHeight = Mathf.Max(1, buildingData.floors ?? 1) * floorHeight;
         bool brokenColumns = BuildingMeshUtils.CurrentDrawLod == DrawLod.Close;
         Mesh mesh = BuildDebrisMesh(source, buildingHeight, floorHeight, buildingData.agent_id, centerPointWorld, isDynamic,
-            brokenColumns, out float heapHeight);
+            brokenColumns, false, out float heapHeight);
 
         bool burned = buildingData.status_reason == Constants.REASON_FIRE;
         Material[] materials =
@@ -181,9 +184,11 @@ public class CollapsedBuildingMeshBuilder : IBuildingMeshGenerator
     /// The seed (agent_id) fixes the pile and column layout, so regeneration and LOD changes redraw the same debris.
     /// With followTerrain, vertices sit on the ground at their own XZ; otherwise on local Y=0.
     /// UVs are in meters; the materials' tiling sets the texture period.
+    /// With confined, standing walls hold the debris: it fills the footprint at the full heap height without spreading,
+    /// and the heightfield ends on the footprint's boundary.
     /// </summary>
     internal static Mesh BuildDebrisMesh(Vector2[] footprint, float buildingHeight, float floorHeight, int seed,
-        Vector3 centerPointWorld, bool followTerrain, bool brokenColumns, out float heapHeight)
+        Vector3 centerPointWorld, bool followTerrain, bool brokenColumns, bool confined, out float heapHeight)
     {
         var mesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
         Vector2 min = footprint[0], max = footprint[0];
@@ -195,12 +200,12 @@ public class CollapsedBuildingMeshBuilder : IBuildingMeshGenerator
 
         float rubbleSlope = Mathf.Tan(RUBBLE_REPOSE_DEG * Mathf.Deg2Rad);
         float sandSlope = Mathf.Tan(SAND_REPOSE_DEG * Mathf.Deg2Rad);
-        heapHeight = HeapHeight(footprint, buildingHeight, rubbleSlope);
+        heapHeight = confined ? DEBRIS_VOLUME_RATIO * buildingHeight : HeapHeight(footprint, buildingHeight, rubbleSlope);
         if (heapHeight < 0.01f) return mesh;
         float spread = heapHeight / rubbleSlope;
 
         // Pile grid over the footprint and its widest spread. Each vertex checks only the piles whose cones can reach it.
-        float maxSpread = spread * (1f + OUTLINE_VARIATION);
+        float maxSpread = confined ? 0f : spread * (1f + OUTLINE_VARIATION);
         Vector2 pileOrigin = min - Vector2.one * maxSpread;
         Vector2 pileArea = max - min + Vector2.one * (2f * maxSpread);
         float spacing = Mathf.Max(PILE_SPACING * spread, Mathf.Max(pileArea.x, pileArea.y) / MAX_PILES_PER_SIDE);
@@ -225,8 +230,9 @@ public class CollapsedBuildingMeshBuilder : IBuildingMeshGenerator
         int searchRadius = Mathf.FloorToInt(reach / spacing + 0.5f + PILE_JITTER);
 
         // Heightfield grid fitted to the bed and every cone, with one cell to spare so the outer ring lies off the debris.
+        // Confined debris stops at the footprint, so its cones do not widen the grid.
         Vector2 low = min - Vector2.one * maxSpread, high = max + Vector2.one * maxSpread;
-        for (int px = 0; px < pilesX; px++)
+        for (int px = 0; px < pilesX && !confined; px++)
         {
             for (int pz = 0; pz < pilesZ; pz++)
             {
@@ -249,6 +255,12 @@ public class CollapsedBuildingMeshBuilder : IBuildingMeshGenerator
             for (int gx = 0; gx < pointsX; gx++)
             {
                 Vector2 p = gridOrigin + new Vector2(gx, gz) * cell;
+                int index = gz * pointsX + gx;
+                if (confined && !PolygonUtils.Contains(footprint, p))
+                {
+                    rubbleHeights[index] = sandHeights[index] = float.MinValue;
+                    continue;
+                }
                 float rubble = BED_SHARE * HeapHeightAt(footprint, p, heapHeight, rubbleSlope, spread, seed);
                 float sand = float.MinValue;
                 int cx = Mathf.FloorToInt((p.x - pileOrigin.x) / spacing);
@@ -264,7 +276,6 @@ public class CollapsedBuildingMeshBuilder : IBuildingMeshGenerator
                         else rubble = Mathf.Max(rubble, peak - rubbleSlope * distance);
                     }
                 }
-                int index = gz * pointsX + gx;
                 rubbleHeights[index] = rubble > 0f ? rubble + (Hash01(seed, gx, gz, 4) - 0.5f) * RUBBLE_ROUGHNESS * cell : rubble;
                 sandHeights[index] = sand > 0f ? sand + (Hash01(seed, gx, gz, 5) - 0.5f) * SAND_ROUGHNESS * cell : sand;
             }
@@ -274,10 +285,11 @@ public class CollapsedBuildingMeshBuilder : IBuildingMeshGenerator
         for (int i = 0; i < grounds.Length; i++) grounds[i] = float.NaN;
         var vertices = new List<Vector3>();
         var uvs = new List<Vector2>();
+        Vector2[] boundary = confined ? footprint : null;
         List<int> rubbleTriangles = AppendLayer(rubbleHeights, grounds, gridOrigin, cell, pointsX, pointsZ,
-            centerPointWorld, followTerrain, vertices, uvs);
+            centerPointWorld, followTerrain, boundary, vertices, uvs);
         List<int> sandTriangles = AppendLayer(sandHeights, grounds, gridOrigin, cell, pointsX, pointsZ,
-            centerPointWorld, followTerrain, vertices, uvs);
+            centerPointWorld, followTerrain, boundary, vertices, uvs);
         var rebarTriangles = new List<int>();
         if (brokenColumns)
         {
@@ -382,7 +394,7 @@ public class CollapsedBuildingMeshBuilder : IBuildingMeshGenerator
     /// Frame along the footprint's longest edge (along) and its left normal (across, a proper rotation of XZ), with the
     /// footprint's extent in that frame.
     /// </summary>
-    private static void LongestEdgeFrame(Vector2[] footprint, out Vector2 along, out Vector2 across,
+    internal static void LongestEdgeFrame(Vector2[] footprint, out Vector2 along, out Vector2 across,
         out float minA, out float maxA, out float minB, out float maxB)
     {
         along = Vector2.right;
@@ -475,9 +487,10 @@ public class CollapsedBuildingMeshBuilder : IBuildingMeshGenerator
     /// Emit the cells of one heightfield that rise above the ground and return their triangles (facing up).
     /// Vertices below ground sink to GROUND_SINK, so the debris edge is where its slope meets the terrain.
     /// Ground heights are sampled once per grid point and shared by both layers.
+    /// With a boundary, grid points outside it move onto it, so the layer ends there instead of one cell beyond.
     /// </summary>
     private static List<int> AppendLayer(float[] heights, float[] grounds, Vector2 origin, float cell, int pointsX, int pointsZ,
-        Vector3 centerPointWorld, bool followTerrain, List<Vector3> vertices, List<Vector2> uvs)
+        Vector3 centerPointWorld, bool followTerrain, Vector2[] boundary, List<Vector3> vertices, List<Vector2> uvs)
     {
         var triangles = new List<int>();
         var vertexIndex = new int[heights.Length];
@@ -488,6 +501,7 @@ public class CollapsedBuildingMeshBuilder : IBuildingMeshGenerator
             int index = gz * pointsX + gx;
             if (vertexIndex[index] >= 0) return vertexIndex[index];
             Vector2 p = origin + new Vector2(gx, gz) * cell;
+            if (boundary != null && !PolygonUtils.Contains(boundary, p)) p = PolygonUtils.ClosestBoundaryPoint(boundary, p);
             if (float.IsNaN(grounds[index]))
             {
                 grounds[index] = followTerrain

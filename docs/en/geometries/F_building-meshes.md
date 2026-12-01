@@ -23,7 +23,7 @@ FBX files live at `Assets/Models/Buildings/{prefix}/{number}/{part}.fbx`, with m
 | `fill{n}` | Fill parts, such as shacks, covering the whole site |
 | `base-prebuilt` / `mid-prebuilt` / `top-prebuilt` | Prebuilt tiers; mashup wings use names such as `mashup-{model_prefix}-base-prebuilt` |
 | `port_*` / `yard_*` / `site_*` | Port, depot, open-space, utility-plant, open-pit, quarry, gas-station, hut, connected-works, and building parking-lot parts |
-| `scaffold-*` / `crane-*` / `demo-*` / `excavator` | Construction and demolition sites |
+| `scaffold-*` / `frame-*` / `crane-*` / `demo-*` / `excavator` | Construction and demolition sites |
 | `far` / `mashup-{model_prefix}-far` / `site_{name}_far` | Far models for whole buildings, individual wings, individual utility-plant, open-pit, quarry, gas-station, and connected-works units, or individual huts |
 | `{part}_close` | Close-up model |
 | `road_access_{type}_{identifier}` | Empty model objects marking road-access frontages |
