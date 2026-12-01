@@ -13,7 +13,7 @@ public sealed class ConstructionAmbience : MonoBehaviour
 
     public const int MaxVoices = 8;
     public const float MinDistance = 15f, MaxDistance = 250f, RefreshSeconds = 0.25f, FadeSeconds = 0.5f;
-    public const float Gain = 0.6f; // Base gain applied in addition to Tauri volume because construction sounds otherwise dominate other ambience.
+    public const float Gain = 0.25f; // Base gain applied in addition to Tauri volume because construction sounds otherwise dominate other ambience.
 
     private sealed class Site
     {
@@ -98,6 +98,13 @@ public sealed class ConstructionAmbience : MonoBehaviour
             clips[i] = Resources.Load<AudioClip>("Audio/Construction/" + clipNames[i]);
             if (clips[i] == null) Debug.LogError("ConstructionAmbience: 音源がありません: " + clipNames[i]);
         }
+        float near = MinDistance / MaxDistance;
+        // Attenuate steeply beyond near field so multiple nearby construction sites do not stack and drown out other audio.
+        var volumeCurve = new AnimationCurve(
+            new Keyframe(0f, 1f), new Keyframe(near, 1f),
+            new Keyframe(30f / MaxDistance, 0.5f), new Keyframe(50f / MaxDistance, 0.28f),
+            new Keyframe(100f / MaxDistance, 0.1f), new Keyframe(160f / MaxDistance, 0.03f),
+            new Keyframe(1f, 0f));
         for (int i = 0; i < voices.Length; i++)
         {
             // Keep sources as parentless roots. FloatingOrigin shifts every Transform individually, so parenting would apply offsets twice.
@@ -105,9 +112,10 @@ public sealed class ConstructionAmbience : MonoBehaviour
             source.playOnAwake = false;
             source.loop = true;
             source.spatialBlend = 1f;
-            source.rolloffMode = AudioRolloffMode.Linear;
+            source.rolloffMode = AudioRolloffMode.Custom;
             source.minDistance = MinDistance;
             source.maxDistance = MaxDistance;
+            source.SetCustomCurve(AudioSourceCurveType.CustomRolloff, volumeCurve);
             source.dopplerLevel = 0f; // Rapid camera movement would cause pitch fluctuations if Doppler remained enabled.
             source.volume = 0f;
             voices[i] = new Voice { source = source };

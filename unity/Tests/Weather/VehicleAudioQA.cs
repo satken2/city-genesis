@@ -197,6 +197,22 @@ public sealed class VehicleAudioQaHost : MonoBehaviour
             yield return null;
         }
         Check(ambience.PlayingCount > 0 && construction.PlayingCount > 0, "shutdown starts with active vehicle and construction sounds");
+        foreach (var source in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
+        {
+            if (!source.name.StartsWith("Construction voice ")) continue;
+            Check(source.rolloffMode == AudioRolloffMode.Custom, "construction voice uses custom distance rolloff");
+            var curve = source.GetCustomCurve(AudioSourceCurveType.CustomRolloff);
+            float prev = 1f;
+            for (int distance = 0; distance <= (int)source.maxDistance; distance++)
+            {
+                float g = curve.Evaluate(distance / source.maxDistance);
+                Check(g >= 0f && g <= prev + 0.0001f, "construction distance curve is monotonically non-increasing");
+                prev = g;
+            }
+            Check(curve.Evaluate(source.minDistance / source.maxDistance) > 0.99f, "construction retains base gain at near field");
+            Check(curve.Evaluate(100f / source.maxDistance) < 0.15f && curve.Evaluate(1f) == 0f, "construction attenuates strongly with distance and reaches silence");
+            if (source.isPlaying) Check(Mathf.Approximately(source.volume, 0.5f * ConstructionAmbience.Gain), "construction voice uses reduced base gain");
+        }
         var shutdownExceptions = new System.Collections.Generic.List<string>();
         Application.LogCallback captureException = (message, trace, type) =>
         {
