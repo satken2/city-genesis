@@ -28,7 +28,7 @@ import { useCardWindowSize } from "./useCardWindowSize";
 import "./hud.css";
 import "./EpochResultCard.css";
 
-const SHOW_MS = 10000;
+const SHOW_MS = 15000;
 /** 失業率の警告閾値。全画面の結果ウィンドウ(`EpochResultWindow`)と同じ基準を使う。 */
 const UNEMPLOYMENT_WARN = 0.08;
 const UNEMPLOYMENT_DANGER = 0.15;
