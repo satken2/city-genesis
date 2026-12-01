@@ -31,7 +31,7 @@ public class ConstructionSiteProfile
     public readonly string ScaffoldTopWallPart;
     /// <summary>Corner part name of the top ring. Walls only if absent.</summary>
     public readonly string ScaffoldTopCornerPart;
-    /// <summary>Top part name for closing constructed floors (material reference only).</summary>
+    /// <summary>Top part name for closing constructed floors (material reference only; resolved from the standard parts alone).</summary>
     public readonly string CeilPart;
 
     /// <summary>Column part name of the structural frame erected on the top (actual size, origin at its foot). Null omits the frame.</summary>

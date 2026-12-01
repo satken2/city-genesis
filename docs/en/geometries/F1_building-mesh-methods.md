@@ -116,7 +116,7 @@ The building center lies in the excavation area, so center-height parcel extrusi
 
 ## Construction, demolition, and collapse
 
-Construction and demolition use dirt covering the site, with scaffolds and equipment for the state. Ground assets, open spaces, ports, depots, open pits, and quarries use only dirt. Collapse uses a debris heap for every method.
+Construction and demolition use dirt covering the site, with scaffolds and equipment for the state. Only buildings whose footprint is one building's outline carry scaffolds and equipment: ground assets, ports, depots, and sites that build a placement plan from the parcel shape (open spaces and the facilities) use only dirt. Huts run their lanes over the dirt and stand the completed layout's huts in order: the share matching progress during construction, the share not yet demolished during demolition. Collapse uses a debris heap for every method.
 
 | State | Rendering |
 | --- | --- |

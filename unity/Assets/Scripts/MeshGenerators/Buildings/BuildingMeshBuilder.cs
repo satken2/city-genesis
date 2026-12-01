@@ -157,6 +157,12 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
     public static bool IsOpenSpaceModel(int modelType) => modelType == Constants.MODEL_PARKING
         || modelType == Constants.MODEL_ROTARY || modelType == Constants.MODEL_PARK || modelType == Constants.MODEL_PLAZA;
 
+    /// <summary>
+    /// Whether the site is drawn from a placement plan (<see cref="OpenSpaceBuildingMeshBuilder"/>): open spaces and facilities.
+    /// Its footprint is ground with things standing on it, not the outline of one building.
+    /// </summary>
+    public static bool UsesPlacementPlan(int modelType) => IsOpenSpaceModel(modelType) || OpenSpaceLayout.IsFacilityModel(modelType);
+
     private BuildingMeshResult GenerateDetailed(BuildingSummary buildingData, bool isDynamic, bool animateCrane)
     {
 
@@ -183,29 +189,15 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
 
         int modelType = GetModelType(buildingData);
 
+        if (UsesPlacementPlan(modelType))
+        {
+            using (openSpaceMarker.Auto())
+                return EnsureMaterials(openSpaceGenerator.Generate(buildingData, isDynamic));
+        }
+
         BuildingMeshResult result;
         switch (modelType)
         {
-            case Constants.MODEL_PARKING:
-            case Constants.MODEL_ROTARY:
-            case Constants.MODEL_PARK:
-            case Constants.MODEL_PLAZA:
-            case Constants.MODEL_SUBSTATION:
-            case Constants.MODEL_WATER_STATION:
-            case Constants.MODEL_SEWAGE_PLANT:
-            case Constants.MODEL_WASTE_PLANT:
-            case Constants.MODEL_OPEN_PIT:
-            case Constants.MODEL_QUARRY:
-            case Constants.MODEL_GAS_STATION:
-            case Constants.MODEL_HUTS:
-            case Constants.MODEL_THERMAL_PLANT:
-            case Constants.MODEL_NUCLEAR_PLANT:
-            case Constants.MODEL_STEEL_WORKS:
-            case Constants.MODEL_CHEMICAL_PLANT:
-            case Constants.MODEL_CONCRETE_PLANT:
-                using (openSpaceMarker.Auto())
-                    result = openSpaceGenerator.Generate(buildingData, isDynamic);
-                break;
             case Constants.MODEL_MODULAR_FLAT:
             case Constants.MODEL_MODULAR_HOUSE:
             case Constants.MODEL_MODULAR_GABLE:

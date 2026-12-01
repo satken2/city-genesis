@@ -77,6 +77,25 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     {
         return SizedPlan(data,modelType,CollectParts(BuildingMeshUtils.GetGlbPrefix1(data),data.visual_variant,true,null));
     }
+    /// <summary>A facility part-built or part-demolished unit by unit (<see cref="Standing"/>), from the completed plan the detailed mesh places.</summary>
+    public static BuildingMeshResult BuildStanding(BuildingSummary data,int modelType,float share,Vector3 center)
+    {
+        var parts=new Dictionary<string,GameObject>();
+        var plan=SizedPlan(data,modelType,CollectParts(BuildingMeshUtils.ResolveModelNaming(data).Prefix,data.visual_variant,true,parts));
+        return Build(Standing(plan,share),parts,center,true);
+    }
+    /// <summary>
+    /// What stands of a completed plan at a share (0-1) of the work: the first share of its units, in the plan's order, with its lanes.
+    /// No ground and no decorations: the site draws its own dirt under them.
+    /// </summary>
+    public static OpenSpaceLayout.Plan Standing(OpenSpaceLayout.Plan plan,float share)
+    {
+        var units=plan.Props.FindAll(prop=>prop.Unit);
+        var standing=new OpenSpaceLayout.Plan {Polygon=plan.Polygon,Bare=true};
+        standing.Props.AddRange(units.GetRange(0,Mathf.CeilToInt(Mathf.Clamp01(share)*units.Count)));
+        standing.Lanes.AddRange(plan.Lanes);
+        return standing;
+    }
     /// <summary>
     /// Plan placed from the actual sizes of the parts in the selected model folder, so those sizes are inputs too.
     /// Its site is the footprint, or the parcel for model types whose plan covers it (<see cref="OpenSpaceLayout.CoversParcel"/>)

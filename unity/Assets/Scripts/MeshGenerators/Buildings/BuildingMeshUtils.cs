@@ -1077,7 +1077,7 @@ public static class BuildingMeshUtils
     public static IReadOnlyList<int> ModelIds(string prefix) => ModelWeights.Ids(BUILDINGS_ROOT + prefix);
 
     /// <summary>Get a standard part (common).</summary>
-    private static GameObject GetCommonPart(string partName) => GetPartAtPath($"{CommonFolder}/{partName}");
+    public static GameObject GetCommonPart(string partName) => GetPartAtPath($"{CommonFolder}/{partName}");
 
     /// <summary>
     /// Resolve the ground-panel (floor) material with a{variant} → b{bd_type} → common fallbacks.

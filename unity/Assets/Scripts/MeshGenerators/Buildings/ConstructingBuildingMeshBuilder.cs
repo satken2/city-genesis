@@ -32,9 +32,12 @@ using GeneratedModels;
 ///   StackedCrane (construction): stack crane-base / crane-mid / crane-top vertically using prebuilt rules.
 ///     Scale base/mid in Y to floor height; top stays actual size. Only buildings meeting MachineMinFloors.
 ///   RoofVehicle (demolition): place one actual-size excavator on the debris (top-down demolition, no floor-count gate).
+/// - Huts (MODEL_HUTS): the share of the completed plan's huts matching progress, with the lanes, on the dirt
+///   (OpenSpaceBuildingMeshBuilder.BuildStanding). Built in the plan's order, demolished in reverse.
 ///
 /// Part fallbacks: a{variant} → b{bd_type} (existing prefix resolution) → standard parts.
 /// Models/Buildings/common/（BuildingMeshUtils.GetPartWithCommonFallback）。
+/// The site top takes its material from the standard part only.
 /// Optional assets keep rendering functional even if part/material assets are missing
 /// (skip scaffolding/machinery; render dirt with fallback materials).
 ///
@@ -43,7 +46,8 @@ using GeneratedModels;
 /// reruns this builder, extending scaffolding/machinery (lowering them during demolition).
 ///
 /// Known simplifications:
-/// - MODEL_MODULAR_GROUND (fields/gardens), open spaces, MODEL_PORT (quays), MODEL_RAIL_YARD (depots), MODEL_OPEN_PIT (open pits), and MODEL_QUARRY (quarries) have site dirt only (no scaffolding/machinery).
+/// - MODEL_MODULAR_GROUND (fields/gardens), MODEL_PORT (quays), MODEL_RAIL_YARD (depots), and sites drawn from a placement plan
+///   (BuildingMeshBuilder.UsesPlacementPlan: open spaces, facilities) have site dirt only (no scaffolding/machinery).
 /// - MODEL_PORT sites include coastline, so dirt may be rendered above sea level.
 /// </summary>
 public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
@@ -138,14 +142,27 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         }
 
         // --- 3. Scaffolding rings and crane ---
-        // Ground assets (fields/gardens), quays, depots, open pits, and quarries have no scaffolding/crane (dirt-only site).
+        // Only where the footprint is one building's outline. Ground assets (fields/gardens), quays, depots, and sites drawn from
+        // a placement plan have no scaffolding/crane (dirt-only site).
         bool wantsStructures = footprint != null
             && modelType != Constants.MODEL_MODULAR_GROUND
-            && !BuildingMeshBuilder.IsOpenSpaceModel(modelType)
             && modelType != Constants.MODEL_PORT
             && modelType != Constants.MODEL_RAIL_YARD
-            && modelType != Constants.MODEL_OPEN_PIT
-            && modelType != Constants.MODEL_QUARRY;
+            && !BuildingMeshBuilder.UsesPlacementPlan(modelType);
+
+        // A cluster of huts goes up and comes down hut by hut: the standing share of the completed plan's huts stands on the dirt.
+        BuildingMeshResult standingHuts = footprint != null && modelType == Constants.MODEL_HUTS
+            ? OpenSpaceBuildingMeshBuilder.BuildStanding(buildingData, modelType, standing01, centerPointWorld)
+            : null;
+        if (standingHuts != null)
+        {
+            temporaryMeshes.Add(standingHuts.Mesh);
+            for (int subIndex = 0; subIndex < standingHuts.Mesh.subMeshCount && subIndex < standingHuts.Materials.Length; subIndex++)
+            {
+                combineInstances.Add(new CombineInstance { mesh = standingHuts.Mesh, subMeshIndex = subIndex, transform = Matrix4x4.identity });
+                allMaterials.Add(standingHuts.Materials[subIndex]);
+            }
+        }
 
         if (wantsStructures)
         {
@@ -185,8 +202,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
 
             // Close the site top with a footprint-shaped panel (ceil material).
             // Scaffolding rings are hollow; without this, the interior is visible from above.
-            AddConstructionCeil(footprint, prefix, visualVariant, topY,
-                profile.CeilPart, combineInstances, allMaterials, temporaryMeshes);
+            AddConstructionCeil(footprint, topY, profile.CeilPart, combineInstances, allMaterials, temporaryMeshes);
         }
 
         if (combineInstances.Count == 0 && !BuildingExteriorRenderer.HasCapturedWork)
@@ -217,9 +233,10 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         // --- 5. Collider ---
         // Use the scaffolding box for picking. Crane protrusions may remain outside the pickable area
         // (same approach as prebuilt top protrusions). ParcelObject handles site (dirt) picking.
+        // Standing huts are picked as when completed: by the site's surface and each hut.
         Vector2[] colliderFootprint = footprint ?? dirtPolygon;
         float colliderHeight = Mathf.Max(builtFloors * floorHeight, floorHeight);
-        Mesh colliderMesh = BuildingMeshBuilder.GenerateColliderMesh(colliderFootprint, colliderHeight);
+        Mesh colliderMesh = standingHuts?.ColliderMesh ?? BuildingMeshBuilder.GenerateColliderMesh(colliderFootprint, colliderHeight);
 
         var result = new BuildingMeshResult(finalMesh, allMaterials.ToArray(), colliderMesh) { CraneTop = craneTop };
         return BuildingMeshBuilder.MergeSubMeshes(result);
@@ -362,11 +379,10 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
 
     /// <summary>
     /// Close the site top with a footprint-shaped horizontal panel (hide the construction interior from above).
-    /// Get the material from ceil parts (a{variant}→b{bd_type}→common); if unavailable,
-    /// fall back to the default building material.
+    /// Get the material from the standard part only: the top is a bare slab, not the building's own roof (its ceil part).
+    /// If unavailable, fall back to the default building material.
     /// </summary>
-    private static void AddConstructionCeil(Vector2[] footprint, string prefix, float visualVariant, float height,
-        string ceilPartName,
+    private static void AddConstructionCeil(Vector2[] footprint, float height, string ceilPartName,
         List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes)
     {
         if (footprint == null || footprint.Length < 3) return;
@@ -375,7 +391,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         if (ceilMesh == null) return;
 
         Material ceilMat = null;
-        GameObject ceilPart = BuildingMeshUtils.GetPartWithCommonFallback(prefix, ceilPartName, visualVariant);
+        GameObject ceilPart = BuildingMeshUtils.GetCommonPart(ceilPartName);
         if (ceilPart != null)
         {
             Material[] mats = BuildingMeshUtils.GetModuleMaterials(ceilPart);
