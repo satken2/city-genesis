@@ -92,7 +92,23 @@ public static class BuildingRoadAccess
         var topModel = Level("top-prebuilt");
         int midCount = Mathf.Max(0, Mathf.Max(1, data.floors ?? 1) - (baseModel != null ? 1 : 0) - (topModel != null ? 1 : 0));
         var model = baseModel != null ? baseModel : midModel != null && midCount > 0 ? midModel : topModel;
-        result = ReadModel(model, PrebuiltRotation(footprint));
+        Quaternion rotation = PrebuiltRotation(footprint);
+        result = ReadModel(model, rotation);
+        // 整地した敷地の帯の内側へ収める既成建物は、間口の目印も建物と同じだけ中心へ寄せる。
+        BuildingMeshUtils.ResolveParcelContext(data, out GeneratedModels.ParcelSummary parcel, out _);
+        Vector3 planScale = SiteGrading.PrebuiltScale(data, parcel, footprint);
+        if (planScale != Vector3.one)
+        {
+            Quaternion inverse = Quaternion.Inverse(rotation);
+            Vector3 Shrink(Vector3 point) => rotation * Vector3.Scale(inverse * point, planScale);
+            foreach (var opening in result)
+            {
+                opening.A = Shrink(opening.A);
+                opening.B = Shrink(opening.B);
+                for (int i = 0; i < opening.Apron.Length; i++)
+                    opening.Apron[i] = XZ(Shrink(new Vector3(opening.Apron[i].x, 0f, opening.Apron[i].y)));
+            }
+        }
         if (model != null && model == midModel && result.Count > 0)
         {
             // If the ground level is mid, apply the same origin-based floor-height scaling as rendering to pavement height.

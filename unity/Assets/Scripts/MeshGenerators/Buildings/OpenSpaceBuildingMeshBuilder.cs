@@ -107,7 +107,12 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         void Add(float value)=>key.Append(value.ToString("R",System.Globalization.CultureInfo.InvariantCulture)).Append(':');
         Add(modelType);Add(lot?1:0);Add(data.visual_variant2);Add(data.visual_variant3);
         Vector2[] footprint=BuildingMeshUtils.GetFootprint(data),site=footprint;
-        if(lot || OpenSpaceLayout.CoversParcel(modelType))site=OpenSpaceLayout.LotFacingRoad(BuildingMeshUtils.ResolveParcelContext(data,out _,out _),site);
+        Vector2[] parcel=BuildingMeshUtils.ResolveParcelContext(data,out GeneratedModels.ParcelSummary summary,out _);
+        bool coversParcel=lot || OpenSpaceLayout.CoversParcel(modelType);
+        if(coversParcel)site=OpenSpaceLayout.LotFacingRoad(parcel,site);
+        // 区画そのものを敷地にする計画は、整地した敷地では縁の帯を避け、平らな地盤の上だけに置く。
+        var master=MasterDataStore.Instance!=null && MasterDataStore.Instance.IsInitialized?MasterDataStore.Instance.GetAgentMaster(data.variant):null;
+        if((coversParcel || master?.building_shape==Constants.SHAPE_FULL) && SiteGrading.Grades(data,summary))site=SiteGrading.Inner(site);
         foreach(Vector2 point in site){Add(point.x);Add(point.y);}
         if(lot)foreach(Vector2 point in footprint){Add(point.x);Add(point.y);}
         foreach(var pair in paths)key.Append(pair.Value).Append(':');

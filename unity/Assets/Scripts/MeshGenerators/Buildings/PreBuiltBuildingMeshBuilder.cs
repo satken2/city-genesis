@@ -90,12 +90,15 @@ public class PreBuiltBuildingMeshBuilder : IBuildingMeshGenerator
         {
             rotation = BuildingRoadAccess.PrebuiltRotation(footprint);
         }
+        Vector2[] fenceFootprint = BuildingMeshUtils.ResolveParcelContext(
+            buildingData, out ParcelSummary parcel, out Vector3 centerPointWorld);
+        Vector3 planScale = SiteGrading.PrebuiltScale(buildingData, parcel, footprint);
 
         // fitHeight=null means actual size without scaling (base/top). Only mid Y-scales to floor height.
         // Use alignByOrigin: true to align model origin to ground (or previous level's top).
         if (baseModule != null)
         {
-            float drawn = BuildingMeshUtils.AddStackedModule(baseModule, stackY, null, combineInstances, materials, temporaryMeshes, rotation: rotation, alignByOrigin: true);
+            float drawn = BuildingMeshUtils.AddStackedModule(baseModule, stackY, null, combineInstances, materials, temporaryMeshes, rotation: rotation, alignByOrigin: true, planScale: planScale);
             maxDrawnTop = Mathf.Max(maxDrawnTop, stackY + drawn);
             stackY += floorHeight;
         }
@@ -106,7 +109,7 @@ public class PreBuiltBuildingMeshBuilder : IBuildingMeshGenerator
             int midCount = Mathf.Max(0, floors - (baseModule != null ? 1 : 0) - (topModule != null ? 1 : 0));
             for (int i = 0; i < midCount; i++)
             {
-                BuildingMeshUtils.AddStackedModule(middleModule, stackY, floorHeight, combineInstances, materials, temporaryMeshes, rotation: rotation, alignByOrigin: true);
+                BuildingMeshUtils.AddStackedModule(middleModule, stackY, floorHeight, combineInstances, materials, temporaryMeshes, rotation: rotation, alignByOrigin: true, planScale: planScale);
                 stackY += floorHeight;
                 maxDrawnTop = Mathf.Max(maxDrawnTop, stackY);
             }
@@ -114,7 +117,7 @@ public class PreBuiltBuildingMeshBuilder : IBuildingMeshGenerator
 
         if (topModule != null)
         {
-            float drawn = BuildingMeshUtils.AddStackedModule(topModule, stackY, null, combineInstances, materials, temporaryMeshes, rotation: rotation, alignByOrigin: true);
+            float drawn = BuildingMeshUtils.AddStackedModule(topModule, stackY, null, combineInstances, materials, temporaryMeshes, rotation: rotation, alignByOrigin: true, planScale: planScale);
             maxDrawnTop = Mathf.Max(maxDrawnTop, stackY + drawn);
         }
 
@@ -125,8 +128,6 @@ public class PreBuiltBuildingMeshBuilder : IBuildingMeshGenerator
         // via a{variant}→b{bd_type}→common (draw only for non-null floorMaterial).
         // Prebuilt buildings rest at center terrain elevation (excluded from slope handling),
         // so ultra-near (isDynamic) fences/tiles/ground panels follow terrain.
-        Vector2[] fenceFootprint = BuildingMeshUtils.ResolveParcelContext(
-            buildingData, out _, out Vector3 centerPointWorld);
         Vector2[] sitePolygon = (fenceFootprint != null && fenceFootprint.Length >= 3) ? fenceFootprint : footprint;
         Material floorMaterial = BuildingMeshUtils.ResolveFloorMaterialFromMaster(buildingData, glbPrefix);
         ModularBodyBuilder.GenerateSiteDecorations(

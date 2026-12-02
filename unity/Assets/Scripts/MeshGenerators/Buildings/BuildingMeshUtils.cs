@@ -1206,7 +1206,7 @@ public static class BuildingMeshUtils
     /// <returns>Height consumed by the placed module (m, added to the next level's baseY). Zero on placement failure.</returns>
     public static float AddStackedModule(GameObject prefab, float baseY, float? fitHeight,
         List<CombineInstance> combineInstances, List<Material> materials, List<Mesh> temporaryMeshes,
-        Vector2 xzOffset = default, Quaternion? rotation = null, bool alignByOrigin = false)
+        Vector2 xzOffset = default, Quaternion? rotation = null, bool alignByOrigin = false, Vector3? planScale = null)
     {
         Mesh moduleMesh = CombineModuleMeshes(prefab, out Material[] moduleMaterials, leaveOutRotors: true);
         if (moduleMesh == null || moduleMesh.subMeshCount == 0)
@@ -1222,6 +1222,8 @@ public static class BuildingMeshUtils
         float scaleY = fitHeight.HasValue ? fitHeight.Value / refHeight : 1f;
         Quaternion rot = rotation ?? Quaternion.identity;
         bool hasRotation = rotation.HasValue;
+        // planScale は回す前のモデルの水平の縮尺(整地した敷地の帯の内側へ収める既成建物)。
+        Vector3 plan = planScale ?? Vector3.one;
 
         Vector3[] vertices = moduleMesh.vertices;
         for (int i = 0; i < vertices.Length; i++)
@@ -1229,6 +1231,8 @@ public static class BuildingMeshUtils
             Vector3 v = vertices[i];
             // alignByOrigin=true scales about origin (y=0); false aligns the mesh bottom to baseY.
             v.y = alignByOrigin ? v.y * scaleY : (v.y - bounds.min.y) * scaleY;
+            v.x *= plan.x;
+            v.z *= plan.z;
             if (hasRotation)
             {
                 v = rot * v;
@@ -1242,7 +1246,7 @@ public static class BuildingMeshUtils
         moduleMesh.RecalculateNormals();
         moduleMesh.RecalculateBounds();
         BuildingMotionParts.Collect(prefab, prefab.transform,
-            Matrix4x4.TRS(new Vector3(xzOffset.x, baseY, xzOffset.y), rot, new Vector3(1f, scaleY, 1f))
+            Matrix4x4.TRS(new Vector3(xzOffset.x, baseY, xzOffset.y), rot, new Vector3(plan.x, scaleY, plan.z))
                 * Matrix4x4.Translate(new Vector3(0f, alignByOrigin ? 0f : -bounds.min.y, 0f)),
             rot);
 

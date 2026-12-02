@@ -90,6 +90,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         try
         {
             var result = GenerateDetailed(buildingData, isDynamic, animate);
+            if (result != null && jobs != null) RetainingWallBuilder.Capture(buildingData, jobs);
             if (result != null)
             {
                 result.ExteriorJobs = jobs;

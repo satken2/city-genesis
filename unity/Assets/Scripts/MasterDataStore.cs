@@ -39,6 +39,8 @@ public class MasterDataStore : MonoBehaviour
 		public bool? shared_building;
 		// Slum. The city can neither acquire nor remove it, so path interference shows it as blocking (OccupancyVolumeUtil).
 		public bool? slum;
+		// 敷地の地形をそのまま使う建物。着工しても区画を整地しない(SiteGrading)。
+		public bool? keep_terrain;
 		// Whether to render a ground panel, a horizontal slab covering the entire ground area. Unset (null) means disabled; opt in explicitly.
 		// Resolve floor-part materials through a{variant} -> b{bd_type} -> common when rendering.
 		public bool? draw_floor;

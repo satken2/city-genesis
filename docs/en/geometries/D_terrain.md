@@ -87,6 +87,12 @@ Receive quays, walls, bands covered by the tops, and top elevations from the API
 
 Inside a band, the quay top covers the ground, so grounding height is the higher of terrain and quay top. Use Unity's shared grounding logic rather than terrain elevation alone ([LOD](E_lod.md)).
 
+## Site grading for buildings
+
+When construction of a building on a land parcel starts, the core rewrites that parcel's terrain to a level ground. Buildings that use the terrain as it is, such as fields, parks, and mines (`keep_terrain` in `agent_master`), are not graded. The level height is the frontage road surface, or the site's current mean height when the parcel does not touch a road.
+
+Along the parcel edges other than the road-facing ones, a strip keeps the edge height and blends toward the level height inside it. The strip width is proportional to the square root of the site area, with a minimum (shared constants `SITE_GRADING_STRIP_RATIO` and `SITE_GRADING_MIN_STRIP`). The level ground is the area inside the strip plus the building footprint, so where the footprint reaches the edge there is no strip and a step remains. For a building whose footprint fills the parcel, only the area inside the strip is level, so Unity places units and wings inside the strip and draws fixed-size prebuilt buildings shrunk horizontally to fit inside it ([Building meshes](F_building-meshes.md)).
+
 ## Background terrain outside the city
 
 The city boundary equals the detailed elevation map boundary. Background terrain depicts land continuing beyond it, such as peninsulas and continents. It comes from the same real terrain but is neither editable nor subject to earthworks and does not extend city bounds. Seams are not interpolated, so opposite shores inside the city rectangle must also be included in detailed terrain.
