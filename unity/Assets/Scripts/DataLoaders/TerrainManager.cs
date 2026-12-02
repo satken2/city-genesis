@@ -1175,14 +1175,18 @@ public partial class TerrainManager : BaseApiDataManager
             }
             if (batch.IsCanceled) yield break;
             var fetched = new Dictionary<Vector2Int, int>();
+            var fetchedEdits = new Dictionary<Vector2Int, int>();
             if (response.cells != null)
                 foreach (var item in response.cells)
                     foreach (var cell in BackendCellToUnityCells(new Vector2Int(item.cell_x, item.cell_z)))
+                    {
                         fetched[cell] = item.version;
+                        fetchedEdits[cell] = item.edit_version;
+                    }
             TerrainSurfaceSampler sampler = null;
             while (sampler == null && !batch.IsCanceled && epoch == clearEpoch)
             {
-                yield return BuildSurfaceSampler(fetched, value => sampler = value);
+                yield return BuildSurfaceSampler(fetched, fetchedEdits, value => sampler = value);
                 if (sampler == null) yield return new WaitForSecondsRealtime(2f);
             }
             if (batch.IsCanceled || epoch != clearEpoch) yield break;
@@ -1606,8 +1610,11 @@ public partial class TerrainManager : BaseApiDataManager
     /// <summary>
     /// Build a tile source for the given revision list. Fetch the base grid once per session, and refetch edited cells whose listed
     /// revision changed (the list covers edited cells and their 3x3 neighbors; unedited ones answer 404). Pass null on any failure.
+    /// すでに節点格子を持っているセルは、その edit_version より後に変わった範囲だけを取り、写しへ書き込む。
+    /// 変わった範囲が無ければ同じ配列を使い続ける(隣のセルが変わって版だけ進んだセル)。
     /// </summary>
-    private IEnumerator BuildSurfaceSampler(Dictionary<Vector2Int, int> versions, Action<TerrainSurfaceSampler> onDone)
+    private IEnumerator BuildSurfaceSampler(Dictionary<Vector2Int, int> versions, Dictionary<Vector2Int, int> editVersions,
+        Action<TerrainSurfaceSampler> onDone)
     {
         int epoch = clearEpoch;
         if (nearHeights == null)
@@ -1647,43 +1654,82 @@ public partial class TerrainManager : BaseApiDataManager
 
         TerrainSurfaceSampler previous = surfaceSampler;
         var edited = new Dictionary<Vector2Int, float[]>();
+        var held = new Dictionary<Vector2Int, int>();
         int size = terrainSettings.cell_size / terrainSettings.dynamic_map_spacing + 1;
         foreach (var item in versions)
         {
             Vector2Int backend = UnityCellToBackendCell(item.Key);
+            float[] kept = null;
+            bool hasKept = previous != null && previous.EditedCells.TryGetValue(backend, out kept);
             if (previous != null && previous.Version(item.Key) == item.Value)
             {
-                if (previous.EditedCells.TryGetValue(backend, out float[] kept)) edited[backend] = kept;
+                if (hasKept)
+                {
+                    edited[backend] = kept;
+                    held[backend] = previous.EditVersion(backend);
+                }
                 continue;
             }
-            using (ApiRequest call = ApiClient.Request("GET", $"/terrain/dynamic?cell_x={backend.x}&cell_z={backend.y}", timeoutSeconds: 30))
+            float[] heights = null;
+            uint[] blocks = null;
+            if (hasKept)
             {
-                yield return call.Send();
-                if (epoch != clearEpoch) { onDone(null); yield break; }
-                if (call.Web.responseCode == 404) continue;
-                if (call.Web.result != UnityWebRequest.Result.Success)
+                using (ApiRequest call = ApiClient.Request("GET",
+                    $"/terrain/dynamic/changes?cell_x={backend.x}&cell_z={backend.y}&since={previous.EditVersion(backend)}", timeoutSeconds: 30))
                 {
-                    Debug.LogWarning($"編集済み地形セル{backend}の取得失敗: {call.Web.error}");
-                    onDone(null);
-                    yield break;
+                    yield return call.Send();
+                    if (epoch != clearEpoch) { onDone(null); yield break; }
+                    // 取れなかったとき(この入口を持たないコアなど)は、下でセル全体を取る。
+                    byte[] body = call.Web.result == UnityWebRequest.Result.Success ? call.Web.downloadHandler.data ?? Array.Empty<byte>() : null;
+                    if (body != null && body.Length == 0)
+                    {
+                        heights = kept;
+                        blocks = BlocksAt(item.Key, previous.Version(item.Key));
+                    }
+                    else if (body != null)
+                    {
+                        var copy = (float[])kept.Clone();
+                        if (TerrainSurfaceSampler.ApplyChanges(body, copy, size)) heights = copy;
+                    }
                 }
-                byte[] bytes = call.Web.downloadHandler.data;
-                if (bytes.Length != size * size * sizeof(float))
+            }
+            if (heights == null)
+            {
+                using (ApiRequest call = ApiClient.Request("GET", $"/terrain/dynamic?cell_x={backend.x}&cell_z={backend.y}", timeoutSeconds: 30))
                 {
-                    Debug.LogError($"編集済み地形セル{backend}の大きさが不正です: {bytes.Length}バイト");
-                    onDone(null);
-                    yield break;
+                    yield return call.Send();
+                    if (epoch != clearEpoch) { onDone(null); yield break; }
+                    if (call.Web.responseCode == 404) continue;
+                    if (call.Web.result != UnityWebRequest.Result.Success)
+                    {
+                        Debug.LogWarning($"編集済み地形セル{backend}の取得失敗: {call.Web.error}");
+                        onDone(null);
+                        yield break;
+                    }
+                    byte[] bytes = call.Web.downloadHandler.data;
+                    if (bytes.Length != size * size * sizeof(float))
+                    {
+                        Debug.LogError($"編集済み地形セル{backend}の大きさが不正です: {bytes.Length}バイト");
+                        onDone(null);
+                        yield break;
+                    }
+                    heights = new float[size * size];
+                    Buffer.BlockCopy(bytes, 0, heights, 0, bytes.Length);
                 }
-                var heights = new float[size * size];
-                Buffer.BlockCopy(bytes, 0, heights, 0, bytes.Length);
-                edited[backend] = heights;
-                Task<uint[]> hash = BackgroundWork.Run(() => TerrainSurfaceSampler.BlockHashes(heights, size));
+            }
+            edited[backend] = heights;
+            held[backend] = editVersions.TryGetValue(item.Key, out int editVersion) ? editVersion : 0;
+            if (blocks == null)
+            {
+                float[] nodes = heights;
+                Task<uint[]> hash = BackgroundWork.Run(() => TerrainSurfaceSampler.BlockHashes(nodes, size));
                 yield return Utils.WaitTask(hash);
                 if (epoch != clearEpoch || hash.IsFaulted) { onDone(null); yield break; }
-                RecordCellBlocks(item.Key, item.Value, hash.Result);
+                blocks = hash.Result;
             }
+            RecordCellBlocks(item.Key, item.Value, blocks);
         }
-        onDone(new TerrainSurfaceSampler(nearHeights, nearRows, nearCols, terrainSettings, edited, versions));
+        onDone(new TerrainSurfaceSampler(nearHeights, nearRows, nearCols, terrainSettings, edited, held, versions));
     }
 
     private IEnumerator EnsureOverview(long revision, LoadBatch batch)
@@ -3213,6 +3259,8 @@ public class CellVersionInfo
     public int cell_x;
     public int cell_z;
     public int version;
+    /// <summary>そのセル自身の標高が書き換わるたびに進む版。version は隣のセルの書き換えでも進む。</summary>
+    public int edit_version;
 }
 
 [System.Serializable]

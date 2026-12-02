@@ -20,9 +20,10 @@ public sealed class TerrainSurfaceSampler
     private readonly Dictionary<Vector2Int, float[]> editedCells;   // Edited backend cell → node grid (rows × cols of cellSize/dynamicSpacing+1).
     private readonly int editedSize;
     private readonly Dictionary<Vector2Int, int> versions;           // Unity cell → /terrain/cell-versions revision this snapshot reflects.
+    private readonly Dictionary<Vector2Int, int> editVersions;       // Edited backend cell → 節点格子を受け取ったときの edit_version。
 
     public TerrainSurfaceSampler(float[] near, int nearRows, int nearCols, TerrainSettingsData settings,
-        Dictionary<Vector2Int, float[]> editedCells, Dictionary<Vector2Int, int> versions)
+        Dictionary<Vector2Int, float[]> editedCells, Dictionary<Vector2Int, int> editVersions, Dictionary<Vector2Int, int> versions)
     {
         this.near = near;
         this.nearRows = nearRows;
@@ -36,10 +37,13 @@ public sealed class TerrainSurfaceSampler
         cellsY = settings.map_height / settings.cell_size;
         editedSize = settings.cell_size / settings.dynamic_map_spacing + 1;
         this.editedCells = editedCells;
+        this.editVersions = editVersions;
         this.versions = versions;
     }
 
     public Dictionary<Vector2Int, float[]> EditedCells => editedCells;
+    /// <summary>書き換えたセルの節点格子を受け取ったときの edit_version(/terrain/dynamic/changes の since に渡す)。</summary>
+    public int EditVersion(Vector2Int backendCell) => editVersions.TryGetValue(backendCell, out int version) ? version : 0;
     public int EditedCellSize => editedSize;
     public int Version(Vector2Int unityCell) => versions.TryGetValue(unityCell, out int version) ? version : 0;
 
@@ -92,6 +96,28 @@ public sealed class TerrainSurfaceSampler
             }
         }
         return hashes;
+    }
+
+    /// <summary>
+    /// /terrain/dynamic/changes の応答を節点格子 nodes(一辺 size)へ書き込む。応答は範囲の列で、範囲は列・行・幅・高さの int32 と、
+    /// 行優先に並んだ float32 の標高。形式が合わなければ false(nodes は途中まで書き換わっているので捨てる)。
+    /// </summary>
+    public static bool ApplyChanges(byte[] body, float[] nodes, int size)
+    {
+        int offset = 0;
+        while (offset < body.Length)
+        {
+            if (body.Length - offset < 4 * sizeof(int)) return false;
+            int column = BitConverter.ToInt32(body, offset), row = BitConverter.ToInt32(body, offset + 4);
+            int width = BitConverter.ToInt32(body, offset + 8), height = BitConverter.ToInt32(body, offset + 12);
+            offset += 4 * sizeof(int);
+            if (column < 0 || row < 0 || width <= 0 || height <= 0 || column > size - width || row > size - height
+                || (long)width * height * sizeof(float) > body.Length - offset) return false;
+            for (int r = 0; r < height; r++)
+                Buffer.BlockCopy(body, offset + r * width * sizeof(float), nodes, ((row + r) * size + column) * sizeof(float), width * sizeof(float));
+            offset += width * height * sizeof(float);
+        }
+        return true;
     }
 
     /// <summary>

@@ -30,7 +30,7 @@ Core cell indices are nonnegative and originate at the map's southwest corner. U
 
 Elevation APIs return binary little-endian floating-point values in the orientation above. Current elevation is the interpolated original natural terrain (the near grid from city creation) overlaid with the fine grids of cells rewritten by construction. Unity fetches the original terrain and the rewritten cells as unrounded float32 and builds resident-cell tiles locally with the same interpolation rule as the core, so camera movement never queries the core. Keep the rule identical in the core and Unity; never change only one side. Citywide current elevation at far resolution uses float16. Cells absent from the version list are version zero, unedited.
 
-Interpolation near cell boundaries reads neighboring cells, so versions also reflect surrounding edits. The front end uses versions only to compare with retained terrain and to decide which rewritten cells to refetch.
+Interpolation near cell boundaries reads neighboring cells, so versions also reflect surrounding edits. The front end uses versions only to compare with retained terrain and to decide which rewritten cells to refetch. The version list also returns a version that advances only with the cell's own edits (`edit_version`). For a cell whose array it already holds, the front end can pass the `edit_version` it received with that array and refetch only the regions that changed afterward.
 
 ## D.6. Coastlines
 
