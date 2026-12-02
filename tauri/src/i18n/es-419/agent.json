@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "Instalación pública"
     },
-    "abandon": "Abandonar",
     "abandonHint": "Renuncia al mantenimiento y deja que se deteriore sin reparaciones",
     "statusSince": {
       "founded": "Fundación",
@@ -63,11 +62,24 @@
       "edit": "Editar",
       "startConstruction": "Iniciar obra",
       "stopConstruction": "Suspender obra",
+      "abandon": "Abandonar",
       "cancelAbandon": "Cancelar abandono",
       "explode": "Dinamitar",
       "explodeConfirm": "¿Volar este edificio y hacerlo pasar por un accidente?\nEl edificio se derrumba de inmediato y mueren todos los residentes y empleados que estén dentro. El ánimo ciudadano se deteriorará mucho y la acción no se puede deshacer.",
       "explodeTitle": "Dinamitar edificio",
       "explodeConfirmAction": "Dinamitar"
+    },
+    "actionConfirm": {
+      "purchase": "¿Iniciar las negociaciones para comprar \"{{name}}\"?",
+      "bulldoze": "¿Demoler \"{{name}}\"?",
+      "cancelBulldoze": "¿Cancelar la demolición de \"{{name}}\"?",
+      "pause": "¿Pausar \"{{name}}\"?",
+      "resume": "¿Reanudar \"{{name}}\"?",
+      "delete": "¿Eliminar el proyecto de \"{{name}}\"?",
+      "repair": "¿Reparar \"{{name}}\"?",
+      "rebuild": "¿Reconstruir \"{{name}}\"?",
+      "abandon": "¿Abandonar el mantenimiento de \"{{name}}\"?",
+      "cancelAbandon": "¿Cancelar el abandono de \"{{name}}\"?"
     },
     "pendingWarning": "Este edificio está en proyecto. Ordena el inicio de la obra.",
     "alerts": {

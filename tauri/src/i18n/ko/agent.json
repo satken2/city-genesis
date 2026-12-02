@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "공공/공영 시설"
     },
-    "abandon": "포기",
     "abandonHint": "유지를 포기하고 수선하지 않은 채 노후화에 맡깁니다",
     "statusSince": {
       "founded": "설립일",
@@ -63,11 +62,24 @@
       "edit": "편집",
       "startConstruction": "착공",
       "stopConstruction": "보류",
+      "abandon": "포기",
       "cancelAbandon": "포기 취소",
       "explode": "폭파",
       "explodeConfirm": "이 건물을 사고로 위장해 폭파할까요?\n건물은 즉시 붕괴하고 안에 있던 주민과 직원은 사망합니다. 시민 감정이 크게 나빠지며 이 조작은 되돌릴 수 없습니다.",
       "explodeTitle": "건물 폭파",
       "explodeConfirmAction": "폭파하기"
+    },
+    "actionConfirm": {
+      "purchase": "\"{{name}}\"의 매수 협상을 시작할까요?",
+      "bulldoze": "\"{{name}}\"을(를) 철거할까요?",
+      "cancelBulldoze": "\"{{name}}\"의 철거를 취소할까요?",
+      "pause": "\"{{name}}\"을(를) 일시 정지할까요?",
+      "resume": "\"{{name}}\"을(를) 재개할까요?",
+      "delete": "\"{{name}}\"의 계획을 삭제할까요?",
+      "repair": "\"{{name}}\"을(를) 수선할까요?",
+      "rebuild": "\"{{name}}\"을(를) 재건할까요?",
+      "abandon": "\"{{name}}\"의 유지를 포기할까요?",
+      "cancelAbandon": "\"{{name}}\"의 포기를 취소할까요?"
     },
     "pendingWarning": "이 건물은 계획 중입니다. 착공을 지시하세요.",
     "alerts": {

@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "Obiekt publiczny/komunalny"
     },
-    "abandon": "Porzuć",
     "abandonHint": "Zaprzestań utrzymania – obiekt będzie niszczał bez napraw",
     "statusSince": {
       "founded": "Data założenia",
@@ -63,11 +62,24 @@
       "edit": "Edytuj",
       "startConstruction": "Rozpocznij budowę",
       "stopConstruction": "Wstrzymaj budowę",
+      "abandon": "Porzuć",
       "cancelAbandon": "Anuluj porzucenie",
       "explode": "Wysadź",
       "explodeConfirm": "Wysadzić ten budynek i upozorować wypadek?\nBudynek natychmiast się zawali, a wszyscy mieszkańcy i pracownicy w środku zginą. Nastroje społeczne znacznie się pogorszą, a tej operacji nie można cofnąć.",
       "explodeTitle": "Wysadzenie budynku",
       "explodeConfirmAction": "Wysadź"
+    },
+    "actionConfirm": {
+      "purchase": "Rozpocząć negocjacje w sprawie wykupu „{{name}}”?",
+      "bulldoze": "Wyburzyć „{{name}}”?",
+      "cancelBulldoze": "Anulować wyburzenie „{{name}}”?",
+      "pause": "Wstrzymać „{{name}}”?",
+      "resume": "Wznowić „{{name}}”?",
+      "delete": "Usunąć plan „{{name}}”?",
+      "repair": "Naprawić „{{name}}”?",
+      "rebuild": "Odbudować „{{name}}”?",
+      "abandon": "Porzucić utrzymanie „{{name}}”?",
+      "cancelAbandon": "Anulować porzucenie „{{name}}”?"
     },
     "pendingWarning": "Ten budynek jest dopiero planowany. Wydaj polecenie rozpoczęcia budowy.",
     "alerts": {

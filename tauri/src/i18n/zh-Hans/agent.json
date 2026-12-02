@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "公共/公营设施"
     },
-    "abandon": "放弃",
     "abandonHint": "放弃维护，不再修缮，任其老化",
     "statusSince": {
       "founded": "成立日期",
@@ -63,11 +62,24 @@
       "edit": "编辑",
       "startConstruction": "开工",
       "stopConstruction": "暂缓施工",
+      "abandon": "放弃",
       "cancelAbandon": "取消放弃",
       "explode": "爆破",
       "explodeConfirm": "要伪装成事故炸毁这栋建筑吗？\n建筑会立刻倒塌，里面的居民和员工全部死亡。市民情绪将大幅恶化，且此操作无法撤销。",
       "explodeTitle": "爆破建筑",
       "explodeConfirmAction": "爆破"
+    },
+    "actionConfirm": {
+      "purchase": "要开始收购“{{name}}”的谈判吗？",
+      "bulldoze": "要拆除“{{name}}”吗？",
+      "cancelBulldoze": "要取消拆除“{{name}}”吗？",
+      "pause": "要暂停“{{name}}”吗？",
+      "resume": "要恢复“{{name}}”的运营吗？",
+      "delete": "要删除“{{name}}”的计划吗？",
+      "repair": "要修缮“{{name}}”吗？",
+      "rebuild": "要重建“{{name}}”吗？",
+      "abandon": "要放弃维护“{{name}}”吗？",
+      "cancelAbandon": "要取消放弃“{{name}}”吗？"
     },
     "pendingWarning": "该建筑尚处于规划中。请下达开工指令。",
     "alerts": {

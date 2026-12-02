@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "منشأة عامة/بلدية"
     },
-    "abandon": "تخلٍّ",
     "abandonHint": "التخلي عن الصيانة وترك المنشأة تتقادم دون ترميم",
     "statusSince": {
       "founded": "تاريخ التأسيس",
@@ -63,11 +62,24 @@
       "edit": "تعديل",
       "startConstruction": "بدء البناء",
       "stopConstruction": "تعليق",
+      "abandon": "تخلٍّ",
       "cancelAbandon": "إلغاء التخلي",
       "explode": "تفجير",
       "explodeConfirm": "هل تريد تفجير هذا المبنى وإظهار الأمر كأنه حادث؟\nسينهار المبنى فورًا ويلقى كل من يسكنه أو يعمل فيه حتفه. ستسوء مشاعر المواطنين كثيرًا، ولا يمكن التراجع عن هذا الإجراء.",
       "explodeTitle": "تفجير المبنى",
       "explodeConfirmAction": "تفجير"
+    },
+    "actionConfirm": {
+      "purchase": "هل تريد بدء مفاوضات شراء «{{name}}»؟",
+      "bulldoze": "هل تريد إزالة «{{name}}»؟",
+      "cancelBulldoze": "هل تريد إلغاء إزالة «{{name}}»؟",
+      "pause": "هل تريد إيقاف «{{name}}» مؤقتًا؟",
+      "resume": "هل تريد استئناف تشغيل «{{name}}»؟",
+      "delete": "هل تريد حذف مخطط «{{name}}»؟",
+      "repair": "هل تريد ترميم «{{name}}»؟",
+      "rebuild": "هل تريد إعادة بناء «{{name}}»؟",
+      "abandon": "هل تريد التخلي عن صيانة «{{name}}»؟",
+      "cancelAbandon": "هل تريد إلغاء التخلي عن «{{name}}»؟"
     },
     "pendingWarning": "هذا المبنى قيد التخطيط. أصدر أمر بدء البناء.",
     "alerts": {

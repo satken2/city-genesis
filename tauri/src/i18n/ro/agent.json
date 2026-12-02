@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "Facilitate publică / municipală"
     },
-    "abandon": "Abandonează",
     "abandonHint": "Renunță la întreținere: nu se mai fac reparații, iar clădirea se degradează în timp",
     "statusSince": {
       "founded": "Data înființării",
@@ -63,11 +62,24 @@
       "edit": "Editează",
       "startConstruction": "Începe lucrările",
       "stopConstruction": "Amână",
+      "abandon": "Abandonează",
       "cancelAbandon": "Anulează abandonarea",
       "explode": "Aruncă în aer",
       "explodeConfirm": "Arunci în aer această clădire, făcând totul să pară un accident?\nClădirea se prăbușește imediat, iar toți cei care locuiesc sau lucrează în ea mor. Opinia publică va avea mult de suferit, iar acțiunea nu poate fi anulată.",
       "explodeTitle": "Aruncarea în aer a clădirii",
       "explodeConfirmAction": "Aruncă în aer"
+    },
+    "actionConfirm": {
+      "purchase": "Începi negocierile pentru a cumpăra „{{name}}”?",
+      "bulldoze": "Dărâmi „{{name}}”?",
+      "cancelBulldoze": "Anulezi dărâmarea pentru „{{name}}”?",
+      "pause": "Oprești temporar „{{name}}”?",
+      "resume": "Reiei activitatea pentru „{{name}}”?",
+      "delete": "Ștergi planul pentru „{{name}}”?",
+      "repair": "Repari „{{name}}”?",
+      "rebuild": "Reconstruiești „{{name}}”?",
+      "abandon": "Abandonezi întreținerea pentru „{{name}}”?",
+      "cancelAbandon": "Anulezi abandonarea pentru „{{name}}”?"
     },
     "pendingWarning": "Această clădire este doar planificată. Dă ordinul de începere a lucrărilor.",
     "alerts": {

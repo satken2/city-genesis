@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "Veřejné / obecní zařízení"
     },
-    "abandon": "Opustit",
     "abandonHint": "Ukončí údržbu; budova se nebude opravovat a nechá se chátrat",
     "statusSince": {
       "founded": "Datum založení",
@@ -63,11 +62,24 @@
       "edit": "Upravit",
       "startConstruction": "Zahájit stavbu",
       "stopConstruction": "Pozastavit stavbu",
+      "abandon": "Opustit",
       "cancelAbandon": "Zrušit opuštění",
       "explode": "Odpálit",
       "explodeConfirm": "Odpálit tuto budovu a vydávat to za nehodu?\nBudova se okamžitě zřítí a všichni obyvatelé i zaměstnanci uvnitř zahynou. Nálada obyvatel se výrazně zhorší a tuto akci nelze vrátit zpět.",
       "explodeTitle": "Odpálení budovy",
       "explodeConfirmAction": "Odpálit"
+    },
+    "actionConfirm": {
+      "purchase": "Zahájit jednání o výkupu „{{name}}“?",
+      "bulldoze": "Zbourat „{{name}}“?",
+      "cancelBulldoze": "Zrušit zbourání „{{name}}“?",
+      "pause": "Pozastavit „{{name}}“?",
+      "resume": "Obnovit provoz „{{name}}“?",
+      "delete": "Smazat plán „{{name}}“?",
+      "repair": "Opravit „{{name}}“?",
+      "rebuild": "Obnovit stavbu „{{name}}“?",
+      "abandon": "Vzdát se údržby „{{name}}“?",
+      "cancelAbandon": "Zrušit opuštění „{{name}}“?"
     },
     "pendingWarning": "Tato budova je ve fázi plánu. Zadejte pokyn k zahájení stavby.",
     "alerts": {

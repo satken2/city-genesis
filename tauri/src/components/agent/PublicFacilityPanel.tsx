@@ -6,6 +6,7 @@
  *
  * - Operation buttons: repair/reconstruct, stop/start toggle, abandonment toggle, bulldoze.
  *   Planned facilities instead get delete/edit. Stop/start is one button whose icon toggles.
+ *   押すと確定する操作は確認ウィンドウ(`agentActionConfirm.ts`)を経て送る。
  * - Target utilization ("Construction speed" during construction, "Target utilization" for steady
  *   production). An icon/current-value button at the right of the same row expands the slider only
  *   when clicked. Show "actual / target utilization" in the button and actual utilization below
@@ -41,6 +42,7 @@ import { fetchApi } from "../../utils/api";
 import { sendSessionReload } from "../../utils/ipc";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { isGradingVariant } from "../grading/grading";
+import { confirmAgentAction, type AgentActionId } from "./agentActionConfirm";
 import bulldozeIcon from "../../assets/images/bulldoze.png";
 import pauseIcon from "../../assets/images/ui/pause.png";
 import playIcon from "../../assets/images/ui/play.png";
@@ -144,12 +146,18 @@ export function PublicFacilityPanel({
     }
   }
 
+  async function confirmAndPatch(action: AgentActionId, body: Record<string, unknown>) {
+    if (!(await confirmAgentAction(t, action, agent.name))) return;
+    await patchAgent(body);
+  }
+
   // Delete a planned facility (on hold or scheduled to start). Its 3D object remains in Unity after
   // backend deletion until data is refreshed, so send session:reload after successful deletion
   // to synchronize changes (Unity destroys buildings absent from the fetched result).
   // Refetching a deleted agent would only produce a 404, so do not call onActionPerformed;
   // close the window instead.
   async function handleDelete() {
+    if (!(await confirmAgentAction(t, "delete", agent.name))) return;
     setLoading(true);
     try {
       await fetchApi(agentUrl, { method: "DELETE" });
@@ -169,18 +177,18 @@ export function PublicFacilityPanel({
   async function handleBulldoze() {
     // Toggle off scheduled demolition if already set; otherwise schedule demolition.
     if (agent.status === STATUS_SCHEDULED_DEMOLITION) {
-      await patchAgent({ status: STATUS_ACTIVE });
+      await confirmAndPatch("cancelBulldoze", { status: STATUS_ACTIVE });
     } else {
-      await patchAgent({ status: STATUS_SCHEDULED_DEMOLITION });
+      await confirmAndPatch("bulldoze", { status: STATUS_SCHEDULED_DEMOLITION });
     }
   }
 
   // Stop/start toggle. Stop if active; resume if stopped.
   async function handleToggleActive() {
     if (agent.status === STATUS_PAUSED) {
-      await patchAgent({ status: STATUS_ACTIVE });
+      await confirmAndPatch("resume", { status: STATUS_ACTIVE });
     } else {
-      await patchAgent({ status: STATUS_PAUSED });
+      await confirmAndPatch("pause", { status: STATUS_PAUSED });
     }
   }
 
@@ -192,11 +200,12 @@ export function PublicFacilityPanel({
   }
 
   async function handleRepair() {
-    await patchAgent({ under_maintenance: true });
+    await confirmAndPatch("repair", { under_maintenance: true });
   }
 
   // Reconstruct a collapsed building in place (dedicated endpoint).
   async function handleReconstruct() {
+    if (!(await confirmAgentAction(t, "rebuild", agent.name))) return;
     setLoading(true);
     try {
       await fetchApi(`${agentUrl}/reconstruct`, { method: "POST" });
@@ -211,7 +220,7 @@ export function PublicFacilityPanel({
   // Toggle abandonment. Abandoning an active facility stops it (STATUS_PAUSED);
   // the backend performs the status transition.
   async function handleAbandonToggle(next: boolean) {
-    await patchAgent({ abandoned: next });
+    await confirmAndPatch(next ? "abandon" : "cancelAbandon", { abandoned: next });
   }
 
   const status = agent.status;
@@ -363,12 +372,12 @@ export function PublicFacilityPanel({
                 title={
                   isAbandoned
                     ? t("agent.action.cancelAbandon")
-                    : `${t("agent.abandon")}(${t("agent.abandonHint")})`
+                    : `${t("agent.action.abandon")}(${t("agent.abandonHint")})`
                 }
                 disabled={loading || !isRunningState}
                 onClick={() => void handleAbandonToggle(!isAbandoned)}
               >
-                <img src={abandonIcon} alt={t("agent.abandon")} />
+                <img src={abandonIcon} alt={t("agent.action.abandon")} />
               </button>
             )}
 

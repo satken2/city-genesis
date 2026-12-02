@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "Öffentliche/kommunale Einrichtung"
     },
-    "abandon": "Aufgeben",
     "abandonHint": "Den Unterhalt aufgeben und das Gebäude ohne Reparaturen verfallen lassen",
     "statusSince": {
       "founded": "Gründungsdatum",
@@ -63,11 +62,24 @@
       "edit": "Bearbeiten",
       "startConstruction": "Baubeginn anordnen",
       "stopConstruction": "Zurückstellen",
+      "abandon": "Aufgeben",
       "cancelAbandon": "Aufgeben zurücknehmen",
       "explode": "Sprengen",
       "explodeConfirm": "Möchten Sie dieses Gebäude sprengen und es wie einen Unfall aussehen lassen?\nDas Gebäude stürzt sofort ein, und alle Einwohner und Beschäftigten darin kommen ums Leben. Die Stimmung der Bürger verschlechtert sich stark, und dieser Vorgang kann nicht rückgängig gemacht werden.",
       "explodeTitle": "Gebäude sprengen",
       "explodeConfirmAction": "Sprengen"
+    },
+    "actionConfirm": {
+      "purchase": "Erwerbsverhandlungen für „{{name}}“ aufnehmen?",
+      "bulldoze": "„{{name}}“ abreißen?",
+      "cancelBulldoze": "Abriss von „{{name}}“ aufheben?",
+      "pause": "„{{name}}“ pausieren?",
+      "resume": "Betrieb von „{{name}}“ fortsetzen?",
+      "delete": "Planung für „{{name}}“ löschen?",
+      "repair": "„{{name}}“ reparieren?",
+      "rebuild": "„{{name}}“ wiederaufbauen?",
+      "abandon": "Instandhaltung von „{{name}}“ aufgeben?",
+      "cancelAbandon": "Aufgabe von „{{name}}“ zurücknehmen?"
     },
     "pendingWarning": "Dieses Gebäude ist in Planung. Bitte ordnen Sie den Baubeginn an.",
     "alerts": {

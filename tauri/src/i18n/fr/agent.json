@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "Équipement public"
     },
-    "abandon": "Abandonner",
     "abandonHint": "Renonce à l'entretien et laisse le bâtiment se dégrader sans réparation",
     "statusSince": {
       "founded": "Création",
@@ -63,11 +62,24 @@
       "edit": "Modifier",
       "startConstruction": "Lancer le chantier",
       "stopConstruction": "Mettre le chantier en attente",
+      "abandon": "Abandonner",
       "cancelAbandon": "Annuler l'abandon",
       "explode": "Dynamiter",
       "explodeConfirm": "Dynamiter ce bâtiment en maquillant l'opération en accident ?\nLe bâtiment s'effondre immédiatement et tous ses habitants et employés périssent. Le moral des habitants en souffrira beaucoup et l'action est irréversible.",
       "explodeTitle": "Dynamiter le bâtiment",
       "explodeConfirmAction": "Dynamiter"
+    },
+    "actionConfirm": {
+      "purchase": "Engager des négociations pour acquérir « {{name}} » ?",
+      "bulldoze": "Démolir « {{name}} » ?",
+      "cancelBulldoze": "Annuler la démolition de « {{name}} » ?",
+      "pause": "Suspendre « {{name}} » ?",
+      "resume": "Reprendre l'activité de « {{name}} » ?",
+      "delete": "Supprimer le projet « {{name}} » ?",
+      "repair": "Réparer « {{name}} » ?",
+      "rebuild": "Reconstruire « {{name}} » ?",
+      "abandon": "Abandonner l'entretien de « {{name}} » ?",
+      "cancelAbandon": "Annuler l'abandon de « {{name}} » ?"
     },
     "pendingWarning": "Ce bâtiment est à l'état de projet. Ordonnez le démarrage du chantier.",
     "alerts": {

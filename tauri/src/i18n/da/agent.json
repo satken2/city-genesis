@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "Offentligt anlæg"
     },
-    "abandon": "Opgiv",
     "abandonHint": "Stop vedligeholdelsen, og lad bygningen forfalde uden reparationer",
     "statusSince": {
       "founded": "Stiftet",
@@ -63,11 +62,24 @@
       "edit": "Rediger",
       "startConstruction": "Påbegynd byggeri",
       "stopConstruction": "Sæt byggeri i bero",
+      "abandon": "Opgiv",
       "cancelAbandon": "Annuller opgivelse",
       "explode": "Spræng",
       "explodeConfirm": "Vil du sprænge bygningen og få det til at ligne en ulykke?\nBygningen styrter sammen med det samme, og alle, der bor eller arbejder i den, omkommer. Det går hårdt ud over stemningen i byen, og det kan ikke fortrydes.",
       "explodeTitle": "Spræng bygning",
       "explodeConfirmAction": "Spræng"
+    },
+    "actionConfirm": {
+      "purchase": "Vil du indlede forhandlinger om opkøb af »{{name}}«?",
+      "bulldoze": "Vil du rive »{{name}}« ned?",
+      "cancelBulldoze": "Vil du annullere nedrivningen af »{{name}}«?",
+      "pause": "Vil du sætte »{{name}}« på pause?",
+      "resume": "Vil du genoptage »{{name}}«?",
+      "delete": "Vil du slette planen for »{{name}}«?",
+      "repair": "Vil du reparere »{{name}}«?",
+      "rebuild": "Vil du genopføre »{{name}}«?",
+      "abandon": "Vil du opgive vedligeholdelsen af »{{name}}«?",
+      "cancelAbandon": "Vil du annullere opgivelsen af »{{name}}«?"
     },
     "pendingWarning": "Bygningen er planlagt. Giv besked om byggestart.",
     "alerts": {

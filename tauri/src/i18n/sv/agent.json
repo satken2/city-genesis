@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "Offentlig/kommunal anläggning"
     },
-    "abandon": "Överge",
     "abandonHint": "Sluta underhålla och låt byggnaden förfalla utan reparationer",
     "statusSince": {
       "founded": "Grundat",
@@ -63,11 +62,24 @@
       "edit": "Redigera",
       "startConstruction": "Byggstart",
       "stopConstruction": "Pausa bygget",
+      "abandon": "Överge",
       "cancelAbandon": "Sluta överge",
       "explode": "Spräng",
       "explodeConfirm": "Vill du spränga byggnaden och få det att se ut som en olycka?\nByggnaden rasar direkt och alla som bor eller arbetar där dör. Stämningen bland medborgarna försämras kraftigt, och det går inte att ångra.",
       "explodeTitle": "Spräng byggnad",
       "explodeConfirmAction": "Spräng"
+    },
+    "actionConfirm": {
+      "purchase": "Vill du inleda förhandlingar om att köpa upp ”{{name}}”?",
+      "bulldoze": "Vill du riva ”{{name}}”?",
+      "cancelBulldoze": "Vill du avbryta rivningen av ”{{name}}”?",
+      "pause": "Vill du pausa ”{{name}}”?",
+      "resume": "Vill du återuppta ”{{name}}”?",
+      "delete": "Vill du ta bort planen för ”{{name}}”?",
+      "repair": "Vill du reparera ”{{name}}”?",
+      "rebuild": "Vill du bygga om ”{{name}}”?",
+      "abandon": "Vill du överge underhållet av ”{{name}}”?",
+      "cancelAbandon": "Vill du återuppta underhållet av ”{{name}}”?"
     },
     "pendingWarning": "Byggnaden är planerad. Ge order om byggstart.",
     "alerts": {

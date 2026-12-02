@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "Công trình công cộng"
     },
-    "abandon": "Bỏ mặc",
     "abandonHint": "Ngừng duy trì, không sửa chữa và để công trình tự xuống cấp",
     "statusSince": {
       "founded": "Ngày thành lập",
@@ -63,11 +62,24 @@
       "edit": "Sửa",
       "startConstruction": "Khởi công",
       "stopConstruction": "Tạm hoãn",
+      "abandon": "Bỏ mặc",
       "cancelAbandon": "Hủy bỏ mặc",
       "explode": "Cho nổ",
       "explodeConfirm": "Cho nổ tòa nhà này và ngụy trang thành tai nạn?\nTòa nhà sẽ sập ngay lập tức, cư dân và nhân viên bên trong đều thiệt mạng. Lòng dân sẽ xấu đi nghiêm trọng và thao tác này không thể hoàn tác.",
       "explodeTitle": "Cho nổ tòa nhà",
       "explodeConfirmAction": "Cho nổ"
+    },
+    "actionConfirm": {
+      "purchase": "Bắt đầu đàm phán thu mua “{{name}}”?",
+      "bulldoze": "Giải tỏa “{{name}}”?",
+      "cancelBulldoze": "Hủy giải tỏa “{{name}}”?",
+      "pause": "Tạm dừng “{{name}}”?",
+      "resume": "Cho “{{name}}” hoạt động tiếp?",
+      "delete": "Xóa kế hoạch “{{name}}”?",
+      "repair": "Sửa chữa “{{name}}”?",
+      "rebuild": "Xây lại “{{name}}”?",
+      "abandon": "Ngừng bảo trì và bỏ mặc “{{name}}”?",
+      "cancelAbandon": "Hủy bỏ mặc “{{name}}”?"
     },
     "pendingWarning": "Tòa nhà này đang ở giai đoạn quy hoạch. Hãy ra lệnh khởi công.",
     "alerts": {

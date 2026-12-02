@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "Kamu / belediye tesisi"
     },
-    "abandon": "Terk et",
     "abandonHint": "Bakımdan vazgeçilir; onarım yapılmaz ve bina eskimeye bırakılır",
     "statusSince": {
       "founded": "Kuruluş tarihi",
@@ -63,11 +62,24 @@
       "edit": "Düzenle",
       "startConstruction": "İnşaata başla",
       "stopConstruction": "Beklet",
+      "abandon": "Terk et",
       "cancelAbandon": "Terki iptal et",
       "explode": "Havaya uçur",
       "explodeConfirm": "Bu bina kaza süsü verilerek havaya uçurulsun mu?\nBina anında çöker; içinde yaşayan sakinler ve çalışanlar hayatını kaybeder. Halkın duyguları büyük ölçüde kötüleşir ve bu işlem geri alınamaz.",
       "explodeTitle": "Binayı havaya uçur",
       "explodeConfirmAction": "Havaya uçur"
+    },
+    "actionConfirm": {
+      "purchase": "“{{name}}” için satın alma görüşmeleri başlatılsın mı?",
+      "bulldoze": "“{{name}}” yıkılsın mı?",
+      "cancelBulldoze": "“{{name}}” için yıkım iptal edilsin mi?",
+      "pause": "“{{name}}” duraklatılsın mı?",
+      "resume": "“{{name}}” devam ettirilsin mi?",
+      "delete": "“{{name}}” için plan silinsin mi?",
+      "repair": "“{{name}}” onarılsın mı?",
+      "rebuild": "“{{name}}” yeniden inşa edilsin mi?",
+      "abandon": "“{{name}}” için bakımdan vazgeçilsin mi?",
+      "cancelAbandon": "“{{name}}” için terk iptal edilsin mi?"
     },
     "pendingWarning": "Bu bina planlama aşamasında. Lütfen inşaata başlama talimatı verin.",
     "alerts": {

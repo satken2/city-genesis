@@ -20,6 +20,7 @@ import { sendBuildingExploded, sendSessionReload } from "../../utils/ipc";
 import { fetchApi } from "../../utils/api";
 import { requestConfirm } from "../../utils/confirmDialog";
 import { useMasterData } from "../../contexts/MasterDataContext";
+import { confirmAgentAction, type AgentActionId } from "./agentActionConfirm";
 import purchaseIcon from "../../assets/images/purchase.png";
 import bulldozeIcon from "../../assets/images/bulldoze.png";
 import pauseIcon from "../../assets/images/ui/pause.png";
@@ -95,12 +96,14 @@ export function AgentOperationPanel({
   const isPreConstruction = PRE_CONSTRUCTION.has(agent.status);
   const base = apiBaseUrl.replace(/\/+$/, "");
 
-  /** Return true on success so the caller can decide whether to run subsequent processing. */
+  /** 確認を経て送る。成功したときだけ true を返し、呼び出し側が後続の処理を決める。 */
   async function handleAction(
+    action: AgentActionId,
     method: string,
     body?: Record<string, unknown>,
     notify: boolean = true,
   ): Promise<boolean> {
+    if (!(await confirmAgentAction(t, action, agent.name))) return false;
     setLoading(true);
     try {
       const res = await fetch(`${base}/api/v1/agents/${agent.agent_id}`, {
@@ -125,7 +128,7 @@ export function AgentOperationPanel({
   // Refetching the deleted agent would only produce a 404, so do not call onActionPerformed
   // (notify=false). If the backend rejects deletion, leave the window open as well.
   async function handleDelete() {
-    const ok = await handleAction("DELETE", undefined, false);
+    const ok = await handleAction("delete", "DELETE", undefined, false);
     if (!ok) return;
     await sendSessionReload();
     try {
@@ -136,27 +139,27 @@ export function AgentOperationPanel({
   }
 
   async function handlePurchase() {
-    await handleAction("PATCH", { under_aquisition: true });
+    await handleAction("purchase", "PATCH", { under_aquisition: true });
   }
 
   async function handleBulldoze() {
     if (agent.status === STATUS_SCHEDULED_DEMOLITION) {
-      await handleAction("PATCH", { status: STATUS_ACTIVE });
+      await handleAction("cancelBulldoze", "PATCH", { status: STATUS_ACTIVE });
     } else {
-      await handleAction("PATCH", { status: STATUS_SCHEDULED_DEMOLITION });
+      await handleAction("bulldoze", "PATCH", { status: STATUS_SCHEDULED_DEMOLITION });
     }
   }
 
   async function handlePause() {
-    await handleAction("PATCH", { status: STATUS_PAUSED });
+    await handleAction("pause", "PATCH", { status: STATUS_PAUSED });
   }
 
   async function handleResume() {
-    await handleAction("PATCH", { status: STATUS_ACTIVE });
+    await handleAction("resume", "PATCH", { status: STATUS_ACTIVE });
   }
 
   async function handleRepair() {
-    await handleAction("PATCH", { under_maintenance: true });
+    await handleAction("repair", "PATCH", { under_maintenance: true });
   }
 
   // Explode a private building while disguising it as an accident. The dedicated endpoint (/explode)
@@ -196,6 +199,7 @@ export function AgentOperationPanel({
   // STATUS_CONSTRUCTING. Work then consumes construction service goods just like normal construction,
   // and completion restores STATUS_ACTIVE and full durability.
   async function handleReconstruct() {
+    if (!(await confirmAgentAction(t, "rebuild", agent.name))) return;
     setLoading(true);
     try {
       const res = await fetch(

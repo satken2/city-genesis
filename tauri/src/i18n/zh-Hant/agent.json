@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "公共／公營設施"
     },
-    "abandon": "放棄",
     "abandonHint": "放棄維護，不再修繕，任其老化",
     "statusSince": {
       "founded": "成立日期",
@@ -63,11 +62,24 @@
       "edit": "編輯",
       "startConstruction": "開工",
       "stopConstruction": "暫緩施工",
+      "abandon": "放棄",
       "cancelAbandon": "取消放棄",
       "explode": "爆破",
       "explodeConfirm": "要偽裝成意外炸毀這棟建築嗎？\n建築會立刻倒塌，裡面的居民與員工全數死亡。市民情緒將大幅惡化，且此操作無法復原。",
       "explodeTitle": "爆破建築",
       "explodeConfirmAction": "爆破"
+    },
+    "actionConfirm": {
+      "purchase": "要開始收購「{{name}}」的談判嗎？",
+      "bulldoze": "要拆除「{{name}}」嗎？",
+      "cancelBulldoze": "要取消拆除「{{name}}」嗎？",
+      "pause": "要暫停「{{name}}」嗎？",
+      "resume": "要恢復「{{name}}」的營運嗎？",
+      "delete": "要刪除「{{name}}」的計畫嗎？",
+      "repair": "要修繕「{{name}}」嗎？",
+      "rebuild": "要重建「{{name}}」嗎？",
+      "abandon": "要放棄維護「{{name}}」嗎？",
+      "cancelAbandon": "要取消放棄「{{name}}」嗎？"
     },
     "pendingWarning": "此建築尚在規劃中。請下達開工指令。",
     "alerts": {

@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "Kemudahan awam"
     },
-    "abandon": "Tinggalkan",
     "abandonHint": "Hentikan penyelenggaraan dan biarkan bangunan usang tanpa dibaiki",
     "statusSince": {
       "founded": "Tarikh ditubuhkan",
@@ -63,11 +62,24 @@
       "edit": "Edit",
       "startConstruction": "Mula pembinaan",
       "stopConstruction": "Tangguh",
+      "abandon": "Tinggalkan",
       "cancelAbandon": "Batal tinggalkan",
       "explode": "Letupkan",
       "explodeConfirm": "Letupkan bangunan ini dan jadikan ia seolah-olah kemalangan?\nBangunan akan runtuh serta-merta dan semua penghuni serta pekerja di dalamnya akan terkorban. Sentimen warga kota akan merosot teruk dan tindakan ini tidak boleh dibuat asal.",
       "explodeTitle": "Letupkan bangunan",
       "explodeConfirmAction": "Letupkan"
+    },
+    "actionConfirm": {
+      "purchase": "Mulakan rundingan untuk membeli “{{name}}”?",
+      "bulldoze": "Robohkan “{{name}}”?",
+      "cancelBulldoze": "Batalkan perobohan “{{name}}”?",
+      "pause": "Jeda “{{name}}”?",
+      "resume": "Sambung semula operasi “{{name}}”?",
+      "delete": "Padam pelan “{{name}}”?",
+      "repair": "Baiki “{{name}}”?",
+      "rebuild": "Bina semula “{{name}}”?",
+      "abandon": "Hentikan penyelenggaraan dan tinggalkan “{{name}}”?",
+      "cancelAbandon": "Batalkan peninggalan “{{name}}”?"
     },
     "pendingWarning": "Bangunan ini masih dalam perancangan. Arahkan mula pembinaan.",
     "alerts": {

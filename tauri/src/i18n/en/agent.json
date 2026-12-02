@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "Public Facility"
     },
-    "abandon": "Abandon",
     "abandonHint": "Give up upkeep and let it decay without repairs",
     "statusSince": {
       "founded": "Founded",
@@ -63,11 +62,24 @@
       "edit": "Edit",
       "startConstruction": "Start Construction",
       "stopConstruction": "Suspend Construction",
+      "abandon": "Abandon",
       "cancelAbandon": "Cancel Abandonment",
       "explode": "Blow Up",
       "explodeConfirm": "Blow up this building and stage it as an accident?\nThe building collapses at once and everyone living or working inside is killed. Public sentiment will suffer badly, and this cannot be undone.",
       "explodeTitle": "Blow Up Building",
       "explodeConfirmAction": "Blow Up"
+    },
+    "actionConfirm": {
+      "purchase": "Start purchase negotiations for \"{{name}}\"?",
+      "bulldoze": "Bulldoze \"{{name}}\"?",
+      "cancelBulldoze": "Cancel the demolition of \"{{name}}\"?",
+      "pause": "Pause \"{{name}}\"?",
+      "resume": "Resume \"{{name}}\"?",
+      "delete": "Delete the plan for \"{{name}}\"?",
+      "repair": "Repair \"{{name}}\"?",
+      "rebuild": "Rebuild \"{{name}}\"?",
+      "abandon": "Stop maintaining and abandon \"{{name}}\"?",
+      "cancelAbandon": "Cancel the abandonment of \"{{name}}\"?"
     },
     "pendingWarning": "This building is planned. Please command to start construction.",
     "alerts": {

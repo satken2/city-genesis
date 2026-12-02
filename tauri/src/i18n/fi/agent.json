@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "Julkinen laitos"
     },
-    "abandon": "Hylkää",
     "abandonHint": "Lopeta ylläpito ja anna rakennuksen rapistua ilman korjauksia",
     "statusSince": {
       "founded": "Perustettu",
@@ -63,11 +62,24 @@
       "edit": "Muokkaa",
       "startConstruction": "Aloita rakentaminen",
       "stopConstruction": "Lykkää",
+      "abandon": "Hylkää",
       "cancelAbandon": "Peru hylkäys",
       "explode": "Räjäytä",
       "explodeConfirm": "Räjäytetäänkö tämä rakennus ja lavastetaan onnettomuudeksi?\nRakennus sortuu heti, ja kaikki siellä asuvat ja työskentelevät kuolevat. Kansalaismielipide heikkenee pahasti, eikä toimintoa voi perua.",
       "explodeTitle": "Rakennuksen räjäytys",
       "explodeConfirmAction": "Räjäytä"
+    },
+    "actionConfirm": {
+      "purchase": "Aloitetaanko neuvottelut kohteen ”{{name}}” ostamisesta?",
+      "bulldoze": "Raivataanko ”{{name}}”?",
+      "cancelBulldoze": "Perutaanko kohteen ”{{name}}” raivaus?",
+      "pause": "Pysäytetäänkö ”{{name}}”?",
+      "resume": "Jatketaanko kohteen ”{{name}}” toimintaa?",
+      "delete": "Poistetaanko kohteen ”{{name}}” suunnitelma?",
+      "repair": "Korjataanko ”{{name}}”?",
+      "rebuild": "Rakennetaanko ”{{name}}” uudelleen?",
+      "abandon": "Hylätäänkö kohteen ”{{name}}” kunnossapito?",
+      "cancelAbandon": "Perutaanko kohteen ”{{name}}” hylkäys?"
     },
     "pendingWarning": "Tämä rakennus on suunnitteilla. Anna käsky aloittaa rakentaminen.",
     "alerts": {

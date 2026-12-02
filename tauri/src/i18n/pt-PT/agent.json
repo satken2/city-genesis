@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "Equipamento público/municipal"
     },
-    "abandon": "Abandonar",
     "abandonHint": "Deixa de manter o edifício e deixa-o degradar-se sem reparações",
     "statusSince": {
       "founded": "Data de fundação",
@@ -63,11 +62,24 @@
       "edit": "Editar",
       "startConstruction": "Iniciar obra",
       "stopConstruction": "Suspender obra",
+      "abandon": "Abandonar",
       "cancelAbandon": "Cancelar abandono",
       "explode": "Fazer explodir",
       "explodeConfirm": "Pretende fazer explodir este edifício e disfarçá-lo de acidente?\nO edifício desaba de imediato e todos os moradores e trabalhadores que estiverem lá dentro morrem. A opinião pública vai piorar muito e esta ação não pode ser anulada.",
       "explodeTitle": "Explosão do edifício",
       "explodeConfirmAction": "Fazer explodir"
+    },
+    "actionConfirm": {
+      "purchase": "Pretende iniciar as negociações para adquirir «{{name}}»?",
+      "bulldoze": "Pretende demolir «{{name}}»?",
+      "cancelBulldoze": "Pretende cancelar a demolição de «{{name}}»?",
+      "pause": "Pretende suspender «{{name}}»?",
+      "resume": "Pretende retomar «{{name}}»?",
+      "delete": "Pretende eliminar o projeto de «{{name}}»?",
+      "repair": "Pretende reparar «{{name}}»?",
+      "rebuild": "Pretende reconstruir «{{name}}»?",
+      "abandon": "Pretende abandonar a manutenção de «{{name}}»?",
+      "cancelAbandon": "Pretende cancelar o abandono de «{{name}}»?"
     },
     "pendingWarning": "Este edifício está planeado. Dê ordem de início da obra.",
     "alerts": {

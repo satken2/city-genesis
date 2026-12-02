@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "Köz- és önkormányzati létesítmény"
     },
-    "abandon": "Feladás",
     "abandonHint": "A fenntartás feladása: felújítás nélkül hagyja elöregedni",
     "statusSince": {
       "founded": "Alapítás dátuma",
@@ -63,11 +62,24 @@
       "edit": "Szerkesztés",
       "startConstruction": "Építés megkezdése",
       "stopConstruction": "Felfüggesztés",
+      "abandon": "Feladás",
       "cancelAbandon": "Feladás visszavonása",
       "explode": "Felrobbantás",
       "explodeConfirm": "Felrobbantod az épületet, és balesetnek álcázod?\nAz épület azonnal összeomlik, a benne lakók és dolgozók meghalnak. A közhangulat súlyosan romlik, és a művelet nem vonható vissza.",
       "explodeTitle": "Épület felrobbantása",
       "explodeConfirmAction": "Felrobbantás"
+    },
+    "actionConfirm": {
+      "purchase": "Megkezded a felvásárlási tárgyalásokat erről: „{{name}}”?",
+      "bulldoze": "Lebontod ezt: „{{name}}”?",
+      "cancelBulldoze": "Visszavonod ennek a lebontását: „{{name}}”?",
+      "pause": "Szünetelteted ezt: „{{name}}”?",
+      "resume": "Folytatod ennek a működését: „{{name}}”?",
+      "delete": "Törlöd ennek a tervét: „{{name}}”?",
+      "repair": "Felújítod ezt: „{{name}}”?",
+      "rebuild": "Újjáépíted ezt: „{{name}}”?",
+      "abandon": "Feladod ennek a fenntartását: „{{name}}”?",
+      "cancelAbandon": "Visszavonod ennek a feladását: „{{name}}”?"
     },
     "pendingWarning": "Ez az épület még csak terv. Rendeld el az építés megkezdését.",
     "alerts": {

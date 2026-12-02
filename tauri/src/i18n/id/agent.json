@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "Fasilitas umum/milik kota"
     },
-    "abandon": "Telantarkan",
     "abandonHint": "Hentikan pemeliharaan dan biarkan menua tanpa perbaikan",
     "statusSince": {
       "founded": "Tanggal pendirian",
@@ -63,11 +62,24 @@
       "edit": "Edit",
       "startConstruction": "Mulai pembangunan",
       "stopConstruction": "Tunda",
+      "abandon": "Telantarkan",
       "cancelAbandon": "Batalkan penelantaran",
       "explode": "Ledakkan",
       "explodeConfirm": "Ledakkan bangunan ini dan buat seolah-olah kecelakaan?\nBangunan akan langsung runtuh, dan penduduk serta karyawan di dalamnya akan tewas. Sentimen warga akan memburuk drastis, dan tindakan ini tidak dapat dibatalkan.",
       "explodeTitle": "Ledakkan bangunan",
       "explodeConfirmAction": "Ledakkan"
+    },
+    "actionConfirm": {
+      "purchase": "Mulai negosiasi pembelian “{{name}}”?",
+      "bulldoze": "Bongkar “{{name}}”?",
+      "cancelBulldoze": "Batalkan pembongkaran “{{name}}”?",
+      "pause": "Jeda “{{name}}”?",
+      "resume": "Lanjutkan operasi “{{name}}”?",
+      "delete": "Hapus rencana “{{name}}”?",
+      "repair": "Perbaiki “{{name}}”?",
+      "rebuild": "Bangun ulang “{{name}}”?",
+      "abandon": "Hentikan pemeliharaan dan telantarkan “{{name}}”?",
+      "cancelAbandon": "Batalkan penelantaran “{{name}}”?"
     },
     "pendingWarning": "Bangunan ini masih direncanakan. Perintahkan mulai pembangunan.",
     "alerts": {

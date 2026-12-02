@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "Openbare/gemeentelijke voorziening"
     },
-    "abandon": "Opgeven",
     "abandonHint": "Stop het onderhoud en laat het gebouw zonder herstel vervallen",
     "statusSince": {
       "founded": "Opgericht",
@@ -63,11 +62,24 @@
       "edit": "Bewerken",
       "startConstruction": "Bouw starten",
       "stopConstruction": "Bouwstart uitstellen",
+      "abandon": "Opgeven",
       "cancelAbandon": "Opgeven annuleren",
       "explode": "Opblazen",
       "explodeConfirm": "Dit gebouw opblazen en het laten lijken op een ongeluk?\nHet gebouw stort meteen in en iedereen die erin woont of werkt, komt om. De publieke opinie zal flink verslechteren en dit kan niet ongedaan worden gemaakt.",
       "explodeTitle": "Gebouw opblazen",
       "explodeConfirmAction": "Opblazen"
+    },
+    "actionConfirm": {
+      "purchase": "Aankooponderhandelingen voor “{{name}}” starten?",
+      "bulldoze": "“{{name}}” slopen?",
+      "cancelBulldoze": "Sloop van “{{name}}” annuleren?",
+      "pause": "“{{name}}” pauzeren?",
+      "resume": "“{{name}}” hervatten?",
+      "delete": "Plan voor “{{name}}” verwijderen?",
+      "repair": "“{{name}}” herstellen?",
+      "rebuild": "“{{name}}” herbouwen?",
+      "abandon": "Onderhoud van “{{name}}” opgeven?",
+      "cancelAbandon": "Opgeven van “{{name}}” annuleren?"
     },
     "pendingWarning": "Dit gebouw is nog gepland. Geef opdracht om de bouw te starten.",
     "alerts": {

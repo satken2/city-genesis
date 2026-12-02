@@ -8,7 +8,6 @@
     "publicFacilityPanel": {
       "title": "Struttura pubblica / comunale"
     },
-    "abandon": "Abbandona",
     "abandonHint": "Rinuncia alla manutenzione e lascia che si deteriori senza riparazioni",
     "statusSince": {
       "founded": "Data di fondazione",
@@ -63,11 +62,24 @@
       "edit": "Modifica",
       "startConstruction": "Avvia costruzione",
       "stopConstruction": "Metti in attesa",
+      "abandon": "Abbandona",
       "cancelAbandon": "Annulla abbandono",
       "explode": "Fai esplodere",
       "explodeConfirm": "Vuoi far esplodere questo edificio inscenando un incidente?\nL'edificio crollerà all'istante e i residenti e i dipendenti al suo interno moriranno. Il sentimento dei cittadini peggiorerà gravemente e l'operazione non può essere annullata.",
       "explodeTitle": "Esplosione dell'edificio",
       "explodeConfirmAction": "Fai esplodere"
+    },
+    "actionConfirm": {
+      "purchase": "Vuoi avviare le trattative per acquisire “{{name}}”?",
+      "bulldoze": "Vuoi demolire “{{name}}”?",
+      "cancelBulldoze": "Vuoi annullare la demolizione di “{{name}}”?",
+      "pause": "Vuoi mettere in pausa “{{name}}”?",
+      "resume": "Vuoi riprendere l'attività di “{{name}}”?",
+      "delete": "Vuoi eliminare il progetto di “{{name}}”?",
+      "repair": "Vuoi riparare “{{name}}”?",
+      "rebuild": "Vuoi ricostruire “{{name}}”?",
+      "abandon": "Vuoi abbandonare la manutenzione di “{{name}}”?",
+      "cancelAbandon": "Vuoi annullare l'abbandono di “{{name}}”?"
     },
     "pendingWarning": "Questo edificio è pianificato. Ordina l'avvio della costruzione.",
     "alerts": {
