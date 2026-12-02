@@ -3,11 +3,12 @@
  *
  * 時計の正は Unity の太陽で、1周期は朝から正午まで。周期が終わると Unity が `epoch:due` を送り、
  * onDue が開始ボタンと同じ手順でエポックを始める。始められなかったら、渡された stop で時間を止める。
- * UI が持つのは周期の長さ(設定)と時間を止めているかだけで、変わったときと Unity の再起動時に送る。
+ * UI が持つのは周期の長さ(設定)・時間を止めているか・正午に置くかだけで、変わったときと Unity の再起動時に送る。
  * 開始ボタンが押せない間(市庁舎の建設前)も止めて送る。時間を止めても交通の演出は止めない。
  *
- * 遊ぶモード(通常・チュートリアル)は進めた状態、作る・見せるモード(シナリオ作成・読み取り専用)は止めた状態で
- * 始め、都市を開くたびとモードが変わるたびにこの既定へ戻す。
+ * 通常モードは進めた状態、それ以外のモードは止めた状態で始め、都市を開くたびとモードが変わるたびにこの既定へ戻す。
+ * チュートリアルは止めたまま太陽を正午に置き、止める・進めるの切り替えもさせない。案内を読む間にターンが始まらず、
+ * 明るい街で説明できるようにするため。
  */
 import { PLAY_MODE_NORMAL, PLAY_MODE_TUTORIAL } from "../../constants";
 
@@ -17,11 +18,9 @@ import { IPC_EVENT_CLOCK_STATE, IPC_EVENT_EPOCH_DUE, sendClockSettings, type Clo
 import { resolveSfxVolume } from "../../utils/playSound";
 import { loadAppSettings, type AppSettings } from "../../utils/settings";
 
-const RUNNING_PLAY_MODES = [PLAY_MODE_NORMAL, PLAY_MODE_TUTORIAL];
-
-/** プレイモードごとの既定の停止状態。遊ぶモードは進め、作る・見せるモードは止めて始める。 */
+/** プレイモードごとの既定の停止状態。通常モードだけ進めて始める。 */
 export function defaultStoppedForPlayMode(playMode: number): boolean {
-  return !RUNNING_PLAY_MODES.includes(playMode);
+  return playMode !== PLAY_MODE_NORMAL;
 }
 
 /** Unity から受けた残り時間と、受けた時刻(performance.now)。 */
@@ -118,11 +117,12 @@ export function useEpochClock(options: {
   }, [visible, stop]);
 
   const sentStopped = stopped || blocked;
+  const holdNoon = playMode === PLAY_MODE_TUTORIAL;
   useEffect(() => {
     if (!visible || !listening || minutes === null) return;
     let disposed = false;
     let unlisten: UnlistenFn | undefined;
-    const send = () => void sendClockSettings(minutes * 60, sentStopped).catch(console.error);
+    const send = () => void sendClockSettings(minutes * 60, sentStopped, holdNoon).catch(console.error);
     void listen("graphic-reconnected", () => {
       if (!disposed) send();
     })
@@ -139,11 +139,11 @@ export function useEpochClock(options: {
       disposed = true;
       unlisten?.();
     };
-  }, [visible, listening, minutes, sentStopped]);
+  }, [visible, listening, minutes, sentStopped, holdNoon]);
 
   const toggleStopped = useCallback(() => setStopped((value) => !value), []);
 
-  return { clock, stopped, sfxVolume, toggleStopped };
+  return { clock, stopped, holdNoon, sfxVolume, toggleStopped };
 }
 
 /** 手元で減らした残り秒数。 */

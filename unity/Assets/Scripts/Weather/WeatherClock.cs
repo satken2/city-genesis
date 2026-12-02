@@ -46,6 +46,12 @@ public sealed class WeatherClock
     /// </summary>
     public bool Stopped { get; set; } = true;
 
+    /// <summary>
+    /// The day rests at noon instead of counting down (the UI sets it with Stopped in the tutorial). Epoch presentations
+    /// still run: the sun lowers from noon during the calculation and the sunrise climbs back to noon.
+    /// </summary>
+    public bool HoldNoon { get; set; }
+
     /// <summary>Time freeze for capture. Holds the daytime; epoch presentations still run to the end.</summary>
     public bool Paused;
 
@@ -58,6 +64,8 @@ public sealed class WeatherClock
     private bool measuring;
 
     public float PhasePerSecond => (NoonPhase - MorningPhase) / Mathf.Max(1f, CycleSeconds);
+
+    private float DayStartPhase => HoldNoon ? NoonPhase : MorningPhase;
 
     /// <summary>Real seconds until noon; 0 outside the day or while the epoch runs.</summary>
     public float RemainingSeconds => Current == Stage.Day && !executing ? Mathf.Max(0f, NoonPhase - Phase) / PhasePerSecond : 0f;
@@ -99,6 +107,7 @@ public sealed class WeatherClock
         {
             case Stage.Day:
                 if (executing) Phase = left <= seconds ? EveningPhase : Mathf.Lerp(Phase, EveningPhase, seconds / left);
+                else if (HoldNoon) Phase = NoonPhase;
                 else if (!Stopped && !Paused && Phase < NoonPhase) Phase = Mathf.Min(NoonPhase, Phase + seconds * PhasePerSecond);
                 break;
             case Stage.Dusk:
@@ -121,9 +130,9 @@ public sealed class WeatherClock
                 progress += seconds;
                 FadeAlpha = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(progress / FadeSeconds));
                 float sunrise = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((progress - FadeSeconds) / SunriseSeconds));
-                Phase = Mathf.Lerp(-BelowHorizon, MorningPhase, sunrise);
+                Phase = Mathf.Lerp(-BelowHorizon, DayStartPhase, sunrise);
                 Darkness = 1f - sunrise;
-                if (progress >= DawnSeconds) { Current = Stage.Day; Phase = MorningPhase; Darkness = FadeAlpha = 0f; }
+                if (progress >= DawnSeconds) { Current = Stage.Day; Phase = DayStartPhase; Darkness = FadeAlpha = 0f; }
                 break;
         }
         return false;

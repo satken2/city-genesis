@@ -322,10 +322,11 @@ public sealed class WeatherController : MonoBehaviour
         if (changed) PublishWeather();
     }
 
-    private void SetClock(float cycleSeconds, bool stopped)
+    private void SetClock(float cycleSeconds, bool stopped, bool holdNoon)
     {
         Clock.CycleSeconds = cycleSeconds > 0f ? cycleSeconds : WeatherClock.DefaultCycleSeconds;
         Clock.Stopped = stopped;
+        Clock.HoldNoon = holdNoon;
         PublishClock(true);
     }
 

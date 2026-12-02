@@ -2,6 +2,7 @@
  * 次のエポックまでの残り時間(分:秒)ボタン。
  * 数字が変わるたびに描き直すのはこの部品だけにし、コックピット全体を描き直さない。
  * 進行中に残り1分を切ると警告アイコンと同じ赤点滅を始め、残り10秒を切ると1秒ごとに短い電子音を鳴らす。
+ * fixed の間(チュートリアル)は止めている表示のまま押せない。説明で止めている表示を見せるため、無効化の灰色にはしない。
  */
 import { useEffect, useRef, useState } from "react";
 import { playCountdownBeep } from "../../utils/playSound";
@@ -50,6 +51,7 @@ export type EpochCountdownProps = {
   clock: EpochClockSnapshot | null;
   stopped: boolean;
   disabled: boolean;
+  fixed: boolean;
   executing: boolean;
   sfxVolume: number;
   title: string;
@@ -60,6 +62,7 @@ export function EpochCountdown({
   clock,
   stopped,
   disabled,
+  fixed,
   executing,
   sfxVolume,
   title,
@@ -106,11 +109,13 @@ export function EpochCountdown({
     <button
       className={`cockpit-epoch-time${stopped ? " cockpit-epoch-time--stopped" : ""}${imminent ? " cockpit-epoch-time--imminent" : ""}`}
       type="button"
+      data-guide="hud.epochClock"
       title={title}
       aria-label={title}
       aria-pressed={stopped}
+      aria-disabled={fixed || undefined}
       disabled={disabled}
-      onClick={onToggle}
+      onClick={fixed ? undefined : onToggle}
     >
       {label}
     </button>

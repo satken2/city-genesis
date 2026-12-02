@@ -287,8 +287,8 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
             return {
               IPC_EVENT_CLOCK_STATE: "clock:state",
               IPC_EVENT_EPOCH_DUE: "epoch:due",
-              sendClockSettings: async (cycleSeconds, stopped) => {
-                sent.push({ cycleSeconds, stopped });
+              sendClockSettings: async (cycleSeconds, stopped, holdNoon) => {
+                sent.push({ cycleSeconds, stopped, holdNoon });
                 // Unity の応答を模擬し、送信時点の購読者へ即座に clock:state を返す。
                 const listeners = [...(activeListeners.get("clock:state") ?? [])];
                 for (const entry of listeners) {
@@ -330,9 +330,9 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       const container = dom.window.document.createElement("div");
       const root = createRoot(container);
 
-      // プレイモードごとの既定の停止状態。遊ぶモードは進め、作る・見せるモードは止めて始める。
+      // プレイモードごとの既定の停止状態。通常モードだけ進めて始める。
       assert.equal(exports.defaultStoppedForPlayMode(0), false);
-      assert.equal(exports.defaultStoppedForPlayMode(2), false);
+      assert.equal(exports.defaultStoppedForPlayMode(2), true);
       assert.equal(exports.defaultStoppedForPlayMode(1), true);
       assert.equal(exports.defaultStoppedForPlayMode(3), true);
 
@@ -354,7 +354,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       // clock:state / epoch:due の登録完了後に graphic-reconnected 購読を経て 1 回だけ stopped: false を送る。
       await drainListens((ev) => ev === "clock:state" || ev === "epoch:due");
       await drainListens((ev) => ev === "graphic-reconnected");
-      assert.deepEqual(sent, [{ cycleSeconds: 600, stopped: false }], `strict=${strict}: single running clock:set`);
+      assert.deepEqual(sent, [{ cycleSeconds: 600, stopped: false, holdNoon: false }], `strict=${strict}: single running clock:set`);
       assert.equal(latest.stopped, false);
       assert.equal(latest.clock?.running, true);
       assert.equal(latest.clock?.remainingSeconds, 600);
@@ -380,7 +380,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       assert.deepEqual(sent, []);
       await drainListens((ev) => ev === "clock:state" || ev === "epoch:due");
       await drainListens((ev) => ev === "graphic-reconnected");
-      assert.deepEqual(sent, [{ cycleSeconds: 600, stopped: false }]);
+      assert.deepEqual(sent, [{ cycleSeconds: 600, stopped: false, holdNoon: false }]);
       assert.equal(latest.clock?.running, true);
 
       // 4. シナリオ作成モードへ切り替えると既定の stopped: true を 1 回だけ送る。
@@ -390,9 +390,20 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
         await flush();
       });
       await drainListens();
-      assert.deepEqual(sent, [{ cycleSeconds: 600, stopped: true }]);
+      assert.deepEqual(sent, [{ cycleSeconds: 600, stopped: true, holdNoon: false }]);
       assert.equal(latest.stopped, true);
       assert.equal(latest.clock?.running, false);
+
+      // 5. チュートリアルは止めたまま正午に置く。
+      sent.length = 0;
+      await React.act(async () => {
+        root.render(wrap({ visible: true, playMode: 2, blocked: false, onDue: () => {} }));
+        await flush();
+      });
+      await drainListens();
+      assert.deepEqual(sent, [{ cycleSeconds: 600, stopped: true, holdNoon: true }]);
+      assert.equal(latest.stopped, true);
+      assert.equal(latest.holdNoon, true);
 
       await React.act(async () => {
         root.unmount();

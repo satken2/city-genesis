@@ -33,6 +33,7 @@
  *   stop/resume time (outlined in yellow while stopped), with a small start-now button beside it of the same height
  *   (opens the confirmation as before, where several epochs can be chosen).
  *   An epoch started by the countdown goes through the same checks as start now, and stops time when it cannot run.
+ *   チュートリアルでは時間を止めたまま正午に置き、止める・進めるは切り替えられない(開始だけで進む)。
  *   進行中に残り1分を切ると警告アイコンと同じ赤点滅を始め、残り10秒を切ると1秒ごとに短い電子音を鳴らす。
  * - Epoch execution: from start until the simulation returns, an overlay covering the whole panel shows the core's
  *   progress (`epoch:progress_visible` from Rust). Afterwards the panel stays dimmed through the sunset until the
@@ -377,7 +378,7 @@ export function Cockpit() {
       .catch(console.error);
   }, [apiBaseUrl, i18n.language, notifyPopulationLimit, t]);
 
-  const { clock, stopped, sfxVolume, toggleStopped } = useEpochClock({
+  const { clock, stopped, holdNoon, sfxVolume, toggleStopped } = useEpochClock({
     visible,
     playMode,
     blocked: isLocked,
@@ -501,6 +502,7 @@ export function Cockpit() {
             clock={clock}
             stopped={stopped}
             disabled={isLocked}
+            fixed={holdNoon}
             executing={epochExecuting}
             sfxVolume={sfxVolume}
             title={`${t("taskbar.epochRemaining")} — ${t(stopped ? "taskbar.epochResume" : "taskbar.epochStop")}`}

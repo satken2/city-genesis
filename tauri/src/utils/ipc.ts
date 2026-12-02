@@ -22,9 +22,14 @@ export type ClockState = { remaining_seconds: number; running: boolean };
 export const IPC_EVENT_CLOCK_STATE = "clock:state";
 /** 周期が正午に着き、編集中でもないとき Unity が1回送る。UI は開始ボタンと同じ手順でエポックを始める。 */
 export const IPC_EVENT_EPOCH_DUE = "epoch:due";
-/** 周期の長さと時間を止めているかを Unity の時計へ渡す。変わったときと Unity の再起動時だけ送る。Unity は clock:state で応える。 */
-export async function sendClockSettings(cycleSeconds: number, stopped: boolean): Promise<void> {
-  await invoke("send_window_action", { windowType: "cockpit", entity: null, action: "clock:set", params: { cycle_seconds: cycleSeconds, stopped } });
+/**
+ * 周期の長さ・時間を止めているか・太陽を正午に置くか(holdNoon、時間を止めたまま)を Unity の時計へ渡す。
+ * 変わったときと Unity の再起動時だけ送る。Unity は clock:state で応える。
+ */
+export async function sendClockSettings(cycleSeconds: number, stopped: boolean, holdNoon: boolean): Promise<void> {
+  await invoke("send_window_action", {
+    windowType: "cockpit", entity: null, action: "clock:set", params: { cycle_seconds: cycleSeconds, stopped, hold_noon: holdNoon },
+  });
 }
 /** appearances: the variant's appearance numbers, ascending, in the open city's pack or standard assets (standard itself is not listed). */
 export type PathAppearances = { variant: number; appearances: number[] };

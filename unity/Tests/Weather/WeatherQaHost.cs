@@ -17,11 +17,11 @@ public class IpcClient : MonoBehaviour
     public bool EpochExecuting;
     public int EpochCount = 1;
     public void Prepare(string id, int count) { EpochExecuting = true; EpochCount = count; OnEpochPrepare?.Invoke(id); }
-    public event Action<float, bool> OnClockSet;
+    public event Action<float, bool, bool> OnClockSet;
     public int ClockStates, Dues;
     public float ClockRemaining;
     public bool ClockRunning;
-    public void SetClock(float cycleSeconds, bool stopped) => OnClockSet?.Invoke(cycleSeconds, stopped);
+    public void SetClock(float cycleSeconds, bool stopped, bool holdNoon = false) => OnClockSet?.Invoke(cycleSeconds, stopped, holdNoon);
     public void EmitClockState(float remainingSeconds, bool running) { ClockStates++; ClockRemaining = remainingSeconds; ClockRunning = running; }
     public void EmitEpochDue() => Dues++;
     public string DarkenedId;
@@ -263,6 +263,20 @@ public sealed class WeatherQaHost : MonoBehaviour
         Check(clock.Advance(0f, false), "early close waits for sunset before dawn");
         clock.StartMorning();
         Check(!clock.IsPresenting && clock.FadeAlpha == 0f, "session reset clears blackout and pending dawn");
+        var noon = new WeatherClock { HoldNoon = true };
+        noon.Advance(1f, false);
+        Check(noon.AtNoon && noon.Phase == WeatherClock.NoonPhase && !noon.Running && noon.RemainingSeconds == 0f, "a noon hold rests the day at noon");
+        noon.BeginExecution(1);
+        noon.Advance(WeatherClock.DefaultEpochSeconds, true);
+        Check(noon.Phase == WeatherClock.EveningPhase, "a noon hold still lowers the sun during an epoch");
+        noon.BeginNight();
+        noon.Advance(WeatherClock.DuskSeconds, true);
+        noon.RequestDawn();
+        noon.Advance(0f, false);
+        noon.Advance(WeatherClock.FadeSeconds + WeatherClock.SunriseSeconds * 0.5f, false);
+        Check(noon.Phase > WeatherClock.MorningPhase && noon.Phase < WeatherClock.NoonPhase, "the sunrise climbs toward noon");
+        noon.Advance(WeatherClock.SunriseSeconds, false);
+        Check(noon.Current == WeatherClock.Stage.Day && noon.Phase == WeatherClock.NoonPhase, "a noon hold returns to noon after the presentation");
 
         // WeatherController and IPC
         var ipc = new GameObject("IPC").AddComponent<IpcClient>();
@@ -309,7 +323,12 @@ public sealed class WeatherQaHost : MonoBehaviour
         controller.Clock.StartMorning();
         yield return Frames(2);
         Check(ipc.ClockRunning && Mathf.Abs(ipc.ClockRemaining - 120f) < 0.5f, "a new cycle sends the full countdown");
+        ipc.SetClock(120f, true, true);
+        yield return Frames(2);
+        Check(controller.Clock.Phase == WeatherClock.NoonPhase && ipc.Dues == 2 && !ipc.ClockRunning && ipc.ClockRemaining == 0f,
+            "the tutorial's noon hold rests the day at noon without becoming due");
         ipc.SetClock(WeatherClock.DefaultCycleSeconds, true);
+        controller.Clock.StartMorning();
         int reads = ApiClient.Reads;
         ipc.Reload();
         yield return Frames(4);

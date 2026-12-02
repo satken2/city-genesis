@@ -290,6 +290,24 @@
             "mode": "observe"
           },
           "until": {
+            "type": "page",
+            "id": "cockpit.notificationActions"
+          }
+        },
+        {
+          "id": "epochClock",
+          "textKey": "tutorial.controls.step2.epochClock",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": [
+              "hud.epochClock"
+            ]
+          },
+          "world": {
+            "mode": "observe"
+          },
+          "until": {
             "type": "ack"
           }
         }
