@@ -9,6 +9,7 @@ using NetTopologySuite.Geometries;
 /// For ports on coastal parcels (PARCEL_SHORE). Determine the water edge (ship docking line) and landward yard (cargo-handling ground);
 /// place handling cranes (port_crane) at the water edge, facility modules (port_building: gate/buildings) at parcel edge 0 (road side),
 /// and port-specific yard cargo between them (stacked port_container or individual ground-level port_cargo).
+/// Ports whose own folder has the road material part (site_asphalt) also get in-site roads from the gate to the water edge.
 /// <see cref="PortLayout"/> determines placement.
 ///
 /// Two methods determine water edge/yard; subsequent placement rules are identical.
@@ -157,9 +158,11 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
         Bounds? roofpropBounds = PortLayout.GetModelBounds(roofpropModel);
         Vector2[] roofpropRect = roofpropBounds.HasValue ? PortLayout.RotatedRect(roofpropAt, roofpropRotation, roofpropBounds.Value) : null;
 
+        List<BuildingRoadOpening> roadOpenings = LayoutPart(prefix, PortLayout.ROAD_PART, variantNumber) != null
+            ? BuildingRoadAccess.ReadModel(moduleModel, Quaternion.identity) : null;
         PortLayout.Plan plan = PortLayout.Create(footprint, yard, waterlines,
             PortLayout.GetModelBounds(moduleModel), PortLayout.GetModelBounds(craneModel), roofpropRect,
-            cargoSpec, buildingData.visual_variant2);
+            cargoSpec, buildingData.visual_variant2, roadOpenings);
 
         // 3. Facility modules (gates/buildings). Rest at parcel edge-0 midpoint ground (at least sea level+2m).
         if (plan.Module != null)
@@ -206,6 +209,9 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
                 AppendContainers(plan.Stacks, cargoParts, variantNumber, Ground, combineInstances, materials, temporaryMeshes);
             }
         }
+
+        // 6'. In-site roads and their dashes, on the yard ground.
+        AppendRoads(plan.Roads, prefix, variantNumber, centerPointWorld, yardFloorLocalY, combineInstances, materials, temporaryMeshes);
 
         UnityLog.If(LocalConstants.UNITY_LOG_BUILDING,
             $"[PortBMB] agent={buildingData.agent_id} prefix={prefix} lod={BuildingMeshUtils.CurrentDrawLod} 水際{waterlines.Count} " +
@@ -470,6 +476,55 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
                 AppendInstance(meshes[color], meshMaterials[color], Matrix4x4.TRS(position, rotation, Vector3.one),
                     combineInstances, materials);
             }
+        }
+    }
+
+    /// <summary>
+    /// Draw in-site road surfaces, one mesh per material part of the port's own folder (surfaces of a missing part are skipped).
+    /// They follow the terrain like the ground panel and, on a natural-coast slab, never sink below its top (yardFloorLocalY).
+    /// </summary>
+    private static void AppendRoads(List<OpenSpaceLayout.Surface> roads, string prefix, int variantNumber, Vector3 centerPointWorld,
+        float yardFloorLocalY, List<CombineInstance> combineInstances, List<Material> materials, List<Mesh> temporaryMeshes)
+    {
+        var groups = new Dictionary<string, (List<Vector2> points, List<int> triangles, float lift)>();
+        foreach (OpenSpaceLayout.Surface surface in roads)
+        {
+            if (!groups.TryGetValue(surface.Material, out var group))
+            {
+                group = (new List<Vector2>(), new List<int>(), surface.Lift);
+                groups.Add(surface.Material, group);
+            }
+            OpenSpaceBuildingMeshBuilder.Triangulate(surface, out List<Vector2> points, out List<int> triangles);
+            int offset = group.points.Count;
+            group.points.AddRange(points);
+            foreach (int index in triangles)
+            {
+                group.triangles.Add(offset + index);
+            }
+        }
+        foreach (KeyValuePair<string, (List<Vector2> points, List<int> triangles, float lift)> pair in groups)
+        {
+            GameObject part = LayoutPart(prefix, pair.Key, variantNumber);
+            Material[] partMaterials = part != null ? BuildingMeshUtils.GetModuleMaterials(part) : null;
+            if (partMaterials == null || partMaterials.Length == 0 || partMaterials[0] == null)
+            {
+                continue;
+            }
+            Mesh mesh = OpenSpaceBuildingMeshBuilder.TriangleSurfaceMesh(pair.Value.points, pair.Value.triangles, centerPointWorld, true, pair.Value.lift);
+            if (mesh == null)
+            {
+                continue;
+            }
+            float floor = yardFloorLocalY + pair.Value.lift;
+            Vector3[] vertices = mesh.vertices;
+            for (int i = 0; i < vertices.Length; i++)
+            {
+                vertices[i].y = Mathf.Max(vertices[i].y, floor);
+            }
+            mesh.vertices = vertices;
+            mesh.RecalculateBounds();
+            temporaryMeshes.Add(mesh);
+            AppendInstance(mesh, partMaterials, Matrix4x4.identity, combineInstances, materials);
         }
     }
 

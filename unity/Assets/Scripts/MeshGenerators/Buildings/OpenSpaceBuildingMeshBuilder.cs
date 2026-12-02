@@ -585,7 +585,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         var outer=Oriented(polygon,true);
         return TriangleSurfaceMesh(new List<Vector2>(outer),BuildingMeshBuilder.TriangulateOrFan(outer),center,terrain,lift);
     }
-    static Mesh TriangleSurfaceMesh(List<Vector2> points,List<int> triangles,Vector3 center,bool terrain,float lift)
+    /// <summary>Surface from plan triangles, lifted above the ground. Also used for in-site roads of ports.</summary>
+    public static Mesh TriangleSurfaceMesh(List<Vector2> points,List<int> triangles,Vector3 center,bool terrain,float lift)
     {
         if(triangles.Count<3)return null;
         if(terrain)

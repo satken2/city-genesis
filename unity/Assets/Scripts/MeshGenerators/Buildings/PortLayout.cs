@@ -5,8 +5,8 @@ using UnityEngine;
 
 /// <summary>
 /// Landward port (MODEL_PORT) placement plan. Pure data determining facility modules (port_building),
-/// handling cranes (port_crane), and yard cargo (stacked port_container or individual ground port_cargo)
-/// from water edge, yard, and parcel edge 0 (road side).
+/// handling cranes (port_crane), yard cargo (stacked port_container or individual ground port_cargo),
+/// and in-site roads from water edge, yard, and parcel edge 0 (road side).
 ///
 /// All coordinates use local XZ relative to center_point. Placement depends only on standard-model dimensions and input geometry,
 /// remaining unchanged across rendering LODs (close-up switching does not shift buildings/cargo).
@@ -33,6 +33,24 @@ public static class PortLayout
 
     /// <summary>Yard-edge cargo setback (m).</summary>
     public const float YARD_MARGIN = 1.5f;
+
+    /// <summary>Material parts of in-site roads and their center dashes. Only ports whose own folder has the road part get roads.</summary>
+    public const string ROAD_PART = "site_asphalt";
+    public const string MARKING_PART = "site_marking";
+
+    /// <summary>Corner radius (m) where the road from the gate meets the handling roadways.</summary>
+    public const float ROAD_RADIUS = 6f;
+
+    // Height above the ground panel (m). The panel follows terrain within twice ModularBodyBuilder.GROUND_PANEL_TOLERANCE
+    // while roads follow it exactly, so roads rise more than that.
+    private const float ROAD_LIFT = 0.03f;
+    private const float MARKING_LIFT = 0.04f;
+
+    // Center dashes continue the facility module's own: authored from DASH_START inside the gate, DASH_LENGTH long, DASH_GAP apart.
+    private const float DASH_START = 1.5f;
+    private const float DASH_LENGTH = 3f;
+    private const float DASH_GAP = 3f;
+    private const float DASH_WIDTH = 0.15f;
 
     /// <summary>20ft ISO container length/width/height (m). Author port_container to these dimensions.</summary>
     public const float CONTAINER_LENGTH = 6.06f;
@@ -146,6 +164,7 @@ public static class PortLayout
         public readonly List<Crane> Cranes = new List<Crane>();
         public readonly List<Stack> Stacks = new List<Stack>();
         public CargoSpec Cargo;     // Stacks layout (irrelevant when Stacks is empty).
+        public readonly List<OpenSpaceLayout.Surface> Roads = new List<OpenSpaceLayout.Surface>();  // In-site roads and their dashes, flush with the yard.
     }
 
     /// <summary>
@@ -155,9 +174,12 @@ public static class PortLayout
     /// moduleBounds/craneBounds are standard-model local bounds (null if part absent).
     /// obstacle is an additional cargo-exclusion polygon such as a rooftop prop (null if absent).
     /// Place cargo only when provided and the port has at least one crane (fills handling space between cranes/buildings).
+    /// roadOpenings are the module's road openings in model coordinates (<see cref="BuildingRoadAccess.ReadModel"/> unrotated)
+    /// for ports with in-site roads; null lays none.
     /// </summary>
     public static Plan Create(Vector2[] footprint, Vector2[] yard, IReadOnlyList<Waterline> waterlines,
-        Bounds? moduleBounds, Bounds? craneBounds, Vector2[] obstacle, CargoSpec? cargo, float visualVariant2)
+        Bounds? moduleBounds, Bounds? craneBounds, Vector2[] obstacle, CargoSpec? cargo, float visualVariant2,
+        IReadOnlyList<BuildingRoadOpening> roadOpenings = null)
     {
         var plan = new Plan();
         if (footprint == null || footprint.Length < 3)
@@ -172,12 +194,18 @@ public static class PortLayout
         {
             PlaceCranes(plan, waterlines, craneBounds.Value);
         }
-        if (cargo.HasValue && plan.Cranes.Count > 0 && yard != null && yard.Length >= 3)
+        float craneDepth = craneBounds.HasValue ? Mathf.Max(0f, -craneBounds.Value.min.z) : 0f;
+        bool hasYard = yard != null && yard.Length >= 3;
+        Geometry road = null;
+        if (roadOpenings != null && plan.Module != null && hasYard)
+        {
+            road = PlaceRoads(plan, roadOpenings, yard, waterlines, craneDepth, moduleBounds.Value.size.x);
+        }
+        if (cargo.HasValue && plan.Cranes.Count > 0 && hasYard)
         {
             uint seed = (uint)Mathf.RoundToInt(Mathf.Clamp01(visualVariant2) * 1000000f);
-            float craneDepth = craneBounds.HasValue ? Mathf.Max(0f, -craneBounds.Value.min.z) : 0f;
             plan.Cargo = cargo.Value;
-            PlaceCargo(plan, cargo.Value, yard, waterlines, craneDepth, obstacle, seed);
+            PlaceCargo(plan, cargo.Value, yard, waterlines, craneDepth, obstacle, road, seed);
         }
         return plan;
     }
@@ -281,10 +309,11 @@ public static class PortLayout
     /// - Crane strips at each water edge (water edge to crane landward end + <see cref="APRON_LANE"/>).
     /// - <see cref="FACILITY_CLEARANCE"/> around facility modules/additional obstacles.
     /// - Internal road extending inward from the gate with width <see cref="DRIVE_WIDTH"/>.
+    /// - The in-site road area (null if the port lays none), whose rounded junctions reach beyond the strips above.
     /// Slot grid indices and seed determine occupancy/tiers, independent of other slots and enumeration order.
     /// </summary>
     private static void PlaceCargo(Plan plan, CargoSpec spec, Vector2[] yard, IReadOnlyList<Waterline> waterlines,
-        float craneDepth, Vector2[] obstacle, uint seed)
+        float craneDepth, Vector2[] obstacle, Geometry road, uint seed)
     {
         try
         {
@@ -339,6 +368,10 @@ public static class PortLayout
             if (obstacle != null && obstacle.Length >= 3)
             {
                 blocked.Add(ToPolygon(gf, obstacle).Buffer(FACILITY_CLEARANCE));
+            }
+            if (road != null)
+            {
+                blocked.Add(road);
             }
             IPreparedGeometry blockedAll = PreparedGeometryFactory.Prepare(gf.BuildGeometry(blocked).Union());
 
@@ -407,6 +440,123 @@ public static class PortLayout
             Debug.LogWarning($"[PortLayout] ヤードの荷の配置に失敗しました: {ex.Message}。荷を置きません。");
             plan.Stacks.Clear();
         }
+    }
+
+    /// <summary>
+    /// Lay in-site roads over the ground cargo already keeps clear: from each road opening straight in across the yard,
+    /// as wide as the opening, and along each water edge the handling roadway (<see cref="APRON_LANE"/>) behind the cranes.
+    /// Round the corners where they meet by <see cref="ROAD_RADIUS"/>; leave the strip under the cranes as quay.
+    /// Center dashes run along each road from the gate, starting behind the module (moduleDepth), which carries its own,
+    /// and stopping short of the rounded junctions. Return the road area (null if none).
+    /// </summary>
+    private static Geometry PlaceRoads(Plan plan, IReadOnlyList<BuildingRoadOpening> openings, Vector2[] yard,
+        IReadOnlyList<Waterline> waterlines, float craneDepth, float moduleDepth)
+    {
+        try
+        {
+            var gf = new GeometryFactory();
+            Geometry yardGeom = ToPolygon(gf, yard);
+            if (!yardGeom.IsValid)
+            {
+                yardGeom = yardGeom.Buffer(0);
+            }
+            Envelope env = yardGeom.EnvelopeInternal;
+            float reach = (float)(env.Width + env.Height);
+
+            var roads = new List<Geometry>();
+            var spines = new List<(Vector2 start, Vector2 inward)>();
+            foreach (BuildingRoadOpening opening in openings)
+            {
+                Vector2 a = plan.Module.Position + BuildingRoadAccess.XZ(plan.Module.Rotation * opening.A);
+                Vector2 b = plan.Module.Position + BuildingRoadAccess.XZ(plan.Module.Rotation * opening.B);
+                Vector2 inward = -BuildingRoadAccess.XZ(plan.Module.Rotation * opening.Outward).normalized;
+                roads.Add(ToPolygon(gf, new[] { a, b, b + inward * reach, a + inward * reach }));
+                spines.Add(((a + b) * 0.5f, inward));
+            }
+            if (roads.Count == 0)
+            {
+                return null;
+            }
+            var lanes = new List<Geometry>();
+            var quays = new List<Geometry>();
+            if (waterlines != null)
+            {
+                foreach (Waterline w in waterlines)
+                {
+                    Vector2 inward = -w.Normal.normalized;
+                    Vector2 near = inward * craneDepth, far = inward * (craneDepth + APRON_LANE);
+                    lanes.Add(ToPolygon(gf, new[] { w.P + near, w.Q + near, w.Q + far, w.P + far }));
+                    if (craneDepth > 0f)
+                    {
+                        quays.Add(ToPolygon(gf, new[] { w.P, w.Q, w.Q + near, w.P + near }));
+                    }
+                }
+            }
+            roads.AddRange(lanes);
+
+            // Dilating and eroding rounds the inside corners where roads meet.
+            Geometry road = gf.BuildGeometry(roads).Union().Buffer(ROAD_RADIUS).Buffer(-ROAD_RADIUS).Intersection(yardGeom);
+            if (quays.Count > 0)
+            {
+                road = road.Difference(gf.BuildGeometry(quays).Union());
+            }
+            Geometry junctions = lanes.Count > 0 ? gf.BuildGeometry(lanes).Union().Buffer(ROAD_RADIUS) : null;
+            AddSurfaces(plan, road, ROAD_PART, ROAD_LIFT);
+
+            IPreparedGeometry within = PreparedGeometryFactory.Prepare(road);
+            float pitch = DASH_LENGTH + DASH_GAP;
+            foreach ((Vector2 start, Vector2 inward) in spines)
+            {
+                Vector2 side = new Vector2(-inward.y, inward.x) * (DASH_WIDTH * 0.5f);
+                int first = Mathf.Max(0, Mathf.CeilToInt((moduleDepth - DASH_START) / pitch));
+                for (float t = DASH_START + first * pitch; t + DASH_LENGTH < reach; t += pitch)
+                {
+                    Vector2 p = start + inward * t, q = p + inward * DASH_LENGTH;
+                    Geometry dash = ToPolygon(gf, new[] { p - side, q - side, q + side, p + side });
+                    if (within.Contains(dash) && (junctions == null || !junctions.Intersects(dash)))
+                    {
+                        AddSurfaces(plan, dash, MARKING_PART, MARKING_LIFT);
+                    }
+                }
+            }
+            return road;
+        }
+        catch (System.Exception ex)
+        {
+            Debug.LogWarning($"[PortLayout] Failed to lay in-site roads: {ex.Message}. Laying none.");
+            plan.Roads.Clear();
+            return null;
+        }
+    }
+
+    /// <summary>Add each polygon of a geometry (with its holes) to the plan's roads.</summary>
+    private static void AddSurfaces(Plan plan, Geometry geometry, string material, float lift)
+    {
+        for (int i = 0; i < geometry.NumGeometries; i++)
+        {
+            if (!(geometry.GetGeometryN(i) is Polygon polygon) || polygon.Area < 0.02)
+            {
+                continue;
+            }
+            Vector2[][] holes = polygon.NumInteriorRings > 0 ? new Vector2[polygon.NumInteriorRings][] : null;
+            for (int h = 0; h < polygon.NumInteriorRings; h++)
+            {
+                holes[h] = ToRing(polygon.GetInteriorRingN(h));
+            }
+            plan.Roads.Add(new OpenSpaceLayout.Surface { Material = material, Polygon = ToRing(polygon.ExteriorRing), Holes = holes, Lift = lift });
+        }
+    }
+
+    /// <summary>Ring vertices without the closing duplicate.</summary>
+    private static Vector2[] ToRing(LineString ring)
+    {
+        Coordinate[] coords = ring.Coordinates;
+        var points = new Vector2[coords.Length - 1];
+        for (int i = 0; i < points.Length; i++)
+        {
+            points[i] = new Vector2((float)coords[i].X, (float)coords[i].Y);
+        }
+        return points;
     }
 
     /// <summary>Color index (0–count−1) of pile tier t (0=bottom).</summary>
