@@ -1117,6 +1117,7 @@ export function ParcelCreationPanel({ apiBaseUrl }: ParcelCreationPanelProps) {
             disabled={!canConfirm}
             type="button"
             data-guide="parcel.confirm"
+            data-enter-confirm
             onClick={() => void handleConfirm()}
           >
             {t("parcel_creation.confirm")}

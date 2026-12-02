@@ -1547,6 +1547,9 @@ export const IPC_EVENT_EDIT_PARCEL_UPDATE_SHAPE = "edit_parcel:update_shape";
 /** An object was selected in the 3D view. */
 export const IPC_EVENT_WORLD_SELECT_OBJECT = "world:select_object";
 
+/** Unity にフォーカスがあるときに押された Enter(Unity → UI)。ペイロードなし。 */
+export const IPC_EVENT_WORLD_CONFIRM_KEY = "world:confirm_key";
+
 /** Grid angle changed through two-point selection. */
 export const IPC_EVENT_VIEW_GRID_ANGLE_CHANGED = "view:grid_angle_changed";
 

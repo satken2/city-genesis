@@ -270,6 +270,10 @@ public class InputHandler : MonoBehaviour
             return;
         }
 
+        // Keys typed into the UI panels can reach Unity as well, so forward Enter only while Unity has focus
+        // (otherwise one press would confirm twice).
+        if (Application.isFocused && InputUtil.WorldEnterWasPressed) IpcClient.Instance?.EmitConfirmKey();
+
         // Stop processing clicks over UI.
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
         {

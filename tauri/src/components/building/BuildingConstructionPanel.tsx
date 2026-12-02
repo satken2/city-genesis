@@ -2177,6 +2177,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
               }
               type="button"
               data-guide="building.confirm"
+              data-enter-confirm
               onClick={async () => {
                 if (requiresAcquisition) {
                   // Placements requiring automatic private-parcel acquisition show confirmation before committing.

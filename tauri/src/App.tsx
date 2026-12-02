@@ -9,6 +9,10 @@ import "./App.css";
 import closeIcon from "./assets/images/ui/close.png";
 import type { QueryState, QuestNotification, WindowContext, WindowDefinition } from "./types";
 import { buildApiUrl } from "./utils/api";
+import { IPC_EVENT_WORLD_CONFIRM_KEY } from "./utils/ipc";
+
+/** 文字を打つ欄。ここでの Enter は欄の値を決める操作なので、確定ボタンには回さない。 */
+const TEXT_ENTRY_SELECTOR = "textarea, input:not([type=checkbox], [type=radio], [type=range], [type=color])";
 
 /**
  * Lazy imports for popup panels. These panels have heavy dependencies (recharts, three.js, etc.) and only one
@@ -287,6 +291,34 @@ function App() {
     window.addEventListener("keydown", onKeyDown, true);
     return () => window.removeEventListener("keydown", onKeyDown, true);
   }, [windowKind, context, closeWindow]);
+
+  // data-enter-confirm を付けた確定ボタンは、このウィンドウと Unity のどちらにフォーカスがあっても Enter で押せる。
+  // click() を通すので、押せない条件やチュートリアルの操作制限はマウスで押したときと同じに効く。
+  useEffect(() => {
+    if (windowKind !== "popup") return;
+    const confirmButton = () => document.querySelector<HTMLButtonElement>("[data-enter-confirm]");
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Enter" || event.isComposing || event.altKey || event.ctrlKey || event.shiftKey || event.metaKey) return;
+      if (event.target instanceof Element && event.target.closest(TEXT_ENTRY_SELECTOR)) return;
+      const button = confirmButton();
+      if (!button) return;
+      // フォーカスが残ったほかのボタン(バリアントカードなど)を Enter で押し直さない。
+      event.preventDefault();
+      if (!event.repeat) button.click();
+    };
+    window.addEventListener("keydown", onKeyDown, true);
+    // 閉じても破棄されずに隠れているウィンドウでは押さない。
+    let disposed = false;
+    let unlisten: (() => void) | undefined;
+    void appWindow.listen(IPC_EVENT_WORLD_CONFIRM_KEY, async () => {
+      if (confirmButton() && await appWindow.isVisible()) confirmButton()?.click();
+    }).then(fn => { if (disposed) fn(); else unlisten = fn; });
+    return () => {
+      disposed = true;
+      window.removeEventListener("keydown", onKeyDown, true);
+      unlisten?.();
+    };
+  }, [windowKind, appWindow]);
 
   async function startWindowDrag(event: ReactMouseEvent<HTMLElement>) {
     if (event.button !== 0) {

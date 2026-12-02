@@ -114,6 +114,12 @@ button:hover {
   background: rgba(255, 255, 255, 0.14);
 }
 
+/* Enter でも押せる確定ボタン(App.tsx)。キーの記号なので右から左に書く言語でも反転しない。 */
+[data-enter-confirm]::after {
+  content: "↵";
+  margin-inline-start: 0.4em;
+}
+
 /* =========================================================================
  * Scrollbars shared by all windows. WebView2 (Chromium/Edge) defaults to overlay scrollbars, which can hide and
  * block values, buttons, or inputs at a panel's right edge. Defining ::-webkit-scrollbar switches elements to

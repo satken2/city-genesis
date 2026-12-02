@@ -464,6 +464,7 @@ export function PropPlacementPanel({ apiBaseUrl, onClose }: PropPlacementPanelPr
               className="pc-btn pc-btn-confirm"
               disabled={!canConfirm || isConfirming}
               type="button"
+              data-enter-confirm
               onClick={handleConfirm}
             >
               {isConfirming ? t("prop_placement.confirming") : t("prop_placement.confirm")}

@@ -104,6 +104,7 @@ const BROADCAST_EVENTS = new Set([
   "edit_path:select_merge_target",
   "edit_road:toggle_path",
   "edit_road:ended",
+  "world:confirm_key",
   "edit_path:select_split_point",
   "edit_building:select_parcel",
   "edit_building:placement_state",

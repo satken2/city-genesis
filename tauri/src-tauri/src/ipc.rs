@@ -536,6 +536,10 @@ pub fn handle_incoming_message(
             // then refetch roads. Unity refetches its own road list, so do not echo world:refresh_roads.
             let _ = app.emit("roads:changed", envelope.payload);
         }
+        "world:confirm_key" => {
+            // 3D上で押された Enter。Enter で押す確定ボタンを持つ表示中のパネルが、そのボタンを押す(App.tsx)。
+            let _ = app.emit("world:confirm_key", envelope.payload);
+        }
         "edit_path:select_split_point" => {
             // Forward the point selected in path split-point selection mode to the path detail panel. The
             // panel fetches a split preview (dry_run), displays both resulting lengths, and waits for confirmation.

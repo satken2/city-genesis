@@ -1236,6 +1236,15 @@ public class IpcClient : MonoBehaviour
     }
 
     /// <summary>
+    /// Sends world:confirm_key when Enter is pressed in the 3D view. Confirmation belongs to the panel,
+    /// so Unity only reports the key and the visible panel presses its confirm button.
+    /// </summary>
+    public void EmitConfirmKey()
+    {
+        SendEnvelope("world:confirm_key", new Dictionary<string, object>());
+    }
+
+    /// <summary>
     /// Sends edit_path:update_shape.
     /// waypointControls contains each intermediate anchor's (selected_points excluding both ends)
     /// Bezier controls {control_in, control_out} ([x, relative height, z]; null if unset).

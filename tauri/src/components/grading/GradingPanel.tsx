@@ -295,6 +295,7 @@ export function GradingPanel({ apiBaseUrl, onClose }: GradingPanelProps) {
             className="grading-btn grading-btn-confirm"
             type="button"
             disabled={!canConfirm}
+            data-enter-confirm
             onClick={() => void handleConfirm()}
           >
             {isConfirming ? t("grading.confirming") : t("grading.confirm")}

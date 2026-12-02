@@ -262,6 +262,7 @@ export function ResourceConstructionPanel({ apiBaseUrl, onClose }: ResourceConst
               className="pc-btn pc-btn-confirm"
               disabled={polygon.length < 3 || isConfirming}
               type="button"
+              data-enter-confirm
               onClick={handleConfirm}
             >
               {isConfirming ? t("resource_construction.confirming") : t("resource_construction.confirm")}

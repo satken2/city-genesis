@@ -26,6 +26,12 @@ public static class InputUtil
     public static bool WorldEscapeWasPressed =>
         KeyWasPressedThisFrame(Key.Escape) && !(CameraController.Instance != null && CameraController.Instance.BlocksWorldInput);
 
+    // Enter for pressing the open panel's confirm button. Alt+Enter is Unity's fullscreen toggle, so modified presses do not count.
+    public static bool WorldEnterWasPressed =>
+        (KeyWasPressedThisFrame(Key.Enter) || KeyWasPressedThisFrame(Key.NumpadEnter))
+        && !KeyPressed(Key.LeftAlt) && !KeyPressed(Key.RightAlt) && !KeyPressed(Key.LeftCtrl) && !KeyPressed(Key.RightCtrl)
+        && !KeyPressed(Key.LeftShift) && !KeyPressed(Key.RightShift);
+
     public static bool LeftMouseWasPressedThisFrame =>
         !IsBlocked && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
 

@@ -464,6 +464,7 @@ export function TransitCreationPanel({
               className="bc-btn bc-btn-confirm"
               type="button"
               data-guide="transit.confirm"
+              data-enter-confirm
               disabled={isSaving || confirmBlockedReason !== null}
               onClick={() => void handleConfirm()}
             >

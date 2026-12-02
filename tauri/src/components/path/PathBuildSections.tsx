@@ -333,6 +333,7 @@ export function PathBuildSections({
             <button
               className="pc-btn pc-btn-confirm"
               data-guide="path.confirm"
+              data-enter-confirm
               // Block confirmation for insufficient funds (estimated total > available funds) and alignment violations (tight curves/steep grades).
               // The backend rejects these using the same criteria (INSUFFICIENT_FUNDS / CREATEPATH_CURVE_TOO_TIGHT / CREATEPATH_GRADE_TOO_STEEP).
               disabled={
