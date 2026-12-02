@@ -19,9 +19,13 @@ impl Phase {
         }
     }
 
+    /// スキップは次の景色の描画を待っている間も受け付ける。
     fn advance(self, from: u8, skip: bool) -> Option<Self> {
-        if self != Self::Scene(from) { return None; }
-        Some(if skip || from == 3 { Self::Ending } else { Self::Scene(from + 1) })
+        match self {
+            Self::Scene(_) if skip => Some(Self::Ending),
+            Self::Scene(current) if current == from => Some(if from == 3 { Self::Ending } else { Self::Scene(from + 1) }),
+            _ => None,
+        }
     }
 }
 
@@ -109,15 +113,16 @@ pub fn get_opening_stage(state: tauri::State<'_, SharedState>) -> Option<i64> {
 
 #[tauri::command]
 pub fn advance_opening(state: tauri::State<'_, SharedState>, stage: u8, skip: bool) -> Result<(), String> {
-    let next = {
+    let (previous, next) = {
         let mut guard = state.lock();
-        let Some(next) = guard.opening.advance(stage, skip) else { return Ok(()) };
+        let previous = guard.opening;
+        let Some(next) = previous.advance(stage, skip) else { return Ok(()) };
         guard.opening = next;
-        next
+        (previous, next)
     };
     if let Err(error) = send_stage(state.inner(), next) {
         let mut guard = state.lock();
-        if guard.opening == next { guard.opening = Phase::Scene(stage); }
+        if guard.opening == next { guard.opening = previous; }
         return Err(error);
     }
     Ok(())
@@ -149,6 +154,8 @@ mod tests {
         assert_eq!(Phase::Scene(2).advance(2, false), Some(Phase::Scene(3)));
         assert_eq!(Phase::Scene(3).advance(3, false), Some(Phase::Ending));
         assert_eq!(Phase::Scene(0).advance(0, true), Some(Phase::Ending));
+        assert_eq!(Phase::Scene(1).advance(0, true), Some(Phase::Ending));
+        assert_eq!(Phase::Ending.advance(3, true), None);
         assert_eq!(Phase::Ending.stage(), Some(-1));
         assert_eq!(Phase::Menu.stage(), None);
     }

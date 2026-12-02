@@ -168,7 +168,10 @@
     "city": "Her şey tek bir yolla başladı.\nBurada nasıl bir şehir kuracaksınız?",
     "ready": "Hazır mısınız?\nOyunu başlatmak için “$t(opening.start)” düğmesine basın.",
     "start": "Şehri kurmaya başla",
-    "skip": "Atla"
+    "skip": "Atla",
+    "tutorialConfirm": "Eğitimi başlatmak ister misiniz?",
+    "yes": "Evet",
+    "no": "Hayır"
   },
   "topmenu": {
     "minimize": "Simge durumuna küçült",

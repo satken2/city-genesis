@@ -168,7 +168,10 @@
     "city": "Tất cả bắt đầu từ một con đường.\nBạn sẽ xây dựng thành phố như thế nào ở đây?",
     "ready": "Bạn đã sẵn sàng chưa?\nNhấn “$t(opening.start)” để bắt đầu trò chơi.",
     "start": "Bắt đầu xây thành phố",
-    "skip": "Bỏ qua"
+    "skip": "Bỏ qua",
+    "tutorialConfirm": "Bạn có muốn bắt đầu phần hướng dẫn không?",
+    "yes": "Có",
+    "no": "Không"
   },
   "topmenu": {
     "minimize": "Thu nhỏ",

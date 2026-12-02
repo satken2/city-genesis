@@ -168,7 +168,10 @@
     "city": "Allt började med en enda väg.\nVad för slags stad vill du bygga här?",
     "ready": "Är du redo?\nVälj ”$t(opening.start)” för att starta spelet.",
     "start": "Börja bygga din stad",
-    "skip": "Hoppa över"
+    "skip": "Hoppa över",
+    "tutorialConfirm": "Vill du starta handledningen?",
+    "yes": "Ja",
+    "no": "Nej"
   },
   "topmenu": {
     "minimize": "Minimera",

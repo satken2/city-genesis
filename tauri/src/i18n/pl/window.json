@@ -168,7 +168,10 @@
     "city": "Wszystko zaczęło się od jednej drogi.\nJakie miasto tu zbudujesz?",
     "ready": "Możemy zaczynać?\nWybierz „$t(opening.start)”, aby rozpocząć grę.",
     "start": "Zacznij budować miasto",
-    "skip": "Pomiń"
+    "skip": "Pomiń",
+    "tutorialConfirm": "Czy chcesz rozpocząć samouczek?",
+    "yes": "Tak",
+    "no": "Nie"
   },
   "topmenu": {
     "minimize": "Minimalizuj",

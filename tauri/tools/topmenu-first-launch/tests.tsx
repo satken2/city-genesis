@@ -16,6 +16,8 @@ import { definition } from "../../web/shell/version";
 import { markGraphicLoaded } from "../../web/shell/process";
 import { closeTipsAndReveal, sendGameStartIpc } from "../../web/shell/session";
 import { state } from "../../web/shell/state";
+import { PLAY_MODE_TUTORIAL } from "../../src/constants";
+import { CONFIRM_DIALOG_RESULT_EVENT } from "../../src/utils/confirmDialog";
 import jaWindow from "../../src/i18n/ja/window.json";
 import jaCommon from "../../src/i18n/ja/common.json";
 
@@ -56,6 +58,15 @@ async function fromUnity(event: string, payload: unknown) {
 const ready = () => fromUnity("system:graphic_ready", { ...definition(), core_compatible: true });
 const acknowledge = (stage: number) => fromUnity("opening:shown", { stage });
 const menu = () => host.isVisible("topmenu");
+/** 最後の場面で開いたチュートリアル開始の確認に答える。 */
+async function answerTutorialConfirm(confirmed: boolean) {
+  const dialog = [...state.openWindows.values()].find(window => window.windowType === "confirm_dialog" && !window.hidden);
+  assert.ok(dialog, "最後の場面でチュートリアルを始めるか確認する");
+  const request = (dialog.params?.extra as { confirmRequest: { requestId: string; message: string; confirmLabel: string; cancelLabel: string } }).confirmRequest;
+  assert.deepEqual([request.message, request.confirmLabel, request.cancelLabel],
+    [jaWindow.opening.tutorialConfirm, jaWindow.opening.yes, jaWindow.opening.no]);
+  await act(async () => { emit(CONFIRM_DIALOG_RESULT_EVENT, { requestId: request.requestId, confirmed }); await tick(); });
+}
 const caption = () => host.isVisible("opening-caption");
 const bgm = new BgmManager();
 await tick();
@@ -90,15 +101,24 @@ if (mode === "no-graphic") {
     const root = createRoot(surface);
     await act(async () => { root.render(<I18nextProvider i18n={i18n}><OpeningCaption /></I18nextProvider>); });
     const click = async (selector: string) => { await act(async () => surface.querySelector<HTMLButtonElement>(selector)!.click()); };
+    const nextLabel = () => surface.querySelector(".opening-next")?.textContent?.trim();
     if (mode === "skip") {
       await click(".opening-skip");
       assert.deepEqual(stages, [0, -1]);
+    } else if (mode === "skip-waiting") {
+      await click(".opening-next");
+      await click(".opening-next");
+      assert.deepEqual(stages, [0, 1]);
+      assert.equal(nextLabel(), jaCommon.common.loading, "次の景色の描画を待つ間は読み込み中と示す");
+      await click(".opening-skip");
+      assert.deepEqual(stages, [0, 1, -1], "次の景色を待つ間もスキップできる");
+      await acknowledge(1);
+      assert.equal(getOpeningStage(), 0, "スキップ後に届いた場面の応答は捨てる");
     } else {
       const { welcome, plain, firstRoad, village, cityChoice, city, start } = jaWindow.opening;
       const startPrompt = i18n.t("opening.ready");
       assert.ok(startPrompt.includes(`「${start}」`), "開始案内には実際のボタン名を表示する");
       const captions = [[welcome], [plain, firstRoad], [village, cityChoice], [city, startPrompt]];
-      const nextLabel = () => surface.querySelector(".opening-next")?.textContent?.trim();
       for (const [stage, pages] of captions.entries()) {
         for (const [page, line] of pages.entries()) {
           assert.equal(nextLabel(), jaCommon.common.next);
@@ -122,24 +142,31 @@ if (mode === "no-graphic") {
           markGraphicLoaded();
           const requests: string[] = [];
           const fetch = globalThis.fetch;
-          let finishValidation!: () => void;
-          const validation = new Promise<void>(resolve => { finishValidation = resolve; });
           globalThis.fetch = async (input, init) => {
-            const url = new URL(String(input));
-            if (url.pathname.endsWith("/validation")) await validation;
-            if (init?.method === "POST") requests.push(url.search);
+            if (init?.method === "POST") requests.push(new URL(String(input)).search);
             return Response.json({});
           };
           try {
             await click(".opening-next");
             await click(".opening-next");
-            await act(async () => { finishValidation(); await tick(); });
+            assert.ok(surface.querySelector<HTMLButtonElement>(".opening-next")!.disabled, "確認に答えるまで演出を進めない");
+            await answerTutorialConfirm(mode !== "decline");
           } finally {
             globalThis.fetch = fetch;
           }
+          if (mode === "decline") {
+            assert.equal(requests.length, 0);
+            assert.deepEqual(stages, [0, 1, 2, 3, -1], "断ったら演出を閉じる");
+            assert.ok(!menu());
+            await acknowledge(-1);
+            assert.ok(menu() && !caption());
+            break;
+          }
           assert.equal(requests.length, 1);
           const params = new URLSearchParams(requests[0]);
-          assert.equal(params.get("scenario_id"), "bundled~starting_village");
+          assert.equal(params.get("scenario_id"), null);
+          assert.equal(params.get("play_mode"), String(PLAY_MODE_TUTORIAL));
+          assert.equal(params.get("tutorial_id"), "controls");
           assert.equal(params.get("language"), "ja");
           assert.deepEqual(stages, [0, 1, 2, 3]);
           assert.ok(actions.includes("game:loading") && host.isVisible("tips") && !menu() && !caption());
@@ -152,6 +179,7 @@ if (mode === "no-graphic") {
         await click(".opening-next");
         const next = stage + 1;
         assert.equal(stages.at(-1), next);
+        assert.equal(nextLabel(), jaCommon.common.loading, "次の景色の描画を待つ間は読み込み中と示す");
         await click(".opening-next");
         assert.equal(stages.length, stage + 2, "重複クリックで場面を飛ばさない");
         await acknowledge(stage);
@@ -167,7 +195,7 @@ if (mode === "no-graphic") {
         }
       }
     }
-    if (mode === "skip") {
+    if (mode === "skip" || mode === "skip-waiting") {
       assert.ok(!menu());
       await acknowledge(-1);
       assert.ok(menu() && !caption());

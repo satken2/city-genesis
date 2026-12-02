@@ -168,7 +168,10 @@
     "city": "Det hele begyndte med en enkelt vej.\nHvilken by vil du bygge her?",
     "ready": "Er du klar?\nVælg »$t(opening.start)« for at starte spillet.",
     "start": "Begynd at bygge din by",
-    "skip": "Spring over"
+    "skip": "Spring over",
+    "tutorialConfirm": "Vil du starte tutorialen?",
+    "yes": "Ja",
+    "no": "Nej"
   },
   "topmenu": {
     "minimize": "Minimer",

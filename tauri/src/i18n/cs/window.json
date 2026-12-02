@@ -168,7 +168,10 @@
     "city": "To vše začalo jedinou cestou.\nJaké město tu vybudujete?",
     "ready": "Jste připraveni?\nStisknutím tlačítka „$t(opening.start)“ zahájíte hru.",
     "start": "Začít budovat město",
-    "skip": "Přeskočit"
+    "skip": "Přeskočit",
+    "tutorialConfirm": "Chcete spustit tutoriál?",
+    "yes": "Ano",
+    "no": "Ne"
   },
   "topmenu": {
     "minimize": "Minimalizovat",

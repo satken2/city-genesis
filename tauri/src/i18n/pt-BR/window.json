@@ -168,7 +168,10 @@
     "city": "Tudo começou com uma única estrada.\nQue cidade você vai construir aqui?",
     "ready": "Tudo pronto?\nSelecione “$t(opening.start)” para iniciar o jogo.",
     "start": "Começar a construir minha cidade",
-    "skip": "Pular"
+    "skip": "Pular",
+    "tutorialConfirm": "Deseja iniciar o tutorial?",
+    "yes": "Sim",
+    "no": "Não"
   },
   "topmenu": {
     "minimize": "Minimizar",

@@ -168,7 +168,10 @@
     "city": "Todo empezó con un solo camino.\n¿Qué ciudad construirás aquí?",
     "ready": "¿Todo listo?\nPulsa «$t(opening.start)» para empezar la partida.",
     "start": "Empezar a construir mi ciudad",
-    "skip": "Saltar"
+    "skip": "Saltar",
+    "tutorialConfirm": "¿Quieres empezar el tutorial?",
+    "yes": "Sí",
+    "no": "No"
   },
   "topmenu": {
     "minimize": "Minimizar",

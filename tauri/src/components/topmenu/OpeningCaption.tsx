@@ -3,8 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useTranslation } from "react-i18next";
+import { PLAY_MODE_TUTORIAL } from "../../constants";
 import { resolveIntlLocale, resolveSupportedLanguage } from "../../utils/locale";
-import { showNotice } from "../../utils/confirmDialog";
+import { requestConfirm, showNotice } from "../../utils/confirmDialog";
 import { describeError } from "../../utils/errors";
 import "./OpeningCaption.css";
 
@@ -59,7 +60,8 @@ function CaptionPage({ stage, captionKey, nextPage }: { stage: number; captionKe
   }, [line, i18n.language]);
   const [count, setCount] = useState(0);
   const [revealed, setRevealed] = useState(false);
-  const [leaving, setLeaving] = useState(false);
+  // next は次の景色の描画を待つ間、leave は演出を終える操作の最中。描画を待つ間もスキップは受け付ける。
+  const [pending, setPending] = useState<"next" | "leave" | null>(null);
   const complete = revealed || count >= ends.length;
   const startsGame = stage === captionsByStage.length - 1 && !nextPage;
   useEffect(() => {
@@ -76,23 +78,35 @@ function CaptionPage({ stage, captionKey, nextPage }: { stage: number; captionKe
   }, [ends, revealed]);
 
   async function advance(skip: boolean) {
-    if (leaving) return;
+    if (pending === "leave" || (pending === "next" && !skip)) return;
     if (!skip && !complete) { setRevealed(true); return; }
     if (!skip && nextPage) { nextPage(); return; }
-    if (startsGame || skip) setLeaving(true);
+    setPending(startsGame || skip ? "leave" : "next");
     try {
-      if (startsGame && !skip) {
-        await invoke("create_session", {
-          scenarioId: "bundled~starting_village",
-          language: resolveSupportedLanguage(i18n.language),
-        });
-      } else {
-        await invoke("advance_opening", { stage, skip });
-      }
+      if (startsGame && !skip) await finish();
+      else await invoke("advance_opening", { stage, skip });
     } catch (error) {
-      setLeaving(false);
+      setPending(null);
       await showNotice({ message: describeError(error, t) });
     }
+  }
+
+  // 最後の場面の advance_opening は演出を閉じてメインメニューを出す。
+  async function finish() {
+    const tutorial = await requestConfirm({
+      message: t("opening.tutorialConfirm"),
+      confirmLabel: t("opening.yes"),
+      cancelLabel: t("opening.no"),
+    });
+    if (!tutorial) {
+      await invoke("advance_opening", { stage, skip: false });
+      return;
+    }
+    await invoke("create_session", {
+      playMode: PLAY_MODE_TUTORIAL,
+      tutorialId: "controls",
+      language: resolveSupportedLanguage(i18n.language),
+    });
   }
 
   return (
@@ -101,9 +115,11 @@ function CaptionPage({ stage, captionKey, nextPage }: { stage: number; captionKe
         <span aria-hidden="true">{complete ? line : line.slice(0, ends[count - 1] ?? 0)}</span>
       </p>
       <div className="opening-caption-actions">
-        <button type="button" className="opening-skip" disabled={leaving} onClick={() => advance(true)}>{t("opening.skip")}</button>
-        <button type="button" className="opening-next" disabled={leaving} onClick={() => advance(false)}>
-          {t(startsGame && complete ? "opening.start" : "common.next")} {complete && !startsGame && <span aria-hidden="true">▼</span>}
+        <button type="button" className="opening-skip" disabled={pending === "leave"} onClick={() => advance(true)}>{t("opening.skip")}</button>
+        <button type="button" className="opening-next" disabled={pending !== null} onClick={() => advance(false)}>
+          {pending === "next" ? t("common.loading") : <>
+            {t(startsGame && complete ? "opening.start" : "common.next")} {complete && !startsGame && <span aria-hidden="true">▼</span>}
+          </>}
         </button>
       </div>
     </section>

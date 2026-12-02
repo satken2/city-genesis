@@ -168,7 +168,10 @@
     "city": "Dit alles begon met één weg.\nWat voor stad ga jij hier bouwen?",
     "ready": "Ben je er klaar voor?\nKies ‘$t(opening.start)’ om het spel te starten.",
     "start": "Begin met bouwen",
-    "skip": "Overslaan"
+    "skip": "Overslaan",
+    "tutorialConfirm": "Wil je de tutorial starten?",
+    "yes": "Ja",
+    "no": "Nee"
   },
   "topmenu": {
     "minimize": "Minimaliseren",

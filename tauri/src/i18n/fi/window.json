@@ -168,7 +168,10 @@
     "city": "Kaikki alkoi yhdestä tiestä.\nMillaisen kaupungin sinä rakennat tänne?",
     "ready": "Oletko valmis?\nAloita peli valitsemalla ”$t(opening.start)”.",
     "start": "Aloita kaupungin rakentaminen",
-    "skip": "Ohita"
+    "skip": "Ohita",
+    "tutorialConfirm": "Haluatko aloittaa opetusohjelman?",
+    "yes": "Kyllä",
+    "no": "Ei"
   },
   "topmenu": {
     "minimize": "Pienennä",

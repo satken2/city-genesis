@@ -168,7 +168,10 @@
     "city": "眼前的景象，始于当初的那条小路。\n你想在这里建起一座怎样的城市？",
     "ready": "准备好了吗？\n点击“$t(opening.start)”即可开始游戏。",
     "start": "开始建设城市",
-    "skip": "跳过"
+    "skip": "跳过",
+    "tutorialConfirm": "要开始教程吗？",
+    "yes": "是",
+    "no": "否"
   },
   "topmenu": {
     "minimize": "最小化",

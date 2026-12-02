@@ -168,7 +168,10 @@
     "city": "Das alles begann mit einer einzigen Straße.\nWas für eine Stadt werden Sie hier bauen?",
     "ready": "Sind Sie bereit?\nWählen Sie „$t(opening.start)“, um das Spiel zu starten.",
     "start": "Stadtbau beginnen",
-    "skip": "Überspringen"
+    "skip": "Überspringen",
+    "tutorialConfirm": "Möchten Sie das Tutorial starten?",
+    "yes": "Ja",
+    "no": "Nein"
   },
   "topmenu": {
     "minimize": "Minimieren",

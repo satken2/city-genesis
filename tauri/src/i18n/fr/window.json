@@ -168,7 +168,10 @@
     "city": "Tout a commencé par une simple route.\nQuelle ville bâtirez-vous ici ?",
     "ready": "Tout est prêt ?\nSélectionnez « $t(opening.start) » pour lancer le jeu.",
     "start": "Commencer à bâtir ma ville",
-    "skip": "Passer"
+    "skip": "Passer",
+    "tutorialConfirm": "Voulez-vous commencer le tutoriel ?",
+    "yes": "Oui",
+    "no": "Non"
   },
   "topmenu": {
     "minimize": "Réduire",

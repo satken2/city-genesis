@@ -168,7 +168,10 @@
     "city": "Tutto è cominciato da una sola strada.\nChe città costruirai qui?",
     "ready": "Tutto pronto?\nSeleziona «$t(opening.start)» per iniziare la partita.",
     "start": "Inizia a costruire la tua città",
-    "skip": "Salta"
+    "skip": "Salta",
+    "tutorialConfirm": "Vuoi iniziare il tutorial?",
+    "yes": "Sì",
+    "no": "No"
   },
   "topmenu": {
     "minimize": "Riduci a icona",

@@ -168,7 +168,10 @@
     "city": "Semuanya bermula dengan sebatang jalan.\nBandar apakah yang akan anda bina di sini?",
     "ready": "Sudah bersedia?\nTekan “$t(opening.start)” untuk memulakan permainan.",
     "start": "Mula membina bandar",
-    "skip": "Langkau"
+    "skip": "Langkau",
+    "tutorialConfirm": "Adakah anda mahu memulakan tutorial?",
+    "yes": "Ya",
+    "no": "Tidak"
   },
   "topmenu": {
     "minimize": "Minimumkan",

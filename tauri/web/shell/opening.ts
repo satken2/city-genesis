@@ -40,8 +40,9 @@ export function startWithoutOpening(): void {
   showMenu();
 }
 
+/** スキップは次の景色の描画を待っている間も受け付ける。 */
 export function advanceOpening(stage: number, skip: boolean): void {
-  if (phase !== stage || stage < 0) return;
+  if (typeof phase !== "number" || phase < 0 || (!skip && phase !== stage)) return;
   const next = skip || stage === 3 ? -1 : stage + 1;
   sendUiAction("opening", null, "opening:stage", { stage: next });
   phase = next;

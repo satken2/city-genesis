@@ -168,7 +168,10 @@
     "city": "This all began with a single road.\nWhat kind of city will you build here?",
     "ready": "Are you ready?\nSelect “$t(opening.start)” to start the game.",
     "start": "Start building your city",
-    "skip": "Skip"
+    "skip": "Skip",
+    "tutorialConfirm": "Would you like to start the tutorial?",
+    "yes": "Yes",
+    "no": "No"
   },
   "topmenu": {
     "minimize": "Minimize",

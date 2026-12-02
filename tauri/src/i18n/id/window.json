@@ -168,7 +168,10 @@
     "city": "Semua ini bermula dari satu jalan.\nKota seperti apa yang akan Anda bangun di sini?",
     "ready": "Apakah Anda siap?\nPilih “$t(opening.start)” untuk memulai permainan.",
     "start": "Mulai membangun kota",
-    "skip": "Lewati"
+    "skip": "Lewati",
+    "tutorialConfirm": "Apakah Anda ingin memulai tutorial?",
+    "yes": "Ya",
+    "no": "Tidak"
   },
   "topmenu": {
     "minimize": "Perkecil",

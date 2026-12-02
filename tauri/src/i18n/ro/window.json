@@ -168,7 +168,10 @@
     "city": "Totul a început cu un singur drum.\nCe fel de oraș vei construi aici?",
     "ready": "Ești gata?\nApasă pe „$t(opening.start)” pentru a începe jocul.",
     "start": "Începe să construiești orașul",
-    "skip": "Sari peste"
+    "skip": "Sari peste",
+    "tutorialConfirm": "Vrei să începi tutorialul?",
+    "yes": "Da",
+    "no": "Nu"
   },
   "topmenu": {
     "minimize": "Minimizează",

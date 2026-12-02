@@ -168,7 +168,10 @@
     "city": "Mindez egyetlen úttal kezdődött.\nTe milyen várost építesz itt?",
     "ready": "Készen állsz?\nA játék elindításához nyomd meg a „$t(opening.start)” gombot.",
     "start": "Városépítés megkezdése",
-    "skip": "Kihagyás"
+    "skip": "Kihagyás",
+    "tutorialConfirm": "Szeretnéd elindítani az oktatóanyagot?",
+    "yes": "Igen",
+    "no": "Nem"
   },
   "topmenu": {
     "minimize": "Kis méret",
