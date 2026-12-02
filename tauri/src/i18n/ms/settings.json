@@ -57,7 +57,8 @@
     },
     "epochInterval": {
       "label": "Selang giliran",
-      "description": "Selagi masa berjalan, giliran seterusnya bermula secara automatik pada selang ini",
+      "description": "Selagi masa berjalan, giliran seterusnya bermula secara automatik pada selang ini. Dengan “Automatik”, selang bertambah daripada {{min}} hingga {{max}} minit apabila penduduk bertambah",
+      "auto": "Automatik",
       "minutes": "{{minutes}} min"
     },
     "language": {

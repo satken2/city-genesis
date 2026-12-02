@@ -140,6 +140,7 @@
     "trayReadOnlyMode": "Vain luku -tila",
     "trayUnverified": "Vahvistamaton · kokeiluversio",
     "cockpitUnstarted": "Aloittamatta: {{scheduled}} · Odottaa aloituskäskyä: {{pending}}",
+    "cockpitFirstTurn": "Siirry seuraavaan vuoroon painamalla ”Aloita”",
     "bulldozerOn": "Puskutraktori: PÄÄLLÄ (poista napsauttamalla)",
     "bulldozerConfirmScatter": "Tämä poistaa kaikki koriste-esineet ”{{name}}” koko levitysalueelta. Haluatko varmasti poistaa ne?",
     "bulldozerOff": "Puskutraktori (poista tyhjiä tontteja, suunniteltuja rakennuksia/teitä ja maaston koriste-esineitä)",

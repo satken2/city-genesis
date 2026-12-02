@@ -57,7 +57,8 @@
     },
     "epochInterval": {
       "label": "Odstęp między turami",
-      "description": "Gdy czas płynie, następna tura zaczyna się automatycznie w tym odstępie",
+      "description": "Gdy czas płynie, następna tura zaczyna się automatycznie w tym odstępie. W trybie „Automatycznie” odstęp wydłuża się z {{min}} do {{max}} minut wraz ze wzrostem liczby ludności",
+      "auto": "Automatycznie",
       "minutes": "{{minutes}} min"
     },
     "language": {

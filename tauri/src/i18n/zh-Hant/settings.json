@@ -57,7 +57,8 @@
     },
     "epochInterval": {
       "label": "回合間隔",
-      "description": "時間流動時，下一回合會按此間隔自動開始",
+      "description": "時間流動時，下一回合會按此間隔自動開始。選擇「自動」時，間隔會隨人口成長從 {{min}} 分鐘延長到 {{max}} 分鐘",
+      "auto": "自動",
       "minutes": "{{minutes}} 分鐘"
     },
     "language": {

@@ -57,7 +57,8 @@
     },
     "epochInterval": {
       "label": "Intervallo tra i turni",
-      "description": "Finché il tempo scorre, il turno successivo inizia automaticamente a questo intervallo",
+      "description": "Finché il tempo scorre, il turno successivo inizia automaticamente a questo intervallo. Con “Automatico”, l'intervallo si allunga da {{min}} a {{max}} minuti man mano che la popolazione cresce",
+      "auto": "Automatico",
       "minutes": "{{minutes}} min"
     },
     "language": {

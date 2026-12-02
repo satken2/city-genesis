@@ -57,7 +57,8 @@
     },
     "epochInterval": {
       "label": "Interval tussen beurten",
-      "description": "Zolang de tijd loopt, begint de volgende beurt automatisch na dit interval",
+      "description": "Zolang de tijd loopt, begint de volgende beurt automatisch na dit interval. Bij “Automatisch” wordt het interval langer, van {{min}} tot {{max}} minuten, naarmate de bevolking groeit",
+      "auto": "Automatisch",
       "minutes": "{{minutes}} min"
     },
     "language": {

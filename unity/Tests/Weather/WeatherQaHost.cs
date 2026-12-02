@@ -195,12 +195,14 @@ public sealed class WeatherQaHost : MonoBehaviour
         clock.CycleSeconds *= 2f;
         Check(clock.Phase == phaseBefore && Mathf.Abs(clock.RemainingSeconds - remainingBefore * 2f) < 0.01f, "changing the cycle keeps the sun and rescales the countdown");
         clock.Advance(clock.CycleSeconds, false);
-        Check(clock.AtNoon && clock.Phase == WeatherClock.NoonPhase && Mathf.Abs(clock.Azimuth - 180f) < 0.1f && !clock.Running && clock.RemainingSeconds == 0f,
-            "a cycle ends at noon with the sun due south");
+        Check(clock.CycleEnded && clock.Phase == WeatherClock.EveningPhase && !clock.Running && clock.RemainingSeconds == 0f
+            && Mathf.Abs(clock.Elevation - WeatherClock.ElevationAt(WeatherClock.MorningPhase)) < 0.01f,
+            "a cycle ends in the evening with the sun as high as it started");
         clock.Advance(100f, false);
-        Check(clock.AtNoon && clock.Phase == WeatherClock.NoonPhase, "noon holds until the next epoch");
+        Check(clock.CycleEnded && clock.Phase == WeatherClock.EveningPhase, "the evening holds until the next epoch");
         clock.Paused = true;
-        clock.Step(3f); Check(Mathf.Abs(clock.Hours - 15f) < 0.01f, "stepping moves by hours");
+        float hoursBefore = clock.Hours;
+        clock.Step(-3f); Check(Mathf.Abs(clock.Hours - (hoursBefore - 3f)) < 0.01f, "stepping moves by hours");
         clock.Paused = false;
         var rush = new WeatherClock();
         rush.BeginExecution(1);
@@ -208,7 +210,7 @@ public sealed class WeatherQaHost : MonoBehaviour
         Check(rush.Phase > WeatherClock.MorningPhase && rush.Phase < WeatherClock.EveningPhase && !rush.Running && rush.RemainingSeconds == 0f,
             "an epoch start moves the sun toward the evening even while stopped");
         rush.Advance(WeatherClock.DefaultEpochSeconds, true);
-        Check(rush.Phase == WeatherClock.EveningPhase && rush.Elevation > 3f && !rush.AtNoon,
+        Check(rush.Phase == WeatherClock.EveningPhase && rush.Elevation > 3f && !rush.CycleEnded,
             "the running epoch holds the evening with the sun still up, without becoming due again");
         rush.BeginNight();
         rush.StartMorning();
@@ -263,9 +265,9 @@ public sealed class WeatherQaHost : MonoBehaviour
         Check(clock.Advance(0f, false), "early close waits for sunset before dawn");
         clock.StartMorning();
         Check(!clock.IsPresenting && clock.FadeAlpha == 0f, "session reset clears blackout and pending dawn");
-        var noon = new WeatherClock { HoldNoon = true };
-        noon.Advance(1f, false);
-        Check(noon.AtNoon && noon.Phase == WeatherClock.NoonPhase && !noon.Running && noon.RemainingSeconds == 0f, "a noon hold rests the day at noon");
+        var noon = new WeatherClock { HoldNoon = true, Stopped = false };
+        noon.Advance(1000f, false);
+        Check(!noon.CycleEnded && noon.Phase == WeatherClock.NoonPhase && !noon.Running, "a noon hold rests the day at noon without counting down");
         noon.BeginExecution(1);
         noon.Advance(WeatherClock.DefaultEpochSeconds, true);
         Check(noon.Phase == WeatherClock.EveningPhase, "a noon hold still lowers the sun during an epoch");
@@ -302,9 +304,9 @@ public sealed class WeatherQaHost : MonoBehaviour
         yield return Frames(4);
         Check(ipc.ClockStates == clockStates, "a steady countdown sends nothing");
         IpcStateCoordinator.Apply("STATE_EDIT_PATH");
-        controller.Clock.Step(6f);
+        controller.Clock.Step(12f);
         yield return Frames(2);
-        Check(ipc.Dues == 0 && !ipc.ClockRunning && ipc.ClockRemaining == 0f, "noon waits while editing");
+        Check(ipc.Dues == 0 && !ipc.ClockRunning && ipc.ClockRemaining == 0f, "the cycle's end waits while editing");
         IpcStateCoordinator.Apply("STATE_NORMAL");
         yield return Frames(2);
         Check(ipc.Dues == 1, "ending the edit makes the epoch due");
@@ -314,7 +316,7 @@ public sealed class WeatherQaHost : MonoBehaviour
         yield return null;
         ipc.SetClock(120f, false);
         yield return Frames(2);
-        Check(ipc.Dues == 2, "resuming at noon reports the epoch again");
+        Check(ipc.Dues == 2, "resuming at the cycle's end reports the epoch again");
         controller.Clock.StartMorning();
         ipc.Prepare("early", 1);
         yield return Frames(2);
@@ -325,8 +327,8 @@ public sealed class WeatherQaHost : MonoBehaviour
         Check(ipc.ClockRunning && Mathf.Abs(ipc.ClockRemaining - 120f) < 0.5f, "a new cycle sends the full countdown");
         ipc.SetClock(120f, true, true);
         yield return Frames(2);
-        Check(controller.Clock.Phase == WeatherClock.NoonPhase && ipc.Dues == 2 && !ipc.ClockRunning && ipc.ClockRemaining == 0f,
-            "the tutorial's noon hold rests the day at noon without becoming due");
+        Check(controller.Clock.Phase == WeatherClock.NoonPhase && ipc.Dues == 2 && !ipc.ClockRunning,
+            "a noon hold rests the day at noon without becoming due");
         ipc.SetClock(WeatherClock.DefaultCycleSeconds, true);
         controller.Clock.StartMorning();
         int reads = ApiClient.Reads;

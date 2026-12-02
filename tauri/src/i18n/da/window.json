@@ -140,6 +140,7 @@
     "trayReadOnlyMode": "Skrivebeskyttet tilstand",
     "trayUnverified": "Ikke verificeret · Demo",
     "cockpitUnstarted": "Ikke påbegyndt: {{scheduled}} · Venter på byggestart: {{pending}}",
+    "cockpitFirstTurn": "Tryk på »Start« for at gå videre til næste runde",
     "bulldozerOn": "Bulldozer: TIL (klik for at fjerne)",
     "bulldozerConfirmScatter": "Alle dekorationsobjekter af typen »{{name}}« i det spredte område slettes. Vil du slette hele området?",
     "bulldozerOff": "Bulldozer (fjern tomme parceller, planlagte bygninger/veje og dekorationsobjekter i terrænet)",

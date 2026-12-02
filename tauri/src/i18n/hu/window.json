@@ -140,6 +140,7 @@
     "trayReadOnlyMode": "Csak olvasható mód",
     "trayUnverified": "Nem hitelesített · demó",
     "cockpitUnstarted": "Meg nem kezdett: {{scheduled}} · Indításra vár: {{pending}}",
+    "cockpitFirstTurn": "Nyomd meg az „Indítás” gombot a következő körhöz",
     "bulldozerOn": "Buldózer: BE (kattintással törlés)",
     "bulldozerConfirmScatter": "A szórt területen lévő összes „{{name}}” díszelem törlődik a területtel együtt. Biztosan törlöd?",
     "bulldozerOff": "Buldózer (üres telkek, tervezett épületek/utak és terepdíszelemek törlése)",

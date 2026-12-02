@@ -1,17 +1,18 @@
 using UnityEngine;
 
 /// <summary>
-/// Rendering time doubles as the epoch countdown: one cycle runs from the low morning sun to noon, and the next epoch
-/// starts there (the UI sets the cycle length and whether time is stopped). Night is never shown during play; the sun
-/// sets only after an epoch's calculation finishes, so the city stays viewable while it runs: the sun lowers toward the
-/// evening over the time the previous epoch took and holds there, then sets, darkens, and rises into the next cycle's
-/// morning without waiting for the results.
+/// Rendering time doubles as the epoch countdown: one cycle runs from the low morning sun over noon down to an evening
+/// sun of the same height, and the next epoch starts there (the UI sets the cycle length and whether time is stopped).
+/// Night is never shown during play; the sun sets only after an epoch's calculation finishes, so the city stays
+/// viewable while it runs: an epoch started before the cycle's end lowers the sun to the evening over the time the
+/// previous epoch took, and the sun holds there, then sets, darkens, and rises into the next cycle's morning without
+/// waiting for the results.
 /// </summary>
 public sealed class WeatherClock
 {
     public const float DefaultCycleSeconds = 600f;
-    public const float NoonPhase = 0.5f;          // End of a cycle.
-    public const float EveningPhase = 0.954f;     // Where a running epoch holds: low evening sun (about 8 degrees) that still lights the city.
+    public const float NoonPhase = 0.5f;          // Where a held day rests.
+    public const float EveningPhase = 0.954f;     // End of a cycle, where a running epoch also holds: low evening sun (about 8 degrees) that still lights the city.
     public const float DefaultEpochSeconds = 1f;  // Processing time assumed per epoch until one has been measured since Unity started.
     public const float SunsetSeconds = 1f;
     public const float SunriseSeconds = 1.5f;
@@ -47,8 +48,8 @@ public sealed class WeatherClock
     public bool Stopped { get; set; } = true;
 
     /// <summary>
-    /// The day rests at noon instead of counting down (the UI sets it with Stopped in the tutorial). Epoch presentations
-    /// still run: the sun lowers from noon during the calculation and the sunrise climbs back to noon.
+    /// The day rests at noon instead of counting down (the UI sets it with Stopped while it fixes time). Epoch
+    /// presentations still run: the sun lowers from noon during the calculation and the sunrise climbs back to noon.
     /// </summary>
     public bool HoldNoon { get; set; }
 
@@ -63,18 +64,18 @@ public sealed class WeatherClock
     private int executionCount = 1;
     private bool measuring;
 
-    public float PhasePerSecond => (NoonPhase - MorningPhase) / Mathf.Max(1f, CycleSeconds);
+    public float PhasePerSecond => (EveningPhase - MorningPhase) / Mathf.Max(1f, CycleSeconds);
 
     private float DayStartPhase => HoldNoon ? NoonPhase : MorningPhase;
 
-    /// <summary>Real seconds until noon; 0 outside the day or while the epoch runs.</summary>
-    public float RemainingSeconds => Current == Stage.Day && !executing ? Mathf.Max(0f, NoonPhase - Phase) / PhasePerSecond : 0f;
+    /// <summary>Real seconds until the cycle's end; 0 outside the day or while the epoch runs. Meaningless under HoldNoon.</summary>
+    public float RemainingSeconds => Current == Stage.Day && !executing ? Mathf.Max(0f, EveningPhase - Phase) / PhasePerSecond : 0f;
 
     /// <summary>Whether the countdown is decreasing now (the UI counts down locally only while this holds).</summary>
-    public bool Running => Current == Stage.Day && !executing && !Stopped && !Paused && Phase < NoonPhase;
+    public bool Running => Current == Stage.Day && !executing && !Stopped && !Paused && !HoldNoon && Phase < EveningPhase;
 
-    /// <summary>The cycle has ended and the day waits at noon for the next epoch.</summary>
-    public bool AtNoon => Current == Stage.Day && !executing && Phase >= NoonPhase;
+    /// <summary>The cycle has ended and the day waits in the evening for the next epoch.</summary>
+    public bool CycleEnded => Current == Stage.Day && !executing && Phase >= EveningPhase;
 
     public float Elevation => ElevationAt(Phase);
 
@@ -108,7 +109,7 @@ public sealed class WeatherClock
             case Stage.Day:
                 if (executing) Phase = left <= seconds ? EveningPhase : Mathf.Lerp(Phase, EveningPhase, seconds / left);
                 else if (HoldNoon) Phase = NoonPhase;
-                else if (!Stopped && !Paused && Phase < NoonPhase) Phase = Mathf.Min(NoonPhase, Phase + seconds * PhasePerSecond);
+                else if (!Stopped && !Paused && Phase < EveningPhase) Phase = Mathf.Min(EveningPhase, Phase + seconds * PhasePerSecond);
                 break;
             case Stage.Dusk:
                 progress += seconds;
@@ -144,7 +145,7 @@ public sealed class WeatherClock
         executionCount = Mathf.Max(1, count);
         executionSeconds = 0f;
         expectedSeconds = secondsPerEpoch * executionCount;
-        preExecutionPhase = Mathf.Min(Phase, NoonPhase);
+        preExecutionPhase = Mathf.Min(Phase, EveningPhase);
         measuring = true;
     }
 

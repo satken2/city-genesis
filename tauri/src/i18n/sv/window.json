@@ -140,6 +140,7 @@
     "trayReadOnlyMode": "Skrivskyddat läge",
     "trayUnverified": "Ej verifierad · demo",
     "cockpitUnstarted": "Ej påbörjade: {{scheduled}} · Väntar på byggstart: {{pending}}",
+    "cockpitFirstTurn": "Tryck på ”Start” för att gå vidare till nästa omgång",
     "bulldozerOn": "Bulldozer: PÅ (klicka för att ta bort)",
     "bulldozerConfirmScatter": "Alla dekorobjekt av typen ”{{name}}” i det utspridda området tas bort. Vill du ta bort hela området?",
     "bulldozerOff": "Bulldozer (ta bort tomma tomter, planerade byggnader/vägar och dekorobjekt i terrängen)",

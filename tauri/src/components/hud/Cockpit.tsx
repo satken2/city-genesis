@@ -33,7 +33,10 @@
  *   stop/resume time (outlined in yellow while stopped), with a small start-now button beside it of the same height
  *   (opens the confirmation as before, where several epochs can be chosen).
  *   An epoch started by the countdown goes through the same checks as start now, and stops time when it cannot run.
- *   チュートリアルでは時間を止めたまま正午に置き、止める・進めるは切り替えられない(開始だけで進む)。
+ *   時間を固定している間(チュートリアルと、通常モードで誰も住んでいない間。`useEpochClock`)は --:-- を出し、
+ *   止める・進めるは切り替えられない(開始だけで進む)。
+ *   通常モードで誰も住んでいない間は、開始ボタンが押せるようになると、その上で揺れる吹き出しが開始を促す。
+ *   残り時間のツールチップには今の周期の長さも出す(「自動」では人口で変わるため)。
  *   進行中に残り1分を切ると警告アイコンと同じ赤点滅を始め、残り10秒を切ると1秒ごとに短い電子音を鳴らす。
  * - Epoch execution: from start until the simulation returns, an overlay covering the whole panel shows the core's
  *   progress (`epoch:progress_visible` from Rust). Afterwards the panel stays dimmed through the sunset until the
@@ -96,7 +99,7 @@ const L1_NOTIFICATION_POLL_INTERVAL_MS = 30_000;
 
 export function Cockpit() {
   const { t, i18n } = useTranslation();
-  const { visible, apiBaseUrl, isLocked, populationLimitReached, cityName, currentDate, epochExecuting, playMode,
+  const { visible, apiBaseUrl, isLocked, populationLimitReached, cityName, population, currentDate, epochExecuting, playMode,
     epochTemperature, epochPrecipitation, epochSunlight, epochWindSpeed, scheduledWorks, pendingWorks } = useHudSession();
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
   const { weather, failed: weatherFailed, select: selectWeather } = useWeather(visible);
@@ -378,9 +381,10 @@ export function Cockpit() {
       .catch(console.error);
   }, [apiBaseUrl, i18n.language, notifyPopulationLimit, t]);
 
-  const { clock, stopped, holdNoon, sfxVolume, toggleStopped } = useEpochClock({
+  const { clock, stopped, holdNoon, awaitingResidents, intervalMinutes, sfxVolume, toggleStopped } = useEpochClock({
     visible,
     playMode,
+    population,
     blocked: isLocked,
     onDue: runDueEpoch,
   });
@@ -405,6 +409,16 @@ export function Cockpit() {
   const warningCount = l1Notifications.length - cautionCount;
   // The overlay blocks input itself; dimming the panel under it would dim the overlay too.
   const dimmed = epochExecuting && !progressVisible;
+  // 時間を固定している間は周期も切り替えも無いので、名前だけを出す。
+  const epochClockTitle = [
+    t("taskbar.epochRemaining"),
+    ...(holdNoon || intervalMinutes === null
+      ? []
+      : [
+          `${t("settings.epochInterval.label")}: ${t("settings.epochInterval.minutes", { minutes: intervalMinutes })}`,
+          t(stopped ? "taskbar.epochResume" : "taskbar.epochStop"),
+        ]),
+  ].join(" — ");
 
   return (
     <div
@@ -421,6 +435,11 @@ export function Cockpit() {
         >
           {t("taskbar.cockpitUnstarted", { scheduled: scheduledWorks, pending: pendingWorks })}
         </button>
+      )}
+      {awaitingResidents && !isLocked && (
+        <div className="cockpit-first-turn">
+          <span className="cockpit-first-turn-balloon">{t("taskbar.cockpitFirstTurn")}</span>
+        </div>
       )}
       <div className="cockpit-main">
         <div className="cockpit-tools">
@@ -505,7 +524,7 @@ export function Cockpit() {
             fixed={holdNoon}
             executing={epochExecuting}
             sfxVolume={sfxVolume}
-            title={`${t("taskbar.epochRemaining")} — ${t(stopped ? "taskbar.epochResume" : "taskbar.epochStop")}`}
+            title={epochClockTitle}
             onToggle={toggleStopped}
           />
           <button

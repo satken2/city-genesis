@@ -57,7 +57,8 @@
     },
     "epochInterval": {
       "label": "Khoảng cách giữa các lượt",
-      "description": "Khi thời gian đang chạy, lượt tiếp theo tự động bắt đầu sau khoảng này",
+      "description": "Khi thời gian đang chạy, lượt tiếp theo tự động bắt đầu sau khoảng này. Với “Tự động”, khoảng cách tăng dần từ {{min}} lên {{max}} phút khi dân số tăng",
+      "auto": "Tự động",
       "minutes": "{{minutes}} phút"
     },
     "language": {

@@ -140,6 +140,7 @@
     "trayReadOnlyMode": "Režim jen pro čtení",
     "trayUnverified": "Neověřeno · demoverze",
     "cockpitUnstarted": "Nezahájeno: {{scheduled}} · Čeká na pokyn k zahájení: {{pending}}",
+    "cockpitFirstTurn": "Stiskněte „Spustit“ a přejděte do dalšího kola",
     "bulldozerOn": "Buldozer: ZAP (kliknutím odstraníte)",
     "bulldozerConfirmScatter": "Budou smazány všechny dekorativní objekty „{{name}}“ v celé oblasti rozmístění. Opravdu chcete smazat celou oblast?",
     "bulldozerOff": "Buldozer (odstraní prázdné parcely, plánované budovy a silnice a dekorativní objekty v terénu)",

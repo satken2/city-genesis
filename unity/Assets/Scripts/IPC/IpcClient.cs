@@ -1758,7 +1758,7 @@ public class IpcClient : MonoBehaviour
         SendEnvelope("clock:state", new Dictionary<string, object> { ["remaining_seconds"] = remainingSeconds, ["running"] = running });
     }
 
-    /// <summary>The cycle reached noon outside editing; the UI starts the epoch as if its start button were pressed.</summary>
+    /// <summary>The cycle ended outside editing; the UI starts the epoch as if its start button were pressed.</summary>
     public void EmitEpochDue()
     {
         SendEnvelope("epoch:due", new Dictionary<string, object>());

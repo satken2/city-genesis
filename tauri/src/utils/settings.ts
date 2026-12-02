@@ -23,8 +23,8 @@ export type AppSettings = {
   popup_monitor_index: number;
   /** 初回の案内を提示済みか。 */
   first_launch_presented: boolean;
-  /** 時間を止めていないとき、次のエポックが自動で始まるまでの分数。 */
-  epoch_interval_minutes: number;
+  /** 時間を止めていないとき、次のエポックが自動で始まるまでの分数。null は人口で決まる「自動」(`hud/useEpochClock`)。 */
+  epoch_interval_minutes: number | null;
 };
 
 /**

@@ -57,7 +57,8 @@
     },
     "epochInterval": {
       "label": "Rundeinterval",
-      "description": "Mens tiden går, starter den næste runde automatisk med dette interval",
+      "description": "Mens tiden går, starter den næste runde automatisk med dette interval. Med »Automatisk« bliver intervallet længere, fra {{min}} til {{max}} minutter, efterhånden som indbyggertallet vokser",
+      "auto": "Automatisk",
       "minutes": "{{minutes}} min."
     },
     "language": {

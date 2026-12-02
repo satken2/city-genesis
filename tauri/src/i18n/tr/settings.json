@@ -57,7 +57,8 @@
     },
     "epochInterval": {
       "label": "Tur aralığı",
-      "description": "Zaman akarken bir sonraki tur bu aralıkla otomatik olarak başlar",
+      "description": "Zaman akarken bir sonraki tur bu aralıkla otomatik olarak başlar. “Otomatik” seçildiğinde aralık, nüfus arttıkça {{min}} dakikadan {{max}} dakikaya uzar",
+      "auto": "Otomatik",
       "minutes": "{{minutes}} dk"
     },
     "language": {

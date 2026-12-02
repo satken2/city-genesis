@@ -40,8 +40,8 @@ pub struct AppSettings {
     /// 初回の案内を提示済みか。以前の確認画面を見たプレイヤーも引き継ぐ。
     #[serde(alias = "first_launch_tutorial_prompted")]
     pub first_launch_presented: bool,
-    /// 時間を止めていないとき、次のエポックが自動で始まるまでの分数。
-    pub epoch_interval_minutes: u32,
+    /// 時間を止めていないとき、次のエポックが自動で始まるまでの分数。None は人口で決まる「自動」(UI が分数を決める)。
+    pub epoch_interval_minutes: Option<u32>,
 }
 
 impl Default for AppSettings {
@@ -61,7 +61,7 @@ impl Default for AppSettings {
             multi_display: false,
             popup_monitor_index: 0,
             first_launch_presented: false,
-            epoch_interval_minutes: 10,
+            epoch_interval_minutes: None,
         }
     }
 }

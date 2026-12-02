@@ -12,6 +12,7 @@ import { GAME_VERIFIED, MAX_UNVERIFIED_POPULATION, PLAY_MODE_NORMAL } from "../.
 import { useEffect, useMemo, useState } from "react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { listen } from "@tauri-apps/api/event";
+import { EPOCH_RESULT_EVENT, type EpochResultParams } from "../../utils/epochExecution";
 
 type SessionStatePayload = {
   current_save_id: string | null;
@@ -36,6 +37,11 @@ export type HudSession = {
   /** Debug execution; show the scenario editor entry in normal mode too. */
   debugExecution: boolean;
   cityName: string;
+  /**
+   * null before retrieval. An epoch's result updates it at once, before the next poll, so that what follows from it
+   * (the epoch clock's cycle) is settled by the sunrise.
+   */
+  population: number | null;
   /** Days since January 1, 1800; null before retrieval. */
   currentDate: number | null;
   /** Realized climate of the most recently started epoch. null before execution or retrieval. */
@@ -62,6 +68,7 @@ export function useHudSession(): HudSession {
   const [populationLimitReached, setPopulationLimitReached] = useState(false);
   const [debugExecution, setDebugExecution] = useState(false);
   const [cityName, setCityName] = useState("");
+  const [population, setPopulation] = useState<number | null>(null);
   const [currentDate, setCurrentDate] = useState<number | null>(null);
   const [epochTemperature, setEpochTemperature] = useState<number | null>(null);
   const [epochSunlight, setEpochSunlight] = useState<number | null>(null);
@@ -75,6 +82,7 @@ export function useHudSession(): HudSession {
     let unlistenSession: (() => void) | undefined;
     let unlistenRename: (() => void) | undefined;
     let unlistenEpoch: (() => void) | undefined;
+    let unlistenResult: (() => void) | undefined;
     let unlistenLoading: (() => void) | undefined;
 
     listen("initial-loading:finished", () => {
@@ -100,6 +108,7 @@ export function useHudSession(): HudSession {
 
       const cityData = payload.city?.city as Record<string, unknown> | undefined;
       setCityName((cityData?.name as string) ?? "");
+      setPopulation((cityData?.population as number) ?? null);
       setCurrentDate((cityData?.current_date as number) ?? null);
       setEpochTemperature((cityData?.epoch_temperature as number) ?? null);
       setEpochSunlight((cityData?.epoch_sunlight as number) ?? null);
@@ -138,10 +147,19 @@ export function useHudSession(): HudSession {
       })
       .catch(console.error);
 
+    listen<EpochResultParams>(EPOCH_RESULT_EVENT, (event) => {
+      setPopulation(event.payload.report.population.after);
+    })
+      .then((fn) => {
+        unlistenResult = fn;
+      })
+      .catch(console.error);
+
     return () => {
       unlistenSession?.();
       unlistenRename?.();
       unlistenEpoch?.();
+      unlistenResult?.();
       unlistenLoading?.();
     };
   }, [appWindow]);
@@ -155,6 +173,7 @@ export function useHudSession(): HudSession {
     populationLimitReached,
     debugExecution,
     cityName,
+    population,
     currentDate,
     epochTemperature,
     epochSunlight,

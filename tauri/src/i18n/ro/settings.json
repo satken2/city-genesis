@@ -57,7 +57,8 @@
     },
     "epochInterval": {
       "label": "Intervalul dintre ture",
-      "description": "Cât timp curge timpul, următoarea tură începe automat la acest interval",
+      "description": "Cât timp curge timpul, următoarea tură începe automat la acest interval. Cu „Automat”, intervalul crește de la {{min}} la {{max}} minute pe măsură ce populația crește",
+      "auto": "Automat",
       "minutes": "{{minutes}} min"
     },
     "language": {

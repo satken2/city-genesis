@@ -57,7 +57,8 @@
     },
     "epochInterval": {
       "label": "Rundenintervall",
-      "description": "Solange die Zeit läuft, beginnt die nächste Runde automatisch in diesem Abstand",
+      "description": "Solange die Zeit läuft, beginnt die nächste Runde automatisch in diesem Abstand. Bei „Automatisch“ verlängert sich der Abstand mit wachsender Bevölkerung von {{min}} auf {{max}} Minuten",
+      "auto": "Automatisch",
       "minutes": "{{minutes}} Min."
     },
     "language": {

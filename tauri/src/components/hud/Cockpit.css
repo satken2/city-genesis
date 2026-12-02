@@ -45,6 +45,42 @@
 }
 
 /*
+ * 最初のターンを促す吹き出しの行。未着工の帯と同じくパネルの中に置き、窓ごと上へ広げる。
+ * 吹き出しは開始ボタンの真上に尻尾を向け、時間の止まった画面でも目に入るようゆっくり上下に揺らす。
+ */
+.cockpit-first-turn {
+  display: flex;
+  justify-content: flex-end;
+  padding: 7px 10px 0;
+}
+
+.cockpit-first-turn-balloon {
+  position: relative;
+  padding: 3px 12px;
+  border-radius: 10px;
+  background: #f4f7fb;
+  color: #10202f;
+  font-weight: 700;
+  white-space: nowrap;
+  animation: cockpit-first-turn-sway 1.8s ease-in-out infinite alternate;
+}
+
+.cockpit-first-turn-balloon::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  inset-inline-end: 20px;
+  border: 6px solid transparent;
+  border-top-color: #f4f7fb;
+  border-bottom: none;
+}
+
+@keyframes cockpit-first-turn-sway {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+
+/*
  * Warning display during bulldozer mode.
  * This persistent mode opens no window, so an active icon alone is easy to overlook and can lead to accidental
  * deletion.

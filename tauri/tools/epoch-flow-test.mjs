@@ -338,7 +338,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
 
       // 1. トップメニュー相当(visible=false)で起動し、設定読み込みを完了させる。
       await React.act(async () => {
-        root.render(wrap({ visible: false, playMode: 0, blocked: false, onDue: () => {} }));
+        root.render(wrap({ visible: false, playMode: 0, population: 5000, blocked: false, onDue: () => {} }));
         await flush();
       });
       await drainListens();
@@ -346,7 +346,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
 
       // 2. 通常モードで都市を開く。clock:state 購読が完了するまでは送信しない。
       await React.act(async () => {
-        root.render(wrap({ visible: true, playMode: 0, blocked: false, onDue: () => {} }));
+        root.render(wrap({ visible: true, playMode: 0, population: 5000, blocked: false, onDue: () => {} }));
         await flush();
       });
       assert.deepEqual(sent, [], `strict=${strict}: must wait for clock:state listener before sending`);
@@ -370,11 +370,11 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
 
       sent.length = 0;
       await React.act(async () => {
-        root.render(wrap({ visible: false, playMode: 0, blocked: false, onDue: () => {} }));
+        root.render(wrap({ visible: false, playMode: 0, population: 5000, blocked: false, onDue: () => {} }));
         await flush();
       });
       await React.act(async () => {
-        root.render(wrap({ visible: true, playMode: 0, blocked: false, onDue: () => {} }));
+        root.render(wrap({ visible: true, playMode: 0, population: 5000, blocked: false, onDue: () => {} }));
         await flush();
       });
       assert.deepEqual(sent, []);
@@ -386,7 +386,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       // 4. シナリオ作成モードへ切り替えると既定の stopped: true を 1 回だけ送る。
       sent.length = 0;
       await React.act(async () => {
-        root.render(wrap({ visible: true, playMode: 1, blocked: false, onDue: () => {} }));
+        root.render(wrap({ visible: true, playMode: 1, population: 5000, blocked: false, onDue: () => {} }));
         await flush();
       });
       await drainListens();
@@ -397,13 +397,59 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       // 5. チュートリアルは止めたまま正午に置く。
       sent.length = 0;
       await React.act(async () => {
-        root.render(wrap({ visible: true, playMode: 2, blocked: false, onDue: () => {} }));
+        root.render(wrap({ visible: true, playMode: 2, population: 5000, blocked: false, onDue: () => {} }));
         await flush();
       });
       await drainListens();
       assert.deepEqual(sent, [{ cycleSeconds: 600, stopped: true, holdNoon: true }]);
       assert.equal(latest.stopped, true);
       assert.equal(latest.holdNoon, true);
+
+      // 6. 通常モードで誰も住んでいない間も、止めたまま正午に置く。住み始めると、手で止めていなければ進める。
+      await React.act(async () => {
+        root.render(wrap({ visible: true, playMode: 0, population: 5000, blocked: false, onDue: () => {} }));
+        await flush();
+      });
+      await drainListens();
+      sent.length = 0;
+      await React.act(async () => {
+        root.render(wrap({ visible: true, playMode: 0, population: 0, blocked: false, onDue: () => {} }));
+        await flush();
+      });
+      await drainListens();
+      assert.deepEqual(sent, [{ cycleSeconds: 600, stopped: true, holdNoon: true }]);
+      assert.equal(latest.stopped, true);
+      assert.equal(latest.awaitingResidents, true);
+      sent.length = 0;
+      await React.act(async () => {
+        root.render(wrap({ visible: true, playMode: 0, population: 12, blocked: false, onDue: () => {} }));
+        await flush();
+      });
+      await drainListens();
+      assert.deepEqual(sent, [{ cycleSeconds: 600, stopped: false, holdNoon: false }]);
+      assert.equal(latest.stopped, false);
+      assert.equal(latest.awaitingResidents, false);
+      assert.equal(latest.intervalMinutes, 10);
+
+      // 7. 設定が「自動」(null)なら、周期は人口の段階で決まる。
+      assert.deepEqual([0, 999, 1000, 9999, 10000, 99999, 100000].map(exports.autoEpochIntervalMinutes), [5, 5, 10, 10, 20, 20, 40]);
+      sent.length = 0;
+      await React.act(async () => {
+        for (const entry of activeListeners.get("settings-updated") ?? []) {
+          entry.handler({ payload: { epoch_interval_minutes: null, volumes: { master: 80, sfx: 70 } } });
+        }
+        await flush();
+      });
+      await drainListens();
+      assert.deepEqual(sent, [{ cycleSeconds: 300, stopped: false, holdNoon: false }]);
+      sent.length = 0;
+      await React.act(async () => {
+        root.render(wrap({ visible: true, playMode: 0, population: 250000, blocked: false, onDue: () => {} }));
+        await flush();
+      });
+      await drainListens();
+      assert.deepEqual(sent, [{ cycleSeconds: 2400, stopped: false, holdNoon: false }]);
+      assert.equal(latest.intervalMinutes, 40);
 
       await React.act(async () => {
         root.unmount();

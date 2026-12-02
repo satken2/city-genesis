@@ -140,6 +140,7 @@
     "trayReadOnlyMode": "Mod baca sahaja",
     "trayUnverified": "Belum disahkan · Versi percubaan",
     "cockpitUnstarted": "Belum mula: {{scheduled}} · Menunggu arahan mula pembinaan: {{pending}}",
+    "cockpitFirstTurn": "Tekan “Mula” untuk meneruskan ke giliran seterusnya",
     "bulldozerOn": "Jentolak: HIDUP (klik untuk membuang)",
     "bulldozerConfirmScatter": "Semua objek hiasan “{{name}}” yang ditabur akan dipadam bersama kawasan taburannya. Betul-betul padam?",
     "bulldozerOff": "Jentolak (buang lot kosong, bangunan/jalan yang dirancang & objek hiasan rupa bumi)",

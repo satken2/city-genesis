@@ -140,6 +140,7 @@
     "trayReadOnlyMode": "Modo de solo lectura",
     "trayUnverified": "No verificado · Demo",
     "cockpitUnstarted": "Sin iniciar: {{scheduled}} · A la espera de la orden de inicio: {{pending}}",
+    "cockpitFirstTurn": "Pulsa «Iniciar» para avanzar al siguiente turno",
     "bulldozerOn": "Bulldozer: ACTIVADO (clic para eliminar)",
     "bulldozerConfirmScatter": "Se eliminarán todos los elementos decorativos “{{name}}” del área dispersa. ¿Eliminar toda el área?",
     "bulldozerOff": "Bulldozer (elimina parcelas vacías, obras planificadas y elementos decorativos del terreno)",

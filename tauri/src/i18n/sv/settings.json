@@ -57,7 +57,8 @@
     },
     "epochInterval": {
       "label": "Omgångsintervall",
-      "description": "Medan tiden går startar nästa omgång automatiskt med detta intervall",
+      "description": "Medan tiden går startar nästa omgång automatiskt med detta intervall. Med ”Automatiskt” blir intervallet längre, från {{min}} till {{max}} minuter, i takt med att befolkningen växer",
+      "auto": "Automatiskt",
       "minutes": "{{minutes}} min"
     },
     "language": {

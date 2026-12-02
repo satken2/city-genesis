@@ -140,6 +140,7 @@
     "trayReadOnlyMode": "Modalità sola lettura",
     "trayUnverified": "Non verificato · Demo",
     "cockpitUnstarted": "Non avviati: {{scheduled}} · In attesa dell'ordine di avvio: {{pending}}",
+    "cockpitFirstTurn": "Premi “Avvia” per passare al turno successivo",
     "bulldozerOn": "Bulldozer: ON (clic per rimuovere)",
     "bulldozerConfirmScatter": "Tutti gli elementi decorativi “{{name}}” distribuiti nell'area verranno eliminati insieme all'intera area. Vuoi davvero eliminarli?",
     "bulldozerOff": "Bulldozer (rimuove lotti vuoti, edifici/strade pianificati ed elementi decorativi del terreno)",

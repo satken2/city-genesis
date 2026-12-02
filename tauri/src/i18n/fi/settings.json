@@ -57,7 +57,8 @@
     },
     "epochInterval": {
       "label": "Vuorojen väli",
-      "description": "Kun aika kulkee, seuraava vuoro alkaa automaattisesti tämän välein",
+      "description": "Kun aika kulkee, seuraava vuoro alkaa automaattisesti tämän välein. Kun valittuna on ”Automaattinen”, väli pitenee {{min}} minuutista {{max}} minuuttiin väkiluvun kasvaessa",
+      "auto": "Automaattinen",
       "minutes": "{{minutes}} min"
     },
     "language": {

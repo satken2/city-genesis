@@ -140,6 +140,7 @@
     "trayReadOnlyMode": "Alleen-lezenmodus",
     "trayUnverified": "Niet geverifieerd · demo",
     "cockpitUnstarted": "Niet gestart: {{scheduled}} · Wacht op startopdracht: {{pending}}",
+    "cockpitFirstTurn": "Druk op “Starten” om naar de volgende beurt te gaan",
     "bulldozerOn": "Bulldozer: AAN (klik om te verwijderen)",
     "bulldozerConfirmScatter": "Hiermee verwijder je alle verspreide decorobjecten “{{name}}” in het hele gebied. Het hele gebied verwijderen?",
     "bulldozerOff": "Bulldozer (lege percelen, geplande gebouwen/wegen en decorobjecten verwijderen)",

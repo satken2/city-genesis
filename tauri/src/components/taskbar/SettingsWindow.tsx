@@ -34,6 +34,7 @@ import {
   resolveSupportedLanguage,
 } from "../../utils/locale";
 import { SettingsRow } from "../common/SettingsRow";
+import { AUTO_INTERVAL_MAX_MINUTES, AUTO_INTERVAL_MIN_MINUTES } from "../hud/useEpochClock";
 import { defaultCurrencyUnit } from "../../utils/money";
 import "./SettingsWindow.css";
 
@@ -53,8 +54,8 @@ const VOLUME_KEYS = [
 const FONT_SIZE_MIN = 8;
 const FONT_SIZE_MAX = 32;
 
-/** 次のエポックが自動で始まるまでの分数の選択肢 */
-const EPOCH_INTERVAL_MINUTES = [5, 10, 15, 20, 30] as const;
+/** 次のエポックが自動で始まるまでの分数の選択肢。null は人口で決まる「自動」。 */
+const EPOCH_INTERVAL_MINUTES = [null, 5, 10, 15, 20, 30] as const;
 
 /**
  * Whether GPU acceleration settings are enabled.
@@ -90,7 +91,8 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   /** Whether to show the top hint bar. Default to visible if absent from settings. */
   const [hintbarVisible, setHintbarVisible] = useState(true);
   const [citizenVoiceVisible, setCitizenVoiceVisible] = useState(true);
-  const [epochIntervalMinutes, setEpochIntervalMinutes] = useState<number | null>(null);
+  // undefined は読み込み前。
+  const [epochIntervalMinutes, setEpochIntervalMinutes] = useState<number | null | undefined>(undefined);
 
   const [multiDisplay, setMultiDisplay] = useState(false);
 
@@ -289,7 +291,7 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   }
 
   /** コックピットが settings-updated を受けて Unity の時計へ渡す。 */
-  function handleEpochIntervalChange(next: number) {
+  function handleEpochIntervalChange(next: number | null) {
     setEpochIntervalMinutes(next);
     void persistCurrentSettings({ epoch_interval_minutes: next });
   }
@@ -452,17 +454,17 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
 
           <SettingsRow
             label={t("settings.epochInterval.label")}
-            description={t("settings.epochInterval.description")}
+            description={t("settings.epochInterval.description", { min: AUTO_INTERVAL_MIN_MINUTES, max: AUTO_INTERVAL_MAX_MINUTES })}
           >
             <div className="settings-seg">
               {EPOCH_INTERVAL_MINUTES.map((value) => (
                 <button
-                  key={value}
+                  key={value ?? "auto"}
                   className={`settings-seg-btn ${epochIntervalMinutes === value ? "active" : ""}`}
                   onClick={() => handleEpochIntervalChange(value)}
                   type="button"
                 >
-                  {t("settings.epochInterval.minutes", { minutes: value })}
+                  {value === null ? t("settings.epochInterval.auto") : t("settings.epochInterval.minutes", { minutes: value })}
                 </button>
               ))}
             </div>

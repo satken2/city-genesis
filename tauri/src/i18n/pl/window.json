@@ -140,6 +140,7 @@
     "trayReadOnlyMode": "Tryb tylko do odczytu",
     "trayUnverified": "Brak weryfikacji · wersja demo",
     "cockpitUnstarted": "Nierozpoczęte: {{scheduled}} · Czekające na polecenie rozpoczęcia budowy: {{pending}}",
+    "cockpitFirstTurn": "Naciśnij „Start”, aby przejść do następnej tury",
     "bulldozerOn": "Spychacz: WŁ. (kliknij, aby usunąć)",
     "bulldozerConfirmScatter": "Wszystkie obiekty dekoracyjne „{{name}}” zostaną usunięte wraz z całym obszarem rozmieszczenia. Czy na pewno usunąć?",
     "bulldozerOff": "Spychacz (usuwa puste działki, planowane budynki i drogi oraz obiekty dekoracyjne terenu)",

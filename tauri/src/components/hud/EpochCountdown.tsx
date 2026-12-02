@@ -2,7 +2,8 @@
  * 次のエポックまでの残り時間(分:秒)ボタン。
  * 数字が変わるたびに描き直すのはこの部品だけにし、コックピット全体を描き直さない。
  * 進行中に残り1分を切ると警告アイコンと同じ赤点滅を始め、残り10秒を切ると1秒ごとに短い電子音を鳴らす。
- * fixed の間(チュートリアル)は止めている表示のまま押せない。説明で止めている表示を見せるため、無効化の灰色にはしない。
+ * fixed の間(時間を固定している間)は残り時間が無いので --:-- を出し、止めている表示のまま押せない。
+ * チュートリアルの説明で止めている表示を見せるため、無効化の灰色にはしない。
  */
 import { useEffect, useRef, useState } from "react";
 import { playCountdownBeep } from "../../utils/playSound";
@@ -101,7 +102,7 @@ export function EpochCountdown({
   }, [active, total]);
 
   const label =
-    total === null
+    fixed || total === null
       ? "--:--"
       : `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
 

@@ -140,6 +140,7 @@
     "trayReadOnlyMode": "Mode hanya-baca",
     "trayUnverified": "Belum diautentikasi · versi uji coba",
     "cockpitUnstarted": "Belum dimulai: {{scheduled}} · Menunggu perintah mulai pembangunan: {{pending}}",
+    "cockpitFirstTurn": "Tekan “Mulai” untuk melanjutkan ke giliran berikutnya",
     "bulldozerOn": "Buldoser: AKTIF (klik untuk menghapus)",
     "bulldozerConfirmScatter": "Semua objek dekoratif “{{name}}” yang disebar di area ini akan dihapus bersama seluruh area sebarannya. Yakin ingin menghapus?",
     "bulldozerOff": "Buldoser (hapus lahan kosong, bangunan/jalan yang direncanakan, dan objek dekoratif medan)",
