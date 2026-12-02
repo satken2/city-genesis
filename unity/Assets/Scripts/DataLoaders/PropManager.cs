@@ -526,7 +526,7 @@ public class PropManager : BaseApiDataManager
                     { yield return RenderWorkScheduler.Continue; timer.Restart(); if (Canceled(serial, batch)) yield break; }
                 }
                 // Use commit-time heights even if terrain following finished during communication waits.
-                long terrainStamp = TerrainStamp(spec.cell);
+                long terrainStamp = TerrainStamp(spec);
                 for (int i = 0; i < points.Length; i++)
                 {
                     points[i].position.y = Height(points[i].position) + points[i].heightOffset;
@@ -537,7 +537,7 @@ public class PropManager : BaseApiDataManager
                 RemoveChunk(spec.key);
                 // If terrain arrived during height sampling, its notification targeted the old patch and was lost; schedule alignment here.
                 var chunk = new Chunk { spec = spec, points = points, basePoints = points, offered = offered,
-                    terrainStamp = terrainStamp, heightDirty = TerrainStamp(spec.cell) != terrainStamp };
+                    terrainStamp = terrainStamp, heightDirty = TerrainStamp(spec) != terrainStamp };
                 var obstacles = new List<PropGeometry.Region>();
                 var landObstacles = new List<PropGeometry.Region>();
                 foreach (var obstacle in spec.obstacles)
@@ -915,7 +915,7 @@ public class PropManager : BaseApiDataManager
                     if (!chunks.TryGetValue(key, out live) || live != chunk) continue;
                     if (chunk.points.Length == 0)
                     {
-                        if (chunk.heightDirty) chunk.terrainStamp = TerrainStamp(chunk.spec.cell);
+                        if (chunk.heightDirty) chunk.terrainStamp = TerrainStamp(chunk.spec);
                         chunk.batches.Clear(); chunk.heightDirty = false; chunk.dirty = false; chunk.offset = Offset;
                         if (timer.ElapsedMilliseconds > PerformanceConfig.SliceBudgetMs)
                         { yield return RenderWorkScheduler.Continue; timer.Restart(); }
@@ -936,7 +936,7 @@ public class PropManager : BaseApiDataManager
                     {
                         if (chunk.heightDirty)
                         {
-                            long stamp = TerrainStamp(chunk.spec.cell);
+                            long stamp = TerrainStamp(chunk.spec);
                             var points = chunk.points;
                             for (int i = 0; i < points.Length; i++)
                             {
@@ -945,7 +945,7 @@ public class PropManager : BaseApiDataManager
                                 { yield return RenderWorkScheduler.Continue; timer.Restart(); }
                             }
                             // Retry next pass if arrays are replaced or terrain arrives midway.
-                            if (ReferenceEquals(points, chunk.points) && TerrainStamp(chunk.spec.cell) == stamp)
+                            if (ReferenceEquals(points, chunk.points) && TerrainStamp(chunk.spec) == stamp)
                             { chunk.heightDirty = false; chunk.terrainStamp = stamp; }
                             chunk.dirty = true; chunk.revision++;
                         }
@@ -1076,26 +1076,29 @@ public class PropManager : BaseApiDataManager
         return Mathf.Sqrt(dx * dx + dz * dz);
     }
     /// <summary>
-    /// Combined value of displayed terrain tile revision and terrain generation. -1 if absent or unknown.
-    /// Matching values imply matching heights, so do not resample same-version tiles returning from LRU or similar sources.
+    /// Terrain signature of the patch's area under its displayed tile (TerrainManager.GetTerrainSignature). -1 if absent or unknown.
+    /// Matching values imply matching heights, so do not resample same-version tiles returning from LRU or similar sources,
+    /// nor patches whose own area kept its heights when the cell's terrain changed elsewhere.
     /// </summary>
-    private static long TerrainStamp(Vector2Int cell)
+    private long TerrainStamp(Spec spec)
     {
         var manager = Utils.CachedTerrainManager;
-        if (manager == null) return -1;
-        int version = manager.GetAttachedTerrainVersion(cell);
-        if (version < 0) return -1;
-        return ((long)(uint)manager.TerrainEpoch << 32) | (uint)version;
+        if (manager == null || manager.GetAttachedTerrainVersion(spec.cell) < 0) return -1;
+        Rect area = spec.rect;
+        area.position += new Vector2(Offset.x, Offset.z);
+        return manager.GetTerrainSignature(area) & long.MaxValue;
     }
     private void TerrainReady(Vector2Int cell, Terrain terrain)
     {
         bool hasChunks = chunksByCell.TryGetValue(cell, out var keys);
         if (hasChunks)
         {
-            long stamp = TerrainStamp(cell);
             foreach (var key in keys)
-                if (chunks.TryGetValue(key, out var chunk) && (stamp < 0 || chunk.terrainStamp != stamp))
-                { chunk.heightDirty = true; chunk.revision++; }
+            {
+                if (!chunks.TryGetValue(key, out var chunk)) continue;
+                long stamp = TerrainStamp(chunk.spec);
+                if (stamp < 0 || chunk.terrainStamp != stamp) { chunk.heightDirty = true; chunk.revision++; }
+            }
         }
         // Resample scatter preview heights even in cells without props if obstacles were fetched.
         if (hasChunks || obstacleReadyCells.Contains(cell)) previewRevision++;

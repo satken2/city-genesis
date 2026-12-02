@@ -79,7 +79,7 @@ public partial class PathManager : BaseApiDataManager
         GameObject next = old != null && old.GetComponent<RenderCacheIdentity>()?.key == key ? old : lodCache.Take(key);
         if (next != null && next != old && !IsCachedBuildTerrainCurrent(next, path))
         {
-            // The key excludes terrain signatures and terrain following ignores parked GameObjects; discard versions whose crossed-cell terrain changed while parked.
+            // The key excludes terrain signatures and terrain following ignores parked GameObjects; discard versions whose terrain along the path changed while parked.
             RenderWorkScheduler.CountEvent("path.cachedTerrainStale");
             Destroy(next);
             next = null;
@@ -1518,6 +1518,7 @@ public partial class PathManager : BaseApiDataManager
         rebuildPreviewOriginal = rebuildPreviewStandIn = null;
         pathIdsByCell.Clear();
         pathCellsById.Clear();
+        pathTerrainBlocksById.Clear();
         pathCellsVersion.Clear();
         pathPlanBoundsById.Clear();
         pathPointsCache.Clear();
@@ -4534,8 +4535,25 @@ public partial class PathManager : BaseApiDataManager
         connectionRevisions[pathId] = revision + 1;
     }
 
+    /// <summary>道路の端から、道路の形が地形を読みうる範囲までの余裕(m)。地形の署名に使う升をここまで広げる。</summary>
+    private const float PATH_SIGNATURE_TERRAIN_MARGIN = 10f;
+
     /// <summary>
-    /// Terrain signature of path crossed cells (TerrainManager.GetTerrainSignature). Without TerrainManager
+    /// 登録済みの道路の、地形の署名に使う升(TerrainManager.CollectTerrainBlocks)と署名の作り置き。
+    /// 升は道路の version が変わったら、署名は TerrainManager.SignatureRevision が変わったら作り直す。
+    /// </summary>
+    private sealed class PathTerrainBlocks
+    {
+        public int version;
+        public Vector2Int[] blocks;
+        public bool signed;
+        public long revision, signature;
+    }
+
+    private readonly Dictionary<int, PathTerrainBlocks> pathTerrainBlocksById = new Dictionary<int, PathTerrainBlocks>();
+
+    /// <summary>
+    /// Terrain signature of the blocks along the path (TerrainManager.GetBlockSignature). Without TerrainManager
     /// (including Unity-null destroyed instances), known=false; callers must treat this as unknown and must not skip work.
     /// </summary>
     private long ComputeTerrainSignature(PathSummary path, out bool known)
@@ -4547,7 +4565,44 @@ public partial class PathManager : BaseApiDataManager
             return 0;
         }
         known = true;
-        return terrain.GetTerrainSignature(GetPathCoveredCellsCached(path));
+        if (path == null) return terrain.GetBlockSignature(Array.Empty<Vector2Int>());
+        if (!pathCellsById.ContainsKey(path.path_id)) return terrain.GetBlockSignature(CollectPathTerrainBlocks(path, terrain));
+        if (!pathTerrainBlocksById.TryGetValue(path.path_id, out PathTerrainBlocks entry) || entry.version != path.version)
+            pathTerrainBlocksById[path.path_id] = entry = new PathTerrainBlocks { version = path.version, blocks = CollectPathTerrainBlocks(path, terrain) };
+        long revision = terrain.SignatureRevision;
+        if (!entry.signed || entry.revision != revision)
+        {
+            entry.signature = terrain.GetBlockSignature(entry.blocks);
+            entry.revision = revision;
+            entry.signed = true;
+        }
+        return entry.signature;
+    }
+
+    /// <summary>道路の中心線から、幅の半分と PATH_SIGNATURE_TERRAIN_MARGIN の範囲に掛かる升。</summary>
+    private Vector2Int[] CollectPathTerrainBlocks(PathSummary path, TerrainManager terrain)
+    {
+        var blocks = new HashSet<Vector2Int>();
+        List<Vector3> anchors = GetPathPlanAnchors(path);
+        if (anchors != null && anchors.Count > 0)
+        {
+            float reach = path.width * 0.5f + PATH_SIGNATURE_TERRAIN_MARGIN;
+            for (int i = 0; i < anchors.Count; i++)
+            {
+                Vector3 start = anchors[i], end = anchors[Mathf.Min(i + 1, anchors.Count - 1)];
+                // 斜めの区間でも外接矩形が帯から大きくはみ出さないよう、reach ごとに区切る。
+                int pieces = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(new Vector2(start.x, start.z), new Vector2(end.x, end.z)) / reach));
+                for (int k = 0; k < pieces; k++)
+                {
+                    Vector3 a = Vector3.Lerp(start, end, (float)k / pieces), b = Vector3.Lerp(start, end, (float)(k + 1) / pieces);
+                    terrain.CollectTerrainBlocks(Rect.MinMaxRect(Mathf.Min(a.x, b.x) - reach, Mathf.Min(a.z, b.z) - reach,
+                        Mathf.Max(a.x, b.x) + reach, Mathf.Max(a.z, b.z) + reach), blocks);
+                }
+            }
+        }
+        var result = new Vector2Int[blocks.Count];
+        blocks.CopyTo(result);
+        return result;
     }
 
     /// <summary>Range (m) around nodes where intersection corner fills or sidewalk connectors may sample terrain. Include in signatures alongside connected road cells.</summary>
@@ -4638,7 +4693,7 @@ public partial class PathManager : BaseApiDataManager
         return known && signature == stamp.terrainSignature;
     }
 
-    /// <summary>Whether a GameObject taken from the parked cache was generated with current crossed-cell terrain signatures. False if unknown.</summary>
+    /// <summary>Whether a GameObject taken from the parked cache was generated with the current signature of the terrain along the path. False if unknown.</summary>
     private bool IsCachedBuildTerrainCurrent(GameObject go, PathSummary path)
     {
         PathBuildStamp stamp = go.GetComponent<PathBuildStamp>();
@@ -4649,7 +4704,7 @@ public partial class PathManager : BaseApiDataManager
 
     /// <summary>
     /// Record generation data and terrain signatures on a road GameObject. Call after SavePathToCache and RegisterPathCells
-    /// (to sign this instance's crossed cells). Generation is synchronous, so terrain matches at start and finish.
+    /// (to sign the terrain along this instance). Generation is synchronous, so terrain matches at start and finish.
     /// buildRevision is the revision used in the render key (capture at start because recursive intersection generation may advance it).
     /// buildSerial also advances at generation start, ensuring requests enqueued during generation are not skipped.
     /// </summary>
@@ -6208,13 +6263,20 @@ public partial class PathManager : BaseApiDataManager
         }
 
         pathCellsById.Remove(pathId);
+        pathTerrainBlocksById.Remove(pathId);
+    }
+
+    /// <summary>道路の計画上の中心線(XZ)をたどる点列。通過セルと、地形の署名に使う升を求めるのに使う。</summary>
+    private List<Vector3> GetPathPlanAnchors(PathSummary path)
+    {
+        return path.curved && !(MasterDataStore.Instance?.GetPathMaster(path.path_variant)?.single_span ?? false)
+            ? IntersectionPolygonUtil.SamplePlan(path) ?? GetPathAnchorPositions(path) : GetPathAnchorPositions(path);
     }
 
     private HashSet<Vector2Int> GetPathCoveredCells(PathSummary path)
     {
         HashSet<Vector2Int> cells = new HashSet<Vector2Int>();
-        List<Vector3> anchors = path.curved && !(MasterDataStore.Instance?.GetPathMaster(path.path_variant)?.single_span ?? false)
-            ? IntersectionPolygonUtil.SamplePlan(path) ?? GetPathAnchorPositions(path) : GetPathAnchorPositions(path);
+        List<Vector3> anchors = GetPathPlanAnchors(path);
         if (anchors == null || anchors.Count == 0) return cells;
 
         float halfWidth = path.width * 0.5f;

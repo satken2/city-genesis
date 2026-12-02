@@ -94,6 +94,21 @@ public partial class TerrainManager : BaseApiDataManager
     private Dictionary<Vector2Int, int> dynamicCellVersions = new Dictionary<Vector2Int, int>();
 
     /// <summary>
+    /// 書き換えたセルの升ごとの高さのハッシュ(<see cref="TerrainSurfaceSampler.BlockHashes"/>)。受信した最新の版と、その1つ前の版のぶんを持つ。
+    /// 表示中のタイルの版から、そのタイルが映している高さの内容を引くために使う。書き換えの無いセルは持たない。
+    /// </summary>
+    private sealed class CellBlocks
+    {
+        public int version, previousVersion = -1;
+        public uint[] blocks, previousBlocks;
+    }
+
+    private readonly Dictionary<Vector2Int, CellBlocks> cellBlocks = new Dictionary<Vector2Int, CellBlocks>();
+
+    /// <summary>タイルの公開・退避・書き換え、升の内容の受信、全消去のたびに進む。</summary>
+    private int surfaceRevision;
+
+    /// <summary>
     /// Latest /terrain/cell-versions response in Unity cell coordinates. Terrain revisions change only during epochs/edits,
     /// always followed by ReloadAllData → InvalidateCellVersions, so reuse for camera-triggered batches (never refetch on a timer:
     /// while an epoch runs the core must not be asked).
@@ -1024,6 +1039,7 @@ public partial class TerrainManager : BaseApiDataManager
                 else DestroyTerrainTileObject(t.gameObject);
             }
             dynamicCellVersions.Remove(cellIndex);
+            surfaceRevision++;
             Utils.InvalidateHeightCache();
             HeightmapTextureManager.Instance?.MarkSurfaceChanged(cellIndex);
             UpdateNeighborsForAdjacents(cellIndex);
@@ -1062,6 +1078,8 @@ public partial class TerrainManager : BaseApiDataManager
         Utils.InvalidateHeightCache();
         loadedCells.Clear();
         dynamicCellVersions.Clear();
+        cellBlocks.Clear();
+        surfaceRevision++;
 
         foreach (var entry in tileCache.Values)
         {
@@ -1200,12 +1218,14 @@ public partial class TerrainManager : BaseApiDataManager
         pending.Sort((a, b) => (new Vector2(a.x * CellSize - camera.x, a.y * CellSize - camera.z)).sqrMagnitude.CompareTo(
             (new Vector2(b.x * CellSize - camera.x, b.y * CellSize - camera.z)).sqrMagnitude));
         var jobs = new List<TileJob>();
+        var patches = new List<HeightStreamRequest>();
         bool firstPass = true;
         bool incomplete;
         do
         {
             incomplete = false;
             jobs.Clear();
+            patches.Clear();
             foreach (var cell in pending)
             {
                 int version = versions.TryGetValue(cell, out int value) ? value : 0;
@@ -1216,10 +1236,19 @@ public partial class TerrainManager : BaseApiDataManager
                     if (tileJobs.TryGetValue(cell, out TileJob running) && !running.done && !IsJobCanceled(running)) jobs.Add(running);
                     continue;
                 }
+                if (!force && TryPatchTile(cell, version, out HeightStreamRequest patch))
+                {
+                    patches.Add(patch);
+                    yield return RenderWorkScheduler.Continue;
+                    if (batch.IsCanceled) yield break;
+                    continue;
+                }
                 jobs.Add(EnsureTileJob(cell, version, force));
             }
             // Do not stop jobs on batch cancellation; subsequent batches reuse them.
             if (jobs.Count > 0) yield return new WaitUntil(() => batch.IsCanceled || AllTileJobsDone(jobs));
+            if (batch.IsCanceled) yield break;
+            if (patches.Count > 0) yield return new WaitUntil(() => batch.IsCanceled || patches.TrueForAll(request => request.notified));
             if (batch.IsCanceled) yield break;
             foreach (var cell in pending)
             {
@@ -1239,18 +1268,93 @@ public partial class TerrainManager : BaseApiDataManager
 
     public bool HasSurfaceTile(Vector2Int cell) => terrainTiles.TryGetValue(cell, out var tile) && tile != null;
 
-    /// <summary>Actual terrain data revision, unchanged by camera-driven tile residency changes.</summary>
+    /// <summary>
+    /// 表示中のタイルを、版 version の高さへ、内容の変わった升の範囲だけ書き換える。表示・コライダー・接地の参照先と版はこの1ステップで切り替わり、
+    /// 通知は組み立て直したタイルと同じく <see cref="TileNotifyWorker"/> が送る(notice はその完了を待つための要求)。
+    /// 高さの変わった升が無くても、版が進んだことを待っている詳細生成のために通知する。
+    /// 変わった範囲が帯1本ぶん(1ステップで書ける量)を超えるとき、タイルの映す内容か新しい内容を升で引けないとき、
+    /// そのセルのタイルを作る仕事が動いているときは、何もせず false を返す(呼び出し側が組み立て直す)。
+    /// </summary>
+    private bool TryPatchTile(Vector2Int cell, int version, out HeightStreamRequest notice)
+    {
+        notice = null;
+        TerrainSurfaceSampler sampler = surfaceSampler;
+        if (sampler == null || sampler.Version(cell) != version || tileJobs.ContainsKey(cell) || pendingStreamRequests.ContainsKey(cell)) return false;
+        if (!terrainTiles.TryGetValue(cell, out Terrain tile) || tile == null) return false;
+        uint[] before = BlocksAt(cell, GetAttachedTerrainVersion(cell));
+        uint[] after = BlocksAt(cell, version);
+        if (before == null || after == null) return false;
+
+        List<RectInt> ranges = TerrainSurfaceSampler.ChangedTileRanges(before, after,
+            terrainSettings.cell_size / terrainSettings.dynamic_map_spacing, TILE_RESOLUTION);
+        int samples = 0;
+        foreach (RectInt range in ranges) samples += range.width * range.height;
+        if (samples > STREAM_BAND_ROWS * TILE_RESOLUTION) return false;
+
+        try
+        {
+            Vector2Int backend = UnityCellToBackendCell(cell);
+            var parts = new List<float[,]>(ranges.Count);
+            foreach (RectInt range in ranges)
+            {
+                var part = new float[range.height, range.width];
+                sampler.TilePatch(backend, TILE_RESOLUTION, range.x, range.y, part);
+                for (int r = 0; r < range.height; r++)
+                    for (int c = 0; c < range.width; c++)
+                    {
+                        float value = part[r, c];
+                        if (float.IsNaN(value) || float.IsInfinity(value)) return false;
+                        part[r, c] = Mathf.Clamp01((value + SeaFloorDepthSpan) / terrainSize.y);
+                    }
+                parts.Add(part);
+            }
+            TerrainData data = tile.terrainData;
+            for (int i = 0; i < ranges.Count; i++) data.SetHeights(ranges[i].x, ranges[i].y, parts[i]);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogException(ex);
+            return false;
+        }
+        dynamicCellVersions[cell] = version;
+        surfaceRevision++;
+        Utils.InvalidateHeightCache();
+        updatedTerrainCellsThisLoad.Add(cell);
+        notice = new HeightStreamRequest { version = version, done = true, succeeded = true };
+        EnqueueTileNotification(new TileNotification { cell = cell, tile = tile, epoch = clearEpoch, request = notice });
+        RenderWorkScheduler.CountEvent("terrain.tilePatched");
+        return true;
+    }
+
+    /// <summary>
+    /// Actual terrain data revision, unchanged by camera-driven tile residency changes.
+    /// 書き換えたセルは area に掛かる升の高さの内容で表すので、セルの版が進んでも area の高さが同じなら値は変わらない。
+    /// </summary>
     public string GetContentStamp(Rect area)
     {
         if (cachedCellVersions == null || cellVersionsDirty)
             return "unverified:" + cellVersionsGeneration + ":" + GetSurfaceStamp(area);
         var key = new System.Text.StringBuilder();
         key.Append(clearEpoch);
+        BlockRange(area, out Vector2Int min, out Vector2Int max);
+        int count = BlocksPerCell;
         WorldRectToCellRange(area.xMin, area.yMin, area.xMax, area.yMax, out Vector2Int minCell, out Vector2Int maxCell);
         for (int z = minCell.y; z <= maxCell.y; z++) for (int x = minCell.x; x <= maxCell.x; x++)
         {
             var cell = new Vector2Int(x, z);
-            key.Append(':').Append(x).Append(',').Append(z).Append('=').Append(cachedCellVersions.TryGetValue(cell, out int version) ? version : 0);
+            int version = cachedCellVersions.TryGetValue(cell, out int value) ? value : 0;
+            key.Append(':').Append(x).Append(',').Append(z).Append('=');
+            uint[] blocks = BlocksAt(cell, version);
+            if (blocks == null)
+            {
+                key.Append(version);
+                continue;
+            }
+            ulong sum = 0;
+            for (int bz = Mathf.Max(min.y, z * count); bz <= Mathf.Min(max.y, z * count + count - 1); bz++)
+                for (int bx = Mathf.Max(min.x, x * count); bx <= Mathf.Min(max.x, x * count + count - 1); bx++)
+                    sum += SplitMix64((((ulong)(uint)bx << 32) | (uint)bz) ^ SplitMix64(blocks[(bz - z * count) * count + (bx - x * count)]));
+            key.Append('b').Append(sum);
         }
         return key.ToString();
     }
@@ -1339,17 +1443,115 @@ public partial class TerrainManager : BaseApiDataManager
     }
 
     /// <summary>
-    /// Terrain signature for all cells overlapping area. Matching revisions, overview, and generation produce identical values after reentry.
-    /// Version of GetSurfaceStamp without string construction; equal values imply equal heights.
+    /// area の高さを決める升すべての地形の署名。同じ値なら area の高さは同じで、常駐から外れて戻っても同じ値になる。
+    /// タイルを表示中で内容を引けるセルは升ごとの高さの内容を、それ以外のセルはタイルの版(タイルが無ければ全景の版)を混ぜる。
+    /// セルの版が進んでも、area の高さが変わっていなければ値は変わらない。
     /// </summary>
     public long GetTerrainSignature(Rect area)
     {
-        WorldRectToCellRange(area.xMin, area.yMin, area.xMax, area.yMax, out Vector2Int minCell, out Vector2Int maxCell);
+        BlockRange(area, out Vector2Int min, out Vector2Int max);
+        int count = BlocksPerCell;
+        var cursor = new BlockCursor();
         ulong sum = 0;
-        for (int z = minCell.y; z <= maxCell.y; z++)
-            for (int x = minCell.x; x <= maxCell.x; x++)
-                sum += CellSignatureTerm(new Vector2Int(x, z));
+        for (int z = min.y; z <= max.y; z++)
+            for (int x = min.x; x <= max.x; x++)
+                sum += BlockTerm(x, z, count, ref cursor);
         return FinishTerrainSignature(sum);
+    }
+
+    /// <summary><see cref="CollectTerrainBlocks"/> で集めた升の地形の署名。値の意味は <see cref="GetTerrainSignature(Rect)"/> と同じ。</summary>
+    public long GetBlockSignature(Vector2Int[] blocks)
+    {
+        int count = BlocksPerCell;
+        var cursor = new BlockCursor();
+        ulong sum = 0;
+        for (int i = 0; i < blocks.Length; i++) sum += BlockTerm(blocks[i].x, blocks[i].y, count, ref cursor);
+        return FinishTerrainSignature(sum);
+    }
+
+    /// <summary>area の高さを決める升を into に足す。升の番号は「Unity のセル番号 × セルの一辺の升の数 + セル内の升番号」。</summary>
+    public void CollectTerrainBlocks(Rect area, HashSet<Vector2Int> into)
+    {
+        BlockRange(area, out Vector2Int min, out Vector2Int max);
+        for (int z = min.y; z <= max.y; z++)
+            for (int x = min.x; x <= max.x; x++)
+                into.Add(new Vector2Int(x, z));
+    }
+
+    /// <summary>地形の署名が変わりうる出来事のたびに変わる値。署名を作り置くときの鍵に使う。</summary>
+    public long SignatureRevision => ((long)surfaceRevision << 32) ^ OverviewDataRevision;
+
+    /// <summary>升の一辺(m)。</summary>
+    private float BlockSize => TerrainSurfaceSampler.BlockNodes * (terrainSettings != null ? terrainSettings.dynamic_map_spacing : 1);
+
+    /// <summary>セルの一辺の升の数。</summary>
+    private int BlocksPerCell => terrainSettings != null
+        ? TerrainSurfaceSampler.BlocksPerSide(terrainSettings.cell_size / terrainSettings.dynamic_map_spacing + 1)
+        : Mathf.Max(1, Mathf.CeilToInt(CellSize / TerrainSurfaceSampler.BlockNodes));
+
+    private static Vector2Int WorldToBlock(float x, float z, int count, float size)
+    {
+        Vector2Int cell = WorldToCell(x, z);
+        return new Vector2Int(
+            cell.x * count + Mathf.Clamp(Mathf.FloorToInt((x - cell.x * CellSize) / size), 0, count - 1),
+            cell.y * count + Mathf.Clamp(Mathf.FloorToInt((z - cell.y * CellSize) / size), 0, count - 1));
+    }
+
+    /// <summary>area の高さを決める升の範囲(両端を含む)。area のすぐ外の節点も area の中の面を張るので、節点の間隔ぶん広げる。</summary>
+    private void BlockRange(Rect area, out Vector2Int min, out Vector2Int max)
+    {
+        int count = BlocksPerCell;
+        float size = BlockSize, margin = size / TerrainSurfaceSampler.BlockNodes;
+        min = WorldToBlock(area.xMin - margin, area.yMin - margin, count, size);
+        max = WorldToBlock(area.xMax + margin, area.yMax + margin, count, size);
+    }
+
+    /// <summary>連続する升の署名の項を求める間、直前のセルのタイルの内容を持ち回る。</summary>
+    private struct BlockCursor
+    {
+        public bool valid;
+        public Vector2Int cell;
+        public uint[] blocks;
+        public ulong cellTerm;
+    }
+
+    private ulong BlockTerm(int x, int z, int count, ref BlockCursor cursor)
+    {
+        var cell = new Vector2Int(FloorDiv(x, count), FloorDiv(z, count));
+        if (!cursor.valid || cursor.cell != cell)
+        {
+            cursor.valid = true;
+            cursor.cell = cell;
+            cursor.blocks = BlocksAt(cell, GetAttachedTerrainVersion(cell));
+            cursor.cellTerm = cursor.blocks != null ? 0UL : CellSignatureTerm(cell);
+        }
+        ulong key = ((ulong)(uint)x << 32) | (uint)z;
+        if (cursor.blocks == null) return SplitMix64(key ^ cursor.cellTerm);
+        return SplitMix64(key ^ SplitMix64(cursor.blocks[(z - cell.y * count) * count + (x - cell.x * count)]));
+    }
+
+    private static int FloorDiv(int value, int divisor) => value >= 0 ? value / divisor : -((-value + divisor - 1) / divisor);
+
+    /// <summary>セル cell の版 version の升ごとの高さのハッシュ。書き換えの無いセルと、最新・1つ前のどちらでもない版は null。</summary>
+    private uint[] BlocksAt(Vector2Int cell, int version)
+    {
+        if (version < 0 || !cellBlocks.TryGetValue(cell, out CellBlocks entry)) return null;
+        uint[] blocks = entry.version == version ? entry.blocks : entry.previousVersion == version ? entry.previousBlocks : null;
+        int count = BlocksPerCell;
+        return blocks != null && blocks.Length == count * count ? blocks : null;
+    }
+
+    private void RecordCellBlocks(Vector2Int cell, int version, uint[] blocks)
+    {
+        if (!cellBlocks.TryGetValue(cell, out CellBlocks entry)) cellBlocks[cell] = entry = new CellBlocks { version = version };
+        if (entry.version != version)
+        {
+            entry.previousVersion = entry.version;
+            entry.previousBlocks = entry.blocks;
+            entry.version = version;
+        }
+        entry.blocks = blocks;
+        surfaceRevision++;
     }
 
     /// <summary>Order-independent terrain signature for an arbitrary cell set.</summary>
@@ -1357,14 +1559,6 @@ public partial class TerrainManager : BaseApiDataManager
     {
         ulong sum = 0;
         if (cells != null) for (int i = 0; i < cells.Count; i++) sum += CellSignatureTerm(cells[i]);
-        return FinishTerrainSignature(sum);
-    }
-
-    /// <summary>Order-independent terrain signature for an arbitrary cell set.</summary>
-    public long GetTerrainSignature(HashSet<Vector2Int> cells)
-    {
-        ulong sum = 0;
-        if (cells != null) foreach (var cell in cells) sum += CellSignatureTerm(cell);
         return FinishTerrainSignature(sum);
     }
 
@@ -1483,6 +1677,10 @@ public partial class TerrainManager : BaseApiDataManager
                 var heights = new float[size * size];
                 Buffer.BlockCopy(bytes, 0, heights, 0, bytes.Length);
                 edited[backend] = heights;
+                Task<uint[]> hash = BackgroundWork.Run(() => TerrainSurfaceSampler.BlockHashes(heights, size));
+                yield return Utils.WaitTask(hash);
+                if (epoch != clearEpoch || hash.IsFaulted) { onDone(null); yield break; }
+                RecordCellBlocks(item.Key, item.Value, hash.Result);
             }
         }
         onDone(new TerrainSurfaceSampler(nearHeights, nearRows, nearCols, terrainSettings, edited, versions));
@@ -1931,6 +2129,7 @@ public partial class TerrainManager : BaseApiDataManager
                                 staged = null;
                                 published = terrainTiles[cell];
                                 dynamicCellVersions[cell] = active.version;
+                                surfaceRevision++;
                                 loadedCells.Add(cell);
                                 updatedTerrainCellsThisLoad.Add(cell);
                                 active.succeeded = true;
@@ -2133,6 +2332,7 @@ public partial class TerrainManager : BaseApiDataManager
         terrainTiles[cellIndex] = tile;
         loadedCellMaskDirty = true;
         dynamicCellVersions[cellIndex] = request.version;
+        surfaceRevision++;
         loadedCells.Add(cellIndex);
         updatedTerrainCellsThisLoad.Add(cellIndex);
         Utils.InvalidateHeightCache();

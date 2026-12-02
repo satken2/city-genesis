@@ -51,6 +51,84 @@ public sealed class TerrainSurfaceSampler
         Sample(xs, zs, output);
     }
 
+    /// <summary>Tile と同じ格子のうち、列 col0・行 row0 から output の大きさぶんだけを求める。値は Tile の同じ位置と一致する。</summary>
+    public void TilePatch(Vector2Int backendCell, int resolution, int col0, int row0, float[,] output)
+    {
+        var xs = new double[output.GetLength(1)];
+        var zs = new double[output.GetLength(0)];
+        Array.Copy(Linspace(backendCell.x * cellSize, (backendCell.x + 1) * cellSize, resolution), col0, xs, 0, xs.Length);
+        Array.Copy(Linspace(backendCell.y * cellSize, (backendCell.y + 1) * cellSize, resolution), row0, zs, 0, zs.Length);
+        Sample(xs, zs, output);
+    }
+
+    /// <summary>升(高さが変わったかを見る単位)の一辺の節点間隔の数。</summary>
+    public const int BlockNodes = 10;
+
+    /// <summary>一辺 nodeSize 節点のセルを升に分けたときの、一辺の升の数。</summary>
+    public static int BlocksPerSide(int nodeSize) => (nodeSize - 1 + BlockNodes - 1) / BlockNodes;
+
+    /// <summary>
+    /// 書き換えたセルの節点格子(行 z × 列 x、一辺 size)の、升ごとの高さの内容のハッシュ(行 z × 列 x)。
+    /// 升は境界の節点を隣と共有するので、境界の節点が変わると、その節点から面を張る両側の升が変わる。
+    /// </summary>
+    public static uint[] BlockHashes(float[] nodes, int size)
+    {
+        int count = BlocksPerSide(size);
+        var hashes = new uint[count * count];
+        for (int bz = 0; bz < count; bz++)
+        {
+            int z1 = Math.Min((bz + 1) * BlockNodes, size - 1);
+            for (int bx = 0; bx < count; bx++)
+            {
+                int x1 = Math.Min((bx + 1) * BlockNodes, size - 1);
+                uint hash = 2166136261u;
+                for (int z = bz * BlockNodes; z <= z1; z++)
+                {
+                    int row = z * size;
+                    for (int x = bx * BlockNodes; x <= x1; x++)
+                        hash = (hash ^ (uint)BitConverter.SingleToInt32Bits(nodes[row + x])) * 16777619u;
+                }
+                hashes[bz * count + bx] = hash;
+            }
+        }
+        return hashes;
+    }
+
+    /// <summary>
+    /// 升のハッシュが before から after へ変わったとき、高さの変わりうるタイルの格子点の範囲(x が列、y が行)。
+    /// 変わった升を長方形にまとめ、升の節点から面を張る格子点(升の両端から節点の間隔ぶん外まで)に広げる。
+    /// nodes はセルの一辺の節点の間隔の数、resolution はタイルの一辺の格子点の数。
+    /// </summary>
+    public static List<RectInt> ChangedTileRanges(uint[] before, uint[] after, int nodes, int resolution)
+    {
+        int count = BlocksPerSide(nodes + 1);
+        double scale = (resolution - 1) / (double)nodes;
+        var changed = new bool[after.Length];
+        for (int i = 0; i < after.Length; i++) changed[i] = before[i] != after[i];
+        var ranges = new List<RectInt>();
+        for (int z = 0; z < count; z++)
+            for (int x = 0; x < count; x++)
+            {
+                if (!changed[z * count + x]) continue;
+                // 変わった升を、右へ、次に下へ伸ばした長方形にまとめる。
+                int x1 = x, z1 = z;
+                while (x1 + 1 < count && changed[z * count + x1 + 1]) x1++;
+                bool grows = true;
+                while (grows && z1 + 1 < count)
+                {
+                    for (int i = x; i <= x1 && grows; i++) grows = changed[(z1 + 1) * count + i];
+                    if (grows) z1++;
+                }
+                for (int j = z; j <= z1; j++) for (int i = x; i <= x1; i++) changed[j * count + i] = false;
+                int col0 = Math.Max(0, (int)Math.Ceiling((x * BlockNodes - 1) * scale));
+                int row0 = Math.Max(0, (int)Math.Ceiling((z * BlockNodes - 1) * scale));
+                int col1 = Math.Min(resolution - 1, (int)Math.Floor((Math.Min((x1 + 1) * BlockNodes, nodes) + 1) * scale));
+                int row1 = Math.Min(resolution - 1, (int)Math.Floor((Math.Min((z1 + 1) * BlockNodes, nodes) + 1) * scale));
+                ranges.Add(new RectInt(col0, row0, col1 - col0 + 1, row1 - row0 + 1));
+            }
+        return ranges;
+    }
+
     private static double[] Linspace(double start, double stop, int count)
     {
         var values = new double[count];

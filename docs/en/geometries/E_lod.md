@@ -41,7 +41,7 @@ Buildings and roads choose Close, Normal, or Far individually; props also suppor
 
 Promotion from Far waits until the terrain tile beneath a building or crossed by a road is published, avoiding immediate reconstruction of detailed shapes built on coarse citywide elevation. Long normal roads divide surfaces into fixed spline sections with independent draw LOD.
 
-Rendering centerlines, after intersection trimming, are reused while road data and traversed terrain-cell versions remain unchanged. Centerline changes advance the road geometry version, which dependent renderers such as vehicles and transit highlights use to detect changes.
+Rendering centerlines, after intersection trimming, are reused while road data and the terrain along the road remain unchanged. Centerline changes advance the road geometry version, which dependent renderers such as vehicles and transit highlights use to detect changes.
 
 ## Citywide overview
 

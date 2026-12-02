@@ -28,9 +28,9 @@ To synchronize the copy, receive every building, road, and parcel ID with its `v
 
 ## Terrain retrieval and publication
 
-Build tiles separately from the display, replacing them only when complete. Display, collider, grounding reference, and version switch together before `OnTerrainTileReady`. Tile-building lifetime follows cell residency and survives batch cancellation. Departing tiles remain hidden for reuse if their versions still match. Tiles for nearby nonresident cells are built ahead when idle.
+Build tiles separately from the display, replacing them only when complete. When only a small area changed, rewrite just that area of the displayed tile in one step. Either way, display, collider, grounding reference, and version switch together before `OnTerrainTileReady`. Tile-building lifetime follows cell residency and survives batch cancellation. Departing tiles remain hidden for reuse if their versions still match. Tiles for nearby nonresident cells are built ahead when idle.
 
-Objects compare `TerrainManager.GetTerrainSignature` against the value used during generation to decide whether to rebuild, rather than relying on notifications alone.
+Objects compare the terrain signature of the area whose heights they read (`TerrainManager.GetTerrainSignature`) against the value used during generation to decide whether to rebuild, rather than relying on notifications alone. The signature is built from the height contents of small blocks that divide each edited cell. When a distant part of the same cell changes and the cell version advances, objects whose own area kept its heights are not rebuilt.
 
 ## Dependent rendering order
 
