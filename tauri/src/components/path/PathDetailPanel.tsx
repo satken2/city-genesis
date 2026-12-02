@@ -24,7 +24,7 @@ import { describeError } from "../../utils/errors";
 import { PATH_APPEARANCE_STANDARD, PLAY_MODE_SCENARIO } from "../../constants";
 
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
@@ -76,6 +76,7 @@ import "../agent/AgentDetailPanel.css";
 import "./PathDetailPanel.css";
 import { playSound } from "../../utils/playSound";
 import notificationSound from "../../assets/sounds/notification.mp3";
+import okSound from "../../assets/sounds/ok.mp3";
 import rocketIcon from "../../assets/images/ui/rocket.png";
 
 type PathDetailPanelProps = {
@@ -392,8 +393,15 @@ export function PathDetailPanel({
   const hasBasicGrid = showZoneRow || showFollowTerrainRow || showColorRow || showAppearanceRow;
   const hasCondition = hasPathCondition(pathData);
 
+  function handleOperationClick(event: MouseEvent<HTMLDivElement>) {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>(".operation-panel .operation-btn");
+    if (button && !button.disabled) {
+      playSound(okSound);
+    }
+  }
+
   return (
-    <div className="agent-detail">
+    <div className="agent-detail" onClick={handleOperationClick}>
       <InfoHeader
         iconSrc={iconSrc}
         status={pathData.status}

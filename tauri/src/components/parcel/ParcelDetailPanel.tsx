@@ -22,7 +22,7 @@ import { describeError } from "../../utils/errors";
 import { PLAY_MODE_SCENARIO } from "../../constants";
 
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { listen } from "@tauri-apps/api/event";
 import { invoke } from "@tauri-apps/api/core";
@@ -53,6 +53,8 @@ import {
 import { IPC_EVENT_EDIT_PARCEL_UPDATE_SHAPE } from "../../utils/ipc";
 import { STATUS_ACTIVE } from "../../constants";
 import "./ParcelDetailPanel.css";
+import { playSound } from "../../utils/playSound";
+import okSound from "../../assets/sounds/ok.mp3";
 
 type ResourceListItem = {
   resource_id: number;
@@ -422,8 +424,15 @@ export function ParcelDetailPanel({
   /** Facing-path display name. Unnamed paths use "Path #id". */
   const frontPathLabel = (id: number, name?: string | null) => name || t("path.titleWithId", { id });
 
+  function handleOperationClick(event: MouseEvent<HTMLDivElement>) {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>(".operation-panel .operation-btn");
+    if (button && !button.disabled) {
+      playSound(okSound);
+    }
+  }
+
   return (
-    <div className="agent-detail">
+    <div className="agent-detail" onClick={handleOperationClick}>
       <InfoHeader
         iconSrc={iconSrc}
         status={parcelData.status ?? STATUS_ACTIVE}
