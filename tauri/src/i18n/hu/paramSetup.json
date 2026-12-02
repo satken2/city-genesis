@@ -211,9 +211,9 @@
     "cityNameLabel": "Város neve",
     "insigniaLabel": "Címer és városzászló",
     "languageLabel": "A város nyelve",
-    "languageNote": "*Később nem módosítható",
     "simulationDaysLabel": "Szimulált napok száma",
     "simulationDaysNote": "*Később nem módosítható",
+    "cheatModeTitle": "Csalás mód",
     "skipConstruction": {
       "label": "Építési idő és költség kihagyása",
       "building": "Épületek",

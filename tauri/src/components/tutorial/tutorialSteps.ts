@@ -10,7 +10,6 @@
 import { DEFINITIONS } from "../../tutorial/definitions";
 import scenario4Thumbnail from "../../assets/images/scenarios/scenario4.png";
 import tradeScenarioThumbnail from "../../assets/images/scenarios/trade.png";
-import highwayScenarioThumbnail from "../../assets/images/scenarios/highway.png";
 import miningScenarioThumbnail from "../../assets/images/scenarios/mining.png";
 import tourismScenarioThumbnail from "../../assets/images/scenarios/tourism.png";
 import marineScenarioThumbnail from "../../assets/images/scenarios/marine.png";
@@ -39,13 +38,12 @@ export interface TutorialScenario {
 }
 
 /** List order (learning sequence) */
-const SCENARIO_ORDER = ["controls", "marine", "scenario4", "trade", "highway", "mining", "tourism"];
+const SCENARIO_ORDER = ["controls", "marine", "scenario4", "trade", "mining", "tourism"];
 
 const THUMBNAILS: Record<string, string> = {
   controls: controlsScenarioThumbnail,
   scenario4: scenario4Thumbnail,
   trade: tradeScenarioThumbnail,
-  highway: highwayScenarioThumbnail,
   mining: miningScenarioThumbnail,
   tourism: tourismScenarioThumbnail,
   marine: marineScenarioThumbnail,

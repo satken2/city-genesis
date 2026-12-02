@@ -29,13 +29,11 @@
         "climateEffects_week": "Heikko auringonpaiste pienentää aurinkovoiman ja heikko tuuli tuulivoiman tuotantoa. Maatalouteen vaikuttavat myös lämpötila ja sademäärä. Painamalla ilmastopaneelia näet, miten tämän viikon olosuhteet vaikuttavat kunkin laitoksen tuotantotehoon. Ota huomioon, että tuotanto vaihtelee vuodenajan mukaan, kun rakennat laitoksia.",
         "notifications": "”Ilmoitusten” luku kertoo, montako varoitusta tai huomautusta kannattaa tarkistaa nyt. Punainen vilkkuva luku tarkoittaa ongelmaa, joka haittaa kaupungin toimintaa ja vaatii pikaista korjausta. Keltainen luku on huomautus esimerkiksi kasvuun varautumisesta tai ongelmasta, jonka korjaaminen vie aikaa. Paina ensin painiketta ja lue ilmoitukset.",
         "notificationActions": "Jos ilmoitus koskee tiettyä laitosta tai kaupunginosaa, voit painaa riviä nähdäksesi lisätietoja. Korjaa ongelma sen syyn mukaan: yhdistä irrallinen voimalinja tai varmista, että laitos saa puuttuvat raaka-aineet. Jatkuvan ongelman ilmoitus poistuu, kun syy on korjattu. Tarkista korjauksen jälkeen seuraavan kuun tulokset.",
-        "epochClock": "”Aloita”-painikkeen vasemmalla puolella oleva luku on aika siihen, kun seuraava vuoro alkaa itsestään. Kun luku on 0:00, seuraava vuoro alkaa aivan kuin olisit painanut ”Aloita”. Kaupunki muuttuu vain vuoron aikana, joten tämä lähtölaskenta on vain suuntaa antava pelitahdin mittari. Painamalla lukua voit pysäyttää lähtölaskennan; pysäytettynä luvun ympärillä on keltainen kehys. Pysäyttäminen ei vaikuta peliin mitenkään: vuorot etenevät silloin vain, kun painat ”Aloita”. Pysäytä huoletta aina, kun haluat miettiä rauhassa. Opetusohjelman aikana lähtölaskenta on pysäytetty, ja luvun tilalla näkyy ”--:--”."
+        "epochClock": "Lähtölaskenta näyttää jäljellä olevan ajan ennen kuin seuraava vuoro alkaa automaattisesti. Tämä aika on vain suuntaa antava, ja voit pysäyttää lähtölaskennan milloin tahansa napsauttamalla sitä. Opetusohjelman aikana lähtölaskenta on pysäytetty."
       },
       "step3": {
         "title": "Etsi ongelmia vaihtamalla näkymää",
-        "open": "Kaupungin ulkonäöstä on vaikea nähdä sähköpulaa tai liikenneruuhkia. ”Näkymä” tuo haluamasi tiedot kartalle. Avaa paneeli painamalla ohjaamon ”Näkymä”-painiketta.",
-        "tabs": "Pystysuorista välilehdistä valitset tarkasteltavan kohteen, kuten rakennukset, tiet, tontit tai kaupunginosat. Jos tiedot menevät päällekkäin ja näkymä on sekava, voit piilottaa tarpeettomat kohteet. Katso näkymän käyttö painamalla ”Seuraava”.",
-        "modes": "Kunkin välilehden painikkeilla valitset, minkä tiedon mukaan kohteet väritetään. Etsi ruuhkaisia teitä tai ongelmallisia rakennuksia ja mieti niiden avulla ratkaisuja. Voit tutkia kohdetta tarkemmin napsauttamalla sitä 3D-näkymässä. Paina ”Seuraava”."
+        "description": "Kaupungin ulkonäöstä on vaikea nähdä sähköpulaa tai liikenneruuhkia. Ohjaamon ”Näkymä”-painikkeella voit valita tarkasteltavat kohteet, kuten rakennukset, tiet, tontit tai kaupunginosat, värittää ne kartalle haluamasi tiedon mukaan tai piilottaa tarpeettomat kohteet. Käytä sitä, kun etsit ruuhkaisia teitä tai ongelmallisia rakennuksia."
       },
       "step4": {
         "title": "Tutustu kaupunkirakentamisen työkaluihin",
@@ -390,29 +388,6 @@
         "title": "Laita tavarajunat liikkeelle"
       }
     },
-    "highway": {
-      "title": "Rakenna moottoritie",
-      "description": "Kasvava kaupunki tarvitsee autoille uuden reitin. Vie moottoritie paikallistien yli ja rakenna rampit, jotta autoilijat pääsevät moottoritieltä kaupunkiin.",
-      "step1": {
-        "title": "Risteä ylätasossa",
-        "open": "Ylitä keskellä kulkeva tavallinen tie ylätasolla kulkevalla moottoritiellä. Avaa kuvakepaneelista ”Tiet, raiteet ja infra” ja valitse kohdasta ”Moottoritiet” ”Kaksikaistainen moottoritie”.",
-        "start": "Aseta moottoritien alkupiste napsauttamalla hiiren vasemmalla painikkeella vaaleansinisen ympyrän sisällä. Alkupiste kiinnittyy 7 metrin korkeudella olevaan siltaan.",
-        "end": "Aseta loppupiste napsauttamalla hiiren vasemmalla painikkeella keltaisen ympyrän sisällä. Se kiinnittyy samaan 7 metrin korkeuteen tavallisen tien toisella puolella.",
-        "confirm": "Tallenna painamalla rakennuspaneelin ”Vahvista” ja paina sitten ”Seuraava”. Koska kyseessä on opetusohjelma, rakennusaika ohitetaan ja tie valmistuu heti."
-      },
-      "step2": {
-        "title": "Nimeä moottoritie",
-        "description": "Teitä voi hallita antamalla niille nimen. Rakentamasi moottoritien tietoikkunan yläreunassa tie on nyt ”Ei mitään (nimetön tie)”, joten anna sille haluamasi nimi."
-      },
-      "step3": {
-        "title": "Rakenna ramppi",
-        "description": "Rakenna ramppi, joka yhdistää moottoritien tavalliseen tiehen. Valitse tien tyypiksi ”Ramppi” ja liitä loivasti kaartuva ramppi näytön keltaisen merkin kohdalta moottoritiehen."
-      },
-      "step4": {
-        "title": "Tarkista eritasoliittymä",
-        "description": "Napsauttamalla rampin lähellä näkyvää ”IC1”-merkintää avaat eritasoliittymän tietopaneelin. Tarkista, että tavallinen tie ja moottoritie on yhdistetty."
-      }
-    },
     "mining": {
       "title": "Hyödynnä luonnonvaroja",
       "description": "Saaren maaperässä on arvokkaita luonnonvaroja, mutta niitä ei ole millään kuljettaa pois. Avaa vuorille kaivos ja kuljeta malmi tavarajunalla satamaan, josta sen voi laivata ulkomaille.",
@@ -500,7 +475,6 @@
       "controls": "Olet kaupungin uusi pormestari. Rakenna kaupunki, jossa asukkaat voivat elää turvallisesti. Tässä kaupungissa ei vielä ole asuntoja uusille asukkaille eikä elämän välttämättömyyksiä, sähköä ja vettä. Jatka tietä, kaavoita asuinalue ja järjestä uusiin koteihin sähköt ja vesi.",
       "scenario4": "Haluamme yhdistää asuinalueen ja työpaikat rautatiellä, mutta suunnitellulla reitillä on yksityisiä rakennuksia ja kaupungin sairaala. Osta tarvittavat maa-alueet ja pura sairaala radan tieltä. Vie rata sillalla tien yli ja tarkista kaarteet ja kaltevuudet. Kun asemat ja varikko ovat valmiit, kytke rataan sähköt ja aloita junaliikenne.",
       "trade": "Paikallinen elintarviketehdas haluaisi myydä tuotteitaan myös ulkomaille. Kaupunki haluaa myös reitin, jota pitkin se voi tuoda tarvitsemiaan tavaroita ulkomailta. Vie tehtaan elintarvikkeita sataman kautta ulkomaille ja tuo naapurimaasta tavarajunalla tuotteita, joista kaupungissa on pulaa.",
-      "highway": "Kun kaupunki kasvaa, ihmisiä ja tavaraa kuljettavien autojen määrä lisääntyy. Jotta kaupungin läpi ajavat autot eivät ruuhkauttaisi tavallisia teitä, niille kannattaa valmistella oma reitti jo nyt. Vie moottoritie paikallistien yli ja rakenna rampit, jotta autoilijat pääsevät moottoritieltä kaupunkiin.",
       "mining": "Tämän saaren maaperässä on arvokkaita luonnonvaroja. Niitä ei kuitenkaan ole millään kuljettaa vuorilta satamaan, joten aarteet jäävät saaren teollisuudelta hyödyntämättä. Avaa vuorille kaivos ja kuljeta malmi tavarajunalla satamaan, josta sen voi laivata ulkomaille.",
       "tourism": "Saarelaiset toivovat, että yhä useampi pääsisi näkemään sisämaan muinaiset rauniot. Matkailijoita varten ei kuitenkaan ole satamaa eikä majoitusta, eikä satamasta kaupunkiin kulje vielä bussilinjaa. Rakenna hotelli raunioiden lähelle ja järjestä sinne bussiyhteys matkustajaterminaalista. Kun turistit saapuvat, tarkista bussin matkustajamäärä ja raunioiden luona olevan ravintolan myynti.",
       "heading": "Pyyntö pormestarille",

@@ -6,7 +6,7 @@
  *
  * - Operation buttons: repair/reconstruct, stop/start toggle, abandonment toggle, bulldoze.
  *   Planned facilities instead get delete/edit. Stop/start is one button whose icon toggles.
- *   押すと確定する操作は確認ウィンドウ(`agentActionConfirm.ts`)を経て送る。
+ *   押すと確定する操作(一時停止・再開と着工・保留を除く)は確認ウィンドウ(`utils/operationConfirm.ts`)を経て送る。
  * - Target utilization ("Construction speed" during construction, "Target utilization" for steady
  *   production). An icon/current-value button at the right of the same row expands the slider only
  *   when clicked. Show "actual / target utilization" in the button and actual utilization below
@@ -42,7 +42,7 @@ import { fetchApi } from "../../utils/api";
 import { sendSessionReload } from "../../utils/ipc";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { isGradingVariant } from "../grading/grading";
-import { confirmAgentAction, type AgentActionId } from "./agentActionConfirm";
+import { confirmAgentAction, type ActionConfirmOptions, type AgentActionId } from "../../utils/operationConfirm";
 import bulldozeIcon from "../../assets/images/bulldoze.png";
 import pauseIcon from "../../assets/images/ui/pause.png";
 import playIcon from "../../assets/images/ui/play.png";
@@ -146,8 +146,12 @@ export function PublicFacilityPanel({
     }
   }
 
-  async function confirmAndPatch(action: AgentActionId, body: Record<string, unknown>) {
-    if (!(await confirmAgentAction(t, action, agent.name))) return;
+  async function confirmAndPatch(
+    action: AgentActionId,
+    body: Record<string, unknown>,
+    options?: ActionConfirmOptions,
+  ) {
+    if (!(await confirmAgentAction(t, action, agent.name, options))) return;
     await patchAgent(body);
   }
 
@@ -185,11 +189,7 @@ export function PublicFacilityPanel({
 
   // Stop/start toggle. Stop if active; resume if stopped.
   async function handleToggleActive() {
-    if (agent.status === STATUS_PAUSED) {
-      await confirmAndPatch("resume", { status: STATUS_ACTIVE });
-    } else {
-      await confirmAndPatch("pause", { status: STATUS_PAUSED });
-    }
+    await patchAgent({ status: agent.status === STATUS_PAUSED ? STATUS_ACTIVE : STATUS_PAUSED });
   }
 
   // Start/hold toggle. Switch a start instruction to hold, or a hold to start.
@@ -200,7 +200,7 @@ export function PublicFacilityPanel({
   }
 
   async function handleRepair() {
-    await confirmAndPatch("repair", { under_maintenance: true });
+    await confirmAndPatch("repair", { under_maintenance: true }, { durability: agent.durability });
   }
 
   // Reconstruct a collapsed building in place (dedicated endpoint).
@@ -247,10 +247,10 @@ export function PublicFacilityPanel({
   const actualUtilizationText = actualUtilization != null ? `${Math.round(actualUtilization * 100)}%` : "—";
 
   return (
-    <div className="pf-panel">
-      <div className="pf-panel__title">
+    <fieldset className="pf-panel">
+      <legend className="pf-panel__title">
         {t("agent.publicFacilityPanel.title", "公共/公営施設")}
-      </div>
+      </legend>
 
       <div className="operation-panel">
         {isPreConstruction ? (
@@ -480,6 +480,6 @@ export function PublicFacilityPanel({
           </span>
         </div>
       )}
-    </div>
+    </fieldset>
   );
 }

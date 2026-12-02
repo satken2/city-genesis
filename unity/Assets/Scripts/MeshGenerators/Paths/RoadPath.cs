@@ -779,6 +779,20 @@ public class RoadPath : IPathMeshGenerator
     }
 
     /// <summary>
+    /// 遠景だけを描く固定区間を中心線に置く。区間LODでは遠い区間の遠景を路面(body・body_elevated)の部品が描くので、
+    /// 路面を持たないパス(モノレール)はこれが代わりに描く。近い区間には何も描かない。短いパスはパス全体で遠景へ切り替わるので置かない。
+    /// </summary>
+    public static void CreateFarSections(GameObject parent, SplineComputer spline, double clipFrom, double clipTo, bool elevated)
+    {
+        if (spline.CalculateLength() < SECTION_LOD_MIN_LENGTH || parent.GetComponentInParent<SplinePartLod>() != null) return;
+        var group = new GameObject("FarSections");
+        group.transform.SetParent(parent.transform, false);
+        group.AddComponent<SplinePartLod>().Configure(spline, PathDrawContext.PathWidth, 0f, RoadPartHeights.BODY_ABOVE_SPLINE, false,
+            PathDrawContext.PathVariant, PathDrawContext.PathAppearance, PathDrawContext.PathWidth, elevated, clipFrom, clipTo,
+            (lod, from, to) => null);
+    }
+
+    /// <summary>
     /// holder の下に作った部品を1つのメッシュとレンダラーにまとめる。部品が無ければ holder を消して null を返し、
     /// 材質・配置・頂点の形式が揃わなければ部品を分けたまま返す。
     /// </summary>

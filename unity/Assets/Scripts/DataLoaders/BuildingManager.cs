@@ -1764,7 +1764,7 @@ public class BuildingManager : BaseApiDataManager
     }
 
     /// <summary>
-    /// Key fragment for parcel fields affecting building appearance (polygon and reference elevation), and the polygon bounding rectangle.
+    /// Key fragment for parcel fields affecting building appearance (polygon, reference elevation, and the site-grading strip), and the polygon bounding rectangle.
     /// Exclude fields unrelated to versions (land price, road access, etc.), or every parcel refetch would rebuild the building.
     /// </summary>
     private sealed class ParcelKeyPart
@@ -1783,6 +1783,8 @@ public class BuildingManager : BaseApiDataManager
         var hasher = RenderKeyHasher.Create();
         hasher.Add(polygon);
         hasher.Add(parcel.altitude);
+        hasher.Add(parcel.site_strip_width);
+        if (parcel.flush_edge_index != null) foreach (object index in parcel.flush_edge_index) hasher.AddValue(index);
         var part = new ParcelKeyPart { token = parcel.parcel_id.ToString(CultureInfo.InvariantCulture) + "/" + hasher.Finish().ToString("x16") };
         if (polygon == null) return part;
         foreach (float[] point in polygon)

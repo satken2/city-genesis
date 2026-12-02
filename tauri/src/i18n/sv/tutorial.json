@@ -29,13 +29,11 @@
         "climateEffects_week": "Svagt solsken sänker solkraftens effekt och svag vind sänker vindkraftens. Jordbruket påverkas också av temperatur och regnmängd. Tryck på klimatpanelen för att se hur veckans förhållanden påverkar varje anläggnings produktionseffektivitet. Planera dina anläggningar med tanke på att försörjningen varierar med årstiderna.",
         "notifications": "Siffran på ”Aviseringar” visar hur många varningar och påminnelser som är värda att titta på just nu. En röd siffra som blinkar betyder att stadens funktioner störs och att problemet bör åtgärdas snart. En gul siffra är en påminnelse, till exempel om att förbereda för tillväxt eller om problem som tar tid att rätta till. Tryck först på knappen och läs vad det gäller.",
         "notificationActions": "När en avisering gäller en viss anläggning eller stadsdel kan du trycka på raden för att undersöka den närmare. Åtgärda orsaken – anslut en kraftledning som saknas, eller se till att en anläggning som saknar råvaror kan få tag på dem. Aviseringar om pågående problem försvinner när orsaken är åtgärdad. Kontrollera resultatet månaden efter att du har agerat.",
-        "epochClock": "Siffran till vänster om ”Start” visar tiden tills nästa omgång startar av sig själv. Vid 0:00 startar nästa omgång precis som om du hade tryckt på ”Start”. Staden förändras bara när en omgång körs, så nedräkningen är bara en riktlinje för speltempot. Tryck på siffran för att stoppa nedräkningen; medan den är stoppad har siffran en gul ram. Att stoppa den påverkar inte spelet alls: omgångarna går då bara vidare när du trycker på ”Start”. Stoppa den gärna när du vill tänka efter i lugn och ro. Under handledningen är nedräkningen stoppad, och ”--:--” visas i stället för siffran."
+        "epochClock": "Nedräkningen visar tiden som återstår tills nästa omgång startar automatiskt. Tiden är bara en riktlinje, och du kan när som helst klicka på nedräkningen för att stoppa den. Under handledningen är nedräkningen stoppad."
       },
       "step3": {
         "title": "Byt visning för att hitta problem",
-        "open": "Det är svårt att se elbrist eller trafikstockningar bara genom att titta på staden. Med ”Visning” kan du få fram den information du behöver på kartan. Tryck på ”Visning” i cockpiten för att öppna panelen.",
-        "tabs": "Med de lodräta flikarna väljer du vad du vill undersöka, till exempel byggnader, vägar, tomter eller stadsdelar. Blir det svårläst när informationen överlappar kan du dölja det du inte behöver. Tryck på ”Nästa” för att se hur visningen används.",
-        "modes": "Med knapparna på varje flik väljer du vilken information objekten färgas efter. Leta upp vägar med trängsel eller byggnader med problem och använd dem som ledtrådar till vad du ska göra. Det du vill undersöka närmare kan du klicka på i 3D-vyn. Tryck på ”Nästa”."
+        "description": "Det är svårt att se elbrist eller trafikstockningar bara genom att titta på staden. Med ”Visning” i cockpiten kan du välja vad du vill undersöka – som byggnader, vägar, tomter eller stadsdelar – färglägga dem på kartan efter den information du behöver eller dölja det du inte behöver. Använd den när du letar efter vägar med trängsel eller byggnader med problem."
       },
       "step4": {
         "title": "Lär känna verktygen för stadsbyggande",
@@ -390,29 +388,6 @@
         "title": "Kör godstågen"
       }
     },
-    "highway": {
-      "title": "Bygg en motorväg",
-      "description": "När staden växer behövs en ny väg för bilarna. Dra motorvägen över den lokala vägen och bygg på- och avfarter så att bilisterna kan ta sig till staden.",
-      "step1": {
-        "title": "Korsa på viadukt",
-        "open": "Den vanliga vägen i mitten ska korsas av en upphöjd motorväg. Öppna ”Vägar, järnväg och infrastruktur” i ikonpanelen och välj ”Tvåfilig motorväg” under ”Motorvägar”.",
-        "start": "Vänsterklicka inuti den ljusblå cirkeln för att placera motorvägens startpunkt. Startpunkten fäster vid ett viaduktläge 7 m över marken.",
-        "end": "Vänsterklicka inuti den gula cirkeln för att placera slutpunkten. Den fäster vid samma höjd, 7 m, på andra sidan den vanliga vägen.",
-        "confirm": "Tryck på ”Bekräfta” i byggpanelen för att spara och tryck sedan på ”Nästa”. Eftersom det här är en handledning hoppas byggtiden över och motorvägen blir klar direkt."
-      },
-      "step2": {
-        "title": "Namnge motorvägen",
-        "description": "Du kan ge vägar namn för att hålla ordning på dem. Högst upp i detaljfönstret för motorvägen du byggde står vägtillhörigheten just nu som ”Ingen (namnlös väg)”. Ge den valfritt namn."
-      },
-      "step3": {
-        "title": "Bygg en ramp",
-        "description": "Bygg en ramp som ansluter till den vanliga vägen. Välj ”Ramp” som vägtyp och dra en ramp i en mjuk kurva från den gula markören på skärmen fram till motorvägen."
-      },
-      "step4": {
-        "title": "Kontrollera trafikplatsen",
-        "description": "Klicka på ”IC1” som visas vid rampen för att öppna trafikplatsens detaljpanel. Kontrollera att den vanliga vägen och motorvägen är anslutna till varandra."
-      }
-    },
     "mining": {
       "title": "Utvinn naturresurser",
       "description": "Under ön finns värdefulla resurser, men det finns inget sätt att frakta ut dem. Öppna en gruva i bergen och kör malmen med godståg till hamnen så att ön kan exportera den.",
@@ -500,7 +475,6 @@
       "controls": "Som nyvald borgmästare får du i uppdrag att bygga en stad där invånarna kan leva tryggt. Här finns ännu inga bostäder för nya invånare, och inte heller el eller vatten som vardagen kräver. Förläng vägen, anlägg ett bostadsområde och ordna el och vatten till de nya husen.",
       "scenario4": "Vi vill knyta ihop bostadsområdet och arbetsplatserna med järnväg, men längs den planerade sträckan ligger privata byggnader och ett offentligt sjukhus. Köp in marken och riv sjukhuset för att ge plats åt spåren. Dra banan på en viadukt över vägen och håll ett öga på kurvor och lutningar. När stationerna och depån är klara kan du koppla in strömmen och börja köra tågen.",
       "trade": "Den lokala livsmedelsfabriken vill gärna sälja sina varor även utomlands. Staden vill också kunna ta in varor den behöver från andra länder. Skeppa ut fabrikens livsmedel via hamnen och hämta de varor staden saknar med godståg från grannlandet.",
-      "highway": "När staden växer blir det fler fordon som fraktar människor och varor. För att inte all genomfartstrafik ska hamna på de vanliga vägarna vill staden redan nu ordna en alternativ väg. Dra motorvägen över den lokala vägen och bygg på- och avfarter så att bilisterna kan ta sig till staden.",
       "mining": "Under den här ön finns värdefulla resurser. Men det finns inget sätt att frakta dem från berget till hamnen, så öns näringsliv kan inte dra nytta av rikedomen. Öppna en gruva i bergen och kör malmen med godståg till hamnen så att ön kan exportera den.",
       "tourism": "Öborna önskar att fler fick se de antika ruinerna inne på ön. Men det finns varken hamn eller boende för resenärer, och ingen busslinje från hamnen in till staden. Bygg ett hotell vid ruinerna och ordna en busslinje dit från kryssningsterminalen. När turisterna kommer kan du se hur många som tar bussen och hur mycket restaurangen vid ruinerna säljer för.",
       "heading": "En vädjan till borgmästaren",

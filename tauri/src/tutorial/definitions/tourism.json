@@ -411,7 +411,9 @@
           "textKey": "tutorial.tourism.step4.description",
           "ui": {
             "policy": "highlight",
-            "allow": [],
+            "allow": [
+              "hud.execute"
+            ],
             "highlight": [
               "hud.execute"
             ]
@@ -454,7 +456,10 @@
           "textKey": "tutorial.tourism.step5.description",
           "ui": {
             "policy": "highlight",
-            "allow": [],
+            "allow": [
+              "hud.transport",
+              "hud.execute"
+            ],
             "highlight": [
               "hud.transport",
               "hud.execute"

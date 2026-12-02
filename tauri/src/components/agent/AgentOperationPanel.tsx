@@ -20,7 +20,7 @@ import { sendBuildingExploded, sendSessionReload } from "../../utils/ipc";
 import { fetchApi } from "../../utils/api";
 import { requestConfirm } from "../../utils/confirmDialog";
 import { useMasterData } from "../../contexts/MasterDataContext";
-import { confirmAgentAction, type AgentActionId } from "./agentActionConfirm";
+import { confirmAgentAction, type ActionConfirmOptions, type AgentActionId } from "../../utils/operationConfirm";
 import purchaseIcon from "../../assets/images/purchase.png";
 import bulldozeIcon from "../../assets/images/bulldoze.png";
 import pauseIcon from "../../assets/images/ui/pause.png";
@@ -96,14 +96,12 @@ export function AgentOperationPanel({
   const isPreConstruction = PRE_CONSTRUCTION.has(agent.status);
   const base = apiBaseUrl.replace(/\/+$/, "");
 
-  /** 確認を経て送る。成功したときだけ true を返し、呼び出し側が後続の処理を決める。 */
-  async function handleAction(
-    action: AgentActionId,
+  /** APIへ操作を送信する。成功したときだけ true を返し、呼び出し側が後続の処理を決める。 */
+  async function sendAction(
     method: string,
     body?: Record<string, unknown>,
     notify: boolean = true,
   ): Promise<boolean> {
-    if (!(await confirmAgentAction(t, action, agent.name))) return false;
     setLoading(true);
     try {
       const res = await fetch(`${base}/api/v1/agents/${agent.agent_id}`, {
@@ -120,6 +118,18 @@ export function AgentOperationPanel({
     } finally {
       setLoading(false);
     }
+  }
+
+  /** 確認を経て送る。成功したときだけ true を返し、呼び出し側が後続の処理を決める。 */
+  async function handleAction(
+    action: AgentActionId,
+    method: string,
+    body?: Record<string, unknown>,
+    notify: boolean = true,
+    options?: ActionConfirmOptions,
+  ): Promise<boolean> {
+    if (!(await confirmAgentAction(t, action, agent.name, options))) return false;
+    return sendAction(method, body, notify);
   }
 
   // Delete an agent in planning. Its 3D object remains in Unity after backend deletion until data
@@ -151,15 +161,15 @@ export function AgentOperationPanel({
   }
 
   async function handlePause() {
-    await handleAction("pause", "PATCH", { status: STATUS_PAUSED });
+    await sendAction("PATCH", { status: STATUS_PAUSED });
   }
 
   async function handleResume() {
-    await handleAction("resume", "PATCH", { status: STATUS_ACTIVE });
+    await sendAction("PATCH", { status: STATUS_ACTIVE });
   }
 
   async function handleRepair() {
-    await handleAction("repair", "PATCH", { under_maintenance: true });
+    await handleAction("repair", "PATCH", { under_maintenance: true }, true, { durability: agent.durability });
   }
 
   // Explode a private building while disguising it as an accident. The dedicated endpoint (/explode)

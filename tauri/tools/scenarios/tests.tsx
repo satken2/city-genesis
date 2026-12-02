@@ -652,6 +652,7 @@ await settle();
 const languageSelect = container.querySelector<HTMLSelectElement>(".new-game-confirm-select")!;
 assert.equal(languageSelect.value, "en");
 assert.deepEqual([...languageSelect.options].map(option => option.value), [...SUPPORTED_LANGUAGES]);
+assert.ok(!container.textContent?.includes("newGame.languageNote"), "city language does not single itself out as unchangeable");
 assert.ok(container.querySelector(".new-game-confirm-relocalize"), "starting in another language renames the city");
 await act(async () => { setText(languageSelect, "ja"); });
 assert.ok(!container.querySelector(".new-game-confirm-relocalize"));
@@ -660,16 +661,28 @@ await act(async () => { setText(languageSelect, "es-ES"); });
 const optionRow = (option: string) => container.querySelector(`.new-game-confirm-field[data-option=${option}]`);
 assert.equal(container.querySelector(".new-game-confirm-title")?.textContent, "newGame.confirmTitle");
 assert.deepEqual([...container.querySelectorAll<HTMLElement>(".new-game-confirm-field")].map(field => field.dataset.option),
-  ["language", "ground_cover", "skip_construction", "free_supply", "asset_pack"], "city name and simulation days are chosen after the city appears");
+  ["language", "ground_cover", "asset_pack", "skip_construction", "free_supply"], "city name and simulation days are chosen after the city appears");
 await act(async () => { setText(optionRow("ground_cover")!.querySelector("select")!, "2"); });
-// 建設期間と費用の省略・商品の無限・無料供給はいくつでも選べ、選ぶと実績が記録されないことを添える。
-assert.ok(overlay()?.textContent?.includes("newGame.assistNote"));
+// チートモード枠に建設期間と費用の省略・商品の無限・無料供給をまとめ、1つでも選んだら実績無効の注意書きを強調する。
+const cheatGroup = container.querySelector<HTMLElement>(".new-game-confirm-cheat")!;
+assert.ok(cheatGroup, "cheat options are grouped inside a framed section");
+assert.equal(cheatGroup.querySelector(".new-game-confirm-cheat-title")?.textContent, "newGame.cheatModeTitle");
+assert.deepEqual([...cheatGroup.querySelectorAll<HTMLElement>(".new-game-confirm-field")].map(field => field.dataset.option),
+  ["skip_construction", "free_supply"]);
+const assistNote = cheatGroup.querySelector<HTMLElement>(".new-game-confirm-note")!;
+assert.equal(assistNote?.textContent, "newGame.assistNote");
+assert.ok(!assistNote.classList.contains("new-game-confirm-note--danger"), "assist note stays muted before any cheat option is checked");
 const assistBoxes = (option: string) => [...optionRow(option)!.querySelectorAll<HTMLInputElement>("input[type=checkbox]")];
 assert.deepEqual(assistBoxes("free_supply").map(box => box.parentElement?.textContent),
   ["newGame.freeSupply.electricity", "newGame.freeSupply.water", "newGame.freeSupply.garbage", "newGame.freeSupply.sewage", "newGame.freeSupply.vehicle_lease"]);
 await act(async () => { assistBoxes("skip_construction")[1].click(); });
+assert.ok(assistNote.classList.contains("new-game-confirm-note--danger"), "checking a cheat option highlights the assist note");
+await act(async () => { assistBoxes("skip_construction")[1].click(); });
+assert.ok(!assistNote.classList.contains("new-game-confirm-note--danger"), "unchecking all cheat options restores the assist note");
+await act(async () => { assistBoxes("skip_construction")[1].click(); });
 await act(async () => { assistBoxes("free_supply")[4].click(); });
 await act(async () => { assistBoxes("free_supply")[0].click(); });
+assert.ok(assistNote.classList.contains("new-game-confirm-note--danger"));
 // 開始に失敗したら、理由をダイアログの中に出して開いたままにする。
 state.errors.create_session = { code: "SAVE_CORRUPT", params: {} };
 await act(async () => { button("newGame.startButton").click(); });

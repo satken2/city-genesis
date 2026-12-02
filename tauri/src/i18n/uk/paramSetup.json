@@ -211,9 +211,9 @@
     "cityNameLabel": "Назва міста",
     "insigniaLabel": "Герб і прапор міста",
     "languageLabel": "Мова міста",
-    "languageNote": "*Згодом змінити не можна",
     "simulationDaysLabel": "Кількість днів симуляції",
     "simulationDaysNote": "*Згодом змінити не можна",
+    "cheatModeTitle": "Режим читів",
     "skipConstruction": {
       "label": "Пропуск термінів і вартості будівництва",
       "building": "Будівлі",

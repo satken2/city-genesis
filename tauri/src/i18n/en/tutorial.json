@@ -29,13 +29,11 @@
         "climateEffects_week": "Weak sunlight reduces solar output, and weak wind reduces wind output. Temperature and rainfall also affect farming. Click the climate panel to see how this week’s conditions affect each facility’s production efficiency. Plan facilities with seasonal changes in supply in mind.",
         "notifications": "The number on “Notifications” counts warnings and cautions to review. A red number and flashing button mean city functions are being disrupted and need prompt attention. Yellow numbers indicate cautions, such as preparing for growth or problems that take time to improve. Press the button to read them.",
         "notificationActions": "When a notice identifies a facility or district, click its row to inspect it. Respond to the cause: connect missing power lines or arrange supplies for a facility short of materials. Notices about ongoing problems disappear when their cause is resolved. After taking action, check next month’s results.",
-        "epochClock": "The number to the left of “Start” is the time until the next turn starts automatically. At 0:00, the next turn starts just as if you had pressed “Start”. The city only changes when a turn runs, so this countdown is just a guide to the pace of play. Press the number to stop the countdown; it is outlined in yellow while stopped. Stopping it has no effect on the game: turns then run only when you press “Start”. Feel free to stop it whenever you want to think things through. The countdown is stopped during the tutorial, so “--:--” is shown instead of the number."
+        "epochClock": "The countdown is the time remaining until the next turn starts automatically. It is just a guide, and you can stop it at any time by clicking it. The countdown is stopped during the tutorial."
       },
       "step3": {
         "title": "Change the view to find problems",
-        "open": "Power shortages and traffic congestion can be hard to spot from the city’s appearance. Use “View” to show the information you need on the map. Press “View” in the cockpit to open the panel.",
-        "tabs": "The vertical tabs let you choose what to inspect, such as buildings, roads, parcels or districts. You can also hide unwanted objects when overlapping information makes the view hard to read. Press “Next” to see how the view options work.",
-        "modes": "The buttons in each tab choose which information colors the objects. Look for congested roads or problem buildings to decide what to fix next. Click an object in the 3D view to inspect it further. Press “Next”."
+        "description": "Power shortages and traffic congestion can be hard to spot from the city’s appearance alone. With “View” in the cockpit, you can choose what to inspect—such as buildings, roads, parcels, or districts—color them on the map by the information you need, or hide objects you do not need. Use it when looking for congested roads or problem buildings."
       },
       "step4": {
         "title": "Get to know your city-building tools",
@@ -390,29 +388,6 @@
         "title": "Run the freight trains"
       }
     },
-    "highway": {
-      "title": "Build a motorway",
-      "description": "The town needs another route for vehicles as it grows. Take the highway over the local road and build ramps so drivers can get into town.",
-      "step1": {
-        "title": "Cross above the street",
-        "open": "Cross the central street with an elevated motorway. Open \"Roads, Rail & Infrastructure\" on the icon panel and choose the two-lane motorway under \"Motorways\".",
-        "start": "Left-click inside the cyan circle to place the start of the motorway. It snaps to a viaduct 7 m above the ground.",
-        "end": "Left-click inside the yellow circle to place the end. It snaps to the same 7 m height on the far side of the street.",
-        "confirm": "Confirm in the construction panel to save the motorway, then press \"Next\". Since this is a tutorial, construction time is skipped and it is completed right away."
-      },
-      "step2": {
-        "title": "Name the motorway",
-        "description": "You can manage roads by giving them names. At the very top of the details window of the motorway you built, the road it belongs to is currently \"None (not part of a road)\", so give it any name you like."
-      },
-      "step3": {
-        "title": "Build a ramp",
-        "description": "Build a ramp to connect to the street. Select \"Ramp\" as the road type, and connect a smoothly curved ramp from the position of the yellow marker on the screen to the motorway."
-      },
-      "step4": {
-        "title": "Inspect the interchange",
-        "description": "You can open the interchange detail panel by clicking \"IC1\" displayed around the ramp. Confirm that the street and motorway are connected."
-      }
-    },
     "mining": {
       "title": "Mine resources",
       "description": "Valuable resources lie beneath the island, but there's no way to haul them out. Open a mine in the mountains and run a freight line to the port so the island can export its ore.",
@@ -500,7 +475,6 @@
       "controls": "As the new mayor, help build a city where residents can live well and feel safe. This town has no homes for newcomers yet, and no electricity or water supply. Extend the road, lay out a neighborhood and bring power and water to the new homes.",
       "scenario4": "We want to connect the residential area and workplaces by railway, but private buildings and a public hospital obstruct the route. Buy the land and clear the hospital to make room for the tracks. Carry the line over the road on a viaduct, checking the curves and gradients. Once the stations and depot are ready, connect the power and start running trains.",
       "trade": "A local food factory has asked for help selling its products overseas. The town also wants a way to bring in goods it needs from abroad. Ship the factory’s food out through the port and bring in the goods the town needs by freight train from across the border.",
-      "highway": "As the town grows, more vehicles will carry people and goods through it. The town wants another route ready so through traffic won't all end up on the local road. Take the highway over the local road and build ramps so drivers can get into town.",
       "mining": "Valuable resources lie beneath this island, but there is no way to haul them from the mountain to the port. Without transport, the island can't turn that wealth into an industry. Open a mine in the mountains and run a freight line to the port so the island can export its ore.",
       "tourism": "The islanders want to share their ancient inland ruins with more visitors. But they lack a passenger harbor, accommodation, and a bus route from the harbor to town. Build a hotel near the ruins and run a bus from the passenger terminal. Once visitors arrive, check how many ride the bus and how much the restaurant by the ruins sells.",
       "heading": "A Request for the Mayor",

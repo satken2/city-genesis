@@ -122,7 +122,9 @@
           "textKey": "tutorial.trade.step2.description",
           "ui": {
             "policy": "highlight",
-            "allow": [],
+            "allow": [
+              "hud.execute"
+            ],
             "highlight": [
               "hud.execute"
             ]
@@ -1236,7 +1238,9 @@
           "textKey": "tutorial.trade.step10.description",
           "ui": {
             "policy": "highlight",
-            "allow": [],
+            "allow": [
+              "hud.execute"
+            ],
             "highlight": [
               "hud.execute"
             ]

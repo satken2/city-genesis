@@ -110,12 +110,13 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         void Add(float value)=>key.Append(value.ToString("R",System.Globalization.CultureInfo.InvariantCulture)).Append(':');
         Add(modelType);Add(lot?1:0);Add(data.visual_variant2);Add(data.visual_variant3);
         Vector2[] footprint=BuildingMeshUtils.GetFootprint(data),site=footprint;
-        Vector2[] parcel=BuildingMeshUtils.ResolveParcelContext(data,out GeneratedModels.ParcelSummary summary,out _);
+        Vector2[] parcel=BuildingMeshUtils.ResolveParcelContext(data,out GeneratedModels.ParcelSummary summary,out Vector3 center);
         bool coversParcel=lot || OpenSpaceLayout.CoversParcel(modelType);
         if(coversParcel)site=OpenSpaceLayout.LotFacingRoad(parcel,site);
-        // 区画そのものを敷地にする計画は、整地した敷地では縁の帯を避け、平らな地盤の上だけに置く。
+        // 区画そのものを敷地にする計画と敷地いっぱいの形の建物は、整地した敷地では平らな地盤の上だけに置く。
         var master=MasterDataStore.Instance!=null && MasterDataStore.Instance.IsInitialized?MasterDataStore.Instance.GetAgentMaster(data.variant):null;
-        if((coversParcel || master?.building_shape==Constants.SHAPE_FULL) && SiteGrading.Grades(data,summary))site=SiteGrading.Inner(site);
+        Vector2[] flat=coversParcel || master?.building_shape==Constants.SHAPE_FULL?SiteGrading.Flat(data,summary,parcel,center):null;
+        if(flat!=null)site=SiteGrading.StartAlong(flat,site[0],site[1]);
         foreach(Vector2 point in site){Add(point.x);Add(point.y);}
         if(lot)foreach(Vector2 point in footprint){Add(point.x);Add(point.y);}
         foreach(var pair in paths)key.Append(pair.Value).Append(':');

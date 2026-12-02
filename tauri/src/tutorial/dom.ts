@@ -23,12 +23,12 @@ export function installUiGuide(ui: Phase["ui"], windowType: string): () => void 
     return id ? [`hud.${id}`] : [];
   };
   const listed = (list: string[], el: Element) => targetNames(el).some(name => list.includes(name));
-  // Icon panel and cockpit are entry points for each stage (including Start to advance time), so only allow
-  // permitted/highlighted buttons regardless of policy. This prevents leaving the guide even during explanation-only stages.
+  // アイコンパネルとコックピットは各段階の入口(時間を進める開始ボタンも含む)なので、
+  // policy によらず allow に挙げたボタンだけを許可する。highlight だけの説明段階では押せない。
   const menu = windowType === "icon-panel" || windowType === "cockpit";
   const allowed = (el: Element) => {
     if (el.closest(".titlebar, [data-guide-escape]")) return true;
-    if (menu) return listed(ui.allow, el) || listed(ui.highlight, el);
+    if (menu) return listed(ui.allow, el);
     if (ui.policy === "highlight") return true;
     if (ui.policy === "related" && ui.allow.includes(`window.${windowType}`)) return true;
     return listed(ui.allow, el);

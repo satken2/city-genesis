@@ -41,6 +41,10 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
                 () => $"[MBMB] parcel_id={buildingData.parcel_id} から fenceFootprint を取得できなかったため、building footprint をフォールバックします。");
         }
 
+        // On a graded site the fence, tiles, and ground panel stand on the flat ground, which needs no terrain following.
+        Vector2[] flatGround = SiteGrading.Flat(buildingData, parcel, fenceFootprint, centerPointWorld);
+        if (flatGround != null) fenceFootprint = flatGround;
+
         Material floorMaterial = BuildingMeshUtils.ResolveFloorMaterialFromMaster(buildingData, prefix);
 
         // A building whose model folder has the stall parts lays its parcel out as a parking lot, in place of the fence,
@@ -53,7 +57,7 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
             floorMaterial = null;
         }
 
-        return GenerateInternal(footprint, floors, prefix, floorHeight, visual_variant, visual_variant2, modelType, buildingShape, fenceFootprint, centerPointWorld, isDynamic,
+        return GenerateInternal(footprint, floors, prefix, floorHeight, visual_variant, visual_variant2, modelType, buildingShape, fenceFootprint, centerPointWorld, isDynamic && flatGround == null,
             floorMaterial: floorMaterial, fillFringe: BuildingMeshUtils.GetFringe(buildingData), lot: lot);
     }
 

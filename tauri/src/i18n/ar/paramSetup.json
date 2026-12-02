@@ -211,9 +211,9 @@
     "cityNameLabel": "اسم المدينة",
     "insigniaLabel": "الشعار وعلم المدينة",
     "languageLabel": "لغة المدينة",
-    "languageNote": "* لا يمكن تغييرها لاحقًا",
     "simulationDaysLabel": "عدد أيام المحاكاة",
     "simulationDaysNote": "* لا يمكن تغييره لاحقًا",
+    "cheatModeTitle": "وضع الغش",
     "skipConstruction": {
       "label": "تخطي مدة البناء وتكلفته",
       "building": "المباني",

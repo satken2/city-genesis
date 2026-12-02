@@ -1,18 +1,16 @@
 /**
- * Cargo information component
+ * 荷役情報コンポーネント
  *
- * Cargo section in the detail panel for import/export hubs (TYPE_TRADE).
- * After a capacity/utilization summary, displays allocations and actual throughput by item for
- * imports (sales to the city) and exports (purchases from the city) as horizontal bars.
- * Capacity and totals use weight (t); individual item charts use each item's own unit.
+ * 輸出入拠点(TYPE_TRADE)の詳細パネル内の荷役タブに表示する。
+ * 能力・稼働率サマリーに続き、輸入(都市への販売)と輸出(都市からの買取)を
+ * 「商品名・メーター・取扱量」の1行構成で並べる。
+ * 能力と合計は重量(t)、個別品目は各商品の単位で表示する。
  *
- * Fetches from GET /api/v1/agents/{id}/cargo because item data is split between SoA and row-store
- * and absent from the single_agent schema. Double bars use pale for this epoch's allocation and
- * dark for actual throughput (imports: sales to the city; exports: purchases from the city), matching FloorOccupancyBar.
+ * 品目別データは SoA と行ストアに分散しており single_agent スキーマに含まれないため、
+ * GET /api/v1/agents/{id}/cargo から取得する。
+ * 各行のメーターは割当量そのものをバーの長さ(淡色)で表し、内部の濃色バーで実績取扱量を示す(FloorOccupancyBar と同じ視覚ルール)。
  */
 
-import { resolveIntlLocale } from "../../utils/locale";
-import { formatExactAmount } from "../../utils/money";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { AgentData, MasterData } from "../../types";
@@ -61,23 +59,21 @@ type CargoDirectionSectionProps = {
 };
 
 /**
- * Item chart for one direction, either imports or exports.
- * The wrapper class cargo--import / cargo--export selects blue for imports or green for exports.
+ * 片方向(輸入または輸出)の品目一覧。
+ * ラッパークラス cargo--import / cargo--export で輸入を青、輸出を緑に切り替える。
  */
 function CargoDirectionSection({ direction, products, masterData }: CargoDirectionSectionProps) {
-  const { t, i18n } = useTranslation();
-  const locale = resolveIntlLocale(i18n.language);
+  const { t } = useTranslation();
   const isImport = direction === "import";
 
-  // Scale the bars to the largest value across all items (the larger of allocation and actual throughput).
-  // Units differ by item, so this is not a strict quantitative comparison;
-  // it is a relative display intended to show intuitively which items dominate this hub's throughput.
+  // 全品目中の最大値(割当量と実績取扱量の大きい方)をメーター幅100%の基準にする。
+  // 品目ごとに単位は異なるため厳密な量比較ではなく、この拠点の主力品目を直感的に示す相対表示とする。
   const maxValue = products.reduce(
     (max, p) => Math.max(max, p.allocation, p.handled),
     0,
   );
 
-  // Sort actual throughput descending (then allocation descending on ties) to put leading items first.
+  // 実績取扱量の降順(同値は割当量の降順)で主力品目を先頭に並べる。
   const rows = [...products].sort(
     (a, b) => b.handled - a.handled || b.allocation - a.allocation,
   );
@@ -88,16 +84,13 @@ function CargoDirectionSection({ direction, products, masterData }: CargoDirecti
 
   return (
     <div className={`cargo--${direction}`}>
-      <h4 className="cargo-products-title">
-        {isImport
-          ? t("cargo.importSectionTitle", "輸入")
-          : t("cargo.exportSectionTitle", "輸出")}
-      </h4>
-
-      {rows.length === 0 ? (
-        <p className="agent-detail-muted">{t("cargo.noProducts", "取扱品目がありません")}</p>
-      ) : (
-        <>
+      <div className="cargo-section-head">
+        <h4 className="cargo-products-title">
+          {isImport
+            ? t("cargo.importSectionTitle", "輸入")
+            : t("cargo.exportSectionTitle", "輸出")}
+        </h4>
+        {rows.length > 0 && (
           <div className="cargo-legend">
             <span className="cargo-legend__item">
               <span className="cargo-legend__swatch cargo-legend__swatch--handled" />
@@ -108,52 +101,50 @@ function CargoDirectionSection({ direction, products, masterData }: CargoDirecti
               {t("cargo.allocation", "割当量")}
             </span>
           </div>
+        )}
+      </div>
 
-          <div className="cargo-rows">
-            {rows.map((row) => {
-              const product = masterData?.products[row.product_id];
-              const displayName = product?.display_name ?? String(row.product_id);
-              const unit = product?.unit ?? "";
-              const allocPct = maxValue > 0 ? (row.allocation / maxValue) * 100 : 0;
-              const handledPct =
-                row.allocation > 0 ? Math.min((row.handled / row.allocation) * 100, 100) : 0;
+      {rows.length === 0 ? (
+        <p className="agent-detail-muted">{t("cargo.noProducts", "取扱品目がありません")}</p>
+      ) : (
+        <div className="cargo-rows">
+          {rows.map((row) => {
+            const product = masterData?.products[row.product_id];
+            const displayName = product?.display_name ?? String(row.product_id);
+            const unit = product?.unit ?? "";
+            const meterSpan = Math.max(row.allocation, row.handled);
+            const allocPct = maxValue > 0 ? (meterSpan / maxValue) * 100 : 0;
+            const handledPct =
+              meterSpan > 0 ? Math.min((row.handled / meterSpan) * 100, 100) : 0;
+            const handledText = unit
+              ? `${formatAmount(row.handled)} ${unit}`
+              : formatAmount(row.handled);
 
-              return (
-                <div key={row.product_id} className="cargo-row">
-                  <div className="cargo-row__head">
-                    <span className="cargo-row__name">{displayName}</span>
-                    <span className="cargo-row__values">
-                      {`${formatAmount(row.handled)} / ${formatAmount(row.allocation)} ${unit}`}
-                    </span>
-                  </div>
-                  <div className="cargo-row__track">
-                    <div className="cargo-row__allocation" style={{ width: `${allocPct}%` }}>
+            return (
+              <div key={row.product_id} className="cargo-row">
+                <span className="cargo-row__name" title={displayName}>
+                  {displayName}
+                </span>
+                <div className="cargo-row__meter">
+                  {meterSpan > 0 && (
+                    <div
+                      className="cargo-row__allocation"
+                      style={{ width: `${allocPct}%` }}
+                    >
                       {row.handled > 0 && (
-                        <div className="cargo-row__handled" style={{ width: `${handledPct}%` }} />
+                        <div
+                          className="cargo-row__handled"
+                          style={{ width: `${handledPct}%` }}
+                        />
                       )}
                     </div>
-                  </div>
-                  <div className="cargo-row__sub">
-                    <span>
-                      {isImport
-                        ? t("cargo.priceImport", "販売単価")
-                        : t("cargo.priceExport", "買取単価")}
-                      {": "}
-                      {formatExactAmount(row.price, locale, false, { maximumFractionDigits: 2 })}
-                    </span>
-                    {(row.lost ?? 0) > 0 && (
-                      <span className="cargo-row__lost">
-                        {t("cargo.lost", "売り逃し")}
-                        {": "}
-                        {`${formatAmount(row.lost ?? 0)} ${unit}`}
-                      </span>
-                    )}
-                  </div>
+                  )}
                 </div>
-              );
-            })}
-          </div>
-        </>
+                <span className="cargo-row__value">{handledText}</span>
+              </div>
+            );
+          })}
+        </div>
       )}
     </div>
   );

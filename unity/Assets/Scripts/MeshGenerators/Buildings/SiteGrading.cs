@@ -1,89 +1,149 @@
 using System;
+using System.Collections.Generic;
 using GeneratedModels;
 using NetTopologySuite.Geometries;
 using UnityEngine;
 
 /// <summary>
 /// 着工で整地した敷地の形。コアが地形へ書く規則の写しで、描く側が平らな地盤の上に物を置くために使う。
-/// 対象は、陸地の区画に建つ、マスターの keep_terrain が立っていない建物。区画の縁のうち道路側の辺を除く辺から
-/// 幅 <see cref="StripWidth"/> の帯で元の地形へすり付け、その内側が平らな地盤になる。帯の幅の決め方はコアと同じ定数を使う。
+/// 対象は、陸地の区画に建つ、マスターの keep_terrain が立っていない建物。区画の縁のうち flush_edge_index の辺を除く辺から
+/// 幅 site_strip_width の帯で元の地形へすり付け、その内側が平らな地盤になる。帯の幅と帯を取らない辺は、
+/// コアが建物を作るときに決めて区画に残した値を読む。
 /// </summary>
 public static class SiteGrading
 {
-    /// <summary>面積 area の敷地の帯の幅(m)。</summary>
-    public static float StripWidth(float area) =>
-        Mathf.Max(Constants.SITE_GRADING_MIN_STRIP, Constants.SITE_GRADING_STRIP_RATIO * Mathf.Sqrt(Mathf.Max(area, 0f)));
+    // 一方の形がもう一方に収まっているとみなす余裕(m)。コアと別々に求めた形の誤差を吸収する。
+    const double CoverTolerance = 0.05;
+
+    /// <summary>区画の帯の幅(m)。建物を作るまでは 0。</summary>
+    public static float StripWidth(ParcelSummary parcel) => parcel?.site_strip_width ?? 0f;
 
     /// <summary>この建物の敷地を、コアが着工で整地するか。</summary>
     public static bool Grades(BuildingSummary data, ParcelSummary parcel)
     {
-        var master = MasterDataStore.Instance != null && MasterDataStore.Instance.IsInitialized
-            ? MasterDataStore.Instance.GetAgentMaster(data.variant) : null;
+        var master = Master(data);
         return master != null && master.keep_terrain != true && parcel != null && parcel.parcel_type == Constants.PARCEL_LAND;
     }
 
     /// <summary>
-    /// 敷地 site(頂点0→1の辺が道路側)の帯の内側。戻り値も道路側の辺から始まる。帯を取ると内側が残らない敷地、
-    /// 形を求められなかった敷地は site をそのまま返す。
+    /// 建物の敷地の平らな地盤(建物の中心を原点とするXZ)。lot は同じ座標の区画の形で、戻り値は lot の頂点0→1の辺に沿う辺から始まる。
+    /// 帯の内側に、そこへ収まっていない底面を足した形。敷地いっぱいの形(SHAPE_FULL)の建物は底面を足さず、帯の内側だけ。
+    /// 帯を取ると内側が残らない区画は区画全体。整地しない敷地は null。
     /// </summary>
-    public static Vector2[] Inner(Vector2[] site)
+    public static Vector2[] Flat(BuildingSummary data, ParcelSummary parcel, Vector2[] lot, Vector3 center)
     {
-        if (site == null || site.Length < 3) return site;
+        if (lot == null || lot.Length < 3 || !Grades(data, parcel)) return null;
+        float width = StripWidth(parcel);
+        if (width <= 0f) return lot;
         try
         {
             var factory = GeometryFactory.Default;
-            var ring = new Coordinate[site.Length + 1];
-            var bank = new Coordinate[site.Length];
-            for (int i = 0; i <= site.Length; i++) ring[i] = new Coordinate(site[i % site.Length].x, site[i % site.Length].y);
-            for (int i = 0; i < site.Length; i++) bank[i] = ring[i + 1];
-            Polygon polygon = factory.CreatePolygon(ring);
-            Geometry cut = polygon.Difference(factory.CreateLineString(bank).Buffer(StripWidth((float)polygon.Area)));
-            Polygon inner = null;
-            for (int i = 0; i < cut.NumGeometries; i++)
-                if (cut.GetGeometryN(i) is Polygon part && !part.IsEmpty && (inner == null || part.Area > inner.Area)) inner = part;
-            if (inner == null) return site;
-
-            Coordinate[] points = inner.ExteriorRing.Coordinates;
-            int count = points.Length - 1;
-            var result = new Vector2[count];
-            for (int i = 0; i < count; i++) result[i] = new Vector2((float)points[i].X, (float)points[i].Y);
-            if (PolygonUtils.SignedArea(result) * PolygonUtils.SignedArea(site) < 0f) Array.Reverse(result);
-
-            // 道路側の辺(site の頂点0→1の線に載る辺)から始まるように回す。
-            Vector2 front = (site[1] - site[0]).normalized, normal = new Vector2(-front.y, front.x);
-            int first = 0;
-            float best = float.MaxValue;
+            float[][] outline = parcel.GetPolygonArray();
+            int count = outline.Length;
+            if (count > 1 && outline[0][0] == outline[count - 1][0] && outline[0][1] == outline[count - 1][1]) count--;
+            var flush = new HashSet<int>();
+            if (parcel.flush_edge_index != null)
+                foreach (float index in GeneratedModelUtils.ToFloatList(parcel.flush_edge_index)) flush.Add(Mathf.RoundToInt(index) % count);
+            var bank = new List<LineString>();
             for (int i = 0; i < count; i++)
             {
-                Vector2 a = result[i], b = result[(i + 1) % count];
-                if (Vector2.Dot(b - a, front) <= 0f) continue;
-                float off = Mathf.Abs(Vector2.Dot(a - site[0], normal)) + Mathf.Abs(Vector2.Dot(b - site[0], normal));
-                if (off < best) { best = off; first = i; }
+                if (flush.Contains(i)) continue;
+                float[] a = outline[i], b = outline[(i + 1) % count];
+                bank.Add(factory.CreateLineString(new[]
+                {
+                    new Coordinate(a[0] - center.x, a[1] - center.z), new Coordinate(b[0] - center.x, b[1] - center.z),
+                }));
             }
-            var rotated = new Vector2[count];
-            for (int i = 0; i < count; i++) rotated[i] = result[(first + i) % count];
-            return rotated;
+            if (bank.Count == 0) return lot;
+            Polygon inner = Largest(ToPolygon(factory, lot).Difference(factory.CreateMultiLineString(bank.ToArray()).Buffer(width)));
+            if (inner == null) return lot;
+
+            Polygon flat = inner;
+            if (Master(data).building_shape != Constants.SHAPE_FULL && data.polygonArray != null && data.polygonArray.Length >= 3)
+            {
+                Polygon body = ToPolygon(factory, BuildingMeshUtils.GetFootprint(data));
+                // 底面と帯の内側の一方がもう一方を覆うときは、和を取らずに覆う側の形をそのまま使う(縁の重なりで細かい頂点が増えない)。
+                if (!inner.Buffer(CoverTolerance).Covers(body))
+                    flat = body.Buffer(CoverTolerance).Covers(inner) ? body : Largest(inner.Union(body)) ?? inner;
+            }
+
+            Coordinate[] points = flat.ExteriorRing.Coordinates;
+            var result = new Vector2[points.Length - 1];
+            for (int i = 0; i < result.Length; i++) result[i] = new Vector2((float)points[i].X, (float)points[i].Y);
+            if (PolygonUtils.SignedArea(result) * PolygonUtils.SignedArea(lot) < 0f) Array.Reverse(result);
+            return StartAlong(result, lot[0], lot[1]);
         }
         catch (Exception exception)
         {
             Debug.LogException(exception);
-            return site;
+            return lot;
         }
     }
 
-    /// <summary>
-    /// 底面が区画いっぱいで大きさの決まった既成建物を、帯の内側へ収める縮尺(x が奥行き、z が間口。既成のモデルの向き)。
-    /// 当てはまらない建物は 1。
-    /// </summary>
-    public static Vector3 PrebuiltScale(BuildingSummary data, ParcelSummary parcel, Vector2[] footprint)
+    /// <summary>ring を、線分 from→to と同じ向きでその線にいちばん近い辺から始まるように回す。</summary>
+    public static Vector2[] StartAlong(Vector2[] ring, Vector2 from, Vector2 to)
     {
-        var master = MasterDataStore.Instance != null && MasterDataStore.Instance.IsInitialized
-            ? MasterDataStore.Instance.GetAgentMaster(data.variant) : null;
+        Vector2 front = (to - from).normalized, normal = new Vector2(-front.y, front.x);
+        int count = ring.Length, first = 0;
+        float best = float.MaxValue;
+        for (int i = 0; i < count; i++)
+        {
+            Vector2 a = ring[i], b = ring[(i + 1) % count];
+            if (Vector2.Dot(b - a, front) <= 0f) continue;
+            float off = Mathf.Abs(Vector2.Dot(a - from, normal)) + Mathf.Abs(Vector2.Dot(b - from, normal));
+            if (off < best) { best = off; first = i; }
+        }
+        var rotated = new Vector2[count];
+        for (int i = 0; i < count; i++) rotated[i] = ring[(first + i) % count];
+        return rotated;
+    }
+
+    /// <summary>
+    /// 敷地いっぱいの形で大きさの決まった既成建物を、平らな地盤へ収める縮尺(x が奥行き、z が間口。既成のモデルの向き)。
+    /// 底面のうち平らな地盤から外れた幅を、間口・奥行きごとに両側から同じだけ縮める。当てはまらない建物は 1。
+    /// </summary>
+    public static Vector3 PrebuiltScale(BuildingSummary data, Vector2[] footprint)
+    {
+        var master = Master(data);
         if (footprint == null || footprint.Length != 4 || master == null || master.resizable != false
-            || master.building_shape != Constants.SHAPE_FULL || !Grades(data, parcel)) return Vector3.one;
-        float width = (footprint[1] - footprint[0]).magnitude, depth = (footprint[2] - footprint[1]).magnitude;
-        float strip = StripWidth(width * depth);
-        if (width <= 2f * strip || depth <= 2f * strip) return Vector3.one;
-        return new Vector3((depth - 2f * strip) / depth, 1f, (width - 2f * strip) / width);
+            || master.building_shape != Constants.SHAPE_FULL) return Vector3.one;
+        Vector2[] lot = BuildingMeshUtils.ResolveParcelContext(data, out ParcelSummary parcel, out Vector3 center);
+        if (StripWidth(parcel) <= 0f) return Vector3.one;
+        Vector2[] flat = Flat(data, parcel, lot, center);
+        if (flat == null) return Vector3.one;
+
+        Vector2 along = footprint[1] - footprint[0], across = footprint[2] - footprint[1];
+        float width = along.magnitude, depth = across.magnitude;
+        if (width < 1e-3f || depth < 1e-3f) return Vector3.one;
+        float lowAlong = width, highAlong = 0f, lowAcross = depth, highAcross = 0f;
+        foreach (Vector2 point in flat)
+        {
+            float u = Mathf.Clamp(Vector2.Dot(point - footprint[0], along) / width, 0f, width);
+            float v = Mathf.Clamp(Vector2.Dot(point - footprint[1], across) / depth, 0f, depth);
+            lowAlong = Mathf.Min(lowAlong, u); highAlong = Mathf.Max(highAlong, u);
+            lowAcross = Mathf.Min(lowAcross, v); highAcross = Mathf.Max(highAcross, v);
+        }
+        float fitWidth = width - 2f * Mathf.Max(lowAlong, width - highAlong);
+        float fitDepth = depth - 2f * Mathf.Max(lowAcross, depth - highAcross);
+        if (fitWidth <= 0f || fitDepth <= 0f) return Vector3.one;
+        return new Vector3(fitDepth / depth, 1f, fitWidth / width);
+    }
+
+    static MasterDataStore.AgentMasterItem Master(BuildingSummary data) =>
+        MasterDataStore.Instance != null && MasterDataStore.Instance.IsInitialized ? MasterDataStore.Instance.GetAgentMaster(data.variant) : null;
+
+    static Polygon ToPolygon(GeometryFactory factory, Vector2[] ring)
+    {
+        var coordinates = new Coordinate[ring.Length + 1];
+        for (int i = 0; i <= ring.Length; i++) coordinates[i] = new Coordinate(ring[i % ring.Length].x, ring[i % ring.Length].y);
+        return factory.CreatePolygon(coordinates);
+    }
+
+    static Polygon Largest(Geometry geometry)
+    {
+        Polygon largest = null;
+        for (int i = 0; i < geometry.NumGeometries; i++)
+            if (geometry.GetGeometryN(i) is Polygon part && !part.IsEmpty && (largest == null || part.Area > largest.Area)) largest = part;
+        return largest;
     }
 }

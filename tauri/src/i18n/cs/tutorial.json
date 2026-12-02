@@ -29,13 +29,11 @@
         "climateEffects_week": "Při slabém slunci klesá výkon solárních elektráren, při slabém větru výkon větrných. Zemědělství ovlivňuje i teplota a množství srážek. Po kliknutí na panel podnebí uvidíte, jak podmínky tohoto týdne ovlivňují výrobní efektivitu jednotlivých zařízení. Při plánování zařízení počítejte s tím, že se dodávky během roku mění.",
         "notifications": "Číslo u „Oznámení“ udává počet varování a upozornění, která byste si teď měli prohlédnout. Červené číslo a blikání znamenají, že je narušen chod města a problém je třeba brzy řešit. Žluté číslo označuje upozornění, například na přípravu na růst nebo na problémy, jejichž zlepšení trvá déle. Nejprve tlačítko stiskněte a obsah si přečtěte.",
         "notificationActions": "Pokud se oznámení týká konkrétního zařízení nebo čtvrti, kliknutím na řádek si je prohlédnete podrobněji. Řešte příčinu: připojte chybějící elektrické vedení, zajistěte dodávky zařízení, kterému chybějí suroviny, a podobně. Oznámení o trvajících problémech zmizí, jakmile se odstraní jejich příčina. Po zásahu zkontrolujte výsledky v dalším měsíci.",
-        "epochClock": "Číslo vlevo od „Spustit“ ukazuje čas, za který se další kolo spustí samo. Při 0:00 začne další kolo stejně, jako byste stiskli „Spustit“. Město se mění jen během kola, takže tento odpočet je jen vodítkem pro tempo hry. Stisknutím čísla odpočet zastavíte; dokud stojí, je číslo orámované žlutě. Zastavení hru nijak neovlivní: kola pak začínají jen tehdy, když stisknete „Spustit“. Klidně ho zastavte, kdykoli si chcete vše v klidu promyslet. Během tutoriálu je odpočet zastavený a místo čísla se zobrazuje „--:--“."
+        "epochClock": "Odpočet ukazuje zbývající čas, než další kolo začne automaticky. Tento čas je jen vodítko a kdykoli můžete odpočet kliknutím zastavit. Během tutoriálu je odpočet zastavený."
       },
       "step3": {
         "title": "Přepněte zobrazení a hledejte problémy",
-        "open": "Nedostatek elektřiny nebo dopravní zácpy podle vzhledu města snadno nepoznáte. Pomocí „Zobrazení“ si na mapě zobrazte údaje, které potřebujete. Stiskněte v kokpitu „Zobrazení“ a otevřete panel.",
-        "tabs": "Svislými kartami vyberete, co chcete zkoumat: budovy, silnice, parcely, čtvrti a další. Když se údaje překrývají a zobrazení je nepřehledné, můžete nepotřebné objekty skrýt. Stiskněte „Další“ a projděte si možnosti zobrazení.",
-        "modes": "Tlačítky na každé kartě zvolíte, podle jakých údajů se objekty obarví. Najděte přetížené silnice nebo problémové budovy a využijte je jako vodítko k dalším krokům. Objekt, který chcete prozkoumat podrobněji, můžete ve 3D zobrazení rozkliknout. Stiskněte „Další“."
+        "description": "Nedostatek elektřiny nebo dopravní zácpy podle vzhledu města snadno nepoznáte. Pomocí „Zobrazení“ v kokpitu můžete vybrat, co chcete zkoumat – budovy, silnice, parcely, čtvrti a další – obarvit je na mapě podle potřebných údajů nebo skrýt nepotřebné objekty. Použijte ho, když hledáte přetížené silnice nebo problémové budovy."
       },
       "step4": {
         "title": "Poznejte nástroje pro budování města",
@@ -390,29 +388,6 @@
         "title": "Vypravte nákladní vlaky"
       }
     },
-    "highway": {
-      "title": "Postavte dálnici",
-      "description": "S rozvojem města bude potřeba nová cesta pro auta. Veďte dálnici nad místní silnicí a propojte je nájezdy a sjezdy, aby se řidiči dostali do města.",
-      "step1": {
-        "title": "Křížení na estakádě",
-        "open": "Centrální silnici překlenete dálnicí na estakádě. Na panelu ikon otevřete „Silnice, železnice a infrastruktura“ a v části „Dálnice“ vyberte „Dvoupruhová dálnice“.",
-        "start": "Kliknutím levým tlačítkem do světle modrého kruhu umístěte začátek dálnice. Začátek se přichytí k estakádě ve výšce 7 m.",
-        "end": "Kliknutím levým tlačítkem do žlutého kruhu umístěte konec. Přichytí se ve stejné výšce 7 m na protější straně silnice.",
-        "confirm": "Uložte dálnici tlačítkem „Potvrdit“ v panelu výstavby a poté stiskněte „Další“. V tutoriálu se doba výstavby přeskočí a dálnice bude hned hotová."
-      },
-      "step2": {
-        "title": "Pojmenujte dálnici",
-        "description": "Silnice můžete pojmenovat a spravovat podle názvu. V horní části okna s detaily postavené dálnice je u položky „Silnice“ zatím uvedeno „Žádná (bezejmenná cesta)“, dejte jí tedy libovolný název."
-      },
-      "step3": {
-        "title": "Postavte rampu",
-        "description": "Postavte rampu, která dálnici napojí na běžnou silnici. Jako typ silnice vyberte „Rampa“ a od žluté značky na obrazovce napojte na dálnici plynule zakřivenou rampu."
-      },
-      "step4": {
-        "title": "Prohlédněte si mimoúrovňovou křižovatku",
-        "description": "Kliknutím na „IC1“ u rampy otevřete panel s detaily mimoúrovňové křižovatky. Ověřte, že běžná silnice a dálnice jsou propojené."
-      }
-    },
     "mining": {
       "title": "Těžte nerostné suroviny",
       "description": "Pod ostrovem leží cenné suroviny, ale není jak je odvézt. Otevřete v horách důl a dopravte rudu nákladním vlakem do přístavu, odkud ji ostrov může vyvážet.",
@@ -500,7 +475,6 @@
       "controls": "Ujímáte se úřadu starosty a obyvatelé od vás čekají město, kde se dá klidně a bezpečně žít. V tomto městě zatím nejsou domovy pro nové obyvatele a chybí i elektřina a voda, bez nichž se žít nedá. Prodlužte cestu, vytyčte obytnou čtvrť a přiveďte do nových domů vodu a elektřinu.",
       "scenario4": "Chceme železnicí propojit obytnou zástavbu s pracovišti, jenže v plánované trase stojí soukromé budovy a veřejná nemocnice. Vykupte pozemky a zbourejte nemocnici, aby vzniklo místo pro koleje. Silnici překonejte po viaduktu a pohlídejte si oblouky a sklon trati. Až budou stanice a depo hotové, přiveďte k trati elektřinu a vypravte vlaky.",
       "trade": "Místní potravinářská továrna by ráda prodávala své výrobky i v zahraničí. Město by také potřebovalo cestu, jak dovážet zboží, které mu chybí. Potraviny z továrny vyvážejte přes přístav. Co městu schází, přivezte ze sousední země nákladním vlakem.",
-      "highway": "Jak bude město růst, přibude i aut, která vozí lidi a zboží. Aby se tranzitní doprava nehrnula na běžné silnice, je dobré včas připravit jinou cestu. Veďte dálnici nad místní silnicí a propojte je nájezdy a sjezdy, aby se řidiči dostali do města.",
       "mining": "Pod tímto ostrovem leží cenné suroviny. Není však jak je dopravit z hor do přístavu, a tak z nich ostrovní průmysl nemá žádný užitek. Otevřete v horách důl a dopravte rudu nákladním vlakem do přístavu, odkud ji ostrov může vyvážet.",
       "tourism": "Ostrované by rádi ukázali starověké ruiny ve vnitrozemí více lidem. Chybí však přístav a ubytování pro návštěvníky a není ani autobusová linka z přístavu do města. Postavte u zříceniny hotel a zaveďte k ní autobus od osobního přístavního terminálu. Až turisté dorazí, podívejte se, kolik lidí jezdí autobusem a jaké tržby má restaurace u zříceniny.",
       "heading": "Prosba pro starostu",

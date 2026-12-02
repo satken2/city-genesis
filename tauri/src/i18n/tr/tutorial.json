@@ -29,13 +29,11 @@
         "climateEffects_week": "Güneşlenme zayıfsa güneş enerjisinin, rüzgâr zayıfsa rüzgâr enerjisinin üretimi düşer. Tarımı sıcaklık ve yağış miktarı da etkiler. İklim paneline basarak bu haftanın koşullarının her tesisin üretim verimini nasıl etkilediğini görebilirsiniz. Arzın mevsime göre değiştiğini göz önünde bulundurarak tesislerinizi planlayın.",
         "notifications": "“Bildirimler” üzerindeki sayı, şu anda göz atmanız gereken uyarıların sayısıdır. Kırmızı sayı ve yanıp sönme, şehrin işleyişinde aksama olduğunu ve bir an önce ilgilenmeniz gereken sorunları gösterir. Sarı sayı ise büyümeye hazırlık ya da düzelmesi zaman alan sorunlar gibi dikkat edilmesi gereken konuları gösterir. Önce düğmeye basıp içeriğe göz atın.",
         "notificationActions": "Bildirimde ilgili bir tesis veya mahalle varsa o satıra basarak ayrıntıları inceleyebilirsiniz. Elektrik hattı bağlı değilse bağlayın, tesiste malzeme eksikse tedarik edilebilmesini sağlayın; nedenine göre önlem alın. Süren sorunlara ilişkin bildirimler, nedeni ortadan kalktığında kaybolur. Önlem aldıktan sonra ertesi ayın sonuçlarını kontrol edin.",
-        "epochClock": "“Başlat”ın solundaki sayı, sonraki turun kendiliğinden başlamasına kalan süredir. 0:00 olduğunda sonraki tur, “Başlat”a basmışsınız gibi başlar. Şehir yalnızca bir tur ilerlediğinde değişir; bu geri sayım yalnızca oyun temposu için bir ölçüdür. Geri sayımı durdurmak için sayıya basın; durduğu sürece sayı sarı bir çerçeveyle gösterilir. Durdurmanın oyuna hiçbir etkisi yoktur: turlar yalnızca “Başlat”a bastığınızda ilerler. Sakince düşünmek istediğinizde çekinmeden durdurun. Eğitim sırasında geri sayım durdurulmuştur ve sayının yerinde “--:--” görünür."
+        "epochClock": "Geri sayım, sonraki turun otomatik olarak başlamasına kalan süredir. Bu süre yalnızca bir ölçüdür; üzerine tıklayarak istediğiniz zaman durdurabilirsiniz. Eğitim sırasında geri sayım durdurulmuştur."
       },
       "step3": {
         "title": "Görünümü değiştirerek sorunları bulun",
-        "open": "Elektrik eksikliği veya trafik sıkışıklığı, şehrin görünüşünden kolay kolay anlaşılmaz. “Görünüm” ile öğrenmek istediğiniz bilgileri harita üzerinde görünür hâle getirin. Paneli açmak için kokpitteki “Görünüm” düğmesine basın.",
-        "tabs": "Dikey sıralanmış sekmelerle binalar, yollar, parseller ve mahalleler gibi incelemek istediğiniz nesneleri seçebilirsiniz. Bilgiler üst üste binip okunması zorlaştığında gereksiz nesneleri gizleyebilirsiniz. Görünümün nasıl kullanıldığını görmek için “İleri” düğmesine basın.",
-        "modes": "Her sekmedeki düğmelerle nesnelerin hangi bilgiye göre renklendirileceğini seçebilirsiniz. Sıkışık yolları veya sorunlu binaları bulup sıradaki adımınızı düşünün. Ayrıntılı incelemek istediğiniz nesneye 3D ekranda tıklayabilirsiniz. “İleri” düğmesine basın."
+        "description": "Elektrik eksikliği veya trafik sıkışıklığı, şehrin görünüşünden kolay kolay anlaşılmaz. Kokpitteki “Görünüm” ile binalar, yollar, parseller ve mahalleler gibi incelemek istediğiniz nesneleri seçebilir, istediğiniz bilgiye göre haritada renklendirebilir veya gereksiz nesneleri gizleyebilirsiniz. Sıkışık yolları veya sorunlu binaları ararken kullanın."
       },
       "step4": {
         "title": "Şehir kurma araçlarını tanıyın",
@@ -390,29 +388,6 @@
         "title": "Yük trenlerini çalıştırın"
       }
     },
-    "highway": {
-      "title": "Otoyol yapalım",
-      "description": "Kasabanın büyümesine hazırlık olarak araçlar için yeni bir geçiş yolu gerekiyor. Otoyolu yerel yolun üzerinden geçirin ve kasabaya ulaşım için giriş ve çıkış rampaları kurun.",
-      "step1": {
-        "title": "Viyadükle üstten geçin",
-        "open": "Ortadaki normal yolun üzerinden viyadüklü bir otoyolla geçeceğiz. Simge panelinde “Yol, demiryolu ve altyapı” bölümünü açın ve “Otoyollar” altından “2 şeritli otoyol” seçeneğini seçin.",
-        "start": "Açık mavi dairenin içine sol tıklayarak otoyolun başlangıç noktasını yerleştirin. Başlangıç noktası 7 m yükseklikteki viyadük konumuna kendiliğinden yapışır.",
-        "end": "Sarı dairenin içine sol tıklayarak bitiş noktasını yerleştirin. Bitiş noktası, normal yolun karşı tarafında aynı 7 m yükseklikteki konuma yapışır.",
-        "confirm": "İnşaat panelindeki “Onayla” düğmesine basarak kaydedin, ardından “İleri” düğmesine basın. Bu bir eğitim olduğu için inşaat süresi atlanır ve otoyol hemen tamamlanır."
-      },
-      "step2": {
-        "title": "Otoyola ad verin",
-        "description": "Yollara ad vererek onları yönetebilirsiniz. Yaptığınız otoyolun ayrıntı penceresinin en üstüne bakın: bağlı olduğu yol şu anda “Yok (isimsiz yol)” olarak görünüyor. Ona dilediğiniz bir ad verin."
-      },
-      "step3": {
-        "title": "Rampa yapın",
-        "description": "Normal yola bağlanmak için bir rampa yapalım. Yol türü olarak “Rampa” seçeneğini seçin ve ekrandaki sarı işaretin bulunduğu yerden, yumuşak bir kavisle kıvrılan rampayı otoyola bağlayın."
-      },
-      "step4": {
-        "title": "Otoyol kavşağını inceleyin",
-        "description": "Rampanın çevresinde görünen “IC1” etiketine tıklayarak otoyol kavşağının ayrıntı panelini açabilirsiniz. Normal yol ile otoyolun birbirine bağlandığını kontrol edin."
-      }
-    },
     "mining": {
       "title": "Kaynak çıkaralım",
       "description": "Adada değerli kaynaklar yatıyor ama onları dışarı taşımanın bir yolu yok. Dağda bir maden ocağı açın ve cevheri ihraç edebilmek için yük treniyle limana taşıyın.",
@@ -500,7 +475,6 @@
       "controls": "Yeni belediye başkanımız olarak sizden, sakinlerin güven içinde yaşayabileceği bir şehir kurmanızı rica ediyoruz. Bu kasabada henüz yeni sakinleri karşılayacak konutlar da, yaşam için vazgeçilmez olan elektrik ve su da yok. Yolu uzatıp bir konut bölgesi kurun ve yeni evlere su ve elektrik götürün.",
       "scenario4": "Konut bölgesini iş yerlerine demiryoluyla bağlamak istiyoruz, ancak planlanan alanda özel binalar ve bir kamu hastanesi bulunuyor. Raylara yer açmak için arsaları satın alıp hastaneyi yıkın. Virajları ve eğimi kontrol ederek hattı bir viyadükle yolun üzerinden geçirin. İstasyonlar ve depo hazır olduğunda hatta elektrik verip tren seferlerini başlatın.",
       "trade": "Yerel bir gıda fabrikası, ürünlerini yurt dışına da ulaştırmak istediğini söyleyerek bize danıştı. Kasabanın ihtiyaç duyduğu malları yurt dışından getirmek için bir tedarik yolu da kurmak istiyoruz. Fabrikanın gıda ürünlerini limandan ihraç edin. Kasabada eksik olan malları da komşu ülkeden yük treniyle getirin.",
-      "highway": "Kasaba büyüdükçe insan ve yük taşıyan araçların sayısı da artacak. Kasabadan yalnızca geçip giden araçlar da normal yollara yığılmasın diye şimdiden ayrı bir geçiş yolu hazırlamak istiyoruz. Otoyolu yerel yolun üzerinden geçirin ve kasabaya ulaşım için giriş ve çıkış rampaları kurun.",
       "mining": "Bu adada değerli kaynaklar yatıyor. Ancak onları dağdan limana taşımanın bir yolu olmadığı için bu kıymetli kaynaklar adanın sanayisine kazandırılamıyor. Dağda bir maden ocağı açın ve cevheri ihraç edebilmek için yük treniyle limana taşıyın.",
       "tourism": "Ada halkı, iç kesimlerdeki antik kalıntıları daha çok insanın görmesini istiyor. Ancak ziyaretçileri karşılayacak bir liman ve konaklama yeri yok; limandan kasabaya giden bir otobüs hattı da henüz bulunmuyor. Kalıntıların yakınına bir otel kurun ve yolcu terminalinden oraya bir otobüs hattı açın. Turistler geldiğinde otobüse kaç kişinin bindiğine ve kalıntıların önündeki restoranın satışlarına bakın.",
       "heading": "Belediye başkanına bir rica",

@@ -29,13 +29,11 @@
         "climateEffects_week": "Przy słabym nasłonecznieniu spada moc elektrowni słonecznych, a przy słabym wietrze – wiatrowych. Na rolnictwo wpływają też temperatura i ilość opadów. Kliknij panel klimatu, aby sprawdzić, jak warunki w tym tygodniu wpływają na wydajność produkcji poszczególnych obiektów. Planuj obiekty, pamiętając, że podaż zmienia się wraz z porami roku.",
         "notifications": "Liczba na przycisku „Powiadomienia” to liczba ostrzeżeń i uwag, które warto teraz sprawdzić. Czerwona liczba i miganie oznaczają problemy zakłócające funkcjonowanie miasta, którymi trzeba szybko się zająć. Żółta liczba oznacza uwagi, np. o przygotowaniu na wzrost miasta lub o problemach, których rozwiązanie wymaga czasu. Najpierw naciśnij przycisk i sprawdź ich treść.",
         "notificationActions": "Gdy powiadomienie dotyczy konkretnego obiektu lub dzielnicy, kliknij ten wiersz, aby przyjrzeć się szczegółom. Reaguj stosownie do przyczyny: podłącz brakującą linię energetyczną, zapewnij dostawy obiektowi, któremu brakuje materiałów itp. Powiadomienia o trwających problemach znikają, gdy przyczyna zostanie usunięta. Po podjęciu działań sprawdź wyniki w następnym miesiącu.",
-        "epochClock": "Liczba po lewej stronie przycisku „Start” to czas do automatycznego rozpoczęcia następnej tury. Przy 0:00 następna tura zaczyna się tak samo jak po naciśnięciu „Start”. Miasto zmienia się tylko podczas tury, więc to odliczanie jest jedynie wskazówką co do tempa gry. Naciśnij liczbę, aby wstrzymać odliczanie – gdy jest wstrzymane, liczbę otacza żółta ramka. Wstrzymanie w żaden sposób nie wpływa na grę: tury będą się wtedy zaczynać tylko po naciśnięciu „Start”. Śmiało wstrzymuj odliczanie, gdy chcesz wszystko spokojnie przemyśleć. W samouczku odliczanie jest wstrzymane, a zamiast liczby widać „--:--”."
+        "epochClock": "Odliczanie pokazuje pozostały czas do automatycznego rozpoczęcia następnej tury. Ten czas to tylko wskazówka i możesz wstrzymać odliczanie w dowolnym momencie, klikając je. W samouczku odliczanie jest wstrzymane."
       },
       "step3": {
         "title": "Zmieniaj widok, aby znaleźć problemy",
-        "open": "Po samym wyglądzie miasta trudno dostrzec niedobór prądu czy korki. Użyj przycisku „Widok”, aby wyświetlić na mapie potrzebne informacje. Naciśnij „Widok” w kokpicie, aby otworzyć panel.",
-        "tabs": "Na pionowych kartach wybierasz, co chcesz zbadać: budynki, drogi, działki, dzielnice itd. Gdy nakładające się informacje utrudniają odczyt, możesz też ukryć zbędne obiekty. Naciśnij „Dalej”, aby poznać sposób korzystania z widoku.",
-        "modes": "Przyciski na każdej karcie określają, według jakich informacji kolorowane są obiekty. Wyszukuj zakorkowane drogi czy budynki z problemami i traktuj je jako wskazówki do dalszych działań. Obiekty, które chcesz zbadać dokładniej, możesz kliknąć w widoku 3D. Naciśnij „Dalej”."
+        "description": "Po samym wyglądzie miasta trudno dostrzec niedobór prądu czy korki. Za pomocą przycisku „Widok” w kokpicie możesz wybrać, co chcesz zbadać — budynki, drogi, działki, dzielnice itp. — pokolorować je na mapie według potrzebnych informacji lub ukryć zbędne obiekty. Używaj go, gdy szukasz zakorkowanych dróg lub budynków z problemami."
       },
       "step4": {
         "title": "Poznaj narzędzia do budowy miasta",
@@ -390,29 +388,6 @@
         "title": "Uruchom pociągi towarowe"
       }
     },
-    "highway": {
-      "title": "Zbuduj autostradę",
-      "description": "Rozwijające się miasto potrzebuje nowej trasy dla samochodów. Poprowadź autostradę nad drogą lokalną i zbuduj łącznice, aby kierowcy mogli dojechać do miasta.",
-      "step1": {
-        "title": "Przetnij drogę estakadą",
-        "open": "Przeprowadź autostradę na estakadzie nad zwykłą drogą biegnącą przez środek. W panelu ikon otwórz menu „Drogi, kolej i infrastruktura” i w kategorii „Autostrady” wybierz wariant „Autostrada 2-pasowa”.",
-        "start": "Kliknij lewym przyciskiem myszy wewnątrz jasnoniebieskiego okręgu, aby umieścić początek autostrady. Początek zostanie przyciągnięty do estakady na wysokości 7 m.",
-        "end": "Kliknij lewym przyciskiem myszy wewnątrz żółtego okręgu, aby umieścić koniec. Zostanie on przyciągnięty do punktu na tej samej wysokości 7 m po drugiej stronie zwykłej drogi.",
-        "confirm": "Kliknij „Zatwierdź” w panelu budowy, aby zapisać autostradę, a potem kliknij przycisk „Dalej”. To samouczek, więc czas budowy zostanie pominięty, a autostrada od razu zostanie ukończona."
-      },
-      "step2": {
-        "title": "Nadaj nazwę autostradzie",
-        "description": "Drogom można nadawać nazwy, co ułatwia zarządzanie nimi. Na samej górze okna szczegółów zbudowanej autostrady jako droga widnieje teraz „Brak (bezimienna droga)”, więc nadaj jej dowolną nazwę."
-      },
-      "step3": {
-        "title": "Zbuduj łącznicę",
-        "description": "Zbuduj łącznicę łączącą autostradę ze zwykłą drogą. Wybierz rodzaj drogi „Łącznica” i poprowadź łagodnie wygiętą łącznicę od żółtego znacznika na ekranie do autostrady."
-      },
-      "step4": {
-        "title": "Sprawdź węzeł drogowy",
-        "description": "Kliknij „IC1” wyświetlane w pobliżu łącznicy, aby otworzyć panel szczegółów węzła drogowego. Sprawdź, czy zwykła droga i autostrada są połączone."
-      }
-    },
     "mining": {
       "title": "Rozpocznij wydobycie surowców",
       "description": "Na wyspie kryją się cenne surowce, ale nie ma jak ich wywieźć. Otwórz kopalnię w górach i przewoź rudę koleją do portu, skąd wyspa będzie mogła ją eksportować.",
@@ -500,7 +475,6 @@
       "controls": "Obejmujesz właśnie urząd burmistrza – prosimy cię o zbudowanie miasta, w którym mieszkańcy będą mogli żyć spokojnie i bezpiecznie. W tym mieście nie ma jeszcze mieszkań dla nowych mieszkańców ani niezbędnego do życia prądu i wody. Przedłuż drogę, wytycz osiedle i doprowadź do nowych domów prąd i wodę.",
       "scenario4": "Chcemy połączyć koleją osiedle mieszkaniowe z miejscami pracy, ale na planowanej trasie stoją prywatne budynki i publiczny szpital. Wykup działki i wyburz szpital, żeby zrobić miejsce na tory. Poprowadź linię wiaduktem nad drogą, zwracając uwagę na łuki i nachylenie torów. Gdy stacje i zajezdnia będą gotowe, podłącz zasilanie i uruchom pociągi.",
       "trade": "Miejscowa fabryka żywności zwróciła się z prośbą o pomoc w sprzedaży swoich produktów za granicą. Przydałby się też sposób sprowadzania z zagranicy towarów potrzebnych w mieście. Wyślij żywność z fabryki za granicę przez port, a brakujące w mieście towary sprowadź pociągiem towarowym z sąsiedniego kraju.",
-      "highway": "Wraz z rozwojem miasta przybędzie samochodów przewożących ludzi i towary. Aby pojazdy przejeżdżające tranzytem nie tłoczyły się na zwykłych drogach, warto już teraz przygotować dla nich osobną trasę. Poprowadź autostradę nad drogą lokalną i zbuduj łącznice, aby kierowcy mogli dojechać do miasta.",
       "mining": "Na tej wyspie kryją się cenne surowce. Nie ma jednak jak przewieźć ich z gór do portu, więc wyspa nie może wykorzystać tego bogactwa w swoim przemyśle. Otwórz kopalnię w górach i przewoź rudę koleją do portu, skąd wyspa będzie mogła ją eksportować.",
       "tourism": "Mieszkańcy wyspy chcieliby, aby starożytne ruiny w głębi lądu mogło zobaczyć więcej osób. Brakuje jednak portu i noclegów dla podróżnych, a z portu do miasta nie kursuje jeszcze żadna linia autobusowa. Zbuduj hotel przy ruinach i uruchom linię autobusową z terminalu pasażerskiego do ruin. Gdy pojawią się turyści, sprawdź liczbę pasażerów autobusu i obroty restauracji przy ruinach.",
       "heading": "Prośba do burmistrza",

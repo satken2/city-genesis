@@ -211,9 +211,9 @@
     "cityNameLabel": "Naam van de stad",
     "insigniaLabel": "Wapen en stadsvlag",
     "languageLabel": "Taal van de stad",
-    "languageNote": "*Kan later niet meer worden gewijzigd",
     "simulationDaysLabel": "Simulatiedagen",
     "simulationDaysNote": "*Kan later niet meer worden gewijzigd",
+    "cheatModeTitle": "Cheatmodus",
     "skipConstruction": {
       "label": "Bouwtijd en bouwkosten overslaan",
       "building": "Gebouwen",

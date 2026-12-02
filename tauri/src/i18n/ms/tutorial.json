@@ -29,13 +29,11 @@
         "climateEffects_week": "Cahaya matahari yang lemah mengurangkan keluaran tenaga solar, dan angin yang lemah mengurangkan keluaran tenaga angin. Suhu dan jumlah hujan juga mempengaruhi pertanian. Tekan panel iklim untuk melihat kesan keadaan minggu ini terhadap kecekapan pengeluaran setiap kemudahan. Rancang kemudahan dengan mengambil kira perubahan bekalan mengikut musim.",
         "notifications": "Nombor pada “Pemberitahuan” ialah bilangan amaran dan peringatan yang patut disemak sekarang. Nombor merah dan butang yang berkelip menandakan fungsi bandar terganggu dan masalah itu perlu ditangani segera. Nombor kuning ialah peringatan, contohnya persediaan untuk pertumbuhan atau masalah yang mengambil masa untuk diperbaiki. Mula-mula, tekan butang itu untuk membaca kandungannya.",
         "notificationActions": "Jika pemberitahuan menyebut kemudahan atau daerah tertentu, klik barisnya untuk melihat butirannya. Tangani mengikut puncanya: sambungkan talian elektrik yang belum bersambung, atau pastikan kemudahan yang kekurangan bahan dapat memperolehnya. Pemberitahuan tentang masalah berterusan akan hilang apabila puncanya selesai. Selepas mengambil tindakan, semak hasilnya pada bulan berikutnya.",
-        "epochClock": "Nombor di sebelah kiri “Mula” ialah masa sehingga giliran seterusnya bermula secara automatik. Apabila mencapai 0:00, giliran seterusnya bermula sama seperti anda menekan “Mula”. Bandar hanya berubah apabila giliran berjalan, jadi kiraan detik ini hanyalah panduan rentak permainan. Tekan nombor itu untuk menghentikan kiraan detik; selagi berhenti, nombor itu dibingkai kuning. Menghentikannya langsung tidak menjejaskan permainan: giliran hanya akan berjalan apabila anda menekan “Mula”. Jangan segan untuk menghentikannya apabila anda mahu berfikir dengan tenang. Semasa tutorial, kiraan detik dihentikan dan “--:--” dipaparkan menggantikan nombor."
+        "epochClock": "Kiraan detik ialah baki masa sehingga giliran seterusnya bermula secara automatik. Baki masa ini hanyalah panduan, dan anda boleh menghentikannya pada bila-bila masa dengan mengkliknya. Semasa tutorial, kiraan detik dihentikan."
       },
       "step3": {
         "title": "Tukar paparan untuk mencari masalah",
-        "open": "Kekurangan elektrik dan kesesakan lalu lintas sukar dilihat daripada rupa bandar sahaja. Gunakan “Paparan” untuk memaparkan maklumat yang anda perlukan pada peta. Tekan “Paparan” di kokpit untuk membuka panelnya.",
-        "tabs": "Tab menegak membolehkan anda memilih perkara untuk diperiksa, seperti bangunan, jalan, lot atau daerah. Jika maklumat bertindih dan sukar dibaca, anda juga boleh menyembunyikan perkara yang tidak diperlukan. Tekan “Seterusnya” untuk melihat cara menggunakan paparan.",
-        "modes": "Butang dalam setiap tab menentukan maklumat yang digunakan untuk mewarnakan objek. Cari jalan yang sesak atau bangunan bermasalah, kemudian fikirkan langkah seterusnya. Klik objek dalam paparan 3D untuk memeriksanya dengan lebih terperinci. Tekan “Seterusnya”."
+        "description": "Kekurangan elektrik dan kesesakan lalu lintas sukar dilihat daripada rupa bandar sahaja. Dengan “Paparan” di kokpit, anda boleh memilih perkara untuk diperiksa seperti bangunan, jalan, lot atau daerah, mewarnakannya pada peta mengikut maklumat yang diperlukan, atau menyembunyikan perkara yang tidak diperlukan. Gunakannya apabila mencari jalan yang sesak atau bangunan bermasalah."
       },
       "step4": {
         "title": "Kenali alat pembinaan bandar",
@@ -390,29 +388,6 @@
         "title": "Jalankan tren kargo"
       }
     },
-    "highway": {
-      "title": "Bina lebuh raya",
-      "description": "Bandar ini memerlukan laluan baharu untuk kereta seiring dengan pembangunannya. Bina lebuh raya bertingkat merentasi jalan tempatan dan sediakan susur masuk serta susur keluar yang menghubungkannya dengan bandar.",
-      "step1": {
-        "title": "Lintasi jalan secara layang",
-        "open": "Lintasi jalan biasa di tengah dengan lebuh raya layang. Buka “Jalan, kereta api & infrastruktur” pada panel ikon, kemudian pilih “Lebuh raya 2 lorong” di bawah “Lebuh raya”.",
-        "start": "Klik kiri di dalam bulatan biru muda untuk meletakkan titik mula lebuh raya. Titik mula akan melekat pada kedudukan layang setinggi 7m.",
-        "end": "Klik kiri di dalam bulatan kuning untuk meletakkan titik akhir. Titik ini akan melekat pada ketinggian yang sama, 7m, di seberang jalan biasa.",
-        "confirm": "Tekan “Sahkan” dalam panel pembinaan untuk menyimpan, kemudian tekan butang “Seterusnya”. Oleh sebab ini tutorial, tempoh pembinaan dilangkau dan lebuh raya disiapkan serta-merta."
-      },
-      "step2": {
-        "title": "Namakan lebuh raya",
-        "description": "Jalan boleh diurus dengan memberinya nama. Di bahagian paling atas tetingkap butiran lebuh raya yang anda bina, jalan yang dianggotainya kini tertulis “Tiada (jalan tanpa nama)”, jadi berikan nama pilihan anda."
-      },
-      "step3": {
-        "title": "Bina susur",
-        "description": "Bina susur untuk bersambung ke jalan biasa. Pilih “Susur” sebagai jenis jalan, kemudian sambungkan susur yang melengkung dengan lancar dari kedudukan penanda kuning pada skrin ke lebuh raya."
-      },
-      "step4": {
-        "title": "Semak persimpangan bertingkat",
-        "description": "Klik “IC1” yang dipaparkan di sekitar susur untuk membuka panel butiran persimpangan bertingkat. Pastikan jalan biasa dan lebuh raya telah bersambung."
-      }
-    },
     "mining": {
       "title": "Lombong sumber asli",
       "description": "Pulau ini kaya dengan sumber berharga, tetapi tiada cara untuk mengangkutnya keluar. Buka lombong di kawasan pergunungan dan angkut bijih dengan kereta api barang ke pelabuhan supaya pulau ini dapat mengeksportnya.",
@@ -500,7 +475,6 @@
       "controls": "Sebagai datuk bandar yang baru dilantik, kami harap anda dapat membina bandar tempat penduduk boleh hidup dengan tenang. Bandar ini belum mempunyai kediaman untuk menyambut penduduk baharu, malah belum ada bekalan elektrik dan air yang penting untuk kehidupan. Panjangkan jalan, sediakan kawasan perumahan dan salurkan air serta elektrik ke rumah baharu.",
       "scenario4": "Kami mahu menghubungkan kawasan perumahan dengan tempat kerja melalui kereta api, tetapi di tapak yang dirancang terdapat bangunan swasta dan sebuah hospital awam. Beli tanah yang diperlukan dan robohkan hospital untuk memberi laluan kepada landasan. Bina landasan bertingkat merentasi jalan dan periksa selekoh serta kecerunannya. Apabila stesen dan depoh siap, bekalkan elektrik ke landasan dan mulakan perkhidmatan kereta api.",
       "trade": "Sebuah kilang makanan tempatan meminta bantuan untuk menjual produknya ke luar negara. Bandar ini juga mahu menyediakan cara untuk membawa masuk barangan yang diperlukan dari luar negara. Eksport makanan dari kilang melalui pelabuhan dan bawa masuk barangan yang diperlukan oleh bandar dengan kereta api barang dari negara jiran.",
-      "highway": "Apabila bandar ini berkembang, semakin banyak kenderaan akan mengangkut orang dan barangan. Supaya kenderaan yang sekadar melalui bandar tidak tertumpu di jalan biasa, eloklah laluan lain disediakan dari sekarang. Bina lebuh raya bertingkat merentasi jalan tempatan dan sediakan susur masuk serta susur keluar yang menghubungkannya dengan bandar.",
       "mining": "Pulau ini kaya dengan sumber berharga. Namun, tiada cara untuk mengangkutnya dari gunung ke pelabuhan, jadi sumber yang bernilai itu tidak dapat dimanfaatkan oleh industri pulau. Buka lombong di kawasan pergunungan dan angkut bijih dengan kereta api barang ke pelabuhan supaya pulau ini dapat mengeksportnya.",
       "tourism": "Penduduk pulau ini mahu lebih ramai orang melihat runtuhan purba di kawasan pedalaman. Namun, belum ada pelabuhan dan penginapan untuk menyambut pelancong, dan belum ada juga laluan bas dari pelabuhan ke bandar. Bina hotel berhampiran runtuhan purba dan sediakan laluan bas ke sana dari terminal penumpang. Apabila pelancong tiba, semak bilangan penumpang bas dan jualan restoran di hadapan runtuhan itu.",
       "heading": "Permintaan kepada Datuk Bandar",

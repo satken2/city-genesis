@@ -85,7 +85,6 @@
                   "controls",
                   "scenario4",
                   "trade",
-                  "highway",
                   "mining",
                   "tourism",
                   "marine"
@@ -376,7 +375,6 @@
                         "controls",
                         "scenario4",
                         "trade",
-                        "highway",
                         "mining",
                         "tourism",
                         "marine"
@@ -477,7 +475,6 @@
                         "controls",
                         "scenario4",
                         "trade",
-                        "highway",
                         "mining",
                         "tourism",
                         "marine"
@@ -899,7 +896,6 @@
                 "controls",
                 "scenario4",
                 "trade",
-                "highway",
                 "mining",
                 "tourism",
                 "marine"

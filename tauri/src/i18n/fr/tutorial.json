@@ -29,13 +29,11 @@
         "climateEffects_week": "Un faible ensoleillement réduit la production solaire ; un vent faible réduit la production éolienne. Température et pluie influencent aussi l’agriculture. Cliquez sur le panneau climatique pour voir l’effet de la semaine sur l’efficacité de chaque équipement. Préparez l’offre en tenant compte des saisons.",
         "notifications": "Le nombre sur « Notifications » compte les avertissements et les points de vigilance à examiner. Un nombre rouge et un clignotement signalent une perturbation des fonctions de la ville à traiter rapidement. Les nombres jaunes signalent des points de vigilance, comme la préparation à la croissance ou des problèmes longs à améliorer. Cliquez pour les lire.",
         "notificationActions": "Lorsqu’un avis identifie un équipement ou un quartier, cliquez sur sa ligne pour l’examiner. Agissez sur la cause : raccordez les lignes électriques manquantes ou assurez les approvisionnements en matériaux. Les avis de problèmes persistants disparaissent lorsque leur cause est résolue. Vérifiez ensuite les résultats du mois suivant.",
-        "epochClock": "Le nombre à gauche de « Démarrer » indique le temps restant avant que le prochain tour ne commence automatiquement. À 0:00, le tour suivant commence exactement comme si vous aviez cliqué sur « Démarrer ». La ville ne change que pendant un tour : ce compte à rebours n’est donc qu’un repère pour le rythme de jeu. Cliquez sur le nombre pour arrêter le compte à rebours ; il est alors entouré de jaune. L’arrêter n’a aucun effet sur la partie : les tours ne commencent alors que lorsque vous cliquez sur « Démarrer ». N’hésitez pas à l’arrêter pour prendre le temps de réfléchir. Pendant le tutoriel, le compte à rebours est arrêté et « --:-- » s’affiche à la place du nombre."
+        "epochClock": "Le compte à rebours indique le temps restant avant que le prochain tour ne commence automatiquement. Ce temps restant est simplement un repère, et vous pouvez arrêter le compte à rebours à tout moment en cliquant dessus. Pendant le tutoriel, le compte à rebours est arrêté."
       },
       "step3": {
         "title": "Changer l’affichage pour repérer les problèmes",
-        "open": "Les pénuries d’électricité et les embouteillages sont parfois difficiles à voir dans le paysage. Utilisez « Affichage » pour faire apparaître les informations utiles sur la carte. Appuyez sur « Affichage » dans le cockpit pour ouvrir le panneau.",
-        "tabs": "Les onglets verticaux choisissent ce que vous examinez : bâtiments, routes, parcelles ou quartiers. Vous pouvez aussi masquer les éléments inutiles si les informations se chevauchent. Appuyez sur « Suivant » pour découvrir les modes d’affichage.",
-        "modes": "Les boutons de chaque onglet choisissent l’information utilisée pour colorer les objets. Repérez les routes encombrées ou les bâtiments en difficulté pour orienter vos actions. Cliquez sur un objet dans la vue 3D pour l’examiner. Appuyez sur « Suivant »."
+        "description": "Les pénuries d’électricité et les embouteillages sont parfois difficiles à voir dans le paysage. Avec « Affichage » dans le cockpit, vous pouvez choisir ce que vous examinez — bâtiments, routes, parcelles ou quartiers — les colorer sur la carte selon l’information souhaitée ou masquer les éléments inutiles. Utilisez-le pour repérer les routes encombrées ou les bâtiments en difficulté."
       },
       "step4": {
         "title": "Découvrir les outils de construction",
@@ -390,29 +388,6 @@
         "title": "Faire circuler les trains de fret"
       }
     },
-    "highway": {
-      "title": "Construire une autoroute",
-      "description": "La ville aura besoin d'un autre itinéraire pour ses véhicules en grandissant. Faites passer l’autoroute au-dessus de la route locale et reliez-les par des bretelles pour que les voitures puissent rejoindre la ville.",
-      "step1": {
-        "title": "Croiser la rue en viaduc",
-        "open": "Franchissez la rue centrale avec une autoroute surélevée. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes et choisissez l’autoroute à deux voies dans « Autoroutes ».",
-        "start": "Faites un clic gauche dans le cercle cyan pour placer le début de l’autoroute. Il s’aimante sur un viaduc à 7 m de hauteur.",
-        "end": "Faites un clic gauche dans le cercle jaune pour placer la fin. Elle s’aimante à la même hauteur de 7 m, de l’autre côté de la rue.",
-        "confirm": "Confirmez dans le panneau de construction pour enregistrer l’autoroute, puis appuyez sur « Suivant ». Comme il s’agit d’un tutoriel, le délai de construction est sauté et l’autoroute est terminée aussitôt."
-      },
-      "step2": {
-        "title": "Nommer l’autoroute",
-        "description": "Vous pouvez gérer les routes en leur donnant un nom. Tout en haut de la fenêtre de détail de l’autoroute que vous avez construite, la route à laquelle elle appartient est actuellement « Aucune (hors route nommée) » ; donnez-lui donc un nom de votre choix."
-      },
-      "step3": {
-        "title": "Construire une bretelle",
-        "description": "Construisez une bretelle de raccordement à la rue. Choisissez « Bretelle d'autoroute » comme type de route, puis reliez à l'autoroute une bretelle en courbe douce à partir de la position du repère jaune à l'écran."
-      },
-      "step4": {
-        "title": "Inspecter l’échangeur",
-        "description": "En cliquant sur « IC1 » affiché autour de la bretelle, vous pouvez ouvrir le panneau de détail de l’échangeur. Vérifiez que la rue et l’autoroute sont bien raccordées."
-      }
-    },
     "mining": {
       "title": "Extraire des ressources",
       "description": "L'île possède des ressources précieuses, mais aucun moyen de les acheminer. Ouvrez une mine en montagne et acheminez le minerai par train jusqu’au port pour l’exporter.",
@@ -500,7 +475,6 @@
       "controls": "Nouveau maire, nous vous confions une ville où les habitants vivent bien et en sécurité. Cette ville n’a encore ni logements pour accueillir de nouveaux habitants, ni électricité, ni eau courante. Prolongez la route, aménagez un quartier et raccordez les nouvelles maisons à l’eau et à l’électricité.",
       "scenario4": "Nous voulons relier la zone résidentielle et les lieux de travail par un chemin de fer, mais des bâtiments privés et un hôpital public occupent le tracé prévu. Achetez les terrains et démolissez l’hôpital pour faire passer la voie. Franchissez la route en viaduc en surveillant les courbes et les pentes. Une fois les gares et le dépôt en place, alimentez la ligne en électricité et faites circuler les trains.",
       "trade": "Une usine alimentaire locale souhaite vendre ses produits à l'étranger. La ville voudrait aussi disposer d'un moyen de faire venir les biens dont elle a besoin. Expédiez les produits de l’usine par le port. Faites venir du pays voisin, par train de marchandises, ce qui manque en ville.",
-      "highway": "Avec le développement de la ville, davantage de véhicules transporteront personnes et marchandises. Il faut prévoir un autre itinéraire pour que le trafic de transit ne se concentre pas sur la route locale. Faites passer l’autoroute au-dessus de la route locale et reliez-les par des bretelles pour que les voitures puissent rejoindre la ville.",
       "mining": "Des ressources précieuses dorment sous cette île, mais aucun moyen de transport ne relie la montagne au port. Sans ce lien, l'île ne peut pas en faire une industrie. Ouvrez une mine en montagne et acheminez le minerai par train jusqu’au port pour l’exporter.",
       "tourism": "Les habitants souhaitent faire découvrir leurs ruines antiques situées à l’intérieur des terres. Mais il manque un port de passagers, des hébergements et une ligne de bus vers le village. Construisez un hôtel près des ruines et ouvrez une ligne de bus depuis le terminal passagers. À l’arrivée des touristes, regardez combien prennent le bus et suivez le chiffre d’affaires du restaurant devant les ruines.",
       "heading": "Une demande au maire",

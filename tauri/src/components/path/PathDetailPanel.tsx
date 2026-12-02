@@ -437,6 +437,7 @@ export function PathDetailPanel({
 
       <PathOperationPanel
         path={pathData}
+        displayName={displayName}
         apiBaseUrl={apiBaseUrl}
         onActionPerformed={() => setRefreshKey((k) => k + 1)}
         topologyEditMode={topologyEditMode}

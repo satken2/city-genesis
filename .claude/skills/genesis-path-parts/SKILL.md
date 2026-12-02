@@ -40,7 +40,7 @@ description: City Genesisの道路・線路パーツ3Dモデル(body/line/sidewa
 |---|---|
 | Normal（無印、必須） | `p{variant}/{part}.fbx`。走行面、縁、軌道、構造の輪郭を保ち、細かな金物・溝・面取りを抑える。大量反復されるので単品の面数だけで判断しない |
 | Close（必要な部品のみ） | 同じフォルダの `{part}_close.fbx`。留め具、レール締結部、手すりの細い桟、厚みや面取りなど、近距離で見える構造上妥当な細部を加える |
-| Far（任意） | 同じフォルダの `far.fbx` 1体。路面・柱・鉄塔・電線などをまとめ、パーツに分けない。進行方向の長さが1タイルで、Unityが点列に沿って並べて長さ方向だけ伸ばす（幅・高さは実寸）。原点はパスの描画基準（路面。送電線は地表）。無ければマスターの `width` の板 |
+| Far（任意） | 同じフォルダの `far.fbx` 1体。路面・柱・鉄塔・電線などをまとめ、パーツに分けない。進行方向の長さが1タイルで、Unityが点列に沿って並べて長さ方向だけ伸ばす（幅・高さは実寸）。原点はパスの描画基準（路面。送電線は地表）。高架区間だけ姿の変わるバリアントは `far_elevated.fbx` を持ち、Unityが高架区間で切り替える。どちらも外観→バリアントの順に探し、タイプのフォルダは探さない。無ければマスターの `width` の板 |
 
 ### `_close` が実際に使われる対象
 
@@ -51,6 +51,15 @@ description: City Genesisの道路・線路パーツ3Dモデル(body/line/sidewa
 - スプラインに沿って敷く `body / line / sidewalk / wall / wall_underground / ceiling_underground / center`、線路の `track / wire / platform / platform_wall` が対象。高架用も `body_elevated_close` / `track_elevated_close` の命名で扱う。鉄道の架線柱・門型梁(`pole / beam`)も `TrackPath.GeneratePolesAndBeams` が `PathDrawContext.ResolvePrefab` 経由で Close へ切り替える。
 - 送電線1101/1102の`pillar_cap`も専用生成器がCloseへ切り替える。それ以外の`tree / pillar / pillar_cap`などのInstantiate配置、道路の点設備、ノード内のコネクタ・終端部品は無印を使う。**`_close` を書き出すだけでは切り替わらない。** 対象外パーツの接写対応を求められた場合は `genesis-path-geometry` で読み込み経路を確認し、アセットだけで対応済みとしない。
 - 対象パーツのClose解決順は、バリアントの `_close` → バリアントの無印 → タイプの `_close` → タイプの無印。共通タイプにCloseを追加しても、専用バリアントの無印が優先される場合がある。
+
+### 道路・線路の遠景
+
+Farの距離と超遠景で街の全パスに並ぶので、`far` / `far_elevated` は断面を横に並ぶ少数の帯で表し、帯の上面と縦の面(30mの四角形)だけで厚みと材質を表す。
+帯は路面の部品(`far` は `body`、`far_elevated` は `body_elevated`)を Unity と同じ位置・幅に置いた床(断面で離れた管・索は部材ごと)、床を持たないモノレールは軌道ごとの桁、軌道数2以上の駅は Unity がホームを置く2か所のホーム(単線の駅はホームの側がパスごとに変わるので床だけ)、索道の駅の建屋。
+帯の上面は部品の最も高い上向きの面で最も広い材質、縦の面は帯の下端(床は壁の天端から)まで下ろし、最も低い部品の横向きの面で最も広い材質にする。接するか重なる同じ姿の帯は1本にまとめる。
+長いパスの遠い区間の遠景は床の区間LODが並べ、床を持たないパスには Unity が中心線に遠景だけの区間を置く。
+地上と高架で姿の変わらないバリアントは `far` を、高架区間だけ桁と高欄を描くバリアントは `far_elevated` を作る(地上区間の `far` は、板と見た目が変わるものだけ作る)。
+著作・対象・再生成は非公開制作ツールgenesis-galleryの `pipeline/jobs/path_far.md` と `build_path_far.py`、実FBXの検証は `unity/Tests/PathFar/run.ps1`。
 
 ### 造形・軽量化・検証
 

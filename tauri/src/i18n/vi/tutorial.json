@@ -29,13 +29,11 @@
         "climateEffects_week": "Nắng yếu thì điện mặt trời giảm công suất, gió yếu thì điện gió giảm công suất. Nông nghiệp còn chịu ảnh hưởng của nhiệt độ và lượng mưa. Nhấn vào bảng khí hậu để xem điều kiện tuần này ảnh hưởng thế nào đến hiệu suất sản xuất của từng cơ sở. Hãy tính đến việc nguồn cung thay đổi theo mùa khi xây dựng cơ sở.",
         "notifications": "Con số ở “Thông báo” là số cảnh báo và lưu ý bạn nên xem ngay. Số màu đỏ và nhấp nháy là những vấn đề đang làm ảnh hưởng đến hoạt động của thành phố, cần xử lý sớm. Số màu vàng là các lưu ý, như chuẩn bị cho tăng trưởng hoặc những vấn đề cần thời gian để cải thiện. Trước hết, hãy nhấn nút để xem nội dung.",
         "notificationActions": "Khi thông báo có cơ sở hoặc khu vực liên quan, bạn có thể nhấn vào dòng đó để xem chi tiết. Hãy xử lý theo nguyên nhân: đường dây điện chưa nối thì nối lại, cơ sở thiếu nguyên liệu thì tìm cách cung ứng… Thông báo về vấn đề kéo dài sẽ biến mất khi nguyên nhân được khắc phục. Sau khi xử lý, hãy xem kết quả của tháng tiếp theo.",
-        "epochClock": "Con số bên trái “Bắt đầu” là thời gian còn lại cho đến khi lượt tiếp theo tự động bắt đầu. Khi về 0:00, lượt tiếp theo sẽ bắt đầu y như khi bạn nhấn “Bắt đầu”. Thành phố chỉ thay đổi khi một lượt diễn ra, nên bộ đếm ngược này chỉ là mốc tham khảo cho nhịp chơi. Nhấn vào con số để dừng bộ đếm ngược; trong lúc dừng, con số có viền vàng. Việc dừng hoàn toàn không ảnh hưởng đến trò chơi: lượt chơi chỉ diễn ra khi bạn nhấn “Bắt đầu”. Cứ thoải mái dừng lại khi bạn muốn suy nghĩ thong thả. Trong phần hướng dẫn, bộ đếm ngược đang được dừng và “--:--” hiển thị thay cho con số."
+        "epochClock": "Bộ đếm ngược là thời gian còn lại cho đến khi lượt tiếp theo tự động bắt đầu. Thời gian này chỉ mang tính tham khảo và bạn có thể nhấp vào để dừng bất cứ lúc nào. Trong phần hướng dẫn, bộ đếm ngược đang được dừng."
       },
       "step3": {
         "title": "Đổi chế độ hiển thị để tìm vấn đề",
-        "open": "Chỉ nhìn bề ngoài thì khó biết thành phố đang thiếu điện hay kẹt xe. Hãy dùng “Hiển thị” để thấy thông tin cần biết ngay trên bản đồ. Nhấn “Hiển thị” trên buồng lái để mở bảng.",
-        "tabs": "Với các thẻ xếp dọc, bạn có thể chọn đối tượng cần xem như tòa nhà, đường, lô đất, khu vực… Khi thông tin chồng lên nhau khó nhìn, bạn cũng có thể ẩn những đối tượng không cần. Nhấn “$t(tutorial.nextButton)” để xem cách dùng chế độ hiển thị.",
-        "modes": "Các nút trong mỗi thẻ cho phép chọn tô màu đối tượng theo thông tin nào. Hãy tìm những con đường đang kẹt xe hay tòa nhà đang có vấn đề để làm manh mối tìm giải pháp. Có thể nhấp vào đối tượng trên màn hình 3D để xem kỹ hơn. Nhấn “$t(tutorial.nextButton)”."
+        "description": "Chỉ nhìn bề ngoài thì khó biết thành phố đang thiếu điện hay kẹt xe. Với “Hiển thị” trên buồng lái, bạn có thể chọn đối tượng cần xem như tòa nhà, đường, lô đất, khu vực…, tô màu trên bản đồ theo thông tin cần biết hoặc ẩn những đối tượng không cần. Hãy dùng khi muốn tìm những con đường đang kẹt xe hay tòa nhà đang có vấn đề."
       },
       "step4": {
         "title": "Làm quen với công cụ xây dựng thành phố",
@@ -390,29 +388,6 @@
         "title": "Cho tàu hàng chạy"
       }
     },
-    "highway": {
-      "title": "Làm đường cao tốc",
-      "description": "Để chuẩn bị cho sự phát triển của thị trấn, cần có thêm một lối đi mới cho xe cộ. Hãy xây đường cao tốc vượt qua đường địa phương, rồi làm các nhánh lên xuống để xe ra vào thị trấn.",
-      "step1": {
-        "title": "Vượt qua bằng cầu cạn",
-        "open": "Dùng đường cao tốc trên cao để vượt qua con đường thường ở giữa. Mở “Đường, đường sắt và hạ tầng” trên bảng biểu tượng, rồi chọn “Đường cao tốc 2 làn” trong mục “Đường cao tốc”.",
-        "start": "Nhấp chuột trái bên trong vòng tròn xanh nhạt để đặt điểm đầu của đường cao tốc. Điểm đầu sẽ tự bắt vào vị trí cầu cạn cao 7m.",
-        "end": "Nhấp chuột trái bên trong vòng tròn vàng để đặt điểm cuối. Điểm cuối sẽ tự bắt vào vị trí cùng độ cao 7m ở phía bên kia con đường thường.",
-        "confirm": "Nhấn “Xác nhận” trên bảng xây dựng để lưu, rồi nhấn nút “Tiếp”. Vì đây là hướng dẫn nên thời gian thi công sẽ được bỏ qua và đường hoàn thành ngay."
-      },
-      "step2": {
-        "title": "Đặt tên cho đường cao tốc",
-        "description": "Bạn có thể đặt tên cho các con đường để dễ quản lý. Ở trên cùng cửa sổ chi tiết của đường cao tốc vừa làm, mục tuyến đường mà nó thuộc về hiện đang là “Không có (đường vô danh)”, hãy đặt cho nó một cái tên tùy thích."
-      },
-      "step3": {
-        "title": "Làm nhánh nối",
-        "description": "Hãy làm nhánh nối để kết nối với đường thường. Chọn loại đường “Nhánh nối”, rồi kéo một nhánh nối cong mượt từ vị trí điểm đánh dấu màu vàng trên màn hình vào đường cao tốc."
-      },
-      "step4": {
-        "title": "Kiểm tra nút giao liên thông",
-        "description": "Nhấp vào “IC1” hiển thị quanh nhánh nối để mở bảng chi tiết của nút giao liên thông. Hãy kiểm tra xem đường thường và đường cao tốc đã được nối với nhau chưa."
-      }
-    },
     "mining": {
       "title": "Khai thác tài nguyên",
       "description": "Hòn đảo ẩn chứa nguồn tài nguyên quý giá nhưng lại không có cách nào chở ra ngoài. Hãy mở mỏ trên núi và chở quặng bằng tàu hàng ra cảng để đảo có thể xuất khẩu quặng.",
@@ -500,7 +475,6 @@
       "controls": "Bạn vừa nhậm chức thị trưởng, và người dân mong bạn xây dựng một thành phố nơi họ có thể sống yên ổn. Thị trấn này chưa có nhà ở để đón cư dân mới, cũng chưa có điện và nước, những thứ không thể thiếu trong cuộc sống. Hãy nối dài con đường, quy hoạch một khu dân cư và đưa điện, nước đến những ngôi nhà mới.",
       "scenario4": "Chúng ta muốn nối khu dân cư với nơi làm việc bằng đường sắt, nhưng trên khu đất dự kiến lại có các tòa nhà tư nhân và một bệnh viện công. Hãy mua đất và tháo dỡ bệnh viện để lấy chỗ đặt đường ray. Cho đường sắt vượt qua đường bộ bằng cầu cạn, chú ý các khúc cua và độ dốc. Khi nhà ga và khu đầu máy đã sẵn sàng, hãy cấp điện cho tuyến và cho tàu chạy.",
       "trade": "Nhà máy thực phẩm địa phương muốn đưa sản phẩm ra cả thị trường nước ngoài. Thị trấn cũng cần có đường để nhập về từ nước ngoài những mặt hàng mình cần. Hãy đưa thực phẩm của nhà máy ra cảng để xuất khẩu và chở những mặt hàng thị trấn còn thiếu về bằng tàu hàng từ nước láng giềng.",
-      "highway": "Khi thị trấn phát triển, xe chở người và hàng hóa cũng sẽ ngày một nhiều. Để cả những xe chỉ đi ngang qua thị trấn không dồn hết vào đường thường, cần chuẩn bị sẵn một lối đi khác ngay từ bây giờ. Hãy xây đường cao tốc vượt qua đường địa phương, rồi làm các nhánh lên xuống để xe ra vào thị trấn.",
       "mining": "Hòn đảo này ẩn chứa nguồn tài nguyên quý giá. Thế nhưng không có cách nào chở chúng từ núi ra cảng, nên tài nguyên quý ấy vẫn chưa thể phục vụ các ngành nghề của đảo. Hãy mở mỏ trên núi và chở quặng bằng tàu hàng ra cảng để đảo có thể xuất khẩu quặng.",
       "tourism": "Người dân trên đảo mong có thêm nhiều người đến thăm khu di tích cổ trong đất liền. Nhưng đảo chưa có cảng và chỗ nghỉ để đón du khách, cũng chưa có tuyến xe buýt từ cảng vào thị trấn. Hãy xây khách sạn gần khu di tích và mở tuyến xe buýt từ bến tàu khách đến đó. Khi du khách tới, hãy xem có bao nhiêu người đi xe buýt và quán ăn trước khu di tích bán được bao nhiêu.",
       "heading": "Lời đề nghị gửi thị trưởng",

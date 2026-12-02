@@ -211,9 +211,9 @@
     "cityNameLabel": "Název města",
     "insigniaLabel": "Znak a vlajka města",
     "languageLabel": "Jazyk města",
-    "languageNote": "*Později nelze změnit",
     "simulationDaysLabel": "Počet dní simulace",
     "simulationDaysNote": "*Později nelze změnit",
+    "cheatModeTitle": "Režim cheatů",
     "skipConstruction": {
       "label": "Přeskočit dobu a náklady výstavby",
       "building": "Budovy",

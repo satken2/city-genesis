@@ -1,18 +1,11 @@
 /*
- * Styles for cargo information (CargoInfoPanel).
+ * 荷役情報(CargoInfoPanel)のスタイル。
  *
- * Shows item throughput with double horizontal bars: pale for allocation, dark for actual throughput.
- * The actual bar is slightly shorter vertically so colors remain distinguishable at 100% fulfillment
- * (the same visual rule as FloorOccupancyBar).
- * Uses blue for imports (cargo--import) and green for exports (cargo--export).
+ * 品目別の取扱状況を「商品名・メーター・取扱量」の1行で並べる。
+ * メーター自体の長さ(淡色)で割当量、内部の濃色バーで実績取扱量を示す。
+ * 実績バーを縦にやや細くして100%消化時でも割当枠との区別がつくようにする(FloorOccupancyBar と同じ規則)。
+ * 輸入(cargo--import)を青、輸出(cargo--export)を緑で色分けする。
  */
-
-.cargo-description {
-  margin: 0 0 10px;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: #93a9c0;
-}
 
 .cargo-unit-suffix {
   margin-inline-start: 2px;
@@ -20,19 +13,27 @@
   color: #93a9c0;
 }
 
+.cargo-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin: 6px 0 4px;
+}
+
 .cargo-products-title {
-  margin: 14px 0 6px;
-  font-size: 1.11rem;
+  margin: 0;
+  font-size: 1.08rem;
   font-weight: 600;
   color: #c6d4e2;
 }
 
-/* Legend. */
+/* 凡例 */
 .cargo-legend {
   display: flex;
-  gap: 12px;
-  margin-bottom: 8px;
-  font-size: 1rem;
+  gap: 10px;
+  font-size: 0.9rem;
   color: #93a9c0;
 }
 
@@ -43,77 +44,74 @@
 }
 
 .cargo-legend__swatch {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 2px;
 }
 
-/* Item row. */
+/* 全行で列幅を揃えるため subgrid を使い、メーターの開始位置と右端の数値列を一致させる。 */
 .cargo-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: auto minmax(3rem, 1fr) auto;
+  column-gap: 8px;
 }
 
-.cargo-row__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-  margin-bottom: 3px;
-  font-size: 1.11rem;
+.cargo-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  padding-block: 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.cargo-row:last-child {
+  border-bottom: none;
 }
 
 .cargo-row__name {
+  max-width: min(11rem, 40vw);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.cargo-row__values {
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  color: #c6d4e2;
-}
-
-/* Bar chart nesting: track (full width) > allocation (pale) > actual throughput (dark). */
-.cargo-row__track {
-  height: 14px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.06);
-  overflow: hidden;
+/* 固定幅の背景トラックは置かず、割当量バー自体をメーター本体として長さを変える。 */
+.cargo-row__meter {
+  display: flex;
+  align-items: center;
+  height: 0.85rem;
+  min-width: 0;
 }
 
 .cargo-row__allocation {
   display: flex;
   align-items: center;
   height: 100%;
+  min-width: 2px;
   border-radius: 3px;
+  overflow: hidden;
 }
 
 .cargo-row__handled {
-  height: 10px;
+  height: calc(100% - 4px);
   border-radius: 2px;
-  margin-inline-start: 1px;
 }
 
-.cargo-row__sub {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 2px;
-  font-size: 0.97rem;
-  color: #93a9c0;
+.cargo-row__value {
+  text-align: end;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: #c6d4e2;
 }
 
-.cargo-row__lost {
-  color: #e8a06a;
-}
-
-/* Imports: blue tones. */
+/* 輸入: 青系 */
 .cargo--import .cargo-row__allocation,
 .cargo--import .cargo-legend__swatch--allocation {
   background-color: rgba(78, 161, 255, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(78, 161, 255, 0.35);
 }
 
 .cargo--import .cargo-row__handled,
@@ -121,10 +119,11 @@
   background-color: rgba(78, 161, 255, 0.85);
 }
 
-/* Exports: green tones. */
+/* 輸出: 緑系 */
 .cargo--export .cargo-row__allocation,
 .cargo--export .cargo-legend__swatch--allocation {
   background-color: rgba(52, 211, 153, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.35);
 }
 
 .cargo--export .cargo-row__handled,

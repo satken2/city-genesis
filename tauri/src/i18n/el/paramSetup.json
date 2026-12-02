@@ -211,9 +211,9 @@
     "cityNameLabel": "Όνομα πόλης",
     "insigniaLabel": "Έμβλημα και σημαία πόλης",
     "languageLabel": "Γλώσσα πόλης",
-    "languageNote": "*Δεν μπορεί να αλλάξει αργότερα",
     "simulationDaysLabel": "Ημέρες προσομοίωσης",
     "simulationDaysNote": "*Δεν μπορεί να αλλάξει αργότερα",
+    "cheatModeTitle": "Λειτουργία εξαπάτησης",
     "skipConstruction": {
       "label": "Παράλειψη χρόνου και κόστους κατασκευής",
       "building": "Κτίρια",

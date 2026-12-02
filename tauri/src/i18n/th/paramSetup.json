@@ -211,9 +211,9 @@
     "cityNameLabel": "ชื่อเมือง",
     "insigniaLabel": "ตราและธงเมือง",
     "languageLabel": "ภาษาของเมือง",
-    "languageNote": "※เปลี่ยนภายหลังไม่ได้",
     "simulationDaysLabel": "จำนวนวันจำลอง",
     "simulationDaysNote": "※เปลี่ยนภายหลังไม่ได้",
+    "cheatModeTitle": "โหมดโกง",
     "skipConstruction": {
       "label": "ข้ามระยะเวลาและค่าก่อสร้าง",
       "building": "อาคาร",

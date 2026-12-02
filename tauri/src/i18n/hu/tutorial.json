@@ -29,13 +29,11 @@
         "climateEffects_week": "Gyenge napsütésnél a napelemes, gyenge szélnél a szélerőművek teljesítménye csökken. A mezőgazdaságra a hőmérséklet és a csapadék mennyisége is hat. Az éghajlati panelre kattintva megnézheted, hogyan befolyásolják e heti feltételek az egyes létesítmények termelékenységét. A létesítmények tervezésekor számolj azzal, hogy a kínálat évszakonként változik.",
         "notifications": "Az „Értesítések” gombon lévő szám a most átnézendő figyelmeztetések és jelzések száma. A piros szám és a villogás azt jelenti, hogy a város működése zavart szenved, és mielőbb lépni kell. A sárga szám figyelmeztetés, például a növekedésre való felkészülésről vagy lassan orvosolható problémákról. Először nyomd meg a gombot, és olvasd el őket.",
         "notificationActions": "Ha egy értesítés létesítményre vagy kerületre vonatkozik, a sorára kattintva részletesen megnézheted. Az okhoz igazodva lépj: kösd be a hiányzó távvezetéket, vagy gondoskodj az alapanyagról annak a létesítménynek, amelyiknek nincs elég. A folyamatban lévő problémákról szóló értesítések eltűnnek, amint megszűnik az okuk. Beavatkozás után nézd meg a következő havi eredményeket.",
-        "epochClock": "Az „Indítás” gombtól balra lévő szám azt mutatja, mennyi idő múlva indul magától a következő kör. 0:00-nál a következő kör pontosan úgy indul, mintha megnyomtad volna az „Indítás” gombot. A város csak kör közben változik, így ez a visszaszámlálás csupán a játéktempó iránymutatója. A számra kattintva megállíthatod a visszaszámlálást; amíg áll, sárga keret veszi körül. A megállítás semmilyen hatással nincs a játékra: a körök ekkor csak akkor indulnak, ha megnyomod az „Indítás” gombot. Nyugodtan állítsd meg, ha alaposan át akarsz gondolni valamit. Az oktatóanyag alatt a visszaszámlálás meg van állítva, és a szám helyén „--:--” látható."
+        "epochClock": "A visszaszámlálás a következő kör automatikus indulásáig hátralévő időt mutatja. Ez az idő csak iránymutató, és rákattintva bármikor megállíthatod. Az oktatóanyag alatt a visszaszámlálás meg van állítva."
       },
       "step3": {
         "title": "Problémák keresése a nézetváltással",
-        "open": "A város látványából nehéz észrevenni az áramhiányt vagy a forgalmi dugókat. A „Nézet” segítségével a térképen is megjelenítheted, amire kíváncsi vagy. Nyomd meg a műszerfalon a „Nézet” gombot a panel megnyitásához.",
-        "tabs": "A függőlegesen sorakozó lapokon kiválaszthatod, mit szeretnél vizsgálni: épületeket, utakat, telkeket, kerületeket és így tovább. Ha az egymást takaró adatok miatt nehéz eligazodni, a felesleges elemeket el is rejtheted. A „Tovább” gombbal megnézheted, hogyan használd a nézeteket.",
-        "modes": "Az egyes lapok gombjaival kiválaszthatod, milyen adat szerint színeződjenek az elemek. Keresd meg a zsúfolt utakat vagy a problémás épületeket, és ezekből kiindulva tervezd meg a teendőidet. A részletesebb vizsgálathoz kattints az elemre a 3D nézetben. Nyomd meg a „Tovább” gombot."
+        "description": "A város látványából nehéz észrevenni az áramhiányt vagy a forgalmi dugókat. A műszerfal „Nézet” gombjával kiválaszthatod, mit szeretnél vizsgálni – például épületeket, utakat, telkeket vagy kerületeket –, a kívánt adat szerint színezheted őket a térképen, vagy el is rejtheted a felesleges elemeket. Használd, amikor zsúfolt utakat vagy problémás épületeket keresel."
       },
       "step4": {
         "title": "A városépítés eszközei",
@@ -390,29 +388,6 @@
         "title": "Indulnak a tehervonatok"
       }
     },
-    "highway": {
-      "title": "Építsünk autópályát!",
-      "description": "A város fejlődéséhez új útvonal kell a járműveknek. Vezesd át az autópályát a helyi út fölött, és építs fel- és lehajtókat, hogy az autósok elérjék a várost.",
-      "step1": {
-        "title": "Keresztezés felüljáróval",
-        "open": "A középen futó helyi utat emelt autópályával keresztezzük. Nyisd meg az ikonpanelen az „Utak, vasút, infrastruktúra” menüt, és az „Autópályák” alatt válaszd a „Kétsávos autópálya” elemet.",
-        "start": "Kattints bal gombbal a világoskék körön belülre, hogy letedd az autópálya kezdőpontját. A kezdőpont a 7 m magas felüljáró helyéhez illeszkedik.",
-        "end": "Kattints bal gombbal a sárga körön belülre, hogy letedd a végpontot. Ez a helyi út túloldalán, szintén 7 m magasan illeszkedik.",
-        "confirm": "Az építési panel „Jóváhagyás” gombjával mentsd az utat, majd nyomd meg a „Tovább” gombot. Mivel ez oktatóanyag, az építési időt átugorjuk, és az autópálya azonnal elkészül."
-      },
-      "step2": {
-        "title": "Az autópálya elnevezése",
-        "description": "Az utakat névvel ellátva könnyebb kezelni őket. Az elkészült autópálya adatlapjának legtetején az „Út” mező jelenleg „Nincs (névtelen út)”, adj neki tetszőleges nevet."
-      },
-      "step3": {
-        "title": "Felhajtó építése",
-        "description": "Építsünk felhajtót a helyi úthoz! Úttípusként válaszd a „Felhajtó” lehetőséget, és a képernyőn látható sárga jelölőtől vezess egy szép ívben kanyarodó felhajtót az autópályáig."
-      },
-      "step4": {
-        "title": "A csomópont ellenőrzése",
-        "description": "A felhajtó közelében megjelenő „IC1” feliratra kattintva megnyithatod a csomópont adatlapját. Ellenőrizd, hogy a helyi út és az autópálya össze van-e kötve."
-      }
-    },
     "mining": {
       "title": "Bányásszunk nyersanyagot!",
       "description": "A sziget mélyén értékes nyersanyagok rejlenek, de nincs mivel elszállítani őket. Nyiss bányát a hegyen, és szállítsd az ércet tehervonattal a kikötőbe, hogy a sziget exportálhassa.",
@@ -500,7 +475,6 @@
       "controls": "Új polgármesterként arra kérünk, építs olyan várost, ahol a lakók biztonságban élhetnek. Ebben a városban még nincsenek otthonok az új lakóknak, és nincs áram- és vízellátás sem. Hosszabbítsd meg az utat, alakíts ki egy lakónegyedet, és vezesd be a vizet és az áramot az új házakba.",
       "scenario4": "A lakónegyedet és a munkahelyeket vasúttal kötnénk össze, de a tervezett nyomvonalon magánépületek és egy kórház áll. Vásárold meg a szükséges telkeket, és bontsd le a kórházat, hogy legyen hely a síneknek. Az út fölött viadukton vezesd át a pályát, ügyelve az ívekre és az emelkedőkre. Ha elkészültek az állomások és a járműtelep, gondoskodj a vonal áramellátásáról, és indítsd el a vonatokat.",
       "trade": "Egy helyi élelmiszergyár azzal keresett meg, hogy külföldre is szeretné szállítani a termékeit. A városnak is jól jönne egy útvonal, amelyen a szükséges árukat külföldről hozhatja be. A gyár élelmiszereit a kikötőből hajózd ki, a városból hiányzó árukat pedig tehervonattal hozd be a szomszédos országból.",
-      "highway": "Ahogy a város fejlődik, egyre több jármű szállít embereket és árut. Jó lenne már most kiépíteni egy másik útvonalat, hogy az átmenő forgalom ne a helyi utakat terhelje. Vezesd át az autópályát a helyi út fölött, és építs fel- és lehajtókat, hogy az autósok elérjék a várost.",
       "mining": "Ennek a szigetnek a mélyén értékes nyersanyagok rejlenek. Csakhogy nincs mivel elszállítani őket a hegyről a kikötőbe, így a sziget ipara nem tudja kihasználni ezt a kincset. Nyiss bányát a hegyen, és szállítsd az ércet tehervonattal a kikötőbe, hogy a sziget exportálhassa.",
       "tourism": "A sziget lakói szeretnék, ha minél többen látnák a szárazföld belsejében fekvő ókori romokat. Csakhogy nincs kikötő és szállás az utazóknak, és buszjárat sem visz a kikötőből a városba. Építs szállodát a romok közelében, és indíts oda buszjáratot a hajóállomástól. Ha megérkeztek a turisták, nézd meg, hányan buszoznak, és mennyi a romoknál lévő étterem bevétele.",
       "heading": "Kérés a polgármesterhez",

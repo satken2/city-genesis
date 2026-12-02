@@ -29,13 +29,11 @@
         "climateEffects_week": "Con poco sole cala la produzione degli impianti solari, con poco vento quella degli impianti eolici. Sull'agricoltura influiscono anche la temperatura e la quantità di pioggia. Premendo il pannello del clima puoi vedere come le condizioni di questa settimana influiscono sull'efficienza produttiva di ogni struttura. Organizza le strutture tenendo conto che la fornitura cambia con le stagioni.",
         "notifications": "Il numero su “Notifiche” indica quanti avvisi e segnalazioni conviene controllare ora. Il numero rosso lampeggiante indica problemi che ostacolano il funzionamento della città e vanno affrontati presto. Il numero giallo indica segnalazioni meno urgenti, come prepararsi alla crescita o problemi che richiedono tempo per migliorare. Per prima cosa premi il pulsante e leggine il contenuto.",
         "notificationActions": "Se una notifica riguarda una struttura o un quartiere, puoi premere la sua riga per vedere i dettagli. Intervieni in base alla causa: collega la linea elettrica se manca, oppure fai in modo che una struttura a corto di materiali possa procurarseli. Le notifiche sui problemi persistenti scompaiono quando la causa viene risolta. Dopo l'intervento, controlla i risultati del mese successivo.",
-        "epochClock": "Il numero a sinistra di “Avvia” è il tempo che manca all'avvio automatico del turno successivo. A 0:00 il turno successivo inizia proprio come se avessi premuto “Avvia”. La città cambia solo quando un turno avanza, quindi questo conto alla rovescia è solo un riferimento per il ritmo di gioco. Premi il numero per fermare il conto alla rovescia: finché è fermo, è circondato da un bordo giallo. Fermarlo non ha alcun effetto sulla partita: i turni avanzeranno solo quando premi “Avvia”. Fermalo pure quando vuoi riflettere con calma. Durante il tutorial il conto alla rovescia è fermo e al posto del numero compare “--:--”."
+        "epochClock": "Il conto alla rovescia indica il tempo rimanente prima dell'avvio automatico del turno successivo. Questo tempo è solo un riferimento e puoi fermare il conto alla rovescia in qualsiasi momento cliccandoci sopra. Durante il tutorial il conto alla rovescia è fermo."
       },
       "step3": {
         "title": "Cambia visualizzazione per trovare i problemi",
-        "open": "Dall'aspetto della città è difficile capire se manca elettricità o se il traffico è congestionato. Usa “Visualizzazione” per mostrare sulla mappa le informazioni che ti servono. Premi “Visualizzazione” nel cockpit per aprire il pannello.",
-        "tabs": "Con le schede disposte in verticale puoi scegliere cosa esaminare: edifici, strade, lotti, quartieri e altro. Se le informazioni si sovrappongono e sono difficili da leggere, puoi anche nascondere ciò che non ti serve. Premi “Avanti” per vedere come si usa la visualizzazione.",
-        "modes": "Con i pulsanti di ogni scheda scegli in base a quale informazione colorare gli oggetti. Cerca strade congestionate o edifici con problemi e decidi come intervenire. Puoi cliccare nella vista 3D sugli oggetti che vuoi esaminare nel dettaglio. Premi “Avanti”."
+        "description": "Dall'aspetto della città è difficile capire se manca elettricità o se il traffico è congestionato. Con “Visualizzazione” nel cockpit puoi scegliere cosa esaminare — come edifici, strade, lotti o quartieri — colorarli sulla mappa in base alle informazioni che ti servono oppure nascondere ciò che non ti serve. Usala quando cerchi strade congestionate o edifici con problemi."
       },
       "step4": {
         "title": "Scopri gli strumenti per costruire la città",
@@ -390,29 +388,6 @@
         "title": "Fai circolare i treni merci"
       }
     },
-    "highway": {
-      "title": "Costruisci un'autostrada",
-      "description": "In vista della crescita della città serve una nuova via di transito per i veicoli. Fai passare l’autostrada sopra la strada locale e costruisci le rampe per collegarla al paese.",
-      "step1": {
-        "title": "Scavalca la strada con un viadotto",
-        "open": "Scavalcherai la strada ordinaria al centro con un'autostrada sopraelevata. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone e scegli “Autostrada a 2 corsie” in “Autostrade”.",
-        "start": "Fai clic sinistro dentro il cerchio azzurro per posizionare l'inizio dell'autostrada. Il punto iniziale si aggancia alla posizione del viadotto, a 7 m di altezza.",
-        "end": "Fai clic sinistro dentro il cerchio giallo per posizionare la fine. Si aggancia alla stessa altezza di 7 m, sul lato opposto della strada ordinaria.",
-        "confirm": "Premi “Conferma” nel pannello di costruzione per salvare, poi premi il pulsante “Avanti”. Trattandosi di un tutorial, il tempo di costruzione viene saltato e l'opera viene completata subito."
-      },
-      "step2": {
-        "title": "Dai un nome all'autostrada",
-        "description": "Puoi gestire le strade assegnando loro un nome. In cima alla finestra dei dettagli dell'autostrada che hai costruito, la strada di appartenenza ora risulta “Nessuna (strada senza nome)”: dalle il nome che preferisci."
-      },
-      "step3": {
-        "title": "Costruisci una rampa",
-        "description": "Costruisci una rampa per il collegamento con la strada ordinaria. Seleziona “Rampa” come tipo di strada e collega all'autostrada una rampa con una curva dolce, partendo dalla posizione dell'indicatore giallo sullo schermo."
-      },
-      "step4": {
-        "title": "Controlla lo svincolo",
-        "description": "Clicca su “IC1”, visualizzato vicino alla rampa, per aprire il pannello dei dettagli dello svincolo. Verifica che la strada ordinaria e l'autostrada siano collegate."
-      }
-    },
     "mining": {
       "title": "Estrai le risorse",
       "description": "Sull'isola si nascondono risorse preziose, ma non c'è modo di trasportarle altrove. Apri una miniera in montagna e trasporta il minerale al porto con i treni merci per poterlo esportare.",
@@ -500,7 +475,6 @@
       "controls": "Sei il nuovo sindaco: ti chiediamo di costruire una città in cui i residenti possano vivere sereni. Questa cittadina non ha ancora né abitazioni per accogliere nuovi residenti né l'elettricità e l'acqua corrente indispensabili alla vita quotidiana. Prolunga la strada, ricava un quartiere residenziale e porta acqua ed elettricità alle nuove case.",
       "scenario4": "Vorremmo collegare con la ferrovia la zona residenziale e i luoghi di lavoro, ma nell'area prevista sorgono edifici privati e un ospedale pubblico. Acquista i terreni e demolisci l’ospedale per fare spazio ai binari. Supera la strada con un viadotto, controllando curve e pendenze. Quando le stazioni e il deposito saranno pronti, alimenta la linea e fai partire i treni.",
       "trade": "Una fabbrica alimentare locale ti ha chiesto aiuto per vendere i suoi prodotti anche all'estero. Sarebbe utile anche predisporre una via per far arrivare dall'estero le merci di cui la città ha bisogno. Spedisci dal porto gli alimenti della fabbrica e fai arrivare dal paese vicino, con i treni merci, quello che manca in città.",
-      "highway": "Man mano che la città crescerà, aumenteranno anche i veicoli che trasportano persone e merci. Per evitare che anche il traffico di attraversamento si concentri sulle strade ordinarie, conviene preparare fin da ora una via alternativa. Fai passare l’autostrada sopra la strada locale e costruisci le rampe per collegarla al paese.",
       "mining": "Quest'isola custodisce risorse preziose. Tuttavia non c'è modo di trasportarle dalla montagna al porto, e queste ricchezze restano inutilizzate per l'economia dell'isola. Apri una miniera in montagna e trasporta il minerale al porto con i treni merci per poterlo esportare.",
       "tourism": "Gli abitanti dell'isola vorrebbero che sempre più persone visitassero le antiche rovine dell'entroterra. Però mancano un porto e degli alloggi per accogliere i viaggiatori, e non c'è ancora una linea di autobus dal porto alla città. Costruisci un albergo vicino alle rovine e collegale al terminal passeggeri con una linea di autobus. Quando arrivano i turisti, controlla quanti prendono l’autobus e quanto incassa il ristorante davanti alle rovine.",
       "heading": "Una richiesta per il sindaco",

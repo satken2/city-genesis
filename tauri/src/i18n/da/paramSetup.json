@@ -211,9 +211,9 @@
     "cityNameLabel": "Byens navn",
     "insigniaLabel": "Byvåben og byflag",
     "languageLabel": "Byens sprog",
-    "languageNote": "*Kan ikke ændres senere",
     "simulationDaysLabel": "Simulationsdage",
     "simulationDaysNote": "*Kan ikke ændres senere",
+    "cheatModeTitle": "Snydetilstand",
     "skipConstruction": {
       "label": "Spring byggetid og byggeomkostninger over",
       "building": "Bygninger",

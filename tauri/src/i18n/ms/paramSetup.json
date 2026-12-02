@@ -211,9 +211,9 @@
     "cityNameLabel": "Nama bandar",
     "insigniaLabel": "Lambang dan bendera bandar",
     "languageLabel": "Bahasa bandar",
-    "languageNote": "*Tidak boleh diubah kemudian",
     "simulationDaysLabel": "Bilangan hari simulasi",
     "simulationDaysNote": "*Tidak boleh diubah kemudian",
+    "cheatModeTitle": "Mod tipu",
     "skipConstruction": {
       "label": "Langkau masa dan kos pembinaan",
       "building": "Bangunan",

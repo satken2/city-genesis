@@ -29,13 +29,11 @@
         "climateEffects_week": "Com pouco sol, a produção das centrais solares desce; com pouco vento, desce a das eólicas. A temperatura e a chuva também afetam a agricultura. Clique no painel do clima para ver como as condições desta semana afetam a eficiência de produção de cada equipamento. Planeie os equipamentos a contar com as variações sazonais da oferta.",
         "notifications": "O número em «Notificações» indica quantos avisos e alertas convém ver agora. Um número vermelho a piscar indica problemas que já perturbam o funcionamento da cidade e devem ser resolvidos depressa. Um número amarelo indica alertas, como preparar o crescimento ou problemas que demoram a resolver. Comece por clicar no botão e ver do que se trata.",
         "notificationActions": "Quando uma notificação indica um equipamento ou um bairro, clique na linha para ver os detalhes. Resolva conforme a causa: ligue a linha elétrica em falta, garanta o aprovisionamento de um equipamento sem matérias-primas, etc. As notificações de problemas persistentes desaparecem quando a causa é resolvida. Depois de agir, verifique os resultados do mês seguinte.",
-        "epochClock": "O número à esquerda de «Iniciar» é o tempo até o próximo turno começar automaticamente. Ao chegar a 0:00, o turno seguinte começa tal como se tivesse clicado em «Iniciar». A cidade só muda quando um turno avança, por isso esta contagem decrescente é apenas uma referência para o ritmo de jogo. Clique no número para parar a contagem; enquanto estiver parada, o número fica com uma moldura amarela. Parar a contagem não tem qualquer efeito no jogo: os turnos passam a avançar só quando clicar em «Iniciar». Pare-a à vontade sempre que quiser pensar com calma. Durante o tutorial, a contagem está parada e aparece «--:--» em vez do número."
+        "epochClock": "A contagem decrescente é o tempo restante até o próximo turno começar automaticamente. Este tempo é apenas uma referência, e pode clicar na contagem para a parar a qualquer momento. Durante o tutorial, a contagem está parada."
       },
       "step3": {
         "title": "Mude a vista para encontrar problemas",
-        "open": "Só pelo aspeto da cidade, é difícil perceber faltas de eletricidade ou congestionamentos. Use «Vista» para mostrar no mapa a informação que pretende. Clique em «Vista» no painel de comando para abrir o painel.",
-        "tabs": "Nos separadores verticais, escolhe o que quer analisar: edifícios, estradas, lotes, bairros, etc. Quando a informação sobreposta dificultar a leitura, também pode ocultar os elementos de que não precisa. Clique em «Seguinte» para ver como usar a vista.",
-        "modes": "Os botões de cada separador definem a informação usada para colorir os elementos. Procure estradas congestionadas ou edifícios com problemas e use-os como pistas para decidir o que fazer. Para analisar algo em pormenor, clique nele na vista 3D. Clique em «Seguinte»."
+        "description": "Só pelo aspeto da cidade, é difícil perceber faltas de eletricidade ou congestionamentos. Em «Vista» no painel de comando, pode escolher o que analisar — edifícios, estradas, lotes, bairros, etc. — colori-los no mapa segundo a informação que pretende ver ou ocultar os elementos de que não precisa. Use-o quando procurar estradas congestionadas ou edifícios com problemas."
       },
       "step4": {
         "title": "Conheça as ferramentas de construção da cidade",
@@ -390,29 +388,6 @@
         "title": "Pôr os comboios de mercadorias a circular"
       }
     },
-    "highway": {
-      "title": "Construir uma autoestrada",
-      "description": "Para preparar o crescimento da cidade, é preciso um novo percurso para os automóveis. Faça passar a autoestrada por cima da estrada local e construa os ramais de acesso que a vão ligar à vila.",
-      "step1": {
-        "title": "Cruzar em viaduto",
-        "open": "Vai atravessar a estrada comum central com uma autoestrada em viaduto. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones e selecione «Autoestrada de 2 faixas» em «Autoestradas».",
-        "start": "Clique com o botão esquerdo dentro do círculo azul-claro para colocar o início da autoestrada. O ponto inicial ajusta-se automaticamente à posição do viaduto, a 7 m de altura.",
-        "end": "Clique com o botão esquerdo dentro do círculo amarelo para colocar o fim. Ajusta-se automaticamente à mesma altura de 7 m, do outro lado da estrada comum.",
-        "confirm": "Prima «Confirmar» no painel de construção para guardar e, em seguida, prima o botão «Seguinte». Como se trata de um tutorial, a duração da obra é saltada e a autoestrada fica concluída."
-      },
-      "step2": {
-        "title": "Dar um nome à autoestrada",
-        "description": "As estradas podem ser geridas através de um nome. No topo da janela de detalhes da autoestrada que construiu, a estrada a que pertence aparece atualmente como «Nenhuma (rua sem nome)»; dê-lhe o nome que quiser."
-      },
-      "step3": {
-        "title": "Construir um ramal de acesso",
-        "description": "Vamos construir um ramal de acesso para ligar à estrada comum. Selecione «Ramal de acesso» como tipo de estrada e ligue-o à autoestrada em curva suave, a partir da posição do marcador amarelo no ecrã."
-      },
-      "step4": {
-        "title": "Verificar o nó",
-        "description": "Clique em «IC1», apresentado junto ao ramal de acesso, para abrir o painel de detalhes do nó. Confirme que a estrada comum e a autoestrada estão ligadas."
-      }
-    },
     "mining": {
       "title": "Extrair recursos",
       "description": "A ilha guarda recursos valiosos, mas não há forma de os levar para fora. Abra uma mina na serra e leve o minério de comboio até ao porto para que a ilha o possa exportar.",
@@ -500,7 +475,6 @@
       "controls": "Acabou de tomar posse como presidente da câmara e pedimos-lhe que construa uma cidade onde os moradores possam viver com tranquilidade. Esta cidade ainda não tem casas para receber novos moradores, nem a eletricidade e a água indispensáveis ao dia a dia. Prolongue a estrada, trace um bairro e leve água e eletricidade às novas casas.",
       "scenario4": "Queremos ligar a zona residencial às zonas de emprego por caminho de ferro, mas no local previsto há edifícios privados e um hospital público. Adquira os terrenos e mande demolir o hospital para abrir espaço para a linha. Atravesse a estrada em viaduto, tendo em conta as curvas e os declives. Quando as estações e o depósito estiverem prontos, eletrifique a linha e ponha os comboios a circular.",
       "trade": "Uma fábrica de alimentos local pediu ajuda para vender os seus produtos também no estrangeiro. A cidade também gostaria de ter uma forma de trazer do estrangeiro os produtos de que precisa. Exporte pelo porto os alimentos da fábrica e traga do país vizinho, em comboios de mercadorias, o que falta à vila.",
-      "highway": "À medida que a cidade se desenvolver, vão aumentar os veículos que transportam pessoas e mercadorias. Para que o tráfego de passagem não se concentre todo nas estradas comuns, convém preparar desde já um percurso alternativo. Faça passar a autoestrada por cima da estrada local e construa os ramais de acesso que a vão ligar à vila.",
       "mining": "Esta ilha guarda recursos valiosos. No entanto, não há forma de os levar da montanha até ao porto, e esta riqueza continua por aproveitar na indústria da ilha. Abra uma mina na serra e leve o minério de comboio até ao porto para que a ilha o possa exportar.",
       "tourism": "Os habitantes da ilha querem mostrar as ruínas antigas do interior a mais visitantes. No entanto, falta um porto e alojamento para receber os viajantes, e ainda não existe uma carreira de autocarro entre o porto e a cidade. Construa um hotel perto das ruínas e ligue-as ao terminal de passageiros com uma carreira de autocarro. Quando chegarem os turistas, veja quantos usam o autocarro e quanto fatura o restaurante em frente às ruínas.",
       "heading": "Um pedido ao presidente da câmara",

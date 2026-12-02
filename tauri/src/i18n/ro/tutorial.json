@@ -29,13 +29,11 @@
         "climateEffects_week": "Când e puțin soare, scade producția centralelor solare; când bate puțin vântul, scade producția celor eoliene. Agricultura depinde și de temperatură și de cantitatea de ploaie. Apasă pe panoul climei ca să vezi cum influențează condițiile din săptămâna aceasta randamentul fiecărei facilități. Ține cont că oferta variază cu anotimpurile când îți dezvolți facilitățile.",
         "notifications": "Cifra de la „Notificări” arată câte avertismente și atenționări merită verificate acum. Cifra roșie care clipește semnalează probleme care afectează funcționarea orașului și trebuie rezolvate repede. Cifra galbenă înseamnă atenționări, de pildă pregătiri pentru creștere sau probleme care se rezolvă în timp. Apasă mai întâi butonul și citește ce scrie.",
         "notificationActions": "Dacă o notificare se referă la o facilitate sau la un cartier, apasă pe rândul respectiv pentru detalii. Rezolvă problema după cauză: conectează linia electrică dacă lipsește legătura sau asigură aprovizionarea dacă unei facilități îi lipsesc materialele. Notificările despre probleme persistente dispar când cauza e înlăturată. După ce intervii, verifică rezultatele de luna următoare.",
-        "epochClock": "Numărul din stânga butonului „Start” arată cât timp a mai rămas până când următoarea tură începe automat. La 0:00, următoarea tură începe exact ca și cum ai fi apăsat „Start”. Orașul se schimbă doar când trece o tură, așa că această numărătoare inversă e doar un reper pentru ritmul jocului. Apasă pe număr ca să oprești numărătoarea; cât timp e oprită, numărul are un chenar galben. Oprirea nu afectează deloc jocul: turele vor începe doar când apeși „Start”. Oprește-o liniștit oricând vrei să te gândești în voie. În tutorial numărătoarea este oprită, iar în locul numărului apare „--:--”."
+        "epochClock": "Numărătoarea inversă arată timpul rămas până când următoarea tură începe automat. Acest timp este doar un reper și poți opri numărătoarea oricând făcând clic pe ea. În tutorial, numărătoarea inversă este oprită."
       },
       "step3": {
         "title": "Schimbă afișarea ca să găsești probleme",
-        "open": "Doar privind orașul e greu să-ți dai seama de lipsa de curent sau de aglomerația din trafic. Folosește „Afișare” ca să vezi pe hartă informațiile care te interesează. Apasă „Afișare” în cockpit ca să deschizi panoul.",
-        "tabs": "Din filele verticale alegi ce vrei să analizezi: clădiri, drumuri, parcele, cartiere și altele. Dacă informațiile se suprapun și nu se mai vede bine, poți ascunde ce nu-ți trebuie. Apasă „Următorul” ca să vezi cum se folosește afișarea.",
-        "modes": "Cu butoanele din fiecare filă alegi după ce informație se colorează obiectele. Caută drumurile aglomerate sau clădirile cu probleme și hotărăște cum intervii. Pe obiectele pe care vrei să le studiezi poți face clic în vederea 3D. Apasă „Următorul”."
+        "description": "Doar privind orașul e greu să-ți dai seama de lipsa de curent sau de aglomerația din trafic. Cu „Afișare” din cockpit poți alege ce vrei să analizezi — clădiri, drumuri, parcele, cartiere și altele — să le colorezi pe hartă după informațiile dorite sau să ascunzi ce nu-ți trebuie. Folosește-l când cauți drumuri aglomerate sau clădiri cu probleme."
       },
       "step4": {
         "title": "Cunoaște uneltele de construcție",
@@ -390,29 +388,6 @@
         "title": "Pune în circulație trenurile de marfă"
       }
     },
-    "highway": {
-      "title": "Construiește o autostradă",
-      "description": "Pe măsură ce orașul se dezvoltă, mașinile au nevoie de o nouă rută. Treci autostrada peste drumul local și construiește bretele de acces care să o lege de oraș.",
-      "step1": {
-        "title": "Treci pe viaduct peste drum",
-        "open": "Drumul obișnuit din centru va fi traversat de o autostradă pe viaduct. Deschide „Drumuri, căi ferate și infrastructură” din panoul de pictograme și alege „Autostradă cu 2 benzi” din „Autostrăzi”.",
-        "start": "Fă clic stânga în interiorul cercului bleu ca să pui începutul autostrăzii. Punctul se fixează automat pe viaduct, la 7 m înălțime.",
-        "end": "Fă clic stânga în interiorul cercului galben ca să pui capătul. Se fixează automat la aceeași înălțime de 7 m, de cealaltă parte a drumului obișnuit.",
-        "confirm": "Apasă pe „Confirmă” în panoul de construcție ca să salvezi, apoi apasă pe butonul „Următorul”. Fiind un tutorial, durata lucrărilor se omite și autostrada se finalizează imediat."
-      },
-      "step2": {
-        "title": "Dă un nume autostrăzii",
-        "description": "Drumurilor le poți da nume, ca să le gestionezi mai ușor. În partea de sus a ferestrei de detalii a autostrăzii construite, la drumul de care aparține scrie acum „Niciunul (drum fără nume)”, așa că dă-i ce nume vrei."
-      },
-      "step3": {
-        "title": "Construiește o bretea",
-        "description": "Construiește o bretea care să facă legătura cu drumul obișnuit. Alege „Bretea” ca tip de drum și leagă de autostradă o bretea cu o curbă lină, pornind de la marcajul galben de pe ecran."
-      },
-      "step4": {
-        "title": "Verifică nodul rutier",
-        "description": "Fă clic pe „IC1”, afișat lângă bretea, ca să deschizi panoul de detalii al nodului rutier. Verifică dacă drumul obișnuit și autostrada sunt legate."
-      }
-    },
     "mining": {
       "title": "Exploatează resursele",
       "description": "Sub insulă zac resurse prețioase, dar nu există niciun mijloc de a le scoate de acolo. Deschide o mină în munți și transportă minereul cu trenul la port, ca insula să îl poată exporta.",
@@ -500,7 +475,6 @@
       "controls": "Ca nou primar, ți se cere să construiești un oraș în care locuitorii să trăiască liniștiți. Orașul acesta nu are încă locuințe pentru noii veniți și nici curent electric sau apă, de care viața de zi cu zi nu se poate lipsi. Prelungește drumul, amenajează un cartier și racordează noile locuințe la apă și electricitate.",
       "scenario4": "Vrem să legăm cartierul de locuințe de zona cu locuri de muncă printr-o cale ferată, dar pe traseul planificat se află clădiri private și un spital public. Cumpără terenurile și demolează spitalul pentru a face loc căii ferate. Traversează drumul pe un viaduct, ținând cont de curbe și de pante. Când gările și depoul sunt gata, electrifică linia și pune trenurile în circulație.",
       "trade": "O fabrică locală de alimente ți-a cerut ajutorul ca să-și vândă produsele și peste hotare. Ar fi bine ca orașul să aibă și o cale de a aduce din străinătate mărfurile de care are nevoie. Trimite la export alimentele fabricii prin port și adu din țara vecină, cu trenul de marfă, bunurile care lipsesc în oraș.",
-      "highway": "Pe măsură ce orașul se dezvoltă, vor fi tot mai multe mașini care transportă oameni și mărfuri. Ca nu cumva și traficul de tranzit să se înghesuie pe drumurile obișnuite, ar fi bine să pregătești de pe acum o altă rută. Treci autostrada peste drumul local și construiește bretele de acces care să o lege de oraș.",
       "mining": "Sub această insulă zac resurse prețioase. Dar nu există niciun mijloc de a le transporta de la munte la port, iar insula nu le poate pune în folosul industriei sale. Deschide o mină în munți și transportă minereul cu trenul la port, ca insula să îl poată exporta.",
       "tourism": "Locuitorii insulei vor ca tot mai mulți oameni să le vadă ruinele antice din interior. Dar nu există un port și cazare pentru turiști și nici o linie de autobuz de la port spre oraș. Construiește un hotel lângă ruine și deschide o linie de autobuz de la terminalul de pasageri până acolo. După ce sosesc turiștii, verifică numărul călătorilor și încasările restaurantului din fața ruinelor.",
       "heading": "O rugăminte pentru primar",

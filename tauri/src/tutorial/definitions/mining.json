@@ -11,7 +11,9 @@
           "textKey": "tutorial.mining.step1.description",
           "ui": {
             "policy": "highlight",
-            "allow": [],
+            "allow": [
+              "hud.visibility"
+            ],
             "highlight": [
               "hud.visibility"
             ]
@@ -1524,7 +1526,9 @@
           "textKey": "tutorial.mining.step12.description",
           "ui": {
             "policy": "highlight",
-            "allow": [],
+            "allow": [
+              "hud.execute"
+            ],
             "highlight": [
               "hud.execute"
             ]
@@ -1567,7 +1571,9 @@
           "textKey": "tutorial.mining.step13.description",
           "ui": {
             "policy": "highlight",
-            "allow": [],
+            "allow": [
+              "hud.execute"
+            ],
             "highlight": [
               "hud.execute"
             ]

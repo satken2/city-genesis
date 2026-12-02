@@ -20,7 +20,7 @@ Prefabs are searched in the same order as for roads ([road meshes](G_road-meshes
 | `platform_panel` | Material-only source for the platform top |
 | `buffer_stop`, `platform_end` | Buffers and end fences |
 
-Absent parts are omitted. Only when both bed and track are absent does rendering use a white strip so play can continue. Monorails have no bed.
+Absent parts are omitted. Only when both bed and track are absent does rendering use a white strip so play can continue. Monorails have no bed. On long paths the bed sections lay the far model on distant sections, so a monorail, which has no bed, places sections on its centerline that draw only the far model.
 
 ## Surface, elevated, underground, and electrification
 

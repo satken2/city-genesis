@@ -109,8 +109,23 @@ assert.equal(snapshot()?.phaseId, "goal");
 await settle(async () => { assert.equal(await guide!.advance(), true); });
 assert.equal(snapshot()?.phaseId, "epoch");
 await settle(async () => { assert.equal(await guide!.advance(), false); assert.equal(await guide!.check(), true); });
+// 基本操作編の表示ボタン説明は表示パネルを開かず、そのまま「次へ」で進める。
+await settle(() => root.render(<Harness scenario="controls" step={3} save="H0" />));
+assert.equal(snapshot()?.phaseId, "overview");
+assert.deepEqual(snapshot()?.ui.allow, []);
+assert.deepEqual(snapshot()?.ui.highlight, ["hud.visibility"]);
+await settle(async () => { assert.equal(await guide!.advance(), false); assert.equal(await guide!.check(), true); });
 // complete の無いステップは、表示パネルを閉じても到達した段階から戻らず、閉じたまま「次へ」で進める。
-await settle(() => root.render(<Harness scenario="controls" step={3} save="H" />));
+const panelTourStep = {
+  id: "test.panel_tour", legacyStep: 999,
+  phases: [
+    { id: "open", textKey: "test.open", ui: { policy: "highlight" as const, allow: ["hud.visibility"], highlight: ["hud.visibility"] }, world: { mode: "observe" as const }, until: { type: "window" as const, window: "display_options" } },
+    { id: "tabs", textKey: "test.tabs", ui: { policy: "highlight" as const, allow: ["hud.visibility"], highlight: ["display.tabs"] }, world: { mode: "observe" as const }, until: { type: "page" as const, id: "test.tabs" } },
+    { id: "modes", textKey: "test.modes", ui: { policy: "highlight" as const, allow: ["hud.visibility"], highlight: ["display.modes"] }, world: { mode: "observe" as const }, until: { type: "ack" as const } },
+  ],
+} satisfies (typeof DEFINITIONS.controls.steps)[number];
+DEFINITIONS.controls.steps.push(panelTourStep);
+await settle(() => root.render(<Harness scenario="controls" step={999} save="H" />));
 assert.equal(snapshot()?.phaseId, "open");
 await settle(async () => { assert.equal(await guide!.advance(), false); });
 await settle(() => emit("tutorial:window_visibility", { label: "display", window: "display_options", visible: true }));
@@ -120,6 +135,7 @@ assert.equal(snapshot()?.phaseId, "modes");
 await settle(() => emit("tutorial:window_visibility", { label: "display", window: "display_options", visible: false }));
 assert.equal(snapshot()?.phaseId, "modes", "closing the panel keeps the reached stage");
 await settle(async () => { assert.equal(await guide!.check(), true); });
+DEFINITIONS.controls.steps.pop();
 // 水源の段階: 資源を表示して表示パネルを閉じても戻らず、開いた資源の詳細を閉じてからでも「次へ」で進める。
 await settle(() => root.render(<Harness scenario="controls" step={27} save="I" />));
 assert.equal(snapshot()?.phaseId, "open");

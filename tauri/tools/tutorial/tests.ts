@@ -172,26 +172,26 @@ for (const mutate of [
 { const d = roadLesson(); d.steps[0].phases[0].world.path!.points[0][1] = 10; validateDefinition(d); checks++; }
 {
   // 高架の道路は、始終点の高さ(地面からの相対Y)を定義に書いて敷く。
-  const highway = DEFINITIONS.highway.steps[0], road = fake();
-  const phaseId = async () => highway.phases[await findPhase(highway, road)].id;
-  check(await phaseId(), "open", "highway opens the road panel first");
+  const bridge = DEFINITIONS.marine.steps.find(s => s.id === "marine.bridge")!, road = fake();
+  const phaseId = async () => bridge.phases[await findPhase(bridge, road)].id;
+  check(await phaseId(), "open", "bridge opens the road panel first");
   road.facts.windows.road = { visible: true, window: "path_build" };
-  check(await phaseId(), "variant", "highway selects the motorway next");
-  road.facts.pathVariant = 100;
-  check(await phaseId(), "start", "highway places the start");
-  road.facts.pathShape = { phase: "placing", selected_points: [[0, 7, -150]] };
-  check(await phaseId(), "end", "highway places the end");
-  road.facts.pathShape = { phase: "placing", selected_points: [[0, 7, -150], [0, 7, 150]] };
-  check(await phaseId(), "finalize", "highway finalizes the shape by right-click");
-  road.facts.pathShape = { phase: "editing", selected_points: [[0, 7, -150], [0, 7, 150]] };
-  check(await phaseId(), "confirm", "highway confirms in the panel");
-  delete road.facts.pathShape; road.bindings["highway.road"] = { kind: "paths", id: 9 }; road.read = async () => [{ checks: { crossing: true } }];
-  check(await phaseId(), "confirm", "saved crossing survives the reset editor");
-  const place = highway.phases.find(p => p.id === "start")!;
-  const guided: Snapshot = { ...state, scenario: "highway", stepId: highway.id, phaseId: "start", ui: place.ui, world: place.world };
-  const line = { path_variant: 100, curved: false, start_point: [0, 7, -150], end_point: [0, 7, 150] };
+  check(await phaseId(), "variant", "bridge selects the suspension bridge next");
+  road.facts.pathVariant = 254;
+  check(await phaseId(), "start", "bridge places the start");
+  road.facts.pathShape = { phase: "placing", selected_points: [[-1251.364, 40, 451.66]] };
+  check(await phaseId(), "end", "bridge places the end");
+  road.facts.pathShape = { phase: "placing", selected_points: [[-1251.364, 40, 451.66], [-1167.776, 40, -1178.141]] };
+  check(await phaseId(), "finalize", "bridge finalizes the shape by right-click");
+  road.facts.pathShape = { phase: "editing", selected_points: [[-1251.364, 40, 451.66], [-1167.776, 40, -1178.141]] };
+  check(await phaseId(), "confirm", "bridge confirms in the panel");
+  delete road.facts.pathShape; road.bindings["marine.bridge"] = { kind: "paths", id: 9 }; road.read = async () => [{ checks: { bridge: true } }];
+  check(await phaseId(), "confirm", "saved bridge survives the reset editor");
+  const place = bridge.phases.find(p => p.id === "start")!;
+  const guided: Snapshot = { ...state, scenario: "marine", stepId: bridge.id, phaseId: "start", ui: place.ui, world: place.world };
+  const line = { path_variant: 254, curved: false, start_point: [-1251.364, 40, 451.66], end_point: [-1167.776, 40, -1178.141] };
   check(allowsPathBody({ paths: [line] }, guided), true, "elevated path accepted at the guided height");
-  for (const bad of [{ start_point: [0, 0, -150] }, { end_point: [0, 6, 150] }, { embankment_heights: [0, 1] }]) check(allowsPathBody({ paths: [{ ...line, ...bad }] }, guided), false, `reject ${JSON.stringify(bad)}`);
+  for (const bad of [{ start_point: [-1251.364, 0, 451.66] }, { end_point: [-1167.776, 39, -1178.141] }, { embankment_heights: [0, 1] }]) check(allowsPathBody({ paths: [{ ...line, ...bad }] }, guided), false, `reject ${JSON.stringify(bad)}`);
 }
 { const d = structuredClone(DEFINITIONS.controls); d.steps.find(s => s.id === "controls.house")!.phases[0].until = { type: "window", window: "agent_detail", target: "support.housing.building" }; validateDefinition(d); checks++; }
 { const d = structuredClone(DEFINITIONS.controls); d.steps.find(s => s.id === "controls.house")!.phases[0].until = { type: "window", window: "agent_detail", target: "house" }; throws(() => validateDefinition(d), "only core targets may be referenced without a local binding"); }
@@ -272,13 +272,20 @@ check(appended.inert, true, "late-mounted controls gated");
 cleanup(); check(other.inert, false, "cleanup restores interaction"); check((document.getElementById("existing") as HTMLElement).inert, true, "existing inert preserved");
 const related = installUiGuide({ policy: "related", allow: ["window.path_build"], highlight: [] }, "path_build"); check(other.inert, false, "related allows selected window"); related();
 const highlight = installUiGuide({ policy: "highlight", allow: [], highlight: ["hud.road"] }, "display_options"); check(other.inert, false, "highlight allows other operations"); highlight();
-const cockpit = installUiGuide({ policy: "highlight", allow: [], highlight: ["hud.road"] }, "cockpit");
-check(other.inert, true, "cockpit allows only listed buttons even in highlight"); check((document.getElementById("road") as HTMLElement).inert, false, "cockpit keeps the highlighted button"); cockpit();
+const road = document.getElementById("road") as HTMLElement;
+const cockpitExplain = installUiGuide({ policy: "highlight", allow: [], highlight: ["hud.road"] }, "cockpit");
+clicks = 0;
+road.dispatchEvent(new browser.MouseEvent("click", { bubbles: true, cancelable: true }) as unknown as Event);
+check([other.inert, road.inert, road.hasAttribute("data-tutorial-highlight"), clicks], [true, true, true, 0], "cockpit highlights without allowing clicks when allow is empty");
+cockpitExplain();
+const cockpitAllow = installUiGuide({ policy: "highlight", allow: ["hud.road"], highlight: ["hud.road"] }, "cockpit");
+check([other.inert, road.inert, road.hasAttribute("data-tutorial-highlight")], [true, false, true], "cockpit allows buttons explicitly listed in allow");
+cockpitAllow();
 const menu = installUiGuide({ policy: "highlight", allow: ["hud.other"], highlight: ["hud.road"] }, "icon-panel");
-check([(document.getElementById("road") as HTMLElement).inert, other.inert, (document.getElementById("close") as HTMLElement).inert], [false, false, false], "icon panel keeps highlighted and allowed buttons");
+check([road.inert, road.hasAttribute("data-tutorial-highlight"), other.inert, (document.getElementById("close") as HTMLElement).inert], [true, true, false, false], "icon panel allows only buttons listed in allow while highlighting explained ones");
 menu();
 const menuOnly = installUiGuide({ policy: "highlight", allow: [], highlight: ["hud.road"] }, "icon-panel");
-check([(document.getElementById("road") as HTMLElement).inert, other.inert], [false, true], "icon panel disables buttons the step does not use");
+check([road.inert, road.hasAttribute("data-tutorial-highlight"), other.inert], [true, true, true], "icon panel blocks buttons during highlight-only explanation");
 menuOnly();
 {
   document.body.innerHTML = '<button data-guide="path.variant" data-guide-value="221">Street</button><button data-guide="path.variant" data-guide-value="222" disabled>Lane</button>'
@@ -387,14 +394,25 @@ if (process.env.TUTORIAL_API_TEST_URL) {
   delete view.facts.pages["cockpit.tools"];
   check(await findPhase(cockpit, view), 0, "an unsent page holds the tour back");
   const display = DEFINITIONS.controls.steps.find(s => s.id === "controls.display")!, panel = fake();
-  panel.facts.pages = { "display.tabs": true };
-  check(await findPhase(display, panel), 0, "the display tour waits for the panel to open");
+  check([display.phases.length, display.phases[0].until.type, display.phases[0].ui.allow, display.phases[0].ui.highlight], [1, "ack", [], ["hud.visibility"]], "the display explanation advances directly without opening the panel");
+  check(await findPhase(display, panel), 0, "the display explanation stays on its single phase");
+  const windowPaged = {
+    id: "test.window_page", legacyStep: 999,
+    phases: [
+      { id: "open", textKey: "test.open", ui: { policy: "highlight" as const, allow: ["hud.visibility"], highlight: ["hud.visibility"] }, world: { mode: "observe" as const }, until: { type: "window" as const, window: "display_options" } },
+      { id: "tabs", textKey: "test.tabs", ui: { policy: "highlight" as const, allow: ["hud.visibility"], highlight: ["display.tabs"] }, world: { mode: "observe" as const }, until: { type: "page" as const, id: "test.tabs" } },
+      { id: "modes", textKey: "test.modes", ui: { policy: "highlight" as const, allow: ["hud.visibility"], highlight: ["display.modes"] }, world: { mode: "observe" as const }, until: { type: "ack" as const } },
+    ],
+  };
+  panel.facts.pages = { "test.tabs": true };
+  check(await findPhase(windowPaged, panel), 0, "a window-gated tour waits for the panel to open");
   panel.facts.windows.display = { window: "display_options", visible: true };
-  check(await findPhase(display, panel), 2, "the open panel with its page sent reaches the last phase");
+  check(await findPhase(windowPaged, panel), 2, "an open panel with its page sent reaches the last phase");
   const icons = DEFINITIONS.controls.steps.find(s => s.id === "controls.icons")!;
   check(icons.phases.map(p => p.ui.highlight.length), icons.phases.map(() => 1), "each icon page highlights exactly one icon");
   check([...new Set(icons.phases.map(p => p.ui.highlight[0]))], ["hud.grading", "hud.road", "hud.land", "hud.district", "hud.construction", "hud.transport", "hud.prop_placement", "hud.city_development", "hud.construction_projects", "hud.regulation", "hud.stat"], "the icon tour follows the panel order, with consecutive pages for the same icon");
-  check(DEFINITIONS.controls.steps.filter(s => s.legacyStep <= 8).every(s => s.phases.every(p => p.ui.policy === "highlight" && p.world.mode === "observe")), true, "the screen and controls tour only observes");
+  check(DEFINITIONS.controls.steps.filter(s => s.legacyStep <= 8).every(s => s.phases.every(p => p.ui.policy === "highlight" && p.ui.allow.length === 0 && p.world.mode === "observe")), true, "the screen and controls tour only observes and does not allow cockpit/icon clicks");
+  check(DEFINITIONS.controls.steps.find(s => s.phases.some(p => p.ui.allow.includes("hud.execute")))?.id, "controls.expansion", "Start is first enabled during the expansion proposal step, not during the epoch explanation");
   for (const mutate of [
     (d: any) => { d.steps[0].phases[d.steps[0].phases.length - 1].until = { type: "page", id: "last" }; },
     (d: any) => { d.steps[0].phases[1].until = d.steps[0].phases[0].until; },

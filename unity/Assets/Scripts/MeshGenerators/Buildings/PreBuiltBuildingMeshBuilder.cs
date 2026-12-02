@@ -92,7 +92,7 @@ public class PreBuiltBuildingMeshBuilder : IBuildingMeshGenerator
         }
         Vector2[] fenceFootprint = BuildingMeshUtils.ResolveParcelContext(
             buildingData, out ParcelSummary parcel, out Vector3 centerPointWorld);
-        Vector3 planScale = SiteGrading.PrebuiltScale(buildingData, parcel, footprint);
+        Vector3 planScale = SiteGrading.PrebuiltScale(buildingData, footprint);
 
         // fitHeight=null means actual size without scaling (base/top). Only mid Y-scales to floor height.
         // Use alignByOrigin: true to align model origin to ground (or previous level's top).
@@ -127,14 +127,16 @@ public class PreBuiltBuildingMeshBuilder : IBuildingMeshGenerator
         // Draw ground panels only for master draw_floor=yes; resolve floor-part materials
         // via a{variant}→b{bd_type}→common (draw only for non-null floorMaterial).
         // Prebuilt buildings rest at center terrain elevation (excluded from slope handling),
-        // so ultra-near (isDynamic) fences/tiles/ground panels follow terrain.
+        // so ultra-near (isDynamic) fences/tiles/ground panels follow terrain. On a graded site they stand on the flat ground instead.
+        Vector2[] flatGround = SiteGrading.Flat(buildingData, parcel, fenceFootprint, centerPointWorld);
+        if (flatGround != null) fenceFootprint = flatGround;
         Vector2[] sitePolygon = (fenceFootprint != null && fenceFootprint.Length >= 3) ? fenceFootprint : footprint;
         Material floorMaterial = BuildingMeshUtils.ResolveFloorMaterialFromMaster(buildingData, glbPrefix);
         ModularBodyBuilder.GenerateSiteDecorations(
             glbPrefix, 0,
             fenceFootprint, sitePolygon, sitePolygon,
             floorMaterial,
-            centerPointWorld, deformToTerrain: isDynamic,
+            centerPointWorld, deformToTerrain: isDynamic && flatGround == null,
             combineInstances, materials, temporaryMeshes,
             scatterFootprint: footprint, scatterSeed: buildingData.visual_variant2, frontFootprint: footprint);
 
@@ -172,10 +174,9 @@ public class PreBuiltBuildingMeshBuilder : IBuildingMeshGenerator
         string glbPrefix = BuildingMeshUtils.GetGlbPrefix1(buildingData);
         GameObject module = BuildingMeshUtils.GetPartBySuffixScan(glbPrefix, partName, BuildingMeshUtils.ResolveModelId(glbPrefix, buildingData.visual_variant));
         if (module == null || footprint == null || footprint.Length < 2) return 0f;
-        BuildingMeshUtils.ResolveParcelContext(buildingData, out ParcelSummary parcel, out _);
         return BuildingMeshUtils.AddStackedModule(module, 0f, null, combineInstances, materials, temporaryMeshes,
             rotation: BuildingRoadAccess.PrebuiltRotation(footprint), alignByOrigin: true,
-            planScale: SiteGrading.PrebuiltScale(buildingData, parcel, footprint));
+            planScale: SiteGrading.PrebuiltScale(buildingData, footprint));
     }
 
     /// <summary>

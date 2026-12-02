@@ -29,13 +29,11 @@
         "climateEffects_week": "Svakt sollys gir mindre solkraft, og svak vind gir mindre vindkraft. Landbruket påvirkes også av temperatur og nedbør. Trykk på klimapanelet for å se hvordan forholdene denne uken påvirker produksjonen ved hvert anlegg. Planlegg anleggene med tanke på at forsyningen varierer med årstidene.",
         "notifications": "Tallet på «Varsler» viser hvor mange advarsler og merknader du bør se på nå. Rødt tall og blinking betyr at byens funksjoner er rammet og at problemet bør løses snart. Gule tall er merknader, for eksempel om å forberede vekst eller om problemer som tar tid å rette opp. Trykk på knappen og les dem først.",
         "notificationActions": "Når et varsel gjelder et bestemt anlegg eller en bydel, kan du trykke på raden for å se nærmere på det. Løs problemet ut fra årsaken: koble til kraftledninger som mangler, eller sørg for at et anlegg som mangler råvarer, får tak i dem. Varsler om vedvarende problemer forsvinner når årsaken er borte. Når du har gjort noe, sjekker du resultatet måneden etter.",
-        "epochClock": "Tallet til venstre for «Start» er tiden til neste runde starter av seg selv. Ved 0:00 starter neste runde akkurat som om du hadde trykket på «Start». Byen endrer seg bare når en runde kjøres, så nedtellingen er bare en rettesnor for spilltempoet. Trykk på tallet for å stoppe nedtellingen; mens den er stoppet, har tallet en gul ramme. Å stoppe den påvirker ikke spillet i det hele tatt: rundene går da bare videre når du trykker på «Start». Stopp den gjerne når du vil tenke deg om i ro og fred. I opplæringen er nedtellingen stoppet, og «--:--» vises i stedet for tallet."
+        "epochClock": "Nedtellingen viser tiden som gjenstår til neste runde starter automatisk. Denne tiden er bare en rettesnor, og du kan når som helst klikke på nedtellingen for å stoppe den. I opplæringen er nedtellingen stoppet."
       },
       "step3": {
         "title": "Bytt visning for å finne problemer",
-        "open": "Strømmangel og trafikkork er ikke alltid lett å se bare ved å se på byen. Bruk «Visning» til å få frem informasjonen du trenger på kartet. Trykk på «Visning» i cockpiten for å åpne panelet.",
-        "tabs": "Med de loddrette fanene velger du hva du vil undersøke, for eksempel bygninger, veier, parseller eller bydeler. Hvis informasjonen overlapper og blir uoversiktlig, kan du også skjule det du ikke trenger. Trykk på «Neste» for å se hvordan visningen brukes.",
-        "modes": "Med knappene i hver fane velger du hvilken informasjon objektene skal fargelegges etter. Finn veier med mye trafikk eller bygninger med problemer, og bruk det som utgangspunkt for tiltak. Klikk på et objekt i 3D-visningen for å undersøke det nærmere. Trykk på «Neste»."
+        "description": "Strømmangel og trafikkork er ikke alltid lett å se bare ved å se på byen. Med «Visning» i cockpiten kan du velge hva du vil undersøke – for eksempel bygninger, veier, parseller eller bydeler – fargelegge dem på kartet etter informasjonen du trenger, eller skjule det du ikke trenger. Bruk den når du leter etter veier med mye trafikk eller bygninger med problemer."
       },
       "step4": {
         "title": "Bli kjent med byggeverktøyene",
@@ -390,29 +388,6 @@
         "title": "Sett godstogene i trafikk"
       }
     },
-    "highway": {
-      "title": "Bygg en motorvei",
-      "description": "Byen trenger en ny ferdselsåre for bilene etter hvert som den vokser. Før motorveien over lokalveien, og bygg av- og påkjøringsramper slik at bilistene kommer seg til byen.",
-      "step1": {
-        "title": "Kryss over veien på viadukt",
-        "open": "Lokalveien i midten skal krysses av en forhøyet motorvei. Åpne «Vei, jernbane og infrastruktur» i ikonpanelet og velg «2-felts motorvei» under «Motorveier».",
-        "start": "Venstreklikk inne i den lyseblå sirkelen for å sette startpunktet for motorveien. Startpunktet festes til en viadukt 7 m over bakken.",
-        "end": "Venstreklikk inne i den gule sirkelen for å sette sluttpunktet. Det festes i samme høyde, 7 m, på den andre siden av lokalveien.",
-        "confirm": "Trykk «Bekreft» i byggepanelet for å lagre, og trykk deretter på «Neste». Siden dette er en opplæring, hoppes byggetiden over og motorveien blir ferdig med en gang."
-      },
-      "step2": {
-        "title": "Gi motorveien et navn",
-        "description": "Du kan gi veier navn for å holde orden på dem. Øverst i detaljvinduet for motorveien du har bygd, står det nå «Ingen (navnløs vei)» som tilhørende vei. Gi den et navn du selv velger."
-      },
-      "step3": {
-        "title": "Bygg en rampe",
-        "description": "Bygg en rampe som kobler motorveien til lokalveien. Velg «Rampe» som veitype, og trekk en rampe i en jevn kurve fra den gule markøren på skjermen og opp til motorveien."
-      },
-      "step4": {
-        "title": "Se på motorveikrysset",
-        "description": "Klikk på «IC1», som vises ved rampen, for å åpne detaljpanelet for motorveikrysset. Kontroller at lokalveien og motorveien er koblet sammen."
-      }
-    },
     "mining": {
       "title": "Utvinn naturressurser",
       "description": "Under øya ligger det verdifulle ressurser, men det finnes ingen måte å frakte dem ut på. Åpne en gruve i fjellet og frakt malmen med godstog til havnen, slik at øya kan eksportere den.",
@@ -500,7 +475,6 @@
       "controls": "Du er nyvalgt ordfører, og vi ber deg bygge en by der beboerne kan leve trygt og godt. Byen har ennå verken boliger til nye beboere eller strøm og vann, som er helt nødvendig i hverdagen. Forleng veien, legg ut et boligområde og sørg for strøm og vann til de nye husene.",
       "scenario4": "Vi vil knytte boligområdet og arbeidsplassene sammen med jernbane, men på den planlagte traseen står det private bygninger og et offentlig sykehus. Kjøp opp tomtene og riv sykehuset for å gi plass til sporet. Før banen over veien på en viadukt, og pass på svinger og stigning. Når stasjonene og depotet er på plass, kan du koble til strømmen og sette togene i drift.",
       "trade": "En lokal matvarefabrikk ønsker å selge produktene sine også i utlandet. Byen vil dessuten ha en vei for å hente inn varer den trenger fra utlandet. Skip ut matvarene fra fabrikken gjennom havnen, og hent varene byen mangler, med godstog fra nabolandet.",
-      "highway": "Når byen vokser, blir det flere biler som frakter folk og varer. For at gjennomgangstrafikken ikke skal havne på lokalveiene, vil vi gjerne ha en egen trasé klar i tide. Før motorveien over lokalveien, og bygg av- og påkjøringsramper slik at bilistene kommer seg til byen.",
       "mining": "Under denne øya ligger det verdifulle ressurser. Men det finnes ingen måte å frakte dem fra fjellet til havnen, så øyas næringsliv får ikke glede av dem. Åpne en gruve i fjellet og frakt malmen med godstog til havnen, slik at øya kan eksportere den.",
       "tourism": "Øyboerne ønsker at flere skal få se de gamle ruinene inne på øya. Men det finnes verken havn eller overnatting for turister, og heller ingen busslinje fra havnen til byen. Bygg et hotell ved ruinene og sett opp en bussrute dit fra passasjerterminalen. Når turistene kommer, sjekk hvor mange som tar bussen og hvor mye restauranten ved ruinene selger.",
       "heading": "En henvendelse til ordføreren",

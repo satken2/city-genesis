@@ -29,13 +29,11 @@
         "climateEffects_week": "Svagt solskin sænker produktionen fra solceller, og svag vind sænker produktionen fra vindmøller. Landbruget påvirkes også af temperatur og nedbør. Klik på klimapanelet for at se, hvordan ugens forhold påvirker hvert anlægs produktivitet. Tag højde for, at forsyningen svinger med årstiderne, når du planlægger dine anlæg.",
         "notifications": "Tallet på »Notifikationer« er antallet af advarsler og påmindelser, du bør se på nu. Et rødt tal og en blinkende knap betyder, at byens funktioner er ramt, og at problemet bør løses hurtigt. Gule tal er påmindelser, fx om at forberede vækst eller om problemer, der tager tid at forbedre. Tryk først på knappen for at læse dem.",
         "notificationActions": "Når en notifikation peger på et anlæg eller en bydel, kan du klikke på rækken for at se nærmere. Løs problemet ud fra årsagen: Tilslut en manglende elledning, eller sørg for, at et anlæg, der mangler råvarer, kan få dem. Notifikationer om vedvarende problemer forsvinder, når årsagen er løst. Tjek resultatet næste måned, når du har grebet ind.",
-        "epochClock": "Tallet til venstre for »Start« er tiden, til næste runde starter af sig selv. Ved 0:00 starter næste runde, præcis som hvis du havde trykket på »Start«. Byen ændrer sig kun, når en runde køres, så nedtællingen er blot et pejlemærke for spillets tempo. Tryk på tallet for at stoppe nedtællingen; mens den er stoppet, har tallet en gul ramme. Det påvirker slet ikke spillet at stoppe den: runderne går så kun videre, når du trykker på »Start«. Stop den roligt, når du vil tænke dig om. I tutorialen er nedtællingen stoppet, og der vises »--:--« i stedet for tallet."
+        "epochClock": "Nedtællingen viser den resterende tid, til næste runde starter automatisk. Tiden er kun et pejlemærke, og du kan når som helst klikke på nedtællingen for at stoppe den. I tutorialen er nedtællingen stoppet."
       },
       "step3": {
         "title": "Skift visning for at finde problemer",
-        "open": "Strømmangel og trafikpropper er svære at få øje på bare ved at se på byen. Brug »Visning« til at få de oplysninger, du har brug for, frem på kortet. Tryk på »Visning« i cockpittet for at åbne panelet.",
-        "tabs": "Med de lodrette faner vælger du, hvad du vil undersøge, fx bygninger, veje, parceller eller bydele. Bliver det uoverskueligt, fordi oplysningerne ligger oven i hinanden, kan du også skjule det, du ikke har brug for. Tryk på »Næste« for at se, hvordan visningerne bruges.",
-        "modes": "Med knapperne i hver fane vælger du, hvilke oplysninger der bestemmer farverne. Find veje med meget trafik eller bygninger med problemer, og brug dem som fingerpeg om, hvad du skal gøre. Klik på noget i 3D-visningen for at undersøge det nærmere. Tryk på »Næste«."
+        "description": "Strømmangel og trafikpropper er svære at få øje på bare ved at se på byen. Med »Visning« i cockpittet kan du vælge, hvad du vil undersøge – fx bygninger, veje, parceller eller bydele – farvelægge dem på kortet efter de oplysninger, du har brug for, eller skjule det, du ikke har brug for. Brug den, når du leder efter veje med meget trafik eller bygninger med problemer."
       },
       "step4": {
         "title": "Lær dine byggeværktøjer at kende",
@@ -390,29 +388,6 @@
         "title": "Sæt godstogene i drift"
       }
     },
-    "highway": {
-      "title": "Byg en motorvej",
-      "description": "Byen får brug for en ny vej til bilerne, når den vokser. Før motorvejen over den lokale vej, og anlæg til- og frakørsler, så bilisterne kan komme ind til byen.",
-      "step1": {
-        "title": "Kryds vejen på højbane",
-        "open": "Den almindelige vej i midten skal krydses af en motorvej på højbane. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, og vælg »Tosporet motorvej« under »Motorvej«.",
-        "start": "Venstreklik inde i den lyseblå cirkel for at placere motorvejens startpunkt. Det fastgøres til en højbane i 7 m højde.",
-        "end": "Venstreklik inde i den gule cirkel for at placere slutpunktet. Det fastgøres i samme højde, 7 m, på den anden side af den almindelige vej.",
-        "confirm": "Tryk på »Bekræft« i byggepanelet for at gemme, og tryk derefter på »Næste«. Da det er en tutorial, springes byggetiden over, og motorvejen bliver færdig med det samme."
-      },
-      "step2": {
-        "title": "Giv motorvejen et navn",
-        "description": "Du kan give veje navne og holde styr på dem på den måde. Øverst i detaljevinduet for den motorvej, du har bygget, står den vej, den hører til, lige nu som »Ingen (navnløs vej)«. Giv den et navn efter eget valg."
-      },
-      "step3": {
-        "title": "Byg en rampe",
-        "description": "Byg en rampe, der forbinder til den almindelige vej. Vælg »Rampe« som vejtype, og forbind en jævnt buet rampe fra den gule markør på skærmen til motorvejen."
-      },
-      "step4": {
-        "title": "Tjek motorvejskrydset",
-        "description": "Klik på »IC1«, som vises ved rampen, for at åbne detaljepanelet for motorvejskrydset. Tjek, at den almindelige vej og motorvejen er forbundet."
-      }
-    },
     "mining": {
       "title": "Udvind råstoffer",
       "description": "Under øen ligger værdifulde råstoffer, men der er ingen måde at få dem fragtet væk på. Åbn en mine i bjergene, og kør malmen til havnen med godstog, så øen kan eksportere den.",
@@ -500,7 +475,6 @@
       "controls": "Som nyvalgt borgmester beder vi dig skabe en by, hvor indbyggerne kan leve trygt. Byen har endnu hverken boliger til nye indbyggere eller den el og det vand, man ikke kan undvære i hverdagen. Forlæng vejen, anlæg et boligkvarter, og sørg for strøm og vand til de nye huse.",
       "scenario4": "Vi vil gerne forbinde boligkvarteret og arbejdspladserne med jernbane, men på det planlagte tracé står der private bygninger og et offentligt hospital. Køb jorden, og riv hospitalet ned for at gøre plads til sporene. Før banen over vejen på en viadukt, og hold øje med kurver og stigninger. Når stationerne og depotet er klar, kan du sætte strøm til banen og lade togene køre.",
       "trade": "En lokal fødevarefabrik har spurgt, om den kan få hjælp til også at sælge sine varer i udlandet. Byen vil samtidig gerne have en vej til at hente de varer hjem fra udlandet, som den har brug for. Udskib fabrikkens fødevarer fra havnen, og hent de varer, byen mangler, med godstog fra nabolandet.",
-      "highway": "Når byen vokser, kommer der også flere biler, der fragter folk og varer. For at den gennemkørende trafik ikke skal havne på de almindelige veje, vil byen gerne have en alternativ rute klar i god tid. Før motorvejen over den lokale vej, og anlæg til- og frakørsler, så bilisterne kan komme ind til byen.",
       "mining": "Under øen ligger værdifulde råstoffer. Men der er ingen måde at fragte dem fra bjerget til havnen, så øens erhvervsliv kan ikke få glæde af dem. Åbn en mine i bjergene, og kør malmen til havnen med godstog, så øen kan eksportere den.",
       "tourism": "Øboerne ønsker, at flere skal se oldtidsruinerne inde i landet. Men der er hverken havn eller overnatning til de rejsende, og der går endnu ingen buslinje fra havnen til byen. Byg et hotel ved ruinerne, og sæt en bus ind fra passagerterminalen. Når turisterne kommer, så se, hvor mange der tager bussen, og hvor meget restauranten ved ruinerne sælger.",
       "heading": "En bøn til borgmesteren",

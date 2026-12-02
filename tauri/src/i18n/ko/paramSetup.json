@@ -211,9 +211,9 @@
     "cityNameLabel": "도시 이름",
     "insigniaLabel": "문장·시기",
     "languageLabel": "도시의 언어",
-    "languageNote": "※나중에 변경할 수 없습니다",
     "simulationDaysLabel": "시뮬레이션 일수",
     "simulationDaysNote": "※나중에 변경할 수 없습니다",
+    "cheatModeTitle": "치트 모드",
     "skipConstruction": {
       "label": "건설 기간과 비용 생략",
       "building": "건물",

@@ -29,13 +29,11 @@
         "climateEffects_week": "Poca luz solar reduce la producción solar y poco viento reduce la eólica. La temperatura y la lluvia también afectan la agricultura. Pulsa el panel climático para ver cómo las condiciones de la semana afectan la eficiencia de cada instalación. Prevé los cambios estacionales al preparar el suministro.",
         "notifications": "El número de «Notificaciones» cuenta las advertencias y avisos que debes revisar. El número rojo y el parpadeo indican problemas que afectan el funcionamiento de la ciudad y requieren atención pronta. Los números amarillos indican avisos como la preparación para el crecimiento o problemas que tardan en mejorar. Pulsa el botón para leerlos.",
         "notificationActions": "Si un aviso identifica una instalación o distrito, pulsa su fila para ver los detalles. Atiende la causa: conecta líneas eléctricas que falten o consigue materiales para una instalación. Los avisos sobre problemas persistentes desaparecen cuando se resuelve la causa. Después de actuar, revisa los resultados del mes siguiente.",
-        "epochClock": "El número a la izquierda de «Iniciar» es el tiempo que falta para que el siguiente turno empiece automáticamente. Al llegar a 0:00, el siguiente turno empieza igual que si hubieras pulsado «Iniciar». La ciudad solo cambia cuando avanza un turno, así que esta cuenta atrás es solo una referencia del ritmo de juego. Pulsa el número para detener la cuenta atrás; mientras está detenida, aparece con un borde amarillo. Detenerla no afecta en nada a la partida: los turnos solo avanzarán cuando pulses «Iniciar». Detenla con toda tranquilidad cuando quieras pensar con calma. Durante el tutorial, la cuenta atrás está detenida y se muestra «--:--» en lugar del número."
+        "epochClock": "La cuenta atrás es el tiempo que falta para que el siguiente turno empiece automáticamente. Este tiempo es solo una referencia, y puedes detenerla en cualquier momento haciendo clic en ella. Durante el tutorial, la cuenta atrás está detenida."
       },
       "step3": {
         "title": "Cambia la vista para encontrar problemas",
-        "open": "La falta de electricidad y la congestión del tráfico pueden ser difíciles de detectar a simple vista. Usa «Visualización» para mostrar la información necesaria sobre el mapa. Pulsa «Visualización» en el panel de mando para abrir el panel.",
-        "tabs": "Las pestañas verticales permiten elegir qué revisar: edificios, vías, parcelas o distritos. También puedes ocultar elementos cuando la información superpuesta dificulte la lectura. Pulsa «Siguiente» para conocer las opciones de visualización.",
-        "modes": "Los botones de cada pestaña eligen qué información determina los colores. Localiza vías congestionadas o edificios con problemas para decidir cómo actuar. Pulsa un objeto en la vista 3D para ver sus detalles. Pulsa «Siguiente»."
+        "description": "La falta de electricidad y la congestión del tráfico pueden ser difíciles de detectar a simple vista. Con «Visualización» en el panel de mando, puedes elegir qué revisar —como edificios, vías, parcelas o distritos—, colorearlos en el mapa según la información que necesites u ocultar elementos que no necesites. Úsalo para localizar vías congestionadas o edificios con problemas."
       },
       "step4": {
         "title": "Conoce las herramientas para construir",
@@ -390,29 +388,6 @@
         "title": "Poner en marcha los trenes de mercancías"
       }
     },
-    "highway": {
-      "title": "Construir una autopista",
-      "description": "El pueblo necesitará otra vía para los vehículos a medida que crezca. Haz que la autopista pase por encima de la carretera y construye ramales de acceso para conectarla con el pueblo.",
-      "step1": {
-        "title": "Cruzar la vía con un viaducto",
-        "open": "Cruza la vía central con una autopista elevada. Abre «Vías, ferrocarril e infraestructura» en el panel de iconos y elige la autopista de dos carriles en «Autopistas».",
-        "start": "Haz clic izquierdo dentro del círculo celeste para colocar el inicio de la autopista. Se ajusta a un viaducto a 7 m de altura.",
-        "end": "Haz clic izquierdo dentro del círculo amarillo para colocar el final. Se ajusta a la misma altura de 7 m, al otro lado de la vía.",
-        "confirm": "Confirma en el panel de construcción para guardar la autopista y luego pulsa «Siguiente». Al ser un tutorial, se omite el tiempo de obra y se completa de inmediato."
-      },
-      "step2": {
-        "title": "Nombrar la autopista",
-        "description": "Puedes administrar las carreteras poniéndoles un nombre. En la parte superior de la ventana de detalles de la autopista que construiste, la carretera a la que pertenece figura ahora como «Ninguna (no pertenece a una carretera)», así que ponle el nombre que quieras."
-      },
-      "step3": {
-        "title": "Construir una rampa",
-        "description": "Construye una rampa para conectar con la vía convencional. Elige «Rampa de acceso» como tipo de carretera y, desde la posición del marcador amarillo en pantalla, conecta con la autopista una rampa de curva suave."
-      },
-      "step4": {
-        "title": "Inspeccionar el enlace",
-        "description": "Al hacer clic en «IC1», que aparece alrededor de la rampa, puedes abrir el panel de detalles del enlace. Comprueba que la vía convencional y la autopista están conectadas."
-      }
-    },
     "mining": {
       "title": "Extraer recursos",
       "description": "La isla tiene recursos valiosos, pero no hay cómo transportarlos. Abre una mina en la montaña y lleva el mineral en tren de mercancías hasta el puerto para que la isla pueda exportarlo.",
@@ -500,7 +475,6 @@
       "controls": "Como nuevo alcalde, te pedimos construir una ciudad donde los habitantes vivan bien y seguros. Este pueblo todavía no tiene viviendas para recibir a nuevos habitantes, ni electricidad ni agua potable. Alarga la calle, traza un barrio y lleva agua y electricidad a las nuevas viviendas.",
       "scenario4": "Queremos conectar la zona residencial y los lugares de trabajo con un ferrocarril, pero hay edificios privados y un hospital público en el trazado previsto. Compra los terrenos y derriba el hospital para abrir paso a las vías. Cruza la carretera con un viaducto y vigila las curvas y las pendientes. Cuando estén listas las estaciones y las cocheras, electrifica la línea y pon los trenes en marcha.",
       "trade": "Una fábrica de alimentos pide ayuda para vender sus productos en el extranjero. El pueblo también quiere contar con una vía para traer los productos que necesita de otros países. Exporta por el puerto los alimentos de la fábrica y trae del país vecino, en tren de mercancías, lo que le falta al pueblo.",
-      "highway": "A medida que crezca el pueblo, aumentarán los vehículos que transportan personas y mercancías. Hace falta preparar otra vía para que el tráfico de paso no se concentre en las vías locales. Haz que la autopista pase por encima de la carretera y construye ramales de acceso para conectarla con el pueblo.",
       "mining": "Esta isla tiene recursos valiosos bajo tierra, pero no hay cómo llevarlos de la montaña al puerto. Sin transporte, la isla no puede convertir esa riqueza en una industria. Abre una mina en la montaña y lleva el mineral en tren de mercancías hasta el puerto para que la isla pueda exportarlo.",
       "tourism": "Los habitantes quieren compartir sus antiguas ruinas del interior con más visitantes, pero no cuentan con un puerto de pasajeros, alojamiento ni una línea de autobús al pueblo. Construye un hotel cerca de las ruinas y abre una línea de autobús desde la terminal de cruceros hasta las ruinas. Cuando lleguen los turistas, consulta cuántos usan el autobús y cuánto factura el restaurante que hay frente a las ruinas.",
       "heading": "Una petición para la alcaldía",

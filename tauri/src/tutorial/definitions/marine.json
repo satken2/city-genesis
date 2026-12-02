@@ -12,7 +12,9 @@
           "textKey": "tutorial.marine.step1.description",
           "ui": {
             "policy": "highlight",
-            "allow": [],
+            "allow": [
+              "hud.grading"
+            ],
             "highlight": [
               "hud.grading"
             ]
@@ -77,7 +79,9 @@
           "textKey": "tutorial.marine.step2.description",
           "ui": {
             "policy": "highlight",
-            "allow": [],
+            "allow": [
+              "hud.execute"
+            ],
             "highlight": [
               "hud.execute"
             ]
@@ -1021,7 +1025,9 @@
           "textKey": "tutorial.marine.step6.description",
           "ui": {
             "policy": "highlight",
-            "allow": [],
+            "allow": [
+              "hud.visibility"
+            ],
             "highlight": [
               "hud.visibility"
             ]
@@ -1456,7 +1462,9 @@
           "textKey": "tutorial.marine.step10.description",
           "ui": {
             "policy": "highlight",
-            "allow": [],
+            "allow": [
+              "hud.execute"
+            ],
             "highlight": [
               "hud.execute"
             ]

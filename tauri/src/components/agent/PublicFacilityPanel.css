@@ -1,29 +1,34 @@
-/* Public/publicly operated facility control panel. */
+/* Public/publicly operated facility control panel. Match NewGameWindow's fieldset/legend frame. */
 
 .pf-panel {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  padding: 8px 12px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 4px;
+  min-width: 0;
+  margin: 4px 0 0;
+  padding: 8px 12px 10px;
+  border: 1px solid color-mix(in srgb, var(--flat-text-muted) 45%, transparent);
+  border-radius: 0;
 }
 
 .pf-panel__title {
-  font-size: 1.11rem;
+  padding-inline: 6px;
+  font-size: 1.05rem;
   font-weight: 700;
-  color: #9db0c5;
-  letter-spacing: 0.02em;
+  color: var(--flat-text);
 }
 
 /*
  * Operation button row inside the card. Reuse .operation-panel / .operation-btn styles
- * from AgentOperationPanel.css. Reduce vertical spacing inside the card.
+ * from AgentOperationPanel.css. Reduce vertical spacing inside the card and remove button
+ * borders so they do not visually double up with the outer rectangular frame.
  */
 .pf-panel .operation-panel {
   padding: 0;
+}
+
+.pf-panel .operation-btn {
+  border: none;
 }
 
 /*
@@ -45,7 +50,6 @@
 
 .pf-panel .operation-btn--util[aria-expanded="true"] {
   background: rgba(78, 161, 255, 0.18);
-  border-color: rgba(78, 161, 255, 0.5);
 }
 
 .operation-btn__util-value {

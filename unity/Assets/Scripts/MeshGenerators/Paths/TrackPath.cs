@@ -637,6 +637,12 @@ public class TrackPath : IPathMeshGenerator
             }
         }
         UnityLog.If(LocalConstants.UNITY_LOG_ROAD, () => $"[TrackPath] track(軌道): {placedTracks}/{laneCount}本配置");
+        // Distant sections of bedless tracks (monorail) draw the far model in place of the bed's sections.
+        if (ballast == null && placedTracks > 0)
+        {
+            foreach (var range in groundRanges) RoadPath.CreateFarSections(container, spline, range.From, range.To, false);
+            foreach (var range in elevatedRanges) RoadPath.CreateFarSections(container, spline, range.From, range.To, true);
+        }
         if (!constructionOnly)
             using (terminationsMarker.Auto())
                 CreateTerminations(container, points, corridor, pathData, width, laneCount, platformLeft, platformRight, variantBase, typeBase);

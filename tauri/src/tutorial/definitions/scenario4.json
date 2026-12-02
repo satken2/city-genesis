@@ -1334,7 +1334,9 @@
           "textKey": "tutorial.scenario4.step5.description",
           "ui": {
             "policy": "highlight",
-            "allow": [],
+            "allow": [
+              "hud.execute"
+            ],
             "highlight": [
               "hud.execute"
             ]
@@ -2521,7 +2523,8 @@
           "ui": {
             "policy": "highlight",
             "allow": [
-              "hud.transport"
+              "hud.transport",
+              "hud.execute"
             ],
             "highlight": [
               "hud.execute"

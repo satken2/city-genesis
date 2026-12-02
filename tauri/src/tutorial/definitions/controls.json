@@ -318,53 +318,13 @@
       "legacyStep": 3,
       "phases": [
         {
-          "id": "open",
-          "textKey": "tutorial.controls.step3.open",
+          "id": "overview",
+          "textKey": "tutorial.controls.step3.description",
           "ui": {
             "policy": "highlight",
             "allow": [],
             "highlight": [
               "hud.visibility"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "window",
-            "window": "display_options"
-          }
-        },
-        {
-          "id": "tabs",
-          "textKey": "tutorial.controls.step3.tabs",
-          "ui": {
-            "policy": "highlight",
-            "allow": [
-              "hud.visibility"
-            ],
-            "highlight": [
-              "display.tabs"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "display.tabs"
-          }
-        },
-        {
-          "id": "modes",
-          "textKey": "tutorial.controls.step3.modes",
-          "ui": {
-            "policy": "highlight",
-            "allow": [
-              "hud.visibility"
-            ],
-            "highlight": [
-              "display.modes"
             ]
           },
           "world": {
@@ -745,7 +705,9 @@
           "textKey": "tutorial.controls.step9.run",
           "ui": {
             "policy": "highlight",
-            "allow": [],
+            "allow": [
+              "hud.execute"
+            ],
             "highlight": [
               "hud.execute"
             ]
@@ -1287,7 +1249,9 @@
           "textKey": "tutorial.controls.step11.description",
           "ui": {
             "policy": "highlight",
-            "allow": [],
+            "allow": [
+              "hud.execute"
+            ],
             "highlight": [
               "hud.execute"
             ]
@@ -1376,7 +1340,9 @@
           "textKey": "tutorial.controls.step13.description",
           "ui": {
             "policy": "highlight",
-            "allow": [],
+            "allow": [
+              "hud.district"
+            ],
             "highlight": [
               "hud.district"
             ]
@@ -1759,7 +1725,9 @@
           "textKey": "tutorial.controls.step20.description",
           "ui": {
             "policy": "highlight",
-            "allow": [],
+            "allow": [
+              "hud.execute"
+            ],
             "highlight": [
               "hud.execute"
             ]
@@ -2220,7 +2188,9 @@
           "textKey": "tutorial.controls.step25.description",
           "ui": {
             "policy": "highlight",
-            "allow": [],
+            "allow": [
+              "hud.execute"
+            ],
             "highlight": [
               "hud.execute"
             ]
@@ -2270,7 +2240,9 @@
           "textKey": "tutorial.controls.step26.description",
           "ui": {
             "policy": "highlight",
-            "allow": [],
+            "allow": [
+              "hud.execute"
+            ],
             "highlight": [
               "hud.execute"
             ]
@@ -2310,7 +2282,9 @@
           "textKey": "tutorial.controls.step27.description",
           "ui": {
             "policy": "highlight",
-            "allow": [],
+            "allow": [
+              "hud.visibility"
+            ],
             "highlight": [
               "hud.visibility"
             ]
@@ -2766,7 +2740,9 @@
           "textKey": "tutorial.controls.step31.description",
           "ui": {
             "policy": "highlight",
-            "allow": [],
+            "allow": [
+              "hud.execute"
+            ],
             "highlight": [
               "hud.execute"
             ]

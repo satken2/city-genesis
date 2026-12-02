@@ -555,6 +555,10 @@ export type ParcelSummary = {
   water_depth: number;
   /** ID of the owner agent, either a private agent or the city government. */
   owner_agent_id?: number;
+  /** Indices of the parcel edges where site grading leaves no transition strip, so the flat ground reaches the edge. Empty until a building is created on the parcel. */
+  flush_edge_index?: any[];
+  /** Width (m) of the transition strip that site grading leaves along the other parcel edges, set from the parcel's area when a building is created on the parcel. Null until then. */
+  site_strip_width?: number;
 };
 
 export type ParcelData = {

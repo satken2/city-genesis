@@ -39,7 +39,7 @@ Models use `Models/Paths/p{path_variant}/{part}`, falling back to `Models/Paths/
 | `pillar_leg`, `pillar_crossbeam`, `pillar_arm` | Legs assembled where a pillar cannot stand, with the portal-frame beam or the ㄱ-shaped arm |
 | `span` | Bridge structure stretched across each span between piers (trusses, arches, and the like) |
 | `tree`, `center_tree`, `streetlight`, `utility_pole`, `utility_box`, `fence`, `bench`, `bin`, `planter`, `hedge`, `center_hedge`, `advert` | Roadside equipment |
-| `far` | Far model |
+| `far`, `far_elevated` | Far models (variants with `far_elevated` switch to it on elevated spans) |
 | `{part}_close` | Close-up model |
 
 Dedicated structures such as suspension bridges, on-street LRT, and ropeway stations keep generator-specific parts in the same folders. Structures drawn only when their part exists, such as suspension bridge towers, can differ per appearance by placing them in appearance folders. Materials are shared by name ([material resolution](R_material-resolution.md)). Master `body_material` names the material for surfaces without models, such as intersections and far strips.
@@ -48,7 +48,7 @@ Dedicated structures such as suspension bridges, on-street LRT, and ropeway stat
 
 Search appearance, then variant, then type, omitting absent parts. Missing `body` alone falls back to a white strip of `width` so play can continue.
 
-Draw LOD follows camera distance per path or per section for long roads ([LOD](E_lod.md)). Close prefers `_close` spline parts. Far repeats the `far` model (searched in the same order as parts) along points, falling back to a strip of `width`. The strip stands in for a physical body, so `outline` paths, which have none, draw nothing at Far or in the citywide overview.
+Draw LOD follows camera distance per path or per section for long roads ([LOD](E_lod.md)). Close prefers `_close` spline parts. Far repeats the `far` model, searched in the appearance and then the variant folder, along points (falling back to a strip of `width`), and variants with `far_elevated` switch to it on elevated spans only. Far models are tiled at actual size without width scaling, so the type folder is not searched. The strip stands in for a physical body, so `outline` paths, which have none, draw nothing at Far or in the citywide overview.
 
 ## Elevated and underground paths
 

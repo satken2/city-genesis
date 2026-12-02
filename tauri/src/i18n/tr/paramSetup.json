@@ -211,9 +211,9 @@
     "cityNameLabel": "Şehir adı",
     "insigniaLabel": "Arma ve şehir bayrağı",
     "languageLabel": "Şehrin dili",
-    "languageNote": "*Daha sonra değiştirilemez",
     "simulationDaysLabel": "Simülasyon gün sayısı",
     "simulationDaysNote": "*Daha sonra değiştirilemez",
+    "cheatModeTitle": "Hile modu",
     "skipConstruction": {
       "label": "İnşaat süresini ve maliyetini atla",
       "building": "Binalar",

@@ -106,8 +106,7 @@ public static class FarBuildingMeshBuilder
                 max = Vector2.Max(max, new Vector2(local.x, local.z));
             }
             // 整地した敷地の帯の内側へ収める既成建物は、詳細の形と同じだけ縮める。
-            BuildingMeshUtils.ResolveParcelContext(buildingData, out ParcelSummary parcel, out _);
-            Vector3 planScale = SiteGrading.PrebuiltScale(buildingData, parcel, footprint);
+            Vector3 planScale = SiteGrading.PrebuiltScale(buildingData, footprint);
             Vector2 middle = (min + max) * .5f, half = Vector2.Scale((max - min) * .5f, new Vector2(planScale.x, planScale.z));
             AddStretched(model, Rect.MinMaxRect(middle.x - half.x, middle.y - half.y, middle.x + half.x, middle.y + half.y),
                 Mathf.Max(1, buildingData.floors ?? 1) * floorHeight, rotation, Vector3.zero, parts);

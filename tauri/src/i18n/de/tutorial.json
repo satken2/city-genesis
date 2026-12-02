@@ -29,13 +29,11 @@
         "climateEffects_week": "Bei schwachem Sonnenschein sinkt die Leistung der Solarkraftwerke, bei schwachem Wind die der Windkraftanlagen. Auf die Landwirtschaft wirken sich auch Temperatur und Niederschlagsmenge aus. Ein Klick auf das Klimapanel zeigt, wie sich die Bedingungen dieser Woche auf die Produktionseffizienz der einzelnen Einrichtungen auswirken. Berücksichtigen Sie beim Ausbau der Einrichtungen, dass sich das Angebot mit den Jahreszeiten ändert.",
         "notifications": "Die Zahl an den „Benachrichtigungen“ gibt an, wie viele Warnungen und Hinweise Sie jetzt prüfen sollten. Eine rote Zahl und Blinken stehen für Probleme, die die Funktionen der Stadt beeinträchtigen und bald behoben werden sollten. Gelbe Zahlen sind Hinweise, etwa zur Vorbereitung auf Wachstum oder zu Problemen, deren Behebung Zeit braucht. Klicken Sie zuerst auf die Schaltfläche und prüfen Sie den Inhalt.",
         "notificationActions": "Nennt eine Benachrichtigung eine Einrichtung oder einen Stadtbezirk, können Sie die Zeile anklicken, um Näheres zu sehen. Gehen Sie gezielt die Ursache an: Ist zum Beispiel keine Stromleitung angeschlossen, schließen Sie eine an; fehlen einer Einrichtung Materialien, sorgen Sie dafür, dass sie diese beschaffen kann. Benachrichtigungen über anhaltende Probleme verschwinden, sobald die Ursache behoben ist. Prüfen Sie nach Ihren Maßnahmen die Ergebnisse des folgenden Monats.",
-        "epochClock": "Die Zahl links von „Start“ zeigt die Zeit, bis die nächste Runde automatisch beginnt. Bei 0:00 beginnt die nächste Runde genau so, als hätten Sie auf „Start“ geklickt. Die Stadt verändert sich nur, wenn eine Runde läuft; der Countdown ist also nur ein Richtwert für das Spieltempo. Klicken Sie auf die Zahl, um den Countdown anzuhalten; solange er angehalten ist, hat die Zahl einen gelben Rahmen. Das Anhalten wirkt sich in keiner Weise auf das Spiel aus – Runden beginnen dann nur noch, wenn Sie auf „Start“ klicken. Halten Sie ihn ruhig an, wenn Sie in Ruhe überlegen möchten. Im Tutorial ist der Countdown angehalten, und statt der Zahl wird „--:--“ angezeigt."
+        "epochClock": "Der Countdown zeigt die verbleibende Zeit, bis die nächste Runde automatisch beginnt. Diese Zeit ist nur ein Richtwert, und Sie können den Countdown jederzeit per Klick anhalten. Im Tutorial ist der Countdown angehalten."
       },
       "step3": {
         "title": "Mit der Anzeige Probleme aufspüren",
-        "open": "Am bloßen Erscheinungsbild der Stadt lassen sich Strommangel oder Verkehrsstaus nur schwer erkennen. Machen Sie mit der „Anzeige“ die gewünschten Informationen auf der Karte sichtbar. Klicken Sie im Cockpit auf „Anzeige“, um das Panel zu öffnen.",
-        "tabs": "Über die senkrecht angeordneten Reiter wählen Sie, was Sie untersuchen möchten, etwa Gebäude, Straßen, Grundstücke oder Stadtbezirke. Wenn sich Informationen überlagern und schwer lesbar sind, können Sie nicht benötigte Objekte auch ausblenden. Mit „Weiter“ erfahren Sie, wie die Anzeige verwendet wird.",
-        "modes": "Mit den Schaltflächen in jedem Reiter wählen Sie, nach welcher Information die Objekte eingefärbt werden. Suchen Sie nach überlasteten Straßen oder Gebäuden mit Problemen und nutzen Sie das als Anhaltspunkt für Gegenmaßnahmen. Objekte, die Sie genauer untersuchen möchten, können Sie in der 3D-Ansicht anklicken. Klicken Sie auf „Weiter“."
+        "description": "Am bloßen Erscheinungsbild der Stadt lassen sich Strommangel oder Verkehrsstaus nur schwer erkennen. Mit „Anzeige“ im Cockpit können Sie auswählen, was Sie untersuchen möchten – etwa Gebäude, Straßen, Grundstücke oder Stadtbezirke –, die Objekte nach gewünschten Informationen einfärben oder nicht benötigte Objekte ausblenden. Nutzen Sie sie, wenn Sie nach überlasteten Straßen oder Gebäuden mit Problemen suchen."
       },
       "step4": {
         "title": "Die Werkzeuge für den Städtebau kennenlernen",
@@ -390,29 +388,6 @@
         "title": "Güterzüge fahren lassen"
       }
     },
-    "highway": {
-      "title": "Eine Autobahn bauen",
-      "description": "Damit die Stadt wachsen kann, braucht sie einen neuen Verkehrsweg für Autos. Führen Sie die Autobahn auf einer Brücke über die örtliche Straße und verbinden Sie beide über Auf- und Abfahrten.",
-      "step1": {
-        "title": "Auf einer Hochstraße überqueren",
-        "open": "Überqueren Sie die normale Straße in der Mitte mit einer aufgeständerten Autobahn. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“ und wählen Sie unter „Autobahnen“ die „2-spurige Autobahn“.",
-        "start": "Klicken Sie mit der linken Maustaste in den hellblauen Kreis, um den Anfangspunkt der Autobahn zu setzen. Der Anfangspunkt rastet auf der Hochstraßenhöhe von 7 m ein.",
-        "end": "Klicken Sie mit der linken Maustaste in den gelben Kreis, um den Endpunkt zu setzen. Er rastet auf der gegenüberliegenden Seite der normalen Straße in derselben Höhe von 7 m ein.",
-        "confirm": "Klicken Sie im Baupanel auf „Bestätigen“, um zu speichern, und dann auf „Weiter“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen und die Autobahn sofort fertiggestellt."
-      },
-      "step2": {
-        "title": "Der Autobahn einen Namen geben",
-        "description": "Sie können Straßen benennen, um sie leichter zu verwalten. Ganz oben im Detailfenster der gebauten Autobahn steht als zugehörige Straße derzeit „Keine (namenloser Weg)“. Geben Sie ihr einen Namen Ihrer Wahl."
-      },
-      "step3": {
-        "title": "Eine Rampe bauen",
-        "description": "Bauen Sie eine Rampe, um die Autobahn an die normale Straße anzubinden. Wählen Sie als Straßentyp „Rampe“ und verbinden Sie eine sanft geschwungene Rampe von der gelben Markierung auf dem Bildschirm mit der Autobahn."
-      },
-      "step4": {
-        "title": "Die Anschlussstelle überprüfen",
-        "description": "Wenn Sie auf das bei der Rampe angezeigte „IC1“ klicken, öffnet sich das Detailfenster der Anschlussstelle. Vergewissern Sie sich, dass die normale Straße und die Autobahn miteinander verbunden sind."
-      }
-    },
     "mining": {
       "title": "Rohstoffe abbauen",
       "description": "Auf der Insel schlummern wertvolle Rohstoffe, doch es gibt keine Möglichkeit, sie abzutransportieren. Eröffnen Sie ein Bergwerk und bringen Sie das Erz per Güterzug zum Hafen, damit die Insel es verschiffen kann.",
@@ -500,7 +475,6 @@
       "controls": "Sie haben soeben Ihr Amt als Bürgermeister angetreten. Wir bitten Sie, eine Stadt zu schaffen, in der die Einwohner sicher und sorgenfrei leben können. In dieser Stadt gibt es noch keine Wohnungen für neue Einwohner und auch weder Strom noch Wasser, die für das tägliche Leben unverzichtbar sind. Verlängern Sie die Straße, legen Sie ein Wohngebiet an und versorgen Sie die neuen Häuser mit Strom und Wasser.",
       "scenario4": "Das Wohngebiet soll per Bahn mit den Arbeitsstätten verbunden werden, doch auf dem vorgesehenen Gelände stehen private Gebäude und ein öffentliches Krankenhaus. Kaufen Sie die Grundstücke und reißen Sie das Krankenhaus ab, um Platz für die Gleise zu schaffen. Führen Sie die Bahn auf einem Viadukt über die Straße und achten Sie auf Kurven und Steigungen. Sobald Bahnhöfe und Depot stehen, schließen Sie die Strecke ans Stromnetz an und nehmen den Betrieb auf.",
       "trade": "Eine örtliche Lebensmittelfabrik möchte ihre Produkte auch ins Ausland liefern und hat Sie um Unterstützung gebeten. Außerdem soll eine Route entstehen, über die die Stadt benötigte Waren aus dem Ausland beziehen kann. Verschiffen Sie die Lebensmittel der Fabrik über den Hafen. Was der Stadt fehlt, soll per Güterzug aus dem Nachbarland kommen.",
-      "highway": "Wenn die Stadt wächst, werden auch mehr Fahrzeuge Menschen und Güter transportieren. Damit sich nicht auch noch der Durchgangsverkehr auf den normalen Straßen ballt, sollte schon jetzt ein zusätzlicher Verkehrsweg vorbereitet werden. Führen Sie die Autobahn auf einer Brücke über die örtliche Straße und verbinden Sie beide über Auf- und Abfahrten.",
       "mining": "Auf dieser Insel schlummern wertvolle Rohstoffe. Doch es gibt keine Möglichkeit, sie vom Berg zum Hafen zu bringen, und so bleiben die kostbaren Rohstoffe für die Wirtschaft der Insel ungenutzt. Eröffnen Sie ein Bergwerk und bringen Sie das Erz per Güterzug zum Hafen, damit die Insel es verschiffen kann.",
       "tourism": "Die Inselbewohner wünschen sich, dass mehr Menschen die antiken Ruinen im Landesinneren besuchen. Doch es gibt weder einen Hafen noch Unterkünfte für Reisende und auch noch keine Buslinie vom Hafen in die Stadt. Bauen Sie ein Hotel bei den Ruinen und richten Sie eine Buslinie vom Passagierterminal dorthin ein. Sobald die Gäste eintreffen, schauen Sie sich die Fahrgastzahlen und den Umsatz des Restaurants bei den Ruinen an.",
       "heading": "Eine Bitte an den Bürgermeister",

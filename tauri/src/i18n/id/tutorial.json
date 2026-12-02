@@ -29,13 +29,11 @@
         "climateEffects_week": "Jika sinar matahari lemah, output pembangkit listrik tenaga surya turun; jika angin lemah, output pembangkit listrik tenaga angin turun. Suhu dan jumlah hujan juga memengaruhi pertanian. Tekan panel iklim untuk melihat pengaruh kondisi minggu ini terhadap efisiensi produksi setiap fasilitas. Bangun fasilitas dengan mempertimbangkan perubahan pasokan menurut musim.",
         "notifications": "Angka pada “Notifikasi” adalah jumlah peringatan dan perhatian yang sebaiknya Anda periksa sekarang. Angka merah dan tombol yang berkedip menandakan masalah yang mengganggu fungsi kota dan perlu segera ditangani. Angka kuning adalah perhatian, misalnya persiapan menghadapi pertumbuhan atau masalah yang butuh waktu untuk diperbaiki. Pertama, tekan tombolnya untuk memeriksa isinya.",
         "notificationActions": "Jika notifikasi menyebutkan fasilitas atau distrik tertentu, tekan barisnya untuk memeriksa detailnya. Tangani sesuai penyebabnya, misalnya menyambungkan saluran listrik yang belum terhubung, atau memastikan fasilitas yang kekurangan bahan dapat memperolehnya. Notifikasi masalah yang masih berlangsung akan hilang setelah penyebabnya teratasi. Setelah menanganinya, periksa hasilnya pada bulan berikutnya.",
-        "epochClock": "Angka di sebelah kiri “Mulai” adalah sisa waktu hingga giliran berikutnya dimulai otomatis. Saat mencapai 0:00, giliran berikutnya dimulai sama seperti saat Anda menekan “Mulai”. Kota hanya berubah ketika giliran berjalan, jadi hitung mundur ini hanyalah patokan tempo permainan. Tekan angka itu untuk menghentikan hitung mundur; selama berhenti, angka diberi bingkai kuning. Menghentikannya sama sekali tidak memengaruhi permainan: giliran hanya akan berjalan saat Anda menekan “Mulai”. Jangan ragu menghentikannya kapan pun Anda ingin berpikir dengan tenang. Selama tutorial, hitung mundur ini dihentikan dan “--:--” ditampilkan sebagai pengganti angka."
+        "epochClock": "Hitung mundur adalah sisa waktu hingga giliran berikutnya dimulai otomatis. Sisa waktu ini hanyalah patokan, dan Anda dapat menghentikannya kapan saja dengan mengkliknya. Selama tutorial, hitung mundur dihentikan."
       },
       "step3": {
         "title": "Ganti tampilan untuk mencari masalah",
-        "open": "Kekurangan listrik atau kemacetan lalu lintas sulit diketahui hanya dari penampakan kota. Gunakan “Tampilan” untuk memperlihatkan informasi yang ingin Anda ketahui di peta. Tekan “Tampilan” di kokpit untuk membuka panelnya.",
-        "tabs": "Dengan tab yang berjajar vertikal, Anda dapat memilih objek yang ingin diperiksa, seperti bangunan, jalan, kavling, atau distrik. Jika informasi saling bertumpuk dan sulit dilihat, Anda juga dapat menyembunyikan objek yang tidak diperlukan. Tekan “Berikutnya” untuk mempelajari cara menggunakan tampilan.",
-        "modes": "Dengan tombol di setiap tab, Anda dapat memilih informasi yang digunakan untuk mewarnai objek. Cari jalan yang macet atau bangunan yang bermasalah, lalu pikirkan langkah selanjutnya. Objek yang ingin diperiksa lebih lanjut dapat diklik di layar 3D. Tekan “Berikutnya”."
+        "description": "Kekurangan listrik atau kemacetan lalu lintas sulit diketahui hanya dari penampakan kota. Dengan “Tampilan” di kokpit, Anda dapat memilih objek yang ingin diperiksa seperti bangunan, jalan, kavling, atau distrik, mewarnainya di peta sesuai informasi yang diinginkan, atau menyembunyikan objek yang tidak diperlukan. Gunakan saat mencari jalan yang macet atau bangunan yang bermasalah."
       },
       "step4": {
         "title": "Kenali alat-alat pembangunan kota",
@@ -390,29 +388,6 @@
         "title": "Jalankan kereta barang"
       }
     },
-    "highway": {
-      "title": "Mari bangun jalan tol",
-      "description": "Sebagai persiapan menghadapi perkembangan kota, diperlukan jalan baru bagi kendaraan. Bangun jalan bebas hambatan di atas jalan setempat, lalu buat jalur masuk dan keluar yang menghubungkannya dengan kota.",
-      "step1": {
-        "title": "Melintas di atas dengan jalan layang",
-        "open": "Lintasi jalan biasa di tengah dengan jalan tol layang. Buka “Jalan, rel, dan infrastruktur” di panel ikon, lalu pilih “Jalan tol 2 jalur” dari “Jalan tol”.",
-        "start": "Klik kiri di dalam lingkaran biru muda untuk meletakkan titik awal jalan tol. Titik awal akan menempel pada posisi layang setinggi 7m.",
-        "end": "Klik kiri di dalam lingkaran kuning untuk meletakkan titik akhir. Titik ini akan menempel pada posisi dengan ketinggian yang sama, 7m, di seberang jalan biasa.",
-        "confirm": "Tekan “Konfirmasi” di panel pembangunan untuk menyimpan, lalu tekan tombol “Berikutnya”. Karena ini tutorial, durasi pembangunan dilewati dan jalan langsung selesai."
-      },
-      "step2": {
-        "title": "Beri nama jalan tol",
-        "description": "Anda dapat mengelola jalan dengan memberinya nama. Di bagian paling atas jendela detail jalan tol yang Anda buat, jalan tempat ruas ini tergabung saat ini masih “Tidak ada (jalan tanpa nama)”, jadi berikan nama sesuka Anda."
-      },
-      "step3": {
-        "title": "Buat jalan penghubung tol",
-        "description": "Mari buat jalan penghubung untuk tersambung ke jalan biasa. Pilih “Jalan penghubung tol” sebagai jenis jalan, lalu sambungkan jalan penghubung yang melengkung mulus dari posisi penanda kuning di layar ke jalan tol."
-      },
-      "step4": {
-        "title": "Periksa simpang susun",
-        "description": "Klik “IC1” yang ditampilkan di sekitar jalan penghubung untuk membuka panel detail simpang susun. Pastikan jalan biasa dan jalan tol telah tersambung."
-      }
-    },
     "mining": {
       "title": "Mari menambang sumber daya",
       "description": "Pulau ini menyimpan sumber daya berharga, tetapi belum ada cara untuk mengangkutnya keluar. Buka tambang di pegunungan dan angkut bijihnya dengan kereta barang ke pelabuhan agar pulau ini bisa mengekspornya.",
@@ -500,7 +475,6 @@
       "controls": "Sebagai wali kota yang baru menjabat, kami meminta Anda membangun kota tempat penduduk dapat hidup dengan tenang. Kota ini belum memiliki tempat tinggal untuk menyambut penduduk baru, juga belum ada listrik dan air bersih yang penting bagi kehidupan. Perpanjang jalan, siapkan kawasan perumahan, lalu alirkan listrik dan air ke rumah-rumah baru.",
       "scenario4": "Kami ingin menghubungkan kawasan permukiman dan tempat kerja dengan kereta api, tetapi di lokasi rencana ada bangunan swasta dan rumah sakit umum. Beli lahan dan bongkar rumah sakit untuk membuka jalur rel. Lintasi jalan dengan jalur layang, sambil memeriksa tikungan dan kemiringannya. Setelah stasiun dan depo siap, sambungkan listrik dan jalankan kereta.",
       "trade": "Pabrik makanan lokal meminta bantuan agar produknya juga bisa dijual ke luar negeri. Kota ini juga ingin menyiapkan sarana untuk mendatangkan barang yang dibutuhkan dari luar negeri. Ekspor makanan dari pabrik melalui pelabuhan. Datangkan barang yang masih dibutuhkan kota dengan kereta barang dari negara tetangga.",
-      "highway": "Jika kota ini berkembang, kendaraan yang mengangkut orang dan barang juga akan bertambah. Agar kendaraan yang sekadar melintasi kota tidak ikut menumpuk di jalan biasa, sebaiknya jalan alternatif disiapkan sejak sekarang. Bangun jalan bebas hambatan di atas jalan setempat, lalu buat jalur masuk dan keluar yang menghubungkannya dengan kota.",
       "mining": "Pulau ini menyimpan sumber daya berharga. Namun, belum ada cara untuk mengangkutnya dari gunung ke pelabuhan, sehingga sumber daya yang berharga itu belum dapat dimanfaatkan untuk industri pulau. Buka tambang di pegunungan dan angkut bijihnya dengan kereta barang ke pelabuhan agar pulau ini bisa mengekspornya.",
       "tourism": "Penduduk pulau berharap situs reruntuhan kuno di pedalaman dapat dilihat oleh lebih banyak orang. Namun, belum ada pelabuhan dan penginapan untuk menyambut wisatawan, dan belum ada rute bus dari pelabuhan ke kota. Bangun hotel di dekat reruntuhan dan buka rute bus ke sana dari terminal penumpang. Saat wisatawan tiba, periksa jumlah penumpang bus dan penjualan restoran di depan reruntuhan.",
       "heading": "Permohonan kepada Wali Kota",

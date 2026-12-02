@@ -211,9 +211,9 @@
     "cityNameLabel": "Nome della città",
     "insigniaLabel": "Stemma e bandiera cittadina",
     "languageLabel": "Lingua della città",
-    "languageNote": "*Non potrai cambiarla in seguito",
     "simulationDaysLabel": "Giorni di simulazione",
     "simulationDaysNote": "*Non potrai cambiarli in seguito",
+    "cheatModeTitle": "Modalità trucchi",
     "skipConstruction": {
       "label": "Salta tempi e costi di costruzione",
       "building": "Edifici",

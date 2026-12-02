@@ -29,13 +29,11 @@
         "climateEffects_week": "Bij weinig zon leveren zonneparken minder op, bij weinig wind de windturbines. Ook temperatuur en regenval beïnvloeden de landbouw. Klik op het klimaatpaneel om te zien welk effect de omstandigheden van deze week hebben op de productiviteit van elke voorziening. Houd bij het plannen van voorzieningen rekening met het aanbod dat per seizoen verandert.",
         "notifications": "Het getal bij “Meldingen” is het aantal waarschuwingen en aandachtspunten dat je nu even moet bekijken. Een rood getal en een knipperende knop betekenen dat de stad ergens niet goed functioneert en dat je er snel iets aan moet doen. Gele getallen zijn aandachtspunten, zoals voorbereidingen op groei of problemen die tijd nodig hebben om op te lossen. Klik eerst op de knop om ze te lezen.",
         "notificationActions": "Noemt een melding een voorziening of wijk, klik dan op die regel om ernaar te kijken. Pak de oorzaak aan: sluit een ontbrekende hoogspanningsleiding aan, of zorg dat een voorziening met een tekort aan grondstoffen kan inkopen. Meldingen over aanhoudende problemen verdwijnen zodra de oorzaak is weggenomen. Bekijk na je ingreep de resultaten van de volgende maand.",
-        "epochClock": "Het getal links van “Starten” is de tijd tot de volgende beurt vanzelf begint. Bij 0:00 begint de volgende beurt precies alsof je op “Starten” had geklikt. De stad verandert alleen tijdens een beurt, dus deze aftelling is alleen een richtlijn voor het speltempo. Klik op het getal om de aftelling stil te zetten; zolang die stilstaat, staat er een gele rand om het getal. Stilzetten heeft geen enkele invloed op het spel: beurten beginnen dan alleen nog als je op “Starten” klikt. Zet de aftelling gerust stil als je rustig wilt nadenken. Tijdens de tutorial staat de aftelling stil en zie je “--:--” in plaats van het getal."
+        "epochClock": "De aftelling toont de resterende tijd tot de volgende beurt automatisch begint. Deze tijd is slechts een richtlijn en je kunt de aftelling op elk moment stilzetten door erop te klikken. Tijdens de tutorial staat de aftelling stil."
       },
       "step3": {
         "title": "Wissel van weergave om problemen te vinden",
-        "open": "Een stroomtekort of verkeersopstopping zie je niet altijd aan het uiterlijk van de stad. Met “Weergave” maak je de informatie die je zoekt zichtbaar op de kaart. Klik in de cockpit op “Weergave” om het paneel te openen.",
-        "tabs": "Met de verticale tabbladen kies je wat je wilt bekijken: gebouwen, wegen, percelen, wijken en meer. Wordt het beeld onoverzichtelijk door overlappende informatie, dan kun je objecten die je niet nodig hebt verbergen. Klik op “Volgende” om te zien hoe de weergave werkt.",
-        "modes": "Met de knoppen in elk tabblad kies je naar welke informatie de objecten gekleurd worden. Zoek drukke wegen of gebouwen met problemen en gebruik dat als aanknopingspunt voor je aanpak. Klik in de 3D-weergave op een object om het nader te bekijken. Klik op “Volgende”."
+        "description": "Een stroomtekort of verkeersopstopping zie je niet altijd aan het uiterlijk van de stad. Met “Weergave” in de cockpit kies je wat je wilt bekijken — zoals gebouwen, wegen, percelen of wijken — kleur je ze op de kaart naar de informatie die je zoekt, of verberg je objecten die je niet nodig hebt. Gebruik dit wanneer je drukke wegen of gebouwen met problemen zoekt."
       },
       "step4": {
         "title": "Leer je gereedschap kennen",
@@ -390,29 +388,6 @@
         "title": "Goederentreinen laten rijden"
       }
     },
-    "highway": {
-      "title": "Leg een snelweg aan",
-      "description": "Nu de stad groeit, is er een nieuwe route voor auto’s nodig. Leid de snelweg over de lokale weg en verbind ze met op- en afritten, zodat automobilisten de stad kunnen bereiken.",
-      "step1": {
-        "title": "Verhoogd kruisen",
-        "open": "Kruis de gewone weg in het midden met een verhoogde snelweg. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel en kies bij “Snelwegen” de “2-strookssnelweg”.",
-        "start": "Klik met links in de lichtblauwe cirkel om het beginpunt van de snelweg te plaatsen. Het beginpunt springt naar een viaduct op 7 m hoogte.",
-        "end": "Klik met links in de gele cirkel om het eindpunt te plaatsen. Het springt naar dezelfde hoogte van 7 m aan de overkant van de gewone weg.",
-        "confirm": "Klik in het bouwpaneel op “Bevestigen” om op te slaan en klik daarna op “Volgende”. Omdat dit een tutorial is, wordt de bouwtijd overgeslagen en is de snelweg meteen klaar."
-      },
-      "step2": {
-        "title": "De snelweg een naam geven",
-        "description": "Je kunt wegen een naam geven om ze te beheren. Bovenaan het detailvenster van je nieuwe snelweg staat bij de weg waartoe hij hoort nu “Geen (naamloze weg)”. Geef hem een naam naar keuze."
-      },
-      "step3": {
-        "title": "Een op-/afrit bouwen",
-        "description": "Bouw een op-/afrit om de snelweg op de gewone weg aan te sluiten. Kies als wegtype “Op-/afrit” en verbind vanaf de gele markering een vloeiend gebogen op-/afrit met de snelweg."
-      },
-      "step4": {
-        "title": "Het knooppunt bekijken",
-        "description": "Klik op “IC1” bij de op-/afrit om het detailpaneel van het knooppunt te openen. Controleer dat de gewone weg en de snelweg met elkaar verbonden zijn."
-      }
-    },
     "mining": {
       "title": "Win grondstoffen",
       "description": "Onder het eiland liggen waardevolle grondstoffen, maar er is geen manier om ze af te voeren. Open een mijn in de bergen en breng het erts per goederentrein naar de haven, zodat het eiland het kan exporteren.",
@@ -500,7 +475,6 @@
       "controls": "Welkom, nieuwe burgemeester! We vragen je een stad te bouwen waar inwoners veilig en zorgeloos kunnen wonen. Deze stad heeft nog geen woningen voor nieuwe inwoners, en ook geen elektriciteit of drinkwater, die onmisbaar zijn om te leven. Trek de weg door, leg een woonwijk aan en sluit de nieuwe huizen aan op water en elektriciteit.",
       "scenario4": "We willen de woonwijk en de werkplekken per spoor verbinden, maar op het geplande tracé staan particuliere gebouwen en een openbaar ziekenhuis. Koop de grond aan en sloop het ziekenhuis om ruimte te maken voor het spoor. Steek de weg over met een viaduct en let op de bochten en hellingen. Zodra de stations en het depot klaar zijn, sluit je het spoor aan op het stroomnet en kunnen de treinen gaan rijden.",
       "trade": "Een plaatselijke voedselfabriek wil haar producten ook in het buitenland verkopen. En de stad wil een manier om goederen die ze nodig heeft uit het buitenland te halen. Verscheep de producten van de voedselfabriek via de haven en haal de goederen die de stad nodig heeft per goederentrein uit het buurland.",
-      "highway": "Als de stad groeit, komen er ook meer auto’s die mensen en goederen vervoeren. Om te voorkomen dat zelfs het doorgaande verkeer zich op de gewone wegen ophoopt, wil de stad nu alvast een andere route klaarzetten. Leid de snelweg over de lokale weg en verbind ze met op- en afritten, zodat automobilisten de stad kunnen bereiken.",
       "mining": "Onder dit eiland liggen waardevolle grondstoffen. Maar er is geen manier om ze van de berg naar de haven te brengen, dus de industrie op het eiland heeft er niets aan. Open een mijn in de bergen en breng het erts per goederentrein naar de haven, zodat het eiland het kan exporteren.",
       "tourism": "De eilanders willen dat meer mensen hun oude ruïnes in het binnenland komen bekijken. Maar er is geen haven en geen onderdak voor bezoekers, en ook nog geen buslijn van de haven naar de stad. Bouw een hotel bij de ruïnes en laat er vanaf de passagiersterminal een bus naartoe rijden. Kijk zodra de toeristen aankomen hoeveel mensen de bus nemen en wat de omzet is van het restaurant bij de ruïnes.",
       "heading": "Een verzoek aan de burgemeester",

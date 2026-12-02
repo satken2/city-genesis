@@ -7,6 +7,7 @@ using UnityEngine;
 /// Width/height stay actual size. Map vertices onto points with local X horizontal-right and Y vertical,
 /// keeping posts/towers upright while road surfaces follow grade. Section-boundary vertices coincide, preventing seams.
 /// Model origin lies on the rendered centerline (ground for base_height paths); author distant models around that origin.
+/// Elevated spans tile `far_elevated` when the variant has it, as detailed paths switch to `body_elevated`; otherwise they tile `far`.
 /// Variants without distant models tile plates of the path's width using the same rules.
 /// Plates stand in for a physical body, so paths without one (model_type="outline", such as ferry lanes) draw nothing at a distance.
 /// Elevated spans of those plates use the `body_elevated` material when the variant has that part, as detailed tracks do.
@@ -210,11 +211,22 @@ public static class PathFarModel
             return cached;
         }
         string folder = PathParts.Folder(variant, appearance);
-        GameObject prefab = ModelManager.Instance != null ? ModelManager.Instance.GetModel($"{folder}/far", true) : null;
-        // Distant models cover elevated spans too; only plates take the elevated part's material.
-        Material elevatedMaterial = elevated && prefab == null ? ElevatedBodyMaterial(folder) : null;
-        Tile tile = elevated && elevatedMaterial == null ? GetTile(variant, appearance, width, false)
-            : prefab != null ? ModelTile(prefab) : PlateTile(variant, appearance, width, elevatedMaterial);
+        Tile tile;
+        if (!elevated)
+        {
+            GameObject prefab = FarPrefab(folder, "far");
+            tile = prefab != null ? ModelTile(prefab) : PlateTile(variant, appearance, width, null);
+        }
+        else if (FarPrefab(folder, "far_elevated") is GameObject elevatedPrefab)
+        {
+            tile = ModelTile(elevatedPrefab);
+        }
+        else
+        {
+            // Without far_elevated, elevated spans draw as ground spans; only plates take the elevated part's material.
+            Material elevatedMaterial = FarPrefab(folder, "far") == null ? ElevatedBodyMaterial(folder) : null;
+            tile = elevatedMaterial != null ? PlateTile(variant, appearance, width, elevatedMaterial) : GetTile(variant, appearance, width, false);
+        }
         // Caching results before models/masters are ready would leave that variant permanently absent in distant rendering.
         if (ModelManager.Instance != null && MasterDataStore.Instance != null && MasterDataStore.Instance.IsInitialized)
         {
@@ -222,6 +234,9 @@ public static class PathFarModel
         }
         return tile;
     }
+
+    private static GameObject FarPrefab(string folder, string part)
+        => ModelManager.Instance != null ? ModelManager.Instance.GetModel($"{folder}/{part}", true) : null;
 
     /// <summary>Material of the folder's `body_elevated`, which detailed tracks lay above terrain. Null without that part.</summary>
     private static Material ElevatedBodyMaterial(string folder)

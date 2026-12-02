@@ -211,9 +211,9 @@
     "cityNameLabel": "Nazwa miasta",
     "insigniaLabel": "Herb i flaga miasta",
     "languageLabel": "Język miasta",
-    "languageNote": "*Nie można zmienić później",
     "simulationDaysLabel": "Liczba dni symulacji",
     "simulationDaysNote": "*Nie można zmienić później",
+    "cheatModeTitle": "Tryb oszustw",
     "skipConstruction": {
       "label": "Pominięcie czasu i kosztów budowy",
       "building": "Budynki",

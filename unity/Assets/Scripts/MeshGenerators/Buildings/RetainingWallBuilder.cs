@@ -22,17 +22,18 @@ public static class RetainingWallBuilder
     {
         Vector2[] parcel = BuildingMeshUtils.ResolveParcelContext(data, out ParcelSummary summary, out Vector3 center);
         if (parcel == null || parcel.Length < 3 || !SiteGrading.Grades(data, summary)) return;
-        jobs.Add((meshes, materials, temporary) => Append(parcel, center, meshes, materials, temporary));
+        float strip = SiteGrading.StripWidth(summary);
+        jobs.Add((meshes, materials, temporary) => Append(parcel, strip, center, meshes, materials, temporary));
     }
 
-    static void Append(Vector2[] parcel, Vector3 center, List<CombineInstance> meshes, List<Material> materials, List<Mesh> temporary)
+    static void Append(Vector2[] parcel, float strip, Vector3 center, List<CombineInstance> meshes, List<Material> materials, List<Mesh> temporary)
     {
         if (material == null) material = AssetPackStore.LoadNamedMaterial("RETAINING_WALL");
         if (material == null) return;
 
         // 縁に沿う帯を、辺ごとの四角形で覆う(角では重なる)。
         float signedArea = PolygonUtils.SignedArea(parcel);
-        float depth = (SiteGrading.StripWidth(Mathf.Abs(signedArea)) + Reach) * Mathf.Sign(signedArea);
+        float depth = (strip + Reach) * Mathf.Sign(signedArea);
         var points = new List<Vector2>(parcel.Length * 4);
         var triangles = new List<int>(parcel.Length * 6);
         float Ground(Vector2 point) => Utils.GetGroundHeight(new Vector3(center.x + point.x, 1000f, center.z + point.y));

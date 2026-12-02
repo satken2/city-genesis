@@ -61,7 +61,7 @@ public class MashupBuildingMeshBuilder : IBuildingMeshGenerator
 
         // Parcel polygon (local XZ relative to center_point) and placement-reference world coordinates (terrain elevation at center).
         Vector2[] fenceFootprint = BuildingMeshUtils.ResolveParcelContext(
-            buildingData, out _, out Vector3 centerPointWorld);
+            buildingData, out ParcelSummary parcel, out Vector3 centerPointWorld);
 
         // --- Stack sub-buildings ---
         // maxTopY is the highest rendered sub-building top (local Y), used for collider height.
@@ -84,6 +84,9 @@ public class MashupBuildingMeshBuilder : IBuildingMeshGenerator
         // --- Site decorations (fences/ground panels) ---
         // Shared with modular/prebuilt buildings. Pass null for tilePolygon to omit tiles.
         // Buildings rest at center terrain elevation; make decorations terrain-following in ultra-near mode (isDynamic).
+        // On a graded site they stand on the flat ground instead.
+        Vector2[] flatGround = SiteGrading.Flat(buildingData, parcel, fenceFootprint, centerPointWorld);
+        if (flatGround != null) fenceFootprint = flatGround;
         Vector2[] footprint = (buildingData.polygonArray != null && buildingData.polygonArray.Length >= 3)
             ? BuildingMeshUtils.GetFootprint(buildingData)
             : null;
@@ -93,7 +96,7 @@ public class MashupBuildingMeshBuilder : IBuildingMeshGenerator
             glbPrefix, 0,
             fenceFootprint, null, sitePolygon,
             floorMaterial,
-            centerPointWorld, deformToTerrain: isDynamic,
+            centerPointWorld, deformToTerrain: isDynamic && flatGround == null,
             combineInstances, materials, temporaryMeshes, frontFootprint: footprint);
 
         if (combineInstances.Count == 0 && !BuildingExteriorRenderer.HasCapturedWork)

@@ -95,8 +95,7 @@ public static class BuildingRoadAccess
         Quaternion rotation = PrebuiltRotation(footprint);
         result = ReadModel(model, rotation);
         // 整地した敷地の帯の内側へ収める既成建物は、間口の目印も建物と同じだけ中心へ寄せる。
-        BuildingMeshUtils.ResolveParcelContext(data, out GeneratedModels.ParcelSummary parcel, out _);
-        Vector3 planScale = SiteGrading.PrebuiltScale(data, parcel, footprint);
+        Vector3 planScale = SiteGrading.PrebuiltScale(data, footprint);
         if (planScale != Vector3.one)
         {
             Quaternion inverse = Quaternion.Inverse(rotation);

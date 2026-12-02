@@ -521,6 +521,7 @@ export function NewGameWindow({
   const fixedOptions = new Set<ScenarioStartOption>(confirmSelection?.fixedOptions ?? []);
   const extraOptions = confirmScenario ? EXTRA_START_OPTIONS.filter(({ key }) => !fixedOptions.has(key)) : [];
   const assistOptions = confirmScenario ? ASSIST_OPTIONS.filter(({ key }) => !fixedOptions.has(key)) : [];
+  const hasSelectedAssist = assistOptions.some(({ key }) => assists[key].length > 0);
   const toggleAssist = (key: AssistOption, value: string, checked: boolean) => setAssists({
     ...assists,
     [key]: ASSIST_OPTIONS.find(option => option.key === key)!.values
@@ -714,7 +715,6 @@ export function NewGameWindow({
                         ))}
                       </select>
                     </div>
-                    <span className="new-game-confirm-note">{t("newGame.languageNote")}</span>
                     {confirmScenario && language !== confirmScenario.language && (
                       <span className="new-game-confirm-note new-game-confirm-relocalize">
                         {t("newGame.relocalizeNote", {
@@ -745,27 +745,6 @@ export function NewGameWindow({
                     </div>
                   </div>
                 ))}
-                {assistOptions.map(({ key, values, labelKey }) => (
-                  <div className="new-game-confirm-field" key={key} data-option={key}>
-                    <span className="new-game-confirm-label">{t(`${labelKey}.label`)}</span>
-                    <div className="new-game-confirm-checks">
-                      {values.map((value) => (
-                        <label key={value}>
-                          <input
-                            type="checkbox"
-                            checked={assists[key].includes(value)}
-                            onChange={(e) => toggleAssist(key, value, e.target.checked)}
-                            disabled={busy}
-                          />
-                          {t(`${labelKey}.${value}`)}
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-                {assistOptions.length > 0 && (
-                  <span className="new-game-confirm-note">{t("newGame.assistNote")}</span>
-                )}
                 {confirmScenario && (
                   <div className="new-game-confirm-field" data-option="asset_pack">
                     <label className="new-game-confirm-label">{t("assetPack.label")}</label>
@@ -784,6 +763,32 @@ export function NewGameWindow({
                       </select>
                     </div>
                   </div>
+                )}
+                {assistOptions.length > 0 && (
+                  <fieldset className="new-game-confirm-cheat">
+                    <legend className="new-game-confirm-cheat-title">{t("newGame.cheatModeTitle")}</legend>
+                    {assistOptions.map(({ key, values, labelKey }) => (
+                      <div className="new-game-confirm-field" key={key} data-option={key}>
+                        <span className="new-game-confirm-label">{t(`${labelKey}.label`)}</span>
+                        <div className="new-game-confirm-checks">
+                          {values.map((value) => (
+                            <label key={value}>
+                              <input
+                                type="checkbox"
+                                checked={assists[key].includes(value)}
+                                onChange={(e) => toggleAssist(key, value, e.target.checked)}
+                                disabled={busy}
+                              />
+                              {t(`${labelKey}.${value}`)}
+                            </label>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                    <span className={`new-game-confirm-note${hasSelectedAssist ? " new-game-confirm-note--danger" : ""}`}>
+                      {t("newGame.assistNote")}
+                    </span>
+                  </fieldset>
                 )}
               </div>
             )}
