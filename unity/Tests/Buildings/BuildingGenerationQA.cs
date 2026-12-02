@@ -138,7 +138,7 @@ public static class BuildingGenerationQA
         try
         {
             builder.GetMethod("GenerateScaffoldSegments").Invoke(null, new object[] {
-                polygon, wall, wallMaterials, corner, cornerMaterials, null, null, null, null, 3f, 12, actual, actualMaterials, actualOwned
+                polygon, wall, wallMaterials, corner, cornerMaterials, null, null, null, null, 3f, 0, 12, actual, actualMaterials, actualOwned
             });
             for (int floor = 0; floor < 12; floor++)
             for (int i = 0; i < polygon.Length; i++)

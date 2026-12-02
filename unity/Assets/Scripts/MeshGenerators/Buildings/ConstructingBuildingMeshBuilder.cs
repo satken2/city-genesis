@@ -7,33 +7,31 @@ using GeneratedModels;
 /// BuildingMeshBuilder.Generate dispatches here by status before any model_type handling,
 /// regardless of model_type (never generates the completed mesh).
 ///
-/// Construction and demolition share composition and stacking logic; only parts, machinery types, what stands on the top, and
-/// whether scaffolding grows or shrinks with progress differ. These differences are encapsulated in
-/// <see cref="ConstructionSiteProfile"/> (passed to the constructor), allowing one builder to serve both states.
+/// Construction and demolition share the dirt, scaffolding rings, and site top; parts, machinery, and what stands on the top
+/// are encapsulated in <see cref="ConstructionSiteProfile"/> (passed to the constructor), allowing one builder to serve both states.
 ///
-/// Output:
-/// - Site dirt: a ground panel covering the entire site (parcel polygon, or footprint if unavailable), drawn by the same rule as
-///   site ground panels (ModularBodyBuilder.AppendGroundPanel: terrain-following, deferred low-priority work).
-///   Material: Resources/ConstructionDirt (falls back to ConstructionMaterial → BuildingMaterial if missing).
-/// - Foundation: the same Y-extruded footprint base as completed buildings (BuildingMeshBuilder.GenerateFoundationMesh),
-///   using dirt material. Only for model_type values supporting slopes (IsApplicableModelType).
-/// - Scaffolding rings: place profile scaffold wall/corner parts around the footprint
-///   with fence-style logic to make a one-floor ring, then stack vertically for the number of floors matching progress
-///   (builtFloors; increases during construction and decreases to the remaining fraction during demolition).
-///   The profile's top parts add one actual-size ring above them (the open lift erected ahead of the structure).
-/// - Site top: a footprint-shaped panel at the last built floor's ceiling (construction), or at the slab of the floor being
-///   broken, one floor below the scaffolding top (demolition; the ground on the last floor).
-///   Construction erects the profile's frame parts on it: columns on a grid along the footprint's longest edge, beams between
-///   neighboring columns, at actual size, so the frame rises above the scaffolding.
-///   Demolition covers it with that floor's debris (CollapsedBuildingMeshBuilder, confined to the footprint).
-/// - Ground parts: scatter the profile's standard part series (machinery, materials) over the parcel outside the scaffolding,
-///   by the same rule as a building's scatter parts (ModularBodyBuilder.GenerateCommonScatter). Only sites with scaffolding.
-/// - Machinery: selected by profile MachineKind.
-///   StackedCrane (construction): stack crane-base / crane-mid / crane-top vertically using prebuilt rules.
-///     Scale base/mid in Y to floor height; top stays actual size. Only buildings meeting MachineMinFloors.
-///   RoofVehicle (demolition): place one actual-size excavator on the debris (top-down demolition, no floor-count gate).
-/// - Huts (MODEL_HUTS): the share of the completed plan's huts matching progress, with the lanes, on the dirt
-///   (OpenSpaceBuildingMeshBuilder.BuildStanding). Built in the plan's order, demolished in reverse.
+/// Every site: a dirt ground panel over the whole site (parcel polygon, or footprint if unavailable), drawn by the same rule as
+/// site ground panels (ModularBodyBuilder.AppendGroundPanel), and, for model_type values supporting slopes, the footprint's
+/// foundation (dirt until the building's own body stands on its concrete one).
+///
+/// Construction draws what <see cref="ConstructionSiteStage.Construction"/> stands at the progress, by the site's kind:
+/// - Earthworks (every kind's first stage; to the end for <see cref="SiteKind.Earthwork"/>): the profile's earthwork machines
+///   scattered over the whole site, the footprint included.
+/// - <see cref="SiteKind.Building"/> / <see cref="SiteKind.Tower"/>: bottom to top, the finished floors of the building's own body
+///   (ModularBuildingMeshBuilder.GenerateShell; the whole body with its roof once all floors are finished), scaffolding rings
+///   around the floors above them with one actual-size ring on top, the top closed by a footprint-shaped panel, and the steel frame
+///   on it (one level per frame floor at the floor height; the parts keep their actual height). Cranes stand on that top.
+///   Machinery and materials are scattered over the parcel outside the scaffolding.
+/// - <see cref="SiteKind.Facility"/>: the share of the completed plan's units (OpenSpaceBuildingMeshBuilder.BuildStanding) or wings
+///   (MashupBuildingMeshBuilder.AppendStanding) matching progress, the earthwork machines on the ground they leave open, and
+///   tower cranes standing from the ground. Ports and depots have no units and keep the machines and cranes only.
+/// - <see cref="SiteKind.Prebuilt"/>: the building's own under-construction model with machinery around it; without the model,
+///   earthworks to the end.
+///
+/// Demolition keeps scaffolding around the floors still standing (at least one), the slab of the floor being broken one floor
+/// below the scaffolding top covered with its debris (CollapsedBuildingMeshBuilder, confined to the footprint), and an excavator
+/// on it. Only where the footprint is one building's outline; other sites are dirt only, and a cluster of huts
+/// keeps the huts not yet taken down.
 ///
 /// Part fallbacks: a{variant} → b{bd_type} (existing prefix resolution) → standard parts.
 /// Models/Buildings/common/（BuildingMeshUtils.GetPartWithCommonFallback）。
@@ -42,12 +40,9 @@ using GeneratedModels;
 /// (skip scaffolding/machinery; render dirt with fallback materials).
 ///
 /// Progress uses API construction_progress (= percentage of procured construction volume, calculated by the server).
-/// The backend bumps version when progress increases, so each epoch's incremental load
-/// reruns this builder, extending scaffolding/machinery (lowering them during demolition).
+/// The backend bumps version when progress increases, so each epoch's incremental load reruns this builder.
 ///
 /// Known simplifications:
-/// - MODEL_MODULAR_GROUND (fields/gardens), MODEL_PORT (quays), MODEL_RAIL_YARD (depots), and sites drawn from a placement plan
-///   (BuildingMeshBuilder.UsesPlacementPlan: open spaces, facilities) have site dirt only (no scaffolding/machinery).
 /// - MODEL_PORT sites include coastline, so dirt may be rendered above sea level.
 /// </summary>
 public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
@@ -60,9 +55,34 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
 
     private const int MAX_FRAME_BAYS = 12;       // Wide sites stretch the beams instead of multiplying columns (bounds vertices per site).
     private const float DEBRIS_STOREY_MAX = 4f;  // Tallest storey (m) counted as floor debris; a prebuilt building's single floor is its whole height.
+    private const string FAR_SUFFIX = "_far";    // Suffix of the crane parts' distant models.
     private static readonly StageMarker combineMarker = new StageMarker("Building.Site.Combine");
 
     private readonly ConstructionSiteProfile profile;
+
+    /// <summary>What one generation adds to: the combine lists, and the crane tops left out of them for animation (null combines them).</summary>
+    private sealed class Site
+    {
+        public readonly List<CombineInstance> Instances = new List<CombineInstance>();
+        public readonly List<Material> Materials = new List<Material>();
+        public readonly List<Mesh> Temporary = new List<Mesh>();
+        public List<ConstructionCraneAnimator.Placement> CraneTops;
+        /// <summary>Suffix of crane part names (<see cref="FAR_SUFFIX"/> for the distant mesh).</summary>
+        public string CraneSuffix = "";
+        /// <summary>Highest thing standing (local Y), for the collider.</summary>
+        public float Top;
+
+        public void Append(BuildingMeshResult result)
+        {
+            if (result?.Mesh == null) return;
+            Temporary.Add(result.Mesh);
+            for (int subIndex = 0; subIndex < result.Mesh.subMeshCount; subIndex++)
+            {
+                Instances.Add(new CombineInstance { mesh = result.Mesh, subMeshIndex = subIndex, transform = Matrix4x4.identity });
+                Materials.Add(result.Materials != null && subIndex < result.Materials.Length ? result.Materials[subIndex] : null);
+            }
+        }
+    }
 
     /// <summary>
     /// Shared construction/demolition builder. profile selects parts and machinery type.
@@ -108,109 +128,95 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
             return new BuildingMeshResult(new Mesh(), null);
         }
 
-        // Progress % → standing floors. Show at least one level at 0% or null (unprocured), making a started site visible.
         int floors = Mathf.Max(1, buildingData.floors ?? 1);
         float floorHeight = BuildingMeshUtils.GetFloorHeight(buildingData);
-        float progressPercent = GeneratedModelUtils.ToFloat(buildingData.construction_progress);
-        float progress01 = Mathf.Clamp01(progressPercent / 100f);
-        float standing01 = profile.ShrinksWithProgress ? 1f - progress01 : progress01;
-        int builtFloors = Mathf.Clamp(Mathf.CeilToInt(standing01 * floors), 1, floors);
+        float progress01 = Mathf.Clamp01(GeneratedModelUtils.ToFloat(buildingData.construction_progress) / 100f);
+        ConstructionSiteStage stage = ResolveStage(modelType, floors, progress01);
 
-        List<CombineInstance> combineInstances = new List<CombineInstance>();
-        List<Material> allMaterials = new List<Material>();
-        List<Mesh> temporaryMeshes = new List<Mesh>();
-        ConstructionCraneAnimator.Placement craneTop = null;
-
+        var site = new Site { CraneTops = animateCrane ? new List<ConstructionCraneAnimator.Placement>() : null };
         Material dirtMaterial = BuildingMeshBuilder.GetConstructionDirtMaterial();
 
         // --- 1. Site dirt ---
         ModularBodyBuilder.AppendGroundPanel(dirtPolygon, dirtMaterial, centerPointWorld, isDynamic,
-            combineInstances, allMaterials, temporaryMeshes);
+            site.Instances, site.Materials, site.Temporary);
 
-        // --- 2. Foundation (slope base). Same footprint extrusion as completed buildings, with dirt material ---
+        // --- 2. What stands on it ---
+        Mesh standingCollider = null;
+        bool hasBody = false;
+        if (profile.ShrinksWithProgress)
+        {
+            // Only where the footprint is one building's outline. Ground assets (fields/gardens), quays, depots, and sites drawn from
+            // a placement plan are dirt only, except a cluster of huts, which comes down hut by hut.
+            if (footprint != null && modelType == Constants.MODEL_HUTS)
+            {
+                BuildingMeshResult huts = OpenSpaceBuildingMeshBuilder.BuildStanding(buildingData, modelType, 1f - progress01, centerPointWorld);
+                site.Append(huts);
+                standingCollider = huts?.ColliderMesh;
+            }
+            else if (footprint != null && modelType != Constants.MODEL_MODULAR_GROUND && modelType != Constants.MODEL_PORT
+                && modelType != Constants.MODEL_RAIL_YARD && !BuildingMeshBuilder.UsesPlacementPlan(modelType))
+            {
+                AddStructure(buildingData, stage, footprint, parcelFootprint, floors, floorHeight, centerPointWorld, isDynamic, site);
+            }
+        }
+        else if (footprint != null)
+        {
+            if (stage.Groundwork)
+            {
+                AddEarthworks(buildingData, footprint, dirtPolygon, null, centerPointWorld, isDynamic, site);
+            }
+            else if (stage.Kind == SiteKind.Facility)
+            {
+                standingCollider = AddFacility(buildingData, modelType, stage, footprint, dirtPolygon, centerPointWorld, isDynamic, site);
+            }
+            else if (stage.Kind == SiteKind.Prebuilt)
+            {
+                site.Top = PreBuiltBuildingMeshBuilder.AppendSiteModel(buildingData, profile.PrebuiltSitePart, footprint,
+                    site.Instances, site.Materials, site.Temporary);
+                if (site.Top > 0f)
+                {
+                    ModularBodyBuilder.GenerateCommonScatter(profile.GroundPartSeries, parcelFootprint, footprint, false, null,
+                        buildingData.visual_variant2, centerPointWorld, isDynamic, site.Instances, site.Materials, site.Temporary);
+                }
+                else
+                {
+                    AddEarthworks(buildingData, footprint, dirtPolygon, null, centerPointWorld, isDynamic, site);
+                }
+            }
+            else
+            {
+                if (stage.FinishedFloors > 0)
+                {
+                    BuildingMeshResult shell = ModularBuildingMeshBuilder.GenerateShell(buildingData, stage.FinishedFloors);
+                    site.Append(shell);
+                    if (shell?.ColliderMesh != null) Object.Destroy(shell.ColliderMesh);
+                    hasBody = shell != null;
+                }
+                AddStructure(buildingData, stage, footprint, parcelFootprint, floors, floorHeight, centerPointWorld, isDynamic, site);
+            }
+        }
+
+        // --- 3. Foundation (slope base). Same footprint extrusion as completed buildings, with dirt material ---
         // model_type values without completed foundations (GROUND / PORT / PREBUILT) also omit them during construction
         // (so foundation presence stays consistent when construction completes).
-        if (footprint != null && BuildingMeshBuilder.IsApplicableModelType(modelType))
+        if (!hasBody && footprint != null && BuildingMeshBuilder.IsApplicableModelType(modelType))
         {
             Mesh foundationMesh = BuildingMeshBuilder.GenerateFoundationMesh(footprint, centerPointWorld);
             if (foundationMesh != null)
             {
-                combineInstances.Add(new CombineInstance { mesh = foundationMesh, subMeshIndex = 0, transform = Matrix4x4.identity });
-                allMaterials.Add(dirtMaterial);
-                temporaryMeshes.Add(foundationMesh);
+                site.Instances.Add(new CombineInstance { mesh = foundationMesh, subMeshIndex = 0, transform = Matrix4x4.identity });
+                site.Materials.Add(dirtMaterial);
+                site.Temporary.Add(foundationMesh);
             }
         }
 
-        // --- 3. Scaffolding rings and crane ---
-        // Only where the footprint is one building's outline. Ground assets (fields/gardens), quays, depots, and sites drawn from
-        // a placement plan have no scaffolding/crane (dirt-only site).
-        bool wantsStructures = footprint != null
-            && modelType != Constants.MODEL_MODULAR_GROUND
-            && modelType != Constants.MODEL_PORT
-            && modelType != Constants.MODEL_RAIL_YARD
-            && !BuildingMeshBuilder.UsesPlacementPlan(modelType);
-
-        // A cluster of huts goes up and comes down hut by hut: the standing share of the completed plan's huts stands on the dirt.
-        BuildingMeshResult standingHuts = footprint != null && modelType == Constants.MODEL_HUTS
-            ? OpenSpaceBuildingMeshBuilder.BuildStanding(buildingData, modelType, standing01, centerPointWorld)
-            : null;
-        if (standingHuts != null)
+        if (site.Instances.Count == 0 && !BuildingExteriorRenderer.HasCapturedWork)
         {
-            temporaryMeshes.Add(standingHuts.Mesh);
-            for (int subIndex = 0; subIndex < standingHuts.Mesh.subMeshCount && subIndex < standingHuts.Materials.Length; subIndex++)
-            {
-                combineInstances.Add(new CombineInstance { mesh = standingHuts.Mesh, subMeshIndex = subIndex, transform = Matrix4x4.identity });
-                allMaterials.Add(standingHuts.Materials[subIndex]);
-            }
-        }
-
-        if (wantsStructures)
-        {
-            string prefix = BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix;
-            float visualVariant = buildingData.visual_variant;
-
-            float scaffoldDepth = AddScaffoldRings(footprint, prefix, visualVariant, floorHeight, builtFloors,
-                combineInstances, allMaterials, temporaryMeshes);
-
-            // Machinery and materials on the site's vacant land, clear of the scaffolding.
-            ModularBodyBuilder.GenerateCommonScatter(profile.GroundPartSeries, parcelFootprint,
-                BuildingMeshUtils.OffsetPolygonOutward(footprint, scaffoldDepth), buildingData.visual_variant2, centerPointWorld, isDynamic,
-                combineInstances, allMaterials, temporaryMeshes);
-
-            float topY = (profile.BreaksTopFloor ? builtFloors - 1 : builtFloors) * floorHeight;
-            float debrisBed = profile.BreaksTopFloor
-                ? AddFloorDebris(footprint, floorHeight, buildingData.agent_id, topY, combineInstances, allMaterials, temporaryMeshes)
-                : 0f;
-            AddFrame(footprint, prefix, visualVariant, topY, combineInstances, allMaterials, temporaryMeshes);
-
-            // Machinery. Selected by profile kind (construction=tower crane / demolition=excavator on the debris).
-            // RoofVehicle has MachineMinFloors=0, so place it regardless of floor count.
-            if (floors >= profile.MachineMinFloors)
-            {
-                if (profile.MachineKind == SiteMachineKind.StackedCrane)
-                {
-                    craneTop = AddCrane(footprint, prefix, visualVariant, buildingData.visual_variant2, floorHeight, builtFloors,
-                        profile.CraneBasePart, profile.CraneMidPart, profile.CraneTopPart,
-                        combineInstances, allMaterials, temporaryMeshes, animateCrane);
-                }
-                else // RoofVehicle
-                {
-                    AddRoofMachine(footprint, prefix, visualVariant, buildingData.visual_variant2, topY + debrisBed,
-                        profile.RoofMachinePart, combineInstances, allMaterials, temporaryMeshes);
-                }
-            }
-
-            // Close the site top with a footprint-shaped panel (ceil material).
-            // Scaffolding rings are hollow; without this, the interior is visible from above.
-            AddConstructionCeil(footprint, topY, profile.CeilPart, combineInstances, allMaterials, temporaryMeshes);
-        }
-
-        if (combineInstances.Count == 0 && !BuildingExteriorRenderer.HasCapturedWork)
-        {
-            foreach (Mesh temp in temporaryMeshes)
+            foreach (Mesh temp in site.Temporary)
             {
                 Object.Destroy(temp);
             }
+            if (standingCollider != null) Object.Destroy(standingCollider);
             return new BuildingMeshResult(new Mesh(), null);
         }
 
@@ -219,27 +225,138 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         finalMesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
         using (combineMarker.Auto())
         {
-            // Dirt-only sites (no scaffolding) have nothing to combine until the deferred dirt panel is built.
-            if (combineInstances.Count > 0) finalMesh.CombineMeshes(combineInstances.ToArray(), false, true);
+            // Dirt-only sites have nothing to combine until the deferred dirt panel is built.
+            if (site.Instances.Count > 0) finalMesh.CombineMeshes(site.Instances.ToArray(), false, true);
             finalMesh.RecalculateNormals();
             finalMesh.RecalculateBounds();
         }
 
-        foreach (Mesh temp in temporaryMeshes)
+        foreach (Mesh temp in site.Temporary)
         {
             Object.Destroy(temp);
         }
 
         // --- 5. Collider ---
-        // Use the scaffolding box for picking. Crane protrusions may remain outside the pickable area
+        // Use the box of what stands for picking. Crane protrusions may remain outside the pickable area
         // (same approach as prebuilt top protrusions). ParcelObject handles site (dirt) picking.
-        // Standing huts are picked as when completed: by the site's surface and each hut.
-        Vector2[] colliderFootprint = footprint ?? dirtPolygon;
-        float colliderHeight = Mathf.Max(builtFloors * floorHeight, floorHeight);
-        Mesh colliderMesh = standingHuts?.ColliderMesh ?? BuildingMeshBuilder.GenerateColliderMesh(colliderFootprint, colliderHeight);
+        // Standing units are picked as when completed: by the site's surface and each unit.
+        Mesh colliderMesh = standingCollider
+            ?? BuildingMeshBuilder.GenerateColliderMesh(footprint ?? dirtPolygon, Mathf.Max(site.Top, floorHeight));
 
-        var result = new BuildingMeshResult(finalMesh, allMaterials.ToArray(), colliderMesh) { CraneTop = craneTop };
+        var result = new BuildingMeshResult(finalMesh, site.Materials.ToArray(), colliderMesh) { CraneTops = site.CraneTops };
         return BuildingMeshBuilder.MergeSubMeshes(result);
+    }
+
+    /// <summary>
+    /// Distant mesh of a site under construction: the footprint's box as tall as the scaffolding stands (one floor at least), and
+    /// the cranes' distant models where the detailed mesh stands the cranes, so a site under cranes reads as one from afar.
+    /// </summary>
+    public BuildingMeshResult GenerateFar(BuildingSummary buildingData)
+    {
+        Vector2[] footprint = BuildingMeshUtils.GetFootprint(buildingData);
+        int floors = Mathf.Max(1, buildingData.floors ?? 1);
+        float floorHeight = BuildingMeshUtils.GetFloorHeight(buildingData);
+        int modelType = BuildingMeshBuilder.GetModelType(buildingData);
+        ConstructionSiteStage stage = ResolveStage(modelType, floors,
+            Mathf.Clamp01(GeneratedModelUtils.ToFloat(buildingData.construction_progress) / 100f));
+        BuildingMeshResult box = BuildingMeshBuilder.GenerateSimpleBuildingWithHeight(footprint, Mathf.Max(1, stage.ScaffoldTop) * floorHeight);
+        if (!stage.Cranes || footprint == null || footprint.Length < 3) return box;
+
+        var site = new Site { CraneSuffix = FAR_SUFFIX };
+        if (stage.Kind == SiteKind.Facility)
+        {
+            Vector2[] parcelFootprint = BuildingMeshUtils.ResolveParcelContext(buildingData, out _, out Vector3 centerPointWorld);
+            AddSiteCranes(buildingData, parcelFootprint ?? footprint, centerPointWorld, site);
+        }
+        else
+        {
+            AddBuildingCranes(buildingData, footprint, stage.ScaffoldTop * floorHeight, site);
+        }
+        if (site.Instances.Count == 0) return box;
+
+        site.Append(box);
+        var mesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+        mesh.CombineMeshes(site.Instances.ToArray(), false, true);
+        mesh.RecalculateNormals();
+        mesh.RecalculateBounds();
+        foreach (Mesh temp in site.Temporary)
+        {
+            Object.Destroy(temp);
+        }
+        return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(mesh, site.Materials.ToArray(), box.ColliderMesh));
+    }
+
+    private ConstructionSiteStage ResolveStage(int modelType, int floors, float progress01)
+    {
+        // Demolition keeps at least one level, making the site visible to the end.
+        return profile.ShrinksWithProgress
+            ? ConstructionSiteStage.Demolition(Mathf.Clamp(Mathf.CeilToInt((1f - progress01) * floors), 1, floors))
+            : ConstructionSiteStage.Construction(modelType, floors, progress01);
+    }
+
+    /// <summary>Earthwork machines over the whole site, the footprint included, clear of what already stands (standing; may be null).</summary>
+    private void AddEarthworks(BuildingSummary buildingData, Vector2[] footprint, Vector2[] dirtPolygon, List<Vector2[]> standing,
+        Vector3 centerPointWorld, bool isDynamic, Site site)
+    {
+        ModularBodyBuilder.GenerateCommonScatter(profile.GroundworkPartSeries, dirtPolygon, footprint, true, standing,
+            buildingData.visual_variant2, centerPointWorld, isDynamic, site.Instances, site.Materials, site.Temporary);
+    }
+
+    /// <summary>
+    /// A facility's standing units or wings, the earthwork machines around them, and the site's tower cranes.
+    /// Return the collider of a plan's standing units (the site's surface and each unit), null for sites without one.
+    /// </summary>
+    private Mesh AddFacility(BuildingSummary buildingData, int modelType, ConstructionSiteStage stage, Vector2[] footprint, Vector2[] dirtPolygon,
+        Vector3 centerPointWorld, bool isDynamic, Site site)
+    {
+        var standing = new List<Vector2[]>();
+        Mesh collider = null;
+        if (modelType == Constants.MODEL_MASHUP)
+        {
+            site.Top = MashupBuildingMeshBuilder.AppendStanding(buildingData, stage.StandingShare, centerPointWorld,
+                site.Instances, site.Materials, site.Temporary, standing);
+        }
+        else if (OpenSpaceLayout.IsFacilityModel(modelType))
+        {
+            BuildingMeshResult units = OpenSpaceBuildingMeshBuilder.BuildStanding(buildingData, modelType, stage.StandingShare, centerPointWorld, standing);
+            site.Append(units);
+            collider = units?.ColliderMesh;
+        }
+        AddEarthworks(buildingData, footprint, dirtPolygon, standing, centerPointWorld, isDynamic, site);
+        AddSiteCranes(buildingData, dirtPolygon, centerPointWorld, site);
+        return collider;
+    }
+
+    /// <summary>
+    /// One building's structure above its finished floors: scaffolding, the site top with what the profile stands on it, and the
+    /// machinery and materials on the parcel's vacant land clear of the scaffolding.
+    /// </summary>
+    private void AddStructure(BuildingSummary buildingData, ConstructionSiteStage stage, Vector2[] footprint, Vector2[] parcelFootprint,
+        int floors, float floorHeight, Vector3 centerPointWorld, bool isDynamic, Site site)
+    {
+        string prefix = BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix;
+        float visualVariant = buildingData.visual_variant;
+
+        float scaffoldDepth = stage.HasScaffold
+            ? AddScaffoldRings(footprint, prefix, visualVariant, floorHeight, stage.FinishedFloors, stage.ScaffoldTop, site)
+            : 0f;
+        ModularBodyBuilder.GenerateCommonScatter(profile.GroundPartSeries, parcelFootprint,
+            scaffoldDepth > 0f ? BuildingMeshUtils.OffsetPolygonOutward(footprint, scaffoldDepth) : footprint, false, null,
+            buildingData.visual_variant2, centerPointWorld, isDynamic, site.Instances, site.Materials, site.Temporary);
+
+        float topY = (profile.BreaksTopFloor ? stage.ScaffoldTop - 1 : stage.ScaffoldTop) * floorHeight;
+        site.Top = Mathf.Max(stage.FinishedFloors, stage.ScaffoldTop + stage.FrameLevels) * floorHeight;
+        if (profile.BreaksTopFloor)
+        {
+            float debrisBed = AddFloorDebris(footprint, floorHeight, buildingData.agent_id, topY, site);
+            AddRoofMachine(footprint, prefix, visualVariant, buildingData.visual_variant2, topY + debrisBed, profile.RoofMachinePart, site);
+        }
+        AddFrame(footprint, prefix, visualVariant, topY, stage.FrameLevels, floorHeight, site);
+        if (stage.Cranes) AddBuildingCranes(buildingData, footprint, topY, site);
+
+        // Close the site top with a footprint-shaped panel (ceil material).
+        // Scaffolding rings are hollow; without this, the interior is visible from above.
+        if (stage.HasScaffold) AddConstructionCeil(footprint, topY, profile.CeilPart, site);
     }
 
     // ------------------------------------------------------------------
@@ -247,13 +364,12 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
     // ------------------------------------------------------------------
 
     /// <summary>
-    /// Generate/register builtFloors levels of scaffolding (profile wall/corner parts) and the profile's top ring on them.
+    /// Generate/register the scaffolding levels from startFloor up to builtFloors (profile wall/corner parts) and the profile's top ring on them.
     /// Use the same wall/corner placement logic as normal buildings (ModularBodyBuilder.GenerateScaffoldSegments)
     /// directly on the footprint. Do nothing if no wall part exists. Return the width the scaffolding occupies outside the footprint (m).
     /// </summary>
     private float AddScaffoldRings(Vector2[] footprint, string prefix, float visualVariant,
-        float floorHeight, int builtFloors,
-        List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes)
+        float floorHeight, int startFloor, int builtFloors, Site site)
     {
         using var scope = scaffoldMarker.Auto();
         GameObject wallModule = BuildingMeshUtils.GetPartWithCommonFallback(prefix, profile.ScaffoldWallPart, visualVariant);
@@ -271,7 +387,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         ModularBodyBuilder.GenerateScaffoldSegments(
             footprint, wallModule, ModuleMaterials(wallModule), cornerModule, ModuleMaterials(cornerModule),
             topWallModule, ModuleMaterials(topWallModule), topCornerModule, ModuleMaterials(topCornerModule),
-            floorHeight, builtFloors, combineInstances, allMaterials, temporaryMeshes);
+            floorHeight, startFloor, builtFloors, site.Instances, site.Materials, site.Temporary);
         return ModularBodyBuilder.WallPartDepth(wallModule);
     }
 
@@ -279,17 +395,19 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         => module != null ? BuildingMeshUtils.GetModuleMaterials(module) : null;
 
     /// <summary>
-    /// Erect the structural frame on the site top (profile frame parts; do nothing if the profile or the folders have none).
+    /// Erect levels of the structural frame from the site top, one per floor height (profile frame parts; do nothing if the profile or the folders have none).
     /// Columns stand on a grid along the footprint's longest edge, at the grid points inside the footprint; beams join
     /// neighboring columns. The beam part's authored length sets the bay: each direction fits whole bays to the footprint's
     /// extent, inset by the column so the outer columns stand inside the footprint's line, and beams stretch in X to the fitted bay.
     /// Parts stay at actual height, whatever the floor height.
     /// </summary>
-    private void AddFrame(Vector2[] footprint, string prefix, float visualVariant, float topY,
-        List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes)
+    private void AddFrame(Vector2[] footprint, string prefix, float visualVariant, float topY, int levels, float floorHeight, Site site)
     {
-        if (profile.FrameColumnPart == null || profile.FrameBeamPart == null) return;
+        if (levels < 1 || profile.FrameColumnPart == null || profile.FrameBeamPart == null) return;
         using var scope = frameMarker.Auto();
+        List<CombineInstance> combineInstances = site.Instances;
+        List<Material> allMaterials = site.Materials;
+        List<Mesh> temporaryMeshes = site.Temporary;
         Mesh columnMesh = BuildingMeshUtils.CombineModuleMeshes(
             BuildingMeshUtils.GetPartWithCommonFallback(prefix, profile.FrameColumnPart, visualVariant), out Material[] columnMaterials);
         Mesh beamMesh = BuildingMeshUtils.CombineModuleMeshes(
@@ -320,15 +438,18 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
 
         void Place(Mesh mesh, Material[] materials, Vector2 position, Vector2 direction, float lengthScale)
         {
-            // Rotation taking the part's X to direction.
-            Matrix4x4 transform = Matrix4x4.TRS(new Vector3(position.x, topY, position.y),
-                Quaternion.LookRotation(new Vector3(-direction.y, 0f, direction.x), Vector3.up), new Vector3(lengthScale, 1f, 1f));
-            for (int subIndex = 0; subIndex < mesh.subMeshCount; subIndex++)
+            for (int level = 0; level < levels; level++)
             {
-                combineInstances.Add(new CombineInstance { mesh = mesh, subMeshIndex = subIndex, transform = transform });
-                allMaterials.Add(materials != null && materials.Length > 0
-                    ? materials[Mathf.Min(subIndex, materials.Length - 1)]
-                    : BuildingMeshBuilder.GetDefaultBuildingMaterial());
+                // Rotation taking the part's X to direction.
+                Matrix4x4 transform = Matrix4x4.TRS(new Vector3(position.x, topY + level * floorHeight, position.y),
+                    Quaternion.LookRotation(new Vector3(-direction.y, 0f, direction.x), Vector3.up), new Vector3(lengthScale, 1f, 1f));
+                for (int subIndex = 0; subIndex < mesh.subMeshCount; subIndex++)
+                {
+                    combineInstances.Add(new CombineInstance { mesh = mesh, subMeshIndex = subIndex, transform = transform });
+                    allMaterials.Add(materials != null && materials.Length > 0
+                        ? materials[Mathf.Min(subIndex, materials.Length - 1)]
+                        : BuildingMeshBuilder.GetDefaultBuildingMaterial());
+                }
             }
         }
 
@@ -352,9 +473,11 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
     /// Broken columns are close-up detail, as in a collapse. The seed (agent_id) keeps the layout as floors come down.
     /// Return the rubble bed's height above the top, where machinery stands.
     /// </summary>
-    private static float AddFloorDebris(Vector2[] footprint, float floorHeight, int seed, float topY,
-        List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes)
+    private static float AddFloorDebris(Vector2[] footprint, float floorHeight, int seed, float topY, Site site)
     {
+        List<CombineInstance> combineInstances = site.Instances;
+        List<Material> allMaterials = site.Materials;
+        List<Mesh> temporaryMeshes = site.Temporary;
         using var scope = debrisMarker.Auto();
         float storey = Mathf.Min(floorHeight, DEBRIS_STOREY_MAX);
         Mesh debris = CollapsedBuildingMeshBuilder.BuildDebrisMesh(footprint, storey, storey, seed, Vector3.zero, false,
@@ -382,8 +505,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
     /// Get the material from the standard part only: the top is a bare slab, not the building's own roof (its ceil part).
     /// If unavailable, fall back to the default building material.
     /// </summary>
-    private static void AddConstructionCeil(Vector2[] footprint, float height, string ceilPartName,
-        List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes)
+    private static void AddConstructionCeil(Vector2[] footprint, float height, string ceilPartName, Site site)
     {
         if (footprint == null || footprint.Length < 3) return;
 
@@ -399,111 +521,132 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         }
         if (ceilMat == null) ceilMat = BuildingMeshBuilder.GetDefaultBuildingMaterial();
 
-        combineInstances.Add(new CombineInstance { mesh = ceilMesh, subMeshIndex = 0, transform = Matrix4x4.identity });
-        allMaterials.Add(ceilMat);
-        temporaryMeshes.Add(ceilMesh);
+        site.Instances.Add(new CombineInstance { mesh = ceilMesh, subMeshIndex = 0, transform = Matrix4x4.identity });
+        site.Materials.Add(ceilMat);
+        site.Temporary.Add(ceilMesh);
     }
 
     // ------------------------------------------------------------------
-    // Machinery (crane / ground machinery).
+    // Machinery (cranes / machinery on the site top).
     // ------------------------------------------------------------------
 
-    /// <summary>
-    /// Determine machinery position/orientation (shared by cranes and ground machinery).
-    /// Position is the footprint centroid plus a visual_variant2-seeded offset; yaw follows the first edge
-    /// (same method as rooftop props in GenerateRoofprop).
-    /// </summary>
-    private static void ComputeMachinePlacement(Vector2[] footprint, float visualVariant2,
-        out Vector2 xzOffset, out Quaternion rotation)
+    /// <summary>Yaw following the polygon's first edge (same method as rooftop props in GenerateRoofprop).</summary>
+    private static Quaternion FrontRotation(Vector2[] polygon)
     {
-        Vector2 centroid = Vector2.zero;
-        for (int i = 0; i < footprint.Length; i++)
-        {
-            centroid += footprint[i];
-        }
-        centroid /= footprint.Length;
-
-        float seed = Mathf.Clamp01(visualVariant2);
-        float angle = seed * Mathf.PI * 2f;
-        const float radius = 0.5f;
-        xzOffset = new Vector2(centroid.x + Mathf.Cos(angle) * radius, centroid.y + Mathf.Sin(angle) * radius);
-
-        Vector2 firstEdge = footprint.Length >= 2 ? (footprint[1] - footprint[0]).normalized : Vector2.right;
-        float edgeAngle = Mathf.Atan2(firstEdge.y, firstEdge.x) * Mathf.Rad2Deg;
-        rotation = Quaternion.Euler(0, -edgeAngle + 90, 0);
+        Vector2 firstEdge = (polygon[1] - polygon[0]).normalized;
+        return Quaternion.Euler(0, -Mathf.Atan2(firstEdge.y, firstEdge.x) * Mathf.Rad2Deg + 90, 0);
     }
 
     /// <summary>
-    /// Register a tower crane (base/mid/top) using prebuilt stacking rules.
-    /// Total levels = builtFloors + CONSTRUCTION_CRANE_EXTRA_LEVELS (tracks construction progress, always
-    /// slightly taller than the building). base fills the first level; mid fills the rest (Y-only floor-height scaling);
-    /// top rests above at actual size. Do nothing if both base and mid are missing
-    /// (top alone would leave the jib on the ground).
+    /// Where count cranes stand in a polygon: spaced evenly along its longest edge's direction, near the middle across it, shifted
+    /// across by a visual_variant2-seeded amount so sites do not line their cranes up alike. A point falling outside a concave
+    /// polygon moves to the centroid.
     /// </summary>
-    private static ConstructionCraneAnimator.Placement AddCrane(Vector2[] footprint, string prefix, float visualVariant, float visualVariant2,
-        float floorHeight, int builtFloors,
-        string basePart, string midPart, string topPart,
-        List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes, bool animateCrane)
+    private static List<Vector2> CranePositions(Vector2[] polygon, int count, float visualVariant2)
+    {
+        var positions = new List<Vector2>();
+        CollapsedBuildingMeshBuilder.LongestEdgeFrame(polygon, out Vector2 along, out Vector2 across,
+            out float minA, out float maxA, out float minB, out float maxB);
+        Vector2 centroid = Vector2.zero;
+        foreach (Vector2 point in polygon) centroid += point;
+        centroid /= polygon.Length;
+        for (int i = 0; i < count; i++)
+        {
+            float shift = CollapsedBuildingMeshBuilder.Hash01(Mathf.FloorToInt(Mathf.Clamp01(visualVariant2) * 1000000f), i, 0, 40) - 0.5f;
+            Vector2 at = along * Mathf.Lerp(minA, maxA, (i + 0.5f) / count) + across * Mathf.Lerp(minB, maxB, 0.5f + 0.3f * shift);
+            positions.Add(PolygonUtils.Contains(polygon, at) ? at : centroid);
+        }
+        return positions;
+    }
+
+    /// <summary>
+    /// Cranes on a building's top at topY: the profile's mast with the slewing part on it, one per
+    /// CONSTRUCTION_BUILDING_CRANE_AREA of footprint (one at least).
+    /// </summary>
+    private void AddBuildingCranes(BuildingSummary buildingData, Vector2[] footprint, float topY, Site site)
+    {
+        string prefix = BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix;
+        GameObject mast = CranePart(prefix, profile.BuildingCraneMastPart, buildingData.visual_variant, site);
+        GameObject top = CranePart(prefix, profile.BuildingCraneTopPart, buildingData.visual_variant, site);
+        int count = Mathf.Clamp(Mathf.CeilToInt(Mathf.Abs(PolygonUtils.SignedArea(footprint)) / LocalConstants.CONSTRUCTION_BUILDING_CRANE_AREA),
+            1, LocalConstants.CONSTRUCTION_BUILDING_CRANE_MAX);
+        Quaternion rotation = FrontRotation(footprint);
+        foreach (Vector2 at in CranePositions(footprint, count, buildingData.visual_variant2))
+        {
+            AddCrane(null, mast, top, 1, at, topY, rotation, site);
+        }
+    }
+
+    /// <summary>
+    /// Tower cranes standing from the ground of a facility's site: the profile's base, middles up to
+    /// CONSTRUCTION_FACILITY_CRANE_HEIGHT at actual size, and the top; one per CONSTRUCTION_FACILITY_CRANE_AREA of site.
+    /// Each stands at its own terrain height, as a facility's units do.
+    /// </summary>
+    private void AddSiteCranes(BuildingSummary buildingData, Vector2[] sitePolygon, Vector3 centerPointWorld, Site site)
+    {
+        string prefix = BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix;
+        GameObject baseModule = CranePart(prefix, profile.SiteCraneBasePart, buildingData.visual_variant, site);
+        GameObject midModule = CranePart(prefix, profile.SiteCraneMidPart, buildingData.visual_variant, site);
+        GameObject topModule = CranePart(prefix, profile.SiteCraneTopPart, buildingData.visual_variant, site);
+        // A top alone would leave the jib on the ground.
+        if (baseModule == null && midModule == null) return;
+
+        int count = Mathf.Min(Mathf.FloorToInt(Mathf.Abs(PolygonUtils.SignedArea(sitePolygon)) / LocalConstants.CONSTRUCTION_FACILITY_CRANE_AREA),
+            LocalConstants.CONSTRUCTION_FACILITY_CRANE_MAX);
+        float levelHeight = BuildingMeshUtils.StackedHeightByOrigin(midModule != null ? midModule : baseModule);
+        int levels = Mathf.Max(1, Mathf.RoundToInt(LocalConstants.CONSTRUCTION_FACILITY_CRANE_HEIGHT / Mathf.Max(levelHeight, 0.1f)));
+        Quaternion rotation = FrontRotation(sitePolygon);
+        foreach (Vector2 at in CranePositions(sitePolygon, count, buildingData.visual_variant2))
+        {
+            float groundY = Utils.GetGroundHeight(new Vector3(centerPointWorld.x + at.x, 1000f, centerPointWorld.z + at.y)) - centerPointWorld.y;
+            AddCrane(baseModule, midModule, topModule, levels, at, groundY, rotation, site);
+        }
+    }
+
+    private static GameObject CranePart(string prefix, string partName, float visualVariant, Site site)
+        => partName != null ? BuildingMeshUtils.GetPartWithCommonFallback(prefix, partName + site.CraneSuffix, visualVariant) : null;
+
+    /// <summary>
+    /// Stack one crane at actual size from baseY: the base, middles up to levels in all, then the top.
+    /// Parts stack by origin (y=0 is the connection at the bottom), so connections align even for tops projecting below the origin.
+    /// With <see cref="Site.CraneTops"/> the top is left out of the combined body for rendering-only rotation about its origin.
+    /// </summary>
+    private static void AddCrane(GameObject baseModule, GameObject midModule, GameObject topModule, int levels,
+        Vector2 xzOffset, float baseY, Quaternion rotation, Site site)
     {
         using var scope = craneMarker.Auto();
-        GameObject baseModule = BuildingMeshUtils.GetPartWithCommonFallback(prefix, basePart, visualVariant);
-        GameObject midModule = BuildingMeshUtils.GetPartWithCommonFallback(prefix, midPart, visualVariant);
-        GameObject topModule = BuildingMeshUtils.GetPartWithCommonFallback(prefix, topPart, visualVariant);
-
-        if (baseModule == null && midModule == null)
-        {
-            UnityLog.If(LocalConstants.UNITY_LOG_BUILDING, $"[CBMB] クレーン: {basePart} / {midPart} パーツなし (prefix={prefix})。クレーンをスキップします。");
-            return null;
-        }
-
-        ComputeMachinePlacement(footprint, visualVariant2, out Vector2 xzOffset, out Quaternion rotation);
-
-        int totalLevels = builtFloors + LocalConstants.CONSTRUCTION_CRANE_EXTRA_LEVELS;
-        float stackY = 0f;
-        int remainingLevels = totalLevels;
-
-        // Stack crane parts with alignByOrigin=true, assuming origin (y=0) is the connection point (bottom).
-        // This aligns connections precisely even for top parts projecting below the origin, avoiding gaps between levels.
+        float stackY = baseY;
+        int remainingLevels = levels;
         if (baseModule != null)
         {
-            BuildingMeshUtils.AddStackedModule(baseModule, stackY, floorHeight,
-                combineInstances, allMaterials, temporaryMeshes, xzOffset, rotation, alignByOrigin: true);
-            stackY += floorHeight;
+            stackY += BuildingMeshUtils.AddStackedModule(baseModule, stackY, null,
+                site.Instances, site.Materials, site.Temporary, xzOffset, rotation, alignByOrigin: true);
             remainingLevels--;
         }
-
         if (midModule != null)
         {
             for (int i = 0; i < remainingLevels; i++)
             {
-                BuildingMeshUtils.AddStackedModule(midModule, stackY, floorHeight,
-                    combineInstances, allMaterials, temporaryMeshes, xzOffset, rotation, alignByOrigin: true);
-                stackY += floorHeight;
+                stackY += BuildingMeshUtils.AddStackedModule(midModule, stackY, null,
+                    site.Instances, site.Materials, site.Temporary, xzOffset, rotation, alignByOrigin: true);
             }
         }
-
-        if (topModule != null)
+        if (topModule == null) return;
+        if (site.CraneTops != null)
         {
-            // For rendering-only rotation, separate the top, whose origin is the connection point, from the combined body.
-            if (animateCrane)
-                return new ConstructionCraneAnimator.Placement(topModule,
-                    new Vector3(xzOffset.x, stackY, xzOffset.y), rotation);
-
-            // Keep top at actual size without scaling; place origin (=top of the highest mid=connection point) at stackY.
-            BuildingMeshUtils.AddStackedModule(topModule, stackY, null,
-                combineInstances, allMaterials, temporaryMeshes, xzOffset, rotation, alignByOrigin: true);
+            site.CraneTops.Add(new ConstructionCraneAnimator.Placement(topModule, new Vector3(xzOffset.x, stackY, xzOffset.y), rotation));
+            return;
         }
-        return null;
+        BuildingMeshUtils.AddStackedModule(topModule, stackY, null,
+            site.Instances, site.Materials, site.Temporary, xzOffset, rotation, alignByOrigin: true);
     }
 
     /// <summary>
-    /// Place one actual-size machine (e.g. demolition excavator) on the site top at topY (the rubble bed during demolition).
-    /// Do not stack levels or scale Y as for cranes. Position/orientation use the same seeded logic as cranes.
-    /// Do nothing if the part is absent (optional).
+    /// Place one actual-size machine (e.g. demolition excavator) on the site top at topY (the rubble bed during demolition),
+    /// at the footprint centroid plus a visual_variant2-seeded offset. Do nothing if the part is absent (optional).
     /// </summary>
     private static void AddRoofMachine(Vector2[] footprint, string prefix, float visualVariant, float visualVariant2,
-        float topY, string machinePart,
-        List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes)
+        float topY, string machinePart, Site site)
     {
         using var scope = roofMachineMarker.Auto();
         GameObject machineModule = BuildingMeshUtils.GetPartWithCommonFallback(prefix, machinePart, visualVariant);
@@ -513,10 +656,14 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
             return;
         }
 
-        ComputeMachinePlacement(footprint, visualVariant2, out Vector2 xzOffset, out Quaternion rotation);
+        Vector2 centroid = Vector2.zero;
+        foreach (Vector2 point in footprint) centroid += point;
+        centroid /= footprint.Length;
+        float angle = Mathf.Clamp01(visualVariant2) * Mathf.PI * 2f;
+        Vector2 xzOffset = centroid + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * 0.5f;
 
         // fitHeight=null avoids Y scaling; alignByOrigin=true places model origin (y=0)=contact point on the top surface.
         BuildingMeshUtils.AddStackedModule(machineModule, topY, null,
-            combineInstances, allMaterials, temporaryMeshes, xzOffset, rotation, alignByOrigin: true);
+            site.Instances, site.Materials, site.Temporary, xzOffset, FrontRotation(footprint), alignByOrigin: true);
     }
 }

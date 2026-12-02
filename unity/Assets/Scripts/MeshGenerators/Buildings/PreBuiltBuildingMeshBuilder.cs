@@ -162,6 +162,23 @@ public class PreBuiltBuildingMeshBuilder : IBuildingMeshGenerator
     }
 
     /// <summary>
+    /// The building's own under-construction model (partName, one complete model at actual size with its origin on the ground at the
+    /// plan center), placed as the completed parts are. Resolved from the exterior's folders like the completed parts.
+    /// </summary>
+    /// <returns>Drawn height (m), 0 when the building has no such model.</returns>
+    public static float AppendSiteModel(BuildingSummary buildingData, string partName, Vector2[] footprint,
+        List<CombineInstance> combineInstances, List<Material> materials, List<Mesh> temporaryMeshes)
+    {
+        string glbPrefix = BuildingMeshUtils.GetGlbPrefix1(buildingData);
+        GameObject module = BuildingMeshUtils.GetPartBySuffixScan(glbPrefix, partName, BuildingMeshUtils.ResolveModelId(glbPrefix, buildingData.visual_variant));
+        if (module == null || footprint == null || footprint.Length < 2) return 0f;
+        BuildingMeshUtils.ResolveParcelContext(buildingData, out ParcelSummary parcel, out _);
+        return BuildingMeshUtils.AddStackedModule(module, 0f, null, combineInstances, materials, temporaryMeshes,
+            rotation: BuildingRoadAccess.PrebuiltRotation(footprint), alignByOrigin: true,
+            planScale: SiteGrading.PrebuiltScale(buildingData, parcel, footprint));
+    }
+
+    /// <summary>
     /// White-box fallback when no part could be obtained.
     /// </summary>
     private static BuildingMeshResult GenerateFallbackBox(BuildingSummary buildingData)

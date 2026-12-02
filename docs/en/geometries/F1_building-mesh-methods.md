@@ -116,15 +116,28 @@ The building center lies in the excavation area, so center-height parcel extrusi
 
 ## Construction, demolition, and collapse
 
-Construction and demolition use dirt covering the site, with scaffolds and equipment for the state. Only buildings whose footprint is one building's outline carry scaffolds and equipment: ground assets, ports, depots, and sites that build a placement plan from the parcel shape (open spaces and the facilities) use only dirt. Huts run their lanes over the dirt and stand the completed layout's huts in order: the share matching progress during construction, the share not yet demolished during demolition. Collapse uses a debris heap for every method.
+Construction and demolition use dirt covering the site, and decide what stands on it from the state and progress. Collapse uses a debris heap for every method. Progress is `construction_progress`, the percentage of required construction or demolition volume procured; progress and completion advance building versions and trigger diff reloads.
 
-| State | Rendering |
+A site under construction takes one of the following kinds from the completed building's `model_type` and floor count. Every kind starts with earthworks: earthwork machines (`earth-scatter{n}` and `earth-scatter-single{n}`) scattered over the dirt, the footprint included.
+
+| Kind | Applies to | After the earthworks |
+| --- | --- | --- |
+| Earthwork | Ground assets, open pits, quarries, and open spaces | Earthworks to completion |
+| Facility | The facilities, mashups, ports, and depots | Stands the completed layout's units and wings in order, the share matching progress, and keeps the machines clear of what stands. `crane-*` tower cranes stand from the ground, their number following the site area. Ports and depots have nothing to stand and keep only the machines and cranes |
+| Prebuilt | Prebuilt buildings | Draws `construction-prebuilt`, the under-construction model in the building's own folder, placed as the completed parts are, until completion. Without it, earthworks to completion |
+| Building | Any other single building | Scaffolding grows upward with progress, with a frame standing on the top. At the end of the progress the scaffolding comes off and only the completed body is drawn on the dirt. Above a floor-count threshold, a `city-crane-*` crane sits on the top while the scaffolding stands |
+| Tower | Single buildings above a floor-count threshold | Scaffolding surrounds only the floors under work, with the completed body below and the frame above, all climbing together. The building completes when the scaffolding's lower end reaches the roof. `city-crane-*` cranes sit on the top |
+
+Under demolition, only buildings whose footprint is one building's outline carry scaffolds and equipment; other sites use only dirt. Huts keep the completed layout's huts not yet demolished.
+
+| State | Parts |
 | --- | --- |
-| Construction (`STATUS_CONSTRUCTING`) | Dirt ground panel, `scaffold-wall` and `scaffold-corner`, one ring of `scaffold-top-wall` and `scaffold-top-corner` on top of them, a `frame-column` and `frame-beam` frame standing on the top, `scatter{n}` and `scatter-single{n}` machinery and materials scattered over vacant land, and `crane-*` tower cranes above a floor-count threshold |
+| Construction (`STATUS_CONSTRUCTING`) | Dirt ground panel, `scaffold-wall` and `scaffold-corner`, one ring of `scaffold-top-wall` and `scaffold-top-corner` on top of them, a `frame-column` and `frame-beam` frame standing on the top, `scatter{n}` and `scatter-single{n}` machinery and materials scattered over vacant land outside the scaffolding, and the cranes of the site's kind |
 | Demolition (`STATUS_DEMOLISHING`) | Dirt ground panel, `demo-scaffold-wall` and `demo-scaffold-corner`, the floor of the storey being broken (`demo-ceil`) with that storey's debris, an `excavator` on the debris, and `demo-scatter{n}` and `demo-scatter-single{n}` machinery and rubble scattered over vacant land |
 | Collapse (`STATUS_COLLAPSED`) | A heap of rubble and sand matching the building's volume, settled at the angle of repose. Taller buildings leave higher, wider heaps that spread unevenly past the footprint onto other parcels and roads. Close-ups add broken columns with exposed rebar inside the footprint |
 
-Scaffold tiers follow `construction_progress`, the percentage of required construction or demolition volume procured. Construction grows upward with progress; demolition retains floors corresponding to the undemolished portion. Both show at least one floor. Progress and completion advance building versions and trigger diff reloads. Construction scaffolding carries one actual-size ring (`scaffold-top-*`), the lift erected ahead of the structure, on the tiers stacked to floor height. The frame stands columns on a grid along the footprint's longest edge with beams between neighboring columns, at actual size whatever the floor height, so it rises above the scaffolding. Demolition takes the floor one storey below the scaffolding top as the site top (the ground for the last storey) and lays the same debris as a collapse on it, kept inside the footprint. Missing construction parts fall back to `common`, then are omitted.
+Scaffolding stacks to floor height; under construction it carries one actual-size ring (`scaffold-top-*`), the lift erected ahead of the structure. The frame stands columns on a grid along the footprint's longest edge with beams between neighboring columns, one level per floor height with the parts at actual size. Demolition keeps scaffolding on the floors corresponding to the undemolished portion (at least one), takes the floor one storey below the scaffolding top as the site top (the ground for the last storey), and lays the same debris as a collapse on it, kept inside the footprint. Missing construction parts fall back to `common`, then are omitted.
 
-Machinery and materials on vacant land follow the same rule as a building's [scatter parts](F_building-meshes.md), within the parcel outside the scaffolding. `scatter{n}` in a building's folder belongs to the finished site, so construction sites use only the parts in `common`. Sites without scaffolding get none.
+Machinery and materials on vacant land outside the scaffolding follow the same rule as a building's [scatter parts](F_building-meshes.md). `scatter{n}` in a building's folder belongs to the finished site, so construction sites use only the parts in `common`.
 
+The Far mesh of a site under construction is the footprint extruded to the scaffolding top, with the cranes' far models (`{part}_far`) where the detailed mesh stands them.

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>Rotate the crane top around the connection point's Y axis as a visual effect independent of simulation.</summary>
@@ -21,9 +22,16 @@ public sealed class ConstructionCraneAnimator : MonoBehaviour
     private int seed;
     private MeshRenderer craneRenderer;
 
-    public static void Attach(GameObject building, Placement placement, int buildingId)
+    public static void Attach(GameObject building, List<Placement> placements, int buildingId)
     {
-        if (placement == null || !SharedPartMesh.TryGet(placement.Prefab, out Mesh mesh, out Material[] materials)) return;
+        if (placements == null) return;
+        // Each crane of a site turns on its own schedule.
+        for (int i = 0; i < placements.Count; i++) Attach(building, placements[i], buildingId + i * 7919);
+    }
+
+    private static void Attach(GameObject building, Placement placement, int seed)
+    {
+        if (!SharedPartMesh.TryGet(placement.Prefab, out Mesh mesh, out Material[] materials)) return;
 
         var top = new GameObject("ConstructionCraneTop");
         top.layer = building.layer;
@@ -34,7 +42,7 @@ public sealed class ConstructionCraneAnimator : MonoBehaviour
         renderer.sharedMaterials = materials;
         var animator = top.AddComponent<ConstructionCraneAnimator>();
         animator.baseRotation = placement.Rotation;
-        animator.seed = buildingId;
+        animator.seed = seed;
         animator.craneRenderer = renderer;
         animator.ApplyPose();
     }

@@ -53,7 +53,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
     /// except buildings that keep their assembly at Far (<see cref="AssemblesAtFar"/>);
     /// Close uses the same assembly but prefers `_close` parts (BuildingMeshUtils.CurrentDrawLod).
     /// isDynamic is a compatibility argument for terrain conformity, independent of rendering LOD.
-    /// animate is for shown buildings: the crane top (CraneTop) and the model's moving parts (Motion) are returned
+    /// animate is for shown buildings: the crane tops (CraneTops) and the model's moving parts (Motion) are returned
     /// instead of being combined, and the caller must attach them before initializing the visual mode.
     /// separateExterior is for shown buildings: ground panels (for every model type) and other site decorations (where applicable)
     /// become ExteriorJobs, and scatter and fill parts become Scatter for <see cref="InstancedPartRenderer"/> instead of being combined.
@@ -113,7 +113,8 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
     /// Building mesh for distant (Far) rendering. Regardless of building type, stretch a distant model to the outline (<see cref="FarBuildingMeshBuilder"/>);
     /// if unavailable, extrude the footprint into a box with height = floor count × floor height.
     /// Distant buildings are the most numerous, so avoid full-detail assembly followed by material replacement.
-    /// During construction/demolition, use a one-floor box instead of a distant model so the unfinished state remains visible from afar.
+    /// During construction/demolition, use a box instead of a distant model so the unfinished state remains visible from afar:
+    /// under construction as tall as the scaffolding stands, with the site's cranes (ConstructingBuildingMeshBuilder.GenerateFar); one floor under demolition.
     /// Collapsed buildings draw one rubble plate over the area the debris covers, which spreads past the footprint a box would trace.
     /// </summary>
     public static BuildingMeshResult GenerateFarBuilding(BuildingSummary buildingData)
@@ -121,7 +122,8 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         using var scope = farMarker.Auto();
         int status = buildingData.status;
         if (status == Constants.STATUS_COLLAPSED) return CollapsedBuildingMeshBuilder.GenerateFar(buildingData);
-        if (status != Constants.STATUS_CONSTRUCTING && status != Constants.STATUS_DEMOLISHING)
+        if (status == Constants.STATUS_CONSTRUCTING) return constructingGenerator.GenerateFar(buildingData);
+        if (status != Constants.STATUS_DEMOLISHING)
         {
             BuildingMeshResult far = FarBuildingMeshBuilder.Generate(buildingData);
             if (far != null) return far;
@@ -146,7 +148,10 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         return ModularBodyBuilder.HasFillParts(prefix, BuildingMeshUtils.ResolveModelId(prefix, buildingData.visual_variant));
     }
 
-    /// <summary>Distant box height: one floor during construction/demolition, half a floor when collapsed (the citywide overview's low box), otherwise floor count × floor height.</summary>
+    /// <summary>
+    /// Distant box height without the construction progress (the citywide overview's boxes): one floor during construction/demolition,
+    /// half a floor when collapsed, otherwise floor count × floor height.
+    /// </summary>
     public static float GetFarBoxHeight(int variant, int landmark, int floors, int status)
     {
         float floorHeight = BuildingMeshUtils.GetFloorHeight(variant, landmark);
@@ -169,7 +174,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
 
         // Construction/demolition/ruins use dedicated meshes regardless of model_type. Checking status before
         // branching on model_type covers every generation route: Near/Far, DetailWorker, and direct calls.
-        // - Constructing (STATUS_CONSTRUCTING): site dirt + scaffolding + crane.
+        // - Constructing (STATUS_CONSTRUCTING): site dirt + what the site's kind stands at the progress (ConstructionSiteStage).
         // - Demolishing (STATUS_DEMOLISHING): site dirt + scaffolding with sound barriers + rooftop excavator (same builder as construction; height decreases with progress).
         // - Ruins (STATUS_COLLAPSED): rubble and sand piles that grow higher and spread wider with the building's height.
         if (buildingData.status == Constants.STATUS_CONSTRUCTING)
@@ -335,7 +340,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         }
 
         return new BuildingMeshResult(mesh, finalMaterials.ToArray(), meshResult.ColliderMesh)
-        { ExteriorJobs = meshResult.ExteriorJobs, Scatter = meshResult.Scatter, CraneTop = meshResult.CraneTop };
+        { ExteriorJobs = meshResult.ExteriorJobs, Scatter = meshResult.Scatter, CraneTops = meshResult.CraneTops };
     }
 
     private static readonly Dictionary<(string name, Shader shader), Material> sharedMaterials = new Dictionary<(string, Shader), Material>();
@@ -412,7 +417,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         if (result.Materials == null || result.Materials.Length == 0)
         {
             return new BuildingMeshResult(result.Mesh, new[] { fallback }, result.ColliderMesh)
-            { ExteriorJobs = result.ExteriorJobs, Scatter = result.Scatter, CraneTop = result.CraneTop };
+            { ExteriorJobs = result.ExteriorJobs, Scatter = result.Scatter, CraneTops = result.CraneTops };
         }
 
         // Check for null elements in the array.
@@ -438,7 +443,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         }
 
         return new BuildingMeshResult(result.Mesh, resolved, result.ColliderMesh)
-        { ExteriorJobs = result.ExteriorJobs, Scatter = result.Scatter, CraneTop = result.CraneTop };
+        { ExteriorJobs = result.ExteriorJobs, Scatter = result.Scatter, CraneTops = result.CraneTops };
     }
 
     /// <summary>

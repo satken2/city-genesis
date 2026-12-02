@@ -23,7 +23,7 @@ FBX files live at `Assets/Models/Buildings/{prefix}/{number}/{part}.fbx`, with m
 | `fill{n}` | Fill parts, such as shacks, covering the whole site |
 | `base-prebuilt` / `mid-prebuilt` / `top-prebuilt` | Prebuilt tiers; mashup wings use names such as `mashup-{model_prefix}-base-prebuilt` |
 | `port_*` / `yard_*` / `site_*` | Port, depot, open-space, utility-plant, open-pit, quarry, gas-station, hut, connected-works, and building parking-lot parts |
-| `scaffold-*` / `frame-*` / `crane-*` / `demo-*` / `excavator` | Construction and demolition sites |
+| `scaffold-*` / `frame-*` / `crane-*` / `city-crane-*` / `earth-scatter{n}` / `construction-prebuilt` / `demo-*` / `excavator` | Construction and demolition sites |
 | `far` / `mashup-{model_prefix}-far` / `site_{name}_far` | Far models for whole buildings, individual wings, individual utility-plant, open-pit, quarry, gas-station, and connected-works units, or individual huts |
 | `{part}_close` | Close-up model |
 | `road_access_{type}_{identifier}` | Empty model objects marking road-access frontages |
@@ -38,7 +38,7 @@ For missing walls and corners, search the same folder in this order: position 1 
 
 ## Draw LOD
 
-Close prefers `{part}_close` in the selected folder and falls back to the ordinary part. Folder selection always depends on ordinary-part availability, regardless of LOD. Except for buildings with fill parts, Far never assembles parts: it stretches one far model to the building envelope, or each wing for mashups and open pits, falling back to boxes. Construction and demolition use low Far boxes; collapse uses one plate over the area the debris covers. See [LOD](E_lod.md) and [data loading](H_data-loading.md) for retention, reuse, and waiting for terrain.
+Close prefers `{part}_close` in the selected folder and falls back to the ordinary part. Folder selection always depends on ordinary-part availability, regardless of LOD. Except for buildings with fill parts, Far never assembles parts: it stretches one far model to the building envelope, or each wing for mashups and open pits, falling back to boxes. Construction uses a Far box as tall as the scaffolding with the cranes, demolition a low Far box, and collapse one plate over the area the debris covers. See [LOD](E_lod.md) and [data loading](H_data-loading.md) for retention, reuse, and waiting for terrain.
 
 Scatter parts (`scatter{n}` and `scatter-single{n}`) and fill parts (`fill{n}`) are not built into the building mesh. Like [terrain props](M_terrain-props.md), their shared models are drawn with GPU instancing across buildings. Their draw LOD is selected per part with the terrain-prop rules regardless of the building, including the handling of `_close` and `_far`. Generation that creates no shown building object, such as plan previews, includes them in the single mesh.
 

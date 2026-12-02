@@ -66,12 +66,13 @@ public static class ExteriorStairBuilder
             return false;
         }
 
-        public void Append(int floors, float height, List<CombineInstance> instances,
+        /// <param name="builtFloors">Floors drawn from the ground; below floors for a part-built body.</param>
+        public void Append(int floors, int builtFloors, float height, List<CombineInstance> instances,
             List<Material> materials, List<Mesh> temporary)
         {
             foreach (var stair in Stairs)
             {
-                for (int floor = 0; floor < floors; floor++)
+                for (int floor = 0; floor < builtFloors; floor++)
                 {
                     int level = floor == 0 ? 0 : floor == floors - 1 ? 2 : 1;
                     Mesh mesh = stair.Meshes[level];

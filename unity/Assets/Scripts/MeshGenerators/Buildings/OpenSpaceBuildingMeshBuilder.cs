@@ -77,12 +77,15 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     {
         return SizedPlan(data,modelType,CollectParts(BuildingMeshUtils.GetGlbPrefix1(data),data.visual_variant,true,null));
     }
-    /// <summary>A facility part-built or part-demolished unit by unit (<see cref="Standing"/>), from the completed plan the detailed mesh places.</summary>
-    public static BuildingMeshResult BuildStanding(BuildingSummary data,int modelType,float share,Vector3 center)
+    /// <summary>
+    /// A facility part-built or part-demolished unit by unit (<see cref="Standing"/>), from the completed plan the detailed mesh places.
+    /// unitRects receives the ground each standing unit covers (may be null).
+    /// </summary>
+    public static BuildingMeshResult BuildStanding(BuildingSummary data,int modelType,float share,Vector3 center,List<Vector2[]> unitRects=null)
     {
         var parts=new Dictionary<string,GameObject>();
         var plan=SizedPlan(data,modelType,CollectParts(BuildingMeshUtils.ResolveModelNaming(data).Prefix,data.visual_variant,true,parts));
-        return Build(Standing(plan,share),parts,center,true);
+        return Build(Standing(plan,share),parts,center,true,unitRects:unitRects);
     }
     /// <summary>
     /// What stands of a completed plan at a share (0-1) of the work: the first share of its units, in the plan's order, with its lanes.
@@ -142,9 +145,10 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     /// While a shown building is generated (<see cref="BuildingExteriorRenderer.Capture"/> set), the ground (the panel and the surfaces
     /// flush with it) becomes deferred low-priority work like other buildings' ground panels, and only a coarse surface to click on is made now.
     /// A bare plan (<see cref="OpenSpaceLayout.Plan.Bare"/>) gets that surface to click on and no ground.
+    /// unitRects receives the ground each placed unit covers (may be null).
     /// </summary>
     public static BuildingMeshResult Build(OpenSpaceLayout.Plan plan,Dictionary<string,GameObject> parts,Vector3 center,bool terrain,Material floorOverride=null,
-        Dictionary<string,string> paths=null,string fencePrefix=null)
+        Dictionary<string,string> paths=null,string fencePrefix=null,List<Vector2[]> unitRects=null)
     {
         var instances=new List<CombineInstance>();var materials=new List<Material>();var owned=new List<Mesh>();
         var colliders=new List<CombineInstance>();
@@ -265,6 +269,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 }
                 // Recheck actual FBX occupancy to prevent boundary protrusion when models are replaced.
                 if(!prop.Fitted && !OpenSpaceLayout.ContainsPolygon(plan.Polygon,rect))continue;
+                if(prop.Unit)unitRects?.Add(rect);
                 Vector2 foot=prop.Ground??prop.Position;
                 float y=terrain?Utils.GetGroundHeight(new Vector3(center.x+foot.x,1000,center.z+foot.y))-center.y:0f;
                 var position=new Vector3(prop.Position.x,y+.02f+PropLift(raised,prop.Position)+prop.Lift,prop.Position.y);

@@ -122,6 +122,41 @@ public class MashupBuildingMeshBuilder : IBuildingMeshGenerator
         return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(finalMesh, materials.ToArray(), colliderMesh));
     }
 
+    /// <summary>
+    /// What stands of a part-built mashup at a share (0-1) of the work: the first share of its wings, in the plan's order, without the
+    /// site decorations (the construction site draws its own ground). cells receives the cells each standing wing occupies (CCW).
+    /// </summary>
+    /// <returns>Highest standing wing top (local Y), 0 when none stands.</returns>
+    public static float AppendStanding(BuildingSummary buildingData, float share, Vector3 centerPointWorld,
+        List<CombineInstance> combineInstances, List<Material> materials, List<Mesh> temporaryMeshes, List<Vector2[]> cells)
+    {
+        if (buildingData.sub_buildings == null) return 0f;
+        float floorHeight = BuildingMeshUtils.GetFloorHeight(buildingData);
+        string glbPrefix = BuildingMeshUtils.GetGlbPrefix1(buildingData);
+        int variantNumber = BuildingMeshUtils.ResolveModelId(glbPrefix, buildingData.visual_variant);
+        var wings = buildingData.sub_buildings.FindAll(placement => IsValidPlacement(placement, buildingData));
+        float maxTopY = 0f;
+        foreach (SubBuildingPlacement placement in wings.GetRange(0, Mathf.CeilToInt(Mathf.Clamp01(share) * wings.Count)))
+        {
+            maxTopY = Mathf.Max(maxTopY, GenerateSubBuilding(
+                placement, buildingData.agent_id, glbPrefix, variantNumber, floorHeight, centerPointWorld,
+                combineInstances, materials, temporaryMeshes));
+            MasterDataStore.SubBuildingMasterItem master = MasterDataStore.Instance?.GetSubBuildingMaster(placement.subbuilding_id);
+            float halfWidth = (master?.width ?? 1f) * Constants.MASHUP_CELL_SIZE * 0.5f;
+            float halfDepth = (master?.height ?? 1f) * Constants.MASHUP_CELL_SIZE * 0.5f;
+            ResolveDrawnPlacement(placement, buildingData.agent_id, out Vector2 offset, out float rotationDeg);
+            Quaternion rotation = Quaternion.Euler(0f, -rotationDeg + 180f, 0f);
+            var cell = new Vector2[4];
+            for (int i = 0; i < 4; i++)
+            {
+                Vector3 corner = rotation * new Vector3(i == 0 || i == 3 ? -halfWidth : halfWidth, 0f, i < 2 ? -halfDepth : halfDepth);
+                cell[i] = offset + new Vector2(corner.x, corner.z);
+            }
+            cells.Add(cell);
+        }
+        return maxTopY;
+    }
+
     private static bool IsValidPlacement(SubBuildingPlacement placement, BuildingSummary buildingData)
     {
         if (placement != null && placement.position != null && placement.position.Length >= 2

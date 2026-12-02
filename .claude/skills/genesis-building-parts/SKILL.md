@@ -104,6 +104,7 @@ LOD制作は**同じ建物を距離に応じて表現する作業**である。�
 | 市民広場(model_type PLAZA)の旗竿と外周の小物 | 旗竿 `site_flagpole`(掲揚台ごと1部品。旗の面は材質 `SLOT_CITY_FLAG` で、UV 0〜1 の枠に市旗が貼られる。旗を含む外接箱を原点について対称に保つ)、植え込みます `site_planter`(正面=広場の内側)・`site_bench`・`site_light`。材質参照は `floor`(敷石)・`site_paving`(帯)・`site_joint`(目地)。原点・外接箱の扱いは公園の部品と同じ。配置の前提は `OpenSpaceLayout.Plaza.cs` のコメント |
 | 切妻/片流れ屋根の妻壁の材質 | `generic-wall` |
 | 建設中の現場の天面に立つ骨組みを、その建物だけ変えたい(木造の軸組など) | `frame-column`・`frame-beam`。無ければ `common` の鉄骨。柱は原点=柱脚の中心、梁は X がスパンで原点=スパン中央の真下の床。梁の著作長さが柱の間隔になり、高さは実寸のまま置かれる(配置の前提は `ConstructingBuildingMeshBuilder.cs` のコメント) |
+| 既成建物(model_type PREBUILT)の建設中の姿 | `construction-prebuilt`(その建物のフォルダに置く実寸の1体。原点と向きは完成時の `*-prebuilt` と同じで、足場・養生・仮設のクレーンまで含めて1つに作る。造成のあと完成まで同じ姿で描かれ、無い建物は完成まで土と重機のまま。置き方は `ConstructingBuildingMeshBuilder.cs` のコメント) |
 | 畑・庭など地面アセット(MODEL_MODULAR_GROUND) | `tile`(建物本体は一切描かない) |
 
 ### 既存アセットの実例(これが現実的な規模感)

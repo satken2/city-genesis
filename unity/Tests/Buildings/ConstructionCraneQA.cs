@@ -83,27 +83,40 @@ public static class ConstructionCraneQA
                 importer.SaveAndReimport();
                 cache["Models/Buildings/common/" + part] = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             }
-            MethodInfo add = assembly.GetType("ConstructingBuildingMeshBuilder").GetMethod("AddCrane", BindingFlags.NonPublic | BindingFlags.Static);
-            var footprint = new[] { new Vector2(-8,-6), new Vector2(8,-6), new Vector2(8,6), new Vector2(-8,6) };
-            foreach (int floors in new[] { 1, 7, 30 })
+            Type builderType = assembly.GetType("ConstructingBuildingMeshBuilder");
+            MethodInfo add = builderType.GetMethod("AddCrane", BindingFlags.NonPublic | BindingFlags.Static);
+            Type siteType = builderType.GetNestedType("Site", BindingFlags.NonPublic);
+            Type placementType = animator.GetNestedType("Placement");
+            MethodInfo stackedHeight = assembly.GetType("BuildingMeshUtils").GetMethod("StackedHeightByOrigin");
+            GameObject Part(string name) => (GameObject)cache["Models/Buildings/common/" + name];
+            float Height(string name) => (float)stackedHeight.Invoke(null, new object[] { Part(name) });
+            var at = new Vector2(3, -2);
+            var facing = Quaternion.Euler(0, 30, 0);
+            foreach (int levels in new[] { 1, 7, 30 })
             {
-                var staticParts = new List<CombineInstance>();
-                var movingParts = new List<CombineInstance>();
                 var temporary = new List<Mesh>();
-                object Make(bool moving, List<CombineInstance> parts) => add.Invoke(null, new object[] {
-                    footprint, "a999999", .3f, .7f, 4f, floors, "crane-base", "crane-mid", "crane-top",
-                    parts, new List<Material>(), temporary, moving });
-                Require(Make(false, staticParts) == null, "Static path unexpectedly split");
-                object placement = Make(true, movingParts);
-                Require(placement != null, "Missing animated top");
+                IList Make(bool moving, out List<CombineInstance> parts)
+                {
+                    object site = Activator.CreateInstance(siteType, true);
+                    IList tops = moving ? (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(placementType)) : null;
+                    siteType.GetField("CraneTops").SetValue(site, tops);
+                    add.Invoke(null, new object[] { Part("crane-base"), Part("crane-mid"), Part("crane-top"), levels, at, 5f, facing, site });
+                    parts = (List<CombineInstance>)siteType.GetField("Instances").GetValue(site);
+                    temporary.AddRange((List<Mesh>)siteType.GetField("Temporary").GetValue(site));
+                    return tops;
+                }
+                Require(Make(false, out List<CombineInstance> staticParts) == null, "Static path unexpectedly split");
+                IList placements = Make(true, out List<CombineInstance> movingParts);
+                Require(placements.Count == 1, "Missing animated top");
+                object placement = placements[0];
                 var type = placement.GetType();
                 Vector3 position = (Vector3)type.GetField("Position").GetValue(placement);
                 Quaternion rotation = (Quaternion)type.GetField("Rotation").GetValue(placement);
-                Require(Mathf.Abs(position.y - (floors + 2) * 4f) < .001f, "Wrong connection height");
+                Require(Mathf.Abs(position.y - (5f + Height("crane-base") + (levels - 1) * Height("crane-mid"))) < .001f, "Wrong connection height");
                 Require(staticParts.Count > movingParts.Count, "Top remains in static body");
 
                 var building = new GameObject("Building");
-                animator.GetMethod("Attach").Invoke(null, new object[] { building, placement, 91 });
+                animator.GetMethod("Attach").Invoke(null, new object[] { building, placements, 91 });
                 Transform top = building.transform.GetChild(0);
                 Mesh topMesh = top.GetComponent<MeshFilter>().sharedMesh;
                 Vector3[] staticVertices = staticParts[movingParts.Count].mesh.vertices;
@@ -118,18 +131,13 @@ public static class ConstructionCraneQA
                 building.SetActive(true);
                 Require(Quaternion.Angle(pose, top.localRotation) < .001f, "Cache restore resets rotation");
                 var rebuilt = new GameObject("Rebuilt");
-                animator.GetMethod("Attach").Invoke(null, new object[] { rebuilt, placement, 91 });
+                animator.GetMethod("Attach").Invoke(null, new object[] { rebuilt, placements, 91 });
                 Require(Quaternion.Angle(pose, rebuilt.transform.GetChild(0).localRotation) < .001f, "Rebuild resets rotation");
                 Require(rebuilt.transform.GetChild(0).GetComponent<MeshFilter>().sharedMesh == topMesh, "Top mesh not shared per prefab");
                 UnityEngine.Object.DestroyImmediate(building);
                 UnityEngine.Object.DestroyImmediate(rebuilt);
                 foreach (Mesh mesh in temporary) UnityEngine.Object.DestroyImmediate(mesh);
             }
-            cache.Remove("Models/Buildings/common/crane-base");
-            cache.Remove("Models/Buildings/common/crane-mid");
-            object missing = add.Invoke(null, new object[] { footprint, "a999999", 0f, 0f, 4f, 1,
-                "absent-base", "absent-mid", "crane-top", new List<CombineInstance>(), new List<Material>(), new List<Mesh>(), true });
-            Require(missing == null, "Floating top without mast");
             File.WriteAllText(report, $"PASS: {checks} checks; real crane FBX, 3 heights, static/split geometry, pose continuity, random isolation; maximum sampled speed {maxSpeed:F3} degrees/s");
             EditorApplication.Exit(0);
         }

@@ -58,6 +58,29 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
     }
 
     /// <summary>
+    /// The building's own body up to builtFloors floors, standing on its foundation, without its site (fence, ground panel, scatter,
+    /// parking lot): the finished part of a construction site, which draws its own ground. Below the full floor count the body is
+    /// left open at that floor (no roof, rooftop props, or top-floor parts). Null when the building has no body to draw.
+    /// </summary>
+    public static BuildingMeshResult GenerateShell(BuildingSummary buildingData, int builtFloors)
+    {
+        int modelType = GetModelType(buildingData);
+        int floors = Mathf.Max(1, buildingData.floors ?? 1);
+        int buildingShape = GetBuildingShape(buildingData);
+        builtFloors = Mathf.Min(builtFloors, floors);
+        // SHAPE_FULL draws only its top floor, which a part-built body does not have yet.
+        if (modelType == Constants.MODEL_MODULAR_GROUND || builtFloors < 1 || (buildingShape == Constants.SHAPE_FULL && builtFloors < floors)
+            || buildingData.polygonArray == null || buildingData.polygonArray.Length < 3)
+        {
+            return null;
+        }
+        BuildingMeshUtils.ResolveParcelContext(buildingData, out _, out Vector3 centerPointWorld);
+        return GenerateInternal(BuildingMeshUtils.GetFootprint(buildingData), floors, BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix,
+            BuildingMeshUtils.GetFloorHeight(buildingData), buildingData.visual_variant, buildingData.visual_variant2, modelType, buildingShape,
+            null, centerPointWorld, builtFloors: builtFloors, siteDecorations: false);
+    }
+
+    /// <summary>
     /// Generate a modular mesh with explicit building_shape.
     /// Used for previews etc. that override master data.
     /// </summary>
@@ -90,8 +113,11 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
         bool generateFoundation = true,
         Material floorMaterial = null,
         Vector2[] fillFringe = null,
-        BuildingMeshResult lot = null)
+        BuildingMeshResult lot = null,
+        int builtFloors = int.MaxValue,
+        bool siteDecorations = true)
     {
+        bool complete = builtFloors >= floors;
         bool isGroundModel = modelType == Constants.MODEL_MODULAR_GROUND;
 
         // Fit exterior stairs/entrance inside the original footprint; use the setback body outline for walls, roof, floors, foundation, and rooftop props.
@@ -110,12 +136,12 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
         var bodyData = ModularBodyBuilder.GenerateBody(
             footprint, floors, prefix, floorHeight, visual_variant, buildingShape,
             modelType, fenceFootprint, centerPointWorld, isDynamic, floorMaterial, layout,
-            occupiedFootprint, visual_variant2, fillFringe);
+            occupiedFootprint, visual_variant2, fillFringe, builtFloors, siteDecorations);
 
         var combineInstances = bodyData.CombineInstances;
         var allMaterials = bodyData.Materials;
         var temporaryMeshes = bodyData.TemporaryMeshes;
-        layout?.Append(floors, floorHeight, combineInstances, allMaterials, temporaryMeshes);
+        layout?.Append(floors, Mathf.Min(floors, builtFloors), floorHeight, combineInstances, allMaterials, temporaryMeshes);
         int resolvedSuffix = bodyData.ResolvedSuffix;
         // Place roofs on the floor-height grid. Do not raise them for parapets/lights in top parts.
         float buildingHeight = bodyData.BuildingHeight > 0f ? bodyData.BuildingHeight : floors * floorHeight;
@@ -146,11 +172,11 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
         {
             bool slabRoof = modelType == Constants.MODEL_MODULAR_FLAT;
             bool hasInteriorFloors = buildingShape != Constants.SHAPE_FULL && InteriorFloorBuilder.Append(
-                footprint, floors, floorHeight, prefix, resolvedSuffix, slabRoof,
+                footprint, Mathf.Min(floors, builtFloors), floorHeight, prefix, resolvedSuffix, slabRoof && complete,
                 combineInstances, allMaterials, temporaryMeshes);
-            // 2. Generate roof (select builder by model_type).
+            // 2. Generate roof (select builder by model_type). A part-built body has none.
             BuildingMeshResult roofResult = null;
-            using (roofMarker.Auto())
+            if (complete) using (roofMarker.Auto())
             {
                 switch (modelType)
                 {
@@ -188,13 +214,13 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
                 temporaryMeshes.Add(roofResult.Mesh);
                 UnityLog.If(LocalConstants.UNITY_LOG_BUILDING, $"[MBMB-DEBUG] Roof appended. combineInstances.Count={combineInstances.Count}");
             }
-            else if (!(hasInteriorFloors && slabRoof))
+            else if (complete && !(hasInteriorFloors && slabRoof))
             {
                 Debug.LogWarning($"[MBMB-DEBUG] Roof is null or mesh is null. roofResult={(roofResult == null ? "null" : "not null")}");
             }
 
             // 3. Rooftop props.
-            BuildingMeshBuilder.GenerateRoofprop(
+            if (complete) BuildingMeshBuilder.GenerateRoofprop(
                 prefix, resolvedSuffix, visual_variant2, footprint, buildingHeight,
                 combineInstances, allMaterials, temporaryMeshes);
 

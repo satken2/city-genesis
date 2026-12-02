@@ -43,10 +43,11 @@ public static class ScatterLayout
 
     /// <summary>
     /// Determine placements. site=parcel, footprint=building base (its front edge orients the parts), overFootprint=the footprint has no body
-    /// and does not block placement, keepClear=area to leave open such as the entry corridor (all CCW; keepClear may be null),
-    /// seed=per-building random seed. Return empty when no vacant space or parts exist.
+    /// and does not block placement, keepClear=area to leave open such as the entry corridor, obstacles=other things standing on the site
+    /// (all CCW; keepClear and obstacles may be null), seed=per-building random seed. Return empty when no vacant space or parts exist.
     /// </summary>
-    public static List<Item> Plan(Vector2[] site, Vector2[] footprint, bool overFootprint, Vector2[] keepClear, IReadOnlyList<Kind> kinds, int seed)
+    public static List<Item> Plan(Vector2[] site, Vector2[] footprint, bool overFootprint, Vector2[] keepClear, IReadOnlyList<Kind> kinds, int seed,
+        IReadOnlyList<Vector2[]> obstacles = null)
     {
         var items = new List<Item>();
         if (site == null || site.Length < 3 || footprint == null || footprint.Length < 3 || kinds == null || kinds.Count == 0)
@@ -70,6 +71,13 @@ public static class ScatterLayout
             if (keepClear != null && keepClear.Length >= 3)
             {
                 blocked = blocked.Union(PortLayout.ToPolygon(gf, keepClear).Buffer(0));
+            }
+            if (obstacles != null)
+            {
+                foreach (Vector2[] obstacle in obstacles)
+                {
+                    if (obstacle != null && obstacle.Length >= 3) blocked = blocked.Union(PortLayout.ToPolygon(gf, obstacle).Buffer(0));
+                }
             }
             Geometry free = (siteGeom.IsValid ? siteGeom : siteGeom.Buffer(0)).Buffer(-CLEARANCE)
                 .Difference(blocked.Buffer(CLEARANCE));

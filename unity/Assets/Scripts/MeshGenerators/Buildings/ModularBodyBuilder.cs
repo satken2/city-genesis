@@ -120,6 +120,8 @@ public static class ModularBodyBuilder
     /// <param name="occupiedFootprint">Footprint before entrance/exterior-stair setbacks. Scatter parts lie outside it. Null uses footprint.</param>
     /// <param name="visual_variant2">Random seed for scatter placement.</param>
     /// <param name="fillFringe">Drawn range for fill parts beyond the parcel (local XZ like footprint; <see cref="FillLayout"/>). Null fills only the parcel.</param>
+    /// <param name="builtFloors">Floors drawn from the ground (a construction site's finished part). Fewer than floors leaves the body open at that floor; each floor keeps the level it has in the completed building.</param>
+    /// <param name="siteDecorations">False draws the body alone, for a construction site that draws its own ground.</param>
     public static BodyMeshData GenerateBody(
         Vector2[] footprint,
         int floors,
@@ -135,7 +137,9 @@ public static class ModularBodyBuilder
         ExteriorStairBuilder.Layout stairs = null,
         Vector2[] occupiedFootprint = null,
         float visual_variant2 = 0f,
-        Vector2[] fillFringe = null)
+        Vector2[] fillFringe = null,
+        int builtFloors = int.MaxValue,
+        bool siteDecorations = true)
     {
         using var scope = bodyMarker.Auto();
         int variantNumber = BuildingMeshUtils.ResolveModelId(prefix, visual_variant);
@@ -148,7 +152,7 @@ public static class ModularBodyBuilder
         if (resolvedSuffix < 0)
         {
             Debug.LogWarning($"[MBB] mid-w1 が全く存在しないため DefaultBodyBuilder にフォールバック (prefix={prefix})");
-            return DefaultBodyBuilder.GenerateBody(footprint, floors, floorHeight);
+            return DefaultBodyBuilder.GenerateBody(footprint, Mathf.Min(floors, builtFloors), floorHeight);
         }
 
         UnityLog.If(LocalConstants.UNITY_LOG_BUILDING, $"[MBB] resolvedSuffix={resolvedSuffix}");
@@ -180,6 +184,7 @@ public static class ModularBodyBuilder
                 floorStart = 0;
                 floorEnd = floors;
             }
+            floorEnd = Mathf.Min(floorEnd, builtFloors);
 
             UnityLog.If(LocalConstants.UNITY_LOG_BUILDING, $"[MBB] 階範囲: {floorStart}〜{floorEnd - 1} (全{floorEnd - floorStart}階), 頂点数={n}");
 
@@ -278,7 +283,7 @@ public static class ModularBodyBuilder
         if (!isGroundModel && combineInstances.Count == 0)
         {
             Debug.LogWarning($"[MBB] 建物パーツが0件のため DefaultBodyBuilder にフォールバック (prefix={prefix})");
-            return DefaultBodyBuilder.GenerateBody(footprint, floors, floorHeight);
+            return DefaultBodyBuilder.GenerateBody(footprint, Mathf.Min(floors, builtFloors), floorHeight);
         }
 
         // --- Site decorations (fences/tiles/scatter/fill/ground panels) ---
@@ -293,7 +298,7 @@ public static class ModularBodyBuilder
         bool deformToTerrain = isDynamic;
         Vector2[] sitePolygon = fenceFootprint != null && fenceFootprint.Length >= 3
             ? fenceFootprint : footprint;
-        GenerateSiteDecorations(
+        if (siteDecorations) GenerateSiteDecorations(
             prefix, resolvedSuffix,
             fenceFootprint,
             isGroundModel ? sitePolygon : null,
@@ -1015,13 +1020,14 @@ public static class ModularBodyBuilder
     }
 
     /// <summary>
-    /// Place {folder}/{series}1, 2, … and {series}-single1, 2, … at <see cref="ScatterLayout"/> positions outside keepClear and, unless overFootprint,
-    /// the footprint. Single kinds appear at most once per building. Do nothing if absent.
+    /// Place {folder}/{series}1, 2, … and {series}-single1, 2, … at <see cref="ScatterLayout"/> positions outside keepClear, obstacles and,
+    /// unless overFootprint, the footprint. Single kinds appear at most once per building. Do nothing if absent.
     /// </summary>
     private static void GenerateScatter(
         string folder, string series, Vector2[] site, Vector2[] footprint, bool overFootprint, Vector2[] keepClear, float seed,
         Vector3 centerPointWorld, bool deformToTerrain,
-        List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes)
+        List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes,
+        IReadOnlyList<Vector2[]> obstacles = null)
     {
         using var scope = scatterMarker.Auto();
         var parts = new SiteParts();
@@ -1032,7 +1038,7 @@ public static class ModularBodyBuilder
             return;
         }
 
-        List<ScatterLayout.Item> items = ScatterLayout.Plan(site, footprint, overFootprint, keepClear, parts.kinds, Mathf.FloorToInt(Mathf.Clamp01(seed) * 1000000f));
+        List<ScatterLayout.Item> items = ScatterLayout.Plan(site, footprint, overFootprint, keepClear, parts.kinds, Mathf.FloorToInt(Mathf.Clamp01(seed) * 1000000f), obstacles);
         PlaceSiteParts(parts, items, centerPointWorld, deformToTerrain, combineInstances, allMaterials);
 
         UnityLog.If(LocalConstants.UNITY_LOG_BUILDING, () => $"[MBB] 散布パーツ: {items.Count}個配置 ({folder}/{series}*)");
@@ -1041,10 +1047,13 @@ public static class ModularBodyBuilder
     /// <summary>
     /// Scatter standard parts (common/{series}1, 2, … and {series}-single1, 2, …) over the site outside occupied, by the same placement
     /// and grounding as a building's own scatter parts. For construction sites, whose machinery and materials are not the building's parts.
-    /// occupied is the area the site's structure covers (CCW; its first edge orients the parts). Deferred like other site decorations.
+    /// occupied is the area the site's structure covers (CCW; its first edge orients the parts), left open to the parts with overOccupied
+    /// while nothing stands there yet. obstacles are the things already standing on the site (CCW; may be null).
+    /// Deferred like other site decorations.
     /// </summary>
     public static void GenerateCommonScatter(
-        string series, Vector2[] site, Vector2[] occupied, float seed, Vector3 centerPointWorld, bool deformToTerrain,
+        string series, Vector2[] site, Vector2[] occupied, bool overOccupied, IReadOnlyList<Vector2[]> obstacles,
+        float seed, Vector3 centerPointWorld, bool deformToTerrain,
         List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes)
     {
         if (site == null || site.Length < 3 || occupied == null || occupied.Length < 3) return;
@@ -1052,11 +1061,11 @@ public static class ModularBodyBuilder
         if (BuildingExteriorRenderer.Capture != null && BuildingExteriorRenderer.DeferSiteDecorations)
         {
             BuildingExteriorRenderer.Capture.Add((meshes, materials, temporary) => GenerateScatter(
-                folder, series, site, occupied, false, null, seed, centerPointWorld, deformToTerrain, meshes, materials, temporary));
+                folder, series, site, occupied, overOccupied, null, seed, centerPointWorld, deformToTerrain, meshes, materials, temporary, obstacles));
             return;
         }
-        GenerateScatter(folder, series, site, occupied, false, null, seed, centerPointWorld, deformToTerrain,
-            combineInstances, allMaterials, temporaryMeshes);
+        GenerateScatter(folder, series, site, occupied, overOccupied, null, seed, centerPointWorld, deformToTerrain,
+            combineInstances, allMaterials, temporaryMeshes, obstacles);
     }
 
     /// <summary>Distance (m) a wall-style part reaches from the edge it is tiled along, across the edge.</summary>
@@ -1552,7 +1561,7 @@ public static class ModularBodyBuilder
     /// of GenerateWallSegments / GenerateCornerSegment / MeasureCornerExtentAlongEdge
     /// directly on the footprint. Corner hinges (origins) match footprint vertices;
     /// walls leave space for corner projections at both ends. No offset.
-    /// Unlike fences, Y-scale each level to targetHeight (floor height), for builtFloors levels.
+    /// Unlike fences, Y-scale each level to targetHeight (floor height), for the levels from startFloor up to builtFloors.
     /// wallModule / cornerModule are single parts shared across all edges/vertices.
     /// The top parts form one more ring at authored height on the stacked levels (the lift erected ahead of the structure).
     /// </summary>
@@ -1562,27 +1571,31 @@ public static class ModularBodyBuilder
     /// <param name="topWallModule">Wall part of the top ring. Null omits the ring.</param>
     /// <param name="topCornerModule">Corner part of the top ring. May be null (walls only).</param>
     /// <param name="floorHeight">Height per floor (m). Parts are Y-scaled to this.</param>
-    /// <param name="builtFloors">Number of levels to stack (constructed floors).</param>
+    /// <param name="startFloor">Floor the lowest level stands on (the finished floors below it are bare).</param>
+    /// <param name="builtFloors">Floor the stacked levels reach (constructed floors). Nothing is stacked when it does not exceed startFloor.</param>
     public static void GenerateScaffoldSegments(
         Vector2[] footprint,
         GameObject wallModule, Material[] wallMaterials,
         GameObject cornerModule, Material[] cornerMaterials,
         GameObject topWallModule, Material[] topWallMaterials,
         GameObject topCornerModule, Material[] topCornerMaterials,
-        float floorHeight, int builtFloors,
+        float floorHeight, int startFloor, int builtFloors,
         List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes)
     {
         if (footprint == null || footprint.Length < 3 || wallModule == null) return;
         var wallSources = new Dictionary<GameObject, Mesh>();
         var cornerSources = new Dictionary<(GameObject module, float angle), Mesh>();
 
-        int floorStart = combineInstances.Count;
-        AppendScaffoldRing(footprint, 0f, wallModule, wallMaterials, cornerModule, cornerMaterials, floorHeight,
-            wallSources, cornerSources, combineInstances, allMaterials, temporaryMeshes);
-        int floorCount = combineInstances.Count - floorStart;
-        for (int level = 1; level < builtFloors; level++)
+        if (builtFloors > startFloor)
         {
-            AppendTranslatedFloor(floorStart, floorCount, level * floorHeight, combineInstances, allMaterials);
+            int floorStart = combineInstances.Count;
+            AppendScaffoldRing(footprint, startFloor * floorHeight, wallModule, wallMaterials, cornerModule, cornerMaterials, floorHeight,
+                wallSources, cornerSources, combineInstances, allMaterials, temporaryMeshes);
+            int floorCount = combineInstances.Count - floorStart;
+            for (int level = 1; level < builtFloors - startFloor; level++)
+            {
+                AppendTranslatedFloor(floorStart, floorCount, level * floorHeight, combineInstances, allMaterials);
+            }
         }
 
         if (topWallModule != null)

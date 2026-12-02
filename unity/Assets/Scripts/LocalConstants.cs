@@ -84,15 +84,36 @@ public static class LocalConstants
 
     // ------------------------------------------------------------------
     // 3D rendering during construction (STATUS_CONSTRUCTING).
-    // Buildings: dirt mound covering the site + scaffold ring (scaffold-wall/corner) + crane (crane-base/mid/top).
+    // Buildings: dirt mound covering the site, then what the site's kind stands on it (ConstructionSiteStage).
     // Paths: dirt strip covering the route + elevated pillars only + tunnel portals only.
     // ------------------------------------------------------------------
 
-    /// <summary>Minimum logical floor count for a crane. Lower-rise construction sites do not get tower cranes.</summary>
+    /// <summary>Share of the construction progress spent on earthworks before anything stands (every kind of site).</summary>
+    public const float CONSTRUCTION_GROUNDWORK_SHARE = 0.3f;
+
+    /// <summary>Share of the progress at the end during which a building stands finished on bare ground, without scaffolding or cranes.</summary>
+    public const float CONSTRUCTION_FINISHING_SHARE = 0.2f;
+
+    /// <summary>Minimum floor count for a tower crane on a building. Lower-rise construction sites do not get one.</summary>
     public const int CONSTRUCTION_CRANE_MIN_FLOORS = 4;
 
-    /// <summary>Crane segments above the current scaffold height (builtFloors), representing a tower crane rising above the building.</summary>
-    public const int CONSTRUCTION_CRANE_EXTRA_LEVELS = 2;
+    /// <summary>Minimum floor count built as a tower: scaffolding only around the floors under work, above the finished floors.</summary>
+    public const int CONSTRUCTION_TOWER_MIN_FLOORS = 20;
+
+    /// <summary>Floors a tower's scaffolding covers below the steel frame.</summary>
+    public const int CONSTRUCTION_TOWER_SCAFFOLD_FLOORS = 10;
+
+    /// <summary>Floors of bare steel frame a tower's structure leads its scaffolding by.</summary>
+    public const int CONSTRUCTION_TOWER_FRAME_FLOORS = 2;
+
+    /// <summary>Footprint area (m²) per crane on a building's top, and the most cranes one building gets.</summary>
+    public const float CONSTRUCTION_BUILDING_CRANE_AREA = 1500f;
+    public const int CONSTRUCTION_BUILDING_CRANE_MAX = 3;
+
+    /// <summary>Site area (m²) per tower crane on a facility's site (smaller sites get none), the most one site gets, and the mast height (m).</summary>
+    public const float CONSTRUCTION_FACILITY_CRANE_AREA = 5000f;
+    public const int CONSTRUCTION_FACILITY_CRANE_MAX = 4;
+    public const float CONSTRUCTION_FACILITY_CRANE_HEIGHT = 40f;
 
     /// <summary>Base dirt-mound thickness (m). Site and road dirt rises this far above the ground.</summary>
     public const float CONSTRUCTION_DIRT_THICKNESS = 0.4f;
