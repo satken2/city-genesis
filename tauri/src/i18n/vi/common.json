@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "Diện tích chiếm đất của tòa nhà gốc không vừa lô đất này",
     "BUILDING_INCOMPATIBLE_TERRAIN": "Không thể xây tòa nhà này trên địa hình ở đây",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "Không thể xây tòa nhà này trên địa hình ở đây",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Độ sâu nước ở bờ kè này khoảng {{depth}} m. Tòa nhà này cần ít nhất {{required}} m",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Độ sâu của vùng nước thông ra rìa bản đồ ở bờ kè này khoảng {{depth}} m. Tòa nhà này cần ít nhất {{required}} m",
     "BUILDING_OVERLAP_PATH": "Chồng lên đường",
     "BUILDING_OVERLAP_PARCEL": "Chồng lên lô đất hiện có",
     "BUILDING_OVERLAP_CITY_BUILDING": "Chồng lên công trình của thành phố hoặc khu đất dự kiến xây dựng",

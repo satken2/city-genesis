@@ -570,7 +570,7 @@ namespace GeneratedModels
         public float limit_height;
         /// <summary>ID of the building agent using the parcel (-1 if vacant).</summary>
         public int usage_id;
-        /// <summary>Water depth just beyond the quay (m). A port can be built only if the parcel meets or exceeds the port's required depth (berth_depth in agent_master). Returns 0 for non-coastal parcels.</summary>
+        /// <summary>Water depth just beyond the quay (m), measured only on water that connects to the edge of the map. A port can be built only if the parcel meets or exceeds the port's required depth (berth_depth in agent_master). Returns 0 for non-coastal parcels.</summary>
         public float water_depth;
         /// <summary>ID of the owner agent, either a private agent or the city government.</summary>
         public int? owner_agent_id;
@@ -601,7 +601,7 @@ namespace GeneratedModels
         public Dictionary<string, float> resource_id;
         /// <summary>Average terrain slope (dimensionless). Used to determine construction difficulty.</summary>
         public float terrain_slope;
-        /// <summary>Water depth just beyond the quay (m). A port can be built only if the parcel meets or exceeds the port's required depth (berth_depth in agent_master). Returns 0 for non-coastal parcels.</summary>
+        /// <summary>Water depth just beyond the quay (m), measured only on water that connects to the edge of the map. A port can be built only if the parcel meets or exceeds the port's required depth (berth_depth in agent_master). Returns 0 for non-coastal parcels.</summary>
         public float water_depth;
         /// <summary>Maps resource types to the names of natural resources overlapping the parcel. Computed on the server. The type may vary.</summary>
         public object name_resource;

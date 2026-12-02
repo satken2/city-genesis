@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "Grunnflaten til kildebygningen får ikke plass på denne parsellen",
     "BUILDING_INCOMPATIBLE_TERRAIN": "Denne bygningen kan ikke bygges på terrenget her",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "Denne bygningen kan ikke bygges på terrenget her",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Vanndybden ved kaien her er ca. {{depth}} m. Denne bygningen trenger minst {{required}} m",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Vanndybden ved kaien her, i vann som når ut til kartkanten, er ca. {{depth}} m. Denne bygningen trenger minst {{required}} m",
     "BUILDING_OVERLAP_PATH": "Overlapper en vei",
     "BUILDING_OVERLAP_PARCEL": "Overlapper en eksisterende parsell",
     "BUILDING_OVERLAP_CITY_BUILDING": "Overlapper et kommunalt anlegg eller en planlagt byggetomt",

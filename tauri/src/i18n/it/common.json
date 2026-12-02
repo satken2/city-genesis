@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "L'impronta dell'edificio originale non entra in questo lotto",
     "BUILDING_INCOMPATIBLE_TERRAIN": "Su questo terreno non è possibile costruire questo edificio",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "Su questo terreno non è possibile costruire questo edificio",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Qui il fondale presso il muro di sponda è profondo circa {{depth}} m. Questo edificio richiede almeno {{required}} m",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Qui, presso il muro di sponda, il fondale delle acque collegate al bordo della mappa è profondo circa {{depth}} m. Questo edificio richiede almeno {{required}} m",
     "BUILDING_OVERLAP_PATH": "Si sovrappone a una strada",
     "BUILDING_OVERLAP_PARCEL": "Si sovrappone a un lotto esistente",
     "BUILDING_OVERLAP_CITY_BUILDING": "Si sovrappone a una struttura comunale o a un'area di costruzione prevista",

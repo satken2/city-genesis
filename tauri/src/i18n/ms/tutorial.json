@@ -523,11 +523,11 @@
       },
       "step4": {
         "title": "Bina dermaga kapal tangki",
-        "description": "Kapal tangki yang membawa minyak mentah ialah kapal besar, jadi pelabuhan hanya boleh dibina di tempat laut di hadapan dermaganya cukup dalam. Laut di hadapan dermaga tanah tebus guna adalah dalam, jadi ia sesuai untuk pelabuhan. Tekan ikon bangunan, pilih “Dermaga kapal tangki” dalam kategori “Pelabuhan”, klik kiri di dalam bulatan kuning di atas dermaga untuk menetapkan kedudukan, kemudian tekan “Sahkan” dalam panel pembinaan. Apabila pelabuhan dibina, lorong penghubung ke lorong kapal besar di luar pesisir akan dibuat secara automatik supaya kapal boleh keluar masuk. Pelajaran ini melangkau tempoh pembinaan."
+        "description": "Kapal tangki yang membawa minyak mentah ialah kapal besar, jadi pelabuhan hanya boleh dibina di tempat laut di hadapan dermaganya cukup dalam. Laut di hadapan dermaga tanah tebus guna adalah dalam, jadi ia sesuai untuk pelabuhan. Tekan ikon bangunan, pilih “Dermaga kapal tangki” dalam kategori “Pelabuhan”, klik kiri di dalam bulatan kuning di atas dermaga untuk menetapkan kedudukan, kemudian tekan “Sahkan” dalam panel pembinaan. Pelajaran ini melangkau tempoh pembinaan."
       },
       "step5": {
         "title": "Rentangkan jambatan gantung di muara teluk",
-        "description": "Lebuh raya terputus di kedua-dua tebing muara teluk. Muara teluk selebar 1.6km, terlalu lebar untuk jambatan biasa yang bertiang berderet, jadi sambungkannya dengan jambatan gantung yang boleh merentasi jarak jauh sekali gus. Lorong kapal besar melalui bawah jambatan, jadi jambatan mesti dibina cukup tinggi supaya kapal tidak terlanggar. Hujung lebuh raya di kedua-dua tebing sudah diselaraskan dengan ketinggian itu. Buka “Jalan, kereta api & infrastruktur” pada panel ikon, pilih “Jambatan gantung 4 lorong” di bawah “Lebuh raya”, dan tarik dari hujung utara (bulatan biru muda) ke hujung selatan (bulatan kuning). Klik kanan untuk menetapkan bentuk, tekan “Sahkan” dalam panel pembinaan, kemudian tekan “Seterusnya”."
+        "description": "Lebuh raya terputus di kedua-dua tebing muara teluk. Muara teluk selebar 1.6km, terlalu lebar untuk jambatan biasa yang bertiang berderet, jadi sambungkannya dengan jambatan gantung yang boleh merentasi jarak jauh sekali gus. Buka “Jalan, kereta api & infrastruktur” pada panel ikon, pilih “Jambatan gantung 4 lorong” di bawah “Lebuh raya”, dan tarik dari hujung utara (bulatan biru muda) ke hujung selatan (bulatan kuning). Klik kanan untuk menetapkan bentuk, tekan “Sahkan” dalam panel pembinaan, kemudian tekan “Seterusnya”."
       },
       "step6": {
         "title": "Cari medan minyak dasar laut",

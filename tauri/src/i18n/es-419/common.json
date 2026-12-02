@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "La huella del edificio original no cabe en esta parcela",
     "BUILDING_INCOMPATIBLE_TERRAIN": "Este edificio no se puede construir en este tipo de terreno",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "Este edificio no se puede construir en este tipo de terreno",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "El agua frente a este muelle tiene unos {{depth}} m de profundidad. Este edificio necesita al menos {{required}} m",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Frente a este muelle, el agua conectada con el borde del mapa tiene unos {{depth}} m de profundidad. Este edificio necesita al menos {{required}} m",
     "BUILDING_OVERLAP_PATH": "Se traslapa con una calle",
     "BUILDING_OVERLAP_PARCEL": "Se traslapa con una parcela existente",
     "BUILDING_OVERLAP_CITY_BUILDING": "Se traslapa con una instalación municipal o un sitio de construcción planificado",

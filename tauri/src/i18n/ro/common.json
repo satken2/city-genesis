@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "Amprenta clădirii sursă nu încape pe această parcelă",
     "BUILDING_INCOMPATIBLE_TERRAIN": "Această clădire nu poate fi construită pe terenul de aici",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "Această clădire nu poate fi construită pe terenul de aici",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Adâncimea apei la acest cheu este de aproximativ {{depth}} m. Clădirea are nevoie de cel puțin {{required}} m",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Adâncimea apei de la acest cheu care ajunge până la marginea hărții este de aproximativ {{depth}} m. Clădirea are nevoie de cel puțin {{required}} m",
     "BUILDING_OVERLAP_PATH": "Se suprapune cu un drum",
     "BUILDING_OVERLAP_PARCEL": "Se suprapune cu o parcelă existentă",
     "BUILDING_OVERLAP_CITY_BUILDING": "Se suprapune cu o facilitate a orașului sau cu un amplasament planificat",

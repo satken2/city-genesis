@@ -523,11 +523,11 @@
       },
       "step4": {
         "title": "Bygg tankerkajen",
-        "description": "Tankfartygen som fraktar råolja är stora, så en hamn kan bara byggas där vattnet framför kajen är tillräckligt djupt. Vid kajen på den utfyllda marken är vattnet djupt, så den passar bra för en hamn. Tryck på byggnadsikonen, välj ”Tankerkaj” i kategorin ”Hamnar”, vänsterklicka inuti den gula cirkeln på kajen för att bestämma platsen och tryck på ”Bekräfta” i byggpanelen. När en hamn byggs dras automatiskt en anslutande farled ut till den stora farleden till havs, så att fartyg kan komma och gå. I den här lektionen hoppas byggtiden över."
+        "description": "Tankfartygen som fraktar råolja är stora, så en hamn kan bara byggas där vattnet framför kajen är tillräckligt djupt. Vid kajen på den utfyllda marken är vattnet djupt, så den passar bra för en hamn. Tryck på byggnadsikonen, välj ”Tankerkaj” i kategorin ”Hamnar”, vänsterklicka inuti den gula cirkeln på kajen för att bestämma platsen och tryck på ”Bekräfta” i byggpanelen. I den här lektionen hoppas byggtiden över."
       },
       "step5": {
         "title": "Slå en hängbro över vikens mynning",
-        "description": "Motorvägen tar slut på båda sidor om vikens mynning. Mynningen är hela 1,6 km bred, för bred för en vanlig bro på rader av brostöd, så förbind sidorna med en hängbro som klarar ett långt spann i ett enda svep. Under bron går farleden för stora fartyg, så bron måste ligga så högt att fartygen inte slår i. Motorvägens ändar på båda stränderna ligger redan på den höjden. Öppna ”Vägar, järnväg och infrastruktur” i ikonpanelen, välj ”Fyrfilig hängbro” under ”Motorvägar” och dra den från den norra änden (ljusblå cirkel) till den södra änden (gul cirkel). Högerklicka för att bestämma formen, tryck på ”Bekräfta” i byggpanelen och tryck sedan på ”Nästa”."
+        "description": "Motorvägen tar slut på båda sidor om vikens mynning. Mynningen är hela 1,6 km bred, för bred för en vanlig bro på rader av brostöd, så förbind sidorna med en hängbro som klarar ett långt spann i ett enda svep. Öppna ”Vägar, järnväg och infrastruktur” i ikonpanelen, välj ”Fyrfilig hängbro” under ”Motorvägar” och dra den från den norra änden (ljusblå cirkel) till den södra änden (gul cirkel). Högerklicka för att bestämma formen, tryck på ”Bekräfta” i byggpanelen och tryck sedan på ”Nästa”."
       },
       "step6": {
         "title": "Leta efter oljefältet under havsbotten",

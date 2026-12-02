@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "Obrys budynku-wzorca nie mieści się na tej działce",
     "BUILDING_INCOMPATIBLE_TERRAIN": "Na terenie w tym miejscu nie można postawić tego budynku",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "Na terenie w tym miejscu nie można postawić tego budynku",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Głębokość wody przy nabrzeżu w tym miejscu wynosi ok. {{depth}} m. Ten budynek wymaga co najmniej {{required}} m",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Przy nabrzeżu w tym miejscu głębokość wody połączonej z krawędzią mapy wynosi ok. {{depth}} m. Ten budynek wymaga co najmniej {{required}} m",
     "BUILDING_OVERLAP_PATH": "Nakłada się na drogę",
     "BUILDING_OVERLAP_PARCEL": "Nakłada się na istniejącą działkę",
     "BUILDING_OVERLAP_CITY_BUILDING": "Nakłada się na obiekt miejski lub planowany teren budowy",

@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "لا تتسع قطعة الأرض هذه لمسقط المبنى المصدر",
     "BUILDING_INCOMPATIBLE_TERRAIN": "لا يمكن بناء هذا المبنى على تضاريس هذا الموضع",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "لا يمكن بناء هذا المبنى على تضاريس هذا الموضع",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "عمق المياه عند الجدار البحري في هذا الموضع نحو {{depth}} م، ويحتاج هذا المبنى إلى {{required}} م على الأقل",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "عمق المياه المتصلة بحافة الخريطة عند الجدار الساحلي في هذا الموضع نحو {{depth}} م. يحتاج هذا المبنى إلى {{required}} م على الأقل",
     "BUILDING_OVERLAP_PATH": "يتداخل مع طريق",
     "BUILDING_OVERLAP_PARCEL": "يتداخل مع قطعة أرض قائمة",
     "BUILDING_OVERLAP_CITY_BUILDING": "يتداخل مع منشأة تابعة للمدينة أو موقع بناء مخطط",

@@ -523,11 +523,11 @@
       },
       "step4": {
         "title": "Zbuduj molo dla tankowców",
-        "description": "Tankowce przewożące ropę to duże statki, więc port można zbudować tylko tam, gdzie morze przed nabrzeżem jest wystarczająco głębokie. Przed nabrzeżem zasypanego terenu woda jest głęboka, więc to dobre miejsce na port. Kliknij ikonę budynków, w kategorii „Porty” wybierz „Nabrzeże tankowców”, kliknij lewym przyciskiem myszy wewnątrz żółtego okręgu na nabrzeżu, aby wskazać miejsce, i kliknij „Zatwierdź” w panelu budowy. Po zbudowaniu portu automatycznie powstanie szlak łączący go ze szlakiem dla dużych statków na otwartym morzu, dzięki czemu statki będą mogły wpływać i wypływać. W tym samouczku czas budowy zostanie pominięty."
+        "description": "Tankowce przewożące ropę to duże statki, więc port można zbudować tylko tam, gdzie morze przed nabrzeżem jest wystarczająco głębokie. Przed nabrzeżem zasypanego terenu woda jest głęboka, więc to dobre miejsce na port. Kliknij ikonę budynków, w kategorii „Porty” wybierz „Nabrzeże tankowców”, kliknij lewym przyciskiem myszy wewnątrz żółtego okręgu na nabrzeżu, aby wskazać miejsce, i kliknij „Zatwierdź” w panelu budowy. W tym samouczku czas budowy zostanie pominięty."
       },
       "step5": {
         "title": "Przerzuć most wiszący nad wejściem do zatoki",
-        "description": "Autostrada urywa się na obu brzegach wejścia do zatoki. Wejście ma aż 1,6 km szerokości i zwykły most na rzędzie filarów go nie pokona, więc połącz brzegi mostem wiszącym, który pokonuje długi dystans jednym przęsłem. Pod mostem biegnie szlak dużych statków, dlatego trzeba go zbudować na takiej wysokości, aby statki o niego nie zahaczały. Końce autostrady na obu brzegach są już na tej wysokości. W panelu ikon otwórz menu „Drogi, kolej i infrastruktura”, w kategorii „Autostrady” wybierz „4-pasowy most wiszący” i poprowadź go od północnego końca (jasnoniebieski okrąg) do południowego (żółty okrąg). Zatwierdź kształt prawym przyciskiem myszy, kliknij „Zatwierdź” w panelu budowy, a potem „Dalej”."
+        "description": "Autostrada urywa się na obu brzegach wejścia do zatoki. Wejście ma aż 1,6 km szerokości i zwykły most na rzędzie filarów go nie pokona, więc połącz brzegi mostem wiszącym, który pokonuje długi dystans jednym przęsłem. W panelu ikon otwórz menu „Drogi, kolej i infrastruktura”, w kategorii „Autostrady” wybierz „4-pasowy most wiszący” i poprowadź go od północnego końca (jasnoniebieski okrąg) do południowego (żółty okrąg). Zatwierdź kształt prawym przyciskiem myszy, kliknij „Zatwierdź” w panelu budowy, a potem „Dalej”."
       },
       "step6": {
         "title": "Znajdź podmorskie złoże ropy",

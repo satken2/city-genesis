@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "复制源建筑的占地无法容纳于此地块",
     "BUILDING_INCOMPATIBLE_TERRAIN": "此处的地形无法建造该建筑",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "此处的地形无法建造该建筑",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "此处岸壁前的水深约为{{depth}}米。该建筑需要至少{{required}}米",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "此处岸壁前与地图边缘相连的水域水深约为{{depth}}米。该建筑需要至少{{required}}米",
     "BUILDING_OVERLAP_PATH": "与道路重叠",
     "BUILDING_OVERLAP_PARCEL": "与现有地块重叠",
     "BUILDING_OVERLAP_CITY_BUILDING": "与市政设施或计划建设用地重叠",

@@ -120,7 +120,7 @@
       "overlap_slum": "Überschneidet sich mit einem Elendsviertel",
       "overlap_path": "Überschneidet sich mit einer Straße",
       "incompatible_parcel_type": "Auf dem Gelände an dieser Stelle kann dieses Gebäude nicht gebaut werden",
-      "insufficient_water_depth": "Das Wasser an der Kaimauer ist hier etwa {{depth}} m tief. Dieses Gebäude benötigt mindestens {{required}} m",
+      "insufficient_water_depth": "Das Wasser an der Kaimauer, das bis zum Kartenrand reicht, ist hier etwa {{depth}} m tief. Dieses Gebäude benötigt mindestens {{required}} m",
       "not_city_land": "Überschneidet sich mit einem Grundstück, das nicht der Stadtverwaltung gehört",
       "too_small": "Die Grundfläche beträgt {{area}} m² und unterschreitet die Mindestbebauungsfläche dieses Gebäudes von {{minimum}} m²",
       "too_large": "Die Grundfläche beträgt {{area}} m² und überschreitet die maximale Bebauungsfläche dieses Gebäudes von {{maximum}} m²",
@@ -139,7 +139,7 @@
     "copyInvalid": {
       "does_not_fit": "Die Grundfläche des Vorlagegebäudes passt nicht auf dieses Grundstück",
       "incompatible_parcel_type": "Auf dieser Grundstücksart kann dieses Gebäude nicht gebaut werden",
-      "insufficient_water_depth": "Das Wasser an der Kaimauer ist hier etwa {{depth}} m tief. Dieses Gebäude benötigt mindestens {{required}} m",
+      "insufficient_water_depth": "Das Wasser an der Kaimauer, das bis zum Kartenrand reicht, ist hier etwa {{depth}} m tief. Dieses Gebäude benötigt mindestens {{required}} m",
       "regulation": "Verstößt gegen die Bauvorschriften und kann nicht gebaut werden",
       "too_small": "Die Grundfläche beträgt {{area}} m² und unterschreitet die Mindestbebauungsfläche dieses Gebäudes von {{minimum}} m²",
       "too_large": "Die Grundfläche beträgt {{area}} m² und überschreitet die maximale Bebauungsfläche dieses Gebäudes von {{maximum}} m²",

@@ -120,7 +120,7 @@
       "overlap_slum": "Átfed egy nyomornegyedet",
       "overlap_path": "Átfed egy utat",
       "incompatible_parcel_type": "Ezen a terepen nem építhető fel ez az épület",
-      "insufficient_water_depth": "A víz mélysége ennél a rakpartnál kb. {{depth}} m. Ehhez az épülethez legalább {{required}} m kell",
+      "insufficient_water_depth": "A térkép széléig érő víz mélysége ennél a rakpartnál kb. {{depth}} m. Ehhez az épülethez legalább {{required}} m kell",
       "not_city_land": "Átfed egy olyan telket, amely nem az önkormányzat tulajdona",
       "too_small": "Az alapterület {{area}} m², ami kevesebb, mint az épület minimális beépített területe ({{minimum}} m²)",
       "too_large": "Az alapterület {{area}} m², ami több, mint az épület legnagyobb beépített területe ({{maximum}} m²)",
@@ -139,7 +139,7 @@
     "copyInvalid": {
       "does_not_fit": "A forrásépület alapterülete nem fér el ezen a telken",
       "incompatible_parcel_type": "Erre a telektípusra nem építhető fel ez az épület",
-      "insufficient_water_depth": "A víz mélysége ennél a rakpartnál kb. {{depth}} m. Ehhez az épülethez legalább {{required}} m kell",
+      "insufficient_water_depth": "A térkép széléig érő víz mélysége ennél a rakpartnál kb. {{depth}} m. Ehhez az épülethez legalább {{required}} m kell",
       "regulation": "Építési szabályozásba ütközik, ezért nem építhető fel",
       "too_small": "Az alapterület {{area}} m², ami kevesebb, mint az épület minimális beépített területe ({{minimum}} m²)",
       "too_large": "Az alapterület {{area}} m², ami több, mint az épület legnagyobb beépített területe ({{maximum}} m²)",

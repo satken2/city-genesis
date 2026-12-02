@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "Το αποτύπωμα του αρχικού κτιρίου δεν χωράει σε αυτό το οικόπεδο",
     "BUILDING_INCOMPATIBLE_TERRAIN": "Αυτό το κτίριο δεν μπορεί να χτιστεί σε αυτό το έδαφος",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "Αυτό το κτίριο δεν μπορεί να χτιστεί σε αυτό το έδαφος",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Το βάθος του νερού σε αυτό το κρηπίδωμα είναι περίπου {{depth}} m. Αυτό το κτίριο χρειάζεται τουλάχιστον {{required}} m",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Σε αυτό το κρηπίδωμα, το βάθος του νερού που φτάνει ως την άκρη του χάρτη είναι περίπου {{depth}} m. Αυτό το κτίριο χρειάζεται τουλάχιστον {{required}} m",
     "BUILDING_OVERLAP_PATH": "Επικαλύπτει δρόμο",
     "BUILDING_OVERLAP_PARCEL": "Επικαλύπτει υπάρχον οικόπεδο",
     "BUILDING_OVERLAP_CITY_BUILDING": "Επικαλύπτει δημοτική εγκατάσταση ή χώρο προγραμματισμένης κατασκευής",

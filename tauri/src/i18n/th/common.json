@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "ฐานอาคารของอาคารต้นแบบไม่พอดีกับแปลงที่ดินนี้",
     "BUILDING_INCOMPATIBLE_TERRAIN": "สร้างอาคารนี้บนภูมิประเทศตรงนี้ไม่ได้",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "สร้างอาคารนี้บนภูมิประเทศตรงนี้ไม่ได้",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "ความลึกน้ำที่กำแพงท่าเทียบเรือตรงนี้ประมาณ {{depth}} m อาคารนี้ต้องการอย่างน้อย {{required}} m",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "ผืนน้ำหน้ากำแพงท่าเทียบเรือตรงนี้ที่เชื่อมต่อถึงขอบแผนที่ลึกประมาณ {{depth}} m อาคารนี้ต้องการอย่างน้อย {{required}} m",
     "BUILDING_OVERLAP_PATH": "ทับซ้อนกับถนน",
     "BUILDING_OVERLAP_PARCEL": "ทับซ้อนกับแปลงที่ดินที่มีอยู่",
     "BUILDING_OVERLAP_CITY_BUILDING": "ทับซ้อนกับสิ่งก่อสร้างของเมืองหรือพื้นที่ที่วางแผนก่อสร้าง",

@@ -120,7 +120,7 @@
       "overlap_slum": "Overlapper en slum",
       "overlap_path": "Overlapper en vei",
       "incompatible_parcel_type": "Denne bygningen kan ikke bygges på terrenget her",
-      "insufficient_water_depth": "Vanndybden ved kaien her er ca. {{depth}} m. Denne bygningen trenger minst {{required}} m",
+      "insufficient_water_depth": "Vanndybden ved kaien her, i vann som når ut til kartkanten, er ca. {{depth}} m. Denne bygningen trenger minst {{required}} m",
       "not_city_land": "Overlapper en parsell som ikke eies av kommunen",
       "too_small": "Grunnflaten er {{area}} m², under minste bebygde areal for denne bygningen på {{minimum}} m²",
       "too_large": "Grunnflaten er {{area}} m², over største bebygde areal for denne bygningen på {{maximum}} m²",
@@ -139,7 +139,7 @@
     "copyInvalid": {
       "does_not_fit": "Grunnflaten til kildebygningen får ikke plass på denne parsellen",
       "incompatible_parcel_type": "Denne bygningen kan ikke bygges på denne parselltypen",
-      "insufficient_water_depth": "Vanndybden ved kaien her er ca. {{depth}} m. Denne bygningen trenger minst {{required}} m",
+      "insufficient_water_depth": "Vanndybden ved kaien her, i vann som når ut til kartkanten, er ca. {{depth}} m. Denne bygningen trenger minst {{required}} m",
       "regulation": "Kan ikke bygges fordi det strider mot reguleringen",
       "too_small": "Grunnflaten er {{area}} m², under minste bebygde areal for denne bygningen på {{minimum}} m²",
       "too_large": "Grunnflaten er {{area}} m², over største bebygde areal for denne bygningen på {{maximum}} m²",

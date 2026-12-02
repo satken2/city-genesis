@@ -120,7 +120,7 @@
       "overlap_slum": "Bertumpang tindih dengan permukiman kumuh",
       "overlap_path": "Bertumpang tindih dengan jalan",
       "incompatible_parcel_type": "Bangunan ini tidak dapat dibangun di medan lokasi ini",
-      "insufficient_water_depth": "Kedalaman air di dinding dermaga lokasi ini sekitar {{depth}} m. Bangunan ini memerlukan setidaknya {{required}} m",
+      "insufficient_water_depth": "Di dinding dermaga lokasi ini, kedalaman air yang terhubung ke tepi peta sekitar {{depth}} m. Bangunan ini memerlukan setidaknya {{required}} m",
       "not_city_land": "Bertumpang tindih dengan kavling yang bukan milik pemerintah kota",
       "too_small": "Luas tapak {{area}} m², kurang dari luas dasar minimum bangunan ini, yaitu {{minimum}} m²",
       "too_large": "Luas tapak {{area}} m², melebihi luas dasar maksimum bangunan ini, yaitu {{maximum}} m²",
@@ -139,7 +139,7 @@
     "copyInvalid": {
       "does_not_fit": "Tapak bangunan sumber tidak muat di kavling ini",
       "incompatible_parcel_type": "Bangunan ini tidak dapat dibangun di jenis kavling ini",
-      "insufficient_water_depth": "Kedalaman air di dinding dermaga lokasi ini sekitar {{depth}} m. Bangunan ini memerlukan setidaknya {{required}} m",
+      "insufficient_water_depth": "Di dinding dermaga lokasi ini, kedalaman air yang terhubung ke tepi peta sekitar {{depth}} m. Bangunan ini memerlukan setidaknya {{required}} m",
       "regulation": "Tidak dapat dibangun karena melanggar peraturan bangunan",
       "too_small": "Luas tapak {{area}} m², kurang dari luas dasar minimum bangunan ini, yaitu {{minimum}} m²",
       "too_large": "Luas tapak {{area}} m², melebihi luas dasar maksimum bangunan ini, yaitu {{maximum}} m²",

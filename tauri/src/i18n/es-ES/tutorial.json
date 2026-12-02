@@ -523,11 +523,11 @@
       },
       "step4": {
         "title": "Construye el muelle para petroleros",
-        "description": "Los petroleros que transportan crudo son barcos grandes, así que un puerto solo puede construirse donde el mar frente al muelle tiene suficiente profundidad. El muelle del terreno ganado da a aguas profundas, ideal para un puerto. Abre la herramienta de edificios, elige «Muelle para petroleros» en la categoría «Puertos», haz clic izquierdo dentro del círculo amarillo sobre el muelle para fijar su lugar y confirma en el panel de construcción. Al construir un puerto, se traza automáticamente un canal de enlace hasta la ruta marítima oceánica mar adentro para que los barcos puedan entrar y salir. En esta lección se omite el plazo de obra."
+        "description": "Los petroleros que transportan crudo son barcos grandes, así que un puerto solo puede construirse donde el mar frente al muelle tiene suficiente profundidad. El muelle del terreno ganado da a aguas profundas, ideal para un puerto. Abre la herramienta de edificios, elige «Muelle para petroleros» en la categoría «Puertos», haz clic izquierdo dentro del círculo amarillo sobre el muelle para fijar su lugar y confirma en el panel de construcción. En esta lección se omite el plazo de obra."
       },
       "step5": {
         "title": "Tiende un puente sobre la boca de la bahía",
-        "description": "La autopista se interrumpe a ambos lados de la boca de la bahía. La boca mide 1,6 km de ancho, demasiado para un puente común sobre hileras de pilares, así que únela con un puente colgante que cruce una gran distancia de un solo tramo. Por debajo pasan los barcos grandes por la ruta marítima, así que el puente debe estar lo bastante alto para que no choquen. Los extremos de la autopista en ambas orillas ya están a esa altura. Abre «Vías, ferrocarril e infraestructura» en el panel de iconos, elige «Puente colgante de 4 carriles» en «Autopistas» y trázalo desde el extremo norte (círculo celeste) hasta el extremo sur (círculo amarillo). Finaliza la forma con clic derecho, confirma en el panel de construcción y pulsa «Siguiente»."
+        "description": "La autopista se interrumpe a ambos lados de la boca de la bahía. La boca mide 1,6 km de ancho, demasiado para un puente común sobre hileras de pilares, así que únela con un puente colgante que cruce una gran distancia de un solo tramo. Abre «Vías, ferrocarril e infraestructura» en el panel de iconos, elige «Puente colgante de 4 carriles» en «Autopistas» y trázalo desde el extremo norte (círculo celeste) hasta el extremo sur (círculo amarillo). Finaliza la forma con clic derecho, confirma en el panel de construcción y pulsa «Siguiente»."
       },
       "step6": {
         "title": "Busca el yacimiento submarino",

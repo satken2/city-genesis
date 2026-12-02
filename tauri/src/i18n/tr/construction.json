@@ -120,7 +120,7 @@
       "overlap_slum": "Bir gecekondu bölgesiyle çakışıyor",
       "overlap_path": "Bir yolla çakışıyor",
       "incompatible_parcel_type": "Bu bina bu konumdaki araziye inşa edilemez",
-      "insufficient_water_depth": "Bu konumdaki rıhtımda su derinliği yaklaşık {{depth}} m. Bu bina için en az {{required}} m gerekir",
+      "insufficient_water_depth": "Bu konumdaki rıhtımda, haritanın kenarına kadar uzanan suyun derinliği yaklaşık {{depth}} m. Bu bina için en az {{required}} m gerekir",
       "not_city_land": "Belediye yönetimine ait olmayan bir parselle çakışıyor",
       "too_small": "Taban alanı {{area}} m². Bu bina için en az {{minimum}} m² taban alanı gerekir",
       "too_large": "Taban alanı {{area}} m². Bu bina için taban alanı en fazla {{maximum}} m² olabilir",
@@ -139,7 +139,7 @@
     "copyInvalid": {
       "does_not_fit": "Kaynak binanın taban izi bu parsele sığmıyor",
       "incompatible_parcel_type": "Bu bina bu parsel türüne inşa edilemez",
-      "insufficient_water_depth": "Bu konumdaki rıhtımda su derinliği yaklaşık {{depth}} m. Bu bina için en az {{required}} m gerekir",
+      "insufficient_water_depth": "Bu konumdaki rıhtımda, haritanın kenarına kadar uzanan suyun derinliği yaklaşık {{depth}} m. Bu bina için en az {{required}} m gerekir",
       "regulation": "Yapı yönetmeliklerine aykırı olduğu için inşa edilemez",
       "too_small": "Taban alanı {{area}} m². Bu bina için en az {{minimum}} m² taban alanı gerekir",
       "too_large": "Taban alanı {{area}} m². Bu bina için taban alanı en fazla {{maximum}} m² olabilir",

@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "Půdorys předlohy se na tuto parcelu nevejde",
     "BUILDING_INCOMPATIBLE_TERRAIN": "Tuto budovu nelze na tomto terénu postavit",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "Tuto budovu nelze na tomto terénu postavit",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Hloubka vody u tohoto nábřeží je asi {{depth}} m. Tato budova potřebuje alespoň {{required}} m",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Hloubka vody spojené s okrajem mapy je u tohoto nábřeží asi {{depth}} m. Tato budova potřebuje alespoň {{required}} m",
     "BUILDING_OVERLAP_PATH": "Překrývá se se silnicí",
     "BUILDING_OVERLAP_PARCEL": "Překrývá se s existující parcelou",
     "BUILDING_OVERLAP_CITY_BUILDING": "Překrývá se s městským zařízením nebo plánovaným staveništěm",

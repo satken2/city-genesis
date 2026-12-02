@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "Tapak bangunan sumber tidak muat di kavling ini",
     "BUILDING_INCOMPATIBLE_TERRAIN": "Bangunan ini tidak dapat dibangun di medan lokasi ini",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "Bangunan ini tidak dapat dibangun di medan lokasi ini",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Kedalaman air di dinding dermaga lokasi ini sekitar {{depth}} m. Bangunan ini memerlukan setidaknya {{required}} m",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Di dinding dermaga lokasi ini, kedalaman air yang terhubung ke tepi peta sekitar {{depth}} m. Bangunan ini memerlukan setidaknya {{required}} m",
     "BUILDING_OVERLAP_PATH": "Bertumpang tindih dengan jalan",
     "BUILDING_OVERLAP_PARCEL": "Bertumpang tindih dengan kavling yang ada",
     "BUILDING_OVERLAP_CITY_BUILDING": "Bertumpang tindih dengan fasilitas kota atau lokasi rencana pembangunan",

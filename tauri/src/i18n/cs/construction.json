@@ -120,7 +120,7 @@
       "overlap_slum": "Překrývá se se slumem",
       "overlap_path": "Překrývá se se silnicí",
       "incompatible_parcel_type": "Tuto budovu nelze na tomto terénu postavit",
-      "insufficient_water_depth": "Hloubka vody u tohoto nábřeží je asi {{depth}} m. Tato budova potřebuje alespoň {{required}} m",
+      "insufficient_water_depth": "Hloubka vody spojené s okrajem mapy je u tohoto nábřeží asi {{depth}} m. Tato budova potřebuje alespoň {{required}} m",
       "not_city_land": "Překrývá se s parcelou, která nepatří městu",
       "too_small": "Půdorys má {{area}} m², méně než minimální zastavěná plocha této budovy {{minimum}} m²",
       "too_large": "Půdorys má {{area}} m², více než maximální zastavěná plocha této budovy {{maximum}} m²",
@@ -139,7 +139,7 @@
     "copyInvalid": {
       "does_not_fit": "Půdorys předlohy se na tuto parcelu nevejde",
       "incompatible_parcel_type": "Tuto budovu nelze na tomto typu parcely postavit",
-      "insufficient_water_depth": "Hloubka vody u tohoto nábřeží je asi {{depth}} m. Tato budova potřebuje alespoň {{required}} m",
+      "insufficient_water_depth": "Hloubka vody spojené s okrajem mapy je u tohoto nábřeží asi {{depth}} m. Tato budova potřebuje alespoň {{required}} m",
       "regulation": "Stavbu nelze postavit kvůli stavebním regulacím",
       "too_small": "Půdorys má {{area}} m², méně než minimální zastavěná plocha této budovy {{minimum}} m²",
       "too_large": "Půdorys má {{area}} m², více než maximální zastavěná plocha této budovy {{maximum}} m²",

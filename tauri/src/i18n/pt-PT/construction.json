@@ -120,7 +120,7 @@
       "overlap_slum": "Sobrepõe-se a um bairro de lata",
       "overlap_path": "Sobrepõe-se a uma estrada",
       "incompatible_parcel_type": "Não é possível construir este edifício no terreno deste local",
-      "insufficient_water_depth": "A profundidade da água junto a este cais é de cerca de {{depth}} m. Este edifício precisa de, pelo menos, {{required}} m",
+      "insufficient_water_depth": "Junto a este cais, a profundidade da água ligada ao limite do mapa é de cerca de {{depth}} m. Este edifício precisa de, pelo menos, {{required}} m",
       "not_city_land": "Sobrepõe-se a um lote que não pertence ao município",
       "too_small": "A área de implantação é de {{area}} m², abaixo do mínimo de {{minimum}} m² deste edifício",
       "too_large": "A área de implantação é de {{area}} m², acima do máximo de {{maximum}} m² deste edifício",
@@ -139,7 +139,7 @@
     "copyInvalid": {
       "does_not_fit": "A implantação do edifício original não cabe neste lote",
       "incompatible_parcel_type": "Não é possível construir este edifício neste tipo de lote",
-      "insufficient_water_depth": "A profundidade da água junto a este cais é de cerca de {{depth}} m. Este edifício precisa de, pelo menos, {{required}} m",
+      "insufficient_water_depth": "Junto a este cais, a profundidade da água ligada ao limite do mapa é de cerca de {{depth}} m. Este edifício precisa de, pelo menos, {{required}} m",
       "regulation": "Não é possível construir: viola os regulamentos de construção",
       "too_small": "A área de implantação é de {{area}} m², abaixo do mínimo de {{minimum}} m² deste edifício",
       "too_large": "A área de implantação é de {{area}} m², acima do máximo de {{maximum}} m² deste edifício",

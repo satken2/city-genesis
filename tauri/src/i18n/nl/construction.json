@@ -120,7 +120,7 @@
       "overlap_slum": "Overlapt met een sloppenwijk",
       "overlap_path": "Overlapt met een weg",
       "incompatible_parcel_type": "Dit gebouw kan op het terrein op deze plek niet worden gebouwd",
-      "insufficient_water_depth": "Het water bij deze kade is ongeveer {{depth}} m diep. Dit gebouw heeft minstens {{required}} m nodig",
+      "insufficient_water_depth": "Het water bij deze kade dat doorloopt tot de rand van de kaart, is ongeveer {{depth}} m diep. Dit gebouw heeft minstens {{required}} m nodig",
       "not_city_land": "Overlapt met een perceel dat geen eigendom van de gemeente is",
       "too_small": "Het grondvlak is {{area}} m², minder dan het minimale bebouwde oppervlak van {{minimum}} m² voor dit gebouw",
       "too_large": "Het grondvlak is {{area}} m², meer dan het maximale bebouwde oppervlak van {{maximum}} m² voor dit gebouw",
@@ -139,7 +139,7 @@
     "copyInvalid": {
       "does_not_fit": "Het grondvlak van het brongebouw past niet op dit perceel",
       "incompatible_parcel_type": "Dit gebouw kan niet op dit type perceel worden gebouwd",
-      "insufficient_water_depth": "Het water bij deze kade is ongeveer {{depth}} m diep. Dit gebouw heeft minstens {{required}} m nodig",
+      "insufficient_water_depth": "Het water bij deze kade dat doorloopt tot de rand van de kaart, is ongeveer {{depth}} m diep. Dit gebouw heeft minstens {{required}} m nodig",
       "regulation": "Niet toegestaan door de bouwvoorschriften",
       "too_small": "Het grondvlak is {{area}} m², minder dan het minimale bebouwde oppervlak van {{minimum}} m² voor dit gebouw",
       "too_large": "Het grondvlak is {{area}} m², meer dan het maximale bebouwde oppervlak van {{maximum}} m² voor dit gebouw",

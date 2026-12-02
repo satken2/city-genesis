@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "The source building's footprint does not fit on this parcel",
     "BUILDING_INCOMPATIBLE_TERRAIN": "This building cannot be built on this terrain",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "This building cannot be built on this terrain",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "The water at this quay is about {{depth}} m deep. This building needs at least {{required}} m",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "The water at this quay that connects to the edge of the map is about {{depth}} m deep. This building needs at least {{required}} m",
     "BUILDING_OVERLAP_PATH": "Overlaps a road",
     "BUILDING_OVERLAP_PARCEL": "Overlaps an existing parcel",
     "BUILDING_OVERLAP_CITY_BUILDING": "Overlaps a city facility or planned construction site",

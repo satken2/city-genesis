@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "Основата на сградата образец не се побира в този парцел",
     "BUILDING_INCOMPATIBLE_TERRAIN": "Тази сграда не може да се построи на този релеф",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "Тази сграда не може да се построи на този релеф",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Дълбочината на водата при кея тук е около {{depth}} м. Тази сграда изисква поне {{required}} м",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Дълбочината на водата при кея тук, която стига до края на картата, е около {{depth}} м. Тази сграда изисква поне {{required}} м",
     "BUILDING_OVERLAP_PATH": "Застъпва се с път",
     "BUILDING_OVERLAP_PARCEL": "Застъпва се със съществуващ парцел",
     "BUILDING_OVERLAP_CITY_BUILDING": "Застъпва се с общински обект или планиран строеж",

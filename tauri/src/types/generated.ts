@@ -551,7 +551,7 @@ export type ParcelSummary = {
   limit_height: number;
   /** ID of the building agent using the parcel (-1 if vacant). */
   usage_id: number;
-  /** Water depth just beyond the quay (m). A port can be built only if the parcel meets or exceeds the port's required depth (berth_depth in agent_master). Returns 0 for non-coastal parcels. */
+  /** Water depth just beyond the quay (m), measured only on water that connects to the edge of the map. A port can be built only if the parcel meets or exceeds the port's required depth (berth_depth in agent_master). Returns 0 for non-coastal parcels. */
   water_depth: number;
   /** ID of the owner agent, either a private agent or the city government. */
   owner_agent_id?: number;
@@ -580,7 +580,7 @@ export type ParcelData = {
   resource_id: Record<string, number>;
   /** Average terrain slope (dimensionless). Used to determine construction difficulty. */
   terrain_slope: number;
-  /** Water depth just beyond the quay (m). A port can be built only if the parcel meets or exceeds the port's required depth (berth_depth in agent_master). Returns 0 for non-coastal parcels. */
+  /** Water depth just beyond the quay (m), measured only on water that connects to the edge of the map. A port can be built only if the parcel meets or exceeds the port's required depth (berth_depth in agent_master). Returns 0 for non-coastal parcels. */
   water_depth: number;
   /** Maps resource types to the names of natural resources overlapping the parcel. (Computed on the server. The type may vary.) */
   name_resource?: any;

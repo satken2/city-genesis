@@ -120,7 +120,7 @@
       "overlap_slum": "Overlaps a slum",
       "overlap_path": "Overlaps a road",
       "incompatible_parcel_type": "This building cannot be built on this terrain",
-      "insufficient_water_depth": "The water at this quay is about {{depth}} m deep. This building needs at least {{required}} m",
+      "insufficient_water_depth": "The water at this quay that connects to the edge of the map is about {{depth}} m deep. This building needs at least {{required}} m",
       "not_city_land": "Overlaps a parcel not owned by the city",
       "too_small": "The footprint is {{area}} m², below this building's minimum building area of {{minimum}} m²",
       "too_large": "The footprint is {{area}} m², above this building's maximum building area of {{maximum}} m²",
@@ -139,7 +139,7 @@
     "copyInvalid": {
       "does_not_fit": "The source building's footprint does not fit on this parcel",
       "incompatible_parcel_type": "This building cannot be built on this parcel type",
-      "insufficient_water_depth": "The water at this quay is about {{depth}} m deep. This building needs at least {{required}} m",
+      "insufficient_water_depth": "The water at this quay that connects to the edge of the map is about {{depth}} m deep. This building needs at least {{required}} m",
       "regulation": "Blocked by building regulations",
       "too_small": "The footprint is {{area}} m², below this building's minimum building area of {{minimum}} m²",
       "too_large": "The footprint is {{area}} m², above this building's maximum building area of {{maximum}} m²",

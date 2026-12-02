@@ -120,7 +120,7 @@
       "overlap_slum": "Chevauche un bidonville",
       "overlap_path": "Chevauche une route",
       "incompatible_parcel_type": "Ce bâtiment ne peut pas être construit sur ce type de terrain",
-      "insufficient_water_depth": "L'eau devant ce quai fait environ {{depth}} m de profondeur. Ce bâtiment a besoin d'au moins {{required}} m",
+      "insufficient_water_depth": "Devant ce quai, l'eau reliée au bord de la carte fait environ {{depth}} m de profondeur. Ce bâtiment a besoin d'au moins {{required}} m",
       "not_city_land": "Chevauche une parcelle qui n'appartient pas à la ville",
       "too_small": "L'emprise fait {{area}} m², en dessous de la surface bâtie minimale de ce bâtiment ({{minimum}} m²)",
       "too_large": "L'emprise fait {{area}} m², au-dessus de la surface bâtie maximale de ce bâtiment ({{maximum}} m²)",
@@ -139,7 +139,7 @@
     "copyInvalid": {
       "does_not_fit": "L'emprise du bâtiment source ne tient pas sur cette parcelle",
       "incompatible_parcel_type": "Ce bâtiment ne peut pas être construit sur ce type de parcelle",
-      "insufficient_water_depth": "L'eau devant ce quai fait environ {{depth}} m de profondeur. Ce bâtiment a besoin d'au moins {{required}} m",
+      "insufficient_water_depth": "Devant ce quai, l'eau reliée au bord de la carte fait environ {{depth}} m de profondeur. Ce bâtiment a besoin d'au moins {{required}} m",
       "regulation": "Construction impossible : contraire à la réglementation",
       "too_small": "L'emprise fait {{area}} m², en dessous de la surface bâtie minimale de ce bâtiment ({{minimum}} m²)",
       "too_large": "L'emprise fait {{area}} m², au-dessus de la surface bâtie maximale de ce bâtiment ({{maximum}} m²)",

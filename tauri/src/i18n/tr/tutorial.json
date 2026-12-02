@@ -523,11 +523,11 @@
       },
       "step4": {
         "title": "Tanker iskelesi inşa edelim",
-        "description": "Ham petrol taşıyan tankerler büyük gemiler olduğundan, liman yalnızca rıhtımın önündeki denizin yeterince derin olduğu yerlere kurulabilir. Doldurulan arazinin rıhtımının önündeki deniz derin olduğu için burası limana uygundur. Bina simgesine basın, “Limanlar” kategorisinden “Tanker iskelesi” seçeneğini seçin, rıhtımın üzerindeki sarı dairenin içine sol tıklayarak yerini belirleyin ve inşaat panelindeki “Onayla” düğmesine basın. Liman inşa edildiğinde açıktaki büyük gemi deniz yoluna kadar bir bağlantı deniz yolu otomatik olarak çizilir ve gemiler girip çıkabilir. Bu eğitimde inşaat süresi atlanır."
+        "description": "Ham petrol taşıyan tankerler büyük gemiler olduğundan, liman yalnızca rıhtımın önündeki denizin yeterince derin olduğu yerlere kurulabilir. Doldurulan arazinin rıhtımının önündeki deniz derin olduğu için burası limana uygundur. Bina simgesine basın, “Limanlar” kategorisinden “Tanker iskelesi” seçeneğini seçin, rıhtımın üzerindeki sarı dairenin içine sol tıklayarak yerini belirleyin ve inşaat panelindeki “Onayla” düğmesine basın. Bu eğitimde inşaat süresi atlanır."
       },
       "step5": {
         "title": "Körfez ağzına asma köprü kuralım",
-        "description": "Körfezin girişinde otoyol iki kıyıda da kesiliyor. Körfez ağzı tam 1,6 km genişliğinde; sıra sıra ayaklara oturan sıradan bir köprüyle geçilemeyeceği için uzun bir mesafeyi tek açıklıkla geçebilen bir asma köprüyle bağlayalım. Köprünün altından büyük gemilerin deniz yolu geçtiği için köprüyü gemilerin çarpmayacağı bir yükseklikte kurmak gerekir. İki kıyıdaki otoyol uçları bu yüksekliğe göre ayarlanmıştır. Simge panelinde “Yol, demiryolu ve altyapı” bölümünü açın, “Otoyollar” altından “4 şeritli asma köprü” seçeneğini seçin ve kuzey uçtan (açık mavi daire) güney uca (sarı daire) kadar çizin. Sağ tıklayarak şekli onaylayın, inşaat panelindeki “Onayla” düğmesine basın, ardından “İleri” düğmesine basın."
+        "description": "Körfezin girişinde otoyol iki kıyıda da kesiliyor. Körfez ağzı tam 1,6 km genişliğinde; sıra sıra ayaklara oturan sıradan bir köprüyle geçilemeyeceği için uzun bir mesafeyi tek açıklıkla geçebilen bir asma köprüyle bağlayalım. Simge panelinde “Yol, demiryolu ve altyapı” bölümünü açın, “Otoyollar” altından “4 şeritli asma köprü” seçeneğini seçin ve kuzey uçtan (açık mavi daire) güney uca (sarı daire) kadar çizin. Sağ tıklayarak şekli onaylayın, inşaat panelindeki “Onayla” düğmesine basın, ardından “İleri” düğmesine basın."
       },
       "step6": {
         "title": "Deniz tabanındaki petrol sahasını bulalım",

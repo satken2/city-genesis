@@ -120,7 +120,7 @@
       "overlap_slum": "Chồng lên khu ổ chuột",
       "overlap_path": "Chồng lên đường",
       "incompatible_parcel_type": "Không thể xây tòa nhà này trên địa hình ở đây",
-      "insufficient_water_depth": "Độ sâu nước ở bờ kè này khoảng {{depth}} m. Tòa nhà này cần ít nhất {{required}} m",
+      "insufficient_water_depth": "Độ sâu của vùng nước thông ra rìa bản đồ ở bờ kè này khoảng {{depth}} m. Tòa nhà này cần ít nhất {{required}} m",
       "not_city_land": "Chồng lên lô đất không thuộc sở hữu của chính quyền thành phố",
       "too_small": "Diện tích đáy là {{area}} m², chưa đạt diện tích xây dựng tối thiểu {{minimum}} m² của tòa nhà này",
       "too_large": "Diện tích đáy là {{area}} m², vượt quá diện tích xây dựng tối đa {{maximum}} m² của tòa nhà này",
@@ -139,7 +139,7 @@
     "copyInvalid": {
       "does_not_fit": "Diện tích chiếm đất của tòa nhà gốc không vừa lô đất này",
       "incompatible_parcel_type": "Không thể xây tòa nhà này trên loại lô đất này",
-      "insufficient_water_depth": "Độ sâu nước ở bờ kè này khoảng {{depth}} m. Tòa nhà này cần ít nhất {{required}} m",
+      "insufficient_water_depth": "Độ sâu của vùng nước thông ra rìa bản đồ ở bờ kè này khoảng {{depth}} m. Tòa nhà này cần ít nhất {{required}} m",
       "regulation": "Không thể xây vì vi phạm quy định xây dựng",
       "too_small": "Diện tích đáy là {{area}} m², chưa đạt diện tích xây dựng tối thiểu {{minimum}} m² của tòa nhà này",
       "too_large": "Diện tích đáy là {{area}} m², vượt quá diện tích xây dựng tối đa {{maximum}} m² của tòa nhà này",

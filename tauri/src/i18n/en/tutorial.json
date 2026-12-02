@@ -523,11 +523,11 @@
       },
       "step4": {
         "title": "Build the tanker pier",
-        "description": "Tankers that carry crude oil are large ships, so a port can only be built where the sea in front of the quay is deep enough. The quay of the reclaimed land faces deep water, which suits a port. Open the building tool, choose “Tanker Pier” in the “Ports” category, left-click inside the yellow circle on the quay to set its place, and confirm in the construction panel. When a port is built, a connecting lane is drawn automatically to the ocean shipping lane offshore so that ships can come and go. This lesson skips the construction period."
+        "description": "Tankers that carry crude oil are large ships, so a port can only be built where the sea in front of the quay is deep enough. The quay of the reclaimed land faces deep water, which suits a port. Open the building tool, choose “Tanker Pier” in the “Ports” category, left-click inside the yellow circle on the quay to set its place, and confirm in the construction panel. This lesson skips the construction period."
       },
       "step5": {
         "title": "Bridge the mouth of the bay",
-        "description": "The motorway stops on both sides of the bay's mouth. The mouth is 1.6 km wide, too wide for an ordinary bridge on rows of piers, so connect it with a suspension bridge that can cross a long distance in one span. Large ships pass under it on the shipping lane, so the bridge must be high enough for them to clear. The ends of the motorway on both shores are already at that height. Open “Roads, Rail & Infrastructure” on the icon panel, choose “4-Lane Suspension Bridge” under “Motorways”, and draw it from the northern end (cyan circle) to the southern end (yellow circle). Right-click to finish the shape, confirm in the construction panel, then press Next."
+        "description": "The motorway stops on both sides of the bay's mouth. The mouth is 1.6 km wide, too wide for an ordinary bridge on rows of piers, so connect it with a suspension bridge that can cross a long distance in one span. Open “Roads, Rail & Infrastructure” on the icon panel, choose “4-Lane Suspension Bridge” under “Motorways”, and draw it from the northern end (cyan circle) to the southern end (yellow circle). Right-click to finish the shape, confirm in the construction panel, then press Next."
       },
       "step6": {
         "title": "Find the undersea oil field",

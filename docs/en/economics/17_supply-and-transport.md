@@ -78,7 +78,7 @@ Loading and unloading stations are public facilities connecting local industry w
 
 ### External trade
 
-Seaports, international freight stations, and road freight hubs support trade beyond the city. Ports, including cruise terminals, cannot operate unless large-ship lanes connect them to the open sea. Scenarios provide ocean shipping lanes leading to the open sea, and building a port automatically draws a link lane to the nearest lane. International freight lines connect scenario-provided border freight stations outside the city with local international freight stations. Station handling capacity and line transport capacity limit trade volume. See [product market](09_product-market.md).
+Seaports, international freight stations, and road freight hubs support trade beyond the city. Facilities where ships berth (ports, cruise terminals, and fishing ports) can only be built where the water in front of the quay connects to the edge of the map. Ships come from outside the city through the map edge, so the quay depth is also measured only on that water. International freight lines connect scenario-provided border freight stations outside the city with local international freight stations. Station handling capacity and line transport capacity limit trade volume. See [product market](09_product-market.md).
 
 ## 17.4. Public transport vehicle procurement
 

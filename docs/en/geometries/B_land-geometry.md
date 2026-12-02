@@ -14,7 +14,7 @@ Reference elevation `altitude` is absolute. It is not used to ground land-based 
 
 Parcel types are land, shore, and water. The front end uses the type returned by the API rather than reclassifying it from the current coastline. Parcel polygons are not necessarily clipped to coastlines.
 
-A shore parcel's `water_depth` is the depth used to indicate candidate port sites. Its quay line is returned as `berth_line` on the building. Unity's buildable-parcel highlights and click checks confirm that the parcel type matches `agent_master.parcel_type` and the water depth meets the required depth in `agent_master.berth_depth`. Final construction eligibility follows the core response.
+A shore parcel's `water_depth` is the depth used to indicate candidate port sites; it is 0 for quays facing ponds or lakes that do not connect to the edge of the map. Its quay line is returned as `berth_line` on the building. Unity's buildable-parcel highlights and click checks confirm that the parcel type matches `agent_master.parcel_type` and the water depth meets the required depth in `agent_master.berth_depth`. Final construction eligibility follows the core response.
 
 Water parcels are sites for offshore equipment and have no road access. Unity places their buildings and parcel top surfaces at their reference elevation, sea level zero. Following terrain would sink them to the seabed.
 

@@ -120,7 +120,7 @@
       "overlap_slum": "Bertindih dengan kawasan setinggan",
       "overlap_path": "Bertindih dengan jalan",
       "incompatible_parcel_type": "Bangunan ini tidak boleh dibina di atas rupa bumi ini",
-      "insufficient_water_depth": "Kedalaman air di tembok dermaga ini lebih kurang {{depth}} m. Bangunan ini memerlukan sekurang-kurangnya {{required}} m",
+      "insufficient_water_depth": "Di tembok dermaga ini, kedalaman air yang bersambung ke tepi peta lebih kurang {{depth}} m. Bangunan ini memerlukan sekurang-kurangnya {{required}} m",
       "not_city_land": "Bertindih dengan lot yang bukan milik kerajaan tempatan",
       "too_small": "Keluasan tapak asas {{area}} m², kurang daripada keluasan binaan minimum bangunan ini iaitu {{minimum}} m²",
       "too_large": "Keluasan tapak asas {{area}} m², melebihi keluasan binaan maksimum bangunan ini iaitu {{maximum}} m²",
@@ -139,7 +139,7 @@
     "copyInvalid": {
       "does_not_fit": "Tapak asas bangunan sumber tidak muat dalam lot ini",
       "incompatible_parcel_type": "Bangunan ini tidak boleh dibina pada jenis lot ini",
-      "insufficient_water_depth": "Kedalaman air di tembok dermaga ini lebih kurang {{depth}} m. Bangunan ini memerlukan sekurang-kurangnya {{required}} m",
+      "insufficient_water_depth": "Di tembok dermaga ini, kedalaman air yang bersambung ke tepi peta lebih kurang {{depth}} m. Bangunan ini memerlukan sekurang-kurangnya {{required}} m",
       "regulation": "Tidak boleh dibina kerana melanggar peraturan bangunan",
       "too_small": "Keluasan tapak asas {{area}} m², kurang daripada keluasan binaan minimum bangunan ini iaitu {{minimum}} m²",
       "too_large": "Keluasan tapak asas {{area}} m², melebihi keluasan binaan maksimum bangunan ini iaitu {{maximum}} m²",

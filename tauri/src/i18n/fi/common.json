@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "Lähderakennuksen pohja ei mahdu tälle tontille",
     "BUILDING_INCOMPATIBLE_TERRAIN": "Tätä rakennusta ei voi rakentaa tähän maastoon",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "Tätä rakennusta ei voi rakentaa tähän maastoon",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Veden syvyys tämän laiturin kohdalla on noin {{depth}} m. Rakennus vaatii vähintään {{required}} m",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Kartan reunaan asti ulottuvan veden syvyys tämän laiturin kohdalla on noin {{depth}} m. Rakennus vaatii vähintään {{required}} m",
     "BUILDING_OVERLAP_PATH": "Menee tien päälle",
     "BUILDING_OVERLAP_PARCEL": "Menee olemassa olevan tontin päälle",
     "BUILDING_OVERLAP_CITY_BUILDING": "Menee kaupungin laitoksen tai suunnitellun rakennuspaikan päälle",

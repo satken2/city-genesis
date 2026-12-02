@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "A projeção do edifício de origem não cabe neste lote",
     "BUILDING_INCOMPATIBLE_TERRAIN": "Não é possível construir este edifício no terreno deste local",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "Não é possível construir este edifício no terreno deste local",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "A profundidade da água neste cais é de cerca de {{depth}} m. Este edifício precisa de pelo menos {{required}} m",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Neste cais, a profundidade da água conectada à borda do mapa é de cerca de {{depth}} m. Este edifício precisa de pelo menos {{required}} m",
     "BUILDING_OVERLAP_PATH": "Sobrepõe-se a uma via",
     "BUILDING_OVERLAP_PARCEL": "Sobrepõe-se a um lote existente",
     "BUILDING_OVERLAP_CITY_BUILDING": "Sobrepõe-se a uma instalação municipal ou a um local de construção planejada",

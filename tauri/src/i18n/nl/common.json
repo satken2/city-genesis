@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "Het grondvlak van het brongebouw past niet op dit perceel",
     "BUILDING_INCOMPATIBLE_TERRAIN": "Dit gebouw kan op het terrein op deze plek niet worden gebouwd",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "Dit gebouw kan op het terrein op deze plek niet worden gebouwd",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Het water bij deze kade is ongeveer {{depth}} m diep. Dit gebouw heeft minstens {{required}} m nodig",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Het water bij deze kade dat doorloopt tot de rand van de kaart, is ongeveer {{depth}} m diep. Dit gebouw heeft minstens {{required}} m nodig",
     "BUILDING_OVERLAP_PATH": "Overlapt met een weg",
     "BUILDING_OVERLAP_PARCEL": "Overlapt met een bestaand perceel",
     "BUILDING_OVERLAP_CITY_BUILDING": "Overlapt met een gemeentelijke voorziening of een geplande bouwlocatie",

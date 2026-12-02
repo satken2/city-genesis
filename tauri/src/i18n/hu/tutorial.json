@@ -523,11 +523,11 @@
       },
       "step4": {
         "title": "Építsünk tartályhajó-mólót!",
-        "description": "A nyersolajat szállító tartályhajók nagy hajók, ezért kikötő csak ott épülhet, ahol a rakpart előtt elég mély a tenger. A feltöltött terület rakpartja előtt mély a víz, így alkalmas kikötőnek. Kattints az épület ikonra, a „Kikötők” kategóriában válaszd a „Tankhajó-rakpart” elemet, bal kattintással jelöld ki a helyét a rakparton lévő sárga körön belül, majd nyomd meg az építési panel „Jóváhagyás” gombját. A kikötő megépülésekor automatikusan létrejön egy összekötő hajóút a nyílt tengeri nagyhajós hajóútig, így a hajók be- és kifuthatnak. Ebben a leckében az építési időt átugorjuk."
+        "description": "A nyersolajat szállító tartályhajók nagy hajók, ezért kikötő csak ott épülhet, ahol a rakpart előtt elég mély a tenger. A feltöltött terület rakpartja előtt mély a víz, így alkalmas kikötőnek. Kattints az épület ikonra, a „Kikötők” kategóriában válaszd a „Tankhajó-rakpart” elemet, bal kattintással jelöld ki a helyét a rakparton lévő sárga körön belül, majd nyomd meg az építési panel „Jóváhagyás” gombját. Ebben a leckében az építési időt átugorjuk."
       },
       "step5": {
         "title": "Függőhíd az öböl bejáratánál",
-        "description": "Az öböl bejáratának két partján megszakad az autópálya. A bejárat 1,6 km széles, ezt pillérsoros hagyományos híddal nem lehet áthidalni, ezért kössük össze olyan függőhíddal, amely egyetlen nyílással nagy távolságot tud átívelni! A híd alatt nagyhajós hajóút halad, ezért olyan magasra kell építeni, hogy a hajók ne ütközzenek bele. Az autópálya végei a két parton már erre a magasságra vannak igazítva. Nyisd meg az ikonpanelen az „Utak, vasút, infrastruktúra” menüt, az „Autópályák” alatt válaszd a „Négysávos függőhíd” elemet, és húzd meg az északi végtől (világoskék kör) a déli végig (sárga kör). Jobb kattintással véglegesítsd az alakot, nyomd meg az építési panel „Jóváhagyás” gombját, majd a „Tovább” gombot."
+        "description": "Az öböl bejáratának két partján megszakad az autópálya. A bejárat 1,6 km széles, ezt pillérsoros hagyományos híddal nem lehet áthidalni, ezért kössük össze olyan függőhíddal, amely egyetlen nyílással nagy távolságot tud átívelni! Nyisd meg az ikonpanelen az „Utak, vasút, infrastruktúra” menüt, az „Autópályák” alatt válaszd a „Négysávos függőhíd” elemet, és húzd meg az északi végtől (világoskék kör) a déli végig (sárga kör). Jobb kattintással véglegesítsd az alakot, nyomd meg az építési panel „Jóváhagyás” gombját, majd a „Tovább” gombot."
       },
       "step6": {
         "title": "Keressük meg a tenger alatti olajmezőt!",

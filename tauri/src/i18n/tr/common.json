@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "Kaynak binanın taban izi bu parsele sığmıyor",
     "BUILDING_INCOMPATIBLE_TERRAIN": "Bu bina bu konumdaki araziye inşa edilemez",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "Bu bina bu konumdaki araziye inşa edilemez",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Bu konumdaki rıhtımda su derinliği yaklaşık {{depth}} m. Bu bina için en az {{required}} m gerekir",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Bu konumdaki rıhtımda, haritanın kenarına kadar uzanan suyun derinliği yaklaşık {{depth}} m. Bu bina için en az {{required}} m gerekir",
     "BUILDING_OVERLAP_PATH": "Bir yolla çakışıyor",
     "BUILDING_OVERLAP_PARCEL": "Mevcut bir parselle çakışıyor",
     "BUILDING_OVERLAP_CITY_BUILDING": "Bir belediye tesisi veya planlanan bir inşaat alanıyla çakışıyor",

@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "L'emprise du bâtiment source ne tient pas sur cette parcelle",
     "BUILDING_INCOMPATIBLE_TERRAIN": "Ce bâtiment ne peut pas être construit sur ce type de terrain",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "Ce bâtiment ne peut pas être construit sur ce type de terrain",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "L'eau devant ce quai fait environ {{depth}} m de profondeur. Ce bâtiment a besoin d'au moins {{required}} m",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Devant ce quai, l'eau reliée au bord de la carte fait environ {{depth}} m de profondeur. Ce bâtiment a besoin d'au moins {{required}} m",
     "BUILDING_OVERLAP_PATH": "Chevauche une route",
     "BUILDING_OVERLAP_PARCEL": "Chevauche une parcelle existante",
     "BUILDING_OVERLAP_CITY_BUILDING": "Chevauche une installation municipale ou un site de construction planifié",

@@ -120,7 +120,7 @@
       "overlap_slum": "Nakłada się na osiedle nieformalne",
       "overlap_path": "Nakłada się na drogę",
       "incompatible_parcel_type": "Na terenie w tym miejscu nie można postawić tego budynku",
-      "insufficient_water_depth": "Głębokość wody przy nabrzeżu w tym miejscu wynosi ok. {{depth}} m. Ten budynek wymaga co najmniej {{required}} m",
+      "insufficient_water_depth": "Przy nabrzeżu w tym miejscu głębokość wody połączonej z krawędzią mapy wynosi ok. {{depth}} m. Ten budynek wymaga co najmniej {{required}} m",
       "not_city_land": "Nakłada się na działkę, która nie należy do urzędu miasta",
       "too_small": "Podstawa ma {{area}} m², czyli mniej niż minimalna powierzchnia zabudowy tego budynku ({{minimum}} m²)",
       "too_large": "Podstawa ma {{area}} m², czyli więcej niż maksymalna powierzchnia zabudowy tego budynku ({{maximum}} m²)",
@@ -139,7 +139,7 @@
     "copyInvalid": {
       "does_not_fit": "Obrys budynku-wzorca nie mieści się na tej działce",
       "incompatible_parcel_type": "Na działce tego rodzaju nie można postawić tego budynku",
-      "insufficient_water_depth": "Głębokość wody przy nabrzeżu w tym miejscu wynosi ok. {{depth}} m. Ten budynek wymaga co najmniej {{required}} m",
+      "insufficient_water_depth": "Przy nabrzeżu w tym miejscu głębokość wody połączonej z krawędzią mapy wynosi ok. {{depth}} m. Ten budynek wymaga co najmniej {{required}} m",
       "regulation": "Nie można budować – naruszenie przepisów budowlanych",
       "too_small": "Podstawa ma {{area}} m², czyli mniej niż minimalna powierzchnia zabudowy tego budynku ({{minimum}} m²)",
       "too_large": "Podstawa ma {{area}} m², czyli więcej niż maksymalna powierzchnia zabudowy tego budynku ({{maximum}} m²)",

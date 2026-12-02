@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "Kildebygningens grundplan passer ikke på denne parcel",
     "BUILDING_INCOMPATIBLE_TERRAIN": "Denne bygning kan ikke opføres på terrænet her",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "Denne bygning kan ikke opføres på terrænet her",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Vanddybden ved kajen her er ca. {{depth}} m. Denne bygning kræver mindst {{required}} m",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Dybden af det vand ved kajen her, der når ud til kortets kant, er ca. {{depth}} m. Denne bygning kræver mindst {{required}} m",
     "BUILDING_OVERLAP_PATH": "Overlapper en vej",
     "BUILDING_OVERLAP_PARCEL": "Overlapper en eksisterende parcel",
     "BUILDING_OVERLAP_CITY_BUILDING": "Overlapper et kommunalt anlæg eller en planlagt byggeplads",

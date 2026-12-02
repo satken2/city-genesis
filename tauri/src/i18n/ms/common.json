@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "Tapak asas bangunan sumber tidak muat dalam lot ini",
     "BUILDING_INCOMPATIBLE_TERRAIN": "Bangunan ini tidak boleh dibina di atas rupa bumi ini",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "Bangunan ini tidak boleh dibina di atas rupa bumi ini",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Kedalaman air di tembok dermaga ini lebih kurang {{depth}} m. Bangunan ini memerlukan sekurang-kurangnya {{required}} m",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Di tembok dermaga ini, kedalaman air yang bersambung ke tepi peta lebih kurang {{depth}} m. Bangunan ini memerlukan sekurang-kurangnya {{required}} m",
     "BUILDING_OVERLAP_PATH": "Bertindih dengan jalan",
     "BUILDING_OVERLAP_PARCEL": "Bertindih dengan lot sedia ada",
     "BUILDING_OVERLAP_CITY_BUILDING": "Bertindih dengan kemudahan bandar atau tapak pembinaan yang dirancang",

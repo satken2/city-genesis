@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "A forrásépület alapterülete nem fér el ezen a telken",
     "BUILDING_INCOMPATIBLE_TERRAIN": "Ezen a terepen nem építhető fel ez az épület",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "Ezen a terepen nem építhető fel ez az épület",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "A víz mélysége ennél a rakpartnál kb. {{depth}} m. Ehhez az épülethez legalább {{required}} m kell",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "A térkép széléig érő víz mélysége ennél a rakpartnál kb. {{depth}} m. Ehhez az épülethez legalább {{required}} m kell",
     "BUILDING_OVERLAP_PATH": "Átfed egy utat",
     "BUILDING_OVERLAP_PARCEL": "Átfed egy meglévő telket",
     "BUILDING_OVERLAP_CITY_BUILDING": "Átfed egy városi létesítményt vagy tervezett építési területet",

@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "Контур будівлі-зразка не вміщується на цій ділянці",
     "BUILDING_INCOMPATIBLE_TERRAIN": "На такому рельєфі цю будівлю звести не можна",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "На такому рельєфі цю будівлю звести не можна",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Глибина біля причальної стінки тут — близько {{depth}} м. Цій будівлі потрібно щонайменше {{required}} м",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Глибина води, що сягає краю мапи, біля причальної стінки тут — близько {{depth}} м. Цій будівлі потрібно щонайменше {{required}} м",
     "BUILDING_OVERLAP_PATH": "Перекриває дорогу",
     "BUILDING_OVERLAP_PARCEL": "Перекриває наявну ділянку",
     "BUILDING_OVERLAP_CITY_BUILDING": "Перекриває міський об'єкт або заплановане будівництво",

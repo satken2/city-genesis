@@ -523,11 +523,11 @@
       },
       "step4": {
         "title": "Xây cầu cảng dầu",
-        "description": "Tàu chở dầu thô là tàu lớn, nên chỉ có thể xây cảng ở nơi vùng biển trước bờ kè đủ sâu. Bờ kè của khu đất lấn biển giáp vùng nước sâu nên rất hợp để làm cảng. Nhấn biểu tượng tòa nhà, chọn “Cầu cảng dầu” trong danh mục “Cảng”, nhấp chuột trái bên trong vòng tròn màu vàng trên bờ kè để chọn vị trí, rồi nhấn “Xác nhận” trên bảng xây dựng. Khi xây cảng, một luồng kết nối sẽ tự động được vạch ra đến luồng tàu viễn dương ngoài khơi để tàu có thể ra vào. Bài hướng dẫn này bỏ qua thời gian thi công."
+        "description": "Tàu chở dầu thô là tàu lớn, nên chỉ có thể xây cảng ở nơi vùng biển trước bờ kè đủ sâu. Bờ kè của khu đất lấn biển giáp vùng nước sâu nên rất hợp để làm cảng. Nhấn biểu tượng tòa nhà, chọn “Cầu cảng dầu” trong danh mục “Cảng”, nhấp chuột trái bên trong vòng tròn màu vàng trên bờ kè để chọn vị trí, rồi nhấn “Xác nhận” trên bảng xây dựng. Bài hướng dẫn này bỏ qua thời gian thi công."
       },
       "step5": {
         "title": "Bắc cầu treo qua cửa vịnh",
-        "description": "Đường cao tốc đang bị đứt ở hai bờ cửa vịnh. Cửa vịnh rộng tới 1,6 km, cầu thông thường với hàng trụ cầu không thể vượt qua, nên hãy nối bằng cầu treo có thể vượt khoảng cách dài chỉ trong một nhịp. Bên dưới cầu có luồng tàu viễn dương đi qua, nên cầu phải được bắc đủ cao để tàu không va phải. Hai đầu đường cao tốc ở hai bờ đã được làm sẵn ở độ cao đó. Mở “Đường, đường sắt và hạ tầng” trên bảng biểu tượng, chọn “Cầu treo đường bộ 4 làn” trong mục “Đường cao tốc”, rồi kéo từ đầu phía bắc (vòng tròn xanh nhạt) đến đầu phía nam (vòng tròn vàng). Nhấp chuột phải để chốt hình dạng, nhấn “Xác nhận” trên bảng xây dựng rồi nhấn “Tiếp”."
+        "description": "Đường cao tốc đang bị đứt ở hai bờ cửa vịnh. Cửa vịnh rộng tới 1,6 km, cầu thông thường với hàng trụ cầu không thể vượt qua, nên hãy nối bằng cầu treo có thể vượt khoảng cách dài chỉ trong một nhịp. Mở “Đường, đường sắt và hạ tầng” trên bảng biểu tượng, chọn “Cầu treo đường bộ 4 làn” trong mục “Đường cao tốc”, rồi kéo từ đầu phía bắc (vòng tròn xanh nhạt) đến đầu phía nam (vòng tròn vàng). Nhấp chuột phải để chốt hình dạng, nhấn “Xác nhận” trên bảng xây dựng rồi nhấn “Tiếp”."
       },
       "step6": {
         "title": "Tìm mỏ dầu dưới đáy biển",

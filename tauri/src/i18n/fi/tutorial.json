@@ -523,11 +523,11 @@
       },
       "step4": {
         "title": "Rakenna tankkerilaituri",
-        "description": "Raakaöljyä kuljettavat tankkerit ovat suuria laivoja, joten satama voidaan rakentaa vain paikkaan, jossa laiturin edessä on riittävän syvää vettä. Täyttömaan laiturin edessä on syvää vettä, joten se sopii satamaksi. Paina rakennuskuvaketta, valitse luokasta ”Satamat” ”Tankkerilaituri”, valitse paikka napsauttamalla laiturilla olevan keltaisen ympyrän sisällä hiiren vasemmalla painikkeella ja paina rakennuspaneelin ”Vahvista”. Kun satama on rakennettu, siitä vedetään automaattisesti yhdysväylä avomeren laivaväylälle, ja laivat pääsevät kulkemaan. Tässä opetusohjelmassa rakennusaika ohitetaan."
+        "description": "Raakaöljyä kuljettavat tankkerit ovat suuria laivoja, joten satama voidaan rakentaa vain paikkaan, jossa laiturin edessä on riittävän syvää vettä. Täyttömaan laiturin edessä on syvää vettä, joten se sopii satamaksi. Paina rakennuskuvaketta, valitse luokasta ”Satamat” ”Tankkerilaituri”, valitse paikka napsauttamalla laiturilla olevan keltaisen ympyrän sisällä hiiren vasemmalla painikkeella ja paina rakennuspaneelin ”Vahvista”. Tässä opetusohjelmassa rakennusaika ohitetaan."
       },
       "step5": {
         "title": "Rakenna riippusilta lahden suulle",
-        "description": "Moottoritie katkeaa lahden suun molemmilla rannoilla. Lahden suu on 1,6 km leveä, eikä sitä voi ylittää tavallisella pilarisillalla, joten yhdistä rannat riippusillalla, joka ylittää pitkän matkan yhdellä jänteellä. Sillan alta kulkee suurten laivojen väylä, joten sillan on oltava niin korkealla, etteivät laivat osu siihen. Moottoritien päät molemmilla rannoilla ovat jo valmiiksi tällä korkeudella. Avaa kuvakepaneelista ”Tiet, raiteet ja infra”, valitse kohdasta ”Moottoritiet” ”Nelikaistainen riippusilta” ja vedä se pohjoisesta päästä (vaaleansininen ympyrä) eteläiseen päähän (keltainen ympyrä). Viimeistele muoto oikealla painikkeella, paina rakennuspaneelin ”Vahvista” ja paina sitten ”Seuraava”."
+        "description": "Moottoritie katkeaa lahden suun molemmilla rannoilla. Lahden suu on 1,6 km leveä, eikä sitä voi ylittää tavallisella pilarisillalla, joten yhdistä rannat riippusillalla, joka ylittää pitkän matkan yhdellä jänteellä. Avaa kuvakepaneelista ”Tiet, raiteet ja infra”, valitse kohdasta ”Moottoritiet” ”Nelikaistainen riippusilta” ja vedä se pohjoisesta päästä (vaaleansininen ympyrä) eteläiseen päähän (keltainen ympyrä). Viimeistele muoto oikealla painikkeella, paina rakennuspaneelin ”Vahvista” ja paina sitten ”Seuraava”."
       },
       "step6": {
         "title": "Etsi merenalainen öljykenttä",

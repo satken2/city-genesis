@@ -523,11 +523,11 @@
       },
       "step4": {
         "title": "Bygg tankskipkaien",
-        "description": "Tankskip som frakter råolje, er store, så en havn kan bare bygges der sjøen foran kaien er dyp nok. Kaien på det utfylte landet vender mot dypt vann og passer godt til havn. Trykk på bygningsikonet, velg «Tankskipkai» i kategorien «Havn», venstreklikk inne i den gule sirkelen på kaien for å bestemme plasseringen, og trykk «Bekreft» i byggepanelet. Når havnen er bygd, trekkes det automatisk en tilkoblingsled ut til skipsleden for store skip lenger ute, slik at skip kan komme og gå. I denne opplæringen hoppes byggetiden over."
+        "description": "Tankskip som frakter råolje, er store, så en havn kan bare bygges der sjøen foran kaien er dyp nok. Kaien på det utfylte landet vender mot dypt vann og passer godt til havn. Trykk på bygningsikonet, velg «Tankskipkai» i kategorien «Havn», venstreklikk inne i den gule sirkelen på kaien for å bestemme plasseringen, og trykk «Bekreft» i byggepanelet. I denne opplæringen hoppes byggetiden over."
       },
       "step5": {
         "title": "Slå en hengebru over innløpet",
-        "description": "Motorveien slutter på begge sider av innløpet til bukten. Innløpet er hele 1,6 km bredt, for bredt for en vanlig bru på rader av brupilarer, så knytt det sammen med en hengebru som krysser lange avstander i ett spenn. Under brua går skipsleden for store skip, så brua må ligge så høyt at skipene kommer under. Motorveiendene på begge sider er allerede lagt i den høyden. Åpne «Vei, jernbane og infrastruktur» i ikonpanelet, velg «4-felts hengebru» under «Motorveier», og trekk den fra nordenden (lyseblå sirkel) til sørenden (gul sirkel). Høyreklikk for å fastsette formen, trykk «Bekreft» i byggepanelet, og trykk deretter «Neste»."
+        "description": "Motorveien slutter på begge sider av innløpet til bukten. Innløpet er hele 1,6 km bredt, for bredt for en vanlig bru på rader av brupilarer, så knytt det sammen med en hengebru som krysser lange avstander i ett spenn. Åpne «Vei, jernbane og infrastruktur» i ikonpanelet, velg «4-felts hengebru» under «Motorveier», og trekk den fra nordenden (lyseblå sirkel) til sørenden (gul sirkel). Høyreklikk for å fastsette formen, trykk «Bekreft» i byggepanelet, og trykk deretter «Neste»."
       },
       "step6": {
         "title": "Finn oljefeltet under havbunnen",

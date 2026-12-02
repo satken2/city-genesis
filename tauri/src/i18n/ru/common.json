@@ -169,7 +169,7 @@
     "BUILDING_DOES_NOT_FIT": "Пятно застройки исходного здания не помещается на этом участке",
     "BUILDING_INCOMPATIBLE_TERRAIN": "На рельефе этого места это здание построить нельзя",
     "BUILDING_INCOMPATIBLE_PARCEL_TYPE": "На рельефе этого места это здание построить нельзя",
-    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Глубина воды у этой причальной стенки около {{depth}} м. Этому зданию нужно не менее {{required}} м",
+    "BUILDING_INSUFFICIENT_WATER_DEPTH": "Глубина воды, доходящей до края карты, у этой причальной стенки около {{depth}} м. Этому зданию нужно не менее {{required}} м",
     "BUILDING_OVERLAP_PATH": "Пересекается с дорогой",
     "BUILDING_OVERLAP_PARCEL": "Пересекается с существующим участком",
     "BUILDING_OVERLAP_CITY_BUILDING": "Пересекается с объектом города или площадкой запланированного строительства",

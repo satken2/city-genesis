@@ -523,11 +523,11 @@
       },
       "step4": {
         "title": "Postavte tankerové molo",
-        "description": "Tankery převážející ropu jsou velké lodě, proto lze přístav postavit jen tam, kde je moře před nábřežím dostatečně hluboké. Nábřeží navážky hledí do hluboké vody, a proto se pro přístav hodí. Stiskněte ikonu budov, v kategorii „Přístavy“ vyberte „Tankerové molo“, levým kliknutím do žlutého kruhu na nábřeží určete místo a v panelu výstavby stiskněte „Potvrdit“. Po postavení přístavu se automaticky vytvoří spojovací plavební dráha k námořní plavební dráze pro velké lodě a lodě mohou připlouvat a odplouvat. V této lekci se doba výstavby přeskakuje."
+        "description": "Tankery převážející ropu jsou velké lodě, proto lze přístav postavit jen tam, kde je moře před nábřežím dostatečně hluboké. Nábřeží navážky hledí do hluboké vody, a proto se pro přístav hodí. Stiskněte ikonu budov, v kategorii „Přístavy“ vyberte „Tankerové molo“, levým kliknutím do žlutého kruhu na nábřeží určete místo a v panelu výstavby stiskněte „Potvrdit“. V této lekci se doba výstavby přeskakuje."
       },
       "step5": {
         "title": "Přemostěte ústí zálivu visutým mostem",
-        "description": "Dálnice na obou březích ústí zálivu končí. Ústí je široké celých 1,6 km a běžný most na řadě pilířů ho nepřeklene, proto ho propojte visutým mostem, který dokáže překonat velkou vzdálenost jedním polem. Pod mostem vede plavební dráha velkých lodí, takže musí být dost vysoko, aby do něj lodě nenarazily. Konce dálnice na obou březích už jsou v této výšce. Na panelu ikon otevřete „Silnice, železnice a infrastruktura“, v části „Dálnice“ vyberte „Čtyřpruhový visutý most“ a veďte ho od severního konce (světle modrý kruh) k jižnímu konci (žlutý kruh). Pravým tlačítkem dokončete tvar, v panelu výstavby stiskněte „Potvrdit“ a pak „Další“."
+        "description": "Dálnice na obou březích ústí zálivu končí. Ústí je široké celých 1,6 km a běžný most na řadě pilířů ho nepřeklene, proto ho propojte visutým mostem, který dokáže překonat velkou vzdálenost jedním polem. Na panelu ikon otevřete „Silnice, železnice a infrastruktura“, v části „Dálnice“ vyberte „Čtyřpruhový visutý most“ a veďte ho od severního konce (světle modrý kruh) k jižnímu konci (žlutý kruh). Pravým tlačítkem dokončete tvar, v panelu výstavby stiskněte „Potvrdit“ a pak „Další“."
       },
       "step6": {
         "title": "Najděte podmořské ložisko ropy",

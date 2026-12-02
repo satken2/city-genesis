@@ -120,7 +120,7 @@
       "overlap_slum": "Menee slummin päälle",
       "overlap_path": "Menee tien päälle",
       "incompatible_parcel_type": "Tätä rakennusta ei voi rakentaa tähän maastoon",
-      "insufficient_water_depth": "Veden syvyys tämän laiturin kohdalla on noin {{depth}} m. Rakennus vaatii vähintään {{required}} m",
+      "insufficient_water_depth": "Kartan reunaan asti ulottuvan veden syvyys tämän laiturin kohdalla on noin {{depth}} m. Rakennus vaatii vähintään {{required}} m",
       "not_city_land": "Menee tontille, joka ei ole kaupungin omistuksessa",
       "too_small": "Pohjan ala on {{area}} m², mikä alittaa rakennuksen vähimmäisrakennusalan {{minimum}} m²",
       "too_large": "Pohjan ala on {{area}} m², mikä ylittää rakennuksen enimmäisrakennusalan {{maximum}} m²",
@@ -139,7 +139,7 @@
     "copyInvalid": {
       "does_not_fit": "Lähderakennuksen pohja ei mahdu tälle tontille",
       "incompatible_parcel_type": "Tätä rakennusta ei voi rakentaa tämän tyyppiselle tontille",
-      "insufficient_water_depth": "Veden syvyys tämän laiturin kohdalla on noin {{depth}} m. Rakennus vaatii vähintään {{required}} m",
+      "insufficient_water_depth": "Kartan reunaan asti ulottuvan veden syvyys tämän laiturin kohdalla on noin {{depth}} m. Rakennus vaatii vähintään {{required}} m",
       "regulation": "Rakentaminen ei ole mahdollista rakennusmääräysten vuoksi",
       "too_small": "Pohjan ala on {{area}} m², mikä alittaa rakennuksen vähimmäisrakennusalan {{minimum}} m²",
       "too_large": "Pohjan ala on {{area}} m², mikä ylittää rakennuksen enimmäisrakennusalan {{maximum}} m²",
