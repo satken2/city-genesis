@@ -1,12 +1,14 @@
-//! Steam store integration (Cargo feature `steam`): initialize Steam, pass through
-//! Steam-managed folders (DLC/Workshop), send authentication tickets to the core for verification,
-//! and copy the achievements the core records in the player profile to Steam.
+//! Steam store integration (Cargo feature `steam`): initialize Steam, pass through the launched
+//! App ID and Steam-managed folders (DLC/Workshop), send authentication tickets to the core for
+//! verification, and copy the achievements the core records in the player profile to Steam.
 //!
 //! Continue without integration when launched outside Steam (no Steam client or unknown
-//! App ID). The core remains unverified and subject to the unverified epoch limit. Do not
-//! call RestartAppIfNecessary, since playing unverified outside Steam is supported.
+//! App ID). Without `GENESIS_APP_ID`, the core skips the offline authentication cache and stays
+//! unverified, subject to the unverified population limit. Do not call RestartAppIfNecessary,
+//! since playing unverified outside Steam is supported.
 //! Graphics (Unity) also initializes SteamAPI for the overlay but does not handle verification.
 
+use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::Receiver;
 use std::sync::OnceLock;
@@ -28,8 +30,9 @@ const BACKOFF_MAX: Duration = Duration::from_secs(60);
 
 static CLIENT: OnceLock<Client> = OnceLock::new();
 
-/// Initialize SteamAPI and return store-managed folders for the core. On failure, return empty and continue without Steam integration.
-pub fn init() -> Vec<(&'static str, PathBuf)> {
+/// SteamAPI を初期化し、コアへ渡す環境変数(起動 App ID と DLC/Workshop フォルダ)を返す。
+/// 失敗時は空を返し、Steam 連携なしで続行する(コアは認証キャッシュを使わず未認証で起動する)。
+pub fn init() -> Vec<(&'static str, OsString)> {
     let client = match Client::init() {
         Ok(client) => client,
         Err(error) => {
@@ -42,21 +45,29 @@ pub fn init() -> Vec<(&'static str, PathBuf)> {
         pump.run_callbacks();
         std::thread::sleep(Duration::from_millis(100));
     });
-    let dirs = content_dirs(&client);
+    let env = core_env(&client);
     let _ = CLIENT.set(client);
-    dirs
+    env
 }
 
-/// Steam-managed folders: DLC in the game's installation directory under `dlc/`; Workshop in the same library at
-/// `steamapps/workshop/content/<App ID>` (`steamapps` is two levels above the installation directory, `steamapps/common/<game>`).
-fn content_dirs(client: &Client) -> Vec<(&'static str, PathBuf)> {
+/// 起動した App ID と Steam 管理フォルダをコア用の環境変数にまとめる。
+/// DLC はインストール先直下の `dlc/`、Workshop は同じライブラリの `steamapps/workshop/content/<App ID>`
+/// (`steamapps` は `steamapps/common/<game>` の2階層上)。
+fn core_env(client: &Client) -> Vec<(&'static str, OsString)> {
     let app_id = client.utils().app_id();
+    let app_id_str = app_id.0.to_string();
     let install_dir = PathBuf::from(client.apps().app_install_dir(app_id));
-    let mut dirs = vec![("GENESIS_DLC_DIR", install_dir.join("dlc"))];
+    let mut env = vec![
+        ("GENESIS_APP_ID", OsString::from(&app_id_str)),
+        ("GENESIS_DLC_DIR", install_dir.join("dlc").into_os_string()),
+    ];
     if let Some(steamapps) = install_dir.parent().and_then(Path::parent) {
-        dirs.push(("GENESIS_WORKSHOP_DIR", steamapps.join("workshop").join("content").join(app_id.0.to_string())));
+        env.push((
+            "GENESIS_WORKSHOP_DIR",
+            steamapps.join("workshop").join("content").join(&app_id_str).into_os_string(),
+        ));
     }
-    dirs
+    env
 }
 
 /// UI language code for the game language set in Steam. Steam always answers with a language registered for the app

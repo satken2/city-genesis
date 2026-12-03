@@ -7,6 +7,7 @@
 
 use crate::state::SharedState;
 use std::collections::VecDeque;
+use std::ffi::OsString;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, ExitStatus, Stdio};
@@ -41,8 +42,8 @@ pub struct Launch {
     pub ui_only: bool,
     core: Option<(PathBuf, u16)>,
     graphic: Option<PathBuf>,
-    /// Environment variables for the core: store-managed folders (DLC and Workshop) supplied by store integration.
-    pub core_env: Vec<(&'static str, PathBuf)>,
+    /// Environment variables for the core supplied by store integration (launched App ID, DLC, and Workshop folders).
+    pub core_env: Vec<(&'static str, OsString)>,
 }
 
 impl Launch {
@@ -140,14 +141,17 @@ impl Processes {
 /// Tauri crashes, the OS closes the pipe, allowing the core to write the exit autosave and
 /// exit). Therefore, do not put the core in a Job Object that would terminate it immediately with Tauri.
 /// Only a quit the player confirmed writes `PLAYER_QUIT` before closing, so the core exits without saving.
-fn spawn_core(exe: &Path, port: u16, env: &[(&'static str, PathBuf)]) -> std::io::Result<Child> {
+/// Clear `GENESIS_APP_ID` before applying store-supplied values so launches without store integration
+/// do not inherit it from the parent environment and reuse the offline authentication cache.
+fn spawn_core(exe: &Path, port: u16, env: &[(&'static str, OsString)]) -> std::io::Result<Child> {
     log::info!("[process] コアを起動します: {} (port {port})", exe.display());
     let mut command = Command::new(exe);
     command
         .arg("--attached")
         .current_dir(exe.parent().unwrap_or(Path::new(".")))
         .env("GENESIS_API_PORT", port.to_string())
-        .envs(env.iter().map(|(key, dir)| (*key, dir.as_os_str())))
+        .env_remove("GENESIS_APP_ID")
+        .envs(env.iter().map(|(key, value)| (*key, value.as_os_str())))
         .stdin(Stdio::piped())
         .stdout(Stdio::null())
         .stderr(Stdio::null());
