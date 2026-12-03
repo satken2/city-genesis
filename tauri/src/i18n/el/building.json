@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Εμφάνιση {{index}}",
+    "colorLabel": "Χρώμα {{index}}",
     "layoutHint": "Σύρετε μια κάρτα στην έκταση για τοποθέτηση / σύρετε για μετακίνηση / Shift+σύρσιμο για περιστροφή / πλήκτρο Delete για διαγραφή",
     "sizeLabel": "{{width}}×{{height}} m",
     "deleteSelected": "Αφαίρεση επιλεγμένου κτίσματος",

@@ -1742,6 +1742,8 @@ public class BuildingManager : BaseApiDataManager
         hasher.Add(d.visual_variant);
         hasher.Add(d.visual_variant2);
         hasher.Add(d.visual_variant3);
+        hasher.Add(d.color1);
+        hasher.Add(d.color2);
         if (d.sub_buildings == null) hasher.Add(-1);
         else
         {

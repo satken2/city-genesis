@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Diện mạo {{index}}",
+    "colorLabel": "Màu {{index}}",
     "layoutHint": "Kéo thẻ vào khuôn viên để đặt / kéo để di chuyển / Shift+kéo để xoay / phím Delete để xóa",
     "sizeLabel": "{{width}}×{{height}} m",
     "deleteSelected": "Xóa khối nhà đã chọn",

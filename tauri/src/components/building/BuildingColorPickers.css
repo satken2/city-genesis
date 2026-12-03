@@ -1,0 +1,18 @@
+.building-color-pickers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.building-color-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.building-color-label {
+  font-size: 1rem;
+  color: #e5e7eb;
+  white-space: nowrap;
+}

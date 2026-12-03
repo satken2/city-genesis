@@ -114,6 +114,10 @@ export type AgentSummary = {
   visual_variant2?: number;
   /** Seed for randomizing the object's appearance (0.0 to 1.0). */
   visual_variant3?: number;
+  /** Building color 1 (#RRGGBB), applied to the model's parts whose material names start with SLOT_COLOR1. Null for agents that are not buildings. (Computed on the server. The type may vary.) */
+  color1?: any;
+  /** Building color 2 (#RRGGBB), applied to the model's parts whose material names start with SLOT_COLOR2. Null for agents that are not buildings. (Computed on the server. The type may vary.) */
+  color2?: any;
 };
 
 export type AgentData = {

@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Облик {{index}}",
+    "colorLabel": "Цвят {{index}}",
     "layoutHint": "Плъзнете карта върху терена, за да я поставите / плъзнете, за да преместите / Shift+плъзгане за завъртане / Delete за премахване",
     "sizeLabel": "{{width}}×{{height}} м",
     "deleteSelected": "Премахни избраното",

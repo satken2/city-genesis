@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Внешний вид {{index}}",
+    "colorLabel": "Цвет {{index}}",
     "layoutHint": "Перетащите карточку на площадку, чтобы разместить / перетаскивание — перемещение / Shift+перетаскивание — поворот / Delete — удаление",
     "sizeLabel": "{{width}}×{{height}} м",
     "deleteSelected": "Удалить выбранный корпус",

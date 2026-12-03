@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Görünüm {{index}}",
+    "colorLabel": "Renk {{index}}",
     "layoutHint": "Yerleştirmek için kartı inşaat alanına sürükleyin / Taşımak için sürükleyin / Döndürmek için Shift+sürükleyin / Silmek için Delete tuşuna basın",
     "sizeLabel": "{{width}}×{{height}} m",
     "deleteSelected": "Seçili yapıyı sil",

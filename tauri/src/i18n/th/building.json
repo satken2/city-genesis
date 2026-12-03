@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "รูปลักษณ์ {{index}}",
+    "colorLabel": "สี {{index}}",
     "layoutHint": "ลากการ์ดไปวางบนที่ดินอาคาร / ลากเพื่อย้าย / Shift+ลากเพื่อหมุน / กด Delete เพื่อลบ",
     "sizeLabel": "{{width}}×{{height}} m",
     "deleteSelected": "ลบอาคารย่อยที่เลือก",

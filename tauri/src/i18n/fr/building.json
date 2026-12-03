@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Apparence {{index}}",
+    "colorLabel": "Couleur {{index}}",
     "layoutHint": "Glissez une carte sur le terrain pour la placer / glissez pour déplacer / Maj+glisser pour pivoter / touche Suppr pour retirer",
     "sizeLabel": "{{width}}×{{height}} m",
     "deleteSelected": "Supprimer l'annexe sélectionnée",

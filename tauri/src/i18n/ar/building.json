@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "المظهر {{index}}",
+    "colorLabel": "اللون {{index}}",
     "layoutHint": "اسحب بطاقة إلى الموقع لوضعها / اسحب للتحريك / Shift+سحب للتدوير / مفتاح Delete للحذف",
     "sizeLabel": "{{width}}×{{height}} م",
     "deleteSelected": "حذف المبنى المحدد",

@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Aussehen {{index}}",
+    "colorLabel": "Farbe {{index}}",
     "layoutHint": "Karte zum Platzieren auf das Baugrundstück ziehen / Ziehen zum Verschieben / Umschalt+Ziehen zum Drehen / Entf-Taste zum Entfernen",
     "sizeLabel": "{{width}}×{{height}} m",
     "deleteSelected": "Ausgewählten Baukörper entfernen",

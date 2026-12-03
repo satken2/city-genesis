@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Udseende {{index}}",
+    "colorLabel": "Farve {{index}}",
     "layoutHint": "Træk et kort ind på grunden for at placere / træk for at flytte / Shift+træk for at rotere / Delete for at fjerne",
     "sizeLabel": "{{width}}×{{height}} m",
     "deleteSelected": "Fjern valgt bygning",

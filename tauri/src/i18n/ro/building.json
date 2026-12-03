@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Aspect {{index}}",
+    "colorLabel": "Culoare {{index}}",
     "layoutHint": "Trage un card pe amplasament pentru a-l plasa / Trage pentru a muta / Shift+tragere pentru a roti / Tasta Delete pentru a șterge",
     "sizeLabel": "{{width}}×{{height}} m",
     "deleteSelected": "Șterge corpul selectat",

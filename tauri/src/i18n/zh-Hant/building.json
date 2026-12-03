@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "外觀 {{index}}",
+    "colorLabel": "顏色 {{index}}",
     "layoutHint": "將卡片拖到用地上配置 / 拖曳移動 / Shift+拖曳旋轉 / Delete鍵刪除",
     "sizeLabel": "{{width}}×{{height}}m",
     "deleteSelected": "刪除所選建築",

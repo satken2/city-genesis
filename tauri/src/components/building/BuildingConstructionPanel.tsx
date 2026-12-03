@@ -48,7 +48,7 @@ import {
   sendChangeDisplay,
   sendEditBuildingUpdateFloors,
   sendEditBuildingUpdateLandmark,
-  sendEditBuildingUpdateVisualVariant,
+  sendEditBuildingUpdateAppearance,
   sendEditBuildingUpdateShape,
   sendEditBuildingUpdateEffectRange,
   sendBuildingPlacementCommand,
@@ -83,6 +83,7 @@ import {
   type FootprintCommand,
   type FootprintState,
 } from "./buildingFootprint";
+import { randomBuildingColors, type BuildingColors } from "./BuildingColorPickers";
 import { UnaffordableOverlay } from "../common/UnaffordableOverlay";
 import { showNotification } from "../../utils/notification";
 import { playSound } from "../../utils/playSound";
@@ -203,12 +204,13 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
   const [customPolygon, setCustomPolygon] = useState<number[][] | null>(null);
   // Why the core would reject the drawn footprint (preview invalid_reason), or null.
   const [footprintInvalidReason, setFootprintInvalidReason] = useState<string | null>(null);
-  // Appearance variants (visual_variant1/2/3). Values from 0.0 to 1.0 determine appearance.
+  // Appearance variants (visual_variant1/2/3; values from 0.0 to 1.0) and colors.
   // New construction picks random values on variant selection, edit mode loads the building's values, and the
-  // footprint editor's sliders adjust them. Unity's preview and the confirmation both use these values.
+  // footprint editor adjusts them. Unity's preview and the confirmation both use these values.
   const [visualVariant, setVisualVariant] = useState<number | null>(null);
   const [visualVariant2, setVisualVariant2] = useState<number | null>(null);
   const [visualVariant3, setVisualVariant3] = useState<number | null>(null);
+  const [colors, setColors] = useState<BuildingColors | null>(null);
   const [parcelId, setParcelId] = useState<number | null>(null);
   const [parcelData, setParcelData] = useState<ParcelData | null>(null);
   const [isParcelLoading, setIsParcelLoading] = useState(false);
@@ -375,7 +377,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
     Promise.all([
       fetchApi<{
         bd_type: number; variant: number; floors: number; parcel_id: number; landmark: number;
-        visual_variant: number; visual_variant2: number; visual_variant3: number;
+        visual_variant: number; visual_variant2: number; visual_variant3: number; color1: string; color2: string;
       }>(`${baseUrl}/api/v1/buildings/${editAgentId}`, { signal: controller.signal }),
       fetchApi<{ polygon: number[][]; custom_footprint: boolean; coverage_ratio: number }>(
         `${baseUrl}/api/v1/buildings/${editAgentId}/footprint`, { signal: controller.signal },
@@ -394,6 +396,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
         setVisualVariant(agent.visual_variant);
         setVisualVariant2(agent.visual_variant2);
         setVisualVariant3(agent.visual_variant3);
+        setColors({ color1: agent.color1, color2: agent.color2 });
         // Notify Unity of building construction mode when a variant is selected.
         sendChangeState("STATE_EDIT_BUILDING", {
           building_variant: agent.variant,
@@ -434,6 +437,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
         setVisualVariant(Math.random());
         setVisualVariant2(Math.random());
         setVisualVariant3(Math.random());
+        setColors(randomBuildingColors());
         // Start with free placement (Ctrl radial can return to parcel placement). Founding usually has no roads or parcels;
         // for relocation, moving the cursor onto a road snaps placement to its side.
         sendChangeState("STATE_EDIT_BUILDING", {
@@ -1056,13 +1060,15 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
     });
   }, [selectedVariant, landmark]);
 
-  /* ---- Synchronize appearance variants to Unity for the preview ---- */
+  /* ---- Synchronize appearance variants and colors to Unity for the preview ---- */
   useEffect(() => {
-    if (selectedVariant === null || visualVariant === null || visualVariant2 === null || visualVariant3 === null) return;
-    void sendEditBuildingUpdateVisualVariant(visualVariant, visualVariant2, visualVariant3).catch((err) => {
-      console.error("[BuildingConstruction] sendEditBuildingUpdateVisualVariant failed:", err);
+    if (selectedVariant === null || visualVariant === null || visualVariant2 === null || visualVariant3 === null || colors === null) return;
+    void sendEditBuildingUpdateAppearance({
+      visual_variant: visualVariant, visual_variant2: visualVariant2, visual_variant3: visualVariant3, ...colors,
+    }).catch((err) => {
+      console.error("[BuildingConstruction] sendEditBuildingUpdateAppearance failed:", err);
     });
-  }, [selectedVariant, visualVariant, visualVariant2, visualVariant3]);
+  }, [selectedVariant, visualVariant, visualVariant2, visualVariant3, colors]);
 
   /* ---- Direct placement: fetch infrastructure service area (the shared sending useEffect sends it to 3D) ---- */
   useEffect(() => {
@@ -1267,6 +1273,8 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
         visual_variant?: number;
         visual_variant2?: number;
         visual_variant3?: number;
+        color1?: string | null;
+        color2?: string | null;
       }>(IPC_EVENT_BUILDING_CONSTRUCTION_COPY_SOURCE, (event) => {
         console.log("[BuildingConstruction] building_construction.copy_source", event.payload);
         const p = event.payload;
@@ -1292,10 +1300,11 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
         setCopySourceAgentId(p.source_agent_id);
         setCopyValid(false);
         setCopyInvalidReason(null);
-        // Copy appearance exactly (visual_variant1/2/3). Later sent through buildVisualVariantFields.
+        // Copy appearance exactly (visual_variant1/2/3 and colors). Later sent through buildAppearanceFields.
         if (p.visual_variant != null) setVisualVariant(p.visual_variant);
         if (p.visual_variant2 != null) setVisualVariant2(p.visual_variant2);
         if (p.visual_variant3 != null) setVisualVariant3(p.visual_variant3);
+        if (p.color1 != null && p.color2 != null) setColors({ color1: p.color1, color2: p.color2 });
         // Proceed to parcel selection (new construction, without agent_id).
         sendChangeState("STATE_EDIT_BUILDING", {
           building_variant: p.variant,
@@ -1409,12 +1418,12 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
       floors,
       minFloors: selectedVariantData.min_floors ?? 1,
       maxFloors: selectedVariantData.max_floors ?? 50,
-      appearance: visualVariant !== null && visualVariant2 !== null && visualVariant3 !== null
-        ? { visual_variant: visualVariant, visual_variant2: visualVariant2, visual_variant3: visualVariant3 }
+      appearance: visualVariant !== null && visualVariant2 !== null && visualVariant3 !== null && colors !== null
+        ? { visual_variant: visualVariant, visual_variant2: visualVariant2, visual_variant3: visualVariant3, ...colors }
         : null,
     };
   }, [drawingFootprint, customPolygon, selectedVariantData, parcelData, parcelId, footprintMessage, floors,
-    visualVariant, visualVariant2, visualVariant3]);
+    visualVariant, visualVariant2, visualVariant3, colors]);
   const footprintStateRef = useRef<FootprintState>(footprintState);
   footprintStateRef.current = footprintState;
 
@@ -1437,6 +1446,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
       setVisualVariant(command.appearance.visual_variant);
       setVisualVariant2(command.appearance.visual_variant2);
       setVisualVariant3(command.appearance.visual_variant3);
+      setColors({ color1: command.appearance.color1, color2: command.appearance.color2 });
     }
   };
 
@@ -1479,10 +1489,11 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
     setRectWidth(initialWidth);
     setRectDepth(initialDepth);
     setRectAngle(0);
-    // Initial appearance variants for new construction. In edit mode, a separate useEffect loads and overrides with existing values.
+    // Initial appearance variants and colors for new construction. In edit mode, a separate useEffect loads and overrides with existing values.
     setVisualVariant(Math.random());
     setVisualVariant2(Math.random());
     setVisualVariant3(Math.random());
+    setColors(randomBuildingColors());
     sendChangeState("STATE_EDIT_BUILDING", {
       building_variant: variantId,
       agent_id: editAgentId ?? null,
@@ -1500,10 +1511,11 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
     if (selectedVariantData) setSelectedCategory(categoryOf(selectedVariantData));
     setSelectedVariant(null);
     setLandmark(null);
-    // Reset appearance variants.
+    // Reset appearance variants and colors.
     setVisualVariant(null);
     setVisualVariant2(null);
     setVisualVariant3(null);
+    setColors(null);
     sendChangeState("STATE_NORMAL").catch((err) => {
       console.error("[BuildingConstruction] sendChangeState failed:", err);
     });
@@ -1587,6 +1599,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
         setVisualVariant(Math.random());
         setVisualVariant2(Math.random());
         setVisualVariant3(Math.random());
+        setColors(randomBuildingColors());
       }
       if (landmark != null) {
         setPlacedLandmarkIds(previous => previous.includes(landmark) ? previous : [...previous, landmark]);
@@ -1606,12 +1619,13 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
     return drawingFootprint && customPolygon ? { polygon: customPolygon } : { construction_ratio: effectiveCoverageRatio };
   }
 
-  /** Build appearance variant request fields. Omit null fields (before the edited building's values arrive). */
-  function buildVisualVariantFields(): Record<string, number> {
+  /** Build appearance request fields. Omit null fields (before the edited building's values arrive). */
+  function buildAppearanceFields(): Record<string, number | string> {
     return {
       ...(visualVariant != null ? { visual_variant: visualVariant } : {}),
       ...(visualVariant2 != null ? { visual_variant2: visualVariant2 } : {}),
       ...(visualVariant3 != null ? { visual_variant3: visualVariant3 } : {}),
+      ...(colors ?? {}),
     };
   }
 
@@ -1640,7 +1654,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
             variant: selectedVariant,
             floors,
             ...footprintFields(),
-            ...buildVisualVariantFields(),
+            ...buildAppearanceFields(),
           }),
         });
       } else {
@@ -1658,7 +1672,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
             // Copy mode retains the original actual footprint and discounts faithful copies.
             ...(copySourceAgentId != null ? { copy_source_agent_id: copySourceAgentId } : {}),
             ...(projectTag ? { tag: projectTag } : {}),
-            ...buildVisualVariantFields(),
+            ...buildAppearanceFields(),
           }),
         });
         notifyTagAssigned();
@@ -1703,7 +1717,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
           ...(landmark != null ? { landmark } : {}),
           ...(acknowledgeAcquisition ? { acknowledge_acquisition: true } : {}),
           ...(projectTag ? { tag: projectTag } : {}),
-          ...buildVisualVariantFields(),
+          ...buildAppearanceFields(),
         }),
       });
       notifyTagAssigned();

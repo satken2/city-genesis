@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Tampilan luar {{index}}",
+    "colorLabel": "Warna {{index}}",
     "layoutHint": "Seret kartu ke lahan bangunan untuk menempatkan / Seret untuk memindahkan / Shift+seret untuk memutar / Tombol Delete untuk menghapus",
     "sizeLabel": "{{width}}×{{height}} m",
     "deleteSelected": "Hapus gedung yang dipilih",

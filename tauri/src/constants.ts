@@ -528,6 +528,10 @@ export const ALERT_WARNING_FILTER_MAP: Record<string, number> = {
   "infra_facility_down": 1048576,
 };
 
+export const BUILDING_COLOR1_PALETTE: string[] = ["#F4F1EA", "#E6DDC9", "#D6C3A0", "#E8D7A2", "#D9B8A3", "#C8C6BF", "#9A9C9A", "#6E7174", "#B8674C", "#8F4A3A", "#A8B6BE", "#B4BEA4"];
+
+export const BUILDING_COLOR2_PALETTE: string[] = ["#2B2B2B", "#4A4D50", "#F2F2EE", "#2F3E5C", "#2F4A3A", "#6B2E2E", "#5A4030", "#8A8F94", "#2E6F73", "#B88A2E", "#B5432F", "#5B7FA6"];
+
 export const OFF_MARKET_GOODS_TYPES: number[] = [4, 5, 6];
 
 export const GRADING_VARIANTS: number[] = [3006, 3007];

@@ -30,7 +30,8 @@ public class IpcClient : MonoBehaviour
     public event Action<int> OnBuildingExploded;
     // Landmark (landmark_master ID) changes. Switches preview part prefixes.
     public event Action<int> OnEditBuildingUpdateLandmark;
-    public event Action<float, float, float> OnEditBuildingUpdateVisualVariant;
+    // Appearance values of the building being placed: visual_variant1/2/3, color 1, and color 2 ("#RRGGBB").
+    public event Action<float, float, float, string, string> OnEditBuildingUpdateAppearance;
     public event Action<EffectRangePayload> OnEditBuildingUpdateEffectRange;
     // Direct placement rectangle parameters (width, depth, angle, floors). UI input changes
     // let Unity draw real-time cursor-following rectangle ghosts.
@@ -623,12 +624,14 @@ public class IpcClient : MonoBehaviour
                     }
                     break;
 
-                case "edit_building:update_visual_variant":
+                case "edit_building:update_appearance":
                     {
                         float vv1 = GetParamFloat(payload, "visual_variant");
                         float vv2 = GetParamFloat(payload, "visual_variant2");
                         float vv3 = GetParamFloat(payload, "visual_variant3");
-                        OnEditBuildingUpdateVisualVariant?.Invoke(vv1, vv2, vv3);
+                        string color1 = GetParamString(payload, "color1");
+                        string color2 = GetParamString(payload, "color2");
+                        OnEditBuildingUpdateAppearance?.Invoke(vv1, vv2, vv3, color1, color2);
                     }
                     break;
 
@@ -1129,10 +1132,11 @@ public class IpcClient : MonoBehaviour
     /// <summary>
     /// Sends building_construction:copy_source.
     /// Reports selection of a source building in building copy construction (MODE_PICK_BUILDING).
-    /// The UI seeds the panel with variant / floors / visual_variant and enters the
+    /// The UI seeds the panel with variant / floors / appearance (visual_variant and colors) and enters the
     /// STATE_EDIT_BUILDING parcel selection flow. Backend derives actual footprints from source_agent_id.
     /// </summary>
-    public void EmitBuildingConstructionCopySource(int sourceAgentId, int variant, int floors, float vv1, float vv2, float vv3)
+    public void EmitBuildingConstructionCopySource(int sourceAgentId, int variant, int floors, float vv1, float vv2, float vv3,
+        string color1, string color2)
     {
         var payload = new Dictionary<string, object>
         {
@@ -1141,7 +1145,9 @@ public class IpcClient : MonoBehaviour
             ["floors"] = floors,
             ["visual_variant"] = vv1,
             ["visual_variant2"] = vv2,
-            ["visual_variant3"] = vv3
+            ["visual_variant3"] = vv3,
+            ["color1"] = color1,
+            ["color2"] = color2
         };
 
         SendEnvelope("building_construction:copy_source", payload);

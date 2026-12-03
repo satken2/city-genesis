@@ -4,7 +4,7 @@
  * Shows the footprint the construction panel is drawing over the city map, with floor count and appearance below.
  * The construction panel owns these values and checks the drawing with the core; this window draws the state it
  * receives (building_footprint:state) and sends edits back (building_footprint:command) once per operation:
- * a vertex at the end of its drag, appearance when the slider is released.
+ * a vertex at the end of its drag, appearance when the slider is released or a color is picked.
  *
  * Controls: left-drag a vertex = move it; left-click an edge = add a vertex there; right-click a vertex = remove it
  * (at least three remain); Esc = cancel a drag; left-drag empty space = pan; wheel = zoom.
@@ -25,6 +25,7 @@ import {
 import { NumberStepper } from "../common/NumberStepper";
 import { worldToScreen, type XZ } from "../path/pathShapeOverlay";
 import { AppearanceSliders, type Appearance } from "./AppearanceSliders";
+import { BuildingColorPickers } from "./BuildingColorPickers";
 import {
   EVENT_FOOTPRINT_COMMAND,
   EVENT_FOOTPRINT_QUERY,
@@ -303,12 +304,22 @@ export function BuildingFootprintEditorPanel({ apiBaseUrl }: { apiBaseUrl: strin
             <span className="bfe-unit">{t("building_construction.unitFloors")}</span>
           </div>
           {state.appearance && (
-            <div onPointerUp={commitAppearance} onKeyUp={commitAppearance}>
-              <AppearanceSliders
+            <>
+              <div onPointerUp={commitAppearance} onKeyUp={commitAppearance}>
+                <AppearanceSliders
+                  value={state.appearance}
+                  onChange={(key, value) => setState({ ...state, appearance: { ...state.appearance!, [key]: value } })}
+                />
+              </div>
+              <BuildingColorPickers
                 value={state.appearance}
-                onChange={(key, value) => setState({ ...state, appearance: { ...state.appearance!, [key]: value } })}
+                onChange={(key, value) => {
+                  const appearance = { ...state.appearance!, [key]: value };
+                  setState({ ...state, appearance });
+                  sendCommand({ appearance });
+                }}
               />
-            </div>
+            </>
           )}
         </section>
       )}

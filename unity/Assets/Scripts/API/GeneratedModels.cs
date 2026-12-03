@@ -125,6 +125,10 @@ namespace GeneratedModels
         public float? visual_variant2;
         /// <summary>Seed for randomizing the object's appearance (0.0 to 1.0).</summary>
         public float? visual_variant3;
+        /// <summary>Building color 1 (#RRGGBB), applied to the model's parts whose material names start with SLOT_COLOR1. Null for agents that are not buildings. Computed on the server. The type may vary.</summary>
+        public object color1;
+        /// <summary>Building color 2 (#RRGGBB), applied to the model's parts whose material names start with SLOT_COLOR2. Null for agents that are not buildings. Computed on the server. The type may vary.</summary>
+        public object color2;
     }
 
     [Serializable]

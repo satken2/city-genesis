@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Rupa {{index}}",
+    "colorLabel": "Warna {{index}}",
     "layoutHint": "Seret kad ke tapak untuk meletakkan / Seret untuk mengalih / Shift+seret untuk memutar / Kekunci Delete untuk membuang",
     "sizeLabel": "{{width}}×{{height}}m",
     "deleteSelected": "Buang blok dipilih",

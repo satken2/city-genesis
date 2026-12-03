@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Ulkoasu {{index}}",
+    "colorLabel": "Väri {{index}}",
     "layoutHint": "Sijoita vetämällä kortti rakennuspaikalle / siirrä vetämällä / kierrä Shift+vedolla / poista Delete-näppäimellä",
     "sizeLabel": "{{width}}×{{height}} m",
     "deleteSelected": "Poista valittu rakennus",

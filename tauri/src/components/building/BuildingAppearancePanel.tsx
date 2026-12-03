@@ -3,13 +3,13 @@ import { describeError } from "../../utils/errors";
  * Building appearance editing
  *
  * Dedicated panel in the window_type="building_appearance" popup. Edits appearance variants
- * (visual_variant1/2/3) and, for mashup buildings (MODEL_MASHUP), sub-building placement
+ * (visual_variant1/2/3), the colors, and, for mashup buildings (MODEL_MASHUP), sub-building placement
  * (e.g. school buildings and gyms). The economic simulation does not read either value,
  * so edits are allowed at any building status. Floor counts cannot be edited here: the backend
  * derives them on delivery by clamping parent floors to the sub-building definition's floor range.
  *
  * Layout:
- * - Top: appearance variant sliders.
+ * - Top: appearance variant sliders and color pickers.
  * - Mashup buildings only: available sub-building cards (footprint rectangles at the site canvas
  *   scale), and a canvas of the site (parcel polygon) and placed sub-buildings.
  *
@@ -21,7 +21,7 @@ import { describeError } from "../../utils/errors";
  * - Overlaps with existing sub-buildings are allowed (the backend does not validate them either).
  *
  * Apply:
- * [Apply] sends appearance variants via PATCH /agents/{id} and, for mashup buildings,
+ * [Apply] sends appearance variants and colors via PATCH /agents/{id} and, for mashup buildings,
  * placements via PUT /buildings/{id}/sub-buildings. session:reload asks Unity to redraw.
  * Keep the window open so players can experiment while viewing the 3D result.
  *
@@ -40,6 +40,7 @@ import { useMasterData } from "../../contexts/MasterDataContext";
 import { MODEL_MASHUP } from "../../constants";
 import { placementCorners, subbuildingSize, type SubBuildingPlacement } from "../../utils/subBuilding";
 import { APPEARANCE_KEYS, AppearanceSliders, type Appearance } from "./AppearanceSliders";
+import { BuildingColorPickers } from "./BuildingColorPickers";
 import "./BuildingAppearancePanel.css";
 
 /** Canvas drag state. */
@@ -572,8 +573,12 @@ export function BuildingAppearancePanel({ apiBaseUrl, initialEntityId, onClose }
         <span className="ba-header-name">{agentName}</span>
       </div>
 
-      {/* Appearance variants. */}
+      {/* Appearance variants and colors. */}
       <AppearanceSliders
+        value={appearance}
+        onChange={(key, value) => setAppearance((prev) => (prev ? { ...prev, [key]: value } : prev))}
+      />
+      <BuildingColorPickers
         value={appearance}
         onChange={(key, value) => setAppearance((prev) => (prev ? { ...prev, [key]: value } : prev))}
       />

@@ -22,7 +22,7 @@ namespace GeneratedModels
     /// <summary>
     /// One element of GET /buildings/ and the response from GET /buildings/{id}.
     /// Both use the backend's multi_agent schema plus sub-building placements. This adds fields absent from AgentData(single_agent),
-    /// such as polygon, center_point, and visual_variant, used for mesh generation and placement coordinates.
+    /// such as polygon, center_point, visual_variant, and the colors, used for mesh generation and placement coordinates.
     /// </summary>
     [Serializable]
     public class BuildingSummary : AgentData
@@ -32,6 +32,9 @@ namespace GeneratedModels
         public float visual_variant;
         public float visual_variant2;
         public float visual_variant3;
+        /// <summary>Colors 1 and 2 ("#RRGGBB"; multi_agent schema). Null leaves the model's own colors (<see cref="BuildingColorSlots"/>).</summary>
+        public string color1;
+        public string color2;
 
         /// <summary>
         /// Sub-building placements for a mashup building (MODEL_MASHUP).

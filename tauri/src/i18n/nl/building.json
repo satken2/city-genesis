@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Uiterlijk {{index}}",
+    "colorLabel": "Kleur {{index}}",
     "layoutHint": "Sleep een kaart naar het bouwterrein om te plaatsen / sleep om te verplaatsen / Shift+slepen om te draaien / Delete-toets om te verwijderen",
     "sizeLabel": "{{width}}×{{height}} m",
     "deleteSelected": "Selectie verwijderen",

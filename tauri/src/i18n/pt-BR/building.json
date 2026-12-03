@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Aparência {{index}}",
+    "colorLabel": "Cor {{index}}",
     "layoutHint": "Arraste um cartão até o terreno para posicionar / arraste para mover / Shift+arrastar para girar / tecla Delete para remover",
     "sizeLabel": "{{width}}×{{height}} m",
     "deleteSelected": "Remover o bloco selecionado",

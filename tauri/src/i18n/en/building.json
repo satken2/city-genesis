@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Appearance {{index}}",
+    "colorLabel": "Color {{index}}",
     "layoutHint": "Drag a card onto the site to place / drag to move / Shift+drag to rotate / Delete key to remove",
     "sizeLabel": "{{width}}×{{height}}m",
     "deleteSelected": "Remove Selected",

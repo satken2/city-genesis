@@ -53,10 +53,13 @@ public partial class BuildingPlanManager : MonoBehaviour
     // Construction values actually used (input values)
     private int currentFloors = 3;
     // Visual variants (visual_variant1/2/3). Values from 0.0 to 1.0 determine the building appearance.
-    // The construction panel sends the values it will confirm (SetVisualVariant); set on BuildingSummary when generating the preview mesh.
+    // The construction panel sends the values it will confirm with the colors (SetAppearance); set on BuildingSummary when generating the preview mesh.
     private float currentVisualVariant = 0.5f;
     private float currentVisualVariant2 = 0.5f;
     private float currentVisualVariant3 = 0.5f;
+    // Colors 1 and 2 ("#RRGGBB"). Null draws the model's own colors until the panel sends them.
+    private string currentColor1;
+    private string currentColor2;
     // Landmark type (landmark_master ID; 0=not a landmark). Linked to landmark selection in scenario authoring mode,
     // and set on BuildingSummary.landmark when generating the preview mesh (affects part prefix resolution).
     private int currentLandmark = 0;
@@ -315,6 +318,11 @@ public partial class BuildingPlanManager : MonoBehaviour
                     }
                 }
 
+                // The single_agent schema has no colors, so take them from the BuildingManager cache (multi_agent schema).
+                BuildingSummary editingSummary = BuildingManager.Instance != null ? BuildingManager.Instance.GetBuildingSummary(editingBuildingId) : null;
+                currentColor1 = editingSummary?.color1;
+                currentColor2 = editingSummary?.color2;
+
                 Debug.Log($"編集対象建物データを読み込みました: Type={agentType}, Variant={agentVariant}, Floors={currentFloors}");
             },
             error => Debug.LogError($"建物詳細の取得に失敗: {error}")
@@ -454,6 +462,8 @@ public partial class BuildingPlanManager : MonoBehaviour
         currentVisualVariant = 0.5f;
         currentVisualVariant2 = 0.5f;
         currentVisualVariant3 = 0.5f;
+        currentColor1 = null;
+        currentColor2 = null;
         // Clear the preview geometry cache.
         cachedPolygon = null;
         cachedCenterPoint = null;
@@ -559,6 +569,8 @@ public partial class BuildingPlanManager : MonoBehaviour
             visual_variant = currentVisualVariant,
             visual_variant2 = currentVisualVariant2,
             visual_variant3 = currentVisualVariant3,
+            color1 = currentColor1,
+            color2 = currentColor2,
             center_point = centerPoint != null && centerPoint.Length >= 2
                 ? new List<object> { centerPoint[0], centerPoint[1] }
                 : null
@@ -636,14 +648,16 @@ public partial class BuildingPlanManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Sets visual variants (visual_variant1/2/3) chosen by the construction panel and rebuilds the preview mesh
+    /// Sets the appearance chosen by the construction panel (visual_variant1/2/3 and the colors) and rebuilds the preview mesh
     /// from the cached footprint, without refetching it from the backend.
     /// </summary>
-    public void SetVisualVariant(float vv1, float vv2, float vv3)
+    public void SetAppearance(float vv1, float vv2, float vv3, string color1, string color2)
     {
         currentVisualVariant = vv1;
         currentVisualVariant2 = vv2;
         currentVisualVariant3 = vv3;
+        currentColor1 = color1;
+        currentColor2 = color2;
         RebuildPreviewFromCache();
     }
 

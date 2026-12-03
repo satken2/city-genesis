@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Вигляд {{index}}",
+    "colorLabel": "Колір {{index}}",
     "layoutHint": "Перетягніть картку на майданчик, щоб розмістити / перетягуйте, щоб перемістити / Shift+перетягування — обернути / Delete — видалити",
     "sizeLabel": "{{width}}×{{height}} м",
     "deleteSelected": "Видалити вибраний корпус",

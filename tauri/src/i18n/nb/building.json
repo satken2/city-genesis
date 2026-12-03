@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Utseende {{index}}",
+    "colorLabel": "Farge {{index}}",
     "layoutHint": "Dra et kort inn på tomten for å plassere / dra for å flytte / Shift+dra for å rotere / Delete for å fjerne",
     "sizeLabel": "{{width}}×{{height}} m",
     "deleteSelected": "Fjern valgt bygg",

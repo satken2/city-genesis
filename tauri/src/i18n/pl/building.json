@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Wygląd {{index}}",
+    "colorLabel": "Kolor {{index}}",
     "layoutHint": "Przeciągnij kartę na teren budowy, aby ją umieścić / przeciągnij, aby przesunąć / Shift+przeciągnij, aby obrócić / klawisz Delete, aby usunąć",
     "sizeLabel": "{{width}}×{{height}} m",
     "deleteSelected": "Usuń zaznaczony budynek",

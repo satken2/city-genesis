@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "外観 {{index}}",
+    "colorLabel": "カラー {{index}}",
     "layoutHint": "カードを敷地へドラッグで配置 / ドラッグで移動 / Shift+ドラッグで回転 / Deleteキーで削除",
     "sizeLabel": "{{width}}×{{height}}m",
     "deleteSelected": "選択した棟を削除",

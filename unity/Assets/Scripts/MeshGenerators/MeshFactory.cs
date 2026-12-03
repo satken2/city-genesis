@@ -9,7 +9,7 @@ using GeneratedModels;
 public class BuildingMeshResult
 {
     public Mesh Mesh { get; }
-    public Material[] Materials { get; }
+    public Material[] Materials { get; set; }
     public Mesh ColliderMesh { get; }
     public List<BuildingExteriorRenderer.Build> ExteriorJobs { get; set; }
     /// <summary>Scatter parts left out of Mesh for <see cref="InstancedPartRenderer"/> (generation with separateExterior only).</summary>

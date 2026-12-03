@@ -131,7 +131,9 @@ public class BuildingInputHandler : MonoBehaviour, IInputHandler
             floors,
             summary.visual_variant,
             summary.visual_variant2,
-            summary.visual_variant3
+            summary.visual_variant3,
+            summary.color1,
+            summary.color2
         );
         Debug.Log($"BuildingInputHandler: コピー元建物 {buildingId} を選択 (variant={summary.variant}, floors={floors})");
     }

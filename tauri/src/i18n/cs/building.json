@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Vzhled {{index}}",
+    "colorLabel": "Barva {{index}}",
     "layoutHint": "Přetažením karty na pozemek umístíte / tažením přesunete / Shift+tažení otočí / klávesa Delete odstraní",
     "sizeLabel": "{{width}}×{{height}} m",
     "deleteSelected": "Odstranit vybranou budovu",

@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Apariencia {{index}}",
+    "colorLabel": "Color {{index}}",
     "layoutHint": "Arrastra una tarjeta al predio para colocarla / arrastra para mover / Shift+arrastrar para rotar / tecla Supr para eliminar",
     "sizeLabel": "{{width}}×{{height}} m",
     "deleteSelected": "Eliminar el anexo seleccionado",

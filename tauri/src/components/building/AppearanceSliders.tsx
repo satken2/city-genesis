@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { BUILDING_COLOR_KEYS, type BuildingColors } from "./BuildingColorPickers";
 import "./AppearanceSliders.css";
 
 /**
@@ -13,8 +14,9 @@ const APPEARANCE_SLIDERS = [
 ] as const;
 
 export type AppearanceKey = (typeof APPEARANCE_SLIDERS)[number]["key"];
-export type Appearance = Record<AppearanceKey, number>;
-export const APPEARANCE_KEYS: readonly AppearanceKey[] = APPEARANCE_SLIDERS.map(({ key }) => key);
+/** A building's appearance values: the sliders' variants and the colors (BuildingColorPickers). */
+export type Appearance = Record<AppearanceKey, number> & BuildingColors;
+export const APPEARANCE_KEYS: readonly (keyof Appearance)[] = [...APPEARANCE_SLIDERS.map(({ key }) => key), ...BUILDING_COLOR_KEYS];
 
 export function AppearanceSliders({ value, onChange }: {
   value: Appearance;

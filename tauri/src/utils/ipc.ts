@@ -340,24 +340,22 @@ export async function sendEditBuildingUpdateLandmark(landmark: number): Promise<
 }
 
 /**
- * `edit_building.update_visual_variant`
- * Appearance variants (visual_variant1/2/3) the construction panel will confirm. Unity redraws the preview from its
- * cached footprint, so the preview matches the building after confirmation.
+ * `edit_building.update_appearance`
+ * Appearance the construction panel will confirm: visual_variant1/2/3 and the colors ("#rrggbb"). Unity redraws the
+ * preview from its cached footprint, so the preview matches the building after confirmation.
  */
-export async function sendEditBuildingUpdateVisualVariant(
-  visualVariant: number,
-  visualVariant2: number,
-  visualVariant3: number,
-): Promise<void> {
+export async function sendEditBuildingUpdateAppearance(appearance: {
+  visual_variant: number;
+  visual_variant2: number;
+  visual_variant3: number;
+  color1: string;
+  color2: string;
+}): Promise<void> {
   await invoke("send_window_action", {
     windowType: "building_construction",
     entity: null,
-    action: "edit_building:update_visual_variant",
-    params: {
-      visual_variant: visualVariant,
-      visual_variant2: visualVariant2,
-      visual_variant3: visualVariant3,
-    },
+    action: "edit_building:update_appearance",
+    params: appearance,
   });
 }
 

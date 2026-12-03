@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "Aspetto {{index}}",
+    "colorLabel": "Colore {{index}}",
     "layoutHint": "Trascina una scheda sull'area edificabile per posizionarla / Trascina per spostare / Maiusc+trascina per ruotare / Tasto Canc per eliminare",
     "sizeLabel": "{{width}}×{{height}} m",
     "deleteSelected": "Rimuovi il corpo selezionato",

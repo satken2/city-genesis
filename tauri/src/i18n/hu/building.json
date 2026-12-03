@@ -17,6 +17,7 @@
   },
   "building_appearance": {
     "variantLabel": "{{index}}. megjelenés",
+    "colorLabel": "{{index}}. szín",
     "layoutHint": "Kártya húzása az építési telekre: elhelyezés / húzás: mozgatás / Shift+húzás: forgatás / Delete billentyű: törlés",
     "sizeLabel": "{{width}}×{{height}} m",
     "deleteSelected": "Kijelölt épületrész törlése",
