@@ -30,7 +30,7 @@ Shader "CityGenesis/Forest"
         float3 _ForestCamera;
         float4 _ForestClipPlane;
         float _DetailDistance, _TransitionWidth, _MaxDistance;
-        int _ForestLod;
+        int _ForestLod, _ForestPointOffset;
         float3 _LightDirection;
         struct Attributes { float3 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; half4 color : COLOR; };
         struct Varyings { float4 positionCS : SV_POSITION; float3 positionWS : TEXCOORD0; float3 normalWS : TEXCOORD1; float2 uv : TEXCOORD2;
@@ -43,7 +43,7 @@ Shader "CityGenesis/Forest"
         Varyings ForestVertex(Attributes input, uint id : SV_InstanceID)
         {
             Varyings o = (Varyings)0;
-            ForestPoint p = _ForestPoints[id];
+            ForestPoint p = _ForestPoints[id + _ForestPointOffset];
             float distance = length(p.positionScale.xyz-_ForestCamera);
             float threshold = _DetailDistance + (p.rotationVisible.z-.5)*_TransitionWidth;
             bool near = distance < threshold;

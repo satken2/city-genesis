@@ -394,18 +394,27 @@ public class PropManager : BaseApiDataManager
         var specs = new Dictionary<Vector2Int, Spec>();
         var timer = System.Diagnostics.Stopwatch.StartNew();
         foreach (var cell in cells)
+        {
             for (int x = 0; x < subdivisions; x++) for (int z = 0; z < subdivisions; z++)
             {
                 var key = cell * subdivisions + new Vector2Int(x, z);
                 specs.Add(key, new Spec { key = key, cell = cell, rect = ChunkRect(key) });
             }
+            if (timer.ElapsedMilliseconds > PerformanceConfig.SliceBudgetMs)
+            { yield return RenderWorkScheduler.Continue; timer.Restart(); if (Canceled(serial, batch)) yield break; }
+        }
         foreach (var item in response.scatters ?? new List<PropScatterItem>())
         {
             var scatter = new Scatter { data = item, regions = PropGeometry.Parse(item.region) };
             var assigned = new HashSet<Vector2Int>();
+            int visited = 0;
             foreach (var region in scatter.regions)
                 foreach (var key in KeysIn(region.bounds, specs))
+                {
                     if (assigned.Add(key)) specs[key].scatters.Add(scatter);
+                    if ((++visited & 127) == 0 && timer.ElapsedMilliseconds > PerformanceConfig.SliceBudgetMs)
+                    { yield return RenderWorkScheduler.Continue; timer.Restart(); if (Canceled(serial, batch)) yield break; }
+                }
             if (timer.ElapsedMilliseconds > PerformanceConfig.SliceBudgetMs) { yield return RenderWorkScheduler.Continue; timer.Restart(); }
             if (Canceled(serial, batch)) yield break;
         }
@@ -441,14 +450,36 @@ public class PropManager : BaseApiDataManager
         var distances = new float[ordered.Length];
         for (int i = 0; i < ordered.Length; i++) distances[i] = (ordered[i].rect.center - cameraXZ).sqrMagnitude;
         Array.Sort(distances, ordered);
+        if (timer.ElapsedMilliseconds > PerformanceConfig.SliceBudgetMs)
+        { yield return RenderWorkScheduler.Continue; timer.Restart(); if (Canceled(serial, batch)) yield break; }
         var keep = new HashSet<Vector2Int>();
         int activeSpecs = 0;
         foreach (var spec in ordered)
             if (spec.scatters.Exists(s => !PropRenderPolicy.NearOnly(s.data.prop_type)) || spec.instances.Count > 0) activeSpecs++;
         int quota = maxResidentCandidates / Mathf.Max(1, activeSpecs);
+        if (timer.ElapsedMilliseconds > PerformanceConfig.SliceBudgetMs)
+        { yield return RenderWorkScheduler.Continue; timer.Restart(); if (Canceled(serial, batch)) yield break; }
         int forestSpecs = 0;
-        foreach (var spec in ordered) foreach (var scatter in spec.scatters) if (IsGpuScatter(scatter.data.prop_type)) forestSpecs++;
+        for (int i = 0; i < ordered.Length; i++)
+        {
+            foreach (var scatter in ordered[i].scatters) if (IsGpuScatter(scatter.data.prop_type)) forestSpecs++;
+            if ((i & 127) == 0 && timer.ElapsedMilliseconds > PerformanceConfig.SliceBudgetMs)
+            { yield return RenderWorkScheduler.Continue; timer.Restart(); if (Canceled(serial, batch)) yield break; }
+        }
         int forestQuota = ForestRenderer.CandidateBudget / Mathf.Max(1, forestSpecs);
+        // Points a GPU scatter holds in a cell: the renderer allocates the cell's buffer once for all of its patches.
+        var forestCellPoints = new Dictionary<(Vector2Int cell, int scatter), int>();
+        int ForestCellPoints(Vector2Int cell, Scatter scatter)
+        {
+            var owner = (cell, scatter.data.prop_scatter_id);
+            if (forestCellPoints.TryGetValue(owner, out int total)) return total;
+            for (int x = 0; x < subdivisions; x++) for (int z = 0; z < subdivisions; z++)
+            {
+                var member = specs[cell * subdivisions + new Vector2Int(x, z)];
+                if (member.scatters.Contains(scatter)) total += ForestRenderer.PatchCount(member.rect, scatter.data.density, forestQuota);
+            }
+            return forestCellPoints[owner] = total;
+        }
         foreach (var spec in ordered)
         {
             if (Canceled(serial, batch)) yield break;
@@ -553,7 +584,8 @@ public class PropManager : BaseApiDataManager
                         if (!IsGpuScatter(scatter.data.prop_type)) continue;
                         var model = Model(scatter.data.prop_type);
                         if (model.normal.Count == 0) continue;
-                        var patch = forestRenderer.Create(scatter.data, scatter.regions, scatter.data.allow_water ? landObstacles : obstacles, spec.rect, model, forestQuota, spec.cell, spec.key);
+                        var patch = forestRenderer.Create(scatter.data, scatter.regions, scatter.data.allow_water ? landObstacles : obstacles, spec.rect, model, forestQuota,
+                            ForestCellPoints(spec.cell, scatter), spec.cell, spec.key);
                         if (patch != null) chunk.forests.Add(patch);
                     }
                 }

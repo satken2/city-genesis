@@ -57,22 +57,28 @@ public sealed class ForestRenderer : IDisposable
     }
 
     /// <summary>
-    /// Points of every patch of one scatter in one terrain cell, drawn with one call per model part. Drawing per patch would make
-    /// draw-call submission dominate the frame for scatters covering many patches.
+    /// Points of every patch of one scatter in one terrain cell. Far models draw the whole buffer with one call per model part:
+    /// drawing them per patch would make draw-call submission dominate the frame for scatters covering many patches.
+    /// Normal models draw only the ranges of patches within the detail distance: every submitted instance runs the vertex
+    /// shader in each pass, and their vertex count would dominate the GPU if the whole cell were submitted.
     /// A patch key keeps its range while its count fits, so regenerating one patch rewrites only that range.
-    /// Any other membership change lays the buffer out again and regenerates every member.
+    /// The buffer is sized for every patch of the scatter in the cell, so patches arriving while the cell fills take the
+    /// unassigned tail without disturbing generated ones. Only running out of it lays the buffer out again and regenerates every member.
     /// </summary>
     public sealed class Group : IDisposable
     {
         public readonly Vector2Int cell;
         public readonly PropRenderModel model;
         public GraphicsBuffer points;
-        public int instanceCount;
+        public int instanceCount; // End of the assigned ranges; the rest of the buffer is unassigned and zero.
+        public int capacity; // Points of every patch of the scatter in the cell.
         public Bounds bounds;
         public bool hasBounds;
         public readonly MaterialPropertyBlock properties = new MaterialPropertyBlock();
         readonly Dictionary<Vector2Int, Patch> members = new Dictionary<Vector2Int, Patch>();
+        public Dictionary<Vector2Int, Patch>.ValueCollection Members => members.Values;
         readonly Dictionary<Vector2Int, (int offset, int count)> ranges = new Dictionary<Vector2Int, (int, int)>();
+        readonly List<(int offset, int count)> pendingClears = new List<(int, int)>();
         readonly Action<Group> released;
         bool layoutDirty;
 
@@ -84,7 +90,13 @@ public sealed class ForestRenderer : IDisposable
         public void Attach(Patch p)
         {
             members[p.key] = p; p.group = this;
-            if (!layoutDirty && ranges.TryGetValue(p.key, out var range) && p.count <= range.count) p.offset = range.offset;
+            if (layoutDirty) return;
+            if (ranges.TryGetValue(p.key, out var range) && p.count <= range.count) p.offset = range.offset;
+            else if (points != null && instanceCount + p.count <= points.count)
+            {
+                ranges[p.key] = (instanceCount, p.count);
+                p.offset = instanceCount; instanceCount += p.count;
+            }
             else layoutDirty = true;
         }
 
@@ -92,15 +104,23 @@ public sealed class ForestRenderer : IDisposable
         {
             if (!members.TryGetValue(p.key, out var current) || current != p) return;
             members.Remove(p.key);
-            Clear(p);
             if (members.Count == 0) released(this);
+            else Clear(p);
         }
 
-        /// <summary>Zero the patch's range: zero points are invisible in the forest shader.</summary>
+        /// <summary>
+        /// Zero the patch's range: zero points are invisible in the forest shader. The upload waits until the buffer is next
+        /// drawn or written, so ranges of a buffer released or laid out again before then cost nothing.
+        /// </summary>
         public void Clear(Patch p)
         {
-            if (points == null || !ranges.TryGetValue(p.key, out var range)) return;
-            points.SetData(Zeros(range.count), 0, range.offset, range.count);
+            if (points != null && ranges.TryGetValue(p.key, out var range)) pendingClears.Add(range);
+        }
+
+        public void FlushClears()
+        {
+            foreach (var range in pendingClears) points.SetData(Zeros(range.count), 0, range.offset, range.count);
+            pendingClears.Clear();
         }
 
         /// <summary>Called before a member generates. A new buffer starts zeroed, so members are hidden until regenerated.</summary>
@@ -108,7 +128,7 @@ public sealed class ForestRenderer : IDisposable
         {
             if (!layoutDirty) return;
             layoutDirty = false;
-            ranges.Clear();
+            ranges.Clear(); pendingClears.Clear();
             int total = 0;
             foreach (var pair in members)
             {
@@ -117,9 +137,10 @@ public sealed class ForestRenderer : IDisposable
                 p.offset = total; p.dirty = true; p.ready = false;
                 total += p.count;
             }
+            int size = Mathf.Max(total, capacity);
             points?.Dispose();
-            points = new GraphicsBuffer(GraphicsBuffer.Target.Structured, total, 32);
-            points.SetData(Zeros(total), 0, 0, total);
+            points = new GraphicsBuffer(GraphicsBuffer.Target.Structured, size, 32);
+            points.SetData(Zeros(size), 0, 0, size);
             instanceCount = total;
         }
 
@@ -127,8 +148,9 @@ public sealed class ForestRenderer : IDisposable
     }
 
     // リングには頂点開始・頂点数・ポリゴン番号・穴/水域のビットを保持する。
+    // cellPoints is the candidate count of every patch this scatter has in the cell.
     public Patch Create(PropScatterItem data, List<PropGeometry.Region> regions,
-        List<PropGeometry.Region> obstacles, Rect rect, PropRenderModel model, int budget, Vector2Int cell, Vector2Int key)
+        List<PropGeometry.Region> obstacles, Rect rect, PropRenderModel model, int budget, int cellPoints, Vector2Int cell, Vector2Int key)
     {
         if (!Supported || !Valid(data.density, budget)) return null;
         var p = new Patch { sourceId = data.prop_scatter_id, type = data.prop_type, seed = data.seed,
@@ -153,6 +175,7 @@ public sealed class ForestRenderer : IDisposable
         var groupKey = (cell, p.sourceId, p.type);
         if (!groups.TryGetValue(groupKey, out var group))
             groups.Add(groupKey, group = new Group(cell, model, g => { groups.Remove(groupKey); g.Dispose(); }));
+        group.capacity = cellPoints;
         group.Attach(p);
         return p;
     }
@@ -201,9 +224,10 @@ public sealed class ForestRenderer : IDisposable
         if (terrain == null || terrain.terrainData == null) return false;
         var data = terrain.terrainData;
         var pos = terrain.transform.position;
+        var heights = data.bounds;
         return DispatchHeightmap(p, data.heightmapTexture, pos, data.size,
             new Vector2Int(data.heightmapResolution, data.heightmapResolution),
-            2f * data.size.y, pos.y, pos.y, pos.y + data.size.y, offset);
+            2f * data.size.y, pos.y, pos.y + heights.min.y, pos.y + heights.max.y, offset);
     }
 
     public bool Generate(Patch p, Texture heightmap, Vector2 origin, Vector2 size, Vector2Int resolution,
@@ -225,6 +249,7 @@ public sealed class ForestRenderer : IDisposable
         if (heightmap == null) return false;
         var group = p.group;
         group.EnsureLayout();
+        group.FlushClears();
         compute.SetBuffer(kernel, "_Points", group.points);
         compute.SetInt("_PointOffset", p.offset);
         compute.SetBuffer(kernel, "_Vertices", p.vertices);
@@ -243,15 +268,17 @@ public sealed class ForestRenderer : IDisposable
         compute.SetVector("_HeightScaleBias", new Vector4(heightScale, heightBias, 0f, 0f));
         compute.SetTexture(kernel, "_Heightmap", heightmap);
         compute.Dispatch(kernel, (p.count + 63) / 64, 1, 1);
-        // Conservative bounds include the full terrain height range, enabling culling without reading back each tree height.
+        // Conservative bounds from the height range of the ground under the trees, enabling culling without reading back
+        // each tree height. The top also covers the crown of the largest tree. Distance tests against these bounds decide
+        // normal models and shadows, so a box taller than the ground makes them ignore the camera altitude.
         float extent = p.model.Radius * 1.2f;
-        float heightSpan = Mathf.Max(1f, maxHeight - minHeight);
-        float centerY = (minHeight + maxHeight) * .5f;
+        float bottom = minHeight - extent, top = maxHeight + Mathf.Max(extent, p.model.bounds.max.y * 1.2f);
+        float heightSpan = top - bottom, centerY = (top + bottom) * .5f;
         p.bounds = new Bounds(new Vector3(p.rect.center.x + offset.x, centerY, p.rect.center.y + offset.z),
-            new Vector3(p.rect.width + extent*2, heightSpan + extent*2, p.rect.height + extent*2));
+            new Vector3(p.rect.width + extent*2, heightSpan, p.rect.height + extent*2));
         float cellSize = TerrainManager.CellSize;
         group.bounds = new Bounds(new Vector3((group.cell.x + .5f) * cellSize + offset.x, centerY, (group.cell.y + .5f) * cellSize + offset.z),
-            new Vector3(cellSize + extent*2, heightSpan + extent*2, cellSize + extent*2));
+            new Vector3(cellSize + extent*2, heightSpan, cellSize + extent*2));
         group.hasBounds = true;
         p.dirty = false; p.ready = true;
         return true;
@@ -293,46 +320,57 @@ public sealed class ForestRenderer : IDisposable
     public int Draw(Camera camera, Plane[] planes, bool castShadows, ref int shadowInstances)
     {
         int draws = 0;
-        foreach (var group in groups.Values) draws += Draw(group, camera, planes, castShadows, ref shadowInstances);
+        float shadowDistance = castShadows ? PropRenderPolicy.ShadowDistance : 0f;
+        foreach (var group in groups.Values) draws += Draw(group, camera, planes, shadowDistance, ref shadowInstances);
         return draws;
     }
 
-    int Draw(Group g, Camera camera, Plane[] planes, bool castShadows, ref int shadowInstances)
+    int Draw(Group g, Camera camera, Plane[] planes, float shadowDistance, ref int shadowInstances)
     {
         if (!g.hasBounds || g.points == null) return 0;
+        Vector3 position = camera.transform.position;
         // Off-view groups that cast shadows are submitted too; Unity culls them from the view by worldBounds.
-        bool shadows = castShadows && PropRenderPolicy.WithinShadowDistance(g.bounds, camera.transform.position);
+        bool shadows = PropRenderPolicy.WithinShadowDistance(g.bounds, position, shadowDistance);
         if (!shadows && !GeometryUtility.TestPlanesAABB(planes, g.bounds)) return 0;
-        float nearest = Mathf.Sqrt(g.bounds.SqrDistance(camera.transform.position));
+        float nearest = Mathf.Sqrt(g.bounds.SqrDistance(position));
         if (nearest > DrawLodConfig.PropHiddenEnterDistance + g.model.Radius) return 0;
+        g.FlushClears();
         var properties = g.properties;
         properties.SetBuffer("_ForestPoints", g.points);
-        properties.SetVector("_ForestCamera", camera.transform.position);
+        properties.SetVector("_ForestCamera", position);
         properties.SetVector("_ForestClipPlane", ClipPlane);
         properties.SetFloat("_DetailDistance", DetailDistance);
         properties.SetFloat("_TransitionWidth", TransitionWidth);
         properties.SetFloat("_MaxDistance", DrawLodConfig.PropHiddenEnterDistance);
         int draws = 0;
         // Near and Far use the same fixed random values when switching, avoiding duplicate rendering or boundary bands.
-        if (nearest < DetailDistance + TransitionWidth * .5f)
-            draws += DrawParts(g, g.model.normal, camera, 0, shadows, ref shadowInstances);
-        draws += DrawParts(g, g.model.far, camera, 1, shadows, ref shadowInstances);
+        float detail = DetailDistance + TransitionWidth * .5f;
+        if (nearest < detail)
+            foreach (var p in g.Members)
+            {
+                if (!p.ready || p.hidden || p.bounds.SqrDistance(position) >= detail * detail) continue;
+                bool patchShadows = PropRenderPolicy.WithinShadowDistance(p.bounds, position, shadowDistance);
+                if (!patchShadows && !GeometryUtility.TestPlanesAABB(planes, p.bounds)) continue;
+                draws += DrawParts(g, g.model.normal, camera, 0, patchShadows, p.offset, p.count, p.bounds, ref shadowInstances);
+            }
+        draws += DrawParts(g, g.model.far, camera, 1, shadows, 0, g.instanceCount, g.bounds, ref shadowInstances);
         return draws;
     }
 
-    int DrawParts(Group g, List<PropRenderModel.Part> parts, Camera camera, int lod, bool shadows, ref int shadowInstances)
+    int DrawParts(Group g, List<PropRenderModel.Part> parts, Camera camera, int lod, bool shadows, int offset, int count, Bounds bounds, ref int shadowInstances)
     {
         int draws = 0;
+        g.properties.SetInt("_ForestLod", lod);
+        g.properties.SetInteger("_ForestPointOffset", offset);
         foreach (var part in parts)
         {
-            if (shadows) shadowInstances += g.instanceCount;
-            g.properties.SetInt("_ForestLod", lod);
+            if (shadows) shadowInstances += count;
             g.properties.SetMatrix("_PartLocal", part.local);
             g.properties.SetMatrix("_PartNormal", part.local.inverse.transpose);
-            var rp = new RenderParams(MaterialFor(part.material)) { camera = OpeningMovie.InstanceDrawCamera(camera), worldBounds = g.bounds,
+            var rp = new RenderParams(MaterialFor(part.material)) { camera = OpeningMovie.InstanceDrawCamera(camera), worldBounds = bounds,
                 matProps = g.properties, receiveShadows = true,
                 shadowCastingMode = shadows ? ShadowCastingMode.On : ShadowCastingMode.Off };
-            Graphics.RenderMeshPrimitives(rp, part.mesh, part.submesh, g.instanceCount);
+            Graphics.RenderMeshPrimitives(rp, part.mesh, part.submesh, count);
             draws++;
         }
         return draws;
