@@ -95,7 +95,9 @@ public partial class TerrainManager
                     continue;
                 }
 
+                if (!HasFreshBudget()) continue;
                 staged = new TerrainData { heightmapResolution = TILE_RESOLUTION, alphamapResolution = 16, size = terrainSize };
+                yield return null;
                 bool valid = true;
                 for (int row = 0; row < TILE_RESOLUTION && valid; row += STREAM_BAND_ROWS)
                 {

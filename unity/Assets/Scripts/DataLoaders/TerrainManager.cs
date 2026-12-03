@@ -395,7 +395,7 @@ public partial class TerrainManager : BaseApiDataManager
 
     /// <summary>
     /// Used-budget fraction threshold and maximum wait for starting indivisible expensive Unity API calls
-    /// (SyncHeightmap/tile creation) and subscriber notifications while shared budget is mostly unused.
+    /// (TerrainData allocation/SyncHeightmap/tile creation) and subscriber notifications while shared budget is mostly unused.
     /// Proceed regardless of budget after the maximum frame wait to prevent starvation.
     /// </summary>
     private const float FRESH_BUDGET_RATIO = 0.25f;
@@ -2098,7 +2098,7 @@ public partial class TerrainManager : BaseApiDataManager
     /// <summary>
     /// Write rows to TerrainData independent of visible terrain and publish only when complete.
     /// On full clears/job cancellation, discard candidates without changing visible terrain to incomplete heights.
-    /// Separate indivisible SyncHeightmap and publication into steps,
+    /// Separate indivisible TerrainData allocation, SyncHeightmap and publication into steps,
     /// waiting for mostly unused shared budget (up to FRESH_BUDGET_MAX_WAIT_FRAMES), then starting in the same step as the wait.
     /// Record revisions, loadedCells, updated cells, and done in the publication step, letting subscribers read new revisions during notifications.
     /// Pass OnTerrainTileReady to <see cref="TileNotifyWorker"/> and advance to the next tile without waiting.
@@ -2141,8 +2141,14 @@ public partial class TerrainManager : BaseApiDataManager
                 else if (!canceled && active.heights != null)
                 {
                     int res = active.heights.GetLength(0);
-                    staged = new TerrainData { heightmapResolution = res, alphamapResolution = 16, size = terrainSize };
-                    for (int row = 0; row < res; row += STREAM_BAND_ROWS)
+                    for (int wait = 0; wait < FRESH_BUDGET_MAX_WAIT_FRAMES && !HasFreshBudget(); wait++) yield return null;
+                    canceled = IsRequestCanceled(active, epoch);
+                    if (!canceled)
+                    {
+                        staged = new TerrainData { heightmapResolution = res, alphamapResolution = 16, size = terrainSize };
+                        yield return RenderWorkScheduler.Continue;
+                    }
+                    for (int row = 0; row < res && !canceled; row += STREAM_BAND_ROWS)
                     {
                         canceled = IsRequestCanceled(active, epoch);
                         if (canceled) break;
@@ -2328,6 +2334,8 @@ public partial class TerrainManager : BaseApiDataManager
     {
         Vector3 pos = new Vector3(cellIndex.x * terrainSize.x, -SeaFloorDepthSpan, cellIndex.y * terrainSize.z);
         Terrain terrainComp = CreateRenderedTile(tData, GetContainer("Terrains"), pos, $"Terrain_{cellIndex.x}_{cellIndex.y}");
+        // Seams are connected explicitly (UpdateNeighbors). Unity's auto-connect would relink every active terrain whenever one tile is shown or hidden.
+        terrainComp.allowAutoConnect = false;
         GameObject terrainGO = terrainComp.gameObject;
         terrainGO.layer = LayerMask.NameToLayer("Ground");
         terrainGO.AddComponent<TerrainInputHandler>();
@@ -2849,59 +2857,25 @@ public partial class TerrainManager : BaseApiDataManager
         return NeighborIfSameResolution(self, GetTile(neighborCellIndex));
     }
 
+    /// <summary>Connect the tile's four seams to the published tiles around it. Auto-connect is off, so nothing else restores a missing side.</summary>
+    private void ConnectTile(Vector2Int cellIndex)
+    {
+        if (!terrainTiles.TryGetValue(cellIndex, out Terrain tile) || tile == null) return;
+        tile.SetNeighbors(
+            GetMatchingNeighbor(tile, new Vector2Int(cellIndex.x - 1, cellIndex.y)),
+            GetMatchingNeighbor(tile, new Vector2Int(cellIndex.x, cellIndex.y + 1)),
+            GetMatchingNeighbor(tile, new Vector2Int(cellIndex.x + 1, cellIndex.y)),
+            GetMatchingNeighbor(tile, new Vector2Int(cellIndex.x, cellIndex.y - 1)));
+    }
+
+    /// <summary>Reconnect the cell's tile and the four tiles around it after the cell's tile appears, changes or disappears.</summary>
     private void UpdateNeighbors(Vector2Int cellIndex)
     {
-        Vector2Int leftIndex = new Vector2Int(cellIndex.x - 1, cellIndex.y);
-        Vector2Int rightIndex = new Vector2Int(cellIndex.x + 1, cellIndex.y);
-        Vector2Int topIndex = new Vector2Int(cellIndex.x, cellIndex.y + 1);
-        Vector2Int bottomIndex = new Vector2Int(cellIndex.x, cellIndex.y - 1);
-
-        terrainTiles.TryGetValue(cellIndex, out Terrain center);
-        terrainTiles.TryGetValue(leftIndex, out Terrain left);
-        terrainTiles.TryGetValue(rightIndex, out Terrain right);
-        terrainTiles.TryGetValue(topIndex, out Terrain top);
-        terrainTiles.TryGetValue(bottomIndex, out Terrain bottom);
-
-        if (center != null)
-        {
-            center.SetNeighbors(
-                GetMatchingNeighbor(center, leftIndex),
-                GetMatchingNeighbor(center, topIndex),
-                GetMatchingNeighbor(center, rightIndex),
-                GetMatchingNeighbor(center, bottomIndex));
-        }
-        if (left != null)
-        {
-            left.SetNeighbors(
-                null,
-                GetMatchingNeighbor(left, new Vector2Int(leftIndex.x, leftIndex.y + 1)),
-                GetMatchingNeighbor(left, cellIndex),
-                GetMatchingNeighbor(left, new Vector2Int(leftIndex.x, leftIndex.y - 1)));
-        }
-        if (right != null)
-        {
-            right.SetNeighbors(
-                GetMatchingNeighbor(right, cellIndex),
-                GetMatchingNeighbor(right, new Vector2Int(rightIndex.x, rightIndex.y + 1)),
-                null,
-                GetMatchingNeighbor(right, new Vector2Int(rightIndex.x, rightIndex.y - 1)));
-        }
-        if (top != null)
-        {
-            top.SetNeighbors(
-                GetMatchingNeighbor(top, new Vector2Int(topIndex.x - 1, topIndex.y)),
-                null,
-                GetMatchingNeighbor(top, new Vector2Int(topIndex.x + 1, topIndex.y)),
-                GetMatchingNeighbor(top, cellIndex));
-        }
-        if (bottom != null)
-        {
-            bottom.SetNeighbors(
-                GetMatchingNeighbor(bottom, new Vector2Int(bottomIndex.x - 1, bottomIndex.y)),
-                GetMatchingNeighbor(bottom, cellIndex),
-                GetMatchingNeighbor(bottom, new Vector2Int(bottomIndex.x + 1, bottomIndex.y)),
-                null);
-        }
+        ConnectTile(cellIndex);
+        ConnectTile(new Vector2Int(cellIndex.x - 1, cellIndex.y));
+        ConnectTile(new Vector2Int(cellIndex.x + 1, cellIndex.y));
+        ConnectTile(new Vector2Int(cellIndex.x, cellIndex.y + 1));
+        ConnectTile(new Vector2Int(cellIndex.x, cellIndex.y - 1));
     }
 
     private void UpdateNeighborsForAdjacents(Vector2Int centerCell)
