@@ -1132,10 +1132,10 @@ export function usePathConstruction(
         const isCurved = event.payload.is_curved === true;
         setCurveMode(isCurved ? "curved" : "straight");
 
-        // After shape confirmation in curve mode (right-click in 3D), automatically open
-        // the 2D shape editor for control adjustments (open manually by button in straight mode).
+        // After shape confirmation (right-click in 3D), automatically open the 2D shape editor only for shapes
+        // with waypoints; a plain two-point path opens it with the button instead.
         // Do not open for expanding placement methods, whose points specify an area.
-        if (event.payload.is_finalized === true && isCurved && !isLayoutBuildRef.current) {
+        if (event.payload.is_finalized === true && (event.payload.selected_points?.length ?? 0) > 2 && !isLayoutBuildRef.current) {
           void invoke("open_registered_window", { windowType: "path_shape_editor" }).catch(console.error);
         }
 

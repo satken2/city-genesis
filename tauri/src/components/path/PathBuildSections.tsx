@@ -103,7 +103,7 @@ export function PathBuildSections({
 
   /**
  * Open the 2D path shape editor (path_shape_editor). usePathConstruction opens it automatically when
- * confirming shapes in curve mode, but allow manual opening in straight mode or during placement too.
+ * confirming shapes with waypoints, but allow manual opening for other shapes or during placement too.
  * If already open, only bring it forward (single policy).
  */
   const handleOpenShapeEditor = useCallback(() => {
