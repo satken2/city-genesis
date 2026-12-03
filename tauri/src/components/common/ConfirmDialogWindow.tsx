@@ -6,7 +6,7 @@
  * Return the answer to the caller window through `emitConfirmDialogResult`.
  * The amount field sits in the button row so the window keeps the same size as a plain confirmation.
  *
- * The title-bar close button is handled as cancellation by closeWindow in App.tsx, outside this component.
+ * The title-bar close button and Esc are handled as cancellation by closeWindow in App.tsx, outside this component.
  * The closed window remains hidden for reuse; a new request while open only replaces props.
  * Cancel the replaced request so its caller is not left waiting.
  * Do not return cancellation in effect cleanup (unmount): development StrictMode runs cleanup
@@ -63,15 +63,6 @@ export function ConfirmDialogWindow({ request, onClose }: ConfirmDialogWindowPro
     await emitConfirmDialogResult(requestId, confirmed, input);
     onClose();
   };
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.isComposing) return;
-      if (event.key === "Escape") void answer(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  });
 
   if (!request) {
     return <p className="confirm-dialog-muted">{t("common.noData")}</p>;

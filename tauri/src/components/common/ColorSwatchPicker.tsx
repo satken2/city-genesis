@@ -94,6 +94,7 @@ export function ColorSwatchPicker({ value, onChange, presets, disabled = false }
               commit();
               (e.target as HTMLInputElement).blur();
             } else if (e.key === "Escape") {
+              e.stopPropagation();
               setDraft(value);
               (e.target as HTMLInputElement).blur();
             }

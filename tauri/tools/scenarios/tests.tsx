@@ -569,6 +569,10 @@ await act(async () => { root.unmount(); });
 currentSaveId = "unsaved-city";
 const callsBeforeNewGame = state.calls.length;
 let newGameClosed = 0;
+// App は window まで届いた Esc でウィンドウを閉じる。
+let escapesToApp = 0;
+window.addEventListener("keydown", event => { if (event.key === "Escape") escapesToApp++; });
+const pressEscape = () => act(async () => { document.body.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); });
 const bundled = { ...entry, origin: "bundled", read_only: true };
 entries.push({ ...bundled, id: "bundled~island", tag: "terrain", scenario_title: { en: "Bare island" } },
   { ...bundled, id: "bundled~classic", tag: "standard", scenario_title: { en: "Classic city" } });
@@ -641,9 +645,15 @@ await act(async () => { button("newGame.startScenarioButton").click(); });
 await settle();
 await act(async () => { button("newGame.backButton").click(); });
 assert.equal(overlay(), null, "back closes the dialog");
-await act(async () => { window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape" })); });
+await act(async () => { button("newGame.startScenarioButton").click(); });
+await settle();
+await pressEscape();
+assert.equal(overlay(), null, "Esc closes the dialog");
+assert.equal(escapesToApp, 0, "the Esc that closed the dialog does not reach App");
+await pressEscape();
+assert.equal(escapesToApp, 1, "without a dialog, Esc is left to App, which closes the window");
 await act(async () => { button("common.close").click(); });
-assert.equal(newGameClosed, 2, "Esc and the footer can return to the current game");
+assert.equal(newGameClosed, 1, "the footer returns to the current game");
 assert.ok(!state.calls.slice(callsBeforeNewGame).some(call => ["launch_graphic", "create_session", "send_window_action"].includes(call.command)),
   "browsing scenarios and cancelling does not reset Unity or replace the city");
 await act(async () => { button("newGame.startScenarioButton").click(); });
@@ -872,6 +882,11 @@ assert.equal(saveDialog()?.getAttribute("aria-label"), "saveLoad.overwriteSave")
 assert.equal(saveRequests.length, 0, "overwriting waits for the confirmation");
 await act(async () => { saveDialog()!.parentElement!.dispatchEvent(new window.MouseEvent("mousedown", { bubbles: true })); });
 assert.equal(saveDialog(), null, "pressing the backdrop cancels");
+const escapesBeforeDialog = escapesToApp;
+await act(async () => { menuItem("saveLoad.overwriteSave").click(); });
+await pressEscape();
+assert.equal(saveDialog(), null, "Esc cancels the confirmation");
+assert.equal(escapesToApp, escapesBeforeDialog, "without closing the menu");
 await act(async () => { menuItem("saveLoad.overwriteSave").click(); });
 await submitDialog();
 await settle();
@@ -886,8 +901,8 @@ assert.deepEqual(lastCall("open_registered_window"),
   { windowType: "scenario_metadata", params: { extra: { create: true, titleKey: "saveLoad.saveAsScenario" } } });
 assert.equal(saveRequests.length, 0);
 assert.equal(menuClosed, 3);
-await act(async () => { window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape" })); });
-assert.equal(menuClosed, 4, "Esc closes the menu");
+await pressEscape();
+assert.equal(escapesToApp, escapesBeforeDialog + 1, "without a dialog, Esc is left to App, which closes the menu");
 await act(async () => { root.unmount(); });
 
 // 「都市を編集」で開いたシナリオ: 項目は上書き保存と別のシナリオとして保存だけ。上書き保存はシナリオのタイトルを示して確認し、

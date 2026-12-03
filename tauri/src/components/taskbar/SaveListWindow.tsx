@@ -114,17 +114,16 @@ export function SaveListWindow({ apiBaseUrl, onClose }: SaveListWindowProps) {
     setPending(null);
   }, [busy]);
 
-  // Esc closes confirmation if open, otherwise the window. Do nothing while busy.
+  // Esc は開いている確認を閉じ、処理中は何もしない。どちらでもなければ App がウィンドウを閉じる。
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || busy) return;
-      event.preventDefault();
-      if (pending) dismiss();
-      else onClose();
+      if (event.key !== "Escape" || !(busy || pending)) return;
+      event.stopPropagation();
+      dismiss();
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [busy, dismiss, onClose, pending]);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [busy, dismiss, pending]);
 
   /**
    * Delegate loading to Rust's start_load_game: launch Unity → loading screen → core load → wait → HUD.

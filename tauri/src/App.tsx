@@ -282,15 +282,14 @@ function App() {
   useEffect(() => {
     if (windowKind !== "popup" || !context) return;
 
-    // フォーカス中のポップアップだけで受け取り、入力欄や個別パネルの Escape 処理との二重実行を防ぐ。
+    // ウィンドウ内の処理が使った Escape はそこで伝播を止めるので、window まで届いた Escape だけでウィンドウを閉じる。
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || event.isComposing) return;
       event.preventDefault();
-      event.stopImmediatePropagation();
       if (!event.repeat) void closeWindow();
     };
-    window.addEventListener("keydown", onKeyDown, true);
-    return () => window.removeEventListener("keydown", onKeyDown, true);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [windowKind, context, closeWindow]);
 
   // data-enter-confirm を付けた確定ボタンは、このウィンドウと Unity のどちらにフォーカスがあっても Enter で押せる。

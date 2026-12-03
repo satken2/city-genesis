@@ -32,10 +32,8 @@
  * - Absolute-level warning colors assess the current value independently of trend, showing dangerous levels such
  *   as 15% unemployment in red. Thresholds are UI constants STAT_*_WARN / STAT_*_DANGER in this file.
  * Draw the same latest trend_window history faintly behind each tile in its arrow color.
- *
- * Closing calls the parent's onClose exactly once.
  */
-import { ReactNode, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { ReactNode, useEffect, useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { emit } from "@tauri-apps/api/event";
 import { EpochDate } from "../common/EpochDate";
@@ -272,27 +270,6 @@ export function EpochResultWindow({
   const locale = resolveIntlLocale(i18n.language);
   const [quests, setQuests] = useState<Quest[]>([]);
   const [scoreLatest, setScoreLatest] = useState<ScoreLatest | null>(null);
-
-  // Run close handling only once even if button and Esc overlap.
-  const closingRef = useRef(false);
-  const close = useCallback(() => {
-    if (closingRef.current) return;
-    closingRef.current = true;
-    Promise.resolve(onClose()).catch((err) => {
-      console.error("failed to close epoch result", err);
-      closingRef.current = false;
-    });
-  }, [onClose]);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      event.preventDefault();
-      close();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [close]);
 
   // Switch to dedicated result BGM (bgm-result.opus) while epoch results are displayed.
   useEffect(() => {
@@ -618,7 +595,7 @@ export function EpochResultWindow({
       </div>{/* /.epoch-result-body */}
 
       <footer className="epoch-result-footer">
-        <SaveDialogButton kind="primary" onClick={close}>{t("common.close")}</SaveDialogButton>
+        <SaveDialogButton kind="primary" onClick={() => void onClose()}>{t("common.close")}</SaveDialogButton>
       </footer>
     </div>
   );

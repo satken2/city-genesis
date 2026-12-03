@@ -180,6 +180,7 @@ export function PathShapeEditorPanel({ apiBaseUrl }: { apiBaseUrl: string }) {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && dragRef.current) {
+        e.stopPropagation();
         dragRef.current = null;
         redraw();
         return;
@@ -189,8 +190,8 @@ export function PathShapeEditorPanel({ apiBaseUrl }: { apiBaseUrl: string }) {
         if (idx >= 0) void sendEditPathShapeCommand({ op: "remove_node", index: idx }).catch(console.error);
       }
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [redraw]);
 
   /* ---- Pointer controls ---- */

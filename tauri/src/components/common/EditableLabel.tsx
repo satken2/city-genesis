@@ -100,7 +100,7 @@ export function EditableLabel({
         onKeyDown={(e) => {
           if (e.nativeEvent.isComposing) return; // Do not save/cancel for Enter/Escape used in IME composition.
           if (e.key === "Enter") void commit();
-          else if (e.key === "Escape") setEditing(false);
+          else if (e.key === "Escape") { e.stopPropagation(); setEditing(false); }
         }}
       />
       <button

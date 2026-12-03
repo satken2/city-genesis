@@ -138,7 +138,7 @@ export function RoadSelect({ roads, value, onChange, disabled, deferred = false,
           onChange={(e) => setName(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !deferred) onCreate?.(name.trim());
-            if (e.key === "Escape") cancel();
+            if (e.key === "Escape") { e.stopPropagation(); cancel(); }
           }}
         />
         {!deferred && (

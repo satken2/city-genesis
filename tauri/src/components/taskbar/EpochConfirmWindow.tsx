@@ -137,13 +137,11 @@ export function EpochConfirmWindow({ apiBaseUrl, onClose }: EpochConfirmWindowPr
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || executingRef.current) return;
-      event.preventDefault();
-      onClose();
+      if (event.key === "Escape" && executingRef.current) event.stopPropagation();
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onClose]);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const locale = resolveIntlLocale(i18n.language);
   const currentDateStr = city ? formatDate(city.current_date, locale) : "—";

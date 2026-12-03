@@ -17,7 +17,7 @@ using UnityEngine.InputSystem;
 ///
 ///   Area mode (scatter): left click places scatter polygon vertices (PropScatter). Once there are 3 or more,
 ///     generate seed-based scatter positions and show a simple preview with translucent prefab ghosts. Density/seed
-///     changes regenerate it. Right click undoes the latest vertex.
+///     changes regenerate it. Right click closes the area (3 or more vertices); redraw it with the panel's reset.
 ///
 /// The UI (Tauri) directly submits confirmation (POST /api/v1/props/instances or /scatters). This manager
 /// only builds placement data, reports updates (edit_prop:update_instances / edit_prop:update_shape),

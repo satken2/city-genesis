@@ -182,12 +182,14 @@ export function useMapNavigation(apiBaseUrl: string, mapRef: RefObject<CityMapCa
   useEffect(() => { setOverlayVersion(v => v + 1); }, [destination, origin, directions, route, activeLeg]);
   useEffect(() => () => pickRequest.current?.abort(), []);
   useEffect(() => {
-    const escape = (event: KeyboardEvent) => { if (event.key === "Escape") {
-      pickRequest.current?.abort(); setPicking(null);
-    } };
-    window.addEventListener("keydown", escape);
-    return () => window.removeEventListener("keydown", escape);
-  }, []);
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      pickRequest.current?.abort();
+      if (picking) { event.stopPropagation(); setPicking(null); }
+    };
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  }, [picking]);
   const onMapClick = useCallback((event: CityMapPointerEvent) => {
     if (status?.busy) return;
     const field = picking ?? (!directions ? "destination" : null);

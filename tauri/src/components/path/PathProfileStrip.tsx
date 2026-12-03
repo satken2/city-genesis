@@ -186,6 +186,7 @@ export function PathProfileStrip({ shape, geom, editing, onLocalHeightChange }: 
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && dragRef.current) {
+        e.stopPropagation();
         dragRef.current = null;
         previewRef.current = new Map();
         draw();
@@ -193,11 +194,11 @@ export function PathProfileStrip({ shape, geom, editing, onLocalHeightChange }: 
     };
     window.addEventListener("mousemove", onMove);
     window.addEventListener("mouseup", onUp);
-    window.addEventListener("keydown", onKey);
+    document.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mouseup", onUp);
-      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("keydown", onKey);
     };
   }, [draw, onLocalHeightChange]);
 

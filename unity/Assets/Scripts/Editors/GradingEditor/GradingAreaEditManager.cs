@@ -26,12 +26,6 @@ public class GradingAreaEditManager : PolygonAreaEditManager
     private float? previewHeight;
 
     /// <summary>
-    /// Esc does not exit. If only Unity returned to normal, the window would stay open and the display preset would remain.
-    /// Exit only when the window closes (Rust sends STATE_NORMAL) or on edit_grading:finish after confirmation.
-    /// </summary>
-    protected override bool CancelOnEscape => false;
-
-    /// <summary>
     /// Reports the current polygon to the UI through edit_grading:update_shape.
     /// The UI requests an estimate only when finalized (after closing the shape).
     /// </summary>

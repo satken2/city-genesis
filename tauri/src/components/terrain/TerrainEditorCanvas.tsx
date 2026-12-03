@@ -3474,8 +3474,13 @@ export function TerrainEditorCanvas({ mapId }: TerrainEditorCanvasProps) {
    */
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
-      if (metadataDialogRef.current?.open) return;
+      if (metadataDialogRef.current?.open) {
+        // Esc はモーダルの既定の動作でダイアログだけを閉じ、エディタのウィンドウは閉じない。
+        if (e.key === "Escape") e.stopPropagation();
+        return;
+      }
       if (e.key === "Escape" && toolStateRef.current.riverPointerMode === "draw" && riverDraftPointsRef.current.length > 0) {
+        e.stopPropagation();
         clearRiverDraft();
         return;
       }
@@ -3484,16 +3489,17 @@ export function TerrainEditorCanvas({ mapId }: TerrainEditorCanvasProps) {
       const tag = (e.target as HTMLElement)?.tagName?.toLowerCase();
       if (tag === "input" || tag === "textarea" || tag === "select") return;
 
-      if (e.key === "z" || e.key === "Z") {
+      const key = e.key.toLowerCase();
+      if (key === "z" && !e.shiftKey) {
         e.preventDefault();
         if (undoStackRef.current.length > 0) performUndo();
-      } else if (e.key === "y" || e.key === "Y") {
+      } else if (key === "y" || key === "z") {
         e.preventDefault();
         if (redoStackRef.current.length > 0) performRedo();
       }
     }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

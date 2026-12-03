@@ -463,17 +463,16 @@ export function NewGameWindow({
     setFailure("");
   }, []);
 
-  // Esc closes settings confirmation if open, otherwise the window. Do nothing while starting.
+  // Esc は開いている設定の確認を閉じ、開始中は何もしない。どちらでもなければ App がウィンドウを閉じる。
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || busy) return;
-      event.preventDefault();
-      if (confirmSelection) handleCancelConfirm();
-      else onClose();
+      if (event.key !== "Escape" || !(busy || confirmSelection)) return;
+      event.stopPropagation();
+      if (!busy) handleCancelConfirm();
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [busy, confirmSelection, handleCancelConfirm, onClose]);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [busy, confirmSelection, handleCancelConfirm]);
 
   // Find Scenarios is reserved for shared scenario browsing and stays disabled.
   // Switching tabs clears the selection so details never show an item outside the visible list.

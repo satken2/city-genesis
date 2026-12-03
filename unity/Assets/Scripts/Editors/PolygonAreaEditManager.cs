@@ -27,6 +27,8 @@ public enum PolygonEditPhase { Inactive, Placing, Editing }
 /// domain-specific start/end handling (override <see cref="FinishEditMode"/>).
 /// In both cases, the UI (Tauri) directly confirms changes with backend POST/PATCH requests,
 /// so this class only constructs polygon geometry and reports incremental updates to the UI.
+/// 3D の Esc では編集を終えない。Unity だけが通常に戻るとパネルが確定・キャンセルを出したまま残るので、
+/// 終了はパネルの確定・キャンセル・ウィンドウを閉じたときの IPC に任せる。
 ///
 /// Areas are not aligned to paths or nodes, so place and drag vertices directly at the terrain cursor
 /// without shared node/path snapping. TerrainInputHandler also skips snapping for clicks and hover.
@@ -107,22 +109,7 @@ public abstract class PolygonAreaEditManager : MonoBehaviour
             UpdateHoverState();
         }
         UpdateOverlay();
-
-        if (CancelOnEscape && InputUtil.WorldEscapeWasPressed)
-        {
-            CancelEditMode();
-        }
     }
-
-    /// <summary>
-    /// Whether Esc means cancel editing and return to normal input mode.
-    /// Return false when a higher-level manager owns Esc's meaning, as in arbitrary polygon parcel creation
-    /// where Esc resets selection while retaining creation mode.
-    /// If both handle it while true, this base would switch back to
-    /// `InputModePreset.ALL_NORMAL` immediately after the higher manager rebuilds selection,
-    /// leaving edit mode active but all clicks ineffective.
-    /// </summary>
-    protected virtual bool CancelOnEscape => true;
 
     // =====================================================================
     // Canvas / Overlay setup
@@ -193,27 +180,6 @@ public abstract class PolygonAreaEditManager : MonoBehaviour
         isDragging = false;
         dragVertexIndex = -1;
         hasHover = false;
-    }
-
-    /// <summary>
-    /// Cancels editing and returns to normal mode.
-    /// </summary>
-    public void CancelEditMode()
-    {
-        if (!IsEditMode) return;
-        Debug.Log($"{GetType().Name}: 編集キャンセル");
-        FinishEditMode();
-
-        if (InputSystemManager.Instance != null)
-        {
-            InputSystemManager.Instance.SetModePreset(InputModePreset.ALL_NORMAL);
-        }
-
-        var viewCoordinator = FindAnyObjectByType<IpcViewCoordinator>();
-        if (viewCoordinator != null)
-        {
-            viewCoordinator.ApplyAllLayerModes();
-        }
     }
 
     // =====================================================================

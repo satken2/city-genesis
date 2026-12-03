@@ -109,7 +109,7 @@ export function TagPicker({ apiBaseUrl, value, onChange, disabled = false }: Tag
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter" && input.trim()) void submit(input.trim());
-            if (e.key === "Escape") setCreating(false);
+            if (e.key === "Escape") { e.stopPropagation(); setCreating(false); }
           }}
         />
         <button

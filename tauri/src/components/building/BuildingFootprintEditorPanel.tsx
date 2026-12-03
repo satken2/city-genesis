@@ -142,12 +142,13 @@ export function BuildingFootprintEditorPanel({ apiBaseUrl }: { apiBaseUrl: strin
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && dragRef.current) {
+        e.stopPropagation();
         dragRef.current = null;
         redraw();
       }
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [redraw]);
 
   /** Send the drawing as world points, applying it locally so it does not revert while the panel replies. */

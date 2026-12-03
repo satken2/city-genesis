@@ -136,13 +136,13 @@ export function CityExpansionProposalWindow({ apiBaseUrl, proposal, onClose }: P
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || submitting !== null) return;
-      event.preventDefault();
+      if (event.key !== "Escape") return;
+      event.stopPropagation();
       void handleDismiss();
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [handleDismiss, submitting]);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [handleDismiss]);
 
   if (!proposal) {
     return (

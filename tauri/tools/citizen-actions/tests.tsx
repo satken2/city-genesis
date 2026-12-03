@@ -64,9 +64,7 @@ assert.deepEqual(answers.at(-1), { requestId: "name", confirmed: true, text: "�
 await render({ requestId: "name-cancel", message: "name", textInput: { initialValue: "Taro", label: "New name" } });
 assert.equal(container.querySelector("input")!.value, "Taro", "再利用時に別の市民の名前で初期化する");
 await type("次郎");
-await act(async () => container.querySelector("input")!.dispatchEvent(
-  new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
-));
+await act(async () => buttons()[0].click());
 assert.deepEqual(answers.at(-1), { requestId: "name-cancel", confirmed: false }, "取り消しは名前を返さない");
 await act(async () => root.unmount());
 

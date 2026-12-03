@@ -128,16 +128,16 @@ export function SaveLoadWindow({ apiBaseUrl, onClose }: SaveLoadWindowProps) {
     setDialog(null);
   }, [busy]);
 
+  // Esc は開いている確認を閉じ、処理中は何もしない。どちらでもなければ App がウィンドウを閉じる。
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || busy) return;
-      event.preventDefault();
-      if (dialog) dismissDialog();
-      else onClose();
+      if (event.key !== "Escape" || !(busy || dialog)) return;
+      event.stopPropagation();
+      dismissDialog();
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [busy, dialog, dismissDialog, onClose]);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [busy, dialog, dismissDialog]);
 
   /** Open the next window before closing the menu; closing first may let its hidden WebView be reused. */
   const openWindow = useCallback(async (windowType: string, params?: Record<string, unknown>) => {
