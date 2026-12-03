@@ -568,6 +568,14 @@
     "policy": "single",
     "actions": []
   },
+  "scenario_start": {
+    "title": "お知らせ",
+    "width": 1040,
+    "height": 620,
+    "resizable": false,
+    "policy": "single",
+    "actions": []
+  },
   "terrain_editor": {
     "title": "地形エディタ",
     "width": 1600,

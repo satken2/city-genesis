@@ -68,7 +68,7 @@ pub struct AppState {
     pub loading_started: bool,
     /// Started tutorial ID (None for normal play).
     pub tutorial_id: Option<String>,
-    /// Information window content to open once the new city appears (`params.extra` of info_dialog).
+    /// Scenario start window content to open once the new city appears (`params.extra` of scenario_start).
     pub intro_dialog: Option<Value>,
     /// Whether parameter setup opened in in-game editing mode. false
     /// (default): initial setup for a new free-mode game; show HUD on

@@ -6,7 +6,22 @@
   min-height: 0;
 }
 
-/* Image fills the upper half of the window, keeping its top edge (where titles and logos sit) and cropping the rest. */
+.info-dialog-columns {
+  display: flex;
+  gap: 24px;
+  flex: 1;
+  min-height: 0;
+}
+
+.info-dialog-column {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Image fills the upper half of the window or column, keeping its top edge (where titles and logos sit) and cropping the rest. */
 .info-dialog-image {
   flex: 0 0 50%;
   min-height: 0;

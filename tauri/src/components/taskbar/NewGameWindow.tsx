@@ -29,8 +29,8 @@
  * with none left, it only asks whether to start. During play, warn about unsaved changes
  * here. Keep the current city and Unity view until final Start.
  *
- * Once a scenario's city appears, the information window shows the development notice, the scenario introduction,
- * and the start settings page (city name, emblem and flag, simulation days) in order. Tutorials open their own
+ * Once a scenario's city appears, the landscape scenario start window shows the development notice, then the scenario
+ * introduction beside the start settings (city name, emblem and flag, simulation days). Tutorials open their own
  * introduction instead.
  *
  * Scenario introductions are author-written multilingual text resolved in the display language, falling back to
@@ -168,14 +168,14 @@ const DEVELOPMENT_NOTICE: InfoDialogPage = {
   url: "https://store.steampowered.com/app/5021240/CityGenesis/",
 };
 
-/** Information window opened once a scenario's city appears. */
+/** Scenario start window opened once a scenario's city appears. */
 function scenarioIntroOf(scenario: ScenarioEntry): InfoDialogContent {
   const { id, content_revision, scenario_title, scenario_city_name, scenario_description, scenario_objective } = scenario;
   return {
+    titleKey: "windowType.info_dialog",
     pages: [
       DEVELOPMENT_NOTICE,
-      { kind: "scenario", scenario: { id, content_revision, scenario_title, scenario_city_name, scenario_description, scenario_objective } },
-      { kind: "start_settings" },
+      { kind: "scenario_start", scenario: { id, content_revision, scenario_title, scenario_city_name, scenario_description, scenario_objective } },
     ],
     buttonKey: "newGame.startButton",
   };

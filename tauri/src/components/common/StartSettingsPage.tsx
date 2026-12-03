@@ -1,12 +1,12 @@
 /**
- * Start settings page of the information window
+ * Start settings column of the scenario start window
  *
  * Shown once a new game's city appears: city name, emblem and flag, and simulation days. Language, ground cover, and
  * asset pack stay on the New Game screen because changing them after loading renames or redraws the whole city.
  * Settings the scenario author fixed (scenario_fixed_options) are hidden.
  *
- * The emblem and flag button opens the editor window, which saves on its own. The page button sends a changed name or
- * days through PATCH /api/v1/city/ before moving on; the core accepts days only before the first epoch. A blank name
+ * The emblem and flag button opens the editor window, which saves on its own. The column's button sends a changed name
+ * or days through PATCH /api/v1/city/ before moving on; the core accepts days only before the first epoch. A blank name
  * keeps the current one. Closing the window from the title bar changes nothing.
  */
 

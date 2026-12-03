@@ -8,9 +8,10 @@
  * Page kinds:
  * - text: image above; heading, subheading, and explanation below. Text is passed as translation keys so it follows
  *   the display language (development notice, tutorial introduction).
- * - scenario: the author's introduction (thumbnail, title, description, completion conditions), matching the scenario
- *   details on the New Game screen. Multilingual text resolves in the display language, falling back to English.
- * - start_settings: settings chosen after a new game's city appears (StartSettingsPage).
+ * - scenario_start: two columns for the landscape scenario start window. The author's introduction (thumbnail, title,
+ *   description, completion conditions) on the start side, matching the scenario details on the New Game screen, and
+ *   the settings chosen after the city appears (StartSettingsPage) on the end side. Multilingual text resolves in the
+ *   display language, falling back to English.
  */
 
 import { useState } from "react";
@@ -36,7 +37,7 @@ type TextPage = {
   url?: string;
 };
 
-export type InfoDialogPage = TextPage | { kind: "scenario"; scenario: ScenarioIntro } | { kind: "start_settings" };
+export type InfoDialogPage = TextPage | { kind: "scenario_start"; scenario: ScenarioIntro };
 
 export type InfoDialogContent = {
   /** Title bar text. Defaults to the window type's name. */
@@ -62,11 +63,18 @@ export function InfoDialogWindow({ apiBaseUrl, content, onClose }: InfoDialogWin
 
   return (
     <div className="info-dialog">
-      {page.kind === "start_settings" ? (
-        <StartSettingsPage apiBaseUrl={apiBaseUrl} buttonLabel={buttonLabel} onDone={done} />
+      {page.kind === "scenario_start" ? (
+        <div className="info-dialog-columns">
+          <div className="info-dialog-column">
+            <ScenarioPageView apiBaseUrl={apiBaseUrl} scenario={page.scenario} />
+          </div>
+          <div className="info-dialog-column">
+            <StartSettingsPage apiBaseUrl={apiBaseUrl} buttonLabel={buttonLabel} onDone={done} />
+          </div>
+        </div>
       ) : (
         <>
-          {page.kind === "text" ? <TextPageView page={page} /> : <ScenarioPageView apiBaseUrl={apiBaseUrl} scenario={page.scenario} />}
+          <TextPageView page={page} />
           <button className="info-dialog-button" type="button" onClick={done}>
             {buttonLabel}
           </button>

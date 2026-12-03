@@ -695,8 +695,8 @@ await settle();
 const session = lastCall("create_session");
 assert.equal(session.scenarioId, "local~mine");
 assert.equal(session.playMode, PLAY_MODE_NORMAL, "new games start in normal mode");
-assert.deepEqual(session.introDialog?.pages?.map((page: { kind: string }) => page.kind), ["text", "scenario", "start_settings"],
-  "scenario starts show the development notice, the introduction, and the start settings once the city appears");
+assert.deepEqual(session.introDialog?.pages?.map((page: { kind: string }) => page.kind), ["text", "scenario_start"],
+  "scenario starts show the development notice, then the introduction beside the start settings once the city appears");
 assert.equal(session.introDialog?.pages?.[0]?.textKey, "newGame.developmentNotice.text");
 assert.deepEqual(session.introDialog?.pages?.[1]?.scenario?.scenario_description, entry.scenario_description,
   "the introduction matches the scenario details");
@@ -734,7 +734,7 @@ assert.equal(tutorialSession.introDialog, null, "tutorials open their own introd
 assert.ok(!("terrainMapId" in tutorialSession), "no terrain is sent for tutorials");
 await act(async () => { root.unmount(); });
 
-// 都市が表示されたあとの案内は、最後のページ以外の右下が「次へ」。設定ページは変えた都市名と日数だけを送る。
+// 都市が表示されたあとの案内は、最後のページ以外の右下が「次へ」。紹介と開始設定は同じページに並び、変えた都市名と日数だけを送る。
 let introClosed = 0;
 root = createRoot(container);
 await act(async () => { root.render(<InfoDialogWindow apiBaseUrl="http://test" content={session.introDialog} onClose={() => { introClosed++; }} />); });
@@ -744,11 +744,10 @@ await act(async () => { button("common.next").click(); });
 await settle();
 assert.equal(container.querySelector(".info-dialog-heading")?.textContent, "My scenario", "the second page introduces the scenario");
 assert.equal(container.querySelector(".info-dialog-text")?.textContent, "説明", "author text resolves in the display language");
-await act(async () => { button("common.next").click(); });
-await settle();
 const startCityName = container.querySelector<HTMLInputElement>("#start-settings-city-name")!;
 assert.equal(startCityName.value, "港町", "the start settings begin with the loaded city's values");
 assert.ok(container.querySelector(".info-dialog .city-insignia-button"), "the emblem and flag open the editor from the start settings");
+assert.equal(container.querySelectorAll(".info-dialog-column").length, 2, "the introduction and the start settings sit side by side");
 await act(async () => { setText(startCityName, "新しい町"); });
 await act(async () => { container.querySelectorAll<HTMLButtonElement>(".new-game-confirm-days-btn")[0].click(); });
 const requestsBeforeStart = saveRequests.length;
