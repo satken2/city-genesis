@@ -347,20 +347,17 @@ public sealed class DriveMode : MonoBehaviour
         => !vehicle.InIntersection && vehicle.Remaining <= Mathf.Max(70, vehicle.speed * SpeedMultiplier * 5);
 
     /// <summary>
-    /// Show ride status and controls in the same caption as capture mode, only on changes. Use English because the caption font supports only Latin text.
-    /// List branch options as arrows relative to the travel direction, enclosing the selected option in [ ].
+    /// Show ride status and controls in the same caption as capture mode, only on changes.
+    /// At junctions, list branch options as arrows relative to the travel direction, enclosing the selected option in [ ].
     /// </summary>
     private void RefreshRideCaption()
     {
         var vehicle = rail ? null : cars.DrivenVehicle;
-        string status = rail ? (trains.DriveWaiting ? "Loading track" : "On route")
+        string status = rail ? (trains.DriveWaiting ? "Loading track" : "Drive")
             : vehicle == null ? "NPC driving"
             : AtJunction(vehicle) ? RouteCaption()
-            : "";
-        string caption = $"Drive {(thirdPerson ? "3rd person" : sideView ? "side window" : "1st person")} | x{SpeedMultiplier:0}{(status.Length > 0 ? " | " + status : "")}\n"
-            + "Hold Space: x5 | V: view | S: left/right | F: front | Esc: exit"
-            + (vehicle != null ? " | ←/→: next road | ↑: straightest" : "")
-            + (thirdPerson ? "\nWheel: distance | Right-drag: angle" : "");
+            : "Drive";
+        string caption = status + " | V/S/F: view | Space: x5 | Esc: exit";
         if (caption == rideCaption) return;
         rideCaption = caption;
         if (CameraController.Instance != null) CameraController.Instance.RefreshCameraModePresentation();
