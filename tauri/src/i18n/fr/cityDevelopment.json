@@ -16,7 +16,6 @@
     "splitHint": "Incluez des îlots entiers entourés de routes. Les routes parallèles au grand côté de l’îlot suivent l’espacement des routes, et les routes perpendiculaires la longueur des îlots.",
     "createParcels": "Créer des parcelles",
     "parcelArea": "Surface des parcelles",
-    "hint": "Maintenez Ctrl et faites glisser pour peindre la zone à développer. Faites glisser pour déplacer la carte, molette pour zoomer.",
     "clear": "Effacer",
     "preview": "Aperçu",
     "previewing": "Calcul...",
@@ -42,7 +41,6 @@
       "variantAuto": "Auto (selon les environs)",
       "blocks": "Ampleur de l'extension",
       "blocksUnit": "îlots",
-      "hint": "Maintenez Ctrl et glissez pour peindre la zone autorisée. Les routes et îlots s'étendent automatiquement depuis le meilleur point.",
       "noCandidate": "Aucun emplacement adapté à l'extension n'a été trouvé dans la zone peinte.",
       "previewed": "Extension possible de {{blocks}} îlots ({{roads}} tronçons, {{parcels}} parcelles, est. {{cost}}, {{rejected}} rejetés)",
       "created": "Extension de {{blocks}} îlots planifiée ({{roads}} tronçons, {{parcels}} parcelles, {{rejected}} rejetés)"

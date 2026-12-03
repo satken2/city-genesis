@@ -25,16 +25,6 @@
       "modeHeading": "Art der Bereichsauswahl",
       "modeBlock": "Ganze Blöcke",
       "modeRoad": "Straßenseiten",
-      "hint": {
-        "create": {
-          "block": "Halten Sie Strg gedrückt und ziehen Sie über von Straßen umschlossene Blöcke; die markierten Blöcke werden samt ihren Grundstücken zu einem neuen Stadtbezirk. Ziehen verschiebt die Karte, das Mausrad zoomt.",
-          "road": "Halten Sie Strg gedrückt und ziehen Sie über eine Straßenseite (die halbe Fahrbahn oder die angrenzenden Grundstücke); diese Straßenseite wird samt ihren Grundstücken zu einem neuen Stadtbezirk. Ziehen verschiebt die Karte, das Mausrad zoomt."
-        },
-        "expand": {
-          "block": "Zeigen Sie mit der Maus auf einen Stadtbezirk, halten Sie Strg gedrückt und ziehen Sie über Blöcke, um sie samt ihren Grundstücken in diesen Stadtbezirk aufzunehmen. Ziehen verschiebt die Karte, das Mausrad zoomt.",
-          "road": "Zeigen Sie mit der Maus auf einen Stadtbezirk, halten Sie Strg gedrückt und ziehen Sie über eine Straßenseite (die halbe Fahrbahn oder die angrenzenden Grundstücke), um diese Straßenseite samt ihren Grundstücken in diesen Stadtbezirk aufzunehmen. Ziehen verschiebt die Karte, das Mausrad zoomt."
-        }
-      },
       "failed": "Der Stadtbezirk konnte nicht geändert werden."
     }
   }

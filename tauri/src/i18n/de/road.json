@@ -15,8 +15,6 @@
     "reassigned": "Übernommen von: {{roads}}.",
     "segmentRemoved": "Abschnitt #{{id}} wurde aus der Straße entfernt.",
     "segmentsAdded": "Hinzugefügte Abschnitte: {{n}}.",
-    "memberEditHint": "Abschnitt anklicken: hinzufügen/entfernen / Umschalt+Klick: geradeaus anschließende Abschnitte ab diesem Abschnitt gesammelt hinzufügen",
-    "memberEditHintFor": "Abschnitte von „{{road}}“ werden bearbeitet – {{hint}}",
     "memberEditing": "Abschnitte werden bearbeitet (aktuell {{n}})",
     "memberEditDone": "Fertig",
     "traceOffer": "Sollen die geradeaus anschließenden Abschnitte ({{n}}) ebenfalls zu dieser Straße gehören?",

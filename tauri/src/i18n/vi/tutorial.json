@@ -719,18 +719,5 @@
         "description": "Có thể xây tòa nhà ở nơi xa đường, nhưng càng xa đường thì việc tiếp cận càng bất lợi. Nhà máy và cửa hàng mất nhiều thời gian hơn để nhập hàng, còn nhà ở thì gánh nặng đi làm và mua sắm tăng lên. Hãy xây tòa nhà dọc theo đường, hoặc kéo đường đến sát bên."
       }
     }
-  },
-  "hint": {
-    "buildingConstruction": "Bạn có thể chọn lô đất để quy hoạch tòa nhà. Từ khi quy hoạch đến khi xây xong sẽ mất một khoảng thời gian.",
-    "parcelCreation": "Giữ Ctrl để mở menu vòng và chọn cách tạo, rồi nhấp vào màn hình 3D để chọn đối tượng. Chỉnh kích thước trên bảng rồi xác nhận.",
-    "transitCreation": "Nhấp chuột trái để lần lượt đặt điểm dừng, nhấp vào điểm dừng đầu tiên để khép vòng. Kéo một đoạn để thêm điểm đi qua, kéo một điểm để di chuyển, nhấp chuột phải để xóa. Với tuyến chạy khứ hồi, hãy đặt cả điểm dừng chiều về. Nhấp lại vào điểm dừng đã đặt, hoặc thả điểm dừng chồng lên điểm dừng khác, để xe dừng lại ở đó thêm lần nữa.",
-    "transitManagement": "Danh sách các tuyến giao thông công cộng. Bạn có thể điều chỉnh giá vé, giãn cách chuyến, hoặc mở mới và xóa tuyến. Giá vé ảnh hưởng đến việc cư dân chọn lộ trình. Giá quá cao sẽ làm giảm người đi và tăng số người sở hữu ô tô.",
-    "pathConstruction": "Xây đường và đường ray. Hãy nhấp vào địa hình trong màn hình 3D. Nhấp chuột trái để thêm đỉnh, nhấp chuột phải để chốt hình dạng, kéo đỉnh để di chuyển. Giữ Ctrl để mở menu cài đặt (cong/thẳng, bắt điểm). Nhấn phím 3/4 để thay đổi độ cao đắp/đào.",
-    "pathConstructionElevated": "Xây đường và đường ray. Hãy nhấp vào địa hình trong màn hình 3D. Nhấp chuột trái để thêm đỉnh, nhấp chuột phải để chốt hình dạng, kéo đỉnh để di chuyển. Giữ Ctrl để mở menu cài đặt (cong/thẳng, bắt điểm). Nhấn PageUp/PageDown hoặc phím 1/2 để thay đổi độ cao, phím 3/4 để thay đổi độ cao đắp/đào.",
-    "bulldozer": "Chế độ máy ủi. Nhấp chuột trái để xóa đất trống, tòa nhà đang quy hoạch, đường đang quy hoạch và vật trang trí địa hình (vật trang trí đặt theo vùng sẽ bị xóa cả vùng sau khi xác nhận). Nhấn nút một lần nữa để thoát.",
-    "bulldozerInstant": "Chế độ máy ủi. Nhấp chuột trái để xóa ngay tòa nhà, đường, đất trống và vật trang trí địa hình mà không cần xác nhận. Tòa nhà bị xóa cùng các cơ sở đang thuê và công dân, địa hình không được khôi phục (không thể xóa tòa thị chính, trạm kiểm soát biên giới và các đoạn tuyến giao thông công cộng; riêng vật trang trí đặt theo vùng vẫn bị xóa cả vùng sau khi xác nhận). Nhấn nút một lần nữa để thoát.",
-    "cityBudget": "Quyết định cách phân bổ nguồn tiền thu được từ thuế và hoạt động kinh doanh cho lượt tiếp theo. Khi chính quyền mua vật tư để xây đường hay vận hành công trình công cộng, chỉ có thể mua trong phạm vi ngân sách quyết định ở đây. Ngoài ra, nếu ngân sách không đủ, nhân viên của công trình công cộng có thể bị sa thải.",
-    "resourceEdit": "Tạo vùng tài nguyên thiên nhiên. Chọn loại tài nguyên rồi nhấp vào địa hình. Nhấp chuột trái để thêm đỉnh, nhấp vào cạnh để chèn đỉnh, nhấp chuột phải để xóa đỉnh. Kéo để di chuyển vị trí đỉnh.",
-    "grading": "Nhấp chuột trái để đặt đỉnh, nhấp chuột phải để chốt phạm vi."
   }
 }

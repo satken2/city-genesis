@@ -15,8 +15,6 @@
     "reassigned": "Şu yoldan aktarıldı: {{roads}}.",
     "segmentRemoved": "Kesim #{{id}} yoldan çıkarıldı.",
     "segmentsAdded": "{{n}} kesim eklendi.",
-    "memberEditHint": "Eklemek veya çıkarmak için bir kesime tıklayın / Shift+tık ile o kesimden düz ileri devam eden kesimleri toplu ekleyin",
-    "memberEditHintFor": "“{{road}}” yolunun kesimleri düzenleniyor — {{hint}}",
     "memberEditing": "Kesimler düzenleniyor (şu an {{n}} kesim)",
     "memberEditDone": "Bitti",
     "traceOffer": "Düz ileri devam eden {{n}} kesim de aynı yola eklensin mi?",

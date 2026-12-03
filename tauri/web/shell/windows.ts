@@ -117,7 +117,7 @@ function openingPlacement(): Placement {
 function tutorialPlacement(): Placement {
   const m = host.monitor();
   const width = m.width * 0.55;
-  return { x: m.x + (m.width - width) / 2, y: m.y + 4 + HINTBAR_HEIGHT + 4, width, height: TUTORIAL_HEIGHT };
+  return { x: m.x + (m.width - width) / 2, y: m.y + 4, width, height: TUTORIAL_HEIGHT };
 }
 
 /** 右下のシステムトレイが占める高さ(`hud_right_bottom_reserved`)。未認証のラベルで伸びるので、トレイの今の高さを使う。 */
@@ -605,6 +605,7 @@ export function closeWindowByLabel(label: string): void {
 
   host.hide(label);
   emitTo("tutorial", "tutorial:window_visibility", { label, window: windowType, entity: entityId, visible: false });
+  emitTo("hintbar", "hintbar:set-text", { owner: label, text: "" });
 }
 
 export function closeWindowsByType(windowType: string): void {
@@ -734,9 +735,9 @@ export function resetWindowGeometries(): void {
   }
 }
 
-/** ヒントバーは設定で非表示にしていれば出さない(`show_hintbar_if_enabled`)。 */
+/** ヒントバーは設定で非表示にしているときとチュートリアル中は出さない(`show_hintbar_if_enabled`)。 */
 export function showHintbarIfEnabled(): void {
-  if (loadSettings().hintbar_visible) host.show("hintbar");
+  if (loadSettings().hintbar_visible && state.tutorialId === null) host.show("hintbar");
   else host.hide("hintbar");
 }
 

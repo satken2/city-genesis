@@ -25,16 +25,6 @@
       "modeHeading": "Selectiemethode",
       "modeBlock": "Heel bouwblok",
       "modeRoad": "Straatkant",
-      "hint": {
-        "create": {
-          "block": "Houd Ctrl ingedrukt en sleep over bouwblokken die door straten zijn omsloten; de gemarkeerde blokken worden met hun percelen een nieuwe wijk. Sleep om te verschuiven, scroll om te zoomen.",
-          "road": "Houd Ctrl ingedrukt en sleep over één kant van een straat (de helft van de rijbaan of de percelen erlangs); die straatkant wordt met de percelen een nieuwe wijk. Sleep om te verschuiven, scroll om te zoomen."
-        },
-        "expand": {
-          "block": "Wijs een wijk aan, houd Ctrl ingedrukt en sleep over bouwblokken om ze met hun percelen aan die wijk toe te voegen. Sleep om te verschuiven, scroll om te zoomen.",
-          "road": "Wijs een wijk aan, houd Ctrl ingedrukt en sleep over één kant van een straat (de helft van de rijbaan of de percelen erlangs) om die straatkant met de percelen aan die wijk toe te voegen. Sleep om te verschuiven, scroll om te zoomen."
-        }
-      },
       "failed": "Kan de wijk niet wijzigen."
     }
   }

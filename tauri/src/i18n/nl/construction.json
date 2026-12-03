@@ -33,8 +33,6 @@
       "roadside": "Langs de weg plaatsen",
       "frontage": "Gevelbreedte",
       "depth": "Diepte",
-      "parcelHint": "Klik op een perceel · Ctrl Plaatsingsmethode",
-      "placeHint": "Linksklik Positie vastzetten · Ctrl Plaatsingsmethode",
       "snapped": "Vastgeklikt aan weg",
       "searching": "Weg zoeken…",
       "sizeHint": "1/2 Gevelbreedte · 3/4 Diepte · Shift 5 m",
@@ -219,7 +217,6 @@
   },
   "prop_placement": {
     "height": "Hoogte boven de grond (m)",
-    "hint": "Kies een type decorobject en plaats het op het terrein. Sleep met de middelste muisknop om te draaien en wijzig de hoogte met PageUp/PageDown (Shift voor stappen van 1 m).",
     "modeLabel": "Plaatsingsmodus",
     "modeInstance": "Afzonderlijk",
     "modeScatter": "Gebied",

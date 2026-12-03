@@ -41,6 +41,7 @@ import type { PublicServiceHistoryData, PublicServiceProductHistory } from "./pu
 import { getPublicServiceFacilities, getPublicServiceInfrastructure } from "./publicServiceInfrastructure";
 import { LogisticsPane } from "./LogisticsPane";
 import "./PublicFacilitiesWindow.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 /** Tab key of the logistics tab, placed after the public service tabs (product ID strings never collide with it). */
 const LOGISTICS_TAB = "logistics";
@@ -270,6 +271,7 @@ export function PublicFacilitiesWindow({
   initialProductId?: number;
 }) {
   const { t, i18n } = useTranslation();
+  useHintbarText(t("hint.publicFacilities"));
   const locale = resolveIntlLocale(i18n.language);
   const masterData = useMasterData();
   const marketHistory = useEpochCachedStats<PublicServiceHistoryData>(apiBaseUrl, "/api/v1/stats/market_price");

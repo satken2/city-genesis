@@ -719,18 +719,5 @@
         "description": "Du kan godt bygge væk fra vejene, men jo længere en bygning ligger fra vejen, jo dårligere bliver adgangen. Fabrikker og butikker skal bruge længere tid på at få varer frem, og for boliger bliver turen til arbejde og indkøb tungere. Byg langs vejene, eller før en vej helt hen til bygningen."
       }
     }
-  },
-  "hint": {
-    "buildingConstruction": "Vælg en parcel for at planlægge en bygning. Der går et stykke tid, fra en bygning er planlagt, til den står færdig.",
-    "parcelCreation": "Tryk på Ctrl for at åbne hjulmenuen og vælge en oprettelsesmetode, og klik derefter i 3D-visningen for at vælge målet. Juster målene i panelet, og bekræft.",
-    "transitCreation": "Venstreklik for at placere stoppesteder i rækkefølge, og klik på det første stoppested for at lukke sløjfen. Træk i en strækning for at tilføje et viapunkt, træk i et punkt for at flytte det, og højreklik for at slette. Ved kørsel frem og tilbage skal du også placere stoppestederne på tilbagevejen. Klik igen på et placeret stoppested, eller træk et stoppested oven på et andet, for at stoppe der igen.",
-    "transitManagement": "Oversigt over linjerne i den kollektive trafik. Her kan du justere billetpriser og afgangsintervaller samt oprette og slette linjer. Billetprisen påvirker indbyggernes valg af rute. Er den for høj, falder antallet af passagerer, og flere anskaffer bil.",
-    "pathConstruction": "Byg veje og spor. Klik på terrænet i 3D-visningen: Venstreklik tilføjer knudepunkter, højreklik fastlægger formen, og knudepunkter kan flyttes ved at trække i dem. Hold Ctrl nede for at åbne indstillingsmenuen (kurve/lige og fastgørelse). Med tasterne 3/4 ændrer du højden på dæmning/afgravning.",
-    "pathConstructionElevated": "Byg veje og spor. Klik på terrænet i 3D-visningen: Venstreklik tilføjer knudepunkter, højreklik fastlægger formen, og knudepunkter kan flyttes ved at trække i dem. Hold Ctrl nede for at åbne indstillingsmenuen (kurve/lige og fastgørelse). Med PageUp/PageDown eller tasterne 1/2 ændrer du højden, og med 3/4 højden på dæmning/afgravning.",
-    "bulldozer": "Bulldozertilstand. Venstreklik for at fjerne ubebyggede parceller, planlagte bygninger, planlagte veje og dekorationsobjekter i terrænet (dekorationsobjekter spredt over et område fjernes samlet efter bekræftelse). Tryk på knappen igen for at afslutte.",
-    "bulldozerInstant": "Bulldozertilstand. Venstreklik for straks at slette bygninger, veje, ubebyggede parceller og dekorationsobjekter i terrænet uden bekræftelse. Bygninger forsvinder sammen med lejere og borgere, og terrænet bliver ikke genskabt (rådhuset, grænseovergangen og strækninger med kollektiv trafik kan ikke slettes; kun dekorationsobjekter spredt over et område fjernes samlet efter bekræftelse). Tryk på knappen igen for at afslutte.",
-    "cityBudget": "Bestem, hvordan midlerne fra skatter og forretningsdrift skal fordeles i den næste periode. Når kommunen køber materialer til vejbyggeri, drift af offentlige anlæg og lignende, kan den kun købe inden for det budget, der fastsættes her. Slår budgettet ikke til, kan medarbejdere i offentlige anlæg også blive afskediget.",
-    "resourceEdit": "Opret et område med naturressourcer. Vælg en ressourcetype, og klik på terrænet. Venstreklik tilføjer et knudepunkt, klik på en kant indsætter et knudepunkt, og højreklik sletter et knudepunkt. Træk i et knudepunkt for at flytte det.",
-    "grading": "Venstreklik for at placere knudepunkter, og højreklik for at fastlægge området."
   }
 }

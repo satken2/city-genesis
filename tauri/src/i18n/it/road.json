@@ -15,8 +15,6 @@
     "reassigned": "Riassegnate da {{roads}}.",
     "segmentRemoved": "Tratta #{{id}} rimossa dalla strada.",
     "segmentsAdded": "Tratte aggiunte: {{n}}.",
-    "memberEditHint": "Clic su una tratta per aggiungerla o escluderla / Maiusc+clic per aggiungere in blocco le tratte che proseguono dritte da essa",
-    "memberEditHintFor": "Stai modificando le tratte di “{{road}}” — {{hint}}",
     "memberEditing": "Modifica delle tratte in corso (attuali: {{n}})",
     "memberEditDone": "Fatto",
     "traceOffer": "Aggiungere a questa strada anche le tratte che proseguono dritte ({{n}})?",

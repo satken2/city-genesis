@@ -161,7 +161,6 @@
       "divisionsSecond": "第2边分割数"
     },
     "layoutEmpty": "没有可以建造的路段。请调整范围或设置。",
-    "gridHint": "以棋盘式铺设道路。左键单击第1点和第2点确定一条边，再单击第3点沿直角方向扩展范围。范围会按分割数等分。",
     "shapeError": "形状存在错误",
     "validationMaxSpan": "节点{{start}}–{{end}}之间的距离为{{distance}}m，超过{{limit}}m的上限。请添加中间节点或缩短距离。",
     "validationCurve": "线路{{track}}：距起点{{start}}～{{end}}m处的曲线半径小于规定下限。",
@@ -243,7 +242,6 @@
     "costInfo": "建设费用",
     "costRatioHelp": "建造高架道路、地下道路，或在复杂地形上建造道路，会提高建设成本。",
     "placedContinue": "已放置路径。请放置下一条路径。",
-    "stationHouseHint": "铺设站房线路。与该线路相交的站台将归属于此站房所在的车站。线路两端会放置站房建筑，并沿线架设连接桥。站房不会吸附到已有的道路或轨道上（仅网格吸附有效）。",
     "platformSide": "站台设置侧",
     "platformSideOutside": "外侧",
     "platformSideInside": "内侧",

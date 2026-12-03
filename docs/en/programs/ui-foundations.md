@@ -30,7 +30,7 @@ City and facility diagnostics display trees of factors investigated by the core 
 
 ## Common styles
 
-Show guidance for map drawing and selection in the hint bar, and keep settings and action controls in the operation panel.
+Show what each window is for, and how to draw and select on the map, in the hint bar, and keep settings and action controls in the operation panel. Each window owns its guidance, which is withdrawn when the window closes.
 
 Use shared tokens for colors, shadows, and state colors, and shared components for forms and tabs. Align body text, ordinary fields, and action labels to the common base size; vary headings, aggregate values, and supplementary text according to information roles.
 

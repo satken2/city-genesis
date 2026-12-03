@@ -16,7 +16,6 @@
     "splitHint": "도로로 둘러싸인 블록 전체를 범위에 포함하세요. 블록의 긴 변과 평행한 도로는 '도로 간격'마다, 직교하는 도로는 '블록 길이'마다 계획합니다.",
     "createParcels": "구획 만들기",
     "parcelArea": "구획 면적",
-    "hint": "Ctrl을 누른 채 드래그해 개발할 범위를 칠합니다. 드래그로 지도를 이동하고 휠로 확대·축소합니다.",
     "clear": "지우기",
     "preview": "미리보기",
     "previewing": "계산 중...",
@@ -42,7 +41,6 @@
       "variantAuto": "자동(주변에 맞춤)",
       "blocks": "확장 규모",
       "blocksUnit": "블록",
-      "hint": "Ctrl+좌클릭 드래그로 확장을 허용할 범위를 칠하세요. 범위 내 최적의 지점에서 간선과 블록을 자동으로 확장합니다.",
       "noCandidate": "지정한 범위에서 확장할 수 있는 위치를 찾지 못했습니다",
       "previewed": "{{blocks}}개 블록 확장 가능 (도로 {{roads}}구간, 필지 {{parcels}}개, 예상 비용 {{cost}}, 제외 {{rejected}}구간)",
       "created": "{{blocks}}개 블록을 확장했습니다 (도로 {{roads}}구간, 필지 {{parcels}}개, 제외 {{rejected}}구간)"

@@ -719,18 +719,5 @@
         "description": "Bangunan boleh dibina jauh dari jalan, tetapi semakin jauh dari jalan, semakin teruk aksesnya. Kilang dan kedai mengambil masa lebih lama untuk mendapatkan bekalan, manakala rumah menanggung beban perjalanan ke tempat kerja dan kedai yang lebih berat. Bina bangunan di tepi jalan, atau panjangkan jalan hingga ke sebelahnya."
       }
     }
-  },
-  "hint": {
-    "buildingConstruction": "Pilih lot untuk merancang bangunan. Pembinaan mengambil sedikit masa dari perancangan hingga siap.",
-    "parcelCreation": "Tekan Ctrl untuk membuka menu roda dan pilih kaedah penciptaan, kemudian klik dalam paparan 3D untuk memilih sasaran. Laraskan saiz dalam panel, kemudian sahkan.",
-    "transitCreation": "Klik kiri untuk meletakkan hentian mengikut urutan, dan klik hentian pertama untuk menutup pusingan. Seret segmen untuk menambah titik laluan, seret titik untuk mengalihkannya, klik kanan untuk memadam. Untuk perjalanan pergi balik, letakkan juga hentian bagi arah pulang. Klik semula hentian yang sudah diletakkan, atau letakkan hentian di atas hentian lain, untuk berhenti di situ sekali lagi.",
-    "transitManagement": "Senarai laluan pengangkutan awam. Anda boleh melaraskan tambang dan sela masa, atau mewujudkan dan memadam laluan. Tambang mempengaruhi pilihan rute penduduk. Jika terlalu mahal, penumpang berkurangan dan pemilikan kereta bertambah.",
-    "pathConstruction": "Bina jalan dan landasan. Klik rupa bumi dalam paparan 3D. Klik kiri untuk menambah bucu, klik kanan untuk menetapkan bentuk, dan seret bucu untuk mengalihkannya. Tahan Ctrl untuk membuka menu tetapan (lengkung/lurus, lekap). Tekan kekunci 3/4 untuk mengubah ketinggian tambakan/potongan.",
-    "pathConstructionElevated": "Bina jalan dan landasan. Klik rupa bumi dalam paparan 3D. Klik kiri untuk menambah bucu, klik kanan untuk menetapkan bentuk, dan seret bucu untuk mengalihkannya. Tahan Ctrl untuk membuka menu tetapan (lengkung/lurus, lekap). Tekan PageUp/PageDown atau kekunci 1/2 untuk mengubah ketinggian, dan kekunci 3/4 untuk mengubah ketinggian tambakan/potongan.",
-    "bulldozer": "Mod jentolak. Klik kiri untuk memadam lot kosong, bangunan yang dirancang, jalan yang dirancang dan objek hiasan rupa bumi (objek hiasan yang diletakkan mengikut kawasan dipadam bersama seluruh kawasannya selepas pengesahan). Tekan butang sekali lagi untuk keluar.",
-    "bulldozerInstant": "Mod jentolak. Klik kiri untuk memadam bangunan, jalan, lot kosong dan objek hiasan rupa bumi serta-merta tanpa pengesahan. Bangunan dipadam bersama penyewa dan warga kotanya, dan rupa bumi tidak dipulihkan (Dewan Bandaran, pusat pemeriksaan sempadan dan segmen pengangkutan awam tidak boleh dipadam; hanya objek hiasan yang diletakkan mengikut kawasan dipadam bersama seluruh kawasannya selepas pengesahan). Tekan butang sekali lagi untuk keluar.",
-    "cityBudget": "Tentukan cara memperuntukkan dana yang diperoleh daripada hasil cukai dan operasi perniagaan bagi tempoh seterusnya. Apabila kerajaan tempatan membeli bahan untuk membina jalan atau mengendalikan kemudahan awam, pembelian hanya boleh dibuat dalam had belanjawan yang ditetapkan di sini. Jika belanjawan tidak mencukupi, pekerja kemudahan awam mungkin diberhentikan.",
-    "resourceEdit": "Cipta kawasan sumber asli. Pilih jenis sumber, kemudian klik rupa bumi. Klik kiri untuk menambah bucu, klik pada sisi untuk menyisipkan bucu, dan klik kanan untuk memadam bucu. Seret bucu untuk mengalihkannya.",
-    "grading": "Klik kiri untuk meletakkan bucu, kemudian klik kanan untuk menetapkan kawasan."
   }
 }

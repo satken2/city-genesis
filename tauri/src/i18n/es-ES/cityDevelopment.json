@@ -16,7 +16,6 @@
     "splitHint": "Incluye manzanas completas rodeadas de vías. Las vías paralelas al lado largo de la manzana siguen la separación de vías, y las perpendiculares la longitud de manzana.",
     "createParcels": "Crear parcelas",
     "parcelArea": "Área de parcela",
-    "hint": "Mantén Ctrl y arrastra para pintar el área a desarrollar. Arrastra para mover el mapa y usa la rueda para acercar o alejar.",
     "clear": "Limpiar",
     "preview": "Vista previa",
     "previewing": "Calculando...",
@@ -42,7 +41,6 @@
       "variantAuto": "Automático (según entorno)",
       "blocks": "Cantidad de expansión",
       "blocksUnit": "manzanas",
-      "hint": "Mantén Ctrl y arrastra para pintar el área permitida. Las vías y manzanas crecerán desde el mejor punto del área.",
       "noCandidate": "No se ha encontrado ningún lugar adecuado para expandir en el área pintada.",
       "previewed": "Se pueden expandir {{blocks}} manzanas ({{roads}} tramos de vía, {{parcels}} parcelas, est. {{cost}}, {{rejected}} rechazados)",
       "created": "Se han expandido {{blocks}} manzanas ({{roads}} tramos de vía, {{parcels}} parcelas, {{rejected}} rechazados)"

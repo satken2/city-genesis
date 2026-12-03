@@ -25,16 +25,6 @@
       "modeHeading": "Metodo di selezione dell'area",
       "modeBlock": "Intero isolato",
       "modeRoad": "Per lato di strada",
-      "hint": {
-        "create": {
-          "block": "Tieni premuto Ctrl e trascina per colorare gli isolati delimitati da strade: gli isolati colorati, con i lotti al loro interno, diventano un nuovo quartiere. Trascina per spostare la mappa e usa la rotellina per ingrandire o ridurre.",
-          "road": "Tieni premuto Ctrl e trascina per colorare un lato di una strada (metà della carreggiata o i lotti che vi si affacciano): quel lato della strada, con i suoi lotti, diventa un nuovo quartiere. Trascina per spostare la mappa e usa la rotellina per ingrandire o ridurre."
-        },
-        "expand": {
-          "block": "Passa il mouse su un quartiere, poi tieni premuto Ctrl e trascina per colorare gli isolati: verranno inclusi in quel quartiere insieme ai lotti al loro interno. Trascina per spostare la mappa e usa la rotellina per ingrandire o ridurre.",
-          "road": "Passa il mouse su un quartiere, poi tieni premuto Ctrl e trascina per colorare un lato di una strada (metà della carreggiata o i lotti che vi si affacciano): quel lato verrà incluso nel quartiere insieme ai suoi lotti. Trascina per spostare la mappa e usa la rotellina per ingrandire o ridurre."
-        }
-      },
       "failed": "Impossibile modificare il quartiere."
     }
   }

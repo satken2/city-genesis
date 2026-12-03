@@ -1,4 +1,5 @@
 import { build } from "esbuild";
+import { hintbarMock } from "../hintbar-mock.mjs";
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -16,6 +17,6 @@ for (const name of selected.length ? selected : ["tests", "signing-tests", "clim
   const output = resolve(`node_modules/.cache/scenario-${name}.mjs`);
   await build({ entryPoints: [`tools/scenarios/${name}.tsx`], outfile: output, bundle: true,
     platform: "node", format: "esm", packages: "external", loader: { ".css": "empty", ".png": "empty", ".jpg": "empty", ".svg": "empty" },
-    alias: { "@tauri-apps/api/core": mock, "@tauri-apps/api/event": mock, "@tauri-apps/plugin-dialog": dialog, "react-i18next": mock } });
+    alias: { "@tauri-apps/api/core": mock, "@tauri-apps/api/event": mock, "@tauri-apps/plugin-dialog": dialog, "react-i18next": mock }, plugins: [hintbarMock] });
   await import(pathToFileURL(output).href);
 }

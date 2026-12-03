@@ -1,4 +1,5 @@
 import { build } from "esbuild";
+import { hintbarMock } from "../hintbar-mock.mjs";
 import { mkdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -17,7 +18,7 @@ await build({ entryPoints: ["tools/tutorial/hook-tests.tsx"], outfile: hookOutpu
 } }] });
 await import(pathToFileURL(hookOutput).href + `?run=${Date.now()}`);
 const componentOutput = resolve("node_modules/.cache/tutorial-component-tests.mjs");
-await build({ entryPoints: ["tools/tutorial/component-tests.tsx"], outfile: componentOutput, bundle: true, platform: "node", format: "esm", packages: "external", loader: { ".css": "empty" }, define: { "import.meta.env.DEV": "false" }, alias: { "@tauri-apps/api/event": mock, "@tauri-apps/api/window": mock, "@tauri-apps/api/core": mock, "react-i18next": mock }, plugins: [{ name: "tutorial-component-boundaries", setup(plugin) {
+await build({ entryPoints: ["tools/tutorial/component-tests.tsx"], outfile: componentOutput, bundle: true, platform: "node", format: "esm", packages: "external", loader: { ".css": "empty" }, define: { "import.meta.env.DEV": "false" }, alias: { "@tauri-apps/api/event": mock, "@tauri-apps/api/window": mock, "@tauri-apps/api/core": mock, "react-i18next": mock }, plugins: [hintbarMock, { name: "tutorial-component-boundaries", setup(plugin) {
   plugin.onResolve({ filter: /\/(environment|MasterDataContext|ipc)$/ }, args => args.importer.replaceAll("\\", "/").includes("/src/tutorial/") ? { path: mock } : undefined);
   plugin.onResolve({ filter: /\/?(tutorialSteps|useTutorialGuide|notification)$/ }, args => args.importer.replaceAll("\\", "/").endsWith("/src/components/tutorial/Tutorial.tsx") ? { path: mock } : undefined);
 } }] });
@@ -26,12 +27,12 @@ const playModeOutput = resolve("node_modules/.cache/play-mode-tests.mjs");
 await build({ entryPoints: ["tools/tutorial/play-mode-tests.tsx"], outfile: playModeOutput, bundle: true,
   platform: "node", format: "esm", packages: "external", loader: { ".css": "empty", ".svg": "empty", ".opus": "empty", ".mp3": "empty" },
   define: { "import.meta.glob": "globalThis.testImageGlob", "import.meta.env.BASE_URL": "\"/\"" },
-  alias: { "@tauri-apps/api/event": mock, "@tauri-apps/api/window": mock, "@tauri-apps/api/core": mock, "react-i18next": mock } });
+  alias: { "@tauri-apps/api/event": mock, "@tauri-apps/api/window": mock, "@tauri-apps/api/core": mock, "react-i18next": mock }, plugins: [hintbarMock] });
 // パネル画像の一覧(import.meta.glob)は空にして、アイコンはメニュー画像の URL に倒す。
 globalThis.testImageGlob = () => ({});
 await import(pathToFileURL(playModeOutput).href + `?run=${Date.now()}`);
 const shapeOutput = resolve("node_modules/.cache/tutorial-shape-editor-tests.mjs");
-await build({ entryPoints: ["tools/tutorial/shape-editor-tests.tsx"], outfile: shapeOutput, bundle: true, platform: "node", format: "esm", packages: "external", loader: { ".css": "empty" }, define: { "import.meta.env.DEV": "false" }, alias: { "@tauri-apps/api/event": mock, "@tauri-apps/api/core": mock, "react-i18next": mock }, plugins: [{ name: "shape-editor-map-boundary", setup(plugin) {
+await build({ entryPoints: ["tools/tutorial/shape-editor-tests.tsx"], outfile: shapeOutput, bundle: true, platform: "node", format: "esm", packages: "external", loader: { ".css": "empty" }, define: { "import.meta.env.DEV": "false" }, alias: { "@tauri-apps/api/event": mock, "@tauri-apps/api/core": mock, "react-i18next": mock }, plugins: [hintbarMock, { name: "shape-editor-map-boundary", setup(plugin) {
   plugin.onResolve({ filter: /\/CityMapCanvas$/ }, () => ({ path: resolve("tools/tutorial/shape-map-mock.tsx") }));
 } }] });
 await import(pathToFileURL(shapeOutput).href + `?run=${Date.now()}`);

@@ -719,18 +719,5 @@
         "description": "Úttól távol is lehet építeni, de minél messzebb van egy épület az úttól, annál rosszabb a megközelíthetősége. A gyárak és az üzletek lassabban jutnak alapanyaghoz, a lakóházak lakóinak pedig megnő az ingázás és a bevásárlás terhe. Az épületeket út mentén építsd, vagy vezess utat egészen a közelükig."
       }
     }
-  },
-  "hint": {
-    "buildingConstruction": "Egy telek kiválasztásával épületet tervezhetsz. A tervezéstől az építés befejezéséig némi idő eltelik.",
-    "parcelCreation": "A Ctrl lenyomásával megnyílik a körmenü, ahol kiválaszthatod a létrehozás módját, majd a 3D nézetben kattintva add meg a célt. Állítsd be a méreteket a panelen, és hagyd jóvá.",
-    "transitCreation": "Bal kattintással sorban helyezd el a megállókat, majd az első megállóra kattintva zárd be a kört. Egy szakasz húzásával köztes pontot adhatsz hozzá, egy pont húzásával áthelyezheted, jobb kattintással törölheted. Oda-vissza járatnál a visszaút megállóit is helyezd el. Ha egy már elhelyezett megállóra ismét rákattintasz, vagy egy megállót egy másikra húzol, a jármű ott újra megáll.",
-    "transitManagement": "A tömegközlekedési vonalak listája. Itt módosíthatod a viteldíjakat és a követési időt, illetve új vonalakat hozhatsz létre vagy törölhetsz. A viteldíj befolyásolja a lakók útvonalválasztását. A túl magas viteldíj csökkenti az utasszámot, és növeli az autótartást.",
-    "pathConstruction": "Utak és vágányok építése. Kattints a terepre a 3D nézetben. Bal kattintással csúcspontot adhatsz hozzá, jobb kattintással véglegesítheted az alakot, a csúcspontokat pedig húzással mozgathatod. A Ctrl nyomva tartásával megnyílik a beállítások menüje (íves/egyenes, illesztés). A 3/4 billentyűvel a töltés/bevágás magasságát változtathatod.",
-    "pathConstructionElevated": "Utak és vágányok építése. Kattints a terepre a 3D nézetben. Bal kattintással csúcspontot adhatsz hozzá, jobb kattintással véglegesítheted az alakot, a csúcspontokat pedig húzással mozgathatod. A Ctrl nyomva tartásával megnyílik a beállítások menüje (íves/egyenes, illesztés). A PageUp/PageDown vagy az 1/2 billentyűvel a magasságot, a 3/4 billentyűvel a töltés/bevágás magasságát változtathatod.",
-    "bulldozer": "Buldózer mód. Bal kattintással eltávolíthatod az üres telkeket, a tervezett épületeket, a tervezett utakat és a díszelemeket (a területre szórt díszelemek megerősítés után az egész területtel együtt törlődnek). A gomb ismételt megnyomásával kiléphetsz.",
-    "bulldozerInstant": "Buldózer mód. Bal kattintással megerősítés nélkül, azonnal törölheted az épületeket, az utakat, az üres telkeket és a díszelemeket. Az épületek a bennük lévő létesítményekkel és polgárokkal együtt tűnnek el, a terep pedig nem áll vissza (a városháza, a határátkelő és a tömegközlekedési szakaszok nem törölhetők; csak a területre szórt díszelemek törlődnek megerősítés után, az egész területtel együtt). A gomb ismételt megnyomásával kiléphetsz.",
-    "cityBudget": "Itt döntheted el, hogyan oszd el a következő időszakra az adókból és a működésből származó bevételt. Amikor az önkormányzat anyagokat vásárol az utak építéséhez vagy a közlétesítmények működtetéséhez, csak az itt meghatározott költségvetés keretein belül teheti. Ha a keret nem elegendő, a közlétesítmények dolgozóit el is bocsáthatják.",
-    "resourceEdit": "Természeti erőforrás-terület létrehozása. Válaszd ki az erőforrás típusát, majd kattints a terepre. Bal kattintással csúcspontot adhatsz hozzá, egy élre kattintva csúcspontot szúrhatsz be, jobb kattintással pedig csúcspontot törölhetsz. A csúcspontok húzással mozgathatók.",
-    "grading": "Bal kattintással helyezd el a csúcspontokat, jobb kattintással véglegesítsd a területet."
   }
 }

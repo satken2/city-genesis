@@ -719,18 +719,5 @@
         "description": "Vous pouvez construire à l'écart des routes, mais plus un bâtiment est éloigné de la voirie, plus son accès est pénalisé. Les usines et commerces mettent plus de temps à s'approvisionner, et les logements subissent des trajets plus longs pour le travail et les courses. Construisez en bord de route ou prolongez une voie jusqu'au bâtiment."
       }
     }
-  },
-  "hint": {
-    "buildingConstruction": "Sélectionnez une parcelle pour projeter un bâtiment. Un certain temps s'écoule entre le projet et l'achèvement du chantier.",
-    "parcelCreation": "Maintenez Ctrl pour ouvrir le menu radial et choisir la méthode de création, puis cliquez dans la vue 3D pour désigner la cible. Ajustez les dimensions dans le panneau et validez.",
-    "transitCreation": "Clic gauche pour placer les arrêts dans l'ordre ; cliquez sur le premier arrêt pour fermer la boucle. Glissez un tronçon pour ajouter un point de passage, glissez un point pour le déplacer, clic droit pour supprimer. Pour un aller-retour, placez aussi les arrêts du retour. Cliquez à nouveau sur un arrêt déjà placé, ou déposez un arrêt sur un autre, pour s'y arrêter de nouveau.",
-    "transitManagement": "Liste des lignes de transport public. Ajustez les tarifs et les fréquences, ou créez et supprimez des lignes. Le tarif influence le choix d'itinéraire des habitants. Un tarif trop élevé fait chuter la fréquentation et augmente la motorisation.",
-    "pathConstruction": "Construisez des routes ou des voies ferrées. Cliquez sur le terrain dans la vue 3D. Le clic gauche ajoute des sommets, le clic droit valide la forme, et les sommets se déplacent par glisser. Maintenir Ctrl ouvre le menu de réglages (courbe/droite, accrochage). Les touches 3/4 modifient la hauteur de remblai et de déblai.",
-    "pathConstructionElevated": "Construisez des routes ou des voies ferrées. Cliquez sur le terrain dans la vue 3D. Le clic gauche ajoute des sommets, le clic droit valide la forme, et les sommets se déplacent par glisser. Maintenir Ctrl ouvre le menu de réglages (courbe/droite, accrochage). Page préc./Page suiv. ou les touches 1/2 modifient la hauteur, et les touches 3/4 la hauteur de remblai et de déblai.",
-    "bulldozer": "Mode bulldozer. Le clic gauche supprime les terrains vides, les bâtiments et routes en projet ainsi que les décors du terrain (les décors dispersés sont supprimés par zone entière après confirmation). Appuyez de nouveau sur le bouton pour quitter.",
-    "bulldozerInstant": "Mode bulldozer. Le clic gauche supprime immédiatement et sans confirmation les bâtiments, routes, terrains vides et décors du terrain. Les bâtiments disparaissent avec leurs occupants et leurs habitants, et le terrain n'est pas restauré (l'hôtel de ville, le poste-frontière et les tronçons de transport public ne peuvent pas être supprimés ; les décors dispersés sont toujours supprimés par zone entière après confirmation). Appuyez de nouveau sur le bouton pour quitter.",
-    "cityBudget": "Décidez de la répartition, pour la période suivante, des fonds tirés de l'impôt et de l'exploitation. Lorsque la municipalité achète des biens pour construire des routes ou exploiter des équipements publics, elle ne peut le faire que dans la limite du budget défini ici. De plus, si l'enveloppe est insuffisante, du personnel des équipements publics peut être licencié.",
-    "resourceEdit": "Créez des zones de ressources naturelles. Choisissez le type de ressource, puis cliquez sur le terrain. Le clic gauche ajoute un sommet, un clic sur une arête y insère un sommet, et le clic droit supprime un sommet. Le glisser déplace les sommets.",
-    "grading": "Clic gauche pour placer les sommets, puis clic droit pour confirmer la zone."
   }
 }

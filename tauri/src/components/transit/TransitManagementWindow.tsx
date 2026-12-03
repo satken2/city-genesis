@@ -23,7 +23,7 @@ import { listen } from "@tauri-apps/api/event";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { playSound } from "../../utils/playSound";
 import tabSound from "../../assets/sounds/object-5.opus";
-import { setHintbarText } from "../../utils/hintbar";
+import { useHintbarText } from "../../utils/hintbar";
 import { sendViewApplyPreset, VIEW_PRESET_TRANSIT } from "../../utils/ipc";
 import { resolveIntlLocale } from "../../utils/locale";
 import { resolveTransitIcon } from "../../utils/pathIcon";
@@ -83,12 +83,7 @@ export function TransitManagementWindow({ apiBaseUrl }: { apiBaseUrl: string }) 
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<TabKey>("all");
 
-  useEffect(() => {
-    setHintbarText(t("hint.transitManagement"));
-    return () => {
-      setHintbarText("");
-    };
-  }, [t]);
+  useHintbarText(t("hint.transitManagement"));
 
   // While viewing the list, use the public transport 3D preset (all lines plus planned roads/buildings).
   // STATE_NORMAL sent by Rust on window close restores the previous display,

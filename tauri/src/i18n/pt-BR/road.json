@@ -15,8 +15,6 @@
     "reassigned": "Transferido de: {{roads}}.",
     "segmentRemoved": "Trecho #{{id}} removido da via.",
     "segmentsAdded": "Trechos adicionados: {{n}}.",
-    "memberEditHint": "Clique em um trecho para adicioná-lo ou removê-lo / Shift+clique para adicionar de uma vez os trechos que seguem em linha reta a partir dele",
-    "memberEditHintFor": "Editando os trechos de “{{road}}” — {{hint}}",
     "memberEditing": "Editando trechos (atualmente {{n}})",
     "memberEditDone": "Concluir",
     "traceOffer": "Adicionar também a esta via os trechos que seguem em linha reta ({{n}})?",

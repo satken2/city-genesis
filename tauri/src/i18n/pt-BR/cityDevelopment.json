@@ -16,7 +16,6 @@
     "splitHint": "Inclua na área quadras inteiras cercadas por vias. As vias paralelas ao lado mais longo da quadra são traçadas a cada “Espaçamento entre vias”, e as perpendiculares, a cada “Comprimento da quadra”.",
     "createParcels": "Criar lotes",
     "parcelArea": "Área do lote",
-    "hint": "Ctrl + arrastar com o botão esquerdo pinta a área a desenvolver. Arraste com o botão esquerdo para mover o mapa e use a roda do mouse para ampliar ou reduzir.",
     "clear": "Limpar",
     "preview": "Pré-visualizar",
     "previewing": "Calculando...",
@@ -42,7 +41,6 @@
       "variantAuto": "Automático (seguir entorno)",
       "blocks": "Tamanho da expansão",
       "blocksUnit": "quarteirões",
-      "hint": "Segure Ctrl e arraste para pintar a área permitida. Vias e quarteirões crescem automaticamente a partir do melhor ponto.",
       "noCandidate": "Não foi encontrado um local adequado para expandir na área pintada.",
       "previewed": "Pode expandir {{blocks}} quarteirões ({{roads}} trechos, {{parcels}} lotes, est. {{cost}}, {{rejected}} rejeitados)",
       "created": "Expandido em {{blocks}} quarteirões ({{roads}} trechos, {{parcels}} lotes, {{rejected}} rejeitados)"

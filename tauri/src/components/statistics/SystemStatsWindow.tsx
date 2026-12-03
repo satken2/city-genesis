@@ -27,6 +27,7 @@ import { buildApiUrl, fetchApi } from "../../utils/api";
 import { resolveIntlLocale } from "../../utils/locale";
 import { SettingsRow } from "../common/SettingsRow";
 import "./SystemStatsWindow.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 type GroupKey =
   | "market" | "realestate" | "labor" | "building_spawn" | "agent_spawn"
@@ -99,6 +100,7 @@ type SystemStatsWindowProps = {
 
 export function SystemStatsWindow({ apiBaseUrl }: SystemStatsWindowProps) {
   const { t, i18n } = useTranslation();
+  useHintbarText(t("hint.systemStats"));
   const [stats, setStats] = useState<SystemStats | null>(null);
   const [error, setError] = useState(false);
 

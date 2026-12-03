@@ -25,16 +25,6 @@
       "modeHeading": "Valgmetode",
       "modeBlock": "Hele karréer",
       "modeRoad": "Vejside",
-      "hint": {
-        "create": {
-          "block": "Hold Ctrl nede, og træk hen over karréer omgivet af veje. De malede karréer bliver med deres parceller til en ny bydel. Træk for at flytte kortet, og rul for at zoome.",
-          "road": "Hold Ctrl nede, og træk hen over den ene side af en vej (halvdelen af kørebanen eller parcellerne langs den). Den side af vejen bliver med sine parceller til en ny bydel. Træk for at flytte kortet, og rul for at zoome."
-        },
-        "expand": {
-          "block": "Hold musen over en bydel, hold Ctrl nede, og træk hen over karréer for at føje dem med deres parceller til bydelen. Træk for at flytte kortet, og rul for at zoome.",
-          "road": "Hold musen over en bydel, hold Ctrl nede, og træk hen over den ene side af en vej (halvdelen af kørebanen eller parcellerne langs den) for at føje den side med sine parceller til bydelen. Træk for at flytte kortet, og rul for at zoome."
-        }
-      },
       "failed": "Bydelen kunne ikke ændres."
     }
   }

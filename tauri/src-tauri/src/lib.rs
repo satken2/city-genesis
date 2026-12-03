@@ -75,14 +75,14 @@ fn hintbar_placement(monitor: Option<&Monitor>) -> window::Placement {
     )
 }
 
-/// Tutorial placement: directly below the hint bar (4px top offset + hint bar + 4px gap), with the same width.
+/// チュートリアルの配置: ヒントバーと同じ上端・同じ幅。チュートリアル中はヒントバーを出さない。
 fn tutorial_placement(monitor: Option<&Monitor>) -> window::Placement {
     let (pos, size) = monitor_frame(monitor);
     let width = size.width * 0.55;
     window::Placement::on_monitor(
         monitor,
         LogicalSize::new(width, TUTORIAL_HEIGHT),
-        LogicalPosition::new(pos.x + (size.width - width) / 2.0, pos.y + 4.0 + HINTBAR_HEIGHT + 4.0),
+        LogicalPosition::new(pos.x + (size.width - width) / 2.0, pos.y + 4.0),
     )
 }
 
@@ -368,9 +368,10 @@ fn save_app_settings(app: tauri::AppHandle, settings: settings::AppSettings) -> 
 /// Several startup paths show the hint bar; centralize the
 /// decision to honor the hidden setting here. The Hintbar component
 /// applies setting changes immediately by receiving `settings-updated`.
-fn show_hintbar_if_enabled(app: &tauri::AppHandle) {
+/// チュートリアル中はチュートリアルのパネルを読んでもらうため出さない(終われば Hintbar が `session-state` で出す)。
+fn show_hintbar_if_enabled(app: &tauri::AppHandle, state: &SharedState) {
     if let Some(hintbar) = app.get_webview_window("hintbar") {
-        if settings::load_settings(app).hintbar_visible {
+        if settings::load_settings(app).hintbar_visible && state.lock().tutorial_id.is_none() {
             let _ = hintbar.show();
         } else {
             let _ = hintbar.hide();
@@ -1263,7 +1264,7 @@ fn send_game_start_ipc(state: &SharedState, _app: &tauri::AppHandle) {
 fn show_game_controls(app: &tauri::AppHandle, state: &SharedState) {
     let _ = app.emit("initial-loading:finished", ());
     window::set_hud_visible(app, true);
-    show_hintbar_if_enabled(app);
+    show_hintbar_if_enabled(app, state);
     let tutorial_id = state.lock().tutorial_id.clone();
     if let Some(tid) = tutorial_id {
         if let Some(tutorial) = app.get_webview_window("tutorial") { let _ = tutorial.show(); }
@@ -1839,7 +1840,7 @@ pub fn run() {
                 .expect("failed to create hintbar window");
             let _ = hintbar.set_ignore_cursor_events(true);
 
-            // Create the tutorial window directly below the hint bar.
+            // Create the tutorial window at the hint bar's position.
             // Initially hidden; show when starting a new game from a scenario.
             let tutorial_builder = WebviewWindowBuilder::new(
                 app,

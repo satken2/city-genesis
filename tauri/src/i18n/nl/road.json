@@ -15,8 +15,6 @@
     "reassigned": "Verplaatst van {{roads}}.",
     "segmentRemoved": "Deeltraject #{{id}} is van de weg gehaald.",
     "segmentsAdded": "Deeltrajecten toegevoegd: {{n}}.",
-    "memberEditHint": "Klik op een deeltraject om het toe te voegen of te verwijderen / Shift+klik om de deeltrajecten die er rechtdoor op volgen in één keer toe te voegen",
-    "memberEditHintFor": "Deeltrajecten van “{{road}}” bewerken – {{hint}}",
     "memberEditing": "Deeltrajecten bewerken (nu {{n}})",
     "memberEditDone": "Klaar",
     "traceOffer": "Ook de deeltrajecten die rechtdoor volgen ({{n}}) aan deze weg toevoegen?",

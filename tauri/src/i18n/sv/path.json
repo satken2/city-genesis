@@ -161,7 +161,6 @@
       "divisionsSecond": "Indelningar längs sida 2"
     },
     "layoutEmpty": "Det finns inga delsträckor som kan byggas. Ändra området eller inställningarna.",
-    "gridHint": "Lägger ut vägar i ett rutnät. Vänsterklicka på en första och en andra punkt för att bestämma en sida, och sedan på en tredje punkt för att dra ut området i rät vinkel. Området delas jämnt efter antalet indelningar.",
     "shapeError": "Formen innehåller fel",
     "validationMaxSpan": "Avståndet mellan noderna {{start}}–{{end}} är {{distance}} m, vilket överstiger gränsen på {{limit}} m. Lägg till en nod emellan eller korta avståndet.",
     "validationCurve": "Spår {{track}}: kurvradien understiger standardens minimum mellan {{start}} och {{end}} m från start.",
@@ -243,7 +242,6 @@
     "costInfo": "Byggkostnad",
     "costRatioHelp": "Vägar på viadukter, under jord eller i besvärlig terräng kostar mer att bygga.",
     "placedContinue": "Sträckningen är utlagd. Lägg ut nästa.",
-    "stationHouseHint": "Dra stationsbyggnadens linje. Plattformar som linjen korsar hör till den här stationen. Stationshus placeras i linjens båda ändar och förbinds med en gångbro längs linjen. Stationsbyggnader fästs aldrig mot befintliga vägar eller spår (endast fästning mot rutnät gäller).",
     "platformSide": "Plattformens sida",
     "platformSideOutside": "Utsida",
     "platformSideInside": "Insida",

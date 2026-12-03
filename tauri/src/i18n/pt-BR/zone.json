@@ -25,16 +25,6 @@
       "modeHeading": "Forma de seleção",
       "modeBlock": "Quarteirão inteiro",
       "modeRoad": "Por lado da via",
-      "hint": {
-        "create": {
-          "block": "Segure Ctrl e arraste para pintar quarteirões cercados por vias; os quarteirões pintados, com seus lotes, viram um novo bairro. Arraste para mover o mapa e use a roda do mouse para ampliar ou reduzir.",
-          "road": "Segure Ctrl e arraste para pintar um lado da via (metade da pista ou os lotes voltados para ela); esse lado da via, com seus lotes, vira um novo bairro. Arraste para mover o mapa e use a roda do mouse para ampliar ou reduzir."
-        },
-        "expand": {
-          "block": "Passe o mouse sobre um bairro, segure Ctrl e arraste para pintar quarteirões; eles são incorporados ao bairro com seus lotes. Arraste para mover o mapa e use a roda do mouse para ampliar ou reduzir.",
-          "road": "Passe o mouse sobre um bairro, segure Ctrl e arraste para pintar um lado da via (metade da pista ou os lotes voltados para ela); esse lado da via é incorporado ao bairro com seus lotes. Arraste para mover o mapa e use a roda do mouse para ampliar ou reduzir."
-        }
-      },
       "failed": "Não foi possível alterar o bairro."
     }
   }

@@ -10,7 +10,7 @@ import { PATH_STREET, PLAY_MODE_SCENARIO } from "../../constants";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { usePlayMode } from "../../hooks/usePlayMode";
 import { buildablePathMaster, buildCategoryVariants, type PathVariantOption } from "../path/pathBuildCategories";
-import { clearHintbarTextIf, setHintbarText } from "../../utils/hintbar";
+import { useHintbarText } from "../../utils/hintbar";
 import { IPC_EVENT_CAMERA_STATE, sendCameraQueryState, sendSessionReload } from "../../utils/ipc";
 import { FlatTabs, type FlatTab } from "../common/FlatTabs";
 import { CityMapCanvas, type CityMapCanvasHandle } from "../map/CityMapCanvas";
@@ -117,13 +117,7 @@ export function CityDevelopmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     clearMessagesRef.current();
   };
 
-  useEffect(() => {
-    const hint = activeWorkflow.hint;
-    void setHintbarText(hint).catch(console.error);
-    return () => {
-      void clearHintbarTextIf(hint).catch(console.error);
-    };
-  }, [activeWorkflow.hint]);
+  useHintbarText(activeWorkflow.hint);
 
   useEffect(() => setOverlayVersion((version) => version + 1), [activeWorkflow.overlayDraw, activeTab]);
 

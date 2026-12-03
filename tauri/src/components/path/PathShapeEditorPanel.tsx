@@ -58,6 +58,7 @@ import { PathProfileStrip } from "./PathProfileStrip";
 import { RouteProposalControls } from "./RouteProposalControls";
 import { useRouteProposal } from "./useRouteProposal";
 import "./PathShapeEditorPanel.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 /** Click/drag movement threshold (screen px), matching Unity InputHandler. */
 const DRAG_THRESHOLD_PX = 5;
@@ -84,6 +85,7 @@ function cursorForHit(hit: ShapeHit | null): string {
 
 export function PathShapeEditorPanel({ apiBaseUrl }: { apiBaseUrl: string }) {
   const { t } = useTranslation();
+  useHintbarText(t("hint.pathShapeEditor"));
   const mapRef = useRef<CityMapCanvasHandle>(null);
   const statusRef = useRef<HTMLSpanElement | null>(null);
 

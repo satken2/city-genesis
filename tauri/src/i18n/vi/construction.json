@@ -33,8 +33,6 @@
       "roadside": "Đặt dọc đường",
       "frontage": "Mặt tiền",
       "depth": "Chiều sâu",
-      "parcelHint": "Nhấp vào lô đất · Ctrl: cách đặt",
-      "placeHint": "Nhấp chuột trái: cố định vị trí · Ctrl: cách đặt",
       "snapped": "Đang bám theo đường",
       "searching": "Đang tìm đường",
       "sizeHint": "1/2: mặt tiền · 3/4: chiều sâu · Shift: 5m",
@@ -219,7 +217,6 @@
   },
   "prop_placement": {
     "height": "Độ cao so với mặt đất (m)",
-    "hint": "Hãy chọn loại vật trang trí rồi đặt lên địa hình. Kéo chuột giữa để xoay, nhấn PageUp/PageDown để đổi độ cao (giữ Shift để chỉnh từng 1 m).",
     "modeLabel": "Chế độ đặt",
     "modeInstance": "Từng cái",
     "modeScatter": "Theo vùng",

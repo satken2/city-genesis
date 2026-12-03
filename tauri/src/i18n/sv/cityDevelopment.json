@@ -16,7 +16,6 @@
     "splitHint": "Ta med hela kvarter som omges av vägar i området. Vägar parallella med kvarterets långsida dras med ”Vägavstånd” mellan sig, och vägar vinkelräta mot dem med ”Kvarterslängd”.",
     "createParcels": "Skapa tomter",
     "parcelArea": "Tomtyta",
-    "hint": "Håll Ctrl och dra med vänster musknapp för att måla området som ska bebyggas. Dra med vänster musknapp för att flytta kartan och använd hjulet för att zooma.",
     "clear": "Rensa",
     "preview": "Förhandsgranska",
     "previewing": "Beräknar…",
@@ -42,7 +41,6 @@
       "variantAuto": "Automatiskt (som omgivning)",
       "blocks": "Utbyggnadsmängd",
       "blocksUnit": "kvarter",
-      "hint": "Håll Ctrl intryckt och dra för att måla det tillåtna området. Vägar och kvarter växer automatiskt från bästa plats.",
       "noCandidate": "Ingen lämplig plats att bygga ut hittades i det målade området.",
       "previewed": "Kan bygga ut med {{blocks}} kvarter ({{roads}} vägavsnitt, {{parcels}} tomter, ca {{cost}}, {{rejected}} avvisade)",
       "created": "Byggde ut med {{blocks}} kvarter ({{roads}} vägavsnitt, {{parcels}} tomter, {{rejected}} avvisade)"

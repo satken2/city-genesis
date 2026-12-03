@@ -42,6 +42,7 @@ import { placementCorners, subbuildingSize, type SubBuildingPlacement } from "..
 import { APPEARANCE_KEYS, AppearanceSliders, type Appearance } from "./AppearanceSliders";
 import { BuildingColorPickers } from "./BuildingColorPickers";
 import "./BuildingAppearancePanel.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 /** Canvas drag state. */
 type DragState =
@@ -107,6 +108,7 @@ function hitTestPlacement(
 
 export function BuildingAppearancePanel({ apiBaseUrl, initialEntityId, onClose }: BuildingAppearancePanelProps) {
   const { t } = useTranslation();
+  useHintbarText(t("hint.buildingAppearance"));
   const masterData = useMasterData();
 
   const agentId = useMemo(() => parseInt(initialEntityId, 10), [initialEntityId]);

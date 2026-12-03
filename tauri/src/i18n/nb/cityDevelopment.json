@@ -16,7 +16,6 @@
     "splitHint": "Ta med hele kvartaler som er omgitt av veier. Veier parallelt med kvartalets lange side legges med «Veiavstand» mellom seg, og tverrgående veier med «Kvartalslengde».",
     "createParcels": "Opprett parseller",
     "parcelArea": "Parsellareal",
-    "hint": "Hold Ctrl og dra med venstre museknapp for å male området som skal utvikles. Dra med venstre museknapp for å flytte kartet, og bruk musehjulet for å zoome.",
     "clear": "Tøm",
     "preview": "Forhåndsvis",
     "previewing": "Beregner …",
@@ -42,7 +41,6 @@
       "variantAuto": "Automatisk (som omgivelser)",
       "blocks": "Utvidelsesmengde",
       "blocksUnit": "kvartaler",
-      "hint": "Hold Ctrl og dra for å male tillatt område. Veier og kvartaler utvides automatisk fra beste punkt.",
       "noCandidate": "Fant ingen egnet plass å utvide i det malte området.",
       "previewed": "Kan utvide med {{blocks}} kvartaler ({{roads}} veistrekninger, {{parcels}} tomter, ca. {{cost}}, {{rejected}} avvist)",
       "created": "Utvidet med {{blocks}} kvartaler ({{roads}} veistrekninger, {{parcels}} tomter, {{rejected}} avvist)"

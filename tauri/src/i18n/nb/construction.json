@@ -33,8 +33,6 @@
       "roadside": "Langs vei",
       "frontage": "Fasadebredde",
       "depth": "Dybde",
-      "parcelHint": "Klikk på en parsell · Ctrl Plasseringsmåte",
-      "placeHint": "Venstreklikk Lås posisjon · Ctrl Plasseringsmåte",
       "snapped": "Festet til vei",
       "searching": "Leter etter vei",
       "sizeHint": "1/2 Fasadebredde · 3/4 Dybde · Shift 5 m",
@@ -219,7 +217,6 @@
   },
   "prop_placement": {
     "height": "Høyde over bakken (m)",
-    "hint": "Velg en type dekorobjekt og plasser det i terrenget. Dra med midtre museknapp for å rotere, og bruk PageUp/PageDown for å endre høyden (Shift for trinn på 1 m).",
     "modeLabel": "Plasseringsmodus",
     "modeInstance": "Enkeltvis",
     "modeScatter": "Område",

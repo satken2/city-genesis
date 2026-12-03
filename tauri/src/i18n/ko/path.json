@@ -161,7 +161,6 @@
       "divisionsSecond": "2변 분할 수"
     },
     "layoutEmpty": "건설할 수 있는 구간이 없습니다. 범위나 설정을 바꾸세요.",
-    "gridHint": "도로를 바둑판 모양으로 부설합니다. 왼쪽 클릭으로 첫 번째와 두 번째 점을 찍어 한 변을 정하고, 세 번째 점으로 직각 방향으로 범위를 넓힙니다. 범위는 분할 수에 맞춰 균등하게 나뉩니다.",
     "shapeError": "형상에 오류가 있습니다.",
     "validationMaxSpan": "노드 {{start}}–{{end}} 사이 거리 {{distance}}m가 제한 {{limit}}m를 초과합니다. 중간 노드를 추가하거나 거리를 줄이세요.",
     "validationCurve": "선로 {{track}}: 시작점에서 {{start}}~{{end}}m 구간의 곡선 반경이 최소값보다 작습니다.",
@@ -243,7 +242,6 @@
     "costInfo": "건설 비용",
     "costRatioHelp": "고가 도로나 지하 도로, 또는 복잡한 지형 위에 도로를 건설하면 건설 비용이 올라갑니다.",
     "placedContinue": "경로를 배치했습니다. 다음 경로를 배치하세요.",
-    "stationHouseHint": "역사 선을 부설합니다. 선과 교차한 승강장이 이 역사의 역에 소속됩니다. 선의 양 끝에 역사 건물이 놓이고, 선을 따라 연결 다리가 놓입니다. 역사는 기존 도로·선로에 흡착되지 않습니다(그리드 흡착만 적용).",
     "platformSide": "승강장 설치 측",
     "platformSideOutside": "바깥쪽",
     "platformSideInside": "안쪽",

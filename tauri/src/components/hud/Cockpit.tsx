@@ -66,7 +66,7 @@ import {
 import { clearFollowedCitizen, listenFollowState } from "../../utils/citizenTracking";
 import { showNotification } from "../../utils/notification";
 import { useMasterData } from "../../contexts/MasterDataContext";
-import { setHintbarText } from "../../utils/hintbar";
+import { useHintbarText } from "../../utils/hintbar";
 import { formatEpochDate } from "../../utils/date";
 import { resolveIntlLocale } from "../../utils/locale";
 import { BgmManager } from "../../utils/bgm";
@@ -269,7 +269,6 @@ export function Cockpit() {
           if (mode !== null) {
             await sendChangeState("STATE_NORMAL", undefined, "cockpit");
             await setHudMode(null);
-            await setHintbarText("");
           }
           await openDriveMode(t("drive", { returnObjects: true }) as Record<string, string>);
         })().catch(console.error);
@@ -335,12 +334,14 @@ export function Cockpit() {
         next && scenarioMode ? { instant_remove: true } : undefined,
         "bulldozer",
       );
-      await setHintbarText(next ? t(scenarioMode ? "hint.bulldozerInstant" : "hint.bulldozer") : "");
       await setHudMode(next ? "bulldozer" : null);
     } catch (error) {
       console.error("failed to toggle bulldozer mode", error);
     }
-  }, [mode, t, scenarioMode]);
+  }, [mode, scenarioMode]);
+
+  // 編集ウィンドウを開くと Rust がモードを解除するので、案内はモードから決める。
+  useHintbarText(mode === "bulldozer" ? t(scenarioMode ? "hint.bulldozerInstant" : "hint.bulldozer") : "");
 
   const handleToolClick = useCallback(
     async (icon: HudIconDef) => {

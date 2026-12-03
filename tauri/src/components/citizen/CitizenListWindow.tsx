@@ -36,6 +36,7 @@ import { CameraIcon, RemoveIcon, TrackIcon } from "./CitizenTrackingIcons";
 import "../agent/AgentDetailPanel.css";
 import "../agent/AgentOperationPanel.css";
 import "./CitizenListWindow.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 /** Window type, also used as the sender label for IPC to Unity. */
 const WINDOW_TYPE = "citizen_list";
@@ -53,6 +54,7 @@ function parseAge(value: string): number | null {
 
 export function CitizenListWindow({ apiBaseUrl }: CitizenListWindowProps) {
   const { t } = useTranslation();
+  useHintbarText(t("hint.citizenList"));
   const [tab, setTab] = useState<Tab>("search");
   const followed = useFollowedCitizen();
 

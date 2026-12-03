@@ -6,7 +6,7 @@
  * advances when satisfied.
  *
  * - Simple hint-bar-like display without a title bar or close button.
- * - Fixed at top center below the hint bar.
+ * - Fixed at top center where the hint bar is; the hint bar stays hidden during the tutorial.
  * - Text and buttons only, no images.
  * - Progress persists in localStorage per save ID.
  * - No Quit button; players can exit/save through the system tray.

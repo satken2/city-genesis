@@ -161,7 +161,6 @@
       "divisionsSecond": "Inddelinger langs side 2"
     },
     "layoutEmpty": "Der kan ikke bygges nogen strækninger. Skift område eller indstillinger.",
-    "gridHint": "Anlæg veje i et gitter. Venstreklik for at sætte første og andet punkt og dermed én side, og sæt så et tredje punkt for at udvide området vinkelret. Området deles ligeligt efter antallet af inddelinger.",
     "shapeError": "Formen indeholder fejl",
     "validationMaxSpan": "Afstanden mellem knudepunkt {{start}}–{{end}} er {{distance}} m og overskrider grænsen på {{limit}} m. Tilføj et knudepunkt undervejs, eller gør afstanden kortere.",
     "validationCurve": "Spor {{track}}: Kurveradius er under minimum fra {{start}} til {{end}} m fra starten.",
@@ -243,7 +242,6 @@
     "costInfo": "Byggeomkostning",
     "costRatioHelp": "Veje på viadukter, under jorden eller i vanskeligt terræn koster mere at bygge.",
     "placedContinue": "Tracéet er placeret. Placer det næste.",
-    "stationHouseHint": "Træk stationsbygningens linje. Perroner, som linjen krydser, hører til denne station. Der placeres bygninger i begge ender af linjen, forbundet af en gangbro langs linjen. Stationsbygninger fastgøres aldrig til eksisterende veje eller spor (kun fastgørelse til gitteret virker).",
     "platformSide": "Perronside",
     "platformSideOutside": "Udvendig",
     "platformSideInside": "Indvendig",

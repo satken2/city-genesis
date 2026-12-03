@@ -161,7 +161,6 @@
       "divisionsSecond": "Verdeling langs zijde 2"
     },
     "layoutEmpty": "Er kunnen geen deeltrajecten worden aangelegd. Wijzig het gebied of de instellingen.",
-    "gridHint": "Leg wegen aan in een raster. Klik links op een eerste en tweede punt om één zijde te bepalen en daarna op een derde punt om het gebied haaks uit te breiden. Het gebied wordt gelijk verdeeld volgens de opgegeven aantallen.",
     "shapeError": "De vorm bevat fouten.",
     "validationMaxSpan": "De afstand tussen knooppunt {{start}}–{{end}} is {{distance}} m en overschrijdt de grens van {{limit}} m. Voeg een tussenliggend knooppunt toe of verkort de afstand.",
     "validationCurve": "Spoor {{track}}: de boogstraal is kleiner dan het minimum van {{start}} tot {{end}} m vanaf het begin.",
@@ -243,7 +242,6 @@
     "costInfo": "Bouwkosten",
     "costRatioHelp": "Wegen op viaducten, ondergronds of over moeilijk terrein zijn duurder om aan te leggen.",
     "placedContinue": "Tracé geplaatst. Plaats het volgende tracé.",
-    "stationHouseHint": "Trek de lijn van het stationsgebouw. Perrons die de lijn kruist, horen bij het station van dit gebouw. Aan beide uiteinden van de lijn komen stationsgebouwen, verbonden door een loopbrug langs de lijn. Stationsgebouwen klikken nooit vast aan bestaande wegen of sporen (alleen vastklikken aan het raster werkt).",
     "platformSide": "Kant van het perron",
     "platformSideOutside": "Buitenkant",
     "platformSideInside": "Binnenkant",

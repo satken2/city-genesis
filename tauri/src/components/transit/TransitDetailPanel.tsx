@@ -52,6 +52,7 @@ import "../agent/AgentDetailPanel.css";
 // Operation status badges (.transit-badge) are shared with the public transport window list.
 import "./TransitManagementWindow.css";
 import "./TransitDetailPanel.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 type TransitSegment = {
   path_id: number;
@@ -156,6 +157,7 @@ export function TransitDetailPanel({
   initialEntityId,
 }: TransitDetailPanelProps) {
   const { t, i18n } = useTranslation();
+  useHintbarText(t("hint.transitDetail"));
   const currencyUnit = useCurrencyUnit();
   const locale = resolveIntlLocale(i18n.language);
   const masterData = useMasterData();

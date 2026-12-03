@@ -15,8 +15,6 @@
     "reassigned": "Flyttad från {{roads}}.",
     "segmentRemoved": "Delsträcka #{{id}} togs bort från vägen.",
     "segmentsAdded": "Tillagda delsträckor: {{n}}.",
-    "memberEditHint": "Klicka på en delsträcka för att lägga till eller ta bort den / Skift+klicka för att lägga till delsträckorna som fortsätter rakt fram från den",
-    "memberEditHintFor": "Redigerar delsträckor för ”{{road}}” – {{hint}}",
     "memberEditing": "Redigerar delsträckor (just nu {{n}})",
     "memberEditDone": "Klar",
     "traceOffer": "Vill du lägga till delsträckorna som fortsätter rakt fram ({{n}}) till samma väg?",

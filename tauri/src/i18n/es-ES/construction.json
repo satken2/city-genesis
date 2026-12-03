@@ -33,8 +33,6 @@
       "roadside": "Junto a la carretera",
       "frontage": "Frente",
       "depth": "Fondo",
-      "parcelHint": "Clic en parcela · Ctrl Modo de colocación",
-      "placeHint": "Clic izquierdo Fijar posición · Ctrl Modo",
       "snapped": "Ajustado a la carretera",
       "searching": "Buscando una carretera",
       "sizeHint": "1/2 Frente · 3/4 Fondo · Shift 5m",
@@ -219,7 +217,6 @@
   },
   "prop_placement": {
     "height": "Altura sobre el suelo (m)",
-    "hint": "Elige el tipo de elemento decorativo y colócalo en el terreno. Arrastra con el botón central para rotar y usa PageUp/PageDown para cambiar la altura (Shift para pasos de 1 m).",
     "modeLabel": "Modo de colocación",
     "modeInstance": "Individual",
     "modeScatter": "Por área",

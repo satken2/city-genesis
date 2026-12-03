@@ -161,7 +161,6 @@
       "divisionsSecond": "Số phần chia theo cạnh 2"
     },
     "layoutEmpty": "Không có đoạn nào có thể xây. Hãy thay đổi phạm vi hoặc thiết lập.",
-    "gridHint": "Xây đường theo dạng bàn cờ. Nhấp chuột trái đặt điểm thứ nhất và thứ hai để xác định một cạnh, rồi đặt điểm thứ ba để mở rộng vuông góc và xác định phạm vi. Phạm vi được chia đều theo số phần chia.",
     "shapeError": "Hình dạng có lỗi",
     "validationMaxSpan": "Khoảng cách giữa nút {{start}}–{{end}} là {{distance}} m, vượt giới hạn {{limit}} m. Hãy thêm nút ở giữa hoặc rút ngắn khoảng cách.",
     "validationCurve": "Đường ray {{track}}: bán kính cong từ {{start}} đến {{end}} m tính từ điểm đầu nhỏ hơn mức tối thiểu của quy cách.",
@@ -243,7 +242,6 @@
     "costInfo": "Chi phí xây dựng",
     "costRatioHelp": "Xây đường trên cao, dưới lòng đất hoặc trên địa hình phức tạp sẽ làm tăng chi phí xây dựng.",
     "placedContinue": "Đã đặt đường dẫn. Hãy đặt đường dẫn tiếp theo.",
-    "stationHouseHint": "Vẽ đường nhà ga. Các sân ga cắt qua đường này sẽ thuộc nhà ga này. Hai đầu đường sẽ đặt tòa nhà ga, nối với nhau bằng cầu vượt dọc theo đường. Nhà ga không bám vào đường hay đường ray hiện có (chỉ bám lưới).",
     "platformSide": "Phía đặt sân ga",
     "platformSideOutside": "Bên ngoài",
     "platformSideInside": "Bên trong",

@@ -31,6 +31,7 @@ import { ZoneListTab } from "./tabs/ZoneListTab";
 import { DebugAgentSpawnTab } from "./tabs/DebugAgentSpawnTab";
 import { DebugBuildingSpawnTab } from "./tabs/DebugBuildingSpawnTab";
 import "./CityStatisticsWindow.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 type TabDef = {
   id: string;
@@ -288,6 +289,7 @@ export function CityStatisticsWindow({ apiBaseUrl, initialTab, initialSubTab }: 
   apiBaseUrl: string; initialTab?: string; initialSubTab?: string;
 }) {
   const { t } = useTranslation();
+  useHintbarText(t("hint.cityStatistics"));
   // 再表示時は App の open_seq で再マウントされ、渡された通常タブから開き直す。
   const [activeTab, setActiveTab] = useState(() => TABS.find(tab => tab.id === initialTab)?.id ?? TABS[0].id);
 

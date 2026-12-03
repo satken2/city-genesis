@@ -161,7 +161,6 @@
       "divisionsSecond": "2. kenardaki bölme sayısı"
     },
     "layoutEmpty": "Oluşturulabilecek kesim yok. Alanı veya ayarları değiştirin.",
-    "gridHint": "Yolları ızgara biçiminde döşer. Sol tıklayarak 1. ve 2. noktayı yerleştirip bir kenarı belirleyin, ardından 3. noktayla dik açıda genişleterek alanı belirleyin. Alan, bölme sayılarına göre eşit parçalara ayrılır.",
     "shapeError": "Şekilde hatalar var.",
     "validationMaxSpan": "{{start}}–{{end}} düğümleri arasındaki mesafe ({{distance}} m), {{limit}} m üst sınırını aşıyor. Araya bir düğüm ekleyin veya mesafeyi kısaltın.",
     "validationCurve": "Hat {{track}}: Başlangıçtan itibaren {{start}}–{{end}} m arasındaki viraj yarıçapı standardın alt sınırının altında.",
@@ -243,7 +242,6 @@
     "costInfo": "İnşaat maliyeti",
     "costRatioHelp": "Viyadük üzerinde, yeraltında veya engebeli arazide yol yapmak inşaat maliyetini artırır.",
     "placedContinue": "Güzergâh yerleştirildi. Sonraki güzergâhı yerleştirin.",
-    "stationHouseHint": "İstasyon binasının çizgisini döşeyin. Çizgiyle kesişen peronlar bu istasyon binasının istasyonuna ait olur. Çizginin iki ucuna bina yerleştirilir ve çizgi boyunca bir üst geçit kurulur. İstasyon binaları mevcut yol ve hatlara yapışmaz (yalnızca ızgaraya yapışma geçerlidir).",
     "platformSide": "Peron tarafı",
     "platformSideOutside": "Dış",
     "platformSideInside": "İç",

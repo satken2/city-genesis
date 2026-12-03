@@ -15,8 +15,6 @@
     "reassigned": "Áthelyezve innen: {{roads}}.",
     "segmentRemoved": "Szakasz eltávolítva az útról: #{{id}}.",
     "segmentsAdded": "Hozzáadott szakaszok: {{n}}.",
-    "memberEditHint": "Kattints egy szakaszra a hozzáadásához vagy eltávolításához / Shift+kattintás: az onnan egyenesen továbbvezető szakaszok hozzáadása",
-    "memberEditHintFor": "„{{road}}” szakaszainak szerkesztése – {{hint}}",
     "memberEditing": "Szakaszok szerkesztése (jelenleg {{n}})",
     "memberEditDone": "Kész",
     "traceOffer": "Az egyenesen továbbvezető szakaszokat ({{n}}) is ehhez az úthoz adod?",

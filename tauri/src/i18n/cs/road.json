@@ -15,8 +15,6 @@
     "reassigned": "Přeřazeno ze silnice: {{roads}}.",
     "segmentRemoved": "Úsek #{{id}} byl ze silnice odebrán.",
     "segmentsAdded": "Přidané úseky: {{n}}.",
-    "memberEditHint": "Kliknutím úsek přidáte nebo odeberete / Shift+klik přidá i úseky navazující v přímém směru",
-    "memberEditHintFor": "Úpravy úseků silnice „{{road}}“ – {{hint}}",
     "memberEditing": "Úpravy úseků (aktuálně: {{n}})",
     "memberEditDone": "Hotovo",
     "traceOffer": "Přidat k této silnici i úseky navazující v přímém směru ({{n}})?",

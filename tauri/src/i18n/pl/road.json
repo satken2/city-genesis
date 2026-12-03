@@ -15,8 +15,6 @@
     "reassigned": "Przeniesiono z: {{roads}}.",
     "segmentRemoved": "Odłączono odcinek #{{id}} od drogi.",
     "segmentsAdded": "Dodane odcinki: {{n}}.",
-    "memberEditHint": "Kliknij odcinek, aby go dodać lub usunąć / Shift+kliknięcie: dodaj odcinki biegnące od niego na wprost",
-    "memberEditHintFor": "Edycja odcinków drogi „{{road}}” — {{hint}}",
     "memberEditing": "Edycja odcinków (obecnie: {{n}})",
     "memberEditDone": "Gotowe",
     "traceOffer": "Dodać do tej drogi także odcinki biegnące dalej na wprost ({{n}})?",

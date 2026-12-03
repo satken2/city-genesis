@@ -18,7 +18,7 @@ import { describeError } from "../../utils/errors";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useTranslation } from "react-i18next";
-import { setHintbarText } from "../../utils/hintbar";
+import { useHintbarText } from "../../utils/hintbar";
 import {
   sendChangeState,
   sendEditParcelUpdatePreview,
@@ -282,22 +282,7 @@ export function ParcelCreationPanel({ apiBaseUrl }: ParcelCreationPanelProps) {
     });
   }, []);
 
-  /* ---- Hint bar display ---- */
-
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      await setHintbarText(t("hint.parcelCreation"));
-    })().catch((err) => {
-      if (!cancelled) {
-        console.error("[ParcelCreation] setHintbarText failed:", err);
-      }
-    });
-    return () => {
-      cancelled = true;
-      void setHintbarText("");
-    };
-  }, [t]);
+  useHintbarText(t("hint.parcelCreation"));
 
   /* ---- Forward preview ---- */
 

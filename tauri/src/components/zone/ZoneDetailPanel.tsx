@@ -27,6 +27,7 @@ import { SpaceAmountChart } from "../common/SpaceAmountChart";
 import { RestrictionFields, type RestrictionValues } from "../parcel/RestrictionFields";
 import zoneIcon from "../../assets/images/zone.png";
 import "./ZoneDetailPanel.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 type ZoneDetailPanelProps = {
   apiBaseUrl: string;
@@ -40,6 +41,7 @@ export function ZoneDetailPanel({
   initialEntityId,
 }: ZoneDetailPanelProps) {
   const { t } = useTranslation();
+  useHintbarText(t("hint.zoneDetail"));
   const master = useMasterData();
   const scenarioMode = usePlayMode(apiBaseUrl) === PLAY_MODE_SCENARIO;
 

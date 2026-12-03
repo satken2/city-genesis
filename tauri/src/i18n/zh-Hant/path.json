@@ -161,7 +161,6 @@
       "divisionsSecond": "第2邊分割數"
     },
     "layoutEmpty": "沒有可以建造的路段。請調整範圍或設定。",
-    "gridHint": "以棋盤式鋪設道路。按左鍵點選第1點和第2點決定一條邊，再點選第3點沿直角方向擴展範圍。範圍會依分割數等分。",
     "shapeError": "形狀存在錯誤",
     "validationMaxSpan": "節點{{start}}–{{end}}之間的距離為{{distance}}m，超過{{limit}}m的上限。請新增中間節點或縮短距離。",
     "validationCurve": "軌道{{track}}：距起點{{start}}～{{end}}m處的曲線半徑小於規定下限。",
@@ -243,7 +242,6 @@
     "costInfo": "建設費用",
     "costRatioHelp": "建造高架道路、地下道路，或在複雜地形上建造道路，會提高建設成本。",
     "placedContinue": "已配置路徑。請配置下一條路徑。",
-    "stationHouseHint": "鋪設站房路線。與此路線相交的月台將歸屬於此站房所在的車站。路線兩端會放置站房建築，並沿線架設連接橋。站房不會吸附至既有的道路或軌道（僅網格吸附有效）。",
     "platformSide": "月台設置側",
     "platformSideOutside": "外側",
     "platformSideInside": "內側",

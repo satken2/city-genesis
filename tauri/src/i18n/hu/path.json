@@ -161,7 +161,6 @@
       "divisionsSecond": "Osztások száma a 2. oldalon"
     },
     "layoutEmpty": "Nincs építhető szakasz. Módosítsd a területet vagy a beállításokat.",
-    "gridHint": "Sakktábla-elrendezésű úthálózat építése. Bal kattintással tedd le az első és a második pontot – ez adja az egyik oldalt –, majd a harmadik ponttal derékszögben feszítsd ki a területet. A terület az osztások számának megfelelően egyenlő részekre oszlik.",
     "shapeError": "Az alak hibás.",
     "validationMaxSpan": "A csomópontok közötti távolság ({{start}}–{{end}}) {{distance}} m, ami több a megengedett {{limit}} m-nél. Illessz be közbülső csomópontot, vagy rövidítsd a távolságot.",
     "validationCurve": "Vágány {{track}}: a kezdőponttól {{start}}–{{end}} m között az ívsugár kisebb a szabvány szerinti minimumnál.",
@@ -243,7 +242,6 @@
     "costInfo": "Építési költség",
     "costRatioHelp": "Felüljárón vagy a föld alatt, illetve tagolt terepen épített út építési költsége magasabb.",
     "placedContinue": "A nyomvonal elkészült. Helyezd el a következőt.",
-    "stationHouseHint": "Állomásépület-vonal húzása. A vonal által keresztezett peronok ehhez az állomáshoz tartoznak. A vonal két végére állomásépület kerül, közöttük a vonal mentén gyalogos felüljáró épül. Az állomásépület nem illeszkedik meglévő utakhoz vagy vágányokhoz (csak a rácshoz igazítás működik).",
     "platformSide": "Peron oldala",
     "platformSideOutside": "Külső",
     "platformSideInside": "Belső",

@@ -161,7 +161,6 @@
       "divisionsSecond": "Suddivisioni sul lato 2"
     },
     "layoutEmpty": "Non ci sono tratte realizzabili. Modifica l'area o le impostazioni.",
-    "gridHint": "Posa strade a griglia. Con il clic sinistro posiziona il primo e il secondo punto per definire un lato, poi il terzo punto per estendere l'area ad angolo retto. L'area viene suddivisa in parti uguali in base al numero di suddivisioni.",
     "shapeError": "La forma contiene errori.",
     "validationMaxSpan": "La distanza tra i nodi {{start}}–{{end}} è di {{distance}} m e supera il limite di {{limit}} m. Aggiungi un nodo intermedio o riduci la distanza.",
     "validationCurve": "Binario {{track}}: tra {{start}} e {{end}} m dall'inizio il raggio di curvatura è inferiore al minimo dello standard.",
@@ -243,7 +242,6 @@
     "costInfo": "Costo di costruzione",
     "costRatioHelp": "Costruire strade in viadotto, in sotterraneo o su terreni complessi aumenta il costo di costruzione.",
     "placedContinue": "Tracciato posato. Posa il tracciato successivo.",
-    "stationHouseHint": "Traccia la linea del fabbricato di stazione. Le banchine attraversate dalla linea appartengono alla stazione di questo fabbricato. Alle due estremità della linea vengono collocati gli edifici della stazione, collegati da una passerella lungo la linea. I fabbricati di stazione non si agganciano a strade o binari esistenti (funziona solo l'aggancio alla griglia).",
     "platformSide": "Lato banchina",
     "platformSideOutside": "Esterno",
     "platformSideInside": "Interno",

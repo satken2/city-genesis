@@ -33,7 +33,7 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import { ConstructionInfoCard } from "../common/ConstructionInfoCard";
 import { NumberStepper } from "../common/NumberStepper";
 import { buildApiUrl, fetchApi } from "../../utils/api";
-import { setHintbarText } from "../../utils/hintbar";
+import { useHintbarText } from "../../utils/hintbar";
 import { showNotification } from "../../utils/notification";
 import { constructionFundsShortfall } from "../../utils/constructionFunding";
 import { GRADING_HEIGHT_OFFSET_LIMIT, GRADING_MAX_AREA } from "../../constants";
@@ -91,14 +91,7 @@ export function GradingPanel({ apiBaseUrl, onClose }: GradingPanelProps) {
     });
   }, []);
 
-  useEffect(() => {
-    setHintbarText(t("hint.grading")).catch((err) => {
-      console.error("[GradingPanel] setHintbarText failed:", err);
-    });
-    return () => {
-      void setHintbarText("");
-    };
-  }, [t]);
+  useHintbarText(t("hint.grading"));
 
   useEffect(() => {
     let unlisten: (() => void) | undefined;

@@ -161,7 +161,6 @@
       "divisionsSecond": "Divisões no 2º lado"
     },
     "layoutEmpty": "Não há trechos que possam ser construídos. Altere a área ou as configurações.",
-    "gridHint": "Constrói vias em quadriculado. Clique com o botão esquerdo no 1º e no 2º ponto para definir um lado e, com o 3º ponto, estenda em ângulo reto para definir a área. A área é dividida igualmente conforme o número de divisões.",
     "shapeError": "O formato contém erros.",
     "validationMaxSpan": "A distância de {{distance}} m entre os nós {{start}}–{{end}} excede o limite de {{limit}} m. Adicione um nó intermediário ou reduza a distância.",
     "validationCurve": "Via férrea {{track}}: entre {{start}} e {{end}} m a partir do início, o raio de curva está abaixo do mínimo da norma.",
@@ -243,7 +242,6 @@
     "costInfo": "Custo de construção",
     "costRatioHelp": "Construir vias elevadas ou subterrâneas, ou sobre terreno acidentado, aumenta o custo de construção.",
     "placedContinue": "Via implantada. Implante a próxima via.",
-    "stationHouseHint": "Trace a linha do edifício da estação. As plataformas cruzadas pela linha passam a pertencer à estação deste edifício. Nas duas pontas da linha ficam os prédios da estação, ligados por uma passarela ao longo da linha. O edifício da estação não se encaixa em vias nem em vias férreas existentes (apenas o encaixe na grade funciona).",
     "platformSide": "Lado da plataforma",
     "platformSideOutside": "Externo",
     "platformSideInside": "Interno",

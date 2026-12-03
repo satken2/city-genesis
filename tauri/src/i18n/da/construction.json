@@ -33,8 +33,6 @@
       "roadside": "Placering langs vej",
       "frontage": "Facadebredde",
       "depth": "Dybde",
-      "parcelHint": "Klik på en parcel · Ctrl Placeringsmåde",
-      "placeHint": "Venstreklik Lås position · Ctrl Placeringsmåde",
       "snapped": "Fastgjort til vej",
       "searching": "Søger efter en vej",
       "sizeHint": "1/2 Facadebredde · 3/4 Dybde · Shift 5 m",
@@ -219,7 +217,6 @@
   },
   "prop_placement": {
     "height": "Højde over jorden (m)",
-    "hint": "Vælg en type dekorationsobjekt, og placer det på terrænet. Træk med midterknappen for at rotere, og brug PageUp/PageDown til at ændre højden (Shift for trin på 1 m).",
     "modeLabel": "Placeringstilstand",
     "modeInstance": "Enkeltvis",
     "modeScatter": "Område",

@@ -15,8 +15,6 @@
     "reassigned": "Flyttet fra {{roads}}.",
     "segmentRemoved": "Delstrekning #{{id}} er fjernet fra veien.",
     "segmentsAdded": "Delstrekninger lagt til: {{n}}.",
-    "memberEditHint": "Klikk på en delstrekning for å legge til eller fjerne den / Shift+klikk for å legge til alle delstrekningene som fortsetter rett frem fra den",
-    "memberEditHintFor": "Redigerer delstrekningene til «{{road}}» – {{hint}}",
     "memberEditing": "Redigerer delstrekninger (nå: {{n}})",
     "memberEditDone": "Ferdig",
     "traceOffer": "Vil du også legge delstrekningene som fortsetter rett frem ({{n}}), til denne veien?",

@@ -25,16 +25,6 @@
       "modeHeading": "Cara menentukan area",
       "modeBlock": "Per blok",
       "modeRoad": "Per sisi jalan",
-      "hint": {
-        "create": {
-          "block": "Tahan Ctrl sambil menyeret untuk mewarnai blok yang dikelilingi jalan; blok yang diwarnai beserta kavling di dalamnya akan menjadi distrik baru. Seret untuk menggeser peta, gunakan roda mouse untuk memperbesar atau memperkecil.",
-          "road": "Tahan Ctrl sambil menyeret untuk mewarnai satu sisi jalan (separuh badan jalan, atau kavling yang menghadap ke sana); jalan di sisi tersebut beserta kavlingnya akan menjadi distrik baru. Seret untuk menggeser peta, gunakan roda mouse untuk memperbesar atau memperkecil."
-        },
-        "expand": {
-          "block": "Arahkan kursor ke distrik, lalu tahan Ctrl sambil menyeret untuk mewarnai blok; blok tersebut beserta kavling di dalamnya akan dimasukkan ke distrik itu. Seret untuk menggeser peta, gunakan roda mouse untuk memperbesar atau memperkecil.",
-          "road": "Arahkan kursor ke distrik, lalu tahan Ctrl sambil menyeret untuk mewarnai satu sisi jalan (separuh badan jalan, atau kavling yang menghadap ke sana); jalan di sisi tersebut beserta kavlingnya akan dimasukkan ke distrik itu. Seret untuk menggeser peta, gunakan roda mouse untuk memperbesar atau memperkecil."
-        }
-      },
       "failed": "Distrik tidak dapat diubah."
     }
   }

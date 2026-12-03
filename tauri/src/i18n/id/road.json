@@ -15,8 +15,6 @@
     "reassigned": "Dipindahkan dari {{roads}}.",
     "segmentRemoved": "Segmen #{{id}} telah dikeluarkan dari jalan.",
     "segmentsAdded": "{{n}} segmen telah ditambahkan.",
-    "memberEditHint": "Klik segmen untuk menambah atau mengeluarkannya / Shift+klik untuk menambahkan sekaligus segmen yang berlanjut lurus dari segmen itu",
-    "memberEditHintFor": "Mengedit segmen “{{road}}” — {{hint}}",
     "memberEditing": "Mengedit segmen (saat ini {{n}} segmen)",
     "memberEditDone": "Selesai",
     "traceOffer": "Jadikan juga {{n}} segmen yang berlanjut lurus sebagai bagian dari jalan yang sama?",

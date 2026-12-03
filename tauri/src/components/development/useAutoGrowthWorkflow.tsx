@@ -308,7 +308,7 @@ export function useAutoGrowthWorkflow({
   return {
     settings,
     running,
-    hint: t("cityDevelopment.autoGrowth.hint"),
+    hint: t("hint.cityDevelopmentAutoGrowth"),
     canPreview,
     canCreate,
     preview: runPreview,

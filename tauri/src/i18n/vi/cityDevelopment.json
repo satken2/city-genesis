@@ -16,7 +16,6 @@
     "splitHint": "Hãy đưa toàn bộ ô phố được bao quanh bởi đường vào phạm vi. Đường song song với cạnh dài của ô phố được vẽ cách nhau theo “Khoảng cách đường”, còn đường vuông góc được vẽ cách nhau theo “Chiều dài ô phố”.",
     "createParcels": "Tạo lô đất",
     "parcelArea": "Diện tích lô đất",
-    "hint": "Giữ Ctrl và kéo chuột trái để tô phạm vi cần phát triển. Kéo chuột trái để di chuyển bản đồ, cuộn chuột để phóng to/thu nhỏ.",
     "clear": "Xóa",
     "preview": "Xem trước",
     "previewing": "Đang tính toán…",
@@ -42,7 +41,6 @@
       "variantAuto": "Tự động (theo xung quanh)",
       "blocks": "Quy mô mở rộng",
       "blocksUnit": "khối",
-      "hint": "Giữ Ctrl và kéo để tô vùng cho phép mở rộng. Đường và khối phố sẽ tự động phát triển từ vị trí tối ưu bên trong.",
       "noCandidate": "Không tìm thấy vị trí phù hợp để mở rộng trong vùng đã tô.",
       "previewed": "Có thể mở rộng {{blocks}} khối ({{roads}} đoạn đường, {{parcels}} lô đất, ước tính {{cost}}, bỏ qua {{rejected}})",
       "created": "Đã mở rộng {{blocks}} khối ({{roads}} đoạn đường, {{parcels}} lô đất, bỏ qua {{rejected}})"

@@ -33,8 +33,6 @@
       "roadside": "Sijoitus tien varteen",
       "frontage": "Katurintama",
       "depth": "Syvyys",
-      "parcelHint": "Napsauta tonttia · Ctrl sijoitustapa",
-      "placeHint": "Vasen napsautus lukitse sijainti · Ctrl sijoitustapa",
       "snapped": "Kiinnitetty tiehen",
       "searching": "Etsitään tietä",
       "sizeHint": "1/2 katurintama · 3/4 syvyys · Shift 5 m",
@@ -219,7 +217,6 @@
   },
   "prop_placement": {
     "height": "Korkeus maasta (m)",
-    "hint": "Valitse koriste-esineen tyyppi ja sijoita se maastoon. Kierrä vetämällä hiiren keskipainikkeella ja muuta korkeutta PageUp/PageDown-näppäimillä (Shift: 1 m:n askel).",
     "modeLabel": "Sijoitustila",
     "modeInstance": "Yksittäin",
     "modeScatter": "Alueelle",

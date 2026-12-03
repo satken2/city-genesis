@@ -34,6 +34,7 @@ import {
   type FootprintState,
 } from "./buildingFootprint";
 import "./BuildingFootprintEditorPanel.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 /** Click/drag movement threshold (screen px), matching Unity InputHandler. */
 const DRAG_THRESHOLD_PX = 5;
@@ -93,6 +94,7 @@ function sendCommand(command: FootprintCommand) {
 
 export function BuildingFootprintEditorPanel({ apiBaseUrl }: { apiBaseUrl: string }) {
   const { t } = useTranslation();
+  useHintbarText(t("hint.buildingFootprintEditor"));
   const [state, setState] = useState<FootprintState>(null);
   const [initialBounds, setInitialBounds] = useState<CityMapBounds | null>(null);
   const [overlayVersion, setOverlayVersion] = useState(0);

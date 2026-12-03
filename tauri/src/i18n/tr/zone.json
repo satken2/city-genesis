@@ -25,16 +25,6 @@
       "modeHeading": "Alan belirleme yöntemi",
       "modeBlock": "Bütün blok",
       "modeRoad": "Yol kenarı",
-      "hint": {
-        "create": {
-          "block": "Ctrl tuşunu basılı tutup sürükleyerek yollarla çevrili blokları boyayın; boyanan bloklar içindeki parsellerle birlikte yeni bir mahalle olur. Sürükleyerek haritayı kaydırın, tekerlekle yakınlaştırıp uzaklaştırın.",
-          "road": "Ctrl tuşunu basılı tutup sürükleyerek bir yolun bir tarafını (yol yüzeyinin yarısını veya ona bakan parselleri) boyayın; yolun o tarafı parsellerle birlikte yeni bir mahalle olur. Sürükleyerek haritayı kaydırın, tekerlekle yakınlaştırıp uzaklaştırın."
-        },
-        "expand": {
-          "block": "Fareyle bir mahallenin üzerine gelip Ctrl tuşunu basılı tutarak sürükleyin ve blokları boyayın; bloklar içindeki parsellerle birlikte o mahalleye katılır. Sürükleyerek haritayı kaydırın, tekerlekle yakınlaştırıp uzaklaştırın.",
-          "road": "Fareyle bir mahallenin üzerine gelip Ctrl tuşunu basılı tutarak sürükleyin ve bir yolun bir tarafını (yol yüzeyinin yarısını veya ona bakan parselleri) boyayın; yolun o tarafı parsellerle birlikte o mahalleye katılır. Sürükleyerek haritayı kaydırın, tekerlekle yakınlaştırıp uzaklaştırın."
-        }
-      },
       "failed": "Mahalle değiştirilemedi."
     }
   }

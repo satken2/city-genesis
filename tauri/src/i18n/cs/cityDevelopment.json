@@ -16,7 +16,6 @@
     "splitHint": "Do oblasti zahrňte celé bloky ohraničené silnicemi. Silnice rovnoběžné s delší stranou bloku se vedou v rozestupu podle hodnoty „Rozestup silnic“, kolmé silnice podle hodnoty „Délka bloku“.",
     "createParcels": "Vytvořit parcely",
     "parcelArea": "Rozloha parcely",
-    "hint": "Podržte Ctrl a tažením levým tlačítkem vyznačte oblast k zástavbě. Tažením levým tlačítkem posunete mapu, kolečkem ji přiblížíte či oddálíte.",
     "clear": "Vymazat",
     "preview": "Náhled",
     "previewing": "Výpočet…",
@@ -42,7 +41,6 @@
       "variantAuto": "Automaticky (dle okolí)",
       "blocks": "Rozsah rozšíření",
       "blocksUnit": "bloků",
-      "hint": "Podržte Ctrl a tažením označte povolenou oblast. Silnice a bloky se automaticky rozšíří z nejlepšího místa.",
       "noCandidate": "V označené oblasti nebylo nalezeno vhodné místo pro rozšíření.",
       "previewed": "Lze rozšířit o {{blocks}} bloků ({{roads}} úseků, {{parcels}} parcel, odhad {{cost}}, {{rejected}} zamítnuto)",
       "created": "Rozšířeno o {{blocks}} bloků ({{roads}} úseků, {{parcels}} parcel, {{rejected}} zamítnuto)"

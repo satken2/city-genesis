@@ -15,6 +15,7 @@ import { SatisfactionFace, getSatisfactionAppearance } from "../common/Satisfact
 import { Meter } from "../common/Meter";
 import "./AchievementsWindow.css";
 import { useRemPx } from "../../hooks/useRemPx";
+import { useHintbarText } from "../../utils/hintbar";
 
 type QuestsResponse = {
   quests: Quest[];
@@ -72,6 +73,7 @@ function isCompleted(quest: Quest): boolean {
 
 export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const { t, i18n } = useTranslation();
+  useHintbarText(t("hint.achievements"));
   const remPx = useRemPx();
   const locale = resolveIntlLocale(i18n.language);
   const fmt = (value: number, digits = 1) => value.toLocaleString(locale, { maximumFractionDigits: digits });

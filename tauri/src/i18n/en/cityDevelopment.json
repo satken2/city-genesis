@@ -16,7 +16,6 @@
     "splitHint": "Include entire blocks enclosed by roads. Roads parallel to each block's long side are spaced by Road spacing, and crossing roads by Block length.",
     "createParcels": "Create parcels",
     "parcelArea": "Parcel area",
-    "hint": "Hold Ctrl and drag to paint the area to develop. Drag to pan, scroll to zoom.",
     "clear": "Clear",
     "preview": "Preview",
     "previewing": "Calculating...",
@@ -42,7 +41,6 @@
       "variantAuto": "Auto (match nearby)",
       "blocks": "Expansion size",
       "blocksUnit": "blocks",
-      "hint": "Hold Ctrl and drag to paint the area allowed for expansion. Roads and blocks grow automatically from the best point inside.",
       "noCandidate": "No suitable place to expand was found in the painted area.",
       "previewed": "Can expand by {{blocks}} blocks ({{roads}} road segments, {{parcels}} parcels, est. {{cost}}, {{rejected}} rejected)",
       "created": "Expanded by {{blocks}} blocks ({{roads}} road segments, {{parcels}} parcels, {{rejected}} rejected)"

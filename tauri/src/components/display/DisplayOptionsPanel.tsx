@@ -37,6 +37,7 @@ import {
 import { playSound } from "../../utils/playSound";
 import clickSrc from "../../assets/sounds/click.opus";
 import "./DisplayOptionsPanel.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 type DisplayOptionsPanelProps = {
   apiBaseUrl: string;
@@ -531,6 +532,7 @@ export function DisplayOptionsPanel({ apiBaseUrl }: DisplayOptionsPanelProps) {
   const { selections, selectMode, toggleFlag } = useDisplayOptions();
   const [activeTabId, setActiveTabId] = useState<string>(TAB_ORDER[0]);
   const { t } = useTranslation();
+  useHintbarText(t("hint.displayOptions"));
 
   const orderedLayers = TAB_ORDER.map(
     (id) => DISPLAY_LAYERS.find((l) => l.id === id)

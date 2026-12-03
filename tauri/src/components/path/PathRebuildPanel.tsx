@@ -23,11 +23,13 @@ import { buildCategoryVariants, buildablePathMaster } from "./pathBuildCategorie
 import { fetchPathRebuildInterference, isPathRebuilding, PATH_REBUILD_CHANGED_EVENT, requestPathRebuild, type PathRebuildEstimate, type WidenSide } from "./pathRebuildApi";
 import { PathVariantCard } from "./PathVariantCard";
 import "./PathRebuildPanel.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 type Props = { apiBaseUrl: string; initialEntityId: string; onClose: () => void };
 
 export function PathRebuildPanel({ apiBaseUrl, initialEntityId, onClose }: Props) {
   const { t } = useTranslation();
+  useHintbarText(t("hint.pathRebuild"));
   const masterData = useMasterData();
   const scenarioMode = usePlayMode(apiBaseUrl) === PLAY_MODE_SCENARIO;
   const [path, setPath] = useState<PathData | null>(null);

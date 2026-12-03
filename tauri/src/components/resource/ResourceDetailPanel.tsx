@@ -35,6 +35,7 @@ import {
   IPC_EVENT_VIEW_CURRENT_STATE,
 } from "../../utils/ipc";
 import "./ResourceDetailPanel.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 type ResourceDetailPanelProps = {
   apiBaseUrl: string;
@@ -59,6 +60,7 @@ export function ResourceDetailPanel({
   initialEntityId,
 }: ResourceDetailPanelProps) {
   const { t } = useTranslation();
+  useHintbarText(t("hint.resourceDetail"));
   const masterData = useMasterData();
   const scenarioMode = usePlayMode(apiBaseUrl) === PLAY_MODE_SCENARIO;
   const [resourceData, setResourceData] = useState<ResourceData | null>(null);

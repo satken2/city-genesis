@@ -16,6 +16,7 @@ import { resolvePathIcon } from "../../utils/pathIcon";
 import { InfoHeader } from "../common/InfoHeader";
 import { InterchangeConnectionDiagram } from "./InterchangeConnectionDiagram";
 import { interchangeDisplayName, interchangeKindLabel } from "./interchangeName";
+import { useHintbarText } from "../../utils/hintbar";
 
 type IntersectionDetailPanelProps = {
   apiBaseUrl: string;
@@ -29,6 +30,7 @@ export function IntersectionDetailPanel({
   initialEntityId,
 }: IntersectionDetailPanelProps) {
   const { t } = useTranslation();
+  useHintbarText(t("hint.intersectionDetail"));
   const [interchange, setInterchange] = useState<InterchangeSummary | null>(null);
   const [arms, setArms] = useState<InterchangeArmDetail[]>([]);
   const [loading, setLoading] = useState(true);

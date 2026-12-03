@@ -25,16 +25,6 @@
       "modeHeading": "Sposób zaznaczania obszaru",
       "modeBlock": "Całe kwartały",
       "modeRoad": "Strona ulicy",
-      "hint": {
-        "create": {
-          "block": "Przytrzymaj Ctrl i przeciągnij po kwartałach otoczonych drogami – zamalowane kwartały wraz z działkami utworzą nową dzielnicę. Przeciągnij, aby przesunąć mapę; kółkiem myszy przybliżasz i oddalasz.",
-          "road": "Przytrzymaj Ctrl i przeciągnij po jednej stronie ulicy (połowie jezdni lub przylegających do niej działkach) – ta strona ulicy wraz z działkami utworzy nową dzielnicę. Przeciągnij, aby przesunąć mapę; kółkiem myszy przybliżasz i oddalasz."
-        },
-        "expand": {
-          "block": "Najedź kursorem na dzielnicę, a następnie przytrzymaj Ctrl i przeciągnij po kwartałach, aby dołączyć je wraz z działkami do tej dzielnicy. Przeciągnij, aby przesunąć mapę; kółkiem myszy przybliżasz i oddalasz.",
-          "road": "Najedź kursorem na dzielnicę, a następnie przytrzymaj Ctrl i przeciągnij po jednej stronie ulicy (połowie jezdni lub przylegających do niej działkach), aby dołączyć tę stronę ulicy wraz z działkami do tej dzielnicy. Przeciągnij, aby przesunąć mapę; kółkiem myszy przybliżasz i oddalasz."
-        }
-      },
       "failed": "Nie udało się zmienić dzielnicy."
     }
   }

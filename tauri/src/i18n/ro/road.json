@@ -15,8 +15,6 @@
     "reassigned": "Mutat de la: {{roads}}.",
     "segmentRemoved": "Tronsonul #{{id}} a fost scos din drum.",
     "segmentsAdded": "Tronsoane adăugate: {{n}}.",
-    "memberEditHint": "Clic pe un tronson ca să-l adaugi sau să-l scoți / Shift+clic ca să adaugi tronsoanele care continuă drept de la el",
-    "memberEditHintFor": "Se editează tronsoanele drumului „{{road}}” – {{hint}}",
     "memberEditing": "Se editează tronsoanele (acum: {{n}})",
     "memberEditDone": "Gata",
     "traceOffer": "Adaugi la acest drum și tronsoanele care continuă drept înainte ({{n}})?",

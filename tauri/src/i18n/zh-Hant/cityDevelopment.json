@@ -16,7 +16,6 @@
     "splitHint": "請將道路圍合的整個街區納入範圍。與街區長邊平行的道路按「道路間距」配置，垂直的道路按「街區長度」配置。",
     "createParcels": "建立地塊",
     "parcelArea": "地塊面積",
-    "hint": "按住 Ctrl 拖曳以塗抹要開發的範圍。拖曳可移動地圖，滾輪可縮放。",
     "clear": "清除",
     "preview": "預覽",
     "previewing": "計算中...",
@@ -42,7 +41,6 @@
       "variantAuto": "自動（配合周邊）",
       "blocks": "擴展規模",
       "blocksUnit": "個街區",
-      "hint": "按住 Ctrl 並左鍵拖曳以塗抹允許擴展的範圍。系統會在範圍內自動尋找最佳起點延伸幹道與街區。",
       "noCandidate": "指定範圍內找不到適合擴展的位置",
       "previewed": "可擴展 {{blocks}} 個街區（道路 {{roads}} 段、地塊 {{parcels}} 塊、預估費用 {{cost}}、略過 {{rejected}} 段）",
       "created": "已擴展 {{blocks}} 個街區（道路 {{roads}} 段、地塊 {{parcels}} 塊、略過 {{rejected}} 段）"

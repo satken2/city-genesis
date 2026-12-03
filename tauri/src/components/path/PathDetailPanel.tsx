@@ -78,6 +78,7 @@ import { playSound } from "../../utils/playSound";
 import notificationSound from "../../assets/sounds/notification.mp3";
 import okSound from "../../assets/sounds/ok.mp3";
 import rocketIcon from "../../assets/images/ui/rocket.png";
+import { useHintbarText } from "../../utils/hintbar";
 
 type PathDetailPanelProps = {
   apiBaseUrl: string;
@@ -94,6 +95,7 @@ export function PathDetailPanel({
   silentOpen = false,
 }: PathDetailPanelProps) {
   const { t } = useTranslation();
+  useHintbarText(t("hint.pathDetail"));
   const masterData = useMasterData();
   const scenarioMode = usePlayMode(apiBaseUrl) === PLAY_MODE_SCENARIO;
   const [pathData, setPathData] = useState<(PathData & PathRoadFields) | null>(null);

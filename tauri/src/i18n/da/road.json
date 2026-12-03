@@ -15,8 +15,6 @@
     "reassigned": "Flyttet fra {{roads}}.",
     "segmentRemoved": "Strækning #{{id}} er fjernet fra vejen.",
     "segmentsAdded": "Strækninger tilføjet: {{n}}.",
-    "memberEditHint": "Klik på en strækning for at tilføje eller fjerne den / Skift+klik for at tilføje alle strækninger, der fortsætter ligeud derfra",
-    "memberEditHintFor": "Redigerer strækninger i »{{road}}« – {{hint}}",
     "memberEditing": "Redigerer strækninger (lige nu {{n}})",
     "memberEditDone": "Færdig",
     "traceOffer": "Skal de strækninger, der fortsætter ligeud ({{n}}), også høre til denne vej?",

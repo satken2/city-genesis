@@ -20,6 +20,7 @@ import { describeError } from "../../utils/errors";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import "./PropertyEditPanel.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 type PropertyEditPanelProps = {
   apiBaseUrl: string;
@@ -101,6 +102,7 @@ export function PropertyEditPanel({
   initialEntityId,
 }: PropertyEditPanelProps) {
   const { t } = useTranslation();
+  useHintbarText(t("hint.propertyEdit"));
 
   const [entityType, setEntityType] = useState(initialEntityType ?? "");
   const [entityId, setEntityId] = useState(initialEntityId ?? "");

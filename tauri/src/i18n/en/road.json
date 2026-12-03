@@ -15,8 +15,6 @@
     "reassigned": "Moved from {{roads}}.",
     "segmentRemoved": "Removed segment #{{id}} from the road.",
     "segmentsAdded": "Segments added: {{n}}.",
-    "memberEditHint": "Click a segment to add or remove it / Shift+click to add the segments continuing straight from it",
-    "memberEditHintFor": "Editing segments of “{{road}}” — {{hint}}",
     "memberEditing": "Editing segments (currently {{n}})",
     "memberEditDone": "Done",
     "traceOffer": "Also add the segments continuing straight ahead ({{n}}) to this road?",

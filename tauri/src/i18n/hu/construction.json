@@ -33,8 +33,6 @@
       "roadside": "Elhelyezés út mentén",
       "frontage": "Utcafront",
       "depth": "Mélység",
-      "parcelHint": "Kattints egy telekre · Ctrl: elhelyezési mód",
-      "placeHint": "Bal kattintás: pozíció rögzítése · Ctrl: elhelyezési mód",
       "snapped": "Úthoz illesztve",
       "searching": "Út keresése",
       "sizeHint": "1/2: utcafront · 3/4: mélység · Shift: 5 m",
@@ -219,7 +217,6 @@
   },
   "prop_placement": {
     "height": "Talaj feletti magasság (m)",
-    "hint": "Válassz díszelemtípust, és helyezd el a terepen. Középső gombos húzással forgathatod, a PageUp/PageDown billentyűkkel állíthatod a magasságot (Shifttel 1 m-es lépésekben).",
     "modeLabel": "Elhelyezési mód",
     "modeInstance": "Egyenként",
     "modeScatter": "Területre szórva",

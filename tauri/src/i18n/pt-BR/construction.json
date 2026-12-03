@@ -33,8 +33,6 @@
       "roadside": "Posicionar ao longo da via",
       "frontage": "Frente",
       "depth": "Profundidade",
-      "parcelHint": "Clique em um lote · Ctrl: método de posicionamento",
-      "placeHint": "Clique esquerdo: fixar posição · Ctrl: método de posicionamento",
       "snapped": "Alinhado à via",
       "searching": "Procurando uma via",
       "sizeHint": "1/2: frente · 3/4: profundidade · Shift: 5 m",
@@ -219,7 +217,6 @@
   },
   "prop_placement": {
     "height": "Altura acima do solo (m)",
-    "hint": "Escolha um tipo de objeto decorativo e posicione-o no terreno. Arraste com o botão do meio para girar e use PageUp/PageDown para mudar a altura (Shift para passos de 1 m).",
     "modeLabel": "Modo de posicionamento",
     "modeInstance": "Individual",
     "modeScatter": "Área",

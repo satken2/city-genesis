@@ -161,7 +161,6 @@
       "divisionsSecond": "Bilangan bahagian sisi kedua"
     },
     "layoutEmpty": "Tiada segmen yang boleh dibina. Ubah julat atau tetapan.",
-    "gridHint": "Bina jalan dalam bentuk grid. Klik kiri untuk meletakkan titik pertama dan kedua bagi menetapkan satu sisi, kemudian titik ketiga untuk meluaskan kawasan secara bersudut tegak. Kawasan itu dibahagi sama rata mengikut bilangan bahagian.",
     "shapeError": "Bentuk mengandungi ralat.",
     "validationMaxSpan": "Jarak antara nod {{start}}-{{end}} ialah {{distance}}m, melebihi had {{limit}}m. Tambah nod di tengah atau pendekkan jarak.",
     "validationCurve": "Landasan {{track}}: jejari lengkung kurang daripada had minimum piawaian pada {{start}}-{{end}}m dari titik mula.",
@@ -243,7 +242,6 @@
     "costInfo": "Kos pembinaan",
     "costRatioHelp": "Membina jalan bertingkat atau bawah tanah, atau di atas rupa bumi yang rumit, akan meningkatkan kos pembinaan.",
     "placedContinue": "Jajaran telah diletakkan. Letakkan jajaran seterusnya.",
-    "stationHouseHint": "Lukis garis bangunan stesen. Platform yang bersilang dengan garis ini akan tergolong dalam stesen bangunan stesen ini. Bangunan diletakkan di kedua-dua hujung garis dan dihubungkan oleh jejantas di sepanjang garis. Bangunan stesen tidak melekat pada jalan atau landasan sedia ada (hanya lekatan grid digunakan).",
     "platformSide": "Kedudukan platform",
     "platformSideOutside": "Luar",
     "platformSideInside": "Dalam",

@@ -15,8 +15,6 @@
     "reassigned": "已從{{roads}}轉移過來。",
     "segmentRemoved": "已將路段 #{{id}} 移出道路。",
     "segmentsAdded": "已新增{{n}}個路段。",
-    "memberEditHint": "點擊路段以新增或移除 / Shift+點擊可一併新增從該路段直行延伸的路段",
-    "memberEditHintFor": "正在編輯「{{road}}」的路段 — {{hint}}",
     "memberEditing": "正在編輯路段(目前 {{n}}個路段)",
     "memberEditDone": "完成",
     "traceOffer": "要把直行方向的 {{n}}個路段 也歸入同一條道路嗎?",

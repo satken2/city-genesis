@@ -18,6 +18,7 @@ import { resolveIntlLocale } from "../../utils/locale";
 import { Meter } from "../common/Meter";
 import { CLIMATE_ELEMENTS, ClimateIcon, formatClimateValue, type ClimateElement, type ClimateValues } from "./climateDisplay";
 import "./ClimateEffectsWindow.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 type ClimateEffect = {
   variant: number;
@@ -32,6 +33,7 @@ type ClimateEffectsResponse = {
 
 export function ClimateEffectsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const { t, i18n } = useTranslation();
+  useHintbarText(t("hint.climateEffects"));
   const master = useMasterData();
   const [data, setData] = useState<ClimateEffectsResponse | null>(null);
   const [error, setError] = useState("");

@@ -16,7 +16,6 @@
     "splitHint": "Beziehen Sie ganze, von Straßen umschlossene Blöcke in den Bereich ein. Straßen parallel zur Längsseite eines Blocks werden im Abstand „Straßenabstand“ angelegt, Querstraßen im Abstand „Blocklänge“.",
     "createParcels": "Grundstücke anlegen",
     "parcelArea": "Grundstücksfläche",
-    "hint": "Mit Strg + linker Maustaste ziehen, um den zu erschließenden Bereich zu markieren. Mit der linken Maustaste ziehen, um die Karte zu verschieben; Mausrad zum Zoomen.",
     "clear": "Leeren",
     "preview": "Vorschau",
     "previewing": "Wird berechnet...",
@@ -42,7 +41,6 @@
       "variantAuto": "Automatisch (wie Umgebung)",
       "blocks": "Erweiterungsumfang",
       "blocksUnit": "Blöcke",
-      "hint": "Strg gedrückt halten und ziehen, um den erlaubten Bereich zu markieren. Straßen und Blöcke wachsen automatisch vom besten Punkt aus.",
       "noCandidate": "Im markierten Bereich wurde kein geeigneter Platz zum Erweitern gefunden.",
       "previewed": "Kann um {{blocks}} Blöcke erweitern ({{roads}} Straßenabschnitte, {{parcels}} Parzellen, ca. {{cost}}, {{rejected}} verworfen)",
       "created": "Um {{blocks}} Blöcke erweitert ({{roads}} Straßenabschnitte, {{parcels}} Parzellen, {{rejected}} verworfen)"

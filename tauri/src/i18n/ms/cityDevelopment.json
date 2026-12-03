@@ -16,7 +16,6 @@
     "splitHint": "Masukkan keseluruhan blok yang dikelilingi jalan ke dalam kawasan. Jalan yang selari dengan sisi panjang blok dibina mengikut “Jarak antara jalan”, dan jalan yang bersilang tegak dibina mengikut “Panjang blok”.",
     "createParcels": "Buat lot",
     "parcelArea": "Keluasan lot",
-    "hint": "Tekan Ctrl dan seret kiri untuk mewarnakan kawasan yang hendak dibangunkan. Seret kiri untuk menggerakkan peta, dan gunakan roda tetikus untuk zum masuk atau keluar.",
     "clear": "Kosongkan",
     "preview": "Pratonton",
     "previewing": "Mengira...",
@@ -42,7 +41,6 @@
       "variantAuto": "Auto (ikut sekitar)",
       "blocks": "Saiz peluasan",
       "blocksUnit": "blok",
-      "hint": "Tahan Ctrl dan seret untuk mewarnakan kawasan yang dibenarkan. Jalan dan blok akan berkembang secara automatik dari titik terbaik.",
       "noCandidate": "Tiada lokasi sesuai ditemui untuk peluasan di kawasan bertanda.",
       "previewed": "Boleh meluaskan {{blocks}} blok ({{roads}} segmen jalan, {{parcels}} petak, angg. {{cost}}, {{rejected}} ditolak)",
       "created": "Meluaskan {{blocks}} blok ({{roads}} segmen jalan, {{parcels}} petak, {{rejected}} ditolak)"

@@ -719,18 +719,5 @@
         "description": "Yoldan uzak yerlere de bina yapılabilir; ancak yola olan mesafe arttıkça erişim büyük ölçüde zorlaşır. Fabrikalar ve dükkânlar malzeme tedarikinde zaman kaybeder, konutlarda ise işe gidip gelme ve alışveriş yükü artar. Binaları yol kenarına yapın ya da yolu binaların hemen yanına kadar uzatın."
       }
     }
-  },
-  "hint": {
-    "buildingConstruction": "Bir parsel seçerek bina planlayabilirsiniz. Binanın planlanmasından inşaatın tamamlanmasına kadar bir süre geçer.",
-    "parcelCreation": "Ctrl ile çark menüsünü açıp bir oluşturma yöntemi seçin, ardından 3D görünüme tıklayarak hedefi belirleyin. Paneldeki boyutları ayarlayıp onaylayın.",
-    "transitCreation": "Sol tıklayarak durakları sırayla yerleştirin, ilk durağa tıklayarak döngüyü kapatın. Bir kesimi sürükleyerek ara geçiş noktası ekleyin, bir noktayı sürükleyerek taşıyın, sağ tıklayarak silin. Gidiş-dönüş seferlerde dönüş duraklarını da yerleştirin. Yerleştirdiğiniz bir durağa yeniden tıklarsanız ya da bir durağı başka bir durağın üzerine bırakırsanız araç orada yeniden durur.",
-    "transitManagement": "Toplu taşıma hatlarının listesi. Ücretleri ve sefer aralıklarını ayarlayabilir, yeni hat açabilir veya hatları silebilirsiniz. Ücretler sakinlerin rota seçimini etkiler. Ücret çok yüksek olursa yolcu sayısı düşer ve otomobil sahipliği artar.",
-    "pathConstruction": "Bu modda yol ve hat inşa edebilirsiniz. 3D ekranda araziye tıklayın. Sol tıklayarak köşe noktası ekleyebilir, sağ tıklayarak şekli onaylayabilir, köşe noktalarını sürükleyerek taşıyabilirsiniz. Ctrl tuşunu basılı tutunca ayar menüsü (eğri/düz, yapışma) açılır. 3/4 tuşlarıyla dolgu/yarma yüksekliğini değiştirebilirsiniz.",
-    "pathConstructionElevated": "Bu modda yol ve hat inşa edebilirsiniz. 3D ekranda araziye tıklayın. Sol tıklayarak köşe noktası ekleyebilir, sağ tıklayarak şekli onaylayabilir, köşe noktalarını sürükleyerek taşıyabilirsiniz. Ctrl tuşunu basılı tutunca ayar menüsü (eğri/düz, yapışma) açılır. PageUp/PageDown veya 1/2 tuşlarıyla yüksekliği, 3/4 tuşlarıyla dolgu/yarma yüksekliğini değiştirebilirsiniz.",
-    "bulldozer": "Buldozer modu. Boş parselleri, planlanan binaları, planlanan yolları ve arazi dekor nesnelerini sol tıklayarak kaldırabilirsiniz (alana yayılmış dekor nesneleri onay alındıktan sonra alanın tamamıyla birlikte silinir). Düğmeye tekrar basarak moddan çıkabilirsiniz.",
-    "bulldozerInstant": "Buldozer modu. Binaları, yolları, boş parselleri ve arazi dekor nesnelerini sol tıklayarak onay istenmeden anında silersiniz. Binalar içindeki kiracı tesisler ve vatandaşlarla birlikte yok olur, arazi ise eski hâline dönmez (belediye binası, sınır kapısı ve toplu taşıma kesimleri silinemez; yalnızca alana yayılmış dekor nesneleri onay alındıktan sonra alanın tamamıyla birlikte silinir). Düğmeye tekrar basarak moddan çıkabilirsiniz.",
-    "cityBudget": "Vergilerden ve işletme faaliyetlerinden elde edilen fonların bir sonraki tura nasıl dağıtılacağını belirlersiniz. Belediye yönetimi yol inşaatı veya kamu tesislerinin işletilmesi gibi işler için malzeme satın alırken yalnızca burada belirlenen bütçe sınırları içinde alım yapabilir. Ayrıca bütçe yetersiz kalırsa kamu tesislerindeki personel işten çıkarılabilir.",
-    "resourceEdit": "Doğal kaynak alanı oluşturun. Önce kaynak türünü seçin, ardından araziye tıklayın. Sol tıklayarak köşe noktası ekleyebilir, bir kenara tıklayarak araya köşe noktası yerleştirebilir, sağ tıklayarak köşe noktasını silebilirsiniz. Köşe noktalarını sürükleyerek konumlarını değiştirebilirsiniz.",
-    "grading": "Sol tıklayarak köşe noktalarını yerleştirin, sağ tıklayarak alanı onaylayın."
   }
 }

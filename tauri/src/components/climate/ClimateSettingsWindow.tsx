@@ -10,6 +10,7 @@ import { saveError } from "../../utils/saves";
 import { ClimateChart, CLIMATE_COLORS, type ClimateMetric } from "./ClimateChart";
 import "../common/SettingsForm.css";
 import "./ClimateSettingsWindow.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 const METRICS: ClimateMetric[] = ["temperature", "precipitation", "sunlight"];
 const WEATHER_COLORS = ["#ebb74e", "#d7c288", "#97bd75", "#79aea1", "#9babbc", "#65798f", "#b6ada8",
@@ -17,6 +18,7 @@ const WEATHER_COLORS = ["#ebb74e", "#d7c288", "#97bd75", "#79aea1", "#9babbc", "
 
 export function ClimateSettingsWindow({ apiBaseUrl, onClose }: { apiBaseUrl: string; onClose: () => void }) {
   const { t } = useTranslation();
+  useHintbarText(t("hint.climateSettings"));
   const master = useMasterData();
   const playMode = usePlayMode(apiBaseUrl);
   const [climate, setClimate] = useState<ClimateSettings | null>(null);

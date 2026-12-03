@@ -33,8 +33,6 @@
       "roadside": "沿道路放置",
       "frontage": "临街宽度",
       "depth": "进深",
-      "parcelHint": "点击地块 · Ctrl 放置方式",
-      "placeHint": "左键 固定位置 · Ctrl 放置方式",
       "snapped": "已吸附道路",
       "searching": "正在寻找道路",
       "sizeHint": "1/2 临街宽度 · 3/4 进深 · Shift 5m",
@@ -219,7 +217,6 @@
   },
   "prop_placement": {
     "height": "距地面高度（米）",
-    "hint": "请选择装饰物类型并放置到地形上。按住鼠标中键拖动可旋转，PageUp/PageDown 可调整高度（按住 Shift 以 1 m 为步长）。",
     "modeLabel": "放置模式",
     "modeInstance": "单个",
     "modeScatter": "范围",

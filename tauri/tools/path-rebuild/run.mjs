@@ -1,4 +1,5 @@
 import { build } from "esbuild";
+import { hintbarMock } from "../hintbar-mock.mjs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Window } from "happy-dom";
@@ -11,7 +12,7 @@ const mock = resolve("tools/scenarios/mock-runtime.ts");
 await build({ entryPoints: ["tools/path-rebuild/tests.tsx"], outfile: output, bundle: true,
   platform: "node", format: "esm", packages: "external", loader: { ".css": "empty", ".png": "empty", ".svg": "empty" },
   define: { "import.meta.glob": "globalThis.testImageGlob", "import.meta.env.DEV": "false", "import.meta.env.PROD": "false" },
-  plugins: [{ name: "rebuild-master", setup(build) {
+  plugins: [hintbarMock, { name: "rebuild-master", setup(build) {
     build.onResolve({ filter: /contexts\/MasterDataContext$/ }, () => ({ path: resolve("tools/path-rebuild/mock-master.ts") }));
   } }],
   alias: { "@tauri-apps/api/core": mock, "@tauri-apps/api/event": mock, "react-i18next": mock } });

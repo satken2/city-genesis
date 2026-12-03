@@ -719,18 +719,5 @@
         "description": "Puedes construir lejos de las calles, pero cuanto mayor sea la distancia hasta la vía, peor será el acceso. Las fábricas y tiendas tardan más en conseguir suministros, y en las viviendas se alargan los traslados al trabajo y las compras. Construye junto a la calle o extiende un camino hasta la puerta."
       }
     }
-  },
-  "hint": {
-    "buildingConstruction": "Selecciona una parcela para proyectar un edificio. Desde que lo proyectas hasta que la obra concluye pasa un tiempo.",
-    "parcelCreation": "Abre el menú de rueda con Ctrl para elegir el método de creación y haz clic en la vista 3D para indicar el objetivo. Ajusta las dimensiones en el panel y confirma.",
-    "transitCreation": "Haz clic izquierdo para colocar las paradas en orden; haz clic en la primera parada para cerrar el circuito. Arrastra un tramo para agregar un punto de paso, arrastra un punto para moverlo y usa clic derecho para eliminar. Para ida y vuelta, coloca también las paradas del regreso. Haz clic de nuevo en una parada ya colocada, o suelta una parada sobre otra, para volver a detenerse allí.",
-    "transitManagement": "Listado de líneas de transporte público. Ajusta tarifas e intervalos, o crea y elimina líneas. La tarifa influye en la elección de ruta de los habitantes. Si es demasiado alta, bajan los usuarios y aumenta la posesión de automóviles.",
-    "pathConstruction": "Construye calles y vías férreas. Haz clic en el terreno de la vista 3D. El clic izquierdo añade vértices, el derecho confirma la forma, y los vértices se mueven arrastrándolos. Manteniendo Ctrl se abre el menú de ajustes (curva/recta y anclaje). Con las teclas 3/4 cambias la altura de terraplén y desmonte.",
-    "pathConstructionElevated": "Construye calles y vías férreas. Haz clic en el terreno de la vista 3D. El clic izquierdo añade vértices, el derecho confirma la forma, y los vértices se mueven arrastrándolos. Manteniendo Ctrl se abre el menú de ajustes (curva/recta y anclaje). Con RePág/AvPág o las teclas 1/2 cambias la altura, y con 3/4 la de terraplén y desmonte.",
-    "bulldozer": "Modo bulldozer. Con el clic izquierdo puedes eliminar terrenos baldíos, edificios o calles en proyecto y props del terreno (los props dispersos se eliminan por área completa tras confirmar). Pulsa de nuevo el botón para salir.",
-    "bulldozerInstant": "Modo bulldozer. Con el clic izquierdo eliminas al instante y sin confirmación edificios, calles, parcelas baldías y props del terreno. Los edificios se eliminan junto con sus inquilinos y habitantes, y el terreno no se restaura (no se pueden eliminar el palacio municipal, el puesto fronterizo ni los tramos de transporte público; los props dispersos se eliminan por área completa tras confirmar). Pulsa de nuevo el botón para salir.",
-    "cityBudget": "Decide cómo repartir en el siguiente periodo los fondos obtenidos por impuestos y actividades. Cuando el gobierno compra insumos para obra vial o para operar servicios públicos, solo puede hacerlo dentro del presupuesto definido aquí. Además, si el presupuesto no alcanza, puede haber despidos de personal en los servicios públicos.",
-    "resourceEdit": "Crea áreas de recursos naturales. Elige el tipo de recurso y haz clic en el terreno. El clic izquierdo añade vértices, al hacer clic en una arista se inserta un vértice y con el clic derecho se elimina. Arrastrando puedes mover la posición de los vértices.",
-    "grading": "Haz clic izquierdo para colocar vértices y clic derecho para confirmar el área."
   }
 }

@@ -38,6 +38,7 @@ import { useMasterData } from "../../contexts/MasterDataContext";
 import { STATUS_ACTIVE, STATUS_PAUSED, TYPE_BUILDING, TYPE_DEFAULT, TYPE_STANDARD, TYPE_TRADE } from "../../constants";
 import type { AgentData } from "../../types";
 import "./AgentCreationPanel.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 /** Window type, used as the IPC sender label */
 const WINDOW_TYPE = "agent_creation";
@@ -73,6 +74,7 @@ function formatArea(value: number): string {
 
 export function AgentCreationPanel({ apiBaseUrl }: { apiBaseUrl: string }) {
   const { t } = useTranslation();
+  useHintbarText(t("hint.agentCreation"));
   const masterData = useMasterData();
 
   const [agentType, setAgentType] = useState<number>(TYPE_STANDARD);

@@ -719,18 +719,5 @@
         "description": "Je kunt ook bouwen op plekken ver van de weg, maar hoe verder een gebouw van de weg staat, hoe slechter de bereikbaarheid. Fabrieken en winkels doen langer over hun bevoorrading, en voor woningen worden woon-werkverkeer en boodschappen zwaarder. Bouw langs de weg of trek een weg tot vlak bij het gebouw."
       }
     }
-  },
-  "hint": {
-    "buildingConstruction": "Selecteer een perceel om een gebouw te plannen. Tussen het plannen en de oplevering zit enige tijd.",
-    "parcelCreation": "Open met Ctrl het wielmenu en kies een manier van aanmaken, en klik daarna in de 3D-weergave op het doel. Stel de afmetingen bij in het paneel en bevestig.",
-    "transitCreation": "Klik met links om haltes op volgorde te plaatsen; klik op de eerste halte om de rondrit te sluiten. Versleep een deeltraject om een tussenpunt toe te voegen, versleep een punt om het te verplaatsen en klik met rechts om te verwijderen. Bij een heen-en-terugdienst plaats je ook de haltes voor de terugweg. Klik nogmaals op een geplaatste halte, of sleep een halte op een andere halte, om daar opnieuw te stoppen.",
-    "transitManagement": "Overzicht van de lijnen van het openbaar vervoer. Hier stel je tarieven en intervallen in, en maak je lijnen aan of verwijder je ze. Het tarief telt mee in de routekeuze van inwoners. Is het te hoog, dan dalen de reizigersaantallen en neemt het autobezit toe.",
-    "pathConstruction": "Bouw wegen en spoor. Klik op het terrein in de 3D-weergave: klik met links om hoekpunten toe te voegen, klik met rechts om de vorm vast te leggen en versleep hoekpunten om ze te verplaatsen. Houd Ctrl ingedrukt voor het instellingenmenu (bocht/recht en uitlijnen). Met de toetsen 3/4 wijzig je de hoogte van ophoging en ingraving.",
-    "pathConstructionElevated": "Bouw wegen en spoor. Klik op het terrein in de 3D-weergave: klik met links om hoekpunten toe te voegen, klik met rechts om de vorm vast te leggen en versleep hoekpunten om ze te verplaatsen. Houd Ctrl ingedrukt voor het instellingenmenu (bocht/recht en uitlijnen). Met PageUp/PageDown of de toetsen 1/2 wijzig je de hoogte, met 3/4 de hoogte van ophoging en ingraving.",
-    "bulldozer": "Bulldozermodus. Klik met links om lege percelen, geplande gebouwen, geplande wegen en decorobjecten op het terrein te verwijderen (verspreid geplaatste decorobjecten worden na bevestiging als heel gebied verwijderd). Klik nogmaals op de knop om te stoppen.",
-    "bulldozerInstant": "Bulldozermodus. Klik met links om gebouwen, wegen, lege percelen en decorobjecten op het terrein direct en zonder bevestiging te verwijderen. Gebouwen verdwijnen samen met hun gebruikers en bewoners, en het terrein wordt niet hersteld (het stadhuis, de grenspost en deeltrajecten van het openbaar vervoer kunnen niet worden verwijderd; alleen verspreid geplaatste decorobjecten worden na bevestiging als heel gebied verwijderd). Klik nogmaals op de knop om te stoppen.",
-    "cityBudget": "Bepaal hoe je het geld uit belastingen en eigen bedrijfsvoering over de volgende periode verdeelt. Als de gemeente materialen inkoopt voor bijvoorbeeld de aanleg van wegen of het draaien van openbare voorzieningen, kan dat alleen binnen de begroting die je hier vaststelt. Is de begroting te krap, dan kan personeel van openbare voorzieningen worden ontslagen.",
-    "resourceEdit": "Maak een gebied met natuurlijke hulpbronnen. Kies een type hulpbron en klik op het terrein. Klik met links om een hoekpunt toe te voegen, klik op een zijde om een hoekpunt in te voegen en klik met rechts om een hoekpunt te verwijderen. Versleep een hoekpunt om het te verplaatsen.",
-    "grading": "Klik met links om hoekpunten te plaatsen en met rechts om het gebied vast te leggen."
   }
 }

@@ -15,8 +15,6 @@
     "reassigned": "Đã chuyển từ {{roads}}.",
     "segmentRemoved": "Đã gỡ đoạn #{{id}} khỏi con đường.",
     "segmentsAdded": "Đã thêm {{n}} đoạn.",
-    "memberEditHint": "Nhấp vào đoạn để thêm/bỏ / Shift+nhấp để thêm luôn các đoạn đi thẳng tiếp từ đoạn đó",
-    "memberEditHintFor": "Đang sửa các đoạn của “{{road}}” — {{hint}}",
     "memberEditing": "Đang sửa đoạn (hiện có {{n}} đoạn)",
     "memberEditDone": "Xong",
     "traceOffer": "Thêm cả {{n}} đoạn đi thẳng tiếp theo vào con đường này?",

@@ -161,7 +161,6 @@
       "divisionsSecond": "Divisions du côté 2"
     },
     "layoutEmpty": "Aucun tronçon ne peut être construit. Modifiez la zone ou les réglages.",
-    "gridHint": "Tracez des routes en quadrillage. Faites un clic gauche sur un premier puis un deuxième point pour définir un côté, puis sur un troisième pour étendre la zone à angle droit. La zone est divisée en parts égales selon le nombre de divisions.",
     "shapeError": "La forme contient des erreurs.",
     "validationMaxSpan": "La distance entre les nœuds {{start}}–{{end}} est de {{distance}}m et dépasse la limite de {{limit}}m. Ajoutez un nœud intermédiaire ou réduisez la distance.",
     "validationCurve": "Voie {{track}} : rayon inférieur au minimum entre {{start}} et {{end}} m depuis le départ.",
@@ -243,7 +242,6 @@
     "costInfo": "Coût de construction",
     "costRatioHelp": "Construire des voies en viaduc ou en souterrain, ou sur un terrain complexe, augmente le coût de la construction.",
     "placedContinue": "Voie placée. Placez la voie suivante.",
-    "stationHouseHint": "Tracez la ligne du bâtiment de gare. Les quais traversés par cette ligne sont rattachés à cette gare. Un bâtiment est placé à chaque extrémité de la ligne, reliés par une passerelle le long de celle-ci. Le bâtiment de gare ne s'aligne jamais sur les routes ou les voies existantes (seul l'alignement sur la grille s'applique).",
     "platformSide": "Côté du quai",
     "platformSideOutside": "Extérieur",
     "platformSideInside": "Intérieur",

@@ -16,7 +16,6 @@
     "splitHint": "Inclua na área quarteirões inteiros delimitados por estradas. São traçadas estradas paralelas ao lado mais comprido de cada quarteirão a intervalos de «Espaçamento entre estradas» e estradas perpendiculares a intervalos de «Comprimento do quarteirão».",
     "createParcels": "Criar lotes",
     "parcelArea": "Área do lote",
-    "hint": "Mantenha Ctrl premido e arraste com o botão esquerdo para pintar a área a desenvolver. Arraste com o botão esquerdo para deslocar o mapa e use a roda para aproximar ou afastar.",
     "clear": "Limpar",
     "preview": "Pré-visualizar",
     "previewing": "A calcular…",
@@ -42,7 +41,6 @@
       "variantAuto": "Automático (seguir envolvente)",
       "blocks": "Dimensão da expansão",
       "blocksUnit": "quarteirões",
-      "hint": "Mantenha Ctrl e arraste para pintar a área permitida. Vias e quarteirões crescem automaticamente a partir do melhor ponto.",
       "noCandidate": "Não foi encontrado um local adequado para expandir na área pintada.",
       "previewed": "Pode expandir {{blocks}} quarteirões ({{roads}} troços, {{parcels}} lotes, est. {{cost}}, {{rejected}} rejeitados)",
       "created": "Expandido em {{blocks}} quarteirões ({{roads}} troços, {{parcels}} lotes, {{rejected}} rejeitados)"

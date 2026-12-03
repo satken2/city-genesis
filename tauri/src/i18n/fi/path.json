@@ -161,7 +161,6 @@
       "divisionsSecond": "Jako sivulla 2"
     },
     "layoutEmpty": "Rakennettavia osuuksia ei ole. Muuta aluetta tai asetuksia.",
-    "gridHint": "Rakenna tiet ruutukaavaan. Aseta hiiren vasemmalla painikkeella ensimmäinen ja toinen piste, jotka määräävät yhden sivun. Laajenna aluetta suorassa kulmassa kolmannella pisteellä. Alue jaetaan tasan jakomäärien mukaan.",
     "shapeError": "Muodossa on virheitä.",
     "validationMaxSpan": "Solmujen {{start}}–{{end}} välinen etäisyys {{distance}} m ylittää enimmäisarvon {{limit}} m. Lisää väliin solmu tai lyhennä väliä.",
     "validationCurve": "Raide {{track}}: kaarresäde alittaa vähimmäisarvon välillä {{start}}–{{end}} m alusta.",
@@ -243,7 +242,6 @@
     "costInfo": "Rakennuskustannukset",
     "costRatioHelp": "Tien rakentaminen korotetuksi, maanalaiseksi tai vaikeaan maastoon nostaa rakennuskustannuksia.",
     "placedContinue": "Väylä sijoitettu. Sijoita seuraava väylä.",
-    "stationHouseHint": "Vedä asemarakennuksen linja. Linjan ylittämät laiturit kuuluvat tämän asemarakennuksen asemaan. Linjan kumpaankin päähän tulee asemarakennus, ja niitä yhdistää linjaa pitkin kulkeva ylikulkusilta. Asemarakennukset eivät tartu olemassa oleviin teihin tai raiteisiin (vain ruudukkoon tarttuminen toimii).",
     "platformSide": "Laiturin puoli",
     "platformSideOutside": "Ulkopuoli",
     "platformSideInside": "Sisäpuoli",

@@ -79,6 +79,7 @@ import { playSound } from "../../utils/playSound";
 import notificationSound from "../../assets/sounds/notification.mp3";
 import okSound from "../../assets/sounds/ok.mp3";
 import rocketIcon from "../../assets/images/ui/rocket.png";
+import { useHintbarText } from "../../utils/hintbar";
 
 /** Icon outline during acquisition negotiations. Orange distinguishes it from public facility yellow. */
 const ACQUISITION_FRAME_COLOR = "#f97316";
@@ -113,6 +114,7 @@ export function AgentDetailPanel({
   silentOpen = false,
 }: AgentDetailPanelProps) {
   const { t, i18n } = useTranslation();
+  useHintbarText(t("hint.agentDetail"));
   const masterData = useMasterData();
   const scenarioMode = usePlayMode(apiBaseUrl) === PLAY_MODE_SCENARIO;
   const [entityHistory, setEntityHistory] = useState<string[]>([

@@ -26,6 +26,7 @@ import {
 } from "./insigniaDrawing";
 import "../common/SettingsForm.css";
 import "./CityInsigniaEditor.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 const MOTIF_THUMB_SIZE = 64;
 const PATTERN_THUMB_WIDTH = 72;
@@ -63,6 +64,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 
 export function CityInsigniaEditor({ apiBaseUrl, onClose }: { apiBaseUrl: string; onClose: () => void }) {
   const { t } = useTranslation();
+  useHintbarText(t("hint.cityInsignia"));
   const [emblem, setEmblem] = useState<Insignia<EmblemDesign> | null>(null);
   const [flag, setFlag] = useState<Insignia<FlagDesign> | null>(null);
   const [busy, setBusy] = useState(false);

@@ -33,8 +33,6 @@
       "roadside": "De-a lungul drumului",
       "frontage": "Front stradal",
       "depth": "Adâncime",
-      "parcelHint": "Clic pe o parcelă · Ctrl Mod de amplasare",
-      "placeHint": "Clic stânga Fixează poziția · Ctrl Mod de amplasare",
       "snapped": "Aliniat la drum",
       "searching": "Se caută un drum",
       "sizeHint": "1/2 Front · 3/4 Adâncime · Shift 5m",
@@ -219,7 +217,6 @@
   },
   "prop_placement": {
     "height": "Înălțime față de sol (m)",
-    "hint": "Alege un tip de element decorativ și amplasează-l pe teren. Trage cu butonul din mijloc ca să rotești, iar cu PageUp/PageDown schimbi înălțimea (cu Shift, din 1 m în 1 m).",
     "modeLabel": "Mod de amplasare",
     "modeInstance": "Individual",
     "modeScatter": "Pe zonă",

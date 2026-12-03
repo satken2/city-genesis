@@ -34,7 +34,7 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { NumberStepper } from "../common/NumberStepper";
 import { PropTypeSelector } from "./PropTypeSelector";
-import { setHintbarText } from "../../utils/hintbar";
+import { useHintbarText } from "../../utils/hintbar";
 import { showNotification } from "../../utils/notification";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import {
@@ -186,13 +186,7 @@ export function PropPlacementPanel({ apiBaseUrl, onClose }: PropPlacementPanelPr
     }
   }, [scenarioMode, mode, selectedType, enterEditMode]);
 
-  /* ---- Hint bar text, cleared when the panel closes ---- */
-  useEffect(() => {
-    void setHintbarText(t("prop_placement.hint"));
-    return () => {
-      void setHintbarText("");
-    };
-  }, [t]);
+  useHintbarText(t(mode === "scatter" ? "hint.propPlacementArea" : "hint.propPlacement"));
 
   /* ---- Always restore Unity to STATE_NORMAL on unmount ---- */
   useEffect(() => {

@@ -719,18 +719,5 @@
         "description": "Du kan bygge et stykke unna veien, men jo lenger det er til veien, desto dårligere blir tilgjengeligheten. Fabrikker og butikker bruker lengre tid på å få inn varer, og for boliger blir det tyngre å pendle og handle. Bygg langs veien, eller forleng veien helt frem til bygningen."
       }
     }
-  },
-  "hint": {
-    "buildingConstruction": "Velg en parsell for å planlegge en bygning. Det tar en stund fra bygningen er planlagt til den står ferdig.",
-    "parcelCreation": "Hold inne Ctrl for å åpne hjulmenyen og velge hvordan parsellene skal lages, og klikk i 3D-visningen for å velge målet. Juster målene i panelet og bekreft.",
-    "transitCreation": "Venstreklikk for å sette holdeplasser i rekkefølge, og klikk på den første holdeplassen for å lukke sløyfen. Dra en delstrekning for å legge til et viapunkt, dra et punkt for å flytte det, og høyreklikk for å slette. For tur-retur-linjer setter du også holdeplassene på returen. Klikk på en holdeplass du allerede har satt, eller slipp en holdeplass oppå en annen, for å stoppe der igjen.",
-    "transitManagement": "Liste over kollektivlinjene. Her kan du justere billettpriser og avgangsintervaller og opprette eller slette linjer. Billettprisen påvirker hvilken rute beboerne velger. Er den for høy, synker passasjertallet og flere skaffer seg bil.",
-    "pathConstruction": "Bygg veier og jernbanespor. Klikk på terrenget i 3D-visningen: venstreklikk for å legge til punkter, høyreklikk for å fastsette formen, og dra punktene for å flytte dem. Hold inne Ctrl for å åpne innstillingsmenyen (kurve/rett og festing). Bruk tastene 3/4 for å endre høyden på fylling og skjæring.",
-    "pathConstructionElevated": "Bygg veier og jernbanespor. Klikk på terrenget i 3D-visningen: venstreklikk for å legge til punkter, høyreklikk for å fastsette formen, og dra punktene for å flytte dem. Hold inne Ctrl for å åpne innstillingsmenyen (kurve/rett og festing). Bruk PageUp/PageDown eller tastene 1/2 for å endre høyden, og tastene 3/4 for å endre høyden på fylling og skjæring.",
-    "bulldozer": "Bulldosermodus. Venstreklikk for å fjerne tomme parseller, planlagte bygninger, planlagte veier og terrengdekorobjekter (dekorobjekter som er spredt over et område, fjernes for hele området etter bekreftelse). Trykk på knappen igjen for å avslutte.",
-    "bulldozerInstant": "Bulldosermodus. Venstreklikk for å slette bygninger, veier, tomme parseller og terrengdekorobjekter med en gang, uten bekreftelse. Bygninger forsvinner sammen med virksomhetene og innbyggerne i dem, og terrenget blir ikke tilbakestilt (rådhuset, grensestasjonen og delstrekninger i kollektivtransporten kan ikke slettes; bare dekorobjekter som er spredt over et område, fjernes for hele området etter bekreftelse). Trykk på knappen igjen for å avslutte.",
-    "cityBudget": "Bestem hvordan pengene fra skatter og drift skal fordeles i neste periode. Når kommunen kjøper varer til veibygging eller drift av offentlige anlegg, kan den bare kjøpe innenfor budsjettet du fastsetter her. Er budsjettrammen for liten, kan ansatte i offentlige anlegg bli sagt opp.",
-    "resourceEdit": "Opprett et område med naturressurser. Velg ressurstype, og klikk på terrenget. Venstreklikk for å legge til et punkt, klikk på en kant for å sette inn et punkt, og høyreklikk for å fjerne et punkt. Dra et punkt for å flytte det.",
-    "grading": "Venstreklikk for å sette punkter, og høyreklikk for å fastsette området."
   }
 }

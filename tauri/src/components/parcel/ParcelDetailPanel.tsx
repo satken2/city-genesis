@@ -55,6 +55,7 @@ import { STATUS_ACTIVE } from "../../constants";
 import "./ParcelDetailPanel.css";
 import { playSound } from "../../utils/playSound";
 import okSound from "../../assets/sounds/ok.mp3";
+import { useHintbarText } from "../../utils/hintbar";
 
 type ResourceListItem = {
   resource_id: number;
@@ -102,6 +103,7 @@ export function ParcelDetailPanel({
 
   /** Whether shape editing mode is active. */
   const [isEditingShape, setIsEditingShape] = useState(false);
+  useHintbarText(t(isEditingShape ? "hint.parcelDetailShape" : "hint.parcelDetail"));
   /** Keep latest editing state for the unmount check. */
   const isEditingShapeRef = useRef(isEditingShape);
   /** Edited polygon reported by Unity. */

@@ -25,16 +25,6 @@
       "modeHeading": "Utvalgsmetode",
       "modeBlock": "Hele kvartal",
       "modeRoad": "Gateside",
-      "hint": {
-        "create": {
-          "block": "Hold inne Ctrl og dra over kvartaler omgitt av gater; kvartalene du maler, blir en ny bydel sammen med parsellene i dem. Dra for å flytte kartet, rull for å zoome.",
-          "road": "Hold inne Ctrl og dra over den ene siden av en gate (halve kjørebanen eller parsellene langs den); den siden av gaten blir en ny bydel sammen med parsellene. Dra for å flytte kartet, rull for å zoome."
-        },
-        "expand": {
-          "block": "Hold musepekeren over en bydel, hold inne Ctrl og dra over kvartaler for å legge dem til i bydelen sammen med parsellene i dem. Dra for å flytte kartet, rull for å zoome.",
-          "road": "Hold musepekeren over en bydel, hold inne Ctrl og dra over den ene siden av en gate (halve kjørebanen eller parsellene langs den) for å legge den siden til i bydelen sammen med parsellene. Dra for å flytte kartet, rull for å zoome."
-        }
-      },
       "failed": "Kunne ikke endre bydelen."
     }
   }

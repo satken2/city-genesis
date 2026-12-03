@@ -161,7 +161,6 @@
       "divisionsSecond": "Inndelinger langs side 2"
     },
     "layoutEmpty": "Ingen delstrekninger kan bygges. Endre området eller innstillingene.",
-    "gridHint": "Legger veier i rutenett. Venstreklikk et første og et andre punkt for å bestemme én side, og et tredje punkt for å utvide området i rett vinkel. Området deles likt etter antall inndelinger.",
     "shapeError": "Formen inneholder feil",
     "validationMaxSpan": "Avstanden mellom nodene {{start}}–{{end}} er {{distance}}m og overskrider grensen på {{limit}}m. Legg til en node underveis eller gjør avstanden kortere.",
     "validationCurve": "Spor {{track}}: Kurveradien er under minstekravet fra {{start}} til {{end}} m fra start.",
@@ -243,7 +242,6 @@
     "costInfo": "Byggekostnad",
     "costRatioHelp": "Veier på bru, under bakken eller over vanskelig terreng blir dyrere å bygge.",
     "placedContinue": "Traseen er lagt ut. Legg ut den neste.",
-    "stationHouseHint": "Tegn stasjonsbygningslinjen. Plattformer som linjen krysser, hører til stasjonen for denne stasjonsbygningen. Bygninger plasseres i begge ender av linjen og forbindes med en gangbru langs linjen. Stasjonsbygninger festes aldri til eksisterende veier eller spor (bare festing til rutenettet gjelder).",
     "platformSide": "Plattformside",
     "platformSideOutside": "Utside",
     "platformSideInside": "Innside",

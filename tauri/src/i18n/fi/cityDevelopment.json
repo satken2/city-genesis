@@ -16,7 +16,6 @@
     "splitHint": "Ota alueeseen mukaan kokonaisia teiden rajaamia kortteleita. Korttelin pitkän sivun suuntaiset tiet vedetään ”Teiden väli” -asetuksen välein ja poikittaiset tiet ”Korttelin pituus” -asetuksen välein.",
     "createParcels": "Luo tontit",
     "parcelArea": "Tontin pinta-ala",
-    "hint": "Maalaa kehitettävä alue pitämällä Ctrl-näppäintä pohjassa ja vetämällä hiiren vasemmalla painikkeella. Vedä vasemmalla painikkeella siirtääksesi karttaa ja zoomaa rullalla.",
     "clear": "Tyhjennä",
     "preview": "Esikatselu",
     "previewing": "Lasketaan…",
@@ -42,7 +41,6 @@
       "variantAuto": "Automaattinen (ympäristön mukaan)",
       "blocks": "Laajennuksen määrä",
       "blocksUnit": "korttelia",
-      "hint": "Pidä Ctrl painettuna ja maalaa sallittu alue. Kadut ja korttelit laajenevat automaattisesti parhaasta kohdasta.",
       "noCandidate": "Maalatulta alueelta ei löytynyt sopivaa laajennuskohtaa.",
       "previewed": "Voidaan laajentaa {{blocks}} korttelia ({{roads}} tieosuutta, {{parcels}} tonttia, arvio {{cost}}, {{rejected}} hylätty)",
       "created": "Laajennettiin {{blocks}} korttelia ({{roads}} tieosuutta, {{parcels}} tonttia, {{rejected}} hylätty)"

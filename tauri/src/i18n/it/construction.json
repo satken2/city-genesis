@@ -33,8 +33,6 @@
       "roadside": "Posizionamento lungo la strada",
       "frontage": "Fronte",
       "depth": "Profondità",
-      "parcelHint": "Clicca un lotto · Ctrl Modalità di posizionamento",
-      "placeHint": "Clic sinistro Fissa posizione · Ctrl Modalità di posizionamento",
       "snapped": "Agganciato alla strada",
       "searching": "Ricerca di una strada",
       "sizeHint": "1/2 Fronte · 3/4 Profondità · Maiusc 5 m",
@@ -219,7 +217,6 @@
   },
   "prop_placement": {
     "height": "Altezza dal suolo (m)",
-    "hint": "Scegli un tipo di elemento decorativo e posizionalo sul terreno. Trascina con il tasto centrale per ruotarlo e usa PagSu/PagGiù per cambiarne l'altezza (con Maiusc a passi di 1 m).",
     "modeLabel": "Modalità di posizionamento",
     "modeInstance": "Singolo",
     "modeScatter": "Ad area",

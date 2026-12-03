@@ -16,7 +16,6 @@
     "splitHint": "Zaznacz obszar obejmujący w całości kwartały otoczone drogami. Drogi równoległe do dłuższego boku kwartału zostaną wytyczone w odstępach ustawionych w polu „Odstęp między drogami”, a drogi prostopadłe – co odległość ustawioną w polu „Długość kwartału”.",
     "createParcels": "Utwórz działki",
     "parcelArea": "Powierzchnia działki",
-    "hint": "Przytrzymaj Ctrl i przeciągnij lewym przyciskiem, aby zamalować obszar do zagospodarowania. Przeciągnij lewym przyciskiem, aby przesunąć mapę, a kółkiem myszy przybliżaj i oddalaj.",
     "clear": "Wyczyść",
     "preview": "Podgląd",
     "previewing": "Obliczanie...",
@@ -42,7 +41,6 @@
       "variantAuto": "Automatycznie (jak w okolicy)",
       "blocks": "Skala rozbudowy",
       "blocksUnit": "kwartały",
-      "hint": "Przytrzymaj Ctrl i przeciągnij, aby zamalować obszar. Drogi i kwartały rozwiną się automatycznie z najlepszego punktu.",
       "noCandidate": "Nie znaleziono odpowiedniego miejsca do rozbudowy w zaznaczonym obszarze.",
       "previewed": "Można rozbudować o {{blocks}} kwartałów ({{roads}} odcinków dróg, {{parcels}} działek, szac. {{cost}}, {{rejected}} odrzuconych)",
       "created": "Rozbudowano o {{blocks}} kwartałów ({{roads}} odcinków dróg, {{parcels}} działek, {{rejected}} odrzuconych)"

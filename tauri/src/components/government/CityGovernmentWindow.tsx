@@ -31,6 +31,7 @@ import { StatusBadge } from "../common/StatusBadge";
 import { CityInsigniaButton } from "./CityInsigniaButton";
 import { CityRecords, type CityRecordsData } from "./CityRecords";
 import "./CityGovernmentWindow.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 /** Maximum city name length, limited to fit the cockpit UI and remain practical as a save name. */
 const CITY_NAME_MAX_LENGTH = 40;
@@ -129,6 +130,7 @@ function buildColumns(
 
 export function CityGovernmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const { t, i18n } = useTranslation();
+  useHintbarText(t("hint.cityGovernment"));
   useCurrencyUnit();
   const locale = resolveIntlLocale(i18n.language);
   const readOnly = usePlayMode(apiBaseUrl) === PLAY_MODE_READ_ONLY;

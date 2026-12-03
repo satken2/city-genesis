@@ -33,8 +33,6 @@
       "roadside": "Placering längs väg",
       "frontage": "Gatufront",
       "depth": "Djup",
-      "parcelHint": "Klicka på en tomt · Ctrl Placeringssätt",
-      "placeHint": "Vänsterklick Lås position · Ctrl Placeringssätt",
       "snapped": "Fäst mot väg",
       "searching": "Letar efter en väg",
       "sizeHint": "1/2 Gatufront · 3/4 Djup · Shift 5 m",
@@ -219,7 +217,6 @@
   },
   "prop_placement": {
     "height": "Höjd över marken (m)",
-    "hint": "Välj en typ av dekorobjekt och placera det i terrängen. Dra med mittknappen för att rotera och använd PageUp/PageDown för att ändra höjden (Shift för steg om 1 m).",
     "modeLabel": "Placeringsläge",
     "modeInstance": "Enskilt",
     "modeScatter": "Område",

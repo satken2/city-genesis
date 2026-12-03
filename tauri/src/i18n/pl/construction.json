@@ -33,8 +33,6 @@
       "roadside": "Wzdłuż drogi",
       "frontage": "Szerokość frontu",
       "depth": "Głębokość",
-      "parcelHint": "Kliknij działkę · Ctrl: sposób rozmieszczenia",
-      "placeHint": "Lewy przycisk: ustal położenie · Ctrl: sposób rozmieszczenia",
       "snapped": "Przyciągnięto do drogi",
       "searching": "Szukanie drogi",
       "sizeHint": "1/2: front · 3/4: głębokość · Shift: 5 m",
@@ -219,7 +217,6 @@
   },
   "prop_placement": {
     "height": "Wysokość nad ziemią (m)",
-    "hint": "Wybierz rodzaj obiektu dekoracyjnego i umieść go na terenie. Przeciągnij środkowym przyciskiem, aby obrócić; PageUp/PageDown zmienia wysokość (z Shift co 1 m).",
     "modeLabel": "Tryb rozmieszczania",
     "modeInstance": "Pojedynczo",
     "modeScatter": "Obszarowo",

@@ -719,18 +719,5 @@
         "description": "Budynki można stawiać również z dala od dróg, ale im dalej do drogi, tym gorszy dojazd. Fabryki i sklepy dłużej czekają na dostawy, a mieszkańcom coraz bardziej doskwierają dojazdy do pracy i na zakupy. Stawiaj budynki przy drogach albo doprowadź drogę tuż pod nie."
       }
     }
-  },
-  "hint": {
-    "buildingConstruction": "Wybierz działkę, aby zaplanować budynek. Od zaplanowania budynku do ukończenia budowy upływa trochę czasu.",
-    "parcelCreation": "Naciśnij Ctrl, aby otworzyć menu kołowe i wybrać sposób tworzenia, a potem kliknij w widoku 3D, aby wskazać obiekt. Dostosuj wymiary w panelu i zatwierdź.",
-    "transitCreation": "Klikaj lewym przyciskiem myszy, aby po kolei umieszczać przystanki; kliknij pierwszy przystanek, aby zamknąć pętlę. Przeciągnij odcinek, aby dodać punkt pośredni, przeciągnij punkt, aby go przesunąć, kliknij prawym przyciskiem, aby usunąć. Przy kursach tam i z powrotem umieść też przystanki na drodze powrotnej. Kliknij ponownie umieszczony przystanek albo upuść przystanek na inny, aby pojazd zatrzymywał się tam ponownie.",
-    "transitManagement": "Lista linii transportu publicznego. Możesz tu zmieniać ceny biletów i odstępy między kursami, a także tworzyć i usuwać linie. Cena biletu wpływa na wybór trasy przejazdu przez mieszkańców. Zbyt wysoka zmniejsza liczbę pasażerów i zwiększa liczbę posiadanych samochodów.",
-    "pathConstruction": "Budowa dróg i torów. Klikaj teren w widoku 3D: lewy przycisk dodaje wierzchołek, prawy zatwierdza kształt, a wierzchołki możesz przeciągać. Przytrzymaj Ctrl, aby otworzyć menu ustawień (łuk/prosta, przyciąganie). Klawisze 3/4 zmieniają wysokość nasypu i głębokość wykopu.",
-    "pathConstructionElevated": "Budowa dróg i torów. Klikaj teren w widoku 3D: lewy przycisk dodaje wierzchołek, prawy zatwierdza kształt, a wierzchołki możesz przeciągać. Przytrzymaj Ctrl, aby otworzyć menu ustawień (łuk/prosta, przyciąganie). PageUp/PageDown lub klawisze 1/2 zmieniają wysokość, a klawisze 3/4 – wysokość nasypu i głębokość wykopu.",
-    "bulldozer": "Tryb spychacza. Kliknij lewym przyciskiem myszy, aby usunąć pustą działkę, planowany budynek, planowaną drogę lub obiekt dekoracyjny terenu (obiekty dekoracyjne rozmieszczone obszarowo są po potwierdzeniu usuwane wraz z całym obszarem). Kliknij przycisk ponownie, aby wyjść z trybu.",
-    "bulldozerInstant": "Tryb spychacza. Kliknięcie lewym przyciskiem myszy natychmiast i bez potwierdzenia usuwa budynki, drogi, puste działki i obiekty dekoracyjne terenu. Budynki znikają razem z najemcami i obywatelami, a teren nie wraca do poprzedniego stanu (nie można usunąć ratusza, przejścia granicznego ani odcinków transportu publicznego; tylko obiekty dekoracyjne rozmieszczone obszarowo są po potwierdzeniu usuwane wraz z całym obszarem). Kliknij przycisk ponownie, aby wyjść z trybu.",
-    "cityBudget": "Zdecyduj, jak rozdzielić na kolejną turę środki uzyskane z podatków i prowadzonej działalności. Gdy urząd miasta kupuje materiały, np. na budowę dróg czy prowadzenie obiektów publicznych, może to robić tylko w granicach ustalonego tutaj budżetu. Jeśli limit budżetu jest za niski, pracownicy obiektów publicznych mogą zostać zwolnieni.",
-    "resourceEdit": "Tworzenie obszaru zasobów naturalnych. Wybierz rodzaj zasobu, a następnie klikaj teren. Lewy przycisk dodaje wierzchołek, kliknięcie krawędzi wstawia wierzchołek, a prawy przycisk usuwa wierzchołek. Wierzchołki możesz przesuwać, przeciągając je.",
-    "grading": "Klikaj lewym przyciskiem myszy, aby stawiać wierzchołki, i kliknij prawym, aby zatwierdzić obszar."
   }
 }

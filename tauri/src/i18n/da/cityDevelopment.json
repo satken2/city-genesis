@@ -16,7 +16,6 @@
     "splitHint": "Medtag hele karréer, der er omgivet af veje. Veje parallelt med karréens lange side lægges med »Vejafstand« imellem, og tværgående veje med »Karrélængde« imellem.",
     "createParcels": "Opret parceller",
     "parcelArea": "Parcelareal",
-    "hint": "Hold Ctrl nede, og træk med venstre knap for at male det område, der skal udbygges. Træk med venstre knap for at flytte kortet, og brug hjulet til at zoome.",
     "clear": "Ryd",
     "preview": "Forhåndsvisning",
     "previewing": "Beregner…",
@@ -42,7 +41,6 @@
       "variantAuto": "Automatisk (som omgivelser)",
       "blocks": "Udvidelsesomfang",
       "blocksUnit": "kvarterer",
-      "hint": "Hold Ctrl nede og træk for at male det tilladte område. Veje og kvarterer udvides automatisk fra det bedste punkt.",
       "noCandidate": "Der blev ikke fundet noget egnet sted at udvide i det malede område.",
       "previewed": "Kan udvide med {{blocks}} kvarterer ({{roads}} vejstrækninger, {{parcels}} grunde, ca. {{cost}}, {{rejected}} afvist)",
       "created": "Udvidede med {{blocks}} kvarterer ({{roads}} vejstrækninger, {{parcels}} grunde, {{rejected}} afvist)"

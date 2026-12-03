@@ -10,10 +10,10 @@ import { FlatTabs } from "../common/FlatTabs";
 import { MasterOverrideEditor } from "./MasterOverrideEditor";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { sendSessionReload } from "../../utils/ipc";
-import { setHintbarText } from "../../utils/hintbar";
 import { apportionSkillCounts, type ScenarioSkillDistribution } from "../../utils/scenarioSkills";
 import { resolveIntlLocale } from "../../utils/locale";
 import "./ScenarioToolsWindow.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 type CompleteConstructionResult = {
   completed_paths: number; completed_buildings: number; remaining_paths: number; remaining_buildings: number;
@@ -21,6 +21,7 @@ type CompleteConstructionResult = {
 
 export function ScenarioToolsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const { t, i18n } = useTranslation();
+  useHintbarText(t("hint.scenarioTools"));
   const playMode = usePlayMode(apiBaseUrl);
   const master = useMasterData();
   const [tab, setTab] = useState<"city" | "skills" | "master">("city");
@@ -94,10 +95,9 @@ export function ScenarioToolsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     return text;
   });
 
-  async function openTool(windowType: string, hintKey?: string) {
+  async function openTool(windowType: string) {
     if (!enabled) return;
     try {
-      await setHintbarText(hintKey ? t(hintKey) : "");
       await invoke("open_registered_window", { windowType });
     } catch (error) { setMessage({ text: errorMessage(error), error: true }); }
   }
@@ -128,7 +128,7 @@ export function ScenarioToolsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
         const result = await fetchApi<{ privatized_agents: number }>(buildApiUrl(apiBaseUrl, "/api/v1/scenario-tools/privatize-facilities"), { method: "POST" });
         return t("scenarioTools.privatized", { count: result.privatized_agents });
       })}>{t("scenarioTools.editor.privatize")}</button>
-      <button type="button" disabled={!enabled} onClick={() => void openTool("resource_edit", "hint.resourceEdit")}>{t("taskbar.menuResourceEdit")}</button>
+      <button type="button" disabled={!enabled} onClick={() => void openTool("resource_edit")}>{t("taskbar.menuResourceEdit")}</button>
       <button type="button" disabled={!enabled} onClick={() => void openTool("agent_creation")}>{t("taskbar.menuAgentCreation")}</button>
       <button type="button" disabled={!enabled} onClick={() => {
         void invoke("open_parameter_edit_window").catch(error => setMessage({ text: errorMessage(error), error: true }));

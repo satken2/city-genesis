@@ -40,6 +40,7 @@ import facilityIcon from "../../assets/images/alerts/facility-inoperative.svg";
 import collapseIcon from "../../assets/images/alerts/rubble.png";
 import resourceIcon from "../../assets/images/alerts/resource-warning.png";
 import "./PolicyPlanningWindow.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 type Finding = {
   type: string;
@@ -225,6 +226,7 @@ function PolicyDiagram({ root, rows, onCollapseEnd }: { root: DiagramRoot; rows:
 
 export function PolicyPlanningWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const { t, i18n } = useTranslation();
+  useHintbarText(t("hint.cityNotifications"));
   const master = useMasterData();
   const playMode = usePlayMode(apiBaseUrl);
   const periodUnit = useEpochPeriodUnit(apiBaseUrl);

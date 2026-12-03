@@ -42,7 +42,7 @@ import type { AgentMasterEntry, LandmarkMasterEntry, ParcelData } from "../../ty
 import { resolveBdCategoryIcon } from "../../utils/bdCategoryIcon";
 import { resolveParcelIcon } from "../../utils/parcelIcon";
 
-import { setHintbarText } from "../../utils/hintbar";
+import { useHintbarText } from "../../utils/hintbar";
 import {
   sendChangeState,
   sendChangeDisplay,
@@ -451,28 +451,10 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
     }
   }, [cityHallOnly, selectedVariant, masterData, editAgentId]);
 
-  /* ---- Hint bar display ---- */
-
-  /**
- * Show building construction controls in the hint bar when the panel opens;
- * clear the hints when it closes.
- */
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      await setHintbarText(editAgentId != null ? t("hint.buildingConstruction") :
-        placementMode === "parcel" ? t("building_construction.placement.parcelHint") :
-          `${t("building_construction.placement.placeHint")} · ${t("building_construction.placement.sizeHint")}`);
-    })().catch((err) => {
-      if (!cancelled) {
-        console.error("[BuildingConstruction] setHintbarText failed:", err);
-      }
-    });
-    return () => {
-      cancelled = true;
-      void setHintbarText("");
-    };
-  }, [t, placementMode, editAgentId]);
+  const placementHintKeys = { parcel: "hint.buildingParcel", free: "hint.buildingFree", roadside: "hint.buildingRoadside" } as const;
+  useHintbarText(t(editAgentId != null ? "hint.buildingEdit"
+    : selectedVariant === null ? "hint.buildingSelect"
+      : placementHintKeys[placementMode]));
 
   /* ---- Derived from master data ---- */
 

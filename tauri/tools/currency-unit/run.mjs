@@ -1,4 +1,5 @@
 import { build } from "esbuild";
+import { hintbarMock } from "../hintbar-mock.mjs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Window } from "happy-dom";
@@ -12,5 +13,5 @@ const runtime = resolve("tools/currency-unit/runtime.ts");
 await build({ entryPoints: ["tools/currency-unit/tests.tsx"], outfile: output, bundle: true,
   platform: "node", format: "esm", packages: "external", loader: { ".css": "empty" },
   define: { "import.meta.glob": "testTranslationGlob" }, inject: [runtime],
-  alias: { "@tauri-apps/api/core": runtime, "@tauri-apps/api/event": runtime, "@tauri-apps/plugin-opener": runtime } });
+  alias: { "@tauri-apps/api/core": runtime, "@tauri-apps/api/event": runtime, "@tauri-apps/plugin-opener": runtime }, plugins: [hintbarMock] });
 await import(pathToFileURL(output).href);

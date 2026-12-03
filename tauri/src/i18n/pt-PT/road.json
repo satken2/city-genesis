@@ -15,8 +15,6 @@
     "reassigned": "Transferido de: {{roads}}.",
     "segmentRemoved": "O troço n.º {{id}} foi retirado da estrada.",
     "segmentsAdded": "Troços adicionados: {{n}}.",
-    "memberEditHint": "Clique num troço para o adicionar ou retirar / Shift+clique para adicionar os troços que seguem a direito a partir dele",
-    "memberEditHintFor": "A editar os troços de «{{road}}» – {{hint}}",
     "memberEditing": "A editar troços (atualmente {{n}})",
     "memberEditDone": "Concluído",
     "traceOffer": "Adicionar também a esta estrada os troços que seguem a direito ({{n}})?",

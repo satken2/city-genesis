@@ -2,7 +2,7 @@
  * Tutorial window styles
  *
  * Dark glass design matching the hint bar, fixed at top center.
- * No title bar or close button; positioned directly below the hint bar.
+ * No title bar or close button; placed where the hint bar is, which stays hidden during the tutorial.
  */
 
 .tutorial-root {

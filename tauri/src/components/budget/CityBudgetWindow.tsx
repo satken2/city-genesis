@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { useMasterData } from "../../contexts/MasterDataContext";
-import { setHintbarText } from "../../utils/hintbar";
+import { useHintbarText } from "../../utils/hintbar";
 import { showNotification } from "../../utils/notification";
 import { resolveLedgerIcon } from "../../utils/ledgerIcon";
 import { STATUS_ACTIVE, STATUS_CONSTRUCTING } from "../../constants";
@@ -428,12 +428,7 @@ export function CityBudgetWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   // all cards show sliders only while the "Edit" button is active.
   const [isEditing, setIsEditing] = useState(false);
 
-  useEffect(() => {
-    setHintbarText(t("hint.cityBudget"));
-    return () => {
-      setHintbarText("");
-    };
-  }, [t]);
+  useHintbarText(t("hint.cityBudget"));
 
   const categories = useMemo(() => {
     if (!masterData?.budget_categories) return [];

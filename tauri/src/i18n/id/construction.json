@@ -33,8 +33,6 @@
       "roadside": "Penempatan di tepi jalan",
       "frontage": "Lebar muka",
       "depth": "Kedalaman",
-      "parcelHint": "Klik kavling · Ctrl Metode penempatan",
-      "placeHint": "Klik kiri Kunci posisi · Ctrl Metode penempatan",
       "snapped": "Menempel ke jalan",
       "searching": "Mencari jalan",
       "sizeHint": "1/2 Lebar muka · 3/4 Kedalaman · Shift 5m",
@@ -219,7 +217,6 @@
   },
   "prop_placement": {
     "height": "Tinggi dari permukaan tanah (m)",
-    "hint": "Pilih jenis objek dekoratif lalu tempatkan di medan. Seret dengan tombol tengah untuk memutar, dan tekan PageUp/PageDown untuk mengubah ketinggian (Shift untuk kelipatan 1 m).",
     "modeLabel": "Mode penempatan",
     "modeInstance": "Individual",
     "modeScatter": "Area",

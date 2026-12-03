@@ -263,7 +263,7 @@ export function useDevelopmentBrush(
   return {
     settings,
     running,
-    hint: t("cityDevelopment.hint"),
+    hint: t("hint.cityDevelopmentArea"),
     canPreview,
     canCreate,
     preview: previewDevelopment,

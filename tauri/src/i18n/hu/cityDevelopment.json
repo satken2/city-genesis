@@ -16,7 +16,6 @@
     "splitHint": "A kijelölésbe az utakkal határolt háztömböket teljes egészükben vedd bele. A háztömb hosszabb oldalával párhuzamos utak az „Utak távolsága”, a rá merőleges utak a „Háztömb hossza” szerinti közönként épülnek.",
     "createParcels": "Telkek létrehozása",
     "parcelArea": "Telekterület",
-    "hint": "Ctrl + bal egérgombos húzással fested ki a fejlesztendő területet. Bal egérgombos húzással mozgathatod a térképet, a görgővel nagyíthatsz és kicsinyíthetsz.",
     "clear": "Törlés",
     "preview": "Előnézet",
     "previewing": "Számítás…",
@@ -42,7 +41,6 @@
       "variantAuto": "Automatikus (környezet szerint)",
       "blocks": "Bővítés mértéke",
       "blocksUnit": "tömb",
-      "hint": "Tartsa lenyomva a Ctrl billentyűt és húzással jelölje ki az engedélyezett területet. Az utak és tömbök automatikusan a legjobb pontról terjeszkednek.",
       "noCandidate": "Nem található megfelelő bővítési hely a kijelölt területen.",
       "previewed": "{{blocks}} tömb bővíthető ({{roads}} útszakasz, {{parcels}} telek, becs. {{cost}}, {{rejected}} elutasítva)",
       "created": "{{blocks}} tömb bővítve ({{roads}} útszakasz, {{parcels}} telek, {{rejected}} elutasítva)"

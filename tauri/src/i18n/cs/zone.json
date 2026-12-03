@@ -25,16 +25,6 @@
       "modeHeading": "Způsob výběru",
       "modeBlock": "Celý blok",
       "modeRoad": "Strana ulice",
-      "hint": {
-        "create": {
-          "block": "Podržte Ctrl a táhněte přes bloky ohraničené silnicemi. Vybarvené bloky se i s parcelami stanou novou čtvrtí. Tažením posunete mapu, kolečkem ji přiblížíte či oddálíte.",
-          "road": "Podržte Ctrl a táhněte přes jednu stranu ulice (polovinu vozovky nebo přilehlé parcely). Tato strana ulice se i s parcelami stane novou čtvrtí. Tažením posunete mapu, kolečkem ji přiblížíte či oddálíte."
-        },
-        "expand": {
-          "block": "Najeďte myší na čtvrť, podržte Ctrl a táhněte přes bloky. Bloky se i s parcelami připojí k této čtvrti. Tažením posunete mapu, kolečkem ji přiblížíte či oddálíte.",
-          "road": "Najeďte myší na čtvrť, podržte Ctrl a táhněte přes jednu stranu ulice (polovinu vozovky nebo přilehlé parcely). Tato strana ulice se i s parcelami připojí k této čtvrti. Tažením posunete mapu, kolečkem ji přiblížíte či oddálíte."
-        }
-      },
       "failed": "Čtvrť se nepodařilo změnit."
     }
   }

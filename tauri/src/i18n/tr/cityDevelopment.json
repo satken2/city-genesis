@@ -16,7 +16,6 @@
     "splitHint": "Yollarla çevrili yapı adalarının tamamını alana dahil edin. Yapı adasının uzun kenarına paralel yollar “Yol aralığı” kadar, ona dik yollar ise “Yapı adası uzunluğu” kadar aralıklarla çizilir.",
     "createParcels": "Parsel oluştur",
     "parcelArea": "Parsel alanı",
-    "hint": "Geliştirilecek alanı boyamak için Ctrl tuşunu basılı tutup sol tuşla sürükleyin. Haritayı kaydırmak için sol tuşla sürükleyin, yakınlaştırıp uzaklaştırmak için tekerleği çevirin.",
     "clear": "Temizle",
     "preview": "Önizleme",
     "previewing": "Hesaplanıyor...",
@@ -42,7 +41,6 @@
       "variantAuto": "Otomatik (çevreye uygun)",
       "blocks": "Genişletme miktarı",
       "blocksUnit": "blok",
-      "hint": "Genişletmeye izin verilen alanı boyamak için Ctrl tuşuna basıp sürükleyin. Yollar ve bloklar en uygun noktadan otomatik genişler.",
       "noCandidate": "Boyanan alanda genişletmeye uygun yer bulunamadı.",
       "previewed": "{{blocks}} blok genişletilebilir ({{roads}} yol parçası, {{parcels}} parsel, tahm. {{cost}}, {{rejected}} reddedildi)",
       "created": "{{blocks}} blok genişletildi ({{roads}} yol parçası, {{parcels}} parsel, {{rejected}} reddedildi)"

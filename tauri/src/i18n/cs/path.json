@@ -161,7 +161,6 @@
       "divisionsSecond": "Počet dílů na 2. straně"
     },
     "layoutEmpty": "Nelze postavit žádný úsek. Změňte rozsah nebo nastavení.",
-    "gridHint": "Silnice se položí do pravoúhlé sítě. Levým kliknutím umístěte 1. a 2. bod a určete jednu stranu, 3. bodem oblast rozšiřte v pravém úhlu. Oblast se rovnoměrně rozdělí podle počtu dílů.",
     "shapeError": "Tvar obsahuje chyby.",
     "validationMaxSpan": "Vzdálenost mezi uzly {{start}}–{{end}} je {{distance}} m a překračuje limit {{limit}} m. Přidejte mezilehlý uzel nebo vzdálenost zkraťte.",
     "validationCurve": "Kolej {{track}}: poloměr oblouku ve vzdálenosti {{start}}–{{end}} m od počátku je pod normovým minimem.",
@@ -243,7 +242,6 @@
     "costInfo": "Stavební náklady",
     "costRatioHelp": "Stavba silnic na estakádách, pod zemí nebo ve členitém terénu zvyšuje stavební náklady.",
     "placedContinue": "Liniová stavba byla umístěna. Umístěte další.",
-    "stationHouseHint": "Položte čáru nádražní budovy. Nástupiště, která čára protne, budou patřit ke stanici této budovy. Na obou koncích čáry se postaví budovy a podél čáry se natáhne lávka. Nádražní budovy se nepřichytávají ke stávajícím silnicím ani kolejím (funguje jen přichytávání k mřížce).",
     "platformSide": "Strana nástupiště",
     "platformSideOutside": "Vnější",
     "platformSideInside": "Vnitřní",

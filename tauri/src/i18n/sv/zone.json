@@ -25,16 +25,6 @@
       "modeHeading": "Markeringssätt",
       "modeBlock": "Hela kvarter",
       "modeRoad": "Gatusida",
-      "hint": {
-        "create": {
-          "block": "Håll ned Ctrl och dra över kvarter som omges av gator. De målade kvarteren blir tillsammans med sina tomter en ny stadsdel. Dra för att flytta kartan och scrolla för att zooma.",
-          "road": "Håll ned Ctrl och dra över ena sidan av en gata (halva körbanan eller tomterna längs den). Den sidan av gatan blir tillsammans med sina tomter en ny stadsdel. Dra för att flytta kartan och scrolla för att zooma."
-        },
-        "expand": {
-          "block": "Håll muspekaren över en stadsdel, håll sedan ned Ctrl och dra över kvarter för att lägga till dem och deras tomter i stadsdelen. Dra för att flytta kartan och scrolla för att zooma.",
-          "road": "Håll muspekaren över en stadsdel, håll sedan ned Ctrl och dra över ena sidan av en gata (halva körbanan eller tomterna längs den) för att lägga till den sidan och dess tomter i stadsdelen. Dra för att flytta kartan och scrolla för att zooma."
-        }
-      },
       "failed": "Det gick inte att ändra stadsdelen."
     }
   }

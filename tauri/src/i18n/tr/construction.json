@@ -33,8 +33,6 @@
       "roadside": "Yol kenarına yerleştirme",
       "frontage": "Cephe genişliği",
       "depth": "Derinlik",
-      "parcelHint": "Bir parsele tıklayın · Ctrl: yerleştirme yöntemi",
-      "placeHint": "Sol tık: konumu sabitle · Ctrl: yerleştirme yöntemi",
       "snapped": "Yola hizalandı",
       "searching": "Yol aranıyor",
       "sizeHint": "1/2: cephe · 3/4: derinlik · Shift: 5 m",
@@ -219,7 +217,6 @@
   },
   "prop_placement": {
     "height": "Yerden yükseklik (m)",
-    "hint": "Bir dekor nesnesi türü seçip araziye yerleştirin. Orta fare tuşuyla sürükleyerek döndürebilir, PageUp/PageDown ile yüksekliği değiştirebilirsiniz (Shift ile 1 m adımlarla).",
     "modeLabel": "Yerleştirme modu",
     "modeInstance": "Tek tek",
     "modeScatter": "Alana dağıt",

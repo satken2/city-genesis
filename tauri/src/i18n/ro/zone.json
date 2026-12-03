@@ -25,16 +25,6 @@
       "modeHeading": "Mod de selecție",
       "modeBlock": "Cvartal întreg",
       "modeRoad": "Pe latură de stradă",
-      "hint": {
-        "create": {
-          "block": "Ține apăsat Ctrl și trage peste cvartalele mărginite de drumuri; cvartalele colorate devin, cu tot cu parcelele din ele, un cartier nou. Trage pentru a muta harta, folosește rotița pentru zoom.",
-          "road": "Ține apăsat Ctrl și trage peste o latură a unei străzi (jumătate din carosabil sau parcelele de pe acea parte); acea latură a străzii devine, cu tot cu parcelele ei, un cartier nou. Trage pentru a muta harta, folosește rotița pentru zoom."
-        },
-        "expand": {
-          "block": "Ține mouse-ul deasupra unui cartier, apoi ține apăsat Ctrl și trage peste cvartale pentru a le adăuga, cu tot cu parcelele lor, la acel cartier. Trage pentru a muta harta, folosește rotița pentru zoom.",
-          "road": "Ține mouse-ul deasupra unui cartier, apoi ține apăsat Ctrl și trage peste o latură a unei străzi (jumătate din carosabil sau parcelele de pe acea parte) pentru a o adăuga, cu tot cu parcelele ei, la acel cartier. Trage pentru a muta harta, folosește rotița pentru zoom."
-        }
-      },
       "failed": "Cartierul nu a putut fi modificat."
     }
   }

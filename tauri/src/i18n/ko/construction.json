@@ -33,8 +33,6 @@
       "roadside": "도로변 배치",
       "frontage": "전면 폭",
       "depth": "깊이",
-      "parcelHint": "필지 클릭 · Ctrl 배치 방식",
-      "placeHint": "좌클릭 위치 고정 · Ctrl 배치 방식",
       "snapped": "도로에 스냅됨",
       "searching": "도로 찾는 중",
       "sizeHint": "1/2 전면 폭 · 3/4 깊이 · Shift 5m",
@@ -219,7 +217,6 @@
   },
   "prop_placement": {
     "height": "지면으로부터 높이(m)",
-    "hint": "프롭 종류를 골라 지형에 배치하세요. 가운데 버튼 드래그로 회전, PageUp/PageDown으로 높이를 변경할 수 있습니다(Shift로 1m 단위).",
     "modeLabel": "배치 모드",
     "modeInstance": "개별",
     "modeScatter": "범위",

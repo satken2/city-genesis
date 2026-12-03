@@ -161,7 +161,6 @@
       "divisionsSecond": "Divisões no 2.º lado"
     },
     "layoutEmpty": "Não é possível construir nenhum troço. Altere a área ou as definições.",
-    "gridHint": "Constrói estradas em quadrícula. Clique com o botão esquerdo num primeiro e num segundo ponto para definir um lado e, com um terceiro ponto, estenda a área em ângulo reto. A área é dividida em partes iguais segundo o número de divisões.",
     "shapeError": "A forma tem erros.",
     "validationMaxSpan": "A distância entre os nós {{start}}–{{end}} é de {{distance}} m e excede o limite de {{limit}} m. Acrescente um nó intermédio ou encurte a distância.",
     "validationCurve": "Via {{track}}: entre {{start}} e {{end}} m a partir do início, o raio de curva fica abaixo do mínimo deste tipo.",
@@ -243,7 +242,6 @@
     "costInfo": "Custo de construção",
     "costRatioHelp": "Construir estradas em viaduto, em subterrâneo ou sobre relevo acidentado aumenta o custo de construção.",
     "placedContinue": "Traçado colocado. Coloque o traçado seguinte.",
-    "stationHouseHint": "Desenhe o segmento do edifício da estação. As plataformas atravessadas pelo segmento passam a pertencer à estação deste edifício. Nas duas pontas do segmento são colocados os edifícios, ligados por uma passagem superior ao longo dele. Os edifícios da estação não se ajustam às estradas nem às vias existentes (só se aplica o ajuste à grelha).",
     "platformSide": "Lado da plataforma",
     "platformSideOutside": "Exterior",
     "platformSideInside": "Interior",

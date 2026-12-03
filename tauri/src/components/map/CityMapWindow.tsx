@@ -24,6 +24,7 @@ import { useCityMapControls } from "./CityMapControls";
 import { useMapNavigation } from "./CityMapNavigation";
 import { useMapPins } from "./CityMapPins";
 import { FlatTabs } from "../common/FlatTabs";
+import { useHintbarText } from "../../utils/hintbar";
 
 type SidebarTab = "search" | "pins";
 
@@ -58,6 +59,7 @@ const CAMERA_MARKER_RADIUS_PX = 4;
 
 export function CityMapWindow({ apiBaseUrl, initialInfraProductId }: { apiBaseUrl: string; initialInfraProductId?: number }) {
   const { t } = useTranslation();
+  useHintbarText(t("hint.cityMap"));
   const mapRef = useRef<CityMapCanvasHandle>(null);
   const coordRef = useRef<HTMLSpanElement | null>(null);
   const zoomRef = useRef<HTMLSpanElement | null>(null);

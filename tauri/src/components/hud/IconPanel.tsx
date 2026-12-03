@@ -18,7 +18,6 @@ import { Fragment, useCallback, useEffect, useRef } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { useTranslation } from "react-i18next";
 
-import { setHintbarText } from "../../utils/hintbar";
 import { playSound } from "../../utils/playSound";
 import uiConfirmTickSound from "../../assets/sounds/ui-confirm-tick.opus";
 import {
@@ -77,17 +76,16 @@ export function IconPanel() {
       if (!icon.command && !icon.windowType) return;
       playSound(uiConfirmTickSound);
       // Icons calling Tauri commands directly do not alter Unity's state, so
-      // preserve the persistent mode and hint bar.
+      // preserve the persistent mode.
       if (icon.command) {
         await invoke(icon.command).catch(console.error);
         return;
       }
       if (!icon.windowType) return;
       // Opening an editing window clears the persistent mode through Rust's apply_mutex_rules.
-      await setHintbarText(icon.hintKey ? t(icon.hintKey) : "");
       await openRegisteredWindow(icon.windowType);
     },
-    [t],
+    [],
   );
 
   if (!visible) return null;

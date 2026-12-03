@@ -35,7 +35,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { emit } from "@tauri-apps/api/event";
 import { useMasterData } from "../../contexts/MasterDataContext";
 
-import { setHintbarText } from "../../utils/hintbar";
+import { useHintbarText } from "../../utils/hintbar";
 import { showNotification } from "../../utils/notification";
 import { playSound } from "../../utils/playSound";
 import confirmHitSound from "../../assets/sounds/hit-impact.opus";
@@ -350,30 +350,19 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId }: PathC
 
   /* ---- Hint bar display ---- */
 
-  /**
- * Show placement instructions in the hint bar when the panel opens or the selected variant changes.
- * Station building hints explain their relationship to lines and platforms; height_editable variants include
- * height shortcut instructions. Clear hints when the panel closes.
- */
-  const hintKey = selectedPathType === PATH_STATION_HOUSE
-    ? "path_construction.stationHouseHint"
+  // 既存パスの形状編集は最初から形が決まった段階で始まるので、頂点を置く手順を案内しない。
+  const hintKey = pathConstruction.selectedVariant === null
+    ? "hint.pathBuildSelect"
+    : !isNewBuild
+      ? "hint.pathBuildEdit"
+    : selectedPathType === PATH_STATION_HOUSE
+      ? "hint.pathBuildStationHouse"
     : pathConstruction.buildMethod === PATH_BUILD_METHOD_GRID
-      ? "path_construction.gridHint"
+      ? "hint.pathBuildGrid"
     : pathConstruction.heightEditable
-      ? "hint.pathConstructionElevated"
-      : "hint.pathConstruction";
-  useEffect(() => {
-    let cancelled = false;
-    setHintbarText(t(hintKey)).catch((err) => {
-      if (!cancelled) {
-        console.error("[PathConstruction] setHintbarText failed:", err);
-      }
-    });
-    return () => {
-      cancelled = true;
-      void setHintbarText("");
-    };
-  }, [t, hintKey]);
+      ? "hint.pathBuildElevated"
+      : "hint.pathBuild";
+  useHintbarText(t(hintKey));
 
   /* ---- Master data not loaded ---- */
 

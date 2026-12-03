@@ -42,6 +42,7 @@ import { requestConfirm } from "../../utils/confirmDialog";
 import { compactLocalizedText, missingEnglish, type LocalizedText } from "../../utils/locale";
 import { LocalizedTextFields } from "../common/LocalizedTextFields";
 import "./QuestEditPanel.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 type QuestEditPanelProps = {
   apiBaseUrl: string;
@@ -182,6 +183,7 @@ function isClauseValid(form: ClauseForm): boolean {
 
 export function QuestEditPanel({ apiBaseUrl, onClose, editQuestId }: QuestEditPanelProps) {
   const { t } = useTranslation();
+  useHintbarText(t("hint.questEdit"));
   const isEditMode = editQuestId != null;
   const base = apiBaseUrl.replace(/\/+$/, "");
 

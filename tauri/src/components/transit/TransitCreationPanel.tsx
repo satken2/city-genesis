@@ -43,7 +43,7 @@ import { useTranslation } from "react-i18next";
 import { emit, listen } from "@tauri-apps/api/event";
 import type { TransitMasterEntry, TransitRoutePoint } from "../../types";
 import { buildApiUrl, fetchApi } from "../../utils/api";
-import { setHintbarText } from "../../utils/hintbar";
+import { useHintbarText } from "../../utils/hintbar";
 import { showNotification } from "../../utils/notification";
 import { resolveTransitIcon } from "../../utils/pathIcon";
 import { useMasterData } from "../../contexts/MasterDataContext";
@@ -145,12 +145,7 @@ export function TransitCreationPanel({
     return masterData.transit[selectedTransitId] ?? null;
   }, [isEdit, editedLine, selectedTransitId, masterData, transitEntries]);
 
-  useEffect(() => {
-    void setHintbarText(t("hint.transitCreation"));
-    return () => {
-      void setHintbarText("");
-    };
-  }, [t]);
+  useHintbarText(t(isEdit ? "hint.transitRouteEdit" : "hint.transitCreation"));
 
   // While open, use a public transport 3D view (all lines plus planned roads/buildings).
   // STATE_EDIT_TRANSIT applies the same preset on type selection, but existing lines must

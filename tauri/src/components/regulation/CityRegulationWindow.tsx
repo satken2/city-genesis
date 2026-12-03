@@ -37,6 +37,7 @@ import { BUILDING_REG_KEYS, BuildingRegulationTab, type RepairTarget } from "./t
 import { IMMIGRATION_SCALAR_KEYS, ImmigrationTab } from "./tabs/ImmigrationTab";
 import { LaborTab, WELFARE_KEYS, type WelfareKey } from "./tabs/LaborTab";
 import "./CityRegulationWindow.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 const TABS = [
   { id: "labor", labelKey: "regulation.laborWelfareTitle" },
@@ -63,6 +64,7 @@ export function CityRegulationWindow({
   initialTab?: string;
 }) {
   const { t } = useTranslation();
+  useHintbarText(t("hint.cityRegulation"));
   const masterData = useMasterData();
 
   const [activeTab, setActiveTab] = useState<TabId>(() => TABS.find(tab => tab.id === initialTab)?.id ?? "traffic");

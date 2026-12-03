@@ -15,8 +15,6 @@
     "reassigned": "{{roads}}から付け替えました。",
     "segmentRemoved": "区間 #{{id}} を道路から外しました。",
     "segmentsAdded": "{{n}}区間を追加しました。",
-    "memberEditHint": "区間をクリックで追加・除外 / Shift+クリックでその区間から直進方向へまとめて追加",
-    "memberEditHintFor": "「{{road}}」の区間を編集中 — {{hint}}",
     "memberEditing": "区間を編集中(現在 {{n}}区間)",
     "memberEditDone": "完了",
     "traceOffer": "直進方向の {{n}}区間 も同じ道路にしますか?",

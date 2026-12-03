@@ -1,4 +1,5 @@
 import { build } from "esbuild";
+import { hintbarMock } from "../hintbar-mock.mjs";
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -13,7 +14,7 @@ await mkdir(resolve("node_modules/.cache"), { recursive: true });
 await build({ entryPoints: ["tools/props/tests.tsx"], outfile: output, bundle: true,
   platform: "node", format: "esm", packages: "external", loader: { ".css": "empty" },
   define: { "import.meta.glob": "globalThis.testImageGlob" },
-  plugins: [{ name: "props-runtime", setup(build) {
+  plugins: [hintbarMock, { name: "props-runtime", setup(build) {
     build.onResolve({ filter: /MasterDataContext$|usePlayMode$|^@tauri-apps\/api\/(core|event|window)$|^react-i18next$/ },
       () => ({ path: mock }));
   } }] });

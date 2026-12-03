@@ -15,8 +15,6 @@
     "reassigned": "Siirretty tieltä: {{roads}}.",
     "segmentRemoved": "Osuus #{{id}} poistettu tieltä.",
     "segmentsAdded": "Osuuksia lisätty: {{n}}.",
-    "memberEditHint": "Lisää tai poista osuus napsauttamalla / Vaihto+napsautus lisää kaikki osuudet, jotka jatkuvat siitä suoraan eteenpäin",
-    "memberEditHintFor": "Muokataan tien ”{{road}}” osuuksia – {{hint}}",
     "memberEditing": "Muokataan osuuksia (nyt {{n}})",
     "memberEditDone": "Valmis",
     "traceOffer": "Lisätäänkö myös suoraan eteenpäin jatkuvat osuudet ({{n}}) tähän tiehen?",

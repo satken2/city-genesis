@@ -161,7 +161,6 @@
       "divisionsSecond": "Liczba podziałów 2. boku"
     },
     "layoutEmpty": "Brak odcinków do zbudowania. Zmień obszar lub ustawienia.",
-    "gridHint": "Układa drogi w siatkę. Kliknij lewym przyciskiem pierwszy i drugi punkt, aby wyznaczyć jeden bok, a trzecim punktem rozciągnij obszar pod kątem prostym. Obszar zostanie podzielony na równe części zgodnie z liczbą podziałów.",
     "shapeError": "Kształt zawiera błędy.",
     "validationMaxSpan": "Odległość między węzłami {{start}}–{{end}} wynosi {{distance}} m i przekracza limit {{limit}} m. Dodaj węzeł pośredni lub skróć odległość.",
     "validationCurve": "Tor {{track}}: na odcinku {{start}}–{{end}} m od początku promień łuku jest mniejszy od minimum określonego w normie.",
@@ -243,7 +242,6 @@
     "costInfo": "Koszt budowy",
     "costRatioHelp": "Budowa dróg na estakadach, pod ziemią lub w trudnym terenie zwiększa koszt budowy.",
     "placedContinue": "Trasa infrastruktury została umieszczona. Umieść kolejną.",
-    "stationHouseHint": "Wytycz linię budynku stacji. Perony przecięte tą linią będą należeć do stacji tego budynku. Na obu końcach linii staną budynki stacji, a wzdłuż niej powstanie kładka. Budynek stacji nie przyciąga się do istniejących dróg ani torów (działa tylko przyciąganie do siatki).",
     "platformSide": "Strona peronu",
     "platformSideOutside": "Zewnętrzna",
     "platformSideInside": "Wewnętrzna",

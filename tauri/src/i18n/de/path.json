@@ -161,7 +161,6 @@
       "divisionsSecond": "Teilungen entlang Seite 2"
     },
     "layoutEmpty": "Keine baubaren Abschnitte. Ändern Sie den Bereich oder die Einstellungen.",
-    "gridHint": "Legt Straßen als Schachbrettmuster an. Setzen Sie per Linksklick einen ersten und einen zweiten Punkt, um eine Seite festzulegen; mit einem dritten Punkt erweitern Sie den Bereich im rechten Winkel. Der Bereich wird entsprechend den Teilungszahlen gleichmäßig aufgeteilt.",
     "shapeError": "Die Form enthält Fehler.",
     "validationMaxSpan": "Der Abstand zwischen den Knoten {{start}}–{{end}} beträgt {{distance}} m und überschreitet die Obergrenze von {{limit}} m. Fügen Sie dazwischen einen Knoten ein oder verkürzen Sie den Abstand.",
     "validationCurve": "Gleis {{track}}: Zwischen {{start}} und {{end}} m ab dem Anfang unterschreitet der Kurvenradius das Mindestmaß der Norm.",
@@ -243,7 +242,6 @@
     "costInfo": "Baukosten",
     "costRatioHelp": "Straßen als Hochstraße, im Untergrund oder in schwierigem Gelände zu bauen, erhöht die Baukosten.",
     "placedContinue": "Trasse platziert. Platzieren Sie die nächste Trasse.",
-    "stationHouseHint": "Ziehen Sie die Linie für das Bahnhofsgebäude. Bahnsteige, die diese Linie kreuzen, gehören zum Bahnhof dieses Bahnhofsgebäudes. An beiden Enden der Linie entstehen die Gebäudeteile, die entlang der Linie durch eine Verbindungsbrücke verbunden werden. Bahnhofsgebäude rasten nicht an bestehenden Straßen oder Gleisen ein (nur das Einrasten am Raster ist aktiv).",
     "platformSide": "Bahnsteigseite",
     "platformSideOutside": "Außen",
     "platformSideInside": "Innen",

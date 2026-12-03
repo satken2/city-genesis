@@ -15,8 +15,6 @@
     "reassigned": "Se reasignó desde {{roads}}.",
     "segmentRemoved": "Se quitó el tramo #{{id}} de la carretera.",
     "segmentsAdded": "Tramos agregados: {{n}}.",
-    "memberEditHint": "Clic en un tramo para agregarlo o quitarlo / Mayús+clic para agregar los tramos que siguen en línea recta",
-    "memberEditHintFor": "Editando los tramos de «{{road}}» — {{hint}}",
     "memberEditing": "Editando tramos (ahora: {{n}})",
     "memberEditDone": "Listo",
     "traceOffer": "¿Agregar también a esta carretera los tramos que siguen en línea recta (cantidad: {{n}})?",

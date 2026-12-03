@@ -16,7 +16,6 @@
     "splitHint": "Masukkan seluruh blok yang dikelilingi jalan ke dalam area. Jalan yang sejajar dengan sisi panjang blok dibuat setiap “Jarak antarjalan”, dan jalan yang tegak lurus dengannya dibuat setiap “Panjang blok”.",
     "createParcels": "Buat kavling",
     "parcelArea": "Luas kavling",
-    "hint": "Tahan Ctrl + seret kiri untuk mewarnai area yang akan dikembangkan. Seret kiri untuk menggeser peta, dan gulir untuk memperbesar atau memperkecil.",
     "clear": "Bersihkan",
     "preview": "Pratinjau",
     "previewing": "Menghitung...",
@@ -42,7 +41,6 @@
       "variantAuto": "Otomatis (ikuti sekitar)",
       "blocks": "Ukuran perluasan",
       "blocksUnit": "blok",
-      "hint": "Tahan Ctrl dan seret untuk mewarnai area yang diizinkan. Jalan dan blok akan meluas otomatis dari titik terbaik.",
       "noCandidate": "Tidak ditemukan lokasi yang cocok untuk diperluas di area tersebut.",
       "previewed": "Dapat memperluas {{blocks}} blok ({{roads}} ruas jalan, {{parcels}} kavling, perk. {{cost}}, {{rejected}} ditolak)",
       "created": "Memperluas {{blocks}} blok ({{roads}} ruas jalan, {{parcels}} kavling, {{rejected}} ditolak)"

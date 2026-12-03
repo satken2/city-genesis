@@ -41,6 +41,7 @@ import { resolveIntlLocale } from "../../utils/locale";
 import { requestConfirm } from "../../utils/confirmDialog";
 import { StatusBadge } from "../common/StatusBadge";
 import "./ConstructionProjectsWindow.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 /** Window type, also used as the sender label for IPC to Unity. */
 const WINDOW_TYPE = "construction_projects";
@@ -51,6 +52,7 @@ type ConstructionProjectsWindowProps = {
 
 export function ConstructionProjectsWindow({ apiBaseUrl }: ConstructionProjectsWindowProps) {
   const { t, i18n } = useTranslation();
+  useHintbarText(t("hint.constructionProjects"));
   useCurrencyUnit();
   const masterData = useMasterData();
   const locale = resolveIntlLocale(i18n.language);

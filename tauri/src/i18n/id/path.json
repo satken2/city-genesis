@@ -161,7 +161,6 @@
       "divisionsSecond": "Jumlah pembagian sisi ke-2"
     },
     "layoutEmpty": "Tidak ada segmen yang dapat dibuat. Ubah area atau pengaturannya.",
-    "gridHint": "Memasang jalan berpola kisi. Klik kiri untuk menempatkan titik pertama dan kedua guna menentukan satu sisi, lalu titik ketiga untuk melebarkan area secara tegak lurus. Area dibagi rata sesuai jumlah pembagian.",
     "shapeError": "Bentuk mengandung kesalahan.",
     "validationMaxSpan": "Jarak antara node {{start}}–{{end}} sebesar {{distance}}m melebihi batas {{limit}}m. Tambahkan node di tengahnya atau perpendek jaraknya.",
     "validationCurve": "Rel {{track}}: jari-jari lengkung pada {{start}}–{{end}} m dari titik awal berada di bawah batas minimum standar.",
@@ -243,7 +242,6 @@
     "costInfo": "Biaya pembangunan",
     "costRatioHelp": "Membangun jalan layang, jalan bawah tanah, atau jalan di atas medan yang rumit akan menaikkan biaya pembangunan.",
     "placedContinue": "Jalur telah ditempatkan. Tempatkan jalur berikutnya.",
-    "stationHouseHint": "Gambar garis bangunan stasiun. Peron yang berpotongan dengan garis ini menjadi bagian dari stasiun bangunan ini. Gedung bangunan stasiun ditempatkan di kedua ujung garis, dan jembatan penghubung dibangun di sepanjang garis. Bangunan stasiun tidak menempel ke jalan atau rel yang sudah ada (hanya penempelan ke grid yang berlaku).",
     "platformSide": "Sisi peron",
     "platformSideOutside": "Luar",
     "platformSideInside": "Dalam",

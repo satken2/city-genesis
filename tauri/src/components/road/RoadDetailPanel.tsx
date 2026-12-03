@@ -42,7 +42,7 @@ import {
   type RoadEditEndedPayload,
   type RoadTogglePathPayload,
 } from "../../utils/ipc";
-import { clearHintbarTextIf, setHintbarText } from "../../utils/hintbar";
+import { useHintbarText } from "../../utils/hintbar";
 import { resolveIntlLocale } from "../../utils/locale";
 import { resolvePathIcon } from "../../utils/pathIcon";
 import { ROAD_COLOR_PALETTE, ROAD_NAME_MAX_LENGTH } from "../../constants";
@@ -150,10 +150,10 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
   const offeredRef = useRef(false);
   /** Sequence number for each section-editing session. Match Unity edit_road:ended to prevent delayed previous-session ends from closing new edits. */
   const sessionRef = useRef(0);
-  /** Guidance this panel placed in the hint bar (match during cleanup to avoid clearing another panel's hints). */
-  const hintTextRef = useRef("");
 
   const refresh = useCallback(() => setRefreshKey((k) => k + 1), []);
+
+  useHintbarText(t(memberEditing ? "hint.roadMemberEdit" : "hint.roadDetail"));
 
   /* ---- Fetching ---- */
   useEffect(() => {
@@ -283,23 +283,18 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
   }, [apiBaseUrl]);
 
   /* ---- Section editing mode ---- */
-  /**
- * Clear editing display without sending to Unity. With clearHint=true, remove this panel's guidance from the hint bar.
- * When another road detail starts editing, its guidance has already replaced ours, so do not clear it.
- */
-  const dropMemberEdit = useCallback((clearHint: boolean) => {
+  /** Clear editing display without sending to Unity. */
+  const dropMemberEdit = useCallback(() => {
     editingRef.current = false;
     lastMembersSigRef.current = "";
     setMemberEditing(false);
-    if (clearHint && hintTextRef.current !== "") void clearHintbarTextIf(hintTextRef.current);
-    hintTextRef.current = "";
   }, []);
 
   // Unity ends editing only if it is editing this road's sections. It does not terminate unrelated modes entered
   // without the UI's knowledge, so this is safe from hidden panels and deletion/404 cleanup.
   const endMemberEdit = useCallback(() => {
     if (!editingRef.current) return;
-    dropMemberEdit(true);
+    dropMemberEdit();
     void sendEndRoadMemberEdit(roadId);
   }, [dropMemberEdit, roadId]);
 
@@ -310,7 +305,7 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
     let disposed = false;
     listen<{ label: string }>(ROAD_MEMBER_EDIT_STARTED_EVENT, (event) => {
       if (event.payload.label === ownLabel || !editingRef.current) return;
-      dropMemberEdit(false);
+      dropMemberEdit();
     })
       .then((fn) => (disposed ? fn() : (unlisten = fn)))
       .catch(console.error);
@@ -330,7 +325,7 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
       // Session numbers are positive integers. Missing/nonpositive numbers (Unity's fallback if not received) cannot match, so check road ID only.
       const endedSession = Number(sessionId);
       if (Number.isFinite(endedSession) && endedSession > 0 && endedSession !== sessionRef.current) return;
-      dropMemberEdit(true);
+      dropMemberEdit();
     })
       .then((fn) => (disposed ? fn() : (unlisten = fn)))
       .catch(console.error);
@@ -340,13 +335,13 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
     };
   }, [roadId, dropMemberEdit]);
 
-  // Panel closed. Rust ends Unity mode with edit_road:cancel, so clear only display and guidance.
+  // Panel closed. Rust ends Unity mode with edit_road:cancel, so clear only the display.
   useEffect(() => {
     let unlisten: (() => void) | undefined;
     let disposed = false;
     getCurrentWindow()
       .listen(ROAD_PANEL_CLOSING_EVENT, () => {
-        if (editingRef.current) dropMemberEdit(true);
+        if (editingRef.current) dropMemberEdit();
         setTracePreview(null);
       })
       .then((fn) => (disposed ? fn() : (unlisten = fn)))
@@ -367,16 +362,9 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
     sessionRef.current = nextSession !== sessionRef.current ? nextSession : (nextSession % 999_999_999) + 1;
     void emit(ROAD_MEMBER_EDIT_STARTED_EVENT, { label: getCurrentWindow().label });
     void sendStartRoadMemberEdit(road.road_id, road.color, road.path_ids, sessionRef.current);
-    // Include the road name to distinguish guidance from other road detail panels for cleanup matching.
-    const hint = t("road.memberEditHintFor", {
-      road: roadDisplayName(road.name, road.road_id, t),
-      hint: t("road.memberEditHint"),
-    });
-    hintTextRef.current = hint;
-    void setHintbarText(hint);
     loadRoadList();
     setNotice(null);
-  }, [road, t, loadRoadList]);
+  }, [road, loadRoadList]);
 
   // Also end section editing if the road disappears through another window (fetch 404).
   useEffect(() => {

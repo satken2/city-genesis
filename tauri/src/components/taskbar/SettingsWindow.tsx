@@ -37,6 +37,7 @@ import { SettingsRow } from "../common/SettingsRow";
 import { AUTO_INTERVAL_MAX_MINUTES, AUTO_INTERVAL_MIN_MINUTES } from "../hud/useEpochClock";
 import { defaultCurrencyUnit } from "../../utils/money";
 import "./SettingsWindow.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 /**
  * Preset display order, matching i18n settings.fontSize.<key>.
@@ -66,6 +67,7 @@ const COMPUTE_SETTING_ENABLED: boolean = false;
 
 export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const { t, i18n } = useTranslation();
+  useHintbarText(t("hint.settings"));
   const { fontSize, setFontSize, presetKey } = useFontSize();
 
   /**

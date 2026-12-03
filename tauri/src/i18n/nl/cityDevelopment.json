@@ -16,7 +16,6 @@
     "splitHint": "Neem hele bouwblokken die door wegen worden omsloten op in het gebied. Wegen evenwijdig aan de lange zijde van een blok komen om de “Wegafstand”, dwarswegen om de “Bloklengte”.",
     "createParcels": "Percelen maken",
     "parcelArea": "Perceeloppervlakte",
-    "hint": "Ctrl + slepen met links: gebied voor ontwikkeling inkleuren. Slepen met links: kaart verschuiven. Scrollwiel: in- en uitzoomen.",
     "clear": "Wissen",
     "preview": "Voorbeeld",
     "previewing": "Berekenen…",
@@ -42,7 +41,6 @@
       "variantAuto": "Automatisch (zoals omgeving)",
       "blocks": "Uitbreidingsomvang",
       "blocksUnit": "blokken",
-      "hint": "Houd Ctrl ingedrukt en sleep om het toegestane gebied te markeren. Wegen en blokken groeien automatisch vanaf het beste punt.",
       "noCandidate": "Geen geschikte plek gevonden om uit te breiden binnen het gemarkeerde gebied.",
       "previewed": "Kan uitbreiden met {{blocks}} blokken ({{roads}} wegdelen, {{parcels}} kavels, ca. {{cost}}, {{rejected}} afgewezen)",
       "created": "Uitgebreid met {{blocks}} blokken ({{roads}} wegdelen, {{parcels}} kavels, {{rejected}} afgewezen)"

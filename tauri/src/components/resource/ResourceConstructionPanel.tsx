@@ -29,7 +29,7 @@ import { ResourcePresetHint } from "./ResourcePresetHint";
 import { useResourcePresetInputs } from "../../hooks/useResourcePresetInputs";
 import { RESOURCE_MAX_AMOUNT_LIMIT } from "../../data/resourcePresets";
 
-import { setHintbarText } from "../../utils/hintbar";
+import { useHintbarText } from "../../utils/hintbar";
 import { showNotification } from "../../utils/notification";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import {
@@ -94,15 +94,7 @@ export function ResourceConstructionPanel({ apiBaseUrl, onClose }: ResourceConst
     }
   }, []);
 
-  /* ---- Hint bar text, cleared when the panel closes ---- */
-  useEffect(() => {
-    setHintbarText(t("hint.resourceEdit")).catch((err) => {
-      console.error("[ResourceConstructionPanel] setHintbarText failed:", err);
-    });
-    return () => {
-      void setHintbarText("");
-    };
-  }, [t]);
+  useHintbarText(t("hint.resourceEdit"));
 
   /* ---- Ensure Unity returns to STATE_NORMAL when the component is destroyed ---- */
   useEffect(() => {

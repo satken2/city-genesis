@@ -79,6 +79,7 @@ import { useCitizenPortraitSettings } from "../../hooks/useCitizenPortraitSettin
 import "../agent/AgentDetailPanel.css";
 import "../agent/AgentOperationPanel.css";
 import "./CitizenDetailPanel.css";
+import { useHintbarText } from "../../utils/hintbar";
 
 /** Window type, also used as the sender label for IPC to Unity. */
 const WINDOW_TYPE = "citizen_detail";
@@ -144,6 +145,7 @@ export function CitizenDetailPanel({
   initialVoice,
 }: CitizenDetailPanelProps) {
   const { t, i18n } = useTranslation();
+  useHintbarText(t("hint.citizenDetail"));
   useCurrencyUnit();
   const masterData = useMasterData();
   const [citizenData, setCitizenData] = useState<CitizenData | null>(null);

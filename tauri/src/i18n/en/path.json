@@ -161,7 +161,6 @@
       "divisionsSecond": "Divisions along side 2"
     },
     "layoutEmpty": "No sections can be built. Change the area or settings.",
-    "gridHint": "Lay roads in a grid. Left-click a first and second point to set one side, then a third point to extend the area at a right angle. The area is divided evenly by the division counts.",
     "shapeError": "The shape contains errors.",
     "validationMaxSpan": "The distance between nodes {{start}}–{{end}} is {{distance}}m, exceeding the {{limit}}m limit. Add an intermediate node or shorten the span.",
     "validationCurve": "Track {{track}}: curve radius is below the minimum from {{start}} to {{end}} m from the start.",
@@ -243,7 +242,6 @@
     "costInfo": "Construction Cost",
     "costRatioHelp": "Building roads on elevated or underground structures, or over complex terrain, increases the construction cost.",
     "placedContinue": "Path placed. Place the next path.",
-    "stationHouseHint": "Draw the station building line. Platforms crossed by the line belong to this station. Buildings are placed at both ends of the line, connected by an overhead bridge. Station buildings never snap to existing roads or tracks (only grid snapping applies).",
     "platformSide": "Platform Side",
     "platformSideOutside": "Outside",
     "platformSideInside": "Inside",

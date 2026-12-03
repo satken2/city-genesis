@@ -719,18 +719,5 @@
         "description": "Bangunan bisa saja didirikan jauh dari jalan, tetapi makin jauh jaraknya ke jalan, makin buruk aksesnya. Pabrik dan toko butuh waktu lebih lama untuk mendapatkan pasokan, sementara penghuni rumah menanggung beban perjalanan kerja dan belanja yang makin berat. Dirikan bangunan di tepi jalan, atau perpanjang jalan sampai tepat di dekatnya."
       }
     }
-  },
-  "hint": {
-    "buildingConstruction": "Anda dapat memilih kavling untuk merencanakan bangunan. Perlu waktu beberapa lama sejak bangunan direncanakan hingga pembangunannya selesai.",
-    "parcelCreation": "Tekan Ctrl untuk membuka menu roda dan memilih cara pembuatan, lalu klik layar 3D untuk menentukan target. Sesuaikan ukuran di panel, lalu konfirmasi.",
-    "transitCreation": "Klik kiri untuk meletakkan halte secara berurutan, lalu klik halte pertama untuk menutup putaran. Seret segmen untuk menambah titik lintasan, seret titik untuk memindahkannya, dan klik kanan untuk menghapus. Untuk operasi pulang-pergi, letakkan juga halte untuk arah pulang. Jika Anda mengklik lagi halte yang sudah diletakkan, atau menumpuk halte di atas halte lain, kendaraan akan berhenti lagi di sana.",
-    "transitManagement": "Daftar rute transportasi umum. Anda dapat mengatur tarif dan selang keberangkatan, serta membuat atau menghapus rute. Tarif memengaruhi pilihan rute perjalanan penduduk. Jika tarif terlalu mahal, penggunanya berkurang dan kepemilikan mobil bertambah.",
-    "pathConstruction": "Bangun jalan atau rel. Klik medan di layar 3D. Klik kiri untuk menambah titik sudut, klik kanan untuk menetapkan bentuk, dan seret titik sudut untuk memindahkannya. Tahan Ctrl untuk membuka menu pengaturan (lengkung/lurus, penempelan). Tekan tombol 3/4 untuk mengubah tinggi timbunan/galian.",
-    "pathConstructionElevated": "Bangun jalan atau rel. Klik medan di layar 3D. Klik kiri untuk menambah titik sudut, klik kanan untuk menetapkan bentuk, dan seret titik sudut untuk memindahkannya. Tahan Ctrl untuk membuka menu pengaturan (lengkung/lurus, penempelan). Tekan PageUp/PageDown atau tombol 1/2 untuk mengubah ketinggian, dan tombol 3/4 untuk mengubah tinggi timbunan/galian.",
-    "bulldozer": "Mode buldoser. Klik kiri untuk menghapus lahan kosong, bangunan yang sedang direncanakan, jalan yang sedang direncanakan, dan objek dekoratif medan (objek dekoratif yang disebar di suatu area dihapus bersama seluruh areanya setelah konfirmasi). Tekan tombol sekali lagi untuk keluar.",
-    "bulldozerInstant": "Mode buldoser. Klik kiri untuk langsung menghapus bangunan, jalan, lahan kosong, dan objek dekoratif medan tanpa konfirmasi. Bangunan lenyap beserta penyewa dan warganya, dan medan tidak dapat dikembalikan seperti semula (balai kota, pos pemeriksaan perbatasan, dan segmen transportasi umum tidak dapat dihapus; hanya objek dekoratif yang disebar di suatu area yang dihapus bersama seluruh areanya setelah konfirmasi). Tekan tombol sekali lagi untuk keluar.",
-    "cityBudget": "Tentukan cara mengalokasikan dana yang diperoleh dari pajak dan pengelolaan usaha untuk periode berikutnya. Saat pemerintah kota membeli barang untuk pembangunan jalan, pengoperasian fasilitas umum, dan sebagainya, pembelian hanya dapat dilakukan dalam batas anggaran yang ditentukan di sini. Selain itu, jika anggaran tidak mencukupi, pegawai fasilitas umum dapat diberhentikan.",
-    "resourceEdit": "Buat area sumber daya alam. Pilih jenis sumber daya, lalu klik medan. Klik kiri untuk menambah titik sudut, klik sisi untuk menyisipkan titik sudut, dan klik kanan untuk menghapus titik sudut. Seret titik sudut untuk memindahkan posisinya.",
-    "grading": "Klik kiri untuk meletakkan titik sudut, lalu klik kanan untuk menetapkan area."
   }
 }

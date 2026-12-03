@@ -719,18 +719,5 @@
         "description": "Budovy lze stavět i daleko od silnic, ale čím je silnice dál, tím horší je dostupnost. Továrny a obchody déle shánějí zásoby a domácnostem se prodlužuje dojíždění i cesty za nákupy. Stavte budovy podél silnic, nebo k nim silnici prodlužte."
       }
     }
-  },
-  "hint": {
-    "buildingConstruction": "Výběrem parcely můžete naplánovat budovu. Od naplánování do dokončení stavby uplyne nějaký čas.",
-    "parcelCreation": "Klávesou Ctrl otevřete kruhové menu a vyberte způsob vytvoření, pak kliknutím ve 3D zobrazení určete cíl. Rozměry upravte v panelu a potvrďte.",
-    "transitCreation": "Levým kliknutím postupně umisťujte zastávky; kliknutím na první zastávku okruh uzavřete. Přetažením úseku přidáte průjezdní bod, přetažením bodu ho přesunete, pravým kliknutím smažete. U kyvadlového provozu umístěte i zastávky pro zpáteční směr. Opětovným kliknutím na umístěnou zastávku nebo přetažením zastávky na jinou zastávku zde spoj zastaví znovu.",
-    "transitManagement": "Seznam linek veřejné dopravy. Můžete upravovat jízdné a intervaly nebo linky zakládat a rušit. Jízdné ovlivňuje, jakou trasu obyvatelé volí. Příliš vysoké jízdné snižuje počet cestujících a zvyšuje počet aut.",
-    "pathConstruction": "Stavba silnic a kolejí. Klikněte na terén ve 3D zobrazení: levým kliknutím přidáte vrchol, pravým kliknutím potvrdíte tvar a vrcholy lze přesouvat přetažením. Podržením Ctrl otevřete nabídku nastavení (oblouk/přímka, přichytávání). Klávesami 3/4 měníte výšku náspu či zářezu.",
-    "pathConstructionElevated": "Stavba silnic a kolejí. Klikněte na terén ve 3D zobrazení: levým kliknutím přidáte vrchol, pravým kliknutím potvrdíte tvar a vrcholy lze přesouvat přetažením. Podržením Ctrl otevřete nabídku nastavení (oblouk/přímka, přichytávání). Klávesami PageUp/PageDown nebo 1/2 měníte výšku, klávesami 3/4 výšku náspu či zářezu.",
-    "bulldozer": "Režim buldozeru. Levým kliknutím odstraníte prázdné parcely, plánované budovy, plánované silnice a dekorativní objekty v terénu (plošně rozmístěné objekty se po potvrzení odstraní celé najednou). Dalším stisknutím tlačítka režim ukončíte.",
-    "bulldozerInstant": "Režim buldozeru. Levým kliknutím okamžitě a bez potvrzení smažete budovy, silnice, prázdné parcely a dekorativní objekty v terénu. Budovy zmizí i s nájemci a obyvateli a terén se do původního stavu nevrátí (radnici, hraniční přechod a úseky veřejné dopravy smazat nelze; jen plošně rozmístěné objekty se po potvrzení odstraní celé najednou). Dalším stisknutím tlačítka režim ukončíte.",
-    "cityBudget": "Rozhodněte, jak rozdělit prostředky získané z daní a z provozu služeb na další kolo. Když městská správa nakupuje materiál na stavbu silnic nebo provoz veřejných zařízení, může nakupovat jen v rámci zde stanoveného rozpočtu. Při nedostatečném rozpočtu může dojít i k propouštění zaměstnanců veřejných zařízení.",
-    "resourceEdit": "Vytvoření oblasti přírodních zdrojů. Vyberte typ zdroje a klikněte na terén. Levým kliknutím přidáte vrchol, kliknutím na hranu vložíte vrchol a pravým kliknutím vrchol odstraníte. Přetažením vrchol přesunete.",
-    "grading": "Levým kliknutím umisťujte vrcholy, pravým kliknutím potvrďte oblast."
   }
 }

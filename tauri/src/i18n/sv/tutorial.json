@@ -719,18 +719,5 @@
         "description": "Du kan bygga även på platser långt från vägar, men ju längre det är till vägen, desto sämre blir tillgängligheten. Fabriker och butiker behöver längre tid för att skaffa varor, och för bostäder blir pendling och inköp mer betungande. Bygg längs vägarna eller dra en väg ända fram till byggnaden."
       }
     }
-  },
-  "hint": {
-    "buildingConstruction": "Välj en tomt för att planera en byggnad. Det tar en stund från att byggnaden planeras tills den är färdigställd.",
-    "parcelCreation": "Öppna hjulmenyn med Ctrl och välj hur du vill skapa, klicka sedan i 3D-vyn för att ange vad det gäller. Justera måtten i panelen och bekräfta.",
-    "transitCreation": "Vänsterklicka för att placera hållplatser i tur och ordning, och klicka på den första hållplatsen för att sluta slingan. Dra i en delsträcka för att lägga till en via-punkt, dra i en punkt för att flytta den och högerklicka för att ta bort den. För trafik fram och tillbaka placerar du även hållplatserna för returresan. Klicka på en placerad hållplats igen, eller släpp en hållplats på en annan hållplats, så stannar linjen där en gång till.",
-    "transitManagement": "Lista över kollektivtrafikens linjer. Här kan du justera biljettpriser och avgångsintervall samt skapa och ta bort linjer. Biljettpriset påverkar invånarnas val av resväg. Är det för högt minskar antalet resenärer och fler skaffar bil.",
-    "pathConstruction": "Bygg vägar och spår. Klicka på terrängen i 3D-vyn: vänsterklicka för att lägga till hörnpunkter, högerklicka för att bestämma formen och dra i hörnpunkterna för att flytta dem. Håll ned Ctrl för att öppna inställningsmenyn (kurva/rak och fästning). Med tangenterna 3/4 ändrar du höjden för bank och skärning.",
-    "pathConstructionElevated": "Bygg vägar och spår. Klicka på terrängen i 3D-vyn: vänsterklicka för att lägga till hörnpunkter, högerklicka för att bestämma formen och dra i hörnpunkterna för att flytta dem. Håll ned Ctrl för att öppna inställningsmenyn (kurva/rak och fästning). Med PageUp/PageDown eller tangenterna 1/2 ändrar du höjden, och med 3/4 höjden för bank och skärning.",
-    "bulldozer": "Bulldozerläge. Vänsterklicka för att ta bort tomma tomter, planerade byggnader, planerade vägar och dekorobjekt i terrängen (dekorobjekt som placerats över ett område tas bort som hela området efter bekräftelse). Tryck på knappen igen för att avsluta.",
-    "bulldozerInstant": "Bulldozerläge. Vänsterklicka för att omedelbart ta bort byggnader, vägar, tomma tomter och dekorobjekt i terrängen utan bekräftelse. Byggnader försvinner tillsammans med hyresgäster och medborgare, och terrängen återställs inte (stadshuset, gränskontrollen och kollektivtrafikens delsträckor kan inte tas bort; bara dekorobjekt som placerats över ett område tas bort som hela området efter bekräftelse). Tryck på knappen igen för att avsluta.",
-    "cityBudget": "Bestäm hur pengarna från skatter och verksamheter ska fördelas under nästa period. När stadsförvaltningen köper in material för vägbyggen eller drift av offentliga anläggningar kan den bara köpa inom den budget som bestäms här. Om budgeten inte räcker kan personal på offentliga anläggningar också sägas upp.",
-    "resourceEdit": "Skapa ett område med naturresurser. Välj typ av resurs och klicka sedan på terrängen. Vänsterklicka för att lägga till en hörnpunkt, klicka på en kant för att infoga en hörnpunkt och högerklicka för att ta bort en hörnpunkt. Dra för att flytta en hörnpunkt.",
-    "grading": "Vänsterklicka för att placera hörnpunkter och högerklicka för att bestämma området."
   }
 }
