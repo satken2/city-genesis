@@ -3,7 +3,7 @@
  *
  * Arrange icons horizontally at the same size as the system tray.
  * With a fixed button count, width is fixed to match DISPLAY_TRAY_WIDTH in `window.rs`: 30px × 7 buttons + 1px
- * divider + 6px × 7 gaps + 8px × 2 padding + 1px × 2 borders = 271px.
+ * divider + 6px × 7 gaps + 9px × 2 padding = 271px.
  */
 
 .display-tray {
@@ -12,7 +12,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 4px 8px;
+  padding: 5px 9px;
   box-sizing: border-box;
 }
 

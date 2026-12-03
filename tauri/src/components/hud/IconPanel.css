@@ -2,8 +2,8 @@
  * Icon panel styles (vertical menu at the left edge)
  *
  * The panel background is transparent, making each button float above the 3D view.
- * Draw rounded surfaces, borders, and shadows in CSS, with padded icon images inside. Keeping frames/shadows out
- * of image assets preserves consistency when replacing icons.
+ * Draw rounded surfaces in CSS, with padded icon images inside. Keeping surfaces out of image assets preserves
+ * consistency when replacing icons. Like the other HUD panels, surfaces have no border or shadow.
  * Use the shared navy token as a solid surface: icon assets already contain tonal variation, and shaded surfaces
  * would blur the overall appearance of a vertical stack.
  *
@@ -32,32 +32,26 @@
   width: 46px;
   height: 46px;
   flex-shrink: 0;
-  padding: 3px;
+  padding: 4px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 12px;
   background: var(--flat-surface);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  transition: background-color 0.16s ease, transform 0.16s ease;
 }
 
 .hud-icon-btn.icon-panel-slot:hover {
   background: var(--flat-raised-hover);
-  border-color: var(--flat-accent);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
   transform: translateY(-2px);
 }
 
-/* Depress the surface while pressed (weaker shadow and a 1px downward shift). */
+/* Depress the surface while pressed (a 1px downward shift). */
 .hud-icon-btn.icon-panel-slot:active {
   transform: translateY(1px);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
-/* Indicate an active toggle (district editing) with an orange surface and border. */
+/* Indicate an active toggle (district editing) with an orange surface and the shared inner line from `hud.css`. */
 .hud-icon-btn.icon-panel-slot.hud-icon-btn--active {
   background: rgba(205, 70, 24, 0.64);
-  border-color: #e95420;
 }
 
 .hud-icon-btn.icon-panel-slot.hud-icon-btn--active:hover {

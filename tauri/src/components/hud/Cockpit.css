@@ -15,13 +15,13 @@
   overflow: hidden;
 }
 
-/* The row plus the panel border equals COCKPIT_HEIGHT in `window.rs`. */
+/* この行の高さが `window.rs` の COCKPIT_HEIGHT になる。 */
 .cockpit-main {
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 74px;
-  padding: 8px 10px;
+  height: 76px;
+  padding: 9px 11px;
 }
 
 /*
@@ -86,17 +86,16 @@
  * deletion.
  * Cover the panel with construction-site yellow/black stripes, visible in peripheral vision while looking at the
  * 3D view.
- * Overlay stripes on the navy gradient to reduce saturation and keep overlaid text legible.
+ * Overlay translucent stripes on the panel color to reduce saturation and keep overlaid text legible.
  */
-.cockpit--bulldozer {
+.hud-panel.cockpit--bulldozer {
   background:
     repeating-linear-gradient(
       45deg,
       rgba(240, 180, 41, 0.55) 0 12px,
       rgba(8, 10, 14, 0.88) 12px 24px
     ),
-    linear-gradient(180deg, rgba(18, 28, 44, 0.92) 0%, rgba(12, 20, 32, 0.96) 100%);
-  border-color: rgba(240, 180, 41, 0.6);
+    var(--flat-surface);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
 
@@ -211,7 +210,9 @@
 
 .cockpit-date-weather { display: flex; align-items: center; gap: 0.25rem; min-width: 0; }
 .cockpit-weather { flex-shrink: 0; font-size: 1rem; color: #d8e5f2; white-space: nowrap; }
-.cockpit-weather-select { display: inline-flex; align-items: center; gap: 0.25rem; min-width: 0; border: 1px solid #52677e; border-radius: 4px; padding: 0.15rem 0.3rem; background: #172638; cursor: pointer; }
+/* 枠は失敗を示すときだけ色を付ける。普段は透明にして幅を変えない。 */
+.cockpit-weather-select { display: inline-flex; align-items: center; gap: 0.25rem; min-width: 0; border: 1px solid transparent; border-radius: 4px; padding: 0.15rem 0.3rem; background: transparent; cursor: pointer; }
+.cockpit-weather-select:hover { background: rgba(255, 255, 255, 0.08); }
 .cockpit-weather-select:focus-visible { outline: 2px solid #9bcef9; outline-offset: 1px; }
 .cockpit-weather--error { border-color: #ff9b87; }
 
@@ -349,16 +350,15 @@
   justify-content: center;
   border: none;
   border-radius: 8px;
-  background: linear-gradient(135deg, #1a5fb4, #1c71d8);
+  background: #1c71d8;
   color: #f6fbff;
   cursor: pointer;
   transition: background 0.15s, transform 0.1s;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
   flex-shrink: 0;
 }
 
 .cockpit-epoch-btn:hover {
-  background: linear-gradient(135deg, #2563c4, #2e7de8);
+  background: #2e7de8;
 }
 
 .cockpit-epoch-btn:active {
@@ -390,7 +390,7 @@
   gap: 12px;
   padding: 0 16px;
   border-radius: inherit;
-  background: linear-gradient(180deg, rgb(18, 28, 44) 0%, rgb(12, 20, 32) 100%);
+  background: var(--flat-surface);
   font-size: 1.33rem;
   font-weight: 800;
   letter-spacing: 0.04em;

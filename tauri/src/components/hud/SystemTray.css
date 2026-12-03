@@ -16,13 +16,13 @@
   overflow: hidden;
 }
 
-/* Without the label, the row plus the panel border equals SYSTEM_TRAY_HEIGHT in `window.rs`. */
+/* ラベルが無いとき、この行の高さが `window.rs` の SYSTEM_TRAY_HEIGHT になる。 */
 .system-tray-icons {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 4px 8px;
+  padding: 5px 9px;
 }
 
 /* The panel's rounded corners and overflow clip this band, so it reads as part of the tray. */

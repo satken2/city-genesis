@@ -1,24 +1,16 @@
 /**
  * Shared HUD styles (icon panel, cockpit, system tray, display tray, citizen voice)
  *
- * Each window exactly covers its panel, so panels fill the window. Rounded corners and borders visually lift
- * them above Unity's 3D view.
- * Match the existing dark navy theme.
+ * Each window exactly covers its panel, so panels fill the window.
+ * パネルは角丸の単色の面だけで3D画面と分け、枠線・グラデーション・影は付けない。影は窓の外に出られず切れる。
  */
 
 /* ─── Shared panel appearance ─── */
 
 .hud-panel {
   display: flex;
-  background: linear-gradient(
-    180deg,
-    rgba(18, 28, 44, 0.92) 0%,
-    rgba(12, 20, 32, 0.96) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--flat-surface);
   border-radius: 10px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(16px);
   user-select: none;
   color: #e5eef9;
   font-family: "Segoe UI", sans-serif;

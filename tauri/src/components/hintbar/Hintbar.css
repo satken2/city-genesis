@@ -1,9 +1,7 @@
 /**
  * Hint bar styles
  *
- * Rounded hint bar fixed at the top center of the screen.
- * Use the HUD's dark navy theme, with translucency and blur to distinguish it from the background without
- * excessive prominence.
+ * Rounded hint bar fixed at the top center of the screen, with the same solid surface as the HUD panels.
  */
 
 .hintbar-root {
@@ -21,7 +19,6 @@
  * Hint bar frame
  * Use 100% width to fill the window, which occupies exactly 65% of the screen.
  * Rounded corners give a popup appearance. Reserve min-height for roughly two lines of text.
- * Use backdrop-filter to blur underlying content for legibility.
  */
 .hintbar-frame {
   width: 100%;
@@ -30,14 +27,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(
-    180deg,
-    rgba(22, 34, 52, 0.94) 0%,
-    rgba(14, 24, 38, 0.98) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--flat-surface);
   border-radius: 14px;
-  backdrop-filter: blur(16px);
   pointer-events: auto;
   box-sizing: border-box;
 }

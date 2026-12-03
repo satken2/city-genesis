@@ -1,8 +1,8 @@
 /**
  * Public service adequacy meter styles (persistent in the cockpit)
  *
- * Fit within 52px: the cockpit's 58px interior (76px window minus 8px vertical panel padding and 1px border on
- * each side), minus this widget's 3px padding on each side.
+ * Fit within 52px: the cockpit's 58px interior (76px window minus 9px vertical panel padding on each side), minus
+ * this widget's 3px padding on each side.
  * Stack a 34px track, 3px gap, and 14px icon.
  * The entire widget is one button, so clicking between bars also opens public facilities.
  */

@@ -1,7 +1,7 @@
 /**
  * Tutorial window styles
  *
- * Dark glass design matching the hint bar, fixed at top center.
+ * Solid surface matching the hint bar, fixed at top center.
  * No title bar or close button; placed where the hint bar is, which stays hidden during the tutorial.
  */
 
@@ -27,15 +27,8 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background: linear-gradient(
-    180deg,
-    rgba(22, 34, 52, 0.96) 0%,
-    rgba(14, 24, 38, 0.99) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--flat-surface);
   border-radius: 14px;
-  backdrop-filter: blur(16px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
   pointer-events: auto;
   box-sizing: border-box;
   overflow: hidden;
@@ -92,10 +85,10 @@
 }
 
 .tutorial-complete-button {
-  padding: 6px 16px;
-  border: 1px solid rgba(78, 161, 255, 0.4);
+  padding: 7px 17px;
+  border: none;
   border-radius: 8px;
-  background: linear-gradient(135deg, rgba(26, 95, 180, 0.6), rgba(28, 113, 216, 0.6));
+  background: var(--flat-selected);
   color: #e5eef9;
   font-size: 1rem;
   font-weight: 500;
@@ -106,8 +99,7 @@
 }
 
 .tutorial-complete-button:hover:not(:disabled) {
-  background: linear-gradient(135deg, rgba(26, 95, 180, 0.85), rgba(28, 113, 216, 0.85));
-  border-color: rgba(78, 161, 255, 0.7);
+  background: var(--flat-selected-hover);
 }
 
 .tutorial-complete-button:disabled {
