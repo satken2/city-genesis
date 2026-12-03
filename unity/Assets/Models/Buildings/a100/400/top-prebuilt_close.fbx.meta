@@ -12,11 +12,6 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_COPPER_PATINA
-    second: {fileID: 2100000, guid: cdc0ad6639dd21b8fd126fbc6981263f, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
       name: MAT_GRANITE_PAVER
     second: {fileID: 2100000, guid: 10d3560257638f8e757dca61aad7881d, type: 2}
   - first:
@@ -24,6 +19,16 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: MAT_WINDOW_CIVIC
     second: {fileID: 2100000, guid: c2dfd75eaa25f80f3777782ea73ca603, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_BRICK_RUSSET
+    second: {fileID: 2100000, guid: f3bb9cf5be7f9bf5745c1fbb3d91bb70, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_ZINC_ROOF
+    second: {fileID: 2100000, guid: bf8085b165e04a5cba2b0cd764dac0ac, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
