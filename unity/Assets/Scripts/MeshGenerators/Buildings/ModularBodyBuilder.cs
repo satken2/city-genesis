@@ -1022,12 +1022,13 @@ public static class ModularBodyBuilder
     /// <summary>
     /// Place {folder}/{series}1, 2, … and {series}-single1, 2, … at <see cref="ScatterLayout"/> positions outside keepClear, obstacles and,
     /// unless overFootprint, the footprint. Single kinds appear at most once per building. Do nothing if absent.
+    /// openGround places them as machines working open ground (<see cref="ScatterLayout.OPEN_GROUND_FILL_RATIO"/>, any direction).
     /// </summary>
     private static void GenerateScatter(
         string folder, string series, Vector2[] site, Vector2[] footprint, bool overFootprint, Vector2[] keepClear, float seed,
         Vector3 centerPointWorld, bool deformToTerrain,
         List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes,
-        IReadOnlyList<Vector2[]> obstacles = null)
+        IReadOnlyList<Vector2[]> obstacles = null, bool openGround = false)
     {
         using var scope = scatterMarker.Auto();
         var parts = new SiteParts();
@@ -1038,7 +1039,8 @@ public static class ModularBodyBuilder
             return;
         }
 
-        List<ScatterLayout.Item> items = ScatterLayout.Plan(site, footprint, overFootprint, keepClear, parts.kinds, Mathf.FloorToInt(Mathf.Clamp01(seed) * 1000000f), obstacles);
+        List<ScatterLayout.Item> items = ScatterLayout.Plan(site, footprint, overFootprint, keepClear, parts.kinds, Mathf.FloorToInt(Mathf.Clamp01(seed) * 1000000f), obstacles,
+            openGround ? ScatterLayout.OPEN_GROUND_FILL_RATIO : ScatterLayout.FILL_RATIO, openGround);
         PlaceSiteParts(parts, items, centerPointWorld, deformToTerrain, combineInstances, allMaterials);
 
         UnityLog.If(LocalConstants.UNITY_LOG_BUILDING, () => $"[MBB] 散布パーツ: {items.Count}個配置 ({folder}/{series}*)");
@@ -1047,9 +1049,9 @@ public static class ModularBodyBuilder
     /// <summary>
     /// Scatter standard parts (common/{series}1, 2, … and {series}-single1, 2, …) over the site outside occupied, by the same placement
     /// and grounding as a building's own scatter parts. For construction sites, whose machinery and materials are not the building's parts.
-    /// occupied is the area the site's structure covers (CCW; its first edge orients the parts), left open to the parts with overOccupied
-    /// while nothing stands there yet. obstacles are the things already standing on the site (CCW; may be null).
-    /// Deferred like other site decorations.
+    /// occupied is the area the site's structure covers (CCW; its first edge orients the parts). With overOccupied nothing stands there
+    /// yet: the parts are machines working the open ground, over occupied too. obstacles are the things already standing on the site
+    /// (CCW; may be null). Deferred like other site decorations.
     /// </summary>
     public static void GenerateCommonScatter(
         string series, Vector2[] site, Vector2[] occupied, bool overOccupied, IReadOnlyList<Vector2[]> obstacles,
@@ -1061,11 +1063,40 @@ public static class ModularBodyBuilder
         if (BuildingExteriorRenderer.Capture != null && BuildingExteriorRenderer.DeferSiteDecorations)
         {
             BuildingExteriorRenderer.Capture.Add((meshes, materials, temporary) => GenerateScatter(
-                folder, series, site, occupied, overOccupied, null, seed, centerPointWorld, deformToTerrain, meshes, materials, temporary, obstacles));
+                folder, series, site, occupied, overOccupied, null, seed, centerPointWorld, deformToTerrain, meshes, materials, temporary, obstacles, overOccupied));
             return;
         }
         GenerateScatter(folder, series, site, occupied, overOccupied, null, seed, centerPointWorld, deformToTerrain,
-            combineInstances, allMaterials, temporaryMeshes, obstacles);
+            combineInstances, allMaterials, temporaryMeshes, obstacles, overOccupied);
+    }
+
+    /// <summary>
+    /// Enclose a construction site: tile wallModule along the fence line of site (CCW), closed all the way round, like fence walls.
+    /// A null module adds nothing. Deferred like other site decorations.
+    /// </summary>
+    public static void GenerateEnclosure(GameObject wallModule, Vector2[] site, Vector3 centerPointWorld, bool deformToTerrain,
+        List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes)
+    {
+        if (wallModule == null || site == null || site.Length < 3) return;
+        if (BuildingExteriorRenderer.Capture != null && BuildingExteriorRenderer.DeferSiteDecorations)
+        {
+            BuildingExteriorRenderer.Capture.Add((meshes, materials, temporary) =>
+                BuildEnclosure(wallModule, site, centerPointWorld, deformToTerrain, meshes, materials, temporary));
+            return;
+        }
+        BuildEnclosure(wallModule, site, centerPointWorld, deformToTerrain, combineInstances, allMaterials, temporaryMeshes);
+    }
+
+    private static void BuildEnclosure(GameObject wallModule, Vector2[] site, Vector3 centerPointWorld, bool deformToTerrain,
+        List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes)
+    {
+        Vector2[] fenceLine = BuildingMeshUtils.OffsetPolygonOutward(site, -FENCE_INSET);
+        if (fenceLine == null) return;
+        for (int i = 0; i < fenceLine.Length; i++)
+        {
+            AddPartRun(fenceLine[i], fenceLine[(i + 1) % fenceLine.Length], wallModule, centerPointWorld, deformToTerrain,
+                combineInstances, allMaterials, temporaryMeshes);
+        }
     }
 
     /// <summary>Distance (m) a wall-style part reaches from the edge it is tiled along, across the edge.</summary>

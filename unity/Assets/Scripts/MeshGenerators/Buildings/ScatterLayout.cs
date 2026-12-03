@@ -5,7 +5,9 @@ using UnityEngine;
 
 /// <summary>
 /// Pure data determining scatter-part (scatter1, 2, … / scatter-single1, 2, …) positions. Randomly place in site space outside the footprint
-/// and the entry corridor, avoiding bounding-box overlaps. Ground models have no body, so their parts may also stand over the footprint. Choose among four orientations aligned to front edge (vertex 0→1).
+/// and the entry corridor, avoiding bounding-box overlaps. Ground models have no body, so their parts may also stand over the footprint.
+/// Parts beside a building choose among four orientations aligned to its front edge (vertex 0→1); machines working open ground
+/// (<see cref="OPEN_GROUND_FILL_RATIO"/>) face any direction and stand far apart.
 /// Every kind is drawn with equal probability; single kinds leave the draw once placed, so each appears at most once per building.
 /// Per-building seeds ensure stable regeneration.
 /// All positions use local XZ relative to center_point. Specification: city-genesis/docs/ja/geometries/F_建物メッシュの生成.md.
@@ -14,6 +16,9 @@ public static class ScatterLayout
 {
     /// <summary>Fraction of vacant area filled by part bounds. Stop once exceeded.</summary>
     public const float FILL_RATIO = 0.25f;
+
+    /// <summary>Fill fraction for machines working open ground (earthworks): a few machines per site, not a parked row.</summary>
+    public const float OPEN_GROUND_FILL_RATIO = 0.05f;
 
     /// <summary>Clearance between parts and site perimeter, footprint, or other parts (m).</summary>
     public const float CLEARANCE = 0.5f;
@@ -44,10 +49,11 @@ public static class ScatterLayout
     /// <summary>
     /// Determine placements. site=parcel, footprint=building base (its front edge orients the parts), overFootprint=the footprint has no body
     /// and does not block placement, keepClear=area to leave open such as the entry corridor, obstacles=other things standing on the site
-    /// (all CCW; keepClear and obstacles may be null), seed=per-building random seed. Return empty when no vacant space or parts exist.
+    /// (all CCW; keepClear and obstacles may be null), seed=per-building random seed, fillRatio=fraction of the vacant area to fill,
+    /// anyDirection=face any direction instead of the four aligned to the front edge. Return empty when no vacant space or parts exist.
     /// </summary>
     public static List<Item> Plan(Vector2[] site, Vector2[] footprint, bool overFootprint, Vector2[] keepClear, IReadOnlyList<Kind> kinds, int seed,
-        IReadOnlyList<Vector2[]> obstacles = null)
+        IReadOnlyList<Vector2[]> obstacles = null, float fillRatio = FILL_RATIO, bool anyDirection = false)
     {
         var items = new List<Item>();
         if (site == null || site.Length < 3 || footprint == null || footprint.Length < 3 || kinds == null || kinds.Count == 0)
@@ -87,7 +93,7 @@ public static class ScatterLayout
             }
             allowed = PreparedGeometryFactory.Prepare(free);
             envelope = free.EnvelopeInternal;
-            budget = free.Area * FILL_RATIO;
+            budget = free.Area * fillRatio;
         }
         catch (System.Exception ex)
         {
@@ -112,7 +118,7 @@ public static class ScatterLayout
             int pick = random.Next(available.Count);
             int kind = available[pick];
             Bounds bounds = kinds[kind].Bounds;
-            Quaternion rotation = facing * Quaternion.Euler(0f, 90f * random.Next(4), 0f);
+            Quaternion rotation = facing * Quaternion.Euler(0f, anyDirection ? (float)(random.NextDouble() * 360.0) : 90f * random.Next(4), 0f);
             var at = new Vector2(
                 (float)(envelope.MinX + random.NextDouble() * envelope.Width),
                 (float)(envelope.MinY + random.NextDouble() * envelope.Height));

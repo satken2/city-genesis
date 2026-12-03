@@ -91,6 +91,14 @@ public static class LocalConstants
     /// <summary>Share of the construction progress spent on earthworks before anything stands (every kind of site).</summary>
     public const float CONSTRUCTION_GROUNDWORK_SHARE = 0.3f;
 
+    /// <summary>
+    /// Footprint area (m²) per pile driver during the earthworks (one at least), and the most one site gets. A footprint of this area
+    /// gets the modeled size; a smaller one gets a machine scaled down with its side length, to CONSTRUCTION_PILE_DRIVER_MIN_SCALE at least.
+    /// </summary>
+    public const float CONSTRUCTION_PILE_DRIVER_AREA = 1000f;
+    public const int CONSTRUCTION_PILE_DRIVER_MAX = 4;
+    public const float CONSTRUCTION_PILE_DRIVER_MIN_SCALE = 0.5f;
+
     /// <summary>Share of the progress at the end during which a building stands finished on bare ground, without scaffolding or cranes.</summary>
     public const float CONSTRUCTION_FINISHING_SHARE = 0.2f;
 

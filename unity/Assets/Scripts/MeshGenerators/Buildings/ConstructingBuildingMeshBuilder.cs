@@ -15,8 +15,9 @@ using GeneratedModels;
 /// foundation (dirt until the building's own body stands on its concrete one).
 ///
 /// Construction draws what <see cref="ConstructionSiteStage.Construction"/> stands at the progress, by the site's kind:
-/// - Earthworks (every kind's first stage; to the end for <see cref="SiteKind.Earthwork"/>): the profile's earthwork machines
-///   scattered over the whole site, the footprint included.
+/// - Earthworks (every kind's first stage; to the end for <see cref="SiteKind.Earthwork"/>): the profile's hoarding around the site
+///   and its earthwork machines scattered over the whole site, the footprint included. Where a structure is to stand (every kind
+///   but <see cref="SiteKind.Earthwork"/>), pile drivers stand on the footprint.
 /// - <see cref="SiteKind.Building"/> / <see cref="SiteKind.Tower"/>: bottom to top, the finished floors of the building's own body
 ///   (ModularBuildingMeshBuilder.GenerateShell; the whole body with its roof once all floors are finished), scaffolding rings
 ///   around the floors above them with one actual-size ring on top, the top closed by a footprint-shaped panel, and the steel frame
@@ -49,6 +50,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
 {
     private static readonly StageMarker scaffoldMarker = new StageMarker("Building.Site.Scaffold");
     private static readonly StageMarker craneMarker = new StageMarker("Building.Site.Crane");
+    private static readonly StageMarker pileDriverMarker = new StageMarker("Building.Site.PileDriver");
     private static readonly StageMarker roofMachineMarker = new StageMarker("Building.Site.RoofMachine");
     private static readonly StageMarker frameMarker = new StageMarker("Building.Site.Frame");
     private static readonly StageMarker debrisMarker = new StageMarker("Building.Site.Debris");
@@ -163,7 +165,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         {
             if (stage.Groundwork)
             {
-                AddEarthworks(buildingData, footprint, dirtPolygon, null, centerPointWorld, isDynamic, site);
+                AddGroundwork(buildingData, stage.Kind, footprint, dirtPolygon, centerPointWorld, isDynamic, site);
             }
             else if (stage.Kind == SiteKind.Facility)
             {
@@ -180,7 +182,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
                 }
                 else
                 {
-                    AddEarthworks(buildingData, footprint, dirtPolygon, null, centerPointWorld, isDynamic, site);
+                    AddGroundwork(buildingData, stage.Kind, footprint, dirtPolygon, centerPointWorld, isDynamic, site);
                 }
             }
             else
@@ -292,6 +294,55 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         return profile.ShrinksWithProgress
             ? ConstructionSiteStage.Demolition(Mathf.Clamp(Mathf.CeilToInt((1f - progress01) * floors), 1, floors))
             : ConstructionSiteStage.Construction(modelType, floors, progress01);
+    }
+
+    /// <summary>
+    /// A site where nothing stands yet: the hoarding around it, pile drivers on the footprint where a structure is to stand, and
+    /// the earthwork machines around them.
+    /// </summary>
+    private void AddGroundwork(BuildingSummary buildingData, SiteKind kind, Vector2[] footprint, Vector2[] dirtPolygon,
+        Vector3 centerPointWorld, bool isDynamic, Site site)
+    {
+        string prefix = BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix;
+        ModularBodyBuilder.GenerateEnclosure(
+            BuildingMeshUtils.GetPartWithCommonFallback(prefix, profile.HoardingWallPart, buildingData.visual_variant),
+            dirtPolygon, centerPointWorld, isDynamic, site.Instances, site.Materials, site.Temporary);
+        List<Vector2[]> pileDrivers = kind != SiteKind.Earthwork ? AddPileDrivers(buildingData, prefix, footprint, centerPointWorld, site) : null;
+        AddEarthworks(buildingData, footprint, dirtPolygon, pileDrivers, centerPointWorld, isDynamic, site);
+    }
+
+    /// <summary>
+    /// Pile drivers on the footprint: one per CONSTRUCTION_PILE_DRIVER_AREA (one at least), each at its own terrain height and facing
+    /// its own direction, seeded by visual_variant2. A footprint smaller than that area gets a machine scaled down with its side length.
+    /// Return the ground each occupies, for the machines scattered around them.
+    /// </summary>
+    private List<Vector2[]> AddPileDrivers(BuildingSummary buildingData, string prefix, Vector2[] footprint, Vector3 centerPointWorld, Site site)
+    {
+        using var scope = pileDriverMarker.Auto();
+        var occupied = new List<Vector2[]>();
+        GameObject module = BuildingMeshUtils.GetPartWithCommonFallback(prefix, profile.PileDriverPart, buildingData.visual_variant);
+        Mesh mesh = BuildingMeshUtils.CombineModuleMeshes(module, out _);
+        if (mesh == null) return occupied;
+        Bounds bounds = mesh.bounds;
+        Object.Destroy(mesh);
+
+        float areaShare = Mathf.Abs(PolygonUtils.SignedArea(footprint)) / LocalConstants.CONSTRUCTION_PILE_DRIVER_AREA;
+        int count = Mathf.Clamp(Mathf.FloorToInt(areaShare), 1, LocalConstants.CONSTRUCTION_PILE_DRIVER_MAX);
+        float scale = Mathf.Clamp(Mathf.Sqrt(areaShare), LocalConstants.CONSTRUCTION_PILE_DRIVER_MIN_SCALE, 1f);
+        var scaled = new Bounds(bounds.center * scale, bounds.size * scale);
+        float height = BuildingMeshUtils.StackedHeightByOrigin(module) * scale;
+        int seed = Mathf.FloorToInt(Mathf.Clamp01(buildingData.visual_variant2) * 1000000f);
+        List<Vector2> positions = CranePositions(footprint, count, buildingData.visual_variant2);
+        for (int i = 0; i < positions.Count; i++)
+        {
+            Vector2 at = positions[i];
+            Quaternion rotation = Quaternion.Euler(0f, CollapsedBuildingMeshBuilder.Hash01(seed, i, 0, 41) * 360f, 0f);
+            float groundY = Utils.GetGroundHeight(new Vector3(centerPointWorld.x + at.x, 1000f, centerPointWorld.z + at.y)) - centerPointWorld.y;
+            BuildingMeshUtils.AddStackedModule(module, groundY, height, site.Instances, site.Materials, site.Temporary,
+                at, rotation, alignByOrigin: true, planScale: new Vector3(scale, 1f, scale));
+            occupied.Add(PortLayout.RotatedRect(at, rotation, scaled));
+        }
+        return occupied;
     }
 
     /// <summary>Earthwork machines over the whole site, the footprint included, clear of what already stands (standing; may be null).</summary>

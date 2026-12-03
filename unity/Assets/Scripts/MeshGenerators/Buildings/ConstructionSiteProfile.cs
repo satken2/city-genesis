@@ -142,6 +142,10 @@ public class ConstructionSiteProfile
     public readonly string GroundPartSeries;
     /// <summary>Series name of the earthwork machines scattered over a site where nothing stands yet. Null for demolition.</summary>
     public readonly string GroundworkPartSeries;
+    /// <summary>Wall part name of the hoarding enclosing a site during the earthworks (tiled like fence walls). Null for demolition.</summary>
+    public readonly string HoardingWallPart;
+    /// <summary>Pile driver standing on the footprint during the earthworks (actual size at most, origin on the ground). Null for demolition.</summary>
+    public readonly string PileDriverPart;
 
     /// <summary>
     /// Crane on a building's top (construction): the mast stands with its origin at its foot, and the slewing part rests on it with its
@@ -177,6 +181,7 @@ public class ConstructionSiteProfile
         string scaffoldWallPart, string scaffoldCornerPart,
         string scaffoldTopWallPart, string scaffoldTopCornerPart, string ceilPart,
         string frameColumnPart, string frameBeamPart, string groundPartSeries, string groundworkPartSeries,
+        string hoardingWallPart, string pileDriverPart,
         string buildingCraneMastPart, string buildingCraneTopPart,
         string siteCraneBasePart, string siteCraneMidPart, string siteCraneTopPart,
         string prebuiltSitePart, string roofMachinePart, bool shrinksWithProgress, bool breaksTopFloor)
@@ -190,6 +195,8 @@ public class ConstructionSiteProfile
         FrameBeamPart = frameBeamPart;
         GroundPartSeries = groundPartSeries;
         GroundworkPartSeries = groundworkPartSeries;
+        HoardingWallPart = hoardingWallPart;
+        PileDriverPart = pileDriverPart;
         BuildingCraneMastPart = buildingCraneMastPart;
         BuildingCraneTopPart = buildingCraneTopPart;
         SiteCraneBasePart = siteCraneBasePart;
@@ -212,6 +219,8 @@ public class ConstructionSiteProfile
         frameBeamPart: "frame-beam",
         groundPartSeries: "scatter",
         groundworkPartSeries: "earth-scatter",
+        hoardingWallPart: "hoarding-wall",
+        pileDriverPart: "pile-driver",
         buildingCraneMastPart: "city-crane-mast",
         buildingCraneTopPart: "city-crane-top",
         siteCraneBasePart: "crane-base",
@@ -233,6 +242,8 @@ public class ConstructionSiteProfile
         frameBeamPart: null,
         groundPartSeries: "demo-scatter",
         groundworkPartSeries: null,
+        hoardingWallPart: null,
+        pileDriverPart: null,
         buildingCraneMastPart: null,
         buildingCraneTopPart: null,
         siteCraneBasePart: null,
