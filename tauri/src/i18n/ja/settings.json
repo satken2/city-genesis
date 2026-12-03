@@ -61,6 +61,12 @@
       "auto": "自動",
       "minutes": "{{minutes}}分"
     },
+    "autosave": {
+      "label": "自動保存",
+      "description": "ターンが終わるたびに、都市ごとの自動保存に上書きします",
+      "on": "使う",
+      "off": "使わない"
+    },
     "language": {
       "label": "言語",
       "description": "UIの表示言語です。セーブデータの言語とは異なります",
@@ -148,7 +154,8 @@
     "backToGame": "ゲームに戻る",
     "saveName": "セーブ名",
     "confirmOverwrite": "「{{name}}」に上書きセーブしますか？",
-    "confirmOverwriteScenario": "シナリオ「{{name}}」に上書き保存しますか？"
+    "confirmOverwriteScenario": "シナリオ「{{name}}」に上書き保存しますか？",
+    "overwriteFromAutosaveNote": "自動保存から再開した都市なので、元のセーブデータに上書きされます。元のデータを残したいときは、別名セーブを使ってください。"
   },
   "saveList": {
     "noSaves": "セーブデータがありません",
@@ -165,6 +172,6 @@
     "deleteFailed": "削除に失敗しました",
     "openFolderButton": "フォルダの場所を表示",
     "scenario": "シナリオ",
-    "autosaveName": "{{name}}（終了時の自動保存）"
+    "autosaveName": "{{name}}（自動保存）"
   }
 }

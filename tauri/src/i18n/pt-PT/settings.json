@@ -61,6 +61,12 @@
       "auto": "Automático",
       "minutes": "{{minutes}} min"
     },
+    "autosave": {
+      "label": "Guardar automaticamente",
+      "description": "No fim de cada turno, guarda por cima do jogo guardado automaticamente da cidade",
+      "on": "Ativado",
+      "off": "Desativado"
+    },
     "language": {
       "label": "Língua",
       "description": "Língua da interface. É independente da língua do jogo guardado.",
@@ -148,7 +154,8 @@
     "backToGame": "Voltar ao jogo",
     "saveName": "Nome do jogo guardado",
     "confirmOverwrite": "Pretende guardar por cima de «{{name}}»?",
-    "confirmOverwriteScenario": "Pretende guardar por cima do cenário «{{name}}»?"
+    "confirmOverwriteScenario": "Pretende guardar por cima do cenário «{{name}}»?",
+    "overwriteFromAutosaveNote": "Esta cidade foi retomada de um jogo guardado automaticamente, por isso guardar por cima substitui o jogo guardado original. Para o manter, use «Guardar como»."
   },
   "saveList": {
     "noSaves": "Não há jogos guardados",
@@ -165,6 +172,6 @@
     "deleteFailed": "Não foi possível eliminar",
     "openFolderButton": "Abrir pasta dos jogos guardados",
     "scenario": "Cenário",
-    "autosaveName": "{{name}} (guardado automaticamente ao sair)"
+    "autosaveName": "{{name}} (guardado automaticamente)"
   }
 }

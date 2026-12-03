@@ -12,6 +12,8 @@ The UI uses shared session state to distinguish startup from an operable city. T
 
 Ordinary saves continue cities; scenarios provide starting points for new games. Both store cities including terrain as `.cg` files. Starting from a scenario creates a new save rather than overwriting the original. This differs from editing the scenario itself.
 
+Each city has one autosave, an ordinary save overwritten after each turn and at exit. When a city is opened from its autosave, the overwrite destination is the save the autosave was made from. On a save request, the core makes requests that change the city wait until it has copied the city, and responds after the file is written. The UI may return control to the player without waiting for the response.
+
 Appearing in a list does not guarantee a file can be loaded. Display the core's compatibility, ownership, and editing eligibility results without reimplementing them. The core also determines scenario list order, so the front end displays scenarios in the order received. Save timestamps are real-world times, distinct from city dates. See [compatibility](compatibility.md).
 
 A scenario's management source, official status, and required DLC are separate attributes. Only custom scenarios can be edited; scenarios bundled with the game or managed by a store are read-only. Do not infer official status from author names or locations, and use the core's DLC checks. Follow [UI foundations](ui-foundations.md) for multilingual descriptions. Scenario credits use wording prescribed by data providers, so they are not multilingual data and are shown verbatim.

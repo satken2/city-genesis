@@ -61,6 +61,12 @@
       "auto": "Automaattinen",
       "minutes": "{{minutes}} min"
     },
+    "autosave": {
+      "label": "Automaattitallennus",
+      "description": "Tallentaa kaupungin automaattitallennuksen päälle jokaisen vuoron päätteeksi",
+      "on": "Käytössä",
+      "off": "Pois käytöstä"
+    },
     "language": {
       "label": "Kieli",
       "description": "Käyttöliittymän kieli. Se on eri asia kuin tallennuksen kieli.",
@@ -148,7 +154,8 @@
     "backToGame": "Palaa peliin",
     "saveName": "Tallennuksen nimi",
     "confirmOverwrite": "Tallennetaanko tallennuksen ”{{name}}” päälle?",
-    "confirmOverwriteScenario": "Tallennetaanko skenaarion ”{{name}}” päälle?"
+    "confirmOverwriteScenario": "Tallennetaanko skenaarion ”{{name}}” päälle?",
+    "overwriteFromAutosaveNote": "Kaupunkia jatkettiin automaattitallennuksesta, joten päälle tallentaminen korvaa alkuperäisen tallennuksen. Jos haluat säilyttää sen, käytä toimintoa ”Tallenna nimellä”."
   },
   "saveList": {
     "noSaves": "Tallennuksia ei ole",
@@ -165,6 +172,6 @@
     "deleteFailed": "Poisto epäonnistui",
     "openFolderButton": "Avaa tallennuskansio",
     "scenario": "Skenaario",
-    "autosaveName": "{{name}} (automaattitallennus lopetettaessa)"
+    "autosaveName": "{{name}} (automaattitallennus)"
   }
 }

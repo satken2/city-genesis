@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
 import { invoke } from "@tauri-apps/api/core";
-import { listen } from "@tauri-apps/api/event";
+import { emit, listen } from "@tauri-apps/api/event";
 import { buildApiUrl, fetchApi } from "./api";
 import { describeError, errorInfo } from "./errors";
 import { requestConfirm } from "./confirmDialog";
@@ -87,7 +87,7 @@ export function scenarioDisplayTitle(entry: Pick<ScenarioEntry, "id" | "scenario
   return resolveLocalizedText(entry.scenario_title, language) || resolveLocalizedText(entry.scenario_city_name, language) || entry.id.slice(0, 8);
 }
 
-/** Normal save heading: name, then city name, then ID prefix. The core's exit autosave is labeled as such. */
+/** Normal save heading: name, then city name, then ID prefix. The city's autosave is labeled as such. */
 export function saveDisplayName(entry: SaveEntry, t: TFunction): string {
   const name = entry.save_name || entry.city_name || entry.id.slice(0, 8);
   return entry.autosave ? t("saveList.autosaveName", { name }) : name;
@@ -122,6 +122,55 @@ export async function captureSaveThumbnail(): Promise<void> {
 export function errorCode(error: unknown): string | null {
   const { code } = errorInfo(error);
   return code === "UNKNOWN_ERROR" ? null : code;
+}
+
+/** Use the reason-code translation if available, otherwise the action-specific failure message. */
+export function failureText(error: unknown, t: TFunction, fallback: string): string {
+  const code = errorCode(error);
+  return code ? t(`saveCompatibility.${code}`, { defaultValue: fallback }) : fallback;
+}
+
+/**
+ * 裏で進める保存。システムメニューとターン後の自動保存が出し、常駐のシステムトレイが `runSave` で実行する
+ * (閉じたメニューの WebView は再利用されうるので、書き終えるまで続く通信を持たせない)。
+ */
+export type SaveRequest =
+  | { kind: "overwrite"; id: string; scenario: boolean }
+  | { kind: "saveAs"; name: string }
+  | { kind: "autosave" };
+
+export const SAVE_REQUEST_EVENT = "save:request";
+
+export function requestSave(request: SaveRequest): Promise<void> {
+  return emit(SAVE_REQUEST_EVENT, request);
+}
+
+/**
+ * 保存を実行し、コアがファイルを書き終えるまで待つ。コアは都市を写す間だけ都市を書き換える要求を待たせるので、
+ * プレイヤーは保存中も操作を続けられる。
+ * 通常セーブは直前に3Dを撮る。シナリオは作者が紹介情報で選んだ画像を保つので撮らない。自動保存はターン直後の日没で暗く、
+ * 撮影で3Dを止めないよう撮らずに、その都市で最後に撮った画像を使う。
+ */
+export async function runSave(apiBaseUrl: string, request: SaveRequest): Promise<void> {
+  switch (request.kind) {
+    case "autosave":
+      await fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/saves/autosave"), { method: "POST" });
+      return;
+    case "overwrite": {
+      if (!request.scenario) await captureSaveThumbnail();
+      const query = request.scenario ? "?scenario=true" : "";
+      await fetchApi(buildApiUrl(apiBaseUrl, `/api/v1/saves/${encodeURIComponent(request.id)}${query}`), { method: "PUT" });
+      if (request.scenario) await emit("scenarios:changed");
+      return;
+    }
+    case "saveAs":
+      await captureSaveThumbnail();
+      await fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/saves"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: request.name }),
+      });
+  }
 }
 
 export function saveError(error: unknown, t: TFunction): string {

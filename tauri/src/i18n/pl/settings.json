@@ -61,6 +61,12 @@
       "auto": "Automatycznie",
       "minutes": "{{minutes}} min"
     },
+    "autosave": {
+      "label": "Autozapis",
+      "description": "Po każdej turze nadpisuje autozapis miasta",
+      "on": "Włączony",
+      "off": "Wyłączony"
+    },
     "language": {
       "label": "Język",
       "description": "Język interfejsu. Jest niezależny od języka zapisu gry.",
@@ -148,7 +154,8 @@
     "backToGame": "Wróć do gry",
     "saveName": "Nazwa zapisu",
     "confirmOverwrite": "Nadpisać zapis gry „{{name}}”?",
-    "confirmOverwriteScenario": "Nadpisać scenariusz „{{name}}”?"
+    "confirmOverwriteScenario": "Nadpisać scenariusz „{{name}}”?",
+    "overwriteFromAutosaveNote": "To miasto wznowiono z autozapisu, więc nadpisanie zastąpi pierwotny zapis gry. Aby go zachować, użyj opcji „Zapisz jako”."
   },
   "saveList": {
     "noSaves": "Brak zapisów gry",
@@ -165,6 +172,6 @@
     "deleteFailed": "Nie udało się usunąć",
     "openFolderButton": "Pokaż folder z zapisami",
     "scenario": "Scenariusz",
-    "autosaveName": "{{name}} (autozapis przy wyjściu)"
+    "autosaveName": "{{name}} (autozapis)"
   }
 }

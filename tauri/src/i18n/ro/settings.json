@@ -61,6 +61,12 @@
       "auto": "Automat",
       "minutes": "{{minutes}} min"
     },
+    "autosave": {
+      "label": "Salvare automată",
+      "description": "La sfârșitul fiecărei ture suprascrie salvarea automată a orașului",
+      "on": "Activat",
+      "off": "Dezactivat"
+    },
     "language": {
       "label": "Limbă",
       "description": "Limba de afișare a interfeței. Este diferită de limba salvării.",
@@ -148,7 +154,8 @@
     "backToGame": "Înapoi la joc",
     "saveName": "Numele salvării",
     "confirmOverwrite": "Suprascrii salvarea „{{name}}”?",
-    "confirmOverwriteScenario": "Suprascrii scenariul „{{name}}”?"
+    "confirmOverwriteScenario": "Suprascrii scenariul „{{name}}”?",
+    "overwriteFromAutosaveNote": "Acest oraș a fost reluat dintr-o salvare automată, așa că suprascrierea va înlocui salvarea originală. Pentru a o păstra, folosește „Salvează ca”."
   },
   "saveList": {
     "noSaves": "Nu există salvări",
@@ -165,6 +172,6 @@
     "deleteFailed": "Ștergerea a eșuat",
     "openFolderButton": "Deschide folderul salvărilor",
     "scenario": "Scenariu",
-    "autosaveName": "{{name}} (salvare automată la ieșire)"
+    "autosaveName": "{{name}} (salvare automată)"
   }
 }

@@ -61,6 +61,12 @@
       "auto": "Automatisk",
       "minutes": "{{minutes}} min."
     },
+    "autosave": {
+      "label": "Automatisk gemning",
+      "description": "Overskriver byens automatiske gemning, hver gang en runde slutter",
+      "on": "Til",
+      "off": "Fra"
+    },
     "language": {
       "label": "Sprog",
       "description": "Brugerfladens visningssprog. Det er uafhængigt af sproget i dine gemte spil.",
@@ -148,7 +154,8 @@
     "backToGame": "Tilbage til spillet",
     "saveName": "Navn på gemt spil",
     "confirmOverwrite": "Vil du overskrive det gemte spil »{{name}}«?",
-    "confirmOverwriteScenario": "Vil du overskrive scenariet »{{name}}«?"
+    "confirmOverwriteScenario": "Vil du overskrive scenariet »{{name}}«?",
+    "overwriteFromAutosaveNote": "Byen blev genoptaget fra en automatisk gemning, så overskrivning erstatter det oprindelige gemte spil. Brug »Gem som« for at beholde det."
   },
   "saveList": {
     "noSaves": "Der er ingen gemte spil",
@@ -165,6 +172,6 @@
     "deleteFailed": "Kunne ikke slette",
     "openFolderButton": "Vis mappens placering",
     "scenario": "Scenarie",
-    "autosaveName": "{{name}} (automatisk gemt ved afslutning)"
+    "autosaveName": "{{name}} (automatisk gemt)"
   }
 }

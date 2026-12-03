@@ -61,6 +61,12 @@
       "auto": "Automatisch",
       "minutes": "{{minutes}} min"
     },
+    "autosave": {
+      "label": "Automatisch opslaan",
+      "description": "Overschrijft na elke beurt de automatische opslag van de stad",
+      "on": "Aan",
+      "off": "Uit"
+    },
     "language": {
       "label": "Taal",
       "description": "De weergavetaal van de interface. Deze staat los van de taal van je opgeslagen spel",
@@ -148,7 +154,8 @@
     "backToGame": "Terug naar spel",
     "saveName": "Naam opgeslagen spel",
     "confirmOverwrite": "Opgeslagen spel “{{name}}” overschrijven?",
-    "confirmOverwriteScenario": "Scenario “{{name}}” overschrijven?"
+    "confirmOverwriteScenario": "Scenario “{{name}}” overschrijven?",
+    "overwriteFromAutosaveNote": "Deze stad is hervat vanuit een automatische opslag, dus overschrijven vervangt het oorspronkelijke opgeslagen spel. Gebruik “Opslaan als” om het te bewaren."
   },
   "saveList": {
     "noSaves": "Geen opgeslagen spellen",
@@ -165,6 +172,6 @@
     "deleteFailed": "Verwijderen mislukt",
     "openFolderButton": "Opslagmap openen",
     "scenario": "Scenario",
-    "autosaveName": "{{name}} (automatisch opgeslagen bij afsluiten)"
+    "autosaveName": "{{name}} (automatisch opgeslagen)"
   }
 }

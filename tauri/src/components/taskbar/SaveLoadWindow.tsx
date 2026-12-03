@@ -2,33 +2,31 @@
  * System menu (save/load and session switching), opened from the system tray save icon.
  *
  * No title bar (registry chromeless); close through Return to Game or Esc. Use in-window overlays for saving and
- * irreversible action confirmation; close after successful saving.
+ * irreversible action confirmation.
+ * 保存は確定したらすぐにメニューを閉じ、システムトレイが裏で行う(`utils/saves.requestSave`)。
  * Save actions depend on the type of open file (core current_save_id).
  * - Save data: Overwrite, Save As, Save as Scenario.
  *   - Confirm before overwriting. Unsaved cities, such as those just started from a scenario, have no overwrite
  *     target and use Save As.
+ *   - 自動保存を開いた都市の上書き先は自動保存の元のセーブなので、確認に注意書きを足す(最初に保存するまで)。
  *   - Save As creates new save data with a name.
- *   - Both capture the 3D view immediately before saving (`captureSaveThumbnail`).
  *   - Save as Scenario opens introduction metadata in creation mode; nothing is saved until confirmed.
  * - Scenario (custom scenario opened through Edit City in scenario management): Overwrite or Save as Another
  *   Scenario.
- *   - Confirm before writing to the open scenario. Do not recapture the image, which the author chose in
- *     introduction metadata.
+ *   - Confirm before writing to the open scenario.
  *   - Save as Another Scenario uses the same creation mode as Save as Scenario; future overwrites target the new
  *     scenario.
  */
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { emit } from "@tauri-apps/api/event";
 import { useTranslation } from "react-i18next";
-import type { TFunction } from "i18next";
 import { PLAY_MODE_TUTORIAL } from "../../constants";
 import { usePlayMode } from "../../hooks/usePlayMode";
 import { sendSessionReset } from "../../utils/ipc";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import {
-  captureSaveThumbnail, errorCode, saveDisplayName, scenarioDisplayTitle, type SaveEntry, type ScenarioEntry,
+  failureText, requestSave, saveDisplayName, scenarioDisplayTitle, type SaveEntry, type ScenarioEntry,
 } from "../../utils/saves";
 import { SaveDialog, SaveDialogButton } from "./SaveDialog";
 import { BackIcon, HomeIcon, LoadIcon, NewGameIcon, PowerIcon, SaveAsIcon, SaveIcon, ScenarioIcon } from "./SaveIcons";
@@ -43,6 +41,7 @@ type SaveLoadWindowProps = {
 type SessionInfo = {
   current_save_id: string | null;
   current_save_is_scenario: boolean;
+  resumed_from_autosave: boolean;
 };
 
 type ConfirmAction = "returnToTop" | "quitGame";
@@ -58,12 +57,6 @@ const CONFIRM_TEXT: Record<ConfirmAction, { label: string; message: string; busy
   returnToTop: { label: "saveLoad.returnToTop", message: "saveLoad.confirmReturnToTop", busy: "saveLoad.loading" },
   quitGame: { label: "saveLoad.quitGame", message: "saveLoad.confirmQuitGame", busy: "saveLoad.shuttingDown" },
 };
-
-/** Use the reason-code translation if available, otherwise the action-specific failure message. */
-function failureText(error: unknown, t: TFunction, fallback: string): string {
-  const code = errorCode(error);
-  return code ? t(`saveCompatibility.${code}`, { defaultValue: fallback }) : fallback;
-}
 
 function MenuItem({ icon, label, detail, danger = false, className, disabled, onClick }: {
   icon: ReactNode; label: string; detail?: string; danger?: boolean; className?: string; disabled?: boolean; onClick: () => void;
@@ -84,6 +77,7 @@ export function SaveLoadWindow({ apiBaseUrl, onClose }: SaveLoadWindowProps) {
   const { t, i18n } = useTranslation();
   const playMode = usePlayMode(apiBaseUrl);
   const [editingScenario, setEditingScenario] = useState(false);
+  const [resumedFromAutosave, setResumedFromAutosave] = useState(false);
   const [currentSave, setCurrentSave] = useState<SaveEntry | ScenarioEntry | null>(null);
   const [cityName, setCityName] = useState("");
   const [dialog, setDialog] = useState<Dialog | null>(null);
@@ -105,6 +99,7 @@ export function SaveLoadWindow({ apiBaseUrl, onClose }: SaveLoadWindowProps) {
       ]);
       const scenario = session.current_save_is_scenario ?? false;
       setEditingScenario(scenario);
+      setResumedFromAutosave(session.resumed_from_autosave);
       setCityName(city?.city.name ?? "");
       if (!session.current_save_id) return;
       // Unsaved city IDs return 404 and are treated as having no overwrite target.
@@ -154,7 +149,7 @@ export function SaveLoadWindow({ apiBaseUrl, onClose }: SaveLoadWindowProps) {
     ? scenarioDisplayTitle(currentSave, i18n.language) : saveDisplayName(currentSave, t);
 
   const openSaveAs = useCallback(() => {
-    // The exit autosave label belongs to the heading, not to the name Save As starts from.
+    // The autosave label belongs to the heading, not to the name Save As starts from.
     setSaveName((currentSave?.is_scenario === false ? currentSave.save_name : currentName) || cityName);
     openDialog({ kind: "saveAs" });
   }, [cityName, currentName, currentSave, openDialog]);
@@ -170,40 +165,22 @@ export function SaveLoadWindow({ apiBaseUrl, onClose }: SaveLoadWindowProps) {
     else openSaveAs();
   }, [currentSave, editingScenario, openDialog, openSaveAs, openScenarioCreate]);
 
-  /** Save and close the menu on success. */
+  /** 保存をシステムトレイへ渡してメニューを閉じる。書き込みと失敗の通知はトレイが受け持つ。 */
   const save = useCallback(async (overwrite: boolean) => {
     if (saveDisabled) return;
-    setBusy(true);
-    setFailure("");
-    try {
-      // Scenario images are author-selected in introduction metadata; do not recapture the 3D view on overwrite.
-      if (!editingScenario) await captureSaveThumbnail();
-      if (overwrite && currentSave) {
-        const query = editingScenario ? "?scenario=true" : "";
-        await fetchApi(buildApiUrl(apiBaseUrl, `/api/v1/saves/${encodeURIComponent(currentSave.id)}${query}`), { method: "PUT" });
-      } else {
-        await fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/saves"), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: saveName.trim() }),
-        });
-      }
-      if (editingScenario) void emit("scenarios:changed");
-      setDialog(null);
-      onClose();
-    } catch (error) {
-      setFailure(failureText(error, t, t("saveLoad.saveFailed")));
-    } finally {
-      setBusy(false);
-    }
-  }, [apiBaseUrl, currentSave, editingScenario, onClose, saveDisabled, saveName, t]);
+    await requestSave(overwrite && currentSave
+      ? { kind: "overwrite", id: currentSave.id, scenario: editingScenario }
+      : { kind: "saveAs", name: saveName.trim() });
+    setDialog(null);
+    onClose();
+  }, [currentSave, editingScenario, onClose, saveDisabled, saveName]);
 
   const runConfirmed = useCallback(async (action: ConfirmAction) => {
     setBusy(true);
     setFailure("");
     try {
       if (action === "quitGame") {
-        // Rust's exit_app owns shutdown: notify Unity → core shutdown without the emergency autosave, as the
+        // Rust's exit_app owns shutdown: notify Unity → core shutdown without the exit autosave, as the
         // confirmation says → exit UI.
         await invoke("exit_app");
         return;
@@ -229,30 +206,31 @@ export function SaveLoadWindow({ apiBaseUrl, onClose }: SaveLoadWindowProps) {
     switch (current.kind) {
       case "overwrite":
         return (
-          <SaveDialog icon={<SaveIcon />} title={overwriteLabel} busy={busy} onDismiss={dismissDialog}
+          <SaveDialog icon={<SaveIcon />} title={overwriteLabel} onDismiss={dismissDialog}
             onSubmit={() => void save(true)}
-            actions={<>{cancel}<SaveDialogButton kind="primary" type="submit" busy={busy} disabled={saveDisabled}>
-              {busy ? t("common.saving") : overwriteLabel}
+            actions={<>{cancel}<SaveDialogButton kind="primary" type="submit" disabled={saveDisabled}>
+              {overwriteLabel}
             </SaveDialogButton></>}>
             <p className="save-dialog-text">
               {t(editingScenario ? "saveLoad.confirmOverwriteScenario" : "saveLoad.confirmOverwrite", { name: currentName })}
             </p>
-            {failureLine}
+            {resumedFromAutosave && !editingScenario && (
+              <p className="save-dialog-text">{t("saveLoad.overwriteFromAutosaveNote")}</p>
+            )}
           </SaveDialog>
         );
       case "saveAs":
         return (
-          <SaveDialog icon={<SaveAsIcon />} title={t("saveLoad.saveAs")} busy={busy} onDismiss={dismissDialog}
+          <SaveDialog icon={<SaveAsIcon />} title={t("saveLoad.saveAs")} onDismiss={dismissDialog}
             onSubmit={() => void save(false)}
-            actions={<>{cancel}<SaveDialogButton kind="primary" type="submit" busy={busy} disabled={saveDisabled || !saveName.trim()}>
-              {busy ? t("common.saving") : t("common.save")}
+            actions={<>{cancel}<SaveDialogButton kind="primary" type="submit" disabled={saveDisabled || !saveName.trim()}>
+              {t("common.save")}
             </SaveDialogButton></>}>
             <label className="save-dialog-field">
               <span className="save-dialog-label">{t("saveLoad.saveName")}</span>
-              <input className="save-dialog-input" type="text" value={saveName} maxLength={SAVE_NAME_MAX_LENGTH} disabled={busy}
+              <input className="save-dialog-input" type="text" value={saveName} maxLength={SAVE_NAME_MAX_LENGTH}
                 autoFocus onFocus={event => event.currentTarget.select()} onChange={event => setSaveName(event.target.value)} />
             </label>
-            {failureLine}
           </SaveDialog>
         );
       case "confirm": {

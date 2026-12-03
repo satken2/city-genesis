@@ -61,6 +61,12 @@
       "auto": "تلقائي",
       "minutes": "{{minutes}} د"
     },
+    "autosave": {
+      "label": "الحفظ التلقائي",
+      "description": "يحفظ فوق الحفظ التلقائي لهذه المدينة في نهاية كل جولة",
+      "on": "تشغيل",
+      "off": "إيقاف"
+    },
     "language": {
       "label": "اللغة",
       "description": "لغة عرض الواجهة. وهي مختلفة عن لغة بيانات الحفظ",
@@ -148,7 +154,8 @@
     "backToGame": "العودة إلى اللعبة",
     "saveName": "اسم الحفظ",
     "confirmOverwrite": "هل تريد الحفظ فوق «{{name}}»؟",
-    "confirmOverwriteScenario": "هل تريد الحفظ فوق السيناريو «{{name}}»؟"
+    "confirmOverwriteScenario": "هل تريد الحفظ فوق السيناريو «{{name}}»؟",
+    "overwriteFromAutosaveNote": "استُؤنفت هذه المدينة من حفظ تلقائي، لذا سيحل الحفظ فوقه محل الحفظ الأصلي. للاحتفاظ به، استخدم «الحفظ باسم جديد»."
   },
   "saveList": {
     "noSaves": "لا توجد بيانات حفظ",
@@ -165,6 +172,6 @@
     "deleteFailed": "تعذّر الحذف",
     "openFolderButton": "إظهار موقع المجلد",
     "scenario": "السيناريو",
-    "autosaveName": "{{name}} (حفظ تلقائي عند الإنهاء)"
+    "autosaveName": "{{name}} (حفظ تلقائي)"
   }
 }

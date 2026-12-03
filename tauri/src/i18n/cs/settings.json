@@ -61,6 +61,12 @@
       "auto": "Automaticky",
       "minutes": "{{minutes}} min"
     },
+    "autosave": {
+      "label": "Automatické ukládání",
+      "description": "Na konci každého kola přepíše automatické uložení města",
+      "on": "Zapnuto",
+      "off": "Vypnuto"
+    },
     "language": {
       "label": "Jazyk",
       "description": "Jazyk uživatelského rozhraní. Je nezávislý na jazyku uložené hry.",
@@ -148,7 +154,8 @@
     "backToGame": "Zpět do hry",
     "saveName": "Název uložené hry",
     "confirmOverwrite": "Přepsat uloženou hru „{{name}}“?",
-    "confirmOverwriteScenario": "Přepsat scénář „{{name}}“?"
+    "confirmOverwriteScenario": "Přepsat scénář „{{name}}“?",
+    "overwriteFromAutosaveNote": "Toto město bylo obnoveno z automatického uložení, takže přepsání nahradí původní uloženou hru. Chcete-li ji zachovat, použijte „Uložit jako“."
   },
   "saveList": {
     "noSaves": "Žádné uložené hry",
@@ -165,6 +172,6 @@
     "deleteFailed": "Smazání se nezdařilo",
     "openFolderButton": "Otevřít složku s uloženými hrami",
     "scenario": "Scénář",
-    "autosaveName": "{{name}} (automatické uložení při ukončení)"
+    "autosaveName": "{{name}} (automatické uložení)"
   }
 }

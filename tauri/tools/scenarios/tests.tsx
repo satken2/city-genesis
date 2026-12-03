@@ -9,13 +9,13 @@ import { NewGameWindow } from "../../src/components/taskbar/NewGameWindow";
 import { InfoDialogWindow } from "../../src/components/common/InfoDialogWindow";
 import { SaveLoadWindow } from "../../src/components/taskbar/SaveLoadWindow";
 import { SaveListWindow } from "../../src/components/taskbar/SaveListWindow";
-import { errorCode, prepareSaveLoad, saveError } from "../../src/utils/saves";
+import { SAVE_REQUEST_EVENT, errorCode, prepareSaveLoad, runSave, saveError, type SaveRequest } from "../../src/utils/saves";
 import { ApiError } from "../../src/utils/api";
 import { SUPPORTED_LANGUAGES } from "../../src/utils/locale";
 import { importedBackgroundExtent, importedMapExtent, readHeightmapInfo } from "../../src/components/scenario/heightmapImport";
 import { BACKGROUND_RGB, renderImportPreview, type PreviewLayer } from "../../src/components/scenario/heightmapPreview";
 import { encodeFloat16Array, uint8ToBase64 } from "../../src/components/terrain/terrainData";
-import { emit, state } from "./mock-runtime";
+import { emit, listen, state } from "./mock-runtime";
 import jaScenarios from "../../src/i18n/ja/scenarios.json";
 import jaTerrainEditor from "../../src/i18n/ja/terrainEditor.json";
 import type { ClimateSettings } from "../../src/utils/climate";
@@ -64,6 +64,7 @@ const saveRequests: { method: string; url: string; body: unknown }[] = [];
 let currentSaveId: string | null = null;
 /** 「都市を編集」で開いたシナリオか(GET /api/v1/sessions の current_save_is_scenario) */
 let editingScenario = false;
+let resumedFromAutosave = false;
 let savedGames: Record<string, object> = {};
 const saveEntry = { id: "", city_name: "港町", save_name: "", population: 1234, current_date: 400, epoch: 3, simulation_days: 30,
   saved_at: "20260930_120000", is_scenario: false, language: "ja", saved_core_version: "1.0.0", created_core_version: "1.0.0",
@@ -78,7 +79,10 @@ function saveMenuResponse(url: string, init?: RequestInit): Response | null {
   if (url.endsWith("/api/v1/city/") && method === "PATCH") saveRequests.push({ method, url, body: init?.body });
   if (url.endsWith("/api/v1/city/")) return new Response(JSON.stringify({ city: playingCity }));
   if (url.endsWith("/api/v1/sessions") && method === "GET") {
-    return new Response(JSON.stringify({ current_save_id: currentSaveId, current_save_is_scenario: editingScenario, debug_execution: false, language: "ja" }));
+    return new Response(JSON.stringify({
+      current_save_id: currentSaveId, current_save_is_scenario: editingScenario, resumed_from_autosave: resumedFromAutosave,
+      debug_execution: false, language: "ja",
+    }));
   }
   if (editingScenario && scenarioSaveId && method === "GET") return new Response(JSON.stringify({ save: savedGames[decodeURIComponent(scenarioSaveId)] }));
   if (scenarioSaveId && method === "PUT") {
@@ -845,10 +849,13 @@ assert.ok(lastCall("request_thumbnail_capture"), "without a chosen image the 3D 
 assert.ok(state.emitted.includes("scenarios:changed"));
 await act(async () => { root.unmount(); });
 
-// システムメニュー: まだ保存していない都市の上書きセーブは別名セーブになり、都市名を名前の初期値にする。保存したら閉じる。
+// システムメニュー: まだ保存していない都市の上書きセーブは別名セーブになり、都市名を名前の初期値にする。
+// 確定したらすぐ閉じ、保存はシステムトレイが裏で行う(ここではトレイの代わりに runSave で受ける)。
 saveRequests.length = 0;
 currentSaveId = "fresh";
 let menuClosed = 0;
+const traySaves: Promise<void>[] = [];
+await listen(SAVE_REQUEST_EVENT, ({ payload }: { payload: SaveRequest }) => { traySaves.push(runSave("http://test", payload)); });
 const renderMenu = async () => {
   root = createRoot(container);
   await act(async () => { root.render(<SaveLoadWindow apiBaseUrl="http://test" onClose={() => { menuClosed++; }} />); });
@@ -865,10 +872,11 @@ assert.equal(nameInput().value, "港町");
 assert.equal(saveRequests.length, 0, "nothing is saved before the name is confirmed");
 await act(async () => { setText(nameInput(), "  港町 序盤 "); });
 await submitDialog();
+assert.equal(menuClosed, 1, "the menu closes as soon as saving is requested");
+await Promise.all(traySaves);
 await settle();
 assert.deepEqual(saveRequests.map(request => [request.method, request.url.replace("http://test", "")]), [["POST", "/api/v1/saves"]]);
 assert.deepEqual(JSON.parse(String(saveRequests[0].body)), { name: "港町 序盤" });
-assert.equal(menuClosed, 1, "the menu closes after saving");
 await act(async () => { root.unmount(); });
 
 // 保存済みの都市: 上書きセーブは対象の名前を示して確認してから保存する。
@@ -888,7 +896,9 @@ await pressEscape();
 assert.equal(saveDialog(), null, "Esc cancels the confirmation");
 assert.equal(escapesToApp, escapesBeforeDialog, "without closing the menu");
 await act(async () => { menuItem("saveLoad.overwriteSave").click(); });
+assert.equal(container.querySelectorAll(".save-dialog-text").length, 1, "no autosave note for a city opened from its save");
 await submitDialog();
+await Promise.all(traySaves);
 await settle();
 assert.deepEqual(saveRequests.map(request => [request.method, request.url.replace("http://test", "")]), [["PUT", "/api/v1/saves/slot1"]]);
 assert.equal(menuClosed, 2);
@@ -903,6 +913,15 @@ assert.equal(saveRequests.length, 0);
 assert.equal(menuClosed, 3);
 await pressEscape();
 assert.equal(escapesToApp, escapesBeforeDialog + 1, "without a dialog, Esc is left to App, which closes the menu");
+await act(async () => { root.unmount(); });
+
+// 自動保存から再開した都市: 上書きの確認に、元のセーブが置き換わる注意書きを足す。
+resumedFromAutosave = true;
+await renderMenu();
+await act(async () => { menuItem("saveLoad.overwriteSave").click(); });
+assert.deepEqual([...container.querySelectorAll(".save-dialog-text")].map(text => text.textContent),
+  ["saveLoad.confirmOverwrite", "saveLoad.overwriteFromAutosaveNote"]);
+resumedFromAutosave = false;
 await act(async () => { root.unmount(); });
 
 // 「都市を編集」で開いたシナリオ: 項目は上書き保存と別のシナリオとして保存だけ。上書き保存はシナリオのタイトルを示して確認し、
@@ -921,6 +940,7 @@ assert.equal(saveRequests.length, 0, "overwriting the scenario waits for the con
 const capturesBeforeScenarioSave = state.calls.filter(call => call.command === "request_thumbnail_capture").length;
 state.emitted.length = 0;
 await submitDialog();
+await Promise.all(traySaves);
 await settle();
 assert.deepEqual(saveRequests.map(request => [request.method, request.url.replace("http://test", "")]), [["PUT", "/api/v1/saves/local~mine?scenario=true"]]);
 assert.equal(state.calls.filter(call => call.command === "request_thumbnail_capture").length, capturesBeforeScenarioSave, "the scenario keeps its image");

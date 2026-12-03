@@ -61,6 +61,12 @@
       "auto": "Automatik",
       "minutes": "{{minutes}} min"
     },
+    "autosave": {
+      "label": "Simpan automatik",
+      "description": "Menyimpan ganti simpanan automatik bandar setiap kali giliran tamat",
+      "on": "Guna",
+      "off": "Jangan guna"
+    },
     "language": {
       "label": "Bahasa",
       "description": "Bahasa paparan UI. Ini berasingan daripada bahasa data simpanan anda.",
@@ -148,7 +154,8 @@
     "backToGame": "Kembali ke permainan",
     "saveName": "Nama simpanan",
     "confirmOverwrite": "Simpan ganti “{{name}}”?",
-    "confirmOverwriteScenario": "Simpan ganti senario “{{name}}”?"
+    "confirmOverwriteScenario": "Simpan ganti senario “{{name}}”?",
+    "overwriteFromAutosaveNote": "Bandar ini disambung daripada simpanan automatik, jadi simpan ganti akan menggantikan simpanan asal. Untuk mengekalkannya, gunakan “Simpan sebagai”."
   },
   "saveList": {
     "noSaves": "Tiada data simpanan",
@@ -165,6 +172,6 @@
     "deleteFailed": "Gagal memadam",
     "openFolderButton": "Buka folder simpanan",
     "scenario": "Senario",
-    "autosaveName": "{{name}} (simpan automatik semasa keluar)"
+    "autosaveName": "{{name}} (simpan automatik)"
   }
 }

@@ -61,6 +61,12 @@
       "auto": "Automatiskt",
       "minutes": "{{minutes}} min"
     },
+    "autosave": {
+      "label": "Automatisk sparning",
+      "description": "Skriver över stadens automatiska sparning varje gång en omgång tar slut",
+      "on": "På",
+      "off": "Av"
+    },
     "language": {
       "label": "Språk",
       "description": "Gränssnittets visningsspråk. Det är skilt från språket i dina sparade spel",
@@ -148,7 +154,8 @@
     "backToGame": "Tillbaka till spelet",
     "saveName": "Namn på sparat spel",
     "confirmOverwrite": "Vill du skriva över det sparade spelet ”{{name}}”?",
-    "confirmOverwriteScenario": "Vill du skriva över scenariot ”{{name}}”?"
+    "confirmOverwriteScenario": "Vill du skriva över scenariot ”{{name}}”?",
+    "overwriteFromAutosaveNote": "Staden återupptogs från en automatisk sparning, så om du skriver över ersätts det ursprungliga sparade spelet. Använd ”Spara som” för att behålla det."
   },
   "saveList": {
     "noSaves": "Inga sparade spel",
@@ -165,6 +172,6 @@
     "deleteFailed": "Det gick inte att ta bort",
     "openFolderButton": "Visa mappen",
     "scenario": "Scenario",
-    "autosaveName": "{{name}} (automatiskt sparat vid avslut)"
+    "autosaveName": "{{name}} (automatiskt sparat)"
   }
 }

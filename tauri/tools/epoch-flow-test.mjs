@@ -94,14 +94,15 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
 
 // 計算の成功後だけ日没を始め、暗転の応答より先に再取得・結果表示へ進まない。
 // 結果はカードへ渡し、祝い・実績・拡張提案を出してから、結果の確認を待たずに演出を終える。
+// 計算が終わったら、設定で止めていなければ自動保存を1回要求する。
 {
   const source = await readFile(new URL("../src/utils/epochExecution.ts", import.meta.url), "utf8");
   const code = ts.transpileModule(source, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
   }).outputText;
-  for (const scenario of ["success", "failure", "no-report", "cancel-sunset", "sunset-error", "cancel-achievements", "result-error"]) {
+  for (const scenario of ["success", "failure", "no-report", "cancel-sunset", "sunset-error", "cancel-achievements", "result-error", "autosave-off"]) {
     const calls = [], playedSounds = [], exports = {};
-    let resolveReady, resolveCore, resolveSunset, current = true, reloads = 0, finishes = 0, notifications = 0;
+    let resolveReady, resolveCore, resolveSunset, current = true, reloads = 0, finishes = 0, notifications = 0, autosaves = 0;
     const ready = new Promise(resolve => { resolveReady = resolve; });
     const core = new Promise(resolve => { resolveCore = resolve; });
     const sunset = new Promise(resolve => { resolveSunset = resolve; });
@@ -146,6 +147,8 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
         if (name === "./errors") return { describeError: () => "failed" };
         if (name === "./locale") return { resolveLocalizedText: value => value };
         if (name === "./log") return { logInfoToFile: () => {} };
+        if (name === "./saves") return { requestSave: async (request) => { assert.equal(request.kind, "autosave"); autosaves++; } };
+        if (name === "./settings") return { loadAppSettings: async () => ({ autosave: scenario !== "autosave-off" }) };
         throw new Error(`unexpected import: ${name}`);
       },
     });
@@ -160,6 +163,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       assert.equal(await outcome, "failed");
       assert.equal(finishes, 1);
       assert.equal(notifications, 1);
+      assert.equal(autosaves, 0);
       continue;
     }
     resolveCore({
@@ -178,6 +182,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
     assert.equal(reloads, scenario === "cancel-sunset" ? 0 : 1);
     assert.equal(calls.includes("epoch:result"), !cancelled && scenario !== "no-report");
     assert.equal(finishes, cancelled ? 0 : 1);
+    assert.equal(autosaves, scenario === "autosave-off" ? 0 : 1);
     if (scenario === "success") {
       assert.deepEqual(calls.slice(-5), ["epoch:result", "quest_complete", "achievements", "city_expansion_proposal", "finish"]);
     }

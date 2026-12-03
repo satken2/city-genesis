@@ -61,6 +61,12 @@
       "auto": "Tự động",
       "minutes": "{{minutes}} phút"
     },
+    "autosave": {
+      "label": "Tự động lưu",
+      "description": "Lưu đè lên bản tự động lưu của thành phố mỗi khi kết thúc lượt",
+      "on": "Bật",
+      "off": "Tắt"
+    },
     "language": {
       "label": "Ngôn ngữ",
       "description": "Ngôn ngữ hiển thị của giao diện, khác với ngôn ngữ của dữ liệu lưu",
@@ -148,7 +154,8 @@
     "backToGame": "Quay lại trò chơi",
     "saveName": "Tên bản lưu",
     "confirmOverwrite": "Lưu đè lên “{{name}}”?",
-    "confirmOverwriteScenario": "Lưu đè lên kịch bản “{{name}}”?"
+    "confirmOverwriteScenario": "Lưu đè lên kịch bản “{{name}}”?",
+    "overwriteFromAutosaveNote": "Thành phố này được chơi tiếp từ bản tự động lưu, nên lưu đè sẽ thay thế bản lưu gốc. Để giữ lại, hãy dùng “Lưu với tên khác”."
   },
   "saveList": {
     "noSaves": "Không có dữ liệu lưu",
@@ -165,6 +172,6 @@
     "deleteFailed": "Không thể xóa",
     "openFolderButton": "Mở thư mục lưu",
     "scenario": "Kịch bản",
-    "autosaveName": "{{name}} (tự động lưu khi thoát)"
+    "autosaveName": "{{name}} (tự động lưu)"
   }
 }

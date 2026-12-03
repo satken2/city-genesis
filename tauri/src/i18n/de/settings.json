@@ -61,6 +61,12 @@
       "auto": "Automatisch",
       "minutes": "{{minutes}} Min."
     },
+    "autosave": {
+      "label": "Automatische Speicherung",
+      "description": "Überschreibt nach jeder Runde die automatische Speicherung der Stadt",
+      "on": "Verwenden",
+      "off": "Nicht verwenden"
+    },
     "language": {
       "label": "Sprache",
       "description": "Anzeigesprache der Benutzeroberfläche. Sie ist unabhängig von der Sprache des Spielstands.",
@@ -148,7 +154,8 @@
     "backToGame": "Zurück zum Spiel",
     "saveName": "Name des Spielstands",
     "confirmOverwrite": "Den Spielstand „{{name}}“ überschreiben?",
-    "confirmOverwriteScenario": "Das Szenario „{{name}}“ überschreiben?"
+    "confirmOverwriteScenario": "Das Szenario „{{name}}“ überschreiben?",
+    "overwriteFromAutosaveNote": "Diese Stadt wurde aus einer automatischen Speicherung fortgesetzt. Beim Überschreiben wird daher der ursprüngliche Spielstand ersetzt. Um ihn zu behalten, verwende „Speichern unter“."
   },
   "saveList": {
     "noSaves": "Keine Spielstände vorhanden",
@@ -165,6 +172,6 @@
     "deleteFailed": "Löschen fehlgeschlagen",
     "openFolderButton": "Speicherordner anzeigen",
     "scenario": "Szenario",
-    "autosaveName": "{{name}} (automatische Speicherung beim Beenden)"
+    "autosaveName": "{{name}} (automatische Speicherung)"
   }
 }

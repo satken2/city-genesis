@@ -61,6 +61,12 @@
       "auto": "Automatisk",
       "minutes": "{{minutes}} min"
     },
+    "autosave": {
+      "label": "Autolagring",
+      "description": "Overskriver byens autolagring hver gang en runde er ferdig",
+      "on": "På",
+      "off": "Av"
+    },
     "language": {
       "label": "Språk",
       "description": "Visningsspråket i brukergrensesnittet. Dette er noe annet enn språket i det lagrede spillet.",
@@ -148,7 +154,8 @@
     "backToGame": "Tilbake til spillet",
     "saveName": "Navn på lagring",
     "confirmOverwrite": "Vil du overskrive lagringen «{{name}}»?",
-    "confirmOverwriteScenario": "Vil du overskrive scenarioet «{{name}}»?"
+    "confirmOverwriteScenario": "Vil du overskrive scenarioet «{{name}}»?",
+    "overwriteFromAutosaveNote": "Byen ble gjenopptatt fra en autolagring, så overskriving erstatter den opprinnelige lagringen. Bruk «Lagre som» for å beholde den."
   },
   "saveList": {
     "noSaves": "Ingen lagrede spill",
@@ -165,6 +172,6 @@
     "deleteFailed": "Kunne ikke slette",
     "openFolderButton": "Vis mappeplassering",
     "scenario": "Scenario",
-    "autosaveName": "{{name}} (autolagring ved avslutning)"
+    "autosaveName": "{{name}} (autolagring)"
   }
 }

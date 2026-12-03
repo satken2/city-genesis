@@ -61,6 +61,12 @@
       "auto": "Automatique",
       "minutes": "{{minutes}} min"
     },
+    "autosave": {
+      "label": "Sauvegarde automatique",
+      "description": "À la fin de chaque tour, écrase la sauvegarde automatique de la ville",
+      "on": "Activé",
+      "off": "Désactivé"
+    },
     "language": {
       "label": "Langue",
       "description": "Langue d'affichage de l'interface. Elle est distincte de la langue des données de sauvegarde.",
@@ -148,7 +154,8 @@
     "backToGame": "Retour au jeu",
     "saveName": "Nom de la sauvegarde",
     "confirmOverwrite": "Écraser la sauvegarde « {{name}} » ?",
-    "confirmOverwriteScenario": "Écraser le scénario « {{name}} » ?"
+    "confirmOverwriteScenario": "Écraser le scénario « {{name}} » ?",
+    "overwriteFromAutosaveNote": "Cette ville a été reprise depuis une sauvegarde automatique : l'écrasement remplacera la sauvegarde d'origine. Pour la conserver, utilisez « Enregistrer sous »."
   },
   "saveList": {
     "noSaves": "Aucune sauvegarde",
@@ -165,6 +172,6 @@
     "deleteFailed": "Échec de la suppression",
     "openFolderButton": "Afficher le dossier",
     "scenario": "Scénario",
-    "autosaveName": "{{name}} (sauvegarde automatique à la fermeture)"
+    "autosaveName": "{{name}} (sauvegarde automatique)"
   }
 }

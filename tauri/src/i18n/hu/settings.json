@@ -61,6 +61,12 @@
       "auto": "Automatikus",
       "minutes": "{{minutes}} perc"
     },
+    "autosave": {
+      "label": "Automatikus mentés",
+      "description": "Minden kör végén felülírja a város automatikus mentését",
+      "on": "Be",
+      "off": "Ki"
+    },
     "language": {
       "label": "Nyelv",
       "description": "A felhasználói felület megjelenítési nyelve. Ez független a mentés nyelvétől.",
@@ -148,7 +154,8 @@
     "backToGame": "Vissza a játékba",
     "saveName": "Mentés neve",
     "confirmOverwrite": "Felülírod ezt a mentést: „{{name}}”?",
-    "confirmOverwriteScenario": "Felülírod ezt a forgatókönyvet: „{{name}}”?"
+    "confirmOverwriteScenario": "Felülírod ezt a forgatókönyvet: „{{name}}”?",
+    "overwriteFromAutosaveNote": "Ezt a várost automatikus mentésből folytattad, ezért a felülírás az eredeti mentést cseréli le. Ha meg szeretnéd tartani, használd a „Mentés másként” lehetőséget."
   },
   "saveList": {
     "noSaves": "Nincs mentés",
@@ -165,6 +172,6 @@
     "deleteFailed": "Nem sikerült a törlés",
     "openFolderButton": "Mentési mappa megnyitása",
     "scenario": "Forgatókönyv",
-    "autosaveName": "{{name}} (automatikus mentés kilépéskor)"
+    "autosaveName": "{{name}} (automatikus mentés)"
   }
 }

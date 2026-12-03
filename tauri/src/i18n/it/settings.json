@@ -61,6 +61,12 @@
       "auto": "Automatico",
       "minutes": "{{minutes}} min"
     },
+    "autosave": {
+      "label": "Salvataggio automatico",
+      "description": "Al termine di ogni turno sovrascrive il salvataggio automatico della città",
+      "on": "Attiva",
+      "off": "Disattiva"
+    },
     "language": {
       "label": "Lingua",
       "description": "La lingua dell'interfaccia. È diversa dalla lingua della partita salvata.",
@@ -148,7 +154,8 @@
     "backToGame": "Torna al gioco",
     "saveName": "Nome del salvataggio",
     "confirmOverwrite": "Vuoi sovrascrivere il salvataggio “{{name}}”?",
-    "confirmOverwriteScenario": "Vuoi sovrascrivere lo scenario “{{name}}”?"
+    "confirmOverwriteScenario": "Vuoi sovrascrivere lo scenario “{{name}}”?",
+    "overwriteFromAutosaveNote": "Questa città è stata ripresa da un salvataggio automatico, quindi sovrascrivendo sostituirai il salvataggio originale. Per conservarlo, usa “Salva con nome”."
   },
   "saveList": {
     "noSaves": "Nessuna partita salvata",
@@ -165,6 +172,6 @@
     "deleteFailed": "Eliminazione non riuscita",
     "openFolderButton": "Apri la cartella dei salvataggi",
     "scenario": "Scenario",
-    "autosaveName": "{{name}} (salvataggio automatico all'uscita)"
+    "autosaveName": "{{name}} (salvataggio automatico)"
   }
 }

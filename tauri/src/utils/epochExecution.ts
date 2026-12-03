@@ -14,6 +14,8 @@ import { resolveLocalizedText } from "./locale";
 import { logInfoToFile } from "./log";
 import { showNotification } from "./notification";
 import { playSound } from "./playSound";
+import { requestSave } from "./saves";
+import { loadAppSettings } from "./settings";
 
 /** Maximum epochs per execution in normal play. Does not apply in scenario mode. */
 export const MAX_EPOCH_COUNT = 10;
@@ -51,6 +53,7 @@ export const EPOCH_RESULT_EVENT = "epoch:result";
 /**
  * 実行開始から演出の終わりまでHUDとワールドの操作を止め、計算中は街と進捗を表示する。
  * Unityが計算中にコアへ問い合わせず描画できるよう、都市の写しの同期完了を待って計算を始める。
+ * 計算が終わったら、設定で止めていなければ都市の自動保存を裏で要求する(保存中の表示はシステムトレイ)。
  * 計算完了後に日没・暗転を待って都市を再取得し、結果をカードへ渡し、クエスト達成の祝い・実績・道路網拡張の提案を
  * 出して演出を終える。演出が終わるとUnityは日の出へ進む。結果の確認は待たない。
  *
@@ -78,6 +81,7 @@ export async function executeEpochs(options: {
     const data = await fetchApi<EpochResponse>(url, { method: "POST" });
     simulationCompleted = true;
     if (!await presentation.isCurrent()) return "superseded";
+    if ((await loadAppSettings().catch(() => null))?.autosave !== false) void requestSave({ kind: "autosave" });
     await presentation.hideProgress();
     // 計算済みの結果は、Unityへの演出要求が失敗した場合も表示する。
     await presentation.sunset().catch(console.error);

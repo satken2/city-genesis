@@ -61,6 +61,12 @@
       "auto": "Otomatik",
       "minutes": "{{minutes}} dk"
     },
+    "autosave": {
+      "label": "Otomatik kayıt",
+      "description": "Her tur sonunda şehrin otomatik kaydının üzerine yazar",
+      "on": "Açık",
+      "off": "Kapalı"
+    },
     "language": {
       "label": "Dil",
       "description": "Arayüzün görüntüleme dilidir. Kayıt verisinin dilinden ayrıdır",
@@ -148,7 +154,8 @@
     "backToGame": "Oyuna dön",
     "saveName": "Kayıt adı",
     "confirmOverwrite": "“{{name}}” kaydının üzerine yazılsın mı?",
-    "confirmOverwriteScenario": "“{{name}}” senaryosunun üzerine kaydedilsin mi?"
+    "confirmOverwriteScenario": "“{{name}}” senaryosunun üzerine kaydedilsin mi?",
+    "overwriteFromAutosaveNote": "Bu şehre otomatik kayıttan devam edildi; üzerine kaydetmek asıl kaydın yerini alır. Korumak için “Farklı kaydet”i kullanın."
   },
   "saveList": {
     "noSaves": "Kayıt yok",
@@ -165,6 +172,6 @@
     "deleteFailed": "Silme başarısız oldu",
     "openFolderButton": "Klasör konumunu göster",
     "scenario": "Senaryo",
-    "autosaveName": "{{name}} (çıkışta otomatik kayıt)"
+    "autosaveName": "{{name}} (otomatik kayıt)"
   }
 }

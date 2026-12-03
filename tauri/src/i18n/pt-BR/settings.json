@@ -61,6 +61,12 @@
       "auto": "Automático",
       "minutes": "{{minutes}} min"
     },
+    "autosave": {
+      "label": "Salvamento automático",
+      "description": "Ao fim de cada turno, sobrescreve o salvamento automático da cidade",
+      "on": "Usar",
+      "off": "Não usar"
+    },
     "language": {
       "label": "Idioma",
       "description": "Idioma de exibição da interface. É diferente do idioma dos jogos salvos.",
@@ -148,7 +154,8 @@
     "backToGame": "Voltar ao jogo",
     "saveName": "Nome do jogo salvo",
     "confirmOverwrite": "Sobrescrever o jogo salvo “{{name}}”?",
-    "confirmOverwriteScenario": "Sobrescrever o cenário “{{name}}”?"
+    "confirmOverwriteScenario": "Sobrescrever o cenário “{{name}}”?",
+    "overwriteFromAutosaveNote": "Esta cidade foi retomada de um salvamento automático, então sobrescrever substituirá o jogo salvo original. Para mantê-lo, use “Salvar como”."
   },
   "saveList": {
     "noSaves": "Nenhum jogo salvo",
@@ -165,6 +172,6 @@
     "deleteFailed": "Falha ao excluir",
     "openFolderButton": "Mostrar local da pasta",
     "scenario": "Cenário",
-    "autosaveName": "{{name}} (salvamento automático ao sair)"
+    "autosaveName": "{{name}} (salvamento automático)"
   }
 }

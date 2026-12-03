@@ -95,6 +95,7 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const [citizenVoiceVisible, setCitizenVoiceVisible] = useState(true);
   // undefined は読み込み前。
   const [epochIntervalMinutes, setEpochIntervalMinutes] = useState<number | null | undefined>(undefined);
+  const [autosave, setAutosave] = useState<boolean | undefined>(undefined);
 
   const [multiDisplay, setMultiDisplay] = useState(false);
 
@@ -127,6 +128,7 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
         setHintbarVisible(settings.hintbar_visible !== false);
         setCitizenVoiceVisible(settings.citizen_voice_visible !== false);
         setEpochIntervalMinutes(settings.epoch_interval_minutes);
+        setAutosave(settings.autosave);
         setMultiDisplay(settings.multi_display === true);
       })
       .catch((err) => {
@@ -298,6 +300,12 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     void persistCurrentSettings({ epoch_interval_minutes: next });
   }
 
+  /** ターンの実行(`utils/epochExecution`)が終わるたびに読む。 */
+  function handleAutosaveChange(next: boolean) {
+    setAutosave(next);
+    void persistCurrentSettings({ autosave: next });
+  }
+
   function handleChangeLanguage(nextLang: string) {
     void persistCurrentSettings({ language: nextLang });
   }
@@ -467,6 +475,24 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
                   type="button"
                 >
                   {value === null ? t("settings.epochInterval.auto") : t("settings.epochInterval.minutes", { minutes: value })}
+                </button>
+              ))}
+            </div>
+          </SettingsRow>
+
+          <SettingsRow
+            label={t("settings.autosave.label")}
+            description={t("settings.autosave.description")}
+          >
+            <div className="settings-seg">
+              {([true, false] as const).map((value) => (
+                <button
+                  key={value ? "on" : "off"}
+                  className={`settings-seg-btn ${autosave === value ? "active" : ""}`}
+                  onClick={() => handleAutosaveChange(value)}
+                  type="button"
+                >
+                  {t(value ? "settings.autosave.on" : "settings.autosave.off")}
                 </button>
               ))}
             </div>

@@ -17,6 +17,7 @@ export interface AppSettings {
   popup_monitor_index: number;
   first_launch_presented: boolean;
   epoch_interval_minutes: number | null;
+  autosave: boolean;
 }
 
 const STORAGE_KEY = "city-genesis.settings";
@@ -34,6 +35,7 @@ function defaults(): AppSettings {
     popup_monitor_index: 0,
     first_launch_presented: false,
     epoch_interval_minutes: null,
+    autosave: true,
   };
 }
 
@@ -57,6 +59,7 @@ function normalize(raw: unknown): AppSettings {
     popup_monitor_index: pick("popup_monitor_index", isNumber),
     first_launch_presented: value.first_launch_presented === true || value.first_launch_tutorial_prompted === true,
     epoch_interval_minutes: pick("epoch_interval_minutes", (v) => v === null || isNumber(v)),
+    autosave: pick("autosave", (v) => typeof v === "boolean"),
   };
 }
 

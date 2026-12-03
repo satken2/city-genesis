@@ -21,10 +21,11 @@ const EXTERNAL_CORE_URL: &str = "http://127.0.0.1:5000";
 
 /// コア応答の最大待ち時間。配布版の起動時にはマスターデータなどの読み込みを待つ。
 const CORE_READY_TIMEOUT: Duration = Duration::from_secs(120);
-/// Maximum wait for the core to finish emergency autosaving and exit. Force termination after this timeout.
+/// Maximum wait for the core to finish the exit autosave and any save still being written, then exit. Force
+/// termination after this timeout.
 const CORE_EXIT_TIMEOUT: Duration = Duration::from_secs(60);
 /// Written to the core's stdin just before closing it when the player confirmed the quit. Same value as
-/// `PLAYER_QUIT` in the core's `app/services/lifecycle.py`; the core then skips the emergency autosave.
+/// `PLAYER_QUIT` in the core's `app/services/lifecycle.py`; the core then skips the exit autosave.
 const PLAYER_QUIT: &[u8] = b"player_quit\n";
 /// Maximum wait for graphics to exit after receiving the shutdown notification.
 const GRAPHIC_EXIT_TIMEOUT: Duration = Duration::from_secs(8);
@@ -136,7 +137,7 @@ impl Processes {
 }
 
 /// Launch the core. Tauri keeps its stdin pipe open and closes it to signal shutdown (even if
-/// Tauri crashes, the OS closes the pipe, allowing the core to write an emergency autosave and
+/// Tauri crashes, the OS closes the pipe, allowing the core to write the exit autosave and
 /// exit). Therefore, do not put the core in a Job Object that would terminate it immediately with Tauri.
 /// Only a quit the player confirmed writes `PLAYER_QUIT` before closing, so the core exits without saving.
 fn spawn_core(exe: &Path, port: u16, env: &[(&'static str, PathBuf)]) -> std::io::Result<Child> {
@@ -286,7 +287,7 @@ fn is_crash_loop(crashes: &mut VecDeque<Instant>, now: Instant) -> bool {
 }
 
 /// Quit the player confirmed with the Exit button. The confirmation says progress is not autosaved, so tell
-/// the core to skip the emergency autosave, then join the common shutdown.
+/// the core to skip the exit autosave, then join the common shutdown.
 pub fn request_player_quit(app: &AppHandle, state: &SharedState) {
     if let Some(stdin) = state.lock().processes.core.as_mut().and_then(|core| core.stdin.as_mut()) {
         let _ = stdin.write_all(PLAYER_QUIT);
@@ -299,8 +300,8 @@ pub fn request_player_quit(app: &AppHandle, state: &SharedState) {
 ///
 /// 1. Hide windows to block interaction while saving. 2. Send
 /// system:shutdown to graphics (ignore disconnected or failed sends). 3.
-/// Close stdin of the core we launched, then wait for it to finish emergency
-/// autosaving and exit. 4. Terminate remaining children and exit the UI itself.
+/// Close stdin of the core we launched, then wait for it to finish saving and
+/// exit. 4. Terminate remaining children and exit the UI itself.
 pub fn request_app_exit(app: &AppHandle, state: &SharedState) {
     let (core, graphic) = {
         let mut guard = state.lock();

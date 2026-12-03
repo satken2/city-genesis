@@ -1142,7 +1142,7 @@ mod terrain_editor_tests {
 }
 
 /// Exit the entire application after the player confirmed it with an Exit button. The core does not write the
-/// emergency autosave.
+/// exit autosave.
 #[tauri::command]
 fn exit_app(app: tauri::AppHandle, state: tauri::State<'_, SharedState>) -> Result<(), String> {
     let state = state.inner().clone();

@@ -9,6 +9,9 @@
  *
  * Width varies with button count and height with the label; report the measured size through `resize_system_tray`
  * to fit the window and prevent transparent margins intercepting Unity clicks, as with icon panel height.
+ *
+ * 保存はメニューとターン後の自動保存から `SAVE_REQUEST_EVENT` で受けてここで実行し(`utils/saves.runSave`)、
+ * 書き終えるまで保存アイコンを回転表示にする。成功は知らせず、失敗だけを通知する。
  */
 import { PLAY_MODE_SCENARIO, PLAY_MODE_TUTORIAL, PLAY_MODE_READ_ONLY } from "../../constants";
 
@@ -16,9 +19,12 @@ import { PLAY_MODE_SCENARIO, PLAY_MODE_TUTORIAL, PLAY_MODE_READ_ONLY } from "../
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 
 import { sendSessionForceReload } from "../../utils/ipc";
 import { buildApiUrl, fetchApi } from "../../utils/api";
+import { showNotification } from "../../utils/notification";
+import { SAVE_REQUEST_EVENT, failureText, runSave, type SaveRequest } from "../../utils/saves";
 import { TRAY_ICONS, iconUrl, openRegisteredWindow, type HudIconDef } from "./hudCommon";
 import { useHudSession } from "./useHudSession";
 import "./hud.css";
@@ -37,6 +43,26 @@ export function SystemTray({ backendConnected = true }: { backendConnected?: boo
   const modeIndicator = MODE_INDICATORS[playMode];
   const panelRef = useRef<HTMLDivElement | null>(null);
   const [opening, setOpening] = useState(false);
+  const [savingCount, setSavingCount] = useState(0);
+
+  useEffect(() => {
+    if (!apiBaseUrl) return;
+    let disposed = false;
+    const unlisten = listen<SaveRequest>(SAVE_REQUEST_EVENT, ({ payload }) => {
+      if (disposed) return;
+      setSavingCount((count) => count + 1);
+      runSave(apiBaseUrl, payload)
+        .catch((error: unknown) => {
+          console.error("failed to save", error);
+          void showNotification({ message: failureText(error, t, t("saveLoad.saveFailed")), durationMs: 8000 });
+        })
+        .finally(() => setSavingCount((count) => count - 1));
+    });
+    return () => {
+      disposed = true;
+      void unlisten.then((fn) => fn());
+    };
+  }, [apiBaseUrl, t]);
 
   /**
    * Report measured panel size as window size, without resending identical sizes.
@@ -100,20 +126,25 @@ export function SystemTray({ backendConnected = true }: { backendConnected?: boo
               alt={t("windowType.scenario_tools")} className="hud-icon-img" draggable={false} />
           </button>
         )}
-        {TRAY_ICONS.filter((icon) => !(readOnly && icon.hiddenWhenReadOnly)).map((icon) => (
-          <button
-            key={icon.id}
-            id={icon.id}
-            className="hud-icon-btn system-tray-icon"
-            type="button"
-            title={t(icon.tooltipKey)}
-            disabled={!backendConnected && icon.id !== "settings"}
-            style={{ padding: icon.padding }}
-            onClick={() => handleTrayClick(icon)}
-          >
-            <img src={iconUrl(icon.src)} alt={t(icon.tooltipKey)} className="hud-icon-img" draggable={false} />
-          </button>
-        ))}
+        {TRAY_ICONS.filter((icon) => !(readOnly && icon.hiddenWhenReadOnly)).map((icon) => {
+          const saving = icon.id === "save" && savingCount > 0;
+          return (
+            <button
+              key={icon.id}
+              id={icon.id}
+              className="hud-icon-btn system-tray-icon"
+              type="button"
+              title={t(saving ? "common.saving" : icon.tooltipKey)}
+              disabled={!backendConnected && icon.id !== "settings"}
+              style={{ padding: icon.padding }}
+              onClick={() => handleTrayClick(icon)}
+            >
+              {saving
+                ? <span className="system-tray-saving" role="status" aria-label={t("common.saving")} />
+                : <img src={iconUrl(icon.src)} alt={t(icon.tooltipKey)} className="hud-icon-img" draggable={false} />}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

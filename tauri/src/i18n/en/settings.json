@@ -61,6 +61,12 @@
       "auto": "Auto",
       "minutes": "{{minutes}} min"
     },
+    "autosave": {
+      "label": "Autosave",
+      "description": "Overwrites this city's autosave each time a turn ends",
+      "on": "On",
+      "off": "Off"
+    },
     "language": {
       "label": "Language",
       "description": "The display language of the UI. This is separate from the language of your save data.",
@@ -148,7 +154,8 @@
     "backToGame": "Back to Game",
     "saveName": "Save name",
     "confirmOverwrite": "Overwrite the save “{{name}}”?",
-    "confirmOverwriteScenario": "Overwrite the scenario “{{name}}”?"
+    "confirmOverwriteScenario": "Overwrite the scenario “{{name}}”?",
+    "overwriteFromAutosaveNote": "This city was resumed from an autosave, so overwriting replaces the original save. To keep it, use Save As instead."
   },
   "saveList": {
     "noSaves": "No save data found",
@@ -165,6 +172,6 @@
     "deleteFailed": "Delete failed",
     "openFolderButton": "Open Save Folder",
     "scenario": "Scenario",
-    "autosaveName": "{{name}} (autosave on exit)"
+    "autosaveName": "{{name}} (autosave)"
   }
 }

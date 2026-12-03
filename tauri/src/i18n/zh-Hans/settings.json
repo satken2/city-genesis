@@ -61,6 +61,12 @@
       "auto": "自动",
       "minutes": "{{minutes}} 分钟"
     },
+    "autosave": {
+      "label": "自动保存",
+      "description": "每回合结束时覆盖该城市的自动存档",
+      "on": "开启",
+      "off": "关闭"
+    },
     "language": {
       "label": "语言",
       "description": "界面的显示语言。与存档数据的语言不同。",
@@ -148,7 +154,8 @@
     "backToGame": "返回游戏",
     "saveName": "存档名称",
     "confirmOverwrite": "要覆盖存档“{{name}}”吗？",
-    "confirmOverwriteScenario": "要覆盖场景“{{name}}”吗？"
+    "confirmOverwriteScenario": "要覆盖场景“{{name}}”吗？",
+    "overwriteFromAutosaveNote": "此城市是从自动存档继续的，覆盖将替换原来的存档。如需保留，请使用“另存为”。"
   },
   "saveList": {
     "noSaves": "没有存档数据",
@@ -165,6 +172,6 @@
     "deleteFailed": "删除失败",
     "openFolderButton": "显示文件夹位置",
     "scenario": "场景",
-    "autosaveName": "{{name}}（退出时自动保存）"
+    "autosaveName": "{{name}}（自动存档）"
   }
 }
