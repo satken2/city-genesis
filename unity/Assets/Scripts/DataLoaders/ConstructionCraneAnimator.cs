@@ -9,12 +9,14 @@ public sealed class ConstructionCraneAnimator : MonoBehaviour
         public readonly GameObject Prefab;
         public readonly Vector3 Position;
         public readonly Quaternion Rotation;
+        public readonly float Scale;
 
-        public Placement(GameObject prefab, Vector3 position, Quaternion rotation)
+        public Placement(GameObject prefab, Vector3 position, Quaternion rotation, float scale)
         {
             Prefab = prefab;
             Position = position;
             Rotation = rotation;
+            Scale = scale;
         }
     }
 
@@ -37,6 +39,7 @@ public sealed class ConstructionCraneAnimator : MonoBehaviour
         top.layer = building.layer;
         top.transform.SetParent(building.transform, false);
         top.transform.localPosition = placement.Position;
+        top.transform.localScale = Vector3.one * placement.Scale;
         top.AddComponent<MeshFilter>().sharedMesh = mesh;
         var renderer = top.AddComponent<MeshRenderer>();
         renderer.sharedMaterials = materials;

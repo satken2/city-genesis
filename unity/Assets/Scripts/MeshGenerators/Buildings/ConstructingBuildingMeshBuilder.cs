@@ -561,7 +561,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
 
     /// <summary>
     /// Cranes on a building's top at topY: the profile's mast with the slewing part on it, one per
-    /// CONSTRUCTION_BUILDING_CRANE_AREA of footprint (one at least).
+    /// CONSTRUCTION_BUILDING_CRANE_AREA of footprint (one at least), scaled with the floor count (CONSTRUCTION_CRANE_MIN_SCALE).
     /// </summary>
     private void AddBuildingCranes(BuildingSummary buildingData, Vector2[] footprint, float topY, Site site)
     {
@@ -570,10 +570,12 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         GameObject top = CranePart(prefix, profile.BuildingCraneTopPart, buildingData.visual_variant, site);
         int count = Mathf.Clamp(Mathf.CeilToInt(Mathf.Abs(PolygonUtils.SignedArea(footprint)) / LocalConstants.CONSTRUCTION_BUILDING_CRANE_AREA),
             1, LocalConstants.CONSTRUCTION_BUILDING_CRANE_MAX);
+        float scale = Mathf.Lerp(LocalConstants.CONSTRUCTION_CRANE_MIN_SCALE, 1f, Mathf.InverseLerp(
+            LocalConstants.CONSTRUCTION_CRANE_MIN_FLOORS, LocalConstants.CONSTRUCTION_TOWER_MIN_FLOORS, buildingData.floors ?? 1));
         Quaternion rotation = FrontRotation(footprint);
         foreach (Vector2 at in CranePositions(footprint, count, buildingData.visual_variant2))
         {
-            AddCrane(null, mast, top, 1, at, topY, rotation, site);
+            AddCrane(null, mast, top, 1, scale, at, topY, rotation, site);
         }
     }
 
@@ -599,7 +601,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         foreach (Vector2 at in CranePositions(sitePolygon, count, buildingData.visual_variant2))
         {
             float groundY = Utils.GetGroundHeight(new Vector3(centerPointWorld.x + at.x, 1000f, centerPointWorld.z + at.y)) - centerPointWorld.y;
-            AddCrane(baseModule, midModule, topModule, levels, at, groundY, rotation, site);
+            AddCrane(baseModule, midModule, topModule, levels, 1f, at, groundY, rotation, site);
         }
     }
 
@@ -607,38 +609,36 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         => partName != null ? BuildingMeshUtils.GetPartWithCommonFallback(prefix, partName + site.CraneSuffix, visualVariant) : null;
 
     /// <summary>
-    /// Stack one crane at actual size from baseY: the base, middles up to levels in all, then the top.
+    /// Stack one crane uniformly scaled by scale from baseY: the base, middles up to levels in all, then the top.
     /// Parts stack by origin (y=0 is the connection at the bottom), so connections align even for tops projecting below the origin.
     /// With <see cref="Site.CraneTops"/> the top is left out of the combined body for rendering-only rotation about its origin.
     /// </summary>
-    private static void AddCrane(GameObject baseModule, GameObject midModule, GameObject topModule, int levels,
+    private static void AddCrane(GameObject baseModule, GameObject midModule, GameObject topModule, int levels, float scale,
         Vector2 xzOffset, float baseY, Quaternion rotation, Site site)
     {
         using var scope = craneMarker.Auto();
+        float Stack(GameObject module, float y) => BuildingMeshUtils.AddStackedModule(module, y,
+            BuildingMeshUtils.StackedHeightByOrigin(module) * scale, site.Instances, site.Materials, site.Temporary,
+            xzOffset, rotation, alignByOrigin: true, planScale: new Vector3(scale, 1f, scale));
+
         float stackY = baseY;
         int remainingLevels = levels;
         if (baseModule != null)
         {
-            stackY += BuildingMeshUtils.AddStackedModule(baseModule, stackY, null,
-                site.Instances, site.Materials, site.Temporary, xzOffset, rotation, alignByOrigin: true);
+            stackY += Stack(baseModule, stackY);
             remainingLevels--;
         }
         if (midModule != null)
         {
-            for (int i = 0; i < remainingLevels; i++)
-            {
-                stackY += BuildingMeshUtils.AddStackedModule(midModule, stackY, null,
-                    site.Instances, site.Materials, site.Temporary, xzOffset, rotation, alignByOrigin: true);
-            }
+            for (int i = 0; i < remainingLevels; i++) stackY += Stack(midModule, stackY);
         }
         if (topModule == null) return;
         if (site.CraneTops != null)
         {
-            site.CraneTops.Add(new ConstructionCraneAnimator.Placement(topModule, new Vector3(xzOffset.x, stackY, xzOffset.y), rotation));
+            site.CraneTops.Add(new ConstructionCraneAnimator.Placement(topModule, new Vector3(xzOffset.x, stackY, xzOffset.y), rotation, scale));
             return;
         }
-        BuildingMeshUtils.AddStackedModule(topModule, stackY, null,
-            site.Instances, site.Materials, site.Temporary, xzOffset, rotation, alignByOrigin: true);
+        Stack(topModule, stackY);
     }
 
     /// <summary>

@@ -95,7 +95,13 @@ public static class LocalConstants
     public const float CONSTRUCTION_FINISHING_SHARE = 0.2f;
 
     /// <summary>Minimum floor count for a tower crane on a building. Lower-rise construction sites do not get one.</summary>
-    public const int CONSTRUCTION_CRANE_MIN_FLOORS = 4;
+    public const int CONSTRUCTION_CRANE_MIN_FLOORS = 6;
+
+    /// <summary>
+    /// Scale of the crane on a building with CONSTRUCTION_CRANE_MIN_FLOORS. It grows with the floor count to the modeled size,
+    /// reached at CONSTRUCTION_TOWER_MIN_FLOORS, as small buildings get small cranes.
+    /// </summary>
+    public const float CONSTRUCTION_CRANE_MIN_SCALE = 0.5f;
 
     /// <summary>Minimum floor count built as a tower: scaffolding only around the floors under work, above the finished floors.</summary>
     public const int CONSTRUCTION_TOWER_MIN_FLOORS = 20;

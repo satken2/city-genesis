@@ -1191,7 +1191,7 @@ public static class BuildingMeshUtils
     ///
     /// - If fitHeight is specified, scale only Y to that height (XZ remain actual size).
     ///   With null, apply no scaling. Prebuilt buildings fit only mid to floor height (base/top use null);
-    ///   mashup sub-buildings use null throughout (actual size); construction cranes fit base/mid to floor height.
+    ///   mashup sub-buildings use null throughout (actual size); construction cranes scale uniformly with planScale and fitHeight together.
     /// - alignByOrigin chooses the vertical reference:
     ///   - false (default, prebuilt): align the mesh bottom (bounds.min.y) to baseY
     ///     to stack independently of the FBX pivot. Fit full mesh height (bounds.size.y) to fitHeight.
@@ -1222,7 +1222,7 @@ public static class BuildingMeshUtils
         float scaleY = fitHeight.HasValue ? fitHeight.Value / refHeight : 1f;
         Quaternion rot = rotation ?? Quaternion.identity;
         bool hasRotation = rotation.HasValue;
-        // planScale は回す前のモデルの水平の縮尺(整地した敷地の帯の内側へ収める既成建物)。
+        // planScale は回す前のモデルの水平の縮尺(整地した敷地の帯の内側へ収める既成建物、建物に合わせて縮めるクレーン)。
         Vector3 plan = planScale ?? Vector3.one;
 
         Vector3[] vertices = moduleMesh.vertices;

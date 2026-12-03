@@ -144,8 +144,8 @@ public class ConstructionSiteProfile
     public readonly string GroundworkPartSeries;
 
     /// <summary>
-    /// Crane on a building's top (construction): the mast stands at actual size with its origin at its foot, and the slewing part
-    /// rests on it with its origin at the connection. Null for demolition.
+    /// Crane on a building's top (construction): the mast stands with its origin at its foot, and the slewing part rests on it with its
+    /// origin at the connection. Modeled at the size for a tower and scaled down for lower buildings. Null for demolition.
     /// </summary>
     public readonly string BuildingCraneMastPart;
     public readonly string BuildingCraneTopPart;
