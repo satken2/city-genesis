@@ -5,7 +5,8 @@ using UnityEngine;
 /// <summary>
 /// 着工で整地した敷地の擁壁。区画の縁の帯のうち、勾配が MinSlope より急な地面を擁壁の材質の面で覆う。
 /// 面は地形の格子の三角形そのものなので、帯がどんな形にすり付いていても地形と食い違わない。緩い帯は地面のまま残す。
-/// 建物の外構と同じ後回しの仕事として作り、遠景では描かない。
+/// 建物の外構と同じ後回しの仕事として作り、遠景では描かない。接写では三角形を帯の形で切り、
+/// それ以外では帯に重心が入る三角形を切らずに使う(縁が格子の目のぶんぎざぎざになる)。
 /// </summary>
 public static class RetainingWallBuilder
 {
@@ -23,10 +24,13 @@ public static class RetainingWallBuilder
         Vector2[] parcel = BuildingMeshUtils.ResolveParcelContext(data, out ParcelSummary summary, out Vector3 center);
         if (parcel == null || parcel.Length < 3 || !SiteGrading.Grades(data, summary)) return;
         float strip = SiteGrading.StripWidth(summary);
-        jobs.Add((meshes, materials, temporary) => Append(parcel, strip, center, meshes, materials, temporary));
+        // 後回しの仕事は Normal の描画LODで動くので、接写かどうかはここで決める。
+        bool exact = BuildingMeshUtils.CurrentDrawLod == DrawLod.Close;
+        jobs.Add((meshes, materials, temporary) => Append(parcel, strip, center, exact, meshes, materials, temporary));
     }
 
-    static void Append(Vector2[] parcel, float strip, Vector3 center, List<CombineInstance> meshes, List<Material> materials, List<Mesh> temporary)
+    static void Append(Vector2[] parcel, float strip, Vector3 center, bool exact,
+        List<CombineInstance> meshes, List<Material> materials, List<Mesh> temporary)
     {
         if (material == null) material = AssetPackStore.LoadNamedMaterial("RETAINING_WALL");
         if (material == null) return;
@@ -57,19 +61,16 @@ public static class RetainingWallBuilder
             triangles.Add(start); triangles.Add(start + (counterclockwise ? 2 : 3)); triangles.Add(start + (counterclockwise ? 3 : 2));
         }
         if (!stepped) return;
-        Mesh surface = BuildingMeshBuilder.GenerateTerrainSurfaceMesh(points, triangles, center, 0f, false);
-        if (surface == null) return;
-        Vector3[] ground = surface.vertices;
-        int[] indices = surface.triangles;
-        Object.Destroy(surface);
+        List<Vector3> ground = exact ? ClippedTriangles(points, triangles, center) : WholeTriangles(points, center);
+        if (ground == null) return;
 
         var vertices = new List<Vector3>();
         var normals = new List<Vector3>();
         var uvs = new List<Vector2>();
         var faces = new List<int>();
-        for (int t = 0; t < indices.Length; t += 3)
+        for (int t = 0; t < ground.Count; t += 3)
         {
-            Vector3 a = ground[indices[t]], b = ground[indices[t + 1]], c = ground[indices[t + 2]];
+            Vector3 a = ground[t], b = ground[t + 1], c = ground[t + 2];
             Vector3 normal = Vector3.Cross(b - a, c - a);
             if (normal.y < 0f) normal = -normal;
             float flat = new Vector2(normal.x, normal.z).magnitude;
@@ -99,5 +100,63 @@ public static class RetainingWallBuilder
         meshes.Add(new CombineInstance { mesh = mesh, subMeshIndex = 0, transform = Matrix4x4.identity });
         materials.Add(material);
         temporary.Add(mesh);
+    }
+
+    /// <summary>帯(quads・triangles)で切った地形の三角形。頂点は center 基準で、3つずつが1枚。地形が無ければ null。</summary>
+    static List<Vector3> ClippedTriangles(List<Vector2> quads, List<int> triangles, Vector3 center)
+    {
+        Mesh surface = BuildingMeshBuilder.GenerateTerrainSurfaceMesh(quads, triangles, center, 0f, false);
+        if (surface == null) return null;
+        Vector3[] vertices = surface.vertices;
+        var result = new List<Vector3>();
+        foreach (int index in surface.triangles) result.Add(vertices[index]);
+        Object.Destroy(surface);
+        return result;
+    }
+
+    /// <summary>
+    /// 重心が辺ごとの四角形(quads の4点ずつ。a, b, b+内向き, a+内向き)に入る地形の三角形を、切らずに集める。
+    /// 角で四角形が重なる所の三角形は1枚だけ取る。頂点は center 基準で、3つずつが1枚。地形が無ければ null。
+    /// </summary>
+    static List<Vector3> WholeTriangles(List<Vector2> quads, Vector3 center)
+    {
+        if (!Utils.TryGetTerrainGrid(center, out Vector2 origin, out Vector2 spacing)) return null;
+        Vector2 centerXZ = new Vector2(center.x, center.z);
+        var result = new List<Vector3>();
+        var taken = new HashSet<Vector3Int>();
+        var corners = new Vector2[3];
+        for (int q = 0; q < quads.Count; q += 4)
+        {
+            Vector2 a = quads[q], along = quads[q + 1] - a, across = quads[q + 3] - a;
+            Vector2 min = Vector2.Min(Vector2.Min(quads[q], quads[q + 1]), Vector2.Min(quads[q + 2], quads[q + 3])) + centerXZ;
+            Vector2 max = Vector2.Max(Vector2.Max(quads[q], quads[q + 1]), Vector2.Max(quads[q + 2], quads[q + 3])) + centerXZ;
+            int x0 = Mathf.FloorToInt((min.x - origin.x) / spacing.x), x1 = Mathf.CeilToInt((max.x - origin.x) / spacing.x);
+            int z0 = Mathf.FloorToInt((min.y - origin.y) / spacing.y), z1 = Mathf.CeilToInt((max.y - origin.y) / spacing.y);
+            for (int z = z0; z < z1; z++)
+            {
+                for (int x = x0; x < x1; x++)
+                {
+                    // 地形の格子の目を、GenerateTerrainSurfaceMesh と同じ対角線で2枚に分ける。
+                    Vector2 lo = origin + new Vector2(x * spacing.x, z * spacing.y);
+                    Vector2 hi = lo + spacing;
+                    for (int half = 0; half < 2; half++)
+                    {
+                        corners[0] = lo;
+                        corners[1] = half == 0 ? new Vector2(hi.x, lo.y) : hi;
+                        corners[2] = half == 0 ? hi : new Vector2(lo.x, hi.y);
+                        Vector2 offset = (corners[0] + corners[1] + corners[2]) / 3f - centerXZ - a;
+                        float u = Vector2.Dot(offset, along), v = Vector2.Dot(offset, across);
+                        if (u < 0f || u > along.sqrMagnitude || v < 0f || v > across.sqrMagnitude) continue;
+                        if (!taken.Add(new Vector3Int(x, z, half))) continue;
+                        foreach (Vector2 corner in corners)
+                        {
+                            float height = Utils.GetGroundHeight(new Vector3(corner.x, 0f, corner.y));
+                            result.Add(new Vector3(corner.x - center.x, height - center.y, corner.y - center.z));
+                        }
+                    }
+                }
+            }
+        }
+        return result;
     }
 }
