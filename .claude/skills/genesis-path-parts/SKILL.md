@@ -46,7 +46,7 @@ description: City Genesisの道路・線路パーツ3Dモデル(body/line/sidewa
 
 - モノレール502のホームドアはplatform本体に組み込む。通常・接写とも上屋と同じ8m周期で、独立パーツに分けない。非公開制作ツールのplatform_doors.pyが共通形状、build_monorail.pyとbuild_platform_close.pyが各LODを著作する。閉状態の外観モデル。
 
-- ロープウェイ602の`station_shell`も`CreateSplineMesh`を通り、`station_shell_close`へ切り替わる。ホーム451/461・462・502と602の接写設備は、非公開の制作ツール`genesis-gallery/pipeline/jobs/build_platform_close.py`が通常モデルから著作する。通常の各ジョブを再実行したら接写ジョブも後に実行する。8m周期・原点・bbox・材質を保持する。再生成・実Unity検証・ミラー同期は同ツールの`pipeline/jobs/platform_close.md`を参照。
+- ロープウェイ602の`station_shell`も`CreateSplineMesh`を通り、`station_shell_close`へ切り替わる。ホーム461・462・502と602の接写設備は、非公開の制作ツール`genesis-gallery/pipeline/jobs/build_platform_close.py`が通常モデルから著作する。通常の各ジョブを再実行したら接写ジョブも後に実行する。8m周期・原点・bbox・材質を保持する。再生成・実Unity検証・ミラー同期は同ツールの`pipeline/jobs/platform_close.md`を参照。
 
 - スプラインに沿って敷く `body / line / sidewalk / wall / wall_underground / ceiling_underground / center`、線路の `track / wire / platform / platform_wall` が対象。高架用も `body_elevated_close` / `track_elevated_close` の命名で扱う。鉄道の架線柱・門型梁(`pole / beam`)も `TrackPath.GeneratePolesAndBeams` が `PathDrawContext.ResolvePrefab` 経由で Close へ切り替える。
 - 送電線1101/1102の`pillar_cap`も専用生成器がCloseへ切り替える。それ以外の`tree / pillar / pillar_cap`などのInstantiate配置、道路の点設備、ノード内のコネクタ・終端部品は無印を使う。**`_close` を書き出すだけでは切り替わらない。** 対象外パーツの接写対応を求められた場合は `genesis-path-geometry` で読み込み経路を確認し、アセットだけで対応済みとしない。
@@ -99,8 +99,6 @@ Farの距離と超遠景で街の全パスに並ぶので、`far` / `far_elevate
 p201/p2002/p2005   1個  body                      (最小構成)
 p1   4個  body line sidewalk tree                 (街路=PATH_STREET のタイプ既定)
 p2   7個  body line sidewalk tree wall center pillar   (高速道路=PATH_MOTORWAY のタイプ既定)
-p401 2個  body track                              (最小の線路)
-p403 3個  body track wall                          (鉄橋。wallが主構トラス)
 p4   7個  body track platform pole beam pillar wall    (電化+駅)
 p411 5個  body track wire pole beam                (電化地上線路)
 p413 9個  body track wire pole beam + 接写 + 外観2の 2/wall (電化鉄橋。poleは床組の端縦桁へ張り出し取付。小トラスは外観の大トラスと重なるので持たない)

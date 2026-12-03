@@ -717,7 +717,7 @@ public static class UndergroundQA
         var edges = station.GetComponentsInChildren<MeshFilter>().Where(f=>f.name.EndsWith("/platform")).ToArray();
         Check(edges.Length>0 && edges.All(f=>f.sharedMesh.triangles.All(i=>f.transform.TransformPoint(f.sharedMesh.vertices[i]).y<-15+3.31f)),"underground station keeps its platform without a canopy");
         UnityEngine.Object.DestroyImmediate(station);
-        foreach (int variant in new[]{451,461,462,502})
+        foreach (int variant in new[]{461,462,502})
             foreach (string part in new[]{"platform","platform_close"})
             {
                 var model=(GameObject)modelCache[$"Models/Paths/p{variant}/{part}"];

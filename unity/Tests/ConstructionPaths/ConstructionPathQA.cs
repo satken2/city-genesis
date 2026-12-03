@@ -46,15 +46,15 @@ public static class ConstructionPathQA
             var masterType=assembly.GetType("MasterDataStore");var master=new GameObject("Master").AddComponent(masterType);
             masterType.GetProperty("IsInitialized").SetValue(master,true);
             var table=(IDictionary)masterType.GetField("pathMasterById",Private).GetValue(master);
-            foreach(int variant in new[]{221,2,401}) {
+            foreach(int variant in new[]{221,2,411}) {
                 var item=Activator.CreateInstance(assembly.GetType("PathMasterItem"));
-                Set(item,"type",variant==401?4:2);Set(item,"width",variant==401?5f:8f);Set(item,"height",5f);
+                Set(item,"type",variant==411?4:2);Set(item,"width",variant==411?5f:8f);Set(item,"height",5f);
                 Set(item,"sidewalk_width",1f);Set(item,"lanes",2);Set(item,"pillar_spacing",25f);Set(item,"height_editable",true);
-                Set(item,"model_type",variant==401?"track":"default");table.Add(variant,item);
+                Set(item,"model_type",variant==411?"track":"default");table.Add(variant,item);
             }
             new GameObject("Models").AddComponent(assembly.GetType("ModelManager"));
             SetupView();
-            foreach(int variant in new[]{2,221,401}) foreach(float progress in new[]{0f,12.5f,25f,57.5f,90f,99f,100f}) Verify(variant,progress);
+            foreach(int variant in new[]{2,221,411}) foreach(float progress in new[]{0f,12.5f,25f,57.5f,90f,99f,100f}) Verify(variant,progress);
             VerifyStructuralParts(table);
             VerifyCurve(); VerifyTunnel(); VerifyProgressContract(); VerifySingleSpan(table); VerifyDeckVehicles();
             foreach(var message in ShaderUtil.GetShaderMessages(Shader.Find("Custom/PathDirt")))
@@ -67,9 +67,9 @@ public static class ConstructionPathQA
     static object PathData(int variant,float progress,float height)
     {
         object path=Activator.CreateInstance(pathType);
-        Set(path,"path_id",1);Set(path,"version",1);Set(path,"path_variant",variant);Set(path,"path_type",variant==401?4:2);
+        Set(path,"path_id",1);Set(path,"version",1);Set(path,"path_variant",variant);Set(path,"path_type",variant==411?4:2);
         Set(path,"status",(int)assembly.GetType("Constants").GetField("STATUS_CONSTRUCTING").GetRawConstantValue());
-        Set(path,"construction_progress",progress);Set(path,"width",variant==401?5f:8f);
+        Set(path,"construction_progress",progress);Set(path,"width",variant==411?5f:8f);
         Set(path,"start_point",new List<object>{-50f,height,0f});Set(path,"end_point",new List<object>{50f,height,0f});
         return path;
     }
@@ -119,7 +119,7 @@ public static class ConstructionPathQA
                 Check(Math.Abs(vehicle.position.z)<.01f,"Vehicle outside path centerline");
                 Check(Math.Abs(vehicle.position.y-(progress<25?.1f:10.2f))<.02f,"Vehicle must stand on ground during pier work and on deck during erection");
                 foreach(var renderer in vehicle.GetComponentsInChildren<Renderer>())
-                    Check(renderer.bounds.min.z>=-(variant==401?2.5f:4f) && renderer.bounds.max.z<=(variant==401?2.5f:4f),"Vehicle outside path width");
+                    Check(renderer.bounds.min.z>=-(variant==411?2.5f:4f) && renderer.bounds.max.z<=(variant==411?2.5f:4f),"Vehicle outside path width");
             }
             if(progress>=90) {
                 var body=root.GetComponentsInChildren<Renderer>().First(r=>(r.name.EndsWith("/body") || r.name.EndsWith("/body_elevated")));
@@ -135,16 +135,16 @@ public static class ConstructionPathQA
     static void VerifyStructuralParts(IDictionary table)
     {
 
-        Set(table[401], "wall_width", .3f);
+        Set(table[411], "wall_width", .3f);
         Set(table[221], "wall_width", .3f);
-        foreach (int variant in new[] { 221, 401 }) foreach (float height in new[] { 0f, 10f })
+        foreach (int variant in new[] { 221, 411 }) foreach (float height in new[] { 0f, 10f })
         {
             var path = PathData(variant, 57.5f, height);
-            if (variant == 401) Set(path, "path_type", 4);
+            if (variant == 411) Set(path, "path_type", 4);
             var result = Generate(path, Line(height));
             var root = (GameObject)Field(result, "GeneratedObject");
             var names = root.GetComponentsInChildren<Renderer>().Select(r => r.name).ToArray();
-            bool rail = variant == 401;
+            bool rail = variant == 411;
             Check(names.Any(n => n.EndsWith(rail && height > 0 ? "/body_elevated" : "/body")), "Construction roadbed selection");
             if (rail)
                 Check(names.Any(n => n.EndsWith(height > 0 ? "/track_elevated" : "/track")), "Construction track selection");
