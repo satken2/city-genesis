@@ -292,7 +292,7 @@ public partial class RoadPlanManager : MonoBehaviour
 
         if (roadRenderer != null)
         {
-            roadRenderer.CreatePreviewMeshComponents(PathPreviewLook.Material);
+            roadRenderer.CreatePreviewMeshComponents(PreviewLook.BandMaterial);
         }
 
         audioSource = GetComponent<AudioSource>();
@@ -520,7 +520,7 @@ public partial class RoadPlanManager : MonoBehaviour
 
         if (roadRenderer != null)
         {
-            roadRenderer.CreatePreviewMeshComponents(PathPreviewLook.Material);
+            roadRenderer.CreatePreviewMeshComponents(PreviewLook.BandMaterial);
         }
 
         if (existingPathId.HasValue && existingPathId.Value > 0)
@@ -740,7 +740,7 @@ public partial class RoadPlanManager : MonoBehaviour
         if (roadRenderer != null)
         {
             roadRenderer.ResetPreview();
-            roadRenderer.CreatePreviewMeshComponents(PathPreviewLook.Material);
+            roadRenderer.CreatePreviewMeshComponents(PreviewLook.BandMaterial);
         }
     }
 

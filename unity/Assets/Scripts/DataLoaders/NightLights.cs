@@ -93,6 +93,6 @@ public static class NightLights
     {
         material.SetColor(EmissionColorId, light * level);
         HoverMaterials.Refresh(material);
-        PathPreviewLook.RefreshRebuildTint(material);
+        PreviewLook.RefreshTint(material);
     }
 }

@@ -309,7 +309,7 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
         if (rebuildPreview)
         {
             SetRenderersEnabled(true);
-            if (!preventMaterialChange) ApplyMappedMaterials(PathPreviewLook.GetRebuildTint);
+            if (!preventMaterialChange) ApplyMappedMaterials(PreviewLook.GetTint);
             return;
         }
 

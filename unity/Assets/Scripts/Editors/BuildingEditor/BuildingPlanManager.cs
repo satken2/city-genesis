@@ -72,8 +72,6 @@ public partial class BuildingPlanManager : MonoBehaviour
     // Selected parcel ID
     private int selectedParcelId = -1;
 
-    [SerializeField] private Material previewMaterial; // Preview material
-    
     // Preview component
     [SerializeField] private MeshFilter previewMeshFilter;
     [SerializeField] private MeshRenderer previewMeshRenderer;
@@ -571,7 +569,7 @@ public partial class BuildingPlanManager : MonoBehaviour
         BuildingMeshResult meshResult = new BuildingMeshBuilder().Generate(buildingData);
 
         Vector3 centerPosition = ComputePreviewCenterPosition(polygon, centerPoint);
-        SetBuildingPreviewMesh(meshResult, centerPosition, previewMaterial);
+        SetBuildingPreviewMesh(meshResult, centerPosition);
     }
 
     /// <summary>
@@ -860,11 +858,11 @@ public partial class BuildingPlanManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Sets preview meshes from BuildingMeshResult.
+    /// Sets preview meshes from BuildingMeshResult, drawn with the building's own materials in the preview look.
     /// </summary>
     /// <param name="meshResult">Building mesh generation result</param>
     /// <param name="centerPosition">Building center (world coordinates)</param>
-    private void SetBuildingPreviewMesh(BuildingMeshResult meshResult, Vector3 centerPosition, Material previewMaterial = null)
+    private void SetBuildingPreviewMesh(BuildingMeshResult meshResult, Vector3 centerPosition)
     {
         if (meshResult == null || meshResult.Mesh == null)
         {
@@ -882,21 +880,10 @@ public partial class BuildingPlanManager : MonoBehaviour
         previewMesh = meshResult.Mesh;
         previewMeshFilter.mesh = previewMesh;
 
-        // Set materials.
-        if (previewMaterial != null)
-        {
-            // If a preview material is specified, apply it to all submeshes.
-            int subMeshCount = previewMesh.subMeshCount;
-            Material[] mats = new Material[subMeshCount];
-            for (int i = 0; i < subMeshCount; i++)
-            {
-                mats[i] = previewMaterial;
-            }
-            previewMeshRenderer.sharedMaterials = mats;
-        }
-        else if (meshResult.Materials != null && meshResult.Materials.Length > 0)
+        if (meshResult.Materials != null)
         {
             previewMeshRenderer.sharedMaterials = meshResult.Materials;
+            PreviewLook.ApplyTo(previewMeshRenderer);
         }
 
         // Set the position.

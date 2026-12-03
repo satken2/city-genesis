@@ -1566,7 +1566,6 @@ MonoBehaviour:
   agentType: 0
   agentVariant: 0
   defaultFloors: 3
-  previewMaterial: {fileID: 2100000, guid: 933f0648ae24a204a87b9e42a12ddc61, type: 2}
   previewMeshFilter: {fileID: 0}
   previewMeshRenderer: {fileID: 0}
   selectParcelSound: {fileID: 8300000, guid: 5b0bd6b615825224b94397de1e38cb10, type: 3}

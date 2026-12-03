@@ -11,6 +11,8 @@ public partial class RoadRenderer : MonoBehaviour
     private MeshFilter previewMeshFilter;
     private MeshRenderer previewMeshRenderer;
     private Mesh previewMesh;
+    // Single-color material for bands without their own materials (input-time strips, fallback meshes).
+    // Generated road objects keep their materials through PreviewLook instead.
     private Material previewMaterial;
     private GameObject currentPreviewObject;
 
@@ -203,14 +205,10 @@ public partial class RoadRenderer : MonoBehaviour
                 currentPreviewObject = obj;
             }
 
-            if (previewMaterial != null)
+            foreach (var rend in obj.GetComponentsInChildren<Renderer>())
             {
-                Renderer[] renderers = obj.GetComponentsInChildren<Renderer>();
-                foreach (var rend in renderers)
-                {
-                    if (rend.GetComponent<OverlayMeshRenderer>() != null) continue; // Overlays keep their own material, as in VisualModeObject.
-                    rend.sharedMaterial = previewMaterial;
-                }
+                if (rend.GetComponent<OverlayMeshRenderer>() != null) continue; // Overlays keep their own material, as in VisualModeObject.
+                PreviewLook.ApplyTo(rend);
             }
         }
         else if (meshResult.Mesh != null)
