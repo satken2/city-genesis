@@ -76,6 +76,10 @@
     "parcelTitle": "Terrain n° {{id}}",
     "costRatioHelp": "Construire sur un terrain en pente ou complexe augmente le coût de la construction.",
     "coverageRatio": "Emprise au sol",
+    "footprintShape": "Forme de l'emprise",
+    "shapeAuto": "Automatique",
+    "shapeCustom": "Personnalisée",
+    "openFootprintEditor": "Ouvrir l'éditeur de forme",
     "landmark": "Site touristique",
     "landmarkNote": "Un site touristique emblématique : un seul exemplaire par ville",
     "landmarkPlacedSuffix": " (déjà construit)",
@@ -144,6 +148,13 @@
       "too_small": "L'emprise fait {{area}} m², en dessous de la surface bâtie minimale de ce bâtiment ({{minimum}} m²)",
       "too_large": "L'emprise fait {{area}} m², au-dessus de la surface bâtie maximale de ce bâtiment ({{maximum}} m²)",
       "generic": "Construction impossible sur cette parcelle"
+    },
+    "footprintInvalid": {
+      "outside_site": "L'emprise dépasse du terrain",
+      "invalid_shape": "Les côtés de l'emprise se croisent",
+      "coverage_exceeded": "L'emprise au sol dépasse la limite de {{ratio}} % de ce bâtiment",
+      "too_small": "L'emprise fait {{area}} m², en dessous de la surface bâtie minimale de ce bâtiment ({{minimum}} m²)",
+      "too_large": "L'emprise fait {{area}} m², au-dessus de la surface bâtie maximale de ce bâtiment ({{maximum}} m²)"
     }
   },
   "resource_construction": {

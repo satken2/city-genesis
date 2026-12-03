@@ -23,5 +23,9 @@
     "apply": "Anvend",
     "saveFailed": "Kunne ikke gemme udseendet",
     "noSubbuildings": "Der er ikke defineret nogen delbygninger for denne bygningstype"
+  },
+  "building_footprint_editor": {
+    "title": "Grundplanens form",
+    "hint": "Træk: flyt hjørne  Klik på side: tilføj hjørne  Højreklik: slet hjørne"
   }
 }

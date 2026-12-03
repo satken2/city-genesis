@@ -76,6 +76,10 @@
     "parcelTitle": "Byggegrund #{{id}}",
     "costRatioHelp": "Det bliver dyrere at bygge på skrånende eller kuperet terræn.",
     "coverageRatio": "Bebyggelsesgrad",
+    "footprintShape": "Grundplanens form",
+    "shapeAuto": "Automatisk",
+    "shapeCustom": "Fri",
+    "openFootprintEditor": "Åbn formeditor",
     "landmark": "Seværdighed",
     "landmarkNote": "Et ikonisk turistmål, der kun kan bygges én gang i hver by",
     "landmarkPlacedSuffix": " (allerede opført)",
@@ -144,6 +148,13 @@
       "too_small": "Grundplanen er {{area}} m², hvilket er under bygningens mindste bebyggede areal på {{minimum}} m²",
       "too_large": "Grundplanen er {{area}} m², hvilket er over bygningens største bebyggede areal på {{maximum}} m²",
       "generic": "Kan ikke bygges på denne parcel"
+    },
+    "footprintInvalid": {
+      "outside_site": "Grundplanen rækker ud over byggegrunden",
+      "invalid_shape": "Grundplanens sider krydser hinanden",
+      "coverage_exceeded": "Bebyggelsesgraden overskrider grænsen på {{ratio}} % for denne bygning",
+      "too_small": "Grundplanen er {{area}} m², hvilket er under bygningens mindste bebyggede areal på {{minimum}} m²",
+      "too_large": "Grundplanen er {{area}} m², hvilket er over bygningens største bebyggede areal på {{maximum}} m²"
     }
   },
   "resource_construction": {

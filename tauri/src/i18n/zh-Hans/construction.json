@@ -76,6 +76,10 @@
     "parcelTitle": "用地 #{{id}}",
     "costRatioHelp": "在坡地或复杂地形上建造建筑会提高建设成本。",
     "coverageRatio": "建蔽率",
+    "footprintShape": "底面形状",
+    "shapeAuto": "自动形状",
+    "shapeCustom": "自定义形状",
+    "openFootprintEditor": "打开形状编辑器",
     "landmark": "观光名胜",
     "landmarkNote": "城市的标志性观光设施，每座城市只能建造一处",
     "landmarkPlacedSuffix": "(已建造)",
@@ -144,6 +148,13 @@
       "too_small": "占地面积为{{area}}m²，低于此建筑的最小建筑面积{{minimum}}m²",
       "too_large": "占地面积为{{area}}m²，超过此建筑的最大建筑面积{{maximum}}m²",
       "generic": "无法在此地块建设"
+    },
+    "footprintInvalid": {
+      "outside_site": "底面超出了用地",
+      "invalid_shape": "底面的边相互交叉",
+      "coverage_exceeded": "建蔽率超过了该建筑的上限 {{ratio}}%",
+      "too_small": "占地面积为{{area}}m²，低于此建筑的最小建筑面积{{minimum}}m²",
+      "too_large": "占地面积为{{area}}m²，超过此建筑的最大建筑面积{{maximum}}m²"
     }
   },
   "resource_construction": {

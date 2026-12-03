@@ -23,5 +23,9 @@
     "apply": "Použít",
     "saveFailed": "Vzhled se nepodařilo uložit",
     "noSubbuildings": "Pro tento typ budovy nejsou definovány žádné vedlejší budovy"
+  },
+  "building_footprint_editor": {
+    "title": "Tvar půdorysu",
+    "hint": "Tažení: přesun vrcholu  Klik na hranu: přidat vrchol  Pravé tlačítko: smazat vrchol"
   }
 }

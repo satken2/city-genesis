@@ -23,5 +23,9 @@
     "apply": "Verkställ",
     "saveFailed": "Det gick inte att spara utseendet.",
     "noSubbuildings": "Inga delbyggnader är definierade för den här byggnadstypen"
+  },
+  "building_footprint_editor": {
+    "title": "Grundytans form",
+    "hint": "Dra: flytta hörn  Klicka på sida: lägg till hörn  Högerklicka: ta bort hörn"
   }
 }

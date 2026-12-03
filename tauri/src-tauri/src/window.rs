@@ -1198,6 +1198,8 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
                     "world:clear_highlights".to_string(),
                     json!({ "source": "building_construction" }),
                 );
+                // Also close the footprint editor that edits this panel's drawing.
+                close_windows_by_type(app, state, "building_footprint_editor");
             }
         } else if wt == "agent_detail" {
             // When the agent detail panel closes, clear terminal highlights. Unity

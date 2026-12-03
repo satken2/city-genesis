@@ -21,6 +21,10 @@ import { describeError } from "../../utils/errors";
  *    parcel mode = POST /buildings, direct placement = POST /buildings/direct,
  *    existing building editing = PATCH /agents/{id}. On success, session:reload asks Unity to redraw.
  *
+ * On a parcel, the footprint is either generated from the coverage ratio ("auto") or drawn by the player in the
+ * footprint editor window ("custom", for resizable footprints outside copy mode). The editor opens whenever a
+ * custom footprint becomes editable, and this panel stays the owner of the drawing, floors, and appearance.
+ *
  * Opening from City Hall's relocation button (relocateCityHall) fixes selection to City Hall in
  * relocation mode. Controls and requests match new placement; replacing existing City Hall
  * is handled by the backend as a free, immediate relocation.
@@ -44,6 +48,7 @@ import {
   sendChangeDisplay,
   sendEditBuildingUpdateFloors,
   sendEditBuildingUpdateLandmark,
+  sendEditBuildingUpdateVisualVariant,
   sendEditBuildingUpdateShape,
   sendEditBuildingUpdateEffectRange,
   sendBuildingPlacementCommand,
@@ -61,6 +66,7 @@ import type { BuildingPlacementState, EffectRangeRegion, PathInterferenceHighlig
 import { fetchApi } from "../../utils/api";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { NumberStepper } from "../common/NumberStepper";
+import { FlatTabs } from "../common/FlatTabs";
 import { TagPicker } from "../common/TagPicker";
 import { TAGS_CHANGED_EVENT } from "../../utils/constructionTags";
 
@@ -70,6 +76,13 @@ import { useVariantAffordability } from "../../hooks/useVariantAffordability";
 import { BuildingFacilityInfoCard } from "./BuildingFacilityInfoCard";
 import { BuildingVariantCard } from "./BuildingVariantCard";
 import { ParcelSpecs } from "./ParcelSpecs";
+import {
+  EVENT_FOOTPRINT_COMMAND,
+  EVENT_FOOTPRINT_QUERY,
+  EVENT_FOOTPRINT_STATE,
+  type FootprintCommand,
+  type FootprintState,
+} from "./buildingFootprint";
 import { UnaffordableOverlay } from "../common/UnaffordableOverlay";
 import { showNotification } from "../../utils/notification";
 import { playSound } from "../../utils/playSound";
@@ -181,11 +194,18 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
   // Construction project tag for the new building (empty means none). Save together in the creation request.
   const [projectTag, setProjectTag] = useState("");
   // Building coverage ratio (0.0-1.0). Maximum footprint area relative to site area, used for preview shapes and costs.
+  // Edit mode starts from the building's actual ratio, which an update without a coverage ratio also keeps.
   const [coverageRatio, setCoverageRatio] = useState(0.6);
+  // How the footprint on a parcel is made: generated from the coverage ratio, or drawn by the player.
+  const [shapeMode, setShapeMode] = useState<"auto" | "custom">("auto");
+  // Drawn footprint relative to the parcel's center_point. null until seeded with the auto footprint of the
+  // current variant and parcel, which is reset whenever either is chosen again.
+  const [customPolygon, setCustomPolygon] = useState<number[][] | null>(null);
+  // Why the core would reject the drawn footprint (preview invalid_reason), or null.
+  const [footprintInvalidReason, setFootprintInvalidReason] = useState<string | null>(null);
   // Appearance variants (visual_variant1/2/3). Values from 0.0 to 1.0 determine appearance.
-  // New construction initializes to 0.5 on variant selection; sliders adjust it, then confirmation sends it to the backend.
-  // Edit mode loads existing values. If GET /agents/{id} omits visual_variant, retain null;
-  // null fields are not sent on confirmation, preserving appearance unless the player moves a slider.
+  // New construction picks random values on variant selection, edit mode loads the building's values, and the
+  // footprint editor's sliders adjust them. Unity's preview and the confirmation both use these values.
   const [visualVariant, setVisualVariant] = useState<number | null>(null);
   const [visualVariant2, setVisualVariant2] = useState<number | null>(null);
   const [visualVariant3, setVisualVariant3] = useState<number | null>(null);
@@ -350,33 +370,35 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
   useEffect(() => {
     if (editAgentId == null || !apiBaseUrl) return;
     const controller = new AbortController();
+    const baseUrl = apiBaseUrl.replace(/\/+$/, "");
 
-    fetch(`${apiBaseUrl.replace(/\/+$/, "")}/api/v1/agents/${editAgentId}`, {
-      signal: controller.signal,
-    })
-      .then(async (res) => {
-        await requireApiSuccess(res);
-        return res.json() as Promise<{ economic_agent: { bd_type: number; variant: number; floors: number; parcel_id: number; landmark?: number; visual_variant?: number; visual_variant2?: number; visual_variant3?: number } }>;
-      })
-      .then((data) => {
+    Promise.all([
+      fetchApi<{
+        bd_type: number; variant: number; floors: number; parcel_id: number; landmark: number;
+        visual_variant: number; visual_variant2: number; visual_variant3: number;
+      }>(`${baseUrl}/api/v1/buildings/${editAgentId}`, { signal: controller.signal }),
+      fetchApi<{ polygon: number[][]; custom_footprint: boolean; coverage_ratio: number }>(
+        `${baseUrl}/api/v1/buildings/${editAgentId}/footprint`, { signal: controller.signal },
+      ),
+    ])
+      .then(([agent, footprint]) => {
         if (controller.signal.aborted) return;
-        const agent = data.economic_agent;
         setEditBdType(agent.bd_type);
         setSelectedVariant(agent.variant);
         setFloors(agent.floors);
-        setLandmark(agent.landmark != null && agent.landmark > 0 ? agent.landmark : null);
+        setLandmark(agent.landmark > 0 ? agent.landmark : null);
         setParcelId(agent.parcel_id);
-        // Load the existing building's appearance variants as initial values.
-        // If the single_agent schema omits visual_variant, the value is undefined;
-        // keep null in that case (omitted on confirmation, preserving the current value).
-        if (agent.visual_variant != null) setVisualVariant(agent.visual_variant);
-        if (agent.visual_variant2 != null) setVisualVariant2(agent.visual_variant2);
-        if (agent.visual_variant3 != null) setVisualVariant3(agent.visual_variant3);
+        setCoverageRatio(footprint.coverage_ratio);
+        setShapeMode(footprint.custom_footprint ? "custom" : "auto");
+        setCustomPolygon(footprint.custom_footprint ? footprint.polygon : null);
+        setVisualVariant(agent.visual_variant);
+        setVisualVariant2(agent.visual_variant2);
+        setVisualVariant3(agent.visual_variant3);
         // Notify Unity of building construction mode when a variant is selected.
         sendChangeState("STATE_EDIT_BUILDING", {
           building_variant: agent.variant,
           agent_id: editAgentId,
-          landmark: agent.landmark ?? 0,
+          landmark: agent.landmark,
         }).catch((err) => {
           console.error("[BuildingConstructionPanel] sendChangeState failed:", err);
         });
@@ -523,6 +545,11 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
  * Landmarks always use fixed footprints because each landmark defines its site dimensions.
  */
   const isResizable = (selectedVariantData?.resizable ?? true) && selectedLandmarkData === null;
+  /** Whether the footprint on the selected parcel can be drawn instead of generated (where the coverage ratio applies). */
+  const canDrawFootprint = selectedVariantData !== null && parcelId !== null && !isDirectMode && isResizable && !isCopyMode;
+  /** Whether a drawn footprint is being edited. Its preview, cost, and confirmation send the drawing instead of the coverage ratio. */
+  const drawingFootprint = canDrawFootprint && shapeMode === "custom";
+  const footprintBlocked = drawingFootprint && (customPolygon === null || footprintInvalidReason !== null);
   /** Initial direct-placement footprint size. Landmark dimensions take precedence for landmarks. */
   const defaultWidth = selectedLandmarkData?.width ?? selectedVariantData?.default_width ?? DEFAULT_BUILDING_WIDTH;
   const defaultHeight = selectedLandmarkData?.depth ?? selectedVariantData?.default_height ?? defaultWidth;
@@ -560,15 +587,22 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
   /* ---- Fetch preview ---- */
 
   const fetchPreview = useCallback(
-    async (variant: number, pId: number, f: number, cr: number, copySrc: number | null, lm: number | null, signal?: AbortSignal) => {
+    async (variant: number, pId: number, f: number, cr: number, copySrc: number | null, lm: number | null,
+      footprint: { polygon: number[][] | null } | null, signal?: AbortSignal) => {
       const url = `${apiBaseUrl.replace(/\/+$/, "")}/api/v1/buildings/preview`;
       // In copy mode, send copy_source_agent_id to copy the original building's actual footprint unchanged.
       // coverage_ratio is unused here; the response returns fit validation (valid/invalid_reason).
+      // footprint is non-null while drawing: its polygon replaces the coverage ratio, and a drawing not yet seeded
+      // (polygon null) previews the auto footprint and adopts it as the drawing's starting shape.
       // In edit mode, send exclude_agent_id to exclude the edited building itself from unique landmark checks.
       // Otherwise, merely opening an existing landmark marks it "already exists" and prevents a preview response.
       const body = copySrc != null
         ? { copy_source_agent_id: copySrc, parcel_id: pId, floors: f }
-        : { variant, parcel_id: pId, floors: f, coverage_ratio: cr, ...(lm != null ? { landmark: lm } : {}) };
+        : {
+            variant, parcel_id: pId, floors: f,
+            ...(footprint?.polygon ? { polygon: footprint.polygon } : { coverage_ratio: cr }),
+            ...(lm != null ? { landmark: lm } : {}),
+          };
       try {
         const data = await fetchApi<BuildingPreviewData & {
           valid?: boolean;
@@ -595,6 +629,12 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
             setCopyInvalidReason(data.invalid_reason ?? null);
             setBerthDepths({ water: data.water_depth ?? 0, required: data.berth_depth ?? 0 });
             setBuildingAreaRange({ minimum: data.min_building_area ?? 0, maximum: data.max_building_area ?? null });
+          }
+          if (footprint?.polygon) {
+            setFootprintInvalidReason(data.invalid_reason ?? null);
+            setBuildingAreaRange({ minimum: data.min_building_area ?? 0, maximum: data.max_building_area ?? null });
+          } else if (footprint) {
+            setCustomPolygon(data.polygon);
           }
           if (editAgentId == null) {
             setSiteInvalidReason(data.site_invalid_reason ?? null);
@@ -638,9 +678,10 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
   useEffect(() => {
     if (selectedVariant === null || parcelId === null) return;
     const controller = new AbortController();
-    void fetchPreview(selectedVariant, parcelId, floors, effectiveCoverageRatio, copySourceAgentId, landmark, controller.signal);
+    void fetchPreview(selectedVariant, parcelId, floors, effectiveCoverageRatio, copySourceAgentId, landmark,
+      drawingFootprint ? { polygon: customPolygon } : null, controller.signal);
     return () => controller.abort();
-  }, [selectedVariant, parcelId, floors, effectiveCoverageRatio, copySourceAgentId, landmark, fetchPreview]);
+  }, [selectedVariant, parcelId, floors, effectiveCoverageRatio, copySourceAgentId, landmark, drawingFootprint, customPolygon, fetchPreview]);
 
   /* ---- Fetch estimated construction cost ---- */
   useEffect(() => {
@@ -672,7 +713,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
         variant: selectedVariant,
         parcel_id: parcelId,
         floors,
-        construction_ratio: effectiveCoverageRatio,
+        ...(drawingFootprint && customPolygon ? { polygon: customPolygon } : { construction_ratio: effectiveCoverageRatio }),
         ...(landmark != null ? { landmark } : {}),
         // In copy mode, send copy_source_agent_id and receive discounted costs for faithful copies.
         ...(copySourceAgentId != null ? { copy_source_agent_id: copySourceAgentId } : {}),
@@ -724,7 +765,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
       });
 
     return () => controller.abort();
-  }, [selectedVariant, parcelId, floors, effectiveCoverageRatio, copySourceAgentId, landmark, apiBaseUrl, editAgentId]);
+  }, [selectedVariant, parcelId, floors, effectiveCoverageRatio, drawingFootprint, customPolygon, copySourceAgentId, landmark, apiBaseUrl, editAgentId]);
 
   /* ---- Fetch infrastructure service areas and visualize in 3D ---- */
 
@@ -1015,6 +1056,14 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
     });
   }, [selectedVariant, landmark]);
 
+  /* ---- Synchronize appearance variants to Unity for the preview ---- */
+  useEffect(() => {
+    if (selectedVariant === null || visualVariant === null || visualVariant2 === null || visualVariant3 === null) return;
+    void sendEditBuildingUpdateVisualVariant(visualVariant, visualVariant2, visualVariant3).catch((err) => {
+      console.error("[BuildingConstruction] sendEditBuildingUpdateVisualVariant failed:", err);
+    });
+  }, [selectedVariant, visualVariant, visualVariant2, visualVariant3]);
+
   /* ---- Direct placement: fetch infrastructure service area (the shared sending useEffect sends it to 3D) ---- */
   useEffect(() => {
     if (selectedVariant === null || pickedPosition === null) return;
@@ -1154,6 +1203,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
         setPickedPosition(null);
         setPlacementMode("parcel");
         setParcelId(event.payload.parcel_id);
+        resetDrawing();
       })
       .then((fn) => { unlisten = fn; })
       .catch(console.error);
@@ -1325,8 +1375,9 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
       || parcelTypeMismatch
       || siteBlocked
       || (isCopyMode && buildingPreview !== null && !copyValid)
+      || (drawingFootprint && footprintInvalidReason !== null)
       || (buildingPreview !== null && requiredTotal !== null && !isAffordable);
-    return invalid ? `parcel:${parcelId}:${selectedVariant}:${floors}:${landmark ?? ""}` : null;
+    return invalid ? `parcel:${parcelId}:${selectedVariant}:${floors}:${landmark ?? ""}:${footprintInvalidReason ?? ""}` : null;
   })();
   const lastPlacementErrorTokenRef = useRef<string | null>(null);
   useEffect(() => {
@@ -1335,6 +1386,72 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
     }
     lastPlacementErrorTokenRef.current = placementErrorToken;
   }, [placementErrorToken]);
+
+  /* ---- Footprint editor window ---- */
+
+  const footprintMessage = drawingFootprint && footprintInvalidReason
+    ? t(`building_construction.footprintInvalid.${footprintInvalidReason}`, {
+        defaultValue: t("building_construction.directInvalid.generic"),
+        ...footprintAreaText(buildingPreview?.area ?? 0, buildingAreaRange),
+        ratio: Math.round(coverageCap * 100),
+      })
+    : null;
+
+  const footprintState = useMemo((): FootprintState => {
+    if (!drawingFootprint || customPolygon === null || selectedVariantData === null || parcelData?.parcel_id !== parcelId) {
+      return null;
+    }
+    return {
+      parcelPolygon: parcelData.polygon,
+      centerPoint: parcelData.center_point,
+      polygon: customPolygon,
+      message: footprintMessage,
+      floors,
+      minFloors: selectedVariantData.min_floors ?? 1,
+      maxFloors: selectedVariantData.max_floors ?? 50,
+      appearance: visualVariant !== null && visualVariant2 !== null && visualVariant3 !== null
+        ? { visual_variant: visualVariant, visual_variant2: visualVariant2, visual_variant3: visualVariant3 }
+        : null,
+    };
+  }, [drawingFootprint, customPolygon, selectedVariantData, parcelData, parcelId, footprintMessage, floors,
+    visualVariant, visualVariant2, visualVariant3]);
+  const footprintStateRef = useRef<FootprintState>(footprintState);
+  footprintStateRef.current = footprintState;
+
+  useEffect(() => {
+    void emit(EVENT_FOOTPRINT_STATE, footprintState).catch(console.error);
+  }, [footprintState]);
+
+  // Open the editor whenever a drawn footprint becomes editable; it closes itself when the state turns null.
+  useEffect(() => {
+    if (drawingFootprint) void invoke("open_registered_window", { windowType: "building_footprint_editor" }).catch(console.error);
+  }, [drawingFootprint]);
+
+  const footprintCommandRef = useRef<(command: FootprintCommand) => void>();
+  footprintCommandRef.current = (command) => {
+    if ("polygon" in command) {
+      setCustomPolygon(command.polygon);
+    } else if ("floors" in command) {
+      handleFloorChange(command.floors);
+    } else {
+      setVisualVariant(command.appearance.visual_variant);
+      setVisualVariant2(command.appearance.visual_variant2);
+      setVisualVariant3(command.appearance.visual_variant3);
+    }
+  };
+
+  useEffect(() => {
+    const unlisteners = [
+      listen(EVENT_FOOTPRINT_QUERY, () => {
+        void emit(EVENT_FOOTPRINT_STATE, footprintStateRef.current).catch(console.error);
+      }),
+      listen<FootprintCommand>(EVENT_FOOTPRINT_COMMAND, (event) => footprintCommandRef.current?.(event.payload)),
+    ];
+    return () => {
+      void emit(EVENT_FOOTPRINT_STATE, null).catch(() => {});
+      for (const unlisten of unlisteners) void unlisten.then((fn) => fn()).catch(() => {});
+    };
+  }, []);
 
   /* ---- Handlers ---- */
 
@@ -1352,6 +1469,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
     pendingPlacementRequest.current = null;
     setPlacementCommandPending(false);
     setSelectedVariant(variantId);
+    resetDrawing();
     setFloors(initialFloors);
     setLandmark(initialLandmark);
     // Initialize direct-placement footprint to default_width × default_height.
@@ -1408,6 +1526,12 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
     sendEditBuildingUpdateFloors(value).catch((err) => {
       console.error("[BuildingConstruction] sendEditBuildingUpdateFloors failed:", err);
     });
+  }
+
+  /** Start the drawing over from the auto footprint (for a newly chosen variant or parcel). */
+  function resetDrawing() {
+    setCustomPolygon(null);
+    setFootprintInvalidReason(null);
   }
 
 
@@ -1477,11 +1601,12 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
     onClose();
   }
 
-  /**
- * Build appearance variant request fields.
- * Omit null fields (current values unavailable in edit mode), preserving the current appearance
- * unless the player moves a slider.
- */
+  /** Footprint request fields: the drawing while drawing, otherwise the coverage ratio. */
+  function footprintFields(): { polygon: number[][] } | { construction_ratio: number } {
+    return drawingFootprint && customPolygon ? { polygon: customPolygon } : { construction_ratio: effectiveCoverageRatio };
+  }
+
+  /** Build appearance variant request fields. Omit null fields (before the edited building's values arrive). */
   function buildVisualVariantFields(): Record<string, number> {
     return {
       ...(visualVariant != null ? { visual_variant: visualVariant } : {}),
@@ -1514,6 +1639,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
           body: JSON.stringify({
             variant: selectedVariant,
             floors,
+            ...footprintFields(),
             ...buildVisualVariantFields(),
           }),
         });
@@ -1525,7 +1651,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
             parcel_id: parcelId,
             type: selectedVariantData.type,
             variant: selectedVariant,
-            construction_ratio: effectiveCoverageRatio,
+            ...footprintFields(),
             floors,
             ...(landmark != null ? { landmark } : {}),
             ...(acknowledgeAcquisition ? { acknowledge_acquisition: true } : {}),
@@ -1961,9 +2087,23 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
         </div>
       )}
 
-      {/* Floor count/building coverage settings (two columns) — shown after parcel selection. */}
+      {/*
+ * Floor count and footprint settings (two columns), shown after parcel selection. Where the coverage ratio applies,
+ * tabs choose between the footprint generated from it and one drawn in the footprint editor.
+ */}
       {selectedVariantData && parcelId !== null && (
         <div className="bc-section">
+          {canDrawFootprint && (
+            <FlatTabs
+              tabs={[
+                { id: "auto", label: t("building_construction.shapeAuto"), guide: { name: "building.footprintShape", values: ["auto"] } },
+                { id: "custom", label: t("building_construction.shapeCustom"), guide: { name: "building.footprintShape", values: ["custom"] } },
+              ]}
+              active={shapeMode}
+              onChange={setShapeMode}
+              label={t("building_construction.footprintShape")}
+            />
+          )}
           <div className="bc-split-row">
             <div className="bc-split-col">
               <div className="bc-section-title">{t("building_construction.floorCount")}</div>
@@ -1980,11 +2120,8 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
                 <span className="bc-stepper-unit">{t("building_construction.unitFloors")}</span>
               </div>
             </div>
-            {/*
- * Building coverage ratio applies only to resizable footprints. Hide for fixed footprints and copy mode.
- * Copy mode retains the original actual footprint, so coverage ratio is unused.
- */}
-            {isResizable && !isCopyMode && (
+            {/* Copy mode retains the original actual footprint, so neither the coverage ratio nor a drawing applies. */}
+            {canDrawFootprint && !drawingFootprint && (
               <div className="bc-split-col">
                 <div className="bc-section-title">{t("building_construction.coverageRatio")}</div>
                 <div className="bc-stepper-row">
@@ -2000,7 +2137,20 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
                 </div>
               </div>
             )}
+            {drawingFootprint && (
+              <div className="bc-split-col bc-footprint-col">
+                <button
+                  className="bc-btn"
+                  type="button"
+                  data-guide="building.footprintEditor"
+                  onClick={() => void invoke("open_registered_window", { windowType: "building_footprint_editor" }).catch(console.error)}
+                >
+                  {t("building_construction.openFootprintEditor")}
+                </button>
+              </div>
+            )}
           </div>
+          {footprintMessage !== null && <div className="bc-direct-invalid bc-footprint-message">{footprintMessage}</div>}
         </div>
       )}
 
@@ -2165,6 +2315,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
               // an overlap resolvable through automatic private-parcel acquisition (directRequiresAcquisition).
               // Copy mode requires a selected parcel and a fitting footprint (copyValid).
               // Parcel and copy modes also stop on a site that acquisition cannot clear (siteBlocked).
+              // A drawn footprint must be seeded and accepted by the core (footprintBlocked).
               // Block confirmation if construction plus estimated acquisition cost exceeds available funds; the backend uses the same rule.
               // Also stop parcel type mismatches (e.g. offshore structures on land parcels), which the backend rejects.
               disabled={
@@ -2173,7 +2324,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
                   ? !directPreviewReady || !(directValid || directRequiresAcquisition)
                   : isCopyMode
                     ? parcelId === null || !copyValid || parcelTypeMismatch || siteBlocked
-                    : parcelId === null || parcelTypeMismatch || siteBlocked)
+                    : parcelId === null || parcelTypeMismatch || siteBlocked || footprintBlocked)
               }
               type="button"
               data-guide="building.confirm"

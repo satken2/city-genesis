@@ -76,6 +76,10 @@
     "parcelTitle": "Area edificabile #{{id}}",
     "costRatioHelp": "Costruire su terreni in pendenza o accidentati aumenta il costo di costruzione.",
     "coverageRatio": "Rapporto di copertura",
+    "footprintShape": "Forma della base",
+    "shapeAuto": "Automatica",
+    "shapeCustom": "Personalizzata",
+    "openFootprintEditor": "Apri editor della forma",
     "landmark": "Attrazione turistica",
     "landmarkNote": "Struttura turistica simbolica che si può costruire una sola volta per città",
     "landmarkPlacedSuffix": " (già costruita)",
@@ -144,6 +148,13 @@
       "too_small": "La superficie di base è di {{area}} m², inferiore alla superficie coperta minima di questo edificio ({{minimum}} m²)",
       "too_large": "La superficie di base è di {{area}} m², superiore alla superficie coperta massima di questo edificio ({{maximum}} m²)",
       "generic": "Non puoi costruire su questo lotto"
+    },
+    "footprintInvalid": {
+      "outside_site": "La base esce dall'area edificabile",
+      "invalid_shape": "I lati della base si incrociano",
+      "coverage_exceeded": "Il rapporto di copertura supera il limite del {{ratio}}% per questo edificio",
+      "too_small": "La superficie di base è di {{area}} m², inferiore alla superficie coperta minima di questo edificio ({{minimum}} m²)",
+      "too_large": "La superficie di base è di {{area}} m², superiore alla superficie coperta massima di questo edificio ({{maximum}} m²)"
     }
   },
   "resource_construction": {

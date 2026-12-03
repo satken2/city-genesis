@@ -1,0 +1,23 @@
+.appearance-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.appearance-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.appearance-slider-label {
+  font-size: 1rem;
+  color: #e5e7eb;
+  white-space: nowrap;
+}
+
+.appearance-slider {
+  flex: 1;
+  cursor: pointer;
+}

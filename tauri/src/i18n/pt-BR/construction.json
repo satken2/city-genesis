@@ -76,6 +76,10 @@
     "parcelTitle": "Terreno #{{id}}",
     "costRatioHelp": "Construir em terrenos inclinados ou de relevo complexo aumenta o custo de construção.",
     "coverageRatio": "Taxa de ocupação",
+    "footprintShape": "Forma da base",
+    "shapeAuto": "Automática",
+    "shapeCustom": "Personalizada",
+    "openFootprintEditor": "Abrir editor de forma",
     "landmark": "Ponto turístico",
     "landmarkNote": "Atração turística emblemática; só é possível construir uma de cada tipo na cidade",
     "landmarkPlacedSuffix": " (já construído)",
@@ -144,6 +148,13 @@
       "too_small": "A base tem {{area}} m², abaixo da área de projeção mínima deste edifício, {{minimum}} m²",
       "too_large": "A base tem {{area}} m², acima da área de projeção máxima deste edifício, {{maximum}} m²",
       "generic": "Não é possível construir neste lote"
+    },
+    "footprintInvalid": {
+      "outside_site": "A base ultrapassa o terreno",
+      "invalid_shape": "Os lados da base se cruzam",
+      "coverage_exceeded": "A taxa de ocupação ultrapassa o limite de {{ratio}}% deste edifício",
+      "too_small": "A base tem {{area}} m², abaixo da área de projeção mínima deste edifício, {{minimum}} m²",
+      "too_large": "A base tem {{area}} m², acima da área de projeção máxima deste edifício, {{maximum}} m²"
     }
   },
   "resource_construction": {

@@ -31,32 +31,6 @@
   color: #e5e7eb;
 }
 
-/* ---- Appearance variant sliders ---- */
-
-.ba-sliders {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.ba-slider-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.ba-slider-label {
-  font-size: 1rem;
-  color: #e5e7eb;
-  white-space: nowrap;
-}
-
-.ba-slider {
-  flex: 1;
-  cursor: pointer;
-}
-
 /* ---- Sub-building card list ---- */
 
 .ba-hint {

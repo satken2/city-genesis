@@ -39,6 +39,7 @@ import { showNotification } from "../../utils/notification";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { MODEL_MASHUP } from "../../constants";
 import { placementCorners, subbuildingSize, type SubBuildingPlacement } from "../../utils/subBuilding";
+import { APPEARANCE_KEYS, AppearanceSliders, type Appearance } from "./AppearanceSliders";
 import "./BuildingAppearancePanel.css";
 
 /** Canvas drag state. */
@@ -56,26 +57,13 @@ type ViewTransform = {
   toWorld: (px: number, py: number) => [number, number];
 };
 
-/**
- * Appearance variant slider. Its 0-1000 scale matches Unity's appearance selection number
- * (floor of value × 1000). visual_variant selects threshold folders in steps of 100,
- * so allow only those stops.
- */
-const APPEARANCE_SLIDERS = [
-  { key: "visual_variant", step: 100 },
-  { key: "visual_variant2", step: 1 },
-  { key: "visual_variant3", step: 1 },
-] as const;
-
-type AppearanceKey = (typeof APPEARANCE_SLIDERS)[number]["key"];
-
 /** Fields from GET /buildings/{id} used by this panel. */
 type BuildingResponse = {
   name: string;
   variant: number;
   parcel_id: number;
   sub_buildings: SubBuildingPlacement[] | null;
-} & Record<AppearanceKey, number>;
+} & Appearance;
 
 type BuildingAppearancePanelProps = {
   apiBaseUrl: string;
@@ -125,7 +113,7 @@ export function BuildingAppearancePanel({ apiBaseUrl, initialEntityId, onClose }
 
   const [variant, setVariant] = useState<number | null>(null);
   const [agentName, setAgentName] = useState<string>("");
-  const [appearance, setAppearance] = useState<Record<AppearanceKey, number> | null>(null);
+  const [appearance, setAppearance] = useState<Appearance | null>(null);
   const [parcelPolygon, setParcelPolygon] = useState<number[][] | null>(null);
   const [centerPoint, setCenterPoint] = useState<number[] | null>(null);
   const [facadeEdgeIndex, setFacadeEdgeIndex] = useState<number[]>([]);
@@ -164,7 +152,7 @@ export function BuildingAppearancePanel({ apiBaseUrl, initialEntityId, onClose }
         setVariant(building.variant);
         setAgentName(building.name);
         setAppearance(
-          Object.fromEntries(APPEARANCE_SLIDERS.map(({ key }) => [key, building[key]])) as Record<AppearanceKey, number>,
+          Object.fromEntries(APPEARANCE_KEYS.map((key) => [key, building[key]])) as Appearance,
         );
         setParcelPolygon(parcelRes.polygon);
         setCenterPoint(parcelRes.center_point);
@@ -585,27 +573,10 @@ export function BuildingAppearancePanel({ apiBaseUrl, initialEntityId, onClose }
       </div>
 
       {/* Appearance variants. */}
-      <div className="ba-sliders">
-        {APPEARANCE_SLIDERS.map(({ key, step }, index) => (
-          <label key={key} className="ba-slider-row">
-            <span className="ba-slider-label">
-              {t("building_appearance.variantLabel", { index: index + 1 })}
-            </span>
-            <input
-              type="range"
-              className="ba-slider"
-              min={0}
-              max={1000}
-              step={step}
-              value={Math.floor(Math.floor(appearance[key] * 1000) / step) * step}
-              onChange={(e) => {
-                const value = Number(e.target.value) / 1000;
-                setAppearance((prev) => (prev ? { ...prev, [key]: value } : prev));
-              }}
-            />
-          </label>
-        ))}
-      </div>
+      <AppearanceSliders
+        value={appearance}
+        onChange={(key, value) => setAppearance((prev) => (prev ? { ...prev, [key]: value } : prev))}
+      />
 
       {isMashup && (
         <>

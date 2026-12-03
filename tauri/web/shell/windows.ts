@@ -568,6 +568,7 @@ export function closeWindowByLabel(label: string): void {
     }
     if (windowType === "building_construction") {
       sendQuietly(windowType, "world:clear_highlights", { source: "building_construction" });
+      closeWindowsByType("building_footprint_editor");
     }
   } else if (windowType === "agent_detail") {
     sendQuietly(windowType, "edit_connector:hide", {});

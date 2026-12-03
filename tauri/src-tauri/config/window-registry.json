@@ -383,6 +383,17 @@
     "layout": "right_top",
     "actions": []
   },
+  "building_footprint_editor": {
+    "title": "底面の形状編集",
+    "width": 800,
+    "height": 800,
+    "width_ratio": 0.3333,
+    "height_ratio": 1.0,
+    "resizable": true,
+    "policy": "single",
+    "layout": "right_top",
+    "actions": []
+  },
   "resource_edit": {
     "title": "資源編集",
     "width": 800,

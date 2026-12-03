@@ -23,5 +23,9 @@
     "apply": "Aplică",
     "saveFailed": "Salvarea aspectului a eșuat",
     "noSubbuildings": "Pentru acest tip de clădire nu sunt definite corpuri secundare"
+  },
+  "building_footprint_editor": {
+    "title": "Forma amprentei",
+    "hint": "Trage: mută vârful  Clic pe o latură: adaugă vârf  Clic dreapta: șterge vârful"
   }
 }

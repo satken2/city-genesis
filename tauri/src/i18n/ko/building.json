@@ -23,5 +23,9 @@
     "apply": "적용",
     "saveFailed": "외관 저장에 실패했습니다",
     "noSubbuildings": "이 건물 종류에는 부속 건물이 정의되어 있지 않습니다"
+  },
+  "building_footprint_editor": {
+    "title": "바닥 형태",
+    "hint": "드래그: 꼭짓점 이동  변 클릭: 꼭짓점 추가  우클릭: 꼭짓점 삭제"
   }
 }

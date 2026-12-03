@@ -76,6 +76,10 @@
     "parcelTitle": "İnşaat alanı #{{id}}",
     "costRatioHelp": "Eğimli veya karmaşık arazi üzerine bina inşa etmek inşaat maliyetini artırır.",
     "coverageRatio": "Taban alanı oranı",
+    "footprintShape": "Taban izi şekli",
+    "shapeAuto": "Otomatik",
+    "shapeCustom": "Serbest",
+    "openFootprintEditor": "Şekil düzenleyiciyi aç",
     "landmark": "Turistik yer",
     "landmarkNote": "Şehirde her birinden yalnızca bir tane inşa edilebilen simgesel bir turistik tesis",
     "landmarkPlacedSuffix": " (inşa edildi)",
@@ -144,6 +148,13 @@
       "too_small": "Taban alanı {{area}} m². Bu bina için en az {{minimum}} m² taban alanı gerekir",
       "too_large": "Taban alanı {{area}} m². Bu bina için taban alanı en fazla {{maximum}} m² olabilir",
       "generic": "Bu parsele inşa edilemez"
+    },
+    "footprintInvalid": {
+      "outside_site": "Taban izi inşaat alanının dışına taşıyor",
+      "invalid_shape": "Taban izinin kenarları kesişiyor",
+      "coverage_exceeded": "Taban alanı oranı bu binanın %{{ratio}} sınırını aşıyor",
+      "too_small": "Taban alanı {{area}} m². Bu bina için en az {{minimum}} m² taban alanı gerekir",
+      "too_large": "Taban alanı {{area}} m². Bu bina için taban alanı en fazla {{maximum}} m² olabilir"
     }
   },
   "resource_construction": {

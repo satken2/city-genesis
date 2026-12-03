@@ -76,6 +76,10 @@
     "parcelTitle": "Byggplats #{{id}}",
     "costRatioHelp": "Att bygga i sluttningar eller i komplicerad terräng gör bygget dyrare.",
     "coverageRatio": "Byggnadsandel",
+    "footprintShape": "Grundytans form",
+    "shapeAuto": "Automatisk",
+    "shapeCustom": "Fri",
+    "openFootprintEditor": "Öppna formredigeraren",
     "landmark": "Sevärdhet",
     "landmarkNote": "En symbolisk turistattraktion som bara kan byggas en gång per stad",
     "landmarkPlacedSuffix": " (redan byggd)",
@@ -144,6 +148,13 @@
       "too_small": "Grundytan är {{area}} m², vilket är mindre än byggnadens minsta byggnadsarea på {{minimum}} m²",
       "too_large": "Grundytan är {{area}} m², vilket är mer än byggnadens största byggnadsarea på {{maximum}} m²",
       "generic": "Det går inte att bygga på den här tomten"
+    },
+    "footprintInvalid": {
+      "outside_site": "Grundytan sticker ut utanför byggplatsen",
+      "invalid_shape": "Grundytans sidor korsar varandra",
+      "coverage_exceeded": "Byggnadsandelen överskrider gränsen på {{ratio}} % för den här byggnaden",
+      "too_small": "Grundytan är {{area}} m², vilket är mindre än byggnadens minsta byggnadsarea på {{minimum}} m²",
+      "too_large": "Grundytan är {{area}} m², vilket är mer än byggnadens största byggnadsarea på {{maximum}} m²"
     }
   },
   "resource_construction": {

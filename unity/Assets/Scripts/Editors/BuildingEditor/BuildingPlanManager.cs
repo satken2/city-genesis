@@ -53,8 +53,7 @@ public partial class BuildingPlanManager : MonoBehaviour
     // Construction values actually used (input values)
     private int currentFloors = 3;
     // Visual variants (visual_variant1/2/3). Values from 0.0 to 1.0 determine the building appearance.
-    // Linked to the UI appearance seed sliders and set on BuildingSummary when generating the preview mesh.
-    // Sent to the backend on confirmation.
+    // The construction panel sends the values it will confirm (SetVisualVariant); set on BuildingSummary when generating the preview mesh.
     private float currentVisualVariant = 0.5f;
     private float currentVisualVariant2 = 0.5f;
     private float currentVisualVariant3 = 0.5f;
@@ -634,6 +633,18 @@ public partial class BuildingPlanManager : MonoBehaviour
         if (changed) PlaySound(changeFloorsSound);
         if (IsDirectPlacement && directPreviewVisible) BuildDirectRectanglePreview();
         Debug.Log($"BuildingPlanManager: 階数を設定しました: {floors}");
+    }
+
+    /// <summary>
+    /// Sets visual variants (visual_variant1/2/3) chosen by the construction panel and rebuilds the preview mesh
+    /// from the cached footprint, without refetching it from the backend.
+    /// </summary>
+    public void SetVisualVariant(float vv1, float vv2, float vv3)
+    {
+        currentVisualVariant = vv1;
+        currentVisualVariant2 = vv2;
+        currentVisualVariant3 = vv3;
+        RebuildPreviewFromCache();
     }
 
     /// <summary>

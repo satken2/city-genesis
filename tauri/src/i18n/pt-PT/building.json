@@ -23,5 +23,9 @@
     "apply": "Aplicar",
     "saveFailed": "Não foi possível guardar o aspeto",
     "noSubbuildings": "Não há blocos secundários definidos para este tipo de edifício"
+  },
+  "building_footprint_editor": {
+    "title": "Forma da implantação",
+    "hint": "Arrastar: mover vértice  Clicar num lado: adicionar vértice  Botão direito: eliminar vértice"
   }
 }

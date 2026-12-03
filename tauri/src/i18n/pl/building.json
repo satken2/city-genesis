@@ -23,5 +23,9 @@
     "apply": "Zastosuj",
     "saveFailed": "Nie udało się zapisać wyglądu",
     "noSubbuildings": "Dla tego typu budynku nie zdefiniowano budynków składowych"
+  },
+  "building_footprint_editor": {
+    "title": "Kształt podstawy",
+    "hint": "Przeciągnij: przesuń wierzchołek  Kliknij krawędź: dodaj wierzchołek  Prawy przycisk: usuń wierzchołek"
   }
 }

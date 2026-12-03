@@ -23,5 +23,9 @@
     "apply": "Appliquer",
     "saveFailed": "Échec de l'enregistrement de l'apparence",
     "noSubbuildings": "Aucune annexe n'est définie pour ce type de bâtiment"
+  },
+  "building_footprint_editor": {
+    "title": "Forme de l'emprise",
+    "hint": "Glisser : déplacer un sommet  Clic sur un côté : ajouter un sommet  Clic droit : supprimer un sommet"
   }
 }

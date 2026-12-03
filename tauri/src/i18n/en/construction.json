@@ -76,6 +76,10 @@
     "parcelTitle": "Parcel #{{id}}",
     "costRatioHelp": "Building on sloped or complex terrain increases the construction cost.",
     "coverageRatio": "Coverage Ratio",
+    "footprintShape": "Footprint shape",
+    "shapeAuto": "Automatic",
+    "shapeCustom": "Custom",
+    "openFootprintEditor": "Open shape editor",
     "landmark": "Landmark",
     "landmarkNote": "An iconic tourist attraction; only one of each can stand in a city",
     "landmarkPlacedSuffix": " (already built)",
@@ -144,6 +148,13 @@
       "too_small": "The footprint is {{area}} m², below this building's minimum building area of {{minimum}} m²",
       "too_large": "The footprint is {{area}} m², above this building's maximum building area of {{maximum}} m²",
       "generic": "Cannot build on this parcel"
+    },
+    "footprintInvalid": {
+      "outside_site": "The footprint extends beyond the site",
+      "invalid_shape": "The footprint's edges cross each other",
+      "coverage_exceeded": "The coverage ratio exceeds this building's limit of {{ratio}}%",
+      "too_small": "The footprint is {{area}} m², below this building's minimum building area of {{minimum}} m²",
+      "too_large": "The footprint is {{area}} m², above this building's maximum building area of {{maximum}} m²"
     }
   },
   "resource_construction": {

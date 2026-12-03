@@ -23,5 +23,9 @@
     "apply": "应用",
     "saveFailed": "外观保存失败",
     "noSubbuildings": "该建筑类型没有定义附属建筑"
+  },
+  "building_footprint_editor": {
+    "title": "底面形状",
+    "hint": "拖动: 移动顶点  点击边: 添加顶点  右键: 删除顶点"
   }
 }

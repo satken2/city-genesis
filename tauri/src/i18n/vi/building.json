@@ -23,5 +23,9 @@
     "apply": "Áp dụng",
     "saveFailed": "Không thể lưu diện mạo",
     "noSubbuildings": "Loại tòa nhà này chưa có khối nhà phụ nào"
+  },
+  "building_footprint_editor": {
+    "title": "Hình dạng đáy",
+    "hint": "Kéo: di chuyển đỉnh  Nhấp cạnh: thêm đỉnh  Nhấp chuột phải: xóa đỉnh"
   }
 }

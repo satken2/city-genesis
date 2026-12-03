@@ -23,5 +23,9 @@
     "apply": "Alkalmaz",
     "saveFailed": "Nem sikerült menteni a megjelenést",
     "noSubbuildings": "Ehhez az épülettípushoz nincsenek épületrészek megadva"
+  },
+  "building_footprint_editor": {
+    "title": "Az alapterület alakja",
+    "hint": "Húzás: csúcs mozgatása  Kattintás oldalra: csúcs hozzáadása  Jobb kattintás: csúcs törlése"
   }
 }

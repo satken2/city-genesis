@@ -23,5 +23,9 @@
     "apply": "Applica",
     "saveFailed": "Salvataggio dell'aspetto non riuscito",
     "noSubbuildings": "Per questo tipo di edificio non sono definiti edifici secondari"
+  },
+  "building_footprint_editor": {
+    "title": "Forma della base",
+    "hint": "Trascina: sposta vertice  Clic su un lato: aggiungi vertice  Clic destro: elimina vertice"
   }
 }

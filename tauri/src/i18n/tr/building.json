@@ -23,5 +23,9 @@
     "apply": "Uygula",
     "saveFailed": "Görünüm kaydedilemedi",
     "noSubbuildings": "Bu bina türü için tanımlı alt bina yok"
+  },
+  "building_footprint_editor": {
+    "title": "Taban izi şekli",
+    "hint": "Sürükle: köşeyi taşı  Kenara tıkla: köşe ekle  Sağ tık: köşeyi sil"
   }
 }

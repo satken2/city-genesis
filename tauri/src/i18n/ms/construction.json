@@ -76,6 +76,10 @@
     "parcelTitle": "Tapak #{{id}}",
     "costRatioHelp": "Membina bangunan di atas cerun atau rupa bumi yang kompleks akan meningkatkan kos pembinaan.",
     "coverageRatio": "Nisbah liputan tapak",
+    "footprintShape": "Bentuk tapak asas",
+    "shapeAuto": "Automatik",
+    "shapeCustom": "Bebas",
+    "openFootprintEditor": "Buka editor bentuk",
     "landmark": "Mercu tanda pelancongan",
     "landmarkNote": "Tarikan pelancong ikonik yang hanya boleh dibina satu sahaja di setiap bandar",
     "landmarkPlacedSuffix": " (sudah dibina)",
@@ -144,6 +148,13 @@
       "too_small": "Keluasan tapak asas {{area}} m², kurang daripada keluasan binaan minimum bangunan ini iaitu {{minimum}} m²",
       "too_large": "Keluasan tapak asas {{area}} m², melebihi keluasan binaan maksimum bangunan ini iaitu {{maximum}} m²",
       "generic": "Tidak boleh dibina pada lot ini"
+    },
+    "footprintInvalid": {
+      "outside_site": "Tapak asas melepasi sempadan tapak",
+      "invalid_shape": "Sisi tapak asas bersilang",
+      "coverage_exceeded": "Nisbah liputan tapak melebihi had {{ratio}}% bagi bangunan ini",
+      "too_small": "Keluasan tapak asas {{area}} m², kurang daripada keluasan binaan minimum bangunan ini iaitu {{minimum}} m²",
+      "too_large": "Keluasan tapak asas {{area}} m², melebihi keluasan binaan maksimum bangunan ini iaitu {{maximum}} m²"
     }
   },
   "resource_construction": {

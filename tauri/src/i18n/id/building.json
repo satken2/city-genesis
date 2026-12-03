@@ -23,5 +23,9 @@
     "apply": "Terapkan",
     "saveFailed": "Gagal menyimpan tampilan luar",
     "noSubbuildings": "Tidak ada sub-bangunan yang ditetapkan untuk jenis bangunan ini"
+  },
+  "building_footprint_editor": {
+    "title": "Bentuk tapak",
+    "hint": "Seret: pindahkan titik sudut  Klik sisi: tambah titik sudut  Klik kanan: hapus titik sudut"
   }
 }

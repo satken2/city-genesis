@@ -23,5 +23,9 @@
     "apply": "套用",
     "saveFailed": "外觀儲存失敗",
     "noSubbuildings": "此建築類型沒有定義附屬建築"
+  },
+  "building_footprint_editor": {
+    "title": "底面形狀",
+    "hint": "拖曳: 移動頂點  點擊邊: 新增頂點  右鍵: 刪除頂點"
   }
 }

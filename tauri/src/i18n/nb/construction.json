@@ -76,6 +76,10 @@
     "parcelTitle": "Tomt nr. {{id}}",
     "costRatioHelp": "Bygging i skrånende eller kupert terreng øker byggekostnaden.",
     "coverageRatio": "Bebyggelsesprosent",
+    "footprintShape": "Grunnflatens form",
+    "shapeAuto": "Automatisk",
+    "shapeCustom": "Fri",
+    "openFootprintEditor": "Åpne formredigering",
     "landmark": "Severdighet",
     "landmarkNote": "Et symbolsk turistanlegg – hver by kan bare ha ett av hvert",
     "landmarkPlacedSuffix": " (bygget)",
@@ -144,6 +148,13 @@
       "too_small": "Grunnflaten er {{area}} m², under minste bebygde areal for denne bygningen på {{minimum}} m²",
       "too_large": "Grunnflaten er {{area}} m², over største bebygde areal for denne bygningen på {{maximum}} m²",
       "generic": "Kan ikke bygge på denne parsellen"
+    },
+    "footprintInvalid": {
+      "outside_site": "Grunnflaten stikker ut over tomten",
+      "invalid_shape": "Grunnflatens sider krysser hverandre",
+      "coverage_exceeded": "Bebyggelsesprosenten overskrider grensen på {{ratio}} % for denne bygningen",
+      "too_small": "Grunnflaten er {{area}} m², under minste bebygde areal for denne bygningen på {{minimum}} m²",
+      "too_large": "Grunnflaten er {{area}} m², over største bebygde areal for denne bygningen på {{maximum}} m²"
     }
   },
   "resource_construction": {

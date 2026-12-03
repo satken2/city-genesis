@@ -6,6 +6,8 @@ Building rendering uses the `polygon` returned by the core as the horizontal foo
 
 `polygon` is a counterclockwise sequence of XZ vertices relative to `center_point`, normally contained in the parcel. Edge 0→1 defines the building front for entrances and prebuilt-part orientation ([building meshes](F_building-meshes.md)). Footprints need not have right angles or four vertices: L-shapes, trapezoids, and parcel-shaped polygons are possible. See [land geometry](B_land-geometry.md) for parcel shape data.
 
+In the construction panel, the player can also draw the footprint of a building placed on a parcel. The front end sends the drawn vertices to the core in the same relative coordinates, and the core validates them and returns a `polygon` whose vertex order follows the convention above. Render this `polygon`, not the drawn vertices.
+
 ## Shape categories (`building_shape`)
 
 Master `building_shape` describes the footprint category, separately from `model_type`, which describes mesh assembly. `SHAPE_FULL` uses the entire parcel as its footprint and also affects Unity rendering ([building mesh methods](F1_building-mesh-methods.md)). Do not infer a specific footprint from the category; use the returned `polygon` for every category.

@@ -44,6 +44,7 @@
     "city_government": "Kaupungin tiedot",
     "system_stats": "Järjestelmätilastot",
     "path_shape_editor": "Väylän muodon muokkaus",
+    "building_footprint_editor": "Pohjaeditori",
     "grading": "Maanrakennus",
     "scenario_manager": "Skenaarioiden hallinta",
     "scenario_metadata": "Esittelytiedot",

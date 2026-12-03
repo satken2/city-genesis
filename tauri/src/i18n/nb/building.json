@@ -23,5 +23,9 @@
     "apply": "Bruk",
     "saveFailed": "Kunne ikke lagre utseendet",
     "noSubbuildings": "Ingen delbygninger er definert for denne bygningstypen"
+  },
+  "building_footprint_editor": {
+    "title": "Grunnflatens form",
+    "hint": "Dra: flytt hjørne  Klikk på side: legg til hjørne  Høyreklikk: slett hjørne"
   }
 }

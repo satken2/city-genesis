@@ -41,6 +41,7 @@ public class IpcEventHandler : MonoBehaviour
             IpcClient.Instance.OnEditBuildingPlacementCommand += HandleEditBuildingPlacementCommand;
             IpcClient.Instance.OnEditBuildingUpdateFloors += HandleEditBuildingUpdateFloors;
             IpcClient.Instance.OnEditBuildingUpdateLandmark += HandleEditBuildingUpdateLandmark;
+            IpcClient.Instance.OnEditBuildingUpdateVisualVariant += HandleEditBuildingUpdateVisualVariant;
             IpcClient.Instance.OnEditBuildingUpdateEffectRange += HandleEditBuildingUpdateEffectRange;
             IpcClient.Instance.OnEditBuildingUpdateDirectParams += HandleEditBuildingUpdateDirectParams;
             IpcClient.Instance.OnParcelShowFrontPath += HandleParcelShowFrontPath;
@@ -83,6 +84,7 @@ public class IpcEventHandler : MonoBehaviour
             IpcClient.Instance.OnEditBuildingPlacementCommand -= HandleEditBuildingPlacementCommand;
             IpcClient.Instance.OnEditBuildingUpdateFloors -= HandleEditBuildingUpdateFloors;
             IpcClient.Instance.OnEditBuildingUpdateLandmark -= HandleEditBuildingUpdateLandmark;
+            IpcClient.Instance.OnEditBuildingUpdateVisualVariant -= HandleEditBuildingUpdateVisualVariant;
             IpcClient.Instance.OnEditBuildingUpdateEffectRange -= HandleEditBuildingUpdateEffectRange;
             IpcClient.Instance.OnEditBuildingUpdateDirectParams -= HandleEditBuildingUpdateDirectParams;
             IpcClient.Instance.OnParcelShowFrontPath -= HandleParcelShowFrontPath;
@@ -414,6 +416,19 @@ public class IpcEventHandler : MonoBehaviour
         if (bpm != null)
         {
             bpm.SetLandmark(landmark);
+        }
+    }
+
+    /// <summary>
+    /// edit_building.update_visual_variant → BuildingPlanManager.SetVisualVariant()
+    /// The construction panel's appearance values, so the preview matches the building after confirmation.
+    /// </summary>
+    private void HandleEditBuildingUpdateVisualVariant(float vv1, float vv2, float vv3)
+    {
+        var bpm = GetBuildingPlanManager();
+        if (bpm != null)
+        {
+            bpm.SetVisualVariant(vv1, vv2, vv3);
         }
     }
 

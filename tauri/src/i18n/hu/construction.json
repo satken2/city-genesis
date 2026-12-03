@@ -76,6 +76,10 @@
     "parcelTitle": "#{{id}} építési telek",
     "costRatioHelp": "Lejtős vagy tagolt terepen drágább az építkezés.",
     "coverageRatio": "Beépítési arány",
+    "footprintShape": "Az alapterület alakja",
+    "shapeAuto": "Automatikus",
+    "shapeCustom": "Egyéni",
+    "openFootprintEditor": "Alakszerkesztő megnyitása",
     "landmark": "Nevezetesség",
     "landmarkNote": "Különleges turisztikai látványosság; mindegyikből csak egy állhat a városban",
     "landmarkPlacedSuffix": " (már felépült)",
@@ -144,6 +148,13 @@
       "too_small": "Az alapterület {{area}} m², ami kevesebb, mint az épület minimális beépített területe ({{minimum}} m²)",
       "too_large": "Az alapterület {{area}} m², ami több, mint az épület legnagyobb beépített területe ({{maximum}} m²)",
       "generic": "Erre a telekre nem lehet építeni"
+    },
+    "footprintInvalid": {
+      "outside_site": "Az alapterület kilóg az építési telekből",
+      "invalid_shape": "Az alapterület oldalai keresztezik egymást",
+      "coverage_exceeded": "A beépítési arány meghaladja az épület {{ratio}}%-os korlátját",
+      "too_small": "Az alapterület {{area}} m², ami kevesebb, mint az épület minimális beépített területe ({{minimum}} m²)",
+      "too_large": "Az alapterület {{area}} m², ami több, mint az épület legnagyobb beépített területe ({{maximum}} m²)"
     }
   },
   "resource_construction": {

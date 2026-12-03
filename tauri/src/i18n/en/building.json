@@ -23,5 +23,9 @@
     "apply": "Apply",
     "saveFailed": "Failed to save the appearance",
     "noSubbuildings": "No sub-buildings are defined for this building type"
+  },
+  "building_footprint_editor": {
+    "title": "Footprint shape",
+    "hint": "Drag: move vertex  Click edge: add vertex  Right-click: delete vertex"
   }
 }

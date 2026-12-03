@@ -76,6 +76,10 @@
     "parcelTitle": "Baugrundstück #{{id}}",
     "costRatioHelp": "Bauen auf Hanglagen oder komplexem Gelände erhöht die Baukosten.",
     "coverageRatio": "Grundflächenzahl",
+    "footprintShape": "Form der Grundfläche",
+    "shapeAuto": "Automatisch",
+    "shapeCustom": "Frei",
+    "openFootprintEditor": "Formeditor öffnen",
     "landmark": "Sehenswürdigkeit",
     "landmarkNote": "Symbolträchtige Touristenattraktion, die in jeder Stadt nur einmal gebaut werden kann",
     "landmarkPlacedSuffix": " (bereits gebaut)",
@@ -144,6 +148,13 @@
       "too_small": "Die Grundfläche beträgt {{area}} m² und unterschreitet die Mindestbebauungsfläche dieses Gebäudes von {{minimum}} m²",
       "too_large": "Die Grundfläche beträgt {{area}} m² und überschreitet die maximale Bebauungsfläche dieses Gebäudes von {{maximum}} m²",
       "generic": "Auf diesem Grundstück kann nicht gebaut werden"
+    },
+    "footprintInvalid": {
+      "outside_site": "Die Grundfläche ragt über das Baugrundstück hinaus",
+      "invalid_shape": "Die Kanten der Grundfläche kreuzen sich",
+      "coverage_exceeded": "Die Grundflächenzahl überschreitet die Obergrenze von {{ratio}} % für dieses Gebäude",
+      "too_small": "Die Grundfläche beträgt {{area}} m² und unterschreitet die Mindestbebauungsfläche dieses Gebäudes von {{minimum}} m²",
+      "too_large": "Die Grundfläche beträgt {{area}} m² und überschreitet die maximale Bebauungsfläche dieses Gebäudes von {{maximum}} m²"
     }
   },
   "resource_construction": {

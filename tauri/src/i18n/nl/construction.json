@@ -76,6 +76,10 @@
     "parcelTitle": "Bouwterrein #{{id}}",
     "costRatioHelp": "Bouwen op hellingen of grillig terrein maakt de bouwkosten hoger.",
     "coverageRatio": "Bebouwingspercentage",
+    "footprintShape": "Vorm van het grondvlak",
+    "shapeAuto": "Automatisch",
+    "shapeCustom": "Vrij",
+    "openFootprintEditor": "Vormeditor openen",
     "landmark": "Bezienswaardigheid",
     "landmarkNote": "Iconische toeristische attractie die maar één keer per stad gebouwd kan worden",
     "landmarkPlacedSuffix": " (al gebouwd)",
@@ -144,6 +148,13 @@
       "too_small": "Het grondvlak is {{area}} m², minder dan het minimale bebouwde oppervlak van {{minimum}} m² voor dit gebouw",
       "too_large": "Het grondvlak is {{area}} m², meer dan het maximale bebouwde oppervlak van {{maximum}} m² voor dit gebouw",
       "generic": "Op dit perceel kan niet gebouwd worden"
+    },
+    "footprintInvalid": {
+      "outside_site": "Het grondvlak steekt buiten het bouwterrein uit",
+      "invalid_shape": "De zijden van het grondvlak kruisen elkaar",
+      "coverage_exceeded": "Het bebouwingspercentage overschrijdt de limiet van {{ratio}}% voor dit gebouw",
+      "too_small": "Het grondvlak is {{area}} m², minder dan het minimale bebouwde oppervlak van {{minimum}} m² voor dit gebouw",
+      "too_large": "Het grondvlak is {{area}} m², meer dan het maximale bebouwde oppervlak van {{maximum}} m² voor dit gebouw"
     }
   },
   "resource_construction": {

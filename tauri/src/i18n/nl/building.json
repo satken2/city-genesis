@@ -23,5 +23,9 @@
     "apply": "Toepassen",
     "saveFailed": "Uiterlijk opslaan mislukt",
     "noSubbuildings": "Voor dit gebouwtype zijn geen bijgebouwen gedefinieerd"
+  },
+  "building_footprint_editor": {
+    "title": "Vorm van het grondvlak",
+    "hint": "Slepen: hoekpunt verplaatsen  Klik op zijde: hoekpunt toevoegen  Rechtsklik: hoekpunt verwijderen"
   }
 }

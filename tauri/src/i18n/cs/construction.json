@@ -76,6 +76,10 @@
     "parcelTitle": "Pozemek č. {{id}}",
     "costRatioHelp": "Stavba ve svahu nebo na členitém terénu zvyšuje náklady na výstavbu.",
     "coverageRatio": "Zastavěnost",
+    "footprintShape": "Tvar půdorysu",
+    "shapeAuto": "Automatický",
+    "shapeCustom": "Vlastní",
+    "openFootprintEditor": "Otevřít editor tvaru",
     "landmark": "Turistická atrakce",
     "landmarkNote": "Výjimečná turistická atrakce; ve městě může stát jen jedna od každého druhu",
     "landmarkPlacedSuffix": " (již postaveno)",
@@ -144,6 +148,13 @@
       "too_small": "Půdorys má {{area}} m², méně než minimální zastavěná plocha této budovy {{minimum}} m²",
       "too_large": "Půdorys má {{area}} m², více než maximální zastavěná plocha této budovy {{maximum}} m²",
       "generic": "Na této parcele nelze stavět"
+    },
+    "footprintInvalid": {
+      "outside_site": "Půdorys přesahuje pozemek",
+      "invalid_shape": "Hrany půdorysu se kříží",
+      "coverage_exceeded": "Zastavěnost překračuje limit {{ratio}} % pro tuto budovu",
+      "too_small": "Půdorys má {{area}} m², méně než minimální zastavěná plocha této budovy {{minimum}} m²",
+      "too_large": "Půdorys má {{area}} m², více než maximální zastavěná plocha této budovy {{maximum}} m²"
     }
   },
   "resource_construction": {

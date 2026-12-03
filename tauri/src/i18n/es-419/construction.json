@@ -76,6 +76,10 @@
     "parcelTitle": "Predio n.º {{id}}",
     "costRatioHelp": "Construir sobre pendientes o terrenos complejos aumenta el costo de la obra.",
     "coverageRatio": "Ocupación del suelo",
+    "footprintShape": "Forma de la base",
+    "shapeAuto": "Automática",
+    "shapeCustom": "Personalizada",
+    "openFootprintEditor": "Abrir editor de forma",
     "landmark": "Atracción turística",
     "landmarkNote": "Una atracción turística emblemática: solo puede haber una por ciudad",
     "landmarkPlacedSuffix": " (ya construida)",
@@ -144,6 +148,13 @@
       "too_small": "La huella mide {{area}} m², por debajo del área mínima de construcción de este edificio ({{minimum}} m²)",
       "too_large": "La huella mide {{area}} m², por encima del área máxima de construcción de este edificio ({{maximum}} m²)",
       "generic": "No se puede construir en esta parcela"
+    },
+    "footprintInvalid": {
+      "outside_site": "La base sobresale del predio",
+      "invalid_shape": "Los lados de la base se cruzan",
+      "coverage_exceeded": "La ocupación del suelo supera el límite de {{ratio}} % de este edificio",
+      "too_small": "La huella mide {{area}} m², por debajo del área mínima de construcción de este edificio ({{minimum}} m²)",
+      "too_large": "La huella mide {{area}} m², por encima del área máxima de construcción de este edificio ({{maximum}} m²)"
     }
   },
   "resource_construction": {

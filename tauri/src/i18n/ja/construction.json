@@ -76,6 +76,10 @@
     "parcelTitle": "敷地 #{{id}}",
     "costRatioHelp": "傾斜地や複雑な地形の上に建物を建設すると、建設コストが上がります。",
     "coverageRatio": "建ぺい率",
+    "footprintShape": "底面の形",
+    "shapeAuto": "自動形状",
+    "shapeCustom": "任意形状",
+    "openFootprintEditor": "形状エディタを開く",
     "landmark": "観光名所",
     "landmarkNote": "都市にひとつだけ建てられる象徴的な観光施設です",
     "landmarkPlacedSuffix": "(配置済み)",
@@ -144,6 +148,13 @@
       "too_small": "底面が{{area}}m²で、この建物の最低建築面積{{minimum}}m²に足りません",
       "too_large": "底面が{{area}}m²で、この建物の最大建築面積{{maximum}}m²を超えています",
       "generic": "この土地区画には建設できません"
+    },
+    "footprintInvalid": {
+      "outside_site": "底面が敷地からはみ出しています",
+      "invalid_shape": "底面の辺が交差しています",
+      "coverage_exceeded": "建ぺい率がこの建物の上限{{ratio}}%を超えています",
+      "too_small": "底面が{{area}}m²で、この建物の最低建築面積{{minimum}}m²に足りません",
+      "too_large": "底面が{{area}}m²で、この建物の最大建築面積{{maximum}}m²を超えています"
     }
   },
   "resource_construction": {

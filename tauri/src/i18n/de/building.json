@@ -23,5 +23,9 @@
     "apply": "Anwenden",
     "saveFailed": "Das Aussehen konnte nicht gespeichert werden",
     "noSubbuildings": "Für diesen Gebäudetyp sind keine Nebengebäude definiert"
+  },
+  "building_footprint_editor": {
+    "title": "Form der Grundfläche",
+    "hint": "Ziehen: Eckpunkt verschieben  Kante anklicken: Eckpunkt hinzufügen  Rechtsklick: Eckpunkt löschen"
   }
 }

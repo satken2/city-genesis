@@ -23,5 +23,9 @@
     "apply": "Guna",
     "saveFailed": "Gagal menyimpan rupa",
     "noSubbuildings": "Tiada sub-bangunan ditakrifkan untuk jenis bangunan ini"
+  },
+  "building_footprint_editor": {
+    "title": "Bentuk tapak asas",
+    "hint": "Seret: alih bucu  Klik sisi: tambah bucu  Klik kanan: padam bucu"
   }
 }

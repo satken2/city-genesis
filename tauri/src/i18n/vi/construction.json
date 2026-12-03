@@ -76,6 +76,10 @@
     "parcelTitle": "Khuôn viên #{{id}}",
     "costRatioHelp": "Xây trên đất dốc hoặc địa hình phức tạp sẽ làm tăng chi phí xây dựng.",
     "coverageRatio": "Mật độ xây dựng",
+    "footprintShape": "Hình dạng đáy",
+    "shapeAuto": "Tự động",
+    "shapeCustom": "Tùy chỉnh",
+    "openFootprintEditor": "Mở trình chỉnh sửa hình dạng",
     "landmark": "Danh thắng",
     "landmarkNote": "Công trình du lịch mang tính biểu tượng, mỗi thành phố chỉ được xây một",
     "landmarkPlacedSuffix": " (đã xây)",
@@ -144,6 +148,13 @@
       "too_small": "Diện tích đáy là {{area}} m², chưa đạt diện tích xây dựng tối thiểu {{minimum}} m² của tòa nhà này",
       "too_large": "Diện tích đáy là {{area}} m², vượt quá diện tích xây dựng tối đa {{maximum}} m² của tòa nhà này",
       "generic": "Không thể xây trên lô đất này"
+    },
+    "footprintInvalid": {
+      "outside_site": "Đáy vượt ra ngoài khuôn viên",
+      "invalid_shape": "Các cạnh của đáy cắt nhau",
+      "coverage_exceeded": "Mật độ xây dựng vượt quá giới hạn {{ratio}}% của tòa nhà này",
+      "too_small": "Diện tích đáy là {{area}} m², chưa đạt diện tích xây dựng tối thiểu {{minimum}} m² của tòa nhà này",
+      "too_large": "Diện tích đáy là {{area}} m², vượt quá diện tích xây dựng tối đa {{maximum}} m² của tòa nhà này"
     }
   },
   "resource_construction": {

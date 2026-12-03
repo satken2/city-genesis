@@ -76,6 +76,10 @@
     "parcelTitle": "Lahan bangunan #{{id}}",
     "costRatioHelp": "Membangun di lahan miring atau medan yang rumit akan menaikkan biaya pembangunan.",
     "coverageRatio": "Koefisien dasar bangunan",
+    "footprintShape": "Bentuk tapak",
+    "shapeAuto": "Otomatis",
+    "shapeCustom": "Bebas",
+    "openFootprintEditor": "Buka editor bentuk",
     "landmark": "Landmark wisata",
     "landmarkNote": "Fasilitas wisata ikonik yang hanya dapat dibangun satu di setiap kota",
     "landmarkPlacedSuffix": " (sudah ditempatkan)",
@@ -144,6 +148,13 @@
       "too_small": "Luas tapak {{area}} m², kurang dari luas dasar minimum bangunan ini, yaitu {{minimum}} m²",
       "too_large": "Luas tapak {{area}} m², melebihi luas dasar maksimum bangunan ini, yaitu {{maximum}} m²",
       "generic": "Tidak dapat dibangun di kavling ini"
+    },
+    "footprintInvalid": {
+      "outside_site": "Tapak melewati batas lahan bangunan",
+      "invalid_shape": "Sisi-sisi tapak saling berpotongan",
+      "coverage_exceeded": "Koefisien dasar bangunan melebihi batas {{ratio}}% untuk bangunan ini",
+      "too_small": "Luas tapak {{area}} m², kurang dari luas dasar minimum bangunan ini, yaitu {{minimum}} m²",
+      "too_large": "Luas tapak {{area}} m², melebihi luas dasar maksimum bangunan ini, yaitu {{maximum}} m²"
     }
   },
   "resource_construction": {

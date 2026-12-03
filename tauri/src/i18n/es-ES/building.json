@@ -23,5 +23,9 @@
     "apply": "Aplicar",
     "saveFailed": "No se pudo guardar la apariencia",
     "noSubbuildings": "No hay anexos definidos para este tipo de edificio"
+  },
+  "building_footprint_editor": {
+    "title": "Forma de la base",
+    "hint": "Arrastrar: mover vértice  Clic en lado: añadir vértice  Clic derecho: eliminar vértice"
   }
 }

@@ -23,5 +23,9 @@
     "apply": "適用",
     "saveFailed": "外観の保存に失敗しました",
     "noSubbuildings": "この建物種別にはサブ建物が定義されていません"
+  },
+  "building_footprint_editor": {
+    "title": "底面の形",
+    "hint": "ドラッグ: 頂点を移動  辺クリック: 頂点追加  右クリック: 頂点削除"
   }
 }

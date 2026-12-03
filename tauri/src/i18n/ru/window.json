@@ -44,6 +44,7 @@
     "prop_placement": "Размещение декоративных объектов",
     "building_appearance": "Внешний вид здания",
     "path_shape_editor": "Редактор формы трассы",
+    "building_footprint_editor": "Редактор основания",
     "grading": "Земляные работы",
     "scenario_manager": "Управление сценариями",
     "scenario_metadata": "Описание",

@@ -44,6 +44,7 @@
     "prop_placement": "Colocación de props",
     "building_appearance": "Apariencia del edificio",
     "path_shape_editor": "Editor de forma de vía",
+    "building_footprint_editor": "Editor de la base",
     "grading": "Movimiento de tierras",
     "scenario_manager": "Gestor de escenarios",
     "scenario_metadata": "Información",

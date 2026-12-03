@@ -23,5 +23,9 @@
     "apply": "Käytä",
     "saveFailed": "Ulkoasun tallennus epäonnistui",
     "noSubbuildings": "Tälle rakennustyypille ei ole määritelty osarakennuksia"
+  },
+  "building_footprint_editor": {
+    "title": "Pohjan muoto",
+    "hint": "Vedä: siirrä kärkipistettä  Napsauta sivua: lisää kärkipiste  Oikea painike: poista kärkipiste"
   }
 }

@@ -459,6 +459,21 @@
   min-width: 0;
 }
 
+/* ---- Footprint shape tabs (auto / custom) above the floor count ---- */
+.bc-section > .flat-tabs {
+  margin-bottom: 10px;
+}
+
+/* Align the editor button with the floor stepper beside it. */
+.bc-footprint-col {
+  display: flex;
+  align-items: flex-end;
+}
+
+.bc-footprint-message {
+  margin-top: 6px;
+}
+
 /* ---- Inline construction budget ratio (right of one month's construction cost) ---- */
 .bc-budget-ratio-inline {
   margin-inline-start: 6px;

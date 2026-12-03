@@ -76,6 +76,10 @@
     "parcelTitle": "Teren budowy #{{id}}",
     "costRatioHelp": "Budowa na zboczu lub w złożonym terenie zwiększa koszt budowy.",
     "coverageRatio": "Wskaźnik powierzchni zabudowy",
+    "footprintShape": "Kształt podstawy",
+    "shapeAuto": "Automatyczny",
+    "shapeCustom": "Dowolny",
+    "openFootprintEditor": "Otwórz edytor kształtu",
     "landmark": "Atrakcja turystyczna",
     "landmarkNote": "Symboliczna atrakcja turystyczna, którą można zbudować w mieście tylko raz",
     "landmarkPlacedSuffix": " (już zbudowano)",
@@ -144,6 +148,13 @@
       "too_small": "Podstawa ma {{area}} m², czyli mniej niż minimalna powierzchnia zabudowy tego budynku ({{minimum}} m²)",
       "too_large": "Podstawa ma {{area}} m², czyli więcej niż maksymalna powierzchnia zabudowy tego budynku ({{maximum}} m²)",
       "generic": "Nie można budować na tej działce"
+    },
+    "footprintInvalid": {
+      "outside_site": "Podstawa wychodzi poza teren budowy",
+      "invalid_shape": "Krawędzie podstawy przecinają się",
+      "coverage_exceeded": "Wskaźnik powierzchni zabudowy przekracza limit {{ratio}}% dla tego budynku",
+      "too_small": "Podstawa ma {{area}} m², czyli mniej niż minimalna powierzchnia zabudowy tego budynku ({{minimum}} m²)",
+      "too_large": "Podstawa ma {{area}} m², czyli więcej niż maksymalna powierzchnia zabudowy tego budynku ({{maximum}} m²)"
     }
   },
   "resource_construction": {

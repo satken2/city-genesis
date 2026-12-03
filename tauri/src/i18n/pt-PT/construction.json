@@ -76,6 +76,10 @@
     "parcelTitle": "Terreno #{{id}}",
     "costRatioHelp": "Construir em terreno inclinado ou de relevo complexo aumenta o custo de construção.",
     "coverageRatio": "Índice de implantação",
+    "footprintShape": "Forma da implantação",
+    "shapeAuto": "Automática",
+    "shapeCustom": "Personalizada",
+    "openFootprintEditor": "Abrir editor de forma",
     "landmark": "Atração emblemática",
     "landmarkNote": "Atração turística icónica; só pode existir uma de cada na cidade",
     "landmarkPlacedSuffix": " (já construída)",
@@ -144,6 +148,13 @@
       "too_small": "A área de implantação é de {{area}} m², abaixo do mínimo de {{minimum}} m² deste edifício",
       "too_large": "A área de implantação é de {{area}} m², acima do máximo de {{maximum}} m² deste edifício",
       "generic": "Não é possível construir neste lote"
+    },
+    "footprintInvalid": {
+      "outside_site": "A implantação ultrapassa o terreno",
+      "invalid_shape": "Os lados da implantação cruzam-se",
+      "coverage_exceeded": "O índice de implantação ultrapassa o limite de {{ratio}}% deste edifício",
+      "too_small": "A área de implantação é de {{area}} m², abaixo do mínimo de {{minimum}} m² deste edifício",
+      "too_large": "A área de implantação é de {{area}} m², acima do máximo de {{maximum}} m² deste edifício"
     }
   },
   "resource_construction": {
