@@ -18,7 +18,6 @@ public sealed class WeatherClock
     public const float SunriseSeconds = 1.5f;
     public const float FadeSeconds = 0.5f;
     public const float DuskSeconds = SunsetSeconds + FadeSeconds;
-    public const float DawnSeconds = SunriseSeconds + FadeSeconds;
     public const float MorningPhase = 0.046f;     // Start of a cycle: low morning sun (about 8 degrees), symmetric with EveningPhase.
     public const float MaxElevation = 55f;        // Noon sun elevation (degrees).
     public const float BelowHorizon = 0.02f;      // Below-horizon travel after sunset/before sunrise, as a fraction of daytime duration.
@@ -130,10 +129,10 @@ public sealed class WeatherClock
             case Stage.Dawn:
                 progress += seconds;
                 FadeAlpha = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(progress / FadeSeconds));
-                float sunrise = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((progress - FadeSeconds) / SunriseSeconds));
+                float sunrise = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(progress / SunriseSeconds));
                 Phase = Mathf.Lerp(-BelowHorizon, DayStartPhase, sunrise);
                 Darkness = 1f - sunrise;
-                if (progress >= DawnSeconds) { Current = Stage.Day; Phase = DayStartPhase; Darkness = FadeAlpha = 0f; }
+                if (progress >= SunriseSeconds) { Current = Stage.Day; Phase = DayStartPhase; Darkness = FadeAlpha = 0f; }
                 break;
         }
         return false;

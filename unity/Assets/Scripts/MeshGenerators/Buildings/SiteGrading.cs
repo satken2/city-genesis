@@ -39,11 +39,7 @@ public static class SiteGrading
         {
             var factory = GeometryFactory.Default;
             float[][] outline = parcel.GetPolygonArray();
-            int count = outline.Length;
-            if (count > 1 && outline[0][0] == outline[count - 1][0] && outline[0][1] == outline[count - 1][1]) count--;
-            var flush = new HashSet<int>();
-            if (parcel.flush_edge_index != null)
-                foreach (float index in GeneratedModelUtils.ToFloatList(parcel.flush_edge_index)) flush.Add(Mathf.RoundToInt(index) % count);
+            HashSet<int> flush = FlushEdges(parcel, outline, out int count);
             var bank = new List<LineString>();
             for (int i = 0; i < count; i++)
             {
@@ -78,6 +74,41 @@ public static class SiteGrading
             Debug.LogException(exception);
             return lot;
         }
+    }
+
+    /// <summary>
+    /// lot(建物の中心を原点とするXZの区画の形)の辺ごとに、帯を取る辺かどうか。
+    /// lot は区画の頂点を間引いた形でもよく、辺の中点が帯を取らない辺に乗っているかで決める。
+    /// </summary>
+    public static bool[] Banked(ParcelSummary parcel, Vector2[] lot, Vector3 center)
+    {
+        float[][] outline = parcel.GetPolygonArray();
+        HashSet<int> flush = FlushEdges(parcel, outline, out int count);
+        var banked = new bool[lot.Length];
+        for (int i = 0; i < lot.Length; i++)
+        {
+            Vector2 middle = (lot[i] + lot[(i + 1) % lot.Length]) * 0.5f + new Vector2(center.x, center.z);
+            banked[i] = true;
+            foreach (int index in flush)
+            {
+                float[] a = outline[index], b = outline[(index + 1) % count];
+                if (PolylineUtils.DistanceToSegment(middle, new Vector2(a[0], a[1]), new Vector2(b[0], b[1])) > CoverTolerance) continue;
+                banked[i] = false;
+                break;
+            }
+        }
+        return banked;
+    }
+
+    /// <summary>区画の形 outline(閉じる点を除いた頂点の数が count)の辺のうち、帯を取らない辺の番号。</summary>
+    static HashSet<int> FlushEdges(ParcelSummary parcel, float[][] outline, out int count)
+    {
+        count = outline.Length;
+        if (count > 1 && outline[0][0] == outline[count - 1][0] && outline[0][1] == outline[count - 1][1]) count--;
+        var flush = new HashSet<int>();
+        if (parcel.flush_edge_index != null)
+            foreach (float index in GeneratedModelUtils.ToFloatList(parcel.flush_edge_index)) flush.Add(Mathf.RoundToInt(index) % count);
+        return flush;
     }
 
     /// <summary>ring を、線分 from→to と同じ向きでその線にいちばん近い辺から始まるように回す。</summary>

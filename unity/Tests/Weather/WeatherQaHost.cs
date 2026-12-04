@@ -52,6 +52,11 @@ public static class IpcStateCoordinator
     public static event Action<string> OnStateApplied;
     public static void Apply(string state) => OnStateApplied?.Invoke(state);
 }
+public static class OpeningMovie
+{
+    public static bool IsVisible => false;
+    public static bool HasLandscape => false;
+}
 public class GameStateManager : MonoBehaviour
 {
     public enum GameState { Init, Menu, Game }
@@ -245,8 +250,11 @@ public sealed class WeatherQaHost : MonoBehaviour
         Check(!clock.Advance(0f, true) && clock.Current == WeatherClock.Stage.Night, "new completed run cancels the previous pending dawn");
         clock.RequestDawn();
         Check(clock.Advance(0f, true) && clock.Phase < 0f && clock.FadeAlpha == 1f, "weather boundary is still black and below the horizon");
-        Check(!clock.Advance(WeatherClock.FadeSeconds, true), "dawn boundary is emitted only once");
-        clock.Advance(WeatherClock.SunriseSeconds, false);
+        float earlyDawn = WeatherClock.FadeSeconds / 2f;
+        Check(!clock.Advance(earlyDawn, true), "dawn boundary is emitted only once");
+        Check(clock.FadeAlpha > 0f && clock.FadeAlpha < 1f && clock.Phase > -WeatherClock.BelowHorizon && clock.Darkness < 1f,
+            "the sun rises and the sky brightens while the blackout fades");
+        clock.Advance(WeatherClock.SunriseSeconds - earlyDawn, false);
         Check(clock.Current == WeatherClock.Stage.Day && clock.FadeAlpha == 0f && clock.Darkness == 0f, "paused presentation reaches morning");
         float heldMorning = clock.Phase;
         clock.Advance(100f, false);
@@ -275,7 +283,7 @@ public sealed class WeatherQaHost : MonoBehaviour
         noon.Advance(WeatherClock.DuskSeconds, true);
         noon.RequestDawn();
         noon.Advance(0f, false);
-        noon.Advance(WeatherClock.FadeSeconds + WeatherClock.SunriseSeconds * 0.5f, false);
+        noon.Advance(WeatherClock.SunriseSeconds * 0.5f, false);
         Check(noon.Phase > WeatherClock.MorningPhase && noon.Phase < WeatherClock.NoonPhase, "the sunrise climbs toward noon");
         noon.Advance(WeatherClock.SunriseSeconds, false);
         Check(noon.Current == WeatherClock.Stage.Day && noon.Phase == WeatherClock.NoonPhase, "a noon hold returns to noon after the presentation");
@@ -366,8 +374,10 @@ public sealed class WeatherQaHost : MonoBehaviour
         ipc.Reload();
         yield return Frames(4);
         Check(controller.CurrentIndex == beforeEdit, "new climate proportions do not change weather in the dark");
+        reads = ApiClient.Reads;
         ipc.FinishEpoch();
         yield return Until(() => controller.Clock.Current == WeatherClock.Stage.Dawn, 5f, "the presentation's end starts dawn");
+        Check(ApiClient.Reads == reads, "dawn reuses climate already refreshed during blackout");
         Check(controller.CurrentIndex == Index("drizzle") && controller.Clock.FadeAlpha > 0.9f, "new month weather selected before morning is visible");
         yield return Until(() => controller.Clock.Current == WeatherClock.Stage.Day, 5f, "dawn completes while paused");
         Check(controller.Clock.Paused && TrafficClock.Paused && controller.Clock.FadeAlpha == 0f, "dawn preserves pause settings");

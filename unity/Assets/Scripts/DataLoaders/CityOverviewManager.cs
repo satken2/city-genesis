@@ -406,11 +406,16 @@ public class CityOverviewManager : MonoBehaviour
         var groups = new Dictionary<Material, List<CombineInstance>>();
         var temporary = new List<Mesh>();
         GameObject structures = null;
+        var store = MasterDataStore.Instance;
+        var masters = store != null ? store.GetPathMasterDictionary() : null;
         chunk.readsCityData = false;
         foreach (int i in chunk.items)
         {
             int id = s.pathIds[i];
             if (shownPaths.Contains(id) || ObjectVisibilityFilter.IsHidden(InputObjectType.PATH, id)) continue;
+            int variant = s.pathVariants[i];
+            PathMasterItem master = null;
+            if (masters != null && !masters.TryGetValue(variant, out master)) continue;
             List<Vector3> points = PlatePoints(s, i);
             // Paths not lying on terrain (bridges, viaducts, including tracks raised by anchor heights) take their Far shape
             // from the whole-city copy. Until the copy holds the path, draw the overview band and rebuild once it arrives.
@@ -419,7 +424,7 @@ public class CityOverviewManager : MonoBehaviour
             chunk.readsCityData |= !known;
             List<TrackCorridorInfo.PercentRange> elevated = null;
             int appearance = Constants.PATH_APPEARANCE_STANDARD; // The overview list carries no appearance or width; only the city copy does.
-            float width = known ? path.width : MasterDataStore.Instance?.GetPathMaster(s.pathVariants[i])?.width ?? 0f;
+            float width = known ? path.width : master?.width ?? 0f;
             if (known && !PathManager.LiesOnTerrain(path) && pathManager != null)
             {
                 chunk.readsCityData = true;
@@ -434,7 +439,7 @@ public class CityOverviewManager : MonoBehaviour
                     SuspensionBridgeGenerator.GenerateFar(structures, points, path);
                 }
             }
-            Mesh mesh = PathFarModel.Build(s.pathVariants[i], appearance, width, points, elevated, out Material[] materials);
+            Mesh mesh = PathFarModel.Build(variant, appearance, width, points, elevated, out Material[] materials);
             if (mesh == null) continue;
             temporary.Add(mesh);
             for (int sub = 0; sub < mesh.subMeshCount; sub++)

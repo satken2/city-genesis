@@ -1840,6 +1840,7 @@ public partial class PathManager : BaseApiDataManager
             yield break;
         }
 
+        RemovePathsWithoutMasters(response.paths);
         HashSet<int> affectedNodeIds = new HashSet<int>();
 
         HashSet<int> receivedIds = new HashSet<int>();
@@ -6479,6 +6480,15 @@ public partial class PathManager : BaseApiDataManager
         CreateOrUpdatePath(path, forceRebuild: true);
     }
 
+    // A city can still contain retired variants. Skip them before indexing paths or rebuilding their neighbors.
+    private static void RemovePathsWithoutMasters(List<ConstructionPathSummary> paths)
+    {
+        var store = MasterDataStore.Instance;
+        if (paths == null || store == null || !store.IsInitialized) return;
+        var masters = store.GetPathMasterDictionary();
+        paths.RemoveAll(path => !masters.ContainsKey(path.path_variant));
+    }
+
     /// <summary>
     /// Refetch paths in the list form (the same form the city cache holds) with their end nodes, and draw those crossing a loaded cell
     /// ahead of the next load batch. The others are only registered in the cache; loading their cell draws them.
@@ -6492,6 +6502,7 @@ public partial class PathManager : BaseApiDataManager
             error => Debug.LogError($"FetchPaths failed: {error}")
         );
         if (response?.paths == null || response.paths.Count == 0) yield break;
+        RemovePathsWithoutMasters(response.paths);
 
         // Only completed paths have end nodes; their intersections need the node data before the path is drawn.
         var nodeIds = new HashSet<int>();

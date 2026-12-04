@@ -709,10 +709,10 @@ await settle();
 const session = lastCall("create_session");
 assert.equal(session.scenarioId, "local~mine");
 assert.equal(session.playMode, PLAY_MODE_NORMAL, "new games start in normal mode");
-assert.deepEqual(session.introDialog?.pages?.map((page: { kind: string }) => page.kind), ["text", "scenario_start"],
-  "scenario starts show the development notice, then the introduction beside the start settings once the city appears");
+assert.deepEqual(session.introDialog?.pages?.map((page: { kind: string }) => page.kind), ["text"],
+  "the initial window only shows the development notice");
 assert.equal(session.introDialog?.pages?.[0]?.textKey, "newGame.developmentNotice.text");
-assert.deepEqual(session.introDialog?.pages?.[1]?.scenario?.scenario_description, entry.scenario_description,
+assert.deepEqual(session.introDialog?.nextScenario?.scenario_description, entry.scenario_description,
   "the introduction matches the scenario details");
 assert.deepEqual([session.language, session.groundCover, session.assetPack], ["es-ES", 2, "standard"]);
 assert.deepEqual([session.skipConstruction, session.freeSupply], ["path", "electricity,vehicle_lease"], "assists are sent in the core's order");
@@ -748,15 +748,32 @@ assert.equal(tutorialSession.introDialog, null, "tutorials open their own introd
 assert.ok(!("terrainMapId" in tutorialSession), "no terrain is sent for tutorials");
 await act(async () => { root.unmount(); });
 
-// 都市が表示されたあとの案内は、最後のページ以外の右下が「次へ」。紹介と開始設定は同じページに並び、変えた都市名と日数だけを送る。
-let introClosed = 0;
+// 試験版の案内の「次へ」で、シナリオの紹介と開始設定を横に並べた別ウィンドウを開く。
+let noticeClosed = 0;
 root = createRoot(container);
-await act(async () => { root.render(<InfoDialogWindow apiBaseUrl="http://test" content={session.introDialog} onClose={() => { introClosed++; }} />); });
+await act(async () => { root.render(<InfoDialogWindow apiBaseUrl="http://test" content={session.introDialog} onClose={() => { noticeClosed++; }} />); });
 await settle();
 assert.equal(container.querySelector(".info-dialog-heading")?.textContent, "newGame.developmentNotice.heading");
+assert.equal(container.querySelector(".info-dialog-columns"), null);
+state.errors.open_registered_window = "UNKNOWN_ERROR";
 await act(async () => { button("common.next").click(); });
 await settle();
-assert.equal(container.querySelector(".info-dialog-heading")?.textContent, "My scenario", "the second page introduces the scenario");
+assert.equal(noticeClosed, 0, "the notice stays open when the scenario start window fails to open");
+assert.ok(!button("common.next").disabled, "the scenario start window can be opened again");
+delete state.errors.open_registered_window;
+await act(async () => { button("common.next").click(); });
+await settle();
+const scenarioWindow = lastCall("open_registered_window");
+assert.equal(scenarioWindow.windowType, "scenario_start");
+assert.equal(scenarioWindow.params.extra.titleKey, "scenarios.startSettings");
+assert.equal(noticeClosed, 1, "opening the scenario start window closes the notice");
+await act(async () => { root.unmount(); });
+
+let scenarioClosed = 0;
+root = createRoot(container);
+await act(async () => { root.render(<InfoDialogWindow apiBaseUrl="http://test" content={scenarioWindow.params.extra} onClose={() => { scenarioClosed++; }} />); });
+await settle();
+assert.equal(container.querySelector(".info-dialog-heading")?.textContent, "My scenario");
 assert.equal(container.querySelector(".info-dialog-text")?.textContent, "説明", "author text resolves in the display language");
 const startCityName = container.querySelector<HTMLInputElement>("#start-settings-city-name")!;
 assert.equal(startCityName.value, "港町", "the start settings begin with the loaded city's values");
@@ -770,7 +787,7 @@ await settle();
 assert.deepEqual(saveRequests.slice(requestsBeforeStart).map(request => [request.method, JSON.parse(String(request.body))]),
   [["PATCH", { name: "新しい町", simulation_days: 7 }]]);
 assert.ok(state.emitted.includes("city:renamed"), "the HUD learns the new name immediately");
-assert.equal(introClosed, 1, "the last page's button closes the window");
+assert.equal(scenarioClosed, 1, "Start closes the scenario start window");
 saveRequests.length = 0;
 await act(async () => { root.unmount(); });
 

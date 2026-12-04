@@ -424,7 +424,7 @@ fn close_registered_window(
 /// When loading a scenario, only settings not locked by the author may override scenario values (the core
 /// rejects different values for locked settings with 422). City name and simulation days are chosen after the
 /// city appears, in the scenario start window.
-/// `intro_dialog` is the content of the scenario start window opened once the city appears.
+/// `intro_dialog` は都市の表示後に開く試験版の案内の内容。
 #[tauri::command]
 async fn create_session(
     app: tauri::AppHandle,
@@ -1273,7 +1273,7 @@ fn show_game_controls(app: &tauri::AppHandle, state: &SharedState) {
     let intro_dialog = state.lock().intro_dialog.take();
     if let Some(extra) = intro_dialog {
         let payload = messages::OpenWindowPayload {
-            window_type: "scenario_start".into(),
+            window_type: "info_dialog".into(),
             entity: None,
             params: Some(messages::OpenWindowParams { preferred_position: None, extra: Some(extra) }),
         };

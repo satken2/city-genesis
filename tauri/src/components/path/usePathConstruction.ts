@@ -62,7 +62,6 @@ import {
   IPC_EVENT_EDIT_PATH_UPDATE_SHAPE,
 } from "../../utils/ipc";
 import { describeJunctionLabels, describeMaxSpanViolations, describePathValidation, pathValidationShapeKey, type PathValidationResult } from "./pathValidation";
-import { isConstructionAffordable } from "../../utils/constructionFunding";
 import { fetchApi } from "../../utils/api";
 import { allowsPathBody, GUIDE_QUERY, observe, snapshot } from "../../tutorial/bus";
 import { useGuideSnapshot } from "../../tutorial/TutorialLayer";
@@ -1326,20 +1325,6 @@ export function usePathConstruction(
     return () => controller.abort();
   }, [apiBaseUrl, selectedVariant, constructionBody]);
 
-  const alignmentOk = displayAlignment == null || (!displayAlignment.curveViolated && !displayAlignment.gradeViolated);
-  // 確定ボタンを塞ぐ検証・線形・資金エラーの識別キー。同一形状で検証と費用の応答が前後しても二重再生しない。
-  const hasPlacementError = nodes.length >= 2 && (
-    maxSpanViolations.length > 0
-    || (shapePhase === "editing" && (
-      currentLayout?.error !== undefined
-      || currentLayout?.paths?.length === 0
-      || (validation?.key === validationKey && (validation.error !== undefined || validation.result?.is_valid === false))
-      || !alignmentOk
-      || (estimatedCost !== null && !isConstructionAffordable(estimatedCost, availableFunds))
-    ))
-  );
-  const validationErrorToken = hasPlacementError ? (shapeRevision || validationKey) : null;
-
   return {
     selectedVariant,
     height,
@@ -1402,8 +1387,7 @@ export function usePathConstruction(
     isCostLoading,
     pathLength,
     // Alignment.
-    alignmentOk,
-    validationErrorToken,
+    alignmentOk: displayAlignment == null || (!displayAlignment.curveViolated && !displayAlignment.gradeViolated),
     // Selection/placement.
     selectVariant,
     deselectVariant,

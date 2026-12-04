@@ -580,7 +580,7 @@
     "actions": []
   },
   "scenario_start": {
-    "title": "お知らせ",
+    "title": "開始設定",
     "width": 1040,
     "height": 620,
     "resizable": false,

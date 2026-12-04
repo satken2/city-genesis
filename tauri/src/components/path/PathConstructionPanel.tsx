@@ -221,15 +221,6 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId }: PathC
     }
   }, []);
 
-  const lastErrorTokenRef = useRef<string | null>(null);
-  useEffect(() => {
-    const token = pathConstruction.validationErrorToken;
-    if (token !== null && token !== lastErrorTokenRef.current) {
-      playSound(errorBeepSound);
-    }
-    lastErrorTokenRef.current = token;
-  }, [pathConstruction.validationErrorToken]);
-
   /** Select a variant card. While the tutorial specifies a variant to place, prevent selecting any other. */
   const handleVariantSelect = useCallback((variantId: number) => {
     if (!tutorialVariantAllowed(variantId)) return;

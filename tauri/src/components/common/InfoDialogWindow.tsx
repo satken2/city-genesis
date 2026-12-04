@@ -5,6 +5,8 @@
  * right; the last page's button (`buttonKey`) closes the window. The title bar's close button closes it on any page;
  * openers that wait for dismissal watch its hidden notification.
  *
+ * 試験版の案内から「次へ」を押すと、紹介と設定を並べられる横長のシナリオ開始ウィンドウを開く。
+ *
  * Page kinds:
  * - text: image above; heading, subheading, and explanation below. Text is passed as translation keys so it follows
  *   the display language (development notice, tutorial introduction).
@@ -15,8 +17,10 @@
  */
 
 import { useState } from "react";
+import { invoke } from "@tauri-apps/api/core";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { useTranslation } from "react-i18next";
+import { describeError } from "../../utils/errors";
 import { resolveLocalizedText } from "../../utils/locale";
 import { scenarioDisplayTitle, type ScenarioEntry } from "../../utils/saves";
 import { ScenarioThumbnail } from "./ScenarioThumbnail";
@@ -45,6 +49,7 @@ export type InfoDialogContent = {
   pages: InfoDialogPage[];
   /** Label of the last page's button */
   buttonKey: string;
+  nextScenario?: ScenarioIntro;
 };
 
 type InfoDialogWindowProps = {
@@ -56,10 +61,32 @@ type InfoDialogWindowProps = {
 export function InfoDialogWindow({ apiBaseUrl, content, onClose }: InfoDialogWindowProps) {
   const { t } = useTranslation();
   const [index, setIndex] = useState(0);
+  const [openingScenario, setOpeningScenario] = useState(false);
+  const [error, setError] = useState("");
   const page = content.pages[index];
   const last = index === content.pages.length - 1;
   const buttonLabel = t(last ? content.buttonKey : "common.next");
-  const done = last ? onClose : () => setIndex(index + 1);
+  const done = last ? finish : () => setIndex(index + 1);
+
+  async function finish() {
+    if (content.nextScenario) {
+      const scenarioContent: InfoDialogContent = {
+        titleKey: "scenarios.startSettings",
+        pages: [{ kind: "scenario_start", scenario: content.nextScenario }],
+        buttonKey: "newGame.startButton",
+      };
+      setOpeningScenario(true);
+      setError("");
+      try {
+        await invoke("open_registered_window", { windowType: "scenario_start", params: { extra: scenarioContent } });
+      } catch (cause) {
+        setError(describeError(cause, t));
+        setOpeningScenario(false);
+        return;
+      }
+    }
+    onClose();
+  }
 
   return (
     <div className="info-dialog">
@@ -75,7 +102,8 @@ export function InfoDialogWindow({ apiBaseUrl, content, onClose }: InfoDialogWin
       ) : (
         <>
           <TextPageView page={page} />
-          <button className="info-dialog-button" type="button" onClick={done}>
+          {error && <p className="info-dialog-error" role="alert">{error}</p>}
+          <button className="info-dialog-button" type="button" disabled={openingScenario} onClick={done}>
             {buttonLabel}
           </button>
         </>

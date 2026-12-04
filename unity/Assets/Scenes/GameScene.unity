@@ -1297,6 +1297,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4b46837be49e1f4690df987d81fa840, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  FollowTerrain: -1
 --- !u!114 &492978768
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1663,9 +1664,9 @@ RectTransform:
   - {fileID: 1091293248}
   m_Father: {fileID: 1332526237}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -13}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 12}
   m_SizeDelta: {x: 500, y: 25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &704384959

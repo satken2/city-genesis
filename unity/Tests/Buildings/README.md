@@ -11,9 +11,10 @@
 - `./run-gas-station.ps1`: ガソリンスタンドを、最小の区画から大きな区画まで、ゆるい起伏と傾斜のある土地に組み立て、設備と小物が区画に収まること、給油場の区画が隙間なくつながること、区画が狭くなるにつれて売店が事務所・給油場だけへ変わること、配置の敷地が底面の正面の面する区画の辺から始まることを、実FBXと URP の描画で確かめる。生成時間も `result.txt` に出す。合格すると、配置 JSON を隣の `genesis-gallery` リポジトリの `pipeline/layouts` へ写す。
 - `./run-roadside-store.ps1`: ロードサイド店を、コアの奥寄せの底面と土地区画の組(最小の区画・角地・不整形・傾斜地など)に、躯体と駐車場を合わせて組み立て、駐車場の敷地が接道辺から始まること、小物が区画に収まり建物に重ならないこと、どの区画にも駐車枠が引かれること、停まっている車が稼働率 0 で消え 1 で全部出ることを、実FBXと URP の描画で確かめる。部品は本編と同じく重みの表とミラープレハブ経由で引く。生成時間も `result.txt` に出す。
 - `./run-farm-ground.ps1`: 畑・ビニールハウス・穀物農場を傾斜地に組み立て、地面パネルとタイルの土が同じ土のテクスチャを同じ縮尺で使い、平均色が元の単色の材質と一致することを、実FBXと URP の描画で確かめる。
+- `./run-retaining-wall.ps1`: コアの整地の規則で整地した斜面(1m と 2m の地形の格子)に擁壁を立て、ひな壇・格子に斜めの辺・接道のない区画・凹や鋭角の角・大きな区画で面が平らに立つことと、地形が面から透ける割合を、本番の材質と URP の描画で確かめる。平地には立たないことも確かめる。
 
 `run-generation.ps1` は `-OutputName baseline` で変更前の生成結果を保存し、変更後に `-BaselineDirectory <baseline の絶対パス>` を付けて実行すると生成メッシュの差を検査する。
 
 PowerShell 7・Unity Editor・dotnet と、Unity が生成した `unity/Assembly-CSharp.csproj` が要る。Unity の場所は csproj から求め、`-UnityExe` で指定もできる。
 
-結果は `unity/Temp/` の `BuildingCornerQA`・`BuildingGenerationQA/<OutputName>`(既定は `current`)・`ConstructionCraneQA`・`OpenSpaceQA`・`CollapsedDebrisQA`・`MineYardQA`・`GasStationQA`・`RoadsideStoreQA`・`FarmGroundQA` に出る(どれも `result.txt`・`qa.log`。生成は `timings.csv`、オープンスペースは PNG の見本と配置 JSON と、運動公園と公園の生成時間を比べた `timings.csv`、倒壊・鉱山の前庭・ガソリンスタンド・ロードサイド店・農地は `Captures` に PNG も出す)。`run-open-space.ps1` は合格すると、配置 JSON を隣の `genesis-gallery` リポジトリの `pipeline/layouts` へ写し、本編に無い a3001〜a3004・a3008 のミラープレハブと meta を本編の `Assets` へ写す。
+結果は `unity/Temp/` の `BuildingCornerQA`・`BuildingGenerationQA/<OutputName>`(既定は `current`)・`ConstructionCraneQA`・`OpenSpaceQA`・`CollapsedDebrisQA`・`MineYardQA`・`GasStationQA`・`RoadsideStoreQA`・`FarmGroundQA`・`RetainingWallQA` に出る(どれも `result.txt`・`qa.log`。生成は `timings.csv`、オープンスペースは PNG の見本と配置 JSON と、運動公園と公園の生成時間を比べた `timings.csv`、倒壊・鉱山の前庭・ガソリンスタンド・ロードサイド店・農地・擁壁は `Captures` に PNG も出す)。`run-open-space.ps1` は合格すると、配置 JSON を隣の `genesis-gallery` リポジトリの `pipeline/layouts` へ写し、本編に無い a3001〜a3004・a3008 のミラープレハブと meta を本編の `Assets` へ写す。

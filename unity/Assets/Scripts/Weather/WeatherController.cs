@@ -36,7 +36,7 @@ public sealed class WeatherController : MonoBehaviour
     private bool editing, dueSent;
     private bool publishedRunning;
     private float publishedRemaining = -1f, publishedAt;
-    private string presentationId;
+    private string presentationId, climateReadPresentationId;
     private int blackFrame = -1;
     private CanvasGroup fadeOverlay;
     private float retryAt, dwellLeft, probeAt, cookieAt;
@@ -240,7 +240,7 @@ public sealed class WeatherController : MonoBehaviour
 
     private void ResetPresentation()
     {
-        presentationId = null;
+        presentationId = climateReadPresentationId = null;
         awaitingDawn = darkenedSent = false;
         blackFrame = -1;
         Clock.StartMorning();
@@ -275,9 +275,14 @@ public sealed class WeatherController : MonoBehaviour
             Clock.AbortExecution();
             return;
         }
-        presentationId = null;
+        bool climateReady = climateReadPresentationId == presentationId && query == null && !pending;
+        presentationId = climateReadPresentationId = null;
+        if (climateReady)
+        {
+            Clock.RequestDawn();
+            return;
+        }
         awaitingDawn = true;
-        // 新しい月の出現割合を取得してから日の出へ進む。
         RequestCity();
     }
 
@@ -285,12 +290,15 @@ public sealed class WeatherController : MonoBehaviour
     {
         // Serialize concurrent requests, retaining reloads received during a fetch as the next request.
         pending = false;
+        // 新しい日付を保証できるのは、エポックの計算完了を知らせる日没要求以降に始めた取得だけ。
+        string requestedPresentationId = presentationId;
         bool received = false;
         yield return ApiClient.Get<CityResponse>("/city/", response =>
         {
             if (response?.city?.epoch == null) return;
             received = true;
             ApplyCity(response.city);
+            climateReadPresentationId = requestedPresentationId;
         }, _ => { });
         query = null;
         if (!received) { pending = true; retryAt = Time.unscaledTime + 5f; }
