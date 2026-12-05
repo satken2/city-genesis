@@ -1,5 +1,6 @@
 {
   "building": {
+    "info": "Στοιχεία κτιρίου",
     "floorConfiguration": "Σύνθεση ορόφων",
     "parking": "Στάθμευση",
     "type": "Τύπος κτιρίου",

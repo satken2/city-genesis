@@ -24,6 +24,7 @@
     }
   },
   "demand": {
+    "title": "Informace o poptávce",
     "product": "Zboží",
     "demandAmount": "Poptávka",
     "receivedAmount": "Získáno",

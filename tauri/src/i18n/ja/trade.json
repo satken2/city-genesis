@@ -24,6 +24,7 @@
     }
   },
   "demand": {
+    "title": "需要情報",
     "product": "商品",
     "demandAmount": "需要量",
     "receivedAmount": "獲得量",

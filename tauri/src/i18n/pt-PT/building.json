@@ -1,5 +1,6 @@
 {
   "building": {
+    "info": "Informações do edifício",
     "floorConfiguration": "Composição dos pisos",
     "parking": "Estacionamento",
     "type": "Tipo de edifício",

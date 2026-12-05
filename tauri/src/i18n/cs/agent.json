@@ -36,6 +36,8 @@
     "building": "Budova",
     "rent": "Nájemné",
     "floorOccupancy": "Obsazená plocha",
+    "capacity": "Kapacita",
+    "occupied": "Obsazeno",
     "tenants": "Nájemci",
     "guests": "Ubytovaní hosté",
     "tabBasicInfo": "Základní informace",

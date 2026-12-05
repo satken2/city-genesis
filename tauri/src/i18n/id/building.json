@@ -1,5 +1,6 @@
 {
   "building": {
+    "info": "Info bangunan",
     "floorConfiguration": "Susunan lantai",
     "parking": "Parkir",
     "type": "Tipe bangunan",

@@ -1,5 +1,6 @@
 {
   "building": {
+    "info": "Informace o budově",
     "floorConfiguration": "Skladba podlaží",
     "parking": "Parkování",
     "type": "Typ budovy",

@@ -24,6 +24,7 @@
     }
   },
   "demand": {
+    "title": "Търсене",
     "product": "Продукт",
     "demandAmount": "Търсене",
     "receivedAmount": "Получено",

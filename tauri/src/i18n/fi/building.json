@@ -1,5 +1,6 @@
 {
   "building": {
+    "info": "Rakennustiedot",
     "floorConfiguration": "Kerrosjakauma",
     "parking": "Pysäköinti",
     "type": "Rakennustyyppi",

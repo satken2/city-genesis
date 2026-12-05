@@ -36,6 +36,8 @@
     "building": "Здание",
     "rent": "Арендная плата",
     "floorOccupancy": "Занимаемая площадь этажей",
+    "capacity": "Вместимость",
+    "occupied": "Занято",
     "tenants": "Арендаторы",
     "guests": "Постояльцы",
     "tabBasicInfo": "Основное",

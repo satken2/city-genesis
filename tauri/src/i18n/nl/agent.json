@@ -36,6 +36,8 @@
     "building": "Gebouw",
     "rent": "Huur",
     "floorOccupancy": "Vloerbezetting",
+    "capacity": "Capaciteit",
+    "occupied": "Bezet",
     "tenants": "Huurders",
     "guests": "Gasten",
     "tabBasicInfo": "Basisgegevens",

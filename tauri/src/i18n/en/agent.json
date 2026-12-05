@@ -36,6 +36,8 @@
     "building": "Building",
     "rent": "Rent",
     "floorOccupancy": "Floor Occupancy",
+    "capacity": "Capacity",
+    "occupied": "Occupied",
     "tenants": "Tenants",
     "guests": "Guests",
     "tabBasicInfo": "Basic Info",

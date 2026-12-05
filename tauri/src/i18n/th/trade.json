@@ -24,6 +24,7 @@
     }
   },
   "demand": {
+    "title": "ข้อมูลอุปสงค์",
     "product": "สินค้า",
     "demandAmount": "ปริมาณอุปสงค์",
     "receivedAmount": "ปริมาณที่ได้รับ",

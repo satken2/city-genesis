@@ -36,6 +36,8 @@
     "building": "Сграда",
     "rent": "Наем",
     "floorOccupancy": "Заета площ",
+    "capacity": "Капацитет",
+    "occupied": "Заето",
     "tenants": "Наематели",
     "guests": "Гости",
     "tabBasicInfo": "Основна информация",

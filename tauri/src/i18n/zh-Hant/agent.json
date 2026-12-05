@@ -36,6 +36,8 @@
     "building": "進駐建築",
     "rent": "房租",
     "floorOccupancy": "樓地板占用量",
+    "capacity": "容量",
+    "occupied": "占用量",
     "tenants": "進駐租戶",
     "guests": "住客",
     "tabBasicInfo": "基本資訊",

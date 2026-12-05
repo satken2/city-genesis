@@ -36,6 +36,8 @@
     "building": "Gebäude",
     "rent": "Miete",
     "floorOccupancy": "Belegte Geschossfläche",
+    "capacity": "Kapazität",
+    "occupied": "Belegt",
     "tenants": "Mieter",
     "guests": "Übernachtungsgäste",
     "tabBasicInfo": "Grunddaten",

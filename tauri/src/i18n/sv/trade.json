@@ -24,6 +24,7 @@
     }
   },
   "demand": {
+    "title": "Efterfrågan",
     "product": "Produkt",
     "demandAmount": "Efterfrågan",
     "receivedAmount": "Erhållen mängd",

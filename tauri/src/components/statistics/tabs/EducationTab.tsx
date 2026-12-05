@@ -139,13 +139,13 @@ export function EducationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
   };
 
   if (loading) {
-    return <div className="stats-tab-loading">{t("statistics.loading", "読み込み中...")}</div>;
+    return <div className="stats-tab-loading">{t("common.loading")}</div>;
   }
 
   if (error || !currentScope) {
     return (
       <div className="stats-tab-error">
-        {t("statistics.error", "データの取得に失敗しました。")}
+        {t("common.fetchError")}
       </div>
     );
   }
@@ -249,7 +249,7 @@ export function EducationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                     </button>
                   </td>
                   <td className="edu-schools-table__cell edu-schools-table__cell--muted">
-                    {school.zone_name || `地区#${school.zone_id}`}
+                    {school.zone_name || t("zone.titleWithId", { id: school.zone_id })}
                   </td>
                   <td className="edu-schools-table__cell edu-schools-table__cell--meter">
                     <UsageMeter usage_ratio={school.utilization_rate} />
@@ -286,7 +286,7 @@ export function EducationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               .filter((s) => s.zone_id !== null)
               .map((s) => (
                 <option key={s.zone_id} value={String(s.zone_id)}>
-                  {s.name || `${t("statistics.zone", "地区")} ${s.zone_id}`}
+                  {s.name || t("zone.titleWithId", { id: s.zone_id })}
                 </option>
               ))}
           </select>
@@ -337,7 +337,9 @@ export function EducationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                         style={{ backgroundColor: d.color }}
                       />
                       <span className="edu-legend__label">{d.name}</span>
-                      <span className="edu-legend__value">{d.value}人</span>
+                      <span className="edu-legend__value">
+                        {d.value} {t("statistics.people")}
+                      </span>
                     </div>
                   ))}
                 </div>

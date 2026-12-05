@@ -1,5 +1,6 @@
 {
   "building": {
+    "info": "건물 정보",
     "floorConfiguration": "층 구성",
     "parking": "주차",
     "type": "건물 타입",

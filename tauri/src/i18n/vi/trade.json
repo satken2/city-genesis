@@ -24,6 +24,7 @@
     }
   },
   "demand": {
+    "title": "Thông tin nhu cầu",
     "product": "Hàng hóa",
     "demandAmount": "Lượng cầu",
     "receivedAmount": "Lượng nhận được",

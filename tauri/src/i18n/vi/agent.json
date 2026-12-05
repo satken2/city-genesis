@@ -36,6 +36,8 @@
     "building": "Tòa nhà đang ở",
     "rent": "Tiền thuê",
     "floorOccupancy": "Diện tích sàn sử dụng",
+    "capacity": "Sức chứa",
+    "occupied": "Đã sử dụng",
     "tenants": "Đơn vị thuê",
     "guests": "Khách lưu trú",
     "tabBasicInfo": "Thông tin cơ bản",

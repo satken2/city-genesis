@@ -36,6 +36,8 @@
     "building": "Rakennus",
     "rent": "Vuokra",
     "floorOccupancy": "Käytetty lattiapinta-ala",
+    "capacity": "Kapasiteetti",
+    "occupied": "Käytössä",
     "tenants": "Vuokralaiset",
     "guests": "Majoittujat",
     "tabBasicInfo": "Perustiedot",

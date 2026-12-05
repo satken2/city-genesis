@@ -1,5 +1,6 @@
 {
   "building": {
+    "info": "Informații despre clădire",
     "floorConfiguration": "Structura etajelor",
     "parking": "Parcare",
     "type": "Tip clădire",

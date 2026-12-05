@@ -1,5 +1,6 @@
 {
   "building": {
+    "info": "ข้อมูลอาคาร",
     "floorConfiguration": "การจัดชั้น",
     "parking": "ที่จอดรถ",
     "type": "ประเภทอาคาร",

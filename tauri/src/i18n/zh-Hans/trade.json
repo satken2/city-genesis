@@ -24,6 +24,7 @@
     }
   },
   "demand": {
+    "title": "需求信息",
     "product": "商品",
     "demandAmount": "需求量",
     "receivedAmount": "获得量",

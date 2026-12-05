@@ -36,6 +36,8 @@
     "building": "Budynek",
     "rent": "Czynsz",
     "floorOccupancy": "Zajmowana powierzchnia",
+    "capacity": "Pojemność",
+    "occupied": "Zajęte",
     "tenants": "Najemcy",
     "guests": "Goście",
     "tabBasicInfo": "Informacje podstawowe",

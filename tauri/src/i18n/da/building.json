@@ -1,5 +1,6 @@
 {
   "building": {
+    "info": "Bygningsoplysninger",
     "floorConfiguration": "Etagefordeling",
     "parking": "Parkering",
     "type": "Bygningstype",

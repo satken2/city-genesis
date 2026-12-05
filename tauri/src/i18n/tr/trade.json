@@ -24,6 +24,7 @@
     }
   },
   "demand": {
+    "title": "Talep bilgileri",
     "product": "Ürün",
     "demandAmount": "Talep",
     "receivedAmount": "Edinilen",

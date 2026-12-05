@@ -24,6 +24,7 @@
     }
   },
   "demand": {
+    "title": "Informații despre cerere",
     "product": "Produs",
     "demandAmount": "Cerere",
     "receivedAmount": "Obținut",

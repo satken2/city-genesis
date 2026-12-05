@@ -1,5 +1,6 @@
 {
   "building": {
+    "info": "معلومات المبنى",
     "floorConfiguration": "تكوين الطوابق",
     "parking": "المواقف",
     "type": "نوع المبنى",

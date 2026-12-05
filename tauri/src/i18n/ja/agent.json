@@ -36,6 +36,8 @@
     "building": "入居建物",
     "rent": "家賃",
     "floorOccupancy": "フロア占有量",
+    "capacity": "キャパシティ",
+    "occupied": "占有量",
     "tenants": "入居テナント",
     "guests": "宿泊者",
     "tabBasicInfo": "基本情報",

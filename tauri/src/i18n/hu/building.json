@@ -1,5 +1,6 @@
 {
   "building": {
+    "info": "Épület adatai",
     "floorConfiguration": "Szintek kiosztása",
     "parking": "Parkolás",
     "type": "Épülettípus",

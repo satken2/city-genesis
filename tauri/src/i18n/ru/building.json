@@ -1,5 +1,6 @@
 {
   "building": {
+    "info": "Сведения о здании",
     "floorConfiguration": "Состав этажей",
     "parking": "Парковка",
     "type": "Тип здания",

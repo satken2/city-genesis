@@ -1,5 +1,6 @@
 {
   "building": {
+    "info": "Gebouwgegevens",
     "floorConfiguration": "Indeling verdiepingen",
     "parking": "Parkeren",
     "type": "Gebouwtype",

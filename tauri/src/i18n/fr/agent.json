@@ -36,6 +36,8 @@
     "building": "Bâtiment",
     "rent": "Loyer",
     "floorOccupancy": "Surface occupée",
+    "capacity": "Capacité",
+    "occupied": "Occupé",
     "tenants": "Occupants",
     "guests": "Clients hébergés",
     "tabBasicInfo": "Informations générales",

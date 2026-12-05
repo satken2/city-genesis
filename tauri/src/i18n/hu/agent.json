@@ -36,6 +36,8 @@
     "building": "Épület",
     "rent": "Bérleti díj",
     "floorOccupancy": "Elfoglalt alapterület",
+    "capacity": "Kapacitás",
+    "occupied": "Kihasznált",
     "tenants": "Bérlők",
     "guests": "Vendégek",
     "tabBasicInfo": "Alapadatok",

@@ -36,6 +36,8 @@
     "building": "Будівля",
     "rent": "Оренда",
     "floorOccupancy": "Зайнята площа",
+    "capacity": "Місткість",
+    "occupied": "Зайнято",
     "tenants": "Орендарі",
     "guests": "Гості",
     "tabBasicInfo": "Основне",

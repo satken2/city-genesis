@@ -36,6 +36,8 @@
     "building": "入驻建筑",
     "rent": "房租",
     "floorOccupancy": "楼面占用量",
+    "capacity": "容量",
+    "occupied": "占用量",
     "tenants": "入驻租户",
     "guests": "住客",
     "tabBasicInfo": "基本信息",

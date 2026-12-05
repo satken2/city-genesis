@@ -161,7 +161,7 @@ export function EmploymentTab({ apiBaseUrl }: { apiBaseUrl: string }) {
   if (loading) {
     return (
       <div className="stats-tab-loading">
-        {t("statistics.loading", "読み込み中...")}
+        {t("common.loading")}
       </div>
     );
   }
@@ -169,7 +169,7 @@ export function EmploymentTab({ apiBaseUrl }: { apiBaseUrl: string }) {
   if (error || !currentScope) {
     return (
       <div className="stats-tab-error">
-        {t("statistics.error", "データの取得に失敗しました。")}
+        {t("common.fetchError")}
       </div>
     );
   }
@@ -207,7 +207,7 @@ export function EmploymentTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               .filter((s) => s.zone_id !== null)
               .map((s) => (
                 <option key={s.zone_id} value={String(s.zone_id)}>
-                  {s.name || `${t("statistics.zone", "地区")} ${s.zone_id}`}
+                  {s.name || t("zone.titleWithId", { id: s.zone_id })}
                 </option>
               ))}
           </select>
@@ -227,7 +227,7 @@ export function EmploymentTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               <KpiCard
                 label={t("statistics.employment.employmentRate", "就業率")}
                 value={formatRate(summary.employment_rate)}
-                sub={`${summary.employed.toLocaleString()} / ${summary.labor_force.toLocaleString()} 人`}
+                sub={`${summary.employed.toLocaleString()} / ${summary.labor_force.toLocaleString()} ${t("statistics.people")}`}
                 color={getFillColor(summary.employment_rate)}
               />
               <KpiCard
@@ -250,8 +250,7 @@ export function EmploymentTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                 className="emp-unemployed-value"
                 style={{ color: summary.unemployed > 0 ? COLOR_FILL_WARN : COLOR_FILL_OK }}
               >
-                {summary.unemployed.toLocaleString()}
-                {t("statistics.people", " 人")}
+                {summary.unemployed.toLocaleString()} {t("statistics.people")}
               </span>
             </div>
           </div>
@@ -282,7 +281,7 @@ export function EmploymentTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                     />
                     <Tooltip
                       contentStyle={TOOLTIP_STYLE}
-                      labelFormatter={(label) => `Epoch ${label}`}
+                      labelFormatter={(label) => `${t("statistics.epochLabel")} ${label}`}
                       formatter={(value: any) =>
                         `${(Number(value) * 100).toFixed(1)}%`
                       }
@@ -348,7 +347,7 @@ export function EmploymentTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                     <div className="emp-skill-row__nums">
                       {sd.total_quota > 0
                         ? `${sd.total_labor.toFixed(0)}/${sd.total_quota.toFixed(0)}`
-                        : "需要なし"}
+                        : t("statistics.employment.noDemand")}
                     </div>
                   </div>
                 );

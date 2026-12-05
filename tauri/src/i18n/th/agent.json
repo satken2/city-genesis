@@ -36,6 +36,8 @@
     "building": "อาคารที่เช่าอยู่",
     "rent": "ค่าเช่า",
     "floorOccupancy": "พื้นที่ชั้นที่ใช้",
+    "capacity": "ความจุ",
+    "occupied": "พื้นที่ที่ใช้",
     "tenants": "ผู้เช่า",
     "guests": "ผู้เข้าพัก",
     "tabBasicInfo": "ข้อมูลพื้นฐาน",

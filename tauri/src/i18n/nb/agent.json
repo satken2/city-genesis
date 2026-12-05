@@ -36,6 +36,8 @@
     "building": "Bygning",
     "rent": "Husleie",
     "floorOccupancy": "Gulvareal i bruk",
+    "capacity": "Kapasitet",
+    "occupied": "I bruk",
     "tenants": "Leietakere",
     "guests": "Gjester",
     "tabBasicInfo": "Grunninfo",

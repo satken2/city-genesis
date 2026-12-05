@@ -1,5 +1,6 @@
 {
   "building": {
+    "info": "Bina bilgileri",
     "floorConfiguration": "Kat düzeni",
     "parking": "Otopark",
     "type": "Bina türü",

@@ -36,6 +36,8 @@
     "building": "Bygning",
     "rent": "Husleje",
     "floorOccupancy": "Optaget etageareal",
+    "capacity": "Kapacitet",
+    "occupied": "Optaget",
     "tenants": "Lejere",
     "guests": "Gæster",
     "tabBasicInfo": "Grundoplysninger",

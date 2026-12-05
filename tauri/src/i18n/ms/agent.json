@@ -36,6 +36,8 @@
     "building": "Bangunan didiami",
     "rent": "Sewa",
     "floorOccupancy": "Ruang lantai digunakan",
+    "capacity": "Kapasiti",
+    "occupied": "Diduduki",
     "tenants": "Penyewa",
     "guests": "Tetamu",
     "tabBasicInfo": "Maklumat asas",

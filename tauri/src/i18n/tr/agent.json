@@ -36,6 +36,8 @@
     "building": "Bulunduğu bina",
     "rent": "Kira",
     "floorOccupancy": "Kullanılan kat alanı",
+    "capacity": "Kapasite",
+    "occupied": "Dolu alan",
     "tenants": "Kiracılar",
     "guests": "Konuklar",
     "tabBasicInfo": "Temel bilgiler",

@@ -24,6 +24,7 @@
     }
   },
   "demand": {
+    "title": "Etterspørsel",
     "product": "Vare",
     "demandAmount": "Etterspørsel",
     "receivedAmount": "Anskaffet",

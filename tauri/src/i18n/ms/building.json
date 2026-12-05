@@ -1,5 +1,6 @@
 {
   "building": {
+    "info": "Maklumat bangunan",
     "floorConfiguration": "Susunan tingkat",
     "parking": "Tempat letak kereta",
     "type": "Jenis bangunan",

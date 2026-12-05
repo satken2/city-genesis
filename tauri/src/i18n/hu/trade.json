@@ -24,6 +24,7 @@
     }
   },
   "demand": {
+    "title": "Keresleti adatok",
     "product": "Termék",
     "demandAmount": "Kereslet",
     "receivedAmount": "Megszerzett",

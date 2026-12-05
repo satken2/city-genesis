@@ -36,6 +36,8 @@
     "building": "입주 건물",
     "rent": "임대료",
     "floorOccupancy": "층 점유량",
+    "capacity": "용량",
+    "occupied": "점유량",
     "tenants": "입주 테넌트",
     "guests": "숙박객",
     "tabBasicInfo": "기본 정보",

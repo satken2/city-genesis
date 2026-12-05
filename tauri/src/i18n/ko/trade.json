@@ -24,6 +24,7 @@
     }
   },
   "demand": {
+    "title": "수요 정보",
     "product": "상품",
     "demandAmount": "수요량",
     "receivedAmount": "획득량",

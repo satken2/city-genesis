@@ -36,6 +36,8 @@
     "building": "Clădire",
     "rent": "Chirie",
     "floorOccupancy": "Suprafață ocupată",
+    "capacity": "Capacitate",
+    "occupied": "Ocupat",
     "tenants": "Chiriași",
     "guests": "Oaspeți cazați",
     "tabBasicInfo": "Informații de bază",

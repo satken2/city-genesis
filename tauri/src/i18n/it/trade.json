@@ -24,6 +24,7 @@
     }
   },
   "demand": {
+    "title": "Informazioni sulla domanda",
     "product": "Prodotto",
     "demandAmount": "Domanda",
     "receivedAmount": "Ottenuto",

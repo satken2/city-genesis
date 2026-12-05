@@ -24,6 +24,7 @@
     }
   },
   "demand": {
+    "title": "Сведения о спросе",
     "product": "Товар",
     "demandAmount": "Спрос",
     "receivedAmount": "Получено",

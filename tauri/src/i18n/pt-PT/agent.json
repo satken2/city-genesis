@@ -36,6 +36,8 @@
     "building": "Edifício ocupado",
     "rent": "Renda",
     "floorOccupancy": "Área ocupada",
+    "capacity": "Capacidade",
+    "occupied": "Ocupado",
     "tenants": "Inquilinos",
     "guests": "Hóspedes",
     "tabBasicInfo": "Informações gerais",

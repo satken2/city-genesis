@@ -36,6 +36,8 @@
     "building": "Byggnad",
     "rent": "Hyra",
     "floorOccupancy": "Upptagen våningsyta",
+    "capacity": "Kapacitet",
+    "occupied": "Upptaget",
     "tenants": "Hyresgäster",
     "guests": "Gäster",
     "tabBasicInfo": "Grundinfo",

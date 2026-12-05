@@ -1,5 +1,6 @@
 {
   "building": {
+    "info": "Thông tin tòa nhà",
     "floorConfiguration": "Cơ cấu tầng",
     "parking": "Đỗ xe",
     "type": "Loại tòa nhà",

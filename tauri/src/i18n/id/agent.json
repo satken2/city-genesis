@@ -36,6 +36,8 @@
     "building": "Bangunan yang ditempati",
     "rent": "Sewa",
     "floorOccupancy": "Luas lantai yang ditempati",
+    "capacity": "Kapasitas",
+    "occupied": "Terisi",
     "tenants": "Penyewa",
     "guests": "Tamu menginap",
     "tabBasicInfo": "Info dasar",

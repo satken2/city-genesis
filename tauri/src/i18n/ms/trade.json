@@ -24,6 +24,7 @@
     }
   },
   "demand": {
+    "title": "Maklumat permintaan",
     "product": "Barangan",
     "demandAmount": "Permintaan",
     "receivedAmount": "Diperoleh",
