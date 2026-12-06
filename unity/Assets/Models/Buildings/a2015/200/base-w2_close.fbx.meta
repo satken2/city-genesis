@@ -3,7 +3,12 @@ guid: 87d046930305f9c46b1343ad240a7207
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_WHITE_WALL_RIB
+    second: {fileID: 2100000, guid: 36434f9041b550bbfe7eb6dfbb15372f, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

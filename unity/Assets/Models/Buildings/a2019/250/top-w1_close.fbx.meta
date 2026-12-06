@@ -3,7 +3,12 @@ guid: dc6795feeea24eda899e9c282d5f6d52
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SLOT_COLOR1_BOND
+    second: {fileID: 2100000, guid: 1cdff640a6683e322c64e5d1e311870e, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

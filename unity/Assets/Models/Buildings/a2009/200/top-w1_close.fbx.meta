@@ -3,7 +3,12 @@ guid: 66c0ac3d772aed8498719f19d0179c36
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_BROWN_WALL_BOND
+    second: {fileID: 2100000, guid: acd74aecca61d51ce6e6829c11bd6cc3, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -3,7 +3,12 @@ guid: c5a7feb6a2ef81d4682554442084d1a1
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_DARK_METAL_GRID
+    second: {fileID: 2100000, guid: fe73ae3c594a35a7fec8a70e9897d395, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

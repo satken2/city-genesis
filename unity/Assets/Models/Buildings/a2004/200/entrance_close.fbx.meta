@@ -3,7 +3,12 @@ guid: cfcc93c7d8194a3aa6f5fcaffbcf5385
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_GREY_LAP
+    second: {fileID: 2100000, guid: 5759fea4b8f1ec74149b2a4a6b140e0e, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

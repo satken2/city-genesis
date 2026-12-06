@@ -3,7 +3,12 @@ guid: 4a071434938d472449d987b826f73653
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_CHARRED_TIMBER_RIB
+    second: {fileID: 2100000, guid: efa6e0a5a1093ab940f4daa7075a5a0f, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -3,7 +3,12 @@ guid: c93c9798a2c8446e9dde517bde486ad8
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_METAL_PANEL_LAP
+    second: {fileID: 2100000, guid: fe2f3745efe71dbafb861902798daa34, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -3,7 +3,12 @@ guid: 745758d676624444e8f73ed3a8a43e1a
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_WHITE_WALL_LAP
+    second: {fileID: 2100000, guid: dee1ec6b8e694d0dbcdbe5314dca380b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

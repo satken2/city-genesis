@@ -3,7 +3,12 @@ guid: 755e0f3dc74f1f8408a269b3f3bb9f3e
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_WOOD_LINE
+    second: {fileID: 2100000, guid: fdaeb7c1055acb0ab2b020a30de9ff81, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

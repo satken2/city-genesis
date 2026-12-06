@@ -3,7 +3,12 @@ guid: 69715d6f9ea64ba995d4b830a309176b
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_GREEN_ROOF_LAP
+    second: {fileID: 2100000, guid: 47d67357e80221e942665c1f1e63b37e, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

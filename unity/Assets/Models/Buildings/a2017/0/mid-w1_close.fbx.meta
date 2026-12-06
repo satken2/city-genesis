@@ -3,7 +3,12 @@ guid: 3592647dd806985429eb9703b9f4b2d6
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_CONCRETE_BOND
+    second: {fileID: 2100000, guid: b836f5b3e53252ca88e7462368b939c9, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
