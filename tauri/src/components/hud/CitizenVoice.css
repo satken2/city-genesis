@@ -11,6 +11,8 @@
   margin-inline-start: auto;
   padding: 0.6rem;
   overflow: hidden;
+  border-radius: 0;
+  background: #000;
 }
 
 .citizen-voice-card {
@@ -88,7 +90,7 @@
   flex: none;
   width: 9rem;
   height: 9rem;
-  border-radius: 8px;
+  border-radius: 0;
   background: rgba(255, 255, 255, 0.06);
 }
 
@@ -145,7 +147,7 @@
   height: 40px;
   padding: 2px;
   transform: translateY(-50%);
-  background: rgba(10, 16, 26, 0.55);
+  border-radius: 0;
   color: var(--flat-text);
 }
 
