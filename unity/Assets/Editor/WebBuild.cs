@@ -28,6 +28,8 @@ public static class WebBuild
         PlayerSettings.WebGL.decompressionFallback = true;
         PlayerSettings.WebGL.nameFilesAsHashes = false;
         PlayerSettings.WebGL.maximumMemorySize = 4096;
+        // WebGPU 対応ブラウザはいずれも WebAssembly 2023 対応のため、SIMD・ネイティブ例外・Bulk Memory・BigInt を有効化する。
+        PlayerSettings.WebGL.wasm2023 = true;
 
         TerrainBuildShaders.EnsureIncluded();
 

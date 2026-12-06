@@ -63,6 +63,10 @@ public sealed class InstancedPartRenderer : MonoBehaviour
     }
 
     private static InstancedPartRenderer instance;
+    public static int SubmittedBatchCount { get; private set; }
+    public static int SubmittedInstanceCount { get; private set; }
+    public static int RebuiltGroupCount { get; private set; }
+    public static int GroupCount => instance != null ? instance.groups.Count : 0;
     private static readonly Dictionary<(string, bool), Model> models = new Dictionary<(string, bool), Model>();
     private readonly Dictionary<Vector2Int, Group> groups = new Dictionary<Vector2Int, Group>();
     private readonly Dictionary<(PropRenderModel, DrawLod, bool), List<Matrix4x4>> placements = new Dictionary<(PropRenderModel, DrawLod, bool), List<Matrix4x4>>();
@@ -264,9 +268,13 @@ public sealed class InstancedPartRenderer : MonoBehaviour
 
     private void LateUpdate()
     {
+        SubmittedBatchCount = 0;
+        SubmittedInstanceCount = 0;
+        RebuiltGroupCount = 0;
         var cam = Camera.main;
         if (cam == null) return;
-        foreach (var entry in groups) if (entry.Value.dirty) Rebuild(entry.Key, entry.Value);
+        foreach (var entry in groups)
+            if (entry.Value.dirty) { Rebuild(entry.Key, entry.Value); RebuiltGroupCount++; }
         GeometryUtility.CalculateFrustumPlanes(cam, planes);
         Vector3 position = cam.transform.position;
         float shadowDistance = GraphicsConfig.PropShadows ? PropRenderPolicy.ShadowDistance : 0f;
@@ -282,12 +290,20 @@ public sealed class InstancedPartRenderer : MonoBehaviour
                     shadowCastingMode = shadows ? ShadowCastingMode.On : ShadowCastingMode.Off
                 };
                 Graphics.RenderMeshInstanced(parameters, batch.part.mesh, batch.part.submesh, batch.matrices);
+                SubmittedBatchCount++;
+                SubmittedInstanceCount += batch.matrices.Length;
             }
     }
 
     private void OnDestroy()
     {
-        if (instance == this) instance = null;
+        if (instance == this)
+        {
+            SubmittedBatchCount = 0;
+            SubmittedInstanceCount = 0;
+            RebuiltGroupCount = 0;
+            instance = null;
+        }
     }
 }
 

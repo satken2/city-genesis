@@ -1,7 +1,10 @@
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text;
+using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 /// <summary>
 /// Render LOD measurement infrastructure. Managers report object counts by render LOD and mesh generation times,
@@ -69,9 +72,9 @@ public static class DrawLodStats
 }
 
 /// <summary>
-/// Debug display of render LOD statistics. No scene placement needed; creates its own persistent object at startup.
-/// Toggle with F8. While visible, scan active MeshFilters every two seconds to total vertices and triangles
-/// (tens of thousands take only a few ms, but do not scan continuously).
+/// Debug display of render LOD statistics and per-frame CPU/render breakdown. No scene placement needed;
+/// creates its own persistent object at startup. Toggle with F8. Uses ASCII labels so Web builds render clearly
+/// without embedded CJK fonts, and positions clear of top-left HUD icons.
 /// </summary>
 public class DrawLodStatsOverlay : MonoBehaviour
 {
@@ -81,13 +84,30 @@ public class DrawLodStatsOverlay : MonoBehaviour
     private bool visible;
     private float nextSampleTime;
     private long sampledVertices, sampledTriangles;
-    private int sampledRenderers;
+    private int sampledRenderers, sampledSubMeshes;
     private float smoothedFrameMs;
     private readonly float[] frameSamples = new float[600];
     private int frameSampleCount, frameSampleIndex;
     private float p95, p99;
-    private readonly StringBuilder sb = new StringBuilder(1024);
+    private readonly StringBuilder sb = new StringBuilder(1536);
     private GUIStyle style;
+    private Texture2D backgroundTexture;
+
+    // Frame phase breakdown (active only while the overlay is visible).
+    private FrameTimingBegin timingBegin;
+    private FrameTimingEnd timingEnd;
+    private long updateStartTick, lateStartTick, lateEndTick, renderStartTick, renderEndTick;
+    private int renderAccumFrame = -1;
+    private double renderAccumMs;
+    private float smoothUpdateMs, smoothLateMs, smoothPreRenderMs, smoothRenderMs, smoothWaitMs;
+    private ProfilerRecorder drawCallsRecorder, batchesRecorder, setPassRecorder, shadowCastersRecorder, trianglesRecorder;
+
+    private static double TicksToMs(long ticks) => ticks * 1000.0 / Stopwatch.Frequency;
+    private static float Smooth(float current, double sample)
+    {
+        float value = (float)System.Math.Max(0.0, sample);
+        return current <= 0f ? value : Mathf.Lerp(current, value, 0.1f);
+    }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
@@ -96,7 +116,99 @@ public class DrawLodStatsOverlay : MonoBehaviour
         var go = new GameObject("DrawLodStatsOverlay");
         go.hideFlags = HideFlags.HideAndDontSave;
         DontDestroyOnLoad(go);
-        go.AddComponent<DrawLodStatsOverlay>();
+        var overlay = go.AddComponent<DrawLodStatsOverlay>();
+        overlay.timingBegin = go.AddComponent<FrameTimingBegin>();
+        overlay.timingEnd = go.AddComponent<FrameTimingEnd>();
+        overlay.timingBegin.Owner = overlay;
+        overlay.timingEnd.Owner = overlay;
+        overlay.timingBegin.enabled = false;
+        overlay.timingEnd.enabled = false;
+    }
+
+    internal void MarkUpdateStart()
+    {
+        long now = Stopwatch.GetTimestamp();
+        if (renderEndTick > 0)
+        {
+            smoothWaitMs = Smooth(smoothWaitMs, TicksToMs(now - renderEndTick));
+            smoothRenderMs = Smooth(smoothRenderMs, renderAccumMs);
+            renderAccumMs = 0;
+        }
+        updateStartTick = now;
+    }
+
+    internal void MarkLateStart()
+    {
+        long now = Stopwatch.GetTimestamp();
+        if (updateStartTick > 0) smoothUpdateMs = Smooth(smoothUpdateMs, TicksToMs(now - updateStartTick));
+        lateStartTick = now;
+    }
+
+    internal void MarkLateEnd()
+    {
+        long now = Stopwatch.GetTimestamp();
+        if (lateStartTick > 0) smoothLateMs = Smooth(smoothLateMs, TicksToMs(now - lateStartTick));
+        lateEndTick = now;
+    }
+
+    private void OnBeginContextRendering(ScriptableRenderContext context, List<Camera> cameras)
+    {
+        long now = Stopwatch.GetTimestamp();
+        if (renderAccumFrame != Time.frameCount)
+        {
+            renderAccumFrame = Time.frameCount;
+            renderAccumMs = 0;
+            if (lateEndTick > 0 && now >= lateEndTick)
+                smoothPreRenderMs = Smooth(smoothPreRenderMs, TicksToMs(now - lateEndTick));
+        }
+        renderStartTick = now;
+    }
+
+    private void OnEndContextRendering(ScriptableRenderContext context, List<Camera> cameras)
+    {
+        long now = Stopwatch.GetTimestamp();
+        if (renderStartTick > 0 && now >= renderStartTick) renderAccumMs += TicksToMs(now - renderStartTick);
+        renderEndTick = now;
+    }
+
+    private void SetInstrumentationActive(bool active)
+    {
+        if (timingBegin != null) timingBegin.enabled = active;
+        if (timingEnd != null) timingEnd.enabled = active;
+        RenderPipelineManager.beginContextRendering -= OnBeginContextRendering;
+        RenderPipelineManager.endContextRendering -= OnEndContextRendering;
+        DisposeRecorders();
+
+        updateStartTick = lateStartTick = lateEndTick = renderStartTick = renderEndTick = 0;
+        renderAccumFrame = -1;
+        renderAccumMs = 0;
+        smoothUpdateMs = smoothLateMs = smoothPreRenderMs = smoothRenderMs = smoothWaitMs = 0f;
+
+        if (!active) return;
+        RenderPipelineManager.beginContextRendering += OnBeginContextRendering;
+        RenderPipelineManager.endContextRendering += OnEndContextRendering;
+        drawCallsRecorder = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Draw Calls Count");
+        batchesRecorder = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Batches Count");
+        setPassRecorder = ProfilerRecorder.StartNew(ProfilerCategory.Render, "SetPass Calls Count");
+        shadowCastersRecorder = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Shadow Casters Count");
+        trianglesRecorder = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Triangles Count");
+    }
+
+    private void DisposeRecorders()
+    {
+        if (drawCallsRecorder.Valid) drawCallsRecorder.Dispose();
+        if (batchesRecorder.Valid) batchesRecorder.Dispose();
+        if (setPassRecorder.Valid) setPassRecorder.Dispose();
+        if (shadowCastersRecorder.Valid) shadowCastersRecorder.Dispose();
+        if (trianglesRecorder.Valid) trianglesRecorder.Dispose();
+        drawCallsRecorder = batchesRecorder = setPassRecorder = shadowCastersRecorder = trianglesRecorder = default;
+    }
+
+    private void OnDestroy()
+    {
+        SetInstrumentationActive(false);
+        if (backgroundTexture != null) Destroy(backgroundTexture);
+        backgroundTexture = null;
     }
 
     private void Update()
@@ -110,6 +222,7 @@ public class DrawLodStatsOverlay : MonoBehaviour
         if (InputUtil.KeyWasPressedThisFrame(TOGGLE_KEY))
         {
             visible = !visible;
+            SetInstrumentationActive(visible);
             nextSampleTime = 0f;
         }
         if (!visible) return;
@@ -130,6 +243,7 @@ public class DrawLodStatsOverlay : MonoBehaviour
         sampledVertices = 0;
         sampledTriangles = 0;
         sampledRenderers = 0;
+        sampledSubMeshes = 0;
         // Exclude inactive objects (parked in the pool), since they are not rendered.
         var filters = FindObjectsByType<MeshFilter>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
         foreach (var mf in filters)
@@ -139,6 +253,7 @@ public class DrawLodStatsOverlay : MonoBehaviour
             var r = mf.GetComponent<Renderer>();
             if (r != null && (!r.enabled || r.forceRenderingOff)) continue;
             sampledRenderers++;
+            sampledSubMeshes += m.subMeshCount;
             sampledVertices += m.vertexCount;
             for (int s = 0; s < m.subMeshCount; s++)
             {
@@ -147,38 +262,52 @@ public class DrawLodStatsOverlay : MonoBehaviour
         }
     }
 
+    private static string FormatRecorder(ProfilerRecorder recorder) => recorder.Valid ? $"{recorder.LastValue:N0}" : "n/a";
+
     private void OnGUI()
     {
         if (!visible) return;
         if (style == null)
         {
+            backgroundTexture = new Texture2D(1, 1, TextureFormat.RGBA32, false);
+            backgroundTexture.SetPixel(0, 0, new Color(0.05f, 0.07f, 0.10f, 0.86f));
+            backgroundTexture.Apply();
             style = new GUIStyle(GUI.skin.box)
             {
                 alignment = TextAnchor.UpperLeft,
                 fontSize = 13,
                 richText = false,
+                padding = new RectOffset(10, 10, 8, 8),
             };
             style.normal.textColor = Color.white;
+            style.normal.background = backgroundTexture;
         }
 
         sb.Clear();
-        sb.AppendLine($"[DrawLOD stats] F8 で閉じる   frame {smoothedFrameMs:F1} ms ({(smoothedFrameMs > 0 ? 1000f / smoothedFrameMs : 0):F0} fps)");
-        sb.AppendLine($"frame p95 {p95:F1} / p99 {p99:F1} ms | 共通生成 {RenderWorkScheduler.LastFrameMs:F2} / {PerformanceConfig.FrameBudgetMs:F2} ms | 最大単工程 {RenderWorkScheduler.MaximumStepMs:F2} ms");
-        sb.AppendLine($"退避メッシュ推定 {RenderObjectCache.TotalBytes/(1024*1024)} / {RenderObjectCache.GlobalLimit/(1024*1024)} MiB | 待機 {RenderWorkScheduler.WaitingCount}");
-        sb.AppendLine($"道路標示 {(RoadMarkingAtlas.ReservedBytes + RoadMarkingAtlas.TableBytes)/(1024*1024)} / {RoadMarkingAtlas.BudgetBytes/(1024*1024)} MiB | ページ {RoadMarkingAtlas.ResidentPages} | 待機 {RoadMarkingAtlas.PendingPages} | 生成 {RoadMarkingAtlas.BakedPages} 再利用 {RoadMarkingAtlas.CacheHits} 退避 {RoadMarkingAtlas.Evictions}");
-        if (PropManager.Instance != null) sb.AppendLine($"プロップ {PropManager.Instance.ResidentCandidateCount:N0}候補 / {PropManager.Instance.DistanceHiddenCount:N0}距離非表示 / {PropManager.Instance.SubmittedInstanceCount:N0}描画 / {PropManager.Instance.SubmittedShadowInstances:N0}影");
-        if (PropManager.Instance != null) sb.AppendLine($"森林GPU {PropManager.Instance.ForestCandidateCount:N0}格子候補 / {PropManager.Instance.SubmittedForestBatches:N0}描画バッチ");
-        AppendCategory("建物", DrawLodStats.Category.Building);
-        AppendCategory("パス", DrawLodStats.Category.Path);
-        sb.AppendLine($"描画メッシュ: renderers {sampledRenderers:N0}  verts {sampledVertices:N0}  tris {sampledTriangles:N0}  (2秒ごと更新)");
+        sb.AppendLine($"[DrawLOD stats] F8 toggle | frame {smoothedFrameMs:F1} ms ({(smoothedFrameMs > 0 ? 1000f / smoothedFrameMs : 0):F0} fps) | p95 {p95:F1} / p99 {p99:F1} ms");
+        sb.AppendLine($"Phases(ms): Update {smoothUpdateMs:F1} | Late {smoothLateMs:F1} (Sched {RenderWorkScheduler.LastFrameMs:F1}/{PerformanceConfig.FrameBudgetMs:F1}) | PreRen {smoothPreRenderMs:F1} | Render {smoothRenderMs:F1} | Wait/Present {smoothWaitMs:F1}");
+        sb.AppendLine($"Render: draws {FormatRecorder(drawCallsRecorder)} | batches {FormatRecorder(batchesRecorder)} | setPass {FormatRecorder(setPassRecorder)} | shadows {FormatRecorder(shadowCastersRecorder)} | tris {FormatRecorder(trianglesRecorder)}");
+        string maxStepOwner = string.IsNullOrEmpty(RenderWorkScheduler.MaximumStepName) ? "-" : RenderWorkScheduler.MaximumStepName;
+        sb.AppendLine($"Sched: waiting {RenderWorkScheduler.WaitingCount} | maxStep {RenderWorkScheduler.MaximumStepMs:F1} ms ({maxStepOwner}) | cache {RenderObjectCache.TotalBytes/(1024*1024)}/{RenderObjectCache.GlobalLimit/(1024*1024)} MiB");
+        sb.AppendLine($"RoadMark: {(RoadMarkingAtlas.ReservedBytes + RoadMarkingAtlas.TableBytes)/(1024*1024)}/{RoadMarkingAtlas.BudgetBytes/(1024*1024)} MiB | pages {RoadMarkingAtlas.ResidentPages} | pending {RoadMarkingAtlas.PendingPages} | baked {RoadMarkingAtlas.BakedPages} hit {RoadMarkingAtlas.CacheHits} evict {RoadMarkingAtlas.Evictions}");
+        sb.AppendLine($"InstParts: batches {InstancedPartRenderer.SubmittedBatchCount:N0} | inst {InstancedPartRenderer.SubmittedInstanceCount:N0} | groups {InstancedPartRenderer.GroupCount:N0} | rebuilt {InstancedPartRenderer.RebuiltGroupCount:N0}");
+        if (PropManager.Instance != null)
+        {
+            sb.AppendLine($"Props: cand {PropManager.Instance.ResidentCandidateCount:N0} / hide {PropManager.Instance.DistanceHiddenCount:N0} / draw {PropManager.Instance.SubmittedInstanceCount:N0} / shadow {PropManager.Instance.SubmittedShadowInstances:N0} | ForestGPU {PropManager.Instance.ForestCandidateCount:N0} cand / {PropManager.Instance.SubmittedForestBatches:N0} batches");
+        }
+        AppendCategory("Buildings", DrawLodStats.Category.Building);
+        AppendCategory("Paths", DrawLodStats.Category.Path);
+        sb.AppendLine($"SceneMeshes: renderers {sampledRenderers:N0} | submeshes {sampledSubMeshes:N0} | verts {sampledVertices:N0} | tris {sampledTriangles:N0} (2s)");
         Camera cam = Camera.main;
         if (cam != null)
         {
             Vector3 p = cam.transform.position;
-            sb.AppendLine($"camera: ({p.x:F0}, {p.y:F0}, {p.z:F0})  pitch {cam.transform.eulerAngles.x:F0}°  fov {cam.fieldOfView:F0}°");
+            sb.AppendLine($"Camera: ({p.x:F0}, {p.y:F0}, {p.z:F0}) pitch {cam.transform.eulerAngles.x:F0} fov {cam.fieldOfView:F0}");
         }
+        float boxWidth = Mathf.Min(840f, Screen.width - 16f);
+        float boxX = Mathf.Clamp(260f, 8f, Mathf.Max(8f, Screen.width - boxWidth - 8f));
         var content = new GUIContent(sb.ToString());
-        GUI.Box(new Rect(8, 8, 900, style.CalcHeight(content, 900)), content, style);
+        GUI.Box(new Rect(boxX, 8f, boxWidth, style.CalcHeight(content, boxWidth)), content, style);
     }
 
     private void AppendCategory(string label, DrawLodStats.Category category)
@@ -188,6 +317,21 @@ public class DrawLodStatsOverlay : MonoBehaviour
             $"{label}: close {DrawLodStats.GetObjectCount(category, DrawLod.Close):N0}  " +
             $"normal {DrawLodStats.GetObjectCount(category, DrawLod.Normal):N0}  " +
             $"far {DrawLodStats.GetObjectCount(category, DrawLod.Far):N0}  " +
-            $"| 生成 {count} 件 / {ms:F1} ms (直近1秒)");
+            $"| gen {count} / {ms:F1} ms (1s)");
     }
+}
+
+[DefaultExecutionOrder(-10000)]
+internal sealed class FrameTimingBegin : MonoBehaviour
+{
+    internal DrawLodStatsOverlay Owner;
+    private void Update() => Owner?.MarkUpdateStart();
+    private void LateUpdate() => Owner?.MarkLateStart();
+}
+
+[DefaultExecutionOrder(10000)]
+internal sealed class FrameTimingEnd : MonoBehaviour
+{
+    internal DrawLodStatsOverlay Owner;
+    private void LateUpdate() => Owner?.MarkLateEnd();
 }

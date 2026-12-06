@@ -101,6 +101,7 @@ public static class RenderWorkScheduler
     private static int pumpedFrame = -1;
     public static double LastFrameMs { get; private set; }
     public static double MaximumStepMs { get; private set; }
+    public static string MaximumStepName { get; private set; } = "";
     public static long Steps { get; private set; }
     public static int WaitingCount => waiting.Count + priorityWaiting.Count + lowWaiting.Count;
     public static bool HasPendingInitialWork
@@ -125,6 +126,7 @@ public static class RenderWorkScheduler
         Application.quitting += OnQuitting;
         frame = pumpedFrame = -1;
         usedMs = LastFrameMs = MaximumStepMs = 0;
+        MaximumStepName = "";
         Steps = 0;
         waiting.Clear();
         priorityWaiting.Clear();
@@ -296,7 +298,11 @@ public static class RenderWorkScheduler
             operation.stepping = false;
             double elapsed = (Stopwatch.GetTimestamp() - start) * 1000.0 / Stopwatch.Frequency;
             usedMs += elapsed;
-            MaximumStepMs = Math.Max(MaximumStepMs, elapsed);
+            if (elapsed > MaximumStepMs)
+            {
+                MaximumStepMs = elapsed;
+                MaximumStepName = FormatStepName(operation.category, current.GetType());
+            }
             categoryMs[operation.category] = GetCategoryMilliseconds(operation.category) + elapsed;
             Steps++;
             if (sample != null)
@@ -326,6 +332,16 @@ public static class RenderWorkScheduler
             operation.blocked = true;
             operation.nativeWait = operation.owner.StartCoroutine(WaitNative(operation, yielded));
         }
+    }
+
+    private static string FormatStepName(string category, Type routineType)
+    {
+        string raw = routineType.Name;
+        int open = raw.IndexOf('<');
+        int close = open >= 0 ? raw.IndexOf('>', open + 1) : -1;
+        string method = open >= 0 && close > open + 1 ? raw.Substring(open + 1, close - open - 1) : raw;
+        string owner = routineType.DeclaringType != null ? routineType.DeclaringType.Name : category;
+        return string.IsNullOrEmpty(owner) ? method : $"{owner}.{method}";
     }
 }
 
