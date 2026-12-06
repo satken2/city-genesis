@@ -259,7 +259,8 @@ public static class ConstructionPathBuilder
         float availableEnd = front * length;
         for (int i = 0; i < models.Length; i++)
         {
-            var prefab = ModelManager.Instance.GetModel("Models/Props/" + models[i]);
+            // Close LOD swaps in `{model}_close`, whose bounds match the standard model, so the placement below is the same for both.
+            var prefab = PathDrawContext.ResolvePrefab("Models/Props/" + models[i], null, out _);
             if (prefab == null) continue;
             Bounds bounds = default;
             float distance = front * length + (i == 0 ? 3f : i == 1 ? -5f : 11f);

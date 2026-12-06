@@ -2404,10 +2404,44 @@ public class BuildingManager : BaseApiDataManager
     /// Use shared replacements of MeshRenderer materials with Custom/DepthOffsetLit to prevent Z-fighting.
     /// These are shared, so RenderCacheIdentity must not own them.
     /// </summary>
-    private static void ApplyDepthOffsetShader(MeshRenderer renderer)
+    private static void ApplyDepthOffsetShader(MeshRenderer renderer, DrawLod drawLod)
     {
         if (renderer == null) return;
-        renderer.sharedMaterials = GetSharedDepthOffsetMaterials(renderer.sharedMaterials);
+        Material[] source = renderer.sharedMaterials;
+        Material[] shared = GetSharedDepthOffsetMaterials(source);
+        if (drawLod == DrawLod.Close && shared != null)
+        {
+            shared = (Material[])shared.Clone();
+            for (int i = 0; i < shared.Length; i++)
+            {
+                if (source[i] != null && source[i].name == CONCRETE_MATERIAL) shared[i] = GetCloseConcreteMaterial(source[i]) ?? shared[i];
+            }
+        }
+        renderer.sharedMaterials = shared;
+    }
+
+    /// <summary>Plain concrete of building parts. Close-up buildings draw it with the path concrete instead.</summary>
+    private const string CONCRETE_MATERIAL = "BD_CONCRETE";
+    private const string PATH_CONCRETE_MATERIAL = "PATH_CONCRETE";
+    /// <summary>Mean color (linear) of the path concrete albedo (path-concrete-albedo.png), used to keep the building's own concrete color.</summary>
+    private static readonly Color PATH_CONCRETE_MEAN = new Color(0.4526f, 0.4385f, 0.3920f);
+    private static readonly Dictionary<Material, Material> closeConcreteMaterials = new Dictionary<Material, Material>();
+
+    /// <summary>
+    /// Path concrete (PATH_CONCRETE: world-projected albedo and normal, so it needs no UVs or tangents and never stretches)
+    /// tinted so that its mean color equals the source material's color: switching between Normal and Close keeps the color.
+    /// One shared copy per source material, drawn in front of terrain by the shader's own depth offset. Null if the material is missing.
+    /// </summary>
+    private static Material GetCloseConcreteMaterial(Material source)
+    {
+        if (closeConcreteMaterials.TryGetValue(source, out Material shared) && shared != null) return shared;
+        Material concrete = AssetPackStore.LoadNamedMaterial(PATH_CONCRETE_MATERIAL);
+        if (concrete == null) return null;
+        Color color = source.color.linear;
+        var tint = new Color(color.r / PATH_CONCRETE_MEAN.r, color.g / PATH_CONCRETE_MEAN.g, color.b / PATH_CONCRETE_MEAN.b, 1f);
+        shared = new Material(concrete) { name = source.name + " (Close)", color = tint.gamma };
+        closeConcreteMaterials[source] = shared;
+        return shared;
     }
 
     private static readonly Dictionary<Material, Material> depthOffsetMaterials = new Dictionary<Material, Material>();
@@ -2597,7 +2631,7 @@ public class BuildingManager : BaseApiDataManager
                 mr.sharedMaterial = fallbackMaterial;
             }
         }
-        ApplyDepthOffsetShader(mr);
+        ApplyDepthOffsetShader(mr, drawLod);
 
         float[] cp = buildingData.centerPointArray;
         if (cp != null && cp.Length >= 2)

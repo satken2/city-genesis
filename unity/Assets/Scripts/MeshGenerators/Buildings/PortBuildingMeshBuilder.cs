@@ -9,6 +9,7 @@ using NetTopologySuite.Geometries;
 /// For ports on coastal parcels (PARCEL_SHORE). Determine the water edge (ship docking line) and landward yard (cargo-handling ground);
 /// place handling cranes (port_crane) at the water edge, facility modules (port_building: gate/buildings) at parcel edge 0 (road side),
 /// and port-specific yard cargo between them (stacked port_container or individual ground-level port_cargo).
+/// Ports that have the quay-edge part (port_quay: curb, bollard, fenders) get it tiled along the water edge.
 /// Ports whose own folder has the road material part (site_asphalt) also get in-site roads from the gate to the water edge.
 /// <see cref="PortLayout"/> determines placement.
 ///
@@ -185,6 +186,30 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
                     AppendInstance(craneMesh, craneMaterials,
                         Matrix4x4.TRS(new Vector3(crane.Position.x, crane.Y, crane.Position.y), rotation, Vector3.one),
                         combineInstances, materials);
+                }
+            }
+        }
+
+        // 4'. Quay-edge fittings (port_quay: curb, bollard, fenders), for ports that have the part. Same origin/axes as cranes.
+        //     Tile at the part's own length along each water edge, centered; an end shorter than one tile stays bare.
+        Bounds? quayBounds = PortLayout.GetModelBounds(LayoutPart(prefix, "port_quay", variantNumber));
+        if (quayBounds.HasValue && quayBounds.Value.size.x > 0.5f)
+        {
+            float tile = quayBounds.Value.size.x;
+            Mesh quayMesh = CombinePart(DrawPart(prefix, "port_quay", variantNumber), out Material[] quayMaterials, temporaryMeshes);
+            foreach (PortLayout.Waterline waterline in waterlines)
+            {
+                float length = (waterline.Q - waterline.P).magnitude;
+                int count = Mathf.FloorToInt(length / tile);
+                if (quayMesh == null || count < 1) continue;
+                Vector2 dir = (waterline.Q - waterline.P) / length;
+                Vector2 normal = waterline.Normal.normalized;
+                Quaternion rotation = Quaternion.LookRotation(new Vector3(normal.x, 0f, normal.y), Vector3.up);
+                for (int i = 0; i < count; i++)
+                {
+                    Vector2 at = waterline.P + dir * ((length - count * tile) * 0.5f + (i + 0.5f) * tile);
+                    AppendInstance(quayMesh, quayMaterials,
+                        Matrix4x4.TRS(new Vector3(at.x, waterline.Y, at.y), rotation, Vector3.one), combineInstances, materials);
                 }
             }
         }

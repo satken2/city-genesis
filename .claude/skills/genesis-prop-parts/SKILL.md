@@ -39,10 +39,12 @@ description: City Genesisの地形プロップ3Dモデル(森の木・岩・茂�
 | 4 | 草（近景専用） | `4` / `Grass_4`（18枚の両面葉、108三角形） | `Props/4.fbx` |
 | 5 | ヤシの木 | `5`・`5_far` / `Prop_5`（直立した幹と両面の葉14枚、432三角形・高さ11.5m） | `Props/5.fbx`・`5_far.fbx` |
 | 6 | 熱帯の低木 | `6` / `Prop_6`（根元から出る両面の葉16枚、384三角形・高さ1.4m） | `Props/6.fbx` |
+| 7〜10 | 大杉・大クスノキ・バオバブ・ガジュマル（巨木） | `7`〜`10` と各 `_close`・`_far`（高さ15〜30m、通常528〜670三角形） | `Props/7.fbx`〜と `_close`・`_far` |
 | 101〜104 | 駅階段 | `101`〜`104` | `Props/101.fbx`〜 |
 | 111・112 | 屋根付き歩道橋（24m・32m道路用、コの字階段） | `111`・`112`と専用Far | `Props/111.fbx`・`112.fbx`と`_far` |
 | 121〜126 | 片持ち青・緑・電光看板（各4/6車線用） | `121`〜`126` | `Props/121.fbx`〜。面は共有画像 |
-| 201〜204 | 工事車両 | `construction_*` のメッシュを共有する別名 `201`〜`204` | `Props/201.fbx`〜 |
+| 201〜204 | 工事車両 | `construction_*` のメッシュを共有する別名 `201`〜`204`(通常と `_close`) | `Props/201.fbx`〜と `_close` |
+| 205〜209 | 工事車両（杭打ち機・ブルドーザー・振動ローラー・ミキサー車・ダンプトラック） | `205`〜`209`(建物の工事現場に出る重機と同じ形。自由配置だけに使う。通常と `_close`) | `Props/205.fbx`〜 |
 | 301〜307 | 航空機・船舶 | `ambient_*` のメッシュを共有する別名 `301`〜`307` | `Props/301.fbx`〜。船304〜307は `_close`・`_far` も |
 
 - 種別の一覧は `genesis-core/assets/master.yaml` の `prop_master`(`display_name` と、木の種別だけ `tree: true`)。
@@ -56,6 +58,7 @@ description: City Genesisの地形プロップ3Dモデル(森の木・岩・茂�
   葉はスムーズ法線と粗さ0.9、共有256×256色画像（Props/Textures）を使う。画像は外部参照でFarも共有し、FBX拡散色は白にする。
 - ヤシの木5・熱帯の低木6は `pipeline/jobs/build_prop_tropical.py` で著作する。
   葉の帯は自動簡略化で崩れるので、ヤシだけ幹付きの専用Farを持つ。寸法・再生成は同じ場所の `tropical.md`。
+- 巨木7〜10は `pipeline/jobs/build_prop_giant_trees.py` で著作する。寸法・再生成・サムネイルの撮り方は同じ場所の `giant_trees.md`。
 - **樹木・植え込みの葉**(森の木・街路樹・公園の木・戸建ての植え込みと庭木)は、葉の材質の面へ樹冠全体に寄せた法線と陰り(頂点色R)を焼き、
   UnityではFBXの葉材質を取り込み設定で `Assets/Models/Materials/` の共有材質(`CityGenesis/Foliage`)へ割り当てる。
   この材質は頂点色Rを樹冠の陰りとして読むので、焼いていないFBXを割り当てない。焼き方・対象・再生成順は非公開制作ツールの `pipeline/jobs/foliage.md`。
@@ -66,7 +69,7 @@ description: City Genesisの地形プロップ3Dモデル(森の木・岩・茂�
   `ambient_*` は船が喫水線原点(船体は原点より下)なので、バリデータは接地検査をせず水平中心と専用予算だけを見る。
   船5種は通常・接写・遠景を持ち、非公開制作ツールの `pipeline/jobs/ambient_ships.py` が同じ寸法表から著作する(航空機は通常だけ)。
   Unityは専用の `_close` / `_far` を持つモデルだけを投影比で切り替える。検証は `unity/Tests/AmbientShips/run.ps1`。
-  再生成は `pipeline/jobs/ambient_vehicles.md`。手動配置用の数値ID別名(201〜204・301〜307。船は `_close` / `_far` も)は
+  再生成は `pipeline/jobs/ambient_vehicles.md`。手動配置用の数値ID別名(201〜204・301〜307。工事車両は `_close`、船は `_close` / `_far` も)は
   `pipeline/jobs/build_prop_aliases.py` がメッシュ共有で作る。**元モデルを再著作したら別名も再実行して書き出す**。
 - **交差点の信号機** `traffic_signal_{様式}_{pole|arm|head}`(`TrafficSignalBuilder.cs`)も固定名モデルで、`prop_master` に登録しない。
   Unityが交差点ごとに3部品を1メッシュへ結合するので、原点は3部品とも柱の接地面の高さに揃え、取付高さはモデルが持つ。

@@ -160,6 +160,8 @@ a200  初等学校     11個  base-w1 base-c1 mid-w1 mid-w2 mid-c1 top-w1 top-c1
    白壁のような汎用材質は、たいてい既存で足りる。よく使われている代表例:
    `BD_WHITE_WALL` `BD_CONCRETE` `BD_METAL` `BD_WINDOW` `BD_WINDOW_LIGHT`
    `BD_BRICK_WALL` `BD_BLUE_ROOF` / 道路系は `PATH_ASPHALT` `PATH_CONCRETE`
+   (`BD_CONCRETE` の面は、接写の建物本体では Unity がパス共通のコンクリートのテクスチャで描く。色は元のまま。
+   打ち放しのコンクリートに見せたくない面には使わない)
 3. **ライブラリ .blend 内では既存マテリアルデータブロックをそのまま参照する**
    (`obj.data.materials.append(bpy.data.materials["BD_WINDOW"])`)。
    新規に同名で作り直すと `.001` が付いて共有が壊れる。
