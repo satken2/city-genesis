@@ -66,6 +66,8 @@ public static class SiteGrading
             Coordinate[] points = flat.ExteriorRing.Coordinates;
             var result = new Vector2[points.Length - 1];
             for (int i = 0; i < result.Length; i++) result[i] = new Vector2((float)points[i].X, (float)points[i].Y);
+            // 帯を差し引いた形は縁に重複点や一直線上の点を持ち、正面の辺も切れ端に分かれる。頂点0→1の辺を正面とみなす配置のため、底面・区画と同じ整理をする。
+            result = BuildingMeshUtils.SanitizeRingPolygon(result) ?? result;
             if (PolygonUtils.SignedArea(result) * PolygonUtils.SignedArea(lot) < 0f) Array.Reverse(result);
             return StartAlong(result, lot[0], lot[1]);
         }

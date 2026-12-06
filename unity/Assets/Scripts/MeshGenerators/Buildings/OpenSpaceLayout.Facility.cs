@@ -227,9 +227,11 @@ public static partial class OpenSpaceLayout
                 Face face = i < items.Length ? items[i].face : Face.Street;
                 if (part == null || !Sizes.TryGetValue(part, out var size)) continue;
                 bool side = face == Face.Spine;
-                double along = side ? size.y : size.x, across = side ? size.x : size.y;
-                if (!Put(part, cursor + along * .5, t + across * .5, side ? -1 : 0, side ? 0 : face == Face.Yard ? 1 : -1)) continue;
-                cursor += along + gap;
+                double along = side ? size.y : size.x, across = side ? size.x : size.y, at = double.NaN;
+                foreach (var (lo, hi) in Stretches(t, across))
+                    if (hi - Math.Max(lo, cursor) + 1e-6 >= along) { at = Math.Max(lo, cursor); break; }
+                if (double.IsNaN(at) || !Put(part, at + along * .5, t + across * .5, side ? -1 : 0, side ? 0 : face == Face.Yard ? 1 : -1)) continue;
+                cursor = at + along + gap;
                 depth = Math.Max(depth, across);
             }
             if (depth > 0) spineEnd = Math.Max(spineEnd, t + depth);
@@ -245,15 +247,13 @@ public static partial class OpenSpaceLayout
         {
             if (!Sizes.TryGetValue(part, out var size) || t + size.y > Env.MaxY + 1e-6) return 0;
             double depth = size.y, slot = pitch > 0 ? pitch : size.x + gap, spare = pitch > 0 ? 0 : gap;
-            var pieces = new List<Polygon>(Polygons(And(Field, Rect(Env.MinX - 1, t, Env.MaxX + 1, t + depth))));
-            pieces.Sort((a, b) => a.EnvelopeInternal.MinX.CompareTo(b.EnvelopeInternal.MinX));
             int count = 0;
-            foreach (var piece in pieces)
+            foreach (var (lo, hi) in Stretches(t, depth))
             {
-                var e = piece.EnvelopeInternal;
+                double width = hi - lo;
                 // A stretch narrower than one slot still takes one part if the part itself fits.
-                int n = Math.Max((int)Math.Floor((e.Width + spare + 1e-6) / slot), e.Width + 1e-6 >= size.x ? 1 : 0);
-                double first = e.MinX + (e.Width - (n * slot - spare)) * .5 + (slot - spare) * .5;
+                int n = Math.Max((int)Math.Floor((width + spare + 1e-6) / slot), width + 1e-6 >= size.x ? 1 : 0);
+                double first = lo + (width - (n * slot - spare)) * .5 + (slot - spare) * .5;
                 for (int i = 0; i < n; i++)
                 {
                     double s = first + i * slot, at = t + depth * .5;
@@ -261,6 +261,28 @@ public static partial class OpenSpaceLayout
                 }
             }
             return count > 0 ? depth : 0;
+        }
+
+        /// <summary>
+        /// Stretches along s, left to right, where the band from t to t+depth lies wholly in the field. A slanted or notched site
+        /// edge narrows a stretch to where the whole depth fits, so a part laid out within a stretch lies in the field.
+        /// </summary>
+        public List<(double lo, double hi)> Stretches(double t, double depth)
+        {
+            double left = Env.MinX - 1, right = Env.MaxX + 1;
+            var cuts = new List<(double lo, double hi)>();
+            foreach (var gap in Polygons(Minus(Rect(left, t, right, t + depth), Field)))
+                if (gap.Area > 1e-6) cuts.Add((gap.EnvelopeInternal.MinX, gap.EnvelopeInternal.MaxX));  // Slivers of rounding along the band's edges cut nothing.
+            cuts.Sort((a, b) => a.lo.CompareTo(b.lo));
+            var stretches = new List<(double lo, double hi)>();
+            double from = left;
+            foreach (var (lo, hi) in cuts)
+            {
+                if (lo > from) stretches.Add((from, lo));
+                from = Math.Max(from, hi);
+            }
+            if (from < right) stretches.Add((from, right));
+            return stretches;
         }
 
         /// <summary>Cross road at depth t over the full width. Returns the depth taken (0 without roads or when it does not fit).</summary>

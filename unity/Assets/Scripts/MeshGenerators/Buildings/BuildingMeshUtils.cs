@@ -945,7 +945,7 @@ public static class BuildingMeshUtils
     private const float RING_COLLINEAR_ANGLE_DEG = 5f;
 
     /// <summary>
-    /// Normalize polygon rings (building footprints/parcels) for mesh generation. Backend polygons follow
+    /// Normalize polygon rings (building footprints/parcels, and the graded flat ground cut from them) for mesh generation. Backend polygons follow
     /// the closed-ring contract (B_土地形状.md) and may contain a duplicate closing vertex (last=first),
     /// or nearly collinear intermediate vertices introduced by road cutouts and parcel shaping
     /// (buildings covering entire parcels inherit the same degeneracy because footprint=parcel polygon).
@@ -954,7 +954,7 @@ public static class BuildingMeshUtils
     /// and cross the wall line. Remove (1) vertices on degenerate edges (including the closing duplicate), and (2) collinear vertices
     /// whose direction change is below the threshold. Return null if fewer than three remain (callers fall back).
     /// </summary>
-    private static Vector2[] SanitizeRingPolygon(Vector2[] ring)
+    public static Vector2[] SanitizeRingPolygon(Vector2[] ring)
     {
         if (ring == null || ring.Length < 3) return null;
 
