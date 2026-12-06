@@ -11,17 +11,17 @@ using GeneratedModels;
 /// are encapsulated in <see cref="ConstructionSiteProfile"/> (passed to the constructor), allowing one builder to serve both states.
 ///
 /// Every site: a dirt ground panel over the whole site (parcel polygon, or footprint if unavailable), drawn by the same rule as
-/// site ground panels (ModularBodyBuilder.AppendGroundPanel), and, for model_type values supporting slopes, the footprint's
-/// foundation (dirt until the building's own body stands on its concrete one).
+/// site ground panels (ModularBodyBuilder.AppendGroundPanel), the profile's hoarding around it through every stage, and, for
+/// model_type values supporting slopes, the footprint's foundation (dirt until the building's own body stands on its concrete one).
 ///
 /// Construction draws what <see cref="ConstructionSiteStage.Construction"/> stands at the progress, by the site's kind:
-/// - Earthworks (every kind's first stage; to the end for <see cref="SiteKind.Earthwork"/>): the profile's hoarding around the site
-///   and its earthwork machines scattered over the whole site, the footprint included. Where a structure is to stand (every kind
-///   but <see cref="SiteKind.Earthwork"/>), pile drivers stand on the footprint.
+/// - Earthworks (every kind's first stage; to the end for <see cref="SiteKind.Earthwork"/>): earthwork machines scattered over the
+///   whole site, the footprint included. Where a structure is to stand (every kind but <see cref="SiteKind.Earthwork"/>), pile
+///   drivers stand on the footprint.
 /// - <see cref="SiteKind.Building"/> / <see cref="SiteKind.Tower"/>: bottom to top, the finished floors of the building's own body
 ///   (ModularBuildingMeshBuilder.GenerateShell; the whole body with its roof once all floors are finished), scaffolding rings
 ///   around the floors above them with one actual-size ring on top, the top closed by a footprint-shaped panel, and the steel frame
-///   on it (one level per frame floor at the floor height; the parts keep their actual height). Cranes stand on that top.
+///   on it (one level per frame floor at the floor height; the parts keep their actual height below the roof). Cranes stand on that top.
 ///   Machinery and materials are scattered over the parcel outside the scaffolding.
 /// - <see cref="SiteKind.Facility"/>: the share of the completed plan's units (OpenSpaceBuildingMeshBuilder.BuildStanding) or wings
 ///   (MashupBuildingMeshBuilder.AppendStanding) matching progress, the earthwork machines on the ground they leave open, and
@@ -138,9 +138,16 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         var site = new Site { CraneTops = animateCrane ? new List<ConstructionCraneAnimator.Placement>() : null };
         Material dirtMaterial = BuildingMeshBuilder.GetConstructionDirtMaterial();
 
-        // --- 1. Site dirt ---
+        // --- 1. Site dirt, and the profile's hoarding around it (through every stage) ---
         ModularBodyBuilder.AppendGroundPanel(dirtPolygon, dirtMaterial, centerPointWorld, isDynamic,
             site.Instances, site.Materials, site.Temporary);
+        if (profile.HoardingWallPart != null)
+        {
+            ModularBodyBuilder.GenerateEnclosure(
+                BuildingMeshUtils.GetPartWithCommonFallback(BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix,
+                    profile.HoardingWallPart, buildingData.visual_variant),
+                dirtPolygon, centerPointWorld, isDynamic, site.Instances, site.Materials, site.Temporary);
+        }
 
         // --- 2. What stands on it ---
         Mesh standingCollider = null;
@@ -297,16 +304,13 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
     }
 
     /// <summary>
-    /// A site where nothing stands yet: the hoarding around it, pile drivers on the footprint where a structure is to stand, and
-    /// the earthwork machines around them.
+    /// A site where nothing stands yet: pile drivers on the footprint where a structure is to stand, and the earthwork machines
+    /// around them.
     /// </summary>
     private void AddGroundwork(BuildingSummary buildingData, SiteKind kind, Vector2[] footprint, Vector2[] dirtPolygon,
         Vector3 centerPointWorld, bool isDynamic, Site site)
     {
         string prefix = BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix;
-        ModularBodyBuilder.GenerateEnclosure(
-            BuildingMeshUtils.GetPartWithCommonFallback(prefix, profile.HoardingWallPart, buildingData.visual_variant),
-            dirtPolygon, centerPointWorld, isDynamic, site.Instances, site.Materials, site.Temporary);
         List<Vector2[]> pileDrivers = kind != SiteKind.Earthwork ? AddPileDrivers(buildingData, prefix, footprint, centerPointWorld, site) : null;
         AddEarthworks(buildingData, footprint, dirtPolygon, pileDrivers, centerPointWorld, isDynamic, site);
     }
@@ -402,7 +406,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
             float debrisBed = AddFloorDebris(footprint, floorHeight, buildingData.agent_id, topY, site);
             AddRoofMachine(footprint, prefix, visualVariant, buildingData.visual_variant2, topY + debrisBed, profile.RoofMachinePart, site);
         }
-        AddFrame(footprint, prefix, visualVariant, topY, stage.FrameLevels, floorHeight, site);
+        AddFrame(footprint, prefix, visualVariant, topY, stage.FrameLevels, floorHeight, floors * floorHeight, site);
         if (stage.Cranes) AddBuildingCranes(buildingData, footprint, topY, site);
 
         // Close the site top with a footprint-shaped panel (ceil material).
@@ -450,9 +454,9 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
     /// Columns stand on a grid along the footprint's longest edge, at the grid points inside the footprint; beams join
     /// neighboring columns. The beam part's authored length sets the bay: each direction fits whole bays to the footprint's
     /// extent, inset by the column so the outer columns stand inside the footprint's line, and beams stretch in X to the fitted bay.
-    /// Parts stay at actual height, whatever the floor height.
+    /// Parts stay at actual height, whatever the floor height, and are shortened only where they would rise above the roof (roofY).
     /// </summary>
-    private void AddFrame(Vector2[] footprint, string prefix, float visualVariant, float topY, int levels, float floorHeight, Site site)
+    private void AddFrame(Vector2[] footprint, string prefix, float visualVariant, float topY, int levels, float floorHeight, float roofY, Site site)
     {
         if (levels < 1 || profile.FrameColumnPart == null || profile.FrameBeamPart == null) return;
         using var scope = frameMarker.Auto();
@@ -491,9 +495,11 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         {
             for (int level = 0; level < levels; level++)
             {
-                // Rotation taking the part's X to direction.
-                Matrix4x4 transform = Matrix4x4.TRS(new Vector3(position.x, topY + level * floorHeight, position.y),
-                    Quaternion.LookRotation(new Vector3(-direction.y, 0f, direction.x), Vector3.up), new Vector3(lengthScale, 1f, 1f));
+                float baseY = topY + level * floorHeight;
+                // Rotation taking the part's X to direction. Parts stand on their origin, so scaling Y keeps their foot on the level.
+                Matrix4x4 transform = Matrix4x4.TRS(new Vector3(position.x, baseY, position.y),
+                    Quaternion.LookRotation(new Vector3(-direction.y, 0f, direction.x), Vector3.up),
+                    new Vector3(lengthScale, Mathf.Min(1f, (roofY - baseY) / mesh.bounds.max.y), 1f));
                 for (int subIndex = 0; subIndex < mesh.subMeshCount; subIndex++)
                 {
                     combineInstances.Add(new CombineInstance { mesh = mesh, subMeshIndex = subIndex, transform = transform });

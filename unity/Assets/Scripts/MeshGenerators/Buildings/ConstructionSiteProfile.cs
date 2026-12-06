@@ -86,9 +86,12 @@ public readonly struct ConstructionSiteStage
         {
             float finishing = 1f - LocalConstants.CONSTRUCTION_FINISHING_SHARE;
             if (progress01 >= finishing) return new ConstructionSiteStage(kind, false, floors, floors, 0, 0f, false);
-            // At least one floor, so a site past the earthworks shows it.
-            int built = Mathf.Clamp(Mathf.CeilToInt((progress01 - groundwork) / (finishing - groundwork) * floors), 1, floors);
-            return new ConstructionSiteStage(kind, false, 0, built, 1, 0f, floors >= LocalConstants.CONSTRUCTION_CRANE_MIN_FLOORS);
+            // The frame leads the scaffolding by one floor and stops at the roof, where the scaffolding catches up with it.
+            // At least one level, so a site past the earthworks shows it.
+            int lead = Mathf.Clamp(Mathf.CeilToInt((progress01 - groundwork) / (finishing - groundwork) * (floors + 1)), 1, floors + 1);
+            int scaffoldTop = lead - 1;
+            return new ConstructionSiteStage(kind, false, 0, scaffoldTop, Mathf.Min(lead, floors) - scaffoldTop, 0f,
+                floors >= LocalConstants.CONSTRUCTION_CRANE_MIN_FLOORS);
         }
         if (kind == SiteKind.Tower)
         {
@@ -142,7 +145,7 @@ public class ConstructionSiteProfile
     public readonly string GroundPartSeries;
     /// <summary>Series name of the earthwork machines scattered over a site where nothing stands yet. Null for demolition.</summary>
     public readonly string GroundworkPartSeries;
-    /// <summary>Wall part name of the hoarding enclosing a site during the earthworks (tiled like fence walls). Null for demolition.</summary>
+    /// <summary>Wall part name of the hoarding enclosing a site from the earthworks to completion (tiled like fence walls). Null for demolition.</summary>
     public readonly string HoardingWallPart;
     /// <summary>Pile driver standing on the footprint during the earthworks (actual size at most, origin on the ground). Null for demolition.</summary>
     public readonly string PileDriverPart;
