@@ -1,5 +1,6 @@
 {
   "common": {
+    "wishlistOnSteam": "Wishlist on Steam!",
     "backendConnectionWaiting": "Checking the core simulator connection…",
     "loading": "Loading...",
     "fetchError": "Failed to fetch data",

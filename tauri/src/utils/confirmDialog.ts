@@ -12,6 +12,7 @@
 
 import { invoke } from "@tauri-apps/api/core";
 import { emit, listen } from "@tauri-apps/api/event";
+import type { ExternalLink } from "./externalLinks";
 
 export const CONFIRM_DIALOG_RESULT_EVENT = "confirm_dialog:result";
 
@@ -34,8 +35,9 @@ export type ConfirmDialogRequest = {
   cancelLabel?: string;
   /** "danger" makes the confirmation button red (irreversible or consequential actions). */
   tone?: "default" | "danger";
-  /** Show only the confirmation button. */
+  /** お知らせではキャンセルボタンを表示しない。 */
   noticeOnly?: boolean;
+  link?: ExternalLink;
   /** Ask for a whole amount from 1 to this value; confirmation is disabled until it is valid. */
   amountMax?: number;
   /** 空白だけの入力は確定できない。金額入力とは併用しない。 */
@@ -113,7 +115,7 @@ export async function requestText(
   return result.confirmed && result.text !== undefined ? result.text : null;
 }
 
-/** Show a message with only an OK button. Nothing waits for the acknowledgement. */
+/** お知らせを表示する。呼び出し元は閉じる操作を待たない。 */
 export async function showNotice(options: Omit<ConfirmDialogOptions, "noticeOnly" | "amountMax" | "textInput">) {
   try {
     await openConfirmDialog({ ...options, noticeOnly: true }, crypto.randomUUID());

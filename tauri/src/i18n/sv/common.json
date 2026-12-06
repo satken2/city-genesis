@@ -1,5 +1,6 @@
 {
   "common": {
+    "wishlistOnSteam": "Lägg till spelet på din önskelista på Steam!",
     "backendConnectionWaiting": "Kontrollerar anslutningen till kärnsimulatorn…",
     "loading": "Läser in…",
     "fetchError": "Det gick inte att hämta data",

@@ -1,5 +1,6 @@
 {
   "common": {
+    "wishlistOnSteam": "Føj spillet til din ønskeliste på Steam!",
     "backendConnectionWaiting": "Kontrollerer forbindelsen til kernesimulatoren…",
     "loading": "Indlæser…",
     "fetchError": "Data kunne ikke hentes",

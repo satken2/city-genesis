@@ -37,9 +37,12 @@ import { ReactNode, useEffect, useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { emit } from "@tauri-apps/api/event";
 import { EpochDate } from "../common/EpochDate";
+import { ExternalLinkButton } from "../common/ExternalLinkButton";
+import { MAX_UNVERIFIED_POPULATION } from "../../constants";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { STATUS_STYLE_MAP } from "../../local-constants";
 import { buildApiUrl, fetchApi } from "../../utils/api";
+import { STEAM_WISHLIST_LINK } from "../../utils/externalLinks";
 import { formatExactAmount, formatCompactAmount } from "../../utils/money";
 import { resolveIntlLocale, resolveLocalizedText } from "../../utils/locale";
 import { seasonImageUrl } from "../../utils/season";
@@ -595,6 +598,9 @@ export function EpochResultWindow({
       </div>{/* /.epoch-result-body */}
 
       <footer className="epoch-result-footer">
+        {report.population.before < MAX_UNVERIFIED_POPULATION && report.population.after >= MAX_UNVERIFIED_POPULATION && (
+          <ExternalLinkButton link={STEAM_WISHLIST_LINK} />
+        )}
         <SaveDialogButton kind="primary" onClick={() => void onClose()}>{t("common.close")}</SaveDialogButton>
       </footer>
     </div>

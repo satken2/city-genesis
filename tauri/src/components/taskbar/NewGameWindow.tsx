@@ -59,6 +59,7 @@ import clearedBadgeImage from "../../assets/images/ui/badge.png";
 import developmentNoticeImage from "../../assets/images/development_notice.jpg";
 import "./NewGameWindow.css";
 import { fetchApi } from "../../utils/api";
+import { STEAM_WISHLIST_LINK } from "../../utils/externalLinks";
 import { AssetPackEntry, SaveCompatibility, ScenarioEntry, ScenarioStartOption, fetchAssetPacks, prepareSaveLoad, saveError, scenarioDisplayTitle } from "../../utils/saves";
 import { ASSET_PACK_STANDARD, FREE_SUPPLY_OPTIONS, GROUND_COVER_TYPES, SKIP_CONSTRUCTION_OPTIONS } from "../../constants";
 import { SaveCompatibilityReason } from "../common/SaveVersionInfo";
@@ -163,7 +164,7 @@ const DEVELOPMENT_NOTICE: InfoDialogPage = {
   headingKey: "newGame.developmentNotice.heading",
   subheadingKey: "newGame.developmentNotice.subheading",
   textKey: "newGame.developmentNotice.text",
-  url: "https://store.steampowered.com/app/5021240/CityGenesis/",
+  link: STEAM_WISHLIST_LINK,
 };
 
 function scenarioIntroOf(scenario: ScenarioEntry): InfoDialogContent {

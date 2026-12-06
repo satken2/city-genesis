@@ -1,5 +1,6 @@
 {
   "common": {
+    "wishlistOnSteam": "เพิ่มเกมลงในรายการสิ่งที่อยากได้บน Steam!",
     "backendConnectionWaiting": "กำลังตรวจสอบการเชื่อมต่อกับตัวจำลองหลัก…",
     "loading": "กำลังโหลด...",
     "fetchError": "ดึงข้อมูลไม่สำเร็จ",

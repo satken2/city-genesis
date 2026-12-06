@@ -1,5 +1,6 @@
 {
   "common": {
+    "wishlistOnSteam": "أضف اللعبة إلى قائمة الأمنيات على Steam!",
     "backendConnectionWaiting": "جارٍ التحقق من الاتصال بمحاكي النواة…",
     "loading": "جارٍ التحميل...",
     "fetchError": "تعذّر جلب البيانات",

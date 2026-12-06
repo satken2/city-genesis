@@ -1,5 +1,6 @@
 {
   "common": {
+    "wishlistOnSteam": "Steam'de istek listene ekle!",
     "backendConnectionWaiting": "Çekirdek simülatör bağlantısı kontrol ediliyor…",
     "loading": "Yükleniyor...",
     "fetchError": "Veriler alınamadı",

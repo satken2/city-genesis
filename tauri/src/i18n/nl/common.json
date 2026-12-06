@@ -1,5 +1,6 @@
 {
   "common": {
+    "wishlistOnSteam": "Zet het spel op je Steam-verlanglijst!",
     "backendConnectionWaiting": "Verbinding met de kernsimulator controleren…",
     "loading": "Laden…",
     "fetchError": "Gegevens ophalen mislukt",

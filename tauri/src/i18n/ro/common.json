@@ -1,5 +1,6 @@
 {
   "common": {
+    "wishlistOnSteam": "Adaugă jocul la lista de dorințe pe Steam!",
     "backendConnectionWaiting": "Se verifică conexiunea cu simulatorul central…",
     "loading": "Se încarcă…",
     "fetchError": "Datele nu au putut fi obținute",

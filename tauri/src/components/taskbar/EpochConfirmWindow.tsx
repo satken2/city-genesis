@@ -160,7 +160,7 @@ export function EpochConfirmWindow({ apiBaseUrl, onClose }: EpochConfirmWindowPr
       language: i18n.language,
       onStarted: () => void getCurrentWindow().hide().catch(console.error),
     });
-    if (outcome === "completed") {
+    if (outcome === "completed" || outcome === "population-limit") {
       onClose();
     } else if (outcome === "failed") {
       await getCurrentWindow().show().catch(console.error);

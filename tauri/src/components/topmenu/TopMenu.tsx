@@ -11,7 +11,9 @@ import assetManagerIcon from "../../assets/images/menu/display-building.svg";
 import settingIcon from "../../assets/images/setting.png";
 import "./TopMenu.css";
 import { GAME_VERIFIED } from "../../constants";
+import { STEAM_WISHLIST_LINK } from "../../utils/externalLinks";
 import { CoreVersion, frontendVersion } from "../../utils/version";
+import { ExternalLinkButton } from "../common/ExternalLinkButton";
 
 type SessionStatePayload = {
   session: Record<string, unknown> | null;
@@ -143,6 +145,7 @@ export function TopMenu({ apiBaseUrl }: { apiBaseUrl: string }) {
 
   return (
     <div className="topmenu" data-tauri-drag-region style={{ backgroundImage: `url(${splashImage})` }}>
+      <ExternalLinkButton link={STEAM_WISHLIST_LINK} className="topmenu-wishlist" />
       <button
         className="topmenu-minimize"
         onClick={handleMinimize}

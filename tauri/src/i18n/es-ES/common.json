@@ -1,5 +1,6 @@
 {
   "common": {
+    "wishlistOnSteam": "¡Añádelo a tu lista de deseados en Steam!",
     "backendConnectionWaiting": "Verificando la conexión con el simulador principal…",
     "loading": "Cargando...",
     "fetchError": "No se pudieron obtener los datos",

@@ -46,7 +46,7 @@
  * object selections, preventing duplicate playback/opening.
  * It also handles the 3D view's `drive:request` so the selection screen receives text in the current language.
  */
-import { MAX_UNVERIFIED_POPULATION, PLAY_MODE_SCENARIO } from "../../constants";
+import { PLAY_MODE_SCENARIO } from "../../constants";
 
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
@@ -78,7 +78,7 @@ import {
   isCautionNotification,
   type L1Notification,
 } from "../../utils/cityNotifications";
-import { executeEpochs } from "../../utils/epochExecution";
+import { executeEpochs, showPopulationLimitNotice } from "../../utils/epochExecution";
 import { BudgetMiniMeter } from "./BudgetMiniMeter";
 import { EpochCountdown } from "./EpochCountdown";
 import { EpochProgressOverlay } from "./EpochProgressOverlay";
@@ -354,14 +354,10 @@ export function Cockpit() {
     [toggleBulldozer],
   );
 
-  // Keep the button enabled at the unverified population limit and explain the reason on click, because a
-  // disabled button alone does not tell players why they cannot proceed.
+  // 上限を超えても実行ボタンを押せるようにして、ターンを進められない理由を伝える。
   const notifyPopulationLimit = useCallback(() => {
     if (!populationLimitReached) return false;
-    void showNotification({
-      message: t("errors.UNVERIFIED_POPULATION_LIMIT", { limit: MAX_UNVERIFIED_POPULATION }),
-      durationMs: 8000,
-    }).catch(console.error);
+    void showPopulationLimitNotice(t);
     return true;
   }, [populationLimitReached, t]);
 
@@ -377,7 +373,7 @@ export function Cockpit() {
     }
     void executeEpochs({ apiBaseUrl, count: 1, t, language: i18n.language })
       .then((outcome) => {
-        if (outcome === "failed") stop();
+        if (outcome === "failed" || outcome === "population-limit") stop();
       })
       .catch(console.error);
   }, [apiBaseUrl, i18n.language, notifyPopulationLimit, t]);

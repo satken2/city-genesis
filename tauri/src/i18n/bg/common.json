@@ -1,5 +1,6 @@
 {
   "common": {
+    "wishlistOnSteam": "Добавете в списъка с желания в Steam!",
     "backendConnectionWaiting": "Проверка на връзката със симулационното ядро…",
     "loading": "Зареждане…",
     "fetchError": "Данните не можаха да бъдат получени",

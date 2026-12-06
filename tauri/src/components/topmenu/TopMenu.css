@@ -12,6 +12,13 @@
   overflow: hidden;
 }
 
+.topmenu-wishlist {
+  position: absolute;
+  top: 1rem;
+  inset-inline-start: 1rem;
+  max-inline-size: calc(100% - 5rem);
+}
+
 .topmenu-minimize {
   position: absolute;
   top: 1rem;

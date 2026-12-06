@@ -867,7 +867,9 @@
 /* ── Footer: right-aligned Close button ── */
 .epoch-result-footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
+  gap: 8px;
   flex: 0 0 auto;
   padding: 16px 28px 20px;
 }

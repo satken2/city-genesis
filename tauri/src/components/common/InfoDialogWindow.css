@@ -90,29 +90,16 @@
   color: var(--flat-danger);
 }
 
-.info-dialog-link {
-  align-self: flex-start;
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  background: none;
-  font-family: inherit;
-  font-size: 1rem;
-  text-align: start;
-  overflow-wrap: anywhere;
-  color: var(--flat-accent);
-  cursor: pointer;
-}
-
-.info-dialog-link:hover {
-  background: none;
-  text-decoration: underline;
+.info-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-top: 8px;
 }
 
 .info-dialog-button {
-  flex-shrink: 0;
-  align-self: flex-end;
-  margin-top: 8px;
   padding: 8px 28px;
   font-size: 1rem;
   font-weight: 600;

@@ -1,5 +1,6 @@
 {
   "common": {
+    "wishlistOnSteam": "Auf die Steam-Wunschliste setzen!",
     "backendConnectionWaiting": "Verbindung zum Kernsimulator wird geprüft…",
     "loading": "Wird geladen...",
     "fetchError": "Daten konnten nicht abgerufen werden",

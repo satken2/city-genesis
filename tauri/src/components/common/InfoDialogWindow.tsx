@@ -18,11 +18,12 @@
 
 import { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { openUrl } from "@tauri-apps/plugin-opener";
 import { useTranslation } from "react-i18next";
 import { describeError } from "../../utils/errors";
+import type { ExternalLink } from "../../utils/externalLinks";
 import { resolveLocalizedText } from "../../utils/locale";
 import { scenarioDisplayTitle, type ScenarioEntry } from "../../utils/saves";
+import { ExternalLinkButton } from "./ExternalLinkButton";
 import { ScenarioThumbnail } from "./ScenarioThumbnail";
 import { StartSettingsPage } from "./StartSettingsPage";
 import "./InfoDialogWindow.css";
@@ -37,8 +38,7 @@ type TextPage = {
   headingKey: string;
   subheadingKey: string;
   textKey: string;
-  /** Shown after the explanation and opened in the default browser, because text in the WebView cannot be selected or copied. */
-  url?: string;
+  link?: ExternalLink;
 };
 
 export type InfoDialogPage = TextPage | { kind: "scenario_start"; scenario: ScenarioIntro };
@@ -103,9 +103,12 @@ export function InfoDialogWindow({ apiBaseUrl, content, onClose }: InfoDialogWin
         <>
           <TextPageView page={page} />
           {error && <p className="info-dialog-error" role="alert">{error}</p>}
-          <button className="info-dialog-button" type="button" disabled={openingScenario} onClick={done}>
-            {buttonLabel}
-          </button>
+          <div className="info-dialog-actions">
+            {page.link && <ExternalLinkButton link={page.link} />}
+            <button className="info-dialog-button" type="button" disabled={openingScenario} onClick={done}>
+              {buttonLabel}
+            </button>
+          </div>
         </>
       )}
     </div>
@@ -125,11 +128,6 @@ function TextPageView({ page }: { page: TextPage }) {
         <h2 className="info-dialog-heading">{t(page.headingKey)}</h2>
         <h3 className="info-dialog-subheading">{t(page.subheadingKey)}</h3>
         <p className="info-dialog-text">{t(page.textKey)}</p>
-        {page.url && (
-          <button className="info-dialog-link" type="button" onClick={() => void openUrl(page.url!)}>
-            {page.url}
-          </button>
-        )}
       </div>
     </>
   );

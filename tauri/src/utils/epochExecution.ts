@@ -1,13 +1,16 @@
-import { describeError } from "./errors";
+import { describeError, errorInfo } from "./errors";
 import type { TFunction } from "i18next";
 import { invoke } from "@tauri-apps/api/core";
 import { emit } from "@tauri-apps/api/event";
+import { MAX_UNVERIFIED_POPULATION } from "../constants";
 import type { EpochReport } from "../components/taskbar/EpochResultWindow";
 import type { ExpansionProposal } from "../components/development/CityExpansionProposalWindow";
 import type { QuestNotification } from "../types";
 import { showUnlockedAchievements, takeUnlockedAchievements } from "./achievements";
 import { buildApiUrl, fetchApi } from "./api";
+import { showNotice } from "./confirmDialog";
 import { beginEpochPresentation } from "./epochPresentation";
+import { STEAM_WISHLIST_LINK } from "./externalLinks";
 import { sendSessionReload } from "./ipc";
 import epochStartSound from "../assets/sounds/epoch-start.opus";
 import { resolveLocalizedText } from "./locale";
@@ -33,11 +36,20 @@ type EpochResponse = {
 };
 
 /**
- * Epoch execution outcome: completed means executed, even if results display failed, to prevent rerunning
- * completed work. failed means not executed (reason already notified). superseded means the city switched during
- * execution and results were not displayed.
+ * completed は計算済みで、結果表示に失敗しても再実行しない。failed は計算前の失敗、population-limit は
+ * 未認証での人口上限による拒否。superseded は実行中に都市が切り替わったため、結果を表示しなかったことを示す。
  */
-export type EpochExecutionOutcome = "completed" | "failed" | "superseded";
+export type EpochExecutionOutcome = "completed" | "failed" | "population-limit" | "superseded";
+
+const POPULATION_LIMIT_ERROR = "UNVERIFIED_POPULATION_LIMIT";
+
+export function showPopulationLimitNotice(t: TFunction, limit = MAX_UNVERIFIED_POPULATION) {
+  return showNotice({
+    titleKey: "windowType.info_dialog",
+    message: describeError({ code: POPULATION_LIMIT_ERROR, params: { limit } }, t),
+    link: STEAM_WISHLIST_LINK,
+  });
+}
 
 /** 左上の結果カード(`hud/EpochResultCard`)へ渡す結果。カードを押すと同じ内容で全画面の結果ウィンドウを開く。 */
 export type EpochResultParams = {
@@ -57,7 +69,8 @@ export const EPOCH_RESULT_EVENT = "epoch:result";
  * 計算完了後に日没・暗転を待って都市を再取得し、結果をカードへ渡し、クエスト達成の祝い・実績・道路網拡張の提案を
  * 出して演出を終える。演出が終わるとUnityは日の出へ進む。結果の確認は待たない。
  *
- * 拒否・通信失敗では演出を解除し、共通のエラー処理で理由を通知する。onStartedは実行の確定時に呼ぶ。
+ * 拒否・通信失敗では演出を解除して理由を通知する。未認証の人口上限では、再試行用の確認画面を閉じて
+ * Steam ストアへのボタンがあるお知らせを表示する。onStartedは実行の確定時に呼ぶ。
  */
 export async function executeEpochs(options: {
   apiBaseUrl: string;
@@ -139,6 +152,11 @@ export async function executeEpochs(options: {
     console.error("failed to execute epoch", error);
     if (presentation && !await presentation.isCurrent().catch(() => true)) return "superseded";
     await presentation?.finish().catch(console.error);
+    const { code, params } = errorInfo(error);
+    if (!simulationCompleted && code === POPULATION_LIMIT_ERROR) {
+      await showPopulationLimitNotice(t, typeof params.limit === "number" ? params.limit : undefined);
+      return "population-limit";
+    }
     void showNotification({
       message: t("epochConfirm.errorFailed", { reason: describeError(error, t) }),
       durationMs: 8000,

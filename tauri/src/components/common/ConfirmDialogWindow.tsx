@@ -19,6 +19,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { emitConfirmDialogResult, type ConfirmDialogRequest } from "../../utils/confirmDialog";
+import { ExternalLinkButton } from "./ExternalLinkButton";
 import "./ConfirmDialogWindow.css";
 
 type ConfirmDialogWindowProps = {
@@ -49,7 +50,7 @@ export function ConfirmDialogWindow({ request, onClose }: ConfirmDialogWindowPro
     currentRequestIdRef.current = requestId;
     answeredRef.current = false;
     setInputText(textInput?.initialValue ?? "");
-    // Initially focus Cancel to prevent accidental confirmation with Enter. A notice has only the confirmation.
+    // 誤って確定しないよう最初はキャンセルにフォーカスする。お知らせでは閉じるボタンを選ぶ。
     if (request?.noticeOnly) confirmButtonRef.current?.focus();
     else if (request?.amountMax !== undefined || textInput) inputRef.current?.focus();
     else cancelButtonRef.current?.focus();
@@ -86,6 +87,7 @@ export function ConfirmDialogWindow({ request, onClose }: ConfirmDialogWindowPro
         />
       )}
       <div className="confirm-dialog-actions">
+        {request.link && <ExternalLinkButton link={request.link} />}
         {amountMax !== undefined && (
           <label className="confirm-dialog-amount">
             <input

@@ -1,5 +1,6 @@
 {
   "common": {
+    "wishlistOnSteam": "Lisää peli Steam-toivelistallesi!",
     "backendConnectionWaiting": "Tarkistetaan yhteyttä ydinsimulaattoriin…",
     "loading": "Ladataan…",
     "fetchError": "Tietojen haku epäonnistui",

@@ -100,8 +100,9 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
   const code = ts.transpileModule(source, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
   }).outputText;
-  for (const scenario of ["success", "failure", "no-report", "cancel-sunset", "sunset-error", "cancel-achievements", "result-error", "autosave-off"]) {
-    const calls = [], playedSounds = [], exports = {};
+  for (const scenario of ["success", "failure", "population-limit", "no-report", "cancel-sunset", "sunset-error", "cancel-achievements", "result-error", "autosave-off"]) {
+    const calls = [], playedSounds = [], notices = [], exports = {};
+    const wishlistLink = { url: "steam-store-url", labelKey: "common.wishlistOnSteam" };
     let resolveReady, resolveCore, resolveSunset, current = true, reloads = 0, finishes = 0, notifications = 0, autosaves = 0;
     const ready = new Promise(resolve => { resolveReady = resolve; });
     const core = new Promise(resolve => { resolveCore = resolve; });
@@ -133,6 +134,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
             assert.equal(url, "http://core/api/v1/epochs?count=3");
             calls.push("compute");
             if (scenario === "failure") throw new Error("core failed");
+            if (scenario === "population-limit") throw { code: "UNVERIFIED_POPULATION_LIMIT", params: { limit: 1200 } };
             return await core;
           },
         };
@@ -144,7 +146,13 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
         if (name === "./notification") return { showNotification: async () => { notifications++; } };
         if (name === "./playSound") return { playSound: (src) => { playedSounds.push(src); } };
         if (name === "../assets/sounds/epoch-start.opus") return { default: "epoch-start.opus" };
-        if (name === "./errors") return { describeError: () => "failed" };
+        if (name === "./errors") return {
+          errorInfo: (error) => ({ code: error.code, params: error.params ?? {} }),
+          describeError: (error) => error.params ? `${error.code}: ${error.params.limit}` : "failed",
+        };
+        if (name === "../constants") return { MAX_UNVERIFIED_POPULATION: 1000 };
+        if (name === "./externalLinks") return { STEAM_WISHLIST_LINK: wishlistLink };
+        if (name === "./confirmDialog") return { showNotice: async (notice) => { notices.push(notice); calls.push("notice"); } };
         if (name === "./locale") return { resolveLocalizedText: value => value };
         if (name === "./log") return { logInfoToFile: () => {} };
         if (name === "./saves") return { requestSave: async (request) => { assert.equal(request.kind, "autosave"); autosaves++; } };
@@ -158,11 +166,22 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
     assert.deepEqual(calls, []);
     resolveReady();
     await flush();
+    if (scenario === "population-limit") {
+      assert.equal(await outcome, "population-limit");
+      assert.deepEqual(calls, ["compute", "finish", "notice"]);
+      assert.equal(notices[0].titleKey, "windowType.info_dialog");
+      assert.equal(notices[0].message, "UNVERIFIED_POPULATION_LIMIT: 1200");
+      assert.equal(notices[0].link, wishlistLink);
+      assert.equal(notifications, 0);
+      assert.equal(autosaves, 0);
+      continue;
+    }
     assert.deepEqual(calls, scenario === "failure" ? ["compute", "finish"] : ["compute"]);
     if (scenario === "failure") {
       assert.equal(await outcome, "failed");
       assert.equal(finishes, 1);
       assert.equal(notifications, 1);
+      assert.equal(notices.length, 0);
       assert.equal(autosaves, 0);
       continue;
     }

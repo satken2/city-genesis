@@ -1,5 +1,6 @@
 {
   "common": {
+    "wishlistOnSteam": "Додайте гру до списку бажаного у Steam!",
     "backendConnectionWaiting": "Перевірка з'єднання з основним симулятором…",
     "loading": "Завантаження...",
     "fetchError": "Не вдалося отримати дані",
