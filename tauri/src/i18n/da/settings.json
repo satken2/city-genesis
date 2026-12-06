@@ -172,6 +172,9 @@
     "deleteFailed": "Kunne ikke slette",
     "openFolderButton": "Vis mappens placering",
     "scenario": "Scenarie",
-    "autosaveName": "{{name}} (automatisk gemt)"
+    "autosaveName": "{{name}} (automatisk gemt)",
+    "tabSaves": "Gemte spil",
+    "tabAutosave": "Automatisk gemning",
+    "noAutosaves": "Der er ingen automatisk gemte spil"
   }
 }

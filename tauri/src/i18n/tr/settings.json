@@ -172,6 +172,9 @@
     "deleteFailed": "Silme başarısız oldu",
     "openFolderButton": "Klasör konumunu göster",
     "scenario": "Senaryo",
-    "autosaveName": "{{name}} (otomatik kayıt)"
+    "autosaveName": "{{name}} (otomatik kayıt)",
+    "tabSaves": "Kayıtlar",
+    "tabAutosave": "Otomatik kayıt",
+    "noAutosaves": "Otomatik kayıt yok"
   }
 }

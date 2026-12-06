@@ -172,6 +172,9 @@
     "deleteFailed": "Löschen fehlgeschlagen",
     "openFolderButton": "Speicherordner anzeigen",
     "scenario": "Szenario",
-    "autosaveName": "{{name}} (automatische Speicherung)"
+    "autosaveName": "{{name}} (automatische Speicherung)",
+    "tabSaves": "Spielstände",
+    "tabAutosave": "Automatische Speicherung",
+    "noAutosaves": "Keine automatischen Speicherungen vorhanden"
   }
 }

@@ -172,6 +172,9 @@
     "deleteFailed": "Ștergerea a eșuat",
     "openFolderButton": "Deschide folderul salvărilor",
     "scenario": "Scenariu",
-    "autosaveName": "{{name}} (salvare automată)"
+    "autosaveName": "{{name}} (salvare automată)",
+    "tabSaves": "Salvări",
+    "tabAutosave": "Salvare automată",
+    "noAutosaves": "Nu există salvări automate"
   }
 }

@@ -172,6 +172,9 @@
     "deleteFailed": "删除失败",
     "openFolderButton": "显示文件夹位置",
     "scenario": "场景",
-    "autosaveName": "{{name}}（自动存档）"
+    "autosaveName": "{{name}}（自动存档）",
+    "tabSaves": "存档数据",
+    "tabAutosave": "自动保存",
+    "noAutosaves": "没有自动存档"
   }
 }

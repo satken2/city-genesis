@@ -172,6 +172,9 @@
     "deleteFailed": "Не удалось удалить",
     "openFolderButton": "Открыть папку сохранений",
     "scenario": "Сценарий",
-    "autosaveName": "{{name}} (автосохранение)"
+    "autosaveName": "{{name}} (автосохранение)",
+    "tabSaves": "Сохранения",
+    "tabAutosave": "Автосохранение",
+    "noAutosaves": "Нет автосохранений"
   }
 }

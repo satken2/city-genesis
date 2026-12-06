@@ -172,6 +172,9 @@
     "deleteFailed": "Não foi possível eliminar",
     "openFolderButton": "Abrir pasta dos jogos guardados",
     "scenario": "Cenário",
-    "autosaveName": "{{name}} (guardado automaticamente)"
+    "autosaveName": "{{name}} (guardado automaticamente)",
+    "tabSaves": "Jogos guardados",
+    "tabAutosave": "Guardados automaticamente",
+    "noAutosaves": "Não há jogos guardados automaticamente"
   }
 }

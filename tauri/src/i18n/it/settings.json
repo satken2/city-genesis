@@ -172,6 +172,9 @@
     "deleteFailed": "Eliminazione non riuscita",
     "openFolderButton": "Apri la cartella dei salvataggi",
     "scenario": "Scenario",
-    "autosaveName": "{{name}} (salvataggio automatico)"
+    "autosaveName": "{{name}} (salvataggio automatico)",
+    "tabSaves": "Partite salvate",
+    "tabAutosave": "Salvataggio automatico",
+    "noAutosaves": "Nessun salvataggio automatico"
   }
 }

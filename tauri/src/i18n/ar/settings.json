@@ -172,6 +172,9 @@
     "deleteFailed": "تعذّر الحذف",
     "openFolderButton": "إظهار موقع المجلد",
     "scenario": "السيناريو",
-    "autosaveName": "{{name}} (حفظ تلقائي)"
+    "autosaveName": "{{name}} (حفظ تلقائي)",
+    "tabSaves": "بيانات الحفظ",
+    "tabAutosave": "الحفظ التلقائي",
+    "noAutosaves": "لا توجد بيانات حفظ تلقائي"
   }
 }

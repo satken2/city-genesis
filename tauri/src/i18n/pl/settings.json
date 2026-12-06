@@ -172,6 +172,9 @@
     "deleteFailed": "Nie udało się usunąć",
     "openFolderButton": "Pokaż folder z zapisami",
     "scenario": "Scenariusz",
-    "autosaveName": "{{name}} (autozapis)"
+    "autosaveName": "{{name}} (autozapis)",
+    "tabSaves": "Zapisy gry",
+    "tabAutosave": "Autozapis",
+    "noAutosaves": "Brak autozapisów"
   }
 }

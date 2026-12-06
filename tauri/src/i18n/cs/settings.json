@@ -172,6 +172,9 @@
     "deleteFailed": "Smazání se nezdařilo",
     "openFolderButton": "Otevřít složku s uloženými hrami",
     "scenario": "Scénář",
-    "autosaveName": "{{name}} (automatické uložení)"
+    "autosaveName": "{{name}} (automatické uložení)",
+    "tabSaves": "Uložené hry",
+    "tabAutosave": "Automatická uložení",
+    "noAutosaves": "Žádná automatická uložení"
   }
 }

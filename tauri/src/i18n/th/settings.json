@@ -172,6 +172,9 @@
     "deleteFailed": "ลบไม่สำเร็จ",
     "openFolderButton": "เปิดโฟลเดอร์ไฟล์เซฟ",
     "scenario": "ฉาก",
-    "autosaveName": "{{name}} (บันทึกอัตโนมัติ)"
+    "autosaveName": "{{name}} (บันทึกอัตโนมัติ)",
+    "tabSaves": "ไฟล์เซฟ",
+    "tabAutosave": "บันทึกอัตโนมัติ",
+    "noAutosaves": "ไม่มีไฟล์บันทึกอัตโนมัติ"
   }
 }

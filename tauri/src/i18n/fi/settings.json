@@ -172,6 +172,9 @@
     "deleteFailed": "Poisto epäonnistui",
     "openFolderButton": "Avaa tallennuskansio",
     "scenario": "Skenaario",
-    "autosaveName": "{{name}} (automaattitallennus)"
+    "autosaveName": "{{name}} (automaattitallennus)",
+    "tabSaves": "Tallennukset",
+    "tabAutosave": "Automaattitallennus",
+    "noAutosaves": "Automaattitallennuksia ei ole"
   }
 }

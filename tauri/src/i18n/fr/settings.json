@@ -172,6 +172,9 @@
     "deleteFailed": "Échec de la suppression",
     "openFolderButton": "Afficher le dossier",
     "scenario": "Scénario",
-    "autosaveName": "{{name}} (sauvegarde automatique)"
+    "autosaveName": "{{name}} (sauvegarde automatique)",
+    "tabSaves": "Sauvegardes",
+    "tabAutosave": "Sauvegarde automatique",
+    "noAutosaves": "Aucune sauvegarde automatique"
   }
 }

@@ -172,6 +172,9 @@
     "deleteFailed": "Verwijderen mislukt",
     "openFolderButton": "Opslagmap openen",
     "scenario": "Scenario",
-    "autosaveName": "{{name}} (automatisch opgeslagen)"
+    "autosaveName": "{{name}} (automatisch opgeslagen)",
+    "tabSaves": "Opgeslagen spellen",
+    "tabAutosave": "Automatisch opgeslagen",
+    "noAutosaves": "Geen automatisch opgeslagen spellen"
   }
 }

@@ -172,6 +172,9 @@
     "deleteFailed": "Gagal menghapus",
     "openFolderButton": "Tampilkan lokasi folder",
     "scenario": "Skenario",
-    "autosaveName": "{{name}} (simpan otomatis)"
+    "autosaveName": "{{name}} (simpan otomatis)",
+    "tabSaves": "Data simpanan",
+    "tabAutosave": "Simpan otomatis",
+    "noAutosaves": "Tidak ada data simpan otomatis"
   }
 }

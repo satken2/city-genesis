@@ -982,23 +982,45 @@ assert.deepEqual(state.calls.slice(callsBeforeNewGameMenu), [{ command: "open_re
 assert.equal(menuClosed, menuClosedBeforeNewGame + 1, "the system menu closes after opening the scenario browser");
 await act(async () => { root.unmount(); });
 
-// セーブ一覧: 新しいものが先頭。名前(無ければ都市名)・元のシナリオ・言語の国旗を出し、削除は知らせずに一覧から外す。
+// セーブ一覧: 通常セーブと自動保存をタブで分け、各タブ内は新しいものが先頭。
+// 名前(無ければ都市名)・元のシナリオ・言語の国旗を出し、削除は知らせずに一覧から外す。
 saveRequests.length = 0;
 currentSaveId = "new";
 savedGames = {
   old: { ...saveEntry, id: "old", save_name: "古い", saved_at: "20260101_100000", language: "en" },
   new: { ...saveEntry, id: "new", scenario_title: { en: "Port" } },
+  "auto-new": { ...saveEntry, id: "auto-new", save_name: "港町", saved_at: "20261001_120000", autosave: true },
+  "auto-old": { ...saveEntry, id: "auto-old", save_name: "山町", saved_at: "20260201_120000", autosave: true },
 };
 let listClosed = false;
 root = createRoot(container);
 await act(async () => { root.render(<SaveListWindow apiBaseUrl="http://test" onClose={() => { listClosed = true; }} />); });
 await settle();
+const saveListTabs = () => [...container.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+assert.deepEqual(saveListTabs().map(tab => tab.textContent), ["saveList.tabSaves", "saveList.tabAutosave"]);
+assert.equal(saveListTabs()[0].getAttribute("aria-selected"), "true");
 const saveCards = () => [...container.querySelectorAll<HTMLElement>(".save-card")];
-assert.deepEqual(saveCards().map(card => card.querySelector(".save-card-name")?.textContent), ["港町", "古い"]);
+assert.deepEqual(saveCards().map(card => card.querySelector(".save-card-name")?.textContent), ["港町", "古い"],
+  "autosaves do not appear in the manual saves tab");
 assert.deepEqual(saveCards().map(card => card.querySelector(".save-card-flag")?.textContent), ["🇯🇵", "🇺🇸"]);
 assert.equal(saveCards()[0].querySelector(".save-card-scenario")?.textContent, "Port");
 assert.equal(saveCards()[1].querySelector(".save-card-scenario"), null, "saves without a scenario title show no scenario line");
 assert.ok(saveCards()[0].classList.contains("save-card--current"));
+await act(async () => { saveListTabs()[1].click(); });
+assert.equal(saveListTabs()[1].getAttribute("aria-selected"), "true");
+assert.deepEqual(saveCards().map(card => card.querySelector(".save-card-name")?.textContent),
+  ["saveList.autosaveName", "saveList.autosaveName"], "switching to autosave lists only autosaves");
+await act(async () => { saveCards()[0].querySelector<HTMLButtonElement>(".save-card-delete")!.click(); });
+await act(async () => { [...saveDialog()!.querySelectorAll("button")].find(named("saveList.deleteButton"))!.click(); });
+await settle();
+assert.deepEqual(saveRequests.map(request => [request.method, request.url.replace("http://test", "")]), [["DELETE", "/api/v1/saves/auto-new"]]);
+await act(async () => { saveCards()[0].querySelector<HTMLButtonElement>(".save-card-delete")!.click(); });
+await act(async () => { [...saveDialog()!.querySelectorAll("button")].find(named("saveList.deleteButton"))!.click(); });
+await settle();
+assert.equal(saveCards().length, 0);
+assert.equal(container.querySelector(".save-list-empty")?.textContent, "saveList.noAutosaves");
+await act(async () => { saveListTabs()[0].click(); });
+saveRequests.length = 0;
 await act(async () => { saveCards()[1].querySelector<HTMLButtonElement>(".save-card-delete")!.click(); });
 assert.equal(saveDialog()?.getAttribute("aria-label"), "古い");
 await act(async () => { [...saveDialog()!.querySelectorAll("button")].find(named("saveList.deleteButton"))!.click(); });

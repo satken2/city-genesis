@@ -172,6 +172,9 @@
     "deleteFailed": "Gagal memadam",
     "openFolderButton": "Buka folder simpanan",
     "scenario": "Senario",
-    "autosaveName": "{{name}} (simpan automatik)"
+    "autosaveName": "{{name}} (simpan automatik)",
+    "tabSaves": "Data simpanan",
+    "tabAutosave": "Simpan automatik",
+    "noAutosaves": "Tiada data simpan automatik"
   }
 }

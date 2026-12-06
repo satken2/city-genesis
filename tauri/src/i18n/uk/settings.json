@@ -172,6 +172,9 @@
     "deleteFailed": "Не вдалося видалити",
     "openFolderButton": "Відкрити теку збережень",
     "scenario": "Сценарій",
-    "autosaveName": "{{name}} (автозбереження)"
+    "autosaveName": "{{name}} (автозбереження)",
+    "tabSaves": "Збереження",
+    "tabAutosave": "Автозбереження",
+    "noAutosaves": "Автозбережень немає"
   }
 }

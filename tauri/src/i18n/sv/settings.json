@@ -172,6 +172,9 @@
     "deleteFailed": "Det gick inte att ta bort",
     "openFolderButton": "Visa mappen",
     "scenario": "Scenario",
-    "autosaveName": "{{name}} (automatiskt sparat)"
+    "autosaveName": "{{name}} (automatiskt sparat)",
+    "tabSaves": "Sparade spel",
+    "tabAutosave": "Automatisk sparning",
+    "noAutosaves": "Inga automatiskt sparade spel"
   }
 }

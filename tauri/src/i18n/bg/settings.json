@@ -172,6 +172,9 @@
     "deleteFailed": "Изтриването е неуспешно",
     "openFolderButton": "Покажи папката",
     "scenario": "Сценарий",
-    "autosaveName": "{{name}} (автоматичен запис)"
+    "autosaveName": "{{name}} (автоматичен запис)",
+    "tabSaves": "Запазени игри",
+    "tabAutosave": "Автоматичен запис",
+    "noAutosaves": "Няма автоматични записи"
   }
 }

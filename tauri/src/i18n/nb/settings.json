@@ -172,6 +172,9 @@
     "deleteFailed": "Kunne ikke slette",
     "openFolderButton": "Vis mappeplassering",
     "scenario": "Scenario",
-    "autosaveName": "{{name}} (autolagring)"
+    "autosaveName": "{{name}} (autolagring)",
+    "tabSaves": "Lagrede spill",
+    "tabAutosave": "Autolagring",
+    "noAutosaves": "Ingen autolagringer"
   }
 }

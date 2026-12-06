@@ -172,6 +172,9 @@
     "deleteFailed": "Falha ao excluir",
     "openFolderButton": "Mostrar local da pasta",
     "scenario": "Cenário",
-    "autosaveName": "{{name}} (salvamento automático)"
+    "autosaveName": "{{name}} (salvamento automático)",
+    "tabSaves": "Jogos salvos",
+    "tabAutosave": "Salvamento automático",
+    "noAutosaves": "Nenhum salvamento automático"
   }
 }

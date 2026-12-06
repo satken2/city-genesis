@@ -172,6 +172,9 @@
     "deleteFailed": "削除に失敗しました",
     "openFolderButton": "フォルダの場所を表示",
     "scenario": "シナリオ",
-    "autosaveName": "{{name}}（自動保存）"
+    "autosaveName": "{{name}}（自動保存）",
+    "tabSaves": "セーブデータ",
+    "tabAutosave": "自動保存",
+    "noAutosaves": "自動保存がありません"
   }
 }

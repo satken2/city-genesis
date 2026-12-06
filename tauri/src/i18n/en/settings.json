@@ -172,6 +172,9 @@
     "deleteFailed": "Delete failed",
     "openFolderButton": "Open Save Folder",
     "scenario": "Scenario",
-    "autosaveName": "{{name}} (autosave)"
+    "autosaveName": "{{name}} (autosave)",
+    "tabSaves": "Save Data",
+    "tabAutosave": "Autosave",
+    "noAutosaves": "No autosaves found"
   }
 }

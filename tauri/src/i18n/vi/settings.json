@@ -172,6 +172,9 @@
     "deleteFailed": "Không thể xóa",
     "openFolderButton": "Mở thư mục lưu",
     "scenario": "Kịch bản",
-    "autosaveName": "{{name}} (tự động lưu)"
+    "autosaveName": "{{name}} (tự động lưu)",
+    "tabSaves": "Dữ liệu lưu",
+    "tabAutosave": "Tự động lưu",
+    "noAutosaves": "Không có dữ liệu tự động lưu"
   }
 }

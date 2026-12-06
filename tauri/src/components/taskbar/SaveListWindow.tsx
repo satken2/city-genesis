@@ -2,6 +2,7 @@
  * Save list (load screen), opened separately from Load in the system or top menu.
  *
  * No title bar (registry chromeless); close through the footer or Esc.
+ * 通常セーブと自動保存はタブで分けて表示する(初期表示は通常セーブ)。
  * Each card shows the saved 3D image, name, source scenario title, city-language flag, population, and game
  * date. Place the real save timestamp separately at bottom right to distinguish it from game date.
  * Newest saves first. Mark the loaded save with a solid left block and badge.
@@ -13,6 +14,7 @@ import { useState, useCallback, useEffect, useMemo, type CSSProperties } from "r
 import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import { EpochDate } from "../common/EpochDate";
+import { FlatTabs } from "../common/FlatTabs";
 import { SaveVersionInfo } from "../common/SaveVersionInfo";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { isSupportedLanguage, resolveIntlLocale, resolveLocalizedText, type SupportedLanguage } from "../../utils/locale";
@@ -37,6 +39,8 @@ type SessionInfo = {
 };
 
 type Pending = { kind: "load" | "delete"; entry: SaveEntry };
+
+type SaveListTab = "manual" | "autosave";
 
 /** City-language flag emoji. Country follows the Intl locale region in utils/locale.ts; use Mexico for es-419, which has no country region. */
 const LANGUAGE_FLAGS: Record<SupportedLanguage, string> = {
@@ -82,6 +86,7 @@ export function SaveListWindow({ apiBaseUrl, onClose }: SaveListWindowProps) {
   const locale = resolveIntlLocale(i18n.language);
   const [saveEntries, setSaveEntries] = useState<SaveEntry[]>([]);
   const [currentSaveId, setCurrentSaveId] = useState<string | null>(null);
+  const [tab, setTab] = useState<SaveListTab>("manual");
   const [loading, setLoading] = useState(true);
   const [pending, setPending] = useState<Pending | null>(null);
   const [busy, setBusy] = useState(false);
@@ -106,6 +111,11 @@ export function SaveListWindow({ apiBaseUrl, onClose }: SaveListWindowProps) {
   const sortedEntries = useMemo(
     () => [...saveEntries].sort((a, b) => (b.saved_at ?? "").localeCompare(a.saved_at ?? "")),
     [saveEntries],
+  );
+
+  const visibleEntries = useMemo(
+    () => sortedEntries.filter(entry => Boolean(entry.autosave) === (tab === "autosave")),
+    [sortedEntries, tab],
   );
 
   const dismiss = useCallback(() => {
@@ -195,20 +205,35 @@ export function SaveListWindow({ apiBaseUrl, onClose }: SaveListWindowProps) {
     <div className="save-list">
       <header className="save-list-hero">
         <span className="save-list-overline">{t("saveLoad.load")}</span>
-        <h1 className="save-list-title">{t("windowType.save_list")}</h1>
+        <FlatTabs<SaveListTab>
+          label={t("windowType.save_list")}
+          idPrefix="save-list"
+          active={tab}
+          onChange={setTab}
+          tabs={[
+            { id: "manual", label: t("saveList.tabSaves") },
+            { id: "autosave", label: t("saveList.tabAutosave") },
+          ]}
+        />
       </header>
 
-      <div className="save-list-scroll">
+      <div
+        className="save-list-scroll"
+        key={tab}
+        role="tabpanel"
+        id={`save-list-panel-${tab}`}
+        aria-labelledby={`save-list-tab-${tab}`}
+      >
         {loading ? (
           <div className="save-list-empty">{t("saveList.loading")}</div>
-        ) : sortedEntries.length === 0 ? (
+        ) : visibleEntries.length === 0 ? (
           <div className="save-list-empty">
             <CityIcon className="save-list-empty-icon" />
-            {t("saveList.noSaves")}
+            {t(tab === "autosave" ? "saveList.noAutosaves" : "saveList.noSaves")}
           </div>
         ) : (
           <ul className="save-list-items">
-            {sortedEntries.map((entry, index) => {
+            {visibleEntries.map((entry, index) => {
               const isCurrent = entry.id === currentSaveId;
               const scenarioTitle = resolveLocalizedText(entry.scenario_title, i18n.language);
               const name = saveDisplayName(entry, t);

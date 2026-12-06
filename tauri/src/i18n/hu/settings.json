@@ -172,6 +172,9 @@
     "deleteFailed": "Nem sikerült a törlés",
     "openFolderButton": "Mentési mappa megnyitása",
     "scenario": "Forgatókönyv",
-    "autosaveName": "{{name}} (automatikus mentés)"
+    "autosaveName": "{{name}} (automatikus mentés)",
+    "tabSaves": "Mentések",
+    "tabAutosave": "Automatikus mentés",
+    "noAutosaves": "Nincs automatikus mentés"
   }
 }
