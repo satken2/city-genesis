@@ -3,7 +3,12 @@ guid: 40c2625195859764d8da94f46069d606
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_CRANE_WHITE_LINE
+    second: {fileID: 2100000, guid: e0fe8f46062fa7d311f7d51ce66bbcb6, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

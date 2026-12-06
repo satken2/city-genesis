@@ -3,7 +3,17 @@ guid: 2f6510ef904e4f088ef88efa6438d270
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_CREAM_TILE_GRID
+    second: {fileID: 2100000, guid: 48c51b6f7de75c719ca923f99b661b7d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_PANEL_PALE_BLUE_LINE
+    second: {fileID: 2100000, guid: 6e9b9387618895cd03b1df6e875f9938, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

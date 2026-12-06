@@ -3,7 +3,12 @@ guid: 90b9610cd2ec94942a4d12b590fd20fb
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_LABEL_ATLAS
+    second: {fileID: 2100000, guid: e6c4bb40840e0e3f9fac3be03f487304, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

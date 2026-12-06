@@ -3,7 +3,12 @@ guid: 749b4d74da904c3ab2f2dffd3aa70e7b
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_STONE_GRID
+    second: {fileID: 2100000, guid: 1c0219abd399c7f77e2f038051aaad21, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

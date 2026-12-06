@@ -3,7 +3,12 @@ guid: 5e4d42e8c9b23644a837b8e6f648b048
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_CREAM_TILE_LINE
+    second: {fileID: 2100000, guid: 4270214c7e4f41f74c0babff607a5701, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

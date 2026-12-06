@@ -3,7 +3,17 @@ guid: fd28479e6d0240429edf30d174d80e5e
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_CONCRETE_BOND
+    second: {fileID: 2100000, guid: b836f5b3e53252ca88e7462368b939c9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_PANEL_PALE_BLUE_RIB
+    second: {fileID: 2100000, guid: d959fbe4641ce2454957c75bd93d4525, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -3,7 +3,12 @@ guid: 829ec13dc34fc844a9adea0bef97dc5e
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_WHITE_WALL_LINE
+    second: {fileID: 2100000, guid: da85da04f5e323ef725017f1455bdbd6, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

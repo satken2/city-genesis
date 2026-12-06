@@ -3,7 +3,12 @@ guid: d97b6d8d9388a3043bb435a7f5650e02
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_FALU_RED_LAP
+    second: {fileID: 2100000, guid: bc439e62678667fe8384b0770a0c7f6f, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

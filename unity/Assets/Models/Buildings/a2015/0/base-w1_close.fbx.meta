@@ -3,7 +3,12 @@ guid: 03c02847834e23b4f9036f83d1d747f2
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_WOOD_CUT_LAP
+    second: {fileID: 2100000, guid: 451eb86e960e477bf0fb083150e8c2d8, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

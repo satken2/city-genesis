@@ -3,7 +3,12 @@ guid: 36b512db14bfd6b4ea4ef333f0637fc1
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_RED_BRICK_LINE
+    second: {fileID: 2100000, guid: 0757d23a72c6ed51ef26ac7b2f4dedd8, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -3,7 +3,12 @@ guid: 54f8c4ee89454a3880bb451bc508afc5
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_PANEL_PALE_BLUE_RIB
+    second: {fileID: 2100000, guid: d959fbe4641ce2454957c75bd93d4525, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

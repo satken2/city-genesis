@@ -3,7 +3,12 @@ guid: dad70228a85e5314a8fd5e4d77273d00
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_FALU_RED_RIB
+    second: {fileID: 2100000, guid: 954bdf623e65ec70d988011e9b789ee8, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

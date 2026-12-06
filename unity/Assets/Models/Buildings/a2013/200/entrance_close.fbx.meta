@@ -3,7 +3,12 @@ guid: 0f7013ca32274ad7bc7eb70f74c9aaec
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_METAL_PANEL_LINE
+    second: {fileID: 2100000, guid: 1562c3160a06691e75cd552ece311c31, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
