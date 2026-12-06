@@ -83,6 +83,7 @@ import {
   type FootprintCommand,
   type FootprintState,
 } from "./buildingFootprint";
+import { type Appearance } from "./AppearanceSliders";
 import { randomBuildingColors, type BuildingColors } from "./BuildingColorPickers";
 import { UnaffordableOverlay } from "../common/UnaffordableOverlay";
 import { showNotification } from "../../utils/notification";
@@ -306,25 +307,57 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
   const [copyInvalidReason, setCopyInvalidReason] = useState<string | null>(null);
 
   const [cityHallPlaced, setCityHallPlaced] = useState<boolean>(true);
+  // 移転時のプレビューに使う既存市庁舎の外観。undefined=取得待ち、null=通常配置または取得失敗時のフォールバック。
+  const [relocatedCityHallAppearance, setRelocatedCityHallAppearance] = useState<Appearance | null | undefined>(
+    relocateCityHall ? undefined : null,
+  );
   const playMode = usePlayMode(apiBaseUrl);
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
   const continueAfterConfirm = scenarioMode && editAgentId == null && !relocateCityHall;
 
   useEffect(() => {
+    setRelocatedCityHallAppearance(relocateCityHall ? undefined : null);
     if (!apiBaseUrl) return;
     const controller = new AbortController();
 
     const fetchStatus = async () => {
       try {
         const baseUrl = apiBaseUrl.replace(/\/+$/, "");
-        
-        const cityData = await fetchApi<{ city?: { city_hall_placed: boolean } }>(
+
+        const cityData = await fetchApi<{ city?: { city_hall_placed: boolean; city_agent_id?: number } }>(
           `${baseUrl}/api/v1/city/`, { signal: controller.signal },
         );
-        if (!controller.signal.aborted) setCityHallPlaced(cityData.city?.city_hall_placed ?? false);
+        if (controller.signal.aborted) return;
+        setCityHallPlaced(cityData.city?.city_hall_placed ?? false);
+
+        if (relocateCityHall) {
+          const cityAgentId = cityData.city?.city_agent_id;
+          if (cityAgentId == null) {
+            setRelocatedCityHallAppearance(null);
+            return;
+          }
+          // 移転は既存市政府の物理ボディのみを付け替え外観を維持するため、プレビューも既存市庁舎の外観に揃える。
+          const building = await fetchApi<{
+            visual_variant?: number | null;
+            visual_variant2?: number | null;
+            visual_variant3?: number | null;
+            color1?: string | null;
+            color2?: string | null;
+          }>(`${baseUrl}/api/v1/buildings/${cityAgentId}`, { signal: controller.signal });
+          if (controller.signal.aborted) return;
+          const fallbackColors = randomBuildingColors();
+          setRelocatedCityHallAppearance({
+            visual_variant: building.visual_variant ?? Math.random(),
+            visual_variant2: building.visual_variant2 ?? Math.random(),
+            visual_variant3: building.visual_variant3 ?? Math.random(),
+            color1: building.color1 ?? fallbackColors.color1,
+            color2: building.color2 ?? fallbackColors.color2,
+          });
+        }
       } catch (err) {
         if (!controller.signal.aborted) {
           console.error("[BuildingConstructionPanel] Failed to fetch city status:", err);
+          if (relocateCityHall) setRelocatedCityHallAppearance(null);
         }
       }
     };
@@ -332,7 +365,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
     void fetchStatus();
 
     return () => controller.abort();
-  }, [apiBaseUrl]);
+  }, [apiBaseUrl, relocateCityHall]);
 
   const isCityHallPlacedGateActive = !cityHallPlaced && playMode === PLAY_MODE_NORMAL;
   /**
@@ -418,6 +451,8 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
   // Automatically select "City government" in City Hall-only placement mode.
   useEffect(() => {
     if (cityHallOnly && editAgentId == null) {
+      // 移転時は既存市庁舎の外観を取得してから配置モードへ入り、別外観のプレビューが一瞬出るのを防ぐ。
+      if (relocateCityHall && relocatedCityHallAppearance === undefined) return;
       // Auto-select City Hall only after master data loads. Selecting earlier cannot read min_floors etc.,
       // which would lock floors to an incorrect initial value;
       // once selectedVariant is set, the reselection guard below prevents correction.
@@ -434,10 +469,20 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
         setRectWidth(initialWidth);
         setRectDepth(initialDepth);
         setRectAngle(0);
-        setVisualVariant(Math.random());
-        setVisualVariant2(Math.random());
-        setVisualVariant3(Math.random());
-        setColors(randomBuildingColors());
+        if (relocatedCityHallAppearance != null) {
+          setVisualVariant(relocatedCityHallAppearance.visual_variant);
+          setVisualVariant2(relocatedCityHallAppearance.visual_variant2);
+          setVisualVariant3(relocatedCityHallAppearance.visual_variant3);
+          setColors({
+            color1: relocatedCityHallAppearance.color1,
+            color2: relocatedCityHallAppearance.color2,
+          });
+        } else {
+          setVisualVariant(Math.random());
+          setVisualVariant2(Math.random());
+          setVisualVariant3(Math.random());
+          setColors(randomBuildingColors());
+        }
         // Start with free placement (Ctrl radial can return to parcel placement). Founding usually has no roads or parcels;
         // for relocation, moving the cursor onto a road snaps placement to its side.
         sendChangeState("STATE_EDIT_BUILDING", {
@@ -449,7 +494,7 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
         });
       }
     }
-  }, [cityHallOnly, selectedVariant, masterData, editAgentId]);
+  }, [cityHallOnly, selectedVariant, masterData, editAgentId, relocateCityHall, relocatedCityHallAppearance]);
 
   const placementHintKeys = { parcel: "hint.buildingParcel", free: "hint.buildingFree", roadside: "hint.buildingRoadside" } as const;
   useHintbarText(t(editAgentId != null ? "hint.buildingEdit"
