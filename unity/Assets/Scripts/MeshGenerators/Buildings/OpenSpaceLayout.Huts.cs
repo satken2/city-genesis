@@ -4,11 +4,13 @@ using UnityEngine;
 /// <summary>Full-parcel housing. All placement uses the normal models' dimensions and the road-facing edge.</summary>
 public static partial class OpenSpaceLayout
 {
+    const float DepthChoice = 1.5f; // Homes this much shallower than the deepest one that fits still count as filling the depth (m).
+
     static void Huts(Plan plan, uint seed, IReadOnlyDictionary<string, Vector2> sizes)
     {
         plan.Bare = true;
-        var parts = ParkSeries(sizes, "site_hut");
-        if (parts.Count == 0) return;
+        var homes = ParkSeries(sizes, "site_hut");
+        if (homes.Count == 0) return;
 
         Vector2 origin = (plan.Polygon[0] + plan.Polygon[1]) * .5f;
         Vector2 axis = (plan.Polygon[1] - plan.Polygon[0]).normalized;
@@ -35,7 +37,7 @@ public static partial class OpenSpaceLayout
         }
 
         // Every frontage is straight in this frame. The same fit check works on the public road and both sides of a lane.
-        float Frontage(Vector2 a, Vector2 b, Vector2 front, float gap)
+        float Frontage(Vector2 a, Vector2 b, Vector2 front, float gap, List<string> parts)
         {
             float length = Vector2.Distance(a, b);
             if (length < 1f) return 0;
@@ -46,41 +48,66 @@ public static partial class OpenSpaceLayout
             for (int attempt = 0; attempt < MaxAxis && start < length && plan.Props.Count < 160; attempt++)
             {
                 int first = Mathf.Min(parts.Count - 1, (int)(Draw() * parts.Count));
-                if (parts[first] == previous) first = (first + 1) % parts.Count;
                 float setback = gap > 0 ? gap + .2f + .55f * Draw() : .18f;
-                float advance = CellSize;
-                for (int k = 0; k < parts.Count; k++)
+                UnityEngine.Rect Footprint(Vector2 size)
+                {
+                    Vector2 center = a + along * (start + size.x * .5f) - front * (setback + size.y * .5f);
+                    Vector2 extent = Mathf.Abs(along.x) > .5f ? size : new Vector2(size.y, size.x);
+                    return new UnityEngine.Rect(center - extent * .5f, extent);
+                }
+                // Fill the depth behind the frontage: among the homes that fit, take one of the deepest, drawn at random and unlike its neighbour.
+                float deepest = 0;
+                foreach (string part in parts)
+                    if (sizes[part].y > deepest && start + sizes[part].x <= length && FitsSite(Footprint(sizes[part]))) deepest = sizes[part].y;
+                string chosen = null;
+                for (int k = 0; k < parts.Count && deepest > 0; k++)
                 {
                     string part = parts[(first + k) % parts.Count];
                     Vector2 size = sizes[part];
-                    if (size.x <= 0 || size.y <= 0 || start + size.x > length) continue;
-                    Vector2 center = a + along * (start + size.x * .5f) - front * (setback + size.y * .5f);
-                    Vector2 extent = Mathf.Abs(along.x) > .5f ? size : new Vector2(size.y, size.x);
-                    var rect = new UnityEngine.Rect(center - extent * .5f, extent);
-                    if (!FitsSite(rect)) continue;
+                    if (size.y < deepest - DepthChoice || start + size.x > length || !FitsSite(Footprint(size))) continue;
+                    if (chosen == null || chosen == previous) chosen = part;
+                }
+                float advance = 1f;
+                if (chosen != null)
+                {
+                    Vector2 size = sizes[chosen];
+                    UnityEngine.Rect rect = Footprint(size);
                     occupied.Add(rect);
-                    previous = part;
+                    previous = chosen;
                     lastDoor = start + size.x * .5f;
-                    plan.Props.Add(new Prop { Part = part, Position = World(center), Forward = axis * front.x + inward * front.y, Unit = true, Fitted = true });
-                    advance = size.x + .65f + Draw();
-                    break;
+                    plan.Props.Add(new Prop { Part = chosen, Position = World(rect.center), Forward = axis * front.x + inward * front.y, Unit = true, Fitted = true });
+                    advance = size.x + .2f + .6f * Draw();
                 }
                 start += advance;
             }
             return lastDoor;
         }
 
-        for (int i = 0; i < lanes.Count; i++)
+        // Lines both sides of lane i with parts and returns how far along the lane their entrances need it (0 without any).
+        // They also line the ground past a blind alley's end, as far as the alley could run on.
+        float Line(int i, List<string> parts)
         {
             var (a, b) = lanes[i];
             Vector2 along = (b - a).normalized;
             Vector2 facing = new Vector2(-along.y, along.x);
-            float lastDoor = Mathf.Max(Frontage(a, b, facing, halfLane), Frontage(a, b, -facing, halfLane));
+            Vector2 reach = b;
+            while (Vector2.Distance(b, reach) < MaxAxis && FitsSite(HutStrip(b, reach + along, halfLane))) reach += along;
+            occupied[i] = HutStrip(a, reach, halfLane);
+            float lastDoor = Mathf.Max(Frontage(a, reach, facing, halfLane, parts), Frontage(a, reach, -facing, halfLane, parts));
+            return lastDoor > 0 ? Mathf.Min(lastDoor + halfLane, Vector2.Distance(a, reach)) : 0;
+        }
+
+        for (int i = 0; i < lanes.Count; i++)
+        {
+            var (a, b) = lanes[i];
+            Vector2 along = (b - a).normalized;
+            float routed = Vector2.Distance(a, b), served = Line(i, homes);
             Vector2 end = b;
-            if (lastDoor > 0 && lastDoor + halfLane < Vector2.Distance(a, b))
+            if (served >= routed) end = a + along * served;
+            else if (served > 0)
             {
                 // A blind alley ends at the last entrance. Keep its full length when it serves another lane farther on.
-                Vector2 stop = a + along * (lastDoor + halfLane);
+                Vector2 stop = a + along * served;
                 var tail = HutStrip(stop, b + along * halfLane, halfLane);
                 bool through = false;
                 for (int j = 0; j < lanes.Count; j++)
@@ -88,19 +115,31 @@ public static partial class OpenSpaceLayout
                 if (!through) end = stop;
             }
             lanes[i] = (a, end);
+            occupied[i] = HutStrip(a, served >= routed ? end : b, halfLane);
         }
         if (plan.Props.Count == 0)
         {
             occupied.Clear();
             lanes.Clear();
         }
-        for (int i = 0; i < lanes.Count; i++)
+        for (int i = 0; i < lanes.Count; i++) occupied[i] = HutStrip(lanes[i].a, lanes[i].b, halfLane);
+        Frontage(site[0], site[1], Vector2.down, 0f, homes);
+
+        // Storage sheds stand only where no home fits, so they come after every home is placed.
+        var sheds = ParkSeries(sizes, "site_storage");
+        if (sheds.Count > 0 && plan.Props.Count > 0)
         {
-            var (a, b) = lanes[i];
-            occupied[i] = HutStrip(a, b, halfLane);
-            plan.Lanes.Add((World(a), World(b)));
+            for (int i = 0; i < lanes.Count; i++)
+            {
+                var (a, b) = lanes[i];
+                float served = Line(i, sheds);
+                if (served > Vector2.Distance(a, b)) b = a + (b - a).normalized * served;
+                lanes[i] = (a, b);
+                occupied[i] = HutStrip(a, b, halfLane);
+            }
+            Frontage(site[0], site[1], Vector2.down, 0f, sheds);
         }
-        Frontage(site[0], site[1], Vector2.down, 0f);
+        foreach (var (a, b) in lanes) plan.Lanes.Add((World(a), World(b)));
 
         // One inexpensive, instanced clump per accepted sample, with a parcel-wide budget even on very large sites.
         if (!sizes.TryGetValue("site_shrub1", out var weeds)) return;

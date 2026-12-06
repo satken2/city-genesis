@@ -59,7 +59,7 @@ Around them stand the price sign `site_sign`, the underground tanks' fill covers
 
 Huts (`MODEL_HUTS`) are a cluster of single-story homes on a whole parcel. Unity generates the layout. Lanes (`lane`) lead in from the street. Where a hut fits at its authored size along a lane or the street, its entrance faces that frontage.
 
-A parcel mixes the numbered `site_hut1`… parts. Each hut model includes its household items. The terrain shows through between huts, with patches of weeds on open ground. The distant view places each hut’s `_far` at the same position and orientation.
+A parcel mixes the numbered `site_hut1`… parts. Once the huts are placed, storage sheds `site_storage1`… go into the gaps where no hut fits. Each hut model includes its household items. The terrain shows through between huts, with patches of weeds on open ground. The distant view places each hut’s and shed’s `_far` at the same position and orientation.
 
 ## Works whose units connect
 
