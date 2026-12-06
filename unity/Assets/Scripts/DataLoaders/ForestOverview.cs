@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Threading;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
+using UnityEngine.Experimental.Rendering;
+using UnityEngine.Rendering;
 
 [Serializable]
 public sealed class ForestOverviewResponse
@@ -27,6 +29,7 @@ public sealed class ForestOverview : IDisposable
     private Vector4 coverageMapping, detailMapping;
     private int detailHash = int.MinValue;
     private ulong publishedHash;
+    private bool disposed;
     public bool Ready => coverage != null;
 
     public static Raster Build(ForestOverviewResponse response, TerrainManager.BackgroundHeightSnapshot background, CancellationToken cancel)
@@ -261,28 +264,69 @@ public sealed class ForestOverview : IDisposable
     {
         if (model.far.Count == 0) return;
         var material = model.far[0].material;
-        var color = material.HasProperty("_BaseColor") ? material.GetColor("_BaseColor").linear : Color.white;
+        string prop = type == 1 ? "_ForestPineColor" : "_ForestLeafColor";
+        var baseColor = (material.HasProperty("_BaseColor") ? material.GetColor("_BaseColor").linear : Color.white)
+            * PropRenderModel.MeanShade(model.far);
+        // Set base color immediately so terrain does not render black before async GPU readback completes.
+        Shader.SetGlobalVector(prop, (Vector4)baseColor);
         var map = material.HasProperty("_BaseMap") ? material.GetTexture("_BaseMap") : null;
-        if (map != null)
+        if (map == null || !SystemInfo.supportsAsyncGPUReadback) return;
+
+        // WebGPU does not support synchronous ReadPixels; downsample into an sRGB RGBA8 target and read back asynchronously without format conversion.
+        var descriptor = new RenderTextureDescriptor(16, 16, GraphicsFormat.R8G8B8A8_SRGB, GraphicsFormat.None);
+        var target = new RenderTexture(descriptor)
         {
-            var previous = RenderTexture.active;
-            var target = RenderTexture.GetTemporary(16,16,0,RenderTextureFormat.ARGBFloat,RenderTextureReadWrite.Linear);
-            var sample = new Texture2D(16,16,TextureFormat.RGBAFloat,false,true);
-            try
-            {
-                Graphics.Blit(map,target); RenderTexture.active = target;
-                sample.ReadPixels(new Rect(0,0,16,16),0,0); sample.Apply();
-                Color mean = Color.clear; foreach (var pixel in sample.GetPixels()) mean += pixel / 256f;
-                color *= mean;
-            }
-            finally { RenderTexture.active = previous; RenderTexture.ReleaseTemporary(target); UnityEngine.Object.Destroy(sample); }
+            name = "ForestLeafSample"
+        };
+        if (!target.Create())
+        {
+            UnityEngine.Object.Destroy(target);
+            return;
         }
-        color *= PropRenderModel.MeanShade(model.far);
-        Shader.SetGlobalVector(type == 1 ? "_ForestPineColor" : "_ForestLeafColor", (Vector4)color);
+        var previous = RenderTexture.active;
+        try
+        {
+            Graphics.Blit(map, target);
+        }
+        finally
+        {
+            RenderTexture.active = previous;
+        }
+        try
+        {
+            AsyncGPUReadback.Request(target, 0, request =>
+            {
+                try
+                {
+                    if (disposed || request.hasError || (bound != null && bound != this)) return;
+                    var data = request.GetData<Color32>();
+                    if (data.Length == 0) return;
+                    Color mean = Color.clear;
+                    float inv = 1f / data.Length;
+                    for (int i = 0; i < data.Length; i++) mean += ((Color)data[i]).linear * inv;
+                    Shader.SetGlobalVector(prop, (Vector4)(baseColor * mean));
+                }
+                finally
+                {
+                    if (target != null)
+                    {
+                        target.Release();
+                        UnityEngine.Object.Destroy(target);
+                    }
+                }
+            });
+        }
+        catch
+        {
+            target.Release();
+            UnityEngine.Object.Destroy(target);
+            throw;
+        }
     }
 
     public void Dispose()
     {
+        disposed = true;
         if (bound == this)
         {
             bound = null;

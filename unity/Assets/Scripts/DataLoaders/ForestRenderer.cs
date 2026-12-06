@@ -227,7 +227,7 @@ public sealed class ForestRenderer : IDisposable
         var heights = data.bounds;
         return DispatchHeightmap(p, data.heightmapTexture, pos, data.size,
             new Vector2Int(data.heightmapResolution, data.heightmapResolution),
-            2f * data.size.y, pos.y, pos.y + heights.min.y, pos.y + heights.max.y, offset);
+            2f * data.size.y, pos.y, pos.y + heights.min.y, pos.y + heights.max.y, offset, packedHeightmap: true);
     }
 
     public bool Generate(Patch p, Texture heightmap, Vector2 origin, Vector2 size, Vector2Int resolution,
@@ -238,11 +238,11 @@ public sealed class ForestRenderer : IDisposable
         return DispatchHeightmap(p, heightmap,
             new Vector3(origin.x + offset.x, 0f, origin.y + offset.z),
             new Vector3(size.x, span, size.y),
-            resolution, 1f, offset.y, minHeight + offset.y, maxHeight + offset.y, offset);
+            resolution, 1f, offset.y, minHeight + offset.y, maxHeight + offset.y, offset, packedHeightmap: false);
     }
 
     private bool DispatchHeightmap(Patch p, Texture heightmap, Vector3 tileOrigin, Vector3 tileSize, Vector2Int resolution,
-        float heightScale, float heightBias, float minHeight, float maxHeight, Vector3 offset)
+        float heightScale, float heightBias, float minHeight, float maxHeight, Vector3 offset, bool packedHeightmap)
     {
         // A hidden patch keeps its range zeroed until the reloaded snapshot replaces it.
         if (p.hidden) { p.dirty = false; return false; }
@@ -265,6 +265,7 @@ public sealed class ForestRenderer : IDisposable
         compute.SetVector("_TileOrigin", tileOrigin);
         compute.SetVector("_TileSize", tileSize);
         compute.SetInts("_HeightResolution", resolution.x, resolution.y);
+        compute.SetInt("_HeightmapPacked", packedHeightmap ? 1 : 0);
         compute.SetVector("_HeightScaleBias", new Vector4(heightScale, heightBias, 0f, 0f));
         compute.SetTexture(kernel, "_Heightmap", heightmap);
         compute.Dispatch(kernel, (p.count + 63) / 64, 1, 1);
@@ -360,7 +361,7 @@ public sealed class ForestRenderer : IDisposable
     int DrawParts(Group g, List<PropRenderModel.Part> parts, Camera camera, int lod, bool shadows, int offset, int count, Bounds bounds, ref int shadowInstances)
     {
         int draws = 0;
-        g.properties.SetInt("_ForestLod", lod);
+        g.properties.SetInteger("_ForestLod", lod);
         g.properties.SetInteger("_ForestPointOffset", offset);
         foreach (var part in parts)
         {

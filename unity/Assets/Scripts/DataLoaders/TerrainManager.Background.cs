@@ -203,7 +203,8 @@ public partial class TerrainManager
             backgroundHeightTexture = new Texture2D(backgroundCols, backgroundRows, TextureFormat.RFloat, false, true)
             {
                 wrapMode = TextureWrapMode.Clamp,
-                filterMode = FilterMode.Bilinear,
+                // Point filtering avoids requiring float32-filterable on WebGPU; ForestPlacement interpolates manually via Load.
+                filterMode = FilterMode.Point,
                 name = "BackgroundHeightmap"
             };
             backgroundHeightTexture.SetPixelData(backgroundHeights, 0);

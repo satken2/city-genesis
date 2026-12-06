@@ -5,10 +5,10 @@ RWStructuredBuffer<ForestPoint> _Points;
 StructuredBuffer<float2> _Vertices;
 StructuredBuffer<float4> _Rings;
 Texture2D<float4> _Heightmap;
-SamplerState linearClampSampler;
 int4 _Grid;
 int _Count, _Seed, _RegionRings, _RingCount;
 int2 _HeightResolution;
+int _HeightmapPacked;
 // 地形セル1つ・散布1件で共有する点のバッファのうち、このパッチの範囲の先頭。
 int _PointOffset;
 float _Spacing, _Clearance;
@@ -77,6 +77,32 @@ bool Covered(float2 p, int start, int end, float clearance, bool obstacle, float
     return false;
 }
 
+float DecodeHeightTexel(float4 sampleValue)
+{
+#if defined(SHADER_API_VULKAN) || defined(SHADER_API_GLES3) || defined(SHADER_API_WEBGPU)
+    if (_HeightmapPacked != 0)
+        return (sampleValue.r + sampleValue.g * 256.0) / 257.0;
+#endif
+    return sampleValue.r;
+}
+
+// Vulkan/WebGPU では TerrainData.heightmapTexture が RG 2 チャンネルに 16bit パックされ、
+// 背景ハイトマップ(RFloat)も WebGPU ではハードウェア補間非対応の環境がある。
+// 4 テクセルを Load で読み、デコード後に手動バイリニア補間する。
+float SampleHeightmapBilinear(float2 grid)
+{
+    int2 maxIdx = _HeightResolution - 1;
+    float2 clamped = clamp(grid, float2(0.0, 0.0), float2(maxIdx));
+    int2 p0 = (int2)floor(clamped);
+    int2 p1 = min(p0 + 1, maxIdx);
+    float2 f = clamped - float2(p0);
+    float h00 = DecodeHeightTexel(_Heightmap.Load(int3(p0.x, p0.y, 0)));
+    float h10 = DecodeHeightTexel(_Heightmap.Load(int3(p1.x, p0.y, 0)));
+    float h01 = DecodeHeightTexel(_Heightmap.Load(int3(p0.x, p1.y, 0)));
+    float h11 = DecodeHeightTexel(_Heightmap.Load(int3(p1.x, p1.y, 0)));
+    return lerp(lerp(h00, h10, f.x), lerp(h01, h11, f.x), f.y);
+}
+
 [numthreads(64,1,1)]
 void Generate(uint3 id : SV_DispatchThreadID)
 {
@@ -93,9 +119,8 @@ void Generate(uint3 id : SV_DispatchThreadID)
     if (visible) visible = Covered(p,0,_RegionRings,0,false,Unit(h+6),0) && !Covered(p,_RegionRings,_RingCount,min(8,_Clearance*scale),true,0,Unit(h+7));
     float2 world = p + _Offset.xz;
     float2 grid = (world-_TileOrigin.xz)/_TileSize.xz * float2(_HeightResolution-1);
-    float2 uv = (grid+.5)/float2(_HeightResolution);
     // Unity の heightmapTexture は 0〜0.5 正規化、背景地形は絶対標高(RFloat)のためスケールとバイアスで統一する。
-    float height = _Heightmap.SampleLevel(linearClampSampler,uv,0).r * _HeightScaleBias.x + _HeightScaleBias.y;
+    float height = SampleHeightmapBilinear(grid) * _HeightScaleBias.x + _HeightScaleBias.y;
     ForestPoint result;
     result.positionScale = float4(world.x,height,world.y,scale);
     result.rotationVisible = float4(Unit(h+2)*6.28318530718,visible ? 1 : 0,Unit(h+4),Unit(h+5));

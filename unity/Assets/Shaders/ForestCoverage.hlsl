@@ -43,9 +43,9 @@ float ForestSurfaceWeight(float3 position, float3 normalWS)
     float2 coverage = ForestCoverageAt(position);
     // 視線が樹冠の層を通る長さを地形法線に対する角度から求め、実際に葉で見える割合だけを返す。
     // 水平に近い浅い角度や疎林で地面全体が緑に塗り潰れないよう、倍率に上限を設ける。
-    float open = (1 - coverage.r) * (1 - coverage.g);
+    float open = saturate((1 - coverage.r) * (1 - coverage.g));
     float viewCos = max(abs(dot(normalWS, GetWorldSpaceNormalizeViewDir(position))), .35);
-    return (1 - pow(open, 1 / viewCos)) * ForestOverviewBlend(position);
+    return (1 - pow(max(open, 1e-5), 1 / viewCos)) * ForestOverviewBlend(position);
 }
 
 float ForestSurfaceWeight(float3 position)
@@ -57,9 +57,9 @@ float ForestSurfaceWeight(float3 position)
 // 影は葉の色に置き換えず、元の地表色(砂・雪・草など)のまま暗くする。
 float ForestGroundShadow(float2 coverage, float3 position, float3 normalWS)
 {
-    float open = (1 - coverage.r) * (1 - coverage.g);
+    float open = saturate((1 - coverage.r) * (1 - coverage.g));
     float lightCos = max(dot(normalWS, _MainLightPosition.xyz), .25);
-    float sunOpen = pow(open, 1 / lightCos);
+    float sunOpen = pow(max(open, 1e-5), 1 / lightCos);
     return lerp(1, lerp(.55, 1, sunOpen), ForestOverviewBlend(position));
 }
 #endif

@@ -18,7 +18,6 @@
 
 // HeightmapTextureManager から Shader.SetGlobalXxx で設定されるグローバルプロパティ
 TEXTURE2D(_TerrainHeightmap);
-SAMPLER(sampler_TerrainHeightmap);
 
 // 地形高さマップのパラメータ (Shader.SetGlobalVector 経由で設定)
 // x: マップのワールドサイズ幅, y: マップのワールドサイズ奥行き
@@ -45,20 +44,22 @@ float SampleTerrainHeight(float3 worldPos)
     if (_GpuTerrainConform < 0.5)
         return 0.0;
 
-    // ワールドXZ → テクスチャUV。
-    // テクセル(i,j)の値は「ワールド格子点 原点+(i,j)×解像度」の標高なので、
-    // 格子点がテクセル中心に一致するよう半テクセルずらす。
-    // これによりGPUのバイリニア補間が HeightmapTextureManager.SampleHeight の
-    // CPUバイリニア補間と一致する。
-    float2 uv;
-    uv.x = (worldPos.x - _MapOriginXZ.x) / _TerrainHeightmapSize.x + 0.5 / _TerrainHeightmapSize.z;
-    uv.y = (worldPos.z - _MapOriginXZ.y) / _TerrainHeightmapSize.y + 0.5 / _TerrainHeightmapSize.w;
+    // ワールドXZ → テクセル格子座標。
+    // テクセル(i,j)は「ワールド格子点 原点+(i,j)×テクセルサイズ」の標高を保持する。
+    // RFloat テクスチャを WebGPU の float32-filterable 非対応環境でも読めるよう、
+    // 4 テクセルを Load して手動バイリニア補間する。
+    int2 maxIdx = int2(_TerrainHeightmapSize.zw) - 1;
+    float2 grid = (worldPos.xz - _MapOriginXZ.xy) / _TerrainHeightmapSize.xy * _TerrainHeightmapSize.zw;
+    float2 clamped = clamp(grid, float2(0.0, 0.0), float2(maxIdx));
+    int2 p0 = (int2)floor(clamped);
+    int2 p1 = min(p0 + 1, maxIdx);
+    float2 f = clamped - float2(p0);
 
-    // テクスチャ座標をクランプして境界外アクセスを防ぐ
-    uv = saturate(uv);
-
-    // 高さマップをサンプリング
-    float encodedHeight = SAMPLE_TEXTURE2D_LOD(_TerrainHeightmap, sampler_TerrainHeightmap, uv, 0).r;
+    float h00 = LOAD_TEXTURE2D(_TerrainHeightmap, int2(p0.x, p0.y)).r;
+    float h10 = LOAD_TEXTURE2D(_TerrainHeightmap, int2(p1.x, p0.y)).r;
+    float h01 = LOAD_TEXTURE2D(_TerrainHeightmap, int2(p0.x, p1.y)).r;
+    float h11 = LOAD_TEXTURE2D(_TerrainHeightmap, int2(p1.x, p1.y)).r;
+    float encodedHeight = lerp(lerp(h00, h10, f.x), lerp(h01, h11, f.x), f.y);
 
     // デコード: worldHeight = encoded * scale + offset
     return encodedHeight * _TerrainHeightScale + _TerrainHeightOffset;

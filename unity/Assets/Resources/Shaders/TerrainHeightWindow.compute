@@ -13,9 +13,9 @@
 
 RWTexture2D<float> _WindowTex;
 
-// Unityの地形ハイトマップ(R16 UNorm)。格納値は 0〜0.5 が 0〜size.y に対応する。
+// Unityの地形ハイトマップ。DX11/Metal では R16 UNorm、Vulkan/GLES3/WebGPU では RG に 16bit パックされる。
+// 格納値は 0〜0.5 が 0〜size.y に対応する。
 Texture2D<float4> _TileHeightmap;
-SamplerState linearClampSampler;
 
 int2 _WindowRes;
 int2 _DestOffset;
@@ -31,6 +31,31 @@ int _TileHeightmapRes;
 // TerrainData.heightmapTexture は最大値0.5でエンコードされているため2倍で実高さに戻す。
 #define HEIGHT_DECODE_SCALE 2.0
 
+float DecodeTerrainHeight(float4 sampleValue)
+{
+#if defined(SHADER_API_VULKAN) || defined(SHADER_API_GLES3) || defined(SHADER_API_WEBGPU)
+    return (sampleValue.r + sampleValue.g * 256.0) / 257.0;
+#else
+    return sampleValue.r;
+#endif
+}
+
+// パック済み RG テクスチャへハードウェア補間をかけると下位バイトの桁上がりで標高が跳ねるため、
+// 4 テクセルを Load で読みデコード後に手動バイリニア補間する。
+float SampleTileHeightBilinear(float2 grid)
+{
+    int maxIdx = _TileHeightmapRes - 1;
+    float2 clamped = clamp(grid, float2(0.0, 0.0), float2((float)maxIdx, (float)maxIdx));
+    int2 p0 = (int2)floor(clamped);
+    int2 p1 = min(p0 + 1, int2(maxIdx, maxIdx));
+    float2 f = clamped - float2(p0);
+    float h00 = DecodeTerrainHeight(_TileHeightmap.Load(int3(p0.x, p0.y, 0)));
+    float h10 = DecodeTerrainHeight(_TileHeightmap.Load(int3(p1.x, p0.y, 0)));
+    float h01 = DecodeTerrainHeight(_TileHeightmap.Load(int3(p0.x, p1.y, 0)));
+    float h11 = DecodeTerrainHeight(_TileHeightmap.Load(int3(p1.x, p1.y, 0)));
+    return lerp(lerp(h00, h10, f.x), lerp(h01, h11, f.x), f.y);
+}
+
 [numthreads(8, 8, 1)]
 void BlitTile(uint3 id : SV_DispatchThreadID)
 {
@@ -41,11 +66,9 @@ void BlitTile(uint3 id : SV_DispatchThreadID)
     float2 world = _DestWorldOrigin + float2(id.xy) * _TexelSize;
 
     // タイルハイトマップのサンプルsは「タイル原点 + s×(タイルサイズ/(解像度-1))」の標高。
-    // 目的のワールド座標に対応するサンプル位置を求め、テクセル中心規約のUVへ変換する。
     float2 grid = (world - _TileWorldOrigin) / _TileWorldSize * (_TileHeightmapRes - 1);
-    float2 uv = (grid + 0.5) / _TileHeightmapRes;
 
-    float encoded = _TileHeightmap.SampleLevel(linearClampSampler, uv, 0).r;
+    float encoded = SampleTileHeightBilinear(grid);
     float worldHeight = encoded * HEIGHT_DECODE_SCALE * _TileHeightScale + _TileBaseY;
 
     _WindowTex[p] = worldHeight;

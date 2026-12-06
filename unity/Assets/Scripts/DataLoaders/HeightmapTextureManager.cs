@@ -178,7 +178,8 @@ public class HeightmapTextureManager : MonoBehaviour
             windowTexture = new RenderTexture(WINDOW_RES, WINDOW_RES, 0, RenderTextureFormat.RFloat);
             windowTexture.name = "TerrainHeightWindow";
             windowTexture.enableRandomWrite = true;
-            windowTexture.filterMode = FilterMode.Bilinear;
+            // Point filtering avoids requiring float32-filterable on WebGPU; TerrainHeightmapConform interpolates manually via Load.
+            windowTexture.filterMode = FilterMode.Point;
             windowTexture.wrapMode = TextureWrapMode.Clamp;
             windowTexture.Create();
         }
