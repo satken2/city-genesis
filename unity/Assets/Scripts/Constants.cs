@@ -536,9 +536,9 @@ public static class Constants
         { "infra_facility_down", ALERT_DISPLAY_INFRA_WARNING }
     };
 
-    public static readonly string[] BUILDING_COLOR1_PALETTE = new string[] { "#F4F1EA", "#E6DDC9", "#D6C3A0", "#E8D7A2", "#D9B8A3", "#C8C6BF", "#9A9C9A", "#6E7174", "#B8674C", "#8F4A3A", "#A8B6BE", "#B4BEA4" };
+    public static readonly string[] BUILDING_COLOR1_PALETTE = new string[] { "#F4F2EC", "#ECE7DC", "#E9E0CC", "#E0D3B8", "#D4C3A3", "#C9B48F", "#D8D4CB", "#BDB4A6", "#B89A78", "#9A7A5E", "#7C5E48", "#93604A" };
 
-    public static readonly string[] BUILDING_COLOR2_PALETTE = new string[] { "#2B2B2B", "#4A4D50", "#F2F2EE", "#2F3E5C", "#2F4A3A", "#6B2E2E", "#5A4030", "#8A8F94", "#2E6F73", "#B88A2E", "#B5432F", "#5B7FA6" };
+    public static readonly string[] BUILDING_COLOR2_PALETTE = new string[] { "#2A2A2A", "#44474A", "#6C7075", "#A4A8AC", "#F2F2EE", "#4E3A2C", "#7A6347", "#2F3E5C", "#2F4A3A", "#6B2E2E", "#4C6A80", "#9C4A34" };
 
     public static readonly int[] OFF_MARKET_GOODS_TYPES = new int[] { GOODS_INFRASTRUCTURE, GOODS_TRANSIT, GOODS_EDUCATION };
 
