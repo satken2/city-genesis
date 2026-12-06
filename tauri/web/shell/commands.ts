@@ -5,6 +5,7 @@
 import { advanceOpening, getOpeningStage } from "./opening";
 import { emit } from "./events";
 import { sendUiAction } from "./ipc";
+import { hasNativeHost, nativeInvoke } from "./nativeHost";
 import { requestAppExit } from "./process";
 import {
   closeTipsAndReveal,
@@ -111,7 +112,8 @@ const commands: Record<string, Command> = {
   get_opening_stage: getOpeningStage,
   advance_opening: (_caller, args) => advanceOpening(Number(args.stage), args.skip === true),
   get_topmenu_state: () => ({ apiBaseUrl: state.apiBaseUrl }),
-  switch_monitor: () => ({ monitorIndex: 0 }), // モニターは表示領域1枚なので、モニター1台の exe と同じ結果になる
+  switch_monitor: (_caller, args) =>
+    hasNativeHost() ? nativeInvoke("switch_monitor", { direction: Number(args.direction) }) : { monitorIndex: 0 },
   set_multi_display: (_caller, args) => {
     state.multiDisplay = args.enabled === true;
     saveSettings({ ...loadSettings(), multi_display: state.multiDisplay });
@@ -137,7 +139,7 @@ const commands: Record<string, Command> = {
   get_core_version: () => coreInfo(),
   create_session: (_caller, args) => createSession(args),
   exit_app: () => {
-    setTimeout(requestAppExit, 0);
+    setTimeout(() => requestAppExit(true), 0);
   },
   show_notification: (_caller, args) =>
     enqueueNotification({
@@ -171,6 +173,7 @@ const commands: Record<string, Command> = {
       climate: args.climate,
     }),
   open_save_directory: () => {
+    if (hasNativeHost()) return nativeInvoke("open_save_directory");
     throw "ブラウザ版ではセーブフォルダを開けません"; // セーブはコアの PC にあり、ブラウザからはそのフォルダを開けない
   },
   // ユーザーフォルダが無いので、重みは標準のまま見せ、保存とサムネイルは断る(Unity もサムネイルを書かない)。
@@ -181,14 +184,25 @@ const commands: Record<string, Command> = {
   read_asset_thumbnail: () => {
     throw "ブラウザ版ではサムネイルを読めません";
   },
-  log_frontend_error: (_caller, args) => console.error(`[frontend] ${String(args.message)}`),
-  log_frontend_info: (_caller, args) => console.info(`[frontend] ${String(args.message)}`),
-  sync_steam_achievements: () => null, // ブラウザ版は Steam と連携しない
-  get_client_system_stats: () => ({ // ブラウザでは測れないので、Rust が非対応の環境で返す形にする
-    memory: { system_total_bytes: null, used_bytes: null, graphic: null },
-    vram: null,
-    environment: { cpu_name: null, gpu_name: null, gpu_memory_bytes: null },
-  }),
+  log_frontend_error: (_caller, args) => {
+    const message = String(args.message);
+    console.error(`[frontend] ${message}`);
+    if (hasNativeHost()) void nativeInvoke("log_frontend_error", { message }).catch(() => {});
+  },
+  log_frontend_info: (_caller, args) => {
+    const message = String(args.message);
+    console.info(`[frontend] ${message}`);
+    if (hasNativeHost()) void nativeInvoke("log_frontend_info", { message }).catch(() => {});
+  },
+  sync_steam_achievements: () => (hasNativeHost() ? nativeInvoke("sync_steam_achievements") : null),
+  get_client_system_stats: () =>
+    hasNativeHost()
+      ? nativeInvoke("get_client_system_stats")
+      : { // ブラウザでは測れないので、Rust が非対応の環境で返す形にする
+          memory: { system_total_bytes: null, used_bytes: null, graphic: null },
+          vram: null,
+          environment: { cpu_name: null, gpu_name: null, gpu_memory_bytes: null },
+        },
 };
 
 export async function runCommand(caller: string, command: string, args: Args): Promise<unknown> {

@@ -11,6 +11,7 @@ node_modules
 dist
 dist-web
 dist-web-core
+dist-tauri-web
 dist-ssr
 *.local
 *.tsbuildinfo

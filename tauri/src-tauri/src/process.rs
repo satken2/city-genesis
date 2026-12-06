@@ -46,6 +46,29 @@ pub struct Launch {
     pub core_env: Vec<(&'static str, OsString)>,
 }
 
+/// Return `.../Contents` when the executable lives inside a macOS `.app/Contents/MacOS` directory.
+pub(crate) fn macos_bundle_contents_dir(exe_dir: &Path) -> Option<&Path> {
+    if exe_dir.file_name().and_then(|n| n.to_str()) != Some("MacOS") {
+        return None;
+    }
+    let contents = exe_dir.parent()?;
+    (contents.file_name().and_then(|n| n.to_str()) == Some("Contents")).then_some(contents)
+}
+
+/// Resolve the bundled core executable. Inside a macOS `.app` bundle, prefer `Contents/Helpers/Core/genesis`
+/// to comply with Apple's bundle structure rules before falling back to `<exe dir>/Core/genesis`.
+fn resolve_core_exe(install_dir: &Path) -> Option<PathBuf> {
+    let file_name = format!("genesis{}", std::env::consts::EXE_SUFFIX);
+    if let Some(contents) = macos_bundle_contents_dir(install_dir) {
+        let bundled = contents.join("Helpers").join("Core").join(&file_name);
+        if bundled.is_file() {
+            return Some(bundled);
+        }
+    }
+    let adjacent = install_dir.join(format!("{CORE_EXE}{}", std::env::consts::EXE_SUFFIX));
+    adjacent.is_file().then_some(adjacent)
+}
+
 impl Launch {
     pub fn resolve() -> Self {
         let install_dir = std::env::current_exe()
@@ -55,13 +78,13 @@ impl Launch {
         let existing = |name: &str| {
             Some(install_dir.join(format!("{name}{}", std::env::consts::EXE_SUFFIX))).filter(|path| path.is_file())
         };
-        let core = existing(CORE_EXE).map(|exe| (exe, free_port()));
+        let core = resolve_core_exe(&install_dir).map(|exe| (exe, free_port()));
         let api_base_url = match &core {
             Some((_, port)) => format!("http://127.0.0.1:{port}"),
             None => std::env::var("GENESIS_UI_API_BASE_URL").unwrap_or_else(|_| EXTERNAL_CORE_URL.into()),
         };
         let ui_only = cfg!(all(debug_assertions, dev)) && std::env::args().any(|arg| arg == "--ui-only");
-        let graphic = if ui_only {
+        let graphic = if ui_only || cfg!(feature = "web-shell") {
             None
         } else {
             existing(GRAPHIC_EXE)
@@ -318,6 +341,7 @@ pub fn request_app_exit(app: &AppHandle, state: &SharedState) {
     for window in app.webview_windows().values() {
         let _ = window.hide();
     }
+    #[cfg(not(feature = "web-shell"))]
     let _ = crate::ipc::send_ui_action(
         state,
         String::new(),
@@ -414,5 +438,26 @@ mod tests {
             assert!(!is_crash_loop(&mut crashes, start + (GRAPHIC_CRASH_WINDOW + Duration::from_secs(1)) * i));
         }
         assert_eq!(crashes.len(), 2);
+    }
+
+    #[test]
+    fn resolve_core_exe_prefers_macos_bundle_helpers_then_adjacent() {
+        let base = std::env::temp_dir().join(format!("genesis-proc-test-{}", uuid::Uuid::new_v4()));
+        let macos_dir = base.join("City Genesis.app/Contents/MacOS");
+        let helper_core = base.join("City Genesis.app/Contents/Helpers/Core");
+        let adjacent_core = macos_dir.join("Core");
+        std::fs::create_dir_all(&helper_core).unwrap();
+        std::fs::create_dir_all(&adjacent_core).unwrap();
+
+        let file_name = format!("genesis{}", std::env::consts::EXE_SUFFIX);
+        let adjacent_exe = adjacent_core.join(&file_name);
+        std::fs::write(&adjacent_exe, b"").unwrap();
+        assert_eq!(resolve_core_exe(&macos_dir), Some(adjacent_exe));
+
+        let bundled_exe = helper_core.join(&file_name);
+        std::fs::write(&bundled_exe, b"").unwrap();
+        assert_eq!(resolve_core_exe(&macos_dir), Some(bundled_exe));
+
+        let _ = std::fs::remove_dir_all(&base);
     }
 }

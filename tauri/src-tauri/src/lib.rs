@@ -1,3 +1,5 @@
+#![cfg_attr(feature = "web-shell", allow(dead_code, unused_imports))]
+
 mod errors;
 use errors::ApiFailure;
 mod asset_manager;
@@ -13,6 +15,10 @@ mod process;
 mod client_stats;
 #[cfg(feature = "steam")]
 mod steam;
+#[cfg(feature = "web-shell")]
+mod web_graphic;
+#[cfg(feature = "web-shell")]
+mod web_shell;
 
 use messages::{EntityRef, MutexGroups, WindowRegistry};
 use serde_json::Value;
@@ -597,9 +603,7 @@ async fn start_load_game(
     Ok(())
 }
 
-/// Open the save data directory (`<user folder>/saves`, matching the core's CITY_SAVE_DIR) in the OS file explorer.
-#[tauri::command]
-async fn open_save_directory() -> Result<(), String> {
+pub(crate) fn open_save_dir() -> Result<(), String> {
     let dir = version::user_data_dir().ok_or("ユーザーフォルダを解決できません")?.join("saves");
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
 
@@ -626,6 +630,12 @@ async fn open_save_directory() -> Result<(), String> {
     }
 
     Ok(())
+}
+
+/// Open the save data directory (`<user folder>/saves`, matching the core's CITY_SAVE_DIR) in the OS file explorer.
+#[tauri::command]
+async fn open_save_directory() -> Result<(), String> {
+    open_save_dir()
 }
 
 /// Return the terrain editor working copy directory (`<user folder>/terrain_editor/`).
@@ -1659,19 +1669,33 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
     });
 }
 
-/// Initialize logging. Create city-genesis/tauri.log in
-/// the executable's directory and log DEBUG and higher
-/// to both stdout and the file. File logging is
-/// essential because Windows production builds have no console.
-fn setup_logging() -> Result<(), fern::InitError> {
-    let log_path = if let Ok(exe_path) = std::env::current_exe() {
-        exe_path
-            .parent()
-            .map(|p| p.join("city-genesis/tauri.log"))
-            .unwrap_or_else(|| "city-genesis/tauri.log".into())
-    } else {
-        "city-genesis/tauri.log".into()
-    };
+/// Resolve the log file path. macOS .app bundles cannot safely write under Contents/MacOS/
+/// (read-only locations, App Translocation, and code signature invalidation), so write under ~/Library/Logs.
+fn default_log_path() -> std::path::PathBuf {
+    #[cfg(target_os = "macos")]
+    {
+        if let Some(home) = std::env::var_os("HOME").filter(|v| !v.is_empty()) {
+            return std::path::PathBuf::from(home).join("Library/Logs/UrbanGenesis/tauri.log");
+        }
+        return std::env::temp_dir().join("UrbanGenesis/tauri.log");
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        if let Ok(exe_path) = std::env::current_exe() {
+            exe_path
+                .parent()
+                .map(|p| p.join("city-genesis/tauri.log"))
+                .unwrap_or_else(|| "city-genesis/tauri.log".into())
+        } else {
+            "city-genesis/tauri.log".into()
+        }
+    }
+}
+
+/// Initialize logging. Write DEBUG and higher to both stdout and a log file so
+/// production builds without a console still leave diagnostics.
+pub(crate) fn setup_logging() -> Result<(), fern::InitError> {
+    let log_path = default_log_path();
 
     // fern does not create directories, so prepare the parent first. Otherwise log
     // initialization always fails in development builds directly under target/debug.
@@ -1729,6 +1753,17 @@ fn sync_steam_achievements(state: tauri::State<'_, SharedState>) {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    #[cfg(feature = "web-shell")]
+    {
+        web_shell::run();
+        return;
+    }
+    #[cfg(not(feature = "web-shell"))]
+    run_desktop();
+}
+
+#[cfg(not(feature = "web-shell"))]
+fn run_desktop() {
     setup_logging().unwrap_or_else(|e| eprintln!("ログ初期化に失敗しました: {}", e));
 
     // Initialize store integration before child processes and pass store-managed folders to the core.

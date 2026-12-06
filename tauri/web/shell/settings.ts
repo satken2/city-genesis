@@ -21,6 +21,14 @@ export interface AppSettings {
 }
 
 const STORAGE_KEY = "city-genesis.settings";
+let nativeCache: AppSettings | null = null;
+let nativePersist: ((settings: AppSettings) => void) | null = null;
+
+/** Tauri 内蔵版では起動時に Rust から受け取った settings.json をメモリに保持し、同期 API を維持したまま裏で保存する。 */
+export function installNativeSettings(initial: unknown, persist: (settings: AppSettings) => void): void {
+  nativeCache = normalize(initial);
+  nativePersist = persist;
+}
 
 function defaults(): AppSettings {
   return {
@@ -64,6 +72,7 @@ function normalize(raw: unknown): AppSettings {
 }
 
 export function loadSettings(): AppSettings {
+  if (nativeCache !== null) return { ...nativeCache, volumes: { ...nativeCache.volumes } };
   try {
     const text = localStorage.getItem(STORAGE_KEY);
     return text === null ? defaults() : normalize(JSON.parse(text));
@@ -74,8 +83,14 @@ export function loadSettings(): AppSettings {
 }
 
 export function saveSettings(settings: unknown): void {
+  const normalized = normalize(settings);
+  if (nativePersist !== null) {
+    nativeCache = normalized;
+    nativePersist(normalized);
+    return;
+  }
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(normalize(settings)));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
   } catch (error) {
     throw String(error);
   }

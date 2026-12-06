@@ -1,4 +1,6 @@
-/** ブラウザ版の `@tauri-apps/plugin-opener`。既定のブラウザで開く代わりに新しいタブで開く。 */
-export async function openUrl(url: string | URL): Promise<void> {
-  window.open(String(url), "_blank", "noopener,noreferrer");
+/** ブラウザ版の `@tauri-apps/plugin-opener`。Tauri 内蔵版は既定ブラウザ、ブラウザ単体は新しいタブで開く。 */
+import { openExternalUrl } from "./bridge";
+
+export async function openUrl(url: string | URL, openWith?: string): Promise<void> {
+  await openExternalUrl(String(url), openWith);
 }

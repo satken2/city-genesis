@@ -24,8 +24,8 @@ const CONTENT_TYPES: Record<string, string> = {
   ".wasm": "application/wasm",
 };
 
-/** 開発サーバーでは Unity の Web ビルドをその場から配り、ビルドでは出力へ写す。 */
-function graphicBuild(): Plugin {
+/** 開発サーバーでは Unity の Web ビルドをその場から配り、ビルドでは出力へ写す。Tauri 内蔵版(mode=tauri)は実行時に Rust が外部 Graphics/ から配るため写さない。 */
+function graphicBuild(copyOnBuild: boolean): Plugin {
   return {
     name: "genesis-graphic-build",
     configureServer(server) {
@@ -46,7 +46,7 @@ function graphicBuild(): Plugin {
       });
     },
     writeBundle(options) {
-      if (options.dir && fs.existsSync(graphicBuildDir)) {
+      if (copyOnBuild && options.dir && fs.existsSync(graphicBuildDir)) {
         fs.cpSync(graphicBuildDir, path.join(options.dir, "unity"), { recursive: true });
       }
     },
@@ -57,7 +57,7 @@ export default defineConfig(({ mode }) => ({
   root: webDir,
   base: "./",
   publicDir: path.join(tauriDir, "public"),
-  plugins: [react(), graphicBuild()],
+  plugins: [react(), graphicBuild(mode !== "tauri")],
   resolve: {
     dedupe: ["react", "react-dom"],
     alias: [
@@ -77,7 +77,7 @@ export default defineConfig(({ mode }) => ({
     watch: { ignored: ["**/src-tauri/target/**"] },
   },
   build: {
-    outDir: path.join(tauriDir, mode === "core" ? "dist-web-core" : "dist-web"),
+    outDir: path.join(tauriDir, mode === "core" ? "dist-web-core" : mode === "tauri" ? "dist-tauri-web" : "dist-web"),
     emptyOutDir: true,
     rollupOptions: {
       output: { manualChunks: translationChunk },
