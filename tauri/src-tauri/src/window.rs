@@ -50,11 +50,10 @@ pub const COCKPIT_HEIGHT: f64 = 76.0;
 pub const SYSTEM_TRAY_WIDTH: f64 = 176.0;
 pub const SYSTEM_TRAY_HEIGHT: f64 = 40.0;
 
-/// Display tray size (bottom left: layer visibility toggle icons). With
-/// seven fixed buttons and one divider, use these values without measured-size
-/// notifications. Match `DisplayTray.css`: button 30px, divider 1px, gap 6px,
-/// horizontal padding 9px (30×7 + 1 + 6×7 + 9×2 = 271). Too
-/// narrow clips buttons; too wide creates transparent areas that intercept Unity input.
+/// Initial display tray size (bottom left: layer visibility toggle icons). Missing-facility cards stacked above the
+/// buttons add height, and a long card line adds width; React reports the measured size and overrides it with
+/// `resize_display_tray`. The buttons alone match `DisplayTray.css`: button 30px, divider 1px, gap 6px,
+/// horizontal padding 9px (30×7 + 1 + 6×7 + 9×2 = 271).
 pub const DISPLAY_TRAY_WIDTH: f64 = 271.0;
 pub const DISPLAY_TRAY_HEIGHT: f64 = 40.0;
 
@@ -201,6 +200,7 @@ struct PopupTarget {
     /// Whether the destination monitor contains the HUD. If so, avoid HUD-occupied areas.
     has_hud: bool,
     right_bottom_reserved: f64,
+    left_bottom_reserved: f64,
 }
 
 fn popup_target(app: &AppHandle, state: &SharedState) -> PopupTarget {
@@ -210,6 +210,7 @@ fn popup_target(app: &AppHandle, state: &SharedState) -> PopupTarget {
         monitor: monitors.into_iter().nth(index),
         has_hud,
         right_bottom_reserved: hud_right_bottom_reserved(app),
+        left_bottom_reserved: hud_left_bottom_reserved(app),
     }
 }
 
@@ -269,7 +270,7 @@ pub fn create_hud_windows(
             .build()
             .map_err(|e| format!("failed to create {label} window: {e}"))?;
     }
-    layout_hud_windows(app, monitors, monitor_index, None, None, None, None, None);
+    layout_hud_windows(app, monitors, monitor_index, None, None, None, None, None, None);
     Ok(())
 }
 
@@ -277,9 +278,9 @@ pub fn create_hud_windows(
 /// top right, top left).
 ///
 /// `icon_panel_height` explicitly sets icon panel height, `system_tray_size` the system tray size,
-/// `cockpit_size` the cockpit size, `citizen_voice_size` the citizen voice card size, and `epoch_result_card_size`
-/// the epoch result card size. None preserves current dimensions (already measured and reported by React) and only
-/// recalculates position.
+/// `cockpit_size` the cockpit size, `citizen_voice_size` the citizen voice card size, `epoch_result_card_size`
+/// the epoch result card size, and `display_tray_size` the display tray size. None preserves current dimensions
+/// (already measured and reported by React) and only recalculates position.
 pub fn layout_hud_windows(
     app: &AppHandle,
     monitors: &[Monitor],
@@ -289,6 +290,7 @@ pub fn layout_hud_windows(
     cockpit_size: Option<LogicalSize<f64>>,
     citizen_voice_size: Option<LogicalSize<f64>>,
     epoch_result_card_size: Option<LogicalSize<f64>>,
+    display_tray_size: Option<LogicalSize<f64>>,
 ) {
     let Some(monitor) = monitors.get(monitor_index) else {
         return;
@@ -357,16 +359,21 @@ pub fn layout_hud_windows(
         );
     }
 
-    // Display tray: bottom left, with the same left-edge margin as the
-    // icon panel. Left-docked popups reserve `HUD_BOTTOM_RESERVED` plus a
-    // margin at the bottom, so they do not vertically overlap this tray.
+    // Display tray: bottom left, with the same left-edge margin as the icon panel. Resize from the bottom-left corner
+    // so the missing-facility cards grow upward; left-docked popups avoid its current height.
     if let Some(win) = app.get_webview_window(LABEL_DISPLAY_TRAY) {
+        let current = current_size(&win)
+            .filter(|s| s.width > 1.0 && s.height > 1.0)
+            .unwrap_or(LogicalSize::new(DISPLAY_TRAY_WIDTH, DISPLAY_TRAY_HEIGHT));
+        let size = display_tray_size.unwrap_or(current);
+        let width = size.width.clamp(1.0, m_size.width - HUD_MARGIN * 2.0);
+        let height = size.height.clamp(1.0, m_size.height - HUD_MARGIN * 2.0);
         place(
             &win,
-            DISPLAY_TRAY_WIDTH,
-            DISPLAY_TRAY_HEIGHT,
+            width,
+            height,
             m_pos.x + HUD_MARGIN,
-            m_pos.y + m_size.height - DISPLAY_TRAY_HEIGHT - HUD_MARGIN,
+            m_pos.y + m_size.height - height - HUD_MARGIN,
         );
     }
 
@@ -518,7 +525,7 @@ pub fn resize_icon_panel(app: &AppHandle, state: &SharedState, height: f64) {
         .unwrap_or_default()
         .into_iter()
         .collect();
-    layout_hud_windows(app, &monitors, monitor_index, Some(height), None, None, None, None);
+    layout_hud_windows(app, &monitors, monitor_index, Some(height), None, None, None, None, None);
 }
 
 /// Height occupied by the bottom-right system tray; right side panels and notifications avoid this area.
@@ -535,6 +542,20 @@ pub fn hud_right_bottom_reserved(app: &AppHandle) -> f64 {
     height + HUD_MARGIN
 }
 
+/// Height occupied by the bottom-left display tray; left side panels avoid this area as well as the cockpit.
+/// Use the tray's current height, which grows with the missing-facility cards.
+pub fn hud_left_bottom_reserved(app: &AppHandle) -> f64 {
+    let height = app
+        .get_webview_window(LABEL_DISPLAY_TRAY)
+        .and_then(|win| {
+            let scale = win.scale_factor().ok()?;
+            Some(win.inner_size().ok()?.to_logical::<f64>(scale).height)
+        })
+        .filter(|h| *h > 1.0)
+        .unwrap_or(DISPLAY_TRAY_HEIGHT);
+    height + HUD_MARGIN
+}
+
 /// Update system tray size to React's measurement and realign at the bottom right.
 pub fn resize_system_tray(app: &AppHandle, state: &SharedState, width: f64, height: f64) {
     let monitor_index = {
@@ -546,28 +567,35 @@ pub fn resize_system_tray(app: &AppHandle, state: &SharedState, width: f64, heig
         .unwrap_or_default()
         .into_iter()
         .collect();
-    layout_hud_windows(app, &monitors, monitor_index, None, Some(LogicalSize::new(width, height)), None, None, None);
+    layout_hud_windows(app, &monitors, monitor_index, None, Some(LogicalSize::new(width, height)), None, None, None, None);
 }
 
 /// Fit the cockpit to its measured content and realign at the bottom center.
 pub fn resize_cockpit(app: &AppHandle, state: &SharedState, width: f64, height: f64) {
     let monitor_index = state.lock().current_monitor_index;
     let monitors = app.available_monitors().unwrap_or_default();
-    layout_hud_windows(app, &monitors, monitor_index, None, None, Some(LogicalSize::new(width, height)), None, None);
+    layout_hud_windows(app, &monitors, monitor_index, None, None, Some(LogicalSize::new(width, height)), None, None, None);
 }
 
 /// Fit the citizen voice window to the measured card (0 while there is no card) and realign at the top right.
 pub fn resize_citizen_voice(app: &AppHandle, state: &SharedState, width: f64, height: f64) {
     let monitor_index = state.lock().current_monitor_index;
     let monitors = app.available_monitors().unwrap_or_default();
-    layout_hud_windows(app, &monitors, monitor_index, None, None, None, Some(LogicalSize::new(width, height)), None);
+    layout_hud_windows(app, &monitors, monitor_index, None, None, None, Some(LogicalSize::new(width, height)), None, None);
 }
 
 /// Fit the epoch result card window to the measured card (0 while there is no card) and realign at the top left.
 pub fn resize_epoch_result_card(app: &AppHandle, state: &SharedState, width: f64, height: f64) {
     let monitor_index = state.lock().current_monitor_index;
     let monitors = app.available_monitors().unwrap_or_default();
-    layout_hud_windows(app, &monitors, monitor_index, None, None, None, None, Some(LogicalSize::new(width, height)));
+    layout_hud_windows(app, &monitors, monitor_index, None, None, None, None, Some(LogicalSize::new(width, height)), None);
+}
+
+/// Fit the display tray to its measured buttons and missing-facility cards and realign at the bottom left.
+pub fn resize_display_tray(app: &AppHandle, state: &SharedState, width: f64, height: f64) {
+    let monitor_index = state.lock().current_monitor_index;
+    let monitors = app.available_monitors().unwrap_or_default();
+    layout_hud_windows(app, &monitors, monitor_index, None, None, None, None, None, Some(LogicalSize::new(width, height)));
 }
 
 /// Whether the layout is docked to a screen edge. Docked windows
@@ -641,9 +669,9 @@ pub fn record_window_geometry(app: &AppHandle, state: &SharedState, label: &str,
 /// changes. Centralized layout calculation applies identical positions/sizes on every path.
 ///
 /// When the destination monitor contains the HUD, docked layouts avoid persistent HUD areas (left icon
-/// panel, bottom-center cockpit, bottom-right system tray). Shift left docks by `HUD_LEFT_RESERVED` and
-/// subtract reserved bottom height. The top-right citizen voice is not avoided: it need not stay visible, so
-/// right docks cover it. In multi-display mode on a monitor without HUD, use the full screen edges.
+/// panel, bottom-center cockpit, bottom-right system tray, bottom-left display tray). Shift left docks by
+/// `HUD_LEFT_RESERVED` and subtract reserved bottom height. The top-right citizen voice is not avoided: it need not
+/// stay visible, so right docks cover it. In multi-display mode on a monitor without HUD, use the full screen edges.
 ///
 /// Docked layouts (LeftPanel/RightPanel/BottomCenter/LeftTop/RightTop)
 ///   derive position from monitor data; saved_geometry overrides size only.
@@ -669,10 +697,10 @@ fn requested_window_geometry(
     target: &PopupTarget,
 ) -> Placement {
     let monitor = target.monitor.as_ref();
-    let (left_reserved, bottom_reserved, right_bottom_reserved) = if target.has_hud {
-        (HUD_LEFT_RESERVED, HUD_BOTTOM_RESERVED, target.right_bottom_reserved)
+    let (left_reserved, bottom_reserved, right_bottom_reserved, left_bottom_reserved) = if target.has_hud {
+        (HUD_LEFT_RESERVED, HUD_BOTTOM_RESERVED, target.right_bottom_reserved, target.left_bottom_reserved)
     } else {
-        (0.0, 0.0, 0.0)
+        (0.0, 0.0, 0.0, 0.0)
     };
 
     if definition.layout == WindowLayout::LeftPanel
@@ -697,7 +725,7 @@ fn requested_window_geometry(
                 .filter(|r| *r > 0.0)
                 .unwrap_or(default_ratio);
             let computed_width = (m_size.width * width_ratio).round();
-            let computed_height = m_size.height - bottom_reserved - margin * 2.0;
+            let computed_height = m_size.height - bottom_reserved.max(left_bottom_reserved) - margin * 2.0;
 
             // Prefer remembered size when available (position follows the layout).
             let panel_width = saved_geometry.map(|g| g.width).unwrap_or(computed_width);

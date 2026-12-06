@@ -277,6 +277,12 @@
     "trayStateHidden": "Rejtett",
     "trayStateContour": "Szintvonalak",
     "trayStateTerrainNormal": "Normál nézet",
+    "missingFacility": {
+      "cityHall": "Nincs elhelyezve városháza",
+      "303": "Nincs áramellátás",
+      "302": "Nincs vízellátás",
+      "trade": "Nincs kereskedelmi csomópont"
+    },
     "legendNone": "Nincs jelmagyarázat",
     "descRoadDefault": "Az utak normál megjelenítése. A tervezett utak megjelenítése az alábbi kapcsolóval állítható.",
     "descRoadTraffic": "Az utakat és vágányokat a forgalom nagysága szerint színezi.",

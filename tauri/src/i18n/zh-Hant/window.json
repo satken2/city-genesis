@@ -277,6 +277,12 @@
     "trayStateHidden": "隱藏",
     "trayStateContour": "等高線顯示",
     "trayStateTerrainNormal": "一般顯示",
+    "missingFacility": {
+      "cityHall": "未放置市政廳",
+      "303": "沒有電力供應",
+      "302": "沒有供水",
+      "trade": "沒有進出口據點"
+    },
     "legendNone": "無圖例",
     "descRoadDefault": "正常顯示道路。規劃中道路的顯示可用下方的開關切換",
     "descRoadTraffic": "依交通量為道路和軌道配色",

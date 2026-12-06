@@ -277,6 +277,12 @@
     "trayStateHidden": "Ukryte",
     "trayStateContour": "Poziomice",
     "trayStateTerrainNormal": "Widok domyślny",
+    "missingFacility": {
+      "cityHall": "Nie umieszczono ratusza",
+      "303": "Brak dostaw energii elektrycznej",
+      "302": "Brak dostaw wody",
+      "trade": "Brak węzła handlowego"
+    },
     "legendNone": "Brak legendy",
     "descRoadDefault": "Wyświetla drogi normalnie. Przełącznikami poniżej można pokazać lub ukryć planowane drogi.",
     "descRoadTraffic": "Koloruje drogi i tory według natężenia ruchu.",

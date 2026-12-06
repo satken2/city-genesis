@@ -277,6 +277,12 @@
     "trayStateHidden": "Piilotettu",
     "trayStateContour": "Korkeuskäyrät",
     "trayStateTerrainNormal": "Tavallinen",
+    "missingFacility": {
+      "cityHall": "Kaupungintaloa ei ole sijoitettu",
+      "303": "Ei sähkönjakelua",
+      "302": "Ei vedenjakelua",
+      "trade": "Ei tuonti- ja vientikeskusta"
+    },
     "legendNone": "Ei selitettä",
     "descRoadDefault": "Näyttää tiet tavalliseen tapaan. Vaihda suunniteltujen teiden näkyvyyttä alla olevilla kytkimillä.",
     "descRoadTraffic": "Värittää tiet ja raiteet liikennemäärän mukaan.",

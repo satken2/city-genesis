@@ -157,6 +157,7 @@ export const VARIANT_ELEMENRATY_SCHOOL: number = 200;
 export const VARIANT_HOUSEHOLD: number = 300;
 export const VARIANT_TOURIST: number = 302;
 export const VARIANT_IMPORT: number = 400;
+export const VARIANT_INDUSTRY_DIVISION: number = 1099;
 export const VARIANT_FIRE_STATION: number = 1052;
 export const VARIANT_POLICE_STATION: number = 1053;
 export const VARIANT_SOLAR_PLANT: number = 1054;

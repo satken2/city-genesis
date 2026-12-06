@@ -277,6 +277,12 @@
     "trayStateHidden": "Oculto",
     "trayStateContour": "Curvas de nível",
     "trayStateTerrainNormal": "Visualização padrão",
+    "missingFacility": {
+      "cityHall": "A prefeitura não foi posicionada",
+      "303": "Sem fornecimento de eletricidade",
+      "302": "Sem abastecimento de água",
+      "trade": "Sem polo de comércio exterior"
+    },
     "legendNone": "Sem legenda",
     "descRoadDefault": "Mostra as vias normalmente. Use as chaves abaixo para mostrar ou ocultar as vias planejadas.",
     "descRoadTraffic": "Colore vias e vias férreas pelo volume de tráfego.",

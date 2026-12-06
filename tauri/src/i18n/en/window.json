@@ -277,6 +277,12 @@
     "trayStateHidden": "Hidden",
     "trayStateContour": "Contour Lines",
     "trayStateTerrainNormal": "Default View",
+    "missingFacility": {
+      "cityHall": "City Hall has not been placed",
+      "303": "No electricity supply",
+      "302": "No water supply",
+      "trade": "No trade hub"
+    },
     "legendNone": "No legend",
     "descRoadDefault": "Shows roads normally. Use the switches below to show or hide planned roads.",
     "descRoadTraffic": "Colors roads and tracks by traffic volume.",

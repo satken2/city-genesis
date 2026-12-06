@@ -273,6 +273,12 @@ fn resize_epoch_result_card(app: tauri::AppHandle, state: tauri::State<'_, Share
     window::resize_epoch_result_card(&app, state.inner(), width, height);
 }
 
+/// Fit the display tray to its measured content; missing-facility cards above the buttons change its height and width.
+#[tauri::command]
+fn resize_display_tray(app: tauri::AppHandle, state: tauri::State<'_, SharedState>, width: f64, height: f64) {
+    window::resize_display_tray(&app, state.inner(), width, height);
+}
+
 /// Return the top menu's initial state. Called by the
 /// frontend TopMenu component during initialization.
 #[tauri::command]
@@ -314,7 +320,7 @@ fn switch_monitor(app: tauri::AppHandle, state: tauri::State<'_, SharedState>, d
     if let Some(caption) = app.get_webview_window("opening-caption") {
         opening::placement(Some(monitor)).apply(&caption);
     }
-    window::layout_hud_windows(&app, &monitors, new_index, None, None, None, None, None);
+    window::layout_hud_windows(&app, &monitors, new_index, None, None, None, None, None, None);
     if let Some(hintbar) = app.get_webview_window("hintbar") {
         hintbar_placement(Some(monitor)).apply(&hintbar);
     }
@@ -2033,6 +2039,7 @@ fn run_desktop() {
             resize_cockpit,
             resize_citizen_voice,
             resize_epoch_result_card,
+            resize_display_tray,
             get_topmenu_state,
             opening::get_opening_stage,
             opening::advance_opening,

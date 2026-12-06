@@ -277,6 +277,12 @@
     "trayStateHidden": "Oculto",
     "trayStateContour": "Curvas de nivel",
     "trayStateTerrainNormal": "Vista normal",
+    "missingFacility": {
+      "cityHall": "No se ha colocado la alcaldía",
+      "303": "No hay suministro de electricidad",
+      "302": "No hay suministro de agua",
+      "trade": "No hay un centro de comercio exterior"
+    },
     "legendNone": "Sin leyenda",
     "descRoadDefault": "Muestra las calles de forma normal. Usa los interruptores de abajo para mostrar u ocultar las calles planeadas.",
     "descRoadTraffic": "Colorea calles y vías férreas según el volumen de tránsito.",

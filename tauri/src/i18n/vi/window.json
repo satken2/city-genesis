@@ -277,6 +277,12 @@
     "trayStateHidden": "Ẩn",
     "trayStateContour": "Hiện đường đồng mức",
     "trayStateTerrainNormal": "Hiển thị thường",
+    "missingFacility": {
+      "cityHall": "Chưa đặt tòa thị chính",
+      "303": "Không có nguồn cấp điện",
+      "302": "Không có nguồn cấp nước",
+      "trade": "Không có đầu mối xuất nhập khẩu"
+    },
     "legendNone": "Không có chú giải",
     "descRoadDefault": "Hiển thị đường như bình thường. Dùng các công tắc bên dưới để hiện hoặc ẩn đường đang quy hoạch.",
     "descRoadTraffic": "Tô màu đường và đường ray theo lưu lượng giao thông.",

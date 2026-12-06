@@ -277,6 +277,12 @@
     "trayStateHidden": "Tersembunyi",
     "trayStateContour": "Garis kontur",
     "trayStateTerrainNormal": "Tampilan default",
+    "missingFacility": {
+      "cityHall": "Balai kota belum ditempatkan",
+      "303": "Tidak ada pasokan listrik",
+      "302": "Tidak ada pasokan air bersih",
+      "trade": "Tidak ada pusat ekspor-impor"
+    },
     "legendNone": "Tidak ada legenda",
     "descRoadDefault": "Menampilkan jalan seperti biasa. Gunakan sakelar di bawah untuk menampilkan atau menyembunyikan jalan yang direncanakan.",
     "descRoadTraffic": "Mewarnai jalan dan rel berdasarkan volume lalu lintas.",

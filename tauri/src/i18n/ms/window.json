@@ -277,6 +277,12 @@
     "trayStateHidden": "Disembunyikan",
     "trayStateContour": "Garis kontur",
     "trayStateTerrainNormal": "Paparan biasa",
+    "missingFacility": {
+      "cityHall": "Dewan Bandaran belum diletakkan",
+      "303": "Tiada bekalan elektrik",
+      "302": "Tiada bekalan air",
+      "trade": "Tiada hab perdagangan"
+    },
     "legendNone": "Tiada petunjuk",
     "descRoadDefault": "Memaparkan jalan seperti biasa. Gunakan suis di bawah untuk memaparkan atau menyembunyikan jalan yang dirancang",
     "descRoadTraffic": "Mewarnakan jalan dan landasan mengikut jumlah trafik",

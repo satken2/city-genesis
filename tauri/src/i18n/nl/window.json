@@ -277,6 +277,12 @@
     "trayStateHidden": "Verborgen",
     "trayStateContour": "Hoogtelijnen",
     "trayStateTerrainNormal": "Standaard",
+    "missingFacility": {
+      "cityHall": "Er is geen stadhuis geplaatst",
+      "303": "Geen stroomvoorziening",
+      "302": "Geen watervoorziening",
+      "trade": "Geen handelsknooppunt"
+    },
     "legendNone": "Geen legenda",
     "descRoadDefault": "Toont wegen normaal. Met de schakelaars hieronder toon of verberg je geplande wegen.",
     "descRoadTraffic": "Kleurt wegen en sporen naar verkeersdrukte.",

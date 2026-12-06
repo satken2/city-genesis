@@ -277,6 +277,12 @@
     "trayStateHidden": "숨김",
     "trayStateContour": "등고선 표시",
     "trayStateTerrainNormal": "일반 표시",
+    "missingFacility": {
+      "cityHall": "시청이 배치되지 않았습니다",
+      "303": "전력 공급이 없습니다",
+      "302": "수도 공급이 없습니다",
+      "trade": "수출입 거점이 없습니다"
+    },
     "legendNone": "범례가 없습니다",
     "descRoadDefault": "도로를 일반 표시합니다. 계획 중인 도로의 표시는 아래 스위치로 전환합니다",
     "descRoadTraffic": "도로와 선로를 교통량으로 색상 구분합니다",

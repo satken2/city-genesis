@@ -277,6 +277,12 @@
     "trayStateHidden": "Gizli",
     "trayStateContour": "Eş yükselti eğrileri",
     "trayStateTerrainNormal": "Varsayılan görünüm",
+    "missingFacility": {
+      "cityHall": "Belediye binası yerleştirilmedi",
+      "303": "Elektrik arzı yok",
+      "302": "Su arzı yok",
+      "trade": "Dış ticaret merkezi yok"
+    },
     "legendNone": "Gösterge yok",
     "descRoadDefault": "Yolları normal gösterir. Planlanan yolları göstermek veya gizlemek için aşağıdaki anahtarları kullanın.",
     "descRoadTraffic": "Yolları ve hatları trafik hacmine göre renklendirir.",

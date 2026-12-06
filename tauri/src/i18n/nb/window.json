@@ -277,6 +277,12 @@
     "trayStateHidden": "Skjult",
     "trayStateContour": "Høydekurver",
     "trayStateTerrainNormal": "Standardvisning",
+    "missingFacility": {
+      "cityHall": "Rådhuset er ikke plassert",
+      "303": "Ingen strømforsyning",
+      "302": "Ingen vannforsyning",
+      "trade": "Ingen handelsknutepunkt"
+    },
     "legendNone": "Ingen tegnforklaring",
     "descRoadDefault": "Viser veiene på vanlig måte. Bryterne nedenfor viser eller skjuler planlagte veier.",
     "descRoadTraffic": "Fargelegger veier og spor etter trafikkmengde.",

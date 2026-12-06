@@ -277,6 +277,12 @@
     "trayStateHidden": "Ascuns",
     "trayStateContour": "Curbe de nivel",
     "trayStateTerrainNormal": "Afișare normală",
+    "missingFacility": {
+      "cityHall": "Primăria nu a fost amplasată",
+      "303": "Nu există alimentare cu energie electrică",
+      "302": "Nu există alimentare cu apă",
+      "trade": "Nu există un nod de import-export"
+    },
     "legendNone": "Nu există legendă",
     "descRoadDefault": "Afișează drumurile normal. Drumurile planificate se afișează sau se ascund cu comutatoarele de mai jos",
     "descRoadTraffic": "Colorează drumurile și căile ferate după volumul de trafic",

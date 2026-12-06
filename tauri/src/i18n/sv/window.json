@@ -277,6 +277,12 @@
     "trayStateHidden": "Dold",
     "trayStateContour": "Höjdkurvor",
     "trayStateTerrainNormal": "Normal vy",
+    "missingFacility": {
+      "cityHall": "Stadshuset är inte placerat",
+      "303": "Ingen elförsörjning",
+      "302": "Ingen vattenförsörjning",
+      "trade": "Inget handelsnav"
+    },
     "legendNone": "Ingen teckenförklaring",
     "descRoadDefault": "Visar vägarna normalt. Med reglagen nedan visar eller döljer du planerade vägar.",
     "descRoadTraffic": "Färgar vägar och spår efter trafikmängd.",

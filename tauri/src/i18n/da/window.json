@@ -277,6 +277,12 @@
     "trayStateHidden": "Skjult",
     "trayStateContour": "Højdekurver",
     "trayStateTerrainNormal": "Normal visning",
+    "missingFacility": {
+      "cityHall": "Rådhuset er ikke placeret",
+      "303": "Ingen strømforsyning",
+      "302": "Ingen vandforsyning",
+      "trade": "Intet handelsknudepunkt"
+    },
     "legendNone": "Ingen signaturforklaring",
     "descRoadDefault": "Viser veje normalt. Brug kontakterne nedenfor til at vise eller skjule planlagte veje.",
     "descRoadTraffic": "Farver veje og spor efter trafikmængde.",

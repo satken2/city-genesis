@@ -277,6 +277,12 @@
     "trayStateHidden": "Masqué",
     "trayStateContour": "Courbes de niveau",
     "trayStateTerrainNormal": "Affichage normal",
+    "missingFacility": {
+      "cityHall": "Aucune mairie n’a été placée",
+      "303": "Aucun approvisionnement en électricité",
+      "302": "Aucun approvisionnement en eau",
+      "trade": "Aucune plateforme d’import-export"
+    },
     "legendNone": "Aucune légende",
     "descRoadDefault": "Affiche les routes normalement. Les interrupteurs ci-dessous affichent ou masquent les routes planifiées.",
     "descRoadTraffic": "Colore les routes et les voies ferrées selon le volume de trafic.",

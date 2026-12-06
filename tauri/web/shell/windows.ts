@@ -126,6 +126,12 @@ function hudRightBottomReserved(): number {
   return (tray && tray.height > 1 ? tray.height : SYSTEM_TRAY_HEIGHT) + HUD_MARGIN;
 }
 
+/** 左下の表示トレイが占める高さ(`hud_left_bottom_reserved`)。欠けている施設のカードで伸びるので、トレイの今の高さを使う。 */
+function hudLeftBottomReserved(): number {
+  const tray = host.rect(LABEL_DISPLAY_TRAY);
+  return (tray && tray.height > 1 ? tray.height : DISPLAY_TRAY_HEIGHT) + HUD_MARGIN;
+}
+
 function notificationPlacement(height: number): Placement {
   const m = host.monitor();
   const margin = 16;
@@ -191,6 +197,7 @@ export function layoutHudWindows(
   cockpitSize: { width: number; height: number } | null = null,
   citizenVoiceSize: { width: number; height: number } | null = null,
   epochResultCardSize: { width: number; height: number } | null = null,
+  displayTraySize: { width: number; height: number } | null = null,
 ): void {
   const m = host.monitor();
   const iconPanel = host.rect(LABEL_ICON_PANEL);
@@ -229,12 +236,19 @@ export function layoutHudWindows(
       height,
     });
   }
-  if (host.hasWindow(LABEL_DISPLAY_TRAY)) {
+  const displayTray = host.rect(LABEL_DISPLAY_TRAY);
+  if (displayTray) {
+    const current = displayTray.width > 1 && displayTray.height > 1
+      ? displayTray
+      : { width: DISPLAY_TRAY_WIDTH, height: DISPLAY_TRAY_HEIGHT };
+    const size = displayTraySize ?? current;
+    const width = clamp(size.width, 1, m.width - HUD_MARGIN * 2);
+    const height = clamp(size.height, 1, m.height - HUD_MARGIN * 2);
     host.place(LABEL_DISPLAY_TRAY, {
       x: m.x + HUD_MARGIN,
-      y: m.y + m.height - DISPLAY_TRAY_HEIGHT - HUD_MARGIN,
-      width: DISPLAY_TRAY_WIDTH,
-      height: DISPLAY_TRAY_HEIGHT,
+      y: m.y + m.height - height - HUD_MARGIN,
+      width,
+      height,
     });
   }
   // カード(右上の市民の声・左上のエポック結果)は 1×1 がカードの無い状態なので、ほかのパネルと違って今の寸法をそのまま使う。
@@ -292,6 +306,10 @@ export function resizeEpochResultCard(width: number, height: number): void {
   layoutHudWindows(null, null, null, null, { width, height });
 }
 
+export function resizeDisplayTray(width: number, height: number): void {
+  layoutHudWindows(null, null, null, null, null, { width, height });
+}
+
 function isDockedLayout(definition: WindowDefinition): boolean {
   return definition.layout !== "default";
 }
@@ -317,12 +335,13 @@ export function recordWindowGeometry(label: string, recordPosition: boolean): vo
 
 /**
  * ポップアップの配置を種別のレイアウトから計算する(`compute_window_geometry`)。
- * 表示先にHUDがあるので、ドック配置は常駐HUD(左のアイコンパネル・下部中央のコックピット・右下のシステムトレイ)を避ける。
+ * 表示先にHUDがあるので、ドック配置は常駐HUD(左のアイコンパネル・下部中央のコックピット・右下のシステムトレイ・左下の表示トレイ)を避ける。
  * 右上の市民の声は見え続ける必要が無いので避けず、右寄せのウィンドウが上に被さる。
  */
 function computeWindowGeometry(definition: WindowDefinition, payload: OpenWindowPayload, saved: WindowGeometry | null): Placement {
   const m = host.monitor();
-  const [leftReserved, bottomReserved, rightBottomReserved] = [HUD_LEFT_RESERVED, HUD_BOTTOM_RESERVED, hudRightBottomReserved()];
+  const [leftReserved, bottomReserved, rightBottomReserved, leftBottomReserved] =
+    [HUD_LEFT_RESERVED, HUD_BOTTOM_RESERVED, hudRightBottomReserved(), hudLeftBottomReserved()];
   const margin = HUD_MARGIN;
   switch (definition.layout) {
     case "left_panel":
@@ -333,7 +352,7 @@ function computeWindowGeometry(definition: WindowDefinition, payload: OpenWindow
         x: m.x + leftReserved + margin,
         y: m.y + margin,
         width: saved?.width ?? Math.round(m.width * widthRatio),
-        height: saved?.height ?? m.height - bottomReserved - margin * 2,
+        height: saved?.height ?? m.height - Math.max(bottomReserved, leftBottomReserved) - margin * 2,
       };
     }
     case "right_panel": {

@@ -277,6 +277,12 @@
     "trayStateHidden": "Ausgeblendet",
     "trayStateContour": "Höhenlinien",
     "trayStateTerrainNormal": "Standardansicht",
+    "missingFacility": {
+      "cityHall": "Kein Rathaus platziert",
+      "303": "Keine Stromversorgung",
+      "302": "Keine Wasserversorgung",
+      "trade": "Kein Handelsstützpunkt"
+    },
     "legendNone": "Keine Legende",
     "descRoadDefault": "Zeigt Straßen normal an. Mit den Schaltern unten werden geplante Straßen ein- oder ausgeblendet.",
     "descRoadTraffic": "Färbt Straßen und Gleise nach Verkehrsaufkommen ein.",

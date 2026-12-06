@@ -7,14 +7,23 @@
  *
  * Unity (`IpcViewCoordinator`) owns the state. `useDisplayOptions` synchronizes from `view:current_state`.
  * When Unity changes layers itself, for example during road placement, its broadcast updates the tray too.
+ *
+ * In normal mode, where a missing City Hall also locks the HUD, cards stacked above the tray name the basic facilities
+ * the city still lacks and disappear once they are built: City Hall, then each cockpit meter showing a cross
+ * (`isSupplyMissing`).
+ * The cards extend the window upward, so report the measured size through `resize_display_tray` as with the system
+ * tray; left-docked popups avoid its current height.
  */
 
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { invoke } from "@tauri-apps/api/core";
 
+import { PLAY_MODE_NORMAL } from "../../constants";
 import { sendViewQueryState } from "../../utils/ipc";
 import { useDisplayOptions } from "../display/useDisplayOptions";
 import { useHudSession } from "./useHudSession";
+import { isSupplyMissing, usePublicServiceGauges } from "./usePublicServiceGauges";
 import buildingIcon from "../../assets/images/menu/display-building.svg";
 import roadIcon from "../../assets/images/menu/display-road.svg";
 import propIcon from "../../assets/images/menu/display-prop.svg";
@@ -42,7 +51,7 @@ type DisplayTrayItem = {
 
 /**
  * Array order is the left-to-right button order. The planned-object button follows after a divider.
- * The button count determines DISPLAY_TRAY_WIDTH in `window.rs`; update the width if it changes.
+ * The buttons alone give the initial window size in `window.rs` (DISPLAY_TRAY_WIDTH); update it if the count changes.
  *
  * Terrain alone toggles normal/contour display instead of visibility. Replace the submode (`contour_on` /
  * `contour_off`), not the color mode, matching the display options panel.
@@ -128,10 +137,41 @@ function TrayButton({ id, icon, on, tooltip, onClick }: TrayButtonProps) {
   );
 }
 
+/**
+ * Missing-facility cards, mounted only while shown so that state from the previous city or mode never appears.
+ * City Hall counts as missing only when the city was retrieved.
+ */
+function MissingFacilityCards({
+  apiBaseUrl,
+  epochExecuting,
+  cityHallPlaced,
+}: {
+  apiBaseUrl: string;
+  epochExecuting: boolean;
+  cityHallPlaced: boolean | null;
+}) {
+  const { t } = useTranslation();
+  const gauges = usePublicServiceGauges(apiBaseUrl, epochExecuting);
+  const missing = [
+    ...(cityHallPlaced === false ? ["cityHall"] : []),
+    ...gauges.filter(isSupplyMissing).map((gauge) => gauge.id),
+  ];
+  return (
+    <>
+      {missing.map((id) => (
+        <div key={id} className="display-tray-missing">
+          {t(`display.missingFacility.${id}`)}
+        </div>
+      ))}
+    </>
+  );
+}
+
 export function DisplayTray() {
   const { t } = useTranslation();
-  const { visible, epochExecuting } = useHudSession();
+  const { visible, apiBaseUrl, playMode, cityHallPlaced, epochExecuting } = useHudSession();
   const { selections, selectMode, toggleFlag } = useDisplayOptions();
+  const stackRef = useRef<HTMLDivElement | null>(null);
 
   /**
    * Remember each layer's color mode immediately before hiding it and restore it when shown.
@@ -151,6 +191,24 @@ export function DisplayTray() {
     sendViewQueryState().catch((err) => {
       console.warn("[DisplayTray] sendViewQueryState failed:", err);
     });
+  }, [visible]);
+
+  /** Report the measured size of the cards and tray, without resending identical sizes. */
+  useEffect(() => {
+    const element = stackRef.current;
+    if (!element) return;
+    let lastSent = { width: 0, height: 0 };
+    const observer = new ResizeObserver(() => {
+      const rect = element.getBoundingClientRect();
+      const width = Math.ceil(rect.width);
+      const height = Math.ceil(rect.height);
+      if (width <= 0 || height <= 0) return;
+      if (width === lastSent.width && height === lastSent.height) return;
+      lastSent = { width, height };
+      void invoke("resize_display_tray", { width, height }).catch(console.error);
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
   }, [visible]);
 
   function isOn(item: DisplayTrayItem): boolean {
@@ -191,34 +249,39 @@ export function DisplayTray() {
   if (!visible) return null;
 
   return (
-    <div className={`hud-panel display-tray ${epochExecuting ? "hud-disabled" : ""}`}>
-      {TRAY_ITEMS.map((item) => {
-        const on = isOn(item);
-        return (
-          <TrayButton
-            key={item.layerId}
-            id={`display_tray_${item.layerId}`}
-            icon={item.icon}
-            on={on}
-            tooltip={t("display.trayTooltip", {
-              name: t(item.labelKey),
-              state: t(on ? item.onStateKey : item.offStateKey),
-            })}
-            onClick={() => handleToggle(item)}
-          />
-        );
-      })}
-      <div className="display-tray-divider" />
-      <TrayButton
-        id="display_tray_plan"
-        icon={planIcon}
-        on={planOn}
-        tooltip={t("display.trayTooltip", {
-          name: t("display.trayPlan"),
-          state: t(planOn ? "display.trayStateVisible" : "display.trayStateHidden"),
+    <div ref={stackRef} className="display-tray-stack">
+      {playMode === PLAY_MODE_NORMAL && (
+        <MissingFacilityCards apiBaseUrl={apiBaseUrl} epochExecuting={epochExecuting} cityHallPlaced={cityHallPlaced} />
+      )}
+      <div className={`hud-panel display-tray ${epochExecuting ? "hud-disabled" : ""}`}>
+        {TRAY_ITEMS.map((item) => {
+          const on = isOn(item);
+          return (
+            <TrayButton
+              key={item.layerId}
+              id={`display_tray_${item.layerId}`}
+              icon={item.icon}
+              on={on}
+              tooltip={t("display.trayTooltip", {
+                name: t(item.labelKey),
+                state: t(on ? item.onStateKey : item.offStateKey),
+              })}
+              onClick={() => handleToggle(item)}
+            />
+          );
         })}
-        onClick={handlePlanToggle}
-      />
+        <div className="display-tray-divider" />
+        <TrayButton
+          id="display_tray_plan"
+          icon={planIcon}
+          on={planOn}
+          tooltip={t("display.trayTooltip", {
+            name: t("display.trayPlan"),
+            state: t(planOn ? "display.trayStateVisible" : "display.trayStateHidden"),
+          })}
+          onClick={handlePlanToggle}
+        />
+      </div>
     </div>
   );
 }

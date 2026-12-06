@@ -277,6 +277,12 @@
     "trayStateHidden": "Skryto",
     "trayStateContour": "Vrstevnice",
     "trayStateTerrainNormal": "Běžné zobrazení",
+    "missingFacility": {
+      "cityHall": "Radnice není umístěna",
+      "303": "Žádná dodávka elektřiny",
+      "302": "Žádná dodávka vody",
+      "trade": "Žádný obchodní uzel"
+    },
     "legendNone": "Bez legendy",
     "descRoadDefault": "Zobrazí silnice běžným způsobem. Zobrazení plánovaných silnic přepnete přepínači níže",
     "descRoadTraffic": "Obarví silnice a koleje podle intenzity dopravy",

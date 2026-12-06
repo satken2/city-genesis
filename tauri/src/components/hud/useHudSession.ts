@@ -30,6 +30,8 @@ export type HudSession = {
   playMode: number;
   /** Whether operations other than construction are locked because City Hall is missing (before founding the city) */
   isLocked: boolean;
+  /** null while the city cannot be retrieved. */
+  cityHallPlaced: boolean | null;
   /** Whether the core runs without Steam authentication (debug runs count as verified) */
   unverified: boolean;
   /** Whether epoch execution is blocked because population exceeds the limit without Steam authentication (the core rejects execution under the same condition) */
@@ -63,7 +65,7 @@ export function useHudSession(): HudSession {
   const [visible, setVisible] = useState(false);
   const [apiBaseUrl, setApiBaseUrl] = useState("");
   const [playMode, setPlayMode] = useState<number>(PLAY_MODE_NORMAL);
-  const [cityHallPlaced, setCityHallPlaced] = useState(true);
+  const [cityHallPlaced, setCityHallPlaced] = useState<boolean | null>(true);
   const [unverified, setUnverified] = useState(false);
   const [populationLimitReached, setPopulationLimitReached] = useState(false);
   const [debugExecution, setDebugExecution] = useState(false);
@@ -114,7 +116,7 @@ export function useHudSession(): HudSession {
       setEpochSunlight((cityData?.epoch_sunlight as number) ?? null);
       setEpochPrecipitation((cityData?.epoch_precipitation as number) ?? null);
       setEpochWindSpeed((cityData?.epoch_wind_speed as number) ?? null);
-      setCityHallPlaced((cityData?.city_hall_placed as boolean) ?? false);
+      setCityHallPlaced((cityData?.city_hall_placed as boolean | undefined) ?? null);
       const unstartedWorks = cityData?.unstarted_works as { scheduled: number; pending: number } | undefined;
       setScheduledWorks(unstartedWorks?.scheduled ?? 0);
       setPendingWorks(unstartedWorks?.pending ?? 0);
@@ -168,7 +170,8 @@ export function useHudSession(): HudSession {
     visible,
     apiBaseUrl,
     playMode,
-    isLocked: !cityHallPlaced && playMode === PLAY_MODE_NORMAL,
+    isLocked: cityHallPlaced !== true && playMode === PLAY_MODE_NORMAL,
+    cityHallPlaced,
     unverified,
     populationLimitReached,
     debugExecution,

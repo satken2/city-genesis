@@ -277,6 +277,12 @@
     "trayStateHidden": "Nascosto",
     "trayStateContour": "Curve di livello",
     "trayStateTerrainNormal": "Vista predefinita",
+    "missingFacility": {
+      "cityHall": "Il Municipio non è stato posizionato",
+      "303": "Nessuna fornitura di elettricità",
+      "302": "Nessuna fornitura d'acqua",
+      "trade": "Nessun polo di import-export"
+    },
     "legendNone": "Nessuna legenda",
     "descRoadDefault": "Mostra le strade normalmente. Usa gli interruttori qui sotto per mostrare o nascondere le strade pianificate.",
     "descRoadTraffic": "Colora strade e binari in base al volume di traffico.",

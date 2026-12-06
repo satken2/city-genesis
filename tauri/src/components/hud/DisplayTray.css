@@ -1,14 +1,32 @@
 /**
  * Display tray styles (bottom left)
  *
- * Arrange icons horizontally at the same size as the system tray.
- * With a fixed button count, width is fixed to match DISPLAY_TRAY_WIDTH in `window.rs`: 30px × 7 buttons + 1px
- * divider + 6px × 7 gaps + 9px × 2 padding = 271px.
+ * Arrange icons horizontally at the same size as the system tray. Without cards, the tray alone matches the initial
+ * window size in `window.rs` (DISPLAY_TRAY_WIDTH / DISPLAY_TRAY_HEIGHT).
  */
 
+/*
+ * Cards above the tray, all as wide as the widest of them and the tray. Use content size and report the measured value
+ * to Rust to fit the window; do not fill the window, which follows the measured size and so would never shrink.
+ */
+.display-tray-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: max-content;
+}
+
+/* Missing basic facility, in the danger colors of the cockpit meter's cross. One line; the window widens to fit. */
+.display-tray-missing {
+  padding: 0.4rem 0.75rem;
+  border-radius: 10px;
+  background: var(--flat-danger-surface);
+  color: var(--flat-danger);
+  white-space: nowrap;
+  user-select: none;
+}
+
 .display-tray {
-  width: 100%;
-  height: 100%;
   align-items: center;
   justify-content: center;
   gap: 6px;

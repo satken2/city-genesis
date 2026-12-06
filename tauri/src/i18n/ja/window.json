@@ -277,6 +277,12 @@
     "trayStateHidden": "非表示",
     "trayStateContour": "等高線表示",
     "trayStateTerrainNormal": "通常表示",
+    "missingFacility": {
+      "cityHall": "市役所が配置されていません",
+      "303": "電力の供給がありません",
+      "302": "水道の供給がありません",
+      "trade": "輸出入拠点がありません"
+    },
     "legendNone": "凡例はありません",
     "descRoadDefault": "道路を通常表示します。計画中の道路の表示は下のスイッチで切り替えます",
     "descRoadTraffic": "道路や線路の交通量で色分けします",

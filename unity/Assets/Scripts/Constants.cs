@@ -162,6 +162,7 @@ public static class Constants
     public const int VARIANT_HOUSEHOLD = 300;
     public const int VARIANT_TOURIST = 302;
     public const int VARIANT_IMPORT = 400;
+    public const int VARIANT_INDUSTRY_DIVISION = 1099;
     public const int VARIANT_FIRE_STATION = 1052;
     public const int VARIANT_POLICE_STATION = 1053;
     public const int VARIANT_SOLAR_PLANT = 1054;

@@ -277,6 +277,12 @@
     "trayStateHidden": "Oculto",
     "trayStateContour": "Curvas de nível",
     "trayStateTerrainNormal": "Vista normal",
+    "missingFacility": {
+      "cityHall": "A Câmara Municipal não foi colocada",
+      "303": "Sem fornecimento de eletricidade",
+      "302": "Sem abastecimento de água",
+      "trade": "Sem entreposto comercial"
+    },
     "legendNone": "Sem legenda",
     "descRoadDefault": "Mostra as estradas normalmente. Use os interruptores abaixo para mostrar ou ocultar as estradas planeadas",
     "descRoadTraffic": "Colore estradas e vias férreas segundo o volume de tráfego",
