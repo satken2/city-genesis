@@ -278,10 +278,22 @@
     "trayStateContour": "Courbes de niveau",
     "trayStateTerrainNormal": "Affichage normal",
     "missingFacility": {
-      "cityHall": "Aucune mairie n’a été placée",
-      "303": "Aucun approvisionnement en électricité",
-      "302": "Aucun approvisionnement en eau",
-      "trade": "Aucune plateforme d’import-export"
+      "cityHall": {
+        "title": "Aucune mairie n’a été placée",
+        "description": "La ville n’a aucun bâtiment pour assurer son administration. Construisez une mairie."
+      },
+      "303": {
+        "title": "Aucun approvisionnement en électricité",
+        "description": "La ville n’a aucune installation pour fournir de l’électricité. Construisez une centrale électrique et un poste électrique."
+      },
+      "302": {
+        "title": "Aucun approvisionnement en eau",
+        "description": "La ville n’a aucune installation pour fournir de l’eau. Construisez une installation de captage d’eau et une pompe à eau."
+      },
+      "trade": {
+        "title": "Aucune plateforme d’import-export",
+        "description": "La ville n’a aucune installation pour échanger des marchandises avec l’extérieur. Construisez une plateforme d’import-export, comme un quai ou un port."
+      }
     },
     "legendNone": "Aucune légende",
     "descRoadDefault": "Affiche les routes normalement. Les interrupteurs ci-dessous affichent ou masquent les routes planifiées.",

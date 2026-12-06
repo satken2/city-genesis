@@ -278,10 +278,22 @@
     "trayStateContour": "Höjdkurvor",
     "trayStateTerrainNormal": "Normal vy",
     "missingFacility": {
-      "cityHall": "Stadshuset är inte placerat",
-      "303": "Ingen elförsörjning",
-      "302": "Ingen vattenförsörjning",
-      "trade": "Inget handelsnav"
+      "cityHall": {
+        "title": "Stadshuset är inte placerat",
+        "description": "Staden saknar en byggnad som sköter dess förvaltning. Bygg ett stadshus."
+      },
+      "303": {
+        "title": "Ingen elförsörjning",
+        "description": "Staden saknar en anläggning som levererar el. Bygg ett kraftverk och en transformatorstation."
+      },
+      "302": {
+        "title": "Ingen vattenförsörjning",
+        "description": "Staden saknar en anläggning som levererar vatten. Bygg ett vattenintag och en vattenpumpstation."
+      },
+      "trade": {
+        "title": "Inget handelsnav",
+        "description": "Staden saknar en anläggning för att handla varor med omvärlden. Bygg ett handelsnav, till exempel en kaj eller en hamn."
+      }
     },
     "legendNone": "Ingen teckenförklaring",
     "descRoadDefault": "Visar vägarna normalt. Med reglagen nedan visar eller döljer du planerade vägar.",

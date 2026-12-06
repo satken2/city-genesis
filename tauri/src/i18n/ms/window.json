@@ -278,10 +278,22 @@
     "trayStateContour": "Garis kontur",
     "trayStateTerrainNormal": "Paparan biasa",
     "missingFacility": {
-      "cityHall": "Dewan Bandaran belum diletakkan",
-      "303": "Tiada bekalan elektrik",
-      "302": "Tiada bekalan air",
-      "trade": "Tiada hab perdagangan"
+      "cityHall": {
+        "title": "Dewan Bandaran belum diletakkan",
+        "description": "Bandar ini tiada kemudahan untuk mentadbir urusannya. Bina Dewan Bandaran."
+      },
+      "303": {
+        "title": "Tiada bekalan elektrik",
+        "description": "Bandar ini tiada kemudahan untuk membekalkan elektrik. Bina stesen jana kuasa dan pencawang."
+      },
+      "302": {
+        "title": "Tiada bekalan air",
+        "description": "Bandar ini tiada kemudahan untuk membekalkan air. Bina kemudahan pengambilan air dan stesen pam air."
+      },
+      "trade": {
+        "title": "Tiada hab perdagangan",
+        "description": "Bandar ini tiada kemudahan untuk berdagang barangan dengan dunia luar. Bina hab perdagangan seperti dermaga atau pelabuhan."
+      }
     },
     "legendNone": "Tiada petunjuk",
     "descRoadDefault": "Memaparkan jalan seperti biasa. Gunakan suis di bawah untuk memaparkan atau menyembunyikan jalan yang dirancang",

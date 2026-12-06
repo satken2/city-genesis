@@ -278,10 +278,22 @@
     "trayStateContour": "Hiện đường đồng mức",
     "trayStateTerrainNormal": "Hiển thị thường",
     "missingFacility": {
-      "cityHall": "Chưa đặt tòa thị chính",
-      "303": "Không có nguồn cấp điện",
-      "302": "Không có nguồn cấp nước",
-      "trade": "Không có đầu mối xuất nhập khẩu"
+      "cityHall": {
+        "title": "Chưa đặt tòa thị chính",
+        "description": "Thành phố chưa có cơ sở nào đảm nhận việc quản lý hành chính. Hãy xây tòa thị chính."
+      },
+      "303": {
+        "title": "Không có nguồn cấp điện",
+        "description": "Thành phố chưa có cơ sở nào cấp điện. Hãy xây nhà máy điện và trạm biến áp."
+      },
+      "302": {
+        "title": "Không có nguồn cấp nước",
+        "description": "Thành phố chưa có cơ sở nào cấp nước. Hãy xây công trình lấy nước và trạm bơm nước."
+      },
+      "trade": {
+        "title": "Không có đầu mối xuất nhập khẩu",
+        "description": "Thành phố chưa có cơ sở nào để giao thương hàng hóa với bên ngoài. Hãy xây một đầu mối xuất nhập khẩu như bến tàu hoặc cảng."
+      }
     },
     "legendNone": "Không có chú giải",
     "descRoadDefault": "Hiển thị đường như bình thường. Dùng các công tắc bên dưới để hiện hoặc ẩn đường đang quy hoạch.",

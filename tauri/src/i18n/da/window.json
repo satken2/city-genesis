@@ -278,10 +278,22 @@
     "trayStateContour": "Højdekurver",
     "trayStateTerrainNormal": "Normal visning",
     "missingFacility": {
-      "cityHall": "Rådhuset er ikke placeret",
-      "303": "Ingen strømforsyning",
-      "302": "Ingen vandforsyning",
-      "trade": "Intet handelsknudepunkt"
+      "cityHall": {
+        "title": "Rådhuset er ikke placeret",
+        "description": "Byen har ingen bygning til at varetage dens administration. Byg et rådhus."
+      },
+      "303": {
+        "title": "Ingen strømforsyning",
+        "description": "Byen har ingen facilitet til strømforsyning. Byg et kraftværk og en transformerstation."
+      },
+      "302": {
+        "title": "Ingen vandforsyning",
+        "description": "Byen har ingen facilitet til vandforsyning. Byg et vandindtag og et vandværk."
+      },
+      "trade": {
+        "title": "Intet handelsknudepunkt",
+        "description": "Byen har ingen facilitet til at handle varer med omverdenen. Byg et handelsknudepunkt, f.eks. en kaj eller en havn."
+      }
     },
     "legendNone": "Ingen signaturforklaring",
     "descRoadDefault": "Viser veje normalt. Brug kontakterne nedenfor til at vise eller skjule planlagte veje.",

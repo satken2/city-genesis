@@ -278,10 +278,22 @@
     "trayStateContour": "Korkeuskäyrät",
     "trayStateTerrainNormal": "Tavallinen",
     "missingFacility": {
-      "cityHall": "Kaupungintaloa ei ole sijoitettu",
-      "303": "Ei sähkönjakelua",
-      "302": "Ei vedenjakelua",
-      "trade": "Ei tuonti- ja vientikeskusta"
+      "cityHall": {
+        "title": "Kaupungintaloa ei ole sijoitettu",
+        "description": "Kaupungissa ei ole laitosta, joka hoitaisi sen hallintoa. Rakenna kaupungintalo."
+      },
+      "303": {
+        "title": "Ei sähkönjakelua",
+        "description": "Kaupungissa ei ole laitosta, joka jakelisi sähköä. Rakenna voimalaitos ja sähköasema."
+      },
+      "302": {
+        "title": "Ei vedenjakelua",
+        "description": "Kaupungissa ei ole laitosta, joka jakelisi vettä. Rakenna vedenottamo ja vesipumppaamo."
+      },
+      "trade": {
+        "title": "Ei tuonti- ja vientikeskusta",
+        "description": "Kaupungissa ei ole laitosta, jolla käydä kauppaa tavaroilla ulkomaailman kanssa. Rakenna tuonti- ja vientikeskus, kuten laituri tai satama."
+      }
     },
     "legendNone": "Ei selitettä",
     "descRoadDefault": "Näyttää tiet tavalliseen tapaan. Vaihda suunniteltujen teiden näkyvyyttä alla olevilla kytkimillä.",

@@ -278,10 +278,22 @@
     "trayStateContour": "Curvas de nível",
     "trayStateTerrainNormal": "Vista normal",
     "missingFacility": {
-      "cityHall": "A Câmara Municipal não foi colocada",
-      "303": "Sem fornecimento de eletricidade",
-      "302": "Sem abastecimento de água",
-      "trade": "Sem entreposto comercial"
+      "cityHall": {
+        "title": "A Câmara Municipal não foi colocada",
+        "description": "A cidade não tem nenhuma instalação para assegurar a sua administração. Construa uma Câmara Municipal."
+      },
+      "303": {
+        "title": "Sem fornecimento de eletricidade",
+        "description": "A cidade não tem nenhuma instalação que forneça eletricidade. Construa uma central elétrica e uma subestação."
+      },
+      "302": {
+        "title": "Sem abastecimento de água",
+        "description": "A cidade não tem nenhuma instalação que forneça água. Construa uma captação de água e uma estação elevatória."
+      },
+      "trade": {
+        "title": "Sem entreposto comercial",
+        "description": "A cidade não tem nenhuma instalação para comercializar mercadorias com o exterior. Construa um entreposto comercial, como um cais ou um porto."
+      }
     },
     "legendNone": "Sem legenda",
     "descRoadDefault": "Mostra as estradas normalmente. Use os interruptores abaixo para mostrar ou ocultar as estradas planeadas",

@@ -278,10 +278,22 @@
     "trayStateContour": "Vrstevnice",
     "trayStateTerrainNormal": "Běžné zobrazení",
     "missingFacility": {
-      "cityHall": "Radnice není umístěna",
-      "303": "Žádná dodávka elektřiny",
-      "302": "Žádná dodávka vody",
-      "trade": "Žádný obchodní uzel"
+      "cityHall": {
+        "title": "Radnice není umístěna",
+        "description": "Město nemá zařízení, které by vedlo jeho správu. Postavte radnici."
+      },
+      "303": {
+        "title": "Žádná dodávka elektřiny",
+        "description": "Město nemá zařízení pro dodávku elektřiny. Postavte elektrárnu a rozvodnu."
+      },
+      "302": {
+        "title": "Žádná dodávka vody",
+        "description": "Město nemá zařízení pro dodávku vody. Postavte vodní zdroj a vodárenskou čerpací stanici."
+      },
+      "trade": {
+        "title": "Žádný obchodní uzel",
+        "description": "Město nemá zařízení pro obchod se zbožím s okolním světem. Postavte obchodní uzel, například molo nebo přístav."
+      }
     },
     "legendNone": "Bez legendy",
     "descRoadDefault": "Zobrazí silnice běžným způsobem. Zobrazení plánovaných silnic přepnete přepínači níže",

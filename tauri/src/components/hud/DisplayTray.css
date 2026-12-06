@@ -6,8 +6,8 @@
  */
 
 /*
- * Cards above the tray, all as wide as the widest of them and the tray. Use content size and report the measured value
- * to Rust to fit the window; do not fill the window, which follows the measured size and so would never shrink.
+ * Card above the tray. Use content size and report the measured value to Rust to fit the window; do not fill the
+ * window, which follows the measured size and so would never shrink.
  */
 .display-tray-stack {
   display: flex;
@@ -16,14 +16,37 @@
   width: max-content;
 }
 
-/* Missing basic facility, in the danger colors of the cockpit meter's cross. One line; the window widens to fit. */
+/*
+ * Missing basic facility: a translucent rectangle in the danger colors of the cockpit meter's cross, with a solid
+ * start edge. Inline-size containment keeps its text from widening the window, so it takes the tray's width and wraps.
+ */
 .display-tray-missing {
-  padding: 0.4rem 0.75rem;
-  border-radius: 10px;
-  background: var(--flat-danger-surface);
-  color: var(--flat-danger);
-  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  contain: inline-size;
+  padding: 0.55rem 0.8rem;
+  border: none;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--flat-danger-surface) 80%, transparent);
+  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--flat-danger);
+  color: var(--flat-text);
+  text-align: start;
   user-select: none;
+}
+
+.display-tray-missing:hover {
+  background: color-mix(in srgb, var(--flat-danger-surface) 68%, var(--flat-danger) 12%);
+}
+
+.display-tray-missing-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.display-tray-missing-description {
+  color: var(--flat-text-body);
+  font-size: 1rem;
 }
 
 .display-tray {

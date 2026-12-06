@@ -278,10 +278,22 @@
     "trayStateContour": "Garis kontur",
     "trayStateTerrainNormal": "Tampilan default",
     "missingFacility": {
-      "cityHall": "Balai kota belum ditempatkan",
-      "303": "Tidak ada pasokan listrik",
-      "302": "Tidak ada pasokan air bersih",
-      "trade": "Tidak ada pusat ekspor-impor"
+      "cityHall": {
+        "title": "Balai kota belum ditempatkan",
+        "description": "Kota belum memiliki fasilitas untuk menjalankan pemerintahannya. Bangun balai kota."
+      },
+      "303": {
+        "title": "Tidak ada pasokan listrik",
+        "description": "Kota belum memiliki fasilitas untuk memasok listrik. Bangun pembangkit listrik dan gardu listrik."
+      },
+      "302": {
+        "title": "Tidak ada pasokan air bersih",
+        "description": "Kota belum memiliki fasilitas untuk memasok air bersih. Bangun fasilitas pengambilan air dan pompa air."
+      },
+      "trade": {
+        "title": "Tidak ada pusat ekspor-impor",
+        "description": "Kota belum memiliki fasilitas untuk memperdagangkan barang dengan dunia luar. Bangun pusat ekspor-impor seperti dermaga atau pelabuhan."
+      }
     },
     "legendNone": "Tidak ada legenda",
     "descRoadDefault": "Menampilkan jalan seperti biasa. Gunakan sakelar di bawah untuk menampilkan atau menyembunyikan jalan yang direncanakan.",

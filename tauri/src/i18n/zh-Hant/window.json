@@ -278,10 +278,22 @@
     "trayStateContour": "等高線顯示",
     "trayStateTerrainNormal": "一般顯示",
     "missingFacility": {
-      "cityHall": "未放置市政廳",
-      "303": "沒有電力供應",
-      "302": "沒有供水",
-      "trade": "沒有進出口據點"
+      "cityHall": {
+        "title": "未放置市政廳",
+        "description": "城市中沒有負責行政的設施。請建造市政廳。"
+      },
+      "303": {
+        "title": "沒有電力供應",
+        "description": "城市中沒有供應電力的設施。請建造發電廠和變電站。"
+      },
+      "302": {
+        "title": "沒有供水",
+        "description": "城市中沒有供水的設施。請建造取水設施和水泵。"
+      },
+      "trade": {
+        "title": "沒有進出口據點",
+        "description": "城市中沒有與外界進行物資貿易的設施。請建造碼頭或港口等進出口據點。"
+      }
     },
     "legendNone": "無圖例",
     "descRoadDefault": "正常顯示道路。規劃中道路的顯示可用下方的開關切換",

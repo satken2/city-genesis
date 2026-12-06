@@ -278,10 +278,22 @@
     "trayStateContour": "Hoogtelijnen",
     "trayStateTerrainNormal": "Standaard",
     "missingFacility": {
-      "cityHall": "Er is geen stadhuis geplaatst",
-      "303": "Geen stroomvoorziening",
-      "302": "Geen watervoorziening",
-      "trade": "Geen handelsknooppunt"
+      "cityHall": {
+        "title": "Er is geen stadhuis geplaatst",
+        "description": "De stad heeft geen voorziening die het bestuur verzorgt. Bouw een stadhuis."
+      },
+      "303": {
+        "title": "Geen stroomvoorziening",
+        "description": "De stad heeft geen voorziening die stroom levert. Bouw een energiecentrale en een onderstation."
+      },
+      "302": {
+        "title": "Geen watervoorziening",
+        "description": "De stad heeft geen voorziening die water levert. Bouw een waterwinning en een waterpomp."
+      },
+      "trade": {
+        "title": "Geen handelsknooppunt",
+        "description": "De stad heeft geen voorziening om goederen te verhandelen met de buitenwereld. Bouw een handelsknooppunt, zoals een kade of haven."
+      }
     },
     "legendNone": "Geen legenda",
     "descRoadDefault": "Toont wegen normaal. Met de schakelaars hieronder toon of verberg je geplande wegen.",

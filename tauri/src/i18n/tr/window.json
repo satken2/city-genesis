@@ -278,10 +278,22 @@
     "trayStateContour": "Eş yükselti eğrileri",
     "trayStateTerrainNormal": "Varsayılan görünüm",
     "missingFacility": {
-      "cityHall": "Belediye binası yerleştirilmedi",
-      "303": "Elektrik arzı yok",
-      "302": "Su arzı yok",
-      "trade": "Dış ticaret merkezi yok"
+      "cityHall": {
+        "title": "Belediye binası yerleştirilmedi",
+        "description": "Şehirde yönetimini üstlenecek bir tesis yok. Belediye binası inşa edin."
+      },
+      "303": {
+        "title": "Elektrik arzı yok",
+        "description": "Şehirde elektrik sağlayan bir tesis yok. Santral ve trafo merkezi inşa edin."
+      },
+      "302": {
+        "title": "Su arzı yok",
+        "description": "Şehirde su sağlayan bir tesis yok. Su alma tesisi ve su pompası inşa edin."
+      },
+      "trade": {
+        "title": "Dış ticaret merkezi yok",
+        "description": "Şehirde dış dünyayla mal ticareti yapacak bir tesis yok. İskele veya liman gibi bir dış ticaret merkezi inşa edin."
+      }
     },
     "legendNone": "Gösterge yok",
     "descRoadDefault": "Yolları normal gösterir. Planlanan yolları göstermek veya gizlemek için aşağıdaki anahtarları kullanın.",

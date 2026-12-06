@@ -278,10 +278,22 @@
     "trayStateContour": "Curbe de nivel",
     "trayStateTerrainNormal": "Afișare normală",
     "missingFacility": {
-      "cityHall": "Primăria nu a fost amplasată",
-      "303": "Nu există alimentare cu energie electrică",
-      "302": "Nu există alimentare cu apă",
-      "trade": "Nu există un nod de import-export"
+      "cityHall": {
+        "title": "Primăria nu a fost amplasată",
+        "description": "Orașul nu are nicio clădire care să se ocupe de administrația sa. Construiește o primărie."
+      },
+      "303": {
+        "title": "Nu există alimentare cu energie electrică",
+        "description": "Orașul nu are nicio instalație care să furnizeze energie electrică. Construiește o centrală electrică și o stație de transformare."
+      },
+      "302": {
+        "title": "Nu există alimentare cu apă",
+        "description": "Orașul nu are nicio instalație care să furnizeze apă. Construiește o captare de apă și o stație de pompare a apei."
+      },
+      "trade": {
+        "title": "Nu există un nod de import-export",
+        "description": "Orașul nu are nicio instalație pentru comerțul cu mărfuri cu exteriorul. Construiește un nod de import-export, de exemplu un chei sau un port."
+      }
     },
     "legendNone": "Nu există legendă",
     "descRoadDefault": "Afișează drumurile normal. Drumurile planificate se afișează sau se ascund cu comutatoarele de mai jos",

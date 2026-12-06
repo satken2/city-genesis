@@ -278,10 +278,22 @@
     "trayStateContour": "Curve di livello",
     "trayStateTerrainNormal": "Vista predefinita",
     "missingFacility": {
-      "cityHall": "Il Municipio non è stato posizionato",
-      "303": "Nessuna fornitura di elettricità",
-      "302": "Nessuna fornitura d'acqua",
-      "trade": "Nessun polo di import-export"
+      "cityHall": {
+        "title": "Il Municipio non è stato posizionato",
+        "description": "La città non ha alcuna struttura che ne gestisca l'amministrazione. Costruisci un Municipio."
+      },
+      "303": {
+        "title": "Nessuna fornitura di elettricità",
+        "description": "La città non ha alcuna struttura che fornisca elettricità. Costruisci una centrale elettrica e una sottostazione."
+      },
+      "302": {
+        "title": "Nessuna fornitura d'acqua",
+        "description": "La città non ha alcuna struttura che fornisca acqua. Costruisci un impianto di captazione e una pompa idrica."
+      },
+      "trade": {
+        "title": "Nessun polo di import-export",
+        "description": "La città non ha alcuna struttura per commerciare merci con l'esterno. Costruisci un polo di import-export, come un molo o un porto."
+      }
     },
     "legendNone": "Nessuna legenda",
     "descRoadDefault": "Mostra le strade normalmente. Usa gli interruttori qui sotto per mostrare o nascondere le strade pianificate.",

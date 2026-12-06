@@ -82,8 +82,9 @@ import {
 } from "./constants";
 
 /**
- * Products and order for the cockpit public service fulfillment meters (hud/PublicServiceGauges), which also give
- * the display tray's missing-facility cards (i18n `display.missingFacility.<product ID>`). GET
+ * Products and order for the cockpit public service fulfillment meters (hud/PublicServiceGauges). The display tray's
+ * missing-facility card checks them in its own order (`MISSING_FACILITY_PRIORITY`, i18n
+ * `display.missingFacility.<product ID>`). GET
  * /api/v1/city/public-service-supply returns all regulated products; centralize the UI's choice of
  * always-visible public services here. Include high-voltage goods in service supply limits rather than separate
  * bars.

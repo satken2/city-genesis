@@ -1,6 +1,6 @@
 /**
  * Public service adequacy shared by the cockpit meter (`PublicServiceGauges`) and the display tray's missing-facility
- * cards, so that the meter's cross and the cards always agree. Each HUD window is a separate WebView and fetches on
+ * card, so that the meter's cross and the card always agree. Each HUD window is a separate WebView and fetches on
  * its own.
  *
  * Electricity and water are capped at the smaller of service and high-voltage goods capacity

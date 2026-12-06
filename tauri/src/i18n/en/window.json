@@ -278,10 +278,22 @@
     "trayStateContour": "Contour Lines",
     "trayStateTerrainNormal": "Default View",
     "missingFacility": {
-      "cityHall": "City Hall has not been placed",
-      "303": "No electricity supply",
-      "302": "No water supply",
-      "trade": "No trade hub"
+      "cityHall": {
+        "title": "City Hall has not been placed",
+        "description": "The city has no facility to run its administration. Build a City Hall."
+      },
+      "303": {
+        "title": "No electricity supply",
+        "description": "The city has no facility to supply electricity. Build a power plant and a substation."
+      },
+      "302": {
+        "title": "No water supply",
+        "description": "The city has no facility to supply water. Build a water intake facility and a water pump."
+      },
+      "trade": {
+        "title": "No trade hub",
+        "description": "The city has no facility to trade goods with the outside world. Build a trade hub such as a wharf or port."
+      }
     },
     "legendNone": "No legend",
     "descRoadDefault": "Shows roads normally. Use the switches below to show or hide planned roads.",

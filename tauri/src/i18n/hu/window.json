@@ -278,10 +278,22 @@
     "trayStateContour": "Szintvonalak",
     "trayStateTerrainNormal": "Normál nézet",
     "missingFacility": {
-      "cityHall": "Nincs elhelyezve városháza",
-      "303": "Nincs áramellátás",
-      "302": "Nincs vízellátás",
-      "trade": "Nincs kereskedelmi csomópont"
+      "cityHall": {
+        "title": "Nincs elhelyezve városháza",
+        "description": "A városnak nincs olyan létesítménye, amely az igazgatását ellátná. Építs városházát."
+      },
+      "303": {
+        "title": "Nincs áramellátás",
+        "description": "A városnak nincs áramellátó létesítménye. Építs erőművet és alállomást."
+      },
+      "302": {
+        "title": "Nincs vízellátás",
+        "description": "A városnak nincs vízellátó létesítménye. Építs vízkivételi létesítményt és vízellátó szivattyútelepet."
+      },
+      "trade": {
+        "title": "Nincs kereskedelmi csomópont",
+        "description": "A városnak nincs létesítménye a külvilággal folytatott árukereskedelemhez. Építs kereskedelmi csomópontot, például rakpartot vagy kikötőt."
+      }
     },
     "legendNone": "Nincs jelmagyarázat",
     "descRoadDefault": "Az utak normál megjelenítése. A tervezett utak megjelenítése az alábbi kapcsolóval állítható.",

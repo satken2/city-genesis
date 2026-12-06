@@ -278,10 +278,22 @@
     "trayStateContour": "Höhenlinien",
     "trayStateTerrainNormal": "Standardansicht",
     "missingFacility": {
-      "cityHall": "Kein Rathaus platziert",
-      "303": "Keine Stromversorgung",
-      "302": "Keine Wasserversorgung",
-      "trade": "Kein Handelsstützpunkt"
+      "cityHall": {
+        "title": "Kein Rathaus platziert",
+        "description": "Die Stadt hat keine Einrichtung für ihre Verwaltung. Bauen Sie ein Rathaus."
+      },
+      "303": {
+        "title": "Keine Stromversorgung",
+        "description": "Die Stadt hat keine Einrichtung zur Stromversorgung. Bauen Sie ein Kraftwerk und ein Umspannwerk."
+      },
+      "302": {
+        "title": "Keine Wasserversorgung",
+        "description": "Die Stadt hat keine Einrichtung zur Wasserversorgung. Bauen Sie eine Wassergewinnungsanlage und eine Wasserpumpe."
+      },
+      "trade": {
+        "title": "Kein Handelsstützpunkt",
+        "description": "Die Stadt hat keine Einrichtung für den Warenhandel mit der Außenwelt. Bauen Sie einen Handelsstützpunkt wie einen Kai oder Hafen."
+      }
     },
     "legendNone": "Keine Legende",
     "descRoadDefault": "Zeigt Straßen normal an. Mit den Schaltern unten werden geplante Straßen ein- oder ausgeblendet.",

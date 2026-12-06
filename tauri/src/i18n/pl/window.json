@@ -278,10 +278,22 @@
     "trayStateContour": "Poziomice",
     "trayStateTerrainNormal": "Widok domyślny",
     "missingFacility": {
-      "cityHall": "Nie umieszczono ratusza",
-      "303": "Brak dostaw energii elektrycznej",
-      "302": "Brak dostaw wody",
-      "trade": "Brak węzła handlowego"
+      "cityHall": {
+        "title": "Nie umieszczono ratusza",
+        "description": "Miasto nie ma obiektu, który zajmowałby się jego administracją. Zbuduj ratusz."
+      },
+      "303": {
+        "title": "Brak dostaw energii elektrycznej",
+        "description": "Miasto nie ma obiektu dostarczającego energię elektryczną. Zbuduj elektrownię i podstację."
+      },
+      "302": {
+        "title": "Brak dostaw wody",
+        "description": "Miasto nie ma obiektu dostarczającego wodę. Zbuduj ujęcie wody i pompę wodociągową."
+      },
+      "trade": {
+        "title": "Brak węzła handlowego",
+        "description": "Miasto nie ma obiektu do handlu towarami ze światem zewnętrznym. Zbuduj węzeł handlowy, na przykład nabrzeże lub port."
+      }
     },
     "legendNone": "Brak legendy",
     "descRoadDefault": "Wyświetla drogi normalnie. Przełącznikami poniżej można pokazać lub ukryć planowane drogi.",

@@ -8,10 +8,10 @@
  * Unity (`IpcViewCoordinator`) owns the state. `useDisplayOptions` synchronizes from `view:current_state`.
  * When Unity changes layers itself, for example during road placement, its broadcast updates the tray too.
  *
- * In normal mode, where a missing City Hall also locks the HUD, cards stacked above the tray name the basic facilities
- * the city still lacks and disappear once they are built: City Hall, then each cockpit meter showing a cross
- * (`isSupplyMissing`).
- * The cards extend the window upward, so report the measured size through `resize_display_tray` as with the system
+ * In normal mode, where a missing City Hall also locks the HUD, a card above the tray names one basic facility the
+ * city still lacks, in `MISSING_FACILITY_PRIORITY` order, and opens the building construction panel on click.
+ * A facility counts as missing when City Hall is absent or its cockpit meter shows a cross (`isSupplyMissing`).
+ * The card extends the window upward, so report the measured size through `resize_display_tray` as with the system
  * tray; left-docked popups avoid its current height.
  */
 
@@ -19,11 +19,12 @@ import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 
-import { PLAY_MODE_NORMAL } from "../../constants";
+import { PLAY_MODE_NORMAL, PRODUCT_ELECTRICITY, PRODUCT_WATER_SUPPLY } from "../../constants";
 import { sendViewQueryState } from "../../utils/ipc";
 import { useDisplayOptions } from "../display/useDisplayOptions";
+import { openRegisteredWindow } from "./hudCommon";
 import { useHudSession } from "./useHudSession";
-import { isSupplyMissing, usePublicServiceGauges } from "./usePublicServiceGauges";
+import { isSupplyMissing, TRADE_GAUGE, usePublicServiceGauges } from "./usePublicServiceGauges";
 import buildingIcon from "../../assets/images/menu/display-building.svg";
 import roadIcon from "../../assets/images/menu/display-road.svg";
 import propIcon from "../../assets/images/menu/display-prop.svg";
@@ -113,6 +114,14 @@ const TRAY_ITEMS: DisplayTrayItem[] = [
  */
 const PLAN_LAYER_IDS = ["road", "building"];
 
+/** Basic facilities in the order the city should build them. The card shows only the first one missing. */
+const MISSING_FACILITY_PRIORITY: readonly (string | number)[] = [
+  "cityHall",
+  TRADE_GAUGE,
+  PRODUCT_ELECTRICITY,
+  PRODUCT_WATER_SUPPLY,
+];
+
 type TrayButtonProps = {
   id: string;
   icon: string;
@@ -138,10 +147,10 @@ function TrayButton({ id, icon, on, tooltip, onClick }: TrayButtonProps) {
 }
 
 /**
- * Missing-facility cards, mounted only while shown so that state from the previous city or mode never appears.
+ * Missing-facility card, mounted only while shown so that state from the previous city or mode never appears.
  * City Hall counts as missing only when the city was retrieved.
  */
-function MissingFacilityCards({
+function MissingFacilityCard({
   apiBaseUrl,
   epochExecuting,
   cityHallPlaced,
@@ -152,18 +161,21 @@ function MissingFacilityCards({
 }) {
   const { t } = useTranslation();
   const gauges = usePublicServiceGauges(apiBaseUrl, epochExecuting);
-  const missing = [
+  const missing = new Set<string | number>([
     ...(cityHallPlaced === false ? ["cityHall"] : []),
     ...gauges.filter(isSupplyMissing).map((gauge) => gauge.id),
-  ];
+  ]);
+  const id = MISSING_FACILITY_PRIORITY.find((facility) => missing.has(facility));
+  if (id === undefined) return null;
   return (
-    <>
-      {missing.map((id) => (
-        <div key={id} className="display-tray-missing">
-          {t(`display.missingFacility.${id}`)}
-        </div>
-      ))}
-    </>
+    <button
+      type="button"
+      className="display-tray-missing"
+      onClick={() => void openRegisteredWindow("building_construction")}
+    >
+      <span className="display-tray-missing-title">{t(`display.missingFacility.${id}.title`)}</span>
+      <span className="display-tray-missing-description">{t(`display.missingFacility.${id}.description`)}</span>
+    </button>
   );
 }
 
@@ -249,11 +261,11 @@ export function DisplayTray() {
   if (!visible) return null;
 
   return (
-    <div ref={stackRef} className="display-tray-stack">
+    <div ref={stackRef} className={`display-tray-stack ${epochExecuting ? "hud-disabled" : ""}`}>
       {playMode === PLAY_MODE_NORMAL && (
-        <MissingFacilityCards apiBaseUrl={apiBaseUrl} epochExecuting={epochExecuting} cityHallPlaced={cityHallPlaced} />
+        <MissingFacilityCard apiBaseUrl={apiBaseUrl} epochExecuting={epochExecuting} cityHallPlaced={cityHallPlaced} />
       )}
-      <div className={`hud-panel display-tray ${epochExecuting ? "hud-disabled" : ""}`}>
+      <div className="hud-panel display-tray">
         {TRAY_ITEMS.map((item) => {
           const on = isOn(item);
           return (

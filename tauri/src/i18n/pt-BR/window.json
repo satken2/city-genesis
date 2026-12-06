@@ -278,10 +278,22 @@
     "trayStateContour": "Curvas de nível",
     "trayStateTerrainNormal": "Visualização padrão",
     "missingFacility": {
-      "cityHall": "A prefeitura não foi posicionada",
-      "303": "Sem fornecimento de eletricidade",
-      "302": "Sem abastecimento de água",
-      "trade": "Sem polo de comércio exterior"
+      "cityHall": {
+        "title": "A prefeitura não foi posicionada",
+        "description": "A cidade não tem nenhuma instalação para cuidar da sua administração. Construa uma prefeitura."
+      },
+      "303": {
+        "title": "Sem fornecimento de eletricidade",
+        "description": "A cidade não tem nenhuma instalação que forneça eletricidade. Construa uma usina de energia e uma subestação."
+      },
+      "302": {
+        "title": "Sem abastecimento de água",
+        "description": "A cidade não tem nenhuma instalação que forneça água. Construa uma instalação de captação de água e uma bomba de água."
+      },
+      "trade": {
+        "title": "Sem polo de comércio exterior",
+        "description": "A cidade não tem nenhuma instalação para comercializar mercadorias com o exterior. Construa um polo de comércio exterior, como um cais ou um porto."
+      }
     },
     "legendNone": "Sem legenda",
     "descRoadDefault": "Mostra as vias normalmente. Use as chaves abaixo para mostrar ou ocultar as vias planejadas.",

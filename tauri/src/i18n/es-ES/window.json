@@ -278,10 +278,22 @@
     "trayStateContour": "Curvas de nivel",
     "trayStateTerrainNormal": "Vista normal",
     "missingFacility": {
-      "cityHall": "No se ha colocado el ayuntamiento",
-      "303": "No hay suministro de electricidad",
-      "302": "No hay suministro de agua",
-      "trade": "No hay un centro de comercio exterior"
+      "cityHall": {
+        "title": "No se ha colocado el ayuntamiento",
+        "description": "La ciudad no tiene ninguna instalación que se encargue de su administración. Construye un ayuntamiento."
+      },
+      "303": {
+        "title": "No hay suministro de electricidad",
+        "description": "La ciudad no tiene ninguna instalación que suministre electricidad. Construye una central eléctrica y una subestación."
+      },
+      "302": {
+        "title": "No hay suministro de agua",
+        "description": "La ciudad no tiene ninguna instalación que suministre agua. Construye una instalación de captación de agua y una bomba de agua."
+      },
+      "trade": {
+        "title": "No hay un centro de comercio exterior",
+        "description": "La ciudad no tiene ninguna instalación para comerciar mercancías con el exterior. Construye un centro de comercio exterior, como un muelle o un puerto."
+      }
     },
     "legendNone": "Sin leyenda",
     "descRoadDefault": "Muestra las vías con normalidad. Usa los interruptores de abajo para mostrar u ocultar las vías planificadas.",
