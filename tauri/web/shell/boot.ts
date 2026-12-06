@@ -15,6 +15,7 @@ import {
   initNativeHost,
   nativeInvoke,
   nativeLogError,
+  nativeLogInfo,
   nativeMinimizeWindow,
   nativeOpenDialog,
   nativeOpenUrl,
@@ -96,9 +97,68 @@ const shellApi: ShellApi = {
     }),
 };
 
+interface WebGpuDeviceLike {
+  features?: Iterable<string>;
+  lost?: Promise<{ reason?: string; message?: string }>;
+  addEventListener?: (
+    type: string,
+    listener: (event: { error?: { constructor?: { name?: string }; message?: string } }) => void,
+  ) => void;
+}
+
+interface WebGpuAdapterLike {
+  requestDevice?: (...args: unknown[]) => Promise<WebGpuDeviceLike>;
+}
+
+interface WebGpuLike {
+  requestAdapter?: (...args: unknown[]) => Promise<WebGpuAdapterLike | null>;
+}
+
+/** WebGPU の検証エラーとデバイスロストは window.console.error を通らないため、GPUDevice 生成時に監視を差し込む。 */
+function installWebGpuErrorLogging(): void {
+  const gpu = (navigator as unknown as { gpu?: WebGpuLike }).gpu;
+  if (!gpu || typeof gpu.requestAdapter !== "function") return;
+  const originalRequestAdapter = gpu.requestAdapter.bind(gpu);
+  const wrappedAdapters = new WeakSet<object>();
+  gpu.requestAdapter = async (...adapterArgs: unknown[]) => {
+    const adapter = await originalRequestAdapter(...adapterArgs);
+    if (adapter && typeof adapter.requestDevice === "function" && !wrappedAdapters.has(adapter)) {
+      wrappedAdapters.add(adapter);
+      const originalRequestDevice = adapter.requestDevice.bind(adapter);
+      adapter.requestDevice = async (...deviceArgs: unknown[]) => {
+        const device = await originalRequestDevice(...deviceArgs);
+        const features = device?.features ? Array.from(device.features).join(",") : "";
+        nativeLogInfo(`[webgpu] device created features=[${features}]`);
+        const seen = new Set<string>();
+        device?.addEventListener?.("uncapturederror", (event) => {
+          const err = event?.error;
+          const name = err?.constructor?.name ?? "GPUError";
+          const message = String(err?.message ?? err ?? "unknown");
+          const key = `${name}:${message}`;
+          if (seen.has(key) || seen.size >= 50) return;
+          seen.add(key);
+          nativeLogError(`[webgpu] uncapturederror ${name}: ${message.slice(0, 1800)}`);
+        });
+        device?.lost?.then((info) => {
+          nativeLogError(`[webgpu] device.lost reason=${info?.reason ?? "unknown"} message=${info?.message ?? ""}`);
+        });
+        return device;
+      };
+    }
+    return adapter;
+  };
+}
+
+function formatConsoleArgs(args: unknown[]): string {
+  return args
+    .map((arg) => (arg instanceof Error ? `${arg.message}${arg.stack ? `\n${arg.stack}` : ""}` : String(arg)))
+    .join(" ")
+    .slice(0, 2000);
+}
+
 export async function bootShell(options: { createWindows: () => void; startGraphic: () => Promise<void> }): Promise<void> {
   if (hasNativeHost()) {
-    // Unity の Debug.LogError・例外・WebGPU エラーは console.error へ出るため、Tauri ログにも残す。
+    // Unity の Debug.LogError・例外・WebGPU 検証エラーを Tauri ログへ残す。
     const originalError = console.error.bind(console);
     let forwarding = false;
     console.error = (...args: unknown[]) => {
@@ -106,15 +166,12 @@ export async function bootShell(options: { createWindows: () => void; startGraph
       if (forwarding) return;
       forwarding = true;
       try {
-        const text = args
-          .map((arg) => (arg instanceof Error ? `${arg.message}${arg.stack ? `\n${arg.stack}` : ""}` : String(arg)))
-          .join(" ")
-          .slice(0, 2000);
-        nativeLogError(`[console.error] ${text}`);
+        nativeLogError(`[console.error] ${formatConsoleArgs(args)}`);
       } finally {
         forwarding = false;
       }
     };
+    installWebGpuErrorLogging();
     window.addEventListener("error", (event) => {
       nativeLogError(`[web-shell] ${event.message} (${event.filename}:${event.lineno}:${event.colno})`);
     });

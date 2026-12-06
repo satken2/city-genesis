@@ -95,7 +95,7 @@ function loadScript(src: string): Promise<void> {
 
 /**
  * アプリ全体の終了(`request_app_exit`)。発生源によらずここに合流する。
- * Tauri 内蔵版では Unity を停止したうえで Rust 側へ終了を委譲し、同梱コアの保存・終了まで待つ。
+ * Tauri 内蔵版は Rust 側へ終了を委譲し、同梱コアの保存・終了後にウィンドウごとプロセスを閉じる。
  * ブラウザ単体ではページを閉じられないため、画面を消して Unity を止めたところで終える。
  */
 export function requestAppExit(playerConfirmed = false): void {
@@ -103,26 +103,18 @@ export function requestAppExit(playerConfirmed = false): void {
   state.exiting = true;
   state.shutdown = true;
   host.hideAll();
+  const instance = unityInstance;
+  unityInstance = null;
+  if (hasNativeHost()) {
+    // Unity 6 WebGPU の Quit はネイティブ解放時に例外ダイアログで停止することがあるため、
+    // ページごと終了できる Tauri 内蔵版では Unity の Quit を待たずに Rust 側へ終了を委譲する。
+    void nativeExitApp(playerConfirmed).catch((error) => console.error("[process] 終了に失敗しました", error));
+    return;
+  }
   try {
     sendUiAction("", null, "system:shutdown", {});
   } catch {
     // Unity がいなくても終了は続ける。
-  }
-  const instance = unityInstance;
-  unityInstance = null;
-  if (hasNativeHost()) {
-    const shutdownUnity = async () => {
-      if (!instance) return;
-      await new Promise((resolve) => setTimeout(resolve, 100));
-      await Promise.race([
-        instance.Quit().catch(() => {}),
-        new Promise((resolve) => setTimeout(resolve, 2000)),
-      ]);
-    };
-    void shutdownUnity().finally(() => {
-      void nativeExitApp(playerConfirmed).catch((error) => console.error("[process] 終了に失敗しました", error));
-    });
-    return;
   }
   // exe が Unity の終了を待ってから止めるのと同じく、system:shutdown を処理する猶予を置いてから止める。
   if (instance) setTimeout(() => void instance.Quit().catch(() => {}), 2000);

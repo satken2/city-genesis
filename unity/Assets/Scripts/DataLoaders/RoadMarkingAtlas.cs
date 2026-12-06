@@ -222,12 +222,13 @@ public sealed class RoadMarkingAtlas : MonoBehaviour
         bool r8 = SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.R8);
         int channels = r8 ? 1 : 4;
         int size = 256 << tier;
-        int count = (tier == 0 ? 512 : tier == 1 ? 128 : 24) / channels;
+        // Keep array layers within the side length (and WebGPU's 256-layer baseline limit):
+        // Unity's RenderTexture mip calculation includes volumeDepth, so layers > size exceed max mipLevelCount on WebGPU.
+        int count = (tier == 0 ? 256 : tier == 1 ? 128 : 24) / channels;
         long bytes = TextureBytes(size, count + 1, channels);
         if (ReservedBytes + bytes + TableBytes > BudgetBytes || !SystemInfo.supports2DArrayTextures) return null;
         var format = r8 ? RenderTextureFormat.R8 : RenderTextureFormat.ARGB32;
         var pool = new Pool { Size = size, Pages = new Page[count] };
-        // Default mip count (all levels) makes WebGPU count layers like dimensions; arrays with more layers than side length fail creation. Explicitly match the bake target mip count.
         int mipCount = Mathf.RoundToInt(Mathf.Log(size, 2)) + 1;
         pool.Array = new RenderTexture(new RenderTextureDescriptor(size, size, format, 0, mipCount, RenderTextureReadWrite.Linear)
         { dimension = TextureDimension.Tex2DArray, volumeDepth = count, useMipMap = true, autoGenerateMips = false })
