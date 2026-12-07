@@ -479,20 +479,26 @@ button:hover {
 }
 
 /**
- * Shared entity link styles. Used for clickable entity references such as ZoneLink and AgentLink. Blue accent
- * colors indicate links.
+ * Link-style buttons: entity references such as ZoneLink and AgentLink, and the edit buttons at the bottom of
+ * detail panels. Only the blue text marks them as clickable; a background appears on hover.
  */
-.entity-link {
-  padding: 2px 6px;
+.entity-link,
+.property-edit-open-btn {
+  border: none;
+  background: transparent;
+  color: var(--flat-accent);
   font-size: 1rem;
-  border-radius: 5px;
   cursor: pointer;
-  color: #4ea1ff;
-  border-color: rgba(78, 161, 255, 0.3);
 }
 
-.entity-link:hover {
+.entity-link:hover,
+.property-edit-open-btn:hover {
   background: rgba(78, 161, 255, 0.12);
+}
+
+.entity-link {
+  padding: 2px 6px;
+  border-radius: 5px;
 }
 
 /**
@@ -503,18 +509,9 @@ button:hover {
   width: 100%;
   padding: 8px 0;
   margin-top: 12px;
-  border: 1px solid rgba(245, 158, 11, 0.4);
   border-radius: 4px;
-  background: rgba(245, 158, 11, 0.1);
-  color: #f59e0b;
-  font-size: 1rem;
   font-weight: 600;
-  cursor: pointer;
   transition: background 0.15s;
-}
-
-.property-edit-open-btn:hover {
-  background: rgba(245, 158, 11, 0.2);
 }
 /* Keep the existing screen while waiting for connectivity and block pointer/keyboard interaction. */
 .connection-content { display: contents; }
