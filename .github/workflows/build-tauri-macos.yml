@@ -75,7 +75,11 @@ jobs:
       - name: Package Tauri app artifact
         run: |
           set -euo pipefail
-          APP_BUNDLE="tauri/src-tauri/target/aarch64-apple-darwin/release/bundle/macos/City Genesis.app"
+          # バンドル名は Windows の実行ファイル名と共通の productName(city-genesis)になるので、配布名に改める。
+          BUNDLE_DIR="tauri/src-tauri/target/aarch64-apple-darwin/release/bundle/macos"
+          rm -rf "${BUNDLE_DIR}/City Genesis.app"
+          mv "${BUNDLE_DIR}/city-genesis.app" "${BUNDLE_DIR}/City Genesis.app"
+          APP_BUNDLE="${BUNDLE_DIR}/City Genesis.app"
           test -d "${APP_BUNDLE}"
           test -x "${APP_BUNDLE}/Contents/MacOS/city-genesis"
 
