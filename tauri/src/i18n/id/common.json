@@ -1,6 +1,7 @@
 {
   "common": {
     "wishlistOnSteam": "Tambahkan ke daftar keinginan di Steam!",
+    "playtestFeedback": "Kirim masukan playtest",
     "backendConnectionWaiting": "Memeriksa koneksi ke simulator inti…",
     "loading": "Memuat...",
     "fetchError": "Gagal mengambil data",

@@ -12,11 +12,16 @@
   overflow: hidden;
 }
 
-.topmenu-wishlist {
+.topmenu-links {
   position: absolute;
   top: 1rem;
   inset-inline-start: 1rem;
   max-inline-size: calc(100% - 5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  z-index: 1;
 }
 
 .topmenu-minimize {

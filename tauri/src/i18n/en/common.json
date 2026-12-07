@@ -1,6 +1,7 @@
 {
   "common": {
     "wishlistOnSteam": "Wishlist on Steam!",
+    "playtestFeedback": "Send playtest feedback",
     "backendConnectionWaiting": "Checking the core simulator connection…",
     "loading": "Loading...",
     "fetchError": "Failed to fetch data",

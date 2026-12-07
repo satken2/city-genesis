@@ -1,6 +1,7 @@
 {
   "common": {
     "wishlistOnSteam": "Thêm trò chơi vào danh sách yêu thích trên Steam!",
+    "playtestFeedback": "Gửi phản hồi chơi thử",
     "backendConnectionWaiting": "Đang kiểm tra kết nối tới trình mô phỏng lõi…",
     "loading": "Đang tải…",
     "fetchError": "Không lấy được dữ liệu",

@@ -1,6 +1,7 @@
 {
   "common": {
     "wishlistOnSteam": "Legg til på ønskelisten på Steam!",
+    "playtestFeedback": "Send tilbakemelding om spilltesten",
     "backendConnectionWaiting": "Kontrollerer tilkoblingen til kjernesimulatoren …",
     "loading": "Laster …",
     "fetchError": "Kunne ikke hente data",

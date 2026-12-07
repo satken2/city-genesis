@@ -1,6 +1,7 @@
 {
   "common": {
     "wishlistOnSteam": "Додайте гру до списку бажаного у Steam!",
+    "playtestFeedback": "Надіслати відгук про плейтест",
     "backendConnectionWaiting": "Перевірка з'єднання з основним симулятором…",
     "loading": "Завантаження...",
     "fetchError": "Не вдалося отримати дані",

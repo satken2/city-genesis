@@ -1,6 +1,7 @@
 {
   "common": {
     "wishlistOnSteam": "Přidejte si hru na seznam přání na Steamu!",
+    "playtestFeedback": "Odeslat zpětnou vazbu k testu",
     "backendConnectionWaiting": "Ověřování připojení k jádru simulace…",
     "loading": "Načítání…",
     "fetchError": "Data se nepodařilo načíst",

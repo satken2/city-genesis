@@ -1,6 +1,7 @@
 {
   "common": {
     "wishlistOnSteam": "在 Steam 上加入愿望单！",
+    "playtestFeedback": "提交试玩反馈",
     "backendConnectionWaiting": "正在检查核心模拟器连接…",
     "loading": "加载中...",
     "fetchError": "数据获取失败",

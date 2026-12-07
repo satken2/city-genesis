@@ -1,6 +1,7 @@
 {
   "common": {
     "wishlistOnSteam": "Dodaj do listy życzeń na Steam!",
+    "playtestFeedback": "Prześlij opinię z testów",
     "backendConnectionWaiting": "Sprawdzanie połączenia z rdzeniem symulacji…",
     "loading": "Wczytywanie...",
     "fetchError": "Nie udało się pobrać danych",

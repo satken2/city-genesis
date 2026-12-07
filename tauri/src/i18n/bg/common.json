@@ -1,6 +1,7 @@
 {
   "common": {
     "wishlistOnSteam": "Добавете в списъка с желания в Steam!",
+    "playtestFeedback": "Изпратете отзив за теста",
     "backendConnectionWaiting": "Проверка на връзката със симулационното ядро…",
     "loading": "Зареждане…",
     "fetchError": "Данните не можаха да бъдат получени",

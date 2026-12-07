@@ -1,6 +1,7 @@
 {
   "common": {
     "wishlistOnSteam": "Ajouter à la liste de souhaits sur Steam !",
+    "playtestFeedback": "Envoyer un retour sur le playtest",
     "backendConnectionWaiting": "Vérification de la connexion au simulateur principal…",
     "loading": "Chargement...",
     "fetchError": "Échec de la récupération des données",

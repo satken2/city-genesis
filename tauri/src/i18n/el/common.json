@@ -1,6 +1,7 @@
 {
   "common": {
     "wishlistOnSteam": "Προσθέστε το παιχνίδι στη λίστα επιθυμιών σας στο Steam!",
+    "playtestFeedback": "Αποστολή σχολίων δοκιμής",
     "backendConnectionWaiting": "Έλεγχος σύνδεσης με τον πυρήνα προσομοίωσης…",
     "loading": "Φόρτωση...",
     "fetchError": "Αποτυχία λήψης δεδομένων",

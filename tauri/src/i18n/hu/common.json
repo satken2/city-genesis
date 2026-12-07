@@ -1,6 +1,7 @@
 {
   "common": {
     "wishlistOnSteam": "Tedd a Steam-kívánságlistádra!",
+    "playtestFeedback": "Játékteszt-visszajelzés küldése",
     "backendConnectionWaiting": "Kapcsolat ellenőrzése a szimulációs maggal…",
     "loading": "Betöltés…",
     "fetchError": "Nem sikerült lekérni az adatokat",

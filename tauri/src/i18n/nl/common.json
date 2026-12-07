@@ -1,6 +1,7 @@
 {
   "common": {
     "wishlistOnSteam": "Zet het spel op je Steam-verlanglijst!",
+    "playtestFeedback": "Playtest-feedback versturen",
     "backendConnectionWaiting": "Verbinding met de kernsimulator controleren…",
     "loading": "Laden…",
     "fetchError": "Gegevens ophalen mislukt",
