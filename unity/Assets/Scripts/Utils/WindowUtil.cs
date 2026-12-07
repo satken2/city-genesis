@@ -13,6 +13,8 @@ using UnityEngine;
 ///
 /// Windows SetForegroundWindow can fail when the calling process is not in the foreground.
 /// Call AllowSetForegroundWindow(ASFW_ANY) first to mitigate this restriction.
+/// On macOS the UI is non-activating panels that can hold keyboard focus while Unity stays active,
+/// so bringing Unity forward means making its window key again (through the Objective-C runtime, no native plugin).
 /// In Web builds, the 3D view is a page canvas, so bringing it forward means focusing that canvas.
 /// </summary>
 public static class WindowUtil
@@ -20,7 +22,24 @@ public static class WindowUtil
 #if UNITY_WEBGL && !UNITY_EDITOR
     [DllImport("__Internal")]
     private static extern void GenesisWeb_FocusCanvas();
-#else
+#elif UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX
+    private const string OBJC = "/usr/lib/libobjc.A.dylib";
+
+    [DllImport(OBJC)]
+    private static extern IntPtr objc_getClass(string name);
+
+    [DllImport(OBJC)]
+    private static extern IntPtr sel_registerName(string name);
+
+    [DllImport(OBJC, EntryPoint = "objc_msgSend")]
+    private static extern IntPtr SendIntPtr(IntPtr receiver, IntPtr selector);
+
+    [DllImport(OBJC, EntryPoint = "objc_msgSend")]
+    private static extern void SendBool(IntPtr receiver, IntPtr selector, [MarshalAs(UnmanagedType.I1)] bool value);
+
+    [DllImport(OBJC, EntryPoint = "objc_msgSend")]
+    private static extern void SendIntPtrArg(IntPtr receiver, IntPtr selector, IntPtr value);
+#elif UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
     [DllImport("user32.dll", SetLastError = true)]
     private static extern bool SetForegroundWindow(IntPtr hWnd);
 
@@ -47,7 +66,17 @@ public static class WindowUtil
     {
 #if UNITY_WEBGL && !UNITY_EDITOR
         GenesisWeb_FocusCanvas();
-#else
+#elif UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX
+        IntPtr app = SendIntPtr(objc_getClass("NSApplication"), sel_registerName("sharedApplication"));
+        SendBool(app, sel_registerName("activateIgnoringOtherApps:"), true);
+        IntPtr window = SendIntPtr(app, sel_registerName("mainWindow"));
+        if (window == IntPtr.Zero)
+        {
+            Debug.LogWarning("[WindowUtil] NSApp.mainWindow is nil; skipping bringing Unity forward.");
+            return;
+        }
+        SendIntPtrArg(window, sel_registerName("makeKeyAndOrderFront:"), IntPtr.Zero);
+#elif UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
         AllowSetForegroundWindow(ASFW_ANY);
 
         IntPtr hWnd = GetActiveWindow();
