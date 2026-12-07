@@ -32,6 +32,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           sparse-checkout: |
+            /.gitignore
             .github
             tauri
             version.json
