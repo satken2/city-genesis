@@ -37,10 +37,6 @@ export interface ShellApi {
   windowOp(label: string, op: WindowOp, argsJson: string): Promise<string>;
   popupMenu(label: string, requestJson: string, onSelect: (id: string) => void, onClose: () => void): Promise<string>;
   closeMenu(label: string, id: string): void;
-  /** OS のファイル選択・保存ダイアログと外部 URL 起動(Tauri 内蔵版のみネイティブへ委譲)。戻り値は InvokeReply JSON。 */
-  dialogOpen(optionsJson: string): Promise<string>;
-  dialogSave(optionsJson: string): Promise<string>;
-  openUrl(url: string, openWith?: string): Promise<string>;
 }
 
 export type WindowOp =

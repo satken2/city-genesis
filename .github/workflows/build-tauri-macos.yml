@@ -1,4 +1,4 @@
-name: Build Tauri macOS (web-shell)
+name: Build Tauri macOS
 
 on:
   push:
@@ -60,17 +60,15 @@ jobs:
         working-directory: tauri
         run: npm ci
 
-      - name: Run Rust unit tests (web-shell)
+      - name: Run Rust unit tests
         working-directory: tauri/src-tauri
-        run: cargo test --features web-shell
+        run: cargo test
 
-      - name: Build Tauri web-shell macOS app bundle
+      - name: Build Tauri macOS app bundle
         working-directory: tauri
         run: >-
           npm run tauri -- build
           --target aarch64-apple-darwin
-          --config src-tauri/tauri.web.conf.json
-          --features web-shell
           --bundles app
 
       - name: Package Tauri app artifact
@@ -93,7 +91,6 @@ jobs:
               commit: process.env.GITHUB_SHA,
               run_id: process.env.GITHUB_RUN_ID,
               arch: "arm64",
-              features: ["web-shell"],
             };
             fs.writeFileSync("dist-artifact/tauri-meta.json", JSON.stringify(meta, null, 2) + "\n");
           '

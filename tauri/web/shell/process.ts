@@ -3,10 +3,9 @@
  * exe は Unity を子プロセスとして起動するが、ブラウザ版は同じページの canvas に Unity の Web ビルドを読み込む。
  */
 import { startWithoutOpening } from "./opening";
-import { getGraphicBaseUrl } from "./config";
+import { GRAPHIC_BUILD_URL } from "./config";
 import * as host from "./host";
 import { sendUiAction } from "./ipc";
-import { hasNativeHost, nativeExitApp, nativeLogError, nativeLogInfo } from "./nativeHost";
 import { state } from "./state";
 
 /** Unity の Web ビルドが書き出す読み込み用のファイル名(`unity/Assets/Editor/WebBuild.cs`)。 */
@@ -44,39 +43,28 @@ export function markGraphicLoaded(): void {
 }
 
 export async function startGraphic(canvas: HTMLCanvasElement): Promise<void> {
-  const baseUrl = getGraphicBaseUrl();
   try {
-    nativeLogInfo(`[graphic] loading build.json from ${baseUrl}`);
-    const response = await fetch(`${baseUrl}build.json`, { cache: "no-store" });
+    const response = await fetch(`${GRAPHIC_BUILD_URL}build.json`, { cache: "no-store" });
     if (!response.ok) {
-      const msg = `[graphic] Unity の Web ビルドがありません(${baseUrl}build.json)。描画なしで続けます`;
-      console.warn(msg);
-      nativeLogError(msg);
+      console.warn(`[graphic] Unity の Web ビルドがありません(${GRAPHIC_BUILD_URL}build.json)。描画なしで続けます`);
       return;
     }
     const manifest = (await response.json()) as GraphicBuildManifest;
-    await loadScript(baseUrl + manifest.loader);
+    await loadScript(GRAPHIC_BUILD_URL + manifest.loader);
     if (!window.createUnityInstance) throw new Error("createUnityInstance が見つかりません");
     unityInstance = await window.createUnityInstance(canvas, {
       arguments: ["--api-base-url", `${state.apiBaseUrl}/api/v1`],
-      dataUrl: baseUrl + manifest.data,
-      frameworkUrl: baseUrl + manifest.framework,
-      codeUrl: baseUrl + manifest.code,
-      streamingAssetsUrl: `${baseUrl}StreamingAssets`,
+      dataUrl: GRAPHIC_BUILD_URL + manifest.data,
+      frameworkUrl: GRAPHIC_BUILD_URL + manifest.framework,
+      codeUrl: GRAPHIC_BUILD_URL + manifest.code,
+      streamingAssetsUrl: `${GRAPHIC_BUILD_URL}StreamingAssets`,
       companyName: manifest.companyName,
       productName: manifest.productName,
       productVersion: manifest.productVersion,
-      showBanner: (message: string, type: string) => {
-        const text = `[graphic] ${message}`;
-        (type === "error" ? console.error : console.warn)(text);
-        if (type === "error") nativeLogError(text);
-        else nativeLogInfo(text);
-      },
+      showBanner: (message: string, type: string) => (type === "error" ? console.error : console.warn)(`[graphic] ${message}`),
     });
-    nativeLogInfo("[graphic] createUnityInstance resolved");
   } catch (error) {
     console.error("[graphic] Unity を起動できません", error);
-    nativeLogError(`[graphic] Unity を起動できません: ${String(error)}`);
   } finally {
     if (!unityInstance) startWithoutOpening();
     resolveGraphicLoaded();
@@ -95,27 +83,20 @@ function loadScript(src: string): Promise<void> {
 
 /**
  * アプリ全体の終了(`request_app_exit`)。発生源によらずここに合流する。
- * Tauri 内蔵版は Rust 側へ終了を委譲し、同梱コアの保存・終了後にウィンドウごとプロセスを閉じる。
- * ブラウザ単体ではページを閉じられないため、画面を消して Unity を止めたところで終える。
+ * ブラウザはページを閉じられないので、画面を消して Unity を止めたところで終える。コアはページの外にあるので止めない。
  */
-export function requestAppExit(playerConfirmed = false): void {
+export function requestAppExit(): void {
   if (state.exiting) return;
   state.exiting = true;
   state.shutdown = true;
   host.hideAll();
-  const instance = unityInstance;
-  unityInstance = null;
-  if (hasNativeHost()) {
-    // Unity 6 WebGPU の Quit はネイティブ解放時に例外ダイアログで停止することがあるため、
-    // ページごと終了できる Tauri 内蔵版では Unity の Quit を待たずに Rust 側へ終了を委譲する。
-    void nativeExitApp(playerConfirmed).catch((error) => console.error("[process] 終了に失敗しました", error));
-    return;
-  }
   try {
     sendUiAction("", null, "system:shutdown", {});
   } catch {
     // Unity がいなくても終了は続ける。
   }
+  const instance = unityInstance;
+  unityInstance = null;
   // exe が Unity の終了を待ってから止めるのと同じく、system:shutdown を処理する猶予を置いてから止める。
   if (instance) setTimeout(() => void instance.Quit().catch(() => {}), 2000);
 }

@@ -54,5 +54,3 @@ The browser version runs the same UI and Unity on one page. UI iframes overlay U
 
 The UI replaces Tauri APIs with browser implementations at build time; Unity and the UI communicate through JavaScript instead of MMF. Keep environment differences within common entry points rather than creating per-screen state or communication rules.
 
-The same setup can also run inside a single fullscreen Tauri window. In that configuration, the web shell still handles window management, session monitoring, and JavaScript IPC with Unity, while Tauri manages the bundled core process, settings and local file operations, store integration, and serving the Unity Web build from an external folder.
-

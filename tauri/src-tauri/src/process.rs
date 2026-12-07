@@ -47,7 +47,7 @@ pub struct Launch {
 }
 
 /// Return `.../Contents` when the executable lives inside a macOS `.app/Contents/MacOS` directory.
-pub(crate) fn macos_bundle_contents_dir(exe_dir: &Path) -> Option<&Path> {
+fn macos_bundle_contents_dir(exe_dir: &Path) -> Option<&Path> {
     if exe_dir.file_name().and_then(|n| n.to_str()) != Some("MacOS") {
         return None;
     }
@@ -84,7 +84,7 @@ impl Launch {
             None => std::env::var("GENESIS_UI_API_BASE_URL").unwrap_or_else(|_| EXTERNAL_CORE_URL.into()),
         };
         let ui_only = cfg!(all(debug_assertions, dev)) && std::env::args().any(|arg| arg == "--ui-only");
-        let graphic = if ui_only || cfg!(feature = "web-shell") {
+        let graphic = if ui_only {
             None
         } else {
             existing(GRAPHIC_EXE)
@@ -341,7 +341,6 @@ pub fn request_app_exit(app: &AppHandle, state: &SharedState) {
     for window in app.webview_windows().values() {
         let _ = window.hide();
     }
-    #[cfg(not(feature = "web-shell"))]
     let _ = crate::ipc::send_ui_action(
         state,
         String::new(),

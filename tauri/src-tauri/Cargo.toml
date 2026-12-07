@@ -22,8 +22,6 @@ tauri-build = { version = "2", features = [] }
 # Store integration. Enable only for Steam distribution builds (`npm run tauri build --
 # --features steam`). Builds without this feature omit the store SDK, and the core runs as unverified.
 steam = ["dep:steamworks"]
-# Single-window Web shell mode (hosts the Unity Web build and iframe UI inside one fullscreen Tauri window).
-web-shell = []
 
 [dependencies]
 tauri = { version = "2", features = [] }

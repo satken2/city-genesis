@@ -54,18 +54,6 @@ export function closeMenu(id: string): void {
   shell().closeMenu(currentLabel, id);
 }
 
-export async function dialogOpen(options?: unknown): Promise<unknown> {
-  return unwrap(await shell().dialogOpen(JSON.stringify(options ?? {})));
-}
-
-export async function dialogSave(options?: unknown): Promise<unknown> {
-  return unwrap(await shell().dialogSave(JSON.stringify(options ?? {})));
-}
-
-export async function openExternalUrl(url: string, openWith?: string): Promise<void> {
-  unwrap(await shell().openUrl(url, openWith));
-}
-
 // OS のウィンドウはクリックで前面に出る。iframe でも押した時点でシェルに前面化を頼む。
 // ドラッグはマウスを押した位置から測るので、その画面座標も覚えておく。
 let lastPointer = { x: 0, y: 0 };

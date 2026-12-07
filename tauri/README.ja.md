@@ -34,12 +34,6 @@ npm run tauri build
 npm run build:web
 ```
 
-ブラウザ版（Web シェル + Unity Web ビルド）を Tauri の単一フルスクリーンウィンドウに収める構成は、`src-tauri/tauri.web.conf.json` と `--features web-shell` でビルドします。UI だけを `dist-tauri-web/` へ出力してバイナリに埋め込み、Unity Web ビルドは実行ファイル隣の `Graphics/`（開発時は `unity/Builds/Web`）から配信します。
-
-```powershell
-.\node_modules\.bin\tauri.cmd build --config src-tauri/tauri.web.conf.json --features web-shell --no-bundle
-```
-
 Steam 版はストア連携を有効にします（`build.ps1`）。Tauri 実行ファイルの隣にコアを `Core/`、Unity を `Graphics/` として同梱し、ビルド時に `src-tauri/target/release/build/steamworks-sys-*/out/` に生成される `steam_api64.dll` も隣に置きます。
 
 ```powershell

@@ -16,8 +16,6 @@
     "build:web": "tsc -p tsconfig.web.json && vite build --config vite.web.config.ts",
     "prebuild:web:core": "npm run sync:version && npm run gen:tutorial-validator",
     "build:web:core": "tsc -p tsconfig.web.json && vite build --config vite.web.config.ts --mode core",
-    "prebuild:web:tauri": "npm run sync:version && npm run gen:tutorial-validator",
-    "build:web:tauri": "tsc -p tsconfig.web.json && vite build --config vite.web.config.ts --mode tauri",
     "preview": "vite preview",
     "tauri": "tauri",
     "cleanup-dev": "powershell -ExecutionPolicy Bypass -File tools/cleanup-dev.ps1",
