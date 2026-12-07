@@ -103,7 +103,24 @@ const TIPS_LIST = [
 type TipId = (typeof TIPS_LIST)[number]["id"];
 
 // 初めて遊ぶ人に見せる Tips を見せる順に並べる。1周するまではロードをまたいで続きから出し、その間はリロードボタンを隠す。
-const INTRO_TIP_IDS: TipId[] = [];
+const INTRO_TIP_IDS: TipId[] = [
+  "tip44",
+  "tip21",
+  "tip14",
+  "tip16",
+  "tip31",
+  "tip30",
+  "tip25",
+  "tip22",
+  "tip1",
+  "tip24",
+  "tip19",
+  "tip20",
+  "tip40",
+  "tip6",
+  "tip11",
+  "tip10",
+];
 /** ラインナップのうち表示済みの件数を保存する localStorage のキー。 */
 const INTRO_SHOWN_KEY = "tips_intro_shown";
 
