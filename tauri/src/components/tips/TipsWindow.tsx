@@ -54,7 +54,7 @@ type TipItem = {
 };
 
 // 待ち時間に読めるよう、街で気づくことと市長が試せる工夫を一つの話に絞り、見出しや語り口に遊び心を持たせる。
-const TIPS_LIST: TipItem[] = [
+const TIPS_LIST = [
   { id: "tip1", image: tip1 },
   { id: "tip2", image: tip2 },
   { id: "tip3", image: tip3 },
@@ -98,11 +98,32 @@ const TIPS_LIST: TipItem[] = [
   { id: "tip42", image: tip42 },
   { id: "tip43", image: tip43 },
   { id: "tip44", image: tip44 },
-];
+] as const satisfies readonly TipItem[];
+
+type TipId = (typeof TIPS_LIST)[number]["id"];
+
+// 初めて遊ぶ人に見せる Tips を見せる順に並べる。1周するまではロードをまたいで続きから出し、その間はリロードボタンを隠す。
+const INTRO_TIP_IDS: TipId[] = [];
+/** ラインナップのうち表示済みの件数を保存する localStorage のキー。 */
+const INTRO_SHOWN_KEY = "tips_intro_shown";
+
+type ShownTip = { index: number; introPos: number | null };
+
+/** 次に出す Tips。ラインナップを見せ終えるまではその続き、以降は今の Tips 以外から無作為に選ぶ。 */
+function pickTip(currentIndex: number | null): ShownTip {
+  const introPos = Number(localStorage.getItem(INTRO_SHOWN_KEY)) || 0;
+  if (introPos < INTRO_TIP_IDS.length) {
+    return { index: TIPS_LIST.findIndex((tip) => tip.id === INTRO_TIP_IDS[introPos]), introPos };
+  }
+  const index = currentIndex === null
+    ? Math.floor(Math.random() * TIPS_LIST.length)
+    : (currentIndex + 1 + Math.floor(Math.random() * (TIPS_LIST.length - 1))) % TIPS_LIST.length;
+  return { index, introPos: null };
+}
 
 export function TipsWindow() {
   const { t } = useTranslation();
-  const [currentIndex, setCurrentIndex] = useState(() => Math.floor(Math.random() * TIPS_LIST.length));
+  const [shown, setShown] = useState(() => pickTip(null));
   const [fadePhase, setFadePhase] = useState<"visible" | "out" | "loading" | "in">("visible");
   const [ready, setReady] = useState(false);
   const [starting, setStarting] = useState(false);
@@ -120,6 +141,10 @@ export function TipsWindow() {
     return () => clearInterval(timer);
   }, [handleReload, autoSwitchResetKey]);
 
+  useEffect(() => {
+    if (shown.introPos !== null) localStorage.setItem(INTRO_SHOWN_KEY, String(shown.introPos + 1));
+  }, [shown]);
+
   const handleReloadClick = () => {
     handleReload();
     setAutoSwitchResetKey((key) => key + 1);
@@ -128,9 +153,9 @@ export function TipsWindow() {
   const handleFadeEnd = (event: AnimationEvent<HTMLDivElement>) => {
     if (event.target !== event.currentTarget) return;
     if (fadePhase === "out") {
-      const next = (currentIndex + 1 + Math.floor(Math.random() * (TIPS_LIST.length - 1))) % TIPS_LIST.length;
-      setCurrentIndex(next);
-      setFadePhase(TIPS_LIST[next].image ? "loading" : "in");
+      const next = pickTip(shown.index);
+      setShown(next);
+      setFadePhase(TIPS_LIST[next.index].image ? "loading" : "in");
     } else if (fadePhase === "in") {
       setFadePhase("visible");
     }
@@ -172,7 +197,7 @@ export function TipsWindow() {
     }
   };
 
-  const currentTip = TIPS_LIST[currentIndex];
+  const currentTip = TIPS_LIST[shown.index];
 
   return (
     <div className="tips-window" data-tauri-drag-region>
@@ -209,14 +234,16 @@ export function TipsWindow() {
       </div>
 
       <div className="tips-footer">
-        <button
-          type="button"
-          className="tips-reload-btn"
-          onClick={handleReloadClick}
-          title="別のTipsを表示"
-        >
-          <img src={iconUrl("tray_reload.png")} alt="Reload" className="tips-reload-icon" draggable={false} />
-        </button>
+        {shown.introPos === null && (
+          <button
+            type="button"
+            className="tips-reload-btn"
+            onClick={handleReloadClick}
+            title="別のTipsを表示"
+          >
+            <img src={iconUrl("tray_reload.png")} alt="Reload" className="tips-reload-icon" draggable={false} />
+          </button>
+        )}
         <div className="tips-footer-right">
           {error && <span role="alert">{t("tips.startError")}</span>}
           {ready ? (
