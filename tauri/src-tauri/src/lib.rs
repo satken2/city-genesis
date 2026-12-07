@@ -1761,9 +1761,12 @@ pub fn run() {
     let setup_state = shared_state.clone();
     let event_state = shared_state.clone();
 
-    tauri::Builder::default()
+    let builder = tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
-        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_dialog::init());
+    #[cfg(target_os = "macos")]
+    let builder = builder.plugin(tauri_nspanel::init()).plugin(window::panel_plugin());
+    builder
         .manage(shared_state.clone())
         .setup(move |app| {
             // Resolve the user folder that anchors save data and terrain editor working copies.

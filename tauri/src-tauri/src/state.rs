@@ -1,4 +1,4 @@
-use crate::ipc::MmfChannel;
+use crate::ipc::IpcWriter;
 use crate::messages::{MutexGroups, NotificationPayload, WindowContextDto, WindowRegistry};
 use serde_json::Value;
 use std::collections::{HashMap, VecDeque};
@@ -35,7 +35,7 @@ pub struct AppState {
     /// only; freely placed windows store both position and size.
     pub saved_geometries: HashMap<String, WindowGeometry>,
     /// MMF writer for UI→Graphic.
-    pub writer_channel: Option<MmfChannel>,
+    pub writer_channel: Option<IpcWriter>,
     pub api_base_url: String,
     /// Core version information and compatibility results. All WebViews, startup paths, and session monitoring share the same startup result.
     pub core_info: Arc<tokio::sync::OnceCell<serde_json::Value>>,
