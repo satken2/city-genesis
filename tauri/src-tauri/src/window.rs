@@ -71,6 +71,8 @@ mod panel {
             .on_webview_ready(|webview| {
                 let Some(window) = webview.app_handle().get_webview_window(webview.label()) else { return };
                 let result = window.to_panel::<UiPanel>().map_err(|e| e.to_string()).and_then(|panel| {
+                    // Tauri/Tao が NSWindow を所有しているため、AppKit 側で閉じるときに独立解放させない。
+                    panel.set_released_when_closed(false);
                     panel
                         .add_style_mask(StyleMask::empty().nonactivating_panel().into())
                         .map_err(|e| format!("{e:?}"))?;
@@ -122,10 +124,50 @@ mod panel {
             }
         });
     }
+
+    /// パネルを Tauri の通常ウィンドウへ戻す（メインスレッド専用）。
+    /// `NSPanel` のまま閉じると AppKit と Tauri/Tao の所有権やクラスが食い違って落ちるため、
+    /// クローズ／破棄の直前に非表示化して元の `NSWindow` クラスと `released_when_closed = false` を復元する。
+    pub fn restore_window<R: Runtime>(app: &AppHandle<R>, label: &str) {
+        if let Ok(panel) = app.get_webview_panel(label) {
+            panel.hide();
+            let _ = panel.to_window();
+        }
+    }
+
+    /// メインスレッドでパネルを通常ウィンドウへ戻してから閉じる／破棄する。
+    pub fn dispose<R: Runtime>(window: &WebviewWindow<R>, destroy: bool) {
+        let handle = window.app_handle().clone();
+        let label = window.label().to_string();
+        let _ = window.app_handle().run_on_main_thread(move || {
+            restore_window(&handle, &label);
+            if let Some(window) = handle.get_webview_window(&label) {
+                let _ = if destroy { window.destroy() } else { window.close() };
+            }
+        });
+    }
 }
 
 #[cfg(target_os = "macos")]
 pub use panel::plugin as panel_plugin;
+
+/// OS のクローズ要求を通す直前に、macOS パネルを通常ウィンドウへ戻す（メインスレッド専用）。
+pub fn prepare_window_close<R: Runtime>(app: &AppHandle<R>, label: &str) {
+    #[cfg(target_os = "macos")]
+    panel::restore_window(app, label);
+    #[cfg(not(target_os = "macos"))]
+    let _ = (app, label);
+}
+
+/// ウィンドウを閉じる／破棄する。macOS ではパネルを通常ウィンドウへ戻してから破棄する。
+fn dispose_window<R: Runtime>(window: &WebviewWindow<R>, destroy: bool) {
+    #[cfg(target_os = "macos")]
+    panel::dispose(window, destroy);
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = if destroy { window.destroy() } else { window.close() };
+    }
+}
 
 /// Show a window. On macOS (LSUIElement), `window.show()` does not order a non-activating panel above
 /// fullscreen Unity, so route through the panel overlay helper.
@@ -1512,11 +1554,13 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
     // Their side effects (such as sending STATE_NORMAL)
     // already ran when first hidden; simply destroy them here.
     for old_label in labels_to_destroy {
-        if let Some(old_window) = app.get_webview_window(&old_label) {
-            let _ = old_window.close();
+        {
+            let mut guard = state.lock();
+            guard.open_windows.remove(&old_label);
         }
-        let mut guard = state.lock();
-        guard.open_windows.remove(&old_label);
+        if let Some(old_window) = app.get_webview_window(&old_label) {
+            dispose_window(&old_window, false);
+        }
     }
 
     // Hide the current window without destroying it.
@@ -1733,7 +1777,7 @@ pub fn centered_on_monitor(monitor: Option<&Monitor>, width: f64, height: f64) -
 /// Close parameter setup. Do nothing if absent.
 pub fn close_parameter_setup_window(app: &AppHandle) {
     if let Some(window) = app.get_webview_window("parameter-setup") {
-        let _ = window.close();
+        dispose_window(&window, false);
     }
 }
 
@@ -1774,7 +1818,7 @@ pub fn open_tips_window(app: &AppHandle, state: &SharedState) -> Result<(), Stri
 /// Close Tips of the Day. Do nothing if absent.
 pub fn close_tips_window(app: &AppHandle) {
     if let Some(window) = app.get_webview_window("tips") {
-        let _ = window.destroy();
+        dispose_window(&window, true);
     }
 }
 

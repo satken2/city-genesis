@@ -1953,9 +1953,13 @@ pub fn run() {
                                 });
                             }
                             "parameter-setup" if event_state.lock().awaiting_parameter_setup => { api.prevent_close(); }
-                            "notification" | "hintbar" | "tutorial" | "parameter-setup" => {}
+                            "notification" | "hintbar" | "tutorial" | "parameter-setup" => {
+                                window::prepare_window_close(window.app_handle(), &label);
+                            }
                             "tips" if event_state.lock().is_loading => { api.prevent_close(); }
-                            "tips" => {}
+                            "tips" => {
+                                window::prepare_window_close(window.app_handle(), &label);
+                            }
                             _ => {
                                 let is_managed_popup = {
                                     let guard = event_state.lock();
@@ -1968,6 +1972,8 @@ pub fn run() {
                                         &event_state,
                                         &label,
                                     );
+                                } else {
+                                    window::prepare_window_close(window.app_handle(), &label);
                                 }
                             }
                         }
