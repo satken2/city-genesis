@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "Brak podłączonej linii towarowej",
         "description": "Do tego obiektu nie podłączono żadnej linii towarowej. Towary nie mogą być przewożone do czasu utworzenia linii."
-      },
-      "actions": {
-        "openBudget": "Otwórz budżet",
-        "buildFireStation": "Zbuduj straż pożarną",
-        "buildPoliceStation": "Zbuduj posterunek policji",
-        "buildPowerLine": "Otwórz budowę linii energetycznych",
-        "buildWaterPipe": "Otwórz budowę wodociągów",
-        "buildPipeline": "Otwórz budowę rurociągów",
-        "buildTrack": "Otwórz budowę torów",
-        "createFreightLine": "Otwórz tworzenie linii towarowej",
-        "buildInfraPath": "Otwórz budowę infrastruktury",
-        "buildRoad": "Otwórz budowę dróg",
-        "openParcel": "Sprawdź przepisy działki",
-        "openSanitationDiagnosis": "Sprawdź przyczyny problemów sanitarnych",
-        "buildEducation": "Otwórz budowę szkół",
-        "buildFacility": "Otwórz budowę obiektów",
-        "openDiagnosis": "Zdiagnozuj przyczynę",
-        "openTradeTab": "Sprawdź popyt i podaż",
-        "openEmploymentTab": "Sprawdź zatrudnienie"
       }
     },
     "infra": {

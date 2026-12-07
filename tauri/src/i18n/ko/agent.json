@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "화물 노선 미연결",
         "description": "이 시설에 화물 운송 노선이 연결되어 있지 않습니다. 노선을 설정할 때까지 화물을 수송할 수 없습니다."
-      },
-      "actions": {
-        "openBudget": "예산 관리 열기",
-        "buildFireStation": "소방서 건설하기",
-        "buildPoliceStation": "경찰서 건설하기",
-        "buildPowerLine": "송전선 건설 열기",
-        "buildWaterPipe": "도수관 건설 열기",
-        "buildPipeline": "파이프라인 건설 열기",
-        "buildTrack": "궤도 건설 열기",
-        "createFreightLine": "화물 노선 생성 열기",
-        "buildInfraPath": "인프라 건설 열기",
-        "buildRoad": "도로 건설 열기",
-        "openParcel": "토지 구획 규제 확인",
-        "openSanitationDiagnosis": "위생 원인 확인",
-        "buildEducation": "교육 시설 건설 열기",
-        "buildFacility": "시설 건설 열기",
-        "openDiagnosis": "원인 자세히 확인",
-        "openTradeTab": "수급·거래 확인",
-        "openEmploymentTab": "고용 정보 확인"
       }
     },
     "infra": {

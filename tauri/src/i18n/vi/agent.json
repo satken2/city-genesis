@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "Chưa nối tuyến vận tải hàng hóa",
         "description": "Cơ sở này chưa có tuyến vận tải hàng hóa kết nối. Không thể vận chuyển hàng cho đến khi thiết lập tuyến."
-      },
-      "actions": {
-        "openBudget": "Mở ngân sách",
-        "buildFireStation": "Xây trạm cứu hỏa",
-        "buildPoliceStation": "Xây đồn cảnh sát",
-        "buildPowerLine": "Mở xây dựng đường dây điện",
-        "buildWaterPipe": "Mở xây dựng đường ống nước",
-        "buildPipeline": "Mở xây dựng đường ống dầu",
-        "buildTrack": "Mở xây dựng đường ray",
-        "createFreightLine": "Mở tạo tuyến hàng hóa",
-        "buildInfraPath": "Mở xây dựng hạ tầng",
-        "buildRoad": "Mở xây dựng đường bộ",
-        "openParcel": "Kiểm tra quy định lô đất",
-        "openSanitationDiagnosis": "Kiểm tra nguyên nhân vệ sinh",
-        "buildEducation": "Mở xây dựng cơ sở giáo dục",
-        "buildFacility": "Mở xây dựng cơ sở",
-        "openDiagnosis": "Chẩn đoán nguyên nhân",
-        "openTradeTab": "Kiểm tra cung và cầu",
-        "openEmploymentTab": "Kiểm tra việc làm"
       }
     },
     "infra": {

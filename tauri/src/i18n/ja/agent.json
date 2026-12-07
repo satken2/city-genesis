@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "貨物路線が未接続",
         "description": "この施設に貨物輸送路線が接続されていません。路線を設定するまで荷物の輸送ができません。"
-      },
-      "actions": {
-        "openBudget": "予算管理を開く",
-        "buildFireStation": "消防署を建てる",
-        "buildPoliceStation": "警察署を建てる",
-        "buildPowerLine": "送電線の建設を開く",
-        "buildWaterPipe": "導水管の建設を開く",
-        "buildPipeline": "パイプラインの建設を開く",
-        "buildTrack": "軌道の建設を開く",
-        "createFreightLine": "貨物路線の作成を開く",
-        "buildInfraPath": "インフラの建設を開く",
-        "buildRoad": "道路の建設を開く",
-        "openParcel": "土地区画の規制を確認",
-        "openSanitationDiagnosis": "衛生の原因を確認",
-        "buildEducation": "教育施設の建設を開く",
-        "buildFacility": "施設の建設を開く",
-        "openDiagnosis": "原因を詳しく確認",
-        "openTradeTab": "需給・取引を確認",
-        "openEmploymentTab": "雇用情報を確認"
       }
     },
     "infra": {

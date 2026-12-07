@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "Rahtilinjaa ei ole kytketty",
         "description": "Tähän laitokseen ei ole kytketty rahtilinjaa. Rahtia ei voi kuljettaa ennen linjan perustamista."
-      },
-      "actions": {
-        "openBudget": "Avaa budjetti",
-        "buildFireStation": "Rakenna paloasema",
-        "buildPoliceStation": "Rakenna poliisiasema",
-        "buildPowerLine": "Avaa voimalinjojen rakentaminen",
-        "buildWaterPipe": "Avaa vesijohtojen rakentaminen",
-        "buildPipeline": "Avaa putkilinjojen rakentaminen",
-        "buildTrack": "Avaa raiteiden rakentaminen",
-        "createFreightLine": "Avaa rahtilinjan luonti",
-        "buildInfraPath": "Avaa infrastruktuurin rakentaminen",
-        "buildRoad": "Avaa teiden rakentaminen",
-        "openParcel": "Tarkista tontin määräykset",
-        "openSanitationDiagnosis": "Tarkista hygienian syyt",
-        "buildEducation": "Avaa koulutusrakennukset",
-        "buildFacility": "Avaa laitosten rakentaminen",
-        "openDiagnosis": "Selvitä syy",
-        "openTradeTab": "Tarkista kysyntä ja tarjonta",
-        "openEmploymentTab": "Tarkista työllisyys"
       }
     },
     "infra": {

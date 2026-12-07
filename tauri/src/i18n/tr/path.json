@@ -129,10 +129,6 @@
       "noStationHouse": {
         "title": "İstasyon binası yok",
         "description": "Bu peron hiçbir istasyona ait değil. Hat inşaatı panelindeki “İstasyon binası” sekmesinden bu peronu kesen bir istasyon binası çizgisi döşeyin."
-      },
-      "actions": {
-        "openTrafficRegulation": "Trafik kurallarını kontrol et",
-        "buildStationHouse": "İstasyon binası inşasını aç"
       }
     },
     "tabConstructionInfo": "İnşaat",

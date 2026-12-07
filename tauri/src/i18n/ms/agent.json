@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "Laluan kargo tidak disambungkan",
         "description": "Tiada laluan pengangkutan kargo disambungkan ke kemudahan ini. Kargo tidak dapat diangkut sehingga laluan ditetapkan."
-      },
-      "actions": {
-        "openBudget": "Buka belanjawan",
-        "buildFireStation": "Bina balai bomba",
-        "buildPoliceStation": "Bina balai polis",
-        "buildPowerLine": "Buka pembinaan talian elektrik",
-        "buildWaterPipe": "Buka pembinaan paip air",
-        "buildPipeline": "Buka pembinaan saluran paip",
-        "buildTrack": "Buka pembinaan landasan",
-        "createFreightLine": "Buka penciptaan laluan kargo",
-        "buildInfraPath": "Buka pembinaan infrastruktur",
-        "buildRoad": "Buka pembinaan jalan",
-        "openParcel": "Semak peraturan lot tanah",
-        "openSanitationDiagnosis": "Semak punca sanitasi",
-        "buildEducation": "Buka pembinaan kemudahan pendidikan",
-        "buildFacility": "Buka pembinaan kemudahan",
-        "openDiagnosis": "Diagnosis punca",
-        "openTradeTab": "Semak bekalan & permintaan",
-        "openEmploymentTab": "Semak pekerjaan"
       }
     },
     "infra": {

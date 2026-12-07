@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "Goederenlijn niet aangesloten",
         "description": "Er is geen goederenlijn aangesloten op deze voorziening. Er kan geen vracht worden vervoerd totdat een lijn is ingesteld."
-      },
-      "actions": {
-        "openBudget": "Begroting openen",
-        "buildFireStation": "Brandweerkazerne bouwen",
-        "buildPoliceStation": "Politiebureau bouwen",
-        "buildPowerLine": "Stroomlijnbouw openen",
-        "buildWaterPipe": "Waterleidingbouw openen",
-        "buildPipeline": "Pijpleidingbouw openen",
-        "buildTrack": "Spoorbouw openen",
-        "createFreightLine": "Goederenlijn aanmaken",
-        "buildInfraPath": "Infrastructuurbouw openen",
-        "buildRoad": "Wegenbouw openen",
-        "openParcel": "Perceelregels bekijken",
-        "openSanitationDiagnosis": "Oorzaken van hygiëne bekijken",
-        "buildEducation": "Onderwijsbouw openen",
-        "buildFacility": "Gebouwbouw openen",
-        "openDiagnosis": "Oorzaak onderzoeken",
-        "openTradeTab": "Vraag en aanbod bekijken",
-        "openEmploymentTab": "Werkgelegenheid bekijken"
       }
     },
     "infra": {

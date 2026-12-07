@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "Godsrute ikke tilsluttet",
         "description": "Der er ikke tilsluttet nogen godstransportrute til dette anlæg. Gods kan ikke transporteres, før en rute oprettes."
-      },
-      "actions": {
-        "openBudget": "Åbn budget",
-        "buildFireStation": "Byg en brandstation",
-        "buildPoliceStation": "Byg en politistation",
-        "buildPowerLine": "Åbn bygning af elledninger",
-        "buildWaterPipe": "Åbn bygning af vandledninger",
-        "buildPipeline": "Åbn bygning af rørledninger",
-        "buildTrack": "Åbn bygning af spor",
-        "createFreightLine": "Åbn oprettelse af godsrute",
-        "buildInfraPath": "Åbn bygning af infrastruktur",
-        "buildRoad": "Åbn bygning af veje",
-        "openParcel": "Tjek grundens regler",
-        "openSanitationDiagnosis": "Tjek årsager til sanitet",
-        "buildEducation": "Åbn bygning af uddannelsessteder",
-        "buildFacility": "Åbn bygning af faciliteter",
-        "openDiagnosis": "Undersøg årsagen",
-        "openTradeTab": "Tjek udbud og efterspørgsel",
-        "openEmploymentTab": "Tjek beskæftigelse"
       }
     },
     "infra": {

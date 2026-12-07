@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "Yük hattı bağlı değil",
         "description": "Bu tesise bağlı bir yük taşıma hattı yok. Bir hat kurulana kadar yük taşınamaz."
-      },
-      "actions": {
-        "openBudget": "Bütçeyi aç",
-        "buildFireStation": "İtfaiye inşa et",
-        "buildPoliceStation": "Polis karakolu inşa et",
-        "buildPowerLine": "Elektrik hattı inşasını aç",
-        "buildWaterPipe": "Su borusu inşasını aç",
-        "buildPipeline": "Boru hattı inşasını aç",
-        "buildTrack": "Ray inşasını aç",
-        "createFreightLine": "Yük hattı oluşturmayı aç",
-        "buildInfraPath": "Altyapı inşasını aç",
-        "buildRoad": "Yol inşasını aç",
-        "openParcel": "Parsel kurallarını kontrol et",
-        "openSanitationDiagnosis": "Hijyen nedenlerini kontrol et",
-        "buildEducation": "Eğitim tesisi inşasını aç",
-        "buildFacility": "Tesis inşasını aç",
-        "openDiagnosis": "Nedeni teşhis et",
-        "openTradeTab": "Arz ve talebi kontrol et",
-        "openEmploymentTab": "İstihdamı kontrol et"
       }
     },
     "infra": {

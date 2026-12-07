@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "Linie de marfă neconectată",
         "description": "Nicio linie de transport marfă nu este conectată la această facilitate. Marfa nu poate fi transportată până nu este configurată o linie."
-      },
-      "actions": {
-        "openBudget": "Deschide bugetul",
-        "buildFireStation": "Construiește o stație de pompieri",
-        "buildPoliceStation": "Construiește o secție de poliție",
-        "buildPowerLine": "Deschide construcția de linii electrice",
-        "buildWaterPipe": "Deschide construcția de conducte de apă",
-        "buildPipeline": "Deschide construcția de conducte",
-        "buildTrack": "Deschide construcția de șine",
-        "createFreightLine": "Deschide crearea unei linii de marfă",
-        "buildInfraPath": "Deschide construcția de infrastructură",
-        "buildRoad": "Deschide construcția de drumuri",
-        "openParcel": "Verifică regulile parcelei",
-        "openSanitationDiagnosis": "Verifică cauzele salubrității",
-        "buildEducation": "Deschide construcția educațională",
-        "buildFacility": "Deschide construcția de facilități",
-        "openDiagnosis": "Diagnostichează cauza",
-        "openTradeTab": "Verifică cererea și oferta",
-        "openEmploymentTab": "Verifică ocuparea forței de muncă"
       }
     },
     "infra": {

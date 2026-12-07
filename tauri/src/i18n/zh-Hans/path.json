@@ -129,10 +129,6 @@
       "noStationHouse": {
         "title": "没有站房",
         "description": "该站台不属于任何车站。请在轨道建设面板的站房标签页中，铺设跨越该站台的站房线路。"
-      },
-      "actions": {
-        "openTrafficRegulation": "查看交通管制",
-        "buildStationHouse": "打开站房建设"
       }
     },
     "tabConstructionInfo": "建设工程",

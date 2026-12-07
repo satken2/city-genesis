@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "Nincs csatlakoztatva teherszállítási vonal",
         "description": "Ehhez a létesítményhez nincs teherszállítási vonal csatlakoztatva. Vonal létrehozásáig nem szállítható áru."
-      },
-      "actions": {
-        "openBudget": "Költségvetés megnyitása",
-        "buildFireStation": "Tűzoltóság építése",
-        "buildPoliceStation": "Rendőrőrs építése",
-        "buildPowerLine": "Távvezeték-építés megnyitása",
-        "buildWaterPipe": "Vízvezeték-építés megnyitása",
-        "buildPipeline": "Csővezeték-építés megnyitása",
-        "buildTrack": "Pályaépítés megnyitása",
-        "createFreightLine": "Tehervonal létrehozása",
-        "buildInfraPath": "Infrastruktúra-építés megnyitása",
-        "buildRoad": "Útépítés megnyitása",
-        "openParcel": "Telek előírásainak ellenőrzése",
-        "openSanitationDiagnosis": "Köztisztasági okok ellenőrzése",
-        "buildEducation": "Oktatási épületek megnyitása",
-        "buildFacility": "Létesítményépítés megnyitása",
-        "openDiagnosis": "Ok kivizsgálása",
-        "openTradeTab": "Kereslet és kínálat ellenőrzése",
-        "openEmploymentTab": "Foglalkoztatás ellenőrzése"
       }
     },
     "infra": {

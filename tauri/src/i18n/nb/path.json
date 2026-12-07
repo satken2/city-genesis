@@ -129,10 +129,6 @@
       "noStationHouse": {
         "title": "Ingen stasjonsbygning",
         "description": "Denne plattformen hører ikke til noen stasjon. Tegn en stasjonsbygningslinje over plattformen fra fanen «Stasjonsbygning» i panelet for sporbygging."
-      },
-      "actions": {
-        "openTrafficRegulation": "Sjekk trafikkregler",
-        "buildStationHouse": "Åpne bygging av stasjonsbygning"
       }
     },
     "tabConstructionInfo": "Byggearbeid",

@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "Jalur kargo belum terhubung",
         "description": "Belum ada jalur angkutan kargo yang terhubung ke fasilitas ini. Kargo tidak dapat diangkut sebelum jalur dibuat."
-      },
-      "actions": {
-        "openBudget": "Buka anggaran",
-        "buildFireStation": "Bangun pemadam kebakaran",
-        "buildPoliceStation": "Bangun kantor polisi",
-        "buildPowerLine": "Buka pembangunan saluran listrik",
-        "buildWaterPipe": "Buka pembangunan pipa air",
-        "buildPipeline": "Buka pembangunan pipa minyak",
-        "buildTrack": "Buka pembangunan rel",
-        "createFreightLine": "Buka pembuatan jalur kargo",
-        "buildInfraPath": "Buka pembangunan infrastruktur",
-        "buildRoad": "Buka pembangunan jalan",
-        "openParcel": "Periksa aturan lahan",
-        "openSanitationDiagnosis": "Periksa penyebab sanitasi",
-        "buildEducation": "Buka pembangunan pendidikan",
-        "buildFacility": "Buka pembangunan fasilitas",
-        "openDiagnosis": "Diagnosis penyebab",
-        "openTradeTab": "Periksa pasokan & permintaan",
-        "openEmploymentTab": "Periksa ketenagakerjaan"
       }
     },
     "infra": {

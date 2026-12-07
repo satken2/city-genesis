@@ -129,10 +129,6 @@
       "noStationHouse": {
         "title": "Chybí nádražní budova",
         "description": "Toto nástupiště nepatří k žádné stanici. Na kartě Nádražní budovy v panelu Výstavba kolejí veďte čáru nádražní budovy přes toto nástupiště."
-      },
-      "actions": {
-        "openTrafficRegulation": "Zkontrolovat dopravní předpisy",
-        "buildStationHouse": "Otevřít stavbu nádražní budovy"
       }
     },
     "tabConstructionInfo": "Stavební práce",

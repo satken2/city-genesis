@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "Linha de mercadorias não ligada",
         "description": "Não existe nenhuma linha de transporte de mercadorias ligada a este equipamento. Não é possível transportar carga até criar uma linha."
-      },
-      "actions": {
-        "openBudget": "Abrir orçamento",
-        "buildFireStation": "Construir quartel de bombeiros",
-        "buildPoliceStation": "Construir esquadra de polícia",
-        "buildPowerLine": "Abrir construção de linhas elétricas",
-        "buildWaterPipe": "Abrir construção de condutas de água",
-        "buildPipeline": "Abrir construção de oleodutos",
-        "buildTrack": "Abrir construção de vias",
-        "createFreightLine": "Abrir criação de linha de mercadorias",
-        "buildInfraPath": "Abrir construção de infraestruturas",
-        "buildRoad": "Abrir construção de estradas",
-        "openParcel": "Verificar regulamentos do lote",
-        "openSanitationDiagnosis": "Verificar causas de saneamento",
-        "buildEducation": "Abrir construção educativa",
-        "buildFacility": "Abrir construção de equipamentos",
-        "openDiagnosis": "Diagnosticar causa",
-        "openTradeTab": "Verificar oferta e procura",
-        "openEmploymentTab": "Verificar emprego"
       }
     },
     "infra": {

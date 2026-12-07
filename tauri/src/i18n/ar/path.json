@@ -129,10 +129,6 @@
       "noStationHouse": {
         "title": "لا يوجد مبنى محطة",
         "description": "هذا الرصيف لا يتبع أي محطة. ارسم خط مبنى محطة يعبر فوق هذا الرصيف من تبويب مبنى المحطة في لوحة إنشاء السكك."
-      },
-      "actions": {
-        "openTrafficRegulation": "التحقق من لوائح المرور",
-        "buildStationHouse": "فتح بناء مبنى المحطة"
       }
     },
     "tabConstructionInfo": "أعمال البناء",

@@ -129,10 +129,6 @@
       "noStationHouse": {
         "title": "No hay edificio de estación",
         "description": "Este andén no pertenece a ninguna estación. Desde la pestaña de edificio de estación del panel de construcción ferroviaria, traza una línea de estación que cruce este andén."
-      },
-      "actions": {
-        "openTrafficRegulation": "Revisar normas de tráfico",
-        "buildStationHouse": "Abrir construcción de edificio de estación"
       }
     },
     "tabConstructionInfo": "Obra",

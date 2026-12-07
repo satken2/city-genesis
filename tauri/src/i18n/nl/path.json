@@ -129,10 +129,6 @@
       "noStationHouse": {
         "title": "Geen stationsgebouw",
         "description": "Dit perron hoort bij geen enkel station. Trek op het tabblad Stationsgebouwen van het spoorbouwpaneel een stationsgebouwlijn over dit perron."
-      },
-      "actions": {
-        "openTrafficRegulation": "Verkeersregels bekijken",
-        "buildStationHouse": "Stationsgebouwbouw openen"
       }
     },
     "tabConstructionInfo": "Bouwwerkzaamheden",

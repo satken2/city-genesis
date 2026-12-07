@@ -129,10 +129,6 @@
       "noStationHouse": {
         "title": "Asemarakennus puuttuu",
         "description": "Tämä laituri ei kuulu mihinkään asemaan. Vedä tämän laiturin poikki asemarakennuksen linja raiteiden rakennuspaneelin Asemarakennus-välilehdeltä."
-      },
-      "actions": {
-        "openTrafficRegulation": "Tarkista liikennesäännöt",
-        "buildStationHouse": "Avaa asemarakennuksen rakentaminen"
       }
     },
     "tabConstructionInfo": "Rakennustyö",

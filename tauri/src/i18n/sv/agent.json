@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "Godslinje ej ansluten",
         "description": "Ingen godstransportlinje är ansluten till den här anläggningen. Gods kan inte transporteras förrän en linje skapas."
-      },
-      "actions": {
-        "openBudget": "Öppna budget",
-        "buildFireStation": "Bygg en brandstation",
-        "buildPoliceStation": "Bygg en polisstation",
-        "buildPowerLine": "Öppna kraftledningsbygge",
-        "buildWaterPipe": "Öppna vattenledningsbygge",
-        "buildPipeline": "Öppna rörledningsbygge",
-        "buildTrack": "Öppna spårbygge",
-        "createFreightLine": "Öppna skapande av godslinje",
-        "buildInfraPath": "Öppna infrastrukturbygge",
-        "buildRoad": "Öppna vägbygge",
-        "openParcel": "Kontrollera tomtregler",
-        "openSanitationDiagnosis": "Kontrollera orsaker till sanitet",
-        "buildEducation": "Öppna utbildningsbyggen",
-        "buildFacility": "Öppna anläggningsbygge",
-        "openDiagnosis": "Undersök orsaken",
-        "openTradeTab": "Kontrollera utbud och efterfrågan",
-        "openEmploymentTab": "Kontrollera sysselsättning"
       }
     },
     "infra": {

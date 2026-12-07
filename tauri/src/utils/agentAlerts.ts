@@ -136,18 +136,10 @@ export type InfraConnectionTarget =
         | "infraDisconnectedPipeline"
         | "infraDisconnectedDepotTrack"
         | "infraDisconnected";
-      /** agent.alerts.actions.<actionLabelKey> を参照する。 */
-      actionLabelKey:
-        | "buildPowerLine"
-        | "buildWaterPipe"
-        | "buildPipeline"
-        | "buildTrack"
-        | "buildInfraPath";
       pathCategory: number | null;
     }
   | {
       textKey: "infraDisconnectedFreightLine";
-      actionLabelKey: "createFreightLine";
       transitPathId: number;
     };
 
@@ -161,7 +153,6 @@ export function resolveInfraConnectionTarget(
 ): InfraConnectionTarget {
   const fallback: InfraConnectionTarget = {
     textKey: "infraDisconnected",
-    actionLabelKey: "buildInfraPath",
     pathCategory: null,
   };
   if (!agent || !masterData) return fallback;
@@ -178,7 +169,6 @@ export function resolveInfraConnectionTarget(
       agentMaster.supply === PRODUCT_MONORAIL_VEHICLE ? PATH_MONORAIL : PATH_TRACK;
     return {
       textKey: "infraDisconnectedDepotTrack",
-      actionLabelKey: "buildTrack",
       pathCategory,
     };
   }
@@ -194,7 +184,6 @@ export function resolveInfraConnectionTarget(
   if (freightTransit && (agentMaster.bd_category === BD_CATEGORY_STATION || !dedicatedInfraPath)) {
     return {
       textKey: "infraDisconnectedFreightLine",
-      actionLabelKey: "createFreightLine",
       transitPathId: freightTransit.transit_path_id,
     };
   }
@@ -202,21 +191,18 @@ export function resolveInfraConnectionTarget(
   if (infraPids.includes(PRODUCT_HIGH_ELECTRICITY)) {
     return {
       textKey: "infraDisconnectedElectricity",
-      actionLabelKey: "buildPowerLine",
       pathCategory: PATH_ELECTRICITY,
     };
   }
   if (infraPids.includes(PRODUCT_HIGH_WATER)) {
     return {
       textKey: "infraDisconnectedWater",
-      actionLabelKey: "buildWaterPipe",
       pathCategory: PATH_WATER,
     };
   }
   if (dedicatedInfraPath?.type === PATH_PIPELINE) {
     return {
       textKey: "infraDisconnectedPipeline",
-      actionLabelKey: "buildPipeline",
       pathCategory: PATH_PIPELINE,
     };
   }
@@ -230,7 +216,6 @@ export function resolveInfraConnectionTarget(
     );
   return {
     textKey: "infraDisconnected",
-    actionLabelKey: "buildInfraPath",
     pathCategory: fallbackPath?.type ?? null,
   };
 }
@@ -244,12 +229,10 @@ export type AlertAction =
       params?: { extra: Record<string, unknown> };
       /** true の場合、読み取り専用プレイモードではクリック不可にする。 */
       edits?: boolean;
-      labelKey: string;
     }
   | {
       kind: "tab";
       tab: string;
-      labelKey: string;
     };
 
 export type AlertActionOptions = {
@@ -289,7 +272,6 @@ export function resolveAgentAlertAction(
         windowType: "city_budget",
         params: { extra: { initialEditing: true } },
         edits: true,
-        labelKey: "agent.alerts.actions.openBudget",
       };
       break;
     case "onFire":
@@ -298,7 +280,6 @@ export function resolveAgentAlertAction(
         windowType: "building_construction",
         params: { extra: { initialVariant: VARIANT_FIRE_STATION } },
         edits: true,
-        labelKey: "agent.alerts.actions.buildFireStation",
       };
       break;
     case "crime":
@@ -307,7 +288,6 @@ export function resolveAgentAlertAction(
         windowType: "building_construction",
         params: { extra: { initialVariant: VARIANT_POLICE_STATION } },
         edits: true,
-        labelKey: "agent.alerts.actions.buildPoliceStation",
       };
       break;
     case "infraDisconnected": {
@@ -318,7 +298,6 @@ export function resolveAgentAlertAction(
           windowType: "transit_creation",
           params: { extra: { initialTransitPathId: target.transitPathId } },
           edits: true,
-          labelKey: `agent.alerts.actions.${target.actionLabelKey}`,
         };
       } else {
         action = {
@@ -326,7 +305,6 @@ export function resolveAgentAlertAction(
           windowType: "path_build",
           ...(target.pathCategory != null ? { params: { extra: { initialCategory: target.pathCategory } } } : {}),
           edits: true,
-          labelKey: `agent.alerts.actions.${target.actionLabelKey}`,
         };
       }
       break;
@@ -338,7 +316,6 @@ export function resolveAgentAlertAction(
         windowType: "path_build",
         params: { extra: { initialCategory: PATH_STREET } },
         edits: true,
-        labelKey: "agent.alerts.actions.buildRoad",
       };
       break;
     case "nonconforming":
@@ -347,7 +324,6 @@ export function resolveAgentAlertAction(
           kind: "window",
           windowType: "parcel_detail",
           entityId: String(agent.parcel_id),
-          labelKey: "agent.alerts.actions.openParcel",
         };
       }
       break;
@@ -356,7 +332,6 @@ export function resolveAgentAlertAction(
         kind: "window",
         windowType: "city_notifications",
         params: { extra: { initialSelection: { kind: "indicator", id: "sanitation" } } },
-        labelKey: "agent.alerts.actions.openSanitationDiagnosis",
       };
       break;
     case "highSkillShortage":
@@ -365,7 +340,6 @@ export function resolveAgentAlertAction(
         windowType: "building_construction",
         params: { extra: { initialCategory: BD_CATEGORY_EDUCATION } },
         edits: true,
-        labelKey: "agent.alerts.actions.buildEducation",
       };
       break;
     case "capacityTight": {
@@ -382,13 +356,11 @@ export function resolveAgentAlertAction(
           windowType: "building_construction",
           params: { extra: { initialCategory: agentMaster.bd_category ?? BD_CATEGORY_OTHER } },
           edits: true,
-          labelKey: "agent.alerts.actions.buildFacility",
         };
       } else if (availableTabs.includes("trade")) {
         action = {
           kind: "tab",
           tab: "trade",
-          labelKey: "agent.alerts.actions.openTradeTab",
         };
       }
       break;
@@ -399,7 +371,6 @@ export function resolveAgentAlertAction(
         kind: "window",
         windowType: "city_notifications",
         params: { extra: { initialSelection: { kind: "facility", id: agent.agent_id } } },
-        labelKey: "agent.alerts.actions.openDiagnosis",
       };
       break;
     case "materialShortage":
@@ -408,13 +379,11 @@ export function resolveAgentAlertAction(
           kind: "window",
           windowType: "city_notifications",
           params: { extra: { initialSelection: { kind: "facility", id: agent.agent_id } } },
-          labelKey: "agent.alerts.actions.openDiagnosis",
         };
       } else if (availableTabs.includes("trade")) {
         action = {
           kind: "tab",
           tab: "trade",
-          labelKey: "agent.alerts.actions.openTradeTab",
         };
       }
       break;
@@ -424,13 +393,11 @@ export function resolveAgentAlertAction(
           kind: "window",
           windowType: "city_notifications",
           params: { extra: { initialSelection: { kind: "facility", id: agent.agent_id } } },
-          labelKey: "agent.alerts.actions.openDiagnosis",
         };
       } else if (availableTabs.includes("employment")) {
         action = {
           kind: "tab",
           tab: "employment",
-          labelKey: "agent.alerts.actions.openEmploymentTab",
         };
       }
       break;
@@ -452,7 +419,6 @@ export function resolvePathAlertAction(
         windowType: "city_budget",
         params: { extra: { initialEditing: true } },
         edits: true,
-        labelKey: "agent.alerts.actions.openBudget",
       };
       break;
     case "accident":
@@ -461,7 +427,6 @@ export function resolvePathAlertAction(
         windowType: "city_regulation",
         params: { extra: { initialTab: "traffic" } },
         edits: true,
-        labelKey: "path.alerts.actions.openTrafficRegulation",
       };
       break;
     case "noStationHouse":
@@ -470,7 +435,6 @@ export function resolvePathAlertAction(
         windowType: "path_build",
         params: { extra: { initialCategory: PATH_STATION_HOUSE } },
         edits: true,
-        labelKey: "path.alerts.actions.buildStationHouse",
       };
       break;
   }

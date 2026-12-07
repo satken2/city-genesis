@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "未連接貨運路線",
         "description": "此設施尚未連接貨運路線。在設定路線之前無法運輸貨物。"
-      },
-      "actions": {
-        "openBudget": "開啟預算管理",
-        "buildFireStation": "興建消防局",
-        "buildPoliceStation": "興建警察局",
-        "buildPowerLine": "開啟輸電線建設",
-        "buildWaterPipe": "開啟輸水管建設",
-        "buildPipeline": "開啟管線建設",
-        "buildTrack": "開啟軌道建設",
-        "createFreightLine": "開啟貨運路線建立",
-        "buildInfraPath": "開啟基礎設施建設",
-        "buildRoad": "開啟道路建設",
-        "openParcel": "查看地塊建築管制",
-        "openSanitationDiagnosis": "查看衛生惡化原因",
-        "buildEducation": "開啟教育設施建設",
-        "buildFacility": "開啟設施建設",
-        "openDiagnosis": "查看詳細原因",
-        "openTradeTab": "查看供需與交易",
-        "openEmploymentTab": "查看就業資訊"
       }
     },
     "infra": {

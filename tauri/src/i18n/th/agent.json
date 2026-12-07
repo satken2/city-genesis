@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "ไม่ได้เชื่อมต่อเส้นทางขนส่งสินค้า",
         "description": "ไม่มีเส้นทางขนส่งสินค้าเชื่อมต่อกับอาคารนี้ ไม่สามารถขนส่งสินค้าได้จนกว่าจะสร้างเส้นทาง"
-      },
-      "actions": {
-        "openBudget": "เปิดการจัดการงบประมาณ",
-        "buildFireStation": "สร้างสถานีดับเพลิง",
-        "buildPoliceStation": "สร้างสถานีตำรวจ",
-        "buildPowerLine": "เปิดเมนูสร้างสายส่งไฟฟ้า",
-        "buildWaterPipe": "เปิดเมนูสร้างท่อส่งน้ำ",
-        "buildPipeline": "เปิดเมนูสร้างท่อส่งน้ำมัน",
-        "buildTrack": "เปิดเมนูสร้างราง",
-        "createFreightLine": "เปิดเมนูสร้างเส้นทางขนส่งสินค้า",
-        "buildInfraPath": "เปิดเมนูสร้างสาธารณูปโภค",
-        "buildRoad": "เปิดเมนูสร้างถนน",
-        "openParcel": "ตรวจสอบข้อบังคับแปลงที่ดิน",
-        "openSanitationDiagnosis": "ตรวจสอบสาเหตุด้านสุขาภิบาล",
-        "buildEducation": "เปิดเมนูสร้างสถานศึกษา",
-        "buildFacility": "เปิดเมนูสร้างสิ่งปลูกสร้าง",
-        "openDiagnosis": "ตรวจสอบสาเหตุอย่างละเอียด",
-        "openTradeTab": "ตรวจสอบอุปสงค์และอุปทาน",
-        "openEmploymentTab": "ตรวจสอบข้อมูลการจ้างงาน"
       }
     },
     "infra": {

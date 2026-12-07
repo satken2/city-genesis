@@ -129,10 +129,6 @@
       "noStationHouse": {
         "title": "Nincs állomásépület",
         "description": "Ez a peron egyik állomáshoz sem tartozik. A vágányépítési panel Állomásépület lapján húzz egy állomásépület-vonalat, amely keresztezi ezt a peront."
-      },
-      "actions": {
-        "openTrafficRegulation": "Közlekedési szabályok ellenőrzése",
-        "buildStationHouse": "Állomásépület-építés megnyitása"
       }
     },
     "tabConstructionInfo": "Építés",

@@ -129,10 +129,6 @@
       "noStationHouse": {
         "title": "Brak budynku stacji",
         "description": "Ten peron nie należy do żadnej stacji. Na karcie „Budynek stacji” w panelu budowy torów poprowadź linię budynku stacji przecinającą ten peron."
-      },
-      "actions": {
-        "openTrafficRegulation": "Sprawdź przepisy ruchu",
-        "buildStationHouse": "Otwórz budowę budynku stacji"
       }
     },
     "tabConstructionInfo": "Budowa",

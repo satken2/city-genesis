@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "Güterlinie nicht angeschlossen",
         "description": "An diese Einrichtung ist keine Gütertransportlinie angeschlossen. Ohne eingerichtete Linie kann keine Fracht befördert werden."
-      },
-      "actions": {
-        "openBudget": "Haushalt öffnen",
-        "buildFireStation": "Feuerwache bauen",
-        "buildPoliceStation": "Polizeiwache bauen",
-        "buildPowerLine": "Stromleitungsbau öffnen",
-        "buildWaterPipe": "Wasserleitungsbau öffnen",
-        "buildPipeline": "Pipelinebau öffnen",
-        "buildTrack": "Gleisbau öffnen",
-        "createFreightLine": "Güterlinie erstellen",
-        "buildInfraPath": "Infrastrukturbau öffnen",
-        "buildRoad": "Straßenbau öffnen",
-        "openParcel": "Grundstücksvorschriften prüfen",
-        "openSanitationDiagnosis": "Ursachen für Hygiene prüfen",
-        "buildEducation": "Bildungseinrichtungen öffnen",
-        "buildFacility": "Gebäudebau öffnen",
-        "openDiagnosis": "Ursache diagnostizieren",
-        "openTradeTab": "Angebot & Nachfrage prüfen",
-        "openEmploymentTab": "Beschäftigung prüfen"
       }
     },
     "infra": {

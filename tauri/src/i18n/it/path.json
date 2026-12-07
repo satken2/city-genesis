@@ -129,10 +129,6 @@
       "noStationHouse": {
         "title": "Nessun fabbricato di stazione",
         "description": "Questa banchina non appartiene a nessuna stazione. Dalla scheda Fabbricato di stazione del pannello di costruzione dei binari, traccia una linea di fabbricato di stazione che attraversi questa banchina."
-      },
-      "actions": {
-        "openTrafficRegulation": "Controlla le norme sul traffico",
-        "buildStationHouse": "Apri costruzione edificio stazione"
       }
     },
     "tabConstructionInfo": "Costruzione",

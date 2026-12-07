@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "Linea merci non collegata",
         "description": "Nessuna linea di trasporto merci è collegata a questa struttura. Non è possibile trasportare merci finché non si imposta una linea."
-      },
-      "actions": {
-        "openBudget": "Apri bilancio",
-        "buildFireStation": "Costruisci una caserma dei vigili del fuoco",
-        "buildPoliceStation": "Costruisci una stazione di polizia",
-        "buildPowerLine": "Apri costruzione linee elettriche",
-        "buildWaterPipe": "Apri costruzione condotte idriche",
-        "buildPipeline": "Apri costruzione oleodotti",
-        "buildTrack": "Apri costruzione binari",
-        "createFreightLine": "Apri creazione linea merci",
-        "buildInfraPath": "Apri costruzione infrastrutture",
-        "buildRoad": "Apri costruzione strade",
-        "openParcel": "Controlla i regolamenti del lotto",
-        "openSanitationDiagnosis": "Controlla le cause dell'igiene",
-        "buildEducation": "Apri costruzione scuole",
-        "buildFacility": "Apri costruzione strutture",
-        "openDiagnosis": "Diagnostica la causa",
-        "openTradeTab": "Controlla domanda e offerta",
-        "openEmploymentTab": "Controlla l'occupazione"
       }
     },
     "infra": {

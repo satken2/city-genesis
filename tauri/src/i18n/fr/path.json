@@ -129,10 +129,6 @@
       "noStationHouse": {
         "title": "Aucun bâtiment de gare",
         "description": "Ce quai n'est rattaché à aucune gare. Depuis l'onglet Bâtiment de gare du panneau de construction ferroviaire, tracez une ligne de gare traversant ce quai."
-      },
-      "actions": {
-        "openTrafficRegulation": "Vérifier les règles de circulation",
-        "buildStationHouse": "Ouvrir la construction de bâtiment de gare"
       }
     },
     "tabConstructionInfo": "Chantier",

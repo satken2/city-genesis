@@ -16,7 +16,6 @@
  */
 
 import { useTranslation } from "react-i18next";
-import { readingArrow } from "../../utils/locale";
 import {
   ALERT_AGENT_CONSTRUCTION_SHORTAGE,
   ALERT_AGENT_ON_FIRE,
@@ -106,9 +105,7 @@ export function AlertCardList({
   cards: AlertCardItem[];
   onAction?: (action: AlertAction) => void;
 }) {
-  const { t, i18n } = useTranslation();
   if (cards.length === 0) return null;
-  const arrow = readingArrow(i18n.language);
 
   return (
     <div className="agent-detail-alerts">
@@ -123,12 +120,6 @@ export function AlertCardList({
             <div className="agent-detail-alert-desc">
               {card.description}
             </div>
-            {action && (
-              <div className="agent-detail-alert-action">
-                <span>{t(action.labelKey)}</span>
-                <span className="agent-detail-alert-arrow" aria-hidden="true">{arrow}</span>
-              </div>
-            )}
           </>
         );
         if (action) {

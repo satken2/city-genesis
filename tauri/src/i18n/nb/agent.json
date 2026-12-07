@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "Godslinje ikke tilkoblet",
         "description": "Ingen godstransportlinje er koblet til dette anlegget. Gods kan ikke fraktes før en linje er opprettet."
-      },
-      "actions": {
-        "openBudget": "Åpne budsjett",
-        "buildFireStation": "Bygg brannstasjon",
-        "buildPoliceStation": "Bygg politistasjon",
-        "buildPowerLine": "Åpne bygging av kraftlinjer",
-        "buildWaterPipe": "Åpne bygging av vannledninger",
-        "buildPipeline": "Åpne bygging av rørledninger",
-        "buildTrack": "Åpne bygging av spor",
-        "createFreightLine": "Åpne oppretting av godslinje",
-        "buildInfraPath": "Åpne infrastrukturbygging",
-        "buildRoad": "Åpne veibygging",
-        "openParcel": "Sjekk tomteregler",
-        "openSanitationDiagnosis": "Sjekk årsaker til sanitærforhold",
-        "buildEducation": "Åpne bygging av utdanningsbygg",
-        "buildFacility": "Åpne anleggsbygging",
-        "openDiagnosis": "Undersøk årsak",
-        "openTradeTab": "Sjekk tilbud og etterspørsel",
-        "openEmploymentTab": "Sjekk sysselsetting"
       }
     },
     "infra": {

@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "Linha de carga desconectada",
         "description": "Nenhuma linha de transporte de carga está conectada a esta instalação. Não é possível transportar cargas até configurar uma linha."
-      },
-      "actions": {
-        "openBudget": "Abrir orçamento",
-        "buildFireStation": "Construir corpo de bombeiros",
-        "buildPoliceStation": "Construir delegacia",
-        "buildPowerLine": "Abrir construção de linhas elétricas",
-        "buildWaterPipe": "Abrir construção de adutoras",
-        "buildPipeline": "Abrir construção de oleodutos",
-        "buildTrack": "Abrir construção de trilhos",
-        "createFreightLine": "Abrir criação de linha de carga",
-        "buildInfraPath": "Abrir construção de infraestrutura",
-        "buildRoad": "Abrir construção de vias",
-        "openParcel": "Verificar regras do terreno",
-        "openSanitationDiagnosis": "Verificar causas de saneamento",
-        "buildEducation": "Abrir construção educacional",
-        "buildFacility": "Abrir construção de instalações",
-        "openDiagnosis": "Diagnosticar causa",
-        "openTradeTab": "Verificar oferta e demanda",
-        "openEmploymentTab": "Verificar emprego"
       }
     },
     "infra": {

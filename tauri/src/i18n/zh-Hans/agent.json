@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "未连接货运线路",
         "description": "该设施尚未连接货运线路。在设置线路之前无法运输货物。"
-      },
-      "actions": {
-        "openBudget": "打开预算管理",
-        "buildFireStation": "建造消防站",
-        "buildPoliceStation": "建造警察局",
-        "buildPowerLine": "打开输电线建设",
-        "buildWaterPipe": "打开输水管建设",
-        "buildPipeline": "打开管道建设",
-        "buildTrack": "打开轨道建设",
-        "createFreightLine": "打开货运线路创建",
-        "buildInfraPath": "打开基础设施建设",
-        "buildRoad": "打开道路建设",
-        "openParcel": "查看地块规划限制",
-        "openSanitationDiagnosis": "查看卫生恶化原因",
-        "buildEducation": "打开教育设施建设",
-        "buildFacility": "打开设施建设",
-        "openDiagnosis": "查看详细原因",
-        "openTradeTab": "查看供需与交易",
-        "openEmploymentTab": "查看就业信息"
       }
     },
     "infra": {

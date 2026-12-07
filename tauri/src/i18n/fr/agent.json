@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "Ligne de fret non raccordée",
         "description": "Aucune ligne de transport de fret n'est raccordée à cette installation. Aucune marchandise ne peut être transportée tant qu'une ligne n'est pas créée."
-      },
-      "actions": {
-        "openBudget": "Ouvrir le budget",
-        "buildFireStation": "Construire une caserne de pompiers",
-        "buildPoliceStation": "Construire un commissariat",
-        "buildPowerLine": "Ouvrir la construction de lignes électriques",
-        "buildWaterPipe": "Ouvrir la construction de conduites d'eau",
-        "buildPipeline": "Ouvrir la construction d'oléoducs",
-        "buildTrack": "Ouvrir la construction de voies",
-        "createFreightLine": "Ouvrir la création de ligne de fret",
-        "buildInfraPath": "Ouvrir la construction d'infrastructures",
-        "buildRoad": "Ouvrir la construction de routes",
-        "openParcel": "Vérifier les règles de la parcelle",
-        "openSanitationDiagnosis": "Vérifier les causes d'assainissement",
-        "buildEducation": "Ouvrir la construction éducative",
-        "buildFacility": "Ouvrir la construction d'installations",
-        "openDiagnosis": "Diagnostiquer la cause",
-        "openTradeTab": "Vérifier l'offre et la demande",
-        "openEmploymentTab": "Vérifier l'emploi"
       }
     },
     "infra": {

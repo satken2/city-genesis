@@ -129,10 +129,6 @@
       "noStationHouse": {
         "title": "Tidak ada bangunan stasiun",
         "description": "Peron ini tidak termasuk stasiun mana pun. Dari tab Bangunan stasiun di panel pembangunan rel, pasang garis bangunan stasiun yang melintasi peron ini."
-      },
-      "actions": {
-        "openTrafficRegulation": "Periksa aturan lalu lintas",
-        "buildStationHouse": "Buka pembangunan gedung stasiun"
       }
     },
     "tabConstructionInfo": "Konstruksi",

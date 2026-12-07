@@ -173,25 +173,6 @@
       "infraDisconnectedFreightLine": {
         "title": "Freight Line Not Connected",
         "description": "No freight transport line is connected to this facility. Cargo cannot be transported until a line is set up."
-      },
-      "actions": {
-        "openBudget": "Open budget",
-        "buildFireStation": "Build a fire station",
-        "buildPoliceStation": "Build a police station",
-        "buildPowerLine": "Open power line construction",
-        "buildWaterPipe": "Open water pipe construction",
-        "buildPipeline": "Open pipeline construction",
-        "buildTrack": "Open track construction",
-        "createFreightLine": "Open freight line creation",
-        "buildInfraPath": "Open infrastructure construction",
-        "buildRoad": "Open road construction",
-        "openParcel": "Check parcel regulations",
-        "openSanitationDiagnosis": "Check sanitation causes",
-        "buildEducation": "Open education facility construction",
-        "buildFacility": "Open facility construction",
-        "openDiagnosis": "Diagnose cause",
-        "openTradeTab": "Check supply & demand",
-        "openEmploymentTab": "Check employment"
       }
     },
     "infra": {

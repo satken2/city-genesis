@@ -129,10 +129,6 @@
       "noStationHouse": {
         "title": "Ingen stationsbygning",
         "description": "Denne perron hører ikke til nogen station. Træk en stationsbygningslinje hen over perronen under fanen »Stationsbygning« i byggepanelet »Jernbane«."
-      },
-      "actions": {
-        "openTrafficRegulation": "Tjek trafikregler",
-        "buildStationHouse": "Åbn bygning af stationsbygning"
       }
     },
     "tabConstructionInfo": "Byggearbejde",
