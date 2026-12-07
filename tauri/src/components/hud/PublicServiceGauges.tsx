@@ -5,8 +5,8 @@
  * production or demand. Demand above capacity appears as a full bar, with the ratio in the tooltip.
  * The trade bar fills trade hub handling against hub capacity in the same way.
  * Use equal heights since absolute quantities with different units cannot be compared.
- * A cross replaces the bar while the city has no facility able to supply it; the display tray shows a card for the
- * same gauges by the same judgment (`isSupplyMissing`).
+ * A cross replaces the bar while the city has no active facility able to supply it (`isSupplyMissing`); the display
+ * tray hides its missing-facility card once an active or constructing facility exists (`isFacilityMissing`).
  * The whole widget is a button opening public facilities, whose logistics tab lists the trade hubs.
  */
 

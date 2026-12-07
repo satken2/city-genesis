@@ -10,7 +10,8 @@
  *
  * In normal mode, where a missing City Hall also locks the HUD, a card above the tray names one basic facility the
  * city still lacks, in `MISSING_FACILITY_PRIORITY` order, and opens the building construction panel on click.
- * A facility counts as missing when City Hall is absent or its cockpit meter shows a cross (`isSupplyMissing`).
+ * A facility counts as missing when City Hall is absent or no active or constructing facility supplies it
+ * (`isFacilityMissing`).
  * The card extends the window upward, so report the measured size through `resize_display_tray` as with the system
  * tray; left-docked popups avoid its current height.
  */
@@ -24,7 +25,7 @@ import { sendViewQueryState } from "../../utils/ipc";
 import { useDisplayOptions } from "../display/useDisplayOptions";
 import { openRegisteredWindow } from "./hudCommon";
 import { useHudSession } from "./useHudSession";
-import { isSupplyMissing, TRADE_GAUGE, usePublicServiceGauges } from "./usePublicServiceGauges";
+import { isFacilityMissing, TRADE_GAUGE, usePublicServiceGauges } from "./usePublicServiceGauges";
 import buildingIcon from "../../assets/images/menu/display-building.svg";
 import roadIcon from "../../assets/images/menu/display-road.svg";
 import propIcon from "../../assets/images/menu/display-prop.svg";
@@ -163,7 +164,7 @@ function MissingFacilityCard({
   const gauges = usePublicServiceGauges(apiBaseUrl, epochExecuting);
   const missing = new Set<string | number>([
     ...(cityHallPlaced === false ? ["cityHall"] : []),
-    ...gauges.filter(isSupplyMissing).map((gauge) => gauge.id),
+    ...gauges.filter(isFacilityMissing).map((gauge) => gauge.id),
   ]);
   const id = MISSING_FACILITY_PRIORITY.find((facility) => missing.has(facility));
   if (id === undefined) return null;
