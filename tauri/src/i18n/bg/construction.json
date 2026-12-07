@@ -92,8 +92,6 @@
     "runningCostWage": "в т.ч. заплати",
     "runningCostMaterial": "в т.ч. суровини",
     "runningCostBudget": "Финансира се от",
-    "runningCostNote": "Текущите разходи са прогноза за един ход ({{days}} дни) при пълна натовареност",
-    "runningCostNoteNoDays": "Текущите разходи са прогноза за един ход при пълна натовареност",
     "unitPeopleValue": "{{value}} души",
     "effectRangeTitle": "Обхват на действие",
     "effectRangeArea": "Обхват на снабдяването",

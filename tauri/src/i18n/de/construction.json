@@ -92,8 +92,6 @@
     "runningCostWage": "davon Personalkosten",
     "runningCostMaterial": "davon Rohstoffkosten",
     "runningCostBudget": "Finanziert aus",
-    "runningCostNote": "Die Betriebskosten sind ein Schätzwert pro Runde ({{days}} Tage) bei Volllast",
-    "runningCostNoteNoDays": "Die Betriebskosten sind ein Schätzwert pro Runde bei Volllast",
     "unitPeopleValue": "{{value}} Personen",
     "effectRangeTitle": "Wirkungsbereich",
     "effectRangeArea": "Versorgter Bereich",

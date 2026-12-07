@@ -371,11 +371,6 @@
   object-fit: contain;
 }
 
-/* Operating cost assumption note (per epoch at full operation). */
-.bc-running-cost-note {
-  margin-top: 4px;
-}
-
 /* ---- Stepper section ---- */
 .bc-stepper-row {
   display: flex;

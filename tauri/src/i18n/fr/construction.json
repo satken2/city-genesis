@@ -92,8 +92,6 @@
     "runningCostWage": "dont main-d'œuvre",
     "runningCostMaterial": "dont matières premières",
     "runningCostBudget": "Financé par",
-    "runningCostNote": "Le coût de fonctionnement est une estimation par tour ({{days}} jours) à pleine activité",
-    "runningCostNoteNoDays": "Le coût de fonctionnement est une estimation par tour à pleine activité",
     "unitPeopleValue": "{{value}} personnes",
     "effectRangeTitle": "Zone d'influence",
     "effectRangeArea": "Zone desservie par la fourniture",

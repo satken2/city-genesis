@@ -92,8 +92,6 @@
     "runningCostWage": "зокрема оплата праці",
     "runningCostMaterial": "зокрема сировина",
     "runningCostBudget": "Джерело фінансування",
-    "runningCostNote": "Експлуатаційні витрати — орієнтовна сума за один хід ({{days}} дн.) за повного завантаження",
-    "runningCostNoteNoDays": "Експлуатаційні витрати — орієнтовна сума за один хід за повного завантаження",
     "unitPeopleValue": "Осіб: {{value}}",
     "effectRangeTitle": "Зона дії",
     "effectRangeArea": "Зона постачання",

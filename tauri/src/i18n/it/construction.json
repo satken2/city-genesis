@@ -92,8 +92,6 @@
     "runningCostWage": "di cui personale",
     "runningCostMaterial": "di cui materie prime",
     "runningCostBudget": "Finanziato da",
-    "runningCostNote": "I costi di gestione sono stimati per turno ({{days}} giorni) a pieno regime",
-    "runningCostNoteNoDays": "I costi di gestione sono stimati per turno a pieno regime",
     "unitPeopleValue": "{{value}} persone",
     "effectRangeTitle": "Area di effetto",
     "effectRangeArea": "Area raggiunta dalla fornitura",

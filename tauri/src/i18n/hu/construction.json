@@ -92,8 +92,6 @@
     "runningCostWage": "ebből bérköltség",
     "runningCostMaterial": "ebből anyagköltség",
     "runningCostBudget": "Fedezet forrása",
-    "runningCostNote": "A működési költség körönkénti ({{days}} nap) becslés, teljes kapacitású működés mellett",
-    "runningCostNoteNoDays": "A működési költség körönkénti becslés, teljes kapacitású működés mellett",
     "unitPeopleValue": "{{value}} fő",
     "effectRangeTitle": "Hatókör",
     "effectRangeArea": "Az ellátás által elért terület",

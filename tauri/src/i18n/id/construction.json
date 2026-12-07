@@ -92,8 +92,6 @@
     "runningCostWage": "Termasuk biaya tenaga kerja",
     "runningCostMaterial": "Termasuk biaya bahan baku",
     "runningCostBudget": "Sumber anggaran",
-    "runningCostNote": "Biaya operasional adalah perkiraan per giliran ({{days}} hari) saat beroperasi penuh",
-    "runningCostNoteNoDays": "Biaya operasional adalah perkiraan per giliran saat beroperasi penuh",
     "unitPeopleValue": "{{value}} orang",
     "effectRangeTitle": "Jangkauan efek",
     "effectRangeArea": "Area yang terjangkau pasokan",

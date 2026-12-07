@@ -92,8 +92,6 @@
     "runningCostWage": "herav lønn",
     "runningCostMaterial": "herav råvarer",
     "runningCostBudget": "Finansieres av",
-    "runningCostNote": "Driftskostnaden er anslått per runde ({{days}} dager) ved full drift",
-    "runningCostNoteNoDays": "Driftskostnaden er anslått per runde ved full drift",
     "unitPeopleValue": "{{value}} pers.",
     "effectRangeTitle": "Virkeområde",
     "effectRangeArea": "Område som nås av tilbudet",

@@ -92,8 +92,6 @@
     "runningCostWage": "varav personal",
     "runningCostMaterial": "varav råvaror",
     "runningCostBudget": "Belastar budget",
-    "runningCostNote": "Driftkostnaden är en uppskattning per omgång ({{days}} dagar) vid full drift",
-    "runningCostNoteNoDays": "Driftkostnaden är en uppskattning per omgång vid full drift",
     "unitPeopleValue": "{{value}} personer",
     "effectRangeTitle": "Räckvidd",
     "effectRangeArea": "Område som nås av utbudet",

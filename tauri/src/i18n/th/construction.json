@@ -92,8 +92,6 @@
     "runningCostWage": "เป็นค่าแรง",
     "runningCostMaterial": "เป็นค่าวัตถุดิบ",
     "runningCostBudget": "งบประมาณที่ใช้จ่าย",
-    "runningCostNote": "ค่าดำเนินงานเป็นยอดประมาณต่อ 1 เทิร์น ({{days}} วัน) เมื่อทำงานเต็มกำลัง",
-    "runningCostNoteNoDays": "ค่าดำเนินงานเป็นยอดประมาณต่อ 1 เทิร์น เมื่อทำงานเต็มกำลัง",
     "unitPeopleValue": "{{value}} คน",
     "effectRangeTitle": "ระยะให้บริการ",
     "effectRangeArea": "พื้นที่ที่บริการไปถึง",

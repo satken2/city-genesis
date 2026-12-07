@@ -298,8 +298,6 @@ export function BuildingConstructionPanel({
   const [operatingWageCost, setOperatingWageCost] = useState<number | null>(null);
   const [operatingMaterialCost, setOperatingMaterialCost] = useState<number | null>(null);
   const [operatingCostCategory, setOperatingCostCategory] = useState<number | null>(null);
-  // Days per epoch. Used in the operating cost note "per epoch (n days)".
-  const [costSimulationDays, setCostSimulationDays] = useState<number | null>(null);
   const [isCostLoading, setIsCostLoading] = useState(false);
   // Reason preview shape/cost estimation failed (backend validation message).
   // Failure hides both the 3D preview and construction info card, so show the reason rather than appearing silently broken.
@@ -774,7 +772,6 @@ export function BuildingConstructionPanel({
       setOperatingWageCost(null);
       setOperatingMaterialCost(null);
       setOperatingCostCategory(null);
-      setCostSimulationDays(null);
       setEstimateError(null);
       return;
     }
@@ -814,7 +811,6 @@ export function BuildingConstructionPanel({
           setOperatingWageCost(data.operating_wage_cost ?? null);
           setOperatingMaterialCost(data.operating_material_cost ?? null);
           setOperatingCostCategory(data.operating_cost_category ?? null);
-          setCostSimulationDays(data.simulation_days ?? null);
         }
       })
       .catch((err) => {
@@ -833,7 +829,6 @@ export function BuildingConstructionPanel({
           setOperatingWageCost(null);
           setOperatingMaterialCost(null);
           setOperatingCostCategory(null);
-          setCostSimulationDays(null);
         }
       })
       .finally(() => {
@@ -1104,7 +1099,6 @@ export function BuildingConstructionPanel({
         setOperatingWageCost(data.operating_wage_cost ?? null);
         setOperatingMaterialCost(data.operating_material_cost ?? null);
         setOperatingCostCategory(data.operating_cost_category ?? null);
-        setCostSimulationDays(data.simulation_days ?? null);
       })
       .catch((err) => {
         if (!controller.signal.aborted) {
@@ -2364,7 +2358,6 @@ export function BuildingConstructionPanel({
           operatingWageCost={operatingWageCost}
           operatingMaterialCost={operatingMaterialCost}
           operatingCostCategory={operatingCostCategory}
-          simulationDays={costSimulationDays}
           isCostLoading={isCostLoading}
         />
       )}

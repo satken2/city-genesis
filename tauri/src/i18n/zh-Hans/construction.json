@@ -92,8 +92,6 @@
     "runningCostWage": "其中人工费",
     "runningCostMaterial": "其中原料费",
     "runningCostBudget": "支出预算",
-    "runningCostNote": "运行成本为每回合（{{days}}天）满负荷运转时的估算值",
-    "runningCostNoteNoDays": "运行成本为每回合满负荷运转时的估算值",
     "unitPeopleValue": "{{value}}人",
     "effectRangeTitle": "效果范围",
     "effectRangeArea": "供给可达范围",

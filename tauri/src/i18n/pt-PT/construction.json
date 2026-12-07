@@ -92,8 +92,6 @@
     "runningCostWage": "dos quais salários",
     "runningCostMaterial": "dos quais matérias-primas",
     "runningCostBudget": "Orçamento de origem",
-    "runningCostNote": "Estimativa do custo de funcionamento por turno ({{days}} dias) a plena capacidade",
-    "runningCostNoteNoDays": "Estimativa do custo de funcionamento por turno a plena capacidade",
     "unitPeopleValue": "{{value}} pessoas",
     "effectRangeTitle": "Área de cobertura",
     "effectRangeArea": "Área abrangida pelo serviço",
