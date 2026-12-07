@@ -20,8 +20,9 @@ using GeneratedModels;
 ///   drivers stand on the footprint.
 /// - <see cref="SiteKind.Building"/> / <see cref="SiteKind.Tower"/>: bottom to top, the finished floors of the building's own body
 ///   (ModularBuildingMeshBuilder.GenerateShell; the whole body with its roof once all floors are finished), scaffolding rings
-///   around the floors above them with one actual-size ring on top, the top closed by a footprint-shaped panel, and the steel frame
+///   around the floors above them with one actual-size ring on top, the top closed by a panel, and the steel frame
 ///   on it (one level per frame floor at the floor height; the parts keep their actual height below the roof). Cranes stand on that top.
+///   All of these stand on the outline of the body's walls, which is set back from the footprint for the entrance and exterior stairs.
 ///   Machinery and materials are scattered over the parcel outside the scaffolding.
 /// - <see cref="SiteKind.Facility"/>: the share of the completed plan's units (OpenSpaceBuildingMeshBuilder.BuildStanding) or wings
 ///   (MashupBuildingMeshBuilder.AppendStanding) matching progress, the earthwork machines on the ground they leave open, and
@@ -279,7 +280,8 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         }
         else
         {
-            AddBuildingCranes(buildingData, footprint, stage.ScaffoldTop * floorHeight, site);
+            // The same outline as the detailed mesh, so the cranes stand at the same points in both.
+            AddBuildingCranes(buildingData, ModularBuildingMeshBuilder.ResolveBodyOutline(buildingData, footprint), stage.ScaffoldTop * floorHeight, site);
         }
         if (site.Instances.Count == 0) return box;
 
@@ -385,15 +387,18 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
     /// <summary>
     /// One building's structure above its finished floors: scaffolding, the site top with what the profile stands on it, and the
     /// machinery and materials on the parcel's vacant land clear of the scaffolding.
+    /// The structure stands on the outline of the body's walls (ModularBuildingMeshBuilder.ResolveBodyOutline), flush with the finished
+    /// floors below it; the scatter keeps clear of the whole footprint, where the entrance and exterior stairs stand.
     /// </summary>
     private void AddStructure(BuildingSummary buildingData, ConstructionSiteStage stage, Vector2[] footprint, Vector2[] parcelFootprint,
         int floors, float floorHeight, Vector3 centerPointWorld, bool isDynamic, Site site)
     {
         string prefix = BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix;
         float visualVariant = buildingData.visual_variant;
+        Vector2[] body = ModularBuildingMeshBuilder.ResolveBodyOutline(buildingData, footprint);
 
         float scaffoldDepth = stage.HasScaffold
-            ? AddScaffoldRings(footprint, prefix, visualVariant, floorHeight, stage.FinishedFloors, stage.ScaffoldTop, site)
+            ? AddScaffoldRings(body, prefix, visualVariant, floorHeight, stage.FinishedFloors, stage.ScaffoldTop, site)
             : 0f;
         ModularBodyBuilder.GenerateCommonScatter(profile.GroundPartSeries, parcelFootprint,
             scaffoldDepth > 0f ? BuildingMeshUtils.OffsetPolygonOutward(footprint, scaffoldDepth) : footprint, false, null,
@@ -403,15 +408,15 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         site.Top = Mathf.Max(stage.FinishedFloors, stage.ScaffoldTop + stage.FrameLevels) * floorHeight;
         if (profile.BreaksTopFloor)
         {
-            float debrisBed = AddFloorDebris(footprint, floorHeight, buildingData.agent_id, topY, site);
-            AddRoofMachine(footprint, prefix, visualVariant, buildingData.visual_variant2, topY + debrisBed, profile.RoofMachinePart, site);
+            float debrisBed = AddFloorDebris(body, floorHeight, buildingData.agent_id, topY, site);
+            AddRoofMachine(body, prefix, visualVariant, buildingData.visual_variant2, topY + debrisBed, profile.RoofMachinePart, site);
         }
-        AddFrame(footprint, prefix, visualVariant, topY, stage.FrameLevels, floorHeight, floors * floorHeight, site);
-        if (stage.Cranes) AddBuildingCranes(buildingData, footprint, topY, site);
+        AddFrame(body, prefix, visualVariant, topY, stage.FrameLevels, floorHeight, floors * floorHeight, site);
+        if (stage.Cranes) AddBuildingCranes(buildingData, body, topY, site);
 
-        // Close the site top with a footprint-shaped panel (ceil material).
+        // Close the site top with a panel shaped like the body's outline (ceil material).
         // Scaffolding rings are hollow; without this, the interior is visible from above.
-        if (stage.HasScaffold) AddConstructionCeil(footprint, topY, profile.CeilPart, site);
+        if (stage.HasScaffold) AddConstructionCeil(body, topY, profile.CeilPart, site);
     }
 
     // ------------------------------------------------------------------

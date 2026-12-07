@@ -85,6 +85,38 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
     }
 
     /// <summary>
+    /// Outline the body's walls stand on: the footprint with the edges bearing the entrance or exterior stairs set back.
+    /// The footprint itself for a building with neither, or whose body another builder draws.
+    /// What a construction site stands around the body (scaffolding, site top, frame) follows this outline to stay flush with the finished floors.
+    /// </summary>
+    public static Vector2[] ResolveBodyOutline(BuildingSummary buildingData, Vector2[] footprint)
+    {
+        int modelType = GetModelType(buildingData);
+        if (footprint == null || !BuildingMeshBuilder.IsApplicableModelType(modelType)) return footprint;
+        var layout = CreateLayout(footprint, Mathf.Max(1, buildingData.floors ?? 1), BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix,
+            BuildingMeshUtils.GetFloorHeight(buildingData), buildingData.visual_variant, modelType, GetBuildingShape(buildingData));
+        if (layout == null) return footprint;
+        layout.Release();
+        return layout.Body;
+    }
+
+    /// <summary>
+    /// Fit exterior stairs/entrance inside the footprint, setting the body outline back to make room. Null if the building has neither.
+    /// SHAPE_FULL draws only the top floor, so omit exterior stairs; allow entrances only for single-floor buildings with ground-level walls.
+    /// </summary>
+    private static ExteriorStairBuilder.Layout CreateLayout(
+        Vector2[] footprint, int floors, string prefix, float floorHeight, float visual_variant, int modelType, int buildingShape)
+    {
+        if (modelType == Constants.MODEL_MODULAR_GROUND) return null;
+        int partSuffix = ModularBodyBuilder.ResolveBuildingVariant(prefix, BuildingMeshUtils.ResolveModelId(prefix, visual_variant));
+        Bounds? entrance = null;
+        if ((buildingShape != Constants.SHAPE_FULL || floors == 1)
+            && BuildingMeshBuilder.TryGetEntranceBounds(prefix, partSuffix, out Bounds entranceBounds))
+            entrance = entranceBounds;
+        return ExteriorStairBuilder.Create(footprint, prefix, partSuffix, floorHeight, buildingShape != Constants.SHAPE_FULL, entrance);
+    }
+
+    /// <summary>
     /// Generate a modular mesh with explicit building_shape.
     /// Used for previews etc. that override master data.
     /// </summary>
@@ -125,15 +157,8 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
         bool isGroundModel = modelType == Constants.MODEL_MODULAR_GROUND;
 
         // Fit exterior stairs/entrance inside the original footprint; use the setback body outline for walls, roof, floors, foundation, and rooftop props.
-        // SHAPE_FULL draws only the top floor, so omit exterior stairs; allow entrances only for single-floor buildings with ground-level walls.
         Vector2[] occupiedFootprint = footprint;
-        int partSuffix = ModularBodyBuilder.ResolveBuildingVariant(prefix, BuildingMeshUtils.ResolveModelId(prefix, visual_variant));
-        Bounds? entrance = null;
-        if ((buildingShape != Constants.SHAPE_FULL || floors == 1)
-            && BuildingMeshBuilder.TryGetEntranceBounds(prefix, partSuffix, out Bounds entranceBounds))
-            entrance = entranceBounds;
-        var layout = isGroundModel ? null : ExteriorStairBuilder.Create(
-            footprint, prefix, partSuffix, floorHeight, buildingShape != Constants.SHAPE_FULL, entrance);
+        var layout = CreateLayout(footprint, floors, prefix, floorHeight, visual_variant, modelType, buildingShape);
         if (layout != null) footprint = layout.Body;
 
         // 1. Generate walls, ground, fences, and scatter parts.
