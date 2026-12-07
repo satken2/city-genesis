@@ -174,13 +174,13 @@ export function DebugBuildingSpawnTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               <div className="debug-spawn-card__chart debug-spawn-card__chart--tall">
                 <ResponsiveContainer width="100%" height="100%">
                   <ComposedChart data={chartData} margin={CHART_MARGIN}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#253246" />
-                    <XAxis dataKey="date" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "#253246" }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
+                    <XAxis dataKey="date" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "var(--flat-raised-hover)" }} />
                     <YAxis
                       yAxisId="score"
                       tick={AXIS_TICK}
                       tickLine={false}
-                      axisLine={{ stroke: "#253246" }}
+                      axisLine={{ stroke: "var(--flat-raised-hover)" }}
                       width={remPx(4.81)}
                       tickFormatter={money}
                       domain={["auto", "auto"]}
@@ -190,7 +190,7 @@ export function DebugBuildingSpawnTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                       orientation="right"
                       tick={AXIS_TICK}
                       tickLine={false}
-                      axisLine={{ stroke: "#253246" }}
+                      axisLine={{ stroke: "var(--flat-raised-hover)" }}
                       width={remPx(2.78)}
                       allowDecimals={false}
                     />

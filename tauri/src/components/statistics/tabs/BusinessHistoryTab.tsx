@@ -17,6 +17,7 @@ import { useMasterData } from "../../../contexts/MasterDataContext";
 import { formatEpochDate } from "../../../utils/date";
 import { resolveIntlLocale } from "../../../utils/locale";
 import { formatCompactAmount } from "../../../utils/money";
+import { FlatTabs } from "../../common/FlatTabs";
 import "./BusinessHistoryTab.css";
 
 // --- Backend GET /api/v1/stats/business_history response types ---
@@ -47,9 +48,6 @@ type BusinessHistory = {
   opens: OpenItem[];
   closes: CloseItem[];
 };
-
-const COLOR_OPEN = "#10b981"; // Openings: green.
-const COLOR_CLOSE = "#ef4444"; // Closures: red.
 
 export function BusinessHistoryTab({ apiBaseUrl }: { apiBaseUrl: string }) {
   const { t, i18n } = useTranslation();
@@ -90,30 +88,14 @@ export function BusinessHistoryTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
   return (
     <div className="business-history-tab-container">
-      <nav className="business-history-sub-tabs">
-        <button
-          type="button"
-          className={`business-history-sub-tab-btn ${
-            activeSubTab === "open" ? "business-history-sub-tab-btn--active" : ""
-          }`}
-          style={{ borderBottomColor: activeSubTab === "open" ? COLOR_OPEN : "transparent" }}
-          onClick={() => setActiveSubTab("open")}
-        >
-          {t("statistics.businessHistory.subTabOpen")}
-          <span className="business-history-sub-tab-btn__count">({opens.length})</span>
-        </button>
-        <button
-          type="button"
-          className={`business-history-sub-tab-btn ${
-            activeSubTab === "close" ? "business-history-sub-tab-btn--active" : ""
-          }`}
-          style={{ borderBottomColor: activeSubTab === "close" ? COLOR_CLOSE : "transparent" }}
-          onClick={() => setActiveSubTab("close")}
-        >
-          {t("statistics.businessHistory.subTabClose")}
-          <span className="business-history-sub-tab-btn__count">({closes.length})</span>
-        </button>
-      </nav>
+      <FlatTabs
+        tabs={[
+          { id: "open", label: `${t("statistics.businessHistory.subTabOpen")} (${opens.length})` },
+          { id: "close", label: `${t("statistics.businessHistory.subTabClose")} (${closes.length})` },
+        ]}
+        active={activeSubTab}
+        onChange={setActiveSubTab}
+      />
 
       <div className="business-history-list">
         {activeSubTab === "open" &&
@@ -191,7 +173,7 @@ export function BusinessHistoryTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                     </td>
                     <td
                       className="business-history-table__cell--num"
-                      style={{ color: item.reserves < 0 ? COLOR_CLOSE : undefined }}
+                      style={{ color: item.reserves < 0 ? "var(--flat-danger)" : undefined }}
                     >
                       {formatCompactAmount(item.reserves, locale, true)}
                     </td>

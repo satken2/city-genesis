@@ -77,14 +77,12 @@ type EducationStats = {
 };
 
 // --- Color definitions ---
-const COLOR_LEVEL_HIGHER = "#3b82f6";     // Higher education: blue.
-const COLOR_LEVEL_ELEMENTARY = "#10b981"; // Primary education: green.
-const COLOR_LEVEL_UNEDUCATED = "#ef4444"; // Not completed: red.
+// Education levels are ordered, so they darken toward fewer years of schooling.
+const COLOR_LEVEL_HIGHER = "var(--flat-ramp-4)";
+const COLOR_LEVEL_ELEMENTARY = "var(--flat-ramp-3)";
+const COLOR_LEVEL_UNEDUCATED = "var(--flat-ramp-1)";
 
-const COLOR_RADAR_FILL = "#06b6d4";      // Radar fill: cyan.
-const COLOR_RADAR_STROKE = "#22d3ee";    // Radar outline: bright cyan.
-
-const COLOR_DIST_BAR = "#6366f1";        // Distribution chart bars: indigo.
+const COLOR_SINGLE = "var(--flat-series-1)";
 
 const getBinColor = (binStr: string) => {
   const parts = binStr.split("-");
@@ -100,13 +98,14 @@ const getBinColor = (binStr: string) => {
       return COLOR_LEVEL_ELEMENTARY;
     }
   }
-  return COLOR_DIST_BAR;
+  return COLOR_SINGLE;
 };
 
 const TOOLTIP_STYLE = {
-  background: "#1a2230",
-  border: "1px solid rgba(255,255,255,0.1)",
-  borderRadius: "4px",
+  background: "var(--flat-raised)",
+  border: "none",
+  borderRadius: 0,
+  boxShadow: "var(--flat-shadow)",
   fontSize: "1rem",
 };
 
@@ -313,6 +312,7 @@ export function EducationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                       innerRadius={35}
                       outerRadius={60}
                       paddingAngle={3}
+                      stroke="none"
                       dataKey="value"
                     >
                       {levelData.map((entry, index) => (
@@ -353,21 +353,21 @@ export function EducationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               <div className="edu-card__chart-container-radar">
                 <ResponsiveContainer width="100%" height="100%">
                   <RadarChart cx="50%" cy="50%" outerRadius="75%" data={skillRadarData}>
-                    <PolarGrid stroke="#374151" />
+                    <PolarGrid stroke="var(--flat-raised-hover)" />
                     <PolarAngleAxis
                       dataKey="subject"
-                      tick={{ fill: "#9ca3af", fontSize: "0.93rem" }}
+                      tick={{ fill: "var(--flat-text-label)", fontSize: "0.93rem" }}
                     />
                     <PolarRadiusAxis
                       angle={30}
                       domain={[0, 2.0]}
-                      tick={{ fill: "#6b7280", fontSize: "0.74rem" }}
+                      tick={{ fill: "var(--flat-text-muted)", fontSize: "0.74rem" }}
                     />
                     <Radar
                       name="Average Skill"
                       dataKey="value"
-                      stroke={COLOR_RADAR_STROKE}
-                      fill={COLOR_RADAR_FILL}
+                      stroke={COLOR_SINGLE}
+                      fill={COLOR_SINGLE}
                       fillOpacity={0.25}
                     />
                   </RadarChart>
@@ -405,7 +405,7 @@ export function EducationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                         width={remPx(5.56)}
                         dataKey="bin"
                         type="category"
-                        tick={{ fill: "#9ca3af", fontSize: "0.74rem" }}
+                        tick={{ fill: "var(--flat-text-label)", fontSize: "0.74rem" }}
                         axisLine={false}
                         tickLine={false}
                       />

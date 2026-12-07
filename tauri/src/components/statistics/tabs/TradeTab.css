@@ -5,14 +5,14 @@
   height: 100%;
   box-sizing: border-box;
   overflow-y: auto;
-  color: #e2e8f0;
+  color: var(--flat-text);
 }
 
 .trade-tab__title {
   margin: 0 0 12px 0;
   font-size: 1.46rem;
   font-weight: 700;
-  color: #e2e8f0;
+  color: var(--flat-text);
 }
 
 .trade-tab__grid {
@@ -43,7 +43,7 @@
   margin: 0 0 6px;
   font-size: 1.08rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
 }
 
 .trade-card__chart-container {
@@ -62,7 +62,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #5a6f86;
+  color: var(--flat-text-muted);
   font-size: 1rem;
 }
 
@@ -92,7 +92,7 @@
 
 .trade-bar-item__name {
   font-weight: 600;
-  color: #e2e8f0;
+  color: var(--flat-text);
 }
 
 .trade-bar-item__values {
@@ -105,18 +105,18 @@
 }
 
 .trade-bar-item__val-divider {
-  color: #5a6f86;
+  color: var(--flat-text-muted);
   margin: 0 4px;
 }
 
 .trade-bar-item__val-capacity {
-  color: #94a3b8;
+  color: var(--flat-text-label);
 }
 
 /* Track for overlaid horizontal bars */
 .trade-bar-track {
   height: 10px;
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--flat-sunken);
   position: relative;
   overflow: hidden;
 }
@@ -130,27 +130,27 @@
   transition: width 0.3s ease-out;
 }
 
-/* Export capacity (light green) */
+/* Export capacity (translucent, behind actual exports) */
 .trade-bar-fill--capacity-export {
-  background-color: rgba(16, 185, 129, 0.25);
+  background-color: color-mix(in srgb, var(--flat-series-1) 30%, transparent);
   z-index: 1;
 }
 
-/* Actual exports (dark green) */
+/* Actual exports */
 .trade-bar-fill--actual-export {
-  background-color: #10b981;
+  background-color: var(--flat-series-1);
   z-index: 2;
 }
 
-/* Import capacity (light red) */
+/* Import capacity (translucent, behind actual imports) */
 .trade-bar-fill--capacity-import {
-  background-color: rgba(239, 68, 68, 0.25);
+  background-color: color-mix(in srgb, var(--flat-series-2) 30%, transparent);
   z-index: 1;
 }
 
-/* Actual imports (dark red) */
+/* Actual imports */
 .trade-bar-fill--actual-import {
-  background-color: #ef4444;
+  background-color: var(--flat-series-2);
   z-index: 2;
 }
 
@@ -160,10 +160,10 @@
   display: grid;
   place-items: center;
   height: 200px;
-  color: #9db0c5;
+  color: var(--flat-text-label);
   font-size: 1rem;
 }
 
 .trade-tab__error {
-  color: #ff7171;
+  color: var(--flat-danger);
 }

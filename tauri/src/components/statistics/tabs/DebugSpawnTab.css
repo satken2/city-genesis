@@ -28,13 +28,13 @@
   margin: 0;
   font-size: 1.46rem;
   font-weight: 700;
-  color: #e2e8f0;
+  color: var(--flat-text);
 }
 
 .debug-spawn-tab__loading,
 .debug-spawn-tab__error {
   padding: 16px;
-  color: #8ba3bb;
+  color: var(--flat-text-label);
   font-size: 1rem;
 }
 
@@ -78,7 +78,7 @@
   margin: 0;
   font-size: 1.08rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -87,7 +87,7 @@
 
 .debug-spawn-card__meta {
   font-weight: 400;
-  color: #64748b;
+  color: var(--flat-text-muted);
   font-size: 0.93rem;
 }
 
@@ -123,7 +123,7 @@
 .debug-spawn-card__no-data {
   padding: 24px 0;
   text-align: center;
-  color: #5a6f86;
+  color: var(--flat-text-muted);
   font-size: 1rem;
 }
 
@@ -136,17 +136,17 @@
 .debug-spawn-control__label {
   font-size: 1rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: var(--flat-text-label);
   white-space: nowrap;
 }
 
 .debug-spawn-control__select {
   flex: 1;
   min-width: 0;
-  background: rgba(255, 255, 255, 0.05);
-  color: #e2e8f0;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
+  background: var(--flat-raised);
+  color: var(--flat-text);
+  border: 0;
+  border-radius: 0;
   font: inherit;
   font-size: 1rem;
   padding: 6px 10px;
@@ -154,15 +154,13 @@
 
 .debug-spawn-control__select:focus {
   outline: none;
-  border-color: rgba(78, 161, 255, 0.5);
+  box-shadow: inset 0 -2px 0 var(--flat-accent);
 }
 
 .debug-spawn-table-scroll {
   overflow-y: auto;
   max-height: 260px;
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  border-radius: 6px;
-  background: rgba(13, 20, 30, 0.5);
+  background: var(--flat-surface);
 }
 
 /* Expand the right-column table's scrolling area to fill the card's remaining height. */
@@ -176,23 +174,23 @@
   width: 100%;
   border-collapse: collapse;
   font-size: 1rem;
-  color: #c4d3e3;
+  color: var(--flat-text-body);
 }
 
 .debug-spawn-table th {
   position: sticky;
   top: 0;
-  background: #111827;
-  color: #8ba3bb;
+  background: var(--flat-raised);
+  color: var(--flat-text-label);
   text-align: start;
   padding: 5px 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--flat-raised-hover);
   font-weight: 600;
 }
 
 .debug-spawn-table td {
   padding: 3px 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--flat-raised);
 }
 
 .debug-spawn-table__num {
@@ -206,22 +204,22 @@
 }
 
 .debug-spawn-table--clickable tbody tr:hover td {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--flat-raised);
 }
 
 /* Highlight the Variant row currently shown (selected) in the chart. */
 .debug-spawn-table__row--selected td {
-  background: rgba(78, 161, 255, 0.12);
+  background: var(--flat-selected);
 }
 
 /* Highlight rows with positive scores (= viable construction) or recorded Spawns. */
 .debug-spawn-table__row--positive td {
-  color: #6ee7b7;
+  color: var(--flat-good);
 }
 
 /* Values exceeding an entry gate threshold (e.g. estimated initial capital > credit concentration limit) */
 .debug-spawn-table__num--over {
-  color: #f87171;
+  color: var(--flat-danger);
 }
 
 /*
@@ -233,7 +231,7 @@
   flex-wrap: wrap;
   gap: 4px 12px;
   font-size: 0.93rem;
-  color: #8ba3bb;
+  color: var(--flat-text-label);
 }
 
 /* Unit keeping each "label: value" pair together without a line break */
@@ -242,6 +240,6 @@
 }
 
 .debug-spawn-note__value {
-  color: #c4d3e3;
+  color: var(--flat-text-body);
   font-variant-numeric: tabular-nums;
 }

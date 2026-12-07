@@ -3,7 +3,6 @@
  *
  * Scope dropdown and current population at the top, with the lower area split into a left 75%
  * (three vertically stacked time series charts) and right 25% (population pyramid).
- * Matches the dark theme used by existing windows.
  */
 
 .pop-tab {
@@ -33,14 +32,14 @@
 .pop-tab__scope-label {
   font-size: 1rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: var(--flat-text-label);
 }
 
 .pop-tab__scope-select {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
-  color: #e2e8f0;
+  background: var(--flat-raised);
+  border: 0;
+  border-radius: 0;
+  color: var(--flat-text);
   font: inherit;
   font-size: 1rem;
   padding: 6px 10px;
@@ -50,7 +49,7 @@
 
 .pop-tab__scope-select:focus {
   outline: none;
-  border-color: rgba(78, 161, 255, 0.5);
+  box-shadow: inset 0 -2px 0 var(--flat-accent);
 }
 
 .pop-tab__current {
@@ -62,7 +61,7 @@
 .pop-tab__current-label {
   font-size: 1rem;
   font-weight: 600;
-  color: #7b8fa5;
+  color: var(--flat-text-label);
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
@@ -70,19 +69,19 @@
 .pop-tab__current-value {
   font-size: 2.08rem;
   font-weight: 700;
-  color: #e2e8f0;
+  color: var(--flat-text);
   font-variant-numeric: tabular-nums;
 }
 
 .pop-tab__current-unit {
   font-size: 1rem;
-  color: #5a6f86;
+  color: var(--flat-text-muted);
 }
 
 .pop-tab__current-immig {
   margin-inline-start: 8px;
   font-size: 1rem;
-  color: #f59e0b;
+  color: var(--flat-text-label);
   font-variant-numeric: tabular-nums;
 }
 
@@ -126,7 +125,7 @@
   margin: 0 0 2px;
   font-size: 1.08rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
 }
 
 .pop-chart__area {
@@ -138,7 +137,7 @@
   display: grid;
   place-items: center;
   height: 100%;
-  color: #5a6f86;
+  color: var(--flat-text-muted);
   font-size: 1rem;
 }
 
@@ -155,13 +154,12 @@
   align-items: center;
   gap: 4px;
   font-size: 1rem;
-  color: #94a3b8;
+  color: var(--flat-text-label);
 }
 
 .pop-pyramid__legend-item i {
   width: 10px;
   height: 10px;
-  border-radius: 2px;
   display: inline-block;
 }
 
@@ -169,7 +167,7 @@
   display: flex;
   justify-content: space-between;
   font-size: 1rem;
-  color: #7b8fa5;
+  color: var(--flat-text-label);
 }
 
 .pop-pyramid__area {
@@ -192,9 +190,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  border-radius: 6px;
-  background: rgba(13, 20, 30, 0.5);
+  background: var(--flat-surface);
 }
 
 .pop-zones__table {
@@ -207,17 +203,17 @@
 .pop-zones__table th,
 .pop-zones__table td {
   padding: 5px 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--flat-raised);
 }
 
 .pop-zones__table th {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: #111827;
-  color: #8ba3bb;
+  background: var(--flat-raised);
+  color: var(--flat-text-label);
   font-weight: 600;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--flat-raised-hover);
 }
 
 .pop-zones__table tbody tr:last-child td {
@@ -226,7 +222,7 @@
 
 .pop-zones__name {
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--flat-text);
 }
 
 .pop-zones__num {
@@ -237,7 +233,7 @@
 .pop-zones__empty {
   padding: 12px;
   text-align: center;
-  color: #64748b;
+  color: var(--flat-text-muted);
 }
 
 /* Day/night population ratio badge. Day-oriented = blue, night-oriented = green. */
@@ -246,22 +242,21 @@
   padding: 1px 6px;
   font-size: 1rem;
   font-weight: 700;
-  border-radius: 4px;
 }
 
 .pop-ratio--day {
-  background: rgba(34, 139, 230, 0.15);
-  color: #4dabf7;
+  background: var(--flat-raised);
+  color: var(--flat-accent);
 }
 
 .pop-ratio--night {
-  background: rgba(47, 158, 68, 0.15);
-  color: #69db7c;
+  background: var(--flat-raised);
+  color: var(--flat-good);
 }
 
 .pop-ratio--balanced {
-  background: rgba(255, 255, 255, 0.04);
-  color: #94a3b8;
+  background: var(--flat-raised);
+  color: var(--flat-text-label);
 }
 
 /* ========== Loading and errors ========== */
@@ -271,9 +266,9 @@
   display: grid;
   place-items: center;
   height: 200px;
-  color: #9db0c5;
+  color: var(--flat-text-label);
 }
 
 .pop-tab__error {
-  color: #ff7171;
+  color: var(--flat-danger);
 }

@@ -34,7 +34,7 @@
   margin: 0 0 6px 0;
   font-size: 1.08rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
 }
 
 .accidents-summary-grid {
@@ -51,18 +51,19 @@
 }
 
 .accidents-summary-item:hover .accidents-summary-item__label {
-  color: #cbd5e1;
+  color: var(--flat-text-body);
 }
 
 .accidents-summary-item__label {
   font-size: 1rem;
   font-weight: 600;
-  color: #7b8fa5;
+  color: var(--flat-text-label);
 }
 
 .accidents-summary-item__value {
   font-size: 2.08rem;
   font-weight: 700;
+  color: var(--flat-text);
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
@@ -82,34 +83,6 @@
   flex: 1;
   min-height: 0;
   gap: 10px;
-}
-
-/* Subtab navigation. The active underline color is set inline for each category (fire = rose / crime = cyan, etc.). */
-.accidents-sub-tabs {
-  display: flex;
-  gap: 2px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  flex: 0 0 auto;
-}
-
-.accidents-sub-tab-btn {
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
-  padding: 6px 12px;
-  color: #94a3b8;
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.accidents-sub-tab-btn:hover {
-  color: #e2e8f0;
-}
-
-.accidents-sub-tab-btn--active {
-  color: #fff;
 }
 
 .accidents-sub-tab-content {
@@ -154,7 +127,7 @@
   margin: 0 0 2px;
   font-size: 1.08rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
   flex: 0 0 auto;
 }
 
@@ -167,7 +140,7 @@
   display: grid;
   place-items: center;
   height: 100%;
-  color: #5a6f86;
+  color: var(--flat-text-muted);
   font-size: 1rem;
 }
 
@@ -183,7 +156,7 @@
   margin: 0;
   font-size: 1.08rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
   display: flex;
   align-items: baseline;
   gap: 6px;
@@ -193,16 +166,14 @@
 .accidents-list__count {
   font-size: 1rem;
   font-weight: 400;
-  color: #8ba3bb;
+  color: var(--flat-text-label);
 }
 
 .accidents-list__body {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  border-radius: 6px;
-  background: rgba(13, 20, 30, 0.5);
+  background: var(--flat-surface);
 }
 
 .accidents-list__empty {
@@ -211,7 +182,7 @@
   height: 100%;
   min-height: 60px;
   padding: 12px;
-  color: #64748b;
+  color: var(--flat-text-muted);
   font-size: 1rem;
 }
 
@@ -229,9 +200,9 @@
   text-align: start;
   padding: 5px 8px;
   font-weight: 600;
-  background: #111827;
-  color: #8ba3bb;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--flat-raised);
+  color: var(--flat-text-label);
+  border-bottom: 1px solid var(--flat-raised-hover);
 }
 
 .accidents-table th.accidents-table__th--num {
@@ -240,8 +211,8 @@
 
 .accidents-table td {
   padding: 5px 8px;
-  color: #e2e8f0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  color: var(--flat-text);
+  border-bottom: 1px solid var(--flat-raised);
   vertical-align: middle;
 }
 
@@ -257,20 +228,20 @@
 }
 
 .accidents-table__cell--muted {
-  color: #8ba3bb;
+  color: var(--flat-text-label);
 }
 
 .accidents-table__cell--num {
   text-align: end;
   font-variant-numeric: tabular-nums;
-  color: #ff9b9b; /* Warning color */
+  color: var(--flat-danger); /* Warning color */
 }
 
 .accidents-table .entity-link {
   background: none;
   border: none;
   padding: 0;
-  color: #4ea1ff;
+  color: var(--flat-accent);
   cursor: pointer;
   font: inherit;
   text-align: start;
@@ -283,7 +254,7 @@
 
 .accidents-table .entity-link:hover {
   text-decoration: underline;
-  color: #7cb9ff;
+  color: var(--flat-text);
 }
 
 /* Meter */
@@ -297,7 +268,7 @@
 .usage-meter__track {
   flex: 1;
   height: 6px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--flat-sunken);
   overflow: hidden;
 }
 
@@ -320,10 +291,10 @@
   display: grid;
   place-items: center;
   height: 200px;
-  color: #9db0c5;
+  color: var(--flat-text-label);
   font-size: 1rem;
 }
 
 .accidents-tab__error {
-  color: #ff7171;
+  color: var(--flat-danger);
 }

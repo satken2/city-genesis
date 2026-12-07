@@ -76,15 +76,15 @@ export type GdpBreakdown = {
   top_firms: TopFirm[];
 };
 
-// Fixed categorical order (validated for adjacent pairs on the dark surface); the flow reuses the same colors.
-const COLOR_PRIVATE = "#3987e5";
-const COLOR_BUILDING = "#d95926";
-const COLOR_PUBLIC = "#199e70";
-const COLOR_TAX = "#c98500";
-const COLOR_DEFICIT = "#e66767";
-const COLOR_INCOME = "#7b8ea6"; // Flow sinks that make up GDP (wages, surplus, taxes).
-const COLOR_INTERMEDIATE = "#4b5a6e"; // Flow sink outside GDP (materials).
-const COLOR_MAGNITUDE = "#5b7fa8"; // Single-hue bars for industries and Districts.
+// Breakdown items take the series colors in their display order; the flow reuses the same colors.
+const COLOR_PRIVATE = "var(--flat-series-1)";
+const COLOR_BUILDING = "var(--flat-series-2)";
+const COLOR_PUBLIC = "var(--flat-series-3)";
+const COLOR_TAX = "var(--flat-series-4)";
+const COLOR_DEFICIT = "var(--flat-series-5)";
+const COLOR_INCOME = "var(--flat-text-muted)"; // Flow sinks that make up GDP (wages, surplus, taxes).
+const COLOR_INTERMEDIATE = "color-mix(in srgb, var(--flat-text-muted) 50%, transparent)"; // Flow sink outside GDP (materials).
+const COLOR_MAGNITUDE = "var(--flat-series-1)"; // Single-hue bars for industries and Districts.
 
 type Formatters = {
   money: (value: number) => string;
@@ -308,8 +308,8 @@ function FlowCard({ b, fmt }: { b: GdpBreakdown; fmt: Formatters }) {
                   <g>
                     <rect x={props.x} y={props.y} width={props.width} height={Math.max(props.height, 1)} fill={node.color} rx={2} />
                     <text x={labelX} y={midY} textAnchor={anchor} fontSize="0.93rem">
-                      <tspan x={labelX} dy="-0.15em" fill="#cbd5e1">{node.name}</tspan>
-                      <tspan x={labelX} dy="1.15em" fill="#8ba3bb">{fmt.money(node.value)}</tspan>
+                      <tspan x={labelX} dy="-0.15em" fill="var(--flat-text-body)">{node.name}</tspan>
+                      <tspan x={labelX} dy="1.15em" fill="var(--flat-text-label)">{fmt.money(node.value)}</tspan>
                     </text>
                   </g>
                 );

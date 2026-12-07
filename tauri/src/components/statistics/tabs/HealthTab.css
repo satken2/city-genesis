@@ -34,14 +34,14 @@
 .health-tab__scope-label {
   font-size: 1rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: var(--flat-text-label);
 }
 
 .health-tab__scope-select {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
-  color: #e2e8f0;
+  background: var(--flat-raised);
+  border: 0;
+  border-radius: 0;
+  color: var(--flat-text);
   font: inherit;
   font-size: 1rem;
   padding: 6px 10px;
@@ -51,7 +51,7 @@
 
 .health-tab__scope-select:focus {
   outline: none;
-  border-color: rgba(78, 161, 255, 0.5);
+  box-shadow: inset 0 -2px 0 var(--flat-accent);
 }
 
 /* ========== Chart rows ========== */
@@ -84,14 +84,14 @@
   margin: 0 0 2px;
   font-size: 1.08rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
 }
 
 .health-chart__subtitle {
   margin-inline-start: 8px;
   font-size: 1rem;
   font-weight: 400;
-  color: #8ba3bb;
+  color: var(--flat-text-label);
 }
 
 .health-chart__area {
@@ -103,7 +103,7 @@
   display: grid;
   place-items: center;
   height: 100%;
-  color: #5a6f86;
+  color: var(--flat-text-muted);
   font-size: 1rem;
 }
 
@@ -114,10 +114,10 @@
   display: grid;
   place-items: center;
   height: 200px;
-  color: #9db0c5;
+  color: var(--flat-text-label);
   font-size: 1rem;
 }
 
 .health-tab__error {
-  color: #ff7171;
+  color: var(--flat-danger);
 }

@@ -51,18 +51,14 @@ type TourismStats = {
   attractions: Facility[];
 };
 
-const COLOR_COUNT = "#ec4899";
-const COLOR_CAPACITY = "#06b6d4";
-const COLOR_REVENUE = "#a78bfa";
-const COLOR_SATISFACTION = "#60a5fa";
-
 const CHART_MARGIN = { top: 12, right: 16, left: -10, bottom: 0 };
 const Y_AXIS_WIDTH_REM = 4.44; // Y-axis width (rem). Convert to px with useRemPx when rendering.
-const AXIS_TICK = { fontSize: "0.93rem", fill: "#8ba3bb" };
+const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--flat-text-label)" };
 const TOOLTIP_STYLE = {
-  background: "#1a2230",
-  border: "1px solid rgba(255,255,255,0.1)",
-  borderRadius: "4px",
+  background: "var(--flat-raised)",
+  border: "none",
+  borderRadius: 0,
+  boxShadow: "var(--flat-shadow)",
   fontSize: "1rem",
 };
 
@@ -110,13 +106,13 @@ export function TourismTab({ apiBaseUrl }: { apiBaseUrl: string }) {
       {hasHistory ? (
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={history} margin={CHART_MARGIN}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#253246" />
-            <XAxis dataKey="epoch" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "#253246" }} />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
+            <XAxis dataKey="epoch" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "var(--flat-raised-hover)" }} />
             <YAxis
               width={remPx(Y_AXIS_WIDTH_REM)}
               tick={AXIS_TICK}
               tickLine={false}
-              axisLine={{ stroke: "#253246" }}
+              axisLine={{ stroke: "var(--flat-raised-hover)" }}
               allowDecimals={false}
               tickFormatter={valueFormatter}
               {...yAxis}
@@ -162,8 +158,8 @@ export function TourismTab({ apiBaseUrl }: { apiBaseUrl: string }) {
             <h3 className="tourism-card__title">{t("statistics.tourism.chartCountHistory")}</h3>
             {renderHistoryChart(
               <>
-                <Line type="monotone" dataKey="tourist_count" name={t("statistics.tourism.seriesCount")} stroke={COLOR_COUNT} strokeWidth={2} dot={{ r: 2 }} />
-                <Line type="monotone" dataKey="tourist_capacity" name={t("statistics.tourism.seriesCapacity")} stroke={COLOR_CAPACITY} strokeWidth={2} strokeDasharray="5 3" dot={false} />
+                <Line type="monotone" dataKey="tourist_count" name={t("statistics.tourism.seriesCount")} stroke="var(--flat-series-1)" strokeWidth={2} dot={{ r: 2 }} />
+                <Line type="monotone" dataKey="tourist_capacity" name={t("statistics.tourism.seriesCapacity")} stroke="var(--flat-series-2)" strokeWidth={2} strokeDasharray="5 3" dot={false} />
               </>
             )}
           </div>
@@ -171,7 +167,7 @@ export function TourismTab({ apiBaseUrl }: { apiBaseUrl: string }) {
           <div className="tourism-card">
             <h3 className="tourism-card__title">{t("statistics.tourism.chartRevenueHistory")}</h3>
             {renderHistoryChart(
-              <Line type="monotone" dataKey="tourism_revenue" name={t("statistics.tourism.seriesRevenue")} stroke={COLOR_REVENUE} strokeWidth={2} dot={{ r: 2 }} />,
+              <Line type="monotone" dataKey="tourism_revenue" name={t("statistics.tourism.seriesRevenue")} stroke="var(--flat-series-1)" strokeWidth={2} dot={{ r: 2 }} />,
               (value) => formatExactAmount(value, locale),
             )}
           </div>
@@ -179,7 +175,7 @@ export function TourismTab({ apiBaseUrl }: { apiBaseUrl: string }) {
           <div className="tourism-card">
             <h3 className="tourism-card__title">{t("statistics.tourism.chartSatisfactionHistory")}</h3>
             {renderHistoryChart(
-              <Line type="monotone" dataKey="satisfaction" name={t("statistics.tourism.seriesSatisfaction")} stroke={COLOR_SATISFACTION} strokeWidth={2} dot={{ r: 2 }} />,
+              <Line type="monotone" dataKey="satisfaction" name={t("statistics.tourism.seriesSatisfaction")} stroke="var(--flat-series-1)" strokeWidth={2} dot={{ r: 2 }} />,
               pct,
               { domain: [0, 1], allowDecimals: true },
             )}

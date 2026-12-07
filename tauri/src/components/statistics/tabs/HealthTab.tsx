@@ -79,35 +79,26 @@ type HealthStats = {
   scopes: Scope[];
 };
 
-// --- Colors (modern colors suited to urban environments and welfare) ---
-const COLOR_LIFESPAN = "#3b82f6"; // Life expectancy: blue.
-const COLOR_NUTRITION = "#10b981"; // Sanitation: emerald green.
-const COLOR_HEALTHCARE = "#06b6d4"; // Healthcare: cyan.
-
-/**
- * Colors by cause in the death-age distribution.
- * Categorical palette verified for lightness range, saturation, CVD (color vision diversity)
- * separation, and contrast against a dark surface (#1e293b).
- * Stacking follows this array's order (adjacent pairs have been verified).
- */
+/** Causes in the death-age distribution. Stacking follows this array's order. */
 const DEATH_CAUSES = [
-  { key: "natural", labelKey: "statistics.deathCauseNatural", color: "#3b82f6" },
-  { key: "sanitation", labelKey: "statistics.deathCauseSanitation", color: "#d97706" },
-  { key: "orphan", labelKey: "statistics.deathCauseOrphan", color: "#8b5cf6" },
-  { key: "traffic", labelKey: "statistics.deathCauseTraffic", color: "#0891b2" },
-  { key: "collapse", labelKey: "statistics.deathCauseCollapse", color: "#dc2626" },
+  { key: "natural", labelKey: "statistics.deathCauseNatural", color: "var(--flat-series-1)" },
+  { key: "sanitation", labelKey: "statistics.deathCauseSanitation", color: "var(--flat-series-2)" },
+  { key: "orphan", labelKey: "statistics.deathCauseOrphan", color: "var(--flat-series-3)" },
+  { key: "traffic", labelKey: "statistics.deathCauseTraffic", color: "var(--flat-series-4)" },
+  { key: "collapse", labelKey: "statistics.deathCauseCollapse", color: "var(--flat-series-5)" },
 ] as const;
 
-/** Dividers between stacked segments. Match the chart surface's background color. */
-const STACK_STROKE = "#1e293b";
+/** Dividers between stacked segments. Match the window surface. */
+const STACK_STROKE = "var(--flat-surface)";
 
 const CHART_MARGIN = { top: 10, right: 15, left: 5, bottom: 5 };
 const Y_AXIS_WIDTH_REM = 3.7; // Y-axis width (rem). Convert to px with useRemPx when rendering.
-const AXIS_TICK = { fontSize: "0.83rem", fill: "#8ba3bb" };
+const AXIS_TICK = { fontSize: "0.83rem", fill: "var(--flat-text-label)" };
 const TOOLTIP_STYLE = {
-  background: "#1a2230",
-  border: "1px solid rgba(255,255,255,0.1)",
-  borderRadius: "4px",
+  background: "var(--flat-raised)",
+  border: "none",
+  borderRadius: 0,
+  boxShadow: "var(--flat-shadow)",
   fontSize: "1rem",
 };
 
@@ -189,7 +180,7 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
             {hasHistory ? (
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={scope.history} margin={CHART_MARGIN}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
                   <XAxis dataKey="epoch" tick={AXIS_TICK} tickLine={false} />
                   <YAxis
                     width={remPx(Y_AXIS_WIDTH_REM)}
@@ -200,7 +191,7 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                   />
                   <Tooltip
                     contentStyle={TOOLTIP_STYLE}
-                    labelStyle={{ color: "#fff" }}
+                    labelStyle={{ color: "var(--flat-text)" }}
                     formatter={(value: any) => {
                       if (value === null || value === undefined) return ["-", t("statistics.averageLifespan")];
                       return [`${value} ${t("statistics.yearsOldUnit")}`, t("statistics.averageLifespan")];
@@ -209,9 +200,9 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                   <Line
                     type="monotone"
                     dataKey="avg_death_age"
-                    stroke={COLOR_LIFESPAN}
+                    stroke="var(--flat-series-1)"
                     strokeWidth={2}
-                    dot={{ r: 3, fill: COLOR_LIFESPAN, strokeWidth: 0 }}
+                    dot={{ r: 3, fill: "var(--flat-series-1)", strokeWidth: 0 }}
                     activeDot={{ r: 5 }}
                     connectNulls={true}
                   />
@@ -253,7 +244,7 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                   barCategoryGap={1}
                   margin={{ top: 0, right: 15, left: 0, bottom: 0 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" horizontal={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" horizontal={false} />
                   <XAxis
                     type="number"
                     tick={AXIS_TICK}
@@ -265,13 +256,13 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                     type="category"
                     dataKey="band"
                     width={remPx(3.7)}
-                    tick={{ fontSize: "0.74rem", fill: "#8ba3bb" }}
+                    tick={{ fontSize: "0.74rem", fill: "var(--flat-text-label)" }}
                     tickLine={false}
                     interval={0}
                   />
                   <Tooltip
                     contentStyle={TOOLTIP_STYLE}
-                    labelStyle={{ color: "#fff" }}
+                    labelStyle={{ color: "var(--flat-text)" }}
                     formatter={(value: any, name: any) => {
                       const cause = DEATH_CAUSES.find((c) => c.key === name);
                       return [
@@ -318,7 +309,7 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                 barCategoryGap={0}
                 margin={{ top: 5, right: 15, left: 15, bottom: 5 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
                 <XAxis
                   type="number"
                   tick={AXIS_TICK}
@@ -329,16 +320,16 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                   type="category"
                   dataKey="bin"
                   width={remPx(5.56)}
-                  tick={{ fontSize: "0.74rem", fill: "#8ba3bb" }}
+                  tick={{ fontSize: "0.74rem", fill: "var(--flat-text-label)" }}
                   tickLine={false}
                   interval={0}
                 />
                 <Tooltip
                   contentStyle={TOOLTIP_STYLE}
-                  labelStyle={{ color: "#fff" }}
+                  labelStyle={{ color: "var(--flat-text)" }}
                   formatter={(value: any) => [`${value} ${t("statistics.householdsUnit")}`, t("statistics.sanitationSatisfaction")]}
                 />
-                <Bar dataKey="count" fill={COLOR_NUTRITION} />
+                <Bar dataKey="count" fill="var(--flat-series-1)" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -355,7 +346,7 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                 barCategoryGap={0}
                 margin={{ top: 5, right: 15, left: 15, bottom: 5 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
                 <XAxis
                   type="number"
                   tick={AXIS_TICK}
@@ -366,16 +357,16 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                   type="category"
                   dataKey="bin"
                   width={remPx(5.56)}
-                  tick={{ fontSize: "0.74rem", fill: "#8ba3bb" }}
+                  tick={{ fontSize: "0.74rem", fill: "var(--flat-text-label)" }}
                   tickLine={false}
                   interval={0}
                 />
                 <Tooltip
                   contentStyle={TOOLTIP_STYLE}
-                  labelStyle={{ color: "#fff" }}
+                  labelStyle={{ color: "var(--flat-text)" }}
                   formatter={(value: any) => [`${value} ${t("statistics.householdsUnit")}`, t("statistics.healthcareSatisfaction")]}
                 />
-                <Bar dataKey="count" fill={COLOR_HEALTHCARE} />
+                <Bar dataKey="count" fill="var(--flat-series-1)" />
               </BarChart>
             </ResponsiveContainer>
           </div>

@@ -11,7 +11,7 @@
   height: 100%;
   box-sizing: border-box;
   overflow: hidden;
-  color: #e2e8f0;
+  color: var(--flat-text);
 }
 
 /* Shared title */
@@ -19,7 +19,7 @@
   margin: 0 0 2px;
   font-size: 1.08rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
 }
 
 /* --------------------------------------------------------------------------
@@ -58,10 +58,10 @@
 .commute-distribution__scope {
   min-width: 0;
   max-width: 60%;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
-  color: #e2e8f0;
+  background: var(--flat-raised);
+  border: 0;
+  border-radius: 0;
+  color: var(--flat-text);
   font: inherit;
   font-size: 1rem;
   padding: 6px 10px;
@@ -70,7 +70,7 @@
 
 .commute-distribution__scope:focus {
   outline: none;
-  border-color: rgba(78, 161, 255, 0.5);
+  box-shadow: inset 0 -2px 0 var(--flat-accent);
 }
 
 .commute-distribution__chart {
@@ -100,27 +100,27 @@
   align-items: baseline;
   gap: 6px;
   font-size: 1rem;
-  color: #8ba3bb;
+  color: var(--flat-text-label);
 }
 
 .commute-car__metric b {
   font-size: 1.48rem;
   font-weight: 700;
-  color: #4dabf7;
+  color: var(--flat-text);
   font-variant-numeric: tabular-nums;
 }
 
 /* The desired rate supplements ownership, so use color and size to establish their hierarchy. */
 .commute-car__metric--sub b {
   font-size: 1rem;
-  color: #94a3b8;
+  color: var(--flat-text-label);
 }
 
 .commute-car__note {
   margin: 0 0 8px;
   font-size: 0.93rem;
   line-height: 1.4;
-  color: #64748b;
+  color: var(--flat-text-muted);
 }
 
 .commute-car__map {
@@ -139,9 +139,9 @@
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  background: rgba(15, 20, 32, 0.75);
+  background: var(--flat-surface);
   font-size: 0.93rem;
-  color: #93a9c0;
+  color: var(--flat-text-label);
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
@@ -155,9 +155,9 @@
   position: absolute;
   inset: auto 8px 8px;
   padding: 4px 10px;
-  background: rgba(15, 20, 32, 0.75);
+  background: var(--flat-surface);
   font-size: 1rem;
-  color: #93a9c0;
+  color: var(--flat-text-label);
   text-align: center;
   pointer-events: none;
 }
@@ -179,36 +179,8 @@
   overflow: hidden;
 }
 
-/* "Total", "Work/school", and "Shopping" subtabs. The active underline uses the Sankey origin color (set inline). */
-.commute-flow__tabs {
-  display: flex;
-  gap: 2px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  flex: 0 0 auto;
-  margin-bottom: 6px;
-}
-
-.commute-flow__tab {
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
-  padding: 6px 12px;
-  color: #94a3b8;
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.commute-flow__tab:hover {
-  color: #e2e8f0;
-}
-
-.commute-flow__tab--active {
-  color: #fff;
-}
-
 .commute-flow__chart {
+  margin-top: 6px;
   flex: 1;
   width: 100%;
   min-height: 0;
@@ -222,7 +194,7 @@
   width: 100%;
   height: 100%;
   font-size: 1rem;
-  color: #5a6f86;
+  color: var(--flat-text-muted);
   text-align: center;
 }
 
@@ -230,21 +202,20 @@
    Shared tooltips (Recharts)
    -------------------------------------------------------------------------- */
 .commute-tooltip {
-  background: #1a2230;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
+  background: var(--flat-raised);
+  box-shadow: var(--flat-shadow);
   padding: 8px 12px;
   font-size: 1rem;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
   pointer-events: none;
 }
 
 /* Bar chart tooltip */
 .commute-tooltip__time {
   font-weight: 700;
-  color: #f1f5f9;
+  color: var(--flat-text);
   margin-bottom: 6px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--flat-raised-hover);
   padding-bottom: 4px;
 }
 
@@ -257,25 +228,25 @@
 
 .commute-tooltip__divider {
   height: 1px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--flat-raised-hover);
   margin: 6px 0 4px 0;
 }
 
 .commute-tooltip__total {
   font-weight: bold;
-  color: #f1f5f9;
+  color: var(--flat-text);
   margin-top: 2px;
 }
 
 /* Sankey tooltip */
 .commute-tooltip__route {
   font-weight: bold;
-  color: #f1f5f9;
+  color: var(--flat-text);
   margin-bottom: 4px;
 }
 
 .commute-tooltip__val {
-  color: #4ade80;
+  color: var(--flat-good);
 }
 
 /* --------------------------------------------------------------------------
@@ -287,9 +258,9 @@
   place-items: center;
   height: 200px;
   font-size: 1rem;
-  color: #9db0c5;
+  color: var(--flat-text-label);
 }
 
 .commute-tab__error {
-  color: #ff7171;
+  color: var(--flat-danger);
 }

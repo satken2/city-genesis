@@ -8,7 +8,7 @@
   gap: 12px;
   height: 100%;
   width: 100%;
-  color: #e2e8f0;
+  color: var(--flat-text);
   box-sizing: border-box;
 }
 
@@ -57,7 +57,7 @@
   margin: 0 0 6px;
   font-size: 1.08rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
 }
 
 /* ── ① KPI summary ── */
@@ -76,7 +76,7 @@
 .emp-kpi-card__label {
   font-size: 1rem;
   font-weight: 600;
-  color: #7b8fa5;
+  color: var(--flat-text-label);
 }
 
 .emp-kpi-card__value {
@@ -88,7 +88,7 @@
 
 .emp-kpi-card__sub {
   font-size: 1rem;
-  color: #5a6f86;
+  color: var(--flat-text-muted);
   line-height: 1.2;
 }
 
@@ -101,7 +101,7 @@
 
 .emp-unemployed-label {
   font-size: 1rem;
-  color: #7b8fa5;
+  color: var(--flat-text-label);
 }
 
 .emp-unemployed-value {
@@ -124,7 +124,7 @@
   align-items: center;
   justify-content: center;
   height: 100%;
-  color: #5a6f86;
+  color: var(--flat-text-muted);
   font-size: 1rem;
 }
 
@@ -144,7 +144,7 @@
 .emp-skill-row__label {
   width: 36px;
   font-size: 1rem;
-  color: #94a3b8;
+  color: var(--flat-text-label);
   font-weight: 600;
   flex-shrink: 0;
   text-align: end;
@@ -157,7 +157,7 @@
 
 .emp-skill-bar-bg {
   height: 10px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--flat-sunken);
   overflow: hidden;
   position: relative;
 }
@@ -187,7 +187,7 @@
 .emp-skill-row__nums {
   width: 60px;
   font-size: 1rem;
-  color: #475569;
+  color: var(--flat-text-muted);
   text-align: end;
   flex-shrink: 0;
 }
@@ -197,9 +197,7 @@
   flex: 1;
   overflow-y: auto;
   min-height: 0;
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  border-radius: 6px;
-  background: rgba(13, 20, 30, 0.5);
+  background: var(--flat-surface);
 }
 
 .emp-industry-table {
@@ -211,15 +209,15 @@
 .emp-industry-table__th {
   position: sticky;
   top: 0;
-  background: #111827;
-  color: #8ba3bb;
+  background: var(--flat-raised);
+  color: var(--flat-text-label);
   font-size: 1rem;
   font-weight: 600;
   padding: 5px 8px;
   text-align: start;
   white-space: nowrap;
   z-index: 1;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--flat-raised-hover);
 }
 
 .emp-industry-table__th--name {
@@ -232,12 +230,12 @@
 }
 
 .emp-industry-table__row {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--flat-raised);
   transition: background 0.15s;
 }
 
 .emp-industry-table__row:hover {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--flat-raised);
 }
 
 .emp-industry-table__td {
@@ -252,7 +250,7 @@
 }
 
 .emp-industry-table__name {
-  color: #e2e8f0;
+  color: var(--flat-text);
   font-weight: 500;
   font-size: 1rem;
   white-space: nowrap;
@@ -263,13 +261,13 @@
 }
 
 .emp-industry-table__quota {
-  color: #475569;
+  color: var(--flat-text-muted);
   font-size: 1rem;
 }
 
 .emp-industry-table__td--num {
   text-align: end;
-  color: #94a3b8;
+  color: var(--flat-text-label);
   white-space: nowrap;
 }
 
@@ -280,7 +278,7 @@
 
 .emp-industry-bar-bg {
   height: 8px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--flat-sunken);
   overflow: hidden;
   position: relative;
   margin-bottom: 2px;
@@ -298,7 +296,7 @@
 
 .emp-industry-table__empty {
   text-align: center;
-  color: #475569;
+  color: var(--flat-text-muted);
   padding: 20px;
   font-size: 1rem;
 }
@@ -309,10 +307,10 @@
   display: grid;
   place-items: center;
   height: 200px;
-  color: #9db0c5;
+  color: var(--flat-text-label);
   font-size: 1rem;
 }
 
 .stats-tab-error {
-  color: #ff7171;
+  color: var(--flat-danger);
 }

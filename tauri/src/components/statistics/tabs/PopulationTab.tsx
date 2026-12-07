@@ -11,8 +11,8 @@
  *   (with an Immigrant breakdown).
  * - Bottom left (75%): three vertically stacked time series charts sharing the horizontal scale.
  *     1. Population history (stacked area chart of nationals + Immigrants).
- *     2. Births + Immigrant arrivals (stacked dark green + light green bars).
- *     3. Deaths + departures (stacked dark red + light red bars).
+ *     2. Births + Immigrant arrivals (stacked bars).
+ *     3. Deaths.
  * - Bottom right (25%): population pyramid (men/women on opposite sides, nationals/Immigrants
  *   distinguished by color), with day/night population by District below it
  *   (from GET /api/v1/stats/commute).
@@ -84,26 +84,19 @@ type PopulationStats = {
 };
 
 // --- Colors (consistent colors for nationals/Immigrants across all charts) ---
-const COLOR_NATIONAL = "#4a9eff"; // Nationals: blue.
-const COLOR_IMMIGRANT = "#f59e0b"; // Immigrants: orange.
-const COLOR_BIRTH = "#2f9e44"; // Births: dark green.
-const COLOR_INFLOW = "#8ce99a"; // Arrivals: light green.
-const COLOR_DEATH = "#c92a2a"; // Deaths: dark red.
-
-// Population pyramid colors (hue by gender, shade by national/Immigrant status).
-const COLOR_M_NATIONAL = "#228be6";   // Men, nationals: blue.
-const COLOR_M_IMMIGRANT = "#74c0fc";  // Men, Immigrants: light blue.
-const COLOR_F_NATIONAL = "#e64980";   // Women, nationals: pink.
-const COLOR_F_IMMIGRANT = "#faa2c1";  // Women, Immigrants: pale pink.
+// Births add nationals and arrivals add Immigrants, so they share those colors. The pyramid separates men and women by side.
+const COLOR_NATIONAL = "var(--flat-series-1)";
+const COLOR_IMMIGRANT = "var(--flat-series-2)";
 
 // Shared settings for consistent horizontal scales across charts.
 const CHART_MARGIN = { top: 6, right: 10, left: 0, bottom: 0 };
 const Y_AXIS_WIDTH_REM = 4.07; // Y-axis width (rem). Convert to px with useRemPx when rendering.
-const AXIS_TICK = { fontSize: "0.83rem", fill: "#8ba3bb" };
+const AXIS_TICK = { fontSize: "0.83rem", fill: "var(--flat-text-label)" };
 const TOOLTIP_STYLE = {
-  background: "#1a2230",
-  border: "1px solid rgba(255,255,255,0.1)",
-  borderRadius: "4px",
+  background: "var(--flat-raised)",
+  border: "none",
+  borderRadius: 0,
+  boxShadow: "var(--flat-shadow)",
   fontSize: "1rem",
 };
 
@@ -281,10 +274,10 @@ export function PopulationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               {hasHistory ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={scope.history} margin={CHART_MARGIN}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
                     <XAxis dataKey="epoch" tick={AXIS_TICK} tickLine={false} />
                     <YAxis width={remPx(Y_AXIS_WIDTH_REM)} tick={AXIS_TICK} tickLine={false} />
-                    <Tooltip contentStyle={TOOLTIP_STYLE} labelStyle={{ color: "#fff" }} />
+                    <Tooltip contentStyle={TOOLTIP_STYLE} labelStyle={{ color: "var(--flat-text)" }} />
                     <Area
                       type="monotone"
                       dataKey="national"
@@ -318,21 +311,21 @@ export function PopulationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               {hasHistory ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={scope.history} margin={CHART_MARGIN}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
                     <XAxis dataKey="epoch" tick={AXIS_TICK} tickLine={false} />
                     <YAxis width={remPx(Y_AXIS_WIDTH_REM)} tick={AXIS_TICK} tickLine={false} />
-                    <Tooltip contentStyle={TOOLTIP_STYLE} labelStyle={{ color: "#fff" }} />
+                    <Tooltip contentStyle={TOOLTIP_STYLE} labelStyle={{ color: "var(--flat-text)" }} />
                     <Bar
                       dataKey="births"
                       name={t("statistics.births")}
                       stackId="g"
-                      fill={COLOR_BIRTH}
+                      fill={COLOR_NATIONAL}
                     />
                     <Bar
                       dataKey="immigrations"
                       name={t("statistics.immigrations")}
                       stackId="g"
-                      fill={COLOR_INFLOW}
+                      fill={COLOR_IMMIGRANT}
                       radius={[2, 2, 0, 0]}
                     />
                   </BarChart>
@@ -350,15 +343,15 @@ export function PopulationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               {hasHistory ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={scope.history} margin={CHART_MARGIN}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
                     <XAxis dataKey="epoch" tick={AXIS_TICK} tickLine={false} />
                     <YAxis width={remPx(Y_AXIS_WIDTH_REM)} tick={AXIS_TICK} tickLine={false} />
-                    <Tooltip contentStyle={TOOLTIP_STYLE} labelStyle={{ color: "#fff" }} />
+                    <Tooltip contentStyle={TOOLTIP_STYLE} labelStyle={{ color: "var(--flat-text)" }} />
                     <Bar
                       dataKey="deaths"
                       name={t("statistics.deaths")}
                       stackId="r"
-                      fill={COLOR_DEATH}
+                      fill="var(--flat-series-1)"
                     />
 
                   </BarChart>
@@ -376,20 +369,12 @@ export function PopulationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
           {/* Legend: hue by gender, shade by national/Immigrant status */}
           <div className="pop-pyramid__legend">
             <span className="pop-pyramid__legend-item">
-              <i style={{ background: COLOR_M_NATIONAL }} />
-              {t("statistics.male")}({t("statistics.nationals")})
+              <i style={{ background: COLOR_NATIONAL }} />
+              {t("statistics.nationals")}
             </span>
             <span className="pop-pyramid__legend-item">
-              <i style={{ background: COLOR_M_IMMIGRANT }} />
-              {t("statistics.male")}({t("statistics.immigrants")})
-            </span>
-            <span className="pop-pyramid__legend-item">
-              <i style={{ background: COLOR_F_NATIONAL }} />
-              {t("statistics.female")}({t("statistics.nationals")})
-            </span>
-            <span className="pop-pyramid__legend-item">
-              <i style={{ background: COLOR_F_IMMIGRANT }} />
-              {t("statistics.female")}({t("statistics.immigrants")})
+              <i style={{ background: COLOR_IMMIGRANT }} />
+              {t("statistics.immigrants")}
             </span>
           </div>
           <div className="pop-pyramid__sides" dir="ltr">
@@ -405,7 +390,7 @@ export function PopulationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                   stackOffset="sign"
                   margin={{ top: 4, right: 6, left: 6, bottom: 4 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
                   <XAxis
                     type="number"
                     tick={AXIS_TICK}
@@ -416,19 +401,19 @@ export function PopulationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                     type="category"
                     dataKey="band"
                     width={remPx(3.33)}
-                    tick={{ fontSize: "0.74rem", fill: "#8ba3bb" }}
+                    tick={{ fontSize: "0.74rem", fill: "var(--flat-text-label)" }}
                     tickLine={false}
                     interval={0}
                   />
                   <Tooltip
                     contentStyle={TOOLTIP_STYLE}
-                    labelStyle={{ color: "#fff" }}
+                    labelStyle={{ color: "var(--flat-text)" }}
                     formatter={(value: any, name: any) => [Math.abs(Number(value)), name]}
                   />
-                  <Bar dataKey="m_national" name={`${t("statistics.male")}(${t("statistics.nationals")})`} stackId="stack" fill={COLOR_M_NATIONAL} />
-                  <Bar dataKey="m_immigrant" name={`${t("statistics.male")}(${t("statistics.immigrants")})`} stackId="stack" fill={COLOR_M_IMMIGRANT} />
-                  <Bar dataKey="f_national" name={`${t("statistics.female")}(${t("statistics.nationals")})`} stackId="stack" fill={COLOR_F_NATIONAL} />
-                  <Bar dataKey="f_immigrant" name={`${t("statistics.female")}(${t("statistics.immigrants")})`} stackId="stack" fill={COLOR_F_IMMIGRANT} />
+                  <Bar dataKey="m_national" name={`${t("statistics.male")}(${t("statistics.nationals")})`} stackId="stack" fill={COLOR_NATIONAL} />
+                  <Bar dataKey="m_immigrant" name={`${t("statistics.male")}(${t("statistics.immigrants")})`} stackId="stack" fill={COLOR_IMMIGRANT} />
+                  <Bar dataKey="f_national" name={`${t("statistics.female")}(${t("statistics.nationals")})`} stackId="stack" fill={COLOR_NATIONAL} />
+                  <Bar dataKey="f_immigrant" name={`${t("statistics.female")}(${t("statistics.immigrants")})`} stackId="stack" fill={COLOR_IMMIGRANT} />
                 </BarChart>
               </ResponsiveContainer>
             ) : (

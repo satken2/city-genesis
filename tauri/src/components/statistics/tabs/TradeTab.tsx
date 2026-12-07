@@ -41,15 +41,16 @@ type TradeStats = {
   export_capacities: TradeProductCapacity[];
 };
 
-const COLOR_EXPORT = "#10b981";        // Exports: emerald green.
-const COLOR_IMPORT = "#ef4444";        // Imports: rose red.
+const COLOR_EXPORT = "var(--flat-series-1)";
+const COLOR_IMPORT = "var(--flat-series-2)";
 
 const CHART_MARGIN = { top: 12, right: 16, left: 4, bottom: 0 };
-const AXIS_TICK = { fontSize: "0.93rem", fill: "#8ba3bb" };
+const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--flat-text-label)" };
 const TOOLTIP_STYLE = {
-  background: "#1a2230",
-  border: "1px solid rgba(255,255,255,0.1)",
-  borderRadius: "4px",
+  background: "var(--flat-raised)",
+  border: "none",
+  borderRadius: 0,
+  boxShadow: "var(--flat-shadow)",
   fontSize: "1rem",
 };
 
@@ -125,27 +126,27 @@ export function TradeTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               {hasHistory ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={history} margin={CHART_MARGIN}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#253246" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
                     <XAxis
                       dataKey="epoch"
                       tick={AXIS_TICK}
                       tickLine={false}
-                      axisLine={{ stroke: "#253246" }}
+                      axisLine={{ stroke: "var(--flat-raised-hover)" }}
                     />
                     <YAxis
                       tickFormatter={formatMoneyTick}
                       width="auto"
                       tick={AXIS_TICK}
                       tickLine={false}
-                      axisLine={{ stroke: "#253246" }}
+                      axisLine={{ stroke: "var(--flat-raised-hover)" }}
                     />
                     <Tooltip
                       formatter={(value) => money(Number(value))}
                       contentStyle={TOOLTIP_STYLE}
                       labelFormatter={(label) => `Epoch ${label}`}
-                      cursor={{ fill: "rgba(255,255,255,0.05)" }}
+                      cursor={{ fill: "var(--flat-raised)" }}
                     />
-                    <ReferenceLine y={0} stroke="#8ba3bb" />
+                    <ReferenceLine y={0} stroke="var(--flat-text-label)" />
                     <Bar
                       dataKey="trade_balance"
                       name={t("statistics.tradeBalance")}
@@ -176,19 +177,19 @@ export function TradeTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               {hasHistory ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={history} margin={CHART_MARGIN}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#253246" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
                     <XAxis
                       dataKey="epoch"
                       tick={AXIS_TICK}
                       tickLine={false}
-                      axisLine={{ stroke: "#253246" }}
+                      axisLine={{ stroke: "var(--flat-raised-hover)" }}
                     />
                     <YAxis
                       tickFormatter={formatMoneyTick}
                       width="auto"
                       tick={AXIS_TICK}
                       tickLine={false}
-                      axisLine={{ stroke: "#253246" }}
+                      axisLine={{ stroke: "var(--flat-raised-hover)" }}
                     />
                     <Tooltip
                       formatter={(value) => money(Number(value))}
@@ -239,7 +240,7 @@ export function TradeTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                       <div className="trade-bar-item__header">
                         <span className="trade-bar-item__name">{master?.products[item.product_id]?.display_name ?? item.product_name}</span>
                         <span className="trade-bar-item__values">
-                          <span className="trade-bar-item__val-actual" style={{ color: COLOR_EXPORT }}>
+                          <span className="trade-bar-item__val-actual">
                             {item.amount.toLocaleString(undefined, { maximumFractionDigits: 1 })}
                           </span>
                           <span className="trade-bar-item__val-divider">/</span>
@@ -288,7 +289,7 @@ export function TradeTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                       <div className="trade-bar-item__header">
                         <span className="trade-bar-item__name">{master?.products[item.product_id]?.display_name ?? item.product_name}</span>
                         <span className="trade-bar-item__values">
-                          <span className="trade-bar-item__val-actual" style={{ color: COLOR_IMPORT }}>
+                          <span className="trade-bar-item__val-actual">
                             {item.amount.toLocaleString(undefined, { maximumFractionDigits: 1 })}
                           </span>
                           <span className="trade-bar-item__val-divider">/</span>

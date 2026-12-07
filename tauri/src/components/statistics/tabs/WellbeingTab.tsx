@@ -120,7 +120,7 @@ type CompositionPart = {
   id: string;
   /** Key for the value read from history. */
   source: string;
-  /** Key for the color in SERIES_COLORS, also matched against the metric selection. */
+  /** Series key in VIEW_KEYS. Decides the color and is matched against the metric selection. */
   series: string;
   /** Display-name i18n key. Defaults to series (specified only for bands whose values differ from the original metric). */
   labelKey?: string;
@@ -154,37 +154,20 @@ const VIEW_COMPOSITION: Partial<Record<View, CompositionPart[]>> = {
   ],
 };
 
-// Share the four axis colors between lines and metric buttons.
-const AXIS_COLORS: Record<(typeof AXES)[number], string> = {
-  wealth: "#f59e0b",
-  leisure: "#38bdf8",
-  health: "#10b981",
-  comfort: "#a78bfa",
-};
-
-/** Series colors. Match KPI values, lines, and metric buttons to make their correspondence clear. */
-const SERIES_COLORS: Record<string, string> = {
-  satis_wealth: AXIS_COLORS.wealth,
-  satis_leisure: AXIS_COLORS.leisure,
-  satis_health: AXIS_COLORS.health,
-  satis_comfort: AXIS_COLORS.comfort,
-  leisure_hours: "#f59e0b",
-  work_hours: "#f87171",
-  satis_residential: "#f59e0b",
-  quiet: "#38bdf8",
-  sunlight: "#10b981",
-  safety: "#f87171",
-  nature: "#84cc16",
-  satisfaction: "#e2e8f0",
-};
+/** Series colors follow the view's VIEW_KEYS order. The overall metric drawn over them uses the text color. */
+function seriesColor(view: View, key: string): string {
+  const index = VIEW_KEYS[view].indexOf(key);
+  return index < 0 ? "var(--flat-text)" : `var(--flat-series-${index + 1})`;
+}
 
 const CHART_MARGIN = { top: 8, right: 12, left: 0, bottom: 0 };
 const Y_AXIS_WIDTH_REM = 3.7; // Y-axis width (rem). Convert to px with useRemPx when rendering.
-const AXIS_TICK = { fontSize: "0.93rem", fill: "#8ba3bb" };
+const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--flat-text-label)" };
 const TOOLTIP_STYLE = {
-  background: "#1a2230",
-  border: "1px solid rgba(255,255,255,0.1)",
-  borderRadius: "4px",
+  background: "var(--flat-raised)",
+  border: "none",
+  borderRadius: 0,
+  boxShadow: "var(--flat-shadow)",
   fontSize: "1rem",
 };
 
@@ -229,17 +212,15 @@ function KpiCard({
   label,
   value,
   unit,
-  color,
 }: {
   label: string;
   value: number | null;
   unit: string;
-  color: string;
 }) {
   return (
     <div className="wellbeing-kpi-card">
       <div className="wellbeing-kpi-card__label">{label}</div>
-      <div className="wellbeing-kpi-card__value" style={{ color }}>
+      <div className="wellbeing-kpi-card__value">
         {value == null ? "—" : value.toFixed(1)}
         <span className="wellbeing-kpi-card__unit">{unit}</span>
       </div>
@@ -327,11 +308,6 @@ function WellbeingSidePanel({
               className={["wellbeing-seg__btn", active && "wellbeing-seg__btn--active"]
                 .filter(Boolean)
                 .join(" ")}
-              style={
-                active
-                  ? { background: SERIES_COLORS[key], borderColor: SERIES_COLORS[key] }
-                  : undefined
-              }
               onClick={() => onSelectIndicator(key)}
             >
               {t(`wellbeing.${key}`)}
@@ -343,7 +319,7 @@ function WellbeingSidePanel({
       <section className="wellbeing-card wellbeing-detail">
         <h3 className="wellbeing-card__title">{t(`wellbeing.${indicator}`)}</h3>
         <p className="wellbeing-card__note">{t(`wellbeing.desc_${indicator}`)}</p>
-        <div className="wellbeing-detail__value" style={{ color: SERIES_COLORS[indicator] }}>
+        <div className="wellbeing-detail__value">
           {format(toDisplayValue(indicator, current[indicator]))}
           <span className="wellbeing-detail__unit">{unit}</span>
         </div>
@@ -505,14 +481,12 @@ export function WellbeingTab({ apiBaseUrl, view }: { apiBaseUrl: string; view: V
               label={t(`wellbeing.${key}`)}
               value={toDisplayValue(key, current[key])}
               unit={unitOf(key)}
-              color={SERIES_COLORS[key]}
             />
           ))}
           <KpiCard
             label={t(`wellbeing.${total}`)}
             value={toDisplayValue(total, current[total])}
             unit={unitOf(total)}
-            color={SERIES_COLORS[total]}
           />
         </div>
       )}
@@ -527,7 +501,7 @@ export function WellbeingTab({ apiBaseUrl, view }: { apiBaseUrl: string; view: V
             <div className="wellbeing-chart">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData} margin={CHART_MARGIN}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
                   <XAxis dataKey="label" tick={AXIS_TICK} tickLine={false} minTickGap={40} />
                   <YAxis
                     yAxisId="score"
@@ -548,7 +522,7 @@ export function WellbeingTab({ apiBaseUrl, view }: { apiBaseUrl: string; view: V
                   )}
                   <Tooltip
                     contentStyle={TOOLTIP_STYLE}
-                    labelStyle={{ color: "#fff" }}
+                    labelStyle={{ color: "var(--flat-text)" }}
                     formatter={(value: any, name: any, item: any) => [
                       `${Number(value).toFixed(1)} ${unitOf(String(item?.dataKey ?? ""))}`,
                       name,
@@ -561,7 +535,7 @@ export function WellbeingTab({ apiBaseUrl, view }: { apiBaseUrl: string; view: V
                       yAxisId={isHoursKey(key) ? "hours" : "score"}
                       dataKey={key}
                       name={t(`wellbeing.${key}`)}
-                      stroke={SERIES_COLORS[key]}
+                      stroke={seriesColor(view, key)}
                       dot={showDots}
                       isAnimationActive={false}
                       {...lineStyle(key)}
@@ -580,7 +554,7 @@ export function WellbeingTab({ apiBaseUrl, view }: { apiBaseUrl: string; view: V
               <div className="wellbeing-chart">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={compositionData} margin={CHART_MARGIN}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
                     <XAxis dataKey="label" tick={AXIS_TICK} tickLine={false} minTickGap={40} />
                     <YAxis
                       width={remPx(Y_AXIS_WIDTH_REM)}
@@ -590,7 +564,7 @@ export function WellbeingTab({ apiBaseUrl, view }: { apiBaseUrl: string; view: V
                     />
                     <Tooltip
                       contentStyle={TOOLTIP_STYLE}
-                      labelStyle={{ color: "#fff" }}
+                      labelStyle={{ color: "var(--flat-text)" }}
                       formatter={(value: any, name: any) => [
                         `${Number(value).toFixed(1)} ${t("wellbeing.points")}`,
                         name,
@@ -603,8 +577,8 @@ export function WellbeingTab({ apiBaseUrl, view }: { apiBaseUrl: string; view: V
                         name={t(`wellbeing.${part.labelKey ?? part.series}`)}
                         stackId="contribution"
                         type="monotone"
-                        stroke={SERIES_COLORS[part.series]}
-                        fill={SERIES_COLORS[part.series]}
+                        stroke={seriesColor(view, part.series)}
+                        fill={seriesColor(view, part.series)}
                         fillOpacity={areaOpacity(part.series)}
                         dot={showDots}
                         isAnimationActive={false}
