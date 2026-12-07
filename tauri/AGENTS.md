@@ -2,7 +2,7 @@
 
 Unity に重ねて表示する Tauri・React・TypeScript のUI。React は各ウィンドウの内容、Rust はウィンドウとプロセスの管理を担当する。Tauri はストアの起動対象で、コアと Unity を子プロセスとして起動・監視する。画面は `src/components/`、共通処理は `src/hooks/`・`src/utils/`、翻訳は `src/i18n/` に置く。
 
-`web/` はブラウザ版のページ。同じ `src/` を各ウィンドウの iframe で動かし、Rust の役割は Web シェル(`web/shell/`)が受け持つ。Tauri の API は Web ビルドだけ `web/tauri-shim/` に差し替わる。同じ `web/` を Tauri の単一フルスクリーンウィンドウに収める構成(`--features web-shell`・`src-tauri/tauri.web.conf.json`・`npm run build:web:tauri`)もあり、Tauri 内蔵時だけのネイティブ呼び出しは `web/shell/nativeHost.ts` に閉じる。開発用の地図ページ(`web/debug-map/`。Unity の代わりに2D地図を置く)は、コアが配る開発用ビルド(`npm run build:web:core`)にだけ入り、製品のビルドには含めない。
+`web/` はブラウザ版のページ。同じ `src/` を各ウィンドウの iframe で動かし、Rust の役割は Web シェル(`web/shell/`)が受け持つ。Tauri の API は Web ビルドだけ `web/tauri-shim/` に差し替わる。開発用の地図ページ(`web/debug-map/`。Unity の代わりに2D地図を置く)は、コアが配る開発用ビルド(`npm run build:web:core`)にだけ入り、製品のビルドには含めない。
 
 ## 共通ルール
 

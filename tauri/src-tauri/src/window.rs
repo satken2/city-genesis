@@ -28,6 +28,55 @@ pub const HUD_WINDOW_LABELS: [&str; 6] = [
     LABEL_EPOCH_RESULT_CARD,
 ];
 
+/// On macOS every window over Unity is a non-activating panel (NSPanel). Clicking an ordinary window
+/// activates Tauri and brings back the menu bar and Dock that Unity hides; a non-activating panel still
+/// takes keyboard input while Unity stays the active app.
+#[cfg(target_os = "macos")]
+mod panel {
+    use tauri::plugin::TauriPlugin;
+    use tauri::{Manager, Wry};
+    use tauri_nspanel::{tauri_panel, StyleMask, WebviewWindowExt};
+
+    tauri_panel! {
+        panel!(UiPanel {
+            config: {
+                can_become_key_window: true,
+                can_become_main_window: false,
+                is_floating_panel: true,
+                hides_on_deactivate: false
+            }
+        })
+    }
+
+    /// The webview-ready hook runs on the main thread before the show() that follows window creation,
+    /// so windows are panels from their first appearance.
+    pub fn plugin() -> TauriPlugin<Wry> {
+        tauri::plugin::Builder::new("genesis-panel")
+            .on_webview_ready(|webview| {
+                let Some(window) = webview.app_handle().get_webview_window(webview.label()) else { return };
+                let result = window.to_panel::<UiPanel>().map_err(|e| e.to_string()).and_then(|panel| {
+                    panel.add_style_mask(StyleMask::empty().nonactivating_panel().into()).map_err(|e| format!("{e:?}"))
+                });
+                if let Err(error) = result {
+                    log::error!("[window] failed to convert {} to a panel: {error}", webview.label());
+                }
+            })
+            .build()
+    }
+}
+
+#[cfg(target_os = "macos")]
+pub use panel::plugin as panel_plugin;
+
+/// Bring a window forward and give it keyboard input. On macOS set_focus() also activates Tauri and sends
+/// Unity behind; show() makes the non-activating panel key without activating the app.
+pub fn focus_window<R: Runtime>(window: &WebviewWindow<R>) {
+    #[cfg(target_os = "macos")]
+    let _ = window.show();
+    #[cfg(not(target_os = "macos"))]
+    let _ = window.set_focus();
+}
+
 /// Spacing between HUD panels, screen edges, and other windows.
 pub const HUD_MARGIN: f64 = 8.0;
 
@@ -490,22 +539,38 @@ pub fn reassert_topmost(app: &AppHandle) {
 /// visibility state, normal opening/closing continues while cloaked; restoring reveals
 /// only windows currently open (windows created after cloaking are excluded). Do not use
 /// show() even for restoration, since activation would steal keyboard input from Unity.
-#[cfg(target_os = "windows")]
+/// macOS has no cloaking; setting the alpha to 0 hides a window and also lets clicks pass through it.
 pub fn set_ui_cloaked(app: &AppHandle, cloaked: bool) {
-    use windows_sys::Win32::Graphics::Dwm::{DwmSetWindowAttribute, DWMWA_CLOAK};
+    #[cfg(target_os = "windows")]
+    {
+        use windows_sys::Win32::Graphics::Dwm::{DwmSetWindowAttribute, DWMWA_CLOAK};
 
-    let value: i32 = cloaked.into();
-    for win in app.webview_windows().values() {
-        if let Ok(hwnd) = win.hwnd() {
-            unsafe {
-                DwmSetWindowAttribute(
-                    hwnd.0 as *mut core::ffi::c_void,
-                    DWMWA_CLOAK as u32,
-                    &value as *const i32 as *const core::ffi::c_void,
-                    std::mem::size_of::<i32>() as u32,
-                );
+        let value: i32 = cloaked.into();
+        for win in app.webview_windows().values() {
+            if let Ok(hwnd) = win.hwnd() {
+                unsafe {
+                    DwmSetWindowAttribute(
+                        hwnd.0 as *mut core::ffi::c_void,
+                        DWMWA_CLOAK as u32,
+                        &value as *const i32 as *const core::ffi::c_void,
+                        std::mem::size_of::<i32>() as u32,
+                    );
+                }
             }
         }
+    }
+    #[cfg(target_os = "macos")]
+    {
+        use tauri_nspanel::ManagerExt;
+
+        let handle = app.clone();
+        let _ = app.run_on_main_thread(move || {
+            for label in handle.webview_windows().keys() {
+                if let Ok(panel) = handle.get_webview_panel(label) {
+                    panel.set_alpha_value(if cloaked { 0.0 } else { 1.0 });
+                }
+            }
+        });
     }
     if !cloaked {
         reassert_topmost(app);
@@ -964,7 +1029,7 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
                 }
             }
             window.show().map_err(|err| err.to_string())?;
-            let _ = window.set_focus();
+            focus_window(&window);
             if let Some(context) = state.lock().to_context(&label) {
                 window
                     .emit_to(label.as_str(), "window-context-updated", context)
@@ -1020,7 +1085,7 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
             let _ = window.set_resizable(definition.resizable);
             place_popup(&window, placement, definition.maximized);
             window.show().map_err(|err| err.to_string())?;
-            let _ = window.set_focus();
+            focus_window(&window);
             if let Some(context) = state.lock().to_context(&label) {
                 window
                     .emit_to(label.as_str(), "window-context-updated", context)
@@ -1066,7 +1131,7 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
         let _ = window.maximize();
     }
     window.show().map_err(|err| err.to_string())?;
-    let _ = window.set_focus();
+    focus_window(&window);
 
     Ok(())
 }
@@ -1448,6 +1513,11 @@ fn make_instance_key(window_type: &str, entity: Option<&EntityRef>) -> String {
 }
 
 pub fn on_window_destroyed(app: &AppHandle, state: &SharedState, label: &str) {
+    #[cfg(target_os = "macos")]
+    {
+        use tauri_nspanel::ManagerExt;
+        app.remove_webview_panel(label);
+    }
     // Skip unmanaged windows: main, HUD panels, topmenu, notification, hintbar, tutorial,
     // parameter-setup, and tips. notification/hintbar/tutorial are dedicated windows
     // outside open_windows; removing them would emit an incorrect popup-count-changed event.
@@ -1528,7 +1598,7 @@ pub fn open_parameter_setup_window(
     }
 
     if let Some(window) = app.get_webview_window("parameter-setup") {
-        let _ = window.set_focus();
+        focus_window(&window);
         return Ok(());
     }
 

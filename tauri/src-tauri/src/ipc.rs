@@ -1,21 +1,14 @@
-use crate::messages::{EntityRef, Envelope, UiActionPayload};
-#[cfg(target_os = "windows")]
-use crate::messages::OpenWindowPayload;
+use crate::messages::{EntityRef, Envelope, OpenWindowPayload, UiActionPayload};
 use crate::state::SharedState;
-#[cfg(target_os = "windows")]
 use crate::window;
-use serde_json::Value;
-#[cfg(target_os = "windows")]
-use serde_json::json;
+use serde_json::{json, Value};
 use std::sync::atomic::{AtomicU64, Ordering};
 #[cfg(target_os = "windows")]
 use std::sync::atomic::AtomicBool;
 #[cfg(target_os = "windows")]
 use std::sync::Arc;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
-use tauri::AppHandle;
-#[cfg(target_os = "windows")]
-use tauri::{Emitter, Manager};
+use tauri::{AppHandle, Emitter, Manager};
 #[cfg(target_os = "windows")]
 use windows_sys::Win32::Foundation::*;
 #[cfg(target_os = "windows")]
@@ -28,7 +21,7 @@ static NEXT_ID: AtomicU64 = AtomicU64::new(1);
 // Shared memory size. Must match CAPACITY in Unity's Assets/Scripts/IPC/IpcTransport.cs. CreateOrOpen
 // uses the size of the first process to start; a mismatch can make the other side read out of bounds. 8
 // KB is insufficient for messages containing hundreds of polygons, such as bulk parcel creation previews.
-#[cfg(target_os = "windows")]
+// The socket used outside Windows keeps the same limit for one message and for messages waiting for Unity.
 const CAPACITY: usize = 1024 * 1024;
 #[cfg(target_os = "windows")]
 const HEADER_SIZE: usize = 8;
@@ -53,9 +46,11 @@ pub(crate) struct MmfChannel {
     inner: Arc<MmfChannelInner>,
 }
 
+/// Sending side of the channel to Unity held in shared state.
+#[cfg(target_os = "windows")]
+pub(crate) type IpcWriter = MmfChannel;
 #[cfg(not(target_os = "windows"))]
-#[derive(Clone)]
-pub(crate) struct MmfChannel;
+pub(crate) type IpcWriter = socket::SocketWriter;
 
 #[cfg(target_os = "windows")]
 impl MmfChannel {
@@ -280,6 +275,151 @@ fn to_wide(s: &str) -> Vec<u16> {
 }
 
 // ============================================================================
+// Socket — loopback TCP outside Windows
+// ============================================================================
+
+/// Unity connects here when no `--ipc-port` was passed (a Unity Editor started separately). Must match
+/// DEFAULT_PORT in Unity's Assets/Scripts/IPC/SocketIpcTransport.cs.
+#[cfg(not(target_os = "windows"))]
+pub(crate) const DEFAULT_PORT: u16 = 45710;
+
+/// Unity's named Mutex and Event do not work across processes outside Windows, so the MMF is replaced by a
+/// loopback socket. Each message is a little-endian u32 length followed by the Envelope JSON.
+#[cfg(not(target_os = "windows"))]
+pub(crate) mod socket {
+    use super::{dispatch_message, on_graphic_disconnected, CAPACITY};
+    use crate::state::SharedState;
+    use std::collections::VecDeque;
+    use std::io::{ErrorKind, Read, Write};
+    use std::net::{TcpListener, TcpStream};
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::{Arc, Mutex};
+    use std::time::Duration;
+    use tauri::AppHandle;
+
+    /// Like the MMF, messages sent while Unity is not connected wait (up to CAPACITY) and go out in order
+    /// when it connects.
+    #[derive(Clone, Default)]
+    pub(crate) struct SocketWriter {
+        inner: Arc<Mutex<WriterInner>>,
+    }
+
+    #[derive(Default)]
+    struct WriterInner {
+        stream: Option<TcpStream>,
+        pending: VecDeque<Vec<u8>>,
+        pending_bytes: usize,
+    }
+
+    impl SocketWriter {
+        pub(crate) fn write_message(&self, data: &[u8]) -> Result<(), String> {
+            if data.len() > CAPACITY {
+                return Err(format!("Message too large: {} bytes", data.len()));
+            }
+            let mut frame = Vec::with_capacity(4 + data.len());
+            frame.extend_from_slice(&(data.len() as u32).to_le_bytes());
+            frame.extend_from_slice(data);
+
+            let mut inner = self.inner.lock().map_err(|e| e.to_string())?;
+            if let Some(stream) = inner.stream.as_mut() {
+                if stream.write_all(&frame).is_ok() {
+                    return Ok(());
+                }
+                inner.stream = None;
+            }
+            if inner.pending_bytes + frame.len() > CAPACITY {
+                return Err("IPC buffer full".to_string());
+            }
+            inner.pending_bytes += frame.len();
+            inner.pending.push_back(frame);
+            Ok(())
+        }
+
+        fn attach(&self, mut stream: TcpStream) {
+            let Ok(mut inner) = self.inner.lock() else { return };
+            while let Some(frame) = inner.pending.pop_front() {
+                inner.pending_bytes -= frame.len();
+                if stream.write_all(&frame).is_err() {
+                    return;
+                }
+            }
+            inner.stream = Some(stream);
+        }
+
+        fn detach(&self) {
+            if let Ok(mut inner) = self.inner.lock() {
+                inner.stream = None;
+            }
+        }
+    }
+
+    /// Serve one Unity at a time, as the MMF has one reader per direction. A Unity that disconnects (crash or
+    /// restart) leaves the windows alone, as on Windows; they close only when Tauri shuts down.
+    pub(crate) fn run_reader_loop(
+        listener: TcpListener,
+        writer: SocketWriter,
+        app: AppHandle,
+        state: SharedState,
+        shutdown: Arc<AtomicBool>,
+    ) {
+        let _ = listener.set_nonblocking(true);
+        let mut was_connected = false;
+        while !shutdown.load(Ordering::Relaxed) {
+            let stream = match listener.accept() {
+                Ok((stream, _)) => stream,
+                Err(_) => {
+                    std::thread::sleep(Duration::from_millis(200));
+                    continue;
+                }
+            };
+            // macOS hands accepted sockets the listener's non-blocking mode.
+            let _ = stream.set_nonblocking(false);
+            let _ = stream.set_nodelay(true);
+            let Ok(read_stream) = stream.try_clone() else { continue };
+            writer.attach(stream);
+            was_connected |= read_connection(read_stream, &app, &state, &shutdown);
+            writer.detach();
+        }
+        if was_connected {
+            on_graphic_disconnected(&app, &state);
+        }
+    }
+
+    /// Read messages until Unity disconnects or Tauri shuts down. Returns whether any message arrived.
+    fn read_connection(mut stream: TcpStream, app: &AppHandle, state: &SharedState, shutdown: &AtomicBool) -> bool {
+        let _ = stream.set_read_timeout(Some(Duration::from_millis(500)));
+        let mut received = false;
+        let mut buffer: Vec<u8> = Vec::new();
+        let mut chunk = vec![0u8; 64 * 1024];
+        while !shutdown.load(Ordering::Relaxed) {
+            match stream.read(&mut chunk) {
+                Ok(0) => break,
+                Ok(n) => buffer.extend_from_slice(&chunk[..n]),
+                Err(e) if matches!(e.kind(), ErrorKind::WouldBlock | ErrorKind::TimedOut | ErrorKind::Interrupted) => {
+                    continue
+                }
+                Err(_) => break,
+            }
+            while buffer.len() >= 4 {
+                let length = u32::from_le_bytes([buffer[0], buffer[1], buffer[2], buffer[3]]) as usize;
+                if length > CAPACITY {
+                    // The length is corrupt; drop the connection and let Unity reconnect.
+                    return received;
+                }
+                if buffer.len() < 4 + length {
+                    break;
+                }
+                let data = buffer[4..4 + length].to_vec();
+                buffer.drain(..4 + length);
+                received = true;
+                dispatch_message(app, state, data);
+            }
+        }
+        received
+    }
+}
+
+// ============================================================================
 // Public API
 // ============================================================================
 
@@ -339,9 +479,24 @@ pub fn start_ipc(app: AppHandle, state: SharedState) {
     }
     #[cfg(not(target_os = "windows"))]
     {
-        let _ = app;
-        let _ = state;
-        log::warn!("IPC is not supported on this platform. Ignoring start_ipc.");
+        let port = state.lock().processes.ipc_port();
+        let listener = match std::net::TcpListener::bind(("127.0.0.1", port)) {
+            Ok(listener) => listener,
+            Err(e) => {
+                log::error!("[ipc] failed to listen on 127.0.0.1:{port}: {e}");
+                return;
+            }
+        };
+        let writer = socket::SocketWriter::default();
+        state.lock().writer_channel = Some(writer.clone());
+
+        let ready = make_envelope("tauri", "parent", "system:ready", crate::version::definition());
+        let _ = send_to_parent(&state, ready);
+
+        let shutdown = state.lock().shutdown.clone();
+        std::thread::spawn(move || {
+            socket::run_reader_loop(listener, writer, app, state, shutdown);
+        });
     }
 }
 
@@ -353,24 +508,15 @@ pub fn send_to_parent(state: &SharedState, envelope: Envelope) -> Result<(), Str
             return Err(error.clone());
         }
     }
-    #[cfg(target_os = "windows")]
-    {
-        let json = serde_json::to_string(&envelope).map_err(|e| e.to_string())?;
-        let data = json.as_bytes();
+    let json = serde_json::to_string(&envelope).map_err(|e| e.to_string())?;
+    let data = json.as_bytes();
 
-        let writer = {
-            let guard = state.lock();
-            guard.writer_channel.as_ref().cloned().ok_or("IPC not initialized")?
-        };
+    let writer = {
+        let guard = state.lock();
+        guard.writer_channel.as_ref().cloned().ok_or("IPC not initialized")?
+    };
 
-        writer.write_message(data)
-    }
-    #[cfg(not(target_os = "windows"))]
-    {
-        let _ = state;
-        log::debug!("send_to_parent ignored on non-Windows: {:?}", envelope.event);
-        Ok(())
-    }
+    writer.write_message(data)
 }
 
 /// Send a UI action (such as a mode change or session operation) to Unity.
@@ -437,17 +583,7 @@ fn run_reader_loop(
             match reader.read_message() {
                 Some(data) => {
                     was_connected = true;
-
-                    let json_str = match String::from_utf8(data) {
-                        Ok(s) => s,
-                        Err(_) => continue,
-                    };
-
-                    if let Ok(envelope) = serde_json::from_str::<Envelope>(&json_str) {
-                        // 状態通知(clock:state 等)や接続通知の順序逆転を防ぐため受信順で処理する。
-                        // ウィンドウ生成だけは受信ループを塞がないよう別タスクで走らせる。
-                        let _ = handle_incoming_message(&app, &state, envelope);
-                    }
+                    dispatch_message(&app, &state, data);
                 }
                 None => break,
             }
@@ -459,11 +595,19 @@ fn run_reader_loop(
     }
 }
 
+/// 状態通知(clock:state 等)や接続通知の順序逆転を防ぐため受信順で処理する。
+/// ウィンドウ生成だけは受信ループを塞がないよう別タスクで走らせる。
+fn dispatch_message(app: &AppHandle, state: &SharedState, data: Vec<u8>) {
+    let Ok(json_str) = String::from_utf8(data) else { return };
+    if let Ok(envelope) = serde_json::from_str::<Envelope>(&json_str) {
+        let _ = handle_incoming_message(app, state, envelope);
+    }
+}
+
 // ============================================================================
 // Connection state management
 // ============================================================================
 
-#[cfg(target_os = "windows")]
 fn on_graphic_disconnected(app: &AppHandle, state: &SharedState) {
     let labels: Vec<String> = {
         let guard = state.lock();
@@ -479,7 +623,6 @@ fn on_graphic_disconnected(app: &AppHandle, state: &SharedState) {
 // ============================================================================
 
 /// Handle a message received from Unity.
-#[cfg(target_os = "windows")]
 pub fn handle_incoming_message(
     app: &AppHandle,
     state: &SharedState,

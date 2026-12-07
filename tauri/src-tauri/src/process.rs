@@ -14,7 +14,7 @@ use std::process::{Child, Command, ExitStatus, Stdio};
 use std::time::{Duration, Instant};
 use tauri::{AppHandle, Manager};
 
-/// インストール先から見た、配布版コアとグラフィックの実行ファイルの相対パス。
+/// インストール先から見た、配布版コアとグラフィックの実行ファイルの相対パス。macOS のグラフィックはこの名前の `.app`。
 const CORE_EXE: &str = "Core/genesis";
 const GRAPHIC_EXE: &str = "Graphics/Realcity";
 /// コアを起動しない構成の接続先。手動で起動したコアの開発用接続先と揃える。
@@ -44,10 +44,14 @@ pub struct Launch {
     graphic: Option<PathBuf>,
     /// Environment variables for the core supplied by store integration (launched App ID, DLC, and Workshop folders).
     pub core_env: Vec<(&'static str, OsString)>,
+    /// Loopback port for the Unity IPC socket. A free port passed to graphics launched here; the default port
+    /// that a Unity Editor started separately connects to otherwise.
+    #[cfg(not(target_os = "windows"))]
+    ipc_port: u16,
 }
 
 /// Return `.../Contents` when the executable lives inside a macOS `.app/Contents/MacOS` directory.
-pub(crate) fn macos_bundle_contents_dir(exe_dir: &Path) -> Option<&Path> {
+fn macos_bundle_contents_dir(exe_dir: &Path) -> Option<&Path> {
     if exe_dir.file_name().and_then(|n| n.to_str()) != Some("MacOS") {
         return None;
     }
@@ -55,18 +59,38 @@ pub(crate) fn macos_bundle_contents_dir(exe_dir: &Path) -> Option<&Path> {
     (contents.file_name().and_then(|n| n.to_str()) == Some("Contents")).then_some(contents)
 }
 
-/// Resolve the bundled core executable. Inside a macOS `.app` bundle, prefer `Contents/Helpers/Core/genesis`
-/// to comply with Apple's bundle structure rules before falling back to `<exe dir>/Core/genesis`.
+/// Directories searched for the bundled children. Inside a macOS `.app` bundle, Apple's bundle structure rules
+/// put them under `Contents/Helpers/`, which comes first; otherwise they sit next to this executable.
+fn child_dirs(install_dir: &Path) -> Vec<PathBuf> {
+    let mut dirs: Vec<PathBuf> = macos_bundle_contents_dir(install_dir).map(|c| c.join("Helpers")).into_iter().collect();
+    dirs.push(install_dir.to_path_buf());
+    dirs
+}
+
 fn resolve_core_exe(install_dir: &Path) -> Option<PathBuf> {
-    let file_name = format!("genesis{}", std::env::consts::EXE_SUFFIX);
-    if let Some(contents) = macos_bundle_contents_dir(install_dir) {
-        let bundled = contents.join("Helpers").join("Core").join(&file_name);
-        if bundled.is_file() {
-            return Some(bundled);
-        }
-    }
-    let adjacent = install_dir.join(format!("{CORE_EXE}{}", std::env::consts::EXE_SUFFIX));
-    adjacent.is_file().then_some(adjacent)
+    child_dirs(install_dir)
+        .into_iter()
+        .map(|dir| dir.join(format!("{CORE_EXE}{}", std::env::consts::EXE_SUFFIX)))
+        .find(|path| path.is_file())
+}
+
+fn resolve_graphic_exe(install_dir: &Path) -> Option<PathBuf> {
+    child_dirs(install_dir).into_iter().find_map(|dir| graphic_exe_in(&dir))
+}
+
+/// The Unity player inside `Realcity.app/Contents/MacOS/`. Unity names that executable, so take the file there.
+#[cfg(target_os = "macos")]
+fn graphic_exe_in(dir: &Path) -> Option<PathBuf> {
+    std::fs::read_dir(dir.join(format!("{GRAPHIC_EXE}.app/Contents/MacOS")))
+        .ok()?
+        .filter_map(Result::ok)
+        .map(|entry| entry.path())
+        .find(|path| path.is_file())
+}
+
+#[cfg(not(target_os = "macos"))]
+fn graphic_exe_in(dir: &Path) -> Option<PathBuf> {
+    Some(dir.join(format!("{GRAPHIC_EXE}{}", std::env::consts::EXE_SUFFIX))).filter(|path| path.is_file())
 }
 
 impl Launch {
@@ -75,21 +99,26 @@ impl Launch {
             .ok()
             .and_then(|exe| exe.parent().map(Path::to_path_buf))
             .unwrap_or_default();
-        let existing = |name: &str| {
-            Some(install_dir.join(format!("{name}{}", std::env::consts::EXE_SUFFIX))).filter(|path| path.is_file())
-        };
         let core = resolve_core_exe(&install_dir).map(|exe| (exe, free_port()));
         let api_base_url = match &core {
             Some((_, port)) => format!("http://127.0.0.1:{port}"),
             None => std::env::var("GENESIS_UI_API_BASE_URL").unwrap_or_else(|_| EXTERNAL_CORE_URL.into()),
         };
         let ui_only = cfg!(all(debug_assertions, dev)) && std::env::args().any(|arg| arg == "--ui-only");
-        let graphic = if ui_only || cfg!(feature = "web-shell") {
+        let graphic = if ui_only {
             None
         } else {
-            existing(GRAPHIC_EXE)
+            resolve_graphic_exe(&install_dir)
         };
-        Self { api_base_url, ui_only, core, graphic, core_env: Vec::new() }
+        Self {
+            api_base_url,
+            ui_only,
+            core,
+            #[cfg(not(target_os = "windows"))]
+            ipc_port: if graphic.is_some() { free_port() } else { crate::ipc::DEFAULT_PORT },
+            graphic,
+            core_env: Vec::new(),
+        }
     }
 }
 
@@ -97,7 +126,15 @@ impl Launch {
 impl Launch {
     /// Launch configuration that only connects to the specified endpoint without starting children (for tests).
     pub fn connect_only(api_base_url: String) -> Self {
-        Self { api_base_url, ui_only: true, core: None, graphic: None, core_env: Vec::new() }
+        Self {
+            api_base_url,
+            ui_only: true,
+            core: None,
+            graphic: None,
+            core_env: Vec::new(),
+            #[cfg(not(target_os = "windows"))]
+            ipc_port: crate::ipc::DEFAULT_PORT,
+        }
     }
 }
 
@@ -139,18 +176,27 @@ impl Processes {
         matches!(child.try_wait(), Ok(None)).then(|| child.id())
     }
 
+    #[cfg(not(target_os = "windows"))]
+    pub fn ipc_port(&self) -> u16 {
+        self.launch.ipc_port
+    }
+
     fn spawn_graphic(&mut self, api_base_url: &str) -> Result<(), String> {
         let Some(exe) = self.launch.graphic.clone() else { return Ok(()) };
         log::info!("[process] グラフィックを起動します: {}", exe.display());
-        let child = Command::new(&exe)
-            .args(["--api-base-url", &format!("{}/api/v1", api_base_url.trim_end_matches('/'))])
+        let mut command = Command::new(&exe);
+        command.args(["--api-base-url", &format!("{}/api/v1", api_base_url.trim_end_matches('/'))]);
+        #[cfg(not(target_os = "windows"))]
+        command.args(["--ipc-port", &self.launch.ipc_port.to_string()]);
+        let child = command
             .current_dir(exe.parent().unwrap_or(Path::new(".")))
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null())
             .spawn()
             .map_err(|e| format!("グラフィックを起動できません: {e}"))?;
-        // Graphics holds no state, so it can be terminated along with Tauri if Tauri is forcibly stopped.
+        // Graphics holds no state, so it can be terminated along with Tauri if Tauri is forcibly stopped. Outside
+        // Windows there is no Job Object; Unity quits by itself when its IPC socket to Tauri closes.
         #[cfg(target_os = "windows")]
         if let Some(job) = &self.job {
             job.assign(&child);
@@ -341,7 +387,6 @@ pub fn request_app_exit(app: &AppHandle, state: &SharedState) {
     for window in app.webview_windows().values() {
         let _ = window.hide();
     }
-    #[cfg(not(feature = "web-shell"))]
     let _ = crate::ipc::send_ui_action(
         state,
         String::new(),

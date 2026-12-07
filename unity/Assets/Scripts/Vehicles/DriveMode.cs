@@ -100,7 +100,7 @@ public sealed class DriveMode : MonoBehaviour
         open = true; picking = riding = false; pickedPath = -1; message = ""; pendingClick = false;
         TransitDataStore.Ensure().Refresh();
         RefreshLines();
-#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+#if (UNITY_STANDALONE_WIN || UNITY_STANDALONE_OSX) && !UNITY_EDITOR
         WindowUtil.BringToForeground();
 #endif
     }

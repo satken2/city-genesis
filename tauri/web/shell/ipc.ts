@@ -7,7 +7,6 @@ import { openingGraphicReady, openingShown } from "./opening";
 import { DEVELOPMENT } from "./config";
 import { emit, emitTo } from "./events";
 import { requestAppExit } from "./process";
-import { nativeLogInfo } from "./nativeHost";
 import { beginInitialLoading, publishBackendConnection, publishVerification, sendGameStartIpc } from "./session";
 import { state, type EntityRef, type OpenWindowPayload } from "./state";
 import { definition } from "./version";
@@ -222,7 +221,6 @@ function onGraphicReady(payload: Record<string, unknown> | null): void {
   state.graphicVersion = typeof payload?.frontend_version === "string" ? payload.frontend_version : null;
   state.graphicContractError = compatible ? null : "IPC_CONTRACT_MISMATCH";
   state.graphicConnected = compatible;
-  nativeLogInfo(`[ipc] system:graphic_ready compatible=${compatible} version=${String(state.graphicVersion ?? "")}`);
   sendToParent(makeEnvelope("tauri", "parent", "system:ready", { ...expected, accepted: compatible }));
   if (!compatible) {
     emit("compatibility-error", "IPC_CONTRACT_MISMATCH");

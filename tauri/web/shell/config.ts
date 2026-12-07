@@ -12,15 +12,5 @@ export const DEVELOPMENT: boolean = import.meta.env.DEV;
 /** 各ウィンドウの iframe が読むページ。exe の各 WebView の `index.html` に当たる。 */
 export const APP_PAGE = "app.html";
 
-/** Unity の Web ビルドの置き場。既定はページからの相対(`unity/`)で、Tauri 内蔵版は起動時にカスタムプロトコル URL へ差し替える。 */
+/** Unity の Web ビルドの置き場(ページからの相対)。中の `build.json` に読み込むファイルの名前がある。 */
 export const GRAPHIC_BUILD_URL = "unity/";
-
-let graphicBaseUrl = GRAPHIC_BUILD_URL;
-
-export function getGraphicBaseUrl(): string {
-  return graphicBaseUrl;
-}
-
-export function setGraphicBaseUrl(url: string): void {
-  graphicBaseUrl = url.endsWith("/") ? url : `${url}/`;
-}

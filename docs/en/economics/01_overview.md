@@ -27,7 +27,7 @@ The game runs as three processes.
 | UI (Tauri) | Windows, charts, and controls; the application entry point, which launches the core and Unity as child processes |
 | Graphics (Unity) | 3D rendering and spatial input, including selection and placement on the map |
 
-The UI and graphics each fetch city data from the core over HTTP and submit edits and epoch requests to it. They synchronize selection and editing state through MemoryMappedFile messages. The core is the sole authority for city state; the UI and graphics reload it after epochs and confirmed edits. See [component integration](../programs/component-integration.md), [IPC](../programs/ipc.md), and [data loading](../geometries/H_data-loading.md).
+The UI and graphics each fetch city data from the core over HTTP and submit edits and epoch requests to it. They synchronize selection and editing state through IPC messages. The core is the sole authority for city state; the UI and graphics reload it after epochs and confirmed edits. See [component integration](../programs/component-integration.md), [IPC](../programs/ipc.md), and [data loading](../geometries/H_data-loading.md).
 
 ## 1.3. City data
 

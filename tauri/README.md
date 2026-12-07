@@ -34,12 +34,6 @@ The browser build outputs to `dist-web/`. Creating Unity's Web build through Too
 npm run build:web
 ```
 
-To host the browser version (web shell + Unity Web build) inside a single fullscreen Tauri window, build with `src-tauri/tauri.web.conf.json` and `--features web-shell`. Only the UI is built to `dist-tauri-web/` and embedded in the executable; the Unity Web build is served externally from `Graphics/` beside the executable (or `unity/Builds/Web` during development).
-
-```powershell
-.\node_modules\.bin\tauri.cmd build --config src-tauri/tauri.web.conf.json --features web-shell --no-bundle
-```
-
 Steam builds enable store integration (`build.ps1`). Bundle the core as `Core/` and Unity as `Graphics/` beside the Tauri executable, along with `steam_api64.dll` generated under `src-tauri/target/release/build/steamworks-sys-*/out/`.
 
 ```powershell
@@ -47,6 +41,12 @@ npm run tauri build -- --features steam --no-bundle
 ```
 
 `--no-bundle` builds the executable for ZIP and Steam distribution without generating MSI or NSIS installers.
+
+The macOS build targets Apple Silicon. Under the `.app`'s `Contents/Helpers/`, bundle the core as `Core/` and the `Realcity.app` built with Unity's Tools/Build/macOS as `Graphics/`.
+
+```bash
+npm run tauri build -- --target aarch64-apple-darwin --bundles app
+```
 
 ## Tests
 

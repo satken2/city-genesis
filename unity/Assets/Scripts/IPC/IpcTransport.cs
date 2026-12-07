@@ -6,8 +6,9 @@ using System.Threading;
 using UnityEngine;
 
 /// <summary>
-/// UI IPC transport. Windows uses MMF; Web builds use jslib to communicate with UI in the same page.
-/// Both carry identical Envelope JSON; IpcClient uses this without choosing an implementation.
+/// UI IPC transport. Windows uses MMF, other desktop platforms a loopback socket (SocketIpcTransport), and Web builds
+/// use jslib to communicate with UI in the same page. All carry identical Envelope JSON; IpcClient uses this without
+/// choosing an implementation.
 /// </summary>
 public interface IIpcTransport : IDisposable
 {
@@ -20,8 +21,8 @@ public interface IIpcTransport : IDisposable
 public static class IpcTransports
 {
     /// <summary>
-    /// Opens this platform's transport; null on platforms without IPC.
-    /// Viewer-only launches (ViewerSession) connect to an in-process peer without opening MMF.
+    /// Opens this platform's transport.
+    /// Viewer-only launches (ViewerSession) connect to an in-process peer without opening the channel to Tauri.
     /// </summary>
     public static IIpcTransport Open()
     {
@@ -30,7 +31,7 @@ public static class IpcTransports
 #elif UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
         return ViewerSession.Enabled ? ViewerSession.OpenTransport() : new MmfIpcTransport();
 #else
-        return null;
+        return ViewerSession.Enabled ? ViewerSession.OpenTransport() : new SocketIpcTransport();
 #endif
     }
 }

@@ -1,12 +1,12 @@
 # unity
 
-City Genesis の3D描画と入力を担当する Unity プロジェクト。都市データはコアから HTTP で取得する。Windowsデスクトップ版の場合、Tauri のUIとは MMF で連携する。同じプロジェクトからブラウザ版の Web ビルド(WebGPU。`Assets/Editor/WebBuild.cs`)も作り、そのときUIとはページの JS で連携する。作業対象のサブディレクトリに AGENTS.md がある場合はそちらも読む。
+City Genesis の3D描画と入力を担当する Unity プロジェクト。都市データはコアから HTTP で取得する。デスクトップ版では Tauri のUIと、Windows は MMF、macOS(`Assets/Editor/MacBuild.cs` で作る)はローカルのソケットで連携する。同じプロジェクトからブラウザ版の Web ビルド(WebGPU。`Assets/Editor/WebBuild.cs`)も作り、そのときUIとはページの JS で連携する。作業対象のサブディレクトリに AGENTS.md がある場合はそちらも読む。
 
 ## Assets/Scripts の領域
 
 | ディレクトリ | 責務 |
 | --- | --- |
-| `API/`・`IPC/` | コアとの HTTP、UIとの MMF 通信 |
+| `API/`・`IPC/` | コアとの HTTP、UIとの IPC |
 | `DataLoaders/` | データ取得・差分更新・LOD・描画物の寿命 |
 | `MeshGenerators/` | 建物・道路・区画・地形のメッシュ生成 |
 | `InputHandlers/`・`Editors/` | 入力の配送と編集状態の管理 |

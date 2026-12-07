@@ -1,5 +1,3 @@
-#![cfg_attr(feature = "web-shell", allow(dead_code, unused_imports))]
-
 mod errors;
 use errors::ApiFailure;
 mod asset_manager;
@@ -15,10 +13,6 @@ mod process;
 mod client_stats;
 #[cfg(feature = "steam")]
 mod steam;
-#[cfg(feature = "web-shell")]
-mod web_graphic;
-#[cfg(feature = "web-shell")]
-mod web_shell;
 
 use messages::{EntityRef, MutexGroups, WindowRegistry};
 use serde_json::Value;
@@ -609,7 +603,9 @@ async fn start_load_game(
     Ok(())
 }
 
-pub(crate) fn open_save_dir() -> Result<(), String> {
+/// Open the save data directory (`<user folder>/saves`, matching the core's CITY_SAVE_DIR) in the OS file explorer.
+#[tauri::command]
+async fn open_save_directory() -> Result<(), String> {
     let dir = version::user_data_dir().ok_or("ユーザーフォルダを解決できません")?.join("saves");
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
 
@@ -636,12 +632,6 @@ pub(crate) fn open_save_dir() -> Result<(), String> {
     }
 
     Ok(())
-}
-
-/// Open the save data directory (`<user folder>/saves`, matching the core's CITY_SAVE_DIR) in the OS file explorer.
-#[tauri::command]
-async fn open_save_directory() -> Result<(), String> {
-    open_save_dir()
 }
 
 /// Return the terrain editor working copy directory (`<user folder>/terrain_editor/`).
@@ -1700,7 +1690,7 @@ fn default_log_path() -> std::path::PathBuf {
 
 /// Initialize logging. Write DEBUG and higher to both stdout and a log file so
 /// production builds without a console still leave diagnostics.
-pub(crate) fn setup_logging() -> Result<(), fern::InitError> {
+fn setup_logging() -> Result<(), fern::InitError> {
     let log_path = default_log_path();
 
     // fern does not create directories, so prepare the parent first. Otherwise log
@@ -1759,17 +1749,6 @@ fn sync_steam_achievements(state: tauri::State<'_, SharedState>) {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    #[cfg(feature = "web-shell")]
-    {
-        web_shell::run();
-        return;
-    }
-    #[cfg(not(feature = "web-shell"))]
-    run_desktop();
-}
-
-#[cfg(not(feature = "web-shell"))]
-fn run_desktop() {
     setup_logging().unwrap_or_else(|e| eprintln!("ログ初期化に失敗しました: {}", e));
 
     // Initialize store integration before child processes and pass store-managed folders to the core.
@@ -1782,9 +1761,12 @@ fn run_desktop() {
     let setup_state = shared_state.clone();
     let event_state = shared_state.clone();
 
-    tauri::Builder::default()
+    let builder = tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
-        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_dialog::init());
+    #[cfg(target_os = "macos")]
+    let builder = builder.plugin(tauri_nspanel::init()).plugin(window::panel_plugin());
+    builder
         .manage(shared_state.clone())
         .setup(move |app| {
             // Resolve the user folder that anchors save data and terrain editor working copies.
