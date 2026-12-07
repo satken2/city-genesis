@@ -249,10 +249,31 @@ public class MasterDataStore : MonoBehaviour
 
 	// Use the public types in PathManager.cs for Path master data.
 
-	public bool IsInitialized { get; private set; } = false;
+	private sealed class RenderingOverride
+	{
+		public readonly Dictionary<int, AgentMasterItem> agents;
+		public readonly Dictionary<int, PathMasterItem> paths;
+		public readonly Dictionary<int, SubBuildingMasterItem> subBuildings;
+		public readonly GeneralParamsItem generalParams;
+
+		public RenderingOverride(Dictionary<int, AgentMasterItem> agents, Dictionary<int, PathMasterItem> paths,
+			Dictionary<int, SubBuildingMasterItem> subBuildings, GeneralParamsItem generalParams)
+		{
+			this.agents = agents;
+			this.paths = paths;
+			this.subBuildings = subBuildings;
+			this.generalParams = generalParams;
+		}
+	}
+
+	private bool backendInitialized = false;
+	private RenderingOverride renderingOverride;
+
+	public bool IsInitialized => backendInitialized || renderingOverride != null;
 
 	/// <summary>The current city's GENERAL_PARAMS (GET /parameters), fetched and replaced together with the master data.</summary>
-	public GeneralParamsItem GeneralParams { get; private set; }
+	private GeneralParamsItem backendGeneralParams;
+	public GeneralParamsItem GeneralParams => renderingOverride != null ? renderingOverride.generalParams : backendGeneralParams;
 
 	private Dictionary<string, ProductItem> productMasterByKey = new Dictionary<string, ProductItem>();
 	private Dictionary<int, AgentMasterItem> agentMasterById = new Dictionary<int, AgentMasterItem>();
@@ -265,27 +286,27 @@ public class MasterDataStore : MonoBehaviour
 	private Dictionary<int, ParcelTypeItem> parcelTypesById = new Dictionary<int, ParcelTypeItem>();
 	private Dictionary<int, AgentTypeItem> agentTypesById = new Dictionary<int, AgentTypeItem>();
 
-	/// <summary>導入の間は遅延描画も同梱マスターを参照する。返した処理で本編のマスターと初期化状態へ戻す。</summary>
+	private Dictionary<int, AgentMasterItem> ActiveAgentMaster => renderingOverride?.agents ?? agentMasterById;
+	private Dictionary<int, SubBuildingMasterItem> ActiveSubBuildingMaster => renderingOverride?.subBuildings ?? subBuildingMasterById;
+	private Dictionary<int, PathMasterItem> ActivePathMaster => renderingOverride?.paths ?? pathMasterById;
+
+	/// <summary>
+	/// Temporarily serve bundled rendering masters during the opening movie without mutating backend masters or
+	/// backendInitialized, so a concurrent Initialize() cannot overwrite movie masters and closing the movie
+	/// cannot revert IsInitialized back to false.
+	/// </summary>
 	internal Action UseRenderingMasters(Dictionary<int, AgentMasterItem> agents, Dictionary<int, PathMasterItem> paths,
 		Dictionary<int, SubBuildingMasterItem> subBuildings, GeneralParamsItem parameters)
 	{
-		var previousAgents = agentMasterById;
-		var previousPaths = pathMasterById;
-		var previousSubBuildings = subBuildingMasterById;
-		var previousParameters = GeneralParams;
-		bool initialized = IsInitialized;
-		agentMasterById = agents;
-		pathMasterById = paths;
-		subBuildingMasterById = subBuildings;
-		GeneralParams = parameters;
-		IsInitialized = true;
+		var previous = renderingOverride;
+		var current = new RenderingOverride(agents, paths, subBuildings, parameters);
+		renderingOverride = current;
 		return () =>
 		{
-			agentMasterById = previousAgents;
-			pathMasterById = previousPaths;
-			subBuildingMasterById = previousSubBuildings;
-			GeneralParams = previousParameters;
-			IsInitialized = initialized;
+			if (ReferenceEquals(renderingOverride, current))
+			{
+				renderingOverride = previous;
+			}
 		};
 	}
 
@@ -306,8 +327,8 @@ public class MasterDataStore : MonoBehaviour
 	/// </summary>
 	public IEnumerator Initialize(bool forceReload = false)
 	{
-		if (IsInitialized && !forceReload) yield break;
-		bool firstLoad = !IsInitialized;
+		if (backendInitialized && !forceReload) yield break;
+		bool firstLoad = !backendInitialized;
 
 		// Retry until all master-data requests succeed.
 		// Master APIs may not respond immediately after backend startup
@@ -323,7 +344,7 @@ public class MasterDataStore : MonoBehaviour
 			yield return new WaitForSeconds(2f);
 		}
 
-		IsInitialized = true;
+		backendInitialized = true;
 		Debug.Log($"MasterDataStore initialize end");
 		if (firstLoad) OnInitialized?.Invoke();
 	}
@@ -560,7 +581,7 @@ public class MasterDataStore : MonoBehaviour
 			try
 			{
 				var resp = JsonConvert.DeserializeObject<ParametersResponse>(parametersReq.downloadHandler.text);
-				GeneralParams = resp?.parameters?.GENERAL_PARAMS;
+				backendGeneralParams = resp?.parameters?.GENERAL_PARAMS;
 				Debug.Log("MasterDataStore: GENERAL_PARAMS loaded");
 			}
 			catch (Exception e)
@@ -592,12 +613,12 @@ public class MasterDataStore : MonoBehaviour
 
 	public AgentMasterItem GetAgentMaster(int agentVariant)
 	{
-		return agentMasterById[agentVariant];
+		return ActiveAgentMaster[agentVariant];
 	}
 
 	public IReadOnlyDictionary<int, AgentMasterItem> GetAgentMasterDictionary()
 	{
-		return agentMasterById;
+		return ActiveAgentMaster;
 	}
 
 	/// <summary>
@@ -608,7 +629,7 @@ public class MasterDataStore : MonoBehaviour
 	public List<KeyValuePair<int, SubBuildingMasterItem>> GetSubBuildingsForVariant(int agentVariant)
 	{
 		var result = new List<KeyValuePair<int, SubBuildingMasterItem>>();
-		foreach (var kvp in subBuildingMasterById)
+		foreach (var kvp in ActiveSubBuildingMaster)
 		{
 			if (kvp.Value != null && kvp.Value.agent_variant == agentVariant)
 			{
@@ -622,7 +643,7 @@ public class MasterDataStore : MonoBehaviour
 	/// <summary>Return the sub-building definition, or null if undefined.</summary>
 	public SubBuildingMasterItem GetSubBuildingMaster(int subbuildingId)
 	{
-		subBuildingMasterById.TryGetValue(subbuildingId, out var item);
+		ActiveSubBuildingMaster.TryGetValue(subbuildingId, out var item);
 		return item;
 	}
 
@@ -652,18 +673,19 @@ public class MasterDataStore : MonoBehaviour
 
 	public PathMasterItem GetPathMaster(int pathVariant)
 	{
-		if (pathMasterById.TryGetValue(pathVariant, out var item))
+		var paths = ActivePathMaster;
+		if (paths.TryGetValue(pathVariant, out var item))
 		{
 			return item;
 		}
-		Debug.LogError($"MasterDataStore: PathVariant {pathVariant} not found in pathMasterById. Count: {pathMasterById.Count}");
+		Debug.LogError($"MasterDataStore: PathVariant {pathVariant} not found in pathMasterById. Count: {paths.Count}");
 		// Return defaults if needed, or require callers to check for null.
 		throw new KeyNotFoundException($"PathVariant {pathVariant} was not found in MasterDataStore.");
 	}
 
 	public IReadOnlyDictionary<int, PathMasterItem> GetPathMasterDictionary()
 	{
-		return pathMasterById;
+		return ActivePathMaster;
 	}
 
 	public IReadOnlyDictionary<int, TransitMasterItem> GetTransitMasterDictionary()
