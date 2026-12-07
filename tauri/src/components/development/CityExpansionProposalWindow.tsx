@@ -5,7 +5,7 @@
  *
  * ウィンドウは閉じても再利用されるため、proposal_id が変わるたびに内部状態と地図表示範囲を初期化する。
  */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useMasterData } from "../../contexts/MasterDataContext";
@@ -14,7 +14,7 @@ import { describeError } from "../../utils/errors";
 import { sendSessionReload } from "../../utils/ipc";
 import { resolveIntlLocale } from "../../utils/locale";
 import { formatExactAmount } from "../../utils/money";
-import { CityMapCanvas, type CityMapCanvasHandle, type CityMapViewState } from "../map/CityMapCanvas";
+import { CityMapCanvas, type CityMapBounds, type CityMapViewState } from "../map/CityMapCanvas";
 import { drawDevelopmentOverlay, type PreviewRoad } from "./developmentMapOverlay";
 import "./CityExpansionProposalWindow.css";
 
@@ -44,10 +44,10 @@ const PROPOSAL_MAP_LAYERS = {
   allRoads: true,
 };
 
-function paddedBounds(bounds: [number, number, number, number]) {
+function paddedBounds(bounds: [number, number, number, number]): CityMapBounds {
   const [x1, z1, x2, z2] = bounds;
-  const span = Math.max(240, x2 - x1, z2 - z1);
-  const pad = Math.max(120, span * 0.35);
+  const span = Math.max(x2 - x1, z2 - z1);
+  const pad = Math.max(80, span * 0.2);
   return {
     x1: x1 - pad,
     z1: z1 - pad,
@@ -60,28 +60,24 @@ export function CityExpansionProposalWindow({ apiBaseUrl, proposal, onClose }: P
   const { t, i18n } = useTranslation();
   const masterData = useMasterData();
   const locale = resolveIntlLocale(i18n.language);
-  const mapRef = useRef<CityMapCanvasHandle>(null);
 
   const [suppress, setSuppress] = useState(false);
   const [submitting, setSubmitting] = useState<"apply" | "dismiss" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [overlayVersion, setOverlayVersion] = useState(0);
   const proposalId = proposal?.proposal_id;
+  // CityMapCanvas は地形読み込み完了後に initialBounds(未指定時は都市全体)へ合わせるため、
+  // 拡張箇所の範囲を initialBounds で渡し、proposal_id が変わったら地図を作り直して表示とデータを初期化する。
+  const initialBounds = useMemo(
+    () => (proposal ? paddedBounds(proposal.bounds) : undefined),
+    [proposal],
+  );
 
   useEffect(() => {
     setSuppress(false);
     setSubmitting(null);
     setError(null);
-    if (!proposal) return;
-    mapRef.current?.reload();
-    const target = paddedBounds(proposal.bounds);
-    // 再利用直後・初回マウント直後のどちらでもレイアウト確定後に範囲へ合わせる。
-    const timer = window.setTimeout(() => {
-      mapRef.current?.fitBounds(target);
-      setOverlayVersion((v) => v + 1);
-    }, 60);
-    return () => window.clearTimeout(timer);
-  }, [proposalId, proposal]);
+  }, [proposalId]);
 
   const overlayDraw = useCallback(
     (ctx: CanvasRenderingContext2D, view: CityMapViewState) => {
@@ -184,9 +180,10 @@ export function CityExpansionProposalWindow({ apiBaseUrl, proposal, onClose }: P
 
       <div className="expansion-proposal__map">
         <CityMapCanvas
-          ref={mapRef}
+          key={proposal.proposal_id}
           apiBaseUrl={apiBaseUrl}
           layers={PROPOSAL_MAP_LAYERS}
+          initialBounds={initialBounds}
           interactive
           showCompass
           overlayVersion={overlayVersion}

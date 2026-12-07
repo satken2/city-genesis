@@ -1472,6 +1472,8 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
  * which would also interfere with refetch decisions.
  */
       let viewReady = false;
+      /** Defer initial resetView when terrain finishes loading while the canvas still has zero size. */
+      let pendingInitialView = false;
       /** Whether another fetch request (additional data types or view movement) arrived during fetching. Refetch after completion. */
       let vectorLoadPending = false;
 
@@ -1943,7 +1945,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         }
 
         // Parent component overlays (roads under construction, line maps, etc.).
-        overlayDrawRef.current?.(ctx, { ...view });
+        if (viewReady) overlayDrawRef.current?.(ctx, { ...view });
 
         ctx.restore();
 
@@ -2698,6 +2700,12 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
           animCanvas.style.width = canvas.style.width;
           animCanvas.style.height = canvas.style.height;
         }
+        if (pendingInitialView && canvasW > 0 && canvasH > 0) {
+          pendingInitialView = false;
+          resetView();
+          contourBaseZoom = view.zoom;
+          fetchVectorsForViewport();
+        }
         draw();
       };
       const resizeObserver = new ResizeObserver(() => resizeCanvas());
@@ -2936,11 +2944,15 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
       void (async () => {
         await Promise.all([loadTerrain(), loadCoastline(), loadBackgroundLand(), loadReclaimedLands()]);
         if (disposed) return;
-        resetView();
-        // The reference zoom for contour refinement is the zoom when the initial view is established
-        // (full-map fit or fit to the specified initialBounds).
-        contourBaseZoom = view.zoom;
-        fetchVectorsForViewport();
+        if (canvasW > 0 && canvasH > 0) {
+          resetView();
+          // The reference zoom for contour refinement is the zoom when the initial view is established
+          // (full-map fit or fit to the specified initialBounds).
+          contourBaseZoom = view.zoom;
+          fetchVectorsForViewport();
+        } else {
+          pendingInitialView = true;
+        }
         void loadHeatmap(heatmapRef.current);
         void loadInfra();
         draw();
