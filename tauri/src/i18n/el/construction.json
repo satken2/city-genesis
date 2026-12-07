@@ -92,8 +92,6 @@
     "runningCostWage": "εκ των οποίων μισθοί",
     "runningCostMaterial": "εκ των οποίων πρώτες ύλες",
     "runningCostBudget": "Χρηματοδότηση από",
-    "runningCostNote": "Το λειτουργικό κόστος είναι εκτίμηση ανά γύρο ({{days}} ημέρες) σε πλήρη λειτουργία",
-    "runningCostNoteNoDays": "Το λειτουργικό κόστος είναι εκτίμηση ανά γύρο σε πλήρη λειτουργία",
     "unitPeopleValue": "{{value}} άτομα",
     "effectRangeTitle": "Εμβέλεια",
     "effectRangeArea": "Περιοχή που καλύπτει η παροχή",

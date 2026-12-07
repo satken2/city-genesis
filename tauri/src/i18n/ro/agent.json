@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "Incendiu accidental (minor)",
-        "description": "În clădire a izbucnit accidental un incendiu, dar a rămas de mică amploare."
+        "description": "A izbucnit un incendiu în această clădire, dar intervenția pompierilor sau rezistența la foc l-a oprit înainte de pagube majore."
       },
       "infraDisconnected": {
         "title": "Neconectat la rețeaua de infrastructură",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "Semne de infracționalitate",
-        "description": "În această clădire s-au observat semne de infracționalitate. Fii atent la deteriorarea siguranței publice."
+        "description": "Au apărut semne de infracționalitate la această clădire, dar intervenția poliției a prevenit pagubele reale."
       },
       "laborShortage": {
         "title": "Lipsă de forță de muncă",
@@ -153,6 +153,26 @@
       "noRoadAccess": {
         "title": "Niciun drum la care să se conecteze",
         "description": "Clădirea nu are niciun drum la care să se poată conecta. Aprovizionarea, naveta și cumpărăturile sunt mult îngreunate, așa că construiește un drum în apropiere."
+      },
+      "infraDisconnectedElectricity": {
+        "title": "Linie electrică neconectată",
+        "description": "Nicio linie electrică nu este conectată la această facilitate. Nu poate furniza sau primi electricitate până nu este conectată."
+      },
+      "infraDisconnectedWater": {
+        "title": "Conductă de apă neconectată",
+        "description": "Nicio conductă de apă nu este conectată la această facilitate. Nu poate furniza sau primi apă până nu este conectată."
+      },
+      "infraDisconnectedPipeline": {
+        "title": "Conductă petrolieră neconectată",
+        "description": "Nicio conductă petrolieră nu este conectată la această facilitate. Nu poate furniza sau primi petrol până nu este conectată."
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "Șină electrificată sau linie electrică neconectată",
+        "description": "Nicio șină electrificată sau linie electrică nu este conectată la această facilitate. Nu poate primi electricitate până nu este conectată."
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "Linie de marfă neconectată",
+        "description": "Nicio linie de transport marfă nu este conectată la această facilitate. Marfa nu poate fi transportată până nu este configurată o linie."
       }
     },
     "infra": {

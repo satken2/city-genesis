@@ -25,6 +25,7 @@
   gap: 12px;
   padding: 4px 6px;
   width: 100%;
+  overflow: hidden; /* The panel fills the window; overflow from hover transforms would add scrollbars and shift the icons. */
   user-select: none;
 }
 
@@ -36,17 +37,23 @@
   overflow: hidden;
   border-radius: 12px;
   background: var(--flat-surface);
-  transition: background-color 0.16s ease, transform 0.16s ease;
+  transition: background-color 0.16s ease, transform 0.16s ease, filter 0.16s ease;
 }
 
+/*
+ * Hover enlarges, tilts clockwise, and brightens the button. The window is sized exactly to the panel, so the
+ * enlarged, tilted button must stay within the panel padding (4px vertical); larger values clip the first and
+ * last icons at the window edge.
+ */
 .hud-icon-btn.icon-panel-slot:hover {
   background: var(--flat-raised-hover);
-  transform: translateY(-2px);
+  transform: scale(1.12) rotate(5deg);
+  filter: brightness(1.35);
 }
 
-/* Depress the surface while pressed (a 1px downward shift). */
+/* Keep the tilt while pressed and shrink back toward the resting size to show the press. */
 .hud-icon-btn.icon-panel-slot:active {
-  transform: translateY(1px);
+  transform: scale(1.04) rotate(5deg);
 }
 
 /* Indicate an active toggle (district editing) with an orange surface and the shared inner line from `hud.css`. */

@@ -165,11 +165,22 @@ type BuildingConstructionPanelProps = {
   editAgentId?: number | null;
   /** Whether opened from City Hall's relocation button. Placement controls match new construction; confirmation relocates it. */
   relocateCityHall?: boolean;
+  /** 新規建設時に最初から開いておくカテゴリ(BD_CATEGORY_*)。既存編集・市庁舎専用時は無視する。 */
+  initialCategory?: number | null;
+  /** 新規建設時に最初から選択しておく建物バリアント。戻る操作で所属カテゴリ一覧へ戻れる。 */
+  initialVariant?: number | null;
 };
 
 /* ---- Main component ---- */
 
-export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, relocateCityHall = false }: BuildingConstructionPanelProps) {
+export function BuildingConstructionPanel({
+  apiBaseUrl,
+  onClose,
+  editAgentId,
+  relocateCityHall = false,
+  initialCategory,
+  initialVariant,
+}: BuildingConstructionPanelProps) {
   const { t, i18n } = useTranslation();
   const locale = resolveIntlLocale(i18n.language);
   const masterData = useMasterData();
@@ -182,7 +193,11 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
   const appWindow = useMemo(() => getCurrentWindow(), []);
 
   // Category whose building tiles are displayed (BD_CATEGORY_*). Null displays category tiles.
-  const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<number | null>(
+    editAgentId == null && !relocateCityHall && initialVariant == null && initialCategory != null
+      ? initialCategory
+      : null,
+  );
   // bd_type used to filter existing-building edit options (the edited building's value). Null for new construction.
   const [editBdType, setEditBdType] = useState<number | null>(null);
   const [selectedVariant, setSelectedVariant] = useState<number | null>(null);
@@ -283,8 +298,6 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
   const [operatingWageCost, setOperatingWageCost] = useState<number | null>(null);
   const [operatingMaterialCost, setOperatingMaterialCost] = useState<number | null>(null);
   const [operatingCostCategory, setOperatingCostCategory] = useState<number | null>(null);
-  // Days per epoch. Used in the operating cost note "per epoch (n days)".
-  const [costSimulationDays, setCostSimulationDays] = useState<number | null>(null);
   const [isCostLoading, setIsCostLoading] = useState(false);
   // Reason preview shape/cost estimation failed (backend validation message).
   // Failure hides both the 3D preview and construction info card, so show the reason rather than appearing silently broken.
@@ -527,6 +540,36 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
     [buildingVariants],
   );
 
+  // 初期カテゴリ指定で開いたときだけ直前の編集状態(接続端子編集など)を解除する。
+  // 通常起動(市庁舎初回配置を含む)や既存編集・初期バリアント指定では不要な状態遷移を送らない。
+  useEffect(() => {
+    if (editAgentId == null && !relocateCityHall && initialVariant == null && initialCategory != null) {
+      void sendClearHighlights(HIGHLIGHT_SOURCE).catch(() => {});
+      void sendChangeState("STATE_NORMAL").catch(() => {});
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // 初期指定カテゴリが現在のプレイモードで利用できない場合はカテゴリ一覧へ戻す。
+  useEffect(() => {
+    if (!masterData || selectedCategory === null) return;
+    if (!categoryGroups.some(({ categories }) => categories.includes(selectedCategory))) {
+      setSelectedCategory(null);
+    }
+  }, [masterData, categoryGroups, selectedCategory]);
+
+  // 初期指定バリアントをマスター取得後に一度だけ選択し、戻る操作で所属カテゴリへ戻れるようにする。
+  const initialVariantAppliedRef = useRef(false);
+  useEffect(() => {
+    if (editAgentId != null || cityHallOnly || initialVariant == null || !masterData || initialVariantAppliedRef.current) return;
+    initialVariantAppliedRef.current = true;
+    const match = buildingVariants.find(([id]) => Number(id) === initialVariant);
+    if (!match) return;
+    setSelectedCategory(categoryOf(match[1]));
+    selectVariant(initialVariant, false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editAgentId, cityHallOnly, initialVariant, masterData, buildingVariants]);
+
   /**
  * Variants in the selected category. Existing-building edits do not reselect a site and thus bypass
  * allowed_bd_mask checks, so allow only the same bd_type as the edited building, since that is
@@ -729,7 +772,6 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
       setOperatingWageCost(null);
       setOperatingMaterialCost(null);
       setOperatingCostCategory(null);
-      setCostSimulationDays(null);
       setEstimateError(null);
       return;
     }
@@ -769,7 +811,6 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
           setOperatingWageCost(data.operating_wage_cost ?? null);
           setOperatingMaterialCost(data.operating_material_cost ?? null);
           setOperatingCostCategory(data.operating_cost_category ?? null);
-          setCostSimulationDays(data.simulation_days ?? null);
         }
       })
       .catch((err) => {
@@ -788,7 +829,6 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
           setOperatingWageCost(null);
           setOperatingMaterialCost(null);
           setOperatingCostCategory(null);
-          setCostSimulationDays(null);
         }
       })
       .finally(() => {
@@ -1059,7 +1099,6 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
         setOperatingWageCost(data.operating_wage_cost ?? null);
         setOperatingMaterialCost(data.operating_material_cost ?? null);
         setOperatingCostCategory(data.operating_cost_category ?? null);
-        setCostSimulationDays(data.simulation_days ?? null);
       })
       .catch((err) => {
         if (!controller.signal.aborted) {
@@ -1492,8 +1531,8 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
 
   /* ---- Handlers ---- */
 
-  function handleVariantSelect(variantId: number) {
-    playSound(tileClickSound);
+  function selectVariant(variantId: number, withSound: boolean) {
+    if (withSound) playSound(tileClickSound);
     // When selecting a building variant, initialize floors to the minimum defined in that variant's master data.
     // This produces a valid preview even for buildings that cannot have only one floor, such as high-rises.
     const entry = masterData?.agents[variantId];
@@ -1528,6 +1567,10 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
     }).catch((err) => {
       console.error("[BuildingConstruction] sendChangeState failed:", err);
     });
+  }
+
+  function handleVariantSelect(variantId: number) {
+    selectVariant(variantId, true);
   }
 
   /**
@@ -2315,7 +2358,6 @@ export function BuildingConstructionPanel({ apiBaseUrl, onClose, editAgentId, re
           operatingWageCost={operatingWageCost}
           operatingMaterialCost={operatingMaterialCost}
           operatingCostCategory={operatingCostCategory}
-          simulationDays={costSimulationDays}
           isCostLoading={isCostLoading}
         />
       )}

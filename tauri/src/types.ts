@@ -1042,6 +1042,8 @@ export type PublicServicePrice = {
 export type PublicServiceSupply = {
   product_id: number;
   supply_capacity: number;
+  /** Count of supplying facilities under construction, updated at the end of each epoch. */
+  constructing_count?: number;
   demand: number;
   production: number;
   /** Supplying facility list, included only when fetched with include_facilities=true. */

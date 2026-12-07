@@ -83,6 +83,7 @@ const ScenarioToolsWindow = lazy(() => import("./components/scenario/ScenarioToo
 const AgentCreationPanel = lazy(() => import("./components/scenario/AgentCreationPanel").then(m => ({ default: m.AgentCreationPanel })));
 // EpochReport is used only as a type; use a type-only import to exclude its implementation from the bundle.
 import type { EpochReport } from "./components/taskbar/EpochResultWindow";
+import type { PolicySelection } from "./components/policy/PolicyPlanningWindow";
 import type { ExpansionProposal } from "./components/development/CityExpansionProposalWindow";
 import type { PendingDirectAcquisition } from "./components/building/BuildingDirectAcquisitionConfirmWindow";
 import type { InfoDialogContent } from "./components/common/InfoDialogWindow";
@@ -496,11 +497,8 @@ function App() {
               <PathConstructionPanel
                 apiBaseUrl={context.api_base_url}
                 onClose={closeWindow}
-                editPathId={
-                  (context.params as Record<string, unknown> | null)?.extra
-                    ? ((context.params as Record<string, unknown>).extra as Record<string, unknown>).editPathId as number | undefined
-                    : undefined
-                }
+                editPathId={windowExtra(context)?.editPathId as number | undefined}
+                initialCategory={windowExtra(context)?.initialCategory as number | undefined}
               />
             ) : context.window_type === "path_shape_editor" ? (
               // 2D shape editing for a path being placed. Opens alongside the path construction panel (path_build).
@@ -529,6 +527,8 @@ function App() {
                 onClose={closeWindow}
                 editAgentId={windowExtra(context)?.editAgentId as number | undefined}
                 relocateCityHall={windowExtra(context)?.relocateCityHall === true}
+                initialCategory={windowExtra(context)?.initialCategory as number | undefined}
+                initialVariant={windowExtra(context)?.initialVariant as number | undefined}
               />
             ) : context.window_type === "building_appearance" ? (
               <BuildingAppearancePanel
@@ -539,7 +539,10 @@ function App() {
             ) : context.window_type === "parcel_creation" ? (
               <ParcelCreationPanel apiBaseUrl={context.api_base_url} />
             ) : context.window_type === "city_budget" ? (
-              <CityBudgetWindow apiBaseUrl={context.api_base_url} />
+              <CityBudgetWindow
+                apiBaseUrl={context.api_base_url}
+                initialEditing={windowExtra(context)?.initialEditing === true}
+              />
             ) : context.window_type === "public_facilities" ? (
               <PublicFacilitiesWindow apiBaseUrl={context.api_base_url}
                 initialProductId={windowExtra(context)?.initialProductId as number | undefined} />
@@ -552,6 +555,7 @@ function App() {
                 apiBaseUrl={context.api_base_url}
                 onClose={closeWindow}
                 editLineId={windowExtra(context)?.editLineId as number | undefined}
+                initialTransitPathId={windowExtra(context)?.initialTransitPathId as number | undefined}
               />
             ) : context.window_type === "transit_detail" ? (
               <TransitDetailPanel
@@ -627,7 +631,10 @@ function App() {
             ) : context.window_type === "epoch_confirm" ? (
               <EpochConfirmWindow apiBaseUrl={context.api_base_url} onClose={closeWindow} />
             ) : context.window_type === "city_notifications" ? (
-              <PolicyPlanningWindow apiBaseUrl={context.api_base_url} />
+              <PolicyPlanningWindow
+                apiBaseUrl={context.api_base_url}
+                initialSelection={windowExtra(context)?.initialSelection as PolicySelection | undefined}
+              />
             ) : context.window_type === "construction_projects" ? (
               <ConstructionProjectsWindow apiBaseUrl={context.api_base_url} />
             ) : context.window_type === "epoch_result" ? (

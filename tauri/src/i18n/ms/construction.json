@@ -92,8 +92,6 @@
     "runningCostWage": "Termasuk kos buruh",
     "runningCostMaterial": "Termasuk kos bahan mentah",
     "runningCostBudget": "Dibiayai oleh",
-    "runningCostNote": "Kos operasi ialah anggaran bagi setiap giliran ({{days}} hari) pada operasi penuh",
-    "runningCostNoteNoDays": "Kos operasi ialah anggaran bagi setiap giliran pada operasi penuh",
     "unitPeopleValue": "{{value}} orang",
     "effectRangeTitle": "Julat kesan",
     "effectRangeArea": "Kawasan yang dicapai bekalan",

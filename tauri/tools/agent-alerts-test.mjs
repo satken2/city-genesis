@@ -26,9 +26,13 @@ const {
   buildingWarningMask,
   evaluateRoadAccessWarning,
   fetchSpatialWarnings,
+  getAgentInfraProducts,
+  resolveAgentAlertAction,
+  resolveInfraConnectionTarget,
+  resolvePathAlertAction,
   ROAD_ACCESS_WARNING_DISTANCE_M,
 } = await load("agentAlerts");
-const { AgentAlertsPanel } = await load("AgentAlertsPanel");
+const { AgentAlertsPanel, AlertCardList } = await load("AgentAlertsPanel");
 const constants = await load("constants");
 const facility = constants.ALERT_DISPLAY_FACILITY_WARNING;
 const sanitation = constants.ALERT_DISPLAY_SANITATION_WARNING;
@@ -73,7 +77,10 @@ try {
   globalThis.fetch = nativeFetch;
 }
 
-const translations = JSON.parse(await readFile(new URL("../src/i18n/ja/agent.json", import.meta.url), "utf8"));
+const translations = {
+  ...JSON.parse(await readFile(new URL("../src/i18n/ja/agent.json", import.meta.url), "utf8")),
+  ...JSON.parse(await readFile(new URL("../src/i18n/ja/path.json", import.meta.url), "utf8")),
+};
 await i18n.use(initReactI18next).init({
   lng: "ja", resources: { ja: { translation: translations } }, interpolation: { escapeValue: false },
 });
@@ -203,4 +210,229 @@ const noRoadCard = render({
 assert.equal(noRoadCard.querySelectorAll(".agent-detail-alert-card").length, 1);
 assert.equal(noRoadCard.querySelector(".agent-detail-alert-title").textContent, translations.agent.alerts.noRoadAccess.title);
 
-console.log("Agent alerts: API source, target IDs, combined cards, facility causes, distinct icons, road access, cleared warnings OK");
+// インフラ未接続の施設別文言とクリックアクション解決
+const mockMaster = {
+  products: {
+    [constants.PRODUCT_HIGH_ELECTRICITY]: { type: constants.GOODS_INFRASTRUCTURE },
+    [constants.PRODUCT_HIGH_WATER]: { type: constants.GOODS_INFRASTRUCTURE },
+    403: { type: constants.GOODS_INFRASTRUCTURE },
+    404: { type: constants.GOODS_INFRASTRUCTURE },
+    [constants.PRODUCT_ELECTRICITY]: { type: constants.GOODS_SERVICE },
+    [constants.PRODUCT_WATER_SUPPLY]: { type: constants.GOODS_SERVICE },
+    [constants.PRODUCT_METRO_VEHICLE]: { type: constants.GOODS_TRANSIT },
+    [constants.PRODUCT_MONORAIL_VEHICLE]: { type: constants.GOODS_TRANSIT },
+  },
+  paths: {
+    411: { type: constants.PATH_TRACK, infra_products: [constants.PRODUCT_HIGH_ELECTRICITY] },
+    501: { type: constants.PATH_MONORAIL, infra_products: [constants.PRODUCT_HIGH_ELECTRICITY] },
+    1006: { type: constants.PATH_TRANSPORT, infra_products: [404] },
+    1008: { type: constants.PATH_TRANSPORT, infra_products: [403] },
+    1101: { type: constants.PATH_ELECTRICITY, infra_products: [constants.PRODUCT_HIGH_ELECTRICITY] },
+    1201: { type: constants.PATH_WATER, infra_products: [constants.PRODUCT_HIGH_WATER] },
+    1301: { type: constants.PATH_PIPELINE, infra_products: [403] },
+  },
+  transit: {
+    6: { transit_path_id: 1006, freight: true },
+    8: { transit_path_id: 1008, freight: true },
+  },
+  agents: {
+    1054: { building: true, bd_category: constants.BD_CATEGORY_POWER, supply: constants.PRODUCT_HIGH_ELECTRICITY },
+    1062: { building: true, bd_category: constants.BD_CATEGORY_POWER, supply: constants.PRODUCT_ELECTRICITY, materials: { [constants.PRODUCT_HIGH_ELECTRICITY]: 0.001 } },
+    1048: { building: true, bd_category: constants.BD_CATEGORY_WATER, supply: constants.PRODUCT_HIGH_WATER },
+    1063: { building: true, bd_category: constants.BD_CATEGORY_WATER, supply: constants.PRODUCT_WATER_SUPPLY, materials: { [constants.PRODUCT_HIGH_WATER]: 0.001 } },
+    1072: { building: true, bd_category: constants.BD_CATEGORY_RESOURCE, supply: 403 },
+    1060: { building: true, bd_category: constants.BD_CATEGORY_STATION, supply: constants.PRODUCT_METRO_VEHICLE, materials: { [constants.PRODUCT_HIGH_ELECTRICITY]: 0.45 } },
+    1064: { building: true, bd_category: constants.BD_CATEGORY_STATION, supply: constants.PRODUCT_MONORAIL_VEHICLE, materials: { [constants.PRODUCT_HIGH_ELECTRICITY]: 0.45 } },
+    1079: { building: true, bd_category: constants.BD_CATEGORY_STATION, supply: 403 },
+    404: { building: true, bd_category: constants.BD_CATEGORY_STATION, materials: { 404: 1 } },
+    1999: { building: false },
+  },
+};
+
+assert.deepEqual(
+  getAgentInfraProducts(mockMaster.agents[1062], mockMaster),
+  { consumed: [constants.PRODUCT_HIGH_ELECTRICITY], supplied: null, all: [constants.PRODUCT_HIGH_ELECTRICITY] },
+);
+
+// 電力(発電所・変電所) → 送電線カテゴリ
+for (const variant of [1054, 1062]) {
+  assert.deepEqual(
+    resolveInfraConnectionTarget({ variant }, mockMaster),
+    { textKey: "infraDisconnectedElectricity", pathCategory: constants.PATH_ELECTRICITY },
+  );
+}
+// 水道(取水・水道ポンプ) → 導水管カテゴリ
+for (const variant of [1048, 1063]) {
+  assert.deepEqual(
+    resolveInfraConnectionTarget({ variant }, mockMaster),
+    { textKey: "infraDisconnectedWater", pathCategory: constants.PATH_WATER },
+  );
+}
+// 洋上石油プラットフォーム → パイプラインカテゴリ
+assert.deepEqual(
+  resolveInfraConnectionTarget({ variant: 1072 }, mockMaster),
+  { textKey: "infraDisconnectedPipeline", pathCategory: constants.PATH_PIPELINE },
+);
+// 電化車両基地(鉄道/モノレール) → 軌道カテゴリ
+assert.deepEqual(
+  resolveInfraConnectionTarget({ variant: 1060, depot_node_id: 55 }, mockMaster),
+  { textKey: "infraDisconnectedDepotTrack", pathCategory: constants.PATH_TRACK },
+);
+assert.deepEqual(
+  resolveInfraConnectionTarget({ variant: 1064, depot_node_id: 56 }, mockMaster),
+  { textKey: "infraDisconnectedDepotTrack", pathCategory: constants.PATH_MONORAIL },
+);
+// 貨物駅(国際貨物駅・石油積込駅) → 貨物路線作成
+assert.deepEqual(
+  resolveInfraConnectionTarget({ variant: 404 }, mockMaster),
+  { textKey: "infraDisconnectedFreightLine", transitPathId: 1006 },
+);
+assert.deepEqual(
+  resolveInfraConnectionTarget({ variant: 1079 }, mockMaster),
+  { textKey: "infraDisconnectedFreightLine", transitPathId: 1008 },
+);
+
+const editOpts = { canEdit: true, scenarioMode: false, availableTabs: ["basic", "trade", "employment"] };
+const readOnlyOpts = { canEdit: false, scenarioMode: false, availableTabs: ["basic", "trade", "employment"] };
+const powerPlant = { agent_id: 10, variant: 1054, parcel_id: 20, public_facility: true };
+const privateShop = { agent_id: 11, variant: 1999, parcel_id: 21, public_facility: false };
+
+// 電力未接続カードは分かりやすい文言でボタン描画される(余計なアクション案内行は出さない)
+const powerCard = render({
+  alert: constants.ALERT_AGENT_INFRA_DISCONNECTED,
+  agent: powerPlant,
+  masterData: mockMaster,
+  onAction: () => {},
+});
+assert.equal(powerCard.querySelectorAll("button.agent-detail-alert-card--actionable").length, 1);
+assert.ok(powerCard.textContent.includes("送電線が接続されていません"));
+assert.equal(powerCard.querySelectorAll(".agent-detail-alert-action").length, 0);
+
+// 失火・犯罪の兆候はクリック不可(div描画)かつ抑止の説明を含む
+const suppressedCards = render({
+  alert: constants.ALERT_AGENT_ACCIDENTAL_FIRE | constants.ALERT_AGENT_CRIME_SIGN,
+  agent: powerPlant,
+  masterData: mockMaster,
+  onAction: () => {},
+});
+assert.equal(suppressedCards.querySelectorAll(".agent-detail-alert-card").length, 2);
+assert.equal(suppressedCards.querySelectorAll("button").length, 0, "失火・犯罪の兆候はクリック不可にする");
+assert.ok(suppressedCards.textContent.includes("消防"));
+assert.ok(suppressedCards.textContent.includes("警察"));
+
+// 火災・犯罪は消防署・警察署の建設へ直接案内する
+assert.deepEqual(resolveAgentAlertAction("onFire", powerPlant, mockMaster, editOpts), {
+  kind: "window",
+  windowType: "building_construction",
+  params: { extra: { initialVariant: constants.VARIANT_FIRE_STATION } },
+  edits: true,
+});
+assert.deepEqual(resolveAgentAlertAction("crime", powerPlant, mockMaster, editOpts), {
+  kind: "window",
+  windowType: "building_construction",
+  params: { extra: { initialVariant: constants.VARIANT_POLICE_STATION } },
+  edits: true,
+});
+assert.equal(resolveAgentAlertAction("accidentalFire", powerPlant, mockMaster, editOpts), null);
+assert.equal(resolveAgentAlertAction("crimeSign", powerPlant, mockMaster, editOpts), null);
+
+// 原材料不足・労働力不足は公共施設なら政策立案(対象施設)、民間ならパネル内タブへ案内する
+assert.deepEqual(resolveAgentAlertAction("materialShortage", powerPlant, mockMaster, editOpts), {
+  kind: "window",
+  windowType: "city_notifications",
+  params: { extra: { initialSelection: { kind: "facility", id: 10 } } },
+});
+assert.deepEqual(resolveAgentAlertAction("materialShortage", privateShop, mockMaster, editOpts), {
+  kind: "tab",
+  tab: "trade",
+});
+assert.deepEqual(resolveAgentAlertAction("laborShortage", powerPlant, mockMaster, editOpts), {
+  kind: "window",
+  windowType: "city_notifications",
+  params: { extra: { initialSelection: { kind: "facility", id: 10 } } },
+});
+assert.deepEqual(resolveAgentAlertAction("laborShortage", privateShop, mockMaster, editOpts), {
+  kind: "tab",
+  tab: "employment",
+});
+
+// 建築規制不適合・衛生・予算・道路アクセス・高度人材・能力ひっ迫
+assert.deepEqual(resolveAgentAlertAction("nonconforming", powerPlant, mockMaster, readOnlyOpts), {
+  kind: "window",
+  windowType: "parcel_detail",
+  entityId: "20",
+});
+assert.deepEqual(resolveAgentAlertAction("sanitationWarning", powerPlant, mockMaster, readOnlyOpts), {
+  kind: "window",
+  windowType: "city_notifications",
+  params: { extra: { initialSelection: { kind: "indicator", id: "sanitation" } } },
+});
+assert.deepEqual(resolveAgentAlertAction("budgetCapped", powerPlant, mockMaster, editOpts), {
+  kind: "window",
+  windowType: "city_budget",
+  params: { extra: { initialEditing: true } },
+  edits: true,
+});
+assert.deepEqual(resolveAgentAlertAction("farFromRoad", powerPlant, mockMaster, editOpts), {
+  kind: "window",
+  windowType: "path_build",
+  params: { extra: { initialCategory: constants.PATH_STREET } },
+  edits: true,
+});
+assert.deepEqual(resolveAgentAlertAction("highSkillShortage", powerPlant, mockMaster, editOpts), {
+  kind: "window",
+  windowType: "building_construction",
+  params: { extra: { initialCategory: constants.BD_CATEGORY_EDUCATION } },
+  edits: true,
+});
+assert.deepEqual(resolveAgentAlertAction("capacityTight", powerPlant, mockMaster, editOpts), {
+  kind: "window",
+  windowType: "building_construction",
+  params: { extra: { initialCategory: constants.BD_CATEGORY_POWER } },
+  edits: true,
+});
+assert.deepEqual(resolveAgentAlertAction("capacityTight", privateShop, mockMaster, editOpts), {
+  kind: "tab",
+  tab: "trade",
+});
+// 読み取り専用モードでは編集系アクションを抑止し、閲覧系のみ残す
+assert.equal(resolveAgentAlertAction("onFire", powerPlant, mockMaster, readOnlyOpts), null);
+assert.equal(resolveAgentAlertAction("infraDisconnected", powerPlant, mockMaster, readOnlyOpts), null);
+assert.notEqual(resolveAgentAlertAction("facilityWarning", powerPlant, mockMaster, readOnlyOpts), null);
+
+// パス詳細パネルの警告アクション
+assert.deepEqual(resolvePathAlertAction("noStationHouse", true), {
+  kind: "window",
+  windowType: "path_build",
+  params: { extra: { initialCategory: constants.PATH_STATION_HOUSE } },
+  edits: true,
+});
+assert.deepEqual(resolvePathAlertAction("constructionShortage", true), {
+  kind: "window",
+  windowType: "city_budget",
+  params: { extra: { initialEditing: true } },
+  edits: true,
+});
+assert.deepEqual(resolvePathAlertAction("accident", true), {
+  kind: "window",
+  windowType: "city_regulation",
+  params: { extra: { initialTab: "traffic" } },
+  edits: true,
+});
+assert.equal(resolvePathAlertAction("noStationHouse", false), null);
+
+const pathListEl = window.document.createElement("div");
+pathListEl.innerHTML = renderToStaticMarkup(createElement(AlertCardList, {
+  cards: [{
+    key: "noStationHouse",
+    icon: "",
+    title: translations.path.alerts.noStationHouse.title,
+    description: translations.path.alerts.noStationHouse.description,
+    action: resolvePathAlertAction("noStationHouse", true),
+  }],
+  onAction: () => {},
+}));
+assert.equal(pathListEl.querySelectorAll("button.agent-detail-alert-card--actionable").length, 1);
+assert.equal(pathListEl.querySelectorAll(".agent-detail-alert-action").length, 0);
+
+console.log("Agent alerts: API source, target IDs, combined cards, facility causes, distinct icons, road access, infra labels, click actions OK");

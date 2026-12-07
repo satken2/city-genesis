@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "Kisebb tűzeset",
-        "description": "Az épületben tűz keletkezett, de sikerült idejében megfékezni."
+        "description": "Tűz ütött ki az épületben, de a tűzoltók beavatkozása vagy az épület tűzállósága megfékezte, mielőtt komoly kár keletkezett volna."
       },
       "infraDisconnected": {
         "title": "Nincs csatlakozva az infrastruktúra-hálózathoz",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "Bűnözés jelei",
-        "description": "Ebben az épületben bűnözésre utaló jeleket észleltek. Figyelj, nehogy romoljon a közbiztonság."
+        "description": "Bűncselekmény jelei mutatkoztak ebben az épületben, de a rendőrség fellépése megelőzte a tényleges kárt."
       },
       "laborShortage": {
         "title": "Munkaerőhiány",
@@ -153,6 +153,26 @@
       "noRoadAccess": {
         "title": "Nincs csatlakoztatható út",
         "description": "Ez az épület egyetlen úthoz sem tud csatlakozni. Ez jelentősen megnehezíti az ellátást, az ingázást és a vásárlást, ezért építs utat a közelébe."
+      },
+      "infraDisconnectedElectricity": {
+        "title": "Nincs csatlakoztatva távvezeték",
+        "description": "Ehhez a létesítményhez nincs távvezeték csatlakoztatva. Csatlakoztatásig nem tud áramot szolgáltatni vagy fogadni."
+      },
+      "infraDisconnectedWater": {
+        "title": "Nincs csatlakoztatva vízvezeték",
+        "description": "Ehhez a létesítményhez nincs vízvezeték csatlakoztatva. Csatlakoztatásig nem tud vizet szolgáltatni vagy fogadni."
+      },
+      "infraDisconnectedPipeline": {
+        "title": "Nincs csatlakoztatva csővezeték",
+        "description": "Ehhez a létesítményhez nincs csővezeték csatlakoztatva. Csatlakoztatásig nem tud kőolajat szállítani vagy fogadni."
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "Nincs villamosított pálya vagy távvezeték csatlakoztatva",
+        "description": "Ehhez a létesítményhez nincs villamosított pálya vagy távvezeték csatlakoztatva. Csatlakoztatásig nem kap áramot."
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "Nincs csatlakoztatva teherszállítási vonal",
+        "description": "Ehhez a létesítményhez nincs teherszállítási vonal csatlakoztatva. Vonal létrehozásáig nem szállítható áru."
       }
     },
     "infra": {

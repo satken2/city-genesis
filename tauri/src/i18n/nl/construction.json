@@ -92,8 +92,6 @@
     "runningCostWage": "waarvan loonkosten",
     "runningCostMaterial": "waarvan grondstofkosten",
     "runningCostBudget": "Betaald uit budget",
-    "runningCostNote": "Exploitatiekosten zijn een schatting per beurt ({{days}} dagen) bij volledige bedrijfsvoering",
-    "runningCostNoteNoDays": "Exploitatiekosten zijn een schatting per beurt bij volledige bedrijfsvoering",
     "unitPeopleValue": "{{value}} personen",
     "effectRangeTitle": "Bereik",
     "effectRangeArea": "Gebied dat het aanbod bereikt",

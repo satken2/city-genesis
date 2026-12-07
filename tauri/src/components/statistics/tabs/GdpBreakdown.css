@@ -7,20 +7,20 @@
   margin: 0 0 6px;
   font-size: 1.08rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
 }
 
 /* Headline */
 .gdp-headline__label {
   font-size: 1rem;
   font-weight: 600;
-  color: #7b8fa5;
+  color: var(--flat-text-label);
 }
 
 .gdp-headline__value {
   font-size: 2.08rem;
   font-weight: 700;
-  color: #e2e8f0;
+  color: var(--flat-text);
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
@@ -33,12 +33,12 @@
   margin: 0.25rem 0 0.75rem 0;
   padding: 0;
   font-size: 1rem;
-  color: #8ba3bb;
+  color: var(--flat-text-label);
 }
 
 .gdp-headline__sources strong {
   margin-inline-start: 0.3rem;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
   font-weight: 600;
 }
 
@@ -56,14 +56,14 @@
 .gdp-tile dt {
   font-size: 1rem;
   font-weight: 600;
-  color: #7b8fa5;
+  color: var(--flat-text-label);
 }
 
 .gdp-tile dd {
   margin: 0.1rem 0 0 0;
   font-size: 1.2rem;
   font-weight: 700;
-  color: #e2e8f0;
+  color: var(--flat-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -99,19 +99,18 @@
 .gdp-legend__swatch {
   width: 0.75rem;
   height: 0.75rem;
-  border-radius: 2px;
   align-self: center;
 }
 
 .gdp-legend__label {
-  color: #cbd5e1;
+  color: var(--flat-text-body);
   min-width: 0;
 }
 
 .gdp-legend__note {
   display: block;
   font-size: 0.93rem;
-  color: #8ba3bb;
+  color: var(--flat-text-label);
 }
 
 .gdp-legend__value,
@@ -121,12 +120,12 @@
 }
 
 .gdp-legend__value {
-  color: #e2e8f0;
+  color: var(--flat-text);
   font-weight: 600;
 }
 
 .gdp-legend__share {
-  color: #8ba3bb;
+  color: var(--flat-text-label);
 }
 
 /* Flow */
@@ -135,16 +134,15 @@
 }
 
 .gdp-tooltip {
-  background: #1a2230;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
+  background: var(--flat-raised);
+  box-shadow: var(--flat-shadow);
   padding: 0.35rem 0.6rem;
   font-size: 1rem;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
 }
 
 .gdp-tooltip strong {
-  color: #f8fafc;
+  color: var(--flat-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -169,7 +167,7 @@
   width: 100%;
   padding: 0.3rem 0.25rem;
   font-size: 1rem;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
   box-sizing: border-box;
 }
 
@@ -188,11 +186,11 @@
 
 .gdp-row--sub {
   padding-inline-start: 1.5rem;
-  color: #a4bccc;
+  color: var(--flat-text-label);
 }
 
 .gdp-row__chevron {
-  color: #8ba3bb;
+  color: var(--flat-text-label);
   transition: transform 0.15s;
 }
 
@@ -208,7 +206,7 @@
 .gdp-row__meta {
   display: block;
   font-size: 0.93rem;
-  color: #6b8299;
+  color: var(--flat-text-muted);
 }
 
 .gdp-row__value,
@@ -218,12 +216,12 @@
 }
 
 .gdp-row__value {
-  color: #e2e8f0;
+  color: var(--flat-text);
   font-weight: 600;
 }
 
 .gdp-row__share {
-  color: #8ba3bb;
+  color: var(--flat-text-label);
 }
 
 .gdp-bar {
@@ -249,15 +247,15 @@
   text-align: start;
   font-weight: 600;
   font-size: 1rem;
-  color: #8ba3bb;
+  color: var(--flat-text-label);
   padding: 0.25rem 0.4rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--flat-raised-hover);
 }
 
 .gdp-table td {
   padding: 0.3rem 0.4rem;
-  color: #cbd5e1;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  color: var(--flat-text-body);
+  border-bottom: 1px solid var(--flat-raised);
 }
 
 .gdp-table .gdp-table__num {

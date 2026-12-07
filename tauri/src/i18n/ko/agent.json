@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "실화(작은 불)",
-        "description": "건물에서 실화가 발생했지만 소규모로 진화되었습니다."
+        "description": "건물에서 화재가 발생했으나, 소방 대응이나 건물의 내화 성능으로 큰 피해가 나기 전에 진압되었습니다."
       },
       "infraDisconnected": {
         "title": "인프라망 미접속",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "범죄 징후",
-        "description": "이 건물에서 범죄 징후가 확인되었습니다. 치안 악화에 주의하세요."
+        "description": "이 건물에서 범죄 징후가 있었으나, 경찰의 대응으로 실제 피해는 사전에 막아냈습니다."
       },
       "laborShortage": {
         "title": "노동력 부족",
@@ -153,6 +153,26 @@
       "noRoadAccess": {
         "title": "연결할 도로 없음",
         "description": "이 건물이 연결할 수 있는 도로가 없습니다. 물자 조달과 출퇴근·쇼핑 접근성이 크게 불리해지므로 근처에 도로를 건설하세요."
+      },
+      "infraDisconnectedElectricity": {
+        "title": "송전선 미연결",
+        "description": "이 시설에 송전선이 연결되어 있지 않습니다. 송전선으로 연결될 때까지 전기를 공급하거나 받을 수 없습니다."
+      },
+      "infraDisconnectedWater": {
+        "title": "도수관 미연결",
+        "description": "이 시설에 도수관이 연결되어 있지 않습니다. 도수관으로 연결될 때까지 물을 공급하거나 받을 수 없습니다."
+      },
+      "infraDisconnectedPipeline": {
+        "title": "파이프라인 미연결",
+        "description": "이 시설에 파이프라인이 연결되어 있지 않습니다. 파이프라인으로 연결될 때까지 원유를 공급하거나 받을 수 없습니다."
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "전철화 선로·송전선 미연결",
+        "description": "이 시설에 전철화된 선로나 송전선이 연결되어 있지 않습니다. 연결될 때까지 전기를 받을 수 없습니다."
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "화물 노선 미연결",
+        "description": "이 시설에 화물 운송 노선이 연결되어 있지 않습니다. 노선을 설정할 때까지 화물을 수송할 수 없습니다."
       }
     },
     "infra": {

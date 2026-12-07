@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "失火（小火）",
-        "description": "建築內發生失火，但已控制在小範圍內。"
+        "description": "建築內發生了起火，但在消防應變或建築耐火性能的作用下，在造成嚴重損失前便已被控制。"
       },
       "infraDisconnected": {
         "title": "未接入基礎設施網路",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "犯罪徵兆",
-        "description": "此建築出現犯罪徵兆。請注意治安惡化。"
+        "description": "該建築出現了犯罪徵兆，但在警方的應對下，已將實際危害防範於未然。"
       },
       "laborShortage": {
         "title": "勞動力不足",
@@ -153,6 +153,26 @@
       "noRoadAccess": {
         "title": "無可用道路連接",
         "description": "此建築沒有可連接的道路。物資調度、通勤與購物的通行條件會明顯不利，請在附近興建道路。"
+      },
+      "infraDisconnectedElectricity": {
+        "title": "未連接輸電線",
+        "description": "此設施尚未連接輸電線。在連入輸電線之前，無法供應或接收電力。"
+      },
+      "infraDisconnectedWater": {
+        "title": "未連接輸水管",
+        "description": "此設施尚未連接輸水管。在連入輸水管之前，無法供應或接收供水。"
+      },
+      "infraDisconnectedPipeline": {
+        "title": "未連接輸油管線",
+        "description": "此設施尚未連接輸油管線。在連入管線之前，無法供應或接收原油。"
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "未連接電氣化軌道或輸電線",
+        "description": "此設施尚未連接電氣化軌道或輸電線。在連接之前無法接收電力。"
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "未連接貨運路線",
+        "description": "此設施尚未連接貨運路線。在設定路線之前無法運輸貨物。"
       }
     },
     "infra": {

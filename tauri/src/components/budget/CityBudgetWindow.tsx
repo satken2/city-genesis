@@ -404,7 +404,7 @@ function ChartValueTooltip({
   );
 }
 
-export function CityBudgetWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
+export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBaseUrl: string; initialEditing?: boolean }) {
   const { t, i18n } = useTranslation();
   const remPx = useRemPx();
   const masterData = useMasterData();
@@ -426,7 +426,7 @@ export function CityBudgetWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const [error, setError] = useState<string | null>(null);
   // Slider visibility toggle shared by budget and tax tabs. Hidden by default for viewing numeric badges only;
   // all cards show sliders only while the "Edit" button is active.
-  const [isEditing, setIsEditing] = useState(false);
+  const [isEditing, setIsEditing] = useState(initialEditing);
 
   useHintbarText(t("hint.cityBudget"));
 

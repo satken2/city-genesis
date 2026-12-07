@@ -458,10 +458,15 @@ export async function openWindow(payload: OpenWindowPayload): Promise<void> {
   if (existing) {
     const label = existing.label;
     const wasHidden = existing.hidden;
+    const hasExtra = payload.params?.extra != null;
     if (wasHidden) {
       state.hiddenLru = state.hiddenLru.filter((hidden) => hidden !== label);
       applyMutexRules(payload.window_type);
       existing.hidden = false;
+    } else if (hasExtra) {
+      cleanupEditWindow(payload.window_type);
+    }
+    if (wasHidden || hasExtra) {
       existing.openSeq += 1;
     }
     existing.entity = payload.entity;
@@ -568,6 +573,21 @@ function sendQuietly(windowType: string, action: string, params: unknown): void 
   }
 }
 
+/** 編集系ウィンドウを閉じる・別オプションで開き直す前に Unity の編集状態と従属ウィンドウを片付ける(`cleanup_edit_window`)。 */
+function cleanupEditWindow(windowType: string): void {
+  if (!EDIT_MODE_WINDOW_TYPES.includes(windowType)) return;
+  sendQuietly(windowType, "world:change_state", { state: "STATE_NORMAL" });
+  if (windowType === "path_build") {
+    sendQuietly(windowType, "view:set_grid", { mode: "off" });
+    sendQuietly(windowType, "world:clear_highlights", { source: "path_build" });
+    closeWindowsByType("path_shape_editor");
+  }
+  if (windowType === "building_construction") {
+    sendQuietly(windowType, "world:clear_highlights", { source: "building_construction" });
+    closeWindowsByType("building_footprint_editor");
+  }
+}
+
 /**
  * ポップアップを閉じる(`close_window_by_label`)。破棄せず非表示にして再利用を待たせ、上限を超えた古いものから破棄する。
  * 閉じても React はアンマウントされないので、Unity の編集状態などの後始末はここで送る。
@@ -579,16 +599,7 @@ export function closeWindowByLabel(label: string): void {
   const entityId = window.entity?.id && /^-?\d+$/.test(window.entity.id) ? Number(window.entity.id) : null;
 
   if (EDIT_MODE_WINDOW_TYPES.includes(windowType)) {
-    sendQuietly(windowType, "world:change_state", { state: "STATE_NORMAL" });
-    if (windowType === "path_build") {
-      sendQuietly(windowType, "view:set_grid", { mode: "off" });
-      sendQuietly(windowType, "world:clear_highlights", { source: "path_build" });
-      closeWindowsByType("path_shape_editor");
-    }
-    if (windowType === "building_construction") {
-      sendQuietly(windowType, "world:clear_highlights", { source: "building_construction" });
-      closeWindowsByType("building_footprint_editor");
-    }
+    cleanupEditWindow(windowType);
   } else if (windowType === "agent_detail") {
     sendQuietly(windowType, "edit_connector:hide", {});
   } else if (windowType === "parcel_detail") {

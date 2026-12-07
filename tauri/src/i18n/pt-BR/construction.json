@@ -92,8 +92,6 @@
     "runningCostWage": "Dos quais: salários",
     "runningCostMaterial": "Dos quais: matérias-primas",
     "runningCostBudget": "Orçamento pagador",
-    "runningCostNote": "O custo operacional é uma estimativa por turno ({{days}} dias) em operação plena",
-    "runningCostNoteNoDays": "O custo operacional é uma estimativa por turno em operação plena",
     "unitPeopleValue": "{{value}} pessoas",
     "effectRangeTitle": "Área de efeito",
     "effectRangeArea": "Área alcançada pelo fornecimento",

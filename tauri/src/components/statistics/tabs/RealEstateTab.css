@@ -10,7 +10,7 @@
   gap: 12px;
   height: 100%;
   width: 100%;
-  color: #e2e8f0;
+  color: var(--flat-text);
 }
 
 .realestate-tab__header {
@@ -55,7 +55,7 @@
   margin: 0 0 2px;
   font-size: 1.08rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
 }
 
 /* Supply/demand table */
@@ -63,9 +63,7 @@
   flex: 1;
   overflow-y: auto;
   min-height: 0;
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  border-radius: 6px;
-  background: rgba(13, 20, 30, 0.5);
+  background: var(--flat-surface);
 }
 
 .realestate-table {
@@ -78,17 +76,17 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  background: #111827;
-  color: #8ba3bb;
+  background: var(--flat-raised);
+  color: var(--flat-text-label);
   font-weight: 600;
   text-align: start;
   padding: 5px 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--flat-raised-hover);
 }
 
 .realestate-table td {
   padding: 5px 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--flat-raised);
   vertical-align: middle;
 }
 
@@ -103,7 +101,7 @@
 
 .realestate-table .font-semibold {
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--flat-text);
 }
 
 /* Vacancy rate cells and bars */
@@ -123,14 +121,14 @@
 .vacancy-bar-bg {
   width: 50px;
   height: 6px;
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--flat-sunken);
   overflow: hidden;
   position: relative;
 }
 
 .vacancy-bar-fill {
   height: 100%;
-  background: #228be6;
+  background: var(--flat-accent);
   transition: width 0.3s ease;
 }
 
@@ -138,17 +136,16 @@
 .demand-pressure-badge {
   display: inline-block;
   padding: 1px 6px;
-  border-radius: 4px;
   font-size: 1rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  background: rgba(255, 255, 255, 0.04);
-  color: #94a3b8;
+  background: var(--flat-raised);
+  color: var(--flat-text-label);
 }
 
 .demand-pressure-badge.has-pressure {
-  background: rgba(250, 82, 82, 0.15);
-  color: #ff8787;
+  background: var(--flat-danger-surface);
+  color: var(--flat-danger);
 }
 
 /* Recharts container */
@@ -165,7 +162,7 @@
   place-items: center;
   height: 100%;
   font-size: 1rem;
-  color: #5a6f86;
+  color: var(--flat-text-muted);
 }
 
 .realestate-tab__loading,
@@ -174,9 +171,9 @@
   place-items: center;
   height: 200px;
   font-size: 1rem;
-  color: #9db0c5;
+  color: var(--flat-text-label);
 }
 
 .realestate-tab__error {
-  color: #ff7171;
+  color: var(--flat-danger);
 }

@@ -92,8 +92,6 @@
     "runningCostWage": "Personel gideri payı",
     "runningCostMaterial": "Hammadde gideri payı",
     "runningCostBudget": "Karşılandığı bütçe",
-    "runningCostNote": "İşletme maliyeti, tam kapasitede tur başına ({{days}} gün) tahmini tutardır",
-    "runningCostNoteNoDays": "İşletme maliyeti, tam kapasitede tur başına tahmini tutardır",
     "unitPeopleValue": "{{value}} kişi",
     "effectRangeTitle": "Etki alanı",
     "effectRangeArea": "Arzın ulaştığı alan",

@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "失火（小火）",
-        "description": "建物で失火が発生しましたが、小規模に抑えられました。"
+        "description": "建物で出火しましたが、消防の対応や建物の耐火性能により大きな被害になる前に抑えられました。"
       },
       "infraDisconnected": {
         "title": "インフラ網未接続",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "犯罪の兆候",
-        "description": "この建物で犯罪の兆候が確認されました。治安の悪化に注意してください。"
+        "description": "この建物で犯罪の兆候がありましたが、警察の対応により被害は未然に抑えられました。"
       },
       "laborShortage": {
         "title": "労働力不足",
@@ -153,6 +153,26 @@
       "noRoadAccess": {
         "title": "接続できる道路がありません",
         "description": "この建物が接続できる道路がありません。物資の調達や通勤・買い物のアクセスが大きく不利になるため、近くに道路を建設してください。"
+      },
+      "infraDisconnectedElectricity": {
+        "title": "送電線が未接続",
+        "description": "この施設に送電線が接続されていません。送電線でつなぐまで電気の供給・受け取りができません。"
+      },
+      "infraDisconnectedWater": {
+        "title": "導水管が未接続",
+        "description": "この施設に導水管が接続されていません。導水管でつなぐまで水の供給・受け取りができません。"
+      },
+      "infraDisconnectedPipeline": {
+        "title": "パイプラインが未接続",
+        "description": "この施設にパイプラインが接続されていません。パイプラインでつなぐまで原油の供給・受け取りができません。"
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "電化軌道・送電線が未接続",
+        "description": "この施設に電化された軌道または送電線が接続されていません。接続されるまで電気を受け取れません。"
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "貨物路線が未接続",
+        "description": "この施設に貨物輸送路線が接続されていません。路線を設定するまで荷物の輸送ができません。"
       }
     },
     "infra": {

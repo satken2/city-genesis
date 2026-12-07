@@ -92,8 +92,6 @@
     "runningCostWage": "그중 인건비",
     "runningCostMaterial": "그중 원료비",
     "runningCostBudget": "지출 예산",
-    "runningCostNote": "운영 비용은 1턴({{days}}일)당 최대 가동 시의 추정액입니다",
-    "runningCostNoteNoDays": "운영 비용은 1턴당 최대 가동 시의 추정액입니다",
     "unitPeopleValue": "{{value}}명",
     "effectRangeTitle": "효과 범위",
     "effectRangeArea": "공급이 닿는 범위",

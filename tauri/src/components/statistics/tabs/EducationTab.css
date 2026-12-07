@@ -5,7 +5,7 @@
   gap: 12px;
   height: 100%;
   width: 100%;
-  color: #e2e8f0;
+  color: var(--flat-text);
   box-sizing: border-box;
 }
 
@@ -71,7 +71,7 @@
   margin: 0 0 2px;
   font-size: 1.08rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
 }
 
 .edu-card__chart-container-level {
@@ -112,12 +112,11 @@
 .edu-legend__bullet {
   width: 10px;
   height: 10px;
-  border-radius: 2px;
   flex-shrink: 0;
 }
 
 .edu-legend__label {
-  color: #94a3b8;
+  color: var(--flat-text-label);
   flex-grow: 1;
   white-space: nowrap;
   overflow: hidden;
@@ -126,7 +125,7 @@
 
 .edu-legend__value {
   font-weight: 600;
-  color: #e2e8f0;
+  color: var(--flat-text);
   flex-shrink: 0;
 }
 
@@ -143,7 +142,7 @@
   margin: 0;
   font-size: 1.08rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
   display: flex;
   align-items: baseline;
   gap: 6px;
@@ -153,16 +152,14 @@
 .edu-schools-list__count {
   font-size: 1rem;
   font-weight: 400;
-  color: #8ba3bb;
+  color: var(--flat-text-label);
 }
 
 .edu-schools-list__body {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  border-radius: 6px;
-  background: rgba(13, 20, 30, 0.5);
+  background: var(--flat-surface);
 }
 
 .edu-schools-list__empty {
@@ -171,7 +168,7 @@
   height: 100%;
   min-height: 60px;
   padding: 12px;
-  color: #64748b;
+  color: var(--flat-text-muted);
   font-size: 1rem;
 }
 
@@ -188,15 +185,15 @@
   text-align: start;
   padding: 5px 8px;
   font-weight: 600;
-  background: #111827;
-  color: #8ba3bb;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--flat-raised);
+  color: var(--flat-text-label);
+  border-bottom: 1px solid var(--flat-raised-hover);
 }
 
 .edu-schools-table td {
   padding: 5px 8px;
-  color: #e2e8f0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  color: var(--flat-text);
+  border-bottom: 1px solid var(--flat-raised);
   vertical-align: middle;
 }
 
@@ -212,7 +209,7 @@
 }
 
 .edu-schools-table__cell--muted {
-  color: #8ba3bb;
+  color: var(--flat-text-label);
 }
 
 .edu-schools-table__cell--meter {
@@ -223,7 +220,7 @@
   background: none;
   border: none;
   padding: 0;
-  color: #4ea1ff;
+  color: var(--flat-accent);
   cursor: pointer;
   font: inherit;
   text-align: start;
@@ -236,7 +233,7 @@
 
 .edu-schools-table .entity-link:hover {
   text-decoration: underline;
-  color: #7cb9ff;
+  color: var(--flat-text);
 }
 
 /* Specialized Skill chart (one grid cell) */
@@ -252,7 +249,7 @@
   margin: 0;
   font-size: 1.08rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
   flex-shrink: 0;
 }
 
@@ -273,14 +270,14 @@
 
 .edu-skill-card__capacity-label {
   font-size: 1rem;
-  color: #8ba3bb;
+  color: var(--flat-text-label);
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .edu-no-capacity {
   font-size: 1rem;
-  color: #5a6f86;
+  color: var(--flat-text-muted);
 }
 
 /* Loading and errors */
@@ -289,10 +286,10 @@
   display: grid;
   place-items: center;
   height: 200px;
-  color: #9db0c5;
+  color: var(--flat-text-label);
   font-size: 1rem;
 }
 
 .stats-tab-error {
-  color: #ff7171;
+  color: var(--flat-danger);
 }

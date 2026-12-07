@@ -92,8 +92,6 @@
     "runningCostWage": "josta henkilöstökulut",
     "runningCostMaterial": "josta raaka-ainekulut",
     "runningCostBudget": "Rahoittava budjetti",
-    "runningCostNote": "Käyttökulut ovat arvio vuoroa ({{days}} päivää) kohden täydellä käyttöasteella",
-    "runningCostNoteNoDays": "Käyttökulut ovat arvio vuoroa kohden täydellä käyttöasteella",
     "unitPeopleValue": "{{value}} hlö",
     "effectRangeTitle": "Vaikutusalue",
     "effectRangeArea": "Alue, jolle palvelu ulottuu",

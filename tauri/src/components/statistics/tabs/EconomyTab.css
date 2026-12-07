@@ -2,8 +2,7 @@
  * Economy tab styles.
  *
  * Styles the table of statistics by good and the bars inside its cells.
- * Uses white text on a dark background to blend into the dark theme, with a different
- * dark bar color for each column.
+ * Each column's bars use the translucent flow color of the economic trend chart.
  */
 
 /* Fit the table within the tab height and scroll inside its frame so the economic trend overlay backdrop can cover the entire tab. */
@@ -23,15 +22,11 @@
   min-height: 0;
 }
 
-.econ-tab__body .flat-tabs {
-  padding: 0;
-}
-
 .econ-tab__title {
   margin: 0;
   font-size: 1.46rem;
   font-weight: 700;
-  color: #e2e8f0;
+  color: var(--flat-text);
 }
 
 .econ-tab__loading,
@@ -39,11 +34,11 @@
   display: grid;
   place-items: center;
   height: 200px;
-  color: #9db0c5;
+  color: var(--flat-text-label);
 }
 
 .econ-tab__error {
-  color: #ff7171;
+  color: var(--flat-danger);
 }
 
 /* ========== Table layout ========== */
@@ -51,8 +46,7 @@
 .econ-tab__table-container {
   min-height: 0;
   overflow: auto;
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  background: rgba(13, 20, 30, 0.5);
+  background: var(--flat-surface);
 }
 
 .econ-table {
@@ -64,10 +58,10 @@
 
 .econ-table__header {
   padding: 8px 12px;
-  background: #111827;
-  color: #8ba3bb;
+  background: var(--flat-raised);
+  color: var(--flat-text-label);
   font-weight: 600;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--flat-raised-hover);
   white-space: nowrap;
 }
 
@@ -76,29 +70,29 @@
 }
 
 .econ-table__row {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--flat-raised);
   cursor: pointer;
   transition: background 0.12s ease;
 }
 
 .econ-table__row:hover {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--flat-raised);
 }
 
 .econ-table__cell {
   padding: 8px 12px;
   vertical-align: middle;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
 }
 
 .econ-table__cell--product {
   font-weight: 600;
-  color: #e2e8f0;
+  color: var(--flat-text);
 }
 
 .econ-table__id {
   font-size: 1rem;
-  color: #5a6f86;
+  color: var(--flat-text-muted);
 }
 
 .econ-table__cell--price {
@@ -132,32 +126,24 @@
   position: relative;
   z-index: 2;
   font-weight: 600;
-  color: #ffffff; /* White text */
+  color: var(--flat-text); /* White text */
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); /* Improve readability where bars overlap. */
 }
 
 /* ========== Bar colors by column ========== */
 
-/* Production: dark blue */
 .econ-table__bar--production {
-  background-color: rgba(29, 78, 216, 0.55);
-  border-inline-end: 2px solid rgba(59, 130, 246, 0.85);
+  background-color: color-mix(in srgb, var(--flat-series-1) 55%, transparent);
 }
 
-/* Consumption: dark red */
 .econ-table__bar--consumption {
-  background-color: rgba(185, 28, 28, 0.55);
-  border-inline-end: 2px solid rgba(239, 68, 68, 0.85);
+  background-color: color-mix(in srgb, var(--flat-series-2) 55%, transparent);
 }
 
-/* Exports: dark green */
 .econ-table__bar--export {
-  background-color: rgba(4, 120, 87, 0.55);
-  border-inline-end: 2px solid rgba(16, 185, 129, 0.85);
+  background-color: color-mix(in srgb, var(--flat-series-3) 55%, transparent);
 }
 
-/* Imports: dark purple */
 .econ-table__bar--import {
-  background-color: rgba(109, 40, 217, 0.55);
-  border-inline-end: 2px solid rgba(139, 92, 246, 0.85);
+  background-color: color-mix(in srgb, var(--flat-series-4) 55%, transparent);
 }

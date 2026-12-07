@@ -92,8 +92,6 @@
     "runningCostWage": "其中人事費",
     "runningCostMaterial": "其中原料費",
     "runningCostBudget": "支出預算",
-    "runningCostNote": "營運成本為每回合（{{days}}天）滿載運轉時的估算值",
-    "runningCostNoteNoDays": "營運成本為每回合滿載運轉時的估算值",
     "unitPeopleValue": "{{value}}人",
     "effectRangeTitle": "效果範圍",
     "effectRangeArea": "供給可達範圍",

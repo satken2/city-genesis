@@ -31,6 +31,7 @@ import {
 import { useEpochCachedStats } from "../useEpochCache";
 import { useMasterData } from "../../../contexts/MasterDataContext";
 import { PathLink } from "../../common/PathLink";
+import { FlatTabs } from "../../common/FlatTabs";
 import "./AccidentsTab.css";
 import { useRemPx } from "../../../hooks/useRemPx";
 
@@ -104,22 +105,31 @@ type AccidentsStats = {
   police_stations: StationItem[];
 };
 
-// --- Colors (warm colors suggesting warnings/disasters, plus cool colors for police) ---
-const COLOR_TRAFFIC = "#f59e0b"; // Traffic accidents: orange.
-const COLOR_COLLAPSE = "#ef4444"; // Building collapses: red.
-const COLOR_FIRE = "#fb7185"; // Fire: rose.
-const COLOR_CRIME = "#06b6d4"; // Crime: cyan.
-const COLOR_CRIME_SIGN = "rgba(6, 182, 212, 0.35)"; // Signs of crime.
-
 const CHART_MARGIN = { top: 10, right: 15, left: 5, bottom: 5 };
 const Y_AXIS_WIDTH_REM = 2.78; // Y-axis width (rem). Convert to px with useRemPx when rendering.
-const AXIS_TICK = { fontSize: "0.83rem", fill: "#8ba3bb" };
+const AXIS_TICK = { fontSize: "0.83rem", fill: "var(--flat-text-label)" };
 const TOOLTIP_STYLE = {
-  background: "#1a2230",
-  border: "1px solid rgba(255,255,255,0.1)",
-  borderRadius: "4px",
+  background: "var(--flat-raised)",
+  border: "none",
+  borderRadius: 0,
+  boxShadow: "var(--flat-shadow)",
   fontSize: "1rem",
 };
+
+/**
+ * Hue of each incident kind, shared by its subtab chart and the fatality chart. Incidents use the deep color, and
+ * minor events in the same chart (misfires, crime signs) use the pale shade of that hue.
+ */
+const INCIDENT_COLORS = {
+  fire: "#d83a2e",
+  traffic: "#2f7ed8",
+  crime: "#c99200",
+  collapse: "#2e9e4f",
+};
+
+function paleShade(color: string): string {
+  return `color-mix(in srgb, ${color} 40%, white)`;
+}
 
 /**
  * Meter component showing workload pressure.
@@ -131,11 +141,11 @@ export function UsageMeter({ usage_ratio, goodHigh = false }: { usage_ratio: num
 
   // For pressure metrics, color by pct itself; for positive metrics, use the shortfall (100-pct) as the severity.
   const badness = goodHigh ? 100 - pct : pct;
-  let fillColor = "#10b981"; // Low pressure / sufficient: green.
+  let fillColor = "var(--flat-good)";
   if (badness > 80) {
-    fillColor = "#ef4444"; // High pressure / severe shortage: red.
+    fillColor = "var(--flat-danger)";
   } else if (badness > 50) {
-    fillColor = "#f59e0b"; // Medium pressure / slight shortage: orange.
+    fillColor = "var(--flat-warn)";
   }
 
   return (
@@ -202,7 +212,7 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
 
   const renderAxesAndGrid = () => (
     <>
-      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+      <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
       <XAxis dataKey="epoch" tick={AXIS_TICK} tickLine={false} />
       <YAxis
         width={remPx(Y_AXIS_WIDTH_REM)}
@@ -212,7 +222,7 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
       />
       <Tooltip
         contentStyle={TOOLTIP_STYLE}
-        labelStyle={{ color: "#fff" }}
+        labelStyle={{ color: "var(--flat-text)" }}
         labelFormatter={(label) => `${t("statistics.epochLabel")} ${label}`}
       />
     </>
@@ -275,25 +285,25 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
           <div className="accidents-summary-grid">
             <div className="accidents-summary-item" onClick={() => setActiveSubTab("fire")} style={{ cursor: "pointer" }}>
               <span className="accidents-summary-item__label">{t("statistics.summaryFire")}</span>
-              <span className="accidents-summary-item__value" style={{ color: COLOR_FIRE }}>
+              <span className="accidents-summary-item__value">
                 {latest.fires.length}
               </span>
             </div>
             <div className="accidents-summary-item" onClick={() => setActiveSubTab("crime")} style={{ cursor: "pointer" }}>
               <span className="accidents-summary-item__label">{t("statistics.summaryCrime")}</span>
-              <span className="accidents-summary-item__value" style={{ color: COLOR_CRIME }}>
+              <span className="accidents-summary-item__value">
                 {latest.crimes.length}
               </span>
             </div>
             <div className="accidents-summary-item" onClick={() => setActiveSubTab("traffic")} style={{ cursor: "pointer" }}>
               <span className="accidents-summary-item__label">{t("statistics.summaryTraffic")}</span>
-              <span className="accidents-summary-item__value" style={{ color: COLOR_TRAFFIC }}>
+              <span className="accidents-summary-item__value">
                 {latest.traffic_accidents.length}
               </span>
             </div>
             <div className="accidents-summary-item" onClick={() => setActiveSubTab("collapse")} style={{ cursor: "pointer" }}>
               <span className="accidents-summary-item__label">{t("statistics.summaryCollapse")}</span>
-              <span className="accidents-summary-item__value" style={{ color: COLOR_COLLAPSE }}>
+              <span className="accidents-summary-item__value">
                 {latest.collapses.length}
               </span>
             </div>
@@ -316,13 +326,13 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
                       dataKey="traffic_deaths"
                       name={t("statistics.trafficDeaths")}
                       stackId="d"
-                      fill={COLOR_TRAFFIC}
+                      fill={INCIDENT_COLORS.traffic}
                     />
                     <Bar
                       dataKey="collapse_deaths"
                       name={t("statistics.collapseDeaths")}
                       stackId="d"
-                      fill={COLOR_COLLAPSE}
+                      fill={INCIDENT_COLORS.collapse}
                       radius={[2, 2, 0, 0]}
                     />
                   </BarChart>
@@ -339,40 +349,16 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
 
       {/* ===== Bottom two-thirds: subtab switching and details ===== */}
       <div className="accidents-bottom-section">
-        <nav className="accidents-sub-tabs">
-          <button
-            type="button"
-            className={`accidents-sub-tab-btn ${activeSubTab === "fire" ? "accidents-sub-tab-btn--active" : ""}`}
-            style={{ borderBottomColor: activeSubTab === "fire" ? COLOR_FIRE : "transparent" }}
-            onClick={() => setActiveSubTab("fire")}
-          >
-            {t("statistics.subTabFire")}
-          </button>
-          <button
-            type="button"
-            className={`accidents-sub-tab-btn ${activeSubTab === "traffic" ? "accidents-sub-tab-btn--active" : ""}`}
-            style={{ borderBottomColor: activeSubTab === "traffic" ? COLOR_TRAFFIC : "transparent" }}
-            onClick={() => setActiveSubTab("traffic")}
-          >
-            {t("statistics.subTabTraffic")}
-          </button>
-          <button
-            type="button"
-            className={`accidents-sub-tab-btn ${activeSubTab === "crime" ? "accidents-sub-tab-btn--active" : ""}`}
-            style={{ borderBottomColor: activeSubTab === "crime" ? COLOR_CRIME : "transparent" }}
-            onClick={() => setActiveSubTab("crime")}
-          >
-            {t("statistics.subTabCrime")}
-          </button>
-          <button
-            type="button"
-            className={`accidents-sub-tab-btn ${activeSubTab === "collapse" ? "accidents-sub-tab-btn--active" : ""}`}
-            style={{ borderBottomColor: activeSubTab === "collapse" ? COLOR_COLLAPSE : "transparent" }}
-            onClick={() => setActiveSubTab("collapse")}
-          >
-            {t("statistics.subTabCollapse")}
-          </button>
-        </nav>
+        <FlatTabs
+          tabs={[
+            { id: "fire", label: t("statistics.subTabFire") },
+            { id: "traffic", label: t("statistics.subTabTraffic") },
+            { id: "crime", label: t("statistics.subTabCrime") },
+            { id: "collapse", label: t("statistics.subTabCollapse") },
+          ]}
+          active={activeSubTab}
+          onChange={setActiveSubTab}
+        />
 
         <div className="accidents-sub-tab-content">
           {activeSubTab === "fire" && (
@@ -394,13 +380,13 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
                             dataKey="fire_count"
                             name={t("statistics.fireCount")}
                             stackId="f"
-                            fill={COLOR_COLLAPSE}
+                            fill={INCIDENT_COLORS.fire}
                           />
                           <Bar
                             dataKey="misfire_only"
                             name={t("statistics.misfireCount")}
                             stackId="f"
-                            fill="rgba(239, 68, 68, 0.35)"
+                            fill={paleShade(INCIDENT_COLORS.fire)}
                             radius={[2, 2, 0, 0]}
                           />
                         </BarChart>
@@ -478,7 +464,7 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
                           <Bar
                             dataKey="traffic_accident_count"
                             name={t("statistics.summaryTraffic")}
-                            fill={COLOR_TRAFFIC}
+                            fill={INCIDENT_COLORS.traffic}
                             radius={[2, 2, 0, 0]}
                           />
                         </BarChart>
@@ -542,7 +528,7 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
               <div className="accidents-tab-split__left">
                 {/* Crime history chart */}
                 <section className="accidents-chart" style={{ flex: 1 }}>
-                  <h3 className="accidents-chart__title" style={{ borderInlineStartColor: COLOR_CRIME }}>
+                  <h3 className="accidents-chart__title">
                     {t("statistics.crimeCountHistory")}
                   </h3>
                   <div className="accidents-chart__area">
@@ -555,13 +541,13 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
                             dataKey="crime_count"
                             name={t("statistics.crimeCount")}
                             stackId="c"
-                            fill={COLOR_CRIME}
+                            fill={INCIDENT_COLORS.crime}
                           />
                           <Bar
                             dataKey="crime_sign_count"
                             name={t("statistics.crimeSignCount")}
                             stackId="c"
-                            fill={COLOR_CRIME_SIGN}
+                            fill={paleShade(INCIDENT_COLORS.crime)}
                             radius={[2, 2, 0, 0]}
                           />
                         </BarChart>
@@ -575,7 +561,7 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
                 </section>
                 {/* Crime list */}
                 <section className="accidents-list" style={{ flex: 1 }}>
-                  <h3 className="accidents-list__title" style={{ borderInlineStartColor: COLOR_CRIME }}>
+                  <h3 className="accidents-list__title">
                     {t("statistics.crimeList")}
                     <span className="accidents-list__count">({latest.crimes.length})</span>
                   </h3>
@@ -639,7 +625,7 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
                           <Bar
                             dataKey="collapse_count"
                             name={t("statistics.summaryCollapse")}
-                            fill={COLOR_COLLAPSE}
+                            fill={INCIDENT_COLORS.collapse}
                             radius={[2, 2, 0, 0]}
                           />
                         </BarChart>
@@ -653,7 +639,7 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
                 </section>
                 {/* Collapse list */}
                 <section className="accidents-list" style={{ flex: 1 }}>
-                  <h3 className="accidents-list__title" style={{ borderInlineStartColor: COLOR_COLLAPSE }}>
+                  <h3 className="accidents-list__title">
                     {t("statistics.collapseList")}
                     <span className="accidents-list__count">
                       ({latest.collapses.length})

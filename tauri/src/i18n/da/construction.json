@@ -92,8 +92,6 @@
     "runningCostWage": "heraf løn",
     "runningCostMaterial": "heraf råvarer",
     "runningCostBudget": "Betales af budget",
-    "runningCostNote": "Driftsomkostningerne er anslået pr. runde ({{days}} dage) ved fuld drift",
-    "runningCostNoteNoDays": "Driftsomkostningerne er anslået pr. runde ved fuld drift",
     "unitPeopleValue": "{{value}} personer",
     "effectRangeTitle": "Virkeområde",
     "effectRangeArea": "Område, som forsyningen når",

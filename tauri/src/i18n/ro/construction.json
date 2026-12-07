@@ -92,8 +92,6 @@
     "runningCostWage": "din care salarii",
     "runningCostMaterial": "din care materii prime",
     "runningCostBudget": "Finanțat din bugetul",
-    "runningCostNote": "Costul de funcționare este o estimare pe tură ({{days}} zile) la capacitate maximă",
-    "runningCostNoteNoDays": "Costul de funcționare este o estimare pe tură la capacitate maximă",
     "unitPeopleValue": "{{value}} pers.",
     "effectRangeTitle": "Rază de acțiune",
     "effectRangeArea": "Zona acoperită de serviciu",

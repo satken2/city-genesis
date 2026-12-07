@@ -31,16 +31,16 @@
 .biz-filter__label {
   font-size: 1rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: var(--flat-text-label);
 }
 
 .biz-filter__select {
   min-width: 160px;
   padding: 6px 10px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
-  color: #e2e8f0;
+  border-radius: 0;
+  border: 0;
+  background: var(--flat-raised);
+  color: var(--flat-text);
   font: inherit;
   font-size: 1rem;
   cursor: pointer;
@@ -48,18 +48,18 @@
 
 .biz-filter__select:focus {
   outline: none;
-  border-color: rgba(78, 161, 255, 0.5);
+  box-shadow: inset 0 -2px 0 var(--flat-accent);
 }
 
 .biz-filter__count {
   margin-inline-start: auto;
   align-self: center;
   font-size: 1rem;
-  color: #94a3b8;
+  color: var(--flat-text-label);
 }
 
 .biz-filter__capped {
-  color: #eab308;
+  color: var(--flat-warn);
 }
 
 /* ========== Results table ========== */
@@ -68,41 +68,39 @@
   flex: 1;
   min-height: 0;
   overflow: auto;
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  border-radius: 6px;
-  background: rgba(13, 20, 30, 0.5);
+  background: var(--flat-surface);
 }
 
 .biz-status {
   padding: 24px;
   text-align: center;
-  color: #94a3b8;
+  color: var(--flat-text-label);
   font-size: 1rem;
 }
 
 .biz-status--error {
-  color: #f87171;
+  color: var(--flat-danger);
 }
 
 .biz-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 1rem;
-  color: #e2e8f0;
+  color: var(--flat-text);
 }
 
 .biz-table thead th {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: #111827;
+  background: var(--flat-raised);
   padding: 8px 12px;
   text-align: start;
   font-weight: 600;
   font-size: 1rem;
-  color: #8ba3bb;
+  color: var(--flat-text-label);
   white-space: nowrap;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--flat-raised-hover);
   user-select: none;
 }
 
@@ -120,11 +118,11 @@
 }
 
 .biz-th--sortable:hover {
-  color: #cbd5e1;
+  color: var(--flat-text-body);
 }
 
 .biz-th--active {
-  color: #4ea1ff;
+  color: var(--flat-accent);
 }
 
 .biz-th__arrow {
@@ -135,7 +133,7 @@
 
 .biz-table tbody td {
   padding: 8px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--flat-raised);
   white-space: nowrap;
 }
 
@@ -149,7 +147,7 @@
 }
 
 .biz-col-id {
-  color: #94a3b8;
+  color: var(--flat-text-label);
   font-variant-numeric: tabular-nums;
 }
 
@@ -159,5 +157,5 @@
 }
 
 .biz-row:hover {
-  background: rgba(78, 161, 255, 0.08);
+  background: var(--flat-raised);
 }

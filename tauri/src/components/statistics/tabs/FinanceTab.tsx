@@ -37,11 +37,12 @@ type FinanceStats = {
 };
 
 const CHART_MARGIN = { top: 12, right: 16, left: 10, bottom: 0 };
-const AXIS_TICK = { fontSize: "0.93rem", fill: "#8ba3bb" };
+const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--flat-text-label)" };
 const TOOLTIP_STYLE = {
-  background: "#1a2230",
-  border: "1px solid rgba(255,255,255,0.1)",
-  borderRadius: "4px",
+  background: "var(--flat-raised)",
+  border: "none",
+  borderRadius: 0,
+  boxShadow: "var(--flat-shadow)",
   fontSize: "1rem",
 };
 
@@ -98,13 +99,13 @@ export function FinanceTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               <div className="finance-chart-card__graph">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={gdpChartData} margin={CHART_MARGIN}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#253246" />
-                    <XAxis dataKey="epoch" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "#253246" }} />
-                    <YAxis tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "#253246" }} width={remPx(5.56)} tickFormatter={(v) => formatCompactAmount(Number(v), locale, true)} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
+                    <XAxis dataKey="epoch" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "var(--flat-raised-hover)" }} />
+                    <YAxis tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "var(--flat-raised-hover)" }} width={remPx(5.56)} tickFormatter={(v) => formatCompactAmount(Number(v), locale, true)} />
                     <Tooltip contentStyle={TOOLTIP_STYLE} labelFormatter={(label) => `Epoch ${label}`} formatter={(value: any) => formatExactAmount(Number(value), locale, true)} />
                     <Legend wrapperStyle={{ fontSize: "0.93rem" }} iconType="plainline" />
-                    <Line type="monotone" dataKey="nominal" name={t("financialPolicy.nominalGdp")} stroke="#4ea1ff" strokeWidth={2} dot={false} activeDot={{ r: 4 }} isAnimationActive={false} />
-                    <Line type="monotone" dataKey="real" name={t("financialPolicy.realGdp")} stroke="#c084fc" strokeWidth={2} strokeDasharray="5 4" dot={false} activeDot={{ r: 4 }} isAnimationActive={false} />
+                    <Line type="monotone" dataKey="nominal" name={t("financialPolicy.nominalGdp")} stroke="var(--flat-series-1)" strokeWidth={2} dot={false} activeDot={{ r: 4 }} isAnimationActive={false} />
+                    <Line type="monotone" dataKey="real" name={t("financialPolicy.realGdp")} stroke="var(--flat-series-2)" strokeWidth={2} strokeDasharray="5 4" dot={false} activeDot={{ r: 4 }} isAnimationActive={false} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
@@ -115,11 +116,11 @@ export function FinanceTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               <div className="finance-chart-card__graph">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={priceChartData} margin={CHART_MARGIN}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#253246" />
-                    <XAxis dataKey="epoch" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "#253246" }} />
-                    <YAxis tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "#253246" }} width={remPx(5.56)} tickFormatter={(v) => v.toFixed(2)} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
+                    <XAxis dataKey="epoch" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "var(--flat-raised-hover)" }} />
+                    <YAxis tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "var(--flat-raised-hover)" }} width={remPx(5.56)} tickFormatter={(v) => v.toFixed(2)} />
                     <Tooltip contentStyle={TOOLTIP_STYLE} labelFormatter={(label) => `Epoch ${label}`} formatter={(value: any) => `${Number(value).toFixed(3)} (${(Number(value) * 100).toFixed(1)}%)`} />
-                    <Line type="monotone" dataKey="price" stroke="#10b981" strokeWidth={2} dot={false} activeDot={{ r: 4 }} isAnimationActive={false} />
+                    <Line type="monotone" dataKey="price" stroke="var(--flat-series-1)" strokeWidth={2} dot={false} activeDot={{ r: 4 }} isAnimationActive={false} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>

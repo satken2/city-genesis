@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "Brannstart (liten brann)",
-        "description": "Det begynte å brenne i bygningen, men brannen ble holdt liten."
+        "description": "Det brøt ut brann i bygningen, men brannvesenets innsats eller bygningens brannmotstand stanset den før det oppsto større skader."
       },
       "infraDisconnected": {
         "title": "Ikke koblet til infrastrukturnettet",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "Tegn på kriminalitet",
-        "description": "Det er observert tegn på kriminalitet i denne bygningen. Følg med på om tryggheten blir dårligere."
+        "description": "Det ble observert tegn til kriminalitet ved denne bygningen, men politiets innsats forhindret faktisk skade."
       },
       "laborShortage": {
         "title": "Mangel på arbeidskraft",
@@ -153,6 +153,26 @@
       "noRoadAccess": {
         "title": "Ingen vei å koble til",
         "description": "Bygningen har ingen vei den kan kobles til. Tilgangen for varer, pendling og handel blir kraftig svekket, så bygg en vei i nærheten."
+      },
+      "infraDisconnectedElectricity": {
+        "title": "Kraftlinje ikke tilkoblet",
+        "description": "Ingen kraftlinje er koblet til dette anlegget. Det kan ikke levere eller motta strøm før det er tilkoblet."
+      },
+      "infraDisconnectedWater": {
+        "title": "Vannledning ikke tilkoblet",
+        "description": "Ingen vannledning er koblet til dette anlegget. Det kan ikke levere eller motta vann før det er tilkoblet."
+      },
+      "infraDisconnectedPipeline": {
+        "title": "Rørledning ikke tilkoblet",
+        "description": "Ingen rørledning er koblet til dette anlegget. Det kan ikke levere eller motta olje før det er tilkoblet."
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "Elektrifisert spor eller kraftlinje ikke tilkoblet",
+        "description": "Verken elektrifisert spor eller kraftlinje er koblet til dette anlegget. Det kan ikke motta strøm før det er tilkoblet."
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "Godslinje ikke tilkoblet",
+        "description": "Ingen godstransportlinje er koblet til dette anlegget. Gods kan ikke fraktes før en linje er opprettet."
       }
     },
     "infra": {

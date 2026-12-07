@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "Zaprószenie ognia (niewielki pożar)",
-        "description": "W budynku doszło do zaprószenia ognia, ale udało się je szybko opanować."
+        "description": "W budynku wybuchł pożar, lecz akcja straży pożarnej lub odporność ogniowa budynku opanowały go, zanim powstały poważne szkody."
       },
       "infraDisconnected": {
         "title": "Brak podłączenia do sieci infrastruktury",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "Oznaki przestępczości",
-        "description": "W tym budynku zauważono oznaki przestępczości. Uważaj na pogarszające się bezpieczeństwo publiczne."
+        "description": "W tym budynku pojawiły się oznaki przestępczości, lecz reakcja policji zapobiegła rzeczywistym stratom."
       },
       "laborShortage": {
         "title": "Niedobór siły roboczej",
@@ -153,6 +153,26 @@
       "noRoadAccess": {
         "title": "Brak drogi do podłączenia",
         "description": "Ten budynek nie ma drogi, do której mógłby się podłączyć. Znacznie utrudnia to zaopatrzenie oraz dojazdy do pracy i na zakupy, więc zbuduj drogę w pobliżu."
+      },
+      "infraDisconnectedElectricity": {
+        "title": "Brak podłączonej linii energetycznej",
+        "description": "Do tego obiektu nie jest podłączona żadna linia energetyczna. Nie może on dostarczać ani odbierać prądu do czasu podłączenia."
+      },
+      "infraDisconnectedWater": {
+        "title": "Brak podłączonego wodociągu",
+        "description": "Do tego obiektu nie jest podłączony żaden wodociąg. Nie może on dostarczać ani odbierać wody do czasu podłączenia."
+      },
+      "infraDisconnectedPipeline": {
+        "title": "Brak podłączonego rurociągu",
+        "description": "Do tego obiektu nie jest podłączony żaden rurociąg. Nie może on dostarczać ani odbierać ropy do czasu podłączenia."
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "Brak zelektryfikowanego toru lub linii energetycznej",
+        "description": "Do tego obiektu nie podłączono zelektryfikowanego toru ani linii energetycznej. Nie może odbierać prądu do czasu podłączenia."
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "Brak podłączonej linii towarowej",
+        "description": "Do tego obiektu nie podłączono żadnej linii towarowej. Towary nie mogą być przewożone do czasu utworzenia linii."
       }
     },
     "infra": {

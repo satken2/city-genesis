@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "失火（小火）",
-        "description": "建筑内发生失火，但已控制在小范围内。"
+        "description": "建筑内发生了起火，但在消防响应或建筑耐火性能的作用下，在造成严重损失前已被控制。"
       },
       "infraDisconnected": {
         "title": "未接入基础设施网络",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "犯罪征兆",
-        "description": "该建筑出现犯罪征兆。请注意治安恶化。"
+        "description": "该建筑出现了犯罪苗头，但在警方的应对下，已将实际危害防患于未然。"
       },
       "laborShortage": {
         "title": "劳动力不足",
@@ -153,6 +153,26 @@
       "noRoadAccess": {
         "title": "无可用道路连接",
         "description": "该建筑没有可连接的道路。物资调配、通勤和购物通达性会受到明显影响，请在附近修建道路。"
+      },
+      "infraDisconnectedElectricity": {
+        "title": "未连接输电线",
+        "description": "该设施尚未连接输电线。在连入输电线之前，无法供应或接收电力。"
+      },
+      "infraDisconnectedWater": {
+        "title": "未连接输水管",
+        "description": "该设施尚未连接输水管。在连入输水管之前，无法供应或接收供水。"
+      },
+      "infraDisconnectedPipeline": {
+        "title": "未连接输油管道",
+        "description": "该设施尚未连接输油管道。在连入管道之前，无法供应或接收原油。"
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "未连接电气化轨道或输电线",
+        "description": "该设施尚未连接电气化轨道或输电线。在连接之前无法接收电力。"
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "未连接货运线路",
+        "description": "该设施尚未连接货运线路。在设置线路之前无法运输货物。"
       }
     },
     "infra": {

@@ -26,6 +26,17 @@ export function getPublicServiceCapacity(productId: number, supplies: Record<num
   return Math.min(capacity, (supplies[infrastructure.productId]?.supply_capacity ?? 0) * infrastructure.quantityScale);
 }
 
+function hasSupplyOrConstruction(supply: PublicServiceSupply | undefined): boolean {
+  return (supply?.supply_capacity ?? 0) > 0 || (supply?.constructing_count ?? 0) > 0;
+}
+
+/** Whether the service (and its high-pressure infrastructure, if any) has an active or constructing facility. */
+export function hasPublicServiceFacility(productId: number, supplies: Record<number, PublicServiceSupply>): boolean {
+  if (!hasSupplyOrConstruction(supplies[productId])) return false;
+  const infrastructure = getPublicServiceInfrastructure(productId);
+  return !infrastructure || hasSupplyOrConstruction(supplies[infrastructure.productId]);
+}
+
 /** Convert list capacities to the same service-side units as the chart without modifying fetched data. */
 export function getPublicServiceFacilities(productId: number, supplies: Record<number, PublicServiceSupply>): PublicFacilityAgent[] {
   const facilities = supplies[productId]?.facilities ?? [];

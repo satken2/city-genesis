@@ -92,9 +92,12 @@ export const TRAY_ICONS: HudIconDef[] = [
 ];
 
 /** Open a registered window. Failure only logs to the console, keeping the HUD usable. */
-export async function openRegisteredWindow(typeKey: string): Promise<void> {
+export async function openRegisteredWindow(typeKey: string, extra?: Record<string, unknown>): Promise<void> {
   try {
-    await invoke("open_registered_window", { windowType: typeKey });
+    await invoke(
+      "open_registered_window",
+      extra ? { windowType: typeKey, params: { extra } } : { windowType: typeKey },
+    );
   } catch (error) {
     console.error("failed to open window", typeKey, error);
   }

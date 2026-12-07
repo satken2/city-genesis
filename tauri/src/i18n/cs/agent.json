@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "Malý požár z nedbalosti",
-        "description": "V budově vznikl požár z nedbalosti, podařilo se ho však udržet v malém rozsahu."
+        "description": "V budově vypukl požár, ale zásah hasičů nebo požární odolnost budovy jej udržely pod kontrolou před vznikem větších škod."
       },
       "infraDisconnected": {
         "title": "Nepřipojeno k infrastrukturní síti",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "Známky kriminality",
-        "description": "V této budově byly zjištěny známky kriminality. Dávejte pozor na zhoršování bezpečnosti."
+        "description": "V této budově se objevily známky kriminality, ale zásah policie zabránil skutečné škodě."
       },
       "laborShortage": {
         "title": "Nedostatek pracovníků",
@@ -153,6 +153,26 @@
       "noRoadAccess": {
         "title": "Žádná silnice k připojení",
         "description": "Tato budova se nemá kam připojit k silnici. Zásobování, dojíždění do práce i nakupování jsou tím výrazně znevýhodněny; postavte poblíž silnici."
+      },
+      "infraDisconnectedElectricity": {
+        "title": "Nepřipojené elektrické vedení",
+        "description": "K tomuto zařízení není připojeno žádné elektrické vedení. Dokud nebude připojeno, nemůže dodávat ani přijímat elektřinu."
+      },
+      "infraDisconnectedWater": {
+        "title": "Nepřipojené vodovodní potrubí",
+        "description": "K tomuto zařízení není připojeno žádné vodovodní potrubí. Dokud nebude připojeno, nemůže dodávat ani přijímat vodu."
+      },
+      "infraDisconnectedPipeline": {
+        "title": "Nepřipojený ropovod",
+        "description": "K tomuto zařízení není připojen žádný ropovod. Dokud nebude připojeno, nemůže dodávat ani přijímat ropu."
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "Nepřipojená elektrifikovaná trať ani vedení",
+        "description": "K tomuto zařízení není připojena elektrifikovaná trať ani elektrické vedení. Dokud nebude připojeno, nemůže přijímat elektřinu."
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "Nepřipojená nákladní linka",
+        "description": "K tomuto zařízení není připojena žádná nákladní linka. Dokud nebude linka nastavena, nelze přepravovat náklad."
       }
     },
     "infra": {

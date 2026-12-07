@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "Mindre brand",
-        "description": "En brand uppstod i byggnaden men kunde begränsas."
+        "description": "En brand bröt ut i byggnaden, men räddningstjänstens insats eller byggnadens brandmotstånd stoppade den innan större skador uppstod."
       },
       "infraDisconnected": {
         "title": "Inte ansluten till infrastrukturnätet",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "Tecken på brottslighet",
-        "description": "Tecken på brottslighet har upptäckts i den här byggnaden. Håll koll så att tryggheten inte försämras."
+        "description": "Tecken på brottslighet upptäcktes vid den här byggnaden, men polisens insats förhindrade verklig skada."
       },
       "laborShortage": {
         "title": "Brist på arbetskraft",
@@ -153,6 +153,26 @@
       "noRoadAccess": {
         "title": "Ingen väg att ansluta till",
         "description": "Byggnaden har ingen väg att ansluta till. Det försvårar kraftigt leveranser, pendling och inköp, så bygg en väg i närheten."
+      },
+      "infraDisconnectedElectricity": {
+        "title": "Kraftledning ej ansluten",
+        "description": "Ingen kraftledning är ansluten till den här anläggningen. Den kan varken leverera eller ta emot el förrän den ansluts."
+      },
+      "infraDisconnectedWater": {
+        "title": "Vattenledning ej ansluten",
+        "description": "Ingen vattenledning är ansluten till den här anläggningen. Den kan varken leverera eller ta emot vatten förrän den ansluts."
+      },
+      "infraDisconnectedPipeline": {
+        "title": "Rörledning ej ansluten",
+        "description": "Ingen rörledning är ansluten till den här anläggningen. Den kan varken leverera eller ta emot olja förrän den ansluts."
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "Elektrifierat spår eller kraftledning ej ansluten",
+        "description": "Varken elektrifierat spår eller kraftledning är ansluten till den här anläggningen. Den kan inte ta emot el förrän den ansluts."
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "Godslinje ej ansluten",
+        "description": "Ingen godstransportlinje är ansluten till den här anläggningen. Gods kan inte transporteras förrän en linje skapas."
       }
     },
     "infra": {

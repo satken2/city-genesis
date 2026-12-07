@@ -216,19 +216,19 @@ export function RealEstateTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                     data={currentScope.history}
                     margin={CHART_MARGIN}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#253545" horizontal={true} vertical={false} />
-                    <XAxis dataKey="epoch" stroke="#8ba3bb" fontSize="0.83rem" />
-                    <YAxis width={remPx(5.56)} stroke="#8ba3bb" fontSize="0.83rem" tickFormatter={money} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" horizontal={true} vertical={false} />
+                    <XAxis dataKey="epoch" stroke="var(--flat-text-label)" fontSize="0.83rem" />
+                    <YAxis width={remPx(5.56)} stroke="var(--flat-text-label)" fontSize="0.83rem" tickFormatter={money} />
                     <Tooltip
                       formatter={(value) => money(Number(value))}
-                      contentStyle={{ background: "#1a2230", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "4px" }}
+                      contentStyle={{ background: "var(--flat-raised)", border: "none", borderRadius: 0, boxShadow: "var(--flat-shadow)" }}
                       itemStyle={{ fontSize: "0.93rem" }}
-                      labelStyle={{ fontSize: "0.93rem", fontWeight: "bold", color: "#8ba3bb" }}
+                      labelStyle={{ fontSize: "0.93rem", fontWeight: "bold", color: "var(--flat-text-label)" }}
                     />
                     <Line
                       type="monotone"
                       dataKey="average_rent"
-                      stroke="#fab005"
+                      stroke="var(--flat-series-1)"
                       strokeWidth={2}
                       dot={{ r: 2 }}
                       name={t("statistics.averageRent", "平均賃料")}
@@ -253,19 +253,19 @@ export function RealEstateTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                     data={currentScope.history}
                     margin={CHART_MARGIN}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#253545" horizontal={true} vertical={false} />
-                    <XAxis dataKey="epoch" stroke="#8ba3bb" fontSize="0.83rem" />
-                    <YAxis width={remPx(5.56)} stroke="#8ba3bb" fontSize="0.83rem" tickFormatter={money} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" horizontal={true} vertical={false} />
+                    <XAxis dataKey="epoch" stroke="var(--flat-text-label)" fontSize="0.83rem" />
+                    <YAxis width={remPx(5.56)} stroke="var(--flat-text-label)" fontSize="0.83rem" tickFormatter={money} />
                     <Tooltip
                       formatter={(value) => money(Number(value))}
-                      contentStyle={{ background: "#1a2230", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "4px" }}
+                      contentStyle={{ background: "var(--flat-raised)", border: "none", borderRadius: 0, boxShadow: "var(--flat-shadow)" }}
                       itemStyle={{ fontSize: "0.93rem" }}
-                      labelStyle={{ fontSize: "0.93rem", fontWeight: "bold", color: "#8ba3bb" }}
+                      labelStyle={{ fontSize: "0.93rem", fontWeight: "bold", color: "var(--flat-text-label)" }}
                     />
                     <Line
                       type="monotone"
                       dataKey="average_land_price"
-                      stroke="#40c057"
+                      stroke="var(--flat-series-1)"
                       strokeWidth={2}
                       dot={{ r: 2 }}
                       name={t("parcel.landPrice", "平均地価")}

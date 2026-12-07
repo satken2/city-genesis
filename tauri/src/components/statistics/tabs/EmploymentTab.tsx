@@ -81,20 +81,19 @@ type EmploymentStats = {
 };
 
 // --- Color definitions ---
-const COLOR_UNEMPLOYMENT = "#ef4444"; // Unemployment rate line: red.
-
-const COLOR_FILL_OK    = "#10b981"; // Good fulfillment: emerald.
-const COLOR_FILL_LOW   = "#f59e0b"; // Moderate fulfillment: amber.
-const COLOR_FILL_WARN  = "#ef4444"; // Insufficient fulfillment: red.
+const COLOR_FILL_OK    = "var(--flat-good)";
+const COLOR_FILL_LOW   = "var(--flat-warn)";
+const COLOR_FILL_WARN  = "var(--flat-danger)";
 
 // Shared Recharts style constants (same theme as other tabs).
 const CHART_MARGIN = { top: 8, right: 16, left: -10, bottom: 0 };
 const Y_AXIS_WIDTH_REM = 4.07; // Y-axis width (rem). Convert to px with useRemPx when rendering.
-const AXIS_TICK = { fontSize: "0.93rem", fill: "#8ba3bb" };
+const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--flat-text-label)" };
 const TOOLTIP_STYLE = {
-  background: "#1a2230",
-  border: "1px solid rgba(255,255,255,0.1)",
-  borderRadius: "4px",
+  background: "var(--flat-raised)",
+  border: "none",
+  borderRadius: 0,
+  boxShadow: "var(--flat-shadow)",
   fontSize: "1rem",
 };
 
@@ -128,7 +127,7 @@ function KpiCard({
   return (
     <div className="emp-kpi-card">
       <div className="emp-kpi-card__label">{label}</div>
-      <div className="emp-kpi-card__value" style={{ color: color ?? "#f1f5f9" }}>
+      <div className="emp-kpi-card__value" style={{ color: color ?? "var(--flat-text)" }}>
         {value}
       </div>
       {sub && <div className="emp-kpi-card__sub">{sub}</div>}
@@ -264,18 +263,18 @@ export function EmploymentTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               {history.length > 0 ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={history} margin={CHART_MARGIN}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#253246" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
                     <XAxis
                       dataKey="epoch"
                       tick={AXIS_TICK}
                       tickLine={false}
-                      axisLine={{ stroke: "#253246" }}
+                      axisLine={{ stroke: "var(--flat-raised-hover)" }}
                     />
                     <YAxis
                       width={remPx(Y_AXIS_WIDTH_REM)}
                       tick={AXIS_TICK}
                       tickLine={false}
-                      axisLine={{ stroke: "#253246" }}
+                      axisLine={{ stroke: "var(--flat-raised-hover)" }}
                       domain={[0, 1]}
                       tickFormatter={(v: number) => `${(v * 100).toFixed(0)}%`}
                     />
@@ -290,7 +289,7 @@ export function EmploymentTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                       type="monotone"
                       dataKey="unemployment_rate"
                       name={t("statistics.employment.unemploymentRate", "失業率")}
-                      stroke={COLOR_UNEMPLOYMENT}
+                      stroke="var(--flat-series-1)"
                       strokeWidth={2}
                       dot={{ r: 2 }}
                       activeDot={{ r: 4 }}
@@ -417,7 +416,7 @@ export function EmploymentTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                           </span>
                         </td>
                         <td className="emp-industry-table__td emp-industry-table__td--num">
-                          <span style={{ color: "#94a3b8" }}>
+                          <span style={{ color: "var(--flat-text-label)" }}>
                             {formatWage(row.average_wage, locale)}
                           </span>
                         </td>

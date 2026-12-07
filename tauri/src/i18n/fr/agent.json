@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "Départ de feu",
-        "description": "Un départ de feu accidentel a eu lieu, mais il a pu être circonscrit."
+        "description": "Un incendie s'est déclaré dans ce bâtiment, mais l'intervention des pompiers ou la résistance au feu l'a maîtrisé avant des dégâts majeurs."
       },
       "infraDisconnected": {
         "title": "Non raccordé au réseau d'infrastructure",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "Signes de délinquance",
-        "description": "Des signes de délinquance ont été relevés dans ce bâtiment. Surveillez la dégradation de la sécurité."
+        "description": "Des signes de criminalité sont apparus dans ce bâtiment, mais l'intervention de la police a empêché tout préjudice."
       },
       "laborShortage": {
         "title": "Manque de main-d'œuvre",
@@ -153,6 +153,26 @@
       "noRoadAccess": {
         "title": "Aucun accès routier",
         "description": "Ce bâtiment ne dispose d'aucune route à laquelle se raccorder. L'accès pour l'approvisionnement, les trajets domicile-travail et les courses est fortement pénalisé ; construisez une route à proximité."
+      },
+      "infraDisconnectedElectricity": {
+        "title": "Ligne électrique non raccordée",
+        "description": "Aucune ligne électrique n'est raccordée à cette installation. Elle ne peut ni fournir ni recevoir d'électricité tant qu'elle n'est pas raccordée."
+      },
+      "infraDisconnectedWater": {
+        "title": "Conduite d'eau non raccordée",
+        "description": "Aucune conduite d'eau n'est raccordée à cette installation. Elle ne peut ni fournir ni recevoir d'eau tant qu'elle n'est pas raccordée."
+      },
+      "infraDisconnectedPipeline": {
+        "title": "Oléoduc non raccordé",
+        "description": "Aucun oléoduc n'est raccordé à cette installation. Elle ne peut ni fournir ni recevoir de pétrole tant qu'elle n'est pas raccordée."
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "Voie électrifiée ou ligne électrique non raccordée",
+        "description": "Aucune voie électrifiée ni ligne électrique n'est raccordée à cette installation. Elle ne peut pas recevoir d'électricité tant qu'elle n'est pas raccordée."
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "Ligne de fret non raccordée",
+        "description": "Aucune ligne de transport de fret n'est raccordée à cette installation. Aucune marchandise ne peut être transportée tant qu'une ligne n'est pas créée."
       }
     },
     "infra": {

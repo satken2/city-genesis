@@ -92,8 +92,6 @@
     "runningCostWage": "z toho mzdy",
     "runningCostMaterial": "z toho suroviny",
     "runningCostBudget": "Hrazeno z rozpočtu",
-    "runningCostNote": "Provozní náklady jsou odhad za jedno kolo ({{days}} dní) při plném provozu",
-    "runningCostNoteNoDays": "Provozní náklady jsou odhad za jedno kolo při plném provozu",
     "unitPeopleValue": "{{value}} os.",
     "effectRangeTitle": "Dosah účinku",
     "effectRangeArea": "Oblast, kam sahají dodávky",

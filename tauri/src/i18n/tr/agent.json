@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "Kazara yangın (küçük)",
-        "description": "Binada kazara yangın çıktı, ancak küçük çapta kontrol altına alındı."
+        "description": "Bu binada yangın çıktı ancak itfaiye müdahalesi veya binanın yangın dayanımı büyük hasar oluşmadan alevleri kontrol altına aldı."
       },
       "infraDisconnected": {
         "title": "Altyapı ağına bağlı değil",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "Suç belirtileri",
-        "description": "Bu binada suç belirtileri görüldü. Kamu güvenliğinin kötüleşmesine dikkat edin."
+        "description": "Bu binada suç belirtileri görüldü ancak polis müdahalesi gerçek bir zararı önledi."
       },
       "laborShortage": {
         "title": "İşgücü sıkıntısı",
@@ -153,6 +153,26 @@
       "noRoadAccess": {
         "title": "Bağlanabilecek yol yok",
         "description": "Bu binanın bağlanabileceği bir yol yok. Malzeme tedariki ile işe gidiş ve alışverişe erişim büyük ölçüde zorlaştığından yakına bir yol inşa edin."
+      },
+      "infraDisconnectedElectricity": {
+        "title": "Elektrik hattı bağlı değil",
+        "description": "Bu tesise bağlı bir elektrik hattı yok. Bağlanana kadar elektrik sağlayamaz veya alamaz."
+      },
+      "infraDisconnectedWater": {
+        "title": "Su boru hattı bağlı değil",
+        "description": "Bu tesise bağlı bir su boru hattı yok. Bağlanana kadar su sağlayamaz veya alamaz."
+      },
+      "infraDisconnectedPipeline": {
+        "title": "Boru hattı bağlı değil",
+        "description": "Bu tesise bağlı bir boru hattı yok. Bağlanana kadar petrol sağlayamaz veya alamaz."
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "Elektrikli ray veya elektrik hattı bağlı değil",
+        "description": "Bu tesise elektrikli ray veya elektrik hattı bağlı değil. Bağlanana kadar elektrik alamaz."
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "Yük hattı bağlı değil",
+        "description": "Bu tesise bağlı bir yük taşıma hattı yok. Bir hat kurulana kadar yük taşınamaz."
       }
     },
     "infra": {

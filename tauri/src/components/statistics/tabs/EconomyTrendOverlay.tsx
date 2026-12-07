@@ -59,26 +59,27 @@ type MarketPriceStats = {
   products: MarketPriceProduct[];
 };
 
-// Chart series colors.
-const COLOR_PRICE = "#fbbf24";       // Average price: amber.
-const COLOR_PRODUCTION = "#4ea1ff";  // Production: blue.
-const COLOR_CONSUMPTION = "#c084fc"; // Consumption (actual): purple.
-const COLOR_ORDER = "#94a3b8";       // Order quantity (planned demand): slate gray (dotted).
-const COLOR_EXPORT = "#10b981";      // Exports: emerald.
-const COLOR_IMPORT = "#ef4444";      // Imports: red.
-const COLOR_SELFSUPPLY = "#14b8a6";  // Self-supply: teal.
-const COLOR_POOL = "#64748b";        // Supply pool: slate gray.
-const COLOR_UNSOLD = "#f59e0b";      // Unsold goods: amber.
-const COLOR_SHORTAGE = "#f97316";    // Shortage: orange.
+// Flow colors shared by the quantity chart, the Sankey, and the table bars (EconomyTab.css). Planned orders and the pool are not flows, so they are gray.
+const COLOR_PRICE = "var(--flat-series-1)";
+const COLOR_PRODUCTION = "var(--flat-series-1)";
+const COLOR_CONSUMPTION = "var(--flat-series-2)";
+const COLOR_EXPORT = "var(--flat-series-3)";
+const COLOR_IMPORT = "var(--flat-series-4)";
+const COLOR_SELFSUPPLY = "var(--flat-series-5)";
+const COLOR_UNSOLD = "var(--flat-series-6)";
+const COLOR_SHORTAGE = "var(--flat-series-7)";
+const COLOR_ORDER = "var(--flat-text-label)"; // Dotted.
+const COLOR_POOL = "var(--flat-text-muted)";
 
 // Shared Recharts style constants (same theme as other tabs).
 const CHART_MARGIN = { top: 12, right: 16, left: -10, bottom: 0 };
 const Y_AXIS_WIDTH_REM = 4.44; // Y-axis width (rem). Convert to px with useRemPx when rendering.
-const AXIS_TICK = { fontSize: "0.93rem", fill: "#8ba3bb" };
+const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--flat-text-label)" };
 const TOOLTIP_STYLE = {
-  background: "#1a2230",
-  border: "1px solid rgba(255,255,255,0.1)",
-  borderRadius: "4px",
+  background: "var(--flat-raised)",
+  border: "none",
+  borderRadius: 0,
+  boxShadow: "var(--flat-shadow)",
   fontSize: "1rem",
 };
 
@@ -147,18 +148,18 @@ function TrendChartCard({
         {hasData ? (
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={chartData} margin={CHART_MARGIN}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#253246" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
               <XAxis
                 dataKey="epoch"
                 tick={AXIS_TICK}
                 tickLine={false}
-                axisLine={{ stroke: "#253246" }}
+                axisLine={{ stroke: "var(--flat-raised-hover)" }}
               />
               <YAxis
                 width={remPx(Y_AXIS_WIDTH_REM)}
                 tick={AXIS_TICK}
                 tickLine={false}
-                axisLine={{ stroke: "#253246" }}
+                axisLine={{ stroke: "var(--flat-raised-hover)" }}
                 domain={["auto", "auto"]}
                 tickFormatter={(v: number) => formatter(v)}
               />
@@ -185,7 +186,7 @@ function TrendChartCard({
                   type="monotone"
                   dataKey="secondary"
                   name={secondaryLabel}
-                  stroke={secondaryColor ?? "#94a3b8"}
+                  stroke={secondaryColor ?? "var(--flat-text-label)"}
                   strokeWidth={2}
                   strokeDasharray="5 4"
                   dot={false}
@@ -295,18 +296,18 @@ function SupplyDemandTrendCard({
         {hasData ? (
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={chartData} margin={CHART_MARGIN}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#253246" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
               <XAxis
                 dataKey="epoch"
                 tick={AXIS_TICK}
                 tickLine={false}
-                axisLine={{ stroke: "#253246" }}
+                axisLine={{ stroke: "var(--flat-raised-hover)" }}
               />
               <YAxis
                 width={remPx(Y_AXIS_WIDTH_REM)}
                 tick={AXIS_TICK}
                 tickLine={false}
-                axisLine={{ stroke: "#253246" }}
+                axisLine={{ stroke: "var(--flat-raised-hover)" }}
                 domain={["auto", "auto"]}
                 tickFormatter={(v: number) => formatter(v)}
               />
@@ -559,7 +560,7 @@ function SankeyFlowCard({
                         x={labelX}
                         y={props.y + props.height / 2}
                         dy=".35em"
-                        fill="#cbd5e1"
+                        fill="var(--flat-text-body)"
                         fontSize="1rem"
                         textAnchor={textAnchor}
                       >

@@ -1,9 +1,28 @@
 import {
   ALERT_ROAD_ACCESS_WARNING_DISTANCE_M,
+  BD_CATEGORY_EDUCATION,
+  BD_CATEGORY_OTHER,
+  BD_CATEGORY_STATION,
+  GOODS_INFRASTRUCTURE,
+  GOODS_TRANSIT,
   GRADING_VARIANTS,
   PARCEL_WATER,
+  PATH_ELECTRICITY,
+  PATH_MONORAIL,
+  PATH_PIPELINE,
+  PATH_STATION_HOUSE,
+  PATH_STREET,
+  PATH_TRACK,
+  PATH_WATER,
+  PRODUCT_HIGH_ELECTRICITY,
+  PRODUCT_HIGH_WATER,
+  PRODUCT_MONORAIL_VEHICLE,
+  VARIANT_CITY,
+  VARIANT_FIRE_STATION,
+  VARIANT_POLICE_STATION,
 } from "../constants";
-import type { AgentData } from "../types";
+import { isInfraPathType, PATH_TYPES_HIDDEN_IN_BUILD_PANEL } from "../local-constants";
+import type { AgentData, AgentMasterEntry, MasterData } from "../types";
 import { buildApiUrl, fetchApi } from "./api";
 
 /**
@@ -79,4 +98,345 @@ export function evaluateRoadAccessWarning(
     return { kind: "farFromRoad", distanceM: Math.round(dist) };
   }
   return null;
+}
+
+/**
+ * 施設マスター定義から授受するインフラ財(GOODS_INFRASTRUCTURE)を抽出する。
+ * 実行時の demand_amount / received_amount は通常施設にも値が入り得るため参照しない。
+ */
+export function getAgentInfraProducts(
+  agentMaster: AgentMasterEntry | undefined,
+  masterData: Pick<MasterData, "products"> | null,
+): { consumed: number[]; supplied: number | null; all: number[] } {
+  if (!agentMaster || !masterData) {
+    return { consumed: [], supplied: null, all: [] };
+  }
+  const isInfraProduct = (pid: number) =>
+    masterData.products[pid]?.type === GOODS_INFRASTRUCTURE;
+  const consumed = Object.keys(agentMaster.materials ?? {})
+    .map(Number)
+    .filter(isInfraProduct);
+  const supplied =
+    agentMaster.supply != null && isInfraProduct(agentMaster.supply)
+      ? agentMaster.supply
+      : null;
+  const all = supplied != null && !consumed.includes(supplied)
+    ? [...consumed, supplied]
+    : consumed;
+  return { consumed, supplied, all };
+}
+
+/** インフラ未接続警告の文言キーと、接続に使う建設メニューの解決結果。 */
+export type InfraConnectionTarget =
+  | {
+      /** agent.alerts.<textKey>.title / .description を参照する。 */
+      textKey:
+        | "infraDisconnectedElectricity"
+        | "infraDisconnectedWater"
+        | "infraDisconnectedPipeline"
+        | "infraDisconnectedDepotTrack"
+        | "infraDisconnected";
+      pathCategory: number | null;
+    }
+  | {
+      textKey: "infraDisconnectedFreightLine";
+      transitPathId: number;
+    };
+
+/**
+ * 施設のインフラ財と接続形態から、プレイヤーに分かりやすい未接続文言と開く建設画面を決める。
+ * バリアント番号を直書きせず、マスター属性(supply/materials/bd_category/paths.infra_products/transit)だけで導出する。
+ */
+export function resolveInfraConnectionTarget(
+  agent: Pick<AgentData, "variant" | "depot_node_id"> | undefined,
+  masterData: Pick<MasterData, "agents" | "products" | "paths" | "transit"> | null | undefined,
+): InfraConnectionTarget {
+  const fallback: InfraConnectionTarget = {
+    textKey: "infraDisconnected",
+    pathCategory: null,
+  };
+  if (!agent || !masterData) return fallback;
+  const agentMaster = masterData.agents[agent.variant];
+  const { all: infraPids } = getAgentInfraProducts(agentMaster, masterData);
+  if (!agentMaster || infraPids.length === 0) return fallback;
+
+  // 車両基地は走行網とインフラ端子を共用するため、電化軌道の建設メニューへ案内する。
+  const isDepot =
+    (agent.depot_node_id ?? 0) > 0 ||
+    (agentMaster.supply != null && masterData.products[agentMaster.supply]?.type === GOODS_TRANSIT);
+  if (isDepot) {
+    const pathCategory =
+      agentMaster.supply === PRODUCT_MONORAIL_VEHICLE ? PATH_MONORAIL : PATH_TRACK;
+    return {
+      textKey: "infraDisconnectedDepotTrack",
+      pathCategory,
+    };
+  }
+
+  const paths = Object.values(masterData.paths ?? {});
+  const dedicatedInfraPath = paths.find(
+    (entry) => isInfraPathType(entry.type) && entry.infra_products?.some((pid) => infraPids.includes(pid)),
+  );
+  const freightTransit = Object.values(masterData.transit ?? {}).find((entry) =>
+    masterData.paths?.[entry.transit_path_id]?.infra_products?.some((pid) => infraPids.includes(pid)),
+  );
+  // 貨物駅(駅カテゴリ)や貨物路線専用の財は、インフラパスではなく貨物路線の作成へ案内する。
+  if (freightTransit && (agentMaster.bd_category === BD_CATEGORY_STATION || !dedicatedInfraPath)) {
+    return {
+      textKey: "infraDisconnectedFreightLine",
+      transitPathId: freightTransit.transit_path_id,
+    };
+  }
+
+  if (infraPids.includes(PRODUCT_HIGH_ELECTRICITY)) {
+    return {
+      textKey: "infraDisconnectedElectricity",
+      pathCategory: PATH_ELECTRICITY,
+    };
+  }
+  if (infraPids.includes(PRODUCT_HIGH_WATER)) {
+    return {
+      textKey: "infraDisconnectedWater",
+      pathCategory: PATH_WATER,
+    };
+  }
+  if (dedicatedInfraPath?.type === PATH_PIPELINE) {
+    return {
+      textKey: "infraDisconnectedPipeline",
+      pathCategory: PATH_PIPELINE,
+    };
+  }
+
+  const fallbackPath =
+    dedicatedInfraPath ??
+    paths.find(
+      (entry) =>
+        !PATH_TYPES_HIDDEN_IN_BUILD_PANEL.includes(entry.type) &&
+        entry.infra_products?.some((pid) => infraPids.includes(pid)),
+    );
+  return {
+    textKey: "infraDisconnected",
+    pathCategory: fallbackPath?.type ?? null,
+  };
+}
+
+/** 警告カードをクリックしたときの遷移先。 */
+export type AlertAction =
+  | {
+      kind: "window";
+      windowType: string;
+      entityId?: string;
+      params?: { extra: Record<string, unknown> };
+      /** true の場合、読み取り専用プレイモードではクリック不可にする。 */
+      edits?: boolean;
+    }
+  | {
+      kind: "tab";
+      tab: string;
+    };
+
+export type AlertActionOptions = {
+  canEdit: boolean;
+  scenarioMode: boolean;
+  availableTabs: readonly string[];
+};
+
+function filterByPlayMode(action: AlertAction | null, canEdit: boolean): AlertAction | null {
+  if (!action) return null;
+  if (action.kind === "window" && action.edits && !canEdit) return null;
+  return action;
+}
+
+/**
+ * 経済主体の警告カード1件に対応するクリックアクションを返す。
+ * accidentalFire / crimeSign は消防・警察が機能して被害を抑止できた記録のため、建設案内を出さず null を返す。
+ */
+export function resolveAgentAlertAction(
+  cardKey: string,
+  agent: Pick<AgentData, "agent_id" | "variant" | "parcel_id" | "public_facility" | "depot_node_id"> | undefined,
+  masterData: Pick<MasterData, "agents" | "products" | "paths" | "transit"> | null | undefined,
+  options: AlertActionOptions,
+): AlertAction | null {
+  if (!agent) return null;
+  const { canEdit, scenarioMode, availableTabs } = options;
+
+  let action: AlertAction | null = null;
+  switch (cardKey) {
+    case "accidentalFire":
+    case "crimeSign":
+      return null;
+    case "constructionShortage":
+    case "budgetCapped":
+      action = {
+        kind: "window",
+        windowType: "city_budget",
+        params: { extra: { initialEditing: true } },
+        edits: true,
+      };
+      break;
+    case "onFire":
+      action = {
+        kind: "window",
+        windowType: "building_construction",
+        params: { extra: { initialVariant: VARIANT_FIRE_STATION } },
+        edits: true,
+      };
+      break;
+    case "crime":
+      action = {
+        kind: "window",
+        windowType: "building_construction",
+        params: { extra: { initialVariant: VARIANT_POLICE_STATION } },
+        edits: true,
+      };
+      break;
+    case "infraDisconnected": {
+      const target = resolveInfraConnectionTarget(agent, masterData);
+      if ("transitPathId" in target) {
+        action = {
+          kind: "window",
+          windowType: "transit_creation",
+          params: { extra: { initialTransitPathId: target.transitPathId } },
+          edits: true,
+        };
+      } else {
+        action = {
+          kind: "window",
+          windowType: "path_build",
+          ...(target.pathCategory != null ? { params: { extra: { initialCategory: target.pathCategory } } } : {}),
+          edits: true,
+        };
+      }
+      break;
+    }
+    case "noRoadAccess":
+    case "farFromRoad":
+      action = {
+        kind: "window",
+        windowType: "path_build",
+        params: { extra: { initialCategory: PATH_STREET } },
+        edits: true,
+      };
+      break;
+    case "nonconforming":
+      if ((agent.parcel_id ?? 0) > 0) {
+        action = {
+          kind: "window",
+          windowType: "parcel_detail",
+          entityId: String(agent.parcel_id),
+        };
+      }
+      break;
+    case "sanitationWarning":
+      action = {
+        kind: "window",
+        windowType: "city_notifications",
+        params: { extra: { initialSelection: { kind: "indicator", id: "sanitation" } } },
+      };
+      break;
+    case "highSkillShortage":
+      action = {
+        kind: "window",
+        windowType: "building_construction",
+        params: { extra: { initialCategory: BD_CATEGORY_EDUCATION } },
+        edits: true,
+      };
+      break;
+    case "capacityTight": {
+      const agentMaster = masterData?.agents[agent.variant];
+      const buildable =
+        agentMaster?.building === true &&
+        !agentMaster.slum &&
+        !GRADING_VARIANTS.includes(agent.variant) &&
+        agent.variant !== VARIANT_CITY &&
+        (scenarioMode || !agentMaster.template_only);
+      if (buildable) {
+        action = {
+          kind: "window",
+          windowType: "building_construction",
+          params: { extra: { initialCategory: agentMaster.bd_category ?? BD_CATEGORY_OTHER } },
+          edits: true,
+        };
+      } else if (availableTabs.includes("trade")) {
+        action = {
+          kind: "tab",
+          tab: "trade",
+        };
+      }
+      break;
+    }
+    case "facilityWarning":
+    case "infraWarning":
+      action = {
+        kind: "window",
+        windowType: "city_notifications",
+        params: { extra: { initialSelection: { kind: "facility", id: agent.agent_id } } },
+      };
+      break;
+    case "materialShortage":
+      if (agent.public_facility) {
+        action = {
+          kind: "window",
+          windowType: "city_notifications",
+          params: { extra: { initialSelection: { kind: "facility", id: agent.agent_id } } },
+        };
+      } else if (availableTabs.includes("trade")) {
+        action = {
+          kind: "tab",
+          tab: "trade",
+        };
+      }
+      break;
+    case "laborShortage":
+      if (agent.public_facility) {
+        action = {
+          kind: "window",
+          windowType: "city_notifications",
+          params: { extra: { initialSelection: { kind: "facility", id: agent.agent_id } } },
+        };
+      } else if (availableTabs.includes("employment")) {
+        action = {
+          kind: "tab",
+          tab: "employment",
+        };
+      }
+      break;
+  }
+
+  return filterByPlayMode(action, canEdit);
+}
+
+/** パス詳細パネルの警告カードに対応するクリックアクションを返す。 */
+export function resolvePathAlertAction(
+  cardKey: "constructionShortage" | "accident" | "noStationHouse",
+  canEdit: boolean,
+): AlertAction | null {
+  let action: AlertAction;
+  switch (cardKey) {
+    case "constructionShortage":
+      action = {
+        kind: "window",
+        windowType: "city_budget",
+        params: { extra: { initialEditing: true } },
+        edits: true,
+      };
+      break;
+    case "accident":
+      action = {
+        kind: "window",
+        windowType: "city_regulation",
+        params: { extra: { initialTab: "traffic" } },
+        edits: true,
+      };
+      break;
+    case "noStationHouse":
+      action = {
+        kind: "window",
+        windowType: "path_build",
+        params: { extra: { initialCategory: PATH_STATION_HOUSE } },
+        edits: true,
+      };
+      break;
+  }
+  return filterByPlayMode(action, canEdit);
 }

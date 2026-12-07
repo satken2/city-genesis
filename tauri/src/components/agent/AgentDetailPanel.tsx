@@ -12,7 +12,7 @@ import { describeError } from "../../utils/errors";
  * Future extensions:
  * Type-specific details are intended below the basic information, according to agent.type and agent.is_bd.
  */
-import { PLAY_MODE_SCENARIO } from "../../constants";
+import { PLAY_MODE_READ_ONLY, PLAY_MODE_SCENARIO } from "../../constants";
 
 
 import { useEffect, useState, type MouseEvent } from "react";
@@ -43,6 +43,7 @@ import {
   buildingWarningMask,
   evaluateRoadAccessWarning,
   fetchSpatialWarnings,
+  type AlertAction,
   type SpatialWarning,
 } from "../../utils/agentAlerts";
 import { usePlayMode } from "../../hooks/usePlayMode";
@@ -116,7 +117,9 @@ export function AgentDetailPanel({
   const { t, i18n } = useTranslation();
   useHintbarText(t("hint.agentDetail"));
   const masterData = useMasterData();
-  const scenarioMode = usePlayMode(apiBaseUrl) === PLAY_MODE_SCENARIO;
+  const playMode = usePlayMode(apiBaseUrl);
+  const scenarioMode = playMode === PLAY_MODE_SCENARIO;
+  const canEdit = playMode !== PLAY_MODE_READ_ONLY;
   const [entityHistory, setEntityHistory] = useState<string[]>([
     initialEntityId,
   ]);
@@ -499,6 +502,19 @@ export function AgentDetailPanel({
     }
   }
 
+  function handleAlertAction(action: AlertAction) {
+    playSound(okSound);
+    if (action.kind === "tab") {
+      setActiveTab(action.tab);
+      return;
+    }
+    void invoke("open_registered_window", {
+      windowType: action.windowType,
+      ...(action.entityId != null ? { entityId: action.entityId } : {}),
+      ...(action.params != null ? { params: action.params } : {}),
+    }).catch(console.error);
+  }
+
   return (
     <div className="agent-detail" onClick={handleOperationClick}>
       {canGoBack && (
@@ -534,6 +550,12 @@ export function AgentDetailPanel({
         alert={agentData.alert}
         warning={buildingWarningMask(agentData, spatialWarnings)}
         roadAccessWarning={evaluateRoadAccessWarning(agentData)}
+        agent={agentData}
+        masterData={masterData}
+        canEdit={canEdit}
+        scenarioMode={scenarioMode}
+        availableTabs={tabs.map((tab) => tab.id)}
+        onAction={handleAlertAction}
       />
 
       {/*

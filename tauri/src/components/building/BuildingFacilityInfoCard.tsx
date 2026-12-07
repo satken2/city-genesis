@@ -33,8 +33,6 @@ type BuildingFacilityInfoCardProps = {
   operatingMaterialCost: number | null;
   /** Operating cost source budget category (LEDGER_*). Null if undefined. */
   operatingCostCategory: number | null;
-  /** Days per epoch, used in the "per epoch (n days)" note. */
-  simulationDays: number | null;
   /** Whether construction cost is being fetched. */
   isCostLoading: boolean;
 };
@@ -47,7 +45,6 @@ export function BuildingFacilityInfoCard({
   operatingWageCost,
   operatingMaterialCost,
   operatingCostCategory,
-  simulationDays,
   isCostLoading,
 }: BuildingFacilityInfoCardProps) {
   switch (variantData?.type) {
@@ -60,7 +57,6 @@ export function BuildingFacilityInfoCard({
           operatingWageCost={operatingWageCost}
           operatingMaterialCost={operatingMaterialCost}
           operatingCostCategory={operatingCostCategory}
-          simulationDays={simulationDays}
           isCostLoading={isCostLoading}
         />
       );
@@ -79,7 +75,6 @@ type StandardFacilityInfoProps = {
   operatingWageCost: number | null;
   operatingMaterialCost: number | null;
   operatingCostCategory: number | null;
-  simulationDays: number | null;
   isCostLoading: boolean;
 };
 
@@ -99,7 +94,6 @@ function StandardFacilityInfo({
   operatingWageCost,
   operatingMaterialCost,
   operatingCostCategory,
-  simulationDays,
   isCostLoading,
 }: StandardFacilityInfoProps) {
   const { t } = useTranslation();
@@ -175,15 +169,6 @@ function StandardFacilityInfo({
           </>
         )}
       </div>
-
-      {/* Operating cost assumption note (per epoch at full operation). */}
-      {!isCostLoading && estimatedOperatingCost != null && (
-        <div className="bc-muted bc-running-cost-note">
-          {simulationDays != null
-            ? t("building_construction.runningCostNote", { days: Math.round(simulationDays) })
-            : t("building_construction.runningCostNoteNoDays")}
-        </div>
-      )}
     </div>
   );
 }

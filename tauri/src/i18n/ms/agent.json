@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "Kebakaran tidak sengaja (kecil)",
-        "description": "Kebakaran tidak sengaja berlaku di bangunan ini tetapi berjaya dikawal pada skala kecil."
+        "description": "Kebakaran berlaku di bangunan ini, tetapi tindakan bomba atau ketahanan api bangunan mengawalnya sebelum kerosakan besar berlaku."
       },
       "infraDisconnected": {
         "title": "Tidak bersambung ke rangkaian infrastruktur",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "Tanda-tanda jenayah",
-        "description": "Tanda-tanda jenayah dikesan di bangunan ini. Awasi kemerosotan keselamatan awam."
+        "description": "Tanda jenayah dikesan di bangunan ini, tetapi tindakan polis berjaya mencegah kerosakan sebenar."
       },
       "laborShortage": {
         "title": "Kekurangan tenaga kerja",
@@ -153,6 +153,26 @@
       "noRoadAccess": {
         "title": "Tiada jalan untuk disambungkan",
         "description": "Bangunan ini tidak mempunyai jalan untuk disambungkan. Akses untuk bekalan, perjalanan ke tempat kerja dan membeli-belah sangat terjejas, jadi bina jalan berdekatan."
+      },
+      "infraDisconnectedElectricity": {
+        "title": "Talian elektrik tidak disambungkan",
+        "description": "Tiada talian elektrik disambungkan ke kemudahan ini. Ia tidak dapat membekalkan atau menerima elektrik sehingga disambungkan."
+      },
+      "infraDisconnectedWater": {
+        "title": "Paip air tidak disambungkan",
+        "description": "Tiada paip air disambungkan ke kemudahan ini. Ia tidak dapat membekalkan atau menerima air sehingga disambungkan."
+      },
+      "infraDisconnectedPipeline": {
+        "title": "Saluran paip tidak disambungkan",
+        "description": "Tiada saluran paip disambungkan ke kemudahan ini. Ia tidak dapat membekalkan atau menerima minyak sehingga disambungkan."
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "Landasan berelektrik atau talian elektrik tidak disambungkan",
+        "description": "Tiada landasan berelektrik atau talian elektrik disambungkan ke kemudahan ini. Ia tidak dapat menerima elektrik sehingga disambungkan."
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "Laluan kargo tidak disambungkan",
+        "description": "Tiada laluan pengangkutan kargo disambungkan ke kemudahan ini. Kargo tidak dapat diangkut sehingga laluan ditetapkan."
       }
     },
     "infra": {

@@ -36,6 +36,7 @@ import {
   type CityMapZoneFill,
 } from "../../map/CityMapCanvas";
 import { useEpochCachedStats } from "../useEpochCache";
+import { FlatTabs } from "../../common/FlatTabs";
 import "./CommuteTab.css";
 import { useRemPx } from "../../../hooks/useRemPx";
 
@@ -100,19 +101,19 @@ type CommuteStats = {
 };
 
 // --- Colors ---
-const COLOR_WORKER = "#228be6";      // Work commuters: dark blue.
-const COLOR_STUDENT = "#a5d8ff";     // School commuters: light blue (the lighter color requested by the user).
+const COLOR_WORKER = "var(--flat-series-1)";
+const COLOR_STUDENT = "var(--flat-ramp-4)"; // A lighter shade of the work commuter color.
 const FLOW_KINDS: FlowKind[] = ["total", "commute", "shopping"];
 const FLOW_TAB_KEYS: Record<FlowKind, string> = {
   total: "statistics.flowTabTotal",
   commute: "statistics.flowTabCommute",
   shopping: "statistics.flowTabShopping",
 };
-/** Sankey colors. Origin nodes (left) are dark, destination nodes (right) are light, and links are translucent. Subtab underlines use the origin color. */
-const FLOW_COLORS: Record<FlowKind, { source: string; target: string; link: string }> = {
-  total: { source: "#7048e8", target: "#b197fc", link: "rgba(151, 117, 250, 0.4)" },
-  commute: { source: "#1c7ed6", target: "#74c0fc", link: "rgba(74, 158, 255, 0.4)" },
-  shopping: { source: "#e8590c", target: "#ffa94d", link: "rgba(255, 146, 43, 0.4)" },
+/** Sankey colors. Origin nodes (left) are dark, destination nodes (right) are light, and links are translucent. */
+const FLOW_COLORS = {
+  source: "var(--flat-series-1)",
+  target: "var(--flat-ramp-4)",
+  link: "color-mix(in srgb, var(--flat-series-1) 40%, transparent)",
 };
 
 /**
@@ -305,7 +306,6 @@ export function CommuteTab({ apiBaseUrl }: { apiBaseUrl: string }) {
     t("statistics.commutePeopleValue", { label, n });
   const tripsValue = (label: string, n: number) =>
     t("statistics.flowTripsValue", { label, n: n.toLocaleString(undefined, { maximumFractionDigits: 1 }) });
-  const flowColors = FLOW_COLORS[flowKind];
   const flowEmptyMessage = flows == null
     ? t("statistics.flowNotSimulated")
     : t(flowKind === "commute" ? "statistics.commuteFlowEmpty" : "statistics.flowEmpty");
@@ -326,7 +326,7 @@ export function CommuteTab({ apiBaseUrl }: { apiBaseUrl: string }) {
           y={y}
           width={width}
           height={height}
-          fill={isSource ? flowColors.source : flowColors.target}
+          fill={isSource ? FLOW_COLORS.source : FLOW_COLORS.target}
           fillOpacity={0.8}
           rx={2}
         />
@@ -336,7 +336,7 @@ export function CommuteTab({ apiBaseUrl }: { apiBaseUrl: string }) {
           textAnchor={isSource ? "end" : "start"}
           dominantBaseline="middle"
           fontSize="0.93rem"
-          fill="#c1c9d2"
+          fill="var(--flat-text-body)"
         >
           {payload.name}
         </text>
@@ -354,7 +354,7 @@ export function CommuteTab({ apiBaseUrl }: { apiBaseUrl: string }) {
       <path
         d={`M${sourceX},${sourceY} C${sourceControlX},${sourceY} ${targetControlX},${targetY} ${targetX},${targetY}`}
         fill="none"
-        stroke={flowColors.link}
+        stroke={FLOW_COLORS.link}
         strokeWidth={linkWidth}
         strokeOpacity={highlighted ? 1 : 0.2}
       />
@@ -440,10 +440,10 @@ export function CommuteTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                 layout="vertical"
                 margin={{ top: 5, right: 15, left: 5, bottom: 5 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#253545" horizontal={true} vertical={false} />
-                <XAxis type="number" stroke="#8ba3bb" fontSize="0.83rem" />
-                <YAxis dataKey="bucket" type="category" stroke="#8ba3bb" fontSize="0.83rem" width={remPx(3.7)} />
-                <Tooltip content={<CustomBarTooltip />} cursor={{ fill: "rgba(255,255,255,0.05)" }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" horizontal={true} vertical={false} />
+                <XAxis type="number" stroke="var(--flat-text-label)" fontSize="0.83rem" />
+                <YAxis dataKey="bucket" type="category" stroke="var(--flat-text-label)" fontSize="0.83rem" width={remPx(3.7)} />
+                <Tooltip content={<CustomBarTooltip />} cursor={{ fill: "var(--flat-raised)" }} />
                 <Bar dataKey="workers" stackId="a" fill={COLOR_WORKER} radius={[0, 0, 0, 0]} name={t("statistics.commuteWorkers")} />
                 <Bar dataKey="students" stackId="a" fill={COLOR_STUDENT} radius={[0, 2, 2, 0]} name={t("statistics.commuteStudents")} />
               </BarChart>
@@ -460,19 +460,11 @@ export function CommuteTab({ apiBaseUrl }: { apiBaseUrl: string }) {
         {/* Entire right side: inter-District movement */}
         <div className="commute-flow">
           <div className="commute-panel-title">{t("statistics.commuteFlowTitle")}</div>
-          <nav className="commute-flow__tabs">
-            {FLOW_KINDS.map((kind) => (
-              <button
-                key={kind}
-                type="button"
-                className={`commute-flow__tab${kind === flowKind ? " commute-flow__tab--active" : ""}`}
-                style={{ borderBottomColor: kind === flowKind ? FLOW_COLORS[kind].source : "transparent" }}
-                onClick={() => setFlowKind(kind)}
-              >
-                {t(FLOW_TAB_KEYS[kind])}
-              </button>
-            ))}
-          </nav>
+          <FlatTabs
+            tabs={FLOW_KINDS.map((kind) => ({ id: kind, label: t(FLOW_TAB_KEYS[kind]) }))}
+            active={flowKind}
+            onChange={setFlowKind}
+          />
           <div className="commute-flow__chart">
             {sankeyData.nodes.length === 0 ? (
               <div className="commute-flow__empty">{flowEmptyMessage}</div>

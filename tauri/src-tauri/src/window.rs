@@ -34,8 +34,10 @@ pub const HUD_WINDOW_LABELS: [&str; 6] = [
 #[cfg(target_os = "macos")]
 mod panel {
     use tauri::plugin::TauriPlugin;
-    use tauri::{Manager, Wry};
-    use tauri_nspanel::{tauri_panel, StyleMask, WebviewWindowExt};
+    use tauri::{AppHandle, Manager, Runtime, WebviewWindow, Wry};
+    use tauri_nspanel::{
+        tauri_panel, CollectionBehavior, ManagerExt, PanelHandle, PanelLevel, StyleMask, WebviewWindowExt,
+    };
 
     tauri_panel! {
         panel!(UiPanel {
@@ -48,6 +50,20 @@ mod panel {
         })
     }
 
+    /// フルスクリーン表示の Unity より上に重ねるためのレベルと Space 設定を適用する。
+    /// `Floating` (3) や `set_always_on_top(true)` ではフルスクリーン Unity の下に潜るため、
+    /// `NSMainMenuWindowLevel` (24) より上の `Status` (25) と `full_screen_auxiliary` を使う。
+    fn apply_overlay<R: Runtime>(panel: &PanelHandle<R>) {
+        panel.set_level(PanelLevel::Status.value());
+        panel.set_collection_behavior(
+            CollectionBehavior::new()
+                .can_join_all_spaces()
+                .full_screen_auxiliary()
+                .ignores_cycle()
+                .into(),
+        );
+    }
+
     /// The webview-ready hook runs on the main thread before the show() that follows window creation,
     /// so windows are panels from their first appearance.
     pub fn plugin() -> TauriPlugin<Wry> {
@@ -55,7 +71,11 @@ mod panel {
             .on_webview_ready(|webview| {
                 let Some(window) = webview.app_handle().get_webview_window(webview.label()) else { return };
                 let result = window.to_panel::<UiPanel>().map_err(|e| e.to_string()).and_then(|panel| {
-                    panel.add_style_mask(StyleMask::empty().nonactivating_panel().into()).map_err(|e| format!("{e:?}"))
+                    panel
+                        .add_style_mask(StyleMask::empty().nonactivating_panel().into())
+                        .map_err(|e| format!("{e:?}"))?;
+                    apply_overlay(&panel);
+                    Ok(())
                 });
                 if let Err(error) = result {
                     log::error!("[window] failed to convert {} to a panel: {error}", webview.label());
@@ -63,16 +83,68 @@ mod panel {
             })
             .build()
     }
+
+    /// 非アクティブなアプリ (LSUIElement) からパネルを Unity より手前に表示する。
+    /// `make_key` が true なら Tauri 自体はアクティブにせずキーボード入力だけをパネルへ渡す。
+    pub fn show<R: Runtime>(window: &WebviewWindow<R>, make_key: bool) -> Result<(), String> {
+        let target = window.clone();
+        window
+            .app_handle()
+            .run_on_main_thread(move || {
+                if let Ok(panel) = target.app_handle().get_webview_panel(target.label()) {
+                    apply_overlay(&panel);
+                    if make_key {
+                        panel.show_and_make_key();
+                    } else {
+                        panel.order_front_regardless();
+                    }
+                } else {
+                    let _ = target.show();
+                }
+            })
+            .map_err(|e| e.to_string())
+    }
+
+    /// 表示中の全パネルをフルスクリーン Unity より手前に戻す。HUD を先、ポップアップを後にして重なりを保つ。
+    /// `set_always_on_top(true)` はレベルを Floating に下げてしまうため使わない。
+    pub fn reassert_topmost(app: &AppHandle) {
+        let handle = app.clone();
+        let _ = app.run_on_main_thread(move || {
+            let mut labels: Vec<String> = handle.webview_windows().keys().cloned().collect();
+            labels.sort_by_key(|label| !super::HUD_WINDOW_LABELS.contains(&label.as_str()));
+            for label in labels {
+                if let Ok(panel) = handle.get_webview_panel(&label) {
+                    if panel.is_visible() {
+                        apply_overlay(&panel);
+                        panel.order_front_regardless();
+                    }
+                }
+            }
+        });
+    }
 }
 
 #[cfg(target_os = "macos")]
 pub use panel::plugin as panel_plugin;
 
+/// Show a window. On macOS (LSUIElement), `window.show()` does not order a non-activating panel above
+/// fullscreen Unity, so route through the panel overlay helper.
+pub fn show_window<R: Runtime>(window: &WebviewWindow<R>) -> Result<(), String> {
+    #[cfg(target_os = "macos")]
+    {
+        panel::show(window, false)
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        window.show().map_err(|e| e.to_string())
+    }
+}
+
 /// Bring a window forward and give it keyboard input. On macOS set_focus() also activates Tauri and sends
-/// Unity behind; show() makes the non-activating panel key without activating the app.
+/// Unity behind; `show_and_make_key()` makes the non-activating panel key without activating the app.
 pub fn focus_window<R: Runtime>(window: &WebviewWindow<R>) {
     #[cfg(target_os = "macos")]
-    let _ = window.show();
+    let _ = panel::show(window, true);
     #[cfg(not(target_os = "macos"))]
     let _ = window.set_focus();
 }
@@ -192,7 +264,7 @@ pub fn build_placed<R: Runtime, M: Manager<R>>(
         .map_err(|e| e.to_string())?;
     placement.apply(&window);
     if visible {
-        window.show().map_err(|e| e.to_string())?;
+        show_window(&window)?;
     }
     Ok(window)
 }
@@ -452,7 +524,7 @@ pub fn layout_hud_windows(
 pub fn set_hud_visible(app: &AppHandle, visible: bool) {
     for label in HUD_WINDOW_LABELS {
         if let Some(win) = app.get_webview_window(label) {
-            let _ = if visible { win.show() } else { win.hide() };
+            let _ = if visible { show_window(&win) } else { win.hide().map_err(|e| e.to_string()) };
         }
     }
     // WebView2 can lose the creation-time always_on_top
@@ -525,7 +597,11 @@ pub fn reassert_topmost(app: &AppHandle) {
             }
         }
     }
-    #[cfg(not(target_os = "windows"))]
+    #[cfg(target_os = "macos")]
+    {
+        panel::reassert_topmost(app);
+    }
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
     {
         for win in app.webview_windows().values() {
             let _ = win.set_always_on_top(true);
@@ -982,6 +1058,11 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
     };
 
     if let Some(label) = existing_label {
+        let has_extra = payload
+            .params
+            .as_ref()
+            .and_then(|p| p.extra.as_ref())
+            .is_some_and(|v| !v.is_null());
         let was_hidden = {
             let mut guard = state.lock();
             let was_hidden = guard
@@ -999,14 +1080,16 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
         // is still hidden and will not close itself even if its group includes its own type.
         if was_hidden {
             apply_mutex_rules(&app, &state, &payload.window_type)?;
+        } else if has_extra {
+            // 表示中の編集ウィンドウを別の初期オプションで開き直すときは、再マウント前に前の編集状態と従属ウィンドウを片付ける。
+            cleanup_edit_window(&app, &state, &payload.window_type);
         }
         {
             let mut guard = state.lock();
-            // Restore from hidden (awaiting reuse) state. Visible windows
-            // already have hidden=false. Reopening a closed window advances
-            // open_seq to request a React panel remount (state reset). Do not
-            // increment for reopening an already visible window (focus only).
-            if was_hidden {
+            // 非表示ウィンドウの再表示、または初期表示オプション(params.extra)付きの再要求では
+            // open_seq を進めて React パネルを再マウントし、指定状態へ初期化する。
+            // 引数なしの再要求(タスクバーからのフォーカス移動など)では編集中状態を壊さない。
+            if was_hidden || has_extra {
                 if let Some(w) = guard.open_windows.get_mut(&label) {
                     w.hidden = false;
                     w.open_seq += 1;
@@ -1028,7 +1111,7 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
                     place_popup(&window, compute_window_geometry(&definition, &payload, None, &target), true);
                 }
             }
-            window.show().map_err(|err| err.to_string())?;
+            show_window(&window)?;
             focus_window(&window);
             if let Some(context) = state.lock().to_context(&label) {
                 window
@@ -1084,7 +1167,7 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
             let _ = window.set_title(&title);
             let _ = window.set_resizable(definition.resizable);
             place_popup(&window, placement, definition.maximized);
-            window.show().map_err(|err| err.to_string())?;
+            show_window(&window)?;
             focus_window(&window);
             if let Some(context) = state.lock().to_context(&label) {
                 window
@@ -1130,7 +1213,7 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
     if definition.maximized {
         let _ = window.maximize();
     }
-    window.show().map_err(|err| err.to_string())?;
+    show_window(&window)?;
     focus_window(&window);
 
     Ok(())
@@ -1212,6 +1295,47 @@ pub fn emit_epoch_progress_visible(app: &AppHandle, visible: bool) {
     let _ = app.emit_to(LABEL_COCKPIT, "epoch:progress_visible", json!({"visible": visible}));
 }
 
+/// 編集系ウィンドウを閉じる・または別オプションで開き直す前に Unity の編集状態と従属ウィンドウを片付ける。
+fn cleanup_edit_window(app: &AppHandle, state: &SharedState, wt: &str) {
+    if !EDIT_MODE_WINDOW_TYPES.contains(&wt) {
+        return;
+    }
+    let _ = ipc::send_ui_action(
+        state,
+        wt.to_string(),
+        None,
+        "world:change_state".to_string(),
+        json!({ "state": "STATE_NORMAL" }),
+    );
+    if wt == "path_build" {
+        let _ = ipc::send_ui_action(
+            state,
+            wt.to_string(),
+            None,
+            "view:set_grid".to_string(),
+            json!({ "mode": "off" }),
+        );
+        let _ = ipc::send_ui_action(
+            state,
+            wt.to_string(),
+            None,
+            "world:clear_highlights".to_string(),
+            json!({ "source": "path_build" }),
+        );
+        close_windows_by_type(app, state, "path_shape_editor");
+    }
+    if wt == "building_construction" {
+        let _ = ipc::send_ui_action(
+            state,
+            wt.to_string(),
+            None,
+            "world:clear_highlights".to_string(),
+            json!({ "source": "building_construction" }),
+        );
+        close_windows_by_type(app, state, "building_footprint_editor");
+    }
+}
+
 pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) -> Result<(), String> {
     // Fetch the window type first to make the intent explicit (it remains accessible after marking hidden).
     let window_type = {
@@ -1249,51 +1373,7 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
     // confirmation button is pressed; do not send view:change_view unconditionally here.
     if let Some(ref wt) = window_type {
         if EDIT_MODE_WINDOW_TYPES.contains(&wt.as_str()) {
-            let _ = ipc::send_ui_action(
-                state,
-                wt.clone(),
-                None,
-                "world:change_state".to_string(),
-                json!({ "state": "STATE_NORMAL" }),
-            );
-            if wt == "path_build" {
-                // Ensure the grid is hidden when the path construction panel closes.
-                // The window only becomes hidden awaiting reuse, so React unmount
-                // cleanup does not run; Rust's window close handler must explicitly send off.
-                let _ = ipc::send_ui_action(
-                    state,
-                    wt.clone(),
-                    None,
-                    "view:set_grid".to_string(),
-                    json!({ "mode": "off" }),
-                );
-                // Clear placement interference highlights (source="path_build") here for the same reason.
-                let _ = ipc::send_ui_action(
-                    state,
-                    wt.clone(),
-                    None,
-                    "world:clear_highlights".to_string(),
-                    json!({ "source": "path_build" }),
-                );
-                // When the path construction panel owning the placement session closes, also close its
-                // dependent 2D path shape editor. Closing the 2D panel alone does not end the placement session.
-                close_windows_by_type(app, state, "path_shape_editor");
-            }
-            if wt == "building_construction" {
-                // When the building construction panel closes, clear direct
-                // placement interference highlights (source="building_construction").
-                // The window only hides awaiting reuse and React unmount cleanup does
-                // not run, so the close handler sends explicitly, as for path_build.
-                let _ = ipc::send_ui_action(
-                    state,
-                    wt.clone(),
-                    None,
-                    "world:clear_highlights".to_string(),
-                    json!({ "source": "building_construction" }),
-                );
-                // Also close the footprint editor that edits this panel's drawing.
-                close_windows_by_type(app, state, "building_footprint_editor");
-            }
+            cleanup_edit_window(app, state, wt);
         } else if wt == "agent_detail" {
             // When the agent detail panel closes, clear terminal highlights. Unity
             // returns to normal only in connector editing mode (STATE_EDIT_CONNECTOR).
@@ -1892,7 +1972,7 @@ pub fn resize_notification_window(app: &AppHandle, state: &SharedState, height: 
             .map_err(|e| e.to_string())?;
     }
 
-    win.show().map_err(|e| e.to_string())
+    show_window(&win)
 }
 
 /// Discard remembered popup positions/sizes and restore open popups (including

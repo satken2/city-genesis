@@ -92,8 +92,6 @@
     "runningCostWage": "منها تكاليف العمالة",
     "runningCostMaterial": "منها تكاليف المواد الخام",
     "runningCostBudget": "الميزانية المموِّلة",
-    "runningCostNote": "تكلفة التشغيل مبلغ تقديري لكل جولة ({{days}} يوم) عند التشغيل الكامل",
-    "runningCostNoteNoDays": "تكلفة التشغيل مبلغ تقديري لكل جولة عند التشغيل الكامل",
     "unitPeopleValue": "{{value}} شخص",
     "effectRangeTitle": "نطاق التأثير",
     "effectRangeArea": "النطاق الذي يصل إليه الإمداد",

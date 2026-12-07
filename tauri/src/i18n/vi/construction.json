@@ -92,8 +92,6 @@
     "runningCostWage": "Trong đó: nhân công",
     "runningCostMaterial": "Trong đó: nguyên liệu",
     "runningCostBudget": "Ngân sách chi trả",
-    "runningCostNote": "Chi phí vận hành là ước tính cho mỗi lượt ({{days}} ngày) khi hoạt động hết công suất",
-    "runningCostNoteNoDays": "Chi phí vận hành là ước tính cho mỗi lượt khi hoạt động hết công suất",
     "unitPeopleValue": "{{value}} người",
     "effectRangeTitle": "Phạm vi phục vụ",
     "effectRangeArea": "Phạm vi cung cấp tới được",

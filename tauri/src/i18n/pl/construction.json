@@ -92,8 +92,6 @@
     "runningCostWage": "w tym płace",
     "runningCostMaterial": "w tym surowce",
     "runningCostBudget": "Finansowane z budżetu",
-    "runningCostNote": "Koszty bieżące to szacunek na jedną turę ({{days}} dni) przy pełnym wykorzystaniu",
-    "runningCostNoteNoDays": "Koszty bieżące to szacunek na jedną turę przy pełnym wykorzystaniu",
     "unitPeopleValue": "{{value}} os.",
     "effectRangeTitle": "Zasięg działania",
     "effectRangeArea": "Obszar, do którego docierają dostawy",

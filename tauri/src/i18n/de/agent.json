@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "Unbeabsichtigtes Feuer (Kleinbrand)",
-        "description": "Im Gebäude ist versehentlich ein Feuer ausgebrochen, es konnte aber klein gehalten werden."
+        "description": "In diesem Gebäude brach ein Feuer aus, aber Feuerwehr oder Feuerwiderstand konnten es eindämmen, bevor größerer Schaden entstand."
       },
       "infraDisconnected": {
         "title": "Nicht mit dem Infrastrukturnetz verbunden",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "Anzeichen von Kriminalität",
-        "description": "In diesem Gebäude wurden Anzeichen von Kriminalität festgestellt. Achten Sie auf eine Verschlechterung der öffentlichen Sicherheit."
+        "description": "An diesem Gebäude gab es Anzeichen für Kriminalität, doch das Eingreifen der Polizei verhinderte echten Schaden."
       },
       "laborShortage": {
         "title": "Arbeitskräftemangel",
@@ -153,6 +153,26 @@
       "noRoadAccess": {
         "title": "Keine anschließbare Straße",
         "description": "Dieses Gebäude kann an keine Straße angeschlossen werden. Beschaffung, Pendeln und Einkaufen sind dadurch stark benachteiligt. Bauen Sie eine Straße in der Nähe."
+      },
+      "infraDisconnectedElectricity": {
+        "title": "Stromleitung nicht angeschlossen",
+        "description": "An diese Einrichtung ist keine Stromleitung angeschlossen. Ohne Anschluss kann weder Strom geliefert noch empfangen werden."
+      },
+      "infraDisconnectedWater": {
+        "title": "Wasserleitung nicht angeschlossen",
+        "description": "An diese Einrichtung ist keine Wasserleitung angeschlossen. Ohne Anschluss kann weder Wasser geliefert noch empfangen werden."
+      },
+      "infraDisconnectedPipeline": {
+        "title": "Pipeline nicht angeschlossen",
+        "description": "An diese Einrichtung ist keine Pipeline angeschlossen. Ohne Anschluss kann weder Öl geliefert noch empfangen werden."
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "Elektrifizierte Gleise oder Stromleitung nicht angeschlossen",
+        "description": "An diese Einrichtung sind weder elektrifizierte Gleise noch eine Stromleitung angeschlossen. Ohne Anschluss kann kein Strom empfangen werden."
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "Güterlinie nicht angeschlossen",
+        "description": "An diese Einrichtung ist keine Gütertransportlinie angeschlossen. Ohne eingerichtete Linie kann keine Fracht befördert werden."
       }
     },
     "infra": {

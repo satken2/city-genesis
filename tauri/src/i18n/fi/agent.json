@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "Tulenalku (pieni)",
-        "description": "Rakennuksessa syttyi tulipalo, mutta se saatiin pysymään pienenä."
+        "description": "Rakennuksessa syttyi tulipalo, mutta palokunnan toiminta tai rakennuksen palonkestävyys rajoitti sen ennen suuria vahinkoja."
       },
       "infraDisconnected": {
         "title": "Ei yhteyttä infraverkkoon",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "Merkkejä rikollisuudesta",
-        "description": "Tässä rakennuksessa on havaittu merkkejä rikollisuudesta. Varaudu yleisen turvallisuuden heikkenemiseen."
+        "description": "Tässä rakennuksessa ilmeni merkkejä rikollisuudesta, mutta poliisin toiminta esti varsinaiset vahingot."
       },
       "laborShortage": {
         "title": "Työvoimapula",
@@ -153,6 +153,26 @@
       "noRoadAccess": {
         "title": "Ei tieyhteyttä",
         "description": "Rakennukselle ei ole tietä, johon se voisi liittyä. Tavarahankinnat, työmatkat ja ostosmatkat kärsivät pahasti, joten rakenna tie lähelle."
+      },
+      "infraDisconnectedElectricity": {
+        "title": "Voimalinjaa ei ole kytketty",
+        "description": "Tähän laitokseen ei ole kytketty voimalinjaa. Se ei voi toimittaa tai vastaanottaa sähköä ennen kytkemistä."
+      },
+      "infraDisconnectedWater": {
+        "title": "Vesijohtoa ei ole kytketty",
+        "description": "Tähän laitokseen ei ole kytketty vesijohtoa. Se ei voi toimittaa tai vastaanottaa vettä ennen kytkemistä."
+      },
+      "infraDisconnectedPipeline": {
+        "title": "Öljyputkea ei ole kytketty",
+        "description": "Tähän laitokseen ei ole kytketty öljyputkea. Se ei voi toimittaa tai vastaanottaa öljyä ennen kytkemistä."
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "Sähköistettyä rataa tai voimalinjaa ei ole kytketty",
+        "description": "Tähän laitokseen ei ole kytketty sähköistettyä rataa tai voimalinjaa. Se ei voi vastaanottaa sähköä ennen kytkemistä."
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "Rahtilinjaa ei ole kytketty",
+        "description": "Tähän laitokseen ei ole kytketty rahtilinjaa. Rahtia ei voi kuljettaa ennen linjan perustamista."
       }
     },
     "infra": {

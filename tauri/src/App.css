@@ -64,6 +64,26 @@ input[type="range"] {
   --flat-shadow-sm: 0 3px 8px rgba(0, 0, 0, 0.45);
 }
 
+/* =========================================================================
+ * Chart colors. A single series uses series-1, and N series use series-1..N in this order; the order keeps neighbors
+ * distinguishable under color vision deficiency on the dark surface. Ordered categories (education level, income tier)
+ * use the ramp from dark (lowest) to light (highest). States such as sufficient/short use --flat-good/warn/danger.
+ * ========================================================================= */
+:root {
+  --flat-series-1: #338ced; /* Blue */
+  --flat-series-2: #e76624; /* Orange */
+  --flat-series-3: #00a888; /* Aqua */
+  --flat-series-4: #d28e05; /* Yellow */
+  --flat-series-5: #e24d8b; /* Magenta */
+  --flat-series-6: #0aac23; /* Green */
+  --flat-series-7: #9887ef; /* Violet */
+  --flat-series-8: #eb6263; /* Red */
+  --flat-ramp-1: #1757ac;
+  --flat-ramp-2: #2370cd;
+  --flat-ramp-3: #519ced;
+  --flat-ramp-4: #9dc8f7;
+}
+
 html,
 body,
 #root {

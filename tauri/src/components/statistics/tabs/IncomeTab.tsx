@@ -74,13 +74,12 @@ type IncomeStats = {
 };
 
 // --- Color definitions ---
-const COLOR_INCOME = "#fab005";        // Average income: gold.
-const COLOR_DISCRETIONARY = "#228be6";  // Disposable income: blue.
+const COLOR_DISTRIBUTION = "var(--flat-series-1)";
 
-const COLOR_TIER0 = "#fa5252";          // Tier 0 (extreme poverty): red.
-const COLOR_TIER1 = "#fd7e14";          // Tier 1 (necessities only): orange.
-const COLOR_TIER2 = "#eeb902";          // Tier 2 (through ordinary goods): yellow.
-const COLOR_TIER3 = "#40c057";          // Tier 3 (through luxury goods): green.
+const COLOR_TIER0 = "var(--flat-ramp-1)";
+const COLOR_TIER1 = "var(--flat-ramp-2)";
+const COLOR_TIER2 = "var(--flat-ramp-3)";
+const COLOR_TIER3 = "var(--flat-ramp-4)";
 
 // Shared Recharts settings.
 const CHART_MARGIN = { top: 10, right: 15, left: 4, bottom: 5 };
@@ -222,16 +221,16 @@ export function IncomeTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                   layout="vertical"
                   margin={CHART_MARGIN}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#253545" horizontal={true} vertical={false} />
-                  <XAxis type="number" stroke="#8ba3bb" fontSize="0.83rem" />
-                  <YAxis dataKey="bin" type="category" stroke="#8ba3bb" fontSize="0.83rem" width="auto" tickFormatter={formatBinTick} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" horizontal={true} vertical={false} />
+                  <XAxis type="number" stroke="var(--flat-text-label)" fontSize="0.83rem" />
+                  <YAxis dataKey="bin" type="category" stroke="var(--flat-text-label)" fontSize="0.83rem" width="auto" tickFormatter={formatBinTick} />
                   <Tooltip
-                    content={makeDistBarTooltip(COLOR_INCOME, t("statistics.incomeLegend", "平均所得"))}
-                    cursor={{ fill: "rgba(255,255,255,0.03)" }}
+                    content={makeDistBarTooltip(COLOR_DISTRIBUTION, t("statistics.incomeLegend", "平均所得"))}
+                    cursor={{ fill: "var(--flat-raised)" }}
                   />
                   <Bar
                     dataKey="income"
-                    fill={COLOR_INCOME}
+                    fill={COLOR_DISTRIBUTION}
                     name={t("statistics.incomeLegend", "平均所得")}
                     radius={[0, 2, 2, 0]}
                   />
@@ -251,16 +250,16 @@ export function IncomeTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                   layout="vertical"
                   margin={CHART_MARGIN}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#253545" horizontal={true} vertical={false} />
-                  <XAxis type="number" stroke="#8ba3bb" fontSize="0.83rem" />
-                  <YAxis dataKey="bin" type="category" stroke="#8ba3bb" fontSize="0.83rem" width="auto" tickFormatter={formatBinTick} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" horizontal={true} vertical={false} />
+                  <XAxis type="number" stroke="var(--flat-text-label)" fontSize="0.83rem" />
+                  <YAxis dataKey="bin" type="category" stroke="var(--flat-text-label)" fontSize="0.83rem" width="auto" tickFormatter={formatBinTick} />
                   <Tooltip
-                    content={makeDistBarTooltip(COLOR_DISCRETIONARY, t("statistics.discretionaryLegend", "可処分所得"))}
-                    cursor={{ fill: "rgba(255,255,255,0.03)" }}
+                    content={makeDistBarTooltip(COLOR_DISTRIBUTION, t("statistics.discretionaryLegend", "可処分所得"))}
+                    cursor={{ fill: "var(--flat-raised)" }}
                   />
                   <Bar
                     dataKey="discretionary"
-                    fill={COLOR_DISCRETIONARY}
+                    fill={COLOR_DISTRIBUTION}
                     name={t("statistics.discretionaryLegend", "可処分所得")}
                     radius={[0, 2, 2, 0]}
                   />
@@ -290,6 +289,7 @@ export function IncomeTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                       innerRadius={45}
                       outerRadius={65}
                       paddingAngle={3}
+                      stroke="none"
                     >
                       {pieData.map((entry, index) => (
                         <Cell key={`cell-${index}`} fill={entry.color} />
@@ -340,13 +340,13 @@ export function IncomeTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                     data={data.history}
                     margin={CHART_MARGIN}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#253545" horizontal={true} vertical={false} />
-                    <XAxis dataKey="epoch" stroke="#8ba3bb" fontSize="0.83rem" />
-                    <YAxis width={remPx(5.56)} stroke="#8ba3bb" fontSize="0.83rem" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" horizontal={true} vertical={false} />
+                    <XAxis dataKey="epoch" stroke="var(--flat-text-label)" fontSize="0.83rem" />
+                    <YAxis width={remPx(5.56)} stroke="var(--flat-text-label)" fontSize="0.83rem" />
                     <Tooltip
-                      contentStyle={{ background: "#1a2230", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "4px" }}
+                      contentStyle={{ background: "var(--flat-raised)", border: "none", borderRadius: 0, boxShadow: "var(--flat-shadow)" }}
                       itemStyle={{ fontSize: "0.93rem" }}
-                      labelStyle={{ fontSize: "0.93rem", fontWeight: "bold", color: "#8ba3bb" }}
+                      labelStyle={{ fontSize: "0.93rem", fontWeight: "bold", color: "var(--flat-text-label)" }}
                     />
                     <Line
                       type="monotone"

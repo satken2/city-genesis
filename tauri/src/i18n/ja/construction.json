@@ -92,8 +92,6 @@
     "runningCostWage": "うち人件費",
     "runningCostMaterial": "うち原料費",
     "runningCostBudget": "支出元予算",
-    "runningCostNote": "ランニングコストは1ターン({{days}}日)あたり・フル稼働時の推定額です",
-    "runningCostNoteNoDays": "ランニングコストは1ターンあたり・フル稼働時の推定額です",
     "unitPeopleValue": "{{value}}人",
     "effectRangeTitle": "効果範囲",
     "effectRangeArea": "供給が届く範囲",

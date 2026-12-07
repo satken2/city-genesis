@@ -92,8 +92,6 @@
     "runningCostWage": "в т. ч. оплата труда",
     "runningCostMaterial": "в т. ч. сырьё",
     "runningCostBudget": "Источник финансирования",
-    "runningCostNote": "Эксплуатационные расходы — оценка за 1 ход ({{days}} дн.) при полной загрузке",
-    "runningCostNoteNoDays": "Эксплуатационные расходы — оценка за 1 ход при полной загрузке",
     "unitPeopleValue": "{{value}} чел.",
     "effectRangeTitle": "Зона действия",
     "effectRangeArea": "Куда доходит снабжение",
