@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "Binnenbrandje",
-        "description": "Er brak per ongeluk brand uit in het gebouw, maar die bleef beperkt."
+        "description": "Er brak brand uit in dit gebouw, maar de inzet van de brandweer of de brandwerendheid beperkte de brand voordat grote schade ontstond."
       },
       "infraDisconnected": {
         "title": "Niet aangesloten op infrastructuurnet",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "Tekenen van criminaliteit",
-        "description": "Bij dit gebouw zijn tekenen van criminaliteit waargenomen. Let op een verslechterende openbare veiligheid."
+        "description": "Er waren tekenen van criminaliteit bij dit gebouw, maar het optreden van de politie voorkwam daadwerkelijke schade."
       },
       "laborShortage": {
         "title": "Personeelstekort",
@@ -153,6 +153,45 @@
       "noRoadAccess": {
         "title": "Geen wegaansluiting",
         "description": "Er is geen weg waarop dit gebouw kan aansluiten. Dat is een flinke handicap voor bevoorrading, woon-werkverkeer en winkelen; leg in de buurt een weg aan."
+      },
+      "infraDisconnectedElectricity": {
+        "title": "Hoogspanningslijn niet aangesloten",
+        "description": "Er is geen hoogspanningslijn aangesloten op deze voorziening. Zonder aansluiting kan er geen stroom worden geleverd of ontvangen."
+      },
+      "infraDisconnectedWater": {
+        "title": "Waterleiding niet aangesloten",
+        "description": "Er is geen waterleiding aangesloten op deze voorziening. Zonder aansluiting kan er geen water worden geleverd of ontvangen."
+      },
+      "infraDisconnectedPipeline": {
+        "title": "Pijpleiding niet aangesloten",
+        "description": "Er is geen pijpleiding aangesloten op deze voorziening. Zonder aansluiting kan er geen olie worden geleverd of ontvangen."
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "Geëlektrificeerd spoor of stroomlijn niet aangesloten",
+        "description": "Er is geen geëlektrificeerd spoor of stroomlijn aangesloten op deze voorziening. Zonder aansluiting kan er geen stroom worden ontvangen."
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "Goederenlijn niet aangesloten",
+        "description": "Er is geen goederenlijn aangesloten op deze voorziening. Er kan geen vracht worden vervoerd totdat een lijn is ingesteld."
+      },
+      "actions": {
+        "openBudget": "Begroting openen",
+        "buildFireStation": "Brandweerkazerne bouwen",
+        "buildPoliceStation": "Politiebureau bouwen",
+        "buildPowerLine": "Stroomlijnbouw openen",
+        "buildWaterPipe": "Waterleidingbouw openen",
+        "buildPipeline": "Pijpleidingbouw openen",
+        "buildTrack": "Spoorbouw openen",
+        "createFreightLine": "Goederenlijn aanmaken",
+        "buildInfraPath": "Infrastructuurbouw openen",
+        "buildRoad": "Wegenbouw openen",
+        "openParcel": "Perceelregels bekijken",
+        "openSanitationDiagnosis": "Oorzaken van hygiëne bekijken",
+        "buildEducation": "Onderwijsbouw openen",
+        "buildFacility": "Gebouwbouw openen",
+        "openDiagnosis": "Oorzaak onderzoeken",
+        "openTradeTab": "Vraag en aanbod bekijken",
+        "openEmploymentTab": "Werkgelegenheid bekijken"
       }
     },
     "infra": {

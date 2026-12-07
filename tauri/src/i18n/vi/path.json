@@ -129,6 +129,10 @@
       "noStationHouse": {
         "title": "Không có nhà ga",
         "description": "Sân ga này không thuộc nhà ga nào. Hãy vẽ đường nhà ga cắt ngang sân ga này từ thẻ “Nhà ga” trong bảng xây dựng đường ray."
+      },
+      "actions": {
+        "openTrafficRegulation": "Kiểm tra quy định giao thông",
+        "buildStationHouse": "Mở xây dựng nhà ga"
       }
     },
     "tabConstructionInfo": "Thi công",

@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "Conato de incendio",
-        "description": "Se produjo un incendio accidental, pero se logró contener."
+        "description": "Se produjo un incendio en este edificio, pero la respuesta de los bomberos o la resistencia al fuego lo contuvieron antes de causar daños graves."
       },
       "infraDisconnected": {
         "title": "Sin conexión a la red de infraestructura",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "Indicios de delincuencia",
-        "description": "Se detectaron indicios de delincuencia en este edificio. Vigila el deterioro de la seguridad."
+        "description": "Hubo indicios de delincuencia en este edificio, pero la respuesta policial evitó daños reales."
       },
       "laborShortage": {
         "title": "Falta de mano de obra",
@@ -153,6 +153,45 @@
       "noRoadAccess": {
         "title": "Sin acceso por calle",
         "description": "Este edificio no tiene ninguna calle a la cual conectarse. El acceso para suministros, traslados al trabajo y compras queda muy perjudicado; construye una calle cerca."
+      },
+      "infraDisconnectedElectricity": {
+        "title": "Línea eléctrica sin conectar",
+        "description": "No hay ninguna línea eléctrica conectada a esta instalación. No puede suministrar ni recibir electricidad hasta conectarse."
+      },
+      "infraDisconnectedWater": {
+        "title": "Tubería de agua sin conectar",
+        "description": "No hay ninguna tubería de agua conectada a esta instalación. No puede suministrar ni recibir agua hasta conectarse."
+      },
+      "infraDisconnectedPipeline": {
+        "title": "Oleoducto sin conectar",
+        "description": "No hay ningún oleoducto conectado a esta instalación. No puede suministrar ni recibir petróleo hasta conectarse."
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "Vía electrificada o línea eléctrica sin conectar",
+        "description": "No hay ninguna vía electrificada ni línea eléctrica conectada a esta instalación. No puede recibir electricidad hasta conectarse."
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "Línea de carga sin conectar",
+        "description": "No hay ninguna línea de transporte de carga conectada a esta instalación. No se puede transportar carga hasta configurar una línea."
+      },
+      "actions": {
+        "openBudget": "Abrir presupuesto",
+        "buildFireStation": "Construir estación de bomberos",
+        "buildPoliceStation": "Construir estación de policía",
+        "buildPowerLine": "Abrir construcción de líneas eléctricas",
+        "buildWaterPipe": "Abrir construcción de tuberías de agua",
+        "buildPipeline": "Abrir construcción de oleoductos",
+        "buildTrack": "Abrir construcción de vías",
+        "createFreightLine": "Abrir creación de línea de carga",
+        "buildInfraPath": "Abrir construcción de infraestructura",
+        "buildRoad": "Abrir construcción de calles",
+        "openParcel": "Revisar normas de la parcela",
+        "openSanitationDiagnosis": "Revisar causas de saneamiento",
+        "buildEducation": "Abrir construcción educativa",
+        "buildFacility": "Abrir construcción de instalaciones",
+        "openDiagnosis": "Diagnosticar causa",
+        "openTradeTab": "Revisar oferta y demanda",
+        "openEmploymentTab": "Revisar empleo"
       }
     },
     "infra": {

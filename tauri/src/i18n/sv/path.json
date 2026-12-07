@@ -129,6 +129,10 @@
       "noStationHouse": {
         "title": "Ingen stationsbyggnad",
         "description": "Plattformen hör inte till någon station. Dra en stationsbyggnadslinje över den från fliken ”Stationsbyggnad” i spårbyggnadspanelen."
+      },
+      "actions": {
+        "openTrafficRegulation": "Kontrollera trafikregler",
+        "buildStationHouse": "Öppna stationsbyggnadsbygge"
       }
     },
     "tabConstructionInfo": "Byggarbete",

@@ -75,6 +75,24 @@
   color: #ffb875;
 }
 
+.agent-detail-alert-card--actionable {
+  width: 100%;
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.agent-detail-alert-card--actionable:hover {
+  background: rgba(220, 120, 30, 0.22);
+  border-color: rgba(255, 175, 75, 0.7);
+}
+
+.agent-detail-alert-card--actionable:focus-visible {
+  outline: 2px solid var(--flat-accent);
+  outline-offset: 2px;
+}
+
 .agent-detail-alert-title {
   font-weight: bold;
   font-size: 1.18rem;
@@ -92,6 +110,25 @@
 .agent-detail-alert-desc {
   opacity: 0.85;
   padding-inline-start: 20px;
+}
+
+.agent-detail-alert-action {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline-start: 20px;
+  margin-top: 2px;
+  font-weight: 600;
+  color: #ffd7aa;
+}
+
+.agent-detail-alert-arrow {
+  display: inline-block;
+  transition: transform 0.15s;
+}
+
+.agent-detail-alert-card--actionable:hover .agent-detail-alert-arrow {
+  transform: translateX(calc(2px * var(--inline-sign, 1)));
 }
 
 /* ========== Target utilization ========== */

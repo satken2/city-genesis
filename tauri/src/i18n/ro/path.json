@@ -129,6 +129,10 @@
       "noStationHouse": {
         "title": "Nu există clădirea stației",
         "description": "Acest peron nu aparține niciunei stații. Din fila „Clădiri de stație” a panoului de construcție a căilor ferate, trasează o linie de clădire a stației care să traverseze peronul."
+      },
+      "actions": {
+        "openTrafficRegulation": "Verifică regulile de trafic",
+        "buildStationHouse": "Deschide construcția clădirii de gară"
       }
     },
     "tabConstructionInfo": "Lucrări de construcție",

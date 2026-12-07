@@ -75,9 +75,11 @@ type PathConstructionPanelProps = {
   apiBaseUrl?: string;
   onClose: () => void;
   editPathId?: number | null;
+  /** 新規敷設時に最初から開いておくカテゴリ(PATH_*)。既存編集時は無視する。 */
+  initialCategory?: number | null;
 };
 
-export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId }: PathConstructionPanelProps) {
+export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId, initialCategory }: PathConstructionPanelProps) {
   const { t } = useTranslation();
   const masterData = useMasterData();
   const isNewBuild = editPathId == null;
@@ -91,7 +93,9 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId }: PathC
     && variantAffordability.variants[variantId]?.affordable === false;
 
   // Category (path_type) whose cards are displayed. null shows category tiles.
-  const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<number | null>(
+    isNewBuild && initialCategory != null ? initialCategory : null,
+  );
   const [selectedVariantTab, setSelectedVariantTab] = useState<string | null>(null);
   const variantTabPrefix = useId();
 
@@ -191,6 +195,13 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId }: PathC
   const playMode = usePlayMode(apiBaseUrl ?? "");
   const choiceMaster = useMemo(() => buildablePathMaster(masterData, playMode === PLAY_MODE_SCENARIO), [masterData, playMode]);
   const categoryGroups = useMemo(() => buildCategoryGroups(choiceMaster), [choiceMaster]);
+  // 初期指定カテゴリが現在のプレイモードで利用できない場合(非表示やテンプレート専用のみ等)は一覧へ戻す。
+  useEffect(() => {
+    if (!choiceMaster || selectedCategory === null) return;
+    if (!categoryGroups.some(({ categories }) => categories.includes(selectedCategory))) {
+      setSelectedCategory(null);
+    }
+  }, [choiceMaster, categoryGroups, selectedCategory]);
   const variantsForCategory = useMemo(
     () => (selectedCategory === null ? [] : buildCategoryVariants(choiceMaster, selectedCategory)),
     [choiceMaster, selectedCategory],

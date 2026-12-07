@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "Incendio accidentale (lieve)",
-        "description": "Nell'edificio è scoppiato un incendio accidentale, ma è stato contenuto."
+        "description": "Si è sviluppato un incendio in questo edificio, ma l'intervento dei vigili del fuoco o la resistenza al fuoco lo ha contenuto prima di gravi danni."
       },
       "infraDisconnected": {
         "title": "Non collegato alla rete infrastrutturale",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "Segnali di criminalità",
-        "description": "In questo edificio sono stati rilevati segnali di criminalità. Attenzione al peggioramento della sicurezza pubblica."
+        "description": "Si sono manifestati segnali di criminalità in questo edificio, ma l'intervento della polizia ha impedito danni effettivi."
       },
       "laborShortage": {
         "title": "Carenza di manodopera",
@@ -153,6 +153,45 @@
       "noRoadAccess": {
         "title": "Nessuna strada a cui collegarsi",
         "description": "Non c'è nessuna strada a cui questo edificio possa collegarsi. L'approvvigionamento e l'accesso per pendolarismo e acquisti sono fortemente penalizzati: costruisci una strada nelle vicinanze."
+      },
+      "infraDisconnectedElectricity": {
+        "title": "Linea elettrica non collegata",
+        "description": "Nessuna linea elettrica è collegata a questa struttura. Non può fornire né ricevere elettricità finché non viene collegata."
+      },
+      "infraDisconnectedWater": {
+        "title": "Condotta idrica non collegata",
+        "description": "Nessuna condotta idrica è collegata a questa struttura. Non può fornire né ricevere acqua finché non viene collegata."
+      },
+      "infraDisconnectedPipeline": {
+        "title": "Oleodotto non collegato",
+        "description": "Nessun oleodotto è collegato a questa struttura. Non può fornire né ricevere petrolio finché non viene collegato."
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "Binario elettrificato o linea elettrica non collegata",
+        "description": "Nessun binario elettrificato o linea elettrica è collegata a questa struttura. Non può ricevere elettricità finché non viene collegata."
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "Linea merci non collegata",
+        "description": "Nessuna linea di trasporto merci è collegata a questa struttura. Non è possibile trasportare merci finché non si imposta una linea."
+      },
+      "actions": {
+        "openBudget": "Apri bilancio",
+        "buildFireStation": "Costruisci una caserma dei vigili del fuoco",
+        "buildPoliceStation": "Costruisci una stazione di polizia",
+        "buildPowerLine": "Apri costruzione linee elettriche",
+        "buildWaterPipe": "Apri costruzione condotte idriche",
+        "buildPipeline": "Apri costruzione oleodotti",
+        "buildTrack": "Apri costruzione binari",
+        "createFreightLine": "Apri creazione linea merci",
+        "buildInfraPath": "Apri costruzione infrastrutture",
+        "buildRoad": "Apri costruzione strade",
+        "openParcel": "Controlla i regolamenti del lotto",
+        "openSanitationDiagnosis": "Controlla le cause dell'igiene",
+        "buildEducation": "Apri costruzione scuole",
+        "buildFacility": "Apri costruzione strutture",
+        "openDiagnosis": "Diagnostica la causa",
+        "openTradeTab": "Controlla domanda e offerta",
+        "openEmploymentTab": "Controlla l'occupazione"
       }
     },
     "infra": {

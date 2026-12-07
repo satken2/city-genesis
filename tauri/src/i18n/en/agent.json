@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "Accidental Fire (Minor)",
-        "description": "An accidental minor fire occurred but was kept small."
+        "description": "A fire broke out in this building, but firefighting response or fire resistance contained it before major damage occurred."
       },
       "infraDisconnected": {
         "title": "Not Connected to Infrastructure Network",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "Signs of Crime",
-        "description": "Signs of crime have been observed at this building. Watch out for worsening public safety."
+        "description": "Signs of crime appeared at this building, but police response prevented actual harm."
       },
       "laborShortage": {
         "title": "Labor Shortage",
@@ -153,6 +153,45 @@
       "noRoadAccess": {
         "title": "No Road Access",
         "description": "This building has no road to connect to. Access for supplies, commuting, and shopping is heavily penalized; build a road nearby."
+      },
+      "infraDisconnectedElectricity": {
+        "title": "Power Line Not Connected",
+        "description": "No power line is connected to this facility. It cannot supply or receive electricity until connected."
+      },
+      "infraDisconnectedWater": {
+        "title": "Water Pipe Not Connected",
+        "description": "No water pipe is connected to this facility. It cannot supply or receive water until connected."
+      },
+      "infraDisconnectedPipeline": {
+        "title": "Pipeline Not Connected",
+        "description": "No pipeline is connected to this facility. It cannot supply or receive oil until connected."
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "Electrified Track or Power Line Not Connected",
+        "description": "No electrified track or power line is connected to this facility. It cannot receive electricity until connected."
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "Freight Line Not Connected",
+        "description": "No freight transport line is connected to this facility. Cargo cannot be transported until a line is set up."
+      },
+      "actions": {
+        "openBudget": "Open budget",
+        "buildFireStation": "Build a fire station",
+        "buildPoliceStation": "Build a police station",
+        "buildPowerLine": "Open power line construction",
+        "buildWaterPipe": "Open water pipe construction",
+        "buildPipeline": "Open pipeline construction",
+        "buildTrack": "Open track construction",
+        "createFreightLine": "Open freight line creation",
+        "buildInfraPath": "Open infrastructure construction",
+        "buildRoad": "Open road construction",
+        "openParcel": "Check parcel regulations",
+        "openSanitationDiagnosis": "Check sanitation causes",
+        "buildEducation": "Open education facility construction",
+        "buildFacility": "Open facility construction",
+        "openDiagnosis": "Diagnose cause",
+        "openTradeTab": "Check supply & demand",
+        "openEmploymentTab": "Check employment"
       }
     },
     "infra": {

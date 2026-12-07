@@ -129,6 +129,10 @@
       "noStationHouse": {
         "title": "沒有站房",
         "description": "此月台不屬於任何車站。請在軌道建設面板的站房分頁中，鋪設跨越此月台的站房路線。"
+      },
+      "actions": {
+        "openTrafficRegulation": "查看交通管制",
+        "buildStationHouse": "開啟站體建設"
       }
     },
     "tabConstructionInfo": "建設工程",

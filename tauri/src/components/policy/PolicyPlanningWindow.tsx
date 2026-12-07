@@ -68,7 +68,8 @@ type Problem = L1Notification & { actions: string[]; roots: Finding[] };
 /** 稼働できていない施設と、その原因の節。 */
 type Facility = { id: number; name: string; variant: number; severity: "warning" | "caution"; params: Record<string, number>; roots: Finding[] };
 type Report = { epoch: number; pending: boolean; problems: Problem[]; facilities: Facility[]; indicators: Indicator[] };
-type Selection = { kind: "problem"; id: string } | { kind: "indicator"; id: Indicator["id"] } | { kind: "facility"; id: number };
+export type PolicySelection = { kind: "problem"; id: string } | { kind: "indicator"; id: Indicator["id"] } | { kind: "facility"; id: number };
+type Selection = PolicySelection;
 
 const ACTIONS: Record<string, { window: string; edits?: boolean; params?: Record<string, unknown> }> = {
   public_jobs: { window: "building_construction", edits: true },
@@ -224,14 +225,14 @@ function PolicyDiagram({ root, rows, onCollapseEnd }: { root: DiagramRoot; rows:
   </div>;
 }
 
-export function PolicyPlanningWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
+export function PolicyPlanningWindow({ apiBaseUrl, initialSelection }: { apiBaseUrl: string; initialSelection?: PolicySelection }) {
   const { t, i18n } = useTranslation();
   useHintbarText(t("hint.cityNotifications"));
   const master = useMasterData();
   const playMode = usePlayMode(apiBaseUrl);
   const periodUnit = useEpochPeriodUnit(apiBaseUrl);
   const [report, setReport] = useState<Report | null>(null);
-  const [selected, setSelected] = useState<Selection | null>(null);
+  const [selected, setSelected] = useState<Selection | null>(initialSelection ?? null);
   const [branches, setBranches] = useState<Map<string, "open" | "closing">>(new Map());
   const [revision, setRevision] = useState(0);
   const [loading, setLoading] = useState(true);

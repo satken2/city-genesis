@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "Kebakaran kecil",
-        "description": "Terjadi kebakaran karena kelalaian di bangunan ini, tetapi berhasil dikendalikan dalam skala kecil."
+        "description": "Terjadi kebakaran di bangunan ini, tetapi respons pemadam kebakaran atau ketahanan api bangunan berhasil meredamnya sebelum menimbulkan kerusakan besar."
       },
       "infraDisconnected": {
         "title": "Tidak terhubung ke jaringan infrastruktur",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "Tanda-tanda kejahatan",
-        "description": "Tanda-tanda kejahatan terdeteksi di bangunan ini. Waspadai memburuknya keamanan umum."
+        "description": "Tanda-tanda kejahatan muncul di bangunan ini, tetapi respons polisi mencegah terjadinya kerugian nyata."
       },
       "laborShortage": {
         "title": "Kekurangan tenaga kerja",
@@ -153,6 +153,45 @@
       "noRoadAccess": {
         "title": "Tidak ada jalan yang dapat disambungkan",
         "description": "Tidak ada jalan yang dapat disambungkan ke bangunan ini. Akses untuk pengadaan barang, perjalanan kerja, dan belanja sangat dirugikan, jadi bangunlah jalan di dekatnya."
+      },
+      "infraDisconnectedElectricity": {
+        "title": "Saluran listrik belum terhubung",
+        "description": "Belum ada saluran listrik yang terhubung ke fasilitas ini. Tidak dapat memasok atau menerima listrik sebelum terhubung."
+      },
+      "infraDisconnectedWater": {
+        "title": "Pipa air belum terhubung",
+        "description": "Belum ada pipa air yang terhubung ke fasilitas ini. Tidak dapat memasok atau menerima air sebelum terhubung."
+      },
+      "infraDisconnectedPipeline": {
+        "title": "Pipa minyak belum terhubung",
+        "description": "Belum ada pipa minyak yang terhubung ke fasilitas ini. Tidak dapat memasok atau menerima minyak sebelum terhubung."
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "Rel listrik atau saluran listrik belum terhubung",
+        "description": "Belum ada rel listrik atau saluran listrik yang terhubung ke fasilitas ini. Tidak dapat menerima listrik sebelum terhubung."
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "Jalur kargo belum terhubung",
+        "description": "Belum ada jalur angkutan kargo yang terhubung ke fasilitas ini. Kargo tidak dapat diangkut sebelum jalur dibuat."
+      },
+      "actions": {
+        "openBudget": "Buka anggaran",
+        "buildFireStation": "Bangun pemadam kebakaran",
+        "buildPoliceStation": "Bangun kantor polisi",
+        "buildPowerLine": "Buka pembangunan saluran listrik",
+        "buildWaterPipe": "Buka pembangunan pipa air",
+        "buildPipeline": "Buka pembangunan pipa minyak",
+        "buildTrack": "Buka pembangunan rel",
+        "createFreightLine": "Buka pembuatan jalur kargo",
+        "buildInfraPath": "Buka pembangunan infrastruktur",
+        "buildRoad": "Buka pembangunan jalan",
+        "openParcel": "Periksa aturan lahan",
+        "openSanitationDiagnosis": "Periksa penyebab sanitasi",
+        "buildEducation": "Buka pembangunan pendidikan",
+        "buildFacility": "Buka pembangunan fasilitas",
+        "openDiagnosis": "Diagnosis penyebab",
+        "openTradeTab": "Periksa pasokan & permintaan",
+        "openEmploymentTab": "Periksa ketenagakerjaan"
       }
     },
     "infra": {

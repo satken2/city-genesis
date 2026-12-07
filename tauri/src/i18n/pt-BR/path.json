@@ -129,6 +129,10 @@
       "noStationHouse": {
         "title": "Sem edifício da estação",
         "description": "Esta plataforma não pertence a nenhuma estação. Na aba Edifício da estação do painel de construção de vias férreas, trace uma linha de edifício da estação atravessando esta plataforma."
+      },
+      "actions": {
+        "openTrafficRegulation": "Verificar regras de trânsito",
+        "buildStationHouse": "Abrir construção de prédio de estação"
       }
     },
     "tabConstructionInfo": "Obra",

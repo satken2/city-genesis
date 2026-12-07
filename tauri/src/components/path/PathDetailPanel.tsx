@@ -21,7 +21,7 @@ import { describeError } from "../../utils/errors";
  * When nearby_zones is included in the API response, district membership can be changed through a dropdown.
  * Only districts of adjacent paths are selectable, maintaining district continuity.
  */
-import { PATH_APPEARANCE_STANDARD, PLAY_MODE_SCENARIO } from "../../constants";
+import { PATH_APPEARANCE_STANDARD, PLAY_MODE_READ_ONLY, PLAY_MODE_SCENARIO } from "../../constants";
 
 
 import { useCallback, useEffect, useState, type MouseEvent } from "react";
@@ -67,6 +67,8 @@ import type { PathTopologyEditMode } from "./PathTopologyEditPanel";
 import { PathConstructionInfoPanel } from "./PathConstructionInfoPanel";
 import { PathRebuildBanner } from "./PathRebuildBanner";
 import { PATH_REBUILD_CHANGED_EVENT } from "./pathRebuildApi";
+import { AlertCardList, type AlertCardItem } from "../agent/AgentAlertsPanel";
+import { resolvePathAlertAction, type AlertAction } from "../../utils/agentAlerts";
 import shortageIcon from "../../assets/images/ui/agent_panel/bribery.png";
 import accidentIcon from "../../assets/images/ui/agent_panel/car-accident.png";
 // Alert cards and construction speed styling are shared with the agent panel. Panels are lazy-loaded
@@ -97,7 +99,9 @@ export function PathDetailPanel({
   const { t } = useTranslation();
   useHintbarText(t("hint.pathDetail"));
   const masterData = useMasterData();
-  const scenarioMode = usePlayMode(apiBaseUrl) === PLAY_MODE_SCENARIO;
+  const playMode = usePlayMode(apiBaseUrl);
+  const scenarioMode = playMode === PLAY_MODE_SCENARIO;
+  const canEdit = playMode !== PLAY_MODE_READ_ONLY;
   const [pathData, setPathData] = useState<(PathData & PathRoadFields) | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -402,6 +406,16 @@ export function PathDetailPanel({
     }
   }
 
+  function handleAlertAction(action: AlertAction) {
+    if (action.kind !== "window") return;
+    playSound(okSound);
+    void invoke("open_registered_window", {
+      windowType: action.windowType,
+      ...(action.entityId != null ? { entityId: action.entityId } : {}),
+      ...(action.params != null ? { params: action.params } : {}),
+    }).catch(console.error);
+  }
+
   return (
     <div className="agent-detail" onClick={handleOperationClick}>
       <InfoHeader
@@ -482,51 +496,38 @@ export function PathDetailPanel({
       )}
 
       {(() => {
-        const hasShortage = pathData.alert ? (pathData.alert & ALERT_PATH_CONSTRUCTION_SHORTAGE) !== 0 : false;
-        const hasAccident = pathData.alert ? (pathData.alert & ALERT_PATH_ACCIDENT) !== 0 : false;
+        const alertBits = pathData.alert ?? 0;
+        const cards: AlertCardItem[] = [];
+        if ((alertBits & ALERT_PATH_CONSTRUCTION_SHORTAGE) !== 0) {
+          cards.push({
+            key: "constructionShortage",
+            icon: shortageIcon,
+            title: t("path.alerts.constructionShortage.title"),
+            description: t("path.alerts.constructionShortage.description"),
+            action: resolvePathAlertAction("constructionShortage", canEdit),
+          });
+        }
+        if ((alertBits & ALERT_PATH_ACCIDENT) !== 0) {
+          cards.push({
+            key: "accident",
+            icon: accidentIcon,
+            title: t("path.alerts.accident.title"),
+            description: t("path.alerts.accident.description"),
+            action: resolvePathAlertAction("accident", canEdit),
+          });
+        }
         // Station path (platform) without a station building. PathData has no station_id-equivalent field,
         // so check only the alert bit (prompt placement from the track construction panel's station building tab).
-        const hasNoStationHouse = pathData.alert ? (pathData.alert & ALERT_PATH_NO_STATION_HOUSE) !== 0 : false;
-        const hasAlerts = hasShortage || hasAccident || hasNoStationHouse;
-        if (!hasAlerts) return null;
-
-        return (
-          <div className="agent-detail-alerts">
-            {hasShortage && (
-              <div className="agent-detail-alert-card">
-                <div className="agent-detail-alert-title">
-                  <img src={shortageIcon} alt="shortage" className="agent-detail-alert-icon" />
-                  {t("path.alerts.constructionShortage.title")}
-                </div>
-                <div className="agent-detail-alert-desc">
-                  {t("path.alerts.constructionShortage.description")}
-                </div>
-              </div>
-            )}
-            {hasAccident && (
-              <div className="agent-detail-alert-card">
-                <div className="agent-detail-alert-title">
-                  <img src={accidentIcon} alt="accident" className="agent-detail-alert-icon" />
-                  {t("path.alerts.accident.title")}
-                </div>
-                <div className="agent-detail-alert-desc">
-                  {t("path.alerts.accident.description")}
-                </div>
-              </div>
-            )}
-            {hasNoStationHouse && (
-              <div className="agent-detail-alert-card">
-                <div className="agent-detail-alert-title">
-                  <img src={shortageIcon} alt="no station house" className="agent-detail-alert-icon" />
-                  {t("path.alerts.noStationHouse.title")}
-                </div>
-                <div className="agent-detail-alert-desc">
-                  {t("path.alerts.noStationHouse.description")}
-                </div>
-              </div>
-            )}
-          </div>
-        );
+        if ((alertBits & ALERT_PATH_NO_STATION_HOUSE) !== 0) {
+          cards.push({
+            key: "noStationHouse",
+            icon: shortageIcon,
+            title: t("path.alerts.noStationHouse.title"),
+            description: t("path.alerts.noStationHouse.description"),
+            action: resolvePathAlertAction("noStationHouse", canEdit),
+          });
+        }
+        return <AlertCardList cards={cards} onAction={handleAlertAction} />;
       })()}
 
       {/* 変更工事中の進捗表示と取り消し操作。 */}

@@ -129,6 +129,10 @@
       "noStationHouse": {
         "title": "Tiada bangunan stesen",
         "description": "Platform ini tidak tergolong dalam mana-mana stesen. Lukis garis bangunan stesen yang merentasi platform ini dari tab “Bangunan stesen” dalam panel “Pembinaan landasan”."
+      },
+      "actions": {
+        "openTrafficRegulation": "Semak peraturan lalu lintas",
+        "buildStationHouse": "Buka pembinaan bangunan stesen"
       }
     },
     "tabConstructionInfo": "Kerja pembinaan",

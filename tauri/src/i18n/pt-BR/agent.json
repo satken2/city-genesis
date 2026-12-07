@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "Incêndio acidental (pequeno)",
-        "description": "Houve um incêndio acidental no edifício, mas ele foi contido a tempo."
+        "description": "Houve um incêndio neste edifício, mas a ação dos bombeiros ou a resistência ao fogo o conteve antes de causar grandes danos."
       },
       "infraDisconnected": {
         "title": "Sem conexão com a rede de infraestrutura",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "Sinais de crime",
-        "description": "Foram observados sinais de crime neste edifício. Fique atento à piora da segurança pública."
+        "description": "Houve indícios de crime neste edifício, mas a ação da polícia impediu danos reais."
       },
       "laborShortage": {
         "title": "Falta de mão de obra",
@@ -153,6 +153,45 @@
       "noRoadAccess": {
         "title": "Nenhuma via para conectar",
         "description": "Não há via à qual este edifício possa se conectar. O acesso para obter suprimentos, ir ao trabalho e fazer compras fica muito prejudicado; construa uma via por perto."
+      },
+      "infraDisconnectedElectricity": {
+        "title": "Linha de transmissão desconectada",
+        "description": "Nenhuma linha de transmissão está conectada a esta instalação. Ela não pode fornecer nem receber energia até ser conectada."
+      },
+      "infraDisconnectedWater": {
+        "title": "Adutora desconectada",
+        "description": "Nenhuma adutora está conectada a esta instalação. Ela não pode fornecer nem receber água até ser conectada."
+      },
+      "infraDisconnectedPipeline": {
+        "title": "Oleoduto desconectado",
+        "description": "Nenhum oleoduto está conectado a esta instalação. Ela não pode fornecer nem receber petróleo até ser conectada."
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "Trilho eletrificado ou linha de transmissão desconectada",
+        "description": "Nenhum trilho eletrificado nem linha de transmissão está conectado a esta instalação. Ela não pode receber energia até ser conectada."
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "Linha de carga desconectada",
+        "description": "Nenhuma linha de transporte de carga está conectada a esta instalação. Não é possível transportar cargas até configurar uma linha."
+      },
+      "actions": {
+        "openBudget": "Abrir orçamento",
+        "buildFireStation": "Construir corpo de bombeiros",
+        "buildPoliceStation": "Construir delegacia",
+        "buildPowerLine": "Abrir construção de linhas elétricas",
+        "buildWaterPipe": "Abrir construção de adutoras",
+        "buildPipeline": "Abrir construção de oleodutos",
+        "buildTrack": "Abrir construção de trilhos",
+        "createFreightLine": "Abrir criação de linha de carga",
+        "buildInfraPath": "Abrir construção de infraestrutura",
+        "buildRoad": "Abrir construção de vias",
+        "openParcel": "Verificar regras do terreno",
+        "openSanitationDiagnosis": "Verificar causas de saneamento",
+        "buildEducation": "Abrir construção educacional",
+        "buildFacility": "Abrir construção de instalações",
+        "openDiagnosis": "Diagnosticar causa",
+        "openTradeTab": "Verificar oferta e demanda",
+        "openEmploymentTab": "Verificar emprego"
       }
     },
     "infra": {

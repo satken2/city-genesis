@@ -129,6 +129,10 @@
       "noStationHouse": {
         "title": "駅舎がありません",
         "description": "このプラットフォームはどの駅にも所属していません。軌道建設パネルの駅舎タブから、このプラットフォームを跨ぐ駅舎の線を敷設してください。"
+      },
+      "actions": {
+        "openTrafficRegulation": "交通規制を確認",
+        "buildStationHouse": "駅舎の建設を開く"
       }
     },
     "tabConstructionInfo": "建設工事",

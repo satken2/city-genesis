@@ -29,10 +29,10 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { AgentData } from "../../types";
 import {
-  GOODS_INFRASTRUCTURE,
   STATUS_ACTIVE,
   ALERT_AGENT_INFRA_DISCONNECTED,
 } from "../../constants";
+import { getAgentInfraProducts } from "../../utils/agentAlerts";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import "./InfraConnectionPanel.css";
 
@@ -50,19 +50,7 @@ export function InfraConnectionPanel({ agent, children }: InfraConnectionPanelPr
   const agentMaster = masterData.agents[agent.variant];
   if (!agentMaster) return <>{children}</>;
 
-  /** Whether a product ID represents an infrastructure good. */
-  const isInfraProduct = (pid: number) =>
-    masterData.products[pid]?.type === GOODS_INFRASTRUCTURE;
-
-  // Infrastructure goods consumed by this facility (in materials, e.g. electricity for a substation).
-  const consumedPids = Object.keys(agentMaster.materials ?? {})
-    .map(Number)
-    .filter(isInfraProduct);
-  // Infrastructure goods supplied by this facility (in supply, e.g. electricity from a power plant).
-  const suppliedPid =
-    agentMaster.supply != null && isInfraProduct(agentMaster.supply)
-      ? agentMaster.supply
-      : null;
+  const { consumed: consumedPids, supplied: suppliedPid } = getAgentInfraProducts(agentMaster, masterData);
 
   // Agents that do not exchange infrastructure goods display only the supply diagram.
   if (consumedPids.length === 0 && suppliedPid == null) {

@@ -38,7 +38,7 @@ import { describeError } from "../../utils/errors";
  * details. Keep public transport visible while this panel is open.
  */
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { emit, listen } from "@tauri-apps/api/event";
 import type { TransitMasterEntry, TransitRoutePoint } from "../../types";
@@ -95,11 +95,14 @@ export function TransitCreationPanel({
   apiBaseUrl,
   onClose,
   editLineId,
+  initialTransitPathId,
 }: {
   apiBaseUrl: string;
   onClose: () => void;
   /** line_agent_id of the existing line to route-edit. Omit for new line creation. */
   editLineId?: number | null;
+  /** 新設時に最初から選択しておく路線種別の path_variant(transit_path_id)。既存編集時は無視する。 */
+  initialTransitPathId?: number | null;
 }) {
   const { t } = useTranslation();
   const currencyUnit = useCurrencyUnit();
@@ -133,6 +136,15 @@ export function TransitCreationPanel({
     return (Object.entries(masterData.transit) as unknown as [string, TransitMasterEntry][])
       .filter(([, entry]) => scenarioMode || !masterData.paths[entry.transit_path_id]?.template_only);
   }, [masterData, scenarioMode]);
+
+  // 初期指定の路線種別(transit_path_id)をマスター取得後に一度だけ反映する。
+  const initialTransitAppliedRef = useRef(false);
+  useEffect(() => {
+    if (isEdit || initialTransitPathId == null || initialTransitAppliedRef.current || transitEntries.length === 0) return;
+    initialTransitAppliedRef.current = true;
+    const match = transitEntries.find(([, entry]) => entry.transit_path_id === initialTransitPathId);
+    if (match) setSelectedTransitId(Number(match[0]));
+  }, [isEdit, initialTransitPathId, transitEntries]);
 
   /** Master data for the selected line type (or the edited line's type during route editing). */
   const selectedEntry: TransitMasterEntry | null = useMemo(() => {

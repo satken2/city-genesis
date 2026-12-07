@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "Princípio de incêndio",
-        "description": "Houve um princípio de incêndio no edifício, mas foi controlado a tempo."
+        "description": "Deflagrou um incêndio neste edifício, mas a atuação dos bombeiros ou a resistência ao fogo conteve-o antes de causar danos graves."
       },
       "infraDisconnected": {
         "title": "Sem ligação à rede de infraestruturas",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "Indícios de crime",
-        "description": "Foram detetados indícios de crime neste edifício. Tenha atenção à degradação da segurança pública."
+        "description": "Foram detetados indícios de crime neste edifício, mas a atuação policial evitou danos reais."
       },
       "laborShortage": {
         "title": "Falta de mão de obra",
@@ -153,6 +153,45 @@
       "noRoadAccess": {
         "title": "Sem acesso a estrada",
         "description": "Não há nenhuma estrada à qual este edifício se possa ligar. O abastecimento, as deslocações para o trabalho e as compras ficam muito prejudicados; construa uma estrada nas proximidades."
+      },
+      "infraDisconnectedElectricity": {
+        "title": "Linha elétrica não ligada",
+        "description": "Não existe nenhuma linha elétrica ligada a este equipamento. Não pode fornecer nem receber eletricidade até ser ligado."
+      },
+      "infraDisconnectedWater": {
+        "title": "Conduta de água não ligada",
+        "description": "Não existe nenhuma conduta de água ligada a este equipamento. Não pode fornecer nem receber água até ser ligado."
+      },
+      "infraDisconnectedPipeline": {
+        "title": "Oleoduto não ligado",
+        "description": "Não existe nenhum oleoduto ligado a este equipamento. Não pode fornecer nem receber petróleo até ser ligado."
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "Via eletrificada ou linha elétrica não ligada",
+        "description": "Não existe nenhuma via eletrificada nem linha elétrica ligada a este equipamento. Não pode receber eletricidade até ser ligado."
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "Linha de mercadorias não ligada",
+        "description": "Não existe nenhuma linha de transporte de mercadorias ligada a este equipamento. Não é possível transportar carga até criar uma linha."
+      },
+      "actions": {
+        "openBudget": "Abrir orçamento",
+        "buildFireStation": "Construir quartel de bombeiros",
+        "buildPoliceStation": "Construir esquadra de polícia",
+        "buildPowerLine": "Abrir construção de linhas elétricas",
+        "buildWaterPipe": "Abrir construção de condutas de água",
+        "buildPipeline": "Abrir construção de oleodutos",
+        "buildTrack": "Abrir construção de vias",
+        "createFreightLine": "Abrir criação de linha de mercadorias",
+        "buildInfraPath": "Abrir construção de infraestruturas",
+        "buildRoad": "Abrir construção de estradas",
+        "openParcel": "Verificar regulamentos do lote",
+        "openSanitationDiagnosis": "Verificar causas de saneamento",
+        "buildEducation": "Abrir construção educativa",
+        "buildFacility": "Abrir construção de equipamentos",
+        "openDiagnosis": "Diagnosticar causa",
+        "openTradeTab": "Verificar oferta e procura",
+        "openEmploymentTab": "Verificar emprego"
       }
     },
     "infra": {

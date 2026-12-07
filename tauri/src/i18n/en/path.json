@@ -129,6 +129,10 @@
       "noStationHouse": {
         "title": "No Station Building",
         "description": "This platform does not belong to any station. Draw a station building line across it from the Station Building tab of the Track Construction panel."
+      },
+      "actions": {
+        "openTrafficRegulation": "Check traffic regulations",
+        "buildStationHouse": "Open station building construction"
       }
     },
     "tabConstructionInfo": "Construction",

@@ -982,6 +982,11 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
     };
 
     if let Some(label) = existing_label {
+        let has_extra = payload
+            .params
+            .as_ref()
+            .and_then(|p| p.extra.as_ref())
+            .is_some_and(|v| !v.is_null());
         let was_hidden = {
             let mut guard = state.lock();
             let was_hidden = guard
@@ -999,14 +1004,16 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
         // is still hidden and will not close itself even if its group includes its own type.
         if was_hidden {
             apply_mutex_rules(&app, &state, &payload.window_type)?;
+        } else if has_extra {
+            // 表示中の編集ウィンドウを別の初期オプションで開き直すときは、再マウント前に前の編集状態と従属ウィンドウを片付ける。
+            cleanup_edit_window(&app, &state, &payload.window_type);
         }
         {
             let mut guard = state.lock();
-            // Restore from hidden (awaiting reuse) state. Visible windows
-            // already have hidden=false. Reopening a closed window advances
-            // open_seq to request a React panel remount (state reset). Do not
-            // increment for reopening an already visible window (focus only).
-            if was_hidden {
+            // 非表示ウィンドウの再表示、または初期表示オプション(params.extra)付きの再要求では
+            // open_seq を進めて React パネルを再マウントし、指定状態へ初期化する。
+            // 引数なしの再要求(タスクバーからのフォーカス移動など)では編集中状態を壊さない。
+            if was_hidden || has_extra {
                 if let Some(w) = guard.open_windows.get_mut(&label) {
                     w.hidden = false;
                     w.open_seq += 1;
@@ -1212,6 +1219,47 @@ pub fn emit_epoch_progress_visible(app: &AppHandle, visible: bool) {
     let _ = app.emit_to(LABEL_COCKPIT, "epoch:progress_visible", json!({"visible": visible}));
 }
 
+/// 編集系ウィンドウを閉じる・または別オプションで開き直す前に Unity の編集状態と従属ウィンドウを片付ける。
+fn cleanup_edit_window(app: &AppHandle, state: &SharedState, wt: &str) {
+    if !EDIT_MODE_WINDOW_TYPES.contains(&wt) {
+        return;
+    }
+    let _ = ipc::send_ui_action(
+        state,
+        wt.to_string(),
+        None,
+        "world:change_state".to_string(),
+        json!({ "state": "STATE_NORMAL" }),
+    );
+    if wt == "path_build" {
+        let _ = ipc::send_ui_action(
+            state,
+            wt.to_string(),
+            None,
+            "view:set_grid".to_string(),
+            json!({ "mode": "off" }),
+        );
+        let _ = ipc::send_ui_action(
+            state,
+            wt.to_string(),
+            None,
+            "world:clear_highlights".to_string(),
+            json!({ "source": "path_build" }),
+        );
+        close_windows_by_type(app, state, "path_shape_editor");
+    }
+    if wt == "building_construction" {
+        let _ = ipc::send_ui_action(
+            state,
+            wt.to_string(),
+            None,
+            "world:clear_highlights".to_string(),
+            json!({ "source": "building_construction" }),
+        );
+        close_windows_by_type(app, state, "building_footprint_editor");
+    }
+}
+
 pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) -> Result<(), String> {
     // Fetch the window type first to make the intent explicit (it remains accessible after marking hidden).
     let window_type = {
@@ -1249,51 +1297,7 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
     // confirmation button is pressed; do not send view:change_view unconditionally here.
     if let Some(ref wt) = window_type {
         if EDIT_MODE_WINDOW_TYPES.contains(&wt.as_str()) {
-            let _ = ipc::send_ui_action(
-                state,
-                wt.clone(),
-                None,
-                "world:change_state".to_string(),
-                json!({ "state": "STATE_NORMAL" }),
-            );
-            if wt == "path_build" {
-                // Ensure the grid is hidden when the path construction panel closes.
-                // The window only becomes hidden awaiting reuse, so React unmount
-                // cleanup does not run; Rust's window close handler must explicitly send off.
-                let _ = ipc::send_ui_action(
-                    state,
-                    wt.clone(),
-                    None,
-                    "view:set_grid".to_string(),
-                    json!({ "mode": "off" }),
-                );
-                // Clear placement interference highlights (source="path_build") here for the same reason.
-                let _ = ipc::send_ui_action(
-                    state,
-                    wt.clone(),
-                    None,
-                    "world:clear_highlights".to_string(),
-                    json!({ "source": "path_build" }),
-                );
-                // When the path construction panel owning the placement session closes, also close its
-                // dependent 2D path shape editor. Closing the 2D panel alone does not end the placement session.
-                close_windows_by_type(app, state, "path_shape_editor");
-            }
-            if wt == "building_construction" {
-                // When the building construction panel closes, clear direct
-                // placement interference highlights (source="building_construction").
-                // The window only hides awaiting reuse and React unmount cleanup does
-                // not run, so the close handler sends explicitly, as for path_build.
-                let _ = ipc::send_ui_action(
-                    state,
-                    wt.clone(),
-                    None,
-                    "world:clear_highlights".to_string(),
-                    json!({ "source": "building_construction" }),
-                );
-                // Also close the footprint editor that edits this panel's drawing.
-                close_windows_by_type(app, state, "building_footprint_editor");
-            }
+            cleanup_edit_window(app, state, wt);
         } else if wt == "agent_detail" {
             // When the agent detail panel closes, clear terminal highlights. Unity
             // returns to normal only in connector editing mode (STATE_EDIT_CONNECTOR).

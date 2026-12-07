@@ -96,7 +96,7 @@
       },
       "accidentalFire": {
         "title": "Cháy nhỏ do bất cẩn",
-        "description": "Tòa nhà đã xảy ra cháy do bất cẩn nhưng được khống chế ở quy mô nhỏ."
+        "description": "Đã xảy ra cháy tại tòa nhà này, nhưng lực lượng cứu hỏa hoặc khả năng chống cháy đã khống chế trước khi gây thiệt hại lớn."
       },
       "infraDisconnected": {
         "title": "Chưa nối mạng lưới hạ tầng",
@@ -116,7 +116,7 @@
       },
       "crimeSign": {
         "title": "Dấu hiệu tội phạm",
-        "description": "Đã phát hiện dấu hiệu tội phạm tại tòa nhà này. Hãy chú ý tình trạng an ninh xấu đi."
+        "description": "Có dấu hiệu tội phạm tại tòa nhà này, nhưng lực lượng cảnh sát đã ngăn chặn kịp thời thiệt hại thực tế."
       },
       "laborShortage": {
         "title": "Thiếu lao động",
@@ -153,6 +153,45 @@
       "noRoadAccess": {
         "title": "Không có đường để kết nối",
         "description": "Tòa nhà này không có đường nào để kết nối. Việc nhập hàng, đi làm và mua sắm sẽ rất bất lợi, hãy xây đường ở gần đây."
+      },
+      "infraDisconnectedElectricity": {
+        "title": "Chưa nối đường dây điện",
+        "description": "Cơ sở này chưa được nối đường dây điện. Không thể cấp hoặc nhận điện cho đến khi được kết nối."
+      },
+      "infraDisconnectedWater": {
+        "title": "Chưa nối đường ống nước",
+        "description": "Cơ sở này chưa được nối đường ống nước. Không thể cấp hoặc nhận nước cho đến khi được kết nối."
+      },
+      "infraDisconnectedPipeline": {
+        "title": "Chưa nối đường ống dầu",
+        "description": "Cơ sở này chưa được nối đường ống dầu. Không thể cấp hoặc nhận dầu cho đến khi được kết nối."
+      },
+      "infraDisconnectedDepotTrack": {
+        "title": "Chưa nối đường ray điện khí hóa hoặc dây điện",
+        "description": "Cơ sở này chưa được nối đường ray điện khí hóa hoặc đường dây điện. Không thể nhận điện cho đến khi được kết nối."
+      },
+      "infraDisconnectedFreightLine": {
+        "title": "Chưa nối tuyến vận tải hàng hóa",
+        "description": "Cơ sở này chưa có tuyến vận tải hàng hóa kết nối. Không thể vận chuyển hàng cho đến khi thiết lập tuyến."
+      },
+      "actions": {
+        "openBudget": "Mở ngân sách",
+        "buildFireStation": "Xây trạm cứu hỏa",
+        "buildPoliceStation": "Xây đồn cảnh sát",
+        "buildPowerLine": "Mở xây dựng đường dây điện",
+        "buildWaterPipe": "Mở xây dựng đường ống nước",
+        "buildPipeline": "Mở xây dựng đường ống dầu",
+        "buildTrack": "Mở xây dựng đường ray",
+        "createFreightLine": "Mở tạo tuyến hàng hóa",
+        "buildInfraPath": "Mở xây dựng hạ tầng",
+        "buildRoad": "Mở xây dựng đường bộ",
+        "openParcel": "Kiểm tra quy định lô đất",
+        "openSanitationDiagnosis": "Kiểm tra nguyên nhân vệ sinh",
+        "buildEducation": "Mở xây dựng cơ sở giáo dục",
+        "buildFacility": "Mở xây dựng cơ sở",
+        "openDiagnosis": "Chẩn đoán nguyên nhân",
+        "openTradeTab": "Kiểm tra cung và cầu",
+        "openEmploymentTab": "Kiểm tra việc làm"
       }
     },
     "infra": {
