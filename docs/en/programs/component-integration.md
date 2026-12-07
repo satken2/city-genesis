@@ -27,7 +27,7 @@ On desktop, Tauri is the entry point and launches and monitors the bundled core 
 
 Unity signals readiness after the splash screen finishes. Tauri waits for this signal before showing the startup UI. On first launch, a welcome message on black leads into an overcast wilderness, a settlement in light rain, and the city in sunshine. Unity feeds the bundled Kumejima landscape and city data to the gameplay renderers and holds the saved viewpoint. While the caption is on screen, Unity prepares the next stage and keeps the current one visible until it receives the advance request from Tauri and the next stage is ready. Woodland uses the saved scatter area and excludes water and developed plots for each stage. Park plantings come from the saved building layout and appearance. The settlement has one foreground road and a few detached homes. The last scene shows the saved city with cars and pedestrians on its roads and a train crossing from left to right. The opening requires no city session. Tauri controls progression and can advance the captions within a single scene. The final “Start building your city” button asks whether to start the tutorial. Accepting opens the “Basic Controls” tutorial through the usual loading screen. Declining, skipping the opening, or launching the game again leads to the main menu. For UI-only development, pass `--ui-only` to Tauri.
 
-The launcher supplies endpoints. `GENESIS_API_PORT` specifies the core's listening port; `--api-base-url` specifies Unity's endpoint; `GENESIS_UI_API_BASE_URL` directs Tauri to an external core.
+The launcher supplies endpoints. `GENESIS_API_PORT` specifies the core's listening port; `--api-base-url` specifies Unity's endpoint; `--ipc-port` specifies the IPC port Unity connects to on macOS; `GENESIS_UI_API_BASE_URL` directs Tauri to an external core.
 
 Actions stop during connection loss. Restarted Unity reloads the city from the core. Tauri centralizes application shutdown regardless of its origin and requests shutdown of processes it launched. The core is given time to finish ongoing work and saving. On shutdown the core writes an emergency autosave of the open city, except when the player quit after a confirmation stating that progress is not autosaved; Tauri tells the core so, and it does not save.
 
@@ -52,5 +52,5 @@ Store integration belongs to Tauri, which passes the launched app ID, authentica
 
 The browser version runs the same UI and Unity on one page. UI iframes overlay Unity's canvas; a web shell takes over Rust's window management and session monitoring responsibilities. The core remains an external URL-addressed service.
 
-The UI replaces Tauri APIs with browser implementations at build time; Unity and the UI communicate through JavaScript instead of MMF. Keep environment differences within common entry points rather than creating per-screen state or communication rules.
+The UI replaces Tauri APIs with browser implementations at build time; Unity and the UI communicate through JavaScript instead of the desktop IPC. Keep environment differences within common entry points rather than creating per-screen state or communication rules.
 

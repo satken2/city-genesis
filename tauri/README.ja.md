@@ -42,6 +42,12 @@ npm run tauri build -- --features steam --no-bundle
 
 `--no-bundle` は ZIP・Steam 向けの実行ファイルだけを作り、MSI・NSIS インストーラーの生成を省きます。
 
+macOS 版は Apple Silicon 向けです。`.app` の `Contents/Helpers/` に、コアを `Core/`、Unity の Tools/Build/macOS で作った `Realcity.app` を `Graphics/` として同梱します。
+
+```bash
+npm run tauri build -- --target aarch64-apple-darwin --bundles app
+```
+
 ## テスト
 
 ```powershell

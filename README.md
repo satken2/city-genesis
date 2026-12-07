@@ -38,7 +38,7 @@ Unity renders the city and handles interaction in 3D space. Tauri overlays a Rea
 
 Both front ends read city data from the core's HTTP API and send edits to it. Over the IPC connection between them, they exchange selections, editing state, and display commands. For example, selecting a building in Unity opens its details in the UI, and choosing a construction tool in the UI switches Unity's input mode.
 
-Tauri launches and manages the desktop app. The browser version shares the UI and Unity sources and replaces desktop window management and shared memory with a web shell and a JavaScript bridge.
+Tauri launches and manages the desktop app. The browser version shares the UI and Unity sources and replaces desktop window management and IPC with a web shell and a JavaScript bridge.
 
 ## Development
 

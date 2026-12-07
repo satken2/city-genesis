@@ -4,9 +4,9 @@ IPC connects Tauri and Unity interaction state. Both obtain city data from the c
 
 ## Communication structure
 
-Desktop uses an independent MemoryMappedFile (MMF) for each direction; browsers use JavaScript within the page. Both use a common Envelope for sender, recipient, event name, and payload, hiding transport differences from higher-level actions.
+Windows uses an independent MemoryMappedFile (MMF) for each direction, macOS a socket that Tauri listens on at `127.0.0.1`, and browsers JavaScript within the page. All use a common Envelope for sender, recipient, event name, and payload, hiding transport differences from higher-level actions.
 
-MMF is a finite buffer that accumulates messages even without a reader. Each direction has exactly one reader. Do not attach another Unity to the ordinary UI–Unity pair or periodically send state while the peer is absent. Establish the connection and check [compatibility](compatibility.md) before interaction.
+The desktop channel is a finite buffer that accumulates messages even without a reader. Each direction has exactly one reader. Do not attach another Unity to the ordinary UI–Unity pair or periodically send state while the peer is absent. Establish the connection and check [compatibility](compatibility.md) before interaction.
 
 Event names follow `target:action`. UI commands are wrapped in `ui:action` and dispatched by Unity. Rust or the web shell receives Unity notifications and forwards them to UI windows. Forwarding is also part of the contract.
 
