@@ -33,6 +33,7 @@
  *   stop/resume time (outlined in yellow while stopped), with a small start-now button beside it of the same height
  *   (opens the confirmation as before, where several epochs can be chosen).
  *   An epoch started by the countdown goes through the same checks as start now, and stops time when it cannot run.
+ *   通常モードではエポックが進むと手動停止を解除し、次のエポックは進行状態で始まる。
  *   時間を固定している間(チュートリアルと、通常モードで誰も住んでいない間。`useEpochClock`)は --:-- を出し、
  *   止める・進めるは切り替えられない(開始だけで進む)。
  *   通常モードで誰も住んでいない間は、開始ボタンが押せるようになると、その上で揺れる吹き出しが開始を促す。
@@ -99,7 +100,7 @@ const L1_NOTIFICATION_POLL_INTERVAL_MS = 30_000;
 
 export function Cockpit() {
   const { t, i18n } = useTranslation();
-  const { visible, apiBaseUrl, isLocked, populationLimitReached, cityName, population, currentDate, epochExecuting, playMode,
+  const { visible, sessionId, apiBaseUrl, isLocked, populationLimitReached, cityName, population, currentDate, epochExecuting, epochSeq, playMode,
     epochTemperature, epochPrecipitation, epochSunlight, epochWindSpeed, scheduledWorks, pendingWorks } = useHudSession();
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
   const { weather, failed: weatherFailed, select: selectWeather } = useWeather(visible);
@@ -383,6 +384,8 @@ export function Cockpit() {
     playMode,
     population,
     blocked: isLocked,
+    sessionId,
+    epochSeq,
     onDue: runDueEpoch,
   });
 

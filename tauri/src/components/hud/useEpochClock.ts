@@ -8,7 +8,9 @@
  *
  * 周期の長さは設定の分数。設定が「自動」なら人口で決まり、街が育って1ターンに考えることが増えるほど長くなる。
  *
- * 通常モードは進めた状態、それ以外のモードは止めた状態で始め、都市を開くたびとモードが変わるたびにこの既定へ戻す。
+ * 通常モードは進めた状態、それ以外のモードは止めた状態で始め、都市を開く・切り替えるたびとモードが変わるたびに
+ * この既定へ戻す。通常モードではエポック完了時や誰も住んでいない待機状態の解除時にも手動停止を解除し、
+ * 次のエポックへ進んだあとに止まったままにならないようにする。
  * 時間を固定する間は、止めたまま太陽を正午に置き、止める・進めるの切り替えもさせない(開始だけで進む)。
  * - チュートリアル: 案内を読む間にターンが始まらず、明るい街で説明できるようにするため。
  * - 通常モードで誰も住んでいない間: 最初のターンをプレイヤーの手で始めさせ、開始ボタンを知らないまま待たせないため。
@@ -59,16 +61,26 @@ export function useEpochClock(options: {
   /** 取得前は null。 */
   population: number | null;
   blocked: boolean;
+  /** 開いている都市のセッション識別子。別都市へ切り替わった検知に使う。 */
+  sessionId?: string | null;
+  /** エポック完了ごとに増える世代。次のエポックで手動停止を解除するために使う。 */
+  epochSeq?: number;
   onDue: (stop: () => void) => void;
 }) {
-  const { visible, playMode, population, blocked, onDue } = options;
-  // 都市を開くたびとモードが変わるたびに、副作用を待たずレンダー中に既定の停止状態へ揃える。
-  // 副作用で戻すと古い停止状態のまま先に clock:set が飛んで 2 連送信になる。
-  const [scope, setScope] = useState({ visible, playMode });
+  const { visible, playMode, population, blocked, sessionId = null, epochSeq = 0, onDue } = options;
+  const awaitingResidents = playMode === PLAY_MODE_NORMAL && population === 0;
+  // 都市を開く・切り替えるたびとモードが変わるたびに既定の停止状態へ揃える。
+  // 通常モードではエポック完了時や人口0の待機終了時にも手動停止を解除する。
+  // 副作用で戻すと古い停止状態のまま先に clock:set が飛んで 2 連送信になるため、レンダー中に揃える。
+  const [scope, setScope] = useState({ visible, playMode, sessionId, epochSeq, awaitingResidents });
   const [stopped, setStopped] = useState(() => (visible ? defaultStoppedForPlayMode(playMode) : true));
-  if (scope.visible !== visible || scope.playMode !== playMode) {
-    setScope({ visible, playMode });
-    if (visible) setStopped(defaultStoppedForPlayMode(playMode));
+  const sessionReset = scope.visible !== visible || scope.playMode !== playMode || scope.sessionId !== sessionId;
+  const resumeOnProgress = scope.epochSeq !== epochSeq || (scope.awaitingResidents && !awaitingResidents);
+  if (sessionReset || scope.epochSeq !== epochSeq || scope.awaitingResidents !== awaitingResidents) {
+    setScope({ visible, playMode, sessionId, epochSeq, awaitingResidents });
+    if (visible && (sessionReset || (resumeOnProgress && !defaultStoppedForPlayMode(playMode)))) {
+      setStopped(defaultStoppedForPlayMode(playMode));
+    }
   }
   // undefined は読み込み前、null は「自動」。
   const [intervalSetting, setIntervalSetting] = useState<number | null | undefined>(undefined);
@@ -94,7 +106,15 @@ export function useEpochClock(options: {
     };
   }, []);
 
+  const holdNoon = playMode === PLAY_MODE_TUTORIAL || awaitingResidents;
+  const shownStopped = stopped || holdNoon;
+  const sentStopped = shownStopped || blocked;
+  const minutes = intervalSetting ?? (intervalSetting === null && population !== null ? autoEpochIntervalMinutes(population) : null);
+  const latestSettingsRef = useRef<{ minutes: number; stopped: boolean; holdNoon: boolean } | null>(null);
+  latestSettingsRef.current = minutes === null ? null : { minutes, stopped: sentStopped, holdNoon };
+
   // Unity は clock:set に即座に clock:state で応えるため、受信リスナーの登録完了を待ってから設定を送る。
+  // graphic-reconnected もここで1度だけ購読し、設定変更時の再登録による送信遅延を避ける。
   useEffect(() => {
     if (!visible) {
       setClock(null);
@@ -104,6 +124,7 @@ export function useEpochClock(options: {
     let disposed = false;
     let unlistenState: UnlistenFn | undefined;
     let unlistenDue: UnlistenFn | undefined;
+    let unlistenReconnect: UnlistenFn | undefined;
     void Promise.all([
       listen<ClockState>(IPC_EVENT_CLOCK_STATE, ({ payload }) => {
         if (disposed || !payload || !Number.isFinite(payload.remaining_seconds)) return;
@@ -112,15 +133,22 @@ export function useEpochClock(options: {
       listen(IPC_EVENT_EPOCH_DUE, () => {
         if (!disposed) onDueRef.current(stop);
       }),
+      listen("graphic-reconnected", () => {
+        if (disposed || !latestSettingsRef.current) return;
+        const { minutes: currentMinutes, stopped: currentStopped, holdNoon: currentHoldNoon } = latestSettingsRef.current;
+        void sendClockSettings(currentMinutes * 60, currentStopped, currentHoldNoon).catch(console.error);
+      }),
     ])
-      .then(([fnState, fnDue]) => {
+      .then(([fnState, fnDue, fnReconnect]) => {
         if (disposed) {
           fnState();
           fnDue();
+          fnReconnect();
           return;
         }
         unlistenState = fnState;
         unlistenDue = fnDue;
+        unlistenReconnect = fnReconnect;
         setListening(true);
       })
       .catch(console.error);
@@ -129,36 +157,14 @@ export function useEpochClock(options: {
       setListening(false);
       unlistenState?.();
       unlistenDue?.();
+      unlistenReconnect?.();
     };
   }, [visible, stop]);
 
-  const awaitingResidents = playMode === PLAY_MODE_NORMAL && population === 0;
-  const holdNoon = playMode === PLAY_MODE_TUTORIAL || awaitingResidents;
-  const shownStopped = stopped || holdNoon;
-  const sentStopped = shownStopped || blocked;
-  const minutes = intervalSetting ?? (intervalSetting === null && population !== null ? autoEpochIntervalMinutes(population) : null);
   useEffect(() => {
     if (!visible || !listening || minutes === null) return;
-    let disposed = false;
-    let unlisten: UnlistenFn | undefined;
-    const send = () => void sendClockSettings(minutes * 60, sentStopped, holdNoon).catch(console.error);
-    void listen("graphic-reconnected", () => {
-      if (!disposed) send();
-    })
-      .then((fn) => {
-        if (disposed) {
-          fn();
-          return;
-        }
-        unlisten = fn;
-        send();
-      })
-      .catch(console.error);
-    return () => {
-      disposed = true;
-      unlisten?.();
-    };
-  }, [visible, listening, minutes, sentStopped, holdNoon]);
+    void sendClockSettings(minutes * 60, sentStopped, holdNoon).catch(console.error);
+  }, [visible, listening, sessionId, minutes, sentStopped, holdNoon]);
 
   const toggleStopped = useCallback(() => setStopped((value) => !value), []);
 

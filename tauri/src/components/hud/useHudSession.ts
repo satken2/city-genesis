@@ -25,6 +25,8 @@ type SessionStatePayload = {
 export type HudSession = {
   /** Whether a session (city in play) exists and the HUD may render */
   visible: boolean;
+  /** 読み込み中の都市のセッション識別子。都市が開いていない間は null。 */
+  sessionId: string | null;
   apiBaseUrl: string;
   /** Play mode: normal, scenario authoring, or tutorial */
   playMode: number;
@@ -54,6 +56,8 @@ export type HudSession = {
   epochWindSpeed: number | null;
   /** Epoch execution in progress; disable all HUD buttons while running. */
   epochExecuting: boolean;
+  /** エポック結果の受信ごとに増える単調増加カウンタ。実行後の人口更新と同じバッチで進める。 */
+  epochSeq: number;
   /** City works planned but not started yet (waiting for the next epoch or for land). */
   scheduledWorks: number;
   /** City works on hold until the player orders construction to start. */
@@ -63,6 +67,7 @@ export type HudSession = {
 export function useHudSession(): HudSession {
   const appWindow = useMemo(() => getCurrentWindow(), []);
   const [visible, setVisible] = useState(false);
+  const [sessionId, setSessionId] = useState<string | null>(null);
   const [apiBaseUrl, setApiBaseUrl] = useState("");
   const [playMode, setPlayMode] = useState<number>(PLAY_MODE_NORMAL);
   const [cityHallPlaced, setCityHallPlaced] = useState<boolean | null>(true);
@@ -77,10 +82,12 @@ export function useHudSession(): HudSession {
   const [epochPrecipitation, setEpochPrecipitation] = useState<number | null>(null);
   const [epochWindSpeed, setEpochWindSpeed] = useState<number | null>(null);
   const [epochExecuting, setEpochExecuting] = useState(false);
+  const [epochSeq, setEpochSeq] = useState(0);
   const [scheduledWorks, setScheduledWorks] = useState(0);
   const [pendingWorks, setPendingWorks] = useState(0);
 
   useEffect(() => {
+    let disposed = false;
     let unlistenSession: (() => void) | undefined;
     let unlistenRename: (() => void) | undefined;
     let unlistenEpoch: (() => void) | undefined;
@@ -88,11 +95,13 @@ export function useHudSession(): HudSession {
     let unlistenLoading: (() => void) | undefined;
 
     listen("initial-loading:finished", () => {
+      if (disposed) return;
       setVisible(true);
       appWindow.show().catch(console.error);
-    }).then((fn) => { unlistenLoading = fn; }).catch(console.error);
+    }).then((fn) => { if (disposed) fn(); else unlistenLoading = fn; }).catch(console.error);
 
     listen<SessionStatePayload>("session-state", (event) => {
+      if (disposed) return;
       const payload = event.payload;
       const inPlay = payload.current_save_id != null && !payload.isLoading;
       // Rust (`set_hud_visible`) also switches visibility at session start/end, but
@@ -104,6 +113,7 @@ export function useHudSession(): HudSession {
         appWindow.hide().catch(() => {});
       }
       setVisible(inPlay);
+      setSessionId(typeof payload.session?.session_id === "string" ? payload.session.session_id : null);
       setApiBaseUrl(payload.apiBaseUrl);
       setPlayMode((payload.session?.play_mode as number) ?? PLAY_MODE_NORMAL);
       setDebugExecution((payload.session?.debug_execution as boolean) ?? false);
@@ -125,39 +135,48 @@ export function useHudSession(): HudSession {
       setPopulationLimitReached(sessionUnverified && ((cityData?.population as number) ?? 0) > MAX_UNVERIFIED_POPULATION);
     })
       .then((fn) => {
-        unlistenSession = fn;
+        if (disposed) fn();
+        else unlistenSession = fn;
       })
       .catch(console.error);
 
     // Apply city name changes without waiting for the next session poll.
     // (Sent by the city_government window, CityGovernmentWindow.tsx.)
     listen<{ name: string }>("city:renamed", (event) => {
+      if (disposed) return;
       setCityName(event.payload.name);
     })
       .then((fn) => {
-        unlistenRename = fn;
+        if (disposed) fn();
+        else unlistenRename = fn;
       })
       .catch(console.error);
 
     // Epoch execution start/end, sent by epoch_confirm (EpochConfirmWindow.tsx).
     appWindow
       .listen<{ executing: boolean }>("epoch:executing", (event) => {
+        if (disposed) return;
         setEpochExecuting(event.payload.executing);
       })
       .then((fn) => {
-        unlistenEpoch = fn;
+        if (disposed) fn();
+        else unlistenEpoch = fn;
       })
       .catch(console.error);
 
     listen<EpochResultParams>(EPOCH_RESULT_EVENT, (event) => {
+      if (disposed) return;
       setPopulation(event.payload.report.population.after);
+      setEpochSeq((seq) => seq + 1);
     })
       .then((fn) => {
-        unlistenResult = fn;
+        if (disposed) fn();
+        else unlistenResult = fn;
       })
       .catch(console.error);
 
     return () => {
+      disposed = true;
       unlistenSession?.();
       unlistenRename?.();
       unlistenEpoch?.();
@@ -168,6 +187,7 @@ export function useHudSession(): HudSession {
 
   return {
     visible,
+    sessionId,
     apiBaseUrl,
     playMode,
     isLocked: cityHallPlaced !== true && playMode === PLAY_MODE_NORMAL,
@@ -183,6 +203,7 @@ export function useHudSession(): HudSession {
     epochPrecipitation,
     epochWindSpeed,
     epochExecuting,
+    epochSeq,
     scheduledWorks,
     pendingWorks,
   };

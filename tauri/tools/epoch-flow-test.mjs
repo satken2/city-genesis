@@ -18,6 +18,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
   const effects = [], exports = {};
   vm.runInNewContext(code, {
     exports, console, setTimeout: () => 1, clearTimeout: () => {}, setInterval: () => 1, clearInterval: () => {},
+    localStorage: { getItem: () => null, setItem: () => {} },
     require: (name) => {
       // TipsWindow の3番目の useState(ready)だけを true にして、準備完了の画面を描く。
       if (name === "react") return {
@@ -468,12 +469,98 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       assert.deepEqual(sent, [{ cycleSeconds: 300, stopped: false, holdNoon: false }]);
       sent.length = 0;
       await React.act(async () => {
-        root.render(wrap({ visible: true, playMode: 0, population: 250000, blocked: false, onDue: () => {} }));
+        root.render(wrap({ visible: true, playMode: 0, population: 250000, blocked: false, sessionId: "city-a", epochSeq: 0, onDue: () => {} }));
         await flush();
       });
-      await drainListens();
       assert.deepEqual(sent, [{ cycleSeconds: 2400, stopped: false, holdNoon: false }]);
       assert.equal(latest.intervalMinutes, 40);
+
+      // 8. 通常モードで手動停止したままエポック完了すると、次のエポックでは停止を解除して即座に送信する。
+      await React.act(async () => {
+        latest.toggleStopped();
+        await flush();
+      });
+      assert.equal(latest.stopped, true);
+      assert.equal(sent.at(-1)?.stopped, true);
+      sent.length = 0;
+      await React.act(async () => {
+        root.render(wrap({ visible: true, playMode: 0, population: 250000, blocked: false, sessionId: "city-a", epochSeq: 1, onDue: () => {} }));
+        await flush();
+      });
+      assert.deepEqual(sent, [{ cycleSeconds: 2400, stopped: false, holdNoon: false }]);
+      assert.equal(latest.stopped, false);
+      assert.equal(latest.clock?.running, true);
+
+      // 9. 手動停止中に visible=true のまま別都市(人口0)へ切り替え、エポック完了で人口>0 になると 5 分で進行開始する。
+      await React.act(async () => {
+        latest.toggleStopped();
+        await flush();
+      });
+      assert.equal(latest.stopped, true);
+      sent.length = 0;
+      await React.act(async () => {
+        root.render(wrap({ visible: true, playMode: 0, population: 0, blocked: false, sessionId: "city-b", epochSeq: 1, onDue: () => {} }));
+        await flush();
+      });
+      assert.deepEqual(sent, [{ cycleSeconds: 300, stopped: true, holdNoon: true }]);
+      assert.equal(latest.stopped, true);
+      assert.equal(latest.holdNoon, true);
+      sent.length = 0;
+      await React.act(async () => {
+        root.render(wrap({ visible: true, playMode: 0, population: 12, blocked: false, sessionId: "city-b", epochSeq: 2, onDue: () => {} }));
+        await flush();
+      });
+      assert.deepEqual(sent, [{ cycleSeconds: 300, stopped: false, holdNoon: false }]);
+      assert.equal(latest.stopped, false);
+      assert.equal(latest.holdNoon, false);
+      assert.equal(latest.clock?.running, true);
+      assert.equal(latest.clock?.remainingSeconds, 300);
+
+      // 10. 人口0へ入る前に手動停止していた場合でも、人口0の待機を抜ければ通常モードでは進行に戻る。
+      await React.act(async () => {
+        latest.toggleStopped();
+        await flush();
+      });
+      assert.equal(latest.stopped, true);
+      sent.length = 0;
+      await React.act(async () => {
+        root.render(wrap({ visible: true, playMode: 0, population: 0, blocked: false, sessionId: "city-b", epochSeq: 2, onDue: () => {} }));
+        await flush();
+      });
+      assert.deepEqual(sent, [{ cycleSeconds: 300, stopped: true, holdNoon: true }]);
+      sent.length = 0;
+      await React.act(async () => {
+        root.render(wrap({ visible: true, playMode: 0, population: 20, blocked: false, sessionId: "city-b", epochSeq: 2, onDue: () => {} }));
+        await flush();
+      });
+      assert.deepEqual(sent, [{ cycleSeconds: 300, stopped: false, holdNoon: false }]);
+      assert.equal(latest.stopped, false);
+      assert.equal(latest.clock?.running, true);
+
+      // 11. シナリオ作成モードで停止したままエポック完了しても、勝手に進行状態にしない。
+      sent.length = 0;
+      await React.act(async () => {
+        root.render(wrap({ visible: true, playMode: 1, population: 500, blocked: false, sessionId: "city-b", epochSeq: 2, onDue: () => {} }));
+        await flush();
+      });
+      assert.deepEqual(sent, [{ cycleSeconds: 300, stopped: true, holdNoon: false }]);
+      sent.length = 0;
+      await React.act(async () => {
+        root.render(wrap({ visible: true, playMode: 1, population: 500, blocked: false, sessionId: "city-b", epochSeq: 3, onDue: () => {} }));
+        await flush();
+      });
+      assert.deepEqual(sent, []);
+      assert.equal(latest.stopped, true);
+
+      // 12. graphic-reconnected 受信時に最新設定を再送する。
+      sent.length = 0;
+      await React.act(async () => {
+        for (const entry of activeListeners.get("graphic-reconnected") ?? []) {
+          entry.handler({ payload: {} });
+        }
+        await flush();
+      });
+      assert.deepEqual(sent, [{ cycleSeconds: 300, stopped: true, holdNoon: false }]);
 
       await React.act(async () => {
         root.unmount();
