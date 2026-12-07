@@ -34,8 +34,10 @@ pub const HUD_WINDOW_LABELS: [&str; 6] = [
 #[cfg(target_os = "macos")]
 mod panel {
     use tauri::plugin::TauriPlugin;
-    use tauri::{Manager, Wry};
-    use tauri_nspanel::{tauri_panel, StyleMask, WebviewWindowExt};
+    use tauri::{AppHandle, Manager, Runtime, WebviewWindow, Wry};
+    use tauri_nspanel::{
+        tauri_panel, CollectionBehavior, ManagerExt, PanelHandle, PanelLevel, StyleMask, WebviewWindowExt,
+    };
 
     tauri_panel! {
         panel!(UiPanel {
@@ -48,6 +50,20 @@ mod panel {
         })
     }
 
+    /// フルスクリーン表示の Unity より上に重ねるためのレベルと Space 設定を適用する。
+    /// `Floating` (3) や `set_always_on_top(true)` ではフルスクリーン Unity の下に潜るため、
+    /// `NSMainMenuWindowLevel` (24) より上の `Status` (25) と `full_screen_auxiliary` を使う。
+    fn apply_overlay<R: Runtime>(panel: &PanelHandle<R>) {
+        panel.set_level(PanelLevel::Status.value());
+        panel.set_collection_behavior(
+            CollectionBehavior::new()
+                .can_join_all_spaces()
+                .full_screen_auxiliary()
+                .ignores_cycle()
+                .into(),
+        );
+    }
+
     /// The webview-ready hook runs on the main thread before the show() that follows window creation,
     /// so windows are panels from their first appearance.
     pub fn plugin() -> TauriPlugin<Wry> {
@@ -55,7 +71,11 @@ mod panel {
             .on_webview_ready(|webview| {
                 let Some(window) = webview.app_handle().get_webview_window(webview.label()) else { return };
                 let result = window.to_panel::<UiPanel>().map_err(|e| e.to_string()).and_then(|panel| {
-                    panel.add_style_mask(StyleMask::empty().nonactivating_panel().into()).map_err(|e| format!("{e:?}"))
+                    panel
+                        .add_style_mask(StyleMask::empty().nonactivating_panel().into())
+                        .map_err(|e| format!("{e:?}"))?;
+                    apply_overlay(&panel);
+                    Ok(())
                 });
                 if let Err(error) = result {
                     log::error!("[window] failed to convert {} to a panel: {error}", webview.label());
@@ -63,16 +83,68 @@ mod panel {
             })
             .build()
     }
+
+    /// 非アクティブなアプリ (LSUIElement) からパネルを Unity より手前に表示する。
+    /// `make_key` が true なら Tauri 自体はアクティブにせずキーボード入力だけをパネルへ渡す。
+    pub fn show<R: Runtime>(window: &WebviewWindow<R>, make_key: bool) -> Result<(), String> {
+        let target = window.clone();
+        window
+            .app_handle()
+            .run_on_main_thread(move || {
+                if let Ok(panel) = target.app_handle().get_webview_panel(target.label()) {
+                    apply_overlay(&panel);
+                    if make_key {
+                        panel.show_and_make_key();
+                    } else {
+                        panel.order_front_regardless();
+                    }
+                } else {
+                    let _ = target.show();
+                }
+            })
+            .map_err(|e| e.to_string())
+    }
+
+    /// 表示中の全パネルをフルスクリーン Unity より手前に戻す。HUD を先、ポップアップを後にして重なりを保つ。
+    /// `set_always_on_top(true)` はレベルを Floating に下げてしまうため使わない。
+    pub fn reassert_topmost(app: &AppHandle) {
+        let handle = app.clone();
+        let _ = app.run_on_main_thread(move || {
+            let mut labels: Vec<String> = handle.webview_windows().keys().cloned().collect();
+            labels.sort_by_key(|label| !super::HUD_WINDOW_LABELS.contains(&label.as_str()));
+            for label in labels {
+                if let Ok(panel) = handle.get_webview_panel(&label) {
+                    if panel.is_visible() {
+                        apply_overlay(&panel);
+                        panel.order_front_regardless();
+                    }
+                }
+            }
+        });
+    }
 }
 
 #[cfg(target_os = "macos")]
 pub use panel::plugin as panel_plugin;
 
+/// Show a window. On macOS (LSUIElement), `window.show()` does not order a non-activating panel above
+/// fullscreen Unity, so route through the panel overlay helper.
+pub fn show_window<R: Runtime>(window: &WebviewWindow<R>) -> Result<(), String> {
+    #[cfg(target_os = "macos")]
+    {
+        panel::show(window, false)
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        window.show().map_err(|e| e.to_string())
+    }
+}
+
 /// Bring a window forward and give it keyboard input. On macOS set_focus() also activates Tauri and sends
-/// Unity behind; show() makes the non-activating panel key without activating the app.
+/// Unity behind; `show_and_make_key()` makes the non-activating panel key without activating the app.
 pub fn focus_window<R: Runtime>(window: &WebviewWindow<R>) {
     #[cfg(target_os = "macos")]
-    let _ = window.show();
+    let _ = panel::show(window, true);
     #[cfg(not(target_os = "macos"))]
     let _ = window.set_focus();
 }
@@ -192,7 +264,7 @@ pub fn build_placed<R: Runtime, M: Manager<R>>(
         .map_err(|e| e.to_string())?;
     placement.apply(&window);
     if visible {
-        window.show().map_err(|e| e.to_string())?;
+        show_window(&window)?;
     }
     Ok(window)
 }
@@ -452,7 +524,7 @@ pub fn layout_hud_windows(
 pub fn set_hud_visible(app: &AppHandle, visible: bool) {
     for label in HUD_WINDOW_LABELS {
         if let Some(win) = app.get_webview_window(label) {
-            let _ = if visible { win.show() } else { win.hide() };
+            let _ = if visible { show_window(&win) } else { win.hide().map_err(|e| e.to_string()) };
         }
     }
     // WebView2 can lose the creation-time always_on_top
@@ -525,7 +597,11 @@ pub fn reassert_topmost(app: &AppHandle) {
             }
         }
     }
-    #[cfg(not(target_os = "windows"))]
+    #[cfg(target_os = "macos")]
+    {
+        panel::reassert_topmost(app);
+    }
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
     {
         for win in app.webview_windows().values() {
             let _ = win.set_always_on_top(true);
@@ -1035,7 +1111,7 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
                     place_popup(&window, compute_window_geometry(&definition, &payload, None, &target), true);
                 }
             }
-            window.show().map_err(|err| err.to_string())?;
+            show_window(&window)?;
             focus_window(&window);
             if let Some(context) = state.lock().to_context(&label) {
                 window
@@ -1091,7 +1167,7 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
             let _ = window.set_title(&title);
             let _ = window.set_resizable(definition.resizable);
             place_popup(&window, placement, definition.maximized);
-            window.show().map_err(|err| err.to_string())?;
+            show_window(&window)?;
             focus_window(&window);
             if let Some(context) = state.lock().to_context(&label) {
                 window
@@ -1137,7 +1213,7 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
     if definition.maximized {
         let _ = window.maximize();
     }
-    window.show().map_err(|err| err.to_string())?;
+    show_window(&window)?;
     focus_window(&window);
 
     Ok(())
@@ -1896,7 +1972,7 @@ pub fn resize_notification_window(app: &AppHandle, state: &SharedState, height: 
             .map_err(|e| e.to_string())?;
     }
 
-    win.show().map_err(|e| e.to_string())
+    show_window(&win)
 }
 
 /// Discard remembered popup positions/sizes and restore open popups (including

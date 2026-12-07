@@ -7,7 +7,7 @@ using UnityEditor.Build.Reporting;
 /// <summary>
 /// macOS(Apple Silicon)版のグラフィックを作る。メニューの Tools/Build/macOS、またはバッチモードの
 /// `-buildTarget OSXUniversal -executeMethod MacBuild.Build` で実行する。Windows のエディタでも Mac Build Support(Mono)があれば作れる。
-/// 出力は Builds/Mac/Realcity.app(git 管理外)。配布物ではこれを Tauri の .app の Contents/Helpers/Graphics/ に入れる。
+/// 出力は Builds/Mac/Realcity.app(git 管理外)。配布物ではこれを Tauri の .app の Contents/Resources/Graphics/ に入れる。
 /// アーキテクチャは文字列の設定で指定し、Mac Build Support の無いエディタでもこのスクリプトをコンパイルできるようにする。
 /// </summary>
 public static class MacBuild

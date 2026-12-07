@@ -41,7 +41,7 @@ pub fn show_menu(app: &AppHandle, state: &SharedState) {
     let guard = state.lock();
     if guard.opening != Phase::Menu || guard.is_loading || guard.last_session_id.is_some() { return; }
     drop(guard);
-    if let Some(menu) = app.get_webview_window("topmenu") { let _ = menu.show(); }
+    if let Some(menu) = app.get_webview_window("topmenu") { let _ = window::show_window(&menu); }
 }
 
 fn send_stage(state: &SharedState, phase: Phase) -> Result<(), String> {
@@ -102,7 +102,7 @@ pub fn shown(app: &AppHandle, state: &SharedState, stage: i64) {
                 if let Err(error) = settings::save_settings(app, &saved) { log::error!("初回案内を保存できません: {error}"); }
             }
         }
-        let _ = caption.show();
+        let _ = window::show_window(&caption);
     }
 }
 

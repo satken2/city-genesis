@@ -378,7 +378,7 @@ fn save_app_settings(app: tauri::AppHandle, settings: settings::AppSettings) -> 
 fn show_hintbar_if_enabled(app: &tauri::AppHandle, state: &SharedState) {
     if let Some(hintbar) = app.get_webview_window("hintbar") {
         if settings::load_settings(app).hintbar_visible && state.lock().tutorial_id.is_none() {
-            let _ = hintbar.show();
+            let _ = window::show_window(&hintbar);
         } else {
             let _ = hintbar.hide();
         }
@@ -1273,7 +1273,7 @@ fn show_game_controls(app: &tauri::AppHandle, state: &SharedState) {
     show_hintbar_if_enabled(app, state);
     let tutorial_id = state.lock().tutorial_id.clone();
     if let Some(tid) = tutorial_id {
-        if let Some(tutorial) = app.get_webview_window("tutorial") { let _ = tutorial.show(); }
+        if let Some(tutorial) = app.get_webview_window("tutorial") { let _ = window::show_window(&tutorial); }
         let _ = app.emit("tutorial:show", tid);
     }
     let intro_dialog = state.lock().intro_dialog.take();

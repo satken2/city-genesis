@@ -60,9 +60,14 @@ fn macos_bundle_contents_dir(exe_dir: &Path) -> Option<&Path> {
 }
 
 /// Directories searched for the bundled children. Inside a macOS `.app` bundle, Apple's bundle structure rules
-/// put them under `Contents/Helpers/`, which comes first; otherwise they sit next to this executable.
+/// disallow non-code data files under `Contents/Helpers/`, so mixed executable+data trees like Core live under
+/// `Contents/Resources/` (with `Contents/Helpers/` kept as a fallback); otherwise they sit next to this executable.
 fn child_dirs(install_dir: &Path) -> Vec<PathBuf> {
-    let mut dirs: Vec<PathBuf> = macos_bundle_contents_dir(install_dir).map(|c| c.join("Helpers")).into_iter().collect();
+    let mut dirs: Vec<PathBuf> = macos_bundle_contents_dir(install_dir)
+        .map(|c| [c.join("Resources"), c.join("Helpers")])
+        .into_iter()
+        .flatten()
+        .collect();
     dirs.push(install_dir.to_path_buf());
     dirs
 }
@@ -486,11 +491,13 @@ mod tests {
     }
 
     #[test]
-    fn resolve_core_exe_prefers_macos_bundle_helpers_then_adjacent() {
+    fn resolve_core_exe_prefers_macos_bundle_resources_helpers_then_adjacent() {
         let base = std::env::temp_dir().join(format!("genesis-proc-test-{}", uuid::Uuid::new_v4()));
         let macos_dir = base.join("City Genesis.app/Contents/MacOS");
+        let resources_core = base.join("City Genesis.app/Contents/Resources/Core");
         let helper_core = base.join("City Genesis.app/Contents/Helpers/Core");
         let adjacent_core = macos_dir.join("Core");
+        std::fs::create_dir_all(&resources_core).unwrap();
         std::fs::create_dir_all(&helper_core).unwrap();
         std::fs::create_dir_all(&adjacent_core).unwrap();
 
@@ -499,9 +506,13 @@ mod tests {
         std::fs::write(&adjacent_exe, b"").unwrap();
         assert_eq!(resolve_core_exe(&macos_dir), Some(adjacent_exe));
 
-        let bundled_exe = helper_core.join(&file_name);
-        std::fs::write(&bundled_exe, b"").unwrap();
-        assert_eq!(resolve_core_exe(&macos_dir), Some(bundled_exe));
+        let helper_exe = helper_core.join(&file_name);
+        std::fs::write(&helper_exe, b"").unwrap();
+        assert_eq!(resolve_core_exe(&macos_dir), Some(helper_exe));
+
+        let resources_exe = resources_core.join(&file_name);
+        std::fs::write(&resources_exe, b"").unwrap();
+        assert_eq!(resolve_core_exe(&macos_dir), Some(resources_exe));
 
         let _ = std::fs::remove_dir_all(&base);
     }
