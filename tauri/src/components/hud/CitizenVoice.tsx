@@ -200,40 +200,38 @@ export function CitizenVoice() {
         onClick={leaving ? undefined : () => handleCardClick(card)}
         aria-hidden={leaving || undefined}
       >
-        <img
-          className="citizen-voice-face"
-          src={citizenFaceUrl({
-            citizenId: card.citizen_id,
-            gender: card.gender,
-            age: card.age,
-            ...skinTone,
-            cityLanguage: portraitSettings?.cityLanguage,
-          })}
-          alt=""
-          draggable={false}
-        />
-        <div className="citizen-voice-body">
-          <div className="citizen-voice-header">
-            <div className="citizen-voice-heading">
-              <div className="citizen-voice-name">{card.name}</div>
-              <div className="citizen-voice-meta">{meta}</div>
-            </div>
-            {/* Pie of the time left. pathLength lets the keyframes count the sector in percent. */}
-            <svg className="citizen-voice-countdown" viewBox="0 0 20 20" aria-hidden="true">
-              <circle className="citizen-voice-countdown-track" cx="10" cy="10" r="9" />
-              <circle
-                className="citizen-voice-countdown-pie"
-                cx="10"
-                cy="10"
-                r="4.5"
-                pathLength="100"
-                transform="rotate(-90 10 10)"
-                style={{ animationDuration: `${SLIDE_MS}ms`, animationPlayState: counting && !leaving ? "running" : "paused" }}
-              />
-            </svg>
+        <div className="citizen-voice-header">
+          <img
+            className="citizen-voice-face"
+            src={citizenFaceUrl({
+              citizenId: card.citizen_id,
+              gender: card.gender,
+              age: card.age,
+              ...skinTone,
+              cityLanguage: portraitSettings?.cityLanguage,
+            })}
+            alt=""
+            draggable={false}
+          />
+          <div className="citizen-voice-heading">
+            <div className="citizen-voice-name">{card.name}</div>
+            <div className="citizen-voice-meta">{meta}</div>
           </div>
-          <p className="citizen-voice-message">{message}</p>
+          {/* Pie of the time left. pathLength lets the keyframes count the sector in percent. */}
+          <svg className="citizen-voice-countdown" viewBox="0 0 20 20" aria-hidden="true">
+            <circle className="citizen-voice-countdown-track" cx="10" cy="10" r="9" />
+            <circle
+              className="citizen-voice-countdown-pie"
+              cx="10"
+              cy="10"
+              r="4.5"
+              pathLength="100"
+              transform="rotate(-90 10 10)"
+              style={{ animationDuration: `${SLIDE_MS}ms`, animationPlayState: counting && !leaving ? "running" : "paused" }}
+            />
+          </svg>
         </div>
+        <p className="citizen-voice-message">{message}</p>
       </article>
     );
   }

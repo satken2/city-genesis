@@ -6,10 +6,13 @@
  */
 
 .citizen-voice {
+  --citizen-voice-pad-y: 0.6rem;
+  --citizen-voice-pad-x: 1.85rem;
   position: relative;
   width: 30rem;
   margin-inline-start: auto;
-  padding: 0.6rem;
+  padding-block: var(--citizen-voice-pad-y);
+  padding-inline: var(--citizen-voice-pad-x);
   overflow: hidden;
   border-radius: 0;
   background: #000;
@@ -17,7 +20,8 @@
 
 .citizen-voice-card {
   display: flex;
-  gap: 0.7rem;
+  flex-direction: column;
+  gap: 0.5rem;
   width: 100%;
   cursor: pointer;
   animation: citizen-voice-in 0.45s ease-out;
@@ -26,9 +30,9 @@
 /* The outgoing card overlays the incoming one, so it does not change the measured height. */
 .citizen-voice-card--leaving {
   position: absolute;
-  top: 0.6rem;
-  left: 0.6rem;
-  width: calc(100% - 1.2rem);
+  inset-block-start: var(--citizen-voice-pad-y);
+  inset-inline-start: var(--citizen-voice-pad-x);
+  width: calc(100% - var(--citizen-voice-pad-x) * 2);
   animation: citizen-voice-out 0.45s ease-in forwards;
   pointer-events: none;
 }
@@ -86,33 +90,27 @@
   }
 }
 
-.citizen-voice-face {
-  flex: none;
-  width: 9rem;
-  height: 9rem;
-  border-radius: 0;
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.citizen-voice-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.2rem;
-  min-width: 0;
-}
-
 .citizen-voice-header {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.65rem;
+}
+
+.citizen-voice-face {
+  display: block;
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .citizen-voice-heading {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.15rem;
   min-width: 0;
 }
 
@@ -130,33 +128,33 @@
   font-size: 0.85rem;
 }
 
-/* The face sets the card height, so the remark takes everything below the name row down to the bottom. */
+/* 大半の発言は3行以内に収まるため、最小高さを3行分にそろえてカード切替時のウィンドウ高さの揺れを防ぐ。 */
 .citizen-voice-message {
-  flex: 1;
-  margin: 0.25rem 0 0;
+  margin: 0;
+  min-height: calc(3 * 1.4em);
   color: var(--flat-text-body);
   line-height: 1.4;
 }
 
-/* Slide arrows over the card's left and right edges, outside the sliding cards so they stay put. */
+/* カード左右端の送りボタン。左右パディング内に収め、本文や顔に重ならないようにする。 */
 .citizen-voice-nav {
   position: absolute;
   top: 50%;
   z-index: 1;
-  width: 22px;
-  height: 40px;
-  padding: 2px;
+  width: 1.6rem;
+  height: 2.6rem;
+  padding: 0.1rem;
   transform: translateY(-50%);
   border-radius: 0;
   color: var(--flat-text);
 }
 
 .citizen-voice-nav--previous {
-  inset-inline-start: 2px;
+  inset-inline-start: 0.1rem;
 }
 
 .citizen-voice-nav--next {
-  inset-inline-end: 2px;
+  inset-inline-end: 0.1rem;
 }
 
 .citizen-voice-nav:hover {
