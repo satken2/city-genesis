@@ -7,6 +7,7 @@
  */
 
 import type { TFunction } from "i18next";
+import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { PATH_MOTORWAY, PATH_STREET } from "../../constants";
 import { useMasterData } from "../../contexts/MasterDataContext";
@@ -127,7 +128,7 @@ export function InterchangeConnectionDiagram({ arms, connections }: InterchangeC
         <div
           key={arm.path_id}
           className="ic-conn__road"
-          style={{ height: ROW_HEIGHT, boxShadow: withColor ? `inset 3px 0 0 ${colorOf(row)}` : undefined }}
+          style={{ height: ROW_HEIGHT, "--arm-color": withColor ? colorOf(row) : undefined } as CSSProperties}
         >
           <span className="ic-conn__road-name">{labelOf(arm)}</span>
           <span className="ic-conn__road-side">{sideOf(arm)}</span>

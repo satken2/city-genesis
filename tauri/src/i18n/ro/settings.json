@@ -26,6 +26,12 @@
       "custom": "Personalizată",
       "preview": "Dimensiunea actuală"
     },
+    "uiTheme": {
+      "label": "Stilul ferestrelor",
+      "description": "Aspectul ferestrelor",
+      "console": "Consolă",
+      "signage": "Indicatoare"
+    },
     "monitor": {
       "label": "Monitor",
       "prev": "Monitorul anterior",

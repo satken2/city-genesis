@@ -906,7 +906,7 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
           <div className="budget-window__charts-row">
             {/* Top left: tax revenue trends by category (past epoch actuals). Lines for total plus five taxes. */}
             <div className="budget-window__chart-section">
-              <h3 className="budget-window__section-title">
+              <h3 className="agent-detail-section-title budget-window__section-title">
                 {t("tax.revenueHistoryTitle", { defaultValue: "税収推移(カテゴリ別)" })}
               </h3>
               <div className="budget-window__chart">
@@ -972,7 +972,7 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
  * a dashed line extrapolates the recent trend.
  */}
             <div className="budget-window__chart-section">
-              <h3 className="budget-window__section-title">
+              <h3 className="agent-detail-section-title budget-window__section-title">
                 {t("budget.reservesTrendTitle", { defaultValue: "現金推移" })}
               </h3>
               <div className="budget-window__chart">
@@ -1036,7 +1036,7 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
 
           {/* 資金不足による圧縮前の希望支出額は、比較用の薄い横棒で示す。 */}
           <div className="budget-window__balance-section">
-            <h3 className="budget-window__section-title">
+            <h3 className="agent-detail-section-title budget-window__section-title">
               {t("budget.balanceTitle", { defaultValue: "収支バランス" })}
             </h3>
             {/* Balance summary: income minus spending. A negative value draws down cash. */}

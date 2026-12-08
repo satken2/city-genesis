@@ -28,6 +28,8 @@ pub struct AppSettings {
     /// 未指定なら、Steam・OS・保存済みの言語設定から決まった UI 言語に通貨単位を合わせる。
     pub currency_unit: Option<String>,
     pub font_size: f64,
+    /// UI テーマ(UI の utils/settings.ts の UI_THEMES)。知らない値は UI が既定の見た目で描く。
+    pub ui_theme: String,
     pub volumes: HashMap<String, u8>,
     pub monitor_index: usize,
     pub hintbar_visible: bool,
@@ -56,6 +58,7 @@ impl Default for AppSettings {
             language: initial_language(),
             currency_unit: None,
             font_size: 13.0, // Body text size in px. Match the UI's FONT_SIZE_PRESETS.medium.
+            ui_theme: "console".to_string(),
             volumes,
             monitor_index: 0,
             hintbar_visible: true,

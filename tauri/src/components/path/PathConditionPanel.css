@@ -49,7 +49,7 @@
 }
 
 .path-condition-meter__label {
-  color: #93a9c0;
+  color: var(--flat-text-label);
   font-weight: 600;
   font-size: 1rem;
   white-space: nowrap;

@@ -4,12 +4,11 @@
   flex: 1;
   min-height: 0;
   overflow: auto;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--ui-well-radius);
 }
 
 .agent-table__empty {
-  color: #94a3b8;
+  color: var(--flat-text-muted);
   font-size: 1rem;
   padding: 24px 0;
   text-align: center;
@@ -19,29 +18,31 @@
   width: 100%;
   border-collapse: collapse;
   font-size: 1rem;
-  color: #e2e8f0;
+  color: var(--flat-text);
 }
 
 .agent-table thead th {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: #1a2230;
+  background: var(--ui-table-head-bg);
   padding: 9px 12px;
   text-align: start;
   font-weight: 600;
   font-size: 1rem;
-  color: #8ba3bb;
+  color: var(--ui-table-head-fg);
   letter-spacing: 0.02em;
   white-space: nowrap;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   user-select: none;
+  box-shadow: var(--ui-table-head-edge);
 }
 
 .agent-table tbody td {
   padding: 8px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: var(--ui-rule);
   white-space: nowrap;
+  background: var(--ui-field-bg);
+  background-clip: padding-box;
 }
 
 .agent-table .agent-table__cell--right {
@@ -59,11 +60,11 @@
 }
 
 .agent-table__th--sortable:hover {
-  color: #cbd5e1;
+  color: var(--flat-text);
 }
 
 .agent-table .agent-table__th--active {
-  color: #4ea1ff;
+  color: var(--ui-figure-fg);
 }
 
 .agent-table__arrow {
@@ -77,6 +78,6 @@
   transition: background 0.1s;
 }
 
-.agent-table__row:hover {
-  background: rgba(78, 161, 255, 0.08);
+.agent-table__row:hover td {
+  background: var(--ui-key-hover);
 }

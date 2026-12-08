@@ -26,6 +26,12 @@
       "custom": "Anpassad",
       "preview": "Nuvarande storlek"
     },
+    "uiTheme": {
+      "label": "Fönsterstil",
+      "description": "Fönstrens utseende",
+      "console": "Konsol",
+      "signage": "Skyltning"
+    },
     "monitor": {
       "label": "Bildskärm",
       "prev": "Föregående bildskärm",

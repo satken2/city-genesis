@@ -254,7 +254,7 @@ export function PathTopologyEditPanel({
 
   return (
     <section className="path-topology-section">
-      <h3 className="path-topology-title">{title}</h3>
+      <h3 className="agent-detail-section-title path-topology-title">{title}</h3>
       <p className="path-topology-hint">{hint}</p>
 
       {!hasSelection && (

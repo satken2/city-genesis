@@ -8,22 +8,23 @@
   width: 32px;
   height: 32px;
   padding: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #f6fbff;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: var(--ui-key-edge);
 }
 
 .operation-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--ui-key-hover);
 }
 
 .operation-btn:active:not(:disabled) {
-  background: rgba(255, 255, 255, 0.24);
+  background: var(--ui-key-hover);
 }
 
 .operation-btn:disabled {
@@ -40,14 +41,14 @@
 .operation-btn--primary {
   width: auto;
   padding: 4px 12px;
-  background: rgba(59, 130, 246, 0.8);
-  border-color: rgba(59, 130, 246, 0.9);
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
 }
 
 .operation-btn--primary:hover:not(:disabled) {
-  background: rgba(59, 130, 246, 1);
+  background: var(--ui-key-on-hover);
 }
 
 .operation-btn--primary:active:not(:disabled) {
-  background: rgba(37, 99, 235, 1);
+  background: var(--ui-key-on-hover);
 }

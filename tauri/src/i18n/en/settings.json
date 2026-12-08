@@ -26,6 +26,12 @@
       "custom": "Custom",
       "preview": "Current size"
     },
+    "uiTheme": {
+      "label": "Window Style",
+      "description": "Look of the windows",
+      "console": "Console",
+      "signage": "Signage"
+    },
     "monitor": {
       "label": "Display",
       "prev": "Previous Display",

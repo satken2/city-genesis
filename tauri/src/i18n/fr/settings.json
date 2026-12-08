@@ -26,6 +26,12 @@
       "custom": "Personnalisée",
       "preview": "Taille actuelle"
     },
+    "uiTheme": {
+      "label": "Style des fenêtres",
+      "description": "Apparence des fenêtres",
+      "console": "Console",
+      "signage": "Signalétique"
+    },
     "monitor": {
       "label": "Écran",
       "prev": "Écran précédent",

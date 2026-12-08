@@ -2,8 +2,8 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: var(--flat-surface);
   color: var(--flat-text-body);
+  background: var(--ui-window-bg);
 }
 
 .expansion-proposal--empty {
@@ -18,7 +18,6 @@
   flex-direction: column;
   gap: 0.45rem;
   padding: 0.9rem 1.1rem 0.75rem;
-  border-bottom: 1px solid var(--flat-raised-hover);
 }
 
 .expansion-proposal__message {
@@ -38,7 +37,7 @@
   position: relative;
   flex: 1 1 auto;
   min-height: 0;
-  background: var(--flat-sunken);
+  background: var(--ui-field-bg);
   overflow: hidden;
 }
 
@@ -50,11 +49,11 @@
   flex-wrap: wrap;
   gap: 0.75rem;
   padding: 0.35rem 0.65rem;
-  border-radius: 4px;
-  background: var(--flat-sunken);
+  border-radius: var(--ui-radius);
+  background: var(--ui-plate-bg);
   color: var(--flat-text-body);
   pointer-events: none;
-  opacity: 0.92;
+  box-shadow: var(--ui-plate-edge);
 }
 
 .expansion-proposal__legend-item {
@@ -86,9 +85,9 @@
 
 .expansion-proposal__error {
   padding: 0.5rem 1.1rem;
-  background: var(--flat-sunken);
-  color: var(--flat-danger);
-  border-top: 1px solid var(--flat-raised-hover);
+  background: var(--ui-danger-bg);
+  color: var(--ui-danger-fg);
+  box-shadow: var(--ui-danger-edge);
 }
 
 .expansion-proposal__footer {
@@ -98,7 +97,6 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.8rem 1.1rem;
-  border-top: 1px solid var(--flat-raised-hover);
 }
 
 .expansion-proposal__suppress {
@@ -124,6 +122,15 @@
 .expansion-proposal__actions button {
   min-width: 5.5rem;
   padding: 0.4rem 0.95rem;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
+}
+
+.expansion-proposal__actions button:hover:not(:disabled) {
+  background: var(--ui-key-hover);
 }
 
 .expansion-proposal__actions button:disabled {
@@ -132,10 +139,10 @@
 }
 
 .expansion-proposal__actions .expansion-proposal__primary {
-  background: var(--flat-selected);
-  color: var(--flat-text);
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
 }
 
 .expansion-proposal__actions .expansion-proposal__primary:hover:not(:disabled) {
-  background: var(--flat-selected-hover);
+  background: var(--ui-key-on-hover);
 }

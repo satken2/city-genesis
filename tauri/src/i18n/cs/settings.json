@@ -26,6 +26,12 @@
       "custom": "Vlastní",
       "preview": "Aktuální velikost"
     },
+    "uiTheme": {
+      "label": "Styl oken",
+      "description": "Vzhled oken",
+      "console": "Ovládací pult",
+      "signage": "Značení"
+    },
     "monitor": {
       "label": "Displej",
       "prev": "Předchozí displej",

@@ -13,7 +13,7 @@
 
 .number-stepper__label {
   font-size: 1rem;
-  color: #a6adc8;
+  color: var(--flat-text-label);
   font-weight: 600;
   letter-spacing: 0.3px;
 }
@@ -21,11 +21,10 @@
 .number-stepper__control {
   display: flex;
   align-items: center;
-  gap: 0;
-  border: 1px solid #45475a;
-  border-radius: 6px;
-  overflow: hidden;
-  background: #313244;
+  gap: 3px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
 }
 
 .number-stepper__btn {
@@ -34,18 +33,20 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #313244;
-  color: #cdd6f4;
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
   border: none;
   cursor: pointer;
   font-size: 1.18rem;
   font-family: "Consolas", "Menlo", monospace;
   user-select: none;
   transition: background 0.15s ease;
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-key-edge);
 }
 
 .number-stepper__btn:hover {
-  background: #45475a;
+  background: var(--ui-key-hover);
 }
 
 .number-stepper__btn:disabled {
@@ -57,15 +58,15 @@
   width: 52px;
   height: 30px;
   text-align: center;
-  background: transparent;
-  color: #cdd6f4;
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
   border: none;
-  border-inline-start: 1px solid #45475a;
-  border-inline-end: 1px solid #45475a;
   font-family: "Consolas", "Menlo", monospace;
   font-size: 1rem;
   outline: none;
   -moz-appearance: textfield;
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-well-edge);
 }
 
 /* Wider version for large values (natural resource reserves, etc.) without clipping. Set via className. */
@@ -80,5 +81,6 @@
 }
 
 .number-stepper__input:focus {
-  background: rgba(137, 180, 250, 0.08);
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }

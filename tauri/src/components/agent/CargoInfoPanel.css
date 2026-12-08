@@ -10,7 +10,7 @@
 .cargo-unit-suffix {
   margin-inline-start: 2px;
   font-size: 1rem;
-  color: #93a9c0;
+  color: var(--flat-text-label);
 }
 
 .cargo-section-head {
@@ -26,7 +26,7 @@
   margin: 0;
   font-size: 1.08rem;
   font-weight: 600;
-  color: #c6d4e2;
+  color: var(--flat-text-body);
 }
 
 /* 凡例 */
@@ -34,7 +34,7 @@
   display: flex;
   gap: 10px;
   font-size: 0.9rem;
-  color: #93a9c0;
+  color: var(--flat-text-label);
 }
 
 .cargo-legend__item {
@@ -62,7 +62,7 @@
   grid-template-columns: subgrid;
   align-items: center;
   padding-block: 2px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: var(--ui-rule);
   font-size: 1rem;
   line-height: 1.25;
 }
@@ -91,20 +91,22 @@
   align-items: center;
   height: 100%;
   min-width: 2px;
-  border-radius: 3px;
+  border-radius: var(--ui-well-radius);
   overflow: hidden;
 }
 
 .cargo-row__handled {
   height: calc(100% - 4px);
-  border-radius: 2px;
+  border-radius: 0;
+  -webkit-mask-image: var(--ui-meter-mask);
+  mask-image: var(--ui-meter-mask);
 }
 
 .cargo-row__value {
   text-align: end;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-  color: #c6d4e2;
+  color: var(--flat-text-body);
 }
 
 /* 輸入: 青系 */

@@ -90,7 +90,7 @@ export function CitizenActivityPanel({ apiBaseUrl, itinerary, failed }: CitizenA
                   <span className="citizen-visit-number">{index}</span>
                   <div className="citizen-visit-content">
                     <div className="citizen-visit-head">
-                      <span className={`citizen-visit-kind citizen-visit-kind--${visit.kind}`}>
+                      <span className={`citizen-visit-kind ui-status citizen-visit-kind--${visit.kind}`}>
                         {t(`citizenTracking.visitKind.${visit.kind}`)}
                       </span>
                       <button className="entity-link" type="button" onClick={() => openAgent(visit.agent_id)}>

@@ -5,7 +5,8 @@
   height: 12px;
   box-sizing: border-box;
   border: 2px solid;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--ui-meter-bg);
+  border-radius: var(--ui-well-radius);
 }
 
 .balance-meter__fill {

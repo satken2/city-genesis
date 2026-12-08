@@ -4,7 +4,7 @@ import { setCurrencyUnit } from "../utils/money";
 import { loadAppSettings, type AppSettings } from "../utils/settings";
 import i18n, { initializeTranslations } from "./index";
 
-/** 初回描画の前に言語と通貨単位を復元し、WebView の存続中は設定の更新を受け取る。 */
+/** 初回描画の前に言語・通貨単位・UI テーマを復元し、WebView の存続中は設定の更新を受け取る。 */
 export async function initializeDisplaySettings(): Promise<void> {
   let latestSettings: AppSettings | undefined;
   let initialized = false;
@@ -12,6 +12,7 @@ export async function initializeDisplaySettings(): Promise<void> {
 
   async function apply(settings: AppSettings) {
     setCurrencyUnit(settings.currency_unit);
+    document.documentElement.dataset.uiTheme = settings.ui_theme;
     if (isSupportedLanguage(settings.language) && settings.language !== requestedLanguage) {
       requestedLanguage = settings.language;
       await i18n.changeLanguage(requestedLanguage);
@@ -26,6 +27,7 @@ export async function initializeDisplaySettings(): Promise<void> {
   const savedSettings = await loadAppSettings().catch(console.error);
   let settings = latestSettings ?? savedSettings;
   setCurrencyUnit(settings?.currency_unit);
+  if (settings) document.documentElement.dataset.uiTheme = settings.ui_theme;
   const language = settings?.language;
   if (isSupportedLanguage(language)) requestedLanguage = language;
   await initializeTranslations(requestedLanguage);

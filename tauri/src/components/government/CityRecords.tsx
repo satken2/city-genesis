@@ -56,7 +56,7 @@ export function CityRecords({ records }: { records: CityRecordsData }) {
 
   return (
     <section className="city-gov__records" data-guide="cityGovernment.records" aria-labelledby="city-records-title">
-      <h2 id="city-records-title">{t("cityGovernment.records.title")}</h2>
+      <h2 id="city-records-title" className="agent-detail-section-title">{t("cityGovernment.records.title")}</h2>
       <dl className="city-gov__stats">
         {entries.map(({ key, holder, value, citizen, hint }) => (
           <div key={key} className="city-gov__stat city-gov__record" title={hint ? t(`cityGovernment.records.${hint}`) : undefined}>

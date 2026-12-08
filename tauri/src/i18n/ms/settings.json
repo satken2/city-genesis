@@ -26,6 +26,12 @@
       "custom": "Tersuai",
       "preview": "Saiz semasa"
     },
+    "uiTheme": {
+      "label": "Gaya tetingkap",
+      "description": "Rupa tetingkap",
+      "console": "Konsol",
+      "signage": "Papan tanda"
+    },
     "monitor": {
       "label": "Paparan",
       "prev": "Paparan sebelumnya",

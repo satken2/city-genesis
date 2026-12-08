@@ -26,6 +26,12 @@
       "custom": "Tùy chỉnh",
       "preview": "Cỡ hiện tại"
     },
+    "uiTheme": {
+      "label": "Kiểu cửa sổ",
+      "description": "Giao diện của các cửa sổ",
+      "console": "Bảng điều khiển",
+      "signage": "Biển báo"
+    },
     "monitor": {
       "label": "Màn hình hiển thị",
       "prev": "Màn hình trước",

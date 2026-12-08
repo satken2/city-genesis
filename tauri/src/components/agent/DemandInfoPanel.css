@@ -12,16 +12,19 @@
 }
 
 .demand-info-table th {
-  color: #93a9c0;
+  color: var(--ui-table-head-fg);
   font-weight: 600;
   text-align: start;
   padding: 4px 6px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--ui-table-head-bg);
+  box-shadow: var(--ui-table-head-edge);
 }
 
 .demand-info-table td {
   padding: 4px 6px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: var(--ui-rule);
+  background: var(--ui-field-bg);
+  background-clip: padding-box;
 }
 
 .demand-info-num {

@@ -26,6 +26,12 @@
       "custom": "自訂",
       "preview": "目前大小"
     },
+    "uiTheme": {
+      "label": "視窗樣式",
+      "description": "視窗的外觀",
+      "console": "控制台",
+      "signage": "標誌牌"
+    },
     "monitor": {
       "label": "顯示器",
       "prev": "上一個顯示器",

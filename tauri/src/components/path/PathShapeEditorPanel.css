@@ -1,7 +1,7 @@
 /* 2D path shape editor. Match the palette and sizing of the city map window (CityMapWindow.css). */
 
 /*
- * Do not set a background. Expose the popup base (App.css .popup-shell gradient) so space around the map,
+ * Do not set a background. Expose the popup base (App.css .popup-shell) so space around the map,
  * profile, and cards matches the rest of the window.
  */
 .pse {

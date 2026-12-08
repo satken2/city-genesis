@@ -1,7 +1,7 @@
 /**
  * Regulations window styles
  *
- * Colors assume a dark theme.
+ * 見た目は App.css の UI テーマの役割トークンで描く。未保存の変更は名前と入力欄をアクセント色で示す。
  * Three rows: horizontal tabs at the top, scrollable selected content below, and one shared Save button at the
  * bottom.
  * Tab content is a stack of sections. Section headings use the shared App.css agent-detail-section-title.
@@ -12,7 +12,7 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  color: #e2e8f0;
+  color: var(--flat-text);
   font-size: 1rem;
 }
 
@@ -21,10 +21,10 @@
 .regulation-window__tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px;
+  gap: 3px;
   flex: 0 0 auto;
-  padding-bottom: 4px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  margin-bottom: 4px;
+  box-shadow: var(--ui-tabs-edge);
 }
 
 .regulation-tab {
@@ -35,24 +35,26 @@
   font: inherit;
   font-size: 1rem;
   font-weight: 600;
-  color: #94a3b8;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 6px 6px 0 0;
+  color: var(--ui-tab-fg);
+  background: var(--ui-tab-bg);
+  border: none;
+  border-radius: var(--ui-tab-radius);
   cursor: pointer;
   white-space: nowrap;
-  transition: color 0.15s, background 0.15s, border-color 0.15s;
+  transition: color 0.15s, background 0.15s;
+  box-shadow: var(--ui-tab-edge);
 }
 
 .regulation-tab:hover {
-  color: #cbd5e1;
-  background: rgba(148, 163, 184, 0.08);
+  color: var(--flat-text);
+  background: var(--ui-tab-hover);
 }
 
-.regulation-tab--active {
-  color: #e2e8f0;
-  background: rgba(59, 130, 246, 0.12);
-  border-color: rgba(59, 130, 246, 0.3);
+.regulation-tab--active,
+.regulation-tab--active:hover {
+  color: var(--ui-tab-on-fg);
+  background: var(--ui-tab-on-bg);
+  box-shadow: var(--ui-tab-on-edge);
 }
 
 /*
@@ -64,7 +66,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #38bdf8;
+  background: var(--flat-accent);
 }
 
 /* ========== Tab content ========== */
@@ -89,7 +91,7 @@
 .regulation-section__description {
   margin: 0 0 4px 0;
   font-size: 1rem;
-  color: #64748b;
+  color: var(--flat-text-muted);
 }
 
 /* path_type group (accordion) */
@@ -111,41 +113,42 @@
   align-items: center;
   gap: 6px;
   padding: 4px 6px;
-  background: none;
+  background: var(--ui-key-bg);
   border: none;
-  border-radius: 4px;
-  color: #94a3b8;
+  border-radius: var(--ui-radius);
+  color: var(--ui-key-fg);
   cursor: pointer;
   transition: background 0.1s;
   width: 100%;
   text-align: start;
+  box-shadow: var(--ui-key-edge);
 }
 
 .regulation-speed-group__header:hover {
-  background: rgba(148, 163, 184, 0.08);
+  background: var(--ui-key-hover);
 }
 
 .regulation-speed-group__toggle-icon {
   font-size: 1rem;
   width: 12px;
   text-align: center;
-  color: #64748b;
+  color: var(--flat-text-muted);
 }
 
 .regulation-speed-group__label {
   margin: 0;
   font-size: 1rem;
-  color: #94a3b8;
   font-weight: 600;
   flex: 1;
 }
 
 .regulation-speed-group__count {
   font-size: 0.9rem;
-  color: #64748b;
-  background: rgba(15, 23, 42, 0.5);
+  color: var(--flat-text-muted);
+  background: var(--ui-well-bg);
   padding: 1px 6px;
-  border-radius: 4px;
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-well-edge);
 }
 
 .regulation-speed-group__content {
@@ -162,18 +165,12 @@
   justify-content: space-between;
   gap: 8px;
   padding: 4px 6px;
-  border-radius: 4px;
-  transition: background 0.1s;
-}
-
-.regulation-speed-row:hover {
-  background: rgba(148, 163, 184, 0.08);
 }
 
 .regulation-speed-row__name {
   flex: 1;
   min-width: 0;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
   font-size: 1rem;
   white-space: nowrap;
   overflow: hidden;
@@ -181,7 +178,7 @@
 }
 
 .regulation-speed-row__name--modified {
-  color: #38bdf8;
+  color: var(--flat-accent);
 }
 
 /* Input field */
@@ -194,28 +191,30 @@
 .regulation-speed-input {
   width: 64px;
   padding: 3px 6px;
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 4px;
-  color: #e2e8f0;
+  background: var(--ui-well-bg);
+  border: none;
+  border-radius: var(--ui-well-radius);
+  color: var(--ui-well-fg);
   font-size: 1rem;
   font-family: monospace;
   text-align: end;
   outline: none;
-  transition: border-color 0.15s;
+  box-shadow: var(--ui-well-edge);
 }
 
 .regulation-speed-input:focus {
-  border-color: #3b82f6;
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 .regulation-speed-input--modified {
-  border-color: rgba(56, 189, 248, 0.4);
+  outline: 1px solid var(--flat-accent);
+  outline-offset: -1px;
 }
 
 .regulation-speed-unit {
   font-size: 1rem;
-  color: #64748b;
+  color: var(--flat-text-muted);
   min-width: 32px;
 }
 
@@ -234,18 +233,12 @@
   justify-content: space-between;
   gap: 8px;
   padding: 4px 6px;
-  border-radius: 4px;
-  transition: background 0.1s;
-}
-
-.regulation-building-row:hover {
-  background: rgba(148, 163, 184, 0.08);
 }
 
 .regulation-building-row__name {
   flex: 1;
   min-width: 0;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
   font-size: 1rem;
   white-space: nowrap;
   overflow: hidden;
@@ -253,7 +246,7 @@
 }
 
 .regulation-building-row__name--modified {
-  color: #38bdf8;
+  color: var(--flat-accent);
 }
 
 .regulation-building-row__input-group {
@@ -265,28 +258,30 @@
 .regulation-building-input {
   width: 80px;
   padding: 4px 6px;
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 4px;
-  color: #e2e8f0;
+  background: var(--ui-well-bg);
+  border: none;
+  border-radius: var(--ui-well-radius);
+  color: var(--ui-well-fg);
   font-size: 1rem;
   font-family: monospace;
   text-align: end;
   outline: none;
-  transition: border-color 0.15s;
+  box-shadow: var(--ui-well-edge);
 }
 
 .regulation-building-input:focus {
-  border-color: #3b82f6;
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 .regulation-building-input--modified {
-  border-color: rgba(56, 189, 248, 0.4);
+  outline: 1px solid var(--flat-accent);
+  outline-offset: -1px;
 }
 
 .regulation-building-unit {
   font-size: 1rem;
-  color: #64748b;
+  color: var(--flat-text-muted);
   min-width: 24px;
 }
 
@@ -297,20 +292,21 @@
   align-items: center;
   justify-content: center;
   padding: 40px;
-  color: #94a3b8;
+  color: var(--flat-text-label);
   font-size: 1rem;
 }
 
 .regulation-window__error {
-  color: #f87171;
+  color: var(--flat-danger);
 }
 
 .regulation-window__error-inline {
-  color: #f87171;
+  color: var(--ui-danger-fg);
   font-size: 1rem;
   padding: 4px 8px;
-  background: rgba(239, 68, 68, 0.1);
-  border-radius: 4px;
+  background: var(--ui-danger-bg);
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-danger-edge);
 }
 
 /* Footer with the single Save button shared by all tabs */
@@ -321,33 +317,34 @@
   gap: 10px;
   flex: 0 0 auto;
   padding-top: 8px;
-  border-top: 1px solid rgba(148, 163, 184, 0.15);
 }
 
 .regulation-window__unsaved {
   font-size: 1rem;
-  color: #38bdf8;
+  color: var(--flat-accent);
 }
 
 .regulation-window__save-btn {
   padding: 8px 24px;
-  background: #3b82f6;
-  color: #ffffff;
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--ui-radius);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s;
+  box-shadow: var(--ui-key-edge);
 }
 
 .regulation-window__save-btn:hover {
-  background: #2563eb;
+  background: var(--ui-key-on-hover);
 }
 
 .regulation-window__save-btn:disabled {
-  background: #475569;
+  background: var(--ui-key-bg);
   cursor: not-allowed;
+  color: var(--ui-key-fg);
 }
 
 /* Immigration regulations section */
@@ -363,12 +360,6 @@
   justify-content: space-between;
   gap: 8px;
   padding: 4px 6px;
-  border-radius: 4px;
-  transition: background 0.1s;
-}
-
-.regulation-immigration-row:hover {
-  background: rgba(148, 163, 184, 0.08);
 }
 
 /* Left-align checkbox groups and allow wrapping. */
@@ -379,7 +370,7 @@
 .regulation-immigration-row__name {
   flex: 1;
   min-width: 0;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
   font-size: 1rem;
   white-space: nowrap;
   overflow: hidden;
@@ -387,7 +378,7 @@
 }
 
 .regulation-immigration-row__name--modified {
-  color: #38bdf8;
+  color: var(--flat-accent);
 }
 
 .regulation-immigration-row__input-group {
@@ -399,45 +390,49 @@
 .regulation-immigration-input {
   width: 64px;
   padding: 4px 6px;
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 4px;
-  color: #e2e8f0;
+  background: var(--ui-well-bg);
+  border: none;
+  border-radius: var(--ui-well-radius);
+  color: var(--ui-well-fg);
   font-size: 1rem;
   font-family: monospace;
   text-align: end;
   outline: none;
-  transition: border-color 0.15s;
+  box-shadow: var(--ui-well-edge);
 }
 
 .regulation-immigration-input:focus {
-  border-color: #3b82f6;
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 .regulation-immigration-input--modified {
-  border-color: rgba(56, 189, 248, 0.4);
+  outline: 1px solid var(--flat-accent);
+  outline-offset: -1px;
 }
 
 .regulation-immigration-separator {
   font-size: 1rem;
-  color: #64748b;
+  color: var(--flat-text-muted);
   min-width: 16px;
   text-align: center;
 }
 
 .regulation-immigration-select {
   padding: 4px 6px;
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 4px;
-  color: #e2e8f0;
+  background: var(--ui-well-bg);
+  border: none;
+  border-radius: var(--ui-well-radius);
+  color: var(--ui-well-fg);
   font-size: 1rem;
   outline: none;
   cursor: pointer;
+  box-shadow: var(--ui-well-edge);
 }
 
 .regulation-immigration-select:focus {
-  border-color: #3b82f6;
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 /* Checkbox groups */
@@ -453,17 +448,17 @@
   align-items: center;
   gap: 6px;
   font-size: 1rem;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
   cursor: pointer;
 }
 
 .regulation-immigration-checkbox input[type="checkbox"] {
-  accent-color: #3b82f6;
+  accent-color: var(--flat-accent);
   cursor: pointer;
 }
 
 .regulation-immigration-checkbox--modified {
-  color: #38bdf8;
+  color: var(--flat-accent);
 }
 
 /* Skill requirement sliders */
@@ -483,7 +478,7 @@
 .regulation-skill-row__name {
   flex: 0 0 90px;
   min-width: 0;
-  color: #cbd5e1;
+  color: var(--flat-text-body);
   font-size: 1rem;
   white-space: nowrap;
   overflow: hidden;
@@ -491,7 +486,7 @@
 }
 
 .regulation-skill-row__name--modified {
-  color: #38bdf8;
+  color: var(--flat-accent);
 }
 
 .regulation-skill-row__control {
@@ -503,7 +498,7 @@
 
 .regulation-skill-slider {
   flex: 1;
-  accent-color: #3b82f6;
+  accent-color: var(--flat-accent);
   cursor: pointer;
   height: 4px;
 }
@@ -513,12 +508,12 @@
   text-align: end;
   font-size: 1rem;
   font-family: monospace;
-  color: #94a3b8;
+  color: var(--flat-text-label);
 }
 
 /* Supplementary quota text */
 .regulation-immigration-quota-hint {
   margin: 0;
   font-size: 0.94rem;
-  color: #64748b;
+  color: var(--flat-text-muted);
 }

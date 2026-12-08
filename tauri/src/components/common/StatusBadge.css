@@ -1,8 +1,7 @@
-/* Shared status badge. Background/text colors come from inline styles. */
+/* Shared status badge. Colors and the lamp come from App.css .ui-status. */
 .status-badge {
-  display: inline-block;
   padding: 2px 7px;
-  border-radius: 4px;
+  border-radius: var(--ui-well-radius);
   font-size: 1rem;
   font-weight: 600;
   white-space: nowrap;

@@ -37,7 +37,7 @@
 /* An empty slot (unset or failed image) shows a dashed frame. */
 .city-insignia-button__emblem:empty,
 .city-insignia-button__flag:empty {
-  border: 1px dashed rgba(148, 163, 184, 0.45);
+  border: 1px dashed var(--flat-text-muted);
 }
 
 .city-insignia-button__emblem img,

@@ -7,15 +7,16 @@
 }
 
 .time-series-chart-empty {
-  color: #9db0c5;
+  color: var(--flat-text-label);
   font-size: 1rem;
 }
 
 .time-series-chart-tooltip {
-  background: rgba(15, 23, 42, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 4px;
+  background: var(--ui-pop-bg);
+  border: none;
+  border-radius: var(--ui-well-radius);
   padding: 4px 8px;
   font-size: 1rem;
-  color: #e2eaf2;
+  color: var(--flat-text);
+  box-shadow: var(--ui-pop-edge);
 }

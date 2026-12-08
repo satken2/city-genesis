@@ -26,6 +26,12 @@
       "custom": "사용자 지정",
       "preview": "현재 크기"
     },
+    "uiTheme": {
+      "label": "창 스타일",
+      "description": "창의 모양입니다",
+      "console": "콘솔",
+      "signage": "표지판"
+    },
     "monitor": {
       "label": "디스플레이",
       "prev": "이전 디스플레이",

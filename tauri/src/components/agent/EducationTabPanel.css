@@ -6,21 +6,22 @@
 
 /* Enrollment donut chart card (same design as the employment status card in the employment information panel). */
 .education-chart-card {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 8px;
+  background: var(--ui-plate-bg);
+  border: none;
+  border-radius: var(--ui-radius);
   padding: 8px 12px;
   width: 100%;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
+  box-shadow: var(--ui-plate-edge);
 }
 
 .education-chart-title {
   font-size: 1.06rem;
   font-weight: 600;
-  color: #9db0c5;
+  color: var(--flat-text-label);
   margin-bottom: 6px;
   text-align: center;
 }
@@ -49,17 +50,17 @@
 .education-legend-bullet {
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: 2px;
   display: inline-block;
 }
 
 .education-legend-label {
-  color: #9db0c5;
+  color: var(--flat-text-label);
 }
 
 /* Section headings (enrollment by skill / admission capacity settings / student list). */
 .education-block-title {
-  color: #93a9c0;
+  color: var(--flat-text-label);
   font-weight: 600;
   font-size: 1.11rem;
   margin-bottom: 4px;
@@ -68,7 +69,6 @@
 .education-skill-block,
 .education-settings-block,
 .education-students-block {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding-top: 10px;
   display: flex;
   flex-direction: column;
@@ -78,7 +78,7 @@
 .education-settings-hint {
   margin: 0;
   font-size: 1rem;
-  color: #7f93aa;
+  color: var(--flat-text-muted);
 }
 
 /* Admission capacity form: three columns [skill name][weight input][allocated capacity]. */
@@ -98,7 +98,7 @@
 
 .education-settings-header {
   font-size: 1rem;
-  color: #7f93aa;
+  color: var(--flat-text-muted);
   font-weight: 600;
 }
 
@@ -120,13 +120,14 @@
 .education-settings-input {
   width: 100%;
   box-sizing: border-box;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 4px;
-  color: inherit;
+  background: var(--ui-well-bg);
+  border: none;
+  border-radius: var(--ui-well-radius);
+  color: var(--ui-well-fg);
   font-size: 1rem;
   padding: 4px 6px;
   text-align: end;
+  box-shadow: var(--ui-well-edge);
 }
 
 .education-settings-input:disabled {
@@ -136,28 +137,29 @@
 .education-settings-error {
   margin: 0;
   font-size: 1rem;
-  color: #f87171;
+  color: var(--flat-danger);
 }
 
 .education-settings-save {
   align-self: flex-end;
-  background: #2563eb;
+  background: var(--ui-key-on-bg);
   border: none;
-  border-radius: 4px;
-  color: #fff;
+  border-radius: var(--ui-radius);
+  color: var(--ui-key-on-fg);
   font-size: 1rem;
   font-weight: 600;
   padding: 6px 16px;
   cursor: pointer;
+  box-shadow: var(--ui-key-edge);
 }
 
 .education-settings-save:hover:not(:disabled) {
-  background: #1d4ed8;
+  background: var(--ui-key-on-hover);
 }
 
 .education-settings-save:disabled {
-  background: #374151;
-  color: #9ca3af;
+  background: var(--ui-key-bg);
+  color: var(--flat-text-muted);
   cursor: default;
 }
 
@@ -173,15 +175,16 @@
 
 .education-students-show-more {
   align-self: center;
-  background: none;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 4px;
-  color: #9db0c5;
+  background: var(--ui-key-bg);
+  border: none;
+  border-radius: var(--ui-radius);
+  color: var(--ui-key-fg);
   font-size: 1rem;
   padding: 4px 12px;
   cursor: pointer;
+  box-shadow: var(--ui-key-edge);
 }
 
 .education-students-show-more:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--ui-key-hover);
 }

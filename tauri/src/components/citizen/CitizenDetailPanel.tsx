@@ -489,29 +489,17 @@ export function CitizenDetailPanel({
                     <span className="agent-detail-value citizen-commute" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                       <div
                         className="citizen-commute-meter-container"
-                        style={{
-                          width: "120px",
-                          height: "12px",
-                          backgroundColor: "rgba(255, 255, 255, 0.1)",
-                          borderRadius: "6px",
-                          overflow: "hidden",
-                          border: "1px solid rgba(255, 255, 255, 0.2)",
-                          position: "relative"
-                        }}
                         title={`${citizenData.commute_time.toFixed(1)} mins`}
                       >
                         <div
                           className="citizen-commute-meter-fill"
                           style={{
                             width: `${Math.min(100, (citizenData.commute_time / 120) * 100)}%`,
-                            height: "100%",
                             backgroundColor: `hsl(${Math.max(0, 120 - (citizenData.commute_time / 120) * 120)}, 80%, 50%)`,
-                            borderRadius: "inherit",
-                            transition: "width 0.3s ease, background-color 0.3s ease"
                           }}
                         />
                       </div>
-                      <span style={{ fontSize: "1rem", color: "#c5d4e3" }}>
+                      <span style={{ fontSize: "1rem", color: "var(--flat-text-body)" }}>
                         {`${citizenData.commute_time.toFixed(1)} ${t("common.minutes")}`}
                       </span>
                     </span>
@@ -597,7 +585,7 @@ export function CitizenDetailPanel({
                       <PolarGrid />
                       <PolarAngleAxis
                         dataKey="subject"
-                        tick={{ fontSize: "1rem", fill: "#c5d4e3" }}
+                        tick={{ fontSize: "1rem", fill: "var(--flat-text-body)" }}
                       />
                       <PolarRadiusAxis
                         angle={30}

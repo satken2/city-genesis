@@ -24,19 +24,20 @@
 
 .restriction-input-unit {
   font-size: 1rem;
-  color: #93a9c0;
+  color: var(--flat-text-label);
   white-space: nowrap;
   line-height: 2.04rem;
 }
 
 .restriction-input {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 4px;
-  color: #e2eaf2;
+  background: var(--ui-well-bg);
+  border: none;
+  border-radius: var(--ui-well-radius);
+  color: var(--ui-well-fg);
   font-size: 1rem;
   padding: 2px 4px;
   line-height: 1.67rem;
+  box-shadow: var(--ui-well-edge);
 }
 
 /**
@@ -65,8 +66,8 @@
 }
 
 .restriction-input:focus:not(:disabled) {
-  outline: none;
-  border-color: rgba(99, 179, 237, 0.6);
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 /* === Save button row === */
@@ -79,23 +80,24 @@
 }
 
 .restriction-save-error {
-  color: #fc8181;
+  color: var(--flat-danger);
   font-size: 1rem;
 }
 
 .restriction-save-btn {
   padding: 4px 14px;
   font-size: 1rem;
-  border-radius: 6px;
-  background: rgba(34, 197, 94, 0.18);
-  border: 1px solid rgba(34, 197, 94, 0.4);
-  color: #86efac;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-on-bg);
+  border: none;
+  color: var(--ui-key-on-fg);
   cursor: pointer;
   transition: background 0.1s;
+  box-shadow: var(--ui-key-edge);
 }
 
 .restriction-save-btn:hover:not(:disabled) {
-  background: rgba(34, 197, 94, 0.28);
+  background: var(--ui-key-on-hover);
 }
 
 .restriction-save-btn:disabled {

@@ -26,6 +26,12 @@
       "custom": "Benutzerdefiniert",
       "preview": "Aktuelle Größe"
     },
+    "uiTheme": {
+      "label": "Fensterstil",
+      "description": "Aussehen der Fenster",
+      "console": "Konsole",
+      "signage": "Beschilderung"
+    },
     "monitor": {
       "label": "Bildschirm",
       "prev": "Vorheriger Bildschirm",

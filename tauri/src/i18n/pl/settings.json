@@ -26,6 +26,12 @@
       "custom": "Własny",
       "preview": "Obecny rozmiar"
     },
+    "uiTheme": {
+      "label": "Styl okien",
+      "description": "Wygląd okien",
+      "console": "Konsola",
+      "signage": "Oznakowanie"
+    },
     "monitor": {
       "label": "Monitor",
       "prev": "Poprzedni monitor",

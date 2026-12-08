@@ -9,6 +9,7 @@ export interface AppSettings {
   language: string;
   currency_unit: string | null;
   font_size: number;
+  ui_theme: string;
   volumes: Record<string, number>;
   monitor_index: number;
   hintbar_visible: boolean;
@@ -27,6 +28,7 @@ function defaults(): AppSettings {
     language: navigator.languages.map(languageFromLocaleTag).find((language) => language !== undefined) ?? "en",
     currency_unit: null,
     font_size: 13,
+    ui_theme: "console",
     volumes: { master: 80, bgm: 60, sfx: 70 },
     monitor_index: 0,
     hintbar_visible: true,
@@ -51,6 +53,7 @@ function normalize(raw: unknown): AppSettings {
     language: pick("language", (v) => typeof v === "string"),
     currency_unit: pick("currency_unit", (v) => v === null || typeof v === "string"),
     font_size: pick("font_size", isNumber),
+    ui_theme: pick("ui_theme", (v) => typeof v === "string"),
     volumes: pick("volumes", (v) => v !== null && typeof v === "object" && Object.values(v as object).every(isNumber)),
     monitor_index: pick("monitor_index", isNumber),
     hintbar_visible: pick("hintbar_visible", (v) => typeof v === "boolean"),

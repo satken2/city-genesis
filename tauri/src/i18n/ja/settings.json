@@ -26,6 +26,12 @@
       "custom": "カスタム",
       "preview": "現在のサイズ"
     },
+    "uiTheme": {
+      "label": "ウィンドウのデザイン",
+      "description": "ウィンドウの見た目です",
+      "console": "操作盤",
+      "signage": "標識"
+    },
     "monitor": {
       "label": "ディスプレイ",
       "prev": "前のディスプレイ",

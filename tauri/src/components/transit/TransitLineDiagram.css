@@ -16,12 +16,12 @@
   gap: 4px 12px;
   padding: 0 2px 4px;
   font-size: 1rem;
-  color: #9db0c5;
+  color: var(--flat-text-label);
 }
 
 .tld__summary-count {
   font-weight: 700;
-  color: #c5d4e3;
+  color: var(--flat-text-body);
 }
 
 .tld__summary-ends {
@@ -69,7 +69,7 @@
   transform: translateY(-50%);
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: #c5d4e3;
+  color: var(--flat-text-body);
 }
 
 /* Line/dot column. Use full row height and absolutely position upper/lower line halves and central dot. */
@@ -136,7 +136,7 @@
   min-width: 0;
   font-size: 1rem;
   font-weight: 600;
-  color: #e8f0f8;
+  color: var(--flat-text);
   line-height: 1.25;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -144,19 +144,19 @@
   text-align: start;
 }
 
-/* Stops belonging to station buildings link to station details. Override App.css button defaults for a plain-text appearance. */
+/* Stops belonging to station buildings link to station details, drawn as link chips. */
 .tld__name--link {
   border: none;
-  border-radius: 5px;
-  background: transparent;
+  border-radius: var(--ui-radius);
+  background: var(--ui-link-bg);
   cursor: pointer;
-  color: #e8f0f8;
-  transition: background 0.15s ease, color 0.15s ease;
+  color: var(--ui-link-fg);
+  transition: background 0.15s ease;
+  box-shadow: var(--ui-link-edge);
 }
 
 .tld__name--link:hover {
-  background: rgba(78, 161, 255, 0.14);
-  color: #4ea1ff;
+  background: var(--ui-link-hover);
 }
 
 /* Boardings at the right edge of each row. */
@@ -165,7 +165,7 @@
   margin-inline-start: auto;
   padding-inline-start: 12px;
   font-variant-numeric: tabular-nums;
-  color: #c5d4e3;
+  color: var(--flat-text-body);
 }
 
 /* Badge marking an intermediate turnback, e.g. on a loop service. */
@@ -173,11 +173,12 @@
   flex: 0 0 auto;
   margin-inline-start: 6px;
   padding: 0 6px;
-  border-radius: 999px;
-  border: 1px solid var(--tld-color);
+  border-radius: var(--ui-well-radius);
   font-size: 0.92rem;
   line-height: 1.5;
-  color: #c9d6e3;
+  color: var(--ui-well-fg);
+  background: var(--ui-well-bg);
+  box-shadow: inset 0 0 0 1px var(--tld-color);
 }
 
 /* "Return to start" row for circular lines. */
@@ -192,7 +193,7 @@
   transform: translate(-50%, -50%);
   font-size: 1.25rem;
   color: var(--tld-color);
-  background: #16202e;
+  background: var(--ui-window-bg);
   border-radius: 50%;
   line-height: 1;
 }
@@ -200,5 +201,5 @@
 .tld__name--loop {
   font-size: 1rem;
   font-weight: 500;
-  color: #9db0c5;
+  color: var(--flat-text-label);
 }

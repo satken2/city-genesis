@@ -16,19 +16,17 @@
   font-size: 1rem;
   font-weight: 700;
   padding: 3px 12px;
-  border-radius: 999px;
+  border-radius: var(--ui-well-radius);
 }
 
 .infra-connection-badge--connected {
-  color: #34d399;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.4);
+  --status-color: #34d399;
+  --status-text: #ffffff;
 }
 
 .infra-connection-badge--disconnected {
-  color: #f87171;
-  background: rgba(239, 68, 68, 0.12);
-  border: 1px solid rgba(239, 68, 68, 0.4);
+  --status-color: #f87171;
+  --status-text: #ffffff;
 }
 
 .infra-connection-received {

@@ -11,6 +11,8 @@ export type AppSettings = {
   /** 未指定なら UI の表示言語に対応する通貨単位を使う。 */
   currency_unit: string | null;
   font_size: number;
+  /** UI テーマ(UI_THEMES)。ルート要素の data-ui-theme に入り、App.css の役割トークンの値の組を選ぶ。 */
+  ui_theme: string;
   volumes: Record<string, number>;
   monitor_index: number;
   /** Whether to show the top hint bar. */
@@ -28,6 +30,9 @@ export type AppSettings = {
   /** ターンが終わるたびに都市の自動保存へ上書きするか。コアの終了時の自動保存はこの設定によらない。 */
   autosave: boolean;
 };
+
+/** UI テーマ。先頭が既定で、Rust の AppSettings の既定値と揃える。名前は i18n の settings.uiTheme.<名前>。 */
+export const UI_THEMES = ["console", "signage"] as const;
 
 /**
  * Load application settings from file. Call Rust load_app_settings to restore persisted JSON settings.

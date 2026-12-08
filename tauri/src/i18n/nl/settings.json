@@ -26,6 +26,12 @@
       "custom": "Aangepast",
       "preview": "Huidige grootte"
     },
+    "uiTheme": {
+      "label": "Vensterstijl",
+      "description": "Uiterlijk van de vensters",
+      "console": "Console",
+      "signage": "Bewegwijzering"
+    },
     "monitor": {
       "label": "Beeldscherm",
       "prev": "Vorig beeldscherm",

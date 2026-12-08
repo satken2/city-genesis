@@ -93,7 +93,7 @@ export function InfraConnectionPanel({ agent, children }: InfraConnectionPanelPr
               <div
                 key={pid}
                 className={[
-                  "infra-connection-badge",
+                  "infra-connection-badge ui-status",
                   isDisconnected
                     ? "infra-connection-badge--disconnected"
                     : "infra-connection-badge--connected",
