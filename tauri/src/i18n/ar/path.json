@@ -1,6 +1,6 @@
 {
   "path": {
-    "titleWithId": "مسار #{{id}}",
+    "titleWithId": "{{type}} #{{id}}",
     "titleInRoad": "{{road}} (المقطع #{{id}})",
     "road": {
       "label": "الطريق التابع له",

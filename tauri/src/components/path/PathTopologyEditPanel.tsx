@@ -20,6 +20,8 @@ import { useTranslation } from "react-i18next";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import type { PathData } from "../../types";
 import { fetchApi } from "../../utils/api";
+import { pathTitleWithId } from "../../utils/pathTitle";
+import { useMasterData } from "../../contexts/MasterDataContext";
 import {
   sendEndPathTopologyEdit,
   sendFinishPathTopologyEdit,
@@ -76,6 +78,7 @@ export function PathTopologyEditPanel({
   onCompleted,
 }: PathTopologyEditPanelProps) {
   const { t } = useTranslation();
+  const masterData = useMasterData();
   const base = apiBaseUrl.replace(/\/+$/, "");
 
   const [mergeTarget, setMergeTarget] = useState<MergeTargetSelection | null>(null);
@@ -194,13 +197,13 @@ export function PathTopologyEditPanel({
   const formatLength = (meters: number | undefined) =>
     t("path.topology.meters", { value: (meters ?? 0).toFixed(1) });
 
-  /** Merge partner's display name. Generate from its ID if unnamed. */
+  /** Merge partner's display name. If unnamed, use this path's type, since only paths of the same type can merge. */
   const mergeTargetName =
     mergeTarget == null
       ? ""
       : mergeTarget.path_name !== ""
         ? mergeTarget.path_name
-        : t("path.titleWithId", { id: mergeTarget.path_id });
+        : pathTitleWithId(masterData, path.path_type, mergeTarget.path_id, t);
 
   const canSubmit =
     !submitting &&

@@ -1,6 +1,6 @@
 {
   "path": {
-    "titleWithId": "Трасса #{{id}}",
+    "titleWithId": "{{type}} #{{id}}",
     "titleInRoad": "{{road}} (участок #{{id}})",
     "road": {
       "label": "Дорога",

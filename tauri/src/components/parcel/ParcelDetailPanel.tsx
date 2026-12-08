@@ -32,6 +32,7 @@ import { showNotification } from "../../utils/notification";
 import { resolveParcelIcon } from "../../utils/parcelIcon";
 import { usePlayMode } from "../../hooks/usePlayMode";
 import { useMasterData } from "../../contexts/MasterDataContext";
+import { pathTitleWithId } from "../../utils/pathTitle";
 import { InfoHeader } from "../common/InfoHeader";
 import { ZoneLink } from "../common/ZoneLink";
 import { PathLink } from "../common/PathLink";
@@ -71,6 +72,7 @@ type ResourceListItem = {
  */
 type FrontPathCandidate = {
   path_id: number;
+  path_type: number | null;
   distance: number;
   name: string | null;
   zone_id: number | null;
@@ -423,8 +425,9 @@ export function ParcelDetailPanel({
 
   // Determine facing-path presence by ID; default path names are empty, which would falsely appear absent.
   const hasFrontPath = parcelData.front_path_id != null && parcelData.front_path_id > 0;
-  /** Facing-path display name. Unnamed paths use "Path #id". */
-  const frontPathLabel = (id: number, name?: string | null) => name || t("path.titleWithId", { id });
+  /** Facing-path display name. Unnamed paths use the path type and ID. */
+  const frontPathLabel = (id: number, name: string | null | undefined, pathType: number | null) =>
+    name || pathTitleWithId(masterData, pathType, id, t);
 
   function handleOperationClick(event: MouseEvent<HTMLDivElement>) {
     const button = (event.target as HTMLElement).closest<HTMLButtonElement>(".operation-panel .operation-btn");
@@ -543,7 +546,7 @@ export function ParcelDetailPanel({
                     return hasFrontPath ? (
                       <PathLink
                         pathId={parcelData.front_path_id}
-                        pathName={frontPathLabel(parcelData.front_path_id, parcelData.front_path_name)}
+                        pathName={frontPathLabel(parcelData.front_path_id, parcelData.front_path_name, parcelData.front_path_type)}
                       />
                     ) : (
                       <span className="agent-detail-muted">
@@ -560,6 +563,7 @@ export function ParcelDetailPanel({
                   if (hasFrontPath && !hasCurrent) {
                     options.unshift({
                       path_id: currentId,
+                      path_type: parcelData.front_path_type,
                       distance: 0,
                       name: parcelData.front_path_name,
                       zone_id: parcelData.zone_id,
@@ -585,7 +589,7 @@ export function ParcelDetailPanel({
                       >
                         {options.map((c) => {
                           const label = t("parcel.frontPathOption", {
-                            name: frontPathLabel(c.path_id, c.name),
+                            name: frontPathLabel(c.path_id, c.name, c.path_type),
                             distance: Math.round(c.distance),
                           });
                           return (

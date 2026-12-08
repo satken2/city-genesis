@@ -11,7 +11,6 @@
     "connections": {
       "from": "Đường đi",
       "to": "Đường đến",
-      "road": "{{type}} #{{id}}",
       "none": "Không có cặp đường nào được nối với nhau",
       "direction": {
         "n": "Bắc",

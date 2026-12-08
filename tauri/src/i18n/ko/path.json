@@ -1,6 +1,6 @@
 {
   "path": {
-    "titleWithId": "경로 #{{id}}",
+    "titleWithId": "{{type}} #{{id}}",
     "titleInRoad": "{{road}} (구간 #{{id}})",
     "road": {
       "label": "소속 도로",

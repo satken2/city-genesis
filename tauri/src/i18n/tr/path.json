@@ -1,6 +1,6 @@
 {
   "path": {
-    "titleWithId": "Güzergâh #{{id}}",
+    "titleWithId": "{{type}} #{{id}}",
     "titleInRoad": "{{road}} (kesim #{{id}})",
     "road": {
       "label": "Ait olduğu yol",

@@ -11,7 +11,6 @@
     "connections": {
       "from": "Jalan asal",
       "to": "Jalan tujuan",
-      "road": "{{type}} #{{id}}",
       "none": "Tiada pasangan jalan yang bersambung.",
       "direction": {
         "n": "Utara",

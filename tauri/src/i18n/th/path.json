@@ -1,6 +1,6 @@
 {
   "path": {
-    "titleWithId": "เส้นทาง #{{id}}",
+    "titleWithId": "{{type}} #{{id}}",
     "titleInRoad": "{{road}} (ช่วง #{{id}})",
     "road": {
       "label": "ถนนที่สังกัด",

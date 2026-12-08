@@ -11,7 +11,6 @@
     "connections": {
       "from": "Lähtevä tie",
       "to": "Saapuva tie",
-      "road": "{{type}} #{{id}}",
       "none": "Toisiinsa liittyviä tiepareja ei ole.",
       "direction": {
         "n": "Pohjoinen",

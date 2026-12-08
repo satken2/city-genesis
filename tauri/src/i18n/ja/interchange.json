@@ -11,7 +11,6 @@
     "connections": {
       "from": "出発する道路",
       "to": "到着する道路",
-      "road": "{{type}} #{{id}}",
       "none": "つながっている道路の組がありません",
       "direction": {
         "n": "北",

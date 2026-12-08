@@ -1,6 +1,6 @@
 {
   "path": {
-    "titleWithId": "Liniová stavba #{{id}}",
+    "titleWithId": "{{type}} #{{id}}",
     "titleInRoad": "{{road}} (úsek #{{id}})",
     "road": {
       "label": "Silnice",

@@ -11,6 +11,7 @@ import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { PATH_MOTORWAY, PATH_STREET } from "../../constants";
 import { useMasterData } from "../../contexts/MasterDataContext";
+import { pathTitleWithId } from "../../utils/pathTitle";
 import type { InterchangeArmDetail } from "../../types";
 import { hasRoad, roadDisplayName } from "../road/roadApi";
 import "./InterchangeConnectionDiagram.css";
@@ -104,10 +105,7 @@ export function InterchangeConnectionDiagram({ arms, connections }: InterchangeC
   const labelOf = (arm: InterchangeArmDetail) => {
     if (hasRoad(arm.road_id)) return roadDisplayName(arm.road_name, arm.road_id, t);
     if (arm.path_name !== "") return arm.path_name;
-    const typeName = arm.path_type != null ? masterData?.path_types[arm.path_type]?.display_name : undefined;
-    return typeName
-      ? t("interchange.connections.road", { type: typeName, id: arm.path_id })
-      : t("path.titleWithId", { id: arm.path_id });
+    return pathTitleWithId(masterData, arm.path_type, arm.path_id, t);
   };
   // The side of the interchange the road leaves from, plus the district for streets only (highways omit it even if they have one).
   const sideOf = (arm: InterchangeArmDetail) => {

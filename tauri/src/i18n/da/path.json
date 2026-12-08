@@ -1,6 +1,6 @@
 {
   "path": {
-    "titleWithId": "Tracé #{{id}}",
+    "titleWithId": "{{type}} #{{id}}",
     "titleInRoad": "{{road}} (strækning #{{id}})",
     "road": {
       "label": "Hører til vej",

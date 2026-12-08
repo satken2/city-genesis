@@ -596,6 +596,8 @@ export type ParcelData = {
   front_path_id: number;
   /** Name of the frontage street identified by front_path_id. */
   front_path_name?: string;
+  /** Path type (PATH_*) of the frontage street identified by front_path_id. */
+  front_path_type?: number;
   /** Side of the frontage street where the parcel lies (PATH_SIDE_LEFT or PATH_SIDE_RIGHT, or -1 for no frontage). The parcel belongs to the district on that side. */
   front_path_side: number;
   /** Effective distance in meters from the parcel edge to the edge of its frontage street (0 when adjacent). */

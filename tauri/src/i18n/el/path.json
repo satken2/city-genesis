@@ -1,6 +1,6 @@
 {
   "path": {
-    "titleWithId": "Χάραξη #{{id}}",
+    "titleWithId": "{{type}} #{{id}}",
     "titleInRoad": "{{road}} (τμήμα #{{id}})",
     "road": {
       "label": "Δρόμος",
