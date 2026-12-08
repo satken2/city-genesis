@@ -26,6 +26,12 @@
       "custom": "مخصص",
       "preview": "الحجم الحالي"
     },
+    "uiTheme": {
+      "label": "نمط النوافذ",
+      "description": "مظهر النوافذ",
+      "console": "لوحة التحكم",
+      "signage": "اللافتات"
+    },
     "monitor": {
       "label": "الشاشة",
       "prev": "الشاشة السابقة",

@@ -26,6 +26,12 @@
       "custom": "Özel",
       "preview": "Geçerli boyut"
     },
+    "uiTheme": {
+      "label": "Pencere stili",
+      "description": "Pencerelerin görünümüdür",
+      "console": "Konsol",
+      "signage": "Tabela"
+    },
     "monitor": {
       "label": "Ekran",
       "prev": "Önceki ekran",

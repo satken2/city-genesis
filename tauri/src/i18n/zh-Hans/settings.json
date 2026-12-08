@@ -26,6 +26,12 @@
       "custom": "自定义",
       "preview": "当前大小"
     },
+    "uiTheme": {
+      "label": "窗口样式",
+      "description": "窗口的外观",
+      "console": "控制台",
+      "signage": "标识牌"
+    },
     "monitor": {
       "label": "显示器",
       "prev": "上一个显示器",

@@ -18,34 +18,41 @@
 /* ========== Tab navigation ========== */
 .agent-detail-tabs {
   display: flex;
-  gap: 2px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  gap: 3px;
   margin-top: 10px;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+  box-shadow: var(--ui-tabs-edge);
 }
 
+/* タブは幅を分け合い、折り返さずに1行に収める。 */
 .agent-detail-tab {
-  background: transparent;
+  flex: 1;
+  min-width: 0;
+  background: var(--ui-tab-bg);
   border: none;
-  border-bottom: 2px solid transparent;
-  border-radius: 4px 4px 0 0;
-  padding: 6px 12px;
+  border-radius: var(--ui-tab-radius);
+  box-shadow: var(--ui-tab-edge);
+  padding: 6px 2px;
   font-size: 1rem;
   font-weight: 600;
-  color: #9db0c5;
+  color: var(--ui-tab-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  transition: background 0.15s, color 0.15s;
 }
 
 .agent-detail-tab:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: #f6fbff;
+  background: var(--ui-tab-hover);
+  color: var(--flat-text);
 }
 
-.agent-detail-tab--active {
-  background: rgba(78, 161, 255, 0.1);
-  color: #4ea1ff;
-  border-bottom: 2px solid #4ea1ff;
+.agent-detail-tab--active,
+.agent-detail-tab--active:hover {
+  background: var(--ui-tab-on-bg);
+  color: var(--ui-tab-on-fg);
+  box-shadow: var(--ui-tab-on-edge);
 }
 
 .agent-detail-tab-content {
@@ -62,23 +69,19 @@
   margin-top: 4px;
 }
 
-/*
- * App.css のフラットデザイン規約に揃え、角丸・枠線・発光を使わず
- * 不透明な警告面と先頭側の縦帯・ドロップシャドウで表示する。
- */
 .agent-detail-alert-card {
   display: flex;
   flex-direction: column;
   gap: 4px;
   border: none;
-  border-radius: 0;
+  border-radius: var(--ui-radius);
   padding-block: 8px;
-  padding-inline: 14px 12px;
+  padding-inline: 10px;
   font-size: 1rem;
   line-height: 1.35;
-  background: var(--flat-warn-surface);
-  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--flat-warn), var(--flat-shadow-sm);
-  color: var(--flat-text);
+  background: var(--ui-warn-bg);
+  box-shadow: var(--ui-warn-edge);
+  color: var(--ui-warn-fg);
 }
 
 .agent-detail-alert-card--actionable {
@@ -90,7 +93,7 @@
 }
 
 .agent-detail-alert-card--actionable:hover {
-  background: color-mix(in srgb, var(--flat-warn-surface) 84%, var(--flat-warn) 16%);
+  background: color-mix(in srgb, var(--ui-warn-bg) 88%, #ffffff);
 }
 
 .agent-detail-alert-card--actionable:focus-visible {
@@ -113,15 +116,15 @@
 }
 
 .agent-detail-alert-desc {
-  color: var(--flat-text-body);
+  color: var(--ui-warn-sub);
   padding-inline-start: 20px;
 }
 
 /* ========== Target utilization ========== */
 .agent-detail-utilization-target {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
+  background: var(--ui-plate-bg);
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-plate-edge);
   padding: 4px 8px;
   display: flex;
   flex-direction: column;
@@ -138,14 +141,15 @@
 .agent-detail-utilization-target-title {
   font-size: 0.97rem;
   font-weight: 600;
-  color: #9db0c5;
+  color: var(--flat-text-label);
   white-space: nowrap;
 }
 
 .agent-detail-utilization-target-value {
   font-size: 1rem;
   font-weight: bold;
-  color: #4ea1ff;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-figure-fg);
 }
 
 .agent-detail-utilization-target-slider-container {
@@ -156,10 +160,11 @@
 
 .agent-detail-utilization-target-slider {
   flex: 1;
-  height: 5px;
+  height: 8px;
   -webkit-appearance: none;
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 3px;
+  background: var(--ui-meter-bg);
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-meter-edge);
   outline: none;
   cursor: pointer;
 }
@@ -167,16 +172,15 @@
 .agent-detail-utilization-target-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #4ea1ff;
+  height: 16px;
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-key-on-bg);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
-  box-shadow: 0 0 4px rgba(78, 161, 255, 0.5);
-  transition: transform 0.1s;
 }
 
 .agent-detail-utilization-target-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.2);
+  background: var(--ui-key-on-hover);
 }
 
 /* === Construction not started warning banner === */
@@ -192,14 +196,14 @@
 
 .pending-banner--active {
   padding: 10px 14px;
-  background: rgba(255, 159, 26, 0.08);
-  border: 1px solid rgba(255, 159, 26, 0.25);
-  border-radius: 6px;
+  background: var(--ui-warn-bg);
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-warn-edge);
 }
 
 .pending-banner__text {
   font-size: 1rem;
-  color: #ffb03a;
+  color: var(--ui-warn-fg);
   font-weight: 500;
 }
 
@@ -207,10 +211,11 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  background: #ff9f1a;
-  color: #ffffff;
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
   border: none;
-  border-radius: 4px;
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-key-edge);
   padding: 5px 10px;
   font-size: 1rem;
   font-weight: 600;
@@ -219,7 +224,7 @@
 }
 
 .pending-banner__btn:hover {
-  background: #ffb03a;
+  background: var(--ui-key-on-hover);
 }
 
 .pending-banner__btn img {

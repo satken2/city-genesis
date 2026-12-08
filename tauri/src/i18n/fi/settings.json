@@ -26,6 +26,12 @@
       "custom": "Mukautettu",
       "preview": "Nykyinen koko"
     },
+    "uiTheme": {
+      "label": "Ikkunatyyli",
+      "description": "Ikkunoiden ulkoasu",
+      "console": "Ohjauspaneeli",
+      "signage": "Opasteet"
+    },
     "monitor": {
       "label": "Näyttö",
       "prev": "Edellinen näyttö",

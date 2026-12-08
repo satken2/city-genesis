@@ -9,7 +9,7 @@
   display: flex;
   gap: 16px;
   font-size: 1rem;
-  color: #9ca3af;
+  color: var(--flat-text-label);
   margin-bottom: 4px;
 }
 
@@ -47,7 +47,7 @@
 
 .space-amount-chart-label {
   font-size: 1.2rem;
-  color: #e5e7eb;
+  color: var(--flat-text-body);
 }
 
 .space-amount-chart-bars {

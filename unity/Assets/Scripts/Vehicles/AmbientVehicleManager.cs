@@ -261,7 +261,7 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
     {
         var model = v.model;
         if (!model.DedicatedClose && !model.DedicatedFar) return DrawLod.Normal;
-        var lod = DrawLodEvaluator.EvaluateBySize(model.Radius, distance, tanHalfFov, v.lod, model.DedicatedClose, orthographic);
+        var lod = DrawLodEvaluator.LimitDetail(DrawLodEvaluator.EvaluateBySize(model.Radius, distance, tanHalfFov, v.lod, model.DedicatedClose, orthographic));
         return lod == DrawLod.Far && !model.DedicatedFar ? DrawLod.Normal : lod;
     }
 

@@ -272,7 +272,7 @@ export function TransitManagementWindow({ apiBaseUrl }: { apiBaseUrl: string }) 
  */}
                         {!running && (
                           <span
-                            className="transit-badge transit-badge--suspended"
+                            className="transit-badge ui-status transit-badge--suspended"
                             title={t(pauseReasonKey(line.pause_reason))}
                           >
                             {t("transit.suspended")}

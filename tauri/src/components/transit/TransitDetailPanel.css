@@ -12,7 +12,6 @@
 .transit-detail__stripe {
   height: 5px;
   border-radius: 3px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
 .transit-detail__stripe--suspended {
@@ -25,15 +24,16 @@
   align-items: center;
   gap: 10px;
   padding: 8px 10px;
-  border: 1px solid rgba(245, 158, 11, 0.45);
-  border-radius: 6px;
-  background: rgba(245, 158, 11, 0.1);
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-warn-bg);
+  box-shadow: var(--ui-warn-edge);
 }
 
 .transit-detail__notice-text {
   flex: 1;
   min-width: 0;
-  color: #fcd34d;
+  color: var(--ui-warn-fg);
   font-size: 1rem;
   line-height: 1.4;
 }
@@ -46,15 +46,14 @@
   margin-inline-start: 5px;
   vertical-align: middle;
   border-radius: 50%;
-  background: #f0c040;
-  box-shadow: 0 0 4px rgba(240, 192, 64, 0.8);
+  background: var(--flat-warn);
 }
 
 /* Units beside values. */
 .transit-detail__unit {
   margin-inline-start: 4px;
   font-size: 1rem;
-  color: #93a9c0;
+  color: var(--flat-text-label);
 }
 
 /* ---- Meter row (shared meter and percentage) ---- */
@@ -88,9 +87,9 @@
   flex-direction: column;
   gap: 2px;
   padding: 7px 10px;
-  background: var(--flat-raised);
-  box-shadow: var(--flat-shadow-sm);
-  border-radius: 4px;
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
+  border-radius: var(--ui-radius);
   min-width: 0;
 }
 
@@ -111,17 +110,11 @@
   white-space: nowrap;
 }
 
-/* Balance sign. A solid left block indicates good/bad, matching top-menu design. */
-.transit-detail__tile--positive {
-  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--flat-good), var(--flat-shadow-sm);
-}
+/* Balance sign. The value color indicates good/bad. */
 .transit-detail__tile--positive .transit-detail__tile-value {
   color: var(--flat-good);
 }
 
-.transit-detail__tile--negative {
-  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--flat-danger), var(--flat-shadow-sm);
-}
 .transit-detail__tile--negative .transit-detail__tile-value {
   color: var(--flat-danger);
 }
@@ -139,8 +132,7 @@
   flex-direction: column;
   gap: 6px;
   padding: 8px 0 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: var(--ui-rule);
 }
 
 .transit-detail__estimate-title {
@@ -155,11 +147,12 @@
 /* Badge indicating estimates use unsaved values (same yellow as the unsaved dot). */
 .transit-detail__estimate-tag {
   padding: 1px 6px;
-  border-radius: 3px;
+  border-radius: var(--ui-radius);
   font-size: 0.89rem;
   font-weight: 600;
-  color: var(--flat-warn);
-  background: var(--flat-warn-surface);
+  color: var(--ui-warn-fg);
+  background: var(--ui-warn-bg);
+  box-shadow: var(--ui-warn-edge);
 }
 
 /* Top-align swatches because they may span multiple rows. */
@@ -185,19 +178,18 @@
   justify-content: space-between;
   gap: 8px;
   padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .transit-detail__dirty {
   font-size: 1rem;
-  color: #6b8299;
+  color: var(--flat-text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .transit-detail__dirty--on {
-  color: #f0c040;
+  color: var(--flat-warn);
 }
 
 .transit-detail__dirty--on::before {
@@ -207,7 +199,7 @@
   height: 6px;
   margin-inline-end: 6px;
   border-radius: 50%;
-  background: #f0c040;
+  background: var(--flat-warn);
   vertical-align: middle;
 }
 
@@ -220,14 +212,14 @@
 .transit-detail__error {
   margin: 0;
   font-size: 1rem;
-  color: #ff9a9a;
+  color: var(--flat-danger);
 }
 
-/* ---- Small buttons (smaller than App.css defaults, with drop shadows indicating elevation) ---- */
+/* ---- Small buttons (smaller than App.css defaults) ---- */
 .transit-detail__btn {
   padding: 5px 12px;
   border: none;
-  border-radius: 5px;
+  border-radius: var(--ui-radius);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.2;
@@ -242,49 +234,48 @@
 }
 
 .transit-detail__btn--primary {
-  background: var(--flat-selected);
-  color: #ffffff;
-  box-shadow: var(--flat-shadow-sm);
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
+  box-shadow: var(--ui-key-edge);
 }
 .transit-detail__btn--primary:not(:disabled):hover {
-  background: var(--flat-selected-hover);
+  background: var(--ui-key-on-hover);
 }
 
 .transit-detail__btn--ghost {
-  background: transparent;
-  color: #a4bccc;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
 }
 .transit-detail__btn--ghost:not(:disabled):hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #f6fbff;
+  background: var(--ui-key-hover);
 }
 
 .transit-detail__btn--warn {
-  background: rgba(220, 120, 30, 0.22);
-  color: #ffb875;
-  border: 1px solid rgba(255, 160, 50, 0.5);
+  background: var(--ui-warn-bg);
+  color: var(--ui-warn-fg);
+  box-shadow: var(--ui-key-edge);
 }
 .transit-detail__btn--warn:not(:disabled):hover {
-  background: rgba(220, 120, 30, 0.36);
+  background: color-mix(in srgb, var(--ui-warn-bg) 88%, #ffffff);
 }
 
 .transit-detail__btn--danger {
-  background: transparent;
-  color: #fca5a5;
-  border: 1px solid rgba(239, 68, 68, 0.5);
+  background: var(--ui-key-bg);
+  color: var(--flat-danger);
+  box-shadow: var(--ui-key-edge);
 }
 .transit-detail__btn--danger:not(:disabled):hover {
-  background: rgba(239, 68, 68, 0.16);
+  background: var(--ui-key-hover);
 }
 
 .transit-detail__btn--danger-solid {
-  background: #b91c1c;
-  color: #ffffff;
-  box-shadow: var(--flat-shadow-sm);
+  background: var(--ui-key-danger-bg);
+  color: var(--ui-key-danger-fg);
+  box-shadow: var(--ui-key-edge);
 }
 .transit-detail__btn--danger-solid:not(:disabled):hover {
-  background: #dc2626;
+  background: var(--ui-key-danger-hover);
 }
 
 /* ---- Route editing (settings tab) ---- */
@@ -299,7 +290,6 @@
 .transit-detail__danger {
   margin-top: 16px;
   padding-top: 10px;
-  border-top: 1px dashed rgba(239, 68, 68, 0.35);
 }
 
 .transit-detail__danger-row {
@@ -319,11 +309,11 @@
 .transit-detail__danger-title {
   font-size: 1.08rem;
   font-weight: 700;
-  color: #fca5a5;
+  color: var(--flat-danger);
 }
 
 .transit-detail__danger-desc {
   font-size: 0.94rem;
   line-height: 1.4;
-  color: #6b8299;
+  color: var(--flat-text-muted);
 }

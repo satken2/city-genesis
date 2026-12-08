@@ -1,13 +1,14 @@
 /**
  * Shared status badge
  *
- * Displays numeric status values for agents/buildings/etc. as colored badges.
- * Background/text colors come from local-constants STATUS_STYLE_MAP;
+ * Displays numeric status values for agents/buildings/etc. with the shared status display (App.css .ui-status).
+ * Colors come from local-constants STATUS_STYLE_MAP;
  * labels resolve through i18n `status.<number>` keys.
  *
  * Located in common to share one design across list UIs such as search/statistics windows.
  */
 
+import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { STATUS_STYLE_MAP } from "../../local-constants";
 import "./StatusBadge.css";
@@ -22,8 +23,8 @@ export function StatusBadge({ status }: StatusBadgeProps) {
   const label = t(`status.${status}`, { defaultValue: String(status) });
   return (
     <span
-      className="status-badge"
-      style={{ backgroundColor: style.bg, color: style.text }}
+      className="status-badge ui-status"
+      style={{ "--status-color": style.bg, "--status-text": style.text } as CSSProperties}
     >
       {label}
     </span>

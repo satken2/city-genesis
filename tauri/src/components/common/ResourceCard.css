@@ -7,28 +7,30 @@
   align-items: center;
   gap: 10px;
   width: 100%;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
+  background: var(--ui-plate-bg);
+  border: none;
+  border-radius: var(--ui-radius);
   padding: 8px 12px;
   text-align: start;
   color: inherit;
   font: inherit;
   box-sizing: border-box;
+  box-shadow: var(--ui-plate-edge);
 }
 
 .resource-card--clickable {
   cursor: pointer;
   transition: background 0.12s, border-color 0.12s;
+  background: var(--ui-key-bg);
+  box-shadow: var(--ui-key-edge);
 }
 
 .resource-card--clickable:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(78, 161, 255, 0.4);
+  background: var(--ui-key-hover);
 }
 
 .resource-card--clickable:active {
-  background: rgba(78, 161, 255, 0.12);
+  background: var(--ui-key-hover);
 }
 
 /* Icon. */
@@ -51,7 +53,7 @@
 .resource-card__name {
   font-size: 1.11rem;
   font-weight: 600;
-  color: #f0f6ff;
+  color: var(--flat-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -59,7 +61,7 @@
 
 .resource-card__amount {
   font-size: 1rem;
-  color: #94a3b8;
+  color: var(--flat-text-label);
   font-variant-numeric: tabular-nums;
 }
 
@@ -67,7 +69,7 @@
 .resource-card__pct {
   font-size: 1.18rem;
   font-weight: 700;
-  color: #cbd5e1;
+  color: var(--ui-figure-fg);
   font-variant-numeric: tabular-nums;
   min-width: 3.5em;
   text-align: end;

@@ -102,18 +102,19 @@
   width: 100%;
   font-family: "Consolas", "Menlo", monospace;
   font-size: 1rem;
-  background: rgba(255, 255, 255, 0.08);
-  color: #f6fbff;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 6px;
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+  border: none;
+  border-radius: var(--ui-well-radius);
   padding: 6px 8px;
   cursor: pointer;
   outline: none;
-  transition: border-color 0.15s ease;
+  box-shadow: var(--ui-well-edge);
 }
 
 .pc-select:focus {
-  border-color: #4ea1ff;
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 /* Disabled appearance (keep the selected value visible while preventing interaction). */
@@ -123,8 +124,8 @@
 }
 
 .pc-select option {
-  background: #182231;
-  color: #f6fbff;
+  background: var(--ui-pop-bg);
+  color: var(--flat-text);
 }
 
 /* ---- Description (icon and frame) ---- */
@@ -225,7 +226,7 @@
 
 .pc-settings-label {
   font-size: 1rem;
-  color: #c5d4e3;
+  color: var(--flat-text-body);
   min-width: max-content;
 }
 

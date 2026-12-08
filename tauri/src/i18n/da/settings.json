@@ -26,6 +26,12 @@
       "custom": "Brugerdefineret",
       "preview": "Nuværende størrelse"
     },
+    "uiTheme": {
+      "label": "Vinduesstil",
+      "description": "Vinduernes udseende",
+      "console": "Konsol",
+      "signage": "Skiltning"
+    },
     "monitor": {
       "label": "Skærm",
       "prev": "Forrige skærm",

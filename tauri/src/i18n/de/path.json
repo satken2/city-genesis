@@ -1,6 +1,6 @@
 {
   "path": {
-    "titleWithId": "Trasse #{{id}}",
+    "titleWithId": "{{type}} #{{id}}",
     "titleInRoad": "{{road}} (Abschnitt #{{id}})",
     "road": {
       "label": "Zugehörige Straße",

@@ -85,6 +85,7 @@ Shape specifications for paths, land, buildings, and terrain.
 - [Ambient vehicles](geometries/V_ambient-vehicles.md)
 - [Pedestrian rendering](geometries/W_pedestrian-rendering.md)
 - [Asset packs](geometries/X_asset-packs.md)
+- [Visual effects and building animations](geometries/Y_effects-and-building-animations.md)
 
 ### Contributing
 

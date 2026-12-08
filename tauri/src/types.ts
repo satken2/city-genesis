@@ -356,6 +356,7 @@ export type ParcelData = {
   name_resource?: Record<string, string | null>;
   front_path_id: number;
   front_path_name: string | null;
+  front_path_type: number | null;
   front_path_distance?: number;
   facade_edge_index: number[];
   owner_agent_id: number;

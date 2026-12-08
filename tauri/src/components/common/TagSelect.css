@@ -14,49 +14,53 @@
   flex: 1;
   min-width: 0;
   font-size: 1rem;
-  background: rgba(255, 255, 255, 0.08);
-  color: #f6fbff;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 4px;
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+  border: none;
+  border-radius: var(--ui-well-radius);
   padding: 3px 6px;
   outline: none;
+  box-shadow: var(--ui-well-edge);
 }
 
 .tag-select__select:focus {
-  border-color: #4ea1ff;
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 .tag-select__input {
   flex: 1;
   min-width: 0;
   font-size: 1rem;
-  background: rgba(255, 255, 255, 0.08);
-  color: #f6fbff;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 4px;
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+  border: none;
+  border-radius: var(--ui-well-radius);
   padding: 3px 6px;
   outline: none;
+  box-shadow: var(--ui-well-edge);
 }
 
 .tag-select__input:focus {
-  border-color: #4ea1ff;
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 .tag-select__btn {
   font-size: 1rem;
   padding: 3px 8px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #c5d4e3;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
   cursor: pointer;
   white-space: nowrap;
   transition: background 0.15s ease, border-color 0.15s ease;
+  box-shadow: var(--ui-key-edge);
 }
 
 .tag-select__btn:hover:not(:disabled) {
-  background: rgba(78, 161, 255, 0.16);
-  border-color: #4ea1ff;
+  background: var(--ui-key-hover);
 }
 
 .tag-select__btn:disabled {
@@ -67,7 +71,7 @@
 .tag-select__error {
   flex-basis: 100%;
   font-size: 1rem;
-  color: #ff9a9a;
+  color: var(--flat-danger);
 }
 
 /* Detail panel tag row: label, dropdown, and visibility toggle on one line. */
@@ -81,7 +85,7 @@
 .tag-row__label {
   flex-shrink: 0;
   font-size: 1rem;
-  color: #8195a9;
+  color: var(--flat-text-label);
 }
 
 .tag-row .tag-select {
@@ -91,22 +95,21 @@
 
 .tag-row__eye {
   flex-shrink: 0;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #c5d4e3;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
   font-size: 1.11rem;
   line-height: 1;
   padding: 3px 6px;
   cursor: pointer;
+  box-shadow: var(--ui-key-edge);
 }
 
 .tag-row__eye:hover {
-  background: rgba(78, 161, 255, 0.16);
-  border-color: #4ea1ff;
+  background: var(--ui-key-hover);
 }
 
 .tag-row__eye--hidden {
-  color: #ff9a9a;
-  border-color: rgba(255, 154, 154, 0.5);
+  color: var(--flat-danger);
 }

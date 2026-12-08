@@ -2,7 +2,7 @@
  * Buildable building type mask input styles
  *
  * Arrange icon toggle buttons in a horizontal grid.
- * Highlight active buttons with borders/backgrounds; gray them out when disabled.
+ * 選択中のボタンは選択中のキーの面で示し、無効のときは全体を薄くする。
  */
 
 .bd-mask-grid {
@@ -20,28 +20,27 @@
   width: 36px;
   height: 36px;
   padding: 3px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--ui-radius);
+  border: none;
+  background: var(--ui-key-bg);
   cursor: pointer;
-  transition: background 0.1s, border-color 0.1s;
+  transition: background 0.1s;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: var(--ui-key-edge);
 }
 
 .bd-mask-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: var(--ui-key-hover);
 }
 
 .bd-mask-btn--active {
-  background: rgba(34, 197, 94, 0.2);
-  border-color: #22c55e;
+  background: var(--ui-key-on-bg);
 }
 
 .bd-mask-btn--active:hover:not(:disabled) {
-  background: rgba(34, 197, 94, 0.3);
+  background: var(--ui-key-on-hover);
 }
 
 .bd-mask-btn-icon {

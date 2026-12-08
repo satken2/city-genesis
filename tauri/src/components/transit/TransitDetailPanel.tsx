@@ -425,7 +425,7 @@ export function TransitDetailPanel({
                 )}
                 <span className="agent-detail-label">{t("transit.status")}</span>
                 <span className="agent-detail-value">
-                  <span className={`transit-badge ${running ? "transit-badge--running" : "transit-badge--suspended"}`}>
+                  <span className={`transit-badge ui-status ${running ? "transit-badge--running" : "transit-badge--suspended"}`}>
                     {running ? t("transit.running") : t("transit.suspended")}
                   </span>
                 </span>
@@ -687,7 +687,7 @@ type StatTileProps = {
   tone?: "positive" | "negative";
 };
 
-/** Operating result tile (label above, value below), matching the top-menu flat style. */
+/** Operating result tile (label above, value below). */
 function StatTile({ label, value, unit, tone }: StatTileProps) {
   return (
     <div className={`transit-detail__tile${tone ? ` transit-detail__tile--${tone}` : ""}`}>

@@ -11,8 +11,7 @@
  * model_weights.json.
  * For out-of-catalog numbers, Unity falls back to selection based on line ID and train number.
  *
- * Used in both left-docked creation (bc-*) and right-side details (agent-detail-*),
- * so tiles use translucent neutral colors without a background.
+ * Used in both left-docked creation (bc-*) and right-side details (agent-detail-*).
  */
 
 import { useState, type ReactNode } from "react";

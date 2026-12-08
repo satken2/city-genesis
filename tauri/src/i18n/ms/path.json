@@ -1,6 +1,6 @@
 {
   "path": {
-    "titleWithId": "Jajaran #{{id}}",
+    "titleWithId": "{{type}} #{{id}}",
     "titleInRoad": "{{road}} (segmen #{{id}})",
     "road": {
       "label": "Jalan",

@@ -1,7 +1,7 @@
 /**
  * Styles for the interchange connection diagram.
  *
- * Match road boxes to the surfaces, borders, and text colors of the path detail condition tiles (PathConditionPanel.css).
+ * 道路の箱は App.css の UI テーマの板で描く。
  * Box height and spacing are set inline from component constants to align with arrow coordinates.
  */
 
@@ -19,7 +19,7 @@
 }
 
 .ic-conn__head {
-  color: #93a9c0;
+  color: var(--flat-text-label);
   font-weight: 600;
   font-size: 1.03rem;
 }
@@ -38,10 +38,24 @@
   gap: 2px;
   padding-block: 0;
   padding-inline: 10px 8px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 6px;
+  background: var(--ui-plate-bg);
+  border: none;
+  border-radius: var(--ui-radius);
   min-width: 0;
+  position: relative;
+  box-shadow: var(--ui-plate-edge);
+}
+
+/* 出発側の箱の先頭の帯。色は矢印と同じ道路の色で、TSX が --arm-color で渡す。 */
+.ic-conn__road::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
+  background: var(--arm-color, transparent);
 }
 
 .ic-conn__road-name,
@@ -52,12 +66,12 @@
 }
 
 .ic-conn__road-name {
-  color: #e2eaf2;
+  color: var(--flat-text);
   font-size: 1rem;
 }
 
 .ic-conn__road-side {
-  color: #93a9c0;
+  color: var(--flat-text-label);
   font-size: 1rem;
   min-height: 1.2em;
 }

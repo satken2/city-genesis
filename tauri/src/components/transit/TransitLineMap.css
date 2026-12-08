@@ -12,10 +12,10 @@
  */
   height: 280px;
   margin-top: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
+  border-radius: var(--ui-well-radius);
   overflow: hidden;
-  background: #181825;
+  background: var(--ui-field-bg);
+  box-shadow: var(--ui-field-edge);
 }
 
 .transit-line-map__canvas {

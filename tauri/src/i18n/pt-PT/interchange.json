@@ -11,7 +11,6 @@
     "connections": {
       "from": "Estrada de origem",
       "to": "Estrada de destino",
-      "road": "{{type}} #{{id}}",
       "none": "Não há pares de estradas ligadas.",
       "direction": {
         "n": "Norte",

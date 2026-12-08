@@ -1,6 +1,6 @@
 {
   "path": {
-    "titleWithId": "路径 #{{id}}",
+    "titleWithId": "{{type}} #{{id}}",
     "titleInRoad": "{{road}}（路段 #{{id}}）",
     "road": {
       "label": "所属道路",

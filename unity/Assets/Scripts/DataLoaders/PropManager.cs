@@ -1030,7 +1030,7 @@ public class PropManager : BaseApiDataManager
                 {
                     float ratio = DrawLodEvaluator.ProjectedRatio(model.Radius * p.scale, cam.orthographic ? 1 : distance, projection);
                     lod = PropRenderPolicy.NearOnly(p.type) ? DrawLod.Close
-                        : DrawLodEvaluator.EvaluateBySize(model.Radius * p.scale, distance, projection, p.lod, true, cam.orthographic);
+                        : DrawLodEvaluator.LimitDetail(DrawLodEvaluator.EvaluateBySize(model.Radius * p.scale, distance, projection, p.lod, true, cam.orthographic));
                     // Retain instance counts within residency; replace props below 1% of screen height with square pyramids.
                     // Use 1.2% for returning to prevent boundary oscillation from flickering models.
                     distant = lod == DrawLod.Far && model.distant.Count > 0 && ratio < (p.distant ? .012f : .01f);

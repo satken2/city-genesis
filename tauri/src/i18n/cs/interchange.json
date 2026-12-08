@@ -11,7 +11,6 @@
     "connections": {
       "from": "Odkud",
       "to": "Kam",
-      "road": "{{type}} č. {{id}}",
       "none": "Žádné propojené dvojice silnic.",
       "direction": {
         "n": "Sever",

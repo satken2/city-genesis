@@ -20,7 +20,7 @@
 }
 
 .donut-gauge__track {
-  stroke: rgba(255, 255, 255, 0.1);
+  stroke: var(--ui-meter-bg);
 }
 
 .donut-gauge__arc {
@@ -33,11 +33,11 @@
  * apply it only to the ring group so the central number does not blur.
  */
 .donut-gauge--overflow .donut-gauge__ring {
-  filter: drop-shadow(0 0 2px rgba(217, 70, 239, 0.95)) drop-shadow(0 0 6px rgba(217, 70, 239, 0.65));
+  filter: drop-shadow(0 0 0 #d946ef) drop-shadow(0 0 1px #d946ef);
 }
 
 .donut-gauge__value {
-  fill: #e2eaf2;
+  fill: var(--flat-text);
   font-size: 1.76rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -46,7 +46,7 @@
 }
 
 .donut-gauge__label {
-  color: #93a9c0;
+  color: var(--flat-text-label);
   font-weight: 600;
   font-size: 1rem;
   text-align: center;
@@ -54,7 +54,7 @@
 }
 
 .donut-gauge__detail {
-  color: #c0d0e0;
+  color: var(--flat-text-body);
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
   text-align: center;

@@ -15,15 +15,16 @@
 /* ========== Loading and errors ========== */
 
 .resource-detail__loading {
-  color: #9db0c5;
+  color: var(--flat-text-label);
   font-size: 1rem;
 }
 
 .resource-detail__error {
-  border-radius: 8px;
+  border-radius: var(--ui-radius);
   padding: 8px;
-  background: rgba(193, 62, 62, 0.16);
-  border: 1px solid rgba(255, 113, 113, 0.3);
+  background: var(--ui-danger-bg);
+  color: var(--ui-danger-fg);
+  box-shadow: var(--ui-danger-edge);
 }
 
 /* ========== Information card ========== */
@@ -32,10 +33,11 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
+  border: none;
+  border-radius: var(--ui-radius);
   padding: 10px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
 }
 
 .resource-detail__card-icon {
@@ -53,7 +55,7 @@
 .resource-detail__card-name {
   font-size: 1rem;
   font-weight: 600;
-  color: #f6fbff;
+  color: var(--flat-text);
   margin-bottom: 6px;
 }
 
@@ -67,12 +69,12 @@
 .resource-detail__card-label {
   font-size: 1rem;
   font-weight: 600;
-  color: #93a9c0;
+  color: var(--flat-text-label);
 }
 
 .resource-detail__card-value {
   font-size: 1rem;
-  color: #e2e8f0;
+  color: var(--flat-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -87,8 +89,4 @@
 .resource-detail__chart-title {
   margin: 0;
   font-size: 1.08rem;
-  font-weight: 600;
-  color: #cbd5e1;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding-bottom: 4px;
 }

@@ -248,7 +248,7 @@ export function PublicFacilityPanel({
 
   return (
     <fieldset className="pf-panel">
-      <legend className="pf-panel__title">
+      <legend className="agent-detail-section-title pf-panel__title">
         {t("agent.publicFacilityPanel.title", "公共/公営施設")}
       </legend>
 

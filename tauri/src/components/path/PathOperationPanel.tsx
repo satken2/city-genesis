@@ -38,8 +38,8 @@ async function openPathEdit(pathId: number) {
 
 type PathOperationPanelProps = {
   path: PathData;
-  /** 確認ダイアログに表示する対象名。未指定ならパスの名前または番号を使う。 */
-  displayName?: string;
+  /** 確認ダイアログに表示する対象名。 */
+  displayName: string;
   apiBaseUrl: string;
   onActionPerformed: () => void;
   /**
@@ -76,7 +76,6 @@ export function PathOperationPanel({
   // Collapsed paths are reconstructed rather than repaired.
   const isCollapsed = path.status === STATUS_COLLAPSED;
   const isRebuilding = isPathRebuilding(path);
-  const targetName = displayName ?? (path.name !== "" ? path.name : t("path.titleWithId", { id: path.path_id }));
 
   async function handleToggleStatus() {
     setLoading(true);
@@ -100,7 +99,7 @@ export function PathOperationPanel({
   }
 
   async function handleDelete() {
-    if (!(await confirmPathAction(t, "delete", targetName))) return;
+    if (!(await confirmPathAction(t, "delete", displayName))) return;
     setLoading(true);
     try {
       const res = await fetch(`${base}/api/v1/paths/${path.path_id}`, {
@@ -120,7 +119,7 @@ export function PathOperationPanel({
   }
 
   async function handleRepair() {
-    if (!(await confirmPathAction(t, "repair", targetName, { durability: path.durability }))) return;
+    if (!(await confirmPathAction(t, "repair", displayName, { durability: path.durability }))) return;
     setLoading(true);
     try {
       const res = await fetch(`${base}/api/v1/paths/${path.path_id}`, {
@@ -144,7 +143,7 @@ export function PathOperationPanel({
   // Status changes affect 3D rendering, so request a Unity data reload.
   async function handleDemolish() {
     const isDemolishing = path.status === STATUS_DEMOLISHING;
-    if (!(await confirmPathAction(t, isDemolishing ? "cancelBulldoze" : "bulldoze", targetName))) return;
+    if (!(await confirmPathAction(t, isDemolishing ? "cancelBulldoze" : "bulldoze", displayName))) return;
     setLoading(true);
     try {
       const res = await fetch(`${base}/api/v1/paths/${path.path_id}/demolish`, {
@@ -166,7 +165,7 @@ export function PathOperationPanel({
   // Completion restores STATUS_ACTIVE and new durability. Because status changes affect 3D rendering,
   // request a Unity data reload and refetch the detail panel.
   async function handleReconstruct() {
-    if (!(await confirmPathAction(t, "rebuild", targetName))) return;
+    if (!(await confirmPathAction(t, "rebuild", displayName))) return;
     setLoading(true);
     try {
       const res = await fetch(

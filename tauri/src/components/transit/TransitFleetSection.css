@@ -25,8 +25,9 @@
   flex-direction: column;
   gap: 6px;
   padding: 10px;
-  background: var(--flat-sunken);
-  border-radius: 6px;
+  background: var(--ui-field-bg);
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-field-edge);
 }
 
 /* Train diagram. Scale long trains down proportionally to fit panel width. */
@@ -45,9 +46,9 @@
 .transit-fleet__note {
   margin: 0;
   font-size: 0.97rem;
-  color: #6b8299;
+  color: var(--flat-text-muted);
 }
 
 .transit-fleet__note--warn {
-  color: #f0c040;
+  color: var(--flat-warn);
 }

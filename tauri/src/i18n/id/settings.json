@@ -26,6 +26,12 @@
       "custom": "Kustom",
       "preview": "Ukuran saat ini"
     },
+    "uiTheme": {
+      "label": "Gaya jendela",
+      "description": "Tampilan jendela",
+      "console": "Konsol",
+      "signage": "Rambu"
+    },
     "monitor": {
       "label": "Monitor",
       "prev": "Monitor sebelumnya",

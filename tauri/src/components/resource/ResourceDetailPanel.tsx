@@ -266,7 +266,7 @@ export function ResourceDetailPanel({
 
       {/* ===== Remaining quantity history chart ===== */}
       <section className="resource-detail__chart">
-        <h3 className="resource-detail__chart-title">
+        <h3 className="agent-detail-section-title resource-detail__chart-title">
           {t("resource.amountTrend")}
         </h3>
         <TimeSeriesChart
@@ -283,7 +283,7 @@ export function ResourceDetailPanel({
 
       {/* ===== Extraction history chart ===== */}
       <section className="resource-detail__chart">
-        <h3 className="resource-detail__chart-title">
+        <h3 className="agent-detail-section-title resource-detail__chart-title">
           {t("resource.consumptionTrend")}
         </h3>
         <TimeSeriesChart

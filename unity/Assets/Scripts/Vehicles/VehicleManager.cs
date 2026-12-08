@@ -109,6 +109,12 @@ public partial class VehicleManager : MonoBehaviour
         public TrafficPopulationSeed seed;
     }
 
+    /// <summary>
+    /// Whether to run at all. With cars switched off in the graphics settings, run only for a ride or a followed citizen,
+    /// whose car is spawned on request; ambient cars stay absent (CommitRoads).
+    /// </summary>
+    private static bool Wanted => GraphicsConfig.Vehicles || DriveMode.IsOpen || CitizenFollow.IsFollowing;
+
     private void Awake()
     {
         if (pathManager == null) pathManager = FindAnyObjectByType<PathManager>();
@@ -148,7 +154,7 @@ public partial class VehicleManager : MonoBehaviour
         // Deactivate all bodies returned to the pool through the previous frame, including on early-return paths.
         ProcessPendingDeactivation();
         if (pathManager == null) return;
-        if (GameStateManager.Instance != null && !GameStateManager.Instance.IsGameStarted())
+        if (!Wanted || (GameStateManager.Instance != null && !GameStateManager.Instance.IsGameStarted()))
         {
             if (active.Count > 0 || roads.Count > 0 || roadWorker != null || accessWorker != null) ClearVehicles();
             return;
@@ -332,7 +338,7 @@ public partial class VehicleManager : MonoBehaviour
             if (type == Constants.VEHICLE_BUS || type == Constants.VEHICLE_TRAM) continue;
             long key = Key(road.data.path_id, type);
             float target = Traffic(road.data, type) / Mathf.Max(1, CityDataCache.ActiveHoursPerDay * 3600) * road.insideLength
-                / MeanSpeed(road.data.path_id,type) * Mathf.Clamp01(renderFraction);
+                / MeanSpeed(road.data.path_id,type) * (GraphicsConfig.Vehicles ? Mathf.Clamp01(renderFraction) : 0f);
             var bucket = new Bucket { road = road, type = type, target = target,
                 average = previous.TryGetValue(key, out var old) ? old.average : 0 };
             buckets.Add(bucket); bucketByKey.Add(key, bucket); total += target;

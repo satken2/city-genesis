@@ -26,6 +26,12 @@
       "custom": "Egyéni",
       "preview": "Jelenlegi méret"
     },
+    "uiTheme": {
+      "label": "Ablakstílus",
+      "description": "Az ablakok megjelenése",
+      "console": "Kezelőpult",
+      "signage": "Táblák"
+    },
     "monitor": {
       "label": "Kijelző",
       "prev": "Előző kijelző",

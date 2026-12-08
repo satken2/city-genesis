@@ -51,7 +51,7 @@ export function PathAttachDeckSection({ apiBaseUrl, hostPathId, choices, onClose
 
   return (
     <section className="path-topology-section">
-      <h3 className="path-topology-title">{t("path.action.attachDeck")}</h3>
+      <h3 className="agent-detail-section-title path-topology-title">{t("path.action.attachDeck")}</h3>
       <label className="pc-settings-row">
         <span className="pc-settings-label">{t("path_construction.attachedVariant")}</span>
         <select className="pc-select" value={variant} disabled={submitting}

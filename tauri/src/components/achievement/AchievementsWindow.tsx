@@ -1,18 +1,19 @@
 import { describeError } from "../../utils/errors";
 import { PLAY_MODE_SCENARIO } from "../../constants";
-import { useEffect, useState, type MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { usePlayMode } from "../../hooks/usePlayMode";
 import { ScenarioInfoSection } from "./ScenarioInfoSection";
-import type { Quest, QuestClauseState } from "../../types";
+import type { Quest, QuestClauseState, QuestStatus, ZoneResponse } from "../../types";
 import { ResponsiveContainer, ComposedChart, Bar, Line, CartesianGrid, ReferenceLine, XAxis, YAxis, Tooltip } from "recharts";
 import { resolveIntlLocale, resolveLocalizedText } from "../../utils/locale";
 import { formatQuestValue, questCompareLabel } from "../../utils/quest";
 import { requestConfirm } from "../../utils/confirmDialog";
 import { SatisfactionFace, getSatisfactionAppearance } from "../common/SatisfactionFace";
 import { Meter } from "../common/Meter";
+import { ZoneLink } from "../common/ZoneLink";
 import "./AchievementsWindow.css";
 import { useRemPx } from "../../hooks/useRemPx";
 import { useHintbarText } from "../../utils/hintbar";
@@ -28,6 +29,9 @@ type QuestsResponse = {
  * Used as the chart axis maximum for score per household, matching the cockpit.
  */
 const MAX_SCORE_PER_HOUSEHOLD = 2.0;
+
+/** 目標を状態ごとにまとめて出す順。進行中だけを中身つきのカードにし、ほかは1行にする。 */
+const QUEST_GROUPS: QuestStatus[] = ["active", "locked", "completed", "failed"];
 
 type CollapseEvent = {
   agent_id: number;
@@ -67,10 +71,6 @@ type ScoreResponse = {
   history: ScoreHistoryItem[];
 };
 
-function isCompleted(quest: Quest): boolean {
-  return quest.status === "completed";
-}
-
 export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const { t, i18n } = useTranslation();
   useHintbarText(t("hint.achievements"));
@@ -81,6 +81,7 @@ export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const scenarioMode = usePlayMode(apiBaseUrl) === PLAY_MODE_SCENARIO;
   const [quests, setQuests] = useState<Quest[]>([]);
   const [scoreData, setScoreData] = useState<ScoreResponse | null>(null);
+  const [zoneNames, setZoneNames] = useState<Record<number, string>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [deletingQuestId, setDeletingQuestId] = useState<number | null>(null);
@@ -116,6 +117,26 @@ export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     return () => controller.abort();
   }, [apiBaseUrl]);
 
+  // 焼失・倒壊の一覧は地区IDしか持たないので、載っている地区の名前だけを取りに行く。取れない地区(解体済みなど)はIDで出す。
+  useEffect(() => {
+    const zoneIds = [...new Set(scoreData?.latest.collapse_events.map((evt) => evt.zone_id) ?? [])];
+    if (zoneIds.length === 0) return;
+    const controller = new AbortController();
+    void Promise.allSettled(zoneIds.map((zoneId) =>
+      fetchApi<ZoneResponse>(buildApiUrl(apiBaseUrl, "/api/v1/zones/{id}", String(zoneId)), { signal: controller.signal })
+    )).then((results) => {
+      if (controller.signal.aborted) return;
+      const names: Record<number, string> = {};
+      results.forEach((result, index) => {
+        if (result.status === "fulfilled") {
+          names[zoneIds[index]] = result.value.zone.name || t("zone.titleWithId", { id: zoneIds[index] });
+        }
+      });
+      setZoneNames(names);
+    });
+    return () => controller.abort();
+  }, [apiBaseUrl, scoreData, t]);
+
   /** Open quest_edit in creation mode when the Add button is pressed. */
   async function handleOpenCreateQuest() {
     await invoke("open_registered_window", {
@@ -124,7 +145,7 @@ export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     });
   }
 
-  /** Open quest_edit in edit mode when a quest card is clicked (scenario mode only). */
+  /** Open quest_edit in edit mode when a quest is clicked (scenario mode only). */
   async function handleOpenEditQuest(questId: number) {
     if (!scenarioMode) return;
     await invoke("open_registered_window", {
@@ -133,7 +154,7 @@ export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     });
   }
 
-  /** Confirm and delete the quest when the card's Delete button is pressed. */
+  /** Confirm and delete the quest when its Delete button is pressed. */
   async function handleDeleteQuest(e: ReactMouseEvent, questId: number) {
     e.stopPropagation();
     if (deletingQuestId !== null) return;
@@ -173,14 +194,12 @@ export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     { key: "avgLeisure", hint: "leisureHint", value: latest.city_score_avg_leisure },
     { key: "avgEnv", hint: "envHint", value: latest.city_score_avg_env },
   ] : [];
-  const overallSatisfaction = getSatisfactionAppearance((latest?.city_score_per_household ?? 0) / MAX_SCORE_PER_HOUSEHOLD);
-  const order: Record<string, number> = { active: 0, locked: 1, completed: 2, failed: 3 };
-  const orderedQuests = [...quests].sort((a, b) => order[a.status] - order[b.status]);
+  const overall = getSatisfactionAppearance((latest?.city_score_per_household ?? 0) / MAX_SCORE_PER_HOUSEHOLD);
   // The breakdown shows values before penalties. Draw penalties downward and the final score as a line.
   const history = (scoreData?.history ?? []).map((item) => {
     const divisor = historyMode === "household" ? item.city_score_household_count : 1;
     return {
-      name: t("achievements.epochLabel", { epoch: item.epoch }),
+      epoch: item.epoch,
       qol: divisor > 0 ? item.city_score_qol / divisor : 0,
       penalty: divisor > 0 ? -item.city_score_collapse_penalty / divisor : 0,
       score: historyMode === "household" ? item.city_score_per_household : item.city_score,
@@ -189,204 +208,180 @@ export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
 
   const historyMinimum = Math.floor(Math.min(0, ...history.map((item) => item.penalty)) * 2) / 2;
 
+  /** シナリオ作成中は目標をクリック・Enter で編集画面に開く。 */
+  const editableProps = (questId: number) => scenarioMode ? {
+    role: "button",
+    tabIndex: 0,
+    onClick: () => void handleOpenEditQuest(questId),
+    onKeyDown: (event: ReactKeyboardEvent<HTMLDivElement>) => {
+      if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        void handleOpenEditQuest(questId);
+      }
+    },
+  } : {};
+
+  const deleteButton = (questId: number) => scenarioMode && (
+    <button
+      className="quest-delete-btn"
+      type="button"
+      disabled={deletingQuestId === questId}
+      onClick={(e) => void handleDeleteQuest(e, questId)}
+      title={t("achievements.deleteQuest")}
+      aria-label={t("achievements.deleteQuest")}
+    >
+      <QuestIcon kind="cross" />
+    </button>
+  );
+
+  function renderActiveQuest(quest: Quest) {
+    // Hide secret quests' names, descriptions, and conditions until completion (show them in scenario mode).
+    const masked = quest.hidden && !scenarioMode;
+    const progress = Math.max(0, Math.min(1, quest.progress ?? 0));
+    return (
+      <div key={quest.id} className={scenarioMode ? "quest-card quest-card--editable" : "quest-card"} {...editableProps(quest.id)}>
+        <div className="quest-card__head">
+          <span className="quest-card__name">{masked ? t("achievements.hiddenQuestName") : resolveLocalizedText(quest.name, i18n.language)}</span>
+          {!masked && <span className="quest-card__pct">{Math.round(progress * 100)}%</span>}
+          {deleteButton(quest.id)}
+        </div>
+        <p className="quest-card__desc">
+          {masked ? t("achievements.hiddenQuestDesc") : resolveLocalizedText(quest.description, i18n.language)}
+        </p>
+        {!masked && <>
+          <Meter value={progress} color="var(--flat-accent)" />
+          <div className="quest-card__foot">
+            <div className="quest-card__clauses">
+              {quest.clause_states.map((cs) => <ClauseRow key={cs.clause_key} clause={cs} />)}
+            </div>
+            <div className="quest-card__meta">
+              {quest.category && <span>{quest.category}</span>}
+              {quest.deadline_epoch !== null && <span>{t("achievements.deadlineEpoch", { epoch: quest.deadline_epoch })}</span>}
+              {quest.reward?.type === "grant_money" && <span>{t("achievements.rewardMoney", { amount: fmt(quest.reward.amount) })}</span>}
+            </div>
+          </div>
+        </>}
+      </div>
+    );
+  }
+
+  /** 未解放・達成済み・期限切れの目標は名前だけの1行にする。右端は達成したターンか、過ぎた期限。 */
+  function renderQuestLine(quest: Quest) {
+    const masked = quest.hidden && quest.status !== "completed" && !scenarioMode;
+    const end = quest.status === "completed" && quest.completed_epoch !== null
+      ? t("achievements.epochLabel", { epoch: quest.completed_epoch })
+      : quest.status === "failed" && quest.deadline_epoch !== null
+        ? t("achievements.deadlineEpoch", { epoch: quest.deadline_epoch })
+        : null;
+    return (
+      <div key={quest.id} className={`quest-line quest-line--${quest.status}${scenarioMode ? " quest-line--editable" : ""}`} {...editableProps(quest.id)}>
+        <QuestIcon kind={quest.status === "completed" ? "check" : quest.status === "failed" ? "cross" : "lock"} />
+        <span className="quest-line__name">{masked ? t("achievements.hiddenQuestName") : resolveLocalizedText(quest.name, i18n.language)}</span>
+        {end && <span className="quest-line__end">{end}</span>}
+        {deleteButton(quest.id)}
+      </div>
+    );
+  }
+
   return (
     <div className="achieve-dashboard">
-      <div className="achieve-dashboard__goals">
-        <h3 className="achieve-dashboard__section-title">
-          {t("achievements.title")}
-          <span className="achieve-dashboard__quest-count">
-            {t("achievements.completedCount", { completed: quests.filter(isCompleted).length, total: quests.length })}
-          </span>
+      <section className="achieve-dashboard__pane" aria-labelledby="quest-title">
+        <header className="achieve-dashboard__heading">
+          <h2 id="quest-title">{t("achievements.title")}</h2>
+          <span>{t("achievements.completedCount", { completed: quests.filter((q) => q.status === "completed").length, total: quests.length })}</span>
           {scenarioMode && (
-            <button
-              className="achieve-dashboard__add-quest-btn"
-              type="button"
-              onClick={() => void handleOpenCreateQuest()}
-            >
+            <button className="achieve-dashboard__add-quest-btn" type="button" onClick={() => void handleOpenCreateQuest()}>
               {t("achievements.addQuest")}
             </button>
           )}
-        </h3>
-
-        <p className="achieve-dashboard__hint">{t("achievements.goalsHint")}</p>
+        </header>
         <ScenarioInfoSection apiBaseUrl={apiBaseUrl} scenarioMode={scenarioMode} />
-        <div className="achieve-dashboard__quest-grid">
-          {quests.length === 0 ? (
-            <div className="achieve-dashboard__empty-quests">{t("achievements.noQuests")}</div>
-          ) : (
-            orderedQuests.map((quest) => {
-              const completed = isCompleted(quest);
-              const locked = quest.status === "locked";
-              const failed = quest.status === "failed";
-              // Hide secret quests' names, descriptions, and conditions until completion (show them in scenario mode).
-              const masked = quest.hidden && !completed && !scenarioMode;
-              const name = resolveLocalizedText(quest.name, i18n.language);
-              const progress = completed ? 1 : Math.max(0, Math.min(1, quest.progress ?? 0));
-              const barColor = completed ? "var(--flat-good)" : failed ? "var(--flat-danger)" : "var(--flat-accent)";
-              return (
-                <div
-                  key={quest.id}
-                  className={[
-                    "quest-grid-card",
-                    completed ? "quest-grid-card--completed" : "",
-                    locked ? "quest-grid-card--locked" : "",
-                    failed ? "quest-grid-card--failed" : "",
-                    scenarioMode ? "quest-grid-card--editable" : "",
-                  ].join(" ")}
-                  onClick={scenarioMode ? () => void handleOpenEditQuest(quest.id) : undefined}
-                  role={scenarioMode ? "button" : undefined}
-                  tabIndex={scenarioMode ? 0 : undefined}
-                  onKeyDown={scenarioMode ? (event) => {
-                    if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
-                      event.preventDefault();
-                      void handleOpenEditQuest(quest.id);
-                    }
-                  } : undefined}
-                >
-                  <div className="quest-grid-card__top">
-                    <span className="quest-grid-card__badge">
-                      {completed ? (
-                        <span className="quest-grid-card__check">&#10003;</span>
-                      ) : locked ? (
-                        <span className="quest-grid-card__lock">&#128274;</span>
-                      ) : failed ? (
-                        <span className="quest-grid-card__cross">&#10005;</span>
-                      ) : (
-                        <span className="quest-grid-card__circle" />
-                      )}
-                    </span>
-                    <span className="quest-grid-card__name" title={masked ? undefined : name}>
-                      {masked ? t("achievements.hiddenQuestName") : name}
-                    </span>
-                    {scenarioMode && (
-                      <button
-                        className="quest-grid-card__delete-btn"
-                        type="button"
-                        disabled={deletingQuestId === quest.id}
-                        onClick={(e) => void handleDeleteQuest(e, quest.id)}
-                        title={t("achievements.deleteQuest")}
-                      >
-                        &#10005;
-                      </button>
-                    )}
-                  </div>
+        {quests.length === 0 ? (
+          <p className="achieve-dashboard__empty">{t("achievements.noQuests")}</p>
+        ) : QUEST_GROUPS.map((status) => {
+          const group = quests.filter((quest) => quest.status === status);
+          if (group.length === 0) return null;
+          return (
+            <section key={status} className="quest-group">
+              <h3 className="agent-detail-section-title">{t(`achievements.status.${status}`)}</h3>
+              {status === "locked" && <p className="achieve-dashboard__note">{t("achievements.lockedNote")}</p>}
+              {group.map((quest) => status === "active" ? renderActiveQuest(quest) : renderQuestLine(quest))}
+            </section>
+          );
+        })}
+      </section>
 
-                  <span className="quest-grid-card__status">{t(`achievements.status.${quest.status}`)}</span>
-                  <p className="quest-grid-card__desc">
-                    {masked ? t("achievements.hiddenQuestDesc") : resolveLocalizedText(quest.description, i18n.language)}
-                  </p>
-
-                  {/* Metadata row: category, deadline, and reward */}
-                  {!masked && (quest.category || quest.deadline_epoch !== null || quest.reward) && (
-                    <div className="quest-grid-card__meta">
-                      {quest.category && (
-                        <span className="quest-grid-card__meta-chip">{quest.category}</span>
-                      )}
-                      {quest.deadline_epoch !== null && !completed && !failed && (
-                        <span className="quest-grid-card__meta-chip quest-grid-card__meta-chip--deadline">
-                          {t("achievements.deadlineEpoch", { epoch: quest.deadline_epoch })}
-                        </span>
-                      )}
-                      {quest.reward?.type === "grant_money" && (
-                        <span className="quest-grid-card__meta-chip quest-grid-card__meta-chip--reward">
-                          {t("achievements.rewardMoney", { amount: fmt(quest.reward.amount) })}
-                        </span>
-                      )}
-                    </div>
-                  )}
-
-                  {locked ? (
-                    <p className="quest-grid-card__locked-note">{t("achievements.lockedNote")}</p>
-                  ) : failed ? (
-                    <p className="quest-grid-card__failed-note">{t("achievements.failedNote")}</p>
-                  ) : !masked ? (
-                    <div className="quest-grid-card__progress-area">
-                      <div className="quest-grid-card__bar-track">
-                        <div
-                          className="quest-grid-card__bar-fill"
-                          style={{
-                            width: `${progress * 100}%`,
-                            backgroundColor: barColor,
-                          }}
-                        />
-                      </div>
-
-                      {/* Current and target values for each condition clause; omitted for secret quests */}
-                      {!masked &&
-                        quest.clause_states.map((cs) => (
-                          <ClauseRow key={cs.clause_key} clause={cs} />
-                        ))}
-
-                      <div className="quest-grid-card__values">
-                        <span className="quest-grid-card__pct">
-                          {t("achievements.progress")}: {Math.round(progress * 100)}%
-                        </span>
-                      </div>
-                    </div>
-                  ) : null}
-                </div>
-              );
-            })
-          )}
-        </div>
-      </div>
-      <section className="achieve-dashboard__score" aria-labelledby="resident-score-title">
-        <header className="achieve-dashboard__score-heading">
+      <section className="achieve-dashboard__pane" aria-labelledby="resident-score-title">
+        <header className="achieve-dashboard__heading">
           <h2 id="resident-score-title">{t("achievements.scoreTitle")}</h2>
           {hasHistory && latest && <span>{t("achievements.epochLabel", { epoch: latest.epoch })}</span>}
         </header>
-        <p className="achieve-dashboard__hint">{t("achievements.scoreHint")}</p>
-        {!hasHistory ? <p className="achieve-dashboard__empty">{t("achievements.noHistory")}</p> : latest && <>
+        {!hasHistory || !latest ? <p className="achieve-dashboard__empty">{t("achievements.noHistory")}</p> : <>
           <div className="resident-score-summary">
-            <div className="resident-score-main">
-              <span>{t("achievements.perHouseholdScore")}</span>
-              {hasHouseholds ? <div className="resident-score-gauge-row">
-                <div className="resident-score-gauge" role="meter"
-                  aria-label={t("achievements.perHouseholdScore")} aria-valuemin={0} aria-valuemax={2}
-                  aria-valuenow={latest.city_score_per_household}
-                  aria-valuetext={`${fmt(latest.city_score_per_household, 2)} / 2 ${t("achievements.points")}`}>
-                  <svg viewBox="0 0 160 90" aria-hidden="true">
-                    <path d="M 12 80 A 68 68 0 0 1 148 80" pathLength={100} className="resident-score-gauge__track" />
-                    <path d="M 12 80 A 68 68 0 0 1 148 80" pathLength={100}
-                      fill="none" stroke={overallSatisfaction.color} strokeWidth={16}
-                      strokeDasharray={`${overallSatisfaction.fraction * 100} 100`} />
-                  </svg>
-                  <div className="resident-score-gauge__value">
-                    <strong style={{ color: overallSatisfaction.color }}>{fmt(overallSatisfaction.fraction * 100, 0)}<small>%</small></strong>
-                    <span>{fmt(latest.city_score_per_household, 2)} / {fmt(MAX_SCORE_PER_HOUSEHOLD)} {t("achievements.points")}</span>
-                  </div>
+            {hasHouseholds ? (
+              <div className="resident-score-summary__main">
+                <SatisfactionFace value={overall.fraction} size={remPx(3.7)} />
+                <div>
+                  <strong className="resident-score-summary__value">{fmt(overall.fraction * 100, 0)}<small>%</small></strong>
+                  <span>{t(`satisfaction.${overall.key}`)}</span>
                 </div>
-                <SatisfactionFace value={overallSatisfaction.fraction} size={44} />
-              </div> : <div className="resident-score-unavailable">—</div>}
-              {!hasHouseholds && <p>{t("achievements.noHouseholds")}</p>}
-            </div>
-            <div className="resident-score-total">
-              <span>{t("achievements.currentScore")}</span>
-              <strong>{fmt(latest.city_score)} {t("achievements.points")}</strong>
-              <dl>
-                <div><dt>{t("achievements.qolScore")}</dt><dd>+{fmt(latest.city_score_qol)}</dd></div>
-                <div className="resident-score-penalty"><dt>{t("achievements.collapsePenalty")}</dt><dd>{latest.city_score_collapse_penalty > 0 ? "−" : ""}{fmt(latest.city_score_collapse_penalty)}</dd></div>
-              </dl>
-            </div>
+              </div>
+            ) : <p className="achieve-dashboard__note">{t("achievements.noHouseholds")}</p>}
+            <dl className="resident-score-summary__totals">
+              <dt>{t("achievements.qolScore")}</dt><dd>+{fmt(latest.city_score_qol)}</dd>
+              <dt>{t("achievements.collapsePenalty")}</dt>
+              <dd className={latest.city_score_collapse_penalty > 0 ? "resident-score-penalty" : undefined}>−{fmt(latest.city_score_collapse_penalty)}</dd>
+              <dt>{t("achievements.currentScore")}</dt><dd><strong>{fmt(latest.city_score)}</strong></dd>
+            </dl>
+            {hasHouseholds && (
+              <div className="resident-score-summary__meter" role="meter" aria-label={t("achievements.perHouseholdScore")}
+                aria-valuemin={0} aria-valuemax={MAX_SCORE_PER_HOUSEHOLD} aria-valuenow={latest.city_score_per_household}
+                aria-valuetext={`${fmt(latest.city_score_per_household, 2)} / ${fmt(MAX_SCORE_PER_HOUSEHOLD)} ${t("achievements.points")}`}>
+                <Meter value={overall.fraction} color={overall.color} />
+              </div>
+            )}
           </div>
+
+          {hasHouseholds && (
+            <section className="resident-satisfaction">
+              <h3 className="agent-detail-section-title">{t("achievements.satisfactionTitle")}</h3>
+              {satisfaction.map((item) => {
+                const appearance = getSatisfactionAppearance(item.value);
+                return (
+                  <div className="resident-satisfaction-row" key={item.key}>
+                    <div className="resident-satisfaction-row__label">
+                      {t(`achievements.${item.key}`)}<span>{t(`achievements.${item.hint}`)}</span>
+                    </div>
+                    <div role="meter" aria-label={t(`achievements.${item.key}`)} aria-valuemin={0} aria-valuemax={100} aria-valuenow={appearance.fraction * 100}>
+                      <Meter value={appearance.fraction} color={appearance.color} />
+                    </div>
+                    <strong>{fmt(appearance.fraction * 100, 0)}%</strong>
+                  </div>
+                );
+              })}
+            </section>
+          )}
+
           <section className="resident-score-history">
-            <h3>{t("achievements.scoreHistory")}</h3>
-            <div className="resident-score-modes" role="group" aria-label={t("achievements.scoreHistory")}>
-              {(["household", "total"] as const).map((mode) => <button key={mode} type="button" aria-pressed={historyMode === mode} onClick={() => setHistoryMode(mode)}>{t(mode === "household" ? "achievements.perHouseholdScore" : "achievements.currentScore")}</button>)}
-            </div>
-            <div className="resident-score-legend">
-              <span style={{ color: "var(--flat-accent)" }}>■ {t("achievements.qolScore")}</span>
-              <span style={{ color: "var(--flat-danger)" }}>■ {t("achievements.collapsePenalty")}</span>
-              <span>━ {t("achievements.finalScore")}</span>
+            <h3 className="agent-detail-section-title">{t("achievements.scoreHistory")}</h3>
+            <div className="resident-score-history__bar">
+              <div className="resident-score-modes" role="group" aria-label={t("achievements.scoreHistory")}>
+                {(["household", "total"] as const).map((mode) => <button key={mode} type="button" aria-pressed={historyMode === mode} onClick={() => setHistoryMode(mode)}>{t(mode === "household" ? "achievements.perHouseholdScore" : "achievements.currentScore")}</button>)}
+              </div>
+              <div className="resident-score-legend">
+                <span><i style={{ background: "#4ea1ff" }} />{t("achievements.qolScore")}</span>
+                <span><i style={{ background: "#ff9a9a" }} />{t("achievements.collapsePenalty")}</span>
+                <span><i className="resident-score-legend__line" />{t("achievements.finalScore")}</span>
+              </div>
             </div>
             <div className="resident-score-chart">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={history} stackOffset="sign" margin={{ top: 8, right: 12, bottom: 4, left: 0 }} accessibilityLayer>
                   <CartesianGrid vertical={false} stroke="#26374d" />
-                  <XAxis dataKey="name" tick={{ fill: "#a4bccc", fontSize: "1rem" }} minTickGap={32} tickLine={false} />
+                  <XAxis dataKey="epoch" tick={{ fill: "#a4bccc", fontSize: "1rem" }} minTickGap={24} tickLine={false} />
                   <YAxis domain={historyMode === "household" ? [historyMinimum, MAX_SCORE_PER_HOUSEHOLD] : ["auto", "auto"]} ticks={historyMode === "household" ? [-1, -0.5, 0, 0.5, 1, 1.5, 2].filter((value) => value >= historyMinimum) : undefined} tick={{ fill: "#a4bccc", fontSize: "1rem" }} tickFormatter={(value: number) => fmt(value)} width={remPx(4.63)} tickLine={false} />
                   <ReferenceLine y={0} stroke="#a4bccc" />
-                  <Tooltip content={({ active, payload, label }) => active && payload?.length ? <div className="resident-score-tooltip"><strong>{label}</strong>{payload.map((entry) => <div key={String(entry.dataKey)}>{entry.name}: {fmt(Number(entry.value), 2)} {t("achievements.points")}</div>)}</div> : null} />
+                  <Tooltip content={({ active, payload, label }) => active && payload?.length ? <div className="resident-score-tooltip"><strong>{t("achievements.epochLabel", { epoch: label })}</strong>{payload.map((entry) => <div key={String(entry.dataKey)}>{entry.name}: {fmt(Number(entry.value), 2)} {t("achievements.points")}</div>)}</div> : null} />
                   <Bar dataKey="qol" name={t("achievements.qolScore")} stackId="score" fill="#4ea1ff" maxBarSize={30} isAnimationActive={false} />
                   <Bar dataKey="penalty" name={t("achievements.collapsePenalty")} stackId="score" fill="#ff9a9a" maxBarSize={30} isAnimationActive={false} />
                   <Line dataKey="score" name={t("achievements.finalScore")} stroke="#e0e0e0" strokeWidth={2} dot={{ r: 2 }} isAnimationActive={false} />
@@ -394,67 +389,53 @@ export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
               </ResponsiveContainer>
             </div>
           </section>
-          <section className="resident-satisfaction">
-            <h3>{t("achievements.satisfactionTitle")}</h3>
-            {hasHouseholds ? satisfaction.map((item) => {
-              const appearance = getSatisfactionAppearance(item.value);
-              return <div className="resident-satisfaction-row" key={item.key}>
-                <div className="resident-satisfaction-row__body">
-                  <div className="resident-satisfaction-row__label"><span>{t(`achievements.${item.key}`)}</span><strong>{fmt(appearance.fraction * 100, 0)}%</strong></div>
-                  <div role="meter" aria-label={t(`achievements.${item.key}`)} aria-valuemin={0} aria-valuemax={100} aria-valuenow={appearance.fraction * 100}>
-                    <Meter value={appearance.fraction} color={appearance.color} />
-                  </div>
-                  <small>{t(`achievements.${item.hint}`)}</small>
-                </div>
-                <SatisfactionFace value={appearance.fraction} size={34} />
-              </div>;
-            }) : <p className="achieve-dashboard__hint">{t("achievements.noHouseholds")}</p>}
+
+          <section className="resident-disasters">
+            <h3 className="agent-detail-section-title">{t("achievements.disasterList")} ({latest.collapse_events.length})</h3>
+            {latest.collapse_events.length === 0 ? (
+              <p className="achieve-dashboard__note">{t("achievements.disasterNoData")}</p>
+            ) : (
+              <table className="resident-disasters__table">
+                <tbody>
+                  {latest.collapse_events.map((evt, idx) => (
+                    <tr key={idx}>
+                      <td>{evt.is_path ? t("achievements.disasterTypePath") : t("achievements.disasterTypeBuilding")}</td>
+                      <td>{evt.cause === "fire" ? t("achievements.disasterCauseFire") : t("achievements.disasterCauseAging")}</td>
+                      <td>
+                        {zoneNames[evt.zone_id] !== undefined
+                          ? <ZoneLink zoneId={evt.zone_id} zoneName={zoneNames[evt.zone_id]} />
+                          : `${t("achievements.disasterZone")}: ${evt.zone_id}`}
+                      </td>
+                      <td className={evt.death_count > 0 ? "resident-disasters__deaths" : undefined}>
+                        {evt.death_count}{t("achievements.disasterDeaths")}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
           </section>
-          <details className="resident-disasters">
-            <summary>{t("achievements.disasterList")} ({latest.collapse_events.length})</summary>
-            <div className="disaster-list">
-              {latest && latest.collapse_events.length > 0 ? (
-                latest.collapse_events.map((evt, idx) => (
-                  <div key={idx} className="disaster-card">
-                    <div className="disaster-card__header">
-                      <span className={`disaster-card__badge ${evt.is_path ? "disaster-card__badge--path" : "disaster-card__badge--building"}`}>
-                        {evt.is_path ? t("achievements.disasterTypePath") : t("achievements.disasterTypeBuilding")}
-                      </span>
-                      <span className="disaster-card__badge">
-                        {evt.cause === "fire"
-                          ? t("achievements.disasterCauseFire")
-                          : t("achievements.disasterCauseAging")}
-                      </span>
-                      <span className="disaster-card__id">#{evt.agent_id}</span>
-                    </div>
-                    <div className="disaster-card__details">
-                      <span className="disaster-card__zone">{t("achievements.disasterZone")}: {evt.zone_id}</span>
-                      {evt.death_count > 0 && (
-                        <span className="disaster-card__deaths">{evt.death_count}{t("achievements.disasterDeaths")}</span>
-                      )}
-                      {evt.death_count === 0 && (
-                        <span className="disaster-card__deaths disaster-card__deaths--zero">0{t("achievements.disasterDeaths")}</span>
-                      )}
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <div className="disaster-list__empty">{t("achievements.disasterNoData")}</div>
-              )}
-            </div>
-          </details>
         </>}
       </section>
-
     </div>
+  );
+}
+
+/** 目標の状態の印。字の色に合わせた線で描き、色は親の CSS が決める。 */
+function QuestIcon({ kind }: { kind: "check" | "cross" | "lock" }) {
+  return (
+    <svg className={`quest-icon quest-icon--${kind}`} viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth={kind === "lock" ? 1.6 : 2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {kind === "check" && <path d="M2 7.5l3.4 3.4L12 3.6" />}
+      {kind === "cross" && <path d="M3 3l8 8M11 3l-8 8" />}
+      {kind === "lock" && <><rect x="2.5" y="6.2" width="9" height="6.3" /><path d="M4.5 6V4.2a2.5 2.5 0 0 1 5 0V6" /></>}
+    </svg>
   );
 }
 
 /**
  * Display row for one quest condition clause.
- * Alongside "current value, operator, target value", show a small label for the temporal mode (delta /
- * moving_avg / streak, etc.).
- * For streak, display "n / window consecutive epochs".
+ * Show "current value" and "operator + target value", followed by a small label for the temporal mode
+ * (delta / moving_avg / streak, etc.). For streak, display "n / window consecutive epochs".
  */
 function ClauseRow({ clause }: { clause: QuestClauseState }) {
   const { t, i18n } = useTranslation();
@@ -462,19 +443,14 @@ function ClauseRow({ clause }: { clause: QuestClauseState }) {
   const modeLabel =
     clause.mode !== "value" ? t(`achievements.mode.${clause.mode}`, { window: clause.window }) : null;
   return (
-    <div className="quest-grid-card__clause">
-      <span className="quest-grid-card__current">{formatQuestValue(clause.current, locale)}</span>
-      <span className="quest-grid-card__operator">{questCompareLabel(clause.compare)}</span>
-      <span className="quest-grid-card__target">{formatQuestValue(clause.target, locale)}</span>
+    <div className="quest-card__clause">
+      <span>{t("achievements.questCurrent")} <b>{formatQuestValue(clause.current, locale)}</b></span>
+      <span>{t("achievements.questTarget")} <b>{questCompareLabel(clause.compare)} {formatQuestValue(clause.target, locale)}</b></span>
       {clause.mode === "streak" && (
-        <span className="quest-grid-card__streak">
-          {t("achievements.streakProgress", { current: clause.streak ?? 0, window: clause.window })}
-        </span>
+        <span>{t("achievements.streakProgress", { current: clause.streak ?? 0, window: clause.window })}</span>
       )}
-      {modeLabel && clause.mode !== "streak" && (
-        <span className="quest-grid-card__mode">{modeLabel}</span>
-      )}
-      {clause.satisfied === true && <span className="quest-grid-card__clause-ok">&#10003;</span>}
+      {modeLabel && clause.mode !== "streak" && <span>{modeLabel}</span>}
+      {clause.satisfied === true && <QuestIcon kind="check" />}
     </div>
   );
 }

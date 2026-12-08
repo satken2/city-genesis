@@ -1,0 +1,26 @@
+# Y. Visual effects and building animations
+
+Everything that moves in Unity (building animations, cars, pedestrians, aircraft and ships) and every fine model is a visual effect. The core decides the city's state when it runs an epoch, and Unity draws what it receives. Unity never sends what it drew (positions of cars and people, animation states, render LOD) to the core; it sends only the player's operations.
+
+## Keeping rendering light
+
+Visual effects take no part in the city's results, so the city develops the same way however many of them are reduced or switched off. To let the game run on weak PCs, effects and detailed rendering can be switched off in the player's graphics settings (`GraphicsConfig`). Rendering features such as shadows, Close models, detailed models, building animations, cars, and pedestrians each have their own switch.
+
+A new effect either follows one of the existing settings or adds one. Operations such as selecting and building must work the same with effects switched off. What the player asked to see (the car being ridden, the citizen being followed) is drawn even when its setting is off.
+
+## Building animations
+
+Animations are attached to buildings drawn in detail (render LOD Normal or Close; [LOD](E_lod.md)). Far buildings do not move.
+
+| Kind | Where it moves |
+| --- | --- |
+| Motion seen from a distance | While the building is drawn in detail |
+| Motion of small things | While what moves is large enough on screen |
+
+For small things such as people and site vehicles, each animation fixes the size of what moves, and screen size decides whether it moves, as with the render LOD of buildings and roads. Larger things move from farther away, and pulling the camera back stops them. The range is not matched to the range where pedestrians are drawn. Close models are expensive to assemble and limited to a few in front of the camera, so the range of an animation does not follow the Close model.
+
+Motion that happens only now and then is drawn once per epoch from the building ID to decide whether it happens during that epoch. The result depends only on the epoch number and the building, so it survives render LOD switches, regeneration and reloading a save, and needs no saving. The chance may follow values from the core.
+
+Only parts on screen advance. Motion whose pose follows from the time takes the pose of that time when it comes on screen. The parts and places that move are given by markers inside the models or by the layout code ([building meshes](F_building-meshes.md)).
+
+The entry points are `BuildingAnimation` (base of one kind of motion) and `BuildingAnimations` (the list of kinds and their attachment to buildings).

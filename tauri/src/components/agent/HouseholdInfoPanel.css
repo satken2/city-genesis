@@ -26,13 +26,12 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: 12px;
+  padding-top: 4px;
   margin-top: 4px;
 }
 
 .household-members-label {
-  color: #93a9c0;
+  color: var(--flat-text-label);
   font-weight: 600;
   font-size: 1rem;
 }

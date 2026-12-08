@@ -9,12 +9,13 @@ import { useHintbarText } from "../../utils/hintbar";
 import { showNotification } from "../../utils/notification";
 import { resolveLedgerIcon } from "../../utils/ledgerIcon";
 import { STATUS_ACTIVE, STATUS_CONSTRUCTING } from "../../constants";
-import type { BudgetCategoryEntry } from "../../types";
+import type { BudgetCategoryEntry, MasterData } from "../../types";
 import { formatEpochDateRange } from "../../utils/date";
 import { resolveIntlLocale } from "../../utils/locale";
 import { Money } from "../common/Money";
 import { formatCompactAmount } from "../../utils/money";
 import { hasRoad, roadDisplayName } from "../road/roadApi";
+import { pathTitleWithId } from "../../utils/pathTitle";
 import { FlatTabs } from "../common/FlatTabs";
 import { useAutoSave } from "../../hooks/useAutoSave";
 import { BudgetOverlay } from "./BudgetOverlay";
@@ -56,6 +57,7 @@ type BudgetAgent = {
   count?: number;
   agent_id?: number;
   path_id?: number;
+  path_type?: number;
   parcel_id?: number;
   /** Social security benefit-type row (no actual entity). welfare_kind corresponds to i18n keys budget.welfare.*. */
   welfare_id?: number;
@@ -80,33 +82,28 @@ type BudgetAgent = {
 /**
  * Row display name. Benefit-type rows have no entity, so resolve through i18n (budget.welfare.*),
  * falling back to the backend name. For paths with an empty section name, supply "Road name (Section #id)"
- * if assigned to a road, otherwise "Path #id", matching the path detail header.
+ * if assigned to a road, otherwise the path type and ID, matching the path detail header.
  */
-function rowDisplayName(
-  a: BudgetAgent,
-  t: TFunction,
-  pathVariantName: (variant: number) => string | undefined,
-  agentVariantName: (variant: number) => string | undefined,
-): string {
+function rowDisplayName(a: BudgetAgent, t: TFunction, masterData: MasterData | null): string {
   if (a.kind === "welfare" && a.welfare_kind) {
     return t(`budget.welfare.${a.welfare_kind}`, { defaultValue: a.name });
   }
   if (a.kind === "upkeep" && a.variant != null) {
     return t("budget.upkeepRow", {
-      name: pathVariantName(a.variant) ?? `#${a.variant}`,
+      name: masterData?.paths[a.variant]?.display_name ?? `#${a.variant}`,
       km: ((a.length ?? 0) / 1000).toFixed(1),
     });
   }
   if (a.kind === "building_upkeep" && a.variant != null) {
     return t("budget.buildingUpkeepRow", {
-      name: agentVariantName(a.variant) ?? `#${a.variant}`,
+      name: masterData?.agents[a.variant]?.display_name ?? `#${a.variant}`,
       n: a.count ?? 0,
     });
   }
-  if (a.kind === "path" && a.name === "") {
+  if (a.kind === "path" && a.path_id != null && a.name === "") {
     return hasRoad(a.road_id)
       ? t("path.titleInRoad", { road: roadDisplayName(a.road_name, a.road_id, t), id: a.path_id })
-      : t("path.titleWithId", { id: a.path_id });
+      : pathTitleWithId(masterData, a.path_type, a.path_id, t);
   }
   return a.name;
 }
@@ -710,12 +707,7 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
       .map((agent) => ({
         ...agent,
         rowKeyStr: rowKey(agent),
-        name: rowDisplayName(
-          agent,
-          t,
-          (variant) => masterData?.paths[variant]?.display_name,
-          (variant) => masterData?.agents[variant]?.display_name,
-        ),
+        name: rowDisplayName(agent, t, masterData),
         // Required amount per facility. This row total (agentsTotal.projected) always equals the category's
         // required amount (baseAmounts[catId]) because both use the same projected_expense values.
         projected_preview: agent.projected_expense,
@@ -906,7 +898,7 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
           <div className="budget-window__charts-row">
             {/* Top left: tax revenue trends by category (past epoch actuals). Lines for total plus five taxes. */}
             <div className="budget-window__chart-section">
-              <h3 className="budget-window__section-title">
+              <h3 className="agent-detail-section-title budget-window__section-title">
                 {t("tax.revenueHistoryTitle", { defaultValue: "税収推移(カテゴリ別)" })}
               </h3>
               <div className="budget-window__chart">
@@ -972,7 +964,7 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
  * a dashed line extrapolates the recent trend.
  */}
             <div className="budget-window__chart-section">
-              <h3 className="budget-window__section-title">
+              <h3 className="agent-detail-section-title budget-window__section-title">
                 {t("budget.reservesTrendTitle", { defaultValue: "現金推移" })}
               </h3>
               <div className="budget-window__chart">
@@ -1036,7 +1028,7 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
 
           {/* 資金不足による圧縮前の希望支出額は、比較用の薄い横棒で示す。 */}
           <div className="budget-window__balance-section">
-            <h3 className="budget-window__section-title">
+            <h3 className="agent-detail-section-title budget-window__section-title">
               {t("budget.balanceTitle", { defaultValue: "収支バランス" })}
             </h3>
             {/* Balance summary: income minus spending. A negative value draws down cash. */}

@@ -11,7 +11,6 @@
     "connections": {
       "from": "From",
       "to": "To",
-      "road": "{{type}} #{{id}}",
       "none": "No connected road pairs.",
       "direction": {
         "n": "North",

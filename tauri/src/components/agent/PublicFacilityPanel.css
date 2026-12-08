@@ -1,4 +1,7 @@
-/* Public/publicly operated facility control panel. Match NewGameWindow's fieldset/legend frame. */
+/*
+ * Public/publicly operated facility control panel. A plate with the shared heading (App.css agent-detail-section-title)
+ * on top. The legend is floated so it leaves the fieldset border and lays out as the first item of the flex column.
+ */
 
 .pf-panel {
   display: flex;
@@ -7,28 +10,21 @@
   min-width: 0;
   margin: 4px 0 0;
   padding: 8px 12px 10px;
-  border: 1px solid color-mix(in srgb, var(--flat-text-muted) 45%, transparent);
-  border-radius: 0;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
 }
 
 .pf-panel__title {
-  padding-inline: 6px;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--flat-text);
+  font-size: 1rem;
+  float: inline-start;
+  margin: 0;
 }
 
-/*
- * Operation button row inside the card. Reuse .operation-panel / .operation-btn styles
- * from AgentOperationPanel.css. Reduce vertical spacing inside the card and remove button
- * borders so they do not visually double up with the outer rectangular frame.
- */
+/* Operation button row inside the card. Reuse .operation-panel / .operation-btn styles from AgentOperationPanel.css. */
 .pf-panel .operation-panel {
   padding: 0;
-}
-
-.pf-panel .operation-btn {
-  border: none;
 }
 
 /*
@@ -40,6 +36,8 @@
   margin-inline-start: auto;
   gap: 4px;
   padding: 4px 8px;
+  background: var(--ui-well-bg);
+  box-shadow: var(--ui-well-edge);
 }
 
 .pf-panel .operation-btn--util svg {
@@ -49,13 +47,19 @@
 }
 
 .pf-panel .operation-btn--util[aria-expanded="true"] {
-  background: rgba(78, 161, 255, 0.18);
+  background: var(--ui-key-on-bg);
+  box-shadow: var(--ui-key-edge);
+  color: var(--ui-key-on-fg);
+}
+
+.pf-panel .operation-btn--util[aria-expanded="true"] .operation-btn__util-value {
+  color: inherit;
 }
 
 .operation-btn__util-value {
   font-size: 1rem;
   font-weight: bold;
-  color: #4ea1ff;
+  color: var(--ui-figure-fg);
   line-height: 1;
 }
 

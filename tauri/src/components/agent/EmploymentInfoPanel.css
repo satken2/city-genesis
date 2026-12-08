@@ -5,21 +5,22 @@
 }
 
 .employment-chart-card {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 8px;
+  background: var(--ui-plate-bg);
+  border: none;
+  border-radius: var(--ui-radius);
   padding: 8px 12px;
   width: 100%;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
+  box-shadow: var(--ui-plate-edge);
 }
 
 .employment-chart-title {
   font-size: 1.06rem;
   font-weight: 600;
-  color: #9db0c5;
+  color: var(--flat-text-label);
   margin-bottom: 6px;
   text-align: center;
 }
@@ -48,16 +49,15 @@
 .employment-legend-bullet {
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: 2px;
   display: inline-block;
 }
 
 .employment-legend-label {
-  color: #9db0c5;
+  color: var(--flat-text-label);
 }
 
 .employment-info-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding-top: 10px;
   display: flex;
   flex-direction: column;
@@ -65,7 +65,7 @@
 }
 
 .employment-info-bottom-title {
-  color: #93a9c0;
+  color: var(--flat-text-label);
   font-weight: 600;
   font-size: 1.11rem;
   margin-bottom: 4px;

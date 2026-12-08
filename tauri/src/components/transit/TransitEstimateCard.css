@@ -2,9 +2,8 @@
  * ==========================================================================
  * TransitEstimateCard.css - Line profitability estimate card.
  * Used in both creation panels (bc-*) and line detail settings (agent-detail-*), so the card itself
- * has no background and uses only App.css --flat-* colors. Only the conclusion row (estimated
- * balance) has a surface; a solid left block and number color indicate surplus/deficit,
- * matching operating result tiles.
+ * has no background. Only the conclusion row (estimated balance) is a plate (App.css UI theme role
+ * tokens); the number color indicates surplus/deficit, matching operating result tiles.
  * ==========================================================================
  */
 
@@ -31,7 +30,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 4px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: var(--ui-rule);
 }
 
 .transit-estimate__row:last-child {
@@ -58,25 +57,19 @@
   margin: 3px 0;
   padding: 6px 10px;
   border-bottom: none;
-  border-radius: 4px;
-  background: var(--flat-raised);
-  box-shadow: var(--flat-shadow-sm);
+  border-radius: var(--ui-radius);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
 }
 
 .transit-estimate__row--total .transit-estimate__main {
   font-size: 1.28rem;
 }
 
-.transit-estimate__row--positive {
-  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--flat-good), var(--flat-shadow-sm);
-}
 .transit-estimate__row--positive .transit-estimate__main {
   color: var(--flat-good);
 }
 
-.transit-estimate__row--negative {
-  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--flat-danger), var(--flat-shadow-sm);
-}
 .transit-estimate__row--negative .transit-estimate__main {
   color: var(--flat-danger);
 }
@@ -85,11 +78,12 @@
 .transit-estimate__warning {
   margin: 0;
   padding: 6px 8px;
-  border-radius: 4px;
+  border-radius: var(--ui-radius);
   font-size: 1rem;
   line-height: 1.4;
-  color: var(--flat-warn);
-  background: var(--flat-warn-surface);
+  color: var(--ui-warn-fg);
+  background: var(--ui-warn-bg);
+  box-shadow: var(--ui-warn-edge);
 }
 
 .transit-estimate__muted {

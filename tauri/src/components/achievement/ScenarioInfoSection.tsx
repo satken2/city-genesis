@@ -1,5 +1,5 @@
 /**
- * Scenario information section (band at the top of the achievements window)
+ * Scenario information section (top of the goals column in the achievements window)
  *
  * Displays the scenario title, description, and completion conditions.
  * These are multilingual introductions written by the scenario author and do not affect the simulation.
@@ -82,7 +82,7 @@ export function ScenarioInfoSection({ apiBaseUrl, scenarioMode }: ScenarioInfoSe
 
   return (
     <div className="scenario-info">
-      <h3 className="scenario-info__title">{t("achievements.scenarioSection")}</h3>
+      <h3 className="agent-detail-section-title">{t("achievements.scenarioSection")}</h3>
       {scenarioMode && <p className="scenario-info__read-text scenario-info__hint">{t("achievements.scenarioEditHint")}</p>}
       <div className="scenario-info__read">
         {imagePreview && (

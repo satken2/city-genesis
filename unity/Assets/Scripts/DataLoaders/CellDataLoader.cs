@@ -590,7 +590,8 @@ public class CellDataLoader : MonoBehaviour
         RopewayNetworkStore.Instance?.RequestRefresh();
         TransitDataStore.Instance?.Refresh();
         StartCoroutine(CityInsignia.Refresh());
-        BuildingMotion.RefreshAll();
+        StartCoroutine(CityInfoStore.RefreshEpoch());
+        BuildingAnimation.RefreshAll();
         InstancedPartMember.RefreshRates();
         if (currentCenterCell.x != int.MinValue && currentCenterCell.y != int.MinValue)
         {

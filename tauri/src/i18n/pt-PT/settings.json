@@ -26,6 +26,12 @@
       "custom": "Personalizado",
       "preview": "Tamanho atual"
     },
+    "uiTheme": {
+      "label": "Estilo das janelas",
+      "description": "Aspeto das janelas",
+      "console": "Consola",
+      "signage": "Sinalética"
+    },
     "monitor": {
       "label": "Monitor",
       "prev": "Monitor anterior",

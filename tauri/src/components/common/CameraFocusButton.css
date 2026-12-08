@@ -7,19 +7,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 5px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #f6fbff;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
   cursor: pointer;
+  box-shadow: var(--ui-key-edge);
 }
 
 .camera-focus-btn:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--ui-key-hover);
 }
 
 .camera-focus-btn:active {
-  background: rgba(255, 255, 255, 0.24);
+  background: var(--ui-key-hover);
 }
 
 .camera-focus-btn svg {

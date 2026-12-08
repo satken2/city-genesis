@@ -9,15 +9,15 @@
   margin-block-start: 10px;
   margin-block-end: 4px;
   padding: 10px 14px;
-  background: rgba(255, 159, 26, 0.08);
-  border: 1px solid rgba(255, 159, 26, 0.3);
-  border-radius: 6px;
+  background: var(--ui-warn-bg);
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-warn-edge);
 }
 
 .path-rebuild-banner__title {
   font-size: 1rem;
   font-weight: 600;
-  color: #ffb03a;
+  color: var(--ui-warn-fg);
   text-align: start;
 }
 
@@ -30,21 +30,27 @@
 .path-rebuild-banner__track {
   flex: 1;
   height: 0.65rem;
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
+  background: var(--ui-meter-bg);
+  border-radius: var(--ui-well-radius);
   overflow: hidden;
+  box-shadow: var(--ui-meter-edge);
+  padding: var(--ui-meter-pad);
+  box-sizing: border-box;
 }
 
 .path-rebuild-banner__fill {
   height: 100%;
   background: #ff9f1a;
   transition: width 0.2s ease;
+  border-radius: 0;
+  -webkit-mask-image: var(--ui-meter-mask);
+  mask-image: var(--ui-meter-mask);
 }
 
 .path-rebuild-banner__pct {
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
-  color: #e6eef7;
+  color: var(--ui-warn-fg);
   min-width: 3rem;
   text-align: end;
 }
@@ -58,17 +64,17 @@
   padding: 5px 12px;
   font-size: 1rem;
   font-weight: 600;
-  color: #ffd5d5;
-  background: rgba(239, 68, 68, 0.18);
-  border: 1px solid rgba(239, 68, 68, 0.45);
-  border-radius: 4px;
+  color: var(--ui-key-danger-fg);
+  background: var(--ui-key-danger-bg);
+  border: none;
+  border-radius: var(--ui-radius);
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background 0.15s;
+  box-shadow: var(--ui-key-edge);
 }
 
 .path-rebuild-banner__cancel-btn:hover:not(:disabled) {
-  background: rgba(239, 68, 68, 0.3);
-  border-color: rgba(239, 68, 68, 0.7);
+  background: var(--ui-key-danger-hover);
 }
 
 .path-rebuild-banner__cancel-btn:disabled {
@@ -78,6 +84,10 @@
 
 .path-rebuild-banner__error {
   font-size: 1rem;
-  color: #ff7171;
+  color: var(--ui-danger-fg);
   text-align: start;
+  padding: 4px 8px;
+  border-radius: var(--ui-radius);
+  background: var(--ui-danger-bg);
+  box-shadow: var(--ui-danger-edge);
 }

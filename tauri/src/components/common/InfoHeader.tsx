@@ -5,7 +5,7 @@
  * Shared by agent, parcel, district, path, and resource detail panels.
  *
  * CONSTRUCTING status shows a progress bar from constructionProgress (0-100).
- * Other statuses show solid-color badges based on STATUS_STYLE_MAP.
+ * Other statuses show the shared status display (App.css .ui-status) in the STATUS_STYLE_MAP colors.
  *
  * iconLabel adds a rounded frame around the icon and a black label below it (e.g. public facility).
  * The frame is yellow by default; iconFrameColor customizes its color by use case.
@@ -18,6 +18,7 @@
  * to the target. Omit it for targets without a viewable position.
  */
 
+import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { STATUS_STYLE_MAP } from "../../local-constants";
 import { CameraFocusButton } from "./CameraFocusButton";
@@ -98,15 +99,15 @@ export function InfoHeader({
               className={
                 style.showProgress
                   ? "info-header-status info-header-status--progress"
-                  : "info-header-status"
+                  : "info-header-status ui-status"
               }
-              style={{ backgroundColor: style.bg, color: style.text }}
+              style={{ "--status-color": style.bg, "--status-text": style.text } as CSSProperties}
             >
               {style.showProgress ? (
                 <div className="info-header-progress-bar">
                   <div
                     className="info-header-progress-fill"
-                    style={{ width: `${progress}%`, backgroundColor: style.bg }}
+                    style={{ width: `${progress}%` }}
                   />
                   <span className="info-header-progress-label">
                     {statusLabel} {progress.toFixed(0)}%

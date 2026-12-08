@@ -2,7 +2,7 @@
  * ==========================================================================
  * TransitManagementWindow.css - Public transport window (line list).
  *
- * Draw directly on the popup base (.popup-shell gradient). No root background, border,
+ * Draw directly on the popup base (.popup-shell). No root background, border,
  * rounded corners, or shadow, which would look like another floating card inside the window.
  * Left = vertical type tabs and creation button; right = line table.
  * Button surfaces use App.css --flat-* tokens.
@@ -321,12 +321,11 @@
   flex-shrink: 0;
 }
 
-/* ---- Operation status badges (list shows suspended only; detail status uses both) ---- */
+/* ---- Operation status badges (list shows suspended only; detail status uses both). Drawn by App.css .ui-status ---- */
 .transit-badge {
-  display: inline-block;
   width: fit-content;
   padding: 1px 6px;
-  border-radius: 4px;
+  border-radius: var(--ui-well-radius);
   font-size: 0.92rem;
   font-weight: 600;
   line-height: 1.5;
@@ -334,11 +333,11 @@
 }
 
 .transit-badge--running {
-  background: rgba(34, 197, 94, 0.2);
-  color: #4ade80;
+  --status-color: #4ade80;
+  --status-text: #ffffff;
 }
 
 .transit-badge--suspended {
-  background: var(--flat-warn-surface);
-  color: var(--flat-warn);
+  --status-color: var(--flat-warn);
+  --status-text: #1a1a1a;
 }

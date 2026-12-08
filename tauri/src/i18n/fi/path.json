@@ -1,6 +1,6 @@
 {
   "path": {
-    "titleWithId": "Väylä #{{id}}",
+    "titleWithId": "{{type}} #{{id}}",
     "titleInRoad": "{{road}} (osuus #{{id}})",
     "road": {
       "label": "Tie",

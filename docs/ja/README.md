@@ -85,6 +85,7 @@
 - [環境演出の乗り物](geometries/V_環境演出の乗り物.md)
 - [歩行者の描画](geometries/W_歩行者の描画.md)
 - [アセットパック](geometries/X_アセットパック.md)
+- [演出の原則と建物の動き](geometries/Y_演出の原則と建物の動き.md)
 
 ### 開発への参加
 

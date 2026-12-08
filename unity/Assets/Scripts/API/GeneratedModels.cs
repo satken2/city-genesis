@@ -617,6 +617,8 @@ namespace GeneratedModels
         public int front_path_id;
         /// <summary>Name of the frontage street identified by front_path_id.</summary>
         public string front_path_name;
+        /// <summary>Path type (PATH_*) of the frontage street identified by front_path_id.</summary>
+        public int? front_path_type;
         /// <summary>Side of the frontage street where the parcel lies (PATH_SIDE_LEFT or PATH_SIDE_RIGHT, or -1 for no frontage). The parcel belongs to the district on that side.</summary>
         public int front_path_side;
         /// <summary>Effective distance in meters from the parcel edge to the edge of its frontage street (0 when adjacent).</summary>

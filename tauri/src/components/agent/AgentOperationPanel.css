@@ -8,22 +8,23 @@
   width: 32px;
   height: 32px;
   padding: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #f6fbff;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: var(--ui-key-edge);
 }
 
 .operation-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--ui-key-hover);
 }
 
 .operation-btn:active:not(:disabled) {
-  background: rgba(255, 255, 255, 0.24);
+  background: var(--ui-key-hover);
 }
 
 .operation-btn:disabled {
@@ -38,8 +39,7 @@
 }
 
 .operation-btn.operation-btn--active {
-  background: rgba(255, 150, 40, 0.24);
-  border-color: rgba(255, 170, 80, 0.6);
+  background: var(--ui-key-on-bg);
 }
 
 
@@ -51,15 +51,14 @@
 
 /* Buttons for irreversible operations. Use red tones to reduce accidental actions. */
 .operation-btn.operation-btn--danger {
-  background: rgba(220, 60, 50, 0.22);
-  border-color: rgba(255, 110, 90, 0.55);
-  color: #ffd9d3;
+  background: var(--ui-key-danger-bg);
+  color: var(--ui-key-danger-fg);
 }
 
 .operation-btn.operation-btn--danger:hover:not(:disabled) {
-  background: rgba(220, 60, 50, 0.38);
+  background: var(--ui-key-danger-hover);
 }
 
 .operation-btn.operation-btn--danger:active:not(:disabled) {
-  background: rgba(220, 60, 50, 0.5);
+  background: var(--ui-key-danger-hover);
 }

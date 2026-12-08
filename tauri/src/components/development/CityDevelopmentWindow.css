@@ -2,8 +2,8 @@
   display: grid;
   grid-template-columns: min(22rem, 45%) minmax(0, 1fr);
   height: 100%;
-  background: var(--flat-sunken);
   color: var(--flat-text-body);
+  background: var(--ui-window-bg);
 }
 
 .city-development__sidebar {
@@ -11,13 +11,10 @@
   flex-direction: column;
   align-items: stretch;
   min-height: 0;
-  background: var(--flat-surface);
-  border-inline-end: 1px solid var(--flat-raised-hover);
 }
 
 .city-development__tabs .flat-tabs {
   padding: 0.6rem 0.75rem 0;
-  border-bottom: 1px solid var(--flat-raised-hover);
 }
 
 .city-development__tabs .flat-tabs .flat-tab {
@@ -60,10 +57,11 @@
 .city-development__field > input[type="number"] {
   min-width: 0;
   padding: 0.35rem 0.5rem;
-  border: 1px solid var(--flat-raised-hover);
-  border-radius: 4px;
-  background: var(--flat-sunken);
-  color: var(--flat-text-body);
+  border: none;
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+  box-shadow: var(--ui-well-edge);
 }
 
 .city-development__field > input[type="number"] {
@@ -71,8 +69,15 @@
   max-width: 100%;
 }
 
+.city-development__field > select:focus,
+.city-development__field > input:focus {
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
+}
+
 .city-development__field > input[aria-invalid="true"] {
-  border-color: var(--flat-danger);
+  outline: 1px solid var(--flat-danger);
+  outline-offset: -1px;
 }
 
 .city-development__variants {
@@ -121,6 +126,15 @@
 
 .city-development__actions button {
   padding: 0.35rem 0.7rem;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
+}
+
+.city-development__actions button:hover:not(:disabled) {
+  background: var(--ui-key-hover);
 }
 
 .city-development__actions button:disabled {
@@ -129,11 +143,12 @@
 }
 
 .city-development__actions .city-development__primary {
-  background: var(--flat-selected);
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
 }
 
 .city-development__actions .city-development__primary:hover:not(:disabled) {
-  background: var(--flat-selected-hover);
+  background: var(--ui-key-on-hover);
 }
 
 .city-development__map {
@@ -147,8 +162,9 @@
   position: absolute;
   inset: auto 0.6rem 0.6rem;
   padding: 0.4rem 0.65rem;
-  border-radius: 4px;
-  background: var(--flat-sunken);
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-pop-bg);
   color: var(--flat-text-body);
   pointer-events: none;
+  box-shadow: var(--ui-pop-edge);
 }

@@ -1,6 +1,6 @@
 {
   "path": {
-    "titleWithId": "Nyomvonal #{{id}}",
+    "titleWithId": "{{type}} #{{id}}",
     "titleInRoad": "{{road}} (szakasz #{{id}})",
     "road": {
       "label": "Út",

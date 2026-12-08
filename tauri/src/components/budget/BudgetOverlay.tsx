@@ -27,7 +27,7 @@ export function BudgetOverlay({
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="budget-overlay__header">
-          <h3 className="budget-window__section-title">{title}</h3>
+          <h3 className="agent-detail-section-title budget-window__section-title">{title}</h3>
           <button
             type="button"
             className="budget-overlay__close"

@@ -4,7 +4,7 @@
 
 .speed-limit-sign {
   flex: 0 0 auto;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.6));
 }
 
 /* Bold condensed lettering resembling real signs. */

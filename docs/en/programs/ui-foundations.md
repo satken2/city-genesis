@@ -34,6 +34,8 @@ Show what each window is for, and how to draw and select on the map, in the hint
 
 Use shared tokens for colors, shadows, and state colors, and shared components for forms and tabs. Align body text, ordinary fields, and action labels to the common base size; vary headings, aggregate values, and supplementary text according to information roles.
 
+Windows follow the UI theme the player chooses in settings. Components do not hardcode colors, corner radii, or edges; they draw with role tokens such as plate, pressable key, readout well, value field, heading, tab, warning, meter, link, and status, and a theme swaps only the set of token values through an attribute on the root element. Switching themes does not change component dimensions, so edges and bevels are drawn in ways that do not affect layout. Data colors such as state colors come from the component, and the theme decides whether to fill the background with them or use them for text and marks.
+
 Font sizes follow root settings, and dimensions tied to body text generally use rem. Treat physical coordinates, such as OS window placement, separately. Adapt to narrow windows according to width rather than runtime environment. Consult shared styles and component sources for concrete tokens and dimensions.
 
 ## Languages and author text

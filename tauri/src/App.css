@@ -37,11 +37,10 @@ input[type="range"] {
 }
 
 /* =========================================================================
- * Shared flat design tokens. Used by top menu windows (new game, save/load, epoch results). Solid rectangles and
- * drop shadows express surface elevation without borders, rounded corners, or glow. Emphasis uses a solid
- * start-edge block (box-shadow: inset calc(4px * var(--inline-sign)) 0 0 accent-color). Earlier implementations (NewGameWindow /
- * SaveListWindow / SaveLoadWindow) hardcode the same colors. New windows using this design must reference these
- * tokens instead; change colors here too.
+ * Shared flat palette. Used by top menu windows (new game, save/load, epoch results). Solid rectangles and
+ * drop shadows express surface elevation without borders, rounded corners, or glow. Earlier implementations (NewGameWindow /
+ * SaveListWindow / SaveLoadWindow) hardcode the same colors. Windows styled by the UI theme roles below use the
+ * role tokens instead of this palette for surfaces, keys, and edges.
  * ========================================================================= */
 :root {
   --flat-surface: #16202e;          /* Panel and card surfaces */
@@ -82,6 +81,193 @@ input[type="range"] {
   --flat-ramp-2: #2370cd;
   --flat-ramp-3: #519ced;
   --flat-ramp-4: #9dc8f7;
+}
+
+/* =========================================================================
+ * UI テーマの役割トークン。部品は色・角丸・縁を直書きせず、役割(窓・板・キー・表示窓・値の欄・見出し・タブ・
+ * 警告・メーター・リンク・状態)のトークンで描く。テーマはプレイヤーの設定(ui_theme)で、ルート要素の
+ * data-ui-theme に入り、ここで値の組だけを差し替える。:root は既定の「操作盤」。
+ *
+ * テーマを替えても部品の寸法を変えない。縁・段差・線は box-shadow で描き、border の太さや余白をテーマで
+ * 変えない(ウィンドウの大きさは中身に合わせて決めてあるため)。例外は行の区切り(--ui-rule)だけ。
+ * 縁のトークン(--ui-*-edge)は縁が無いテーマでも none にせず透明な影にする。部品が状態の枠などを
+ * 後ろに並べて書いたとき(var(--ui-key-edge), 0 0 0 2px 色)に宣言全体が無効にならないようにするため。
+ *
+ * 押せる物の段差(--ui-key-edge)は半透明の明暗で描くので、--ui-key-on-bg や危険色の地にもそのまま使える。
+ * トークンはルート要素で解決されるので、要素ごとに変わる値(状態の色など)を参照するトークンは作らない。
+ * 状態の表示は .ui-status が、要素の色に掛ける割合(--ui-status-fill・--ui-status-ink)だけをテーマから受け取る。
+ * ========================================================================= */
+:root {
+  --ui-window-bg: #141c29;
+  --ui-window-edge: inset 2px 2px 0 #3b4f6c, inset -2px -2px 0 #05080d;
+  --ui-titlebar-bg: #25344a;
+  --ui-titlebar-fg: #f6fbff;
+  --ui-titlebar-edge: inset 0 1px 0 #5a7499, inset 0 -2px 0 #05080d;
+  --ui-title-shadow: 0 1px 0 #000;
+  --ui-close-bg: #b3261e;
+  --ui-close-hover: #d43a31;
+  --ui-close-edge: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 2px 0 #4d0c08;
+  --ui-close-radius: 3px;
+
+  --ui-plate-bg: #1d2939;
+  --ui-plate-edge: inset 0 1px 0 #4a5f7e, 0 2px 0 #05080d;
+  --ui-radius: 3px;
+
+  --ui-key-bg: #2c3d55;
+  --ui-key-hover: #375070;
+  --ui-key-fg: #f6fbff;
+  --ui-key-edge: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 2px 0 #05080d;
+  --ui-key-on-bg: #2f62a8;
+  --ui-key-on-hover: #3a72bf;
+  --ui-key-on-fg: #ffffff;
+  --ui-key-danger-bg: #9e2a22;
+  --ui-key-danger-hover: #b8352c;
+  --ui-key-danger-fg: #ffffff;
+
+  --ui-well-bg: #090e15;
+  --ui-well-fg: #dcebfa;
+  --ui-well-edge: inset 0 2px 0 #000, inset 0 -1px 0 #2a3a50;
+  --ui-well-radius: 2px;
+
+  --ui-field-bg: var(--ui-well-bg);
+  --ui-field-edge: var(--ui-well-edge);
+  --ui-field-align: flex-start;
+  --ui-field-weight: 400;
+  --ui-rule: 3px solid transparent;
+  --ui-table-head-bg: #223046;
+  --ui-table-head-fg: var(--flat-text-label);
+  --ui-table-head-edge: 0 0 transparent;
+
+  --ui-heading-bg: #2a3a50;
+  --ui-heading-fg: var(--flat-text);
+  --ui-heading-edge: inset 0 1px 0 #4a5f7e, 0 1px 0 #05080d;
+  --ui-heading-width: 100%;
+  --ui-heading-pad: 4px 8px;
+  --ui-heading-spacing: 0.06em;
+  --ui-mark-display: inline-block;
+  --ui-mark-color: #ffc857;
+
+  --ui-tab-bg: #223046;
+  --ui-tab-hover: #375070;
+  --ui-tab-fg: var(--flat-text-label);
+  --ui-tab-edge: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --ui-tab-on-bg: #2f62a8;
+  --ui-tab-on-fg: #ffffff;
+  --ui-tab-on-edge: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  --ui-tab-radius: 3px 3px 0 0;
+  --ui-tabs-edge: 0 2px 0 #05080d;
+
+  --ui-warn-bg: #46370f;
+  --ui-warn-fg: #ffd98a;
+  --ui-warn-sub: var(--flat-text-body);
+  --ui-warn-edge: inset 0 1px 0 #8a7024, 0 2px 0 #05080d;
+  --ui-danger-bg: #4a1a1a;
+  --ui-danger-fg: #ffd6d0;
+  --ui-danger-edge: inset 0 1px 0 #8a3a34, 0 2px 0 #05080d;
+
+  --ui-meter-bg: var(--ui-well-bg);
+  --ui-meter-edge: var(--ui-well-edge);
+  --ui-meter-pad: 2px;
+  --ui-meter-mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 7px);
+
+  --ui-link-bg: var(--ui-key-bg);
+  --ui-link-hover: var(--ui-key-hover);
+  --ui-link-fg: #cfe4ff;
+  --ui-link-edge: var(--ui-key-edge);
+
+  --ui-status-fill: 0%;
+  --ui-status-base: var(--ui-well-bg);
+  --ui-status-ink: 100%;
+  --ui-status-edge: var(--ui-well-edge);
+  --ui-lamp-display: inline-block;
+
+  --ui-figure-fg: #ffcf5c;
+  --ui-pop-bg: var(--ui-well-bg);
+  --ui-pop-edge: 0 0 0 1px #5a7499;
+}
+
+/* 標識: 街の案内標識の作り。濃い単色の板に太い字、見出しとリンクは青い板、選択は白い板、警告は黄色い板。 */
+[data-ui-theme="signage"] {
+  --ui-window-bg: #121a27;
+  --ui-window-edge: 0 0 transparent;
+  --ui-titlebar-bg: #1a5fb4;
+  --ui-titlebar-fg: #ffffff;
+  --ui-titlebar-edge: 0 0 transparent;
+  --ui-title-shadow: none;
+  --ui-close-bg: #d32f2f;
+  --ui-close-hover: #f04b4b;
+  --ui-close-edge: 0 0 0 2px #ffffff;
+  --ui-close-radius: 50%;
+
+  --ui-plate-bg: #1c2838;
+  --ui-plate-edge: 0 0 transparent;
+  --ui-radius: 4px;
+
+  --ui-key-bg: #27364b;
+  --ui-key-hover: #34496a;
+  --ui-key-fg: #f2f5f8;
+  --ui-key-edge: 0 0 transparent;
+  --ui-key-on-bg: #f2f5f8;
+  --ui-key-on-hover: #ffffff;
+  --ui-key-on-fg: #0e1622;
+  --ui-key-danger-bg: #c62828;
+  --ui-key-danger-hover: #e53935;
+
+  --ui-well-bg: #070b11;
+  --ui-well-fg: #f2f5f8;
+  --ui-well-edge: 0 0 transparent;
+  --ui-well-radius: 3px;
+
+  --ui-field-bg: transparent;
+  --ui-field-edge: 0 0 transparent;
+  --ui-field-align: flex-end;
+  --ui-field-weight: 700;
+  --ui-rule: 1px dashed #33455c;
+  --ui-table-head-bg: transparent;
+  --ui-table-head-fg: #ffffff;
+  --ui-table-head-edge: inset 0 -2px 0 #f2f5f8;
+
+  --ui-heading-bg: #1a5fb4;
+  --ui-heading-fg: #ffffff;
+  --ui-heading-edge: 0 0 transparent;
+  --ui-heading-width: fit-content;
+  --ui-heading-pad: 2px 12px;
+  --ui-heading-spacing: 0.08em;
+  --ui-mark-display: none;
+
+  --ui-tab-bg: #1c2838;
+  --ui-tab-hover: #27364b;
+  --ui-tab-edge: 0 0 transparent;
+  --ui-tab-on-bg: #f2f5f8;
+  --ui-tab-on-fg: #0e1622;
+  --ui-tab-on-edge: 0 0 transparent;
+  --ui-tab-radius: 4px;
+  --ui-tabs-edge: 0 0 transparent;
+
+  --ui-warn-bg: #ffd21f;
+  --ui-warn-fg: #111111;
+  --ui-warn-sub: #2a2410;
+  --ui-warn-edge: 0 0 transparent;
+  --ui-danger-bg: #c62828;
+  --ui-danger-fg: #ffffff;
+  --ui-danger-edge: 0 0 transparent;
+
+  --ui-meter-pad: 0px;
+  --ui-meter-mask: none;
+
+  --ui-link-bg: #1a5fb4;
+  --ui-link-hover: #2a74cf;
+  --ui-link-fg: #ffffff;
+
+  --ui-status-fill: 72%;
+  --ui-status-base: #000000;
+  --ui-status-ink: 0%;
+  --ui-status-edge: 0 0 transparent;
+  --ui-lamp-display: none;
+
+  --ui-figure-fg: var(--flat-text);
+  --ui-pop-bg: #27364b;
+  --ui-pop-edge: 0 0 0 2px #f2f5f8;
 }
 
 html,
@@ -172,11 +358,21 @@ button:hover {
 }
 
 .popup-shell {
+  position: relative;
   height: 100%;
   display: grid;
   grid-template-rows: 32px 1fr;
-  background: linear-gradient(180deg, #182231 0%, #101723 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--ui-window-bg);
+}
+
+/* 窓の縁は中身より手前に重ねて描く。中身の面や重ねた詳細ダイアログに隠れないようにするため。 */
+.popup-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  box-shadow: var(--ui-window-edge);
 }
 
 /* Titleless popups (chromeless in the registry). The body fills the entire window. */
@@ -230,8 +426,9 @@ button:hover {
   gap: 8px;
   padding-block: 0;
   padding-inline: 10px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(12, 20, 32, 0.95);
+  background: var(--ui-titlebar-bg);
+  color: var(--ui-titlebar-fg);
+  box-shadow: var(--ui-titlebar-edge);
 }
 
 .titlebar-drag-region {
@@ -261,6 +458,8 @@ button:hover {
 .titlebar-title {
   font-size: 1.22rem;
   font-weight: 700;
+  letter-spacing: var(--ui-heading-spacing);
+  text-shadow: var(--ui-title-shadow);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -274,21 +473,22 @@ button:hover {
 }
 
 .titlebar-close-button {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   border: none;
-  border-radius: 50%;
-  background: #981120;
+  border-radius: var(--ui-close-radius);
+  background: var(--ui-close-bg);
+  box-shadow: var(--ui-close-edge);
   padding: 0;
   display: grid;
   place-items: center;
   cursor: pointer;
   transition: background 0.1s;
-  margin-inline-end: 4px;
+  margin-inline-end: 8px;
 }
 
 .titlebar-close-button:hover {
-  background: #f13b49;
+  background: var(--ui-close-hover);
 }
 
 .titlebar-close-button img {
@@ -325,12 +525,22 @@ button:hover {
   align-content: start;
   overflow-y: auto;
   overflow-x: hidden;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .agent-detail-back {
   padding: 2px 8px;
   font-size: 1rem;
   width: fit-content;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
+}
+
+.agent-detail-back:hover {
+  background: var(--ui-key-hover);
 }
 
 .agent-detail-muted {
@@ -339,10 +549,11 @@ button:hover {
 }
 
 .agent-detail-error {
-  border-radius: 8px;
+  border-radius: var(--ui-radius);
   padding: 8px;
-  background: rgba(193, 62, 62, 0.16);
-  border: 1px solid rgba(255, 113, 113, 0.3);
+  background: var(--ui-danger-bg);
+  color: var(--ui-danger-fg);
+  box-shadow: var(--ui-danger-edge);
 }
 
 .agent-detail-section {
@@ -357,42 +568,65 @@ button:hover {
 }
 
 .agent-detail-section-title {
-  font-size: 1.18rem;
+  width: var(--ui-heading-width);
+  padding: var(--ui-heading-pad);
+  margin-block: 0 4px;
+  border-radius: var(--ui-radius);
+  background: var(--ui-heading-bg);
+  color: var(--ui-heading-fg);
+  box-shadow: var(--ui-heading-edge);
+  font-size: 1.05rem;
   font-weight: bold;
-  color: #c5d4e3;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  padding-bottom: 4px;
-  margin-bottom: 4px;
-  margin-top: 0;
+  letter-spacing: var(--ui-heading-spacing);
+}
+
+/* 見出しの印。操作盤では見出しの帯の先頭に出し、標識では出さない。 */
+.agent-detail-section-title::before {
+  content: "";
+  display: var(--ui-mark-display);
+  width: 0.5em;
+  height: 0.5em;
+  margin-inline-end: 0.5em;
+  vertical-align: 0.12em;
+  background: var(--ui-mark-color);
 }
 
 .agent-detail-grid {
   display: grid;
-  grid-template-columns: 130px 1fr;
+  grid-template-columns: 130px minmax(0, 1fr);
   gap: 0;
   align-items: stretch;
 }
 
 .agent-detail-label {
-  color: #93a9c0;
+  color: var(--flat-text-label);
   font-weight: 600;
   font-size: 1rem;
   display: flex;
   align-items: center;
   padding-block: 5px;
   padding-inline: 0 12px;
-  border-inline-end: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: var(--ui-rule);
   min-height: 28px;
   box-sizing: border-box;
 }
 
+/* 値の欄。行の区切り(--ui-rule)が透明な線のときは、その幅が欄と欄のすき間になる。 */
 .agent-detail-value {
   font-size: 1rem;
+  font-weight: var(--ui-field-weight);
+  font-variant-numeric: tabular-nums;
   word-break: break-all;
   display: flex;
   align-items: center;
+  justify-content: var(--ui-field-align);
   padding-block: 5px;
-  padding-inline: 12px 0;
+  padding-inline: 8px;
+  border-bottom: var(--ui-rule);
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-field-bg);
+  background-clip: padding-box;
+  box-shadow: var(--ui-field-edge);
   min-height: 28px;
   box-sizing: border-box;
 }
@@ -417,9 +651,9 @@ button:hover {
 }
 
 .panel {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
+  background: var(--ui-plate-bg);
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-plate-edge);
   padding: 10px;
 }
 
@@ -460,10 +694,10 @@ button:hover {
 .json-view {
   margin: 0;
   padding: 8px;
-  border-radius: 8px;
+  border-radius: var(--ui-well-radius);
   overflow: auto;
-  background: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--ui-well-bg);
+  box-shadow: var(--ui-well-edge);
   font-size: 1rem;
 }
 
@@ -472,33 +706,51 @@ button:hover {
 }
 
 .error-box {
-  border-radius: 12px;
+  border-radius: var(--ui-radius);
   padding: 12px;
-  background: rgba(193, 62, 62, 0.16);
-  border: 1px solid rgba(255, 113, 113, 0.3);
+  background: var(--ui-danger-bg);
+  color: var(--ui-danger-fg);
+  box-shadow: var(--ui-danger-edge);
+}
+
+/* 状態の表示。--status-color・--status-text は TSX がデータの色(STATUS_STYLE_MAP など)を渡す。 */
+.ui-status {
+  --status-light: color-mix(in srgb, var(--status-color) 75%, #ffffff);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  background: color-mix(in srgb, var(--status-color) var(--ui-status-fill), var(--ui-status-base));
+  color: color-mix(in srgb, var(--status-light) var(--ui-status-ink), var(--status-text));
+  box-shadow: var(--ui-status-edge);
+}
+
+.ui-status::before {
+  content: "";
+  display: var(--ui-lamp-display);
+  flex: none;
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 /**
- * Link-style buttons: entity references such as ZoneLink and AgentLink, and the edit buttons at the bottom of
- * detail panels. Only the blue text marks them as clickable; a background appears on hover.
+ * Shared entity link styles. Used for clickable entity references such as ZoneLink and AgentLink. Blue accent
+ * colors indicate links.
  */
-.entity-link,
-.property-edit-open-btn {
-  border: none;
-  background: transparent;
-  color: var(--flat-accent);
-  font-size: 1rem;
-  cursor: pointer;
-}
-
-.entity-link:hover,
-.property-edit-open-btn:hover {
-  background: rgba(78, 161, 255, 0.12);
-}
-
 .entity-link {
   padding: 2px 6px;
-  border-radius: 5px;
+  font-size: 1rem;
+  border: none;
+  border-radius: var(--ui-radius);
+  cursor: pointer;
+  background: var(--ui-link-bg);
+  color: var(--ui-link-fg);
+  box-shadow: var(--ui-link-edge);
+}
+
+.entity-link:hover {
+  background: var(--ui-link-hover);
 }
 
 /**
@@ -509,9 +761,20 @@ button:hover {
   width: 100%;
   padding: 8px 0;
   margin-top: 12px;
-  border-radius: 4px;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
+  font-size: 1rem;
   font-weight: 600;
+  letter-spacing: var(--ui-heading-spacing);
+  cursor: pointer;
   transition: background 0.15s;
+}
+
+.property-edit-open-btn:hover {
+  background: var(--ui-key-hover);
 }
 /* Keep the existing screen while waiting for connectivity and block pointer/keyboard interaction. */
 .connection-content { display: contents; }

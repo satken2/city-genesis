@@ -8,7 +8,7 @@
 .construction-info-title {
   font-size: 1.18rem;
   font-weight: 600;
-  color: #c5d4e3;
+  color: var(--flat-text-body);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 8px;
@@ -21,14 +21,15 @@
   grid-auto-rows: minmax(2.04rem, auto);
   gap: 3px 10px;
   align-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 6px;
+  border: none;
+  border-radius: var(--ui-radius);
   padding: 8px 10px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
 }
 
 .construction-info-label {
-  color: #93a9c0;
+  color: var(--flat-text-label);
   font-weight: 600;
   font-size: 1rem;
 }
@@ -42,7 +43,7 @@
 /* Multiplier badge such as "x1.3" beside estimated cost. Background indicates cost premium (green → yellow → red). */
 .construction-cost-ratio-badge {
   color: #fff;
-  border-radius: 4px;
+  border-radius: var(--ui-well-radius);
   padding: 1px 4px;
   font-size: 1rem;
   margin-inline-start: 6px;
@@ -55,13 +56,13 @@
 /* Proportion of revenue beside estimated cost and maintenance cost. */
 .construction-revenue-ratio {
   margin-inline-start: 6px;
-  color: #93a9c0;
+  color: var(--flat-text-label);
 }
 
 /* "X% of next period's construction budget" note. */
 .construction-budget-note {
   font-size: 0.97rem;
-  color: #93a9c0;
+  color: var(--flat-text-label);
   margin-top: 4px;
 }
 
@@ -85,17 +86,17 @@
   line-height: 1.5;
   margin-top: 6px;
   padding: 6px 8px;
-  border-radius: 6px;
+  border-radius: var(--ui-radius);
 }
 
 .construction-supply-note-mild {
-  color: #eab308;
-  background: rgba(234, 179, 8, 0.08);
-  border: 1px solid rgba(234, 179, 8, 0.35);
+  color: var(--ui-warn-fg);
+  background: var(--ui-warn-bg);
+  box-shadow: var(--ui-warn-edge);
 }
 
 .construction-supply-note-severe {
-  color: #f97316;
-  background: rgba(249, 115, 22, 0.08);
-  border: 1px solid rgba(249, 115, 22, 0.35);
+  color: var(--ui-danger-fg);
+  background: var(--ui-danger-bg);
+  box-shadow: var(--ui-danger-edge);
 }

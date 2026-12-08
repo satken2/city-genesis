@@ -34,6 +34,7 @@ import { sendHighlightObjects, sendClearHighlights, sendCameraFocus } from "../.
 import type { PathInterferenceHighlight } from "../../utils/ipc";
 import { usePlayMode } from "../../hooks/usePlayMode";
 import { resolvePathIcon } from "../../utils/pathIcon";
+import { pathTitleWithId } from "../../utils/pathTitle";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import {
   PATH_STREET,
@@ -373,7 +374,7 @@ export function PathDetailPanel({
 
   /**
  * Path display name. Use name (section name) if present; otherwise road name and section ID,
- * or just the ID when unassigned to a road.
+ * or the path type and ID when unassigned to a road.
  */
   const roadId = hasRoad(pathData.road_id) ? pathData.road_id : null;
   const displayName =
@@ -384,7 +385,7 @@ export function PathDetailPanel({
           road: roadDisplayName(roads.find((road) => road.road_id === roadId)?.name, roadId, t),
           id: pathData.path_id,
         })
-        : t("path.titleWithId", { id: pathData.path_id });
+        : pathTitleWithId(masterData, pathData.path_type, pathData.path_id, t);
 
   // Lower decks that can still be built under this path: one per host, not under a host being demolished or collapsed
   // (the core applies the same rule).
