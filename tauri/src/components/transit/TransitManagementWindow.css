@@ -5,7 +5,7 @@
  * Draw directly on the popup base (.popup-shell). No root background, border,
  * rounded corners, or shadow, which would look like another floating card inside the window.
  * Left = vertical type tabs and creation button; right = line table.
- * Button surfaces use App.css --flat-* tokens.
+ * Looks use the App.css UI theme role tokens.
  *
  * Line details also import operation status badges (.transit-badge).
  * ==========================================================================
@@ -17,7 +17,7 @@
   gap: 14px;
   height: 100%;
   min-height: 0;
-  color: #e2e8f0;
+  color: var(--flat-text);
   font-size: 1rem;
   overflow: hidden;
 }
@@ -43,7 +43,6 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
   padding-inline-end: 10px;
 }
 
@@ -56,27 +55,30 @@
   flex-shrink: 0;
   padding: 8px 12px;
   border: none;
-  border-radius: 6px;
-  background: var(--flat-selected);
-  color: #ffffff;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
-  box-shadow: var(--flat-shadow-sm);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
   transition: background 0.15s ease;
 }
 
 .transit-window__new-btn:hover {
-  background: var(--flat-selected-hover);
+  background: var(--ui-key-on-hover);
 }
 
 .transit-window__new-btn svg {
   flex-shrink: 0;
 }
 
-/* Vertical type tab list. */
+/*
+ * Vertical type tab list. Tabs stand apart instead of joining a shared edge, so they use the plain corner
+ * radius rather than the tab radius. The all-lines icon draws with currentColor and follows the tab text color.
+ */
 .transit-tabs {
   display: flex;
   flex-direction: column;
@@ -92,28 +94,29 @@
   width: 100%;
   flex-shrink: 0;
   padding: 7px 10px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  background: transparent;
-  color: #9db0c5;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-tab-bg);
+  color: var(--ui-tab-fg);
+  box-shadow: var(--ui-tab-edge);
   font-size: 1rem;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
   text-align: start;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  transition: background 0.15s, color 0.15s;
 }
 
 .transit-tab:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: #f6fbff;
+  background: var(--ui-tab-hover);
+  color: var(--flat-text);
 }
 
 .transit-tab--active,
 .transit-tab--active:hover {
-  background: rgba(78, 161, 255, 0.12);
-  color: #4ea1ff;
-  border-color: rgba(78, 161, 255, 0.35);
+  background: var(--ui-tab-on-bg);
+  color: var(--ui-tab-on-fg);
+  box-shadow: var(--ui-tab-on-edge);
 }
 
 .transit-tab__icon {
@@ -121,19 +124,6 @@
   height: 20px;
   flex-shrink: 0;
   object-fit: contain;
-}
-
-.transit-tab__icon--all {
-  color: #9db0c5;
-  transition: color 0.15s;
-}
-
-.transit-tab:hover .transit-tab__icon--all {
-  color: #f6fbff;
-}
-
-.transit-tab--active .transit-tab__icon--all {
-  color: #4ea1ff;
 }
 
 .transit-tab__label {
@@ -147,20 +137,16 @@
 .transit-tab__count {
   min-width: 18px;
   padding: 0 5px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #9db0c5;
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+  box-shadow: var(--ui-well-edge);
   font-size: 0.94rem;
   line-height: 1.48rem;
   text-align: center;
   font-variant-numeric: tabular-nums;
   margin-inline-start: auto;
   flex-shrink: 0;
-}
-
-.transit-tab--active .transit-tab__count {
-  background: rgba(78, 161, 255, 0.2);
-  color: #cfe4ff;
 }
 
 /* ---- Right main area ---- */
@@ -176,9 +162,10 @@
 .transit-window__error-inline {
   flex-shrink: 0;
   padding: 6px 10px;
-  border-radius: 4px;
-  background: var(--flat-danger-surface);
-  color: var(--flat-danger);
+  border-radius: var(--ui-radius);
+  background: var(--ui-danger-bg);
+  color: var(--ui-danger-fg);
+  box-shadow: var(--ui-danger-edge);
   font-size: 1rem;
 }
 
@@ -196,28 +183,21 @@
   color: var(--flat-text-muted);
 }
 
-/*
- * Use border-collapse: separate because collapse makes the sticky header's bottom border
- * scroll away with rows.
- */
+/* Use border-collapse: separate because collapsed borders do not travel with the sticky header. */
 .transit-table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
 }
 
-/*
- * The header needs a background to cover scrolling rows. Use --flat-surface, nearly matching
- * the base gradient's top, so it does not stand out as a band.
- */
 .transit-table th {
   position: sticky;
   top: 0;
   z-index: 1;
   padding: 6px 8px;
-  background: var(--flat-surface);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  color: #8ba3bb;
+  background: var(--ui-table-head-bg);
+  color: var(--ui-table-head-fg);
+  box-shadow: var(--ui-table-head-edge);
   font-size: 1rem;
   font-weight: 600;
   text-align: start;
@@ -226,14 +206,11 @@
 
 .transit-table td {
   padding: 6px 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: var(--ui-rule);
+  background: var(--ui-field-bg);
+  background-clip: padding-box;
   vertical-align: middle;
   white-space: nowrap;
-}
-
-.transit-table th + th,
-.transit-table td + td {
-  border-inline-start: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* Shrink non-name columns to content width and allocate all remaining width to line names. */
@@ -253,9 +230,9 @@
   transition: background 0.1s;
 }
 
-.transit-table tbody tr:hover,
-.transit-table tbody tr:focus-within {
-  background: rgba(78, 161, 255, 0.06);
+.transit-table tbody tr:hover td,
+.transit-table tbody tr:focus-within td {
+  background: var(--ui-key-hover);
 }
 
 .transit-table .transit-table__num {
@@ -292,7 +269,6 @@
   width: 4px;
   height: 22px;
   border-radius: 2px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 /* Fade line colors while suspended, matching the detail panel band. */

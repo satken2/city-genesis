@@ -26,7 +26,7 @@
     "comfortCompositionDescription": "Timbunan mata sumbangan lima faktor; ketinggiannya sama dengan keselesaan hidup. Jika perumahan tidak mencukupi, semua faktor dikurangkan dengan pendarab.",
     "empty": "Tiada data isi rumah yang telah dinilai.",
     "leisureDescription": "Masa bebas dan waktu bekerja standard menggunakan paksi kanan; hiburan & masa lapang dan kepuasan isi rumah menggunakan paksi kiri. Kurang masa bermakna kurang perbelanjaan riadah.",
-    "workDescription": "Jumlah kerja berkadar dengan waktu bekerja, berasaskan 8 jam. Waktu bekerja yang panjang mengurangkan masa lapang, dan bekerja melebihi 8 jam secara berterusan menjejaskan kesihatan. Dasar ini berkuat kuasa mulai simulasi seterusnya.",
+    "workDescription": "Waktu kerja berkanun. Menambah jam kerja meningkatkan produktiviti buruh, tetapi mengurangkan perbelanjaan masa lapang.",
     "indicatorSwitch": "Penunjuk",
     "desc_satis_wealth": "Ditentukan oleh jumlah barangan seperti pakaian, makanan diproses, perkakas elektrik dan barang kemas yang benar-benar dapat dibeli, bukan oleh pendapatan.",
     "desc_satis_leisure": "Ditentukan oleh jumlah perkhidmatan seperti makan di luar, hiburan, kecantikan dan telekomunikasi yang dapat digunakan. Perjalanan ke tempat kerja dan waktu bekerja yang panjang mengurangkan masa bebas, lalu mengurangkan perbelanjaan.",

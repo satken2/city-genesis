@@ -16,7 +16,7 @@ export function PathRoadAssignmentSection({ assignment, disabled }: { assignment
   const { extending } = assignment;
   return (
     <div className="pc-section">
-      <div className="pc-section-title">{t("path_construction.road.title")}</div>
+      <div className="agent-detail-section-title">{t("path_construction.road.title")}</div>
       <RoadSelect
         roads={assignment.roads}
         value={assignment.choice}

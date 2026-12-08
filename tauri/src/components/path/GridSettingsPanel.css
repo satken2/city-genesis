@@ -4,15 +4,6 @@
   max-width: 200px;
 }
 
-.gs-section-title {
-  font-size: 1.18rem;
-  font-weight: 600;
-  color: #c5d4e3;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 6px;
-}
-
 /* ---- Mode selection (icon buttons) ---- */
 
 .gs-mode-row {
@@ -20,26 +11,33 @@
   gap: 4px;
 }
 
+/* Vector icons draw with currentColor and follow the key text color. */
 .gs-icon-btn {
   width: 36px;
   height: 36px;
   padding: 4px;
-  border: 2px solid transparent;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.04);
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
   display: grid;
   place-items: center;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition: background 0.15s ease;
 }
 
 .gs-icon-btn:hover {
-  background: rgba(255, 255, 255, 0.10);
+  background: var(--ui-key-hover);
 }
 
 .gs-icon-btn.selected {
-  border-color: #4ea1ff;
-  background: rgba(78, 161, 255, 0.12);
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
+}
+
+.gs-icon-btn.selected:hover {
+  background: var(--ui-key-on-hover);
 }
 
 .gs-icon {
@@ -48,7 +46,7 @@
   object-fit: contain;
 }
 
-/* ---- Scale/rotation controls (bordered group) ---- */
+/* ---- Scale/rotation controls (grouped on a plate) ---- */
 
 .gs-adjust {
   margin-top: 8px;
@@ -61,18 +59,20 @@
   align-items: center;
   gap: 4px;
   padding: 4px 6px;
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.03);
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
 }
 
 .gs-sm-btn {
   width: 26px;
   height: 26px;
   padding: 2px;
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.04);
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -81,7 +81,7 @@
 }
 
 .gs-sm-btn:hover {
-  background: rgba(255, 255, 255, 0.10);
+  background: var(--ui-key-hover);
 }
 
 .gs-sm-icon {
@@ -95,16 +95,17 @@
   text-align: center;
   font-family: "Consolas", "Menlo", monospace;
   font-size: 1rem;
-  color: #f6fbff;
+  color: var(--flat-text);
   line-height: 2.41rem;
 }
 
 .gs-guidance-container {
   margin-top: 10px;
   padding: 8px 10px;
-  border: 1px solid rgba(78, 161, 255, 0.2);
-  border-radius: 6px;
-  background: rgba(78, 161, 255, 0.05);
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -113,23 +114,23 @@
 
 .gs-guidance-text {
   font-size: 1rem;
-  color: #93a9c0;
+  color: var(--flat-text-label);
   line-height: 1.3;
 }
 
 .gs-cancel-btn {
   padding: 4px 8px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.05);
-  color: #c5d4e3;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   font-size: 1rem;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.15s ease;
   text-align: center;
 }
 
 .gs-cancel-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #f6fbff;
+  background: var(--ui-key-hover);
 }

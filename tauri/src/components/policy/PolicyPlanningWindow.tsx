@@ -484,7 +484,7 @@ export function PolicyPlanningWindow({ apiBaseUrl, initialSelection }: { apiBase
         <nav className="policy-selector" aria-label={t("policy.selectorTitle")}>
           <h2 className="policy-selector-title">{t("policy.selectorTitle")}</h2>
           <section className="policy-section">
-            <h3 className="policy-section-title">{t("policy.indicatorsTitle")}</h3>
+            <h3 className="agent-detail-section-title policy-section-title">{t("policy.indicatorsTitle")}</h3>
             <div className="policy-indicators" role="group" aria-label={t("policy.indicatorsTitle")}>
               {indicators.map(item =>
                 <button type="button" key={item.id} className={`policy-indicator${item.id === current.indicator?.id ? " policy-indicator--selected" : ""}`}
@@ -498,7 +498,7 @@ export function PolicyPlanningWindow({ apiBaseUrl, initialSelection }: { apiBase
           <div className="policy-problems">
             {facilities.length === 0 && problems.length === 0 && <p className="policy-message">{t("notifications.empty")}</p>}
             {facilities.length > 0 && <section className="policy-section">
-              <h3 className="policy-section-title">{t("policy.facilitiesTitle")}</h3>
+              <h3 className="agent-detail-section-title policy-section-title">{t("policy.facilitiesTitle")}</h3>
               <ul className="policy-problem-list">
                 {facilities.map(item => listRow(`facility:${item.id}`, "policy.facility", item.severity === "caution",
                   current.facility?.id === item.id, stateFacility(item).title, "",
@@ -506,7 +506,7 @@ export function PolicyPlanningWindow({ apiBaseUrl, initialSelection }: { apiBase
               </ul>
             </section>}
             {problems.length > 0 && <section className="policy-section">
-              <h3 className="policy-section-title">{t("policy.otherProblemsTitle")}</h3>
+              <h3 className="agent-detail-section-title policy-section-title">{t("policy.otherProblemsTitle")}</h3>
               <ul className="policy-problem-list">
                 {problems.map(item => listRow(item.id, `policy.problem.${item.type}`, isCautionNotification(item),
                   current.problem?.id === item.id, stateProblem(item), formatEpochDate(item.created_date, locale),

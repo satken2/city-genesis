@@ -3,6 +3,7 @@
  *
  * Use the same layout pattern as BuildingConstructionPanel.css, optimized for a single-column popup window.
  * Category tiles, the back button, and card lists reuse the building construction panel's styles (bc-tile, etc.).
+ * Looks use the App.css UI theme role tokens. Section headings use the shared agent-detail-section-title.
  */
 
 /* ---- Root layout ---- */
@@ -17,13 +18,12 @@
 /* ---- Sections ---- */
 .pc-section {
   padding: 10px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .pc-section-title {
   font-size: 1.18rem;
   font-weight: 600;
-  color: #c5d4e3;
+  color: var(--flat-text-body);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 8px;
@@ -32,7 +32,7 @@
 .pc-category-description {
   margin: 0 0 8px;
   font-size: 1rem;
-  color: #93a9c0;
+  color: var(--flat-text-label);
   line-height: 1.5;
 }
 
@@ -46,7 +46,6 @@
   gap: 0.25rem;
   padding: 0;
   overflow-x: auto;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .pc-variant-tabs .flat-tabs .flat-tab {
@@ -55,28 +54,15 @@
   height: 3rem;
   padding: 0.5rem;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.04);
-  color: #93a9c0;
-  box-shadow: none;
 }
 
-.pc-variant-tabs .flat-tabs .flat-tab:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.1);
-  color: #f6fbff;
-}
-
-.pc-variant-tabs .flat-tabs .flat-tab[aria-selected="true"] {
-  background: rgba(78, 161, 255, 0.12);
-  color: #f6fbff;
-  box-shadow: inset 0 -3px 0 #4ea1ff;
-}
-
+/* Icon-only tabs have no label or badge, so dim unavailable ones. */
 .pc-variant-tabs .flat-tabs .flat-tab:disabled {
   opacity: 0.4;
 }
 
 .pc-variant-tabs .flat-tabs .flat-tab:focus-visible {
-  outline: 2px solid #4ea1ff;
+  outline: 2px solid var(--flat-accent);
   outline-offset: -2px;
 }
 
@@ -94,7 +80,7 @@
   margin: 0 0 0.75rem;
   font-size: 1.11rem;
   font-weight: 600;
-  color: #f6fbff;
+  color: var(--flat-text);
 }
 
 /* ---- Select boxes ---- */
@@ -133,10 +119,11 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
+  border: none;
+  border-radius: var(--ui-radius);
   padding: 10px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
 }
 
 .pc-description-icon {
@@ -154,13 +141,13 @@
 .pc-description-name {
   font-size: 1.11rem;
   font-weight: 600;
-  color: #f6fbff;
+  color: var(--flat-text);
   margin-bottom: 4px;
 }
 
 .pc-description-text {
   font-size: 1rem;
-  color: #93a9c0;
+  color: var(--flat-text-label);
   line-height: 1.5;
 }
 
@@ -183,13 +170,13 @@
   width: 14px;
   height: 14px;
   flex-shrink: 0;
-  color: #7f97b0;
+  color: var(--flat-text-muted);
 }
 
 .pc-spec-value {
   font-family: "Consolas", "Menlo", monospace;
   font-size: 1rem;
-  color: #c5d4e3;
+  color: var(--flat-text-body);
 }
 
 /* ---- Preview section ---- */
@@ -204,14 +191,15 @@
   padding: 0;
   width: 100%;
   height: 160px;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--ui-well-bg);
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-well-edge);
 }
 
 .pc-no-nodes-message {
   font-size: 1rem;
-  color: #93a9c0;
+  color: var(--flat-text-label);
   text-align: center;
   padding: 8px;
 }
@@ -238,22 +226,20 @@
 
 .pc-stepper-unit {
   font-size: 1rem;
-  color: #93a9c0;
+  color: var(--flat-text-label);
 }
 
 /* ---- Action buttons ---- */
 /*
  * Sticky action bar at the panel bottom, always visible while content scrolls. margin-top: auto pushes it
- * to the bottom even with short content. It must be opaque to hide content behind it, so use the base gradient's
- * bottom color directly here (a translucent color would show through).
+ * to the bottom even with short content. It must be opaque to hide content behind it, so it uses the window background.
  */
 .pc-action-bar {
   position: sticky;
   bottom: 0;
   margin-top: auto;
   padding: 10px 12px;
-  background: #101723;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  background: var(--ui-window-bg);
   z-index: 2;
 }
 
@@ -266,7 +252,7 @@
   margin-bottom: 8px;
   font-size: 1rem;
   line-height: 1.5;
-  color: #f38ba8;
+  color: var(--flat-danger);
 }
 
 .pc-validation-message p {
@@ -279,28 +265,28 @@
   font-family: "Consolas", "Menlo", monospace;
   font-size: 1rem;
   padding: 6px 8px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.08);
-  color: #f6fbff;
+  border: none;
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-key-edge);
   text-align: center;
   transition: background 0.15s ease;
 }
 
 .pc-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--ui-key-hover);
 }
 
 .pc-btn-confirm {
-  background: #4ea1ff;
-  color: #ffffff;
-  border-color: #4ea1ff;
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
   font-weight: 600;
 }
 
 .pc-btn-confirm:hover {
-  opacity: 0.85;
+  background: var(--ui-key-on-hover);
 }
 
 .pc-btn-confirm:disabled {
@@ -310,7 +296,7 @@
 
 /* ---- Loading / empty ---- */
 .pc-muted {
-  color: #9db0c5;
+  color: var(--flat-text-label);
   font-size: 1rem;
   text-align: center;
   padding: 8px;
@@ -327,24 +313,24 @@
   width: 36px;
   height: 36px;
   padding: 4px;
-  border: 2px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.04);
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
   display: grid;
   place-items: center;
-  transition: border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+  transition: background 0.15s ease, opacity 0.15s ease;
   opacity: 0.45;
 }
 
 .pc-snap-btn:hover {
-  background: rgba(255, 255, 255, 0.10);
+  background: var(--ui-key-hover);
   opacity: 0.7;
 }
 
 .pc-snap-btn.active {
-  border-color: #4ea1ff;
-  background: rgba(78, 161, 255, 0.12);
+  background: var(--ui-key-on-bg);
   opacity: 1;
 }
 
@@ -359,18 +345,18 @@
   position: relative;
   width: 72px;
   height: 36px;
-  border: 2px solid rgba(255, 255, 255, 0.14);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
   padding: 0;
   overflow: hidden;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition: background 0.2s ease;
 }
 
 .pc-curve-toggle.curved {
-  border-color: #4ea1ff;
-  background: rgba(78, 161, 255, 0.10);
+  background: var(--ui-key-on-bg);
 }
 
 .pc-curve-toggle-indicator {
@@ -379,8 +365,8 @@
   left: 2px;
   width: 32px;
   height: 28px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.15);
+  border-radius: var(--ui-well-radius);
+  background: var(--flat-text-label);
   display: grid;
   place-items: center;
   transition: left 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -388,7 +374,7 @@
 
 .pc-curve-toggle.curved .pc-curve-toggle-indicator {
   left: 36px;
-  background: rgba(78, 161, 255, 0.35);
+  background: var(--ui-key-on-fg);
 }
 
 .pc-curve-toggle-icon {
@@ -405,18 +391,27 @@
 
 .pc-platform-side-btn {
   padding: 6px 12px;
-  border: 2px solid rgba(255, 255, 255, 0.14);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.06);
-  color: inherit;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   font-size: 1rem;
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition: background 0.2s ease;
+}
+
+.pc-platform-side-btn:hover {
+  background: var(--ui-key-hover);
 }
 
 .pc-platform-side-btn.active {
-  border-color: #4ea1ff;
-  background: rgba(78, 161, 255, 0.18);
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
+}
+
+.pc-platform-side-btn.active:hover {
+  background: var(--ui-key-on-hover);
 }
 
 /* ---- Track settings row (track count/direction/spacing) ---- */
@@ -439,18 +434,18 @@
 /* ---- Track spacing increase/decrease buttons and current value ---- */
 .pc-spacing-btn {
   padding: 6px 12px;
-  border: 2px solid rgba(255, 255, 255, 0.14);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #f6fbff;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   font-size: 1rem;
   cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition: background 0.15s ease;
 }
 
 .pc-spacing-btn:hover:not(:disabled) {
-  background: rgba(78, 161, 255, 0.14);
-  border-color: #4ea1ff;
+  background: var(--ui-key-hover);
 }
 
 .pc-spacing-btn:disabled {
@@ -462,7 +457,7 @@
   min-width: 52px;
   text-align: center;
   font-size: 1rem;
-  color: #f6fbff;
+  color: var(--flat-text);
 }
 
 /* ---- Direction arrow row ---- */
@@ -475,7 +470,7 @@
 /* ---- Dev mock section ---- */
 .pc-dev-note {
   font-size: 0.76rem;
-  color: #585b70;
+  color: var(--flat-text-muted);
   margin-top: 4px;
 }
 
@@ -522,7 +517,11 @@
   gap: 6px;
   margin-bottom: 8px;
   font-size: 1rem;
-  color: #c5d4e3;
+  color: var(--flat-text-body);
+}
+
+.pc-lot-split input {
+  accent-color: var(--flat-accent);
 }
 
 .pc-lot-side + .pc-lot-side {

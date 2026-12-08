@@ -31,9 +31,6 @@ import { describeError } from "../../utils/errors";
  *
  * Stops can be placed only on stop_path_variants paths (stations/streets/etc.); waypoints only on
  * running-network paths. Unity snaps accordingly using the supplied stop/route_path_variants.
- * LRT (VEHICLE_TRAM types) does not lay platforms as paths: after line creation, Unity draws
- * them automatically outside both tracks of the stop's underlying path (safety islands inside
- * street carriageways). Explain that platforms appear on creation because temporary stops have none.
  * On creation/update success, emit transit:lines_changed to refresh transit_management and line
  * details. Keep public transport visible while this panel is open.
  */
@@ -58,7 +55,7 @@ import {
   TRANSIT_DEFAULT_HEADWAY_MIN,
   TRANSIT_DEFAULT_CARS_PER_TRAIN,
 } from "../../local-constants";
-import { PLAY_MODE_SCENARIO, STATUS_ACTIVE, VEHICLE_TRAM } from "../../constants";
+import { PLAY_MODE_SCENARIO, STATUS_ACTIVE } from "../../constants";
 import { usePlayMode } from "../../hooks/usePlayMode";
 import { useTransitEstimate } from "../../hooks/useTransitEstimate";
 import { TransitEstimateCard } from "./TransitEstimateCard";
@@ -365,16 +362,13 @@ export function TransitCreationPanel({
       {/* Vehicle appearance (omit for types without rendered vehicles; route edits change this in line detail settings). */}
       {!isEdit && selectedEntry && transitVehicleOptions(selectedEntry.transit_path_id).length > 0 && (
         <div className="bc-section">
-          <div className="bc-section-title">{t("transit.vehicleModel")}</div>
+          <div className="agent-detail-section-title">{t("transit.vehicleModel")}</div>
           <TransitVehicleSelector
             pathVariant={selectedEntry.transit_path_id}
             value={vehicleModel}
             onChange={setVehicleModel}
             disabled={isSaving}
           />
-          <div className="bc-description-text" style={{ marginTop: 6, opacity: 0.8 }}>
-            {t("transit.vehicleModelNote")}
-          </div>
         </div>
       )}
 
@@ -432,30 +426,24 @@ export function TransitCreationPanel({
               </div>
             </div>
           </div>
-          {!isEdit && selectedEntry.vehicle_type === VEHICLE_TRAM && (
-            <div className="bc-description-text" style={{ marginTop: 8, opacity: 0.8 }}>
-              {t("transit.autoPlatformNote")}
-            </div>
-          )}
         </div>
       )}
 
-      {/* Profitability estimate (instructions only until two stops exist). */}
-      {selectedEntry && (
+      {/* 収支見込み（試算中・結果・エラーがあるときだけ表示する）。 */}
+      {selectedEntry && (estimate || estimateLoading || estimateError) && (
         <div className="bc-section">
-          <div className="bc-section-title">{t("transit.estimate.title")}</div>
+          <div className="agent-detail-section-title">{t("transit.estimate.title")}</div>
           <TransitEstimateCard
             estimate={estimate}
             loading={estimateLoading}
             error={estimateError}
-            placeholder={t("transit.estimate.placeholder")}
           />
         </div>
       )}
 
       {error && (
         <div className="bc-section">
-          <div className="bc-description-text" style={{ color: "#fca5a5" }}>{error}</div>
+          <div className="bc-description-text" style={{ color: "var(--flat-danger)" }}>{error}</div>
         </div>
       )}
 

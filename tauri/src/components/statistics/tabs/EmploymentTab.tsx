@@ -90,10 +90,10 @@ const CHART_MARGIN = { top: 8, right: 16, left: -10, bottom: 0 };
 const Y_AXIS_WIDTH_REM = 4.07; // Y-axis width (rem). Convert to px with useRemPx when rendering.
 const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--flat-text-label)" };
 const TOOLTIP_STYLE = {
-  background: "var(--flat-raised)",
+  background: "var(--ui-pop-bg)",
   border: "none",
-  borderRadius: 0,
-  boxShadow: "var(--flat-shadow)",
+  borderRadius: "var(--ui-well-radius)",
+  boxShadow: "var(--ui-pop-edge)",
   fontSize: "1rem",
 };
 
@@ -127,7 +127,7 @@ function KpiCard({
   return (
     <div className="emp-kpi-card">
       <div className="emp-kpi-card__label">{label}</div>
-      <div className="emp-kpi-card__value" style={{ color: color ?? "var(--flat-text)" }}>
+      <div className="emp-kpi-card__value" style={{ color: color ?? "var(--ui-figure-fg)" }}>
         {value}
       </div>
       {sub && <div className="emp-kpi-card__sub">{sub}</div>}
@@ -219,7 +219,7 @@ export function EmploymentTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
           {/* ① KPI summary */}
           <div className="emp-card">
-            <h3 className="emp-card__title">
+            <h3 className="agent-detail-section-title emp-card__title">
               {t("statistics.employment.summaryTitle", "雇用サマリー")}
             </h3>
             <div className="emp-kpi-row">
@@ -256,7 +256,7 @@ export function EmploymentTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
           {/* ② Unemployment rate history */}
           <div className="emp-card emp-card--chart">
-            <h3 className="emp-card__title">
+            <h3 className="agent-detail-section-title emp-card__title">
               {t("statistics.employment.unemploymentTrendTitle", "失業率の推移")}
             </h3>
             <div className="emp-chart-container">
@@ -307,7 +307,7 @@ export function EmploymentTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
           {/* ③ Job demand by Skill */}
           <div className="emp-card">
-            <h3 className="emp-card__title">
+            <h3 className="agent-detail-section-title emp-card__title">
               {t("statistics.employment.skillDemandTitle", "スキル別 求人充足率")}
             </h3>
             <div className="emp-skill-list">
@@ -358,7 +358,7 @@ export function EmploymentTab({ apiBaseUrl }: { apiBaseUrl: string }) {
         {/* Right column: industry table */}
         <div className="emp-tab__right">
           <div className="emp-card emp-card--full">
-            <h3 className="emp-card__title">
+            <h3 className="agent-detail-section-title emp-card__title">
               {t("statistics.employment.industryTitle", "業種別 雇用状況")}
             </h3>
             <div className="emp-industry-table-wrapper">

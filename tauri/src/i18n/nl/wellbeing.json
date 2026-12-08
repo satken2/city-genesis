@@ -26,7 +26,7 @@
     "comfortCompositionDescription": "De bijdragen van de vijf factoren, op elkaar gestapeld; de totale hoogte is gelijk aan het leefcomfort. Bij onvoldoende woonruimte worden alle factoren met een vermenigvuldiger verlaagd.",
     "empty": "Nog geen beoordeelde huishoudgegevens.",
     "leisureDescription": "Beschikbare tijd en normale arbeidstijd staan op de rechteras, ontspanning en vrije tijd en tevredenheid huishoudens op de linkeras. Minder tijd betekent minder uitgaven aan vrije tijd.",
-    "workDescription": "De arbeidsprestatie schaalt mee ten opzichte van een basis van 8 uur. Langer werken kost vrije tijd, en langdurig meer dan 8 uur werken belast de gezondheid. Beleid geldt vanaf de volgende simulatie.",
+    "workDescription": "Wettelijke werktijd. Meer uren verhogen de arbeidsproductiviteit, maar verlagen de vrijetijdsbesteding.",
     "indicatorSwitch": "Indicator",
     "desc_satis_wealth": "Wordt niet bepaald door het inkomen, maar door hoeveel goederen huishoudens echt konden kopen, zoals kleding, bewerkte voeding, huishoudelijke apparaten en sieraden.",
     "desc_satis_leisure": "Wordt bepaald door hoeveel diensten huishoudens konden gebruiken, zoals uit eten gaan, ontspanning, schoonheidsverzorging en telecom. Lange reistijden en werkdagen kosten beschikbare tijd, en daarmee ook uitgaven.",

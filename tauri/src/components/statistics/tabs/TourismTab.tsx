@@ -55,10 +55,10 @@ const CHART_MARGIN = { top: 12, right: 16, left: -10, bottom: 0 };
 const Y_AXIS_WIDTH_REM = 4.44; // Y-axis width (rem). Convert to px with useRemPx when rendering.
 const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--flat-text-label)" };
 const TOOLTIP_STYLE = {
-  background: "var(--flat-raised)",
+  background: "var(--ui-pop-bg)",
   border: "none",
-  borderRadius: 0,
-  boxShadow: "var(--flat-shadow)",
+  borderRadius: "var(--ui-well-radius)",
+  boxShadow: "var(--ui-pop-edge)",
   fontSize: "1rem",
 };
 
@@ -134,7 +134,7 @@ export function TourismTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
   const renderFacilityList = (title: string, facilities: Facility[]) => (
     <div className="tourism-card">
-      <h3 className="tourism-card__title">{title}</h3>
+      <h3 className="agent-detail-section-title tourism-card__title">{title}</h3>
       <ul className="tourism-facility-list">
         {facilities.map((f) => (
           <li key={f.agent_id} className="tourism-facility-list__item">
@@ -150,12 +150,12 @@ export function TourismTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
   return (
     <div className="tourism-tab">
-      <h2 className="tourism-tab__title">{t("statistics.tourism.title")}</h2>
+      <h2 className="agent-detail-section-title tourism-tab__title">{t("statistics.tourism.title")}</h2>
 
       <div className="tourism-tab__grid">
         <div className="tourism-tab__col">
           <div className="tourism-card">
-            <h3 className="tourism-card__title">{t("statistics.tourism.chartCountHistory")}</h3>
+            <h3 className="agent-detail-section-title tourism-card__title">{t("statistics.tourism.chartCountHistory")}</h3>
             {renderHistoryChart(
               <>
                 <Line type="monotone" dataKey="tourist_count" name={t("statistics.tourism.seriesCount")} stroke="var(--flat-series-1)" strokeWidth={2} dot={{ r: 2 }} />
@@ -165,7 +165,7 @@ export function TourismTab({ apiBaseUrl }: { apiBaseUrl: string }) {
           </div>
 
           <div className="tourism-card">
-            <h3 className="tourism-card__title">{t("statistics.tourism.chartRevenueHistory")}</h3>
+            <h3 className="agent-detail-section-title tourism-card__title">{t("statistics.tourism.chartRevenueHistory")}</h3>
             {renderHistoryChart(
               <Line type="monotone" dataKey="tourism_revenue" name={t("statistics.tourism.seriesRevenue")} stroke="var(--flat-series-1)" strokeWidth={2} dot={{ r: 2 }} />,
               (value) => formatExactAmount(value, locale),
@@ -173,7 +173,7 @@ export function TourismTab({ apiBaseUrl }: { apiBaseUrl: string }) {
           </div>
 
           <div className="tourism-card">
-            <h3 className="tourism-card__title">{t("statistics.tourism.chartSatisfactionHistory")}</h3>
+            <h3 className="agent-detail-section-title tourism-card__title">{t("statistics.tourism.chartSatisfactionHistory")}</h3>
             {renderHistoryChart(
               <Line type="monotone" dataKey="satisfaction" name={t("statistics.tourism.seriesSatisfaction")} stroke="var(--flat-series-1)" strokeWidth={2} dot={{ r: 2 }} />,
               pct,

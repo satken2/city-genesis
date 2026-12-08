@@ -29,8 +29,8 @@
     "uiTheme": {
       "label": "Стиль вікон",
       "description": "Зовнішній вигляд вікон",
-      "console": "Пульт",
-      "signage": "Покажчики"
+      "console": "Стиль 1",
+      "signage": "Стиль 2"
     },
     "monitor": {
       "label": "Дисплей",
@@ -115,7 +115,7 @@
       "sfx": "Звукові ефекти"
     },
     "compute": {
-      "label": "Прискорення GPU",
+      "label": "Обчислення симуляції",
       "comingSoon": "Незабаром",
       "cpu": "CPU",
       "gpu": "GPU",

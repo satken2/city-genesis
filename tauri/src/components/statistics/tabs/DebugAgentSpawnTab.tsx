@@ -297,14 +297,14 @@ export function DebugAgentSpawnTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
   return (
     <div className="debug-spawn-tab">
-      <h2 className="debug-spawn-tab__title">{t("statistics.debugAgentSpawnTitle")}</h2>
+      <h2 className="agent-detail-section-title debug-spawn-tab__title">{t("statistics.debugAgentSpawnTitle")}</h2>
 
       <div className="debug-spawn-layout">
         <div className="debug-spawn-layout__main">
           {/* Top left: blocking-factor stacked bar chart */}
           <section className="debug-spawn-card">
             <div className="debug-spawn-card__header">
-              <h3 className="debug-spawn-card__title">
+              <h3 className="agent-detail-section-title debug-spawn-card__title">
                 {t("statistics.debugSpawnAgentSection")}
               </h3>
               <div className="debug-spawn-control">
@@ -377,7 +377,7 @@ export function DebugAgentSpawnTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
           {/* Bottom left: evaluation metric line chart */}
           <section className="debug-spawn-card">
-            <h3 className="debug-spawn-card__title">
+            <h3 className="agent-detail-section-title debug-spawn-card__title">
               {t("statistics.debugSpawnMetricsSection")}
             </h3>
             {hasMetricData ? (
@@ -444,7 +444,7 @@ export function DebugAgentSpawnTab({ apiBaseUrl }: { apiBaseUrl: string }) {
         {/* Right: industry scores for the latest Epoch (click a row to select an industry) */}
         <div className="debug-spawn-layout__side">
           <section className="debug-spawn-card debug-spawn-card--fill">
-            <h3 className="debug-spawn-card__title">
+            <h3 className="agent-detail-section-title debug-spawn-card__title">
               {t("statistics.debugSpawnAgentLatestTable")}
             </h3>
             {/* Financing gate. A single line outside the table because the threshold is shared by industries.

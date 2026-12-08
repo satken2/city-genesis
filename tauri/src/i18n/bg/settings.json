@@ -29,8 +29,8 @@
     "uiTheme": {
       "label": "Стил на прозорците",
       "description": "Външен вид на прозорците",
-      "console": "Пулт",
-      "signage": "Табели"
+      "console": "Стил 1",
+      "signage": "Стил 2"
     },
     "monitor": {
       "label": "Дисплей",
@@ -115,7 +115,7 @@
       "sfx": "Звукови ефекти"
     },
     "compute": {
-      "label": "GPU ускорение",
+      "label": "Изчисления на симулацията",
       "comingSoon": "Очаквайте скоро",
       "cpu": "CPU",
       "gpu": "GPU",

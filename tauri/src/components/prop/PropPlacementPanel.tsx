@@ -326,7 +326,7 @@ export function PropPlacementPanel({ apiBaseUrl, onClose }: PropPlacementPanelPr
       {/* Placement mode toggle (individual/area). */}
       {scenarioMode && (
         <div className="pc-section">
-          <div className="pc-section-title">{t("prop_placement.modeLabel")}</div>
+          <div className="agent-detail-section-title">{t("prop_placement.modeLabel")}</div>
           <div className="pp-mode-toggle">
             <button
               className={`pp-mode-btn ${mode === "instance" ? "active" : ""}`}
@@ -349,7 +349,7 @@ export function PropPlacementPanel({ apiBaseUrl, onClose }: PropPlacementPanelPr
       {/* Settings by mode. */}
       {selectedType !== null && (
         <div className="pc-section">
-          <div className="pc-section-title">{t("prop_placement.settings")}</div>
+          <div className="agent-detail-section-title">{t("prop_placement.settings")}</div>
 
           {mode === "instance" ? (
             <>

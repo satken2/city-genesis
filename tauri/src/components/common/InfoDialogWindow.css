@@ -1,4 +1,7 @@
-/* Rendered on the popup base, so the root needs no background, border, or shadow. */
+/*
+ * Rendered on the popup base, so the root needs no background, border, or shadow. Looks come from the App.css UI
+ * theme role tokens.
+ */
 .info-dialog {
   display: flex;
   flex-direction: column;
@@ -26,7 +29,9 @@
   flex: 0 0 50%;
   min-height: 0;
   overflow: hidden;
-  background-color: var(--flat-sunken);
+  border-radius: var(--ui-well-radius);
+  background-color: var(--ui-well-bg);
+  box-shadow: var(--ui-well-edge);
 }
 
 .info-dialog-image img {
@@ -61,14 +66,10 @@
   color: var(--flat-text);
 }
 
+/* The look comes from the shared App.css agent-detail-section-title. */
 .info-dialog-subheading {
   margin: 0;
-  padding-block: 2px;
-  padding-inline: 8px 0;
   font-size: 1rem;
-  font-weight: 600;
-  color: var(--flat-text-label);
-  box-shadow: inset calc(3px * var(--inline-sign)) 0 0 var(--flat-accent);
 }
 
 .info-dialog-text {
@@ -103,15 +104,16 @@
   padding: 8px 28px;
   font-size: 1rem;
   font-weight: 600;
-  background-color: var(--flat-selected);
+  background-color: var(--ui-key-on-bg);
   border: none;
-  border-radius: 0;
-  color: var(--flat-text);
+  border-radius: var(--ui-radius);
+  color: var(--ui-key-on-fg);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
 }
 
 .info-dialog-button:hover:not(:disabled) {
-  background-color: var(--flat-selected-hover);
+  background-color: var(--ui-key-on-hover);
 }
 
 .info-dialog-button:disabled {

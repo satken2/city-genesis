@@ -122,7 +122,7 @@ export function PathBuildSections({
       {pc.selectedVariant !== null && !pc.isLayoutBuild &&
         (pc.heightEditable || !pc.isInfrastructure || pc.hasPlatformSide) && (
         <div className="pc-section">
-          <div className="pc-section-title">{t("path_construction.shape", "形状")}</div>
+          <div className="agent-detail-section-title">{t("path_construction.shape", "形状")}</div>
 
 
           {/*
@@ -276,7 +276,7 @@ export function PathBuildSections({
  */}
       {pc.selectedVariant !== null && (
         <div className="pc-section">
-          <div className="pc-section-title">
+          <div className="agent-detail-section-title">
             {t("path_construction.costInfo", "建設費用")}
           </div>
           {pc.nodes.length < 2 ? (

@@ -29,8 +29,8 @@
     "uiTheme": {
       "label": "Fönsterstil",
       "description": "Fönstrens utseende",
-      "console": "Konsol",
-      "signage": "Skyltning"
+      "console": "Stil 1",
+      "signage": "Stil 2"
     },
     "monitor": {
       "label": "Bildskärm",
@@ -115,7 +115,7 @@
       "sfx": "Ljudeffekter"
     },
     "compute": {
-      "label": "GPU-acceleration",
+      "label": "Simuleringsberäkning",
       "comingSoon": "Kommer snart",
       "cpu": "CPU",
       "gpu": "GPU",

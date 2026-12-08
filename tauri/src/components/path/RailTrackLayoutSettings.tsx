@@ -58,7 +58,7 @@ export function RailTrackLayoutSettings({
   if (isMultiTrackRailVariant(variant)) {
     return (
       <div className="pc-section">
-        <div className="pc-section-title">{t("path_construction.rail.parallel", "並走")}</div>
+        <div className="agent-detail-section-title">{t("path_construction.rail.parallel", "並走")}</div>
         <div className="pc-description-text">{t("path_construction.rail.builtInDoubleTrack")}</div>
       </div>
     );
@@ -66,7 +66,7 @@ export function RailTrackLayoutSettings({
 
   return (
     <div className="pc-section">
-      <div className="pc-section-title">{t("path_construction.rail.parallel", "並走")}</div>
+      <div className="agent-detail-section-title">{t("path_construction.rail.parallel", "並走")}</div>
 
       {/* Track count. */}
       <div className="pc-rail-field">

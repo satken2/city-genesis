@@ -29,8 +29,8 @@
     "uiTheme": {
       "label": "Styl oken",
       "description": "Vzhled oken",
-      "console": "Ovládací pult",
-      "signage": "Značení"
+      "console": "Styl 1",
+      "signage": "Styl 2"
     },
     "monitor": {
       "label": "Displej",
@@ -115,7 +115,7 @@
       "sfx": "Zvukové efekty"
     },
     "compute": {
-      "label": "Akcelerace GPU",
+      "label": "Výpočet simulace",
       "comingSoon": "Již brzy",
       "cpu": "CPU",
       "gpu": "GPU",

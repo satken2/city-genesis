@@ -26,7 +26,7 @@
     "comfortCompositionDescription": "Skumulowane punkty udziału pięciu czynników; wysokość słupka odpowiada komfortowi życia. Przy niedoborze mieszkań wszystkie czynniki są pomniejszane mnożnikiem.",
     "empty": "Brak ocenionych danych gospodarstw domowych.",
     "leisureDescription": "Czas wolny i nominalny czas pracy odnoszą się do prawej osi, a rozrywka i wypoczynek oraz zadowolenie gospodarstw domowych – do lewej. Mniej czasu oznacza mniejsze wydatki na rozrywkę.",
-    "workDescription": "Ilość pracy rośnie proporcjonalnie względem 8-godzinnego dnia. Dłuższa praca zmniejsza czas wolny, a długotrwała praca powyżej 8 godzin obciąża zdrowie. Polityka obowiązuje od następnej symulacji.",
+    "workDescription": "Ustawowy czas pracy. Więcej godzin zwiększa wydajność pracy, ale zmniejsza konsumpcję na czas wolny.",
     "indicatorSwitch": "Wskaźnik",
     "desc_satis_wealth": "Zależy nie od dochodów, lecz od tego, ile odzieży, przetworzonej żywności, sprzętu AGD, biżuterii itp. udało się faktycznie kupić.",
     "desc_satis_leisure": "Zależy od tego, z ilu usług udało się skorzystać: gastronomii, rozrywki, usług kosmetycznych, łączności itp. Długie dojazdy i praca zmniejszają czas wolny, a wraz z nim wydatki.",

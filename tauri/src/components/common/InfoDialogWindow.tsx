@@ -8,8 +8,8 @@
  * 試験版の案内から「次へ」を押すと、紹介と設定を並べられる横長のシナリオ開始ウィンドウを開く。
  *
  * Page kinds:
- * - text: image above; heading, subheading, and explanation below. Text is passed as translation keys so it follows
- *   the display language (development notice, tutorial introduction).
+ * - text: optional image above; heading, subheading, and explanation below. Text is passed as translation keys so it
+ *   follows the display language (development notice, tutorial introduction).
  * - scenario_start: two columns for the landscape scenario start window. The author's introduction (thumbnail, title,
  *   description, completion conditions) on the start side, matching the scenario details on the New Game screen, and
  *   the settings chosen after the city appears (StartSettingsPage) on the end side. Multilingual text resolves in the
@@ -126,7 +126,7 @@ function TextPageView({ page }: { page: TextPage }) {
       )}
       <div className="info-dialog-content">
         <h2 className="info-dialog-heading">{t(page.headingKey)}</h2>
-        <h3 className="info-dialog-subheading">{t(page.subheadingKey)}</h3>
+        <h3 className="agent-detail-section-title info-dialog-subheading">{t(page.subheadingKey)}</h3>
         <p className="info-dialog-text">{t(page.textKey)}</p>
       </div>
     </>
@@ -151,7 +151,7 @@ function ScenarioPageView({ apiBaseUrl, scenario }: { apiBaseUrl: string; scenar
         <p className="info-dialog-text info-dialog-text--authored">
           {resolveLocalizedText(scenario.scenario_description, i18n.language) || t("newGame.detailNoDescription")}
         </p>
-        <h3 className="info-dialog-subheading">{t("newGame.detailObjectiveLabel")}</h3>
+        <h3 className="agent-detail-section-title info-dialog-subheading">{t("newGame.detailObjectiveLabel")}</h3>
         <p className="info-dialog-text info-dialog-text--authored">
           {resolveLocalizedText(scenario.scenario_objective, i18n.language) || t("newGame.detailNoObjective")}
         </p>

@@ -32,7 +32,7 @@ export function PathBuildMethodSection({
 
   return (
     <div className="pc-section">
-      <div className="pc-section-title">{t("path_construction.buildMethod.title")}</div>
+      <div className="agent-detail-section-title">{t("path_construction.buildMethod.title")}</div>
       <div className="pc-platform-side-group">
         {methods.map((method) => (
           <button

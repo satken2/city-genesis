@@ -29,11 +29,9 @@ type TransitEstimateCardProps = {
   estimate: TransitLineEstimate | null;
   loading: boolean;
   error: string | null;
-  /** Instructions while estimate inputs are incomplete (e.g. fewer than two stops). */
-  placeholder?: string;
 };
 
-export function TransitEstimateCard({ estimate, loading, error, placeholder }: TransitEstimateCardProps) {
+export function TransitEstimateCard({ estimate, loading, error }: TransitEstimateCardProps) {
   const { t, i18n } = useTranslation();
   useCurrencyUnit();
   const locale = resolveIntlLocale(i18n.language);
@@ -42,8 +40,7 @@ export function TransitEstimateCard({ estimate, loading, error, placeholder }: T
     return <p className="transit-estimate__error">{error}</p>;
   }
   if (!estimate) {
-    const text = loading ? t("transit.estimate.loading") : placeholder;
-    return text ? <p className="transit-estimate__muted">{text}</p> : null;
+    return loading ? <p className="transit-estimate__muted">{t("transit.estimate.loading")}</p> : null;
   }
   // Retain the previous result faded during fetching to prevent content from disappearing and jumping on each input.
   const rootClass = `transit-estimate${loading ? " transit-estimate--stale" : ""}`;

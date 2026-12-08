@@ -102,10 +102,10 @@ const getBinColor = (binStr: string) => {
 };
 
 const TOOLTIP_STYLE = {
-  background: "var(--flat-raised)",
+  background: "var(--ui-pop-bg)",
   border: "none",
-  borderRadius: 0,
-  boxShadow: "var(--flat-shadow)",
+  borderRadius: "var(--ui-well-radius)",
+  boxShadow: "var(--ui-pop-edge)",
   fontSize: "1rem",
 };
 
@@ -221,7 +221,7 @@ export function EducationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
   // Render the school list table.
   const renderSchoolTable = () => (
     <section className="edu-schools-list">
-      <h3 className="edu-schools-list__title">
+      <h3 className="agent-detail-section-title edu-schools-list__title">
         {t("statistics.education.schoolsTitle", "教育機関一覧")}
         <span className="edu-schools-list__count">({schools.length})</span>
       </h3>
@@ -299,7 +299,7 @@ export function EducationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
           {/* Education level pie chart + labor Skill radar chart side by side */}
           <div className="edu-tab__charts-row">
             <div className="edu-card edu-card--half">
-              <h3 className="edu-card__title">
+              <h3 className="agent-detail-section-title edu-card__title">
                 {t("statistics.education.levelTitle", "教育水準分布")}
               </h3>
               <div className="edu-card__chart-container-level">
@@ -347,7 +347,7 @@ export function EducationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
             </div>
 
             <div className="edu-card edu-card--half">
-              <h3 className="edu-card__title">
+              <h3 className="agent-detail-section-title edu-card__title">
                 {t("statistics.education.skillsRadarTitle", "労働スキルレベル (平均値)")}
               </h3>
               <div className="edu-card__chart-container-radar">
@@ -389,7 +389,7 @@ export function EducationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
             return (
               <div key={card.skill_id} className="edu-skill-card">
-                <h4 className="edu-skill-card__title">
+                <h4 className="agent-detail-section-title edu-skill-card__title">
                   {getSkillDisplayName(card.skill_name)}
                 </h4>
                 <div className="edu-skill-card__chart-w">

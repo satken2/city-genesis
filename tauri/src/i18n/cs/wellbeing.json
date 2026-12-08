@@ -26,7 +26,7 @@
     "comfortCompositionDescription": "Příspěvky pěti faktorů naskládané na sebe; výška sloupce odpovídá pohodlí života. Při nedostatku bydlení se všechny faktory sníží násobitelem.",
     "empty": "Zatím nejsou k dispozici žádná data o hodnocení domácností.",
     "leisureDescription": "Disponibilní čas a stanovená pracovní doba patří k pravé ose, zábava a volný čas a spokojenost domácností k levé. Při nedostatku času klesají výdaje na volnočasové aktivity.",
-    "workDescription": "Množství odvedené práce se odvíjí úměrně od základu 8 hodin. Dlouhá pracovní doba ubírá volný čas a dlouhodobá práce nad 8 hodin zatěžuje zdraví. Opatření platí od příští simulace.",
+    "workDescription": "Zákonná pracovní doba. Více hodin zvyšuje produktivitu práce, ale snižuje výdaje za volný čas.",
     "indicatorSwitch": "Ukazatel",
     "desc_satis_wealth": "Neurčuje ho příjem, ale množství oblečení, zpracovaných potravin, spotřebičů, šperků a dalšího zboží, které domácnosti skutečně dokázaly koupit.",
     "desc_satis_leisure": "Určuje ho množství využitých služeb, jako je stravování v restauracích, zábava, péče o krásu nebo telekomunikace. Dlouhé dojíždění a pracovní doba zkracují disponibilní čas, a tím i výdaje.",

@@ -26,7 +26,7 @@
     "comfortCompositionDescription": "5 unsurun katkı puanlarının yığılmasıdır; yükseklik yaşam konforuna eşittir. Konut yetersizse tüm unsurlar bir çarpanla azaltılır.",
     "empty": "Değerlendirilmiş hane verisi yok.",
     "leisureDescription": "Serbest zaman ve standart çalışma süresi sağ eksende, eğlence ve boş zaman ile hane memnuniyeti sol eksendedir. Zaman azaldığında boş zaman harcamaları da azalır.",
-    "workDescription": "Çalışma miktarı 8 saat esas alınarak orantılı belirlenir. Uzun çalışma boş zamanı azaltır; 8 saati aşan çalışmanın sürmesi sağlığa yük bindirir. Politika bir sonraki simülasyondan itibaren uygulanır.",
+    "workDescription": "Yasal çalışma süresidir. Süreyi artırmak iş gücü verimliliğini yükseltir ancak boş zaman harcamalarını azaltır.",
     "indicatorSwitch": "Gösterge",
     "desc_satis_wealth": "Gelire değil; giyim, işlenmiş gıda, ev aletleri, mücevher gibi ürünlerden gerçekte ne kadar satın alınabildiğine göre belirlenir.",
     "desc_satis_leisure": "Dışarıda yemek, eğlence, güzellik ve iletişim gibi hizmetlerden ne kadar yararlanılabildiğine göre belirlenir. İşe gidiş ve çalışma süresi uzun olursa serbest zaman, dolayısıyla harcamalar da azalır.",

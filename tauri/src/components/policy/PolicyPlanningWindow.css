@@ -6,7 +6,6 @@
   padding: 1.2rem;
   gap: 0.7rem;
   overflow: hidden;
-  background: var(--flat-sunken);
   color: var(--flat-text-body);
 }
 
@@ -14,12 +13,13 @@
 .policy-selector-title { margin: 0; font-size: 1rem; font-weight: 500; }
 /* 左に調査先の一覧、右に選んだものの木。問題が多いときは問題の欄だけをスクロールし、指標はいつも見えるようにする。 */
 .policy-body { display: flex; gap: 1.2rem; flex: 1; min-height: 0; }
-.policy-planning button { font: inherit; font-size: 1rem; border-radius: 0; }
+.policy-planning button { font: inherit; font-size: 1rem; border-radius: var(--ui-radius); }
 .policy-planning button:focus-visible { outline: 2px solid var(--flat-accent); outline-offset: 2px; }
 .policy-selector { display: flex; flex-direction: column; gap: 0.9rem; flex: 0 0 24rem; min-height: 0; }
 .policy-problems { display: flex; flex-direction: column; gap: 0.9rem; flex: 1; min-height: 6rem; overflow-y: auto; padding-inline-end: 0.4rem; }
 .policy-section { display: flex; flex-direction: column; gap: 0.4rem; }
-.policy-section-title { margin: 0; font-size: 1rem; font-weight: 700; color: var(--flat-text-label); }
+/* 節の見出しの見た目は App.css の共通の agent-detail-section-title。 */
+.policy-section-title { font-size: 1rem; }
 .policy-problem-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
 /* 警告は赤、注意は黄で、ひと目で区別できるようにする。 */
 .policy-problem {
@@ -28,19 +28,20 @@
   gap: 0.7rem;
   width: 100%;
   padding: 0.5rem 0.7rem;
-  border: 1px solid rgba(239, 68, 68, 0.35);
-  background: rgba(239, 68, 68, 0.08);
-  color: inherit;
+  border: none;
+  background: var(--ui-danger-bg);
+  color: var(--ui-danger-fg);
+  box-shadow: var(--ui-danger-edge);
   text-align: start;
   cursor: pointer;
 }
-.policy-problem:hover { background: rgba(239, 68, 68, 0.18); }
-.policy-problem--caution { border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.08); }
-.policy-problem--caution:hover { background: rgba(245, 158, 11, 0.18); }
+.policy-problem:hover { background: color-mix(in srgb, var(--ui-danger-bg) 88%, #ffffff); }
+.policy-problem--caution { background: var(--ui-warn-bg); color: var(--ui-warn-fg); box-shadow: var(--ui-warn-edge); }
+.policy-problem--caution:hover { background: color-mix(in srgb, var(--ui-warn-bg) 88%, #ffffff); }
 .policy-planning .policy-problem--selected { outline: 2px solid var(--flat-accent); outline-offset: -2px; }
 .policy-problem-icon { width: 1.5rem; height: 1.5rem; object-fit: contain; flex-shrink: 0; }
 .policy-problem-message { flex: 1; min-width: 0; line-height: 1.4; }
-.policy-problem-date { flex-shrink: 0; font-size: 0.9rem; color: var(--flat-text-label); white-space: nowrap; }
+.policy-problem-date { flex-shrink: 0; font-size: 0.9rem; white-space: nowrap; }
 .policy-indicators { display: flex; flex-direction: column; gap: 0.4rem; }
 .policy-indicator {
   display: inline-flex;
@@ -49,14 +50,16 @@
   gap: 0.45rem;
   padding: 0.45rem 1rem;
   border: 0;
-  background: var(--flat-raised);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
 }
-.policy-indicator:hover { background: var(--flat-raised-hover); }
-.policy-indicator--selected { background: var(--flat-selected); box-shadow: inset calc(3px * var(--inline-sign)) 0 0 var(--flat-accent); }
-.policy-indicator--selected:hover { background: var(--flat-selected-hover); }
+.policy-indicator:hover { background: var(--ui-key-hover); }
+.policy-indicator--selected { background: var(--ui-key-on-bg); color: var(--ui-key-on-fg); }
+.policy-indicator--selected:hover { background: var(--ui-key-on-hover); }
 .policy-investigation { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
-.policy-tree-scroll { overflow: auto; min-height: 0; flex: 1; border-inline-start: 1px solid var(--flat-raised-hover); }
-.policy-clear { align-items: center; justify-content: center; border-inline-start: 1px solid var(--flat-raised-hover); color: var(--flat-text-label); }
+.policy-tree-scroll { overflow: auto; min-height: 0; flex: 1; }
+.policy-clear { align-items: center; justify-content: center; color: var(--flat-text-label); }
 .policy-diagram { position: relative; padding-block: 0.2rem 1rem; padding-inline: 1.4rem 1rem; --policy-indent: 3rem; }
 .policy-rows { list-style: none; margin: 0; padding: 0; }
 .policy-row { display: grid; grid-template-rows: 1fr; --policy-row-gap: 1.3rem; padding-inline-start: calc(var(--policy-depth) * var(--policy-indent)); margin-bottom: var(--policy-row-gap); }
@@ -79,31 +82,32 @@
   from { grid-template-rows: 1fr; margin-bottom: var(--policy-row-gap); opacity: 1; overflow: hidden; }
   to { grid-template-rows: 0fr; margin-bottom: 0; opacity: 0; overflow: hidden; }
 }
+/* 原因は板、事象は警告の板。詳細を開けるカードは、指したときに地を少し明るくする。 */
 .policy-finding {
   position: relative;
-  --policy-card-accent: var(--flat-selected);
-  --policy-card-evidence: var(--flat-raised-hover);
+  --policy-card-bg: var(--ui-plate-bg);
+  --policy-card-evidence: var(--flat-text-label);
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border: 1px solid color-mix(in srgb, var(--flat-accent) 65%, white);
-  border-radius: 0.65rem;
-  background: color-mix(in srgb, var(--flat-accent) 28%, white);
-  color: var(--flat-sunken);
-  box-shadow: 0 3px 10px rgb(0 0 0 / 12%);
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--policy-card-bg);
+  color: var(--flat-text);
+  box-shadow: var(--ui-plate-edge);
   overflow-wrap: anywhere;
 }
 .policy-finding--event {
-  --policy-card-accent: var(--flat-warn-surface);
-  --policy-card-evidence: var(--flat-warn-surface);
-  background: color-mix(in srgb, var(--flat-warn) 55%, white);
-  border-color: var(--flat-warn);
+  --policy-card-bg: var(--ui-warn-bg);
+  --policy-card-evidence: var(--ui-warn-sub);
+  color: var(--ui-warn-fg);
+  box-shadow: var(--ui-warn-edge);
 }
 .policy-finding-open { all: unset; position: absolute; inset: 0; border-radius: inherit; cursor: pointer; }
 .policy-finding--interactive .policy-finding-content { position: relative; pointer-events: none; }
 .policy-finding--interactive .policy-actions { pointer-events: auto; }
-.policy-finding:has(> .policy-finding-open:hover) { border-color: var(--policy-card-accent); }
-.policy-finding > .policy-finding-open:focus-visible { outline: 2px solid var(--policy-card-accent); outline-offset: 3px; }
+.policy-finding:has(> .policy-finding-open:hover) { background: color-mix(in srgb, var(--policy-card-bg) 88%, #ffffff); }
+.policy-finding > .policy-finding-open:focus-visible { outline: 2px solid var(--flat-accent); outline-offset: 3px; }
 .policy-finding-content { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 0.2rem 0.75rem; padding: 0.65rem 1rem; }
 .policy-finding-content--plain { grid-template-columns: minmax(0, 1fr); }
 .policy-event-icon { width: 2rem; height: 2rem; object-fit: contain; align-self: start; }
@@ -112,9 +116,10 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.2rem 0.55rem;
-  border-radius: 0.3rem;
-  background: color-mix(in srgb, var(--policy-card-accent) 12%, transparent);
-  color: var(--policy-card-accent);
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-well-bg);
+  color: var(--flat-accent);
+  box-shadow: var(--ui-well-edge);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -141,24 +146,24 @@
   flex: 1 1 18rem;
   min-width: 0;
   padding: 0.4rem 0.75rem;
-  border: 1px solid color-mix(in srgb, var(--flat-selected) 25%, transparent);
-  border-radius: 0.35rem;
-  background: color-mix(in srgb, white 45%, transparent);
-  color: var(--flat-sunken);
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   text-align: start;
   line-height: 1.45;
-  transition: background 120ms, border-color 120ms;
+  transition: background 120ms;
 }
-.policy-actions button:hover:not(:disabled) { background: color-mix(in srgb, white 75%, transparent); border-color: var(--flat-selected); }
+.policy-actions button:hover:not(:disabled) { background: var(--ui-key-hover); }
 .policy-actions button:disabled { opacity: 0.45; cursor: not-allowed; }
 .policy-advice-icon { width: 1.5rem; height: 1.5rem; object-fit: contain; flex-shrink: 0; }
 .policy-action-label { flex: 1; min-width: 0; }
-.policy-action-arrow { position: relative; flex: 0 0 1rem; height: 1rem; color: var(--flat-selected); }
+.policy-action-arrow { position: relative; flex: 0 0 1rem; height: 1rem; }
 .policy-actions button[aria-expanded] .policy-action-arrow { transform: rotate(90deg); transition: transform 160ms ease-out; }
 .policy-actions button[aria-expanded="true"] .policy-action-arrow { transform: rotate(-90deg); }
 .policy-action-arrow::before { content: ""; position: absolute; top: calc(50% - 1px); left: 0; width: 0.9rem; border-top: 2px solid currentColor; }
 .policy-action-arrow::after { content: ""; position: absolute; right: 0.1rem; top: calc(50% - 0.25rem); width: 0.5rem; height: 0.5rem; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
-.policy-finding button:focus-visible { outline-color: var(--flat-selected); }
 .policy-connections { position: absolute; top: 0; left: 0; z-index: 2; overflow: visible; pointer-events: none; color: var(--flat-text-muted); }
 .policy-message { padding: 1rem; color: var(--flat-text-label); }
 .policy-error { color: var(--flat-danger); }
@@ -174,6 +179,5 @@
   .policy-planning { padding: 0.8rem; }
   .policy-body { flex-direction: column; }
   .policy-selector { flex: 0 1 40%; }
-  .policy-tree-scroll { border-inline-start: 0; border-top: 1px solid var(--flat-raised-hover); }
   .policy-diagram { padding: 0.8rem 0.4rem; --policy-indent: 1.6rem; }
 }

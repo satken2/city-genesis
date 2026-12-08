@@ -21,20 +21,30 @@
   flex: 0 0 140px;
   padding: 4px 6px;
   font-size: 1rem;
-  background: var(--panel-bg, #1e1e2e);
-  color: var(--text, #e0e0e0);
-  border: 1px solid var(--border, #444);
-  border-radius: 4px;
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+  border: none;
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-well-edge);
 }
 
 .property-edit-input {
   flex: 1;
   padding: 4px 6px;
   font-size: 1rem;
-  background: var(--panel-bg, #1e1e2e);
-  color: var(--text, #e0e0e0);
-  border: 1px solid var(--border, #444);
-  border-radius: 4px;
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+  border: none;
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-well-edge);
+}
+
+.property-edit-select:focus,
+.property-edit-input:focus,
+.property-edit-field-input:focus,
+.property-edit-field-textarea:focus {
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 .property-edit-input:disabled {
@@ -46,15 +56,16 @@
   padding: 4px 14px;
   font-size: 1rem;
   font-weight: 600;
-  color: #fff;
-  background: #3b82f6;
+  color: var(--ui-key-on-fg);
+  background: var(--ui-key-on-bg);
   border: none;
-  border-radius: 4px;
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
 }
 
 .property-edit-load-btn:hover:not(:disabled) {
-  background: #2563eb;
+  background: var(--ui-key-on-hover);
 }
 
 .property-edit-load-btn:disabled {
@@ -64,25 +75,27 @@
 
 /* ---- Errors / messages ---- */
 .property-edit-error {
-  color: #f87171;
+  color: var(--ui-danger-fg);
   font-size: 1rem;
-  background: rgba(248, 113, 113, 0.1);
+  background: var(--ui-danger-bg);
+  box-shadow: var(--ui-danger-edge);
   padding: 6px 8px;
-  border-radius: 4px;
+  border-radius: var(--ui-radius);
   flex-shrink: 0;
 }
 
 .property-edit-message {
-  color: #4ade80;
+  color: var(--flat-good);
   font-size: 1rem;
-  background: rgba(74, 222, 128, 0.1);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
   padding: 6px 8px;
-  border-radius: 4px;
+  border-radius: var(--ui-radius);
   flex-shrink: 0;
 }
 
 .property-edit-loading {
-  color: var(--muted, #888);
+  color: var(--flat-text-label);
   font-size: 1rem;
   text-align: center;
   padding: 16px 0;
@@ -102,21 +115,28 @@
   align-items: center;
   gap: 8px;
   padding: 3px 6px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--ui-radius);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
 }
 
+/* Unsaved fields are drawn as warning plates; the label and the dirty mark take the warning text color. */
 .property-edit-field--dirty {
-  background: rgba(250, 204, 21, 0.08);
+  background: var(--ui-warn-bg);
+  box-shadow: var(--ui-warn-edge);
 }
 
 .property-edit-field-label {
   flex: 0 0 150px;
   font-size: 1rem;
-  color: var(--muted, #888);
+  color: var(--flat-text-label);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.property-edit-field--dirty .property-edit-field-label {
+  color: var(--ui-warn-fg);
 }
 
 .property-edit-field-control {
@@ -130,10 +150,11 @@
   flex: 1;
   padding: 2px 6px;
   font-size: 1rem;
-  background: var(--panel-bg, #1e1e2e);
-  color: var(--text, #e0e0e0);
-  border: 1px solid var(--border, #555);
-  border-radius: 3px;
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+  border: none;
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-well-edge);
 }
 
 .property-edit-field-input--readonly {
@@ -142,7 +163,7 @@
 }
 
 .property-edit-field-dirty-mark {
-  color: #facc15;
+  color: var(--ui-warn-fg);
   font-weight: bold;
   font-size: 1.25rem;
   flex-shrink: 0;
@@ -151,10 +172,11 @@
 
 .property-edit-field-type-badge {
   font-size: 0.9rem;
-  color: var(--muted, #666);
-  background: rgba(255, 255, 255, 0.05);
+  color: var(--flat-text-muted);
+  background: var(--ui-well-bg);
+  box-shadow: var(--ui-well-edge);
   padding: 1px 5px;
-  border-radius: 3px;
+  border-radius: var(--ui-well-radius);
   flex-shrink: 0;
 }
 
@@ -166,12 +188,13 @@
 }
 
 .property-edit-checkbox {
+  accent-color: var(--flat-accent);
   cursor: pointer;
 }
 
 .property-edit-checkbox-text {
   font-size: 1rem;
-  color: var(--text, #e0e0e0);
+  color: var(--flat-text);
 }
 
 /* ---- Action buttons ---- */
@@ -180,14 +203,14 @@
   display: flex;
   gap: 8px;
   padding-top: 8px;
-  border-top: 1px solid var(--border, #444);
 }
 
 .property-edit-btn {
   flex: 1;
   padding: 8px 0;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-key-edge);
   font-size: 1rem;
   cursor: pointer;
   font-weight: 600;
@@ -199,21 +222,21 @@
 }
 
 .property-edit-btn--save {
-  background: #3b82f6;
-  color: #fff;
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
 }
 
 .property-edit-btn--save:hover:not(:disabled) {
-  background: #2563eb;
+  background: var(--ui-key-on-hover);
 }
 
 .property-edit-btn--delete {
-  background: #ef4444;
-  color: #fff;
+  background: var(--ui-key-danger-bg);
+  color: var(--ui-key-danger-fg);
 }
 
 .property-edit-btn--delete:hover:not(:disabled) {
-  background: #dc2626;
+  background: var(--ui-key-danger-hover);
 }
 
 .property-edit-field--textarea {
@@ -236,24 +259,21 @@
   padding: 4px 6px;
   font-family: Consolas, Monaco, monospace;
   font-size: 1rem;
-  background: var(--panel-bg, #1e1e2e);
-  color: var(--text, #e0e0e0);
-  border: 1px solid var(--border, #555);
-  border-radius: 3px;
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+  border: none;
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-well-edge);
   resize: vertical;
   min-height: 80px;
 }
 
-.property-edit-field-textarea:focus {
-  outline: none;
-  border-color: #3b82f6;
-}
-
 .property-edit-field-textarea--error {
-  border-color: #ef4444;
+  outline: 1px solid var(--flat-danger);
+  outline-offset: -1px;
 }
 
 .property-edit-field-error-text {
-  color: #f87171;
+  color: var(--flat-danger);
   font-size: 1rem;
 }

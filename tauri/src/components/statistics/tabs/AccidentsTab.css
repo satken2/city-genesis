@@ -31,10 +31,7 @@
 }
 
 .accidents-summary-title {
-  margin: 0 0 6px 0;
   font-size: 1.08rem;
-  font-weight: 600;
-  color: var(--flat-text-body);
 }
 
 .accidents-summary-grid {
@@ -63,7 +60,7 @@
 .accidents-summary-item__value {
   font-size: 2.08rem;
   font-weight: 700;
-  color: var(--flat-text);
+  color: var(--ui-figure-fg);
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
@@ -124,10 +121,7 @@
 }
 
 .accidents-chart__title {
-  margin: 0 0 2px;
   font-size: 1.08rem;
-  font-weight: 600;
-  color: var(--flat-text-body);
   flex: 0 0 auto;
 }
 
@@ -153,27 +147,25 @@
 }
 
 .accidents-list__title {
-  margin: 0;
   font-size: 1.08rem;
-  font-weight: 600;
-  color: var(--flat-text-body);
   display: flex;
   align-items: baseline;
   gap: 6px;
   flex: 0 0 auto;
 }
 
+/* Count inside the heading. It keeps the heading color so it stays readable on any heading plate. */
 .accidents-list__count {
   font-size: 1rem;
   font-weight: 400;
-  color: var(--flat-text-label);
+  color: inherit;
 }
 
 .accidents-list__body {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  background: var(--flat-surface);
+  border-radius: var(--ui-well-radius);
 }
 
 .accidents-list__empty {
@@ -200,9 +192,9 @@
   text-align: start;
   padding: 5px 8px;
   font-weight: 600;
-  background: var(--flat-raised);
-  color: var(--flat-text-label);
-  border-bottom: 1px solid var(--flat-raised-hover);
+  background: var(--ui-table-head-bg);
+  color: var(--ui-table-head-fg);
+  box-shadow: var(--ui-table-head-edge);
 }
 
 .accidents-table th.accidents-table__th--num {
@@ -212,7 +204,9 @@
 .accidents-table td {
   padding: 5px 8px;
   color: var(--flat-text);
-  border-bottom: 1px solid var(--flat-raised);
+  border-bottom: var(--ui-rule);
+  background: var(--ui-field-bg);
+  background-clip: padding-box;
   vertical-align: middle;
 }
 
@@ -237,24 +231,14 @@
   color: var(--flat-danger); /* Warning color */
 }
 
+/* Entity links keep the App.css .entity-link look and truncate long names. */
 .accidents-table .entity-link {
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--flat-accent);
-  cursor: pointer;
   font: inherit;
   text-align: start;
-  text-decoration: none;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.accidents-table .entity-link:hover {
-  text-decoration: underline;
-  color: var(--flat-text);
 }
 
 /* Meter */
@@ -268,13 +252,19 @@
 .usage-meter__track {
   flex: 1;
   height: 6px;
-  background: var(--flat-sunken);
+  background: var(--ui-meter-bg);
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-meter-edge);
+  padding: var(--ui-meter-pad);
+  box-sizing: border-box;
   overflow: hidden;
 }
 
 .usage-meter__fill {
   height: 100%;
   transition: width 0.3s ease;
+  -webkit-mask-image: var(--ui-meter-mask);
+  mask-image: var(--ui-meter-mask);
 }
 
 .usage-meter__label {

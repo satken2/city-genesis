@@ -29,8 +29,8 @@
     "uiTheme": {
       "label": "ウィンドウのデザイン",
       "description": "ウィンドウの見た目です",
-      "console": "操作盤",
-      "signage": "標識"
+      "console": "スタイル1",
+      "signage": "スタイル2"
     },
     "monitor": {
       "label": "ディスプレイ",
@@ -115,7 +115,7 @@
       "sfx": "サウンドエフェクト"
     },
     "compute": {
-      "label": "GPUアクセラレーション",
+      "label": "シミュレーション計算",
       "comingSoon": "Coming soon",
       "cpu": "CPU",
       "gpu": "GPU",

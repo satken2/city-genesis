@@ -37,7 +37,7 @@ input[type="range"] {
 }
 
 /* =========================================================================
- * Shared flat palette. Used by top menu windows (new game, save/load, epoch results). Solid rectangles and
+ * Shared flat palette. Used by top menu windows (new game, save/load). Solid rectangles and
  * drop shadows express surface elevation without borders, rounded corners, or glow. Earlier implementations (NewGameWindow /
  * SaveListWindow / SaveLoadWindow) hardcode the same colors. Windows styled by the UI theme roles below use the
  * role tokens instead of this palette for surfaces, keys, and edges.
@@ -65,7 +65,7 @@ input[type="range"] {
 
 /* =========================================================================
  * Chart colors. A single series uses series-1, and N series use series-1..N in this order; the order keeps neighbors
- * distinguishable under color vision deficiency on the dark surface. Ordered categories (education level, income tier)
+ * distinguishable under color vision deficiency on the dark surface. Ordered categories (education level)
  * use the ramp from dark (lowest) to light (highest). States such as sufficient/short use --flat-good/warn/danger.
  * ========================================================================= */
 :root {
@@ -94,6 +94,7 @@ input[type="range"] {
  * 後ろに並べて書いたとき(var(--ui-key-edge), 0 0 0 2px 色)に宣言全体が無効にならないようにするため。
  *
  * 押せる物の段差(--ui-key-edge)は半透明の明暗で描くので、--ui-key-on-bg や危険色の地にもそのまま使える。
+ * 見出しはどのテーマでも地を塗らず、端まで引いた下線だけにする。地を塗った板は押せる物(キー・リンク)に見えるため。
  * トークンはルート要素で解決されるので、要素ごとに変わる値(状態の色など)を参照するトークンは作らない。
  * 状態の表示は .ui-status が、要素の色に掛ける割合(--ui-status-fill・--ui-status-ink)だけをテーマから受け取る。
  * ========================================================================= */
@@ -107,7 +108,6 @@ input[type="range"] {
   --ui-close-bg: #b3261e;
   --ui-close-hover: #d43a31;
   --ui-close-edge: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 2px 0 #4d0c08;
-  --ui-close-radius: 3px;
 
   --ui-plate-bg: #1d2939;
   --ui-plate-edge: inset 0 1px 0 #4a5f7e, 0 2px 0 #05080d;
@@ -138,11 +138,9 @@ input[type="range"] {
   --ui-table-head-fg: var(--flat-text-label);
   --ui-table-head-edge: 0 0 transparent;
 
-  --ui-heading-bg: #2a3a50;
   --ui-heading-fg: var(--flat-text);
-  --ui-heading-edge: inset 0 1px 0 #4a5f7e, 0 1px 0 #05080d;
-  --ui-heading-width: 100%;
-  --ui-heading-pad: 4px 8px;
+  --ui-heading-edge: inset 0 -1px 0 #3b4f6c;
+  --ui-heading-pad: 4px 0;
   --ui-heading-spacing: 0.06em;
   --ui-mark-display: inline-block;
   --ui-mark-color: #ffc857;
@@ -186,7 +184,7 @@ input[type="range"] {
   --ui-pop-edge: 0 0 0 1px #5a7499;
 }
 
-/* 標識: 街の案内標識の作り。濃い単色の板に太い字、見出しとリンクは青い板、選択は白い板、警告は黄色い板。 */
+/* 標識: 街の案内標識の作り。濃い単色の板に太い字、見出しは青い下線、リンクは青い板、選択は白い板、警告は黄色い板。 */
 [data-ui-theme="signage"] {
   --ui-window-bg: #121a27;
   --ui-window-edge: 0 0 transparent;
@@ -196,8 +194,7 @@ input[type="range"] {
   --ui-title-shadow: none;
   --ui-close-bg: #d32f2f;
   --ui-close-hover: #f04b4b;
-  --ui-close-edge: 0 0 0 2px #ffffff;
-  --ui-close-radius: 50%;
+  --ui-close-edge: 0 0 transparent;
 
   --ui-plate-bg: #1c2838;
   --ui-plate-edge: 0 0 transparent;
@@ -227,11 +224,9 @@ input[type="range"] {
   --ui-table-head-fg: #ffffff;
   --ui-table-head-edge: inset 0 -2px 0 #f2f5f8;
 
-  --ui-heading-bg: #1a5fb4;
   --ui-heading-fg: #ffffff;
-  --ui-heading-edge: 0 0 transparent;
-  --ui-heading-width: fit-content;
-  --ui-heading-pad: 2px 12px;
+  --ui-heading-edge: inset 0 -2px 0 #1a5fb4;
+  --ui-heading-pad: 2px 0;
   --ui-heading-spacing: 0.08em;
   --ui-mark-display: none;
 
@@ -467,6 +462,7 @@ button:hover {
 
 .titlebar-actions {
   display: flex;
+  align-items: center;
   gap: 0;
   flex-shrink: 0;
   height: 100%;
@@ -476,7 +472,7 @@ button:hover {
   width: 20px;
   height: 20px;
   border: none;
-  border-radius: var(--ui-close-radius);
+  border-radius: var(--ui-radius);
   background: var(--ui-close-bg);
   box-shadow: var(--ui-close-edge);
   padding: 0;
@@ -484,7 +480,7 @@ button:hover {
   place-items: center;
   cursor: pointer;
   transition: background 0.1s;
-  margin-inline-end: 8px;
+  margin-inline-end: 6px;
 }
 
 .titlebar-close-button:hover {
@@ -568,11 +564,9 @@ button:hover {
 }
 
 .agent-detail-section-title {
-  width: var(--ui-heading-width);
+  width: 100%;
   padding: var(--ui-heading-pad);
-  margin-block: 0 4px;
-  border-radius: var(--ui-radius);
-  background: var(--ui-heading-bg);
+  margin-block: 0 8px;
   color: var(--ui-heading-fg);
   box-shadow: var(--ui-heading-edge);
   font-size: 1.05rem;
@@ -580,7 +574,7 @@ button:hover {
   letter-spacing: var(--ui-heading-spacing);
 }
 
-/* 見出しの印。操作盤では見出しの帯の先頭に出し、標識では出さない。 */
+/* 見出しの印。操作盤では見出しの先頭に出し、標識では出さない。 */
 .agent-detail-section-title::before {
   content: "";
   display: var(--ui-mark-display);

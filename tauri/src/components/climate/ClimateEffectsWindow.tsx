@@ -56,7 +56,7 @@ export function ClimateEffectsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
 
   return <div className="climate-effects">
     <section className="climate-effects-card">
-      <h3>{t("climateEffects.currentClimate", { context: periodUnit })}</h3>
+      <h3 className="agent-detail-section-title">{t("climateEffects.currentClimate", { context: periodUnit })}</h3>
       <div className="climate-effects-values">
         {CLIMATE_ELEMENTS.map(({ key, label }) => <div key={key} className="climate-effects-value">
           <ClimateIcon element={key} />
@@ -67,7 +67,7 @@ export function ClimateEffectsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
         </div>)}
       </div>
     </section>
-    <h3>{t("climateEffects.title")}</h3>
+    <h3 className="agent-detail-section-title">{t("climateEffects.title")}</h3>
     <table className="climate-effects-table">
       <thead>
         <tr>

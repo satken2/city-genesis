@@ -17,7 +17,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  background: var(--flat-surface);
+  border-radius: var(--ui-well-radius);
 }
 
 .business-history-list__empty {
@@ -40,7 +40,7 @@
 .business-history-table thead {
   position: sticky;
   top: 0;
-  background: var(--flat-raised);
+  background: var(--ui-table-head-bg);
   z-index: 1;
 }
 
@@ -48,8 +48,8 @@
   text-align: start;
   padding: 6px 10px;
   font-weight: 600;
-  color: var(--flat-text-label);
-  border-bottom: 1px solid var(--flat-raised-hover);
+  color: var(--ui-table-head-fg);
+  box-shadow: var(--ui-table-head-edge);
   font-size: 1rem;
   white-space: nowrap;
 }
@@ -61,13 +61,15 @@
 .business-history-table td {
   padding: 6px 10px;
   color: var(--flat-text);
-  border-bottom: 1px solid var(--flat-raised);
+  border-bottom: var(--ui-rule);
+  background: var(--ui-field-bg);
+  background-clip: padding-box;
   vertical-align: middle;
   white-space: nowrap;
 }
 
-.business-history-table tbody tr:hover {
-  background: var(--flat-raised);
+.business-history-table tbody tr:hover td {
+  background: var(--ui-key-hover);
 }
 
 /* Facility names need space, so assign the remaining width and truncate overflow with an ellipsis. */

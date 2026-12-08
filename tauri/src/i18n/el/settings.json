@@ -29,8 +29,8 @@
     "uiTheme": {
       "label": "Στυλ παραθύρων",
       "description": "Εμφάνιση των παραθύρων",
-      "console": "Κονσόλα",
-      "signage": "Πινακίδες"
+      "console": "Στυλ 1",
+      "signage": "Στυλ 2"
     },
     "monitor": {
       "label": "Οθόνη",
@@ -115,7 +115,7 @@
       "sfx": "Ηχητικά εφέ"
     },
     "compute": {
-      "label": "Επιτάχυνση GPU",
+      "label": "Υπολογισμός προσομοίωσης",
       "comingSoon": "Έρχεται σύντομα",
       "cpu": "CPU",
       "gpu": "GPU",

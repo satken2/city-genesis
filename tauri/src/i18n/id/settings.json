@@ -29,8 +29,8 @@
     "uiTheme": {
       "label": "Gaya jendela",
       "description": "Tampilan jendela",
-      "console": "Konsol",
-      "signage": "Rambu"
+      "console": "Gaya 1",
+      "signage": "Gaya 2"
     },
     "monitor": {
       "label": "Monitor",
@@ -115,7 +115,7 @@
       "sfx": "Efek suara"
     },
     "compute": {
-      "label": "Akselerasi GPU",
+      "label": "Komputasi simulasi",
       "comingSoon": "Segera hadir",
       "cpu": "CPU",
       "gpu": "GPU",

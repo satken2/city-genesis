@@ -25,8 +25,6 @@
 .econ-tab__title {
   margin: 0;
   font-size: 1.46rem;
-  font-weight: 700;
-  color: var(--flat-text);
 }
 
 .econ-tab__loading,
@@ -46,7 +44,7 @@
 .econ-tab__table-container {
   min-height: 0;
   overflow: auto;
-  background: var(--flat-surface);
+  border-radius: var(--ui-well-radius);
 }
 
 .econ-table {
@@ -58,10 +56,10 @@
 
 .econ-table__header {
   padding: 8px 12px;
-  background: var(--flat-raised);
-  color: var(--flat-text-label);
+  background: var(--ui-table-head-bg);
+  color: var(--ui-table-head-fg);
   font-weight: 600;
-  border-bottom: 1px solid var(--flat-raised-hover);
+  box-shadow: var(--ui-table-head-edge);
   white-space: nowrap;
 }
 
@@ -70,19 +68,21 @@
 }
 
 .econ-table__row {
-  border-bottom: 1px solid var(--flat-raised);
   cursor: pointer;
-  transition: background 0.12s ease;
 }
 
-.econ-table__row:hover {
-  background: var(--flat-raised);
+.econ-table__row:hover .econ-table__cell {
+  background: var(--ui-key-hover);
 }
 
 .econ-table__cell {
   padding: 8px 12px;
   vertical-align: middle;
   color: var(--flat-text-body);
+  border-bottom: var(--ui-rule);
+  background: var(--ui-field-bg);
+  background-clip: padding-box;
+  transition: background 0.12s ease;
 }
 
 .econ-table__cell--product {

@@ -29,8 +29,8 @@
     "uiTheme": {
       "label": "Stilul ferestrelor",
       "description": "Aspectul ferestrelor",
-      "console": "Consolă",
-      "signage": "Indicatoare"
+      "console": "Stilul 1",
+      "signage": "Stilul 2"
     },
     "monitor": {
       "label": "Monitor",
@@ -115,7 +115,7 @@
       "sfx": "Efecte sonore"
     },
     "compute": {
-      "label": "Accelerare GPU",
+      "label": "Calculul simulării",
       "comingSoon": "În curând",
       "cpu": "CPU",
       "gpu": "GPU",

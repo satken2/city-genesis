@@ -88,17 +88,17 @@ const DEATH_CAUSES = [
   { key: "collapse", labelKey: "statistics.deathCauseCollapse", color: "var(--flat-series-5)" },
 ] as const;
 
-/** Dividers between stacked segments. Match the window surface. */
-const STACK_STROKE = "var(--flat-surface)";
+/** Dividers between stacked segments. Match the window background behind the chart. */
+const STACK_STROKE = "var(--ui-window-bg)";
 
 const CHART_MARGIN = { top: 10, right: 15, left: 5, bottom: 5 };
 const Y_AXIS_WIDTH_REM = 3.7; // Y-axis width (rem). Convert to px with useRemPx when rendering.
 const AXIS_TICK = { fontSize: "0.83rem", fill: "var(--flat-text-label)" };
 const TOOLTIP_STYLE = {
-  background: "var(--flat-raised)",
+  background: "var(--ui-pop-bg)",
   border: "none",
-  borderRadius: 0,
-  boxShadow: "var(--flat-shadow)",
+  borderRadius: "var(--ui-well-radius)",
+  boxShadow: "var(--ui-pop-edge)",
   fontSize: "1rem",
 };
 
@@ -175,7 +175,7 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
       {/* ===== Middle: life expectancy history (left) + death-age distribution (right) ===== */}
       <div className="health-tab__top-row">
         <section className="health-chart health-chart--lifespan">
-          <h3 className="health-chart__title">{t("statistics.averageLifespan")}</h3>
+          <h3 className="agent-detail-section-title health-chart__title">{t("statistics.averageLifespan")}</h3>
           <div className="health-chart__area">
             {hasHistory ? (
               <ResponsiveContainer width="100%" height="100%">
@@ -216,7 +216,7 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
         {/* Death-age distribution: stacked horizontal bars by five-year age band (85+ at top) and cause of death */}
         <section className="health-chart health-chart--deaths">
-          <h3 className="health-chart__title">
+          <h3 className="agent-detail-section-title health-chart__title">
             {t("statistics.deathAgeDistribution")}
             {scope.death_age_distribution && scope.death_age_distribution.epochs > 0 && (
               <span className="health-chart__subtitle">
@@ -300,7 +300,7 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
       <div className="health-tab__bottom-row">
         {/* Left half: sanitation fulfillment distribution */}
         <section className="health-chart health-chart--half">
-          <h3 className="health-chart__title">{t("statistics.sanitationSatisfaction")}</h3>
+          <h3 className="agent-detail-section-title health-chart__title">{t("statistics.sanitationSatisfaction")}</h3>
           <div className="health-chart__area">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
@@ -337,7 +337,7 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
         {/* Right half: healthcare fulfillment distribution */}
         <section className="health-chart health-chart--half">
-          <h3 className="health-chart__title">{t("statistics.healthcareSatisfaction")}</h3>
+          <h3 className="agent-detail-section-title health-chart__title">{t("statistics.healthcareSatisfaction")}</h3>
           <div className="health-chart__area">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart

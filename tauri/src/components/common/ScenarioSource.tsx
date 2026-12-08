@@ -9,8 +9,8 @@ export function ScenarioOriginBadges({ entry }: { entry: ScenarioEntry }) {
   if (!origin && !entry.official) return null;
   return (
     <span className="scenario-badges">
-      {entry.official && <span className="scenario-badge scenario-badge--official">{t("scenarios.official")}</span>}
-      {origin && <span className={`scenario-badge scenario-badge--${origin}`}>{t(`scenarios.origin.${origin}`)}</span>}
+      {entry.official && <span className="scenario-badge scenario-badge--official ui-status">{t("scenarios.official")}</span>}
+      {origin && <span className={`scenario-badge scenario-badge--${origin} ui-status`}>{t(`scenarios.origin.${origin}`)}</span>}
     </span>
   );
 }
@@ -28,7 +28,7 @@ export function RequiredPacks({ entry }: { entry: CommonSaveEntry }) {
       {entry.required_packs.map(pack => {
         const status = entry.pack_status?.[pack];
         return (
-          <span key={pack} className={`required-pack${status ? ` required-pack--${status}` : ""}`}>
+          <span key={pack} className={`required-pack ui-status${status ? ` required-pack--${status}` : ""}`}>
             {status ? t("saveCompatibility.packWithStatus", { pack, status: t(`saveCompatibility.packStatus.${status}`) }) : pack}
           </span>
         );

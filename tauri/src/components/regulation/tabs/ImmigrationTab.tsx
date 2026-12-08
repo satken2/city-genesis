@@ -167,10 +167,7 @@ export function ImmigrationTab({
         </div>
       </RegulationSection>
 
-      <RegulationSection
-        title={t("regulation.immigrationHouseholdTitle")}
-        description={t("regulation.immigrationDescription")}
-      >
+      <RegulationSection title={t("regulation.immigrationHouseholdTitle")}>
         <div className="regulation-immigration-list">
           {/* Household head age range */}
           <div className="regulation-immigration-row">

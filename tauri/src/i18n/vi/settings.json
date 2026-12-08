@@ -29,8 +29,8 @@
     "uiTheme": {
       "label": "Kiểu cửa sổ",
       "description": "Giao diện của các cửa sổ",
-      "console": "Bảng điều khiển",
-      "signage": "Biển báo"
+      "console": "Kiểu 1",
+      "signage": "Kiểu 2"
     },
     "monitor": {
       "label": "Màn hình hiển thị",
@@ -115,7 +115,7 @@
       "sfx": "Hiệu ứng âm thanh"
     },
     "compute": {
-      "label": "Tăng tốc GPU",
+      "label": "Tính toán mô phỏng",
       "comingSoon": "Sắp ra mắt",
       "cpu": "CPU",
       "gpu": "GPU",

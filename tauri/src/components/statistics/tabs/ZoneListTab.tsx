@@ -174,7 +174,7 @@ export function ZoneListTab({ apiBaseUrl }: { apiBaseUrl: string }) {
       </div>
       {cards.map((card) => (
         <article key={card.zoneId} className="zone-list-card">
-          <h3 className="zone-list-card__title" title={card.name}>{card.name}</h3>
+          <h3 className="agent-detail-section-title zone-list-card__title" title={card.name}>{card.name}</h3>
           <div className="zone-list-card__body">
             <dl className="zone-list-card__list">
               <ZoneMetric

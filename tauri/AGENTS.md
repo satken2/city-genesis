@@ -25,5 +25,5 @@ Unity に重ねて表示する Tauri・React・TypeScript のUI。React は各�
 - IPC: `docs/ja/programs/IPC連携の整理.md`。素材: `docs/ja/contributing/素材クレジット管理.md`。
 - 配下の規約: `tauri/src/components/AGENTS.md`・`tauri/src-tauri/AGENTS.md`・`tauri/src/tutorial/AGENTS.md`。
 - Windows環境でデスクトップ版を開発する場合は `npm run tauri dev`、配布ビルドは `npm run tauri build`(Steam 版は `npm run tauri build -- --features steam`)。翻訳の整合性は `tools/check_i18n_parity.py` で確認する。
-- テストは `npm test` ですべて実行する。複数のファイルからなるテストは `tools/<名前>/run.mjs` を入口にし、単独のテストは `tools/*-test.mjs`・`tools/*-test.ts` の名前で置く(どちらも `npm test` が拾う)。
+- 通常の変更では関係するテストだけを実行する(`node tools/<名前>/run.mjs` や `node tools/<名前>-test.mjs` など)。`npm test` は全件実行なので、共通基盤の変更など全体を確認する必要があるときに限る。複数のファイルからなるテストは `tools/<名前>/run.mjs` を入口にし、単独のテストは `tools/*-test.mjs`・`tools/*-test.ts` の名前で置く(どちらも `npm test` が拾う)。
 - ブラウザ版は `npm run dev:web`(開発サーバー)・`npm run build:web`(`dist-web/` へ出力)。構成は `docs/ja/programs/コンポーネント連携.md` の「ブラウザ版」。

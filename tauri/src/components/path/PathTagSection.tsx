@@ -20,7 +20,7 @@ export function PathTagSection({ apiBaseUrl, value, onChange, disabled }: PathTa
   const { t } = useTranslation();
   return (
     <div className="pc-section">
-      <div className="pc-section-title">{t("tag.label")}</div>
+      <div className="agent-detail-section-title">{t("tag.label")}</div>
       <TagPicker apiBaseUrl={apiBaseUrl} value={value} onChange={onChange} disabled={disabled} />
     </div>
   );

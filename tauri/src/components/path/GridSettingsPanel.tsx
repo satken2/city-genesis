@@ -165,7 +165,7 @@ export function GridSettingsPanel({
 
   return (
     <div className="gs-panel">
-      <div className="gs-section-title">{t("grid_settings.title")}</div>
+      <div className="agent-detail-section-title">{t("grid_settings.title")}</div>
 
       {/* Mode selection (on/off toggles). */}
       <div className="gs-mode-row">
@@ -230,7 +230,6 @@ export function GridSettingsPanel({
                   style={{
                     width: 24,
                     height: 24,
-                    color: isSelectingNodes ? "#4ea1ff" : "#c5d4e3",
                   }}
                 >
                   <circle cx="12" cy="12" r="10" />

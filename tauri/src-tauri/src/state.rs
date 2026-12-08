@@ -68,7 +68,7 @@ pub struct AppState {
     pub loading_started: bool,
     /// Started tutorial ID (None for normal play).
     pub tutorial_id: Option<String>,
-    /// 新しい都市の表示後に開く試験版の案内の内容。info_dialog の `params.extra` に渡す。
+    /// 新しい都市の表示後に開く試験版の案内の内容。development_notice の `params.extra` に渡す。
     pub intro_dialog: Option<Value>,
     /// Whether parameter setup opened in in-game editing mode. false
     /// (default): initial setup for a new free-mode game; show HUD on

@@ -213,7 +213,7 @@ export function PathProfileStrip({ shape, geom, editing, onLocalHeightChange }: 
   return (
     <div className="pse-profile" data-guide="path.profile" tabIndex={0} onPointerDownCapture={e => e.currentTarget.focus()}>
       <div className="pse-section-header">
-        <span className="pse-section-title">{t("path_shape_editor.profileTitle")}</span>
+        <span className="agent-detail-section-title pse-section-title">{t("path_shape_editor.profileTitle")}</span>
         <span className={`pse-hint ${editing ? "" : "pse-hint--muted"}`}>
           {editing ? t("path_shape_editor.profileHint") : t("path_shape_editor.profileReadOnly")}
         </span>

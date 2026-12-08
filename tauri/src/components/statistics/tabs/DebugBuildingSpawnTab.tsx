@@ -142,14 +142,14 @@ export function DebugBuildingSpawnTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
   return (
     <div className="debug-spawn-tab debug-spawn-tab--fixed">
-      <h2 className="debug-spawn-tab__title">{t("statistics.debugBuildingSpawnTitle")}</h2>
+      <h2 className="agent-detail-section-title debug-spawn-tab__title">{t("statistics.debugBuildingSpawnTitle")}</h2>
 
       <div className="debug-spawn-layout">
         {/* Left: score/breakdown history chart */}
         <div className="debug-spawn-layout__main">
           <section className="debug-spawn-card debug-spawn-card--fill">
             <div className="debug-spawn-card__header">
-              <h3 className="debug-spawn-card__title">
+              <h3 className="agent-detail-section-title debug-spawn-card__title">
                 {t("statistics.debugSpawnConstructionSection")}
               </h3>
               <div className="debug-spawn-control">
@@ -271,7 +271,7 @@ export function DebugBuildingSpawnTab({ apiBaseUrl }: { apiBaseUrl: string }) {
         {/* Right: Variant scores for the latest Epoch (click a row to select a Variant) */}
         <div className="debug-spawn-layout__side">
           <section className="debug-spawn-card debug-spawn-card--fill">
-            <h3 className="debug-spawn-card__title">
+            <h3 className="agent-detail-section-title debug-spawn-card__title">
               {t("statistics.debugSpawnLatestTable")}
               {latestConstruction && (
                 <span className="debug-spawn-card__meta">

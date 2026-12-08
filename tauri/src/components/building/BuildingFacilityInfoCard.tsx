@@ -113,7 +113,7 @@ function StandardFacilityInfo({
 
   return (
     <div className="bc-section">
-      <div className="bc-section-title">{t("building_construction.facilityInfo")}</div>
+      <div className="agent-detail-section-title">{t("building_construction.facilityInfo")}</div>
       <div className="bc-info-grid">
         <span className="bc-info-label">{t("building_construction.estimatedMaxProduction")}</span>
         <span className="bc-info-value">

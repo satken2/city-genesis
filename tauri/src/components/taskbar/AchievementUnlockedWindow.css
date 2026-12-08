@@ -2,7 +2,7 @@
  * Achievement unlocked window styles
  *
  * A blue medal with turning light rays, set apart from the gold confetti of the goal-achieved window.
- * The body sits directly on the popup shell without its own background.
+ * The body sits directly on the popup shell without its own background. Buttons use the App.css UI theme key role.
  */
 
 .achievement-unlocked {
@@ -106,25 +106,26 @@
 .achievement-unlocked-button {
   min-width: 120px;
   padding: 8px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
-  background: var(--flat-raised);
-  color: var(--flat-text);
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   font-size: 1rem;
   cursor: pointer;
 }
 
 .achievement-unlocked-button:hover {
-  background: var(--flat-raised-hover);
+  background: var(--ui-key-hover);
 }
 
 .achievement-unlocked-button--primary {
-  background: var(--flat-selected);
-  border-color: transparent;
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
 }
 
 .achievement-unlocked-button--primary:hover {
-  background: var(--flat-selected-hover);
+  background: var(--ui-key-on-hover);
 }
 
 .achievement-unlocked-pager {

@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 /// <summary>
 /// 表示中の建物の散布パーツ(scatter1, 2, …)と道路の沿道設備を、1つずつのメッシュやオブジェクトにせず、共有モデルの GPU インスタンシングで描く。
 /// 配置は持ち主が決める(建物は <see cref="ScatterLayout"/>、道路は <see cref="RoadEquipmentGenerator"/>)。ここでは持ち主をまたいで
-/// 部品を空間でまとめ、部品ごとの描画LODを持ち主の描画LODとは別に地形プロップの規則で選ぶ。
+/// 部品を空間でまとめ、部品ごとの描画LODを地形プロップの規則で選ぶ。接写の建物の部品だけは、建物に合わせて接写にする。
 /// 部品は自分の材質のまま描くので、持ち主の色モードとハイライトは掛からない。
 /// 建物の部品はほかの敷地装飾と同じく影を落とさず、道路の設備は木とプロップの影の設定に従って落とす。
 /// </summary>
@@ -175,16 +175,21 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         }
     }
 
-    /// <summary>Select the render LOD of the member's parts in one group (indices) with the terrain-prop rules. Return whether any part changed.</summary>
+    /// <summary>
+    /// Select the render LOD of the member's parts in one group (indices) with the terrain-prop rules. Return whether any part changed.
+    /// Parts of an owner drawn at Close are Close whatever their own size, so they match what is combined into the owner's mesh.
+    /// </summary>
     private static bool Evaluate(InstancedPartMember member, List<int> indices, Vector3 camera, float projection, bool orthographic)
     {
         bool changed = false;
+        bool ownerClose = member.ownerLod != null && member.ownerLod.drawLod == DrawLod.Close;
         foreach (int i in indices)
         {
             var render = member.models[i]?.render;
             if (render == null) continue;
             float distance = Vector3.Distance(member.centers[i], camera);
-            DrawLod lod = DrawLodEvaluator.PropHiddenByDistance(distance, member.lods[i]) ? DrawLod.Hidden
+            DrawLod lod = ownerClose ? DrawLod.Close
+                : DrawLodEvaluator.PropHiddenByDistance(distance, member.lods[i]) ? DrawLod.Hidden
                 : DrawLodEvaluator.LimitDetail(DrawLodEvaluator.EvaluateBySize(render.Radius, distance, projection, member.lods[i], true, orthographic));
             if (lod == member.lods[i]) continue;
             member.lods[i] = lod;
@@ -324,6 +329,8 @@ public sealed class InstancedPartMember : MonoBehaviour
     internal Dictionary<Vector2Int, List<int>> cells;
     /// <summary>道路の部品。材質を道路の共有プールから引き、影を落とし、表示を道路の表示状態に合わせる。</summary>
     internal bool road;
+    /// <summary>持ち主の描画LOD。建物は自身が持ち、道路の部品の持ち主(パスの下のオブジェクト)は持たない(null)。</summary>
+    internal DrawLodInfo ownerLod;
     private MeshRenderer source;
     private bool registered, wasVisible;
     private Matrix4x4 matrix;
@@ -341,6 +348,7 @@ public sealed class InstancedPartMember : MonoBehaviour
             member = owner.AddComponent<InstancedPartMember>();
             member.source = owner.GetComponent<MeshRenderer>();
             member.road = road;
+            member.ownerLod = owner.GetComponent<DrawLodInfo>();
         }
         member.instances.AddRange(items);
         if (!member.rated && items.Exists(item => item.use > 0f))

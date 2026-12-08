@@ -1279,7 +1279,7 @@ fn show_game_controls(app: &tauri::AppHandle, state: &SharedState) {
     let intro_dialog = state.lock().intro_dialog.take();
     if let Some(extra) = intro_dialog {
         let payload = messages::OpenWindowPayload {
-            window_type: "info_dialog".into(),
+            window_type: "development_notice".into(),
             entity: None,
             params: Some(messages::OpenWindowParams { preferred_position: None, extra: Some(extra) }),
         };

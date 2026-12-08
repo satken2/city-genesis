@@ -10,14 +10,13 @@
   padding: 12px;
   box-sizing: border-box;
   overflow-y: auto;
-  background: #0f1420;
-  color: #cdd6f4;
+  color: var(--flat-text-body);
   font-size: 1rem;
 }
 
 .agent-creation__hint {
   margin: 0;
-  color: #93a9c0;
+  color: var(--flat-text-label);
   line-height: 1.5;
 }
 
@@ -26,14 +25,15 @@
   flex-direction: column;
   gap: 6px;
   padding: 8px 10px;
-  background: #171c2c;
-  border: 1px solid #2a3149;
-  border-radius: 4px;
+  background: var(--ui-plate-bg);
+  border: none;
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-plate-edge);
 }
 
 .agent-creation__label {
   font-size: 1rem;
-  color: #93a9c0;
+  color: var(--flat-text-label);
 }
 
 .agent-creation__row {
@@ -46,16 +46,24 @@
 .agent-creation__row input[type="range"] {
   flex: 1;
   min-width: 120px;
+  accent-color: var(--flat-accent);
 }
 
 .agent-creation__select,
 .agent-creation__number {
   padding: 3px 6px;
-  border: 1px solid #2a3149;
-  border-radius: 4px;
-  background: #1b2135;
-  color: #cdd6f4;
+  border: none;
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+  box-shadow: var(--ui-well-edge);
   font-size: 1rem;
+}
+
+.agent-creation__select:focus,
+.agent-creation__number:focus {
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 .agent-creation__select {
@@ -69,34 +77,35 @@
 
 .agent-creation__description {
   margin: 0;
-  color: #6c7a94;
+  color: var(--flat-text-muted);
   line-height: 1.4;
 }
 
-/* Use a segmented toggle for the two types, brightening only the selected surface. */
+/* Toggle between the two types. The selected type is drawn as an on key. */
 .agent-creation__seg {
   display: inline-flex;
-  border: 1px solid #2a3149;
-  border-radius: 4px;
-  overflow: hidden;
+  gap: 3px;
 }
 
 .agent-creation__seg-btn {
   padding: 4px 12px;
   border: none;
-  background: #1b2135;
-  color: #93a9c0;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   font-size: 1rem;
   cursor: pointer;
 }
 
-.agent-creation__seg-btn + .agent-creation__seg-btn {
-  border-inline-start: 1px solid #2a3149;
+.agent-creation__seg-btn:hover {
+  background: var(--ui-key-hover);
 }
 
-.agent-creation__seg-btn--active {
-  background: #3a5a9a;
-  color: #cdd6f4;
+.agent-creation__seg-btn--active,
+.agent-creation__seg-btn--active:hover {
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
 }
 
 .agent-creation__seg-btn:disabled {
@@ -107,17 +116,17 @@
 .agent-creation__building {
   flex: 1;
   min-width: 0;
-  color: #cdd6f4;
+  color: var(--flat-text-body);
 }
 
 .agent-creation__note {
   margin: 0;
-  color: #93a9c0;
+  color: var(--flat-text-label);
 }
 
 .agent-creation__warn {
   margin: 0;
-  color: #f9e2af;
+  color: var(--flat-warn);
 }
 
 .agent-creation__actions {
@@ -127,17 +136,17 @@
 
 .agent-creation__btn {
   padding: 4px 12px;
-  border: 1px solid #2a3149;
-  border-radius: 4px;
-  background: #1b2135;
-  color: #cdd6f4;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   font-size: 1rem;
   cursor: pointer;
 }
 
 .agent-creation__btn:hover:not(:disabled) {
-  background: #26324f;
-  border-color: #4f6ba8;
+  background: var(--ui-key-hover);
 }
 
 .agent-creation__btn:disabled {
@@ -146,23 +155,25 @@
 }
 
 .agent-creation__btn--primary {
-  background: #3a5a9a;
-  border-color: #4f6ba8;
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
 }
 
 .agent-creation__btn--primary:hover:not(:disabled) {
-  background: #4668b5;
+  background: var(--ui-key-on-hover);
 }
 
 .agent-creation__message {
   padding: 6px 10px;
-  border-radius: 4px;
-  background: rgba(58, 90, 154, 0.25);
-  color: #cdd6f4;
+  border-radius: var(--ui-radius);
+  background: var(--ui-plate-bg);
+  color: var(--flat-text-body);
+  box-shadow: var(--ui-plate-edge);
   line-height: 1.4;
 }
 
 .agent-creation__message--error {
-  background: rgba(243, 139, 168, 0.18);
-  color: #f38ba8;
+  background: var(--ui-danger-bg);
+  color: var(--ui-danger-fg);
+  box-shadow: var(--ui-danger-edge);
 }

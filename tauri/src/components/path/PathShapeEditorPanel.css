@@ -1,4 +1,4 @@
-/* 2D path shape editor. Match the palette and sizing of the city map window (CityMapWindow.css). */
+/* 2D path shape editor. Match the sizing of the city map window (CityMapWindow.css); looks use the UI theme role tokens. */
 
 /*
  * Do not set a background. Expose the popup base (App.css .popup-shell) so space around the map,
@@ -10,7 +10,7 @@
   width: 100%;
   height: 100%;
   min-height: 0;
-  color: #cdd6f4;
+  color: var(--flat-text-body);
   overflow: hidden;
 }
 
@@ -23,21 +23,20 @@
 
 /*
  * Shared heading row for the three sections (plan shape, longitudinal profile, route proposal): explanation beside
- * the heading, actions at the right. Use separators without a background to blend into the parent, inside cards or directly in the panel.
+ * the heading, actions at the right. The row has no background, so it blends into cards or the panel.
  */
 .pse-section-header {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 6px 12px;
-  border-bottom: 1px solid #2a3149;
 }
 
-.pse-section-title {
+/* The shared heading (agent-detail-section-title) sits in a row, so it keeps its content width. */
+.pse-section-header .pse-section-title {
   flex-shrink: 0;
-  color: #cdd6f4;
-  font-size: 1.04rem;
-  font-weight: 600;
+  width: auto;
+  margin: 0;
   white-space: nowrap;
 }
 
@@ -46,14 +45,14 @@
   flex: 1;
   min-width: 0;
   font-size: 1rem;
-  color: #cdd6f4;
+  color: var(--flat-text-body);
   white-space: normal;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
 .pse-hint--muted {
-  color: #6c7a94;
+  color: var(--flat-text-muted);
 }
 
 .pse-actions {
@@ -67,13 +66,13 @@
 .pse-route-area {
   flex: 0 0 auto;
   padding: 12px 0;
-  border-top: 1px solid #2a3149;
 }
 
 .pse-route-card {
-  border: 1px solid #2a3149;
-  border-radius: 6px;
-  background: #131827;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
   overflow: hidden;
 }
 
@@ -84,7 +83,7 @@
   gap: 8px;
   padding: 8px 12px;
   font-size: 1rem;
-  color: #93a9c0;
+  color: var(--flat-text-label);
 }
 
 .pse-route-mode {
@@ -97,35 +96,41 @@
   height: 25px;
   max-width: 190px;
   padding: 2px 7px;
-  border: 1px solid #2a3149;
-  border-radius: 4px;
-  background: #1b2135;
-  color: #cdd6f4;
+  border: none;
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+  box-shadow: var(--ui-well-edge);
   font-size: 1rem;
+}
+
+.pse-select:focus-visible {
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 .pse-route-message {
   min-width: 0;
   flex-basis: 100%;
-  color: #f38ba8;
+  color: var(--flat-danger);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 .pse-btn {
   padding: 4px 12px;
-  border: 1px solid #2a3149;
-  border-radius: 4px;
-  background: #1b2135;
-  color: #cdd6f4;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   font-size: 1rem;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .pse-btn:hover {
-  background: #26324f;
-  border-color: #4f6ba8;
+  background: var(--ui-key-hover);
 }
 
 .pse-btn:disabled,
@@ -135,8 +140,12 @@
 }
 
 .pse-btn--primary {
-  border-color: #4f6ba8;
-  background: #26324f;
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
+}
+
+.pse-btn--primary:hover {
+  background: var(--ui-key-on-hover);
 }
 
 .pse-map {
@@ -153,10 +162,11 @@
   display: flex;
   gap: 14px;
   padding: 4px 10px;
-  border-radius: 4px;
-  background: rgba(15, 20, 32, 0.8);
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-well-bg);
+  box-shadow: var(--ui-well-edge);
   font-size: 1rem;
-  color: #93a9c0;
+  color: var(--flat-text-label);
   pointer-events: none;
 }
 
@@ -167,21 +177,21 @@
 }
 
 .pse-summary-label {
-  color: #6c7a94;
+  color: var(--flat-text-muted);
 }
 
 .pse-summary-value {
   font-family: Consolas, Menlo, monospace;
-  color: #cdd6f4;
+  color: var(--flat-text);
 }
 
 .pse-summary-value--bad {
-  color: #f38ba8;
+  color: var(--flat-danger);
 }
 
 .pse-summary-limit {
   font-family: Consolas, Menlo, monospace;
-  color: #6c7a94;
+  color: var(--flat-text-muted);
 }
 
 /* Cursor coordinates and alignment sample values (lower right). */
@@ -190,11 +200,12 @@
   right: 8px;
   bottom: 8px;
   padding: 3px 10px;
-  border-radius: 4px;
-  background: rgba(15, 20, 32, 0.75);
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-well-bg);
+  box-shadow: var(--ui-well-edge);
   font-family: Consolas, Menlo, monospace;
   font-size: 1rem;
-  color: #93a9c0;
+  color: var(--flat-text-label);
   white-space: pre;
   pointer-events: none;
 }
@@ -205,7 +216,6 @@
   flex-direction: column;
   flex: 0 0 32%;
   min-height: 120px;
-  border-top: 1px solid #2a3149;
 }
 
 .pse-profile-canvas-wrap {

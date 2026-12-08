@@ -16,8 +16,6 @@
   gap: 12px;
   flex-wrap: wrap;
   padding: 6px 12px;
-  background: var(--flat-surface);
-  border-bottom: 1px solid var(--flat-raised-hover);
 }
 
 .zone-edit__group {
@@ -42,30 +40,33 @@
   align-items: center;
   gap: 6px;
   padding: 4px 12px;
-  border: 1px solid var(--flat-raised-hover);
-  border-radius: 4px;
-  background: var(--flat-raised);
-  color: var(--flat-text-body);
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   font-size: 1rem;
   cursor: pointer;
 }
 
 .zone-edit__tool:hover {
-  background: var(--flat-raised-hover);
+  background: var(--ui-key-hover);
 }
 
-.zone-edit__tool--active,
+.zone-edit__tool--active {
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
+}
+
 .zone-edit__tool--active:hover {
-  background: var(--flat-selected);
-  border-color: var(--flat-selected-hover);
-  color: var(--flat-text);
+  background: var(--ui-key-on-hover);
 }
 
 .zone-edit__chip {
   width: 0.9rem;
   height: 0.9rem;
   border-radius: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid var(--flat-text-label);
   flex-shrink: 0;
 }
 
@@ -82,9 +83,10 @@
   right: 8px;
   bottom: 8px;
   padding: 4px 10px;
-  border-radius: 4px;
-  background: var(--flat-danger-surface);
+  border-radius: var(--ui-radius);
+  background: var(--ui-danger-bg);
+  box-shadow: var(--ui-danger-edge);
   font-size: 1rem;
-  color: var(--flat-danger);
+  color: var(--ui-danger-fg);
   pointer-events: none;
 }

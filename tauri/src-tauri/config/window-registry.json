@@ -579,6 +579,14 @@
     "policy": "single",
     "actions": []
   },
+  "development_notice": {
+    "title": "お知らせ",
+    "width": 520,
+    "height": 360,
+    "resizable": false,
+    "policy": "single",
+    "actions": []
+  },
   "scenario_start": {
     "title": "開始設定",
     "width": 1040,

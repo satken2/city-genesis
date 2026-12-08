@@ -54,10 +54,7 @@
 }
 
 .finance-chart-card__title {
-  margin: 0 0 2px;
   font-size: 1.08rem;
-  font-weight: 600;
-  color: var(--flat-text-body);
 }
 
 .finance-chart-card__graph {

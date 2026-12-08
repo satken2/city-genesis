@@ -136,7 +136,7 @@ export function PathVariantCard({ variantId, entry, disabled = false, onClick, s
         type="button"
         data-guide="path.variant"
         data-guide-value={variantId}
-        className="pc-description-frame bc-variant-card-btn"
+        className="pc-description-frame bc-variant-card bc-variant-card-btn"
         disabled={disabled}
         onClick={onClick}
       >
@@ -145,5 +145,5 @@ export function PathVariantCard({ variantId, entry, disabled = false, onClick, s
     );
   }
 
-  return <div className="pc-description-frame">{cardBody}</div>;
+  return <div className="pc-description-frame bc-variant-card">{cardBody}</div>;
 }

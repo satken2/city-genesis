@@ -765,7 +765,7 @@ export function ParcelCreationPanel({ apiBaseUrl }: ParcelCreationPanelProps) {
       <div className="pc-sections-container">
         {CREATION_SECTIONS.map((section) => (
           <div key={section.titleKey} className="pc-section-group">
-            <h3 className="pc-section-title">{t(section.titleKey)}</h3>
+            <h3 className="agent-detail-section-title">{t(section.titleKey)}</h3>
             <div className="pc-variant-grid">
               {section.modes.map((item) => (
                 <div
@@ -797,7 +797,7 @@ export function ParcelCreationPanel({ apiBaseUrl }: ParcelCreationPanelProps) {
         <div className="pc-body">
           {/* Top: inputs. */}
           <div className="pc-input-section">
-            <h3 className="pc-section-title">{t("parcel_creation.sectionDetail")}</h3>
+            <h3 className="agent-detail-section-title">{t("parcel_creation.sectionDetail")}</h3>
             {(selectedMode === "empty_area" || selectedMode === "random") && (
               <>
                 <div className="pc-input-row">

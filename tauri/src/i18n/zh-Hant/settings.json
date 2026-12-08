@@ -29,8 +29,8 @@
     "uiTheme": {
       "label": "視窗樣式",
       "description": "視窗的外觀",
-      "console": "控制台",
-      "signage": "標誌牌"
+      "console": "樣式 1",
+      "signage": "樣式 2"
     },
     "monitor": {
       "label": "顯示器",
@@ -115,7 +115,7 @@
       "sfx": "音效"
     },
     "compute": {
-      "label": "GPU 加速",
+      "label": "模擬計算",
       "comingSoon": "Coming soon",
       "cpu": "CPU",
       "gpu": "GPU",

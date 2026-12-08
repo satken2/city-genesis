@@ -160,7 +160,7 @@ function showGameControls(): void {
   const introDialog = state.introDialog;
   state.introDialog = null;
   if (introDialog !== null) {
-    openWindow({ window_type: "info_dialog", entity: null, params: { preferred_position: null, extra: introDialog } })
+    openWindow({ window_type: "development_notice", entity: null, params: { preferred_position: null, extra: introDialog } })
       .catch((error) => console.error("[showGameControls] 案内ウィンドウを開けません:", error));
   }
 }

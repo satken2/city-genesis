@@ -26,7 +26,7 @@
     "comfortCompositionDescription": "Contribuțiile celor 5 factori sunt suprapuse, iar înălțimea totală este egală cu confortul vieții. Când locuințele sunt insuficiente, toți factorii sunt reduși printr-un multiplicator.",
     "empty": "Nu există încă date despre gospodării evaluate.",
     "leisureDescription": "Timpul disponibil și programul standard de lucru folosesc axa din dreapta, iar divertismentul și timpul liber și satisfacția gospodăriilor, axa din stânga. Când timpul e puțin, cheltuielile pentru timp liber scad.",
-    "workDescription": "Volumul de muncă este proporțional cu programul, cu 8 ore drept referință. Programul lung reduce timpul liber, iar munca de peste 8 ore, pe termen lung, afectează sănătatea. Politicile se aplică de la următoarea simulare.",
+    "workDescription": "Programul legal de lucru. Mai multe ore cresc productivitatea muncii, dar reduc consumul pentru timp liber.",
     "indicatorSwitch": "Indicator",
     "desc_satis_wealth": "Nu depinde de venit, ci de cât au putut cumpăra efectiv gospodăriile: haine, alimente procesate, electrocasnice, bijuterii etc.",
     "desc_satis_leisure": "Depinde de cât au putut folosi serviciile: restaurante, divertisment, înfrumusețare, comunicații etc. O navetă sau un program lung reduc timpul disponibil și, odată cu el, cheltuielile.",

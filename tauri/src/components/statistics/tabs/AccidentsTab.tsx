@@ -109,10 +109,10 @@ const CHART_MARGIN = { top: 10, right: 15, left: 5, bottom: 5 };
 const Y_AXIS_WIDTH_REM = 2.78; // Y-axis width (rem). Convert to px with useRemPx when rendering.
 const AXIS_TICK = { fontSize: "0.83rem", fill: "var(--flat-text-label)" };
 const TOOLTIP_STYLE = {
-  background: "var(--flat-raised)",
+  background: "var(--ui-pop-bg)",
   border: "none",
-  borderRadius: 0,
-  boxShadow: "var(--flat-shadow)",
+  borderRadius: "var(--ui-well-radius)",
+  boxShadow: "var(--ui-pop-edge)",
   fontSize: "1rem",
 };
 
@@ -230,7 +230,7 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
 
   const renderStationTable = (stations: StationItem[], title: string) => (
     <section className="accidents-list" style={{ flex: 1 }}>
-      <h3 className="accidents-list__title">
+      <h3 className="agent-detail-section-title accidents-list__title">
         {title}
         <span className="accidents-list__count">({stations.length})</span>
       </h3>
@@ -281,7 +281,7 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
       <div className="accidents-top-section">
         {/* Left half: summary cards */}
         <div className="accidents-summary-card">
-          <h3 className="accidents-summary-title">{t("statistics.summaryTitle")}</h3>
+          <h3 className="agent-detail-section-title accidents-summary-title">{t("statistics.summaryTitle")}</h3>
           <div className="accidents-summary-grid">
             <div className="accidents-summary-item" onClick={() => setActiveSubTab("fire")} style={{ cursor: "pointer" }}>
               <span className="accidents-summary-item__label">{t("statistics.summaryFire")}</span>
@@ -313,7 +313,7 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
         {/* Right half: accidental fatality history */}
         <div className="accidents-deaths-chart">
           <section className="accidents-chart" style={{ height: "100%" }}>
-            <h3 className="accidents-chart__title accidents-chart__title--death">
+            <h3 className="agent-detail-section-title accidents-chart__title accidents-chart__title--death">
               {t("statistics.accidentDeathsHistory")}
             </h3>
             <div className="accidents-chart__area">
@@ -367,7 +367,7 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
               <div className="accidents-tab-split__left">
                 {/* Fire history chart */}
                 <section className="accidents-chart" style={{ flex: 1 }}>
-                  <h3 className="accidents-chart__title accidents-chart__title--fire">
+                  <h3 className="agent-detail-section-title accidents-chart__title accidents-chart__title--fire">
                     {t("statistics.fireCountHistory")}
                   </h3>
                   <div className="accidents-chart__area">
@@ -400,7 +400,7 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
                 </section>
                 {/* Fire list */}
                 <section className="accidents-list" style={{ flex: 1 }}>
-                  <h3 className="accidents-list__title">
+                  <h3 className="agent-detail-section-title accidents-list__title">
                     {t("statistics.fireList")}
                     <span className="accidents-list__count">({latest.fires.length})</span>
                   </h3>
@@ -453,7 +453,7 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
               <div className="accidents-tab-split__left">
                 {/* Traffic accident count history */}
                 <section className="accidents-chart" style={{ flex: 1 }}>
-                  <h3 className="accidents-chart__title accidents-chart__title--traffic">
+                  <h3 className="agent-detail-section-title accidents-chart__title accidents-chart__title--traffic">
                     {t("statistics.trafficAccidentCountHistory")}
                   </h3>
                   <div className="accidents-chart__area">
@@ -478,7 +478,7 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
                 </section>
                 {/* Traffic accident list */}
                 <section className="accidents-list" style={{ flex: 1 }}>
-                  <h3 className="accidents-list__title">
+                  <h3 className="agent-detail-section-title accidents-list__title">
                     {t("statistics.trafficAccidentList")}
                     <span className="accidents-list__count">
                       ({latest.traffic_accidents.length})
@@ -528,7 +528,7 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
               <div className="accidents-tab-split__left">
                 {/* Crime history chart */}
                 <section className="accidents-chart" style={{ flex: 1 }}>
-                  <h3 className="accidents-chart__title">
+                  <h3 className="agent-detail-section-title accidents-chart__title">
                     {t("statistics.crimeCountHistory")}
                   </h3>
                   <div className="accidents-chart__area">
@@ -561,7 +561,7 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
                 </section>
                 {/* Crime list */}
                 <section className="accidents-list" style={{ flex: 1 }}>
-                  <h3 className="accidents-list__title">
+                  <h3 className="agent-detail-section-title accidents-list__title">
                     {t("statistics.crimeList")}
                     <span className="accidents-list__count">({latest.crimes.length})</span>
                   </h3>
@@ -614,7 +614,7 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
               <div className="accidents-tab-split__left">
                 {/* Collapse count history */}
                 <section className="accidents-chart" style={{ flex: 1 }}>
-                  <h3 className="accidents-chart__title accidents-chart__title--death">
+                  <h3 className="agent-detail-section-title accidents-chart__title accidents-chart__title--death">
                     {t("statistics.collapseCountHistory")}
                   </h3>
                   <div className="accidents-chart__area">
@@ -639,7 +639,7 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
                 </section>
                 {/* Collapse list */}
                 <section className="accidents-list" style={{ flex: 1 }}>
-                  <h3 className="accidents-list__title">
+                  <h3 className="agent-detail-section-title accidents-list__title">
                     {t("statistics.collapseList")}
                     <span className="accidents-list__count">
                       ({latest.collapses.length})

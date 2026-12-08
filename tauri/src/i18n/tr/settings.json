@@ -29,8 +29,8 @@
     "uiTheme": {
       "label": "Pencere stili",
       "description": "Pencerelerin görünümüdür",
-      "console": "Konsol",
-      "signage": "Tabela"
+      "console": "Stil 1",
+      "signage": "Stil 2"
     },
     "monitor": {
       "label": "Ekran",
@@ -115,7 +115,7 @@
       "sfx": "Ses efektleri"
     },
     "compute": {
-      "label": "GPU hızlandırma",
+      "label": "Simülasyon hesaplaması",
       "comingSoon": "Yakında",
       "cpu": "CPU",
       "gpu": "GPU",

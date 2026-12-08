@@ -27,8 +27,6 @@
 .debug-spawn-tab__title {
   margin: 0;
   font-size: 1.46rem;
-  font-weight: 700;
-  color: var(--flat-text);
 }
 
 .debug-spawn-tab__loading,
@@ -75,19 +73,17 @@
 }
 
 .debug-spawn-card__title {
-  margin: 0;
   font-size: 1.08rem;
-  font-weight: 600;
-  color: var(--flat-text-body);
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
   gap: 8px;
 }
 
+/* Supplement at the end of the heading. It keeps the heading color so it stays readable on any heading plate. */
 .debug-spawn-card__meta {
+  margin-inline-start: auto;
   font-weight: 400;
-  color: var(--flat-text-muted);
+  color: inherit;
   font-size: 0.93rem;
 }
 
@@ -98,6 +94,12 @@
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+.debug-spawn-card__header .debug-spawn-card__title {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
 }
 
 .debug-spawn-card__header .debug-spawn-control {
@@ -143,24 +145,25 @@
 .debug-spawn-control__select {
   flex: 1;
   min-width: 0;
-  background: var(--flat-raised);
-  color: var(--flat-text);
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
   border: 0;
-  border-radius: 0;
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-well-edge);
   font: inherit;
   font-size: 1rem;
   padding: 6px 10px;
 }
 
 .debug-spawn-control__select:focus {
-  outline: none;
-  box-shadow: inset 0 -2px 0 var(--flat-accent);
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 .debug-spawn-table-scroll {
   overflow-y: auto;
   max-height: 260px;
-  background: var(--flat-surface);
+  border-radius: var(--ui-well-radius);
 }
 
 /* Expand the right-column table's scrolling area to fill the card's remaining height. */
@@ -180,17 +183,19 @@
 .debug-spawn-table th {
   position: sticky;
   top: 0;
-  background: var(--flat-raised);
-  color: var(--flat-text-label);
+  background: var(--ui-table-head-bg);
+  color: var(--ui-table-head-fg);
   text-align: start;
   padding: 5px 8px;
-  border-bottom: 1px solid var(--flat-raised-hover);
+  box-shadow: var(--ui-table-head-edge);
   font-weight: 600;
 }
 
 .debug-spawn-table td {
   padding: 3px 8px;
-  border-bottom: 1px solid var(--flat-raised);
+  border-bottom: var(--ui-rule);
+  background: var(--ui-field-bg);
+  background-clip: padding-box;
 }
 
 .debug-spawn-table__num {
@@ -203,13 +208,8 @@
   cursor: pointer;
 }
 
-.debug-spawn-table--clickable tbody tr:hover td {
-  background: var(--flat-raised);
-}
-
-/* Highlight the Variant row currently shown (selected) in the chart. */
-.debug-spawn-table__row--selected td {
-  background: var(--flat-selected);
+.debug-spawn-table--clickable tbody tr:not(.debug-spawn-table__row--selected):hover td {
+  background: var(--ui-key-hover);
 }
 
 /* Highlight rows with positive scores (= viable construction) or recorded Spawns. */
@@ -220,6 +220,12 @@
 /* Values exceeding an entry gate threshold (e.g. estimated initial capital > credit concentration limit) */
 .debug-spawn-table__num--over {
   color: var(--flat-danger);
+}
+
+/* The Variant row shown in the chart, drawn as a selected key. Its text color overrides the state colors above. */
+.debug-spawn-table__row--selected td {
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
 }
 
 /*

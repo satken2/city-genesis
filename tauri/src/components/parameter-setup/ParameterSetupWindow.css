@@ -1,33 +1,31 @@
+/* Frameless transparent window, so the root draws the window background and edge itself. */
 .param-setup-window {
   position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: rgba(12, 20, 32, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 8px;
+  background: var(--ui-window-bg);
+  box-shadow: var(--ui-window-edge);
   overflow: hidden;
-  color: #e5eef9;
+  color: var(--flat-text);
   box-sizing: border-box;
 }
 
 .param-setup-header {
   padding: 18px 20px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.03);
 }
 
 .param-setup-title {
   margin: 0 0 6px;
   font-size: 1.48rem;
   font-weight: 600;
-  color: #e5eef9;
+  color: var(--flat-text);
 }
 
 .param-setup-desc {
   margin: 0;
   font-size: 1rem;
-  color: #8ba3bb;
+  color: var(--flat-text-label);
   line-height: 1.5;
 }
 
@@ -38,7 +36,7 @@
   align-items: center;
   justify-content: center;
   font-size: 1rem;
-  color: #8ba3bb;
+  color: var(--flat-text-label);
 }
 
 .param-setup-body {
@@ -55,17 +53,17 @@
   flex: 0 0 14rem;
   gap: 2px;
   padding: 12px 8px;
-  border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
   overflow-y: auto;
 }
 
 .param-setup-nav-btn {
   flex-shrink: 0;
   padding: 7px 12px;
-  background: transparent;
+  background: var(--ui-key-bg);
   border: none;
-  border-radius: 6px;
-  color: #8ba3bb;
+  border-radius: var(--ui-radius);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   font-size: 1rem;
   text-align: start;
   cursor: pointer;
@@ -73,13 +71,13 @@
 }
 
 .param-setup-nav-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.06);
-  color: #c8d8e8;
+  background: var(--ui-key-hover);
 }
 
-.param-setup-nav-btn.active {
-  background: rgba(78, 161, 255, 0.15);
-  color: #4ea1ff;
+.param-setup-nav-btn.active,
+.param-setup-nav-btn.active:hover {
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
 }
 
 .param-setup-nav-btn:disabled {
@@ -101,7 +99,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 7px 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: var(--ui-rule);
   gap: 12px;
 }
 
@@ -119,34 +117,35 @@
 
 .param-setup-label {
   font-size: 1rem;
-  color: #c8d8e8;
+  color: var(--flat-text-body);
   line-height: 1.3;
 }
 
 .param-setup-desc-text {
   font-size: 0.93rem;
-  color: #607080;
+  color: var(--flat-text-muted);
   line-height: 1.4;
 }
 
 .param-setup-input {
   width: 88px;
   padding: 4px 8px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 4px;
-  color: #e5eef9;
+  background: var(--ui-well-bg);
+  border: none;
+  border-radius: var(--ui-well-radius);
+  color: var(--ui-well-fg);
+  box-shadow: var(--ui-well-edge);
   font-size: 1rem;
   text-align: end;
   box-sizing: border-box;
-  transition: border-color 0.12s;
 }
 
 .param-setup-input--check {
   width: 16px;
   height: 16px;
   padding: 0;
-  accent-color: #4ea1ff;
+  accent-color: var(--flat-accent);
+  box-shadow: none;
   flex: none;
 }
 
@@ -169,7 +168,9 @@
 }
 
 .param-setup-graph-btn:hover:not(:disabled) {
-  border-color: rgba(78, 161, 255, 0.4);
+  background: var(--ui-well-bg);
+  outline: 1px solid var(--flat-accent);
+  outline-offset: -1px;
 }
 
 .param-setup-input--readonly {
@@ -178,8 +179,8 @@
 }
 
 .param-setup-input:focus {
-  outline: none;
-  border-color: rgba(78, 161, 255, 0.4);
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 .param-setup-input:disabled {
@@ -196,8 +197,6 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.02);
 }
 
 .param-setup-footer-left {
@@ -208,11 +207,14 @@
 
 .param-setup-btn {
   padding: 8px 20px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--ui-radius);
+  border: none;
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   font-size: 1rem;
   cursor: pointer;
-  transition: background 0.12s, border-color 0.12s;
+  transition: background 0.12s;
 }
 
 .param-setup-btn:disabled {
@@ -220,36 +222,22 @@
   cursor: not-allowed;
 }
 
-.param-setup-btn--skip {
-  background: rgba(255, 255, 255, 0.06);
-  color: #c8d8e8;
-}
-
-.param-setup-btn--skip:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.12);
+.param-setup-btn:hover:not(:disabled) {
+  background: var(--ui-key-hover);
 }
 
 .param-setup-btn--start {
-  background: rgba(78, 161, 255, 0.2);
-  border-color: rgba(78, 161, 255, 0.4);
-  color: #4ea1ff;
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
 }
 
 .param-setup-btn--start:hover:not(:disabled) {
-  background: rgba(78, 161, 255, 0.3);
+  background: var(--ui-key-on-hover);
 }
 
 .param-setup-btn--reload {
-  background: transparent;
-  color: #8ba3bb;
-  border-color: rgba(255, 255, 255, 0.1);
   font-size: 1rem;
   padding: 6px 14px;
-}
-
-.param-setup-btn--reload:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.08);
-  color: #c8d8e8;
 }
 
 .param-setup-error {
@@ -261,14 +249,15 @@
 
 .param-setup-reload-btn {
   padding: 6px 16px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
-  color: #c8d8e8;
+  background: var(--ui-key-bg);
+  border: none;
+  border-radius: var(--ui-radius);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   font-size: 1rem;
   cursor: pointer;
 }
 
 .param-setup-reload-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--ui-key-hover);
 }

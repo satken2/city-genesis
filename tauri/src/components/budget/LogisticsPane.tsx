@@ -134,11 +134,11 @@ export function LogisticsPane({ apiBaseUrl }: { apiBaseUrl: string }) {
   return (
     <div className="pf-window__content">
       <div className="pf-window__left">
-        <h3 className="lg-pane__title">{t("publicFacilities.hubs")}</h3>
+        <h3 className="agent-detail-section-title lg-pane__title">{t("publicFacilities.hubs")}</h3>
         <div className="pf-window__facilities">
           <SortableAgentTable columns={hubCols} rows={logistics.data?.hubs ?? []} emptyText={t("budget.noFacilities")} />
         </div>
-        <h3 className="lg-pane__title">{t("publicFacilities.stations")}</h3>
+        <h3 className="agent-detail-section-title lg-pane__title">{t("publicFacilities.stations")}</h3>
         <div className="pf-window__facilities">
           <SortableAgentTable columns={stationCols} rows={logistics.data?.stations ?? []} emptyText={t("budget.noFacilities")} />
         </div>

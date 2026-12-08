@@ -1,12 +1,11 @@
 /**
  * Shared settings form styles
  *
- * Match top-menu windows (new game, save/load): solid rectangles and drop shadows for elevation,
- * without borders, rounded corners, or glow. App.css --flat-* tokens are authoritative for colors;
- * do not hardcode values.
+ * Looks use the App.css UI theme role tokens: group headings are underlined headings, cards are plates,
+ * buttons and segments are keys, and inputs and dropdowns are sunken wells.
  *
  * Stack group headings and cards containing setting rows. Each row has a name/details on the left
- * and controls on the right. Separate rows with 2px gaps exposing the sunken surface in place of borders.
+ * and controls on the right.
  *
  * Use the screen-wide rem text scale. Form spacing/control dimensions use px;
  * rows wrap to remain usable when font size changes.
@@ -28,24 +27,34 @@
   gap: 8px;
 }
 
-/* A solid left block indicates heading level. */
+/* Same look as the shared App.css agent-detail-section-title, including the heading mark. */
 .settings-group-title {
   margin: 0;
-  padding-block: 2px;
-  padding-inline: 10px 0;
+  padding: var(--ui-heading-pad);
+  color: var(--ui-heading-fg);
+  box-shadow: var(--ui-heading-edge);
   font-size: 1.18rem;
   font-weight: 600;
-  color: var(--flat-text);
-  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--flat-accent);
+  letter-spacing: var(--ui-heading-spacing);
 }
 
-/* Sunken background shows through row gaps, separating them without borders. */
+.settings-group-title::before {
+  content: "";
+  display: var(--ui-mark-display);
+  width: 0.5em;
+  height: 0.5em;
+  margin-inline-end: 0.5em;
+  vertical-align: 0.12em;
+  background: var(--ui-mark-color);
+}
+
 .settings-card {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  background-color: var(--flat-sunken);
-  box-shadow: var(--flat-shadow);
+  border-radius: var(--ui-radius);
+  background-color: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
 }
 
 .settings-row {
@@ -54,7 +63,6 @@
   align-items: center;
   gap: 8px 16px;
   padding: 12px 14px;
-  background-color: var(--flat-surface);
 }
 
 .settings-row-label {
@@ -89,7 +97,8 @@
 .settings-row-badge {
   margin-inline-start: 8px;
   padding: 2px 6px;
-  background-color: var(--flat-sunken);
+  border-radius: var(--ui-well-radius);
+  background-color: var(--ui-well-bg);
   color: var(--flat-text-muted);
   font-size: 0.9rem;
   font-weight: 600;
@@ -123,21 +132,24 @@
  * =========================================================================
  */
 
-/* Arrange buttons 2px apart over a recess to indicate one connected control group. */
+/* Arrange keys 2px apart over a well to indicate one connected control group. */
 .settings-seg {
   display: flex;
   gap: 2px;
   padding: 2px;
-  background-color: var(--flat-sunken);
+  border-radius: var(--ui-well-radius);
+  background-color: var(--ui-well-bg);
+  box-shadow: var(--ui-well-edge);
 }
 
 .settings-seg-btn {
   min-width: 56px;
   padding: 7px 14px;
   border: none;
-  border-radius: 0;
-  background-color: var(--flat-raised);
-  color: var(--flat-text-body);
+  border-radius: var(--ui-radius);
+  background-color: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   font-family: inherit;
   font-size: 1rem;
   font-weight: 600;
@@ -148,14 +160,16 @@
 }
 
 .settings-seg-btn:hover:not(:disabled) {
-  background-color: var(--flat-raised-hover);
+  background-color: var(--ui-key-hover);
 }
 
-/* Mark selection with a solid bottom block; left blocks are hard to read in horizontal groups. */
 .settings-seg-btn.active {
-  background-color: var(--flat-selected);
-  color: #ffffff;
-  box-shadow: inset 0 -3px 0 var(--flat-accent);
+  background-color: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
+}
+
+.settings-seg-btn.active:hover:not(:disabled) {
+  background-color: var(--ui-key-on-hover);
 }
 
 .settings-seg-btn:disabled {
@@ -186,19 +200,19 @@
   width: 56px;
   padding: 7px 8px;
   border: none;
-  border-radius: 0;
-  background-color: var(--flat-sunken);
-  color: var(--flat-text);
+  border-radius: var(--ui-well-radius);
+  background-color: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+  box-shadow: var(--ui-well-edge);
   font-family: inherit;
   font-size: 1rem;
   text-align: end;
   outline: none;
-  transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .settings-number:focus {
-  background-color: var(--flat-raised);
-  box-shadow: inset 0 -2px 0 var(--flat-accent);
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 /* Hide spin buttons, which consume width and are hard to click. */
@@ -225,28 +239,25 @@
   padding-block: 8px;
   padding-inline: 12px 32px;
   border: none;
-  border-radius: 0;
-  background-color: var(--flat-raised);
-  color: var(--flat-text);
+  border-radius: var(--ui-well-radius);
+  background-color: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+  box-shadow: var(--ui-well-edge);
   font-family: inherit;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   outline: none;
-  transition: background-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.settings-select:hover {
-  background-color: var(--flat-raised-hover);
 }
 
 .settings-select:focus {
-  box-shadow: inset 0 -2px 0 var(--flat-accent);
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 /* The expanded list is browser-rendered; match only essential colors. */
 .settings-select option {
-  background-color: var(--flat-surface);
+  background-color: var(--ui-pop-bg);
   color: var(--flat-text);
 }
 
@@ -267,9 +278,10 @@
 .settings-btn {
   padding: 8px 16px;
   border: none;
-  border-radius: 0;
-  background-color: var(--flat-raised);
-  color: var(--flat-text-body);
+  border-radius: var(--ui-radius);
+  background-color: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   font-family: inherit;
   font-size: 1rem;
   font-weight: 600;
@@ -279,7 +291,7 @@
 }
 
 .settings-btn:hover:not(:disabled) {
-  background-color: var(--flat-raised-hover);
+  background-color: var(--ui-key-hover);
 }
 
 .settings-btn:disabled {

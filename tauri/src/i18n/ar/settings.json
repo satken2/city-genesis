@@ -29,8 +29,8 @@
     "uiTheme": {
       "label": "نمط النوافذ",
       "description": "مظهر النوافذ",
-      "console": "لوحة التحكم",
-      "signage": "اللافتات"
+      "console": "النمط 1",
+      "signage": "النمط 2"
     },
     "monitor": {
       "label": "الشاشة",
@@ -115,7 +115,7 @@
       "sfx": "المؤثرات الصوتية"
     },
     "compute": {
-      "label": "التسريع بوحدة GPU",
+      "label": "حسابات المحاكاة",
       "comingSoon": "قريبًا",
       "cpu": "CPU",
       "gpu": "GPU",

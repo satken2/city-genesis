@@ -6,12 +6,16 @@
   gap: 4px 6px;
 }
 
-/* Save source badge. Self-authored uses a sunken surface; bundled, community, DLC, and official use distinct colors. */
+/*
+ * Save source badges and required packs, drawn by App.css .ui-status. Self-authored is gray; bundled, community, DLC,
+ * and official use distinct colors, and pack ownership uses the state colors.
+ */
 .scenario-badge,
 .required-pack {
+  --status-color: var(--flat-text-label);
+  --status-text: var(--ui-well-bg);
   padding: 2px 8px;
-  background: var(--flat-sunken);
-  color: var(--flat-text-label);
+  border-radius: var(--ui-well-radius);
   font-size: 0.9rem;
   font-weight: 600;
   line-height: 1.4;
@@ -19,23 +23,20 @@
 }
 
 .scenario-badge--bundled {
-  background: var(--flat-good);
-  color: var(--flat-sunken);
+  --status-color: var(--flat-good);
 }
 
 .scenario-badge--workshop {
-  background: var(--flat-raised-hover);
-  color: var(--flat-text);
+  --status-color: var(--flat-text-body);
 }
 
 .scenario-badge--dlc {
-  background: var(--flat-selected);
-  color: var(--flat-text);
+  --status-color: var(--flat-series-7);
+  --status-text: var(--flat-text);
 }
 
 .scenario-badge--official {
-  background: var(--flat-accent);
-  color: var(--flat-sunken);
+  --status-color: var(--flat-accent);
 }
 
 .required-packs-label {
@@ -44,17 +45,15 @@
 }
 
 .required-pack--owned {
-  color: var(--flat-good);
+  --status-color: var(--flat-good);
 }
 
 .required-pack--not_owned {
-  background: var(--flat-danger-surface);
-  color: var(--flat-danger);
+  --status-color: var(--flat-danger);
 }
 
 .required-pack--unverified {
-  background: var(--flat-warn-surface);
-  color: var(--flat-warn);
+  --status-color: var(--flat-warn);
 }
 
 /* SaveVersionInfo. Stack saved-version row, required packs, and reasons loading is unavailable. */

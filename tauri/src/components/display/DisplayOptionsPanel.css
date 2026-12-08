@@ -1,3 +1,8 @@
+/*
+ * Display options window. Looks use the App.css UI theme role tokens: tabs use the tab roles, buttons and toggle cards
+ * are keys. Legend swatch and gradient colors are data.
+ */
+
 /* ---- Root layout ---- */
 
 .do-panel-root {
@@ -11,27 +16,17 @@
   width: 100%;
   height: 100%;
   display: flex;
-  background: linear-gradient(
-    180deg,
-    rgba(22, 34, 52, 0.96) 0%,
-    rgba(14, 24, 38, 0.99) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  backdrop-filter: blur(16px);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
   overflow: hidden;
   box-sizing: border-box;
 }
 
 /* ---- Vertical tabs ---- */
 
+/* Stacked tabs use the tab colors; corners use the plain radius because the tab radius is shaped for a top row. */
 .do-tabs {
   width: 130px;
   display: flex;
   flex-direction: column;
-  background: rgba(0, 0, 0, 0.2);
-  border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
   flex-shrink: 0;
   overflow-y: auto;
 }
@@ -42,9 +37,10 @@
   gap: 8px;
   padding: 10px 10px;
   border: none;
-  border-inline-start: 3px solid transparent;
-  background: transparent;
-  color: #c5d4e3;
+  border-radius: var(--ui-radius);
+  background: var(--ui-tab-bg);
+  color: var(--ui-tab-fg);
+  box-shadow: var(--ui-tab-edge);
   font-family: "Segoe UI", sans-serif;
   font-size: 1rem;
   cursor: pointer;
@@ -53,14 +49,14 @@
 }
 
 .do-tab:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: #ffffff;
+  background: var(--ui-tab-hover);
+  color: var(--flat-text);
 }
 
 .do-tab.selected {
-  background: rgba(78, 161, 255, 0.12);
-  border-inline-start-color: #4ea1ff;
-  color: #ffffff;
+  background: var(--ui-tab-on-bg);
+  color: var(--ui-tab-on-fg);
+  box-shadow: var(--ui-tab-on-edge);
 }
 
 .do-tab-icon {
@@ -92,7 +88,6 @@
 
 .do-content-bottom {
   padding: 12px 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* ---- Sections (left column) ---- */
@@ -113,22 +108,26 @@
   width: 40px;
   height: 40px;
   padding: 4px;
-  border: 2px solid transparent;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
   display: grid;
   place-items: center;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition: background 0.15s ease;
 }
 
 .do-mode-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--ui-key-hover);
 }
 
 .do-mode-btn.selected {
-  border-color: #4ea1ff;
-  background: rgba(78, 161, 255, 0.15);
+  background: var(--ui-key-on-bg);
+}
+
+.do-mode-btn.selected:hover {
+  background: var(--ui-key-on-hover);
 }
 
 .do-mode-icon {
@@ -142,29 +141,32 @@
   flex-wrap: wrap;
   gap: 4px;
   padding-inline-start: 10px;
-  border-inline-start: 2px solid rgba(78, 161, 255, 0.25);
 }
 
 .do-submode-btn {
   width: 30px;
   height: 30px;
   padding: 3px;
-  border: 1px solid transparent;
-  border-radius: 5px;
-  background: rgba(255, 255, 255, 0.04);
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
   display: grid;
   place-items: center;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition: background 0.15s ease;
 }
 
 .do-submode-btn:hover {
-  background: rgba(255, 255, 255, 0.10);
+  background: var(--ui-key-hover);
 }
 
 .do-submode-btn.selected {
-  border-color: #4ea1ff;
-  background: rgba(78, 161, 255, 0.12);
+  background: var(--ui-key-on-bg);
+}
+
+.do-submode-btn.selected:hover {
+  background: var(--ui-key-on-hover);
 }
 
 .do-submode-icon {
@@ -182,7 +184,7 @@
 }
 
 .do-description {
-  color: #e5eef9;
+  color: var(--flat-text);
   font-family: "Segoe UI", sans-serif;
   font-size: 1rem;
   line-height: 1.6;
@@ -190,7 +192,6 @@
 
 .do-legend-divider {
   height: 1px;
-  background: rgba(255, 255, 255, 0.08);
 }
 
 /* ---- Legend ---- */
@@ -200,7 +201,7 @@
 }
 
 .do-legend-none {
-  color: #8a9bb0;
+  color: var(--flat-text-muted);
   font-size: 1rem;
   font-family: "Segoe UI", sans-serif;
 }
@@ -216,7 +217,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #e5eef9;
+  color: var(--flat-text);
   font-family: "Segoe UI", sans-serif;
   font-size: 1rem;
 }
@@ -242,7 +243,7 @@
 }
 
 .do-legend-meter-label {
-  color: #e5eef9;
+  color: var(--flat-text);
   font-family: "Segoe UI", sans-serif;
   font-size: 1rem;
   text-align: center;
@@ -256,7 +257,6 @@
   gap: 8px;
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .do-contour-btn {
@@ -264,27 +264,28 @@
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.04);
-  color: #c5d4e3;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   font-family: "Segoe UI", sans-serif;
   font-size: 1rem;
   cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .do-contour-btn:hover {
-  background: rgba(255, 255, 255, 0.10);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.2);
+  background: var(--ui-key-hover);
 }
 
 .do-contour-btn.selected {
-  border-color: #4ea1ff;
-  background: rgba(78, 161, 255, 0.15);
-  color: #ffffff;
-  box-shadow: 0 0 8px rgba(78, 161, 255, 0.3);
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
+}
+
+.do-contour-btn.selected:hover {
+  background: var(--ui-key-on-hover);
 }
 
 .do-contour-icon {
@@ -315,11 +316,13 @@ img.do-contour-icon {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   padding: 10px 14px;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background 0.15s ease;
   cursor: pointer;
   user-select: none;
   min-height: 54px;
@@ -327,8 +330,7 @@ img.do-contour-icon {
 }
 
 .do-alert-card:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.15);
+  background: var(--ui-key-hover);
 }
 
 .do-alert-list > button.do-alert-card {
@@ -338,13 +340,12 @@ img.do-contour-icon {
 }
 
 .do-alert-card.enabled {
-  border-color: rgba(78, 161, 255, 0.4);
-  background: rgba(78, 161, 255, 0.05);
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
 }
 
 .do-alert-card.enabled:hover {
-  background: rgba(78, 161, 255, 0.08);
-  border-color: rgba(78, 161, 255, 0.6);
+  background: var(--ui-key-on-hover);
 }
 
 .do-alert-card-icon {
@@ -356,17 +357,18 @@ img.do-contour-icon {
 
 .do-alert-card-text {
   flex: 1;
-  color: #e5eef9;
   font-family: "Segoe UI", sans-serif;
   font-size: 1rem;
   line-height: 1.4;
 }
 
+/* On/off switch: a sunken track with a slider-thumb knob; the track turns to the accent color when on. */
 .do-alert-card-toggle {
   width: 36px;
   height: 20px;
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 10px;
+  background: var(--ui-well-bg);
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-well-edge);
   position: relative;
   transition: background 0.2s ease;
   flex-shrink: 0;
@@ -377,15 +379,16 @@ img.do-contour-icon {
   position: absolute;
   width: 16px;
   height: 16px;
-  border-radius: 50%;
-  background: #ffffff;
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-key-on-bg);
+  box-shadow: var(--ui-key-edge);
   top: 2px;
   left: 2px;
   transition: transform 0.2s ease;
 }
 
 .do-alert-card.enabled .do-alert-card-toggle {
-  background: #4ea1ff;
+  background: var(--flat-accent);
 }
 
 .do-alert-card.enabled .do-alert-card-toggle::after {

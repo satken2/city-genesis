@@ -150,7 +150,7 @@ export function EconomyTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
   return (
     <div className="econ-tab">
-      <h2 className="econ-tab__title">{t("statistics.economyTitle")}</h2>
+      <h2 className="agent-detail-section-title econ-tab__title">{t("statistics.economyTitle")}</h2>
       <div className="econ-tab__body">
         <FlatTabs<GoodsTab>
           tabs={GOODS_TABS.map((tab) => ({ id: tab.id, label: t(tab.labelKey) }))}

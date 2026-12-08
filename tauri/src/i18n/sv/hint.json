@@ -53,7 +53,7 @@
     "citizenDetail": "Se medborgarens hushåll, arbete, levnadsvillkor och aktiviteter. Följ med kameran eller agera, från belöning till vräkning.",
     "cityBudget": "Bestäm budget för sjukvård, utbildning m.m. och skattesatser. Tryck på ”Redigera” för att ange varje budget som andel av behovet; lägre budget stryper verksamheten. Vid pengabrist skärs lägst prioritet först.",
     "constructionProjects": "Byggen per projekt, med total kostnad, återstående byggtid och förlopp. Ögonikonerna visar eller döljer dem i 3D-vyn.",
-    "cityRegulation": "Bestäm regler för arbete och välfärd, trafik, byggande och invandring; ”Spara” verkställer ändringarna på alla flikar. Standardbyggregler gäller stadsdelar som skapas härefter.",
+    "cityRegulation": "Bestäm regler för arbete och välfärd, trafik, byggande och invandring; ”Spara” verkställer ändringarna på alla flikar.",
     "cityStatistics": "Statistik per kategori, som befolkning, ekonomi, jobb och resor. Byt kategori med flikarna till vänster.",
     "publicFacilities": "Bestäm priser för offentlig service som el och vatten, och se efterfrågan, kapacitet och täckningsområden.",
     "achievements": "Följ mål och belöningar och hur invånarnas nöjdhetspoäng utvecklas.",

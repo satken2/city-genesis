@@ -53,7 +53,7 @@
     "citizenDetail": "A polgár háztartása, munkája, életkörülményei és tevékenységei. Követheted a kamerával, vagy intézkedhetsz vele kapcsolatban a jutalomtól a kilakoltatásig.",
     "cityBudget": "Állítsd be az egészségügy, oktatás stb. költségvetését és az adókulcsokat. A „Szerkesztés” gombbal a szükséges összeg arányában add meg; a csökkentés visszafogja a létesítményeket. Forráshiánykor a legalacsonyabb prioritás csökken először.",
     "constructionProjects": "Építési munkák projektenként: teljes költség, hátralévő idő, készültség. A szem ikon ki-be kapcsolja őket a 3D nézetben.",
-    "cityRegulation": "Munkaügyi és szociális, közlekedési, építési és bevándorlási szabályok; a Mentés minden lap módosításait érvényesíti. Az építési alapértékek a mostantól létrehozott kerületekre vonatkoznak.",
+    "cityRegulation": "Munkaügyi és szociális, közlekedési, építési és bevándorlási szabályok; a Mentés minden lap módosításait érvényesíti.",
     "cityStatistics": "Statisztikák témák szerint: népesség, gazdaság, foglalkoztatás, közlekedés stb. A témát a bal oldali lapokon választhatod.",
     "publicFacilities": "Állítsd be a közszolgáltatások (áram, víz stb.) árát, és nézd meg a keresletet, a kapacitást és az ellátási körzeteket.",
     "achievements": "A teljesítmények állása és jutalmai, valamint a lakossági elégedettségi pontszám alakulása.",

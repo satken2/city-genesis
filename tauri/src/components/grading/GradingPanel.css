@@ -4,6 +4,7 @@
  * Match the single-column layout and action bar of sibling construction panels (buildings and new public
  * transport lines).
  * The shared ConstructionInfoCard and its CSS render estimate tables and warnings.
+ * Buttons are keys and the confirm button is the selected key (App.css UI theme role tokens).
  */
 
 .grading-layout {
@@ -16,7 +17,6 @@
 
 .grading-section {
   padding: 10px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .grading-reasons {
@@ -41,14 +41,12 @@
   color: var(--flat-text-label);
 }
 
-/* Fixed to the panel bottom. Match the popup base's top-edge color so scrolled content does not show through. */
+/* Fixed to the panel bottom. Fill with the window background so scrolled content does not show through. */
 .grading-action-bar {
   position: sticky;
   bottom: 0;
   margin-top: auto;
-  background: #182231;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  border-bottom: none;
+  background: var(--ui-window-bg);
 }
 
 .grading-actions {
@@ -61,28 +59,28 @@
   min-width: 60px;
   font-size: 1rem;
   padding: 6px 8px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.08);
-  color: #f6fbff;
+  border: none;
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: var(--ui-radius);
   text-align: center;
   transition: background 0.15s ease;
 }
 
 .grading-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--ui-key-hover);
 }
 
 .grading-btn.grading-btn-confirm {
-  background: var(--flat-accent);
-  color: #ffffff;
-  border-color: var(--flat-accent);
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
   font-weight: 600;
 }
 
 .grading-btn.grading-btn-confirm:hover {
-  opacity: 0.85;
+  background: var(--ui-key-on-hover);
 }
 
 .grading-btn.grading-btn-confirm:disabled {

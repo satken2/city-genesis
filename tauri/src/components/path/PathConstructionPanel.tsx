@@ -384,7 +384,7 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId, initial
         {selectedCategory === null ? (
           categoryGroups.map(({ group, categories }) => (
             <div key={group} className="pc-section">
-              <div className="pc-section-title">{t(`path_construction.group.${group}`)}</div>
+              <div className="agent-detail-section-title">{t(`path_construction.group.${group}`)}</div>
               <div className="bc-tile-grid">
                 {categories.map((category) => (
                   <CategoryTile

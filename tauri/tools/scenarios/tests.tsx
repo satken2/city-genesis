@@ -709,8 +709,10 @@ await settle();
 const session = lastCall("create_session");
 assert.equal(session.scenarioId, "local~mine");
 assert.equal(session.playMode, PLAY_MODE_NORMAL, "new games start in normal mode");
+assert.equal(session.introDialog?.titleKey, "windowType.info_dialog");
 assert.deepEqual(session.introDialog?.pages?.map((page: { kind: string }) => page.kind), ["text"],
   "the initial window only shows the development notice");
+assert.equal(session.introDialog?.pages?.[0]?.image, undefined, "the development notice has no image");
 assert.equal(session.introDialog?.pages?.[0]?.textKey, "newGame.developmentNotice.text");
 assert.deepEqual(session.introDialog?.nextScenario?.scenario_description, entry.scenario_description,
   "the introduction matches the scenario details");
@@ -754,6 +756,7 @@ root = createRoot(container);
 await act(async () => { root.render(<InfoDialogWindow apiBaseUrl="http://test" content={session.introDialog} onClose={() => { noticeClosed++; }} />); });
 await settle();
 assert.equal(container.querySelector(".info-dialog-heading")?.textContent, "newGame.developmentNotice.heading");
+assert.equal(container.querySelector(".info-dialog-image"), null, "the development notice renders without an image area");
 assert.equal(container.querySelector(".info-dialog-columns"), null);
 state.errors.open_registered_window = "UNKNOWN_ERROR";
 await act(async () => { button("common.next").click(); });

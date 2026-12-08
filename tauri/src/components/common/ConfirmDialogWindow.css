@@ -1,8 +1,8 @@
 /**
  * Generic confirmation window styles
  *
- * Small window containing only a body and two buttons. Use --flat-* surface/text colors.
- * Only tone="danger" confirmation buttons are red, also conveying irreversible actions through color.
+ * Small window containing only a body and two buttons. Draw looks with the App.css UI theme role tokens.
+ * Only tone="danger" confirmation buttons use the danger key, also conveying irreversible actions through color.
  */
 
 .confirm-dialog {
@@ -51,9 +51,17 @@
   width: 100%;
   min-width: 0;
   padding: 7px 8px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: var(--flat-sunken);
-  color: var(--flat-text);
+  border: none;
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+  box-shadow: var(--ui-well-edge);
+}
+
+.confirm-dialog-amount input:focus,
+.confirm-dialog-text:focus {
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 .confirm-dialog-text {
@@ -64,38 +72,38 @@
 .confirm-dialog-btn {
   padding: 8px 18px;
   border: none;
-  border-radius: 0;
+  border-radius: var(--ui-radius);
   font-size: 1rem;
   cursor: pointer;
-  box-shadow: var(--flat-shadow-sm);
+  box-shadow: var(--ui-key-edge);
   transition: background-color 0.15s ease;
 }
 
 .confirm-dialog-btn--cancel {
-  background: var(--flat-raised);
-  color: var(--flat-text);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
 }
 
 .confirm-dialog-btn--cancel:hover {
-  background: var(--flat-raised-hover);
+  background: var(--ui-key-hover);
 }
 
 .confirm-dialog-btn--default {
-  background: var(--flat-selected);
-  color: #ffffff;
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
 }
 
 .confirm-dialog-btn--default:hover {
-  background: var(--flat-selected-hover);
+  background: var(--ui-key-on-hover);
 }
 
 .confirm-dialog-btn--danger {
-  background: #b3322a;
-  color: #ffffff;
+  background: var(--ui-key-danger-bg);
+  color: var(--ui-key-danger-fg);
 }
 
 .confirm-dialog-btn--danger:hover {
-  background: #cf3d33;
+  background: var(--ui-key-danger-hover);
 }
 
 .confirm-dialog-btn:focus-visible {

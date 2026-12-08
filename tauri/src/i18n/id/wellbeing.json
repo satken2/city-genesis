@@ -26,7 +26,7 @@
     "comfortCompositionDescription": "Tumpukan poin kontribusi dari 5 faktor; tingginya sama dengan kenyamanan hidup. Jika hunian kurang, semua faktor dipangkas dengan sebuah pengali.",
     "empty": "Belum ada data rumah tangga yang telah dinilai.",
     "leisureDescription": "Waktu bebas dan jam kerja standar menggunakan sumbu kanan, sedangkan hiburan dan rekreasi serta kepuasan rumah tangga menggunakan sumbu kiri. Jika waktunya sedikit, pengeluaran rekreasi berkurang.",
-    "workDescription": "Volume kerja sebanding dengan jam kerja, dengan 8 jam sebagai acuan. Jam kerja panjang mengurangi waktu luang, dan bekerja lebih dari 8 jam secara terus-menerus membebani kesehatan. Kebijakan berlaku mulai simulasi berikutnya.",
+    "workDescription": "Jam kerja resmi. Menambah jam kerja meningkatkan produktivitas tenaga kerja, tetapi mengurangi konsumsi waktu luang.",
     "indicatorSwitch": "Indikator",
     "desc_satis_wealth": "Ditentukan bukan oleh pendapatan, melainkan oleh jumlah barang yang benar-benar dapat dibeli, seperti pakaian, makanan olahan, peralatan elektronik rumah tangga, dan perhiasan.",
     "desc_satis_leisure": "Ditentukan oleh jumlah layanan yang dapat digunakan, seperti makan di luar, hiburan, kecantikan, dan telekomunikasi. Perjalanan kerja dan jam kerja yang panjang mengurangi waktu bebas, sehingga pengeluaran juga berkurang.",

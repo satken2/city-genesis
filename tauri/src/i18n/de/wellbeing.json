@@ -26,7 +26,7 @@
     "comfortCompositionDescription": "Gestapelte Beiträge der fünf Faktoren; die Gesamthöhe entspricht dem Lebenskomfort. Bei unzureichendem Wohnraum werden alle Faktoren mit einem Multiplikator gekürzt.",
     "empty": "Noch keine bewerteten Haushaltsdaten vorhanden.",
     "leisureDescription": "Freie Zeit und Regelarbeitszeit beziehen sich auf die rechte Achse, Unterhaltung und Freizeit sowie die Haushaltszufriedenheit auf die linke. Weniger Zeit verringert die Freizeitausgaben.",
-    "workDescription": "Die Arbeitsleistung ist proportional zur Arbeitszeit, bezogen auf 8 Stunden. Lange Arbeitszeiten verringern die Freizeit, und anhaltende Arbeit über 8 Stunden belastet die Gesundheit. Die Maßnahme gilt ab der nächsten Simulation.",
+    "workDescription": "Gesetzliche Arbeitszeit. Mehr Stunden steigern die Arbeitsproduktivität, verringern aber den Freizeitkonsum.",
     "indicatorSwitch": "Kennzahl",
     "desc_satis_wealth": "Bestimmt sich nicht durch das Einkommen, sondern durch die tatsächlich gekaufte Menge an Kleidung, verarbeiteten Lebensmitteln, Haushaltsgeräten, Schmuck usw.",
     "desc_satis_leisure": "Bestimmt sich durch die genutzte Menge an Dienstleistungen wie Gastronomie, Unterhaltung, Schönheitspflege und Telekommunikation. Lange Pendel- und Arbeitszeiten verringern die freie Zeit und damit auch die Ausgaben.",

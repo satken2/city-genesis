@@ -18,8 +18,9 @@
   max-height: 100%;
   padding: 18px 20px 16px;
   box-sizing: border-box;
-  background: var(--flat-surface);
-  box-shadow: inset 0 3px 0 var(--flat-accent), 0 16px 40px rgba(0, 0, 0, 0.6);
+  border-radius: var(--ui-radius);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
 }
 
 .param-graph-title {
@@ -48,8 +49,9 @@
   padding: 4px 8px;
   font-size: 0.93rem;
   color: var(--flat-text);
-  background: var(--flat-raised);
-  box-shadow: var(--flat-shadow-sm);
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-pop-bg);
+  box-shadow: var(--ui-pop-edge);
 }
 
 .param-graph-control {

@@ -167,7 +167,7 @@ export function ResourceConstructionPanel({ apiBaseUrl, onClose }: ResourceConst
       {/* Maximum reserves and recovery rate settings */}
       {selectedType !== null && (
         <div className="pc-section">
-          <div className="pc-section-title">{t("resource_construction.settings")}</div>
+          <div className="agent-detail-section-title">{t("resource_construction.settings")}</div>
 
           {presetInputs.presets.length > 1 && (
             <div className="pc-settings-row">
@@ -231,7 +231,7 @@ export function ResourceConstructionPanel({ apiBaseUrl, onClose }: ResourceConst
       {/* Polygon information */}
       {selectedType !== null && (
         <div className="pc-section">
-          <div className="pc-section-title">{t("resource_construction.shapeInfo")}</div>
+          <div className="agent-detail-section-title">{t("resource_construction.shapeInfo")}</div>
           {polygon.length === 0 ? (
             <div className="pc-no-nodes-message">{t("resource_construction.noVerticesYet")}</div>
           ) : (

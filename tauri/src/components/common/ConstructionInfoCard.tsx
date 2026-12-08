@@ -322,7 +322,7 @@ export function ConstructionInfoCard({
 
       {/* During construction/demolition: cost per epoch and remaining time. */}
       {perEpoch && (
-        <div className="construction-info-grid construction-per-epoch">
+        <div className="construction-info-grid">
           <span className="construction-info-label">
             {perEpoch.isDemolishing
               ? t("construction.demolitionCostPerEpoch")

@@ -39,10 +39,10 @@ type FinanceStats = {
 const CHART_MARGIN = { top: 12, right: 16, left: 10, bottom: 0 };
 const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--flat-text-label)" };
 const TOOLTIP_STYLE = {
-  background: "var(--flat-raised)",
+  background: "var(--ui-pop-bg)",
   border: "none",
-  borderRadius: 0,
-  boxShadow: "var(--flat-shadow)",
+  borderRadius: "var(--ui-well-radius)",
+  boxShadow: "var(--ui-pop-edge)",
   fontSize: "1rem",
 };
 
@@ -95,7 +95,7 @@ export function FinanceTab({ apiBaseUrl }: { apiBaseUrl: string }) {
         {hasHistory ? (
           <>
             <div className="finance-chart-card">
-              <h4 className="finance-chart-card__title">{t("financialPolicy.gdpChart")}</h4>
+              <h4 className="agent-detail-section-title finance-chart-card__title">{t("financialPolicy.gdpChart")}</h4>
               <div className="finance-chart-card__graph">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={gdpChartData} margin={CHART_MARGIN}>
@@ -112,7 +112,7 @@ export function FinanceTab({ apiBaseUrl }: { apiBaseUrl: string }) {
             </div>
 
             <div className="finance-chart-card">
-              <h4 className="finance-chart-card__title">{t("financialPolicy.priceChart")}</h4>
+              <h4 className="agent-detail-section-title finance-chart-card__title">{t("financialPolicy.priceChart")}</h4>
               <div className="finance-chart-card__graph">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={priceChartData} margin={CHART_MARGIN}>

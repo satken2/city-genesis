@@ -79,14 +79,15 @@ export function PublicServiceTrendChart({ epochs, history, currentEpoch, supply,
               label={{ value: t("publicServiceTrend.yearsAxis"), position: "insideBottom", offset: -remPx(0.5), fill: "var(--flat-text-label)" }} />
             <YAxis width={remPx(5)} domain={[0, upperBound]} allowDataOverflow tickFormatter={(value: number) => compact.format(value)}
               tick={{ fill: "var(--flat-text-label)", fontSize: "0.93rem" }} tickLine={false} axisLine={false} />
-            <Tooltip contentStyle={{ background: "var(--flat-surface)", border: "none", color: "var(--flat-text-body)", fontSize: "1rem" }}
+            <Tooltip contentStyle={{ background: "var(--ui-pop-bg)", border: "none", borderRadius: "var(--ui-well-radius)",
+              boxShadow: "var(--ui-pop-edge)", color: "var(--flat-text-body)", fontSize: "1rem" }}
               labelFormatter={(years) => formatRelativeTime(Number(years))}
               formatter={(value) => `${Math.round(Number(value)).toLocaleString(locale)} ${unit}`} />
             <ReferenceLine y={capacity} stroke="var(--flat-good)" strokeWidth={2} ifOverflow="hidden" />
             {infrastructureCapacity && <ReferenceLine y={infrastructureCapacity.value} stroke="var(--flat-text-label)" strokeWidth={2} strokeDasharray="2 3" ifOverflow="hidden" />}
             {trend.capacityReachedIn !== null && trend.capacityReachedIn > 0 && <ReferenceDot
               x={epochsToYears(trend.capacityReachedIn, simulationDays)} y={trend.capacityLimit} r={remPx(0.3)}
-              fill="var(--flat-warn)" stroke="var(--flat-surface)" />}
+              fill="var(--flat-warn)" stroke="var(--ui-plate-bg)" />}
             {trend.sampleCount > 0 && <ReferenceLine x={0} stroke="var(--flat-text-muted)"
               label={{ value: t("publicServiceTrend.current"), position: "insideTopRight", fill: "var(--flat-text-label)" }} />}
             <Line dataKey="demand" type="linear" name={t("publicServicePrices.demand")} stroke="var(--flat-warn)" strokeWidth={2}

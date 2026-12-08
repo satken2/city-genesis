@@ -29,8 +29,8 @@
     "uiTheme": {
       "label": "창 스타일",
       "description": "창의 모양입니다",
-      "console": "콘솔",
-      "signage": "표지판"
+      "console": "스타일 1",
+      "signage": "스타일 2"
     },
     "monitor": {
       "label": "디스플레이",
@@ -115,7 +115,7 @@
       "sfx": "효과음"
     },
     "compute": {
-      "label": "GPU 가속",
+      "label": "시뮬레이션 계산",
       "comingSoon": "Coming soon",
       "cpu": "CPU",
       "gpu": "GPU",

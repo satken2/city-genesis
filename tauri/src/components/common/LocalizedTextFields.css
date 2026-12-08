@@ -7,6 +7,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 2px;
+  box-shadow: var(--ui-tabs-edge);
 }
 
 /* Use two classes to override host screen button rules such as .scenario-editor button. */
@@ -16,22 +17,24 @@
   gap: 6px;
   padding: 6px 10px;
   font-size: 1rem;
-  background: var(--flat-raised);
+  background: var(--ui-tab-bg);
   border: 0;
-  border-radius: 6px 6px 0 0;
-  color: var(--flat-text-label);
+  border-radius: var(--ui-tab-radius);
+  color: var(--ui-tab-fg);
+  box-shadow: var(--ui-tab-edge);
   cursor: pointer;
 }
 
 .localized-text .localized-text__tab:hover:not(:disabled) {
-  background: var(--flat-raised-hover);
+  background: var(--ui-tab-hover);
+  color: var(--flat-text);
 }
 
-/* Match the selected tab to the frame's top border color so it appears connected to the frame below. */
 .localized-text .localized-text__tab--active,
 .localized-text .localized-text__tab--active:hover:not(:disabled) {
-  background: var(--flat-selected);
-  color: var(--flat-text);
+  background: var(--ui-tab-on-bg);
+  color: var(--ui-tab-on-fg);
+  box-shadow: var(--ui-tab-on-edge);
 }
 
 /* Mark languages containing text with a green dot, distinguishable even over the selected fill. */
@@ -48,14 +51,15 @@
   color: var(--flat-warn);
 }
 
-/* Tab-controlled area. Touch the tab row with its top edge and match the selected tab color. */
+/* Tab-controlled area: a plate directly below the tab row. */
 .localized-text .localized-text__panel {
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding: 12px;
-  border: 1px solid var(--flat-raised-hover);
-  border-top: 2px solid var(--flat-selected);
-  border-radius: 8px;
+  border: none;
+  border-radius: var(--ui-radius);
   border-start-start-radius: 0;
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
 }

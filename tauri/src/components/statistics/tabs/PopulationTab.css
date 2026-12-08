@@ -3,6 +3,8 @@
  *
  * Scope dropdown and current population at the top, with the lower area split into a left 75%
  * (three vertically stacked time series charts) and right 25% (population pyramid).
+ * Section headings use the shared App.css agent-detail-section-title; tables, selects, and badges use the
+ * App.css UI theme role tokens. The other statistics tabs follow the same rules.
  */
 
 .pop-tab {
@@ -36,10 +38,11 @@
 }
 
 .pop-tab__scope-select {
-  background: var(--flat-raised);
+  background: var(--ui-well-bg);
   border: 0;
-  border-radius: 0;
-  color: var(--flat-text);
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-well-edge);
+  color: var(--ui-well-fg);
   font: inherit;
   font-size: 1rem;
   padding: 6px 10px;
@@ -48,8 +51,8 @@
 }
 
 .pop-tab__scope-select:focus {
-  outline: none;
-  box-shadow: inset 0 -2px 0 var(--flat-accent);
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 .pop-tab__current {
@@ -69,7 +72,7 @@
 .pop-tab__current-value {
   font-size: 2.08rem;
   font-weight: 700;
-  color: var(--flat-text);
+  color: var(--ui-figure-fg);
   font-variant-numeric: tabular-nums;
 }
 
@@ -122,10 +125,7 @@
 }
 
 .pop-chart__title {
-  margin: 0 0 2px;
   font-size: 1.08rem;
-  font-weight: 600;
-  color: var(--flat-text-body);
 }
 
 .pop-chart__area {
@@ -190,7 +190,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  background: var(--flat-surface);
+  border-radius: var(--ui-well-radius);
 }
 
 .pop-zones__table {
@@ -203,17 +203,22 @@
 .pop-zones__table th,
 .pop-zones__table td {
   padding: 5px 8px;
-  border-bottom: 1px solid var(--flat-raised);
 }
 
 .pop-zones__table th {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: var(--flat-raised);
-  color: var(--flat-text-label);
+  background: var(--ui-table-head-bg);
+  color: var(--ui-table-head-fg);
   font-weight: 600;
-  border-bottom: 1px solid var(--flat-raised-hover);
+  box-shadow: var(--ui-table-head-edge);
+}
+
+.pop-zones__table td {
+  border-bottom: var(--ui-rule);
+  background: var(--ui-field-bg);
+  background-clip: padding-box;
 }
 
 .pop-zones__table tbody tr:last-child td {
@@ -242,20 +247,20 @@
   padding: 1px 6px;
   font-size: 1rem;
   font-weight: 700;
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-well-bg);
+  box-shadow: var(--ui-well-edge);
 }
 
 .pop-ratio--day {
-  background: var(--flat-raised);
   color: var(--flat-accent);
 }
 
 .pop-ratio--night {
-  background: var(--flat-raised);
   color: var(--flat-good);
 }
 
 .pop-ratio--balanced {
-  background: var(--flat-raised);
   color: var(--flat-text-label);
 }
 

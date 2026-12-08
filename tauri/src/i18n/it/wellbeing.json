@@ -26,7 +26,7 @@
     "comfortCompositionDescription": "Somma dei contributi dei 5 fattori: l'altezza totale corrisponde al comfort abitativo. Se l'abitazione è insufficiente, tutti i fattori vengono ridotti da un moltiplicatore.",
     "empty": "Nessun dato di nuclei familiari valutati.",
     "leisureDescription": "Tempo disponibile e orario di lavoro standard usano l'asse destro; intrattenimento e svago e soddisfazione del nucleo familiare l'asse sinistro. Con meno tempo si riduce la spesa per il tempo libero.",
-    "workDescription": "La quantità di lavoro è proporzionale rispetto a una base di 8 ore. Gli orari lunghi riducono il tempo libero e lavorare a lungo oltre le 8 ore danneggia la salute. La politica si applica dalla simulazione successiva.",
+    "workDescription": "Orario di lavoro legale. Aumentare le ore accresce la produttività del lavoro, ma riduce i consumi per il tempo libero.",
     "indicatorSwitch": "Indicatore",
     "desc_satis_wealth": "Non dipende dal reddito, ma dalla quantità di abbigliamento, alimenti trasformati, elettrodomestici, gioielli e altri beni effettivamente acquistati.",
     "desc_satis_leisure": "Dipende dalla quantità di servizi utilizzati, come ristorazione, intrattenimento, cura della persona e telecomunicazioni. Spostamenti casa-lavoro e orari di lavoro lunghi riducono il tempo disponibile e quindi anche la spesa.",

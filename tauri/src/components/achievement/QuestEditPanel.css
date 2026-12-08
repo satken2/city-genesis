@@ -10,21 +10,22 @@
 .quest-edit-title {
   margin: 0;
   font-size: 1.39rem;
-  color: var(--text, #e0e0e0);
+  color: var(--flat-text);
   flex-shrink: 0;
 }
 
 .quest-edit-error {
-  color: #f87171;
+  color: var(--ui-danger-fg);
   font-size: 1rem;
-  background: rgba(248, 113, 113, 0.1);
+  background: var(--ui-danger-bg);
+  box-shadow: var(--ui-danger-edge);
   padding: 6px 8px;
-  border-radius: 4px;
+  border-radius: var(--ui-radius);
   flex-shrink: 0;
 }
 
 .quest-edit-loading {
-  color: var(--muted, #888);
+  color: var(--flat-text-label);
   font-size: 1rem;
   text-align: center;
   padding: 16px 0;
@@ -59,12 +60,12 @@
 
 .quest-edit-field-label {
   font-size: 1rem;
-  color: var(--muted, #888);
+  color: var(--flat-text-label);
 }
 
 .quest-edit-field-hint {
   font-size: 0.94rem;
-  color: var(--muted, #666);
+  color: var(--flat-text-muted);
 }
 
 .quest-edit-input,
@@ -72,11 +73,19 @@
 .quest-edit-select {
   padding: 5px 7px;
   font-size: 1rem;
-  background: var(--panel-bg, #1e1e2e);
-  color: var(--text, #e0e0e0);
-  border: 1px solid var(--border, #444);
-  border-radius: 4px;
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+  border: none;
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-well-edge);
   font-family: inherit;
+}
+
+.quest-edit-input:focus,
+.quest-edit-textarea:focus,
+.quest-edit-select:focus {
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 .quest-edit-textarea {
@@ -89,10 +98,11 @@
   gap: 6px;
   cursor: pointer;
   font-size: 1rem;
-  color: var(--text, #e0e0e0);
+  color: var(--flat-text);
 }
 
 .quest-edit-checkbox-label input {
+  accent-color: var(--flat-accent);
   cursor: pointer;
 }
 
@@ -101,14 +111,14 @@
   display: flex;
   gap: 8px;
   padding-top: 8px;
-  border-top: 1px solid var(--border, #444);
 }
 
 .quest-edit-btn {
   flex: 1;
   padding: 8px 0;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-key-edge);
   font-size: 1rem;
   cursor: pointer;
   font-weight: 600;
@@ -120,21 +130,21 @@
 }
 
 .quest-edit-btn--confirm {
-  background: #3b82f6;
-  color: #fff;
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
 }
 
 .quest-edit-btn--confirm:hover:not(:disabled) {
-  background: #2563eb;
+  background: var(--ui-key-on-hover);
 }
 
 .quest-edit-btn--delete {
-  background: #ef4444;
-  color: #fff;
+  background: var(--ui-key-danger-bg);
+  color: var(--ui-key-danger-fg);
 }
 
 .quest-edit-btn--delete:hover:not(:disabled) {
-  background: #dc2626;
+  background: var(--ui-key-danger-hover);
 }
 
 /* ── Additional styles for the new schema (condition groups, clause cards, and JSON mode) ── */
@@ -149,10 +159,16 @@
   min-width: 0;
 }
 
-/* Settings groups (conditions, lifecycle, rewards, and display) */
+/*
+ * Settings groups (conditions, lifecycle, rewards, and display). A plate with the shared heading
+ * (App.css agent-detail-section-title) on top. The legend is floated so it leaves the fieldset border
+ * and lays out as the first item of the flex column.
+ */
 .quest-edit-group {
-  border: 1px solid var(--border, #444);
-  border-radius: 6px;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
   padding: 8px 10px 10px;
   display: flex;
   flex-direction: column;
@@ -161,24 +177,26 @@
 }
 
 .quest-edit-group-legend {
-  font-size: 1.08rem;
-  font-weight: 600;
-  color: var(--text, #e0e0e0);
-  padding: 0 4px;
+  float: inline-start;
+  margin: 0;
   display: flex;
   align-items: center;
-  gap: 12px;
 }
 
-/* JSON mode toggle (inside the legend) */
+/* JSON mode toggle (inside the legend). Takes the heading's text color. */
 .quest-edit-json-toggle {
   display: flex;
   align-items: center;
   gap: 4px;
+  margin-inline-start: 12px;
   font-size: 1rem;
   font-weight: 400;
-  color: var(--muted, #888);
+  color: inherit;
   cursor: pointer;
+}
+
+.quest-edit-json-toggle input {
+  accent-color: var(--flat-accent);
 }
 
 .quest-edit-json {
@@ -188,13 +206,14 @@
 
 /* Card for one condition clause */
 .quest-edit-clause {
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
+  border: none;
+  border-radius: var(--ui-radius);
   padding: 8px;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
 }
 
 .quest-edit-clause-header {
@@ -206,30 +225,36 @@
 .quest-edit-clause-no {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--muted, #888);
+  color: var(--flat-text-label);
 }
 
 .quest-edit-clause-remove {
   border: none;
-  background: transparent;
-  color: #f87171;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-danger-bg);
+  color: var(--ui-key-danger-fg);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
   font-size: 1.11rem;
   padding: 0 4px;
 }
 
+.quest-edit-clause-remove:hover {
+  background: var(--ui-key-danger-hover);
+}
+
 .quest-edit-add-clause {
   align-self: flex-start;
   padding: 4px 12px;
-  border: 1px dashed var(--border, #444);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--text, #e0e0e0);
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   font-size: 1rem;
   cursor: pointer;
 }
 
 .quest-edit-add-clause:hover {
-  border-color: #3b82f6;
-  color: #3b82f6;
+  background: var(--ui-key-hover);
 }

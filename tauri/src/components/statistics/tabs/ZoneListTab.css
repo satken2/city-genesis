@@ -18,7 +18,9 @@
   top: 0;
   z-index: 1;
   padding: 0.35rem 0.75rem 0.55rem;
-  background: var(--flat-surface);
+  border-radius: var(--ui-radius);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
 }
 
 .zone-list-tab__columns,
@@ -68,15 +70,13 @@
 .zone-list-card {
   min-width: 0;
   padding: 0.45rem 0.75rem 0.55rem;
-  background: var(--flat-surface);
-  box-shadow: inset calc(2px * var(--inline-sign)) 0 0 var(--flat-selected);
+  border-radius: var(--ui-radius);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
 }
 
 .zone-list-card__title {
-  margin: 0 0 0.3rem;
-  color: var(--flat-text);
   font-size: 1rem;
-  font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -129,19 +129,23 @@
   z-index: 2;
 }
 
+/* The track draws the meter; the Meters inside are bare fills overlaid on it. */
 .zone-list-card__track {
   position: relative;
   width: 100%;
   height: 0.7rem;
-  background: var(--flat-sunken);
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-meter-bg);
+  box-shadow: var(--ui-meter-edge);
 }
 
+/* Quarter ticks cut in the card's plate color. */
 .zone-list-card__track::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(to right, transparent calc(100% - 1px), var(--flat-surface) 0) 0 0 / 25% 100%;
+  background: linear-gradient(to right, transparent calc(100% - 1px), var(--ui-plate-bg) 0) 0 0 / 25% 100%;
 }
 
 .zone-list-card__capacity,
@@ -162,8 +166,10 @@
 .zone-list-card__track .meter-bar {
   min-width: 0;
   height: 0.7rem;
+  padding: 0;
   border-radius: 0;
   background: transparent;
+  box-shadow: none;
 }
 
 .zone-list-card__occupied .meter-bar {
@@ -185,9 +191,10 @@
   width: max-content;
   max-width: 26rem;
   padding: 0.5rem 0.7rem;
-  background: var(--flat-raised);
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-pop-bg);
   color: var(--flat-text);
-  box-shadow: var(--flat-shadow);
+  box-shadow: var(--ui-pop-edge);
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
   line-height: 1.5;

@@ -11,8 +11,6 @@
 .trade-tab__title {
   margin: 0 0 12px 0;
   font-size: 1.46rem;
-  font-weight: 700;
-  color: var(--flat-text);
 }
 
 .trade-tab__grid {
@@ -40,10 +38,7 @@
 }
 
 .trade-card__title {
-  margin: 0 0 6px;
   font-size: 1.08rem;
-  font-weight: 600;
-  color: var(--flat-text-body);
 }
 
 .trade-card__chart-container {
@@ -116,7 +111,9 @@
 /* Track for overlaid horizontal bars */
 .trade-bar-track {
   height: 10px;
-  background-color: var(--flat-sunken);
+  background: var(--ui-meter-bg);
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-meter-edge);
   position: relative;
   overflow: hidden;
 }

@@ -53,7 +53,7 @@
     "citizenDetail": "Confira domicílio, trabalho, condições de vida e atividades do cidadão. Siga-o com a câmera ou aja sobre ele, de recompensas ao despejo.",
     "cityBudget": "Defina os orçamentos de saúde, educação etc. e as alíquotas. Em “Editar”, defina cada um em % do necessário; reduzi-lo restringe o funcionamento dessas instalações. Se faltar dinheiro, cortam-se primeiro as menores prioridades.",
     "constructionProjects": "Obras agrupadas por projeto, com custo total, prazo restante e progresso. Os ícones de olho as mostram ou ocultam na visualização 3D.",
-    "cityRegulation": "Defina regras de trabalho e seguridade social, trânsito, construção e imigração; “Salvar” aplica todas as abas. Os valores padrão de construção valem para os bairros criados daqui em diante.",
+    "cityRegulation": "Defina regras de trabalho e seguridade social, trânsito, construção e imigração; “Salvar” aplica todas as abas.",
     "cityStatistics": "Estatísticas por área: população, economia, emprego, deslocamentos etc. Troque de área nas abas à esquerda.",
     "publicFacilities": "Defina os preços dos serviços públicos, como energia e água, e confira demanda, capacidade e áreas atendidas.",
     "achievements": "Progresso das conquistas, recompensas e evolução da pontuação de satisfação dos moradores.",

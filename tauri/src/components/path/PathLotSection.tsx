@@ -90,7 +90,7 @@ export function PathLotSection({ value, onChange, split, onSplitChange, canSplit
 
   return (
     <div className="pc-section">
-      <div className="pc-section-title">{t("path_construction.lots.title")}</div>
+      <div className="agent-detail-section-title">{t("path_construction.lots.title")}</div>
       <LotDiagram value={separate ? value : { left: value.left, right: value.left }} formatArea={formatArea} />
       {canSplit && (
         <label className="pc-lot-split">

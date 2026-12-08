@@ -76,10 +76,10 @@ const CHART_MARGIN = { top: 12, right: 16, left: -10, bottom: 0 };
 const Y_AXIS_WIDTH_REM = 4.44; // Y-axis width (rem). Convert to px with useRemPx when rendering.
 const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--flat-text-label)" };
 const TOOLTIP_STYLE = {
-  background: "var(--flat-raised)",
+  background: "var(--ui-pop-bg)",
   border: "none",
-  borderRadius: 0,
-  boxShadow: "var(--flat-shadow)",
+  borderRadius: "var(--ui-well-radius)",
+  boxShadow: "var(--ui-pop-edge)",
   fontSize: "1rem",
 };
 
@@ -143,7 +143,7 @@ function TrendChartCard({
 
   return (
     <div className="economy-trend-card">
-      <h3 className="economy-trend-card__title">{title}</h3>
+      <h3 className="agent-detail-section-title economy-trend-card__title">{title}</h3>
       <div className="economy-trend-card__chart-container">
         {hasData ? (
           <ResponsiveContainer width="100%" height="100%">
@@ -291,7 +291,7 @@ function SupplyDemandTrendCard({
 
   return (
     <div className="economy-trend-card">
-      <h3 className="economy-trend-card__title">{title}</h3>
+      <h3 className="agent-detail-section-title economy-trend-card__title">{title}</h3>
       <div className="economy-trend-card__chart-container">
         {hasData ? (
           <ResponsiveContainer width="100%" height="100%">
@@ -524,7 +524,7 @@ function SankeyFlowCard({
 
   return (
     <div className="economy-trend-card">
-      <h3 className="economy-trend-card__title">{title}</h3>
+      <h3 className="agent-detail-section-title economy-trend-card__title">{title}</h3>
       <div className="economy-trend-card__chart-container">
         {hasData && sankeyData ? (
           <ResponsiveContainer width="100%" height="100%">
@@ -621,7 +621,7 @@ export function EconomyTrendOverlay({
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="economy-trend-dialog__header">
-          <h2 id="economy-trend-title" className="economy-trend-dialog__title">
+          <h2 id="economy-trend-title" className="agent-detail-section-title economy-trend-dialog__title">
             {productName}
           </h2>
           <button
@@ -759,7 +759,7 @@ function EconomyTrendGrid({
           </div>
 
           <div className="economy-trend-topleft__stats">
-            <h3 className="economy-trend-card__title">
+            <h3 className="agent-detail-section-title economy-trend-card__title">
               {t("statistics.economyTrendLatest")}
             </h3>
             <dl className="economy-trend-stats">

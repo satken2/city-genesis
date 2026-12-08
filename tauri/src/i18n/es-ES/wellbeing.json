@@ -26,7 +26,7 @@
     "comfortCompositionDescription": "Los aportes de los cinco factores, apilados; la altura equivale a la comodidad. Si la vivienda es insuficiente, todos los factores se reducen con un multiplicador.",
     "empty": "Aún no hay hogares evaluados.",
     "leisureDescription": "Tiempo libre y trabajo en el eje derecho; ocio y satisfacción en el izquierdo. Menos tiempo reduce el gasto en ocio.",
-    "workDescription": "El trabajo realizado es proporcional a una base de 8 horas. Las jornadas largas reducen el ocio; superar 8 horas de forma sostenida perjudica la salud. Rige desde la próxima simulación.",
+    "workDescription": "Jornada laboral legal. Más horas aumentan la productividad laboral, pero reducen el consumo de ocio.",
     "indicatorSwitch": "Indicador",
     "desc_satis_wealth": "Depende de los bienes que el hogar logró comprar —ropa, alimentos procesados, electrodomésticos, joyería—, no de los ingresos.",
     "desc_satis_leisure": "Depende de los servicios consumidos: restaurantes, entretenimiento, belleza, telecomunicaciones. Los trayectos largos al trabajo y las jornadas largas reducen el tiempo libre y el gasto.",

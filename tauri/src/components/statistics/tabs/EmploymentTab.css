@@ -54,10 +54,7 @@
 }
 
 .emp-card__title {
-  margin: 0 0 6px;
   font-size: 1.08rem;
-  font-weight: 600;
-  color: var(--flat-text-body);
 }
 
 /* ── ① KPI summary ── */
@@ -157,7 +154,11 @@
 
 .emp-skill-bar-bg {
   height: 10px;
-  background: var(--flat-sunken);
+  background: var(--ui-meter-bg);
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-meter-edge);
+  padding: var(--ui-meter-pad);
+  box-sizing: border-box;
   overflow: hidden;
   position: relative;
 }
@@ -165,6 +166,8 @@
 .emp-skill-bar-fill {
   height: 100%;
   transition: width 0.3s ease;
+  -webkit-mask-image: var(--ui-meter-mask);
+  mask-image: var(--ui-meter-mask);
 }
 
 .emp-skill-bar-overflow {
@@ -197,7 +200,7 @@
   flex: 1;
   overflow-y: auto;
   min-height: 0;
-  background: var(--flat-surface);
+  border-radius: var(--ui-well-radius);
 }
 
 .emp-industry-table {
@@ -209,15 +212,15 @@
 .emp-industry-table__th {
   position: sticky;
   top: 0;
-  background: var(--flat-raised);
-  color: var(--flat-text-label);
+  background: var(--ui-table-head-bg);
+  color: var(--ui-table-head-fg);
   font-size: 1rem;
   font-weight: 600;
   padding: 5px 8px;
   text-align: start;
   white-space: nowrap;
   z-index: 1;
-  border-bottom: 1px solid var(--flat-raised-hover);
+  box-shadow: var(--ui-table-head-edge);
 }
 
 .emp-industry-table__th--name {
@@ -229,18 +232,17 @@
   width: 14%;
 }
 
-.emp-industry-table__row {
-  border-bottom: 1px solid var(--flat-raised);
-  transition: background 0.15s;
-}
-
-.emp-industry-table__row:hover {
-  background: var(--flat-raised);
+.emp-industry-table__row:hover .emp-industry-table__td {
+  background: var(--ui-key-hover);
 }
 
 .emp-industry-table__td {
   padding: 5px 8px;
   vertical-align: middle;
+  border-bottom: var(--ui-rule);
+  background: var(--ui-field-bg);
+  background-clip: padding-box;
+  transition: background 0.15s;
 }
 
 .emp-industry-table__td--name {
@@ -278,7 +280,11 @@
 
 .emp-industry-bar-bg {
   height: 8px;
-  background: var(--flat-sunken);
+  background: var(--ui-meter-bg);
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-meter-edge);
+  padding: var(--ui-meter-pad);
+  box-sizing: border-box;
   overflow: hidden;
   position: relative;
   margin-bottom: 2px;
@@ -287,6 +293,8 @@
 .emp-industry-bar-fill {
   height: 100%;
   transition: width 0.3s ease;
+  -webkit-mask-image: var(--ui-meter-mask);
+  mask-image: var(--ui-meter-mask);
 }
 
 .emp-industry-bar-label {

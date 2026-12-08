@@ -16,10 +16,7 @@
 
 /* Shared title */
 .commute-panel-title {
-  margin: 0 0 2px;
   font-size: 1.08rem;
-  font-weight: 600;
-  color: var(--flat-text-body);
 }
 
 /* --------------------------------------------------------------------------
@@ -51,17 +48,21 @@
   margin-bottom: 2px;
 }
 
+/* The heading takes the width left by the dropdown. */
 .commute-distribution__header .commute-panel-title {
+  flex: 1;
+  min-width: 0;
   margin-bottom: 0;
 }
 
 .commute-distribution__scope {
   min-width: 0;
   max-width: 60%;
-  background: var(--flat-raised);
+  background: var(--ui-well-bg);
   border: 0;
-  border-radius: 0;
-  color: var(--flat-text);
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-well-edge);
+  color: var(--ui-well-fg);
   font: inherit;
   font-size: 1rem;
   padding: 6px 10px;
@@ -69,8 +70,8 @@
 }
 
 .commute-distribution__scope:focus {
-  outline: none;
-  box-shadow: inset 0 -2px 0 var(--flat-accent);
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 .commute-distribution__chart {
@@ -106,7 +107,7 @@
 .commute-car__metric b {
   font-size: 1.48rem;
   font-weight: 700;
-  color: var(--flat-text);
+  color: var(--ui-figure-fg);
   font-variant-numeric: tabular-nums;
 }
 
@@ -139,7 +140,9 @@
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  background: var(--flat-surface);
+  border-radius: var(--ui-radius);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
   font-size: 0.93rem;
   color: var(--flat-text-label);
   font-variant-numeric: tabular-nums;
@@ -155,7 +158,9 @@
   position: absolute;
   inset: auto 8px 8px;
   padding: 4px 10px;
-  background: var(--flat-surface);
+  border-radius: var(--ui-radius);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
   font-size: 1rem;
   color: var(--flat-text-label);
   text-align: center;
@@ -202,8 +207,9 @@
    Shared tooltips (Recharts)
    -------------------------------------------------------------------------- */
 .commute-tooltip {
-  background: var(--flat-raised);
-  box-shadow: var(--flat-shadow);
+  background: var(--ui-pop-bg);
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-pop-edge);
   padding: 8px 12px;
   font-size: 1rem;
   color: var(--flat-text-body);
@@ -215,7 +221,7 @@
   font-weight: 700;
   color: var(--flat-text);
   margin-bottom: 6px;
-  border-bottom: 1px solid var(--flat-raised-hover);
+  border-bottom: var(--ui-rule);
   padding-bottom: 4px;
 }
 
@@ -227,8 +233,7 @@
 }
 
 .commute-tooltip__divider {
-  height: 1px;
-  background: var(--flat-raised-hover);
+  border-top: var(--ui-rule);
   margin: 6px 0 4px 0;
 }
 

@@ -29,8 +29,8 @@
     "uiTheme": {
       "label": "Vinduesstil",
       "description": "Vinduernes udseende",
-      "console": "Konsol",
-      "signage": "Skiltning"
+      "console": "Stil 1",
+      "signage": "Stil 2"
     },
     "monitor": {
       "label": "Skærm",
@@ -115,7 +115,7 @@
       "sfx": "Lydeffekter"
     },
     "compute": {
-      "label": "GPU-acceleration",
+      "label": "Simuleringsberegning",
       "comingSoon": "Kommer snart",
       "cpu": "CPU",
       "gpu": "GPU",

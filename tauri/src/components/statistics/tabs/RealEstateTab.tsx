@@ -144,7 +144,7 @@ export function RealEstateTab({ apiBaseUrl }: { apiBaseUrl: string }) {
         {/* Left column: current supply/demand */}
         <div className="realestate-tab__left">
           <div className="realestate-card">
-            <h3 className="realestate-card__title">
+            <h3 className="agent-detail-section-title realestate-card__title">
               {t("statistics.realestateTitle", "不動産需給状況")}
             </h3>
             <div className="realestate-table-container">
@@ -204,7 +204,7 @@ export function RealEstateTab({ apiBaseUrl }: { apiBaseUrl: string }) {
         <div className="realestate-tab__right">
           {/* Top right: rent history */}
           <div className="realestate-card realestate-card--half">
-            <h3 className="realestate-card__title">
+            <h3 className="agent-detail-section-title realestate-card__title">
               {t("statistics.realestateRentTrend", "平均賃料の推移")}
             </h3>
             <div className="realestate-chart-container">
@@ -221,7 +221,7 @@ export function RealEstateTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                     <YAxis width={remPx(5.56)} stroke="var(--flat-text-label)" fontSize="0.83rem" tickFormatter={money} />
                     <Tooltip
                       formatter={(value) => money(Number(value))}
-                      contentStyle={{ background: "var(--flat-raised)", border: "none", borderRadius: 0, boxShadow: "var(--flat-shadow)" }}
+                      contentStyle={{ background: "var(--ui-pop-bg)", border: "none", borderRadius: "var(--ui-well-radius)", boxShadow: "var(--ui-pop-edge)" }}
                       itemStyle={{ fontSize: "0.93rem" }}
                       labelStyle={{ fontSize: "0.93rem", fontWeight: "bold", color: "var(--flat-text-label)" }}
                     />
@@ -241,7 +241,7 @@ export function RealEstateTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
           {/* Bottom right: Land price history */}
           <div className="realestate-card realestate-card--half">
-            <h3 className="realestate-card__title">
+            <h3 className="agent-detail-section-title realestate-card__title">
               {t("statistics.realestateLandPriceTrend", "平均地価の推移（m²あたり）")}
             </h3>
             <div className="realestate-chart-container">
@@ -258,7 +258,7 @@ export function RealEstateTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                     <YAxis width={remPx(5.56)} stroke="var(--flat-text-label)" fontSize="0.83rem" tickFormatter={money} />
                     <Tooltip
                       formatter={(value) => money(Number(value))}
-                      contentStyle={{ background: "var(--flat-raised)", border: "none", borderRadius: 0, boxShadow: "var(--flat-shadow)" }}
+                      contentStyle={{ background: "var(--ui-pop-bg)", border: "none", borderRadius: "var(--ui-well-radius)", boxShadow: "var(--ui-pop-edge)" }}
                       itemStyle={{ fontSize: "0.93rem" }}
                       labelStyle={{ fontSize: "0.93rem", fontWeight: "bold", color: "var(--flat-text-label)" }}
                     />

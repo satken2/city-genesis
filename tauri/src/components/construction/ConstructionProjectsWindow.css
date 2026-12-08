@@ -1,6 +1,7 @@
 /*
  * Construction projects window. One card per tag, with totals in the heading and a construction table inside.
  * Visibility eye icons appear in the heading (per tag) and in each row (per object).
+ * Looks use the App.css UI theme role tokens: cards are plates and buttons are keys.
  */
 .cp-root {
   display: flex;
@@ -20,30 +21,31 @@
 .cp-showall-btn {
   font-size: 1rem;
   padding: 4px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #c5d4e3;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
   white-space: nowrap;
 }
 
 .cp-showall-btn:hover {
-  background: rgba(78, 161, 255, 0.16);
-  border-color: #4ea1ff;
+  background: var(--ui-key-hover);
 }
 
 .cp-empty {
   margin: 24px 0;
   text-align: center;
   font-size: 1rem;
-  color: #8195a9;
+  color: var(--flat-text-muted);
 }
 
 .cp-project {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
   padding: 10px 12px;
 }
 
@@ -56,7 +58,7 @@
 .cp-project-title {
   margin: 0;
   font-size: 1.28rem;
-  color: #f6fbff;
+  color: var(--flat-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -78,13 +80,13 @@
 
 .cp-summary-item dt {
   font-size: 0.89rem;
-  color: #8195a9;
+  color: var(--flat-text-label);
 }
 
 .cp-summary-item dd {
   margin: 0;
   font-size: 1.19rem;
-  color: #f6fbff;
+  color: var(--ui-figure-fg);
   font-variant-numeric: tabular-nums;
 }
 
@@ -93,23 +95,23 @@
   width: 20px;
   height: 20px;
   border: none;
-  border-radius: 4px;
-  background: transparent;
-  color: #8195a9;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-danger-bg);
+  color: var(--ui-key-danger-fg);
+  box-shadow: var(--ui-key-edge);
   font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
 }
 
 .cp-delete-btn:hover {
-  background: rgba(255, 120, 120, 0.18);
-  color: #ff9a9a;
+  background: var(--ui-key-danger-hover);
 }
 
 .cp-warning {
   margin: 8px 0 0;
   font-size: 1rem;
-  color: #ffc46b;
+  color: var(--flat-warn);
 }
 
 .cp-table {
@@ -123,14 +125,17 @@
   text-align: start;
   font-weight: normal;
   font-size: 1rem;
-  color: #8195a9;
+  color: var(--ui-table-head-fg);
+  background: var(--ui-table-head-bg);
+  box-shadow: var(--ui-table-head-edge);
   padding: 2px 6px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .cp-table td {
   padding: 3px 6px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: var(--ui-rule);
+  background: var(--ui-field-bg);
+  background-clip: padding-box;
   vertical-align: middle;
 }
 
@@ -165,14 +170,15 @@
 .cp-variant {
   margin-inline-start: 6px;
   font-size: 1rem;
-  color: #8195a9;
+  color: var(--flat-text-muted);
 }
 
 .cp-eye {
   border: none;
-  border-radius: 4px;
-  background: transparent;
-  color: #c5d4e3;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   font-size: 1.14rem;
   line-height: 1;
   padding: 2px 4px;
@@ -180,9 +186,9 @@
 }
 
 .cp-eye:hover {
-  background: rgba(78, 161, 255, 0.16);
+  background: var(--ui-key-hover);
 }
 
 .cp-eye--hidden {
-  color: #ff9a9a;
+  color: var(--flat-danger);
 }

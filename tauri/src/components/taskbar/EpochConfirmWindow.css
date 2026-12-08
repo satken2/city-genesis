@@ -1,9 +1,8 @@
 /**
  * Epoch confirmation window styles.
  *
- * As in SaveLoadWindow.css, use the entire titlebar-free window as one surface, with a thin top accent
- * indicating its edge. Use flat styles (App.css --flat-*), without borders, rounded corners, or glow.
- * Place content directly on the window surface. Run a seasonal band below the heading's icon column from the
+ * Draw looks with the App.css UI theme role tokens. The titlebar-free window is one surface, and content sits
+ * directly on it. Run a seasonal band below the heading's icon column from the
  * current date to the post-execution date; align date and epoch-count text with the heading text.
  * Do not indent the question: even Japanese would otherwise wrap only its final few characters.
  * Season markers at the vertical centers of date rows anchor a single continuous band, preserving its length and
@@ -32,18 +31,7 @@
   gap: 16px;
   padding: 22px 22px 18px;
   overflow-y: auto;
-  background: radial-gradient(130% 55% at 50% 0%, rgba(78, 161, 255, 0.1), transparent 70%);
   user-select: none;
-}
-
-.epoch-confirm::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--flat-accent) 50%, transparent);
 }
 
 .epoch-confirm-header {
@@ -108,7 +96,10 @@
   gap: 2px;
 }
 
-/* Season markers at band endpoints: hollow ring for current date, filled circle after execution. */
+/*
+ * Season markers at band endpoints: hollow ring (filled with the window surface) for current date, filled circle
+ * after execution.
+ */
 .epoch-confirm-badge {
   position: absolute;
   top: 50%;
@@ -138,13 +129,13 @@
 .epoch-confirm-badge--from {
   anchor-name: --epoch-confirm-from;
   color: var(--epoch-confirm-season);
-  background-color: var(--flat-surface);
+  background-color: var(--ui-window-bg);
   box-shadow: inset 0 0 0 2px var(--epoch-confirm-season);
 }
 
 .epoch-confirm-badge--to {
   anchor-name: --epoch-confirm-to;
-  color: var(--flat-sunken);
+  color: var(--ui-well-bg);
   background-color: var(--epoch-confirm-season);
 }
 
@@ -189,10 +180,9 @@
 .epoch-confirm-stepper {
   display: flex;
   flex-shrink: 0;
-  box-shadow: var(--flat-shadow-sm);
 }
 
-/* Override global button defaults (border, rounded corners, translucent background). */
+/* Override global button defaults with the key role. */
 .epoch-confirm-stepper-button {
   display: flex;
   align-items: center;
@@ -200,12 +190,13 @@
   width: 2.2rem;
   height: 2.2rem;
   padding: 0;
-  color: var(--flat-text-body);
-  background: var(--flat-raised);
+  color: var(--ui-key-fg);
+  background: var(--ui-key-bg);
   border: none;
-  border-radius: 0;
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
-  transition: background 0.12s ease, color 0.12s ease;
+  transition: background 0.12s ease;
 }
 
 .epoch-confirm-stepper-button svg {
@@ -214,8 +205,7 @@
 }
 
 .epoch-confirm-stepper-button:hover:not(:disabled) {
-  color: var(--flat-text);
-  background: var(--flat-raised-hover);
+  background: var(--ui-key-hover);
 }
 
 .epoch-confirm-stepper-button:disabled {
@@ -231,9 +221,11 @@
   font: inherit;
   font-size: 1.3rem;
   font-weight: 700;
-  color: var(--flat-text);
+  color: var(--ui-well-fg);
   font-variant-numeric: tabular-nums;
-  background: var(--flat-sunken);
+  background: var(--ui-well-bg);
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-well-edge);
 }
 
 /* Direct input in scenario mode. Hide browser spin buttons because the adjacent buttons change the value. */
@@ -242,13 +234,12 @@
   padding: 0 4px;
   text-align: center;
   border: none;
-  border-radius: 0;
-  outline: none;
   user-select: text;
 }
 
 .epoch-confirm-count--input:focus {
-  box-shadow: inset 0 -2px 0 var(--flat-accent);
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 .epoch-confirm-count--input:disabled {

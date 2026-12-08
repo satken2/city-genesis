@@ -164,10 +164,10 @@ const CHART_MARGIN = { top: 8, right: 12, left: 0, bottom: 0 };
 const Y_AXIS_WIDTH_REM = 3.7; // Y-axis width (rem). Convert to px with useRemPx when rendering.
 const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--flat-text-label)" };
 const TOOLTIP_STYLE = {
-  background: "var(--flat-raised)",
+  background: "var(--ui-pop-bg)",
   border: "none",
-  borderRadius: 0,
-  boxShadow: "var(--flat-shadow)",
+  borderRadius: "var(--ui-well-radius)",
+  boxShadow: "var(--ui-pop-edge)",
   fontSize: "1rem",
 };
 
@@ -317,7 +317,7 @@ function WellbeingSidePanel({
       </div>
 
       <section className="wellbeing-card wellbeing-detail">
-        <h3 className="wellbeing-card__title">{t(`wellbeing.${indicator}`)}</h3>
+        <h3 className="agent-detail-section-title wellbeing-card__title">{t(`wellbeing.${indicator}`)}</h3>
         <p className="wellbeing-card__note">{t(`wellbeing.desc_${indicator}`)}</p>
         <div className="wellbeing-detail__value">
           {format(toDisplayValue(indicator, current[indicator]))}
@@ -497,7 +497,7 @@ export function WellbeingTab({ apiBaseUrl, view }: { apiBaseUrl: string; view: V
       >
         <div className="wellbeing-charts">
           <section className="wellbeing-card wellbeing-card--chart">
-            <h3 className="wellbeing-card__title">{t("wellbeing.history")}</h3>
+            <h3 className="agent-detail-section-title wellbeing-card__title">{t("wellbeing.history")}</h3>
             <div className="wellbeing-chart">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData} margin={CHART_MARGIN}>
@@ -549,7 +549,7 @@ export function WellbeingTab({ apiBaseUrl, view }: { apiBaseUrl: string; view: V
           {/* Bottom: stacked component contributions. Stack height equals the view's overall metric. */}
           {composition && (
             <section className="wellbeing-card wellbeing-card--chart">
-              <h3 className="wellbeing-card__title">{t(`wellbeing.${view}Composition`)}</h3>
+              <h3 className="agent-detail-section-title wellbeing-card__title">{t(`wellbeing.${view}Composition`)}</h3>
               <p className="wellbeing-card__note">{t(`wellbeing.${view}CompositionDescription`)}</p>
               <div className="wellbeing-chart">
                 <ResponsiveContainer width="100%" height="100%">

@@ -7,7 +7,7 @@ export function RouteProposalControls({ state }: { state: ReturnType<typeof useR
   return <div className="pse-route-area" data-guide="path.route">
     <section className="pse-route-card" aria-label={t("route_proposal.title")}>
       <div className="pse-section-header">
-        <span className="pse-section-title">{t("route_proposal.title")}</span>
+        <span className="agent-detail-section-title pse-section-title">{t("route_proposal.title")}</span>
         <span className="pse-hint pse-hint--muted">{t("route_proposal.help")}</span>
       </div>
       <div className="pse-route-controls">

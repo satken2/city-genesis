@@ -60,7 +60,7 @@ export function BuildingVariantCard({
         type="button"
         data-guide="building.variant"
         data-guide-value={variantId}
-        className="bc-description-frame bc-variant-card-btn"
+        className="bc-description-frame bc-variant-card bc-variant-card-btn"
         disabled={disabled}
         onClick={onClick}
       >
@@ -69,5 +69,5 @@ export function BuildingVariantCard({
     );
   }
 
-  return <div className="bc-description-frame">{cardBody}</div>;
+  return <div className="bc-description-frame bc-variant-card">{cardBody}</div>;
 }

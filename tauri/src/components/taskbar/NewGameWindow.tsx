@@ -56,7 +56,6 @@ import { RequiredPacks, ScenarioOriginBadges } from "../common/ScenarioSource";
 import { SaveDialogButton } from "./SaveDialog";
 import { BackIcon, NewGameIcon, ScenarioIcon } from "./SaveIcons";
 import clearedBadgeImage from "../../assets/images/ui/badge.png";
-import developmentNoticeImage from "../../assets/images/development_notice.jpg";
 import "./NewGameWindow.css";
 import { fetchApi } from "../../utils/api";
 import { STEAM_WISHLIST_LINK } from "../../utils/externalLinks";
@@ -160,7 +159,6 @@ function startOptionValuesOf(scenario: ScenarioEntry | null): Record<ExtraStartO
 /** First intro page during the playtest only, because the economic balance is still being tuned. */
 const DEVELOPMENT_NOTICE: InfoDialogPage = {
   kind: "text",
-  image: developmentNoticeImage,
   headingKey: "newGame.developmentNotice.heading",
   subheadingKey: "newGame.developmentNotice.subheading",
   textKey: "newGame.developmentNotice.text",
@@ -170,6 +168,7 @@ const DEVELOPMENT_NOTICE: InfoDialogPage = {
 function scenarioIntroOf(scenario: ScenarioEntry): InfoDialogContent {
   const { id, content_revision, scenario_title, scenario_city_name, scenario_description, scenario_objective } = scenario;
   return {
+    titleKey: "windowType.info_dialog",
     pages: [DEVELOPMENT_NOTICE],
     buttonKey: "common.next",
     nextScenario: { id, content_revision, scenario_title, scenario_city_name, scenario_description, scenario_objective },

@@ -26,7 +26,7 @@
     "comfortCompositionDescription": "Soma acumulada dos contributos dos 5 fatores; a altura total corresponde ao conforto de vida. Quando a habitação é insuficiente, todos os fatores são reduzidos por um multiplicador.",
     "empty": "Ainda não há dados de agregados avaliados.",
     "leisureDescription": "O tempo livre e o horário de trabalho normal usam o eixo direito; o lazer e entretenimento e a satisfação dos agregados usam o eixo esquerdo. Com menos tempo, a despesa em lazer diminui.",
-    "workDescription": "O volume de trabalho é proporcional ao horário, com 8 horas como referência. Horários longos reduzem o lazer, e trabalhar continuamente mais de 8 horas prejudica a saúde. A política aplica-se a partir da próxima simulação.",
+    "workDescription": "Horário de trabalho legal. Mais horas aumentam a produtividade do trabalho, mas reduzem o consumo de lazer.",
     "indicatorSwitch": "Indicador",
     "desc_satis_wealth": "Depende não do rendimento, mas da quantidade de bens que os agregados conseguiram realmente comprar, como vestuário, alimentos processados, eletrodomésticos e joias.",
     "desc_satis_leisure": "Depende da quantidade de serviços que os agregados conseguiram usar, como restauração, entretenimento, beleza e telecomunicações. Deslocações e horários de trabalho longos reduzem o tempo livre e, com ele, a despesa.",

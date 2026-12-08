@@ -29,8 +29,8 @@
     "uiTheme": {
       "label": "Gaya tetingkap",
       "description": "Rupa tetingkap",
-      "console": "Konsol",
-      "signage": "Papan tanda"
+      "console": "Gaya 1",
+      "signage": "Gaya 2"
     },
     "monitor": {
       "label": "Paparan",
@@ -115,7 +115,7 @@
       "sfx": "Kesan bunyi"
     },
     "compute": {
-      "label": "Pecutan GPU",
+      "label": "Pengiraan simulasi",
       "comingSoon": "Akan datang",
       "cpu": "CPU",
       "gpu": "GPU",

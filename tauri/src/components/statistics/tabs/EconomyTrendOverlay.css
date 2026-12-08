@@ -5,6 +5,7 @@
  * provide chart drawing space. Inside, a two-column, two-row grid contains the control panel,
  * latest values, price history chart, Sankey diagram, and supply/demand history chart.
  * The top-left cell is further split horizontally (left = dropdowns, right = latest Epoch values).
+ * The box is a plate drawn with the App.css UI theme role tokens, over a dimming backdrop.
  * Sections inside the box are not enclosed in cards and use the population tab's styles.
  */
 
@@ -27,8 +28,9 @@
   padding: 14px 16px 16px;
   box-sizing: border-box;
   overflow-y: auto;
-  background-color: var(--flat-surface);
-  box-shadow: inset 0 3px 0 var(--flat-accent), 0 16px 40px rgba(0, 0, 0, 0.6);
+  background: var(--ui-plate-bg);
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-pop-edge);
   color: var(--flat-text);
 }
 
@@ -44,8 +46,6 @@
   min-width: 0;
   margin: 0;
   font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--flat-text);
 }
 
 .economy-trend-dialog__close {
@@ -55,15 +55,16 @@
   width: 2rem;
   height: 2rem;
   padding: 0;
-  border: 0;
-  background: var(--flat-raised);
-  color: var(--flat-text-label);
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
 }
 
 .economy-trend-dialog__close:hover {
-  background: var(--flat-raised-hover);
-  color: var(--flat-text);
+  background: var(--ui-key-hover);
 }
 
 .economy-trend-dialog__close svg {
@@ -88,10 +89,7 @@
 }
 
 .economy-trend-card__title {
-  margin: 0 0 2px;
   font-size: 1.08rem;
-  font-weight: 600;
-  color: var(--flat-text-body);
 }
 
 .economy-trend-card__chart-container {
@@ -181,10 +179,11 @@
 
 .economy-trend-control__select {
   width: 100%;
-  background: var(--flat-raised);
+  background: var(--ui-well-bg);
   border: 0;
-  border-radius: 0;
-  color: var(--flat-text);
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-well-edge);
+  color: var(--ui-well-fg);
   font: inherit;
   font-size: 1rem;
   padding: 6px 10px;
@@ -193,8 +192,8 @@
 }
 
 .economy-trend-control__select:focus {
-  outline: none;
-  box-shadow: inset 0 -2px 0 var(--flat-accent);
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 .economy-trend-control__note {

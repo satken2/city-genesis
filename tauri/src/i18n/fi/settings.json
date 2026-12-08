@@ -29,8 +29,8 @@
     "uiTheme": {
       "label": "Ikkunatyyli",
       "description": "Ikkunoiden ulkoasu",
-      "console": "Ohjauspaneeli",
-      "signage": "Opasteet"
+      "console": "Tyyli 1",
+      "signage": "Tyyli 2"
     },
     "monitor": {
       "label": "Näyttö",
@@ -115,7 +115,7 @@
       "sfx": "Ääniefektit"
     },
     "compute": {
-      "label": "GPU-kiihdytys",
+      "label": "Simulaation laskenta",
       "comingSoon": "Tulossa pian",
       "cpu": "CPU",
       "gpu": "GPU",

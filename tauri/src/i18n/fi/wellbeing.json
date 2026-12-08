@@ -26,7 +26,7 @@
     "comfortCompositionDescription": "Viiden tekijän osuudet päällekkäin pinottuina; pinon korkeus on sama kuin asumisviihtyvyys. Jos asuntoja on liian vähän, kaikkia tekijöitä pienennetään kertoimella.",
     "empty": "Arvioituja kotitaloustietoja ei vielä ole.",
     "leisureDescription": "Vapaa-aika ja säännöllinen työaika ovat oikealla akselilla, viihde ja vapaa-aika sekä kotitalouksien tyytyväisyys vasemmalla. Vähäinen vapaa-aika vähentää vapaa-ajan kulutusta.",
-    "workDescription": "Työpanos on suhteessa 8 tunnin perustasoon. Pitkä työaika vähentää vapaa-aikaa, ja jatkuva yli 8 tunnin työ kuormittaa terveyttä. Linjaus tulee voimaan seuraavasta simulaatiosta alkaen.",
+    "workDescription": "Lakisääteinen työaika. Pidempi työaika nostaa työn tuottavuutta, mutta vähentää vapaa-ajan kulutusta.",
     "indicatorSwitch": "Mittari",
     "desc_satis_wealth": "Määräytyy sen mukaan, kuinka paljon kotitaloudet pystyivät todella ostamaan vaatteita, jalostettuja elintarvikkeita, kodinkoneita, koruja ja muita tavaroita – ei tulojen mukaan.",
     "desc_satis_leisure": "Määräytyy sen mukaan, kuinka paljon kotitaloudet pystyivät käyttämään palveluita, kuten ravintoloita, viihdettä, kauneudenhoitoa ja tietoliikennettä. Pitkät työmatkat ja työpäivät vähentävät vapaa-aikaa ja samalla kulutusta.",

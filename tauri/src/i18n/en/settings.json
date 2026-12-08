@@ -29,8 +29,8 @@
     "uiTheme": {
       "label": "Window Style",
       "description": "Look of the windows",
-      "console": "Console",
-      "signage": "Signage"
+      "console": "Style 1",
+      "signage": "Style 2"
     },
     "monitor": {
       "label": "Display",
@@ -115,7 +115,7 @@
       "sfx": "Sound Effects"
     },
     "compute": {
-      "label": "GPU Acceleration",
+      "label": "Simulation Compute",
       "comingSoon": "Coming soon",
       "cpu": "CPU",
       "gpu": "GPU",

@@ -64,7 +64,7 @@ export function ClimateSettingsWindow({ apiBaseUrl, onClose }: { apiBaseUrl: str
         <label className="climate-settings-field"><span>{t("climateSettings.name")}</span>
           <input className="settings-number climate-settings-name" value={climate.name} maxLength={120} disabled={disabled}
             onChange={event => { setPreset(""); setClimate({ ...climate, name: event.target.value }); }} /></label>
-        <h3>{t("climateSettings.probabilities")}</h3>
+        <h3 className="agent-detail-section-title">{t("climateSettings.probabilities")}</h3>
         <p className="climate-settings-hint">{t("climateSettings.probabilityHint")}</p>
         <div className="climate-weather-months">
           {climate.months.map((entry, index) => {
@@ -100,7 +100,7 @@ export function ClimateSettingsWindow({ apiBaseUrl, onClose }: { apiBaseUrl: str
             </div>;
           })}
         </div>
-        <h3>{t("climateSettings.month", { month: month + 1 })}</h3>
+        <h3 className="agent-detail-section-title">{t("climateSettings.month", { month: month + 1 })}</h3>
         <div className="climate-weather-values">
           {identifiers.map((id, index) => <label key={id}>
             <span><i style={{ background: WEATHER_COLORS[index % WEATHER_COLORS.length] }} />{weatherName(id)}</span>
@@ -125,7 +125,7 @@ export function ClimateSettingsWindow({ apiBaseUrl, onClose }: { apiBaseUrl: str
         </div>
         <ClimateChart months={climate.months} metric={metric} selectedMonth={month} disabled={disabled} onSelect={setMonth} onChange={updateMetric} />
         <p className="climate-settings-hint">{t("climateSettings.chartHint")}</p>
-        <h3>{t("climateSettings.month", { month: month + 1 })}</h3>
+        <h3 className="agent-detail-section-title">{t("climateSettings.month", { month: month + 1 })}</h3>
         <div className="climate-metric-values">
           {METRICS.map(key => <label key={key}><span style={{ color: CLIMATE_COLORS[key] }}>{t(`weather.${key}`)}</span>
             <input className="settings-number" type="number" step={key === "temperature" ? 0.1 : 1}

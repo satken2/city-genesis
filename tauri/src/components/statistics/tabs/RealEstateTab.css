@@ -52,10 +52,7 @@
 }
 
 .realestate-card__title {
-  margin: 0 0 2px;
   font-size: 1.08rem;
-  font-weight: 600;
-  color: var(--flat-text-body);
 }
 
 /* Supply/demand table */
@@ -63,7 +60,7 @@
   flex: 1;
   overflow-y: auto;
   min-height: 0;
-  background: var(--flat-surface);
+  border-radius: var(--ui-well-radius);
 }
 
 .realestate-table {
@@ -76,17 +73,19 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  background: var(--flat-raised);
-  color: var(--flat-text-label);
+  background: var(--ui-table-head-bg);
+  color: var(--ui-table-head-fg);
   font-weight: 600;
   text-align: start;
   padding: 5px 8px;
-  border-bottom: 1px solid var(--flat-raised-hover);
+  box-shadow: var(--ui-table-head-edge);
 }
 
 .realestate-table td {
   padding: 5px 8px;
-  border-bottom: 1px solid var(--flat-raised);
+  border-bottom: var(--ui-rule);
+  background: var(--ui-field-bg);
+  background-clip: padding-box;
   vertical-align: middle;
 }
 
@@ -121,7 +120,11 @@
 .vacancy-bar-bg {
   width: 50px;
   height: 6px;
-  background-color: var(--flat-sunken);
+  background: var(--ui-meter-bg);
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-meter-edge);
+  padding: var(--ui-meter-pad);
+  box-sizing: border-box;
   overflow: hidden;
   position: relative;
 }
@@ -130,6 +133,8 @@
   height: 100%;
   background: var(--flat-accent);
   transition: width 0.3s ease;
+  -webkit-mask-image: var(--ui-meter-mask);
+  mask-image: var(--ui-meter-mask);
 }
 
 /* Demand pressure badge (same shape as the population tab's day/night ratio badge) */
@@ -139,13 +144,16 @@
   font-size: 1rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  background: var(--flat-raised);
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-well-bg);
+  box-shadow: var(--ui-well-edge);
   color: var(--flat-text-label);
 }
 
 .demand-pressure-badge.has-pressure {
-  background: var(--flat-danger-surface);
-  color: var(--flat-danger);
+  background: var(--ui-danger-bg);
+  box-shadow: var(--ui-danger-edge);
+  color: var(--ui-danger-fg);
 }
 
 /* Recharts container */

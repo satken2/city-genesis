@@ -93,10 +93,10 @@ const CHART_MARGIN = { top: 6, right: 10, left: 0, bottom: 0 };
 const Y_AXIS_WIDTH_REM = 4.07; // Y-axis width (rem). Convert to px with useRemPx when rendering.
 const AXIS_TICK = { fontSize: "0.83rem", fill: "var(--flat-text-label)" };
 const TOOLTIP_STYLE = {
-  background: "var(--flat-raised)",
+  background: "var(--ui-pop-bg)",
   border: "none",
-  borderRadius: 0,
-  boxShadow: "var(--flat-shadow)",
+  borderRadius: "var(--ui-well-radius)",
+  boxShadow: "var(--ui-pop-edge)",
   fontSize: "1rem",
 };
 
@@ -122,7 +122,7 @@ function ZonePopulationTable({ apiBaseUrl }: { apiBaseUrl: string }) {
 
   return (
     <section className="pop-zones">
-      <h3 className="pop-chart__title">{t("statistics.zonePopulationTitle")}</h3>
+      <h3 className="agent-detail-section-title pop-chart__title">{t("statistics.zonePopulationTitle")}</h3>
       <div className="pop-zones__table-container">
         <table className="pop-zones__table">
           <thead>
@@ -269,7 +269,7 @@ export function PopulationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
         <div className="pop-tab__charts">
           {/* 1. Population history (stacked areas for nationals + Immigrants) */}
           <section className="pop-chart">
-            <h3 className="pop-chart__title">{t("statistics.populationTrend")}</h3>
+            <h3 className="agent-detail-section-title pop-chart__title">{t("statistics.populationTrend")}</h3>
             <div className="pop-chart__area">
               {hasHistory ? (
                 <ResponsiveContainer width="100%" height="100%">
@@ -306,7 +306,7 @@ export function PopulationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
           {/* 2. Births + Immigrant arrivals (stacked dark green + light green bars) */}
           <section className="pop-chart">
-            <h3 className="pop-chart__title">{t("statistics.birthsInflow")}</h3>
+            <h3 className="agent-detail-section-title pop-chart__title">{t("statistics.birthsInflow")}</h3>
             <div className="pop-chart__area">
               {hasHistory ? (
                 <ResponsiveContainer width="100%" height="100%">
@@ -338,7 +338,7 @@ export function PopulationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
           {/* 3. Deaths */}
           <section className="pop-chart">
-            <h3 className="pop-chart__title">{t("statistics.deaths")}</h3>
+            <h3 className="agent-detail-section-title pop-chart__title">{t("statistics.deaths")}</h3>
             <div className="pop-chart__area">
               {hasHistory ? (
                 <ResponsiveContainer width="100%" height="100%">
@@ -365,7 +365,7 @@ export function PopulationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
         {/* Right 25%: population pyramid */}
         <div className="pop-tab__pyramid">
-          <h3 className="pop-chart__title">{t("statistics.populationPyramid")}</h3>
+          <h3 className="agent-detail-section-title pop-chart__title">{t("statistics.populationPyramid")}</h3>
           {/* Legend: hue by gender, shade by national/Immigrant status */}
           <div className="pop-pyramid__legend">
             <span className="pop-pyramid__legend-item">

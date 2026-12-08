@@ -53,7 +53,7 @@
     "citizenDetail": "See the citizen's household, work, living conditions and activities. Follow them with the camera, or act on them, from rewards to eviction.",
     "cityBudget": "Set budgets for healthcare, education and more, and tax rates. Press Edit to set each as a share of what is needed; lower budgets throttle those facilities. When funds run short, the lowest priorities are cut first.",
     "constructionProjects": "Construction grouped by project, with total cost, time left and progress. The eye icons show or hide them in the 3D view.",
-    "cityRegulation": "Set labor and welfare, traffic, building and immigration rules; Save applies the changes on every tab. Default building rules apply to districts created from now on.",
+    "cityRegulation": "Set labor and welfare, traffic, building and immigration rules; Save applies the changes on every tab.",
     "cityStatistics": "Statistics by topic, such as population, economy, jobs and travel. Switch topics with the tabs on the left.",
     "publicFacilities": "Set the prices of public services such as power and water, and check demand, capacity and service areas.",
     "achievements": "Track objectives and their rewards, and the trend of the residents' satisfaction score.",

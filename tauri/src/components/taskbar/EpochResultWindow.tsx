@@ -33,7 +33,7 @@
  *   as 15% unemployment in red. Thresholds are UI constants STAT_*_WARN / STAT_*_DANGER in this file.
  * Draw the same latest trend_window history faintly behind each tile in its arrow color.
  */
-import { ReactNode, useEffect, useId, useMemo, useState } from "react";
+import { ReactNode, useEffect, useId, useMemo, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { emit } from "@tauri-apps/api/event";
 import { EpochDate } from "../common/EpochDate";
@@ -553,7 +553,7 @@ export function EpochResultWindow({
           <div className="epoch-result-col epoch-result-col-stats">
             {/* Statistics tiles */}
             <section className="epoch-result-block">
-              <h3 className="epoch-result-section-title">{t("epochResult.sectionStatistics")}</h3>
+              <h3 className="agent-detail-section-title epoch-result-section-title">{t("epochResult.sectionStatistics")}</h3>
               <div className="epoch-result-stat-grid">
                 {statTiles.map((tile) => (
                   <StatTile
@@ -578,7 +578,7 @@ export function EpochResultWindow({
 
             {/* Achievements: active conditions/current values, filling the left column's remaining height and scrolling overflow. */}
             <section className="epoch-result-block epoch-result-block--fill">
-              <h3 className="epoch-result-section-title">{t("achievements.title")}</h3>
+              <h3 className="agent-detail-section-title epoch-result-section-title">{t("achievements.title")}</h3>
               <div className="epoch-result-scroll">
                 <QuestList quests={listedQuests} />
               </div>
@@ -588,7 +588,7 @@ export function EpochResultWindow({
           {/* ── Right column: combined road/public facility construction list, with heading outside its card ── */}
           <div className="epoch-result-col epoch-result-col-right">
             <section className="epoch-result-block epoch-result-block--fill">
-              <h3 className="epoch-result-section-title">{t("epochResult.sectionConstruction")}</h3>
+              <h3 className="agent-detail-section-title epoch-result-section-title">{t("epochResult.sectionConstruction")}</h3>
               <div className="epoch-result-scroll epoch-result-panel">
                 <ConstructionList projects={constructionProjects} items={constructionItems} />
               </div>
@@ -899,7 +899,7 @@ function ConstructionList({
       {projects.map((project) => (
         <li key={`project-${project.tag}`} className="epoch-result-construction-item">
           <div className="epoch-result-construction-head">
-            <span className="epoch-result-kind-badge epoch-result-kind-badge-project">
+            <span className="epoch-result-kind-badge epoch-result-kind-badge-project ui-status">
               {t("epochResult.kindProject")}
             </span>
             <span className="epoch-result-name-text" title={project.tag}>{project.tag}</span>
@@ -924,13 +924,13 @@ function ConstructionList({
         return (
           <li key={`${item.entity_type}-${item.id}`} className="epoch-result-construction-item">
             <div className="epoch-result-construction-head">
-              <span className={`epoch-result-kind-badge epoch-result-kind-badge-${item.entity_type}`}>
+              <span className={`epoch-result-kind-badge epoch-result-kind-badge-${item.entity_type} ui-status`}>
                 {kindLabel}
               </span>
               <span className="epoch-result-name-text" title={displayName}>{displayName}</span>
               <span
-                className="epoch-result-status-badge"
-                style={{ backgroundColor: statusStyle.bg, color: statusStyle.text }}
+                className="epoch-result-status-badge ui-status"
+                style={{ "--status-color": statusStyle.bg, "--status-text": statusStyle.text } as CSSProperties}
               >
                 {t(`status.${item.after_status}`)}
               </span>
@@ -976,7 +976,7 @@ function ProgressRow({
           after: after.toFixed(0),
         })}
       </span>
-      {completed && <span className="epoch-result-completed">{t("epochResult.completed")}</span>}
+      {completed && <span className="epoch-result-completed ui-status">{t("epochResult.completed")}</span>}
     </div>
   );
 }
@@ -1002,16 +1002,16 @@ function ProjectMemberIcon({
       {kind === "path" ? (
         <g>
           <polygon points="9,3 15,3 22,21 2,21" fill="currentColor" />
-          <line x1="12" y1="6" x2="12" y2="10" stroke="var(--flat-sunken)" strokeWidth="1.6" />
-          <line x1="12" y1="13" x2="12" y2="17" stroke="var(--flat-sunken)" strokeWidth="1.6" />
+          <line x1="12" y1="6" x2="12" y2="10" stroke="var(--ui-well-bg)" strokeWidth="1.6" />
+          <line x1="12" y1="13" x2="12" y2="17" stroke="var(--ui-well-bg)" strokeWidth="1.6" />
         </g>
       ) : (
         <g fill="currentColor">
           <rect x="5" y="3" width="14" height="18" />
-          <rect x="8" y="6" width="3" height="3" fill="var(--flat-sunken)" />
-          <rect x="13" y="6" width="3" height="3" fill="var(--flat-sunken)" />
-          <rect x="8" y="11" width="3" height="3" fill="var(--flat-sunken)" />
-          <rect x="13" y="11" width="3" height="3" fill="var(--flat-sunken)" />
+          <rect x="8" y="6" width="3" height="3" fill="var(--ui-well-bg)" />
+          <rect x="13" y="6" width="3" height="3" fill="var(--ui-well-bg)" />
+          <rect x="8" y="11" width="3" height="3" fill="var(--ui-well-bg)" />
+          <rect x="13" y="11" width="3" height="3" fill="var(--ui-well-bg)" />
         </g>
       )}
     </svg>

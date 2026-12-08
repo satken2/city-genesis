@@ -29,8 +29,8 @@
     "uiTheme": {
       "label": "Vensterstijl",
       "description": "Uiterlijk van de vensters",
-      "console": "Console",
-      "signage": "Bewegwijzering"
+      "console": "Stijl 1",
+      "signage": "Stijl 2"
     },
     "monitor": {
       "label": "Beeldscherm",
@@ -115,7 +115,7 @@
       "sfx": "Geluidseffecten"
     },
     "compute": {
-      "label": "GPU-versnelling",
+      "label": "Simulatieberekening",
       "comingSoon": "Binnenkort beschikbaar",
       "cpu": "CPU",
       "gpu": "GPU",

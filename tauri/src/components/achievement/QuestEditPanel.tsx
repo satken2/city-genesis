@@ -440,7 +440,7 @@ export function QuestEditPanel({ apiBaseUrl, onClose, editQuestId }: QuestEditPa
             {/* ── Completion conditions (hidden for forced completion) ── */}
             {!form.is_force_completable && (
               <fieldset className="quest-edit-group">
-                <legend className="quest-edit-group-legend">
+                <legend className="agent-detail-section-title quest-edit-group-legend">
                   {t("achievementQuests.groupCondition")}
                   <label className="quest-edit-json-toggle">
                     <input
@@ -624,7 +624,7 @@ export function QuestEditPanel({ apiBaseUrl, onClose, editQuestId }: QuestEditPa
 
             {/* ── Lifecycle ── */}
             <fieldset className="quest-edit-group">
-              <legend className="quest-edit-group-legend">{t("achievementQuests.groupLifecycle")}</legend>
+              <legend className="agent-detail-section-title quest-edit-group-legend">{t("achievementQuests.groupLifecycle")}</legend>
 
               <label className="quest-edit-checkbox-label">
                 <input
@@ -690,7 +690,7 @@ export function QuestEditPanel({ apiBaseUrl, onClose, editQuestId }: QuestEditPa
 
             {/* ── Rewards ── */}
             <fieldset className="quest-edit-group">
-              <legend className="quest-edit-group-legend">{t("achievementQuests.groupReward")}</legend>
+              <legend className="agent-detail-section-title quest-edit-group-legend">{t("achievementQuests.groupReward")}</legend>
               <label className="quest-edit-checkbox-label">
                 <input
                   type="checkbox"
@@ -715,7 +715,7 @@ export function QuestEditPanel({ apiBaseUrl, onClose, editQuestId }: QuestEditPa
 
             {/* ── Display metadata ── */}
             <fieldset className="quest-edit-group">
-              <legend className="quest-edit-group-legend">{t("achievementQuests.groupDisplay")}</legend>
+              <legend className="agent-detail-section-title quest-edit-group-legend">{t("achievementQuests.groupDisplay")}</legend>
               <label className="quest-edit-field">
                 <span className="quest-edit-field-label">{t("achievementQuests.fieldCategory")}</span>
                 <input

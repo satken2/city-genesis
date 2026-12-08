@@ -1,7 +1,8 @@
 /**
  * Public service window styles
  *
- * Colors assume a dark theme.
+ * Looks use the App.css UI theme role tokens: tabs use the tab roles, the rate card is a plate, and inputs and the map
+ * are sunken.
  * The left column fits rates and supply/demand at the top; the facility list takes remaining height.
  * The right column contains the map and legend.
  */
@@ -10,7 +11,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  color: #e2e8f0;
+  color: var(--flat-text);
   font-size: 1rem;
   padding: 12px;
   gap: 12px;
@@ -52,8 +53,8 @@
 .pf-window__map {
   flex: 1;
   min-height: 320px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-field-edge);
   overflow: hidden;
 }
 
@@ -63,7 +64,7 @@
   flex-direction: column;
   gap: 6px;
   font-size: 1rem;
-  color: #8ba3bb;
+  color: var(--flat-text-label);
 }
 
 .pf-window__facilities .agent-table thead th,
@@ -78,12 +79,12 @@
   align-items: center;
   justify-content: center;
   padding: 40px;
-  color: #94a3b8;
+  color: var(--flat-text-label);
   font-size: 1rem;
 }
 
 .pf-window__error {
-  color: #f87171;
+  color: var(--flat-danger);
 }
 
 /* ========== Page-wide category tabs ========== */
@@ -92,31 +93,33 @@
   display: flex;
   flex-wrap: wrap;
   gap: 2px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-  padding-bottom: 4px;
+  margin-bottom: 4px;
+  box-shadow: var(--ui-tabs-edge);
 }
 
 .pf-tabs__tab {
   padding: 6px 10px;
   font-size: 1rem;
-  color: #94a3b8;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 6px 6px 0 0;
+  color: var(--ui-tab-fg);
+  background: var(--ui-tab-bg);
+  border: none;
+  border-radius: var(--ui-tab-radius);
+  box-shadow: var(--ui-tab-edge);
   cursor: pointer;
-  transition: color 0.15s, background 0.15s, border-color 0.15s;
+  transition: color 0.15s, background 0.15s;
   white-space: nowrap;
 }
 
 .pf-tabs__tab:hover {
-  color: #cbd5e1;
-  background: rgba(148, 163, 184, 0.08);
+  color: var(--flat-text);
+  background: var(--ui-tab-hover);
 }
 
-.pf-tabs__tab--active {
-  color: #e2e8f0;
-  background: rgba(59, 130, 246, 0.12);
-  border-color: rgba(59, 130, 246, 0.3);
+.pf-tabs__tab--active,
+.pf-tabs__tab--active:hover {
+  color: var(--ui-tab-on-fg);
+  background: var(--ui-tab-on-bg);
+  box-shadow: var(--ui-tab-on-edge);
 }
 
 /* ========== Rate settings and supply/demand trends ========== */
@@ -127,9 +130,10 @@
   gap: 1rem;
   min-width: 0;
   padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(15, 23, 42, 0.35);
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
 }
 
 .psp-card__fields {
@@ -154,7 +158,7 @@
 }
 
 .psp-field__label {
-  color: #8ba3bb;
+  color: var(--flat-text-label);
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -169,14 +173,14 @@
 }
 
 .psp-field__num {
-  color: #cbd5e1;
+  color: var(--flat-text-body);
   font-family: monospace;
   font-size: 1rem;
   white-space: nowrap;
 }
 
 .psp-row__unit {
-  color: #64748b;
+  color: var(--flat-text-muted);
   font-size: 1rem;
   margin-inline-start: 2px;
 }
@@ -184,10 +188,11 @@
 .psp-row__input {
   width: 84px;
   box-sizing: border-box;
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(148, 163, 184, 0.3);
-  border-radius: 3px;
-  color: #38bdf8;
+  background: var(--ui-well-bg);
+  border: none;
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-well-edge);
+  color: var(--ui-well-fg);
   font-family: monospace;
   font-size: 1rem;
   padding: 3px 5px;
@@ -195,25 +200,26 @@
 }
 
 .psp-row__input:focus {
-  outline: none;
-  border-color: rgba(59, 130, 246, 0.6);
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 /* Pricing method selector (fixed price / cost ratio). */
 .psp-row__mode {
   box-sizing: border-box;
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(148, 163, 184, 0.3);
-  border-radius: 3px;
-  color: #e2e8f0;
+  background: var(--ui-well-bg);
+  border: none;
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-well-edge);
+  color: var(--ui-well-fg);
   font-size: 1rem;
   padding: 3px 5px;
   cursor: pointer;
 }
 
 .psp-row__mode:focus {
-  outline: none;
-  border-color: rgba(59, 130, 246, 0.6);
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 .psp-trend {
@@ -286,11 +292,10 @@
 
 /* ========== Logistics tab (LogisticsPane) ========== */
 
+/* Hub and station headings. The look comes from the shared App.css agent-detail-section-title. */
 .lg-pane__title {
   margin: 0;
   font-size: 1rem;
-  font-weight: 600;
-  color: var(--flat-text-label);
 }
 
 .lg-pane__routes {

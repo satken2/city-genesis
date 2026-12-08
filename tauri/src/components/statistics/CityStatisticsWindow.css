@@ -5,9 +5,8 @@
  * - Left pane (fixed width that scales with the font size): vertical tab list (icons and labels).
  * - Right pane (remaining width): content of the selected tab.
  *
- * Follows the flat design shared with settings and the top menu windows: solid rectangles without borders,
- * rounded corners, or glow, with colors taken only from the App.css --flat-* tokens. The selected tab uses
- * the selection surface and a solid start-edge block, like other vertical selection lists.
+ * Looks come from the App.css UI theme role tokens. The vertical tab list uses the tab tokens, with the plate
+ * radius on every corner because the tab radius is shaped for a horizontal tab row.
  */
 
 .stats-window {
@@ -26,7 +25,6 @@
   padding: 8px 0;
   gap: 2px;
   overflow-y: auto;
-  background: var(--flat-sunken);
 }
 
 /* ========== Tab buttons ========== */
@@ -37,11 +35,12 @@
   gap: 10px;
   padding: 10px 14px;
   border: 0;
-  border-radius: 0;
-  background: transparent;
+  border-radius: var(--ui-radius);
+  background: var(--ui-tab-bg);
+  box-shadow: var(--ui-tab-edge);
   cursor: pointer;
   text-align: start;
-  color: var(--flat-text-label);
+  color: var(--ui-tab-fg);
   font: inherit;
   font-size: 1rem;
   font-weight: 600;
@@ -49,15 +48,15 @@
 }
 
 .stats-tab:hover {
-  background: var(--flat-raised);
+  background: var(--ui-tab-hover);
   color: var(--flat-text);
 }
 
 .stats-tab--active,
 .stats-tab--active:hover {
-  background: var(--flat-selected);
-  color: var(--flat-text);
-  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--flat-accent);
+  background: var(--ui-tab-on-bg);
+  color: var(--ui-tab-on-fg);
+  box-shadow: var(--ui-tab-on-edge);
 }
 
 /* SVG icons draw with currentColor and follow the label color. */
@@ -108,10 +107,11 @@
 }
 
 .scope-selector__select {
-  background: var(--flat-raised);
+  background: var(--ui-well-bg);
   border: 0;
-  border-radius: 0;
-  color: var(--flat-text);
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-well-edge);
+  color: var(--ui-well-fg);
   font: inherit;
   font-size: 1rem;
   padding: 6px 10px;
@@ -120,6 +120,6 @@
 }
 
 .scope-selector__select:focus {
-  outline: none;
-  box-shadow: inset 0 -2px 0 var(--flat-accent);
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }

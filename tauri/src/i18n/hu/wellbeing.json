@@ -26,7 +26,7 @@
     "comfortCompositionDescription": "Az öt tényező hozzájárulásai egymásra halmozva; a halom magassága megegyezik a lakókomforttal. Lakáshiány esetén egy szorzó minden tényezőt csökkent.",
     "empty": "Még nincsenek értékelt háztartási adatok.",
     "leisureDescription": "A szabad idő és a rendes munkaidő a jobb tengelyen, a szórakozás, szabadidő és a háztartások elégedettsége a bal tengelyen látható. Kevesebb idő mellett csökken a szabadidős költés.",
-    "workDescription": "A munkateljesítmény a 8 órás alapértékkel arányos. A hosszú munkaidő csökkenti a szabadidőt, a tartósan 8 órát meghaladó munka pedig megterheli az egészséget. A szabályozás a következő szimulációtól lép életbe.",
+    "workDescription": "Törvényes munkaidő. Több munkaóra növeli a munkatermelékenységet, de csökkenti a szabadidős fogyasztást.",
     "indicatorSwitch": "Mutató",
     "desc_satis_wealth": "Nem a jövedelem határozza meg, hanem az, hogy a háztartás ténylegesen mennyit tudott vásárolni ruházatból, feldolgozott élelmiszerből, háztartási gépekből, ékszerekből és hasonlókból.",
     "desc_satis_leisure": "Az határozza meg, hogy a háztartás mennyit tudott igénybe venni az olyan szolgáltatásokból, mint a vendéglátás, a szórakozás, a szépségápolás és a távközlés. A hosszú ingázás és munkaidő csökkenti a szabad időt, és vele a költést is.",

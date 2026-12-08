@@ -2,17 +2,16 @@
  * Breakdown of the latest Epoch's nominal GDP, shown in the right column of the finance statistics tab.
  *
  * The core builds the breakdown in its GDP phase from the same amounts it adds into GDP, so the composition,
- * the flow, the industries, and the Districts each add up to the same total. Every amount is per Epoch.
+ * the flow, and the industries each add up to the same total. Every amount is per Epoch.
  *
- * - Headline: nominal GDP, how many Agents produced it, and per-capita / per-worker figures.
+ * - Headline: nominal GDP, per-capita GDP, labor share, and trade figures.
  * - Composition: private firms' value added + buildings' rent income + public facilities' wages + indirect taxes.
  * - Flow (Sankey): private firms' output splits into materials, rent, wages, and operating surplus. Rent paid by
  *   firms joins the other rent in the buildings, so the right side reads intermediate inputs plus GDP by income.
- * - Industries (agent_master industry), expandable to facility types; Districts; firms with the largest value added.
+ * - Industries (agent_master industry), expandable to facility types.
  */
 import { useCurrencyUnit } from "../../../hooks/useCurrencyUnit";
 import { useState } from "react";
-import { invoke } from "@tauri-apps/api/core";
 import { useTranslation } from "react-i18next";
 import { useMasterData } from "../../../contexts/MasterDataContext";
 import { ResponsiveContainer, Sankey, Tooltip } from "recharts";
@@ -84,7 +83,7 @@ const COLOR_TAX = "var(--flat-series-4)";
 const COLOR_DEFICIT = "var(--flat-series-5)";
 const COLOR_INCOME = "var(--flat-text-muted)"; // Flow sinks that make up GDP (wages, surplus, taxes).
 const COLOR_INTERMEDIATE = "color-mix(in srgb, var(--flat-text-muted) 50%, transparent)"; // Flow sink outside GDP (materials).
-const COLOR_MAGNITUDE = "var(--flat-series-1)"; // Single-hue bars for industries and Districts.
+const COLOR_MAGNITUDE = "var(--flat-series-1)"; // Single-hue bars for industries.
 
 type Formatters = {
   money: (value: number) => string;
@@ -111,8 +110,6 @@ export function GdpBreakdownPanel({ breakdown }: { breakdown: GdpBreakdown }) {
       <CompositionCard b={breakdown} fmt={fmt} />
       <FlowCard b={breakdown} fmt={fmt} />
       <IndustryCard b={breakdown} fmt={fmt} />
-      <ZoneCard b={breakdown} fmt={fmt} />
-      <TopFirmsCard b={breakdown} fmt={fmt} />
     </>
   );
 }
@@ -124,15 +121,8 @@ function indirectTaxes(b: GdpBreakdown): number {
 function HeadlineCard({ b, fmt }: { b: GdpBreakdown; fmt: Formatters }) {
   const { t } = useTranslation();
   const valueAdded = b.gdp - indirectTaxes(b);
-  const sources = [
-    { label: t("financialPolicy.sourceFirms"), value: b.firms },
-    { label: t("financialPolicy.sourceBuildings"), value: b.buildings },
-    { label: t("financialPolicy.sourceFacilities"), value: b.facilities },
-    { label: t("financialPolicy.sourceWorkers"), value: b.workers },
-  ];
   const tiles = [
     { label: t("financialPolicy.gdpPerCapita"), value: b.population > 0 ? fmt.money(b.gdp / b.population) : "-" },
-    { label: t("financialPolicy.gdpPerWorker"), value: b.workers > 0 ? fmt.money(b.gdp / b.workers) : "-" },
     { label: t("financialPolicy.laborShare"), value: valueAdded > 0 ? fmt.share(b.wages / valueAdded) : "-" },
     { label: t("financialPolicy.exports"), value: fmt.money(b.exports) },
     { label: t("financialPolicy.imports"), value: fmt.money(b.imports) },
@@ -141,14 +131,6 @@ function HeadlineCard({ b, fmt }: { b: GdpBreakdown; fmt: Formatters }) {
     <section className="gdp-card gdp-headline">
       <div className="gdp-headline__label">{t("financialPolicy.latestGdp")}</div>
       <div className="gdp-headline__value" title={fmt.exact(b.gdp)}>{fmt.money(b.gdp)}</div>
-      <ul className="gdp-headline__sources">
-        {sources.map((s) => (
-          <li key={s.label}>
-            <span>{s.label}</span>
-            <strong>{fmt.count(s.value)}</strong>
-          </li>
-        ))}
-      </ul>
       <dl className="gdp-headline__tiles">
         {tiles.map((tile) => (
           <div key={tile.label} className="gdp-tile">
@@ -179,7 +161,7 @@ function CompositionCard({ b, fmt }: { b: GdpBreakdown; fmt: Formatters }) {
   const barTotal = parts.reduce((sum, p) => sum + Math.max(0, p.value), 0);
   return (
     <section className="gdp-card">
-      <h3 className="gdp-card__title">{t("financialPolicy.compositionTitle")}</h3>
+      <h3 className="agent-detail-section-title gdp-card__title">{t("financialPolicy.compositionTitle")}</h3>
       {barTotal > 0 && (
         <div className="gdp-stack">
           {parts.filter((p) => p.value > 0).map((p) => (
@@ -288,7 +270,7 @@ function FlowCard({ b, fmt }: { b: GdpBreakdown; fmt: Formatters }) {
   const data = buildFlow(b, (key) => t(key));
   return (
     <section className="gdp-card">
-      <h3 className="gdp-card__title">{t("financialPolicy.flowTitle")}</h3>
+      <h3 className="agent-detail-section-title gdp-card__title">{t("financialPolicy.flowTitle")}</h3>
       <div className="gdp-flow">
         {data.links.length > 0 && (
           <ResponsiveContainer width="100%" height="100%">
@@ -362,7 +344,7 @@ function IndustryCard({ b, fmt }: { b: GdpBreakdown; fmt: Formatters }) {
   const max = Math.max(0, ...b.industries.map((row) => row.value_added));
   return (
     <section className="gdp-card">
-      <h3 className="gdp-card__title">{t("financialPolicy.industryTitle")}</h3>
+      <h3 className="agent-detail-section-title gdp-card__title">{t("financialPolicy.industryTitle")}</h3>
       <ul className="gdp-rows">
         {b.industries.map((row) => {
           const open = expanded === row.industry;
@@ -403,69 +385,6 @@ function IndustryCard({ b, fmt }: { b: GdpBreakdown; fmt: Formatters }) {
           );
         })}
       </ul>
-    </section>
-  );
-}
-
-function ZoneCard({ b, fmt }: { b: GdpBreakdown; fmt: Formatters }) {
-  const { t } = useTranslation();
-  const total = b.gdp - indirectTaxes(b);
-  const max = Math.max(0, ...b.zones.map((row) => row.value_added));
-  return (
-    <section className="gdp-card">
-      <h3 className="gdp-card__title">{t("financialPolicy.zoneTitle")}</h3>
-      <ul className="gdp-rows gdp-rows--scroll">
-        {b.zones.map((row) => (
-          <li key={row.zone_id} className="gdp-row">
-            <span className="gdp-row__name">{row.name || t("financialPolicy.noZone")}</span>
-            <MagnitudeBar value={row.value_added} max={max} />
-            <span className="gdp-row__value" title={fmt.exact(row.value_added)}>{fmt.money(row.value_added)}</span>
-            <span className="gdp-row__share">{total > 0 ? fmt.share(row.value_added / total) : "-"}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-function TopFirmsCard({ b, fmt }: { b: GdpBreakdown; fmt: Formatters }) {
-  const { t } = useTranslation();
-  const master = useMasterData();
-  if (b.top_firms.length === 0) return null;
-  const openAgentDetail = (agentId: number) => {
-    void invoke("open_registered_window", { windowType: "agent_detail", entityId: String(agentId) });
-  };
-  return (
-    <section className="gdp-card">
-      <h3 className="gdp-card__title">{t("financialPolicy.topFirmsTitle")}</h3>
-      <table className="gdp-table">
-        <thead>
-          <tr>
-            <th>{t("financialPolicy.colFirm")}</th>
-            <th>{t("financialPolicy.colType")}</th>
-            <th>{t("financialPolicy.colZone")}</th>
-            <th className="gdp-table__num">{t("financialPolicy.colWorkers")}</th>
-            <th className="gdp-table__num">{t("financialPolicy.colPerWorker")}</th>
-            <th className="gdp-table__num">{t("financialPolicy.colValueAdded")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {b.top_firms.map((firm) => (
-            <tr key={firm.agent_id}>
-              <td>
-                <button type="button" className="gdp-table__link" onClick={() => openAgentDetail(firm.agent_id)}>
-                  {firm.name}
-                </button>
-              </td>
-              <td>{(firm.variant === undefined ? undefined : master?.agents[firm.variant]?.display_name) ?? firm.variant_name}</td>
-              <td>{firm.zone_name || t("financialPolicy.noZone")}</td>
-              <td className="gdp-table__num">{fmt.count(firm.workers)}</td>
-              <td className="gdp-table__num">{firm.workers > 0 ? fmt.money(firm.value_added / firm.workers) : "-"}</td>
-              <td className="gdp-table__num" title={fmt.exact(firm.value_added)}>{fmt.money(firm.value_added)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
     </section>
   );
 }

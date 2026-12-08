@@ -76,10 +76,11 @@ type IncomeStats = {
 // --- Color definitions ---
 const COLOR_DISTRIBUTION = "var(--flat-series-1)";
 
-const COLOR_TIER0 = "var(--flat-ramp-1)";
-const COLOR_TIER1 = "var(--flat-ramp-2)";
-const COLOR_TIER2 = "var(--flat-ramp-3)";
-const COLOR_TIER3 = "var(--flat-ramp-4)";
+// 所得ティアは生活水準の段階を判別しやすいよう、Tier 0(赤)→Tier 1(橙)→Tier 2(黄)→Tier 3(緑)の色相で描き分ける。
+const COLOR_TIER0 = "#fa5252";
+const COLOR_TIER1 = "#fd7e14";
+const COLOR_TIER2 = "#eeb902";
+const COLOR_TIER3 = "#40c057";
 
 // Shared Recharts settings.
 const CHART_MARGIN = { top: 10, right: 15, left: 4, bottom: 5 };
@@ -211,7 +212,7 @@ export function IncomeTab({ apiBaseUrl }: { apiBaseUrl: string }) {
         {/* Left column: income / disposable income distributions (vertically split without overlap) */}
         <div className="income-tab__left">
           <div className="income-card income-card--half">
-            <h3 className="income-card__title">
+            <h3 className="agent-detail-section-title income-card__title">
               {t("statistics.incomeDistributionOnly", "所得の分布")}
             </h3>
             <div className="income-chart-container">
@@ -240,7 +241,7 @@ export function IncomeTab({ apiBaseUrl }: { apiBaseUrl: string }) {
           </div>
 
           <div className="income-card income-card--half">
-            <h3 className="income-card__title">
+            <h3 className="agent-detail-section-title income-card__title">
               {t("statistics.discretionaryDistributionOnly", "可処分所得の分布")}
             </h3>
             <div className="income-chart-container">
@@ -273,7 +274,7 @@ export function IncomeTab({ apiBaseUrl }: { apiBaseUrl: string }) {
         <div className="income-tab__right">
           {/* Top right: current income tier shares */}
           <div className="income-card income-card--half">
-            <h3 className="income-card__title">
+            <h3 className="agent-detail-section-title income-card__title">
               {t("statistics.incomeTierDistribution", "現在の所得ティア割合")}
             </h3>
             <div className="income-pie-chart-wrapper">
@@ -325,7 +326,7 @@ export function IncomeTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
           {/* Bottom right: Household count history by income tier */}
           <div className="income-card income-card--half">
-            <h3 className="income-card__title">
+            <h3 className="agent-detail-section-title income-card__title">
               {t("statistics.incomeTierTrend", "所得ティア世帯数の推移")}
               {selectedScopeKey !== "city" && (
                 <span className="income-card__subtitle-hint"> (※都市全体)</span>
@@ -344,7 +345,7 @@ export function IncomeTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                     <XAxis dataKey="epoch" stroke="var(--flat-text-label)" fontSize="0.83rem" />
                     <YAxis width={remPx(5.56)} stroke="var(--flat-text-label)" fontSize="0.83rem" />
                     <Tooltip
-                      contentStyle={{ background: "var(--flat-raised)", border: "none", borderRadius: 0, boxShadow: "var(--flat-shadow)" }}
+                      contentStyle={{ background: "var(--ui-pop-bg)", border: "none", borderRadius: "var(--ui-well-radius)", boxShadow: "var(--ui-pop-edge)" }}
                       itemStyle={{ fontSize: "0.93rem" }}
                       labelStyle={{ fontSize: "0.93rem", fontWeight: "bold", color: "var(--flat-text-label)" }}
                     />

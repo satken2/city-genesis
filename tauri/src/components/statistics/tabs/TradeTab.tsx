@@ -47,10 +47,10 @@ const COLOR_IMPORT = "var(--flat-series-2)";
 const CHART_MARGIN = { top: 12, right: 16, left: 4, bottom: 0 };
 const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--flat-text-label)" };
 const TOOLTIP_STYLE = {
-  background: "var(--flat-raised)",
+  background: "var(--ui-pop-bg)",
   border: "none",
-  borderRadius: 0,
-  boxShadow: "var(--flat-shadow)",
+  borderRadius: "var(--ui-well-radius)",
+  boxShadow: "var(--ui-pop-edge)",
   fontSize: "1rem",
 };
 
@@ -112,14 +112,14 @@ export function TradeTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
   return (
     <div className="trade-tab">
-      <h2 className="trade-tab__title">{t("statistics.tradeTitle")}</h2>
+      <h2 className="agent-detail-section-title trade-tab__title">{t("statistics.tradeTitle")}</h2>
 
       <div className="trade-tab__grid">
         {/* Left half: history charts */}
         <div className="trade-tab__col-left">
           {/* Trade balance history. Color surpluses like exports and deficits like imports. */}
           <div className="trade-card">
-            <h3 className="trade-card__title">
+            <h3 className="agent-detail-section-title trade-card__title">
               {t("statistics.tradeBalanceHistory")}
             </h3>
             <div className="trade-card__chart-container">
@@ -170,7 +170,7 @@ export function TradeTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
           {/* Export/import value history */}
           <div className="trade-card">
-            <h3 className="trade-card__title">
+            <h3 className="agent-detail-section-title trade-card__title">
               {t("statistics.tradeValueHistory")}
             </h3>
             <div className="trade-card__chart-container">
@@ -227,7 +227,7 @@ export function TradeTab({ apiBaseUrl }: { apiBaseUrl: string }) {
         <div className="trade-tab__col-right">
           {/* Total export hub capacity */}
           <div className="trade-card">
-            <h3 className="trade-card__title">
+            <h3 className="agent-detail-section-title trade-card__title">
               {t("statistics.exportCapacityTotal")}
             </h3>
             <div className="trade-card__list-container">
@@ -276,7 +276,7 @@ export function TradeTab({ apiBaseUrl }: { apiBaseUrl: string }) {
 
           {/* Total import hub capacity */}
           <div className="trade-card">
-            <h3 className="trade-card__title">
+            <h3 className="agent-detail-section-title trade-card__title">
               {t("statistics.importCapacityTotal")}
             </h3>
             <div className="trade-card__list-container">

@@ -53,7 +53,7 @@
     "citizenDetail": "Revisa el hogar, el trabajo, las condiciones de vida y la actividad del ciudadano. Síguelo con la cámara o actúa sobre él, desde recompensas hasta el desalojo.",
     "cityBudget": "Fija los presupuestos de salud, educación, etc. y las tasas impositivas. Con «Editar», fija cada uno en % de lo necesario; bajarlo reduce la actividad de esas instalaciones. Si falta dinero, se recorta primero lo de menor prioridad.",
     "constructionProjects": "Obras agrupadas por proyecto, con costo total, tiempo restante y avance. Los iconos de ojo las muestran u ocultan en la vista 3D.",
-    "cityRegulation": "Regula trabajo y seguridad social, tránsito, construcción e inmigración; «Guardar» aplica todas las pestañas. Los valores de construcción por defecto rigen para los distritos nuevos.",
+    "cityRegulation": "Regula trabajo y seguridad social, tránsito, construcción e inmigración; «Guardar» aplica todas las pestañas.",
     "cityStatistics": "Estadísticas por área: población, economía, empleo, desplazamientos, etc. Cambia de área con las pestañas de la izquierda.",
     "publicFacilities": "Fija los precios de servicios públicos como electricidad y agua, y revisa la demanda, la capacidad y las zonas de servicio.",
     "achievements": "Progreso de los objetivos, sus recompensas y evolución del puntaje de satisfacción de residentes.",

@@ -611,14 +611,14 @@
   background: var(--ui-key-hover);
 }
 
-/* The total row pinned at the top, painted like a heading. */
+/* The total row pinned at the top, painted like the table header. */
 .budget-agent-table__row--total {
   font-weight: 600;
 }
 
 .budget-agent-table__cell--total {
-  color: var(--ui-heading-fg);
-  background: var(--ui-heading-bg);
+  color: var(--ui-table-head-fg);
+  background: var(--ui-table-head-bg);
 }
 
 .budget-agent-table__cell--empty {

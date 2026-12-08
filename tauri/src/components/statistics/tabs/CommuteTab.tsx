@@ -205,7 +205,7 @@ function CarOwnershipMap({
 
   return (
     <div className="commute-car">
-      <div className="commute-panel-title">{t("statistics.carOwnershipTitle")}</div>
+      <div className="agent-detail-section-title commute-panel-title">{t("statistics.carOwnershipTitle")}</div>
       <div className="commute-car__summary">
         <span className="commute-car__metric">
           {t("statistics.carOwnershipRate")}
@@ -419,7 +419,7 @@ export function CommuteTab({ apiBaseUrl }: { apiBaseUrl: string }) {
         {/* Top left: work/school commute time distribution (one-third height) */}
         <div className="commute-distribution">
           <div className="commute-distribution__header">
-            <div className="commute-panel-title">{t("statistics.commuteTimeTitle")}</div>
+            <div className="agent-detail-section-title commute-panel-title">{t("statistics.commuteTimeTitle")}</div>
             <select
               className="commute-distribution__scope"
               aria-label={t("statistics.scopeLabel")}
@@ -459,7 +459,7 @@ export function CommuteTab({ apiBaseUrl }: { apiBaseUrl: string }) {
       <div className="commute-tab__right">
         {/* Entire right side: inter-District movement */}
         <div className="commute-flow">
-          <div className="commute-panel-title">{t("statistics.commuteFlowTitle")}</div>
+          <div className="agent-detail-section-title commute-panel-title">{t("statistics.commuteFlowTitle")}</div>
           <FlatTabs
             tabs={FLOW_KINDS.map((kind) => ({ id: kind, label: t(FLOW_TAB_KEYS[kind]) }))}
             active={flowKind}

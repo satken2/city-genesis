@@ -151,7 +151,7 @@ export function CityInsigniaEditor({ apiBaseUrl, onClose }: { apiBaseUrl: string
     <div className="insignia-editor">
       <div className="insignia-editor__columns">
         <section className="insignia-editor__column">
-          <h2>{t("cityInsignia.emblem")}</h2>
+          <h2 className="agent-detail-section-title">{t("cityInsignia.emblem")}</h2>
           <div className="insignia-editor__preview insignia-editor__preview--emblem">
             {emblemUrl && <img src={emblemUrl} alt={t("cityInsignia.emblem")} />}
           </div>
@@ -180,7 +180,7 @@ export function CityInsigniaEditor({ apiBaseUrl, onClose }: { apiBaseUrl: string
         </section>
 
         <section className="insignia-editor__column">
-          <h2>{t("cityInsignia.flag")}</h2>
+          <h2 className="agent-detail-section-title">{t("cityInsignia.flag")}</h2>
           <div className="insignia-editor__preview insignia-editor__preview--flag">
             {flagUrl && <img src={flagUrl} alt={t("cityInsignia.flag")} />}
           </div>

@@ -29,8 +29,8 @@
     "uiTheme": {
       "label": "Fensterstil",
       "description": "Aussehen der Fenster",
-      "console": "Konsole",
-      "signage": "Beschilderung"
+      "console": "Stil 1",
+      "signage": "Stil 2"
     },
     "monitor": {
       "label": "Bildschirm",
@@ -115,7 +115,7 @@
       "sfx": "Soundeffekte"
     },
     "compute": {
-      "label": "GPU-Beschleunigung",
+      "label": "Simulationsberechnung",
       "comingSoon": "Demnächst verfügbar",
       "cpu": "CPU",
       "gpu": "GPU",

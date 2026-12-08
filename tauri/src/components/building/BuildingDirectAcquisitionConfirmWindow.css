@@ -1,9 +1,8 @@
 /**
  * Styles for the direct building placement land acquisition confirmation window
  *
- * Small window with explanation and two buttons. Color only the confirmation button
- * with a warning orange matching acquisition negotiations to convey irreversible demolition
- * of private land/buildings. Follows ZoneMergeConfirmWindow styles.
+ * Small window with explanation and two buttons. The confirmation button is a danger key
+ * to convey irreversible demolition of private land/buildings.
  */
 
 .bda {
@@ -37,30 +36,30 @@
 .bda-confirm-btn,
 .bda-cancel-btn {
   padding: 8px 16px;
-  border-radius: 4px;
+  border: none;
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-key-edge);
   font-size: 1rem;
   cursor: pointer;
   transition: background-color 0.15s ease, opacity 0.15s ease;
 }
 
 .bda-confirm-btn {
-  border: none;
-  background-color: #d97706;
-  color: #ffffff;
+  background-color: var(--ui-key-danger-bg);
+  color: var(--ui-key-danger-fg);
 }
 
 .bda-confirm-btn:hover:not(:disabled) {
-  background-color: #b45309;
+  background-color: var(--ui-key-danger-hover);
 }
 
 .bda-cancel-btn {
-  border: 1px solid #555555;
-  background-color: transparent;
-  color: #cccccc;
+  background-color: var(--ui-key-bg);
+  color: var(--ui-key-fg);
 }
 
 .bda-cancel-btn:hover:not(:disabled) {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: var(--ui-key-hover);
 }
 
 .bda-confirm-btn:disabled,

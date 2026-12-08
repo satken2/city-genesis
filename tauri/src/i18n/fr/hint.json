@@ -53,7 +53,7 @@
     "citizenDetail": "Consultez le ménage, l'emploi, le cadre de vie et les activités du citoyen. Suivez-le avec la caméra ou agissez sur lui, de la prime à l'expulsion.",
     "cityBudget": "Fixez les budgets (santé, éducation, etc.) et les taux d'imposition. Avec « Modifier », réglez chaque budget en % du besoin ; le baisser réduit l'activité des équipements concernés. Si l'argent manque, les priorités basses sont réduites d'abord.",
     "constructionProjects": "Travaux regroupés par projet : coût total, durée restante et avancement. L'icône œil les affiche ou les masque dans la vue 3D.",
-    "cityRegulation": "Réglementez travail et protection sociale, circulation, construction et immigration ; « Enregistrer » applique tous les onglets. Les valeurs de construction par défaut visent les futurs quartiers.",
+    "cityRegulation": "Réglementez travail et protection sociale, circulation, construction et immigration ; « Enregistrer » applique tous les onglets.",
     "cityStatistics": "Statistiques par domaine : population, économie, emploi, déplacements, etc. Changez de domaine avec les onglets de gauche.",
     "publicFacilities": "Fixez le prix des services publics (électricité, eau, etc.) ; consultez demande, capacité et zones desservies.",
     "achievements": "Avancement des objectifs, récompenses et évolution du score de satisfaction des habitants.",

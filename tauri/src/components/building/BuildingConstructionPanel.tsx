@@ -1879,7 +1879,7 @@ export function BuildingConstructionPanel({
             </div>
             {categoryGroups.map(({ group, categories }) => (
               <div key={group} className="bc-section">
-                <div className="bc-section-title">{t(`building_construction.group.${group}`)}</div>
+                <div className="agent-detail-section-title">{t(`building_construction.group.${group}`)}</div>
                 <div className="bc-tile-grid">
                   {categories.map((category) => (
                     <SelectionTile
@@ -2244,7 +2244,7 @@ export function BuildingConstructionPanel({
  */}
       {selectedVariantData && editAgentId == null && selectedVariant !== VARIANT_CITY && (
         <div className="bc-section">
-          <div className="bc-section-title">{t("tag.label")}</div>
+          <div className="agent-detail-section-title">{t("tag.label")}</div>
           <TagPicker apiBaseUrl={apiBaseUrl} value={projectTag} onChange={setProjectTag} />
         </div>
       )}

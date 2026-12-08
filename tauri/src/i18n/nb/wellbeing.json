@@ -26,7 +26,7 @@
     "comfortCompositionDescription": "Bidragene fra de fem faktorene er stablet oppå hverandre, og høyden på stabelen tilsvarer livskomforten. Når det er for lite bolig, reduseres alle faktorene med en multiplikator.",
     "empty": "Ingen vurderte husholdningsdata ennå.",
     "leisureDescription": "Disponibel tid og normalarbeidstid vises på høyre akse, fornøyelser og fritid og husholdningenes tilfredshet på venstre akse. Mindre tid gir mindre forbruk på fritid.",
-    "workDescription": "Arbeidsinnsatsen er proporsjonal med arbeidstiden, med 8 timer som utgangspunkt. Lange arbeidsdager gir mindre fritid, og jobber folk over tid mer enn 8 timer, går det ut over helsen. Endringen gjelder fra neste simulering.",
+    "workDescription": "Lovfestet arbeidstid. Flere timer øker arbeidsproduktiviteten, men reduserer forbruket på fritid.",
     "indicatorSwitch": "Indikator",
     "desc_satis_wealth": "Avhenger ikke av inntekt, men av hvor mye husholdningene faktisk fikk kjøpt av klær, bearbeidet mat, elektriske husholdningsapparater, smykker og lignende.",
     "desc_satis_leisure": "Avhenger av hvor mye husholdningene fikk brukt av tjenester som restaurant, underholdning, skjønnhetspleie og telekommunikasjon. Lang pendlertid og arbeidstid gir mindre disponibel tid, og dermed mindre forbruk.",

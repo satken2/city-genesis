@@ -66,8 +66,8 @@
   margin-top: 4px;
 }
 
-/* Cost-per-epoch/remaining-time block (spaced below the estimate grid). */
-.construction-per-epoch {
+/* Each grid is its own plate. A later plate (available funds, cost per epoch) is spaced from what precedes it. */
+.construction-info-grid ~ .construction-info-grid {
   margin-top: 8px;
 }
 

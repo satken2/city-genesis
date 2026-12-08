@@ -2,6 +2,8 @@
  * Building construction panel styles
  *
  * Optimized for a single-column layout inside popup windows.
+ * Looks come from the App.css UI theme role tokens: tiles, list cards, and buttons are keys; summary cards and the
+ * information grid are plates; selects are wells.
  */
 
 /* ---- Root layout ---- */
@@ -16,13 +18,12 @@
 /* ---- Sections ---- */
 .bc-section {
   padding: 10px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .bc-section-title {
   font-size: 1.18rem;
   font-weight: 600;
-  color: #c5d4e3;
+  color: var(--flat-text-body);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 8px;
@@ -33,28 +34,29 @@
   width: 100%;
   font-family: "Consolas", "Menlo", monospace;
   font-size: 1rem;
-  background: rgba(255, 255, 255, 0.08);
-  color: #f6fbff;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 6px;
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+  border: none;
+  border-radius: var(--ui-well-radius);
   padding: 6px 8px;
   cursor: pointer;
   outline: none;
-  transition: border-color 0.15s ease;
+  box-shadow: var(--ui-well-edge);
 }
 
 .bc-select:focus {
-  border-color: #4ea1ff;
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 .bc-select option {
-  background: #182231;
-  color: #f6fbff;
+  background: var(--ui-pop-bg);
+  color: var(--ui-well-fg);
 }
 
 .bc-empty-variants {
   padding: 12px;
-  color: #93a9c0;
+  color: var(--flat-text-label);
   text-align: center;
   font-size: 1rem;
 }
@@ -72,37 +74,34 @@
   margin-bottom: 0;
 }
 
-/* Header buttons (shared borderless style for Back and Copy existing building). */
+/* Header buttons (shared style for Back and Copy existing building). */
 .bc-header-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   height: 32px;
   padding: 0 10px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  background: transparent;
-  color: #e5eef9;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   font-family: inherit;
   font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
   box-sizing: border-box;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.15s ease;
   white-space: nowrap;
 }
 
-.bc-header-btn:hover {
-  background: rgba(255, 255, 255, 0.10);
-  color: #ffffff;
-}
-
+.bc-header-btn:hover,
 .bc-header-btn:active {
-  background: rgba(255, 255, 255, 0.16);
+  background: var(--ui-key-hover);
 }
 
 .bc-header-btn:focus-visible {
-  outline: 2px solid #4ea1ff;
+  outline: 2px solid var(--flat-accent);
   outline-offset: 1px;
 }
 
@@ -145,16 +144,26 @@
   cursor: pointer;
   box-sizing: border-box;
   margin: 0;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background 0.15s ease;
+}
+
+/*
+ * A variant card has the key color both as a pushable list entry and as the summary of the selected variant,
+ * so the same card does not change color between screens. The paired selectors outrank the frame plate.
+ */
+.bc-description-frame.bc-variant-card,
+.pc-description-frame.bc-variant-card {
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
 }
 
 .bc-variant-card-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.10);
-  border-color: rgba(255, 255, 255, 0.25);
+  background: var(--ui-key-hover);
 }
 
 .bc-variant-card-btn:focus-visible {
-  outline: 2px solid #4ea1ff;
+  outline: 2px solid var(--flat-accent);
   outline-offset: 1px;
 }
 
@@ -178,16 +187,17 @@
   gap: 4px;
   min-width: 0;
   padding: 6px 4px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #f6fbff;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
   transition: background 0.15s ease;
 }
 
-.bc-tile:hover { background: rgba(255, 255, 255, 0.14); }
-.bc-tile:focus-visible { outline: 2px solid #4ea1ff; outline-offset: 1px; }
+.bc-tile:hover { background: var(--ui-key-hover); }
+.bc-tile:focus-visible { outline: 2px solid var(--flat-accent); outline-offset: 1px; }
 .bc-tile:disabled { opacity: 0.5; cursor: default; }
 
 /* Keep an empty frame of equal height on tiles without images to align names. */
@@ -200,10 +210,11 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
+  border: none;
+  border-radius: var(--ui-radius);
   padding: 10px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
 }
 
 .bc-description-icon {
@@ -221,13 +232,13 @@
 .bc-description-name {
   font-size: 1.11rem;
   font-weight: 600;
-  color: #f6fbff;
+  color: var(--flat-text);
   margin-bottom: 4px;
 }
 
 .bc-description-text {
   font-size: 1rem;
-  color: #93a9c0;
+  color: var(--flat-text-label);
   line-height: 1.5;
 }
 
@@ -254,7 +265,7 @@
   margin-inline-start: 2px;
   font-family: "Consolas", "Menlo", monospace;
   font-size: 1rem;
-  color: #c5d4e3;
+  color: var(--flat-text-body);
   cursor: default;
 }
 
@@ -270,7 +281,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #93a9c0;
+  color: var(--flat-text-label);
   cursor: default;
 }
 
@@ -283,7 +294,7 @@
 .bc-parcel-spec-value {
   font-family: "Consolas", "Menlo", monospace;
   font-size: 1rem;
-  color: #c5d4e3;
+  color: var(--flat-text-body);
 }
 
 /* Leave a small gap between the buildable building list and regulation row on site cards. */
@@ -299,13 +310,13 @@
 /* ---- Site selection message ---- */
 .bc-parcel-message {
   font-size: 1rem;
-  color: #93a9c0;
+  color: var(--flat-text-label);
   text-align: center;
   padding: 8px;
 }
 
 .bc-parcel-message.active {
-  color: #4ea1ff;
+  color: var(--flat-accent);
 }
 
 /* ---- Shape preview section ---- */
@@ -316,11 +327,13 @@
   padding: 0;
   width: 100%;
   aspect-ratio: 1;
-  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-well-bg);
+  box-shadow: var(--ui-well-edge);
   overflow: hidden;
 }
 
-/* ---- Information grid (bordered) ---- */
+/* ---- Information grid ---- */
 .bc-info-grid {
   display: grid;
   grid-template-columns: max-content 1fr;
@@ -328,14 +341,15 @@
   grid-auto-rows: minmax(2.04rem, auto);
   gap: 3px 10px;
   align-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 6px;
+  border: none;
+  border-radius: var(--ui-radius);
   padding: 8px 10px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
 }
 
 .bc-info-label {
-  color: #93a9c0;
+  color: var(--flat-text-label);
   font-weight: 600;
   font-size: 1rem;
 }
@@ -350,11 +364,11 @@
 .bc-info-label--sub {
   padding-inline-start: 12px;
   font-weight: 400;
-  color: #6f849b;
+  color: var(--flat-text-muted);
 }
 
 .bc-info-value--sub {
-  color: #a8b8c8;
+  color: var(--flat-text-label);
 }
 
 /* Source budget category row (expense icon and label). */
@@ -380,7 +394,7 @@
 
 .bc-stepper-unit {
   font-size: 1rem;
-  color: #93a9c0;
+  color: var(--flat-text-label);
 }
 
 /* ---- Appearance randomization slider section ---- */
@@ -398,7 +412,7 @@
 .bc-slider-label {
   font-size: 1rem;
   font-weight: 600;
-  color: #93a9c0;
+  color: var(--flat-text-label);
   width: 12px;
   text-align: center;
   flex-shrink: 0;
@@ -409,8 +423,9 @@
   -webkit-appearance: none;
   appearance: none;
   height: 4px;
-  background: #45475a;
-  border-radius: 2px;
+  background: var(--ui-meter-bg);
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-meter-edge);
   outline: none;
   cursor: pointer;
 }
@@ -420,23 +435,29 @@
   appearance: none;
   width: 14px;
   height: 14px;
-  background: #4ea1ff;
-  border-radius: 50%;
+  background: var(--ui-key-on-bg);
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
 }
 
 .bc-slider::-moz-range-thumb {
   width: 14px;
   height: 14px;
-  background: #4ea1ff;
-  border-radius: 50%;
+  background: var(--ui-key-on-bg);
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
   border: none;
 }
 
+.bc-slider::-webkit-slider-thumb:hover {
+  background: var(--ui-key-on-hover);
+}
+
 .bc-slider-value {
   font-size: 1rem;
-  color: #93a9c0;
+  color: var(--flat-text-label);
   font-family: "Consolas", "Menlo", monospace;
   width: 36px;
   text-align: end;
@@ -472,7 +493,7 @@
 /* ---- Inline construction budget ratio (right of one month's construction cost) ---- */
 .bc-budget-ratio-inline {
   margin-inline-start: 6px;
-  color: #93a9c0;
+  color: var(--flat-text-label);
   font-size: 0.94rem;
 }
 
@@ -480,10 +501,8 @@
 .bc-action-bar {
   position: sticky;
   bottom: 0;
-  /* Fill with a similar panel color so underlying content does not show through during scrolling. */
-  background: #182231;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  border-bottom: none;
+  /* Fill with the window background so content scrolling underneath does not show through. */
+  background: var(--ui-window-bg);
 }
 
 .bc-actions {
@@ -497,28 +516,28 @@
   font-family: "Consolas", "Menlo", monospace;
   font-size: 1rem;
   padding: 6px 8px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.08);
-  color: #f6fbff;
+  border: none;
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: var(--ui-radius);
   text-align: center;
   transition: background 0.15s ease;
 }
 
 .bc-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--ui-key-hover);
 }
 
 .bc-btn-confirm {
-  background: #4ea1ff;
-  color: #ffffff;
-  border-color: #4ea1ff;
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
   font-weight: 600;
 }
 
 .bc-btn-confirm:hover {
-  opacity: 0.85;
+  background: var(--ui-key-on-hover);
 }
 
 .bc-btn-confirm:disabled {
@@ -528,7 +547,7 @@
 
 /* ---- Loading / empty ---- */
 .bc-muted {
-  color: #9db0c5;
+  color: var(--flat-text-label);
   font-size: 1rem;
   text-align: center;
   padding: 8px;
@@ -536,7 +555,7 @@
 
 /* ---- Placement unavailable message in direct placement mode ---- */
 .bc-direct-invalid {
-  color: #ff8a8a;
+  color: var(--flat-danger);
   font-weight: 600;
 }
 
@@ -551,11 +570,12 @@
 .bc-effect-range-legend {
   margin-top: 10px;
   padding: 8px 10px;
-  border: 1px solid rgba(80, 200, 120, 0.35);
-  border-radius: 6px;
-  background: rgba(80, 200, 120, 0.08);
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
   font-size: 1rem;
-  color: #cfe6d6;
+  color: var(--flat-text-body);
 }
 
 .bc-effect-range-legend-title {

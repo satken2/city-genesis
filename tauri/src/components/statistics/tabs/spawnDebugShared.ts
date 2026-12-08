@@ -83,13 +83,14 @@ export type SpawnDebugStats = {
 /** Endpoint shared by both tabs (useEpochCachedStats memoizes per Epoch). */
 export const SPAWN_DEBUG_ENDPOINT = "/api/v1/stats/spawn_debug";
 
-// Shared Recharts style constants (same dark theme as other statistics tabs).
+// Shared Recharts style constants (same as the other statistics tabs).
 export const CHART_MARGIN = { top: 12, right: 16, left: 0, bottom: 0 };
-export const AXIS_TICK = { fontSize: "0.93rem", fill: "#8ba3bb" };
+export const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--flat-text-label)" };
 export const TOOLTIP_STYLE = {
-  background: "#1a2230",
-  border: "1px solid rgba(255,255,255,0.1)",
-  borderRadius: "4px",
+  background: "var(--ui-pop-bg)",
+  border: "none",
+  borderRadius: "var(--ui-well-radius)",
+  boxShadow: "var(--ui-pop-edge)",
   fontSize: "1rem",
 };
 

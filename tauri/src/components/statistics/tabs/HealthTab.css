@@ -38,10 +38,11 @@
 }
 
 .health-tab__scope-select {
-  background: var(--flat-raised);
+  background: var(--ui-well-bg);
   border: 0;
-  border-radius: 0;
-  color: var(--flat-text);
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-well-edge);
+  color: var(--ui-well-fg);
   font: inherit;
   font-size: 1rem;
   padding: 6px 10px;
@@ -50,8 +51,8 @@
 }
 
 .health-tab__scope-select:focus {
-  outline: none;
-  box-shadow: inset 0 -2px 0 var(--flat-accent);
+  outline: 2px solid var(--flat-accent);
+  outline-offset: -2px;
 }
 
 /* ========== Chart rows ========== */
@@ -81,17 +82,15 @@
 }
 
 .health-chart__title {
-  margin: 0 0 2px;
   font-size: 1.08rem;
-  font-weight: 600;
-  color: var(--flat-text-body);
 }
 
+/* Supplement inside the heading. It keeps the heading color so it stays readable on any heading plate. */
 .health-chart__subtitle {
   margin-inline-start: 8px;
   font-size: 1rem;
   font-weight: 400;
-  color: var(--flat-text-label);
+  color: inherit;
 }
 
 .health-chart__area {

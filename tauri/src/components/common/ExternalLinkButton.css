@@ -1,16 +1,17 @@
+/* Button opening an external page, drawn with the App.css UI theme link role. */
 .external-link-button {
   padding: 0.45rem 0.8rem;
-  border: 1px solid var(--flat-good);
-  border-radius: 0;
-  background: var(--flat-raised);
-  color: var(--flat-good);
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-link-bg);
+  color: var(--ui-link-fg);
   font-size: 1rem;
   font-weight: 600;
-  box-shadow: var(--flat-shadow-sm);
+  box-shadow: var(--ui-link-edge);
 }
 
 .external-link-button:hover {
-  background: var(--flat-raised-hover);
+  background: var(--ui-link-hover);
 }
 
 .external-link-button:focus-visible {

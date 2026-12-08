@@ -89,7 +89,7 @@ export function LaborTab({
         </div>
       </RegulationSection>
 
-      <RegulationSection title={t("regulation.welfareTitle")} description={t("regulation.welfareDescription")}>
+      <RegulationSection title={t("regulation.welfareTitle")}>
         <div className="regulation-building-list">
           {WELFARE_ROWS.map((row) => {
             const apiValue = pendingWelfare[row.key] ?? cityWelfare[row.key];
@@ -108,9 +108,6 @@ export function LaborTab({
             );
           })}
         </div>
-        <p className="regulation-immigration-quota-hint">
-          {t("regulation.welfareHint")}
-        </p>
       </RegulationSection>
     </>
   );

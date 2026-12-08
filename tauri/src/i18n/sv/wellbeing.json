@@ -26,7 +26,7 @@
     "comfortCompositionDescription": "De fem faktorernas bidragspoäng staplas på varandra, och höjden motsvarar livskomforten. Om bostaden är otillräcklig minskas alla faktorer med en multiplikator.",
     "empty": "Det finns inga utvärderade hushållsdata än.",
     "leisureDescription": "Fri tid och ordinarie arbetstid visas på höger axel, nöjen och fritid samt hushållens nöjdhet på vänster axel. Med mindre tid minskar utgifterna för fritid.",
-    "workDescription": "Arbetsinsatsen är proportionell mot arbetstiden, med 8 timmar som utgångspunkt. Långa arbetsdagar minskar fritiden, och att länge arbeta mer än 8 timmar belastar hälsan. Ändringen gäller från nästa simulering.",
+    "workDescription": "Lagstadgad arbetstid. Fler timmar höjer arbetsproduktiviteten, men minskar konsumtionen av fritid.",
     "indicatorSwitch": "Indikator",
     "desc_satis_wealth": "Bestäms inte av inkomsten utan av hur mycket hushållen faktiskt kunde köpa av till exempel kläder, livsmedelsprodukter, hushållsapparater och smycken.",
     "desc_satis_leisure": "Bestäms av hur mycket hushållen kunde använda tjänster som restauranger, nöjen, skönhetsvård och kommunikation. Lång pendling och lång arbetstid minskar den fria tiden, och därmed också utgifterna.",
