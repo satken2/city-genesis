@@ -185,7 +185,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
             if (render == null) continue;
             float distance = Vector3.Distance(member.centers[i], camera);
             DrawLod lod = DrawLodEvaluator.PropHiddenByDistance(distance, member.lods[i]) ? DrawLod.Hidden
-                : DrawLodEvaluator.EvaluateBySize(render.Radius, distance, projection, member.lods[i], true, orthographic);
+                : DrawLodEvaluator.LimitDetail(DrawLodEvaluator.EvaluateBySize(render.Radius, distance, projection, member.lods[i], true, orthographic));
             if (lod == member.lods[i]) continue;
             member.lods[i] = lod;
             changed = true;

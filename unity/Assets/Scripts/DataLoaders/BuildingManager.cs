@@ -1486,7 +1486,8 @@ public class BuildingManager : BaseApiDataManager
         if (!hasObj && !pending) return false;
         if (hasObj && !obj.activeSelf) return false;
 
-        DrawLod current = hasObj ? DrawLodInfo.GetDrawLod(obj, DrawLod.Normal) : DrawLod.Normal;
+        DrawLodInfo info = hasObj ? obj.GetComponent<DrawLodInfo>() : null;
+        DrawLod current = info != null ? info.drawLod : DrawLod.Normal;
         float[] cp = data.centerPointArray;
         float baseY = hasObj ? obj.transform.position.y
             : (cp != null && cp.Length >= 2 ? Utils.GetGroundHeight(new Vector3(cp[0], 1000f, cp[1])) : 0f);
@@ -1498,7 +1499,9 @@ public class BuildingManager : BaseApiDataManager
             buildingVersionCache[id] = data.version;
             return true;
         }
-        if (!hasObj || desired == current) return false;
+        // A detailed object drawn before GraphicsConfig.DetailModels changed has the other shape and is rebuilt at the same LOD.
+        bool shapeCurrent = info == null || info.farShape != GraphicsConfig.DetailModels;
+        if (!hasObj || (desired == current && shapeCurrent)) return false;
         QueueDeferredDetail(id, data, GetCellLodTier(cell) == LodTier.Dynamic, desired);
         return false;
     }
@@ -1829,6 +1832,7 @@ public class BuildingManager : BaseApiDataManager
             data.agent_id.ToString(CultureInfo.InvariantCulture), ":", buildingShapeKeys.GetValue(data, createBuildingShapeKey), ":",
             revision.ToString(CultureInfo.InvariantCulture), ":", parcel != null ? GetParcelKeyPart(parcel).token : "-", ":",
             ((int)lod).ToString(CultureInfo.InvariantCulture), ":", surface, ":", reclaimed, ":", yardLead,
+            lod != DrawLod.Far && !GraphicsConfig.DetailModels ? ":far" : "",
         });
     }
 
@@ -2599,16 +2603,22 @@ public class BuildingManager : BaseApiDataManager
         MeshRenderer mr = buildingGO.AddComponent<MeshRenderer>();
 
         var genWatch = System.Diagnostics.Stopwatch.StartNew();
-        BuildingMeshResult meshResult = new BuildingMeshBuilder().Generate(buildingData, true, drawLod, separateExterior: true, animate: true);
-        ConstructionCraneAnimator.Attach(buildingGO, meshResult?.CraneTops, buildingData.agent_id);
-        BuildingMotion.Attach(buildingGO, meshResult?.Motion, buildingData);
+        // With detailed models off (graphics setting), the object stays a detailed one, selectable through its collider,
+        // and only its mesh takes the far shape. Far results carry no collider mesh, so it comes from the footprint.
+        bool farShape = !GraphicsConfig.DetailModels;
+        BuildingMeshResult meshResult = new BuildingMeshBuilder().Generate(buildingData, true, farShape ? DrawLod.Far : drawLod, separateExterior: true, animate: true);
+        Mesh colliderMesh = meshResult?.ColliderMesh;
+        if (farShape && colliderMesh == null && meshResult != null) colliderMesh = BuildingMeshBuilder.GenerateFarCollider(buildingData);
+        BuildingAnimations.Attach(buildingGO, meshResult, buildingData);
         var renderIdentity = buildingGO.AddComponent<RenderCacheIdentity>();
         renderIdentity.key = renderKey;
         renderIdentity.mesh = meshResult?.Mesh;
-        renderIdentity.colliderMesh = meshResult?.ColliderMesh;
+        renderIdentity.colliderMesh = colliderMesh;
         ReleaseBuildingCpuCopy(meshResult);
         DrawLodStats.AddGenerationMs(DrawLodStats.Category.Building, genWatch.Elapsed.TotalMilliseconds);
-        DrawLodInfo.Ensure(buildingGO).drawLod = drawLod;
+        DrawLodInfo lodInfo = DrawLodInfo.Ensure(buildingGO);
+        lodInfo.drawLod = drawLod;
+        lodInfo.farShape = farShape;
         if (meshResult is not null && meshResult.Mesh != null)
         {
             mf.mesh = meshResult.Mesh;
@@ -2656,10 +2666,10 @@ public class BuildingManager : BaseApiDataManager
 
         UpdatePlannedIcon(buildingGO, buildingData);
 
-        if (meshResult != null && meshResult.ColliderMesh != null)
+        if (colliderMesh != null)
         {
             // Collider physics data generation (PhysX baking) is expensive, so run it asynchronously on another thread.
-            RenderWorkScheduler.Start(this, SetColliderAsync(buildingGO, meshResult.ColliderMesh), "BuildingManager");
+            RenderWorkScheduler.Start(this, SetColliderAsync(buildingGO, colliderMesh), "BuildingManager");
         }
         BuildingInputHandler inputHandler = buildingGO.AddComponent<BuildingInputHandler>();
         inputHandler.buildingId = buildingData.agent_id;

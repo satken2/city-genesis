@@ -3,16 +3,13 @@ using GeneratedModels;
 using UnityEngine;
 
 /// <summary>
-/// Moves the model parts of a shown building by its operation rate, as a visual effect independent of simulation
-/// (<see cref="BuildingMotionParts"/>). While the building is active, rotors spin and smoke outlets emit in proportion to
-/// the latest epoch's utilization (0-1); otherwise both rest. Only detailed objects carry it, so far buildings stay still and
-/// the draw LOD doubles as the distance cutoff.
+/// Moves the model parts of a shown building by its operation rate (<see cref="BuildingMotionParts"/>). While the building is
+/// active, rotors spin and smoke outlets emit in proportion to the latest epoch's utilization (0-1); otherwise both rest.
 ///
-/// BuildingManager keeps a building's record while its version is unchanged, but utilization changes without a version bump.
-/// Read it from CityDataCache when enabled (creation, restore from the parked cache) and after every synchronization (<see cref="RefreshAll"/>).
-/// The cache does not change while an epoch runs, so parts keep moving at the last rate meanwhile.
+/// BuildingManager keeps a building's record while its version is unchanged, but utilization changes without a version bump,
+/// so every refresh reads it from CityDataCache. The cache does not change while an epoch runs, so parts keep moving at the last rate meanwhile.
 /// </summary>
-public sealed class BuildingMotion : MonoBehaviour
+public sealed class BuildingMotion : BuildingAnimation
 {
     /// <summary>
     /// Full-operation speed (rpm). The model's 72 m rotor stands for a rotor of about 150 m at the game scale
@@ -20,11 +17,7 @@ public sealed class BuildingMotion : MonoBehaviour
     /// </summary>
     private const float RATED_RPM = 7.5f;
 
-    private static readonly HashSet<BuildingMotion> enabledMotions = new HashSet<BuildingMotion>();
-
-    private int buildingId;
     private float fallbackRate;
-    private bool configured;
     private float rpm;
     private float angle;
     private Transform[] rotors;
@@ -33,12 +26,10 @@ public sealed class BuildingMotion : MonoBehaviour
     private ParticleSystem[] smoke;
     private float[] fullSmokeRates;
 
-    /// <summary>Attach before VisualModeObject initializes so rotors take hover and color modes with the building.</summary>
     public static void Attach(GameObject building, BuildingMotionParts parts, BuildingSummary record)
     {
         if (parts == null || record == null) return;
         var motion = building.AddComponent<BuildingMotion>();
-        motion.buildingId = record.agent_id;
         motion.fallbackRate = OperationRate(record);
         // Start angle from the ID keeps neighbouring turbines out of step.
         motion.angle = Mathf.Abs(record.agent_id * 137.508f) % 360f;
@@ -73,15 +64,8 @@ public sealed class BuildingMotion : MonoBehaviour
             motion.fullSmokeRates[i] = motion.smoke[i].emission.rateOverTime.constant;
         }
 
-        motion.configured = true;
         motion.ApplyPose(force: true);
-        if (motion.isActiveAndEnabled) motion.Register();
-    }
-
-    /// <summary>Re-read every enabled building's operation rate. Call after the city cache synchronizes with the core.</summary>
-    public static void RefreshAll()
-    {
-        foreach (BuildingMotion motion in enabledMotions) motion.Refresh();
+        motion.Begin(record.agent_id);
     }
 
     /// <summary>Latest epoch's utilization while active, otherwise 0. For shared buildings (tenant floors) it is the occupancy.</summary>
@@ -91,24 +75,14 @@ public sealed class BuildingMotion : MonoBehaviour
         return Mathf.Clamp01(record.utilization[0]);
     }
 
-    // AddComponent enables the component before Attach configures it, so Attach registers once configured.
-    private void OnEnable()
+    protected override void Refresh()
     {
-        if (configured) Register();
-    }
-
-    private void OnDisable() => enabledMotions.Remove(this);
-
-    private void Register()
-    {
-        enabledMotions.Add(this);
-        Refresh();
-    }
-
-    private void Refresh()
-    {
-        CityDataCache cache = CityDataCache.Instance;
-        float rate = cache != null && cache.TryGetBuilding(buildingId, out BuildingSummary record) ? OperationRate(record) : fallbackRate;
+        float rate = 0f;
+        if (Playing)
+        {
+            CityDataCache cache = CityDataCache.Instance;
+            rate = cache != null && cache.TryGetBuilding(Seed, out BuildingSummary record) ? OperationRate(record) : fallbackRate;
+        }
         rpm = RATED_RPM * rate;
         for (int i = 0; i < smoke.Length; i++)
         {
@@ -121,10 +95,10 @@ public sealed class BuildingMotion : MonoBehaviour
         }
     }
 
-    private void Update()
+    protected override void Tick(double clock, float deltaTime)
     {
         if (rpm <= 0f || rotors.Length == 0) return;
-        angle = Mathf.Repeat(angle + rpm * 6f * Time.unscaledDeltaTime, 360f);
+        angle = Mathf.Repeat(angle + rpm * 6f * deltaTime, 360f);
         ApplyPose(force: false);
     }
 

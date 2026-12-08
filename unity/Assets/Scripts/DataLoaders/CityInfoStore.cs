@@ -20,24 +20,38 @@ public static class CityInfoStore
     public static int TrafficHand { get; private set; } = Constants.TRAFFIC_HAND_LEFT;
     public static int? CityAgentId { get; private set; }
 
+    /// <summary>
+    /// Number of the city's current epoch. Visual effects that are drawn once per epoch use it as the lottery key.
+    /// CellDataLoader refreshes it on every synchronization with the core, because it advances without the city being reopened.
+    /// </summary>
+    public static int Epoch { get; private set; }
+
     /// <summary>Fetch the opened city's settings from /city/.</summary>
     public static IEnumerator Load()
     {
         TrafficHand = Constants.TRAFFIC_HAND_LEFT;
         CityAgentId = null;
+        Epoch = 0;
         yield return ApiClient.Get<CityEnvelope>("/city/",
             env =>
             {
                 if (env?.city == null) return;
                 TrafficHand = env.city.traffic_hand;
                 CityAgentId = env.city.city_agent_id;
+                Epoch = env.city.epoch ?? 0;
             },
             err => Debug.LogWarning($"CityInfoStore: 都市情報の取得に失敗: {err}"));
+    }
+
+    /// <summary>Fetch only the epoch number, keeping the other settings (a failed fetch keeps the last number).</summary>
+    public static IEnumerator RefreshEpoch()
+    {
+        yield return ApiClient.Get<CityEnvelope>("/city/", env => { if (env?.city?.epoch != null) Epoch = env.city.epoch.Value; }, _ => { });
     }
 
     // GET /api/v1/city response (required fields only).
     [Serializable]
     private class CityEnvelope { public CityInfo city; }
     [Serializable]
-    private class CityInfo { public int traffic_hand; public int? city_agent_id; }
+    private class CityInfo { public int traffic_hand; public int? city_agent_id; public int? epoch; }
 }

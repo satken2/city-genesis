@@ -56,7 +56,7 @@ public sealed class ParkedVehicleManager : MonoBehaviour
     {
         int currentSession = TransitDataStore.Ensure().Session;
         if (session != currentSession) { Clear(); session = currentSession; }
-        if (GameStateManager.Instance == null || !GameStateManager.Instance.IsGameStarted())
+        if (!GraphicsConfig.Vehicles || GameStateManager.Instance == null || !GameStateManager.Instance.IsGameStarted())
         { Clear(); return; }
         if (paths == null) paths = FindAnyObjectByType<PathManager>();
         if (paths == null || Camera.main == null || CameraCellChecker.Instance == null) return;

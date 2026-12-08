@@ -54,7 +54,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
     /// Close uses the same assembly but prefers `_close` parts (BuildingMeshUtils.CurrentDrawLod).
     /// isDynamic is a compatibility argument for terrain conformity, independent of rendering LOD.
     /// animate is for shown buildings: the crane tops (CraneTops) and the model's moving parts (Motion) are returned
-    /// instead of being combined, and the caller must attach them before initializing the visual mode.
+    /// instead of being combined, and the caller must attach them (<see cref="BuildingAnimations"/>) before initializing the visual mode.
     /// separateExterior is for shown buildings: ground panels (for every model type) and other site decorations (where applicable)
     /// become ExteriorJobs, and scatter and fill parts become Scatter for <see cref="InstancedPartRenderer"/> instead of being combined.
     /// At Far only Scatter is separated, because FarBuildingBatcher combines the distant mesh including its ground panel.
@@ -526,6 +526,19 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
 
         if (offset == Vector3.zero) return;
         for (int i = first; i < vertices.Count; i++) vertices[i] += offset;
+    }
+
+    /// <summary>
+    /// Collider for a building that draws its far shape but must stay selectable: the footprint extruded to the distant box height.
+    /// </summary>
+    public static Mesh GenerateFarCollider(BuildingSummary buildingData)
+    {
+        Vector2[] footprint = BuildingMeshUtils.GetFootprint(buildingData);
+        if (footprint == null || footprint.Length < 3) return null;
+        footprint = (Vector2[])footprint.Clone();
+        if (PolygonUtils.SignedArea(footprint) < 0f) System.Array.Reverse(footprint);
+        return GenerateColliderMesh(footprint,
+            GetFarBoxHeight(buildingData.variant, buildingData.landmark, buildingData.floors ?? 1, buildingData.status));
     }
 
     /// <summary>

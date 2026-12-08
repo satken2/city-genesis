@@ -6,10 +6,11 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Player graphics settings: on/off switches for rendering features with high GPU cost and multipliers on render distances.
+/// Player graphics settings: on/off switches for costly rendering features and visual effects, and multipliers on render distances.
+/// Everything here changes only what is drawn. The city's results come from the core, so no combination of these values changes them.
 /// Defaults keep full quality and the standard distances.
 /// GraphicsSettingsPanel writes these values and saves them to graphics_settings.json in the user directory; AppRoot loads them at startup.
-/// Sun, prop and distance values are read where they apply.
+/// Values without an Apply method are read where they apply.
 /// </summary>
 public static class GraphicsConfig
 {
@@ -19,8 +20,13 @@ public static class GraphicsConfig
     public static bool AmbientOcclusion = true; // SSAO and its depth-normals prepass. Takes effect through ApplyAmbientOcclusion.
     public static float PropDistanceScale = 1f; // Multiplier on the camera distance beyond which props are not drawn. Takes effect through ApplyDistances.
     public static float FarDistanceScale = 1f;  // Multiplier on the distance at which objects switch to far models. Takes effect through ApplyDistances.
+    public static bool CloseModels = true;        // Close-up drawing LOD. Takes effect through ApplyDistances.
+    public static bool DetailModels = true;       // Off draws every object with its far model and no close-up. Takes effect through ApplyDistances.
+    public static bool BuildingAnimations = true; // Motion of buildings (BuildingAnimation). Off leaves every animation at rest.
+    public static bool Vehicles = true;           // Cars moving on roads and parked along streets.
+    public static bool Pedestrians = true;        // Pedestrians, including people at stations and stops.
 
-    /// <summary>Advanced by ApplyDistances. LOD workers that wait for camera movement also reevaluate when it changes.</summary>
+    /// <summary>Advanced by ApplyDistances when a value deciding drawing LOD changed. LOD workers that wait for camera movement also reevaluate when it changes.</summary>
     public static int DistanceVersion { get; private set; }
 
     private const string FILE_NAME = "graphics_settings.json";
@@ -39,6 +45,11 @@ public static class GraphicsConfig
         public bool AmbientOcclusion = GraphicsConfig.AmbientOcclusion;
         public float PropDistanceScale = GraphicsConfig.PropDistanceScale;
         public float FarDistanceScale = GraphicsConfig.FarDistanceScale;
+        public bool CloseModels = GraphicsConfig.CloseModels;
+        public bool DetailModels = GraphicsConfig.DetailModels;
+        public bool BuildingAnimations = GraphicsConfig.BuildingAnimations;
+        public bool Vehicles = GraphicsConfig.Vehicles;
+        public bool Pedestrians = GraphicsConfig.Pedestrians;
     }
 
     /// <summary>
@@ -59,6 +70,11 @@ public static class GraphicsConfig
             AmbientOcclusion = saved.AmbientOcclusion;
             PropDistanceScale = saved.PropDistanceScale;
             FarDistanceScale = saved.FarDistanceScale;
+            CloseModels = saved.CloseModels;
+            DetailModels = saved.DetailModels;
+            BuildingAnimations = saved.BuildingAnimations;
+            Vehicles = saved.Vehicles;
+            Pedestrians = saved.Pedestrians;
         }
         catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is JsonException)
         {
@@ -103,7 +119,7 @@ public static class GraphicsConfig
     }
 
     /// <summary>
-    /// Reflect the distance multipliers. DrawLodConfig reads them directly; LODGroups switch through QualitySettings.lodBias,
+    /// Reflect the values deciding drawing LOD. DrawLodConfig and DrawLodEvaluator read them directly; LODGroups switch through QualitySettings.lodBias,
     /// so scale the quality level's own bias by FarDistanceScale. Restore the bias on quit so an Editor play session does not leave the project's quality settings rewritten.
     /// </summary>
     public static void ApplyDistances()

@@ -129,6 +129,12 @@ public sealed partial class PedestrianManager : MonoBehaviour
             new GameObject("PedestrianManager").AddComponent<PedestrianManager>();
     }
 
+    /// <summary>
+    /// Whether to run at all. With pedestrians switched off in the graphics settings, run only for a followed citizen,
+    /// who is spawned on request; ambient pedestrians and people at stops stay absent (CommitWalks).
+    /// </summary>
+    private static bool Wanted => GraphicsConfig.Pedestrians || CitizenFollow.IsFollowing;
+
     private void Awake()
     {
         if (pathManager == null) pathManager = FindAnyObjectByType<PathManager>();
@@ -141,7 +147,7 @@ public sealed partial class PedestrianManager : MonoBehaviour
     private void Update()
     {
         if (pathManager == null) { pathManager = FindAnyObjectByType<PathManager>(); if (pathManager == null) return; }
-        if (GameStateManager.Instance != null && !GameStateManager.Instance.IsGameStarted())
+        if (!Wanted || (GameStateManager.Instance != null && !GameStateManager.Instance.IsGameStarted()))
         {
             if (active.Count > 0 || walks.Count > 0 || walkWorker != null || accessWorker != null) ClearPedestrians();
             return;
@@ -341,11 +347,12 @@ public sealed partial class PedestrianManager : MonoBehaviour
         var previous = new Dictionary<int, Bucket>(bucketByPath);
         buckets.Clear(); bucketByPath.Clear();
         float total = 0;
+        float fraction = GraphicsConfig.Pedestrians ? Mathf.Max(0, renderFraction) : 0f;
         // Expected people = daily traffic / active seconds x length within circle / walking speed x display multiplier. Do not round up per road.
         foreach (var walk in walks.Values)
         {
             float target = Traffic(walk.data) / Mathf.Max(1, CityDataCache.ActiveHoursPerDay * 3600) * walk.insideLength
-                / Mathf.Max(.1f, WalkSpeed) * Mathf.Max(0, renderFraction);
+                / Mathf.Max(.1f, WalkSpeed) * fraction;
             var bucket = new Bucket { walk = walk, target = target,
                 average = previous.TryGetValue(walk.data.path_id, out var old) ? old.average : 0 };
             buckets.Add(bucket); bucketByPath.Add(walk.data.path_id, bucket); total += target;
@@ -353,7 +360,7 @@ public sealed partial class PedestrianManager : MonoBehaviour
         float scale = total > maxActivePedestrians ? Mathf.Max(0, maxActivePedestrians) / total : 1;
         foreach (var bucket in buckets) bucket.target *= scale;
         population.SetTarget(Mathf.Min(total, Mathf.Max(0, maxActivePedestrians)));
-        displayScale = Mathf.Max(0, renderFraction) * scale;
+        displayScale = fraction * scale;
 
         // Replace polylines after terrain following or road edits. Complete connector polylines before adopting the update.
         foreach (var p in active)

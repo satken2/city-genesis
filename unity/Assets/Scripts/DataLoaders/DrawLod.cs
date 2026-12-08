@@ -103,13 +103,13 @@ public static class DrawLodEvaluator
     /// <summary>
     /// Evaluate render LOD for objects whose size is represented by a bounding sphere, such as buildings.
     /// current is the current render LOD (for hysteresis). allowClose=false never returns Close, including for objects
-    /// currently Close. Never return Hidden (buildings retain the distant skyline).
+    /// currently Close; neither do the graphics settings with close-up or detailed models off. Never return Hidden (buildings retain the distant skyline).
     /// </summary>
     public static DrawLod EvaluateBySize(float radius, float distance, float tanHalfFov, DrawLod current, bool allowClose, bool orthographic = false)
     {
         float ratio = ProjectedRatio(radius, orthographic ? 1f : distance, tanHalfFov);
 
-        bool closeNow = allowClose && (current == DrawLod.Close
+        bool closeNow = allowClose && GraphicsConfig.CloseModels && GraphicsConfig.DetailModels && (current == DrawLod.Close
             ? ratio >= DrawLodConfig.CLOSE_EXIT_RATIO && distance <= DrawLodConfig.CLOSE_EXIT_MAX_DISTANCE
             : ratio >= DrawLodConfig.CLOSE_ENTER_RATIO && distance <= DrawLodConfig.CLOSE_MAX_DISTANCE);
         if (closeNow) return DrawLod.Close;
@@ -123,11 +123,12 @@ public static class DrawLodEvaluator
     }
 
     /// <summary>
-    /// Evaluate path render LOD using nearest distance to its centerline. allowClose=false never returns Close. Never return Hidden.
+    /// Evaluate path render LOD using nearest distance to its centerline. allowClose=false never returns Close;
+    /// neither do the graphics settings with close-up or detailed models off. Never return Hidden.
     /// </summary>
     public static DrawLod EvaluatePathByDistance(float distance, DrawLod current, bool allowClose)
     {
-        bool closeNow = allowClose && (current == DrawLod.Close
+        bool closeNow = allowClose && GraphicsConfig.CloseModels && GraphicsConfig.DetailModels && (current == DrawLod.Close
             ? distance <= DrawLodConfig.PATH_CLOSE_EXIT_DISTANCE
             : distance <= DrawLodConfig.PATH_CLOSE_ENTER_DISTANCE);
         if (closeNow) return DrawLod.Close;
@@ -137,6 +138,13 @@ public static class DrawLodEvaluator
             : distance <= DrawLodConfig.PathNormalEnterDistance;
         return normalNow ? DrawLod.Normal : DrawLod.Far;
     }
+
+    /// <summary>
+    /// Limit from GraphicsConfig.DetailModels for objects that are only drawn (props, scatter parts, ambient vehicles): Far when it is off.
+    /// Buildings and paths keep their render LOD instead, because selection and connections depend on the detailed object:
+    /// buildings then draw their far shape (BuildingManager), and paths stay as they are.
+    /// </summary>
+    public static DrawLod LimitDetail(DrawLod lod) => GraphicsConfig.DetailModels || lod <= DrawLod.Far ? lod : DrawLod.Far;
 
     /// <summary>
     /// Whether to hide a prop based on distance. If current is Hidden, keep it hidden until below the exit distance (the nearer threshold).
@@ -192,6 +200,8 @@ public class DrawLodInfo : MonoBehaviour
     /// <summary>Detailed path section (spline fraction). 0–1 for full length. Unused by buildings.</summary>
     public float detailFrom = 0f;
     public float detailTo = 1f;
+    /// <summary>Whether a detailed building was drawn with its far shape (GraphicsConfig.DetailModels off). Unused by paths.</summary>
+    public bool farShape;
 
     public bool HasPartialDetailRange => detailFrom > 0.0001f || detailTo < 0.9999f;
 

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Rotate the crane top around the connection point's Y axis as a visual effect independent of simulation.</summary>
-public sealed class ConstructionCraneAnimator : MonoBehaviour
+/// <summary>Rotate the crane top of a construction site around the connection point's Y axis.</summary>
+public sealed class ConstructionCraneAnimator : BuildingAnimation
 {
     public sealed class Placement
     {
@@ -21,7 +21,6 @@ public sealed class ConstructionCraneAnimator : MonoBehaviour
     }
 
     private Quaternion baseRotation;
-    private int seed;
     private MeshRenderer craneRenderer;
 
     public static void Attach(GameObject building, List<Placement> placements, int buildingId)
@@ -45,26 +44,21 @@ public sealed class ConstructionCraneAnimator : MonoBehaviour
         renderer.sharedMaterials = materials;
         var animator = top.AddComponent<ConstructionCraneAnimator>();
         animator.baseRotation = placement.Rotation;
-        animator.seed = seed;
         animator.craneRenderer = renderer;
-        animator.ApplyPose();
+        animator.Begin(seed);
     }
 
-    private void OnEnable()
+    // The heading comes from the clock alone, so a top shown again takes the current heading, and one at rest keeps its last.
+    protected override void Refresh() => ApplyPose(Clock);
+
+    protected override void Tick(double clock, float deltaTime)
     {
-        if (craneRenderer != null) ApplyPose();
+        if (craneRenderer.isVisible) ApplyPose(clock);
     }
 
-    private void Update()
+    private void ApplyPose(double clock)
     {
-        // 映っていないクレーンは回さない。向きは時刻から決まるので、映れば今の向きになる。
-        if (craneRenderer == null || !craneRenderer.isVisible) return;
-        ApplyPose();
-    }
-
-    private void ApplyPose()
-    {
-        transform.localRotation = baseRotation * Quaternion.Euler(0f, EvaluateYaw(seed, Time.unscaledTimeAsDouble), 0f);
+        transform.localRotation = baseRotation * Quaternion.Euler(0f, EvaluateYaw(Seed, clock), 0f);
     }
 
     /// <summary>
@@ -83,18 +77,5 @@ public sealed class ConstructionCraneAnimator : MonoBehaviour
         float from = Sample(buildingId, cycle, 4) * 360f;
         float to = Sample(buildingId, cycle + 1, 4) * 360f;
         return from + Mathf.DeltaAngle(from, to) * eased;
-    }
-
-    private static float Sample(int buildingId, long cycle, uint salt)
-    {
-        // Do not alter UnityEngine.Random state, keeping this independent of other effects and generation order.
-        unchecked
-        {
-            uint h = (uint)buildingId * 747796405u ^ (uint)cycle * 2891336453u ^ salt * 277803737u;
-            h = (h ^ (h >> 16)) * 2246822519u;
-            h = (h ^ (h >> 13)) * 3266489917u;
-            h ^= h >> 16;
-            return (h & 0x00ffffffu) / 16777216f;
-        }
     }
 }
