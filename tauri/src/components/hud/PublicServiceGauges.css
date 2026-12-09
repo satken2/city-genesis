@@ -23,7 +23,7 @@
 }
 
 .psg:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--ui-text) 12%, transparent);
 }
 
 /* Column for one bar (graph above, icon below) */
@@ -44,7 +44,7 @@
   width: 100%;
   height: 34px;
   border-radius: 2px;
-  background: rgba(148, 163, 184, 0.16);
+  background: var(--ui-meter-bg);
   overflow: hidden;
 }
 
@@ -54,7 +54,7 @@
   left: 0;
   bottom: 0;
   width: 100%;
-  background: var(--flat-good);
+  background: var(--ui-good);
   transition: height 0.2s;
 }
 
@@ -65,7 +65,7 @@
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: var(--flat-danger);
+  stroke: var(--ui-danger);
   stroke-width: 2.5;
   stroke-linecap: round;
 }
@@ -73,6 +73,6 @@
 .psg-icon {
   width: 14px;
   height: 14px;
-  fill: #8ba3bb;
+  fill: var(--ui-text-label);
   pointer-events: none;
 }

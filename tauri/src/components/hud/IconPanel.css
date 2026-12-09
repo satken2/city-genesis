@@ -4,8 +4,8 @@
  * The panel background is transparent, making each button float above the 3D view.
  * Draw rounded surfaces in CSS, with padded icon images inside. Keeping surfaces out of image assets preserves
  * consistency when replacing icons. Like the other HUD panels, surfaces have no border or shadow.
- * Use the shared navy token as a solid surface: icon assets already contain tonal variation, and shaded surfaces
- * would blur the overall appearance of a vertical stack.
+ * Use the active UI theme surface fill without shaded edges: icon assets already contain tonal variation,
+ * and beveled surfaces would blur the overall appearance of a vertical stack.
  *
  * Window width is fixed by ICON_PANEL_WIDTH in `window.rs`. If button dimensions change, update it to equal
  * button width plus horizontal panel padding.
@@ -36,19 +36,18 @@
   padding: 4px;
   overflow: hidden;
   border-radius: 12px;
-  background: var(--flat-surface);
-  transition: background-color 0.16s ease, transform 0.16s ease, filter 0.16s ease;
+  background: var(--ui-window-fill);
+  transition: background-color 0.16s ease, transform 0.16s ease;
 }
 
 /*
- * Hover enlarges, tilts clockwise, and brightens the button. The window is sized exactly to the panel, so the
- * enlarged, tilted button must stay within the panel padding (4px vertical); larger values clip the first and
+ * Hover enlarges, tilts clockwise, and switches to the theme hover color. The window is sized exactly to the panel,
+ * so the enlarged, tilted button must stay within the panel padding (4px vertical); larger values clip the first and
  * last icons at the window edge.
  */
 .hud-icon-btn.icon-panel-slot:hover {
-  background: var(--flat-raised-hover);
+  background: var(--ui-key-hover);
   transform: scale(1.12) rotate(5deg);
-  filter: brightness(1.35);
 }
 
 /* Keep the tilt while pressed and shrink back toward the resting size to show the press. */
@@ -81,6 +80,6 @@
   width: 28px;
   height: 1px;
   margin: 3px 0;
-  background: rgba(255, 255, 255, 0.45);
+  background: color-mix(in srgb, var(--ui-text) 45%, transparent);
   flex-shrink: 0;
 }

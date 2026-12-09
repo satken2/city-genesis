@@ -28,15 +28,15 @@
   padding: 0.55rem 0.8rem;
   border: none;
   border-radius: 0;
-  background: color-mix(in srgb, var(--flat-danger-surface) 80%, transparent);
-  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--flat-danger);
-  color: var(--flat-text);
+  background: color-mix(in srgb, var(--ui-danger-bg) 88%, transparent);
+  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--ui-danger);
+  color: var(--ui-danger-fg);
   text-align: start;
   user-select: none;
 }
 
 .display-tray-missing:hover {
-  background: color-mix(in srgb, var(--flat-danger-surface) 68%, var(--flat-danger) 12%);
+  background: var(--ui-danger-bg);
 }
 
 .display-tray-missing-title {
@@ -45,7 +45,7 @@
 }
 
 .display-tray-missing-description {
-  color: var(--flat-text-body);
+  color: color-mix(in srgb, var(--ui-danger-fg) 84%, transparent);
   font-size: 1rem;
 }
 
@@ -67,12 +67,11 @@
 .display-tray-divider {
   width: 1px;
   height: 22px;
-  background: rgba(255, 255, 255, 0.3);
+  background: var(--ui-line);
   flex-shrink: 0;
 }
 
-/* Hidden state. Desaturate and dim to distinguish from enabled buttons without text. */
+/* Hidden state. Dim without overriding the monochrome icon filter so off icons stay legible in light mode. */
 .display-tray-icon--off .hud-icon-img {
-  filter: grayscale(100%) brightness(0.7);
-  opacity: 0.5;
+  opacity: 0.35;
 }

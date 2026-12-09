@@ -135,4 +135,22 @@ assert.equal(racing.i18n.language, "en");
 assert.equal(racing.host.querySelector("[data-unit]")!.textContent, "¤");
 await racing.close();
 setCurrencyUnit(null);
-console.log("PASS: language defaults, custom units, unchanged amounts, settings edits, persistence, live updates, and initialization races");
+
+// Control HUD windows follow both theme and color mode; dark-only overlays stay dark.
+for (const label of ["cockpit", "icon-panel", "system-tray", "display-tray"]) {
+  state.windowLabel = label;
+  clearEventListeners();
+  localStorage.setItem(storageKey, JSON.stringify({ ...loadSettings(), ui_theme: "capsule", ui_color_mode: "light" }));
+  await initializeDisplaySettings();
+  assert.equal(document.documentElement.dataset.uiTheme, "capsule", `${label} follows ui_theme`);
+  assert.equal(document.documentElement.dataset.uiMode, "light", `${label} follows ui_color_mode`);
+}
+for (const label of ["citizen-voice", "epoch-result-card", "topmenu", "hintbar", "tutorial"]) {
+  state.windowLabel = label;
+  clearEventListeners();
+  await initializeDisplaySettings();
+  assert.equal(document.documentElement.dataset.uiTheme, "capsule", `${label} follows ui_theme`);
+  assert.equal(document.documentElement.dataset.uiMode, "dark", `${label} stays dark`);
+}
+state.windowLabel = "settings";
+console.log("PASS: language defaults, custom units, unchanged amounts, settings edits, persistence, live updates, initialization races, and HUD theme modes");

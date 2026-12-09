@@ -31,8 +31,8 @@
 .cockpit-unstarted {
   padding: 2px 8px;
   border: none;
-  background: #f0b429;
-  color: #1c1508;
+  background: var(--ui-warn-bg);
+  color: var(--ui-warn-fg);
   font: inherit;
   font-weight: 700;
   text-align: center;
@@ -41,7 +41,7 @@
 }
 
 .cockpit-unstarted:hover {
-  background: #f7c64f;
+  background: color-mix(in srgb, var(--ui-warn-bg) 88%, var(--ui-warn-fg));
 }
 
 /*
@@ -58,8 +58,8 @@
   position: relative;
   padding: 3px 12px;
   border-radius: 10px;
-  background: #f4f7fb;
-  color: #10202f;
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
   font-weight: 700;
   white-space: nowrap;
   animation: cockpit-first-turn-sway 1.8s ease-in-out infinite alternate;
@@ -71,7 +71,7 @@
   top: 100%;
   inset-inline-end: 20px;
   border: 6px solid transparent;
-  border-top-color: #f4f7fb;
+  border-top-color: var(--ui-key-on-bg);
   border-bottom: none;
 }
 
@@ -88,7 +88,22 @@
  * 3D view.
  * Overlay translucent stripes on the panel color to reduce saturation and keep overlaid text legible.
  */
+/* Keep foreground text and icons light over the dark caution stripes even in light mode. */
 .hud-panel.cockpit--bulldozer {
+  --ui-text: #f6fbff;
+  --ui-text-body: #e5eef9;
+  --ui-text-label: #c8d8e8;
+  --ui-text-muted: #9eb4c9;
+  --ui-good: var(--flat-good);
+  --ui-warn: var(--flat-warn);
+  --ui-danger: var(--flat-danger);
+  --ui-line: rgba(255, 255, 255, 0.22);
+  --ui-plate-bg: rgba(255, 255, 255, 0.16);
+  --ui-key-hover: rgba(255, 255, 255, 0.24);
+  --ui-well-bg: rgba(0, 0, 0, 0.35);
+  --ui-well-fg: #f6fbff;
+  --ui-meter-bg: rgba(9, 14, 21, 0.85);
+  --ui-icon-filter: none;
   background:
     repeating-linear-gradient(
       45deg,
@@ -96,6 +111,7 @@
       rgba(8, 10, 14, 0.88) 12px 24px
     ),
     var(--flat-surface);
+  color: var(--ui-text);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
 
@@ -151,15 +167,15 @@
   align-content: center;
   column-gap: 8px;
   row-gap: 2px;
-  color: #d8e5f2;
+  color: var(--ui-text-body);
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
 }
 
 .cockpit-climate:disabled { opacity: 1; }
 .cockpit-climate:not(:disabled) { cursor: pointer; }
-.cockpit-climate:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); }
-.cockpit-climate:focus-visible { outline: 2px solid #9bcef9; }
+.cockpit-climate:hover:not(:disabled) { background: color-mix(in srgb, var(--ui-text) 10%, transparent); }
+.cockpit-climate:focus-visible { outline: 2px solid var(--ui-accent); }
 
 .cockpit-climate-row {
   display: flex;
@@ -186,7 +202,7 @@
   font-weight: 700;
   text-align: start;
   font-size: 1rem;
-  color: #e5eef9;
+  color: var(--ui-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -195,7 +211,7 @@
 }
 
 .cockpit-city:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: color-mix(in srgb, var(--ui-text) 12%, transparent);
 }
 
 .cockpit .hud-mini-meter {
@@ -204,17 +220,17 @@
 
 .cockpit-date {
   font-size: 1rem;
-  color: #8ba3bb;
+  color: var(--ui-text-label);
   white-space: nowrap;
 }
 
 .cockpit-date-weather { display: flex; align-items: center; gap: 0.25rem; min-width: 0; }
-.cockpit-weather { flex-shrink: 0; font-size: 1rem; color: #d8e5f2; white-space: nowrap; }
+.cockpit-weather { flex-shrink: 0; font-size: 1rem; color: var(--ui-text-body); white-space: nowrap; }
 /* 枠は失敗を示すときだけ色を付ける。普段は透明にして幅を変えない。 */
 .cockpit-weather-select { display: inline-flex; align-items: center; gap: 0.25rem; min-width: 0; border: 1px solid transparent; border-radius: 4px; padding: 0.15rem 0.3rem; background: transparent; cursor: pointer; }
-.cockpit-weather-select:hover { background: rgba(255, 255, 255, 0.08); }
-.cockpit-weather-select:focus-visible { outline: 2px solid #9bcef9; outline-offset: 1px; }
-.cockpit-weather--error { border-color: #ff9b87; }
+.cockpit-weather-select:hover { background: color-mix(in srgb, var(--ui-text) 10%, transparent); }
+.cockpit-weather-select:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 1px; }
+.cockpit-weather--error { border-color: var(--ui-danger); }
 
 /* ─── Alerts (L1 notifications) ─── */
 
@@ -295,10 +311,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid rgba(255, 255, 255, 0.14);
+  border: 2px solid var(--ui-line);
   border-radius: 8px;
-  background: rgba(0, 0, 0, 0.3);
-  color: var(--flat-text);
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
   font-size: 1.33rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -308,7 +324,7 @@
 }
 
 .cockpit-epoch-time:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--ui-well-bg) 86%, var(--ui-text));
 }
 
 .cockpit-epoch-time:active {
@@ -316,7 +332,7 @@
 }
 
 .cockpit-epoch-time:focus-visible {
-  outline: 2px solid #9bcef9;
+  outline: 2px solid var(--ui-accent);
   outline-offset: 1px;
 }
 
@@ -328,7 +344,7 @@
 }
 
 .cockpit-epoch-time--stopped {
-  border-color: var(--flat-warn);
+  border-color: var(--ui-warn);
 }
 
 .cockpit-epoch-time[aria-disabled="true"] {
@@ -350,15 +366,15 @@
   justify-content: center;
   border: none;
   border-radius: 8px;
-  background: #1c71d8;
-  color: #f6fbff;
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
   cursor: pointer;
   transition: background 0.15s, transform 0.1s;
   flex-shrink: 0;
 }
 
 .cockpit-epoch-btn:hover {
-  background: #2e7de8;
+  background: var(--ui-key-on-hover);
 }
 
 .cockpit-epoch-btn:active {
@@ -376,6 +392,7 @@
   width: 28px;
   height: auto;
   pointer-events: none;
+  filter: var(--ui-key-on-icon-filter);
 }
 
 /* ─── Epoch progress overlay ─── */
@@ -390,7 +407,7 @@
   gap: 12px;
   padding: 0 16px;
   border-radius: inherit;
-  background: var(--flat-surface);
+  background: var(--ui-window-fill);
   font-size: 1.33rem;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -400,8 +417,8 @@
 .cockpit-progress-text {
   overflow: hidden;
   text-overflow: ellipsis;
-  color: var(--flat-text-muted);
-  background: linear-gradient(100deg, var(--flat-text-muted) 35%, var(--flat-text) 46%, #fff 50%, var(--flat-text) 54%, var(--flat-text-muted) 65%);
+  color: var(--ui-text-muted);
+  background: linear-gradient(100deg, var(--ui-text-muted) 35%, var(--ui-text) 46%, var(--ui-accent) 50%, var(--ui-text) 54%, var(--ui-text-muted) 65%);
   background-size: 300% 100%;
   background-clip: text;
   -webkit-background-clip: text;
@@ -413,8 +430,8 @@
   width: 18px;
   height: 18px;
   flex: 0 0 18px;
-  border: 2px solid var(--flat-text-muted);
-  border-top-color: var(--flat-accent);
+  border: 2px solid var(--ui-line);
+  border-top-color: var(--ui-accent);
   border-radius: 50%;
   animation: cockpit-progress-spin 1s linear infinite;
 }

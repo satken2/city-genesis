@@ -9,10 +9,10 @@
 
 .hud-panel {
   display: flex;
-  background: var(--flat-surface);
+  background: var(--ui-window-fill);
   border-radius: 10px;
   user-select: none;
-  color: #e5eef9;
+  color: var(--ui-text);
   font-family: "Segoe UI", sans-serif;
   font-size: 1rem;
 }
@@ -40,7 +40,7 @@
 }
 
 .hud-icon-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--ui-text) 12%, transparent);
 }
 
 .hud-icon-btn:disabled {
@@ -55,6 +55,11 @@
   height: 100%;
   object-fit: contain;
   pointer-events: none;
+}
+
+/* Monochrome white icon assets adapt to the active theme brightness; full-color illustrations omit this class. */
+.hud-icon-img--mono {
+  filter: var(--ui-icon-filter);
 }
 
 /* Active appearance of toggle buttons (bulldozer and district editing) */
@@ -82,27 +87,27 @@
   padding: 4px 10px;
   border-radius: 6px;
   border: 1px solid transparent;
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--ui-plate-bg);
   white-space: nowrap;
   cursor: pointer;
   transition: background 0.12s;
 }
 
 .hud-mini-meter:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: var(--ui-key-hover);
 }
 
 .hud-mini-meter__label {
   font-weight: 600;
   font-size: 1rem;
-  color: #e5eef9;
+  color: var(--ui-text);
 }
 
 /* Value beside the meter (e.g. governance score per household). Tabular numerals prevent width changes between digits. */
 .hud-mini-meter__value {
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
-  color: #e5eef9;
+  color: var(--ui-text);
 }
 
 /* Meter and BalanceMeter use flex:1 / min-width:60px; wrap them in a sized container to fix their width. */
@@ -114,5 +119,5 @@
 
 .hud-mini-meter__placeholder {
   font-size: 1rem;
-  color: #8ba3bb;
+  color: var(--ui-text-muted);
 }

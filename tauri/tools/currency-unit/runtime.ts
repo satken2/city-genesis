@@ -8,7 +8,7 @@ export function testTranslationGlob() {
   };
 }
 
-export const state = { nextLoad: null as Promise<unknown> | null };
+export const state = { nextLoad: null as Promise<unknown> | null, windowLabel: "settings" };
 const listeners = new Map<string, Set<(event: any) => void>>();
 export function clearEventListeners() {
   listeners.clear();
@@ -34,5 +34,5 @@ export async function invoke(command: string, args?: any) {
 }
 export async function openUrl() {}
 export function getCurrentWindow() {
-  return { label: "settings" };
+  return { label: state.windowLabel };
 }

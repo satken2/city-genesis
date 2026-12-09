@@ -460,7 +460,7 @@ export function Cockpit() {
                 style={{ padding: icon.padding }}
                 onClick={() => void handleToolClick(icon)}
               >
-                <img src={icon.src} alt={tooltip} className="hud-icon-img" draggable={false} />
+                <img src={icon.src} alt={tooltip} className="hud-icon-img hud-icon-img--mono" draggable={false} />
               </button>
             );
           })}

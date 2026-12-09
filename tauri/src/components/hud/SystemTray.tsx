@@ -116,14 +116,14 @@ export function SystemTray({ backendConnected = true }: { backendConnected?: boo
       <div className="system-tray-icons">
         {modeIndicator ? (
           <span className="system-tray-icon system-tray-mode" title={t(modeIndicator.labelKey)}>
-            <img src={iconUrl(modeIndicator.src)} alt={t(modeIndicator.labelKey)} className="hud-icon-img" draggable={false} />
+            <img src={iconUrl(modeIndicator.src)} alt={t(modeIndicator.labelKey)} className="hud-icon-img hud-icon-img--mono" draggable={false} />
           </span>
         ) : (scenarioMode || debugExecution) && (
           <button id="scenario_tools" className="hud-icon-btn system-tray-icon" type="button"
             title={t(scenarioMode ? "windowType.scenario_tools" : "scenarioTools.editor.enterScenario")}
             disabled={!backendConnected || epochExecuting || opening} onClick={() => void openScenarioTools()}>
             <img src={iconUrl(scenarioMode ? "scenario_on.png" : "scenario_off.png")}
-              alt={t("windowType.scenario_tools")} className="hud-icon-img" draggable={false} />
+              alt={t("windowType.scenario_tools")} className="hud-icon-img hud-icon-img--mono" draggable={false} />
           </button>
         )}
         {TRAY_ICONS.filter((icon) => !(readOnly && icon.hiddenWhenReadOnly)).map((icon) => {
@@ -141,7 +141,7 @@ export function SystemTray({ backendConnected = true }: { backendConnected?: boo
             >
               {saving
                 ? <span className="system-tray-saving" role="status" aria-label={t("common.saving")} />
-                : <img src={iconUrl(icon.src)} alt={t(icon.tooltipKey)} className="hud-icon-img" draggable={false} />}
+                : <img src={iconUrl(icon.src)} alt={t(icon.tooltipKey)} className="hud-icon-img hud-icon-img--mono" draggable={false} />}
             </button>
           );
         })}

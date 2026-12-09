@@ -6,12 +6,12 @@ import { loadAppSettings, type AppSettings } from "../utils/settings";
 import i18n, { initializeTranslations } from "./index";
 
 /**
- * 明暗の設定に従わず、常にダークで描く画面のラベル。3D の上に常駐する HUD・トップメニューなどは
- * テーマに従わない部分の地が暗いので、共通部品(メーターなど)だけが明るくならないようにする。
+ * Window labels that stay in dark mode regardless of the color-mode setting. Their own surfaces
+ * (cards, top menu, hint bar, tutorial) do not follow the UI theme, so shared widgets inside them
+ * must not switch to light colors either.
  */
 const DARK_ONLY_WINDOW_LABELS = new Set([
-  "icon-panel", "cockpit", "system-tray", "display-tray", "citizen-voice", "epoch-result-card", "opening-caption", "topmenu",
-  "hintbar", "tutorial",
+  "citizen-voice", "epoch-result-card", "opening-caption", "topmenu", "hintbar", "tutorial",
 ]);
 
 function applyUiTheme(settings: AppSettings) {

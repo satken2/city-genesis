@@ -153,7 +153,7 @@ function TrayButton({ id, icon, on, tooltip, onClick }: TrayButtonProps) {
       aria-pressed={on}
       onClick={onClick}
     >
-      <img src={icon} alt="" className="hud-icon-img" draggable={false} />
+      <img src={icon} alt="" className="hud-icon-img hud-icon-img--mono" draggable={false} />
     </button>
   );
 }
