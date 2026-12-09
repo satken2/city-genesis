@@ -1661,6 +1661,27 @@ pub fn close_from_frontend(app: &AppHandle, state: &SharedState, label: &str) ->
     close_window_by_label(app, state, label)
 }
 
+/// Discard a closed popup waiting for reuse (for example, after its WebView renderer crashes).
+/// Remove it from `open_windows` and `hidden_lru` before destroying so it cannot be repurposed
+/// mid-teardown and reloading a hidden popup never remounts its previous panel.
+pub fn discard_hidden_popup(app: &AppHandle, state: &SharedState, label: &str) -> bool {
+    let was_hidden = {
+        let mut guard = state.lock();
+        if !guard.open_windows.get(label).is_some_and(|w| w.hidden) {
+            return false;
+        }
+        guard.open_windows.remove(label);
+        guard.hidden_lru.retain(|l| l != label);
+        true
+    };
+    if was_hidden {
+        if let Some(window) = app.get_webview_window(label) {
+            dispose_window(&window, true);
+        }
+    }
+    was_hidden
+}
+
 /// Close all currently open popup windows.
 ///
 /// Clear remaining modals/panels when switching the

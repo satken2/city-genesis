@@ -84,6 +84,7 @@ function clearProgress(saveId: string | null, tutorialId: string): void {
 type SessionStatePayload = {
   current_save_id: string | null;
   apiBaseUrl?: string;
+  isLoading?: boolean;
   tutorialId?: string | null;
 };
 
@@ -162,7 +163,7 @@ export function Tutorial() {
     // retaining existing UI state for repeated events with the same ID.
     appWindow
       .listen<SessionStatePayload>("session-state", (event) => {
-        const { current_save_id, tutorialId: nextTutorialId } = event.payload;
+        const { current_save_id, tutorialId: nextTutorialId, isLoading } = event.payload;
 
         let activeTutorialId = tutorialId;
         if (nextTutorialId) {
@@ -193,6 +194,10 @@ export function Tutorial() {
               setShowComplete(false);
               // Show the introduction only when starting from the first step, not when resuming midway.
               setIntroDone(storedStep > 0 || localStorage.getItem(`${TUTORIAL_INTRO_KEY_PREFIX}${activeTutorialId}_${current_save_id}`) === "1");
+              // Restore visibility after a WebView reload while a tutorial session is already active.
+              if (nextTutorialId && !isLoading) {
+                setVisible(true);
+              }
             }
           }
         } else {

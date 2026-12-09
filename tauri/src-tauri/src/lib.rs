@@ -11,6 +11,7 @@ mod version;
 mod backend_health;
 mod process;
 mod client_stats;
+mod webview_recovery;
 #[cfg(feature = "steam")]
 mod steam;
 
@@ -1766,6 +1767,8 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init());
     #[cfg(target_os = "macos")]
     let builder = builder.plugin(tauri_nspanel::init()).plugin(window::panel_plugin());
+    #[cfg(target_os = "windows")]
+    let builder = builder.plugin(webview_recovery::plugin());
     builder
         .manage(shared_state.clone())
         .setup(move |app| {

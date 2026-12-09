@@ -181,6 +181,10 @@ impl Processes {
         matches!(child.try_wait(), Ok(None)).then(|| child.id())
     }
 
+    pub fn is_exiting(&self) -> bool {
+        self.exiting
+    }
+
     #[cfg(not(target_os = "windows"))]
     pub fn ipc_port(&self) -> u16 {
         self.launch.ipc_port
