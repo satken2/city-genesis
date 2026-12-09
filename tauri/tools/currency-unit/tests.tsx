@@ -136,8 +136,8 @@ assert.equal(racing.host.querySelector("[data-unit]")!.textContent, "¤");
 await racing.close();
 setCurrencyUnit(null);
 
-// Control HUD windows follow both theme and color mode; dark-only overlays stay dark.
-for (const label of ["cockpit", "icon-panel", "system-tray", "display-tray"]) {
+// Themed HUD windows follow both theme and color mode; dark-only overlays stay dark.
+for (const label of ["cockpit", "icon-panel", "system-tray", "display-tray", "citizen-voice"]) {
   state.windowLabel = label;
   clearEventListeners();
   localStorage.setItem(storageKey, JSON.stringify({ ...loadSettings(), ui_theme: "capsule", ui_color_mode: "light" }));
@@ -145,7 +145,7 @@ for (const label of ["cockpit", "icon-panel", "system-tray", "display-tray"]) {
   assert.equal(document.documentElement.dataset.uiTheme, "capsule", `${label} follows ui_theme`);
   assert.equal(document.documentElement.dataset.uiMode, "light", `${label} follows ui_color_mode`);
 }
-for (const label of ["citizen-voice", "epoch-result-card", "topmenu", "hintbar", "tutorial"]) {
+for (const label of ["epoch-result-card", "topmenu", "hintbar", "tutorial"]) {
   state.windowLabel = label;
   clearEventListeners();
   await initializeDisplaySettings();

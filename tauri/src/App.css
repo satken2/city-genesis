@@ -38,8 +38,8 @@ input[type="range"] {
 
 /* =========================================================================
  * Shared flat palette for surfaces that do not follow the UI theme (top menu, tutorial, Tips, and dark overlay
- * cards such as citizen voice and epoch results). Solid rectangles and drop shadows express surface elevation
- * without borders, rounded corners, or glow. Windows and the persistent control HUD panels use the UI theme role
+ * cards such as epoch results). Solid rectangles and drop shadows express surface elevation
+ * without borders, rounded corners, or glow. Windows and the persistent HUD panels use the UI theme role
  * tokens below instead, including text colors, so that they stay readable in both dark and light modes.
  * ========================================================================= */
 :root {

@@ -15,7 +15,18 @@
   padding-inline: var(--citizen-voice-pad-x);
   overflow: hidden;
   border-radius: 0;
-  background: #000;
+  background: var(--ui-window-fill);
+  color: var(--ui-text);
+}
+
+/* Draw the theme window edge above sliding cards and nav buttons without changing panel dimensions. */
+.citizen-voice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow: var(--ui-window-edge);
 }
 
 .citizen-voice-card {
@@ -103,7 +114,7 @@
   height: 3.5rem;
   border-radius: 50%;
   object-fit: cover;
-  background: rgba(255, 255, 255, 0.06);
+  background: color-mix(in srgb, var(--ui-text) 8%, transparent);
 }
 
 .citizen-voice-heading {
@@ -116,7 +127,7 @@
 
 .citizen-voice-name {
   overflow: hidden;
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-size: 1.15rem;
   font-weight: 600;
   white-space: nowrap;
@@ -124,19 +135,19 @@
 }
 
 .citizen-voice-meta {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 0.85rem;
 }
 
-/* 大半の発言は3行以内に収まるため、最小高さを3行分にそろえてカード切替時のウィンドウ高さの揺れを防ぐ。 */
+/* Reserve three lines so the card height stays steady across most remarks. */
 .citizen-voice-message {
   margin: 0;
   min-height: calc(3 * 1.4em);
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   line-height: 1.4;
 }
 
-/* カード左右端の送りボタン。左右パディング内に収め、本文や顔に重ならないようにする。 */
+/* Slide buttons at the panel edges, kept inside the horizontal padding so they do not overlap content. */
 .citizen-voice-nav {
   position: absolute;
   top: 50%;
@@ -145,8 +156,8 @@
   height: 2.6rem;
   padding: 0.1rem;
   transform: translateY(-50%);
-  border-radius: 0;
-  color: var(--flat-text);
+  border-radius: var(--ui-key-radius);
+  color: var(--ui-text);
 }
 
 .citizen-voice-nav--previous {
@@ -158,7 +169,7 @@
 }
 
 .citizen-voice-nav:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: color-mix(in srgb, var(--ui-text) 16%, transparent);
 }
 
 /* Time left until the next card: a pie at the right end of the name row that drains over the slide interval. */
@@ -169,13 +180,15 @@
 }
 
 .citizen-voice-countdown-track {
-  fill: rgba(255, 255, 255, 0.1);
+  fill: var(--ui-text);
+  fill-opacity: 0.12;
 }
 
 /* A stroke twice the radius fills the disc, so the dash length is the sector still left. */
 .citizen-voice-countdown-pie {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.55);
+  stroke: var(--ui-text);
+  stroke-opacity: 0.55;
   stroke-width: 9;
   animation: citizen-voice-countdown linear forwards;
 }
