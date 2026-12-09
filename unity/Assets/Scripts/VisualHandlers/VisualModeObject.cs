@@ -367,8 +367,9 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
         }
 
         // 3. Planned statuses (Pending/Planned).
-        // Use a single opaque material for plans. Translucency obscures building shape,
-        // so use gray with depth writes and shadows to retain depth cues.
+        // Use a single material for all submeshes. Plans (PlannedMaterial) are translucent so what stands behind them stays visible;
+        // PlanSurface.shader colors only their nearest surface, so inner walls and part seams do not show through.
+        // Temporary placements (PendingMaterial) are opaque.
         if (objectStatus == Constants.STATUS_TEMPORARY || objectStatus == Constants.STATUS_SCHEDULED_CONSTRUCTION || objectStatus == Constants.STATUS_PENDING)
         {
             // 案内線と実体の計画はそれぞれのフラグに従う。レイヤーを隠した場合は両方とも表示しない。
