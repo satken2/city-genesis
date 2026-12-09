@@ -118,6 +118,8 @@ export type AgentSummary = {
   color1?: any;
   /** Building color 2 (#RRGGBB), applied to the model's parts whose material names start with SLOT_COLOR2. Null for agents that are not buildings. (Computed on the server. The type may vary.) */
   color2?: any;
+  /** Whether repairs are in progress (0 or 1). */
+  under_maintenance?: boolean;
 };
 
 export type AgentData = {
@@ -387,6 +389,8 @@ export type PathSummary = {
   base_speed: number;
   /** Color (#RRGGBB). Uses the path's own color if set, otherwise the variant default. Null for variants that do not use a color. This color is applied to the model's painted parts (PATH_PAINT). */
   color?: string;
+  /** Whether repairs are in progress (0 or 1). */
+  under_maintenance: number;
 };
 
 export type PathData = {

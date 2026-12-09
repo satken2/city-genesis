@@ -29,8 +29,10 @@ foreach ($vehicleType in @('10','11','12','13','14','20','21','22','23','24')) {
 foreach ($relativeRoot in @('Assets/Models/Props','Assets/Resources/Models/Props')) {
     $destination = Join-Path $qaRoot $relativeRoot
     New-Item -ItemType Directory -Path $destination -Force | Out-Null
-    Get-ChildItem -LiteralPath (Join-Path $unityRoot $relativeRoot) -Filter 'pedestrian_*' -File | ForEach-Object {
-        Copy-Item -LiteralPath $_.FullName -Destination $destination -Force
+    foreach ($filter in @('pedestrian_*', 'construction_*')) {
+        Get-ChildItem -LiteralPath (Join-Path $unityRoot $relativeRoot) -Filter $filter -File | ForEach-Object {
+            Copy-Item -LiteralPath $_.FullName -Destination $destination -Force
+        }
     }
     foreach($id in @((308..333)+(350..367)+(370..395))) {
         Get-ChildItem -LiteralPath (Join-Path $unityRoot $relativeRoot) -Filter "$id*" -File | ForEach-Object {

@@ -163,8 +163,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
                 site.Append(huts);
                 standingCollider = huts?.ColliderMesh;
             }
-            else if (footprint != null && modelType != Constants.MODEL_MODULAR_GROUND && modelType != Constants.MODEL_PORT
-                && modelType != Constants.MODEL_RAIL_YARD && !BuildingMeshBuilder.UsesPlacementPlan(modelType))
+            else if (footprint != null && BuildingMeshBuilder.IsOneStructure(modelType))
             {
                 AddStructure(buildingData, stage, footprint, parcelFootprint, floors, floorHeight, centerPointWorld, isDynamic, site);
             }

@@ -70,3 +70,5 @@ Roadside equipment of paths shown in the city is not part of the path's render o
 
 `STATUS_CONSTRUCTING` paths show work progressing from start to end, with elevated pillars before girders. Active paths switch to normal meshes. `construction_progress` is the percentage of required construction volume procured. It is supplied on path-list entries as a rendering field outside the generated schema.
 
+A path under repair (active, with `under_maintenance` at 1) keeps its normal meshes. An elevated path adds scaffolding around each standing pier and scaffolding hung under the girder between piers. It is built like the scaffolding of a building under repair ([Building mesh methods](F1_building-mesh-methods.md)), as one mesh per path. The roadworks along a street's curb are drawn by street parking ([Vehicle rendering](O_vehicle-rendering.md)).
+

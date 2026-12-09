@@ -129,6 +129,8 @@ namespace GeneratedModels
         public object color1;
         /// <summary>Building color 2 (#RRGGBB), applied to the model's parts whose material names start with SLOT_COLOR2. Null for agents that are not buildings. Computed on the server. The type may vary.</summary>
         public object color2;
+        /// <summary>Whether repairs are in progress (0 or 1).</summary>
+        public bool? under_maintenance;
     }
 
     [Serializable]
@@ -402,6 +404,8 @@ namespace GeneratedModels
         public float base_speed;
         /// <summary>Color (#RRGGBB). Uses the path's own color if set, otherwise the variant default. Null for variants that do not use a color. This color is applied to the model's painted parts (PATH_PAINT).</summary>
         public string color;
+        /// <summary>Whether repairs are in progress (0 or 1).</summary>
+        public int under_maintenance;
     }
 
     [Serializable]

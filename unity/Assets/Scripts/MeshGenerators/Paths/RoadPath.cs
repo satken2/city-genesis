@@ -2328,12 +2328,13 @@ public class RoadPath : IPathMeshGenerator
         int placedCount = 0;
         // Stretch pier beams laterally by local road-width scale (track-join S curves, PathDrawContext.Warp).
         PartWarp warp = PathDrawContext.Warp;
+        RepairScaffoldMesh scaffold = onSupport == null && PathRepairScaffold.Applies(pathData, baseHeight) ? new RepairScaffoldMesh() : null;
 
         bool TryPlace(double percent)
         {
             float capWidthScale = warp?.Scale != null ? warp.Scale(ClampSplinePercent(percent)) : 1f;
             if (onSupport == null)
-                return PlacePillar(container, pillarPrefab, pillarCapPrefab, pillarBounds, capBounds, obstacles, spline, percent, baseHeight, capWidthScale, portal);
+                return PlacePillar(container, pillarPrefab, pillarCapPrefab, pillarBounds, capBounds, obstacles, spline, percent, baseHeight, capWidthScale, portal, scaffold);
             Vector3 position = spline.EvaluatePosition(ClampSplinePercent(percent));
             float ground = Utils.GetGroundHeight(position);
             // Exclude sites without enough height for cap bottom to reach ground (same cap-thickness definition as PlacePillar).
@@ -2355,6 +2356,13 @@ public class RoadPath : IPathMeshGenerator
         {
             if (i == 0 && skipStart || i == pierPercents.Count - 1 && skipEnd && endsAtPathEnd) continue;
             if (TryPlace(pierPercents[i])) placedCount++;
+        }
+        if (scaffold != null)
+        {
+            float capThickness = capBounds.HasValue
+                ? Mathf.Max(0f, -capBounds.Value.min.y * (pillarCapPrefab != null ? pillarCapPrefab.transform.localScale.y : 1f)) : 0f;
+            PathRepairScaffold.AddHangingDecks(scaffold, spline, pathData, pierPercents, capThickness);
+            PathRepairScaffold.Attach(container, scaffold);
         }
 
         UnityLog.If(LocalConstants.UNITY_LOG_ROAD, () => $"[RoadPath] 柱配置完了: {placedCount}本");
@@ -2418,7 +2426,8 @@ public class RoadPath : IPathMeshGenerator
     /// </summary>
     private static bool PlacePillar(GameObject container, GameObject pillarPrefab, GameObject pillarCapPrefab,
         Bounds? pillarBounds, Bounds? capBounds, PillarClearance.ObstacleQuery obstacles,
-        SplineComputer spline, double percent, float baseHeight, float capWidthScale = 1f, PortalPillar portal = null)
+        SplineComputer spline, double percent, float baseHeight, float capWidthScale = 1f, PortalPillar portal = null,
+        RepairScaffoldMesh scaffold = null)
     {
         SplineSample sample = spline.Evaluate(ClampSplinePercent(percent));
         Vector3 forward = sample.forward;
@@ -2478,6 +2487,8 @@ public class RoadPath : IPathMeshGenerator
             pillar.transform.localScale = pillarScale;
             ApplyRoadMaterials(pillar);
             placed = true;
+            if (scaffold != null && pillarBounds.HasValue)
+                PathRepairScaffold.AddPier(scaffold, pillarPosition, rotation, pillarBounds.Value, pillarScale, height);
         }
         return placed;
     }

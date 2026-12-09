@@ -56,8 +56,8 @@ public static partial class VehicleQA
             Near(mix[13] / 10000f, .3f, .02f, "Commercial mix");
             Near(mix[11] / 10000f, .1f, .02f, "Truck mix");
 
-            IList Build(object line, int direction = 0, int hand = 0, float width = 12, int lanes = 2) =>
-                (IList)layout.GetMethod("Build").Invoke(null, new object[] { line, 31, width, 2f, 0f, lanes, direction, hand, catalog });
+            IList Build(object line, int direction = 0, int hand = 0, float width = 12, int lanes = 2, bool repair = false) =>
+                (IList)layout.GetMethod("Build").Invoke(null, new object[] { line, 31, width, 2f, 0f, lanes, direction, hand, catalog, repair });
             var flat = Line(Vector3.zero, Vector3.forward * 150);
             var flatSlots = Build(flat);
             Check(flatSlots.Count > 25, "Full road has insufficient parking slots");
@@ -125,10 +125,51 @@ public static partial class VehicleQA
             Set(data,"parked_cars",10f); Set(data,"path_type",constants.GetField("PATH_MOTORWAY").GetRawConstantValue());
             Check(!(bool)Call(manager,"Eligible",data),"Motorway is included");
             Check(game.GetType("ConstructionPathSummary").GetField("parked_cars") != null, "Paged/individual path subtype loses parking data");
+            Set(data,"path_type",constants.GetField("PATH_STREET").GetRawConstantValue()); Set(data,"parked_cars",0f); Set(data,"under_maintenance",1);
+            Check((bool)Call(manager,"Eligible",data),"Street under repair without parked cars is excluded");
+
+            // Roadworks of a street under repair take the same slots: the six models the manager loads, with its weights.
+            int repairWork = (int)layout.GetField("RepairWork").GetRawConstantValue();
+            foreach (var (name, weight) in new[] { ("construction_patch", 5), ("construction_cones", 3), ("construction_material", 2),
+                ("construction_roller", 1), ("construction_excavator", 1), ("construction_paver", 1) })
+            {
+                var render = New("PropRenderModel", name, false);
+                sources.Add((IDisposable)render);
+                Check(((IList)Get(render, "normal")).Count > 0, "Roadworks model missing: " + name);
+                var bounds = (Bounds)Get(render, "bounds");
+                Near(bounds.center.x, 0, .05f, name + " not centered in width");
+                Near(bounds.min.y, 0, .05f, name + " not grounded");
+                var template = UnityEngine.Object.Instantiate(Resources.Load<GameObject>("Models/Props/" + name), owner.transform);
+                template.SetActive(false); templates.Add(template);
+                var model = New("ParkedVehicleLayout+Model");
+                Set(model, "type", repairWork); Set(model, "weight", weight); Set(model, "size", bounds.size);
+                catalog.Add(model);
+                accessTimings.Add($"Roadworks model {name}: {bounds.size.x:F2} x {bounds.size.z:F2} x {bounds.size.y:F2} m");
+            }
+            var afterCatalog = Build(flat);
+            for (int i = 0; i < flatSlots.Count; i++)
+                Check((int)Get(flatSlots[i], "model") == (int)Get(afterCatalog[i], "model"), "Roadworks models changed the parked vehicles");
+            var repairSlots = Build(flat, repair: true);
+            Check(repairSlots.Count > 20, "Street under repair has too few roadworks slots: " + repairSlots.Count);
+            var used = new Dictionary<int, int>();
+            foreach (var p in repairSlots)
+            {
+                int index = (int)Get(p, "model");
+                Check((int)Get(catalog[index], "type") == repairWork, "Vehicle parked on a street under repair");
+                var size = (Vector3)Get(catalog[index], "size");
+                Check(Mathf.Abs(((Vector3)Get(p, "position")).x) + size.x * .5f <= 4.001f, "Roadworks overlap the sidewalk");
+                used[index] = used.TryGetValue(index, out int n) ? n + 1 : 1;
+            }
+            Check(used.Count >= 4, "Roadworks show too few kinds of models");
             StreetParkingRefresh(manager, catalog, sources);
             Call(manager,"Clear");
             Check(((IDictionary)Get(manager,"roads")).Count==0 && ((IList)Get(manager,"batches")).Count==0,"Session clear retains cars");
-            RenderParkingPreview(flatSlots, templates);
+            RenderParkingPreview(flatSlots, templates, "parking-preview.png", new Vector3(32,45,18), new Vector3(0,0,61), 36);
+            var shown = new List<object>();
+            float fill = (float)layout.GetField("RepairFill").GetRawConstantValue();
+            for (int i = 0; i < Mathf.CeilToInt(repairSlots.Count * fill); i++) shown.Add(repairSlots[i]);
+            RenderParkingPreview(shown, templates, "repair-preview.png", new Vector3(32,45,18), new Vector3(0,0,61), 36);
+            RenderParkingPreview(shown, templates, "repair-preview-near.png", new Vector3(22,30,40), new Vector3(0,0,62), 14);
             accessTimings.Add($"Mix over 10,000 seeds: private={mix[10]}, commercial={mix[13]}, truck={mix[11]}");
         }
         finally
@@ -188,6 +229,13 @@ public static partial class VehicleQA
             Check(roads.Count==0 && ((IList)Get(manager,"batches")).Count==0,"Zero parking retains old vehicles");
             Set(data,"parked_cars",8f);Refresh(Vector3.zero);
             Check(roads.Count==1,"Parking failed to reappear");
+            Set(data,"under_maintenance",1);Set(data,"parked_cars",0f);Refresh(Vector3.zero);
+            var works=(IList)Get(roads[7301],"slots");
+            Check((bool)Get(roads[7301],"repair") && works.Count>0 && (int)Get(roads[7301],"count")==Mathf.CeilToInt(works.Count*.5f),"Street under repair does not show roadworks");
+            foreach(var p in works)
+                Check((int)Get(catalog[(int)Get(p,"model")],"type")==-1,"Vehicle parked on a street under repair");
+            Set(data,"under_maintenance",0);Set(data,"parked_cars",8f);Refresh(Vector3.zero);
+            Check(!(bool)Get(roads[7301],"repair") && (int)Get(roads[7301],"count")==8,"Parked vehicles did not return after the repair");
             ((IDictionary)Get(paths,"pathDataCache")).Clear();Refresh(Vector3.zero);
             Check(roads.Count==0 && ((IList)Get(manager,"batches")).Count==0,"Deleted road retains cars");
             ((IDictionary)Get(paths,"pathDataCache"))[7301]=data;Refresh(Vector3.zero);
@@ -203,7 +251,7 @@ public static partial class VehicleQA
         }
     }
 
-    static void RenderParkingPreview(IList slots, List<GameObject> templates)
+    static void RenderParkingPreview(IList slots, List<GameObject> templates, string file, Vector3 eye, Vector3 lookAt, float size)
     {
         var root = new GameObject("ParkingPreview");
         var materials = new List<Material>();
@@ -234,11 +282,11 @@ public static partial class VehicleQA
         }
         var light=new GameObject("Light").AddComponent<Light>();light.transform.SetParent(root.transform);light.type=LightType.Directional;light.intensity=1.2f;light.transform.rotation=Quaternion.Euler(45,-30,0);
         var camera=new GameObject("Camera").AddComponent<Camera>();camera.transform.SetParent(root.transform);
-        camera.transform.position=new Vector3(32,45,18);camera.transform.LookAt(new Vector3(0,0,61));camera.orthographic=true;camera.orthographicSize=36;camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.16f,.23f,.19f);
+        camera.transform.position=eye;camera.transform.LookAt(lookAt);camera.orthographic=true;camera.orthographicSize=size;camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.16f,.23f,.19f);
         var target=new RenderTexture(1200,900,24);camera.targetTexture=target;camera.Render();
         var prior=RenderTexture.active;RenderTexture.active=target;
         var image=new Texture2D(1200,900,TextureFormat.RGB24,false);image.ReadPixels(new Rect(0,0,1200,900),0,0);image.Apply();
-        File.WriteAllBytes(Path.Combine(Directory.GetCurrentDirectory(),"parking-preview.png"),image.EncodeToPNG());
+        File.WriteAllBytes(Path.Combine(Directory.GetCurrentDirectory(),file),image.EncodeToPNG());
         RenderTexture.active=prior;camera.targetTexture=null;
         UnityEngine.Object.DestroyImmediate(image);UnityEngine.Object.DestroyImmediate(target);UnityEngine.Object.DestroyImmediate(root);
         foreach(var material in materials)UnityEngine.Object.DestroyImmediate(material);

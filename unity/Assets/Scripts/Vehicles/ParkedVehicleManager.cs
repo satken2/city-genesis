@@ -4,12 +4,22 @@ using GeneratedModels;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-/// <summary>Render the on-street parking stock as instanced stationary vehicles on nearby roads.</summary>
+/// <summary>
+/// Render the on-street parking stock as instanced stationary vehicles on nearby roads.
+/// A road under repair (under_maintenance) shows roadworks in the parking slots instead: the parked vehicles are only left
+/// undrawn, and the core's parking counts are untouched.
+/// </summary>
 public sealed class ParkedVehicleManager : MonoBehaviour
 {
     private const float Radius = 480f;
     private const float CenterLead = 300f;   // Use the same management center as moving vehicles (VehicleManager.maxCenterLead).
     private const float ScanInterval = .5f;
+    // Roadworks models (Models/Props) and their selection weights: mostly stripped pavement and cones, few machines.
+    private static readonly (string name, int weight)[] RepairModels =
+    {
+        ("construction_patch", 5), ("construction_cones", 3), ("construction_material", 2),
+        ("construction_roller", 1), ("construction_excavator", 1), ("construction_paver", 1),
+    };
     private readonly List<ParkedVehicleLayout.Model> models = new();
     private readonly List<PropRenderModel> renderModels = new();
     private readonly Dictionary<(Material, int), Material> paints = new();   // Body-paint material per VehiclePaint color index; owned here.
@@ -34,6 +44,7 @@ public sealed class ParkedVehicleManager : MonoBehaviour
         public List<ParkedVehicleLayout.Placement> slots;
         public float width, sidewalk, divider;
         public int lanes, direction, hand, count;
+        public bool repair;
     }
 
     private sealed class Batch
@@ -91,7 +102,9 @@ public sealed class ParkedVehicleManager : MonoBehaviour
     }
 
     public static bool Eligible(PathSummary path) => path != null && path.path_type == Constants.PATH_STREET
-        && path.status == Constants.STATUS_ACTIVE && path.street_parking_capacity > 0 && path.parked_cars > 0;
+        && path.status == Constants.STATUS_ACTIVE && path.street_parking_capacity > 0 && (path.parked_cars > 0 || UnderRepair(path));
+
+    private static bool UnderRepair(PathSummary path) => path.under_maintenance == 1;
 
     private IEnumerator Refresh(Vector3 center)
     {
@@ -120,6 +133,14 @@ public sealed class ParkedVehicleManager : MonoBehaviour
                         yield return RenderWorkScheduler.Continue;
                     }
                 }
+                foreach (var (name, weight) in RepairModels)
+                {
+                    var model = new PropRenderModel(name);
+                    if (model.normal.Count == 0) { model.Dispose(); continue; }
+                    renderModels.Add(model);
+                    models.Add(new ParkedVehicleLayout.Model { type = ParkedVehicleLayout.RepairWork, weight = weight, size = model.bounds.size });
+                    yield return RenderWorkScheduler.Continue;
+                }
                 modelsReady = true;
             }
             bool changed = forceRebatch || !hasCenter || Utils.XZDistanceSquared(center, lastCenter) > 1f;
@@ -143,17 +164,19 @@ public sealed class ParkedVehicleManager : MonoBehaviour
                     out _, out float divider, out _, out _, out _, out _);
                 seen.Add(data.path_id);
                 int hand = CityInfoStore.TrafficHand;
-                if (road == null || road.width != width || road.sidewalk != sidewalk ||
+                bool repair = UnderRepair(data);
+                if (road == null || road.width != width || road.sidewalk != sidewalk || road.repair != repair ||
                     road.divider != divider || road.lanes != lanes || road.direction != data.travel_direction || road.hand != hand || road.line != line)
                 {
                     road = new Road { data = data, line = line, geometryRevision = revision, width = width, sidewalk = sidewalk, divider = divider,
-                        lanes = lanes, direction = data.travel_direction, hand = hand,
-                        slots = ParkedVehicleLayout.Build(line, data.path_id, width, sidewalk, divider, lanes, data.travel_direction, hand, models) };
+                        lanes = lanes, direction = data.travel_direction, hand = hand, repair = repair,
+                        slots = ParkedVehicleLayout.Build(line, data.path_id, width, sidewalk, divider, lanes, data.travel_direction, hand, models, repair) };
                     roads[data.path_id] = road;
                     changed = true;
                 }
                 else { road.data = data; road.geometryRevision = revision; }
-                int count = ParkedVehicleLayout.Count(data.parked_cars, road.slots.Count, data.path_id);
+                int count = repair ? Mathf.CeilToInt(road.slots.Count * ParkedVehicleLayout.RepairFill)
+                    : ParkedVehicleLayout.Count(data.parked_cars, road.slots.Count, data.path_id);
                 if (count != road.count) { road.count = count; changed = true; }
                 yield return RenderWorkScheduler.Continue;
             }

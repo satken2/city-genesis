@@ -1,9 +1,17 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Fixed parking candidates on clipped roads. Vehicle types and placements are not resampled when counts or the camera change.</summary>
+/// <summary>
+/// Fixed parking candidates on clipped roads. Vehicle types and placements are not resampled when counts or the camera change.
+/// A road under repair lays out roadworks (<see cref="RepairWork"/> models) in the same slots instead of vehicles.
+/// </summary>
 public static class ParkedVehicleLayout
 {
+    /// <summary>Model type of the roadworks that stand in the parking slots of a road under repair (not a vehicle type).</summary>
+    public const int RepairWork = -1;
+    /// <summary>Share of a road's slots that roadworks occupy while it is under repair.</summary>
+    public const float RepairFill = .5f;
+
     public const float EndMargin = 5f;
     public const float Gap = 1.2f;
     public const float CurbMargin = .02f;
@@ -50,7 +58,7 @@ public static class ParkedVehicleLayout
     }
 
     public static List<Placement> Build(VehiclePolyline line, int pathId, float width, float sidewalk,
-        float divider, int lanes, int direction, int trafficHand, IReadOnlyList<Model> models)
+        float divider, int lanes, int direction, int trafficHand, IReadOnlyList<Model> models, bool repair = false)
     {
         var result = new List<Placement>();
         if (line.Length <= EndMargin * 2 || models.Count == 0) return result;
@@ -85,7 +93,7 @@ public static class ParkedVehicleLayout
             while (cursor < line.Length - EndMargin)
             {
                 uint seed = Hash(unchecked((uint)pathId * 397U + (uint)(slot++ * 2 + (side > 0 ? 1 : 0))));
-                int type = VehicleType(seed);
+                int type = repair ? RepairWork : VehicleType(seed);
                 if (!eligible.TryGetValue(type, out var choices)) { cursor += Gap + 4; continue; }
                 int index = choices[ModelWeights.IndexBySeed(eligibleWeights[type], Hash(seed + 1))];
                 var model = models[index];

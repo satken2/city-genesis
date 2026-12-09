@@ -12,4 +12,4 @@ FBX を足した直後の初回は、ミラーを作ったところで検査へ�
 
 Unity Editor・dotnet と、Unity が生成した `unity/Assembly-CSharp.csproj` が要る。Unity の場所は csproj から求め、`-UnityExe` で指定もできる。
 
-結果は `unity/Temp/VehicleUnityQA` に出る(`result.txt`・`qa.log`・路上駐車の見本 `parking-preview.png`)。
+結果は `unity/Temp/VehicleUnityQA` に出る(`result.txt`・`qa.log`・路上駐車の見本 `parking-preview.png`、修繕中の街路の見本 `repair-preview.png`・`repair-preview-near.png`)。

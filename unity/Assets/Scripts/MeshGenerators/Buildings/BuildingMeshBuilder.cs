@@ -239,7 +239,81 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
                 break;
         }
 
-        return EnsureMaterials(result);
+        result = EnsureMaterials(result);
+        return IsUnderRepair(buildingData, modelType) ? AppendRepairScaffold(result, buildingData) : result;
+    }
+
+    /// <summary>
+    /// Whether the footprint is the outline of one building, which scaffolding can stand around. Ground assets (fields/gardens),
+    /// quays, depots, and sites drawn from a placement plan are ground with things standing on it instead.
+    /// </summary>
+    public static bool IsOneStructure(int modelType) => modelType != Constants.MODEL_MODULAR_GROUND
+        && modelType != Constants.MODEL_PORT && modelType != Constants.MODEL_RAIL_YARD && !UsesPlacementPlan(modelType);
+
+    /// <summary>
+    /// Whether to draw repair scaffolding: an active building under repair (under_maintenance) that is one structure, outside the
+    /// distant LOD (a distant building stays its distant model).
+    /// </summary>
+    private static bool IsUnderRepair(BuildingSummary buildingData, int modelType)
+    {
+        return buildingData.status == Constants.STATUS_ACTIVE && buildingData.under_maintenance == true && IsOneStructure(modelType)
+            && BuildingMeshUtils.CurrentDrawLod != DrawLod.Far && BuildingMeshUtils.CurrentDrawLod != DrawLod.Hidden;
+    }
+
+    /// <summary>
+    /// Add repair scaffolding (<see cref="RepairScaffoldMesh"/>) around the completed body: standards from the ground to above the
+    /// roof along the body's outline pushed out by the scaffolding's reach, and one deck per floor at mid-floor height, where it
+    /// hides inside the body and never lies on the roof. Close-up adds a rail per deck edge. The result replaces result's mesh.
+    /// </summary>
+    private static BuildingMeshResult AppendRepairScaffold(BuildingMeshResult result, BuildingSummary buildingData)
+    {
+        if (result?.Mesh == null || buildingData.polygonArray == null || buildingData.polygonArray.Length < 3) return result;
+        if (!RepairScaffoldMesh.TryGetMaterials(out Material pipe, out Material deck)) return result;
+        Vector2[] footprint = BuildingMeshUtils.GetFootprint(buildingData);
+        Vector2[] outline = BuildingMeshUtils.OffsetPolygonOutward(
+            ModularBuildingMeshBuilder.ResolveBodyOutline(buildingData, footprint), RepairScaffoldMesh.Reach);
+        if (outline == null || outline.Length < 3) return result;
+
+        BuildingMeshUtils.ResolveParcelContext(buildingData, out _, out Vector3 centerPointWorld);
+        int floors = Mathf.Max(1, buildingData.floors ?? 1);
+        float floorHeight = BuildingMeshUtils.GetFloorHeight(buildingData);
+        // The standards reach down to the lowest ground under the outline, so none floats on the downhill side of a slope.
+        float bottomY = 0f;
+        foreach (Vector2 p in outline)
+        {
+            bottomY = Mathf.Min(bottomY, Utils.GetGroundHeight(
+                new Vector3(p.x + centerPointWorld.x, 1000f, p.y + centerPointWorld.z)) - centerPointWorld.y);
+        }
+        var deckYs = new float[floors];
+        for (int floor = 0; floor < floors; floor++) deckYs[floor] = (floor + 0.5f) * floorHeight;
+
+        var scaffold = new RepairScaffoldMesh();
+        scaffold.AddRing(outline, Vector3.zero, bottomY, floors * floorHeight + RepairScaffoldMesh.Overrun, deckYs,
+            BuildingMeshUtils.CurrentDrawLod == DrawLod.Close);
+        if (scaffold.IsEmpty) return result;
+
+        Mesh scaffoldMesh = scaffold.Build();
+        // A submesh instance copies every vertex in its index range, which spans the mesh once same-material submeshes are merged.
+        Mesh body = BuildingMeshUtils.CompactSubMeshVertices(result.Mesh);
+        var instances = new List<CombineInstance>();
+        var materials = new List<Material>();
+        for (int i = 0; i < body.subMeshCount; i++)
+        {
+            instances.Add(new CombineInstance { mesh = body, subMeshIndex = i });
+            materials.Add(result.Materials != null && i < result.Materials.Length ? result.Materials[i] : null);
+        }
+        instances.Add(new CombineInstance { mesh = scaffoldMesh, subMeshIndex = 0 });
+        instances.Add(new CombineInstance { mesh = scaffoldMesh, subMeshIndex = 1 });
+        materials.Add(pipe);
+        materials.Add(deck);
+        var mesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+        mesh.CombineMeshes(instances.ToArray(), false, false);
+        mesh.RecalculateBounds();
+        if (body != result.Mesh) Object.Destroy(body);
+        Object.Destroy(result.Mesh);
+        Object.Destroy(scaffoldMesh);
+        return MergeSubMeshes(new BuildingMeshResult(mesh, materials.ToArray(), result.ColliderMesh)
+        { ExteriorJobs = result.ExteriorJobs, Scatter = result.Scatter, CraneTops = result.CraneTops, Motion = result.Motion });
     }
 
     /// <summary>

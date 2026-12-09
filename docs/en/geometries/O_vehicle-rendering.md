@@ -18,6 +18,8 @@ Ordinary vehicles and pedestrians represent traffic rather than individual citiz
 
 `parked_cars` is the simultaneous parked count, including legal and excess parking, and needs no daily-traffic conversion. `ParkedVehicleManager` places stationary cars on streets with positive `street_parking_capacity`, capping display at capacity. Road-ID-based layouts remain stable as the camera moves.
 
+On a street under repair (`under_maintenance` at 1), no cars are drawn, and the same slots hold roadworks: stripped pavement (`construction_patch`), materials (`construction_material`), cones (`construction_cones`), and paving machines. Only the display is swapped; `parked_cars` does not change.
+
 ## Line-operated vehicles
 
 `TransitVehicleManager` renders only trains that active lines can form from procured vehicles. Displayed train count is integer `vehicle_count / cars_per_train`, rather than `train_count`, the number required for operation. Time-indexed core `journeys` profiles and dwell times determine positions, advancing off-screen on the same clock without accumulated error. Stop positions refer to train centers. Track choice and lateral position share [track mesh](N_track-meshes.md) definitions. A train is hidden if any required route geometry is unloaded; gaps are not bridged with straight lines.
