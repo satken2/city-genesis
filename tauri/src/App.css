@@ -101,9 +101,7 @@ input[type="range"] {
 :root {
   --ui-window-bg: #141c29;
   --ui-window-edge: inset 2px 2px 0 #3b4f6c, inset -2px -2px 0 #05080d;
-  --ui-titlebar-bg: #25344a;
   --ui-titlebar-fg: #f6fbff;
-  --ui-titlebar-edge: inset 0 1px 0 #5a7499, inset 0 -2px 0 #05080d;
   --ui-title-shadow: 0 1px 0 #000;
   --ui-close-bg: #b3261e;
   --ui-close-hover: #d43a31;
@@ -188,9 +186,7 @@ input[type="range"] {
 [data-ui-theme="signage"] {
   --ui-window-bg: #121a27;
   --ui-window-edge: 0 0 transparent;
-  --ui-titlebar-bg: #1a5fb4;
   --ui-titlebar-fg: #ffffff;
-  --ui-titlebar-edge: 0 0 transparent;
   --ui-title-shadow: none;
   --ui-close-bg: #d32f2f;
   --ui-close-hover: #f04b4b;
@@ -421,9 +417,7 @@ button:hover {
   gap: 8px;
   padding-block: 0;
   padding-inline: 10px 0;
-  background: var(--ui-titlebar-bg);
   color: var(--ui-titlebar-fg);
-  box-shadow: var(--ui-titlebar-edge);
 }
 
 .titlebar-drag-region {
