@@ -30,7 +30,14 @@
       "label": "ウィンドウのデザイン",
       "description": "ウィンドウの見た目です",
       "console": "スタイル1",
-      "signage": "スタイル2"
+      "signage": "スタイル2",
+      "capsule": "スタイル3"
+    },
+    "uiColorMode": {
+      "label": "ウィンドウの明るさ",
+      "description": "ウィンドウの地の明るさです",
+      "dark": "ダーク",
+      "light": "ライト"
     },
     "monitor": {
       "label": "ディスプレイ",

@@ -27,12 +27,12 @@
   margin: 0 0 4px;
   font-size: 1.3rem;
   font-weight: 700;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .param-graph-axis-label {
   font-size: 0.93rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .param-graph-axis-label--x {
@@ -48,7 +48,7 @@
 .param-graph-tooltip {
   padding: 4px 8px;
   font-size: 0.93rem;
-  color: var(--flat-text);
+  color: var(--ui-text);
   border-radius: var(--ui-well-radius);
   background: var(--ui-pop-bg);
   box-shadow: var(--ui-pop-edge);
@@ -63,7 +63,7 @@
 
 .param-graph-slider {
   flex: 1;
-  accent-color: var(--flat-accent);
+  accent-color: var(--ui-accent);
 }
 
 .param-graph-control .param-setup-input {

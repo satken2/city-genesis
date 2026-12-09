@@ -37,7 +37,7 @@
 .bda-cancel-btn {
   padding: 8px 16px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   box-shadow: var(--ui-key-edge);
   font-size: 1rem;
   cursor: pointer;

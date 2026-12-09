@@ -10,7 +10,7 @@
   width: 100%;
   height: 100%;
   min-height: 0;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   overflow: hidden;
 }
 
@@ -45,14 +45,14 @@
   flex: 1;
   min-width: 0;
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   white-space: normal;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
 .pse-hint--muted {
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .pse-actions {
@@ -83,7 +83,7 @@
   gap: 8px;
   padding: 8px 12px;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .pse-route-mode {
@@ -105,14 +105,14 @@
 }
 
 .pse-select:focus-visible {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
 .pse-route-message {
   min-width: 0;
   flex-basis: 100%;
-  color: var(--flat-danger);
+  color: var(--ui-danger);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -120,7 +120,7 @@
 .pse-btn {
   padding: 4px 12px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);
@@ -166,7 +166,7 @@
   background: var(--ui-well-bg);
   box-shadow: var(--ui-well-edge);
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   pointer-events: none;
 }
 
@@ -177,21 +177,21 @@
 }
 
 .pse-summary-label {
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .pse-summary-value {
   font-family: Consolas, Menlo, monospace;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .pse-summary-value--bad {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 .pse-summary-limit {
   font-family: Consolas, Menlo, monospace;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 /* Cursor coordinates and alignment sample values (lower right). */
@@ -205,7 +205,7 @@
   box-shadow: var(--ui-well-edge);
   font-family: Consolas, Menlo, monospace;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   white-space: pre;
   pointer-events: none;
 }

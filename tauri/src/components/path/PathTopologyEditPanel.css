@@ -24,13 +24,13 @@
   margin: 0;
   font-size: 1rem;
   line-height: 1.5;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 .path-topology-waiting {
   margin: 0;
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .path-topology-error {
@@ -51,14 +51,14 @@
 }
 
 .path-topology-label {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .path-topology-value {
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -82,7 +82,7 @@
   color: var(--ui-key-fg);
   background: var(--ui-key-bg);
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   cursor: pointer;
   box-shadow: var(--ui-key-edge);
 }

@@ -204,7 +204,7 @@ export function BuildingDiagram({
         y1={dimTopY}
         x2={dimLineX + tickLen}
         y2={dimTopY}
-        stroke="#93a9c0"
+        stroke="var(--ui-text-label)"
         strokeWidth="0.8"
       />
       {/* Bottom horizontal tick. */}
@@ -213,7 +213,7 @@ export function BuildingDiagram({
         y1={frontBottom}
         x2={dimLineX + tickLen}
         y2={frontBottom}
-        stroke="#93a9c0"
+        stroke="var(--ui-text-label)"
         strokeWidth="0.8"
       />
       {/* Vertical dimension line. */}
@@ -222,7 +222,7 @@ export function BuildingDiagram({
         y1={dimTopY}
         x2={dimLineX}
         y2={frontBottom}
-        stroke="#93a9c0"
+        stroke="var(--ui-text-label)"
         strokeWidth="0.8"
         strokeDasharray="3,2"
       />
@@ -230,7 +230,7 @@ export function BuildingDiagram({
       <text
         x={dimLineX + tickLen + 3}
         y={(dimTopY + frontBottom) / 2 + 5}
-        fill="#c0d0e0"
+        fill="var(--ui-text-body)"
         fontSize="12"
         fontWeight="600"
       >
@@ -244,7 +244,7 @@ export function BuildingDiagram({
         y1={frontBottom + 5}
         x2={FRONT_X}
         y2={baseLabelY - 10}
-        stroke="#93a9c0"
+        stroke="var(--ui-text-label)"
         strokeWidth="0.8"
       />
       {/* Right vertical tick. */}
@@ -253,7 +253,7 @@ export function BuildingDiagram({
         y1={frontBottom + 5}
         x2={FRONT_X + FRONT_WIDTH}
         y2={baseLabelY - 10}
-        stroke="#93a9c0"
+        stroke="var(--ui-text-label)"
         strokeWidth="0.8"
       />
       {/* Horizontal dimension line. */}
@@ -262,7 +262,7 @@ export function BuildingDiagram({
         y1={baseLabelY - 12}
         x2={FRONT_X + FRONT_WIDTH}
         y2={baseLabelY - 12}
-        stroke="#93a9c0"
+        stroke="var(--ui-text-label)"
         strokeWidth="0.8"
         strokeDasharray="3,2"
       />
@@ -271,7 +271,7 @@ export function BuildingDiagram({
         x={FRONT_X + FRONT_WIDTH / 2}
         y={baseLabelY + 3}
         textAnchor="middle"
-        fill="#c0d0e0"
+        fill="var(--ui-text-body)"
         fontSize="12"
         fontWeight="600"
       >

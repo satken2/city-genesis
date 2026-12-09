@@ -63,7 +63,7 @@
   margin: 0;
   font-size: 1.39rem;
   font-weight: 600;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 /* The look comes from the shared App.css agent-detail-section-title. */
@@ -76,7 +76,7 @@
   margin: 0;
   font-size: 1rem;
   line-height: 1.7;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 /* Author-written text keeps its line breaks. */
@@ -88,7 +88,7 @@
   margin: 0;
   font-size: 1rem;
   line-height: 1.5;
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 .info-dialog-actions {
@@ -106,7 +106,7 @@
   font-weight: 600;
   background-color: var(--ui-key-on-bg);
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   color: var(--ui-key-on-fg);
   box-shadow: var(--ui-key-edge);
   cursor: pointer;

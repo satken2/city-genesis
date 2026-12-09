@@ -16,8 +16,8 @@
  */
 
 .save-list {
-  --save-list-pane: color-mix(in srgb, var(--flat-raised-hover) 48%, transparent);
-  --save-list-pane-hover: color-mix(in srgb, var(--flat-raised-hover) 72%, transparent);
+  --save-list-pane: color-mix(in srgb, var(--ui-line) 48%, transparent);
+  --save-list-pane-hover: color-mix(in srgb, var(--ui-line) 72%, transparent);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -34,7 +34,7 @@
   left: 0;
   z-index: 2;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--flat-accent) 50%, transparent);
+  background: linear-gradient(90deg, transparent, var(--ui-accent) 50%, transparent);
   pointer-events: none;
 }
 
@@ -50,7 +50,7 @@
 .save-list-overline {
   font-size: 1.08rem;
   font-weight: 600;
-  color: var(--flat-accent);
+  color: var(--ui-accent);
 }
 
 /* 共通の FlatTabs を見出しサイズのテキストタブにし、ニューゲーム画面と見た目を揃える。 */
@@ -67,7 +67,7 @@
   font-size: 2rem;
   font-weight: 700;
   line-height: 1.2;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   background: transparent;
   box-shadow: none;
   transition: color 0.15s ease;
@@ -80,7 +80,7 @@
   inset-inline-start: 0;
   width: 2.6rem;
   height: 3px;
-  background: var(--flat-accent);
+  background: var(--ui-accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.2s ease;
@@ -91,20 +91,20 @@
 }
 
 .save-list-hero .flat-tabs .flat-tab:hover:not(:disabled) {
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   background: transparent;
 }
 
 .save-list-hero .flat-tabs .flat-tab:focus-visible {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: 2px;
 }
 
 .save-list-hero .flat-tabs .flat-tab[aria-selected="true"] {
-  color: var(--flat-text);
+  color: var(--ui-text);
   background: transparent;
   box-shadow: none;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 2px 12px color-mix(in srgb, var(--ui-well-bg) 50%, transparent);
 }
 
 .save-list-hero .flat-tabs .flat-tab[aria-selected="true"]::after {
@@ -126,7 +126,7 @@
   gap: 14px;
   padding: 48px 16px;
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   text-align: center;
 }
 
@@ -161,7 +161,7 @@
 
 .save-card:hover {
   background: var(--save-list-pane-hover);
-  box-shadow: inset calc(3px * var(--inline-sign)) 0 0 var(--flat-accent);
+  box-shadow: inset calc(3px * var(--inline-sign)) 0 0 var(--ui-accent);
 }
 
 /* When three columns do not fit, move the buttons/timestamp below the body. */
@@ -177,13 +177,13 @@
 
 /* Currently loaded save. Draw its solid left block as an inset shadow without a border. */
 .save-card--current {
-  background: color-mix(in srgb, var(--flat-selected) 42%, transparent);
-  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--flat-accent);
+  background: color-mix(in srgb, var(--ui-key-on-bg) 42%, transparent);
+  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--ui-accent);
 }
 
 .save-card--current:hover {
-  background: color-mix(in srgb, var(--flat-selected) 58%, transparent);
-  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--flat-accent);
+  background: color-mix(in srgb, var(--ui-key-on-bg) 58%, transparent);
+  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--ui-accent);
 }
 
 /* Saves without images show a cityscape icon over a grid, matching imageless scenarios in New Game. */
@@ -195,11 +195,11 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background-color: var(--flat-sunken);
+  background-color: var(--ui-well-bg);
   background-image:
-    linear-gradient(color-mix(in srgb, var(--flat-accent) 12%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--flat-accent) 12%, transparent) 1px, transparent 1px),
-    radial-gradient(circle at 28% 22%, color-mix(in srgb, var(--flat-selected) 55%, transparent), transparent 72%);
+    linear-gradient(color-mix(in srgb, var(--ui-accent) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--ui-accent) 12%, transparent) 1px, transparent 1px),
+    radial-gradient(circle at 28% 22%, color-mix(in srgb, var(--ui-key-on-bg) 55%, transparent), transparent 72%);
   background-size: 16px 16px, 16px 16px, 100% 100%;
 }
 
@@ -217,7 +217,7 @@
 .save-card-thumb-placeholder {
   width: 40%;
   height: 50%;
-  color: color-mix(in srgb, var(--flat-accent) 45%, var(--flat-sunken));
+  color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-well-bg));
 }
 
 /* Use a dark backing for legibility over images. */
@@ -228,7 +228,7 @@
   padding: 1px 5px;
   font-size: 1rem;
   line-height: 1.25;
-  background: color-mix(in srgb, var(--flat-sunken) 75%, transparent);
+  background: color-mix(in srgb, var(--ui-well-bg) 75%, transparent);
 }
 
 /* Stretch the center column to card height, placing the version row at the bottom aligned with the timestamp. */
@@ -252,7 +252,7 @@
   font-size: 1.35rem;
   font-weight: 700;
   line-height: 1.3;
-  color: var(--flat-text);
+  color: var(--ui-text);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -262,9 +262,9 @@
   padding: 2px 8px;
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--flat-sunken);
+  color: var(--ui-well-bg);
   white-space: nowrap;
-  background: var(--flat-accent);
+  background: var(--ui-accent);
 }
 
 .save-card-scenario {
@@ -273,7 +273,7 @@
   gap: 6px;
   min-width: 0;
   font-size: 1rem;
-  color: color-mix(in srgb, var(--flat-accent) 55%, var(--flat-text));
+  color: color-mix(in srgb, var(--ui-accent) 55%, var(--ui-text));
 }
 
 .save-card-scenario > span {
@@ -288,7 +288,7 @@
   gap: 4px 18px;
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .save-card-meta > span {
@@ -302,14 +302,14 @@
   flex-shrink: 0;
   width: 1.1rem;
   height: 1.1rem;
-  color: var(--flat-accent);
+  color: var(--ui-accent);
   opacity: 0.85;
 }
 
 .save-card-body .save-version-info {
   margin-top: auto;
   font-size: 0.9rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 /* Stretch the right column to card height; center buttons in the remaining space and place the timestamp at bottom right. */
@@ -332,7 +332,7 @@
 .save-card-saved-at {
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   white-space: nowrap;
 }
 
@@ -354,21 +354,21 @@
   padding: 10px 20px;
   font-size: 1rem;
   font-weight: 700;
-  color: #ffffff;
-  background: var(--flat-selected);
-  box-shadow: inset calc(3px * var(--inline-sign)) 0 0 var(--flat-accent);
+  color: var(--ui-key-on-fg);
+  background: var(--ui-key-on-bg);
+  box-shadow: inset calc(3px * var(--inline-sign)) 0 0 var(--ui-accent);
 }
 
 .save-card-load:hover:not(:disabled) {
-  background: var(--flat-selected-hover);
-  box-shadow: inset calc(6px * var(--inline-sign)) 0 0 var(--flat-accent);
+  background: var(--ui-key-on-hover);
+  box-shadow: inset calc(6px * var(--inline-sign)) 0 0 var(--ui-accent);
 }
 
 .save-card-delete {
   width: 2.6rem;
   height: 2.6rem;
   padding: 0;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   background: transparent;
 }
 
@@ -378,13 +378,13 @@
 }
 
 .save-card-delete:hover:not(:disabled) {
-  color: var(--flat-danger);
-  background: var(--flat-danger-surface);
+  color: var(--ui-danger);
+  background: var(--ui-danger-bg);
 }
 
 .save-card-load:focus-visible,
 .save-card-delete:focus-visible {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: 2px;
 }
 
@@ -414,7 +414,7 @@
   padding-inline: 10px 12px;
   font: inherit;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   background: transparent;
   border: none;
   border-radius: 0;
@@ -423,14 +423,14 @@
 }
 
 .save-list-folder-btn:hover {
-  color: var(--flat-text);
+  color: var(--ui-text);
   background: var(--save-list-pane);
 }
 
 .save-list-folder-icon {
   width: 1.3rem;
   height: 1.3rem;
-  color: var(--flat-accent);
+  color: var(--ui-accent);
 }
 
 @keyframes save-list-rise {

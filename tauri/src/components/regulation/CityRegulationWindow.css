@@ -12,7 +12,7 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-size: 1rem;
 }
 
@@ -46,7 +46,7 @@
 }
 
 .regulation-tab:hover {
-  color: var(--flat-text);
+  color: var(--ui-text);
   background: var(--ui-tab-hover);
 }
 
@@ -66,7 +66,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--flat-accent);
+  background: var(--ui-accent);
 }
 
 /* ========== Tab content ========== */
@@ -91,7 +91,7 @@
 .regulation-section__description {
   margin: 0 0 4px 0;
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 /* path_type group (accordion) */
@@ -132,7 +132,7 @@
   font-size: 1rem;
   width: 12px;
   text-align: center;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .regulation-speed-group__label {
@@ -144,7 +144,7 @@
 
 .regulation-speed-group__count {
   font-size: 0.9rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   background: var(--ui-well-bg);
   padding: 1px 6px;
   border-radius: var(--ui-well-radius);
@@ -170,7 +170,7 @@
 .regulation-speed-row__name {
   flex: 1;
   min-width: 0;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   font-size: 1rem;
   white-space: nowrap;
   overflow: hidden;
@@ -178,7 +178,7 @@
 }
 
 .regulation-speed-row__name--modified {
-  color: var(--flat-accent);
+  color: var(--ui-accent);
 }
 
 /* Input field */
@@ -203,18 +203,18 @@
 }
 
 .regulation-speed-input:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
 .regulation-speed-input--modified {
-  outline: 1px solid var(--flat-accent);
+  outline: 1px solid var(--ui-accent);
   outline-offset: -1px;
 }
 
 .regulation-speed-unit {
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   min-width: 32px;
 }
 
@@ -238,7 +238,7 @@
 .regulation-building-row__name {
   flex: 1;
   min-width: 0;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   font-size: 1rem;
   white-space: nowrap;
   overflow: hidden;
@@ -246,7 +246,7 @@
 }
 
 .regulation-building-row__name--modified {
-  color: var(--flat-accent);
+  color: var(--ui-accent);
 }
 
 .regulation-building-row__input-group {
@@ -270,18 +270,18 @@
 }
 
 .regulation-building-input:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
 .regulation-building-input--modified {
-  outline: 1px solid var(--flat-accent);
+  outline: 1px solid var(--ui-accent);
   outline-offset: -1px;
 }
 
 .regulation-building-unit {
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   min-width: 24px;
 }
 
@@ -292,12 +292,12 @@
   align-items: center;
   justify-content: center;
   padding: 40px;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 1rem;
 }
 
 .regulation-window__error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 .regulation-window__error-inline {
@@ -321,7 +321,7 @@
 
 .regulation-window__unsaved {
   font-size: 1rem;
-  color: var(--flat-accent);
+  color: var(--ui-accent);
 }
 
 .regulation-window__save-btn {
@@ -329,7 +329,7 @@
   background: var(--ui-key-on-bg);
   color: var(--ui-key-on-fg);
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -370,7 +370,7 @@
 .regulation-immigration-row__name {
   flex: 1;
   min-width: 0;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   font-size: 1rem;
   white-space: nowrap;
   overflow: hidden;
@@ -378,7 +378,7 @@
 }
 
 .regulation-immigration-row__name--modified {
-  color: var(--flat-accent);
+  color: var(--ui-accent);
 }
 
 .regulation-immigration-row__input-group {
@@ -402,18 +402,18 @@
 }
 
 .regulation-immigration-input:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
 .regulation-immigration-input--modified {
-  outline: 1px solid var(--flat-accent);
+  outline: 1px solid var(--ui-accent);
   outline-offset: -1px;
 }
 
 .regulation-immigration-separator {
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   min-width: 16px;
   text-align: center;
 }
@@ -431,7 +431,7 @@
 }
 
 .regulation-immigration-select:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
@@ -448,17 +448,17 @@
   align-items: center;
   gap: 6px;
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   cursor: pointer;
 }
 
 .regulation-immigration-checkbox input[type="checkbox"] {
-  accent-color: var(--flat-accent);
+  accent-color: var(--ui-accent);
   cursor: pointer;
 }
 
 .regulation-immigration-checkbox--modified {
-  color: var(--flat-accent);
+  color: var(--ui-accent);
 }
 
 /* Skill requirement sliders */
@@ -478,7 +478,7 @@
 .regulation-skill-row__name {
   flex: 0 0 90px;
   min-width: 0;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   font-size: 1rem;
   white-space: nowrap;
   overflow: hidden;
@@ -486,7 +486,7 @@
 }
 
 .regulation-skill-row__name--modified {
-  color: var(--flat-accent);
+  color: var(--ui-accent);
 }
 
 .regulation-skill-row__control {
@@ -498,7 +498,7 @@
 
 .regulation-skill-slider {
   flex: 1;
-  accent-color: var(--flat-accent);
+  accent-color: var(--ui-accent);
   cursor: pointer;
   height: 4px;
 }
@@ -508,12 +508,12 @@
   text-align: end;
   font-size: 1rem;
   font-family: monospace;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /* Supplementary quota text */
 .regulation-immigration-quota-hint {
   margin: 0;
   font-size: 0.94rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }

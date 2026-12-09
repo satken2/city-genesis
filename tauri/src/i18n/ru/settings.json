@@ -30,7 +30,14 @@
       "label": "Стиль окон",
       "description": "Внешний вид окон",
       "console": "Стиль 1",
-      "signage": "Стиль 2"
+      "signage": "Стиль 2",
+      "capsule": "Стиль 3"
+    },
+    "uiColorMode": {
+      "label": "Цветовой режим окон",
+      "description": "Яркость фона окон",
+      "dark": "Тёмный",
+      "light": "Светлый"
     },
     "monitor": {
       "label": "Дисплей",

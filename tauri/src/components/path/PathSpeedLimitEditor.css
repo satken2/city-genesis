@@ -20,7 +20,7 @@
 }
 
 .path-speed-limit__label {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-weight: 600;
   font-size: 1rem;
   white-space: nowrap;
@@ -33,7 +33,7 @@
   min-width: 0;
   min-height: 24px;
   font-size: 1rem;
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -60,25 +60,25 @@
 }
 
 .path-speed-limit__input::placeholder {
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   font-weight: 400;
   font-size: 1rem;
   text-align: end;
 }
 
 .path-speed-limit__input:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
 .path-speed-limit__input[aria-invalid="true"] {
-  outline: 2px solid var(--flat-danger);
+  outline: 2px solid var(--ui-danger);
   outline-offset: -2px;
 }
 
 .path-speed-limit__unit {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .path-speed-limit__status {
@@ -88,13 +88,13 @@
 }
 
 .path-speed-limit__status--saving {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .path-speed-limit__status--saved {
-  color: var(--flat-good);
+  color: var(--ui-good);
 }
 
 .path-speed-limit__status--error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }

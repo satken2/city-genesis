@@ -37,10 +37,9 @@ input[type="range"] {
 }
 
 /* =========================================================================
- * Shared flat palette. Used by top menu windows (new game, save/load). Solid rectangles and
- * drop shadows express surface elevation without borders, rounded corners, or glow. Earlier implementations (NewGameWindow /
- * SaveListWindow / SaveLoadWindow) hardcode the same colors. Windows styled by the UI theme roles below use the
- * role tokens instead of this palette for surfaces, keys, and edges.
+ * Shared flat palette for surfaces that do not follow the UI theme (HUD, top menu, tutorial, Tips). Solid rectangles and
+ * drop shadows express surface elevation without borders, rounded corners, or glow. Windows use the UI theme role
+ * tokens below instead, including text colors, so that they stay readable in both dark and light modes.
  * ========================================================================= */
 :root {
   --flat-surface: #16202e;          /* Panel and card surfaces */
@@ -85,8 +84,9 @@ input[type="range"] {
 
 /* =========================================================================
  * UI テーマの役割トークン。部品は色・角丸・縁を直書きせず、役割(窓・板・キー・表示窓・値の欄・見出し・タブ・
- * 警告・メーター・リンク・状態)のトークンで描く。テーマはプレイヤーの設定(ui_theme)で、ルート要素の
- * data-ui-theme に入り、ここで値の組だけを差し替える。:root は既定の「操作盤」。
+ * 警告・メーター・リンク・状態・文字)のトークンで描く。プレイヤーは形の作り(ui_theme)と明暗(ui_color_mode)を
+ * 別々に選び、ルート要素の data-ui-theme・data-ui-mode に入る。ここで値の組だけを差し替える。
+ * :root は既定の「操作盤」のダーク。各テーマのブロックは形とダークの色を、テーマ×ライトのブロックは色だけを持つ。
  *
  * テーマを替えても部品の寸法を変えない。縁・段差・線は box-shadow で描き、border の太さや余白をテーマで
  * 変えない(ウィンドウの大きさは中身に合わせて決めてあるため)。例外は行の区切り(--ui-rule)だけ。
@@ -94,12 +94,18 @@ input[type="range"] {
  * 後ろに並べて書いたとき(var(--ui-key-edge), 0 0 0 2px 色)に宣言全体が無効にならないようにするため。
  *
  * 押せる物の段差(--ui-key-edge)は半透明の明暗で描くので、--ui-key-on-bg や危険色の地にもそのまま使える。
+ * 角丸は、文字1行か印だけの押せる物(ボタン・リンク・切り替え)が --ui-key-radius、カード・タイル・行のように
+ * 中身を並べた面が --ui-radius。
  * 見出しはどのテーマでも地を塗らず、端まで引いた下線だけにする。地を塗った板は押せる物(キー・リンク)に見えるため。
+ * ウィンドウの地を塗る所は --ui-window-fill(紙の質感などの模様を含む)、地の色だけが要る隙間や線は --ui-window-bg。
+ * 文字は --ui-text 系、グラフの軸・格子・区切り線は --ui-line。--flat-* はテーマに従わない HUD・トップメニューの色。
  * トークンはルート要素で解決されるので、要素ごとに変わる値(状態の色など)を参照するトークンは作らない。
- * 状態の表示は .ui-status が、要素の色に掛ける割合(--ui-status-fill・--ui-status-ink)だけをテーマから受け取る。
+ * 状態の表示は .ui-status が、要素の色に掛ける割合(--ui-status-fill・--ui-status-ink)と混ぜる色(--ui-status-mix)
+ * だけをテーマから受け取る。
  * ========================================================================= */
 :root {
   --ui-window-bg: #141c29;
+  --ui-window-fill: var(--ui-window-bg);
   --ui-window-edge: inset 2px 2px 0 #3b4f6c, inset -2px -2px 0 #05080d;
   --ui-titlebar-fg: #f6fbff;
   --ui-title-shadow: 0 1px 0 #000;
@@ -107,9 +113,20 @@ input[type="range"] {
   --ui-close-hover: #d43a31;
   --ui-close-edge: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 2px 0 #4d0c08;
 
+  --ui-text: var(--flat-text);
+  --ui-text-body: var(--flat-text-body);
+  --ui-text-label: var(--flat-text-label);
+  --ui-text-muted: var(--flat-text-muted);
+  --ui-accent: var(--flat-accent);
+  --ui-good: var(--flat-good);
+  --ui-warn: var(--flat-warn);
+  --ui-danger: var(--flat-danger);
+  --ui-line: #26374d;
+
   --ui-plate-bg: #1d2939;
   --ui-plate-edge: inset 0 1px 0 #4a5f7e, 0 2px 0 #05080d;
   --ui-radius: 3px;
+  --ui-key-radius: var(--ui-radius);
 
   --ui-key-bg: #2c3d55;
   --ui-key-hover: #375070;
@@ -133,10 +150,10 @@ input[type="range"] {
   --ui-field-weight: 400;
   --ui-rule: 3px solid transparent;
   --ui-table-head-bg: #223046;
-  --ui-table-head-fg: var(--flat-text-label);
+  --ui-table-head-fg: var(--ui-text-label);
   --ui-table-head-edge: 0 0 transparent;
 
-  --ui-heading-fg: var(--flat-text);
+  --ui-heading-fg: var(--ui-text);
   --ui-heading-edge: inset 0 -1px 0 #3b4f6c;
   --ui-heading-pad: 4px 0;
   --ui-heading-spacing: 0.06em;
@@ -145,7 +162,7 @@ input[type="range"] {
 
   --ui-tab-bg: #223046;
   --ui-tab-hover: #375070;
-  --ui-tab-fg: var(--flat-text-label);
+  --ui-tab-fg: var(--ui-text-label);
   --ui-tab-edge: inset 0 1px 0 rgba(255, 255, 255, 0.12);
   --ui-tab-on-bg: #2f62a8;
   --ui-tab-on-fg: #ffffff;
@@ -155,7 +172,7 @@ input[type="range"] {
 
   --ui-warn-bg: #46370f;
   --ui-warn-fg: #ffd98a;
-  --ui-warn-sub: var(--flat-text-body);
+  --ui-warn-sub: var(--ui-text-body);
   --ui-warn-edge: inset 0 1px 0 #8a7024, 0 2px 0 #05080d;
   --ui-danger-bg: #4a1a1a;
   --ui-danger-fg: #ffd6d0;
@@ -174,6 +191,7 @@ input[type="range"] {
   --ui-status-fill: 0%;
   --ui-status-base: var(--ui-well-bg);
   --ui-status-ink: 100%;
+  --ui-status-mix: #ffffff;
   --ui-status-edge: var(--ui-well-edge);
   --ui-lamp-display: inline-block;
 
@@ -256,9 +274,256 @@ input[type="range"] {
   --ui-status-edge: 0 0 transparent;
   --ui-lamp-display: none;
 
-  --ui-figure-fg: var(--flat-text);
+  --ui-figure-fg: var(--ui-text);
   --ui-pop-bg: #27364b;
   --ui-pop-edge: 0 0 0 2px #f2f5f8;
+}
+
+/* カプセル: 色味のない炭色の板に、左右が半円のキーとタブ。選択は青緑、選択中のタブは白。 */
+[data-ui-theme="capsule"] {
+  --ui-window-bg: #1b1b1d;
+  --ui-window-edge: 0 0 transparent;
+  --ui-titlebar-fg: #f4f4f2;
+  --ui-title-shadow: none;
+  --ui-close-bg: #c9372c;
+  --ui-close-hover: #e04a3e;
+  --ui-close-edge: 0 0 transparent;
+
+  --ui-text: #f0f0ee;
+  --ui-text-body: #d4d4d0;
+  --ui-text-label: #a8a8a3;
+  --ui-text-muted: #7c7c77;
+  --ui-accent: #45c9bb;
+  --ui-line: #3a3a3d;
+
+  --ui-plate-bg: #262628;
+  --ui-plate-edge: 0 0 transparent;
+  --ui-radius: 4px;
+  --ui-key-radius: 999px;
+
+  --ui-key-bg: #3a3a3d;
+  --ui-key-hover: #4a4a4e;
+  --ui-key-fg: #f4f4f2;
+  --ui-key-edge: 0 0 transparent;
+  --ui-key-on-bg: #0f7f76;
+  --ui-key-on-hover: #14968b;
+  --ui-key-on-fg: #ffffff;
+  --ui-key-danger-bg: #b3352b;
+  --ui-key-danger-hover: #cc4237;
+
+  --ui-well-bg: #121213;
+  --ui-well-fg: #ececea;
+  --ui-well-edge: 0 0 transparent;
+  --ui-well-radius: 4px;
+
+  --ui-field-bg: #242426;
+  --ui-field-edge: 0 0 transparent;
+  --ui-field-align: flex-end;
+  --ui-field-weight: 600;
+  --ui-table-head-bg: transparent;
+  --ui-table-head-edge: inset 0 -1px 0 #55555a;
+
+  --ui-heading-fg: #f4f4f2;
+  --ui-heading-edge: inset 0 -1px 0 #55555a;
+  --ui-heading-pad: 2px 0;
+  --ui-heading-spacing: 0.04em;
+  --ui-mark-display: none;
+
+  --ui-tab-bg: #262628;
+  --ui-tab-hover: #3a3a3d;
+  --ui-tab-edge: 0 0 transparent;
+  --ui-tab-on-bg: #f0f0ee;
+  --ui-tab-on-fg: #1b1b1d;
+  --ui-tab-on-edge: 0 0 transparent;
+  --ui-tab-radius: 999px;
+  --ui-tabs-edge: 0 0 transparent;
+
+  --ui-warn-bg: #3f3413;
+  --ui-warn-edge: 0 0 transparent;
+  --ui-danger-bg: #4a1d1a;
+  --ui-danger-edge: 0 0 transparent;
+
+  --ui-meter-bg: #121213;
+  --ui-meter-edge: 0 0 transparent;
+  --ui-meter-pad: 0px;
+  --ui-meter-mask: none;
+
+  --ui-link-bg: #3a3a3d;
+  --ui-link-hover: #4a4a4e;
+  --ui-link-fg: #7fdcd1;
+  --ui-link-edge: 0 0 transparent;
+
+  --ui-status-fill: 22%;
+  --ui-status-base: var(--ui-window-bg);
+  --ui-status-edge: 0 0 transparent;
+
+  --ui-figure-fg: var(--ui-text);
+  --ui-pop-bg: #2e2e31;
+  --ui-pop-edge: 0 0 0 1px #6a6a70;
+}
+
+/* 操作盤のライト: 明るい鋼色の盤に浮き出たキー、へこんだ白い表示窓。 */
+[data-ui-theme="console"][data-ui-mode="light"] {
+  --ui-window-bg: #d6dbe2;
+  --ui-window-edge: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #7f8b9c;
+  --ui-titlebar-fg: #1b2533;
+  --ui-title-shadow: 0 1px 0 #ffffff;
+  --ui-close-bg: #c9372c;
+  --ui-close-hover: #e04a3e;
+  --ui-close-edge: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 2px 0 #7a1a12;
+
+  --ui-text: #1b2533;
+  --ui-text-body: #2f3b4c;
+  --ui-text-label: #4d5b72;
+  --ui-text-muted: #6f7d92;
+  --ui-accent: #1a5fb4;
+  --ui-good: #1c7a35;
+  --ui-warn: #8a5a00;
+  --ui-danger: #b3261e;
+  --ui-line: #b3bcc8;
+
+  --ui-plate-bg: #e6e9ee;
+  --ui-plate-edge: inset 0 1px 0 #ffffff, 0 2px 0 #97a2b2;
+
+  --ui-key-bg: #f4f6f9;
+  --ui-key-hover: #ffffff;
+  --ui-key-fg: #1b2533;
+  --ui-key-edge: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 0 rgba(40, 55, 80, 0.45);
+  --ui-key-on-bg: #2f62a8;
+  --ui-key-on-hover: #3a72bf;
+  --ui-key-danger-bg: #c9372c;
+  --ui-key-danger-hover: #e04a3e;
+
+  --ui-well-bg: #fbfcfd;
+  --ui-well-fg: #1b2533;
+  --ui-well-edge: inset 0 2px 0 #97a2b2, inset 0 -1px 0 #ffffff;
+
+  --ui-table-head-bg: #c9cfd8;
+  --ui-heading-edge: inset 0 -1px 0 #7f8b9c;
+  --ui-mark-color: #d98a00;
+
+  --ui-tab-bg: #c3cad4;
+  --ui-tab-hover: #e6e9ee;
+  --ui-tab-edge: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --ui-tabs-edge: 0 2px 0 #7f8b9c;
+
+  --ui-warn-bg: #ffe9a8;
+  --ui-warn-fg: #4a3600;
+  --ui-warn-edge: inset 0 1px 0 #ffffff, 0 2px 0 #b89a3a;
+  --ui-danger-bg: #f8d0cc;
+  --ui-danger-fg: #7a140e;
+  --ui-danger-edge: inset 0 1px 0 #ffffff, 0 2px 0 #b8635c;
+
+  --ui-link-fg: #1a4f9c;
+  --ui-status-mix: #000000;
+
+  --ui-figure-fg: #9a5b00;
+  --ui-pop-edge: 0 0 0 1px #7f8b9c;
+}
+
+/* 標識のライト: 白い板に濃い字、見出しは青い下線、選択は濃紺の板。 */
+[data-ui-theme="signage"][data-ui-mode="light"] {
+  --ui-window-bg: #f1f3f6;
+  --ui-titlebar-fg: #0e1622;
+
+  --ui-text: #0e1622;
+  --ui-text-body: #27364b;
+  --ui-text-label: #4b5a70;
+  --ui-text-muted: #6f7d92;
+  --ui-accent: #1a5fb4;
+  --ui-good: #1c7a35;
+  --ui-warn: #8a5a00;
+  --ui-danger: #c62828;
+  --ui-line: #c5ced9;
+
+  --ui-plate-bg: #ffffff;
+
+  --ui-key-bg: #dfe5ec;
+  --ui-key-hover: #ced6e0;
+  --ui-key-fg: #0e1622;
+  --ui-key-on-bg: #0e1622;
+  --ui-key-on-hover: #27364b;
+  --ui-key-on-fg: #ffffff;
+
+  --ui-well-bg: #ffffff;
+  --ui-well-fg: #0e1622;
+  --ui-well-edge: inset 0 0 0 1px #c5ced9;
+
+  --ui-rule: 1px dashed #b8c2cf;
+  --ui-table-head-fg: #0e1622;
+  --ui-table-head-edge: inset 0 -2px 0 #0e1622;
+
+  --ui-heading-fg: #0e1622;
+
+  --ui-tab-bg: #dfe5ec;
+  --ui-tab-hover: #ced6e0;
+  --ui-tab-on-bg: #0e1622;
+  --ui-tab-on-fg: #ffffff;
+
+  --ui-meter-bg: #dde3ea;
+  --ui-meter-edge: 0 0 transparent;
+
+  --ui-pop-bg: #ffffff;
+  --ui-pop-edge: 0 0 0 2px #0e1622;
+}
+
+/* カプセルのライト: 生成りの紙に白い板、選択は墨色。ウィンドウの地に紙の繊維とむらの模様を重ねる。 */
+[data-ui-theme="capsule"][data-ui-mode="light"] {
+  --ui-window-bg: #f2f0ea;
+  --ui-window-fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.33  0 0 0 0 0.27  0 0 0 0 0.18  0.55 0 0 0 -0.2'/%3E%3C/filter%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.035' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.22  0.22 0 0 0 -0.085'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") fixed, var(--ui-window-bg);
+  --ui-titlebar-fg: #1d1c18;
+
+  --ui-text: #1d1c18;
+  --ui-text-body: #33312b;
+  --ui-text-label: #5c594f;
+  --ui-text-muted: #7d796d;
+  --ui-accent: #0b6e66;
+  --ui-good: #1c7a35;
+  --ui-warn: #8a5a00;
+  --ui-danger: #b3261e;
+  --ui-line: #d6d2c6;
+
+  --ui-plate-bg: #ffffff;
+
+  --ui-key-bg: #e0dcd2;
+  --ui-key-hover: #d0ccc0;
+  --ui-key-fg: #1d1c18;
+  --ui-key-on-bg: #1d1c18;
+  --ui-key-on-hover: #3a3832;
+  --ui-key-danger-bg: #c9372c;
+  --ui-key-danger-hover: #e04a3e;
+
+  --ui-well-bg: #ffffff;
+  --ui-well-fg: #1d1c18;
+  --ui-well-edge: inset 0 0 0 1px #cfcbc0;
+
+  --ui-field-bg: #fbfaf7;
+  --ui-table-head-edge: inset 0 -1px 0 #8a867a;
+
+  --ui-heading-fg: #1d1c18;
+  --ui-heading-edge: inset 0 -1px 0 #8a867a;
+
+  --ui-tab-bg: #e7e4dc;
+  --ui-tab-hover: #d9d5ca;
+  --ui-tab-on-bg: #1d1c18;
+  --ui-tab-on-fg: #ffffff;
+
+  --ui-warn-bg: #f6e7b8;
+  --ui-warn-fg: #4a3600;
+  --ui-danger-bg: #f6d5d1;
+  --ui-danger-fg: #7a140e;
+
+  --ui-meter-bg: #dcd8cd;
+
+  --ui-link-bg: #e0dcd2;
+  --ui-link-hover: #d0ccc0;
+  --ui-link-fg: #0b6e66;
+
+  --ui-status-fill: 16%;
+  --ui-status-mix: #000000;
+
+  --ui-pop-bg: #ffffff;
+  --ui-pop-edge: 0 0 0 1px #8a867a;
 }
 
 html,
@@ -281,10 +546,10 @@ textarea {
 }
 
 select {
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid color-mix(in srgb, var(--ui-text) 14%, transparent);
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #f6fbff;
+  background: color-mix(in srgb, var(--ui-text) 8%, transparent);
+  color: var(--ui-text);
   padding: 0.56rem 0.83rem;
   font: inherit;
   font-size: 1rem;
@@ -292,8 +557,8 @@ select {
 }
 
 select option {
-  background: #182231;
-  color: #f6fbff;
+  background: var(--ui-plate-bg);
+  color: var(--ui-text);
 }
 
 button {
@@ -330,17 +595,17 @@ button:hover {
 }
 
 *::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.04);
+  background: color-mix(in srgb, var(--ui-text) 5%, transparent);
   border-radius: 4px;
 }
 
 *::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.22);
+  background: color-mix(in srgb, var(--ui-text) 24%, transparent);
   border-radius: 4px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.34);
+  background: color-mix(in srgb, var(--ui-text) 36%, transparent);
 }
 
 /* Corner where horizontal and vertical scrollbars meet. Make transparent to avoid the default conspicuous white square. */
@@ -353,7 +618,8 @@ button:hover {
   height: 100%;
   display: grid;
   grid-template-rows: 32px 1fr;
-  background: var(--ui-window-bg);
+  background: var(--ui-window-fill);
+  color: var(--ui-text);
 }
 
 /* 窓の縁は中身より手前に重ねて描く。中身の面や重ねた詳細ダイアログに隠れないようにするため。 */
@@ -466,7 +732,7 @@ button:hover {
   width: 20px;
   height: 20px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-close-bg);
   box-shadow: var(--ui-close-edge);
   padding: 0;
@@ -523,7 +789,7 @@ button:hover {
   font-size: 1rem;
   width: fit-content;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);
@@ -534,7 +800,7 @@ button:hover {
 }
 
 .agent-detail-muted {
-  color: #9db0c5;
+  color: var(--ui-text-label);
   font-size: 1rem;
 }
 
@@ -587,7 +853,7 @@ button:hover {
 }
 
 .agent-detail-label {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-weight: 600;
   font-size: 1rem;
   display: flex;
@@ -664,7 +930,7 @@ button:hover {
 }
 
 .meta-label {
-  color: #93a9c0;
+  color: var(--ui-text-label);
   font-weight: 600;
 }
 
@@ -690,7 +956,7 @@ button:hover {
 }
 
 .muted {
-  color: #9db0c5;
+  color: var(--ui-text-label);
 }
 
 .error-box {
@@ -703,7 +969,7 @@ button:hover {
 
 /* 状態の表示。--status-color・--status-text は TSX がデータの色(STATUS_STYLE_MAP など)を渡す。 */
 .ui-status {
-  --status-light: color-mix(in srgb, var(--status-color) 75%, #ffffff);
+  --status-light: color-mix(in srgb, var(--status-color) 75%, var(--ui-status-mix));
   display: inline-flex;
   align-items: center;
   gap: 0.45em;
@@ -730,7 +996,7 @@ button:hover {
   padding: 2px 6px;
   font-size: 1rem;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   cursor: pointer;
   background: var(--ui-link-bg);
   color: var(--ui-link-fg);
@@ -750,7 +1016,7 @@ button:hover {
   padding: 8px 0;
   margin-top: 12px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);

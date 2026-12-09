@@ -26,7 +26,7 @@
   height: 100%;
   min-height: 60px;
   padding: 16px;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   font-size: 1rem;
 }
 
@@ -60,7 +60,7 @@
 
 .business-history-table td {
   padding: 6px 10px;
-  color: var(--flat-text);
+  color: var(--ui-text);
   border-bottom: var(--ui-rule);
   background: var(--ui-field-bg);
   background-clip: padding-box;
@@ -82,13 +82,13 @@
 
 .business-history-table__id {
   margin-inline-start: 6px;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
 }
 
 .business-history-table__cell--muted {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 1rem;
 }
 
@@ -103,10 +103,10 @@
   display: grid;
   place-items: center;
   height: 200px;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 1rem;
 }
 
 .business-history-tab__error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }

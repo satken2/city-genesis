@@ -25,7 +25,7 @@
   right: 0;
   left: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--flat-accent) 50%, transparent);
+  background: linear-gradient(90deg, transparent, var(--ui-accent) 50%, transparent);
 }
 
 .save-menu-list {
@@ -56,7 +56,7 @@
   padding: 10px 14px;
   font: inherit;
   text-align: start;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   background: transparent;
   border: none;
   border-radius: 0;
@@ -67,9 +67,9 @@
 
 .save-menu-item:hover:not(:disabled),
 .save-menu-item:focus-visible {
-  color: #ffffff;
+  color: var(--ui-text);
   background: linear-gradient(90deg, rgba(78, 161, 255, 0.18), rgba(78, 161, 255, 0.02));
-  box-shadow: inset calc(3px * var(--inline-sign)) 0 0 var(--flat-accent);
+  box-shadow: inset calc(3px * var(--inline-sign)) 0 0 var(--ui-accent);
   outline: none;
 }
 
@@ -119,13 +119,13 @@
   overflow: hidden;
   font-size: 1rem;
   line-height: 1.3;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
 .save-menu-item:hover:not(:disabled) .save-menu-detail {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .save-menu-item--danger .save-menu-icon {
@@ -147,9 +147,9 @@
   flex-shrink: 0;
   margin-top: 4px;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .save-menu-back .save-menu-icon {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }

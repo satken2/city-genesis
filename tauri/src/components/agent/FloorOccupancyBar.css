@@ -47,7 +47,7 @@
   align-items: center;
   gap: 4px;
   font-size: 0.9rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .floor-occupancy__legend-swatch {

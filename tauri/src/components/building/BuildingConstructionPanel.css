@@ -23,7 +23,7 @@
 .bc-section-title {
   font-size: 1.18rem;
   font-weight: 600;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 8px;
@@ -45,7 +45,7 @@
 }
 
 .bc-select:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
@@ -56,7 +56,7 @@
 
 .bc-empty-variants {
   padding: 12px;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   text-align: center;
   font-size: 1rem;
 }
@@ -82,7 +82,7 @@
   height: 32px;
   padding: 0 10px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);
@@ -101,7 +101,7 @@
 }
 
 .bc-header-btn:focus-visible {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: 1px;
 }
 
@@ -163,7 +163,7 @@
 }
 
 .bc-variant-card-btn:focus-visible {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: 1px;
 }
 
@@ -197,7 +197,7 @@
 }
 
 .bc-tile:hover { background: var(--ui-key-hover); }
-.bc-tile:focus-visible { outline: 2px solid var(--flat-accent); outline-offset: 1px; }
+.bc-tile:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 1px; }
 .bc-tile:disabled { opacity: 0.5; cursor: default; }
 
 /* Keep an empty frame of equal height on tiles without images to align names. */
@@ -232,13 +232,13 @@
 .bc-description-name {
   font-size: 1.11rem;
   font-weight: 600;
-  color: var(--flat-text);
+  color: var(--ui-text);
   margin-bottom: 4px;
 }
 
 .bc-description-text {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   line-height: 1.5;
 }
 
@@ -265,7 +265,7 @@
   margin-inline-start: 2px;
   font-family: "Consolas", "Menlo", monospace;
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   cursor: default;
 }
 
@@ -281,7 +281,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   cursor: default;
 }
 
@@ -294,7 +294,7 @@
 .bc-parcel-spec-value {
   font-family: "Consolas", "Menlo", monospace;
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 /* Leave a small gap between the buildable building list and regulation row on site cards. */
@@ -310,13 +310,13 @@
 /* ---- Site selection message ---- */
 .bc-parcel-message {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   text-align: center;
   padding: 8px;
 }
 
 .bc-parcel-message.active {
-  color: var(--flat-accent);
+  color: var(--ui-accent);
 }
 
 /* ---- Shape preview section ---- */
@@ -349,7 +349,7 @@
 }
 
 .bc-info-label {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-weight: 600;
   font-size: 1rem;
 }
@@ -364,11 +364,11 @@
 .bc-info-label--sub {
   padding-inline-start: 12px;
   font-weight: 400;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .bc-info-value--sub {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /* Source budget category row (expense icon and label). */
@@ -394,7 +394,7 @@
 
 .bc-stepper-unit {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /* ---- Appearance randomization slider section ---- */
@@ -412,7 +412,7 @@
 .bc-slider-label {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   width: 12px;
   text-align: center;
   flex-shrink: 0;
@@ -457,7 +457,7 @@
 
 .bc-slider-value {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-family: "Consolas", "Menlo", monospace;
   width: 36px;
   text-align: end;
@@ -493,7 +493,7 @@
 /* ---- Inline construction budget ratio (right of one month's construction cost) ---- */
 .bc-budget-ratio-inline {
   margin-inline-start: 6px;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 0.94rem;
 }
 
@@ -502,7 +502,7 @@
   position: sticky;
   bottom: 0;
   /* Fill with the window background so content scrolling underneath does not show through. */
-  background: var(--ui-window-bg);
+  background: var(--ui-window-fill);
 }
 
 .bc-actions {
@@ -521,7 +521,7 @@
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);
   cursor: pointer;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   text-align: center;
   transition: background 0.15s ease;
 }
@@ -547,7 +547,7 @@
 
 /* ---- Loading / empty ---- */
 .bc-muted {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 1rem;
   text-align: center;
   padding: 8px;
@@ -555,7 +555,7 @@
 
 /* ---- Placement unavailable message in direct placement mode ---- */
 .bc-direct-invalid {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
   font-weight: 600;
 }
 
@@ -575,7 +575,7 @@
   background: var(--ui-plate-bg);
   box-shadow: var(--ui-plate-edge);
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 .bc-effect-range-legend-title {

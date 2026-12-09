@@ -32,9 +32,9 @@
   display: grid;
   place-items: center;
   height: 200px;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .resource-tab__error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }

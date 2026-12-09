@@ -23,5 +23,5 @@
   gap: 6px;
   margin-top: 6px;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }

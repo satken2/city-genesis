@@ -12,12 +12,12 @@
   font-size: 1.46rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .transit-fleet__formation {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .transit-fleet__trains {
@@ -46,9 +46,9 @@
 .transit-fleet__note {
   margin: 0;
   font-size: 0.97rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .transit-fleet__note--warn {
-  color: var(--flat-warn);
+  color: var(--ui-warn);
 }

@@ -336,7 +336,7 @@ export function CommuteTab({ apiBaseUrl }: { apiBaseUrl: string }) {
           textAnchor={isSource ? "end" : "start"}
           dominantBaseline="middle"
           fontSize="0.93rem"
-          fill="var(--flat-text-body)"
+          fill="var(--ui-text-body)"
         >
           {payload.name}
         </text>
@@ -440,10 +440,10 @@ export function CommuteTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                 layout="vertical"
                 margin={{ top: 5, right: 15, left: 5, bottom: 5 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" horizontal={true} vertical={false} />
-                <XAxis type="number" stroke="var(--flat-text-label)" fontSize="0.83rem" />
-                <YAxis dataKey="bucket" type="category" stroke="var(--flat-text-label)" fontSize="0.83rem" width={remPx(3.7)} />
-                <Tooltip content={<CustomBarTooltip />} cursor={{ fill: "var(--flat-raised)" }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" horizontal={true} vertical={false} />
+                <XAxis type="number" stroke="var(--ui-text-label)" fontSize="0.83rem" />
+                <YAxis dataKey="bucket" type="category" stroke="var(--ui-text-label)" fontSize="0.83rem" width={remPx(3.7)} />
+                <Tooltip content={<CustomBarTooltip />} cursor={{ fill: "var(--ui-key-bg)" }} />
                 <Bar dataKey="workers" stackId="a" fill={COLOR_WORKER} radius={[0, 0, 0, 0]} name={t("statistics.commuteWorkers")} />
                 <Bar dataKey="students" stackId="a" fill={COLOR_STUDENT} radius={[0, 2, 2, 0]} name={t("statistics.commuteStudents")} />
               </BarChart>

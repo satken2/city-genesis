@@ -85,7 +85,7 @@ export const SPAWN_DEBUG_ENDPOINT = "/api/v1/stats/spawn_debug";
 
 // Shared Recharts style constants (same as the other statistics tabs).
 export const CHART_MARGIN = { top: 12, right: 16, left: 0, bottom: 0 };
-export const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--flat-text-label)" };
+export const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--ui-text-label)" };
 export const TOOLTIP_STYLE = {
   background: "var(--ui-pop-bg)",
   border: "none",

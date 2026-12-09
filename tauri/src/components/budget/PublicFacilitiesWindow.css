@@ -11,7 +11,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-size: 1rem;
   padding: 12px;
   gap: 12px;
@@ -64,7 +64,7 @@
   flex-direction: column;
   gap: 6px;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .pf-window__facilities .agent-table thead th,
@@ -79,12 +79,12 @@
   align-items: center;
   justify-content: center;
   padding: 40px;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 1rem;
 }
 
 .pf-window__error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 /* ========== Page-wide category tabs ========== */
@@ -111,7 +111,7 @@
 }
 
 .pf-tabs__tab:hover {
-  color: var(--flat-text);
+  color: var(--ui-text);
   background: var(--ui-tab-hover);
 }
 
@@ -158,7 +158,7 @@
 }
 
 .psp-field__label {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -173,14 +173,14 @@
 }
 
 .psp-field__num {
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   font-family: monospace;
   font-size: 1rem;
   white-space: nowrap;
 }
 
 .psp-row__unit {
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   font-size: 1rem;
   margin-inline-start: 2px;
 }
@@ -200,7 +200,7 @@
 }
 
 .psp-row__input:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
@@ -218,7 +218,7 @@
 }
 
 .psp-row__mode:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
@@ -239,15 +239,15 @@
 }
 
 .psp-trend__status {
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 .psp-trend__status--warn {
-  color: var(--flat-warn);
+  color: var(--ui-warn);
 }
 
 .psp-trend__legend {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .psp-trend__legend > span {
@@ -265,7 +265,7 @@
 
 .psp-trend__swatch--demand,
 .psp-trend__swatch--forecast {
-  color: var(--flat-warn);
+  color: var(--ui-warn);
 }
 
 .psp-trend__swatch--forecast {
@@ -273,15 +273,15 @@
 }
 
 .psp-trend__swatch--production {
-  color: var(--flat-accent);
+  color: var(--ui-accent);
 }
 
 .psp-trend__swatch--capacity {
-  color: var(--flat-good);
+  color: var(--ui-good);
 }
 
 .psp-trend__swatch--infrastructure {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   border-top-style: dotted;
 }
 
@@ -303,7 +303,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 4px;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 @media (max-width: 760px) {

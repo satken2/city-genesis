@@ -49,7 +49,7 @@
 
 .stats-tab:hover {
   background: var(--ui-tab-hover);
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .stats-tab--active,
@@ -89,7 +89,7 @@
 
 /* Legend text uses the text color, and the marker beside it carries the series color. Recharts writes the series color inline. */
 .stats-window .recharts-legend-item-text {
-  color: var(--flat-text-label) !important;
+  color: var(--ui-text-label) !important;
 }
 
 /* ========== Shared scope selector across statistics tabs ========== */
@@ -103,7 +103,7 @@
 .scope-selector__label {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .scope-selector__select {
@@ -120,6 +120,6 @@
 }
 
 .scope-selector__select:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }

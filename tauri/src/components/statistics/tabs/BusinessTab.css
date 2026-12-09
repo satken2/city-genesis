@@ -31,7 +31,7 @@
 .biz-filter__label {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .biz-filter__select {
@@ -48,7 +48,7 @@
 }
 
 .biz-filter__select:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
@@ -56,11 +56,11 @@
   margin-inline-start: auto;
   align-self: center;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .biz-filter__capped {
-  color: var(--flat-warn);
+  color: var(--ui-warn);
 }
 
 /* ========== Results table ========== */
@@ -75,19 +75,19 @@
 .biz-status {
   padding: 24px;
   text-align: center;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 1rem;
 }
 
 .biz-status--error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 .biz-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 1rem;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .biz-table thead th {
@@ -119,7 +119,7 @@
 }
 
 .biz-th--sortable:hover {
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .biz-th--active {
@@ -150,7 +150,7 @@
 }
 
 .biz-col-id {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-variant-numeric: tabular-nums;
 }
 

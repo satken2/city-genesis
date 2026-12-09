@@ -1,25 +1,25 @@
-.asset-manager { position: relative; display: flex; flex-direction: column; gap: .75rem; height: 100%; padding: 1rem 1.25rem; color: var(--flat-text-body); }
+.asset-manager { position: relative; display: flex; flex-direction: column; gap: .75rem; height: 100%; padding: 1rem 1.25rem; color: var(--ui-text-body); }
 .asset-manager__toolbar { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.asset-manager__pack { display: flex; align-items: center; gap: .5rem; color: var(--flat-text-label); }
-.asset-manager__pack select { padding: .35rem .5rem; color: var(--flat-text); background: var(--flat-sunken); border: 1px solid var(--flat-text-muted); }
-.asset-manager__note { color: var(--flat-text-muted); }
-.asset-manager__error { margin: 0; color: var(--flat-danger); }
+.asset-manager__pack { display: flex; align-items: center; gap: .5rem; color: var(--ui-text-label); }
+.asset-manager__pack select { padding: .35rem .5rem; color: var(--ui-text); background: var(--ui-well-bg); border: 1px solid var(--ui-text-muted); }
+.asset-manager__note { color: var(--ui-text-muted); }
+.asset-manager__error { margin: 0; color: var(--ui-danger); }
 .asset-manager__list { flex: 1; min-height: 0; overflow: auto; }
 .asset-manager__head, .asset-manager__row { display: grid; grid-template-columns: minmax(0, 1fr) 12rem; gap: .75rem; }
-.asset-manager__head { position: sticky; top: 0; z-index: 1; padding: .25rem 0; color: var(--flat-text-muted); background: var(--flat-surface); }
-.asset-manager__extra-head { color: var(--flat-accent); }
-.asset-manager__row { padding: .75rem 0; border-bottom: 1px solid var(--flat-raised-hover); }
-.asset-manager__title { display: flex; align-items: baseline; gap: .5rem; margin-bottom: .5rem; color: var(--flat-text); }
-.asset-manager__id { color: var(--flat-text-muted); }
+.asset-manager__head { position: sticky; top: 0; z-index: 1; padding: .25rem 0; color: var(--ui-text-muted); background: var(--ui-plate-bg); }
+.asset-manager__extra-head { color: var(--ui-accent); }
+.asset-manager__row { padding: .75rem 0; border-bottom: 1px solid var(--ui-line); }
+.asset-manager__title { display: flex; align-items: baseline; gap: .5rem; margin-bottom: .5rem; color: var(--ui-text); }
+.asset-manager__id { color: var(--ui-text-muted); }
 .asset-manager__models { display: flex; flex-wrap: wrap; gap: .75rem; }
 .asset-manager__model { display: flex; flex-direction: column; align-items: center; gap: .35rem; margin: 0; }
-.asset-manager__model img, .asset-manager__placeholder { display: block; width: 160px; height: 120px; background: var(--flat-sunken); }
+.asset-manager__model img, .asset-manager__placeholder { display: block; width: 160px; height: 120px; background: var(--ui-well-bg); }
 .asset-manager__thumb-btn { padding: 0; border: 1px solid transparent; border-radius: 0; background: transparent; cursor: pointer; }
-.asset-manager__thumb-btn:hover, .asset-manager__thumb-btn:focus-visible { border-color: var(--flat-accent); background: transparent; outline: none; }
-.asset-manager__placeholder { display: flex; align-items: center; justify-content: center; color: var(--flat-text-muted); }
-.asset-manager__weight { display: flex; align-items: center; gap: .35rem; color: var(--flat-text-label); }
-.asset-manager__weight input { width: 5.5rem; padding: .3rem; color: var(--flat-text); background: var(--flat-sunken); border: 1px solid var(--flat-text-muted); }
-.asset-manager__empty { color: var(--flat-text-muted); }
+.asset-manager__thumb-btn:hover, .asset-manager__thumb-btn:focus-visible { border-color: var(--ui-accent); background: transparent; outline: none; }
+.asset-manager__placeholder { display: flex; align-items: center; justify-content: center; color: var(--ui-text-muted); }
+.asset-manager__weight { display: flex; align-items: center; gap: .35rem; color: var(--ui-text-label); }
+.asset-manager__weight input { width: 5.5rem; padding: .3rem; color: var(--ui-text); background: var(--ui-well-bg); border: 1px solid var(--ui-text-muted); }
+.asset-manager__empty { color: var(--ui-text-muted); }
 .asset-manager__extra { min-height: 120px; border: 1px solid rgba(78, 161, 255, 0.45); background: rgba(78, 161, 255, 0.08); }
 
 .asset-manager-preview {
@@ -39,7 +39,7 @@
   width: min(760px, 100%);
   max-height: 100%;
   padding: 1rem 1.25rem;
-  background: var(--flat-surface);
+  background: var(--ui-plate-bg);
   box-shadow: var(--flat-shadow);
 }
 
@@ -55,7 +55,7 @@
   min-width: 0;
   margin: 0;
   font-size: 1.15rem;
-  color: var(--flat-text);
+  color: var(--ui-text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -70,13 +70,13 @@
   padding: 0;
   border: none;
   border-radius: 0;
-  background: var(--flat-raised);
-  color: var(--flat-text-label);
+  background: var(--ui-key-bg);
+  color: var(--ui-text-label);
 }
 
 .asset-manager-preview__close:hover {
-  background: var(--flat-raised-hover);
-  color: var(--flat-text);
+  background: var(--ui-key-hover);
+  color: var(--ui-key-fg);
 }
 
 .asset-manager-preview__close svg {
@@ -92,7 +92,7 @@
   min-height: 0;
   aspect-ratio: 4 / 3;
   max-height: calc(100vh - 11rem);
-  background: var(--flat-sunken);
+  background: var(--ui-well-bg);
   cursor: grab;
   user-select: none;
   touch-action: none;
@@ -112,7 +112,7 @@
 }
 
 .asset-manager-preview__status {
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .asset-manager-preview__footer {
@@ -125,7 +125,7 @@
 }
 
 .asset-manager-preview__hint {
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .asset-manager-preview__controls {
@@ -137,7 +137,7 @@
 .asset-manager-preview__zoom {
   min-width: 3.5rem;
   text-align: center;
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -145,12 +145,12 @@
   padding: .3rem .7rem;
   border: none;
   border-radius: 0;
-  background: var(--flat-raised);
-  color: var(--flat-text);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
 }
 
 .asset-manager-preview__btn:hover:not(:disabled) {
-  background: var(--flat-raised-hover);
+  background: var(--ui-key-hover);
 }
 
 .asset-manager-preview__btn:disabled {

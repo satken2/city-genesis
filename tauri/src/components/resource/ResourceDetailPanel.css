@@ -15,7 +15,7 @@
 /* ========== Loading and errors ========== */
 
 .resource-detail__loading {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 1rem;
 }
 
@@ -55,7 +55,7 @@
 .resource-detail__card-name {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text);
+  color: var(--ui-text);
   margin-bottom: 6px;
 }
 
@@ -69,12 +69,12 @@
 .resource-detail__card-label {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .resource-detail__card-value {
   font-size: 1rem;
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-variant-numeric: tabular-nums;
 }
 

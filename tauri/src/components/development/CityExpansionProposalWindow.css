@@ -2,8 +2,8 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  color: var(--flat-text-body);
-  background: var(--ui-window-bg);
+  color: var(--ui-text-body);
+  background: var(--ui-window-fill);
 }
 
 .expansion-proposal--empty {
@@ -22,7 +22,7 @@
 
 .expansion-proposal__message {
   margin: 0;
-  color: var(--flat-text);
+  color: var(--ui-text);
   line-height: 1.45;
 }
 
@@ -30,7 +30,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 1.2rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .expansion-proposal__map {
@@ -51,7 +51,7 @@
   padding: 0.35rem 0.65rem;
   border-radius: var(--ui-radius);
   background: var(--ui-plate-bg);
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   pointer-events: none;
   box-shadow: var(--ui-plate-edge);
 }
@@ -103,13 +103,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   cursor: pointer;
 }
 
 .expansion-proposal__suppress input {
   flex-shrink: 0;
-  accent-color: var(--flat-accent);
+  accent-color: var(--ui-accent);
 }
 
 .expansion-proposal__actions {
@@ -123,7 +123,7 @@
   min-width: 5.5rem;
   padding: 0.4rem 0.95rem;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);

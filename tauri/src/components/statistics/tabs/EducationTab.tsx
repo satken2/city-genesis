@@ -353,15 +353,15 @@ export function EducationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               <div className="edu-card__chart-container-radar">
                 <ResponsiveContainer width="100%" height="100%">
                   <RadarChart cx="50%" cy="50%" outerRadius="75%" data={skillRadarData}>
-                    <PolarGrid stroke="var(--flat-raised-hover)" />
+                    <PolarGrid stroke="var(--ui-line)" />
                     <PolarAngleAxis
                       dataKey="subject"
-                      tick={{ fill: "var(--flat-text-label)", fontSize: "0.93rem" }}
+                      tick={{ fill: "var(--ui-text-label)", fontSize: "0.93rem" }}
                     />
                     <PolarRadiusAxis
                       angle={30}
                       domain={[0, 2.0]}
-                      tick={{ fill: "var(--flat-text-muted)", fontSize: "0.74rem" }}
+                      tick={{ fill: "var(--ui-text-muted)", fontSize: "0.74rem" }}
                     />
                     <Radar
                       name="Average Skill"
@@ -405,7 +405,7 @@ export function EducationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                         width={remPx(5.56)}
                         dataKey="bin"
                         type="category"
-                        tick={{ fill: "var(--flat-text-label)", fontSize: "0.74rem" }}
+                        tick={{ fill: "var(--ui-text-label)", fontSize: "0.74rem" }}
                         axisLine={false}
                         tickLine={false}
                       />

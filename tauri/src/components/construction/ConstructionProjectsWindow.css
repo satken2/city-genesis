@@ -22,7 +22,7 @@
   font-size: 1rem;
   padding: 4px 10px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);
@@ -38,7 +38,7 @@
   margin: 24px 0;
   text-align: center;
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .cp-project {
@@ -58,7 +58,7 @@
 .cp-project-title {
   margin: 0;
   font-size: 1.28rem;
-  color: var(--flat-text);
+  color: var(--ui-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -80,7 +80,7 @@
 
 .cp-summary-item dt {
   font-size: 0.89rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .cp-summary-item dd {
@@ -95,7 +95,7 @@
   width: 20px;
   height: 20px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-danger-bg);
   color: var(--ui-key-danger-fg);
   box-shadow: var(--ui-key-edge);
@@ -111,7 +111,7 @@
 .cp-warning {
   margin: 8px 0 0;
   font-size: 1rem;
-  color: var(--flat-warn);
+  color: var(--ui-warn);
 }
 
 .cp-table {
@@ -170,12 +170,12 @@
 .cp-variant {
   margin-inline-start: 6px;
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .cp-eye {
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);
@@ -190,5 +190,5 @@
 }
 
 .cp-eye--hidden {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }

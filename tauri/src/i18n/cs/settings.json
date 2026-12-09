@@ -30,7 +30,14 @@
       "label": "Styl oken",
       "description": "Vzhled oken",
       "console": "Styl 1",
-      "signage": "Styl 2"
+      "signage": "Styl 2",
+      "capsule": "Styl 3"
+    },
+    "uiColorMode": {
+      "label": "Barevný režim oken",
+      "description": "Jas pozadí oken",
+      "dark": "Tmavý",
+      "light": "Světlý"
     },
     "monitor": {
       "label": "Displej",

@@ -81,8 +81,8 @@ const COLOR_BUILDING = "var(--flat-series-2)";
 const COLOR_PUBLIC = "var(--flat-series-3)";
 const COLOR_TAX = "var(--flat-series-4)";
 const COLOR_DEFICIT = "var(--flat-series-5)";
-const COLOR_INCOME = "var(--flat-text-muted)"; // Flow sinks that make up GDP (wages, surplus, taxes).
-const COLOR_INTERMEDIATE = "color-mix(in srgb, var(--flat-text-muted) 50%, transparent)"; // Flow sink outside GDP (materials).
+const COLOR_INCOME = "var(--ui-text-muted)"; // Flow sinks that make up GDP (wages, surplus, taxes).
+const COLOR_INTERMEDIATE = "color-mix(in srgb, var(--ui-text-muted) 50%, transparent)"; // Flow sink outside GDP (materials).
 const COLOR_MAGNITUDE = "var(--flat-series-1)"; // Single-hue bars for industries.
 
 type Formatters = {
@@ -290,8 +290,8 @@ function FlowCard({ b, fmt }: { b: GdpBreakdown; fmt: Formatters }) {
                   <g>
                     <rect x={props.x} y={props.y} width={props.width} height={Math.max(props.height, 1)} fill={node.color} rx={2} />
                     <text x={labelX} y={midY} textAnchor={anchor} fontSize="0.93rem">
-                      <tspan x={labelX} dy="-0.15em" fill="var(--flat-text-body)">{node.name}</tspan>
-                      <tspan x={labelX} dy="1.15em" fill="var(--flat-text-label)">{fmt.money(node.value)}</tspan>
+                      <tspan x={labelX} dy="-0.15em" fill="var(--ui-text-body)">{node.name}</tspan>
+                      <tspan x={labelX} dy="1.15em" fill="var(--ui-text-label)">{fmt.money(node.value)}</tspan>
                     </text>
                   </g>
                 );

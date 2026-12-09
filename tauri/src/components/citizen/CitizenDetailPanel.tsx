@@ -499,7 +499,7 @@ export function CitizenDetailPanel({
                           }}
                         />
                       </div>
-                      <span style={{ fontSize: "1rem", color: "var(--flat-text-body)" }}>
+                      <span style={{ fontSize: "1rem", color: "var(--ui-text-body)" }}>
                         {`${citizenData.commute_time.toFixed(1)} ${t("common.minutes")}`}
                       </span>
                     </span>
@@ -585,7 +585,7 @@ export function CitizenDetailPanel({
                       <PolarGrid />
                       <PolarAngleAxis
                         dataKey="subject"
-                        tick={{ fontSize: "1rem", fill: "var(--flat-text-body)" }}
+                        tick={{ fontSize: "1rem", fill: "var(--ui-text-body)" }}
                       />
                       <PolarRadiusAxis
                         angle={30}

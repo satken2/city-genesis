@@ -68,13 +68,13 @@ const COLOR_IMPORT = "var(--flat-series-4)";
 const COLOR_SELFSUPPLY = "var(--flat-series-5)";
 const COLOR_UNSOLD = "var(--flat-series-6)";
 const COLOR_SHORTAGE = "var(--flat-series-7)";
-const COLOR_ORDER = "var(--flat-text-label)"; // Dotted.
-const COLOR_POOL = "var(--flat-text-muted)";
+const COLOR_ORDER = "var(--ui-text-label)"; // Dotted.
+const COLOR_POOL = "var(--ui-text-muted)";
 
 // Shared Recharts style constants (same theme as other tabs).
 const CHART_MARGIN = { top: 12, right: 16, left: -10, bottom: 0 };
 const Y_AXIS_WIDTH_REM = 4.44; // Y-axis width (rem). Convert to px with useRemPx when rendering.
-const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--flat-text-label)" };
+const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--ui-text-label)" };
 const TOOLTIP_STYLE = {
   background: "var(--ui-pop-bg)",
   border: "none",
@@ -148,18 +148,18 @@ function TrendChartCard({
         {hasData ? (
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={chartData} margin={CHART_MARGIN}>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" />
               <XAxis
                 dataKey="epoch"
                 tick={AXIS_TICK}
                 tickLine={false}
-                axisLine={{ stroke: "var(--flat-raised-hover)" }}
+                axisLine={{ stroke: "var(--ui-line)" }}
               />
               <YAxis
                 width={remPx(Y_AXIS_WIDTH_REM)}
                 tick={AXIS_TICK}
                 tickLine={false}
-                axisLine={{ stroke: "var(--flat-raised-hover)" }}
+                axisLine={{ stroke: "var(--ui-line)" }}
                 domain={["auto", "auto"]}
                 tickFormatter={(v: number) => formatter(v)}
               />
@@ -186,7 +186,7 @@ function TrendChartCard({
                   type="monotone"
                   dataKey="secondary"
                   name={secondaryLabel}
-                  stroke={secondaryColor ?? "var(--flat-text-label)"}
+                  stroke={secondaryColor ?? "var(--ui-text-label)"}
                   strokeWidth={2}
                   strokeDasharray="5 4"
                   dot={false}
@@ -296,18 +296,18 @@ function SupplyDemandTrendCard({
         {hasData ? (
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={chartData} margin={CHART_MARGIN}>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" />
               <XAxis
                 dataKey="epoch"
                 tick={AXIS_TICK}
                 tickLine={false}
-                axisLine={{ stroke: "var(--flat-raised-hover)" }}
+                axisLine={{ stroke: "var(--ui-line)" }}
               />
               <YAxis
                 width={remPx(Y_AXIS_WIDTH_REM)}
                 tick={AXIS_TICK}
                 tickLine={false}
-                axisLine={{ stroke: "var(--flat-raised-hover)" }}
+                axisLine={{ stroke: "var(--ui-line)" }}
                 domain={["auto", "auto"]}
                 tickFormatter={(v: number) => formatter(v)}
               />
@@ -560,7 +560,7 @@ function SankeyFlowCard({
                         x={labelX}
                         y={props.y + props.height / 2}
                         dy=".35em"
-                        fill="var(--flat-text-body)"
+                        fill="var(--ui-text-body)"
                         fontSize="1rem"
                         textAnchor={textAnchor}
                       >

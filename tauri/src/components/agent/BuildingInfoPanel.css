@@ -57,7 +57,7 @@
 
 .building-parking-title,
 .building-parking-label {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-weight: 600;
   font-size: 1.11rem;
   white-space: nowrap;
@@ -83,7 +83,7 @@
 
 .building-parking-value {
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   font-variant-numeric: tabular-nums;
   text-align: end;
   white-space: nowrap;

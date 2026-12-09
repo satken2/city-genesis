@@ -8,7 +8,7 @@
 .construction-info-title {
   font-size: 1.18rem;
   font-weight: 600;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 8px;
@@ -29,7 +29,7 @@
 }
 
 .construction-info-label {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-weight: 600;
   font-size: 1rem;
 }
@@ -56,13 +56,13 @@
 /* Proportion of revenue beside estimated cost and maintenance cost. */
 .construction-revenue-ratio {
   margin-inline-start: 6px;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /* "X% of next period's construction budget" note. */
 .construction-budget-note {
   font-size: 0.97rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   margin-top: 4px;
 }
 

@@ -33,3 +33,6 @@ export async function invoke(command: string, args?: any) {
   return null;
 }
 export async function openUrl() {}
+export function getCurrentWindow() {
+  return { label: "settings" };
+}

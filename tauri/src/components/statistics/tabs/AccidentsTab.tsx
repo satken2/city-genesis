@@ -107,7 +107,7 @@ type AccidentsStats = {
 
 const CHART_MARGIN = { top: 10, right: 15, left: 5, bottom: 5 };
 const Y_AXIS_WIDTH_REM = 2.78; // Y-axis width (rem). Convert to px with useRemPx when rendering.
-const AXIS_TICK = { fontSize: "0.83rem", fill: "var(--flat-text-label)" };
+const AXIS_TICK = { fontSize: "0.83rem", fill: "var(--ui-text-label)" };
 const TOOLTIP_STYLE = {
   background: "var(--ui-pop-bg)",
   border: "none",
@@ -141,11 +141,11 @@ export function UsageMeter({ usage_ratio, goodHigh = false }: { usage_ratio: num
 
   // For pressure metrics, color by pct itself; for positive metrics, use the shortfall (100-pct) as the severity.
   const badness = goodHigh ? 100 - pct : pct;
-  let fillColor = "var(--flat-good)";
+  let fillColor = "var(--ui-good)";
   if (badness > 80) {
-    fillColor = "var(--flat-danger)";
+    fillColor = "var(--ui-danger)";
   } else if (badness > 50) {
-    fillColor = "var(--flat-warn)";
+    fillColor = "var(--ui-warn)";
   }
 
   return (
@@ -212,7 +212,7 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
 
   const renderAxesAndGrid = () => (
     <>
-      <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
+      <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" />
       <XAxis dataKey="epoch" tick={AXIS_TICK} tickLine={false} />
       <YAxis
         width={remPx(Y_AXIS_WIDTH_REM)}
@@ -222,7 +222,7 @@ export function AccidentsTab({ apiBaseUrl, initialSubTab }: { apiBaseUrl: string
       />
       <Tooltip
         contentStyle={TOOLTIP_STYLE}
-        labelStyle={{ color: "var(--flat-text)" }}
+        labelStyle={{ color: "var(--ui-text)" }}
         labelFormatter={(label) => `${t("statistics.epochLabel")} ${label}`}
       />
     </>

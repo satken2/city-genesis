@@ -10,6 +10,7 @@ export interface AppSettings {
   currency_unit: string | null;
   font_size: number;
   ui_theme: string;
+  ui_color_mode: string;
   volumes: Record<string, number>;
   monitor_index: number;
   hintbar_visible: boolean;
@@ -29,6 +30,7 @@ function defaults(): AppSettings {
     currency_unit: null,
     font_size: 13,
     ui_theme: "console",
+    ui_color_mode: "dark",
     volumes: { master: 80, bgm: 60, sfx: 70 },
     monitor_index: 0,
     hintbar_visible: true,
@@ -54,6 +56,7 @@ function normalize(raw: unknown): AppSettings {
     currency_unit: pick("currency_unit", (v) => v === null || typeof v === "string"),
     font_size: pick("font_size", isNumber),
     ui_theme: pick("ui_theme", (v) => typeof v === "string"),
+    ui_color_mode: pick("ui_color_mode", (v) => typeof v === "string"),
     volumes: pick("volumes", (v) => v !== null && typeof v === "object" && Object.values(v as object).every(isNumber)),
     monitor_index: pick("monitor_index", isNumber),
     hintbar_visible: pick("hintbar_visible", (v) => typeof v === "boolean"),

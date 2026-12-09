@@ -30,7 +30,14 @@
       "label": "Style des fenêtres",
       "description": "Apparence des fenêtres",
       "console": "Style 1",
-      "signage": "Style 2"
+      "signage": "Style 2",
+      "capsule": "Style 3"
+    },
+    "uiColorMode": {
+      "label": "Mode de couleur des fenêtres",
+      "description": "Luminosité du fond des fenêtres",
+      "dark": "Sombre",
+      "light": "Clair"
     },
     "monitor": {
       "label": "Écran",

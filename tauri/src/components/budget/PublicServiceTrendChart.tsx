@@ -70,31 +70,31 @@ export function PublicServiceTrendChart({ epochs, history, currentEpoch, supply,
       <div className="psp-trend__chart" role="img" aria-label={t("publicServiceTrend.chartLabel", { unit })}>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={chartData} margin={{ top: remPx(1), right: remPx(1), bottom: remPx(0.5), left: 0 }}>
-            <CartesianGrid stroke="var(--flat-raised-hover)" vertical={false} />
+            <CartesianGrid stroke="var(--ui-line)" vertical={false} />
             <XAxis dataKey="years" type="number"
               domain={trend.sampleCount === 0 ? [0, trend.forecastYears] : ["dataMin", "dataMax"]}
               tickFormatter={(years: number) => timeFormat.format(years)}
-              tick={{ fill: "var(--flat-text-label)", fontSize: "0.93rem" }} tickLine={false}
-              axisLine={{ stroke: "var(--flat-raised-hover)" }}
-              label={{ value: t("publicServiceTrend.yearsAxis"), position: "insideBottom", offset: -remPx(0.5), fill: "var(--flat-text-label)" }} />
+              tick={{ fill: "var(--ui-text-label)", fontSize: "0.93rem" }} tickLine={false}
+              axisLine={{ stroke: "var(--ui-line)" }}
+              label={{ value: t("publicServiceTrend.yearsAxis"), position: "insideBottom", offset: -remPx(0.5), fill: "var(--ui-text-label)" }} />
             <YAxis width={remPx(5)} domain={[0, upperBound]} allowDataOverflow tickFormatter={(value: number) => compact.format(value)}
-              tick={{ fill: "var(--flat-text-label)", fontSize: "0.93rem" }} tickLine={false} axisLine={false} />
+              tick={{ fill: "var(--ui-text-label)", fontSize: "0.93rem" }} tickLine={false} axisLine={false} />
             <Tooltip contentStyle={{ background: "var(--ui-pop-bg)", border: "none", borderRadius: "var(--ui-well-radius)",
-              boxShadow: "var(--ui-pop-edge)", color: "var(--flat-text-body)", fontSize: "1rem" }}
+              boxShadow: "var(--ui-pop-edge)", color: "var(--ui-text-body)", fontSize: "1rem" }}
               labelFormatter={(years) => formatRelativeTime(Number(years))}
               formatter={(value) => `${Math.round(Number(value)).toLocaleString(locale)} ${unit}`} />
-            <ReferenceLine y={capacity} stroke="var(--flat-good)" strokeWidth={2} ifOverflow="hidden" />
-            {infrastructureCapacity && <ReferenceLine y={infrastructureCapacity.value} stroke="var(--flat-text-label)" strokeWidth={2} strokeDasharray="2 3" ifOverflow="hidden" />}
+            <ReferenceLine y={capacity} stroke="var(--ui-good)" strokeWidth={2} ifOverflow="hidden" />
+            {infrastructureCapacity && <ReferenceLine y={infrastructureCapacity.value} stroke="var(--ui-text-label)" strokeWidth={2} strokeDasharray="2 3" ifOverflow="hidden" />}
             {trend.capacityReachedIn !== null && trend.capacityReachedIn > 0 && <ReferenceDot
               x={epochsToYears(trend.capacityReachedIn, simulationDays)} y={trend.capacityLimit} r={remPx(0.3)}
-              fill="var(--flat-warn)" stroke="var(--ui-plate-bg)" />}
-            {trend.sampleCount > 0 && <ReferenceLine x={0} stroke="var(--flat-text-muted)"
-              label={{ value: t("publicServiceTrend.current"), position: "insideTopRight", fill: "var(--flat-text-label)" }} />}
-            <Line dataKey="demand" type="linear" name={t("publicServicePrices.demand")} stroke="var(--flat-warn)" strokeWidth={2}
+              fill="var(--ui-warn)" stroke="var(--ui-plate-bg)" />}
+            {trend.sampleCount > 0 && <ReferenceLine x={0} stroke="var(--ui-text-muted)"
+              label={{ value: t("publicServiceTrend.current"), position: "insideTopRight", fill: "var(--ui-text-label)" }} />}
+            <Line dataKey="demand" type="linear" name={t("publicServicePrices.demand")} stroke="var(--ui-warn)" strokeWidth={2}
               dot={trend.sampleCount === 1} isAnimationActive={false} />
-            <Line dataKey="production" type="linear" name={t("publicServicePrices.production")} stroke="var(--flat-accent)" strokeWidth={2}
+            <Line dataKey="production" type="linear" name={t("publicServicePrices.production")} stroke="var(--ui-accent)" strokeWidth={2}
               dot={trend.sampleCount === 1} isAnimationActive={false} />
-            <Line dataKey="forecast" type="linear" name={t("publicServiceTrend.forecast")} stroke="var(--flat-warn)" strokeWidth={2}
+            <Line dataKey="forecast" type="linear" name={t("publicServiceTrend.forecast")} stroke="var(--ui-warn)" strokeWidth={2}
               strokeDasharray="5 4" dot={false} isAnimationActive={false} />
           </LineChart>
         </ResponsiveContainer>

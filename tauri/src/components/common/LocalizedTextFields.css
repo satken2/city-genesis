@@ -27,7 +27,7 @@
 
 .localized-text .localized-text__tab:hover:not(:disabled) {
   background: var(--ui-tab-hover);
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .localized-text .localized-text__tab--active,
@@ -43,12 +43,12 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--flat-good);
+  background: var(--ui-good);
 }
 
 .localized-text .localized-text__required {
   font-size: 0.85rem;
-  color: var(--flat-warn);
+  color: var(--ui-warn);
 }
 
 /* Tab-controlled area: a plate directly below the tab row. */

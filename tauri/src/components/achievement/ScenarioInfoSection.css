@@ -28,17 +28,17 @@
   font-size: 1rem;
   font-family: inherit;
   line-height: 1.6;
-  background-color: #10161f;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 6px;
-  color: #e0e0e0;
+  background-color: var(--ui-well-bg);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-well-radius);
+  color: var(--ui-well-fg);
   outline: none;
   resize: vertical;
 }
 
 .scenario-info__input:focus,
 .scenario-info__textarea:focus {
-  border-color: #4ea1ff;
+  border-color: var(--ui-accent);
 }
 
 .scenario-info__input:disabled,
@@ -50,7 +50,7 @@
 
 /* In scenario authoring mode, indicate where to edit the introduction. */
 .scenario-info__hint {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .scenario-info__read {
@@ -62,7 +62,7 @@
 .scenario-info__read-title {
   font-size: 1.32rem;
   font-weight: 700;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .scenario-info__read-block {
@@ -76,7 +76,7 @@
   margin: 0;
   font-size: 1rem;
   line-height: 1.7;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   white-space: pre-wrap;
 }
 

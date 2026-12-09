@@ -8,7 +8,7 @@
   gap: 12px;
   height: 100%;
   width: 100%;
-  color: var(--flat-text);
+  color: var(--ui-text);
   box-sizing: border-box;
 }
 
@@ -73,7 +73,7 @@
 .emp-kpi-card__label {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .emp-kpi-card__value {
@@ -85,7 +85,7 @@
 
 .emp-kpi-card__sub {
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   line-height: 1.2;
 }
 
@@ -98,7 +98,7 @@
 
 .emp-unemployed-label {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .emp-unemployed-value {
@@ -121,7 +121,7 @@
   align-items: center;
   justify-content: center;
   height: 100%;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   font-size: 1rem;
 }
 
@@ -141,7 +141,7 @@
 .emp-skill-row__label {
   width: 36px;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-weight: 600;
   flex-shrink: 0;
   text-align: end;
@@ -190,7 +190,7 @@
 .emp-skill-row__nums {
   width: 60px;
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   text-align: end;
   flex-shrink: 0;
 }
@@ -252,7 +252,7 @@
 }
 
 .emp-industry-table__name {
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-weight: 500;
   font-size: 1rem;
   white-space: nowrap;
@@ -263,13 +263,13 @@
 }
 
 .emp-industry-table__quota {
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   font-size: 1rem;
 }
 
 .emp-industry-table__td--num {
   text-align: end;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   white-space: nowrap;
 }
 
@@ -304,7 +304,7 @@
 
 .emp-industry-table__empty {
   text-align: center;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   padding: 20px;
   font-size: 1rem;
 }
@@ -315,10 +315,10 @@
   display: grid;
   place-items: center;
   height: 200px;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 1rem;
 }
 
 .stats-tab-error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }

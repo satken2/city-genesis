@@ -32,7 +32,7 @@
 .debug-spawn-tab__loading,
 .debug-spawn-tab__error {
   padding: 16px;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 1rem;
 }
 
@@ -125,7 +125,7 @@
 .debug-spawn-card__no-data {
   padding: 24px 0;
   text-align: center;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   font-size: 1rem;
 }
 
@@ -138,7 +138,7 @@
 .debug-spawn-control__label {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   white-space: nowrap;
 }
 
@@ -156,7 +156,7 @@
 }
 
 .debug-spawn-control__select:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
@@ -177,7 +177,7 @@
   width: 100%;
   border-collapse: collapse;
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 .debug-spawn-table th {
@@ -214,12 +214,12 @@
 
 /* Highlight rows with positive scores (= viable construction) or recorded Spawns. */
 .debug-spawn-table__row--positive td {
-  color: var(--flat-good);
+  color: var(--ui-good);
 }
 
 /* Values exceeding an entry gate threshold (e.g. estimated initial capital > credit concentration limit) */
 .debug-spawn-table__num--over {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 /* The Variant row shown in the chart, drawn as a selected key. Its text color overrides the state colors above. */
@@ -237,7 +237,7 @@
   flex-wrap: wrap;
   gap: 4px 12px;
   font-size: 0.93rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /* Unit keeping each "label: value" pair together without a line break */
@@ -246,6 +246,6 @@
 }
 
 .debug-spawn-note__value {
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   font-variant-numeric: tabular-nums;
 }

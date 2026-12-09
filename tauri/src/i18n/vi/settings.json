@@ -30,7 +30,14 @@
       "label": "Kiểu cửa sổ",
       "description": "Giao diện của các cửa sổ",
       "console": "Kiểu 1",
-      "signage": "Kiểu 2"
+      "signage": "Kiểu 2",
+      "capsule": "Kiểu 3"
+    },
+    "uiColorMode": {
+      "label": "Chế độ màu cửa sổ",
+      "description": "Độ sáng của nền cửa sổ",
+      "dark": "Tối",
+      "light": "Sáng"
     },
     "monitor": {
       "label": "Màn hình hiển thị",

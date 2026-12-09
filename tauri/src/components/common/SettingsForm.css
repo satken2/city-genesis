@@ -75,13 +75,13 @@
 .settings-row-name {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .settings-row-desc {
   font-size: 0.9rem;
   line-height: 1.5;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 /* Align controls to the right. Narrow rows wrap them onto a lower line. */
@@ -99,7 +99,7 @@
   padding: 2px 6px;
   border-radius: var(--ui-well-radius);
   background-color: var(--ui-well-bg);
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -109,7 +109,7 @@
 
 /* Unavailable setting. Keep the name readable; dim only controls and prevent clicks. */
 .settings-row--disabled .settings-row-name {
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .settings-row--disabled .settings-row-control {
@@ -146,7 +146,7 @@
   min-width: 56px;
   padding: 7px 14px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background-color: var(--ui-key-bg);
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);
@@ -211,7 +211,7 @@
 }
 
 .settings-number:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
@@ -224,7 +224,7 @@
 
 .settings-unit {
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 /* Wrap dropdowns in a relatively positioned container for overlaying the triangle. */
@@ -251,14 +251,14 @@
 }
 
 .settings-select:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
 /* The expanded list is browser-rendered; match only essential colors. */
 .settings-select option {
   background-color: var(--ui-pop-bg);
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .settings-select-wrap::after {
@@ -269,8 +269,8 @@
   width: 6px;
   height: 6px;
   margin-top: -5px;
-  border-right: 2px solid var(--flat-accent);
-  border-bottom: 2px solid var(--flat-accent);
+  border-right: 2px solid var(--ui-accent);
+  border-bottom: 2px solid var(--ui-accent);
   transform: rotate(45deg);
   pointer-events: none;
 }
@@ -278,7 +278,7 @@
 .settings-btn {
   padding: 8px 16px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background-color: var(--ui-key-bg);
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);
@@ -301,6 +301,6 @@
 
 /* Make left/right chevrons one shade brighter than the label to emphasize direction. */
 .settings-btn-chevron {
-  color: var(--flat-accent);
+  color: var(--ui-accent);
   font-weight: 700;
 }

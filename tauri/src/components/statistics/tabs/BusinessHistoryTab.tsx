@@ -173,7 +173,7 @@ export function BusinessHistoryTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                     </td>
                     <td
                       className="business-history-table__cell--num"
-                      style={{ color: item.reserves < 0 ? "var(--flat-danger)" : undefined }}
+                      style={{ color: item.reserves < 0 ? "var(--ui-danger)" : undefined }}
                     >
                       {formatCompactAmount(item.reserves, locale, true)}
                     </td>

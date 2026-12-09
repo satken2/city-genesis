@@ -30,7 +30,14 @@
       "label": "Стиль вікон",
       "description": "Зовнішній вигляд вікон",
       "console": "Стиль 1",
-      "signage": "Стиль 2"
+      "signage": "Стиль 2",
+      "capsule": "Стиль 3"
+    },
+    "uiColorMode": {
+      "label": "Колірний режим вікон",
+      "description": "Яскравість тла вікон",
+      "dark": "Темний",
+      "light": "Світлий"
     },
     "monitor": {
       "label": "Дисплей",

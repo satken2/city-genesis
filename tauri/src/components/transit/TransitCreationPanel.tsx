@@ -443,7 +443,7 @@ export function TransitCreationPanel({
 
       {error && (
         <div className="bc-section">
-          <div className="bc-description-text" style={{ color: "var(--flat-danger)" }}>{error}</div>
+          <div className="bc-description-text" style={{ color: "var(--ui-danger)" }}>{error}</div>
         </div>
       )}
 

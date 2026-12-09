@@ -72,8 +72,8 @@ const KM_EPS = 0.0005;
 const CROSSING_GRAY = "#9aa6b2";
 const INTERCHANGE_FILL = "#22c55e";
 const STOP_STROKE = "#2e86de";
-const CAP_COLOR = "#e2e8f0";
-const STRUCTURE_EDGE = "#cbd5e1";
+const CAP_COLOR = "var(--ui-text)";
+const STRUCTURE_EDGE = "var(--ui-text-label)";
 
 type LabelLine = {
   text: string;
@@ -155,7 +155,7 @@ function crossingLabel(c: RoadCrossing, t: TFunction): LabelLine {
   }
   return {
     text,
-    color: "#b8c4d0",
+    color: "var(--ui-text-body)",
     glyph: "crossing",
     glyphColor: CROSSING_GRAY,
     onClick: () => openWindow("path_detail", c.path_id),
@@ -229,7 +229,7 @@ export function RoadStripMap({ road }: RoadStripMapProps) {
         text: g.meters != null
           ? t("road.strip.gap", { m: formatInt(g.meters, locale) })
           : t("road.strip.gapUnknown"),
-        color: "#8a9bb0",
+        color: "var(--ui-text-muted)",
         glyph: "none",
         italic: true,
       });
@@ -257,7 +257,7 @@ export function RoadStripMap({ road }: RoadStripMapProps) {
       if (s.name !== "" || s.structure != null) {
         mid.lines.push({
           text: s.name !== "" ? s.name : t(s.structure === "tunnel" ? "road.strip.tunnel" : "road.strip.bridge"),
-          color: "#c9d6e3",
+          color: "var(--ui-text-body)",
           glyph: s.structure ?? "none",
           italic: true,
           onClick: () => openWindow("path_detail", s.path_id),
@@ -289,7 +289,7 @@ export function RoadStripMap({ road }: RoadStripMapProps) {
       const name = s.name !== "" ? s.name : t("road.pathWithId", { id: s.path_id });
       keyAt(attachKmOf(s)).lines.push({
         text: [t("road.strip.branch", { name }), trafficText(s, t, locale)].filter((p) => p !== "").join(" · "),
-        color: "#c9d6e3",
+        color: "var(--ui-text-body)",
         glyph: "none",
         onClick: () => openWindow("path_detail", s.path_id),
         title: t("road.strip.openPath"),
@@ -308,7 +308,7 @@ export function RoadStripMap({ road }: RoadStripMapProps) {
         if (isOrigin || isTerminus) {
           k.lines.unshift({
             text: t(isOrigin ? "road.strip.origin" : "road.strip.terminus"),
-            color: "#e2e8f0",
+            color: "var(--ui-text)",
             glyph: "none",
             bold: true,
           });
@@ -326,7 +326,7 @@ export function RoadStripMap({ road }: RoadStripMapProps) {
         // Match map, 3D, and intersection-detail display names (actual names, or abbreviation + ID if unnamed).
         k.lines.push({
           text: interchangeDisplayName({ interchange_id: ev.interchange_id, name: ev.name, kind: ev.interchange_kind }, t),
-          color: "#bbf7d0",
+          color: "var(--ui-good)",
           glyph: "interchange",
           bold: true,
         });
@@ -335,7 +335,7 @@ export function RoadStripMap({ road }: RoadStripMapProps) {
         const lineId = ev.line_agent_id;
         k.lines.push({
           text: ev.name && ev.name !== "" ? ev.name : t("road.strip.stopUnnamed"),
-          color: "#bfdbfe",
+          color: "var(--ui-accent)",
           glyph: "stop",
           onClick: lineId > 0 ? () => openWindow("transit_detail", lineId) : undefined,
           title: lineId > 0 ? t("road.strip.openLine") : undefined,
@@ -490,7 +490,7 @@ export function RoadStripMap({ road }: RoadStripMapProps) {
           {s.direction !== "both" ? (s.direction === "down" ? "▼ " : "▲ ") : ""}
           {trafficText(s, t, locale)}
         </text>
-        <rect x={trafficX} y={midY + 1} width={barMax} height={5} rx={2} fill="rgba(255,255,255,0.06)" />
+        <rect x={trafficX} y={midY + 1} width={barMax} height={5} rx={2} fill="var(--ui-meter-bg)" />
         {len > 0 && <rect x={trafficX} y={midY + 1} width={len} height={5} rx={2} fill={segmentColor(s)} />}
       </g>
     );
@@ -514,7 +514,7 @@ export function RoadStripMap({ road }: RoadStripMapProps) {
           strokeWidth={Math.min(6, laneWidth(s.lanes))}
           strokeDasharray={s.status !== STATUS_ACTIVE ? "4 3" : undefined}
         />
-        <rect x={trafficX} y={y - 2} width={barMax} height={4} rx={2} fill="rgba(255,255,255,0.06)" />
+        <rect x={trafficX} y={y - 2} width={barMax} height={4} rx={2} fill="var(--ui-meter-bg)" />
         {len > 0 && <rect x={trafficX} y={y - 2} width={len} height={4} rx={2} fill={color} />}
       </>
     );
@@ -572,7 +572,7 @@ export function RoadStripMap({ road }: RoadStripMapProps) {
             x2={LINE_X}
             y1={layout.yOf(g.fromKm)}
             y2={layout.yOf(g.toKm)}
-            stroke="#64748b"
+            stroke="var(--ui-text-muted)"
             strokeWidth={2}
             strokeDasharray="2 5"
             strokeLinecap="round"

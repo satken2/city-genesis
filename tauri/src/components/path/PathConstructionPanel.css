@@ -23,7 +23,7 @@
 .pc-section-title {
   font-size: 1.18rem;
   font-weight: 600;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 8px;
@@ -32,7 +32,7 @@
 .pc-category-description {
   margin: 0 0 8px;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   line-height: 1.5;
 }
 
@@ -62,7 +62,7 @@
 }
 
 .pc-variant-tabs .flat-tabs .flat-tab:focus-visible {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
@@ -80,7 +80,7 @@
   margin: 0 0 0.75rem;
   font-size: 1.11rem;
   font-weight: 600;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 /* ---- Select boxes ---- */
@@ -99,7 +99,7 @@
 }
 
 .pc-select:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
@@ -111,7 +111,7 @@
 
 .pc-select option {
   background: var(--ui-pop-bg);
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 /* ---- Description (icon and frame) ---- */
@@ -141,13 +141,13 @@
 .pc-description-name {
   font-size: 1.11rem;
   font-weight: 600;
-  color: var(--flat-text);
+  color: var(--ui-text);
   margin-bottom: 4px;
 }
 
 .pc-description-text {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   line-height: 1.5;
 }
 
@@ -170,13 +170,13 @@
   width: 14px;
   height: 14px;
   flex-shrink: 0;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .pc-spec-value {
   font-family: "Consolas", "Menlo", monospace;
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 /* ---- Preview section ---- */
@@ -199,7 +199,7 @@
 
 .pc-no-nodes-message {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   text-align: center;
   padding: 8px;
 }
@@ -214,7 +214,7 @@
 
 .pc-settings-label {
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   min-width: max-content;
 }
 
@@ -226,7 +226,7 @@
 
 .pc-stepper-unit {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /* ---- Action buttons ---- */
@@ -239,7 +239,7 @@
   bottom: 0;
   margin-top: auto;
   padding: 10px 12px;
-  background: var(--ui-window-bg);
+  background: var(--ui-window-fill);
   z-index: 2;
 }
 
@@ -252,7 +252,7 @@
   margin-bottom: 8px;
   font-size: 1rem;
   line-height: 1.5;
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 .pc-validation-message p {
@@ -269,7 +269,7 @@
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   cursor: pointer;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   box-shadow: var(--ui-key-edge);
   text-align: center;
   transition: background 0.15s ease;
@@ -296,7 +296,7 @@
 
 /* ---- Loading / empty ---- */
 .pc-muted {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 1rem;
   text-align: center;
   padding: 8px;
@@ -314,7 +314,7 @@
   height: 36px;
   padding: 4px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   box-shadow: var(--ui-key-edge);
   cursor: pointer;
@@ -346,7 +346,7 @@
   width: 72px;
   height: 36px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   box-shadow: var(--ui-key-edge);
   cursor: pointer;
@@ -366,7 +366,7 @@
   width: 32px;
   height: 28px;
   border-radius: var(--ui-well-radius);
-  background: var(--flat-text-label);
+  background: var(--ui-text-label);
   display: grid;
   place-items: center;
   transition: left 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -392,7 +392,7 @@
 .pc-platform-side-btn {
   padding: 6px 12px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);
@@ -435,7 +435,7 @@
 .pc-spacing-btn {
   padding: 6px 12px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);
@@ -457,7 +457,7 @@
   min-width: 52px;
   text-align: center;
   font-size: 1rem;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 /* ---- Direction arrow row ---- */
@@ -470,7 +470,7 @@
 /* ---- Dev mock section ---- */
 .pc-dev-note {
   font-size: 0.76rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   margin-top: 4px;
 }
 
@@ -517,11 +517,11 @@
   gap: 6px;
   margin-bottom: 8px;
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 .pc-lot-split input {
-  accent-color: var(--flat-accent);
+  accent-color: var(--ui-accent);
 }
 
 .pc-lot-side + .pc-lot-side {

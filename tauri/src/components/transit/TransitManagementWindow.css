@@ -17,7 +17,7 @@
   gap: 14px;
   height: 100%;
   min-height: 0;
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-size: 1rem;
   overflow: hidden;
 }
@@ -28,11 +28,11 @@
   place-items: center;
   height: 100%;
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .transit-window__error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 /* ---- Left sidebar: create-line button and type tabs ---- */
@@ -55,7 +55,7 @@
   flex-shrink: 0;
   padding: 8px 12px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-on-bg);
   color: var(--ui-key-on-fg);
   font-size: 1rem;
@@ -109,7 +109,7 @@
 
 .transit-tab:hover {
   background: var(--ui-tab-hover);
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .transit-tab--active,
@@ -180,7 +180,7 @@
   display: grid;
   place-items: center;
   height: 100%;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 /* Use border-collapse: separate because collapsed borders do not travel with the sticky header. */
@@ -241,15 +241,15 @@
 }
 
 .transit-table__sub {
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .transit-table__balance--positive {
-  color: var(--flat-good);
+  color: var(--ui-good);
 }
 
 .transit-table__balance--negative {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 .transit-table__meter {
@@ -314,6 +314,6 @@
 }
 
 .transit-badge--suspended {
-  --status-color: var(--flat-warn);
+  --status-color: var(--ui-warn);
   --status-text: #1a1a1a;
 }

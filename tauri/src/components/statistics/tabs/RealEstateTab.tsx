@@ -216,14 +216,14 @@ export function RealEstateTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                     data={currentScope.history}
                     margin={CHART_MARGIN}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" horizontal={true} vertical={false} />
-                    <XAxis dataKey="epoch" stroke="var(--flat-text-label)" fontSize="0.83rem" />
-                    <YAxis width={remPx(5.56)} stroke="var(--flat-text-label)" fontSize="0.83rem" tickFormatter={money} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" horizontal={true} vertical={false} />
+                    <XAxis dataKey="epoch" stroke="var(--ui-text-label)" fontSize="0.83rem" />
+                    <YAxis width={remPx(5.56)} stroke="var(--ui-text-label)" fontSize="0.83rem" tickFormatter={money} />
                     <Tooltip
                       formatter={(value) => money(Number(value))}
                       contentStyle={{ background: "var(--ui-pop-bg)", border: "none", borderRadius: "var(--ui-well-radius)", boxShadow: "var(--ui-pop-edge)" }}
                       itemStyle={{ fontSize: "0.93rem" }}
-                      labelStyle={{ fontSize: "0.93rem", fontWeight: "bold", color: "var(--flat-text-label)" }}
+                      labelStyle={{ fontSize: "0.93rem", fontWeight: "bold", color: "var(--ui-text-label)" }}
                     />
                     <Line
                       type="monotone"
@@ -253,14 +253,14 @@ export function RealEstateTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                     data={currentScope.history}
                     margin={CHART_MARGIN}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" horizontal={true} vertical={false} />
-                    <XAxis dataKey="epoch" stroke="var(--flat-text-label)" fontSize="0.83rem" />
-                    <YAxis width={remPx(5.56)} stroke="var(--flat-text-label)" fontSize="0.83rem" tickFormatter={money} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" horizontal={true} vertical={false} />
+                    <XAxis dataKey="epoch" stroke="var(--ui-text-label)" fontSize="0.83rem" />
+                    <YAxis width={remPx(5.56)} stroke="var(--ui-text-label)" fontSize="0.83rem" tickFormatter={money} />
                     <Tooltip
                       formatter={(value) => money(Number(value))}
                       contentStyle={{ background: "var(--ui-pop-bg)", border: "none", borderRadius: "var(--ui-well-radius)", boxShadow: "var(--ui-pop-edge)" }}
                       itemStyle={{ fontSize: "0.93rem" }}
-                      labelStyle={{ fontSize: "0.93rem", fontWeight: "bold", color: "var(--flat-text-label)" }}
+                      labelStyle={{ fontSize: "0.93rem", fontWeight: "bold", color: "var(--ui-text-label)" }}
                     />
                     <Line
                       type="monotone"

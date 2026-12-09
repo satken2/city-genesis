@@ -46,14 +46,14 @@
   margin-inline-start: 5px;
   vertical-align: middle;
   border-radius: 50%;
-  background: var(--flat-warn);
+  background: var(--ui-warn);
 }
 
 /* Units beside values. */
 .transit-detail__unit {
   margin-inline-start: 4px;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /* ---- Meter row (shared meter and percentage) ---- */
@@ -72,7 +72,7 @@
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
   text-align: end;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 /* ---- Operating result tiles (two columns) ---- */
@@ -96,7 +96,7 @@
 .transit-detail__tile-label {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -106,17 +106,17 @@
   font-size: 1.36rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--flat-text);
+  color: var(--ui-text);
   white-space: nowrap;
 }
 
 /* Balance sign. The value color indicates good/bad. */
 .transit-detail__tile--positive .transit-detail__tile-value {
-  color: var(--flat-good);
+  color: var(--ui-good);
 }
 
 .transit-detail__tile--negative .transit-detail__tile-value {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 /* ---- Settings tab ---- */
@@ -141,7 +141,7 @@
   gap: 8px;
   font-size: 1.03rem;
   font-weight: 700;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 /* Badge indicating estimates use unsaved values (same yellow as the unsaved dot). */
@@ -182,14 +182,14 @@
 
 .transit-detail__dirty {
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .transit-detail__dirty--on {
-  color: var(--flat-warn);
+  color: var(--ui-warn);
 }
 
 .transit-detail__dirty--on::before {
@@ -199,7 +199,7 @@
   height: 6px;
   margin-inline-end: 6px;
   border-radius: 50%;
-  background: var(--flat-warn);
+  background: var(--ui-warn);
   vertical-align: middle;
 }
 
@@ -212,7 +212,7 @@
 .transit-detail__error {
   margin: 0;
   font-size: 1rem;
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 /* ---- Small buttons (smaller than App.css defaults) ---- */
@@ -262,7 +262,7 @@
 
 .transit-detail__btn--danger {
   background: var(--ui-key-bg);
-  color: var(--flat-danger);
+  color: var(--ui-danger);
   box-shadow: var(--ui-key-edge);
 }
 .transit-detail__btn--danger:not(:disabled):hover {
@@ -309,11 +309,11 @@
 .transit-detail__danger-title {
   font-size: 1.08rem;
   font-weight: 700;
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 .transit-detail__danger-desc {
   font-size: 0.94rem;
   line-height: 1.4;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }

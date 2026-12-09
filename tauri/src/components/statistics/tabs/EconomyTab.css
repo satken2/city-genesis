@@ -32,11 +32,11 @@
   display: grid;
   place-items: center;
   height: 200px;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .econ-tab__error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 /* ========== Table layout ========== */
@@ -78,7 +78,7 @@
 .econ-table__cell {
   padding: 8px 12px;
   vertical-align: middle;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   border-bottom: var(--ui-rule);
   background: var(--ui-field-bg);
   background-clip: padding-box;
@@ -87,12 +87,12 @@
 
 .econ-table__cell--product {
   font-weight: 600;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .econ-table__id {
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .econ-table__cell--price {
@@ -126,8 +126,8 @@
   position: relative;
   z-index: 2;
   font-weight: 600;
-  color: var(--flat-text); /* White text */
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); /* Improve readability where bars overlap. */
+  color: var(--ui-text);
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--ui-window-bg) 80%, transparent); /* Improve readability where bars overlap. */
 }
 
 /* ========== Bar colors by column ========== */

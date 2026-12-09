@@ -53,7 +53,7 @@ type TourismStats = {
 
 const CHART_MARGIN = { top: 12, right: 16, left: -10, bottom: 0 };
 const Y_AXIS_WIDTH_REM = 4.44; // Y-axis width (rem). Convert to px with useRemPx when rendering.
-const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--flat-text-label)" };
+const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--ui-text-label)" };
 const TOOLTIP_STYLE = {
   background: "var(--ui-pop-bg)",
   border: "none",
@@ -106,13 +106,13 @@ export function TourismTab({ apiBaseUrl }: { apiBaseUrl: string }) {
       {hasHistory ? (
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={history} margin={CHART_MARGIN}>
-            <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
-            <XAxis dataKey="epoch" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "var(--flat-raised-hover)" }} />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" />
+            <XAxis dataKey="epoch" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "var(--ui-line)" }} />
             <YAxis
               width={remPx(Y_AXIS_WIDTH_REM)}
               tick={AXIS_TICK}
               tickLine={false}
-              axisLine={{ stroke: "var(--flat-raised-hover)" }}
+              axisLine={{ stroke: "var(--ui-line)" }}
               allowDecimals={false}
               tickFormatter={valueFormatter}
               {...yAxis}

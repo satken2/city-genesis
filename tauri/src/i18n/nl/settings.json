@@ -30,7 +30,14 @@
       "label": "Vensterstijl",
       "description": "Uiterlijk van de vensters",
       "console": "Stijl 1",
-      "signage": "Stijl 2"
+      "signage": "Stijl 2",
+      "capsule": "Stijl 3"
+    },
+    "uiColorMode": {
+      "label": "Kleurmodus van vensters",
+      "description": "Helderheid van de vensterachtergrond",
+      "dark": "Donker",
+      "light": "Licht"
     },
     "monitor": {
       "label": "Beeldscherm",

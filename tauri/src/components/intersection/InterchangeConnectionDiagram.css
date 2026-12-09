@@ -19,7 +19,7 @@
 }
 
 .ic-conn__head {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-weight: 600;
   font-size: 1.03rem;
 }
@@ -66,12 +66,12 @@
 }
 
 .ic-conn__road-name {
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-size: 1rem;
 }
 
 .ic-conn__road-side {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 1rem;
   min-height: 1.2em;
 }

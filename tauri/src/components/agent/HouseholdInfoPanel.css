@@ -31,7 +31,7 @@
 }
 
 .household-members-label {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-weight: 600;
   font-size: 1rem;
 }

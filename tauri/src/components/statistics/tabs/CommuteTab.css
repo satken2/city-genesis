@@ -11,7 +11,7 @@
   height: 100%;
   box-sizing: border-box;
   overflow: hidden;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 /* Shared title */
@@ -70,7 +70,7 @@
 }
 
 .commute-distribution__scope:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
@@ -101,7 +101,7 @@
   align-items: baseline;
   gap: 6px;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .commute-car__metric b {
@@ -114,14 +114,14 @@
 /* The desired rate supplements ownership, so use color and size to establish their hierarchy. */
 .commute-car__metric--sub b {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .commute-car__note {
   margin: 0 0 8px;
   font-size: 0.93rem;
   line-height: 1.4;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .commute-car__map {
@@ -144,7 +144,7 @@
   background: var(--ui-plate-bg);
   box-shadow: var(--ui-plate-edge);
   font-size: 0.93rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
@@ -162,7 +162,7 @@
   background: var(--ui-plate-bg);
   box-shadow: var(--ui-plate-edge);
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   text-align: center;
   pointer-events: none;
 }
@@ -199,7 +199,7 @@
   width: 100%;
   height: 100%;
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   text-align: center;
 }
 
@@ -212,14 +212,14 @@
   box-shadow: var(--ui-pop-edge);
   padding: 8px 12px;
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   pointer-events: none;
 }
 
 /* Bar chart tooltip */
 .commute-tooltip__time {
   font-weight: 700;
-  color: var(--flat-text);
+  color: var(--ui-text);
   margin-bottom: 6px;
   border-bottom: var(--ui-rule);
   padding-bottom: 4px;
@@ -239,19 +239,19 @@
 
 .commute-tooltip__total {
   font-weight: bold;
-  color: var(--flat-text);
+  color: var(--ui-text);
   margin-top: 2px;
 }
 
 /* Sankey tooltip */
 .commute-tooltip__route {
   font-weight: bold;
-  color: var(--flat-text);
+  color: var(--ui-text);
   margin-bottom: 4px;
 }
 
 .commute-tooltip__val {
-  color: var(--flat-good);
+  color: var(--ui-good);
 }
 
 /* --------------------------------------------------------------------------
@@ -263,9 +263,9 @@
   place-items: center;
   height: 200px;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .commute-tab__error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }

@@ -13,12 +13,12 @@
 
 .appearance-slider-label {
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   white-space: nowrap;
 }
 
 .appearance-slider {
   flex: 1;
   cursor: pointer;
-  accent-color: var(--flat-accent);
+  accent-color: var(--ui-accent);
 }

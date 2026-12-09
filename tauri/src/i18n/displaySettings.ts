@@ -1,10 +1,25 @@
 import { listen } from "@tauri-apps/api/event";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import { DEFAULT_LANGUAGE, isSupportedLanguage } from "../utils/locale";
 import { setCurrencyUnit } from "../utils/money";
 import { loadAppSettings, type AppSettings } from "../utils/settings";
 import i18n, { initializeTranslations } from "./index";
 
-/** 初回描画の前に言語・通貨単位・UI テーマを復元し、WebView の存続中は設定の更新を受け取る。 */
+/**
+ * 明暗の設定に従わず、常にダークで描く画面のラベル。3D の上に常駐する HUD・トップメニューなどは
+ * テーマに従わない部分の地が暗いので、共通部品(メーターなど)だけが明るくならないようにする。
+ */
+const DARK_ONLY_WINDOW_LABELS = new Set([
+  "icon-panel", "cockpit", "system-tray", "display-tray", "citizen-voice", "epoch-result-card", "opening-caption", "topmenu",
+  "hintbar", "tutorial",
+]);
+
+function applyUiTheme(settings: AppSettings) {
+  document.documentElement.dataset.uiTheme = settings.ui_theme;
+  document.documentElement.dataset.uiMode = DARK_ONLY_WINDOW_LABELS.has(getCurrentWindow().label) ? "dark" : settings.ui_color_mode;
+}
+
+/** 初回描画の前に言語・通貨単位・UI テーマと明暗を復元し、WebView の存続中は設定の更新を受け取る。 */
 export async function initializeDisplaySettings(): Promise<void> {
   let latestSettings: AppSettings | undefined;
   let initialized = false;
@@ -12,7 +27,7 @@ export async function initializeDisplaySettings(): Promise<void> {
 
   async function apply(settings: AppSettings) {
     setCurrencyUnit(settings.currency_unit);
-    document.documentElement.dataset.uiTheme = settings.ui_theme;
+    applyUiTheme(settings);
     if (isSupportedLanguage(settings.language) && settings.language !== requestedLanguage) {
       requestedLanguage = settings.language;
       await i18n.changeLanguage(requestedLanguage);
@@ -27,7 +42,7 @@ export async function initializeDisplaySettings(): Promise<void> {
   const savedSettings = await loadAppSettings().catch(console.error);
   let settings = latestSettings ?? savedSettings;
   setCurrencyUnit(settings?.currency_unit);
-  if (settings) document.documentElement.dataset.uiTheme = settings.ui_theme;
+  if (settings) applyUiTheme(settings);
   const language = settings?.language;
   if (isSupportedLanguage(language)) requestedLanguage = language;
   await initializeTranslations(requestedLanguage);

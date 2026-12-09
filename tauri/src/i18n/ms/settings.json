@@ -30,7 +30,14 @@
       "label": "Gaya tetingkap",
       "description": "Rupa tetingkap",
       "console": "Gaya 1",
-      "signage": "Gaya 2"
+      "signage": "Gaya 2",
+      "capsule": "Gaya 3"
+    },
+    "uiColorMode": {
+      "label": "Mod warna tetingkap",
+      "description": "Kecerahan latar tetingkap",
+      "dark": "Gelap",
+      "light": "Cerah"
     },
     "monitor": {
       "label": "Paparan",

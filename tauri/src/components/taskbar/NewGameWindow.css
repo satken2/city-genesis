@@ -17,7 +17,7 @@
  */
 
 .new-game {
-  --new-game-scrim: color-mix(in srgb, var(--flat-sunken) 94%, transparent);
+  --new-game-scrim: color-mix(in srgb, var(--ui-well-bg) 94%, transparent);
   --new-game-footer-height: 5.4rem;
   position: relative; /* Anchor for the settings confirmation overlay */
   display: flex;
@@ -34,7 +34,7 @@
   left: 0;
   z-index: 5;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--flat-accent) 50%, transparent);
+  background: linear-gradient(90deg, transparent, var(--ui-accent) 50%, transparent);
   pointer-events: none;
 }
 
@@ -62,7 +62,7 @@
 .new-game-overline {
   font-size: 1.08rem;
   font-weight: 600;
-  color: var(--flat-accent);
+  color: var(--ui-accent);
 }
 
 /*
@@ -82,7 +82,7 @@
   font-size: 2rem;
   font-weight: 700;
   line-height: 1.2;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   background: transparent;
   box-shadow: none;
   transition: color 0.15s ease;
@@ -95,22 +95,22 @@
   inset-inline-start: 0;
   width: 2.6rem;
   height: 3px;
-  background: var(--flat-accent);
+  background: var(--ui-accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.2s ease;
 }
 
 .new-game-hero .flat-tabs .flat-tab:hover:not(:disabled) {
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   background: transparent;
 }
 
 .new-game-hero .flat-tabs .flat-tab[aria-selected="true"] {
-  color: var(--flat-text);
+  color: var(--ui-text);
   background: transparent;
   box-shadow: none;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 2px 12px color-mix(in srgb, var(--ui-well-bg) 50%, transparent);
 }
 
 .new-game-hero .flat-tabs .flat-tab[aria-selected="true"]::after {
@@ -118,7 +118,7 @@
 }
 
 .new-game-hero .flat-tabs .flat-tab:disabled {
-  color: color-mix(in srgb, var(--flat-text-muted) 75%, transparent);
+  color: color-mix(in srgb, var(--ui-text-muted) 75%, transparent);
   background: transparent;
 }
 
@@ -146,8 +146,8 @@
   padding-inline: 9px 0;
   font-size: 1.2rem;
   font-weight: 600;
-  color: var(--flat-text);
-  border-inline-start: 3px solid var(--flat-accent);
+  color: var(--ui-text);
+  border-inline-start: 3px solid var(--ui-accent);
 }
 
 .new-game-section-toggle {
@@ -165,7 +165,7 @@
 }
 
 .new-game-section-toggle:focus-visible {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: 3px;
 }
 
@@ -185,8 +185,8 @@
 .new-game-empty {
   padding: 18px 12px;
   font-size: 1rem;
-  color: var(--flat-text-muted);
-  background: color-mix(in srgb, var(--flat-surface) 45%, transparent);
+  color: var(--ui-text-muted);
+  background: color-mix(in srgb, var(--ui-plate-bg) 45%, transparent);
 }
 
 .new-game-tiles {
@@ -215,7 +215,7 @@
   font: inherit;
   color: inherit;
   text-align: start;
-  background: var(--flat-sunken);
+  background: var(--ui-well-bg);
   border: none;
   border-radius: 0;
   box-shadow: none;
@@ -225,7 +225,7 @@
 }
 
 .new-game-tile:focus-visible {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: 2px;
 }
 
@@ -259,12 +259,12 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(to top, var(--new-game-scrim) 0%, color-mix(in srgb, var(--flat-sunken) 55%, transparent) 38%, transparent 68%);
+  background: linear-gradient(to top, var(--new-game-scrim) 0%, color-mix(in srgb, var(--ui-well-bg) 55%, transparent) 38%, transparent 68%);
   transition: background 0.2s ease;
 }
 
 .new-game-tile.selected::before {
-  background: linear-gradient(to top, color-mix(in srgb, var(--flat-selected) 92%, transparent) 0%, color-mix(in srgb, var(--flat-selected) 45%, transparent) 38%, transparent 70%);
+  background: linear-gradient(to top, color-mix(in srgb, var(--ui-key-on-bg) 92%, transparent) 0%, color-mix(in srgb, var(--ui-key-on-bg) 45%, transparent) 38%, transparent 70%);
 }
 
 /* Bottom accent line grows slightly from the left on hover, then fills the width when selected. */
@@ -276,7 +276,7 @@
   left: 0;
   z-index: 3;
   height: 3px;
-  background: var(--flat-accent);
+  background: var(--ui-accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.24s ease;
@@ -301,8 +301,8 @@
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.3;
-  color: var(--flat-text);
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+  color: var(--ui-text);
+  text-shadow: 0 1px 6px color-mix(in srgb, var(--ui-well-bg) 75%, transparent);
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
@@ -337,18 +337,18 @@
 .new-game-detail-image--scenario,
 .new-game-tile-image--tutorial,
 .new-game-detail-image--tutorial {
-  --new-game-blueprint: var(--flat-selected);
-  background-color: var(--flat-sunken);
+  --new-game-blueprint: var(--ui-key-on-bg);
+  background-color: var(--ui-well-bg);
   background-image:
-    linear-gradient(color-mix(in srgb, var(--flat-accent) 13%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--flat-accent) 13%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--ui-accent) 13%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--ui-accent) 13%, transparent) 1px, transparent 1px),
     radial-gradient(circle at 28% 22%, color-mix(in srgb, var(--new-game-blueprint) 60%, transparent), transparent 72%);
   background-size: 18px 18px, 18px 18px, 100% 100%;
 }
 
 .new-game-tile-image--tutorial,
 .new-game-detail-image--tutorial {
-  --new-game-blueprint: color-mix(in srgb, var(--flat-good) 45%, var(--flat-sunken));
+  --new-game-blueprint: color-mix(in srgb, var(--ui-good) 45%, var(--ui-well-bg));
 }
 
 /*
@@ -380,7 +380,7 @@
   flex: 0 0 auto;
   width: clamp(380px, 36%, 540px);
   min-height: 0;
-  background: color-mix(in srgb, var(--flat-sunken) 70%, transparent);
+  background: color-mix(in srgb, var(--ui-well-bg) 70%, transparent);
   box-shadow: inset calc(1px * var(--inline-sign)) 0 0 rgba(255, 255, 255, 0.06);
 }
 
@@ -425,9 +425,9 @@
   font-size: 0.9rem;
   font-weight: 700;
   line-height: 1.4;
-  color: var(--flat-sunken);
+  color: var(--ui-well-bg);
   white-space: nowrap;
-  background: var(--flat-accent);
+  background: var(--ui-accent);
 }
 
 .new-game-detail-title {
@@ -435,8 +435,8 @@
   font-size: 2.1rem;
   font-weight: 700;
   line-height: 1.2;
-  color: var(--flat-text);
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+  color: var(--ui-text);
+  text-shadow: 0 2px 14px color-mix(in srgb, var(--ui-well-bg) 75%, transparent);
   overflow-wrap: anywhere;
 }
 
@@ -453,7 +453,7 @@
   margin: 0;
   font-size: 1rem;
   line-height: 1.75;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   white-space: pre-wrap;
 }
 
@@ -469,8 +469,8 @@
   padding-inline: 9px 0;
   font-size: 1.11rem;
   font-weight: 600;
-  color: var(--flat-text);
-  border-inline-start: 3px solid var(--flat-accent);
+  color: var(--ui-text);
+  border-inline-start: 3px solid var(--ui-accent);
 }
 
 /* Credits: one toggle line; the attribution text appears only when opened. */
@@ -480,7 +480,7 @@
   gap: 8px;
   width: fit-content;
   font-size: 0.93rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   list-style: none;
   cursor: pointer;
 }
@@ -490,11 +490,11 @@
 }
 
 .new-game-detail-credits summary:hover {
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 .new-game-detail-credits summary:focus-visible {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: 3px;
 }
 
@@ -515,7 +515,7 @@
   flex: 1 1 auto;
   padding: 24px 36px;
   text-align: center;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .new-game-detail-placeholder p {
@@ -566,23 +566,23 @@
   font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: #ffffff;
+  color: var(--ui-key-on-fg);
   text-align: start;
-  background: var(--flat-selected);
+  background: var(--ui-key-on-bg);
   border: none;
   border-radius: 0;
-  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--flat-accent);
+  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--ui-accent);
   cursor: pointer;
   transition: background 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
 
 .new-game-start:hover:not(:disabled) {
-  background: var(--flat-selected-hover);
-  box-shadow: inset calc(8px * var(--inline-sign)) 0 0 var(--flat-accent);
+  background: var(--ui-key-on-hover);
+  box-shadow: inset calc(8px * var(--inline-sign)) 0 0 var(--ui-accent);
 }
 
 .new-game-start:focus-visible {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: 2px;
 }
 
@@ -632,8 +632,8 @@
   max-width: 540px;
   max-height: 100%;
   padding: 22px 24px 18px;
-  background: var(--flat-surface);
-  box-shadow: inset 0 3px 0 var(--flat-accent), 0 16px 40px rgba(0, 0, 0, 0.6);
+  background: var(--ui-plate-bg);
+  box-shadow: inset 0 3px 0 var(--ui-accent), 0 16px 40px rgba(0, 0, 0, 0.6);
   animation: new-game-rise 0.16s ease-out;
 }
 
@@ -646,14 +646,14 @@
   font-size: 1.3rem;
   font-weight: 700;
   line-height: 1.35;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .new-game-confirm-title svg {
   flex-shrink: 0;
   width: 1.6rem;
   height: 1.6rem;
-  color: var(--flat-accent);
+  color: var(--ui-accent);
 }
 
 .new-game-confirm-warning {
@@ -662,9 +662,9 @@
   padding: 10px 12px;
   font-size: 1rem;
   line-height: 1.6;
-  color: var(--flat-warn);
-  background: var(--flat-warn-surface);
-  box-shadow: inset calc(3px * var(--inline-sign)) 0 0 var(--flat-warn);
+  color: var(--ui-warn);
+  background: var(--ui-warn-bg);
+  box-shadow: inset calc(3px * var(--inline-sign)) 0 0 var(--ui-warn);
 }
 
 .new-game-confirm-fields {
@@ -685,7 +685,7 @@
 .new-game-confirm-label {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /* Use dark recessed inputs/dropdowns, indicating focus with a solid bottom block. */
@@ -694,8 +694,8 @@
   padding: 10px 12px;
   font: inherit;
   font-size: 1rem;
-  color: var(--flat-text);
-  background: var(--flat-sunken);
+  color: var(--ui-text);
+  background: var(--ui-well-bg);
   border: none;
   border-radius: 0;
   outline: none;
@@ -703,13 +703,13 @@
 }
 
 .new-game-confirm-input::placeholder {
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .new-game-confirm-input:focus,
 .new-game-confirm-select:focus {
-  background: color-mix(in srgb, var(--flat-sunken) 70%, var(--flat-raised));
-  box-shadow: inset 0 -2px 0 var(--flat-accent);
+  background: color-mix(in srgb, var(--ui-well-bg) 70%, var(--ui-key-bg));
+  box-shadow: inset 0 -2px 0 var(--ui-accent);
 }
 
 .new-game-confirm-input:disabled,
@@ -731,7 +731,7 @@
 }
 
 .new-game-confirm-select:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--flat-sunken) 70%, var(--flat-raised));
+  background: color-mix(in srgb, var(--ui-well-bg) 70%, var(--ui-key-bg));
 }
 
 .new-game-confirm-select:disabled {
@@ -740,8 +740,8 @@
 
 /* The expanded list is browser-rendered; match only essential colors. */
 .new-game-confirm-select option {
-  color: var(--flat-text);
-  background: var(--flat-raised);
+  color: var(--ui-key-fg);
+  background: var(--ui-key-bg);
 }
 
 .new-game-confirm-select-wrap::after {
@@ -752,8 +752,8 @@
   width: 6px;
   height: 6px;
   margin-top: -5px;
-  border-right: 2px solid var(--flat-accent);
-  border-bottom: 2px solid var(--flat-accent);
+  border-right: 2px solid var(--ui-accent);
+  border-bottom: 2px solid var(--ui-accent);
   transform: rotate(45deg);
   pointer-events: none;
 }
@@ -770,9 +770,9 @@
   font: inherit;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   white-space: nowrap;
-  background: var(--flat-sunken);
+  background: var(--ui-well-bg);
   border: none;
   border-radius: 0;
   box-shadow: none;
@@ -781,15 +781,15 @@
 }
 
 .new-game-confirm-days-btn:hover:not(:disabled) {
-  color: var(--flat-text);
-  background: var(--flat-raised);
+  color: var(--ui-key-fg);
+  background: var(--ui-key-bg);
 }
 
 .new-game-confirm-days-btn.active,
 .new-game-confirm-days-btn.active:hover:not(:disabled) {
-  color: #ffffff;
-  background: var(--flat-selected);
-  box-shadow: inset 0 -3px 0 var(--flat-accent);
+  color: var(--ui-key-on-fg);
+  background: var(--ui-key-on-bg);
+  box-shadow: inset 0 -3px 0 var(--ui-accent);
 }
 
 .new-game-confirm-days-btn:disabled {
@@ -801,13 +801,13 @@
 .new-game-confirm-note {
   font-size: 0.93rem;
   line-height: 1.5;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 /* チートモードの項目が1つでも選ばれているときは実績ロックの注意書きを赤字太字で強調する */
 .new-game-confirm-note--danger {
   font-weight: 700;
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 /* 実績を無効化する設定群を通常の開始設定から視覚的に分離する枠 */
@@ -818,7 +818,7 @@
   min-width: 0;
   margin: 0;
   padding: 12px 14px 14px;
-  border: 1px solid color-mix(in srgb, var(--flat-text-muted) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ui-text-muted) 45%, transparent);
   border-radius: 0;
 }
 
@@ -826,7 +826,7 @@
   padding-inline: 6px;
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .new-game-confirm-checks {
@@ -839,16 +839,16 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 /* Warn that choosing a language different from the scenario regenerates names; emphasize more than ordinary notes. */
 .new-game-confirm-relocalize {
   padding-block: 8px;
   padding-inline: 12px 10px;
-  color: var(--flat-warn);
-  background: var(--flat-warn-surface);
-  box-shadow: inset calc(3px * var(--inline-sign)) 0 0 var(--flat-warn);
+  color: var(--ui-warn);
+  background: var(--ui-warn-bg);
+  box-shadow: inset calc(3px * var(--inline-sign)) 0 0 var(--ui-warn);
 }
 
 .new-game-confirm-actions {

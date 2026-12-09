@@ -157,12 +157,12 @@ const VIEW_COMPOSITION: Partial<Record<View, CompositionPart[]>> = {
 /** Series colors follow the view's VIEW_KEYS order. The overall metric drawn over them uses the text color. */
 function seriesColor(view: View, key: string): string {
   const index = VIEW_KEYS[view].indexOf(key);
-  return index < 0 ? "var(--flat-text)" : `var(--flat-series-${index + 1})`;
+  return index < 0 ? "var(--ui-text)" : `var(--flat-series-${index + 1})`;
 }
 
 const CHART_MARGIN = { top: 8, right: 12, left: 0, bottom: 0 };
 const Y_AXIS_WIDTH_REM = 3.7; // Y-axis width (rem). Convert to px with useRemPx when rendering.
-const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--flat-text-label)" };
+const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--ui-text-label)" };
 const TOOLTIP_STYLE = {
   background: "var(--ui-pop-bg)",
   border: "none",
@@ -501,7 +501,7 @@ export function WellbeingTab({ apiBaseUrl, view }: { apiBaseUrl: string; view: V
             <div className="wellbeing-chart">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData} margin={CHART_MARGIN}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" />
                   <XAxis dataKey="label" tick={AXIS_TICK} tickLine={false} minTickGap={40} />
                   <YAxis
                     yAxisId="score"
@@ -522,7 +522,7 @@ export function WellbeingTab({ apiBaseUrl, view }: { apiBaseUrl: string; view: V
                   )}
                   <Tooltip
                     contentStyle={TOOLTIP_STYLE}
-                    labelStyle={{ color: "var(--flat-text)" }}
+                    labelStyle={{ color: "var(--ui-text)" }}
                     formatter={(value: any, name: any, item: any) => [
                       `${Number(value).toFixed(1)} ${unitOf(String(item?.dataKey ?? ""))}`,
                       name,
@@ -554,7 +554,7 @@ export function WellbeingTab({ apiBaseUrl, view }: { apiBaseUrl: string; view: V
               <div className="wellbeing-chart">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={compositionData} margin={CHART_MARGIN}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" />
                     <XAxis dataKey="label" tick={AXIS_TICK} tickLine={false} minTickGap={40} />
                     <YAxis
                       width={remPx(Y_AXIS_WIDTH_REM)}
@@ -564,7 +564,7 @@ export function WellbeingTab({ apiBaseUrl, view }: { apiBaseUrl: string; view: V
                     />
                     <Tooltip
                       contentStyle={TOOLTIP_STYLE}
-                      labelStyle={{ color: "var(--flat-text)" }}
+                      labelStyle={{ color: "var(--ui-text)" }}
                       formatter={(value: any, name: any) => [
                         `${Number(value).toFixed(1)} ${t("wellbeing.points")}`,
                         name,

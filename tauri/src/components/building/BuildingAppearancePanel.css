@@ -12,12 +12,12 @@
 }
 
 .ba-muted {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 1rem;
 }
 
 .ba-error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
   font-size: 1rem;
 }
 
@@ -31,14 +31,14 @@
 .ba-header-name {
   font-size: 1.39rem;
   font-weight: 700;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 /* ---- Sub-building card list ---- */
 
 .ba-hint {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .ba-cards {
@@ -93,7 +93,7 @@
 
 .ba-card-size {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /* ---- Site canvas ---- */
@@ -128,7 +128,7 @@
 .ba-btn {
   padding: 8px 16px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);

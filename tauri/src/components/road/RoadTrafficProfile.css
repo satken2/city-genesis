@@ -43,7 +43,7 @@
 .road-traffic__note {
   margin: 0;
   font-size: 0.97rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .road-traffic__chart {
@@ -59,7 +59,7 @@
   flex-wrap: wrap;
   gap: 4px 12px;
   font-size: 0.94rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .road-traffic__legend-item {
@@ -89,7 +89,7 @@
   background: var(--ui-pop-bg);
   box-shadow: var(--ui-pop-edge);
   font-size: 1rem;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .road-traffic__tooltip-title {
@@ -99,12 +99,12 @@
 }
 
 .road-traffic__tooltip-seg {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .road-traffic__tooltip-dir {
   margin-inline-end: 6px;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .road-traffic__tooltip-row {
@@ -134,5 +134,5 @@
 .road-traffic__tooltip-unit {
   margin-inline-start: 3px;
   font-weight: 400;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }

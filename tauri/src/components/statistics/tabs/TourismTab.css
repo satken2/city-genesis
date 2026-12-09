@@ -10,7 +10,7 @@
   height: 100%;
   box-sizing: border-box;
   overflow-y: auto;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .tourism-tab__title {
@@ -53,7 +53,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   font-size: 1rem;
 }
 
@@ -75,7 +75,7 @@
 
 .tourism-facility-list__value {
   font-size: 1rem;
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -86,10 +86,10 @@
   display: grid;
   place-items: center;
   height: 200px;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 1rem;
 }
 
 .tourism-tab__error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }

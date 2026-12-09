@@ -50,7 +50,7 @@
 
 .do-tab:hover {
   background: var(--ui-tab-hover);
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .do-tab.selected {
@@ -109,7 +109,7 @@
   height: 40px;
   padding: 4px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   box-shadow: var(--ui-key-edge);
   cursor: pointer;
@@ -148,7 +148,7 @@
   height: 30px;
   padding: 3px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   box-shadow: var(--ui-key-edge);
   cursor: pointer;
@@ -184,7 +184,7 @@
 }
 
 .do-description {
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-family: "Segoe UI", sans-serif;
   font-size: 1rem;
   line-height: 1.6;
@@ -201,7 +201,7 @@
 }
 
 .do-legend-none {
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   font-size: 1rem;
   font-family: "Segoe UI", sans-serif;
 }
@@ -217,7 +217,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-family: "Segoe UI", sans-serif;
   font-size: 1rem;
 }
@@ -226,7 +226,7 @@
   width: 14px;
   height: 14px;
   border-radius: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--ui-line);
   flex-shrink: 0;
 }
 
@@ -239,11 +239,11 @@
 .do-legend-meter-bar {
   height: 14px;
   border-radius: 7px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--ui-line);
 }
 
 .do-legend-meter-label {
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-family: "Segoe UI", sans-serif;
   font-size: 1rem;
   text-align: center;
@@ -265,7 +265,7 @@
   gap: 8px;
   padding: 8px 12px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);
@@ -388,7 +388,7 @@ img.do-contour-icon {
 }
 
 .do-alert-card.enabled .do-alert-card-toggle {
-  background: var(--flat-accent);
+  background: var(--ui-accent);
 }
 
 .do-alert-card.enabled .do-alert-card-toggle::after {

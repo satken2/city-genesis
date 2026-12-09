@@ -16,14 +16,14 @@
   gap: 12px;
   height: 100%;
   min-height: 0;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .wellbeing-tab__description {
   margin: 0;
   font-size: 1rem;
   line-height: 1.5;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .wellbeing-scope {
@@ -36,7 +36,7 @@
 .wellbeing-scope label {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .wellbeing-scope select {
@@ -54,12 +54,12 @@
 }
 
 .wellbeing-scope select:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
 /* Display while switching scopes. Values still belong to the previous scope, so make the pending update explicit. */
-.wellbeing-scope__pending { color: var(--flat-text-muted); font-size: 1rem; }
+.wellbeing-scope__pending { color: var(--ui-text-muted); font-size: 1rem; }
 
 /* ========== Middle: current value row ========== */
 
@@ -78,7 +78,7 @@
 .wellbeing-kpi-card__label {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -97,7 +97,7 @@
   margin-inline-start: 6px;
   font-size: 1rem;
   font-weight: 400;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 /* ========== Bottom: charts ========== */
@@ -152,7 +152,7 @@
   margin: 0 0 4px;
   font-size: 0.93rem;
   line-height: 1.5;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /*
@@ -178,7 +178,7 @@
   padding: 5px 10px;
   background: var(--ui-key-bg);
   border: 0;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   box-shadow: var(--ui-key-edge);
   color: var(--ui-key-fg);
   font: inherit;
@@ -217,7 +217,7 @@
   margin-inline-start: 6px;
   font-size: 1rem;
   font-weight: 400;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .wellbeing-detail__range {
@@ -226,12 +226,12 @@
   gap: 8px;
   margin-top: 4px;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .wellbeing-detail__range b {
   margin-inline-start: 4px;
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -268,7 +268,7 @@
   background: var(--ui-plate-bg);
   box-shadow: var(--ui-plate-edge);
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
@@ -286,7 +286,7 @@
   background: var(--ui-plate-bg);
   box-shadow: var(--ui-plate-edge);
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   text-align: center;
   pointer-events: none;
 }
@@ -299,10 +299,10 @@
   display: grid;
   place-items: center;
   height: 200px;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 1rem;
 }
 
 .wellbeing-tab__error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }

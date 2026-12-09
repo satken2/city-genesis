@@ -34,7 +34,7 @@
 .pop-tab__scope-label {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .pop-tab__scope-select {
@@ -51,7 +51,7 @@
 }
 
 .pop-tab__scope-select:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
@@ -64,7 +64,7 @@
 .pop-tab__current-label {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
@@ -78,13 +78,13 @@
 
 .pop-tab__current-unit {
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .pop-tab__current-immig {
   margin-inline-start: 8px;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-variant-numeric: tabular-nums;
 }
 
@@ -137,7 +137,7 @@
   display: grid;
   place-items: center;
   height: 100%;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   font-size: 1rem;
 }
 
@@ -154,7 +154,7 @@
   align-items: center;
   gap: 4px;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .pop-pyramid__legend-item i {
@@ -167,7 +167,7 @@
   display: flex;
   justify-content: space-between;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .pop-pyramid__area {
@@ -227,7 +227,7 @@
 
 .pop-zones__name {
   font-weight: 600;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .pop-zones__num {
@@ -238,7 +238,7 @@
 .pop-zones__empty {
   padding: 12px;
   text-align: center;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 /* Day/night population ratio badge. Day-oriented = blue, night-oriented = green. */
@@ -253,15 +253,15 @@
 }
 
 .pop-ratio--day {
-  color: var(--flat-accent);
+  color: var(--ui-accent);
 }
 
 .pop-ratio--night {
-  color: var(--flat-good);
+  color: var(--ui-good);
 }
 
 .pop-ratio--balanced {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /* ========== Loading and errors ========== */
@@ -271,9 +271,9 @@
   display: grid;
   place-items: center;
   height: 200px;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .pop-tab__error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }

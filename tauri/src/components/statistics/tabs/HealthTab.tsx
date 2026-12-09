@@ -93,7 +93,7 @@ const STACK_STROKE = "var(--ui-window-bg)";
 
 const CHART_MARGIN = { top: 10, right: 15, left: 5, bottom: 5 };
 const Y_AXIS_WIDTH_REM = 3.7; // Y-axis width (rem). Convert to px with useRemPx when rendering.
-const AXIS_TICK = { fontSize: "0.83rem", fill: "var(--flat-text-label)" };
+const AXIS_TICK = { fontSize: "0.83rem", fill: "var(--ui-text-label)" };
 const TOOLTIP_STYLE = {
   background: "var(--ui-pop-bg)",
   border: "none",
@@ -180,7 +180,7 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
             {hasHistory ? (
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={scope.history} margin={CHART_MARGIN}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" />
                   <XAxis dataKey="epoch" tick={AXIS_TICK} tickLine={false} />
                   <YAxis
                     width={remPx(Y_AXIS_WIDTH_REM)}
@@ -191,7 +191,7 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                   />
                   <Tooltip
                     contentStyle={TOOLTIP_STYLE}
-                    labelStyle={{ color: "var(--flat-text)" }}
+                    labelStyle={{ color: "var(--ui-text)" }}
                     formatter={(value: any) => {
                       if (value === null || value === undefined) return ["-", t("statistics.averageLifespan")];
                       return [`${value} ${t("statistics.yearsOldUnit")}`, t("statistics.averageLifespan")];
@@ -244,7 +244,7 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                   barCategoryGap={1}
                   margin={{ top: 0, right: 15, left: 0, bottom: 0 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" horizontal={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" horizontal={false} />
                   <XAxis
                     type="number"
                     tick={AXIS_TICK}
@@ -256,13 +256,13 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                     type="category"
                     dataKey="band"
                     width={remPx(3.7)}
-                    tick={{ fontSize: "0.74rem", fill: "var(--flat-text-label)" }}
+                    tick={{ fontSize: "0.74rem", fill: "var(--ui-text-label)" }}
                     tickLine={false}
                     interval={0}
                   />
                   <Tooltip
                     contentStyle={TOOLTIP_STYLE}
-                    labelStyle={{ color: "var(--flat-text)" }}
+                    labelStyle={{ color: "var(--ui-text)" }}
                     formatter={(value: any, name: any) => {
                       const cause = DEATH_CAUSES.find((c) => c.key === name);
                       return [
@@ -309,7 +309,7 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                 barCategoryGap={0}
                 margin={{ top: 5, right: 15, left: 15, bottom: 5 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" />
                 <XAxis
                   type="number"
                   tick={AXIS_TICK}
@@ -320,13 +320,13 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                   type="category"
                   dataKey="bin"
                   width={remPx(5.56)}
-                  tick={{ fontSize: "0.74rem", fill: "var(--flat-text-label)" }}
+                  tick={{ fontSize: "0.74rem", fill: "var(--ui-text-label)" }}
                   tickLine={false}
                   interval={0}
                 />
                 <Tooltip
                   contentStyle={TOOLTIP_STYLE}
-                  labelStyle={{ color: "var(--flat-text)" }}
+                  labelStyle={{ color: "var(--ui-text)" }}
                   formatter={(value: any) => [`${value} ${t("statistics.householdsUnit")}`, t("statistics.sanitationSatisfaction")]}
                 />
                 <Bar dataKey="count" fill="var(--flat-series-1)" />
@@ -346,7 +346,7 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                 barCategoryGap={0}
                 margin={{ top: 5, right: 15, left: 15, bottom: 5 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" />
                 <XAxis
                   type="number"
                   tick={AXIS_TICK}
@@ -357,13 +357,13 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                   type="category"
                   dataKey="bin"
                   width={remPx(5.56)}
-                  tick={{ fontSize: "0.74rem", fill: "var(--flat-text-label)" }}
+                  tick={{ fontSize: "0.74rem", fill: "var(--ui-text-label)" }}
                   tickLine={false}
                   interval={0}
                 />
                 <Tooltip
                   contentStyle={TOOLTIP_STYLE}
-                  labelStyle={{ color: "var(--flat-text)" }}
+                  labelStyle={{ color: "var(--ui-text)" }}
                   formatter={(value: any) => [`${value} ${t("statistics.householdsUnit")}`, t("statistics.healthcareSatisfaction")]}
                 />
                 <Bar dataKey="count" fill="var(--flat-series-1)" />

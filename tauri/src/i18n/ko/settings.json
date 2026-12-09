@@ -30,7 +30,14 @@
       "label": "창 스타일",
       "description": "창의 모양입니다",
       "console": "스타일 1",
-      "signage": "스타일 2"
+      "signage": "스타일 2",
+      "capsule": "스타일 3"
+    },
+    "uiColorMode": {
+      "label": "창 색상 모드",
+      "description": "창 배경의 밝기입니다",
+      "dark": "다크",
+      "light": "라이트"
     },
     "monitor": {
       "label": "디스플레이",

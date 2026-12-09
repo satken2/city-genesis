@@ -8,7 +8,7 @@
   align-items: center;
   justify-content: center;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   cursor: pointer;

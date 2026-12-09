@@ -5,11 +5,11 @@ import { useTranslation } from "react-i18next";
  * メーターは1色で、ふつうより下の段だけ赤にして足りない項目に目が行くようにする。
  */
 const SATISFACTION_LEVELS = [
-  { key: "exhausted", color: "var(--flat-danger)" },
-  { key: "unhappy", color: "var(--flat-danger)" },
-  { key: "neutral", color: "var(--flat-accent)" },
-  { key: "happy", color: "var(--flat-accent)" },
-  { key: "delighted", color: "var(--flat-accent)" },
+  { key: "exhausted", color: "var(--ui-danger)" },
+  { key: "unhappy", color: "var(--ui-danger)" },
+  { key: "neutral", color: "var(--ui-accent)" },
+  { key: "happy", color: "var(--ui-accent)" },
+  { key: "delighted", color: "var(--ui-accent)" },
 ] as const;
 
 export function getSatisfactionAppearance(value: number) {

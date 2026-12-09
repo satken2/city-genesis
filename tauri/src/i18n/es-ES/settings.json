@@ -30,7 +30,14 @@
       "label": "Estilo de ventanas",
       "description": "Aspecto de las ventanas",
       "console": "Estilo 1",
-      "signage": "Estilo 2"
+      "signage": "Estilo 2",
+      "capsule": "Estilo 3"
+    },
+    "uiColorMode": {
+      "label": "Modo de color de ventanas",
+      "description": "Brillo del fondo de las ventanas",
+      "dark": "Oscuro",
+      "light": "Claro"
     },
     "monitor": {
       "label": "Pantalla",

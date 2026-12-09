@@ -31,7 +31,7 @@
   background: var(--ui-plate-bg);
   border-radius: var(--ui-radius);
   box-shadow: var(--ui-pop-edge);
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .economy-trend-dialog__header {
@@ -56,7 +56,7 @@
   height: 2rem;
   padding: 0;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);
@@ -107,7 +107,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   font-size: 1rem;
 }
 
@@ -155,12 +155,12 @@
 }
 
 .economy-trend-stat dt {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .economy-trend-stat dd {
   margin: 0;
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -174,7 +174,7 @@
 .economy-trend-control__label {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .economy-trend-control__select {
@@ -192,14 +192,14 @@
 }
 
 .economy-trend-control__select:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
 .economy-trend-control__note {
   margin-top: 4px;
   font-size: 1rem;
-  color: var(--flat-warn);
+  color: var(--ui-warn);
 }
 
 /* Loading and error states */
@@ -208,10 +208,10 @@
   flex: 1;
   align-items: center;
   justify-content: center;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 1rem;
 }
 
 .economy-trend-dialog__status--error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }

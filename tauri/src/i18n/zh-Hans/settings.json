@@ -30,7 +30,14 @@
       "label": "窗口样式",
       "description": "窗口的外观",
       "console": "样式 1",
-      "signage": "样式 2"
+      "signage": "样式 2",
+      "capsule": "样式 3"
+    },
+    "uiColorMode": {
+      "label": "窗口配色模式",
+      "description": "窗口背景的明暗",
+      "dark": "深色",
+      "light": "浅色"
     },
     "monitor": {
       "label": "显示器",

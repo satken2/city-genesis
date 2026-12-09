@@ -22,7 +22,7 @@
   width: 14px;
   height: 14px;
   cursor: pointer;
-  accent-color: var(--flat-accent);
+  accent-color: var(--ui-accent);
 }
 
 /* Regulation field styles belong to the shared component (RestrictionFields.css). */
@@ -30,14 +30,14 @@
 /* === Save button row (facing path changes) === */
 
 .parcel-save-error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
   font-size: 1rem;
 }
 
 .parcel-save-btn {
   padding: 4px 14px;
   font-size: 1rem;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-on-bg);
   border: none;
   color: var(--ui-key-on-fg);
@@ -78,7 +78,7 @@
 }
 
 .parcel-front-path-select:focus:not(:disabled) {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
@@ -129,13 +129,13 @@
 }
 
 .parcel-crossing-note-title {
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-size: 1.11rem;
   font-weight: 600;
 }
 
 .parcel-crossing-note-body {
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   font-size: 1rem;
   line-height: 1.5;
 }

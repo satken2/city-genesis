@@ -53,9 +53,10 @@ const EDITABLE_SKILLS = [
 const INITIAL_STUDENT_DISPLAY = 50;
 
 const TOOLTIP_STYLE = {
-  background: "#1a2230",
-  border: "1px solid rgba(255,255,255,0.1)",
-  borderRadius: "4px",
+  background: "var(--ui-pop-bg)",
+  border: "none",
+  borderRadius: "var(--ui-well-radius)",
+  boxShadow: "var(--ui-pop-edge)",
   fontSize: "1rem",
 };
 

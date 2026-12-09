@@ -30,7 +30,14 @@
       "label": "Fensterstil",
       "description": "Aussehen der Fenster",
       "console": "Stil 1",
-      "signage": "Stil 2"
+      "signage": "Stil 2",
+      "capsule": "Stil 3"
+    },
+    "uiColorMode": {
+      "label": "Farbmodus der Fenster",
+      "description": "Helligkeit des Fensterhintergrunds",
+      "dark": "Dunkel",
+      "light": "Hell"
     },
     "monitor": {
       "label": "Bildschirm",

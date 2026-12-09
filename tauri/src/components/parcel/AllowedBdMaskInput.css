@@ -20,7 +20,7 @@
   width: 36px;
   height: 36px;
   padding: 3px;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   border: none;
   background: var(--ui-key-bg);
   cursor: pointer;

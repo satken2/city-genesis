@@ -11,7 +11,7 @@
 .gdp-headline__label {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .gdp-headline__value {
@@ -36,7 +36,7 @@
 .gdp-tile dt {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .gdp-tile dd {
@@ -83,14 +83,14 @@
 }
 
 .gdp-legend__label {
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   min-width: 0;
 }
 
 .gdp-legend__note {
   display: block;
   font-size: 0.93rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .gdp-legend__value,
@@ -100,12 +100,12 @@
 }
 
 .gdp-legend__value {
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-weight: 600;
 }
 
 .gdp-legend__share {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /* Flow */
@@ -119,11 +119,11 @@
   box-shadow: var(--ui-pop-edge);
   padding: 0.35rem 0.6rem;
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 .gdp-tooltip strong {
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -143,7 +143,7 @@
   width: 100%;
   padding: 0.3rem 0.25rem;
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   box-sizing: border-box;
 }
 
@@ -163,11 +163,11 @@
 
 .gdp-row--sub {
   padding-inline-start: 1.5rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .gdp-row__chevron {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   transition: transform 0.15s;
 }
 
@@ -183,7 +183,7 @@
 .gdp-row__meta {
   display: block;
   font-size: 0.93rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .gdp-row__value,
@@ -193,12 +193,12 @@
 }
 
 .gdp-row__value {
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-weight: 600;
 }
 
 .gdp-row__share {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .gdp-bar {

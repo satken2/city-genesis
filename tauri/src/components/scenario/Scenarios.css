@@ -1,10 +1,10 @@
-.scenario-manager { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; color: var(--flat-text-body); }
+.scenario-manager { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; color: var(--ui-text-body); }
 .scenario-manager-body { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 16px 20px 20px; gap: 12px; }
 .scenario-manager-body[hidden] { display: none; }
 .scenario-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.scenario-manager button, .scenario-editor button { background: var(--flat-raised); color: var(--flat-text); border: 0; border-radius: 0; padding: 9px 12px; font: inherit; cursor: pointer; }
-.scenario-manager button:hover, .scenario-editor button:hover { background: var(--flat-raised-hover); }
-.scenario-manager button[aria-pressed="true"], .scenario-editor button[type="submit"] { background: var(--flat-selected); }
+.scenario-manager button, .scenario-editor button { background: var(--ui-key-bg); color: var(--ui-key-fg); border: 0; border-radius: 0; padding: 9px 12px; font: inherit; cursor: pointer; }
+.scenario-manager button:hover, .scenario-editor button:hover { background: var(--ui-key-hover); }
+.scenario-manager button[aria-pressed="true"], .scenario-editor button[type="submit"] { background: var(--ui-key-on-bg); color: var(--ui-key-on-fg); }
 .scenario-manager button:disabled, .scenario-editor button:disabled { opacity: .45; cursor: default; }
 /* Icon-only action buttons aligned left, with Delete isolated at the right to reduce accidental clicks. */
 .scenario-manager .scenario-icon-button { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; padding: 0; }
@@ -12,24 +12,24 @@
 .scenario-manager .scenario-icon-button--delete { margin-inline-start: auto; }
 /* Scenario list: landscape cards with a small thumbnail at the far left and the title, information, and actions to its right. */
 .scenario-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 8px; overflow-y: auto; min-height: 0; align-content: start; padding: 4px; }
-.scenario-card { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; background: var(--flat-surface); box-shadow: var(--flat-shadow); min-width: 0; }
-.scenario-card--selected { box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--flat-accent), var(--flat-shadow); } /* Keep the surface color unchanged since it matches the buttons. */
-.scenario-card-thumbnail { flex-shrink: 0; width: 4rem; height: 4rem; object-fit: cover; background: var(--flat-sunken); }
+.scenario-card { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; background: var(--ui-plate-bg); box-shadow: var(--flat-shadow); min-width: 0; }
+.scenario-card--selected { box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--ui-accent), var(--flat-shadow); } /* Keep the surface color unchanged since it matches the buttons. */
+.scenario-card-thumbnail { flex-shrink: 0; width: 4rem; height: 4rem; object-fit: cover; background: var(--ui-well-bg); }
 .scenario-card-content { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
 .scenario-card-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .scenario-card-heading h3 { overflow-wrap: anywhere; }
 .scenario-card-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .scenario-card h3, .scenario-card p, .scenario-manager-body p { margin: 0; }
-.scenario-thumbnail { display: block; width: 100%; height: 160px; object-fit: cover; background: var(--flat-sunken); }
-.scenario-hint, .scenario-empty { color: var(--flat-text-label); font-size: 1rem; } /* Descriptions use body text size, matching other windows' descriptions at 1rem or larger. */
-.scenario-empty { padding: 24px; text-align: center; color: var(--flat-text-muted); }
-.scenario-error { color: var(--flat-danger); }
-.scenario-status { color: var(--flat-good); }
-.scenario-editor { display: flex; flex-direction: column; gap: 14px; height: 100%; box-sizing: border-box; padding: 20px; overflow-y: auto; color: var(--flat-text-body); }
-.scenario-editor select { background: var(--flat-sunken); color: var(--flat-text); padding: 8px; border: 0; font: inherit; }
+.scenario-thumbnail { display: block; width: 100%; height: 160px; object-fit: cover; background: var(--ui-well-bg); }
+.scenario-hint, .scenario-empty { color: var(--ui-text-label); font-size: 1rem; } /* Descriptions use body text size, matching other windows' descriptions at 1rem or larger. */
+.scenario-empty { padding: 24px; text-align: center; color: var(--ui-text-muted); }
+.scenario-error { color: var(--ui-danger); }
+.scenario-status { color: var(--ui-good); }
+.scenario-editor { display: flex; flex-direction: column; gap: 14px; height: 100%; box-sizing: border-box; padding: 20px; overflow-y: auto; color: var(--ui-text-body); }
+.scenario-editor select { background: var(--ui-well-bg); color: var(--ui-text); padding: 8px; border: 0; font: inherit; }
 
-.scenario-manager .scenario-primary { flex-shrink: 0; padding: 9px 20px; background: var(--flat-selected); font-weight: 600; box-shadow: var(--flat-shadow); }
-.scenario-manager .scenario-primary:hover:not(:disabled) { background: var(--flat-selected-hover); }
+.scenario-manager .scenario-primary { flex-shrink: 0; padding: 9px 20px; background: var(--ui-key-on-bg); color: var(--ui-key-on-fg); font-weight: 600; box-shadow: var(--flat-shadow); }
+.scenario-manager .scenario-primary:hover:not(:disabled) { background: var(--ui-key-on-hover); }
 
 /* Import Terrain tab: equal left/right halves, with one label/input row per field and Create at the bottom right of the left half; pre-import preview on the right. Neither half uses cards. */
 .scenario-import-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; flex: 1; min-height: 0; }
@@ -39,37 +39,37 @@
 .scenario-import-preview-stage > .scenario-hint { padding: 12px; text-align: center; }
 .scenario-import-preview-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .scenario-import-row { display: grid; grid-template-columns: 14rem minmax(0, 1fr); align-items: center; gap: 12px; }
-.scenario-import-row > span:first-child { color: var(--flat-text-label); }
+.scenario-import-row > span:first-child { color: var(--ui-text-label); }
 .scenario-import-info { display: inline-block; width: 1.1em; height: 1.1em; margin-inline-start: .45em; vertical-align: -.2em; opacity: .7; cursor: help; }
 .scenario-import-info:hover { opacity: 1; }
 .scenario-import-info img { display: block; width: 100%; height: 100%; }
 .scenario-import-range { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
-.scenario-import input:not([type="file"]) { min-width: 0; padding: 8px; border: 0; background: var(--flat-sunken); color: var(--flat-text); font: inherit; }
+.scenario-import input:not([type="file"]) { min-width: 0; padding: 8px; border: 0; background: var(--ui-well-bg); color: var(--ui-text); font: inherit; }
 .scenario-import input:disabled { opacity: .45; }
 .scenario-import-file { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .scenario-import-file button { flex-shrink: 0; white-space: nowrap; }
-.scenario-import-file-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--flat-text); }
-.scenario-import-size { color: var(--flat-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.scenario-import-file-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ui-text); }
+.scenario-import-size { color: var(--ui-text); font-weight: 600; font-variant-numeric: tabular-nums; }
 .scenario-import-actions { display: flex; justify-content: flex-end; padding-top: 4px; }
 
 /* Enclose field groups (detailed/background terrain during import, starting options in introductions) in thin rounded outlines, with headings inside. */
-.scenario-group { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid var(--flat-raised-hover); border-radius: 8px; }
-.scenario-group-title { margin: 0; color: var(--flat-text); font-size: 1.2rem; font-weight: 600; }
-.scenario-group-title small { margin-inline-start: .5em; color: var(--flat-text-label); font-size: .85rem; font-weight: 400; }
+.scenario-group { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid var(--ui-line); border-radius: 8px; }
+.scenario-group-title { margin: 0; color: var(--ui-text); font-size: 1.2rem; font-weight: 600; }
+.scenario-group-title small { margin-inline-start: .5em; color: var(--ui-text-label); font-size: .85rem; font-weight: 400; }
 .scenario-group > p { margin: 0; }
 
 /* Introduction starting options: label, value, and Editable on one row. */
 .scenario-start-row { display: grid; grid-template-columns: 12rem minmax(0, 1fr) auto; align-items: center; gap: 10px; }
-.scenario-start-changeable { display: inline-flex; align-items: center; gap: 6px; color: var(--flat-text-label); }
-.scenario-start-value { padding: 0 8px; color: var(--flat-text); } /* Align text starts with the select in the row below. */
+.scenario-start-changeable { display: inline-flex; align-items: center; gap: 6px; color: var(--ui-text-label); }
+.scenario-start-value { padding: 0 8px; color: var(--ui-text); } /* Align text starts with the select in the row below. */
 
 .scenario-sign h3, .scenario-sign p { margin: 0; overflow-wrap: anywhere; }
 .scenario-sign-types { display: flex; flex-direction: column; gap: .5rem; margin: 0; padding: 0; border: 0; min-width: 0; }
-.scenario-sign-types legend { margin-bottom: .5rem; color: var(--flat-text-label); }
+.scenario-sign-types legend { margin-bottom: .5rem; color: var(--ui-text-label); }
 .scenario-sign-types label { display: flex; align-items: baseline; gap: .5rem; }
 .scenario-sign-row { display: grid; grid-template-columns: 10rem minmax(0, 1fr); align-items: center; gap: .75rem; }
-.scenario-sign-row > span, .scenario-sign-row > label { color: var(--flat-text-label); }
-.scenario-sign-row input { min-width: 0; width: 100%; box-sizing: border-box; border: 0; padding: .5rem; font: inherit; background: var(--flat-sunken); color: var(--flat-text); }
+.scenario-sign-row > span, .scenario-sign-row > label { color: var(--ui-text-label); }
+.scenario-sign-row input { min-width: 0; width: 100%; box-sizing: border-box; border: 0; padding: .5rem; font: inherit; background: var(--ui-well-bg); color: var(--ui-text); }
 .scenario-sign-file { display: flex; gap: .5rem; min-width: 0; }
 .scenario-sign-file button { flex-shrink: 0; }
 .scenario-sign .scenario-import-actions { gap: .75rem; margin-top: auto; }

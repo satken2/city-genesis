@@ -24,7 +24,7 @@
 }
 
 .tag-select__select:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
@@ -42,7 +42,7 @@
 }
 
 .tag-select__input:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
@@ -50,7 +50,7 @@
   font-size: 1rem;
   padding: 3px 8px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   cursor: pointer;
@@ -71,7 +71,7 @@
 .tag-select__error {
   flex-basis: 100%;
   font-size: 1rem;
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 /* Detail panel tag row: label, dropdown, and visibility toggle on one line. */
@@ -85,7 +85,7 @@
 .tag-row__label {
   flex-shrink: 0;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .tag-row .tag-select {
@@ -96,7 +96,7 @@
 .tag-row__eye {
   flex-shrink: 0;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   font-size: 1.11rem;
@@ -111,5 +111,5 @@
 }
 
 .tag-row__eye--hidden {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }

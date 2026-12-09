@@ -102,7 +102,7 @@
 .epoch-result-overline {
   font-size: 1.08rem;
   font-weight: 600;
-  color: var(--flat-accent);
+  color: var(--ui-accent);
 }
 
 .epoch-result-date-block {
@@ -117,14 +117,14 @@
   font-size: 3rem;
   font-weight: 700;
   line-height: 1.15;
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 2px 12px color-mix(in srgb, var(--ui-well-bg) 50%, transparent);
 }
 
 .epoch-result-date-sub {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /* ── Score (right side of hero): current score and composition bands ── */
@@ -146,7 +146,7 @@
 
 .epoch-result-score-label {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   white-space: nowrap;
 }
 
@@ -155,20 +155,20 @@
   font-weight: 700;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
-  color: var(--flat-text);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  color: var(--ui-text);
+  text-shadow: 0 2px 12px color-mix(in srgb, var(--ui-well-bg) 50%, transparent);
 }
 
 .epoch-result-score-unit {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .epoch-result-score-per-household {
   margin-inline-start: auto;
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   white-space: nowrap;
 }
 
@@ -186,7 +186,7 @@
 
 .epoch-result-score-row-label {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   white-space: nowrap;
 }
 
@@ -221,7 +221,7 @@
   gap: 4px 12px;
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 .epoch-result-score-legend-item {
@@ -272,15 +272,15 @@
 }
 
 .epoch-result-quest-chip--completed .epoch-result-quest-chip-icon {
-  color: var(--flat-good);
+  color: var(--ui-good);
 }
 
 .epoch-result-quest-chip--failed .epoch-result-quest-chip-icon {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 .epoch-result-quest-chip-name {
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
@@ -288,7 +288,7 @@
 }
 
 .epoch-result-quest-chip-label {
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   font-size: 1rem;
   white-space: nowrap;
 }
@@ -307,11 +307,11 @@
 .epoch-result-quest-chip-bar-fill {
   display: block;
   height: 100%;
-  background-color: var(--flat-accent);
+  background-color: var(--ui-accent);
 }
 
 .epoch-result-quest-chip-pct {
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   font-size: 1rem;
   flex-shrink: 0;
 }
@@ -387,7 +387,7 @@
   margin: 0;
   padding: 4px 0;
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 /* ── Statistics tiles: natural height, without vertical stretching ── */
@@ -426,15 +426,15 @@
 }
 
 .epoch-result-spark-good {
-  color: var(--flat-good);
+  color: var(--ui-good);
 }
 
 .epoch-result-spark-bad {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 .epoch-result-spark-neutral {
-  color: var(--flat-accent);
+  color: var(--ui-accent);
 }
 
 .epoch-result-stat-head {
@@ -449,11 +449,11 @@
  * indicating a poor current level independently of the relative trend arrow.
  */
 .epoch-result-stat-tile-warn {
-  box-shadow: var(--ui-plate-edge), inset 0 0 1.1rem color-mix(in srgb, var(--flat-warn) 45%, transparent);
+  box-shadow: var(--ui-plate-edge), inset 0 0 1.1rem color-mix(in srgb, var(--ui-warn) 45%, transparent);
 }
 
 .epoch-result-stat-tile-danger {
-  box-shadow: var(--ui-plate-edge), inset 0 0 1.1rem color-mix(in srgb, var(--flat-danger) 55%, transparent);
+  box-shadow: var(--ui-plate-edge), inset 0 0 1.1rem color-mix(in srgb, var(--ui-danger) 55%, transparent);
 }
 
 /* Icons are transparent images; omit a backing surface and fill their frames. */
@@ -475,7 +475,7 @@
   min-width: 0;
   font-size: 1rem;
   line-height: 1.3;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -493,7 +493,7 @@
   font-size: 1.65rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--flat-text);
+  color: var(--ui-text);
   line-height: 1.2;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -501,18 +501,18 @@
 }
 
 .epoch-result-stat-tile-warn .epoch-result-stat-value {
-  color: var(--flat-warn);
+  color: var(--ui-warn);
 }
 
 .epoch-result-stat-tile-danger .epoch-result-stat-value {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 /* Supplementary text beside values, such as population change */
 .epoch-result-stat-sub {
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   white-space: nowrap;
 }
 
@@ -522,15 +522,15 @@
 }
 
 .epoch-result-trend-good {
-  color: var(--flat-good);
+  color: var(--ui-good);
 }
 
 .epoch-result-trend-bad {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 .epoch-result-trend-neutral {
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 /* ── Achievements list ── */
@@ -574,7 +574,7 @@
   min-width: 0;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text);
+  color: var(--ui-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -584,7 +584,7 @@
 .epoch-result-quest--failed .epoch-result-quest-name {
   flex: 1 1 auto;
   font-weight: 500;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /* Continue descriptions after names on one line, truncating overflow; title holds the full text. */
@@ -592,7 +592,7 @@
   flex: 1 1 0;
   min-width: 0;
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -601,7 +601,7 @@
 .epoch-result-quest-deadline {
   flex: 0 0 auto;
   font-size: 0.95rem;
-  color: var(--flat-warn);
+  color: var(--ui-warn);
   white-space: nowrap;
 }
 
@@ -611,7 +611,7 @@
   font-size: 1rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .epoch-result-quest-mark {
@@ -620,17 +620,17 @@
 }
 
 .epoch-result-quest--completed .epoch-result-quest-mark {
-  color: var(--flat-good);
+  color: var(--ui-good);
 }
 
 .epoch-result-quest--failed .epoch-result-quest-mark {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 .epoch-result-quest-state {
   flex: 0 0 auto;
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 /* One condition = progress bar + current value / comparison target + temporal mode label */
@@ -657,31 +657,31 @@
   top: 0;
   bottom: 0;
   inset-inline-start: 0;
-  background-color: var(--flat-accent);
+  background-color: var(--ui-accent);
 }
 
 .epoch-result-quest-clause--ok .epoch-result-quest-bar > span {
-  background-color: var(--flat-good);
+  background-color: var(--ui-good);
 }
 
 .epoch-result-quest-values {
   flex: 0 0 auto;
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   white-space: nowrap;
 }
 
 .epoch-result-quest-current {
   font-weight: 600;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 .epoch-result-quest-mode {
   flex: 0 0 auto;
   padding: 1px 6px;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   border-radius: var(--ui-well-radius);
   background-color: var(--ui-well-bg);
   box-shadow: var(--ui-well-edge);
@@ -729,11 +729,11 @@
 }
 
 .epoch-result-kind-badge-path {
-  --status-color: var(--flat-text-label);
+  --status-color: var(--ui-text-label);
 }
 
 .epoch-result-kind-badge-agent {
-  --status-color: var(--flat-accent);
+  --status-color: var(--ui-accent);
 }
 
 .epoch-result-kind-badge-project {
@@ -744,7 +744,7 @@
   flex: 1 1 auto;
   min-width: 0;
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -792,7 +792,7 @@
 }
 
 .epoch-result-progress-after {
-  background-color: var(--flat-accent);
+  background-color: var(--ui-accent);
 }
 
 .epoch-result-progress-before {
@@ -803,7 +803,7 @@
   flex: 0 0 auto;
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   white-space: nowrap;
 }
 
@@ -814,7 +814,7 @@
   border-radius: var(--ui-well-radius);
   font-size: 1rem;
   font-weight: 600;
-  --status-color: var(--flat-warn);
+  --status-color: var(--ui-warn);
   --status-text: #0e1520;
 }
 
@@ -827,11 +827,11 @@
 
 .epoch-result-member-icon {
   flex: 0 0 auto;
-  color: #5c6b7c;
+  color: var(--ui-text-muted);
 }
 
 .epoch-result-member-icon-done {
-  color: var(--flat-good);
+  color: var(--ui-good);
 }
 
 /* ── Footer: right-aligned Close button ── */

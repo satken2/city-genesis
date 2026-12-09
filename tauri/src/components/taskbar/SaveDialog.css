@@ -26,13 +26,13 @@
   max-height: 100%;
   padding: 22px 22px 18px;
   overflow-y: auto;
-  background: var(--flat-surface);
-  box-shadow: inset 0 3px 0 var(--flat-accent), 0 16px 40px rgba(0, 0, 0, 0.6);
+  background: var(--ui-plate-bg);
+  box-shadow: inset 0 3px 0 var(--ui-accent), 0 16px 40px rgba(0, 0, 0, 0.6);
   animation: save-dialog-rise 0.16s ease-out;
 }
 
 .save-dialog--danger {
-  box-shadow: inset 0 3px 0 #ff6b6b, 0 16px 40px rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 3px 0 var(--ui-danger), 0 16px 40px rgba(0, 0, 0, 0.6);
 }
 
 .save-dialog-title {
@@ -42,7 +42,7 @@
   margin: 0;
   font-size: 1.3rem;
   font-weight: 700;
-  color: var(--flat-text);
+  color: var(--ui-text);
   line-height: 1.35;
 }
 
@@ -55,25 +55,25 @@
   flex-shrink: 0;
   width: 1.6rem;
   height: 1.6rem;
-  color: var(--flat-accent);
+  color: var(--ui-accent);
 }
 
 .save-dialog--danger .save-dialog-title svg {
-  color: #ff8f8f;
+  color: var(--ui-danger);
 }
 
 .save-dialog-text {
   margin: 0;
   font-size: 1rem;
   line-height: 1.6;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 .save-dialog-error {
   margin: 0;
   font-size: 1rem;
   line-height: 1.5;
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 .save-dialog-field {
@@ -85,7 +85,7 @@
 .save-dialog-label {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /* Dark recessed inputs, indicating focus with a solid bottom block. */
@@ -93,8 +93,8 @@
   padding: 10px 12px;
   font: inherit;
   font-size: 1rem;
-  color: var(--flat-text);
-  background: var(--flat-sunken);
+  color: var(--ui-text);
+  background: var(--ui-well-bg);
   border: none;
   border-radius: 0;
   outline: none;
@@ -102,8 +102,8 @@
 }
 
 .save-dialog-input:focus {
-  background: #141c28;
-  box-shadow: inset 0 -2px 0 var(--flat-accent);
+  background: var(--ui-well-bg);
+  box-shadow: inset 0 -2px 0 var(--ui-accent);
 }
 
 .save-dialog-input:disabled {
@@ -128,8 +128,8 @@
   font: inherit;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text-body);
-  background: #2c3646;
+  color: var(--ui-key-fg);
+  background: var(--ui-key-bg);
   border: none;
   border-radius: 0;
   box-shadow: var(--flat-shadow-sm);
@@ -138,25 +138,25 @@
 }
 
 .save-dialog-button:hover:not(:disabled) {
-  background: #3a4759;
+  background: var(--ui-key-hover);
 }
 
 .save-dialog-button--primary {
-  color: #ffffff;
-  background: var(--flat-selected);
+  color: var(--ui-key-on-fg);
+  background: var(--ui-key-on-bg);
 }
 
 .save-dialog-button--primary:hover:not(:disabled) {
-  background: var(--flat-selected-hover);
+  background: var(--ui-key-on-hover);
 }
 
 .save-dialog-button--danger {
-  color: #ffffff;
-  background: #6b2b2b;
+  color: var(--ui-key-danger-fg);
+  background: var(--ui-key-danger-bg);
 }
 
 .save-dialog-button--danger:hover:not(:disabled) {
-  background: #8a3838;
+  background: var(--ui-key-danger-hover);
 }
 
 .save-dialog-button:disabled {
@@ -167,8 +167,8 @@
 .save-dialog-spinner {
   width: 0.95rem;
   height: 0.95rem;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #ffffff;
+  border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-top-color: currentColor;
   border-radius: 50%;
   animation: save-dialog-spin 0.8s linear infinite;
 }

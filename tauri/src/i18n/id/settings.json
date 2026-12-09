@@ -30,7 +30,14 @@
       "label": "Gaya jendela",
       "description": "Tampilan jendela",
       "console": "Gaya 1",
-      "signage": "Gaya 2"
+      "signage": "Gaya 2",
+      "capsule": "Gaya 3"
+    },
+    "uiColorMode": {
+      "label": "Mode warna jendela",
+      "description": "Kecerahan latar jendela",
+      "dark": "Gelap",
+      "light": "Terang"
     },
     "monitor": {
       "label": "Monitor",

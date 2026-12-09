@@ -18,7 +18,7 @@
   height: 100%;
   padding: 10px;
   box-sizing: border-box;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 /*
@@ -48,7 +48,7 @@
 
 .budget-window__reserves-card-label {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .budget-window__reserves-card-value {
@@ -60,7 +60,7 @@
 
 .budget-window__period-info {
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 /* Automatic adjustment banner for insufficient funds. */
@@ -147,7 +147,7 @@
 .budget-window__saving-note {
   margin-inline-start: auto;
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 /* Slider visibility toggle shared by budgets and taxes. When off, read-only viewing shows only badge values. */
@@ -158,7 +158,7 @@
   font-weight: 600;
   font-family: inherit;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   box-shadow: var(--ui-key-edge);
   color: var(--ui-key-fg);
   cursor: pointer;
@@ -202,11 +202,11 @@
   padding: 20px 8px;
   font-size: 1rem;
   text-align: center;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .budget-window__pane-status--error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 /*
@@ -222,19 +222,19 @@
 .budget-tier-group__title {
   font-size: 1.11rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   padding: 0 2px;
 }
 
 /* Higher maintenance priority (smaller Tier number) is brighter. */
 .budget-tier-group--tier1 .budget-tier-group__title {
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 .budget-tier-group--tier2 .budget-tier-group__title {
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 .budget-tier-group--tier4 .budget-tier-group__title {
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .budget-tier-group__cards {
@@ -302,7 +302,7 @@
   padding-inline-end: 42px;
   font-size: 1.2rem;
   font-weight: 600;
-  color: var(--flat-text);
+  color: var(--ui-text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -329,7 +329,7 @@
 .budget-category-card__amount {
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .budget-category-card__slider-row {
@@ -341,7 +341,7 @@
 .budget-category-card__slider {
   flex: 1;
   min-width: 60px;
-  accent-color: var(--flat-accent);
+  accent-color: var(--ui-accent);
 }
 
 /* Top charts (tax revenue and cash trends). Fix chart height and leave remaining height to the balance below. */
@@ -363,7 +363,7 @@
   justify-content: center;
   height: 100%;
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 /* Bottom: income/expenditure balance (full width). */
@@ -386,7 +386,7 @@
 
 .budget-window__balance-summary-label {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .budget-window__balance-summary-value {
@@ -396,11 +396,11 @@
 }
 
 .budget-window__balance-summary-value--surplus {
-  color: var(--flat-good);
+  color: var(--ui-good);
 }
 
 .budget-window__balance-summary-value--deficit {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 .budget-window__balance-chart {
@@ -416,7 +416,7 @@
 .budget-chart-tooltip {
   padding: 6px 8px;
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   box-shadow: var(--ui-pop-edge);
   pointer-events: none;
   background: var(--ui-pop-bg);
@@ -427,7 +427,7 @@
   margin-bottom: 4px;
   white-space: pre-line;
   font-weight: 600;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .budget-chart-tooltip__row {
@@ -445,7 +445,7 @@
 
 .budget-chart-tooltip__name {
   flex: 1;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 .budget-chart-tooltip__value {
@@ -457,7 +457,7 @@
   margin-top: 3px;
   padding-top: 3px;
   font-weight: 600;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 /* ── Overlay for category details/per-product tax rates. Backdrop covers the window; center the box over it. */
@@ -511,7 +511,7 @@
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   cursor: pointer;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   box-shadow: var(--ui-key-edge);
 }
 
@@ -536,7 +536,7 @@
   padding: 20px 8px;
   font-size: 1rem;
   text-align: center;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 /* ── Facility list (category details). */
@@ -589,7 +589,7 @@
 
 .budget-agent-table__cell {
   padding: 6px 8px;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   vertical-align: middle;
   border-bottom: var(--ui-rule);
   background: var(--ui-field-bg);
@@ -624,7 +624,7 @@
 .budget-agent-table__cell--empty {
   padding: 20px 8px;
   text-align: center;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .budget-agent-name-line {
@@ -636,7 +636,7 @@
 .budget-util-note {
   margin-top: 1px;
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 /* ── Tax rate tab. */
@@ -655,7 +655,7 @@
   font-weight: 600;
   color: var(--ui-key-fg);
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
   background: var(--ui-key-bg);
@@ -681,7 +681,7 @@
 .tax-slider-input__slider {
   flex: 1;
   min-width: 60px;
-  accent-color: var(--flat-accent);
+  accent-color: var(--ui-accent);
 }
 
 .tax-slider-input__number {
@@ -700,7 +700,7 @@
 }
 
 .tax-slider-input__number:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
@@ -711,7 +711,7 @@
 
 .tax-slider-input__unit {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /* Per-product tax rate list (overlay body). */
@@ -734,7 +734,7 @@
   flex: 0 0 12rem;
   min-width: 0;
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -748,7 +748,7 @@
   margin-inline-start: auto;
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 /* Loading/error state. */
@@ -759,9 +759,9 @@
   justify-content: center;
   height: 300px;
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .budget-window__error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }

@@ -30,7 +30,14 @@
       "label": "Stilul ferestrelor",
       "description": "Aspectul ferestrelor",
       "console": "Stilul 1",
-      "signage": "Stilul 2"
+      "signage": "Stilul 2",
+      "capsule": "Stilul 3"
+    },
+    "uiColorMode": {
+      "label": "Modul de culoare al ferestrelor",
+      "description": "Luminozitatea fundalului ferestrelor",
+      "dark": "Întunecat",
+      "light": "Luminos"
     },
     "monitor": {
       "label": "Monitor",

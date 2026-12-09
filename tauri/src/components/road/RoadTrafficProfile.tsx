@@ -46,10 +46,10 @@ const DIRECTIONS: RoadSegmentDirection[] = ["both", "down", "up"];
 /** Number of chainage subdivisions (row granularity). */
 const SAMPLE_COUNT = 400;
 
-const CHART_AXIS_TEXT = "#a4bccc";
-const CHART_AXIS_LINE = "#2c3646";
-const CHART_GRID_LINE = "#22303f";
-const CAPACITY_COLOR = "#e2e8f0";
+const CHART_AXIS_TEXT = "var(--ui-text-label)";
+const CHART_AXIS_LINE = "var(--ui-line)";
+const CHART_GRID_LINE = "var(--ui-line)";
+const CAPACITY_COLOR = "var(--ui-text)";
 const REF_100_COLOR = "#fca5a5";
 const DIRECTION_COLORS: Record<RoadSegmentDirection, string> = { both: "#60a5fa", down: "#f472b6", up: "#a78bfa" };
 const VEHICLE_COLORS: Record<number, string> = {
@@ -313,7 +313,7 @@ export function RoadTrafficProfile({ road }: RoadTrafficProfileProps) {
                 domain={metric === "durability" ? [0, 100] : [0, "auto"]}
                 tickFormatter={(v) => fmt(Number(v), valueDigits)}
               />
-              <Tooltip content={renderTooltip} cursor={{ stroke: "rgba(255,255,255,0.3)" }} isAnimationActive={false} />
+              <Tooltip content={renderTooltip} cursor={{ stroke: "var(--ui-text-muted)" }} isAnimationActive={false} />
               {metric === "vc" && (
                 <>
                   <ReferenceLine y={50} stroke={ROAD_COLOR_VC_MID} strokeDasharray="4 4" ifOverflow="extendDomain" />

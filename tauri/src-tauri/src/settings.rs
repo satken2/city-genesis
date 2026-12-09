@@ -30,6 +30,8 @@ pub struct AppSettings {
     pub font_size: f64,
     /// UI テーマ(UI の utils/settings.ts の UI_THEMES)。知らない値は UI が既定の見た目で描く。
     pub ui_theme: String,
+    /// UI の明暗(UI の utils/settings.ts の UI_COLOR_MODES)。テーマと組み合わせて色の値の組を選ぶ。
+    pub ui_color_mode: String,
     pub volumes: HashMap<String, u8>,
     pub monitor_index: usize,
     pub hintbar_visible: bool,
@@ -59,6 +61,7 @@ impl Default for AppSettings {
             currency_unit: None,
             font_size: 13.0, // Body text size in px. Match the UI's FONT_SIZE_PRESETS.medium.
             ui_theme: "console".to_string(),
+            ui_color_mode: "dark".to_string(),
             volumes,
             monitor_index: 0,
             hintbar_visible: true,

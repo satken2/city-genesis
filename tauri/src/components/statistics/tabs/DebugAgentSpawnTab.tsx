@@ -333,9 +333,9 @@ export function DebugAgentSpawnTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               <div className="debug-spawn-card__chart">
                 <ResponsiveContainer width="100%" height="100%">
                   <ComposedChart data={blockerChartData} margin={CHART_MARGIN}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
-                    <XAxis dataKey="date" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "var(--flat-raised-hover)" }} />
-                    <YAxis tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "var(--flat-raised-hover)" }} width={remPx(3.7)} allowDecimals={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" />
+                    <XAxis dataKey="date" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "var(--ui-line)" }} />
+                    <YAxis tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "var(--ui-line)" }} width={remPx(3.7)} allowDecimals={false} />
                     <Tooltip contentStyle={TOOLTIP_STYLE} />
                     <Legend wrapperStyle={{ fontSize: "1rem" }} />
                     {BLOCKER_SERIES.map((s) => (
@@ -384,14 +384,14 @@ export function DebugAgentSpawnTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               <div className="debug-spawn-card__chart">
                 <ResponsiveContainer width="100%" height="100%">
                   <ComposedChart data={metricChartData} margin={CHART_MARGIN}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
-                    <XAxis dataKey="date" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "var(--flat-raised-hover)" }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" />
+                    <XAxis dataKey="date" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: "var(--ui-line)" }} />
                     {/* Left axis: demand quantities (potential/effective demand, minimum operating quantity) */}
                     <YAxis
                       yAxisId="amount"
                       tick={AXIS_TICK}
                       tickLine={false}
-                      axisLine={{ stroke: "var(--flat-raised-hover)" }}
+                      axisLine={{ stroke: "var(--ui-line)" }}
                       width={remPx(4.81)}
                       tickFormatter={formatCompact}
                       domain={["auto", "auto"]}
@@ -403,7 +403,7 @@ export function DebugAgentSpawnTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                         orientation="right"
                         tick={AXIS_TICK}
                         tickLine={false}
-                        axisLine={{ stroke: "var(--flat-raised-hover)" }}
+                        axisLine={{ stroke: "var(--ui-line)" }}
                         width={remPx(3.7)}
                       />
                     )}

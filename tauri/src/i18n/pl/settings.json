@@ -30,7 +30,14 @@
       "label": "Styl okien",
       "description": "Wygląd okien",
       "console": "Styl 1",
-      "signage": "Styl 2"
+      "signage": "Styl 2",
+      "capsule": "Styl 3"
+    },
+    "uiColorMode": {
+      "label": "Tryb kolorów okien",
+      "description": "Jasność tła okien",
+      "dark": "Ciemny",
+      "light": "Jasny"
     },
     "monitor": {
       "label": "Monitor",

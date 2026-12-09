@@ -146,14 +146,14 @@
 .quest-complete-item-name {
   font-size: 1.45rem;
   font-weight: 700;
-  color: var(--flat-text);
+  color: var(--ui-text);
   text-align: center;
 }
 
 .quest-complete-item-desc {
   font-size: 1rem;
   line-height: 1.45;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   text-align: center;
 }
 
@@ -180,12 +180,12 @@
 
 .quest-complete-value-sep {
   font-size: 1.05rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .quest-complete-value-target {
   font-size: 1.35rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 /* Completion reward (grant), shown as a readout. The amount uses the good color. */
@@ -204,21 +204,21 @@
 
 .quest-complete-reward-label {
   font-size: 0.95rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-weight: 600;
 }
 
 .quest-complete-reward-value {
   font-size: 1.38rem;
   font-weight: 700;
-  color: var(--flat-good);
+  color: var(--ui-good);
 }
 
 /* Page position when multiple quests are completed */
 .quest-complete-pager {
   text-align: center;
   font-size: 0.95rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /* ── Bottom Footer / Close Button ── */
@@ -233,7 +233,7 @@
 .quest-complete-close {
   padding: 10px 44px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-on-bg);
   box-shadow: var(--ui-key-edge);
   color: var(--ui-key-on-fg);

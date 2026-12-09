@@ -2,8 +2,8 @@
   display: grid;
   grid-template-columns: min(22rem, 45%) minmax(0, 1fr);
   height: 100%;
-  color: var(--flat-text-body);
-  background: var(--ui-window-bg);
+  color: var(--ui-text-body);
+  background: var(--ui-window-fill);
 }
 
 .city-development__sidebar {
@@ -44,7 +44,7 @@
   grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
   align-items: center;
   gap: 0.35rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .city-development__field > :first-child,
@@ -71,12 +71,12 @@
 
 .city-development__field > select:focus,
 .city-development__field > input:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
 .city-development__field > input[aria-invalid="true"] {
-  outline: 1px solid var(--flat-danger);
+  outline: 1px solid var(--ui-danger);
   outline-offset: -1px;
 }
 
@@ -91,7 +91,7 @@
 
 .city-development__variants legend {
   padding: 0 0 0.25rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .city-development__variant,
@@ -105,12 +105,12 @@
 .city-development__variant input,
 .city-development__check input {
   flex-shrink: 0;
-  accent-color: var(--flat-accent);
+  accent-color: var(--ui-accent);
 }
 
 .city-development__note,
 .city-development__unit {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .city-development__note {
@@ -127,7 +127,7 @@
 .city-development__actions button {
   padding: 0.35rem 0.7rem;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);
@@ -164,7 +164,7 @@
   padding: 0.4rem 0.65rem;
   border-radius: var(--ui-well-radius);
   background: var(--ui-pop-bg);
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   pointer-events: none;
   box-shadow: var(--ui-pop-edge);
 }

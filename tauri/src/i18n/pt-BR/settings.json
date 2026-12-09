@@ -30,7 +30,14 @@
       "label": "Estilo das janelas",
       "description": "Aparência das janelas",
       "console": "Estilo 1",
-      "signage": "Estilo 2"
+      "signage": "Estilo 2",
+      "capsule": "Estilo 3"
+    },
+    "uiColorMode": {
+      "label": "Modo de cor das janelas",
+      "description": "Brilho do fundo das janelas",
+      "dark": "Escuro",
+      "light": "Claro"
     },
     "monitor": {
       "label": "Monitor",

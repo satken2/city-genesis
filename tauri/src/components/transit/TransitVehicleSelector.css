@@ -32,13 +32,13 @@
 
 .tvs-tile:hover { background: var(--ui-key-hover); }
 .tvs-tile[aria-pressed="true"] { background: var(--ui-key-on-bg); color: var(--ui-key-on-fg); }
-.tvs-tile:focus-visible { outline: 2px solid var(--flat-accent); outline-offset: 1px; }
+.tvs-tile:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 1px; }
 .tvs-tile:disabled { opacity: 0.5; cursor: default; }
 
 /* Preview images are square, but fit them inside wide frames to keep tile height low. */
 .tvs-thumbnail { display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; }
 .tvs-thumbnail img { width: 100%; height: 100%; object-fit: contain; }
-.tvs-thumbnail-missing { color: var(--flat-text-label); font-size: 0.86rem; text-align: center; }
+.tvs-thumbnail-missing { color: var(--ui-text-label); font-size: 0.86rem; text-align: center; }
 .tvs-name { font-size: 1rem; line-height: 1.3; text-align: center; overflow-wrap: anywhere; }
 
 /* Read-only display (basic information row). Size the preview image to fit row height. */

@@ -4,10 +4,10 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: var(--ui-window-bg);
+  background: var(--ui-window-fill);
   box-shadow: var(--ui-window-edge);
   overflow: hidden;
-  color: var(--flat-text);
+  color: var(--ui-text);
   box-sizing: border-box;
 }
 
@@ -19,13 +19,13 @@
   margin: 0 0 6px;
   font-size: 1.48rem;
   font-weight: 600;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .param-setup-desc {
   margin: 0;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   line-height: 1.5;
 }
 
@@ -36,7 +36,7 @@
   align-items: center;
   justify-content: center;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .param-setup-body {
@@ -61,7 +61,7 @@
   padding: 7px 12px;
   background: var(--ui-key-bg);
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);
   font-size: 1rem;
@@ -117,13 +117,13 @@
 
 .param-setup-label {
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   line-height: 1.3;
 }
 
 .param-setup-desc-text {
   font-size: 0.93rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   line-height: 1.4;
 }
 
@@ -144,7 +144,7 @@
   width: 16px;
   height: 16px;
   padding: 0;
-  accent-color: var(--flat-accent);
+  accent-color: var(--ui-accent);
   box-shadow: none;
   flex: none;
 }
@@ -164,12 +164,12 @@
   flex: none;
   width: 1rem;
   height: 1rem;
-  color: var(--flat-accent);
+  color: var(--ui-accent);
 }
 
 .param-setup-graph-btn:hover:not(:disabled) {
   background: var(--ui-well-bg);
-  outline: 1px solid var(--flat-accent);
+  outline: 1px solid var(--ui-accent);
   outline-offset: -1px;
 }
 
@@ -179,7 +179,7 @@
 }
 
 .param-setup-input:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
@@ -207,7 +207,7 @@
 
 .param-setup-btn {
   padding: 8px 20px;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   border: none;
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
@@ -251,7 +251,7 @@
   padding: 6px 16px;
   background: var(--ui-key-bg);
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);
   font-size: 1rem;

@@ -67,7 +67,7 @@
   color: var(--ui-key-danger-fg);
   background: var(--ui-key-danger-bg);
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   cursor: pointer;
   transition: background 0.15s;
   box-shadow: var(--ui-key-edge);

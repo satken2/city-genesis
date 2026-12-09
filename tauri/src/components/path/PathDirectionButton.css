@@ -3,7 +3,7 @@
   height: 32px;
   padding: 0;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   font-size: 1.39rem;

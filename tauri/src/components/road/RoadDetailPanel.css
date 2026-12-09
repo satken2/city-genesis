@@ -30,7 +30,7 @@
   min-width: 0;
   font-size: 1rem;
   line-height: 1.4;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 /* ---- Single-line operation result notification ---- */
@@ -44,11 +44,11 @@
 }
 
 .road-detail__notice--info {
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 .road-detail__notice--error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 .road-detail__notice-close {
@@ -71,13 +71,13 @@
 .road-detail__deleted {
   padding: 12px;
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 .road-detail__deleted p {
   margin: 6px 0 0;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /* ---- Basic information ---- */
@@ -98,7 +98,7 @@
 
 .road-detail__tile-hint {
   font-size: 0.89rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -118,11 +118,11 @@
 }
 
 .road-detail__sep {
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .road-detail__muted {
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .road-detail__warn-tag {
@@ -143,7 +143,7 @@
   margin-inline-end: 6px;
   padding: 2px 8px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-link-bg);
   color: var(--ui-link-fg);
   font-size: 1rem;
@@ -175,5 +175,5 @@
   min-width: 0;
   font-size: 1rem;
   line-height: 1.4;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }

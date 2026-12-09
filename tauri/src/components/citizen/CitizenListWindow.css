@@ -18,7 +18,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .citizen-list-field input {
@@ -32,7 +32,7 @@
 }
 
 .citizen-list-field input:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
@@ -48,6 +48,20 @@
 .citizen-list-toolbar {
   display: flex;
   justify-content: flex-end;
+}
+
+.citizen-list-search > button,
+.citizen-list-toolbar > button {
+  border: none;
+  border-radius: var(--ui-key-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
+}
+
+.citizen-list-search > button:hover:not(:disabled),
+.citizen-list-toolbar > button:hover:not(:disabled) {
+  background: var(--ui-key-hover);
 }
 
 /* One citizen per line: name, age, district, workplace (school), then the camera and tracking buttons. */
@@ -79,7 +93,7 @@
 
 /* Row for the citizen currently followed by the camera */
 .citizen-list-row--following {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
@@ -91,5 +105,5 @@
 }
 
 .citizen-list-meta {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }

@@ -6,7 +6,7 @@
  *
  * Six groups:
  * - General: language (SUPPORTED_LANGUAGES in utils/locale.ts), font size (large/medium/small presets or 8–32px
- *   custom input), UI theme (utils/settings.ts UI_THEMES), hint bar and citizen voice visibility.
+ *   custom input), UI theme and color mode (utils/settings.ts UI_THEMES・UI_COLOR_MODES), hint bar and citizen voice visibility.
  * - Display: move HUD (icon panel/cockpit/system tray) and 3D view (Unity window) independently between
  *   monitors; multi-display mode and destination for popups separate from HUD; reset window positions/sizes.
  * - Sound: master/BGM/sound effect sliders (placeholders).
@@ -25,7 +25,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { useTranslation } from "react-i18next";
 import { FONT_SIZE_PRESETS, useFontSize } from "../../contexts/FontSizeContext";
-import { UI_THEMES, loadAppSettings, saveAppSettings, type AppSettings } from "../../utils/settings";
+import { UI_COLOR_MODES, UI_THEMES, loadAppSettings, saveAppSettings, type AppSettings } from "../../utils/settings";
 import { fetchApi, buildApiUrl } from "../../utils/api";
 import { requestConfirm } from "../../utils/confirmDialog";
 import { sendMoveGraphicDisplay } from "../../utils/ipc";
@@ -94,6 +94,7 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const [hintbarVisible, setHintbarVisible] = useState(true);
   const [citizenVoiceVisible, setCitizenVoiceVisible] = useState(true);
   const [uiTheme, setUiTheme] = useState<string>(UI_THEMES[0]);
+  const [uiColorMode, setUiColorMode] = useState<string>(UI_COLOR_MODES[0]);
   // undefined は読み込み前。
   const [epochIntervalMinutes, setEpochIntervalMinutes] = useState<number | null | undefined>(undefined);
   const [autosave, setAutosave] = useState<boolean | undefined>(undefined);
@@ -129,6 +130,7 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
         setHintbarVisible(settings.hintbar_visible !== false);
         setCitizenVoiceVisible(settings.citizen_voice_visible !== false);
         setUiTheme(settings.ui_theme);
+        setUiColorMode(settings.ui_color_mode);
         setEpochIntervalMinutes(settings.epoch_interval_minutes);
         setAutosave(settings.autosave);
         setMultiDisplay(settings.multi_display === true);
@@ -290,10 +292,15 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     void persistCurrentSettings({ hintbar_visible: next });
   }
 
-  /** 各ウィンドウは settings-updated を受けて data-ui-theme を差し替える(`i18n/displaySettings`)。 */
+  /** 各ウィンドウは settings-updated を受けて data-ui-theme・data-ui-mode を差し替える(`i18n/displaySettings`)。 */
   function handleUiThemeChange(next: string) {
     setUiTheme(next);
     void persistCurrentSettings({ ui_theme: next });
+  }
+
+  function handleUiColorModeChange(next: string) {
+    setUiColorMode(next);
+    void persistCurrentSettings({ ui_color_mode: next });
   }
 
   /** The citizen voice card also follows settings-updated, like the hint bar. */
@@ -447,6 +454,24 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
                   type="button"
                 >
                   {t(`settings.uiTheme.${theme}`)}
+                </button>
+              ))}
+            </div>
+          </SettingsRow>
+
+          <SettingsRow
+            label={t("settings.uiColorMode.label")}
+            description={t("settings.uiColorMode.description")}
+          >
+            <div className="settings-seg">
+              {UI_COLOR_MODES.map((mode) => (
+                <button
+                  key={mode}
+                  className={`settings-seg-btn ${uiColorMode === mode ? "active" : ""}`}
+                  onClick={() => handleUiColorModeChange(mode)}
+                  type="button"
+                >
+                  {t(`settings.uiColorMode.${mode}`)}
                 </button>
               ))}
             </div>

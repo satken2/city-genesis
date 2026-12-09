@@ -41,14 +41,14 @@
   flex-shrink: 0;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .transit-estimate__main {
   font-size: 1rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--flat-text);
+  color: var(--ui-text);
   white-space: nowrap;
 }
 
@@ -67,11 +67,11 @@
 }
 
 .transit-estimate__row--positive .transit-estimate__main {
-  color: var(--flat-good);
+  color: var(--ui-good);
 }
 
 .transit-estimate__row--negative .transit-estimate__main {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 /* ---- Warnings ---- */
@@ -90,11 +90,11 @@
   margin: 0;
   font-size: 1rem;
   line-height: 1.4;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .transit-estimate__error {
   margin: 0;
   font-size: 1rem;
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }

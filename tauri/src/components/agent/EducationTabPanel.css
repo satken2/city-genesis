@@ -21,7 +21,7 @@
 .education-chart-title {
   font-size: 1.06rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   margin-bottom: 6px;
   text-align: center;
 }
@@ -55,12 +55,12 @@
 }
 
 .education-legend-label {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /* Section headings (enrollment by skill / admission capacity settings / student list). */
 .education-block-title {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-weight: 600;
   font-size: 1.11rem;
   margin-bottom: 4px;
@@ -78,7 +78,7 @@
 .education-settings-hint {
   margin: 0;
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 /* Admission capacity form: three columns [skill name][weight input][allocated capacity]. */
@@ -98,7 +98,7 @@
 
 .education-settings-header {
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   font-weight: 600;
 }
 
@@ -137,14 +137,14 @@
 .education-settings-error {
   margin: 0;
   font-size: 1rem;
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 .education-settings-save {
   align-self: flex-end;
   background: var(--ui-key-on-bg);
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   color: var(--ui-key-on-fg);
   font-size: 1rem;
   font-weight: 600;
@@ -159,7 +159,7 @@
 
 .education-settings-save:disabled {
   background: var(--ui-key-bg);
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   cursor: default;
 }
 
@@ -177,7 +177,7 @@
   align-self: center;
   background: var(--ui-key-bg);
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   color: var(--ui-key-fg);
   font-size: 1rem;
   padding: 4px 12px;

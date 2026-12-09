@@ -5,7 +5,7 @@
   height: 100%;
   box-sizing: border-box;
   overflow-y: auto;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .trade-tab__title {
@@ -57,7 +57,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   font-size: 1rem;
 }
 
@@ -87,7 +87,7 @@
 
 .trade-bar-item__name {
   font-weight: 600;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .trade-bar-item__values {
@@ -100,12 +100,12 @@
 }
 
 .trade-bar-item__val-divider {
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   margin: 0 4px;
 }
 
 .trade-bar-item__val-capacity {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /* Track for overlaid horizontal bars */
@@ -157,10 +157,10 @@
   display: grid;
   place-items: center;
   height: 200px;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 1rem;
 }
 
 .trade-tab__error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }

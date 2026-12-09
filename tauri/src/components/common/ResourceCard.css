@@ -53,7 +53,7 @@
 .resource-card__name {
   font-size: 1.11rem;
   font-weight: 600;
-  color: var(--flat-text);
+  color: var(--ui-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -61,7 +61,7 @@
 
 .resource-card__amount {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-variant-numeric: tabular-nums;
 }
 

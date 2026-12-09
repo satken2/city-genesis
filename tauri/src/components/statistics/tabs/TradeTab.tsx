@@ -45,7 +45,7 @@ const COLOR_EXPORT = "var(--flat-series-1)";
 const COLOR_IMPORT = "var(--flat-series-2)";
 
 const CHART_MARGIN = { top: 12, right: 16, left: 4, bottom: 0 };
-const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--flat-text-label)" };
+const AXIS_TICK = { fontSize: "0.93rem", fill: "var(--ui-text-label)" };
 const TOOLTIP_STYLE = {
   background: "var(--ui-pop-bg)",
   border: "none",
@@ -126,27 +126,27 @@ export function TradeTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               {hasHistory ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={history} margin={CHART_MARGIN}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" />
                     <XAxis
                       dataKey="epoch"
                       tick={AXIS_TICK}
                       tickLine={false}
-                      axisLine={{ stroke: "var(--flat-raised-hover)" }}
+                      axisLine={{ stroke: "var(--ui-line)" }}
                     />
                     <YAxis
                       tickFormatter={formatMoneyTick}
                       width="auto"
                       tick={AXIS_TICK}
                       tickLine={false}
-                      axisLine={{ stroke: "var(--flat-raised-hover)" }}
+                      axisLine={{ stroke: "var(--ui-line)" }}
                     />
                     <Tooltip
                       formatter={(value) => money(Number(value))}
                       contentStyle={TOOLTIP_STYLE}
                       labelFormatter={(label) => `Epoch ${label}`}
-                      cursor={{ fill: "var(--flat-raised)" }}
+                      cursor={{ fill: "var(--ui-key-bg)" }}
                     />
-                    <ReferenceLine y={0} stroke="var(--flat-text-label)" />
+                    <ReferenceLine y={0} stroke="var(--ui-text-label)" />
                     <Bar
                       dataKey="trade_balance"
                       name={t("statistics.tradeBalance")}
@@ -177,19 +177,19 @@ export function TradeTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               {hasHistory ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={history} margin={CHART_MARGIN}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" />
                     <XAxis
                       dataKey="epoch"
                       tick={AXIS_TICK}
                       tickLine={false}
-                      axisLine={{ stroke: "var(--flat-raised-hover)" }}
+                      axisLine={{ stroke: "var(--ui-line)" }}
                     />
                     <YAxis
                       tickFormatter={formatMoneyTick}
                       width="auto"
                       tick={AXIS_TICK}
                       tickLine={false}
-                      axisLine={{ stroke: "var(--flat-raised-hover)" }}
+                      axisLine={{ stroke: "var(--ui-line)" }}
                     />
                     <Tooltip
                       formatter={(value) => money(Number(value))}

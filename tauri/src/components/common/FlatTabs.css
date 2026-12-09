@@ -28,7 +28,7 @@
 
 .flat-tabs .flat-tab:hover:not(:disabled) {
   background: var(--ui-tab-hover);
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .flat-tabs .flat-tab[aria-selected="true"] {
@@ -41,7 +41,7 @@
 /* Unavailable tabs. Keep labels readable; a badge and lack of shadow indicate they cannot be clicked. */
 .flat-tabs .flat-tab:disabled {
   background: var(--ui-plate-bg);
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   box-shadow: none;
   opacity: 1;
   cursor: not-allowed;
@@ -50,7 +50,7 @@
 .flat-tab-badge {
   padding: 2px 6px;
   background: var(--ui-well-bg);
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.04em;

@@ -48,21 +48,21 @@
   font-size: 1.3rem;
   font-weight: 700;
   line-height: 1.35;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .epoch-confirm-title svg {
   flex-shrink: 0;
   width: var(--epoch-confirm-icon);
   height: var(--epoch-confirm-icon);
-  color: var(--flat-accent);
+  color: var(--ui-accent);
 }
 
 .epoch-confirm-message {
   margin: 0;
   font-size: 1rem;
   line-height: 1.6;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 /* ── Timeline (seasonal band) ── */
@@ -79,7 +79,7 @@
   bottom: anchor(--epoch-confirm-to center);
   inset-inline-start: calc(var(--epoch-confirm-icon) / 2 - 3px);
   width: 6px;
-  background-color: var(--flat-text-muted);
+  background-color: var(--ui-text-muted);
   transition: --epoch-confirm-span 0.35s ease;
 }
 
@@ -112,7 +112,7 @@
   height: var(--epoch-confirm-icon);
   border-radius: 50%;
   transform: translateY(-50%);
-  --epoch-confirm-season: var(--flat-text-muted);
+  --epoch-confirm-season: var(--ui-text-muted);
   transition: background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
 }
 
@@ -142,21 +142,21 @@
 .epoch-confirm-label {
   font-size: 1rem;
   line-height: 1.3;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .epoch-confirm-date {
   font-size: 1.2rem;
   font-weight: 600;
   line-height: 1.3;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-variant-numeric: tabular-nums;
 }
 
 .epoch-confirm-step--to .epoch-confirm-date {
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--flat-text);
+  color: var(--ui-text);
   animation: epoch-confirm-date-in 0.28s ease-out;
 }
 
@@ -174,7 +174,7 @@
 
 .epoch-confirm-step--count .epoch-confirm-label {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .epoch-confirm-stepper {
@@ -193,7 +193,7 @@
   color: var(--ui-key-fg);
   background: var(--ui-key-bg);
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   box-shadow: var(--ui-key-edge);
   cursor: pointer;
   transition: background 0.12s ease;
@@ -238,7 +238,7 @@
 }
 
 .epoch-confirm-count--input:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 

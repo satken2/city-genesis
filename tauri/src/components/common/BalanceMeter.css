@@ -23,5 +23,5 @@
   left: 50%;
   top: -4px;
   bottom: -4px;
-  border-left: 1px dashed rgba(255, 255, 255, 0.85);
+  border-left: 1px dashed var(--ui-text);
 }

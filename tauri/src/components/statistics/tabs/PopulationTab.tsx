@@ -91,7 +91,7 @@ const COLOR_IMMIGRANT = "var(--flat-series-2)";
 // Shared settings for consistent horizontal scales across charts.
 const CHART_MARGIN = { top: 6, right: 10, left: 0, bottom: 0 };
 const Y_AXIS_WIDTH_REM = 4.07; // Y-axis width (rem). Convert to px with useRemPx when rendering.
-const AXIS_TICK = { fontSize: "0.83rem", fill: "var(--flat-text-label)" };
+const AXIS_TICK = { fontSize: "0.83rem", fill: "var(--ui-text-label)" };
 const TOOLTIP_STYLE = {
   background: "var(--ui-pop-bg)",
   border: "none",
@@ -274,10 +274,10 @@ export function PopulationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               {hasHistory ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={scope.history} margin={CHART_MARGIN}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" />
                     <XAxis dataKey="epoch" tick={AXIS_TICK} tickLine={false} />
                     <YAxis width={remPx(Y_AXIS_WIDTH_REM)} tick={AXIS_TICK} tickLine={false} />
-                    <Tooltip contentStyle={TOOLTIP_STYLE} labelStyle={{ color: "var(--flat-text)" }} />
+                    <Tooltip contentStyle={TOOLTIP_STYLE} labelStyle={{ color: "var(--ui-text)" }} />
                     <Area
                       type="monotone"
                       dataKey="national"
@@ -311,10 +311,10 @@ export function PopulationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               {hasHistory ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={scope.history} margin={CHART_MARGIN}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" />
                     <XAxis dataKey="epoch" tick={AXIS_TICK} tickLine={false} />
                     <YAxis width={remPx(Y_AXIS_WIDTH_REM)} tick={AXIS_TICK} tickLine={false} />
-                    <Tooltip contentStyle={TOOLTIP_STYLE} labelStyle={{ color: "var(--flat-text)" }} />
+                    <Tooltip contentStyle={TOOLTIP_STYLE} labelStyle={{ color: "var(--ui-text)" }} />
                     <Bar
                       dataKey="births"
                       name={t("statistics.births")}
@@ -343,10 +343,10 @@ export function PopulationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               {hasHistory ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={scope.history} margin={CHART_MARGIN}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" />
                     <XAxis dataKey="epoch" tick={AXIS_TICK} tickLine={false} />
                     <YAxis width={remPx(Y_AXIS_WIDTH_REM)} tick={AXIS_TICK} tickLine={false} />
-                    <Tooltip contentStyle={TOOLTIP_STYLE} labelStyle={{ color: "var(--flat-text)" }} />
+                    <Tooltip contentStyle={TOOLTIP_STYLE} labelStyle={{ color: "var(--ui-text)" }} />
                     <Bar
                       dataKey="deaths"
                       name={t("statistics.deaths")}
@@ -390,7 +390,7 @@ export function PopulationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                   stackOffset="sign"
                   margin={{ top: 4, right: 6, left: 6, bottom: 4 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--flat-raised-hover)" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" />
                   <XAxis
                     type="number"
                     tick={AXIS_TICK}
@@ -401,13 +401,13 @@ export function PopulationTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                     type="category"
                     dataKey="band"
                     width={remPx(3.33)}
-                    tick={{ fontSize: "0.74rem", fill: "var(--flat-text-label)" }}
+                    tick={{ fontSize: "0.74rem", fill: "var(--ui-text-label)" }}
                     tickLine={false}
                     interval={0}
                   />
                   <Tooltip
                     contentStyle={TOOLTIP_STYLE}
-                    labelStyle={{ color: "var(--flat-text)" }}
+                    labelStyle={{ color: "var(--ui-text)" }}
                     formatter={(value: any, name: any) => [Math.abs(Number(value)), name]}
                   />
                   <Bar dataKey="m_national" name={`${t("statistics.male")}(${t("statistics.nationals")})`} stackId="stack" fill={COLOR_NATIONAL} />

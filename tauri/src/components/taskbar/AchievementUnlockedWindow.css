@@ -84,14 +84,14 @@
   margin: 0;
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .achievement-unlocked-desc {
   margin: 0;
   font-size: 1rem;
   line-height: 1.5;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 /* ── Buttons ── */
@@ -107,7 +107,7 @@
   min-width: 120px;
   padding: 8px 16px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);
@@ -130,5 +130,5 @@
 
 .achievement-unlocked-pager {
   font-size: 0.85rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }

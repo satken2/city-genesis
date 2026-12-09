@@ -8,7 +8,7 @@
 }
 
 .agent-table__empty {
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   font-size: 1rem;
   padding: 24px 0;
   text-align: center;
@@ -18,7 +18,7 @@
   width: 100%;
   border-collapse: collapse;
   font-size: 1rem;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .agent-table thead th {
@@ -60,7 +60,7 @@
 }
 
 .agent-table__th--sortable:hover {
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .agent-table .agent-table__th--active {

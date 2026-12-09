@@ -30,7 +30,14 @@
       "label": "Window Style",
       "description": "Look of the windows",
       "console": "Style 1",
-      "signage": "Style 2"
+      "signage": "Style 2",
+      "capsule": "Style 3"
+    },
+    "uiColorMode": {
+      "label": "Window Color Mode",
+      "description": "Brightness of the window background",
+      "dark": "Dark",
+      "light": "Light"
     },
     "monitor": {
       "label": "Display",

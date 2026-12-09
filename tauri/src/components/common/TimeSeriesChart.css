@@ -7,7 +7,7 @@
 }
 
 .time-series-chart-empty {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 1rem;
 }
 
@@ -17,6 +17,6 @@
   border-radius: var(--ui-well-radius);
   padding: 4px 8px;
   font-size: 1rem;
-  color: var(--flat-text);
+  color: var(--ui-text);
   box-shadow: var(--ui-pop-edge);
 }

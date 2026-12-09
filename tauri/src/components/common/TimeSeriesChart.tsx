@@ -68,13 +68,13 @@ export function TimeSeriesChart({
         <LineChart data={chartData}>
           <XAxis
             dataKey="index"
-            tick={{ fontSize: "0.93rem", fill: "#9cb3cb" }}
-            axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
+            tick={{ fontSize: "0.93rem", fill: "var(--ui-text-label)" }}
+            axisLine={{ stroke: "var(--ui-line)" }}
             tickLine={false}
           />
           <YAxis
-            tick={{ fontSize: "0.93rem", fill: "#9cb3cb" }}
-            axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
+            tick={{ fontSize: "0.93rem", fill: "var(--ui-text-label)" }}
+            axisLine={{ stroke: "var(--ui-line)" }}
             tickLine={false}
             width={remPx(4.17)}
           />
@@ -93,12 +93,12 @@ export function TimeSeriesChart({
           {referenceLine && (
             <ReferenceLine
               y={referenceLine.value}
-              stroke={referenceLine.color ?? "#f59e0b"}
+              stroke={referenceLine.color ?? "var(--ui-warn)"}
               strokeDasharray="6 3"
               label={{
                 value: referenceLine.label,
                 position: "insideTopRight",
-                fill: referenceLine.color ?? "#f59e0b",
+                fill: referenceLine.color ?? "var(--ui-warn)",
                 fontSize: "1rem",
               }}
             />

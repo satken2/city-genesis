@@ -30,7 +30,14 @@
       "label": "Vinduesstil",
       "description": "Vinduernes udseende",
       "console": "Stil 1",
-      "signage": "Stil 2"
+      "signage": "Stil 2",
+      "capsule": "Stil 3"
+    },
+    "uiColorMode": {
+      "label": "Vinduernes farvetilstand",
+      "description": "Lysstyrken af vinduernes baggrund",
+      "dark": "Mørk",
+      "light": "Lys"
     },
     "monitor": {
       "label": "Skærm",

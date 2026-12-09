@@ -15,7 +15,7 @@
   padding: 0.5rem 0.75rem;
   border-radius: var(--ui-radius);
   background: var(--ui-plate-bg);
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   line-height: 1.4;
   box-shadow: var(--ui-plate-edge);
 }
@@ -118,8 +118,8 @@
   min-width: 1.7rem;
   height: 1.7rem;
   padding: 0 0.2rem;
-  background: var(--flat-warn);
-  color: var(--flat-sunken);
+  background: var(--ui-warn);
+  color: var(--ui-well-bg);
   font-weight: bold;
 }
 
@@ -162,5 +162,5 @@
   margin-top: 2px;
   padding-inline-start: calc(4.5rem + 20px);
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }

@@ -45,7 +45,7 @@
 
 .agent-detail-tab:hover {
   background: var(--ui-tab-hover);
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 .agent-detail-tab--active,
@@ -97,7 +97,7 @@
 }
 
 .agent-detail-alert-card--actionable:focus-visible {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
@@ -141,7 +141,7 @@
 .agent-detail-utilization-target-title {
   font-size: 0.97rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   white-space: nowrap;
 }
 
@@ -214,7 +214,7 @@
   background: var(--ui-key-on-bg);
   color: var(--ui-key-on-fg);
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   box-shadow: var(--ui-key-edge);
   padding: 5px 10px;
   font-size: 1rem;

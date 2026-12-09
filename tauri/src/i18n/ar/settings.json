@@ -30,7 +30,14 @@
       "label": "نمط النوافذ",
       "description": "مظهر النوافذ",
       "console": "النمط 1",
-      "signage": "النمط 2"
+      "signage": "النمط 2",
+      "capsule": "النمط 3"
+    },
+    "uiColorMode": {
+      "label": "وضع ألوان النوافذ",
+      "description": "سطوع خلفية النوافذ",
+      "dark": "داكن",
+      "light": "فاتح"
     },
     "monitor": {
       "label": "الشاشة",

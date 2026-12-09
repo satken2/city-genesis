@@ -38,7 +38,7 @@
 .grading-height-note {
   font-size: 0.93rem;
   line-height: 1.4;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 /* Fixed to the panel bottom. Fill with the window background so scrolled content does not show through. */
@@ -46,7 +46,7 @@
   position: sticky;
   bottom: 0;
   margin-top: auto;
-  background: var(--ui-window-bg);
+  background: var(--ui-window-fill);
 }
 
 .grading-actions {
@@ -64,7 +64,7 @@
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);
   cursor: pointer;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   text-align: center;
   transition: background 0.15s ease;
 }

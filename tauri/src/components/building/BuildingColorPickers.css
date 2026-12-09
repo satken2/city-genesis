@@ -13,6 +13,6 @@
 
 .building-color-label {
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   white-space: nowrap;
 }

@@ -37,7 +37,7 @@
 }
 
 .donut-gauge__value {
-  fill: var(--flat-text);
+  fill: var(--ui-text);
   font-size: 1.76rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -46,7 +46,7 @@
 }
 
 .donut-gauge__label {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-weight: 600;
   font-size: 1rem;
   text-align: center;
@@ -54,7 +54,7 @@
 }
 
 .donut-gauge__detail {
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
   text-align: center;

@@ -72,7 +72,7 @@ export function ParamGraphOverlay({
 
   const xLabel = t(`paramSetup.param.${paramKey}.graphX`, { defaultValue: graph.x.label });
   const yLabel = t(`paramSetup.param.${paramKey}.graphY`, { defaultValue: graph.y.label });
-  const axisTick = { fontSize: "0.93rem", fill: "#9cb3cb" };
+  const axisTick = { fontSize: "0.93rem", fill: "var(--ui-text-label)" };
 
   return (
     <div className="param-graph-overlay" onMouseDown={onClose}>
@@ -96,7 +96,7 @@ export function ParamGraphOverlay({
                 domain={[graph.x.min, graph.x.max]}
                 tickFormatter={formatTick}
                 tick={axisTick}
-                axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
+                axisLine={{ stroke: "var(--ui-line)" }}
                 tickLine={false}
               />
               <YAxis
@@ -107,7 +107,7 @@ export function ParamGraphOverlay({
                 allowDataOverflow
                 tickFormatter={formatTick}
                 tick={axisTick}
-                axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
+                axisLine={{ stroke: "var(--ui-line)" }}
                 tickLine={false}
                 width={remPx(4.17)}
               />

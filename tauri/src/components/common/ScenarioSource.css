@@ -12,7 +12,7 @@
  */
 .scenario-badge,
 .required-pack {
-  --status-color: var(--flat-text-label);
+  --status-color: var(--ui-text-label);
   --status-text: var(--ui-well-bg);
   padding: 2px 8px;
   border-radius: var(--ui-well-radius);
@@ -23,37 +23,37 @@
 }
 
 .scenario-badge--bundled {
-  --status-color: var(--flat-good);
+  --status-color: var(--ui-good);
 }
 
 .scenario-badge--workshop {
-  --status-color: var(--flat-text-body);
+  --status-color: var(--ui-text-body);
 }
 
 .scenario-badge--dlc {
   --status-color: var(--flat-series-7);
-  --status-text: var(--flat-text);
+  --status-text: var(--ui-text);
 }
 
 .scenario-badge--official {
-  --status-color: var(--flat-accent);
+  --status-color: var(--ui-accent);
 }
 
 .required-packs-label {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 0.9rem;
 }
 
 .required-pack--owned {
-  --status-color: var(--flat-good);
+  --status-color: var(--ui-good);
 }
 
 .required-pack--not_owned {
-  --status-color: var(--flat-danger);
+  --status-color: var(--ui-danger);
 }
 
 .required-pack--unverified {
-  --status-color: var(--flat-warn);
+  --status-color: var(--ui-warn);
 }
 
 /* SaveVersionInfo. Stack saved-version row, required packs, and reasons loading is unavailable. */
@@ -61,12 +61,12 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 0.93rem;
 }
 
 .save-version-info-reason {
   margin: 0;
-  color: var(--flat-danger);
+  color: var(--ui-danger);
   font-size: 0.93rem;
 }

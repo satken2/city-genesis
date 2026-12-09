@@ -24,13 +24,13 @@
   margin: 0;
   font-size: 1rem;
   line-height: 1.6;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .credits-empty {
   margin: 0;
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .credits-group {
@@ -46,15 +46,15 @@
   padding-inline: 10px 0;
   font-size: 1.3rem;
   font-weight: 600;
-  color: var(--flat-text);
-  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--flat-accent);
+  color: var(--ui-text);
+  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--ui-accent);
 }
 
 .credits-card {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  background-color: var(--flat-sunken);
+  background-color: var(--ui-well-bg);
   box-shadow: var(--flat-shadow);
 }
 
@@ -63,7 +63,7 @@
   flex-direction: column;
   gap: 3px;
   padding: 10px 14px;
-  background-color: var(--flat-surface);
+  background-color: var(--ui-plate-bg);
 }
 
 /* Put asset and license names on one row, with the license aligned right. */
@@ -77,7 +77,7 @@
 .credits-title {
   font-size: 1.2rem;
   font-weight: 600;
-  color: var(--flat-text);
+  color: var(--ui-text);
 }
 
 /* Links use button elements; reset default appearance to look like text. */
@@ -88,7 +88,7 @@
   background: none;
   font-family: inherit;
   text-align: start;
-  color: var(--flat-accent);
+  color: var(--ui-accent);
   cursor: pointer;
 }
 
@@ -99,8 +99,8 @@
 .credits-license {
   margin-inline-start: auto;
   padding: 2px 6px;
-  background-color: var(--flat-sunken);
-  color: var(--flat-text-body);
+  background-color: var(--ui-well-bg);
+  color: var(--ui-text-body);
   font-size: 0.93rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -109,12 +109,12 @@
 
 .credits-attribution {
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 .credits-note {
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 /* License-prescribed wording. Use monospace on a recessed surface to signal the text is unmodified. */
@@ -124,21 +124,21 @@
   gap: 2px;
   margin-top: 4px;
   padding: 6px 8px;
-  background-color: var(--flat-sunken);
+  background-color: var(--ui-well-bg);
 }
 
 .credits-required-label {
   font-size: 0.93rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .credits-required-body {
   font-family: "Consolas", "Courier New", monospace;
   font-size: 1rem;
   line-height: 1.6;
-  color: var(--flat-text);
+  color: var(--ui-text);
   white-space: pre-wrap;
   word-break: break-word;
 }

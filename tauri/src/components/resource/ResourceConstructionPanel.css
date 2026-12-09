@@ -23,7 +23,7 @@
 .pc-section-title {
   font-size: 1.18rem;
   font-weight: 600;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 8px;
@@ -45,7 +45,7 @@
 }
 
 .pc-select:focus {
-  outline: 2px solid var(--flat-accent);
+  outline: 2px solid var(--ui-accent);
   outline-offset: -2px;
 }
 
@@ -64,7 +64,7 @@
 
 .pc-settings-label {
   font-size: 1rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   min-width: max-content;
 }
 
@@ -90,7 +90,7 @@
 }
 
 .pc-info-label {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-weight: 600;
   font-size: 1rem;
 }
@@ -104,14 +104,14 @@
 /* Preset explanation and interpretation of inputs (ResourcePresetHint) */
 .pc-hint {
   font-size: 0.97rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   line-height: 1.5;
   margin-top: 4px;
 }
 
 .pc-no-nodes-message {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   text-align: center;
   padding: 8px;
 }
@@ -133,7 +133,7 @@
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);
   cursor: pointer;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   text-align: center;
   transition: background 0.15s ease;
 }
@@ -159,7 +159,7 @@
 
 /* ---- Loading / empty ---- */
 .pc-muted {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 1rem;
   text-align: center;
   padding: 8px;

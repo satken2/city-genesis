@@ -5,12 +5,12 @@
   flex-direction: column;
   min-width: 54rem;
   gap: 0.5rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 .zone-list-tab__message {
   padding: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .zone-list-tab__legend {
@@ -32,7 +32,7 @@
 
 .zone-list-tab__columns h4 {
   margin: 0;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   font-size: 1rem;
   font-weight: 600;
 }
@@ -49,7 +49,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 0.85rem;
   font-weight: 400;
   white-space: nowrap;
@@ -59,7 +59,7 @@
   display: inline-block;
   width: 0.9rem;
   height: 0.3rem;
-  background: var(--flat-accent);
+  background: var(--ui-accent);
 }
 
 .zone-list-tab__swatch--capacity {
@@ -104,7 +104,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .zone-list-card__row dd {
@@ -121,7 +121,7 @@
 }
 
 .zone-list-card__graphic:focus-visible {
-  outline: 1px solid var(--flat-accent);
+  outline: 1px solid var(--ui-accent);
 }
 
 .zone-list-card__graphic:hover,
@@ -181,7 +181,7 @@
 }
 
 .zone-list-card__missing {
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 .zone-list-card__tooltip {
@@ -193,7 +193,7 @@
   padding: 0.5rem 0.7rem;
   border-radius: var(--ui-well-radius);
   background: var(--ui-pop-bg);
-  color: var(--flat-text);
+  color: var(--ui-text);
   box-shadow: var(--ui-pop-edge);
   font-size: 1rem;
   font-variant-numeric: tabular-nums;

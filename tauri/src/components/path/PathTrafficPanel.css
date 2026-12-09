@@ -35,7 +35,7 @@
 }
 
 .path-traffic-list-title {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-weight: 600;
   font-size: 1.11rem;
 }
@@ -95,7 +95,7 @@
 .path-traffic-row__count {
   text-align: end;
   font-size: 1rem;
-  color: var(--flat-text);
+  color: var(--ui-text);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -116,14 +116,14 @@
 }
 
 .path-save-error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
   font-size: 1rem;
 }
 
 .path-save-btn {
   padding: 4px 14px;
   font-size: 1rem;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-on-bg);
   border: none;
   color: var(--ui-key-on-fg);

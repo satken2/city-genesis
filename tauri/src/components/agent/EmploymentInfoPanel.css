@@ -20,7 +20,7 @@
 .employment-chart-title {
   font-size: 1.06rem;
   font-weight: 600;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   margin-bottom: 6px;
   text-align: center;
 }
@@ -54,7 +54,7 @@
 }
 
 .employment-legend-label {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .employment-info-bottom {
@@ -65,7 +65,7 @@
 }
 
 .employment-info-bottom-title {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-weight: 600;
   font-size: 1.11rem;
   margin-bottom: 4px;

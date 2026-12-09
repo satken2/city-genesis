@@ -27,8 +27,8 @@
   height: 6px;
   background: linear-gradient(
     to right,
-    var(--flat-accent) 0 var(--settings-fill),
-    var(--flat-sunken) var(--settings-fill) 100%
+    var(--ui-accent) 0 var(--settings-fill),
+    var(--ui-well-bg) var(--settings-fill) 100%
   );
 }
 
@@ -39,24 +39,24 @@
   margin-top: -6px;
   border: none;
   border-radius: 0;
-  background-color: var(--flat-text);
+  background-color: var(--ui-text);
   transition: background-color 0.15s ease;
 }
 
 .settings-slider:hover::-webkit-slider-thumb,
 .settings-slider:active::-webkit-slider-thumb {
-  background-color: var(--flat-accent);
+  background-color: var(--ui-accent);
 }
 
 /* Firefox for Linux development: ::-moz-range-progress handles the filled segment. */
 .settings-slider::-moz-range-track {
   height: 6px;
-  background-color: var(--flat-sunken);
+  background-color: var(--ui-well-bg);
 }
 
 .settings-slider::-moz-range-progress {
   height: 6px;
-  background-color: var(--flat-accent);
+  background-color: var(--ui-accent);
 }
 
 .settings-slider::-moz-range-thumb {
@@ -64,7 +64,7 @@
   height: 18px;
   border: none;
   border-radius: 0;
-  background-color: var(--flat-text);
+  background-color: var(--ui-text);
 }
 
 .settings-slider-value {
@@ -73,7 +73,7 @@
   text-align: end;
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
 }
 
 /*
@@ -89,13 +89,13 @@
   height: 7px;
   margin-inline-end: 6px;
   vertical-align: baseline;
-  background-color: var(--flat-text-muted);
+  background-color: var(--ui-text-muted);
 }
 
 .settings-status-dot--on {
-  background-color: var(--flat-good);
+  background-color: var(--ui-good);
 }
 
 .settings-status-dot--busy {
-  background-color: var(--flat-warn);
+  background-color: var(--ui-warn);
 }

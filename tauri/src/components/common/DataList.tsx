@@ -95,8 +95,8 @@ export function DataList({ values, formatter, clampRange }: DataListProps) {
               <BarChart data={chartData}>
                 <XAxis
                   dataKey="index"
-                  tick={{ fontSize: "0.93rem", fill: "#9cb3cb" }}
-                  axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
+                  tick={{ fontSize: "0.93rem", fill: "var(--ui-text-label)" }}
+                  axisLine={{ stroke: "var(--ui-line)" }}
                   tickLine={false}
                 />
                 <Tooltip

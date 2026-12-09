@@ -30,7 +30,14 @@
       "label": "Stile delle finestre",
       "description": "Aspetto delle finestre",
       "console": "Stile 1",
-      "signage": "Stile 2"
+      "signage": "Stile 2",
+      "capsule": "Stile 3"
+    },
+    "uiColorMode": {
+      "label": "Modalità colore delle finestre",
+      "description": "Luminosità dello sfondo delle finestre",
+      "dark": "Scura",
+      "light": "Chiara"
     },
     "monitor": {
       "label": "Monitor",

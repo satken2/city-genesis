@@ -25,7 +25,7 @@
   align-items: center;
   gap: 3px;
   font-size: 0.83rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   white-space: nowrap;
 }
 
@@ -66,7 +66,7 @@
 
 .budget-actual-graph__cat-label {
   font-size: 0.83rem;
-  color: var(--flat-text-body);
+  color: var(--ui-text-body);
   white-space: nowrap;
   width: 32px;
   flex-shrink: 0;

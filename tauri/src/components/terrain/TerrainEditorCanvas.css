@@ -423,8 +423,8 @@
   overflow-y: auto;
   border: none;
   padding: 16px;
-  color: var(--flat-text);
-  background: var(--flat-surface);
+  color: var(--ui-text);
+  background: var(--ui-plate-bg);
   box-shadow: var(--flat-shadow);
 }
 .terrain-editor-metadata-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }

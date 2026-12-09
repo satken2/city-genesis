@@ -6,7 +6,7 @@
   width: 100%;
   height: 100%;
   min-height: 36rem;
-  color: var(--flat-text);
+  color: var(--ui-text);
   box-sizing: border-box;
   gap: 14px;
 }
@@ -17,11 +17,11 @@
   place-items: center;
   height: 200px;
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .finance-window-error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }
 
 /* Left column: the two history charts share the height. */
@@ -69,5 +69,5 @@
   place-items: center;
   flex-grow: 1;
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }

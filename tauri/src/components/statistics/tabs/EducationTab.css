@@ -5,7 +5,7 @@
   gap: 12px;
   height: 100%;
   width: 100%;
-  color: var(--flat-text);
+  color: var(--ui-text);
   box-sizing: border-box;
 }
 
@@ -113,7 +113,7 @@
 }
 
 .edu-legend__label {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   flex-grow: 1;
   white-space: nowrap;
   overflow: hidden;
@@ -122,7 +122,7 @@
 
 .edu-legend__value {
   font-weight: 600;
-  color: var(--flat-text);
+  color: var(--ui-text);
   flex-shrink: 0;
 }
 
@@ -163,7 +163,7 @@
   height: 100%;
   min-height: 60px;
   padding: 12px;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   font-size: 1rem;
 }
 
@@ -187,7 +187,7 @@
 
 .edu-schools-table td {
   padding: 5px 8px;
-  color: var(--flat-text);
+  color: var(--ui-text);
   border-bottom: var(--ui-rule);
   background: var(--ui-field-bg);
   background-clip: padding-box;
@@ -206,7 +206,7 @@
 }
 
 .edu-schools-table__cell--muted {
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
 }
 
 .edu-schools-table__cell--meter {
@@ -254,14 +254,14 @@
 
 .edu-skill-card__capacity-label {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .edu-no-capacity {
   font-size: 1rem;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
 }
 
 /* Loading and errors */
@@ -270,10 +270,10 @@
   display: grid;
   place-items: center;
   height: 200px;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   font-size: 1rem;
 }
 
 .stats-tab-error {
-  color: var(--flat-danger);
+  color: var(--ui-danger);
 }

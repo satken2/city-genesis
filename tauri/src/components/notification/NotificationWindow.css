@@ -21,9 +21,9 @@
   gap: 12px;
   width: 100%;
   padding: 12px 16px;
-  background: var(--ui-window-bg);
+  background: var(--ui-window-fill);
   box-shadow: var(--ui-window-edge);
-  color: var(--flat-text);
+  color: var(--ui-text);
   box-sizing: border-box;
 }
 

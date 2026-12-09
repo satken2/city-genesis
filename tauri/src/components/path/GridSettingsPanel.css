@@ -17,7 +17,7 @@
   height: 36px;
   padding: 4px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);
@@ -70,7 +70,7 @@
   height: 26px;
   padding: 2px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   box-shadow: var(--ui-key-edge);
   cursor: pointer;
@@ -95,7 +95,7 @@
   text-align: center;
   font-family: "Consolas", "Menlo", monospace;
   font-size: 1rem;
-  color: var(--flat-text);
+  color: var(--ui-text);
   line-height: 2.41rem;
 }
 
@@ -114,14 +114,14 @@
 
 .gs-guidance-text {
   font-size: 1rem;
-  color: var(--flat-text-label);
+  color: var(--ui-text-label);
   line-height: 1.3;
 }
 
 .gs-cancel-btn {
   padding: 4px 8px;
   border: none;
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   box-shadow: var(--ui-key-edge);

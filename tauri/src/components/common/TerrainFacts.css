@@ -9,8 +9,8 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  border-top: 1px solid var(--ui-line);
+  border-bottom: 1px solid var(--ui-line);
 }
 
 .terrain-facts::before {
@@ -20,7 +20,7 @@
   inset-inline-start: 0;
   width: 2.6rem;
   height: 2px;
-  background: var(--flat-accent);
+  background: var(--ui-accent);
 }
 
 .terrain-fact {
@@ -40,7 +40,7 @@
 }
 
 .terrain-fact + .terrain-fact {
-  border-inline-start: 1px solid rgba(255, 255, 255, 0.09);
+  border-inline-start: 1px solid var(--ui-line);
 }
 
 .terrain-fact dt {
@@ -48,7 +48,7 @@
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0.04em;
-  color: var(--flat-text-muted);
+  color: var(--ui-text-muted);
   overflow-wrap: anywhere;
 }
 
@@ -62,7 +62,7 @@
   font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.3;
-  color: var(--flat-text);
+  color: var(--ui-text);
   overflow-wrap: anywhere;
 }
 

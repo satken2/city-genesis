@@ -249,7 +249,7 @@ export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
           {masked ? t("achievements.hiddenQuestDesc") : resolveLocalizedText(quest.description, i18n.language)}
         </p>
         {!masked && <>
-          <Meter value={progress} color="var(--flat-accent)" />
+          <Meter value={progress} color="var(--ui-accent)" />
           <div className="quest-card__foot">
             <div className="quest-card__clauses">
               {quest.clause_states.map((cs) => <ClauseRow key={cs.clause_key} clause={cs} />)}
@@ -377,14 +377,14 @@ export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
             <div className="resident-score-chart">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={history} stackOffset="sign" margin={{ top: 8, right: 12, bottom: 4, left: 0 }} accessibilityLayer>
-                  <CartesianGrid vertical={false} stroke="#26374d" />
-                  <XAxis dataKey="epoch" tick={{ fill: "#a4bccc", fontSize: "1rem" }} minTickGap={24} tickLine={false} />
-                  <YAxis domain={historyMode === "household" ? [historyMinimum, MAX_SCORE_PER_HOUSEHOLD] : ["auto", "auto"]} ticks={historyMode === "household" ? [-1, -0.5, 0, 0.5, 1, 1.5, 2].filter((value) => value >= historyMinimum) : undefined} tick={{ fill: "#a4bccc", fontSize: "1rem" }} tickFormatter={(value: number) => fmt(value)} width={remPx(4.63)} tickLine={false} />
-                  <ReferenceLine y={0} stroke="#a4bccc" />
+                  <CartesianGrid vertical={false} stroke="var(--ui-line)" />
+                  <XAxis dataKey="epoch" tick={{ fill: "var(--ui-text-label)", fontSize: "1rem" }} minTickGap={24} tickLine={false} />
+                  <YAxis domain={historyMode === "household" ? [historyMinimum, MAX_SCORE_PER_HOUSEHOLD] : ["auto", "auto"]} ticks={historyMode === "household" ? [-1, -0.5, 0, 0.5, 1, 1.5, 2].filter((value) => value >= historyMinimum) : undefined} tick={{ fill: "var(--ui-text-label)", fontSize: "1rem" }} tickFormatter={(value: number) => fmt(value)} width={remPx(4.63)} tickLine={false} />
+                  <ReferenceLine y={0} stroke="var(--ui-text-label)" />
                   <Tooltip content={({ active, payload, label }) => active && payload?.length ? <div className="resident-score-tooltip"><strong>{t("achievements.epochLabel", { epoch: label })}</strong>{payload.map((entry) => <div key={String(entry.dataKey)}>{entry.name}: {fmt(Number(entry.value), 2)} {t("achievements.points")}</div>)}</div> : null} />
                   <Bar dataKey="qol" name={t("achievements.qolScore")} stackId="score" fill="#4ea1ff" maxBarSize={30} isAnimationActive={false} />
                   <Bar dataKey="penalty" name={t("achievements.collapsePenalty")} stackId="score" fill="#ff9a9a" maxBarSize={30} isAnimationActive={false} />
-                  <Line dataKey="score" name={t("achievements.finalScore")} stroke="#e0e0e0" strokeWidth={2} dot={{ r: 2 }} isAnimationActive={false} />
+                  <Line dataKey="score" name={t("achievements.finalScore")} stroke="var(--ui-text)" strokeWidth={2} dot={{ r: 2 }} isAnimationActive={false} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>

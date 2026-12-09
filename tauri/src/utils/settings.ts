@@ -13,6 +13,8 @@ export type AppSettings = {
   font_size: number;
   /** UI テーマ(UI_THEMES)。ルート要素の data-ui-theme に入り、App.css の役割トークンの値の組を選ぶ。 */
   ui_theme: string;
+  /** UI の明暗(UI_COLOR_MODES)。ルート要素の data-ui-mode に入り、テーマと組み合わせて色の値の組を選ぶ。 */
+  ui_color_mode: string;
   volumes: Record<string, number>;
   monitor_index: number;
   /** Whether to show the top hint bar. */
@@ -32,7 +34,10 @@ export type AppSettings = {
 };
 
 /** UI テーマ。先頭が既定で、Rust の AppSettings の既定値と揃える。名前は i18n の settings.uiTheme.<名前>。 */
-export const UI_THEMES = ["console", "signage"] as const;
+export const UI_THEMES = ["console", "signage", "capsule"] as const;
+
+/** UI の明暗。先頭が既定で、Rust の AppSettings の既定値と揃える。名前は i18n の settings.uiColorMode.<名前>。 */
+export const UI_COLOR_MODES = ["dark", "light"] as const;
 
 /**
  * Load application settings from file. Call Rust load_app_settings to restore persisted JSON settings.

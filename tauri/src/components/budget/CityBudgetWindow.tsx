@@ -194,15 +194,15 @@ const FORECAST_HORIZON = 4;
 /** Cash trend colors: actual = dark blue; current = accent color; forecast = gray dashed line. */
 const COLOR_RESERVES_ACTUAL = "#2c5687";
 const COLOR_RESERVES_CURRENT = "#4ea1ff";
-const COLOR_RESERVES_FORECAST = "#6b8299";
+const COLOR_RESERVES_FORECAST = "var(--ui-text-muted)";
 
 /**
  * Chart axis/grid colors. Match shared flat design tokens (--flat-* in App.css), but keep literal
  * values because recharts cannot resolve CSS variables passed directly as SVG attributes.
  */
-const CHART_AXIS_TEXT = "#a4bccc";
-const CHART_AXIS_LINE = "#2c3646";
-const CHART_GRID_LINE = "#22303f";
+const CHART_AXIS_TEXT = "var(--ui-text-label)";
+const CHART_AXIS_LINE = "var(--ui-line)";
+const CHART_GRID_LINE = "var(--ui-line)";
 const CHART_CURSOR_FILL = "rgba(78, 161, 255, 0.08)";
 const CHART_ZERO_LINE = "#ff9a9a";
 
@@ -305,7 +305,7 @@ function buildReservesChartData(
 }
 
 /** Total line color in the tax revenue trend chart. Neutral, avoiding tax colors in TAX_REVENUE_META. */
-const COLOR_TAX_REVENUE_TOTAL = "#e2e8f0";
+const COLOR_TAX_REVENUE_TOTAL = "var(--ui-text)";
 
 /**
  * Tax revenue trend data. One row per epoch with actual amounts by tax (ledger key) and total
