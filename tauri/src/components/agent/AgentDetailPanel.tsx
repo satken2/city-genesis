@@ -137,13 +137,13 @@ export function AgentDetailPanel({
   const hasSupplyGraph = agentData?.agent_id === Number(currentEntityId) && supportsSupplyGraph(agentData, masterData);
   const supplyGraph = useSupplyGraph(apiBaseUrl, currentEntityId, hasSupplyGraph);
 
-  // "Construction cost per epoch" and "remaining construction time (epochs)" for buildings under construction.
+  // "Construction cost per epoch" and "remaining construction time (epochs)" for public buildings under construction.
   // (Cost and construction time calculations are centralized in get_budget_agents and fetched by a shared hook.)
   const { costPerEpoch: constructionCostPerEpoch, remainingEpochs } = useConstructionBudgetRow(
     apiBaseUrl,
     "agent",
     currentEntityId,
-    agentData?.status === STATUS_CONSTRUCTING,
+    Boolean(agentData?.public_facility) && agentData?.status === STATUS_CONSTRUCTING,
     refreshKey,
   );
 
@@ -586,8 +586,8 @@ export function AgentDetailPanel({
       )}
 
       {/*
- * Public facilities show a control panel card combining operation buttons, target utilization,
- * and abandonment. Other agents keep the operation button row and target utilization card separate.
+ * Public facilities show a control panel card combining operation buttons, target utilization
+ * / construction speed, and abandonment. Private agents only show the operation button row.
  */}
       {agentData.public_facility ? (
         <PublicFacilityPanel
@@ -601,51 +601,11 @@ export function AgentDetailPanel({
           remainingEpochs={remainingEpochs}
         />
       ) : (
-      <>
-      <AgentOperationPanel
-        agent={agentData}
-        apiBaseUrl={apiBaseUrl}
-        onActionPerformed={() => setRefreshKey((k) => k + 1)}
-      />
-
-      {(() => {
-        const agentMaster = masterData?.agents[agentData.variant];
-        // Target utilization is a player control for both the spare-capacity (>0) and fixed-quantity (<0) methods.
-        const isHeadroomFacility = (agentMaster?.production_headroom ?? 0) !== 0;
-        // For buildings under construction, utilization_target adjusts "construction speed" (up to 500%).
-        const isConstructing = agentData.status === STATUS_CONSTRUCTING;
-        if (!isConstructing && !isHeadroomFacility) return null;
-
-        const sliderMax = isConstructing ? 500 : 100;
-
-        return (
-          <div className="agent-detail-utilization-target">
-            <div className="agent-detail-utilization-target-header">
-              <span className="agent-detail-utilization-target-title">
-                {isConstructing
-                  ? t("agent.constructionSpeed", "建設スピード")
-                  : t("agent.utilizationTarget", "稼働率目標")}
-              </span>
-              <span className="agent-detail-utilization-target-value">
-                {utilizationTarget}%
-              </span>
-            </div>
-            <div className="agent-detail-utilization-target-slider-container">
-              <input
-                type="range"
-                min="0"
-                max={sliderMax}
-                value={utilizationTarget}
-                onChange={(e) => setUtilizationTarget(Number(e.target.value))}
-                onMouseUp={handleUtilizationTargetChange}
-                onTouchEnd={handleUtilizationTargetChange}
-                className="agent-detail-utilization-target-slider"
-              />
-            </div>
-          </div>
-        );
-      })()}
-      </>
+        <AgentOperationPanel
+          agent={agentData}
+          apiBaseUrl={apiBaseUrl}
+          onActionPerformed={() => setRefreshKey((k) => k + 1)}
+        />
       )}
 
       {/*
