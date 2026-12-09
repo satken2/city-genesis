@@ -12,7 +12,7 @@ Tenants pay rent to buildings for the use of space. A building's `rent` is the a
 
 ## 6.3. Location and relocation
 
-Facilities consider rent and business suitability; households also consider commuting, education, shopping access, and the living environment. Building pauses and redevelopment can also trigger relocation.
+Facilities consider rent and business suitability; households also consider commuting, education, shopping access, and the living environment. Building pauses and redevelopment can also trigger relocation. A facility whose business has outgrown the floor space available in its building moves to larger space in the same district.
 
 Households and facilities without premises temporarily occupy a virtual building in each district representing agents awaiting relocation. This means they have not secured residential or business space. See [households](07_households.md) for the distinction between immigrants awaiting housing and established residents.
 
