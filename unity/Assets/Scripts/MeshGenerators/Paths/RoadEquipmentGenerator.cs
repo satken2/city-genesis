@@ -48,6 +48,7 @@ public static class RoadEquipmentGenerator
         }
         float length = spline.CalculateLength();
         if (length <= EndClearance * 2f) return;
+        var along = new SplineDistanceTable(spline);
         // Omit roadside equipment in tunnels and on elevated/underground spans; outdoor lighting/planting/wiring also avoids keepClear and overhead paths.
         var structureClear = new List<Vector2>();
         foreach (var tunnel in PathTunnelParts.Ranges(spline, path))
@@ -89,7 +90,7 @@ public static class RoadEquipmentGenerator
             // Double-track poles stand on both sides. Equipment rows (0.9m inside road edge) lie outside vehicle envelopes; avoid only pole bases.
             foreach (float d in LrtRoadParts.PoleDistances(length, master.wire_spacing.Value))
                 for (int side = -1; side <= 1; side += 2)
-                    Reserve(occupied, Sample(spline, d, side * LrtRoadParts.MALL_POLE_OFFSET, surface).position, 2f);
+                    Reserve(occupied, Sample(along, d, side * LrtRoadParts.MALL_POLE_OFFSET, surface).position, 2f);
         }
         var metal = new Batch(parent, "EquipmentMetal", MaterialFor("PATH_EQUIPMENT_METAL", new Color(0.32f, 0.35f, 0.37f)));
         var concrete = new Batch(parent, "EquipmentConcrete", MaterialFor("PATH_EQUIPMENT_CONCRETE", new Color(0.62f, 0.61f, 0.57f)));
@@ -109,7 +110,7 @@ public static class RoadEquipmentGenerator
             {
                 if (LrtPlatformParts.Contains(outdoorClear, distance)) { previous = null; continue; }
                 if (access?.Blocks(1, distance, 1f) == true) continue;
-                Pose pose = Sample(spline, distance, offset, surface);
+                Pose pose = Sample(along, distance, offset, surface);
                 // Do not connect across omitted poles, preventing wires from piercing overhead paths, bridges, or tunnels.
                 if (Covered(utilityPart, pose)) { previous = null; continue; }
                 if (!Reserve(occupied, pose.position, 2f)) continue;
@@ -138,7 +139,7 @@ public static class RoadEquipmentGenerator
                 for (int side = firstSide; side <= 1; side += 2)
                 {
                     if (access?.Blocks(side, distance, 1f) == true) continue;
-                    Pose pose = Sample(spline, distance, offset * side, surface);
+                    Pose pose = Sample(along, distance, offset * side, surface);
                     if (Covered("streetlight", pose) || !Reserve(occupied, pose.position, 2f)) continue;
                     if (PlacePrefab(parent, Prefab("streetlight"), pose, sink, faceRoad: true)) continue;
                     metal.Box(pose, new Vector3(0f, 3f, 0f), new Vector3(0.12f, 6f, 0.12f));
@@ -157,7 +158,7 @@ public static class RoadEquipmentGenerator
                 foreach (float distance in Distances(length, spacing, spacing * .5f, outdoorClear))
                 {
                     if (distance < centerWidth * .5f + EndClearance || distance > length - centerWidth * .5f - EndClearance) continue;
-                    Pose pose = Sample(spline, distance, 0f, centerSurface);
+                    Pose pose = Sample(along, distance, 0f, centerSurface);
                     if (!Covered("center_tree", pose) && Reserve(occupied, pose.position, 3f)) PlacePrefab(parent, centerTree, pose, sink);
                 }
             }
@@ -165,7 +166,7 @@ public static class RoadEquipmentGenerator
                 for (int side = centralMall ? 1 : -1; side <= 1; side += 2)
                 {
                     if (access?.Blocks(side, distance, 1.5f) == true) continue;
-                    Pose pose = Sample(spline, distance, offset * side, surface);
+                    Pose pose = Sample(along, distance, offset * side, surface);
                     if (Covered("tree", pose) || !Reserve(occupied, pose.position, 3f)) continue;
                     if (PlacePrefab(parent, Prefab("tree"), pose, sink)) continue;
                     concrete.Box(pose, new Vector3(0f, 1f, 0f), new Vector3(0.2f, 2f, 0.2f));
@@ -201,7 +202,7 @@ public static class RoadEquipmentGenerator
                 float middle = (start + d) * .5f;
                 if (LrtPlatformParts.Contains(outdoorClear, middle)) continue;
                 if (side != 0 && access?.Blocks(side, middle, (d - start) * .5f + .05f) == true) continue;
-                PlacePanel(parent, Prefab(part), Sample(spline, start, lateral, height).position, Sample(spline, d, lateral, height).position, sink);
+                PlacePanel(parent, Prefab(part), Sample(along, start, lateral, height).position, Sample(along, d, lateral, height).position, sink);
             }
         }
 
@@ -216,7 +217,7 @@ public static class RoadEquipmentGenerator
                 for (int side = pair ? -1 : 1; side <= 1; side += 2)
                 {
                     if (access?.Blocks(side, distance, clearance) == true) continue;
-                    Pose pose = Sample(spline, distance, lateral * side, surface);
+                    Pose pose = Sample(along, distance, lateral * side, surface);
                     // Center-island benches face outward. Two-row layouts face the central aisle, keeping shop fronts clear.
                     if (centralMall && part == "bench") pose.rotation *= Quaternion.Euler(0f, 180f, 0f);
                     if (Reserve(occupied, pose.position, part == "bench" && centralMall ? 1.8f : clearance))
@@ -234,7 +235,7 @@ public static class RoadEquipmentGenerator
                 : SurfaceHeight(path, "body");
             for (int side = -1; side <= 1; side += 2)
             {
-                Pose previous = Sample(spline, EndClearance, side * fenceOffset, fenceSurface);
+                Pose previous = Sample(along, EndClearance, side * fenceOffset, fenceSurface);
                 if (!LrtPlatformParts.Contains(structureClear, EndClearance) && access?.Blocks(side, EndClearance, .05f) != true)
                     metal.Box(previous, new Vector3(0f, 0.5f, 0f), new Vector3(0.07f, 1f, 0.07f));
                 // Close fence ends independently of sidewalks. No automatic connection across intersections, preserving access.
@@ -242,7 +243,7 @@ public static class RoadEquipmentGenerator
                 {
                     float previousDistance = d;
                     d = Mathf.Min(d + PanelLength, length - EndClearance);
-                    Pose next = Sample(spline, d, side * fenceOffset, fenceSurface);
+                    Pose next = Sample(along, d, side * fenceOffset, fenceSurface);
                     float middle = (d + previousDistance) * .5f;
                     if (!LrtPlatformParts.Contains(structureClear, d) && access?.Blocks(side, d, .05f) != true)
                         metal.Box(next, new Vector3(0f, 0.5f, 0f), new Vector3(0.07f, 1f, 0.07f));
@@ -274,9 +275,44 @@ public static class RoadEquipmentGenerator
             if (!LrtPlatformParts.Contains(keepClear, d)) yield return d;
     }
 
-    private static Pose Sample(SplineComputer spline, float distance, float offset, float surface)
+    /// <summary>
+    /// スプラインの始点からの距離を位置(percent)に変える表。Travel(0, 距離) は毎回始点からサンプルを辿るので、
+    /// 全長に沿って設備を並べると全長の2乗の時間がかかる。サンプル間の補間は Travel と同じ。
+    /// </summary>
+    private sealed class SplineDistanceTable
     {
-        var sample = spline.Evaluate(RoadPath.ClampSplinePercent(spline.Travel(0, distance, Spline.Direction.Forward)));
+        public readonly SplineComputer spline;
+        private readonly SplineSample[] samples;
+        private readonly float[] cumulative;
+
+        public SplineDistanceTable(SplineComputer spline)
+        {
+            this.spline = spline;
+            var collection = new SampleCollection();
+            spline.GetSamples(collection);
+            samples = collection.samples;
+            cumulative = new float[samples.Length];
+            for (int i = 1; i < samples.Length; i++)
+                cumulative[i] = cumulative[i - 1] + Vector3.Distance(samples[i - 1].position, samples[i].position);
+        }
+
+        public double Percent(float distance)
+        {
+            if (samples.Length == 0) return 0.0;
+            int i = System.Array.BinarySearch(cumulative, distance);
+            if (i >= 0) return samples[i].percent;
+            i = ~i;
+            if (i == 0) return samples[0].percent;
+            if (i >= samples.Length) return samples[samples.Length - 1].percent;
+            float span = cumulative[i] - cumulative[i - 1];
+            double t = span > 0f ? (distance - cumulative[i - 1]) / span : 1.0;
+            return samples[i - 1].percent + (samples[i].percent - samples[i - 1].percent) * t;
+        }
+    }
+
+    private static Pose Sample(SplineDistanceTable along, float distance, float offset, float surface)
+    {
+        var sample = along.spline.Evaluate(RoadPath.ClampSplinePercent(along.Percent(distance)));
         Vector3 forward = Vector3.ProjectOnPlane(sample.forward, Vector3.up).normalized;
         if (forward.sqrMagnitude < 0.001f) forward = Vector3.forward;
         Vector3 right = Vector3.Cross(Vector3.up, forward);
