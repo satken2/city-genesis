@@ -46,7 +46,7 @@ public static class SuspensionBridgeGenerator
         string truss = $"{PathParts.Folder(path)}/truss";
         if (PathDrawContext.ResolvePrefab(truss, null, out _) != null)
             RoadPath.CreateSplineMesh(parent, spline, truss, width, 0, RoadPartHeights.BODY_ABOVE_SPLINE,
-                stretchToWidth: false, maxTileLength: 0, roadSurface: false);
+                stretchToWidth: false, maxTileLength: 0, roadSurface: false, sectionLod: false);
     }
 
     /// <summary>

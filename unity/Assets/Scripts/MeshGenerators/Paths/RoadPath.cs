@@ -345,9 +345,13 @@ public class RoadPath : IPathMeshGenerator
     /// (e.g. station-house footbridges) to preserve authored design-unit size.
     /// </param>
     /// <param name="roadSurface">
-    /// 路面幅での横方向の伸縮と、路面用の区間LODを使うかどうか。高さはモデルの原点基準で配置する。
+    /// 路面として置くかどうか(幅を上面に合わせる・路面標示・轍)。高さはモデルの原点基準で配置する。
     /// </param>
-    public static GameObject CreateSplineMesh(GameObject parent, SplineComputer spline, string prefabName, float width, float centerOffsetX, float offsetY, bool mirrorX = false, string fallbackPrefabName = null, bool isDashed = false, bool stretchToWidth = true, double clipFrom = 0.0, double clipTo = 1.0, bool singleSpan = false, bool compensatePivot = true, float maxTileLength = MAX_EXTRUDE_TILE_LENGTH, bool roadSurface = true)
+    /// <param name="sectionLod">
+    /// スプラインが <see cref="SECTION_LOD_MIN_LENGTH"/> 以上のとき、固定区間に分けて区間ごとに描画LODを選ぶかどうか。
+    /// 作った周期の単位を区間の境界で崩せない部品と、パスの一部の範囲だけに置く部品は false にする。
+    /// </param>
+    public static GameObject CreateSplineMesh(GameObject parent, SplineComputer spline, string prefabName, float width, float centerOffsetX, float offsetY, bool mirrorX = false, string fallbackPrefabName = null, bool isDashed = false, bool stretchToWidth = true, double clipFrom = 0.0, double clipTo = 1.0, bool singleSpan = false, bool compensatePivot = true, float maxTileLength = MAX_EXTRUDE_TILE_LENGTH, bool roadSurface = true, bool sectionLod = true)
     {
         using var scope = splineMeshMarker.Auto();
         // Even through the shared construction entry point, do not widen ropeway cables to road width.
@@ -385,7 +389,7 @@ public class RoadPath : IPathMeshGenerator
         }
 
         // Sections are fractions of the given spline itself, so each span spline of a bent road is sectioned on its own.
-        if (roadSurface && !singleSpan && !isDashed && spline.CalculateLength() >= SECTION_LOD_MIN_LENGTH
+        if (sectionLod && !singleSpan && !isDashed && spline.CalculateLength() >= SECTION_LOD_MIN_LENGTH
             && parent.GetComponentInParent<SplinePartLod>() == null)
         {
             var group = new GameObject(prefabName + "_LOD");
@@ -408,7 +412,7 @@ public class RoadPath : IPathMeshGenerator
                     {
                         return CreateSplineMesh(group, spline, prefabName, width, centerOffsetX, offsetY,
                             mirrorX, fallbackPrefabName, isDashed, stretchToWidth, from, to, singleSpan,
-                            compensatePivot, maxTileLength, roadSurface);
+                            compensatePivot, maxTileLength, roadSurface, sectionLod);
                     }
                     finally { PathDrawContext.End(); }
                 });
@@ -667,7 +671,7 @@ public class RoadPath : IPathMeshGenerator
                             double to = clipFrom + (clipTo - clipFrom) * last / totalCount;
                             CreateSplineMesh(group, spline, prefabName, width, centerOffsetX, offsetY,
                                 mirrorX, fallbackPrefabName, false, stretchToWidth, from, to,
-                                false, compensatePivot, maxTileLength, roadSurface);
+                                false, compensatePivot, maxTileLength, roadSurface, sectionLod);
                         }
                         return group;
                     }
@@ -1268,7 +1272,7 @@ public class RoadPath : IPathMeshGenerator
         }
         if (ropeway)
             CreateSplineMesh(container, spline, $"{variantBase}/station_shell", width, 0f, RoadPartHeights.BODY_ABOVE_SPLINE,
-                stretchToWidth: false, maxTileLength: 0, roadSurface: false);
+                stretchToWidth: false, maxTileLength: 0, roadSurface: false, sectionLod: false);
         UnityLog.If(LocalConstants.UNITY_LOG_ROAD, () => $"[RoadPath] body: {(roadBody != null ? "生成成功" : "生成失敗（プレハブなし？）")}");
 
         if (roadBody == null)

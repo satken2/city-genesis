@@ -206,7 +206,7 @@ public static class PlatformQA
         {
             road.GetMethod("CreateSplineMesh").Invoke(null, new object[] {
                 parent, spline, $"Models/Paths/p{variant}/track", 5f, 0f, .12f, false, null,
-                false, false, 0.0, 1.0, false, true, 0f, true });
+                false, false, 0.0, 1.0, false, true, 0f, true, true });
         }
         finally { context.GetMethod("End").Invoke(null, null); }
         var intervals = new List<Vector2>();
@@ -394,7 +394,7 @@ public static class PlatformQA
             cache[$"Models/Paths/p461/{part}"] = AssetDatabase.LoadAssetAtPath<GameObject>(asset);
             road.GetMethod("CreateSplineMesh").Invoke(null, new object[] {
                 parent, spline, $"Models/Paths/p461/{part}", 5f, 0f, part=="body" ? .1f : .12f, false, null,
-                false, part=="body", 0.0, 1.0, false, true, 0f, true });
+                false, part=="body", 0.0, 1.0, false, true, 0f, true, true });
         }
         var material = new Material(Shader.Find("Standard")) { color = new Color(.28f,.3f,.32f) };
         track.GetMethod("CreatePlatformSide", BindingFlags.Static|BindingFlags.NonPublic).Invoke(null, new object[] {

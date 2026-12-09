@@ -1042,7 +1042,7 @@ public partial class PathManager : BaseApiDataManager
 
     /// <summary>
     /// Estimate whether an ungenerated path is a normal road with its body divided into SplinePartLod fixed sections.
-    /// Match RoadPath.CreateSplineMesh body-sectioning criteria (base_height<=0, not single_span,
+    /// Match RoadPath.CreateSplineMesh body-sectioning criteria (not single_span,
     /// and a spline of 256m or more: the whole length when curved, one anchor span otherwise). Exclude tracks (model_type=track).
     /// Incorrect estimates converge after one rebuild based on the actual generated HasBodySegments during reevaluation.
     /// </summary>
@@ -1053,7 +1053,7 @@ public partial class PathManager : BaseApiDataManager
         if (RoadPath.IsRopewayVariant(path.path_variant)) return false;
         if (path.status == Constants.STATUS_CONSTRUCTING) return false;
         var master = MasterDataStore.Instance?.GetPathMaster(path.path_variant);
-        if ((master?.single_span ?? false) || (master?.base_height ?? 0f) > 0f) return false;
+        if (master?.single_span ?? false) return false;
         if (path.curved) return true;
         for (int i = 1; i < anchors.Count; i++)
             if (Vector3.Distance(anchors[i - 1], anchors[i]) >= 256f) return true;
