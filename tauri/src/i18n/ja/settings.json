@@ -29,9 +29,9 @@
     "uiTheme": {
       "label": "ウィンドウのデザイン",
       "description": "ウィンドウの見た目です",
-      "console": "スタイル1",
-      "signage": "スタイル2",
-      "capsule": "スタイル3"
+      "signage": "スタイル1",
+      "capsule": "スタイル2",
+      "console": "スタイル3"
     },
     "uiColorMode": {
       "label": "ウィンドウの明るさ",

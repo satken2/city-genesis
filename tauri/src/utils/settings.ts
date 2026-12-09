@@ -34,7 +34,7 @@ export type AppSettings = {
 };
 
 /** UI テーマ。先頭が既定で、Rust の AppSettings の既定値と揃える。名前は i18n の settings.uiTheme.<名前>。 */
-export const UI_THEMES = ["console", "signage", "capsule"] as const;
+export const UI_THEMES = ["signage", "capsule", "console"] as const;
 
 /** UI の明暗。先頭が既定で、Rust の AppSettings の既定値と揃える。名前は i18n の settings.uiColorMode.<名前>。 */
 export const UI_COLOR_MODES = ["dark", "light"] as const;

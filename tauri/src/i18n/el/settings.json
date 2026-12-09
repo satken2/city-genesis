@@ -29,9 +29,9 @@
     "uiTheme": {
       "label": "Στυλ παραθύρων",
       "description": "Εμφάνιση των παραθύρων",
-      "console": "Στυλ 1",
-      "signage": "Στυλ 2",
-      "capsule": "Στυλ 3"
+      "signage": "Στυλ 1",
+      "capsule": "Στυλ 2",
+      "console": "Στυλ 3"
     },
     "uiColorMode": {
       "label": "Χρωματική λειτουργία παραθύρων",

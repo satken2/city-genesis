@@ -2,20 +2,25 @@
  * System menu (save/load) styles
  *
  * Stack icon menu items over the entire titlebar-free window, with a thin top accent marking the edge.
- * Flat styles (App.css --flat-*): items have no background until hover/focus shows a solid left block and pale
+ * UI theme role tokens (App.css --ui-*): items have no background until hover/focus shows a solid left block and pale
  * band. Distinguish action types by color; only irreversible Exit uses warning colors.
  * Overlay SaveDialog for confirmation/name input over .save-menu.
  */
 
 .save-menu {
+  --save-menu-highlight-dir: 90deg;
   position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
   padding: 12px 8px 8px;
   overflow: hidden;
-  background: radial-gradient(130% 55% at 50% 0%, rgba(78, 161, 255, 0.1), transparent 70%);
+  background: radial-gradient(130% 55% at 50% 0%, color-mix(in srgb, var(--ui-accent) 10%, transparent), transparent 70%);
   user-select: none;
+}
+
+[dir="rtl"] .save-menu {
+  --save-menu-highlight-dir: 270deg;
 }
 
 .save-menu::before {
@@ -44,7 +49,7 @@
 }
 
 .save-menu-group + .save-menu-group {
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 1px solid var(--ui-line);
 }
 
 /* Override global button defaults (border, rounded corners, translucent background). */
@@ -68,13 +73,21 @@
 .save-menu-item:hover:not(:disabled),
 .save-menu-item:focus-visible {
   color: var(--ui-text);
-  background: linear-gradient(90deg, rgba(78, 161, 255, 0.18), rgba(78, 161, 255, 0.02));
+  background: linear-gradient(
+    var(--save-menu-highlight-dir),
+    color-mix(in srgb, var(--ui-accent) 18%, transparent),
+    color-mix(in srgb, var(--ui-accent) 2%, transparent)
+  );
   box-shadow: inset calc(3px * var(--inline-sign)) 0 0 var(--ui-accent);
   outline: none;
 }
 
 .save-menu-item:active:not(:disabled) {
-  background: linear-gradient(90deg, rgba(78, 161, 255, 0.28), rgba(78, 161, 255, 0.04));
+  background: linear-gradient(
+    var(--save-menu-highlight-dir),
+    color-mix(in srgb, var(--ui-accent) 28%, transparent),
+    color-mix(in srgb, var(--ui-accent) 4%, transparent)
+  );
 }
 
 .save-menu-item:disabled {
@@ -87,7 +100,7 @@
   flex-shrink: 0;
   width: 1.65rem;
   height: 1.65rem;
-  color: #7fb6ff;
+  color: var(--ui-accent);
   transition: color 0.15s ease, transform 0.15s ease;
 }
 
@@ -96,9 +109,10 @@
   height: 100%;
 }
 
-.save-menu-item:hover:not(:disabled) .save-menu-icon {
-  color: #b9d9ff;
-  transform: translateX(1px);
+.save-menu-item:hover:not(:disabled) .save-menu-icon,
+.save-menu-item:focus-visible .save-menu-icon {
+  color: color-mix(in srgb, var(--ui-accent) 55%, var(--ui-text));
+  transform: translateX(calc(1px * var(--inline-sign)));
 }
 
 .save-menu-text {
@@ -129,24 +143,37 @@
 }
 
 .save-menu-item--danger .save-menu-icon {
-  color: #ff8f8f;
+  color: var(--ui-danger);
 }
 
 .save-menu-item--danger:hover:not(:disabled),
 .save-menu-item--danger:focus-visible {
-  background: linear-gradient(90deg, rgba(255, 107, 107, 0.18), rgba(255, 107, 107, 0.02));
-  box-shadow: inset calc(3px * var(--inline-sign)) 0 0 #ff6b6b;
+  background: linear-gradient(
+    var(--save-menu-highlight-dir),
+    color-mix(in srgb, var(--ui-danger) 18%, transparent),
+    color-mix(in srgb, var(--ui-danger) 2%, transparent)
+  );
+  box-shadow: inset calc(3px * var(--inline-sign)) 0 0 var(--ui-danger);
 }
 
-.save-menu-item--danger:hover:not(:disabled) .save-menu-icon {
-  color: #ffc2c2;
+.save-menu-item--danger:active:not(:disabled) {
+  background: linear-gradient(
+    var(--save-menu-highlight-dir),
+    color-mix(in srgb, var(--ui-danger) 28%, transparent),
+    color-mix(in srgb, var(--ui-danger) 4%, transparent)
+  );
+}
+
+.save-menu-item--danger:hover:not(:disabled) .save-menu-icon,
+.save-menu-item--danger:focus-visible .save-menu-icon {
+  color: color-mix(in srgb, var(--ui-danger) 55%, var(--ui-text));
 }
 
 /* Return to Game closes the menu; place it subtly below a separator, outside the action list. */
 .save-menu-back {
   flex-shrink: 0;
   margin-top: 4px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 1px solid var(--ui-line);
   color: var(--ui-text-label);
 }
 

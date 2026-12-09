@@ -29,9 +29,9 @@
     "uiTheme": {
       "label": "Style des fenêtres",
       "description": "Apparence des fenêtres",
-      "console": "Style 1",
-      "signage": "Style 2",
-      "capsule": "Style 3"
+      "signage": "Style 1",
+      "capsule": "Style 2",
+      "console": "Style 3"
     },
     "uiColorMode": {
       "label": "Mode de couleur des fenêtres",

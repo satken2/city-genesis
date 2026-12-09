@@ -29,9 +29,9 @@
     "uiTheme": {
       "label": "Estilo das janelas",
       "description": "Aparência das janelas",
-      "console": "Estilo 1",
-      "signage": "Estilo 2",
-      "capsule": "Estilo 3"
+      "signage": "Estilo 1",
+      "capsule": "Estilo 2",
+      "console": "Estilo 3"
     },
     "uiColorMode": {
       "label": "Modo de cor das janelas",

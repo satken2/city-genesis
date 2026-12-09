@@ -29,9 +29,9 @@
     "uiTheme": {
       "label": "Ikkunatyyli",
       "description": "Ikkunoiden ulkoasu",
-      "console": "Tyyli 1",
-      "signage": "Tyyli 2",
-      "capsule": "Tyyli 3"
+      "signage": "Tyyli 1",
+      "capsule": "Tyyli 2",
+      "console": "Tyyli 3"
     },
     "uiColorMode": {
       "label": "Ikkunoiden väritila",

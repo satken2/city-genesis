@@ -2,21 +2,34 @@ import { listen } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { DEFAULT_LANGUAGE, isSupportedLanguage } from "../utils/locale";
 import { setCurrencyUnit } from "../utils/money";
-import { loadAppSettings, type AppSettings } from "../utils/settings";
+import { UI_THEMES, loadAppSettings, type AppSettings } from "../utils/settings";
 import i18n, { initializeTranslations } from "./index";
 
 /**
  * Window labels that stay in dark mode regardless of the color-mode setting. Their own surfaces
- * (cards, top menu, hint bar, tutorial) do not follow the UI theme, so shared widgets inside them
+ * (cards, top menu, hint bar, tutorial) do not follow light mode, so shared widgets inside them
  * must not switch to light colors either.
  */
 const DARK_ONLY_WINDOW_LABELS = new Set([
   "epoch-result-card", "opening-caption", "topmenu", "hintbar", "tutorial",
 ]);
 
-function applyUiTheme(settings: AppSettings) {
-  document.documentElement.dataset.uiTheme = settings.ui_theme;
-  document.documentElement.dataset.uiMode = DARK_ONLY_WINDOW_LABELS.has(getCurrentWindow().label) ? "dark" : settings.ui_color_mode;
+/** Window labels locked to the signage dark look regardless of the player's UI theme setting. */
+const FIXED_SIGNAGE_WINDOW_LABELS = new Set(["topmenu"]);
+
+function resolveUiTheme(theme: string | undefined): string {
+  return theme && (UI_THEMES as readonly string[]).includes(theme) ? theme : UI_THEMES[0];
+}
+
+function applyUiTheme(settings?: AppSettings) {
+  const label = getCurrentWindow().label;
+  if (FIXED_SIGNAGE_WINDOW_LABELS.has(label)) {
+    document.documentElement.dataset.uiTheme = "signage";
+    document.documentElement.dataset.uiMode = "dark";
+    return;
+  }
+  document.documentElement.dataset.uiTheme = resolveUiTheme(settings?.ui_theme);
+  document.documentElement.dataset.uiMode = DARK_ONLY_WINDOW_LABELS.has(label) ? "dark" : (settings?.ui_color_mode ?? "dark");
 }
 
 /** 初回描画の前に言語・通貨単位・UI テーマと明暗を復元し、WebView の存続中は設定の更新を受け取る。 */
@@ -42,7 +55,7 @@ export async function initializeDisplaySettings(): Promise<void> {
   const savedSettings = await loadAppSettings().catch(console.error);
   let settings = latestSettings ?? savedSettings;
   setCurrencyUnit(settings?.currency_unit);
-  if (settings) applyUiTheme(settings);
+  applyUiTheme(settings || undefined);
   const language = settings?.language;
   if (isSupportedLanguage(language)) requestedLanguage = language;
   await initializeTranslations(requestedLanguage);

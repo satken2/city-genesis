@@ -29,9 +29,9 @@
     "uiTheme": {
       "label": "รูปแบบหน้าต่าง",
       "description": "ลักษณะของหน้าต่าง",
-      "console": "รูปแบบ 1",
-      "signage": "รูปแบบ 2",
-      "capsule": "รูปแบบ 3"
+      "signage": "รูปแบบ 1",
+      "capsule": "รูปแบบ 2",
+      "console": "รูปแบบ 3"
     },
     "uiColorMode": {
       "label": "โหมดสีของหน้าต่าง",

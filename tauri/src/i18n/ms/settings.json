@@ -29,9 +29,9 @@
     "uiTheme": {
       "label": "Gaya tetingkap",
       "description": "Rupa tetingkap",
-      "console": "Gaya 1",
-      "signage": "Gaya 2",
-      "capsule": "Gaya 3"
+      "signage": "Gaya 1",
+      "capsule": "Gaya 2",
+      "console": "Gaya 3"
     },
     "uiColorMode": {
       "label": "Mod warna tetingkap",

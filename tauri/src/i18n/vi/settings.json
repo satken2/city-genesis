@@ -29,9 +29,9 @@
     "uiTheme": {
       "label": "Kiểu cửa sổ",
       "description": "Giao diện của các cửa sổ",
-      "console": "Kiểu 1",
-      "signage": "Kiểu 2",
-      "capsule": "Kiểu 3"
+      "signage": "Kiểu 1",
+      "capsule": "Kiểu 2",
+      "console": "Kiểu 3"
     },
     "uiColorMode": {
       "label": "Chế độ màu cửa sổ",

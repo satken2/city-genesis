@@ -29,9 +29,9 @@
     "uiTheme": {
       "label": "Стил на прозорците",
       "description": "Външен вид на прозорците",
-      "console": "Стил 1",
-      "signage": "Стил 2",
-      "capsule": "Стил 3"
+      "signage": "Стил 1",
+      "capsule": "Стил 2",
+      "console": "Стил 3"
     },
     "uiColorMode": {
       "label": "Цветови режим на прозорците",

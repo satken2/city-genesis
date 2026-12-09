@@ -85,6 +85,7 @@ async function edit(host: HTMLElement, value: string) {
 // 以前の設定にも、既存の初期言語判定が返した言語にも、未指定の単位をそのまま追従させる。
 localStorage.setItem(storageKey, JSON.stringify({ language: "en" }));
 assert.equal(loadSettings().currency_unit, null);
+assert.equal(loadSettings().ui_theme, "signage");
 const view = await mount();
 assert.equal(view.i18n.language, "en");
 assert.deepEqual(Object.keys(view.i18n.store.data).sort(), ["en", "ja"]);
@@ -136,8 +137,8 @@ assert.equal(racing.host.querySelector("[data-unit]")!.textContent, "¤");
 await racing.close();
 setCurrencyUnit(null);
 
-// Themed HUD windows follow both theme and color mode; dark-only overlays stay dark.
-for (const label of ["cockpit", "icon-panel", "system-tray", "display-tray", "citizen-voice"]) {
+// Themed HUD and Tips windows follow both theme and color mode; dark-only overlays stay dark and topmenu stays signage dark.
+for (const label of ["cockpit", "icon-panel", "system-tray", "display-tray", "citizen-voice", "tips"]) {
   state.windowLabel = label;
   clearEventListeners();
   localStorage.setItem(storageKey, JSON.stringify({ ...loadSettings(), ui_theme: "capsule", ui_color_mode: "light" }));
@@ -145,12 +146,21 @@ for (const label of ["cockpit", "icon-panel", "system-tray", "display-tray", "ci
   assert.equal(document.documentElement.dataset.uiTheme, "capsule", `${label} follows ui_theme`);
   assert.equal(document.documentElement.dataset.uiMode, "light", `${label} follows ui_color_mode`);
 }
-for (const label of ["epoch-result-card", "topmenu", "hintbar", "tutorial"]) {
+for (const label of ["epoch-result-card", "hintbar", "tutorial"]) {
   state.windowLabel = label;
   clearEventListeners();
   await initializeDisplaySettings();
   assert.equal(document.documentElement.dataset.uiTheme, "capsule", `${label} follows ui_theme`);
   assert.equal(document.documentElement.dataset.uiMode, "dark", `${label} stays dark`);
 }
+state.windowLabel = "topmenu";
+clearEventListeners();
+await initializeDisplaySettings();
+assert.equal(document.documentElement.dataset.uiTheme, "signage", "topmenu stays signage");
+assert.equal(document.documentElement.dataset.uiMode, "dark", "topmenu stays dark");
 state.windowLabel = "settings";
+clearEventListeners();
+localStorage.setItem(storageKey, JSON.stringify({ ...loadSettings(), ui_theme: "unknown-theme", ui_color_mode: "dark" }));
+await initializeDisplaySettings();
+assert.equal(document.documentElement.dataset.uiTheme, "signage", "unknown ui_theme falls back to default signage");
 console.log("PASS: language defaults, custom units, unchanged amounts, settings edits, persistence, live updates, initialization races, and HUD theme modes");

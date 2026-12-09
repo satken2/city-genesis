@@ -56,6 +56,7 @@ import { RequiredPacks, ScenarioOriginBadges } from "../common/ScenarioSource";
 import { SaveDialogButton } from "./SaveDialog";
 import { BackIcon, NewGameIcon, ScenarioIcon } from "./SaveIcons";
 import clearedBadgeImage from "../../assets/images/ui/badge.png";
+import newGameBgImage from "../../assets/images/quest_complete_bg.jpg";
 import "./NewGameWindow.css";
 import { fetchApi } from "../../utils/api";
 import { STEAM_WISHLIST_LINK } from "../../utils/externalLinks";
@@ -528,6 +529,7 @@ export function NewGameWindow({
   return (
     <div className="new-game">
       <div className="new-game-main">
+        <img className="new-game-main-bg" src={newGameBgImage} alt="" aria-hidden="true" draggable={false} />
         <header className="new-game-hero">
           <span className="new-game-overline">{t("windowType.new_game")}</span>
           {tabs}

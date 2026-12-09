@@ -144,7 +144,7 @@ export function TopMenu({ apiBaseUrl }: { apiBaseUrl: string }) {
   }
 
   return (
-    <div className="topmenu" data-tauri-drag-region style={{ backgroundImage: `url(${splashImage})` }}>
+    <div className="topmenu" data-ui-theme="signage" data-ui-mode="dark" data-tauri-drag-region style={{ backgroundImage: `url(${splashImage})` }}>
       <div className="topmenu-links">
         <ExternalLinkButton link={STEAM_WISHLIST_LINK} />
         <ExternalLinkButton link={PLAYTEST_FEEDBACK_LINK} />

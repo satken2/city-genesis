@@ -1,29 +1,26 @@
 /**
  * Save list (load screen) styles
  *
- * Use one titlebar-free surface with a thin top accent, matching the system menu/epoch results. Flat styles
- * (App.css --flat-*) have no borders, rounded corners, or glow; solid left-edge blocks provide emphasis.
+ * Use one titlebar-free surface with a thin top accent, matching the system menu/epoch results. Colors, plate
+ * surfaces, button shapes, and card radii/shadows follow the App.css UI theme role tokens (--ui-*).
  *
  * Layout:
  * - Hero: Load subheading and heading-sized Save Data / Autosave tabs.
- * - List: wide cards with a saved image on the left (16:9, city-language flag at upper left), name/source
+ * - List: wide plate cards with a saved image on the left (16:9, city-language flag at upper left), name/source
  *   scenario/population/game date in the center, Load/Delete at the right, and real save timestamp at lower
  *   right. Separate the timestamp from the center to avoid confusion with game date, using the same subtle text
- *   as the version row. Cards use translucent surfaces without shadows; selection color and a left block
- *   identify the current save.
+ *   as the version row. A subtle plate tint and badge identify the currently loaded save.
  * - Footer: folder location left, Close right.
  * Position the root as the anchor for full-window SaveDialog overlays.
  */
 
 .save-list {
-  --save-list-pane: color-mix(in srgb, var(--ui-line) 48%, transparent);
-  --save-list-pane-hover: color-mix(in srgb, var(--ui-line) 72%, transparent);
   position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  background: radial-gradient(120% 50% at 50% 0%, rgba(78, 161, 255, 0.1), transparent 70%);
+  background: radial-gradient(120% 50% at 50% 0%, color-mix(in srgb, var(--ui-accent) 10%, transparent), transparent 70%);
 }
 
 .save-list::before {
@@ -115,7 +112,7 @@
 .save-list-scroll {
   flex: 1 1 auto;
   min-height: 0;
-  padding: 0 28px 20px;
+  padding: 4px 28px 20px;
   overflow-y: auto;
 }
 
@@ -139,7 +136,7 @@
 .save-list-items {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -153,15 +150,16 @@
   gap: 18px;
   padding-block: 10px;
   padding-inline: 10px 16px;
-  background: var(--save-list-pane);
-  transition: background 0.15s ease, box-shadow 0.15s ease;
+  border-radius: var(--ui-card-radius);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge), var(--ui-card-shadow);
+  transition: background 0.15s ease;
   animation: save-list-rise 0.34s ease-out backwards;
   animation-delay: calc(min(var(--save-card-index, 0), 10) * 36ms);
 }
 
 .save-card:hover {
-  background: var(--save-list-pane-hover);
-  box-shadow: inset calc(3px * var(--inline-sign)) 0 0 var(--ui-accent);
+  background: color-mix(in srgb, var(--ui-plate-bg) 93%, var(--ui-text));
 }
 
 /* When three columns do not fit, move the buttons/timestamp below the body. */
@@ -175,15 +173,13 @@
   }
 }
 
-/* Currently loaded save. Draw its solid left block as an inset shadow without a border. */
+/* Currently loaded save. Tint the plate subtly alongside the current-save badge. */
 .save-card--current {
-  background: color-mix(in srgb, var(--ui-key-on-bg) 42%, transparent);
-  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--ui-accent);
+  background: color-mix(in srgb, var(--ui-accent) 10%, var(--ui-plate-bg));
 }
 
 .save-card--current:hover {
-  background: color-mix(in srgb, var(--ui-key-on-bg) 58%, transparent);
-  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--ui-accent);
+  background: color-mix(in srgb, var(--ui-accent) 14%, var(--ui-plate-bg));
 }
 
 /* Saves without images show a cityscape icon over a grid, matching imageless scenarios in New Game. */
@@ -195,11 +191,13 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  border-radius: max(var(--ui-well-radius), calc(var(--ui-card-radius) - 4px));
+  box-shadow: var(--ui-well-edge);
   background-color: var(--ui-well-bg);
   background-image:
     linear-gradient(color-mix(in srgb, var(--ui-accent) 12%, transparent) 1px, transparent 1px),
     linear-gradient(90deg, color-mix(in srgb, var(--ui-accent) 12%, transparent) 1px, transparent 1px),
-    radial-gradient(circle at 28% 22%, color-mix(in srgb, var(--ui-key-on-bg) 55%, transparent), transparent 72%);
+    radial-gradient(circle at 28% 22%, color-mix(in srgb, var(--ui-accent) 32%, transparent), transparent 72%);
   background-size: 16px 16px, 16px 16px, 100% 100%;
 }
 
@@ -267,6 +265,7 @@
 .save-card-current {
   flex-shrink: 0;
   padding: 2px 8px;
+  border-radius: var(--ui-key-radius);
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--ui-well-bg);
@@ -343,7 +342,7 @@
   white-space: nowrap;
 }
 
-/* Override global bordered/rounded buttons with solid rectangles. */
+/* Follow the active UI theme key shape and edge tokens. */
 .save-card-load,
 .save-card-delete {
   display: inline-flex;
@@ -351,7 +350,7 @@
   justify-content: center;
   font: inherit;
   border: none;
-  border-radius: 0;
+  border-radius: var(--ui-key-radius);
   cursor: pointer;
   transition: background 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
 }
@@ -363,12 +362,11 @@
   font-weight: 700;
   color: var(--ui-key-on-fg);
   background: var(--ui-key-on-bg);
-  box-shadow: inset calc(3px * var(--inline-sign)) 0 0 var(--ui-accent);
+  box-shadow: var(--ui-key-edge);
 }
 
 .save-card-load:hover:not(:disabled) {
   background: var(--ui-key-on-hover);
-  box-shadow: inset calc(6px * var(--inline-sign)) 0 0 var(--ui-accent);
 }
 
 .save-card-delete {
@@ -409,10 +407,10 @@
   gap: 12px;
   flex: 0 0 auto;
   padding: 14px 28px 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 1px solid var(--ui-line);
 }
 
-/* Override global bordered/rounded buttons with subtle text-only actions. */
+/* Subtle text-only action following the theme key radius on hover/focus. */
 .save-list-folder-btn {
   display: inline-flex;
   align-items: center;
@@ -424,14 +422,19 @@
   color: var(--ui-text-label);
   background: transparent;
   border: none;
-  border-radius: 0;
+  border-radius: var(--ui-key-radius);
   cursor: pointer;
   transition: background 0.12s ease, color 0.12s ease;
 }
 
 .save-list-folder-btn:hover {
   color: var(--ui-text);
-  background: var(--save-list-pane);
+  background: color-mix(in srgb, var(--ui-text) 10%, transparent);
+}
+
+.save-list-folder-btn:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
 }
 
 .save-list-folder-icon {

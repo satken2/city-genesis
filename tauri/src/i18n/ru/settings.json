@@ -29,9 +29,9 @@
     "uiTheme": {
       "label": "Стиль окон",
       "description": "Внешний вид окон",
-      "console": "Стиль 1",
-      "signage": "Стиль 2",
-      "capsule": "Стиль 3"
+      "signage": "Стиль 1",
+      "capsule": "Стиль 2",
+      "console": "Стиль 3"
     },
     "uiColorMode": {
       "label": "Цветовой режим окон",

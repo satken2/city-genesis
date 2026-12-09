@@ -29,9 +29,9 @@
     "uiTheme": {
       "label": "視窗樣式",
       "description": "視窗的外觀",
-      "console": "樣式 1",
-      "signage": "樣式 2",
-      "capsule": "樣式 3"
+      "signage": "樣式 1",
+      "capsule": "樣式 2",
+      "console": "樣式 3"
     },
     "uiColorMode": {
       "label": "視窗配色模式",

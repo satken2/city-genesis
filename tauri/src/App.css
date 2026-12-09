@@ -37,7 +37,7 @@ input[type="range"] {
 }
 
 /* =========================================================================
- * Shared flat palette for surfaces that do not follow the UI theme (top menu, tutorial, Tips, and dark overlay
+ * Shared flat palette for surfaces that do not follow the UI theme (top menu, tutorial, and dark overlay
  * cards such as epoch results). Solid rectangles and drop shadows express surface elevation
  * without borders, rounded corners, or glow. Windows and the persistent HUD panels use the UI theme role
  * tokens below instead, including text colors, so that they stay readable in both dark and light modes.
@@ -87,7 +87,7 @@ input[type="range"] {
  * UI テーマの役割トークン。部品は色・角丸・縁を直書きせず、役割(窓・板・キー・表示窓・値の欄・見出し・タブ・
  * 警告・メーター・リンク・状態・文字)のトークンで描く。プレイヤーは形の作り(ui_theme)と明暗(ui_color_mode)を
  * 別々に選び、ルート要素の data-ui-theme・data-ui-mode に入る。ここで値の組だけを差し替える。
- * :root は既定の「操作盤」のダーク。各テーマのブロックは形とダークの色を、テーマ×ライトのブロックは色だけを持つ。
+ * :root は「操作盤」のダークを基準値として持ち、アプリの既定テーマは設定側の「標識」(signage)。各テーマのブロックは形とダークの色を、テーマ×ライトのブロックは色だけを持つ。
  *
  * テーマを替えても部品の寸法を変えない。縁・段差・線は box-shadow で描き、border の太さや余白をテーマで
  * 変えない(ウィンドウの大きさは中身に合わせて決めてあるため)。例外は行の区切り(--ui-rule)だけ。
@@ -96,7 +96,7 @@ input[type="range"] {
  *
  * 押せる物の段差(--ui-key-edge)は半透明の明暗で描くので、--ui-key-on-bg や危険色の地にもそのまま使える。
  * 角丸は、文字1行か印だけの押せる物(ボタン・リンク・切り替え)が --ui-key-radius、カード・タイル・行のように
- * 中身を並べた面が --ui-radius。
+ * 中身を並べた面が --ui-radius、写真付きの大カードが --ui-card-radius(外側の影は --ui-card-shadow)。
  * 見出しはどのテーマでも地を塗らず、端まで引いた下線だけにする。地を塗った板は押せる物(キー・リンク)に見えるため。
  * 下線は色(--ui-heading-rule)と太さ(--ui-heading-rule-width)で描き、右端で折れてビル群のスカイライン
  * (--ui-heading-skyline。線と同じ太さで描いた形)になる。
@@ -131,6 +131,8 @@ input[type="range"] {
   --ui-plate-edge: inset 0 1px 0 #4a5f7e, 0 2px 0 #05080d;
   --ui-radius: 3px;
   --ui-key-radius: var(--ui-radius);
+  --ui-card-radius: 4px;
+  --ui-card-shadow: 0 6px 16px rgba(0, 0, 0, 0.48), 0 2px 4px rgba(0, 0, 0, 0.32);
 
   --ui-key-bg: #2c3d55;
   --ui-key-hover: #375070;
@@ -221,6 +223,7 @@ input[type="range"] {
   --ui-plate-bg: #1c2838;
   --ui-plate-edge: 0 0 transparent;
   --ui-radius: 4px;
+  --ui-card-radius: 8px;
 
   --ui-key-bg: #27364b;
   --ui-key-hover: #34496a;
@@ -311,6 +314,7 @@ input[type="range"] {
   --ui-plate-edge: 0 0 transparent;
   --ui-radius: 4px;
   --ui-key-radius: 999px;
+  --ui-card-radius: 12px;
 
   --ui-key-bg: #3a3a3d;
   --ui-key-hover: #4a4a4e;
@@ -395,6 +399,7 @@ input[type="range"] {
 
   --ui-plate-bg: #e6e9ee;
   --ui-plate-edge: inset 0 1px 0 #ffffff, 0 2px 0 #97a2b2;
+  --ui-card-shadow: 0 6px 14px rgba(0, 0, 0, 0.18), 0 2px 4px rgba(0, 0, 0, 0.12);
 
   --ui-key-bg: #f4f6f9;
   --ui-key-hover: #ffffff;
@@ -449,6 +454,7 @@ input[type="range"] {
   --ui-line: #c5ced9;
 
   --ui-plate-bg: #ffffff;
+  --ui-card-shadow: 0 6px 14px rgba(0, 0, 0, 0.18), 0 2px 4px rgba(0, 0, 0, 0.12);
 
   --ui-key-bg: #dfe5ec;
   --ui-key-hover: #ced6e0;
@@ -498,6 +504,7 @@ input[type="range"] {
   --ui-line: #d6d2c6;
 
   --ui-plate-bg: #ffffff;
+  --ui-card-shadow: 0 6px 14px rgba(0, 0, 0, 0.18), 0 2px 4px rgba(0, 0, 0, 0.12);
 
   --ui-key-bg: #e0dcd2;
   --ui-key-hover: #d0ccc0;

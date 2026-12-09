@@ -29,7 +29,7 @@ function defaults(): AppSettings {
     language: navigator.languages.map(languageFromLocaleTag).find((language) => language !== undefined) ?? "en",
     currency_unit: null,
     font_size: 13,
-    ui_theme: "console",
+    ui_theme: "signage",
     ui_color_mode: "dark",
     volumes: { master: 80, bgm: 60, sfx: 70 },
     monitor_index: 0,

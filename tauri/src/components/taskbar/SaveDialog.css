@@ -26,13 +26,10 @@
   max-height: 100%;
   padding: 22px 22px 18px;
   overflow-y: auto;
+  border-radius: var(--ui-card-radius);
   background: var(--ui-plate-bg);
-  box-shadow: inset 0 3px 0 var(--ui-accent), 0 16px 40px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--ui-plate-edge), 0 16px 40px rgba(0, 0, 0, 0.48);
   animation: save-dialog-rise 0.16s ease-out;
-}
-
-.save-dialog--danger {
-  box-shadow: inset 0 3px 0 var(--ui-danger), 0 16px 40px rgba(0, 0, 0, 0.6);
 }
 
 .save-dialog-title {
@@ -88,22 +85,23 @@
   color: var(--ui-text-label);
 }
 
-/* Dark recessed inputs, indicating focus with a solid bottom block. */
+/* Recessed inputs following the active UI theme well tokens. */
 .save-dialog-input {
   padding: 10px 12px;
   font: inherit;
   font-size: 1rem;
-  color: var(--ui-text);
+  color: var(--ui-well-fg);
   background: var(--ui-well-bg);
   border: none;
-  border-radius: 0;
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-well-edge);
   outline: none;
   transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.save-dialog-input:focus {
-  background: var(--ui-well-bg);
-  box-shadow: inset 0 -2px 0 var(--ui-accent);
+.save-dialog-input:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 1px;
 }
 
 .save-dialog-input:disabled {
@@ -117,7 +115,7 @@
   padding-top: 2px;
 }
 
-/* Override global bordered/rounded buttons with solid rectangles. */
+/* Follow the active UI theme key shape and edge tokens. */
 .save-dialog-button {
   display: inline-flex;
   align-items: center;
@@ -131,8 +129,8 @@
   color: var(--ui-key-fg);
   background: var(--ui-key-bg);
   border: none;
-  border-radius: 0;
-  box-shadow: var(--flat-shadow-sm);
+  border-radius: var(--ui-key-radius);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
   transition: background 0.12s;
 }

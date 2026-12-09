@@ -1,8 +1,8 @@
 /**
  * New Game window styles
  *
- * Use one titlebar-free surface with a thin top accent, matching the system menu/epoch results. Flat styles
- * (App.css --flat-*) use rectangles without borders, rounded corners, or glow; solid blocks provide emphasis.
+ * Use one titlebar-free surface with a thin top accent, matching the system menu/epoch results. Colors, button
+ * radii, and tile card radii/shadows follow the App.css UI theme role tokens (--ui-*).
  *
  * Two-column layout:
  * - Left (.new-game-main): hero (subheading and heading-sized tabs), tiled lists by section (only this area
@@ -23,7 +23,7 @@
   display: flex;
   height: 100%;
   overflow: hidden;
-  background: radial-gradient(90% 45% at 30% 0%, rgba(78, 161, 255, 0.1), transparent 70%);
+  background: radial-gradient(90% 45% at 30% 0%, color-mix(in srgb, var(--ui-accent) 10%, transparent), transparent 70%);
 }
 
 .new-game::before {
@@ -45,10 +45,28 @@
  */
 
 .new-game-main {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
   min-width: 0;
+  overflow: hidden;
+}
+
+/* Faint decorative backdrop for the left column; kept subtle so cards and text remain legible in both color modes. */
+.new-game-main-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 70%;
+  opacity: 0.03;
+  filter: saturate(0.5);
+  pointer-events: none;
+  user-select: none;
 }
 
 .new-game-hero {
@@ -217,8 +235,8 @@
   text-align: start;
   background: var(--ui-well-bg);
   border: none;
-  border-radius: 0;
-  box-shadow: none;
+  border-radius: var(--ui-card-radius);
+  box-shadow: var(--ui-card-shadow);
   cursor: pointer;
   animation: new-game-rise 0.34s ease-out backwards;
   animation-delay: calc(min(var(--new-game-tile-index, 0), 14) * 28ms);
@@ -553,7 +571,7 @@
   padding: 0 24px;
 }
 
-/* Full-width solid Start button. The left block and right arrow extend on hover. */
+/* Full-width primary Start button following the theme key shape; the right arrow extends on hover. */
 .new-game-start {
   display: flex;
   align-items: center;
@@ -561,7 +579,7 @@
   gap: 12px;
   width: 100%;
   padding-block: 13px;
-  padding-inline: 22px 18px;
+  padding-inline: 24px 20px;
   font: inherit;
   font-size: 1.3rem;
   font-weight: 700;
@@ -570,15 +588,14 @@
   text-align: start;
   background: var(--ui-key-on-bg);
   border: none;
-  border-radius: 0;
-  box-shadow: inset calc(4px * var(--inline-sign)) 0 0 var(--ui-accent);
+  border-radius: var(--ui-key-radius);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
   transition: background 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
 
 .new-game-start:hover:not(:disabled) {
   background: var(--ui-key-on-hover);
-  box-shadow: inset calc(8px * var(--inline-sign)) 0 0 var(--ui-accent);
 }
 
 .new-game-start:focus-visible {
@@ -632,8 +649,9 @@
   max-width: 540px;
   max-height: 100%;
   padding: 22px 24px 18px;
+  border-radius: var(--ui-card-radius);
   background: var(--ui-plate-bg);
-  box-shadow: inset 0 3px 0 var(--ui-accent), 0 16px 40px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--ui-plate-edge), 0 16px 40px rgba(0, 0, 0, 0.48);
   animation: new-game-rise 0.16s ease-out;
 }
 
@@ -660,11 +678,12 @@
   flex: 0 0 auto;
   margin: 0;
   padding: 10px 12px;
+  border-radius: var(--ui-radius);
   font-size: 1rem;
   line-height: 1.6;
-  color: var(--ui-warn);
+  color: var(--ui-warn-fg);
   background: var(--ui-warn-bg);
-  box-shadow: inset calc(3px * var(--inline-sign)) 0 0 var(--ui-warn);
+  box-shadow: var(--ui-warn-edge);
 }
 
 .new-game-confirm-fields {
@@ -688,16 +707,17 @@
   color: var(--ui-text-label);
 }
 
-/* Use dark recessed inputs/dropdowns, indicating focus with a solid bottom block. */
+/* Recessed inputs/dropdowns following the active UI theme well tokens. */
 .new-game-confirm-input,
 .new-game-confirm-select {
   padding: 10px 12px;
   font: inherit;
   font-size: 1rem;
-  color: var(--ui-text);
+  color: var(--ui-well-fg);
   background: var(--ui-well-bg);
   border: none;
-  border-radius: 0;
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-well-edge);
   outline: none;
   transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -706,10 +726,10 @@
   color: var(--ui-text-muted);
 }
 
-.new-game-confirm-input:focus,
-.new-game-confirm-select:focus {
-  background: color-mix(in srgb, var(--ui-well-bg) 70%, var(--ui-key-bg));
-  box-shadow: inset 0 -2px 0 var(--ui-accent);
+.new-game-confirm-input:focus-visible,
+.new-game-confirm-select:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 1px;
 }
 
 .new-game-confirm-input:disabled,
@@ -731,7 +751,7 @@
 }
 
 .new-game-confirm-select:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--ui-well-bg) 70%, var(--ui-key-bg));
+  background: color-mix(in srgb, var(--ui-well-bg) 82%, var(--ui-key-bg));
 }
 
 .new-game-confirm-select:disabled {
@@ -740,8 +760,8 @@
 
 /* The expanded list is browser-rendered; match only essential colors. */
 .new-game-confirm-select option {
-  color: var(--ui-key-fg);
-  background: var(--ui-key-bg);
+  color: var(--ui-well-fg);
+  background: var(--ui-pop-bg);
 }
 
 .new-game-confirm-select-wrap::after {
@@ -758,10 +778,10 @@
   pointer-events: none;
 }
 
-/* Simulation days: contiguous toggle buttons, using selection color and a solid bottom block when selected. */
+/* Simulation days: toggle buttons following the active UI theme key tokens. */
 .new-game-confirm-days {
   display: flex;
-  gap: 2px;
+  gap: 6px;
 }
 
 .new-game-confirm-days-btn {
@@ -770,26 +790,30 @@
   font: inherit;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--ui-text-label);
+  color: var(--ui-key-fg);
   white-space: nowrap;
-  background: var(--ui-well-bg);
+  background: var(--ui-key-bg);
   border: none;
-  border-radius: 0;
-  box-shadow: none;
+  border-radius: var(--ui-key-radius);
+  box-shadow: var(--ui-key-edge);
   cursor: pointer;
   transition: background 0.12s ease, color 0.12s ease;
 }
 
 .new-game-confirm-days-btn:hover:not(:disabled) {
-  color: var(--ui-key-fg);
-  background: var(--ui-key-bg);
+  background: var(--ui-key-hover);
+}
+
+.new-game-confirm-days-btn:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
 }
 
 .new-game-confirm-days-btn.active,
 .new-game-confirm-days-btn.active:hover:not(:disabled) {
   color: var(--ui-key-on-fg);
   background: var(--ui-key-on-bg);
-  box-shadow: inset 0 -3px 0 var(--ui-accent);
+  box-shadow: var(--ui-key-edge);
 }
 
 .new-game-confirm-days-btn:disabled {
@@ -818,8 +842,8 @@
   min-width: 0;
   margin: 0;
   padding: 12px 14px 14px;
-  border: 1px solid color-mix(in srgb, var(--ui-text-muted) 45%, transparent);
-  border-radius: 0;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
 }
 
 .new-game-confirm-cheat-title {
@@ -842,13 +866,17 @@
   color: var(--ui-text);
 }
 
+.new-game-confirm-checks input[type="checkbox"] {
+  accent-color: var(--ui-accent);
+}
+
 /* Warn that choosing a language different from the scenario regenerates names; emphasize more than ordinary notes. */
 .new-game-confirm-relocalize {
-  padding-block: 8px;
-  padding-inline: 12px 10px;
-  color: var(--ui-warn);
+  padding: 8px 12px;
+  border-radius: var(--ui-radius);
+  color: var(--ui-warn-fg);
   background: var(--ui-warn-bg);
-  box-shadow: inset calc(3px * var(--inline-sign)) 0 0 var(--ui-warn);
+  box-shadow: var(--ui-warn-edge);
 }
 
 .new-game-confirm-actions {

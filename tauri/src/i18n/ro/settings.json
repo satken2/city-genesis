@@ -29,9 +29,9 @@
     "uiTheme": {
       "label": "Stilul ferestrelor",
       "description": "Aspectul ferestrelor",
-      "console": "Stilul 1",
-      "signage": "Stilul 2",
-      "capsule": "Stilul 3"
+      "signage": "Stilul 1",
+      "capsule": "Stilul 2",
+      "console": "Stilul 3"
     },
     "uiColorMode": {
       "label": "Modul de culoare al ferestrelor",

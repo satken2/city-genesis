@@ -29,9 +29,9 @@
     "uiTheme": {
       "label": "Vensterstijl",
       "description": "Uiterlijk van de vensters",
-      "console": "Stijl 1",
-      "signage": "Stijl 2",
-      "capsule": "Stijl 3"
+      "signage": "Stijl 1",
+      "capsule": "Stijl 2",
+      "console": "Stijl 3"
     },
     "uiColorMode": {
       "label": "Kleurmodus van vensters",

@@ -60,7 +60,7 @@ impl Default for AppSettings {
             language: initial_language(),
             currency_unit: None,
             font_size: 13.0, // Body text size in px. Match the UI's FONT_SIZE_PRESETS.medium.
-            ui_theme: "console".to_string(),
+            ui_theme: "signage".to_string(),
             ui_color_mode: "dark".to_string(),
             volumes,
             monitor_index: 0,
@@ -191,6 +191,7 @@ mod tests {
         let settings: AppSettings = serde_json::from_str(r#"{"language":"ja"}"#).unwrap();
         assert_eq!(settings.language, "ja");
         assert_eq!(settings.currency_unit, None);
+        assert_eq!(settings.ui_theme, "signage");
         assert!(!settings.first_launch_presented);
     }
 

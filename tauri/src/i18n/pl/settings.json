@@ -29,9 +29,9 @@
     "uiTheme": {
       "label": "Styl okien",
       "description": "Wygląd okien",
-      "console": "Styl 1",
-      "signage": "Styl 2",
-      "capsule": "Styl 3"
+      "signage": "Styl 1",
+      "capsule": "Styl 2",
+      "console": "Styl 3"
     },
     "uiColorMode": {
       "label": "Tryb kolorów okien",

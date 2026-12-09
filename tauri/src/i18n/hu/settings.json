@@ -29,9 +29,9 @@
     "uiTheme": {
       "label": "Ablakstílus",
       "description": "Az ablakok megjelenése",
-      "console": "1. stílus",
-      "signage": "2. stílus",
-      "capsule": "3. stílus"
+      "signage": "1. stílus",
+      "capsule": "2. stílus",
+      "console": "3. stílus"
     },
     "uiColorMode": {
       "label": "Az ablakok színmódja",

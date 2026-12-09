@@ -29,9 +29,9 @@
     "uiTheme": {
       "label": "Vinduesstil",
       "description": "Vinduernes udseende",
-      "console": "Stil 1",
-      "signage": "Stil 2",
-      "capsule": "Stil 3"
+      "signage": "Stil 1",
+      "capsule": "Stil 2",
+      "console": "Stil 3"
     },
     "uiColorMode": {
       "label": "Vinduernes farvetilstand",
