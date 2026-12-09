@@ -27,12 +27,13 @@
   gap: 8px;
 }
 
-/* Same look as the shared App.css agent-detail-section-title, including the heading mark. */
+/* Same look as the shared App.css agent-detail-section-title, including the heading mark. App.css draws the underline. */
 .settings-group-title {
+  position: relative;
   margin: 0;
   padding: var(--ui-heading-pad);
+  padding-inline-end: 38px;
   color: var(--ui-heading-fg);
-  box-shadow: var(--ui-heading-edge);
   font-size: 1.18rem;
   font-weight: 600;
   letter-spacing: var(--ui-heading-spacing);
