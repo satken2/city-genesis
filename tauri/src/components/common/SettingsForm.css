@@ -1,7 +1,7 @@
 /**
  * Shared settings form styles
  *
- * Looks use the App.css UI theme role tokens: group headings are underlined headings, cards are plates,
+ * Looks use the App.css UI theme role tokens: group headings are underlined headings,
  * buttons and segments are keys, and inputs and dropdowns are sunken wells.
  *
  * Stack group headings and cards containing setting rows. Each row has a name/details on the left
@@ -53,9 +53,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  border-radius: var(--ui-radius);
-  background-color: var(--ui-plate-bg);
-  box-shadow: var(--ui-plate-edge);
+  background-color: transparent;
 }
 
 .settings-row {

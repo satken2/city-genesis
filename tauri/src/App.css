@@ -89,7 +89,7 @@ input[type="range"] {
  * 別々に選び、ルート要素の data-ui-theme・data-ui-mode に入る。ここで値の組だけを差し替える。
  * :root は「操作盤」のダークを基準値として持ち、アプリの既定テーマは設定側の「標識」(signage)。各テーマのブロックは形とダークの色を、テーマ×ライトのブロックは色だけを持つ。
  *
- * テーマを替えても部品の寸法を変えない。縁・段差・線は box-shadow で描き、border の太さや余白をテーマで
+ * テーマを替えても部品の寸法・文字揃えを変えない。縁・段差・線は box-shadow で描き、border の太さや余白をテーマで
  * 変えない(ウィンドウの大きさは中身に合わせて決めてあるため)。例外は行の区切り(--ui-rule)だけ。
  * 縁のトークン(--ui-*-edge)は縁が無いテーマでも none にせず透明な影にする。部品が状態の枠などを
  * 後ろに並べて書いたとき(var(--ui-key-edge), 0 0 0 2px 色)に宣言全体が無効にならないようにするため。
@@ -150,9 +150,8 @@ input[type="range"] {
   --ui-well-edge: inset 0 2px 0 #000, inset 0 -1px 0 #2a3a50;
   --ui-well-radius: 2px;
 
-  --ui-field-bg: var(--ui-well-bg);
-  --ui-field-edge: var(--ui-well-edge);
-  --ui-field-align: flex-start;
+  --ui-field-bg: transparent;
+  --ui-field-edge: 0 0 transparent;
   --ui-field-weight: 400;
   --ui-rule: 3px solid transparent;
   --ui-table-head-bg: #223046;
@@ -240,9 +239,6 @@ input[type="range"] {
   --ui-well-edge: 0 0 transparent;
   --ui-well-radius: 3px;
 
-  --ui-field-bg: transparent;
-  --ui-field-edge: 0 0 transparent;
-  --ui-field-align: flex-end;
   --ui-field-weight: 700;
   --ui-rule: 1px dashed #33455c;
   --ui-table-head-bg: transparent;
@@ -331,9 +327,6 @@ input[type="range"] {
   --ui-well-edge: 0 0 transparent;
   --ui-well-radius: 4px;
 
-  --ui-field-bg: #242426;
-  --ui-field-edge: 0 0 transparent;
-  --ui-field-align: flex-end;
   --ui-field-weight: 600;
   --ui-table-head-bg: transparent;
   --ui-table-head-edge: inset 0 -1px 0 #55555a;
@@ -518,7 +511,6 @@ input[type="range"] {
   --ui-well-fg: #1d1c18;
   --ui-well-edge: inset 0 0 0 1px #cfcbc0;
 
-  --ui-field-bg: #fbfaf7;
   --ui-table-head-edge: inset 0 -1px 0 #8a867a;
 
   --ui-heading-fg: #1d1c18;
@@ -596,6 +588,12 @@ button {
 
 button:hover {
   background: rgba(255, 255, 255, 0.14);
+}
+
+/* Default table headers and cells to start alignment; right/center alignment is set only where explicitly needed. */
+th,
+td {
+  text-align: start;
 }
 
 /* Enter でも押せる確定ボタン(App.tsx)。キーの記号なので右から左に書く言語でも反転しない。 */
@@ -916,7 +914,7 @@ button:hover {
   word-break: break-all;
   display: flex;
   align-items: center;
-  justify-content: var(--ui-field-align);
+  justify-content: flex-start;
   padding-block: 5px;
   padding-inline: 8px;
   border-bottom: var(--ui-rule);
