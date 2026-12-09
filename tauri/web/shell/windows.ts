@@ -126,12 +126,6 @@ function hudRightBottomReserved(): number {
   return (tray && tray.height > 1 ? tray.height : SYSTEM_TRAY_HEIGHT) + HUD_MARGIN;
 }
 
-/** 左下の表示トレイが占める高さ(`hud_left_bottom_reserved`)。欠けている施設のカードで伸びるので、トレイの今の高さを使う。 */
-function hudLeftBottomReserved(): number {
-  const tray = host.rect(LABEL_DISPLAY_TRAY);
-  return (tray && tray.height > 1 ? tray.height : DISPLAY_TRAY_HEIGHT) + HUD_MARGIN;
-}
-
 function notificationPlacement(height: number): Placement {
   const m = host.monitor();
   const margin = 16;
@@ -335,13 +329,12 @@ export function recordWindowGeometry(label: string, recordPosition: boolean): vo
 
 /**
  * ポップアップの配置を種別のレイアウトから計算する(`compute_window_geometry`)。
- * 表示先にHUDがあるので、ドック配置は常駐HUD(左のアイコンパネル・下部中央のコックピット・右下のシステムトレイ・左下の表示トレイ)を避ける。
- * 右上の市民の声は見え続ける必要が無いので避けず、右寄せのウィンドウが上に被さる。
+ * 表示先にHUDがあるので、ドック配置は常駐HUD(左のアイコンパネル・下部中央のコックピット・右下のシステムトレイ)を避ける。
+ * 右上の市民の声と左下の欠けている施設カードは見え続ける必要が無いので避けず、ドック配置のウィンドウが上に被さる。
  */
 function computeWindowGeometry(definition: WindowDefinition, payload: OpenWindowPayload, saved: WindowGeometry | null): Placement {
   const m = host.monitor();
-  const [leftReserved, bottomReserved, rightBottomReserved, leftBottomReserved] =
-    [HUD_LEFT_RESERVED, HUD_BOTTOM_RESERVED, hudRightBottomReserved(), hudLeftBottomReserved()];
+  const [leftReserved, bottomReserved, rightBottomReserved] = [HUD_LEFT_RESERVED, HUD_BOTTOM_RESERVED, hudRightBottomReserved()];
   const margin = HUD_MARGIN;
   switch (definition.layout) {
     case "left_panel":
@@ -352,7 +345,7 @@ function computeWindowGeometry(definition: WindowDefinition, payload: OpenWindow
         x: m.x + leftReserved + margin,
         y: m.y + margin,
         width: saved?.width ?? Math.round(m.width * widthRatio),
-        height: saved?.height ?? m.height - Math.max(bottomReserved, leftBottomReserved) - margin * 2,
+        height: saved?.height ?? m.height - bottomReserved - margin * 2,
       };
     }
     case "right_panel": {

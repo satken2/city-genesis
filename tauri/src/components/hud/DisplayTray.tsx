@@ -14,7 +14,7 @@
  * A facility counts as missing when City Hall is absent or no active or constructing facility supplies it
  * (`isFacilityMissing`).
  * The card extends the window upward, so report the measured size through `resize_display_tray` as with the system
- * tray; left-docked popups avoid its current height.
+ * tray. Left-docked popups do not avoid the card and cover it.
  */
 
 import { useEffect, useRef } from "react";

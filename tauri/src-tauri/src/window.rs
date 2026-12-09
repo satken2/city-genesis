@@ -363,7 +363,6 @@ struct PopupTarget {
     /// Whether the destination monitor contains the HUD. If so, avoid HUD-occupied areas.
     has_hud: bool,
     right_bottom_reserved: f64,
-    left_bottom_reserved: f64,
 }
 
 fn popup_target(app: &AppHandle, state: &SharedState) -> PopupTarget {
@@ -373,7 +372,6 @@ fn popup_target(app: &AppHandle, state: &SharedState) -> PopupTarget {
         monitor: monitors.into_iter().nth(index),
         has_hud,
         right_bottom_reserved: hud_right_bottom_reserved(app),
-        left_bottom_reserved: hud_left_bottom_reserved(app),
     }
 }
 
@@ -523,7 +521,7 @@ pub fn layout_hud_windows(
     }
 
     // Display tray: bottom left, with the same left-edge margin as the icon panel. Resize from the bottom-left corner
-    // so the missing-facility cards grow upward; left-docked popups avoid its current height.
+    // so the missing-facility cards grow upward; left-docked popups do not avoid the cards and cover them.
     if let Some(win) = app.get_webview_window(LABEL_DISPLAY_TRAY) {
         let current = current_size(&win)
             .filter(|s| s.width > 1.0 && s.height > 1.0)
@@ -725,20 +723,6 @@ pub fn hud_right_bottom_reserved(app: &AppHandle) -> f64 {
     height + HUD_MARGIN
 }
 
-/// Height occupied by the bottom-left display tray; left side panels avoid this area as well as the cockpit.
-/// Use the tray's current height, which grows with the missing-facility cards.
-pub fn hud_left_bottom_reserved(app: &AppHandle) -> f64 {
-    let height = app
-        .get_webview_window(LABEL_DISPLAY_TRAY)
-        .and_then(|win| {
-            let scale = win.scale_factor().ok()?;
-            Some(win.inner_size().ok()?.to_logical::<f64>(scale).height)
-        })
-        .filter(|h| *h > 1.0)
-        .unwrap_or(DISPLAY_TRAY_HEIGHT);
-    height + HUD_MARGIN
-}
-
 /// Update system tray size to React's measurement and realign at the bottom right.
 pub fn resize_system_tray(app: &AppHandle, state: &SharedState, width: f64, height: f64) {
     let monitor_index = {
@@ -852,9 +836,10 @@ pub fn record_window_geometry(app: &AppHandle, state: &SharedState, label: &str,
 /// changes. Centralized layout calculation applies identical positions/sizes on every path.
 ///
 /// When the destination monitor contains the HUD, docked layouts avoid persistent HUD areas (left icon
-/// panel, bottom-center cockpit, bottom-right system tray, bottom-left display tray). Shift left docks by
-/// `HUD_LEFT_RESERVED` and subtract reserved bottom height. The top-right citizen voice is not avoided: it need not
-/// stay visible, so right docks cover it. In multi-display mode on a monitor without HUD, use the full screen edges.
+/// panel, bottom-center cockpit, bottom-right system tray). Shift left docks by `HUD_LEFT_RESERVED` and
+/// subtract reserved bottom height. The top-right citizen voice and the display tray's missing-facility cards are
+/// not avoided: they need not stay visible, so docked panels cover them. In multi-display mode on a monitor without
+/// HUD, use the full screen edges.
 ///
 /// Docked layouts (LeftPanel/RightPanel/BottomCenter/LeftTop/RightTop)
 ///   derive position from monitor data; saved_geometry overrides size only.
@@ -880,10 +865,10 @@ fn requested_window_geometry(
     target: &PopupTarget,
 ) -> Placement {
     let monitor = target.monitor.as_ref();
-    let (left_reserved, bottom_reserved, right_bottom_reserved, left_bottom_reserved) = if target.has_hud {
-        (HUD_LEFT_RESERVED, HUD_BOTTOM_RESERVED, target.right_bottom_reserved, target.left_bottom_reserved)
+    let (left_reserved, bottom_reserved, right_bottom_reserved) = if target.has_hud {
+        (HUD_LEFT_RESERVED, HUD_BOTTOM_RESERVED, target.right_bottom_reserved)
     } else {
-        (0.0, 0.0, 0.0, 0.0)
+        (0.0, 0.0, 0.0)
     };
 
     if definition.layout == WindowLayout::LeftPanel
@@ -908,7 +893,7 @@ fn requested_window_geometry(
                 .filter(|r| *r > 0.0)
                 .unwrap_or(default_ratio);
             let computed_width = (m_size.width * width_ratio).round();
-            let computed_height = m_size.height - bottom_reserved.max(left_bottom_reserved) - margin * 2.0;
+            let computed_height = m_size.height - bottom_reserved - margin * 2.0;
 
             // Prefer remembered size when available (position follows the layout).
             let panel_width = saved_geometry.map(|g| g.width).unwrap_or(computed_width);
