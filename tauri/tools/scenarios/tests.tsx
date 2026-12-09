@@ -985,6 +985,27 @@ assert.deepEqual(state.calls.slice(callsBeforeNewGameMenu), [{ command: "open_re
 assert.equal(menuClosed, menuClosedBeforeNewGame + 1, "the system menu closes after opening the scenario browser");
 await act(async () => { root.unmount(); });
 
+// トップメニューに戻る: 確認後に end_session コマンドへ委譲し、失敗時はメニューを閉じずに理由を示す。
+await renderMenu();
+const callsBeforeReturn = state.calls.length;
+const menuClosedBeforeReturn = menuClosed;
+await act(async () => { menuItem("saveLoad.returnToTop").click(); });
+assert.equal(saveDialog()?.getAttribute("aria-label"), "saveLoad.returnToTop");
+assert.equal(state.calls.length, callsBeforeReturn, "returning waits for confirmation");
+state.errors.end_session = { code: "BACKEND_DISCONNECTED", params: {} };
+await act(async () => { [...saveDialog()!.querySelectorAll("button")].find(named("saveLoad.confirm"))!.click(); });
+await settle();
+assert.equal(container.querySelector(".save-dialog-error")?.textContent, "saveCompatibility.BACKEND_DISCONNECTED");
+assert.equal(menuClosed, menuClosedBeforeReturn, "a failed return keeps the system menu open");
+delete state.errors.end_session;
+const callsBeforeRetryReturn = state.calls.length;
+await act(async () => { [...saveDialog()!.querySelectorAll("button")].find(named("saveLoad.confirm"))!.click(); });
+await settle();
+assert.deepEqual(state.calls.slice(callsBeforeRetryReturn), [{ command: "end_session", args: undefined }],
+  "returning to the top menu delegates session teardown to end_session");
+assert.equal(menuClosed, menuClosedBeforeReturn + 1);
+await act(async () => { root.unmount(); });
+
 // セーブ一覧: 通常セーブと自動保存をタブで分け、各タブ内は新しいものが先頭。
 // 名前(無ければ都市名)・元のシナリオ・言語の国旗を出し、削除は知らせずに一覧から外す。
 saveRequests.length = 0;

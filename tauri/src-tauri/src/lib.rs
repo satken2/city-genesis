@@ -604,6 +604,35 @@ async fn start_load_game(
     Ok(())
 }
 
+/// End the active game session and return to the top menu immediately without waiting for session polling.
+/// Wait for `DELETE /api/v1/sessions` (serialized with saves in the core) before tearing down the UI so a
+/// failure leaves the current session intact.
+#[tauri::command]
+async fn end_session(
+    app: tauri::AppHandle,
+    state: tauri::State<'_, SharedState>,
+) -> Result<(), ApiFailure> {
+    require_backend(state.inner())?;
+    let api_base_url = state.lock().api_base_url.clone();
+    let url = format!("{}/api/v1/sessions", api_base_url.trim_end_matches('/'));
+    let res = reqwest::Client::new()
+        .delete(&url)
+        .timeout(Duration::from_secs(60))
+        .send()
+        .await
+        .map_err(|e| format!("セッション終了リクエストに失敗しました: {e}"))?;
+    if !res.status().is_success() {
+        let error = ApiFailure::response(res).await;
+        log::error!("[end_session] セッション終了失敗: {} {}", error.code, error.params);
+        return Err(error);
+    }
+    let _ = res.bytes().await;
+    // Clear cached 3D display state before game:end switches Unity back to the menu state.
+    let _ = ipc::send_ui_action(state.inner(), String::new(), None, "session:reset".into(), serde_json::json!({}));
+    return_to_topmenu(&app, state.inner());
+    Ok(())
+}
+
 /// Open the save data directory (`<user folder>/saves`, matching the core's CITY_SAVE_DIR) in the OS file explorer.
 #[tauri::command]
 async fn open_save_directory() -> Result<(), String> {
@@ -1146,6 +1175,32 @@ mod terrain_editor_tests {
         assert_eq!(saved["ground_cover"], 3);
         assert_eq!(saved["locks"], json!({"heights_locked": false, "reasons": []}));
     }
+
+    #[test]
+    fn cleared_session_keeps_process_badges_and_drops_city_identity() {
+        let active = json!({
+            "current_save_id": "save-1",
+            "session_id": "sess-1",
+            "play_mode": 2,
+            "verification_status": 0,
+            "debug_execution": true,
+            "app_id": 12345,
+            "language": "ja",
+        });
+        assert_eq!(
+            super::cleared_session_payload(Some(&active), true),
+            json!({
+                "current_save_id": null,
+                "session_id": null,
+                "play_mode": 0,
+                "verification_status": 0,
+                "debug_execution": true,
+                "app_id": 12345,
+            }),
+        );
+        assert_eq!(super::cleared_session_payload(Some(&active), false), json!(null));
+        assert_eq!(super::cleared_session_payload(None, true), json!(null));
+    }
 }
 
 /// Exit the entire application after the player confirmed it with an Exit button. The core does not write the
@@ -1205,12 +1260,60 @@ async fn resize_notification_window(
     window::resize_notification_window(&app, state.inner(), height)
 }
 
+/// Build a session snapshot with city fields cleared while keeping process-level fields
+/// (verification_status, debug_execution, app_id) so the top menu does not briefly lose its status badges.
+fn cleared_session_payload(previous: Option<&Value>, connected: bool) -> Value {
+    if !connected {
+        return Value::Null;
+    }
+    let Some(prev) = previous.and_then(Value::as_object) else {
+        return Value::Null;
+    };
+    let mut cleared = serde_json::Map::new();
+    for key in ["verification_status", "debug_execution", "app_id"] {
+        if let Some(value) = prev.get(key) {
+            cleared.insert(key.to_string(), value.clone());
+        }
+    }
+    cleared.insert("current_save_id".into(), Value::Null);
+    cleared.insert("session_id".into(), Value::Null);
+    cleared.insert("play_mode".into(), serde_json::json!(PLAY_MODE_NORMAL));
+    Value::Object(cleared)
+}
+
+/// Broadcast `session-state` while holding the state lock so transitions and polling never emit out of order.
+fn emit_session_state_locked(
+    app: &tauri::AppHandle,
+    guard: &state::AppState,
+    current_save_id: Option<&str>,
+    session: &Value,
+    city: &Value,
+    connected: bool,
+) {
+    let core_version = guard
+        .core_info
+        .get()
+        .and_then(|info| info.get("core_version"))
+        .cloned()
+        .unwrap_or(Value::Null);
+    let _ = app.emit("session-state", serde_json::json!({
+        "current_save_id": current_save_id,
+        "session": session,
+        "city": city,
+        "apiBaseUrl": guard.api_base_url,
+        "isLoading": guard.is_loading,
+        "tutorialId": guard.tutorial_id,
+        "coreVersion": core_version,
+        "backendConnected": connected,
+    }));
+}
+
 /// Advance the load request generation and ignore completion notifications from the previous session.
 /// The tutorial window keeps guiding whichever city is open while shown, so it is hidden here and shown again
 /// by show_game_controls only when the new session is a tutorial.
-fn begin_initial_loading(app: &tauri::AppHandle, state: &SharedState, needs_setup: bool) -> Result<(), String> {
+fn begin_initial_loading(app: &tauri::AppHandle, state: &SharedState, needs_setup: bool) -> Result<u64, String> {
     window::cancel_epoch_presentation(app, state);
-    {
+    let loading_id = {
         let mut guard = state.lock();
         guard.loading_id += 1;
         guard.is_loading = true;
@@ -1221,7 +1324,12 @@ fn begin_initial_loading(app: &tauri::AppHandle, state: &SharedState, needs_setu
         guard.awaiting_parameter_setup = false;
         guard.tutorial_id = None;
         guard.intro_dialog = None;
-    }
+        let session = guard.session_state.clone().unwrap_or(Value::Null);
+        let connected = guard.backend_health.connected;
+        // Notify windows immediately so HUD, hint bar, and BGM react before the next 5-second poll.
+        emit_session_state_locked(app, &guard, None, &session, &Value::Null, connected);
+        guard.loading_id
+    };
     opening::hide_for_city(app, state);
     window::set_hud_visible(app, false);
     if let Some(hintbar) = app.get_webview_window("hintbar") { let _ = hintbar.hide(); }
@@ -1229,13 +1337,17 @@ fn begin_initial_loading(app: &tauri::AppHandle, state: &SharedState, needs_setu
     let _ = app.emit("tutorial:hide", ());
     let result = ipc::send_ui_action(state, "".into(), None, "game:loading".into(), serde_json::json!({}))
         .and_then(|_| window::open_tips_window(app, state));
-    if result.is_err() { abort_initial_loading(app, state); }
-    result
+    if let Err(err) = result {
+        abort_initial_loading(app, state);
+        return Err(err);
+    }
+    Ok(loading_id)
 }
 
 fn abort_initial_loading(app: &tauri::AppHandle, state: &SharedState) {
     {
         let mut guard = state.lock();
+        guard.loading_id += 1;
         guard.is_loading = false;
         guard.backend_load_complete = false;
         guard.loading_started = false;
@@ -1243,6 +1355,9 @@ fn abort_initial_loading(app: &tauri::AppHandle, state: &SharedState) {
         guard.needs_parameter_setup = false;
         // If a session still exists, rebuild the display on the next poll to recover.
         guard.last_session_id = None;
+        let connected = guard.backend_health.connected;
+        let session = cleared_session_payload(guard.session_state.as_ref(), connected);
+        emit_session_state_locked(app, &guard, None, &session, &Value::Null, connected);
     }
     window::close_tips_window(app);
     opening::show_menu(app, state);
@@ -1372,12 +1487,12 @@ fn reset_window_geometries(app: tauri::AppHandle, state: tauri::State<'_, Shared
     window::reset_window_geometries(&app, state.inner())
 }
 
-/// Clear the display and wait state on session loss or a persistent connection failure in development builds.
-fn return_to_topmenu(app: &tauri::AppHandle, state: &SharedState) {
-    {
+/// Clear the display and wait state on session end, session loss, or a persistent connection failure in development builds.
+fn return_to_topmenu(app: &tauri::AppHandle, state: &SharedState) -> u64 {
+    let loading_id = {
         let mut guard = state.lock();
+        let previous_session = guard.session_state.take();
         guard.last_session_id = None;
-        guard.session_state = None;
         guard.loading_id += 1;
         guard.is_loading = false;
         guard.backend_load_complete = false;
@@ -1386,8 +1501,13 @@ fn return_to_topmenu(app: &tauri::AppHandle, state: &SharedState) {
         guard.needs_parameter_setup = false;
         guard.awaiting_parameter_setup = false;
         guard.tutorial_id = None;
+        guard.intro_dialog = None;
         guard.notification_queue.clear();
-    }
+        let connected = guard.backend_health.connected;
+        let session = cleared_session_payload(previous_session.as_ref(), connected);
+        emit_session_state_locked(app, &guard, None, &session, &Value::Null, connected);
+        guard.loading_id
+    };
     window::cancel_epoch_presentation(app, state);
     window::close_all_popup_windows(app, state);
     let _ = window::dismiss_notification(app, state);
@@ -1399,6 +1519,7 @@ fn return_to_topmenu(app: &tauri::AppHandle, state: &SharedState) {
     let _ = app.emit("tutorial:hide", ());
     opening::show_menu(app, state);
     let _ = ipc::send_ui_action(state, "".into(), None, "game:end".into(), serde_json::json!({}));
+    loading_id
 }
 
 /// 接続断を画面に伝える。起動演出の表示順は接続状態と独立している。
@@ -1555,6 +1676,12 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
                 continue;
             }
 
+            // Discard a response that raced with a session transition (start, load, or return to top menu)
+            // and poll again immediately so pre-transition state is never re-adopted.
+            if state.lock().loading_id != polled_loading_id {
+                continue;
+            }
+
             let current_save_id = session_data
                 .as_ref()
                 .and_then(|d| d.get("current_save_id"))
@@ -1575,44 +1702,49 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
                 if ok { serde_json::from_slice(&body).ok() } else { None }
             });
 
-            let (prev_session_id, is_loading) = {
-                let guard = state.lock();
-                (guard.last_session_id.clone(), guard.is_loading)
-            };
-
-            // City changes are logged by game start/end detection; log nothing if unchanged.
-            let session_changed = prev_session_id.as_deref() != current_session_id;
-
-            let load_completed = {
+            let (stale, session_changed, is_loading, load_completed, transition) = {
                 let mut guard = state.lock();
-                let ready = load_complete_before_poll && guard.backend_load_complete
-                    && guard.loading_id == polled_loading_id && current_save_id.is_some();
-                if ready { guard.backend_load_complete = false; }
-                ready
-            };
-            // Detect disappearance during loading separately from normal city changes. Otherwise Unity cannot
-            // report rendering completion, leaving Tips or initial setup unclosable and blocking interaction. No
-            // new session is expected before the POST response; evaluate only GETs sent after readiness was confirmed.
-            let session_lost_while_loading = is_loading && current_save_id.is_none()
-                && (load_complete_before_poll || started_before_poll)
-                && state.lock().loading_id == polled_loading_id;
-            if (session_changed && !is_loading) || load_completed || session_lost_while_loading {
-                let new_session_id = current_session_id.map(|s| s.to_string());
-                {
-                    let mut guard = state.lock();
-                    guard.last_session_id = new_session_id.clone();
+                if guard.loading_id != polled_loading_id {
+                    (true, false, false, false, false)
+                } else {
+                    let is_loading = guard.is_loading;
+                    // City changes are logged by game start/end detection; log nothing if unchanged.
+                    let session_changed = guard.last_session_id.as_deref() != current_session_id;
+                    let load_completed = load_complete_before_poll && guard.backend_load_complete
+                        && current_save_id.is_some();
+                    if load_completed { guard.backend_load_complete = false; }
+                    // Detect disappearance during loading separately from normal city changes. Otherwise Unity cannot
+                    // report rendering completion, leaving Tips or initial setup unclosable and blocking interaction. No
+                    // new session is expected before the POST response; evaluate only GETs sent after readiness was confirmed.
+                    let session_lost_while_loading = is_loading && current_save_id.is_none()
+                        && (load_complete_before_poll || started_before_poll);
+                    let transition = (session_changed && !is_loading) || load_completed || session_lost_while_loading;
+                    if transition {
+                        guard.last_session_id = current_session_id.map(|s| s.to_string());
+                    }
+                    (false, session_changed, is_loading, load_completed, transition)
                 }
+            };
+            if stale {
+                continue;
+            }
 
+            let mut expected_loading_id = polled_loading_id;
+            if transition {
                 // non-null: game start or session switch
-                if new_session_id.is_some() {
+                if current_session_id.is_some() {
                     log::info!(
                         "[session-poll] current_save_id が設定されました。ゲーム開始を検知"
                     );
 
                     if !is_loading {
                         if session_changed { window::close_all_popup_windows(&app, &state); }
-                        if let Err(error) = begin_initial_loading(&app, &state, false) {
-                            log::error!("初期ロード画面を開けません: {error}");
+                        match begin_initial_loading(&app, &state, false) {
+                            Ok(next_id) => expected_loading_id = next_id,
+                            Err(error) => {
+                                log::error!("初期ロード画面を開けません: {error}");
+                                continue;
+                            }
                         }
                     }
                     // Even if the session is detected before the POST response, do not load until it is ready.
@@ -1621,13 +1753,16 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
                 } else {
                     // null: game end. The previous value may also be null if the session vanished during loading.
                     log::info!("[session-poll] current_save_id がクリアされました。ゲーム終了を検知");
-                    return_to_topmenu(&app, &state);
+                    expected_loading_id = return_to_topmenu(&app, &state);
                 }
             }
 
-            // Save session state.
+            // Save session state unless a concurrent transition superseded this poll.
             let verification_changed = {
                 let mut guard = state.lock();
+                if guard.loading_id != expected_loading_id {
+                    continue;
+                }
                 let changed = session_verification_status(guard.session_state.as_ref())
                     != session_verification_status(session_data.as_ref());
                 guard.session_state = session_data.clone();
@@ -1646,20 +1781,15 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
             // On recovery, apply session disappearance or switches before allowing
             // interaction. This order prevents stale screens from updating the newly connected city.
             if !observe_backend(&app, &state, true) { break; }
-            let (is_loading, tutorial_id) = {
+            {
                 let guard = state.lock();
-                (guard.is_loading, guard.tutorial_id.clone())
-            };
-            let _ = app.emit("session-state", serde_json::json!({
-                "current_save_id": current_save_id,
-                "session": session_data,
-                "city": city_data,
-                "apiBaseUrl": api_base_url,
-                "isLoading": is_loading,
-                "tutorialId": tutorial_id,
-                "coreVersion": core["core_version"],
-                "backendConnected": true,
-            }));
+                if guard.loading_id != expected_loading_id {
+                    continue;
+                }
+                let session_payload = session_data.as_ref().unwrap_or(&Value::Null);
+                let city_payload = city_data.as_ref().unwrap_or(&Value::Null);
+                emit_session_state_locked(&app, &guard, current_save_id, session_payload, city_payload, true);
+            }
 
             std::thread::sleep(Duration::from_secs(5));
         }
@@ -2043,6 +2173,7 @@ pub fn run() {
             version::get_frontend_status,
             version::get_core_version,
             create_session,
+            end_session,
             exit_app,
             load_app_settings,
             save_app_settings,

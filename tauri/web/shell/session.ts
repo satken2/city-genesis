@@ -11,7 +11,7 @@ import { apiBase, fetchWithTimeout, sleep } from "./net";
 import { hideOpeningForCity, showMenu } from "./opening";
 import { requestAppExit } from "./process";
 import { state } from "./state";
-import { checkFrontendVersion, coreInfo, coreInfoReady, prepareGraphic, validateLoad, verifyCore } from "./version";
+import { cachedCoreVersion, checkFrontendVersion, coreInfo, coreInfoReady, prepareGraphic, validateLoad, verifyCore } from "./version";
 import {
   cancelEpochPresentation,
   closeAllPopupWindows,
@@ -92,14 +92,43 @@ function observeBackend(success: boolean): boolean {
   return true;
 }
 
+/** Clear city fields while keeping process-level badges (verification_status, debug_execution, app_id) on the top menu. */
+function clearedSessionPayload(previous: unknown, connected: boolean): unknown {
+  if (!connected || !previous || typeof previous !== "object") return null;
+  const source = previous as Record<string, unknown>;
+  const cleared: Record<string, unknown> = {
+    current_save_id: null,
+    session_id: null,
+    play_mode: PLAY_MODE_NORMAL,
+  };
+  for (const key of ["verification_status", "debug_execution", "app_id"]) {
+    if (key in source) cleared[key] = source[key];
+  }
+  return cleared;
+}
+
+function emitSessionState(currentSaveId: string | null, session: unknown, city: unknown, connected: boolean): void {
+  emit("session-state", {
+    current_save_id: currentSaveId,
+    session,
+    city,
+    apiBaseUrl: state.apiBaseUrl,
+    isLoading: state.isLoading,
+    tutorialId: state.tutorialId,
+    coreVersion: cachedCoreVersion(),
+    backendConnected: connected,
+  });
+}
+
 /**
- * ロード要求の世代を進め、前のセッションの完了通知を無視する。
- * チュートリアル窓は表示中ずっと開いている都市を案内し続けるので、ここで隠し、新しいセッションが教材のときだけ showGameControls が出し直す。
+ * Advance the load request generation and ignore completion notifications from the previous session.
+ * Hide the tutorial window here so it only reappears in showGameControls when the next session is a tutorial.
  */
-export function beginInitialLoading(needsSetup: boolean): void {
+export function beginInitialLoading(needsSetup: boolean): number {
   hideOpeningForCity();
   cancelEpochPresentation();
   state.loadingId += 1;
+  const loadingId = state.loadingId;
   state.isLoading = true;
   state.backendLoadComplete = false;
   state.loadingStarted = false;
@@ -108,6 +137,8 @@ export function beginInitialLoading(needsSetup: boolean): void {
   state.awaitingParameterSetup = false;
   state.tutorialId = null;
   state.introDialog = null;
+  // Notify windows immediately so HUD, hint bar, and BGM react before the next 5-second poll.
+  emitSessionState(null, state.sessionState, null, state.backendHealth.connected);
   setHudVisible(false);
   host.hide("hintbar");
   host.hide("tutorial");
@@ -119,16 +150,20 @@ export function beginInitialLoading(needsSetup: boolean): void {
     abortInitialLoading();
     throw error;
   }
+  return loadingId;
 }
 
 function abortInitialLoading(): void {
+  state.loadingId += 1;
   state.isLoading = false;
   state.backendLoadComplete = false;
   state.loadingStarted = false;
   state.graphicLoadReady = false;
   state.needsParameterSetup = false;
-  // 既存のセッションが残っていれば、次の監視で描画を作り直して復帰する。
+  // If a session still exists, rebuild the display on the next poll to recover.
   state.lastSessionId = null;
+  const connected = state.backendHealth.connected;
+  emitSessionState(null, clearedSessionPayload(state.sessionState, connected), null, connected);
   closeTipsWindow();
   showMenu();
 }
@@ -165,11 +200,13 @@ function showGameControls(): void {
   }
 }
 
-/** セッションの消失・開発版の通信断で、表示と待機状態を片付けてトップメニューへ戻る。 */
-function returnToTopmenu(): void {
+/** Clear the display and wait state on session end, session loss, or a persistent connection failure in development builds. */
+function returnToTopmenu(): number {
+  const previousSession = state.sessionState;
   state.lastSessionId = null;
   state.sessionState = null;
   state.loadingId += 1;
+  const loadingId = state.loadingId;
   state.isLoading = false;
   state.backendLoadComplete = false;
   state.loadingStarted = false;
@@ -177,7 +214,10 @@ function returnToTopmenu(): void {
   state.needsParameterSetup = false;
   state.awaitingParameterSetup = false;
   state.tutorialId = null;
+  state.introDialog = null;
   state.notificationQueue = [];
+  const connected = state.backendHealth.connected;
+  emitSessionState(null, clearedSessionPayload(previousSession, connected), null, connected);
   cancelEpochPresentation();
   closeAllPopupWindows();
   dismissNotification();
@@ -191,8 +231,9 @@ function returnToTopmenu(): void {
   try {
     sendUiAction("", null, "game:end", {});
   } catch {
-    // Unity がいなくても復帰は続ける。
+    // Continue returning to the menu even when Unity is disconnected.
   }
+  return loadingId;
 }
 
 /** コアに接続できない間の session-state。トップメニューはこれを受けて表示され、接続失敗を示す。 */
@@ -258,10 +299,13 @@ export async function startSessionPolling(): Promise<void> {
       continue;
     }
 
+    if (state.loadingId !== polledLoadingId) continue;
+
     // ゲームの開始・終了は current_save_id の有無、別の都市への切り替えは session_id で判定する。
     const currentSaveId = typeof sessionData.current_save_id === "string" ? sessionData.current_save_id : null;
     const currentSessionId = currentSaveId !== null && typeof sessionData.session_id === "string" ? sessionData.session_id : null;
     const cityData = currentSaveId !== null ? await fetchCity(base) : null;
+    if (state.loadingId !== polledLoadingId) continue;
 
     const previousSessionId = state.lastSessionId;
     const isLoading = state.isLoading;
@@ -273,6 +317,7 @@ export async function startSessionPolling(): Promise<void> {
     const sessionLostWhileLoading =
       isLoading && currentSaveId === null && (loadCompleteBeforePoll || startedBeforePoll) && state.loadingId === polledLoadingId;
 
+    let expectedLoadingId = polledLoadingId;
     if ((sessionChanged && !isLoading) || loadCompleted || sessionLostWhileLoading) {
       state.lastSessionId = currentSessionId;
       if (currentSessionId !== null) {
@@ -280,35 +325,29 @@ export async function startSessionPolling(): Promise<void> {
         if (!isLoading) {
           if (sessionChanged) closeAllPopupWindows();
           try {
-            beginInitialLoading(false);
+            expectedLoadingId = beginInitialLoading(false);
           } catch (error) {
             console.error("初期ロード画面を開けません:", error);
+            continue;
           }
         }
         // セッションの作成の応答より先に検知しても、準備完了まではロードしない。
         if (loadCompleted || !isLoading) sendGameStartIpc();
       } else {
         console.info("[session-poll] current_save_id がクリアされました。ゲーム終了を検知");
-        returnToTopmenu();
+        expectedLoadingId = returnToTopmenu();
       }
     }
 
+    if (state.loadingId !== expectedLoadingId) continue;
     const verificationChanged = sessionVerificationStatus(state.sessionState) !== sessionVerificationStatus(sessionData);
     state.sessionState = sessionData;
     if (!state.isLoading && sessionData.play_mode !== PLAY_MODE_TUTORIAL) state.tutorialId = null;
     if (verificationChanged) publishVerification();
     // 復旧時は、セッションの消失・切り替えを反映してから操作を解禁する。
     if (!observeBackend(true)) break;
-    emit("session-state", {
-      current_save_id: currentSaveId,
-      session: sessionData,
-      city: cityData,
-      apiBaseUrl: state.apiBaseUrl,
-      isLoading: state.isLoading,
-      tutorialId: state.tutorialId,
-      coreVersion: core.core_version ?? null,
-      backendConnected: true,
-    });
+    if (state.loadingId !== expectedLoadingId) continue;
+    emitSessionState(currentSaveId, sessionData, cityData, true);
     await sleep(POLL_INTERVAL_MS);
   }
 }
@@ -402,6 +441,27 @@ export async function startLoadGame(args: { saveId: string; acceptBalanceChange?
   beginInitialLoading(false);
   const query = new URLSearchParams({ save_id: args.saveId, accept_balance_change: String(accepted) });
   await postSessionStart(`${apiBase()}/api/v1/sessions?${query}`, "ロード");
+}
+
+/** End the active game session (`end_session`) and return to the top menu immediately. */
+export async function endSession(): Promise<void> {
+  requireBackend();
+  let response: Response;
+  try {
+    response = await fetchWithTimeout(`${apiBase()}/api/v1/sessions`, 60000, { method: "DELETE" });
+  } catch (error) {
+    throw `Failed to end session: ${String(error)}`;
+  }
+  if (!response.ok) {
+    console.error(`[end_session] failed: ${response.status}`);
+    await requireApiSuccess(response);
+  }
+  try {
+    sendUiAction("", null, "session:reset", {});
+  } catch {
+    // Continue returning to the menu even when Unity is disconnected.
+  }
+  returnToTopmenu();
 }
 
 /** 開始の要求を送る。成功したら完了の判定をセッション監視に任せ、失敗したらトップメニューへ戻す。 */

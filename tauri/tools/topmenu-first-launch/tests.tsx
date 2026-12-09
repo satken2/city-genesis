@@ -14,7 +14,7 @@ import { emit } from "../../web/shell/events";
 import { getOpeningStage, showMenu, startWithoutOpening } from "../../web/shell/opening";
 import { definition } from "../../web/shell/version";
 import { markGraphicLoaded } from "../../web/shell/process";
-import { closeTipsAndReveal, sendGameStartIpc } from "../../web/shell/session";
+import { closeTipsAndReveal, endSession, sendGameStartIpc } from "../../web/shell/session";
 import { state } from "../../web/shell/state";
 import { PLAY_MODE_TUTORIAL } from "../../src/constants";
 import { CONFIRM_DIALOG_RESULT_EVENT } from "../../src/utils/confirmDialog";
@@ -223,6 +223,31 @@ if (mode === "first") {
   await tick();
   assert.match(played.at(-1)!.src, /bgm-12-/);
   assert.equal(played.at(-1)!.paused, false);
+
+  // Returning to the top menu tears down HUD, tutorial, BGM, and Unity state without waiting for session polling.
+  state.lastSessionId = "session-1";
+  state.sessionState = { current_save_id: "save-1", session_id: "session-1", play_mode: PLAY_MODE_TUTORIAL, verification_status: 0, debug_execution: true };
+  assert.ok(host.isVisible("cockpit") && host.isVisible("icon-panel") && host.isVisible("system-tray") && host.isVisible("display-tray") && !menu());
+  const actionsBeforeEnd = actions.length;
+  const endRequests: [string, string][] = [];
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (input, init) => {
+    endRequests.push([init?.method ?? "GET", new URL(String(input)).pathname]);
+    return Response.json({ success: true });
+  };
+  try {
+    await endSession();
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+  await tick();
+  assert.deepEqual(endRequests, [["DELETE", "/api/v1/sessions"]]);
+  assert.deepEqual(actions.slice(actionsBeforeEnd), ["session:reset", "game:end"]);
+  for (const label of ["cockpit", "icon-panel", "system-tray", "display-tray", "hintbar", "tutorial"]) {
+    assert.ok(!host.isVisible(label), `${label} hides immediately when returning to the top menu`);
+  }
+  assert.ok(menu(), "top menu appears immediately when returning to the top menu");
+  assert.ok(played.every(audio => audio.paused), "BGM stops immediately when returning to the top menu");
 }
 bgm.destroy();
 layer.remove();

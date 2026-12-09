@@ -39,6 +39,10 @@ export function coreInfoReady(): boolean {
   return coreInfoValue !== null;
 }
 
+export function cachedCoreVersion(): unknown {
+  return coreInfoValue?.core_version ?? null;
+}
+
 /** フロントの MAJOR がコアの MAJOR 未満なら起動できない。コアの版を読めないときも互換と推測しない。 */
 export function checkFrontendVersion(core: Record<string, unknown>): string | null {
   const frontend = String(definition().frontend_version ?? "");

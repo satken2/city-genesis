@@ -23,7 +23,6 @@ import { invoke } from "@tauri-apps/api/core";
 import { useTranslation } from "react-i18next";
 import { PLAY_MODE_TUTORIAL } from "../../constants";
 import { usePlayMode } from "../../hooks/usePlayMode";
-import { sendSessionReset } from "../../utils/ipc";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import {
   failureText, requestSave, saveDisplayName, scenarioDisplayTitle, type SaveEntry, type ScenarioEntry,
@@ -185,9 +184,8 @@ export function SaveLoadWindow({ apiBaseUrl, onClose }: SaveLoadWindowProps) {
         await invoke("exit_app");
         return;
       }
-      await fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/sessions"), { method: "DELETE" });
-      // The top menu appears when session polling detects current_save_id has disappeared.
-      await sendSessionReset().catch(() => {});
+      // Rust's end_session deletes the session, resets Unity, hides HUD/popups, and shows the top menu immediately.
+      await invoke("end_session");
       setDialog(null);
       onClose();
     } catch (error) {
@@ -196,7 +194,7 @@ export function SaveLoadWindow({ apiBaseUrl, onClose }: SaveLoadWindowProps) {
     } finally {
       setBusy(false);
     }
-  }, [apiBaseUrl, onClose, t]);
+  }, [onClose, t]);
 
   const overwriteLabel = t(editingScenario ? "saveLoad.overwriteScenario" : "saveLoad.overwriteSave");
 

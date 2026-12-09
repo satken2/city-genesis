@@ -9,6 +9,7 @@ import { requestAppExit } from "./process";
 import {
   closeTipsAndReveal,
   createSession,
+  endSession,
   finishParameterSetup,
   requireBackend,
   startLoadGame,
@@ -138,6 +139,7 @@ const commands: Record<string, Command> = {
   get_frontend_status: () => getFrontendStatus(),
   get_core_version: () => coreInfo(),
   create_session: (_caller, args) => createSession(args),
+  end_session: () => endSession(),
   exit_app: () => {
     setTimeout(requestAppExit, 0);
   },
