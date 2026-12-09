@@ -210,7 +210,7 @@
     "startSettingsHeading": "City Settings",
     "cityNameLabel": "City Name",
     "insigniaLabel": "Emblem & City Flag",
-    "languageLabel": "City Language",
+    "languageLabel": "Language of names in the city",
     "simulationDaysLabel": "Simulation Days",
     "simulationDaysNote": "*Cannot be changed later",
     "cheatModeTitle": "Cheat Mode",

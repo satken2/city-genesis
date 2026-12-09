@@ -82,7 +82,7 @@
     },
     "language": {
       "label": "Language",
-      "description": "The display language of the UI. This is separate from the language of your save data.",
+      "description": "The display language for menus and screens. Names of facilities and residents in a city do not change.",
       "ja": "日本語",
       "en": "English",
       "es-419": "Español (Latinoamérica)",

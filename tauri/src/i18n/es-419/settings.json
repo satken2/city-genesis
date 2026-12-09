@@ -82,7 +82,7 @@
     },
     "language": {
       "label": "Idioma",
-      "description": "Idioma de visualización de la interfaz. No es el mismo que el idioma de los datos guardados.",
+      "description": "Idioma de visualización de los menús y pantallas. Los nombres de instalaciones y residentes en la ciudad no cambian.",
       "ja": "日本語",
       "en": "English",
       "es-419": "Español (Latinoamérica)",

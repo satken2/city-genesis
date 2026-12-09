@@ -82,7 +82,7 @@
     },
     "language": {
       "label": "Język",
-      "description": "Język interfejsu. Jest niezależny od języka zapisu gry.",
+      "description": "Język menu i ekranów. Nazwy obiektów i imiona mieszkańców w mieście się nie zmieniają.",
       "ja": "日本語",
       "en": "English",
       "es-419": "Español (Latinoamérica)",

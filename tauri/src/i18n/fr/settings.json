@@ -82,7 +82,7 @@
     },
     "language": {
       "label": "Langue",
-      "description": "Langue d'affichage de l'interface. Elle est distincte de la langue des données de sauvegarde.",
+      "description": "Langue d'affichage des menus et des écrans. Les noms des installations et des habitants de la ville ne changent pas.",
       "ja": "日本語",
       "en": "English",
       "es-419": "Español (Latinoamérica)",

@@ -82,7 +82,7 @@
     },
     "language": {
       "label": "Kieli",
-      "description": "Käyttöliittymän kieli. Se on eri asia kuin tallennuksen kieli.",
+      "description": "Valikoiden ja näyttöjen kieli. Kaupungin laitosten ja asukkaiden nimet eivät muutu.",
       "ja": "日本語",
       "en": "English",
       "es-419": "Español (Latinoamérica)",

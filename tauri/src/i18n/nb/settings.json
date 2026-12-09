@@ -82,7 +82,7 @@
     },
     "language": {
       "label": "Språk",
-      "description": "Visningsspråket i brukergrensesnittet. Dette er noe annet enn språket i det lagrede spillet.",
+      "description": "Visningsspråket for menyer og skjermer. Navn på anlegg og beboere i byen endres ikke.",
       "ja": "日本語",
       "en": "English",
       "es-419": "Español (Latinoamérica)",

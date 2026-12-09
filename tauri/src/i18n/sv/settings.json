@@ -82,7 +82,7 @@
     },
     "language": {
       "label": "Språk",
-      "description": "Gränssnittets visningsspråk. Det är skilt från språket i dina sparade spel",
+      "description": "Visningsspråk för menyer och skärmar. Namnen på anläggningar och invånare i staden ändras inte",
       "ja": "日本語",
       "en": "English",
       "es-419": "Español (Latinoamérica)",

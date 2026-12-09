@@ -82,7 +82,7 @@
     },
     "language": {
       "label": "Sprache",
-      "description": "Anzeigesprache der Benutzeroberfläche. Sie ist unabhängig von der Sprache des Spielstands.",
+      "description": "Anzeigesprache für Menüs und Bildschirme. Namen von Einrichtungen und Einwohnern in der Stadt ändern sich nicht.",
       "ja": "日本語",
       "en": "English",
       "es-419": "Español (Latinoamérica)",

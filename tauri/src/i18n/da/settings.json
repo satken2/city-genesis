@@ -82,7 +82,7 @@
     },
     "language": {
       "label": "Sprog",
-      "description": "Brugerfladens visningssprog. Det er uafhængigt af sproget i dine gemte spil.",
+      "description": "Visningssproget for menuer og skærme. Navne på anlæg og indbyggere i byen ændres ikke.",
       "ja": "日本語",
       "en": "English",
       "es-419": "Español (Latinoamérica)",

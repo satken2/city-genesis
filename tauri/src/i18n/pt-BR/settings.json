@@ -82,7 +82,7 @@
     },
     "language": {
       "label": "Idioma",
-      "description": "Idioma de exibição da interface. É diferente do idioma dos jogos salvos.",
+      "description": "Idioma de exibição dos menus e telas. Os nomes de instalações e moradores na cidade não mudam.",
       "ja": "日本語",
       "en": "English",
       "es-419": "Español (Latinoamérica)",

@@ -82,7 +82,7 @@
     },
     "language": {
       "label": "Nyelv",
-      "description": "A felhasználói felület megjelenítési nyelve. Ez független a mentés nyelvétől.",
+      "description": "A menük és képernyők megjelenítési nyelve. A városon belüli létesítmények és lakosok neve nem változik.",
       "ja": "日本語",
       "en": "English",
       "es-419": "Español (Latinoamérica)",

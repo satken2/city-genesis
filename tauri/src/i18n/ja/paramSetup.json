@@ -210,7 +210,7 @@
     "startSettingsHeading": "都市の設定",
     "cityNameLabel": "都市名",
     "insigniaLabel": "紋章・市旗",
-    "languageLabel": "都市の言語",
+    "languageLabel": "都市内の名前の言語",
     "simulationDaysLabel": "シミュレーション日数",
     "simulationDaysNote": "※後から変更することはできません",
     "cheatModeTitle": "チートモード",

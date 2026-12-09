@@ -82,7 +82,7 @@
     },
     "language": {
       "label": "语言",
-      "description": "界面的显示语言。与存档数据的语言不同。",
+      "description": "菜单和界面的显示语言。城市内设施和居民的名称不会改变。",
       "ja": "日本語",
       "en": "English",
       "es-419": "Español (Latinoamérica)",

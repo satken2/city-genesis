@@ -210,7 +210,7 @@
     "startSettingsHeading": "Configuración de la ciudad",
     "cityNameLabel": "Nombre de la ciudad",
     "insigniaLabel": "Escudo y bandera",
-    "languageLabel": "Idioma de la ciudad",
+    "languageLabel": "Idioma de los nombres de la ciudad",
     "simulationDaysLabel": "Días de simulación",
     "simulationDaysNote": "* No podrá cambiarse después",
     "cheatModeTitle": "Modo trucos",

@@ -82,7 +82,7 @@
     },
     "language": {
       "label": "Dil",
-      "description": "Arayüzün görüntüleme dilidir. Kayıt verisinin dilinden ayrıdır",
+      "description": "Menülerin ve ekranların görüntüleme dilidir. Şehirdeki tesislerin ve sakinlerin adları değişmez",
       "ja": "日本語",
       "en": "English",
       "es-419": "Español (Latinoamérica)",

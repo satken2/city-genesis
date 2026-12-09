@@ -82,7 +82,7 @@
     },
     "language": {
       "label": "Limbă",
-      "description": "Limba de afișare a interfeței. Este diferită de limba salvării.",
+      "description": "Limba de afișare a meniurilor și ecranelor. Numele facilităților și ale locuitorilor din oraș nu se schimbă.",
       "ja": "日本語",
       "en": "English",
       "es-419": "Español (Latinoamérica)",

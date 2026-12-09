@@ -82,7 +82,7 @@
     },
     "language": {
       "label": "Taal",
-      "description": "De weergavetaal van de interface. Deze staat los van de taal van je opgeslagen spel",
+      "description": "De weergavetaal van menu's en schermen. Namen van voorzieningen en inwoners in de stad veranderen niet",
       "ja": "日本語",
       "en": "English",
       "es-419": "Español (Latinoamérica)",

@@ -82,7 +82,7 @@
     },
     "language": {
       "label": "Jazyk",
-      "description": "Jazyk uživatelského rozhraní. Je nezávislý na jazyku uložené hry.",
+      "description": "Jazyk nabídek a obrazovek. Názvy zařízení a jména obyvatel ve městě se nemění.",
       "ja": "日本語",
       "en": "English",
       "es-419": "Español (Latinoamérica)",

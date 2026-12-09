@@ -82,7 +82,7 @@
     },
     "language": {
       "label": "Lingua",
-      "description": "La lingua dell'interfaccia. È diversa dalla lingua della partita salvata.",
+      "description": "La lingua di menu e schermate. I nomi di strutture e residenti in città non cambiano.",
       "ja": "日本語",
       "en": "English",
       "es-419": "Español (Latinoamérica)",

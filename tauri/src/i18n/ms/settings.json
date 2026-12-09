@@ -82,7 +82,7 @@
     },
     "language": {
       "label": "Bahasa",
-      "description": "Bahasa paparan UI. Ini berasingan daripada bahasa data simpanan anda.",
+      "description": "Bahasa paparan untuk menu dan skrin. Nama kemudahan dan penduduk dalam bandar tidak berubah.",
       "ja": "日本語",
       "en": "English",
       "es-419": "Español (Latinoamérica)",

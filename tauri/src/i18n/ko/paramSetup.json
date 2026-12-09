@@ -210,7 +210,7 @@
     "startSettingsHeading": "도시 설정",
     "cityNameLabel": "도시 이름",
     "insigniaLabel": "문장·시기",
-    "languageLabel": "도시의 언어",
+    "languageLabel": "도시 안 이름의 언어",
     "simulationDaysLabel": "시뮬레이션 일수",
     "simulationDaysNote": "※나중에 변경할 수 없습니다",
     "cheatModeTitle": "치트 모드",

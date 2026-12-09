@@ -82,7 +82,7 @@
     },
     "language": {
       "label": "Ngôn ngữ",
-      "description": "Ngôn ngữ hiển thị của giao diện, khác với ngôn ngữ của dữ liệu lưu",
+      "description": "Ngôn ngữ hiển thị của menu và màn hình. Tên công trình và cư dân trong thành phố sẽ không thay đổi",
       "ja": "日本語",
       "en": "English",
       "es-419": "Español (Latinoamérica)",

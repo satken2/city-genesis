@@ -210,7 +210,7 @@
     "startSettingsHeading": "Настройки города",
     "cityNameLabel": "Название города",
     "insigniaLabel": "Герб и флаг города",
-    "languageLabel": "Язык города",
+    "languageLabel": "Язык названий в городе",
     "simulationDaysLabel": "Число дней симуляции",
     "simulationDaysNote": "* Изменить позже будет нельзя",
     "cheatModeTitle": "Режим читов",
