@@ -220,15 +220,22 @@
   color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-well-bg));
 }
 
-/* Use a dark backing for legibility over images. */
+/* Windows Segoe UI Emoji omits country flag glyphs (rendering 2-letter codes like "JP"). Bundle a flag-only COLR subset locally so flags work offline under the self-only CSP. */
+@font-face {
+  font-family: "Twemoji Country Flags";
+  src: url("../../assets/fonts/TwemojiCountryFlags.woff2") format("woff2");
+  unicode-range: U+1F1E6-1F1FF;
+  font-display: swap;
+}
+
+/* Prefer native flag emoji fonts on macOS/Linux and fall back to the bundled Twemoji subset on Windows. */
 .save-card-flag {
   position: absolute;
-  top: 5px;
-  inset-inline-start: 5px;
-  padding: 1px 5px;
-  font-size: 1rem;
-  line-height: 1.25;
-  background: color-mix(in srgb, var(--ui-well-bg) 75%, transparent);
+  top: 4px;
+  inset-inline-start: 6px;
+  font-family: "Apple Color Emoji", "Noto Color Emoji", "Twemoji Country Flags", sans-serif;
+  font-size: 1.5rem;
+  line-height: 1;
 }
 
 /* Stretch the center column to card height, placing the version row at the bottom aligned with the timestamp. */

@@ -523,6 +523,15 @@ export const CREDIT_ENTRIES: CreditEntry[] = [
     license: "CC0 1.0",
     note: "Terrain ground: semi-arid (2K diffuse). License verified 2026-09-25.",
   },
+  {
+    title: "Twemoji Country Flags",
+    category: "font",
+    author: "Twitter, Inc. and other contributors",
+    source: "country-flag-emoji-polyfill / Twemoji Mozilla",
+    url: "https://github.com/talkjs/country-flag-emoji-polyfill",
+    license: "CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/",
+    note: "Save-list language flag emojis (TwemojiCountryFlags.woff2 from country-flag-emoji-polyfill@0.1.10). Subset of Twemoji Mozilla (https://github.com/mozilla/twemoji-colr) built from Twemoji graphics (https://github.com/twitter/twemoji). License verified 2026-12-09.",
+  },
 ];
 
 /**
