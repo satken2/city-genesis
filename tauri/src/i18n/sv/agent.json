@@ -67,7 +67,7 @@
       "abandon": "Överge",
       "cancelAbandon": "Sluta överge",
       "explode": "Spräng",
-      "explodeConfirm": "Vill du spränga byggnaden och få det att se ut som en olycka?\nByggnaden rasar direkt och alla som bor eller arbetar där dör. Stämningen bland medborgarna försämras kraftigt, och det går inte att ångra.",
+      "explodeConfirm": "Vill du tvångsriva den här byggnaden?\nByggnaden rasar direkt och stämningen bland medborgarna försämras kraftigt. Om det inte är bråttom bör du först köpa upp byggnaden och sedan riva den.",
       "explodeTitle": "Spräng byggnad",
       "explodeConfirmAction": "Spräng"
     },

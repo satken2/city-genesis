@@ -67,7 +67,7 @@
       "abandon": "Abandonar",
       "cancelAbandon": "Cancelar abandono",
       "explode": "Fazer explodir",
-      "explodeConfirm": "Pretende fazer explodir este edifício e disfarçá-lo de acidente?\nO edifício desaba de imediato e todos os moradores e trabalhadores que estiverem lá dentro morrem. A opinião pública vai piorar muito e esta ação não pode ser anulada.",
+      "explodeConfirm": "Pretende demolir este edifício à força?\nO edifício desaba de imediato e a opinião pública vai piorar muito. Se não for urgente, adquira primeiro o edifício e proceda depois à demolição.",
       "explodeTitle": "Explosão do edifício",
       "explodeConfirmAction": "Fazer explodir"
     },

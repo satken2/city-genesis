@@ -67,7 +67,7 @@
       "abandon": "Hylkää",
       "cancelAbandon": "Peru hylkäys",
       "explode": "Räjäytä",
-      "explodeConfirm": "Räjäytetäänkö tämä rakennus ja lavastetaan onnettomuudeksi?\nRakennus sortuu heti, ja kaikki siellä asuvat ja työskentelevät kuolevat. Kansalaismielipide heikkenee pahasti, eikä toimintoa voi perua.",
+      "explodeConfirm": "Raivataanko tämä rakennus pakolla?\nRakennus sortuu heti, ja kansalaismielipide heikkenee pahasti. Jos asialla ei ole kiire, osta rakennus ensin ja raivaa se vasta sitten.",
       "explodeTitle": "Rakennuksen räjäytys",
       "explodeConfirmAction": "Räjäytä"
     },

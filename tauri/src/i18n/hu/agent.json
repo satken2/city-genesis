@@ -67,7 +67,7 @@
       "abandon": "Feladás",
       "cancelAbandon": "Feladás visszavonása",
       "explode": "Felrobbantás",
-      "explodeConfirm": "Felrobbantod az épületet, és balesetnek álcázod?\nAz épület azonnal összeomlik, a benne lakók és dolgozók meghalnak. A közhangulat súlyosan romlik, és a művelet nem vonható vissza.",
+      "explodeConfirm": "Kényszerrel lebontod ezt az épületet?\nAz épület azonnal összeomlik, és a közhangulat súlyosan romlik. Ha nem sürgős, előbb vásárold fel az épületet, majd ezután végezd el a lebontást.",
       "explodeTitle": "Épület felrobbantása",
       "explodeConfirmAction": "Felrobbantás"
     },

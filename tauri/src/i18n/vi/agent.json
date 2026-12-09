@@ -67,7 +67,7 @@
       "abandon": "Bỏ mặc",
       "cancelAbandon": "Hủy bỏ mặc",
       "explode": "Cho nổ",
-      "explodeConfirm": "Cho nổ tòa nhà này và ngụy trang thành tai nạn?\nTòa nhà sẽ sập ngay lập tức, cư dân và nhân viên bên trong đều thiệt mạng. Lòng dân sẽ xấu đi nghiêm trọng và thao tác này không thể hoàn tác.",
+      "explodeConfirm": "Cưỡng chế giải tỏa tòa nhà này?\nTòa nhà sẽ sập ngay lập tức và lòng dân sẽ xấu đi nghiêm trọng. Nếu không gấp, hãy thu mua tòa nhà trước rồi mới thực hiện giải tỏa.",
       "explodeTitle": "Cho nổ tòa nhà",
       "explodeConfirmAction": "Cho nổ"
     },

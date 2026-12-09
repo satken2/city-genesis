@@ -67,7 +67,7 @@
       "abandon": "Terk et",
       "cancelAbandon": "Terki iptal et",
       "explode": "Havaya uçur",
-      "explodeConfirm": "Bu bina kaza süsü verilerek havaya uçurulsun mu?\nBina anında çöker; içinde yaşayan sakinler ve çalışanlar hayatını kaybeder. Halkın duyguları büyük ölçüde kötüleşir ve bu işlem geri alınamaz.",
+      "explodeConfirm": "Bu bina zorla yıkılsın mı?\nBina anında çöker ve halkın duyguları büyük ölçüde kötüleşir. Acil değilse önce binayı satın alın, ardından yıkım işlemini gerçekleştirin.",
       "explodeTitle": "Binayı havaya uçur",
       "explodeConfirmAction": "Havaya uçur"
     },

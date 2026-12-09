@@ -67,7 +67,7 @@
       "abandon": "Telantarkan",
       "cancelAbandon": "Batalkan penelantaran",
       "explode": "Ledakkan",
-      "explodeConfirm": "Ledakkan bangunan ini dan buat seolah-olah kecelakaan?\nBangunan akan langsung runtuh, dan penduduk serta karyawan di dalamnya akan tewas. Sentimen warga akan memburuk drastis, dan tindakan ini tidak dapat dibatalkan.",
+      "explodeConfirm": "Bongkar paksa bangunan ini?\nBangunan akan langsung runtuh, dan sentimen warga akan memburuk drastis. Jika tidak mendesak, beli bangunan terlebih dahulu lalu lakukan pembongkaran.",
       "explodeTitle": "Ledakkan bangunan",
       "explodeConfirmAction": "Ledakkan"
     },

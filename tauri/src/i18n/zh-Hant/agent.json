@@ -67,7 +67,7 @@
       "abandon": "放棄",
       "cancelAbandon": "取消放棄",
       "explode": "爆破",
-      "explodeConfirm": "要偽裝成意外炸毀這棟建築嗎？\n建築會立刻倒塌，裡面的居民與員工全數死亡。市民情緒將大幅惡化，且此操作無法復原。",
+      "explodeConfirm": "要強制拆除這棟建築嗎？\n建築會立刻倒塌，市民情緒將大幅惡化。如果不急，請先收購該建築後再進行拆除操作。",
       "explodeTitle": "爆破建築",
       "explodeConfirmAction": "爆破"
     },

@@ -67,7 +67,7 @@
       "abandon": "Abandon",
       "cancelAbandon": "Cancel Abandonment",
       "explode": "Blow Up",
-      "explodeConfirm": "Blow up this building and stage it as an accident?\nThe building collapses at once and everyone living or working inside is killed. Public sentiment will suffer badly, and this cannot be undone.",
+      "explodeConfirm": "Forcibly demolish this building?\nThe building collapses immediately, and public sentiment will suffer badly. If it is not urgent, purchase the building first and then bulldoze it.",
       "explodeTitle": "Blow Up Building",
       "explodeConfirmAction": "Blow Up"
     },

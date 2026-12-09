@@ -67,7 +67,7 @@
       "abandon": "Tinggalkan",
       "cancelAbandon": "Batal tinggalkan",
       "explode": "Letupkan",
-      "explodeConfirm": "Letupkan bangunan ini dan jadikan ia seolah-olah kemalangan?\nBangunan akan runtuh serta-merta dan semua penghuni serta pekerja di dalamnya akan terkorban. Sentimen warga kota akan merosot teruk dan tindakan ini tidak boleh dibuat asal.",
+      "explodeConfirm": "Robohkan bangunan ini secara paksa?\nBangunan akan runtuh serta-merta dan sentimen warga kota akan merosot teruk. Jika tidak mendesak, beli bangunan ini terlebih dahulu kemudian lakukan perobohan.",
       "explodeTitle": "Letupkan bangunan",
       "explodeConfirmAction": "Letupkan"
     },

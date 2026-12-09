@@ -67,7 +67,7 @@
       "abandon": "Opgeven",
       "cancelAbandon": "Opgeven annuleren",
       "explode": "Opblazen",
-      "explodeConfirm": "Dit gebouw opblazen en het laten lijken op een ongeluk?\nHet gebouw stort meteen in en iedereen die erin woont of werkt, komt om. De publieke opinie zal flink verslechteren en dit kan niet ongedaan worden gemaakt.",
+      "explodeConfirm": "Dit gebouw gedwongen slopen?\nHet gebouw stort meteen in en de publieke opinie zal flink verslechteren. Als het niet dringend is, koop het gebouw dan eerst aan en sloop het daarna.",
       "explodeTitle": "Gebouw opblazen",
       "explodeConfirmAction": "Opblazen"
     },

@@ -67,7 +67,7 @@
       "abandon": "Porzuć",
       "cancelAbandon": "Anuluj porzucenie",
       "explode": "Wysadź",
-      "explodeConfirm": "Wysadzić ten budynek i upozorować wypadek?\nBudynek natychmiast się zawali, a wszyscy mieszkańcy i pracownicy w środku zginą. Nastroje społeczne znacznie się pogorszą, a tej operacji nie można cofnąć.",
+      "explodeConfirm": "Wyburzyć ten budynek przymusowo?\nBudynek natychmiast się zawali, a nastroje społeczne znacznie się pogorszą. Jeśli nie jest to pilne, najpierw wykup budynek, a potem go wyburz.",
       "explodeTitle": "Wysadzenie budynku",
       "explodeConfirmAction": "Wysadź"
     },

@@ -67,7 +67,7 @@
       "abandon": "Abbandona",
       "cancelAbandon": "Annulla abbandono",
       "explode": "Fai esplodere",
-      "explodeConfirm": "Vuoi far esplodere questo edificio inscenando un incidente?\nL'edificio crollerà all'istante e i residenti e i dipendenti al suo interno moriranno. Il sentimento dei cittadini peggiorerà gravemente e l'operazione non può essere annullata.",
+      "explodeConfirm": "Vuoi demolire forzatamente questo edificio?\nL'edificio crollerà all'istante e il sentimento dei cittadini peggiorerà gravemente. Se non hai fretta, acquisisci prima l'edificio e poi procedi alla demolizione.",
       "explodeTitle": "Esplosione dell'edificio",
       "explodeConfirmAction": "Fai esplodere"
     },

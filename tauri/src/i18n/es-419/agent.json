@@ -67,7 +67,7 @@
       "abandon": "Abandonar",
       "cancelAbandon": "Cancelar abandono",
       "explode": "Dinamitar",
-      "explodeConfirm": "¿Volar este edificio y hacerlo pasar por un accidente?\nEl edificio se derrumba de inmediato y mueren todos los residentes y empleados que estén dentro. El ánimo ciudadano se deteriorará mucho y la acción no se puede deshacer.",
+      "explodeConfirm": "¿Demoler este edificio por la fuerza?\nEl edificio se derrumba de inmediato y el ánimo ciudadano se deteriorará mucho. Si no es urgente, compra primero el edificio y luego demuélelo.",
       "explodeTitle": "Dinamitar edificio",
       "explodeConfirmAction": "Dinamitar"
     },

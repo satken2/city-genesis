@@ -67,7 +67,7 @@
       "abandon": "Abandonează",
       "cancelAbandon": "Anulează abandonarea",
       "explode": "Aruncă în aer",
-      "explodeConfirm": "Arunci în aer această clădire, făcând totul să pară un accident?\nClădirea se prăbușește imediat, iar toți cei care locuiesc sau lucrează în ea mor. Opinia publică va avea mult de suferit, iar acțiunea nu poate fi anulată.",
+      "explodeConfirm": "Dărâmi această clădire cu forța?\nClădirea se prăbușește imediat, iar opinia publică va avea mult de suferit. Dacă nu este urgent, cumpără mai întâi clădirea și apoi dărâm-o.",
       "explodeTitle": "Aruncarea în aer a clădirii",
       "explodeConfirmAction": "Aruncă în aer"
     },

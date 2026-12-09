@@ -67,7 +67,7 @@
       "abandon": "Opgiv",
       "cancelAbandon": "Annuller opgivelse",
       "explode": "Spræng",
-      "explodeConfirm": "Vil du sprænge bygningen og få det til at ligne en ulykke?\nBygningen styrter sammen med det samme, og alle, der bor eller arbejder i den, omkommer. Det går hårdt ud over stemningen i byen, og det kan ikke fortrydes.",
+      "explodeConfirm": "Vil du tvangsnedrive denne bygning?\nBygningen styrter sammen med det samme, og det går hårdt ud over stemningen i byen. Hvis det ikke haster, bør du først opkøbe bygningen og derefter rive den ned.",
       "explodeTitle": "Spræng bygning",
       "explodeConfirmAction": "Spræng"
     },
