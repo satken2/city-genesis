@@ -15,7 +15,7 @@ public static class SiteGrading
     // 一方の形がもう一方に収まっているとみなす余裕(m)。コアと別々に求めた形の誤差を吸収する。
     const double CoverTolerance = 0.05;
 
-    /// <summary>区画の帯の幅(m)。建物を作るまでは 0。</summary>
+    /// <summary>区画の帯の幅(m)。建物を作るまでは -1。</summary>
     public static float StripWidth(ParcelSummary parcel) => parcel?.site_strip_width ?? 0f;
 
     /// <summary>この建物の敷地を、コアが着工で整地するか。</summary>

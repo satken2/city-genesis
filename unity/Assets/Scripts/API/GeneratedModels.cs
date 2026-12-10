@@ -584,8 +584,8 @@ namespace GeneratedModels
         public int? owner_agent_id;
         /// <summary>Indices of the parcel edges where site grading leaves no transition strip, so the flat ground reaches the edge. Empty until a building is created on the parcel.</summary>
         public List<object> flush_edge_index;
-        /// <summary>Width (m) of the transition strip that site grading leaves along the other parcel edges, set from the parcel's area when a building is created on the parcel. Null until then.</summary>
-        public float? site_strip_width;
+        /// <summary>Width (m) of the transition strip that site grading leaves along the other parcel edges, set from the parcel's area when a building is created on the parcel. -1 until then.</summary>
+        public float site_strip_width;
     }
 
     [Serializable]
