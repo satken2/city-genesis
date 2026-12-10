@@ -71,7 +71,8 @@ public class BuildingManager : BaseApiDataManager
     /// <summary>
     /// Cache building versions fetched from the backend.
     /// Compare them against backend versions during incremental updates and recreate objects only when changed.
-    /// Record received versions even when only outlines are shown; track unfinished detail generation in the deferred queue.
+    /// Record the version each shown object draws (an outline drawn from received data counts, a detailed object kept until its rebuild
+    /// does not); track unfinished detail generation in the deferred queue.
     /// </summary>
     private Dictionary<int, int> buildingVersionCache = new Dictionary<int, int>();
     private readonly HashSet<int> pendingExplosions = new HashSet<int>();
@@ -766,17 +767,22 @@ public class BuildingManager : BaseApiDataManager
         EvictDetailedBuildingsOverCap(viewCamPos, viewCamFwd, justCreatedId: 0);
     }
 
-    /// <summary>Restore or show the outline at once; DetailGenerationWorker generates queued details nearest first while later pages are still being prepared.</summary>
+    /// <summary>
+    /// Restore at once, or queue the detail for DetailGenerationWorker to generate nearest first while later pages are still being prepared.
+    /// A shown detailed object stays until the generated one replaces it; a building without one shows the outline meanwhile.
+    /// </summary>
     private void PrepareBuildingRepresentation(BuildingSummary data, bool isDynamic, DrawLod lod)
     {
         RegisterBuildingDataToCache(data);
-        if (lod == DrawLod.Far) CreateFarBuildingObject(data);
-        else if (!RestoreBuildingDetail(data, lod, keepCurrentNormal: true))
+        if (lod != DrawLod.Far && RestoreBuildingDetail(data, lod, keepCurrentNormal: true)) return;
+        // A kept detailed object still draws the previous version, so leave it unrecorded: a request dropped before generation
+        // is queued again when the cell is next loaded.
+        if (lod == DrawLod.Far || !detailedBuildingIds.Contains(data.agent_id))
         {
             CreateFarBuildingObject(data);
-            QueueDeferredDetail(data.agent_id, data, isDynamic, lod);
+            buildingVersionCache[data.agent_id] = data.version;
         }
-        buildingVersionCache[data.agent_id] = data.version;
+        if (lod != DrawLod.Far) QueueDeferredDetail(data.agent_id, data, isDynamic, lod);
     }
 
     private bool RestoreBuildingDetail(BuildingSummary data, DrawLod lod, bool keepCurrentNormal = false)

@@ -41,7 +41,7 @@ Objects compare the terrain signature of the area whose heights they read (`Terr
 
 ## Rendering lifetime and time budget
 
-Generation and retirement progress within the shared [frame budget](E_lod.md). Departing roads and similar objects are hidden and retained, restoring when their rendering key matches. Buildings retain outlines nearby even after detail is retired. During road regeneration, keep the old road visible until all new parts are ready, then replace them together.
+Generation and retirement progress within the shared [frame budget](E_lod.md). Departing roads and similar objects are hidden and retained, restoring when their rendering key matches. Buildings retain outlines nearby even after detail is retired. When a shown road or building is regenerated, keep the old one visible until all of the new one is ready, then replace it at once.
 
 ## Session switching
 

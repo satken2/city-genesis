@@ -590,11 +590,12 @@ public static class LodQA
             versions[Vector2Int.zero] = 8;
             Check((string)Call(manager, "BuildingRenderKey", statisticsOnly, Lod(2)) != originalKey, "Real terrain edit did not invalidate the key");
             Call(manager, "PrepareBuildingRepresentation", statisticsOnly, true, Lod(2));
-            Check(!ReferenceEquals(active[81000], details[0]) && pending.Count == 1, "Terrain edit reused invalid detail instead of a preview");
+            Check(ReferenceEquals(active[81000], details[0]) && pending.Contains(81000), "Terrain edit did not keep the shown detail until its queued rebuild");
             versions[Vector2Int.zero] = 7;
             object changedShape = Summary(81001, 13, 2);
             Call(manager, "PrepareBuildingRepresentation", changedShape, true, Lod(2));
-            Check(!ReferenceEquals(active[81001], details[1]) && pending.Count == 2, "Building shape change reused invalid detail");
+            Check(ReferenceEquals(active[81001], details[1]) && pending.Count == 2 && (int)((IDictionary)Field(manager, "buildingVersionCache"))[81001] != 2,
+                "Building shape change did not keep the shown detail until its queued rebuild, or recorded the version it does not draw");
             pending.Clear();
             Call(manager, "QueueDeferredDetail", 81002, summaries[2], true, Lod(3));
             var visible = (GameObject)active[81002];
