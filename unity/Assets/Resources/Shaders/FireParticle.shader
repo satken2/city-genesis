@@ -3,6 +3,10 @@ Shader "Custom/FireParticle"
     // 火災・失火の炎/煙/火の粉パーティクル用シェーダー。
     // アルファは常に前乗算するため、通常合成と加算合成の切り替えは _DstBlend だけで済む
     // (煙 = OneMinusSrcAlpha(10)、炎・火の粉 = One(1))。
+    //
+    // _Lit = 0: The texture holds color. The particle glows by itself, _Intensity times as bright.
+    // _Lit = 1: The texture holds a puff's surface normal XY (RG), self-shading (B), and alpha (A).
+    //           The particle color is albedo, lit by the sun and the ambient probe so smoke has volume and darkens at night.
     Properties
     {
         _BaseMap ("Particle Texture", 2D) = "white" {}
@@ -10,6 +14,9 @@ Shader "Custom/FireParticle"
         _SoftFadeDistance ("Soft Fade Distance", Float) = 4.0
         _NearFadeStart ("Near Fade Start", Float) = 1.5
         _NearFadeEnd ("Near Fade End", Float) = 7.0
+        _Erosion ("Erosion", Range(0, 1)) = 0
+        _Intensity ("Intensity", Float) = 1
+        _Lit ("Lit", Float) = 0
     }
 
     SubShader
@@ -36,6 +43,7 @@ Shader "Custom/FireParticle"
             #pragma fragment frag
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
 
             TEXTURE2D(_BaseMap);
@@ -46,6 +54,9 @@ Shader "Custom/FireParticle"
                 half _SoftFadeDistance;
                 half _NearFadeStart;
                 half _NearFadeEnd;
+                half _Erosion;
+                half _Intensity;
+                half _Lit;
             CBUFFER_END
 
             struct Attributes
@@ -61,6 +72,7 @@ Shader "Custom/FireParticle"
                 float2 uv          : TEXCOORD0;
                 float4 screenPos   : TEXCOORD1;
                 float  eyeDepth    : TEXCOORD2;
+                float3 positionWS  : TEXCOORD3;
                 half4  color       : COLOR;
             };
 
@@ -71,6 +83,7 @@ Shader "Custom/FireParticle"
                 output.positionHCS = positions.positionCS;
                 output.screenPos = ComputeScreenPos(positions.positionCS);
                 output.eyeDepth = -TransformWorldToView(positions.positionWS).z;
+                output.positionWS = positions.positionWS;
                 output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
                 output.color = input.color;
                 return output;
@@ -78,7 +91,36 @@ Shader "Custom/FireParticle"
 
             half4 frag(Varyings input) : SV_Target
             {
-                half4 col = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv) * input.color;
+                half4 texel = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv);
+
+                // Erosion: as the particle fades, its thin parts vanish first, so smoke and flame break into wisps
+                // instead of turning transparent as a whole. _Erosion = 0 is a plain fade.
+                half fade = input.color.a;
+                half threshold = (1.0 - fade) * _Erosion;
+                half alpha = saturate((texel.a - threshold) / max(1.0 - threshold, 1e-3)) * fade;
+
+                // World-space directions of the quad's U and V axes, from screen-space derivatives.
+                // They follow the particle's rotation, mirroring, and stretching without extra vertex streams.
+                float3 positionDx = ddx(input.positionWS);
+                float3 positionDy = ddy(input.positionWS);
+                float2 uvDx = ddx(input.uv);
+                float2 uvDy = ddy(input.uv);
+                float handedness = (uvDx.x * uvDy.y - uvDy.x * uvDx.y) < 0.0 ? -1.0 : 1.0;
+                float3 axisU = SafeNormalize((positionDx * uvDy.y - positionDy * uvDx.y) * handedness);
+                float3 axisV = SafeNormalize((positionDy * uvDx.x - positionDx * uvDy.x) * handedness);
+                float3 toCamera = GetWorldSpaceNormalizeViewDir(input.positionWS);
+
+                // Keep some of the camera-facing part so the normal never collapses to zero length.
+                float2 slope = texel.rg * 2.0 - 1.0;
+                float facing = max(sqrt(saturate(1.0 - dot(slope, slope))), 0.1);
+                float3 normalWS = normalize(axisU * slope.x + axisV * slope.y + toCamera * facing);
+
+                // Wrapped diffuse: smoke scatters light, so its shaded side never goes fully dark.
+                Light mainLight = GetMainLight();
+                half wrap = saturate(dot(normalWS, mainLight.direction) * 0.6 + 0.4);
+                half3 litColor = input.color.rgb * texel.b * (mainLight.color * wrap + SampleSH(normalWS));
+                half3 glowColor = texel.rgb * input.color.rgb * _Intensity;
+                half4 col = half4(_Lit > 0.5 ? litColor : glowColor, alpha);
 
                 // ソフトパーティクル。板ポリが建物や地形を貫いた断面の直線を隠す。
                 // _CameraDepthTexture を読むので、URPアセットの Depth Texture を有効にしておく。

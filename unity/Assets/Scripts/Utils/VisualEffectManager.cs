@@ -98,7 +98,7 @@ public class VisualEffectManager : MonoBehaviour
         var effect = FireEffectFactory.CreateExplosion(radius, transform);
         Track(effect);
         effect.transform.position = position;
-        StartCoroutine(DestroyAfterRealtime(effect, 3.5f));
+        StartCoroutine(DestroyAfterRealtime(effect, FireEffectFactory.EXPLOSION_SECONDS));
         // Keep sound audible from the overview camera but silent on the opposite side of the city.
         Play3DSound(explosionSound, position, 80f, 1800f);
     }
