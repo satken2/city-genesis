@@ -212,9 +212,10 @@ pub const ICON_PANEL_DEFAULT_HEIGHT: f64 = 660.0;
 pub const COCKPIT_WIDTH: f64 = 908.0;
 pub const COCKPIT_HEIGHT: f64 = 76.0;
 
-/// Initial system tray size (bottom right: settings/save/reload). Mode buttons change the width and the
+/// Initial system tray size (bottom right: system statistics/settings/save). Mode buttons change the width and the
 /// unverified label adds height; React reports the measured size and overrides it with `resize_system_tray`.
-pub const SYSTEM_TRAY_WIDTH: f64 = 176.0;
+/// The three buttons alone match `SystemTray.css`: button 30px, gap 6px, horizontal padding 9px (30×3 + 6×2 + 9×2 = 120).
+pub const SYSTEM_TRAY_WIDTH: f64 = 120.0;
 pub const SYSTEM_TRAY_HEIGHT: f64 = 40.0;
 
 /// Initial display tray size (bottom left: layer visibility toggle icons). Missing-facility cards stacked above the

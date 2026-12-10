@@ -50,7 +50,8 @@
       "roads": "Veier",
       "tracks": "Spor",
       "infra": "Infrastrukturnett",
-      "nodes": "Noder"
+      "nodes": "Noder",
+      "redraw3d": "Tegn 3D på nytt"
     },
     "approximation": {
       "title": "Forenkling av simuleringen",
@@ -91,9 +92,9 @@
       "peakMemory": "Høyeste minnebruk siden oppstart: {{value}}",
       "graphic": "3D",
       "currentVram": "Nåværende VRAM-bruk: {{value}}",
-      "usageTooltip": "Hele PC-en {{pc}} / dette spillet {{game}} / installert {{total}}",
+      "usageTooltip": "Hele PC-en {{pc}} / CityGenesis {{game}} / installert {{total}}",
       "legendPc": "Hele PC-en",
-      "legendGame": "Dette spillet"
+      "legendGame": "CityGenesis"
     }
   }
 }

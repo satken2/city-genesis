@@ -50,7 +50,8 @@
       "roads": "Đường",
       "tracks": "Đường ray",
       "infra": "Mạng lưới hạ tầng",
-      "nodes": "Nút"
+      "nodes": "Nút",
+      "redraw3d": "Vẽ lại 3D"
     },
     "approximation": {
       "title": "Tính gần đúng trong mô phỏng",
@@ -91,9 +92,9 @@
       "peakMemory": "Bộ nhớ dùng tối đa từ khi khởi động: {{value}}",
       "graphic": "3D",
       "currentVram": "VRAM đang dùng: {{value}}",
-      "usageTooltip": "Toàn bộ PC {{pc}} / Trò chơi này {{game}} / Dung lượng lắp đặt {{total}}",
+      "usageTooltip": "Toàn bộ PC {{pc}} / CityGenesis {{game}} / Dung lượng lắp đặt {{total}}",
       "legendPc": "Toàn bộ PC",
-      "legendGame": "Trò chơi này"
+      "legendGame": "CityGenesis"
     }
   }
 }

@@ -50,7 +50,8 @@
       "roads": "Дороги",
       "tracks": "Колії",
       "infra": "Інфраструктурні мережі",
-      "nodes": "Вузли"
+      "nodes": "Вузли",
+      "redraw3d": "Перемалювати 3D"
     },
     "approximation": {
       "title": "Наближення симуляції",
@@ -91,9 +92,9 @@
       "peakMemory": "Пікове використання пам'яті від запуску: {{value}}",
       "graphic": "3D",
       "currentVram": "Поточне використання VRAM: {{value}}",
-      "usageTooltip": "Увесь ПК {{pc}} / Ця гра {{game}} / Установлено {{total}}",
+      "usageTooltip": "Увесь ПК {{pc}} / CityGenesis {{game}} / Установлено {{total}}",
       "legendPc": "Увесь ПК",
-      "legendGame": "Ця гра"
+      "legendGame": "CityGenesis"
     }
   }
 }

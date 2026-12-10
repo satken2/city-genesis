@@ -50,7 +50,8 @@
       "roads": "Vägar",
       "tracks": "Spår",
       "infra": "Infrastrukturnät",
-      "nodes": "Noder"
+      "nodes": "Noder",
+      "redraw3d": "Rita om 3D"
     },
     "approximation": {
       "title": "Förenklad simulering",
@@ -91,9 +92,9 @@
       "peakMemory": "Högsta minnesanvändning sedan start: {{value}}",
       "graphic": "3D",
       "currentVram": "Aktuell VRAM-användning: {{value}}",
-      "usageTooltip": "Hela datorn {{pc}} / Spelet {{game}} / Installerat {{total}}",
+      "usageTooltip": "Hela datorn {{pc}} / CityGenesis {{game}} / Installerat {{total}}",
       "legendPc": "Hela datorn",
-      "legendGame": "Spelet"
+      "legendGame": "CityGenesis"
     }
   }
 }

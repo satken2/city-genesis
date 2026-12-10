@@ -1467,7 +1467,7 @@ public class IpcStateCoordinator : MonoBehaviour
 
     /// <summary>
     /// session.force_reload: delete all 3D objects, fetch backend data, and redraw.
-    /// Used for explicit full rebuilds such as the taskbar reload button.
+    /// Used for explicit full rebuilds such as the Redraw 3D button in the system statistics window.
     /// </summary>
     private void HandleSessionForceReload()
     {

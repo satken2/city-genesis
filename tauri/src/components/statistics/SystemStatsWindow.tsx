@@ -7,7 +7,7 @@
  * so 3D and PC-wide values do not depend on the core.
  *   - Processing load: a single stacked bar showing the latest Epoch's processing time by major
  *     operation, with a table of the breakdown.
- *   - Entity counts: counts of entities that increase during play.
+ *   - Entity counts: counts of entities that increase during play, with a button to redraw 3D.
  *   - System status: hardware information, core and 3D memory usage, and horizontal bars for
  *     PC-wide and game RAM/VRAM usage.
  *   - Simulation approximations: a preview of an upcoming feature (values are neither stored nor
@@ -24,6 +24,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 
 import { buildApiUrl, fetchApi } from "../../utils/api";
+import { sendSessionForceReload } from "../../utils/ipc";
 import { resolveIntlLocale } from "../../utils/locale";
 import { SettingsRow } from "../common/SettingsRow";
 import "./SystemStatsWindow.css";
@@ -103,6 +104,7 @@ export function SystemStatsWindow({ apiBaseUrl }: SystemStatsWindowProps) {
   useHintbarText(t("hint.systemStats"));
   const [stats, setStats] = useState<SystemStats | null>(null);
   const [error, setError] = useState(false);
+  const [epochExecuting, setEpochExecuting] = useState(false);
 
   const reload = useCallback(async (signal?: AbortSignal) => {
     try {
@@ -134,6 +136,7 @@ export function SystemStatsWindow({ apiBaseUrl }: SystemStatsWindowProps) {
 
   useEffect(() => {
     const unlisten = listen<{ executing: boolean }>("epoch:executing", (event) => {
+      setEpochExecuting(event.payload.executing);
       if (!event.payload.executing) void reload();
     });
     return () => {
@@ -162,7 +165,7 @@ export function SystemStatsWindow({ apiBaseUrl }: SystemStatsWindowProps) {
         <div className="system-stats-analysis">
           <div className="system-stats-overview">
             <SystemStatusSection stats={stats} formatters={formatters} />
-            <EntitySection stats={stats} formatters={formatters} />
+            <EntitySection stats={stats} formatters={formatters} epochExecuting={epochExecuting} />
           </div>
           <EpochLoadSection stats={stats} formatters={formatters} />
         </div>
@@ -271,7 +274,7 @@ function EpochLoadSection({ stats, formatters }: SectionProps) {
   );
 }
 
-function EntitySection({ stats, formatters }: SectionProps) {
+function EntitySection({ stats, formatters, epochExecuting }: SectionProps & { epochExecuting: boolean }) {
   const { t } = useTranslation();
   const { entities } = stats;
   const fmt = (value: number) => formatters.count.format(value);
@@ -304,6 +307,14 @@ function EntitySection({ stats, formatters }: SectionProps) {
           ))}
         </tbody>
       </table>
+      <button
+        type="button"
+        className="system-stats-redraw-btn"
+        disabled={epochExecuting}
+        onClick={() => void sendSessionForceReload().catch(console.error)}
+      >
+        {t("systemStats.entities.redraw3d")}
+      </button>
     </section>
   );
 }

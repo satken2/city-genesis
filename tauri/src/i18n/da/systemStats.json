@@ -50,7 +50,8 @@
       "roads": "Veje",
       "tracks": "Spor",
       "infra": "Infrastrukturnet",
-      "nodes": "Knudepunkter"
+      "nodes": "Knudepunkter",
+      "redraw3d": "Gentegn 3D"
     },
     "approximation": {
       "title": "Tilnærmelse i simuleringen",
@@ -91,9 +92,9 @@
       "peakMemory": "Højeste hukommelsesforbrug siden start: {{value}}",
       "graphic": "3D",
       "currentVram": "Aktuelt VRAM-forbrug: {{value}}",
-      "usageTooltip": "Hele pc'en {{pc}} / Dette spil {{game}} / Installeret {{total}}",
+      "usageTooltip": "Hele pc'en {{pc}} / CityGenesis {{game}} / Installeret {{total}}",
       "legendPc": "Hele pc'en",
-      "legendGame": "Dette spil"
+      "legendGame": "CityGenesis"
     }
   }
 }

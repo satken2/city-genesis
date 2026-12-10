@@ -8,7 +8,7 @@
  * | --- | --- | --- | --- |
  * | `icon-panel` | `IconPanel` | Left edge, vertically centered | Menus (roads/construction/budget/statistics…), transparent background |
  * | `cockpit` | `Cockpit` | Bottom center | Tracking list, three common tools, city name/date, governance score/budget meters, alerts, epoch execution |
- * | `system-tray` | `SystemTray` | Bottom right | System statistics, settings, save, reload |
+ * | `system-tray` | `SystemTray` | Bottom right | System statistics, settings, save |
  * | `display-tray` | `DisplayTray` | Bottom left | Quick layer toggles (buildings, paths, props, parcels, terrain, districts) and planned roads and buildings |
  * | `citizen-voice` | `CitizenVoice` | Top right | Sliding cards of citizens' remarks with action buttons |
  * | `epoch-result-card` | `EpochResultCard` | Top left | Date and population change after an epoch run; opens the full results |
@@ -88,7 +88,6 @@ export const TRAY_ICONS: HudIconDef[] = [
   { id: "system_stats", src: "tray_system_stats.png", tooltipKey: "taskbar.traySystemStats", padding: "4px", windowType: "system_stats", hiddenWhenReadOnly: true },
   { id: "settings", src: "tray_settings.png", tooltipKey: "taskbar.traySettings", padding: "4px", windowType: "settings", hiddenWhenReadOnly: true },
   { id: "save", src: "tray_save.png", tooltipKey: "taskbar.traySave", padding: "4px", windowType: "save_load", hiddenWhenReadOnly: true },
-  { id: "reload", src: "tray_reload.png", tooltipKey: "taskbar.trayReload", padding: "4px" },
 ];
 
 /** Open a registered window. Failure only logs to the console, keeping the HUD usable. */

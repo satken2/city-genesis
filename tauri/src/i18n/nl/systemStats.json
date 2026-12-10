@@ -50,7 +50,8 @@
       "roads": "Wegen",
       "tracks": "Sporen",
       "infra": "Infrastructuurnetten",
-      "nodes": "Knooppunten"
+      "nodes": "Knooppunten",
+      "redraw3d": "3D opnieuw tekenen"
     },
     "approximation": {
       "title": "Simulatiebenadering",
@@ -91,9 +92,9 @@
       "peakMemory": "Piekgeheugengebruik sinds opstarten: {{value}}",
       "graphic": "3D",
       "currentVram": "Huidig VRAM-gebruik: {{value}}",
-      "usageTooltip": "Hele pc {{pc}} / dit spel {{game}} / geïnstalleerd {{total}}",
+      "usageTooltip": "Hele pc {{pc}} / CityGenesis {{game}} / geïnstalleerd {{total}}",
       "legendPc": "Hele pc",
-      "legendGame": "Dit spel"
+      "legendGame": "CityGenesis"
     }
   }
 }

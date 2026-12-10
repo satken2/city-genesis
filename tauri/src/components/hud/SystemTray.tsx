@@ -1,7 +1,7 @@
 /**
  * System tray (persistent bottom-right panel)
  *
- * Collect app operations (system statistics, settings, save/load, reload), rather than gameplay controls.
+ * Collect app operations (system statistics, settings, save/load), rather than gameplay controls.
  * The first slot shows a noninteractive mode icon in tutorial/read-only mode. Scenario mode provides one entry
  * to the scenario editor; normal debug mode uses that entry to enter scenario mode and open it.
  * Hide app icons marked `hiddenWhenReadOnly` in read-only mode.
@@ -21,7 +21,6 @@ import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 
-import { sendSessionForceReload } from "../../utils/ipc";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { showNotification } from "../../utils/notification";
 import { SAVE_REQUEST_EVENT, failureText, runSave, type SaveRequest } from "../../utils/saves";
@@ -101,10 +100,6 @@ export function SystemTray({ backendConnected = true }: { backendConnected?: boo
 
   function handleTrayClick(icon: HudIconDef) {
     if (!backendConnected && icon.id !== "settings") return;
-    if (icon.id === "reload") {
-      void sendSessionForceReload();
-      return;
-    }
     if (icon.windowType) void openRegisteredWindow(icon.windowType);
   }
 

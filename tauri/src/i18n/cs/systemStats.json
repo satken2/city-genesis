@@ -50,7 +50,8 @@
       "roads": "Silnice",
       "tracks": "Koleje",
       "infra": "Infrastrukturní sítě",
-      "nodes": "Uzly"
+      "nodes": "Uzly",
+      "redraw3d": "Překreslit 3D"
     },
     "approximation": {
       "title": "Zjednodušení simulace",
@@ -91,9 +92,9 @@
       "peakMemory": "Nejvyšší využití paměti od spuštění: {{value}}",
       "graphic": "3D",
       "currentVram": "Aktuální využití VRAM: {{value}}",
-      "usageTooltip": "Celý počítač {{pc}} / tato hra {{game}} / celkem {{total}}",
+      "usageTooltip": "Celý počítač {{pc}} / CityGenesis {{game}} / celkem {{total}}",
       "legendPc": "Celý počítač",
-      "legendGame": "Tato hra"
+      "legendGame": "CityGenesis"
     }
   }
 }

@@ -50,7 +50,8 @@
       "roads": "Tiet",
       "tracks": "Raiteet",
       "infra": "Infraverkot",
-      "nodes": "Solmut"
+      "nodes": "Solmut",
+      "redraw3d": "Piirrä 3D uudelleen"
     },
     "approximation": {
       "title": "Simulaation yksinkertaistaminen",
@@ -91,9 +92,9 @@
       "peakMemory": "Suurin muistinkäyttö käynnistyksen jälkeen: {{value}}",
       "graphic": "3D",
       "currentVram": "VRAM-käyttö nyt: {{value}}",
-      "usageTooltip": "Koko PC {{pc}} / tämä peli {{game}} / asennettu {{total}}",
+      "usageTooltip": "Koko PC {{pc}} / CityGenesis {{game}} / asennettu {{total}}",
       "legendPc": "Koko PC",
-      "legendGame": "Tämä peli"
+      "legendGame": "CityGenesis"
     }
   }
 }

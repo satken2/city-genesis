@@ -50,7 +50,8 @@
       "roads": "Yollar",
       "tracks": "Raylı hatlar",
       "infra": "Altyapı ağları",
-      "nodes": "Düğümler"
+      "nodes": "Düğümler",
+      "redraw3d": "3D'yi yeniden çiz"
     },
     "approximation": {
       "title": "Simülasyon yaklaştırması",
@@ -91,9 +92,9 @@
       "peakMemory": "Başlatmadan bu yana en yüksek bellek kullanımı: {{value}}",
       "graphic": "3D",
       "currentVram": "Mevcut VRAM kullanımı: {{value}}",
-      "usageTooltip": "Tüm bilgisayar {{pc}} / Bu oyun {{game}} / Toplam {{total}}",
+      "usageTooltip": "Tüm bilgisayar {{pc}} / CityGenesis {{game}} / Toplam {{total}}",
       "legendPc": "Tüm bilgisayar",
-      "legendGame": "Bu oyun"
+      "legendGame": "CityGenesis"
     }
   }
 }

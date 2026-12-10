@@ -859,7 +859,7 @@ export async function sendBuildingExploded(agentId: number): Promise<void> {
 /**
  * `session.force_reload`
  * Remove all 3D objects, fetch backend data, and redraw. Use when explicitly rebuilding every object, such as
- * the system tray Reload button.
+ * the Redraw 3D button in the system statistics window.
  */
 export async function sendSessionForceReload(): Promise<void> {
   await invoke("send_window_action", {

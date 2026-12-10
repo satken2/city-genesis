@@ -50,7 +50,8 @@
       "roads": "Δρόμοι",
       "tracks": "Σιδηροτροχιές",
       "infra": "Δίκτυα υποδομών",
-      "nodes": "Κόμβοι"
+      "nodes": "Κόμβοι",
+      "redraw3d": "Επανασχεδίαση 3D"
     },
     "approximation": {
       "title": "Προσέγγιση προσομοίωσης",
@@ -91,9 +92,9 @@
       "peakMemory": "Μέγιστη χρήση μνήμης από την εκκίνηση: {{value}}",
       "graphic": "3D",
       "currentVram": "Τρέχουσα χρήση VRAM: {{value}}",
-      "usageTooltip": "Όλος ο υπολογιστής {{pc}} / Το παιχνίδι {{game}} / Εγκατεστημένη {{total}}",
+      "usageTooltip": "Όλος ο υπολογιστής {{pc}} / CityGenesis {{game}} / Εγκατεστημένη {{total}}",
       "legendPc": "Όλος ο υπολογιστής",
-      "legendGame": "Το παιχνίδι"
+      "legendGame": "CityGenesis"
     }
   }
 }

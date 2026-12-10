@@ -50,7 +50,8 @@
       "roads": "Vias",
       "tracks": "Trilhos",
       "infra": "Redes de infraestrutura",
-      "nodes": "Nós"
+      "nodes": "Nós",
+      "redraw3d": "Redesenhar 3D"
     },
     "approximation": {
       "title": "Aproximação da simulação",
@@ -91,9 +92,9 @@
       "peakMemory": "Uso máximo de memória desde a inicialização: {{value}}",
       "graphic": "3D",
       "currentVram": "Uso atual de VRAM: {{value}}",
-      "usageTooltip": "PC inteiro {{pc}} / este jogo {{game}} / instalada {{total}}",
+      "usageTooltip": "PC inteiro {{pc}} / CityGenesis {{game}} / instalada {{total}}",
       "legendPc": "PC inteiro",
-      "legendGame": "Este jogo"
+      "legendGame": "CityGenesis"
     }
   }
 }

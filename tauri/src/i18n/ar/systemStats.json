@@ -50,7 +50,8 @@
       "roads": "الطرق",
       "tracks": "السكك",
       "infra": "شبكات البنية التحتية",
-      "nodes": "العُقد"
+      "nodes": "العُقد",
+      "redraw3d": "إعادة رسم 3D"
     },
     "approximation": {
       "title": "تقريب المحاكاة",
@@ -91,9 +92,9 @@
       "peakMemory": "أقصى استخدام للذاكرة منذ التشغيل: {{value}}",
       "graphic": "3D",
       "currentVram": "استخدام VRAM الحالي: {{value}}",
-      "usageTooltip": "الحاسوب كله {{pc}} / هذه اللعبة {{game}} / السعة الكلية {{total}}",
+      "usageTooltip": "الحاسوب كله {{pc}} / CityGenesis {{game}} / السعة الكلية {{total}}",
       "legendPc": "الحاسوب كله",
-      "legendGame": "هذه اللعبة"
+      "legendGame": "CityGenesis"
     }
   }
 }

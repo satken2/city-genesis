@@ -50,7 +50,8 @@
       "roads": "Drumuri",
       "tracks": "Căi ferate",
       "infra": "Rețele de infrastructură",
-      "nodes": "Noduri"
+      "nodes": "Noduri",
+      "redraw3d": "Redesenează 3D"
     },
     "approximation": {
       "title": "Aproximarea simulării",
@@ -91,9 +92,9 @@
       "peakMemory": "Memorie maximă folosită de la pornire: {{value}}",
       "graphic": "3D",
       "currentVram": "VRAM folosită acum: {{value}}",
-      "usageTooltip": "Tot PC-ul {{pc}} / Acest joc {{game}} / Instalată {{total}}",
+      "usageTooltip": "Tot PC-ul {{pc}} / CityGenesis {{game}} / Instalată {{total}}",
       "legendPc": "Tot PC-ul",
-      "legendGame": "Acest joc"
+      "legendGame": "CityGenesis"
     }
   }
 }

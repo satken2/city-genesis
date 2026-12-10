@@ -50,7 +50,8 @@
       "roads": "도로",
       "tracks": "궤도",
       "infra": "인프라망",
-      "nodes": "노드"
+      "nodes": "노드",
+      "redraw3d": "3D 다시 그리기"
     },
     "approximation": {
       "title": "시뮬레이션 근사",
@@ -91,9 +92,9 @@
       "peakMemory": "시작 이후 최대 메모리 사용량: {{value}}",
       "graphic": "3D",
       "currentVram": "현재 VRAM 사용량: {{value}}",
-      "usageTooltip": "PC 전체 {{pc}} / 이 게임 {{game}} / 탑재 {{total}}",
+      "usageTooltip": "PC 전체 {{pc}} / CityGenesis {{game}} / 탑재 {{total}}",
       "legendPc": "PC 전체",
-      "legendGame": "이 게임"
+      "legendGame": "CityGenesis"
     }
   }
 }

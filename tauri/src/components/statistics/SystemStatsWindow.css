@@ -198,6 +198,27 @@
   font-weight: 600;
   color: var(--ui-text);
 }
+.system-stats-redraw-btn {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  padding: 0.25rem 0.67rem;
+  border: none;
+  border-radius: var(--ui-key-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
+  font-size: 1rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.system-stats-redraw-btn:hover:not(:disabled) {
+  background: var(--ui-key-hover);
+}
+.system-stats-redraw-btn:disabled {
+  background: var(--ui-key-bg);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 .system-stats-overview {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);

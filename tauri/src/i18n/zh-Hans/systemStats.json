@@ -50,7 +50,8 @@
       "roads": "道路",
       "tracks": "轨道",
       "infra": "基础设施网",
-      "nodes": "节点"
+      "nodes": "节点",
+      "redraw3d": "重绘3D"
     },
     "approximation": {
       "title": "模拟近似",
@@ -91,9 +92,9 @@
       "peakMemory": "启动以来的最大内存使用量: {{value}}",
       "graphic": "3D",
       "currentVram": "当前VRAM使用量: {{value}}",
-      "usageTooltip": "整台电脑 {{pc}} / 本游戏 {{game}} / 总容量 {{total}}",
+      "usageTooltip": "整台电脑 {{pc}} / CityGenesis {{game}} / 总容量 {{total}}",
       "legendPc": "整台电脑",
-      "legendGame": "本游戏"
+      "legendGame": "CityGenesis"
     }
   }
 }

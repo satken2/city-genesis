@@ -50,7 +50,8 @@
       "roads": "ถนน",
       "tracks": "ราง",
       "infra": "โครงข่ายสาธารณูปโภค",
-      "nodes": "โหนด"
+      "nodes": "โหนด",
+      "redraw3d": "วาด 3D ใหม่"
     },
     "approximation": {
       "title": "การประมาณค่าในการจำลอง",
@@ -91,9 +92,9 @@
       "peakMemory": "หน่วยความจำที่ใช้สูงสุดตั้งแต่เริ่มทำงาน: {{value}}",
       "graphic": "3D",
       "currentVram": "VRAM ที่ใช้อยู่: {{value}}",
-      "usageTooltip": "ทั้ง PC {{pc}} / เกมนี้ {{game}} / ติดตั้ง {{total}}",
+      "usageTooltip": "ทั้ง PC {{pc}} / CityGenesis {{game}} / ติดตั้ง {{total}}",
       "legendPc": "ทั้ง PC",
-      "legendGame": "เกมนี้"
+      "legendGame": "CityGenesis"
     }
   }
 }

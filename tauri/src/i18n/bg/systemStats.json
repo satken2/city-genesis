@@ -50,7 +50,8 @@
       "roads": "Пътища",
       "tracks": "Коловози",
       "infra": "Инфраструктурни мрежи",
-      "nodes": "Възли"
+      "nodes": "Възли",
+      "redraw3d": "Прерисувай 3D"
     },
     "approximation": {
       "title": "Приближения в симулацията",
@@ -91,9 +92,9 @@
       "peakMemory": "Максимална употреба на памет от стартирането: {{value}}",
       "graphic": "3D",
       "currentVram": "Текуща употреба на VRAM: {{value}}",
-      "usageTooltip": "Целият компютър {{pc}} / Тази игра {{game}} / Инсталирана {{total}}",
+      "usageTooltip": "Целият компютър {{pc}} / CityGenesis {{game}} / Инсталирана {{total}}",
       "legendPc": "Целият компютър",
-      "legendGame": "Тази игра"
+      "legendGame": "CityGenesis"
     }
   }
 }

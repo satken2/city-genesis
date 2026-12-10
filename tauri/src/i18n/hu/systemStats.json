@@ -50,7 +50,8 @@
       "roads": "Utak",
       "tracks": "Vágányok",
       "infra": "Infrastruktúra-hálózatok",
-      "nodes": "Csomópontok"
+      "nodes": "Csomópontok",
+      "redraw3d": "3D újrarajzolása"
     },
     "approximation": {
       "title": "Szimulációs közelítés",
@@ -91,9 +92,9 @@
       "peakMemory": "Legnagyobb memóriahasználat indítás óta: {{value}}",
       "graphic": "3D",
       "currentVram": "Jelenlegi VRAM-használat: {{value}}",
-      "usageTooltip": "Teljes gép: {{pc}} / Játék: {{game}} / Összesen: {{total}}",
+      "usageTooltip": "Teljes gép: {{pc}} / CityGenesis: {{game}} / Összesen: {{total}}",
       "legendPc": "Teljes gép",
-      "legendGame": "Játék"
+      "legendGame": "CityGenesis"
     }
   }
 }

@@ -50,7 +50,8 @@
       "roads": "道路",
       "tracks": "軌道",
       "infra": "インフラ網",
-      "nodes": "ノード"
+      "nodes": "ノード",
+      "redraw3d": "3Dの再描画"
     },
     "approximation": {
       "title": "シミュレーションの近似",
@@ -91,9 +92,9 @@
       "peakMemory": "起動以降の最大メモリ使用量: {{value}}",
       "graphic": "3D",
       "currentVram": "現在のVRAM使用量: {{value}}",
-      "usageTooltip": "PC全体 {{pc}} / 本ゲーム {{game}} / 搭載 {{total}}",
+      "usageTooltip": "PC全体 {{pc}} / CityGenesis {{game}} / 搭載 {{total}}",
       "legendPc": "PC全体",
-      "legendGame": "本ゲーム"
+      "legendGame": "CityGenesis"
     }
   }
 }

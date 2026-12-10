@@ -50,7 +50,8 @@
       "roads": "Jalan",
       "tracks": "Lintasan",
       "infra": "Jaringan infrastruktur",
-      "nodes": "Node"
+      "nodes": "Node",
+      "redraw3d": "Gambar ulang 3D"
     },
     "approximation": {
       "title": "Aproksimasi simulasi",
@@ -91,9 +92,9 @@
       "peakMemory": "Penggunaan memori maksimum sejak dijalankan: {{value}}",
       "graphic": "3D",
       "currentVram": "Penggunaan VRAM saat ini: {{value}}",
-      "usageTooltip": "Seluruh PC {{pc}} / Permainan ini {{game}} / Terpasang {{total}}",
+      "usageTooltip": "Seluruh PC {{pc}} / CityGenesis {{game}} / Terpasang {{total}}",
       "legendPc": "Seluruh PC",
-      "legendGame": "Permainan ini"
+      "legendGame": "CityGenesis"
     }
   }
 }

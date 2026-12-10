@@ -50,7 +50,8 @@
       "roads": "Дороги",
       "tracks": "Рельсовые пути",
       "infra": "Инфраструктурные сети",
-      "nodes": "Узлы"
+      "nodes": "Узлы",
+      "redraw3d": "Перерисовать 3D"
     },
     "approximation": {
       "title": "Приближения в симуляции",
@@ -91,9 +92,9 @@
       "peakMemory": "Пиковое использование памяти с момента запуска: {{value}}",
       "graphic": "3D",
       "currentVram": "Текущее использование видеопамяти: {{value}}",
-      "usageTooltip": "Весь ПК {{pc}} / Эта игра {{game}} / Установлено {{total}}",
+      "usageTooltip": "Весь ПК {{pc}} / CityGenesis {{game}} / Установлено {{total}}",
       "legendPc": "Весь ПК",
-      "legendGame": "Эта игра"
+      "legendGame": "CityGenesis"
     }
   }
 }
