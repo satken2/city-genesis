@@ -139,7 +139,7 @@ public class MashupBuildingMeshBuilder : IBuildingMeshGenerator
         int variantNumber = BuildingMeshUtils.ResolveModelId(glbPrefix, buildingData.visual_variant);
         var wings = buildingData.sub_buildings.FindAll(placement => IsValidPlacement(placement, buildingData));
         float maxTopY = 0f;
-        foreach (SubBuildingPlacement placement in wings.GetRange(0, Mathf.CeilToInt(Mathf.Clamp01(share) * wings.Count)))
+        foreach (SubBuildingPlacement placement in wings.GetRange(0, ConstructionSiteStage.StandingCount(share, wings.Count)))
         {
             maxTopY = Mathf.Max(maxTopY, GenerateSubBuilding(
                 placement, buildingData.agent_id, glbPrefix, variantNumber, floorHeight, centerPointWorld,
@@ -158,6 +158,12 @@ public class MashupBuildingMeshBuilder : IBuildingMeshGenerator
             cells.Add(cell);
         }
         return maxTopY;
+    }
+
+    /// <summary>Wings <see cref="AppendStanding"/> stands one by one.</summary>
+    public static int WingCount(BuildingSummary buildingData)
+    {
+        return buildingData.sub_buildings?.FindAll(placement => IsValidPlacement(placement, buildingData)).Count ?? 0;
     }
 
     private static bool IsValidPlacement(SubBuildingPlacement placement, BuildingSummary buildingData)

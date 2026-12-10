@@ -37,7 +37,7 @@ public readonly struct ConstructionSiteStage
     public readonly int FinishedFloors;
     public readonly int ScaffoldTop;
     public readonly int FrameLevels;
-    /// <summary>Share (0-1) of a facility's units standing.</summary>
+    /// <summary>Share (0-1) of the plan's units or wings standing: a facility under construction, huts under demolition.</summary>
     public readonly float StandingShare;
     /// <summary>Whether tower cranes stand (their number follows the area; see ConstructingBuildingMeshBuilder).</summary>
     public readonly bool Cranes;
@@ -106,11 +106,17 @@ public readonly struct ConstructionSiteStage
         return new ConstructionSiteStage(kind, false, 0, 0, 0, rising, kind == SiteKind.Facility);
     }
 
-    /// <summary>Stage of a site under demolition with builtFloors floors still standing: scaffolding around all of them.</summary>
-    public static ConstructionSiteStage Demolition(int builtFloors)
+    /// <summary>
+    /// Stage of a site under demolition with builtFloors floors still standing (scaffolding around all of them), and standingShare
+    /// of its units not yet taken down.
+    /// </summary>
+    public static ConstructionSiteStage Demolition(int builtFloors, float standingShare)
     {
-        return new ConstructionSiteStage(SiteKind.Building, false, 0, builtFloors, 0, 0f, false);
+        return new ConstructionSiteStage(SiteKind.Building, false, 0, builtFloors, 0, standingShare, false);
     }
+
+    /// <summary>Number of a plan's units or wings standing at a share (0-1): the first ones in the plan's order.</summary>
+    public static int StandingCount(float share, int total) => Mathf.CeilToInt(Mathf.Clamp01(share) * total);
 }
 
 /// <summary>

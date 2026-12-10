@@ -1689,7 +1689,7 @@ public class BuildingManager : BaseApiDataManager
             for (int i = 0; i < points.Length; i++) Add(points[i]);
         }
 
-        /// <summary>Untyped value (construction_progress). Compare numeric values as double regardless of type; compare nonnumeric values as strings.</summary>
+        /// <summary>Untyped value. Compare numeric values as double regardless of type; compare nonnumeric values as strings.</summary>
         public void AddValue(object value)
         {
             if (value is Newtonsoft.Json.Linq.JValue token) value = token.Value;
@@ -1737,7 +1737,6 @@ public class BuildingManager : BaseApiDataManager
         hasher.Add(d.bd_type);
         hasher.Add(d.floors);
         hasher.Add(d.status);
-        hasher.AddValue(d.construction_progress);
         hasher.Add(d.under_maintenance == true);
         hasher.Add(d.polygonArray);
         hasher.Add(d.centerPointArray);
@@ -1810,8 +1809,8 @@ public class BuildingManager : BaseApiDataManager
     private static ParcelKeyPart GetParcelKeyPart(ParcelSummary parcel) => parcelKeyParts.GetValue(parcel, createParcelKeyPart);
 
     /// <summary>
-    /// Render object reuse key. Distinguishes geometry, appearance, status, sub-buildings, parcel, geometry revision, render LOD, underlying terrain revision, reclaimed land revision (port detail only), and
-    /// siding track spacing and nearby link (depot detail only); version-only changes leave it unchanged.
+    /// Render object reuse key. Distinguishes geometry, appearance, status, what a construction or demolition site stands (not its progress), sub-buildings, parcel, geometry revision, render LOD,
+    /// underlying terrain revision, reclaimed land revision (port detail only), and siding track spacing and nearby link (depot detail only); version-only changes leave it unchanged.
     /// Identical data always produces the same key (tests calculate and compare keys externally).
     /// Mix in <see cref="ReclaimedLandStore.ContentVersion"/> for port detail because quay geometry and placement depend on whether the parcel faces a reclaimed land quay.
     /// Far ports and non-port buildings do not depend on reclaimed land, so use "-" (avoiding rebuilds on each reclamation).
@@ -1832,7 +1831,7 @@ public class BuildingManager : BaseApiDataManager
         {
             data.agent_id.ToString(CultureInfo.InvariantCulture), ":", buildingShapeKeys.GetValue(data, createBuildingShapeKey), ":",
             revision.ToString(CultureInfo.InvariantCulture), ":", parcel != null ? GetParcelKeyPart(parcel).token : "-", ":",
-            ((int)lod).ToString(CultureInfo.InvariantCulture), ":", surface, ":", reclaimed, ":", yardLead,
+            ((int)lod).ToString(CultureInfo.InvariantCulture), ":", surface, ":", reclaimed, ":", yardLead, ":", BuildingMeshBuilder.SiteKey(data, lod),
             lod != DrawLod.Far && !GraphicsConfig.DetailModels ? ":far" : "",
         });
     }

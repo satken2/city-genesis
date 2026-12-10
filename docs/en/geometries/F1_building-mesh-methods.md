@@ -116,7 +116,7 @@ The building center lies in the excavation area, so center-height parcel extrusi
 
 ## Construction, demolition, and collapse
 
-Construction and demolition use dirt covering the site, and decide what stands on it from the state and progress. Collapse uses a debris heap for every method. Progress is `construction_progress`, the percentage of required construction or demolition volume procured; progress and completion advance building versions and trigger diff reloads.
+Construction and demolition use dirt covering the site, and decide what stands on it from the state and progress. Collapse uses a debris heap for every method. Progress is `construction_progress`, the percentage of required construction or demolition volume procured. Every progress advances the building version, but the site is redrawn only when what stands on it changes or the building completes.
 
 A site under construction is enclosed by a hoarding (`hoarding-wall`, tiled without a break along the same line as site fences) at every stage until completion. The site takes one of the following kinds from the completed building's `model_type` and floor count. Every kind starts with earthworks: earthwork machines (`earth-scatter{n}` and `earth-scatter-single{n}`) are scattered sparsely over the dirt, the footprint included, facing any direction. Kinds other than earthwork also stand pile drivers (`pile-driver`) on the footprint: more of them on a larger footprint, and scaled down as a whole on a small one.
 

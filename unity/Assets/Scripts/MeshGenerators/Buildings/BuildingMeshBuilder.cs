@@ -17,7 +17,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
     private static readonly IBuildingMeshGenerator railYardGenerator = new RailYardBuildingMeshBuilder();
     private static readonly IBuildingMeshGenerator openSpaceGenerator = new OpenSpaceBuildingMeshBuilder();
     private static readonly ConstructingBuildingMeshBuilder constructingGenerator = new ConstructingBuildingMeshBuilder(ConstructionSiteProfile.Construction);
-    private static readonly IBuildingMeshGenerator demolishingGenerator = new ConstructingBuildingMeshBuilder(ConstructionSiteProfile.Demolition);
+    private static readonly ConstructingBuildingMeshBuilder demolishingGenerator = new ConstructingBuildingMeshBuilder(ConstructionSiteProfile.Demolition);
     private static readonly IBuildingMeshGenerator collapsedGenerator = new CollapsedBuildingMeshBuilder();
 
     // Profiler markers for building display stages share the "Building." prefix, so one Profiler search shows the whole breakdown.
@@ -147,6 +147,14 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         }
         string prefix = BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix;
         return ModularBodyBuilder.HasFillParts(prefix, BuildingMeshUtils.ResolveModelId(prefix, buildingData.visual_variant));
+    }
+
+    /// <summary>Reuse key fragment of what a construction or demolition site stands at its progress ("-" for other states).</summary>
+    public static string SiteKey(BuildingSummary buildingData, DrawLod lod)
+    {
+        if (buildingData.status == Constants.STATUS_CONSTRUCTING) return constructingGenerator.SiteKey(buildingData, lod);
+        if (buildingData.status == Constants.STATUS_DEMOLISHING) return demolishingGenerator.SiteKey(buildingData, lod);
+        return "-";
     }
 
     /// <summary>

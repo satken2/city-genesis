@@ -87,6 +87,12 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         var plan=SizedPlan(data,modelType,CollectParts(BuildingMeshUtils.ResolveModelNaming(data).Prefix,data.visual_variant,true,parts));
         return Build(Standing(plan,share),parts,center,true,unitRects:unitRects);
     }
+    /// <summary>Units of the completed plan <see cref="BuildStanding"/> stands one by one.</summary>
+    public static int UnitCount(BuildingSummary data,int modelType)
+    {
+        var plan=SizedPlan(data,modelType,CollectParts(BuildingMeshUtils.ResolveModelNaming(data).Prefix,data.visual_variant,true,null));
+        return plan.Props.FindAll(prop=>prop.Unit).Count;
+    }
     /// <summary>
     /// What stands of a completed plan at a share (0-1) of the work: the first share of its units, in the plan's order, with its lanes.
     /// No ground and no decorations: the site draws its own dirt under them.
@@ -95,7 +101,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     {
         var units=plan.Props.FindAll(prop=>prop.Unit);
         var standing=new OpenSpaceLayout.Plan {Polygon=plan.Polygon,Bare=true};
-        standing.Props.AddRange(units.GetRange(0,Mathf.CeilToInt(Mathf.Clamp01(share)*units.Count)));
+        standing.Props.AddRange(units.GetRange(0,ConstructionSiteStage.StandingCount(share,units.Count)));
         standing.Lanes.AddRange(plan.Lanes);
         return standing;
     }

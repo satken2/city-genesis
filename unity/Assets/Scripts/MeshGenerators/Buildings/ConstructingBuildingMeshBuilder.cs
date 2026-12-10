@@ -42,7 +42,8 @@ using GeneratedModels;
 /// (skip scaffolding/machinery; render dirt with fallback materials).
 ///
 /// Progress uses API construction_progress (= percentage of procured construction volume, calculated by the server).
-/// The backend bumps version when progress increases, so each epoch's incremental load reruns this builder.
+/// The render reuse key holds what the site stands at the progress (<see cref="SiteKey"/>), not the progress itself, so a site is
+/// rebuilt only when a new progress stands something else.
 ///
 /// Known simplifications:
 /// - MODEL_PORT sites include coastline, so dirt may be rendered above sea level.
@@ -133,8 +134,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
 
         int floors = Mathf.Max(1, buildingData.floors ?? 1);
         float floorHeight = BuildingMeshUtils.GetFloorHeight(buildingData);
-        float progress01 = Mathf.Clamp01(GeneratedModelUtils.ToFloat(buildingData.construction_progress) / 100f);
-        ConstructionSiteStage stage = ResolveStage(modelType, floors, progress01);
+        ConstructionSiteStage stage = ResolveStage(modelType, floors, Progress01(buildingData));
 
         var site = new Site { CraneTops = animateCrane ? new List<ConstructionCraneAnimator.Placement>() : null };
         Material dirtMaterial = BuildingMeshBuilder.GetConstructionDirtMaterial();
@@ -159,7 +159,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
             // a placement plan are dirt only, except a cluster of huts, which comes down hut by hut.
             if (footprint != null && modelType == Constants.MODEL_HUTS)
             {
-                BuildingMeshResult huts = OpenSpaceBuildingMeshBuilder.BuildStanding(buildingData, modelType, 1f - progress01, centerPointWorld);
+                BuildingMeshResult huts = OpenSpaceBuildingMeshBuilder.BuildStanding(buildingData, modelType, stage.StandingShare, centerPointWorld);
                 site.Append(huts);
                 standingCollider = huts?.ColliderMesh;
             }
@@ -266,8 +266,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         int floors = Mathf.Max(1, buildingData.floors ?? 1);
         float floorHeight = BuildingMeshUtils.GetFloorHeight(buildingData);
         int modelType = BuildingMeshBuilder.GetModelType(buildingData);
-        ConstructionSiteStage stage = ResolveStage(modelType, floors,
-            Mathf.Clamp01(GeneratedModelUtils.ToFloat(buildingData.construction_progress) / 100f));
+        ConstructionSiteStage stage = ResolveStage(modelType, floors, Progress01(buildingData));
         BuildingMeshResult box = BuildingMeshBuilder.GenerateSimpleBuildingWithHeight(footprint, Mathf.Max(1, stage.ScaffoldTop) * floorHeight);
         if (!stage.Cranes || footprint == null || footprint.Length < 3) return box;
 
@@ -296,11 +295,37 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(mesh, site.Materials.ToArray(), box.ColliderMesh));
     }
 
+    /// <summary>
+    /// Reuse key fragment of the site: what it stands at its progress. Progresses that stand the same things share it, so the drawn
+    /// site is kept. Units and wings are counted only where the detailed mesh stands them (the distant mesh draws none).
+    /// </summary>
+    public string SiteKey(BuildingSummary buildingData, DrawLod lod)
+    {
+        int modelType = BuildingMeshBuilder.GetModelType(buildingData);
+        ConstructionSiteStage stage = ResolveStage(modelType, Mathf.Max(1, buildingData.floors ?? 1), Progress01(buildingData));
+        bool standsUnits = lod != DrawLod.Far
+            && (profile.ShrinksWithProgress ? modelType == Constants.MODEL_HUTS : stage.Kind == SiteKind.Facility && !stage.Groundwork);
+        int units = standsUnits ? ConstructionSiteStage.StandingCount(stage.StandingShare, UnitCount(buildingData, modelType)) : -1;
+        return string.Join(",", stage.Groundwork ? 1 : 0, stage.FinishedFloors, stage.ScaffoldTop, stage.FrameLevels, stage.Cranes ? 1 : 0, units);
+    }
+
+    /// <summary>Units or wings of the completed plan that a site stands one by one (none for ports and depots).</summary>
+    private static int UnitCount(BuildingSummary buildingData, int modelType)
+    {
+        if (modelType == Constants.MODEL_MASHUP) return MashupBuildingMeshBuilder.WingCount(buildingData);
+        return OpenSpaceLayout.IsFacilityModel(modelType) ? OpenSpaceBuildingMeshBuilder.UnitCount(buildingData, modelType) : 0;
+    }
+
+    private static float Progress01(BuildingSummary buildingData)
+    {
+        return Mathf.Clamp01(GeneratedModelUtils.ToFloat(buildingData.construction_progress) / 100f);
+    }
+
     private ConstructionSiteStage ResolveStage(int modelType, int floors, float progress01)
     {
         // Demolition keeps at least one level, making the site visible to the end.
         return profile.ShrinksWithProgress
-            ? ConstructionSiteStage.Demolition(Mathf.Clamp(Mathf.CeilToInt((1f - progress01) * floors), 1, floors))
+            ? ConstructionSiteStage.Demolition(Mathf.Clamp(Mathf.CeilToInt((1f - progress01) * floors), 1, floors), 1f - progress01)
             : ConstructionSiteStage.Construction(modelType, floors, progress01);
     }
 
