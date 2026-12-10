@@ -88,6 +88,7 @@ import { EpochProgressOverlay } from "./EpochProgressOverlay";
 import { PublicServiceGauges } from "./PublicServiceGauges";
 import { ScoreMiniMeter } from "./ScoreMiniMeter";
 import { TOOL_ICONS, iconUrl, openRegisteredWindow, type HudIconDef } from "./hudCommon";
+import { useHudGuideActive, useHudGuideTarget } from "./useHudGuide";
 import { setHudMode, useHudMode } from "./hudMode";
 import { useEpochClock } from "./useEpochClock";
 import { useHudSession } from "./useHudSession";
@@ -106,6 +107,8 @@ export function Cockpit() {
   const { t, i18n } = useTranslation();
   const { visible, sessionId, apiBaseUrl, isLocked, populationLimitReached, cityName, population, currentDate, epochExecuting, epochSeq, playMode,
     epochTemperature, epochPrecipitation, epochSunlight, epochWindSpeed, scheduledWorks, pendingWorks } = useHudSession();
+  const hudGuideActive = useHudGuideActive();
+  useHudGuideTarget();
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
   const { weather, failed: weatherFailed, select: selectWeather } = useWeather(visible);
   const mode = useHudMode();
@@ -385,7 +388,7 @@ export function Cockpit() {
     visible,
     playMode,
     population,
-    blocked: isLocked,
+    blocked: isLocked || hudGuideActive === true,
     sessionId,
     epochSeq,
     epochExecuting,

@@ -3,7 +3,7 @@
     "startButton": "Empezar",
     "controls": {
       "title": "Controles básicos",
-      "description": "Aprende qué ciudad buscas como alcalde y cómo planear antes de avanzar el tiempo. Después de conocer el significado de la información de la pantalla, lo que hace cada botón y cómo mover la cámara, prolongarás una calle para crear un nuevo barrio residencial y le darás viviendas, electricidad y agua.",
+      "description": "Aprende qué ciudad buscas como alcalde y cómo planear antes de avanzar el tiempo. Después de conocer cómo mover la cámara, prolongarás una calle para crear un nuevo barrio residencial y le darás viviendas, electricidad y agua.",
       "step1": {
         "title": "Empieza a construir como alcalde",
         "role": "En City Genesis desarrollas una ciudad como su alcalde. Planeas vías e instalaciones, decides el uso del suelo, estableces impuestos y asignas recursos a los servicios públicos. Tu trabajo es crear un entorno que apoye a los habitantes y las empresas. Pulsa «Siguiente» para continuar.",
@@ -12,165 +12,155 @@
         "epoch_week": "El tiempo avanza una semana cada vez. Primero prepara presupuestos y planes de construcción; cuando estés listo, pulsa «Iniciar». Las obras y la actividad de los habitantes y las empresas avanzan. Revisa los resultados antes de volver a planear. La fecha no cambia hasta que inicies, así que puedes pensar con calma."
       },
       "step2": {
-        "title": "Conoce la ciudad desde el panel de mando",
-        "tools": "El panel de mando, abajo en la pantalla, te ayuda a evaluar la ciudad y decidir qué hacer. «Visualización» usa colores para localizar carencias y problemas. «Mapa» muestra dónde están los lugares de la ciudad y te ayuda a orientarte a medida que crece.",
-        "tracking": "«Lista de ciudadanos» te permite buscar habitantes por nombre y guarda los que quieres volver a consultar. Añade a alguien desde sus detalles y usa este botón para revisar su información y sus desplazamientos. Úsalo para conocer la vida de cada persona, algo que las cifras de la ciudad no muestran.",
-        "bulldozer": "«Bulldozer» elimina parcelas vacías y cancela edificios y vías planificados. Pulsa el botón y luego un objetivo en la vista 3D; vuelve a pulsarlo para salir. Para retirar un edificio o una vía terminados, abre sus detalles y elige la demolición.",
-        "services": "Los medidores del rayo, la gota y el barco muestran el margen disponible en electricidad, agua y capacidad de comercio exterior. Cuanto más se llenan, más se acerca la demanda o el volumen de comercio a la capacidad. Púlsalos para revisar las instalaciones públicas y los centros de comercio exterior, y comprobar si necesitas más instalaciones antes de ampliar la ciudad.",
-        "score": "«Puntuación» resume lo satisfechos que están los habitantes con la vida en tu ciudad. Cuanto más alto, mejor. Viviendas, empleos, atención médica y un entorno agradable ayudan a mejorarlo. Si baja, busca las dificultades de los habitantes.",
-        "budget": "«Presupuesto» muestra los gastos previstos del próximo mes en relación con los ingresos del mes pasado. Cuando el medidor se inclina hacia la derecha, los gastos superan los ingresos. Al contrario, cuando se inclina hacia la izquierda, sobra dinero. Revísalo antes de avanzar el tiempo.",
-        "budget_week": "«Presupuesto» muestra los gastos previstos de la próxima semana en relación con los ingresos de la semana pasada. Cuando el medidor se inclina hacia la derecha, los gastos superan los ingresos. Al contrario, cuando se inclina hacia la izquierda, sobra dinero. Revísalo antes de avanzar el tiempo.",
-        "budgetChanges": "Más obras, una mayor actividad de las instalaciones y una construcción más rápida aumentan el dinero necesario y suben el medidor. Reducir la actividad o la velocidad de las obras puede bajar los costes previstos. Si aumenta la recaudación de impuestos, el medidor baja aunque los gastos sean los mismos.",
-        "budgetPlanning": "Un medidor bajo indica dinero disponible para la ciudad. Considera invertir en servicios que faltan o instalaciones que pronto necesitarás.",
-        "date": "La fecha indica cuánto ha avanzado el tiempo de la ciudad. Úsala para seguir las obras y los cambios estacionales. No avanza mientras planeas; se actualiza al avanzar el tiempo con «Iniciar».",
-        "climate": "El panel de temperatura, lluvia, luz solar y viento muestra el clima medio de este mes. Estas condiciones afectan la agricultura y la producción eólica y solar. Si hay pocos cultivos o poca electricidad, revisa también el clima.",
-        "climate_week": "El panel de temperatura, lluvia, luz solar y viento muestra el clima medio de esta semana. Estas condiciones afectan la agricultura y la producción eólica y solar. Si hay pocos cultivos o poca electricidad, revisa también el clima.",
-        "climateEffects": "Poca luz solar reduce la producción solar y poco viento reduce la eólica. La temperatura y la lluvia también afectan la agricultura. Pulsa el panel climático para ver cómo las condiciones del mes afectan la eficiencia de cada instalación. Prevé los cambios estacionales al preparar el suministro.",
-        "climateEffects_week": "Poca luz solar reduce la producción solar y poco viento reduce la eólica. La temperatura y la lluvia también afectan la agricultura. Pulsa el panel climático para ver cómo las condiciones de la semana afectan la eficiencia de cada instalación. Prevé los cambios estacionales al preparar el suministro.",
-        "notifications": "El número de «Notificaciones» cuenta las advertencias y avisos que debes revisar. El número rojo y el parpadeo indican problemas que afectan el funcionamiento de la ciudad y requieren atención pronta. Los números amarillos indican avisos como la preparación para el crecimiento o problemas que tardan en mejorar. Pulsa el botón para leerlos.",
-        "notificationActions": "Si un aviso identifica una instalación o distrito, pulsa su fila para ver los detalles. Atiende la causa: conecta líneas eléctricas que falten o consigue materiales para una instalación. Los avisos sobre problemas persistentes desaparecen cuando se resuelve la causa. Después de actuar, revisa los resultados del mes siguiente.",
-        "epochClock": "La cuenta atrás es el tiempo que falta para que el siguiente turno empiece automáticamente. Este tiempo es solo una referencia, y puedes detenerla en cualquier momento haciendo clic en ella. Durante el tutorial, la cuenta atrás está detenida."
-      },
-      "step3": {
-        "title": "Cambia la vista para encontrar problemas",
-        "description": "La falta de electricidad y la congestión del tráfico pueden ser difíciles de detectar a simple vista. Con «Visualización» en el panel de mando, puedes elegir qué revisar —como edificios, vías, parcelas o distritos—, colorearlos en el mapa según la información que necesites u ocultar elementos que no necesites. Úsalo para localizar vías congestionadas o edificios con problemas."
-      },
-      "step4": {
-        "title": "Conoce las herramientas para construir",
-        "grading": "Veamos los botones de la izquierda de arriba hacia abajo. «Movimiento de tierras» nivela pendientes o gana terreno al mar. Ofrece espacio para crecer cuando hacen falta más viviendas o empleos y hay poco terreno útil.",
-        "road": "«Vías, ferrocarril e infraestructura» crea rutas para personas, mercancías, electricidad y agua. Conecta viviendas y empleos con vías, lugares distantes con vías férreas e instalaciones con líneas eléctricas y tuberías. Estas redes apoyan los viajes, el comercio y los servicios básicos.",
-        "land": "«Parcelas» prepara terrenos para construir. Un terreno vacío por sí solo no es un solar listo para un edificio. Tanto las nuevas viviendas como las grandes instalaciones necesitan terrenos con suficiente espacio.",
-        "landDevelopment": "Las parcelas sirven tanto para obras municipales como para viviendas y empresas privadas. Los edificios privados se desarrollan según la demanda y las normas del distrito. Para aumentar las viviendas o los empleos, comprueba que haya suficientes parcelas vacías.",
-        "district": "«Distritos» permite gestionar zonas con distintas prioridades, como un barrio residencial o una zona industrial. Cada distrito puede limitar los tipos de edificios permitidos y dar una orientación adecuada al desarrollo de toda la zona.",
-        "districtRules": "En los detalles del distrito puedes decidir qué tipos de edificios se permiten. Úsalos según el tipo de ciudad que quieras desarrollar, por ejemplo evitando fábricas en un barrio residencial. También puedes comparar población y condiciones de vida entre distritos para decidir dónde hace falta apoyo.",
-        "construction": "«Construcción» permite planear los edificios que necesita la ciudad. Puedes construir viviendas, lugares de trabajo, hospitales, escuelas y centrales. Sirve para aumentar viviendas y empleos o cubrir carencias de salud, educación, electricidad y otros servicios.",
-        "transport": "«Transporte público» ayuda a los habitantes a moverse en autobús o tren. Puedes definir líneas y paradas y ajustar tarifas e intervalos de paso. Conectar viviendas con empleos y escuelas reduce la carga de los desplazamientos diarios.",
-        "propPlacement": "«Colocación de elementos decorativos» añade árboles, rocas y otros elementos del paisaje. Úsalo para añadir vegetación a las calles o decorar el terreno.",
-        "cityDevelopment": "«Desarrollo urbano automático» planifica a la vez vías y parcelas en una zona amplia. Pinta en el mapa la zona que quieres desarrollar y elige un trazado para preparar vías y parcelas de una sola vez. Úsalo cuando abras desde cero un nuevo barrio residencial o un centro urbano.",
-        "constructionProjects": "«Proyectos de construcción» reúne las obras planificadas y en curso. Revisa su avance y sus costes para decidir cuáles impulsar.",
-        "regulation": "«Normativa» establece las reglas para vivir y trabajar en la ciudad: velocidad, jornada laboral, inmigración y seguridad social, entre otras. Ajústalas según tus prioridades de seguridad, tiempo libre y crecimiento urbano.",
-        "stat": "«Estadísticas» ayuda a evaluar tus decisiones. Los gráficos muestran cambios en población, ingresos, desplazamientos, satisfacción, tamaño de la economía y precios. Después de cambiar políticas o instalaciones, comprueba si mejora la vida y qué falta. Estos son los botones de la izquierda."
-      },
-      "step5": {
-        "title": "Ejecuta tus planes y revisa los resultados",
-        "flow": "Después de revisar la ciudad y planear obras y presupuestos, usa «Iniciar» para avanzar el tiempo. Las obras progresan, los habitantes trabajan, las empresas producen y las finanzas y la puntuación cambian. Algunos planes tardan varios meses en mostrar sus efectos.",
-        "execute": "Después de avanzar el tiempo, revisa los resultados y los avisos. Atiende los problemas en tus próximos planes y vuelve a avanzar. Desarrolla la ciudad repitiendo «planear, avanzar, revisar». Aquí no necesitas pulsar «Iniciar». Pulsa «Siguiente» para aprender los controles de cámara."
-      },
-      "step6": {
         "title": "Mueve la cámara",
         "description": "Así puedes mover la cámara: arrastra con el botón izquierdo para desplazar la vista, arrastra con el derecho para girar, usa W/A/S/D (o las flechas) para moverte, Q/E para girar, R/F para cambiar la altura y la rueda del ratón para acercar o alejar. Prueba los controles de la cámara y luego pulsa «Siguiente»."
       },
-      "step7": {
+      "step3": {
         "title": "Modo vuelo y modo cine",
         "description": "La cámara tiene dos modos especiales. El «modo vuelo» se activa con Shift+F: avanza en la dirección de tu vista con W/A/S/D, mira alrededor con el ratón y sube o baja con R/F. Pulsa Esc para salir. El «modo cine» se inicia con el botón de la esquina superior izquierda de la pantalla y te permite rodear la ciudad. Mira alrededor con el ratón; Shift alterna entre órbita y desplazamiento, Espacio pausa, Retroceso invierte y Esc sale. Los paneles de la pantalla se ocultan mientras uno de los modos está activo y vuelven al pulsar Esc. Cuando los hayas probado, sal de ambos modos y pulsa «Siguiente»."
       },
-      "step8": {
+      "step4": {
         "title": "Mira el límite de la ciudad",
         "description": "La cámara está en el extremo este del pueblo. Puedes construir dentro del rectángulo donde el terreno se ve en detalle. La cámara también se mueve dentro de esos límites. Pulsa «$t(tutorial.nextButton)» para empezar a trazar un barrio."
       },
-      "step9": {
+      "step5": {
         "title": "Deja que la ciudad crezca sola",
         "run": "Primero, hagamos avanzar el tiempo. Pulsa «Iniciar» en el panel de mando para avanzar el tiempo una sola vez.",
         "proposal": "Cuando quedan pocas parcelas libres, la ciudad propone ampliar la red viaria al final de un turno. En el mapa, las líneas son vías nuevas y los cuadros son las parcelas que se crearán cuando se terminen las vías. Revisa el coste estimado y pulsa «Aceptar» para aprobar la propuesta.",
         "explain": "Las vías aprobadas pasan a «Construcción planificada». Al terminarse, aparecen parcelas a lo largo de ellas, y los residentes y las empresas empiezan a levantar edificios. No hace falta esperar una propuesta: también puedes pintar una zona con «Desarrollo urbano automático» en el panel de iconos para ampliar la ciudad. Ahora, construyamos una vía con tus propias manos. Pulsa «Siguiente»."
       },
-      "step10": {
+      "step6": {
         "title": "Prolonguemos la vía",
         "description": "Ahora crearemos un barrio residencial para recibir a nuevos habitantes. Las viviendas y los lugares de trabajo no sirven si no hay vías que los conecten: la gente no puede ir y venir y las mercancías no llegan. Primero, prolonga hacia el oeste la calle este-oeste del pueblo para abrir el camino al nuevo barrio. Pulsa «Vías, ferrocarril e infraestructura» en el panel de iconos para abrir el panel de construcción.",
         "confirm": "El terreno a lo largo de una vía se divide en parcelas cuando la vía se termina. En «Parcelas junto a la vía al terminarla», en el panel de construcción, puedes elegir el tamaño de cada parcela para el lado izquierdo y el derecho. Decide según los edificios que quieras recibir: las parcelas pequeñas sirven para viviendas y las grandes, para fábricas y granjas. Esta vía será residencial, así que déjalo como está. Confirma en el panel de construcción para guardar la vía y luego pulsa «Siguiente»."
       },
-      "step11": {
+      "step7": {
         "title": "Terminemos la vía",
         "description": "La vía todavía está en «Construcción planificada». Una vía planificada aún no se puede usar: las personas y los coches solo pueden circular cuando termina la obra. Pulsa 2 o 3 veces «Iniciar» en el panel de mando para avanzar el tiempo y espera a que se complete. Mientras dura la obra se paga un coste de construcción cada mes.",
         "description_week": "La vía todavía está en «Construcción planificada». Una vía planificada aún no se puede usar: las personas y los coches solo pueden circular cuando termina la obra. Pulsa 2 o 3 veces «Iniciar» en el panel de mando para avanzar el tiempo y espera a que se complete. Mientras dura la obra se paga un coste de construcción cada semana."
       },
-      "step12": {
+      "step8": {
         "title": "Ya hay parcelas",
         "description": "La vía está terminada y a lo largo de ella se crearon parcelas. Los edificios solo pueden levantarse sobre parcelas, y una parcela que da a una vía permite la entrada y salida de personas y mercancías. Para añadir parcelas junto a una vía existente, usa «Parcelas» en el panel de iconos."
       },
-      "step13": {
+      "step9": {
         "title": "Creemos un distrito",
         "description": "Antes de construir, decide en qué quieres convertir esta calle. Sin un plan, podría levantarse una fábrica justo al lado de las viviendas. Ese tipo de plan se decide por «Distritos». Los distritos se asignan vía por vía, y cada parcela pertenece al distrito de la vía a la que da. Pulsa «Distritos» en el panel de iconos para abrir la ventana Editar distritos: ahora todo el pueblo es un solo distrito.",
         "create": "Usa el modo de pintura «Lado de vía». Cambia la herramienta a «Crear distrito nuevo», mantén pulsada la tecla Ctrl y arrastra sobre la vía que prolongaste. Los dos lados de la vía que pintes, con las parcelas que dan a ellos, pasarán a ser un distrito nuevo."
       },
-      "step14": {
+      "step10": {
         "title": "El distrito quedó dividido",
         "description": "Separaste la nueva calle del centro del pueblo como un distrito propio. Puedes consultar la población y los precios por distrito y decidir qué edificios se pueden construir, para que cada zona crezca de la forma que le conviene. Cuando lo hayas comprobado, cierra la ventana Editar distritos."
       },
-      "step15": {
+      "step11": {
         "title": "Abramos el detalle del distrito",
         "description": "Convirtamos el nuevo distrito en zona residencial. Muestra los distritos con el icono de la esquina inferior izquierda de la pantalla y haz clic en la etiqueta del distrito que acabas de crear para abrir su detalle."
       },
-      "step16": {
+      "step12": {
         "title": "Hagámoslo residencial",
         "description": "En la normativa de construcción, en la parte baja del panel, eliges qué edificios pueden levantarse en las parcelas de este distrito. Aquí queremos un lugar tranquilo para vivir, así que haz clic en todos los edificios salvo «Vivienda colectiva» y «Casa unifamiliar» para desactivarlos."
       },
-      "step17": {
+      "step13": {
         "title": "Revisemos una parcela",
         "description": "La normativa de un distrito se aplica a todas sus parcelas. Haz clic en la parcela del marcador amarillo para abrir su detalle."
       },
-      "step18": {
+      "step14": {
         "title": "La normativa se aplicó",
         "description": "En la parte baja del panel de la parcela se refleja la normativa del distrito que solo permite «Vivienda colectiva» y «Casa unifamiliar». Ahora en esta calle solo se pueden construir viviendas. En lugar de configurar las parcelas una por una, basta con decidir la orientación del distrito para que toda la calle la siga."
       },
-      "step19": {
+      "step15": {
         "title": "Construyamos viviendas",
         "description": "Ahora prepararemos viviendas. Normalmente el sector privado las construye automáticamente cuando hay gente que quiere vivir aquí, pero la vivienda pública que construye la ciudad cubre rápido la falta de viviendas. Construyamos aquí una vivienda colectiva pública. Pulsa «Construcción» en el panel de iconos.",
         "select": "Elige «Edificio de apartamentos» en la categoría «Vivienda», haz clic en cualquier parcela del nuevo distrito como sitio de obra y confirma."
       },
-      "step20": {
+      "step16": {
         "title": "Terminemos las viviendas",
         "description": "Igual que la vía, un edificio planificado todavía no se puede habitar. Una vivienda colectiva tarda más de medio año en terminarse. Pulsa «Iniciar» para avanzar el tiempo y espera a que se complete."
       },
-      "step21": {
+      "step17": {
         "title": "Revisemos la electricidad",
         "description": "Tener vivienda no basta para vivir: también hacen falta electricidad y agua. Este pueblo todavía no tiene central eléctrica ni agua potable. Haz clic en la vivienda colectiva del marcador amarillo, donde vive la gente del pueblo, para abrir su detalle, elige uno de los inquilinos en la pestaña «Edificio» y abre su pestaña «Oferta, demanda y comercio»: comprobarás que la cantidad obtenida de electricidad es 0."
       },
-      "step22": {
+      "step18": {
         "title": "Construyamos un parque solar",
         "description": "Para llevar electricidad, primero hace falta una central que la genere. Construye un «Parque solar» en la parcela del marcador amarillo. Normalmente tarda en terminarse, pero como es un tutorial, se omitirá el plazo de obra."
       },
-      "step23": {
+      "step19": {
         "title": "Construyamos una subestación",
         "description": "La electricidad de alto voltaje de la central no puede usarse tal cual en los hogares. La subestación la convierte en electricidad de uso doméstico y la reparte a los edificios de alrededor conectados por vía. Construye una «Subestación eléctrica» en la parcela del marcador amarillo, cerca de la vivienda colectiva."
       },
-      "step24": {
+      "step20": {
         "title": "Conectemos con una línea eléctrica",
         "description": "Aunque la central y la subestación estén separadas, una ruta para la electricidad las une. Abre «Vías, ferrocarril e infraestructura» en el panel de iconos, elige «Línea eléctrica» en «Electricidad» y traza la línea desde el punto de conexión del parque solar hasta el de la subestación. Basta con una sola línea recta entre los puntos de conexión."
       },
-      "step25": {
+      "step21": {
         "title": "Comprobemos el suministro eléctrico",
         "description": "Una vez conectadas, comprueba que la electricidad fluye de verdad. Pulsa «Iniciar» para avanzar el tiempo, haz clic en la subestación para abrir su detalle y, en la pestaña «Oferta, demanda y comercio», confirma que la cantidad recibida de electricidad de alto voltaje no sea 0. La central puede tardar unos meses en ponerse en marcha y en que llegue la electricidad."
       },
-      "step26": {
+      "step22": {
         "title": "La electricidad llegó a los hogares",
         "description": "Desde el detalle de la vivienda colectiva, abre como al principio la pestaña «Oferta, demanda y comercio» de un inquilino y comprueba que la cantidad obtenida de electricidad ya no sea 0. Puede tardar uno o dos meses más en llegar a los hogares. Generarla en la central, transportarla por la línea y repartirla desde la subestación: solo cuando las tres partes están conectadas llega la electricidad a los hogares."
       },
-      "step27": {
+      "step23": {
         "title": "Busquemos una fuente de agua",
         "description": "Ahora el agua potable. El agua del grifo es agua subterránea que se bombea y se envía al pueblo. Primero averigua dónde se puede bombear agua. Pulsa «Visualización» en el panel de mando para abrir el panel.",
         "show": "Elige «Recursos naturales» en las pestañas verticales y cambia a «Visible». Las fuentes de agua aparecen en azul claro en el mapa. Haz clic en la fuente de agua del marcador amarillo para abrir su detalle."
       },
-      "step28": {
+      "step24": {
         "title": "Construyamos una estación de bombeo de aguas subterráneas",
         "description": "La estación de bombeo de aguas subterráneas extrae agua del subsuelo, así que debe construirse donde hay una fuente de agua. Además necesita electricidad y trabajadores para funcionar; por eso llevamos primero la electricidad. Construye una «Estación de bombeo de aguas subterráneas» en la parcela del marcador amarillo, sobre la fuente de agua. Como es un tutorial, se omitirá el plazo de obra."
       },
-      "step29": {
+      "step25": {
         "title": "Construyamos una estación de bombeo",
         "description": "El agua bombeada no puede entregarse tal cual a los hogares. Igual que la subestación reparte la electricidad, la estación de bombeo reparte el agua a los edificios de alrededor conectados por vía. Construye una «Estación de bombeo de agua» en la parcela del marcador amarillo, cerca de la vivienda colectiva."
       },
-      "step30": {
+      "step26": {
         "title": "Conectemos con una tubería",
         "description": "Hace falta una tubería que lleve el agua bombeada del subsuelo hasta la estación de bombeo de agua. Abre «Vías, ferrocarril e infraestructura» en el panel de iconos, elige «Tubería de conducción de agua» en «Agua» y tiéndela desde el punto de conexión de la estación de aguas subterráneas hasta el de la estación de bombeo de agua. Para que no choque con las vías ni con la línea eléctrica, rodea ampliamente por el lado este."
       },
-      "step31": {
+      "step27": {
         "title": "Comprobemos el suministro de agua",
         "description": "Pulsa «Iniciar» para avanzar el tiempo, haz clic en la estación de bombeo para abrir su detalle y, en la pestaña «Oferta, demanda y comercio», confirma que la cantidad recibida de agua a alta presión no sea 0. Pueden pasar unos meses hasta que la estación de aguas subterráneas reúna trabajadores y llegue el agua."
       },
-      "step32": {
+      "step28": {
         "title": "Las bases están listas",
         "description": "El agua llegó a la estación de bombeo, así que los hogares de alrededor ya pueden usar agua corriente. Trazar vías, preparar parcelas, decidir la orientación de cada distrito, construir viviendas y llevar electricidad y agua: ese es el flujo básico para construir una ciudad. Pulsa «Siguiente» para terminar el tutorial de controles básicos."
       }
+    },
+    "hudGuide": {
+      "tools": "El panel de mando, abajo en la pantalla, te ayuda a evaluar la ciudad y decidir qué hacer. «Visualización» usa colores para localizar carencias y problemas. «Mapa» muestra dónde están los lugares de la ciudad y te ayuda a orientarte a medida que crece.",
+      "tracking": "«Lista de ciudadanos» te permite buscar habitantes por nombre y guarda los que quieres volver a consultar. Añade a alguien desde sus detalles y usa este botón para revisar su información y sus desplazamientos. Úsalo para conocer la vida de cada persona, algo que las cifras de la ciudad no muestran.",
+      "bulldozer": "«Bulldozer» elimina parcelas vacías y cancela edificios y vías planificados. Pulsa el botón y luego un objetivo en la vista 3D; vuelve a pulsarlo para salir. Para retirar un edificio o una vía terminados, abre sus detalles y elige la demolición.",
+      "services": "Los medidores del rayo, la gota y el barco muestran el margen disponible en electricidad, agua y capacidad de comercio exterior. Cuanto más se llenan, más se acerca la demanda o el volumen de comercio a la capacidad. Púlsalos para revisar las instalaciones públicas y los centros de comercio exterior, y comprobar si necesitas más instalaciones antes de ampliar la ciudad.",
+      "score": "«Puntuación» resume lo satisfechos que están los habitantes con la vida en tu ciudad. Cuanto más alto, mejor. Viviendas, empleos, atención médica y un entorno agradable ayudan a mejorarlo. Si baja, busca las dificultades de los habitantes.",
+      "budget": "«Presupuesto» muestra los gastos previstos del próximo mes en relación con los ingresos del mes pasado. Cuando el medidor se inclina hacia la derecha, los gastos superan los ingresos. Al contrario, cuando se inclina hacia la izquierda, sobra dinero. Revísalo antes de avanzar el tiempo.",
+      "budget_week": "«Presupuesto» muestra los gastos previstos de la próxima semana en relación con los ingresos de la semana pasada. Cuando el medidor se inclina hacia la derecha, los gastos superan los ingresos. Al contrario, cuando se inclina hacia la izquierda, sobra dinero. Revísalo antes de avanzar el tiempo.",
+      "budgetChanges": "Más obras, una mayor actividad de las instalaciones y una construcción más rápida aumentan el dinero necesario y suben el medidor. Reducir la actividad o la velocidad de las obras puede bajar los costes previstos. Si aumenta la recaudación de impuestos, el medidor baja aunque los gastos sean los mismos.",
+      "budgetPlanning": "Un medidor bajo indica dinero disponible para la ciudad. Considera invertir en servicios que faltan o instalaciones que pronto necesitarás.",
+      "date": "La fecha indica cuánto ha avanzado el tiempo de la ciudad. Úsala para seguir las obras y los cambios estacionales. No avanza mientras planeas; se actualiza al avanzar el tiempo con «Iniciar».",
+      "climate": "El panel de temperatura, lluvia, luz solar y viento muestra el clima medio de este mes. Estas condiciones afectan la agricultura y la producción eólica y solar. Si hay pocos cultivos o poca electricidad, revisa también el clima.",
+      "climate_week": "El panel de temperatura, lluvia, luz solar y viento muestra el clima medio de esta semana. Estas condiciones afectan la agricultura y la producción eólica y solar. Si hay pocos cultivos o poca electricidad, revisa también el clima.",
+      "climateEffects": "Poca luz solar reduce la producción solar y poco viento reduce la eólica. La temperatura y la lluvia también afectan la agricultura. Pulsa el panel climático para ver cómo las condiciones del mes afectan la eficiencia de cada instalación. Prevé los cambios estacionales al preparar el suministro.",
+      "climateEffects_week": "Poca luz solar reduce la producción solar y poco viento reduce la eólica. La temperatura y la lluvia también afectan la agricultura. Pulsa el panel climático para ver cómo las condiciones de la semana afectan la eficiencia de cada instalación. Prevé los cambios estacionales al preparar el suministro.",
+      "notifications": "El número de «Notificaciones» cuenta las advertencias y avisos que debes revisar. El número rojo y el parpadeo indican problemas que afectan el funcionamiento de la ciudad y requieren atención pronta. Los números amarillos indican avisos como la preparación para el crecimiento o problemas que tardan en mejorar. Pulsa el botón para leerlos.",
+      "notificationActions": "Si un aviso identifica una instalación o distrito, pulsa su fila para ver los detalles. Atiende la causa: conecta líneas eléctricas que falten o consigue materiales para una instalación. Los avisos sobre problemas persistentes desaparecen cuando se resuelve la causa. Después de actuar, revisa los resultados del mes siguiente.",
+      "epochClock": "La cuenta atrás es el tiempo que falta para que el siguiente turno empiece automáticamente. Este tiempo es solo una referencia, y puedes detenerla en cualquier momento haciendo clic en ella. Mientras ves esta explicación, la cuenta atrás está detenida.",
+      "display": "La falta de electricidad y la congestión del tráfico pueden ser difíciles de detectar a simple vista. Con «Visualización» en el panel de mando, puedes elegir qué revisar —como edificios, vías, parcelas o distritos—, colorearlos en el mapa según la información que necesites u ocultar elementos que no necesites. Úsalo para localizar vías congestionadas o edificios con problemas.",
+      "grading": "Veamos los botones de la izquierda de arriba hacia abajo. «Movimiento de tierras» nivela pendientes o gana terreno al mar. Ofrece espacio para crecer cuando hacen falta más viviendas o empleos y hay poco terreno útil.",
+      "road": "«Vías, ferrocarril e infraestructura» crea rutas para personas, mercancías, electricidad y agua. Conecta viviendas y empleos con vías, lugares distantes con vías férreas e instalaciones con líneas eléctricas y tuberías. Estas redes apoyan los viajes, el comercio y los servicios básicos.",
+      "land": "«Parcelas» prepara terrenos para construir. Un terreno vacío por sí solo no es un solar listo para un edificio. Tanto las nuevas viviendas como las grandes instalaciones necesitan terrenos con suficiente espacio.",
+      "landDevelopment": "Las parcelas sirven tanto para obras municipales como para viviendas y empresas privadas. Los edificios privados se desarrollan según la demanda y las normas del distrito. Para aumentar las viviendas o los empleos, comprueba que haya suficientes parcelas vacías.",
+      "district": "«Distritos» permite gestionar zonas con distintas prioridades, como un barrio residencial o una zona industrial. Cada distrito puede limitar los tipos de edificios permitidos y dar una orientación adecuada al desarrollo de toda la zona.",
+      "districtRules": "En los detalles del distrito puedes decidir qué tipos de edificios se permiten. Úsalos según el tipo de ciudad que quieras desarrollar, por ejemplo evitando fábricas en un barrio residencial. También puedes comparar población y condiciones de vida entre distritos para decidir dónde hace falta apoyo.",
+      "construction": "«Construcción» permite planear los edificios que necesita la ciudad. Puedes construir viviendas, lugares de trabajo, hospitales, escuelas y centrales. Sirve para aumentar viviendas y empleos o cubrir carencias de salud, educación, electricidad y otros servicios.",
+      "transport": "«Transporte público» ayuda a los habitantes a moverse en autobús o tren. Puedes definir líneas y paradas y ajustar tarifas e intervalos de paso. Conectar viviendas con empleos y escuelas reduce la carga de los desplazamientos diarios.",
+      "propPlacement": "«Colocación de elementos decorativos» añade árboles, rocas y otros elementos del paisaje. Úsalo para añadir vegetación a las calles o decorar el terreno.",
+      "cityDevelopment": "«Desarrollo urbano automático» planifica a la vez vías y parcelas en una zona amplia. Pinta en el mapa la zona que quieres desarrollar y elige un trazado para preparar vías y parcelas de una sola vez. Úsalo cuando abras desde cero un nuevo barrio residencial o un centro urbano.",
+      "constructionProjects": "«Proyectos de construcción» reúne las obras planificadas y en curso. Revisa su avance y sus costes para decidir cuáles impulsar.",
+      "regulation": "«Normativa» establece las reglas para vivir y trabajar en la ciudad: velocidad, jornada laboral, inmigración y seguridad social, entre otras. Ajústalas según tus prioridades de seguridad, tiempo libre y crecimiento urbano.",
+      "stat": "«Estadísticas» ayuda a evaluar tus decisiones. Los gráficos muestran cambios en población, ingresos, desplazamientos, satisfacción, tamaño de la economía y precios. Después de cambiar políticas o instalaciones, comprueba si mejora la vida y qué falta. Estos son los botones de la izquierda.",
+      "flow": "Después de revisar la ciudad y planear obras y presupuestos, usa «Iniciar» para avanzar el tiempo. Las obras progresan, los habitantes trabajan, las empresas producen y las finanzas y la puntuación cambian. Algunos planes tardan varios meses en mostrar sus efectos.",
+      "execute": "Después de avanzar el tiempo, revisa los resultados y los avisos. Atiende los problemas en tus próximos planes y vuelve a avanzar. Desarrolla la ciudad repitiendo «planear, avanzar, revisar»."
     },
     "scenario4": {
       "title": "Construyamos un ferrocarril",

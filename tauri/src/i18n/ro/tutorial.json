@@ -3,7 +3,7 @@
     "startButton": "Începe",
     "controls": {
       "title": "Comenzi de bază",
-      "description": "Află ce fel de oraș urmărești să construiești ca primar și cum se joacă: întâi planifici, apoi dai timpul înainte. După ce afli ce înseamnă informațiile de pe ecran, ce face fiecare buton și cum se mișcă camera, vei prelungi un drum, vei crea un cartier rezidențial nou și îi vei asigura locuințe, curent și apă.",
+      "description": "Află ce fel de oraș urmărești să construiești ca primar și cum se joacă: întâi planifici, apoi dai timpul înainte. După ce afli cum se mișcă camera, vei prelungi un drum, vei crea un cartier rezidențial nou și îi vei asigura locuințe, curent și apă.",
       "step1": {
         "title": "Începe să construiești orașul ca primar",
         "role": "În City Genesis îți dezvolți orașul ca primar. Planifici construcția drumurilor și a facilităților, hotărăști cum se folosește terenul, stabilești impozitele și bugetele pentru serviciile publice. Treaba primarului este să creeze condițiile în care locuitorii și firmele pot trăi și lucra. Apasă „Următorul” pentru a continua.",
@@ -12,165 +12,155 @@
         "epoch_week": "În acest joc timpul avansează câte o săptămână. Mai întâi stabilești bugetele și planurile de construcție, iar când ești gata, apeși „Start”. Atunci timpul avansează, lucrările și activitatea locuitorilor și a firmelor merg înainte, iar tu analizezi rezultatele și faci planul următor. Data nu se schimbă până nu apeși „Start”, așa că poți să te gândești în liniște."
       },
       "step2": {
-        "title": "Află starea orașului din cockpit",
-        "tools": "Cockpitul din partea de jos a ecranului e locul în care verifici starea orașului și te gândești la pasul următor. Cu „Afișare” găsești, colorate pe hartă, locurile unde ceva lipsește sau e o problemă. Cu „Hartă” vezi cum sunt așezate lucrurile în tot orașul. Chiar și când orașul crește, te ajută să găsești locurile de care ai nevoie.",
-        "tracking": "„Lista cetățenilor” te ajută să cauți locuitori după nume sau alte criterii și să revii mai târziu la viața și naveta celor care te interesează. Dacă adaugi pe cineva la urmărire din detaliile cetățeanului, îi poți deschide informațiile de aici. Folosește-o când vrei să cunoști viața fiecărui om, pe care cifrele generale ale orașului nu o arată.",
-        "bulldozer": "„Buldozerul” șterge parcelele libere și anulează clădirile sau drumurile planificate. Apasă butonul, fă clic pe obiect în vederea 3D, iar când termini, apasă din nou butonul ca să-l dezactivezi. Ca să înlături o clădire sau un drum deja finalizat, deschide detaliile lui și alege dărâmarea.",
-        "services": "Indicatoarele cu fulger, picătură și navă arată câtă rezervă de capacitate mai ai la curent, la apă și la import-export. Cu cât se apropie de maxim, cu atât cererea sau volumul operat crește și rezerva scade. Apasă pe ele ca să vezi facilitățile publice și punctele de import-export. Înainte să extinzi orașul, verifică dacă nu trebuie să construiești facilități noi.",
-        "score": "Indicatorul „$t(taskbar.scoreMeterLabel)” arată, pe ansamblu, cât de mulțumiți sunt locuitorii de viața în oraș. Cu cât e mai mare, cu atât orașul e mai plăcut de locuit. Îl îmbunătățești asigurând locuințe, locuri de muncă, îngrijire medicală și un mediu de viață bun. Când scade, caută ce le lipsește locuitorilor.",
-        "budget": "Indicatorul „$t(taskbar.budgetMeterLabel)” arată cheltuielile estimate pentru luna următoare față de veniturile din luna trecută. Când acul indicatorului se duce spre dreapta, cheltuielile depășesc veniturile. Când se duce spre stânga, rămân bani în plus. Verifică-l înainte să dai timpul înainte.",
-        "budget_week": "Indicatorul „$t(taskbar.budgetMeterLabel)” arată cheltuielile estimate pentru săptămâna următoare față de veniturile din săptămâna trecută. Când acul indicatorului se duce spre dreapta, cheltuielile depășesc veniturile. Când se duce spre stânga, rămân bani în plus. Verifică-l înainte să dai timpul înainte.",
-        "budgetChanges": "Dacă pornești mai multe lucrări la drumuri și facilități sau mărești nivelul de funcționare al facilităților ori ritmul lucrărilor, ai nevoie de mai mulți bani și indicatorul bugetului urcă. Reducând funcționarea sau ritmul lucrărilor, scazi cheltuielile estimate. Dacă veniturile din impozite cresc, aceleași cheltuieli coboară indicatorul.",
-        "budgetPlanning": "Dacă indicatorul e jos, ai bani de cheltuit pentru oraș. Gândește-te să investești în serviciile care lipsesc sau în facilitățile de care vei avea nevoie.",
-        "date": "Data arată cât de departe a ajuns timpul în oraș. Folosește-o ca reper pentru progresul construcțiilor și schimbările de sezon. Cât timp planifici, data stă pe loc; se actualizează când dai timpul înainte cu „Start”.",
-        "climate": "Panourile cu temperatură, precipitații, însorire și viteza vântului arată clima medie a lunii curente. De aceste condiții depinde randamentul agriculturii și al producției de energie eoliană și solară. Când recoltele sau producția de energie sunt mici, verifică și clima.",
-        "climate_week": "Panourile cu temperatură, precipitații, însorire și viteza vântului arată clima medie a săptămânii curente. De aceste condiții depinde randamentul agriculturii și al producției de energie eoliană și solară. Când recoltele sau producția de energie sunt mici, verifică și clima.",
-        "climateEffects": "Când e puțin soare, scade producția centralelor solare; când bate puțin vântul, scade producția celor eoliene. Agricultura depinde și de temperatură și de cantitatea de ploaie. Apasă pe panoul climei ca să vezi cum influențează condițiile din luna aceasta randamentul fiecărei facilități. Ține cont că oferta variază cu anotimpurile când îți dezvolți facilitățile.",
-        "climateEffects_week": "Când e puțin soare, scade producția centralelor solare; când bate puțin vântul, scade producția celor eoliene. Agricultura depinde și de temperatură și de cantitatea de ploaie. Apasă pe panoul climei ca să vezi cum influențează condițiile din săptămâna aceasta randamentul fiecărei facilități. Ține cont că oferta variază cu anotimpurile când îți dezvolți facilitățile.",
-        "notifications": "Cifra de la „Notificări” arată câte avertismente și atenționări merită verificate acum. Cifra roșie care clipește semnalează probleme care afectează funcționarea orașului și trebuie rezolvate repede. Cifra galbenă înseamnă atenționări, de pildă pregătiri pentru creștere sau probleme care se rezolvă în timp. Apasă mai întâi butonul și citește ce scrie.",
-        "notificationActions": "Dacă o notificare se referă la o facilitate sau la un cartier, apasă pe rândul respectiv pentru detalii. Rezolvă problema după cauză: conectează linia electrică dacă lipsește legătura sau asigură aprovizionarea dacă unei facilități îi lipsesc materialele. Notificările despre probleme persistente dispar când cauza e înlăturată. După ce intervii, verifică rezultatele de luna următoare.",
-        "epochClock": "Numărătoarea inversă arată timpul rămas până când următoarea tură începe automat. Acest timp este doar un reper și poți opri numărătoarea oricând făcând clic pe ea. În tutorial, numărătoarea inversă este oprită."
-      },
-      "step3": {
-        "title": "Schimbă afișarea ca să găsești probleme",
-        "description": "Doar privind orașul e greu să-ți dai seama de lipsa de curent sau de aglomerația din trafic. Cu „Afișare” din cockpit poți alege ce vrei să analizezi — clădiri, drumuri, parcele, cartiere și altele — să le colorezi pe hartă după informațiile dorite sau să ascunzi ce nu-ți trebuie. Folosește-l când cauți drumuri aglomerate sau clădiri cu probleme."
-      },
-      "step4": {
-        "title": "Cunoaște uneltele de construcție",
-        "grading": "Iată butoanele din stânga ecranului, de sus în jos. „Terasamente” nivelează pantele pe care e greu de construit sau umple marea pentru a câștiga teren. Când vrei mai multe locuințe și locuri de muncă, dar nu ai teren, îi dă orașului loc să crească.",
-        "road": "„Drumuri, căi ferate și infrastructură” creează căile pe care ajung oamenii, mărfurile, curentul și apa. Drumurile leagă locuințele de locurile de muncă, căile ferate leagă locurile îndepărtate, iar liniile electrice și conductele de apă leagă facilitățile între ele. Le folosești pentru deplasările locuitorilor, comerțul firmelor și alimentarea cu curent și apă.",
-        "land": "„Parcele” pregătește amplasamente pentru clădiri. Doar existența terenului nu e de ajuns ca să apară clădiri. Fie că vrei mai multe locuințe, fie că vrei o facilitate mare, ai nevoie de un amplasament de mărimea potrivită.",
-        "landDevelopment": "Parcelele pregătite pot fi folosite de oraș pentru propriile clădiri, dar sunt și locul în care cresc locuințele și firmele private. Clădirile private apar în funcție de cerere și de reglementările de construcție ale cartierului. Când vrei mai multe locuințe sau locuri de muncă, verifică dacă ai destule parcele libere.",
-        "district": "„Cartiere” îți permite să gestionezi o parte a orașului ca un întreg. Poți avea politici diferite pentru fiecare zonă, de exemplu una mai ales rezidențială și alta în care vrei să aduni fabricile. Pentru fiecare cartier poți limita tipurile de clădiri permise, ca să stabilești o politică de construcție potrivită pentru toată zona.",
-        "districtRules": "În detaliile cartierului alegi ce tipuri de clădiri pot fi construite. Folosește-le după cum vrei să crească orașul, de exemplu ca să nu apară fabrici printre locuințe. Poți compara și populația și condițiile de viață din fiecare cartier, ca să vezi unde e nevoie de sprijin.",
-        "construction": "„Construcție” îți permite să planifici clădirile de care orașul are nevoie. Poți construi locuințe, locuri de muncă, spitale, școli, centrale electrice și altele. Folosește-l ca să mărești numărul de locuințe și de locuri de muncă sau ca să acoperi serviciile care lipsesc, precum sănătatea, educația ori energia.",
-        "transport": "„Transport public” sprijină deplasarea locuitorilor cu autobuzul sau trenul. Stabilești linii și stații și ajustezi tarifele și intervalul între curse. Folosește-l ca să legi locuințele de locurile de muncă și de școli și să ușurezi naveta.",
-        "propPlacement": "„Amplasare elemente decorative” îți permite să pui copaci, stânci și altele pentru a înfrumuseța peisajul. Folosește-l când vrei să adaugi verdeață pe străzi sau să decorezi relieful.",
-        "cityDevelopment": "„Dezvoltare automată a orașului” planifică dintr-odată drumuri și parcele pe o suprafață mare. Colorezi pe hartă zona pe care vrei s-o dezvolți, alegi tipul de urbanism și primești drumurile și parcelele într-o singură operație. Folosește-o când deschizi de la zero un cartier rezidențial sau o zonă urbană nouă.",
-        "constructionProjects": "În „Proiecte de construcție” vezi la un loc lucrările planificate și cele în curs. Uită-te care lucrări avansează și unde se duc banii, apoi hotărăște ce lucrări continui.",
-        "regulation": "„Reglementări” e locul în care stabilești regulile de viață și de muncă din oraș. Poți seta limita de viteză, programul de lucru, primirea imigranților, protecția socială și altele. Gândește-te ce contează mai mult – siguranța, confortul vieții sau creșterea orașului – și ajustează după situație.",
-        "stat": "„Statistici” îți arată rezultatele. Vezi în grafice cum evoluează populația, veniturile, naveta, mulțumirea locuitorilor, mărimea economiei, prețurile și altele. După ce schimbi politici sau facilități, verifică dacă viața oamenilor s-a îmbunătățit și ce mai lipsește. Acestea sunt butoanele din stânga."
-      },
-      "step5": {
-        "title": "Pune planul în aplicare și verifică rezultatele",
-        "flow": "După ce ai verificat starea orașului și te-ai gândit la construcțiile și la împărțirea bugetului, dai timpul înainte cu „Start” din cockpit. Lucrările avansează, locuitorii muncesc, firmele produc, iar bilanțul orașului și scorul se schimbă. Uneori durează câteva luni până se vede efectul planului.",
-        "execute": "După ce dai timpul înainte, verifică rezultatele și notificările. Dacă ceva nu merge, rezolvă în planul următor și dă iar timpul înainte. Orașul crește repetând „planifică → avansează → verifică rezultatele”. Acum nu trebuie să apeși „Start”. Apasă „Următorul” ca să treci la controlul camerei."
-      },
-      "step6": {
         "title": "Mișcă camera",
         "description": "Camera se controlează așa: tragere cu stânga pentru a muta vederea, tragere cu dreapta pentru rotire, W, A, S, D (sau săgețile) pentru deplasare, Q și E pentru rotire, R și F pentru înălțime, rotița mouse-ului pentru zoom. Încearcă cât vrei, apoi apasă „Următorul”."
       },
-      "step7": {
+      "step3": {
         "title": "Modul zbor și modul foto",
         "description": "Camera are două moduri speciale. În „modul zbor” intri cu Shift+F: W, A, S, D te duc în direcția în care privești, cu mouse-ul te uiți în jur, iar cu R și F urci și cobori. Ieși cu Esc. „Modul foto” pornește din butonul din stânga sus și te plimbă în jurul orașului: cu mouse-ul te uiți în jur, Shift comută între rotire și deplasare, Space pune pauză, Backspace redă invers, iar Esc încheie. În ambele moduri panourile de pe ecran se ascund și reapar când ieși cu Esc. După ce le-ai încercat, ieși din ambele moduri și apasă „Următorul”."
       },
-      "step8": {
+      "step4": {
         "title": "Vezi limitele orașului",
         "description": "Camera se află la marginea de est a orașului. Poți construi în interiorul dreptunghiului în care terenul se vede în detaliu. Și camera rămâne în aceste limite. Apasă „$t(tutorial.nextButton)” pentru a începe amenajarea unui cartier."
       },
-      "step9": {
+      "step5": {
         "title": "Lasă orașul să crească singur",
         "run": "Mai întâi, dă timpul înainte: apasă o singură dată „Start” în cockpit.",
         "proposal": "Când rămân puține parcele libere, orașul propune la sfârșitul unei ture extinderea rețelei de drumuri. Pe hartă, liniile sunt drumurile noi, iar pătratele sunt parcelele create când drumurile sunt finalizate. Verifică costul estimat, apoi apasă „OK” ca să aprobi propunerea.",
         "explain": "Drumurile aprobate trec în „Construcție planificată”. După finalizare, de-a lungul lor apar parcele, iar locuitorii și firmele încep să ridice clădiri. Nu trebuie să aștepți o propunere: poți și să colorezi o zonă cu „Dezvoltare automată a orașului” din panoul de pictograme ca să extinzi orașul. Acum construiește tu însuți un drum. Apasă „Următorul”."
       },
-      "step10": {
+      "step6": {
         "title": "Prelungește drumul",
         "description": "Acum vei crea efectiv un cartier rezidențial pentru noii locuitori. Fără drumuri care să le lege, locuințele și locurile de muncă nu folosesc la nimic: oamenii nu pot circula, iar mărfurile nu ajung. Mai întâi prelungește spre vest strada est-vest a orașului, ca să deschizi drumul spre noul cartier. Apasă „Drumuri, căi ferate și infrastructură” pe panoul cu pictograme ca să deschizi panoul de construcție.",
         "confirm": "Terenul de-a lungul drumului se împarte în parcele când drumul e finalizat. În panoul de construcție, la „Parcele de-a lungul drumului create la finalizare”, poți alege mărimea parcelelor separat pentru partea stângă și cea dreaptă. Alege după tipul de clădiri pe care le vrei: parcele mai mici pentru locuințe, parcele mari pentru fabrici sau ferme. De data asta faci un cartier rezidențial, așa că lasă setarea cum e. Apasă „Confirmă” în panoul de construcție ca să salvezi, apoi apasă butonul „Următorul”."
       },
-      "step11": {
+      "step7": {
         "title": "Finalizează drumul",
         "description": "Drumul este încă în starea „Construcție planificată”. Un drum doar planificat nu poate fi folosit: oamenii și mașinile circulă pe el abia după terminarea lucrărilor. Apasă de 2–3 ori „Start” în cockpit ca să dai timpul înainte și așteaptă finalizarea. Pe durata lucrărilor plătești costuri de construcție în fiecare lună.",
         "description_week": "Drumul este încă în starea „Construcție planificată”. Un drum doar planificat nu poate fi folosit: oamenii și mașinile circulă pe el abia după terminarea lucrărilor. Apasă de 2–3 ori „Start” în cockpit ca să dai timpul înainte și așteaptă finalizarea. Pe durata lucrărilor plătești costuri de construcție în fiecare săptămână."
       },
-      "step12": {
+      "step8": {
         "title": "Au apărut parcelele",
         "description": "Drumul e gata, iar de-a lungul lui au apărut parcele. Clădirile se pot construi doar pe parcele, iar pentru că parcelele dau în drum, oamenii și mărfurile pot intra și ieși. Dacă vrei să adaugi parcele de-a lungul unui drum existent, le poți crea din „Parcele” pe panoul cu pictograme."
       },
-      "step13": {
+      "step9": {
         "title": "Creează un cartier",
         "description": "Înainte de a construi, hotărăște ce vrei să devină strada aceasta. Fără o politică, s-ar putea ridica o fabrică chiar lângă locuințe. Politicile pentru fiecare zonă se stabilesc la nivel de „cartier”. Cartierele se atribuie pe drumuri, iar o parcelă aparține cartierului drumului la care dă. Apasă „Cartiere” pe panoul cu pictograme ca să deschizi fereastra de editare a cartierelor: vei vedea că acum tot orașul e un singur cartier.",
         "create": "Alege modul de selecție „Pe latură de stradă”. Comută unealta pe „Creează un cartier nou”, ține apăsat Ctrl și trage de-a lungul drumului pe care l-ai prelungit. Ambele laturi ale drumului colorat, împreună cu parcelele care dau în el, devin un cartier nou."
       },
-      "step14": {
+      "step10": {
         "title": "Cartierul a fost separat",
         "description": "Noua stradă a fost separată într-un cartier diferit de centrul orașului. Pentru fiecare cartier poți urmări populația și prețurile sau poți stabili ce clădiri se pot construi, așa că poți dezvolta orașul potrivit fiecărui loc. După ce te-ai uitat, închide fereastra de editare a cartierelor."
       },
-      "step15": {
+      "step11": {
         "title": "Deschide detaliile cartierului",
         "description": "Acum setează noul cartier ca zonă rezidențială. Afișează cartierele cu pictograma din stânga jos a ecranului, fă clic pe eticheta cartierului creat adineauri și deschide detaliile lui."
       },
-      "step16": {
+      "step12": {
         "title": "Fă din el un cartier rezidențial",
         "description": "În reglementările de construcție din partea de jos a panoului alegi ce clădiri pot fi ridicate pe parcelele cartierului. Aici vrei o zonă rezidențială liniștită, așa că fă clic pe toate clădirile în afară de „Bloc de locuințe” și „Casă individuală” ca să le dezactivezi."
       },
-      "step17": {
+      "step13": {
         "title": "Verifică parcelele",
         "description": "Reglementările stabilite pentru cartier se aplică tuturor parcelelor din el. Fă clic pe parcela cu marcaj galben ca să-i deschizi detaliile."
       },
-      "step18": {
+      "step14": {
         "title": "Reglementarea a fost aplicată",
         "description": "În partea de jos a panoului parcelei vezi reglementarea cartierului, care permite doar „Bloc de locuințe” și „Casă individuală”. Acum pe parcelele acestei străzi se pot construi doar locuințe. Nu trebuie să setezi parcelele una câte una: dacă stabilești politica la nivel de cartier, toată strada o urmează."
       },
-      "step19": {
+      "step15": {
         "title": "Construiește locuințe",
         "description": "E momentul să asiguri locuințe. De obicei, locuințele sunt construite automat de sectorul privat când există oameni care vor să locuiască aici, dar dacă orașul construiește locuințe publice, lipsa e acoperită imediat. Aici vei construi un bloc de locuințe public. Apasă „Construcție” pe panoul cu pictograme.",
         "select": "Din categoria „Rezidențial” alege „Bloc de locuințe”, fă clic pe orice parcelă din noul cartier ca să o alegi drept amplasament și apasă „Confirmă”."
       },
-      "step20": {
+      "step16": {
         "title": "Finalizează locuințele",
         "description": "Ca și drumurile, clădirile doar planificate nu pot fi încă locuite. Un bloc de locuințe are nevoie de peste jumătate de an până la finalizare. Dă timpul înainte cu „Start” și așteaptă să fie gata."
       },
-      "step21": {
+      "step17": {
         "title": "Verifică dacă ajunge curentul",
         "description": "Locuința singură nu ajunge: fără curent și apă nu se poate trăi. Orașul nu are încă nici centrală electrică, nici alimentare cu apă. Fă clic pe blocul de locuințe cu marcaj galben, unde locuiesc oamenii orașului, ca să-i deschizi detaliile. Alege unul dintre chiriași în fila „Clădire”, apoi deschide fila „Cerere, ofertă și tranzacții”: vei vedea că la energie electrică cantitatea obținută este 0."
       },
-      "step22": {
+      "step18": {
         "title": "Construiește o centrală solară",
         "description": "Ca să aduci curent, ai nevoie mai întâi de o centrală care să-l producă. Construiește o „Centrală solară” pe parcela cu marcaj galben. În mod normal construcția durează, dar fiind tutorial, durata lucrărilor e sărită și centrala e gata imediat."
       },
-      "step23": {
+      "step19": {
         "title": "Construiește o stație de transformare",
         "description": "Curentul de înaltă tensiune produs de centrală nu poate fi folosit așa cum e în locuințe. Stația de transformare îl transformă în curent pentru consumatorii casnici și îl distribuie clădirilor din jur legate prin drumuri. Construiește o „Stație de transformare” pe parcela cu marcaj galben de lângă blocul de locuințe."
       },
-      "step24": {
+      "step20": {
         "title": "Leagă-le cu o linie electrică",
         "description": "Chiar dacă centrala și stația de transformare sunt departe una de alta, le leagă o cale pe care circulă curentul. Deschide „Drumuri, căi ferate și infrastructură” de pe panoul cu pictograme, alege „Linie electrică” din „Electricitate” și trage o linie de la punctul de racord al centralei solare până la punctul de racord al stației de transformare. Dacă legi punctele în linie dreaptă, o tragi dintr-o singură bucată."
       },
-      "step25": {
+      "step21": {
         "title": "Verifică alimentarea cu energie",
         "description": "După ce le-ai legat, verifică dacă trece într-adevăr curentul. Dă timpul înainte cu „Start”, fă clic pe stația de transformare ca să-i deschizi detaliile și verifică în fila „Cerere, ofertă și tranzacții” că la „Electricitate de înaltă tensiune” cantitatea primită nu este 0. Pot trece câteva luni până când centrala pornește și curentul ajunge."
       },
-      "step26": {
+      "step22": {
         "title": "Curentul a ajuns în locuințe",
         "description": "Din detaliile blocului de locuințe, deschide ca la început fila „Cerere, ofertă și tranzacții” a unui chiriaș și verifică dacă la „Electricitate” cantitatea obținută nu mai este 0. Uneori trebuie să mai avansezi 1–2 luni până ajunge curentul în locuințe. Centrala îl produce, linia electrică îl transportă, stația de transformare îl distribuie: abia când toate trei sunt legate, curentul ajunge în case."
       },
-      "step27": {
+      "step23": {
         "title": "Caută o sursă de apă",
         "description": "Urmează apa. Apa de la robinet este apă subterană pompată la suprafață și trimisă în oraș. Mai întâi află unde se poate pompa apă. Apasă „Afișare” în cockpit ca să deschizi panoul de afișare.",
         "show": "Din filele verticale alege „Resurse naturale” și comută pe „Vizibil”. Sursele de apă apar pe hartă cu albastru deschis. Fă clic pe sursa de apă cu marcaj galben ca să-i deschizi detaliile."
       },
-      "step28": {
+      "step24": {
         "title": "Construiește o pompă de apă subterană",
         "description": "Pompa de apă subterană scoate apa din pământ, așa că trebuie construită acolo unde există o sursă de apă. Ca să funcționeze are nevoie și de curent și de muncitori – de aceea am adus întâi curentul. Construiește o „Pompă de apă subterană” pe parcela cu marcaj galben de deasupra sursei de apă. Fiind tutorial, durata lucrărilor e sărită."
       },
-      "step29": {
+      "step25": {
         "title": "Construiește o stație de pompare a apei",
         "description": "Apa pompată nu poate fi distribuită așa cum e locuințelor. Așa cum stația de transformare distribuie curentul, stația de pompare a apei duce apa la clădirile din jur legate prin drumuri. Construiește o „Stație de pompare a apei” pe parcela cu marcaj galben de lângă blocul de locuințe."
       },
-      "step30": {
+      "step26": {
         "title": "Leagă-le cu o conductă de apă",
         "description": "Ai nevoie de o conductă care să ducă apa de la pompa de apă subterană la stația de pompare. Deschide „Drumuri, căi ferate și infrastructură” de pe panoul cu pictograme, alege „Conductă de aducțiune” din „Apă” și trage conducta de la punctul de racord al pompei de apă subterană până la punctul de racord al stației de pompare. Ca să nu intre în conflict cu drumurile și linia electrică, ocolește larg prin partea de est."
       },
-      "step31": {
+      "step27": {
         "title": "Verifică alimentarea cu apă",
         "description": "Dă timpul înainte cu „Start”, fă clic pe stația de pompare a apei ca să-i deschizi detaliile și verifică în fila „Cerere, ofertă și tranzacții” că la „Apă de înaltă presiune” cantitatea primită nu este 0. Pot trece câteva luni până se strâng muncitori la pompa de apă subterană și ajunge apa."
       },
-      "step32": {
+      "step28": {
         "title": "Ai învățat bazele construirii orașului",
         "description": "Apa a ajuns la stația de pompare, așa că și locuințele din jur au acum apă curentă. Tragi drumuri, pregătești parcele, stabilești politica cartierului, construiești locuințe și aduci curent și apă: acesta e fluxul de bază al construirii orașului. Apasă „Următorul” ca să închei tutorialul de comenzi de bază."
       }
+    },
+    "hudGuide": {
+      "tools": "Cockpitul din partea de jos a ecranului e locul în care verifici starea orașului și te gândești la pasul următor. Cu „Afișare” găsești, colorate pe hartă, locurile unde ceva lipsește sau e o problemă. Cu „Hartă” vezi cum sunt așezate lucrurile în tot orașul. Chiar și când orașul crește, te ajută să găsești locurile de care ai nevoie.",
+      "tracking": "„Lista cetățenilor” te ajută să cauți locuitori după nume sau alte criterii și să revii mai târziu la viața și naveta celor care te interesează. Dacă adaugi pe cineva la urmărire din detaliile cetățeanului, îi poți deschide informațiile de aici. Folosește-o când vrei să cunoști viața fiecărui om, pe care cifrele generale ale orașului nu o arată.",
+      "bulldozer": "„Buldozerul” șterge parcelele libere și anulează clădirile sau drumurile planificate. Apasă butonul, fă clic pe obiect în vederea 3D, iar când termini, apasă din nou butonul ca să-l dezactivezi. Ca să înlături o clădire sau un drum deja finalizat, deschide detaliile lui și alege dărâmarea.",
+      "services": "Indicatoarele cu fulger, picătură și navă arată câtă rezervă de capacitate mai ai la curent, la apă și la import-export. Cu cât se apropie de maxim, cu atât cererea sau volumul operat crește și rezerva scade. Apasă pe ele ca să vezi facilitățile publice și punctele de import-export. Înainte să extinzi orașul, verifică dacă nu trebuie să construiești facilități noi.",
+      "score": "Indicatorul „$t(taskbar.scoreMeterLabel)” arată, pe ansamblu, cât de mulțumiți sunt locuitorii de viața în oraș. Cu cât e mai mare, cu atât orașul e mai plăcut de locuit. Îl îmbunătățești asigurând locuințe, locuri de muncă, îngrijire medicală și un mediu de viață bun. Când scade, caută ce le lipsește locuitorilor.",
+      "budget": "Indicatorul „$t(taskbar.budgetMeterLabel)” arată cheltuielile estimate pentru luna următoare față de veniturile din luna trecută. Când acul indicatorului se duce spre dreapta, cheltuielile depășesc veniturile. Când se duce spre stânga, rămân bani în plus. Verifică-l înainte să dai timpul înainte.",
+      "budget_week": "Indicatorul „$t(taskbar.budgetMeterLabel)” arată cheltuielile estimate pentru săptămâna următoare față de veniturile din săptămâna trecută. Când acul indicatorului se duce spre dreapta, cheltuielile depășesc veniturile. Când se duce spre stânga, rămân bani în plus. Verifică-l înainte să dai timpul înainte.",
+      "budgetChanges": "Dacă pornești mai multe lucrări la drumuri și facilități sau mărești nivelul de funcționare al facilităților ori ritmul lucrărilor, ai nevoie de mai mulți bani și indicatorul bugetului urcă. Reducând funcționarea sau ritmul lucrărilor, scazi cheltuielile estimate. Dacă veniturile din impozite cresc, aceleași cheltuieli coboară indicatorul.",
+      "budgetPlanning": "Dacă indicatorul e jos, ai bani de cheltuit pentru oraș. Gândește-te să investești în serviciile care lipsesc sau în facilitățile de care vei avea nevoie.",
+      "date": "Data arată cât de departe a ajuns timpul în oraș. Folosește-o ca reper pentru progresul construcțiilor și schimbările de sezon. Cât timp planifici, data stă pe loc; se actualizează când dai timpul înainte cu „Start”.",
+      "climate": "Panourile cu temperatură, precipitații, însorire și viteza vântului arată clima medie a lunii curente. De aceste condiții depinde randamentul agriculturii și al producției de energie eoliană și solară. Când recoltele sau producția de energie sunt mici, verifică și clima.",
+      "climate_week": "Panourile cu temperatură, precipitații, însorire și viteza vântului arată clima medie a săptămânii curente. De aceste condiții depinde randamentul agriculturii și al producției de energie eoliană și solară. Când recoltele sau producția de energie sunt mici, verifică și clima.",
+      "climateEffects": "Când e puțin soare, scade producția centralelor solare; când bate puțin vântul, scade producția celor eoliene. Agricultura depinde și de temperatură și de cantitatea de ploaie. Apasă pe panoul climei ca să vezi cum influențează condițiile din luna aceasta randamentul fiecărei facilități. Ține cont că oferta variază cu anotimpurile când îți dezvolți facilitățile.",
+      "climateEffects_week": "Când e puțin soare, scade producția centralelor solare; când bate puțin vântul, scade producția celor eoliene. Agricultura depinde și de temperatură și de cantitatea de ploaie. Apasă pe panoul climei ca să vezi cum influențează condițiile din săptămâna aceasta randamentul fiecărei facilități. Ține cont că oferta variază cu anotimpurile când îți dezvolți facilitățile.",
+      "notifications": "Cifra de la „Notificări” arată câte avertismente și atenționări merită verificate acum. Cifra roșie care clipește semnalează probleme care afectează funcționarea orașului și trebuie rezolvate repede. Cifra galbenă înseamnă atenționări, de pildă pregătiri pentru creștere sau probleme care se rezolvă în timp. Apasă mai întâi butonul și citește ce scrie.",
+      "notificationActions": "Dacă o notificare se referă la o facilitate sau la un cartier, apasă pe rândul respectiv pentru detalii. Rezolvă problema după cauză: conectează linia electrică dacă lipsește legătura sau asigură aprovizionarea dacă unei facilități îi lipsesc materialele. Notificările despre probleme persistente dispar când cauza e înlăturată. După ce intervii, verifică rezultatele de luna următoare.",
+      "epochClock": "Numărătoarea inversă arată timpul rămas până când următoarea tură începe automat. Acest timp este doar un reper și poți opri numărătoarea oricând făcând clic pe ea. Cât timp este afișată această explicație, numărătoarea inversă este oprită.",
+      "display": "Doar privind orașul e greu să-ți dai seama de lipsa de curent sau de aglomerația din trafic. Cu „Afișare” din cockpit poți alege ce vrei să analizezi — clădiri, drumuri, parcele, cartiere și altele — să le colorezi pe hartă după informațiile dorite sau să ascunzi ce nu-ți trebuie. Folosește-l când cauți drumuri aglomerate sau clădiri cu probleme.",
+      "grading": "Iată butoanele din stânga ecranului, de sus în jos. „Terasamente” nivelează pantele pe care e greu de construit sau umple marea pentru a câștiga teren. Când vrei mai multe locuințe și locuri de muncă, dar nu ai teren, îi dă orașului loc să crească.",
+      "road": "„Drumuri, căi ferate și infrastructură” creează căile pe care ajung oamenii, mărfurile, curentul și apa. Drumurile leagă locuințele de locurile de muncă, căile ferate leagă locurile îndepărtate, iar liniile electrice și conductele de apă leagă facilitățile între ele. Le folosești pentru deplasările locuitorilor, comerțul firmelor și alimentarea cu curent și apă.",
+      "land": "„Parcele” pregătește amplasamente pentru clădiri. Doar existența terenului nu e de ajuns ca să apară clădiri. Fie că vrei mai multe locuințe, fie că vrei o facilitate mare, ai nevoie de un amplasament de mărimea potrivită.",
+      "landDevelopment": "Parcelele pregătite pot fi folosite de oraș pentru propriile clădiri, dar sunt și locul în care cresc locuințele și firmele private. Clădirile private apar în funcție de cerere și de reglementările de construcție ale cartierului. Când vrei mai multe locuințe sau locuri de muncă, verifică dacă ai destule parcele libere.",
+      "district": "„Cartiere” îți permite să gestionezi o parte a orașului ca un întreg. Poți avea politici diferite pentru fiecare zonă, de exemplu una mai ales rezidențială și alta în care vrei să aduni fabricile. Pentru fiecare cartier poți limita tipurile de clădiri permise, ca să stabilești o politică de construcție potrivită pentru toată zona.",
+      "districtRules": "În detaliile cartierului alegi ce tipuri de clădiri pot fi construite. Folosește-le după cum vrei să crească orașul, de exemplu ca să nu apară fabrici printre locuințe. Poți compara și populația și condițiile de viață din fiecare cartier, ca să vezi unde e nevoie de sprijin.",
+      "construction": "„Construcție” îți permite să planifici clădirile de care orașul are nevoie. Poți construi locuințe, locuri de muncă, spitale, școli, centrale electrice și altele. Folosește-l ca să mărești numărul de locuințe și de locuri de muncă sau ca să acoperi serviciile care lipsesc, precum sănătatea, educația ori energia.",
+      "transport": "„Transport public” sprijină deplasarea locuitorilor cu autobuzul sau trenul. Stabilești linii și stații și ajustezi tarifele și intervalul între curse. Folosește-l ca să legi locuințele de locurile de muncă și de școli și să ușurezi naveta.",
+      "propPlacement": "„Amplasare elemente decorative” îți permite să pui copaci, stânci și altele pentru a înfrumuseța peisajul. Folosește-l când vrei să adaugi verdeață pe străzi sau să decorezi relieful.",
+      "cityDevelopment": "„Dezvoltare automată a orașului” planifică dintr-odată drumuri și parcele pe o suprafață mare. Colorezi pe hartă zona pe care vrei s-o dezvolți, alegi tipul de urbanism și primești drumurile și parcelele într-o singură operație. Folosește-o când deschizi de la zero un cartier rezidențial sau o zonă urbană nouă.",
+      "constructionProjects": "În „Proiecte de construcție” vezi la un loc lucrările planificate și cele în curs. Uită-te care lucrări avansează și unde se duc banii, apoi hotărăște ce lucrări continui.",
+      "regulation": "„Reglementări” e locul în care stabilești regulile de viață și de muncă din oraș. Poți seta limita de viteză, programul de lucru, primirea imigranților, protecția socială și altele. Gândește-te ce contează mai mult – siguranța, confortul vieții sau creșterea orașului – și ajustează după situație.",
+      "stat": "„Statistici” îți arată rezultatele. Vezi în grafice cum evoluează populația, veniturile, naveta, mulțumirea locuitorilor, mărimea economiei, prețurile și altele. După ce schimbi politici sau facilități, verifică dacă viața oamenilor s-a îmbunătățit și ce mai lipsește. Acestea sunt butoanele din stânga.",
+      "flow": "După ce ai verificat starea orașului și te-ai gândit la construcțiile și la împărțirea bugetului, dai timpul înainte cu „Start” din cockpit. Lucrările avansează, locuitorii muncesc, firmele produc, iar bilanțul orașului și scorul se schimbă. Uneori durează câteva luni până se vede efectul planului.",
+      "execute": "După ce dai timpul înainte, verifică rezultatele și notificările. Dacă ceva nu merge, rezolvă în planul următor și dă iar timpul înainte. Orașul crește repetând „planifică → avansează → verifică rezultatele”."
     },
     "scenario4": {
       "title": "Construiește o cale ferată",

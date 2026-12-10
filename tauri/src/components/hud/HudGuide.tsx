@@ -1,0 +1,146 @@
+/**
+ * First-time guide to the cockpit and icon panel
+ *
+ * Fills the HUD monitor with a dark overlay, opens a circular hole around each page's buttons, and shows the text
+ * with OK in a bubble on the side of the hole facing the screen center. The window takes every click, so nothing
+ * underneath can be operated during the guide. Pages whose buttons the HUD does not show are skipped.
+ */
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { invoke } from "@tauri-apps/api/core";
+import { emit, listen } from "@tauri-apps/api/event";
+import { useTranslation } from "react-i18next";
+import { useEpochPeriodUnit } from "../../hooks/useEpochPeriodUnit";
+import { HUD_GUIDE_ACTIVE, HUD_GUIDE_LOCATE, HUD_GUIDE_TARGET, type HudGuideRect } from "./useHudGuide";
+import "../common/InfoDialogWindow.css";
+import "./HudGuide.css";
+
+type Page = { window: "cockpit" | "icon-panel"; targets: string[]; text: string };
+
+const PAGES: Page[] = [
+  { window: "cockpit", targets: ["hud.visibility", "hud.map"], text: "tools" },
+  { window: "cockpit", targets: ["hud.citizen_list"], text: "tracking" },
+  { window: "cockpit", targets: ["hud.bulldozer"], text: "bulldozer" },
+  { window: "cockpit", targets: ["hud.publicServices"], text: "services" },
+  { window: "cockpit", targets: ["hud.score"], text: "score" },
+  { window: "cockpit", targets: ["hud.budget"], text: "budget" },
+  { window: "cockpit", targets: ["hud.budget"], text: "budgetChanges" },
+  { window: "cockpit", targets: ["hud.budget"], text: "budgetPlanning" },
+  { window: "cockpit", targets: ["hud.date"], text: "date" },
+  { window: "cockpit", targets: ["hud.climate"], text: "climate" },
+  { window: "cockpit", targets: ["hud.climate"], text: "climateEffects" },
+  { window: "cockpit", targets: ["hud.notifications"], text: "notifications" },
+  { window: "cockpit", targets: ["hud.notifications"], text: "notificationActions" },
+  { window: "cockpit", targets: ["hud.epochClock"], text: "epochClock" },
+  { window: "cockpit", targets: ["hud.visibility"], text: "display" },
+  { window: "icon-panel", targets: ["hud.grading"], text: "grading" },
+  { window: "icon-panel", targets: ["hud.road"], text: "road" },
+  { window: "icon-panel", targets: ["hud.land"], text: "land" },
+  { window: "icon-panel", targets: ["hud.land"], text: "landDevelopment" },
+  { window: "icon-panel", targets: ["hud.district"], text: "district" },
+  { window: "icon-panel", targets: ["hud.district"], text: "districtRules" },
+  { window: "icon-panel", targets: ["hud.construction"], text: "construction" },
+  { window: "icon-panel", targets: ["hud.transport"], text: "transport" },
+  { window: "icon-panel", targets: ["hud.prop_placement"], text: "propPlacement" },
+  { window: "icon-panel", targets: ["hud.city_development"], text: "cityDevelopment" },
+  { window: "icon-panel", targets: ["hud.construction_projects"], text: "constructionProjects" },
+  { window: "icon-panel", targets: ["hud.regulation"], text: "regulation" },
+  { window: "icon-panel", targets: ["hud.stat"], text: "stat" },
+  { window: "cockpit", targets: ["hud.execute"], text: "flow" },
+  { window: "cockpit", targets: ["hud.execute"], text: "execute" },
+];
+
+/** The hole is much larger than the buttons; its position only needs to be roughly right. */
+const HOLE_MARGIN = 24;
+const BUBBLE_GAP = 16;
+const SCREEN_MARGIN = 8;
+
+type Hole = { x: number; y: number; r: number };
+type Side = "left" | "right" | "above" | "below";
+
+/** Place the bubble beside the hole, on the side facing the screen center, kept on screen. */
+function placeBubble(hole: Hole, width: number, height: number): { x: number; y: number; side: Side } {
+  const screenWidth = window.innerWidth, screenHeight = window.innerHeight;
+  const dx = screenWidth / 2 - hole.x, dy = screenHeight / 2 - hole.y;
+  const horizontal = Math.abs(dx) / screenWidth > Math.abs(dy) / screenHeight;
+  const side: Side = horizontal ? (dx > 0 ? "right" : "left") : (dy > 0 ? "below" : "above");
+  const offset = hole.r + BUBBLE_GAP;
+  const x = side === "right" ? hole.x + offset : side === "left" ? hole.x - offset - width : hole.x - width / 2;
+  const y = side === "below" ? hole.y + offset : side === "above" ? hole.y - offset - height : hole.y - height / 2;
+  const clamp = (value: number, size: number, screen: number) => Math.min(Math.max(value, SCREEN_MARGIN), screen - size - SCREEN_MARGIN);
+  return { x: clamp(x, width, screenWidth), y: clamp(y, height, screenHeight), side };
+}
+
+/** Show the page after `from`, or finish after the last one. */
+function advance(from: number, setIndex: (index: number) => void) {
+  if (from + 1 < PAGES.length) setIndex(from + 1);
+  else void invoke("finish_hud_guide").catch(console.error);
+}
+
+export function HudGuide({ apiBaseUrl }: { apiBaseUrl: string }) {
+  const { t } = useTranslation();
+  const periodUnit = useEpochPeriodUnit(apiBaseUrl);
+  const [index, setIndex] = useState<number | null>(null);
+  const [hole, setHole] = useState<Hole | null>(null);
+  const [bubble, setBubble] = useState<{ x: number; y: number; side: Side } | null>(null);
+  const bubbleRef = useRef<HTMLDivElement>(null);
+  const page = index === null ? null : PAGES[index];
+
+  useEffect(() => {
+    let disposed = false;
+    let stop: (() => void) | undefined;
+    void listen<boolean>(HUD_GUIDE_ACTIVE, ({ payload }) => setIndex(payload ? 0 : null)).then((fn) => {
+      if (disposed) { fn(); return; }
+      stop = fn;
+      void invoke<boolean>("hud_guide_active").then((active) => { if (!disposed && active) setIndex((i) => i ?? 0); });
+    });
+    return () => { disposed = true; stop?.(); };
+  }, []);
+
+  useEffect(() => {
+    if (index === null) return;
+    setHole(null);
+    setBubble(null);
+    let disposed = false;
+    let stop: (() => void) | undefined;
+    void listen<{ page: number; rect: HudGuideRect | null }>(HUD_GUIDE_TARGET, ({ payload }) => {
+      if (payload.page !== index) return;
+      if (!payload.rect) { advance(index, setIndex); return; }
+      const { x, y, width, height } = payload.rect;
+      setHole({ x: x + width / 2, y: y + height / 2, r: Math.hypot(width, height) / 2 + HOLE_MARGIN });
+    }).then((fn) => {
+      if (disposed) { fn(); return; }
+      stop = fn;
+      void emit(HUD_GUIDE_LOCATE, { page: index, window: PAGES[index].window, targets: PAGES[index].targets });
+    });
+    return () => { disposed = true; stop?.(); };
+  }, [index]);
+
+  useLayoutEffect(() => {
+    const element = bubbleRef.current;
+    if (!hole || !element) return;
+    const { width, height } = element.getBoundingClientRect();
+    setBubble(placeBubble(hole, width, height));
+  }, [hole, page, periodUnit]);
+
+  if (index === null || !page) return null;
+  const holeStyle = hole ? { "--hud-guide-x": `${hole.x}px`, "--hud-guide-y": `${hole.y}px`, "--hud-guide-r": `${hole.r}px` } : {};
+  return (
+    <div className="hud-guide" style={holeStyle as CSSProperties}>
+      {hole && (
+        <div
+          ref={bubbleRef}
+          className="hud-guide-bubble"
+          data-side={bubble?.side}
+          style={bubble ? { left: bubble.x, top: bubble.y } : { visibility: "hidden" }}
+        >
+          <p className="hud-guide-text">{t(`tutorial.hudGuide.${page.text}`, { context: periodUnit })}</p>
+          <div className="hud-guide-actions">
+            <button className="info-dialog-button" type="button" onClick={() => advance(index, setIndex)}>
+              {t("common.ok")}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

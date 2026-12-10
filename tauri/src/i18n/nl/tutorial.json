@@ -3,7 +3,7 @@
     "startButton": "Beginnen",
     "controls": {
       "title": "Basisbediening",
-      "description": "Ontdek wat je als burgemeester wilt bereiken en hoe je eerst plant en daarna de tijd laat lopen. Je bekijkt wat de informatie op het scherm betekent, wat elke knop doet en hoe je de camera beweegt. Daarna verleng je een weg, leg je een nieuwe woonwijk aan en zorg je voor woningen, stroom en water.",
+      "description": "Ontdek wat je als burgemeester wilt bereiken en hoe je eerst plant en daarna de tijd laat lopen. Je bekijkt hoe je de camera beweegt. Daarna verleng je een weg, leg je een nieuwe woonwijk aan en zorg je voor woningen, stroom en water.",
       "step1": {
         "title": "Bouw als burgemeester aan je stad",
         "role": "In City Genesis laat je als burgemeester een stad groeien. Je plant wegen en voorzieningen, bepaalt hoe de grond wordt gebruikt en stelt de belastingen en het budget voor openbare diensten vast. Jouw taak is een omgeving te scheppen waarin inwoners en bedrijven kunnen leven en werken. Klik op “Volgende” om verder te lezen.",
@@ -12,165 +12,155 @@
         "epoch_week": "In dit spel gaat de tijd telkens een week vooruit. Stel eerst je begroting en bouwplannen op en klik op “Starten” als je klaar bent. Dan loopt de tijd, vordert de bouw en gaan inwoners en bedrijven hun gang. Bekijk de resultaten en bedenk je volgende plannen. Zolang je niet op “Starten” klikt, staat de datum stil, dus neem gerust de tijd."
       },
       "step2": {
-        "title": "Lees de stad af in de cockpit",
-        "tools": "In de cockpit onder in beeld bekijk je hoe de stad ervoor staat en bedenk je wat je hierna doet. Met “Weergave” spoor je tekorten en probleemplekken op met kleuren. “Kaart” laat zien hoe alles in de stad ten opzichte van elkaar ligt. Zo vind je ook in een grote stad snel de plek die je zoekt.",
-        "tracking": "Met “Burgerlijst” zoek je inwoners op naam en kijk je later terug hoe het met bepaalde inwoners gaat, bijvoorbeeld met hun woon-werkverkeer. Voeg iemand in de burgergegevens toe aan de gevolgde burgers; dan open je zijn of haar gegevens hier. Handig als je het leven van individuele mensen wilt leren kennen, dat je uit de cijfers van de hele stad niet haalt.",
-        "bulldozer": "Met de “Bulldozer” verwijder je lege percelen en schrap je geplande gebouwen en wegen. Klik op de knop en daarna op het object in de 3D-weergave; klik nog eens op de knop om de modus te verlaten. Wil je een opgeleverd gebouw of een aangelegde weg weghalen, open dan de gegevens ervan en kies voor slopen.",
-        "services": "De meters met de bliksem, de waterdruppel en het schip laten zien hoeveel ruimte er nog is in de capaciteit voor stroom, water en import/export. Hoe voller de meter, hoe dichter de vraag of het handelsvolume bij de grens zit. Klik erop om de openbare voorzieningen en de import- en exportpunten te bekijken. Controleer voordat je de stad uitbreidt of je extra voorzieningen nodig hebt.",
-        "score": "De “Score” geeft samengevat aan hoe tevreden de inwoners zijn met het leven in je stad. Hoe hoger, hoe prettiger de stad om in te wonen. Woningen, werk, gezondheidszorg en een goede leefomgeving helpen de score omhoog. Daalt hij, zoek dan uit waar de inwoners tegenaan lopen.",
-        "budget": "De “Begroting” toont de verwachte uitgaven voor volgende maand ten opzichte van de inkomsten van vorige maand. Slaat de meter naar rechts uit, dan zijn de uitgaven hoger dan de inkomsten. Slaat hij naar links uit, dan houd je geld over. Kijk er even naar voordat je de tijd laat lopen.",
-        "budget_week": "De “Begroting” toont de verwachte uitgaven voor volgende week ten opzichte van de inkomsten van vorige week. Slaat de meter naar rechts uit, dan zijn de uitgaven hoger dan de inkomsten. Slaat hij naar links uit, dan houd je geld over. Kijk er even naar voordat je de tijd laat lopen.",
-        "budgetChanges": "Meer bouwwerkzaamheden aan wegen en voorzieningen, voorzieningen die harder draaien of sneller bouwen: dat kost allemaal meer geld en laat de begrotingsmeter stijgen. Draai je voorzieningen terug of bouw je langzamer, dan dalen de verwachte uitgaven. Stijgen de belastinginkomsten, dan daalt de meter bij gelijke uitgaven.",
-        "budgetPlanning": "Staat de meter laag, dan heb je geld over om in de stad te steken. Denk aan investeringen in diensten die ontbreken of in voorzieningen die je straks nodig hebt.",
-        "date": "De datum laat zien hoe ver de tijd in de stad is gevorderd. Gebruik hem om de voortgang van de bouw en de veranderingen per seizoen te volgen. Terwijl je plant staat de datum stil; hij verspringt zodra je de tijd laat lopen met “Starten”.",
-        "climate": "Het paneel met temperatuur, neerslag, zonneschijn en windsnelheid toont het gemiddelde klimaat van deze maand. Die omstandigheden bepalen hoe productief landbouw, windenergie en zonne-energie zijn. Vallen de oogst of de stroomproductie tegen, kijk dan ook naar het klimaat.",
-        "climate_week": "Het paneel met temperatuur, neerslag, zonneschijn en windsnelheid toont het gemiddelde klimaat van deze week. Die omstandigheden bepalen hoe productief landbouw, windenergie en zonne-energie zijn. Vallen de oogst of de stroomproductie tegen, kijk dan ook naar het klimaat.",
-        "climateEffects": "Bij weinig zon leveren zonneparken minder op, bij weinig wind de windturbines. Ook temperatuur en regenval beïnvloeden de landbouw. Klik op het klimaatpaneel om te zien welk effect de omstandigheden van deze maand hebben op de productiviteit van elke voorziening. Houd bij het plannen van voorzieningen rekening met het aanbod dat per seizoen verandert.",
-        "climateEffects_week": "Bij weinig zon leveren zonneparken minder op, bij weinig wind de windturbines. Ook temperatuur en regenval beïnvloeden de landbouw. Klik op het klimaatpaneel om te zien welk effect de omstandigheden van deze week hebben op de productiviteit van elke voorziening. Houd bij het plannen van voorzieningen rekening met het aanbod dat per seizoen verandert.",
-        "notifications": "Het getal bij “Meldingen” is het aantal waarschuwingen en aandachtspunten dat je nu even moet bekijken. Een rood getal en een knipperende knop betekenen dat de stad ergens niet goed functioneert en dat je er snel iets aan moet doen. Gele getallen zijn aandachtspunten, zoals voorbereidingen op groei of problemen die tijd nodig hebben om op te lossen. Klik eerst op de knop om ze te lezen.",
-        "notificationActions": "Noemt een melding een voorziening of wijk, klik dan op die regel om ernaar te kijken. Pak de oorzaak aan: sluit een ontbrekende hoogspanningsleiding aan, of zorg dat een voorziening met een tekort aan grondstoffen kan inkopen. Meldingen over aanhoudende problemen verdwijnen zodra de oorzaak is weggenomen. Bekijk na je ingreep de resultaten van de volgende maand.",
-        "epochClock": "De aftelling toont de resterende tijd tot de volgende beurt automatisch begint. Deze tijd is slechts een richtlijn en je kunt de aftelling op elk moment stilzetten door erop te klikken. Tijdens de tutorial staat de aftelling stil."
-      },
-      "step3": {
-        "title": "Wissel van weergave om problemen te vinden",
-        "description": "Een stroomtekort of verkeersopstopping zie je niet altijd aan het uiterlijk van de stad. Met “Weergave” in de cockpit kies je wat je wilt bekijken — zoals gebouwen, wegen, percelen of wijken — kleur je ze op de kaart naar de informatie die je zoekt, of verberg je objecten die je niet nodig hebt. Gebruik dit wanneer je drukke wegen of gebouwen met problemen zoekt."
-      },
-      "step4": {
-        "title": "Leer je gereedschap kennen",
-        "grading": "We lopen de knoppen links in beeld van boven naar beneden langs. Met “Grondwerk” maak je hellingen vlak waar lastig te bouwen is, of win je land op de zee voor extra bouwgrond. Zo maak je ruimte voor groei als je meer woningen of werkplekken wilt, maar te weinig bruikbare grond hebt.",
-        "road": "Met “Wegen, spoor en infrastructuur” leg je de verbindingen aan waarlangs mensen, goederen, stroom en water hun bestemming bereiken. Verbind woningen en werkplekken met wegen, verre plekken met spoor en voorzieningen onderling met hoogspanningsleidingen en waterleidingen. Zo ondersteun je het verkeer van inwoners, de handel van bedrijven en de levering van stroom en water.",
-        "land": "Met “Percelen” maak je bouwterreinen klaar voor gebouwen. Alleen grond is nog geen bouwterrein. Voor extra woningen en voor grote voorzieningen heb je bouwterreinen van de juiste grootte nodig.",
-        "landDevelopment": "Op percelen kan de gemeente zelf bouwen, en ze bieden ook ruimte aan particuliere woningen en bedrijven. Particuliere gebouwen verschijnen naargelang de vraag en de bouwvoorschriften van de wijk. Wil je meer woningen of werkplekken, controleer dan of er genoeg lege percelen zijn.",
-        "district": "Met “Wijken” beheer je delen van de stad als één geheel. Zo kun je per gebied een eigen koers kiezen, bijvoorbeeld een woonwijk of een gebied voor fabrieken. Per wijk kun je beperken welke soorten gebouwen er mogen komen, zodat het hele gebied zich in de gewenste richting ontwikkelt.",
-        "districtRules": "In de wijkgegevens bepaal je welke soorten gebouwen er mogen komen. Gebruik dat naar gelang de stad die je voor ogen hebt, bijvoorbeeld om fabrieken uit een woonwijk te weren. Je kunt ook de bevolking en de leefomstandigheden van wijken vergelijken om te zien waar steun nodig is.",
-        "construction": "Met “Bouwen” plant de gemeente de gebouwen die de stad nodig heeft. Je kunt woningen, werkplekken, ziekenhuizen, scholen, elektriciteitscentrales en meer bouwen. Gebruik het om meer woningen en banen te creëren of om tekorten in gezondheidszorg, onderwijs, stroom en andere diensten aan te vullen.",
-        "transport": "Met “Openbaar vervoer” help je inwoners zich te verplaatsen per bus of trein. Je bepaalt lijnen en haltes en stelt ritprijzen en intervallen in. Verbind woningen met werkplekken en scholen om het woon-werk- en schoolverkeer te ontlasten.",
-        "propPlacement": "Met “Decorobjecten plaatsen” zet je bomen, rotsen en ander decor neer om het stadsbeeld op te fleuren. Gebruik het om straten wat groener te maken of het terrein aan te kleden.",
-        "cityDevelopment": "Met “Automatische stadsontwikkeling” plan je in één keer wegen en percelen over een groot gebied. Kleur op de kaart het gebied dat je wilt ontwikkelen en kies een stratenpatroon; dan worden wegen en percelen in één keer klaargezet. Gebruik het als je een nieuwe woonwijk of stadsdeel van de grond af opbouwt.",
-        "constructionProjects": "Bij “Bouwprojecten” zie je alle geplande en lopende werkzaamheden bij elkaar. Bekijk welke werken opschieten en waar het geld naartoe gaat, en bepaal welke werken je doorzet.",
-        "regulation": "Bij “Voorschriften” leg je de regels vast voor wonen en werken in de stad, zoals maximumsnelheden, werktijden, de toelating van immigranten en sociale zekerheid. Bepaal wat je het belangrijkst vindt – veiligheid, ruimte om van het leven te genieten of groei van de stad – en stel ze bij naargelang de situatie.",
-        "stat": "Met “Statistieken” controleer je de resultaten van je beleid. In grafieken zie je hoe bevolking, inkomen, woon-werkverkeer, tevredenheid van de inwoners, de omvang van de economie en de prijzen zich ontwikkelen. Kijk na een wijziging in beleid of voorzieningen of het leven beter wordt en wat er nog ontbreekt. Dat waren de knoppen aan de linkerkant."
-      },
-      "step5": {
-        "title": "Voer je plannen uit en bekijk de resultaten",
-        "flow": "Heb je de stad bekeken en de nodige bouwwerken en begroting gepland, laat dan de tijd lopen met “Starten” in de cockpit. De bouw vordert, inwoners gaan aan het werk, bedrijven produceren en de gemeentefinanciën en de score veranderen. Soms duurt het een paar maanden voordat een plan effect heeft.",
-        "execute": "Bekijk na het laten lopen van de tijd de resultaten en de meldingen. Pak problemen aan in je volgende plannen en laat de tijd opnieuw lopen. Zo laat je de stad groeien: plannen, tijd laten lopen, resultaten bekijken – en weer opnieuw. Je hoeft hier nog niet op “Starten” te klikken. Klik op “Volgende” om de camerabediening te leren."
-      },
-      "step6": {
         "title": "Beweeg de camera",
         "description": "Zo beweeg je de camera: sleep met de linkermuisknop om het beeld te verschuiven, sleep met de rechtermuisknop om te draaien, gebruik W/A/S/D (of de pijltjestoetsen) om te bewegen, Q/E om te draaien, R/F om de hoogte te veranderen en het muiswiel om te zoomen. Probeer het gerust uit en klik daarna op “Volgende”."
       },
-      "step7": {
+      "step3": {
         "title": "Vliegmodus en filmmodus",
         "description": "De camera heeft twee speciale modi. De “vliegmodus” start je met Shift+F: met W/A/S/D beweeg je in je kijkrichting, met de muis kijk je rond en met R/F ga je omhoog of omlaag. Met Esc verlaat je de modus. De “filmmodus” start je met de knop linksboven in beeld; je cirkelt dan om de stad heen. Kijk rond met de muis, wissel met Shift tussen rondcirkelen en vooruitbewegen, pauzeer met de spatiebalk, speel achteruit af met Backspace en stop met Esc. In beide modi verdwijnen de panelen van het scherm; ze komen terug zodra je met Esc afsluit. Heb je ze uitgeprobeerd, verlaat dan beide modi en klik op “Volgende”."
       },
-      "step8": {
+      "step4": {
         "title": "Bekijk de stadsgrens",
         "description": "De camera staat aan de oostgrens van de stad. Je kunt bouwen binnen de rechthoek waar het terrein in detail te zien is. Ook de camera blijft binnen die grens. Klik op “$t(tutorial.nextButton)” om een nieuwe woonwijk aan te leggen."
       },
-      "step9": {
+      "step5": {
         "title": "Laat de stad zelf groeien",
         "run": "Laten we eerst de tijd laten lopen. Klik één keer op “Starten” in de cockpit.",
         "proposal": "Als er weinig vrije percelen over zijn, stelt de stad aan het eind van een beurt voor om het wegennet uit te breiden. Op de kaart zijn de lijnen nieuwe wegen en de vierkanten de percelen die ontstaan wanneer de wegen zijn opgeleverd. Controleer de geschatte kosten en klik op “OK” om het voorstel goed te keuren.",
         "explain": "Goedgekeurde wegen krijgen de status “Bouw gepland”. Zodra ze klaar zijn, ontstaan er percelen langs de weg en beginnen inwoners en bedrijven te bouwen. Je hoeft niet op een voorstel te wachten: je kunt ook een gebied inkleuren met “Automatische stadsontwikkeling” in het pictogrampaneel om de stad uit te breiden. Laten we nu zelf een weg aanleggen. Klik op “Volgende”."
       },
-      "step10": {
+      "step6": {
         "title": "Verleng de weg",
         "description": "Vanaf hier leg je echt een woonwijk aan voor nieuwe inwoners. Woningen en werkplekken hebben weinig zin zonder wegen ertussen: mensen kunnen niet heen en weer en goederen komen niet aan. Verleng eerst de oost-weststraat van het dorp naar het westen, zodat er een weg naar de nieuwe woonwijk komt. Klik in het pictogrammenpaneel op “Wegen, spoor en infrastructuur” om het bouwpaneel te openen.",
         "confirm": "De grond langs een weg wordt in percelen verdeeld zodra de weg is opgeleverd. Bij “Percelen langs de weg na oplevering” in het bouwpaneel kies je voor de linker- en rechterkant van de weg apart hoe groot elk perceel wordt. Laat dat afhangen van de gebouwen die je er wilt hebben: kleinere percelen voor woningen, grotere voor fabrieken en landbouw. Deze weg is voor een woonwijk, dus laat de instelling zoals ze is. Klik in het bouwpaneel op “Bevestigen” om de weg op te slaan en klik daarna op “Volgende”."
       },
-      "step11": {
+      "step7": {
         "title": "Maak de weg af",
         "description": "De weg heeft nog de status “Bouw gepland”. Een geplande weg kun je nog niet gebruiken: pas als het werk klaar is, kunnen mensen en auto’s erover. Klik 2 à 3 keer op “Starten” in de cockpit om de tijd te laten lopen en wacht tot de weg is opgeleverd. Zolang er gebouwd wordt, kost dat elke maand geld.",
         "description_week": "De weg heeft nog de status “Bouw gepland”. Een geplande weg kun je nog niet gebruiken: pas als het werk klaar is, kunnen mensen en auto’s erover. Klik 2 à 3 keer op “Starten” in de cockpit om de tijd te laten lopen en wacht tot de weg is opgeleverd. Zolang er gebouwd wordt, kost dat elke week geld."
       },
-      "step12": {
+      "step8": {
         "title": "De percelen zijn klaar",
         "description": "De weg is opgeleverd en langs de weg zijn percelen ontstaan. Gebouwen kunnen alleen op percelen staan, en doordat een perceel aan een weg ligt, kunnen mensen en goederen er komen en gaan. Wil je percelen toevoegen langs een bestaande weg, gebruik dan “Percelen” in het pictogrammenpaneel."
       },
-      "step13": {
+      "step9": {
         "title": "Maak een wijk",
         "description": "Bepaal voordat je gaat bouwen wat er van deze straat moet worden. Zonder plan kan er zomaar een fabriek naast de woningen verrijzen. Zo’n koers bepaal je per “wijk”. Wijken worden per weg ingesteld, en een perceel hoort bij de wijk van de weg waaraan het ligt. Klik in het pictogrammenpaneel op “Wijken” om het venster “Wijken bewerken” te openen: je ziet dat het hele dorp nu nog één wijk is.",
         "create": "Kies als selectiemethode “Straatkant”. Zet het gereedschap op “Nieuwe wijk maken”, houd Ctrl ingedrukt en sleep over de weg die je hebt verlengd. Beide kanten van de weg waarover je sleept worden samen met de percelen eraan een nieuwe wijk."
       },
-      "step14": {
+      "step10": {
         "title": "De wijk is gesplitst",
         "description": "De nieuwe straat is nu een eigen wijk, los van het dorpscentrum. Per wijk kun je bevolking en prijzen bekijken en bepalen welke gebouwen er mogen komen, zodat elk gebied zich ontwikkelt op een manier die erbij past. Sluit het venster “Wijken bewerken” als je het hebt bekeken."
       },
-      "step15": {
+      "step11": {
         "title": "Open de wijkgegevens",
         "description": "Maak van de nieuwe wijk een woonwijk. Toon de wijken met het pictogram linksonder in beeld en klik op het label van de wijk die je net hebt gemaakt om de wijkgegevens te openen."
       },
-      "step16": {
+      "step12": {
         "title": "Maak er een woonwijk van",
         "description": "Met de bouwvoorschriften onder in het paneel kies je welke gebouwen op de percelen van deze wijk mogen komen. Dit moet een rustige plek om te wonen worden, dus klik alle gebouwen behalve “Appartementengebouw” en “Eengezinswoning” aan om ze uit te schakelen."
       },
-      "step17": {
+      "step13": {
         "title": "Bekijk een perceel",
         "description": "De voorschriften van een wijk gelden voor alle percelen in die wijk. Klik op het perceel met de gele markering om de perceelgegevens te openen."
       },
-      "step18": {
+      "step14": {
         "title": "De voorschriften zijn doorgevoerd",
         "description": "Onder in het perceelpaneel zie je dat het voorschrift van de wijk is doorgevoerd: alleen “Appartementengebouw” en “Eengezinswoning” zijn toegestaan. In deze straat kunnen nu alleen nog woningen komen. Je hoeft percelen dus niet één voor één in te stellen: bepaal de koers van een wijk en de hele straat volgt."
       },
-      "step19": {
+      "step15": {
         "title": "Bouw woningen",
         "description": "Nu zorg je voor woningen. Normaal bouwen particulieren vanzelf woningen als er mensen zijn die hier willen wonen, maar met sociale huurwoningen van de gemeente vul je een woningtekort meteen aan. Bouw hier een gemeentelijk appartementengebouw. Klik in het pictogrammenpaneel op “Bouwen”.",
         "select": "Kies in de categorie “Wonen” het “Appartementengebouw”, klik op een perceel naar keuze in de nieuwe wijk als bouwplaats en klik op “Bevestigen”."
       },
-      "step20": {
+      "step16": {
         "title": "Maak de woningen af",
         "description": "Net als bij wegen kun je in een gepland gebouw nog niet wonen. Een appartementengebouw is pas na meer dan een halfjaar klaar. Laat de tijd lopen met “Starten” en wacht tot het is opgeleverd."
       },
-      "step21": {
+      "step17": {
         "title": "Controleer of er stroom is",
         "description": "Met alleen een woning kom je er niet: zonder stroom en water valt er niet te leven. Dit dorp heeft nog geen elektriciteitscentrale en geen waterleiding. Klik op het appartementengebouw met de gele markering, waar de dorpelingen wonen, om de gegevens te openen. Kies op het tabblad “Gebouwgegevens” een van de huurders en open dan het tabblad “Vraag, aanbod en handel”: je ziet dat de verkregen hoeveelheid elektriciteit 0 is."
       },
-      "step22": {
+      "step18": {
         "title": "Bouw een zonnepark",
         "description": "Om stroom te leveren heb je eerst een centrale nodig die stroom opwekt. Bouw een “Zonnepark” op het perceel met de gele markering. Normaal duurt het even voordat zo’n park klaar is, maar omdat dit een tutorial is, wordt de bouwtijd overgeslagen."
       },
-      "step23": {
+      "step19": {
         "title": "Bouw een onderstation",
         "description": "De hoogspanningsstroom uit een centrale kunnen huishoudens niet direct gebruiken. Een onderstation zet die om in stroom voor huishoudens en verdeelt hem over de gebouwen in de buurt die via de weg verbonden zijn. Bouw een “Onderstation” op het perceel met de gele markering vlak bij het appartementengebouw."
       },
-      "step24": {
+      "step20": {
         "title": "Verbind met een hoogspanningsleiding",
         "description": "Ook als de centrale en het onderstation ver uit elkaar liggen, zijn ze verbonden zodra er een verbinding is waarlangs de stroom kan lopen. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel, kies onder “Elektriciteit” de “Hoogspanningsleiding” en trek een lijn van het aansluitpunt van het zonnepark naar het aansluitpunt van het onderstation. Met een rechte lijn tussen de aansluitpunten ben je in één keer klaar."
       },
-      "step25": {
+      "step21": {
         "title": "Controleer de stroomvoorziening",
         "description": "Controleer na het aansluiten of er echt stroom loopt. Laat de tijd lopen met “Starten”, klik op het onderstation om de gegevens te openen en kijk op het tabblad “Vraag, aanbod en handel” of de ontvangen hoeveelheid hoogspanningsstroom niet 0 is. Het kan een paar maanden duren voordat de centrale draait en de stroom aankomt."
       },
-      "step26": {
+      "step22": {
         "title": "De huizen hebben stroom",
         "description": "Open net als de eerste keer via de gegevens van het appartementengebouw het tabblad “Vraag, aanbod en handel” van een huurder en controleer of de verkregen hoeveelheid elektriciteit niet meer 0 is. Soms moet je nog een à twee maanden verder voordat de stroom bij de huishoudens aankomt. Opwekken in een centrale, transporteren via hoogspanningsleidingen en verdelen vanuit een onderstation: pas als die drie verbonden zijn, komt de stroom bij de mensen thuis."
       },
-      "step27": {
+      "step23": {
         "title": "Zoek een waterbron",
         "description": "Nu het water. Leidingwater is grondwater dat wordt opgepompt en naar het dorp gestuurd. Zoek eerst uit waar je water kunt oppompen. Klik in de cockpit op “Weergave” om het weergavepaneel te openen.",
         "show": "Kies bij de verticale tabbladen “Natuurlijke hulpbronnen” en zet die op “Tonen”. Waterbronnen zie je in lichtblauw op de kaart. Klik op de waterbron met de gele markering om de gegevens te openen."
       },
-      "step28": {
+      "step24": {
         "title": "Bouw een grondwaterpomp",
         "description": "Een grondwaterpomp pompt water uit de grond op en moet dus op een plek met een waterbron staan. Om te draaien heeft hij ook stroom en personeel nodig; daarom hebben we eerst de stroom aangelegd. Bouw een “Grondwaterpomp” op het perceel met de gele markering boven de waterbron. Omdat dit een tutorial is, wordt de bouwtijd overgeslagen."
       },
-      "step29": {
+      "step25": {
         "title": "Bouw een waterpompstation",
         "description": "Opgepompt water kun je niet zomaar aan huishoudens leveren. Zoals een onderstation stroom verdeelt, levert een waterpompstation water aan de gebouwen in de buurt die via de weg verbonden zijn. Bouw een “Waterpompstation” op het perceel met de gele markering vlak bij het appartementengebouw."
       },
-      "step30": {
+      "step26": {
         "title": "Verbind met een waterleiding",
         "description": "Je hebt een leiding nodig die het water van de grondwaterpomp naar het waterpompstation brengt. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel, kies onder “Water” de “Waterleiding” en leg die van het aansluitpunt van de grondwaterpomp naar het aansluitpunt van het waterpompstation. Maak een ruime omweg langs de oostkant, zodat de leiding niet in de weg zit van de wegen en de hoogspanningsleiding."
       },
-      "step31": {
+      "step27": {
         "title": "Controleer de watervoorziening",
         "description": "Laat de tijd lopen met “Starten”, klik op het waterpompstation om de gegevens te openen en kijk op het tabblad “Vraag, aanbod en handel” of de ontvangen hoeveelheid hogedrukwater niet 0 is. Het kan een paar maanden duren voordat er genoeg personeel bij de grondwaterpomp werkt en het water aankomt."
       },
-      "step32": {
+      "step28": {
         "title": "De basis staat",
         "description": "Het water heeft het waterpompstation bereikt, dus de huishoudens in de buurt hebben nu ook leidingwater. Wegen aanleggen, percelen klaarmaken, de koers van wijken bepalen, woningen bouwen en stroom en water leveren: zo gaat stadsbouw in de basis. Klik op “Volgende” om de tutorial Basisbediening af te ronden."
       }
+    },
+    "hudGuide": {
+      "tools": "In de cockpit onder in beeld bekijk je hoe de stad ervoor staat en bedenk je wat je hierna doet. Met “Weergave” spoor je tekorten en probleemplekken op met kleuren. “Kaart” laat zien hoe alles in de stad ten opzichte van elkaar ligt. Zo vind je ook in een grote stad snel de plek die je zoekt.",
+      "tracking": "Met “Burgerlijst” zoek je inwoners op naam en kijk je later terug hoe het met bepaalde inwoners gaat, bijvoorbeeld met hun woon-werkverkeer. Voeg iemand in de burgergegevens toe aan de gevolgde burgers; dan open je zijn of haar gegevens hier. Handig als je het leven van individuele mensen wilt leren kennen, dat je uit de cijfers van de hele stad niet haalt.",
+      "bulldozer": "Met de “Bulldozer” verwijder je lege percelen en schrap je geplande gebouwen en wegen. Klik op de knop en daarna op het object in de 3D-weergave; klik nog eens op de knop om de modus te verlaten. Wil je een opgeleverd gebouw of een aangelegde weg weghalen, open dan de gegevens ervan en kies voor slopen.",
+      "services": "De meters met de bliksem, de waterdruppel en het schip laten zien hoeveel ruimte er nog is in de capaciteit voor stroom, water en import/export. Hoe voller de meter, hoe dichter de vraag of het handelsvolume bij de grens zit. Klik erop om de openbare voorzieningen en de import- en exportpunten te bekijken. Controleer voordat je de stad uitbreidt of je extra voorzieningen nodig hebt.",
+      "score": "De “Score” geeft samengevat aan hoe tevreden de inwoners zijn met het leven in je stad. Hoe hoger, hoe prettiger de stad om in te wonen. Woningen, werk, gezondheidszorg en een goede leefomgeving helpen de score omhoog. Daalt hij, zoek dan uit waar de inwoners tegenaan lopen.",
+      "budget": "De “Begroting” toont de verwachte uitgaven voor volgende maand ten opzichte van de inkomsten van vorige maand. Slaat de meter naar rechts uit, dan zijn de uitgaven hoger dan de inkomsten. Slaat hij naar links uit, dan houd je geld over. Kijk er even naar voordat je de tijd laat lopen.",
+      "budget_week": "De “Begroting” toont de verwachte uitgaven voor volgende week ten opzichte van de inkomsten van vorige week. Slaat de meter naar rechts uit, dan zijn de uitgaven hoger dan de inkomsten. Slaat hij naar links uit, dan houd je geld over. Kijk er even naar voordat je de tijd laat lopen.",
+      "budgetChanges": "Meer bouwwerkzaamheden aan wegen en voorzieningen, voorzieningen die harder draaien of sneller bouwen: dat kost allemaal meer geld en laat de begrotingsmeter stijgen. Draai je voorzieningen terug of bouw je langzamer, dan dalen de verwachte uitgaven. Stijgen de belastinginkomsten, dan daalt de meter bij gelijke uitgaven.",
+      "budgetPlanning": "Staat de meter laag, dan heb je geld over om in de stad te steken. Denk aan investeringen in diensten die ontbreken of in voorzieningen die je straks nodig hebt.",
+      "date": "De datum laat zien hoe ver de tijd in de stad is gevorderd. Gebruik hem om de voortgang van de bouw en de veranderingen per seizoen te volgen. Terwijl je plant staat de datum stil; hij verspringt zodra je de tijd laat lopen met “Starten”.",
+      "climate": "Het paneel met temperatuur, neerslag, zonneschijn en windsnelheid toont het gemiddelde klimaat van deze maand. Die omstandigheden bepalen hoe productief landbouw, windenergie en zonne-energie zijn. Vallen de oogst of de stroomproductie tegen, kijk dan ook naar het klimaat.",
+      "climate_week": "Het paneel met temperatuur, neerslag, zonneschijn en windsnelheid toont het gemiddelde klimaat van deze week. Die omstandigheden bepalen hoe productief landbouw, windenergie en zonne-energie zijn. Vallen de oogst of de stroomproductie tegen, kijk dan ook naar het klimaat.",
+      "climateEffects": "Bij weinig zon leveren zonneparken minder op, bij weinig wind de windturbines. Ook temperatuur en regenval beïnvloeden de landbouw. Klik op het klimaatpaneel om te zien welk effect de omstandigheden van deze maand hebben op de productiviteit van elke voorziening. Houd bij het plannen van voorzieningen rekening met het aanbod dat per seizoen verandert.",
+      "climateEffects_week": "Bij weinig zon leveren zonneparken minder op, bij weinig wind de windturbines. Ook temperatuur en regenval beïnvloeden de landbouw. Klik op het klimaatpaneel om te zien welk effect de omstandigheden van deze week hebben op de productiviteit van elke voorziening. Houd bij het plannen van voorzieningen rekening met het aanbod dat per seizoen verandert.",
+      "notifications": "Het getal bij “Meldingen” is het aantal waarschuwingen en aandachtspunten dat je nu even moet bekijken. Een rood getal en een knipperende knop betekenen dat de stad ergens niet goed functioneert en dat je er snel iets aan moet doen. Gele getallen zijn aandachtspunten, zoals voorbereidingen op groei of problemen die tijd nodig hebben om op te lossen. Klik eerst op de knop om ze te lezen.",
+      "notificationActions": "Noemt een melding een voorziening of wijk, klik dan op die regel om ernaar te kijken. Pak de oorzaak aan: sluit een ontbrekende hoogspanningsleiding aan, of zorg dat een voorziening met een tekort aan grondstoffen kan inkopen. Meldingen over aanhoudende problemen verdwijnen zodra de oorzaak is weggenomen. Bekijk na je ingreep de resultaten van de volgende maand.",
+      "epochClock": "De aftelling toont de resterende tijd tot de volgende beurt automatisch begint. Deze tijd is slechts een richtlijn en je kunt de aftelling op elk moment stilzetten door erop te klikken. Tijdens deze uitleg staat de aftelling stil.",
+      "display": "Een stroomtekort of verkeersopstopping zie je niet altijd aan het uiterlijk van de stad. Met “Weergave” in de cockpit kies je wat je wilt bekijken — zoals gebouwen, wegen, percelen of wijken — kleur je ze op de kaart naar de informatie die je zoekt, of verberg je objecten die je niet nodig hebt. Gebruik dit wanneer je drukke wegen of gebouwen met problemen zoekt.",
+      "grading": "We lopen de knoppen links in beeld van boven naar beneden langs. Met “Grondwerk” maak je hellingen vlak waar lastig te bouwen is, of win je land op de zee voor extra bouwgrond. Zo maak je ruimte voor groei als je meer woningen of werkplekken wilt, maar te weinig bruikbare grond hebt.",
+      "road": "Met “Wegen, spoor en infrastructuur” leg je de verbindingen aan waarlangs mensen, goederen, stroom en water hun bestemming bereiken. Verbind woningen en werkplekken met wegen, verre plekken met spoor en voorzieningen onderling met hoogspanningsleidingen en waterleidingen. Zo ondersteun je het verkeer van inwoners, de handel van bedrijven en de levering van stroom en water.",
+      "land": "Met “Percelen” maak je bouwterreinen klaar voor gebouwen. Alleen grond is nog geen bouwterrein. Voor extra woningen en voor grote voorzieningen heb je bouwterreinen van de juiste grootte nodig.",
+      "landDevelopment": "Op percelen kan de gemeente zelf bouwen, en ze bieden ook ruimte aan particuliere woningen en bedrijven. Particuliere gebouwen verschijnen naargelang de vraag en de bouwvoorschriften van de wijk. Wil je meer woningen of werkplekken, controleer dan of er genoeg lege percelen zijn.",
+      "district": "Met “Wijken” beheer je delen van de stad als één geheel. Zo kun je per gebied een eigen koers kiezen, bijvoorbeeld een woonwijk of een gebied voor fabrieken. Per wijk kun je beperken welke soorten gebouwen er mogen komen, zodat het hele gebied zich in de gewenste richting ontwikkelt.",
+      "districtRules": "In de wijkgegevens bepaal je welke soorten gebouwen er mogen komen. Gebruik dat naar gelang de stad die je voor ogen hebt, bijvoorbeeld om fabrieken uit een woonwijk te weren. Je kunt ook de bevolking en de leefomstandigheden van wijken vergelijken om te zien waar steun nodig is.",
+      "construction": "Met “Bouwen” plant de gemeente de gebouwen die de stad nodig heeft. Je kunt woningen, werkplekken, ziekenhuizen, scholen, elektriciteitscentrales en meer bouwen. Gebruik het om meer woningen en banen te creëren of om tekorten in gezondheidszorg, onderwijs, stroom en andere diensten aan te vullen.",
+      "transport": "Met “Openbaar vervoer” help je inwoners zich te verplaatsen per bus of trein. Je bepaalt lijnen en haltes en stelt ritprijzen en intervallen in. Verbind woningen met werkplekken en scholen om het woon-werk- en schoolverkeer te ontlasten.",
+      "propPlacement": "Met “Decorobjecten plaatsen” zet je bomen, rotsen en ander decor neer om het stadsbeeld op te fleuren. Gebruik het om straten wat groener te maken of het terrein aan te kleden.",
+      "cityDevelopment": "Met “Automatische stadsontwikkeling” plan je in één keer wegen en percelen over een groot gebied. Kleur op de kaart het gebied dat je wilt ontwikkelen en kies een stratenpatroon; dan worden wegen en percelen in één keer klaargezet. Gebruik het als je een nieuwe woonwijk of stadsdeel van de grond af opbouwt.",
+      "constructionProjects": "Bij “Bouwprojecten” zie je alle geplande en lopende werkzaamheden bij elkaar. Bekijk welke werken opschieten en waar het geld naartoe gaat, en bepaal welke werken je doorzet.",
+      "regulation": "Bij “Voorschriften” leg je de regels vast voor wonen en werken in de stad, zoals maximumsnelheden, werktijden, de toelating van immigranten en sociale zekerheid. Bepaal wat je het belangrijkst vindt – veiligheid, ruimte om van het leven te genieten of groei van de stad – en stel ze bij naargelang de situatie.",
+      "stat": "Met “Statistieken” controleer je de resultaten van je beleid. In grafieken zie je hoe bevolking, inkomen, woon-werkverkeer, tevredenheid van de inwoners, de omvang van de economie en de prijzen zich ontwikkelen. Kijk na een wijziging in beleid of voorzieningen of het leven beter wordt en wat er nog ontbreekt. Dat waren de knoppen aan de linkerkant.",
+      "flow": "Heb je de stad bekeken en de nodige bouwwerken en begroting gepland, laat dan de tijd lopen met “Starten” in de cockpit. De bouw vordert, inwoners gaan aan het werk, bedrijven produceren en de gemeentefinanciën en de score veranderen. Soms duurt het een paar maanden voordat een plan effect heeft.",
+      "execute": "Bekijk na het laten lopen van de tijd de resultaten en de meldingen. Pak problemen aan in je volgende plannen en laat de tijd opnieuw lopen. Zo laat je de stad groeien: plannen, tijd laten lopen, resultaten bekijken – en weer opnieuw."
     },
     "scenario4": {
       "title": "Bouw een spoorlijn",

@@ -3,7 +3,7 @@
     "startButton": "Začít",
     "controls": {
       "title": "Základní ovládání",
-      "description": "Seznámíte se s tím, o co jako starosta usilujete a jak se hraje: nejdřív plánujete, potom necháte plynout čas. Projdete si, co znamenají údaje na obrazovce, k čemu slouží jednotlivá tlačítka a jak se ovládá kamera. Pak sami prodloužíte silnici, založíte novou obytnou čtvrť a zajistíte v ní bydlení, elektřinu a vodu.",
+      "description": "Seznámíte se s tím, o co jako starosta usilujete a jak se hraje: nejdřív plánujete, potom necháte plynout čas. Projdete si, jak se ovládá kamera. Pak sami prodloužíte silnici, založíte novou obytnou čtvrť a zajistíte v ní bydlení, elektřinu a vodu.",
       "step1": {
         "title": "Začněte budovat město jako starosta",
         "role": "V City Genesis vedete město jako jeho starosta. Plánujete stavbu silnic a zařízení, rozhodujete o využití pozemků, o daních a o rozpočtu na veřejné služby. Vaším úkolem je vytvářet podmínky, ve kterých se obyvatelům i firmám dobře žije a daří. Ve čtení pokračujte tlačítkem „Další“.",
@@ -12,165 +12,155 @@
         "epoch_week": "Čas ve hře běží po týdnech. Nejprve nastavte rozpočet a stavební plány, a až budete připraveni, stiskněte „Spustit“. Čas se posune, pokročí stavby i činnost obyvatel a firem, a podle výsledků pak promyslíte další plány. Dokud „Spustit“ nestisknete, datum stojí, takže si můžete dát na čas."
       },
       "step2": {
-        "title": "Sledujte město z kokpitu",
-        "tools": "Kokpit v dolní části obrazovky slouží k tomu, abyste měli přehled o stavu města a mohli se rozhodnout, co dál. V „Zobrazení“ najdete barevně odlišená místa, kde něco chybí nebo kde jsou problémy. „Mapa“ ukazuje polohu míst v celém městě a pomůže vám zorientovat se, i když se město rozroste.",
-        "tracking": "„Seznam občanů“ slouží k vyhledání obyvatel podle jména a k pozdějšímu návratu k těm, jejichž život nebo dojíždění chcete sledovat. Když občana v jeho detailu přidáte ke sledování, otevřete odsud jeho údaje. Použijte ho, když chcete poznat životy jednotlivých lidí, které z čísel za celé město nevyčtete.",
-        "bulldozer": "„Buldozer“ slouží k odstranění prázdných parcel a ke zrušení plánovaných budov a silnic. Stiskněte tlačítko, klikněte na cíl ve 3D zobrazení a po dokončení režim dalším stisknutím tlačítka vypněte. Dokončenou budovu nebo silnici odstraníte tak, že otevřete její detail a zvolíte zbourání.",
-        "services": "Ukazatele s bleskem, kapkou a lodí ukazují, kolik rezervy zbývá v kapacitě elektřiny, vody a zahraničního obchodu. Čím víc se plní, tím víc roste poptávka nebo objem obchodu a tím menší je rezerva. Kliknutím zobrazíte veřejná zařízení a terminály pro dovoz a vývoz. Než město rozšíříte, ověřte si, zda není třeba přidat další zařízení.",
-        "score": "„Skóre“ souhrnně vyjadřuje, jak spokojení jsou obyvatelé se životem ve vašem městě. Čím vyšší, tím lépe se ve městě žije. Ke zlepšení vede bydlení, práce, zdravotní péče a příjemné prostředí. Když skóre klesne, zjistěte, co obyvatele trápí.",
-        "budget": "„Rozpočet“ ukazuje očekávané výdaje v příštím měsíci vzhledem k příjmům za minulý měsíc. Když ručička ukazuje doprava, výdaje převyšují příjmy. Když naopak ukazuje doleva, peníze vám zbývají. Před posunutím času ho zkontrolujte.",
-        "budget_week": "„Rozpočet“ ukazuje očekávané výdaje v příštím týdnu vzhledem k příjmům za minulý týden. Když ručička ukazuje doprava, výdaje převyšují příjmy. Když naopak ukazuje doleva, peníze vám zbývají. Před posunutím času ho zkontrolujte.",
-        "budgetChanges": "Více staveb silnic a zařízení, vyšší provoz zařízení nebo rychlejší stavby zvyšují potřebné peníze a ukazatel rozpočtu stoupá. Snížením provozu nebo zpomalením staveb očekávané výdaje snížíte. Když porostou daňové příjmy, ukazatel při stejných výdajích klesne.",
-        "budgetPlanning": "Nízký ukazatel znamená, že máte peníze, které můžete pro město využít. Zvažte investice do chybějících služeb nebo do zařízení, která budete brzy potřebovat.",
-        "date": "Datum ukazuje, kam až čas ve městě pokročil. Podle něj můžete sledovat postup staveb i proměny města během ročních období. Zatímco plánujete, datum stojí; změní se, až čas posunete tlačítkem „Spustit“.",
-        "climate": "Panel s teplotou, srážkami, slunečním svitem a rychlostí větru ukazuje průměrné počasí v tomto měsíci. Tyto podmínky ovlivňují výnosnost zemědělství, větrných a solárních elektráren. Když je úroda nebo výroba elektřiny nízká, podívejte se i na podnebí.",
-        "climate_week": "Panel s teplotou, srážkami, slunečním svitem a rychlostí větru ukazuje průměrné počasí v tomto týdnu. Tyto podmínky ovlivňují výnosnost zemědělství, větrných a solárních elektráren. Když je úroda nebo výroba elektřiny nízká, podívejte se i na podnebí.",
-        "climateEffects": "Při slabém slunci klesá výkon solárních elektráren, při slabém větru výkon větrných. Zemědělství ovlivňuje i teplota a množství srážek. Po kliknutí na panel podnebí uvidíte, jak podmínky tohoto měsíce ovlivňují výrobní efektivitu jednotlivých zařízení. Při plánování zařízení počítejte s tím, že se dodávky během roku mění.",
-        "climateEffects_week": "Při slabém slunci klesá výkon solárních elektráren, při slabém větru výkon větrných. Zemědělství ovlivňuje i teplota a množství srážek. Po kliknutí na panel podnebí uvidíte, jak podmínky tohoto týdne ovlivňují výrobní efektivitu jednotlivých zařízení. Při plánování zařízení počítejte s tím, že se dodávky během roku mění.",
-        "notifications": "Číslo u „Oznámení“ udává počet varování a upozornění, která byste si teď měli prohlédnout. Červené číslo a blikání znamenají, že je narušen chod města a problém je třeba brzy řešit. Žluté číslo označuje upozornění, například na přípravu na růst nebo na problémy, jejichž zlepšení trvá déle. Nejprve tlačítko stiskněte a obsah si přečtěte.",
-        "notificationActions": "Pokud se oznámení týká konkrétního zařízení nebo čtvrti, kliknutím na řádek si je prohlédnete podrobněji. Řešte příčinu: připojte chybějící elektrické vedení, zajistěte dodávky zařízení, kterému chybějí suroviny, a podobně. Oznámení o trvajících problémech zmizí, jakmile se odstraní jejich příčina. Po zásahu zkontrolujte výsledky v dalším měsíci.",
-        "epochClock": "Odpočet ukazuje zbývající čas, než další kolo začne automaticky. Tento čas je jen vodítko a kdykoli můžete odpočet kliknutím zastavit. Během tutoriálu je odpočet zastavený."
-      },
-      "step3": {
-        "title": "Přepněte zobrazení a hledejte problémy",
-        "description": "Nedostatek elektřiny nebo dopravní zácpy podle vzhledu města snadno nepoznáte. Pomocí „Zobrazení“ v kokpitu můžete vybrat, co chcete zkoumat – budovy, silnice, parcely, čtvrti a další – obarvit je na mapě podle potřebných údajů nebo skrýt nepotřebné objekty. Použijte ho, když hledáte přetížené silnice nebo problémové budovy."
-      },
-      "step4": {
-        "title": "Poznejte nástroje pro budování města",
-        "grading": "Projdeme tlačítka na levé straně shora dolů. „Zemní práce“ slouží k srovnání svahů, na kterých se špatně staví, nebo k zavezení moře a získání nové využitelné půdy. Když chcete víc bydlení nebo pracovišť, ale chybí vám pozemky, získáte tak prostor pro rozvoj.",
-        "road": "„Silnice, železnice a infrastruktura“ vytváří cesty, po kterých se pohybují lidé, zboží, elektřina a voda. Silnicemi propojíte bydlení s pracovišti, železnicí vzdálená místa a elektrickým vedením a vodovodem zařízení mezi sebou. Tyto sítě umožňují cestování obyvatel, obchod firem i dodávky elektřiny a vody.",
-        "land": "„Parcely“ připravují pozemky pro budovy. Samotná volná půda ještě není stavební pozemek. Více domů i velká zařízení potřebují pozemky odpovídající velikosti.",
-        "landDevelopment": "Na připravených parcelách může stavět město a mohou na nich vyrůstat i soukromé domy a firmy. Soukromé budovy vznikají podle poptávky a stavebních regulací čtvrti. Když chcete víc bydlení nebo pracovních míst, ověřte si, že je k dispozici dost volných parcel.",
-        "district": "„Čtvrti“ slouží ke správě částí města jako celků. Pro jednotlivá místa můžete určit odlišné zaměření, třeba obytnou oblast nebo oblast se soustředěnými továrnami. V každé čtvrti lze omezit druhy povolených budov, a určit tak vhodný směr výstavby pro celou oblast.",
-        "districtRules": "V detailu čtvrti určíte, jaké druhy budov se v ní smějí stavět. Využijte to podle toho, jaké město chcete vybudovat – třeba aby se do obytné oblasti nedostaly továrny. Můžete také porovnávat počet obyvatel a životní podmínky v jednotlivých čtvrtích a zjistit, kde je potřeba pomoc.",
-        "construction": "„Stavba“ slouží k plánování budov, které město potřebuje. Můžete stavět bydlení, pracoviště, nemocnice, školy nebo elektrárny. Použijte ji k zajištění bydlení a pracovních míst nebo k doplnění chybějících služeb, jako je zdravotnictví, školství či elektřina.",
-        "transport": "„Veřejná doprava“ pomáhá obyvatelům cestovat autobusem nebo vlakem. Určíte linky a zastávky a nastavíte jízdné a interval. Propojením bydlení s pracovišti a školami ulehčíte lidem dojíždění.",
-        "propPlacement": "„Umístění dekorativních objektů“ slouží k doplnění stromů, skal a dalších prvků, které dotvářejí vzhled města. Použijte ho, když chcete ulice ozelenit nebo ozdobit terén.",
-        "cityDevelopment": "„Automatický rozvoj města“ naplánuje silnice a parcely na velké ploše najednou. Vybarvěte na mapě oblast, kterou chcete rozvíjet, zvolte typ uliční sítě a silnice i parcely se připraví naráz. Hodí se, když zakládáte novou obytnou oblast nebo městskou zástavbu na zelené louce.",
-        "constructionProjects": "V okně „Stavební projekty“ najdete přehled plánovaných a probíhajících staveb. Podle postupu a nákladů se rozhodněte, které stavby posunout dál.",
-        "regulation": "„Regulace“ určují pravidla pro život a práci ve městě: omezení rychlosti, pracovní dobu, přijímání přistěhovalců, sociální zabezpečení a další. Upravujte je podle situace a podle toho, zda dáváte přednost bezpečnosti, volnému času obyvatel, nebo růstu města.",
-        "stat": "„Statistiky“ slouží k vyhodnocení výsledků vaší správy. V grafech uvidíte vývoj počtu obyvatel, příjmů, dojíždění, spokojenosti obyvatel, velikosti ekonomiky i cen. Po změně politik nebo zařízení zkontrolujte, zda se život zlepšuje a co ještě chybí. Tím jsme prošli všechna tlačítka na levé straně."
-      },
-      "step5": {
-        "title": "Proveďte plány a zkontrolujte výsledky",
-        "flow": "Až zhodnotíte stav města a promyslíte potřebné stavby a rozdělení rozpočtu, posuňte čas tlačítkem „Spustit“ v kokpitu. Stavby pokročí, obyvatelé pracují, firmy vyrábějí a mění se městské finance i skóre. Než se účinek plánů projeví, může to trvat i několik měsíců.",
-        "execute": "Po posunutí času si prohlédněte výsledky a oznámení. Problémy řešte v dalších plánech a pak čas znovu posuňte. Město roste opakováním kroků „naplánovat – posunout čas – zkontrolovat výsledky“. Teď „Spustit“ mačkat nemusíte. Stiskněte „Další“ a přejděte k ovládání kamery."
-      },
-      "step6": {
         "title": "Pohybujte kamerou",
         "description": "Kameru ovládáte takto: tažením levým tlačítkem posunete pohled, tažením pravým tlačítkem ho otočíte, klávesami W/A/S/D (nebo šipkami) se pohybujete, Q/E otáčí, R/F mění výšku a kolečkem myši přibližujete. Klidně si to vyzkoušejte a pak stiskněte „Další“."
       },
-      "step7": {
+      "step3": {
         "title": "Režim letu a filmový režim",
         "description": "Kamera má dva zvláštní režimy. „Režim letu“ zapnete klávesami Shift+F: W/A/S/D vás posouvá ve směru pohledu, myší se rozhlížíte a R/F stoupáte či klesáte. Opustíte ho klávesou Esc. „Filmový režim“ spustíte tlačítkem v levém horním rohu obrazovky a můžete v něm kroužit kolem města. Myší se rozhlížíte, Shift přepíná mezi kroužením a přesunem, mezerník pozastaví, Backspace přehrává pozpátku a Esc režim ukončí. V obou režimech jsou panely na obrazovce skryté a po stisknutí Esc se vrátí. Až si je vyzkoušíte, oba režimy ukončete a stiskněte „Další“."
       },
-      "step8": {
+      "step4": {
         "title": "Prohlédněte si hranici města",
         "description": "Kamera je na východním okraji města. Stavět můžete v obdélníku s podrobně vykresleným terénem. Ani kamera se za jeho hranice nedostane. Stiskněte „$t(tutorial.nextButton)“ a pusťte se do stavby obytné čtvrti."
       },
-      "step9": {
+      "step5": {
         "title": "Nechte město růst samo",
         "run": "Nejprve posuňte čas. Stiskněte v kokpitu jednou „Spustit“.",
         "proposal": "Když docházejí volné parcely, navrhne město na konci kola rozšíření silniční sítě. Na mapě jsou čáry nové silnice a čtverce parcely, které vzniknou po dokončení silnic. Zkontrolujte odhadované náklady a stisknutím „OK“ návrh schvalte.",
         "explain": "Schválené silnice získají stav „Plánovaná výstavba“. Po dokončení podél nich vzniknou parcely a obyvatelé a firmy začnou stavět budovy. Na návrh čekat nemusíte: můžete také vybarvit oblast pomocí „Automatický rozvoj města“ na panelu ikon a město rozšířit. Teď postavíte silnici vlastníma rukama. Stiskněte „Další“."
       },
-      "step10": {
+      "step6": {
         "title": "Prodlužte silnici",
         "description": "Teď postavíte obytnou oblast pro nové obyvatele. Bydlení ani pracoviště nejsou k ničemu, pokud je nespojují silnice: lidé se nedostanou tam a zpět a zboží nedorazí. Nejprve prodlužte hlavní ulici, která vede městem z východu na západ, dál na západ, aby vznikla cesta do nové čtvrti. Stiskněte na panelu ikon „Silnice, železnice a infrastruktura“ a otevřete stavební panel.",
         "confirm": "Pozemky podél silnice se po jejím dokončení rozdělí na parcely. Velikost parcel můžete ve stavebním panelu v části „Parcely podél silnice vytvořené po dokončení“ zvolit zvlášť pro levou a pravou stranu silnice. Rozhodněte se podle toho, jaké budovy chcete přilákat: pro bydlení se hodí menší parcely, pro továrny a farmy větší. Tato silnice povede do obytné oblasti, takže nastavení ponechte. Silnici uložte tlačítkem „Potvrdit“ ve stavebním panelu a pak stiskněte „Další“."
       },
-      "step11": {
+      "step7": {
         "title": "Dokončete silnici",
         "description": "Silnice je zatím ve stavu „Plánovaná výstavba“. Pouze naplánovanou silnici nelze používat – lidé a auta po ní mohou jezdit až po dokončení prací. Stiskněte v kokpitu 2–3krát „Spustit“, posuňte tak čas a počkejte na dokončení. Během stavby se každý měsíc platí stavební náklady.",
         "description_week": "Silnice je zatím ve stavu „Plánovaná výstavba“. Pouze naplánovanou silnici nelze používat – lidé a auta po ní mohou jezdit až po dokončení prací. Stiskněte v kokpitu 2–3krát „Spustit“, posuňte tak čas a počkejte na dokončení. Během stavby se každý týden platí stavební náklady."
       },
-      "step12": {
+      "step8": {
         "title": "Parcely jsou vytvořeny",
         "description": "Silnice je hotová a podél ní vznikly parcely. Budovy mohou stát jen na parcelách, a protože parcela sousedí se silnicí, mohou se k ní dostat lidé i zboží. Chcete-li přidat parcely podél existující silnice, použijte na panelu ikon „Parcely“."
       },
-      "step13": {
+      "step9": {
         "title": "Vytvořte čtvrť",
         "description": "Než začnete stavět, rozhodněte, čím se má tato ulice stát. Bez jasného zaměření by mohla hned vedle domů vyrůst továrna. Zaměření jednotlivých míst se určuje po „čtvrtích“. Čtvrti se přiřazují po silnicích a parcela patří do čtvrti silnice, ke které přiléhá. Stiskněte na panelu ikon „Čtvrti“ a otevřete okno Úprava čtvrtí: uvidíte, že celé město teď tvoří jedinou čtvrť.",
         "create": "Jako způsob výběru zvolte „Strana ulice“. Přepněte nástroj na „Vytvořit novou čtvrť“, podržte klávesu Ctrl a táhněte po prodloužené silnici. Obě strany silnice, po které táhnete, se i s přiléhajícími parcelami stanou novou čtvrtí."
       },
-      "step14": {
+      "step10": {
         "title": "Čtvrť je vytvořena",
         "description": "Novou ulici se podařilo oddělit od centra města jako samostatnou čtvrť. V každé čtvrti můžete souhrnně sledovat počet obyvatel a ceny a určovat, jaké budovy se v ní smějí stavět, takže se každé místo může rozvíjet tak, jak mu to sluší. Až si to prohlédnete, zavřete okno Úprava čtvrtí."
       },
-      "step15": {
+      "step11": {
         "title": "Otevřete detail čtvrti",
         "description": "Nastavte novou čtvrť jako obytnou. Ikonou vlevo dole na obrazovce zobrazte čtvrti, klikněte na popisek nově vytvořené čtvrti a otevřete její detail."
       },
-      "step16": {
+      "step12": {
         "title": "Určete ji jako obytnou",
         "description": "Ve stavebních regulacích v dolní části panelu vyberete, jaké budovy se mohou na parcelách této čtvrti stavět. Tady chceme klidné místo k bydlení, proto kliknutím zakažte všechny budovy kromě „Bytový dům“ a „Rodinný dům“."
       },
-      "step17": {
+      "step13": {
         "title": "Prohlédněte si parcelu",
         "description": "Regulace určené ve čtvrti platí pro všechny její parcely. Klikněte na parcelu se žlutou značkou a otevřete její detail."
       },
-      "step18": {
+      "step14": {
         "title": "Regulace se uplatnila",
         "description": "V dolní části panelu parcely vidíte, že se uplatnila regulace čtvrti povolující jen „Bytový dům“ a „Rodinný dům“. Na této ulici se teď mohou stavět jen obytné domy. Parcely nemusíte nastavovat jednu po druhé – stačí určit zaměření čtvrti a celá ulice se jím bude řídit."
       },
-      "step19": {
+      "step15": {
         "title": "Postavte bydlení",
         "description": "Konečně zajistíte bydlení. Obytné domy obvykle staví soukromý sektor automaticky, pokud tu chtějí lidé bydlet, ale obecní byty postavené městem nedostatek bydlení rychle vyřeší. Postavte tu obecní bytový dům. Stiskněte na panelu ikon „Stavba“.",
         "select": "V kategorii „Bydlení“ vyberte „Bytový dům“, klikněte na libovolnou parcelu v nové čtvrti jako místo stavby a stiskněte „Potvrdit“."
       },
-      "step20": {
+      "step16": {
         "title": "Dokončete bydlení",
         "description": "Stejně jako u silnic se v budově nedá bydlet jen proto, že je naplánovaná. Bytový dům se staví déle než půl roku. Posuňte čas tlačítkem „Spustit“ a počkejte na dokončení."
       },
-      "step21": {
+      "step17": {
         "title": "Ověřte, zda dorazila elektřina",
         "description": "Bez elektřiny a vody se ani v novém bytě žít nedá. Toto město zatím nemá elektrárnu ani vodovod. Klikněte na bytový dům se žlutou značkou, kde bydlí místní obyvatelé, a otevřete jeho detail. Na kartě „Budova“ vyberte jednoho z nájemců a otevřete jeho kartu „Nabídka, poptávka a obchod“: uvidíte, že položka „Získáno“ u elektřiny je 0."
       },
-      "step22": {
+      "step18": {
         "title": "Postavte solární elektrárnu",
         "description": "Aby mohla elektřina dorazit, potřebujete nejprve elektrárnu, která ji vyrobí. Postavte na parcele se žlutou značkou budovu „Solární elektrárna“. Normálně by stavba nějakou dobu trvala, ale protože jde o tutoriál, doba výstavby se přeskočí."
       },
-      "step23": {
+      "step19": {
         "title": "Postavte rozvodnu",
         "description": "Vysokonapěťovou elektřinu z elektrárny nemohou domácnosti použít přímo. Rozvodna ji převádí na elektřinu pro domácnosti a rozvádí ji do okolních budov napojených silnicí. Postavte budovu „Rozvodna“ na parcele se žlutou značkou poblíž bytového domu."
       },
-      "step24": {
+      "step20": {
         "title": "Propojte je elektrickým vedením",
         "description": "I když jsou elektrárna a rozvodna od sebe daleko, propojí je cesta, po které elektřina poteče. Otevřete na panelu ikon „Silnice, železnice a infrastruktura“, v části „Elektřina“ zvolte „Elektrické vedení“ a veďte ho od přípojného bodu solární elektrárny k přípojnému bodu rozvodny. Pokud body spojíte rovnou čarou, stačí jedno vedení."
       },
-      "step25": {
+      "step21": {
         "title": "Ověřte dodávku elektřiny",
         "description": "Po propojení ověřte, že elektřina opravdu teče. Posuňte čas tlačítkem „Spustit“, klikněte na rozvodnu, otevřete její detail a na kartě „Nabídka, poptávka a obchod“ zkontrolujte, že „Přijaté množství“ vysokonapěťové elektřiny není 0. Než se elektrárna rozběhne a elektřina dorazí, může to trvat několik měsíců."
       },
-      "step26": {
+      "step22": {
         "title": "Elektřina dorazila do domácností",
         "description": "V detailu bytového domu otevřete stejně jako na začátku kartu „Nabídka, poptávka a obchod“ některého nájemce a zkontrolujte, že položka „Získáno“ u elektřiny už není 0. Než elektřina dorazí do domácností, může být potřeba posunout čas ještě o měsíc či dva. Elektrárna elektřinu vyrobí, vedení ji přenese a rozvodna ji rozvede – teprve když jsou propojeny všechny tři, dorazí elektřina do domácností."
       },
-      "step27": {
+      "step23": {
         "title": "Najděte vodní zdroj",
         "description": "Teď přijde na řadu voda. Voda z vodovodu se čerpá z podzemí a posílá do města. Nejprve zjistěte, kde se dá voda čerpat. Stiskněte v kokpitu „Zobrazení“ a otevřete panel zobrazení.",
         "show": "Na svislých kartách vyberte „Přírodní zdroje“ a přepněte na „Zobrazit“. Vodní zdroje jsou na mapě vyznačeny světle modře. Klikněte na vodní zdroj se žlutou značkou a otevřete jeho detail."
       },
-      "step28": {
+      "step24": {
         "title": "Postavte čerpadlo podzemní vody",
         "description": "Čerpadlo podzemní vody čerpá vodu z podzemí, a proto musí stát tam, kde je vodní zdroj. K provozu potřebuje také elektřinu a pracovníky – proto jsme nejdřív zavedli elektřinu. Postavte „Čerpadlo podzemní vody“ na parcele se žlutou značkou nad vodním zdrojem. Protože jde o tutoriál, doba výstavby se přeskočí."
       },
-      "step29": {
+      "step25": {
         "title": "Postavte vodárenskou čerpací stanici",
         "description": "Načerpanou vodu nelze domácnostem rozvádět přímo. Podobně jako rozvodna rozvádí elektřinu, vodárenská čerpací stanice rozvádí vodu do okolních budov napojených silnicí. Postavte budovu „Vodárenská čerpací stanice“ na parcele se žlutou značkou poblíž bytového domu."
       },
-      "step30": {
+      "step26": {
         "title": "Propojte je přivaděčem",
         "description": "K dopravě vody z čerpadla podzemní vody do čerpací stanice potřebujete potrubí. Otevřete na panelu ikon „Silnice, železnice a infrastruktura“, v části „Voda“ zvolte „Vodovodní přivaděč“ a veďte ho od přípojného bodu čerpadla podzemní vody k přípojnému bodu čerpací stanice. Aby nekolidoval se silnicemi a elektrickým vedením, veďte ho velkým obloukem po východní straně."
       },
-      "step31": {
+      "step27": {
         "title": "Ověřte dodávku vody",
         "description": "Posuňte čas tlačítkem „Spustit“, klikněte na vodárenskou čerpací stanici, otevřete její detail a na kartě „Nabídka, poptávka a obchod“ zkontrolujte, že „Přijaté množství“ tlakové vody není 0. Než se u čerpadla podzemní vody sejdou pracovníci a voda dorazí, může to trvat několik měsíců."
       },
-      "step32": {
+      "step28": {
         "title": "Základy budování města jsou hotové",
         "description": "Voda dorazila do vodárenské čerpací stanice, takže ji teď mohou používat i okolní domácnosti. Postavit silnice, připravit parcely, určit zaměření čtvrtí, postavit bydlení a zavést elektřinu a vodu – to je základní postup při budování města. Stiskněte „Další“ a dokončete tutoriál Základní ovládání."
       }
+    },
+    "hudGuide": {
+      "tools": "Kokpit v dolní části obrazovky slouží k tomu, abyste měli přehled o stavu města a mohli se rozhodnout, co dál. V „Zobrazení“ najdete barevně odlišená místa, kde něco chybí nebo kde jsou problémy. „Mapa“ ukazuje polohu míst v celém městě a pomůže vám zorientovat se, i když se město rozroste.",
+      "tracking": "„Seznam občanů“ slouží k vyhledání obyvatel podle jména a k pozdějšímu návratu k těm, jejichž život nebo dojíždění chcete sledovat. Když občana v jeho detailu přidáte ke sledování, otevřete odsud jeho údaje. Použijte ho, když chcete poznat životy jednotlivých lidí, které z čísel za celé město nevyčtete.",
+      "bulldozer": "„Buldozer“ slouží k odstranění prázdných parcel a ke zrušení plánovaných budov a silnic. Stiskněte tlačítko, klikněte na cíl ve 3D zobrazení a po dokončení režim dalším stisknutím tlačítka vypněte. Dokončenou budovu nebo silnici odstraníte tak, že otevřete její detail a zvolíte zbourání.",
+      "services": "Ukazatele s bleskem, kapkou a lodí ukazují, kolik rezervy zbývá v kapacitě elektřiny, vody a zahraničního obchodu. Čím víc se plní, tím víc roste poptávka nebo objem obchodu a tím menší je rezerva. Kliknutím zobrazíte veřejná zařízení a terminály pro dovoz a vývoz. Než město rozšíříte, ověřte si, zda není třeba přidat další zařízení.",
+      "score": "„Skóre“ souhrnně vyjadřuje, jak spokojení jsou obyvatelé se životem ve vašem městě. Čím vyšší, tím lépe se ve městě žije. Ke zlepšení vede bydlení, práce, zdravotní péče a příjemné prostředí. Když skóre klesne, zjistěte, co obyvatele trápí.",
+      "budget": "„Rozpočet“ ukazuje očekávané výdaje v příštím měsíci vzhledem k příjmům za minulý měsíc. Když ručička ukazuje doprava, výdaje převyšují příjmy. Když naopak ukazuje doleva, peníze vám zbývají. Před posunutím času ho zkontrolujte.",
+      "budget_week": "„Rozpočet“ ukazuje očekávané výdaje v příštím týdnu vzhledem k příjmům za minulý týden. Když ručička ukazuje doprava, výdaje převyšují příjmy. Když naopak ukazuje doleva, peníze vám zbývají. Před posunutím času ho zkontrolujte.",
+      "budgetChanges": "Více staveb silnic a zařízení, vyšší provoz zařízení nebo rychlejší stavby zvyšují potřebné peníze a ukazatel rozpočtu stoupá. Snížením provozu nebo zpomalením staveb očekávané výdaje snížíte. Když porostou daňové příjmy, ukazatel při stejných výdajích klesne.",
+      "budgetPlanning": "Nízký ukazatel znamená, že máte peníze, které můžete pro město využít. Zvažte investice do chybějících služeb nebo do zařízení, která budete brzy potřebovat.",
+      "date": "Datum ukazuje, kam až čas ve městě pokročil. Podle něj můžete sledovat postup staveb i proměny města během ročních období. Zatímco plánujete, datum stojí; změní se, až čas posunete tlačítkem „Spustit“.",
+      "climate": "Panel s teplotou, srážkami, slunečním svitem a rychlostí větru ukazuje průměrné počasí v tomto měsíci. Tyto podmínky ovlivňují výnosnost zemědělství, větrných a solárních elektráren. Když je úroda nebo výroba elektřiny nízká, podívejte se i na podnebí.",
+      "climate_week": "Panel s teplotou, srážkami, slunečním svitem a rychlostí větru ukazuje průměrné počasí v tomto týdnu. Tyto podmínky ovlivňují výnosnost zemědělství, větrných a solárních elektráren. Když je úroda nebo výroba elektřiny nízká, podívejte se i na podnebí.",
+      "climateEffects": "Při slabém slunci klesá výkon solárních elektráren, při slabém větru výkon větrných. Zemědělství ovlivňuje i teplota a množství srážek. Po kliknutí na panel podnebí uvidíte, jak podmínky tohoto měsíce ovlivňují výrobní efektivitu jednotlivých zařízení. Při plánování zařízení počítejte s tím, že se dodávky během roku mění.",
+      "climateEffects_week": "Při slabém slunci klesá výkon solárních elektráren, při slabém větru výkon větrných. Zemědělství ovlivňuje i teplota a množství srážek. Po kliknutí na panel podnebí uvidíte, jak podmínky tohoto týdne ovlivňují výrobní efektivitu jednotlivých zařízení. Při plánování zařízení počítejte s tím, že se dodávky během roku mění.",
+      "notifications": "Číslo u „Oznámení“ udává počet varování a upozornění, která byste si teď měli prohlédnout. Červené číslo a blikání znamenají, že je narušen chod města a problém je třeba brzy řešit. Žluté číslo označuje upozornění, například na přípravu na růst nebo na problémy, jejichž zlepšení trvá déle. Nejprve tlačítko stiskněte a obsah si přečtěte.",
+      "notificationActions": "Pokud se oznámení týká konkrétního zařízení nebo čtvrti, kliknutím na řádek si je prohlédnete podrobněji. Řešte příčinu: připojte chybějící elektrické vedení, zajistěte dodávky zařízení, kterému chybějí suroviny, a podobně. Oznámení o trvajících problémech zmizí, jakmile se odstraní jejich příčina. Po zásahu zkontrolujte výsledky v dalším měsíci.",
+      "epochClock": "Odpočet ukazuje zbývající čas, než další kolo začne automaticky. Tento čas je jen vodítko a kdykoli můžete odpočet kliknutím zastavit. Během tohoto vysvětlení je odpočet zastavený.",
+      "display": "Nedostatek elektřiny nebo dopravní zácpy podle vzhledu města snadno nepoznáte. Pomocí „Zobrazení“ v kokpitu můžete vybrat, co chcete zkoumat – budovy, silnice, parcely, čtvrti a další – obarvit je na mapě podle potřebných údajů nebo skrýt nepotřebné objekty. Použijte ho, když hledáte přetížené silnice nebo problémové budovy.",
+      "grading": "Projdeme tlačítka na levé straně shora dolů. „Zemní práce“ slouží k srovnání svahů, na kterých se špatně staví, nebo k zavezení moře a získání nové využitelné půdy. Když chcete víc bydlení nebo pracovišť, ale chybí vám pozemky, získáte tak prostor pro rozvoj.",
+      "road": "„Silnice, železnice a infrastruktura“ vytváří cesty, po kterých se pohybují lidé, zboží, elektřina a voda. Silnicemi propojíte bydlení s pracovišti, železnicí vzdálená místa a elektrickým vedením a vodovodem zařízení mezi sebou. Tyto sítě umožňují cestování obyvatel, obchod firem i dodávky elektřiny a vody.",
+      "land": "„Parcely“ připravují pozemky pro budovy. Samotná volná půda ještě není stavební pozemek. Více domů i velká zařízení potřebují pozemky odpovídající velikosti.",
+      "landDevelopment": "Na připravených parcelách může stavět město a mohou na nich vyrůstat i soukromé domy a firmy. Soukromé budovy vznikají podle poptávky a stavebních regulací čtvrti. Když chcete víc bydlení nebo pracovních míst, ověřte si, že je k dispozici dost volných parcel.",
+      "district": "„Čtvrti“ slouží ke správě částí města jako celků. Pro jednotlivá místa můžete určit odlišné zaměření, třeba obytnou oblast nebo oblast se soustředěnými továrnami. V každé čtvrti lze omezit druhy povolených budov, a určit tak vhodný směr výstavby pro celou oblast.",
+      "districtRules": "V detailu čtvrti určíte, jaké druhy budov se v ní smějí stavět. Využijte to podle toho, jaké město chcete vybudovat – třeba aby se do obytné oblasti nedostaly továrny. Můžete také porovnávat počet obyvatel a životní podmínky v jednotlivých čtvrtích a zjistit, kde je potřeba pomoc.",
+      "construction": "„Stavba“ slouží k plánování budov, které město potřebuje. Můžete stavět bydlení, pracoviště, nemocnice, školy nebo elektrárny. Použijte ji k zajištění bydlení a pracovních míst nebo k doplnění chybějících služeb, jako je zdravotnictví, školství či elektřina.",
+      "transport": "„Veřejná doprava“ pomáhá obyvatelům cestovat autobusem nebo vlakem. Určíte linky a zastávky a nastavíte jízdné a interval. Propojením bydlení s pracovišti a školami ulehčíte lidem dojíždění.",
+      "propPlacement": "„Umístění dekorativních objektů“ slouží k doplnění stromů, skal a dalších prvků, které dotvářejí vzhled města. Použijte ho, když chcete ulice ozelenit nebo ozdobit terén.",
+      "cityDevelopment": "„Automatický rozvoj města“ naplánuje silnice a parcely na velké ploše najednou. Vybarvěte na mapě oblast, kterou chcete rozvíjet, zvolte typ uliční sítě a silnice i parcely se připraví naráz. Hodí se, když zakládáte novou obytnou oblast nebo městskou zástavbu na zelené louce.",
+      "constructionProjects": "V okně „Stavební projekty“ najdete přehled plánovaných a probíhajících staveb. Podle postupu a nákladů se rozhodněte, které stavby posunout dál.",
+      "regulation": "„Regulace“ určují pravidla pro život a práci ve městě: omezení rychlosti, pracovní dobu, přijímání přistěhovalců, sociální zabezpečení a další. Upravujte je podle situace a podle toho, zda dáváte přednost bezpečnosti, volnému času obyvatel, nebo růstu města.",
+      "stat": "„Statistiky“ slouží k vyhodnocení výsledků vaší správy. V grafech uvidíte vývoj počtu obyvatel, příjmů, dojíždění, spokojenosti obyvatel, velikosti ekonomiky i cen. Po změně politik nebo zařízení zkontrolujte, zda se život zlepšuje a co ještě chybí. Tím jsme prošli všechna tlačítka na levé straně.",
+      "flow": "Až zhodnotíte stav města a promyslíte potřebné stavby a rozdělení rozpočtu, posuňte čas tlačítkem „Spustit“ v kokpitu. Stavby pokročí, obyvatelé pracují, firmy vyrábějí a mění se městské finance i skóre. Než se účinek plánů projeví, může to trvat i několik měsíců.",
+      "execute": "Po posunutí času si prohlédněte výsledky a oznámení. Problémy řešte v dalších plánech a pak čas znovu posuňte. Město roste opakováním kroků „naplánovat – posunout čas – zkontrolovat výsledky“."
     },
     "scenario4": {
       "title": "Postavte železnici",

@@ -6,6 +6,14 @@ const unrestrictedWindows = new Set([
   "save_load", "save_list", "new_game", "confirm_dialog",
 ]);
 
+/** Elements named by an action without a value, by the same naming as `targetNames` below. */
+export function findGuideTargets(name: string): HTMLElement[] {
+  const named = [...document.querySelectorAll<HTMLElement>(`[data-guide="${CSS.escape(name)}"]`)];
+  if (named.length > 0 || !name.startsWith("hud.")) return named;
+  const button = document.querySelector<HTMLElement>(`button#${CSS.escape(name.slice(4))}`);
+  return button ? [button] : [];
+}
+
 /** Apply the same policy to each WebView. Do not override React disabled state; on release, restore only inert set by this code. */
 export function installUiGuide(ui: Phase["ui"], windowType: string): () => void {
   if (unrestrictedWindows.has(windowType)) return () => {};

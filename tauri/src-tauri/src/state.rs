@@ -70,6 +70,7 @@ pub struct AppState {
     pub tutorial_id: Option<String>,
     /// 新しい都市の表示後に開く試験版の案内の内容。development_notice の `params.extra` に渡す。
     pub intro_dialog: Option<Value>,
+    pub hud_guide: crate::hud_guide::Phase,
     /// Whether parameter setup opened in in-game editing mode. false
     /// (default): initial setup for a new free-mode game; show HUD on
     /// completion. true: reopened from Taskbar during scenario authoring; only close
@@ -154,6 +155,7 @@ impl SharedState {
             loading_started: false,
             tutorial_id: None,
             intro_dialog: None,
+            hud_guide: Default::default(),
             parameter_setup_edit_mode: false,
             notification_queue: VecDeque::new(),
             notification_showing: false,

@@ -12,6 +12,7 @@ mod backend_health;
 mod process;
 mod client_stats;
 mod webview_recovery;
+mod hud_guide;
 #[cfg(feature = "steam")]
 mod steam;
 
@@ -1330,6 +1331,7 @@ fn begin_initial_loading(app: &tauri::AppHandle, state: &SharedState, needs_setu
         emit_session_state_locked(app, &guard, None, &session, &Value::Null, connected);
         guard.loading_id
     };
+    hud_guide::close(app, state);
     opening::hide_for_city(app, state);
     window::set_hud_visible(app, false);
     if let Some(hintbar) = app.get_webview_window("hintbar") { let _ = hintbar.hide(); }
@@ -1387,12 +1389,22 @@ fn show_game_controls(app: &tauri::AppHandle, state: &SharedState) {
     let _ = app.emit("initial-loading:finished", ());
     window::set_hud_visible(app, true);
     show_hintbar_if_enabled(app, state);
-    let tutorial_id = state.lock().tutorial_id.clone();
-    if let Some(tid) = tutorial_id {
+    let (tutorial_id, intro_dialog) = {
+        let mut guard = state.lock();
+        (guard.tutorial_id.clone(), guard.intro_dialog.take())
+    };
+    hud_guide::arm(app, state);
+    // Show the tutorial window before the guide so the overlay covers it, but send tutorial:show after the guide
+    // state so the tutorial waits for the guide before opening its introduction.
+    if tutorial_id.is_some() {
         if let Some(tutorial) = app.get_webview_window("tutorial") { let _ = window::show_window(&tutorial); }
+    }
+    if intro_dialog.is_none() {
+        hud_guide::start_if_due(app, state);
+    }
+    if let Some(tid) = tutorial_id {
         let _ = app.emit("tutorial:show", tid);
     }
-    let intro_dialog = state.lock().intro_dialog.take();
     if let Some(extra) = intro_dialog {
         let payload = messages::OpenWindowPayload {
             window_type: "development_notice".into(),
@@ -1508,6 +1520,7 @@ fn return_to_topmenu(app: &tauri::AppHandle, state: &SharedState) -> u64 {
         emit_session_state_locked(app, &guard, None, &session, &Value::Null, connected);
         guard.loading_id
     };
+    hud_guide::close(app, state);
     window::cancel_epoch_presentation(app, state);
     window::close_all_popup_windows(app, state);
     let _ = window::dismiss_notification(app, state);
@@ -2039,6 +2052,8 @@ pub fn run() {
             )
             .expect("failed to create notification window");
 
+            hud_guide::create(app.handle(), &setup_state).expect("failed to create HUD guide window");
+
             opening::windows_ready(app.handle(), &setup_state, first_launch, ui_only)?;
             // Start the core and graphics, then begin verification and session monitoring once the
             // core is ready. This thread subsequently monitors child processes until the app exits.
@@ -2077,7 +2092,8 @@ pub fn run() {
                             | window::LABEL_SYSTEM_TRAY
                             | window::LABEL_DISPLAY_TRAY
                             | window::LABEL_CITIZEN_VOICE
-                            | window::LABEL_EPOCH_RESULT_CARD => {
+                            | window::LABEL_EPOCH_RESULT_CARD
+                            | hud_guide::LABEL => {
                                 api.prevent_close();
                                 let app = window.app_handle().clone();
                                 let state = event_state.clone();
@@ -2189,6 +2205,9 @@ pub fn run() {
             close_parameter_setup_window,
             close_tips_window,
             get_initial_loading_ready,
+            hud_guide::hud_guide_active,
+            hud_guide::finish_hud_guide,
+            hud_guide::report_hud_guide_target,
             reset_window_geometries,
             prepare_scenario_terrain_editor,
             load_terrain_editor_data,

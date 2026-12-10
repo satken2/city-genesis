@@ -105,6 +105,7 @@ import { ParameterSetupWindow } from "./components/parameter-setup/ParameterSetu
 import { NotificationWindow } from "./components/notification/NotificationWindow";
 import { TipsWindow } from "./components/tips/TipsWindow";
 import { Hintbar } from "./components/hintbar/Hintbar";
+import { HudGuide } from "./components/hud/HudGuide";
 import { Tutorial } from "./components/tutorial/Tutorial";
 import { TutorialLayer } from "./tutorial/TutorialLayer";
 import { MasterDataProvider } from "./contexts/MasterDataContext";
@@ -124,7 +125,7 @@ function App() {
   const [backendConnected, setConnection] = useState(true);
   const [queryState, setQueryState] = useState<QueryState>({ status: "idle" });
   const [actionState, setActionState] = useState<string>("");
-  const [windowKind, setWindowKind] = useState<"host" | "icon-panel" | "cockpit" | "system-tray" | "display-tray" | "citizen-voice" | "epoch-result-card" | "extra" | "topmenu" | "opening-caption" | "popup" | "notification" | "hintbar" | "parameter-setup" | "tutorial" | "tips">("host");
+  const [windowKind, setWindowKind] = useState<"host" | "icon-panel" | "cockpit" | "system-tray" | "display-tray" | "citizen-voice" | "epoch-result-card" | "extra" | "topmenu" | "opening-caption" | "popup" | "notification" | "hintbar" | "parameter-setup" | "tutorial" | "tips" | "hud-guide">("host");
 
   useEffect(() => {
     let disposed = false;
@@ -164,6 +165,8 @@ function App() {
         setWindowKind("hintbar");
       } else if (label === "tutorial") {
         setWindowKind("tutorial");
+      } else if (label === "hud-guide") {
+        setWindowKind("hud-guide");
       } else if (label === "parameter-setup") {
         setWindowKind("parameter-setup");
       } else if (label === "tips") {
@@ -185,7 +188,7 @@ function App() {
       const contextlessLabels = [
         "main", "icon-panel", "cockpit", "system-tray", "display-tray", "citizen-voice", "epoch-result-card", "topmenu",
         "opening-caption",
-        "notification", "tips", "hintbar", "tutorial", "parameter-setup",
+        "notification", "tips", "hintbar", "tutorial", "parameter-setup", "hud-guide",
       ];
       if (!contextlessLabels.includes(label) && !extraWindow(label)) {
         const initialContext = await invoke<WindowContext>("get_window_context");
@@ -386,6 +389,8 @@ function App() {
         <Hintbar />
       ) : windowKind === "tutorial" ? (
         <Tutorial />
+      ) : windowKind === "hud-guide" ? (
+        <HudGuide apiBaseUrl={apiBaseUrl} />
 
       ) : windowKind === "parameter-setup" ? (
         <ParameterSetupWindow apiBaseUrl={apiBaseUrl} />

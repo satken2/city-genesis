@@ -3,7 +3,7 @@
     "startButton": "Start",
     "controls": {
       "title": "Basic Controls",
-      "description": "Learn your goals as mayor and how to plan before advancing time. After learning what the on-screen information means, what each button does and how to move the camera, you will extend a road to create a new residential area and provide it with homes, electricity and water.",
+      "description": "Learn your goals as mayor and how to plan before advancing time. After learning how to move the camera, you will extend a road to create a new residential area and provide it with homes, electricity and water.",
       "step1": {
         "title": "Build a city as mayor",
         "role": "In City Genesis, you grow a city as its mayor. You plan roads and facilities, decide how land is used, set taxes and allocate money to public services. Your job is to create the conditions that support residents and businesses. Press “Next” to continue.",
@@ -12,165 +12,155 @@
         "epoch_week": "Time advances one week at a time. First set budgets and construction plans, then press “Start” when you are ready. Construction and the activities of residents and businesses advance; review the results before making your next plans. The date stays still until you start, so take your time."
       },
       "step2": {
-        "title": "Read the city from the cockpit",
-        "tools": "The cockpit at the bottom of the screen helps you check the city and decide what to do next. “View” uses colors to help find shortages and problem areas. “Map” shows the whole city at a glance, so you can find places quickly even as it grows.",
-        "tracking": "“Citizen list” lets you find residents by name and keeps residents you want to revisit. Add someone to tracking from their citizen details, then use this button to return to their information and commutes. Use it to look past the citywide numbers at individual lives.",
-        "bulldozer": "“Bulldozer” removes empty parcels and cancels planned buildings and roads. Press the button, then click a target in the 3D view; press it again to leave the mode. To remove a completed building or road, open its details and choose demolition.",
-        "services": "The lightning, water-drop and ship gauges show how much room your electricity, water and trade capacities have to grow. As they fill, demand or trade volume is approaching capacity. Click them to review public facilities and trade hubs, and check whether you need more facilities before expanding the city.",
-        "score": "“Score” summarizes how satisfied residents are with life in your city. Higher is better. Homes, jobs, healthcare and a pleasant living environment raise it. If it falls, look for the difficulties residents are facing.",
-        "budget": "“Budget” shows next month’s expected expenses relative to last month’s income. When the gauge swings to the right, expenses exceed income. Conversely, when it swings to the left, you have money to spare. Check it before advancing time.",
-        "budget_week": "“Budget” shows next week’s expected expenses relative to last week’s income. When the gauge swings to the right, expenses exceed income. Conversely, when it swings to the left, you have money to spare. Check it before advancing time.",
-        "budgetChanges": "More construction, higher facility operation and faster construction increase the money needed and raise the budget gauge. Lower operation or slower construction can reduce expected costs. When tax revenue increases, the gauge goes down even if expenses stay the same.",
-        "budgetPlanning": "A low gauge means you have money available for the city. Consider investing in missing services or facilities you will need soon.",
-        "date": "The date shows how far the city’s time has advanced. Use it to track construction progress and seasonal changes. It stays still while you plan and updates when you advance time with “Start”.",
-        "climate": "The temperature, rainfall, sunlight and wind panel shows this month’s average climate. These conditions affect farming, wind power and solar power. If crops or electricity production are low, check the climate too.",
-        "climate_week": "The temperature, rainfall, sunlight and wind panel shows this week’s average climate. These conditions affect farming, wind power and solar power. If crops or electricity production are low, check the climate too.",
-        "climateEffects": "Weak sunlight reduces solar output, and weak wind reduces wind output. Temperature and rainfall also affect farming. Click the climate panel to see how this month’s conditions affect each facility’s production efficiency. Plan facilities with seasonal changes in supply in mind.",
-        "climateEffects_week": "Weak sunlight reduces solar output, and weak wind reduces wind output. Temperature and rainfall also affect farming. Click the climate panel to see how this week’s conditions affect each facility’s production efficiency. Plan facilities with seasonal changes in supply in mind.",
-        "notifications": "The number on “Notifications” counts warnings and cautions to review. A red number and flashing button mean city functions are being disrupted and need prompt attention. Yellow numbers indicate cautions, such as preparing for growth or problems that take time to improve. Press the button to read them.",
-        "notificationActions": "When a notice identifies a facility or district, click its row to inspect it. Respond to the cause: connect missing power lines or arrange supplies for a facility short of materials. Notices about ongoing problems disappear when their cause is resolved. After taking action, check next month’s results.",
-        "epochClock": "The countdown is the time remaining until the next turn starts automatically. It is just a guide, and you can stop it at any time by clicking it. The countdown is stopped during the tutorial."
-      },
-      "step3": {
-        "title": "Change the view to find problems",
-        "description": "Power shortages and traffic congestion can be hard to spot from the city’s appearance alone. With “View” in the cockpit, you can choose what to inspect—such as buildings, roads, parcels, or districts—color them on the map by the information you need, or hide objects you do not need. Use it when looking for congested roads or problem buildings."
-      },
-      "step4": {
-        "title": "Get to know your city-building tools",
-        "grading": "Let’s go through the buttons on the left from top to bottom. “Earthworks” levels slopes for building or reclaims land from the sea. It creates room for growth when you need more homes or workplaces but have too little usable land.",
-        "road": "“Roads, Rail & Infrastructure” creates routes for people, goods, power and water. Connect homes and workplaces with roads, link distant places with rail, and connect facilities with power lines and pipes. These networks support travel, trade and utility supplies.",
-        "land": "“Land Parcels” prepares sites for buildings. Empty land alone is not a building site. More homes and large facilities both need sites with enough room for them.",
-        "landDevelopment": "Parcels provide space for city construction and for private homes and businesses to develop. Private buildings grow according to demand and district building rules. When you want more homes or jobs, check that enough vacant parcels are available.",
-        "district": "“District” lets you manage parts of the city with different priorities, such as a residential neighborhood or an industrial area. Each district can restrict the types of buildings allowed, so you can decide what kind of place each area becomes.",
-        "districtRules": "District details let you choose which types of buildings are allowed. Use them according to the kind of city you want to grow, such as keeping factories out of a residential neighborhood. You can also compare population and living conditions between districts to decide where support is needed.",
-        "construction": "“Construction” plans buildings the city needs. You can build homes, workplaces, hospitals, schools and power plants. Use it to provide more housing and jobs or fill gaps in healthcare, education, electricity and other services.",
-        "transport": "“Public Transport” helps residents travel by bus or rail. You can set routes and stops, and adjust fares and service intervals. Linking homes with workplaces and schools helps reduce the burden of commuting.",
-        "propPlacement": "“Prop Placement” adds trees, rocks and other scenery. Use it to add greenery to streets or decorate the terrain.",
-        "cityDevelopment": "“Automatic City Development” plans roads and land parcels across a wide area at once. Paint the area you want to develop on the map and choose a street layout to prepare roads and parcels in one go. Use it when opening up a new residential area or town from scratch.",
-        "constructionProjects": "“Construction Projects” gathers planned and ongoing works in one place. Review progress and costs to decide which works to advance.",
-        "regulation": "“Regulations” sets rules for living and working in the city, including speed limits, working hours, immigration and social security. Adjust them to suit your priorities for safety, time to enjoy life and city growth.",
-        "stat": "“Statistics” helps you evaluate your decisions. Charts show changes in population, income, commuting, resident satisfaction, and the size of the economy and prices. After changing policies or facilities, check whether life is improving and what is still missing. That completes the buttons on the left."
-      },
-      "step5": {
-        "title": "Run your plans and review results",
-        "flow": "After checking the city and planning construction and budgets, use “Start” in the cockpit to advance time. Work progresses, residents work, businesses produce, and finances and scores change. Some plans need several months to show their effects.",
-        "execute": "After advancing time, review the results and notices. Address problems in your next plans, then advance time again. Grow the city by repeating “plan, advance, review”. You do not need to press “Start” here. Press “Next” to learn the camera controls."
-      },
-      "step6": {
         "title": "Move the camera",
         "description": "You can move the camera like this: drag with the left button to move the view, drag with the right button to rotate, W/A/S/D (or the arrow keys) to move, Q/E to rotate, R/F to change the height, and the mouse wheel to zoom. Try moving the camera, then press “$t(tutorial.nextButton)”."
       },
-      "step7": {
+      "step3": {
         "title": "Fly mode and cinema mode",
         "description": "The camera has two special modes. \"Fly mode\" starts with Shift+F: move along your view with W/A/S/D, look around with the mouse, and go up or down with R/F. Press Esc to leave it. \"Cinema mode\" starts from the button in the top-left corner of the screen and lets you circle around the city. Look around with the mouse; Shift switches between orbiting and travelling, Space pauses, Backspace reverses, and Esc exits. The on-screen panels are hidden while either mode is on and come back when you press Esc. When you’re done, press Esc to return to the normal view, then select “$t(tutorial.nextButton)”."
       },
-      "step8": {
+      "step4": {
         "title": "See the city boundary",
         "description": "The camera is at the eastern edge of town. The rectangle of detailed terrain is where you can build. The camera stays inside it, too. Select “$t(tutorial.nextButton)” to start laying out a neighborhood."
       },
-      "step9": {
+      "step5": {
         "title": "Let the City Expand Itself",
         "run": "First, let's advance time. Press “Start” in the cockpit to advance time just once.",
         "proposal": "When vacant parcels run low, the city proposes expanding the road network at the end of a turn. On the map, the lines are new roads and the squares are the parcels made when the roads are completed. Check the estimated cost, then press “OK” to approve the proposal.",
         "explain": "Approved roads become “Construction Planned”. Once they are completed, parcels appear along them, and residents and businesses start putting up buildings. You don't have to wait for a proposal: you can also paint an area with “Automatic City Development” on the icon panel to expand the city. Next, let's build a road with your own hands. Press “Next”."
       },
-      "step10": {
+      "step6": {
         "title": "Extend the Road",
         "description": "Now let's build a residential area to welcome new residents. Homes and workplaces are no use unless roads connect them: people can't come and go, and goods can't arrive. First, extend the town’s east–west street to the west to open a way into the new neighborhood. Press “Roads, Rail & Infrastructure” on the icon panel to open the construction panel.",
         "confirm": "The land along a road is divided into parcels when the road is completed. In “Roadside parcels made on completion” in the construction panel, you can choose the size of each parcel for the left and right sides of the road. Decide by the kind of buildings you want: smaller parcels suit housing, while larger ones suit factories and farms. This road is for a residential area, so leave it as it is. Confirm in the construction panel to save the road, then press \"Next\"."
       },
-      "step11": {
+      "step7": {
         "title": "Complete the Road",
         "description": "The road is still “Construction Planned”. A planned road can't be used yet — people and cars can only use it once the work is finished. Press “Start” in the cockpit 2–3 times to advance time and wait for it to be completed. Construction costs money every month while it is underway.",
         "description_week": "The road is still “Construction Planned”. A planned road can't be used yet — people and cars can only use it once the work is finished. Press “Start” in the cockpit 2–3 times to advance time and wait for it to be completed. Construction costs money every week while it is underway."
       },
-      "step12": {
+      "step8": {
         "title": "Parcels Created",
         "description": "The road is complete, and parcels have been created along it. Buildings can only stand on parcels, and a parcel facing a road lets people and goods come and go. To add parcels along an existing road, use “Land Parcels” on the icon panel."
       },
-      "step13": {
+      "step9": {
         "title": "Create a District",
         "description": "Before building, decide what this street should become. Without a plan, a factory might go up right next to the homes. Such plans are made per “District”. Districts are assigned road by road, and a parcel belongs to the district of the road it faces. Press “District” on the icon panel to open the Edit Districts window: right now the whole town is a single district.",
         "create": "Use the “Street Side” brush. Switch the tool to “Create New District”, hold Ctrl and drag along the road you extended. Both sides of the road you paint, along with the parcels facing them, become a new district."
       },
-      "step14": {
+      "step10": {
         "title": "District Created",
         "description": "You've separated the new street from the town center as its own district. You can check population and prices per district and decide which buildings may be built there, so each area can grow in the way that suits it. Once you've checked it, close the Edit Districts window."
       },
-      "step15": {
+      "step11": {
         "title": "Open District Details",
         "description": "Let's make the new district a residential area. Show the districts with the icon at the bottom left of the screen, then click the label of the district you just created to open its details."
       },
-      "step16": {
+      "step12": {
         "title": "Make It Residential",
         "description": "The building regulations near the bottom of the panel choose which buildings may be built on this district's parcels. We want a calm place to live here, so click every building other than “Apartment” and “House” to disable them."
       },
-      "step17": {
+      "step13": {
         "title": "Check a Parcel",
         "description": "A district's regulations apply to every parcel in it. Click the parcel with the yellow marker to open its details."
       },
-      "step18": {
+      "step14": {
         "title": "Regulation Applied",
         "description": "Near the bottom of the parcel panel, you can see the district's regulation allowing only “Apartment” and “House”. Now only homes can be built on this street. Instead of setting parcels one by one, deciding a district's direction makes the whole street follow it."
       },
-      "step19": {
+      "step15": {
         "title": "Build Homes",
         "description": "Now let's provide homes. Housing is normally built automatically by the private sector when people want to live here, but public housing built by the city quickly makes up for a shortage. Let's build a public apartment building here. Press “Construction” on the icon panel.",
         "select": "Choose “Apartment Complex” in the “Residential” category, click any parcel in the new district as the site, and confirm."
       },
-      "step20": {
+      "step16": {
         "title": "Complete the Homes",
         "description": "Like roads, buildings can't be lived in just because they're planned. An apartment building takes more than half a year to finish. Press “Start” to advance time and wait for it to be completed."
       },
-      "step21": {
+      "step17": {
         "title": "Check for Electricity",
         "description": "Homes alone don't make a life: people also need electricity and water. This town has no power plant and no water supply yet. Click the apartment building with the yellow marker, where the townspeople live, to open its details, pick one of the tenants in the “Building Info” tab, then open its “Supply, Demand & Trade” tab: you can confirm that the Acquired amount of Electricity is 0."
       },
-      "step22": {
+      "step18": {
         "title": "Build a Solar Power Plant",
         "description": "To deliver electricity, you first need a power plant to generate it. Build a “Solar Power Plant” on the parcel with the yellow marker. It would normally take time to complete, but since this is a tutorial, the construction period is skipped."
       },
-      "step23": {
+      "step19": {
         "title": "Build a Substation",
         "description": "The high-voltage electricity from a power plant can't be used by households as it is. A substation converts it into power homes can use and distributes it to the surrounding buildings connected by road. Build an “Electrical Substation” on the parcel with the yellow marker near the apartment building."
       },
-      "step24": {
+      "step20": {
         "title": "Connect with a Power Line",
         "description": "Even when the power plant and the substation are apart, a route for the electricity connects them. Open “Roads, Rail & Infrastructure” on the icon panel, choose “Power Transmission Line” under “Electricity”, and draw a line from the solar power plant's connection terminal to the substation's terminal. A straight line between the terminals does it in one go."
       },
-      "step25": {
+      "step21": {
         "title": "Confirm the Power Supply",
         "description": "Once connected, make sure electricity is really flowing. Press “Start” to advance time, click the substation to open its details, and in the “Supply, Demand & Trade” tab check that the Received amount of High-Voltage Electricity isn't 0. It may take a few months for the plant to start up and the power to arrive."
       },
-      "step26": {
+      "step22": {
         "title": "Power Reaches Homes",
         "description": "From the apartment building's details, open a tenant's “Supply, Demand & Trade” tab as you did at first, and check that the Acquired amount of Electricity is no longer 0. It may take another month or two to reach households. Generate it at a power plant, carry it over power lines, distribute it from a substation — only when all three are connected does electricity reach homes."
       },
-      "step27": {
+      "step23": {
         "title": "Find a Water Source",
         "description": "Next is water. Tap water is groundwater pumped up and sent to the town. First, find out where water can be pumped. Press “View” in the cockpit to open the View panel.",
         "show": "Choose “Natural Resources” from the vertical tabs and switch it to “Visible”. Water sources appear in light blue on the map. Click the water source with the yellow marker to open its details."
       },
-      "step28": {
+      "step24": {
         "title": "Build a Groundwater Pump",
         "description": "A groundwater pump draws water up from underground, so it must be built where there is a water source. It also needs electricity and workers to run, which is why we brought in power first. Build a “Groundwater Well Pump” on the parcel with the yellow marker on top of the water source. Since this is a tutorial, the construction period is skipped."
       },
-      "step29": {
+      "step25": {
         "title": "Build a Water Pumping Station",
         "description": "Pumped water can't be handed to households as it is. Just as a substation distributes electricity, a water pumping station delivers water to the surrounding buildings connected by road. Build a “Water Pumping Station” on the parcel with the yellow marker near the apartment building."
       },
-      "step30": {
+      "step26": {
         "title": "Connect with a Pipe",
         "description": "You need a pipe to carry the water from the groundwater pump to the pumping station. Open “Roads, Rail & Infrastructure” on the icon panel, choose “Water Aqueduct Pipe” under “Water”, and lay it from the groundwater pump's connection terminal to the pumping station's terminal. To keep it clear of the roads and the power line, take a wide detour around the east side."
       },
-      "step31": {
+      "step27": {
         "title": "Confirm the Water Supply",
         "description": "Press “Start” to advance time, click the water pumping station to open its details, and in the “Supply, Demand & Trade” tab check that the Received amount of High-Pressure Water isn't 0. It may take a few months for workers to gather at the groundwater pump and for the water to arrive."
       },
-      "step32": {
+      "step28": {
         "title": "The Basics Are in Place",
         "description": "Water has reached the pumping station, so homes around it can now use tap water. Lay roads, prepare parcels, decide each district's direction, build homes, and bring in electricity and water — that is the basic flow of city building. Press “Next” to finish the Basic Controls tutorial."
       }
+    },
+    "hudGuide": {
+      "tools": "The cockpit at the bottom of the screen helps you check the city and decide what to do next. “View” uses colors to help find shortages and problem areas. “Map” shows the whole city at a glance, so you can find places quickly even as it grows.",
+      "tracking": "“Citizen list” lets you find residents by name and keeps residents you want to revisit. Add someone to tracking from their citizen details, then use this button to return to their information and commutes. Use it to look past the citywide numbers at individual lives.",
+      "bulldozer": "“Bulldozer” removes empty parcels and cancels planned buildings and roads. Press the button, then click a target in the 3D view; press it again to leave the mode. To remove a completed building or road, open its details and choose demolition.",
+      "services": "The lightning, water-drop and ship gauges show how much room your electricity, water and trade capacities have to grow. As they fill, demand or trade volume is approaching capacity. Click them to review public facilities and trade hubs, and check whether you need more facilities before expanding the city.",
+      "score": "“Score” summarizes how satisfied residents are with life in your city. Higher is better. Homes, jobs, healthcare and a pleasant living environment raise it. If it falls, look for the difficulties residents are facing.",
+      "budget": "“Budget” shows next month’s expected expenses relative to last month’s income. When the gauge swings to the right, expenses exceed income. Conversely, when it swings to the left, you have money to spare. Check it before advancing time.",
+      "budget_week": "“Budget” shows next week’s expected expenses relative to last week’s income. When the gauge swings to the right, expenses exceed income. Conversely, when it swings to the left, you have money to spare. Check it before advancing time.",
+      "budgetChanges": "More construction, higher facility operation and faster construction increase the money needed and raise the budget gauge. Lower operation or slower construction can reduce expected costs. When tax revenue increases, the gauge goes down even if expenses stay the same.",
+      "budgetPlanning": "A low gauge means you have money available for the city. Consider investing in missing services or facilities you will need soon.",
+      "date": "The date shows how far the city’s time has advanced. Use it to track construction progress and seasonal changes. It stays still while you plan and updates when you advance time with “Start”.",
+      "climate": "The temperature, rainfall, sunlight and wind panel shows this month’s average climate. These conditions affect farming, wind power and solar power. If crops or electricity production are low, check the climate too.",
+      "climate_week": "The temperature, rainfall, sunlight and wind panel shows this week’s average climate. These conditions affect farming, wind power and solar power. If crops or electricity production are low, check the climate too.",
+      "climateEffects": "Weak sunlight reduces solar output, and weak wind reduces wind output. Temperature and rainfall also affect farming. Click the climate panel to see how this month’s conditions affect each facility’s production efficiency. Plan facilities with seasonal changes in supply in mind.",
+      "climateEffects_week": "Weak sunlight reduces solar output, and weak wind reduces wind output. Temperature and rainfall also affect farming. Click the climate panel to see how this week’s conditions affect each facility’s production efficiency. Plan facilities with seasonal changes in supply in mind.",
+      "notifications": "The number on “Notifications” counts warnings and cautions to review. A red number and flashing button mean city functions are being disrupted and need prompt attention. Yellow numbers indicate cautions, such as preparing for growth or problems that take time to improve. Press the button to read them.",
+      "notificationActions": "When a notice identifies a facility or district, click its row to inspect it. Respond to the cause: connect missing power lines or arrange supplies for a facility short of materials. Notices about ongoing problems disappear when their cause is resolved. After taking action, check next month’s results.",
+      "epochClock": "The countdown is the time remaining until the next turn starts automatically. It is just a guide, and you can stop it at any time by clicking it. The countdown is stopped during this guide.",
+      "display": "Power shortages and traffic congestion can be hard to spot from the city’s appearance alone. With “View” in the cockpit, you can choose what to inspect—such as buildings, roads, parcels, or districts—color them on the map by the information you need, or hide objects you do not need. Use it when looking for congested roads or problem buildings.",
+      "grading": "Let’s go through the buttons on the left from top to bottom. “Earthworks” levels slopes for building or reclaims land from the sea. It creates room for growth when you need more homes or workplaces but have too little usable land.",
+      "road": "“Roads, Rail & Infrastructure” creates routes for people, goods, power and water. Connect homes and workplaces with roads, link distant places with rail, and connect facilities with power lines and pipes. These networks support travel, trade and utility supplies.",
+      "land": "“Land Parcels” prepares sites for buildings. Empty land alone is not a building site. More homes and large facilities both need sites with enough room for them.",
+      "landDevelopment": "Parcels provide space for city construction and for private homes and businesses to develop. Private buildings grow according to demand and district building rules. When you want more homes or jobs, check that enough vacant parcels are available.",
+      "district": "“District” lets you manage parts of the city with different priorities, such as a residential neighborhood or an industrial area. Each district can restrict the types of buildings allowed, so you can decide what kind of place each area becomes.",
+      "districtRules": "District details let you choose which types of buildings are allowed. Use them according to the kind of city you want to grow, such as keeping factories out of a residential neighborhood. You can also compare population and living conditions between districts to decide where support is needed.",
+      "construction": "“Construction” plans buildings the city needs. You can build homes, workplaces, hospitals, schools and power plants. Use it to provide more housing and jobs or fill gaps in healthcare, education, electricity and other services.",
+      "transport": "“Public Transport” helps residents travel by bus or rail. You can set routes and stops, and adjust fares and service intervals. Linking homes with workplaces and schools helps reduce the burden of commuting.",
+      "propPlacement": "“Prop Placement” adds trees, rocks and other scenery. Use it to add greenery to streets or decorate the terrain.",
+      "cityDevelopment": "“Automatic City Development” plans roads and land parcels across a wide area at once. Paint the area you want to develop on the map and choose a street layout to prepare roads and parcels in one go. Use it when opening up a new residential area or town from scratch.",
+      "constructionProjects": "“Construction Projects” gathers planned and ongoing works in one place. Review progress and costs to decide which works to advance.",
+      "regulation": "“Regulations” sets rules for living and working in the city, including speed limits, working hours, immigration and social security. Adjust them to suit your priorities for safety, time to enjoy life and city growth.",
+      "stat": "“Statistics” helps you evaluate your decisions. Charts show changes in population, income, commuting, resident satisfaction, and the size of the economy and prices. After changing policies or facilities, check whether life is improving and what is still missing. That completes the buttons on the left.",
+      "flow": "After checking the city and planning construction and budgets, use “Start” in the cockpit to advance time. Work progresses, residents work, businesses produce, and finances and scores change. Some plans need several months to show their effects.",
+      "execute": "After advancing time, review the results and notices. Address problems in your next plans, then advance time again. Grow the city by repeating “plan, advance, review”."
     },
     "scenario4": {
       "title": "Build a Railway",

@@ -3,7 +3,7 @@
     "startButton": "Inizia",
     "controls": {
       "title": "Comandi di base",
-      "description": "Scopri quali sono i tuoi obiettivi da sindaco e come si gioca: prima pianifichi, poi fai avanzare il tempo. Dopo aver visto cosa significano le informazioni sullo schermo, cosa fanno i pulsanti e come si muove la telecamera, prolungherai una strada per creare una nuova zona residenziale e la doterai di abitazioni, elettricità e acqua.",
+      "description": "Scopri quali sono i tuoi obiettivi da sindaco e come si gioca: prima pianifichi, poi fai avanzare il tempo. Dopo aver visto come si muove la telecamera, prolungherai una strada per creare una nuova zona residenziale e la doterai di abitazioni, elettricità e acqua.",
       "step1": {
         "title": "Costruisci la tua città da sindaco",
         "role": "City Genesis è un gioco in cui fai crescere una città nei panni del sindaco. Pianifichi la costruzione di strade e strutture e decidi l'uso del territorio, le tasse e il budget dei servizi pubblici. Il compito del sindaco è creare un ambiente che sostenga la vita e le attività di residenti e imprese. Premi “Avanti” per continuare a leggere.",
@@ -12,165 +12,155 @@
         "epoch_week": "In questo gioco il tempo avanza di una settimana alla volta. Prima decidi il budget e i piani di costruzione, poi, quando è tutto pronto, premi “Avvia”. Il tempo scorre, i lavori procedono, residenti e imprese svolgono le loro attività e tu, in base ai risultati, pensi al piano successivo. Finché non premi “Avvia” la data non cambia, quindi puoi prenderti tutto il tempo che vuoi."
       },
       "step2": {
-        "title": "Controlla la città dal cockpit",
-        "tools": "Il cockpit in basso sullo schermo serve a controllare lo stato della città e a decidere cosa fare dopo. Con “Visualizzazione” puoi cercare, grazie ai colori, i luoghi con carenze o problemi. Con “Mappa” puoi vedere la posizione dei luoghi nell'intera città. Anche quando la città diventa grande, ti aiuta a trovare i posti che ti servono.",
-        "tracking": "“Elenco cittadini” serve a cercare i residenti per nome o in altri modi e a rivedere in seguito la vita e gli spostamenti casa-lavoro dei residenti che ti interessano. Se aggiungi qualcuno al monitoraggio dai dettagli del cittadino, potrai aprire le sue informazioni da qui. Usalo quando vuoi conoscere la vita delle singole persone, che i numeri dell'intera città non mostrano.",
-        "bulldozer": "“Bulldozer” serve a eliminare i lotti vuoti o ad annullare edifici e strade in progetto. Premi il pulsante, poi clicca sull'oggetto nella vista 3D; quando hai finito, premi di nuovo il pulsante per disattivarlo. Per rimuovere edifici o strade già completati, aprine i dettagli e scegli di demolirli.",
-        "services": "Gli indicatori con il fulmine, la goccia e la nave mostrano quanto margine resta alla capacità di elettricità, acqua e import-export. Più si avvicinano al pieno, più la domanda o i volumi movimentati sono cresciuti e meno margine resta. Premendoli puoi controllare le strutture pubbliche e i punti di import-export. Prima di espandere la città, verifica se servono altre strutture.",
-        "score": "“Punteggio” è un valore complessivo che indica quanto i residenti sono soddisfatti della vita in questa città. Più è alto, più la città è vivibile. Migliorare abitazioni, lavoro, sanità e ambiente di vita aiuta ad alzarlo. Se cala, cerca le difficoltà che i residenti stanno affrontando.",
-        "budget": "“Budget” mostra le spese previste per il mese prossimo rispetto alle entrate del mese scorso. Quando l'indicatore pende a destra, le spese superano le entrate. Al contrario, quando pende a sinistra, avanzano dei soldi. Controllalo prima di far avanzare il tempo.",
-        "budget_week": "“Budget” mostra le spese previste per la settimana prossima rispetto alle entrate della settimana scorsa. Quando l'indicatore pende a destra, le spese superano le entrate. Al contrario, quando pende a sinistra, avanzano dei soldi. Controllalo prima di far avanzare il tempo.",
-        "budgetChanges": "Se aumenti i lavori su strade e strutture o alzi il livello operativo delle strutture o la velocità dei lavori, servono più soldi e l'indicatore del budget sale. Abbassando il livello operativo o la velocità dei lavori puoi ridurre le spese previste. Se le entrate fiscali aumentano, l'indicatore scende anche a parità di spesa.",
-        "budgetPlanning": "Se l'indicatore è basso, hai margine per spendere a favore della città. Valuta di investire nei servizi che mancano o nelle strutture che serviranno in futuro.",
-        "date": "La data indica fin dove è arrivato il tempo della città. Usala come riferimento per seguire l'avanzamento dei lavori e i cambiamenti stagionali. Mentre pianifichi la data resta ferma e si aggiorna quando fai avanzare il tempo con “Avvia”.",
-        "climate": "Il pannello di temperatura, precipitazioni, soleggiamento e velocità del vento mostra il clima medio di questo mese. Queste condizioni cambiano l'efficienza produttiva dell'agricoltura e degli impianti eolici e solari. Se la produzione agricola o elettrica è bassa, controlla anche il clima.",
-        "climate_week": "Il pannello di temperatura, precipitazioni, soleggiamento e velocità del vento mostra il clima medio di questa settimana. Queste condizioni cambiano l'efficienza produttiva dell'agricoltura e degli impianti eolici e solari. Se la produzione agricola o elettrica è bassa, controlla anche il clima.",
-        "climateEffects": "Con poco sole cala la produzione degli impianti solari, con poco vento quella degli impianti eolici. Sull'agricoltura influiscono anche la temperatura e la quantità di pioggia. Premendo il pannello del clima puoi vedere come le condizioni di questo mese influiscono sull'efficienza produttiva di ogni struttura. Organizza le strutture tenendo conto che la fornitura cambia con le stagioni.",
-        "climateEffects_week": "Con poco sole cala la produzione degli impianti solari, con poco vento quella degli impianti eolici. Sull'agricoltura influiscono anche la temperatura e la quantità di pioggia. Premendo il pannello del clima puoi vedere come le condizioni di questa settimana influiscono sull'efficienza produttiva di ogni struttura. Organizza le strutture tenendo conto che la fornitura cambia con le stagioni.",
-        "notifications": "Il numero su “Notifiche” indica quanti avvisi e segnalazioni conviene controllare ora. Il numero rosso lampeggiante indica problemi che ostacolano il funzionamento della città e vanno affrontati presto. Il numero giallo indica segnalazioni meno urgenti, come prepararsi alla crescita o problemi che richiedono tempo per migliorare. Per prima cosa premi il pulsante e leggine il contenuto.",
-        "notificationActions": "Se una notifica riguarda una struttura o un quartiere, puoi premere la sua riga per vedere i dettagli. Intervieni in base alla causa: collega la linea elettrica se manca, oppure fai in modo che una struttura a corto di materiali possa procurarseli. Le notifiche sui problemi persistenti scompaiono quando la causa viene risolta. Dopo l'intervento, controlla i risultati del mese successivo.",
-        "epochClock": "Il conto alla rovescia indica il tempo rimanente prima dell'avvio automatico del turno successivo. Questo tempo è solo un riferimento e puoi fermare il conto alla rovescia in qualsiasi momento cliccandoci sopra. Durante il tutorial il conto alla rovescia è fermo."
-      },
-      "step3": {
-        "title": "Cambia visualizzazione per trovare i problemi",
-        "description": "Dall'aspetto della città è difficile capire se manca elettricità o se il traffico è congestionato. Con “Visualizzazione” nel cockpit puoi scegliere cosa esaminare — come edifici, strade, lotti o quartieri — colorarli sulla mappa in base alle informazioni che ti servono oppure nascondere ciò che non ti serve. Usala quando cerchi strade congestionate o edifici con problemi."
-      },
-      "step4": {
-        "title": "Scopri gli strumenti per costruire la città",
-        "grading": "Ecco i pulsanti a sinistra dello schermo, dall'alto verso il basso. “Movimento terra” serve a spianare i pendii dove è difficile costruire o a strappare terreno al mare per avere più spazio utilizzabile. Quando vuoi più abitazioni o luoghi di lavoro ma manca il terreno, ti permette di ampliare lo spazio per lo sviluppo della città.",
-        "road": "“Strade, ferrovie e infrastrutture” serve a creare i collegamenti attraverso cui arrivano persone, merci, elettricità e acqua. Collega abitazioni e luoghi di lavoro con le strade, unisci luoghi lontani con i binari e connetti le strutture con linee elettriche e condotte idriche. Questi collegamenti sostengono gli spostamenti dei residenti, gli scambi delle imprese e la fornitura di elettricità e acqua.",
-        "land": "“Lotti” serve a preparare le aree edificabili per gli edifici. Il terreno da solo non basta perché vi sorga un edificio. Sia per aumentare le abitazioni sia per accogliere grandi strutture servono aree edificabili delle dimensioni adatte.",
-        "landDevelopment": "Una volta preparati, i lotti possono essere usati dal comune per costruire i propri edifici e diventano anche lo spazio in cui crescono abitazioni e imprese private. Gli edifici privati sorgono in base alla domanda e alle norme edilizie del quartiere. Quando vuoi più abitazioni o posti di lavoro, controlla anche che ci siano abbastanza lotti liberi.",
-        "district": "“$t(taskbar.menuDistrict)” serve a gestire parti della città come un insieme. Puoi dare un indirizzo diverso a ogni zona, ad esempio un'area prevalentemente residenziale o una in cui concentrare le fabbriche. Poiché in ogni quartiere puoi limitare i tipi di edifici costruibili, puoi stabilire un indirizzo edilizio adatto a tutta la zona.",
-        "districtRules": "Nei dettagli del quartiere puoi decidere quali tipi di edifici si possono costruire. Usali in base alla città che vuoi far crescere, ad esempio per evitare che le fabbriche finiscano in mezzo alle case. Puoi anche confrontare la popolazione e le condizioni di vita dei vari quartieri per capire quali zone hanno bisogno di sostegno.",
-        "construction": "“Costruzione” serve a pianificare gli edifici di cui il comune ha bisogno. Puoi costruire abitazioni, luoghi di lavoro, ospedali, scuole, centrali elettriche e altro. Usalo per aumentare alloggi e posti di lavoro o per colmare le carenze di servizi come sanità, istruzione ed elettricità.",
-        "transport": "“Trasporto pubblico” serve a sostenere gli spostamenti dei residenti in autobus e treno. Puoi definire linee e fermate e regolare tariffe e intervalli tra le corse. Usalo per collegare le abitazioni ai luoghi di lavoro e alle scuole e rendere meno faticosi gli spostamenti casa-lavoro e casa-scuola.",
-        "propPlacement": "“Posizionamento elementi decorativi” serve a collocare alberi, rocce e altri elementi per curare il paesaggio della città. Usalo quando vuoi aggiungere del verde alle strade o abbellire il terreno.",
-        "cityDevelopment": "“Sviluppo automatico della città” serve a pianificare in un colpo solo strade e lotti su un'ampia area. Colora sulla mappa l'area da sviluppare e scegli un tipo di tessuto urbano: strade e lotti vengono preparati tutti insieme. Usalo quando vuoi aprire da zero una nuova zona residenziale o un nuovo centro abitato.",
-        "constructionProjects": "In “Progetti di costruzione” puoi controllare tutti insieme i lavori pianificati e in corso. Guarda quali lavori stanno avanzando e dove si concentrano i costi, e decidi quali portare avanti.",
-        "regulation": "“Norme” è il luogo in cui stabilisci le regole per vivere e lavorare in città. Puoi impostare limiti di velocità, orario di lavoro, accoglienza degli immigrati, previdenza sociale e altro. Decidi a cosa dare più peso tra sicurezza, qualità della vita e crescita della città, e regola le norme in base alla situazione.",
-        "stat": "“Statistiche” serve a verificare i risultati delle tue scelte. Nei grafici puoi seguire l'andamento di popolazione, redditi, pendolarismo, soddisfazione dei residenti, dimensioni dell'economia cittadina, prezzi e altro. Dopo aver cambiato politiche o strutture, controlla se la vita migliora e cosa manca ancora. Questi erano i pulsanti sul lato sinistro."
-      },
-      "step5": {
-        "title": "Esegui i piani e controlla i risultati",
-        "flow": "Dopo aver controllato lo stato della città e deciso le costruzioni e la ripartizione del budget, fai avanzare il tempo con “Avvia” nel cockpit. I lavori procedono, i residenti lavorano, le imprese producono e cambiano il bilancio comunale e il punteggio. Possono servire alcuni mesi prima che gli effetti di un piano si vedano.",
-        "execute": "Dopo aver fatto avanzare il tempo, controlla i risultati e le notifiche. Se c'è qualche problema, affrontalo nel piano successivo e fai avanzare di nuovo il tempo. La città cresce ripetendo il ciclo “pianifica → fai avanzare il tempo → controlla i risultati”. Qui non serve premere “Avvia”. Premi “Avanti” per passare ai comandi della telecamera."
-      },
-      "step6": {
         "title": "Muovi la telecamera",
         "description": "Puoi muovere la telecamera così: trascina con il tasto sinistro per spostare la visuale, trascina con il tasto destro per ruotarla, usa W/A/S/D (o i tasti freccia) per spostarti, Q/E per ruotare, R/F per cambiare altezza e la rotellina del mouse per lo zoom. Provala come vuoi, poi premi “Avanti”."
       },
-      "step7": {
+      "step3": {
         "title": "Modalità volo e modalità cinematografica",
         "description": "La telecamera ha due modalità speciali. Nella “Modalità volo”, che si attiva con Shift+F, avanzi nella direzione in cui guardi con W/A/S/D, ti guardi intorno con il mouse e sali o scendi con R/F. Per uscire premi Esc. La “Modalità cinematografica” si avvia con il pulsante in alto a sinistra dello schermo e ti permette di ammirare la città girandole intorno. Guardati intorno con il mouse, usa Shift per alternare tra rotazione e spostamento, Spazio per mettere in pausa, Backspace per riprodurre all'indietro ed Esc per uscire. In entrambe le modalità i pannelli sullo schermo vengono nascosti e ricompaiono quando esci con Esc. Quando le hai provate, esci da entrambe le modalità e premi “Avanti”."
       },
-      "step8": {
+      "step4": {
         "title": "Guarda il confine della città",
         "description": "La telecamera si trova al confine est della città. Puoi costruire nel rettangolo dove il terreno è visibile in dettaglio. Anche la telecamera si muove entro questi limiti. Premi “$t(tutorial.nextButton)” per iniziare a costruire un quartiere."
       },
-      "step9": {
+      "step5": {
         "title": "Lascia che la città cresca da sola",
         "run": "Per prima cosa facciamo avanzare il tempo. Premi una sola volta “Avvia” nel cockpit.",
         "proposal": "Quando i lotti liberi scarseggiano, alla fine di un turno la città propone di ampliare la rete stradale. Sulla mappa le linee sono le nuove strade e i quadrati sono i lotti che nasceranno al completamento delle strade. Controlla il costo stimato, poi premi “OK” per approvare la proposta.",
         "explain": "Le strade approvate passano a “Costruzione pianificata”. Una volta completate, lungo di esse nascono lotti e residenti e aziende iniziano a costruire edifici. Non serve aspettare una proposta: puoi anche dipingere un’area con “Sviluppo automatico della città” nel pannello delle icone per espandere la città. Ora costruiamo una strada con le tue mani. Premi “Avanti”."
       },
-      "step10": {
+      "step6": {
         "title": "Prolunga la strada",
         "description": "Da qui in poi creerai davvero una zona residenziale per accogliere nuovi residenti. Se case e luoghi di lavoro non sono collegati da strade, le persone non possono spostarsi e le merci non arrivano. Per prima cosa prolunga verso ovest la via che attraversa la cittadina da est a ovest, così da aprire la strada verso la zona residenziale. Premi “Strade, ferrovie e infrastrutture” nel pannello delle icone per aprire il pannello di costruzione.",
         "confirm": "Il terreno lungo la strada viene suddiviso in lotti quando la strada è completata. Nel pannello di costruzione, in “Lotti lungo la strada creati al completamento”, puoi scegliere la dimensione dei lotti separatamente per il lato sinistro e il lato destro della strada. Decidi in base agli edifici che vuoi accogliere: lotti piccoli per una zona residenziale, lotti ampi per fabbriche o terreni agricoli. Questa volta sarà una zona residenziale, quindi lascia tutto com'è. Premi “Conferma” nel pannello di costruzione per salvare, poi premi il pulsante “Avanti”."
       },
-      "step11": {
+      "step7": {
         "title": "Completa la strada",
         "description": "La strada è ancora in stato “Costruzione pianificata”. Una strada solo pianificata non si può usare: persone e veicoli possono passare solo quando i lavori sono finiti. Premi 2-3 volte “Avvia” nel cockpit per far avanzare il tempo e attendi il completamento. Finché i lavori sono in corso, si pagano costi di costruzione ogni mese.",
         "description_week": "La strada è ancora in stato “Costruzione pianificata”. Una strada solo pianificata non si può usare: persone e veicoli possono passare solo quando i lavori sono finiti. Premi 2-3 volte “Avvia” nel cockpit per far avanzare il tempo e attendi il completamento. Finché i lavori sono in corso, si pagano costi di costruzione ogni settimana."
       },
-      "step12": {
+      "step8": {
         "title": "I lotti sono pronti",
         "description": "La strada è completata e lungo di essa sono stati creati i lotti. Gli edifici si possono costruire solo sui lotti, e il fatto che un lotto si affacci su una strada permette a persone e merci di entrare e uscire. Se vuoi aggiungere lotti lungo una strada esistente, puoi crearli con “Lotti” nel pannello delle icone."
       },
-      "step13": {
+      "step9": {
         "title": "Crea un quartiere",
         "description": "Prima di costruire, decidi che cosa dovrà diventare questa via. Senza un indirizzo preciso, una fabbrica potrebbe sorgere proprio accanto alle case. L'indirizzo di ogni zona si stabilisce a livello di “Quartiere”. I quartieri si assegnano strada per strada e ogni lotto appartiene al quartiere della strada su cui si affaccia. Premi “$t(taskbar.menuDistrict)” nel pannello delle icone per aprire la finestra di modifica dei quartieri: vedrai che per ora l'intera cittadina è un unico quartiere.",
         "create": "Come modalità di pittura scegli “Per lato di strada”. Passa allo strumento “Crea nuovo quartiere” e, tenendo premuto Ctrl, trascina lungo la strada che hai prolungato. Entrambi i lati della strada tracciata e i lotti che vi si affacciano diventano un nuovo quartiere."
       },
-      "step14": {
+      "step10": {
         "title": "Hai diviso il quartiere",
         "description": "Hai separato la nuova via dal centro della cittadina, assegnandola a un quartiere diverso. Per ogni quartiere puoi controllare popolazione e prezzi o decidere quali edifici si possono costruire, così puoi sviluppare ogni zona nel modo più adatto. Dopo aver controllato, chiudi la finestra di modifica dei quartieri."
       },
-      "step15": {
+      "step11": {
         "title": "Apri i dettagli del quartiere",
         "description": "Rendiamo residenziale il nuovo quartiere. Mostra i quartieri con l'icona in basso a sinistra dello schermo, poi clicca sull'etichetta del quartiere appena creato per aprirne i dettagli."
       },
-      "step16": {
+      "step12": {
         "title": "Fanne una zona residenziale",
         "description": "Nelle norme edilizie, nella parte bassa del pannello, puoi scegliere quali edifici si possono costruire sui lotti di questo quartiere. Qui vogliamo una zona residenziale tranquilla, quindi clicca su tutti gli edifici tranne “Condominio” e “Casa unifamiliare” per disattivarli."
       },
-      "step17": {
+      "step13": {
         "title": "Controlla un lotto",
         "description": "Le norme stabilite per il quartiere valgono per tutti i suoi lotti. Clicca sul lotto con il segnalino giallo per aprirne i dettagli."
       },
-      "step18": {
+      "step14": {
         "title": "Le norme sono state applicate",
         "description": "Nella parte bassa del pannello del lotto vedrai applicata la norma del quartiere che consente solo “Condominio” e “Casa unifamiliare”. Ora sui lotti di questa via si possono costruire solo abitazioni. Non serve impostare i lotti uno per uno: basta decidere l'indirizzo del quartiere e tutta la via lo segue."
       },
-      "step19": {
+      "step15": {
         "title": "Costruisci le abitazioni",
         "description": "È il momento di preparare le abitazioni. Di solito le case vengono costruite automaticamente dai privati quando c'è chi vuole abitarci, ma se il comune costruisce case popolari può coprire subito la carenza di alloggi. Qui costruiamo un complesso residenziale pubblico. Premi “Costruzione” nel pannello delle icone.",
         "select": "Nella categoria “Residenziale” scegli “Complesso residenziale”, clicca su un lotto qualsiasi del nuovo quartiere per sceglierlo come luogo di costruzione, poi premi “Conferma”."
       },
-      "step20": {
+      "step16": {
         "title": "Completa le abitazioni",
         "description": "Come le strade, anche gli edifici non sono abitabili finché sono solo pianificati. Un complesso residenziale richiede più di sei mesi per essere completato. Fai avanzare il tempo con “Avvia” e attendi il completamento."
       },
-      "step21": {
+      "step17": {
         "title": "Verifica che arrivi l'elettricità",
         "description": "Anche con una casa, senza elettricità e acqua non si può vivere. In questa cittadina non ci sono ancora né centrali elettriche né acquedotto. Clicca sul complesso residenziale con il segnalino giallo, dove vivono gli abitanti della cittadina, per aprirne i dettagli; scegli uno degli inquilini nella scheda “Edificio”, poi apri la scheda “Domanda, offerta e scambi”: vedrai che la quantità di elettricità ottenuta è 0."
       },
-      "step22": {
+      "step18": {
         "title": "Costruisci una centrale solare",
         "description": "Per portare l'elettricità serve innanzitutto una centrale che la produca. Costruisci una “Centrale solare” sul lotto con il segnalino giallo. Normalmente servirebbe tempo per completarla, ma dato che è un tutorial il tempo di costruzione viene saltato."
       },
-      "step23": {
+      "step19": {
         "title": "Costruisci una sottostazione",
         "description": "L'elettricità ad alta tensione prodotta dalla centrale non può essere usata così com'è nelle abitazioni. La sottostazione la trasforma in elettricità per uso domestico e la distribuisce agli edifici circostanti collegati dalla strada. Costruisci una “Sottostazione elettrica” sul lotto con il segnalino giallo vicino al complesso residenziale."
       },
-      "step24": {
+      "step20": {
         "title": "Collega con una linea elettrica",
         "description": "Anche se la centrale e la sottostazione sono distanti, basta un percorso per l'elettricità a collegarle. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Linea elettrica ad alta tensione” in “Elettricità” e traccia una linea dal punto di allaccio della centrale solare a quello della sottostazione. Se colleghi i due punti in linea retta, basta un solo tratto."
       },
-      "step25": {
+      "step21": {
         "title": "Verifica la fornitura di elettricità",
         "description": "Una volta fatto il collegamento, verifica che l'elettricità scorra davvero. Fai avanzare il tempo con “Avvia”, clicca sulla sottostazione per aprirne i dettagli e controlla nella scheda “Domanda, offerta e scambi” che la quantità ricevuta di elettricità ad alta tensione non sia 0. Possono servire alcuni mesi perché la centrale entri in funzione e l'elettricità arrivi."
       },
-      "step26": {
+      "step22": {
         "title": "L'elettricità arriva nelle case",
         "description": "Dai dettagli del complesso residenziale apri, come la prima volta, la scheda “Domanda, offerta e scambi” di un inquilino e controlla che la quantità di elettricità ottenuta non sia più 0. A volte servono altri 1-2 mesi perché arrivi nelle case. Produrla nella centrale, trasportarla con la linea elettrica, distribuirla con la sottostazione: solo quando questi tre elementi sono collegati l'elettricità arriva nelle case."
       },
-      "step27": {
+      "step23": {
         "title": "Trova una fonte d'acqua",
         "description": "Ora passiamo all'acqua. L'acqua del rubinetto viene pompata dal sottosuolo e inviata alla cittadina. Per prima cosa scopri dove si può pompare l'acqua. Premi “Visualizzazione” nel cockpit per aprire il pannello di visualizzazione.",
         "show": "Dalle schede verticali scegli “Risorse naturali” e impostala su “Visibile”. Le fonti d'acqua sono indicate in azzurro sulla mappa. Clicca sulla fonte d'acqua con il segnalino giallo per aprirne i dettagli."
       },
-      "step28": {
+      "step24": {
         "title": "Costruisci un impianto di pompaggio delle acque sotterranee",
         "description": "L'impianto di pompaggio delle acque sotterranee estrae l'acqua dal sottosuolo, quindi va costruito dove c'è una fonte d'acqua. Per funzionare ha bisogno anche di elettricità e di lavoratori: per questo abbiamo portato prima l'elettricità. Costruisci un “Impianto di pompaggio delle acque sotterranee” sul lotto con il segnalino giallo sopra la fonte d'acqua. Dato che è un tutorial, il tempo di costruzione viene saltato."
       },
-      "step29": {
+      "step25": {
         "title": "Costruisci una stazione di pompaggio dell'acqua",
         "description": "L'acqua estratta non può essere distribuita alle abitazioni così com'è. Come la sottostazione distribuisce l'elettricità, la stazione di pompaggio distribuisce l'acqua agli edifici circostanti collegati dalla strada. Costruisci una “Stazione di pompaggio dell’acqua” sul lotto con il segnalino giallo vicino al complesso residenziale."
       },
-      "step30": {
+      "step26": {
         "title": "Collega con una condotta",
         "description": "Serve una condotta che porti l'acqua estratta dall'impianto di pompaggio delle acque sotterranee fino alla stazione di pompaggio. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Condotta idrica principale” in “Acqua” e posa la condotta dal punto di allaccio dell'impianto di pompaggio delle acque sotterranee a quello della stazione di pompaggio. Per non interferire con le strade e la linea elettrica, falla passare con un ampio giro sul lato est."
       },
-      "step31": {
+      "step27": {
         "title": "Verifica la fornitura d'acqua",
         "description": "Fai avanzare il tempo con “Avvia”, clicca sulla stazione di pompaggio per aprirne i dettagli e controlla nella scheda “Domanda, offerta e scambi” che la quantità ricevuta di acqua ad alta pressione non sia 0. Possono servire alcuni mesi perché i lavoratori arrivino all'impianto di pompaggio delle acque sotterranee e l'acqua giunga a destinazione."
       },
-      "step32": {
+      "step28": {
         "title": "Le basi sono pronte",
         "description": "L'acqua è arrivata alla stazione di pompaggio, quindi anche le case vicine possono usare l'acquedotto. Tracciare le strade, preparare i lotti, decidere l'indirizzo dei quartieri, costruire le abitazioni, portare elettricità e acqua: questo è il flusso di base per costruire una città. Premi “Avanti” per completare il tutorial sui comandi di base."
       }
+    },
+    "hudGuide": {
+      "tools": "Il cockpit in basso sullo schermo serve a controllare lo stato della città e a decidere cosa fare dopo. Con “Visualizzazione” puoi cercare, grazie ai colori, i luoghi con carenze o problemi. Con “Mappa” puoi vedere la posizione dei luoghi nell'intera città. Anche quando la città diventa grande, ti aiuta a trovare i posti che ti servono.",
+      "tracking": "“Elenco cittadini” serve a cercare i residenti per nome o in altri modi e a rivedere in seguito la vita e gli spostamenti casa-lavoro dei residenti che ti interessano. Se aggiungi qualcuno al monitoraggio dai dettagli del cittadino, potrai aprire le sue informazioni da qui. Usalo quando vuoi conoscere la vita delle singole persone, che i numeri dell'intera città non mostrano.",
+      "bulldozer": "“Bulldozer” serve a eliminare i lotti vuoti o ad annullare edifici e strade in progetto. Premi il pulsante, poi clicca sull'oggetto nella vista 3D; quando hai finito, premi di nuovo il pulsante per disattivarlo. Per rimuovere edifici o strade già completati, aprine i dettagli e scegli di demolirli.",
+      "services": "Gli indicatori con il fulmine, la goccia e la nave mostrano quanto margine resta alla capacità di elettricità, acqua e import-export. Più si avvicinano al pieno, più la domanda o i volumi movimentati sono cresciuti e meno margine resta. Premendoli puoi controllare le strutture pubbliche e i punti di import-export. Prima di espandere la città, verifica se servono altre strutture.",
+      "score": "“Punteggio” è un valore complessivo che indica quanto i residenti sono soddisfatti della vita in questa città. Più è alto, più la città è vivibile. Migliorare abitazioni, lavoro, sanità e ambiente di vita aiuta ad alzarlo. Se cala, cerca le difficoltà che i residenti stanno affrontando.",
+      "budget": "“Budget” mostra le spese previste per il mese prossimo rispetto alle entrate del mese scorso. Quando l'indicatore pende a destra, le spese superano le entrate. Al contrario, quando pende a sinistra, avanzano dei soldi. Controllalo prima di far avanzare il tempo.",
+      "budget_week": "“Budget” mostra le spese previste per la settimana prossima rispetto alle entrate della settimana scorsa. Quando l'indicatore pende a destra, le spese superano le entrate. Al contrario, quando pende a sinistra, avanzano dei soldi. Controllalo prima di far avanzare il tempo.",
+      "budgetChanges": "Se aumenti i lavori su strade e strutture o alzi il livello operativo delle strutture o la velocità dei lavori, servono più soldi e l'indicatore del budget sale. Abbassando il livello operativo o la velocità dei lavori puoi ridurre le spese previste. Se le entrate fiscali aumentano, l'indicatore scende anche a parità di spesa.",
+      "budgetPlanning": "Se l'indicatore è basso, hai margine per spendere a favore della città. Valuta di investire nei servizi che mancano o nelle strutture che serviranno in futuro.",
+      "date": "La data indica fin dove è arrivato il tempo della città. Usala come riferimento per seguire l'avanzamento dei lavori e i cambiamenti stagionali. Mentre pianifichi la data resta ferma e si aggiorna quando fai avanzare il tempo con “Avvia”.",
+      "climate": "Il pannello di temperatura, precipitazioni, soleggiamento e velocità del vento mostra il clima medio di questo mese. Queste condizioni cambiano l'efficienza produttiva dell'agricoltura e degli impianti eolici e solari. Se la produzione agricola o elettrica è bassa, controlla anche il clima.",
+      "climate_week": "Il pannello di temperatura, precipitazioni, soleggiamento e velocità del vento mostra il clima medio di questa settimana. Queste condizioni cambiano l'efficienza produttiva dell'agricoltura e degli impianti eolici e solari. Se la produzione agricola o elettrica è bassa, controlla anche il clima.",
+      "climateEffects": "Con poco sole cala la produzione degli impianti solari, con poco vento quella degli impianti eolici. Sull'agricoltura influiscono anche la temperatura e la quantità di pioggia. Premendo il pannello del clima puoi vedere come le condizioni di questo mese influiscono sull'efficienza produttiva di ogni struttura. Organizza le strutture tenendo conto che la fornitura cambia con le stagioni.",
+      "climateEffects_week": "Con poco sole cala la produzione degli impianti solari, con poco vento quella degli impianti eolici. Sull'agricoltura influiscono anche la temperatura e la quantità di pioggia. Premendo il pannello del clima puoi vedere come le condizioni di questa settimana influiscono sull'efficienza produttiva di ogni struttura. Organizza le strutture tenendo conto che la fornitura cambia con le stagioni.",
+      "notifications": "Il numero su “Notifiche” indica quanti avvisi e segnalazioni conviene controllare ora. Il numero rosso lampeggiante indica problemi che ostacolano il funzionamento della città e vanno affrontati presto. Il numero giallo indica segnalazioni meno urgenti, come prepararsi alla crescita o problemi che richiedono tempo per migliorare. Per prima cosa premi il pulsante e leggine il contenuto.",
+      "notificationActions": "Se una notifica riguarda una struttura o un quartiere, puoi premere la sua riga per vedere i dettagli. Intervieni in base alla causa: collega la linea elettrica se manca, oppure fai in modo che una struttura a corto di materiali possa procurarseli. Le notifiche sui problemi persistenti scompaiono quando la causa viene risolta. Dopo l'intervento, controlla i risultati del mese successivo.",
+      "epochClock": "Il conto alla rovescia indica il tempo rimanente prima dell'avvio automatico del turno successivo. Questo tempo è solo un riferimento e puoi fermare il conto alla rovescia in qualsiasi momento cliccandoci sopra. Durante questa spiegazione il conto alla rovescia è fermo.",
+      "display": "Dall'aspetto della città è difficile capire se manca elettricità o se il traffico è congestionato. Con “Visualizzazione” nel cockpit puoi scegliere cosa esaminare — come edifici, strade, lotti o quartieri — colorarli sulla mappa in base alle informazioni che ti servono oppure nascondere ciò che non ti serve. Usala quando cerchi strade congestionate o edifici con problemi.",
+      "grading": "Ecco i pulsanti a sinistra dello schermo, dall'alto verso il basso. “Movimento terra” serve a spianare i pendii dove è difficile costruire o a strappare terreno al mare per avere più spazio utilizzabile. Quando vuoi più abitazioni o luoghi di lavoro ma manca il terreno, ti permette di ampliare lo spazio per lo sviluppo della città.",
+      "road": "“Strade, ferrovie e infrastrutture” serve a creare i collegamenti attraverso cui arrivano persone, merci, elettricità e acqua. Collega abitazioni e luoghi di lavoro con le strade, unisci luoghi lontani con i binari e connetti le strutture con linee elettriche e condotte idriche. Questi collegamenti sostengono gli spostamenti dei residenti, gli scambi delle imprese e la fornitura di elettricità e acqua.",
+      "land": "“Lotti” serve a preparare le aree edificabili per gli edifici. Il terreno da solo non basta perché vi sorga un edificio. Sia per aumentare le abitazioni sia per accogliere grandi strutture servono aree edificabili delle dimensioni adatte.",
+      "landDevelopment": "Una volta preparati, i lotti possono essere usati dal comune per costruire i propri edifici e diventano anche lo spazio in cui crescono abitazioni e imprese private. Gli edifici privati sorgono in base alla domanda e alle norme edilizie del quartiere. Quando vuoi più abitazioni o posti di lavoro, controlla anche che ci siano abbastanza lotti liberi.",
+      "district": "“$t(taskbar.menuDistrict)” serve a gestire parti della città come un insieme. Puoi dare un indirizzo diverso a ogni zona, ad esempio un'area prevalentemente residenziale o una in cui concentrare le fabbriche. Poiché in ogni quartiere puoi limitare i tipi di edifici costruibili, puoi stabilire un indirizzo edilizio adatto a tutta la zona.",
+      "districtRules": "Nei dettagli del quartiere puoi decidere quali tipi di edifici si possono costruire. Usali in base alla città che vuoi far crescere, ad esempio per evitare che le fabbriche finiscano in mezzo alle case. Puoi anche confrontare la popolazione e le condizioni di vita dei vari quartieri per capire quali zone hanno bisogno di sostegno.",
+      "construction": "“Costruzione” serve a pianificare gli edifici di cui il comune ha bisogno. Puoi costruire abitazioni, luoghi di lavoro, ospedali, scuole, centrali elettriche e altro. Usalo per aumentare alloggi e posti di lavoro o per colmare le carenze di servizi come sanità, istruzione ed elettricità.",
+      "transport": "“Trasporto pubblico” serve a sostenere gli spostamenti dei residenti in autobus e treno. Puoi definire linee e fermate e regolare tariffe e intervalli tra le corse. Usalo per collegare le abitazioni ai luoghi di lavoro e alle scuole e rendere meno faticosi gli spostamenti casa-lavoro e casa-scuola.",
+      "propPlacement": "“Posizionamento elementi decorativi” serve a collocare alberi, rocce e altri elementi per curare il paesaggio della città. Usalo quando vuoi aggiungere del verde alle strade o abbellire il terreno.",
+      "cityDevelopment": "“Sviluppo automatico della città” serve a pianificare in un colpo solo strade e lotti su un'ampia area. Colora sulla mappa l'area da sviluppare e scegli un tipo di tessuto urbano: strade e lotti vengono preparati tutti insieme. Usalo quando vuoi aprire da zero una nuova zona residenziale o un nuovo centro abitato.",
+      "constructionProjects": "In “Progetti di costruzione” puoi controllare tutti insieme i lavori pianificati e in corso. Guarda quali lavori stanno avanzando e dove si concentrano i costi, e decidi quali portare avanti.",
+      "regulation": "“Norme” è il luogo in cui stabilisci le regole per vivere e lavorare in città. Puoi impostare limiti di velocità, orario di lavoro, accoglienza degli immigrati, previdenza sociale e altro. Decidi a cosa dare più peso tra sicurezza, qualità della vita e crescita della città, e regola le norme in base alla situazione.",
+      "stat": "“Statistiche” serve a verificare i risultati delle tue scelte. Nei grafici puoi seguire l'andamento di popolazione, redditi, pendolarismo, soddisfazione dei residenti, dimensioni dell'economia cittadina, prezzi e altro. Dopo aver cambiato politiche o strutture, controlla se la vita migliora e cosa manca ancora. Questi erano i pulsanti sul lato sinistro.",
+      "flow": "Dopo aver controllato lo stato della città e deciso le costruzioni e la ripartizione del budget, fai avanzare il tempo con “Avvia” nel cockpit. I lavori procedono, i residenti lavorano, le imprese producono e cambiano il bilancio comunale e il punteggio. Possono servire alcuni mesi prima che gli effetti di un piano si vedano.",
+      "execute": "Dopo aver fatto avanzare il tempo, controlla i risultati e le notifiche. Se c'è qualche problema, affrontalo nel piano successivo e fai avanzare di nuovo il tempo. La città cresce ripetendo il ciclo “pianifica → fai avanzare il tempo → controlla i risultati”."
     },
     "scenario4": {
       "title": "Costruisci una ferrovia",

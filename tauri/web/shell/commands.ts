@@ -2,6 +2,7 @@
  * Tauri のコマンドの実装。`src-tauri/src/lib.rs` の invoke_handler に並ぶコマンドを、同じ名前・引数・戻り値で受ける。
  * 引数の名前は Tauri と同じく JS 側の camelCase。失敗は共通のコードとパラメータで iframe へ返す。
  */
+import { finishHudGuide, reportHudGuideTarget, type GuideRect } from "./hudGuide";
 import { advanceOpening, getOpeningStage } from "./opening";
 import { emit } from "./events";
 import { sendUiAction } from "./ipc";
@@ -153,6 +154,9 @@ const commands: Record<string, Command> = {
   dismiss_notification: () => dismissNotification(),
   resize_notification_window: (_caller, args) => resizeNotificationWindow(Number(args.height)),
   finish_parameter_setup: () => finishParameterSetup(),
+  hud_guide_active: () => state.hudGuide === "showing",
+  finish_hud_guide: () => finishHudGuide(),
+  report_hud_guide_target: (caller, args) => reportHudGuideTarget(caller, Number(args.page), (args.rect ?? null) as GuideRect | null),
   open_parameter_edit_window: () => openParameterSetupWindow(true),
   get_parameter_setup_mode: () => state.parameterSetupEditMode,
   close_parameter_setup_window: () => closeParameterSetupWindow(),

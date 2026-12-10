@@ -1557,6 +1557,7 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
         "label": label, "window": window_type, "entity": entity_id, "visible": false
     }));
     let _ = app.emit_to("hintbar", "hintbar:set-text", serde_json::json!({ "owner": label, "text": "" }));
+    crate::hud_guide::start_if_due(app, state);
 
     Ok(())
 }
@@ -1639,6 +1640,7 @@ pub fn on_window_destroyed(app: &AppHandle, state: &SharedState, label: &str) {
         || label == "tutorial"
         || label == "parameter-setup"
         || label == "tips"
+        || label == crate::hud_guide::LABEL
     {
         return;
     }

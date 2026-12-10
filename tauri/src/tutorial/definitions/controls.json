@@ -56,573 +56,12 @@
       ]
     },
     {
-      "id": "controls.cockpit",
+      "id": "controls.camera",
       "legacyStep": 2,
       "phases": [
         {
-          "id": "tools",
-          "textKey": "tutorial.controls.step2.tools",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.visibility",
-              "hud.map"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "cockpit.tools"
-          }
-        },
-        {
-          "id": "tracking",
-          "textKey": "tutorial.controls.step2.tracking",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.citizen_list"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "cockpit.tracking"
-          }
-        },
-        {
-          "id": "bulldozer",
-          "textKey": "tutorial.controls.step2.bulldozer",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.bulldozer"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "cockpit.bulldozer"
-          }
-        },
-        {
-          "id": "services",
-          "textKey": "tutorial.controls.step2.services",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.publicServices"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "cockpit.services"
-          }
-        },
-        {
-          "id": "score",
-          "textKey": "tutorial.controls.step2.score",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.score"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "cockpit.score"
-          }
-        },
-        {
-          "id": "budget",
-          "textKey": "tutorial.controls.step2.budget",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.budget"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "cockpit.budget"
-          }
-        },
-        {
-          "id": "budgetChanges",
-          "textKey": "tutorial.controls.step2.budgetChanges",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.budget"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "cockpit.budgetChanges"
-          }
-        },
-        {
-          "id": "budgetPlanning",
-          "textKey": "tutorial.controls.step2.budgetPlanning",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.budget"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "cockpit.budgetPlanning"
-          }
-        },
-        {
-          "id": "date",
-          "textKey": "tutorial.controls.step2.date",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.date"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "cockpit.date"
-          }
-        },
-        {
-          "id": "climate",
-          "textKey": "tutorial.controls.step2.climate",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.climate"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "cockpit.climate"
-          }
-        },
-        {
-          "id": "climateEffects",
-          "textKey": "tutorial.controls.step2.climateEffects",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.climate"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "cockpit.climateEffects"
-          }
-        },
-        {
-          "id": "notifications",
-          "textKey": "tutorial.controls.step2.notifications",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.notifications"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "cockpit.notifications"
-          }
-        },
-        {
-          "id": "notificationActions",
-          "textKey": "tutorial.controls.step2.notificationActions",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.notifications"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "cockpit.notificationActions"
-          }
-        },
-        {
-          "id": "epochClock",
-          "textKey": "tutorial.controls.step2.epochClock",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.epochClock"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "ack"
-          }
-        }
-      ]
-    },
-    {
-      "id": "controls.display",
-      "legacyStep": 3,
-      "phases": [
-        {
-          "id": "overview",
-          "textKey": "tutorial.controls.step3.description",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.visibility"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "ack"
-          }
-        }
-      ]
-    },
-    {
-      "id": "controls.icons",
-      "legacyStep": 4,
-      "phases": [
-        {
-          "id": "grading",
-          "textKey": "tutorial.controls.step4.grading",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.grading"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "icons.grading"
-          }
-        },
-        {
-          "id": "road",
-          "textKey": "tutorial.controls.step4.road",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.road"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "icons.road"
-          }
-        },
-        {
-          "id": "land",
-          "textKey": "tutorial.controls.step4.land",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.land"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "icons.land"
-          }
-        },
-        {
-          "id": "landDevelopment",
-          "textKey": "tutorial.controls.step4.landDevelopment",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.land"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "icons.landDevelopment"
-          }
-        },
-        {
-          "id": "district",
-          "textKey": "tutorial.controls.step4.district",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.district"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "icons.district"
-          }
-        },
-        {
-          "id": "districtRules",
-          "textKey": "tutorial.controls.step4.districtRules",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.district"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "icons.districtRules"
-          }
-        },
-        {
-          "id": "construction",
-          "textKey": "tutorial.controls.step4.construction",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.construction"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "icons.construction"
-          }
-        },
-        {
-          "id": "transport",
-          "textKey": "tutorial.controls.step4.transport",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.transport"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "icons.transport"
-          }
-        },
-        {
-          "id": "propPlacement",
-          "textKey": "tutorial.controls.step4.propPlacement",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.prop_placement"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "icons.propPlacement"
-          }
-        },
-        {
-          "id": "cityDevelopment",
-          "textKey": "tutorial.controls.step4.cityDevelopment",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.city_development"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "icons.cityDevelopment"
-          }
-        },
-        {
-          "id": "constructionProjects",
-          "textKey": "tutorial.controls.step4.constructionProjects",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.construction_projects"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "icons.constructionProjects"
-          }
-        },
-        {
-          "id": "regulation",
-          "textKey": "tutorial.controls.step4.regulation",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.regulation"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "icons.regulation"
-          }
-        },
-        {
-          "id": "stat",
-          "textKey": "tutorial.controls.step4.stat",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.stat"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "ack"
-          }
-        }
-      ]
-    },
-    {
-      "id": "controls.epoch",
-      "legacyStep": 5,
-      "phases": [
-        {
-          "id": "flow",
-          "textKey": "tutorial.controls.step5.flow",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.execute"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "page",
-            "id": "epoch.flow"
-          }
-        },
-        {
-          "id": "execute",
-          "textKey": "tutorial.controls.step5.execute",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": [
-              "hud.execute"
-            ]
-          },
-          "world": {
-            "mode": "observe"
-          },
-          "until": {
-            "type": "ack"
-          }
-        }
-      ]
-    },
-    {
-      "id": "controls.camera",
-      "legacyStep": 6,
-      "phases": [
-        {
           "id": "move",
-          "textKey": "tutorial.controls.step6.description",
+          "textKey": "tutorial.controls.step2.description",
           "ui": {
             "policy": "highlight",
             "allow": [],
@@ -639,11 +78,11 @@
     },
     {
       "id": "controls.viewmodes",
-      "legacyStep": 7,
+      "legacyStep": 3,
       "phases": [
         {
           "id": "modes",
-          "textKey": "tutorial.controls.step7.description",
+          "textKey": "tutorial.controls.step3.description",
           "ui": {
             "policy": "highlight",
             "allow": [],
@@ -660,11 +99,11 @@
     },
     {
       "id": "controls.boundary",
-      "legacyStep": 8,
+      "legacyStep": 4,
       "phases": [
         {
           "id": "edge",
-          "textKey": "tutorial.controls.step8.description",
+          "textKey": "tutorial.controls.step4.description",
           "ui": {
             "policy": "highlight",
             "allow": [],
@@ -698,11 +137,11 @@
     },
     {
       "id": "controls.expansion",
-      "legacyStep": 9,
+      "legacyStep": 5,
       "phases": [
         {
           "id": "run",
-          "textKey": "tutorial.controls.step9.run",
+          "textKey": "tutorial.controls.step5.run",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -732,7 +171,7 @@
         },
         {
           "id": "proposal",
-          "textKey": "tutorial.controls.step9.proposal",
+          "textKey": "tutorial.controls.step5.proposal",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -783,7 +222,7 @@
         },
         {
           "id": "explain",
-          "textKey": "tutorial.controls.step9.explain",
+          "textKey": "tutorial.controls.step5.explain",
           "ui": {
             "policy": "highlight",
             "allow": [],
@@ -819,11 +258,11 @@
     },
     {
       "id": "controls.road",
-      "legacyStep": 10,
+      "legacyStep": 6,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step10.description",
+          "textKey": "tutorial.controls.step6.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -1131,7 +570,7 @@
         },
         {
           "id": "confirm",
-          "textKey": "tutorial.controls.step10.confirm",
+          "textKey": "tutorial.controls.step6.confirm",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -1242,11 +681,11 @@
     },
     {
       "id": "controls.road_active",
-      "legacyStep": 11,
+      "legacyStep": 7,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step11.description",
+          "textKey": "tutorial.controls.step7.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -1290,11 +729,11 @@
     },
     {
       "id": "controls.parcels",
-      "legacyStep": 12,
+      "legacyStep": 8,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step12.description",
+          "textKey": "tutorial.controls.step8.description",
           "ui": {
             "policy": "highlight",
             "allow": [],
@@ -1333,11 +772,11 @@
     },
     {
       "id": "controls.zone_split",
-      "legacyStep": 13,
+      "legacyStep": 9,
       "phases": [
         {
           "id": "enter",
-          "textKey": "tutorial.controls.step13.description",
+          "textKey": "tutorial.controls.step9.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -1367,7 +806,7 @@
         },
         {
           "id": "create",
-          "textKey": "tutorial.controls.step13.create",
+          "textKey": "tutorial.controls.step9.create",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -1423,11 +862,11 @@
     },
     {
       "id": "controls.zone_explain",
-      "legacyStep": 14,
+      "legacyStep": 10,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step14.description",
+          "textKey": "tutorial.controls.step10.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -1456,11 +895,11 @@
     },
     {
       "id": "controls.zone_detail",
-      "legacyStep": 15,
+      "legacyStep": 11,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step15.description",
+          "textKey": "tutorial.controls.step11.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -1490,11 +929,11 @@
     },
     {
       "id": "controls.regulation",
-      "legacyStep": 16,
+      "legacyStep": 12,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step16.description",
+          "textKey": "tutorial.controls.step12.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -1539,11 +978,11 @@
     },
     {
       "id": "controls.parcel_detail",
-      "legacyStep": 17,
+      "legacyStep": 13,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step17.description",
+          "textKey": "tutorial.controls.step13.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -1580,11 +1019,11 @@
     },
     {
       "id": "controls.regulation_summary",
-      "legacyStep": 18,
+      "legacyStep": 14,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step18.description",
+          "textKey": "tutorial.controls.step14.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -1613,11 +1052,11 @@
     },
     {
       "id": "controls.home",
-      "legacyStep": 19,
+      "legacyStep": 15,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step19.description",
+          "textKey": "tutorial.controls.step15.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -1647,7 +1086,7 @@
         },
         {
           "id": "select",
-          "textKey": "tutorial.controls.step19.select",
+          "textKey": "tutorial.controls.step15.select",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -1718,11 +1157,11 @@
     },
     {
       "id": "controls.home_active",
-      "legacyStep": 20,
+      "legacyStep": 16,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step20.description",
+          "textKey": "tutorial.controls.step16.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -1766,11 +1205,11 @@
     },
     {
       "id": "controls.house",
-      "legacyStep": 21,
+      "legacyStep": 17,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step21.description",
+          "textKey": "tutorial.controls.step17.description",
           "ui": {
             "policy": "highlight",
             "allow": [],
@@ -1804,11 +1243,11 @@
     },
     {
       "id": "controls.solar",
-      "legacyStep": 22,
+      "legacyStep": 18,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step22.description",
+          "textKey": "tutorial.controls.step18.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -1845,7 +1284,7 @@
         },
         {
           "id": "select",
-          "textKey": "tutorial.controls.step22.description",
+          "textKey": "tutorial.controls.step18.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -1910,11 +1349,11 @@
     },
     {
       "id": "controls.substation",
-      "legacyStep": 23,
+      "legacyStep": 19,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step23.description",
+          "textKey": "tutorial.controls.step19.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -1951,7 +1390,7 @@
         },
         {
           "id": "select",
-          "textKey": "tutorial.controls.step23.description",
+          "textKey": "tutorial.controls.step19.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2016,11 +1455,11 @@
     },
     {
       "id": "controls.powerline",
-      "legacyStep": 24,
+      "legacyStep": 20,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step24.description",
+          "textKey": "tutorial.controls.step20.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2062,7 +1501,7 @@
         },
         {
           "id": "variant",
-          "textKey": "tutorial.controls.step24.description",
+          "textKey": "tutorial.controls.step20.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2108,7 +1547,7 @@
         },
         {
           "id": "draw",
-          "textKey": "tutorial.controls.step24.description",
+          "textKey": "tutorial.controls.step20.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2181,11 +1620,11 @@
     },
     {
       "id": "controls.power_received",
-      "legacyStep": 25,
+      "legacyStep": 21,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step25.description",
+          "textKey": "tutorial.controls.step21.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -2233,11 +1672,11 @@
     },
     {
       "id": "controls.power_home",
-      "legacyStep": 26,
+      "legacyStep": 22,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step26.description",
+          "textKey": "tutorial.controls.step22.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -2275,11 +1714,11 @@
     },
     {
       "id": "controls.water_source",
-      "legacyStep": 27,
+      "legacyStep": 23,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step27.description",
+          "textKey": "tutorial.controls.step23.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -2316,7 +1755,7 @@
         },
         {
           "id": "show",
-          "textKey": "tutorial.controls.step27.show",
+          "textKey": "tutorial.controls.step23.show",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -2356,11 +1795,11 @@
     },
     {
       "id": "controls.groundwater",
-      "legacyStep": 28,
+      "legacyStep": 24,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step28.description",
+          "textKey": "tutorial.controls.step24.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2397,7 +1836,7 @@
         },
         {
           "id": "select",
-          "textKey": "tutorial.controls.step28.description",
+          "textKey": "tutorial.controls.step24.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2462,11 +1901,11 @@
     },
     {
       "id": "controls.water_pump",
-      "legacyStep": 29,
+      "legacyStep": 25,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step29.description",
+          "textKey": "tutorial.controls.step25.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2503,7 +1942,7 @@
         },
         {
           "id": "select",
-          "textKey": "tutorial.controls.step29.description",
+          "textKey": "tutorial.controls.step25.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2568,11 +2007,11 @@
     },
     {
       "id": "controls.pipeline",
-      "legacyStep": 30,
+      "legacyStep": 26,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step30.description",
+          "textKey": "tutorial.controls.step26.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2614,7 +2053,7 @@
         },
         {
           "id": "variant",
-          "textKey": "tutorial.controls.step30.description",
+          "textKey": "tutorial.controls.step26.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2660,7 +2099,7 @@
         },
         {
           "id": "draw",
-          "textKey": "tutorial.controls.step30.description",
+          "textKey": "tutorial.controls.step26.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2733,11 +2172,11 @@
     },
     {
       "id": "controls.water_received",
-      "legacyStep": 31,
+      "legacyStep": 27,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step31.description",
+          "textKey": "tutorial.controls.step27.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -2785,11 +2224,11 @@
     },
     {
       "id": "controls.summary",
-      "legacyStep": 32,
+      "legacyStep": 28,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step32.description",
+          "textKey": "tutorial.controls.step28.description",
           "ui": {
             "policy": "highlight",
             "allow": [],

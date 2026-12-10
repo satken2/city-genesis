@@ -27,6 +27,8 @@ export type AppSettings = {
   popup_monitor_index: number;
   /** 初回の案内を提示済みか。 */
   first_launch_presented: boolean;
+  /** Whether the player has read the first-time guide to the cockpit and icon panel to the end. */
+  hud_guide_presented: boolean;
   /** ターンが終わるたびに都市の自動保存へ上書きするか。コアの終了時の自動保存はこの設定によらない。 */
   autosave: boolean;
 };

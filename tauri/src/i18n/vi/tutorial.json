@@ -3,7 +3,7 @@
     "startButton": "Bắt đầu",
     "controls": {
       "title": "Thao tác cơ bản",
-      "description": "Tìm hiểu mục tiêu xây dựng thành phố của một thị trưởng và cách chơi “lập kế hoạch trước, cho thời gian trôi sau”. Sau khi nắm ý nghĩa các thông tin trên màn hình, công dụng của từng nút và cách điều khiển camera, bạn sẽ thực hành kéo dài một con đường để tạo khu dân cư mới, rồi xây nhà ở và đưa điện, nước đến đó.",
+      "description": "Tìm hiểu mục tiêu xây dựng thành phố của một thị trưởng và cách chơi “lập kế hoạch trước, cho thời gian trôi sau”. Sau khi nắm cách điều khiển camera, bạn sẽ thực hành kéo dài một con đường để tạo khu dân cư mới, rồi xây nhà ở và đưa điện, nước đến đó.",
       "step1": {
         "title": "Bắt đầu xây dựng thành phố với vai trò thị trưởng",
         "role": "City Genesis là trò chơi bạn phát triển thành phố trong vai thị trưởng. Bạn lập kế hoạch xây đường sá và công trình, quyết định cách sử dụng đất, thuế và ngân sách cho dịch vụ công. Việc của thị trưởng là tạo môi trường giúp cư dân và doanh nghiệp sinh sống, hoạt động. Nhấn “$t(tutorial.nextButton)” để đọc tiếp.",
@@ -12,165 +12,155 @@
         "epoch_week": "Trong trò chơi này, thời gian trôi theo từng tuần. Trước tiên, hãy quyết định ngân sách và kế hoạch xây dựng, khi đã sẵn sàng thì nhấn “Bắt đầu”. Khi nhấn nút, thời gian trôi đi, công trình được thi công, cư dân và doanh nghiệp hoạt động; bạn xem kết quả rồi tính kế hoạch tiếp theo. Ngày tháng không thay đổi cho đến khi bạn nhấn “Bắt đầu”, nên cứ thong thả suy nghĩ."
       },
       "step2": {
-        "title": "Nắm tình hình thành phố qua buồng lái",
-        "tools": "Buồng lái ở cuối màn hình là nơi kiểm tra tình hình thành phố và cân nhắc việc cần làm tiếp theo. Với “Hiển thị”, bạn có thể tô màu để tìm những nơi đang thiếu hụt hoặc có vấn đề. Với “Bản đồ”, bạn có thể xem vị trí tương quan của toàn thành phố. Dù thành phố rộng đến đâu, chúng cũng giúp bạn tìm ra nơi cần đến.",
-        "tracking": "“Danh sách công dân” là nút để tìm cư dân theo tên, hoặc xem lại cuộc sống và việc đi làm của những cư dân bạn quan tâm. Nếu thêm một người vào danh sách theo dõi trong chi tiết công dân, bạn có thể mở thông tin của người đó từ đây. Hãy dùng khi muốn hiểu cuộc sống của từng người mà con số chung của thành phố không cho thấy.",
-        "bulldozer": "“Xe ủi” dùng để xóa lô đất trống hoặc hủy tòa nhà, con đường đang quy hoạch. Nhấn nút, rồi nhấp vào đối tượng trên màn hình 3D; xong thì nhấn lại nút để tắt. Muốn dỡ bỏ tòa nhà hoặc con đường đã hoàn công, hãy mở chi tiết của đối tượng đó và chọn giải tỏa.",
-        "services": "Các đồng hồ tia sét, giọt nước và con tàu cho biết điện, nước và năng lực xuất nhập khẩu còn dư bao nhiêu. Đồng hồ càng gần đầy thì nhu cầu hoặc lượng xử lý càng lớn và phần dư càng ít. Nhấn vào để xem công trình công cộng và cơ sở xuất nhập khẩu. Trước khi mở rộng thành phố, hãy kiểm tra xem có cần xây thêm cơ sở không.",
-        "score": "“Điểm” là chỉ số tổng hợp cho biết cư dân hài lòng với cuộc sống ở thành phố đến mức nào. Điểm càng cao, thành phố càng dễ sống. Cải thiện nhà ở, việc làm, y tế và môi trường sống sẽ giúp tăng điểm. Khi điểm giảm, hãy tìm xem cư dân đang gặp khó khăn gì.",
-        "budget": "“Ngân sách” cho biết khoản chi dự kiến tháng tới so với thu nhập tháng trước. Khi kim đồng hồ lệch sang phải, chi đang vượt thu. Ngược lại, khi kim lệch sang trái, thành phố đang dư tiền. Hãy kiểm tra trước khi cho thời gian trôi.",
-        "budget_week": "“Ngân sách” cho biết khoản chi dự kiến tuần tới so với thu nhập tuần trước. Khi kim đồng hồ lệch sang phải, chi đang vượt thu. Ngược lại, khi kim lệch sang trái, thành phố đang dư tiền. Hãy kiểm tra trước khi cho thời gian trôi.",
-        "budgetChanges": "Tăng thêm công trình đường sá, cơ sở hay đẩy mạnh mức hoạt động của cơ sở và tốc độ thi công sẽ làm số tiền cần chi tăng lên và đồng hồ ngân sách nhích lên. Giảm mức hoạt động hoặc tốc độ thi công sẽ giảm khoản chi dự kiến. Khi thu thuế tăng, cùng một khoản chi nhưng đồng hồ sẽ hạ xuống.",
-        "budgetPlanning": "Nếu đồng hồ ở mức thấp, thành phố còn dư tiền để chi cho việc phát triển. Hãy cân nhắc đầu tư vào những dịch vụ đang thiếu hoặc các cơ sở sắp cần đến.",
-        "date": "Ngày tháng cho biết thời gian của thành phố đã trôi đến đâu. Hãy dùng nó để theo dõi tiến độ xây dựng hay sự thay đổi của thành phố theo mùa. Trong lúc bạn lập kế hoạch, ngày tháng đứng yên và chỉ cập nhật khi bạn cho thời gian trôi bằng “Bắt đầu”.",
-        "climate": "Các bảng nhiệt độ, lượng mưa, nắng và tốc độ gió cho biết khí hậu trung bình của tháng này. Những điều kiện này ảnh hưởng đến hiệu suất sản xuất của nông nghiệp, điện gió và điện mặt trời. Khi sản lượng nông sản hoặc sản lượng điện thấp, hãy xem cả khí hậu.",
-        "climate_week": "Các bảng nhiệt độ, lượng mưa, nắng và tốc độ gió cho biết khí hậu trung bình của tuần này. Những điều kiện này ảnh hưởng đến hiệu suất sản xuất của nông nghiệp, điện gió và điện mặt trời. Khi sản lượng nông sản hoặc sản lượng điện thấp, hãy xem cả khí hậu.",
-        "climateEffects": "Nắng yếu thì điện mặt trời giảm công suất, gió yếu thì điện gió giảm công suất. Nông nghiệp còn chịu ảnh hưởng của nhiệt độ và lượng mưa. Nhấn vào bảng khí hậu để xem điều kiện tháng này ảnh hưởng thế nào đến hiệu suất sản xuất của từng cơ sở. Hãy tính đến việc nguồn cung thay đổi theo mùa khi xây dựng cơ sở.",
-        "climateEffects_week": "Nắng yếu thì điện mặt trời giảm công suất, gió yếu thì điện gió giảm công suất. Nông nghiệp còn chịu ảnh hưởng của nhiệt độ và lượng mưa. Nhấn vào bảng khí hậu để xem điều kiện tuần này ảnh hưởng thế nào đến hiệu suất sản xuất của từng cơ sở. Hãy tính đến việc nguồn cung thay đổi theo mùa khi xây dựng cơ sở.",
-        "notifications": "Con số ở “Thông báo” là số cảnh báo và lưu ý bạn nên xem ngay. Số màu đỏ và nhấp nháy là những vấn đề đang làm ảnh hưởng đến hoạt động của thành phố, cần xử lý sớm. Số màu vàng là các lưu ý, như chuẩn bị cho tăng trưởng hoặc những vấn đề cần thời gian để cải thiện. Trước hết, hãy nhấn nút để xem nội dung.",
-        "notificationActions": "Khi thông báo có cơ sở hoặc khu vực liên quan, bạn có thể nhấn vào dòng đó để xem chi tiết. Hãy xử lý theo nguyên nhân: đường dây điện chưa nối thì nối lại, cơ sở thiếu nguyên liệu thì tìm cách cung ứng… Thông báo về vấn đề kéo dài sẽ biến mất khi nguyên nhân được khắc phục. Sau khi xử lý, hãy xem kết quả của tháng tiếp theo.",
-        "epochClock": "Bộ đếm ngược là thời gian còn lại cho đến khi lượt tiếp theo tự động bắt đầu. Thời gian này chỉ mang tính tham khảo và bạn có thể nhấp vào để dừng bất cứ lúc nào. Trong phần hướng dẫn, bộ đếm ngược đang được dừng."
-      },
-      "step3": {
-        "title": "Đổi chế độ hiển thị để tìm vấn đề",
-        "description": "Chỉ nhìn bề ngoài thì khó biết thành phố đang thiếu điện hay kẹt xe. Với “Hiển thị” trên buồng lái, bạn có thể chọn đối tượng cần xem như tòa nhà, đường, lô đất, khu vực…, tô màu trên bản đồ theo thông tin cần biết hoặc ẩn những đối tượng không cần. Hãy dùng khi muốn tìm những con đường đang kẹt xe hay tòa nhà đang có vấn đề."
-      },
-      "step4": {
-        "title": "Làm quen với công cụ xây dựng thành phố",
-        "grading": "Lần lượt giới thiệu các nút bên trái màn hình từ trên xuống. “San lấp mặt bằng” dùng để san phẳng sườn dốc khó đặt tòa nhà, hoặc lấn biển để có thêm đất sử dụng. Khi muốn tăng nhà ở hay nơi làm việc mà thiếu đất, công cụ này mở rộng dư địa phát triển cho thành phố.",
-        "road": "“Đường, đường sắt và hạ tầng” là nút để tạo lối đi cho người, hàng hóa, điện và nước. Đường nối nhà ở với nơi làm việc, đường ray nối những nơi xa, đường dây điện và ống nước nối các cơ sở với nhau. Dùng để hỗ trợ việc đi lại của cư dân, giao dịch của doanh nghiệp và việc cung cấp điện, nước.",
-        "land": "“Lô đất” là nút để chuẩn bị khuôn viên cho tòa nhà. Chỉ có đất thôi thì tòa nhà chưa thể mọc lên. Dù muốn tăng nhà ở hay đón một cơ sở lớn, bạn đều cần khuôn viên có diện tích phù hợp.",
-        "landDevelopment": "Khi chuẩn bị lô đất, thành phố có thể dùng làm nơi xây tòa nhà, và đó cũng là nơi nhà ở, doanh nghiệp tư nhân phát triển. Tòa nhà tư nhân được xây tùy theo nhu cầu và quy định xây dựng của khu vực. Khi muốn tăng nhà ở hay nơi làm việc, hãy kiểm tra xem có đủ lô đất trống không.",
-        "district": "“Khu vực” là nút để quản lý từng phần của thành phố như một khối. Bạn có thể đặt định hướng riêng cho từng nơi, như vùng chủ yếu là nhà ở hay vùng muốn tập trung nhà máy. Vì có thể giới hạn loại tòa nhà được xây theo từng khu vực, bạn có thể quyết định định hướng xây dựng phù hợp với cả vùng.",
-        "districtRules": "Trong chi tiết khu vực, bạn có thể quyết định loại tòa nhà được phép xây. Hãy dùng tùy theo thành phố bạn muốn xây dựng, chẳng hạn không để nhà máy lẫn vào khu dân cư. Bạn cũng có thể so sánh dân số và đời sống giữa các khu vực, giúp xác định nơi nào cần hỗ trợ.",
-        "construction": "“Xây dựng” là nút để thành phố lên kế hoạch xây những tòa nhà cần thiết. Bạn có thể xây nhà ở, nơi làm việc, bệnh viện, trường học, nhà máy điện… Dùng để tăng chỗ ở, việc làm, hoặc bù đắp các dịch vụ thành phố đang thiếu như y tế, giáo dục, điện.",
-        "transport": "“Giao thông công cộng” là nút để hỗ trợ việc đi lại của cư dân bằng xe buýt và tàu hỏa. Bạn có thể đặt tuyến, điểm dừng và điều chỉnh giá vé, giãn cách chuyến. Dùng để nối nhà ở với nơi làm việc, trường học, giảm gánh nặng đi làm, đi học.",
-        "propPlacement": "“Đặt vật trang trí” là nút để đặt cây cối, đá… nhằm tô điểm cảnh quan thành phố. Hãy dùng khi muốn thêm mảng xanh cho phố phường hoặc trang trí địa hình.",
-        "cityDevelopment": "“Tự động phát triển đô thị” là nút để quy hoạch cùng lúc đường và lô đất trên một vùng rộng. Tô vùng muốn phát triển trên bản đồ và chọn kiểu phố, đường và lô đất sẽ được chuẩn bị một lượt. Hãy dùng khi khai phá khu dân cư hay khu đô thị mới từ đầu.",
-        "constructionProjects": "Trong “Dự án xây dựng”, bạn có thể xem tổng hợp các công trình đang quy hoạch và đang thi công. Hãy xem công trình nào đang tiến triển, chi phí đang dồn vào đâu để quyết định nên đẩy công trình nào.",
-        "regulation": "“Quy định” là nơi đặt ra các quy tắc để sống và làm việc trong thành phố. Bạn có thể thiết lập tốc độ tối đa, giờ làm việc, tiếp nhận người nhập cư, an sinh xã hội… Hãy cân nhắc nên coi trọng an toàn, sự thoải mái trong cuộc sống hay tăng trưởng, rồi điều chỉnh theo tình hình.",
-        "stat": "“Thống kê” là nút để xem kết quả xây dựng thành phố. Bạn có thể xem biểu đồ biến động của dân số, thu nhập, việc đi làm, mức hài lòng của cư dân, quy mô kinh tế, giá cả… Sau khi thay đổi chính sách hay cơ sở, hãy kiểm tra xem đời sống có tốt lên không và còn thiếu gì. Trên đây là các nút bên trái."
-      },
-      "step5": {
-        "title": "Thực hiện kế hoạch và xem kết quả",
-        "flow": "Sau khi xem tình hình thành phố và tính toán việc xây dựng, phân bổ ngân sách cần thiết, hãy nhấn “Bắt đầu” trên buồng lái để cho thời gian trôi. Công trình được thi công, cư dân đi làm, doanh nghiệp sản xuất, thu chi và điểm của thành phố thay đổi. Có khi phải mất vài tháng kế hoạch mới phát huy tác dụng.",
-        "execute": "Sau khi cho thời gian trôi, hãy xem kết quả và thông báo. Nếu có vấn đề, hãy xử lý trong kế hoạch tiếp theo rồi lại cho thời gian trôi. Bạn phát triển thành phố bằng cách lặp lại “lập kế hoạch → cho thời gian trôi → xem kết quả”. Lúc này chưa cần nhấn “Bắt đầu”. Nhấn “$t(tutorial.nextButton)” để chuyển sang phần điều khiển camera."
-      },
-      "step6": {
         "title": "Di chuyển camera",
         "description": "Bạn có thể điều khiển camera như sau: kéo chuột trái để dời góc nhìn, kéo chuột phải để xoay, W, A, S, D (phím mũi tên) để di chuyển, Q, E để xoay, R, F để đổi độ cao, cuộn chuột để phóng to/thu nhỏ. Hãy thử di chuyển camera rồi nhấn “$t(tutorial.nextButton)”."
       },
-      "step7": {
+      "step3": {
         "title": "Chế độ bay và chế độ quay phim",
         "description": "Camera có hai chế độ đặc biệt. Vào “chế độ bay” bằng Shift+F: dùng W, A, S, D để tiến theo hướng nhìn, chuột để nhìn quanh, R, F để bay lên, hạ xuống, và Esc để thoát. “Chế độ quay phim” bắt đầu bằng nút ở góc trên bên trái màn hình, giúp bạn vừa bay vòng quanh vừa ngắm thành phố: dùng chuột để nhìn quanh, Shift để chuyển giữa bay vòng và di chuyển, Space để tạm dừng, Backspace để phát ngược, Esc để kết thúc. Trong cả hai chế độ, các bảng trên màn hình sẽ ẩn đi và hiện lại khi nhấn Esc để thoát. Sau khi thử các chế độ, nhấn Esc để trở lại màn hình chính rồi nhấn “$t(tutorial.nextButton)”."
       },
-      "step8": {
+      "step4": {
         "title": "Xem ranh giới thành phố",
         "description": "Camera đang ở rìa phía đông thị trấn. Bạn có thể xây dựng trong vùng hình chữ nhật hiển thị địa hình chi tiết. Camera cũng chỉ di chuyển trong vùng này. Nhấn “$t(tutorial.nextButton)” để bắt đầu xây khu dân cư."
       },
-      "step9": {
+      "step5": {
         "title": "Để thành phố tự mở rộng",
         "run": "Trước tiên, hãy cho thời gian trôi. Nhấn “Bắt đầu” trên buồng lái đúng một lần.",
         "proposal": "Khi lô đất trống còn ít, thành phố sẽ đề xuất mở rộng mạng lưới đường vào cuối lượt. Trên bản đồ, các đường kẻ là đường mới, còn các ô vuông là lô đất sẽ hình thành khi đường hoàn công. Kiểm tra chi phí ước tính rồi nhấn “OK” để phê duyệt đề xuất.",
         "explain": "Các tuyến đường được phê duyệt sẽ chuyển sang “Đã lên kế hoạch xây dựng”. Khi hoàn công, lô đất sẽ hình thành dọc theo đường, rồi cư dân và doanh nghiệp bắt đầu xây nhà. Bạn không cần chờ đề xuất: bạn cũng có thể tô một khu vực bằng “Tự động phát triển đô thị” trên bảng biểu tượng để mở rộng thành phố. Tiếp theo, hãy tự tay làm một con đường nhé. Nhấn “Tiếp”."
       },
-      "step10": {
+      "step6": {
         "title": "Kéo dài con đường",
         "description": "Từ đây, bạn sẽ thực sự tạo một khu dân cư để đón cư dân mới. Nhà ở hay nơi làm việc mà không được nối bằng đường thì người không qua lại được, hàng hóa cũng không đến được. Trước tiên, hãy kéo dài con phố đông – tây của thị trấn về phía tây để làm lối vào khu dân cư. Nhấn “Đường, đường sắt và hạ tầng” trên bảng biểu tượng để mở bảng xây dựng.",
         "confirm": "Đất dọc theo đường sẽ được chia thành lô đất khi con đường hoàn công. Diện tích mỗi lô có thể chọn riêng cho từng bên đường tại mục “Lô đất ven đường tạo khi hoàn công” trong bảng xây dựng. Hãy quyết định theo loại tòa nhà muốn đón: khu dân cư thì lô nhỏ, nhà máy hay đất nông nghiệp thì lô rộng. Lần này là khu dân cư nên cứ giữ nguyên. Nhấn “Xác nhận” trong bảng xây dựng để lưu, rồi nhấn nút “Tiếp”."
       },
-      "step11": {
+      "step7": {
         "title": "Hoàn thành con đường",
         "description": "Con đường vẫn đang ở trạng thái “Đã lên kế hoạch xây dựng”. Chỉ lập kế hoạch thì chưa dùng được; phải thi công xong thì người và xe mới qua lại được. Hãy nhấn “Bắt đầu” trên buồng lái 2–3 lần để cho thời gian trôi và chờ đường hoàn công. Trong thời gian thi công, mỗi tháng đều tốn chi phí xây dựng.",
         "description_week": "Con đường vẫn đang ở trạng thái “Đã lên kế hoạch xây dựng”. Chỉ lập kế hoạch thì chưa dùng được; phải thi công xong thì người và xe mới qua lại được. Hãy nhấn “Bắt đầu” trên buồng lái 2–3 lần để cho thời gian trôi và chờ đường hoàn công. Trong thời gian thi công, mỗi tuần đều tốn chi phí xây dựng."
       },
-      "step12": {
+      "step8": {
         "title": "Đã có lô đất",
         "description": "Con đường đã hoàn công và các lô đất đã hình thành dọc theo đường. Tòa nhà chỉ có thể xây trên lô đất, và nhờ lô đất giáp đường mà người và hàng hóa có thể ra vào. Khi muốn thêm lô đất dọc theo con đường có sẵn, bạn có thể tạo bằng “Lô đất” trên bảng biểu tượng."
       },
-      "step13": {
+      "step9": {
         "title": "Tạo khu vực",
         "description": "Trước khi xây tòa nhà, hãy quyết định con phố này sẽ phát triển thành nơi như thế nào. Nếu không có định hướng, nhà máy có thể mọc ngay cạnh nhà ở. Định hướng cho từng nơi được đặt theo đơn vị “khu vực”. Khu vực được đặt theo từng con đường, và lô đất thuộc khu vực của con đường mà nó giáp mặt. Nhấn “Khu vực” trên bảng biểu tượng để mở cửa sổ chỉnh sửa khu vực, bạn sẽ thấy hiện cả thị trấn đang là một khu vực duy nhất.",
         "create": "Chọn cách tô “Theo bên đường”. Chuyển công cụ sang “Tạo khu vực mới”, rồi giữ phím Ctrl và vẽ dọc theo con đường vừa kéo dài. Hai bên con đường đã vẽ cùng các lô đất giáp với nó sẽ trở thành khu vực mới."
       },
-      "step14": {
+      "step10": {
         "title": "Đã chia khu vực",
         "description": "Con phố mới đã được tách thành một khu vực riêng với trung tâm thị trấn. Vì có thể xem tổng hợp dân số, giá cả hay quyết định loại tòa nhà được xây theo từng khu vực, bạn có thể xây dựng thành phố phù hợp với từng nơi. Xem xong, hãy đóng cửa sổ chỉnh sửa khu vực."
       },
-      "step15": {
+      "step11": {
         "title": "Mở chi tiết khu vực",
         "description": "Hãy thiết lập để khu vực mới thành khu dân cư. Dùng biểu tượng ở góc dưới bên trái màn hình để hiện khu vực, nhấp vào nhãn của khu vực vừa tạo để mở chi tiết khu vực."
       },
-      "step16": {
+      "step12": {
         "title": "Chọn làm khu dân cư",
         "description": "Trong phần quy định xây dựng ở phía dưới bảng, bạn có thể chọn loại tòa nhà được xây trên các lô đất của khu vực này. Vì muốn nơi đây là khu dân cư yên bình, hãy nhấp để tắt tất cả các loại tòa nhà trừ “Chung cư” và “Nhà riêng”."
       },
-      "step17": {
+      "step13": {
         "title": "Kiểm tra lô đất",
         "description": "Quy định đặt cho khu vực sẽ áp dụng cho tất cả lô đất trong khu vực đó. Hãy nhấp vào lô đất có điểm đánh dấu màu vàng để mở chi tiết lô đất."
       },
-      "step18": {
+      "step14": {
         "title": "Quy định đã được áp dụng",
         "description": "Nhìn xuống phía dưới bảng lô đất, bạn sẽ thấy quy định chỉ cho phép “Chung cư” và “Nhà riêng” mà bạn đặt cho khu vực đã được áp dụng. Giờ đây, các lô đất trên con phố này chỉ có thể xây nhà ở. Không cần thiết lập từng lô, chỉ cần đặt định hướng cho khu vực là cả con phố sẽ theo định hướng đó."
       },
-      "step19": {
+      "step15": {
         "title": "Xây nhà ở",
         "description": "Đã đến lúc chuẩn bị chỗ ở. Thông thường, khi có người muốn đến sống, khu vực tư nhân sẽ tự động xây nhà ở; nhưng nếu thành phố xây nhà ở công, tình trạng thiếu nhà sẽ được bù đắp ngay. Ở đây, hãy xây một chung cư công. Nhấn “Xây dựng” trên bảng biểu tượng.",
         "select": "Chọn “Chung cư” trong nhóm “Nhà ở”, nhấp vào một lô đất tùy ý trong khu vực mới để chọn làm nơi xây dựng, rồi nhấn “Xác nhận”."
       },
-      "step20": {
+      "step16": {
         "title": "Hoàn thành nhà ở",
         "description": "Cũng như đường, tòa nhà chỉ mới được quy hoạch thì chưa thể ở. Chung cư cần hơn nửa năm để hoàn công. Hãy nhấn “Bắt đầu” để cho thời gian trôi và chờ hoàn công."
       },
-      "step21": {
+      "step17": {
         "title": "Kiểm tra xem điện đã đến chưa",
         "description": "Có nhà ở mà không có điện, nước thì cũng không thể sinh sống. Thị trấn này vẫn chưa có nhà máy điện lẫn hệ thống cấp nước. Hãy nhấp vào chung cư có điểm đánh dấu màu vàng nơi người dân đang sống để mở chi tiết, chọn một bên thuê trong thẻ “Thông tin tòa nhà”, rồi mở thẻ “Cung cầu và giao dịch”; bạn sẽ thấy lượng điện nhận được đang là 0."
       },
-      "step22": {
+      "step18": {
         "title": "Xây nhà máy điện mặt trời",
         "description": "Muốn đưa điện đến, trước hết cần có nhà máy điện để tạo ra điện. Hãy xây “Nhà máy điện mặt trời” trên lô đất có điểm đánh dấu màu vàng. Bình thường cần thời gian để hoàn công, nhưng vì đây là phần hướng dẫn nên thời gian thi công sẽ được bỏ qua."
       },
-      "step23": {
+      "step19": {
         "title": "Xây trạm biến áp",
         "description": "Điện cao thế do nhà máy điện tạo ra chưa thể dùng ngay trong gia đình. Trạm biến áp sẽ chuyển nó thành điện dùng cho gia đình và phân phối đến các tòa nhà xung quanh được nối bằng đường. Hãy xây “Trạm biến áp” trên lô đất có điểm đánh dấu màu vàng gần chung cư."
       },
-      "step24": {
+      "step20": {
         "title": "Nối bằng đường dây điện",
         "description": "Dù nhà máy điện và trạm biến áp cách xa nhau, chỉ cần có đường dẫn điện là chúng sẽ được nối với nhau. Mở “Đường, đường sắt và hạ tầng” trên bảng biểu tượng, chọn “Đường dây điện” trong mục “Điện”, rồi kéo dây từ điểm đấu nối của nhà máy điện mặt trời đến điểm đấu nối của trạm biến áp. Nếu nối thẳng hai điểm đấu nối, bạn chỉ cần kéo một đường."
       },
-      "step25": {
+      "step21": {
         "title": "Kiểm tra việc cấp điện",
         "description": "Nối xong rồi, hãy kiểm tra xem điện có thực sự chạy không. Nhấn “Bắt đầu” để cho thời gian trôi, nhấp vào trạm biến áp để mở chi tiết, rồi kiểm tra trong thẻ “Cung cầu và giao dịch” rằng lượng điện cao thế nhận vào khác 0. Có thể mất vài tháng để nhà máy điện bắt đầu hoạt động và điện đến nơi."
       },
-      "step26": {
+      "step22": {
         "title": "Điện đã đến từng nhà",
         "description": "Từ chi tiết chung cư, mở thẻ “Cung cầu và giao dịch” của bên thuê như lần kiểm tra đầu tiên, và xác nhận lượng điện nhận được đã khác 0. Đôi khi cần cho thời gian trôi thêm 1–2 tháng nữa thì điện mới đến các hộ gia đình. Nhà máy điện tạo ra điện, đường dây điện truyền tải, trạm biến áp phân phối. Chỉ khi cả ba được nối với nhau, điện mới đến được từng nhà."
       },
-      "step27": {
+      "step23": {
         "title": "Tìm nguồn nước",
         "description": "Tiếp theo là nước máy. Nước máy được bơm từ nước ngầm lên rồi đưa vào thị trấn. Trước hết, hãy tìm xem nơi nào có thể bơm nước lên. Nhấn “Hiển thị” trên buồng lái để mở bảng hiển thị.",
         "show": "Chọn “Tài nguyên thiên nhiên” trong các thẻ xếp dọc, rồi chuyển sang “Hiện”. Những chỗ màu xanh nhạt trên bản đồ là nguồn nước. Hãy nhấp vào nguồn nước có điểm đánh dấu màu vàng để mở chi tiết."
       },
-      "step28": {
+      "step24": {
         "title": "Xây trạm bơm nước ngầm",
         "description": "Trạm bơm nước ngầm là cơ sở bơm nước dưới lòng đất lên, nên phải xây ở nơi có nguồn nước. Để vận hành còn cần điện và người làm, đó là lý do ta đưa điện đến trước. Hãy xây “Trạm bơm nước ngầm” trên lô đất có điểm đánh dấu màu vàng nằm trên nguồn nước. Vì đây là phần hướng dẫn nên thời gian thi công sẽ được bỏ qua."
       },
-      "step29": {
+      "step25": {
         "title": "Xây trạm bơm cấp nước",
         "description": "Nước bơm lên chưa thể phân phối ngay cho các hộ gia đình. Cũng như trạm biến áp phân phối điện, trạm bơm cấp nước sẽ phân phối nước đến các tòa nhà xung quanh được nối bằng đường. Hãy xây “Trạm bơm cấp nước” trên lô đất có điểm đánh dấu màu vàng gần chung cư."
       },
-      "step30": {
+      "step26": {
         "title": "Nối bằng ống dẫn nước",
         "description": "Cần có đường ống để đưa nước từ trạm bơm nước ngầm đến trạm bơm cấp nước. Mở “Đường, đường sắt và hạ tầng” trên bảng biểu tượng, chọn “Ống dẫn nước” trong mục “Cấp nước”, rồi kéo ống từ điểm đấu nối của trạm bơm nước ngầm đến điểm đấu nối của trạm bơm cấp nước. Để không vướng vào đường và đường dây điện, hãy vòng rộng sang phía đông khi đặt ống."
       },
-      "step31": {
+      "step27": {
         "title": "Kiểm tra việc cấp nước",
         "description": "Nhấn “Bắt đầu” để cho thời gian trôi, nhấp vào trạm bơm cấp nước để mở chi tiết, rồi kiểm tra trong thẻ “Cung cầu và giao dịch” rằng lượng nước cao áp nhận vào khác 0. Có thể mất vài tháng để trạm bơm nước ngầm tuyển đủ người làm và nước đến nơi."
       },
-      "step32": {
+      "step28": {
         "title": "Đã nắm được những điều cơ bản",
         "description": "Nước đã đến trạm bơm cấp nước, nên các hộ gia đình xung quanh cũng có thể dùng nước máy. Làm đường, chuẩn bị lô đất, đặt định hướng cho khu vực, xây nhà ở, rồi đưa điện và nước đến. Đó là trình tự cơ bản của việc xây dựng thành phố. Nhấn “$t(tutorial.nextButton)” để hoàn tất phần hướng dẫn thao tác cơ bản."
       }
+    },
+    "hudGuide": {
+      "tools": "Buồng lái ở cuối màn hình là nơi kiểm tra tình hình thành phố và cân nhắc việc cần làm tiếp theo. Với “Hiển thị”, bạn có thể tô màu để tìm những nơi đang thiếu hụt hoặc có vấn đề. Với “Bản đồ”, bạn có thể xem vị trí tương quan của toàn thành phố. Dù thành phố rộng đến đâu, chúng cũng giúp bạn tìm ra nơi cần đến.",
+      "tracking": "“Danh sách công dân” là nút để tìm cư dân theo tên, hoặc xem lại cuộc sống và việc đi làm của những cư dân bạn quan tâm. Nếu thêm một người vào danh sách theo dõi trong chi tiết công dân, bạn có thể mở thông tin của người đó từ đây. Hãy dùng khi muốn hiểu cuộc sống của từng người mà con số chung của thành phố không cho thấy.",
+      "bulldozer": "“Xe ủi” dùng để xóa lô đất trống hoặc hủy tòa nhà, con đường đang quy hoạch. Nhấn nút, rồi nhấp vào đối tượng trên màn hình 3D; xong thì nhấn lại nút để tắt. Muốn dỡ bỏ tòa nhà hoặc con đường đã hoàn công, hãy mở chi tiết của đối tượng đó và chọn giải tỏa.",
+      "services": "Các đồng hồ tia sét, giọt nước và con tàu cho biết điện, nước và năng lực xuất nhập khẩu còn dư bao nhiêu. Đồng hồ càng gần đầy thì nhu cầu hoặc lượng xử lý càng lớn và phần dư càng ít. Nhấn vào để xem công trình công cộng và cơ sở xuất nhập khẩu. Trước khi mở rộng thành phố, hãy kiểm tra xem có cần xây thêm cơ sở không.",
+      "score": "“Điểm” là chỉ số tổng hợp cho biết cư dân hài lòng với cuộc sống ở thành phố đến mức nào. Điểm càng cao, thành phố càng dễ sống. Cải thiện nhà ở, việc làm, y tế và môi trường sống sẽ giúp tăng điểm. Khi điểm giảm, hãy tìm xem cư dân đang gặp khó khăn gì.",
+      "budget": "“Ngân sách” cho biết khoản chi dự kiến tháng tới so với thu nhập tháng trước. Khi kim đồng hồ lệch sang phải, chi đang vượt thu. Ngược lại, khi kim lệch sang trái, thành phố đang dư tiền. Hãy kiểm tra trước khi cho thời gian trôi.",
+      "budget_week": "“Ngân sách” cho biết khoản chi dự kiến tuần tới so với thu nhập tuần trước. Khi kim đồng hồ lệch sang phải, chi đang vượt thu. Ngược lại, khi kim lệch sang trái, thành phố đang dư tiền. Hãy kiểm tra trước khi cho thời gian trôi.",
+      "budgetChanges": "Tăng thêm công trình đường sá, cơ sở hay đẩy mạnh mức hoạt động của cơ sở và tốc độ thi công sẽ làm số tiền cần chi tăng lên và đồng hồ ngân sách nhích lên. Giảm mức hoạt động hoặc tốc độ thi công sẽ giảm khoản chi dự kiến. Khi thu thuế tăng, cùng một khoản chi nhưng đồng hồ sẽ hạ xuống.",
+      "budgetPlanning": "Nếu đồng hồ ở mức thấp, thành phố còn dư tiền để chi cho việc phát triển. Hãy cân nhắc đầu tư vào những dịch vụ đang thiếu hoặc các cơ sở sắp cần đến.",
+      "date": "Ngày tháng cho biết thời gian của thành phố đã trôi đến đâu. Hãy dùng nó để theo dõi tiến độ xây dựng hay sự thay đổi của thành phố theo mùa. Trong lúc bạn lập kế hoạch, ngày tháng đứng yên và chỉ cập nhật khi bạn cho thời gian trôi bằng “Bắt đầu”.",
+      "climate": "Các bảng nhiệt độ, lượng mưa, nắng và tốc độ gió cho biết khí hậu trung bình của tháng này. Những điều kiện này ảnh hưởng đến hiệu suất sản xuất của nông nghiệp, điện gió và điện mặt trời. Khi sản lượng nông sản hoặc sản lượng điện thấp, hãy xem cả khí hậu.",
+      "climate_week": "Các bảng nhiệt độ, lượng mưa, nắng và tốc độ gió cho biết khí hậu trung bình của tuần này. Những điều kiện này ảnh hưởng đến hiệu suất sản xuất của nông nghiệp, điện gió và điện mặt trời. Khi sản lượng nông sản hoặc sản lượng điện thấp, hãy xem cả khí hậu.",
+      "climateEffects": "Nắng yếu thì điện mặt trời giảm công suất, gió yếu thì điện gió giảm công suất. Nông nghiệp còn chịu ảnh hưởng của nhiệt độ và lượng mưa. Nhấn vào bảng khí hậu để xem điều kiện tháng này ảnh hưởng thế nào đến hiệu suất sản xuất của từng cơ sở. Hãy tính đến việc nguồn cung thay đổi theo mùa khi xây dựng cơ sở.",
+      "climateEffects_week": "Nắng yếu thì điện mặt trời giảm công suất, gió yếu thì điện gió giảm công suất. Nông nghiệp còn chịu ảnh hưởng của nhiệt độ và lượng mưa. Nhấn vào bảng khí hậu để xem điều kiện tuần này ảnh hưởng thế nào đến hiệu suất sản xuất của từng cơ sở. Hãy tính đến việc nguồn cung thay đổi theo mùa khi xây dựng cơ sở.",
+      "notifications": "Con số ở “Thông báo” là số cảnh báo và lưu ý bạn nên xem ngay. Số màu đỏ và nhấp nháy là những vấn đề đang làm ảnh hưởng đến hoạt động của thành phố, cần xử lý sớm. Số màu vàng là các lưu ý, như chuẩn bị cho tăng trưởng hoặc những vấn đề cần thời gian để cải thiện. Trước hết, hãy nhấn nút để xem nội dung.",
+      "notificationActions": "Khi thông báo có cơ sở hoặc khu vực liên quan, bạn có thể nhấn vào dòng đó để xem chi tiết. Hãy xử lý theo nguyên nhân: đường dây điện chưa nối thì nối lại, cơ sở thiếu nguyên liệu thì tìm cách cung ứng… Thông báo về vấn đề kéo dài sẽ biến mất khi nguyên nhân được khắc phục. Sau khi xử lý, hãy xem kết quả của tháng tiếp theo.",
+      "epochClock": "Bộ đếm ngược là thời gian còn lại cho đến khi lượt tiếp theo tự động bắt đầu. Thời gian này chỉ mang tính tham khảo và bạn có thể nhấp vào để dừng bất cứ lúc nào. Trong lúc hiển thị phần giải thích này, bộ đếm ngược đang được dừng.",
+      "display": "Chỉ nhìn bề ngoài thì khó biết thành phố đang thiếu điện hay kẹt xe. Với “Hiển thị” trên buồng lái, bạn có thể chọn đối tượng cần xem như tòa nhà, đường, lô đất, khu vực…, tô màu trên bản đồ theo thông tin cần biết hoặc ẩn những đối tượng không cần. Hãy dùng khi muốn tìm những con đường đang kẹt xe hay tòa nhà đang có vấn đề.",
+      "grading": "Lần lượt giới thiệu các nút bên trái màn hình từ trên xuống. “San lấp mặt bằng” dùng để san phẳng sườn dốc khó đặt tòa nhà, hoặc lấn biển để có thêm đất sử dụng. Khi muốn tăng nhà ở hay nơi làm việc mà thiếu đất, công cụ này mở rộng dư địa phát triển cho thành phố.",
+      "road": "“Đường, đường sắt và hạ tầng” là nút để tạo lối đi cho người, hàng hóa, điện và nước. Đường nối nhà ở với nơi làm việc, đường ray nối những nơi xa, đường dây điện và ống nước nối các cơ sở với nhau. Dùng để hỗ trợ việc đi lại của cư dân, giao dịch của doanh nghiệp và việc cung cấp điện, nước.",
+      "land": "“Lô đất” là nút để chuẩn bị khuôn viên cho tòa nhà. Chỉ có đất thôi thì tòa nhà chưa thể mọc lên. Dù muốn tăng nhà ở hay đón một cơ sở lớn, bạn đều cần khuôn viên có diện tích phù hợp.",
+      "landDevelopment": "Khi chuẩn bị lô đất, thành phố có thể dùng làm nơi xây tòa nhà, và đó cũng là nơi nhà ở, doanh nghiệp tư nhân phát triển. Tòa nhà tư nhân được xây tùy theo nhu cầu và quy định xây dựng của khu vực. Khi muốn tăng nhà ở hay nơi làm việc, hãy kiểm tra xem có đủ lô đất trống không.",
+      "district": "“Khu vực” là nút để quản lý từng phần của thành phố như một khối. Bạn có thể đặt định hướng riêng cho từng nơi, như vùng chủ yếu là nhà ở hay vùng muốn tập trung nhà máy. Vì có thể giới hạn loại tòa nhà được xây theo từng khu vực, bạn có thể quyết định định hướng xây dựng phù hợp với cả vùng.",
+      "districtRules": "Trong chi tiết khu vực, bạn có thể quyết định loại tòa nhà được phép xây. Hãy dùng tùy theo thành phố bạn muốn xây dựng, chẳng hạn không để nhà máy lẫn vào khu dân cư. Bạn cũng có thể so sánh dân số và đời sống giữa các khu vực, giúp xác định nơi nào cần hỗ trợ.",
+      "construction": "“Xây dựng” là nút để thành phố lên kế hoạch xây những tòa nhà cần thiết. Bạn có thể xây nhà ở, nơi làm việc, bệnh viện, trường học, nhà máy điện… Dùng để tăng chỗ ở, việc làm, hoặc bù đắp các dịch vụ thành phố đang thiếu như y tế, giáo dục, điện.",
+      "transport": "“Giao thông công cộng” là nút để hỗ trợ việc đi lại của cư dân bằng xe buýt và tàu hỏa. Bạn có thể đặt tuyến, điểm dừng và điều chỉnh giá vé, giãn cách chuyến. Dùng để nối nhà ở với nơi làm việc, trường học, giảm gánh nặng đi làm, đi học.",
+      "propPlacement": "“Đặt vật trang trí” là nút để đặt cây cối, đá… nhằm tô điểm cảnh quan thành phố. Hãy dùng khi muốn thêm mảng xanh cho phố phường hoặc trang trí địa hình.",
+      "cityDevelopment": "“Tự động phát triển đô thị” là nút để quy hoạch cùng lúc đường và lô đất trên một vùng rộng. Tô vùng muốn phát triển trên bản đồ và chọn kiểu phố, đường và lô đất sẽ được chuẩn bị một lượt. Hãy dùng khi khai phá khu dân cư hay khu đô thị mới từ đầu.",
+      "constructionProjects": "Trong “Dự án xây dựng”, bạn có thể xem tổng hợp các công trình đang quy hoạch và đang thi công. Hãy xem công trình nào đang tiến triển, chi phí đang dồn vào đâu để quyết định nên đẩy công trình nào.",
+      "regulation": "“Quy định” là nơi đặt ra các quy tắc để sống và làm việc trong thành phố. Bạn có thể thiết lập tốc độ tối đa, giờ làm việc, tiếp nhận người nhập cư, an sinh xã hội… Hãy cân nhắc nên coi trọng an toàn, sự thoải mái trong cuộc sống hay tăng trưởng, rồi điều chỉnh theo tình hình.",
+      "stat": "“Thống kê” là nút để xem kết quả xây dựng thành phố. Bạn có thể xem biểu đồ biến động của dân số, thu nhập, việc đi làm, mức hài lòng của cư dân, quy mô kinh tế, giá cả… Sau khi thay đổi chính sách hay cơ sở, hãy kiểm tra xem đời sống có tốt lên không và còn thiếu gì. Trên đây là các nút bên trái.",
+      "flow": "Sau khi xem tình hình thành phố và tính toán việc xây dựng, phân bổ ngân sách cần thiết, hãy nhấn “Bắt đầu” trên buồng lái để cho thời gian trôi. Công trình được thi công, cư dân đi làm, doanh nghiệp sản xuất, thu chi và điểm của thành phố thay đổi. Có khi phải mất vài tháng kế hoạch mới phát huy tác dụng.",
+      "execute": "Sau khi cho thời gian trôi, hãy xem kết quả và thông báo. Nếu có vấn đề, hãy xử lý trong kế hoạch tiếp theo rồi lại cho thời gian trôi. Bạn phát triển thành phố bằng cách lặp lại “lập kế hoạch → cho thời gian trôi → xem kết quả”."
     },
     "scenario4": {
       "title": "Xây dựng đường sắt",

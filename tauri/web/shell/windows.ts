@@ -7,6 +7,7 @@ import { APP_PAGE } from "./config";
 import { emit, emitTo } from "./events";
 import * as host from "./host";
 import type { Placement } from "./host";
+import { LABEL as HUD_GUIDE_LABEL, createHudGuideWindow, startHudGuideIfDue } from "./hudGuide";
 import { sendUiAction } from "./ipc";
 import { loadSettings } from "./settings";
 import {
@@ -139,10 +140,10 @@ function notificationPlacement(height: number): Placement {
 
 /**
  * 起動時に作る常駐ウィンドウ(`lib.rs` の setup)。どれも非表示で作り、必要になったときに表示する。
- * HUD の組とヒントバーの有無はページの入口が決める(開発用の地図ページはコックピットの代わりに上部バーを置き、
- * 3D 画面の操作を案内するヒントバーは置かない)。
+ * HUD の組と案内の有無はページの入口が決める(開発用の地図ページはコックピットの代わりに上部バーを置き、
+ * 3D 画面の操作を案内するヒントバーと、コックピットを説明する初回の案内は置かない)。
  */
-export function createStartupWindows(hud: HudWindowSpec[] = DESKTOP_HUD, hintbar = true): void {
+export function createStartupWindows(hud: HudWindowSpec[] = DESKTOP_HUD, guides = true): void {
   host.createWindow("topmenu", {
     url: appUrl(),
     placement: centeredOnMonitor(TOPMENU_WIDTH, TOPMENU_HEIGHT),
@@ -157,7 +158,7 @@ export function createStartupWindows(hud: HudWindowSpec[] = DESKTOP_HUD, hintbar
     host.createWindow(label, { url: page ?? appUrl(), placement: { x: 0, y: 0, width, height }, visible: false, title });
   }
   layoutHudWindows(null, null);
-  if (hintbar) host.createWindow("hintbar", { url: appUrl(), placement: hintbarPlacement(), visible: false, title: "Hintbar", clickThrough: true });
+  if (guides) host.createWindow("hintbar", { url: appUrl(), placement: hintbarPlacement(), visible: false, title: "Hintbar", clickThrough: true });
   host.createWindow("tutorial", { url: appUrl(), placement: tutorialPlacement(), visible: false, title: "Tutorial" });
   host.createWindow("notification", {
     url: appUrl(),
@@ -165,6 +166,7 @@ export function createStartupWindows(hud: HudWindowSpec[] = DESKTOP_HUD, hintbar
     visible: false,
     title: "Notification",
   });
+  if (guides) createHudGuideWindow(appUrl());
 }
 
 /** 表示領域の大きさが変わったとき、モニターに合わせて置く固定のウィンドウを置き直す。 */
@@ -174,6 +176,7 @@ export function relayoutForViewport(): void {
   if (host.hasWindow("hintbar")) host.place("hintbar", hintbarPlacement());
   if (host.hasWindow("opening-caption")) host.place("opening-caption", openingPlacement());
   if (host.hasWindow("tutorial")) host.place("tutorial", tutorialPlacement());
+  if (host.hasWindow(HUD_GUIDE_LABEL)) host.place(HUD_GUIDE_LABEL, host.monitor());
   if (host.hasWindow("tips")) host.place("tips", centeredOnMonitor(TIPS_WIDTH, TIPS_HEIGHT));
   if (host.hasWindow("parameter-setup")) host.place("parameter-setup", centeredOnMonitor(PARAMETER_SETUP_WIDTH, PARAMETER_SETUP_HEIGHT));
   const notification = host.rect("notification");
@@ -629,6 +632,7 @@ export function closeWindowByLabel(label: string): void {
   host.hide(label);
   emitTo("tutorial", "tutorial:window_visibility", { label, window: windowType, entity: entityId, visible: false });
   emitTo("hintbar", "hintbar:set-text", { owner: label, text: "" });
+  startHudGuideIfDue();
 }
 
 export function closeWindowsByType(windowType: string): void {

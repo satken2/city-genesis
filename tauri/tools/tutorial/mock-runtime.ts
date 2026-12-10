@@ -17,7 +17,7 @@ export function getCurrentWindow() { return appWindow; }
 const t = (key: string) => key;
 export function useTranslation() { return { t }; }
 export const invocations: unknown[][] = [];
-export async function invoke(...args: unknown[]) { invocations.push(args); }
+export async function invoke(...args: unknown[]) { invocations.push(args); return args[0] === "hud_guide_active" ? false : undefined; }
 export const notifications: string[] = [];
 export async function showNotification({ message }: { message: string }) { notifications.push(message); }
 export const TUTORIAL_SCENARIOS = [{ id: "controls", steps: [1, 2, 3].map(id => ({ id, image: "", titleKey: `step${id}`, descriptionKey: `description${id}` })) }];

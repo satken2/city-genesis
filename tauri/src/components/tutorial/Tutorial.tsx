@@ -18,6 +18,7 @@
  * - On game exit or when any city starts loading, Rust calls hide() and emits tutorial:hide.
  * - session-state supplies only API URL/save ID; repeated polling events with the same save ID do not restore
  *   progress.
+ * - The introduction and guidance wait while the first-time HUD guide is showing, which covers this window.
  */
 import { PLAY_MODE_NORMAL } from "../../constants";
 
@@ -30,6 +31,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { TUTORIAL_SCENARIOS } from "./tutorialSteps";
 import { useTutorialGuide } from "../../tutorial/useTutorialGuide";
 import { useEpochPeriodUnit } from "../../hooks/useEpochPeriodUnit";
+import { useHudGuideActive } from "../hud/useHudGuide";
 import { fetchApi } from "../../utils/api";
 import { showNotification } from "../../utils/notification";
 import type { InfoDialogContent } from "../common/InfoDialogWindow";
@@ -115,7 +117,8 @@ export function Tutorial() {
 
   const steps = currentScenario.steps;
   const totalSteps = steps.length;
-  const guide = useTutorialGuide(visible && !completed && !showComplete && introDone, tutorialId, currentStep + 1, saveId, apiBaseUrl);
+  const hudGuideDone = useHudGuideActive() === false;
+  const guide = useTutorialGuide(visible && hudGuideDone && !completed && !showComplete && introDone, tutorialId, currentStep + 1, saveId, apiBaseUrl);
   const periodUnit = useEpochPeriodUnit(apiBaseUrl);
 
   /**
@@ -126,7 +129,7 @@ export function Tutorial() {
 
   /** Open the introduction once per session. Start guidance after dismissal through Start or ×. */
   useEffect(() => {
-    if (!visible || introDone || !saveId || completed) return;
+    if (!visible || !hudGuideDone || introDone || !saveId || completed) return;
     const key = `${saveId}_${tutorialId}`;
     if (introOpenedRef.current === key) return;
     introOpenedRef.current = key;
@@ -142,7 +145,7 @@ export function Tutorial() {
       buttonKey: "tutorial.startButton",
     };
     void invoke("open_registered_window", { windowType: "info_dialog", params: { extra: content } }).catch(console.error);
-  }, [visible, introDone, saveId, tutorialId, completed, currentScenario]);
+  }, [visible, hudGuideDone, introDone, saveId, tutorialId, completed, currentScenario]);
 
   useEffect(() => {
     if (introDone || !saveId) return;

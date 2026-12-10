@@ -130,6 +130,7 @@ export const state = {
   loadingStarted: false,
   tutorialId: null as string | null,
   introDialog: null as unknown,
+  hudGuide: "idle" as "idle" | "waiting" | "showing",
   parameterSetupEditMode: false,
   notificationQueue: [] as NotificationPayload[],
   notificationShowing: false,

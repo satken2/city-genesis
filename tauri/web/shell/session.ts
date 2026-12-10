@@ -6,6 +6,7 @@ import { DEVELOPMENT } from "./config";
 import { requireApiSuccess } from "../../src/utils/api";
 import { emit } from "./events";
 import * as host from "./host";
+import { armHudGuide, closeHudGuide, startHudGuideIfDue } from "./hudGuide";
 import { sendUiAction } from "./ipc";
 import { apiBase, fetchWithTimeout, sleep } from "./net";
 import { hideOpeningForCity, showMenu } from "./opening";
@@ -139,6 +140,7 @@ export function beginInitialLoading(needsSetup: boolean): number {
   state.introDialog = null;
   // Notify windows immediately so HUD, hint bar, and BGM react before the next 5-second poll.
   emitSessionState(null, state.sessionState, null, state.backendHealth.connected);
+  closeHudGuide();
   setHudVisible(false);
   host.hide("hintbar");
   host.hide("tutorial");
@@ -188,12 +190,14 @@ function showGameControls(): void {
   emit("initial-loading:finished", null);
   setHudVisible(true);
   showHintbarIfEnabled();
-  if (state.tutorialId !== null) {
-    host.show("tutorial");
-    emit("tutorial:show", state.tutorialId);
-  }
   const introDialog = state.introDialog;
   state.introDialog = null;
+  armHudGuide();
+  // Show the tutorial window before the guide so the overlay covers it, but send tutorial:show after the guide
+  // state so the tutorial waits for the guide before opening its introduction.
+  if (state.tutorialId !== null) host.show("tutorial");
+  if (introDialog === null) startHudGuideIfDue();
+  if (state.tutorialId !== null) emit("tutorial:show", state.tutorialId);
   if (introDialog !== null) {
     openWindow({ window_type: "development_notice", entity: null, params: { preferred_position: null, extra: introDialog } })
       .catch((error) => console.error("[showGameControls] 案内ウィンドウを開けません:", error));
@@ -218,6 +222,7 @@ function returnToTopmenu(): number {
   state.notificationQueue = [];
   const connected = state.backendHealth.connected;
   emitSessionState(null, clearedSessionPayload(previousSession, connected), null, connected);
+  closeHudGuide();
   cancelEpochPresentation();
   closeAllPopupWindows();
   dismissNotification();

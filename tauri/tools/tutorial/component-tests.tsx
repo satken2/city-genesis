@@ -36,7 +36,10 @@ globalThis.fetch = async (url, options) => {
 const patches = () => requests.filter(r => r.method === "PATCH");
 try {
   await settle(() => root.render(<Tutorial />));
+  await settle(() => emit("hud-guide:active", true));
   await session("first"); await show();
+  assert.equal(introRequests(), 0, "the intro waits while the HUD guide covers the screen");
+  await settle(() => emit("hud-guide:active", false));
   assert.equal(introRequests(), 1, "a new tutorial opens the intro window once");
   assert.equal(container.querySelector("button"), null, "guidance waits until the intro window is closed");
   await closeIntro();

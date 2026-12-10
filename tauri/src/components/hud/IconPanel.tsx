@@ -26,6 +26,7 @@ import {
   openRegisteredWindow,
   type HudIconDef,
 } from "./hudCommon";
+import { useHudGuideTarget } from "./useHudGuide";
 import { useHudSession } from "./useHudSession";
 import "./hud.css";
 import "./IconPanel.css";
@@ -46,6 +47,7 @@ function resolveIconSrc(icon: HudIconDef): string {
 export function IconPanel() {
   const { t } = useTranslation();
   const { visible, playMode, isLocked, epochExecuting } = useHudSession();
+  useHudGuideTarget();
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
   const readOnly = playMode === PLAY_MODE_READ_ONLY;
   const panelRef = useRef<HTMLElement | null>(null);

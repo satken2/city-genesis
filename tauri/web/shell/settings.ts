@@ -18,6 +18,7 @@ export interface AppSettings {
   multi_display: boolean;
   popup_monitor_index: number;
   first_launch_presented: boolean;
+  hud_guide_presented: boolean;
   autosave: boolean;
 }
 
@@ -37,6 +38,7 @@ function defaults(): AppSettings {
     multi_display: false,
     popup_monitor_index: 0,
     first_launch_presented: false,
+    hud_guide_presented: false,
     autosave: true,
   };
 }
@@ -62,6 +64,7 @@ function normalize(raw: unknown): AppSettings {
     multi_display: pick("multi_display", (v) => typeof v === "boolean"),
     popup_monitor_index: pick("popup_monitor_index", isNumber),
     first_launch_presented: value.first_launch_presented === true || value.first_launch_tutorial_prompted === true,
+    hud_guide_presented: pick("hud_guide_presented", (v) => typeof v === "boolean"),
     autosave: pick("autosave", (v) => typeof v === "boolean"),
   };
 }

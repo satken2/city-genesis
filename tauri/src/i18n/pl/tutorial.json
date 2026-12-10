@@ -3,7 +3,7 @@
     "startButton": "Rozpocznij",
     "controls": {
       "title": "Podstawy obsługi",
-      "description": "Dowiesz się, do jakiego miasta dążysz jako burmistrz, i poznasz styl gry, w którym najpierw planujesz, a dopiero potem przesuwasz czas do przodu. Gdy sprawdzisz, co oznaczają informacje na ekranie, do czego służą poszczególne przyciski i jak sterować kamerą, spróbujesz w praktyce przedłużyć drogę, stworzyć nowe osiedle mieszkaniowe i zapewnić mu mieszkania, prąd oraz wodę.",
+      "description": "Dowiesz się, do jakiego miasta dążysz jako burmistrz, i poznasz styl gry, w którym najpierw planujesz, a dopiero potem przesuwasz czas do przodu. Gdy sprawdzisz, jak sterować kamerą, spróbujesz w praktyce przedłużyć drogę, stworzyć nowe osiedle mieszkaniowe i zapewnić mu mieszkania, prąd oraz wodę.",
       "step1": {
         "title": "Zacznij budować miasto jako burmistrz",
         "role": "City Genesis to gra, w której jako burmistrz rozwijasz miasto. Planujesz budowę dróg i obiektów, decydujesz o przeznaczeniu terenu, podatkach i budżecie na usługi publiczne. Zadaniem burmistrza jest tworzenie warunków, które sprzyjają życiu mieszkańców i działalności firm. Naciśnij „Dalej”, aby kontynuować.",
@@ -12,165 +12,155 @@
         "epoch_week": "W tej grze czas płynie tydzień po tygodniu. Najpierw ustal budżet i plany budowy, a gdy wszystko będzie gotowe, naciśnij „Start”. Wtedy czas posuwa się naprzód, postępują prace budowlane oraz działalność mieszkańców i firm, a ty na podstawie wyników planujesz kolejne kroki. Dopóki nie naciśniesz „Start”, data się nie zmienia, więc możesz spokojnie wszystko przemyśleć."
       },
       "step2": {
-        "title": "Sprawdzaj stan miasta w kokpicie",
-        "tools": "Kokpit na dole ekranu służy do sprawdzania stanu miasta i zastanawiania się nad kolejnymi krokami. Przycisk „Widok” pozwala wyszukiwać miejsca z niedoborami lub problemami dzięki oznaczeniu kolorami. „Mapa” pokazuje wzajemne położenie miejsc w całym mieście. Dzięki temu łatwiej znajdziesz potrzebne miejsca, nawet gdy miasto się rozrośnie.",
-        "tracking": "„Lista obywateli” to przycisk, który pozwala wyszukiwać mieszkańców m.in. po imieniu oraz wracać później do życia i dojazdów do pracy interesujących cię osób. Jeśli w szczegółach obywatela dodasz go do śledzonych, możesz stąd otwierać jego informacje. Korzystaj z tej funkcji, gdy chcesz poznać życie poszczególnych ludzi, którego nie widać w liczbach dla całego miasta.",
-        "bulldozer": "„Buldożer” służy do usuwania pustych działek oraz anulowania planowanych budynków i dróg. Naciśnij przycisk, kliknij obiekt w widoku 3D, a po zakończeniu naciśnij przycisk ponownie, aby wyłączyć tryb. Aby usunąć ukończony budynek lub drogę, otwórz szczegóły obiektu i wybierz wyburzenie.",
-        "services": "Wskaźniki z błyskawicą, kroplą wody i statkiem pokazują, jaki zapas przepustowości mają dostawy prądu i wody oraz import i eksport. Im bardziej się zapełniają, tym większy popyt lub obroty i tym mniejszy zapas. Kliknij je, aby sprawdzić obiekty publiczne i punkty importu i eksportu. Zanim rozbudujesz miasto, sprawdź, czy nie trzeba dobudować obiektów.",
-        "score": "„Ocena” to wartość pokazująca ogólnie, na ile mieszkańcy są zadowoleni z życia w twoim mieście. Im wyższa, tym lepiej się w nim żyje. Poprawiają ją dobre mieszkania, praca, opieka zdrowotna i przyjazne otoczenie. Gdy spada, poszukaj, z czym mieszkańcy mają problem.",
-        "budget": "„Budżet” pokazuje przewidywane wydatki w przyszłym miesiącu w stosunku do dochodów z ubiegłego miesiąca. Gdy wskazówka wychyla się w prawo, wydatki przewyższają dochody. Gdy natomiast wychyla się w lewo, zostają wolne środki. Sprawdzaj go, zanim przesuniesz czas.",
-        "budget_week": "„Budżet” pokazuje przewidywane wydatki w przyszłym tygodniu w stosunku do dochodów z ubiegłego tygodnia. Gdy wskazówka wychyla się w prawo, wydatki przewyższają dochody. Gdy natomiast wychyla się w lewo, zostają wolne środki. Sprawdzaj go, zanim przesuniesz czas.",
-        "budgetChanges": "Gdy zlecasz więcej budów dróg i obiektów albo podnosisz poziom działania obiektów lub tempo prac, potrzeba więcej pieniędzy i wskaźnik budżetu rośnie. Obniżając poziom działania lub tempo prac, zmniejszysz przewidywane wydatki. Gdy rosną wpływy z podatków, wskaźnik spada nawet przy tych samych wydatkach.",
-        "budgetPlanning": "Gdy wskaźnik jest nisko, masz zapas pieniędzy, które możesz przeznaczyć na miasto. Pomyśl o inwestycjach w brakujące usługi lub obiekty, które wkrótce będą potrzebne.",
-        "date": "Data informuje, jak daleko posunął się czas w mieście. Traktuj ją jako punkt odniesienia przy śledzeniu postępu budowy i sezonowych zmian w mieście. Podczas planowania data stoi w miejscu i zmienia się dopiero po przesunięciu czasu przyciskiem „Start”.",
-        "climate": "Panel temperatury, opadów, nasłonecznienia i prędkości wiatru pokazuje średnie warunki klimatyczne w bieżącym miesiącu. Od nich zależy wydajność rolnictwa oraz elektrowni wiatrowych i słonecznych. Gdy zbiory lub produkcja energii są niskie, sprawdź też klimat.",
-        "climate_week": "Panel temperatury, opadów, nasłonecznienia i prędkości wiatru pokazuje średnie warunki klimatyczne w bieżącym tygodniu. Od nich zależy wydajność rolnictwa oraz elektrowni wiatrowych i słonecznych. Gdy zbiory lub produkcja energii są niskie, sprawdź też klimat.",
-        "climateEffects": "Przy słabym nasłonecznieniu spada moc elektrowni słonecznych, a przy słabym wietrze – wiatrowych. Na rolnictwo wpływają też temperatura i ilość opadów. Kliknij panel klimatu, aby sprawdzić, jak warunki w tym miesiącu wpływają na wydajność produkcji poszczególnych obiektów. Planuj obiekty, pamiętając, że podaż zmienia się wraz z porami roku.",
-        "climateEffects_week": "Przy słabym nasłonecznieniu spada moc elektrowni słonecznych, a przy słabym wietrze – wiatrowych. Na rolnictwo wpływają też temperatura i ilość opadów. Kliknij panel klimatu, aby sprawdzić, jak warunki w tym tygodniu wpływają na wydajność produkcji poszczególnych obiektów. Planuj obiekty, pamiętając, że podaż zmienia się wraz z porami roku.",
-        "notifications": "Liczba na przycisku „Powiadomienia” to liczba ostrzeżeń i uwag, które warto teraz sprawdzić. Czerwona liczba i miganie oznaczają problemy zakłócające funkcjonowanie miasta, którymi trzeba szybko się zająć. Żółta liczba oznacza uwagi, np. o przygotowaniu na wzrost miasta lub o problemach, których rozwiązanie wymaga czasu. Najpierw naciśnij przycisk i sprawdź ich treść.",
-        "notificationActions": "Gdy powiadomienie dotyczy konkretnego obiektu lub dzielnicy, kliknij ten wiersz, aby przyjrzeć się szczegółom. Reaguj stosownie do przyczyny: podłącz brakującą linię energetyczną, zapewnij dostawy obiektowi, któremu brakuje materiałów itp. Powiadomienia o trwających problemach znikają, gdy przyczyna zostanie usunięta. Po podjęciu działań sprawdź wyniki w następnym miesiącu.",
-        "epochClock": "Odliczanie pokazuje pozostały czas do automatycznego rozpoczęcia następnej tury. Ten czas to tylko wskazówka i możesz wstrzymać odliczanie w dowolnym momencie, klikając je. W samouczku odliczanie jest wstrzymane."
-      },
-      "step3": {
-        "title": "Zmieniaj widok, aby znaleźć problemy",
-        "description": "Po samym wyglądzie miasta trudno dostrzec niedobór prądu czy korki. Za pomocą przycisku „Widok” w kokpicie możesz wybrać, co chcesz zbadać — budynki, drogi, działki, dzielnice itp. — pokolorować je na mapie według potrzebnych informacji lub ukryć zbędne obiekty. Używaj go, gdy szukasz zakorkowanych dróg lub budynków z problemami."
-      },
-      "step4": {
-        "title": "Poznaj narzędzia do budowy miasta",
-        "grading": "Przedstawiamy po kolei przyciski po lewej stronie ekranu, od góry. „Roboty ziemne” służą do wyrównywania stoków, na których trudno budować, i do zasypywania morza, aby zyskać nowy teren. Gdy chcesz więcej mieszkań i miejsc pracy, a brakuje terenu, w ten sposób poszerzysz możliwości rozwoju miasta.",
-        "road": "„Drogi, kolej i infrastruktura” to przycisk do tworzenia szlaków, którymi docierają ludzie, towary, prąd i woda. Drogami łączysz domy z miejscami pracy, torami – odległe miejsca, a liniami energetycznymi i rurociągami wodnymi – obiekty między sobą. Dzięki nim mieszkańcy mogą się przemieszczać, firmy handlować, a prąd i woda docierają do odbiorców.",
-        "land": "„Działki” to przycisk do przygotowywania terenów pod budynki. Sam teren nie wystarczy, by powstał budynek. Zarówno nowe domy, jak i duże obiekty potrzebują terenu budowy o odpowiedniej wielkości.",
-        "landDevelopment": "Przygotowane działki mogą służyć miastu jako miejsca pod budowę, a także jako miejsca, w których rozwijają się prywatne domy i firmy. Budynki prywatne powstają w zależności od popytu i przepisów budowlanych dzielnicy. Gdy chcesz więcej mieszkań lub miejsc pracy, sprawdź też, czy jest wystarczająco dużo wolnych działek.",
-        "district": "„Dzielnice” to przycisk do zarządzania fragmentami miasta jako całością. Możesz ustalać odrębne zasady dla różnych miejsc, np. obszarów głównie mieszkaniowych albo takich, gdzie chcesz skupić fabryki. W każdej dzielnicy możesz ograniczyć rodzaje dopuszczonych budynków i w ten sposób ustalić kierunek zabudowy dopasowany do całego obszaru.",
-        "districtRules": "W szczegółach dzielnicy określisz, jakie rodzaje budynków wolno stawiać. Korzystaj z tego zgodnie ze swoją wizją miasta, np. aby fabryki nie mieszały się z zabudową mieszkaniową. Możesz też porównywać liczbę ludności i warunki życia w poszczególnych dzielnicach, co pomaga ocenić, które obszary potrzebują wsparcia.",
-        "construction": "„Budowa” to przycisk do planowania budynków potrzebnych miastu. Możesz budować domy, miejsca pracy, szpitale, szkoły, elektrownie i inne. Korzystaj z niego, by zwiększać liczbę mieszkań i miejsc pracy albo uzupełniać brakujące w mieście usługi, takie jak opieka zdrowotna, edukacja czy energia elektryczna.",
-        "transport": "„Transport publiczny” to przycisk, który pomaga mieszkańcom przemieszczać się autobusami i koleją. Wyznaczasz linie i przystanki, a także ustalasz ceny biletów i odstępy między kursami. Łącząc domy z miejscami pracy i szkołami, zmniejszysz uciążliwość dojazdów do pracy i szkoły.",
-        "propPlacement": "„Rozmieszczanie obiektów dekoracyjnych” to przycisk do stawiania drzew, skał i innych elementów, które upiększają krajobraz miasta. Korzystaj z niego, gdy chcesz dodać ulicom zieleni lub ozdobić teren.",
-        "cityDevelopment": "„Automatyczna rozbudowa miasta” to przycisk do planowania dróg i działek na dużym obszarze naraz. Zamaluj na mapie obszar, który chcesz zagospodarować, i wybierz układ zabudowy, a drogi i działki zostaną przygotowane za jednym razem. Korzystaj z niego, gdy tworzysz od podstaw nowe osiedle mieszkaniowe lub obszar miejski.",
-        "constructionProjects": "Przycisk „Projekty budowlane” pozwala przejrzeć w jednym miejscu planowane i trwające prace. Sprawdzaj, które prace postępują i co pochłania pieniądze, i decyduj, które prace kontynuować.",
-        "regulation": "„Przepisy” to miejsce, gdzie ustalasz zasady życia i pracy w mieście. Możesz określić m.in. ograniczenia prędkości, czas pracy, przyjmowanie imigrantów i zabezpieczenie społeczne. Zastanów się, co jest dla ciebie najważniejsze – bezpieczeństwo, komfort życia czy rozwój miasta – i dostosowuj ustawienia do sytuacji.",
-        "stat": "„Statystyki” to przycisk do sprawdzania efektów twoich decyzji. Na wykresach zobaczysz zmiany liczby ludności, dochodów, dojazdów, zadowolenia mieszkańców, wielkości gospodarki miasta, cen i innych wskaźników. Po zmianie polityki lub obiektów sprawdź, czy życie się poprawia i czego jeszcze brakuje. To już wszystkie przyciski po lewej stronie."
-      },
-      "step5": {
-        "title": "Wykonaj plany i sprawdź wyniki",
-        "flow": "Gdy sprawdzisz stan miasta i zaplanujesz potrzebne budowy oraz podział budżetu, przesuń czas przyciskiem „Start” w kokpicie. Prace budowlane postępują, mieszkańcy pracują, firmy produkują, a bilans finansów miasta i ocena się zmieniają. Na efekty planów trzeba czasem poczekać kilka miesięcy.",
-        "execute": "Po przesunięciu czasu sprawdź wyniki i powiadomienia. Jeśli pojawiły się problemy, zajmij się nimi w kolejnym planie i znów przesuń czas. Miasto rozwijasz, powtarzając cykl „zaplanuj → przesuń czas → sprawdź wyniki”. Tutaj nie musisz naciskać „Start”. Naciśnij „Dalej”, aby przejść do sterowania kamerą."
-      },
-      "step6": {
         "title": "Poruszaj kamerą",
         "description": "Kamerą sterujesz tak: przeciąganie lewym przyciskiem myszy przesuwa widok, a prawym – obraca go. W/A/S/D (lub strzałki) przesuwają, Q/E obracają, R/F zmieniają wysokość, a kółko myszy przybliża i oddala. Wypróbuj to swobodnie, a potem naciśnij „Dalej”."
       },
-      "step7": {
+      "step3": {
         "title": "Tryb lotu i tryb filmowy",
         "description": "Kamera ma dwa specjalne tryby. „Tryb lotu” włączasz skrótem Shift+F: W/A/S/D przesuwają cię w kierunku patrzenia, myszą się rozglądasz, a R/F pozwalają się wznosić i opadać. Wychodzisz klawiszem Esc. „Tryb filmowy” uruchamiasz przyciskiem w lewym górnym rogu ekranu – kamera krąży wokół miasta, a ty podziwiasz widoki. Myszą się rozglądasz, Shift przełącza między krążeniem a przemieszczaniem się, Spacja wstrzymuje, Backspace odtwarza wstecz, a Esc kończy. W obu trybach panele na ekranie są ukryte i wracają po wyjściu klawiszem Esc. Gdy wypróbujesz oba tryby, wyjdź z nich i naciśnij „Dalej”."
       },
-      "step8": {
+      "step4": {
         "title": "Zobacz granicę miasta",
         "description": "Kamera znajduje się na wschodnim skraju miasta. Budować można w obrębie prostokąta, w którym widać szczegóły terenu. Kamera również porusza się tylko w tych granicach. Naciśnij „$t(tutorial.nextButton)”, aby rozpocząć budowę osiedla."
       },
-      "step9": {
+      "step5": {
         "title": "Niech miasto rozrasta się samo",
         "run": "Najpierw przesuńmy czas. Naciśnij raz „Start” w kokpicie.",
         "proposal": "Gdy zaczyna brakować wolnych działek, miasto pod koniec tury proponuje rozbudowę sieci dróg. Na mapie linie to nowe drogi, a kwadraty to działki, które powstaną po ukończeniu dróg. Sprawdź szacowany koszt i naciśnij „OK”, aby zatwierdzić propozycję.",
         "explain": "Zatwierdzone drogi otrzymują status „Budowa w planach”. Po ich ukończeniu wzdłuż nich powstają działki, a mieszkańcy i firmy zaczynają stawiać budynki. Nie musisz czekać na propozycję: możesz też zamalować obszar w „Automatyczna rozbudowa miasta” na panelu ikon, aby rozbudować miasto. Teraz zbuduj drogę własnymi rękami. Naciśnij „Dalej”."
       },
-      "step10": {
+      "step6": {
         "title": "Przedłuż drogę",
         "description": "Teraz w praktyce stworzysz osiedle mieszkaniowe, które przyjmie nowych mieszkańców. Jeśli domy i miejsca pracy nie są połączone drogą, ludzie nie mogą się przemieszczać, a towary nie docierają. Najpierw przedłuż w kierunku zachodnim ulicę, która biegnie przez miasteczko ze wschodu na zachód, aby utworzyć dojazd do osiedla. Naciśnij „Drogi, kolej i infrastruktura” w panelu ikon, aby otworzyć panel budowy.",
         "confirm": "Teren wzdłuż drogi zostanie podzielony na działki, gdy droga będzie ukończona. Wielkość pojedynczej działki możesz wybrać osobno dla lewej i prawej strony drogi w opcji „Działki przydrożne tworzone po ukończeniu” w panelu budowy. Decyduj zależnie od tego, jakie budynki chcesz przyciągnąć: na osiedle mieszkaniowe mniejsze działki, na fabryki lub pola uprawne – większe. Tym razem powstanie tu osiedle mieszkaniowe, więc zostaw ustawienie bez zmian. Naciśnij „Zatwierdź” w panelu budowy, aby zapisać drogę, a potem naciśnij przycisk „Dalej”."
       },
-      "step11": {
+      "step7": {
         "title": "Ukończ drogę",
         "description": "Droga ma wciąż status „Budowa w planach”. Zaplanowanej drogi nie można jeszcze używać – ludzie i samochody mogą z niej korzystać dopiero po zakończeniu prac. Naciśnij 2–3 razy „Start” w kokpicie, aby przesunąć czas, i poczekaj na ukończenie. W trakcie prac co miesiąc ponosisz koszty budowy.",
         "description_week": "Droga ma wciąż status „Budowa w planach”. Zaplanowanej drogi nie można jeszcze używać – ludzie i samochody mogą z niej korzystać dopiero po zakończeniu prac. Naciśnij 2–3 razy „Start” w kokpicie, aby przesunąć czas, i poczekaj na ukończenie. W trakcie prac co tydzień ponosisz koszty budowy."
       },
-      "step12": {
+      "step8": {
         "title": "Powstały działki",
         "description": "Droga jest gotowa, a wzdłuż niej powstały działki. Budynki można stawiać tylko na działkach, a dzięki temu, że działka przylega do drogi, mogą do niej docierać ludzie i towary. Jeśli chcesz dodać działki wzdłuż istniejącej drogi, utworzysz je przyciskiem „Działki” w panelu ikon."
       },
-      "step13": {
+      "step9": {
         "title": "Utwórz dzielnicę",
         "description": "Zanim zaczniesz budować, zdecyduj, czym ma się stać ta ulica. Bez planu tuż obok domów może wyrosnąć fabryka. Zasady dla poszczególnych miejsc ustala się w ramach „dzielnic”. Dzielnice przypisuje się do dróg, a działka należy do dzielnicy drogi, przy której leży. Naciśnij „Dzielnice” w panelu ikon, aby otworzyć okno edycji dzielnic – zobaczysz, że obecnie całe miasteczko stanowi jedną dzielnicę.",
         "create": "Jako sposób malowania wybierz opcję „Strona ulicy”. Przełącz narzędzie na „Utwórz nową dzielnicę”, a następnie, przytrzymując Ctrl, przeciągnij po przedłużonej drodze. Obie strony zamalowanej drogi wraz z przylegającymi do niej działkami staną się nową dzielnicą."
       },
-      "step14": {
+      "step10": {
         "title": "Dzielnica została wydzielona",
         "description": "Nowa ulica stanowi teraz dzielnicę odrębną od centrum miasteczka. Dla każdej dzielnicy możesz sprawdzać łącznie liczbę ludności i ceny, a także decydować, jakie budynki mogą tam powstawać, dzięki czemu każde miejsce rozwija się w odpowiedni dla siebie sposób. Gdy wszystko sprawdzisz, zamknij okno edycji dzielnic."
       },
-      "step15": {
+      "step11": {
         "title": "Otwórz szczegóły dzielnicy",
         "description": "Teraz przeznaczmy nową dzielnicę pod zabudowę mieszkaniową. Włącz wyświetlanie dzielnic ikoną w lewym dolnym rogu ekranu, kliknij etykietę utworzonej przed chwilą dzielnicy i otwórz jej szczegóły."
       },
-      "step16": {
+      "step12": {
         "title": "Przeznacz ją pod zabudowę mieszkaniową",
         "description": "W przepisach budowlanych na dole panelu wybierasz, jakie budynki wolno stawiać na działkach tej dzielnicy. Ma tu powstać spokojne osiedle mieszkaniowe, więc kliknij wszystkie budynki poza pozycjami „Kompleks mieszkaniowy” i „Dom jednorodzinny”, aby je wyłączyć."
       },
-      "step17": {
+      "step13": {
         "title": "Sprawdź działkę",
         "description": "Przepisy ustalone dla dzielnicy obowiązują na wszystkich jej działkach. Kliknij działkę z żółtym znacznikiem, aby otworzyć jej szczegóły."
       },
-      "step18": {
+      "step14": {
         "title": "Przepisy obowiązują",
         "description": "Na dole panelu działki widać, że obowiązują ustalone dla dzielnicy przepisy, które dopuszczają wyłącznie „Kompleks mieszkaniowy” i „Dom jednorodzinny”. Od teraz na działkach przy tej ulicy mogą powstawać tylko budynki mieszkalne. Nie musisz ustawiać działek po kolei – wystarczy ustalić kierunek dla dzielnicy, a cała ulica będzie się do niego stosować."
       },
-      "step19": {
+      "step15": {
         "title": "Zbuduj mieszkania",
         "description": "Czas zapewnić mieszkania. Zwykle, gdy są chętni do zamieszkania, budynki mieszkalne stawia automatycznie sektor prywatny, ale jeśli miasto zbuduje mieszkania komunalne, szybko uzupełni ich niedobór. Tutaj zbudujemy komunalny budynek wielorodzinny. Naciśnij „Budowa” w panelu ikon.",
         "select": "W kategorii „Mieszkalne” wybierz „Kompleks mieszkaniowy”, kliknij dowolną działkę w nowej dzielnicy, aby wskazać miejsce budowy, i naciśnij „Zatwierdź”."
       },
-      "step20": {
+      "step16": {
         "title": "Ukończ budowę mieszkań",
         "description": "Podobnie jak w przypadku dróg, w samym zaplanowanym budynku nie da się jeszcze zamieszkać. Budowa budynku wielorodzinnego trwa ponad pół roku. Przesuwaj czas przyciskiem „Start” i poczekaj na ukończenie."
       },
-      "step21": {
+      "step17": {
         "title": "Sprawdź, czy dociera prąd",
         "description": "Same mieszkania nie wystarczą – bez prądu i wody nie da się żyć. W tym miasteczku nie ma jeszcze ani elektrowni, ani wodociągu. Kliknij budynek wielorodzinny z żółtym znacznikiem, w którym żyją mieszkańcy miasteczka, aby otworzyć jego szczegóły. Na karcie „Informacje o budynku” wybierz jednego z najemców, a następnie otwórz kartę „Podaż, popyt i handel” – zobaczysz, że ilość pozyskanej energii elektrycznej wynosi 0."
       },
-      "step22": {
+      "step18": {
         "title": "Zbuduj elektrownię słoneczną",
         "description": "Aby dostarczać prąd, najpierw potrzebujesz elektrowni, która go wytworzy. Zbuduj obiekt „Elektrownia słoneczna” na działce z żółtym znacznikiem. Normalnie budowa trwa pewien czas, ale ponieważ to samouczek, czas budowy zostanie pominięty."
       },
-      "step23": {
+      "step19": {
         "title": "Zbuduj podstację",
         "description": "Prądu wysokiego napięcia z elektrowni nie można bezpośrednio używać w domach. Podstacja przetwarza go na prąd do użytku domowego i rozprowadza do okolicznych budynków połączonych drogami. Zbuduj obiekt „Podstacja elektroenergetyczna” na działce z żółtym znacznikiem w pobliżu budynku wielorodzinnego."
       },
-      "step24": {
+      "step20": {
         "title": "Połącz linią energetyczną",
         "description": "Nawet jeśli elektrownia i podstacja są od siebie oddalone, połączy je trasa przesyłu prądu. Otwórz „Drogi, kolej i infrastruktura” w panelu ikon, w kategorii „Energia elektryczna” wybierz pozycję „Linia energetyczna” i poprowadź linię od przyłącza elektrowni słonecznej do przyłącza podstacji. Jeśli połączysz przyłącza w linii prostej, wystarczy jeden odcinek."
       },
-      "step25": {
+      "step21": {
         "title": "Sprawdź dostawy prądu",
         "description": "Po podłączeniu sprawdź, czy prąd naprawdę płynie. Przesuń czas przyciskiem „Start”, kliknij podstację, aby otworzyć jej szczegóły, i na karcie „Podaż, popyt i handel” sprawdź, czy ilość odebranej energii elektrycznej wysokiego napięcia jest większa od 0. Uruchomienie elektrowni i dotarcie prądu może potrwać kilka miesięcy."
       },
-      "step26": {
+      "step22": {
         "title": "Prąd dotarł do domów",
         "description": "W szczegółach budynku wielorodzinnego otwórz kartę „Podaż, popyt i handel” najemcy, tak jak za pierwszym razem, i sprawdź, czy ilość pozyskanej energii elektrycznej nie wynosi już 0. Aby prąd dotarł do domów, może być konieczne przesunięcie czasu o kolejne 1–2 miesiące. Wytworzyć w elektrowni, przesłać linią energetyczną, rozprowadzić z podstacji – dopiero gdy te trzy ogniwa są połączone, prąd dociera do domów."
       },
-      "step27": {
+      "step23": {
         "title": "Znajdź źródło wody",
         "description": "Teraz pora na wodociąg. Woda w wodociągu to woda podziemna, którą się wypompowuje i przesyła do miasteczka. Najpierw sprawdź, gdzie można ją pompować. Naciśnij „Widok” w kokpicie, aby otworzyć panel widoku.",
         "show": "Na pionowych kartach wybierz „Zasoby naturalne” i przełącz na „Widoczne”. Źródła wody są oznaczone na mapie kolorem jasnoniebieskim. Kliknij źródło wody z żółtym znacznikiem, aby otworzyć jego szczegóły."
       },
-      "step28": {
+      "step24": {
         "title": "Zbuduj pompę wód podziemnych",
         "description": "Pompa wód podziemnych wydobywa wodę spod ziemi, dlatego trzeba ją zbudować tam, gdzie jest źródło wody. Do działania potrzebuje też prądu i pracowników – właśnie dlatego najpierw doprowadziliśmy prąd. Zbuduj obiekt „Pompa wód podziemnych” na działce z żółtym znacznikiem nad źródłem wody. Ponieważ to samouczek, czas budowy zostanie pominięty."
       },
-      "step29": {
+      "step25": {
         "title": "Zbuduj przepompownię wody",
         "description": "Wypompowanej wody nie można rozprowadzić bezpośrednio do domów. Tak jak podstacja rozprowadza prąd, przepompownia wody rozprowadza wodę do okolicznych budynków połączonych drogami. Zbuduj obiekt „Przepompownia wody” na działce z żółtym znacznikiem w pobliżu budynku wielorodzinnego."
       },
-      "step30": {
+      "step26": {
         "title": "Połącz rurociągiem",
         "description": "Potrzebny jest rurociąg, który doprowadzi wodę z pompy wód podziemnych do przepompowni. Otwórz „Drogi, kolej i infrastruktura” w panelu ikon, w kategorii „Wodociągi” wybierz pozycję „Magistrala wodociągowa” i poprowadź rurociąg od przyłącza pompy wód podziemnych do przyłącza przepompowni. Aby nie kolidował z drogami i linią energetyczną, poprowadź go szerokim łukiem po wschodniej stronie."
       },
-      "step31": {
+      "step27": {
         "title": "Sprawdź dostawy wody",
         "description": "Przesuń czas przyciskiem „Start”, kliknij przepompownię wody, aby otworzyć jej szczegóły, i na karcie „Podaż, popyt i handel” sprawdź, czy ilość odebranej wody pod wysokim ciśnieniem jest większa od 0. Zanim do pompy wód podziemnych zgłoszą się pracownicy i woda dotrze na miejsce, może minąć kilka miesięcy."
       },
-      "step32": {
+      "step28": {
         "title": "Podstawy budowy miasta opanowane",
         "description": "Woda dotarła do przepompowni, więc okoliczne domy mogą już korzystać z wodociągu. Wytyczenie dróg, przygotowanie działek, ustalenie zasad dla dzielnic, budowa mieszkań i doprowadzenie prądu oraz wody – tak wygląda podstawowy przebieg budowy miasta. Naciśnij „Dalej”, aby ukończyć samouczek „Podstawy obsługi”."
       }
+    },
+    "hudGuide": {
+      "tools": "Kokpit na dole ekranu służy do sprawdzania stanu miasta i zastanawiania się nad kolejnymi krokami. Przycisk „Widok” pozwala wyszukiwać miejsca z niedoborami lub problemami dzięki oznaczeniu kolorami. „Mapa” pokazuje wzajemne położenie miejsc w całym mieście. Dzięki temu łatwiej znajdziesz potrzebne miejsca, nawet gdy miasto się rozrośnie.",
+      "tracking": "„Lista obywateli” to przycisk, który pozwala wyszukiwać mieszkańców m.in. po imieniu oraz wracać później do życia i dojazdów do pracy interesujących cię osób. Jeśli w szczegółach obywatela dodasz go do śledzonych, możesz stąd otwierać jego informacje. Korzystaj z tej funkcji, gdy chcesz poznać życie poszczególnych ludzi, którego nie widać w liczbach dla całego miasta.",
+      "bulldozer": "„Buldożer” służy do usuwania pustych działek oraz anulowania planowanych budynków i dróg. Naciśnij przycisk, kliknij obiekt w widoku 3D, a po zakończeniu naciśnij przycisk ponownie, aby wyłączyć tryb. Aby usunąć ukończony budynek lub drogę, otwórz szczegóły obiektu i wybierz wyburzenie.",
+      "services": "Wskaźniki z błyskawicą, kroplą wody i statkiem pokazują, jaki zapas przepustowości mają dostawy prądu i wody oraz import i eksport. Im bardziej się zapełniają, tym większy popyt lub obroty i tym mniejszy zapas. Kliknij je, aby sprawdzić obiekty publiczne i punkty importu i eksportu. Zanim rozbudujesz miasto, sprawdź, czy nie trzeba dobudować obiektów.",
+      "score": "„Ocena” to wartość pokazująca ogólnie, na ile mieszkańcy są zadowoleni z życia w twoim mieście. Im wyższa, tym lepiej się w nim żyje. Poprawiają ją dobre mieszkania, praca, opieka zdrowotna i przyjazne otoczenie. Gdy spada, poszukaj, z czym mieszkańcy mają problem.",
+      "budget": "„Budżet” pokazuje przewidywane wydatki w przyszłym miesiącu w stosunku do dochodów z ubiegłego miesiąca. Gdy wskazówka wychyla się w prawo, wydatki przewyższają dochody. Gdy natomiast wychyla się w lewo, zostają wolne środki. Sprawdzaj go, zanim przesuniesz czas.",
+      "budget_week": "„Budżet” pokazuje przewidywane wydatki w przyszłym tygodniu w stosunku do dochodów z ubiegłego tygodnia. Gdy wskazówka wychyla się w prawo, wydatki przewyższają dochody. Gdy natomiast wychyla się w lewo, zostają wolne środki. Sprawdzaj go, zanim przesuniesz czas.",
+      "budgetChanges": "Gdy zlecasz więcej budów dróg i obiektów albo podnosisz poziom działania obiektów lub tempo prac, potrzeba więcej pieniędzy i wskaźnik budżetu rośnie. Obniżając poziom działania lub tempo prac, zmniejszysz przewidywane wydatki. Gdy rosną wpływy z podatków, wskaźnik spada nawet przy tych samych wydatkach.",
+      "budgetPlanning": "Gdy wskaźnik jest nisko, masz zapas pieniędzy, które możesz przeznaczyć na miasto. Pomyśl o inwestycjach w brakujące usługi lub obiekty, które wkrótce będą potrzebne.",
+      "date": "Data informuje, jak daleko posunął się czas w mieście. Traktuj ją jako punkt odniesienia przy śledzeniu postępu budowy i sezonowych zmian w mieście. Podczas planowania data stoi w miejscu i zmienia się dopiero po przesunięciu czasu przyciskiem „Start”.",
+      "climate": "Panel temperatury, opadów, nasłonecznienia i prędkości wiatru pokazuje średnie warunki klimatyczne w bieżącym miesiącu. Od nich zależy wydajność rolnictwa oraz elektrowni wiatrowych i słonecznych. Gdy zbiory lub produkcja energii są niskie, sprawdź też klimat.",
+      "climate_week": "Panel temperatury, opadów, nasłonecznienia i prędkości wiatru pokazuje średnie warunki klimatyczne w bieżącym tygodniu. Od nich zależy wydajność rolnictwa oraz elektrowni wiatrowych i słonecznych. Gdy zbiory lub produkcja energii są niskie, sprawdź też klimat.",
+      "climateEffects": "Przy słabym nasłonecznieniu spada moc elektrowni słonecznych, a przy słabym wietrze – wiatrowych. Na rolnictwo wpływają też temperatura i ilość opadów. Kliknij panel klimatu, aby sprawdzić, jak warunki w tym miesiącu wpływają na wydajność produkcji poszczególnych obiektów. Planuj obiekty, pamiętając, że podaż zmienia się wraz z porami roku.",
+      "climateEffects_week": "Przy słabym nasłonecznieniu spada moc elektrowni słonecznych, a przy słabym wietrze – wiatrowych. Na rolnictwo wpływają też temperatura i ilość opadów. Kliknij panel klimatu, aby sprawdzić, jak warunki w tym tygodniu wpływają na wydajność produkcji poszczególnych obiektów. Planuj obiekty, pamiętając, że podaż zmienia się wraz z porami roku.",
+      "notifications": "Liczba na przycisku „Powiadomienia” to liczba ostrzeżeń i uwag, które warto teraz sprawdzić. Czerwona liczba i miganie oznaczają problemy zakłócające funkcjonowanie miasta, którymi trzeba szybko się zająć. Żółta liczba oznacza uwagi, np. o przygotowaniu na wzrost miasta lub o problemach, których rozwiązanie wymaga czasu. Najpierw naciśnij przycisk i sprawdź ich treść.",
+      "notificationActions": "Gdy powiadomienie dotyczy konkretnego obiektu lub dzielnicy, kliknij ten wiersz, aby przyjrzeć się szczegółom. Reaguj stosownie do przyczyny: podłącz brakującą linię energetyczną, zapewnij dostawy obiektowi, któremu brakuje materiałów itp. Powiadomienia o trwających problemach znikają, gdy przyczyna zostanie usunięta. Po podjęciu działań sprawdź wyniki w następnym miesiącu.",
+      "epochClock": "Odliczanie pokazuje pozostały czas do automatycznego rozpoczęcia następnej tury. Ten czas to tylko wskazówka i możesz wstrzymać odliczanie w dowolnym momencie, klikając je. Podczas tego objaśnienia odliczanie jest wstrzymane.",
+      "display": "Po samym wyglądzie miasta trudno dostrzec niedobór prądu czy korki. Za pomocą przycisku „Widok” w kokpicie możesz wybrać, co chcesz zbadać — budynki, drogi, działki, dzielnice itp. — pokolorować je na mapie według potrzebnych informacji lub ukryć zbędne obiekty. Używaj go, gdy szukasz zakorkowanych dróg lub budynków z problemami.",
+      "grading": "Przedstawiamy po kolei przyciski po lewej stronie ekranu, od góry. „Roboty ziemne” służą do wyrównywania stoków, na których trudno budować, i do zasypywania morza, aby zyskać nowy teren. Gdy chcesz więcej mieszkań i miejsc pracy, a brakuje terenu, w ten sposób poszerzysz możliwości rozwoju miasta.",
+      "road": "„Drogi, kolej i infrastruktura” to przycisk do tworzenia szlaków, którymi docierają ludzie, towary, prąd i woda. Drogami łączysz domy z miejscami pracy, torami – odległe miejsca, a liniami energetycznymi i rurociągami wodnymi – obiekty między sobą. Dzięki nim mieszkańcy mogą się przemieszczać, firmy handlować, a prąd i woda docierają do odbiorców.",
+      "land": "„Działki” to przycisk do przygotowywania terenów pod budynki. Sam teren nie wystarczy, by powstał budynek. Zarówno nowe domy, jak i duże obiekty potrzebują terenu budowy o odpowiedniej wielkości.",
+      "landDevelopment": "Przygotowane działki mogą służyć miastu jako miejsca pod budowę, a także jako miejsca, w których rozwijają się prywatne domy i firmy. Budynki prywatne powstają w zależności od popytu i przepisów budowlanych dzielnicy. Gdy chcesz więcej mieszkań lub miejsc pracy, sprawdź też, czy jest wystarczająco dużo wolnych działek.",
+      "district": "„Dzielnice” to przycisk do zarządzania fragmentami miasta jako całością. Możesz ustalać odrębne zasady dla różnych miejsc, np. obszarów głównie mieszkaniowych albo takich, gdzie chcesz skupić fabryki. W każdej dzielnicy możesz ograniczyć rodzaje dopuszczonych budynków i w ten sposób ustalić kierunek zabudowy dopasowany do całego obszaru.",
+      "districtRules": "W szczegółach dzielnicy określisz, jakie rodzaje budynków wolno stawiać. Korzystaj z tego zgodnie ze swoją wizją miasta, np. aby fabryki nie mieszały się z zabudową mieszkaniową. Możesz też porównywać liczbę ludności i warunki życia w poszczególnych dzielnicach, co pomaga ocenić, które obszary potrzebują wsparcia.",
+      "construction": "„Budowa” to przycisk do planowania budynków potrzebnych miastu. Możesz budować domy, miejsca pracy, szpitale, szkoły, elektrownie i inne. Korzystaj z niego, by zwiększać liczbę mieszkań i miejsc pracy albo uzupełniać brakujące w mieście usługi, takie jak opieka zdrowotna, edukacja czy energia elektryczna.",
+      "transport": "„Transport publiczny” to przycisk, który pomaga mieszkańcom przemieszczać się autobusami i koleją. Wyznaczasz linie i przystanki, a także ustalasz ceny biletów i odstępy między kursami. Łącząc domy z miejscami pracy i szkołami, zmniejszysz uciążliwość dojazdów do pracy i szkoły.",
+      "propPlacement": "„Rozmieszczanie obiektów dekoracyjnych” to przycisk do stawiania drzew, skał i innych elementów, które upiększają krajobraz miasta. Korzystaj z niego, gdy chcesz dodać ulicom zieleni lub ozdobić teren.",
+      "cityDevelopment": "„Automatyczna rozbudowa miasta” to przycisk do planowania dróg i działek na dużym obszarze naraz. Zamaluj na mapie obszar, który chcesz zagospodarować, i wybierz układ zabudowy, a drogi i działki zostaną przygotowane za jednym razem. Korzystaj z niego, gdy tworzysz od podstaw nowe osiedle mieszkaniowe lub obszar miejski.",
+      "constructionProjects": "Przycisk „Projekty budowlane” pozwala przejrzeć w jednym miejscu planowane i trwające prace. Sprawdzaj, które prace postępują i co pochłania pieniądze, i decyduj, które prace kontynuować.",
+      "regulation": "„Przepisy” to miejsce, gdzie ustalasz zasady życia i pracy w mieście. Możesz określić m.in. ograniczenia prędkości, czas pracy, przyjmowanie imigrantów i zabezpieczenie społeczne. Zastanów się, co jest dla ciebie najważniejsze – bezpieczeństwo, komfort życia czy rozwój miasta – i dostosowuj ustawienia do sytuacji.",
+      "stat": "„Statystyki” to przycisk do sprawdzania efektów twoich decyzji. Na wykresach zobaczysz zmiany liczby ludności, dochodów, dojazdów, zadowolenia mieszkańców, wielkości gospodarki miasta, cen i innych wskaźników. Po zmianie polityki lub obiektów sprawdź, czy życie się poprawia i czego jeszcze brakuje. To już wszystkie przyciski po lewej stronie.",
+      "flow": "Gdy sprawdzisz stan miasta i zaplanujesz potrzebne budowy oraz podział budżetu, przesuń czas przyciskiem „Start” w kokpicie. Prace budowlane postępują, mieszkańcy pracują, firmy produkują, a bilans finansów miasta i ocena się zmieniają. Na efekty planów trzeba czasem poczekać kilka miesięcy.",
+      "execute": "Po przesunięciu czasu sprawdź wyniki i powiadomienia. Jeśli pojawiły się problemy, zajmij się nimi w kolejnym planie i znów przesuń czas. Miasto rozwijasz, powtarzając cykl „zaplanuj → przesuń czas → sprawdź wyniki”."
     },
     "scenario4": {
       "title": "Zbuduj kolej",

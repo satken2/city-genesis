@@ -3,7 +3,7 @@
     "startButton": "Starten",
     "controls": {
       "title": "Grundlagen der Bedienung",
-      "description": "Lernen Sie, welche Stadt Sie als Bürgermeister anstreben und wie das Spiel abläuft: erst planen, dann die Zeit voranschreiten lassen. Wenn Sie die Bedeutung der Informationen auf dem Bildschirm, die Funktionen der einzelnen Schaltflächen und die Kamerasteuerung kennengelernt haben, verlängern Sie eine Straße, legen ein neues Wohngebiet an und versorgen es mit Wohnraum, Strom und Wasser.",
+      "description": "Lernen Sie, welche Stadt Sie als Bürgermeister anstreben und wie das Spiel abläuft: erst planen, dann die Zeit voranschreiten lassen. Wenn Sie die Kamerasteuerung kennengelernt haben, verlängern Sie eine Straße, legen ein neues Wohngebiet an und versorgen es mit Wohnraum, Strom und Wasser.",
       "step1": {
         "title": "Als Bürgermeister mit dem Städtebau beginnen",
         "role": "City Genesis ist ein Spiel, in dem Sie als Bürgermeister eine Stadt wachsen lassen. Sie planen den Bau von Straßen und Einrichtungen und entscheiden über die Nutzung des Bodens, über Steuern und über das Budget für öffentliche Dienste. Ihre Aufgabe als Bürgermeister ist es, Bedingungen zu schaffen, die das Leben der Einwohner und die Tätigkeit der Unternehmen unterstützen. Mit „Weiter“ geht es zur nächsten Erklärung.",
@@ -12,165 +12,155 @@
         "epoch_week": "In diesem Spiel schreitet die Zeit jeweils um eine Woche voran. Legen Sie zuerst Budgets und Baupläne fest und klicken Sie auf „Start“, sobald Sie bereit sind. Dann vergeht die Zeit: Die Bauarbeiten gehen voran, Einwohner und Unternehmen gehen ihren Tätigkeiten nach, und anhand der Ergebnisse planen Sie den nächsten Schritt. Bis Sie auf „Start“ klicken, bleibt das Datum stehen – Sie können also in aller Ruhe überlegen."
       },
       "step2": {
-        "title": "Im Cockpit den Zustand der Stadt erkennen",
-        "tools": "Das Cockpit unten am Bildschirm ist der Ort, an dem Sie den Zustand der Stadt prüfen und überlegen, was als Nächstes zu tun ist. Unter „Anzeige“ können Sie Orte mit Mängeln oder Problemen farblich hervorheben und aufspüren. Unter „Karte“ sehen Sie, wie die Orte in der ganzen Stadt zueinander liegen. So finden Sie die gesuchten Stellen auch dann, wenn die Stadt größer wird.",
-        "tracking": "Mit der Schaltfläche „Bürgerliste“ können Sie Einwohner zum Beispiel nach Namen suchen oder das Leben und den Arbeitsweg von Einwohnern, die Sie interessieren, später noch einmal ansehen. Wenn Sie jemanden in den Bürgerdetails zur Verfolgung hinzufügen, können Sie seine Informationen von hier aus öffnen. Nutzen Sie sie, wenn Sie das Leben einzelner Menschen kennenlernen möchten, das sich aus den Zahlen der ganzen Stadt nicht ablesen lässt.",
-        "bulldozer": "Den „Bulldozer“ verwenden Sie, um leere Grundstücke zu entfernen oder geplante Gebäude und Straßen zu verwerfen. Klicken Sie auf die Schaltfläche und dann in der 3D-Ansicht auf das Ziel; wenn Sie fertig sind, klicken Sie erneut auf die Schaltfläche, um den Modus zu beenden. Um ein fertiggestelltes Gebäude oder eine fertige Straße zu beseitigen, öffnen Sie die Details des Objekts und wählen Sie dort „Abreißen“.",
-        "services": "Die Messanzeigen mit Blitz, Wassertropfen und Schiff zeigen, wie viel Spielraum bei den Kapazitäten für Strom, Wasser sowie Import und Export noch bleibt. Je voller sie sind, desto höher sind Nachfrage bzw. Umschlagmenge und desto weniger Spielraum bleibt. Ein Klick darauf zeigt Ihnen die öffentlichen Einrichtungen und die Import- und Exportstützpunkte. Prüfen Sie vor dem Ausbau der Stadt, ob zusätzliche Einrichtungen nötig sind.",
-        "score": "Die „Wertung“ zeigt zusammengefasst, wie zufrieden die Einwohner mit dem Leben in dieser Stadt sind. Je höher sie ist, desto lebenswerter ist die Stadt. Wohnraum, Arbeitsplätze, medizinische Versorgung und ein gutes Wohnumfeld tragen zur Verbesserung bei. Wenn sie sinkt, suchen Sie nach den Problemen, mit denen die Einwohner zu kämpfen haben.",
-        "budget": "Das „Budget“ zeigt die erwarteten Ausgaben für den kommenden Monat im Verhältnis zu den Einnahmen des vergangenen Monats. Schlägt die Messanzeige nach rechts aus, übersteigen die Ausgaben die Einnahmen. Schlägt sie dagegen nach links aus, ist Geld übrig. Prüfen Sie sie, bevor Sie die Zeit voranschreiten lassen.",
-        "budget_week": "Das „Budget“ zeigt die erwarteten Ausgaben für die kommende Woche im Verhältnis zu den Einnahmen der vergangenen Woche. Schlägt die Messanzeige nach rechts aus, übersteigen die Ausgaben die Einnahmen. Schlägt sie dagegen nach links aus, ist Geld übrig. Prüfen Sie sie, bevor Sie die Zeit voranschreiten lassen.",
-        "budgetChanges": "Wenn Sie mehr Bauarbeiten an Straßen und Einrichtungen beauftragen oder den Betriebsgrad von Einrichtungen bzw. das Bautempo erhöhen, steigt der Geldbedarf und die Budget-Messanzeige steigt. Senken Sie Betriebsgrad oder Bautempo, verringern sich die erwarteten Ausgaben. Steigen die Steuereinnahmen, sinkt die Messanzeige auch bei gleichbleibenden Ausgaben.",
-        "budgetPlanning": "Steht die Messanzeige niedrig, haben Sie finanziellen Spielraum für die Stadt. Überlegen Sie, in fehlende Dienste oder in Einrichtungen zu investieren, die bald gebraucht werden.",
-        "date": "Das Datum zeigt, wie weit die Zeit in der Stadt fortgeschritten ist. Nutzen Sie es als Anhaltspunkt für den Baufortschritt und die jahreszeitlichen Veränderungen der Stadt. Während Sie planen, bleibt das Datum stehen; es wird aktualisiert, wenn Sie die Zeit mit „Start“ voranschreiten lassen.",
-        "climate": "Das Panel für Temperatur, Niederschlag, Sonnenschein und Windgeschwindigkeit zeigt das durchschnittliche Klima dieses Monats. Diese Bedingungen beeinflussen die Produktionseffizienz von Landwirtschaft, Windkraft und Solarstrom. Wenn die Ernte oder die Stromerzeugung gering ausfällt, prüfen Sie auch das Klima.",
-        "climate_week": "Das Panel für Temperatur, Niederschlag, Sonnenschein und Windgeschwindigkeit zeigt das durchschnittliche Klima dieser Woche. Diese Bedingungen beeinflussen die Produktionseffizienz von Landwirtschaft, Windkraft und Solarstrom. Wenn die Ernte oder die Stromerzeugung gering ausfällt, prüfen Sie auch das Klima.",
-        "climateEffects": "Bei schwachem Sonnenschein sinkt die Leistung der Solarkraftwerke, bei schwachem Wind die der Windkraftanlagen. Auf die Landwirtschaft wirken sich auch Temperatur und Niederschlagsmenge aus. Ein Klick auf das Klimapanel zeigt, wie sich die Bedingungen dieses Monats auf die Produktionseffizienz der einzelnen Einrichtungen auswirken. Berücksichtigen Sie beim Ausbau der Einrichtungen, dass sich das Angebot mit den Jahreszeiten ändert.",
-        "climateEffects_week": "Bei schwachem Sonnenschein sinkt die Leistung der Solarkraftwerke, bei schwachem Wind die der Windkraftanlagen. Auf die Landwirtschaft wirken sich auch Temperatur und Niederschlagsmenge aus. Ein Klick auf das Klimapanel zeigt, wie sich die Bedingungen dieser Woche auf die Produktionseffizienz der einzelnen Einrichtungen auswirken. Berücksichtigen Sie beim Ausbau der Einrichtungen, dass sich das Angebot mit den Jahreszeiten ändert.",
-        "notifications": "Die Zahl an den „Benachrichtigungen“ gibt an, wie viele Warnungen und Hinweise Sie jetzt prüfen sollten. Eine rote Zahl und Blinken stehen für Probleme, die die Funktionen der Stadt beeinträchtigen und bald behoben werden sollten. Gelbe Zahlen sind Hinweise, etwa zur Vorbereitung auf Wachstum oder zu Problemen, deren Behebung Zeit braucht. Klicken Sie zuerst auf die Schaltfläche und prüfen Sie den Inhalt.",
-        "notificationActions": "Nennt eine Benachrichtigung eine Einrichtung oder einen Stadtbezirk, können Sie die Zeile anklicken, um Näheres zu sehen. Gehen Sie gezielt die Ursache an: Ist zum Beispiel keine Stromleitung angeschlossen, schließen Sie eine an; fehlen einer Einrichtung Materialien, sorgen Sie dafür, dass sie diese beschaffen kann. Benachrichtigungen über anhaltende Probleme verschwinden, sobald die Ursache behoben ist. Prüfen Sie nach Ihren Maßnahmen die Ergebnisse des folgenden Monats.",
-        "epochClock": "Der Countdown zeigt die verbleibende Zeit, bis die nächste Runde automatisch beginnt. Diese Zeit ist nur ein Richtwert, und Sie können den Countdown jederzeit per Klick anhalten. Im Tutorial ist der Countdown angehalten."
-      },
-      "step3": {
-        "title": "Mit der Anzeige Probleme aufspüren",
-        "description": "Am bloßen Erscheinungsbild der Stadt lassen sich Strommangel oder Verkehrsstaus nur schwer erkennen. Mit „Anzeige“ im Cockpit können Sie auswählen, was Sie untersuchen möchten – etwa Gebäude, Straßen, Grundstücke oder Stadtbezirke –, die Objekte nach gewünschten Informationen einfärben oder nicht benötigte Objekte ausblenden. Nutzen Sie sie, wenn Sie nach überlasteten Straßen oder Gebäuden mit Problemen suchen."
-      },
-      "step4": {
-        "title": "Die Werkzeuge für den Städtebau kennenlernen",
-        "grading": "Hier stellen wir die Schaltflächen links am Bildschirm von oben nach unten vor. Die „Erdarbeiten“ nutzen Sie, um schwer bebaubare Hänge einzuebnen oder Land im Meer aufzuschütten und so mehr nutzbare Fläche zu gewinnen. Wenn Sie mehr Wohnungen und Arbeitsstätten schaffen möchten, aber das Land nicht ausreicht, erweitern Sie so den Raum für die Entwicklung der Stadt.",
-        "road": "Mit „Straßen, Bahnen und Infrastruktur“ schaffen Sie die Wege, auf denen Menschen, Güter, Strom und Wasser ihr Ziel erreichen. Verbinden Sie Wohnungen und Arbeitsstätten mit Straßen, entfernte Orte mit Gleisen und Einrichtungen untereinander mit Stromleitungen und Wasserleitungen. So unterstützen Sie die Wege der Einwohner, den Handel der Unternehmen und die Versorgung mit Strom und Wasser.",
-        "land": "Mit „Grundstücke“ bereiten Sie Baugrundstücke für Gebäude vor. Freies Land allein genügt nicht, damit Gebäude entstehen. Ob für mehr Wohnraum oder für große Einrichtungen – Sie brauchen jeweils ein Baugrundstück in passender Größe.",
-        "landDevelopment": "Vorbereitete Grundstücke kann die Stadt als Standort für eigene Gebäude nutzen; außerdem können sich dort private Wohnhäuser und Unternehmen ansiedeln. Private Gebäude entstehen je nach Nachfrage und den Bauvorschriften des Stadtbezirks. Wenn Sie mehr Wohnraum oder Arbeitsplätze möchten, prüfen Sie auch, ob genügend freie Grundstücke vorhanden sind.",
-        "district": "Mit „Stadtbezirke“ verwalten Sie Teile der Stadt als Einheit. So können Sie für jede Gegend eigene Leitlinien festlegen, etwa für ein Wohngebiet oder für eine Gegend, in der sich Fabriken ansiedeln sollen. Da Sie für jeden Stadtbezirk die zulässigen Gebäudearten einschränken können, legen Sie eine Baupolitik fest, die zur ganzen Gegend passt.",
-        "districtRules": "In den Details eines Stadtbezirks legen Sie fest, welche Gebäudearten gebaut werden dürfen. Nutzen Sie das passend zu der Stadt, die Sie entwickeln möchten – etwa, damit sich keine Fabriken unter die Wohnhäuser mischen. Sie können auch Einwohnerzahl und Lebensbedingungen der Stadtbezirke vergleichen; das hilft bei der Entscheidung, welche Gegenden Unterstützung brauchen.",
-        "construction": "Mit „Bau“ planen Sie die Gebäude, die die Stadt braucht. Sie können Wohnhäuser, Arbeitsstätten, Krankenhäuser, Schulen, Kraftwerke und mehr bauen. Nutzen Sie diese Schaltfläche, um mehr Wohnraum und Arbeitsplätze zu schaffen oder fehlende Dienste wie medizinische Versorgung, Bildung und Strom zu ergänzen.",
-        "transport": "Mit „Öffentlicher Verkehr“ unterstützen Sie die Mobilität der Einwohner mit Bussen und Bahnen. Sie legen Linien und Haltestellen fest und passen Fahrpreise und Taktabstände an. Verbinden Sie Wohngebiete mit Arbeitsstätten und Schulen, um die Belastung durch Arbeits- und Schulwege zu verringern.",
-        "propPlacement": "Mit „Dekorationsobjekte platzieren“ stellen Sie Bäume, Felsen und Ähnliches auf, um das Stadtbild zu gestalten. Nutzen Sie diese Schaltfläche, um die Straßen zu begrünen oder das Gelände zu schmücken.",
-        "cityDevelopment": "Mit „Automatische Stadtentwicklung“ planen Sie Straßen und Grundstücke auf einen Schlag für ein großes Gebiet. Malen Sie auf der Karte das zu erschließende Gebiet aus und wählen Sie ein Straßenmuster – schon werden Straßen und Grundstücke in einem Zug angelegt. Nutzen Sie diese Schaltfläche, wenn Sie ein neues Wohngebiet oder Stadtviertel von Grund auf erschließen.",
-        "constructionProjects": "Unter „Bauprojekte“ sehen Sie alle geplanten und laufenden Bauarbeiten auf einen Blick. Prüfen Sie, welche Arbeiten vorankommen und wo Kosten anfallen, und entscheiden Sie, welche Arbeiten Sie vorantreiben.",
-        "regulation": "Unter „Vorschriften“ legen Sie die Regeln für das Leben und Arbeiten in der Stadt fest. Sie können Tempolimits, Arbeitszeiten, die Aufnahme von Zuwanderern, die soziale Sicherung und mehr einstellen. Überlegen Sie, ob Ihnen Sicherheit, ein entspanntes Leben oder das Wachstum der Stadt wichtiger ist, und passen Sie die Einstellungen der Lage an.",
-        "stat": "Mit „Statistiken“ überprüfen Sie die Ergebnisse Ihres Städtebaus. In Diagrammen sehen Sie die Entwicklung von Einwohnerzahl, Einkommen, Pendelverkehr, Zufriedenheit der Einwohner, Wirtschaftsleistung der Stadt, Preisen und mehr. Prüfen Sie nach Änderungen an Politik oder Einrichtungen, ob sich das Leben verbessert und was noch fehlt. Damit kennen Sie alle Schaltflächen auf der linken Seite."
-      },
-      "step5": {
-        "title": "Pläne ausführen und Ergebnisse prüfen",
-        "flow": "Wenn Sie den Zustand der Stadt geprüft und die nötigen Bauvorhaben und die Budgetverteilung überlegt haben, lassen Sie die Zeit mit „Start“ im Cockpit voranschreiten. Die Bauarbeiten gehen voran, Einwohner arbeiten, Unternehmen produzieren, und die Finanzen der Stadt sowie die Wertung verändern sich. Bis sich die Wirkung eines Plans zeigt, können einige Monate vergehen.",
-        "execute": "Prüfen Sie nach dem Voranschreiten der Zeit die Ergebnisse und Benachrichtigungen. Gibt es Probleme, gehen Sie sie im nächsten Plan an und lassen die Zeit erneut voranschreiten. Durch die Wiederholung von „Planen → Voranschreiten → Ergebnisse prüfen“ wächst Ihre Stadt. Hier müssen Sie nicht auf „Start“ klicken. Mit „Weiter“ geht es zur Kamerasteuerung."
-      },
-      "step6": {
         "title": "Die Kamera bewegen",
         "description": "Die Kamera steuern Sie so: Ziehen mit der linken Maustaste verschiebt den Blickpunkt, Ziehen mit der rechten Maustaste dreht die Ansicht, W/A/S/D (Pfeiltasten) bewegen die Kamera, Q/E drehen sie, R/F ändern die Höhe, und mit dem Mausrad zoomen Sie. Probieren Sie die Kamerasteuerung aus und klicken Sie dann auf „Weiter“."
       },
-      "step7": {
+      "step3": {
         "title": "Flugmodus und Filmmodus",
         "description": "Die Kamera hat zwei besondere Modi. In den „Flugmodus“ gelangen Sie mit Umschalt+F: Mit W/A/S/D bewegen Sie sich in Blickrichtung, mit der Maus sehen Sie sich um, und mit R/F steigen bzw. sinken Sie. Mit Esc verlassen Sie ihn wieder. Der „Filmmodus“ startet über die Schaltfläche oben links am Bildschirm; dabei können Sie die Stadt umkreisen und betrachten. Mit der Maus sehen Sie sich um, Umschalt wechselt zwischen Umkreisen und Fahrt, die Leertaste pausiert, die Rücktaste spielt rückwärts ab, und Esc beendet den Modus. In beiden Modi werden die Panels auf dem Bildschirm ausgeblendet und erscheinen wieder, wenn Sie den Modus mit Esc verlassen. Wenn Sie alles ausprobiert haben, beenden Sie beide Modi und klicken Sie auf „Weiter“."
       },
-      "step8": {
+      "step4": {
         "title": "Die Stadtgrenze ansehen",
         "description": "Die Kamera ist jetzt am östlichen Stadtrand. Das Rechteck mit dem detaillierten Gelände ist Ihr Baugebiet. Auch die Kamera bewegt sich nur innerhalb dieser Grenze. Mit „$t(tutorial.nextButton)“ geht es an den Bau eines Wohngebiets."
       },
-      "step9": {
+      "step5": {
         "title": "Die Stadt von selbst wachsen lassen",
         "run": "Lassen Sie zuerst die Zeit voranschreiten. Klicken Sie im Cockpit einmal auf „Start“.",
         "proposal": "Wenn freie Grundstücke knapp werden, schlägt die Stadt am Ende einer Runde vor, das Straßennetz zu erweitern. Auf der Karte sind die Linien neue Straßen und die Vierecke die Grundstücke, die bei Fertigstellung der Straßen entstehen. Prüfen Sie die geschätzten Kosten und klicken Sie dann auf „OK“, um den Vorschlag anzunehmen.",
         "explain": "Angenommene Straßen erhalten den Status „Bau geplant“. Sobald sie fertig sind, entstehen an ihnen Grundstücke, und Einwohner und Unternehmen beginnen zu bauen. Sie müssen nicht auf einen Vorschlag warten: Sie können auch mit „Automatische Stadtentwicklung“ im Symbolfeld einen Bereich bemalen, um die Stadt zu erweitern. Als Nächstes bauen Sie selbst eine Straße. Klicken Sie auf „Weiter“."
       },
-      "step10": {
+      "step6": {
         "title": "Die Straße verlängern",
         "description": "Ab jetzt legen Sie tatsächlich ein Wohngebiet an, das neue Einwohner aufnimmt. Weder Wohnungen noch Arbeitsstätten nützen etwas, wenn sie nicht durch Straßen verbunden sind: Menschen können nicht kommen und gehen, und Güter kommen nicht an. Verlängern Sie zuerst die Ost-West-Straße des Ortes nach Westen, um einen Weg zum Wohngebiet zu schaffen. Klicken Sie in der Symbolleiste auf „Straßen, Bahnen und Infrastruktur“, um das Baupanel zu öffnen.",
         "confirm": "Das Land entlang einer Straße wird bei ihrer Fertigstellung in Grundstücke aufgeteilt. Die Größe eines Grundstücks können Sie im Baupanel unter „Bei Fertigstellung angelegte Grundstücke entlang der Straße“ für die linke und die rechte Straßenseite getrennt wählen. Entscheiden Sie danach, welche Gebäude Sie ansiedeln möchten: für Wohngebiete eher kleine Grundstücke, für Fabriken oder Ackerland große. Da hier ein Wohngebiet entstehen soll, lassen Sie die Einstellung unverändert. Klicken Sie im Baupanel auf „Bestätigen“, um zu speichern, und dann auf die Schaltfläche „Weiter“."
       },
-      "step11": {
+      "step7": {
         "title": "Die Straße fertigstellen",
         "description": "Die Straße hat noch den Status „Bau geplant“. Eine nur geplante Straße kann noch nicht genutzt werden; erst wenn die Bauarbeiten abgeschlossen sind, können Menschen und Autos sie befahren. Klicken Sie im Cockpit 2–3 Mal auf „Start“, um die Zeit voranschreiten zu lassen, und warten Sie auf die Fertigstellung. Während der Bauarbeiten fallen jeden Monat Baukosten an.",
         "description_week": "Die Straße hat noch den Status „Bau geplant“. Eine nur geplante Straße kann noch nicht genutzt werden; erst wenn die Bauarbeiten abgeschlossen sind, können Menschen und Autos sie befahren. Klicken Sie im Cockpit 2–3 Mal auf „Start“, um die Zeit voranschreiten zu lassen, und warten Sie auf die Fertigstellung. Während der Bauarbeiten fallen jede Woche Baukosten an."
       },
-      "step12": {
+      "step8": {
         "title": "Grundstücke sind entstanden",
         "description": "Die Straße ist fertig, und entlang der Straße sind Grundstücke entstanden. Gebäude können nur auf Grundstücken errichtet werden, und weil ein Grundstück an einer Straße liegt, können Menschen und Güter es erreichen und verlassen. Wenn Sie entlang einer bestehenden Straße weitere Grundstücke anlegen möchten, nutzen Sie „Grundstücke“ in der Symbolleiste."
       },
-      "step13": {
+      "step9": {
         "title": "Einen Stadtbezirk anlegen",
         "description": "Bevor Sie Gebäude errichten, legen Sie fest, wozu sich diese Straße entwickeln soll. Ohne Leitlinie könnte direkt neben den Wohnhäusern eine Fabrik entstehen. Leitlinien für einzelne Gegenden legen Sie pro „Stadtbezirk“ fest. Stadtbezirke werden Straße für Straße festgelegt, und ein Grundstück gehört zum Stadtbezirk der Straße, an der es liegt. Klicken Sie in der Symbolleiste auf „Stadtbezirke“, um das Fenster zur Bearbeitung der Stadtbezirke zu öffnen: Sie sehen, dass der ganze Ort derzeit ein einziger Stadtbezirk ist.",
         "create": "Stellen Sie die Malmethode auf „Straßenseiten“. Wechseln Sie zum Werkzeug „Neuen Stadtbezirk anlegen“ und fahren Sie bei gedrückter Strg-Taste die verlängerte Straße nach. Beide Seiten der nachgefahrenen Straße und die daran liegenden Grundstücke werden zu einem neuen Stadtbezirk."
       },
-      "step14": {
+      "step10": {
         "title": "Stadtbezirk aufgeteilt",
         "description": "Die neue Straße gehört jetzt zu einem anderen Stadtbezirk als das Ortszentrum. Pro Stadtbezirk können Sie Einwohnerzahl und Preisniveau gesammelt prüfen und festlegen, welche Gebäude gebaut werden dürfen – so entwickelt sich jede Gegend so, wie es zu ihr passt. Wenn Sie alles geprüft haben, schließen Sie das Fenster zur Bearbeitung der Stadtbezirke."
       },
-      "step15": {
+      "step11": {
         "title": "Details des Stadtbezirks öffnen",
         "description": "Richten Sie den neuen Stadtbezirk als Wohngebiet ein. Blenden Sie mit dem Symbol unten links am Bildschirm die Stadtbezirke ein, klicken Sie auf die Beschriftung des Stadtbezirks, den Sie gerade angelegt haben, und öffnen Sie seine Details."
       },
-      "step16": {
+      "step12": {
         "title": "Als Wohngebiet festlegen",
         "description": "In den Bauvorschriften im unteren Teil des Panels wählen Sie, welche Gebäude auf den Grundstücken dieses Stadtbezirks gebaut werden dürfen. Hier soll ein ruhiges Wohngebiet entstehen. Klicken Sie deshalb alle Gebäude außer „Mehrfamilienhaus“ und „Einfamilienhaus“ an, um sie zu deaktivieren."
       },
-      "step17": {
+      "step13": {
         "title": "Ein Grundstück prüfen",
         "description": "Die im Stadtbezirk festgelegten Vorschriften gelten für alle Grundstücke dieses Stadtbezirks. Klicken Sie auf das Grundstück mit der gelben Markierung, um seine Details zu öffnen."
       },
-      "step18": {
+      "step14": {
         "title": "Die Vorschriften wurden übernommen",
         "description": "Im unteren Teil des Grundstückspanels sehen Sie, dass die im Stadtbezirk festgelegte Vorschrift übernommen wurde, die nur „Mehrfamilienhaus“ und „Einfamilienhaus“ zulässt. Damit dürfen auf den Grundstücken an dieser Straße nur noch Wohnhäuser gebaut werden. Sie müssen nicht jedes Grundstück einzeln einstellen: Legen Sie die Leitlinie im Stadtbezirk fest, folgt ihr die ganze Straße."
       },
-      "step19": {
+      "step15": {
         "title": "Wohnhäuser bauen",
         "description": "Jetzt sorgen Sie für Wohnraum. Normalerweise baut der private Sektor Wohnhäuser automatisch, wenn Menschen hier wohnen möchten. Baut die Stadt jedoch selbst Wohnungen, lässt sich ein Mangel an Wohnraum sofort beheben. Bauen Sie hier ein städtisches Mehrfamilienhaus. Klicken Sie in der Symbolleiste auf „Bau“.",
         "select": "Wählen Sie in der Kategorie „Wohnen“ das „Mehrfamilienhaus“, klicken Sie auf ein beliebiges Grundstück im neuen Stadtbezirk, um es als Bauplatz festzulegen, und klicken Sie dann auf „Bestätigen“."
       },
-      "step20": {
+      "step16": {
         "title": "Das Wohnhaus fertigstellen",
         "description": "Genau wie bei Straßen gilt auch bei Gebäuden: Was nur geplant ist, kann man noch nicht nutzen. Ein Mehrfamilienhaus braucht bis zur Fertigstellung mehr als ein halbes Jahr. Lassen Sie die Zeit mit „Start“ voranschreiten und warten Sie auf die Fertigstellung."
       },
-      "step21": {
+      "step17": {
         "title": "Prüfen, ob Strom ankommt",
         "description": "Eine Wohnung allein reicht zum Leben nicht, wenn weder Strom noch Wasser ankommen. In diesem Ort gibt es noch kein Kraftwerk und keine Wasserversorgung. Klicken Sie auf das Mehrfamilienhaus mit der gelben Markierung, in dem die Menschen des Ortes wohnen, um seine Details zu öffnen. Wählen Sie im Reiter „Gebäudeinfo“ einen der Mieter aus und öffnen Sie dann den Reiter „Angebot, Nachfrage & Handel“: Dort sehen Sie, dass die bezogene Strommenge 0 beträgt."
       },
-      "step22": {
+      "step18": {
         "title": "Ein Solarkraftwerk bauen",
         "description": "Um Strom zu liefern, braucht es zuerst ein Kraftwerk, das ihn erzeugt. Bauen Sie auf dem Grundstück mit der gelben Markierung ein „Solarkraftwerk“. Normalerweise dauert die Fertigstellung eine Weile, aber da dies ein Tutorial ist, wird die Bauzeit übersprungen und das Kraftwerk sofort fertiggestellt."
       },
-      "step23": {
+      "step19": {
         "title": "Ein Umspannwerk bauen",
         "description": "Den Hochspannungsstrom eines Kraftwerks können Haushalte nicht direkt nutzen. Das Umspannwerk wandelt ihn in haushaltstauglichen Strom um und verteilt ihn an die umliegenden Gebäude, die über Straßen verbunden sind. Bauen Sie auf dem Grundstück mit der gelben Markierung in der Nähe des Mehrfamilienhauses ein „Umspannwerk“."
       },
-      "step24": {
+      "step20": {
         "title": "Mit einer Stromleitung verbinden",
         "description": "Auch wenn Kraftwerk und Umspannwerk weit auseinanderliegen, sind sie verbunden, sobald es einen Weg für den Strom gibt. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Strom“ die „Hochspannungsleitung“ und ziehen Sie eine Leitung vom Anschluss des Solarkraftwerks zum Anschluss des Umspannwerks. Wenn Sie die Anschlüsse geradlinig verbinden, genügt eine einzige Leitung."
       },
-      "step25": {
+      "step21": {
         "title": "Die Stromversorgung prüfen",
         "description": "Prüfen Sie nach dem Verbinden, ob wirklich Strom fließt. Lassen Sie die Zeit mit „Start“ voranschreiten, klicken Sie auf das Umspannwerk, um seine Details zu öffnen, und prüfen Sie im Reiter „Angebot, Nachfrage & Handel“, dass die aufgenommene Menge an Hochspannungsstrom nicht 0 ist. Bis das Kraftwerk den Betrieb aufnimmt und der Strom ankommt, können einige Monate vergehen."
       },
-      "step26": {
+      "step22": {
         "title": "Der Strom erreicht die Haushalte",
         "description": "Öffnen Sie in den Details des Mehrfamilienhauses wie beim ersten Mal den Reiter „Angebot, Nachfrage & Handel“ eines Mieters und prüfen Sie, dass die bezogene Strommenge nicht mehr 0 ist. Unter Umständen müssen Sie die Zeit noch 1–2 Monate voranschreiten lassen, bis der Strom die Haushalte erreicht. Im Kraftwerk erzeugen, über Stromleitungen transportieren, im Umspannwerk verteilen: Erst wenn diese drei verbunden sind, kommt der Strom in den Haushalten an."
       },
-      "step27": {
+      "step23": {
         "title": "Eine Wasserquelle suchen",
         "description": "Als Nächstes ist die Wasserversorgung an der Reihe. Leitungswasser wird aus dem Untergrund hochgepumpt und in den Ort geleitet. Finden Sie zuerst heraus, wo sich Wasser hochpumpen lässt. Klicken Sie im Cockpit auf „Anzeige“, um das Anzeigepanel zu öffnen.",
         "show": "Wählen Sie in den senkrecht angeordneten Reitern „Natürliche Ressourcen“ und schalten Sie auf „Sichtbar“ um. Wasserquellen werden auf der Karte hellblau dargestellt. Klicken Sie auf die Wasserquelle mit der gelben Markierung, um ihre Details zu öffnen."
       },
-      "step28": {
+      "step24": {
         "title": "Eine Grundwasserpumpe bauen",
         "description": "Eine Grundwasserpumpe fördert Wasser aus dem Untergrund und muss daher an einem Ort mit Wasserquelle gebaut werden. Für den Betrieb braucht sie außerdem Strom und Arbeitskräfte – deshalb haben wir zuerst den Strom angeschlossen. Bauen Sie auf dem Grundstück mit der gelben Markierung über der Wasserquelle eine „Grundwasserpumpe“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen."
       },
-      "step29": {
+      "step25": {
         "title": "Ein Wasserpumpwerk bauen",
         "description": "Das hochgepumpte Wasser lässt sich nicht direkt an die Haushalte verteilen. So wie das Umspannwerk den Strom verteilt, verteilt das Wasserpumpwerk das Wasser an die umliegenden Gebäude, die über Straßen verbunden sind. Bauen Sie auf dem Grundstück mit der gelben Markierung in der Nähe des Mehrfamilienhauses ein „Wasserpumpwerk“."
       },
-      "step30": {
+      "step26": {
         "title": "Mit einer Fernwasserleitung verbinden",
         "description": "Sie brauchen eine Leitung, die das von der Grundwasserpumpe geförderte Wasser zum Wasserpumpwerk transportiert. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Wasser“ die „Fernwasserleitung“ und verlegen Sie die Leitung vom Anschluss der Grundwasserpumpe zum Anschluss des Wasserpumpwerks. Damit sie nicht mit Straßen und der Stromleitung kollidiert, verlegen Sie sie in einem weiten Bogen über die Ostseite."
       },
-      "step31": {
+      "step27": {
         "title": "Die Wasserversorgung prüfen",
         "description": "Lassen Sie die Zeit mit „Start“ voranschreiten, klicken Sie auf das Wasserpumpwerk, um seine Details zu öffnen, und prüfen Sie im Reiter „Angebot, Nachfrage & Handel“, dass die aufgenommene Menge an Hochdruckwasser nicht 0 ist. Bis sich bei der Grundwasserpumpe Arbeitskräfte einfinden und das Wasser ankommt, können einige Monate vergehen."
       },
-      "step32": {
+      "step28": {
         "title": "Die Grundlagen des Städtebaus sind geschafft",
         "description": "Das Wasser hat das Wasserpumpwerk erreicht, also können nun auch die umliegenden Haushalte Leitungswasser nutzen. Straßen anlegen, Grundstücke vorbereiten, Leitlinien für Stadtbezirke festlegen, Wohnraum bauen sowie Strom und Wasser liefern: Das ist der grundlegende Ablauf des Städtebaus. Klicken Sie auf „Weiter“, um das Tutorial „Grundlagen der Bedienung“ abzuschließen."
       }
+    },
+    "hudGuide": {
+      "tools": "Das Cockpit unten am Bildschirm ist der Ort, an dem Sie den Zustand der Stadt prüfen und überlegen, was als Nächstes zu tun ist. Unter „Anzeige“ können Sie Orte mit Mängeln oder Problemen farblich hervorheben und aufspüren. Unter „Karte“ sehen Sie, wie die Orte in der ganzen Stadt zueinander liegen. So finden Sie die gesuchten Stellen auch dann, wenn die Stadt größer wird.",
+      "tracking": "Mit der Schaltfläche „Bürgerliste“ können Sie Einwohner zum Beispiel nach Namen suchen oder das Leben und den Arbeitsweg von Einwohnern, die Sie interessieren, später noch einmal ansehen. Wenn Sie jemanden in den Bürgerdetails zur Verfolgung hinzufügen, können Sie seine Informationen von hier aus öffnen. Nutzen Sie sie, wenn Sie das Leben einzelner Menschen kennenlernen möchten, das sich aus den Zahlen der ganzen Stadt nicht ablesen lässt.",
+      "bulldozer": "Den „Bulldozer“ verwenden Sie, um leere Grundstücke zu entfernen oder geplante Gebäude und Straßen zu verwerfen. Klicken Sie auf die Schaltfläche und dann in der 3D-Ansicht auf das Ziel; wenn Sie fertig sind, klicken Sie erneut auf die Schaltfläche, um den Modus zu beenden. Um ein fertiggestelltes Gebäude oder eine fertige Straße zu beseitigen, öffnen Sie die Details des Objekts und wählen Sie dort „Abreißen“.",
+      "services": "Die Messanzeigen mit Blitz, Wassertropfen und Schiff zeigen, wie viel Spielraum bei den Kapazitäten für Strom, Wasser sowie Import und Export noch bleibt. Je voller sie sind, desto höher sind Nachfrage bzw. Umschlagmenge und desto weniger Spielraum bleibt. Ein Klick darauf zeigt Ihnen die öffentlichen Einrichtungen und die Import- und Exportstützpunkte. Prüfen Sie vor dem Ausbau der Stadt, ob zusätzliche Einrichtungen nötig sind.",
+      "score": "Die „Wertung“ zeigt zusammengefasst, wie zufrieden die Einwohner mit dem Leben in dieser Stadt sind. Je höher sie ist, desto lebenswerter ist die Stadt. Wohnraum, Arbeitsplätze, medizinische Versorgung und ein gutes Wohnumfeld tragen zur Verbesserung bei. Wenn sie sinkt, suchen Sie nach den Problemen, mit denen die Einwohner zu kämpfen haben.",
+      "budget": "Das „Budget“ zeigt die erwarteten Ausgaben für den kommenden Monat im Verhältnis zu den Einnahmen des vergangenen Monats. Schlägt die Messanzeige nach rechts aus, übersteigen die Ausgaben die Einnahmen. Schlägt sie dagegen nach links aus, ist Geld übrig. Prüfen Sie sie, bevor Sie die Zeit voranschreiten lassen.",
+      "budget_week": "Das „Budget“ zeigt die erwarteten Ausgaben für die kommende Woche im Verhältnis zu den Einnahmen der vergangenen Woche. Schlägt die Messanzeige nach rechts aus, übersteigen die Ausgaben die Einnahmen. Schlägt sie dagegen nach links aus, ist Geld übrig. Prüfen Sie sie, bevor Sie die Zeit voranschreiten lassen.",
+      "budgetChanges": "Wenn Sie mehr Bauarbeiten an Straßen und Einrichtungen beauftragen oder den Betriebsgrad von Einrichtungen bzw. das Bautempo erhöhen, steigt der Geldbedarf und die Budget-Messanzeige steigt. Senken Sie Betriebsgrad oder Bautempo, verringern sich die erwarteten Ausgaben. Steigen die Steuereinnahmen, sinkt die Messanzeige auch bei gleichbleibenden Ausgaben.",
+      "budgetPlanning": "Steht die Messanzeige niedrig, haben Sie finanziellen Spielraum für die Stadt. Überlegen Sie, in fehlende Dienste oder in Einrichtungen zu investieren, die bald gebraucht werden.",
+      "date": "Das Datum zeigt, wie weit die Zeit in der Stadt fortgeschritten ist. Nutzen Sie es als Anhaltspunkt für den Baufortschritt und die jahreszeitlichen Veränderungen der Stadt. Während Sie planen, bleibt das Datum stehen; es wird aktualisiert, wenn Sie die Zeit mit „Start“ voranschreiten lassen.",
+      "climate": "Das Panel für Temperatur, Niederschlag, Sonnenschein und Windgeschwindigkeit zeigt das durchschnittliche Klima dieses Monats. Diese Bedingungen beeinflussen die Produktionseffizienz von Landwirtschaft, Windkraft und Solarstrom. Wenn die Ernte oder die Stromerzeugung gering ausfällt, prüfen Sie auch das Klima.",
+      "climate_week": "Das Panel für Temperatur, Niederschlag, Sonnenschein und Windgeschwindigkeit zeigt das durchschnittliche Klima dieser Woche. Diese Bedingungen beeinflussen die Produktionseffizienz von Landwirtschaft, Windkraft und Solarstrom. Wenn die Ernte oder die Stromerzeugung gering ausfällt, prüfen Sie auch das Klima.",
+      "climateEffects": "Bei schwachem Sonnenschein sinkt die Leistung der Solarkraftwerke, bei schwachem Wind die der Windkraftanlagen. Auf die Landwirtschaft wirken sich auch Temperatur und Niederschlagsmenge aus. Ein Klick auf das Klimapanel zeigt, wie sich die Bedingungen dieses Monats auf die Produktionseffizienz der einzelnen Einrichtungen auswirken. Berücksichtigen Sie beim Ausbau der Einrichtungen, dass sich das Angebot mit den Jahreszeiten ändert.",
+      "climateEffects_week": "Bei schwachem Sonnenschein sinkt die Leistung der Solarkraftwerke, bei schwachem Wind die der Windkraftanlagen. Auf die Landwirtschaft wirken sich auch Temperatur und Niederschlagsmenge aus. Ein Klick auf das Klimapanel zeigt, wie sich die Bedingungen dieser Woche auf die Produktionseffizienz der einzelnen Einrichtungen auswirken. Berücksichtigen Sie beim Ausbau der Einrichtungen, dass sich das Angebot mit den Jahreszeiten ändert.",
+      "notifications": "Die Zahl an den „Benachrichtigungen“ gibt an, wie viele Warnungen und Hinweise Sie jetzt prüfen sollten. Eine rote Zahl und Blinken stehen für Probleme, die die Funktionen der Stadt beeinträchtigen und bald behoben werden sollten. Gelbe Zahlen sind Hinweise, etwa zur Vorbereitung auf Wachstum oder zu Problemen, deren Behebung Zeit braucht. Klicken Sie zuerst auf die Schaltfläche und prüfen Sie den Inhalt.",
+      "notificationActions": "Nennt eine Benachrichtigung eine Einrichtung oder einen Stadtbezirk, können Sie die Zeile anklicken, um Näheres zu sehen. Gehen Sie gezielt die Ursache an: Ist zum Beispiel keine Stromleitung angeschlossen, schließen Sie eine an; fehlen einer Einrichtung Materialien, sorgen Sie dafür, dass sie diese beschaffen kann. Benachrichtigungen über anhaltende Probleme verschwinden, sobald die Ursache behoben ist. Prüfen Sie nach Ihren Maßnahmen die Ergebnisse des folgenden Monats.",
+      "epochClock": "Der Countdown zeigt die verbleibende Zeit, bis die nächste Runde automatisch beginnt. Diese Zeit ist nur ein Richtwert, und Sie können den Countdown jederzeit per Klick anhalten. Während dieser Erklärung ist der Countdown angehalten.",
+      "display": "Am bloßen Erscheinungsbild der Stadt lassen sich Strommangel oder Verkehrsstaus nur schwer erkennen. Mit „Anzeige“ im Cockpit können Sie auswählen, was Sie untersuchen möchten – etwa Gebäude, Straßen, Grundstücke oder Stadtbezirke –, die Objekte nach gewünschten Informationen einfärben oder nicht benötigte Objekte ausblenden. Nutzen Sie sie, wenn Sie nach überlasteten Straßen oder Gebäuden mit Problemen suchen.",
+      "grading": "Hier stellen wir die Schaltflächen links am Bildschirm von oben nach unten vor. Die „Erdarbeiten“ nutzen Sie, um schwer bebaubare Hänge einzuebnen oder Land im Meer aufzuschütten und so mehr nutzbare Fläche zu gewinnen. Wenn Sie mehr Wohnungen und Arbeitsstätten schaffen möchten, aber das Land nicht ausreicht, erweitern Sie so den Raum für die Entwicklung der Stadt.",
+      "road": "Mit „Straßen, Bahnen und Infrastruktur“ schaffen Sie die Wege, auf denen Menschen, Güter, Strom und Wasser ihr Ziel erreichen. Verbinden Sie Wohnungen und Arbeitsstätten mit Straßen, entfernte Orte mit Gleisen und Einrichtungen untereinander mit Stromleitungen und Wasserleitungen. So unterstützen Sie die Wege der Einwohner, den Handel der Unternehmen und die Versorgung mit Strom und Wasser.",
+      "land": "Mit „Grundstücke“ bereiten Sie Baugrundstücke für Gebäude vor. Freies Land allein genügt nicht, damit Gebäude entstehen. Ob für mehr Wohnraum oder für große Einrichtungen – Sie brauchen jeweils ein Baugrundstück in passender Größe.",
+      "landDevelopment": "Vorbereitete Grundstücke kann die Stadt als Standort für eigene Gebäude nutzen; außerdem können sich dort private Wohnhäuser und Unternehmen ansiedeln. Private Gebäude entstehen je nach Nachfrage und den Bauvorschriften des Stadtbezirks. Wenn Sie mehr Wohnraum oder Arbeitsplätze möchten, prüfen Sie auch, ob genügend freie Grundstücke vorhanden sind.",
+      "district": "Mit „Stadtbezirke“ verwalten Sie Teile der Stadt als Einheit. So können Sie für jede Gegend eigene Leitlinien festlegen, etwa für ein Wohngebiet oder für eine Gegend, in der sich Fabriken ansiedeln sollen. Da Sie für jeden Stadtbezirk die zulässigen Gebäudearten einschränken können, legen Sie eine Baupolitik fest, die zur ganzen Gegend passt.",
+      "districtRules": "In den Details eines Stadtbezirks legen Sie fest, welche Gebäudearten gebaut werden dürfen. Nutzen Sie das passend zu der Stadt, die Sie entwickeln möchten – etwa, damit sich keine Fabriken unter die Wohnhäuser mischen. Sie können auch Einwohnerzahl und Lebensbedingungen der Stadtbezirke vergleichen; das hilft bei der Entscheidung, welche Gegenden Unterstützung brauchen.",
+      "construction": "Mit „Bau“ planen Sie die Gebäude, die die Stadt braucht. Sie können Wohnhäuser, Arbeitsstätten, Krankenhäuser, Schulen, Kraftwerke und mehr bauen. Nutzen Sie diese Schaltfläche, um mehr Wohnraum und Arbeitsplätze zu schaffen oder fehlende Dienste wie medizinische Versorgung, Bildung und Strom zu ergänzen.",
+      "transport": "Mit „Öffentlicher Verkehr“ unterstützen Sie die Mobilität der Einwohner mit Bussen und Bahnen. Sie legen Linien und Haltestellen fest und passen Fahrpreise und Taktabstände an. Verbinden Sie Wohngebiete mit Arbeitsstätten und Schulen, um die Belastung durch Arbeits- und Schulwege zu verringern.",
+      "propPlacement": "Mit „Dekorationsobjekte platzieren“ stellen Sie Bäume, Felsen und Ähnliches auf, um das Stadtbild zu gestalten. Nutzen Sie diese Schaltfläche, um die Straßen zu begrünen oder das Gelände zu schmücken.",
+      "cityDevelopment": "Mit „Automatische Stadtentwicklung“ planen Sie Straßen und Grundstücke auf einen Schlag für ein großes Gebiet. Malen Sie auf der Karte das zu erschließende Gebiet aus und wählen Sie ein Straßenmuster – schon werden Straßen und Grundstücke in einem Zug angelegt. Nutzen Sie diese Schaltfläche, wenn Sie ein neues Wohngebiet oder Stadtviertel von Grund auf erschließen.",
+      "constructionProjects": "Unter „Bauprojekte“ sehen Sie alle geplanten und laufenden Bauarbeiten auf einen Blick. Prüfen Sie, welche Arbeiten vorankommen und wo Kosten anfallen, und entscheiden Sie, welche Arbeiten Sie vorantreiben.",
+      "regulation": "Unter „Vorschriften“ legen Sie die Regeln für das Leben und Arbeiten in der Stadt fest. Sie können Tempolimits, Arbeitszeiten, die Aufnahme von Zuwanderern, die soziale Sicherung und mehr einstellen. Überlegen Sie, ob Ihnen Sicherheit, ein entspanntes Leben oder das Wachstum der Stadt wichtiger ist, und passen Sie die Einstellungen der Lage an.",
+      "stat": "Mit „Statistiken“ überprüfen Sie die Ergebnisse Ihres Städtebaus. In Diagrammen sehen Sie die Entwicklung von Einwohnerzahl, Einkommen, Pendelverkehr, Zufriedenheit der Einwohner, Wirtschaftsleistung der Stadt, Preisen und mehr. Prüfen Sie nach Änderungen an Politik oder Einrichtungen, ob sich das Leben verbessert und was noch fehlt. Damit kennen Sie alle Schaltflächen auf der linken Seite.",
+      "flow": "Wenn Sie den Zustand der Stadt geprüft und die nötigen Bauvorhaben und die Budgetverteilung überlegt haben, lassen Sie die Zeit mit „Start“ im Cockpit voranschreiten. Die Bauarbeiten gehen voran, Einwohner arbeiten, Unternehmen produzieren, und die Finanzen der Stadt sowie die Wertung verändern sich. Bis sich die Wirkung eines Plans zeigt, können einige Monate vergehen.",
+      "execute": "Prüfen Sie nach dem Voranschreiten der Zeit die Ergebnisse und Benachrichtigungen. Gibt es Probleme, gehen Sie sie im nächsten Plan an und lassen die Zeit erneut voranschreiten. Durch die Wiederholung von „Planen → Voranschreiten → Ergebnisse prüfen“ wächst Ihre Stadt."
     },
     "scenario4": {
       "title": "Eine Eisenbahn bauen",

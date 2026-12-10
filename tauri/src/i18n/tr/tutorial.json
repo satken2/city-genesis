@@ -3,7 +3,7 @@
     "startButton": "Başla",
     "controls": {
       "title": "Temel kontroller",
-      "description": "Belediye başkanı olarak nasıl bir şehir hedeflediğinizi ve önce planlayıp sonra zamanı ilerlettiğiniz oyun tarzını öğrenin. Ekrandaki bilgilerin anlamını, her düğmenin ne işe yaradığını ve kamera kontrollerini inceledikten sonra bir yolu uzatıp yeni bir konut bölgesi kuracak, konutları, elektriği ve suyu sağlayana kadar adım adım ilerleyeceksiniz.",
+      "description": "Belediye başkanı olarak nasıl bir şehir hedeflediğinizi ve önce planlayıp sonra zamanı ilerlettiğiniz oyun tarzını öğrenin. Kamera kontrollerini inceledikten sonra bir yolu uzatıp yeni bir konut bölgesi kuracak, konutları, elektriği ve suyu sağlayana kadar adım adım ilerleyeceksiniz.",
       "step1": {
         "title": "Belediye başkanı olarak şehrinizi kurmaya başlayın",
         "role": "City Genesis, belediye başkanı olarak bir şehri büyüttüğünüz bir oyundur. Yolların ve tesislerin inşasını planlar; arazinin nasıl kullanılacağına, vergilere ve kamu hizmetlerine ayrılacak bütçeye siz karar verirsiniz. Sakinlerin ve şirketlerin yaşamını ve faaliyetlerini destekleyecek ortamı hazırlamak belediye başkanının görevidir. Açıklamaları okumaya devam etmek için “İleri” düğmesine basın.",
@@ -12,165 +12,155 @@
         "epoch_week": "Bu oyunda zaman birer haftalık adımlarla ilerler. Önce bütçeyi ve inşaat planlarını belirleyin, hazır olduğunuzda “Başlat” düğmesine basın. Düğmeye bastığınızda zaman ilerler; inşaatlar ile sakinlerin ve şirketlerin faaliyetleri sürer. Ardından sonuçlara bakarak bir sonraki planınızı düşünürsünüz. “Başlat” düğmesine basana kadar tarih ilerlemez, bu yüzden acele etmeden düşünebilirsiniz."
       },
       "step2": {
-        "title": "Kokpitten şehrin durumunu öğrenin",
-        "tools": "Ekranın altındaki kokpit, şehrin durumunu kontrol edip sırada ne yapacağınızı düşündüğünüz yerdir. “Görünüm” ile eksikliklerin veya sorunların olduğu yerleri renklerle ayırt ederek bulabilirsiniz. “Harita” şehrin tamamını bir bakışta gösterir; şehir büyüse de aradığınız yeri hemen bulursunuz.",
-        "tracking": "“Vatandaş listesi”, sakinleri adlarına göre aramak ya da ilgilendiğiniz sakinlerin yaşamına ve işe gidiş gelişine sonradan tekrar bakmak için kullanılan düğmedir. Vatandaş ayrıntılarında takibe eklediğiniz kişilerin bilgilerini buradan açabilirsiniz. Şehrin genel rakamlarından anlaşılamayan, her bir kişinin yaşamını öğrenmek istediğinizde kullanın.",
-        "bulldozer": "“Buldozer”, boş parselleri silmek veya planlanan binaları ve yolları iptal etmek için kullanılır. Düğmeye bastıktan sonra 3D ekranda hedefe tıklayın; işiniz bitince düğmeye tekrar basarak modu kapatın. Tamamlanmış bir binayı veya yolu kaldırmak istediğinizde ayrıntılarını açıp yıkmayı seçin.",
-        "services": "Şimşek, su damlası ve gemi göstergeleri; elektrik, su ve dış ticaret kapasitelerinde ne kadar pay kaldığını gösterir. Gösterge doldukça talep veya işlem hacmi artmış, kalan pay azalmış demektir. Göstergelere basarak kamu tesislerini ve dış ticaret noktalarını inceleyebilirsiniz. Şehri büyütmeden önce yeni tesislere ihtiyaç olup olmadığını kontrol edin.",
-        "score": "“Puan”, sakinlerin bu şehirdeki yaşamdan ne kadar memnun olduğunu genel olarak gösteren bir değerdir. Ne kadar yüksekse şehir o kadar yaşanabilir demektir. Konut, iş, sağlık hizmetleri ve yaşam çevresini iyileştirmek puanı yükseltir. Puan düştüğünde sakinlerin hangi sıkıntıları yaşadığını araştırın.",
-        "budget": "“Bütçe”, geçen ayın gelirine göre gelecek ayın beklenen giderlerini gösterir. Gösterge sağa kaydığında giderler geliri aşıyor demektir. Gösterge sola kaydığında ise elinizde artan para var demektir. Zamanı ilerletmeden önce kontrol edin.",
-        "budget_week": "“Bütçe”, geçen haftanın gelirine göre gelecek haftanın beklenen giderlerini gösterir. Gösterge sağa kaydığında giderler geliri aşıyor demektir. Gösterge sola kaydığında ise elinizde artan para var demektir. Zamanı ilerletmeden önce kontrol edin.",
-        "budgetChanges": "Yol ve tesis inşaatlarını artırır ya da tesislerin çalışma düzeyini veya inşaat hızını yükseltirseniz gereken para artar ve bütçe göstergesi yükselir. Çalışma düzeyini veya inşaat hızını düşürerek beklenen giderleri azaltabilirsiniz. Vergi gelirleri artarsa aynı giderle bile gösterge düşer.",
-        "budgetPlanning": "Gösterge düşükse şehir için harcayabileceğiniz paranız var demektir. Eksik olan hizmetlere veya ileride gerekecek tesislere yatırım yapmayı düşünün.",
-        "date": "Tarih, şehirdeki zamanın ne kadar ilerlediğini gösterir. İnşaatların ilerleyişini ve mevsimlere göre şehirdeki değişimleri takip etmek için kullanın. Plan yaparken tarih ilerlemez; “Başlat” ile zamanı ilerlettiğinizde güncellenir.",
-        "climate": "Sıcaklık, yağış, güneşlenme ve rüzgâr hızı paneli bu ayın ortalama iklimini gösterir. Bu koşullar tarımın, rüzgâr enerjisinin ve güneş enerjisinin üretim verimini etkiler. Tarım ürünlerinin ya da elektriğin üretimi düşükse iklimi de kontrol edin.",
-        "climate_week": "Sıcaklık, yağış, güneşlenme ve rüzgâr hızı paneli bu haftanın ortalama iklimini gösterir. Bu koşullar tarımın, rüzgâr enerjisinin ve güneş enerjisinin üretim verimini etkiler. Tarım ürünlerinin ya da elektriğin üretimi düşükse iklimi de kontrol edin.",
-        "climateEffects": "Güneşlenme zayıfsa güneş enerjisinin, rüzgâr zayıfsa rüzgâr enerjisinin üretimi düşer. Tarımı sıcaklık ve yağış miktarı da etkiler. İklim paneline basarak bu ayın koşullarının her tesisin üretim verimini nasıl etkilediğini görebilirsiniz. Arzın mevsime göre değiştiğini göz önünde bulundurarak tesislerinizi planlayın.",
-        "climateEffects_week": "Güneşlenme zayıfsa güneş enerjisinin, rüzgâr zayıfsa rüzgâr enerjisinin üretimi düşer. Tarımı sıcaklık ve yağış miktarı da etkiler. İklim paneline basarak bu haftanın koşullarının her tesisin üretim verimini nasıl etkilediğini görebilirsiniz. Arzın mevsime göre değiştiğini göz önünde bulundurarak tesislerinizi planlayın.",
-        "notifications": "“Bildirimler” üzerindeki sayı, şu anda göz atmanız gereken uyarıların sayısıdır. Kırmızı sayı ve yanıp sönme, şehrin işleyişinde aksama olduğunu ve bir an önce ilgilenmeniz gereken sorunları gösterir. Sarı sayı ise büyümeye hazırlık ya da düzelmesi zaman alan sorunlar gibi dikkat edilmesi gereken konuları gösterir. Önce düğmeye basıp içeriğe göz atın.",
-        "notificationActions": "Bildirimde ilgili bir tesis veya mahalle varsa o satıra basarak ayrıntıları inceleyebilirsiniz. Elektrik hattı bağlı değilse bağlayın, tesiste malzeme eksikse tedarik edilebilmesini sağlayın; nedenine göre önlem alın. Süren sorunlara ilişkin bildirimler, nedeni ortadan kalktığında kaybolur. Önlem aldıktan sonra ertesi ayın sonuçlarını kontrol edin.",
-        "epochClock": "Geri sayım, sonraki turun otomatik olarak başlamasına kalan süredir. Bu süre yalnızca bir ölçüdür; üzerine tıklayarak istediğiniz zaman durdurabilirsiniz. Eğitim sırasında geri sayım durdurulmuştur."
-      },
-      "step3": {
-        "title": "Görünümü değiştirerek sorunları bulun",
-        "description": "Elektrik eksikliği veya trafik sıkışıklığı, şehrin görünüşünden kolay kolay anlaşılmaz. Kokpitteki “Görünüm” ile binalar, yollar, parseller ve mahalleler gibi incelemek istediğiniz nesneleri seçebilir, istediğiniz bilgiye göre haritada renklendirebilir veya gereksiz nesneleri gizleyebilirsiniz. Sıkışık yolları veya sorunlu binaları ararken kullanın."
-      },
-      "step4": {
-        "title": "Şehir kurma araçlarını tanıyın",
-        "grading": "Ekranın solundaki düğmeleri yukarıdan aşağıya doğru tanıtalım. “Toprak işleri”, bina yapmaya elverişsiz eğimli arazileri düzleştirmek veya denizi doldurarak kullanılabilir araziyi artırmak için kullanılır. Konut ya da iş yeri artırmak istediğiniz hâlde arazi yetmediğinde şehrin gelişme alanını genişletebilirsiniz.",
-        "road": "“Yol, demiryolu ve altyapı”, insanların, malların, elektriğin ve suyun ulaşacağı güzergâhları oluşturmaya yarayan düğmedir. Yollarla konutları ve iş yerlerini, demiryolu hatlarıyla uzak yerleri birbirine bağlar; elektrik hatları ve su borularıyla tesisleri birbirine bağlarsınız. Sakinlerin ulaşımını, şirketlerin ticaretini ve elektrik ile su arzını desteklemek için kullanılır.",
-        "land": "“Parseller”, binalar için inşaat alanı hazırlamaya yarayan düğmedir. Yalnızca arazinin olması binaların yapılması için yetmez. Konutları artırmak için de büyük tesisleri getirmek için de onlara uygun büyüklükte inşaat alanı gerekir.",
-        "landDevelopment": "Hazırladığınız parseller, belediyenin bina inşa edeceği yer olarak kullanılabildiği gibi özel konutların ve şirketlerin gelişeceği yer de olur. Özel binalar talebe ve mahallenin yapı yönetmeliklerine göre inşa edilir. Konut veya iş yeri artırmak istediğinizde yeterince boş parsel olup olmadığını da kontrol edin.",
-        "district": "“$t(taskbar.menuDistrict)”, şehrin bir bölümünü bir bütün olarak yönetmeye yarayan düğmedir. Konutların ağırlıkta olduğu bölgeler veya fabrikaları toplamak istediğiniz bölgeler gibi, yerlere göre farklı politikalar belirleyebilirsiniz. Her mahallede yapılabilecek bina türlerini sınırlayabildiğiniz için bölgenin bütününe uygun bir yapılaşma politikası belirleyebilirsiniz.",
-        "districtRules": "Mahalle ayrıntılarında yapılabilecek bina türlerini belirleyebilirsiniz. Konut bölgesine fabrikaların karışmasını önlemek gibi, şehrinizi nasıl büyütmek istediğinize göre kullanın. Mahallelerin nüfusunu ve yaşam koşullarını karşılaştırarak desteğe ihtiyaç duyan bölgeleri de bulabilirsiniz.",
-        "construction": "“İnşaat”, belediyenin ihtiyaç duyduğu binaları planlamaya yarayan düğmedir. Konut, iş yeri, hastane, okul, enerji santrali gibi binalar inşa edebilirsiniz. Konutları ve istihdamı artırmak ya da sağlık, eğitim, elektrik gibi şehirde eksik olan hizmetleri tamamlamak için kullanılır.",
-        "transport": "“Toplu taşıma”, otobüs ve trenle sakinlerin ulaşımını desteklemeye yarayan düğmedir. Hatları ve durakları belirleyip bilet ücretlerini ve sefer aralıklarını ayarlayabilirsiniz. Konutları iş yerleri ve okullarla bağlayarak işe ve okula gidiş gelişin yükünü azaltmak için kullanılır.",
-        "propPlacement": "“$t(taskbar.menuPropPlacement)”, ağaç, kaya gibi nesneler yerleştirerek şehrin manzarasını güzelleştirmeye yarayan düğmedir. Sokaklara yeşillik katmak veya araziyi süslemek istediğinizde kullanın.",
-        "cityDevelopment": "“Otomatik şehir geliştirme”, geniş bir alana yolları ve parselleri toplu olarak planlamaya yarayan düğmedir. Haritada geliştirmek istediğiniz alanı boyayıp bir yerleşim düzeni seçtiğinizde yollar ve parseller tek seferde hazırlanır. Yeni bir konut bölgesini veya şehir merkezini sıfırdan açarken kullanın.",
-        "constructionProjects": "“İnşaat projeleri” bölümünde planlanan ve süren inşaat işlerini topluca görebilirsiniz. Hangi işlerin ilerlediğine ve nereye para harcandığına bakarak hangi işleri sürdüreceğinize karar verin.",
-        "regulation": "“Yönetmelikler”, şehirde yaşamanın ve çalışmanın kurallarını belirlediğiniz yerdir. Hız sınırı, çalışma saatleri, göçmen kabulü ve sosyal güvenlik gibi ayarları yapabilirsiniz. Güvenliğe mi, yaşam rahatlığına mı, yoksa şehrin büyümesine mi öncelik vereceğinizi düşünüp duruma göre ayarlayın.",
-        "stat": "“İstatistikler”, şehir kurma çalışmalarınızın sonuçlarını kontrol etmeye yarayan düğmedir. Nüfus, gelir, işe gidiş geliş, sakinlerin memnuniyeti, şehir ekonomisinin büyüklüğü ve fiyatlar gibi göstergelerdeki değişimleri grafiklerle görebilirsiniz. Politikaları veya tesisleri değiştirdikten sonra yaşamın iyileşip iyileşmediğini ve hâlâ neyin eksik olduğunu kontrol edin. Soldaki düğmeler bu kadar."
-      },
-      "step5": {
-        "title": "Planlarınızı uygulayıp sonuçları inceleyin",
-        "flow": "Şehrin durumunu inceleyip gereken inşaatları ve bütçe dağılımını belirledikten sonra kokpitteki “Başlat” ile zamanı ilerletin. İnşaatlar ilerler, sakinler çalışır, şirketler üretim yapar; şehrin gelir-gider dengesi ve puan değişir. Planlarınızın etkisinin görülmesi birkaç ay sürebilir.",
-        "execute": "Zamanı ilerlettikten sonra sonuçlara ve bildirimlere göz atın. Bir sorun varsa bir sonraki planınızda önlem alın ve zamanı yeniden ilerletin. Şehrinizi “planla → ilerlet → sonuçları incele” döngüsünü tekrarlayarak büyütürsünüz. Burada “Başlat” düğmesine basmanız gerekmez. Kamera kontrollerine geçmek için “İleri” düğmesine basın."
-      },
-      "step6": {
         "title": "Kamerayı hareket ettirin",
         "description": "Kamerayı şu kontrollerle hareket ettirebilirsiniz: sol tuşla sürükleyerek bakış noktasını kaydırın, sağ tuşla sürükleyerek döndürün; W/A/S/D (ok tuşları) ile hareket edin, Q/E ile döndürün, R/F ile yüksekliği değiştirin, fare tekerleğiyle yakınlaştırıp uzaklaştırın. İstediğiniz gibi deneyin, sonra “İleri” düğmesine basın."
       },
-      "step7": {
+      "step3": {
         "title": "Uçuş modu ve sinema modu",
         "description": "Kameranın iki özel modu var. “Uçuş modu” Shift+F ile başlar; W/A/S/D ile baktığınız yöne ilerler, fareyle etrafa bakar, R/F ile yükselip alçalırsınız. Esc ile çıkabilirsiniz. “Sinema modu” ekranın sol üstündeki düğmeyle başlar ve şehrin çevresinde dolaşarak manzarayı izlemenizi sağlar. Fareyle etrafa bakın; Shift ile çevresinde dönme ve ilerleme arasında geçiş yapın, Space ile duraklatın, Backspace ile geri oynatın, Esc ile çıkın. Her iki modda da ekrandaki paneller gizlenir ve Esc ile çıktığınızda geri gelir. Denemeyi bitirince iki moddan da çıkıp “İleri” düğmesine basın."
       },
-      "step8": {
+      "step4": {
         "title": "Şehrin sınırına göz atın",
         "description": "Kamera şehrin doğu sınırında. Arazinin ayrıntılı göründüğü dikdörtgen alanın içine yapı inşa edebilirsiniz. Kamera da bu sınırlar içinde hareket eder. Yeni bir konut bölgesi kurmaya başlamak için “$t(tutorial.nextButton)” düğmesine basın."
       },
-      "step9": {
+      "step5": {
         "title": "Şehir kendi kendine büyüsün",
         "run": "Önce zamanı ilerletelim. Kokpitteki “Başlat” düğmesine bir kez basarak zamanı yalnızca bir kez ilerletin.",
         "proposal": "Boş parseller azalınca şehir, bir turun sonunda yol ağını genişletmeyi önerir. Haritadaki çizgiler yeni yollar, kareler ise yollar tamamlandığında oluşacak parsellerdir. Tahmini maliyeti kontrol edin ve öneriyi onaylamak için “Tamam” düğmesine basın.",
         "explain": "Onaylanan yollar “İnşaat planlandı” durumuna geçer. Tamamlandıklarında boylarınca parseller oluşur ve sakinler ile şirketler bina yapmaya başlar. Öneriyi beklemeniz gerekmez: Simge panelindeki “Otomatik şehir geliştirme” ile bir alanı boyayarak da şehri genişletebilirsiniz. Şimdi kendi elinizle bir yol yapalım. “İleri” düğmesine basın."
       },
-      "step10": {
+      "step6": {
         "title": "Yolu uzatın",
         "description": "Şimdi yeni sakinleri karşılayacak bir konut bölgesi kuracağız. Konutlar ve iş yerleri yollarla bağlı değilse insanlar gidip gelemez, mallar da ulaşamaz. Önce kasabanın doğu-batı yönündeki caddesini batıya doğru uzatarak konut bölgesine giden yolu açın. İnşaat panelini açmak için simge panelindeki “Yol, demiryolu ve altyapı” düğmesine basın.",
         "confirm": "Yol boyundaki arazi, yol tamamlandığında parsellere ayrılır. Bir parselin büyüklüğünü inşaat panelindeki “Tamamlandığında oluşturulacak yol kenarı parselleri” ayarından yolun sağı ve solu için ayrı ayrı seçebilirsiniz. Konut bölgesi için küçük, fabrika veya tarım arazisi için geniş parseller gibi, hangi binaları istediğinize göre karar verin. Bu kez konut bölgesi yapacağımız için ayarı olduğu gibi bırakın. İnşaat panelindeki “Onayla” düğmesine basıp kaydettikten sonra “İleri” düğmesine basın."
       },
-      "step11": {
+      "step7": {
         "title": "Yolu tamamlayın",
         "description": "Yolun durumu hâlâ “İnşaat planlandı”. Yalnızca planlanmış bir yol kullanılamaz; insanlar ve araçlar ancak inşaat bittiğinde geçebilir. Kokpitteki “Başlat” düğmesine 2-3 kez basarak zamanı ilerletin ve yolun tamamlanmasını bekleyin. İnşaat süresince her ay inşaat maliyeti ödenir.",
         "description_week": "Yolun durumu hâlâ “İnşaat planlandı”. Yalnızca planlanmış bir yol kullanılamaz; insanlar ve araçlar ancak inşaat bittiğinde geçebilir. Kokpitteki “Başlat” düğmesine 2-3 kez basarak zamanı ilerletin ve yolun tamamlanmasını bekleyin. İnşaat süresince her hafta inşaat maliyeti ödenir."
       },
-      "step12": {
+      "step8": {
         "title": "Parseller oluşturuldu",
         "description": "Yol tamamlandı ve yol boyunca parseller oluştu. Binalar yalnızca parsellerin üzerine yapılabilir; parseller yola baktığı için insanlar ve mallar girip çıkabilir. Mevcut bir yol boyuna parsel eklemek istediğinizde simge panelindeki “Parseller” düğmesinden oluşturabilirsiniz."
       },
-      "step13": {
+      "step9": {
         "title": "Mahalle oluşturun",
         "description": "Bina yapmadan önce bu caddeyi nasıl bir yere dönüştüreceğinize karar verin. Bir politika belirlemezseniz konutların hemen yanına fabrika yapılabilir. Yerlere göre politikalar “Mahalle” birimiyle belirlenir. Mahalleler yol yol atanır; parseller baktıkları yolun mahallesine dahil olur. Simge panelindeki “$t(taskbar.menuDistrict)” düğmesine basıp mahalle düzenleme penceresini açtığınızda şu anda tüm kasabanın tek bir mahalle olduğunu görürsünüz.",
         "create": "Boyama yöntemi olarak “Yol kenarı” seçeneğini seçin. Aracı “Yeni mahalle oluştur” olarak değiştirin ve Ctrl tuşunu basılı tutarak uzattığınız yolun üzerinden geçin. Üzerinden geçtiğiniz yolun iki yakası ve bu yola bakan parseller yeni mahalle olur."
       },
-      "step14": {
+      "step10": {
         "title": "Mahalle ayrıldı",
         "description": "Yeni caddeyi kasaba merkezinden ayrı bir mahalle hâline getirdiniz. Her mahallenin nüfusunu ve fiyatlarını topluca görebilir, yapılabilecek binaları belirleyebilirsiniz; böylece her yere uygun bir şehir kurabilirsiniz. Kontrol ettikten sonra mahalle düzenleme penceresini kapatın."
       },
-      "step15": {
+      "step11": {
         "title": "Mahalle ayrıntılarını açın",
         "description": "Yeni mahalleyi konut bölgesi olarak ayarlayalım. Ekranın sol altındaki simgeyle mahalleleri görüntüleyin, az önce oluşturduğunuz mahallenin etiketine tıklayarak ayrıntılarını açın."
       },
-      "step16": {
+      "step12": {
         "title": "Konut bölgesi yapın",
         "description": "Panelin alt kısmındaki yapı yönetmelikleriyle bu mahallenin parsellerine yapılabilecek binaları seçebilirsiniz. Burayı huzurlu bir konut bölgesi yapmak istediğimiz için “Apartman” ve “Müstakil ev” dışındaki tüm binalara tıklayarak devre dışı bırakın."
       },
-      "step17": {
+      "step13": {
         "title": "Bir parseli inceleyin",
         "description": "Mahallede belirlediğiniz yönetmelikler o mahalledeki tüm parsellere uygulanır. Sarı işaretli parsele tıklayarak parsel ayrıntılarını açın."
       },
-      "step18": {
+      "step14": {
         "title": "Yönetmelikler uygulandı",
         "description": "Parsel panelinin alt kısmına bakın: mahallede belirlediğiniz, yalnızca “Apartman” ve “Müstakil ev” binalarına izin veren yönetmelik uygulanmış. Artık bu caddedeki parsellere yalnızca konut yapılabilir. Parselleri tek tek ayarlamanıza gerek yok; mahalle için bir politika belirlediğinizde bütün cadde o politikaya uyar."
       },
-      "step19": {
+      "step15": {
         "title": "Konut inşa edin",
         "description": "Sıra konut sağlamaya geldi. Konutları normalde, oturmak isteyen insanlar olduğunda özel sektör kendiliğinden inşa eder; ancak belediye konutu inşa ederek konut açığını hemen kapatabilirsiniz. Burada belediyeye ait bir apartman inşa edelim. Simge panelindeki “İnşaat” düğmesine basın.",
         "select": "“Konut” kategorisinden “Konut sitesi” seçeneğini seçin, yeni mahalledeki parsellerden istediğinize tıklayarak inşaat yeri olarak belirleyin ve “Onayla” düğmesine basın."
       },
-      "step20": {
+      "step16": {
         "title": "Konutu tamamlayın",
         "description": "Yollarda olduğu gibi binalarda da yalnızca planlamak yetmez; içinde henüz oturulamaz. Bir apartmanın tamamlanması altı aydan uzun sürer. “Başlat” ile zamanı ilerletip binanın tamamlanmasını bekleyin."
       },
-      "step21": {
+      "step17": {
         "title": "Elektriğin gelip gelmediğini kontrol edin",
         "description": "Konut olsa bile elektrik ve su gelmezse yaşam sürdürülemez. Bu kasabada henüz ne enerji santrali ne de su şebekesi var. Kasaba halkının yaşadığı, sarı işaretli apartmana tıklayarak ayrıntılarını açın; “Bina bilgileri” sekmesinden bir kiracı seçip “Arz, talep ve ticaret” sekmesini açtığınızda edinilen elektrik miktarının 0 olduğunu görebilirsiniz."
       },
-      "step22": {
+      "step18": {
         "title": "Güneş enerjisi santrali inşa edin",
         "description": "Elektrik ulaştırmak için önce elektriği üretecek bir santral gerekir. Sarı işaretli parsele bir “Güneş enerjisi santrali” inşa edin. Normalde tamamlanması zaman alır, ancak bu bir eğitim olduğu için inşaat süresi atlanarak santral hemen tamamlanacak."
       },
-      "step23": {
+      "step19": {
         "title": "Trafo merkezi inşa edin",
         "description": "Santralin ürettiği yüksek gerilimli elektrik evlerde olduğu gibi kullanılamaz. Bunu evlerde kullanılabilecek elektriğe dönüştürüp yolla bağlı çevredeki binalara dağıtan tesis trafo merkezidir. Apartmanın yakınındaki sarı işaretli parsele bir “Trafo merkezi” inşa edin."
       },
-      "step24": {
+      "step20": {
         "title": "Elektrik hattıyla bağlayın",
         "description": "Santral ile trafo merkezi birbirinden uzak olsa bile elektriği taşıyacak bir güzergâh olursa bağlanırlar. Simge panelinde “Yol, demiryolu ve altyapı” düğmesine basın, “Elektrik” altından “Elektrik hattı” seçeneğini seçin ve güneş enerjisi santralinin bağlantı noktasından trafo merkezinin bağlantı noktasına bir hat çekin. Bağlantı noktalarını düz bir çizgiyle birleştirirseniz hattı tek seferde çekebilirsiniz."
       },
-      "step25": {
+      "step21": {
         "title": "Elektrik arzını kontrol edin",
         "description": "Bağladıktan sonra elektriğin gerçekten akıp akmadığını kontrol edin. “Başlat” ile zamanı ilerletin, trafo merkezine tıklayarak ayrıntılarını açın ve “Arz, talep ve ticaret” sekmesinde alınan yüksek gerilimli elektrik miktarının 0 olmadığını doğrulayın. Santralin çalışmaya başlayıp elektriğin ulaşması birkaç ay sürebilir."
       },
-      "step26": {
+      "step22": {
         "title": "Elektrik evlere ulaştı",
         "description": "Apartmanın ayrıntılarından, ilk kontrol ettiğinizde olduğu gibi bir kiracının “Arz, talep ve ticaret” sekmesini açın ve edinilen elektrik miktarının artık 0 olmadığını doğrulayın. Elektriğin evlere ulaşması için zamanı 1-2 ay daha ilerletmeniz gerekebilir. Santralde üretmek, elektrik hatlarıyla taşımak, trafo merkezinde dağıtmak: elektrik ancak bu üçü birbirine bağlandığında evlere ulaşır."
       },
-      "step27": {
+      "step23": {
         "title": "Su kaynağı bulun",
         "description": "Sırada su var. Şebeke suyu, yeraltındaki suyun pompalanıp kasabaya gönderilmesiyle sağlanır. Önce suyun pompalanabileceği yerleri bulalım. Kokpitteki “Görünüm” düğmesine basarak görünüm panelini açın.",
         "show": "Dikey sıralanmış sekmelerden “Doğal kaynaklar” sekmesini seçin ve “Görünür” olarak değiştirin. Haritada açık maviyle gösterilen yerler su kaynaklarıdır. Sarı işaretli su kaynağına tıklayarak ayrıntılarını açın."
       },
-      "step28": {
+      "step24": {
         "title": "Yeraltı suyu pompası inşa edin",
         "description": "Yeraltı suyu pompası yeraltındaki suyu çeken bir tesis olduğundan su kaynağı olan bir yere inşa edilmelidir. Çalışması için elektrik ve çalışan da gerekir; önce elektriği getirmemizin nedeni budur. Su kaynağının üzerindeki sarı işaretli parsele bir “Yeraltı suyu pompa istasyonu” inşa edin. Bu bir eğitim olduğu için inşaat süresi atlanacak."
       },
-      "step29": {
+      "step25": {
         "title": "Su pompa istasyonu inşa edin",
         "description": "Pompalanan su evlere olduğu gibi dağıtılamaz. Trafo merkezinin elektriği dağıtması gibi, su pompa istasyonu da yolla bağlı çevredeki binalara su dağıtır. Apartmanın yakınındaki sarı işaretli parsele bir “Su pompa istasyonu” inşa edin."
       },
-      "step30": {
+      "step26": {
         "title": "Su iletim hattıyla bağlayın",
         "description": "Yeraltı suyu pompasının çektiği suyu su pompa istasyonuna taşıyacak bir boru hattı gerekir. Simge panelinde “Yol, demiryolu ve altyapı” düğmesine basın, “Su” altından “Ana su iletim hattı” seçeneğini seçin ve yeraltı suyu pompasının bağlantı noktasından su pompa istasyonunun bağlantı noktasına boru hattını çekin. Yollar ve elektrik hattıyla çakışmaması için hattı doğu tarafından geniş bir dolambaçla döşeyin."
       },
-      "step31": {
+      "step27": {
         "title": "Su arzını kontrol edin",
         "description": "“Başlat” ile zamanı ilerletin, su pompa istasyonuna tıklayarak ayrıntılarını açın ve “Arz, talep ve ticaret” sekmesinde alınan yüksek basınçlı su miktarının 0 olmadığını doğrulayın. Yeraltı suyu pompasına çalışanların gelmesi ve suyun ulaşması birkaç ay sürebilir."
       },
-      "step32": {
+      "step28": {
         "title": "Şehir kurmanın temelleri tamam",
         "description": "Su pompa istasyonuna su ulaştığı için çevredeki evler de artık şebeke suyunu kullanabilir. Yol döşemek, parsel hazırlamak, mahallenin politikasını belirlemek, konut inşa etmek, elektrik ve su ulaştırmak: şehir kurmanın temel akışı budur. “İleri” düğmesine basarak temel kontroller eğitimini tamamlayın."
       }
+    },
+    "hudGuide": {
+      "tools": "Ekranın altındaki kokpit, şehrin durumunu kontrol edip sırada ne yapacağınızı düşündüğünüz yerdir. “Görünüm” ile eksikliklerin veya sorunların olduğu yerleri renklerle ayırt ederek bulabilirsiniz. “Harita” şehrin tamamını bir bakışta gösterir; şehir büyüse de aradığınız yeri hemen bulursunuz.",
+      "tracking": "“Vatandaş listesi”, sakinleri adlarına göre aramak ya da ilgilendiğiniz sakinlerin yaşamına ve işe gidiş gelişine sonradan tekrar bakmak için kullanılan düğmedir. Vatandaş ayrıntılarında takibe eklediğiniz kişilerin bilgilerini buradan açabilirsiniz. Şehrin genel rakamlarından anlaşılamayan, her bir kişinin yaşamını öğrenmek istediğinizde kullanın.",
+      "bulldozer": "“Buldozer”, boş parselleri silmek veya planlanan binaları ve yolları iptal etmek için kullanılır. Düğmeye bastıktan sonra 3D ekranda hedefe tıklayın; işiniz bitince düğmeye tekrar basarak modu kapatın. Tamamlanmış bir binayı veya yolu kaldırmak istediğinizde ayrıntılarını açıp yıkmayı seçin.",
+      "services": "Şimşek, su damlası ve gemi göstergeleri; elektrik, su ve dış ticaret kapasitelerinde ne kadar pay kaldığını gösterir. Gösterge doldukça talep veya işlem hacmi artmış, kalan pay azalmış demektir. Göstergelere basarak kamu tesislerini ve dış ticaret noktalarını inceleyebilirsiniz. Şehri büyütmeden önce yeni tesislere ihtiyaç olup olmadığını kontrol edin.",
+      "score": "“Puan”, sakinlerin bu şehirdeki yaşamdan ne kadar memnun olduğunu genel olarak gösteren bir değerdir. Ne kadar yüksekse şehir o kadar yaşanabilir demektir. Konut, iş, sağlık hizmetleri ve yaşam çevresini iyileştirmek puanı yükseltir. Puan düştüğünde sakinlerin hangi sıkıntıları yaşadığını araştırın.",
+      "budget": "“Bütçe”, geçen ayın gelirine göre gelecek ayın beklenen giderlerini gösterir. Gösterge sağa kaydığında giderler geliri aşıyor demektir. Gösterge sola kaydığında ise elinizde artan para var demektir. Zamanı ilerletmeden önce kontrol edin.",
+      "budget_week": "“Bütçe”, geçen haftanın gelirine göre gelecek haftanın beklenen giderlerini gösterir. Gösterge sağa kaydığında giderler geliri aşıyor demektir. Gösterge sola kaydığında ise elinizde artan para var demektir. Zamanı ilerletmeden önce kontrol edin.",
+      "budgetChanges": "Yol ve tesis inşaatlarını artırır ya da tesislerin çalışma düzeyini veya inşaat hızını yükseltirseniz gereken para artar ve bütçe göstergesi yükselir. Çalışma düzeyini veya inşaat hızını düşürerek beklenen giderleri azaltabilirsiniz. Vergi gelirleri artarsa aynı giderle bile gösterge düşer.",
+      "budgetPlanning": "Gösterge düşükse şehir için harcayabileceğiniz paranız var demektir. Eksik olan hizmetlere veya ileride gerekecek tesislere yatırım yapmayı düşünün.",
+      "date": "Tarih, şehirdeki zamanın ne kadar ilerlediğini gösterir. İnşaatların ilerleyişini ve mevsimlere göre şehirdeki değişimleri takip etmek için kullanın. Plan yaparken tarih ilerlemez; “Başlat” ile zamanı ilerlettiğinizde güncellenir.",
+      "climate": "Sıcaklık, yağış, güneşlenme ve rüzgâr hızı paneli bu ayın ortalama iklimini gösterir. Bu koşullar tarımın, rüzgâr enerjisinin ve güneş enerjisinin üretim verimini etkiler. Tarım ürünlerinin ya da elektriğin üretimi düşükse iklimi de kontrol edin.",
+      "climate_week": "Sıcaklık, yağış, güneşlenme ve rüzgâr hızı paneli bu haftanın ortalama iklimini gösterir. Bu koşullar tarımın, rüzgâr enerjisinin ve güneş enerjisinin üretim verimini etkiler. Tarım ürünlerinin ya da elektriğin üretimi düşükse iklimi de kontrol edin.",
+      "climateEffects": "Güneşlenme zayıfsa güneş enerjisinin, rüzgâr zayıfsa rüzgâr enerjisinin üretimi düşer. Tarımı sıcaklık ve yağış miktarı da etkiler. İklim paneline basarak bu ayın koşullarının her tesisin üretim verimini nasıl etkilediğini görebilirsiniz. Arzın mevsime göre değiştiğini göz önünde bulundurarak tesislerinizi planlayın.",
+      "climateEffects_week": "Güneşlenme zayıfsa güneş enerjisinin, rüzgâr zayıfsa rüzgâr enerjisinin üretimi düşer. Tarımı sıcaklık ve yağış miktarı da etkiler. İklim paneline basarak bu haftanın koşullarının her tesisin üretim verimini nasıl etkilediğini görebilirsiniz. Arzın mevsime göre değiştiğini göz önünde bulundurarak tesislerinizi planlayın.",
+      "notifications": "“Bildirimler” üzerindeki sayı, şu anda göz atmanız gereken uyarıların sayısıdır. Kırmızı sayı ve yanıp sönme, şehrin işleyişinde aksama olduğunu ve bir an önce ilgilenmeniz gereken sorunları gösterir. Sarı sayı ise büyümeye hazırlık ya da düzelmesi zaman alan sorunlar gibi dikkat edilmesi gereken konuları gösterir. Önce düğmeye basıp içeriğe göz atın.",
+      "notificationActions": "Bildirimde ilgili bir tesis veya mahalle varsa o satıra basarak ayrıntıları inceleyebilirsiniz. Elektrik hattı bağlı değilse bağlayın, tesiste malzeme eksikse tedarik edilebilmesini sağlayın; nedenine göre önlem alın. Süren sorunlara ilişkin bildirimler, nedeni ortadan kalktığında kaybolur. Önlem aldıktan sonra ertesi ayın sonuçlarını kontrol edin.",
+      "epochClock": "Geri sayım, sonraki turun otomatik olarak başlamasına kalan süredir. Bu süre yalnızca bir ölçüdür; üzerine tıklayarak istediğiniz zaman durdurabilirsiniz. Bu açıklama gösterilirken geri sayım durdurulmuştur.",
+      "display": "Elektrik eksikliği veya trafik sıkışıklığı, şehrin görünüşünden kolay kolay anlaşılmaz. Kokpitteki “Görünüm” ile binalar, yollar, parseller ve mahalleler gibi incelemek istediğiniz nesneleri seçebilir, istediğiniz bilgiye göre haritada renklendirebilir veya gereksiz nesneleri gizleyebilirsiniz. Sıkışık yolları veya sorunlu binaları ararken kullanın.",
+      "grading": "Ekranın solundaki düğmeleri yukarıdan aşağıya doğru tanıtalım. “Toprak işleri”, bina yapmaya elverişsiz eğimli arazileri düzleştirmek veya denizi doldurarak kullanılabilir araziyi artırmak için kullanılır. Konut ya da iş yeri artırmak istediğiniz hâlde arazi yetmediğinde şehrin gelişme alanını genişletebilirsiniz.",
+      "road": "“Yol, demiryolu ve altyapı”, insanların, malların, elektriğin ve suyun ulaşacağı güzergâhları oluşturmaya yarayan düğmedir. Yollarla konutları ve iş yerlerini, demiryolu hatlarıyla uzak yerleri birbirine bağlar; elektrik hatları ve su borularıyla tesisleri birbirine bağlarsınız. Sakinlerin ulaşımını, şirketlerin ticaretini ve elektrik ile su arzını desteklemek için kullanılır.",
+      "land": "“Parseller”, binalar için inşaat alanı hazırlamaya yarayan düğmedir. Yalnızca arazinin olması binaların yapılması için yetmez. Konutları artırmak için de büyük tesisleri getirmek için de onlara uygun büyüklükte inşaat alanı gerekir.",
+      "landDevelopment": "Hazırladığınız parseller, belediyenin bina inşa edeceği yer olarak kullanılabildiği gibi özel konutların ve şirketlerin gelişeceği yer de olur. Özel binalar talebe ve mahallenin yapı yönetmeliklerine göre inşa edilir. Konut veya iş yeri artırmak istediğinizde yeterince boş parsel olup olmadığını da kontrol edin.",
+      "district": "“$t(taskbar.menuDistrict)”, şehrin bir bölümünü bir bütün olarak yönetmeye yarayan düğmedir. Konutların ağırlıkta olduğu bölgeler veya fabrikaları toplamak istediğiniz bölgeler gibi, yerlere göre farklı politikalar belirleyebilirsiniz. Her mahallede yapılabilecek bina türlerini sınırlayabildiğiniz için bölgenin bütününe uygun bir yapılaşma politikası belirleyebilirsiniz.",
+      "districtRules": "Mahalle ayrıntılarında yapılabilecek bina türlerini belirleyebilirsiniz. Konut bölgesine fabrikaların karışmasını önlemek gibi, şehrinizi nasıl büyütmek istediğinize göre kullanın. Mahallelerin nüfusunu ve yaşam koşullarını karşılaştırarak desteğe ihtiyaç duyan bölgeleri de bulabilirsiniz.",
+      "construction": "“İnşaat”, belediyenin ihtiyaç duyduğu binaları planlamaya yarayan düğmedir. Konut, iş yeri, hastane, okul, enerji santrali gibi binalar inşa edebilirsiniz. Konutları ve istihdamı artırmak ya da sağlık, eğitim, elektrik gibi şehirde eksik olan hizmetleri tamamlamak için kullanılır.",
+      "transport": "“Toplu taşıma”, otobüs ve trenle sakinlerin ulaşımını desteklemeye yarayan düğmedir. Hatları ve durakları belirleyip bilet ücretlerini ve sefer aralıklarını ayarlayabilirsiniz. Konutları iş yerleri ve okullarla bağlayarak işe ve okula gidiş gelişin yükünü azaltmak için kullanılır.",
+      "propPlacement": "“$t(taskbar.menuPropPlacement)”, ağaç, kaya gibi nesneler yerleştirerek şehrin manzarasını güzelleştirmeye yarayan düğmedir. Sokaklara yeşillik katmak veya araziyi süslemek istediğinizde kullanın.",
+      "cityDevelopment": "“Otomatik şehir geliştirme”, geniş bir alana yolları ve parselleri toplu olarak planlamaya yarayan düğmedir. Haritada geliştirmek istediğiniz alanı boyayıp bir yerleşim düzeni seçtiğinizde yollar ve parseller tek seferde hazırlanır. Yeni bir konut bölgesini veya şehir merkezini sıfırdan açarken kullanın.",
+      "constructionProjects": "“İnşaat projeleri” bölümünde planlanan ve süren inşaat işlerini topluca görebilirsiniz. Hangi işlerin ilerlediğine ve nereye para harcandığına bakarak hangi işleri sürdüreceğinize karar verin.",
+      "regulation": "“Yönetmelikler”, şehirde yaşamanın ve çalışmanın kurallarını belirlediğiniz yerdir. Hız sınırı, çalışma saatleri, göçmen kabulü ve sosyal güvenlik gibi ayarları yapabilirsiniz. Güvenliğe mi, yaşam rahatlığına mı, yoksa şehrin büyümesine mi öncelik vereceğinizi düşünüp duruma göre ayarlayın.",
+      "stat": "“İstatistikler”, şehir kurma çalışmalarınızın sonuçlarını kontrol etmeye yarayan düğmedir. Nüfus, gelir, işe gidiş geliş, sakinlerin memnuniyeti, şehir ekonomisinin büyüklüğü ve fiyatlar gibi göstergelerdeki değişimleri grafiklerle görebilirsiniz. Politikaları veya tesisleri değiştirdikten sonra yaşamın iyileşip iyileşmediğini ve hâlâ neyin eksik olduğunu kontrol edin. Soldaki düğmeler bu kadar.",
+      "flow": "Şehrin durumunu inceleyip gereken inşaatları ve bütçe dağılımını belirledikten sonra kokpitteki “Başlat” ile zamanı ilerletin. İnşaatlar ilerler, sakinler çalışır, şirketler üretim yapar; şehrin gelir-gider dengesi ve puan değişir. Planlarınızın etkisinin görülmesi birkaç ay sürebilir.",
+      "execute": "Zamanı ilerlettikten sonra sonuçlara ve bildirimlere göz atın. Bir sorun varsa bir sonraki planınızda önlem alın ve zamanı yeniden ilerletin. Şehrinizi “planla → ilerlet → sonuçları incele” döngüsünü tekrarlayarak büyütürsünüz."
     },
     "scenario4": {
       "title": "Demiryolu inşa edin",

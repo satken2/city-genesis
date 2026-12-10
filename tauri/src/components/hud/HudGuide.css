@@ -1,0 +1,52 @@
+/* The overlay is drawn in screen coordinates, so it and the bubble's tail use physical sides. */
+.hud-guide {
+  --hud-guide-dim: rgba(0, 0, 0, 0.6);
+  --hud-guide-x: 50%;
+  --hud-guide-y: 50%;
+  --hud-guide-r: 0px;
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--hud-guide-x) var(--hud-guide-y),
+    transparent var(--hud-guide-r),
+    var(--hud-guide-dim) calc(var(--hud-guide-r) + 1px)
+  );
+}
+
+.hud-guide-bubble {
+  position: absolute;
+  width: min(26rem, 40vw);
+  padding: 14px 16px;
+  box-sizing: border-box;
+  background: var(--ui-window-fill);
+  box-shadow: var(--ui-window-edge), var(--ui-card-shadow);
+  border-radius: var(--ui-card-radius);
+  color: var(--ui-text-body);
+}
+
+.hud-guide-bubble::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+
+.hud-guide-bubble[data-side="right"]::before { left: -7px; top: calc(50% - 7px); }
+.hud-guide-bubble[data-side="left"]::before { right: -7px; top: calc(50% - 7px); }
+.hud-guide-bubble[data-side="below"]::before { top: -7px; left: calc(50% - 7px); }
+.hud-guide-bubble[data-side="above"]::before { bottom: -7px; left: calc(50% - 7px); }
+
+.hud-guide-text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: start;
+}
+
+.hud-guide-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}

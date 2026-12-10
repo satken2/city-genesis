@@ -3,7 +3,7 @@
     "startButton": "Começar",
     "controls": {
       "title": "Controles básicos",
-      "description": "Conheça seus objetivos como prefeito e o jeito de jogar: planejar primeiro e só depois avançar o tempo. Depois de conferir o que significam as informações da tela, o que cada botão faz e como mover a câmera, você vai prolongar uma via para criar uma nova área residencial e levá-la até ter moradias, eletricidade e água.",
+      "description": "Conheça seus objetivos como prefeito e o jeito de jogar: planejar primeiro e só depois avançar o tempo. Depois de conferir como mover a câmera, você vai prolongar uma via para criar uma nova área residencial e levá-la até ter moradias, eletricidade e água.",
       "step1": {
         "title": "Comece a construir sua cidade como prefeito",
         "role": "City Genesis é um jogo em que você desenvolve uma cidade como prefeito. Você planeja a construção de vias e instalações e decide o uso do solo, os impostos e o orçamento dos serviços públicos. O trabalho do prefeito é criar as condições que sustentam a vida dos moradores e as atividades das empresas. Clique em “Próximo” para continuar lendo.",
@@ -12,165 +12,155 @@
         "epoch_week": "Neste jogo, o tempo avança uma semana por vez. Primeiro, defina o orçamento e os planos de construção e, quando estiver pronto, clique em “Iniciar”. Ao clicar no botão, o tempo avança, as obras e as atividades dos moradores e das empresas progridem, e você analisa os resultados para pensar no próximo plano. A data não avança até você clicar em “Iniciar”, então pense com calma."
       },
       "step2": {
-        "title": "Conheça o estado da cidade pelo cockpit",
-        "tools": "O cockpit, na parte inferior da tela, é o lugar para verificar o estado da cidade e pensar no que fazer a seguir. Em “Exibição”, você encontra por cores os lugares com carências ou problemas. Em “Mapa”, você confere a posição dos lugares na cidade inteira. Mesmo quando a cidade crescer, isso ajuda a encontrar os lugares de que você precisa.",
-        "tracking": "“Lista de cidadãos” é o botão para procurar moradores pelo nome e por outros dados, ou para rever mais tarde a vida e o trajeto até o trabalho dos moradores que chamaram sua atenção. Se você adicionar alguém ao acompanhamento nos detalhes do cidadão, poderá abrir as informações dessa pessoa por aqui. Use-o quando quiser conhecer a vida de cada pessoa, algo que os números da cidade inteira não mostram.",
-        "bulldozer": "A “Escavadeira” serve para apagar lotes vazios ou cancelar edifícios e vias planejados. Clique no botão, depois clique no alvo na tela 3D e, ao terminar, clique no botão de novo para desativá-la. Para remover edifícios ou vias já concluídos, abra os detalhes do alvo e escolha demolir.",
-        "services": "Os medidores de raio, gota e navio indicam quanta folga resta na capacidade de eletricidade, água e importação/exportação. Quanto mais cheios, maior a demanda ou o volume movimentado e menor a folga. Clique neles para conferir as instalações públicas e os terminais de importação e exportação. Antes de expandir a cidade, verifique se não é preciso construir mais instalações.",
-        "score": "“Pontuação” é um valor que mostra, de forma geral, o quanto os moradores estão satisfeitos com a vida nesta cidade. Quanto mais alta, mais agradável é viver na cidade. Melhorar a moradia, os empregos, a saúde e o ambiente de vida ajuda a aumentá-la. Quando ela cair, procure descobrir o que está incomodando os moradores.",
-        "budget": "“Orçamento” mostra as despesas previstas para o próximo mês em relação à receita do mês passado. Quando o medidor pende para a direita, as despesas superam a receita. Quando pende para a esquerda, está sobrando dinheiro. Confira antes de avançar o tempo.",
-        "budget_week": "“Orçamento” mostra as despesas previstas para a próxima semana em relação à receita da semana passada. Quando o medidor pende para a direita, as despesas superam a receita. Quando pende para a esquerda, está sobrando dinheiro. Confira antes de avançar o tempo.",
-        "budgetChanges": "Se você aumentar as obras de vias e instalações ou elevar o nível de operação das instalações e a velocidade das obras, o dinheiro necessário aumenta e o medidor de orçamento sobe. Reduzir a operação ou a velocidade das obras diminui as despesas previstas. Se a arrecadação de impostos aumentar, o medidor desce mesmo com as mesmas despesas.",
-        "budgetPlanning": "Se o medidor estiver baixo, há folga no dinheiro que pode ser usado em favor da cidade. Pense em investir em serviços que estão faltando ou em instalações que serão necessárias daqui para a frente.",
-        "date": "A data mostra até onde o tempo da cidade avançou. Use-a como referência para acompanhar o andamento das obras e as mudanças da cidade ao longo das estações. A data não avança enquanto você planeja; ela é atualizada quando você avança o tempo com “Iniciar”.",
-        "climate": "O painel de temperatura, precipitação, insolação e velocidade do vento mostra o clima médio deste mês. Essas condições alteram a eficiência de produção da agricultura e da geração de energia eólica e solar. Quando a produção agrícola ou a geração de energia estiver baixa, confira também o clima.",
-        "climate_week": "O painel de temperatura, precipitação, insolação e velocidade do vento mostra o clima médio desta semana. Essas condições alteram a eficiência de produção da agricultura e da geração de energia eólica e solar. Quando a produção agrícola ou a geração de energia estiver baixa, confira também o clima.",
-        "climateEffects": "Com pouco sol, a geração solar cai; com pouco vento, a geração eólica cai. A temperatura e a quantidade de chuva também afetam a agricultura. Clique no painel de clima para ver como as condições deste mês afetam a eficiência de produção de cada instalação. Prepare as instalações levando em conta que o fornecimento varia com as estações.",
-        "climateEffects_week": "Com pouco sol, a geração solar cai; com pouco vento, a geração eólica cai. A temperatura e a quantidade de chuva também afetam a agricultura. Clique no painel de clima para ver como as condições desta semana afetam a eficiência de produção de cada instalação. Prepare as instalações levando em conta que o fornecimento varia com as estações.",
-        "notifications": "O número em “Notificações” é a quantidade de alertas e avisos que vale a pena conferir agora. Número vermelho piscando indica problemas que já prejudicam o funcionamento da cidade e devem ser resolvidos logo. Número amarelo indica avisos, como a preparação para o crescimento ou problemas que levam tempo para melhorar. Primeiro, clique no botão e confira o conteúdo.",
-        "notificationActions": "Quando uma notificação indica uma instalação ou um bairro, clique nela para ver os detalhes. Aja de acordo com a causa: conecte a linha de transmissão se ela não estiver ligada, ou garanta o abastecimento se faltar material à instalação. As notificações de problemas contínuos desaparecem quando a causa é resolvida. Depois de agir, confira os resultados do mês seguinte.",
-        "epochClock": "A contagem regressiva é o tempo restante até o próximo turno começar automaticamente. Esse tempo é apenas uma referência, e você pode clicar na contagem para pará-la a qualquer momento. Durante o tutorial, a contagem fica parada."
-      },
-      "step3": {
-        "title": "Mude a exibição para encontrar problemas",
-        "description": "Só pela aparência da cidade, é difícil perceber falta de energia ou congestionamentos. Em “Exibição” no cockpit, você pode escolher o que examinar — edifícios, vias, lotes, bairros etc. — colori-los no mapa conforme a informação que quiser ver ou ocultar o que não precisa. Use quando procurar vias congestionadas ou edifícios com problemas."
-      },
-      "step4": {
-        "title": "Conheça as ferramentas de construção da cidade",
-        "grading": "Vamos apresentar os botões do lado esquerdo da tela, de cima para baixo. “Terraplenagem” serve para aplainar encostas onde é difícil construir ou para aterrar o mar e ganhar terreno utilizável. Quando você quer mais moradias e locais de trabalho, mas falta terreno, ela amplia o espaço para a cidade crescer.",
-        "road": "“Vias, ferrovias e infraestrutura” é o botão para criar os caminhos por onde chegam pessoas, mercadorias, eletricidade e água. Ligue moradias e locais de trabalho com vias, conecte lugares distantes com vias férreas e interligue as instalações com linhas de transmissão e tubulações de água. Use-o para sustentar a circulação dos moradores, o comércio das empresas e o fornecimento de eletricidade e água.",
-        "land": "“Lotes” é o botão para preparar terrenos para edifícios. Só ter terra não basta para que surjam edifícios. Seja para aumentar as moradias, seja para receber grandes instalações, é preciso um terreno de tamanho adequado.",
-        "landDevelopment": "Depois de preparados, os lotes podem ser usados pela cidade para construir edifícios e também se tornam espaço para o surgimento de moradias e empresas privadas. Os edifícios privados surgem conforme a demanda e os regulamentos de construção do bairro. Quando quiser mais moradias ou locais de trabalho, verifique também se há lotes vagos suficientes.",
-        "district": "“$t(taskbar.menuDistrict)” é o botão para administrar partes da cidade como uma unidade. Você pode definir diretrizes diferentes para cada lugar, como uma área predominantemente residencial ou uma área para concentrar fábricas. Como é possível restringir os tipos de edifícios permitidos em cada bairro, você pode definir uma política de construção adequada para toda a região.",
-        "districtRules": "Nos detalhes do bairro, você define os tipos de edifícios que podem ser construídos. Use isso de acordo com a cidade que quer desenvolver, por exemplo, para evitar fábricas no meio das áreas residenciais. Também é possível comparar a população e as condições de vida de cada bairro, o que ajuda a decidir quais regiões precisam de apoio.",
-        "construction": "“Construção” é o botão para a cidade planejar os edifícios de que precisa. Você pode construir moradias, locais de trabalho, hospitais, escolas, usinas de energia e muito mais. Use-o para aumentar as moradias e os empregos ou suprir serviços que faltam na cidade, como saúde, educação e eletricidade.",
-        "transport": "“Transporte público” é o botão para apoiar a locomoção dos moradores com ônibus e trens. Você define linhas e paradas e ajusta as tarifas e os intervalos entre partidas. Use-o para ligar as moradias aos locais de trabalho e às escolas e reduzir o peso dos deslocamentos diários.",
-        "propPlacement": "“Posicionar objetos decorativos” é o botão para colocar árvores, rochas e outros elementos que embelezam a paisagem da cidade. Use-o para dar um toque de verde às ruas ou enfeitar o terreno.",
-        "cityDevelopment": "“Desenvolvimento automático da cidade” é o botão para planejar vias e lotes de uma só vez em uma área ampla. Pinte no mapa a área que deseja desenvolver e escolha um modelo de traçado urbano para preparar vias e lotes de uma vez. Use-o para abrir do zero uma nova área residencial ou um novo centro urbano.",
-        "constructionProjects": "Em “Projetos de construção”, você confere de uma vez as obras planejadas e em andamento. Veja quais obras estão avançando e onde estão os custos, e decida quais obras levar adiante.",
-        "regulation": "“Regulamentos” é onde você define as regras para viver e trabalhar na cidade. É possível definir limites de velocidade, jornada de trabalho, entrada de imigrantes, seguridade social e mais. Pense no que priorizar entre segurança, qualidade de vida e crescimento da cidade, e ajuste conforme a situação.",
-        "stat": "“Estatísticas” é o botão para verificar os resultados da sua gestão. Você pode ver em gráficos a evolução da população, da renda, dos deslocamentos para o trabalho, da satisfação dos moradores, do tamanho da economia da cidade, dos preços e mais. Depois de mudar políticas ou instalações, confira se a vida está melhorando e o que ainda falta. Esses são os botões do lado esquerdo."
-      },
-      "step5": {
-        "title": "Execute o plano e confira os resultados",
-        "flow": "Depois de verificar o estado da cidade e decidir as construções e a distribuição do orçamento necessárias, avance o tempo com “Iniciar” no cockpit. As obras avançam, os moradores trabalham, as empresas produzem, e as finanças e a pontuação da cidade mudam. Os efeitos de um plano podem levar alguns meses para aparecer.",
-        "execute": "Depois de avançar o tempo, confira os resultados e as notificações. Se houver problemas, resolva-os no próximo plano e avance o tempo outra vez. A cidade cresce com a repetição de “planejar → avançar → conferir os resultados”. Aqui não é preciso clicar em “Iniciar”. Clique em “Próximo” para passar aos controles da câmera."
-      },
-      "step6": {
         "title": "Mova a câmera",
         "description": "Você pode mover a câmera assim: arraste com o botão esquerdo para deslocar a visão, arraste com o botão direito para girar, use W/A/S/D (ou as setas) para mover, Q/E para girar, R/F para mudar a altura e a roda do mouse para dar zoom. Experimente à vontade e depois clique em “Próximo”."
       },
-      "step7": {
+      "step3": {
         "title": "Modo de voo e modo cinematográfico",
         "description": "A câmera tem dois modos especiais. O “Modo de voo” é ativado com Shift+F: W/A/S/D avançam na direção do olhar, o mouse olha ao redor e R/F sobem e descem. Para sair, pressione Esc. O “Modo cinematográfico” começa pelo botão no canto superior esquerdo da tela e permite contemplar a cidade girando ao redor dela. O mouse olha ao redor, Shift alterna entre órbita e deslocamento, Espaço pausa, Backspace inverte o sentido e Esc encerra. Em ambos os modos, os painéis da tela ficam ocultos e voltam quando você sai com Esc. Depois de experimentar, saia dos dois modos e clique em “Próximo”."
       },
-      "step8": {
+      "step4": {
         "title": "Veja o limite da cidade",
         "description": "A câmera está no limite leste da cidade. Você pode construir dentro do retângulo em que o terreno aparece em detalhe. A câmera também fica dentro desse limite. Clique em “$t(tutorial.nextButton)” para começar a traçar um bairro."
       },
-      "step9": {
+      "step5": {
         "title": "Deixe a cidade crescer sozinha",
         "run": "Primeiro, vamos avançar o tempo. Clique em “Iniciar” no cockpit para avançar o tempo só uma vez.",
         "proposal": "Quando restam poucos lotes vagos, a cidade propõe ampliar a malha viária ao fim de um turno. No mapa, as linhas são as vias novas e os quadrados são os lotes criados quando as vias forem concluídas. Confira o custo estimado e clique em “OK” para aprovar a proposta.",
         "explain": "As vias aprovadas passam para “Construção planejada”. Quando forem concluídas, surgem lotes ao longo delas, e moradores e empresas começam a erguer construções. Não é preciso esperar uma proposta: você também pode pintar uma área com “Desenvolvimento automático da cidade” no painel de ícones para expandir a cidade. Agora, vamos construir uma via com as próprias mãos. Clique em “Próximo”."
       },
-      "step10": {
+      "step6": {
         "title": "Prolongue a via",
         "description": "A partir daqui, você vai criar de verdade uma área residencial para receber novos moradores. Sem ligação por vias, nem moradias nem locais de trabalho funcionam: as pessoas não conseguem ir e vir e as mercadorias não chegam. Primeiro, prolongue para oeste a rua leste–oeste da cidade e abra o acesso à nova área residencial. Clique em “Vias, ferrovias e infraestrutura” no painel de ícones para abrir o painel de construção.",
         "confirm": "O terreno ao longo da via é dividido em lotes quando a via fica pronta. O tamanho de cada lote pode ser escolhido para cada lado da via em “Lotes ao longo da via criados na conclusão”, no painel de construção. Decida conforme os edifícios que deseja atrair: lotes menores para áreas residenciais, lotes amplos para fábricas e áreas agrícolas. Desta vez a área será residencial, então deixe como está. Clique em “Confirmar” no painel de construção para salvar e depois clique no botão “Próximo”."
       },
-      "step11": {
+      "step7": {
         "title": "Conclua a via",
         "description": "A via ainda está em “Construção planejada”. Só planejar não basta: pessoas e veículos só podem passar depois que a obra termina. Clique em “Iniciar” no cockpit 2 ou 3 vezes para avançar o tempo e aguarde a conclusão. Durante a obra, há custo de construção todo mês.",
         "description_week": "A via ainda está em “Construção planejada”. Só planejar não basta: pessoas e veículos só podem passar depois que a obra termina. Clique em “Iniciar” no cockpit 2 ou 3 vezes para avançar o tempo e aguarde a conclusão. Durante a obra, há custo de construção toda semana."
       },
-      "step12": {
+      "step8": {
         "title": "Os lotes foram criados",
         "description": "A via ficou pronta e foram criados lotes ao longo dela. Edifícios só podem ser construídos sobre lotes, e é por estar de frente para uma via que um lote permite a entrada e a saída de pessoas e mercadorias. Para adicionar lotes ao longo de uma via existente, use “Lotes” no painel de ícones."
       },
-      "step13": {
+      "step9": {
         "title": "Crie um bairro",
         "description": "Antes de construir, defina o que esta rua vai se tornar. Sem uma diretriz, uma fábrica pode surgir bem ao lado das casas. As diretrizes de cada lugar são definidas por “bairro”. Os bairros são atribuídos via por via, e cada lote pertence ao bairro da via para a qual está voltado. Clique em “$t(taskbar.menuDistrict)” no painel de ícones para abrir a janela de edição de bairros: você verá que, por enquanto, a cidade inteira é um único bairro.",
         "create": "Use o modo de pintura “Por lado da via”. Mude a ferramenta para “Criar novo bairro” e, segurando Ctrl, arraste ao longo da via que você prolongou. Os dois lados da via traçada e os lotes voltados para ela formarão um novo bairro."
       },
-      "step14": {
+      "step10": {
         "title": "O bairro foi dividido",
         "description": "A nova rua foi separada do centro da cidade em um bairro próprio. Como é possível verificar a população e os preços por bairro e definir os edifícios permitidos, você pode desenvolver cada lugar da forma que combina com ele. Depois de conferir, feche a janela de edição de bairros."
       },
-      "step15": {
+      "step11": {
         "title": "Abra os detalhes do bairro",
         "description": "Vamos configurar o novo bairro como área residencial. Mostre os bairros com o ícone no canto inferior esquerdo da tela, clique no rótulo do bairro que você acabou de criar e abra os detalhes do bairro."
       },
-      "step16": {
+      "step12": {
         "title": "Defina como área residencial",
         "description": "Nos regulamentos de construção, na parte de baixo do painel, você escolhe os edifícios que podem ser construídos nos lotes deste bairro. Queremos que aqui seja uma área residencial tranquila, então clique em todos os edifícios, exceto “Prédio residencial” e “Casa”, para desativá-los."
       },
-      "step17": {
+      "step13": {
         "title": "Confira um lote",
         "description": "Os regulamentos definidos no bairro valem para todos os lotes dele. Clique no lote com o marcador amarelo para abrir os detalhes do lote."
       },
-      "step18": {
+      "step14": {
         "title": "Os regulamentos foram aplicados",
         "description": "Na parte de baixo do painel do lote, você vê aplicado o regulamento definido no bairro, que permite apenas “Prédio residencial” e “Casa”. Agora só moradias podem ser construídas nos lotes desta rua. Mesmo sem configurar lote por lote, basta definir a diretriz no bairro para que a rua inteira a siga."
       },
-      "step19": {
+      "step15": {
         "title": "Construa moradias",
         "description": "Chegou a hora de preparar as moradias. Normalmente, quando há gente querendo morar, o setor privado constrói moradias automaticamente, mas, se a cidade construir habitações públicas, a falta de moradia é suprida rapidamente. Aqui, vamos construir um condomínio residencial público. Clique em “Construção” no painel de ícones.",
         "select": "Na categoria “Residencial”, escolha “Condomínio residencial”, clique em qualquer lote do novo bairro para definir o local da obra e clique em “Confirmar”."
       },
-      "step20": {
+      "step16": {
         "title": "Conclua as moradias",
         "description": "Assim como as vias, os edifícios não podem ser habitados só por terem sido planejados. Um condomínio residencial leva mais de meio ano para ficar pronto. Avance o tempo com “Iniciar” e aguarde a conclusão."
       },
-      "step21": {
+      "step17": {
         "title": "Verifique se a eletricidade está chegando",
         "description": "Mesmo com moradia, a vida não se sustenta sem eletricidade e água. Esta cidade ainda não tem usina de energia nem abastecimento de água. Clique no condomínio residencial com o marcador amarelo, onde vivem os moradores da cidade, para abrir os detalhes. Escolha um dos ocupantes na aba “Edifício” e abra a aba “Oferta, demanda e comércio”: você vai confirmar que a quantidade obtida de eletricidade é 0."
       },
-      "step22": {
+      "step18": {
         "title": "Construa uma usina de energia solar",
         "description": "Para levar eletricidade, primeiro é preciso uma usina que a produza. Construa uma “Usina de energia solar” no lote com o marcador amarelo. Normalmente leva tempo para ficar pronta, mas, como este é um tutorial, o prazo de construção será pulado e ela será concluída na hora."
       },
-      "step23": {
+      "step19": {
         "title": "Construa uma subestação",
         "description": "A eletricidade de alta tensão produzida pela usina não pode ser usada diretamente nas casas. A subestação a converte em eletricidade de uso doméstico e a distribui aos edifícios ao redor conectados por vias. Construa uma “Subestação elétrica” no lote com o marcador amarelo, perto do condomínio residencial."
       },
-      "step24": {
+      "step20": {
         "title": "Conecte com uma linha de transmissão",
         "description": "Mesmo que a usina e a subestação estejam distantes, elas se conectam se houver um caminho para levar a eletricidade. Abra “Vias, ferrovias e infraestrutura” no painel de ícones, escolha “Linha de transmissão” em “Eletricidade” e trace uma linha do ponto de conexão da usina de energia solar até o ponto de conexão da subestação. Ligando os pontos em linha reta, basta uma única linha."
       },
-      "step25": {
+      "step21": {
         "title": "Confira o fornecimento de energia",
         "description": "Depois de conectar, verifique se a eletricidade está mesmo fluindo. Avance o tempo com “Iniciar”, clique na subestação para abrir os detalhes e, na aba “Oferta, demanda e comércio”, confirme que a quantidade recebida de eletricidade de alta tensão não é 0. Pode levar alguns meses até a usina começar a funcionar e a energia chegar."
       },
-      "step26": {
+      "step22": {
         "title": "A eletricidade chegou às casas",
         "description": "Nos detalhes do condomínio residencial, abra a aba “Oferta, demanda e comércio” de um ocupante, como você fez da primeira vez, e confirme que a quantidade obtida de eletricidade deixou de ser 0. Às vezes é preciso avançar mais 1 ou 2 meses até que ela chegue às casas. Produzir na usina, transportar pela linha de transmissão e distribuir na subestação: só quando essas três etapas estão conectadas a eletricidade chega às casas."
       },
-      "step27": {
+      "step23": {
         "title": "Encontre uma fonte de água",
         "description": "Agora é a vez da água. A água encanada vem da água subterrânea, que é bombeada e enviada à cidade. Primeiro, descubra onde é possível bombear água. Clique em “Exibição” no cockpit para abrir o painel de exibição.",
         "show": "Nas abas verticais, escolha “Recursos naturais” e mude para “Visível”. As fontes de água aparecem em azul-claro no mapa. Clique na fonte de água com o marcador amarelo para abrir os detalhes."
       },
-      "step28": {
+      "step24": {
         "title": "Construa uma estação de bombeamento de água subterrânea",
         "description": "A estação de bombeamento de água subterrânea retira a água do subsolo, por isso precisa ser construída onde há uma fonte de água. Para funcionar, ela também precisa de eletricidade e de trabalhadores, e é por isso que levamos a eletricidade primeiro. Construa uma “Estação de bombeamento de água subterrânea” no lote com o marcador amarelo sobre a fonte de água. Como este é um tutorial, o prazo de construção será pulado."
       },
-      "step29": {
+      "step25": {
         "title": "Construa uma estação de bombeamento de água",
         "description": "A água bombeada não pode ser distribuída diretamente às casas. Assim como a subestação distribui a eletricidade, a estação de bombeamento de água distribui a água aos edifícios ao redor conectados por vias. Construa uma “Estação de bombeamento de água” no lote com o marcador amarelo, perto do condomínio residencial."
       },
-      "step30": {
+      "step26": {
         "title": "Conecte com uma adutora",
         "description": "É preciso uma tubulação para levar a água retirada pela estação de água subterrânea até a estação de bombeamento de água. Abra “Vias, ferrovias e infraestrutura” no painel de ícones, escolha “Adutora de água” em “Água” e instale a tubulação do ponto de conexão da estação de bombeamento de água subterrânea até o ponto de conexão da estação de bombeamento de água. Para não interferir nas vias e na linha de transmissão, contorne amplamente pelo lado leste."
       },
-      "step31": {
+      "step27": {
         "title": "Confira o fornecimento de água",
         "description": "Avance o tempo com “Iniciar”, clique na estação de bombeamento de água para abrir os detalhes e, na aba “Oferta, demanda e comércio”, confirme que a quantidade recebida de água de alta pressão não é 0. Pode levar alguns meses até que a estação de água subterrânea reúna trabalhadores e a água chegue."
       },
-      "step32": {
+      "step28": {
         "title": "O básico da construção da cidade está pronto",
         "description": "A água chegou à estação de bombeamento, então as casas ao redor também poderão usar água encanada. Traçar vias, preparar lotes, definir as diretrizes do bairro, construir moradias e levar eletricidade e água: esse é o fluxo básico da construção de uma cidade. Clique em “Próximo” para concluir o tutorial de controles básicos."
       }
+    },
+    "hudGuide": {
+      "tools": "O cockpit, na parte inferior da tela, é o lugar para verificar o estado da cidade e pensar no que fazer a seguir. Em “Exibição”, você encontra por cores os lugares com carências ou problemas. Em “Mapa”, você confere a posição dos lugares na cidade inteira. Mesmo quando a cidade crescer, isso ajuda a encontrar os lugares de que você precisa.",
+      "tracking": "“Lista de cidadãos” é o botão para procurar moradores pelo nome e por outros dados, ou para rever mais tarde a vida e o trajeto até o trabalho dos moradores que chamaram sua atenção. Se você adicionar alguém ao acompanhamento nos detalhes do cidadão, poderá abrir as informações dessa pessoa por aqui. Use-o quando quiser conhecer a vida de cada pessoa, algo que os números da cidade inteira não mostram.",
+      "bulldozer": "A “Escavadeira” serve para apagar lotes vazios ou cancelar edifícios e vias planejados. Clique no botão, depois clique no alvo na tela 3D e, ao terminar, clique no botão de novo para desativá-la. Para remover edifícios ou vias já concluídos, abra os detalhes do alvo e escolha demolir.",
+      "services": "Os medidores de raio, gota e navio indicam quanta folga resta na capacidade de eletricidade, água e importação/exportação. Quanto mais cheios, maior a demanda ou o volume movimentado e menor a folga. Clique neles para conferir as instalações públicas e os terminais de importação e exportação. Antes de expandir a cidade, verifique se não é preciso construir mais instalações.",
+      "score": "“Pontuação” é um valor que mostra, de forma geral, o quanto os moradores estão satisfeitos com a vida nesta cidade. Quanto mais alta, mais agradável é viver na cidade. Melhorar a moradia, os empregos, a saúde e o ambiente de vida ajuda a aumentá-la. Quando ela cair, procure descobrir o que está incomodando os moradores.",
+      "budget": "“Orçamento” mostra as despesas previstas para o próximo mês em relação à receita do mês passado. Quando o medidor pende para a direita, as despesas superam a receita. Quando pende para a esquerda, está sobrando dinheiro. Confira antes de avançar o tempo.",
+      "budget_week": "“Orçamento” mostra as despesas previstas para a próxima semana em relação à receita da semana passada. Quando o medidor pende para a direita, as despesas superam a receita. Quando pende para a esquerda, está sobrando dinheiro. Confira antes de avançar o tempo.",
+      "budgetChanges": "Se você aumentar as obras de vias e instalações ou elevar o nível de operação das instalações e a velocidade das obras, o dinheiro necessário aumenta e o medidor de orçamento sobe. Reduzir a operação ou a velocidade das obras diminui as despesas previstas. Se a arrecadação de impostos aumentar, o medidor desce mesmo com as mesmas despesas.",
+      "budgetPlanning": "Se o medidor estiver baixo, há folga no dinheiro que pode ser usado em favor da cidade. Pense em investir em serviços que estão faltando ou em instalações que serão necessárias daqui para a frente.",
+      "date": "A data mostra até onde o tempo da cidade avançou. Use-a como referência para acompanhar o andamento das obras e as mudanças da cidade ao longo das estações. A data não avança enquanto você planeja; ela é atualizada quando você avança o tempo com “Iniciar”.",
+      "climate": "O painel de temperatura, precipitação, insolação e velocidade do vento mostra o clima médio deste mês. Essas condições alteram a eficiência de produção da agricultura e da geração de energia eólica e solar. Quando a produção agrícola ou a geração de energia estiver baixa, confira também o clima.",
+      "climate_week": "O painel de temperatura, precipitação, insolação e velocidade do vento mostra o clima médio desta semana. Essas condições alteram a eficiência de produção da agricultura e da geração de energia eólica e solar. Quando a produção agrícola ou a geração de energia estiver baixa, confira também o clima.",
+      "climateEffects": "Com pouco sol, a geração solar cai; com pouco vento, a geração eólica cai. A temperatura e a quantidade de chuva também afetam a agricultura. Clique no painel de clima para ver como as condições deste mês afetam a eficiência de produção de cada instalação. Prepare as instalações levando em conta que o fornecimento varia com as estações.",
+      "climateEffects_week": "Com pouco sol, a geração solar cai; com pouco vento, a geração eólica cai. A temperatura e a quantidade de chuva também afetam a agricultura. Clique no painel de clima para ver como as condições desta semana afetam a eficiência de produção de cada instalação. Prepare as instalações levando em conta que o fornecimento varia com as estações.",
+      "notifications": "O número em “Notificações” é a quantidade de alertas e avisos que vale a pena conferir agora. Número vermelho piscando indica problemas que já prejudicam o funcionamento da cidade e devem ser resolvidos logo. Número amarelo indica avisos, como a preparação para o crescimento ou problemas que levam tempo para melhorar. Primeiro, clique no botão e confira o conteúdo.",
+      "notificationActions": "Quando uma notificação indica uma instalação ou um bairro, clique nela para ver os detalhes. Aja de acordo com a causa: conecte a linha de transmissão se ela não estiver ligada, ou garanta o abastecimento se faltar material à instalação. As notificações de problemas contínuos desaparecem quando a causa é resolvida. Depois de agir, confira os resultados do mês seguinte.",
+      "epochClock": "A contagem regressiva é o tempo restante até o próximo turno começar automaticamente. Esse tempo é apenas uma referência, e você pode clicar na contagem para pará-la a qualquer momento. Durante esta explicação, a contagem fica parada.",
+      "display": "Só pela aparência da cidade, é difícil perceber falta de energia ou congestionamentos. Em “Exibição” no cockpit, você pode escolher o que examinar — edifícios, vias, lotes, bairros etc. — colori-los no mapa conforme a informação que quiser ver ou ocultar o que não precisa. Use quando procurar vias congestionadas ou edifícios com problemas.",
+      "grading": "Vamos apresentar os botões do lado esquerdo da tela, de cima para baixo. “Terraplenagem” serve para aplainar encostas onde é difícil construir ou para aterrar o mar e ganhar terreno utilizável. Quando você quer mais moradias e locais de trabalho, mas falta terreno, ela amplia o espaço para a cidade crescer.",
+      "road": "“Vias, ferrovias e infraestrutura” é o botão para criar os caminhos por onde chegam pessoas, mercadorias, eletricidade e água. Ligue moradias e locais de trabalho com vias, conecte lugares distantes com vias férreas e interligue as instalações com linhas de transmissão e tubulações de água. Use-o para sustentar a circulação dos moradores, o comércio das empresas e o fornecimento de eletricidade e água.",
+      "land": "“Lotes” é o botão para preparar terrenos para edifícios. Só ter terra não basta para que surjam edifícios. Seja para aumentar as moradias, seja para receber grandes instalações, é preciso um terreno de tamanho adequado.",
+      "landDevelopment": "Depois de preparados, os lotes podem ser usados pela cidade para construir edifícios e também se tornam espaço para o surgimento de moradias e empresas privadas. Os edifícios privados surgem conforme a demanda e os regulamentos de construção do bairro. Quando quiser mais moradias ou locais de trabalho, verifique também se há lotes vagos suficientes.",
+      "district": "“$t(taskbar.menuDistrict)” é o botão para administrar partes da cidade como uma unidade. Você pode definir diretrizes diferentes para cada lugar, como uma área predominantemente residencial ou uma área para concentrar fábricas. Como é possível restringir os tipos de edifícios permitidos em cada bairro, você pode definir uma política de construção adequada para toda a região.",
+      "districtRules": "Nos detalhes do bairro, você define os tipos de edifícios que podem ser construídos. Use isso de acordo com a cidade que quer desenvolver, por exemplo, para evitar fábricas no meio das áreas residenciais. Também é possível comparar a população e as condições de vida de cada bairro, o que ajuda a decidir quais regiões precisam de apoio.",
+      "construction": "“Construção” é o botão para a cidade planejar os edifícios de que precisa. Você pode construir moradias, locais de trabalho, hospitais, escolas, usinas de energia e muito mais. Use-o para aumentar as moradias e os empregos ou suprir serviços que faltam na cidade, como saúde, educação e eletricidade.",
+      "transport": "“Transporte público” é o botão para apoiar a locomoção dos moradores com ônibus e trens. Você define linhas e paradas e ajusta as tarifas e os intervalos entre partidas. Use-o para ligar as moradias aos locais de trabalho e às escolas e reduzir o peso dos deslocamentos diários.",
+      "propPlacement": "“Posicionar objetos decorativos” é o botão para colocar árvores, rochas e outros elementos que embelezam a paisagem da cidade. Use-o para dar um toque de verde às ruas ou enfeitar o terreno.",
+      "cityDevelopment": "“Desenvolvimento automático da cidade” é o botão para planejar vias e lotes de uma só vez em uma área ampla. Pinte no mapa a área que deseja desenvolver e escolha um modelo de traçado urbano para preparar vias e lotes de uma vez. Use-o para abrir do zero uma nova área residencial ou um novo centro urbano.",
+      "constructionProjects": "Em “Projetos de construção”, você confere de uma vez as obras planejadas e em andamento. Veja quais obras estão avançando e onde estão os custos, e decida quais obras levar adiante.",
+      "regulation": "“Regulamentos” é onde você define as regras para viver e trabalhar na cidade. É possível definir limites de velocidade, jornada de trabalho, entrada de imigrantes, seguridade social e mais. Pense no que priorizar entre segurança, qualidade de vida e crescimento da cidade, e ajuste conforme a situação.",
+      "stat": "“Estatísticas” é o botão para verificar os resultados da sua gestão. Você pode ver em gráficos a evolução da população, da renda, dos deslocamentos para o trabalho, da satisfação dos moradores, do tamanho da economia da cidade, dos preços e mais. Depois de mudar políticas ou instalações, confira se a vida está melhorando e o que ainda falta. Esses são os botões do lado esquerdo.",
+      "flow": "Depois de verificar o estado da cidade e decidir as construções e a distribuição do orçamento necessárias, avance o tempo com “Iniciar” no cockpit. As obras avançam, os moradores trabalham, as empresas produzem, e as finanças e a pontuação da cidade mudam. Os efeitos de um plano podem levar alguns meses para aparecer.",
+      "execute": "Depois de avançar o tempo, confira os resultados e as notificações. Se houver problemas, resolva-os no próximo plano e avance o tempo outra vez. A cidade cresce com a repetição de “planejar → avançar → conferir os resultados”."
     },
     "scenario4": {
       "title": "Construa uma ferrovia",

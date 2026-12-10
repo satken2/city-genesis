@@ -44,6 +44,8 @@ pub struct AppSettings {
     /// 初回の案内を提示済みか。以前の確認画面を見たプレイヤーも引き継ぐ。
     #[serde(alias = "first_launch_tutorial_prompted")]
     pub first_launch_presented: bool,
+    /// Whether the player has read the first-time guide to the cockpit and icon panel to the end.
+    pub hud_guide_presented: bool,
     /// ターンが終わるたびに都市の自動保存へ上書きするか。コアの終了時の自動保存はこの設定によらない。
     pub autosave: bool,
 }
@@ -67,6 +69,7 @@ impl Default for AppSettings {
             multi_display: false,
             popup_monitor_index: 0,
             first_launch_presented: false,
+            hud_guide_presented: false,
             autosave: true,
         }
     }

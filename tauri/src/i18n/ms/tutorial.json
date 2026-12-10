@@ -3,7 +3,7 @@
     "startButton": "Mula",
     "controls": {
       "title": "Kawalan asas",
-      "description": "Pelajari matlamat anda sebagai datuk bandar dan cara bermain dengan merancang dahulu sebelum memajukan masa. Selepas meneliti maksud maklumat di skrin, fungsi setiap butang dan cara menggerakkan kamera, anda akan memanjangkan jalan untuk membuka kawasan kediaman baharu, lalu menyediakan rumah, elektrik dan bekalan air untuknya.",
+      "description": "Pelajari matlamat anda sebagai datuk bandar dan cara bermain dengan merancang dahulu sebelum memajukan masa. Selepas meneliti cara menggerakkan kamera, anda akan memanjangkan jalan untuk membuka kawasan kediaman baharu, lalu menyediakan rumah, elektrik dan bekalan air untuknya.",
       "step1": {
         "title": "Mulakan pembinaan bandar sebagai datuk bandar",
         "role": "City Genesis ialah permainan membangunkan bandar sebagai datuk bandar. Anda merancang pembinaan jalan dan kemudahan, menentukan kegunaan tanah, cukai serta belanjawan perkhidmatan awam. Tugas datuk bandar ialah mewujudkan persekitaran yang menyokong kehidupan dan aktiviti penduduk serta syarikat. Tekan “Seterusnya” untuk meneruskan.",
@@ -12,165 +12,155 @@
         "epoch_week": "Dalam permainan ini, masa bergerak seminggu demi seminggu. Mula-mula tetapkan belanjawan dan rancangan pembinaan, kemudian tekan “Mula” apabila sudah bersedia. Masa akan bergerak, kerja pembinaan serta aktiviti penduduk dan syarikat akan berjalan, dan anda boleh melihat hasilnya sebelum membuat rancangan seterusnya. Tarikh tidak berubah selagi “Mula” tidak ditekan, jadi anda boleh berfikir dengan tenang."
       },
       "step2": {
-        "title": "Fahami keadaan bandar dari kokpit",
-        "tools": "Kokpit di bahagian bawah skrin ialah tempat untuk menyemak keadaan bandar dan memikirkan langkah seterusnya. “Paparan” menggunakan warna untuk membantu mencari kekurangan dan kawasan bermasalah. “Peta” menunjukkan kedudukan tempat di seluruh bandar, jadi anda mudah mencari tempat yang diperlukan walaupun bandar semakin luas.",
-        "tracking": "“Senarai warga kota” ialah butang untuk mencari penduduk mengikut nama dan sebagainya, serta melihat semula kehidupan dan perjalanan ke tempat kerja penduduk yang menarik perhatian anda. Jika anda menambah seseorang ke dalam jejakan dari butiran warga kota, maklumatnya boleh dibuka dari sini. Gunakannya apabila anda ingin mengenali kehidupan setiap individu yang tidak terlihat daripada angka seluruh bandar.",
-        "bulldozer": "“Jentolak” digunakan untuk membuang lot kosong atau membatalkan bangunan dan jalan yang masih dirancang. Tekan butang, kemudian klik sasaran dalam paparan 3D; apabila selesai, tekan butang sekali lagi untuk keluar. Untuk merobohkan bangunan atau jalan yang sudah siap, buka butirannya dan pilih robohkan.",
-        "services": "Meter kilat, titisan air dan kapal ialah petunjuk baki kapasiti elektrik, bekalan air dan import-eksport. Semakin penuh meter, semakin banyak permintaan atau jumlah dikendalikan dan semakin sedikit baki kapasitinya. Tekan meter untuk menyemak kemudahan awam dan pusat import-eksport. Sebelum membesarkan bandar, pastikan sama ada kemudahan perlu ditambah.",
-        "score": "“Skor” menunjukkan secara keseluruhan sejauh mana penduduk berpuas hati dengan kehidupan di bandar ini. Semakin tinggi, semakin selesa bandar untuk didiami. Menyediakan tempat tinggal, pekerjaan, rawatan kesihatan dan persekitaran hidup yang baik akan meningkatkannya. Jika skor menurun, cari masalah yang dihadapi penduduk.",
-        "budget": "“Belanjawan” menunjukkan anggaran perbelanjaan bulan depan berbanding pendapatan bulan lepas. Jika jarum meter condong ke kanan, perbelanjaan melebihi pendapatan. Sebaliknya, jika condong ke kiri, ada lebihan wang. Semaklah sebelum memajukan masa.",
-        "budget_week": "“Belanjawan” menunjukkan anggaran perbelanjaan minggu depan berbanding pendapatan minggu lepas. Jika jarum meter condong ke kanan, perbelanjaan melebihi pendapatan. Sebaliknya, jika condong ke kiri, ada lebihan wang. Semaklah sebelum memajukan masa.",
-        "budgetChanges": "Menambah kerja pembinaan jalan dan kemudahan, atau meningkatkan operasi kemudahan dan kelajuan pembinaan, akan menambah wang yang diperlukan dan menaikkan meter belanjawan. Menurunkan operasi atau kelajuan pembinaan boleh mengurangkan anggaran perbelanjaan. Apabila hasil cukai bertambah, meter akan turun walaupun perbelanjaannya sama.",
-        "budgetPlanning": "Jika meter rendah, ada wang yang boleh digunakan untuk bandar. Fikirkan pelaburan dalam perkhidmatan yang kurang atau kemudahan yang akan diperlukan kelak.",
-        "date": "Tarikh menunjukkan sejauh mana masa bandar telah berjalan. Gunakannya sebagai panduan untuk menyemak kemajuan pembinaan dan perubahan bandar mengikut musim. Tarikh tidak bergerak semasa anda merancang, dan dikemas kini apabila masa dimajukan dengan “Mula”.",
-        "climate": "Panel suhu, hujan, cahaya matahari dan kelajuan angin menunjukkan purata iklim bulan ini. Keadaan ini mempengaruhi kecekapan pengeluaran pertanian, tenaga angin dan tenaga solar. Jika hasil tanaman atau penjanaan elektrik rendah, semak juga iklimnya.",
-        "climate_week": "Panel suhu, hujan, cahaya matahari dan kelajuan angin menunjukkan purata iklim minggu ini. Keadaan ini mempengaruhi kecekapan pengeluaran pertanian, tenaga angin dan tenaga solar. Jika hasil tanaman atau penjanaan elektrik rendah, semak juga iklimnya.",
-        "climateEffects": "Cahaya matahari yang lemah mengurangkan keluaran tenaga solar, dan angin yang lemah mengurangkan keluaran tenaga angin. Suhu dan jumlah hujan juga mempengaruhi pertanian. Tekan panel iklim untuk melihat kesan keadaan bulan ini terhadap kecekapan pengeluaran setiap kemudahan. Rancang kemudahan dengan mengambil kira perubahan bekalan mengikut musim.",
-        "climateEffects_week": "Cahaya matahari yang lemah mengurangkan keluaran tenaga solar, dan angin yang lemah mengurangkan keluaran tenaga angin. Suhu dan jumlah hujan juga mempengaruhi pertanian. Tekan panel iklim untuk melihat kesan keadaan minggu ini terhadap kecekapan pengeluaran setiap kemudahan. Rancang kemudahan dengan mengambil kira perubahan bekalan mengikut musim.",
-        "notifications": "Nombor pada “Pemberitahuan” ialah bilangan amaran dan peringatan yang patut disemak sekarang. Nombor merah dan butang yang berkelip menandakan fungsi bandar terganggu dan masalah itu perlu ditangani segera. Nombor kuning ialah peringatan, contohnya persediaan untuk pertumbuhan atau masalah yang mengambil masa untuk diperbaiki. Mula-mula, tekan butang itu untuk membaca kandungannya.",
-        "notificationActions": "Jika pemberitahuan menyebut kemudahan atau daerah tertentu, klik barisnya untuk melihat butirannya. Tangani mengikut puncanya: sambungkan talian elektrik yang belum bersambung, atau pastikan kemudahan yang kekurangan bahan dapat memperolehnya. Pemberitahuan tentang masalah berterusan akan hilang apabila puncanya selesai. Selepas mengambil tindakan, semak hasilnya pada bulan berikutnya.",
-        "epochClock": "Kiraan detik ialah baki masa sehingga giliran seterusnya bermula secara automatik. Baki masa ini hanyalah panduan, dan anda boleh menghentikannya pada bila-bila masa dengan mengkliknya. Semasa tutorial, kiraan detik dihentikan."
-      },
-      "step3": {
-        "title": "Tukar paparan untuk mencari masalah",
-        "description": "Kekurangan elektrik dan kesesakan lalu lintas sukar dilihat daripada rupa bandar sahaja. Dengan “Paparan” di kokpit, anda boleh memilih perkara untuk diperiksa seperti bangunan, jalan, lot atau daerah, mewarnakannya pada peta mengikut maklumat yang diperlukan, atau menyembunyikan perkara yang tidak diperlukan. Gunakannya apabila mencari jalan yang sesak atau bangunan bermasalah."
-      },
-      "step4": {
-        "title": "Kenali alat pembinaan bandar",
-        "grading": "Mari lihat butang di sebelah kiri skrin dari atas ke bawah. “Kerja tanah” digunakan untuk meratakan cerun yang sukar dibina atau menambak laut untuk menambah tanah yang boleh digunakan. Apabila anda mahu menambah kediaman atau tempat kerja tetapi tanah tidak mencukupi, alat ini meluaskan ruang untuk bandar berkembang.",
-        "road": "“Jalan, kereta api & infrastruktur” ialah butang untuk membina laluan bagi orang, barangan, elektrik dan air. Hubungkan kediaman dan tempat kerja dengan jalan, hubungkan tempat yang jauh dengan landasan, dan sambungkan kemudahan dengan talian elektrik dan paip air. Rangkaian ini menyokong pergerakan penduduk, urus niaga syarikat serta bekalan elektrik dan air.",
-        "land": "“Lot tanah” ialah butang untuk menyediakan tapak bangunan. Tanah sahaja tidak cukup untuk bangunan didirikan. Sama ada untuk menambah kediaman atau menerima kemudahan besar, tapak dengan keluasan yang sesuai diperlukan.",
-        "landDevelopment": "Lot yang disediakan boleh digunakan oleh kerajaan tempatan untuk membina bangunan, dan juga menjadi tempat kediaman dan syarikat swasta berkembang. Bangunan swasta didirikan mengikut permintaan dan peraturan bangunan daerah. Apabila anda mahu menambah kediaman atau pekerjaan, pastikan juga lot kosong mencukupi.",
-        "district": "“Daerah” ialah butang untuk mengurus sebahagian bandar sebagai satu kawasan. Anda boleh menetapkan hala tuju berbeza bagi setiap tempat, seperti kawasan yang tertumpu pada kediaman atau kawasan untuk mengumpulkan kilang. Setiap daerah boleh menghadkan jenis bangunan yang dibenarkan, jadi anda boleh menentukan hala tuju pembangunan yang sesuai untuk seluruh kawasan itu.",
-        "districtRules": "Dalam butiran daerah, anda boleh menentukan jenis bangunan yang dibenarkan. Gunakannya mengikut jenis bandar yang ingin anda bangunkan, contohnya supaya kilang tidak bercampur dengan kawasan kediaman. Anda juga boleh membandingkan penduduk dan keadaan hidup antara daerah untuk menentukan kawasan yang memerlukan bantuan.",
-        "construction": "“Pembinaan” ialah butang untuk merancang bangunan yang diperlukan oleh bandar. Anda boleh membina kediaman, tempat kerja, hospital, sekolah, stesen jana kuasa dan sebagainya. Gunakannya untuk menambah tempat tinggal dan pekerjaan, atau menampung kekurangan perkhidmatan seperti kesihatan, pendidikan dan elektrik.",
-        "transport": "“Pengangkutan awam” ialah butang untuk menyokong pergerakan penduduk dengan bas dan kereta api. Anda boleh menentukan laluan dan hentian, serta melaraskan tambang dan sela masa. Gunakannya untuk menghubungkan kediaman dengan tempat kerja dan sekolah, dan meringankan beban perjalanan harian.",
-        "propPlacement": "“Letak objek hiasan” ialah butang untuk meletakkan pokok, batu dan sebagainya bagi mencantikkan pemandangan bandar. Gunakannya apabila anda ingin menambah kehijauan di jalan atau menghias rupa bumi.",
-        "cityDevelopment": "“Pembangunan bandar automatik” ialah butang untuk merancang jalan dan lot sekali gus di kawasan yang luas. Warnakan kawasan yang ingin dibangunkan pada peta dan pilih corak susun atur jalan untuk menyediakan jalan dan lot sekali gus. Gunakannya apabila membuka kawasan kediaman atau pekan baharu dari awal.",
-        "constructionProjects": "“Projek pembinaan” menghimpunkan kerja yang sedang dirancang dan sedang dibina di satu tempat. Lihat kerja mana yang sedang berjalan dan di mana kos dibelanjakan untuk menentukan kerja yang perlu diteruskan.",
-        "regulation": "“Peraturan” ialah tempat menentukan peraturan untuk hidup dan bekerja di bandar. Anda boleh menetapkan had laju, waktu bekerja, penerimaan imigran, keselamatan sosial dan sebagainya. Laraskan mengikut keadaan, dengan memikirkan sama ada keselamatan, keselesaan hidup atau pertumbuhan bandar yang ingin diutamakan.",
-        "stat": "“Statistik” ialah butang untuk menyemak hasil pembangunan bandar anda. Graf menunjukkan perubahan penduduk, pendapatan, perjalanan ke tempat kerja, kepuasan penduduk, saiz ekonomi bandar, harga barangan dan sebagainya. Selepas mengubah dasar atau kemudahan, semak sama ada kehidupan bertambah baik dan apa yang masih kurang. Itulah semua butang di sebelah kiri."
-      },
-      "step5": {
-        "title": "Laksanakan rancangan dan semak hasilnya",
-        "flow": "Selepas menyemak keadaan bandar dan merancang pembinaan serta peruntukan belanjawan, majukan masa dengan “Mula” di kokpit. Kerja pembinaan berjalan, penduduk bekerja, syarikat mengeluarkan barangan, dan kewangan serta skor bandar berubah. Kesan sesuatu rancangan mungkin mengambil masa beberapa bulan untuk kelihatan.",
-        "execute": "Selepas memajukan masa, semak hasil dan pemberitahuan. Jika ada masalah, tangani dalam rancangan seterusnya, kemudian majukan masa sekali lagi. Bandar dibangunkan dengan mengulangi “rancang → majukan → semak hasil”. Anda tidak perlu menekan “Mula” di sini. Tekan “Seterusnya” untuk belajar kawalan kamera."
-      },
-      "step6": {
         "title": "Gerakkan kamera",
         "description": "Kamera boleh digerakkan seperti berikut: seret dengan butang kiri untuk mengalihkan pandangan, seret dengan butang kanan untuk memutar, W/A/S/D (atau kekunci anak panah) untuk bergerak, Q/E untuk memutar, R/F untuk menukar ketinggian, dan roda tetikus untuk zum. Cubalah sesuka hati, kemudian tekan “Seterusnya”."
       },
-      "step7": {
+      "step3": {
         "title": "Mod terbang dan mod sinematik",
         "description": "Kamera mempunyai dua mod khas. “Mod terbang” dimulakan dengan Shift+F: bergerak mengikut arah pandangan dengan W/A/S/D, lihat sekeliling dengan tetikus, dan naik atau turun dengan R/F. Tekan Esc untuk keluar. “Mod sinematik” dimulakan dengan butang di penjuru kiri atas skrin dan membolehkan anda mengelilingi bandar sambil menikmati pemandangan. Lihat sekeliling dengan tetikus; Shift menukar antara mengelilingi dan bergerak, Space untuk jeda, Backspace untuk main undur, dan Esc untuk keluar. Panel di skrin disembunyikan semasa kedua-dua mod aktif dan muncul semula apabila anda menekan Esc. Selepas mencubanya, keluar daripada kedua-dua mod dan tekan “Seterusnya”."
       },
-      "step8": {
+      "step4": {
         "title": "Lihat sempadan bandar",
         "description": "Kamera kini berada di sempadan timur bandar. Anda boleh membina di dalam kawasan segi empat tepat yang memaparkan rupa bumi secara terperinci. Kamera juga hanya bergerak di dalam sempadan ini. Tekan “$t(tutorial.nextButton)” untuk mula membina kawasan perumahan."
       },
-      "step9": {
+      "step5": {
         "title": "Biarkan bandar berkembang sendiri",
         "run": "Mula-mula, mari majukan masa. Tekan “Mula” di kokpit sekali sahaja.",
         "proposal": "Apabila lot kosong tinggal sedikit, bandar akan mencadangkan peluasan rangkaian jalan pada akhir giliran. Pada peta, garisan ialah jalan baharu dan petak ialah lot yang terhasil apabila jalan siap. Semak anggaran kos, kemudian tekan “OK” untuk meluluskan cadangan.",
         "explain": "Jalan yang diluluskan berstatus “Pembinaan dirancang”. Apabila siap, lot terhasil di sepanjang jalan, dan penduduk serta syarikat mula mendirikan bangunan. Anda tidak perlu menunggu cadangan: anda juga boleh mewarnakan kawasan dengan “Pembangunan bandar automatik” pada panel ikon untuk meluaskan bandar. Seterusnya, mari bina jalan dengan tangan anda sendiri. Tekan “Seterusnya”."
       },
-      "step10": {
+      "step6": {
         "title": "Panjangkan jalan",
         "description": "Sekarang, mari bina kawasan kediaman untuk menyambut penduduk baharu. Kediaman dan tempat kerja tidak berguna jika tidak dihubungkan oleh jalan: orang tidak dapat berulang-alik dan barangan tidak dapat sampai. Mula-mula, panjangkan jalan timur-barat pekan ini ke arah barat untuk membuka laluan ke kawasan kediaman baharu. Tekan “Jalan, kereta api & infrastruktur” pada panel ikon untuk membuka panel pembinaan.",
         "confirm": "Tanah di sepanjang jalan dibahagikan kepada lot apabila jalan itu siap dibina. Dalam “Lot tepi jalan yang dicipta apabila siap” pada panel pembinaan, anda boleh memilih saiz setiap lot bagi sisi kiri dan kanan jalan. Tentukan mengikut jenis bangunan yang ingin anda terima: lot kecil sesuai untuk kediaman, manakala lot besar sesuai untuk kilang dan ladang. Jalan ini untuk kawasan kediaman, jadi biarkan seperti sedia ada. Tekan “Sahkan” pada panel pembinaan untuk menyimpan, kemudian tekan butang “Seterusnya”."
       },
-      "step11": {
+      "step7": {
         "title": "Siapkan jalan",
         "description": "Jalan itu masih “Pembinaan dirancang”. Jalan yang baru dirancang belum boleh digunakan; orang dan kereta hanya boleh melaluinya selepas kerja pembinaan selesai. Tekan “Mula” di kokpit 2-3 kali untuk memajukan masa dan tunggu sehingga siap. Kos pembinaan dikenakan setiap bulan selagi kerja sedang berjalan.",
         "description_week": "Jalan itu masih “Pembinaan dirancang”. Jalan yang baru dirancang belum boleh digunakan; orang dan kereta hanya boleh melaluinya selepas kerja pembinaan selesai. Tekan “Mula” di kokpit 2-3 kali untuk memajukan masa dan tunggu sehingga siap. Kos pembinaan dikenakan setiap minggu selagi kerja sedang berjalan."
       },
-      "step12": {
+      "step8": {
         "title": "Lot telah dicipta",
         "description": "Jalan telah siap, dan lot telah dicipta di sepanjangnya. Bangunan hanya boleh didirikan di atas lot, dan lot yang menghadap jalan membolehkan orang dan barangan keluar masuk. Untuk menambah lot di sepanjang jalan sedia ada, gunakan “Lot tanah” pada panel ikon."
       },
-      "step13": {
+      "step9": {
         "title": "Cipta daerah",
         "description": "Sebelum membina, tentukan dahulu hala tuju jalan ini. Tanpa hala tuju, kilang mungkin didirikan betul-betul di sebelah rumah. Hala tuju setiap tempat ditentukan mengikut unit “Daerah”. Daerah ditetapkan mengikut jalan, dan lot termasuk dalam daerah jalan yang dihadapinya. Tekan “Daerah” pada panel ikon untuk membuka tetingkap suntingan daerah; anda akan dapati seluruh pekan kini ialah satu daerah sahaja.",
         "create": "Gunakan kaedah pemilihan “Mengikut sisi jalan”. Tukar alat kepada “Cipta daerah baharu”, kemudian tahan kekunci Ctrl dan seret di sepanjang jalan yang anda panjangkan tadi. Kedua-dua sisi jalan yang diwarnakan, bersama lot yang menghadapnya, akan menjadi daerah baharu."
       },
-      "step14": {
+      "step10": {
         "title": "Daerah telah dipisahkan",
         "description": "Jalan baharu telah dipisahkan daripada pusat pekan sebagai daerah tersendiri. Anda boleh menyemak penduduk dan harga mengikut daerah serta menentukan bangunan yang boleh dibina di situ, jadi setiap kawasan boleh dibangunkan mengikut kesesuaiannya. Selepas menyemaknya, tutup tetingkap suntingan daerah."
       },
-      "step15": {
+      "step11": {
         "title": "Buka butiran daerah",
         "description": "Mari tetapkan daerah baharu ini sebagai kawasan kediaman. Paparkan daerah dengan ikon di bahagian kiri bawah skrin, kemudian klik label daerah yang baru anda cipta untuk membuka butirannya."
       },
-      "step16": {
+      "step12": {
         "title": "Jadikan kawasan kediaman",
         "description": "Peraturan bangunan di bahagian bawah panel menentukan bangunan yang boleh dibina di atas lot dalam daerah ini. Kita mahu kawasan ini menjadi tempat tinggal yang tenang, jadi klik semua bangunan selain “Pangsapuri” dan “Rumah sesebuah” untuk menyahaktifkannya."
       },
-      "step17": {
+      "step13": {
         "title": "Semak lot",
         "description": "Peraturan yang ditetapkan untuk daerah dikenakan pada semua lot dalam daerah itu. Klik lot yang bertanda kuning untuk membuka butirannya."
       },
-      "step18": {
+      "step14": {
         "title": "Peraturan telah dikenakan",
         "description": "Di bahagian bawah panel lot, anda dapat melihat peraturan daerah yang hanya membenarkan “Pangsapuri” dan “Rumah sesebuah”. Kini hanya kediaman boleh dibina di lot sepanjang jalan ini. Anda tidak perlu menetapkan lot satu per satu; apabila hala tuju daerah ditentukan, seluruh jalan akan mengikutinya."
       },
-      "step19": {
+      "step15": {
         "title": "Bina kediaman",
         "description": "Kini tiba masanya menyediakan tempat tinggal. Biasanya, kediaman dibina secara automatik oleh pihak swasta apabila ada orang yang ingin tinggal di sini, tetapi perumahan awam yang dibina oleh kerajaan tempatan dapat menampung kekurangan tempat tinggal dengan segera. Mari bina pangsapuri awam di sini. Tekan “Pembinaan” pada panel ikon.",
         "select": "Pilih “Pangsapuri” dalam kategori “Kediaman”, klik mana-mana lot dalam daerah baharu sebagai tapak pembinaan, kemudian tekan “Sahkan”."
       },
-      "step20": {
+      "step16": {
         "title": "Siapkan kediaman",
         "description": "Sama seperti jalan, bangunan yang baru dirancang belum boleh didiami. Pangsapuri mengambil masa lebih setengah tahun untuk siap. Tekan “Mula” untuk memajukan masa dan tunggu sehingga siap."
       },
-      "step21": {
+      "step17": {
         "title": "Semak bekalan elektrik",
         "description": "Tempat tinggal sahaja tidak mencukupi jika elektrik dan air tidak sampai. Pekan ini belum mempunyai stesen jana kuasa mahupun bekalan air. Klik pangsapuri bertanda kuning, tempat penduduk pekan tinggal, untuk membuka butirannya. Pilih salah satu penyewa dalam tab “Maklumat bangunan”, kemudian buka tab “Permintaan, penawaran dan dagangan”; anda akan dapati jumlah elektrik yang diperoleh ialah 0."
       },
-      "step22": {
+      "step18": {
         "title": "Bina stesen jana kuasa solar",
         "description": "Untuk membekalkan elektrik, anda memerlukan stesen jana kuasa untuk menjananya terlebih dahulu. Bina “Stesen jana kuasa solar” di lot bertanda kuning. Biasanya pembinaan mengambil masa, tetapi kerana ini tutorial, tempoh pembinaan dilangkau."
       },
-      "step23": {
+      "step19": {
         "title": "Bina pencawang elektrik",
         "description": "Elektrik voltan tinggi dari stesen jana kuasa tidak boleh digunakan terus oleh isi rumah. Pencawang elektrik menukarnya kepada elektrik yang boleh digunakan di rumah dan mengagihkannya kepada bangunan sekitar yang dihubungkan oleh jalan. Bina “Pencawang elektrik” di lot bertanda kuning berhampiran pangsapuri."
       },
-      "step24": {
+      "step20": {
         "title": "Sambungkan dengan talian elektrik",
         "description": "Walaupun stesen jana kuasa dan pencawang elektrik berjauhan, keduanya boleh disambungkan jika ada laluan untuk elektrik. Buka “Jalan, kereta api & infrastruktur” pada panel ikon, pilih “Talian elektrik” di bawah “Elektrik”, dan tarik talian dari titik sambungan stesen jana kuasa solar ke titik sambungan pencawang elektrik. Garisan lurus antara kedua-dua titik sambungan sudah memadai."
       },
-      "step25": {
+      "step21": {
         "title": "Sahkan bekalan elektrik",
         "description": "Selepas disambungkan, pastikan elektrik benar-benar mengalir. Tekan “Mula” untuk memajukan masa, klik pencawang elektrik untuk membuka butirannya, dan dalam tab “Permintaan, penawaran dan dagangan”, pastikan jumlah elektrik voltan tinggi yang diterima bukan 0. Stesen jana kuasa mungkin mengambil masa beberapa bulan untuk mula beroperasi dan elektrik untuk sampai."
       },
-      "step26": {
+      "step22": {
         "title": "Elektrik sampai ke rumah",
         "description": "Dari butiran pangsapuri, buka tab “Permintaan, penawaran dan dagangan” bagi seorang penyewa seperti yang anda lakukan tadi, dan pastikan jumlah elektrik yang diperoleh bukan 0 lagi. Mungkin perlu sebulan dua lagi sebelum elektrik sampai ke isi rumah. Elektrik dijana di stesen jana kuasa, disalurkan melalui talian elektrik dan diagihkan oleh pencawang elektrik. Hanya apabila ketiga-tiganya bersambung barulah elektrik sampai ke rumah."
       },
-      "step27": {
+      "step23": {
         "title": "Cari sumber air",
         "description": "Seterusnya ialah bekalan air. Air paip diperoleh dengan mengepam air bawah tanah dan menyalurkannya ke pekan. Mula-mula, cari tempat air boleh dipam. Tekan “Paparan” di kokpit untuk membuka panel paparan.",
         "show": "Pilih “Sumber asli” daripada tab menegak dan tukar kepada “Papar”. Sumber air ditunjukkan dengan warna biru muda pada peta. Klik sumber air bertanda kuning untuk membuka butirannya."
       },
-      "step28": {
+      "step24": {
         "title": "Bina pam air bawah tanah",
         "description": "Pam air bawah tanah ialah kemudahan yang mengepam air dari bawah tanah, jadi ia mesti dibina di tempat yang mempunyai sumber air. Ia juga memerlukan elektrik dan pekerja untuk beroperasi; itulah sebabnya elektrik disambungkan dahulu. Bina “Pam air bawah tanah” di lot bertanda kuning di atas sumber air. Kerana ini tutorial, tempoh pembinaan dilangkau."
       },
-      "step29": {
+      "step25": {
         "title": "Bina stesen pam air",
         "description": "Air yang dipam tidak boleh diagihkan terus kepada isi rumah. Sama seperti pencawang elektrik mengagihkan elektrik, stesen pam air menyalurkan air kepada bangunan sekitar yang dihubungkan oleh jalan. Bina “Stesen pam air” di lot bertanda kuning berhampiran pangsapuri."
       },
-      "step30": {
+      "step26": {
         "title": "Sambungkan dengan paip penyalur air",
         "description": "Anda memerlukan paip untuk membawa air dari pam air bawah tanah ke stesen pam air. Buka “Jalan, kereta api & infrastruktur” pada panel ikon, pilih “Paip penyalur air” di bawah “Bekalan air”, dan pasang paip dari titik sambungan pam air bawah tanah ke titik sambungan stesen pam air. Supaya tidak bertembung dengan jalan dan talian elektrik, pasang paip dengan melencong jauh ke sebelah timur."
       },
-      "step31": {
+      "step27": {
         "title": "Sahkan bekalan air",
         "description": "Tekan “Mula” untuk memajukan masa, klik stesen pam air untuk membuka butirannya, dan dalam tab “Permintaan, penawaran dan dagangan”, pastikan jumlah air tekanan tinggi yang diterima bukan 0. Mungkin perlu beberapa bulan sebelum pekerja berkumpul di pam air bawah tanah dan air sampai."
       },
-      "step32": {
+      "step28": {
         "title": "Asas pembinaan bandar sudah sedia",
         "description": "Air telah sampai ke stesen pam air, jadi rumah di sekitarnya kini boleh menggunakan air paip. Bina jalan, sediakan lot, tentukan hala tuju daerah, bina kediaman, dan salurkan elektrik serta air. Itulah aliran asas pembinaan bandar. Tekan “Seterusnya” untuk menamatkan tutorial kawalan asas."
       }
+    },
+    "hudGuide": {
+      "tools": "Kokpit di bahagian bawah skrin ialah tempat untuk menyemak keadaan bandar dan memikirkan langkah seterusnya. “Paparan” menggunakan warna untuk membantu mencari kekurangan dan kawasan bermasalah. “Peta” menunjukkan kedudukan tempat di seluruh bandar, jadi anda mudah mencari tempat yang diperlukan walaupun bandar semakin luas.",
+      "tracking": "“Senarai warga kota” ialah butang untuk mencari penduduk mengikut nama dan sebagainya, serta melihat semula kehidupan dan perjalanan ke tempat kerja penduduk yang menarik perhatian anda. Jika anda menambah seseorang ke dalam jejakan dari butiran warga kota, maklumatnya boleh dibuka dari sini. Gunakannya apabila anda ingin mengenali kehidupan setiap individu yang tidak terlihat daripada angka seluruh bandar.",
+      "bulldozer": "“Jentolak” digunakan untuk membuang lot kosong atau membatalkan bangunan dan jalan yang masih dirancang. Tekan butang, kemudian klik sasaran dalam paparan 3D; apabila selesai, tekan butang sekali lagi untuk keluar. Untuk merobohkan bangunan atau jalan yang sudah siap, buka butirannya dan pilih robohkan.",
+      "services": "Meter kilat, titisan air dan kapal ialah petunjuk baki kapasiti elektrik, bekalan air dan import-eksport. Semakin penuh meter, semakin banyak permintaan atau jumlah dikendalikan dan semakin sedikit baki kapasitinya. Tekan meter untuk menyemak kemudahan awam dan pusat import-eksport. Sebelum membesarkan bandar, pastikan sama ada kemudahan perlu ditambah.",
+      "score": "“Skor” menunjukkan secara keseluruhan sejauh mana penduduk berpuas hati dengan kehidupan di bandar ini. Semakin tinggi, semakin selesa bandar untuk didiami. Menyediakan tempat tinggal, pekerjaan, rawatan kesihatan dan persekitaran hidup yang baik akan meningkatkannya. Jika skor menurun, cari masalah yang dihadapi penduduk.",
+      "budget": "“Belanjawan” menunjukkan anggaran perbelanjaan bulan depan berbanding pendapatan bulan lepas. Jika jarum meter condong ke kanan, perbelanjaan melebihi pendapatan. Sebaliknya, jika condong ke kiri, ada lebihan wang. Semaklah sebelum memajukan masa.",
+      "budget_week": "“Belanjawan” menunjukkan anggaran perbelanjaan minggu depan berbanding pendapatan minggu lepas. Jika jarum meter condong ke kanan, perbelanjaan melebihi pendapatan. Sebaliknya, jika condong ke kiri, ada lebihan wang. Semaklah sebelum memajukan masa.",
+      "budgetChanges": "Menambah kerja pembinaan jalan dan kemudahan, atau meningkatkan operasi kemudahan dan kelajuan pembinaan, akan menambah wang yang diperlukan dan menaikkan meter belanjawan. Menurunkan operasi atau kelajuan pembinaan boleh mengurangkan anggaran perbelanjaan. Apabila hasil cukai bertambah, meter akan turun walaupun perbelanjaannya sama.",
+      "budgetPlanning": "Jika meter rendah, ada wang yang boleh digunakan untuk bandar. Fikirkan pelaburan dalam perkhidmatan yang kurang atau kemudahan yang akan diperlukan kelak.",
+      "date": "Tarikh menunjukkan sejauh mana masa bandar telah berjalan. Gunakannya sebagai panduan untuk menyemak kemajuan pembinaan dan perubahan bandar mengikut musim. Tarikh tidak bergerak semasa anda merancang, dan dikemas kini apabila masa dimajukan dengan “Mula”.",
+      "climate": "Panel suhu, hujan, cahaya matahari dan kelajuan angin menunjukkan purata iklim bulan ini. Keadaan ini mempengaruhi kecekapan pengeluaran pertanian, tenaga angin dan tenaga solar. Jika hasil tanaman atau penjanaan elektrik rendah, semak juga iklimnya.",
+      "climate_week": "Panel suhu, hujan, cahaya matahari dan kelajuan angin menunjukkan purata iklim minggu ini. Keadaan ini mempengaruhi kecekapan pengeluaran pertanian, tenaga angin dan tenaga solar. Jika hasil tanaman atau penjanaan elektrik rendah, semak juga iklimnya.",
+      "climateEffects": "Cahaya matahari yang lemah mengurangkan keluaran tenaga solar, dan angin yang lemah mengurangkan keluaran tenaga angin. Suhu dan jumlah hujan juga mempengaruhi pertanian. Tekan panel iklim untuk melihat kesan keadaan bulan ini terhadap kecekapan pengeluaran setiap kemudahan. Rancang kemudahan dengan mengambil kira perubahan bekalan mengikut musim.",
+      "climateEffects_week": "Cahaya matahari yang lemah mengurangkan keluaran tenaga solar, dan angin yang lemah mengurangkan keluaran tenaga angin. Suhu dan jumlah hujan juga mempengaruhi pertanian. Tekan panel iklim untuk melihat kesan keadaan minggu ini terhadap kecekapan pengeluaran setiap kemudahan. Rancang kemudahan dengan mengambil kira perubahan bekalan mengikut musim.",
+      "notifications": "Nombor pada “Pemberitahuan” ialah bilangan amaran dan peringatan yang patut disemak sekarang. Nombor merah dan butang yang berkelip menandakan fungsi bandar terganggu dan masalah itu perlu ditangani segera. Nombor kuning ialah peringatan, contohnya persediaan untuk pertumbuhan atau masalah yang mengambil masa untuk diperbaiki. Mula-mula, tekan butang itu untuk membaca kandungannya.",
+      "notificationActions": "Jika pemberitahuan menyebut kemudahan atau daerah tertentu, klik barisnya untuk melihat butirannya. Tangani mengikut puncanya: sambungkan talian elektrik yang belum bersambung, atau pastikan kemudahan yang kekurangan bahan dapat memperolehnya. Pemberitahuan tentang masalah berterusan akan hilang apabila puncanya selesai. Selepas mengambil tindakan, semak hasilnya pada bulan berikutnya.",
+      "epochClock": "Kiraan detik ialah baki masa sehingga giliran seterusnya bermula secara automatik. Baki masa ini hanyalah panduan, dan anda boleh menghentikannya pada bila-bila masa dengan mengkliknya. Semasa penerangan ini, kiraan detik dihentikan.",
+      "display": "Kekurangan elektrik dan kesesakan lalu lintas sukar dilihat daripada rupa bandar sahaja. Dengan “Paparan” di kokpit, anda boleh memilih perkara untuk diperiksa seperti bangunan, jalan, lot atau daerah, mewarnakannya pada peta mengikut maklumat yang diperlukan, atau menyembunyikan perkara yang tidak diperlukan. Gunakannya apabila mencari jalan yang sesak atau bangunan bermasalah.",
+      "grading": "Mari lihat butang di sebelah kiri skrin dari atas ke bawah. “Kerja tanah” digunakan untuk meratakan cerun yang sukar dibina atau menambak laut untuk menambah tanah yang boleh digunakan. Apabila anda mahu menambah kediaman atau tempat kerja tetapi tanah tidak mencukupi, alat ini meluaskan ruang untuk bandar berkembang.",
+      "road": "“Jalan, kereta api & infrastruktur” ialah butang untuk membina laluan bagi orang, barangan, elektrik dan air. Hubungkan kediaman dan tempat kerja dengan jalan, hubungkan tempat yang jauh dengan landasan, dan sambungkan kemudahan dengan talian elektrik dan paip air. Rangkaian ini menyokong pergerakan penduduk, urus niaga syarikat serta bekalan elektrik dan air.",
+      "land": "“Lot tanah” ialah butang untuk menyediakan tapak bangunan. Tanah sahaja tidak cukup untuk bangunan didirikan. Sama ada untuk menambah kediaman atau menerima kemudahan besar, tapak dengan keluasan yang sesuai diperlukan.",
+      "landDevelopment": "Lot yang disediakan boleh digunakan oleh kerajaan tempatan untuk membina bangunan, dan juga menjadi tempat kediaman dan syarikat swasta berkembang. Bangunan swasta didirikan mengikut permintaan dan peraturan bangunan daerah. Apabila anda mahu menambah kediaman atau pekerjaan, pastikan juga lot kosong mencukupi.",
+      "district": "“Daerah” ialah butang untuk mengurus sebahagian bandar sebagai satu kawasan. Anda boleh menetapkan hala tuju berbeza bagi setiap tempat, seperti kawasan yang tertumpu pada kediaman atau kawasan untuk mengumpulkan kilang. Setiap daerah boleh menghadkan jenis bangunan yang dibenarkan, jadi anda boleh menentukan hala tuju pembangunan yang sesuai untuk seluruh kawasan itu.",
+      "districtRules": "Dalam butiran daerah, anda boleh menentukan jenis bangunan yang dibenarkan. Gunakannya mengikut jenis bandar yang ingin anda bangunkan, contohnya supaya kilang tidak bercampur dengan kawasan kediaman. Anda juga boleh membandingkan penduduk dan keadaan hidup antara daerah untuk menentukan kawasan yang memerlukan bantuan.",
+      "construction": "“Pembinaan” ialah butang untuk merancang bangunan yang diperlukan oleh bandar. Anda boleh membina kediaman, tempat kerja, hospital, sekolah, stesen jana kuasa dan sebagainya. Gunakannya untuk menambah tempat tinggal dan pekerjaan, atau menampung kekurangan perkhidmatan seperti kesihatan, pendidikan dan elektrik.",
+      "transport": "“Pengangkutan awam” ialah butang untuk menyokong pergerakan penduduk dengan bas dan kereta api. Anda boleh menentukan laluan dan hentian, serta melaraskan tambang dan sela masa. Gunakannya untuk menghubungkan kediaman dengan tempat kerja dan sekolah, dan meringankan beban perjalanan harian.",
+      "propPlacement": "“Letak objek hiasan” ialah butang untuk meletakkan pokok, batu dan sebagainya bagi mencantikkan pemandangan bandar. Gunakannya apabila anda ingin menambah kehijauan di jalan atau menghias rupa bumi.",
+      "cityDevelopment": "“Pembangunan bandar automatik” ialah butang untuk merancang jalan dan lot sekali gus di kawasan yang luas. Warnakan kawasan yang ingin dibangunkan pada peta dan pilih corak susun atur jalan untuk menyediakan jalan dan lot sekali gus. Gunakannya apabila membuka kawasan kediaman atau pekan baharu dari awal.",
+      "constructionProjects": "“Projek pembinaan” menghimpunkan kerja yang sedang dirancang dan sedang dibina di satu tempat. Lihat kerja mana yang sedang berjalan dan di mana kos dibelanjakan untuk menentukan kerja yang perlu diteruskan.",
+      "regulation": "“Peraturan” ialah tempat menentukan peraturan untuk hidup dan bekerja di bandar. Anda boleh menetapkan had laju, waktu bekerja, penerimaan imigran, keselamatan sosial dan sebagainya. Laraskan mengikut keadaan, dengan memikirkan sama ada keselamatan, keselesaan hidup atau pertumbuhan bandar yang ingin diutamakan.",
+      "stat": "“Statistik” ialah butang untuk menyemak hasil pembangunan bandar anda. Graf menunjukkan perubahan penduduk, pendapatan, perjalanan ke tempat kerja, kepuasan penduduk, saiz ekonomi bandar, harga barangan dan sebagainya. Selepas mengubah dasar atau kemudahan, semak sama ada kehidupan bertambah baik dan apa yang masih kurang. Itulah semua butang di sebelah kiri.",
+      "flow": "Selepas menyemak keadaan bandar dan merancang pembinaan serta peruntukan belanjawan, majukan masa dengan “Mula” di kokpit. Kerja pembinaan berjalan, penduduk bekerja, syarikat mengeluarkan barangan, dan kewangan serta skor bandar berubah. Kesan sesuatu rancangan mungkin mengambil masa beberapa bulan untuk kelihatan.",
+      "execute": "Selepas memajukan masa, semak hasil dan pemberitahuan. Jika ada masalah, tangani dalam rancangan seterusnya, kemudian majukan masa sekali lagi. Bandar dibangunkan dengan mengulangi “rancang → majukan → semak hasil”."
     },
     "scenario4": {
       "title": "Bina kereta api",

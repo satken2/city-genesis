@@ -3,7 +3,7 @@
     "startButton": "Commencer",
     "controls": {
       "title": "Commandes de base",
-      "description": "Apprenez quelle ville viser en tant que maire et comment planifier avant de faire avancer le temps. Après avoir vu ce que signifient les informations à l’écran, ce que permet chaque bouton et comment déplacer la caméra, vous prolongerez une route pour créer un nouveau quartier résidentiel et y apporterez logements, électricité et eau.",
+      "description": "Apprenez quelle ville viser en tant que maire et comment planifier avant de faire avancer le temps. Après avoir vu comment déplacer la caméra, vous prolongerez une route pour créer un nouveau quartier résidentiel et y apporterez logements, électricité et eau.",
       "step1": {
         "title": "Commencez à bâtir en tant que maire",
         "role": "Dans City Genesis, vous développez une ville en tant que maire. Vous planifiez routes et équipements, décidez de l’usage des terrains, fixez les impôts et attribuez les budgets des services publics. Votre rôle est de créer un environnement favorable aux habitants et aux entreprises. Appuyez sur « Suivant ».",
@@ -12,165 +12,155 @@
         "epoch_week": "Le temps avance d’une semaine à la fois. Préparez d’abord budgets et projets, puis appuyez sur « Démarrer ». Les travaux et les activités des habitants et des entreprises avancent ; examinez les résultats avant de planifier à nouveau. La date reste fixe jusqu’au démarrage : prenez le temps de réfléchir."
       },
       "step2": {
-        "title": "Comprendre la ville depuis le cockpit",
-        "tools": "Le cockpit, en bas de l’écran, vous aide à examiner la ville et à choisir vos prochaines actions. « Affichage » utilise des couleurs pour repérer les pénuries et les problèmes. « Carte » montre la position des lieux et vous aide à vous orienter lorsque la ville grandit.",
-        "tracking": "« Liste des citoyens » permet de rechercher des habitants par leur nom et conserve ceux que vous souhaitez revoir. Ajoutez une personne depuis ses détails, puis utilisez ce bouton pour retrouver ses informations et ses trajets. Vous suivez ainsi la vie de chacun, que les chiffres de la ville ne montrent pas.",
-        "bulldozer": "« Bulldozer » supprime les parcelles vides et annule les bâtiments et routes en projet. Appuyez sur le bouton, puis sur une cible dans la vue 3D ; appuyez encore pour quitter le mode. Pour retirer un bâtiment ou une route achevés, ouvrez leurs détails et choisissez la démolition.",
-        "services": "Les jauges de l’éclair, de la goutte et du navire indiquent la marge disponible pour l’électricité, l’eau et la capacité d’import-export. Plus elles se remplissent, plus la demande ou le volume d’échanges approche de la capacité. Cliquez dessus pour examiner les équipements publics et les plateformes d’import-export, et vérifier s’il faut ajouter des installations avant d’agrandir la ville.",
-        "score": "Le « Score » résume la satisfaction des habitants envers la vie dans votre ville. Plus il est élevé, mieux c’est. Logements, emplois, soins et cadre de vie agréable contribuent à l’améliorer. S’il baisse, cherchez les difficultés des habitants.",
-        "budget": "Le « Budget » indique les dépenses prévues le mois prochain par rapport aux revenus du mois dernier. Quand la jauge penche vers la droite, les dépenses dépassent les revenus ; à l’inverse, quand elle penche vers la gauche, il reste de l’argent. Vérifiez-le avant de faire avancer le temps.",
-        "budget_week": "Le « Budget » indique les dépenses prévues la semaine prochaine par rapport aux revenus de la semaine dernière. Quand la jauge penche vers la droite, les dépenses dépassent les revenus ; à l’inverse, quand elle penche vers la gauche, il reste de l’argent. Vérifiez-le avant de faire avancer le temps.",
-        "budgetChanges": "Davantage de travaux, une activité accrue des équipements ou des travaux plus rapides augmentent les besoins et la jauge. Réduire l’activité ou ralentir les travaux peut diminuer les coûts prévus. Quand les recettes fiscales augmentent, la jauge baisse même si les dépenses restent les mêmes.",
-        "budgetPlanning": "Une jauge basse signifie que vous avez de l’argent disponible pour la ville. Envisagez d’investir dans les services manquants ou les équipements bientôt nécessaires.",
-        "date": "La date indique jusqu’où le temps de la ville a avancé. Elle aide à suivre les travaux et les changements de saison. Elle reste fixe pendant la planification et change lorsque vous faites avancer le temps avec « Démarrer ».",
-        "climate": "Le panneau de température, pluie, ensoleillement et vent indique le climat moyen du mois. Ces conditions influencent l’agriculture et les productions éolienne et solaire. Si les récoltes ou la production électrique sont faibles, vérifiez aussi le climat.",
-        "climate_week": "Le panneau de température, pluie, ensoleillement et vent indique le climat moyen de la semaine. Ces conditions influencent l’agriculture et les productions éolienne et solaire. Si les récoltes ou la production électrique sont faibles, vérifiez aussi le climat.",
-        "climateEffects": "Un faible ensoleillement réduit la production solaire ; un vent faible réduit la production éolienne. Température et pluie influencent aussi l’agriculture. Cliquez sur le panneau climatique pour voir l’effet du mois sur l’efficacité de chaque équipement. Préparez l’offre en tenant compte des saisons.",
-        "climateEffects_week": "Un faible ensoleillement réduit la production solaire ; un vent faible réduit la production éolienne. Température et pluie influencent aussi l’agriculture. Cliquez sur le panneau climatique pour voir l’effet de la semaine sur l’efficacité de chaque équipement. Préparez l’offre en tenant compte des saisons.",
-        "notifications": "Le nombre sur « Notifications » compte les avertissements et les points de vigilance à examiner. Un nombre rouge et un clignotement signalent une perturbation des fonctions de la ville à traiter rapidement. Les nombres jaunes signalent des points de vigilance, comme la préparation à la croissance ou des problèmes longs à améliorer. Cliquez pour les lire.",
-        "notificationActions": "Lorsqu’un avis identifie un équipement ou un quartier, cliquez sur sa ligne pour l’examiner. Agissez sur la cause : raccordez les lignes électriques manquantes ou assurez les approvisionnements en matériaux. Les avis de problèmes persistants disparaissent lorsque leur cause est résolue. Vérifiez ensuite les résultats du mois suivant.",
-        "epochClock": "Le compte à rebours indique le temps restant avant que le prochain tour ne commence automatiquement. Ce temps restant est simplement un repère, et vous pouvez arrêter le compte à rebours à tout moment en cliquant dessus. Pendant le tutoriel, le compte à rebours est arrêté."
-      },
-      "step3": {
-        "title": "Changer l’affichage pour repérer les problèmes",
-        "description": "Les pénuries d’électricité et les embouteillages sont parfois difficiles à voir dans le paysage. Avec « Affichage » dans le cockpit, vous pouvez choisir ce que vous examinez — bâtiments, routes, parcelles ou quartiers — les colorer sur la carte selon l’information souhaitée ou masquer les éléments inutiles. Utilisez-le pour repérer les routes encombrées ou les bâtiments en difficulté."
-      },
-      "step4": {
-        "title": "Découvrir les outils de construction",
-        "grading": "Parcourons les boutons de gauche de haut en bas. « Terrassement » aplanit les pentes ou gagne du terrain sur la mer. Il offre de la place au développement lorsque logements et emplois manquent d’espace utilisable.",
-        "road": "« Routes, voies ferrées et infrastructures » crée les trajets des personnes, marchandises, de l’électricité et de l’eau. Les routes relient logements et lieux de travail, les voies ferrées relient des lieux éloignés, et les lignes électriques et canalisations relient les équipements entre eux. Ces réseaux soutiennent les déplacements, le commerce et l’approvisionnement.",
-        "land": "« Parcelles » prépare les terrains destinés aux bâtiments. Un terrain vide ne suffit pas : il faut une parcelle. Les logements supplémentaires comme les grands équipements ont besoin d’un terrain assez vaste.",
-        "landDevelopment": "Les parcelles accueillent les constructions municipales ainsi que les logements et entreprises privés. Les bâtiments privés se développent selon la demande et les règles du quartier. Pour augmenter logements ou emplois, vérifiez qu’il reste assez de parcelles libres.",
-        "district": "« Quartiers » permet de gérer des parties de la ville selon leurs priorités, comme un secteur résidentiel ou industriel. Chaque quartier peut limiter les types de bâtiments autorisés et donner une orientation adaptée au développement de toute la zone.",
-        "districtRules": "Les détails du quartier permettent de choisir les types de bâtiments autorisés. Utilisez-les selon le type de ville que vous voulez faire grandir, par exemple pour éviter les usines dans un secteur résidentiel. Comparez aussi la population et les conditions de vie entre quartiers pour décider où apporter du soutien.",
-        "construction": "« Construction » planifie les bâtiments nécessaires à la ville. Vous pouvez construire logements, lieux de travail, hôpitaux, écoles et centrales. Elle permet de développer logements et emplois ou de répondre aux besoins en soins, éducation, électricité et autres services.",
-        "transport": "« Transports publics » aide les habitants à se déplacer en bus ou en train. Vous pouvez définir lignes et arrêts et ajuster tarifs et intervalles. Relier logements, emplois et écoles allège la charge des trajets quotidiens.",
-        "propPlacement": "« Placement de décors » ajoute arbres, rochers et autres éléments du paysage. Il permet de verdir les rues ou de décorer le terrain.",
-        "cityDevelopment": "« Développement urbain automatique » planifie d’un coup les routes et les parcelles sur une vaste zone. Peignez sur la carte la zone à aménager et choisissez un tracé pour préparer routes et parcelles en une seule fois. Utilisez-le pour ouvrir de zéro un nouveau quartier résidentiel ou un centre-ville.",
-        "constructionProjects": "« Projets de construction » rassemble les travaux prévus et en cours. Examinez l’avancement et les coûts pour décider quels travaux poursuivre.",
-        "regulation": "« Réglementations » fixe les règles de vie et de travail : vitesse, horaires de travail, immigration ou protection sociale. Ajustez-les selon vos priorités de sécurité, de temps libre et de croissance.",
-        "stat": "« Statistiques » aide à évaluer vos décisions. Les graphiques montrent population, revenus, trajets, satisfaction, taille de l’économie et prix. Après avoir changé politiques ou équipements, vérifiez si la vie s’améliore et ce qui manque encore. Voilà les boutons de gauche."
-      },
-      "step5": {
-        "title": "Exécuter les projets et examiner les résultats",
-        "flow": "Après avoir examiné la ville et préparé travaux et budgets, utilisez « Démarrer » pour faire avancer le temps. Les travaux progressent, les habitants travaillent, les entreprises produisent et finances et score évoluent. Certains projets prennent plusieurs mois pour porter leurs fruits.",
-        "execute": "Une fois le temps avancé, consultez résultats et notifications. Traitez les difficultés dans vos prochains projets, puis avancez encore. Développez la ville en répétant « planifier, avancer, vérifier ». Ici, inutile d’appuyer sur « Démarrer ». Appuyez sur « Suivant » pour apprendre les commandes de caméra."
-      },
-      "step6": {
         "title": "Déplacer la caméra",
         "description": "Voici comment déplacer la caméra : faites glisser avec le bouton gauche pour déplacer la vue, avec le bouton droit pour la faire pivoter, utilisez W/A/S/D (ou les flèches) pour avancer, Q/E pour pivoter, R/F pour changer la hauteur et la molette de la souris pour zoomer. Essayez de déplacer la caméra, puis appuyez sur « Suivant »."
       },
-      "step7": {
+      "step3": {
         "title": "Mode vol et mode cinéma",
         "description": "La caméra dispose de deux modes spéciaux. Le « mode vol » s'active avec Maj+F : avancez dans la direction de votre regard avec W/A/S/D, regardez autour de vous avec la souris et montez ou descendez avec R/F. Appuyez sur Échap pour en sortir. Le « mode cinéma » se lance depuis le bouton en haut à gauche de l'écran et permet de tourner autour de la ville. Regardez autour de vous avec la souris ; Maj alterne entre orbite et déplacement, Espace met en pause, Retour arrière inverse et Échap quitte. Les panneaux de l'écran sont masqués pendant ces deux modes et réapparaissent quand vous appuyez sur Échap. Une fois les essais terminés, quittez les deux modes et appuyez sur « Suivant »."
       },
-      "step8": {
+      "step4": {
         "title": "Voir les limites de la ville",
         "description": "La caméra se trouve à la limite est de la ville. Le rectangle où le terrain apparaît en détail délimite la zone constructible. La caméra reste elle aussi dans ce périmètre. Appuyez sur « $t(tutorial.nextButton) » pour commencer à aménager un quartier."
       },
-      "step9": {
+      "step5": {
         "title": "Laisser la ville s’étendre toute seule",
         "run": "Commençons par faire avancer le temps. Appuyez une seule fois sur « Démarrer » dans le cockpit.",
         "proposal": "Quand les parcelles libres se font rares, la ville propose d’étendre le réseau routier à la fin d’un tour. Sur la carte, les lignes sont les nouvelles routes et les carrés sont les parcelles créées à l’achèvement des routes. Vérifiez le coût estimé, puis appuyez sur « OK » pour approuver la proposition.",
         "explain": "Les routes approuvées passent au statut « Construction planifiée ». Une fois achevées, des parcelles apparaissent le long de leur tracé, et les habitants et les entreprises commencent à y construire. Inutile d’attendre une proposition : vous pouvez aussi peindre une zone avec « Développement urbain automatique » dans le panneau d’icônes pour étendre la ville. Maintenant, construisons une route de vos propres mains. Appuyez sur « Suivant »."
       },
-      "step10": {
+      "step6": {
         "title": "Prolongeons la route",
         "description": "Créons maintenant un quartier résidentiel pour accueillir de nouveaux habitants. Logements et lieux de travail ne servent à rien sans routes pour les relier : les gens ne peuvent pas circuler et les marchandises n’arrivent pas. Prolongez d’abord vers l’ouest la rue est-ouest de la ville pour ouvrir l’accès au nouveau quartier. Appuyez sur « Routes, voies ferrées et infrastructures » dans le panneau d’icônes pour ouvrir le panneau de construction.",
         "confirm": "Le terrain le long d’une route est découpé en parcelles quand la route est achevée. Dans « Parcelles en bordure créées à l'achèvement » du panneau de construction, vous choisissez la taille de chaque parcelle pour les côtés gauche et droit. Décidez selon les bâtiments que vous voulez accueillir : de petites parcelles pour l’habitat, de grandes pour les usines et les fermes. Cette route desservira un quartier résidentiel, laissez donc le réglage tel quel. Confirmez dans le panneau de construction pour enregistrer la route, puis appuyez sur « Suivant »."
       },
-      "step11": {
+      "step7": {
         "title": "Terminons la route",
         "description": "La route est encore au statut « Construction planifiée ». Une route planifiée n’est pas encore utilisable : piétons et voitures ne peuvent l’emprunter qu’une fois les travaux terminés. Appuyez 2 ou 3 fois sur « Démarrer » dans le cockpit pour faire avancer le temps et attendez son achèvement. Pendant les travaux, un coût de construction est prélevé chaque mois.",
         "description_week": "La route est encore au statut « Construction planifiée ». Une route planifiée n’est pas encore utilisable : piétons et voitures ne peuvent l’emprunter qu’une fois les travaux terminés. Appuyez 2 ou 3 fois sur « Démarrer » dans le cockpit pour faire avancer le temps et attendez son achèvement. Pendant les travaux, un coût de construction est prélevé chaque semaine."
       },
-      "step12": {
+      "step8": {
         "title": "Les parcelles sont prêtes",
         "description": "La route est achevée et des parcelles ont été créées le long de celle-ci. Les bâtiments ne peuvent s’élever que sur des parcelles, et une parcelle qui borde une route permet aux personnes et aux marchandises d’entrer et de sortir. Pour ajouter des parcelles le long d’une route existante, utilisez « Parcelles » dans le panneau d’icônes."
       },
-      "step13": {
+      "step9": {
         "title": "Créons un quartier",
         "description": "Avant de construire, décidez de ce que doit devenir cette rue. Sans orientation, une usine pourrait s’installer juste à côté des logements. Ces orientations se décident par « Quartiers ». Les quartiers se définissent route par route, et une parcelle appartient au quartier de la route qu’elle borde. Appuyez sur « Quartiers » dans le panneau d’icônes pour ouvrir la fenêtre Modifier les quartiers : pour l’instant, toute la ville forme un seul quartier.",
         "create": "Utilisez le mode de peinture « Côté de rue ». Passez l’outil sur « Créer un quartier », maintenez Ctrl et faites glisser le long de la route prolongée. Les deux côtés de la route peinte, avec les parcelles qui les bordent, deviennent un nouveau quartier."
       },
-      "step14": {
+      "step10": {
         "title": "Le quartier est découpé",
         "description": "Vous avez séparé la nouvelle rue du centre-ville en un quartier à part. Vous pouvez consulter la population et les prix par quartier et choisir les bâtiments autorisés, pour que chaque secteur se développe comme il lui convient. Une fois vérifié, fermez la fenêtre Modifier les quartiers."
       },
-      "step15": {
+      "step11": {
         "title": "Ouvrons le détail du quartier",
         "description": "Faisons du nouveau quartier une zone résidentielle. Affichez les quartiers avec l’icône en bas à gauche de l’écran, puis cliquez sur l’étiquette du quartier que vous venez de créer pour ouvrir son détail."
       },
-      "step16": {
+      "step12": {
         "title": "Réservons-le à l’habitat",
         "description": "La réglementation de construction, en bas du panneau, choisit les bâtiments autorisés sur les parcelles de ce quartier. Nous voulons ici un endroit calme où vivre : cliquez sur tous les bâtiments sauf « Logement collectif » et « Maison individuelle » pour les désactiver."
       },
-      "step17": {
+      "step13": {
         "title": "Vérifions une parcelle",
         "description": "La réglementation d’un quartier s’applique à toutes ses parcelles. Cliquez sur la parcelle au repère jaune pour ouvrir son détail."
       },
-      "step18": {
+      "step14": {
         "title": "La réglementation est appliquée",
         "description": "En bas du panneau de la parcelle, vous voyez la réglementation du quartier qui n’autorise que « Logement collectif » et « Maison individuelle ». Désormais, seuls des logements peuvent être construits dans cette rue. Plutôt que de régler les parcelles une à une, il suffit de fixer l’orientation du quartier pour que toute la rue la suive."
       },
-      "step19": {
+      "step15": {
         "title": "Construisons des logements",
         "description": "Préparons maintenant des logements. D’ordinaire, le secteur privé en construit automatiquement quand des gens veulent s’installer, mais les logements publics construits par la ville comblent rapidement une pénurie. Construisons ici un logement collectif public. Appuyez sur « Construction » dans le panneau d’icônes.",
         "select": "Choisissez « Immeuble résidentiel » dans la catégorie « Logement », cliquez sur n’importe quelle parcelle du nouveau quartier comme site de chantier, puis validez."
       },
-      "step20": {
+      "step16": {
         "title": "Terminons les logements",
         "description": "Comme la route, un bâtiment planifié n’est pas encore habitable. Un logement collectif demande plus de six mois de travaux. Appuyez sur « Démarrer » pour faire avancer le temps et attendez son achèvement."
       },
-      "step21": {
+      "step17": {
         "title": "Vérifions l’électricité",
         "description": "Un logement ne suffit pas pour vivre : il faut aussi de l’électricité et de l’eau. Cette ville n’a encore ni centrale électrique ni eau courante. Cliquez sur le logement collectif au repère jaune, où vivent les habitants, pour ouvrir son détail, choisissez l’un des occupants dans l’onglet « Bâtiment », puis ouvrez son onglet « Offre, demande et échanges » : vous verrez que la quantité obtenue d’électricité est de 0."
       },
-      "step22": {
+      "step18": {
         "title": "Construisons une centrale solaire",
         "description": "Pour apporter l’électricité, il faut d’abord une centrale pour la produire. Construisez une « Centrale solaire » sur la parcelle au repère jaune. Normalement, l’achèvement prend du temps, mais comme il s’agit d’un tutoriel, la durée du chantier est ignorée."
       },
-      "step23": {
+      "step19": {
         "title": "Construisons une sous-station",
         "description": "L’électricité haute tension d’une centrale ne peut pas être utilisée telle quelle dans les foyers. La sous-station la convertit en électricité domestique et la distribue aux bâtiments voisins reliés par la route. Construisez une « Sous-station électrique » sur la parcelle au repère jaune, près du logement collectif."
       },
-      "step24": {
+      "step20": {
         "title": "Raccordons par une ligne électrique",
         "description": "Même si la centrale et la sous-station sont éloignées, un chemin pour l’électricité les relie. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Ligne électrique haute tension » sous « Électricité », et tracez une ligne de la borne de raccordement de la centrale solaire à celle de la sous-station. Une seule ligne droite entre les bornes suffit."
       },
-      "step25": {
+      "step21": {
         "title": "Vérifions l’alimentation électrique",
         "description": "Une fois raccordées, vérifiez que l’électricité circule vraiment. Appuyez sur « Démarrer » pour faire avancer le temps, cliquez sur la sous-station pour ouvrir son détail et, dans l’onglet « Offre, demande et échanges », vérifiez que la quantité reçue d’électricité haute tension n’est pas nulle. Il peut falloir quelques mois pour que la centrale démarre et que l’électricité arrive."
       },
-      "step26": {
+      "step22": {
         "title": "L’électricité arrive dans les foyers",
         "description": "Depuis le détail du logement collectif, ouvrez comme au début l’onglet « Offre, demande et échanges » d’un occupant et vérifiez que la quantité obtenue d’électricité n’est plus nulle. Il peut falloir encore un ou deux mois pour qu’elle atteigne les foyers. Produire à la centrale, transporter par la ligne, distribuer depuis la sous-station : ce n’est que lorsque les trois sont reliés que l’électricité arrive dans les foyers."
       },
-      "step27": {
+      "step23": {
         "title": "Cherchons une source d’eau",
         "description": "Passons à l’eau. L’eau du robinet est de l’eau souterraine pompée puis envoyée en ville. Cherchez d’abord où l’on peut pomper de l’eau. Appuyez sur « Affichage » dans le cockpit pour ouvrir le panneau.",
         "show": "Choisissez « Ressources naturelles » dans les onglets verticaux et passez sur « Affiché ». Les sources d’eau apparaissent en bleu clair sur la carte. Cliquez sur la source d’eau au repère jaune pour ouvrir son détail."
       },
-      "step28": {
+      "step24": {
         "title": "Construisons une pompe à eau souterraine",
         "description": "Une pompe à eau souterraine puise l’eau du sous-sol : elle doit donc être construite là où se trouve une source d’eau. Elle a aussi besoin d’électricité et de main-d’œuvre pour fonctionner, c’est pourquoi nous avons d’abord amené l’électricité. Construisez une « Pompe à eau souterraine » sur la parcelle au repère jaune, au-dessus de la source d’eau. Comme il s’agit d’un tutoriel, la durée du chantier est ignorée."
       },
-      "step29": {
+      "step25": {
         "title": "Construisons une station de pompage",
         "description": "L’eau pompée ne peut pas être distribuée telle quelle aux foyers. Comme la sous-station distribue l’électricité, la station de pompage distribue l’eau aux bâtiments voisins reliés par la route. Construisez une « Station de pompage d'eau » sur la parcelle au repère jaune, près du logement collectif."
       },
-      "step30": {
+      "step26": {
         "title": "Raccordons par une conduite",
         "description": "Il faut une conduite pour amener l’eau de la pompe souterraine à la station de pompage. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Conduite d'eau principale » sous « Eau », et posez-la de la borne de raccordement de la pompe à celle de la station de pompage. Pour éviter les routes et la ligne électrique, faites un large détour par l’est."
       },
-      "step31": {
+      "step27": {
         "title": "Vérifions l’alimentation en eau",
         "description": "Appuyez sur « Démarrer » pour faire avancer le temps, cliquez sur la station de pompage pour ouvrir son détail et, dans l’onglet « Offre, demande et échanges », vérifiez que la quantité reçue d’eau sous haute pression n’est pas nulle. Il peut falloir quelques mois pour que la pompe souterraine trouve des travailleurs et que l’eau arrive."
       },
-      "step32": {
+      "step28": {
         "title": "Les bases sont en place",
         "description": "L’eau est arrivée à la station de pompage : les foyers alentour peuvent désormais utiliser l’eau courante. Tracer des routes, préparer des parcelles, fixer l’orientation de chaque quartier, construire des logements, puis apporter l’électricité et l’eau : voilà le déroulement de base de l’aménagement d’une ville. Appuyez sur « Suivant » pour terminer le tutoriel des commandes de base."
       }
+    },
+    "hudGuide": {
+      "tools": "Le cockpit, en bas de l’écran, vous aide à examiner la ville et à choisir vos prochaines actions. « Affichage » utilise des couleurs pour repérer les pénuries et les problèmes. « Carte » montre la position des lieux et vous aide à vous orienter lorsque la ville grandit.",
+      "tracking": "« Liste des citoyens » permet de rechercher des habitants par leur nom et conserve ceux que vous souhaitez revoir. Ajoutez une personne depuis ses détails, puis utilisez ce bouton pour retrouver ses informations et ses trajets. Vous suivez ainsi la vie de chacun, que les chiffres de la ville ne montrent pas.",
+      "bulldozer": "« Bulldozer » supprime les parcelles vides et annule les bâtiments et routes en projet. Appuyez sur le bouton, puis sur une cible dans la vue 3D ; appuyez encore pour quitter le mode. Pour retirer un bâtiment ou une route achevés, ouvrez leurs détails et choisissez la démolition.",
+      "services": "Les jauges de l’éclair, de la goutte et du navire indiquent la marge disponible pour l’électricité, l’eau et la capacité d’import-export. Plus elles se remplissent, plus la demande ou le volume d’échanges approche de la capacité. Cliquez dessus pour examiner les équipements publics et les plateformes d’import-export, et vérifier s’il faut ajouter des installations avant d’agrandir la ville.",
+      "score": "Le « Score » résume la satisfaction des habitants envers la vie dans votre ville. Plus il est élevé, mieux c’est. Logements, emplois, soins et cadre de vie agréable contribuent à l’améliorer. S’il baisse, cherchez les difficultés des habitants.",
+      "budget": "Le « Budget » indique les dépenses prévues le mois prochain par rapport aux revenus du mois dernier. Quand la jauge penche vers la droite, les dépenses dépassent les revenus ; à l’inverse, quand elle penche vers la gauche, il reste de l’argent. Vérifiez-le avant de faire avancer le temps.",
+      "budget_week": "Le « Budget » indique les dépenses prévues la semaine prochaine par rapport aux revenus de la semaine dernière. Quand la jauge penche vers la droite, les dépenses dépassent les revenus ; à l’inverse, quand elle penche vers la gauche, il reste de l’argent. Vérifiez-le avant de faire avancer le temps.",
+      "budgetChanges": "Davantage de travaux, une activité accrue des équipements ou des travaux plus rapides augmentent les besoins et la jauge. Réduire l’activité ou ralentir les travaux peut diminuer les coûts prévus. Quand les recettes fiscales augmentent, la jauge baisse même si les dépenses restent les mêmes.",
+      "budgetPlanning": "Une jauge basse signifie que vous avez de l’argent disponible pour la ville. Envisagez d’investir dans les services manquants ou les équipements bientôt nécessaires.",
+      "date": "La date indique jusqu’où le temps de la ville a avancé. Elle aide à suivre les travaux et les changements de saison. Elle reste fixe pendant la planification et change lorsque vous faites avancer le temps avec « Démarrer ».",
+      "climate": "Le panneau de température, pluie, ensoleillement et vent indique le climat moyen du mois. Ces conditions influencent l’agriculture et les productions éolienne et solaire. Si les récoltes ou la production électrique sont faibles, vérifiez aussi le climat.",
+      "climate_week": "Le panneau de température, pluie, ensoleillement et vent indique le climat moyen de la semaine. Ces conditions influencent l’agriculture et les productions éolienne et solaire. Si les récoltes ou la production électrique sont faibles, vérifiez aussi le climat.",
+      "climateEffects": "Un faible ensoleillement réduit la production solaire ; un vent faible réduit la production éolienne. Température et pluie influencent aussi l’agriculture. Cliquez sur le panneau climatique pour voir l’effet du mois sur l’efficacité de chaque équipement. Préparez l’offre en tenant compte des saisons.",
+      "climateEffects_week": "Un faible ensoleillement réduit la production solaire ; un vent faible réduit la production éolienne. Température et pluie influencent aussi l’agriculture. Cliquez sur le panneau climatique pour voir l’effet de la semaine sur l’efficacité de chaque équipement. Préparez l’offre en tenant compte des saisons.",
+      "notifications": "Le nombre sur « Notifications » compte les avertissements et les points de vigilance à examiner. Un nombre rouge et un clignotement signalent une perturbation des fonctions de la ville à traiter rapidement. Les nombres jaunes signalent des points de vigilance, comme la préparation à la croissance ou des problèmes longs à améliorer. Cliquez pour les lire.",
+      "notificationActions": "Lorsqu’un avis identifie un équipement ou un quartier, cliquez sur sa ligne pour l’examiner. Agissez sur la cause : raccordez les lignes électriques manquantes ou assurez les approvisionnements en matériaux. Les avis de problèmes persistants disparaissent lorsque leur cause est résolue. Vérifiez ensuite les résultats du mois suivant.",
+      "epochClock": "Le compte à rebours indique le temps restant avant que le prochain tour ne commence automatiquement. Ce temps restant est simplement un repère, et vous pouvez arrêter le compte à rebours à tout moment en cliquant dessus. Pendant cette présentation, le compte à rebours est arrêté.",
+      "display": "Les pénuries d’électricité et les embouteillages sont parfois difficiles à voir dans le paysage. Avec « Affichage » dans le cockpit, vous pouvez choisir ce que vous examinez — bâtiments, routes, parcelles ou quartiers — les colorer sur la carte selon l’information souhaitée ou masquer les éléments inutiles. Utilisez-le pour repérer les routes encombrées ou les bâtiments en difficulté.",
+      "grading": "Parcourons les boutons de gauche de haut en bas. « Terrassement » aplanit les pentes ou gagne du terrain sur la mer. Il offre de la place au développement lorsque logements et emplois manquent d’espace utilisable.",
+      "road": "« Routes, voies ferrées et infrastructures » crée les trajets des personnes, marchandises, de l’électricité et de l’eau. Les routes relient logements et lieux de travail, les voies ferrées relient des lieux éloignés, et les lignes électriques et canalisations relient les équipements entre eux. Ces réseaux soutiennent les déplacements, le commerce et l’approvisionnement.",
+      "land": "« Parcelles » prépare les terrains destinés aux bâtiments. Un terrain vide ne suffit pas : il faut une parcelle. Les logements supplémentaires comme les grands équipements ont besoin d’un terrain assez vaste.",
+      "landDevelopment": "Les parcelles accueillent les constructions municipales ainsi que les logements et entreprises privés. Les bâtiments privés se développent selon la demande et les règles du quartier. Pour augmenter logements ou emplois, vérifiez qu’il reste assez de parcelles libres.",
+      "district": "« Quartiers » permet de gérer des parties de la ville selon leurs priorités, comme un secteur résidentiel ou industriel. Chaque quartier peut limiter les types de bâtiments autorisés et donner une orientation adaptée au développement de toute la zone.",
+      "districtRules": "Les détails du quartier permettent de choisir les types de bâtiments autorisés. Utilisez-les selon le type de ville que vous voulez faire grandir, par exemple pour éviter les usines dans un secteur résidentiel. Comparez aussi la population et les conditions de vie entre quartiers pour décider où apporter du soutien.",
+      "construction": "« Construction » planifie les bâtiments nécessaires à la ville. Vous pouvez construire logements, lieux de travail, hôpitaux, écoles et centrales. Elle permet de développer logements et emplois ou de répondre aux besoins en soins, éducation, électricité et autres services.",
+      "transport": "« Transports publics » aide les habitants à se déplacer en bus ou en train. Vous pouvez définir lignes et arrêts et ajuster tarifs et intervalles. Relier logements, emplois et écoles allège la charge des trajets quotidiens.",
+      "propPlacement": "« Placement de décors » ajoute arbres, rochers et autres éléments du paysage. Il permet de verdir les rues ou de décorer le terrain.",
+      "cityDevelopment": "« Développement urbain automatique » planifie d’un coup les routes et les parcelles sur une vaste zone. Peignez sur la carte la zone à aménager et choisissez un tracé pour préparer routes et parcelles en une seule fois. Utilisez-le pour ouvrir de zéro un nouveau quartier résidentiel ou un centre-ville.",
+      "constructionProjects": "« Projets de construction » rassemble les travaux prévus et en cours. Examinez l’avancement et les coûts pour décider quels travaux poursuivre.",
+      "regulation": "« Réglementations » fixe les règles de vie et de travail : vitesse, horaires de travail, immigration ou protection sociale. Ajustez-les selon vos priorités de sécurité, de temps libre et de croissance.",
+      "stat": "« Statistiques » aide à évaluer vos décisions. Les graphiques montrent population, revenus, trajets, satisfaction, taille de l’économie et prix. Après avoir changé politiques ou équipements, vérifiez si la vie s’améliore et ce qui manque encore. Voilà les boutons de gauche.",
+      "flow": "Après avoir examiné la ville et préparé travaux et budgets, utilisez « Démarrer » pour faire avancer le temps. Les travaux progressent, les habitants travaillent, les entreprises produisent et finances et score évoluent. Certains projets prennent plusieurs mois pour porter leurs fruits.",
+      "execute": "Une fois le temps avancé, consultez résultats et notifications. Traitez les difficultés dans vos prochains projets, puis avancez encore. Développez la ville en répétant « planifier, avancer, vérifier »."
     },
     "scenario4": {
       "title": "Construisons un chemin de fer",

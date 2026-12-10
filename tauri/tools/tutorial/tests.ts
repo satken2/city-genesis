@@ -384,18 +384,15 @@ if (process.env.TUTORIAL_API_TEST_URL) {
   page.facts.pages = { x: true };
   check(await evaluate({ type: "page", id: "x" }, page), true, "a sent page passes");
   check(await evaluate({ type: "page", id: "y" }, page), false, "other pages stay unsent");
-  const cockpit = DEFINITIONS.controls.steps.find(s => s.id === "controls.cockpit")!, view = fake();
+  const welcome = DEFINITIONS.controls.steps.find(s => s.id === "controls.welcome")!, view = fake(), panel = fake();
   view.facts.pages = {};
-  check(await findPhase(cockpit, view), 0, "the cockpit tour starts at the first page");
-  view.facts.pages["cockpit.tools"] = true;
-  check(await findPhase(cockpit, view), 1, "a sent page moves to the next phase");
-  for (const phase of cockpit.phases) if (phase.until.type === "page") view.facts.pages[phase.until.id] = true;
-  check(await findPhase(cockpit, view), cockpit.phases.length - 1, "all pages sent stops at the last phase");
-  delete view.facts.pages["cockpit.tools"];
-  check(await findPhase(cockpit, view), 0, "an unsent page holds the tour back");
-  const display = DEFINITIONS.controls.steps.find(s => s.id === "controls.display")!, panel = fake();
-  check([display.phases.length, display.phases[0].until.type, display.phases[0].ui.allow, display.phases[0].ui.highlight], [1, "ack", [], ["hud.visibility"]], "the display explanation advances directly without opening the panel");
-  check(await findPhase(display, panel), 0, "the display explanation stays on its single phase");
+  check(await findPhase(welcome, view), 0, "the welcome tour starts at the first page");
+  view.facts.pages["welcome.role"] = true;
+  check(await findPhase(welcome, view), 1, "a sent page moves to the next phase");
+  for (const phase of welcome.phases) if (phase.until.type === "page") view.facts.pages[phase.until.id] = true;
+  check(await findPhase(welcome, view), welcome.phases.length - 1, "all pages sent stops at the last phase");
+  delete view.facts.pages["welcome.role"];
+  check(await findPhase(welcome, view), 0, "an unsent page holds the tour back");
   const windowPaged = {
     id: "test.window_page", legacyStep: 999,
     phases: [
@@ -408,11 +405,8 @@ if (process.env.TUTORIAL_API_TEST_URL) {
   check(await findPhase(windowPaged, panel), 0, "a window-gated tour waits for the panel to open");
   panel.facts.windows.display = { window: "display_options", visible: true };
   check(await findPhase(windowPaged, panel), 2, "an open panel with its page sent reaches the last phase");
-  const icons = DEFINITIONS.controls.steps.find(s => s.id === "controls.icons")!;
-  check(icons.phases.map(p => p.ui.highlight.length), icons.phases.map(() => 1), "each icon page highlights exactly one icon");
-  check([...new Set(icons.phases.map(p => p.ui.highlight[0]))], ["hud.grading", "hud.road", "hud.land", "hud.district", "hud.construction", "hud.transport", "hud.prop_placement", "hud.city_development", "hud.construction_projects", "hud.regulation", "hud.stat"], "the icon tour follows the panel order, with consecutive pages for the same icon");
-  check(DEFINITIONS.controls.steps.filter(s => s.legacyStep <= 8).every(s => s.phases.every(p => p.ui.policy === "highlight" && p.ui.allow.length === 0 && p.world.mode === "observe")), true, "the screen and controls tour only observes and does not allow cockpit/icon clicks");
-  check(DEFINITIONS.controls.steps.find(s => s.phases.some(p => p.ui.allow.includes("hud.execute")))?.id, "controls.expansion", "Start is first enabled during the expansion proposal step, not during the epoch explanation");
+  check(DEFINITIONS.controls.steps.filter(s => s.legacyStep <= 4).every(s => s.phases.every(p => p.ui.policy === "highlight" && p.ui.allow.length === 0 && p.world.mode === "observe")), true, "the opening explanations only observe and do not allow cockpit/icon clicks");
+  check(DEFINITIONS.controls.steps.find(s => s.phases.some(p => p.ui.allow.includes("hud.execute")))?.id, "controls.expansion", "Start is first enabled during the expansion proposal step");
   for (const mutate of [
     (d: any) => { d.steps[0].phases[d.steps[0].phases.length - 1].until = { type: "page", id: "last" }; },
     (d: any) => { d.steps[0].phases[1].until = d.steps[0].phases[0].until; },

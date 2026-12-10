@@ -3,7 +3,7 @@
     "startButton": "Start",
     "controls": {
       "title": "Grunnleggende kontroller",
-      "description": "Lær hva du skal oppnå som ordfører, og hvordan du planlegger før du lar tiden gå. Når du har sett hva informasjonen på skjermen betyr, hva knappene gjør og hvordan du styrer kameraet, forlenger du en vei, lager et nytt boligområde og sørger for boliger, strøm og vann der.",
+      "description": "Lær hva du skal oppnå som ordfører, og hvordan du planlegger før du lar tiden gå. Når du har sett hvordan du styrer kameraet, forlenger du en vei, lager et nytt boligområde og sørger for boliger, strøm og vann der.",
       "step1": {
         "title": "Bygg en by som ordfører",
         "role": "I City Genesis får du en by til å vokse som ordfører. Du planlegger veier og anlegg, bestemmer hvordan arealene skal brukes, fastsetter skatter og fordeler penger til offentlige tjenester. Jobben din er å skape forhold som gir beboere og bedrifter et godt grunnlag for liv og virksomhet. Trykk på «Neste» for å lese videre.",
@@ -12,165 +12,155 @@
         "epoch_week": "I dette spillet går tiden én uke av gangen. Først bestemmer du budsjetter og byggeplaner, og når du er klar, trykker du på «Start». Da går tiden, byggearbeidene skrider frem, og beboere og bedrifter gjør sitt. Så ser du på resultatene og legger neste plan. Datoen står stille til du trykker på «Start», så du kan tenke deg godt om."
       },
       "step2": {
-        "title": "Les byen fra cockpiten",
-        "tools": "Cockpiten nederst på skjermen er stedet der du sjekker hvordan byen har det, og tenker ut hva du skal gjøre videre. Med «Visning» kan du finne steder med mangler og problemer ved hjelp av farger. Med «Kart» ser du hvordan stedene i byen ligger i forhold til hverandre. Det hjelper deg å finne frem også når byen vokser.",
-        "tracking": "Med «Innbyggerliste» kan du søke etter beboere på navn og senere gå tilbake til hverdagen og arbeidsreisen til beboere du er nysgjerrig på. Legger du noen til i sporingen fra innbyggerdetaljene, kan du åpne informasjonen om dem herfra. Bruk den når du vil forstå enkeltmenneskers liv, noe tallene for hele byen ikke viser.",
-        "bulldozer": "«Bulldoser» bruker du til å fjerne tomme parseller eller avlyse planlagte bygninger og veier. Trykk på knappen, klikk på objektet i 3D-visningen, og trykk på knappen igjen når du er ferdig. Vil du fjerne en ferdig bygning eller vei, åpner du detaljene for den og velger riving.",
-        "services": "Målerne med lyn, vanndråpe og skip viser hvor mye ledig kapasitet du har for strøm, vann og import/eksport. Jo nærmere fullt, desto nærmere kapasitetsgrensen er etterspørselen eller handelsvolumet. Trykk på dem for å se offentlige anlegg og import- og eksportterminaler. Sjekk om du trenger flere anlegg før du utvider byen.",
-        "score": "«Poeng» viser samlet hvor fornøyde beboerne er med livet i byen. Jo høyere, desto bedre er det å bo der. Boliger, arbeid, helsetjenester og et godt bomiljø trekker opp. Synker poengene, bør du finne ut hva beboerne sliter med.",
-        "budget": "«Budsjett» viser forventede utgifter neste måned sammenlignet med inntektene forrige måned. Når måleren slår ut til høyre, er utgiftene større enn inntektene. Slår den ut til venstre, har du penger til overs. Sjekk den før du lar tiden gå.",
-        "budget_week": "«Budsjett» viser forventede utgifter neste uke sammenlignet med inntektene forrige uke. Når måleren slår ut til høyre, er utgiftene større enn inntektene. Slår den ut til venstre, har du penger til overs. Sjekk den før du lar tiden gå.",
-        "budgetChanges": "Flere bygge- og anleggsarbeider på veier og anlegg, høyere drift av anlegg eller raskere byggetempo krever mer penger, og budsjettmåleren stiger. Lavere drift eller roligere byggetempo gir lavere forventede utgifter. Øker skatteinntektene, synker måleren selv om utgiftene er de samme.",
-        "budgetPlanning": "Står måleren lavt, har du penger å bruke på byen. Vurder å investere i tjenester som mangler, eller i anlegg du snart får bruk for.",
-        "date": "Datoen viser hvor langt tiden i byen har kommet. Bruk den til å følge med på byggefremdriften og årstidenes skiftninger i byen. Mens du planlegger, står datoen stille; den oppdateres når du lar tiden gå med «Start».",
-        "climate": "Panelet med temperatur, nedbør, sollys og vind viser gjennomsnittsklimaet denne måneden. Forholdene påvirker hvor effektivt landbruk, vindkraft og solkraft produserer. Er avlingene eller strømproduksjonen lav, bør du også sjekke klimaet.",
-        "climate_week": "Panelet med temperatur, nedbør, sollys og vind viser gjennomsnittsklimaet denne uken. Forholdene påvirker hvor effektivt landbruk, vindkraft og solkraft produserer. Er avlingene eller strømproduksjonen lav, bør du også sjekke klimaet.",
-        "climateEffects": "Svakt sollys gir mindre solkraft, og svak vind gir mindre vindkraft. Landbruket påvirkes også av temperatur og nedbør. Trykk på klimapanelet for å se hvordan forholdene denne måneden påvirker produksjonen ved hvert anlegg. Planlegg anleggene med tanke på at forsyningen varierer med årstidene.",
-        "climateEffects_week": "Svakt sollys gir mindre solkraft, og svak vind gir mindre vindkraft. Landbruket påvirkes også av temperatur og nedbør. Trykk på klimapanelet for å se hvordan forholdene denne uken påvirker produksjonen ved hvert anlegg. Planlegg anleggene med tanke på at forsyningen varierer med årstidene.",
-        "notifications": "Tallet på «Varsler» viser hvor mange advarsler og merknader du bør se på nå. Rødt tall og blinking betyr at byens funksjoner er rammet og at problemet bør løses snart. Gule tall er merknader, for eksempel om å forberede vekst eller om problemer som tar tid å rette opp. Trykk på knappen og les dem først.",
-        "notificationActions": "Når et varsel gjelder et bestemt anlegg eller en bydel, kan du trykke på raden for å se nærmere på det. Løs problemet ut fra årsaken: koble til kraftledninger som mangler, eller sørg for at et anlegg som mangler råvarer, får tak i dem. Varsler om vedvarende problemer forsvinner når årsaken er borte. Når du har gjort noe, sjekker du resultatet måneden etter.",
-        "epochClock": "Nedtellingen viser tiden som gjenstår til neste runde starter automatisk. Denne tiden er bare en rettesnor, og du kan når som helst klikke på nedtellingen for å stoppe den. I opplæringen er nedtellingen stoppet."
-      },
-      "step3": {
-        "title": "Bytt visning for å finne problemer",
-        "description": "Strømmangel og trafikkork er ikke alltid lett å se bare ved å se på byen. Med «Visning» i cockpiten kan du velge hva du vil undersøke – for eksempel bygninger, veier, parseller eller bydeler – fargelegge dem på kartet etter informasjonen du trenger, eller skjule det du ikke trenger. Bruk den når du leter etter veier med mye trafikk eller bygninger med problemer."
-      },
-      "step4": {
-        "title": "Bli kjent med byggeverktøyene",
-        "grading": "Her går vi gjennom knappene til venstre fra toppen og ned. «Grunnarbeid» bruker du til å jevne ut skråninger der det er vanskelig å bygge, eller til å fylle ut i sjøen for å få mer land. Når du trenger flere boliger eller arbeidsplasser, men mangler areal, gir det byen rom til å vokse.",
-        "road": "«Vei, jernbane og infrastruktur» lager forbindelsene som bringer frem folk, varer, strøm og vann. Veier knytter sammen boliger og arbeidsplasser, jernbane binder sammen steder langt fra hverandre, og kraftledninger og vannledninger kobler sammen anlegg. De bærer beboernes reiser, bedriftenes handel og forsyningen av strøm og vann.",
-        "land": "«Parseller» klargjør tomter for bygninger. Det er ikke nok at det finnes land – uten tomt blir det ingen bygning. Både flere boliger og store anlegg krever tomter som er store nok.",
-        "landDevelopment": "Når du lager parseller, kan kommunen bygge der, og private boliger og bedrifter kan vokse frem. Private bygninger kommer etter etterspørselen og byggereguleringen i bydelen. Vil du ha flere boliger eller arbeidsplasser, bør du sjekke at det finnes nok ledige parseller.",
-        "district": "«Bydeler» lar deg styre deler av byen samlet. Du kan gi ulike områder ulik retning, for eksempel et boligområde eller et område for fabrikker. For hver bydel kan du begrense hvilke bygningstyper som er tillatt, og slik velge en byggepolitikk som passer hele området.",
-        "districtRules": "I bydelsdetaljene bestemmer du hvilke bygningstyper som er tillatt. Bruk det til å forme byen slik du vil, for eksempel ved å holde fabrikker unna boligområder. Du kan også sammenligne befolkning og levekår mellom bydelene, og det gir deg en pekepinn om hvor det trengs tiltak.",
-        "construction": "«Bygging» brukes til å planlegge bygninger kommunen trenger. Du kan bygge boliger, arbeidsplasser, sykehus, skoler, kraftverk og mer. Bruk det til å skaffe flere boliger og jobber, eller til å fylle hull i helsetilbud, utdanning, strømforsyning og andre tjenester byen mangler.",
-        "transport": "«Kollektivtransport» hjelper beboerne å reise med buss og tog. Du bestemmer linjer og holdeplasser og justerer billettpriser og avgangsintervaller. Knytt boliger sammen med arbeidsplasser og skoler, så blir det lettere å komme seg til jobb og skole.",
-        "propPlacement": "«Dekorobjekter» brukes til å plassere trær, steiner og lignende for å gjøre bybildet penere. Bruk det når du vil gi gatene litt grønt eller pynte terrenget.",
-        "cityDevelopment": "«Automatisk byutvikling» planlegger veier og parseller over et stort område på én gang. Mal området du vil utvikle på kartet, og velg en gatestruktur, så klargjøres veier og parseller i ett jafs. Bruk det når du skal bygge et nytt boligområde eller sentrum fra bunnen av.",
-        "constructionProjects": "I «Byggeprosjekter» ser du alle planlagte og pågående arbeider samlet. Se hvilke arbeider som går fremover og hva som koster penger, og velg hvilke du vil drive videre.",
-        "regulation": "«Regulering» er stedet der du bestemmer reglene for å bo og arbeide i byen. Du kan stille inn fartsgrenser, arbeidstid, innvandring, sosiale ytelser og mer. Tenk over hva du vil prioritere – sikkerhet, tid til å leve eller byens vekst – og juster etter situasjonen.",
-        "stat": "«Statistikk» bruker du til å se resultatene av byggingen og politikken din. I grafer ser du endringer i befolkning, inntekt, pendling, beboernes tilfredshet, økonomiens størrelse, prisnivå og mer. Når du har endret politikk eller anlegg, sjekker du om livet blir bedre og hva som fortsatt mangler. Det var knappene til venstre."
-      },
-      "step5": {
-        "title": "Gjennomfør planene og se resultatet",
-        "flow": "Når du har sjekket byen og tenkt gjennom hva som skal bygges og hvordan budsjettet skal fordeles, lar du tiden gå med «Start» i cockpiten. Byggearbeidene går fremover, beboerne jobber, bedriftene produserer, og kommunens økonomi og poengene endrer seg. Det kan ta flere måneder før en plan gir effekt.",
-        "execute": "Når tiden har gått, ser du på resultatene og varslene. Løs eventuelle problemer i neste plan, og la tiden gå igjen. Byen vokser når du gjentar «planlegg – la tiden gå – se resultatet». Her trenger du ikke trykke på «Start». Trykk på «Neste» for å gå videre til kamerakontrollene."
-      },
-      "step6": {
         "title": "Flytt kameraet",
         "description": "Slik styrer du kameraet: dra med venstre museknapp for å flytte visningen, dra med høyre for å rotere, W/A/S/D (eller piltastene) for å flytte, Q/E for å rotere, R/F for å endre høyden og musehjulet for å zoome. Prøv deg frem, og trykk på «Neste»."
       },
-      "step7": {
+      "step3": {
         "title": "Flymodus og filmmodus",
         "description": "Kameraet har to spesialmoduser. «Flymodus» starter du med Shift+F: W/A/S/D beveger deg i blikkretningen, musen ser seg rundt, og R/F tar deg opp og ned. Trykk Esc for å gå ut. «Filmmodus» starter du med knappen øverst til venstre på skjermen, og da kan du sirkle rundt byen og se på den. Se deg rundt med musen; Shift bytter mellom å sirkle og å bevege seg, Space setter på pause, Backspace spiller baklengs, og Esc avslutter. Panelene på skjermen er skjult i begge modusene og kommer tilbake når du trykker Esc. Når du har prøvd dem, går du ut av begge modusene og trykker på «Neste»."
       },
-      "step8": {
+      "step4": {
         "title": "Se byens grense",
         "description": "Kameraet er ved byens østgrense. Du kan bygge innenfor rektangelet der terrenget vises i detalj. Kameraet holder seg også innenfor denne grensen. Trykk på «$t(tutorial.nextButton)» for å begynne på et nytt boligområde."
       },
-      "step9": {
+      "step5": {
         "title": "La byen vokse av seg selv",
         "run": "La først tiden gå. Trykk på «Start» i cockpiten én gang.",
         "proposal": "Når det blir få ledige parseller, foreslår byen ved slutten av en runde å bygge ut veinettet. På kartet er linjene nye veier og rutene parsellene som lages når veiene er ferdige. Sjekk den beregnede kostnaden, og trykk deretter på «OK» for å godkjenne forslaget.",
         "explain": "Godkjente veier får statusen «Bygging planlagt». Når de er ferdige, lages det parseller langs dem, og innbyggere og bedrifter begynner å sette opp bygninger. Du trenger ikke vente på et forslag: Du kan også male et område med «Automatisk byutvikling» i ikonpanelet for å bygge ut byen. Nå skal du bygge en vei med egne hender. Trykk på «Neste»."
       },
-      "step10": {
+      "step6": {
         "title": "Forleng veien",
         "description": "Nå skal vi bygge et boligområde som kan ta imot nye beboere. Boliger og arbeidsplasser er til liten nytte uten vei: folk kommer seg ikke frem og tilbake, og varer kommer ikke frem. Begynn med å forlenge byens øst–vest-gate mot vest, så du får en vei inn til det nye boligområdet. Trykk på «Vei, jernbane og infrastruktur» i ikonpanelet for å åpne byggepanelet.",
         "confirm": "Langs en vei deles landet opp i parseller når veien er ferdig. Under «Parseller langs veien ved ferdigstillelse» i byggepanelet kan du velge størrelsen på parsellene for hver side av veien. Velg ut fra hvilke bygninger du vil ha: små parseller passer for boliger, store for fabrikker og gårder. Denne veien skal gå til et boligområde, så la innstillingen stå. Trykk på «Bekreft» i byggepanelet for å lagre, og trykk deretter på «Neste»."
       },
-      "step11": {
+      "step7": {
         "title": "Fullfør veien",
         "description": "Veien har fortsatt statusen «Bygging planlagt». En planlagt vei kan ikke brukes; først når arbeidet er ferdig, kan folk og biler ferdes på den. Trykk på «Start» i cockpiten 2–3 ganger for å la tiden gå, og vent til veien er ferdig. Mens arbeidet pågår, koster det byggepenger hver måned.",
         "description_week": "Veien har fortsatt statusen «Bygging planlagt». En planlagt vei kan ikke brukes; først når arbeidet er ferdig, kan folk og biler ferdes på den. Trykk på «Start» i cockpiten 2–3 ganger for å la tiden gå, og vent til veien er ferdig. Mens arbeidet pågår, koster det byggepenger hver uke."
       },
-      "step12": {
+      "step8": {
         "title": "Parsellene er klare",
         "description": "Veien er ferdig, og det er laget parseller langs den. Bygninger kan bare stå på parseller, og fordi parsellen grenser til veien, kan folk og varer komme til og fra. Vil du legge til parseller langs en eksisterende vei, gjør du det med «Parseller» i ikonpanelet."
       },
-      "step13": {
+      "step9": {
         "title": "Opprett en bydel",
         "description": "Før du bygger, bør du bestemme hva denne gaten skal bli. Uten en plan kan det dukke opp en fabrikk rett ved siden av boligene. Slike retningslinjer bestemmer du per bydel. Bydeler tildeles vei for vei, og en parsell hører til bydelen til veien den grenser mot. Trykk på «Bydeler» i ikonpanelet for å åpne vinduet «Rediger bydeler», så ser du at hele byen nå er én bydel.",
         "create": "Bruk utvalgsmetoden «Gateside». Bytt verktøy til «Opprett ny bydel», hold inne Ctrl og dra langs veien du forlenget. Begge sidene av veien du maler, blir en ny bydel sammen med parsellene som grenser til dem."
       },
-      "step14": {
+      "step10": {
         "title": "Bydelen er opprettet",
         "description": "Den nye gaten er nå skilt ut fra sentrum som en egen bydel. Du kan følge med på befolkning og priser per bydel og bestemme hvilke bygninger som får bygges, slik at hvert område utvikler seg på den måten som passer det. Når du har sett på det, lukker du vinduet «Rediger bydeler»."
       },
-      "step15": {
+      "step11": {
         "title": "Åpne bydelsdetaljene",
         "description": "Nå skal vi gjøre den nye bydelen til et boligområde. Vis bydelene med ikonet nederst til venstre på skjermen, og klikk på etiketten til bydelen du nettopp laget, for å åpne detaljene."
       },
-      "step16": {
+      "step12": {
         "title": "Gjør den til et boligområde",
         "description": "Med byggereguleringen nederst i panelet velger du hvilke bygninger som kan bygges på parsellene i bydelen. Her vil vi ha et rolig boligområde, så klikk på alle bygningene unntatt «Leilighetsbygg» og «Enebolig» for å slå dem av."
       },
-      "step17": {
+      "step13": {
         "title": "Sjekk en parsell",
         "description": "Reguleringen du bestemmer for en bydel, gjelder alle parsellene i den. Klikk på parsellen med den gule markøren for å åpne parselldetaljene."
       },
-      "step18": {
+      "step14": {
         "title": "Reguleringen er tatt i bruk",
         "description": "Nederst i parsellpanelet ser du at bydelens regulering, som bare tillater «Leilighetsbygg» og «Enebolig», gjelder her. Nå kan det bare bygges boliger langs denne gaten. I stedet for å stille inn parsellene én og én bestemmer du retningen for bydelen, så følger hele gaten den."
       },
-      "step19": {
+      "step15": {
         "title": "Bygg boliger",
         "description": "Nå er det tid for å skaffe boliger. Vanligvis bygger private aktører boliger automatisk når folk vil bo her, men kommunale boliger dekker raskt et underskudd. Her skal vi bygge et kommunalt leilighetsbygg. Trykk på «Bygging» i ikonpanelet.",
         "select": "Velg «Leilighetsbygg» i kategorien «Bolig», klikk på en valgfri parsell i den nye bydelen som byggested, og trykk på «Bekreft»."
       },
-      "step20": {
+      "step16": {
         "title": "Fullfør boligene",
         "description": "Akkurat som veier kan bygninger ikke tas i bruk bare fordi de er planlagt. Et leilighetsbygg tar over et halvt år å bli ferdig. Trykk på «Start» for å la tiden gå, og vent til det er ferdig."
       },
-      "step21": {
+      "step17": {
         "title": "Sjekk om strømmen kommer frem",
         "description": "Et hjem er ikke nok – folk trenger også strøm og vann. Denne byen har verken kraftverk eller vannforsyning ennå. Klikk på leilighetsbygget med den gule markøren, der byens folk bor, for å åpne detaljene. Velg en av leietakerne i fanen «Bygning», og åpne fanen «Tilbud, etterspørsel og handel»: der ser du at anskaffet mengde «Strøm» er 0."
       },
-      "step22": {
+      "step18": {
         "title": "Bygg et solkraftverk",
         "description": "For å levere strøm trenger du først et kraftverk som produserer den. Bygg et «Solkraftverk» på parsellen med den gule markøren. Vanligvis tar det tid før det er ferdig, men siden dette er opplæringen, hoppes byggetiden over."
       },
-      "step23": {
+      "step19": {
         "title": "Bygg en transformatorstasjon",
         "description": "Høyspent strøm fra et kraftverk kan ikke brukes i husholdningene som den er. En transformatorstasjon gjør den om til strøm som hjemmene kan bruke, og fordeler den til bygningene rundt som er knyttet til den via vei. Bygg en «Transformatorstasjon» på parsellen med den gule markøren nær leilighetsbygget."
       },
-      "step24": {
+      "step20": {
         "title": "Koble til med kraftledning",
         "description": "Selv om kraftverket og transformatorstasjonen ligger et stykke fra hverandre, henger de sammen så lenge strømmen har en vei å gå. Åpne «Vei, jernbane og infrastruktur» i ikonpanelet, velg «Kraftledning» under «Strøm», og trekk en ledning fra tilkoblingspunktet på solkraftverket til tilkoblingspunktet på transformatorstasjonen. Kobler du punktene sammen i en rett linje, holder det med én strekning."
       },
-      "step25": {
+      "step21": {
         "title": "Sjekk strømforsyningen",
         "description": "Når alt er koblet sammen, må du sjekke at strømmen faktisk flyter. Trykk på «Start» for å la tiden gå, klikk på transformatorstasjonen for å åpne detaljene, og kontroller i fanen «Tilbud, etterspørsel og handel» at mottatt mengde «Høyspent strøm» ikke er 0. Det kan ta noen måneder før kraftverket kommer i gang og strømmen kommer frem."
       },
-      "step26": {
+      "step22": {
         "title": "Strømmen har nådd hjemmene",
         "description": "Åpne fanen «Tilbud, etterspørsel og handel» for en leietaker i detaljene for leilighetsbygget, slik du gjorde først, og sjekk at anskaffet mengde «Strøm» ikke lenger er 0. Det kan ta en måned eller to til før strømmen når husholdningene. Produser den i et kraftverk, frakt den i kraftledninger og fordel den fra en transformatorstasjon – først når alle tre henger sammen, kommer strømmen frem til hjemmene."
       },
-      "step27": {
+      "step23": {
         "title": "Finn en vannkilde",
         "description": "Neste steg er vann. Vannet i springen er grunnvann som pumpes opp og sendes til byen. Finn først ut hvor det er mulig å pumpe opp vann. Trykk på «Visning» i cockpiten for å åpne visningspanelet.",
         "show": "Velg «Naturressurser» blant de loddrette fanene, og sett den til «Vis». Vannkildene vises i lyseblått på kartet. Klikk på vannkilden med den gule markøren for å åpne detaljene."
       },
-      "step28": {
+      "step24": {
         "title": "Bygg en grunnvannspumpe",
         "description": "En grunnvannspumpe henter opp vann fra grunnen, så den må bygges der det finnes en vannkilde. Den trenger også strøm og arbeidere for å gå, og det er derfor vi la inn strøm først. Bygg en «Grunnvannspumpe» på parsellen med den gule markøren over vannkilden. Siden dette er opplæringen, hoppes byggetiden over."
       },
-      "step29": {
+      "step25": {
         "title": "Bygg en vannpumpestasjon",
         "description": "Oppumpet vann kan ikke leveres til husholdningene som det er. På samme måte som en transformatorstasjon fordeler strøm, fordeler en vannpumpestasjon vann til bygningene rundt som er knyttet til den via vei. Bygg en «Vannpumpestasjon» på parsellen med den gule markøren nær leilighetsbygget."
       },
-      "step30": {
+      "step26": {
         "title": "Koble til med vannledning",
         "description": "Du trenger en ledning som frakter vannet fra grunnvannspumpen til vannpumpestasjonen. Åpne «Vei, jernbane og infrastruktur» i ikonpanelet, velg «Vannledning» under «Vann», og legg den fra tilkoblingspunktet på grunnvannspumpen til tilkoblingspunktet på vannpumpestasjonen. Legg den i en vid bue rundt østsiden, så den ikke kommer i konflikt med veiene og kraftledningen."
       },
-      "step31": {
+      "step27": {
         "title": "Sjekk vannforsyningen",
         "description": "Trykk på «Start» for å la tiden gå, klikk på vannpumpestasjonen for å åpne detaljene, og kontroller i fanen «Tilbud, etterspørsel og handel» at mottatt mengde «Høytrykksvann» ikke er 0. Det kan ta noen måneder før det kommer arbeidere til grunnvannspumpen og vannet kommer frem."
       },
-      "step32": {
+      "step28": {
         "title": "Grunnlaget for byen er på plass",
         "description": "Vannet har nådd vannpumpestasjonen, så nå kan også hjemmene rundt den bruke vann fra springen. Legg veier, klargjør parseller, bestem retningen for hver bydel, bygg boliger og sørg for strøm og vann – det er grunnflyten i byggingen av en by. Trykk på «Neste» for å fullføre opplæringen i grunnleggende kontroller."
       }
+    },
+    "hudGuide": {
+      "tools": "Cockpiten nederst på skjermen er stedet der du sjekker hvordan byen har det, og tenker ut hva du skal gjøre videre. Med «Visning» kan du finne steder med mangler og problemer ved hjelp av farger. Med «Kart» ser du hvordan stedene i byen ligger i forhold til hverandre. Det hjelper deg å finne frem også når byen vokser.",
+      "tracking": "Med «Innbyggerliste» kan du søke etter beboere på navn og senere gå tilbake til hverdagen og arbeidsreisen til beboere du er nysgjerrig på. Legger du noen til i sporingen fra innbyggerdetaljene, kan du åpne informasjonen om dem herfra. Bruk den når du vil forstå enkeltmenneskers liv, noe tallene for hele byen ikke viser.",
+      "bulldozer": "«Bulldoser» bruker du til å fjerne tomme parseller eller avlyse planlagte bygninger og veier. Trykk på knappen, klikk på objektet i 3D-visningen, og trykk på knappen igjen når du er ferdig. Vil du fjerne en ferdig bygning eller vei, åpner du detaljene for den og velger riving.",
+      "services": "Målerne med lyn, vanndråpe og skip viser hvor mye ledig kapasitet du har for strøm, vann og import/eksport. Jo nærmere fullt, desto nærmere kapasitetsgrensen er etterspørselen eller handelsvolumet. Trykk på dem for å se offentlige anlegg og import- og eksportterminaler. Sjekk om du trenger flere anlegg før du utvider byen.",
+      "score": "«Poeng» viser samlet hvor fornøyde beboerne er med livet i byen. Jo høyere, desto bedre er det å bo der. Boliger, arbeid, helsetjenester og et godt bomiljø trekker opp. Synker poengene, bør du finne ut hva beboerne sliter med.",
+      "budget": "«Budsjett» viser forventede utgifter neste måned sammenlignet med inntektene forrige måned. Når måleren slår ut til høyre, er utgiftene større enn inntektene. Slår den ut til venstre, har du penger til overs. Sjekk den før du lar tiden gå.",
+      "budget_week": "«Budsjett» viser forventede utgifter neste uke sammenlignet med inntektene forrige uke. Når måleren slår ut til høyre, er utgiftene større enn inntektene. Slår den ut til venstre, har du penger til overs. Sjekk den før du lar tiden gå.",
+      "budgetChanges": "Flere bygge- og anleggsarbeider på veier og anlegg, høyere drift av anlegg eller raskere byggetempo krever mer penger, og budsjettmåleren stiger. Lavere drift eller roligere byggetempo gir lavere forventede utgifter. Øker skatteinntektene, synker måleren selv om utgiftene er de samme.",
+      "budgetPlanning": "Står måleren lavt, har du penger å bruke på byen. Vurder å investere i tjenester som mangler, eller i anlegg du snart får bruk for.",
+      "date": "Datoen viser hvor langt tiden i byen har kommet. Bruk den til å følge med på byggefremdriften og årstidenes skiftninger i byen. Mens du planlegger, står datoen stille; den oppdateres når du lar tiden gå med «Start».",
+      "climate": "Panelet med temperatur, nedbør, sollys og vind viser gjennomsnittsklimaet denne måneden. Forholdene påvirker hvor effektivt landbruk, vindkraft og solkraft produserer. Er avlingene eller strømproduksjonen lav, bør du også sjekke klimaet.",
+      "climate_week": "Panelet med temperatur, nedbør, sollys og vind viser gjennomsnittsklimaet denne uken. Forholdene påvirker hvor effektivt landbruk, vindkraft og solkraft produserer. Er avlingene eller strømproduksjonen lav, bør du også sjekke klimaet.",
+      "climateEffects": "Svakt sollys gir mindre solkraft, og svak vind gir mindre vindkraft. Landbruket påvirkes også av temperatur og nedbør. Trykk på klimapanelet for å se hvordan forholdene denne måneden påvirker produksjonen ved hvert anlegg. Planlegg anleggene med tanke på at forsyningen varierer med årstidene.",
+      "climateEffects_week": "Svakt sollys gir mindre solkraft, og svak vind gir mindre vindkraft. Landbruket påvirkes også av temperatur og nedbør. Trykk på klimapanelet for å se hvordan forholdene denne uken påvirker produksjonen ved hvert anlegg. Planlegg anleggene med tanke på at forsyningen varierer med årstidene.",
+      "notifications": "Tallet på «Varsler» viser hvor mange advarsler og merknader du bør se på nå. Rødt tall og blinking betyr at byens funksjoner er rammet og at problemet bør løses snart. Gule tall er merknader, for eksempel om å forberede vekst eller om problemer som tar tid å rette opp. Trykk på knappen og les dem først.",
+      "notificationActions": "Når et varsel gjelder et bestemt anlegg eller en bydel, kan du trykke på raden for å se nærmere på det. Løs problemet ut fra årsaken: koble til kraftledninger som mangler, eller sørg for at et anlegg som mangler råvarer, får tak i dem. Varsler om vedvarende problemer forsvinner når årsaken er borte. Når du har gjort noe, sjekker du resultatet måneden etter.",
+      "epochClock": "Nedtellingen viser tiden som gjenstår til neste runde starter automatisk. Denne tiden er bare en rettesnor, og du kan når som helst klikke på nedtellingen for å stoppe den. Mens denne veiledningen vises, er nedtellingen stoppet.",
+      "display": "Strømmangel og trafikkork er ikke alltid lett å se bare ved å se på byen. Med «Visning» i cockpiten kan du velge hva du vil undersøke – for eksempel bygninger, veier, parseller eller bydeler – fargelegge dem på kartet etter informasjonen du trenger, eller skjule det du ikke trenger. Bruk den når du leter etter veier med mye trafikk eller bygninger med problemer.",
+      "grading": "Her går vi gjennom knappene til venstre fra toppen og ned. «Grunnarbeid» bruker du til å jevne ut skråninger der det er vanskelig å bygge, eller til å fylle ut i sjøen for å få mer land. Når du trenger flere boliger eller arbeidsplasser, men mangler areal, gir det byen rom til å vokse.",
+      "road": "«Vei, jernbane og infrastruktur» lager forbindelsene som bringer frem folk, varer, strøm og vann. Veier knytter sammen boliger og arbeidsplasser, jernbane binder sammen steder langt fra hverandre, og kraftledninger og vannledninger kobler sammen anlegg. De bærer beboernes reiser, bedriftenes handel og forsyningen av strøm og vann.",
+      "land": "«Parseller» klargjør tomter for bygninger. Det er ikke nok at det finnes land – uten tomt blir det ingen bygning. Både flere boliger og store anlegg krever tomter som er store nok.",
+      "landDevelopment": "Når du lager parseller, kan kommunen bygge der, og private boliger og bedrifter kan vokse frem. Private bygninger kommer etter etterspørselen og byggereguleringen i bydelen. Vil du ha flere boliger eller arbeidsplasser, bør du sjekke at det finnes nok ledige parseller.",
+      "district": "«Bydeler» lar deg styre deler av byen samlet. Du kan gi ulike områder ulik retning, for eksempel et boligområde eller et område for fabrikker. For hver bydel kan du begrense hvilke bygningstyper som er tillatt, og slik velge en byggepolitikk som passer hele området.",
+      "districtRules": "I bydelsdetaljene bestemmer du hvilke bygningstyper som er tillatt. Bruk det til å forme byen slik du vil, for eksempel ved å holde fabrikker unna boligområder. Du kan også sammenligne befolkning og levekår mellom bydelene, og det gir deg en pekepinn om hvor det trengs tiltak.",
+      "construction": "«Bygging» brukes til å planlegge bygninger kommunen trenger. Du kan bygge boliger, arbeidsplasser, sykehus, skoler, kraftverk og mer. Bruk det til å skaffe flere boliger og jobber, eller til å fylle hull i helsetilbud, utdanning, strømforsyning og andre tjenester byen mangler.",
+      "transport": "«Kollektivtransport» hjelper beboerne å reise med buss og tog. Du bestemmer linjer og holdeplasser og justerer billettpriser og avgangsintervaller. Knytt boliger sammen med arbeidsplasser og skoler, så blir det lettere å komme seg til jobb og skole.",
+      "propPlacement": "«Dekorobjekter» brukes til å plassere trær, steiner og lignende for å gjøre bybildet penere. Bruk det når du vil gi gatene litt grønt eller pynte terrenget.",
+      "cityDevelopment": "«Automatisk byutvikling» planlegger veier og parseller over et stort område på én gang. Mal området du vil utvikle på kartet, og velg en gatestruktur, så klargjøres veier og parseller i ett jafs. Bruk det når du skal bygge et nytt boligområde eller sentrum fra bunnen av.",
+      "constructionProjects": "I «Byggeprosjekter» ser du alle planlagte og pågående arbeider samlet. Se hvilke arbeider som går fremover og hva som koster penger, og velg hvilke du vil drive videre.",
+      "regulation": "«Regulering» er stedet der du bestemmer reglene for å bo og arbeide i byen. Du kan stille inn fartsgrenser, arbeidstid, innvandring, sosiale ytelser og mer. Tenk over hva du vil prioritere – sikkerhet, tid til å leve eller byens vekst – og juster etter situasjonen.",
+      "stat": "«Statistikk» bruker du til å se resultatene av byggingen og politikken din. I grafer ser du endringer i befolkning, inntekt, pendling, beboernes tilfredshet, økonomiens størrelse, prisnivå og mer. Når du har endret politikk eller anlegg, sjekker du om livet blir bedre og hva som fortsatt mangler. Det var knappene til venstre.",
+      "flow": "Når du har sjekket byen og tenkt gjennom hva som skal bygges og hvordan budsjettet skal fordeles, lar du tiden gå med «Start» i cockpiten. Byggearbeidene går fremover, beboerne jobber, bedriftene produserer, og kommunens økonomi og poengene endrer seg. Det kan ta flere måneder før en plan gir effekt.",
+      "execute": "Når tiden har gått, ser du på resultatene og varslene. Løs eventuelle problemer i neste plan, og la tiden gå igjen. Byen vokser når du gjentar «planlegg – la tiden gå – se resultatet»."
     },
     "scenario4": {
       "title": "Bygg en jernbane",
