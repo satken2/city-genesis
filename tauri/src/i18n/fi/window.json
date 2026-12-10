@@ -155,6 +155,8 @@
     "epochRemaining": "Aikaa seuraavaan vuoroon",
     "epochStop": "Pysäytä aika",
     "epochResume": "Jatka aikaa",
+    "epochExtend": "Lisää 1 minuutti jäljellä olevaan aikaan",
+    "executeHold": "Pidä painettuna aloittaaksesi heti ilman vahvistusta",
     "budgetMeterLabel": "Budjetti",
     "budgetMeterTooltip": "(Viimeisimmät tulot − seuraavan vuoron arvioidut maksut) / viimeisimmät tulot",
     "scoreMeterLabel": "Pisteet",

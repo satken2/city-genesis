@@ -68,12 +68,6 @@
       "hide": "Skrýt",
       "description": "Karta vpravo nahoře, na které se postupně zobrazují výroky občanů"
     },
-    "epochInterval": {
-      "label": "Interval kol",
-      "description": "Když čas běží, další kolo začne automaticky po tomto intervalu. Při volbě „Automaticky“ se interval s rostoucím počtem obyvatel prodlužuje z {{min}} na {{max}} minut",
-      "auto": "Automaticky",
-      "minutes": "{{minutes}} min"
-    },
     "autosave": {
       "label": "Automatické ukládání",
       "description": "Na konci každého kola přepíše automatické uložení města",

@@ -18,7 +18,6 @@ export interface AppSettings {
   multi_display: boolean;
   popup_monitor_index: number;
   first_launch_presented: boolean;
-  epoch_interval_minutes: number | null;
   autosave: boolean;
 }
 
@@ -38,7 +37,6 @@ function defaults(): AppSettings {
     multi_display: false,
     popup_monitor_index: 0,
     first_launch_presented: false,
-    epoch_interval_minutes: null,
     autosave: true,
   };
 }
@@ -64,7 +62,6 @@ function normalize(raw: unknown): AppSettings {
     multi_display: pick("multi_display", (v) => typeof v === "boolean"),
     popup_monitor_index: pick("popup_monitor_index", isNumber),
     first_launch_presented: value.first_launch_presented === true || value.first_launch_tutorial_prompted === true,
-    epoch_interval_minutes: pick("epoch_interval_minutes", (v) => v === null || isNumber(v)),
     autosave: pick("autosave", (v) => typeof v === "boolean"),
   };
 }

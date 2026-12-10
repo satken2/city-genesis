@@ -155,6 +155,8 @@
     "epochRemaining": "Tid kvar till nästa omgång",
     "epochStop": "Stoppa tiden",
     "epochResume": "Återuppta tiden",
+    "epochExtend": "Lägg till 1 minut till den återstående tiden",
+    "executeHold": "Håll ned för att starta direkt utan bekräftelse",
     "budgetMeterLabel": "Budget",
     "budgetMeterTooltip": "(Senaste intäkter − beräknade utbetalningar nästa omgång) / senaste intäkter",
     "scoreMeterLabel": "Poäng",

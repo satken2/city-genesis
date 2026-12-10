@@ -68,12 +68,6 @@
       "hide": "Ocultar",
       "description": "Cartão no canto superior direito do ecrã que mostra, à vez, comentários dos moradores"
     },
-    "epochInterval": {
-      "label": "Intervalo entre turnos",
-      "description": "Enquanto o tempo corre, o turno seguinte começa automaticamente com este intervalo. Com «Automático», o intervalo aumenta de {{min}} para {{max}} minutos à medida que a população cresce",
-      "auto": "Automático",
-      "minutes": "{{minutes}} min"
-    },
     "autosave": {
       "label": "Guardar automaticamente",
       "description": "No fim de cada turno, guarda por cima do jogo guardado automaticamente da cidade",

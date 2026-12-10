@@ -61,7 +61,7 @@
     "cityGovernment": "Numele orașului, indicatorii principali și facilitățile municipalității. Redenumește orașul cu butonul creion; clic pe stemă ca să editezi stema și drapelul orașului.",
     "displayOptions": "Comută culorile și vizibilitatea clădirilor, drumurilor, parcelelor, cartierelor și altele.",
     "systemStats": "Timpul de procesare al ultimei ture și memoria folosită.",
-    "settings": "Limbă, dimensiunea textului, intervalul dintre ture, monitoare, volum etc.",
+    "settings": "Limbă, dimensiunea textului, monitoare, volum etc.",
     "climateEffects": "Temperatura, precipitațiile, însorirea și vântul actuale și efectul climei asupra producției facilităților.",
     "climateSettings": "Stabilește clima scenariului lună de lună. Trage punctele în sus sau în jos pentru temperatură, precipitații și însorire și granițele de culoare lateral pentru proporția vremii, apoi „Aplică”.",
     "cityInsignia": "Alege modelele și culorile stemei și ale drapelului orașului. Salvează cu „Aplică”; se schimbă și steagurile de pe clădiri.",

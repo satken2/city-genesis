@@ -61,7 +61,7 @@
     "cityGovernment": "Nazwa miasta, kluczowe wskaźniki i obiekty należące do miasta. Ołówkiem zmienisz nazwę, a kliknięcie herbu otwiera edycję herbu i flagi miasta.",
     "displayOptions": "Przełączaj kolorowanie i widoczność budynków, dróg, działek, dzielnic itd.",
     "systemStats": "Czas przetwarzania ostatniej tury i zużycie pamięci.",
-    "settings": "Język, rozmiar tekstu, odstęp tur, monitory, głośność i inne.",
+    "settings": "Język, rozmiar tekstu, monitory, głośność i inne.",
     "climateEffects": "Temperatura, opady, nasłonecznienie i wiatr w tym okresie oraz wpływ klimatu na produkcję obiektów.",
     "climateSettings": "Ustal klimat scenariusza dla każdego miesiąca. Przeciągaj punkty w pionie (temperatura, opady, nasłonecznienie), a granice kolorów w poziomie (udział pogody), potem „Zastosuj”.",
     "cityInsignia": "Wybierz wzór i kolory herbu i flagi miasta. Po „Zastosuj” nowa flaga pojawi się też na budynkach.",

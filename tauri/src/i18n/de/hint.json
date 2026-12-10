@@ -61,7 +61,7 @@
     "cityGovernment": "Stadtname, Kennzahlen und Einrichtungen der Stadt. Das Stiftsymbol benennt die Stadt um; Klick auf das Wappen bearbeitet Wappen und Stadtflagge.",
     "displayOptions": "Farbgebung und Sichtbarkeit von Gebäuden, Straßen, Grundstücken, Stadtbezirken usw. umschalten.",
     "systemStats": "Verarbeitungszeit der letzten Runde und Speichernutzung.",
-    "settings": "Sprache, Schriftgröße, Rundenintervall, Monitor, Lautstärke usw.",
+    "settings": "Sprache, Schriftgröße, Monitor, Lautstärke usw.",
     "climateEffects": "Temperatur, Niederschlag, Sonnenschein und Wind dieser Periode und der Klimaeinfluss auf die Produktion der Einrichtungen.",
     "climateSettings": "Klima des Szenarios je Monat festlegen. Punkte hoch/runter ziehen für Temperatur, Niederschlag und Sonne, Farbgrenzen seitwärts für den Wettermix, dann „Anwenden“.",
     "cityInsignia": "Motiv und Farben von Wappen und Stadtflagge wählen. „Übernehmen“ speichert; auch die Flaggen an Gebäuden ändern sich.",

@@ -31,6 +31,13 @@ export async function sendClockSettings(cycleSeconds: number, stopped: boolean, 
     windowType: "cockpit", entity: null, action: "clock:set", params: { cycle_seconds: cycleSeconds, stopped, hold_noon: holdNoon },
   });
 }
+/**
+ * 今の周期の残り時間を seconds 秒延ばす。Unity はその日の残りの太陽を遅くし、日没で元の速さへ戻す。
+ * 残り時間が無いとき(周期の終わり・実行中)は何もしない。Unity は clock:state で応える。
+ */
+export async function sendClockExtension(seconds: number): Promise<void> {
+  await invoke("send_window_action", { windowType: "cockpit", entity: null, action: "clock:extend", params: { seconds } });
+}
 /** appearances: the variant's appearance numbers, ascending, in the open city's pack or standard assets (standard itself is not listed). */
 export type PathAppearances = { variant: number; appearances: number[] };
 export const IPC_EVENT_PATH_APPEARANCES = "path:appearances";

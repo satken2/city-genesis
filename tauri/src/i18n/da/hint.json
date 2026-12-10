@@ -61,7 +61,7 @@
     "cityGovernment": "Byens navn, nøgletal og de anlæg, kommunen ejer. Omdøb byen med blyantsknappen; klik på byvåbenet for at redigere byvåben og byflag.",
     "displayOptions": "Slå farvekodning og visning af bygninger, veje, parceller, bydele m.m. til og fra.",
     "systemStats": "Behandlingstid for seneste runde og hukommelsesforbrug.",
-    "settings": "Sprog, tekststørrelse, rundeinterval, skærme, lydstyrke m.m.",
+    "settings": "Sprog, tekststørrelse, skærme, lydstyrke m.m.",
     "climateEffects": "Periodens temperatur, nedbør, solskin og vind, og hvordan klimaet påvirker anlæggenes produktion.",
     "climateSettings": "Fastsæt scenariets klima måned for måned. Træk punkter op eller ned for temperatur, nedbør og solskin, træk farvegrænser til siden for vejrfordelingen, og tryk på »Anvend«.",
     "cityInsignia": "Vælg motiv og farver til byvåben og byflag. Gem med »Anvend«; flagene på bygninger opdateres også.",

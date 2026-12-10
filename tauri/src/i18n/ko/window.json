@@ -155,6 +155,8 @@
     "epochRemaining": "다음 턴까지 남은 시간",
     "epochStop": "시간 멈추기",
     "epochResume": "시간 다시 진행",
+    "epochExtend": "남은 시간 1분 늘리기",
+    "executeHold": "길게 누르면 확인 없이 바로 시작",
     "budgetMeterLabel": "예산",
     "budgetMeterTooltip": "(최근 수입 − 다음 턴 지급 전망) / 최근 수입",
     "scoreMeterLabel": "점수",

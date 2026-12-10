@@ -68,12 +68,6 @@
       "hide": "Sembunyikan",
       "description": "Kartu di kanan atas layar yang menampilkan ucapan warga secara bergiliran"
     },
-    "epochInterval": {
-      "label": "Interval giliran",
-      "description": "Selama waktu berjalan, giliran berikutnya dimulai otomatis dengan interval ini. Dengan “Otomatis”, interval bertambah dari {{min}} hingga {{max}} menit seiring bertambahnya populasi",
-      "auto": "Otomatis",
-      "minutes": "{{minutes}} mnt"
-    },
     "autosave": {
       "label": "Simpan otomatis",
       "description": "Menimpa simpanan otomatis kota setiap kali giliran berakhir",

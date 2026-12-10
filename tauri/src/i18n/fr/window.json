@@ -155,6 +155,8 @@
     "epochRemaining": "Temps restant avant le prochain tour",
     "epochStop": "Arrêter le temps",
     "epochResume": "Reprendre le temps",
+    "epochExtend": "Ajouter 1 minute au temps restant",
+    "executeHold": "Maintenir pour démarrer immédiatement sans confirmation",
     "budgetMeterLabel": "Budget",
     "budgetMeterTooltip": "(Recettes récentes − paiements prévus du tour suivant) / recettes récentes",
     "scoreMeterLabel": "Score",

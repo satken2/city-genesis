@@ -61,7 +61,7 @@
     "cityGovernment": "A város neve, fő mutatói és saját létesítményei. A ceruza gombbal átnevezheted a várost; a címerre kattintva szerkesztheted a címert és a városzászlót.",
     "displayOptions": "Épületek, utak, telkek, kerületek stb. színezése és láthatósága.",
     "systemStats": "Az utolsó kör feldolgozási ideje és a memóriahasználat.",
-    "settings": "Nyelv, betűméret, körök közötti idő, monitorok, hangerő és egyebek.",
+    "settings": "Nyelv, betűméret, monitorok, hangerő és egyebek.",
     "climateEffects": "Az időszak hőmérséklete, csapadéka, napsütése és szele, valamint az éghajlat hatása a létesítmények termelésére.",
     "climateSettings": "A forgatókönyv havi éghajlata. Húzd a pontokat fel-le (hőmérséklet, csapadék, napsütés), a színhatárokat oldalra (időjárás aránya), majd nyomd meg az „Alkalmaz” gombot.",
     "cityInsignia": "Válaszd ki a címer és a városzászló motívumát és színeit. „Alkalmaz” után az épületek zászlói is frissülnek.",

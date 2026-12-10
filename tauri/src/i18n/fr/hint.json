@@ -61,7 +61,7 @@
     "cityGovernment": "Nom de la ville, indicateurs clés et installations municipales. Bouton crayon : renommer la ville ; cliquez sur le blason pour modifier blason et drapeau.",
     "displayOptions": "Change le code couleur et l'affichage des bâtiments, routes, parcelles, quartiers, etc.",
     "systemStats": "Durée de calcul du dernier tour et mémoire utilisée.",
-    "settings": "Langue, taille du texte, intervalle des tours, écrans, volume, etc.",
+    "settings": "Langue, taille du texte, écrans, volume, etc.",
     "climateEffects": "Température, précipitations, ensoleillement et vent de la période, et effet du climat sur la production des installations.",
     "climateSettings": "Réglez le climat du scénario mois par mois. Glissez les points verticalement (température, précipitations, ensoleillement) et les limites de couleur latéralement (météo), puis « Appliquer ».",
     "cityInsignia": "Choisissez motifs et couleurs du blason et du drapeau. « Appliquer » enregistre et met aussi à jour les drapeaux des bâtiments.",

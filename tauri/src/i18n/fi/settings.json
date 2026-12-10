@@ -68,12 +68,6 @@
       "hide": "Piilota",
       "description": "Näytön oikean yläkulman kortti, joka näyttää asukkaiden kommentteja vuorotellen"
     },
-    "epochInterval": {
-      "label": "Vuorojen väli",
-      "description": "Kun aika kulkee, seuraava vuoro alkaa automaattisesti tämän välein. Kun valittuna on ”Automaattinen”, väli pitenee {{min}} minuutista {{max}} minuuttiin väkiluvun kasvaessa",
-      "auto": "Automaattinen",
-      "minutes": "{{minutes}} min"
-    },
     "autosave": {
       "label": "Automaattitallennus",
       "description": "Tallentaa kaupungin automaattitallennuksen päälle jokaisen vuoron päätteeksi",

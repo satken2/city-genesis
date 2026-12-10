@@ -68,12 +68,6 @@
       "hide": "Ascunde",
       "description": "Card din colțul din dreapta sus al ecranului care afișează pe rând replicile locuitorilor"
     },
-    "epochInterval": {
-      "label": "Intervalul dintre ture",
-      "description": "Cât timp curge timpul, următoarea tură începe automat la acest interval. Cu „Automat”, intervalul crește de la {{min}} la {{max}} minute pe măsură ce populația crește",
-      "auto": "Automat",
-      "minutes": "{{minutes}} min"
-    },
     "autosave": {
       "label": "Salvare automată",
       "description": "La sfârșitul fiecărei ture suprascrie salvarea automată a orașului",

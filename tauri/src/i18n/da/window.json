@@ -155,6 +155,8 @@
     "epochRemaining": "Tid til næste runde",
     "epochStop": "Stop tiden",
     "epochResume": "Genoptag tiden",
+    "epochExtend": "Læg 1 minut til den resterende tid",
+    "executeHold": "Hold nede for at starte med det samme uden bekræftelse",
     "budgetMeterLabel": "Budget",
     "budgetMeterTooltip": "(Seneste indtægter − forventede udgifter i næste runde) / seneste indtægter",
     "scoreMeterLabel": "Score",

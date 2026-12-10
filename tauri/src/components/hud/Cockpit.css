@@ -296,7 +296,7 @@
 
 /* ─── Epoch countdown ─── */
 
-/* 次のエポックまでの残り時間(クリックで時間を停止・再開、停止中は黄色い枠)と、同じ高さの今すぐ開始ボタン。 */
+/* 残り時間の延長ボタン、次のエポックまでの残り時間(クリックで時間を停止・再開、停止中は黄色い枠)、同じ高さの今すぐ開始ボタン。 */
 .cockpit-epoch {
   display: flex;
   align-items: center;
@@ -357,6 +357,10 @@
   animation: cockpit-alert-pulse 1.2s infinite ease-in-out;
 }
 
+.cockpit-epoch-extend {
+  min-width: auto;
+}
+
 .cockpit-epoch-btn {
   width: 52px;
   height: 36px;
@@ -368,6 +372,7 @@
   border-radius: 8px;
   background: var(--ui-key-on-bg);
   color: var(--ui-key-on-fg);
+  position: relative;
   cursor: pointer;
   transition: background 0.15s, transform 0.1s;
   flex-shrink: 0;
@@ -393,6 +398,28 @@
   height: auto;
   pointer-events: none;
   filter: var(--ui-key-on-icon-filter);
+}
+
+/* 長押しの間、枠線が上の中央から左回りに伸びる。長さは Cockpit.tsx の EXECUTE_HOLD_MS で、1周すると開始する。 */
+.cockpit-epoch-hold {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cockpit-epoch-hold path {
+  fill: none;
+  stroke: var(--ui-key-on-fg);
+  stroke-width: 2;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: cockpit-epoch-hold linear forwards;
+}
+
+@keyframes cockpit-epoch-hold {
+  to { stroke-dashoffset: 0; }
 }
 
 /* ─── Epoch progress overlay ─── */

@@ -33,11 +33,13 @@
  *   stop/resume time (outlined in yellow while stopped), with a small start-now button beside it of the same height
  *   (opens the confirmation as before, where several epochs can be chosen).
  *   An epoch started by the countdown goes through the same checks as start now, and stops time when it cannot run.
+ *   左の + は押すたびに残り時間を1分延ばす(時間を固定している間は押せない)。
+ *   開始ボタンを1秒押し続けると、枠線が上の中央から左回りに1周して、確認せずに1ターンを始める。
+ *   途中で離せば通常のクリックとして確認を開く。
  *   通常モードではエポックが進むと手動停止を解除し、次のエポックは進行状態で始まる。
  *   時間を固定している間(チュートリアルと、通常モードで誰も住んでいない間。`useEpochClock`)は --:-- を出し、
  *   止める・進めるは切り替えられない(開始だけで進む)。
  *   通常モードで誰も住んでいない間は、開始ボタンが押せるようになると、その上で揺れる吹き出しが開始を促す。
- *   残り時間のツールチップには今の周期の長さも出す(「自動」では人口で変わるため)。
  *   進行中に残り1分を切ると警告アイコンと同じ赤点滅を始め、残り10秒を切ると1秒ごとに短い電子音を鳴らす。
  * - Epoch execution: from start until the simulation returns, an overlay covering the whole panel shows the core's
  *   progress (`epoch:progress_visible` from Rust). Afterwards the panel stays dimmed through the sunset until the
@@ -50,7 +52,7 @@
 import { PLAY_MODE_SCENARIO } from "../../constants";
 
 
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useTranslation } from "react-i18next";
@@ -97,6 +99,8 @@ import "./Cockpit.css";
 
 /** Polling interval for L1 (major) notifications in milliseconds. A longer interval suffices because notifications mainly change during epoch execution. */
 const L1_NOTIFICATION_POLL_INTERVAL_MS = 30_000;
+/** 開始ボタンの長押しで確認せずに始めるまでの時間。枠線が1周する時間でもある。 */
+const EXECUTE_HOLD_MS = 1000;
 
 export function Cockpit() {
   const { t, i18n } = useTranslation();
@@ -362,32 +366,67 @@ export function Cockpit() {
     return true;
   }, [populationLimitReached, t]);
 
-  const handleExecuteClick = useCallback(() => {
-    if (notifyPopulationLimit()) return;
-    void openRegisteredWindow("epoch_confirm");
-  }, [notifyPopulationLimit]);
-
-  const runDueEpoch = useCallback((stop: () => void) => {
-    if (notifyPopulationLimit()) {
-      stop();
-      return;
-    }
-    void executeEpochs({ apiBaseUrl, count: 1, t, language: i18n.language })
-      .then((outcome) => {
-        if (outcome === "failed" || outcome === "population-limit") stop();
-      })
-      .catch(console.error);
+  /** 確認せずに1ターンを始める。始められなかったら false。 */
+  const runEpochNow = useCallback(async () => {
+    if (notifyPopulationLimit()) return false;
+    const outcome = await executeEpochs({ apiBaseUrl, count: 1, t, language: i18n.language });
+    return outcome !== "failed" && outcome !== "population-limit";
   }, [apiBaseUrl, i18n.language, notifyPopulationLimit, t]);
 
-  const { clock, stopped, holdNoon, awaitingResidents, intervalMinutes, sfxVolume, toggleStopped } = useEpochClock({
+  const runDueEpoch = useCallback((stop: () => void) => {
+    void runEpochNow()
+      .then((started) => {
+        if (!started) stop();
+      })
+      .catch(console.error);
+  }, [runEpochNow]);
+
+  const { clock, stopped, holdNoon, awaitingResidents, sfxVolume, toggleStopped, extendClock } = useEpochClock({
     visible,
     playMode,
     population,
     blocked: isLocked,
     sessionId,
     epochSeq,
+    epochExecuting,
     onDue: runDueEpoch,
   });
+
+  const [executeHolding, setExecuteHolding] = useState(false);
+  const executeHoldTimerRef = useRef<number | undefined>(undefined);
+  // 長押しで始めたあとに届くクリックで確認を開かないための印。押し始めるたびに下ろす。
+  const executeHeldRef = useRef(false);
+
+  const cancelExecuteHold = useCallback(() => {
+    window.clearTimeout(executeHoldTimerRef.current);
+    setExecuteHolding(false);
+  }, []);
+
+  // 長押しの途中でタイマー満了などのエポックが始まったら、続けて2回始めないよう取り消す。
+  useEffect(() => {
+    if (epochExecuting) cancelExecuteHold();
+  }, [epochExecuting, cancelExecuteHold]);
+
+  const handleExecutePointerDown = useCallback((event: PointerEvent<HTMLButtonElement>) => {
+    if (event.button !== 0) return;
+    executeHeldRef.current = false;
+    setExecuteHolding(true);
+    executeHoldTimerRef.current = window.setTimeout(() => {
+      executeHeldRef.current = true;
+      setExecuteHolding(false);
+      void runEpochNow().catch(console.error);
+    }, EXECUTE_HOLD_MS);
+  }, [runEpochNow]);
+
+  const handleExecuteClick = useCallback((event: MouseEvent<HTMLButtonElement>) => {
+    if (executeHeldRef.current) {
+      executeHeldRef.current = false;
+      event.stopPropagation();
+      return;
+    }
+    if (notifyPopulationLimit()) return;
+    void openRegisteredWindow("epoch_confirm");
+  }, [notifyPopulationLimit]);
 
   const handleCockpitClick = useCallback((event: MouseEvent<HTMLDivElement>) => {
     const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button");
@@ -409,16 +448,12 @@ export function Cockpit() {
   const warningCount = l1Notifications.length - cautionCount;
   // The overlay blocks input itself; dimming the panel under it would dim the overlay too.
   const dimmed = epochExecuting && !progressVisible;
-  // 時間を固定している間は周期も切り替えも無いので、名前だけを出す。
+  // 時間を固定している間は切り替えられないので、名前だけを出す。
   const epochClockTitle = [
     t("taskbar.epochRemaining"),
-    ...(holdNoon || intervalMinutes === null
-      ? []
-      : [
-          `${t("settings.epochInterval.label")}: ${t("settings.epochInterval.minutes", { minutes: intervalMinutes })}`,
-          t(stopped ? "taskbar.epochResume" : "taskbar.epochStop"),
-        ]),
+    ...(holdNoon ? [] : [t(stopped ? "taskbar.epochResume" : "taskbar.epochStop")]),
   ].join(" — ");
+  const executeTitle = `${t("taskbar.menuExecute")} — ${t("taskbar.executeHold")}`;
 
   return (
     <div
@@ -517,6 +552,16 @@ export function Cockpit() {
         </button>
 
         <div className="cockpit-epoch">
+          <button
+            className="cockpit-epoch-time cockpit-epoch-extend"
+            type="button"
+            title={t("taskbar.epochExtend")}
+            aria-label={t("taskbar.epochExtend")}
+            disabled={isLocked || holdNoon}
+            onClick={extendClock}
+          >
+            +
+          </button>
           <EpochCountdown
             clock={clock}
             stopped={stopped}
@@ -531,12 +576,25 @@ export function Cockpit() {
             id="execute"
             className="cockpit-epoch-btn"
             type="button"
-            title={t("taskbar.menuExecute")}
+            title={executeTitle}
             aria-label={t("taskbar.menuExecute")}
             disabled={isLocked}
             onClick={handleExecuteClick}
+            onPointerDown={handleExecutePointerDown}
+            onPointerUp={cancelExecuteHold}
+            onPointerLeave={cancelExecuteHold}
+            onPointerCancel={cancelExecuteHold}
           >
             <img src={iconUrl("menu_execute.png")} alt="" className="cockpit-epoch-img" draggable={false} />
+            {executeHolding && (
+              <svg className="cockpit-epoch-hold" viewBox="0 0 52 36" aria-hidden="true">
+                <path
+                  d="M26 1H8A7 7 0 0 0 1 8V28A7 7 0 0 0 8 35H44A7 7 0 0 0 51 28V8A7 7 0 0 0 44 1Z"
+                  pathLength={100}
+                  style={{ animationDuration: `${EXECUTE_HOLD_MS}ms` }}
+                />
+              </svg>
+            )}
           </button>
         </div>
       </div>

@@ -61,7 +61,7 @@
     "cityGovernment": "Nome della città, indicatori principali e strutture comunali. Rinomina la città con la matita; clicca sullo stemma per modificare stemma e bandiera cittadina.",
     "displayOptions": "Cambia colorazione e visibilità di edifici, strade, lotti, quartieri e altro.",
     "systemStats": "Tempo di elaborazione dell'ultimo turno e uso della memoria.",
-    "settings": "Lingua, dimensione testo, intervallo tra i turni, monitor, volume e altro.",
+    "settings": "Lingua, dimensione testo, monitor, volume e altro.",
     "climateEffects": "Temperatura, precipitazioni, soleggiamento e vento del periodo, ed effetto del clima sulla produzione delle strutture.",
     "climateSettings": "Imposta il clima dello scenario mese per mese. Trascina i punti su e giù per temperatura, precipitazioni e soleggiamento, i confini dei colori di lato per i tipi di tempo, poi “Applica”.",
     "cityInsignia": "Scegli figure e colori di stemma e bandiera. Salvando con “Applica”, la bandiera cambia anche sugli edifici.",

@@ -68,12 +68,6 @@
       "hide": "不显示",
       "description": "在画面右上方依次显示市民发言的卡片"
     },
-    "epochInterval": {
-      "label": "回合间隔",
-      "description": "时间流动时，下一回合会按此间隔自动开始。选择“自动”时，间隔会随人口增长从 {{min}} 分钟延长到 {{max}} 分钟",
-      "auto": "自动",
-      "minutes": "{{minutes}} 分钟"
-    },
     "autosave": {
       "label": "自动保存",
       "description": "每回合结束时覆盖该城市的自动存档",

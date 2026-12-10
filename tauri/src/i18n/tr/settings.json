@@ -68,12 +68,6 @@
       "hide": "Gizle",
       "description": "Ekranın sağ üstünde vatandaşların sözlerini sırayla gösteren karttır"
     },
-    "epochInterval": {
-      "label": "Tur aralığı",
-      "description": "Zaman akarken bir sonraki tur bu aralıkla otomatik olarak başlar. “Otomatik” seçildiğinde aralık, nüfus arttıkça {{min}} dakikadan {{max}} dakikaya uzar",
-      "auto": "Otomatik",
-      "minutes": "{{minutes}} dk"
-    },
     "autosave": {
       "label": "Otomatik kayıt",
       "description": "Her tur sonunda şehrin otomatik kaydının üzerine yazar",

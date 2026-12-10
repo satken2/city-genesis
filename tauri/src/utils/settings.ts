@@ -27,8 +27,6 @@ export type AppSettings = {
   popup_monitor_index: number;
   /** 初回の案内を提示済みか。 */
   first_launch_presented: boolean;
-  /** 時間を止めていないとき、次のエポックが自動で始まるまでの分数。null は人口で決まる「自動」(`hud/useEpochClock`)。 */
-  epoch_interval_minutes: number | null;
   /** ターンが終わるたびに都市の自動保存へ上書きするか。コアの終了時の自動保存はこの設定によらない。 */
   autosave: boolean;
 };

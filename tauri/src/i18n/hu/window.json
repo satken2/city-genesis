@@ -155,6 +155,8 @@
     "epochRemaining": "Hátralévő idő a következő körig",
     "epochStop": "Idő megállítása",
     "epochResume": "Idő folytatása",
+    "epochExtend": "1 perc hozzáadása a hátralévő időhöz",
+    "executeHold": "Nyomva tartva azonnal, megerősítés nélkül indul",
     "budgetMeterLabel": "Költségvetés",
     "budgetMeterTooltip": "(Legutóbbi bevétel − a következő kör várható kifizetései) / legutóbbi bevétel",
     "scoreMeterLabel": "Pontszám",

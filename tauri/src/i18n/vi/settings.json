@@ -68,12 +68,6 @@
       "hide": "Ẩn",
       "description": "Thẻ ở góc trên bên phải màn hình lần lượt hiển thị lời của cư dân"
     },
-    "epochInterval": {
-      "label": "Khoảng cách giữa các lượt",
-      "description": "Khi thời gian đang chạy, lượt tiếp theo tự động bắt đầu sau khoảng này. Với “Tự động”, khoảng cách tăng dần từ {{min}} lên {{max}} phút khi dân số tăng",
-      "auto": "Tự động",
-      "minutes": "{{minutes}} phút"
-    },
     "autosave": {
       "label": "Tự động lưu",
       "description": "Lưu đè lên bản tự động lưu của thành phố mỗi khi kết thúc lượt",

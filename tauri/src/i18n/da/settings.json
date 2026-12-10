@@ -68,12 +68,6 @@
       "hide": "Skjul",
       "description": "Kort øverst til højre på skærmen, der viser borgernes bemærkninger på skift"
     },
-    "epochInterval": {
-      "label": "Rundeinterval",
-      "description": "Mens tiden går, starter den næste runde automatisk med dette interval. Med »Automatisk« bliver intervallet længere, fra {{min}} til {{max}} minutter, efterhånden som indbyggertallet vokser",
-      "auto": "Automatisk",
-      "minutes": "{{minutes}} min."
-    },
     "autosave": {
       "label": "Automatisk gemning",
       "description": "Overskriver byens automatiske gemning, hver gang en runde slutter",

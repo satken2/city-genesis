@@ -61,7 +61,7 @@
     "cityGovernment": "Nama kota, indikator utama, dan fasilitas milik kota. Ganti nama kota dengan tombol pensil; klik lambang untuk mengedit lambang dan bendera kota.",
     "displayOptions": "Ganti pewarnaan dan visibilitas bangunan, jalan, kavling, distrik, dan lainnya.",
     "systemStats": "Waktu proses giliran terakhir dan penggunaan memori.",
-    "settings": "Bahasa, ukuran teks, interval giliran, monitor, volume, dan lainnya.",
+    "settings": "Bahasa, ukuran teks, monitor, volume, dan lainnya.",
     "climateEffects": "Suhu, curah hujan, sinar matahari, dan angin periode ini, serta pengaruh iklim pada produksi fasilitas.",
     "climateSettings": "Atur iklim skenario per bulan. Seret titik ke atas/bawah untuk suhu, curah hujan, dan sinar matahari, seret batas warna ke kiri/kanan untuk komposisi cuaca, lalu tekan “Terapkan”.",
     "cityInsignia": "Pilih motif dan warna lambang serta bendera kota. Simpan dengan “Terapkan”; bendera pada bangunan juga ikut berubah.",

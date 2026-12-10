@@ -68,12 +68,6 @@
       "hide": "Não mostrar",
       "description": "Cartão no canto superior direito da tela que mostra, um a um, comentários dos cidadãos"
     },
-    "epochInterval": {
-      "label": "Intervalo entre turnos",
-      "description": "Enquanto o tempo corre, o próximo turno começa automaticamente nesse intervalo. Com “Automático”, o intervalo aumenta de {{min}} para {{max}} minutos à medida que a população cresce",
-      "auto": "Automático",
-      "minutes": "{{minutes}} min"
-    },
     "autosave": {
       "label": "Salvamento automático",
       "description": "Ao fim de cada turno, sobrescreve o salvamento automático da cidade",

@@ -68,12 +68,6 @@
       "hide": "Elrejtés",
       "description": "A képernyő jobb felső sarkában a lakosok megszólalásait sorban megjelenítő kártya"
     },
-    "epochInterval": {
-      "label": "Körök közötti idő",
-      "description": "Amíg az idő halad, a következő kör ennyi idő után automatikusan elindul. Az „Automatikus” beállításnál ez az idő a népesség növekedésével {{min}} percről {{max}} percre nő",
-      "auto": "Automatikus",
-      "minutes": "{{minutes}} perc"
-    },
     "autosave": {
       "label": "Automatikus mentés",
       "description": "Minden kör végén felülírja a város automatikus mentését",

@@ -155,6 +155,8 @@
     "epochRemaining": "Thời gian còn lại đến lượt tiếp theo",
     "epochStop": "Dừng thời gian",
     "epochResume": "Tiếp tục thời gian",
+    "epochExtend": "Thêm 1 phút vào thời gian còn lại",
+    "executeHold": "Nhấn giữ để bắt đầu ngay mà không cần xác nhận",
     "budgetMeterLabel": "Ngân sách",
     "budgetMeterTooltip": "(Thu nhập gần nhất − khoản chi dự kiến lượt tới) / thu nhập gần nhất",
     "scoreMeterLabel": "Điểm",

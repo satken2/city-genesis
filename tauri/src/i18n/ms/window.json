@@ -155,6 +155,8 @@
     "epochRemaining": "Masa sehingga giliran seterusnya",
     "epochStop": "Hentikan masa",
     "epochResume": "Sambung masa",
+    "epochExtend": "Tambah 1 minit pada baki masa",
+    "executeHold": "Tekan lama untuk terus mula tanpa pengesahan",
     "budgetMeterLabel": "Belanjawan",
     "budgetMeterTooltip": "(Hasil terkini − anggaran bayaran giliran seterusnya) / hasil terkini",
     "scoreMeterLabel": "Skor",

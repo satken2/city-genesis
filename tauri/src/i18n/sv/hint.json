@@ -61,7 +61,7 @@
     "cityGovernment": "Stadens namn, nyckeltal och de anläggningar staden äger. Byt namn med pennknappen; klicka på stadsvapnet för att redigera stadsvapen och stadsflagga.",
     "displayOptions": "Växla färgkodning och synlighet för byggnader, vägar, tomter, stadsdelar m.m.",
     "systemStats": "Senaste omgångens beräkningstid och minnesanvändning.",
-    "settings": "Språk, textstorlek, omgångsintervall, skärmar, volym m.m.",
+    "settings": "Språk, textstorlek, skärmar, volym m.m.",
     "climateEffects": "Periodens temperatur, nederbörd, solsken och vind, och hur klimatet påverkar anläggningarnas produktion.",
     "climateSettings": "Bestäm scenariots klimat månad för månad. Dra punkter upp eller ned för temperatur, nederbörd och solsken, dra färggränser i sidled för vädrets fördelning och tryck på ”Verkställ”.",
     "cityInsignia": "Välj motiv och färger för stadsvapen och stadsflagga. Spara med ”Verkställ”; även flaggorna på byggnader uppdateras.",

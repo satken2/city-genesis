@@ -44,8 +44,6 @@ pub struct AppSettings {
     /// 初回の案内を提示済みか。以前の確認画面を見たプレイヤーも引き継ぐ。
     #[serde(alias = "first_launch_tutorial_prompted")]
     pub first_launch_presented: bool,
-    /// 時間を止めていないとき、次のエポックが自動で始まるまでの分数。None は人口で決まる「自動」(UI が分数を決める)。
-    pub epoch_interval_minutes: Option<u32>,
     /// ターンが終わるたびに都市の自動保存へ上書きするか。コアの終了時の自動保存はこの設定によらない。
     pub autosave: bool,
 }
@@ -69,7 +67,6 @@ impl Default for AppSettings {
             multi_display: false,
             popup_monitor_index: 0,
             first_launch_presented: false,
-            epoch_interval_minutes: None,
             autosave: true,
         }
     }

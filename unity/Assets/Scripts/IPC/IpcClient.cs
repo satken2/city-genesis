@@ -135,6 +135,8 @@ public class IpcClient : MonoBehaviour
         }
         remove { _onClockSet -= value; }
     }
+    // Seconds the UI adds to the current cycle's remaining time.
+    public event Action<float> OnClockExtend;
     // End of an epoch's presentation (false): the city has been refetched after the sunset, or the run failed. The start arrives as OnEpochPrepare.
     public event Action<bool> OnEpochExecuting;
     // Start of an epoch execution (argument: execution ID). The UI starts the HTTP execution after EmitEpochReady returns the ID.
@@ -948,6 +950,10 @@ public class IpcClient : MonoBehaviour
                         bool.TryParse(GetParamString(payload, "stopped"), out bool stopped) && stopped,
                         bool.TryParse(GetParamString(payload, "hold_noon"), out bool holdNoon) && holdNoon);
                     _onClockSet?.Invoke(_clockSettings.Value.cycleSeconds, _clockSettings.Value.stopped, _clockSettings.Value.holdNoon);
+                    break;
+
+                case "clock:extend":
+                    OnClockExtend?.Invoke(GetParamFloat(payload, "seconds"));
                     break;
 
                 case "epoch:executing":

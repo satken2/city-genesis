@@ -155,6 +155,8 @@
     "epochRemaining": "Resterende tijd tot de volgende beurt",
     "epochStop": "Tijd stilzetten",
     "epochResume": "Tijd hervatten",
+    "epochExtend": "1 minuut aan de resterende tijd toevoegen",
+    "executeHold": "Ingedrukt houden om direct te starten zonder bevestiging",
     "budgetMeterLabel": "Begroting",
     "budgetMeterTooltip": "(Recente inkomsten − verwachte uitgaven volgende beurt) / recente inkomsten",
     "scoreMeterLabel": "Score",

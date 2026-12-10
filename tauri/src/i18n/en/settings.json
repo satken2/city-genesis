@@ -68,12 +68,6 @@
       "hide": "Hide",
       "description": "Card at the top right of the screen that shows residents' remarks in turn"
     },
-    "epochInterval": {
-      "label": "Turn interval",
-      "description": "While time is running, the next turn starts automatically at this interval. With “Auto”, the interval lengthens from {{min}} to {{max}} minutes as the population grows",
-      "auto": "Auto",
-      "minutes": "{{minutes}} min"
-    },
     "autosave": {
       "label": "Autosave",
       "description": "Overwrites this city's autosave each time a turn ends",

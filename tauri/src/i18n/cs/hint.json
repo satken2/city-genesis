@@ -61,7 +61,7 @@
     "cityGovernment": "Název města, hlavní ukazatele a zařízení v majetku města. Tužkou název změníte, kliknutím na znak otevřete úpravu znaku a městské vlajky.",
     "displayOptions": "Přepínání barevného rozlišení a viditelnosti budov, silnic, parcel, čtvrtí aj.",
     "systemStats": "Doba zpracování posledního kola a využití paměti.",
-    "settings": "Jazyk, velikost textu, interval kol, monitory, hlasitost a další.",
+    "settings": "Jazyk, velikost textu, monitory, hlasitost a další.",
     "climateEffects": "Teplota, srážky, oslunění a vítr v tomto období a vliv klimatu na výrobu v zařízeních.",
     "climateSettings": "Nastavte klima scénáře po měsících. Tažením bodů nahoru a dolů měníte teplotu, srážky a oslunění, tažením barevných hranic do stran podíl počasí; pak „Použít“.",
     "cityInsignia": "Vyberte motiv a barvy znaku a městské vlajky. Po „Použít“ se nová vlajka objeví i na budovách.",

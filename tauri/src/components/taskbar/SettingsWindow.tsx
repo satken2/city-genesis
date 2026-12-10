@@ -34,7 +34,6 @@ import {
   resolveSupportedLanguage,
 } from "../../utils/locale";
 import { SettingsRow } from "../common/SettingsRow";
-import { AUTO_INTERVAL_MAX_MINUTES, AUTO_INTERVAL_MIN_MINUTES } from "../hud/useEpochClock";
 import { defaultCurrencyUnit } from "../../utils/money";
 import "./SettingsWindow.css";
 import { useHintbarText } from "../../utils/hintbar";
@@ -54,9 +53,6 @@ const VOLUME_KEYS = [
 /** Accepted custom font size range in pixels */
 const FONT_SIZE_MIN = 8;
 const FONT_SIZE_MAX = 32;
-
-/** 次のエポックが自動で始まるまでの分数の選択肢。null は人口で決まる「自動」。 */
-const EPOCH_INTERVAL_MINUTES = [null, 5, 10, 15, 20, 30] as const;
 
 /**
  * Whether GPU acceleration settings are enabled.
@@ -96,7 +92,6 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const [uiTheme, setUiTheme] = useState<string>(UI_THEMES[0]);
   const [uiColorMode, setUiColorMode] = useState<string>(UI_COLOR_MODES[0]);
   // undefined は読み込み前。
-  const [epochIntervalMinutes, setEpochIntervalMinutes] = useState<number | null | undefined>(undefined);
   const [autosave, setAutosave] = useState<boolean | undefined>(undefined);
 
   const [multiDisplay, setMultiDisplay] = useState(false);
@@ -131,7 +126,6 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
         setCitizenVoiceVisible(settings.citizen_voice_visible !== false);
         setUiTheme(settings.ui_theme);
         setUiColorMode(settings.ui_color_mode);
-        setEpochIntervalMinutes(settings.epoch_interval_minutes);
         setAutosave(settings.autosave);
         setMultiDisplay(settings.multi_display === true);
       })
@@ -307,12 +301,6 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   function handleCitizenVoiceVisibleChange(next: boolean) {
     setCitizenVoiceVisible(next);
     void persistCurrentSettings({ citizen_voice_visible: next });
-  }
-
-  /** コックピットが settings-updated を受けて Unity の時計へ渡す。 */
-  function handleEpochIntervalChange(next: number | null) {
-    setEpochIntervalMinutes(next);
-    void persistCurrentSettings({ epoch_interval_minutes: next });
   }
 
   /** ターンの実行(`utils/epochExecution`)が終わるたびに読む。 */
@@ -508,24 +496,6 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
                   type="button"
                 >
                   {t(value ? "settings.citizenVoice.show" : "settings.citizenVoice.hide")}
-                </button>
-              ))}
-            </div>
-          </SettingsRow>
-
-          <SettingsRow
-            label={t("settings.epochInterval.label")}
-            description={t("settings.epochInterval.description", { min: AUTO_INTERVAL_MIN_MINUTES, max: AUTO_INTERVAL_MAX_MINUTES })}
-          >
-            <div className="settings-seg">
-              {EPOCH_INTERVAL_MINUTES.map((value) => (
-                <button
-                  key={value ?? "auto"}
-                  className={`settings-seg-btn ${epochIntervalMinutes === value ? "active" : ""}`}
-                  onClick={() => handleEpochIntervalChange(value)}
-                  type="button"
-                >
-                  {value === null ? t("settings.epochInterval.auto") : t("settings.epochInterval.minutes", { minutes: value })}
                 </button>
               ))}
             </div>

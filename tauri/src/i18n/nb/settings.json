@@ -68,12 +68,6 @@
       "hide": "Skjul",
       "description": "Kort øverst til høyre på skjermen som viser hva innbyggerne sier, ett utsagn om gangen"
     },
-    "epochInterval": {
-      "label": "Rundeintervall",
-      "description": "Mens tiden går, starter neste runde automatisk med dette intervallet. Med «Automatisk» blir intervallet lengre, fra {{min}} til {{max}} minutter, etter hvert som befolkningen vokser",
-      "auto": "Automatisk",
-      "minutes": "{{minutes}} min"
-    },
     "autosave": {
       "label": "Autolagring",
       "description": "Overskriver byens autolagring hver gang en runde er ferdig",

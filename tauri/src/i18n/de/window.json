@@ -155,6 +155,8 @@
     "epochRemaining": "Verbleibende Zeit bis zur nächsten Runde",
     "epochStop": "Zeit anhalten",
     "epochResume": "Zeit fortsetzen",
+    "epochExtend": "1 Minute zur verbleibenden Zeit hinzufügen",
+    "executeHold": "Gedrückt halten, um sofort ohne Bestätigung zu starten",
     "budgetMeterLabel": "Budget",
     "budgetMeterTooltip": "(Letzte Einnahmen − erwartete Zahlungen der nächsten Runde) / letzte Einnahmen",
     "scoreMeterLabel": "Wertung",

@@ -155,6 +155,8 @@
     "epochRemaining": "Time until the next turn",
     "epochStop": "Stop time",
     "epochResume": "Resume time",
+    "epochExtend": "Add 1 minute to the remaining time",
+    "executeHold": "Hold to start right away without confirming",
     "budgetMeterLabel": "Budget",
     "budgetMeterTooltip": "(Recent revenue − next turn projected payments) / recent revenue",
     "scoreMeterLabel": "Score",

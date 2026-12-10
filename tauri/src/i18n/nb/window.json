@@ -155,6 +155,8 @@
     "epochRemaining": "Tid til neste runde",
     "epochStop": "Stopp tiden",
     "epochResume": "Fortsett tiden",
+    "epochExtend": "Legg 1 minutt til gjenværende tid",
+    "executeHold": "Hold inne for å starte med en gang uten bekreftelse",
     "budgetMeterLabel": "Budsjett",
     "budgetMeterTooltip": "(Siste inntekter − forventede utbetalinger neste runde) / siste inntekter",
     "scoreMeterLabel": "Poeng",

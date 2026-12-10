@@ -155,6 +155,8 @@
     "epochRemaining": "次のターンまでの残り時間",
     "epochStop": "時間を止める",
     "epochResume": "時間を進める",
+    "epochExtend": "残り時間を1分延ばす",
+    "executeHold": "長押しで確認せずにすぐ始める",
     "budgetMeterLabel": "予算",
     "budgetMeterTooltip": "(直近の収入 − 次ターン支払見込み) / 直近の収入",
     "scoreMeterLabel": "スコア",

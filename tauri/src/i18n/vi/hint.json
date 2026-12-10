@@ -61,7 +61,7 @@
     "cityGovernment": "Tên thành phố, các chỉ số chính và các công trình thành phố sở hữu. Đổi tên bằng nút bút chì; nhấp huy hiệu để sửa huy hiệu và cờ thành phố.",
     "displayOptions": "Chuyển cách tô màu và hiển thị tòa nhà, đường, lô đất, khu vực…",
     "systemStats": "Thời gian xử lý lượt gần nhất và bộ nhớ đang dùng.",
-    "settings": "Ngôn ngữ, cỡ chữ, khoảng cách giữa các lượt, màn hình, âm lượng…",
+    "settings": "Ngôn ngữ, cỡ chữ, màn hình, âm lượng…",
     "climateEffects": "Nhiệt độ, lượng mưa, ánh nắng, tốc độ gió hiện tại và ảnh hưởng của khí hậu đến sản xuất của các cơ sở.",
     "climateSettings": "Đặt khí hậu của kịch bản theo từng tháng. Kéo điểm lên xuống để chỉnh nhiệt độ, lượng mưa, ánh nắng; kéo ranh giới màu sang ngang để chỉnh tỷ lệ thời tiết, rồi nhấn “Áp dụng”.",
     "cityInsignia": "Chọn hình và màu cho huy hiệu và cờ thành phố. Lưu bằng “Áp dụng”; cờ trên các tòa nhà cũng đổi theo.",

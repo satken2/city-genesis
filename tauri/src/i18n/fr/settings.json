@@ -68,12 +68,6 @@
       "hide": "Masquer",
       "description": "Carte en haut à droite de l'écran qui affiche tour à tour les propos des habitants"
     },
-    "epochInterval": {
-      "label": "Intervalle entre les tours",
-      "description": "Tant que le temps s’écoule, le tour suivant démarre automatiquement à cet intervalle. Avec « Automatique », l’intervalle s’allonge de {{min}} à {{max}} minutes à mesure que la population augmente",
-      "auto": "Automatique",
-      "minutes": "{{minutes}} min"
-    },
     "autosave": {
       "label": "Sauvegarde automatique",
       "description": "À la fin de chaque tour, écrase la sauvegarde automatique de la ville",

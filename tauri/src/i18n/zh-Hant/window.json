@@ -155,6 +155,8 @@
     "epochRemaining": "距下一回合的剩餘時間",
     "epochStop": "停止時間",
     "epochResume": "繼續時間",
+    "epochExtend": "剩餘時間延長1分鐘",
+    "executeHold": "長按可不經確認立即開始",
     "budgetMeterLabel": "預算",
     "budgetMeterTooltip": "(近期收入 − 下一回合預估支付) / 近期收入",
     "scoreMeterLabel": "評分",

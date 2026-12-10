@@ -61,7 +61,7 @@
     "cityGovernment": "Nombre de la ciudad, indicadores clave e instalaciones municipales. Cambia el nombre con el botón del lápiz; haz clic en el escudo para editar el escudo y la bandera.",
     "displayOptions": "Cambia los colores y la visibilidad de edificios, vías, parcelas, distritos y más.",
     "systemStats": "Tiempo de proceso del último turno y uso de memoria.",
-    "settings": "Idioma, tamaño de letra, intervalo entre turnos, monitores, volumen y más.",
+    "settings": "Idioma, tamaño de letra, monitores, volumen y más.",
     "climateEffects": "Temperatura, precipitación, soleamiento y viento del periodo, y cómo afecta el clima a la producción de las instalaciones.",
     "climateSettings": "Fija el clima del escenario mes a mes. Arrastra los puntos arriba o abajo para temperatura, precipitación y soleamiento, y los límites de color a los lados para el tiempo; luego «Aplicar».",
     "cityInsignia": "Elige figuras y colores del escudo y la bandera. Al guardar con «Aplicar», también cambian las banderas de los edificios.",

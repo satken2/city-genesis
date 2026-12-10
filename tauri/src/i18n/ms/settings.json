@@ -68,12 +68,6 @@
       "hide": "Sembunyikan",
       "description": "Kad di penjuru kanan atas skrin yang memaparkan kata-kata warga kota secara bergilir"
     },
-    "epochInterval": {
-      "label": "Selang giliran",
-      "description": "Selagi masa berjalan, giliran seterusnya bermula secara automatik pada selang ini. Dengan “Automatik”, selang bertambah daripada {{min}} hingga {{max}} minit apabila penduduk bertambah",
-      "auto": "Automatik",
-      "minutes": "{{minutes}} min"
-    },
     "autosave": {
       "label": "Simpan automatik",
       "description": "Menyimpan ganti simpanan automatik bandar setiap kali giliran tamat",

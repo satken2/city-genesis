@@ -155,6 +155,8 @@
     "epochRemaining": "Sonraki tura kalan süre",
     "epochStop": "Zamanı durdur",
     "epochResume": "Zamanı sürdür",
+    "epochExtend": "Kalan süreye 1 dakika ekle",
+    "executeHold": "Onay olmadan hemen başlatmak için basılı tutun",
     "budgetMeterLabel": "Bütçe",
     "budgetMeterTooltip": "(Son gelir − sonraki turun tahmini ödemeleri) / son gelir",
     "scoreMeterLabel": "Puan",

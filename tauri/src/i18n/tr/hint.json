@@ -61,7 +61,7 @@
     "cityGovernment": "Şehir adı, temel göstergeler ve belediyeye ait tesisler. Kalem düğmesiyle şehrin adını değiştirin; armaya tıklayarak armayı ve şehir bayrağını düzenleyin.",
     "displayOptions": "Binaların, yolların, parsellerin, mahallelerin vb. renklendirmesini ve görünürlüğünü değiştirin.",
     "systemStats": "Son turun işlem süresi ve bellek kullanımı.",
-    "settings": "Dil, yazı boyutu, tur aralığı, monitör, ses düzeyi vb. ayarlar.",
+    "settings": "Dil, yazı boyutu, monitör, ses düzeyi vb. ayarlar.",
     "climateEffects": "Bu dönemin sıcaklığı, yağışı, güneşlenmesi ve rüzgârı ile iklimin tesislerin üretimine etkisi.",
     "climateSettings": "Senaryonun iklimini ay ay belirleyin. Sıcaklık, yağış ve güneşlenme için noktaları yukarı-aşağı, hava durumu oranı için renk sınırlarını sağa-sola sürükleyin, sonra “Uygula” düğmesine basın.",
     "cityInsignia": "Armanın ve şehir bayrağının desenini ve renklerini seçin. “Uygula” ile kaydedince binalardaki bayraklar da değişir.",

@@ -155,6 +155,8 @@
     "epochRemaining": "Timp rămas până la următoarea tură",
     "epochStop": "Oprește timpul",
     "epochResume": "Reia timpul",
+    "epochExtend": "Adaugă 1 minut la timpul rămas",
+    "executeHold": "Ține apăsat pentru a începe imediat fără confirmare",
     "budgetMeterLabel": "Buget",
     "budgetMeterTooltip": "(Venituri recente − plăți estimate pentru tura următoare) / venituri recente",
     "scoreMeterLabel": "Scor",

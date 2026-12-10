@@ -155,6 +155,8 @@
     "epochRemaining": "Tempo restante até o próximo turno",
     "epochStop": "Parar o tempo",
     "epochResume": "Retomar o tempo",
+    "epochExtend": "Adicionar 1 minuto ao tempo restante",
+    "executeHold": "Segure para iniciar imediatamente sem confirmar",
     "budgetMeterLabel": "Orçamento",
     "budgetMeterTooltip": "(Receita recente − pagamentos previstos para o próximo turno) / receita recente",
     "scoreMeterLabel": "Pontuação",

@@ -68,12 +68,6 @@
       "hide": "Verbergen",
       "description": "Kaart rechtsboven in het scherm die om beurten uitspraken van inwoners toont"
     },
-    "epochInterval": {
-      "label": "Interval tussen beurten",
-      "description": "Zolang de tijd loopt, begint de volgende beurt automatisch na dit interval. Bij “Automatisch” wordt het interval langer, van {{min}} tot {{max}} minuten, naarmate de bevolking groeit",
-      "auto": "Automatisch",
-      "minutes": "{{minutes}} min"
-    },
     "autosave": {
       "label": "Automatisch opslaan",
       "description": "Overschrijft na elke beurt de automatische opslag van de stad",

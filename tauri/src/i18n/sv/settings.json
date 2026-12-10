@@ -68,12 +68,6 @@
       "hide": "Dölj",
       "description": "Ett kort uppe till höger på skärmen som visar vad invånarna säger, ett i taget"
     },
-    "epochInterval": {
-      "label": "Omgångsintervall",
-      "description": "Medan tiden går startar nästa omgång automatiskt med detta intervall. Med ”Automatiskt” blir intervallet längre, från {{min}} till {{max}} minuter, i takt med att befolkningen växer",
-      "auto": "Automatiskt",
-      "minutes": "{{minutes}} min"
-    },
     "autosave": {
       "label": "Automatisk sparning",
       "description": "Skriver över stadens automatiska sparning varje gång en omgång tar slut",

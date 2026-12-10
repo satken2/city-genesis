@@ -61,7 +61,7 @@
     "cityGovernment": "Nome da cidade, principais indicadores e instalações municipais. Renomeie a cidade com o botão de lápis; clique no brasão para editar o brasão e a bandeira da cidade.",
     "displayOptions": "Alterne cores e visibilidade de edifícios, vias, lotes, bairros e mais.",
     "systemStats": "Tempo de processamento do último turno e uso de memória.",
-    "settings": "Idioma, tamanho do texto, intervalo entre turnos, monitores, volume e mais.",
+    "settings": "Idioma, tamanho do texto, monitores, volume e mais.",
     "climateEffects": "Temperatura, precipitação, insolação e vento do período, e o efeito do clima na produção das instalações.",
     "climateSettings": "Defina o clima do cenário mês a mês. Arraste os pontos para cima ou para baixo (temperatura, precipitação, insolação) e os limites das cores para os lados (tipos de tempo); depois, “Aplicar”.",
     "cityInsignia": "Escolha figuras e cores do brasão e da bandeira. Ao salvar com “Aplicar”, as bandeiras dos edifícios também mudam.",

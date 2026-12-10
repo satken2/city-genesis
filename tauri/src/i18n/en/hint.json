@@ -61,7 +61,7 @@
     "cityGovernment": "The city's name, key figures and the facilities it owns. Rename the city with the pencil button; click the emblem to edit the emblem and flag.",
     "displayOptions": "Switch the color coding and visibility of buildings, roads, parcels, districts and more.",
     "systemStats": "Processing time of the last turn and memory usage.",
-    "settings": "Language, text size, turn interval, monitors, volume and more.",
+    "settings": "Language, text size, monitors, volume and more.",
     "climateEffects": "This period's temperature, rainfall, sunshine and wind, and how the climate affects production at facilities.",
     "climateSettings": "Set the scenario's climate month by month. Drag points up or down for temperature, rainfall and sunshine, drag color borders sideways for the weather mix, then Apply.",
     "cityInsignia": "Choose the designs and colors of the emblem and the flag. Save with Done; buildings fly the new flag too.",

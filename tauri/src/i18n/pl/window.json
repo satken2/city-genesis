@@ -155,6 +155,8 @@
     "epochRemaining": "Czas do następnej tury",
     "epochStop": "Zatrzymaj czas",
     "epochResume": "Wznów czas",
+    "epochExtend": "Dodaj 1 minutę do pozostałego czasu",
+    "executeHold": "Przytrzymaj, aby od razu rozpocząć bez potwierdzenia",
     "budgetMeterLabel": "Budżet",
     "budgetMeterTooltip": "(Ostatnie przychody − przewidywane płatności w następnej turze) / ostatnie przychody",
     "scoreMeterLabel": "Ocena",

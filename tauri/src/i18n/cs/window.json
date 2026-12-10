@@ -155,6 +155,8 @@
     "epochRemaining": "Zbývající čas do dalšího kola",
     "epochStop": "Zastavit čas",
     "epochResume": "Obnovit čas",
+    "epochExtend": "Přidat 1 minutu ke zbývajícímu času",
+    "executeHold": "Podržením spustíte hned bez potvrzení",
     "budgetMeterLabel": "Rozpočet",
     "budgetMeterTooltip": "(Nedávné příjmy − očekávané platby v příštím kole) / nedávné příjmy",
     "scoreMeterLabel": "Skóre",

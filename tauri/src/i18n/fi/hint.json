@@ -61,7 +61,7 @@
     "cityGovernment": "Kaupungin nimi, tärkeimmät tunnusluvut ja omat laitokset. Nimeä kaupunki kynäpainikkeella; napsauta vaakunaa muokataksesi vaakunaa ja kaupungin lippua.",
     "displayOptions": "Vaihda rakennusten, teiden, tonttien, kaupunginosien ym. värikoodausta ja näkyvyyttä.",
     "systemStats": "Edellisen vuoron käsittelyaika ja muistinkäyttö.",
-    "settings": "Kieli, tekstikoko, vuorojen väli, näytöt, äänenvoimakkuus ym.",
+    "settings": "Kieli, tekstikoko, näytöt, äänenvoimakkuus ym.",
     "climateEffects": "Kauden lämpötila, sademäärä, auringonvalo ja tuuli sekä ilmaston vaikutus laitosten tuotantoon.",
     "climateSettings": "Aseta skenaarion ilmasto kuukausittain. Vedä pisteitä pystysuunnassa (lämpötila, sademäärä, auringonvalo) ja värien rajoja vaakasuunnassa (säätyyppien osuudet) ja paina ”Käytä”.",
     "cityInsignia": "Valitse vaakunan ja kaupungin lipun kuvio ja värit. Kun tallennat ”Käytä”-painikkeella, myös rakennusten liput vaihtuvat.",

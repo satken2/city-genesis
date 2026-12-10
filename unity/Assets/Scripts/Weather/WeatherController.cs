@@ -199,6 +199,7 @@ public sealed class WeatherController : MonoBehaviour
                 ipc.OnWeatherQuery += PublishWeather;
                 ipc.OnWeatherSet += SetWeatherFromUi;
                 ipc.OnClockSet += SetClock;
+                ipc.OnClockExtend += ExtendClock;
                 PublishWeather();
             }
         }
@@ -335,6 +336,12 @@ public sealed class WeatherController : MonoBehaviour
         Clock.CycleSeconds = cycleSeconds > 0f ? cycleSeconds : WeatherClock.DefaultCycleSeconds;
         Clock.Stopped = stopped;
         Clock.HoldNoon = holdNoon;
+        PublishClock(true);
+    }
+
+    private void ExtendClock(float seconds)
+    {
+        Clock.Extend(seconds);
         PublishClock(true);
     }
 
@@ -610,6 +617,7 @@ public sealed class WeatherController : MonoBehaviour
         ipc.OnWeatherQuery -= PublishWeather;
         ipc.OnWeatherSet -= SetWeatherFromUi;
         ipc.OnClockSet -= SetClock;
+        ipc.OnClockExtend -= ExtendClock;
     }
 
     private float NewSeed() => (float)(random.NextDouble() * 100.0);

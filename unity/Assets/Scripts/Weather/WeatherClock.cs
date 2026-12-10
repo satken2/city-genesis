@@ -56,6 +56,7 @@ public sealed class WeatherClock
     public bool Paused;
 
     private float progress, startPhase, startDarkness, startFadeAlpha;
+    private float stretch = 1f; // Today's slowdown from extensions, kept apart from CycleSeconds so a resent clock:set does not undo it.
     private bool dawnRequested, executing;
 
     // Measured from the epoch's start to its sunset request, which includes the city sync before the calculation.
@@ -63,7 +64,7 @@ public sealed class WeatherClock
     private int executionCount = 1;
     private bool measuring;
 
-    public float PhasePerSecond => (EveningPhase - MorningPhase) / Mathf.Max(1f, CycleSeconds);
+    public float PhasePerSecond => (EveningPhase - MorningPhase) / Mathf.Max(1f, CycleSeconds) / stretch;
 
     private float DayStartPhase => HoldNoon ? NoonPhase : MorningPhase;
 
@@ -156,9 +157,21 @@ public sealed class WeatherClock
         if (Current == Stage.Day) Phase = preExecutionPhase;
     }
 
+    /// <summary>
+    /// Add seconds to the remaining time by slowing the sun for the rest of the day, so it never moves back. The next day
+    /// runs at the usual speed. Nothing to stretch once the remaining time is zero.
+    /// </summary>
+    public void Extend(float seconds)
+    {
+        float remaining = RemainingSeconds;
+        if (remaining <= 0f) return;
+        stretch *= (remaining + seconds) / remaining;
+    }
+
     public void BeginNight()
     {
         dawnRequested = false;
+        stretch = 1f;
         if (measuring)
         {
             secondsPerEpoch = executionSeconds / executionCount;
@@ -187,6 +200,7 @@ public sealed class WeatherClock
         FadeAlpha = 0f;
         dawnRequested = false;
         measuring = false;
+        stretch = 1f;
     }
 
     /// <summary>Advance or rewind daytime for capture, only during the day and without passing the evening.</summary>
