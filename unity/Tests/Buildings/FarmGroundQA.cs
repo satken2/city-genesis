@@ -8,12 +8,14 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Use the main DLL, the farms' actual FBXs, and the URP in an isolated project to verify and render farm ground on sloped terrain:
-// the ground panel and the soil of the tiles share one soil texture at one density, and its color matches the plain materials it replaces.
+// Use the main DLL, the farms' actual FBXs, and the URP in an isolated project to verify and render every farm exterior (standing and
+// cut grain, ridges, greenhouses, pasture, cattle barns) on sloped terrain at the normal and close-up levels: each exterior takes the
+// parts of its own folder alone, the crop is a surface cut to the parcel, houses stand even on the smallest parcel, a close-up crop
+// stands its ears, and the textured materials carry their images.
 [InitializeOnLoad]
 public static class FarmGroundQA
 {
-    const int MODEL_MODULAR_GROUND = 4, SHAPE_FULL = 4;
+    const int MODEL_FARM = 27;
     static Assembly assembly;
     static int checks;
     static string output;
@@ -72,53 +74,27 @@ public static class FarmGroundQA
         }
     }
 
-    static Material Find(string fbx, string name)
+    static object Field(object value, string name) => value.GetType().GetField(name)?.GetValue(value) ?? value.GetType().GetProperty(name)?.GetValue(value);
+
+    // A part's extent about its origin, measured as the main assembly does.
+    static Bounds Extent(GameObject model)
     {
-        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Buildings/" + fbx);
-        return prefab.GetComponentsInChildren<Renderer>().SelectMany(r => r.sharedMaterials).FirstOrDefault(m => m != null && m.name == name);
+        bool any = false; var bounds = new Bounds();
+        foreach (var filter in model.GetComponentsInChildren<MeshFilter>())
+            foreach (var v in filter.sharedMesh.vertices)
+            { var w = filter.transform.TransformPoint(v); if (any) bounds.Encapsulate(w); else { bounds = new Bounds(w, Vector3.zero); any = true; } }
+        return bounds;
     }
 
-    // Mean color of a 10m square of the material seen from above. uvPerMeter is the UV density of the surface it is used on.
-    static Color Mean(Material material, float uvPerMeter)
+    static bool Inside(Vector2[] polygon, Vector2 p)
     {
-        var mesh = new Mesh();
-        mesh.vertices = new[] { new Vector3(-5, 0, -5), new Vector3(-5, 0, 5), new Vector3(5, 0, 5), new Vector3(5, 0, -5) };
-        mesh.uv = mesh.vertices.Select(v => new Vector2(v.x, v.z) * uvPerMeter).ToArray();
-        mesh.triangles = new[] { 0, 1, 2, 0, 2, 3 };
-        mesh.RecalculateNormals();
-        var go = new GameObject("Swatch");
-        go.transform.position = new Vector3(0, 2000, 0);
-        go.AddComponent<MeshFilter>().sharedMesh = mesh;
-        go.AddComponent<MeshRenderer>().sharedMaterial = material;
-        var sun = new GameObject("Sun").AddComponent<Light>();
-        sun.type = LightType.Directional; sun.intensity = 1.2f; sun.shadows = LightShadows.None;
-        sun.transform.rotation = Quaternion.Euler(60, 20, 0);
-        RenderSettings.ambientMode = AmbientMode.Flat;
-        RenderSettings.ambientLight = new Color(0.4f, 0.4f, 0.4f);
-        var camera = new GameObject("Camera").AddComponent<Camera>();
-        camera.orthographic = true; camera.orthographicSize = 4.5f;
-        camera.transform.position = go.transform.position + Vector3.up * 20; camera.transform.rotation = Quaternion.Euler(90, 0, 0);
-        camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = Color.magenta;
-        var rt = new RenderTexture(256, 256, 24);
-        camera.targetTexture = rt; camera.Render();
-        RenderTexture.active = rt;
-        var image = new Texture2D(256, 256, TextureFormat.RGB24, false);
-        image.ReadPixels(new Rect(0, 0, 256, 256), 0, 0); image.Apply();
-        Color32[] pixels = image.GetPixels32();
-        double r = 0, g = 0, b = 0;
-        foreach (Color32 p in pixels) { r += p.r; g += p.g; b += p.b; }
-        RenderTexture.active = null; camera.targetTexture = null;
-        foreach (UnityEngine.Object o in new UnityEngine.Object[] { image, rt, camera.gameObject, sun.gameObject, go, mesh }) UnityEngine.Object.DestroyImmediate(o);
-        return new Color((float)(r / pixels.Length / 255), (float)(g / pixels.Length / 255), (float)(b / pixels.Length / 255));
+        bool inside = false;
+        for (int i = 0, j = polygon.Length - 1; i < polygon.Length; j = i++)
+            if ((polygon[i].y > p.y) != (polygon[j].y > p.y) && p.x < (polygon[j].x - polygon[i].x) * (p.y - polygon[i].y) / (polygon[j].y - polygon[i].y) + polygon[i].x) inside = !inside;
+        return inside;
     }
 
-    static void SameColor(string label, Material plain, float plainDensity, Material textured, float texturedDensity)
-    {
-        Require(plain != null && textured != null, label + ": material missing");
-        Color a = Mean(plain, plainDensity), b = Mean(textured, texturedDensity);
-        stats.Add($"{label}: plain {plain.name} ({a.r * 255:F0},{a.g * 255:F0},{a.b * 255:F0}) textured {textured.name} ({b.r * 255:F0},{b.g * 255:F0},{b.b * 255:F0})");
-        for (int c = 0; c < 3; c++) Require(Mathf.Abs(a[c] - b[c]) <= 0.06f * a[c] + 3f / 255f, label + ": mean color differs");
-    }
+    static Vector2[] Box(float width, float depth) => new[] { new Vector2(-width / 2, -depth / 2), new Vector2(width / 2, -depth / 2), new Vector2(width / 2, depth / 2), new Vector2(-width / 2, depth / 2) };
 
     static void Suite()
     {
@@ -128,33 +104,17 @@ public static class FarmGroundQA
         var converted = new Dictionary<Material, Material>();
         Material Offset(Material source)
         {
-            if (source == null) return null;
+            if (source == null || source.shader == lit) return source;
             if (!converted.TryGetValue(source, out Material material)) converted[source] = material = new Material(source) { shader = lit };
             return material;
         }
 
-        // The textured materials replace plain ones of the same color: the floor's and path's BD_DIRT and the furrows' MAT_SOIL_TILLED.
-        // The distant models keep the plain materials, which gives the reference colors.
-        Material soil = Find("a1002/0/floor.fbx", "BD_GROUND_SOIL");
-        Require(soil != null && soil.GetTexture("_BaseMap") != null && Find("a1000/0/floor.fbx", "BD_GROUND_SOIL") == soil, "Farm floors are not remapped to the soil material");
-        Material soilPart = Find("a1000/0/tile.fbx", "BD_GROUND_SOIL_PART");
-        Material tilledPart = Find("a1002/0/tile.fbx", "BD_GROUND_SOIL_TILLED_PART");
-        foreach (string tile in new[] { "a1000/300/tile.fbx", "a1000/600/tile.fbx", "a1002/500/tile.fbx" })
-            Require(Find(tile, "BD_GROUND_SOIL_PART") == soilPart && soilPart != null, tile + " soil is not remapped");
-        float panelDensity = (float)assembly.GetType("ModularBodyBuilder").GetField("GROUND_UV_SCALE").GetRawConstantValue();
-        const float partDensity = 0.5f;  // Model faces carry UVs from a 2m cube projection.
-        Require(Mathf.Approximately(soilPart.GetTextureScale("_BaseMap").x * partDensity, soil.GetTextureScale("_BaseMap").x * panelDensity),
-            "Soil on tiles and on the ground panel repeats at different sizes");
-        Capture("warmup", Vector3.zero, 10f, 30f, 0f);
-        SameColor("floor soil", Find("a1000/0/far.fbx", "BD_DIRT"), partDensity, soil, panelDensity);
-        SameColor("tile soil", Find("a1000/0/far.fbx", "BD_DIRT"), partDensity, soilPart, partDensity);
-        SameColor("furrow soil", Find("a1002/0/far.fbx", "MAT_SOIL_TILLED"), partDensity, tilledPart, partDensity);
-
         // Grassland rising 6% away from the road, with gentle swells.
-        const int res = 513;
-        var data = new TerrainData { heightmapResolution = res, size = new Vector3(500, 200, 500) };
+        const int res = 1025;
+        const float span = 1000f;
+        var data = new TerrainData { heightmapResolution = res, size = new Vector3(span, 200, span) };
         var heights = new float[res, res];
-        float cell = 500f / (res - 1);
+        float cell = span / (res - 1);
         for (int z = 0; z < res; z++)
             for (int x = 0; x < res; x++)
             {
@@ -163,7 +123,7 @@ public static class FarmGroundQA
             }
         data.SetHeights(0, 0, heights);
         var terrainObject = Terrain.CreateTerrainGameObject(data);
-        terrainObject.transform.position = new Vector3(-250, 0, -250);
+        terrainObject.transform.position = new Vector3(-span / 2, 0, -span / 2);
         var terrain = terrainObject.GetComponent<Terrain>();
         terrain.drawInstanced = false;
         terrain.heightmapPixelError = (float)assembly.GetType("LocalConstants").GetField("TERRAIN_HEIGHTMAP_PIXEL_ERROR").GetRawConstantValue();
@@ -173,8 +133,9 @@ public static class FarmGroundQA
         terrain.materialTemplate = grass;
         Physics.SyncTransforms();
         assembly.GetType("Utils").GetMethod("InvalidateHeightCache").Invoke(null, null);
+        Capture("warmup", Vector3.zero, 10f, 30f, 0f);
 
-        // The game resolves parts through ModelManager; give it the actual FBXs.
+        // The game resolves the fence through ModelManager; give it the actual FBXs.
         var managerType = assembly.GetType("ModelManager");
         var manager = new GameObject("Models").AddComponent(managerType);
         var cache = (IDictionary)managerType.GetField("_modelCache", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(manager);
@@ -185,75 +146,133 @@ public static class FarmGroundQA
             cache[asset.Substring("Assets/".Length, asset.Length - "Assets/".Length - 4)] = AssetDatabase.LoadAssetAtPath<GameObject>(asset);
         }
 
-        var builder = assembly.GetType("ModularBodyBuilder");
+        var layout = assembly.GetType("OpenSpaceLayout");
+        var builder = assembly.GetType("OpenSpaceBuildingMeshBuilder");
         var utils = assembly.GetType("BuildingMeshUtils");
-        var exterior = assembly.GetType("BuildingExteriorRenderer");
-        var capture = exterior.GetField("Capture", BindingFlags.Static | BindingFlags.NonPublic);
-        Type jobType = exterior.GetNestedType("Build");
-        utils.GetProperty("CurrentDrawLod").SetValue(null, Enum.Parse(assembly.GetType("DrawLod"), "Normal"));
+        Type lodType = assembly.GetType("DrawLod");
         var ground = assembly.GetType("Utils").GetMethod("GetGroundHeight");
+        float Ground(float x, float z) => (float)ground.Invoke(null, new object[] { new Vector3(x, 1000f, z) });
+        Require((bool)layout.GetMethod("OwnFolderParts").Invoke(null, new object[] { MODEL_FARM }), "A farm does not take the parts of its own folder alone");
 
-        // (name, part folder, exterior model fraction, parcel)
-        var farms = new (string name, string prefix, float variant, Vector2[] parcel)[]
+        Vector2[] wedge = { new Vector2(-45, -40), new Vector2(45, -40), new Vector2(25, 40), new Vector2(-40, 20) };
+        // (name, exterior folder, parcel with the road-facing edge first, crop, least houses, least animals, least bales, fenced)
+        var farms = new (string name, string folder, Vector2[] parcel, bool crop, int houses, int animals, int bales, bool fenced)[]
         {
-            ("vegetable-field", "a1002", .2f, new[] { new Vector2(-48, -36), new Vector2(46, -40), new Vector2(52, 34), new Vector2(-44, 38) }),
-            ("greenhouses", "a1002", .8f, new[] { new Vector2(-50, -40), new Vector2(50, -40), new Vector2(50, 40), new Vector2(-50, 40) }),
-            ("wheat", "a1000", .1f, new[] { new Vector2(-70, -45), new Vector2(60, -52), new Vector2(72, 30), new Vector2(10, 58), new Vector2(-66, 44) }),
-            ("stubble", "a1000", .9f, new[] { new Vector2(-55, -40), new Vector2(55, -40), new Vector2(55, 40), new Vector2(-55, 40) }),
+            ("wheat", "a1000/0", wedge, true, 0, 0, 0, false),
+            ("wheat-smallest", "a1000/0", Box(32, 32), true, 0, 0, 0, false),
+            ("green-wheat", "a1000/300", Box(60, 50), true, 0, 0, 0, false),
+            ("stubble", "a1000/600", Box(60, 50), true, 0, 0, 3, false),
+            ("ridges", "a1002/0", wedge, true, 0, 0, 0, false),
+            ("greenhouses", "a1002/500", wedge, false, 8, 0, 0, false),
+            ("greenhouses-smallest", "a1002/500", Box(32, 32), false, 2, 0, 0, false),
+            ("pasture", "a1003/0", Box(60, 50), false, 0, 4, 0, true),
+            ("barns", "a1003/500", wedge, false, 3, 0, 0, false),
+            ("barns-smallest", "a1003/500", Box(32, 32), false, 1, 0, 0, false),
+            ("barns-narrow", "a1003/500", Box(14, 80), false, 1, 0, 0, false),
         };
         foreach (var farm in farms)
         {
-            var center = new Vector3(0, (float)ground.Invoke(null, new object[] { new Vector3(0, 1000f, 0) }), 0);
-            // As for a shown building in the game: the ground panel is captured as a deferred job and built as its own exterior mesh.
-            var jobs = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(jobType));
-            capture.SetValue(null, jobs);
-            object body;
-            try
+            // Parts of the exterior's own folder: the standard models, with their close-up models apart.
+            var parts = new Dictionary<string, GameObject>();
+            var close = new Dictionary<string, GameObject>();
+            var sizes = new Dictionary<string, Vector2>();
+            var tops = new Dictionary<string, float>();
+            foreach (string file in Directory.GetFiles("Assets/Models/Buildings/" + farm.folder, "*.fbx"))
             {
-                body = builder.GetMethod("GenerateBody").Invoke(null, new object[] {
-                    farm.parcel, 1, farm.prefix, 4f, farm.variant, SHAPE_FULL, MODEL_MODULAR_GROUND, farm.parcel, center, true, soil, null, null, .37f, null });
+                string part = Path.GetFileNameWithoutExtension(file);
+                var model = AssetDatabase.LoadAssetAtPath<GameObject>(file.Replace('\\', '/'));
+                Require(model != null, "Cannot load " + file);
+                if (part.EndsWith("_far")) continue;
+                if (part.EndsWith("_close")) { close[part.Substring(0, part.Length - "_close".Length)] = model; continue; }
+                parts[part] = model;
+                if (part.StartsWith("fence") || model.GetComponentsInChildren<MeshFilter>().Length == 0) continue;
+                Bounds b = Extent(model);
+                sizes[part] = new Vector2(2 * Mathf.Max(-b.min.x, b.max.x), 2 * Mathf.Max(-b.min.z, b.max.z));
+                tops[part] = b.max.y;
             }
-            finally { capture.SetValue(null, null); }
-            Type bodyType = body.GetType();
-            var instances = (List<CombineInstance>)bodyType.GetField("CombineInstances").GetValue(body);
-            var materials = (List<Material>)bodyType.GetField("Materials").GetValue(body);
-            var owned = (List<Mesh>)bodyType.GetField("TemporaryMeshes").GetValue(body);
-            Require(instances.Count > 0 && jobs.Count == 1, $"{farm.name}: {instances.Count} parts and {jobs.Count} deferred jobs");
-            var mesh = new Mesh { indexFormat = IndexFormat.UInt32 };
-            mesh.CombineMeshes(instances.ToArray(), false, true);
-            mesh.RecalculateNormals();
-            mesh.RecalculateBounds();
+            foreach (var pair in parts)
+                if (pair.Key.StartsWith("site_house") || pair.Key == "site_shed")
+                    Require(File.Exists($"Assets/Models/Buildings/{farm.folder}/{pair.Key}_far.fbx"), $"{farm.name}: {pair.Key} has no distant model");
 
-            var panelParts = new List<CombineInstance>();
-            var panelMaterials = new List<Material>();
-            ((Delegate)jobs[0]).DynamicInvoke(panelParts, panelMaterials, owned);
-            Require(panelParts.Count == 1 && panelMaterials[0] == soil, farm.name + ": ground panel missing");
-            Mesh panel = panelParts[0].mesh;
-            Require(panel.uv.Length == panel.vertexCount && panel.normals.Length == panel.vertexCount, farm.name + ": ground panel without UVs or normals");
+            object plan = layout.GetMethod("Create").Invoke(null, new object[] { farm.parcel, MODEL_FARM, .3f, .5f, sizes, tops });
+            Require((bool)Field(plan, "Bare"), farm.name + ": a farm keeps its terrain");
+            var props = ((IEnumerable)Field(plan, "Props")).Cast<object>().ToList();
+            string Part(object prop) => (string)Field(prop, "Part");
+            foreach (object prop in props) Require(Inside(farm.parcel, (Vector2)Field(prop, "Position")), $"{farm.name}: {Part(prop)} lies off the parcel");
+            var surfaces = ((IEnumerable)Field(plan, "Surfaces")).Cast<object>().ToList();
+            var crops = surfaces.Where(surface => Field(surface, "Rows") != null).ToList();
+            var ears = (ICollection)Field(plan, "Ears");
+            int houses = props.Count(p => Part(p).StartsWith("site_house")), animals = props.Count(p => Part(p).StartsWith("site_animal"));
+            int bales = props.Count(p => Part(p).StartsWith("site_bale"));
+            Require((crops.Count > 0) == farm.crop, $"{farm.name}: {crops.Count} crop surfaces");
+            Require(houses >= farm.houses && animals >= farm.animals && bales >= farm.bales, $"{farm.name}: {houses} houses, {animals} animals, {bales} bales");
+            Require((Field(plan, "Gate") != null) == farm.fenced, farm.name + ": gate");
+            if (farm.crop)
+            {
+                // The crop covers the parcel up to its margin, and a crop with height has an edge and ears.
+                float covered = crops.Sum(surface => Area((Vector2[])Field(surface, "Polygon")));
+                Require(covered > .9f * Area(farm.parcel), $"{farm.name}: the crop covers {covered:F0} m2 of {Area(farm.parcel):F0} m2");
+                bool raised = tops["site_crop"] >= .15f;
+                Require(crops.All(surface => (Field(surface, "Side") != null) == raised), farm.name + ": crop edge");
+                Require((ears.Count > 0) == parts.ContainsKey("site_ears"), $"{farm.name}: {ears.Count} runs of ears");
+                var top = parts["site_crop"].GetComponentInChildren<Renderer>().sharedMaterial;
+                Require(top.GetTexture("_BaseMap") != null, farm.name + ": the crop's material has no image");
+                if (parts.TryGetValue("site_ears", out GameObject card))
+                {
+                    var cut = card.GetComponentInChildren<Renderer>().sharedMaterial;
+                    Require(cut.shader == lit && cut.IsKeywordEnabled("_ALPHATEST_ON") && cut.GetFloat("_Cull") == 0f && cut.GetTexture("_BaseMap") != null,
+                        farm.name + ": the ears' material does not cut its image out on both faces");
+                }
+            }
 
-            var go = new GameObject("Farm");
-            go.transform.position = center;
-            go.AddComponent<MeshFilter>().sharedMesh = mesh;
-            go.AddComponent<MeshRenderer>().sharedMaterials = materials.Select(Offset).ToArray();
-            var exteriorObject = new GameObject("BuildingExterior");
-            exteriorObject.transform.SetParent(go.transform, false);
-            exteriorObject.AddComponent<MeshFilter>().sharedMesh = panel;
-            var exteriorRenderer = exteriorObject.AddComponent<MeshRenderer>();
-            exteriorRenderer.sharedMaterial = soil;
-            exteriorRenderer.shadowCastingMode = ShadowCastingMode.Off;
-
-            string used = string.Join(",", materials.Where(m => m != null).Select(m => m.name).Distinct().OrderBy(n => n));
-            stats.Add($"{farm.name}: {instances.Count} parts, {mesh.vertexCount} vertices, ground panel {panel.vertexCount} vertices, materials {used}");
-            Require(!materials.Any(m => m != null && (m.name == "BD_DIRT" || m.name == "MAT_SOIL_TILLED")), farm.name + ": plain soil material left on the tiles");
-            float radius = panel.bounds.extents.magnitude;
-            Capture(farm.name, center, radius * .7f, 40f, 25f);
-            Capture(farm.name + "-low", center + new Vector3(0, 0, -15), radius * .4f, 13f, -30f);
-            Capture(farm.name + "-edge", center + new Vector3(farm.parcel[1].x - 8, 0, farm.parcel[1].y + 8), 9f, 30f, 150f);
-            UnityEngine.Object.DestroyImmediate(go);
-            UnityEngine.Object.DestroyImmediate(mesh);
-            foreach (Mesh m in owned) UnityEngine.Object.DestroyImmediate(m);
+            var center = new Vector3(0, Ground(0, 0), 0);
+            float radius = farm.parcel.Max(p => p.magnitude);
+            Vector2 u = (farm.parcel[1] - farm.parcel[0]).normalized, v = new Vector2(-u.y, u.x);
+            float inward = Mathf.Atan2(v.x, v.y) * Mathf.Rad2Deg;
+            var counts = new Dictionary<string, int>();
+            foreach (string level in new[] { "Normal", "Close" })
+            {
+                utils.GetProperty("CurrentDrawLod").SetValue(null, Enum.Parse(lodType, level));
+                var used = new Dictionary<string, GameObject>(parts);
+                if (level == "Close") foreach (var pair in close) used[pair.Key] = pair.Value;
+                object result;
+                try
+                {
+                    result = builder.GetMethod("Build").Invoke(null, new object[] { plan, used, center, true, null, null, farm.fenced ? farm.folder.Split('/')[0] : null, null });
+                }
+                finally { utils.GetProperty("CurrentDrawLod").SetValue(null, Enum.Parse(lodType, "Normal")); }
+                var mesh = (Mesh)Field(result, "Mesh");
+                var materials = (Material[])Field(result, "Materials");
+                Require(mesh != null && mesh.vertexCount > 0 && materials.All(m => m != null), $"{farm.name} {level}: empty mesh or missing material");
+                Require(Field(result, "ColliderMesh") != null, $"{farm.name} {level}: nothing to click on");
+                counts[level] = mesh.vertexCount;
+                var go = new GameObject("Farm");
+                go.transform.position = center;
+                go.AddComponent<MeshFilter>().sharedMesh = mesh;
+                go.AddComponent<MeshRenderer>().sharedMaterials = materials.Select(Offset).ToArray();
+                string tag = farm.name + (level == "Close" ? "-close" : "");
+                Capture(tag, center, radius * .8f, 42f, inward + 25f);
+                Capture(tag + "-low", center + new Vector3(u.x, 0, u.y) * 4f - new Vector3(v.x, 0, v.y) * (radius * .35f), Mathf.Min(radius * .35f, 14f), 13f, inward - 30f);
+                UnityEngine.Object.DestroyImmediate(go);
+                UnityEngine.Object.DestroyImmediate(mesh);
+                UnityEngine.Object.DestroyImmediate((Mesh)Field(result, "ColliderMesh"));
+            }
+            if (ears.Count > 0) Require(counts["Close"] > counts["Normal"], farm.name + ": the close-up crop stands no ears");
+            stats.Add($"{farm.name}: {houses} houses, {animals} animals, {bales} bales, {props.Count} props, {crops.Count} crops, {ears.Count} runs of ears, "
+                + $"vertices {counts["Normal"]} normal / {counts["Close"]} close");
         }
         UnityEngine.Object.DestroyImmediate(terrainObject);
+    }
+
+    static float Area(Vector2[] polygon)
+    {
+        float area = 0;
+        for (int i = 0; i < polygon.Length; i++)
+        {
+            Vector2 a = polygon[i], b = polygon[(i + 1) % polygon.Length];
+            area += a.x * b.y - b.x * a.y;
+        }
+        return Mathf.Abs(area) * .5f;
     }
 
     static void Capture(string name, Vector3 target, float radius, float elevation, float azimuth)

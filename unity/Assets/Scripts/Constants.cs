@@ -110,6 +110,7 @@ public static class Constants
     public const int MODEL_STEEL_WORKS = 24;
     public const int MODEL_CHEMICAL_PLANT = 25;
     public const int MODEL_CONCRETE_PLANT = 26;
+    public const int MODEL_FARM = 27;
     public const float MASHUP_CELL_SIZE = 12.0f;
     public const float MASHUP_GRID_PHASE_STEP = 0.5f;
     public const float OPEN_PIT_YARD_DEPTH = 40.0f;

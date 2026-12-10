@@ -14,11 +14,15 @@ foreach ($folder in @('Assets/Editor', "$buildings/Materials", "$buildings/Textu
     New-Item -ItemType Directory -Path (Join-Path $qaRoot $folder) -Force | Out-Null
 }
 Copy-Item "$PSScriptRoot/FarmGroundQA.cs" "$qaRoot/Assets/Editor" -Force
-foreach ($id in @("a1000", "a1002")) { Copy-Item "$unityRoot/$buildings/$id" "$qaRoot/$buildings" -Recurse -Force }
+foreach ($id in @("a1000", "a1002", "a1003")) {
+    if (Test-Path -LiteralPath "$qaRoot/$buildings/$id") { Remove-Item -LiteralPath "$qaRoot/$buildings/$id" -Recurse -Force }
+    Copy-Item "$unityRoot/$buildings/$id" "$qaRoot/$buildings" -Recurse -Force
+}
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Resources/Config" -Force | Out-Null
 Copy-Item "$unityRoot/Assets/Resources/Config/model_weights.json" "$qaRoot/Assets/Resources/Config" -Force
-Copy-Item "$unityRoot/$buildings/Materials/BD_GROUND_SOIL*.mat*" "$qaRoot/$buildings/Materials" -Force
-Copy-Item "$unityRoot/$buildings/Textures/BD_GROUND_SOIL.png*" "$qaRoot/$buildings/Textures" -Force
+# The farms' textured materials: crops, ears, greenhouse film, bales, the soil, and the wall and roof patterns.
+Copy-Item "$unityRoot/$buildings/Materials/*" "$qaRoot/$buildings/Materials" -Force
+Copy-Item "$unityRoot/$buildings/Textures/*" "$qaRoot/$buildings/Textures" -Force
 foreach ($name in @('PC_RPAsset.asset', 'PC_Renderer.asset', 'DefaultVolumeProfile.asset', 'UniversalRenderPipelineGlobalSettings.asset')) {
     Copy-Item "$unityRoot/Assets/Settings/$name*" "$qaRoot/Assets/Settings" -Force
 }
@@ -27,6 +31,8 @@ Copy-Item "$unityRoot/ProjectSettings/ProjectVersion.txt" "$qaRoot/ProjectSettin
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Shaders" -Force | Out-Null
 $offsetShader = Get-Content -LiteralPath "$unityRoot/Assets/Resources/Shaders/DepthOffsetLit.shader" -Raw -Encoding UTF8
 Set-Content -LiteralPath "$qaRoot/Assets/Shaders/DepthOffsetLit.shader" -Value $offsetShader -Encoding UTF8
+# The ears' cutout materials name this shader by its GUID.
+Copy-Item "$unityRoot/Assets/Resources/Shaders/DepthOffsetLit.shader.meta" "$qaRoot/Assets/Shaders" -Force
 $terrainShader = $offsetShader.Replace('Shader "Custom/DepthOffsetLit"', 'Shader "Tests/DepthOffsetTerrainQA"').Replace('Offset -1, -1', 'Offset 1, 1')
 Set-Content -LiteralPath "$qaRoot/Assets/Shaders/DepthOffsetTerrainQA.shader" -Value $terrainShader -Encoding UTF8
 $manifest = Get-Content "$unityRoot/Packages/manifest.json" -Raw | ConvertFrom-Json

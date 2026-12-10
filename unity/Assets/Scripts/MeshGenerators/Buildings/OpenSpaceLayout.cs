@@ -19,6 +19,8 @@ public static partial class OpenSpaceLayout
         public Vector2[][] Holes;  // Inner ring (e.g. loop road around an island). Null if absent.
         public float Lift;         // Top height above ground (m).
         public string Side;        // Side (curb) material from ground to top. Null gives a flat surface without sides.
+        public Vector2? Rows;      // Direction a crop's rows run. The top's UVs then run u across the rows and v along them (1 m = 1) from RowOrigin, and the distant mesh draws the top.
+        public Vector2 RowOrigin;
     }
     public sealed class Prop
     {
@@ -63,6 +65,7 @@ public static partial class OpenSpaceLayout
         public Vector2? PitFloor;  // Where a quarry's floor level is read (the backend cuts down to the ground here). Null where the backend digs as deep as it can.
         public bool Bare;          // The site keeps its terrain: no ground panel, only a surface to click on.
         public readonly List<(Vector2 a, Vector2 b)> Lanes = new List<(Vector2, Vector2)>();  // Runs the building's lane part is tiled along.
+        public readonly List<(Vector2 a, Vector2 b)> Ears = new List<(Vector2, Vector2)>();   // Rows of a crop that the ears part (site_ears) stands along at close-up.
     }
     sealed class Grid
     {
@@ -85,7 +88,7 @@ public static partial class OpenSpaceLayout
     /// <summary>
     /// visualVariant2 seeds the layout. Parks also take visualVariant3 (tree density). Parks, civic squares and plants take the actual sizes
     /// (X width, Z depth) of the parts in the model folder; without sizes a park or a civic square gets its ground only and a plant nothing.
-    /// Works (<see cref="IsWorksModel"/>) also take the parts' heights above their origins.
+    /// Works (<see cref="IsWorksModel"/>) and farms also take the parts' heights above their origins.
     /// </summary>
     public static Plan Create(Vector2[] polygon, int modelType, float visualVariant2, float visualVariant3 = .5f, IReadOnlyDictionary<string, Vector2> partSizes = null,
         IReadOnlyDictionary<string, float> partHeights = null)
@@ -103,6 +106,7 @@ public static partial class OpenSpaceLayout
         if (modelType == Constants.MODEL_GAS_STATION) { GasStation(plan, seed, partSizes); return plan; }
         if (modelType == Constants.MODEL_HUTS) { Huts(plan, seed, partSizes); return plan; }
         if (modelType == Constants.MODEL_PLAZA) { Plaza(plan, partSizes); return plan; }
+        if (modelType == Constants.MODEL_FARM) { Farm(plan, seed, partSizes, partHeights); return plan; }
         if (IsWorksModel(modelType)) { Works(plan, modelType, seed, partSizes, partHeights); return plan; }
         var grid = MakeGrid(polygon);
         if (grid.Entry < 0) return plan;

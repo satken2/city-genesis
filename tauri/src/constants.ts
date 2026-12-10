@@ -105,6 +105,7 @@ export const MODEL_NUCLEAR_PLANT: number = 23;
 export const MODEL_STEEL_WORKS: number = 24;
 export const MODEL_CHEMICAL_PLANT: number = 25;
 export const MODEL_CONCRETE_PLANT: number = 26;
+export const MODEL_FARM: number = 27;
 export const MASHUP_CELL_SIZE: number = 12.0;
 export const MASHUP_GRID_PHASE_STEP: number = 0.5;
 export const OPEN_PIT_YARD_DEPTH: number = 40.0;

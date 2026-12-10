@@ -33,7 +33,7 @@ Wings stack parts such as `mashup-{model_prefix}-base-prebuilt`, but keep each t
 
 ## Ground assets and open spaces
 
-Ground assets (`MODEL_MODULAR_GROUND`) serve fields, gardens, and paved squares without a building body. Fences and ground panels cover the parcel, actual-size tiles fill the positions that fit inside it on a grid along the footprint's front edge, and the parcel also supplies selection geometry. Tiles take the same heading as the distant model. The building footprint is used when the parcel is unavailable.
+Ground assets (`MODEL_MODULAR_GROUND`) serve solar farms, gardens, and paved squares without a building body. Fences and ground panels cover the parcel, actual-size tiles fill the positions that fit inside it on a grid along the footprint's front edge, and the parcel also supplies selection geometry. Tiles take the same heading as the distant model. The building footprint is used when the parcel is unavailable.
 
 Parking (`MODEL_PARKING`), station rotaries (`MODEL_ROTARY`), parks (`MODEL_PARK`), and civic squares (`MODEL_PLAZA`) derive layout plans from parcels and combine terrain-following surfaces with actual-size objects. Surfaces use materials such as `site_asphalt` and `site_grass`; objects use models such as `site_bench` and `site_tree`. Park trees, shrubs, plaza facilities, play equipment, and flower beds are numbered models per kind, such as `site_tree1` and `site_feature1`, used consecutively from 1 for as many as exist. Other open spaces, including paved squares or multistory parking, still follow their master's ground or modular `model_type`.
 
@@ -60,6 +60,22 @@ Around them stand the price sign `site_sign`, the underground tanks' fill covers
 Huts (`MODEL_HUTS`) are a cluster of single-story homes on a whole parcel. Unity generates the layout. Lanes (`lane`) lead in from the street. Where a hut fits at its authored size along a lane or the street, its entrance faces that frontage.
 
 A parcel mixes the numbered `site_hut1`… parts. Once the huts are placed, storage sheds `site_storage1`… go into the gaps where no hut fits. Each hut model includes its household items. The terrain shows through between huts, with patches of weeds on open ground. The distant view places each hut’s and shed’s `_far` at the same position and orientation.
+
+## Farms
+
+Grain farms, vegetable fields, and ranches (`MODEL_FARM`) take the whole parcel as their site and build a placement plan from its shape. The core sends no layout, and players cannot edit it. The parts in the folder of the selected appearance decide what stands on the site. Nothing is paved: the terrain shows as it is.
+
+| Part | Placement |
+| --- | --- |
+| `site_house1`… | Houses (greenhouses, cattle barns). They stand in rows from the street inward, gables to the street. The numbers run from the largest house down, and each slot of a row takes the largest house that fits. The ground the houses stand on takes the `site_yard` material |
+| `site_machine1`… / `site_clutter1`… | Farm machines and clutter on the working yard between the street and the first row, turned loosely |
+| `site_crop` / `site_crop_side` / `site_ears` | The crop. It covers the site outside the houses and the yard, cut to the parcel's shape |
+| `site_animal1`… / `site_bale1`… | Herds of animals grazing and bales lying on the open ground |
+| `gate` / `fence-w` / `site_shed` | With a gate, a fence encloses the site, the gate opens at the middle of the road-facing edge, and a shed stands beside it |
+
+The crop is drawn as a surface cut to the parcel's shape instead of repeated parts. `site_crop` is a sample whose shape is not drawn: its top material covers the crop, its height is the crop's height, and its width is the row pitch. A crop with height gets sides in the `site_crop_side` material along its edge, and a low one, such as stubble, is only a surface on the ground. Rows run the longer way of the site, and the surface's UVs are in meters with U across the rows and V along them. At close-up, `site_ears` (a card with a cutout image) stands along the rows and the crop's edge.
+
+Houses, the gate, and the shed are combined into the building mesh. Machines, clutter, animals, and bales are drawn with shared models like park trees. The distant view draws only the crop's surface and the `_far` models of the houses and the shed.
 
 ## Works whose units connect
 
@@ -122,7 +138,7 @@ A site under construction is enclosed by a hoarding (`hoarding-wall`, tiled with
 
 | Kind | Applies to | After the earthworks |
 | --- | --- | --- |
-| Earthwork | Ground assets, open pits, quarries, and open spaces | Earthworks to completion |
+| Earthwork | Ground assets, farms, open pits, quarries, and open spaces | Earthworks to completion |
 | Facility | The facilities, mashups, ports, and depots | Stands the completed layout's units and wings in order, the share matching progress, and keeps the machines clear of what stands. `crane-*` tower cranes stand from the ground, their number following the site area. Ports and depots have nothing to stand and keep only the machines and cranes |
 | Prebuilt | Prebuilt buildings | Draws `construction-prebuilt`, the under-construction model in the building's own folder, placed as the completed parts are, until completion. Without it, earthworks to completion |
 | Building | Any other single building | The frame is erected one floor ahead, and the scaffolding follows it upward with progress. The frame stops at the roof height, where the scaffolding catches up. At the end of the progress the scaffolding comes off and only the completed body is drawn on the dirt. Above a floor-count threshold, a `city-crane-*` crane sits on the top while the scaffolding stands |

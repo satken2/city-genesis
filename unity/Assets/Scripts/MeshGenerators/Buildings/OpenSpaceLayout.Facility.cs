@@ -38,15 +38,17 @@ public static partial class OpenSpaceLayout
         "site_furnace", "site_meltshop", "site_mill", "site_hopper", "site_rail", "site_torpedo", "site_gasmain", "site_gaspipe", "site_holder",
         "site_column_base", "site_column_mid", "site_column_top", "site_sphere", "site_silo", "site_screw", "site_mixer",
         "site_switchbay", "site_watertank", "site_treatment", "site_crane", "site_reclaimer", "site_belt", "site_coke", "site_sinter",
-        "site_loco", "site_portal", "site_utility", "site_loading" };
+        "site_loco", "site_portal", "site_utility", "site_loading",
+        "site_crop", "site_crop_side", "site_ears", "site_yard" };
     /// <summary>Numbered parts the plant plans place: as many as are numbered consecutively from 1.</summary>
     public static readonly string[] FacilitySeries = { "site_stockpile", "site_rock", "site_heap", "site_clutter", "site_car", "site_shrub", "site_tree", "site_hut", "site_storage",
-        "site_ore", "site_vessel", "site_bay", "site_wagon", "site_coil" };
+        "site_ore", "site_vessel", "site_bay", "site_wagon", "site_coil",
+        "site_house", "site_machine", "site_animal", "site_bale" };
 
     public static bool IsFacilityModel(int modelType) => modelType == Constants.MODEL_SUBSTATION
         || modelType == Constants.MODEL_WATER_STATION || modelType == Constants.MODEL_SEWAGE_PLANT || modelType == Constants.MODEL_WASTE_PLANT
         || modelType == Constants.MODEL_OPEN_PIT || modelType == Constants.MODEL_QUARRY || modelType == Constants.MODEL_GAS_STATION
-        || modelType == Constants.MODEL_HUTS || IsWorksModel(modelType);
+        || modelType == Constants.MODEL_HUTS || modelType == Constants.MODEL_FARM || IsWorksModel(modelType);
 
     /// <summary>Where the front of a building in a <see cref="FacilityYard.ListRow"/> points.</summary>
     enum Face { Street, Spine, Yard }

@@ -26,7 +26,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         var naming=BuildingMeshUtils.ResolveModelNaming(data);
         int modelType=MasterDataStore.Instance?.GetAgentMaster(data.variant)?.model_type??Constants.MODEL_PARKING;
         var parts=new Dictionary<string,GameObject>();
-        var paths=CollectParts(naming.Prefix,data.visual_variant,OpenSpaceLayout.IsFacilityModel(modelType),parts);
+        var paths=CollectParts(naming.Prefix,data.visual_variant,OpenSpaceLayout.IsFacilityModel(modelType),parts,OpenSpaceLayout.OwnFolderParts(modelType));
         bool sized=modelType==Constants.MODEL_PARK || modelType==Constants.MODEL_PLAZA || OpenSpaceLayout.IsFacilityModel(modelType);
         var plan=sized?SizedPlan(data,modelType,paths):BuildingRoadAccessIndex.GetOpenSpacePlan(data);
         // Parks draw their thousands of trees and shrubs by instancing, plants their pipes and lights, open pits the machines in the pit. Parking lots and rotaries combine everything.
@@ -47,15 +47,17 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     }
     /// <summary>
     /// Resolve the parts a plan uses from the selected model folder: those of plants and parking lots (facility), or of open spaces.
-    /// Returns their resource paths (before the render-LOD suffix).
+    /// A part missing there comes from the highest lower-numbered folder that has it, except with ownFolder
+    /// (<see cref="OpenSpaceLayout.OwnFolderParts"/>). Returns their resource paths (before the render-LOD suffix).
     /// </summary>
-    static Dictionary<string,string> CollectParts(string prefix,float visualVariant,bool facility,Dictionary<string,GameObject> parts)
+    static Dictionary<string,string> CollectParts(string prefix,float visualVariant,bool facility,Dictionary<string,GameObject> parts,bool ownFolder=false)
     {
         var paths=new Dictionary<string,string>();
         int modelId=BuildingMeshUtils.ResolveModelId(prefix,visualVariant);
         bool Collect(string part)
         {
             int suffix=BuildingMeshUtils.FindPartSuffix(prefix,part,modelId);
+            if(ownFolder && suffix!=modelId)return false;
             var prefab=suffix<0?null:BuildingMeshUtils.GetPartNoPosition(prefix,part,suffix,true);
             if(prefab==null)return false;
             if(parts!=null)parts[part]=prefab;
@@ -75,7 +77,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     /// <summary>Plan of a plant (<see cref="OpenSpaceLayout.IsFacilityModel"/>), as the detailed mesh places it. For the distant mesh.</summary>
     public static OpenSpaceLayout.Plan FacilityPlan(BuildingSummary data,int modelType)
     {
-        return SizedPlan(data,modelType,CollectParts(BuildingMeshUtils.GetGlbPrefix1(data),data.visual_variant,true,null));
+        return SizedPlan(data,modelType,CollectParts(BuildingMeshUtils.GetGlbPrefix1(data),data.visual_variant,true,null,OpenSpaceLayout.OwnFolderParts(modelType)));
     }
     /// <summary>
     /// A facility part-built or part-demolished unit by unit (<see cref="Standing"/>), from the completed plan the detailed mesh places.
@@ -84,13 +86,13 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     public static BuildingMeshResult BuildStanding(BuildingSummary data,int modelType,float share,Vector3 center,List<Vector2[]> unitRects=null)
     {
         var parts=new Dictionary<string,GameObject>();
-        var plan=SizedPlan(data,modelType,CollectParts(BuildingMeshUtils.ResolveModelNaming(data).Prefix,data.visual_variant,true,parts));
+        var plan=SizedPlan(data,modelType,CollectParts(BuildingMeshUtils.ResolveModelNaming(data).Prefix,data.visual_variant,true,parts,OpenSpaceLayout.OwnFolderParts(modelType)));
         return Build(Standing(plan,share),parts,center,true,unitRects:unitRects);
     }
     /// <summary>Units of the completed plan <see cref="BuildStanding"/> stands one by one.</summary>
     public static int UnitCount(BuildingSummary data,int modelType)
     {
-        var plan=SizedPlan(data,modelType,CollectParts(BuildingMeshUtils.ResolveModelNaming(data).Prefix,data.visual_variant,true,null));
+        var plan=SizedPlan(data,modelType,CollectParts(BuildingMeshUtils.ResolveModelNaming(data).Prefix,data.visual_variant,true,null,OpenSpaceLayout.OwnFolderParts(modelType)));
         return plan.Props.FindAll(prop=>prop.Unit).Count;
     }
     /// <summary>
@@ -227,13 +229,39 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             else if(plan.Bare){click=BuildingMeshBuilder.GenerateHorizontalPolygonMesh(plan.Polygon,0f);if(click!=null)owned.Add(click);}
             else click=Ground(instances,materials,owned,false);
             if(click!=null)colliders.Add(new CombineInstance {mesh=click,transform=Matrix4x4.Translate(new Vector3(0,clickLift,0))});
+            // A surface that follows the terrain itself, in as few triangles as the terrain allows where it has no holes.
+            Mesh Follow(OpenSpaceLayout.Surface surface)
+            {
+                Mesh mesh=terrain && surface.Holes==null?BuildingMeshBuilder.GenerateAdaptiveTerrainSurfaceMesh(
+                    Oriented(surface.Polygon,true),center,ModularBodyBuilder.GROUND_OFFSET+surface.Lift,tolerance,1f):null;
+                if(mesh==null)
+                {
+                    Triangulate(surface,out var points,out var triangles);
+                    mesh=TriangleSurfaceMesh(points,triangles,center,terrain,surface.Lift);
+                }
+                RowUvs(mesh,surface);
+                return mesh;
+            }
+            // A bare plan has no panel to lay its flat surfaces on (a farm's yard, a cut crop).
+            if(plan.Bare)foreach(var (surface,mat) in flush)
+            {
+                Mesh mesh=Follow(surface);
+                if(mesh==null)continue;
+                owned.Add(mesh);Append(mesh,new[]{mat},Matrix4x4.identity);
+            }
             // A raised surface meets its sides, which read the terrain, so it is cut by the terrain grid instead of lying on the panel.
+            // A crop covers whole fields, so it takes the fewer triangles of a surface that follows the terrain within the panel's tolerance.
             foreach(var surface in plan.Surfaces)
             {
                 if(surface.Side==null)continue;
                 Material mat=Resolve(surface.Material);if(mat==null)continue;
-                Triangulate(surface,out var points,out var triangles);
-                Mesh mesh=TriangleSurfaceMesh(points,triangles,center,terrain,surface.Lift);
+                Mesh mesh;
+                if(surface.Rows.HasValue)mesh=Follow(surface);
+                else
+                {
+                    Triangulate(surface,out var points,out var triangles);
+                    mesh=TriangleSurfaceMesh(points,triangles,center,terrain,surface.Lift);
+                }
                 if(mesh==null)continue;
                 owned.Add(mesh);Append(mesh,new[]{mat},Matrix4x4.identity);
                 Mesh side=SideMesh(surface,center,terrain);
@@ -337,6 +365,12 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 if(BuildingExteriorRenderer.Capture!=null && BuildingExteriorRenderer.DeferSiteDecorations)BuildingExteriorRenderer.Capture.Add(Lanes);
                 else Lanes(instances,materials,owned);
             }
+            // A crop's ears stand only at close-up.
+            if(BuildingMeshUtils.CurrentDrawLod==DrawLod.Close && plan.Ears.Count>0 && parts.TryGetValue("site_ears",out var ears))
+            {
+                Mesh mesh=EarsMesh(plan.Ears,ears,center,terrain);
+                if(mesh!=null){owned.Add(mesh);Append(mesh,BuildingMeshUtils.GetModuleMaterials(ears),Matrix4x4.identity);}
+            }
             // The fence follows the site edge and opens at the gate, as the shared site decorations place it for other buildings.
             if(fencePrefix!=null && plan.Gate.HasValue)
                 ModularBodyBuilder.GenerateSiteDecorations(fencePrefix,0,plan.Polygon,null,null,null,center,terrain,instances,materials,owned,
@@ -350,6 +384,61 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(result,materials.ToArray(),collision));
         }
         finally {foreach(var mesh in owned)Object.Destroy(mesh);}
+    }
+    /// <summary>Turn a crop surface's UVs from local XZ into its rows' frame: u across the rows and v along them, from the rows' origin.</summary>
+    public static void RowUvs(Mesh mesh,OpenSpaceLayout.Surface surface)
+    {
+        if(mesh==null || !surface.Rows.HasValue)return;
+        Vector2 along=surface.Rows.Value,across=new Vector2(along.y,-along.x);
+        var uv=mesh.uv;
+        for(int i=0;i<uv.Length;i++)
+        {
+            Vector2 offset=uv[i]-surface.RowOrigin;
+            uv[i]=new Vector2(Vector2.Dot(offset,across),Vector2.Dot(offset,along));
+        }
+        mesh.uv=uv;
+    }
+    const float EarStep=4f; // Longest piece of a row of ears between two readings of the ground (m).
+    /// <summary>
+    /// Cards of a crop's ears along runs. The ears part is one upright card along its X: its length is one repeat of its image,
+    /// and its bottom and top are the heights the cards span above the ground. Each card is one quad drawn from both sides by its
+    /// material, with normals pointing up so it is lit like the crop's top whichever way it faces.
+    /// </summary>
+    static Mesh EarsMesh(List<(Vector2 a,Vector2 b)> runs,GameObject part,Vector3 center,bool terrain)
+    {
+        Mesh card=BuildingMeshUtils.CombineModuleMeshes(part,out _);
+        if(card==null)return null;
+        Bounds b=card.bounds;
+        Object.Destroy(card);
+        float repeat=Mathf.Max(b.size.x,.1f);
+        var vertices=new List<Vector3>();var normals=new List<Vector3>();var uv=new List<Vector2>();var indices=new List<int>();
+        float Ground(Vector2 p)=>terrain?Utils.GetGroundHeight(new Vector3(center.x+p.x,1000,center.z+p.y))-center.y:0f;
+        for(int r=0;r<runs.Count;r++)
+        {
+            Vector2 a=runs[r].a,end=runs[r].b;
+            float length=Vector2.Distance(a,end);
+            if(length<.05f)continue;
+            int steps=Mathf.Max(1,Mathf.CeilToInt(length/EarStep));
+            // Neighboring rows start their image at different points, so the ears do not line up across rows.
+            float shift=CollapsedBuildingMeshBuilder.Hash01(r,Mathf.RoundToInt(a.x),Mathf.RoundToInt(a.y),7);
+            for(int k=0;k<steps;k++)
+            {
+                Vector2 p0=Vector2.Lerp(a,end,k/(float)steps),p1=Vector2.Lerp(a,end,(k+1)/(float)steps);
+                float g0=Ground(p0),g1=Ground(p1),u0=shift+length*k/steps/repeat,u1=shift+length*(k+1)/steps/repeat;
+                int start=vertices.Count;
+                vertices.Add(new Vector3(p0.x,g0+b.min.y,p0.y));vertices.Add(new Vector3(p0.x,g0+b.max.y,p0.y));
+                vertices.Add(new Vector3(p1.x,g1+b.max.y,p1.y));vertices.Add(new Vector3(p1.x,g1+b.min.y,p1.y));
+                uv.Add(new Vector2(u0,0));uv.Add(new Vector2(u0,1));uv.Add(new Vector2(u1,1));uv.Add(new Vector2(u1,0));
+                for(int i=0;i<4;i++)normals.Add(Vector3.up);
+                indices.Add(start);indices.Add(start+1);indices.Add(start+2);
+                indices.Add(start);indices.Add(start+2);indices.Add(start+3);
+            }
+        }
+        if(indices.Count==0)return null;
+        var mesh=new Mesh {indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
+        mesh.SetVertices(vertices);mesh.SetNormals(normals);mesh.SetUVs(0,uv);mesh.SetTriangles(indices,0);
+        mesh.RecalculateBounds();
+        return mesh;
     }
     /// <summary>
     /// Transforms, relative to the building, of a span's pieces and of the legs under its joints (see <see cref="OpenSpaceLayout.Span"/>).

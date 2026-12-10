@@ -108,13 +108,14 @@ LOD制作は**同じ建物を距離に応じて表現する作業**である。�
 | 切妻/片流れ屋根の妻壁の材質 | `generic-wall` |
 | 建設中の現場の天面に立つ骨組みを、その建物だけ変えたい(木造の軸組など) | `frame-column`・`frame-beam`。無ければ `common` の鉄骨。柱は原点=柱脚の中心、梁は X がスパンで原点=スパン中央の真下の床。梁の著作長さが柱の間隔になり、高さは実寸のまま置かれる(配置の前提は `ConstructingBuildingMeshBuilder.cs` のコメント) |
 | 既成建物(model_type PREBUILT)の建設中の姿 | `construction-prebuilt`(その建物のフォルダに置く実寸の1体。原点と向きは完成時の `*-prebuilt` と同じで、足場・養生・仮設のクレーンまで含めて1つに作る。造成のあと完成まで同じ姿で描かれ、無い建物は完成まで土と重機のまま。置き方は `ConstructingBuildingMeshBuilder.cs` のコメント) |
-| 畑・庭など地面アセット(MODEL_MODULAR_GROUND) | `tile`(建物本体は一切描かない) |
+| 農場(穀物農場・畑・牧場。model_type FARM)の作付け・棟・農機・家畜 | 外観のフォルダは敷地の中身ごとに分け、Unity はそのフォルダにある部品だけを使う(番号の小さいフォルダの部品を借りない)。作付けは見本 `site_crop`(形は描かれず、天面の材質が作付けの面、高さが作付けの高さ、幅が列の間隔になる。高さ0.15m未満は地面に沿う面だけになる)・縁の側面の材質参照 `site_crop_side`・接写で列と縁に立てる穂や葉の板 `site_ears`(X に長い板1枚。長さが抜き画像の1周、高さが板の高さ)。棟は大きい順に番号を振る `site_house1`…(妻の戸口が Blender -Y。接写 `_close`・遠景 `_far`)、棟の立つ地面の材質参照 `site_yard`、作業場の農機 `site_machine1`…と小物 `site_clutter1`…、放す家畜 `site_animal1`…(1頭ずつ。頭が Blender -Y)、転がすロールベール `site_bale1`…、放牧地の門 `gate`(幅は柵の開口 6m)・柵 `fence-w1`・小屋 `site_shed`。原点・外接箱の扱いは供給処理施設と同じで、接写・遠景は近景と同じ原点で持つ。作付けの面の UV と配置の前提は `OpenSpaceLayout.Farm.cs` のコメント、画像の割り付けは制作ツールの `farm_textures.py` |
+| 庭・太陽光発電所など地面アセット(MODEL_MODULAR_GROUND) | `tile`(建物本体は一切描かない) |
 
 ### 既存アセットの実例(これが現実的な規模感)
 
 ```
 a1054 太陽光発電所  1個  tile
-a1003 牧場          8個  floor fence-w1 gate scatter1..3 scatter-single1 far
+a1003/0 牧場(放牧地) 7種  fence-w1 gate site_shed site_animal1..4 (+ _close・_far)
 a2007/a2012         4個  mid-w1 mid-c1 top-w1 top-c1
 b8                  6個  mid-w1 mid-c1 ceil floor entrance roofprop
 a200  初等学校     11個  base-w1 base-c1 mid-w1 mid-w2 mid-c1 top-w1 top-c1
@@ -219,7 +220,7 @@ a200  初等学校     11個  base-w1 base-c1 mid-w1 mid-w2 mid-c1 top-w1 top-c1
 
 | 何をしたか | 更新するマスター項目(タブ: agent_master) |
 |---|---|
-| 新しい建物のパーツ一式を作った | `model_type`(1=FLAT/2=HOUSE/3=GABLE/4=GROUND/5=PREBUILT/6=PORT/7=MASHUP/8=SHED/9=RAIL_YARD/13=OPEN_PIT/14〜17=供給処理施設/18=QUARRY/19=GAS_STATION/20=HUTS/21=PLAZA/22〜26=設備どうしがつながる工場)。未設定だと意図した組み立て方にならない |
+| 新しい建物のパーツ一式を作った | `model_type`(1=FLAT/2=HOUSE/3=GABLE/4=GROUND/5=PREBUILT/6=PORT/7=MASHUP/8=SHED/9=RAIL_YARD/13=OPEN_PIT/14〜17=供給処理施設/18=QUARRY/19=GAS_STATION/20=HUTS/21=PLAZA/22〜26=設備どうしがつながる工場/27=FARM)。未設定だと意図した組み立て方にならない |
 | `floor` パーツを作って地面を描きたい | **`draw_floor=yes`**。パーツを置くだけでは地面パネルは描画されない(オプトイン) |
 | 屋根の形を変えた(切妻/片流れ/寄棟にした) | `model_type` を 3 / 8 / 2 へ |
 | 階高に合わせてパーツを作った/階高を変えたい | `height_per_floor`(既定4.0)。パーツの著作高さとずれると隙間・めり込みが出る |

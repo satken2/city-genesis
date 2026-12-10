@@ -11,6 +11,7 @@ using UnityEngine;
 ///   (wings are authored smaller than their cells and the remainder is the gap between wings), × the wing's assembled height
 ///   (MashupBuildingMeshBuilder.WingHeight), where the normal assembly draws the wing (MashupBuildingMeshBuilder.ResolveDrawnPlacement).
 ///   Wings without distant models stretch a unit cube to the occupied cells (sub-building master width×height cells).
+/// - A farm's crop: its top over the surface the plan gives it (<see cref="OpenSpaceLayout.Surface.Rows"/>), since the crop is what a field is from afar.
 /// - Plant unit: draw `{part}_far` at its authored size, scaled as the plan scales the unit, where the plan places it. Units without distant models are left out.
 ///   A unit span (<see cref="OpenSpaceLayout.Span.Unit"/>) draws `{part}_far` and its legs' `{leg}_far` piece by piece as the detailed mesh lays them.
 /// Resolve models by scanning exterior model-number folders.
@@ -62,6 +63,12 @@ public static class FarBuildingMeshBuilder
                 Object.Destroy(body);
                 if (support != null) Object.Destroy(support);
             }
+            foreach (OpenSpaceLayout.Surface crop in plan.Surfaces)
+            {
+                if (crop.Rows.HasValue) AddCrop(crop, BuildingMeshUtils.GetPartBySuffixScan(prefix, crop.Material, variantNumber), Ground, parts);
+            }
+            // A site that keeps its terrain and has nothing to show from afar (a pasture) is the terrain itself, not a box.
+            if (parts.triangles.Count == 0 && plan.Bare) return new BuildingMeshResult(new Mesh(), new Material[0]);
         }
         else if (buildingData.sub_buildings != null && buildingData.sub_buildings.Count > 0)
         {
@@ -187,6 +194,34 @@ public static class FarBuildingMeshBuilder
         if (source != null)
         {
             Object.Destroy(source);
+        }
+    }
+
+    private const float CropStep = 24f;  // Longest edge of a distant crop's triangles between two readings of the ground (m).
+
+    /// <summary>
+    /// A crop's top from afar: the surface's outline at its height above the ground read at each vertex, without the edge's side,
+    /// drawn with the top material of the crop's part.
+    /// </summary>
+    private static void AddCrop(OpenSpaceLayout.Surface crop, GameObject part, System.Func<Vector2, float> ground, Parts parts)
+    {
+        Material[] materials = part != null ? BuildingMeshUtils.GetModuleMaterials(part) : null;
+        if (materials == null || materials.Length == 0) return;
+        OpenSpaceBuildingMeshBuilder.Triangulate(crop, out List<Vector2> points, out List<int> source);
+        Vector2 along = crop.Rows.Value, across = new Vector2(along.y, -along.x);
+        int first = parts.vertices.Count;
+        List<int> triangles = parts.TrianglesFor(materials[0]);
+        foreach (var (a, b, c) in BuildingMeshBuilder.SubdivideTrianglesByEdgeLength(points, source, CropStep))
+        {
+            // Plan triangles are counterclockwise in XZ, which faces down; reverse them to face up.
+            triangles.Add(first + a);
+            triangles.Add(first + c);
+            triangles.Add(first + b);
+        }
+        foreach (Vector2 point in points)
+        {
+            parts.vertices.Add(new Vector3(point.x, ground(point) + crop.Lift, point.y));
+            parts.uvs.Add(new Vector2(Vector2.Dot(point - crop.RowOrigin, across), Vector2.Dot(point - crop.RowOrigin, along)));
         }
     }
 
