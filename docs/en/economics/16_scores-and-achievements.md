@@ -15,7 +15,7 @@ Satisfaction depends on income, available products and services, and living cond
 
 ## 16.2. Governance score
 
-Governance score (`city_score`) evaluates residents' lives across the city. It reflects household quality of life and city size, while accident casualties lower it. Because scale affects the total, also consider the per-household evaluation when comparing living standards. Tourists' satisfaction with their trips is treated separately ([tourism](20_tourism.md)).
+Governance score (`city_score`) evaluates residents' lives across the city. It reflects household quality of life and city size, while accident casualties lower it. The accident deduction depends on the share of the population killed and is measured against the maximum score, so the governance score can become negative. Deaths from building collapses and fires stay in the score for a long time and fade gradually, while traffic deaths lower it only for that turn. Because scale affects the total, also consider the per-household evaluation when comparing living standards. Tourists' satisfaction with their trips is treated separately ([tourism](20_tourism.md)).
 
 ## 16.3. Quests
 

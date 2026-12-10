@@ -131,6 +131,7 @@ type ScoreLatest = {
   city_score_qol: number;
   city_score_per_household: number;
   city_score_collapse_penalty: number;
+  city_score_traffic_penalty: number;
 };
 
 export type EpochReport = {
@@ -714,7 +715,7 @@ function ScoreBlock({ latest }: { latest: ScoreLatest | null }): ReactNode {
 
   const fmt = (v: number) => v.toLocaleString(undefined, { maximumFractionDigits: 1 });
   const qol = latest.city_score_qol;
-  const penalty = latest.city_score_collapse_penalty;
+  const penalty = latest.city_score_collapse_penalty + latest.city_score_traffic_penalty;
   const pct = (v: number) => (qol > 0 ? Math.min(100, Math.max(0, (v / qol) * 100)) : 0);
 
   return (
@@ -755,7 +756,7 @@ function ScoreBlock({ latest }: { latest: ScoreLatest | null }): ReactNode {
         </span>
         <span className="epoch-result-score-legend-item">
           <span className="epoch-result-score-swatch epoch-result-score-penalty" />
-          {t("achievements.collapsePenalty")} {penalty > 0 ? `-${fmt(penalty)}` : "0"}
+          {t("achievements.accidentPenalty")} {penalty > 0 ? `-${fmt(penalty)}` : "0"}
         </span>
       </div>
     </div>

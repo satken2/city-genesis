@@ -49,6 +49,7 @@ type ScoreDetail = {
   city_score_qol: number;
   city_score_per_household: number;
   city_score_collapse_penalty: number;
+  city_score_traffic_penalty: number;
   city_score_household_count: number;
   city_score_avg_nutrition: number;
   city_score_avg_healthcare: number;
@@ -63,6 +64,7 @@ type ScoreHistoryItem = {
   city_score_per_household: number;
   city_score_qol: number;
   city_score_collapse_penalty: number;
+  city_score_traffic_penalty: number;
   city_score_household_count: number;
 };
 
@@ -201,12 +203,13 @@ export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     return {
       epoch: item.epoch,
       qol: divisor > 0 ? item.city_score_qol / divisor : 0,
-      penalty: divisor > 0 ? -item.city_score_collapse_penalty / divisor : 0,
+      collapsePenalty: divisor > 0 ? -item.city_score_collapse_penalty / divisor : 0,
+      trafficPenalty: divisor > 0 ? -item.city_score_traffic_penalty / divisor : 0,
       score: historyMode === "household" ? item.city_score_per_household : item.city_score,
     };
   });
 
-  const historyMinimum = Math.floor(Math.min(0, ...history.map((item) => item.penalty)) * 2) / 2;
+  const historyMinimum = Math.floor(Math.min(0, ...history.map((item) => item.collapsePenalty + item.trafficPenalty)) * 2) / 2;
 
   /** シナリオ作成中は目標をクリック・Enter で編集画面に開く。 */
   const editableProps = (questId: number) => scenarioMode ? {
@@ -322,7 +325,7 @@ export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
               <div className="resident-score-summary__main">
                 <SatisfactionFace value={overall.fraction} size={remPx(3.7)} />
                 <div>
-                  <strong className="resident-score-summary__value">{fmt(overall.fraction * 100, 0)}<small>%</small></strong>
+                  <strong className="resident-score-summary__value">{fmt(latest.city_score_per_household / MAX_SCORE_PER_HOUSEHOLD * 100, 0)}<small>%</small></strong>
                   <span>{t(`satisfaction.${overall.key}`)}</span>
                 </div>
               </div>
@@ -331,6 +334,8 @@ export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
               <dt>{t("achievements.qolScore")}</dt><dd>+{fmt(latest.city_score_qol)}</dd>
               <dt>{t("achievements.collapsePenalty")}</dt>
               <dd className={latest.city_score_collapse_penalty > 0 ? "resident-score-penalty" : undefined}>−{fmt(latest.city_score_collapse_penalty)}</dd>
+              <dt>{t("achievements.trafficPenalty")}</dt>
+              <dd className={latest.city_score_traffic_penalty > 0 ? "resident-score-penalty" : undefined}>−{fmt(latest.city_score_traffic_penalty)}</dd>
               <dt>{t("achievements.currentScore")}</dt><dd><strong>{fmt(latest.city_score)}</strong></dd>
             </dl>
             {hasHouseholds && (
@@ -371,6 +376,7 @@ export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
               <div className="resident-score-legend">
                 <span><i style={{ background: "#4ea1ff" }} />{t("achievements.qolScore")}</span>
                 <span><i style={{ background: "#ff9a9a" }} />{t("achievements.collapsePenalty")}</span>
+                <span><i style={{ background: "#f2b66d" }} />{t("achievements.trafficPenalty")}</span>
                 <span><i className="resident-score-legend__line" />{t("achievements.finalScore")}</span>
               </div>
             </div>
@@ -383,7 +389,8 @@ export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
                   <ReferenceLine y={0} stroke="var(--ui-text-label)" />
                   <Tooltip content={({ active, payload, label }) => active && payload?.length ? <div className="resident-score-tooltip"><strong>{t("achievements.epochLabel", { epoch: label })}</strong>{payload.map((entry) => <div key={String(entry.dataKey)}>{entry.name}: {fmt(Number(entry.value), 2)} {t("achievements.points")}</div>)}</div> : null} />
                   <Bar dataKey="qol" name={t("achievements.qolScore")} stackId="score" fill="#4ea1ff" maxBarSize={30} isAnimationActive={false} />
-                  <Bar dataKey="penalty" name={t("achievements.collapsePenalty")} stackId="score" fill="#ff9a9a" maxBarSize={30} isAnimationActive={false} />
+                  <Bar dataKey="collapsePenalty" name={t("achievements.collapsePenalty")} stackId="score" fill="#ff9a9a" maxBarSize={30} isAnimationActive={false} />
+                  <Bar dataKey="trafficPenalty" name={t("achievements.trafficPenalty")} stackId="score" fill="#f2b66d" maxBarSize={30} isAnimationActive={false} />
                   <Line dataKey="score" name={t("achievements.finalScore")} stroke="var(--ui-text)" strokeWidth={2} dot={{ r: 2 }} isAnimationActive={false} />
                 </ComposedChart>
               </ResponsiveContainer>
