@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type AnimationEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type AnimationEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { getInitialLoadingReady, startGameFromTips } from "../../utils/ipc";
 import { iconUrl } from "../hud/hudCommon";
@@ -146,6 +146,7 @@ export function TipsWindow() {
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState(false);
   const [autoSwitchResetKey, setAutoSwitchResetKey] = useState(0);
+  const startButtonRef = useRef<HTMLButtonElement>(null);
 
   const handleReload = useCallback(() => {
     if (TIPS_LIST.length <= 1 || document.hidden) return;
@@ -214,6 +215,19 @@ export function TipsWindow() {
     }
   };
 
+  // Start on Enter or Space once ready, capturing so a previously focused reload button does not fire instead.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.key !== "Enter" && event.key !== " ") || event.isComposing || event.altKey || event.ctrlKey || event.shiftKey || event.metaKey) return;
+      const button = startButtonRef.current;
+      if (!button || button.closest("[inert]")) return;
+      event.preventDefault();
+      if (!event.repeat) button.click();
+    };
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => window.removeEventListener("keydown", onKeyDown, true);
+  }, []);
+
   const currentTip = TIPS_LIST[shown.index];
 
   return (
@@ -264,7 +278,7 @@ export function TipsWindow() {
         <div className="tips-footer-right">
           {error && <span role="alert">{t("tips.startError")}</span>}
           {ready ? (
-            <button className="tips-btn tips-btn--primary" onClick={handleStart} disabled={starting} type="button">
+            <button ref={startButtonRef} className="tips-btn tips-btn--primary" onClick={handleStart} disabled={starting} type="button">
               {t("tips.startGame")}
             </button>
           ) : (
