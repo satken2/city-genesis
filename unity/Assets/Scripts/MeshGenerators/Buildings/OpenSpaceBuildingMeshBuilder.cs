@@ -34,8 +34,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     }
     /// <summary>
     /// The parking lot around a modular building whose model folder has the stall lines' material part (site_marking): the ground,
-    /// the lines and planted strip, and the things standing on the lot, for combining with the building's body. Parked cars follow
-    /// the building's operation rate. Null for buildings without the part or without a parcel.
+    /// the lines and planted strip, the things standing on the lot, and the fence of a lot with a gate, for combining with the
+    /// building's body. Parked cars follow the building's operation rate. Null for buildings without the part or without a parcel.
     /// </summary>
     public static BuildingMeshResult BuildLot(BuildingSummary data,string prefix,Vector3 center,Material floorMaterial)
     {
@@ -43,7 +43,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         if(BuildingMeshUtils.ResolveParcelContext(data,out _,out _)==null)return null;
         var parts=new Dictionary<string,GameObject>();
         var paths=CollectParts(prefix,data.visual_variant,true,parts);
-        return Build(SizedPlan(data,Constants.MODEL_MODULAR_FLAT,paths,true),parts,center,true,floorMaterial,paths);
+        return Build(SizedPlan(data,Constants.MODEL_MODULAR_FLAT,paths,true),parts,center,true,floorMaterial,paths,prefix);
     }
     /// <summary>
     /// Resolve the parts a plan uses from the selected model folder: those of plants and parking lots (facility), or of open spaces.

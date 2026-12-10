@@ -23,6 +23,8 @@ The whole site is paved. A planted strip with a curb runs around its edge and op
 
 Each parked car `site_car1`… is drawn only while the building's operation rate exceeds the rate fixed for its stall. The more a building operates, the more cars stand in its lot, and a paused or vacant building has none.
 
+The parts in the appearance folder change how the site is laid out. A building with a gate `gate` encloses its site with the fence `fence-w`, opens it at a single gate at one end of the road-facing edge, and stands a guardhouse `site_guard` beside it. Behind the fence, stalls are also drawn along the road-facing edge. A building with lorries `site_lorry1`… has loading bays before its entrance in place of the front walk. Lorries are numbered from the largest, and each bay takes the largest one that leaves a drive aisle clear before it, coming and going with the operation rate as cars do. Stalls facing the front are drawn on both sides of the bays, and `site_clutter1`… stand against the wall.
+
 ## Prebuilt and mashup buildings
 
 Prebuilt buildings (`MODEL_PREBUILT`) suit towers, statues, Ferris wheels, and other shapes unsuitable for wall assembly. They stack `base-prebuilt`, `mid-prebuilt`, and `top-prebuilt`, aligned to the front edge without stretching to fit the parcel (only fixed-size buildings whose shape fills the site are shrunk horizontally to fit the level ground of a graded site). `base` and `top` each represent one floor; `mid` spans the remaining floors. Only existing tiers are stacked, so `top-prebuilt` alone can represent an entire building. A building with several appearance models takes its tiers from the numbered folder selected by `visual_variant`. Landmarks stack similarly in their own folders.

@@ -12,6 +12,10 @@ using UnityEngine;
 /// across open ground, and along the free edges; a stall is two lines, a wheel stop, and now and then a parked car. A stall needs a
 /// drive aisle behind it, which on a shallow lot may be a driveway and the road beyond it. In the planted strip stand the sign at
 /// a front corner, yard lights, shrubs, and trees.
+/// A lot whose model folder has a gate is a works yard: a fence runs around it and opens at one gate at an end of the frontage,
+/// with a guardhouse beside it, a lane runs in from the gate, and stalls also line the road-facing edge behind the fence.
+/// A lot whose model folder has lorries has loading bays before the building front, and stalls against the front beside them,
+/// in place of the walk; these may stand in a driveway, which on a shallow lot is all the ground before the front.
 /// Built in local coordinates relative to the road-facing edge (s along the edge, t inward), mirrored left/right by the seed.
 /// Parts missing from the model folder are skipped.
 /// </summary>
@@ -29,6 +33,12 @@ public static partial class OpenSpaceLayout
     const double LotWallGap = .6;         // Clear ground kept between a building's side and rear walls and the stalls (m).
     const double LotFrontSkew = .35;      // Most a building front may run off the road-facing edge's direction and still take stalls (m over its length).
     const float LotCarAtFront = .55f, LotCarAtEdge = .25f;  // Chance that a car stands in a stall at the building front, elsewhere.
+    const double LotBayWidth = 4.2;       // Width of a loading bay (m).
+    const double LotBaySpan = 14.0;       // Run of building front that one loading bay serves (m).
+    const int LotBays = 4;                // Most loading bays before one building front.
+    const double LotBayGap = .4;          // Clear ground between the building front and a lorry's tail (m).
+    const float LotLorryAtBay = .6f;      // Chance that a lorry stands in a loading bay.
+    const float LotClutterAtWall = .4f;   // Chance that a thing stands at a place along the building front beside the loading bays.
 
     /// <summary>
     /// The parcel as a plan's site: its vertices starting with the edge the building's front (footprint vertex 0→1) looks onto.
@@ -69,45 +79,64 @@ public static partial class OpenSpaceLayout
         Geometry site = LocalSite(plan, f);
         if (site == null || site.Area < 12) return plan;
         double edge = FacilityEdge(site), halfFront = Vector2.Distance(lot[0], lot[1]) * .5;
-        Geometry planter = LotEdge(plan, f, site, edge, halfFront, out Polygon paved, out var driveways);
+        bool fenced = partSizes != null && partSizes.ContainsKey("gate") && 2 * (halfFront - edge) >= FacilityGateWidth;
+        Geometry planter = LotEdge(plan, f, site, edge, halfFront, fenced, out Polygon paved, out var driveways);
         if (paved == null || partSizes == null || partSizes.Count == 0) return plan;
+        Geometry body = LocalSite(new Plan { Polygon = footprint }, f);
+        if (body == null) return plan;
+        Geometry walls = body.Buffer(LotWallGap, new BufferParameters { JoinStyle = JoinStyle.Mitre });
         // Nothing stands or parks within a car's length of the road in a driveway, but a stall's drive aisle may cross it and reach the road.
+        // Behind a fence the road is out of reach: the lane from the gate to the first wall in its way stays clear instead.
         Geometry mouths = null;
         foreach (var driveway in driveways)
         {
-            Geometry mouth = Rect(driveway.EnvelopeInternal.MinX, -LotAisle, driveway.EnvelopeInternal.MaxX, LotStallDepth);
+            Envelope e = driveway.EnvelopeInternal;
+            Geometry mouth = Rect(e.MinX, -LotAisle, e.MaxX, LotStallDepth);
+            if (fenced)
+            {
+                Geometry blocked = And(Rect(e.MinX, 0, e.MaxX, paved.EnvelopeInternal.MaxY), walls);
+                mouth = And(site, Rect(e.MinX, 0, e.MaxX, blocked.IsEmpty ? paved.EnvelopeInternal.MaxY : blocked.EnvelopeInternal.MinY));
+            }
             mouths = mouths == null ? mouth : Union(mouths, mouth);
         }
         var y = new FacilityYard { Plan = plan, F = f, Sizes = partSizes, Site = site, Env = paved.EnvelopeInternal, Edge = edge,
             Field = mouths == null ? paved : Minus(paved, mouths), Run = mouths, CarsFollowUse = true };
         y.Prepare();
-        Geometry body = LocalSite(new Plan { Polygon = footprint }, f);
-        if (body == null) return plan;
         y.Take(body);
-        // Stalls before the front only where it runs along the road-facing edge and looks onto it.
+        if (fenced) LotGate(y, driveways[0].EnvelopeInternal);
+        // Bays or a walk before the front only where it runs along the road-facing edge and looks onto it (it may lie back in a recess).
         Coordinate a = f.Local(footprint[0]), b = f.Local(footprint[1]);
-        double front = (a.Y + b.Y) * .5;
-        if (Math.Abs(a.Y - b.Y) <= LotFrontSkew && front <= body.EnvelopeInternal.MinY + LotFrontSkew)
-            LotFront(y, seed, (a.X + b.X) * .5, Math.Min(a.Y, b.Y), Math.Abs(a.X - b.X));
-        y.Take(body.Buffer(LotWallGap, new BufferParameters { JoinStyle = JoinStyle.Mitre }));
+        double front = Math.Min(a.Y, b.Y), left = Math.Min(a.X, b.X), right = Math.Max(a.X, b.X);
+        if (Math.Abs(a.Y - b.Y) <= LotFrontSkew && !body.Contains(Nts.CreatePoint(new Coordinate((left + right) * .5, front - .5))))
+        {
+            if (y.Has("site_lorry1")) LotBay(y, seed, (left + right) * .5, front, right - left);
+            else
+            {
+                // The walk ends beside the lane from the gate.
+                if (fenced) left = Math.Max(left, driveways[0].EnvelopeInternal.MaxX);
+                LotFront(y, seed, (left + right) * .5, front, right - left);
+            }
+        }
+        y.Take(walls);
         LotRows(y, seed);
-        LotEdgeStalls(y, seed, paved);
+        LotEdgeStalls(y, seed, paved, fenced);
         LotPlanting(y, seed, planter, halfFront, body);
         return plan;
     }
 
     /// <summary>
     /// The planted strip around a lot, with its curb: the site outside paved, which is the site inside the edge strip joined by the
-    /// driveways through the strip on the road-facing edge (one at each end of a frontage wide enough, else one over the frontage).
-    /// paved is null when the site is too small to have an inside.
+    /// driveways through the strip on the road-facing edge (one at each end of a frontage wide enough, else one over the frontage;
+    /// a fenced lot has one as wide as its gate at an end of the frontage). paved is null when the site is too small to have an inside.
     /// </summary>
-    static Geometry LotEdge(Plan p, Frame f, Geometry site, double edge, double halfFront, out Polygon paved, out List<Geometry> driveways)
+    static Geometry LotEdge(Plan p, Frame f, Geometry site, double edge, double halfFront, bool fenced, out Polygon paved, out List<Geometry> driveways)
     {
         driveways = new List<Geometry>();
         paved = Largest(site.Buffer(-edge, new BufferParameters { JoinStyle = JoinStyle.Mitre }));
         if (paved == null) return null;
         double lo = -halfFront + edge, hi = halfFront - edge;
-        if (hi - lo >= 2 * LotDriveway + LotPlanter)
+        if (fenced) driveways.Add(Rect(lo, -1, lo + FacilityGateWidth, edge + .01));
+        else if (hi - lo >= 2 * LotDriveway + LotPlanter)
         {
             driveways.Add(Rect(lo, -1, lo + LotDriveway, edge + .01));
             driveways.Add(Rect(hi - LotDriveway, -1, hi, edge + .01));
@@ -155,12 +184,61 @@ public static partial class OpenSpaceLayout
     }
 
     /// <summary>
-    /// One parking stall centered at (s,t), nose toward (fs,ft), if it and a drive aisle behind it are free: its two lines,
-    /// a wheel stop, and now and then a parked car.
+    /// The gate of a fenced lot in its driveway, which the fence opens for, and the guardhouse (site_guard) beside it,
+    /// looking onto the road.
     /// </summary>
-    static bool LotStall(FacilityYard y, uint seed, double s, double t, double fs, double ft, float occupied, int draw)
+    static void LotGate(FacilityYard y, Envelope driveway)
     {
-        if (!y.Claim(s, t, fs, ft, LotStallWidth, LotStallDepth, LotAisle)) return false;
+        double s = (driveway.MinX + driveway.MaxX) * .5;
+        y.Plan.Gate = y.F.World(s, FacilityFenceInset);
+        y.Add("gate", s, FacilityFenceInset, 0, -1, true);
+        if (y.Sizes.TryGetValue("site_guard", out var guard))
+            y.Put("site_guard", driveway.MaxX + .4 + guard.x * .5, y.Edge + .4 + guard.y * .5, 0, -1);
+    }
+
+    /// <summary>
+    /// Before a building front of the given width centered at s, at depth front: loading bays side by side about the door, each
+    /// with the largest lorry (site_lorry1… from the largest) that leaves a drive aisle clear before it, backed up to the front
+    /// now and then; beside the bays, parking stalls nose-in to the front; and where neither fits, the things a works keeps
+    /// outside against the wall.
+    /// </summary>
+    static void LotBay(FacilityYard y, uint seed, double s, double front, double width)
+    {
+        int bays = Math.Max(1, Math.Min(LotBays, Math.Min((int)(width / LotBaySpan), (int)(width / LotBayWidth))));
+        double half = bays * LotBayWidth * .5;
+        for (int i = 0; i < bays; i++)
+        {
+            double at = s + (i - (bays - 1) * .5) * LotBayWidth;
+            for (int n = 1; y.Has("site_lorry" + n); n++)
+            {
+                double depth = y.Sizes["site_lorry" + n].y + LotBayGap;
+                if (!y.Claim(at, front - depth * .5, 0, 1, LotBayWidth, depth, LotAisle, true)) continue;
+                foreach (int side in new[] { -1, 1 })
+                    Emit(y.Plan, y.F, Strip(at + side * LotBayWidth * .5, front - depth, 0, 1, depth, .1), "site_marking", .022f);
+                y.Car("site_lorry" + n, at, front - LotBayGap - y.Sizes["site_lorry" + n].y * .5, 0, -1, LotLorryAtBay, Rand(seed, 500 + i));
+                break;
+            }
+        }
+        int draw = 0;
+        foreach (int side in new[] { -1, 1 })
+            for (double at = half + LotStallWidth; at + LotStallWidth * .5 <= width * .5 - LotWallGap; at += LotStallWidth)
+                LotStall(y, seed, s + side * at, front - LotWallGap - LotStallDepth * .5, 0, 1, LotCarAtFront, 400 + (draw += 4), true);
+        int slot = 0;
+        for (double at = s - width * .5 + 1.2; at <= s + width * .5 - 1.2; at += 2.4, slot += 2)
+        {
+            string part = LotPick(y, "site_clutter", seed, 300 + slot);
+            if (part == null || Math.Abs(at - s) < half + 1 || Rand(seed, 301 + slot) > LotClutterAtWall) continue;
+            y.Put(part, at, front - y.Sizes[part].y * .5 - .08, 0, -1, false, true);
+        }
+    }
+
+    /// <summary>
+    /// One parking stall centered at (s,t), nose toward (fs,ft), if it and a drive aisle behind it are free: its two lines,
+    /// a wheel stop, and now and then a parked car. onRun lets it stand in a driveway.
+    /// </summary>
+    static bool LotStall(FacilityYard y, uint seed, double s, double t, double fs, double ft, float occupied, int draw, bool onRun = false)
+    {
+        if (!y.Claim(s, t, fs, ft, LotStallWidth, LotStallDepth, LotAisle, onRun)) return false;
         double xs = ft, xt = -fs, half = LotStallWidth * .5, back = LotStallDepth * .5;
         foreach (int side in new[] { -1, 1 })
             Emit(y.Plan, y.F, Strip(s + side * xs * half - fs * back, t + side * xt * half - ft * back, fs, ft, LotStallDepth, .1), "site_marking", .022f);
@@ -196,15 +274,18 @@ public static partial class OpenSpaceLayout
         }
     }
 
-    /// <summary>Parking stalls nose-in to the lot's edge wherever the edge and a drive aisle behind the stall are free, except along the road.</summary>
-    static void LotEdgeStalls(FacilityYard y, uint seed, Polygon paved)
+    /// <summary>
+    /// Parking stalls nose-in to the lot's edge wherever the edge and a drive aisle behind the stall are free. Along the road
+    /// only with roadside, behind a fence; an open lot keeps its road-facing edge for coming and going.
+    /// </summary>
+    static void LotEdgeStalls(FacilityYard y, uint seed, Polygon paved, bool roadside)
     {
         int draw = 0;
         foreach (var d in Walk(Oriented(paved.ExteriorRing.Coordinates, false), LotStallWidth * .5, LotStallWidth))
         {
             double ns = -d.dt, nt = d.ds;
             draw += 4;
-            if (nt > .7 && d.t < y.Env.MinY + LotAisle) continue;
+            if (!roadside && nt > .7 && d.t < y.Env.MinY + LotAisle) continue;
             LotStall(y, seed, d.s + ns * (LotStallDepth * .5 + .05), d.t + nt * (LotStallDepth * .5 + .05), -ns, -nt, LotCarAtEdge, 4000 + draw);
         }
     }

@@ -38,12 +38,12 @@ public static partial class OpenSpaceLayout
         "site_furnace", "site_meltshop", "site_mill", "site_hopper", "site_rail", "site_torpedo", "site_gasmain", "site_gaspipe", "site_holder",
         "site_column_base", "site_column_mid", "site_column_top", "site_sphere", "site_silo", "site_screw", "site_mixer",
         "site_switchbay", "site_watertank", "site_treatment", "site_crane", "site_reclaimer", "site_belt", "site_coke", "site_sinter",
-        "site_loco", "site_portal", "site_utility", "site_loading",
+        "site_loco", "site_portal", "site_utility", "site_loading", "site_guard",
         "site_crop", "site_crop_side", "site_ears", "site_yard" };
     /// <summary>Numbered parts the plant plans place: as many as are numbered consecutively from 1.</summary>
     public static readonly string[] FacilitySeries = { "site_stockpile", "site_rock", "site_heap", "site_clutter", "site_car", "site_shrub", "site_tree", "site_hut", "site_storage",
         "site_ore", "site_vessel", "site_bay", "site_wagon", "site_coil",
-        "site_house", "site_machine", "site_animal", "site_bale" };
+        "site_house", "site_machine", "site_animal", "site_bale", "site_lorry" };
 
     public static bool IsFacilityModel(int modelType) => modelType == Constants.MODEL_SUBSTATION
         || modelType == Constants.MODEL_WATER_STATION || modelType == Constants.MODEL_SEWAGE_PLANT || modelType == Constants.MODEL_WASTE_PLANT
@@ -66,7 +66,7 @@ public static partial class OpenSpaceLayout
         public double Edge, GateS, RingS = double.NaN;
         public bool CarsFollowUse;      // Parked cars come and go with the building's operation rate instead of standing always.
         public Geometry Run;            // Where the clear run behind a claimed rectangle may lie besides the field. Null: the field only.
-        IPreparedGeometry field, run;
+        IPreparedGeometry field, run, reach;  // reach: the field with the part of Run inside the site.
         // Rectangles of the placed units and loose props, bucketed in plan so a site littered with rocks stays quick to test.
         readonly Dictionary<long, List<Geometry>> taken = new Dictionary<long, List<Geometry>>();
         readonly List<Geometry> claimed = new List<Geometry>();  // The same rectangles in the order taken, for the open ground left over.
@@ -85,16 +85,18 @@ public static partial class OpenSpaceLayout
         {
             field = PreparedGeometryFactory.Prepare(Field.Buffer(.01));
             run = Run == null ? field : PreparedGeometryFactory.Prepare(Union(Field, Run).Buffer(.01));
+            reach = Run == null ? field : PreparedGeometryFactory.Prepare(Union(Field, And(Run, Site)).Buffer(.01));
         }
         public bool Has(string part) => part != null && Sizes.ContainsKey(part);
 
         /// <summary>
         /// Place a part's authored rectangle centered at (s,t), front toward (fs,ft), if it lies in the field clear of other units.
         /// Units are combined into the building mesh; decorations (unit=false) are drawn as instanced props.
+        /// onRun lets it stand in <see cref="Run"/> too, inside the site.
         /// </summary>
-        public bool Put(string part, double s, double t, double fs, double ft, bool unit = true)
+        public bool Put(string part, double s, double t, double fs, double ft, bool unit = true, bool onRun = false)
         {
-            if (!Fits(part, s, t, fs, ft, out var box)) return false;
+            if (!Fits(part, s, t, fs, ft, out var box, onRun)) return false;
             Take(box);
             Add(part, s, t, fs, ft, unit);
             return true;
@@ -103,12 +105,12 @@ public static partial class OpenSpaceLayout
         /// <summary>Whether <see cref="Put"/> would place the part there.</summary>
         public bool Fits(string part, double s, double t, double fs, double ft) => Fits(part, s, t, fs, ft, out _);
 
-        bool Fits(string part, double s, double t, double fs, double ft, out Geometry box)
+        bool Fits(string part, double s, double t, double fs, double ft, out Geometry box, bool onRun = false)
         {
             box = null;
             if (!Sizes.TryGetValue(part, out var size) || Plan.Props.Count >= MaxFacilityProps) return false;
             box = ParkBox(s, t, fs, ft, size.x, size.y);
-            if (!field.Covers(box)) return false;
+            if (!(onRun ? reach : field).Covers(box)) return false;
             // Neighbors in a row may touch (gantries form one line), so only a real overlap rejects the part.
             return !Taken(ParkBox(s, t, fs, ft, size.x - .04, size.y - .04));
         }
@@ -117,12 +119,13 @@ public static partial class OpenSpaceLayout
         /// Claim a w×d rectangle of bare ground centered at (s,t), d along (fs,ft), if it lies in the field clear of the runs
         /// claimed before, and it and a clear run behind it are clear of everything placed. The clear run may also lie in
         /// <see cref="Run"/>; it stays free for other runs to share. Rectangles may touch their neighbors.
+        /// onRun lets the rectangle itself lie in <see cref="Run"/> too, inside the site.
         /// </summary>
-        public bool Claim(double s, double t, double fs, double ft, double w, double d, double clear = 0)
+        public bool Claim(double s, double t, double fs, double ft, double w, double d, double clear = 0, bool onRun = false)
         {
             double cs = s - fs * clear * .5, ct = t - ft * clear * .5;
             var box = ParkBox(s, t, fs, ft, w, d);
-            if (!field.Covers(box) || !run.Covers(ParkBox(cs, ct, fs, ft, w, d + clear)) || Taken(ParkBox(cs, ct, fs, ft, w - .04, d + clear - .04))
+            if (!(onRun ? reach : field).Covers(box) || !run.Covers(ParkBox(cs, ct, fs, ft, w, d + clear)) || Taken(ParkBox(cs, ct, fs, ft, w - .04, d + clear - .04))
                 || Hit(runs, ParkBox(s, t, fs, ft, w - .04, d - .04))) return false;
             Take(box);
             if (clear > 0) Mark(runs, ParkBox(s - fs * (d + clear) * .5, t - ft * (d + clear) * .5, fs, ft, w, clear));

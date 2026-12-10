@@ -34,7 +34,7 @@ public static partial class OpenSpaceLayout
         Geometry site = LocalSite(p, f);
         if (site == null || site.Area < 12) return;
         double edge = FacilityEdge(site), halfFront = Vector2.Distance(p.Polygon[0], p.Polygon[1]) * .5;
-        Geometry planter = LotEdge(p, f, site, edge, halfFront, out Polygon lot, out var driveways);
+        Geometry planter = LotEdge(p, f, site, edge, halfFront, false, out Polygon lot, out var driveways);
         if (lot == null) return;
         // The forecourt is concrete slabs: joints square to the road-facing edge over the paved ground.
         Geometry paved = Minus(site, planter);
@@ -64,7 +64,7 @@ public static partial class OpenSpaceLayout
         foreach (var driveway in driveways) y.Take(Rect(driveway.EnvelopeInternal.MinX, edge - .5, driveway.EnvelopeInternal.MaxX, edge + LotAisle));
         GasService(y, seed);
         LotRows(y, seed);
-        LotEdgeStalls(y, seed, lot);
+        LotEdgeStalls(y, seed, lot, false);
         LotPlanting(y, seed, planter, halfFront);
     }
 
