@@ -14,6 +14,7 @@ using UnityEngine.Networking;
 public static class CityInsignia
 {
     private const string TEMPLATE_MATERIAL = "CityInsignia"; // DepthOffsetLit with alpha clipping. Being an asset keeps the clipping variant in player builds.
+    public const string FLAG_MATERIAL = "SLOT_CITY_FLAG";
 
     private sealed class Slot
     {
@@ -35,7 +36,7 @@ public static class CityInsignia
 
     private static readonly Slot[] Slots =
     {
-        new Slot("SLOT_CITY_FLAG", "flag", 1.5f, new Vector2(0f, 1f)),
+        new Slot(FLAG_MATERIAL, "flag", 1.5f, new Vector2(0f, 1f)),
         new Slot("SLOT_CITY_EMBLEM", "emblem", 1f, new Vector2(0.5f, 0.5f)),
     };
 

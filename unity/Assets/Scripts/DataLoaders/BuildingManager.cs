@@ -1743,6 +1743,7 @@ public class BuildingManager : BaseApiDataManager
         hasher.Add(d.bd_type);
         hasher.Add(d.floors);
         hasher.Add(d.status);
+        hasher.Add(d.public_facility);
         hasher.Add(d.under_maintenance == true);
         hasher.Add(d.polygonArray);
         hasher.Add(d.centerPointArray);

@@ -92,6 +92,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         {
             var result = GenerateDetailed(buildingData, isDynamic, animate);
             if (result != null && jobs != null) RetainingWallBuilder.Capture(buildingData, jobs);
+            if (result != null && scatter != null && !far) CityFlagpole.Place(buildingData, result, scatter);
             if (result != null)
             {
                 result.ExteriorJobs = jobs;

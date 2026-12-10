@@ -88,7 +88,7 @@ public static class SiteEntryLayout
     }
 
     /// <summary>Nearest ray distance at or beyond minDistance where the ray crosses ring, and that edge's index. Infinity if none.</summary>
-    private static float FirstHit(Vector2[] ring, Vector2 origin, Vector2 direction, float minDistance, out int edgeIndex)
+    internal static float FirstHit(Vector2[] ring, Vector2 origin, Vector2 direction, float minDistance, out int edgeIndex)
     {
         float nearest = float.PositiveInfinity;
         edgeIndex = -1;

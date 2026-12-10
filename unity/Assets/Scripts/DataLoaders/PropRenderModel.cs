@@ -170,10 +170,12 @@ public sealed class PropRenderModel : IDisposable
                 {
                     // Instancing is enabled at runtime; keep GraphicsSettings Instancing Variants at Keep All
                     // (Strip Unused removes required shader variants in builds, preventing rendering).
-                    mat = pooledMaterial != null ? pooledMaterial(source[i]) : new Material(source[i]);
+                    // City flag and emblem faces share the city's insignia material, as in building meshes.
+                    Material insignia = CityInsignia.MaterialFor(source[i]);
+                    mat = insignia != null ? insignia : pooledMaterial != null ? pooledMaterial(source[i]) : new Material(source[i]);
                     mat.enableInstancing = true;
                     materials.Add(source[i], mat);
-                    if (pooledMaterial == null) owned.Add(mat);
+                    if (insignia == null && pooledMaterial == null) owned.Add(mat);
                 }
                 // Cancel root transforms and retain only child local transforms. The model origin becomes its placement point.
                 parts.Add(new Part { mesh = filter.sharedMesh, submesh = i, material = mat,
