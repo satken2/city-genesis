@@ -127,6 +127,7 @@
         "description": "A água chegou à estação elevatória, por isso as casas em redor já podem usar a água da rede. Traçar estradas, preparar lotes, definir a orientação dos bairros, construir habitação e levar eletricidade e água: este é o processo básico da construção de uma cidade. Clique em «Seguinte» para concluir o tutorial de controlos básicos."
       }
     },
+    "hudGuideSkip": "Saltar tutorial",
     "hudGuide": {
       "welcome": "Bem-vindo ao City Genesis. Eis uma breve explicação dos comandos para começar.",
       "turnSystem": "Este jogo é por turnos. Enquanto planeia políticas ou faz alterações, a cidade mantém-se parada.",

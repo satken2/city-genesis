@@ -127,6 +127,7 @@
         "description": "Het water heeft het waterpompstation bereikt, dus de huishoudens in de buurt hebben nu ook leidingwater. Wegen aanleggen, percelen klaarmaken, de koers van wijken bepalen, woningen bouwen en stroom en water leveren: zo gaat stadsbouw in de basis. Klik op “Volgende” om de tutorial Basisbediening af te ronden."
       }
     },
+    "hudGuideSkip": "Tutorial overslaan",
     "hudGuide": {
       "welcome": "Welkom bij City Genesis. Hier volgt een korte uitleg van de knoppen om op weg te komen.",
       "turnSystem": "Dit spel werkt in beurten. Zolang je beleid bedenkt of iets aanpast, verandert er niets in de stad.",

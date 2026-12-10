@@ -127,6 +127,7 @@
         "description": "L’eau est arrivée à la station de pompage : les foyers alentour peuvent désormais utiliser l’eau courante. Tracer des routes, préparer des parcelles, fixer l’orientation de chaque quartier, construire des logements, puis apporter l’électricité et l’eau : voilà le déroulement de base de l’aménagement d’une ville. Appuyez sur « Suivant » pour terminer le tutoriel des commandes de base."
       }
     },
+    "hudGuideSkip": "Passer le tutoriel",
     "hudGuide": {
       "welcome": "Bienvenue dans City Genesis. Voici un rapide aperçu des commandes pour bien débuter.",
       "turnSystem": "Ce jeu fonctionne au tour par tour. Tant que vous réfléchissez ou faites vos réglages, la ville ne bouge pas.",

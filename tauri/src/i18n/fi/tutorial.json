@@ -127,6 +127,7 @@
         "description": "Vesi on tullut vesipumppaamolle, joten ympäröivissä kodeissa voi nyt käyttää vesijohtovettä. Rakenna tie, valmistele tontit, linjaa kaupunginosa, rakenna asunnot ja tuo sähkö ja vesi. Tämä on kaupunkirakentamisen perusrunko. Suorita perusohjauksen opetusohjelma loppuun painamalla ”Seuraava”."
       }
     },
+    "hudGuideSkip": "Ohita opetusohjelma",
     "hudGuide": {
       "welcome": "Tervetuloa City Genesisiin. Käydään lyhyesti läpi perustoiminnot alkuun pääsemiseksi.",
       "turnSystem": "Peli on vuoropohjainen. Kun mietit päätöksiä tai teet muutoksia, kaupunki ei muutu.",

@@ -11,6 +11,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { emit, listen } from "@tauri-apps/api/event";
 import { useTranslation } from "react-i18next";
 import { HUD_GUIDE_ACTIVE, HUD_GUIDE_LOCATE, HUD_GUIDE_TARGET, type HudGuideRect } from "./useHudGuide";
+import { IPC_EVENT_WORLD_CONFIRM_KEY } from "../../utils/ipc";
 import "../common/InfoDialogWindow.css";
 import "./HudGuide.css";
 
@@ -78,10 +79,16 @@ function placeBubble(hole: Hole, width: number, height: number): { x: number; y:
   return { x: clamp(x, width, screenWidth), y: clamp(y, height, screenHeight), side };
 }
 
-/** Show the page after `from`, or finish after the last one. */
-function advance(from: number, setIndex: (index: number) => void) {
-  if (from + 1 < PAGES.length) setIndex(from + 1);
-  else void invoke("finish_hud_guide").catch(console.error);
+function finish() {
+  void invoke("finish_hud_guide").catch(console.error);
+}
+
+/** Show the page at `from + step`, or finish past the end. */
+function move(from: number, step: 1 | -1, setIndex: (index: number) => void) {
+  const next = from + step;
+  if (next < 0) return;
+  if (next >= PAGES.length) { finish(); return; }
+  setIndex(next);
 }
 
 export function HudGuide() {
@@ -90,12 +97,19 @@ export function HudGuide() {
   const [hole, setHole] = useState<Hole | null>(null);
   const [bubble, setBubble] = useState<{ x: number; y: number; side: Side } | null>(null);
   const bubbleRef = useRef<HTMLDivElement>(null);
+  const nextButtonRef = useRef<HTMLButtonElement>(null);
+  const indexRef = useRef<number | null>(null);
+  const stepRef = useRef<1 | -1>(1);
+  indexRef.current = index;
   const page = index === null ? null : PAGES[index];
 
   useEffect(() => {
     let disposed = false;
     let stop: (() => void) | undefined;
-    void listen<boolean>(HUD_GUIDE_ACTIVE, ({ payload }) => setIndex(payload ? 0 : null)).then((fn) => {
+    void listen<boolean>(HUD_GUIDE_ACTIVE, ({ payload }) => {
+      stepRef.current = 1;
+      setIndex(payload ? 0 : null);
+    }).then((fn) => {
       if (disposed) { fn(); return; }
       stop = fn;
       void invoke<boolean>("hud_guide_active").then((active) => { if (!disposed && active) setIndex((i) => i ?? 0); });
@@ -113,7 +127,7 @@ export function HudGuide() {
     let stop: (() => void) | undefined;
     void listen<{ page: number; rect: HudGuideRect | null }>(HUD_GUIDE_TARGET, ({ payload }) => {
       if (payload.page !== index) return;
-      if (!payload.rect) { advance(index, setIndex); return; }
+      if (!payload.rect) { move(index, stepRef.current, setIndex); return; }
       const { x, y, width, height } = payload.rect;
       setHole({ x: x + width / 2, y: y + height / 2, r: Math.hypot(width, height) / 2 + HOLE_MARGIN });
     }).then((fn) => {
@@ -131,11 +145,52 @@ export function HudGuide() {
     setBubble(placeBubble(hole, width, height));
   }, [hole, page]);
 
+  // Advance on Enter/Space (and Unity's confirm key) and go back on Backspace, without altering button appearance.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.isComposing || event.altKey || event.ctrlKey || event.shiftKey || event.metaKey) return;
+      if (event.key === "Enter" || event.key === " ") {
+        if (event.target instanceof Element && event.target.closest(".hud-guide-skip")) return;
+        const button = nextButtonRef.current;
+        if (!button) return;
+        event.preventDefault();
+        if (!event.repeat) button.click();
+        return;
+      }
+      if (event.key === "Backspace") {
+        const current = indexRef.current;
+        if (current === null || !nextButtonRef.current) return;
+        event.preventDefault();
+        if (!event.repeat && current > 0) {
+          stepRef.current = -1;
+          move(current, -1, setIndex);
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown, true);
+    let disposed = false;
+    let stop: (() => void) | undefined;
+    void listen(IPC_EVENT_WORLD_CONFIRM_KEY, () => {
+      nextButtonRef.current?.click();
+    }).then((fn) => {
+      if (disposed) { fn(); return; }
+      stop = fn;
+    });
+    return () => {
+      disposed = true;
+      window.removeEventListener("keydown", onKeyDown, true);
+      stop?.();
+    };
+  }, []);
+
   if (index === null || !page) return null;
   const centered = !("window" in page);
   const holeStyle = hole ? { "--hud-guide-x": `${hole.x}px`, "--hud-guide-y": `${hole.y}px`, "--hud-guide-r": `${hole.r}px` } : {};
   return (
     <div className="hud-guide" style={holeStyle as CSSProperties}>
+      <button className="hud-guide-skip" type="button" onClick={finish}>
+        {t("tutorial.hudGuideSkip")}
+      </button>
       {(centered || hole) && (
         <div
           ref={bubbleRef}
@@ -145,7 +200,12 @@ export function HudGuide() {
         >
           <p className="hud-guide-text">{t(`tutorial.hudGuide.${page.text}`)}</p>
           <div className="hud-guide-actions">
-            <button className="info-dialog-button" type="button" onClick={() => advance(index, setIndex)}>
+            <button
+              ref={nextButtonRef}
+              className="info-dialog-button"
+              type="button"
+              onClick={() => { stepRef.current = 1; move(index, 1, setIndex); }}
+            >
               {t(index + 1 < PAGES.length ? "common.next" : "common.ok")}
             </button>
           </div>

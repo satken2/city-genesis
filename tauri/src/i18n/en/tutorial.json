@@ -127,6 +127,7 @@
         "description": "Water has reached the pumping station, so homes around it can now use tap water. Lay roads, prepare parcels, decide each district's direction, build homes, and bring in electricity and water — that is the basic flow of city building. Press “Next” to finish the Basic Controls tutorial."
       }
     },
+    "hudGuideSkip": "Skip tutorial",
     "hudGuide": {
       "welcome": "Welcome to City Genesis. Here is a quick walkthrough of the controls to get you started.",
       "turnSystem": "This game is turn-based. While you plan policies or make changes, the city stays still.",

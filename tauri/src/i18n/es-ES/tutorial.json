@@ -127,6 +127,7 @@
         "description": "El agua llegó a la estación de bombeo, así que los hogares de alrededor ya pueden usar agua corriente. Trazar vías, preparar parcelas, decidir la orientación de cada distrito, construir viviendas y llevar electricidad y agua: ese es el flujo básico para construir una ciudad. Pulsa «Siguiente» para terminar el tutorial de controles básicos."
       }
     },
+    "hudGuideSkip": "Saltar tutorial",
     "hudGuide": {
       "welcome": "Te damos la bienvenida a City Genesis. Aquí tienes un repaso rápido de los controles para empezar.",
       "turnSystem": "Este juego es por turnos. Mientras piensas tus medidas o haces cambios, la ciudad no se altera.",

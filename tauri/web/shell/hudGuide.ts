@@ -27,6 +27,7 @@ export function startHudGuideIfDue(): void {
   emit("hud-guide:active", true);
   host.place(LABEL, host.monitor());
   host.show(LABEL);
+  host.focus(LABEL);
 }
 
 export function closeHudGuide(): void {

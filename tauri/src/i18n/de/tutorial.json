@@ -127,6 +127,7 @@
         "description": "Das Wasser hat das Wasserpumpwerk erreicht, also können nun auch die umliegenden Haushalte Leitungswasser nutzen. Straßen anlegen, Grundstücke vorbereiten, Leitlinien für Stadtbezirke festlegen, Wohnraum bauen sowie Strom und Wasser liefern: Das ist der grundlegende Ablauf des Städtebaus. Klicken Sie auf „Weiter“, um das Tutorial „Grundlagen der Bedienung“ abzuschließen."
       }
     },
+    "hudGuideSkip": "Tutorial überspringen",
     "hudGuide": {
       "welcome": "Willkommen bei City Genesis. Hier folgt eine kurze Einführung in die wichtigsten Bedienelemente.",
       "turnSystem": "Dieses Spiel ist rundenbasiert. Solange Sie Maßnahmen planen oder Einstellungen vornehmen, verändert sich die Stadt nicht.",

@@ -94,6 +94,7 @@ pub fn start_if_due(app: &AppHandle, state: &SharedState) {
         placement(app, state).apply(&overlay);
         let _ = window::show_window(&overlay);
         window::reassert_topmost(app);
+        window::focus_window(&overlay);
     }
 }
 
@@ -113,7 +114,7 @@ pub fn hud_guide_active(state: tauri::State<'_, SharedState>) -> bool {
     state.lock().hud_guide == Phase::Showing
 }
 
-/// OK on the last page. Record the guide as presented, then close it.
+/// OK on the last page or Skip. Record the guide as presented, then close it.
 #[tauri::command]
 pub fn finish_hud_guide(app: AppHandle, state: tauri::State<'_, SharedState>) -> Result<(), String> {
     if state.lock().hud_guide != Phase::Showing {

@@ -127,6 +127,7 @@
         "description": "A víz eljutott a vízellátó szivattyútelephez, így a környező háztartásokban is lesz vezetékes víz. Utat építeni, telkeket előkészíteni, megszabni a kerületek irányát, lakásokat építeni, áramot és vizet juttatni el – ez a városépítés alapvető menete. Nyomd meg a „Tovább” gombot az alapokat bemutató oktatóanyag befejezéséhez."
       }
     },
+    "hudGuideSkip": "Oktatóanyag kihagyása",
     "hudGuide": {
       "welcome": "Üdv a City Genesisben! Íme egy rövid útmutató az alapkezeléshez.",
       "turnSystem": "A játék körökre osztott. Amíg döntéseken gondolkodsz vagy állítasz valamit, a város nem változik.",

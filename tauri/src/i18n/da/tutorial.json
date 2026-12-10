@@ -127,6 +127,7 @@
         "description": "Vandet er nået frem til vandværket, så boligerne omkring det kan nu bruge vand fra hanen. Anlæg veje, klargør parceller, giv bydelene en retning, byg boliger, og før el og vand frem – det er den grundlæggende gang i at bygge en by. Tryk på »Næste« for at afslutte tutorialen om grundlæggende styring."
       }
     },
+    "hudGuideSkip": "Spring tutorialen over",
     "hudGuide": {
       "welcome": "Velkommen til City Genesis. Her er en kort gennemgang af knapperne for dig, der er ny.",
       "turnSystem": "Spillet er turbaseret. Mens du planlægger eller bygger, ændrer byen sig ikke.",

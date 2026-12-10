@@ -127,6 +127,7 @@
         "description": "L'acqua è arrivata alla stazione di pompaggio, quindi anche le case vicine possono usare l'acquedotto. Tracciare le strade, preparare i lotti, decidere l'indirizzo dei quartieri, costruire le abitazioni, portare elettricità e acqua: questo è il flusso di base per costruire una città. Premi “Avanti” per completare il tutorial sui comandi di base."
       }
     },
+    "hudGuideSkip": "Salta il tutorial",
     "hudGuide": {
       "welcome": "Benvenuto in City Genesis. Ecco una breve panoramica dei comandi per iniziare.",
       "turnSystem": "Il gioco è a turni. Mentre rifletti sulle scelte o fai modifiche, la città resta ferma.",

@@ -127,6 +127,7 @@
         "description": "Apa a ajuns la stația de pompare, așa că și locuințele din jur au acum apă curentă. Tragi drumuri, pregătești parcele, stabilești politica cartierului, construiești locuințe și aduci curent și apă: acesta e fluxul de bază al construirii orașului. Apasă „Următorul” ca să închei tutorialul de comenzi de bază."
       }
     },
+    "hudGuideSkip": "Sari peste tutorial",
     "hudGuide": {
       "welcome": "Bine ai venit în City Genesis. Iată o scurtă prezentare a comenzilor de bază.",
       "turnSystem": "Jocul este pe ture. Cât timp te gândești la decizii sau faci modificări, orașul nu se schimbă.",

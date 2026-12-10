@@ -127,6 +127,7 @@
         "description": "Air telah sampai ke stasiun pompa air, sehingga rumah tangga di sekitarnya kini dapat menggunakan air bersih. Membangun jalan, menyiapkan kavling, menentukan arahan distrik, mendirikan tempat tinggal, serta mengalirkan listrik dan air: inilah alur dasar pembangunan kota. Tekan “Berikutnya” untuk menyelesaikan tutorial Kontrol Dasar."
       }
     },
+    "hudGuideSkip": "Lewati tutorial",
     "hudGuide": {
       "welcome": "Selamat datang di City Genesis. Mari lihat sekilas kontrol dasar sebelum Anda mulai.",
       "turnSystem": "Permainan ini berbasis giliran. Selama Anda memikirkan kebijakan atau melakukan pengaturan, kota tidak berubah.",

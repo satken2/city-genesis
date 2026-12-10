@@ -127,6 +127,7 @@
         "description": "Air telah sampai ke stesen pam air, jadi rumah di sekitarnya kini boleh menggunakan air paip. Bina jalan, sediakan lot, tentukan hala tuju daerah, bina kediaman, dan salurkan elektrik serta air. Itulah aliran asas pembinaan bandar. Tekan “Seterusnya” untuk menamatkan tutorial kawalan asas."
       }
     },
+    "hudGuideSkip": "Langkau tutorial",
     "hudGuide": {
       "welcome": "Selamat datang ke City Genesis. Mari lihat penerangan ringkas kawalan asas untuk anda bermula.",
       "turnSystem": "Permainan ini berasaskan giliran. Semasa anda memikirkan dasar atau membuat tetapan, bandar tidak berubah.",

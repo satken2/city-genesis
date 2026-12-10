@@ -127,6 +127,7 @@
         "description": "Vannet har nådd vannpumpestasjonen, så nå kan også hjemmene rundt den bruke vann fra springen. Legg veier, klargjør parseller, bestem retningen for hver bydel, bygg boliger og sørg for strøm og vann – det er grunnflyten i byggingen av en by. Trykk på «Neste» for å fullføre opplæringen i grunnleggende kontroller."
       }
     },
+    "hudGuideSkip": "Hopp over opplæringen",
     "hudGuide": {
       "welcome": "Velkommen til City Genesis. Her er en kort innføring i kontrollene for deg som er ny.",
       "turnSystem": "Spillet er turbasert. Mens du planlegger eller gjør endringer, står byen helt stille.",

@@ -127,6 +127,7 @@
         "description": "Voda dorazila do vodárenské čerpací stanice, takže ji teď mohou používat i okolní domácnosti. Postavit silnice, připravit parcely, určit zaměření čtvrtí, postavit bydlení a zavést elektřinu a vodu – to je základní postup při budování města. Stiskněte „Další“ a dokončete tutoriál Základní ovládání."
       }
     },
+    "hudGuideSkip": "Přeskočit tutoriál",
     "hudGuide": {
       "welcome": "Vítejte v City Genesis. Tady je krátký úvod do ovládání pro začátek.",
       "turnSystem": "Hra je tahová. Dokud promýšlíte rozhodnutí nebo děláte úpravy, město se nemění.",

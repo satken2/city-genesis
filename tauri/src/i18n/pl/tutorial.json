@@ -127,6 +127,7 @@
         "description": "Woda dotarła do przepompowni, więc okoliczne domy mogą już korzystać z wodociągu. Wytyczenie dróg, przygotowanie działek, ustalenie zasad dla dzielnic, budowa mieszkań i doprowadzenie prądu oraz wody – tak wygląda podstawowy przebieg budowy miasta. Naciśnij „Dalej”, aby ukończyć samouczek „Podstawy obsługi”."
       }
     },
+    "hudGuideSkip": "Pomiń samouczek",
     "hudGuide": {
       "welcome": "Witaj w City Genesis. Oto krótki przegląd obsługi na początek.",
       "turnSystem": "Gra jest turowa. Kiedy obmyślasz decyzje albo wprowadzasz zmiany, miasto stoi w miejscu.",

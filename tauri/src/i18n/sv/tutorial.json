@@ -127,6 +127,7 @@
         "description": "Vattnet har nått vattenpumpstationen, så hemmen runt omkring kan nu använda kranvatten. Dra vägar, förbered tomter, bestäm stadsdelens inriktning, bygg bostäder och se till att el och vatten når fram – så ser grunderna i stadsbyggandet ut. Tryck på ”Nästa” för att avsluta handledningen om grunderna."
       }
     },
+    "hudGuideSkip": "Hoppa över handledningen",
     "hudGuide": {
       "welcome": "Välkommen till City Genesis. Här får du en kort genomgång av kontrollerna för att komma igång.",
       "turnSystem": "Spelet är turbaserat. Medan du planerar eller gör ändringar står staden helt still.",

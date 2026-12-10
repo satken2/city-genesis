@@ -127,6 +127,7 @@
         "description": "Nước đã đến trạm bơm cấp nước, nên các hộ gia đình xung quanh cũng có thể dùng nước máy. Làm đường, chuẩn bị lô đất, đặt định hướng cho khu vực, xây nhà ở, rồi đưa điện và nước đến. Đó là trình tự cơ bản của việc xây dựng thành phố. Nhấn “$t(tutorial.nextButton)” để hoàn tất phần hướng dẫn thao tác cơ bản."
       }
     },
+    "hudGuideSkip": "Bỏ qua hướng dẫn",
     "hudGuide": {
       "welcome": "Chào mừng đến với City Genesis. Hãy xem nhanh qua các thao tác cơ bản trước khi bắt đầu nhé.",
       "turnSystem": "Trò chơi này đi theo lượt. Trong lúc bạn suy nghĩ chính sách hay thao tác, thành phố sẽ đứng yên.",

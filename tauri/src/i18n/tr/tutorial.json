@@ -127,6 +127,7 @@
         "description": "Su pompa istasyonuna su ulaştığı için çevredeki evler de artık şebeke suyunu kullanabilir. Yol döşemek, parsel hazırlamak, mahallenin politikasını belirlemek, konut inşa etmek, elektrik ve su ulaştırmak: şehir kurmanın temel akışı budur. “İleri” düğmesine basarak temel kontroller eğitimini tamamlayın."
       }
     },
+    "hudGuideSkip": "Eğitimi atla",
     "hudGuide": {
       "welcome": "City Genesis’e hoş geldiniz. Başlamanız için temel kontrolleri kısaca tanıtalım.",
       "turnSystem": "Bu oyun tur tabanlıdır. Siz kararlarınızı düşünürken ya da düzenleme yaparken şehir değişmez.",
