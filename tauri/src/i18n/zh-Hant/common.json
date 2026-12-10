@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "輸入內容無效。請檢查設定。",
     "BUILDING_CREATION_ERROR": "發生內部錯誤。",
     "PARCEL_PERMISSION_ERROR": "不允許執行此操作。",
-    "CREATEPATH_CONFLICT": "目前狀態下無法執行此操作。請重新整理後再試。",
+    "CREATEPATH_CONFLICT": "路徑不能穿過土方工程的施工範圍，高架或地下也不行。請在工程完成前避開該範圍。",
     "CREATEPATH_SLUM": "路徑不能穿過棚戶區，高架或地下也不行。",
     "CREATEPATH_NOT_EMPTY_PARCEL": "此地塊已被占用。請選擇空地。",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "此建築無法作為複製建設的來源",

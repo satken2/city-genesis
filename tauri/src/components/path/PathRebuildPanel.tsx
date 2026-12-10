@@ -15,10 +15,9 @@ import { usePlayMode } from "../../hooks/usePlayMode";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import type { PathData } from "../../types";
 import { fetchApi } from "../../utils/api";
-import { sendClearHighlights, sendHighlightObjects, sendObjectsCommitted, sendPathRebuildClearPreview, sendPathRebuildPreview } from "../../utils/ipc";
+import { sendClearHighlights, sendHighlightObjects, sendPathRebuildClearPreview, sendPathRebuildPreview } from "../../utils/ipc";
 import { ConstructionInfoCard } from "../common/ConstructionInfoCard";
 import { Money } from "../common/Money";
-import { notifyRoadsChanged } from "../road/roadApi";
 import { buildCategoryVariants, buildablePathMaster } from "./pathBuildCategories";
 import { fetchPathRebuildInterference, isPathRebuilding, PATH_REBUILD_CHANGED_EVENT, requestPathRebuild, type PathRebuildEstimate, type WidenSide } from "./pathRebuildApi";
 import { PathVariantCard } from "./PathVariantCard";
@@ -115,19 +114,14 @@ export function PathRebuildPanel({ apiBaseUrl, initialEntityId, onClose }: Props
     setSaving(true);
     setError(null);
     try {
-      const order = await requestPathRebuild(apiBaseUrl, path.path_id, selectedVariant, side, false);
+      await requestPathRebuild(apiBaseUrl, path.path_id, selectedVariant, side, false);
       // A failed notification after acceptance must not allow the same work to be ordered again.
       setSubmitted(true);
-      const refreshes = [emit(PATH_REBUILD_CHANGED_EVENT, { path_id: path.path_id })];
-      // 着工時の路面と地形はそのまま。区画を削除・削り取りした場合だけ、区画と周辺の描画を同期する。
-      if (order.removable_parcel_ids.length || order.shavable_parcel_ids.length) {
-        refreshes.push(sendObjectsCommitted(order.shavable_parcel_ids), notifyRoadsChanged(undefined, "path_rebuild"));
-      }
-      const results = await Promise.allSettled(refreshes);
-      if (results.some(result => result.status === "rejected")) {
-        setError(t("path.rebuild.refreshFailed"));
-      } else {
+      try {
+        await emit(PATH_REBUILD_CHANGED_EVENT, { path_id: path.path_id });
         onClose();
+      } catch {
+        setError(t("path.rebuild.refreshFailed"));
       }
     } catch (err) {
       setError(describeError(err));

@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "Syöte on virheellinen. Tarkista asetukset.",
     "BUILDING_CREATION_ERROR": "Tapahtui sisäinen virhe.",
     "PARCEL_PERMISSION_ERROR": "Toiminto ei ole sallittu.",
-    "CREATEPATH_CONFLICT": "Toimintoa ei voi suorittaa nykyisessä tilassa. Päivitä näkymä ja yritä uudelleen.",
+    "CREATEPATH_CONFLICT": "Maanrakennustyömaan läpi ei voi vetää väylää, ei sillalla eikä tunnelissa. Kierrä alue, kunnes työ on valmis.",
     "CREATEPATH_SLUM": "Väylää ei voi viedä slummin läpi, ei edes ylä- tai maanalaisena.",
     "CREATEPATH_NOT_EMPTY_PARCEL": "Tontti on käytössä. Valitse tyhjä tontti.",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "Tätä rakennusta ei voi käyttää kopiorakentamisen lähteenä",

@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "Girilen bilgiler geçersiz. Ayarlarınızı kontrol edin.",
     "BUILDING_CREATION_ERROR": "Dahili bir hata oluştu.",
     "PARCEL_PERMISSION_ERROR": "Bu işleme izin verilmiyor.",
-    "CREATEPATH_CONFLICT": "Mevcut durumda bu işlem yapılamaz. Görünümü yenileyip tekrar deneyin.",
+    "CREATEPATH_CONFLICT": "Toprak işleri alanından, viyadük veya yeraltı dahil hiçbir güzergâh geçirilemez. Çalışma bitene kadar bu alandan uzak durun.",
     "CREATEPATH_SLUM": "Gecekondu bölgesinden, yükseltilmiş veya yer altı güzergâhlar dahil, hiçbir güzergâh geçirilemez.",
     "CREATEPATH_NOT_EMPTY_PARCEL": "Bu parsel kullanılıyor. Boş bir parsel seçin.",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "Bu bina, kopyalayarak inşa için kaynak olarak kullanılamaz",

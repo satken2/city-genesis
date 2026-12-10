@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "Érvénytelen bevitel. Ellenőrizd a beállításokat.",
     "BUILDING_CREATION_ERROR": "Belső hiba történt.",
     "PARCEL_PERMISSION_ERROR": "Ez a művelet nem engedélyezett.",
-    "CREATEPATH_CONFLICT": "A jelenlegi állapotban ez a művelet nem hajtható végre. Frissítsd a nézetet, és próbáld újra.",
+    "CREATEPATH_CONFLICT": "Földmunka területén nem vezethető át nyomvonal, felüljáróként vagy a föld alatt sem. Amíg a munka be nem fejeződik, kerüld el a területet.",
     "CREATEPATH_SLUM": "Nyomornegyeden nem vezethet át nyomvonal, sem magasvezetésben, sem a föld alatt.",
     "CREATEPATH_NOT_EMPTY_PARCEL": "Ez a telek foglalt. Válassz üres telket.",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "Ez az épület nem használható másolásos építés forrásaként",

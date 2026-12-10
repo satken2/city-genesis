@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "The input is invalid. Check your settings.",
     "BUILDING_CREATION_ERROR": "An internal error occurred.",
     "PARCEL_PERMISSION_ERROR": "This operation is not allowed.",
-    "CREATEPATH_CONFLICT": "This operation conflicts with the current state. Refresh and try again.",
+    "CREATEPATH_CONFLICT": "A path cannot pass through an earthworks site, even elevated or underground. Keep clear of the site until the work is finished.",
     "CREATEPATH_SLUM": "A path cannot pass through a slum, even elevated or underground.",
     "CREATEPATH_NOT_EMPTY_PARCEL": "This parcel is occupied. Select an empty parcel.",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "This building cannot be used as a copy source",

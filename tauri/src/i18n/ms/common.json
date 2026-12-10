@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "Input tidak sah. Semak tetapan anda.",
     "BUILDING_CREATION_ERROR": "Ralat dalaman telah berlaku.",
     "PARCEL_PERMISSION_ERROR": "Tindakan ini tidak dibenarkan.",
-    "CREATEPATH_CONFLICT": "Tindakan ini tidak boleh dibuat dalam keadaan semasa. Muat semula paparan dan cuba lagi.",
+    "CREATEPATH_CONFLICT": "Jajaran tidak boleh melalui tapak kerja tanah, termasuk secara bertingkat atau bawah tanah. Elakkan kawasan itu sehingga kerja selesai.",
     "CREATEPATH_SLUM": "Jajaran tidak boleh melalui kawasan setinggan, walaupun bertingkat atau di bawah tanah.",
     "CREATEPATH_NOT_EMPTY_PARCEL": "Lot ini sedang digunakan. Pilih tanah kosong.",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "Bangunan ini tidak boleh dijadikan sumber salinan untuk pembinaan salinan",

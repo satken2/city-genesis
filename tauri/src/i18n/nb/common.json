@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "Inndataene er ugyldige. Kontroller innstillingene.",
     "BUILDING_CREATION_ERROR": "Det oppstod en intern feil.",
     "PARCEL_PERMISSION_ERROR": "Denne handlingen er ikke tillatt.",
-    "CREATEPATH_CONFLICT": "Handlingen kan ikke utføres i nåværende tilstand. Oppdater visningen og prøv igjen.",
+    "CREATEPATH_CONFLICT": "En trasé kan ikke gå gjennom et område med grunnarbeid, heller ikke på bru eller under bakken. Hold deg unna området til arbeidet er ferdig.",
     "CREATEPATH_SLUM": "En trasé kan ikke gå gjennom en slum, heller ikke på bro eller under bakken.",
     "CREATEPATH_NOT_EMPTY_PARCEL": "Denne parsellen er i bruk. Velg en ledig parsell.",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "Denne bygningen kan ikke brukes som kilde for kopibygging",

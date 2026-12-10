@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "Indtastningen er ugyldig. Kontrollér indstillingerne.",
     "BUILDING_CREATION_ERROR": "Der opstod en intern fejl.",
     "PARCEL_PERMISSION_ERROR": "Handlingen er ikke tilladt.",
-    "CREATEPATH_CONFLICT": "Handlingen kan ikke udføres i den nuværende tilstand. Opdater visningen, og prøv igen.",
+    "CREATEPATH_CONFLICT": "Et tracé kan ikke føres gennem et område med jordarbejde – heller ikke hævet eller under jorden. Hold dig fra området, til arbejdet er færdigt.",
     "CREATEPATH_SLUM": "Et tracé kan ikke føres gennem et slumkvarter, heller ikke hævet eller under jorden.",
     "CREATEPATH_NOT_EMPTY_PARCEL": "Denne parcel er i brug. Vælg en ledig parcel.",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "Denne bygning kan ikke bruges som kilde til kopibyggeri",

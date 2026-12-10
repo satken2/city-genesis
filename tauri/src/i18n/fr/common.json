@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "Les données saisies sont invalides. Vérifiez les paramètres.",
     "BUILDING_CREATION_ERROR": "Une erreur interne est survenue.",
     "PARCEL_PERMISSION_ERROR": "Cette opération n’est pas autorisée.",
-    "CREATEPATH_CONFLICT": "Cette opération est incompatible avec l’état actuel. Actualisez puis réessayez.",
+    "CREATEPATH_CONFLICT": "Un tracé ne peut pas traverser un chantier de terrassement, même en viaduc ou en souterrain. Contournez la zone jusqu'à la fin des travaux.",
     "CREATEPATH_SLUM": "Une voie ne peut pas traverser un bidonville, même surélevée ou souterraine.",
     "CREATEPATH_NOT_EMPTY_PARCEL": "Cette parcelle est occupée. Sélectionnez une parcelle libre.",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "Ce bâtiment ne peut pas servir de modèle à copier",

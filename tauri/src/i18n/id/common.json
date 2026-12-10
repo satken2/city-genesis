@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "Isian tidak valid. Periksa pengaturan Anda.",
     "BUILDING_CREATION_ERROR": "Terjadi kesalahan internal.",
     "PARCEL_PERMISSION_ERROR": "Tindakan ini tidak diizinkan.",
-    "CREATEPATH_CONFLICT": "Tidak dapat dilakukan pada kondisi saat ini. Muat ulang tampilan, lalu coba lagi.",
+    "CREATEPATH_CONFLICT": "Jalur tidak dapat melewati area pekerjaan tanah, termasuk secara layang maupun bawah tanah. Hindari area tersebut sampai pekerjaannya selesai.",
     "CREATEPATH_SLUM": "Jalur tidak dapat melewati permukiman kumuh, termasuk secara layang atau di bawah tanah.",
     "CREATEPATH_NOT_EMPTY_PARCEL": "Kavling ini sedang digunakan. Pilih kavling kosong.",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "Bangunan ini tidak dapat dijadikan sumber untuk pembangunan salinan",

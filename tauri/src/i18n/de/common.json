@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "Die Eingabe ist ungültig. Prüfen Sie Ihre Einstellungen.",
     "BUILDING_CREATION_ERROR": "Ein interner Fehler ist aufgetreten.",
     "PARCEL_PERMISSION_ERROR": "Dieser Vorgang ist nicht erlaubt.",
-    "CREATEPATH_CONFLICT": "Im aktuellen Zustand nicht möglich. Aktualisieren Sie die Anzeige und versuchen Sie es erneut.",
+    "CREATEPATH_CONFLICT": "Durch einen Bereich mit Erdarbeiten können keine Trassen geführt werden, auch nicht aufgeständert oder unterirdisch. Meiden Sie den Bereich, bis die Arbeiten abgeschlossen sind.",
     "CREATEPATH_SLUM": "Durch ein Elendsviertel kann keine Trasse geführt werden, auch nicht aufgeständert oder unterirdisch.",
     "CREATEPATH_NOT_EMPTY_PARCEL": "Dieses Grundstück ist belegt. Wählen Sie ein freies Grundstück.",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "Dieses Gebäude kann nicht als Vorlage für den Kopierbau dienen",

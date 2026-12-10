@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "De invoer is ongeldig. Controleer je instellingen.",
     "BUILDING_CREATION_ERROR": "Er is een interne fout opgetreden.",
     "PARCEL_PERMISSION_ERROR": "Deze handeling is niet toegestaan.",
-    "CREATEPATH_CONFLICT": "Dit kan in de huidige situatie niet. Vernieuw de weergave en probeer het opnieuw.",
+    "CREATEPATH_CONFLICT": "Een tracé kan niet door een gebied met grondwerk lopen, ook niet verhoogd of ondergronds. Blijf uit de buurt tot het werk klaar is.",
     "CREATEPATH_SLUM": "Door een sloppenwijk kan geen tracé lopen, ook niet verhoogd of ondergronds.",
     "CREATEPATH_NOT_EMPTY_PARCEL": "Dit perceel is in gebruik. Kies een leeg perceel.",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "Dit gebouw kan niet als bron voor kopiebouw dienen",

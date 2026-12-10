@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "Datele introduse nu sunt corecte. Verifică setările.",
     "BUILDING_CREATION_ERROR": "A apărut o eroare internă.",
     "PARCEL_PERMISSION_ERROR": "Această operație nu este permisă.",
-    "CREATEPATH_CONFLICT": "Operația nu este posibilă în starea actuală. Reîmprospătează afișarea și încearcă din nou.",
+    "CREATEPATH_CONFLICT": "Un traseu nu poate trece printr-un șantier de terasamente, nici suspendat, nici subteran. Ocolește zona până la terminarea lucrărilor.",
     "CREATEPATH_SLUM": "Prin mahala nu poate trece niciun traseu, nici suspendat, nici subteran.",
     "CREATEPATH_NOT_EMPTY_PARCEL": "Această parcelă este ocupată. Alege un teren liber.",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "Această clădire nu poate fi folosită ca sursă pentru construcția prin copiere",

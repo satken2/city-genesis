@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "I dati inseriti non sono validi. Controlla le impostazioni.",
     "BUILDING_CREATION_ERROR": "Si è verificato un errore interno.",
     "PARCEL_PERMISSION_ERROR": "Operazione non consentita.",
-    "CREATEPATH_CONFLICT": "Operazione non possibile nello stato attuale. Aggiorna la visualizzazione e riprova.",
+    "CREATEPATH_CONFLICT": "Nessun tracciato può attraversare un'area di movimento terra, nemmeno in viadotto o in sotterraneo. Evita l'area finché i lavori non sono terminati.",
     "CREATEPATH_SLUM": "Non puoi far passare un tracciato attraverso un insediamento informale, nemmeno in sopraelevata o sottoterra.",
     "CREATEPATH_NOT_EMPTY_PARCEL": "Questo lotto è occupato. Seleziona un lotto libero.",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "Questo edificio non può fare da originale per la costruzione per copia",

@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "Wprowadzone dane są nieprawidłowe. Sprawdź ustawienia.",
     "BUILDING_CREATION_ERROR": "Wystąpił błąd wewnętrzny.",
     "PARCEL_PERMISSION_ERROR": "Ta operacja jest niedozwolona.",
-    "CREATEPATH_CONFLICT": "W obecnym stanie nie można wykonać tej operacji. Odśwież widok i spróbuj ponownie.",
+    "CREATEPATH_CONFLICT": "Przez teren robót ziemnych nie można poprowadzić trasy infrastruktury, także na estakadzie ani pod ziemią. Omijaj ten teren do zakończenia robót.",
     "CREATEPATH_SLUM": "Przez osiedle nieformalne nie można poprowadzić trasy infrastruktury – także estakadą ani pod ziemią.",
     "CREATEPATH_NOT_EMPTY_PARCEL": "Ta działka jest zajęta. Wybierz pustą działkę.",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "Tego budynku nie można użyć jako wzorca do budowy przez kopiowanie",

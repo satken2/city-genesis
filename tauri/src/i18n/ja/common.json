@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "入力内容が正しくありません。設定を確認してください。",
     "BUILDING_CREATION_ERROR": "内部エラーが発生しました。",
     "PARCEL_PERMISSION_ERROR": "この操作は許可されていません。",
-    "CREATEPATH_CONFLICT": "現在の状態では操作できません。表示を更新してからやり直してください。",
+    "CREATEPATH_CONFLICT": "造成工事の範囲には、高架や地下を含めてパスを通せません。工事が終わるまで範囲を避けてください。",
     "CREATEPATH_SLUM": "スラムには、高架や地下を含めてパスを通せません。",
     "CREATEPATH_NOT_EMPTY_PARCEL": "この土地区画は使われています。空き地を選んでください。",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "この建物はコピー建設のコピー元にできません",

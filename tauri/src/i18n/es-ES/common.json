@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "Los datos no son válidos. Revisa la configuración.",
     "BUILDING_CREATION_ERROR": "Ocurrió un error interno.",
     "PARCEL_PERMISSION_ERROR": "Esta operación no está permitida.",
-    "CREATEPATH_CONFLICT": "La operación entra en conflicto con el estado actual. Actualiza e inténtalo de nuevo.",
+    "CREATEPATH_CONFLICT": "Un trazado no puede atravesar una obra de movimiento de tierras, ni siquiera en elevado o bajo tierra. Evita la zona hasta que termine la obra.",
     "CREATEPATH_SLUM": "Un trazado no puede atravesar un barrio marginal, ni siquiera elevado o subterráneo.",
     "CREATEPATH_NOT_EMPTY_PARCEL": "Este terreno está ocupado. Selecciona uno vacío.",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "Este edificio no se puede usar como origen de copia",

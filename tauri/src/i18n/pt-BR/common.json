@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "Os dados digitados são inválidos. Verifique as configurações.",
     "BUILDING_CREATION_ERROR": "Ocorreu um erro interno.",
     "PARCEL_PERMISSION_ERROR": "Esta ação não é permitida.",
-    "CREATEPATH_CONFLICT": "Não é possível fazer isso no estado atual. Atualize a exibição e tente novamente.",
+    "CREATEPATH_CONFLICT": "Nenhuma via pode passar por uma área de terraplenagem, nem elevada nem subterrânea. Desvie da área até o fim da obra.",
     "CREATEPATH_SLUM": "Não é possível passar uma via por uma favela, nem em elevado nem por baixo da terra.",
     "CREATEPATH_NOT_EMPTY_PARCEL": "Este lote está em uso. Selecione um lote vazio.",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "Este edifício não pode ser usado como origem para a construção por cópia",

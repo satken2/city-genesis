@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "Indata är ogiltiga. Kontrollera inställningarna.",
     "BUILDING_CREATION_ERROR": "Ett internt fel uppstod.",
     "PARCEL_PERMISSION_ERROR": "Den här åtgärden är inte tillåten.",
-    "CREATEPATH_CONFLICT": "Åtgärden går inte att utföra i nuvarande läge. Uppdatera visningen och försök igen.",
+    "CREATEPATH_CONFLICT": "En sträckning kan inte dras genom ett område med markarbeten, inte heller upphöjd eller under jord. Undvik området tills arbetet är klart.",
     "CREATEPATH_SLUM": "En sträckning kan inte dras genom ett slumområde, inte ens på viadukt eller under jord.",
     "CREATEPATH_NOT_EMPTY_PARCEL": "Tomten används redan. Välj en tom tomt.",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "Den här byggnaden kan inte användas som förlaga för kopiebygge",

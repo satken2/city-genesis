@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "Nội dung nhập không hợp lệ. Hãy kiểm tra thiết lập.",
     "BUILDING_CREATION_ERROR": "Đã xảy ra lỗi nội bộ.",
     "PARCEL_PERMISSION_ERROR": "Thao tác này không được phép.",
-    "CREATEPATH_CONFLICT": "Không thể thao tác ở trạng thái hiện tại. Hãy làm mới hiển thị rồi thử lại.",
+    "CREATEPATH_CONFLICT": "Không thể cho đường dẫn đi qua khu vực đang san lấp mặt bằng, kể cả trên cao hay dưới đất. Hãy tránh khu vực đó cho đến khi thi công xong.",
     "CREATEPATH_SLUM": "Không thể cho đường dẫn đi qua khu ổ chuột, kể cả đi trên cao hay đi ngầm.",
     "CREATEPATH_NOT_EMPTY_PARCEL": "Lô đất này đang được sử dụng. Hãy chọn đất trống.",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "Không thể dùng tòa nhà này làm bản gốc để xây bản sao",

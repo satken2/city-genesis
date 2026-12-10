@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "Zadané údaje jsou neplatné. Zkontrolujte nastavení.",
     "BUILDING_CREATION_ERROR": "Došlo k vnitřní chybě.",
     "PARCEL_PERMISSION_ERROR": "Tato akce není povolena.",
-    "CREATEPATH_CONFLICT": "V aktuálním stavu akci nelze provést. Obnovte zobrazení a zkuste to znovu.",
+    "CREATEPATH_CONFLICT": "Územím zemních prací nelze vést liniovou stavbu, a to ani na estakádě, ani pod zemí. Dokud práce neskončí, toto území obejděte.",
     "CREATEPATH_SLUM": "Slumem nelze vést liniovou stavbu, a to ani na estakádě nebo pod zemí.",
     "CREATEPATH_NOT_EMPTY_PARCEL": "Tato parcela je obsazená. Vyberte volnou parcelu.",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "Tuto budovu nelze použít jako předlohu pro kopírovanou stavbu",

@@ -164,7 +164,7 @@
     "QUERY_PARSE_ERROR": "Os dados introduzidos são inválidos. Verifique as definições.",
     "BUILDING_CREATION_ERROR": "Ocorreu um erro interno.",
     "PARCEL_PERMISSION_ERROR": "Esta operação não é permitida.",
-    "CREATEPATH_CONFLICT": "Não é possível fazer esta operação no estado atual. Atualize a vista e tente novamente.",
+    "CREATEPATH_CONFLICT": "Nenhum traçado pode atravessar uma zona de terraplenagem, nem em viaduto nem em subterrâneo. Evite essa zona até a obra terminar.",
     "CREATEPATH_SLUM": "Um traçado não pode atravessar um bairro de lata, nem mesmo em viaduto ou em subterrâneo.",
     "CREATEPATH_NOT_EMPTY_PARCEL": "Este lote está ocupado. Selecione um lote vazio.",
     "BUILDING_COPY_SOURCE_FORBIDDEN": "Este edifício não pode servir de original para uma construção por cópia",
