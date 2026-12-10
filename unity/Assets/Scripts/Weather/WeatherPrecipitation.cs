@@ -81,6 +81,8 @@ public sealed class WeatherPrecipitation : MonoBehaviour
             renderer.maxParticleSize = 0.012f;
         }
         Apply();
+        PauseableParticles.Register(rain);
+        PauseableParticles.Register(snow);
     }
 
     private ParticleSystem CreateSystem(string name, string shaderPath, int maxParticles, out Material material)
@@ -117,6 +119,8 @@ public sealed class WeatherPrecipitation : MonoBehaviour
         snowLevel = snowValue;
         visibility = visibilityValue;
         Apply();
+        PauseableParticles.Register(rain);
+        PauseableParticles.Register(snow);
     }
 
     private void Apply()
@@ -180,7 +184,7 @@ public sealed class WeatherPrecipitation : MonoBehaviour
         if (active == emitting) return;
         emitting = active;
         // When precipitation stops, stop only emission and let airborne particles finish their lifetimes.
-        if (active) { system.Play(); cleared = false; }
+        if (active) { PauseableParticles.Play(system); cleared = false; }
         else system.Stop(true, ParticleSystemStopBehavior.StopEmitting);
     }
 

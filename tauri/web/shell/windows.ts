@@ -473,6 +473,7 @@ export async function openWindow(payload: OpenWindowPayload): Promise<void> {
       const context = toContext(label);
       if (context) emitTo(label, "window-context-updated", context);
     }
+    syncSystemMenuState(false);
     return;
   }
 
@@ -502,6 +503,7 @@ export async function openWindow(payload: OpenWindowPayload): Promise<void> {
       const context = toContext(reuseLabel);
       if (context) emitTo(reuseLabel, "window-context-updated", context);
     }
+    syncSystemMenuState(false);
     return;
   }
 
@@ -521,6 +523,7 @@ export async function openWindow(payload: OpenWindowPayload): Promise<void> {
   if (definition.maximized) host.maximize(label);
   host.show(label);
   host.focus(label);
+  syncSystemMenuState(false);
 }
 
 function placePopup(label: string, placement: Placement, maximized: boolean): void {
@@ -567,6 +570,14 @@ function sendQuietly(windowType: string, action: string, params: unknown): void 
   } catch {
     // 閉じる処理は Unity へ送れなくても続ける(exe でも結果を見ない)。
   }
+}
+
+/** Synchronize whether the system menu (`save_load`) is visible to Unity (`sync_system_menu_state`). */
+export function syncSystemMenuState(force = false): void {
+  const open = [...state.openWindows.values()].some((window) => !window.hidden && window.windowType === "save_load");
+  if (!force && state.systemMenuOpen === open) return;
+  state.systemMenuOpen = open;
+  sendQuietly("save_load", "system:menu_state", { open });
 }
 
 /** 編集系ウィンドウを閉じる・別オプションで開き直す前に Unity の編集状態と従属ウィンドウを片付ける(`cleanup_edit_window`)。 */
@@ -630,6 +641,7 @@ export function closeWindowByLabel(label: string): void {
   }
 
   host.hide(label);
+  syncSystemMenuState(false);
   emitTo("tutorial", "tutorial:window_visibility", { label, window: windowType, entity: entityId, visible: false });
   emitTo("hintbar", "hintbar:set-text", { owner: label, text: "" });
   startHudGuideIfDue();
@@ -657,6 +669,7 @@ export function onWindowDestroyed(label: string): void {
   if (!label.startsWith("popup-")) return;
   state.openWindows.delete(label);
   state.hiddenLru = state.hiddenLru.filter((hidden) => hidden !== label);
+  syncSystemMenuState(false);
   emit("popup-count-changed", {});
 }
 

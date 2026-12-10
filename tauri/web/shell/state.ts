@@ -141,6 +141,7 @@ export const state = {
   graphicContractError: null as string | null,
   graphicVersion: null as string | null,
   epochPresentationId: null as string | null,
+  systemMenuOpen: false,
 };
 
 /** `get_window_context` の戻り値(WindowContextDto)。 */

@@ -384,7 +384,7 @@ export function Cockpit() {
       .catch(console.error);
   }, [runEpochNow]);
 
-  const { clock, stopped, holdNoon, awaitingResidents, sfxVolume, toggleStopped, extendClock } = useEpochClock({
+  const { clock, stopped, holdNoon, worldPaused, awaitingResidents, sfxVolume, toggleStopped, extendClock } = useEpochClock({
     visible,
     playMode,
     population,
@@ -561,7 +561,7 @@ export function Cockpit() {
             data-guide="hud.epochExtend"
             title={t("taskbar.epochExtend")}
             aria-label={t("taskbar.epochExtend")}
-            disabled={isLocked || holdNoon}
+            disabled={isLocked || holdNoon || worldPaused}
             onClick={extendClock}
           >
             +
@@ -569,7 +569,7 @@ export function Cockpit() {
           <EpochCountdown
             clock={clock}
             stopped={stopped}
-            disabled={isLocked}
+            disabled={isLocked || worldPaused}
             fixed={holdNoon}
             executing={epochExecuting}
             sfxVolume={sfxVolume}

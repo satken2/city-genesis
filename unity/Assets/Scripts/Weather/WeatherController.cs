@@ -34,7 +34,7 @@ public sealed class WeatherController : MonoBehaviour
     private bool pending, suspended, sessionStart = true;
     private bool awaitingDawn, darkenedSent;
     private bool editing, dueSent;
-    private bool publishedRunning;
+    private bool publishedRunning, publishedWorldPaused;
     private float publishedRemaining = -1f, publishedAt;
     private string presentationId, climateReadPresentationId;
     private int blackFrame = -1;
@@ -158,6 +158,7 @@ public sealed class WeatherController : MonoBehaviour
             query = StartCoroutine(ReadCity());
         float seconds = Time.unscaledDeltaTime;
         bool executing = ipc != null && ipc.EpochExecuting;
+        Clock.WorldPaused = TrafficClock.Paused;
         if (Clock.Advance(seconds, executing) && !Locked)
         {
             cloudSeed = NewSeed();
@@ -351,7 +352,7 @@ public sealed class WeatherController : MonoBehaviour
     /// <summary>Report the cycle's end once each time it becomes due, and the countdown whenever it departs from the UI's local count.</summary>
     private void UpdateEpochClock(bool executing)
     {
-        bool due = !suspended && !executing && !editing && !Clock.Stopped && !Clock.Paused && Clock.CycleEnded;
+        bool due = !suspended && !executing && !editing && !Clock.Stopped && !Clock.Paused && !Clock.WorldPaused && Clock.CycleEnded;
         if (due && !dueSent) ipc?.EmitEpochDue();
         dueSent = due;
         PublishClock(false);
@@ -361,18 +362,21 @@ public sealed class WeatherController : MonoBehaviour
     {
         if (ipc == null) return;
         bool running = Clock.Running;
+        bool worldPaused = Clock.WorldPaused;
         float remaining = Clock.RemainingSeconds;
         float expected = publishedRunning ? publishedRemaining - (Time.unscaledTime - publishedAt) : publishedRemaining;
-        if (!force && running == publishedRunning && Mathf.Abs(remaining - expected) < ClockToleranceSeconds) return;
+        if (!force && running == publishedRunning && worldPaused == publishedWorldPaused
+            && Mathf.Abs(remaining - expected) < ClockToleranceSeconds) return;
         publishedRunning = running;
+        publishedWorldPaused = worldPaused;
         publishedRemaining = remaining;
         publishedAt = Time.unscaledTime;
-        ipc.EmitClockState(remaining, running);
+        ipc.EmitClockState(remaining, running, worldPaused);
     }
 
     private void AdvanceWeather(float seconds)
     {
-        if (Clock.IsPresenting) return;
+        if (Clock.IsPresenting || TrafficClock.Paused) return;
         if (blend < 1f) blend = Mathf.Min(1f, blend + seconds / blendSeconds);
         if (Locked) return;
         dwellLeft -= seconds;

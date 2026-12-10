@@ -55,8 +55,10 @@
 float _SunScatterFraction;
 // 建設中の建物の必要な岸壁水深(m)。BuildingPlanManager が送り、必要水深の無い建物と建設中以外は 0。
 float _RequiredBerthDepth;
-// 海底表示(地形レイヤーのフラグ seabed)。VisualSeaObject が送り、1 で水を澄ませて水底を透かす。
+// Seabed view (terrain layer flag seabed). VisualSeaObject sends 1 to clarify water and reveal the bottom.
 float _SeabedView;
+// World animation clock in seconds (stops while paused; updated every frame by TrafficClock.SyncShaderTime).
+float _WorldAnimTime;
 
 // --- マテリアルプロパティ(SRP Batcher 互換のため UnityPerMaterial にまとめる) ---
 CBUFFER_START(UnityPerMaterial)
@@ -193,9 +195,9 @@ half4 WaterFragment(Varyings IN) : SV_Target
     float3 positionWS = IN.positionWS;
     float3 viewDirWS  = GetWorldSpaceNormalizeViewDir(positionWS);
     // 川の流れ: ノイズの参照座標を流下方向へ時間比例でずらすと、さざ波・泡が下流へ動いて見える
-    float2 flowOffset = IN.flowDir * (_Time.y * _FlowSpeed);
+    float2 flowOffset = IN.flowDir * (_WorldAnimTime * _FlowSpeed);
     float2 noiseXZ    = positionWS.xz - flowOffset;
-    float3 normalWS   = WaterNormalWS(noiseXZ, _Time.y);
+    float3 normalWS   = WaterNormalWS(noiseXZ, _WorldAnimTime);
 
     // --- 水底と鉛直の水深 ---
     float2 screenUV   = IN.screenPos.xy / IN.screenPos.w;
@@ -221,7 +223,7 @@ half4 WaterFragment(Varyings IN) : SV_Target
 
     // --- 岸のフォーム: 水深が浅いピクセルにアニメする泡ノイズを乗せる ---
     float foamBand  = 1.0 - saturate(waterDepth / max(_FoamDistance, 0.01));
-    float foamNoise = WaterFbm(noiseXZ * _FoamNoiseScale + _Time.y * 0.25);
+    float foamNoise = WaterFbm(noiseXZ * _FoamNoiseScale + _WorldAnimTime * 0.25);
     float foamMask  = smoothstep(_FoamCutoff, 1.0, foamBand * foamNoise);
 
     // 水自身が散乱して返す光は、水底まで届いて水底の色に置き換わった割合だけ弱まる。

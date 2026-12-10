@@ -270,6 +270,7 @@ public partial class CameraController : MonoBehaviour
     {
         TrafficClock.PausedChanged -= HandleTrafficPausedChanged;
         DisposeDioramaMode();
+        DisposeMenuBlur();
     }
 
     private void ToggleTrafficPause()
@@ -409,6 +410,7 @@ public partial class CameraController : MonoBehaviour
     /// </summary>
     private void LateUpdate()
     {
+        UpdateMenuBlur();
         if (DriveMode.IsOpen) return;
         // Do not save views from the observation-only window; the saved view belongs to the working window.
         if (!syncEnabled || ViewerSession.Enabled) return;

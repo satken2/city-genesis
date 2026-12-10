@@ -98,7 +98,7 @@ public class VisualEffectManager : MonoBehaviour
         var effect = FireEffectFactory.CreateExplosion(radius, transform);
         Track(effect);
         effect.transform.position = position;
-        StartCoroutine(DestroyAfterRealtime(effect, FireEffectFactory.EXPLOSION_SECONDS));
+        StartCoroutine(DestroyAfterWorldSeconds(effect, FireEffectFactory.EXPLOSION_SECONDS));
         // Keep sound audible from the overview camera but silent on the opposite side of the city.
         Play3DSound(explosionSound, position, 80f, 1800f);
     }
@@ -129,6 +129,19 @@ public class VisualEffectManager : MonoBehaviour
         activeSounds.RemoveAll(source => source == null);
     }
 
+    /// <summary>Advance destruction countdown on the pauseable world clock so frozen particles do not vanish mid-pause.</summary>
+    private IEnumerator DestroyAfterWorldSeconds(GameObject target, float seconds)
+    {
+        float elapsed = 0f;
+        while (elapsed < seconds)
+        {
+            yield return null;
+            if (target == null) yield break;
+            elapsed += Time.unscaledDeltaTime * TrafficClock.Scale;
+        }
+        if (target != null) Destroy(target);
+    }
+
     /// <summary>
     /// Instantiate the specified prefab and destroy it automatically after playback.
     /// </summary>
@@ -142,18 +155,21 @@ public class VisualEffectManager : MonoBehaviour
         particleObj.transform.SetParent(transform, true);
         Track(particleObj);
 
+        ParticleSystem[] systems = particleObj.GetComponentsInChildren<ParticleSystem>(true);
+        foreach (ParticleSystem system in systems) PauseableParticles.Register(system);
+
         ParticleSystem ps = particleObj.GetComponent<ParticleSystem>();
         if (ps != null)
         {
             // Schedule destruction based on the particle system's duration.
             var main = ps.main;
             float duration = main.duration + main.startLifetime.constantMax;
-            Destroy(particleObj, duration);
+            StartCoroutine(DestroyAfterWorldSeconds(particleObj, duration));
         }
         else
         {
             // If no ParticleSystem exists, destroy after a fixed 5 seconds.
-            Destroy(particleObj, 5f);
+            StartCoroutine(DestroyAfterWorldSeconds(particleObj, 5f));
         }
     }
 

@@ -108,14 +108,16 @@ public class IpcClient : MonoBehaviour
     public event Action OnGameEnd;
     // Volume arrives only on settings changes or in response to system:graphic_ready; losing a value received before
     // subscription would leave audio silent until another settings change. Immediately deliver the latest received value on subscription.
+    // Deliver 0 while TrafficClock.Paused so all Unity audio matches setting sfx volume to 0.
     private Action<float> _onAmbienceVolume;
     private float? _ambienceVolume;
+    private float EffectiveAmbienceVolume => TrafficClock.Paused ? 0f : (_ambienceVolume ?? 0f);
     public event Action<float> OnAmbienceVolume
     {
         add
         {
             _onAmbienceVolume += value;
-            if (_ambienceVolume.HasValue) value(_ambienceVolume.Value);
+            if (_ambienceVolume.HasValue) value(EffectiveAmbienceVolume);
         }
         remove { _onAmbienceVolume -= value; }
     }
@@ -195,6 +197,7 @@ public class IpcClient : MonoBehaviour
             return;
         }
         Instance = this;
+        TrafficClock.PausedChanged += HandleTrafficPausedChanged;
 
         // If GameStateManager exists first, prompt subscription in Awake.
         // Creation order varies, so attempt subscription from both sides.
@@ -203,11 +206,17 @@ public class IpcClient : MonoBehaviour
 
     private void OnDestroy()
     {
+        TrafficClock.PausedChanged -= HandleTrafficPausedChanged;
         if (Instance == this)
         {
             Instance = null;
         }
         Disconnect();
+    }
+
+    private void HandleTrafficPausedChanged(bool paused)
+    {
+        if (_ambienceVolume.HasValue) _onAmbienceVolume?.Invoke(EffectiveAmbienceVolume);
     }
 
     /// <summary>
@@ -840,6 +849,7 @@ public class IpcClient : MonoBehaviour
                 case "session:reset":
                     OpeningMovie.Close();
                     TutorialRuntime.Clear();
+                    TrafficClock.ResetAll();
                     EpochExecuting = false;
                     epochPresentationId = null;
                     Debug.Log("IpcClient: session:reset");
@@ -914,6 +924,7 @@ public class IpcClient : MonoBehaviour
 
                 case "game:end":
                     TutorialRuntime.Clear();
+                    TrafficClock.ResetAll();
                     EpochExecuting = false;
                     epochPresentationId = null;
                     Debug.Log("IpcClient: game:end");
@@ -922,7 +933,7 @@ public class IpcClient : MonoBehaviour
 
                 case "ambience:volume":
                     _ambienceVolume = GetParamFloat(payload, "volume");
-                    _onAmbienceVolume?.Invoke(_ambienceVolume.Value);
+                    _onAmbienceVolume?.Invoke(EffectiveAmbienceVolume);
                     break;
 
                 case "weather:query":
@@ -1087,6 +1098,10 @@ public class IpcClient : MonoBehaviour
 
                 case "system:verification":
                     UnverifiedLabel.SetVerified(GetParamToken(payload, "verified")?.ToObject<bool>() != false);
+                    break;
+
+                case "system:menu_state":
+                    TrafficClock.SetMenuPaused(GetParamToken(payload, "open")?.ToObject<bool>() == true);
                     break;
 
                 default:
@@ -1775,9 +1790,14 @@ public class IpcClient : MonoBehaviour
     }
 
     /// <summary>Countdown to the next epoch. Sent only when it departs from what the UI counts locally (see WeatherController).</summary>
-    public void EmitClockState(float remainingSeconds, bool running)
+    public void EmitClockState(float remainingSeconds, bool running, bool worldPaused)
     {
-        SendEnvelope("clock:state", new Dictionary<string, object> { ["remaining_seconds"] = remainingSeconds, ["running"] = running });
+        SendEnvelope("clock:state", new Dictionary<string, object>
+        {
+            ["remaining_seconds"] = remainingSeconds,
+            ["running"] = running,
+            ["world_paused"] = worldPaused,
+        });
     }
 
     /// <summary>The cycle ended outside editing; the UI starts the epoch as if its start button were pressed.</summary>

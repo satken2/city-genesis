@@ -62,6 +62,7 @@ public sealed class BuildingMotion : BuildingAnimation
             BuildingMotionParts.Outlet outlet = parts.Outlets[i];
             motion.smoke[i] = FireEffectFactory.CreateChimneySmoke(building.transform, outlet.Position, outlet.Radius);
             motion.fullSmokeRates[i] = motion.smoke[i].emission.rateOverTime.constant;
+            PauseableParticles.Register(motion.smoke[i]);
         }
 
         motion.ApplyPose(force: true);
@@ -90,7 +91,7 @@ public sealed class BuildingMotion : BuildingAnimation
             if (ps == null) continue;
             var emission = ps.emission;
             emission.rateOverTime = fullSmokeRates[i] * rate;
-            if (rate > 0f && !ps.isEmitting) ps.Play();
+            if (rate > 0f && !ps.isEmitting) PauseableParticles.Play(ps);
             else if (rate <= 0f && ps.isEmitting) ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
         }
     }

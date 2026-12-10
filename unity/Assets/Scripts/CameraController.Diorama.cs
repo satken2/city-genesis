@@ -36,7 +36,7 @@ public partial class CameraController
     // Inject only into this camera so the compass and thumbnail cameras stay sharp.
     private void EnqueueDioramaPass(ScriptableRenderContext context, Camera renderingCamera)
     {
-        if (renderingCamera != cam) return;
+        if (renderingCamera != cam || IsMenuBlurActive) return;
         if (TryGetRotationPivotPoint(out Vector3 focusPoint, false))
         {
             dioramaFocusDistance = Vector3.Dot(focusPoint - transform.position, transform.forward);

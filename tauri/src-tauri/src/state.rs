@@ -106,6 +106,8 @@ pub struct AppState {
     pub graphic_version: Option<String>,
     /// Presentation from epoch start until the results screen closes. Distinguishes completion notifications from stale windows.
     pub epoch_presentation_id: Option<String>,
+    /// Last `system:menu_state` visibility sent to Unity (whether a visible `save_load` popup exists).
+    pub system_menu_open: bool,
 }
 
 #[derive(Clone)]
@@ -168,6 +170,7 @@ impl SharedState {
             graphic_contract_error: None,
             graphic_version: None,
             epoch_presentation_id: None,
+            system_menu_open: false,
         })))
     }
 

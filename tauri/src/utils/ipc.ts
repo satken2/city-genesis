@@ -15,10 +15,12 @@ export async function sendTutorialGuide(state: import("../tutorial/model").Snaps
 
 export const IPC_EVENT_WEATHER_STATE = "weather:state";
 /**
- * 次のエポックまでの残り秒数。running の間だけ UI の手元で減らす。Unity は手元の数え方と食い違ったとき
- * (周期の開始・停止・再開・周期の変更・周期の終わり)だけ送る。
+ * Remaining seconds until the next epoch. The UI counts down locally only while `running` is true.
+ * Unity sends this only when state departs from the UI's local count (cycle start, stop/resume, world pause,
+ * cycle length change, or cycle end). `world_paused` is true while Unity's global pause (top-left button or
+ * system menu) holds all animations, weather, daytime, and Unity audio; the cockpit disables timer controls then.
  */
-export type ClockState = { remaining_seconds: number; running: boolean };
+export type ClockState = { remaining_seconds: number; running: boolean; world_paused?: boolean };
 export const IPC_EVENT_CLOCK_STATE = "clock:state";
 /** 周期が終わり、編集中でもないとき Unity が1回送る。UI は開始ボタンと同じ手順でエポックを始める。 */
 export const IPC_EVENT_EPOCH_DUE = "epoch:due";
@@ -160,6 +162,12 @@ export async function setWeather(id: string | null): Promise<void> {
 export async function sendMoveGraphicDisplay(direction: 1 | -1): Promise<void> {
   await invoke("send_window_action", { windowType: "settings", entity: null, action: "system:move_display", params: { direction } });
 }
+
+/**
+ * `system:menu_state` ({ open: boolean }) is sent directly by Rust (`window.rs`) and the Web shell (`windows.ts`)
+ * whenever the `save_load` system menu opens, hides, or reconnects. Unity pauses the 3D world and blurs the
+ * 3D view while `open` is true, independent of the user's manual pause toggle.
+ */
 
 /**
  * Graphics program state types.

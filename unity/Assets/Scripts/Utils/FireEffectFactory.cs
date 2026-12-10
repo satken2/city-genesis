@@ -119,6 +119,7 @@ public static class FireEffectFactory
         foreach (var ps in root.GetComponentsInChildren<ParticleSystem>(true))
         {
             ps.Play();
+            PauseableParticles.Register(ps);
         }
         return root;
     }
@@ -142,7 +143,11 @@ public static class FireEffectFactory
         BuildBlastSparks(root.transform, r);
         BuildBlastDebris(root.transform, r);
 
-        foreach (var ps in root.GetComponentsInChildren<ParticleSystem>()) ps.Play();
+        foreach (var ps in root.GetComponentsInChildren<ParticleSystem>())
+        {
+            ps.Play();
+            PauseableParticles.Register(ps);
+        }
         return root;
     }
 
@@ -229,6 +234,7 @@ public static class FireEffectFactory
         SetRotationOverLifetime(smoke, 8f);
         SetRendererFloat(smoke, SoftFadeDistanceId, .6f);
         smoke.Play();
+        PauseableParticles.Register(smoke);
         return smoke.gameObject;
     }
 

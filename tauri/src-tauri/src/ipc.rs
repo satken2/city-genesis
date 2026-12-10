@@ -903,6 +903,7 @@ pub fn handle_incoming_message(
             if is_reconnect {
                 window::close_all_popup_windows(app, state);
             }
+            window::sync_system_menu_state(state, true);
             let (loading, started, has_session) = {
                 let guard = state.lock();
                 (guard.is_loading, guard.loading_started, guard.last_session_id.is_some())

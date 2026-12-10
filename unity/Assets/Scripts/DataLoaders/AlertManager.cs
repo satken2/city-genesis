@@ -704,10 +704,10 @@ public class AlertManager : MonoBehaviour
             }
         }
 
-        // 2. Update visible icon positions every frame when bobbing is enabled; otherwise only on camera changes.
-        if (useBobbing || camChanged)
+        // 2. Update visible icon positions every frame when bobbing is enabled and not paused; otherwise only on camera changes.
+        if ((useBobbing && !TrafficClock.Paused) || camChanged)
         {
-            float bobbingTime = Time.time * bobbingSpeed;
+            float bobbingTime = TrafficClock.Time * bobbingSpeed;
             foreach (var entry in _entries.Values)
             {
                 if (!entry.shown) continue;

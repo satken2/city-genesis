@@ -28,8 +28,8 @@ public abstract class BuildingAnimation : MonoBehaviour
     private static Vector3 cameraPosition;
     private static float cameraTanHalfFov;
 
-    /// <summary>Seconds on the clock shared by all building animations. It does not stop with the traffic pause.</summary>
-    public static double Clock => Time.unscaledTimeAsDouble;
+    /// <summary>Seconds on the clock shared by all building animations. Stops with the world pause.</summary>
+    public static double Clock => TrafficClock.UnscaledTimeAsDouble;
 
     /// <summary>The city's current turn (epoch number). Pass it to <see cref="Sample"/> as the cycle for values that last one turn.</summary>
     protected static int Turn => CityInfoStore.Epoch;
@@ -120,7 +120,7 @@ public abstract class BuildingAnimation : MonoBehaviour
     private void Update()
     {
         if (ShouldPlay() != Playing) Apply();
-        if (Playing) Tick(Clock, Time.unscaledDeltaTime);
+        if (Playing && !TrafficClock.Paused) Tick(Clock, Time.unscaledDeltaTime);
     }
 
     private bool ShouldPlay()

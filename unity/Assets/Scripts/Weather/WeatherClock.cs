@@ -42,7 +42,7 @@ public sealed class WeatherClock
 
     /// <summary>
     /// The player stopped time from the UI. Starts true so nothing runs before the UI says so.
-    /// Separate from the traffic pause: vehicles and pedestrians keep moving.
+    /// Separate from the world pause: animations and ambience keep running while only the countdown is stopped.
     /// </summary>
     public bool Stopped { get; set; } = true;
 
@@ -54,6 +54,9 @@ public sealed class WeatherClock
 
     /// <summary>Time freeze for capture. Holds the daytime; epoch presentations still run to the end.</summary>
     public bool Paused;
+
+    /// <summary>World pause from the top-left pause button or system menu. Holds daytime independently of Stopped.</summary>
+    public bool WorldPaused;
 
     private float progress, startPhase, startDarkness, startFadeAlpha;
     private float stretch = 1f; // Today's slowdown from extensions, kept apart from CycleSeconds so a resent clock:set does not undo it.
@@ -72,7 +75,7 @@ public sealed class WeatherClock
     public float RemainingSeconds => Current == Stage.Day && !executing ? Mathf.Max(0f, EveningPhase - Phase) / PhasePerSecond : 0f;
 
     /// <summary>Whether the countdown is decreasing now (the UI counts down locally only while this holds).</summary>
-    public bool Running => Current == Stage.Day && !executing && !Stopped && !Paused && !HoldNoon && Phase < EveningPhase;
+    public bool Running => Current == Stage.Day && !executing && !Stopped && !Paused && !WorldPaused && !HoldNoon && Phase < EveningPhase;
 
     /// <summary>The cycle has ended and the day waits in the evening for the next epoch.</summary>
     public bool CycleEnded => Current == Stage.Day && !executing && Phase >= EveningPhase;
@@ -109,7 +112,7 @@ public sealed class WeatherClock
             case Stage.Day:
                 if (executing) Phase = left <= seconds ? EveningPhase : Mathf.Lerp(Phase, EveningPhase, seconds / left);
                 else if (HoldNoon) Phase = NoonPhase;
-                else if (!Stopped && !Paused && Phase < EveningPhase) Phase = Mathf.Min(EveningPhase, Phase + seconds * PhasePerSecond);
+                else if (!Stopped && !Paused && !WorldPaused && Phase < EveningPhase) Phase = Mathf.Min(EveningPhase, Phase + seconds * PhasePerSecond);
                 break;
             case Stage.Dusk:
                 progress += seconds;

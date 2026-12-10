@@ -47,7 +47,7 @@ export function defaultStoppedForPlayMode(playMode: number): boolean {
 }
 
 /** Unity から受けた残り時間と、受けた時刻(performance.now)。 */
-export type EpochClockSnapshot = { remainingSeconds: number; running: boolean; receivedAt: number };
+export type EpochClockSnapshot = { remainingSeconds: number; running: boolean; worldPaused?: boolean; receivedAt: number };
 
 function subscribe<T>(event: string, handler: (payload: T) => void): () => void {
   let disposed = false;
@@ -146,7 +146,12 @@ export function useEpochClock(options: {
     void Promise.all([
       listen<ClockState>(IPC_EVENT_CLOCK_STATE, ({ payload }) => {
         if (disposed || !payload || !Number.isFinite(payload.remaining_seconds)) return;
-        setClock({ remainingSeconds: payload.remaining_seconds, running: payload.running === true, receivedAt: performance.now() });
+        setClock({
+          remainingSeconds: payload.remaining_seconds,
+          running: payload.running === true,
+          worldPaused: payload.world_paused === true,
+          receivedAt: performance.now(),
+        });
       }),
       listen(IPC_EVENT_EPOCH_DUE, () => {
         if (!disposed) onDueRef.current(stop);
@@ -187,7 +192,8 @@ export function useEpochClock(options: {
   const toggleStopped = useCallback(() => setStopped((value) => !value), []);
   const extendClock = useCallback(() => void sendClockExtension(CLOCK_EXTENSION_SECONDS).catch(console.error), []);
 
-  return { clock, stopped: shownStopped, holdNoon, awaitingResidents, sfxVolume, toggleStopped, extendClock };
+  const worldPaused = clock?.worldPaused === true;
+  return { clock, stopped: shownStopped, holdNoon, worldPaused, awaitingResidents, sfxVolume, toggleStopped, extendClock };
 }
 
 /** 手元で減らした残り秒数。 */

@@ -44,6 +44,9 @@ Shader "Custom/ShipWake"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
             #include "Assets/Shaders/WaterNoise.hlsl"
 
+            // World animation clock in seconds (stops while paused; updated every frame by TrafficClock.SyncShaderTime).
+            float _WorldAnimTime;
+
             CBUFFER_START(UnityPerMaterial)
                 half4 _FoamColor;           // 泡の色。a は泡の最大の不透明度
                 half4 _WashColor;           // 泡を含んで白く濁った水の色。a はその最大の不透明度
@@ -107,7 +110,7 @@ Shader "Custom/ShipWake"
                 float age = input.wake.z;
                 float grain = input.wake.w;
                 float side = abs(lateral);
-                float t = _Time.y;
+                float t = _WorldAnimTime;
                 float2 q = float2(lateral, along) / grain;
                 float footprint = max(fwidth(lateral), fwidth(along)) / grain;   // 1画素あたりのメートル(粒の倍率で正規化)
                 float far = saturate(footprint / 3.0 - 0.5);

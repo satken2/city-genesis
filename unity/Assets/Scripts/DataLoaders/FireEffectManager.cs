@@ -417,7 +417,7 @@ public class FireEffectManager : MonoBehaviour
             FireEffect effect = _lightCandidates[i];
             if (effect.Light == null || !effect.Light.gameObject.activeSelf) continue;
 
-            float noise = Mathf.PerlinNoise(effect.FlickerPhase, Time.time * lightFlickerSpeed);
+            float noise = Mathf.PerlinNoise(effect.FlickerPhase, TrafficClock.Time * lightFlickerSpeed);
             effect.Light.intensity = effect.LightBaseIntensity * (1f - lightFlickerDepth * (1f - noise));
         }
     }

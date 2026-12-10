@@ -1161,6 +1161,7 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
                     .map_err(|err| err.to_string())?;
             }
         }
+        sync_system_menu_state(&state, false);
         return Ok(());
     }
 
@@ -1217,6 +1218,7 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
                     .map_err(|err| err.to_string())?;
             }
         }
+        sync_system_menu_state(&state, false);
         return Ok(());
     }
 
@@ -1257,6 +1259,7 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
     }
     show_window(&window)?;
     focus_window(&window);
+    sync_system_menu_state(&state, false);
 
     Ok(())
 }
@@ -1335,6 +1338,33 @@ pub fn finish_epoch_presentation(app: &AppHandle, state: &SharedState, id: &str)
 /// Switch the cockpit's overlay showing the core's current stage, from epoch start until the simulation returns.
 pub fn emit_epoch_progress_visible(app: &AppHandle, visible: bool) {
     let _ = app.emit_to(LABEL_COCKPIT, "epoch:progress_visible", json!({"visible": visible}));
+}
+
+/// Synchronize whether the system menu (`save_load`) is visible to Unity.
+/// Sends `system:menu_state` only on changes unless `force` is true (used when Unity connects).
+pub fn sync_system_menu_state(state: &SharedState, force: bool) {
+    let open = {
+        let mut guard = state.lock();
+        let open = is_system_menu_open(&guard.open_windows);
+        if !force && guard.system_menu_open == open {
+            return;
+        }
+        guard.system_menu_open = open;
+        open
+    };
+    let _ = ipc::send_ui_action(
+        state,
+        "save_load".to_string(),
+        None,
+        "system:menu_state".to_string(),
+        json!({ "open": open }),
+    );
+}
+
+fn is_system_menu_open(open_windows: &std::collections::HashMap<String, OpenWindowState>) -> bool {
+    open_windows
+        .values()
+        .any(|w| !w.hidden && w.window_type == "save_load")
 }
 
 /// 編集系ウィンドウを閉じる・または別オプションで開き直す前に Unity の編集状態と従属ウィンドウを片付ける。
@@ -1567,6 +1597,7 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
     if let Some(window) = app.get_webview_window(label) {
         let _ = window.hide();
     }
+    sync_system_menu_state(state, false);
     // Explicitly invalidate guide display conditions because reused WebViews do not unmount.
     let _ = app.emit_to("tutorial", "tutorial:window_visibility", serde_json::json!({
         "label": label, "window": window_type, "entity": entity_id, "visible": false
@@ -1666,6 +1697,7 @@ pub fn on_window_destroyed(app: &AppHandle, state: &SharedState, label: &str) {
         // Also remove from LRU if present (for example, during destruction due to the LRU limit).
         guard.hidden_lru.retain(|l| l != label);
     }
+    sync_system_menu_state(state, false);
 
     let _ = app.emit("popup-count-changed", json!({}));
 }
@@ -2156,5 +2188,48 @@ mod tests {
                 "capabilities/default.json: HUD ウィンドウ {label} が windows に含まれていない"
             );
         }
+    }
+
+    #[test]
+    fn system_menu_open_tracks_visible_save_load_only() {
+        use super::is_system_menu_open;
+        use crate::state::OpenWindowState;
+        use std::collections::HashMap;
+
+        let mut windows = HashMap::new();
+        assert!(!is_system_menu_open(&windows));
+
+        windows.insert(
+            "popup-1".to_string(),
+            OpenWindowState {
+                label: "popup-1".to_string(),
+                instance_key: "save_list".to_string(),
+                window_type: "save_list".to_string(),
+                title: "Save List".to_string(),
+                entity: None,
+                params: Value::Null,
+                hidden: false,
+                open_seq: 0,
+            },
+        );
+        assert!(!is_system_menu_open(&windows));
+
+        windows.insert(
+            "popup-2".to_string(),
+            OpenWindowState {
+                label: "popup-2".to_string(),
+                instance_key: "save_load".to_string(),
+                window_type: "save_load".to_string(),
+                title: "Save / Load".to_string(),
+                entity: None,
+                params: Value::Null,
+                hidden: true,
+                open_seq: 0,
+            },
+        );
+        assert!(!is_system_menu_open(&windows), "hidden save_load awaiting reuse must count as closed");
+
+        windows.get_mut("popup-2").unwrap().hidden = false;
+        assert!(is_system_menu_open(&windows));
     }
 }

@@ -10,7 +10,7 @@ import { requestAppExit } from "./process";
 import { beginInitialLoading, publishBackendConnection, publishVerification, sendGameStartIpc } from "./session";
 import { state, type EntityRef, type OpenWindowPayload } from "./state";
 import { definition } from "./version";
-import { LABEL_COCKPIT, closeAllPopupWindows, normalizeOpenWindowPayload, openWindow, reassertTopmost, setUiCloaked } from "./windows";
+import { LABEL_COCKPIT, closeAllPopupWindows, normalizeOpenWindowPayload, openWindow, reassertTopmost, setUiCloaked, syncSystemMenuState } from "./windows";
 
 export interface Envelope {
   version: string;
@@ -233,6 +233,7 @@ function onGraphicReady(payload: Record<string, unknown> | null): void {
   state.graphicReadySeen = true;
   state.graphicConnected = true;
   if (isReconnect) closeAllPopupWindows();
+  syncSystemMenuState(true);
   if (state.isLoading && state.loadingStarted) {
     sendGameStartIpc();
   } else if (!state.isLoading && state.lastSessionId !== null) {

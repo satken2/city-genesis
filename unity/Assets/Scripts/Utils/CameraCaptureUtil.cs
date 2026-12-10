@@ -23,12 +23,17 @@ public static class CameraCaptureUtil
         return Capture(camera, width, height, texture => texture.EncodeToJPG(quality));
     }
 
+    /// <summary>True while Capture is rendering offscreen so presentation-only screen blurs can be skipped.</summary>
+    public static bool IsCapturing { get; private set; }
+
     private static byte[] Capture(Camera camera, int width, int height, Func<Texture2D, byte[]> encode)
     {
         RenderTexture large = RenderTexture.GetTemporary(width * 2, height * 2, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
         RenderTexture small = RenderTexture.GetTemporary(width, height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
         RenderTexture previousActive = RenderTexture.active;
         var texture = new Texture2D(width, height, TextureFormat.RGB24, false);
+        bool previousCapturing = IsCapturing;
+        IsCapturing = true;
         try
         {
             var request = new RenderPipeline.StandardRequest { destination = large };
@@ -51,6 +56,7 @@ public static class CameraCaptureUtil
         }
         finally
         {
+            IsCapturing = previousCapturing;
             RenderTexture.active = previousActive;
             RenderTexture.ReleaseTemporary(large);
             RenderTexture.ReleaseTemporary(small);
