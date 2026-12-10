@@ -94,7 +94,7 @@ function receiveFromGraphic(json: string): void {
   }
   if (typeof envelope?.event !== "string") return;
   envelope.payload ??= null;
-  handleIncomingMessage(envelope).catch((error) => console.error(`[ipc] ${envelope.event} の処理に失敗しました`, error));
+  handleIncomingMessage(envelope).catch((error) => console.error(`[ipc] Failed to handle ${envelope.event}`, error));
 }
 
 /** Unity から届いたイベントを全ウィンドウへ中継するもの。届け先の画面が名前で購読する。 */
@@ -240,7 +240,7 @@ function onGraphicReady(payload: Record<string, unknown> | null): void {
       beginInitialLoading(false);
       sendGameStartIpc();
     } catch (error) {
-      console.error("[ipc] 初期ロードを始められません", error);
+      console.error("[ipc] Failed to start initial loading", error);
     }
   }
   openingGraphicReady();

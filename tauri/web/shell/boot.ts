@@ -45,7 +45,7 @@ function windowOperation(label: string, op: WindowOp, args: Record<string, unkno
     case "setSize":
       return host.setSize(label, Number(args.width), Number(args.height));
     case "minimize":
-      throw "ブラウザ版ではウィンドウを最小化できません";
+      throw "Window minimization is not supported in the web build";
     case "moveBy":
       return host.moveBy(label, Number(args.dx), Number(args.dy));
     case "moveEnd":
@@ -63,7 +63,7 @@ const shellApi: ShellApi = {
   windowOp: (label, op, argsJson) => reply(() => windowOperation(label, op, JSON.parse(argsJson) as Record<string, unknown>)),
   popupMenu: (label, requestJson, onSelect, onClose) => reply(() => {
     const rect = host.rect(label);
-    if (!rect || !host.isVisible(label)) throw new Error("メニューの呼び出し元が表示されていません");
+    if (!rect || !host.isVisible(label)) throw new Error("Menu caller window is not visible");
     const request = JSON.parse(requestJson) as PopupMenuRequest;
     showPopupMenu(label, { ...request, at: { x: rect.x + request.at.x, y: rect.y + request.at.y } }, onSelect, onClose);
   }),
@@ -71,7 +71,7 @@ const shellApi: ShellApi = {
 };
 
 export function bootShell(options: { createWindows: () => void; startGraphic: () => Promise<void> }): void {
-  if (!CORE_API_URL) console.error("[web] コアの URL(VITE_CORE_API_URL)が設定されていません");
+  if (!CORE_API_URL) console.error("[web] Core URL (VITE_CORE_API_URL) is not configured");
   (window as unknown as Record<string, ShellApi>)[SHELL_GLOBAL] = shellApi;
   host.initHost(document.getElementById("windows") as HTMLElement, {
     destroyed: (label) => {

@@ -74,7 +74,7 @@ export function loadSettings(): AppSettings {
     const text = localStorage.getItem(STORAGE_KEY);
     return text === null ? defaults() : normalize(JSON.parse(text));
   } catch (error) {
-    console.error("設定の読み込みに失敗しました", error);
+    console.error("Failed to load settings", error);
     return defaults();
   }
 }

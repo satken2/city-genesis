@@ -99,7 +99,7 @@ pub fn shown(app: &AppHandle, state: &SharedState, stage: i64) {
             let mut saved = settings::load_settings(app);
             if !saved.first_launch_presented {
                 saved.first_launch_presented = true;
-                if let Err(error) = settings::save_settings(app, &saved) { log::error!("初回案内を保存できません: {error}"); }
+                if let Err(error) = settings::save_settings(app, &saved) { log::error!("Failed to save first-launch notice state: {error}"); }
             }
         }
         let _ = window::show_window(&caption);

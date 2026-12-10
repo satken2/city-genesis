@@ -152,12 +152,12 @@ fn observe_backend(app: &tauri::AppHandle, state: &SharedState, success: bool) -
     if changed { publish_backend_connection(app, state, connected); }
     match action {
         backend_health::HealthAction::Exit => {
-            log::warn!("[session-poll] 通信確認が2回連続で失敗したため終了します");
+            log::warn!("[session-poll] Connectivity check failed twice in a row; exiting");
             process::request_app_exit(app, state);
             false
         }
         backend_health::HealthAction::ReturnToMenu => {
-            log::warn!("[session-poll] 通信確認が2回連続で失敗しました。開発版は再接続を待ちます");
+            log::warn!("[session-poll] Connectivity check failed twice in a row; waiting for reconnection in development build");
             return_to_topmenu(app, state);
             true
         }
@@ -176,7 +176,7 @@ fn begin_epoch_presentation(app: tauri::AppHandle, state: tauri::State<'_, Share
     let connected = {
         let mut guard = state.lock();
         if guard.is_loading || guard.epoch_presentation_id.is_some() {
-            return Err("エポック演出または初期ロードが進行中です".into());
+            return Err("Epoch presentation or initial loading is already in progress".into());
         }
         guard.epoch_presentation_id = Some(id.clone());
         guard.graphic_connected
@@ -527,11 +527,11 @@ async fn create_session(
         .timeout(Duration::from_secs(60))
         .send()
         .await
-        .map_err(|e| { abort_initial_loading(&app, state.inner()); format!("セッション作成リクエストに失敗しました: {e}") })?;
+        .map_err(|e| { abort_initial_loading(&app, state.inner()); format!("Session creation request failed: {e}") })?;
 
     if !res.status().is_success() {
         let error = ApiFailure::response(res).await;
-        log::error!("[create_session] セッション作成失敗: {} {}", error.code, error.params);
+        log::error!("[create_session] Failed to create session: {} {}", error.code, error.params);
         abort_initial_loading(&app, state.inner());
         {
             let mut guard = state.lock();
@@ -542,7 +542,7 @@ async fn create_session(
 
     // The initial camera view bypasses the UI. On game:start, the graphics module
     // reads camera (stored in save data or the scenario) directly from GET /api/v1/city.
-    log::info!("[create_session] セッション作成リクエスト成功。ポーリング待機に委譲");
+    log::info!("[create_session] Session creation request succeeded; waiting for session polling");
     state.lock().backend_load_complete = true;
     Ok(())
 }
@@ -557,7 +557,7 @@ async fn start_load_game(
     save_id: String,
     accept_balance_change: Option<bool>,
 ) -> Result<(), ApiFailure> {
-    log::info!("[start_load_game] save_id={} でロード開始", save_id);
+    log::info!("[start_load_game] Starting load for save_id={}", save_id);
 
     version::validate_load(state.inner(), &save_id, false, accept_balance_change.unwrap_or(false)).await?;
     version::prepare_graphic(state.inner()).await?;
@@ -588,11 +588,11 @@ async fn start_load_game(
         .timeout(Duration::from_secs(60))
         .send()
         .await
-        .map_err(|e| { abort_initial_loading(&app, state.inner()); format!("ロードリクエストに失敗しました: {e}") })?;
+        .map_err(|e| { abort_initial_loading(&app, state.inner()); format!("Load request failed: {e}") })?;
 
     if !res.status().is_success() {
         let error = ApiFailure::response(res).await;
-        log::error!("[start_load_game] ロード失敗: {} {}", error.code, error.params);
+        log::error!("[start_load_game] Failed to load save: {} {}", error.code, error.params);
         abort_initial_loading(&app, state.inner());
         {
             let mut guard = state.lock();
@@ -601,7 +601,7 @@ async fn start_load_game(
         return Err(error);
     }
 
-    log::info!("[start_load_game] ロードリクエスト成功。ポーリング待機に委譲");
+    log::info!("[start_load_game] Load request succeeded; waiting for session polling");
     state.lock().backend_load_complete = true;
     Ok(())
 }
@@ -622,10 +622,10 @@ async fn end_session(
         .timeout(Duration::from_secs(60))
         .send()
         .await
-        .map_err(|e| format!("セッション終了リクエストに失敗しました: {e}"))?;
+        .map_err(|e| format!("End session request failed: {e}"))?;
     if !res.status().is_success() {
         let error = ApiFailure::response(res).await;
-        log::error!("[end_session] セッション終了失敗: {} {}", error.code, error.params);
+        log::error!("[end_session] Failed to end session: {} {}", error.code, error.params);
         return Err(error);
     }
     let _ = res.bytes().await;
@@ -638,7 +638,7 @@ async fn end_session(
 /// Open the save data directory (`<user folder>/saves`, matching the core's CITY_SAVE_DIR) in the OS file explorer.
 #[tauri::command]
 async fn open_save_directory() -> Result<(), String> {
-    let dir = version::user_data_dir().ok_or("ユーザーフォルダを解決できません")?.join("saves");
+    let dir = version::user_data_dir().ok_or("Failed to resolve user data directory")?.join("saves");
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
 
     #[cfg(target_os = "windows")]
@@ -671,7 +671,7 @@ async fn open_save_directory() -> Result<(), String> {
 /// Working copies only pass initial data between windows. Only save_scenario_terrain (the core
 /// PUT) applies changes to the scenario (after a successful save, update the working copy to match).
 fn terrain_editor_dir() -> Result<std::path::PathBuf, String> {
-    let dir = version::user_data_dir().ok_or("ユーザーフォルダを解決できません")?.join("terrain_editor");
+    let dir = version::user_data_dir().ok_or("Failed to resolve user data directory")?.join("terrain_editor");
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     Ok(dir)
 }
@@ -684,15 +684,15 @@ fn is_terrain_editor_id(id: &str) -> bool {
 
 fn terrain_editor_copy_dir(editor_id: &str) -> Result<std::path::PathBuf, String> {
     if !is_terrain_editor_id(editor_id) {
-        return Err(format!("地形エディタの作業コピーのIDが不正です: {editor_id}"));
+        return Err(format!("Invalid terrain editor working copy ID: {editor_id}"));
     }
     Ok(terrain_editor_dir()?.join(editor_id))
 }
 
 fn read_terrain_editor_meta(dir: &std::path::Path) -> Result<Value, String> {
     let text = std::fs::read_to_string(dir.join("meta.json"))
-        .map_err(|e| format!("meta.json の読み込みに失敗しました: {e}"))?;
-    serde_json::from_str(&text).map_err(|e| format!("meta.json の形式が不正です: {e}"))
+        .map_err(|e| format!("Failed to read meta.json: {e}"))?;
+    serde_json::from_str(&text).map_err(|e| format!("Invalid meta.json format: {e}"))
 }
 
 /// Return all working copy IDs held by terrain editor windows, including visible and hidden windows awaiting reuse.
@@ -724,7 +724,7 @@ fn remove_stale_terrain_editor_copies(root: &std::path::Path, referenced: &std::
             .is_some_and(|age| age > Duration::from_secs(3600));
         if stale && is_terrain_editor_id(&name) && !referenced.contains(&name) {
             if let Err(e) = std::fs::remove_dir_all(entry.path()) {
-                log::warn!("古い地形エディタの作業コピーを削除できません: {name}: {e}");
+                log::warn!("Failed to remove stale terrain editor working copy: {name}: {e}");
             }
         }
     }
@@ -801,15 +801,15 @@ fn scenario_terrain_working_copy(scenario_id: &str, document: ScenarioTerrainDoc
     } = document;
     let near = base64::engine::general_purpose::STANDARD
         .decode(&near_base64)
-        .map_err(|e| format!("標高データのデコードに失敗しました: {e}"))?;
+        .map_err(|e| format!("Failed to decode elevation data: {e}"))?;
     let grid = |count: f64| (count.fract() == 0.0 && (2.0..=u32::MAX as f64).contains(&count)).then_some(count as u64);
     let (rows, cols) = (grid(settings.grid_rows), grid(settings.grid_cols));
     let expected = rows.zip(cols).and_then(|(rows, cols)| rows.checked_mul(cols)?.checked_mul(2));
     let (Some(rows), Some(cols)) = (rows, cols) else {
-        return Err(format!("標高データの格子数が不正です({}×{})", settings.grid_cols, settings.grid_rows));
+        return Err(format!("Invalid elevation grid dimensions ({}x{})", settings.grid_cols, settings.grid_rows));
     };
     if expected != Some(near.len() as u64) {
-        return Err(format!("標高データのサイズが格子({cols}×{rows})と一致しません({} バイト)", near.len()));
+        return Err(format!("Elevation data size ({} bytes) does not match grid ({cols}x{rows})", near.len()));
     }
     let array = |value: Value| if value.is_array() { value } else { Value::Array(Vec::new()) };
     let props = if props.is_object() { props } else { serde_json::json!({"instances": [], "scatters": []}) };
@@ -862,23 +862,23 @@ async fn prepare_scenario_terrain_editor(
         .timeout(Duration::from_secs(120))
         .send()
         .await
-        .map_err(|e| format!("シナリオの地形を取得できません: {e}"))?;
+        .map_err(|e| format!("Failed to fetch scenario terrain: {e}"))?;
     if !response.status().is_success() {
         return Err(ApiFailure::response(response).await);
     }
     let document: ScenarioTerrainDocument = response
         .json()
         .await
-        .map_err(|e| format!("シナリオの地形の形式が不正です: {e}"))?;
+        .map_err(|e| format!("Invalid scenario terrain format: {e}"))?;
     let (meta, near) = scenario_terrain_working_copy(&scenario_id, document)?;
 
     let editor_id = uuid::Uuid::new_v4().to_string();
     let dir = root.join(&editor_id);
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     std::fs::write(dir.join("near.bin"), &near)
-        .map_err(|e| format!("near.bin の書き込みに失敗しました: {e}"))?;
+        .map_err(|e| format!("Failed to write near.bin: {e}"))?;
     std::fs::write(dir.join("meta.json"), meta.to_string())
-        .map_err(|e| format!("meta.json の書き込みに失敗しました: {e}"))?;
+        .map_err(|e| format!("Failed to write meta.json: {e}"))?;
     log::info!("[prepare_scenario_terrain_editor] scenario_id={} editor_id={}", scenario_id, editor_id);
     Ok(editor_id)
 }
@@ -921,7 +921,7 @@ async fn load_terrain_editor_data(editor_id: String) -> Result<TerrainEditorData
     let dir = terrain_editor_copy_dir(&editor_id)?;
     let meta = read_terrain_editor_meta(&dir)?;
     let bytes = std::fs::read(dir.join("near.bin"))
-        .map_err(|e| format!("near.bin の読み込みに失敗しました: {e}"))?;
+        .map_err(|e| format!("Failed to read near.bin: {e}"))?;
     let number = |key: &str| meta.get(key).and_then(Value::as_f64).unwrap_or(0.0);
     let value = |key: &str| meta.get(key).cloned().unwrap_or(Value::Null);
     let array = |key: &str| meta.get(key).filter(|v| v.is_array()).cloned().unwrap_or_else(|| Value::Array(Vec::new()));
@@ -1001,11 +1001,11 @@ fn write_saved_terrain_editor_copy(
     if let Some(near) = body["near_base64"].as_str() {
         let bytes = base64::engine::general_purpose::STANDARD
             .decode(near)
-            .map_err(|e| format!("標高データのデコードに失敗しました: {e}"))?;
-        std::fs::write(dir.join("near.bin"), bytes).map_err(|e| format!("near.bin の書き込みに失敗しました: {e}"))?;
+            .map_err(|e| format!("Failed to decode elevation data: {e}"))?;
+        std::fs::write(dir.join("near.bin"), bytes).map_err(|e| format!("Failed to write near.bin: {e}"))?;
     }
     std::fs::write(dir.join("meta.json"), saved_terrain_editor_meta(meta, body, result).to_string())
-        .map_err(|e| format!("meta.json の書き込みに失敗しました: {e}"))
+        .map_err(|e| format!("Failed to write meta.json: {e}"))
 }
 
 /// Save terrain editor changes to the scenario (PUT /api/v1/scenarios/{id}/terrain).
@@ -1032,7 +1032,7 @@ async fn save_scenario_terrain(
     let scenario_id = meta["scenario_id"]
         .as_str()
         .filter(|id| !id.is_empty())
-        .ok_or("作業コピーにシナリオIDがありません")?
+        .ok_or("Working copy is missing scenario_id")?
         .to_string();
     let heights_locked = meta["locks"]["heights_locked"].as_bool().unwrap_or(true);
     if heights_locked && (near_base64.is_some() || water_surfaces.is_some() || rivers.is_some()) {
@@ -1055,20 +1055,20 @@ async fn save_scenario_terrain(
         .timeout(Duration::from_secs(600))
         .send()
         .await
-        .map_err(|e| format!("シナリオへ保存できません: {e}"))?;
+        .map_err(|e| format!("Failed to save scenario terrain: {e}"))?;
     if !response.status().is_success() {
         return Err(ApiFailure::response(response).await);
     }
     let result: ScenarioTerrainSaveResult = response
         .json()
         .await
-        .map_err(|e| format!("シナリオへの保存の応答の形式が不正です: {e}"))?;
+        .map_err(|e| format!("Invalid scenario terrain save response format: {e}"))?;
     log::info!(
         "[save_scenario_terrain] scenario_id={} editor_id={} content_revision={} new_resources={}",
         scenario_id, editor_id, result.content_revision, result.resource_ids.len()
     );
     if let Err(e) = write_saved_terrain_editor_copy(&dir, meta, &body, &result) {
-        log::warn!("[save_scenario_terrain] 作業コピーを保存した内容に合わせられません: {e}");
+        log::warn!("[save_scenario_terrain] Failed to sync working copy with saved data: {e}");
     }
     Ok(result)
 }
@@ -1416,7 +1416,7 @@ fn show_game_controls(app: &tauri::AppHandle, state: &SharedState) {
         let (app, state) = (app.clone(), state.clone());
         tauri::async_runtime::spawn(async move {
             if let Err(err) = window::open_window(app, state, payload).await {
-                log::error!("[show_game_controls] 案内ウィンドウを開けません: {err}");
+                log::error!("[show_game_controls] Failed to open notice window: {err}");
             }
         });
     }
@@ -1431,7 +1431,7 @@ fn finish_parameter_setup(
 ) -> Result<(), String> {
     {
         let mut guard = state.lock();
-        if !guard.awaiting_parameter_setup { return Err("初期設定中ではありません".into()); }
+        if !guard.awaiting_parameter_setup { return Err("Not awaiting parameter setup".into()); }
         guard.awaiting_parameter_setup = false;
         guard.is_loading = false;
     }
@@ -1477,7 +1477,7 @@ fn get_initial_loading_ready(state: tauri::State<'_, SharedState>) -> bool {
 async fn close_tips_window(app: tauri::AppHandle, state: tauri::State<'_, SharedState>) -> Result<(), String> {
     let (needs_setup, loading_id) = {
         let guard = state.lock();
-        if !guard.is_loading || !guard.graphic_load_ready { return Err("初期ロードは完了していません".into()); }
+        if !guard.is_loading || !guard.graphic_load_ready { return Err("Initial loading is not complete".into()); }
         (guard.needs_parameter_setup, guard.loading_id)
     };
     // Prepare the next window first so Tips can retry even if creation fails.
@@ -1577,7 +1577,7 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
             match tauri::async_runtime::block_on(version::core_info(&state)) {
                 Ok(info) => break info,
                 Err(error) => {
-                    log::warn!("[startup] コアの版情報を取得できません: {}", error);
+                    log::warn!("[startup] Failed to fetch core version info: {}", error);
                     if !observe_backend(&app, &state, false) { return; }
                     let api_base_url = state.lock().api_base_url.clone();
                     let _ = app.emit("session-state", disconnected_session_state(&api_base_url, &Value::Null));
@@ -1587,7 +1587,7 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
         };
         // Startup is impossible if the frontend MAJOR is lower than the core MAJOR. Waiting cannot change the version, so exit without retrying.
         if let Err(error) = version::check_frontend_version(&core) {
-            log::error!("[startup] {error}。終了します");
+            log::error!("[startup] {error}; exiting");
             process::request_app_exit(&app, &state);
             return;
         }
@@ -1628,21 +1628,21 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
                                 // Do not log raw successful responses on every poll; they would create noise.
                                 match serde_json::from_str::<Value>(&body) {
                                     Ok(json) if json.is_object() && json.get("current_save_id").is_some() => Some(json),
-                                    Ok(_) => { log::error!("[session-poll] セッション応答の形式が不正です"); None },
+                                    Ok(_) => { log::error!("[session-poll] Invalid session response format"); None },
                                     Err(e) => {
-                                        log::error!("[session-poll] JSONパース失敗: {} body={}", e, body);
+                                        log::error!("[session-poll] Failed to parse JSON: {} body={}", e, body);
                                         None
                                     }
                                 }
                             }
                             Err(e) => {
-                                log::error!("[session-poll] レスポンス読み取り失敗: {}", e);
+                                log::error!("[session-poll] Failed to read response body: {}", e);
                                 None
                             }
                         }
                     } else {
                         let body = res.text().unwrap_or_default();
-                        log::error!("[session-poll] GET /api/v1/sessions 失敗: status={} body={}", status, body);
+                        log::error!("[session-poll] GET /api/v1/sessions failed: status={} body={}", status, body);
                         None
                     }
                 }
@@ -1665,7 +1665,7 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
                         "OTHER"
                     };
                     log::error!(
-                        "[session-poll] GET /api/v1/sessions リクエスト失敗 [{}]: {:?}",
+                        "[session-poll] GET /api/v1/sessions request failed [{}]: {:?}",
                         err_kind, e
                     );
                     None
@@ -1748,7 +1748,7 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
                 // non-null: game start or session switch
                 if current_session_id.is_some() {
                     log::info!(
-                        "[session-poll] current_save_id が設定されました。ゲーム開始を検知"
+                        "[session-poll] current_save_id set; game start detected"
                     );
 
                     if !is_loading {
@@ -1756,7 +1756,7 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
                         match begin_initial_loading(&app, &state, false) {
                             Ok(next_id) => expected_loading_id = next_id,
                             Err(error) => {
-                                log::error!("初期ロード画面を開けません: {error}");
+                                log::error!("Failed to open initial loading screen: {error}");
                                 continue;
                             }
                         }
@@ -1766,7 +1766,7 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
 
                 } else {
                     // null: game end. The previous value may also be null if the session vanished during loading.
-                    log::info!("[session-poll] current_save_id がクリアされました。ゲーム終了を検知");
+                    log::info!("[session-poll] current_save_id cleared; game end detected");
                     expected_loading_id = return_to_topmenu(&app, &state);
                 }
             }
@@ -1894,7 +1894,7 @@ fn sync_steam_achievements(state: tauri::State<'_, SharedState>) {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    setup_logging().unwrap_or_else(|e| eprintln!("ログ初期化に失敗しました: {}", e));
+    setup_logging().unwrap_or_else(|e| eprintln!("Failed to initialize logging: {}", e));
 
     // Initialize store integration before child processes and pass store-managed folders to the core.
     #[allow(unused_mut)]

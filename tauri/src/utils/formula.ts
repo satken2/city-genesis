@@ -29,7 +29,7 @@ function tokenize(src: string): Token[] {
     if (/^\s*$/.test(src.slice(pos))) break;
     re.lastIndex = pos;
     const m = re.exec(src);
-    if (!m) throw new Error(`式を読めません: ${src.slice(pos)}`);
+    if (!m) throw new Error(`Unexpected token in formula: ${src.slice(pos)}`);
     if (m[1] !== undefined) tokens.push({ kind: "num", value: Number(m[1]) });
     else if (m[2] !== undefined) tokens.push({ kind: "name", value: m[2] });
     else tokens.push({ kind: "op", value: m[3] });
@@ -43,7 +43,7 @@ export function compileFormula(src: string): CompiledFormula {
   let i = 0;
   const peekOp = (op: string) => tokens[i]?.kind === "op" && tokens[i].value === op;
   const expectOp = (op: string) => {
-    if (!peekOp(op)) throw new Error(`「${op}」が必要です: ${src}`);
+    if (!peekOp(op)) throw new Error(`Expected '${op}' in formula: ${src}`);
     i++;
   };
 
@@ -90,7 +90,7 @@ export function compileFormula(src: string): CompiledFormula {
 
   function parsePrimary(): CompiledFormula {
     const tok = tokens[i++];
-    if (!tok) throw new Error(`式が途中で終わっています: ${src}`);
+    if (!tok) throw new Error(`Unexpected end of formula: ${src}`);
     if (tok.kind === "num") {
       const value = tok.value;
       return () => value;
@@ -99,7 +99,7 @@ export function compileFormula(src: string): CompiledFormula {
       const name = tok.value;
       if (!peekOp("(")) return (v) => v[name] ?? NaN;
       const fn = FORMULA_FUNCTIONS[name];
-      if (!fn) throw new Error(`使えない関数です: ${name}`);
+      if (!fn) throw new Error(`Unsupported function in formula: ${name}`);
       i++;
       const args: CompiledFormula[] = [];
       if (!peekOp(")")) {
@@ -117,10 +117,10 @@ export function compileFormula(src: string): CompiledFormula {
       expectOp(")");
       return inner;
     }
-    throw new Error(`「${tok.value}」の位置がおかしいです: ${src}`);
+    throw new Error(`Unexpected token '${tok.value}' in formula: ${src}`);
   }
 
   const compiled = parseExpr();
-  if (i < tokens.length) throw new Error(`式の末尾に余分な記号があります: ${src}`);
+  if (i < tokens.length) throw new Error(`Unexpected trailing token in formula: ${src}`);
   return compiled;
 }

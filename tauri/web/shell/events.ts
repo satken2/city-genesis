@@ -60,7 +60,7 @@ function flush(): void {
       try {
         listener.handler(JSON.stringify({ event: item.event, id: listener.id, payload: item.payload ?? null }));
       } catch (error) {
-        console.error(`[events] ${item.event} の配送に失敗しました (${listener.owner})`, error);
+        console.error(`[events] Failed to deliver ${item.event} (${listener.owner})`, error);
       }
     }
   }

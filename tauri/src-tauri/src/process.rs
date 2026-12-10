@@ -192,7 +192,7 @@ impl Processes {
 
     fn spawn_graphic(&mut self, api_base_url: &str) -> Result<(), String> {
         let Some(exe) = self.launch.graphic.clone() else { return Ok(()) };
-        log::info!("[process] グラフィックを起動します: {}", exe.display());
+        log::info!("[process] Launching graphics: {}", exe.display());
         let mut command = Command::new(&exe);
         command.args(["--api-base-url", &format!("{}/api/v1", api_base_url.trim_end_matches('/'))]);
         #[cfg(not(target_os = "windows"))]
@@ -203,7 +203,7 @@ impl Processes {
             .stdout(Stdio::null())
             .stderr(Stdio::null())
             .spawn()
-            .map_err(|e| format!("グラフィックを起動できません: {e}"))?;
+            .map_err(|e| format!("Failed to launch graphics: {e}"))?;
         // Graphics holds no state, so it can be terminated along with Tauri if Tauri is forcibly stopped. Outside
         // Windows there is no Job Object; Unity quits by itself when its IPC socket to Tauri closes.
         #[cfg(target_os = "windows")]
@@ -222,7 +222,7 @@ impl Processes {
 /// Clear `GENESIS_APP_ID` before applying store-supplied values so launches without store integration
 /// do not inherit it from the parent environment and reuse the offline authentication cache.
 fn spawn_core(exe: &Path, port: u16, env: &[(&'static str, OsString)]) -> std::io::Result<Child> {
-    log::info!("[process] コアを起動します: {} (port {port})", exe.display());
+    log::info!("[process] Launching core: {} (port {port})", exe.display());
     let mut command = Command::new(exe);
     command
         .arg("--attached")
@@ -253,7 +253,7 @@ pub fn start_children(app: &AppHandle, state: &SharedState) -> bool {
         match spawn_core(&exe, port, &env) {
             Ok(child) => state.lock().processes.core = Some(child),
             Err(error) => {
-                log::error!("[process] コアを起動できません: {error}");
+                log::error!("[process] Failed to launch core: {error}");
                 request_app_exit(app, state);
                 return false;
             }
@@ -277,7 +277,7 @@ fn wait_core_ready(state: &SharedState) -> bool {
     let deadline = Instant::now() + CORE_READY_TIMEOUT;
     loop {
         if tauri::async_runtime::block_on(crate::version::core_info(state)).is_ok() {
-            log::info!("[process] コアの準備ができました");
+            log::info!("[process] Core is ready");
             return true;
         }
         let exited = {
@@ -285,11 +285,11 @@ fn wait_core_ready(state: &SharedState) -> bool {
             guard.processes.core.as_mut().map_or(true, |child| !matches!(child.try_wait(), Ok(None)))
         };
         if exited {
-            log::error!("[process] コアが準備の前に終了しました");
+            log::error!("[process] Core exited before becoming ready");
             return false;
         }
         if Instant::now() >= deadline {
-            log::error!("[process] コアが {} 秒以内に応答しませんでした", CORE_READY_TIMEOUT.as_secs());
+            log::error!("[process] Core did not respond within {} seconds", CORE_READY_TIMEOUT.as_secs());
             return false;
         }
         std::thread::sleep(Duration::from_millis(200));
@@ -319,11 +319,11 @@ pub fn watch_children(app: &AppHandle, state: &SharedState) {
         match event {
             None => {}
             Some(ChildEvent::CoreExited(status)) => {
-                log::error!("[process] コアが終了しました ({status})。アプリを終了します");
+                log::error!("[process] Core exited ({status}); exiting app");
                 request_app_exit(app, state);
             }
             Some(ChildEvent::GraphicExited(status)) if status.success() => {
-                log::info!("[process] グラフィックが終了しました。アプリを終了します");
+                log::info!("[process] Graphics exited; exiting app");
                 request_app_exit(app, state);
             }
             Some(ChildEvent::GraphicExited(status)) => {
@@ -332,14 +332,14 @@ pub fn watch_children(app: &AppHandle, state: &SharedState) {
                     let api_base_url = guard.api_base_url.clone();
                     let processes = &mut guard.processes;
                     if is_crash_loop(&mut processes.graphic_crashes, Instant::now()) {
-                        Err(format!("グラフィックが {} 秒以内に2回異常終了しました ({status})", GRAPHIC_CRASH_WINDOW.as_secs()))
+                        Err(format!("Graphics exited abnormally twice within {} seconds ({status})", GRAPHIC_CRASH_WINDOW.as_secs()))
                     } else {
-                        log::warn!("[process] グラフィックが異常終了しました ({status})。再起動します");
+                        log::warn!("[process] Graphics exited abnormally ({status}); restarting");
                         processes.spawn_graphic(&api_base_url)
                     }
                 };
                 if let Err(error) = respawned {
-                    log::error!("[process] {error}。アプリを終了します");
+                    log::error!("[process] {error}; exiting app");
                     request_app_exit(app, state);
                 }
             }
@@ -466,7 +466,7 @@ mod job {
         pub fn assign(&self, child: &std::process::Child) {
             use std::os::windows::io::AsRawHandle;
             if unsafe { AssignProcessToJobObject(self.0, child.as_raw_handle() as HANDLE) } == 0 {
-                log::warn!("[process] グラフィックを Job Object に入れられませんでした");
+                log::warn!("[process] Failed to assign graphics to Job Object");
             }
         }
     }

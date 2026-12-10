@@ -46,12 +46,12 @@ export async function startGraphic(canvas: HTMLCanvasElement): Promise<void> {
   try {
     const response = await fetch(`${GRAPHIC_BUILD_URL}build.json`, { cache: "no-store" });
     if (!response.ok) {
-      console.warn(`[graphic] Unity の Web ビルドがありません(${GRAPHIC_BUILD_URL}build.json)。描画なしで続けます`);
+      console.warn(`[graphic] Unity web build not found (${GRAPHIC_BUILD_URL}build.json); continuing without graphics`);
       return;
     }
     const manifest = (await response.json()) as GraphicBuildManifest;
     await loadScript(GRAPHIC_BUILD_URL + manifest.loader);
-    if (!window.createUnityInstance) throw new Error("createUnityInstance が見つかりません");
+    if (!window.createUnityInstance) throw new Error("createUnityInstance not found");
     unityInstance = await window.createUnityInstance(canvas, {
       arguments: ["--api-base-url", `${state.apiBaseUrl}/api/v1`],
       dataUrl: GRAPHIC_BUILD_URL + manifest.data,
@@ -64,7 +64,7 @@ export async function startGraphic(canvas: HTMLCanvasElement): Promise<void> {
       showBanner: (message: string, type: string) => (type === "error" ? console.error : console.warn)(`[graphic] ${message}`),
     });
   } catch (error) {
-    console.error("[graphic] Unity を起動できません", error);
+    console.error("[graphic] Failed to start Unity", error);
   } finally {
     if (!unityInstance) startWithoutOpening();
     resolveGraphicLoaded();
@@ -76,7 +76,7 @@ function loadScript(src: string): Promise<void> {
     const script = document.createElement("script");
     script.src = src;
     script.onload = () => resolve();
-    script.onerror = () => reject(new Error(`${src} を読み込めません`));
+    script.onerror = () => reject(new Error(`Failed to load ${src}`));
     document.body.appendChild(script);
   });
 }

@@ -36,10 +36,10 @@ fn user_data_base(app: &tauri::AppHandle) -> Result<PathBuf, String> {
     let dir = app
         .path()
         .app_local_data_dir()
-        .map_err(|e| format!("ローカルデータディレクトリを解決できません: {e}"))?;
+        .map_err(|e| format!("Failed to resolve local data directory: {e}"))?;
     dir.parent()
         .map(|base| base.to_path_buf())
-        .ok_or_else(|| "ローカルデータディレクトリの親を解決できません".to_string())
+        .ok_or_else(|| "Failed to resolve parent of local data directory".to_string())
 }
 
 /// <User folder>. None if `init_user_data_dir` could not resolve it.

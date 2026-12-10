@@ -1834,7 +1834,7 @@ pub fn open_tips_window(app: &AppHandle, state: &SharedState) -> Result<(), Stri
     .resizable(false);
 
     let window = build_placed(builder, centered_on_monitor(monitors.get(monitor_index), width, height), true)?;
-    log::info!("[tips] ウィンドウ作成成功: label={}", window.label());
+    log::info!("[tips] Window created: label={}", window.label());
     Ok(())
 }
 

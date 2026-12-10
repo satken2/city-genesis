@@ -4,9 +4,9 @@
  * OS のダイアログが開けなかったときと同じく失敗を返す。
  */
 export async function open(_options?: unknown): Promise<never> {
-  throw new Error("ファイルダイアログはブラウザ版では使えません");
+  throw new Error("File dialog is not supported in the web build");
 }
 
 export async function save(_options?: unknown): Promise<never> {
-  throw new Error("ファイルダイアログはブラウザ版では使えません");
+  throw new Error("File dialog is not supported in the web build");
 }

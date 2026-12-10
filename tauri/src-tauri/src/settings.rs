@@ -158,14 +158,14 @@ pub fn load_settings(app: &AppHandle) -> AppSettings {
                     match serde_json::from_str::<AppSettings>(&data) {
                         Ok(settings) => return settings,
                         Err(err) => {
-                            eprintln!("設定ファイルのパースに失敗しました: {}", err);
+                            eprintln!("Failed to parse settings file: {}", err);
                         }
                     }
                 }
             }
         }
         Err(err) => {
-            eprintln!("設定ファイルパスの取得に失敗しました: {}", err);
+            eprintln!("Failed to resolve settings file path: {}", err);
         }
     }
     AppSettings::default()

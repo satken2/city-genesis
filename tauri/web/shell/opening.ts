@@ -61,7 +61,7 @@ export function openingShown(stage: unknown): void {
     const settings = loadSettings();
     if (!settings.first_launch_presented) {
       try { saveSettings({ ...settings, first_launch_presented: true }); }
-      catch (error) { console.error("初回案内を保存できません", error); }
+      catch (error) { console.error("Failed to save first-launch notice state", error); }
     }
   }
   presentStage(stage);

@@ -36,7 +36,7 @@ pub fn init() -> Vec<(&'static str, OsString)> {
     let client = match Client::init() {
         Ok(client) => client,
         Err(error) => {
-            log::warn!("[steam] Steam を初期化できません。Steam 連携なしで続行します: {error}");
+            log::warn!("[steam] Failed to initialize Steam; continuing without Steam integration: {error}");
             return Vec::new();
         }
     };
@@ -122,7 +122,7 @@ pub fn start_verification(api_base_url: String) {
 fn verify(client: &Client, base: &str) {
     let http = reqwest::blocking::Client::builder().timeout(Duration::from_secs(30)).build().unwrap_or_default();
     if !wait_for_core(&http, base) {
-        log::warn!("[steam] コアに接続できないため、チケットの検証を中止します");
+        log::warn!("[steam] Could not connect to core; aborting ticket verification");
         return;
     }
 
@@ -141,7 +141,7 @@ fn verify(client: &Client, base: &str) {
                 let body = serde_json::json!({ "app_id": app_id, "ticket": to_hex(&bytes) });
                 http.post(format!("{base}/api/v1/system/verify")).json(&body).send().map_err(|e| e.to_string())
             }
-            None => Err("チケットを取得できません".to_string()),
+            None => Err("Failed to obtain ticket".to_string()),
         };
         user.cancel_authentication_ticket(ticket);
         match result {
@@ -150,21 +150,21 @@ fn verify(client: &Client, base: &str) {
                 // Drain the response body before dropping so Windows/asyncio does not log ConnectionResetError (WinError 10054).
                 let _ = response.bytes();
                 if status.is_success() {
-                    log::info!("[steam] チケットを検証しました");
+                    log::info!("[steam] Ticket verified");
                     return;
                 }
                 if matches!(status.as_u16(), 401 | 403) {
-                    log::warn!("[steam] チケットが拒否されました。未認証のまま続行します");
+                    log::warn!("[steam] Ticket rejected; continuing unverified");
                     return;
                 }
-                log::warn!("[steam] 検証に失敗しました (HTTP {status}) ({attempt}/{MAX_ATTEMPTS})");
+                log::warn!("[steam] Verification failed (HTTP {status}) ({attempt}/{MAX_ATTEMPTS})");
             }
-            Err(error) => log::warn!("[steam] 検証に失敗しました: {error} ({attempt}/{MAX_ATTEMPTS})"),
+            Err(error) => log::warn!("[steam] Verification failed: {error} ({attempt}/{MAX_ATTEMPTS})"),
         }
         std::thread::sleep(backoff);
         backoff = (backoff * 2).min(BACKOFF_MAX);
     }
-    log::warn!("[steam] {MAX_ATTEMPTS} 回試しても検証できませんでした。未認証のまま続行します");
+    log::warn!("[steam] Verification failed after {MAX_ATTEMPTS} attempts; continuing unverified");
 }
 
 /// Wait for the core to respond. Return false on timeout.
@@ -204,7 +204,7 @@ fn receive_ticket(receiver: &Receiver<TicketForWebApiResponse>, ticket: AuthTick
                 Some(response.ticket[..length].to_vec())
             }
             Err(error) => {
-                log::warn!("[steam] チケットを取得できません: {error}");
+                log::warn!("[steam] Failed to obtain ticket: {error}");
                 None
             }
         };
@@ -245,7 +245,7 @@ fn send_profile_achievements(client: &Client, http: &reqwest::blocking::Client, 
             .map(|items| items.iter().filter_map(|item| item.as_str().map(str::to_string)).collect())
             .unwrap_or_default(),
         Err(error) => {
-            log::warn!("[steam] プロフィールを取得できないため、実績を送れません: {error}");
+            log::warn!("[steam] Failed to fetch profile; skipping achievement sync: {error}");
             return;
         }
     };
@@ -259,13 +259,13 @@ fn send_profile_achievements(client: &Client, http: &reqwest::blocking::Client, 
         // Fails for API names not registered in Steamworks, or before Steam has delivered the user's stats.
         match achievement.set() {
             Ok(()) => unlocked += 1,
-            Err(()) => log::warn!("[steam] 実績 {name} を解除できません"),
+            Err(()) => log::warn!("[steam] Failed to unlock achievement {name}"),
         }
     }
     if unlocked > 0 {
         match stats.store_stats() {
-            Ok(()) => log::info!("[steam] 実績を {unlocked} 件解除しました"),
-            Err(()) => log::warn!("[steam] 実績を Steam に保存できません"),
+            Ok(()) => log::info!("[steam] Unlocked {unlocked} achievements"),
+            Err(()) => log::warn!("[steam] Failed to store achievements to Steam"),
         }
     }
 }

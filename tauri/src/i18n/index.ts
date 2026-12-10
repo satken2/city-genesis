@@ -32,7 +32,7 @@ export async function initializeTranslations(language: SupportedLanguage): Promi
     document.documentElement.dir = textDirection(language);
   });
   i18n.on("failedLoading", (language, namespace, error) => {
-    console.error(`翻訳を読み込めません: ${language}/${namespace}`, error);
+    console.error(`Failed to load translations: ${language}/${namespace}`, error);
   });
 
   await i18n.use(initReactI18next).use(translationBackend).init({

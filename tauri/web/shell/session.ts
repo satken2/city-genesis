@@ -82,12 +82,12 @@ function observeBackend(success: boolean): boolean {
   state.backendHealth.connected = success && state.graphicContractError === null && coreInfoReady();
   if (previous !== state.backendHealth.connected) publishBackendConnection(state.backendHealth.connected);
   if (action === "Exit") {
-    console.warn("[session-poll] 通信確認が2回連続で失敗したため終了します");
+    console.warn("[session-poll] Connectivity check failed twice in a row; exiting");
     requestAppExit();
     return false;
   }
   if (action === "ReturnToMenu") {
-    console.warn("[session-poll] 通信確認が2回連続で失敗しました。開発版は再接続を待ちます");
+    console.warn("[session-poll] Connectivity check failed twice in a row; waiting for reconnection in development build");
     returnToTopmenu();
   }
   return true;
@@ -200,7 +200,7 @@ function showGameControls(): void {
   if (state.tutorialId !== null) emit("tutorial:show", state.tutorialId);
   if (introDialog !== null) {
     openWindow({ window_type: "development_notice", entity: null, params: { preferred_position: null, extra: introDialog } })
-      .catch((error) => console.error("[showGameControls] 案内ウィンドウを開けません:", error));
+      .catch((error) => console.error("[showGameControls] Failed to open notice window:", error));
   }
 }
 
@@ -267,7 +267,7 @@ export async function startSessionPolling(): Promise<void> {
       core = await coreInfo();
       break;
     } catch (error) {
-      console.warn("[startup] コアの版情報を取得できません:", error);
+      console.warn("[startup] Failed to fetch core version info:", error);
       if (!observeBackend(false)) return;
       emit("session-state", disconnectedSessionState(null));
       await sleep(POLL_INTERVAL_MS);
@@ -275,7 +275,7 @@ export async function startSessionPolling(): Promise<void> {
   }
   const versionError = checkFrontendVersion(core);
   if (versionError !== null) {
-    console.error(`[startup] ${versionError}。終了します`);
+    console.error(`[startup] ${versionError}; exiting`);
     requestAppExit();
     return;
   }
@@ -326,20 +326,20 @@ export async function startSessionPolling(): Promise<void> {
     if ((sessionChanged && !isLoading) || loadCompleted || sessionLostWhileLoading) {
       state.lastSessionId = currentSessionId;
       if (currentSessionId !== null) {
-        console.info("[session-poll] current_save_id が設定されました。ゲーム開始を検知");
+        console.info("[session-poll] current_save_id set; game start detected");
         if (!isLoading) {
           if (sessionChanged) closeAllPopupWindows();
           try {
             expectedLoadingId = beginInitialLoading(false);
           } catch (error) {
-            console.error("初期ロード画面を開けません:", error);
+            console.error("Failed to open initial loading screen:", error);
             continue;
           }
         }
         // セッションの作成の応答より先に検知しても、準備完了まではロードしない。
         if (loadCompleted || !isLoading) sendGameStartIpc();
       } else {
-        console.info("[session-poll] current_save_id がクリアされました。ゲーム終了を検知");
+        console.info("[session-poll] current_save_id cleared; game end detected");
         expectedLoadingId = returnToTopmenu();
       }
     }
@@ -361,15 +361,15 @@ async function fetchSession(base: string): Promise<Record<string, unknown> | nul
   try {
     const response = await fetchWithTimeout(`${base}/api/v1/sessions`, 10000);
     if (!response.ok) {
-      console.error(`[session-poll] GET /api/v1/sessions 失敗: status=${response.status} body=${await response.text().catch(() => "")}`);
+      console.error(`[session-poll] GET /api/v1/sessions failed: status=${response.status} body=${await response.text().catch(() => "")}`);
       return null;
     }
     const json = (await response.json()) as unknown;
     if (json !== null && typeof json === "object" && "current_save_id" in json) return json as Record<string, unknown>;
-    console.error("[session-poll] セッション応答の形式が不正です");
+    console.error("[session-poll] Invalid session response format");
     return null;
   } catch (error) {
-    console.error("[session-poll] GET /api/v1/sessions リクエスト失敗:", error);
+    console.error("[session-poll] GET /api/v1/sessions request failed:", error);
     return null;
   }
 }
@@ -431,7 +431,7 @@ export async function createSession(args: CreateSessionArgs): Promise<void> {
     ["asset_pack", args.assetPack],
   ];
   for (const [key, value] of optional) if (value !== null && value !== undefined) query.set(key, String(value));
-  await postSessionStart(`${apiBase()}/api/v1/sessions?${query}`, "セッション作成");
+  await postSessionStart(`${apiBase()}/api/v1/sessions?${query}`, "create_session");
 }
 
 /** セーブデータを読み込んでゲームを始める(`start_load_game`)。 */
@@ -445,7 +445,7 @@ export async function startLoadGame(args: { saveId: string; acceptBalanceChange?
   closeAllPopupWindows();
   beginInitialLoading(false);
   const query = new URLSearchParams({ save_id: args.saveId, accept_balance_change: String(accepted) });
-  await postSessionStart(`${apiBase()}/api/v1/sessions?${query}`, "ロード");
+  await postSessionStart(`${apiBase()}/api/v1/sessions?${query}`, "start_load_game");
 }
 
 /** End the active game session (`end_session`) and return to the top menu immediately. */
@@ -476,10 +476,10 @@ async function postSessionStart(url: string, what: string): Promise<void> {
     response = await fetchWithTimeout(url, 60000, { method: "POST" });
   } catch (error) {
     abortInitialLoading();
-    throw `${what}リクエストに失敗しました: ${String(error)}`;
+    throw `[${what}] request failed: ${String(error)}`;
   }
   if (!response.ok) {
-    console.error(`[${what}] 失敗: ${response.status}`);
+    console.error(`[${what}] failed: ${response.status}`);
     abortInitialLoading();
     await requireApiSuccess(response);
   }
@@ -488,7 +488,7 @@ async function postSessionStart(url: string, what: string): Promise<void> {
 
 /** フリーモードの新規ゲームで、パラメータ設定を終えたあとに HUD を出す(`finish_parameter_setup`)。 */
 export function finishParameterSetup(): void {
-  if (!state.awaitingParameterSetup) throw "初期設定中ではありません";
+  if (!state.awaitingParameterSetup) throw "Not awaiting parameter setup";
   state.awaitingParameterSetup = false;
   state.isLoading = false;
   closeParameterSetupWindow();
@@ -497,7 +497,7 @@ export function finishParameterSetup(): void {
 
 /** Tips の開始ボタン(`close_tips_window`)。初期ロードの描画が終わっていれば都市を見せる。 */
 export function closeTipsAndReveal(): void {
-  if (!state.isLoading || !state.graphicLoadReady) throw "初期ロードは完了していません";
+  if (!state.isLoading || !state.graphicLoadReady) throw "Initial loading is not complete";
   const needsSetup = state.needsParameterSetup;
   const loadingId = state.loadingId;
   // 作れなくても Tips から再試行できるよう、先に次のウィンドウを用意する。

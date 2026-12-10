@@ -14,7 +14,7 @@ const WEIGHTS_FILE: &str = "asset_weights.json";
 const THUMBNAIL_DIR: [&str; 2] = ["cache", "asset_thumbnails"];
 
 fn user_dir() -> Result<PathBuf, String> {
-    version::user_data_dir().ok_or_else(|| "ユーザーフォルダを解決できません".to_string())
+    version::user_data_dir().ok_or_else(|| "Failed to resolve user data directory".to_string())
 }
 
 /// Player weight overrides. Empty if the file does not exist.
@@ -22,9 +22,9 @@ fn user_dir() -> Result<PathBuf, String> {
 pub fn load_asset_weights() -> Result<Value, String> {
     let path = user_dir()?.join(WEIGHTS_FILE);
     match std::fs::read_to_string(&path) {
-        Ok(text) => serde_json::from_str(&text).map_err(|e| format!("{WEIGHTS_FILE} の形式が不正です: {e}")),
+        Ok(text) => serde_json::from_str(&text).map_err(|e| format!("Invalid {WEIGHTS_FILE} format: {e}")),
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(Value::Object(Map::new())),
-        Err(e) => Err(format!("{WEIGHTS_FILE} を読めません: {e}")),
+        Err(e) => Err(format!("Failed to read {WEIGHTS_FILE}: {e}")),
     }
 }
 
@@ -32,7 +32,7 @@ pub fn load_asset_weights() -> Result<Value, String> {
 #[tauri::command]
 pub fn save_asset_weights(weights: Value) -> Result<(), String> {
     if !is_weight_table(&weights) {
-        return Err("重みの形式が不正です".into());
+        return Err("Invalid asset weight format".into());
     }
     let dir = user_dir()?;
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
@@ -65,13 +65,13 @@ fn is_weight_table(value: &Value) -> bool {
 #[tauri::command]
 pub fn read_asset_thumbnail(file: String) -> Result<String, String> {
     if !is_thumbnail_name(&file) {
-        return Err(format!("サムネイルの名前が不正です: {file}"));
+        return Err(format!("Invalid thumbnail filename: {file}"));
     }
     let mut path = user_dir()?;
     for part in THUMBNAIL_DIR {
         path.push(part);
     }
-    let bytes = std::fs::read(path.join(&file)).map_err(|e| format!("サムネイルを読めません: {e}"))?;
+    let bytes = std::fs::read(path.join(&file)).map_err(|e| format!("Failed to read thumbnail: {e}"))?;
     Ok(base64::engine::general_purpose::STANDARD.encode(bytes))
 }
 

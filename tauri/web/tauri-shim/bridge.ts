@@ -19,7 +19,7 @@ export const currentLabel = window.frameElement?.getAttribute(WINDOW_LABEL_ATTRI
 
 function shell(): ShellApi {
   const api = (window.parent as unknown as Record<string, ShellApi | undefined>)[SHELL_GLOBAL];
-  if (!api) throw new Error("Web シェルが見つかりません");
+  if (!api) throw new Error("Web shell not found");
   return api;
 }
 

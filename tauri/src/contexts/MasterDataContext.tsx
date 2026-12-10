@@ -134,7 +134,7 @@ export function MasterDataProvider({
       });
     }).catch((error: unknown) => {
       if (!controller.signal.aborted) {
-        console.error("マスターデータの取得に失敗しました(通信の回復後に取り直します):", error);
+        console.error("Failed to fetch master data (will retry after connection recovers):", error);
       }
     });
     return () => controller.abort();

@@ -72,7 +72,7 @@ const commands: Record<string, Command> = {
   begin_epoch_presentation: (_caller, args) => {
     requireBackend();
     const id = stringArg(args, "id", "begin_epoch_presentation");
-    if (state.isLoading || state.epochPresentationId !== null) throw "エポック演出または初期ロードが進行中です";
+    if (state.isLoading || state.epochPresentationId !== null) throw "Epoch presentation or initial loading is already in progress";
     state.epochPresentationId = id;
     const connected = state.graphicConnected;
     if (connected) {
@@ -179,15 +179,15 @@ const commands: Record<string, Command> = {
       climate: args.climate,
     }),
   open_save_directory: () => {
-    throw "ブラウザ版ではセーブフォルダを開けません"; // セーブはコアの PC にあり、ブラウザからはそのフォルダを開けない
+    throw "Opening the save directory is not supported in the web build"; // セーブはコアの PC にあり、ブラウザからはそのフォルダを開けない
   },
   // ユーザーフォルダが無いので、重みは標準のまま見せ、保存とサムネイルは断る(Unity もサムネイルを書かない)。
   load_asset_weights: () => ({}),
   save_asset_weights: () => {
-    throw "ブラウザ版ではアセットの重みを保存できません";
+    throw "Saving asset weights is not supported in the web build";
   },
   read_asset_thumbnail: () => {
-    throw "ブラウザ版ではサムネイルを読めません";
+    throw "Reading asset thumbnails is not supported in the web build";
   },
   log_frontend_error: (_caller, args) => console.error(`[frontend] ${String(args.message)}`),
   log_frontend_info: (_caller, args) => console.info(`[frontend] ${String(args.message)}`),

@@ -21,9 +21,9 @@ const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{
 const copies = new Map<string, WorkingCopy>();
 
 function workingCopy(editorId: string): WorkingCopy {
-  if (!UUID_PATTERN.test(editorId)) throw `地形エディタの作業コピーのIDが不正です: ${editorId}`;
+  if (!UUID_PATTERN.test(editorId)) throw `Invalid terrain editor working copy ID: ${editorId}`;
   const copy = copies.get(editorId);
-  if (!copy) throw "meta.json の読み込みに失敗しました: 作業コピーがありません";
+  if (!copy) throw "Failed to read meta.json: working copy not found";
   return copy;
 }
 
@@ -66,19 +66,19 @@ function scenarioTerrainWorkingCopy(scenarioId: string, document: Record<string,
   const settings = document.settings as Record<string, number> | undefined;
   const locks = document.locks as Record<string, unknown> | undefined;
   if (!settings || typeof document.near_base64 !== "string" || !locks || typeof locks.heights_locked !== "boolean") {
-    throw "シナリオの地形の形式が不正です";
+    throw "Invalid scenario terrain format";
   }
   let near: Uint8Array;
   try {
     near = decodeBase64(document.near_base64);
   } catch (error) {
-    throw `標高データのデコードに失敗しました: ${String(error)}`;
+    throw `Failed to decode elevation data: ${String(error)}`;
   }
   const grid = (count: number) => (Number.isInteger(count) && count >= 2 && count <= 0xffffffff ? count : null);
   const rows = grid(settings.grid_rows);
   const cols = grid(settings.grid_cols);
-  if (rows === null || cols === null) throw `標高データの格子数が不正です(${settings.grid_cols}×${settings.grid_rows})`;
-  if (rows * cols * 2 !== near.length) throw `標高データのサイズが格子(${cols}×${rows})と一致しません(${near.length} バイト)`;
+  if (rows === null || cols === null) throw `Invalid elevation grid dimensions (${settings.grid_cols}x${settings.grid_rows})`;
+  if (rows * cols * 2 !== near.length) throw `Elevation data size (${near.length} bytes) does not match grid (${cols}x${rows})`;
   const array = (value: unknown) => (Array.isArray(value) ? value : []);
   const props = document.props !== null && typeof document.props === "object" && !Array.isArray(document.props)
     ? document.props
@@ -121,14 +121,14 @@ export async function prepareScenarioTerrainEditor(args: { scenarioId: string })
   try {
     response = await fetchWithTimeout(scenarioTerrainUrl(args.scenarioId), 120000);
   } catch (error) {
-    throw `シナリオの地形を取得できません: ${String(error)}`;
+    throw `Failed to fetch scenario terrain: ${String(error)}`;
   }
   if (!response.ok) throw await scenarioApiError(response);
   let document: Record<string, unknown>;
   try {
     document = (await response.json()) as Record<string, unknown>;
   } catch (error) {
-    throw `シナリオの地形の形式が不正です: ${String(error)}`;
+    throw `Invalid scenario terrain format: ${String(error)}`;
   }
   const { meta, near } = scenarioTerrainWorkingCopy(args.scenarioId, document);
   const editorId = crypto.randomUUID();
@@ -185,7 +185,7 @@ export async function saveScenarioTerrain(args: SaveArgs) {
   requireBackend();
   const copy = workingCopy(args.editorId);
   const scenarioId = copy.meta.scenario_id;
-  if (typeof scenarioId !== "string" || scenarioId === "") throw "作業コピーにシナリオIDがありません";
+  if (typeof scenarioId !== "string" || scenarioId === "") throw "Working copy is missing scenario_id";
   const locks = copy.meta.locks as Record<string, unknown> | null;
   const heightsLocked = typeof locks?.heights_locked === "boolean" ? locks.heights_locked : true;
   const nearBase64 = args.nearBase64 ?? null;
@@ -212,7 +212,7 @@ export async function saveScenarioTerrain(args: SaveArgs) {
       body: JSON.stringify(body),
     });
   } catch (error) {
-    throw `シナリオへ保存できません: ${String(error)}`;
+    throw `Failed to save scenario terrain: ${String(error)}`;
   }
   if (!response.ok) throw await scenarioApiError(response);
   let result: { content_revision: number; locks: unknown; resource_ids: Record<string, string> };
@@ -224,7 +224,7 @@ export async function saveScenarioTerrain(args: SaveArgs) {
       resource_ids: (data.resource_ids ?? {}) as Record<string, string>,
     };
   } catch (error) {
-    throw `シナリオへの保存の応答の形式が不正です: ${String(error)}`;
+    throw `Invalid scenario terrain save response format: ${String(error)}`;
   }
   console.info(`[save_scenario_terrain] scenario_id=${scenarioId} editor_id=${args.editorId} content_revision=${result.content_revision}`);
   if (nearBase64 !== null) copy.near = decodeBase64(nearBase64);
