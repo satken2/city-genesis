@@ -37,7 +37,7 @@ public class MasterDataStore : MonoBehaviour
 		public float? default_height;
 		public bool? resizable;
 		public bool? shared_building;
-		// Slum. The city can neither acquire nor remove it, so path interference shows it as blocking (OccupancyVolumeUtil).
+		// Slum. The city cannot acquire it and can only explode it, so path interference shows it as blocking (OccupancyVolumeUtil).
 		public bool? slum;
 		// 敷地の地形をそのまま使う建物。着工しても区画を整地しない(SiteGrading)。
 		public bool? keep_terrain;

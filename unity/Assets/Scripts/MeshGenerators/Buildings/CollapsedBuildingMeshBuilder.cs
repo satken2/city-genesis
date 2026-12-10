@@ -54,6 +54,7 @@ public class CollapsedBuildingMeshBuilder : IBuildingMeshGenerator
 
     public BuildingMeshResult Generate(BuildingSummary buildingData, bool isDynamic = false)
     {
+        if (LeavesNoDebris(buildingData)) return EmptyResult(buildingData);
         if (!TryResolveSite(buildingData, out Vector2[] source, out Vector3 centerPointWorld)) return EmptyResult(buildingData);
 
         float floorHeight = BuildingMeshUtils.GetFloorHeight(buildingData);
@@ -78,6 +79,7 @@ public class CollapsedBuildingMeshBuilder : IBuildingMeshGenerator
     /// </summary>
     public static BuildingMeshResult GenerateFar(BuildingSummary buildingData)
     {
+        if (LeavesNoDebris(buildingData)) return EmptyResult(buildingData);
         if (!TryResolveSite(buildingData, out Vector2[] source, out Vector3 centerPointWorld)) return EmptyResult(buildingData);
 
         float buildingHeight = Mathf.Max(1, buildingData.floors ?? 1) * BuildingMeshUtils.GetFloorHeight(buildingData);
@@ -108,6 +110,10 @@ public class CollapsedBuildingMeshBuilder : IBuildingMeshGenerator
         Debug.LogWarning($"CollapsedBuildingMeshBuilder: polygon も parcel も不正なため空メッシュを返します (agent_id={buildingData.agent_id})。");
         return false;
     }
+
+    /// <summary>A collapsed slum leaves no debris: it disappears with its parcel at the next epoch, so its site shows as bare land meanwhile.</summary>
+    private static bool LeavesNoDebris(BuildingSummary buildingData) =>
+        buildingData != null && MasterDataStore.Instance?.GetAgentMaster(buildingData.variant)?.slum == true;
 
     private static BuildingMeshResult EmptyResult(BuildingSummary buildingData) =>
         buildingData == null ? null : new BuildingMeshResult(new Mesh(), null);

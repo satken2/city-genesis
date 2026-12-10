@@ -20,4 +20,4 @@ Households and facilities without premises temporarily occupy a virtual building
 
 When households remain unable to secure formal housing, a slum appears on vacant land that has no parcels or paths. A slum is one building paired with the single parcel it occupies. The shapes of its parcel and building footprint change from epoch to epoch as residents come and go, and the slum disappears together with its parcel when no residents remain.
 
-The city can neither clear nor purchase a slum, and cannot run buildings or paths through it.
+The city can neither clear nor purchase a slum, and cannot run buildings or paths through it. The city can remove a slum only by exploding it. An exploded slum leaves no rubble and disappears together with its parcel in the next epoch.

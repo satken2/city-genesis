@@ -67,7 +67,7 @@
       "abandon": "Porzuć",
       "cancelAbandon": "Anuluj porzucenie",
       "explode": "Wysadź",
-      "explodeConfirm": "Wyburzyć ten budynek przymusowo?\nBudynek natychmiast się zawali, a nastroje społeczne znacznie się pogorszą. Jeśli nie jest to pilne, najpierw wykup budynek, a potem go wyburz.",
+      "explodeConfirm": "Wyburzyć ten budynek przymusowo?\nBudynek natychmiast się zawali, a nastroje społeczne znacznie się pogorszą.",
       "explodeTitle": "Wysadzenie budynku",
       "explodeConfirmAction": "Wysadź"
     },

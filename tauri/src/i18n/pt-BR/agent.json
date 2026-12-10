@@ -67,7 +67,7 @@
       "abandon": "Abandonar",
       "cancelAbandon": "Cancelar abandono",
       "explode": "Explodir",
-      "explodeConfirm": "Demolir este edifício à força?\nO edifício desaba na hora e o sentimento dos cidadãos vai piorar muito. Se não for urgente, adquira o edifício primeiro e depois faça a demolição.",
+      "explodeConfirm": "Demolir este edifício à força?\nO edifício desaba na hora e o sentimento dos cidadãos vai piorar muito.",
       "explodeTitle": "Explodir edifício",
       "explodeConfirmAction": "Explodir"
     },

@@ -67,7 +67,7 @@
       "abandon": "Aufgeben",
       "cancelAbandon": "Aufgeben zurücknehmen",
       "explode": "Sprengen",
-      "explodeConfirm": "Möchten Sie dieses Gebäude zwangsweise abreißen?\nDas Gebäude stürzt sofort ein, und die Stimmung der Bürger verschlechtert sich stark. Wenn es nicht eilt, erwerben Sie das Gebäude zuerst und reißen Sie es anschließend ab.",
+      "explodeConfirm": "Möchten Sie dieses Gebäude zwangsweise abreißen?\nDas Gebäude stürzt sofort ein, und die Stimmung der Bürger verschlechtert sich stark.",
       "explodeTitle": "Gebäude sprengen",
       "explodeConfirmAction": "Sprengen"
     },

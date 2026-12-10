@@ -88,8 +88,7 @@ export function AgentOperationPanel({
     };
   }, []);
 
-  // The city cannot clear, purchase, or otherwise operate on a slum; it only shrinks as residents move to regular housing.
-  if (NO_OPERATION_TYPES.has(agent.type) || masterData?.agents[agent.variant]?.slum) {
+  if (NO_OPERATION_TYPES.has(agent.type)) {
     return null;
   }
 
@@ -173,7 +172,8 @@ export function AgentOperationPanel({
   }
 
   // Explode a private building while disguising it as an accident. The dedicated endpoint (/explode)
-  // immediately changes it to STATUS_COLLAPSED without waiting for an epoch, leaving a ruin.
+  // immediately changes it to STATUS_COLLAPSED without waiting for an epoch, leaving a ruin
+  // (a slum leaves no ruin and disappears with its parcel next epoch).
   // Residents and employees inside are confirmed as accident deaths next epoch, reducing the city score.
   // This is irreversible and accidental use has a high cost, so always request confirmation first.
   async function handleExplode() {
@@ -252,7 +252,11 @@ export function AgentOperationPanel({
     );
   }
 
+  // The city cannot purchase or clear a slum; exploding it is the only operation.
+  const isSlum = masterData?.agents[agent.variant]?.slum === true;
+
   const canPurchase =
+    !isSlum &&
     !agent.public_facility &&
     !agent.under_acquisition &&
     agent.type !== TYPE_HOUSEHOLD &&

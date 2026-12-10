@@ -525,7 +525,7 @@ export type AgentMasterEntry = {
   model_type?: number;
   // Variant placeable only in scenario authoring mode. Hide from normal-play construction panels.
   template_only?: boolean;
-  // Slum. Only the simulation places, grows, and shrinks it; the city can neither build nor operate on it,
+  // Slum. Only the simulation places, grows, and shrinks it; the city cannot build it and can only explode it,
   // so it never appears in construction panels (including scenario mode).
   slum?: boolean;
   // Compatible parcel type (PARCEL_* in constants.ts). Build only on parcels with exactly matching

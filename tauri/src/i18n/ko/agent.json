@@ -67,7 +67,7 @@
       "abandon": "포기",
       "cancelAbandon": "포기 취소",
       "explode": "폭파",
-      "explodeConfirm": "이 건물을 강제로 철거할까요?\n건물은 즉시 붕괴하고 시민 감정이 크게 나빠집니다. 급하지 않다면 건물을 매수한 뒤 철거 작업을 진행하세요.",
+      "explodeConfirm": "이 건물을 강제로 철거할까요?\n건물은 즉시 붕괴하고 시민 감정이 크게 나빠집니다.",
       "explodeTitle": "건물 폭파",
       "explodeConfirmAction": "폭파하기"
     },

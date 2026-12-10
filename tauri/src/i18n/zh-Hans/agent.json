@@ -67,7 +67,7 @@
       "abandon": "放弃",
       "cancelAbandon": "取消放弃",
       "explode": "爆破",
-      "explodeConfirm": "要强制拆除这栋建筑吗？\n建筑会立刻倒塌，市民情绪将大幅恶化。如果不急，请先收购该建筑后再进行拆除操作。",
+      "explodeConfirm": "要强制拆除这栋建筑吗？\n建筑会立刻倒塌，市民情绪将大幅恶化。",
       "explodeTitle": "爆破建筑",
       "explodeConfirmAction": "爆破"
     },

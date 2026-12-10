@@ -67,7 +67,7 @@
       "abandon": "Abandonar",
       "cancelAbandon": "Cancelar abandono",
       "explode": "Dinamitar",
-      "explodeConfirm": "¿Demoler este edificio por la fuerza?\nEl edificio se derrumba de inmediato y el ánimo ciudadano se deteriorará mucho. Si no es urgente, compra primero el edificio y luego demuélelo.",
+      "explodeConfirm": "¿Demoler este edificio por la fuerza?\nEl edificio se derrumba de inmediato y el ánimo ciudadano se deteriorará mucho.",
       "explodeTitle": "Dinamitar edificio",
       "explodeConfirmAction": "Dinamitar"
     },

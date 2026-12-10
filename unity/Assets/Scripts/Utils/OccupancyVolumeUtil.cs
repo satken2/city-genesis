@@ -12,7 +12,7 @@ public static class OccupancyVolumeUtil
     /// <summary>
     /// Collect interfering-building occupancy boxes, colored by demolition handling.
     /// Buildings excluded from automatic acquisition block construction (red): public facilities stand on city-owned land and wait for
-    /// player demolition, and slums (master slum) cannot be removed. The city demolishes other private buildings when automatic land acquisition succeeds (orange).
+    /// player demolition, and slums (master slum) are removed only by explosion. The city demolishes other private buildings when automatic land acquisition succeeds (orange).
     /// </summary>
     public sealed class BuildingVolumes
     {

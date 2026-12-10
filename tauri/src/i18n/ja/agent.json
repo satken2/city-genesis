@@ -67,7 +67,7 @@
       "abandon": "放棄",
       "cancelAbandon": "放棄を解除",
       "explode": "爆破",
-      "explodeConfirm": "この建物を強制的に取り壊しますか？\n建物は即座に倒壊し、市民感情は大きく悪化します。急ぎではない場合は、建物を買収してから取り壊し操作を行ってください。",
+      "explodeConfirm": "この建物を強制的に取り壊しますか？\n建物は即座に倒壊し、市民感情は大きく悪化します。",
       "explodeTitle": "建物の爆破",
       "explodeConfirmAction": "爆破する"
     },

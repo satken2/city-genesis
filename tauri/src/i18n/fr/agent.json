@@ -67,7 +67,7 @@
       "abandon": "Abandonner",
       "cancelAbandon": "Annuler l'abandon",
       "explode": "Dynamiter",
-      "explodeConfirm": "Démolir ce bâtiment de force ?\nLe bâtiment s'effondre immédiatement et le moral des habitants en souffrira beaucoup. Si ce n'est pas urgent, acquérez d'abord le bâtiment puis démolissez-le.",
+      "explodeConfirm": "Démolir ce bâtiment de force ?\nLe bâtiment s'effondre immédiatement et le moral des habitants en souffrira beaucoup.",
       "explodeTitle": "Dynamiter le bâtiment",
       "explodeConfirmAction": "Dynamiter"
     },

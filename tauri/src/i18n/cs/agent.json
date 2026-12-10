@@ -67,7 +67,7 @@
       "abandon": "Opustit",
       "cancelAbandon": "Zrušit opuštění",
       "explode": "Odpálit",
-      "explodeConfirm": "Zbourat tuto budovu nuceně?\nBudova se okamžitě zřítí a nálada obyvatel se výrazně zhorší. Pokud to nespěchá, nejprve budovu vykupte a poté proveďte zbourání.",
+      "explodeConfirm": "Zbourat tuto budovu nuceně?\nBudova se okamžitě zřítí a nálada obyvatel se výrazně zhorší.",
       "explodeTitle": "Odpálení budovy",
       "explodeConfirmAction": "Odpálit"
     },

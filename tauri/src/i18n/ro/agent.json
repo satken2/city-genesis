@@ -67,7 +67,7 @@
       "abandon": "Abandonează",
       "cancelAbandon": "Anulează abandonarea",
       "explode": "Aruncă în aer",
-      "explodeConfirm": "Dărâmi această clădire cu forța?\nClădirea se prăbușește imediat, iar opinia publică va avea mult de suferit. Dacă nu este urgent, cumpără mai întâi clădirea și apoi dărâm-o.",
+      "explodeConfirm": "Dărâmi această clădire cu forța?\nClădirea se prăbușește imediat, iar opinia publică va avea mult de suferit.",
       "explodeTitle": "Aruncarea în aer a clădirii",
       "explodeConfirmAction": "Aruncă în aer"
     },

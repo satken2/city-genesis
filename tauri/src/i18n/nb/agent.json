@@ -67,7 +67,7 @@
       "abandon": "Gi opp",
       "cancelAbandon": "Gjenoppta vedlikehold",
       "explode": "Spreng",
-      "explodeConfirm": "Vil du tvangsrive denne bygningen?\nBygningen styrter sammen med en gang, og stemningen blant innbyggerne blir kraftig forverret. Hvis det ikke haster, bør du først kjøpe bygningen og deretter rive den.",
+      "explodeConfirm": "Vil du tvangsrive denne bygningen?\nBygningen styrter sammen med en gang, og stemningen blant innbyggerne blir kraftig forverret.",
       "explodeTitle": "Spreng bygning",
       "explodeConfirmAction": "Spreng"
     },
