@@ -168,7 +168,7 @@ namespace GeneratedModels
         public float attraction;
         /// <summary>Abandonment flag for public buildings (0 or 1). Abandoned buildings are excluded from automatic repairs.</summary>
         public bool? abandoned;
-        /// <summary>Whether land acquisition negotiations are in progress for the parcel the building occupies. Computed on the server. The type may vary.</summary>
+        /// <summary>Whether the city is negotiating to acquire the agent (a player purchase) or the parcel it occupies (land acquisition). Computed on the server. The type may vary.</summary>
         public object under_acquisition;
         /// <summary>Whether the agent is a public facility (0 = private, 1 = public).</summary>
         public bool public_facility;

@@ -17,18 +17,30 @@
 
 /*
  * Icon frame when iconLabel is supplied. The frame surrounds the icon; extra bottom padding
- * holds a black label (such as Public facility). Yellow by default;
- * iconFrameColor overrides it per use case.
+ * holds a black label (such as Public facility).
  */
 .info-header-icon-frame {
+  --icon-frame-color: #facc15;
   display: flex;
   flex-direction: column;
   align-items: center;
   flex-shrink: 0;
-  background: #facc15;
+  background: var(--icon-frame-color);
   border-radius: var(--ui-radius);
   box-shadow: var(--ui-key-edge);
   padding: 3px 3px 4px;
+}
+
+/* The dotted frame is an outline only. Its label sits on the window background, so it uses the text color. */
+.info-header-icon-frame--dotted {
+  background: none;
+  box-shadow: none;
+  border: 2px dotted var(--icon-frame-color);
+  padding: 1px 1px 2px;
+}
+
+.info-header-icon-frame--dotted .info-header-icon-frame-label {
+  color: var(--ui-text);
 }
 
 .info-header-icon-frame .info-header-icon {

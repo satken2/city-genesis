@@ -82,9 +82,6 @@ import okSound from "../../assets/sounds/ok.mp3";
 import rocketIcon from "../../assets/images/ui/rocket.png";
 import { useHintbarText } from "../../utils/hintbar";
 
-/** Icon outline during acquisition negotiations. Orange distinguishes it from public facility yellow. */
-const ACQUISITION_FRAME_COLOR = "#f97316";
-
 /**
  * Relocation button icon (arrows in four directions). Drawn as our own SVG rather than an external
  * asset to avoid adding asset credits. Its currentColor fill follows the button text color.
@@ -394,7 +391,10 @@ export function AgentDetailPanel({
 
   const isPreConstruction = agentData.status === STATUS_SCHEDULED_CONSTRUCTION || agentData.status === STATUS_PENDING;
 
-  /** Whether the city government is negotiating to acquire the agent's parcel for road construction or similar work. */
+  /**
+   * Whether the city is negotiating to acquire the agent (a player purchase) or its parcel (land acquisition).
+   * Either way the agent becomes a public facility once agreed, so the icon gets the public facility frame, dotted.
+   */
   const underAcquisition = agentData.under_acquisition === true;
 
   const parcelId = agentData.parcel_id ?? 0; // Values of 0 or less have no parcel.
@@ -541,7 +541,7 @@ export function AgentDetailPanel({
               ? t("agent.publicFacility")
               : undefined
         }
-        iconFrameColor={underAcquisition ? ACQUISITION_FRAME_COLOR : undefined}
+        iconFrameDotted={underAcquisition}
         onNameSave={agentData.public_facility ? handleNameSave : undefined}
         onFocusCamera={parcelId > 0 ? () => void focusCamera(parcelId).catch(console.error) : undefined}
       />

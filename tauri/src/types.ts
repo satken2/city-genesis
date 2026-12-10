@@ -89,7 +89,7 @@ export type AgentData = {
   front_path_id?: number;
   /** Effective distance in meters from the agent's parcel edge to the edge of its frontage street. */
   front_path_distance?: number;
-  /** Whether the containing parcel is under land acquisition negotiation (backend-resolved parcel under_acquisition). */
+  /** Whether the city is negotiating to acquire the agent (a player purchase) or its parcel (land acquisition). */
   under_acquisition?: boolean;
   attraction?: number;
   durability?: number;

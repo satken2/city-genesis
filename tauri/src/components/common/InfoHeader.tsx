@@ -7,8 +7,8 @@
  * CONSTRUCTING status shows a progress bar from constructionProgress (0-100).
  * Other statuses show the shared status display (App.css .ui-status) in the STATUS_STYLE_MAP colors.
  *
- * iconLabel adds a rounded frame around the icon and a black label below it (e.g. public facility).
- * The frame is yellow by default; iconFrameColor customizes its color by use case.
+ * iconLabel adds a yellow rounded frame around the icon and a label below it (e.g. public facility).
+ * iconFrameDotted draws the frame as a dotted outline instead (e.g. under acquisition).
  *
  * onNameSave turns the name into a toggle-editable label (EditableLabel). Only player-managed
  * targets (public facilities, paths, districts) may be renamed, so callers decide eligibility
@@ -42,8 +42,8 @@ type InfoHeaderProps = {
   showStatus?: boolean;
   /** Label inside the icon frame (e.g. Public facility). Omit for normal icon display. */
   iconLabel?: string;
-  /** Frame color (CSS color), yellow if omitted. */
-  iconFrameColor?: string;
+  /** Draw the icon frame as a dotted outline. */
+  iconFrameDotted?: boolean;
   /** Name save handler. Supplying it makes the name editable. Throw on failure. */
   onNameSave?: (next: string) => Promise<void> | void;
   /** Initial name edit value. Supply the raw name when name falls back to an ID display. */
@@ -61,7 +61,7 @@ export function InfoHeader({
   constructionProgress,
   showStatus = true,
   iconLabel,
-  iconFrameColor,
+  iconFrameDotted = false,
   onNameSave,
   nameValue,
   onFocusCamera,
@@ -83,8 +83,11 @@ export function InfoHeader({
       {iconLabel ? (
         // For labeled icons, add a rounded frame and display the label in its bottom padding.
         <div
-          className="info-header-icon-frame"
-          style={iconFrameColor ? { backgroundColor: iconFrameColor } : undefined}
+          className={
+            iconFrameDotted
+              ? "info-header-icon-frame info-header-icon-frame--dotted"
+              : "info-header-icon-frame"
+          }
         >
           <img className="info-header-icon" src={iconSrc} alt={name} />
           <span className="info-header-icon-frame-label">{iconLabel}</span>

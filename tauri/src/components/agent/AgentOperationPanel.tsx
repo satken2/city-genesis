@@ -254,6 +254,7 @@ export function AgentOperationPanel({
 
   const canPurchase =
     !agent.public_facility &&
+    !agent.under_acquisition &&
     agent.type !== TYPE_HOUSEHOLD &&
     agent.type !== TYPE_TRADE;
 
