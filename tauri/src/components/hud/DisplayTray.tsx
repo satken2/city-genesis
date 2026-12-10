@@ -32,6 +32,7 @@ import {
 import { sendViewQueryState } from "../../utils/ipc";
 import { useDisplayOptions } from "../display/useDisplayOptions";
 import { openRegisteredWindow } from "./hudCommon";
+import { useHudGuideTarget } from "./useHudGuide";
 import { useHudSession } from "./useHudSession";
 import { isFacilityMissing, TRADE_GAUGE, usePublicServiceGauges } from "./usePublicServiceGauges";
 import buildingIcon from "../../assets/images/menu/display-building.svg";
@@ -199,6 +200,7 @@ function MissingFacilityCard({
 export function DisplayTray() {
   const { t } = useTranslation();
   const { visible, apiBaseUrl, playMode, cityHallPlaced, epochExecuting } = useHudSession();
+  useHudGuideTarget(visible);
   const { selections, selectMode, toggleFlag } = useDisplayOptions();
   const stackRef = useRef<HTMLDivElement | null>(null);
 
@@ -282,7 +284,7 @@ export function DisplayTray() {
       {playMode === PLAY_MODE_NORMAL && (
         <MissingFacilityCard apiBaseUrl={apiBaseUrl} epochExecuting={epochExecuting} cityHallPlaced={cityHallPlaced} />
       )}
-      <div className="hud-panel display-tray">
+      <div className="hud-panel display-tray" data-guide="hud.displayTray">
         {TRAY_ITEMS.map((item) => {
           const on = isOn(item);
           return (

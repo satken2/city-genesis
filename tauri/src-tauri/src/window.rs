@@ -113,7 +113,11 @@ mod panel {
         let handle = app.clone();
         let _ = app.run_on_main_thread(move || {
             let mut labels: Vec<String> = handle.webview_windows().keys().cloned().collect();
-            labels.sort_by_key(|label| !super::HUD_WINDOW_LABELS.contains(&label.as_str()));
+            labels.sort_by_key(|label| match label.as_str() {
+                l if super::HUD_WINDOW_LABELS.contains(&l) => 0u8,
+                crate::hud_guide::LABEL => 2u8,
+                _ => 1u8,
+            });
             for label in labels {
                 if let Ok(panel) = handle.get_webview_panel(&label) {
                     if panel.is_visible() {
@@ -623,7 +627,17 @@ pub fn reassert_topmost(app: &AppHandle) {
         }
 
         // Collected front to back; applying in reverse order preserves relative stacking.
-        for hwnd in ordered.into_iter().rev() {
+        // Keep the HUD guide overlay above every other window while it is shown.
+        let guide_hwnd = app
+            .get_webview_window(crate::hud_guide::LABEL)
+            .and_then(|win| win.hwnd().ok())
+            .map(|hwnd| hwnd.0 as isize);
+        let mut stack: Vec<isize> = ordered.into_iter().rev().collect();
+        if let Some(pos) = guide_hwnd.and_then(|g| stack.iter().position(|&h| h == g)) {
+            let guide = stack.remove(pos);
+            stack.push(guide);
+        }
+        for hwnd in stack {
             unsafe {
                 SetWindowPos(
                     hwnd as *mut core::ffi::c_void,
@@ -2135,7 +2149,7 @@ mod tests {
         )))
         .unwrap();
         let windows = capability["windows"].as_array().unwrap();
-        for label in HUD_WINDOW_LABELS {
+        for label in HUD_WINDOW_LABELS.into_iter().chain([crate::hud_guide::LABEL]) {
             assert!(
                 windows.iter().any(|w| w.as_str() == Some(label)),
                 "capabilities/default.json: HUD ウィンドウ {label} が windows に含まれていない"

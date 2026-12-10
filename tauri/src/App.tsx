@@ -390,7 +390,7 @@ function App() {
       ) : windowKind === "tutorial" ? (
         <Tutorial />
       ) : windowKind === "hud-guide" ? (
-        <HudGuide apiBaseUrl={apiBaseUrl} />
+        <HudGuide />
 
       ) : windowKind === "parameter-setup" ? (
         <ParameterSetupWindow apiBaseUrl={apiBaseUrl} />

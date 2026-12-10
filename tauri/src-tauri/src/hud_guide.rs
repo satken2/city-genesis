@@ -66,6 +66,13 @@ pub fn arm(app: &AppHandle, state: &SharedState) {
     }
 }
 
+/// Reposition the overlay onto the current HUD monitor.
+pub fn reposition(app: &AppHandle, state: &SharedState) {
+    if let Some(overlay) = app.get_webview_window(LABEL) {
+        placement(app, state).apply(&overlay);
+    }
+}
+
 /// Show the waiting guide once no startup window is open. Also called whenever a popup closes.
 pub fn start_if_due(app: &AppHandle, state: &SharedState) {
     {
@@ -86,6 +93,7 @@ pub fn start_if_due(app: &AppHandle, state: &SharedState) {
     if let Some(overlay) = app.get_webview_window(LABEL) {
         placement(app, state).apply(&overlay);
         let _ = window::show_window(&overlay);
+        window::reassert_topmost(app);
     }
 }
 

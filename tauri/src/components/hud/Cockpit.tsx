@@ -108,7 +108,7 @@ export function Cockpit() {
   const { visible, sessionId, apiBaseUrl, isLocked, populationLimitReached, cityName, population, currentDate, epochExecuting, epochSeq, playMode,
     epochTemperature, epochPrecipitation, epochSunlight, epochWindSpeed, scheduledWorks, pendingWorks } = useHudSession();
   const hudGuideActive = useHudGuideActive();
-  useHudGuideTarget();
+  useHudGuideTarget(visible);
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
   const { weather, failed: weatherFailed, select: selectWeather } = useWeather(visible);
   const mode = useHudMode();
@@ -558,6 +558,7 @@ export function Cockpit() {
           <button
             className="cockpit-epoch-time cockpit-epoch-extend"
             type="button"
+            data-guide="hud.epochExtend"
             title={t("taskbar.epochExtend")}
             aria-label={t("taskbar.epochExtend")}
             disabled={isLocked || holdNoon}

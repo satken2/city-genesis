@@ -323,6 +323,7 @@ fn switch_monitor(app: tauri::AppHandle, state: tauri::State<'_, SharedState>, d
     if let Some(tutorial) = app.get_webview_window("tutorial") {
         tutorial_placement(Some(monitor)).apply(&tutorial);
     }
+    hud_guide::reposition(&app, state.inner());
     // Synchronize the position here so the top menu appears on the HUD monitor when shown after the game ends.
     if let Some(topmenu) = app.get_webview_window("topmenu") {
         window::centered_on_monitor(Some(monitor), TOPMENU_WIDTH, TOPMENU_HEIGHT).apply(&topmenu);

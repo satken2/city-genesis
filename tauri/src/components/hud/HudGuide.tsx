@@ -1,52 +1,60 @@
 /**
- * First-time guide to the cockpit and icon panel
+ * First-time guide to the cockpit, icon panel, and display tray
  *
- * Fills the HUD monitor with a dark overlay, opens a circular hole around each page's buttons, and shows the text
- * with OK in a bubble on the side of the hole facing the screen center. The window takes every click, so nothing
- * underneath can be operated during the guide. Pages whose buttons the HUD does not show are skipped.
+ * Fills the HUD monitor with a dark overlay. Pages without a target appear as a centered card without a cutout;
+ * targeted pages open a circular hole around the buttons and place a bubble on the side facing the screen center.
+ * The window takes every click, so nothing underneath can be operated during the guide. Pages whose buttons the
+ * HUD does not show are skipped.
  */
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { emit, listen } from "@tauri-apps/api/event";
 import { useTranslation } from "react-i18next";
-import { useEpochPeriodUnit } from "../../hooks/useEpochPeriodUnit";
 import { HUD_GUIDE_ACTIVE, HUD_GUIDE_LOCATE, HUD_GUIDE_TARGET, type HudGuideRect } from "./useHudGuide";
 import "../common/InfoDialogWindow.css";
 import "./HudGuide.css";
 
-type Page = { window: "cockpit" | "icon-panel"; targets: string[]; text: string };
+type Page =
+  | { text: string }
+  | { window: "cockpit" | "icon-panel" | "display-tray"; targets: string[]; text: string };
 
 const PAGES: Page[] = [
-  { window: "cockpit", targets: ["hud.visibility", "hud.map"], text: "tools" },
+  { text: "welcome" },
+  { window: "cockpit", targets: ["hud.epochExtend", "hud.epochClock", "hud.execute"], text: "turnSystem" },
+  { window: "cockpit", targets: ["hud.epochExtend", "hud.epochClock", "hud.execute"], text: "turnAdvance" },
+  { window: "cockpit", targets: ["hud.epochExtend", "hud.epochClock"], text: "turnTimer" },
+  { window: "cockpit", targets: ["hud.epochExtend", "hud.epochClock"], text: "turnTimerControl" },
+  { window: "cockpit", targets: ["hud.execute"], text: "turnExecute" },
+  { window: "cockpit", targets: ["hud.execute"], text: "turnExecuteActions" },
+  { window: "cockpit", targets: ["hud.visibility"], text: "display" },
+  { window: "cockpit", targets: ["hud.map"], text: "map" },
   { window: "cockpit", targets: ["hud.citizen_list"], text: "tracking" },
   { window: "cockpit", targets: ["hud.bulldozer"], text: "bulldozer" },
+  { window: "cockpit", targets: ["hud.bulldozer"], text: "bulldozerLimits" },
   { window: "cockpit", targets: ["hud.publicServices"], text: "services" },
-  { window: "cockpit", targets: ["hud.score"], text: "score" },
-  { window: "cockpit", targets: ["hud.budget"], text: "budget" },
-  { window: "cockpit", targets: ["hud.budget"], text: "budgetChanges" },
-  { window: "cockpit", targets: ["hud.budget"], text: "budgetPlanning" },
   { window: "cockpit", targets: ["hud.date"], text: "date" },
   { window: "cockpit", targets: ["hud.climate"], text: "climate" },
   { window: "cockpit", targets: ["hud.climate"], text: "climateEffects" },
+  { window: "cockpit", targets: ["hud.score"], text: "score" },
+  { window: "cockpit", targets: ["hud.budget"], text: "budget" },
+  { window: "cockpit", targets: ["hud.budget"], text: "budgetShortage" },
+  { window: "cockpit", targets: ["hud.budget"], text: "budgetSurplus" },
   { window: "cockpit", targets: ["hud.notifications"], text: "notifications" },
   { window: "cockpit", targets: ["hud.notifications"], text: "notificationActions" },
-  { window: "cockpit", targets: ["hud.epochClock"], text: "epochClock" },
-  { window: "cockpit", targets: ["hud.visibility"], text: "display" },
   { window: "icon-panel", targets: ["hud.grading"], text: "grading" },
   { window: "icon-panel", targets: ["hud.road"], text: "road" },
   { window: "icon-panel", targets: ["hud.land"], text: "land" },
-  { window: "icon-panel", targets: ["hud.land"], text: "landDevelopment" },
   { window: "icon-panel", targets: ["hud.district"], text: "district" },
-  { window: "icon-panel", targets: ["hud.district"], text: "districtRules" },
   { window: "icon-panel", targets: ["hud.construction"], text: "construction" },
+  { window: "icon-panel", targets: ["hud.construction"], text: "constructionPublic" },
   { window: "icon-panel", targets: ["hud.transport"], text: "transport" },
   { window: "icon-panel", targets: ["hud.prop_placement"], text: "propPlacement" },
   { window: "icon-panel", targets: ["hud.city_development"], text: "cityDevelopment" },
+  { window: "icon-panel", targets: ["hud.city_development"], text: "cityDevelopmentAuto" },
   { window: "icon-panel", targets: ["hud.construction_projects"], text: "constructionProjects" },
   { window: "icon-panel", targets: ["hud.regulation"], text: "regulation" },
   { window: "icon-panel", targets: ["hud.stat"], text: "stat" },
-  { window: "cockpit", targets: ["hud.execute"], text: "flow" },
-  { window: "cockpit", targets: ["hud.execute"], text: "execute" },
+  { window: "display-tray", targets: ["hud.displayTray"], text: "displayTray" },
 ];
 
 /** The hole is much larger than the buttons; its position only needs to be roughly right. */
@@ -76,9 +84,8 @@ function advance(from: number, setIndex: (index: number) => void) {
   else void invoke("finish_hud_guide").catch(console.error);
 }
 
-export function HudGuide({ apiBaseUrl }: { apiBaseUrl: string }) {
+export function HudGuide() {
   const { t } = useTranslation();
-  const periodUnit = useEpochPeriodUnit(apiBaseUrl);
   const [index, setIndex] = useState<number | null>(null);
   const [hole, setHole] = useState<Hole | null>(null);
   const [bubble, setBubble] = useState<{ x: number; y: number; side: Side } | null>(null);
@@ -100,6 +107,8 @@ export function HudGuide({ apiBaseUrl }: { apiBaseUrl: string }) {
     if (index === null) return;
     setHole(null);
     setBubble(null);
+    const current = PAGES[index];
+    if (!("window" in current)) return;
     let disposed = false;
     let stop: (() => void) | undefined;
     void listen<{ page: number; rect: HudGuideRect | null }>(HUD_GUIDE_TARGET, ({ payload }) => {
@@ -110,7 +119,7 @@ export function HudGuide({ apiBaseUrl }: { apiBaseUrl: string }) {
     }).then((fn) => {
       if (disposed) { fn(); return; }
       stop = fn;
-      void emit(HUD_GUIDE_LOCATE, { page: index, window: PAGES[index].window, targets: PAGES[index].targets });
+      void emit(HUD_GUIDE_LOCATE, { page: index, window: current.window, targets: current.targets });
     });
     return () => { disposed = true; stop?.(); };
   }, [index]);
@@ -120,23 +129,24 @@ export function HudGuide({ apiBaseUrl }: { apiBaseUrl: string }) {
     if (!hole || !element) return;
     const { width, height } = element.getBoundingClientRect();
     setBubble(placeBubble(hole, width, height));
-  }, [hole, page, periodUnit]);
+  }, [hole, page]);
 
   if (index === null || !page) return null;
+  const centered = !("window" in page);
   const holeStyle = hole ? { "--hud-guide-x": `${hole.x}px`, "--hud-guide-y": `${hole.y}px`, "--hud-guide-r": `${hole.r}px` } : {};
   return (
     <div className="hud-guide" style={holeStyle as CSSProperties}>
-      {hole && (
+      {(centered || hole) && (
         <div
           ref={bubbleRef}
-          className="hud-guide-bubble"
-          data-side={bubble?.side}
-          style={bubble ? { left: bubble.x, top: bubble.y } : { visibility: "hidden" }}
+          className={centered ? "hud-guide-bubble hud-guide-bubble--center" : "hud-guide-bubble"}
+          data-side={centered ? undefined : bubble?.side}
+          style={centered ? undefined : bubble ? { left: bubble.x, top: bubble.y } : { visibility: "hidden" }}
         >
-          <p className="hud-guide-text">{t(`tutorial.hudGuide.${page.text}`, { context: periodUnit })}</p>
+          <p className="hud-guide-text">{t(`tutorial.hudGuide.${page.text}`)}</p>
           <div className="hud-guide-actions">
             <button className="info-dialog-button" type="button" onClick={() => advance(index, setIndex)}>
-              {t("common.ok")}
+              {t(index + 1 < PAGES.length ? "common.next" : "common.ok")}
             </button>
           </div>
         </div>
