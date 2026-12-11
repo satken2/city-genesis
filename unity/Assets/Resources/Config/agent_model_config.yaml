@@ -11,6 +11,8 @@ agents:
       - 0
       - 400
       - 700
+      - 800
+      - 900
   200:
     model: true
     prebuilt: true
