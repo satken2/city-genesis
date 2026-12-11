@@ -2,17 +2,17 @@
 
 ## 6.1. Space and occupancy
 
-Households and facilities without their own buildings rent space in shared buildings. Space is classified by uses such as residential, retail, and office; tenants need space suitable for their activity. In multi-tenant buildings, each tenant rents the area it needs. Some buildings, such as detached houses, are occupied entirely by one household or facility. The home size a household wants depends on its income as well as its members: higher-income households want larger homes. Each building limits the area it can rent to one household, so a household in a building with a small limit ends up cramped and looks for a building that can rent it more space.
+Households and facilities without their own buildings rent space in shared buildings. Space is classified by uses such as residential, retail, and office; tenants need space suitable for their activity. In multi-tenant buildings, each tenant rents the area it needs. Some buildings, such as detached houses, are occupied entirely by one household or facility. A household's members set the minimum size of its home, and rent and income decide how much more it rents: higher-income households rent larger homes. Each building limits the area it can rent to one household, so a household that cannot rent its minimum size ends up cramped and looks for a building that can rent it more space.
 
 Insufficient space of the required kind in a district encourages new [buildings](05_buildings.md).
 
 ## 6.2. Rent
 
-Tenants pay rent to buildings for the use of space. A building's `rent` is the amount per day per square meter. Rents rise when many agents want to move in and fall when vacancies are high. Market rents affect land values and the profitability of new construction. Households unable to pay rent must find another home.
+Tenants pay rent to buildings for the use of space. A building's `rent` is the amount per day per square meter. Rents rise when applicants compete for a building's vacancies and fall when vacancies stay empty. A full building's rent does not change until a vacancy appears. Market rents affect land values and the profitability of new construction. Households unable to pay rent must find another home.
 
 ## 6.3. Location and relocation
 
-Facilities consider rent and business suitability; households also consider commuting, education, shopping access, and the living environment. Building pauses and redevelopment can also trigger relocation. A facility whose business has outgrown the floor space available in its building moves to larger space in the same district.
+Facilities consider rent and business suitability. Households compare the income left after rent and commuting, school, and shopping trips, the living environment, and floor space. The amount a household can pay for a better living environment grows with the income it has left, so higher-income households gather where the living environment is good. When households compete for vacancies, those with higher incomes move in first. Households without housing problems also reconsider their homes from time to time and move when they find a sufficiently better one. Building pauses and redevelopment can also trigger relocation. A facility whose business has outgrown the floor space available in its building moves to larger space in the same district.
 
 Households and facilities without premises temporarily occupy a virtual building in each district representing agents awaiting relocation. This means they have not secured residential or business space. See [households](07_households.md) for the distinction between immigrants awaiting housing and established residents.
 

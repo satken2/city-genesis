@@ -91,10 +91,6 @@
         "label": "Ekstra areal per barn (m²)",
         "desc": "Boarealet øker med dette for hvert barn i husholdningen."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Husleie i forhold til inntekt (maks.)",
-        "desc": "Største andel av husholdningsinntekten som kan gå til husleie. 0,3 betyr opptil 30 % av inntekten."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Vekt på reisetid ved boligvalg",
         "desc": "Når en husholdning velger bolig: hvor tungt hvert minutt tur–retur til jobb, skole og butikk teller, som et multiplum av byens gjennomsnittslønn. 1 betyr verdsatt til lønnen. Jo høyere, desto oftere velges boliger nær arbeidsplasser og butikker."

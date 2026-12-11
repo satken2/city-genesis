@@ -199,10 +199,6 @@
         "title": "Ada pelancong yang tidak mendapat tempat penginapan",
         "evidence": "Pelancong yang menunggu penginapan: {{count}} orang"
       },
-      "tourism_lodging_costly": {
-        "title": "Kos penginapan tinggi berbanding bajet perjalanan",
-        "evidence": "Permohonan pelancong baharu: {{percent}}% daripada biasa"
-      },
       "tourists_dissatisfied": {
         "title": "Kepuasan pelancong rendah",
         "evidence": "Permohonan pelancong baharu: {{percent}}% daripada biasa · pulang tidak berpuas hati: {{count}} orang"

@@ -199,10 +199,6 @@
         "title": "Niektórzy turyści nie mogą znaleźć noclegu",
         "evidence": "Turyści czekający na nocleg: {{count}}"
       },
-      "tourism_lodging_costly": {
-        "title": "Noclegi są drogie w stosunku do budżetu podróży",
-        "evidence": "Nowe zgłoszenia turystów: {{percent}}% normalnego poziomu"
-      },
       "tourists_dissatisfied": {
         "title": "Niskie zadowolenie turystów",
         "evidence": "Nowe zgłoszenia turystów: {{percent}}% normalnego poziomu · wyjechali niezadowoleni: {{count}}"

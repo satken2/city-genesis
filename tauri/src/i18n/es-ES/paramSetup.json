@@ -91,10 +91,6 @@
         "label": "Espacio adicional por hijo (m²)",
         "desc": "Superficie habitable que se suma por cada hijo."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Proporción alquiler/ingresos (tope pagable)",
-        "desc": "Proporción máxima de los ingresos del hogar que puede destinarse al alquiler. Con 0,3, hasta el 30 % de los ingresos."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Peso del tiempo de viaje al elegir vivienda",
         "desc": "Al elegir vivienda, cuánto pesa cada minuto de los viajes de ida y vuelta al trabajo, la escuela y las compras, como múltiplo del salario medio de la ciudad. Con 1, se valora al salario. Cuanto mayor, más se prefieren las viviendas cerca del trabajo y las tiendas."

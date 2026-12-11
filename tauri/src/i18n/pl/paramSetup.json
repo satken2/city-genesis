@@ -91,10 +91,6 @@
         "label": "Dodatkowa powierzchnia na dziecko (m²)",
         "desc": "Powierzchnia mieszkalna dodawana za każde dziecko."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Stosunek czynszu do dochodu (maks.)",
-        "desc": "Maksymalna część dochodu gospodarstwa domowego, jaką można przeznaczyć na czynsz. 0.3 oznacza do 30% dochodu."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Waga czasu dojazdów przy wyborze mieszkania",
         "desc": "Jak duże obciążenie przy wyborze mieszkania stanowi każda minuta podróży w obie strony do pracy, szkoły i na zakupy – jako wielokrotność średniej płacy w mieście. 1 oznacza wartość równą płacy. Im wyższa wartość, tym chętniej wybierane są mieszkania blisko miejsc pracy i sklepów."

@@ -91,10 +91,6 @@
         "label": "Spazio aggiuntivo per figlio (m²)",
         "desc": "Superficie abitativa aggiuntiva per ogni figlio."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Rapporto affitto/reddito (massimo sostenibile)",
-        "desc": "Quota massima del reddito del nucleo che può essere destinata all'affitto. Con 0.3, fino al 30% del reddito."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Peso del tempo di spostamento nella scelta della casa",
         "desc": "Nella scelta della casa, quanto pesa ogni minuto di andata e ritorno per lavoro, scuola e acquisti, come multiplo del salario medio della città. Con 1 vale quanto il salario. Valori più alti favoriscono le case vicine a luoghi di lavoro e negozi."

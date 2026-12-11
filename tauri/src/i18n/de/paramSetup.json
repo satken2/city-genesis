@@ -91,10 +91,6 @@
         "label": "Zusätzliche Fläche pro Kind (m²)",
         "desc": "Zusätzliche Wohnfläche je Kind im Haushalt."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Mietbelastungsquote (Obergrenze)",
-        "desc": "Maximaler Anteil des Haushaltseinkommens, der für Miete aufgewendet werden kann. Bei 0.3 bis zu 30% des Einkommens."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Gewichtung der Wegezeit bei der Wohnungswahl",
         "desc": "Wie stark bei der Wohnungswahl jede Minute für Hin- und Rückweg zu Arbeit, Schule und Einkauf als Belastung zählt, als Vielfaches des durchschnittlichen Lohns der Stadt. 1 entspricht genau dem Lohn. Je größer, desto eher werden Wohnungen nahe Arbeitsplätzen und Geschäften gewählt."

@@ -91,10 +91,6 @@
         "label": "Plocha navíc na dítě (m²)",
         "desc": "O kolik se obytná plocha zvětší s každým dítětem."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Podíl nájmu na příjmu (max.)",
-        "desc": "Maximální podíl příjmu domácnosti, který může jít na nájem. Hodnota 0,3 znamená až 30 % příjmu."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Váha doby cesty při výběru bydlení",
         "desc": "Jak velkou zátěž při výběru bydlení představuje každá minuta cesty tam a zpět do práce, do školy a na nákup, vyjádřeno jako násobek průměrné mzdy ve městě. 1 = ocenění přesně mzdou. Čím vyšší, tím spíš se volí bydlení blízko pracovišť a obchodů."

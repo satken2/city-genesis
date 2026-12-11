@@ -91,10 +91,6 @@
         "label": "Extra ruimte per kind (m²)",
         "desc": "Extra woonoppervlakte per kind in het huishouden."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Huur-inkomensverhouding (max.)",
-        "desc": "Maximaal deel van het huishoudinkomen dat aan huur kan opgaan. Bij 0.3 is dat tot 30% van het inkomen."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Gewicht reistijd bij woningkeuze",
         "desc": "Hoe zwaar elke minuut heen-en-weer reizen naar werk, school en winkels weegt bij het kiezen van een woning, als veelvoud van het gemiddelde loon in de stad. Bij 1 telt het als het loon zelf. Hoe hoger, hoe vaker woningen dicht bij werk en winkels worden gekozen."

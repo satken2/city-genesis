@@ -199,10 +199,6 @@
         "title": "有游客找不到住宿",
         "evidence": "等待住宿的游客：{{count}}人"
       },
-      "tourism_lodging_costly": {
-        "title": "住宿费相对旅费偏高",
-        "evidence": "新游客的申请为原本的 {{percent}}%"
-      },
       "tourists_dissatisfied": {
         "title": "游客满意度偏低",
         "evidence": "新游客的申请为原本的 {{percent}}%·因不满而回国 {{count}}人"

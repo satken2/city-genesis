@@ -91,10 +91,6 @@
         "label": "Çocuk başına ek alan (m²)",
         "desc": "Her çocuk için eklenen yaşam alanı."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Kira / gelir oranı (ödenebilir üst sınır)",
-        "desc": "Hane gelirine göre ödenebilecek azami kira oranı. 0.3 ise gelirin %30'una kadar kiraya ayrılabilir."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Konut seçiminde yolculuk süresinin ağırlığı",
         "desc": "Konut seçerken işe, okula ve alışverişe gidiş-dönüşte harcanan her 1 dakikanın, şehrin ortalama ücretinin kaç katı bir yük sayılacağı. 1 ise ücretle aynıdır. Büyüdükçe iş yerlerine ve dükkânlara yakın konutlar daha çok tercih edilir."

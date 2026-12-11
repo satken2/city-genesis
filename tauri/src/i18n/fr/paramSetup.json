@@ -91,10 +91,6 @@
         "label": "Surface supplémentaire par enfant (m²)",
         "desc": "Surface habitable ajoutée pour chaque enfant."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Taux d'effort maximal pour le loyer",
-        "desc": "Part maximale du revenu du ménage pouvant être consacrée au loyer. À 0,3, jusqu'à 30 % du revenu."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Poids du temps de trajet dans le choix du logement",
         "desc": "Lors du choix d'un logement, poids de chaque minute d'aller-retour pour le travail, l'école et les courses, en multiple du salaire moyen de la ville. À 1, valorisée au salaire. Plus la valeur est élevée, plus les logements proches du travail et des commerces sont privilégiés."

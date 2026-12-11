@@ -91,10 +91,6 @@
         "label": "Ruang tambahan bagi setiap anak (m²)",
         "desc": "Keluasan kediaman yang bertambah bagi setiap seorang anak."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Nisbah sewa kepada pendapatan (maks.)",
-        "desc": "Bahagian maksimum pendapatan isi rumah yang boleh digunakan untuk sewa. 0.3 bermaksud sehingga 30% pendapatan."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Pemberat masa perjalanan dalam memilih kediaman",
         "desc": "Semasa memilih kediaman, setiap minit perjalanan pergi balik ke tempat kerja, sekolah dan kedai dikira sebagai beban sebanyak berapa kali ganda gaji purata bandar. 1 bermaksud sama dengan gaji. Lebih tinggi, lebih cenderung memilih kediaman berhampiran tempat kerja dan kedai."

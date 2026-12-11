@@ -91,10 +91,6 @@
         "label": "Ruang tambahan per anak (m²)",
         "desc": "Luas tempat tinggal yang bertambah untuk setiap anak."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Rasio sewa terhadap pendapatan (batas yang mampu dibayar)",
-        "desc": "Rasio maksimum sewa yang mampu dibayar terhadap pendapatan rumah tangga. 0.3 berarti hingga 30% pendapatan dapat dipakai untuk sewa."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Bobot waktu perjalanan dalam memilih tempat tinggal",
         "desc": "Saat memilih tempat tinggal, setiap 1 menit waktu pulang-pergi untuk bekerja, sekolah, dan belanja dianggap sebagai beban senilai berapa kali upah rata-rata kota. 1 berarti sama dengan upah. Makin besar, makin mudah terpilih tempat tinggal yang dekat dengan tempat kerja dan toko."

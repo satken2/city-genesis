@@ -199,10 +199,6 @@
         "title": "Konaklama yeri bulamayan turistler var",
         "evidence": "Konaklama yeri bekleyen turistler: {{count}} kişi"
       },
-      "tourism_lodging_costly": {
-        "title": "Konaklama ücretleri seyahat bütçesine göre yüksek",
-        "evidence": "Yeni turist başvuruları normalin %{{percent}} düzeyinde"
-      },
       "tourists_dissatisfied": {
         "title": "Turist memnuniyeti düşük",
         "evidence": "Yeni turist başvuruları normalin %{{percent}} düzeyinde · Memnun kalmadan dönen: {{count}} kişi"

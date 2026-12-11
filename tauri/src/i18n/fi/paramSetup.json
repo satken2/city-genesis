@@ -91,10 +91,6 @@
         "label": "Lisätila lasta kohden (m²)",
         "desc": "Asuinpinta-alan lisäys kutakin lasta kohden."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Vuokran osuus tuloista (enintään)",
-        "desc": "Suurin osuus kotitalouden tuloista, jonka se voi käyttää vuokraan. Arvo 0,3 tarkoittaa enintään 30 % tuloista."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Matka-ajan paino asunnon valinnassa",
         "desc": "Asuntoa valitessa: kuinka raskaasti jokainen työ-, koulu- ja ostosmatkojen edestakaiseen matkaan kuluva minuutti painaa, kerrottuna kaupungin keskipalkalla. Arvolla 1 minuutti on palkan arvoinen. Suuremmat arvot suosivat asuntoja lähellä työpaikkoja ja kauppoja."

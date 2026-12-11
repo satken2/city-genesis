@@ -199,10 +199,6 @@
         "title": "Sommige toeristen vinden geen onderdak",
         "evidence": "Toeristen die op onderdak wachten: {{count}}"
       },
-      "tourism_lodging_costly": {
-        "title": "Overnachten is duur vergeleken met het reisbudget",
-        "evidence": "Nieuwe toeristen melden zich op {{percent}}% van het normale niveau"
-      },
       "tourists_dissatisfied": {
         "title": "Toeristen zijn weinig tevreden",
         "evidence": "Nieuwe aanmeldingen op {{percent}}% van normaal · {{count}} ontevreden naar huis"

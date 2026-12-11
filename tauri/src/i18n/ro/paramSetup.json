@@ -91,10 +91,6 @@
         "label": "Spațiu suplimentar per copil (m²)",
         "desc": "Suprafața locativă care se adaugă pentru fiecare copil."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Raport chirie/venit (maxim suportabil)",
-        "desc": "Partea maximă din venitul gospodăriei care poate merge pe chirie. La 0,3, până la 30% din venit."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Ponderea timpului de deplasare la alegerea locuinței",
         "desc": "La alegerea locuinței, cât cântărește fiecare minut de drum dus-întors la muncă, la școală și la cumpărături, ca multiplu al salariului mediu din oraș. La 1 se evaluează exact la nivelul salariului. Cu cât e mai mare, cu atât sunt preferate locuințele apropiate de locul de muncă și de magazine."

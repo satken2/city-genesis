@@ -199,10 +199,6 @@
         "title": "Unii turiști nu găsesc cazare",
         "evidence": "Turiști care așteaptă cazare: {{count}}"
       },
-      "tourism_lodging_costly": {
-        "title": "Cazarea este scumpă față de bugetul de călătorie",
-        "evidence": "Cererile turiștilor noi sunt la {{percent}}% din nivelul normal"
-      },
       "tourists_dissatisfied": {
         "title": "Satisfacția turiștilor este scăzută",
         "evidence": "Cereri noi la {{percent}}% din nivelul normal · plecați acasă nemulțumiți: {{count}}"

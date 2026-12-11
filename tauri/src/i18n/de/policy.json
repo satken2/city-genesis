@@ -199,10 +199,6 @@
         "title": "Einige Touristen finden keine Unterkunft",
         "evidence": "Touristen, die auf eine Unterkunft warten: {{count}}"
       },
-      "tourism_lodging_costly": {
-        "title": "Unterkünfte sind im Verhältnis zum Reisebudget teuer",
-        "evidence": "Neue Touristenanfragen liegen bei {{percent}} % des Normalwerts"
-      },
       "tourists_dissatisfied": {
         "title": "Die Zufriedenheit der Touristen ist gering",
         "evidence": "Neue Anfragen bei {{percent}} % des Normalwerts · unzufrieden abgereist: {{count}}"

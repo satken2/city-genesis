@@ -91,10 +91,6 @@
         "label": "Espaço adicional por filho (m²)",
         "desc": "Área de moradia acrescentada para cada filho."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Relação aluguel/renda (limite máximo)",
-        "desc": "Proporção máxima da renda do domicílio que pode ser gasta com aluguel. Com 0.3, até 30% da renda."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Peso do tempo de deslocamento na escolha da moradia",
         "desc": "Ao escolher a moradia, quanto pesa cada minuto de ida e volta ao trabalho, à escola e às compras, como múltiplo do salário médio da cidade. 1 = valor igual ao salário. Quanto maior, mais se preferem moradias perto do trabalho e das lojas."
