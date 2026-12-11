@@ -211,7 +211,7 @@
     "cityNameLabel": "Város neve",
     "insigniaLabel": "Címer és városzászló",
     "languageLabel": "A városon belüli nevek nyelve",
-    "simulationDaysLabel": "Szimulált napok száma",
+    "simulationDaysLabel": "Napok száma körönként",
     "simulationDaysNote": "*Később nem módosítható",
     "cheatModeTitle": "Csalás mód",
     "skipConstruction": {

@@ -211,7 +211,7 @@
     "cityNameLabel": "Název města",
     "insigniaLabel": "Znak a vlajka města",
     "languageLabel": "Jazyk názvů ve městě",
-    "simulationDaysLabel": "Počet dní simulace",
+    "simulationDaysLabel": "Počet dní za kolo",
     "simulationDaysNote": "*Později nelze změnit",
     "cheatModeTitle": "Režim cheatů",
     "skipConstruction": {

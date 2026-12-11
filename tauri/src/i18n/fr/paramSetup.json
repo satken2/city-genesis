@@ -211,7 +211,7 @@
     "cityNameLabel": "Nom de la ville",
     "insigniaLabel": "Blason et drapeau",
     "languageLabel": "Langue des noms de la ville",
-    "simulationDaysLabel": "Jours de simulation",
+    "simulationDaysLabel": "Jours par tour",
     "simulationDaysNote": "* Ce choix ne pourra plus être modifié",
     "cheatModeTitle": "Mode triche",
     "skipConstruction": {

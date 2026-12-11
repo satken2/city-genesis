@@ -211,7 +211,7 @@
     "cityNameLabel": "Kaupungin nimi",
     "insigniaLabel": "Vaakuna ja kaupungin lippu",
     "languageLabel": "Kaupungin nimien kieli",
-    "simulationDaysLabel": "Simulaatiopäivät",
+    "simulationDaysLabel": "Päiviä vuoroa kohden",
     "simulationDaysNote": "*Ei voi muuttaa myöhemmin",
     "cheatModeTitle": "Huijaustila",
     "skipConstruction": {

@@ -211,7 +211,7 @@
     "cityNameLabel": "Stadens namn",
     "insigniaLabel": "Vapen och stadsflagga",
     "languageLabel": "Språk för namnen i staden",
-    "simulationDaysLabel": "Simuleringsdagar",
+    "simulationDaysLabel": "Dagar per omgång",
     "simulationDaysNote": "*Kan inte ändras senare",
     "cheatModeTitle": "Fuskläge",
     "skipConstruction": {

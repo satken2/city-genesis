@@ -211,7 +211,7 @@
     "cityNameLabel": "Numele orașului",
     "insigniaLabel": "Stemă și drapel",
     "languageLabel": "Limba numelor din oraș",
-    "simulationDaysLabel": "Zile de simulare",
+    "simulationDaysLabel": "Zile pe tură",
     "simulationDaysNote": "*Nu pot fi schimbate ulterior",
     "cheatModeTitle": "Mod de trișare",
     "skipConstruction": {

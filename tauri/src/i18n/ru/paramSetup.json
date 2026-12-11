@@ -211,7 +211,7 @@
     "cityNameLabel": "Название города",
     "insigniaLabel": "Герб и флаг города",
     "languageLabel": "Язык названий в городе",
-    "simulationDaysLabel": "Число дней симуляции",
+    "simulationDaysLabel": "Число дней за ход",
     "simulationDaysNote": "* Изменить позже будет нельзя",
     "cheatModeTitle": "Режим читов",
     "skipConstruction": {

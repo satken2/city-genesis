@@ -211,7 +211,7 @@
     "cityNameLabel": "Bynavn",
     "insigniaLabel": "Byvåpen og byflagg",
     "languageLabel": "Språk for navn i byen",
-    "simulationDaysLabel": "Simuleringsdager",
+    "simulationDaysLabel": "Dager per runde",
     "simulationDaysNote": "*Kan ikke endres senere",
     "cheatModeTitle": "Juksemodus",
     "skipConstruction": {

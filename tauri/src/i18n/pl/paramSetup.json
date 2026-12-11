@@ -211,7 +211,7 @@
     "cityNameLabel": "Nazwa miasta",
     "insigniaLabel": "Herb i flaga miasta",
     "languageLabel": "Język nazw w mieście",
-    "simulationDaysLabel": "Liczba dni symulacji",
+    "simulationDaysLabel": "Liczba dni na turę",
     "simulationDaysNote": "*Nie można zmienić później",
     "cheatModeTitle": "Tryb oszustw",
     "skipConstruction": {

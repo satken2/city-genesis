@@ -211,7 +211,7 @@
     "cityNameLabel": "城市名称",
     "insigniaLabel": "纹章·市旗",
     "languageLabel": "城市内名称的语言",
-    "simulationDaysLabel": "模拟天数",
+    "simulationDaysLabel": "每回合天数",
     "simulationDaysNote": "※之后无法更改",
     "cheatModeTitle": "作弊模式",
     "skipConstruction": {

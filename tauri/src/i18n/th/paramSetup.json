@@ -211,7 +211,7 @@
     "cityNameLabel": "ชื่อเมือง",
     "insigniaLabel": "ตราและธงเมือง",
     "languageLabel": "ภาษาของชื่อในเมือง",
-    "simulationDaysLabel": "จำนวนวันจำลอง",
+    "simulationDaysLabel": "จำนวนวันต่อเทิร์น",
     "simulationDaysNote": "※เปลี่ยนภายหลังไม่ได้",
     "cheatModeTitle": "โหมดโกง",
     "skipConstruction": {

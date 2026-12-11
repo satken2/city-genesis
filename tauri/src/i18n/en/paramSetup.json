@@ -211,7 +211,7 @@
     "cityNameLabel": "City Name",
     "insigniaLabel": "Emblem & City Flag",
     "languageLabel": "Language of names in the city",
-    "simulationDaysLabel": "Simulation Days",
+    "simulationDaysLabel": "Days per Turn",
     "simulationDaysNote": "*Cannot be changed later",
     "cheatModeTitle": "Cheat Mode",
     "skipConstruction": {

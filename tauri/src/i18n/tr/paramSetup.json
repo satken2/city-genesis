@@ -211,7 +211,7 @@
     "cityNameLabel": "Şehir adı",
     "insigniaLabel": "Arma ve şehir bayrağı",
     "languageLabel": "Şehirdeki adların dili",
-    "simulationDaysLabel": "Simülasyon gün sayısı",
+    "simulationDaysLabel": "Tur başına gün sayısı",
     "simulationDaysNote": "*Daha sonra değiştirilemez",
     "cheatModeTitle": "Hile modu",
     "skipConstruction": {

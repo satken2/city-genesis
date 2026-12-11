@@ -211,7 +211,7 @@
     "cityNameLabel": "Nama kota",
     "insigniaLabel": "Lambang & bendera kota",
     "languageLabel": "Bahasa nama di dalam kota",
-    "simulationDaysLabel": "Jumlah hari simulasi",
+    "simulationDaysLabel": "Jumlah hari per giliran",
     "simulationDaysNote": "*Tidak dapat diubah nanti",
     "cheatModeTitle": "Mode cheat",
     "skipConstruction": {

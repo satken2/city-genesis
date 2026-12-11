@@ -211,7 +211,7 @@
     "cityNameLabel": "Tên thành phố",
     "insigniaLabel": "Huy hiệu và cờ thành phố",
     "languageLabel": "Ngôn ngữ của tên trong thành phố",
-    "simulationDaysLabel": "Số ngày mô phỏng",
+    "simulationDaysLabel": "Số ngày mỗi lượt",
     "simulationDaysNote": "* Không thể thay đổi sau này",
     "cheatModeTitle": "Chế độ gian lận",
     "skipConstruction": {

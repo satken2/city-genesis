@@ -211,7 +211,7 @@
     "cityNameLabel": "Naam van de stad",
     "insigniaLabel": "Wapen en stadsvlag",
     "languageLabel": "Taal van namen in de stad",
-    "simulationDaysLabel": "Simulatiedagen",
+    "simulationDaysLabel": "Dagen per beurt",
     "simulationDaysNote": "*Kan later niet meer worden gewijzigd",
     "cheatModeTitle": "Cheatmodus",
     "skipConstruction": {

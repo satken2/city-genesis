@@ -211,7 +211,7 @@
     "cityNameLabel": "Име на града",
     "insigniaLabel": "Герб и знаме на града",
     "languageLabel": "Език на имената в града",
-    "simulationDaysLabel": "Дни на симулация",
+    "simulationDaysLabel": "Дни на ход",
     "simulationDaysNote": "*Не може да се промени по-късно",
     "cheatModeTitle": "Чийт режим",
     "skipConstruction": {

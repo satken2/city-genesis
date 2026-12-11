@@ -211,7 +211,7 @@
     "cityNameLabel": "اسم المدينة",
     "insigniaLabel": "الشعار وعلم المدينة",
     "languageLabel": "لغة الأسماء داخل المدينة",
-    "simulationDaysLabel": "عدد أيام المحاكاة",
+    "simulationDaysLabel": "عدد الأيام لكل جولة",
     "simulationDaysNote": "* لا يمكن تغييره لاحقًا",
     "cheatModeTitle": "وضع الغش",
     "skipConstruction": {
