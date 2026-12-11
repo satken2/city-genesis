@@ -642,10 +642,12 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     /// <summary>
     /// Triangulate surfaces counterclockwise: ear clipping, or constrained Delaunay for holes and for rings where ear clipping finds
     /// no ear (long thin bands whose collinear vertices a parcel's rotation leaves slightly off their line).
+    /// Repairs float-rounded rings with Buffer(0) and drops degenerate surfaces that still fail triangulation.
     /// </summary>
     public static void Triangulate(OpenSpaceLayout.Surface surface,out List<Vector2> points,out List<int> triangles)
     {
         points=new List<Vector2>();triangles=new List<int>();
+        if(surface.Polygon==null || surface.Polygon.Length<3)return;
         bool plain=surface.Holes==null || surface.Holes.Length==0;
         if(plain)
         {
@@ -656,16 +658,46 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         var factory=new GeometryFactory();
         LinearRing Ring(Vector2[] ring)
         {
-            var coords=new Coordinate[ring.Length+1];
-            for(int i=0;i<ring.Length;i++)coords[i]=new Coordinate(ring[i].x,ring[i].y);
-            coords[ring.Length]=coords[0].Copy();
-            return factory.CreateLinearRing(coords);
+            if(ring==null || ring.Length<3)return null;
+            var coords=new List<Coordinate>(ring.Length+1);
+            for(int i=0;i<ring.Length;i++)
+            {
+                var c=new Coordinate(ring[i].x,ring[i].y);
+                if(coords.Count==0 || !coords[coords.Count-1].Equals2D(c,1e-6))coords.Add(c);
+            }
+            while(coords.Count>1 && coords[coords.Count-1].Equals2D(coords[0],1e-6))coords.RemoveAt(coords.Count-1);
+            if(coords.Count<3)return null;
+            coords.Add(coords[0].Copy());
+            return factory.CreateLinearRing(coords.ToArray());
         }
-        var holes=new LinearRing[plain?0:surface.Holes.Length];
-        for(int i=0;i<holes.Length;i++)holes[i]=Ring(surface.Holes[i]);
-        var polygon=factory.CreatePolygon(Ring(surface.Polygon),holes);
+        LinearRing shell=Ring(surface.Polygon);
+        if(shell==null)return;
+        var validHoles=new List<LinearRing>();
+        if(!plain)
+        {
+            foreach(var hole in surface.Holes)
+            {
+                LinearRing h=Ring(hole);
+                if(h!=null)validHoles.Add(h);
+            }
+        }
+        Geometry result;
+        try
+        {
+            // Float conversion from OpenSpaceLayout can introduce tiny self-intersections or collinear slivers that make NTS PolygonEarClipper throw.
+            Geometry geom=factory.CreatePolygon(shell,validHoles.ToArray());
+            if(!geom.IsValid)geom=geom.Buffer(0);
+            if(geom.IsEmpty || geom.Area<1e-5)return;
+            try{result=ConstrainedDelaunayTriangulator.Triangulate(geom);}
+            catch(System.Exception)
+            {
+                geom=geom.Buffer(0);
+                if(geom.IsEmpty || geom.Area<1e-5)return;
+                result=ConstrainedDelaunayTriangulator.Triangulate(geom);
+            }
+        }
+        catch(System.Exception){return;}
         var index=new Dictionary<Vector2,int>();
-        var result=ConstrainedDelaunayTriangulator.Triangulate(polygon);
         for(int g=0;g<result.NumGeometries;g++)
         {
             var c=result.GetGeometryN(g).Coordinates;

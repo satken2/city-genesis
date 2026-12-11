@@ -1115,10 +1115,19 @@ public class BuildingManager : BaseApiDataManager
                 progressed = true;
                 topUseful = true;
                 if (lod != req.drawLod) RenderWorkScheduler.CountEvent("building.deferredLodChanged");
-                if (lod == DrawLod.Far) CreateFarBuildingObject(latest);
-                else CreateOrUpdateBuildingObject(latest, isDynamic, forceRebuild: true, drawLod: lod);
-                buildingVersionCache[id] = latest.version;
-                EvictDetailedBuildingsOverCap(camPos, fwd, justCreatedId: id);
+                try
+                {
+                    if (lod == DrawLod.Far) CreateFarBuildingObject(latest);
+                    else CreateOrUpdateBuildingObject(latest, isDynamic, forceRebuild: true, drawLod: lod);
+                    buildingVersionCache[id] = latest.version;
+                    EvictDetailedBuildingsOverCap(camPos, fwd, justCreatedId: id);
+                }
+                catch (System.Exception ex)
+                {
+                    // Isolate per-building mesh failures so one bad building never terminates the persistent detail worker.
+                    Debug.LogError($"BuildingManager: failed to generate building {id} (variant={latest.variant}, lod={lod})");
+                    Debug.LogException(ex);
+                }
             }
 
             // If no request could progress (and none was added since candidate selection), wait until conditions change.
@@ -2613,7 +2622,16 @@ public class BuildingManager : BaseApiDataManager
         // With detailed models off (graphics setting), the object stays a detailed one, selectable through its collider,
         // and only its mesh takes the far shape. Far results carry no collider mesh, so it comes from the footprint.
         bool farShape = !GraphicsConfig.DetailModels;
-        BuildingMeshResult meshResult = new BuildingMeshBuilder().Generate(buildingData, true, farShape ? DrawLod.Far : drawLod, separateExterior: true, animate: true);
+        BuildingMeshResult meshResult;
+        try
+        {
+            meshResult = new BuildingMeshBuilder().Generate(buildingData, true, farShape ? DrawLod.Far : drawLod, separateExterior: true, animate: true);
+        }
+        catch
+        {
+            Destroy(buildingGO);
+            throw;
+        }
         Mesh colliderMesh = meshResult?.ColliderMesh;
         if (farShape && colliderMesh == null && meshResult != null) colliderMesh = BuildingMeshBuilder.GenerateFarCollider(buildingData);
         BuildingAnimations.Attach(buildingGO, meshResult, buildingData);
