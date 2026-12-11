@@ -664,20 +664,50 @@ pub fn reassert_topmost(app: &AppHandle) {
     }
 }
 
-/// Hide/restore all Tauri windows with DWM cloaking without changing show/hide state.
+/// Hide/restore Tauri windows with DWM cloaking without changing show/hide state.
 ///
-/// Use during Unity fly/capture mode to show only the 3D view. Without changing
-/// visibility state, normal opening/closing continues while cloaked; restoring reveals
-/// only windows currently open (windows created after cloaking are excluded). Do not use
-/// show() even for restoration, since activation would steal keyboard input from Unity.
+/// Use during Unity fly/capture/drive/interior modes. Without changing visibility state, normal
+/// opening/closing continues while cloaked; restoring reveals only windows currently open.
+/// `keep_window_types` lists popup window types that stay visible while HUD and unrelated popups
+/// remain cloaked (e.g. mayor's office letter, name input, and insignia editor).
 /// macOS has no cloaking; setting the alpha to 0 hides a window and also lets clicks pass through it.
-pub fn set_ui_cloaked(app: &AppHandle, cloaked: bool) {
+pub fn set_ui_cloaked(app: &AppHandle, state: &SharedState, cloaked: bool, keep_window_types: Vec<String>) {
+    {
+        let mut guard = state.lock();
+        guard.ui_cloaked = cloaked;
+        guard.ui_cloak_keep_types = if cloaked { keep_window_types } else { Vec::new() };
+    }
+    reapply_ui_cloak(app, state);
+}
+
+/// Reapply the active UI cloak state to all existing windows. Called whenever a popup opens or is
+/// repurposed so allowed windows are immediately uncloaked while others follow the active cloak.
+pub fn reapply_ui_cloak(app: &AppHandle, state: &SharedState) {
+    let (cloaked, kept_labels): (bool, std::collections::HashSet<String>) = {
+        let guard = state.lock();
+        if !guard.ui_cloaked {
+            (false, std::collections::HashSet::new())
+        } else {
+            let mut labels: std::collections::HashSet<String> = guard
+                .open_windows
+                .values()
+                .filter(|w| !w.hidden && guard.ui_cloak_keep_types.iter().any(|k| k == &w.window_type))
+                .map(|w| w.label.clone())
+                .collect();
+            if guard.ui_cloak_keep_types.iter().any(|k| k == "tips") {
+                labels.insert("tips".to_string());
+            }
+            (true, labels)
+        }
+    };
+
     #[cfg(target_os = "windows")]
     {
         use windows_sys::Win32::Graphics::Dwm::{DwmSetWindowAttribute, DWMWA_CLOAK};
 
-        let value: i32 = cloaked.into();
-        for win in app.webview_windows().values() {
+        for (label, win) in app.webview_windows() {
+            let hide = cloaked && !kept_labels.contains(&label);
+            let value: i32 = hide.into();
             if let Ok(hwnd) = win.hwnd() {
                 unsafe {
                     DwmSetWindowAttribute(
@@ -695,15 +725,17 @@ pub fn set_ui_cloaked(app: &AppHandle, cloaked: bool) {
         use tauri_nspanel::ManagerExt;
 
         let handle = app.clone();
+        let kept_for_mac = kept_labels.clone();
         let _ = app.run_on_main_thread(move || {
             for label in handle.webview_windows().keys() {
+                let hide = cloaked && !kept_for_mac.contains(label);
                 if let Ok(panel) = handle.get_webview_panel(label) {
-                    panel.set_alpha_value(if cloaked { 0.0 } else { 1.0 });
+                    panel.set_alpha_value(if hide { 0.0 } else { 1.0 });
                 }
             }
         });
     }
-    if !cloaked {
+    if !cloaked || !kept_labels.is_empty() {
         reassert_topmost(app);
     }
 }
@@ -1154,7 +1186,10 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
                 }
             }
             show_window(&window)?;
-            focus_window(&window);
+            reapply_ui_cloak(&app, &state);
+            if payload.window_type != "mayor_office_letter" {
+                focus_window(&window);
+            }
             if let Some(context) = state.lock().to_context(&label) {
                 window
                     .emit_to(label.as_str(), "window-context-updated", context)
@@ -1211,7 +1246,10 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
             let _ = window.set_resizable(definition.resizable);
             place_popup(&window, placement, definition.maximized);
             show_window(&window)?;
-            focus_window(&window);
+            reapply_ui_cloak(&app, &state);
+            if payload.window_type != "mayor_office_letter" {
+                focus_window(&window);
+            }
             if let Some(context) = state.lock().to_context(&label) {
                 window
                     .emit_to(label.as_str(), "window-context-updated", context)
@@ -1258,7 +1296,10 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
         let _ = window.maximize();
     }
     show_window(&window)?;
-    focus_window(&window);
+    reapply_ui_cloak(&app, &state);
+    if payload.window_type != "mayor_office_letter" {
+        focus_window(&window);
+    }
     sync_system_menu_state(&state, false);
 
     Ok(())
@@ -1557,6 +1598,16 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
                 "asset_manager:preview_close".to_string(),
                 json!({}),
             );
+        } else if wt == "mayor_office_letter" {
+            // Exit Unity's interior mode and close companion dialogs even when hidden by Escape (no React unmount).
+            let _ = ipc::send_ui_action(
+                state,
+                wt.clone(),
+                None,
+                "interior:exit".to_string(),
+                json!({}),
+            );
+            let _ = app.emit("mayor-office:closing", json!({}));
         }
     }
 

@@ -15,7 +15,7 @@ pub const LABEL: &str = "hud-guide";
 const EVENT_ACTIVE: &str = "hud-guide:active";
 /// A HUD window's answer to `hud-guide:locate`, converted to the overlay's CSS pixels.
 const EVENT_TARGET: &str = "hud-guide:target";
-const STARTUP_WINDOW_TYPES: [&str; 2] = ["development_notice", "scenario_start"];
+const STARTUP_WINDOW_TYPES: [&str; 3] = ["development_notice", "scenario_start", "mayor_office_letter"];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Phase {

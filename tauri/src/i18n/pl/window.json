@@ -62,7 +62,9 @@
     "agent_creation": "Utwórz podmiot gospodarczy",
     "resource_edit": "Edytuj zasoby",
     "property_edit": "Edytuj właściwości",
-    "city_expansion_proposal": "Propozycja rozbudowy miasta"
+    "city_expansion_proposal": "Propozycja rozbudowy miasta",
+    "mayor_office_letter": "Gabinet burmistrza",
+    "mayor_office_name": "Nazwa miasta"
   },
   "cityMap": {
     "layers": {

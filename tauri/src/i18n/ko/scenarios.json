@@ -133,5 +133,9 @@
     "SCENARIO_OPTION_FIXED": "시나리오에서 고정한 설정은 바꿀 수 없습니다.",
     "SCENARIO_OPTION_INVALID": "시작 설정의 값이 올바르지 않습니다.",
     "HEIGHTMAP_INVALID": "이 표고 파일은 가져올 수 없습니다. 형식(그레이스케일 PNG 또는 .npy)과 입력값을 확인하세요."
+  },
+  "mayorOffice": {
+    "chairTooltip": "취임하고 시작",
+    "mayorTitle": "시장"
   }
 }

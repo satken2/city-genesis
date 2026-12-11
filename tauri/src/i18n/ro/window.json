@@ -62,7 +62,9 @@
     "agent_creation": "Crearea unui agent economic",
     "resource_edit": "Editarea resurselor",
     "property_edit": "Editarea proprietăților",
-    "city_expansion_proposal": "Propunere de extindere a orașului"
+    "city_expansion_proposal": "Propunere de extindere a orașului",
+    "mayor_office_letter": "Biroul primarului",
+    "mayor_office_name": "Numele orașului"
   },
   "cityMap": {
     "layers": {

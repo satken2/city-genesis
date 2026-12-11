@@ -133,5 +133,9 @@
     "SCENARIO_OPTION_FIXED": "Les paramètres fixés par le scénario ne peuvent pas être modifiés.",
     "SCENARIO_OPTION_INVALID": "Un paramètre de départ a une valeur incorrecte.",
     "HEIGHTMAP_INVALID": "Impossible d’importer ce fichier d’altitudes. Vérifiez le format (PNG en niveaux de gris ou .npy) et les valeurs saisies."
+  },
+  "mayorOffice": {
+    "chairTooltip": "Prendre vos fonctions et commencer",
+    "mayorTitle": "Maire"
   }
 }

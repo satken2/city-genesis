@@ -133,5 +133,9 @@
     "SCENARIO_OPTION_FIXED": "Senaryo tarafından sabitlenen ayarlar değiştirilemez.",
     "SCENARIO_OPTION_INVALID": "Bir başlangıç ayarının değeri geçersiz.",
     "HEIGHTMAP_INVALID": "Bu yükseklik dosyası içe aktarılamıyor. Biçimi (gri tonlamalı PNG veya .npy) ve girdiğiniz değerleri kontrol edin."
+  },
+  "mayorOffice": {
+    "chairTooltip": "Görevi devral ve başla",
+    "mayorTitle": "Belediye Başkanı"
   }
 }

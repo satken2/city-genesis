@@ -944,6 +944,18 @@ public class IpcClient : MonoBehaviour
                     DriveMode.Ensure().Open(GetParamsDictionary(payload));
                     break;
 
+                case "interior:enter":
+                    InteriorMode.Ensure().Enter(ParseInteriorEnterRequest(payload));
+                    break;
+
+                case "interior:exit":
+                    InteriorMode.Instance?.Exit(GetParamString(payload, "transition"));
+                    break;
+
+                case "interior:update":
+                    InteriorMode.Instance?.UpdateRoom(ParseInteriorUpdateRequest(payload));
+                    break;
+
                 case "citizen:follow":
                     CitizenFollow.Ensure().Follow(GetParamInt(payload, "citizen_id"));
                     break;
@@ -1685,11 +1697,44 @@ public class IpcClient : MonoBehaviour
     }
 
     /// <summary>
-    /// Sends view:ui_visibility. Hides all Tauri windows during fly/photography mode or driving to show only the 3D view.
+    /// Sends view:ui_visibility. Hides Tauri windows during fly/capture/drive/interior mode.
+    /// keepWindowTypes lists window types that remain visible while other UI (HUD, unrelated popups) is cloaked.
     /// </summary>
-    public void EmitUiVisibility(bool visible)
+    public void EmitUiVisibility(bool visible, string[] keepWindowTypes = null)
     {
-        SendEnvelope("view:ui_visibility", new Dictionary<string, object> { ["visible"] = visible });
+        var payload = new Dictionary<string, object> { ["visible"] = visible };
+        if (!visible && keepWindowTypes != null && keepWindowTypes.Length > 0)
+            payload["keep_window_types"] = keepWindowTypes;
+        SendEnvelope("view:ui_visibility", payload);
+    }
+
+    /// <summary>Sends interior:state when entering, exiting, or failing to enter an interior room.</summary>
+    public void EmitInteriorState(bool active, string kind, int? buildingId, string reason)
+    {
+        var payload = new Dictionary<string, object>
+        {
+            ["active"] = active,
+            ["kind"] = kind ?? "",
+            ["building_id"] = buildingId.HasValue ? (object)buildingId.Value : null,
+            ["reason"] = reason ?? "",
+        };
+        if (active)
+        {
+            string persona = SteamService.Instance?.PersonaName;
+            if (!string.IsNullOrEmpty(persona))
+                payload["steam_persona_name"] = persona;
+        }
+        SendEnvelope("interior:state", payload);
+    }
+
+    /// <summary>Sends interior:hotspot_clicked when the user clicks an interactive object inside an interior room.</summary>
+    public void EmitInteriorHotspotClicked(string kind, string hotspot)
+    {
+        SendEnvelope("interior:hotspot_clicked", new Dictionary<string, object>
+        {
+            ["kind"] = kind ?? "",
+            ["hotspot"] = hotspot ?? "",
+        });
     }
 
     /// <summary>
@@ -1952,6 +1997,50 @@ public class IpcClient : MonoBehaviour
         {
             Debug.LogError($"IpcClient: 送信エラー: {e.Message}");
         }
+    }
+
+    private static InteriorEnterRequest ParseInteriorEnterRequest(Dictionary<string, object> payload)
+    {
+        var req = new InteriorEnterRequest
+        {
+            Kind = GetParamString(payload, "kind"),
+            Variant = GetParamString(payload, "variant"),
+            Floor = GetParamString(payload, "floor"),
+        };
+        var buildingToken = GetParamToken(payload, "building_id");
+        if (buildingToken != null && buildingToken.Type == Newtonsoft.Json.Linq.JTokenType.Integer)
+            req.BuildingId = buildingToken.ToObject<int>();
+
+        if (GetParamToken(payload, "keep_window_types") is Newtonsoft.Json.Linq.JArray keepArr)
+        {
+            var list = new List<string>();
+            foreach (var item in keepArr)
+                if (item != null && item.Type == Newtonsoft.Json.Linq.JTokenType.String)
+                    list.Add(item.ToString());
+            if (list.Count > 0) req.KeepWindowTypes = list.ToArray();
+        }
+        if (GetParamToken(payload, "labels") is Newtonsoft.Json.Linq.JObject labelObj)
+        {
+            foreach (var prop in labelObj.Properties())
+                req.Labels[prop.Name] = prop.Value?.ToString() ?? "";
+        }
+        if (GetParamToken(payload, "payload") is Newtonsoft.Json.Linq.JObject payloadObj)
+        {
+            foreach (var prop in payloadObj.Properties())
+                req.Payload[prop.Name] = prop.Value?.ToObject<object>();
+        }
+        return req;
+    }
+
+    private static InteriorUpdateRequest ParseInteriorUpdateRequest(Dictionary<string, object> payload)
+    {
+        var req = new InteriorUpdateRequest();
+        if (GetParamToken(payload, "payload") is Newtonsoft.Json.Linq.JObject payloadObj)
+        {
+            foreach (var prop in payloadObj.Properties())
+                req.Payload[prop.Name] = prop.Value?.ToObject<object>();
+        }
+        return req;
     }
 
     private static string GetParamString(Dictionary<string, object> payload, string key)

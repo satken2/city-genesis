@@ -62,7 +62,9 @@
     "agent_creation": "Taloustoimijan luonti",
     "resource_edit": "Luonnonvarojen muokkaus",
     "property_edit": "Ominaisuuksien muokkaus",
-    "city_expansion_proposal": "Kaupungin laajennusehdotus"
+    "city_expansion_proposal": "Kaupungin laajennusehdotus",
+    "mayor_office_letter": "Pormestarin toimisto",
+    "mayor_office_name": "Kaupungin nimi"
   },
   "cityMap": {
     "layers": {

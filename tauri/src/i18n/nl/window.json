@@ -62,7 +62,9 @@
     "agent_creation": "Economische actor maken",
     "resource_edit": "Hulpbronnen bewerken",
     "property_edit": "Eigenschappen bewerken",
-    "city_expansion_proposal": "Voorstel voor stadsuitbreiding"
+    "city_expansion_proposal": "Voorstel voor stadsuitbreiding",
+    "mayor_office_letter": "Kantoor van de burgemeester",
+    "mayor_office_name": "Stadsnaam"
   },
   "cityMap": {
     "layers": {

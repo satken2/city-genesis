@@ -1,0 +1,68 @@
+/*
+ * Compact city-name dialog opened from the wall-mounted city plaque in the 3D mayor's office.
+ * Uses App.css theme role tokens (--ui-*) and logical properties for RTL support.
+ */
+
+.mayor-name-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  text-align: start;
+}
+
+.mayor-name-dialog__label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ui-text);
+}
+
+.mayor-name-dialog__input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  font-size: 1rem;
+  color: var(--ui-well-fg);
+  background-color: var(--ui-well-bg);
+  border: none;
+  box-shadow: var(--ui-well-edge);
+  border-radius: var(--ui-well-radius);
+}
+
+.mayor-name-dialog__error {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ui-danger);
+}
+
+.mayor-name-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.mayor-name-dialog__btn {
+  padding: 6px 18px;
+  font-size: 1rem;
+  border: none;
+  border-radius: var(--ui-key-radius);
+  background-color: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
+  cursor: pointer;
+}
+
+.mayor-name-dialog__btn:hover:not(:disabled) {
+  background-color: var(--ui-key-hover);
+}
+
+.mayor-name-dialog__btn--primary {
+  font-weight: 600;
+  background-color: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
+}
+
+.mayor-name-dialog__btn--primary:hover:not(:disabled) {
+  background-color: var(--ui-key-on-hover);
+}

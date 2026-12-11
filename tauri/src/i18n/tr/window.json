@@ -62,7 +62,9 @@
     "agent_creation": "Ekonomik aktör oluştur",
     "resource_edit": "Kaynakları düzenle",
     "property_edit": "Özellikleri düzenle",
-    "city_expansion_proposal": "Şehir Genişletme Önerisi"
+    "city_expansion_proposal": "Şehir Genişletme Önerisi",
+    "mayor_office_letter": "Belediye Başkanı Makamı",
+    "mayor_office_name": "Şehir Adı"
   },
   "cityMap": {
     "layers": {

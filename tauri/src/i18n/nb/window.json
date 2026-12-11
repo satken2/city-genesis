@@ -62,7 +62,9 @@
     "agent_creation": "Opprett økonomisk aktør",
     "resource_edit": "Rediger ressurser",
     "property_edit": "Rediger egenskaper",
-    "city_expansion_proposal": "Forslag til byutvidelse"
+    "city_expansion_proposal": "Forslag til byutvidelse",
+    "mayor_office_letter": "Ordførerens kontor",
+    "mayor_office_name": "Bynavn"
   },
   "cityMap": {
     "layers": {

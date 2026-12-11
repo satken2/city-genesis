@@ -133,5 +133,9 @@
     "SCENARIO_OPTION_FIXED": "No se puede cambiar una configuración fijada por el escenario.",
     "SCENARIO_OPTION_INVALID": "Un valor de la configuración inicial no es válido.",
     "HEIGHTMAP_INVALID": "No se puede importar este archivo de elevación. Revisa el formato (PNG en escala de grises o .npy) y los valores introducidos."
+  },
+  "mayorOffice": {
+    "chairTooltip": "Tomar posesión y empezar",
+    "mayorTitle": "Alcalde"
   }
 }

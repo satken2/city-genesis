@@ -62,7 +62,9 @@
     "agent_creation": "建立經濟主體",
     "resource_edit": "資源編輯",
     "property_edit": "屬性編輯",
-    "city_expansion_proposal": "城市擴展建議"
+    "city_expansion_proposal": "城市擴展建議",
+    "mayor_office_letter": "市長辦公室",
+    "mayor_office_name": "變更城市名稱"
   },
   "cityMap": {
     "layers": {

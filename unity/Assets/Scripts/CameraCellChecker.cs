@@ -47,7 +47,9 @@ public class CameraCellChecker : MonoBehaviour
         nextCheck = Time.unscaledTime + 0.1f;
         if (!viewState.Update(gameCamera)) return;
         Vector3 centerPoint;
-        if (!DriveMode.TryGetLoadCenter(out centerPoint) && !TryGetGroundHitPoint(out centerPoint)) centerPoint = gameCamera.transform.position;
+        if (!InteriorMode.TryGetLoadCenter(out centerPoint)
+            && !DriveMode.TryGetLoadCenter(out centerPoint)
+            && !TryGetGroundHitPoint(out centerPoint)) centerPoint = gameCamera.transform.position;
         CurrentWorldPosition = centerPoint;
         CurrentCellIndex = TerrainManager.WorldToCell(centerPoint);
         OnCellIndexChanged(CurrentCellIndex);

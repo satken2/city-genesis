@@ -62,7 +62,9 @@
     "agent_creation": "Opret aktør",
     "resource_edit": "Rediger ressourcer",
     "property_edit": "Rediger egenskaber",
-    "city_expansion_proposal": "Forslag til byudvidelse"
+    "city_expansion_proposal": "Forslag til byudvidelse",
+    "mayor_office_letter": "Borgmesterens kontor",
+    "mayor_office_name": "Bynavn"
   },
   "cityMap": {
     "layers": {

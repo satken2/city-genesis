@@ -7,7 +7,7 @@ import { openingGraphicReady, openingShown } from "./opening";
 import { DEVELOPMENT } from "./config";
 import { emit, emitTo } from "./events";
 import { requestAppExit } from "./process";
-import { beginInitialLoading, publishBackendConnection, publishVerification, sendGameStartIpc } from "./session";
+import { beginInitialLoading, openMayorOfficeIfNeeded, publishBackendConnection, publishVerification, sendGameStartIpc } from "./session";
 import { state, type EntityRef, type OpenWindowPayload } from "./state";
 import { definition } from "./version";
 import { LABEL_COCKPIT, closeAllPopupWindows, normalizeOpenWindowPayload, openWindow, reassertTopmost, setUiCloaked, syncSystemMenuState } from "./windows";
@@ -136,6 +136,8 @@ const BROADCAST_EVENTS = new Set([
   "asset_manager:models",
   "asset_manager:thumbnail",
   "asset_manager:preview",
+  "interior:state",
+  "interior:hotspot_clicked",
 ]);
 
 /** 常駐するコックピットだけが扱うもの。 */
@@ -171,9 +173,14 @@ async function handleIncomingMessage(envelope: Envelope): Promise<void> {
     case "epoch:darkened":
       if (state.epochPresentationId !== null && payload?.id === state.epochPresentationId) emit(envelope.event, payload);
       break;
-    case "view:ui_visibility":
-      setUiCloaked(!(typeof payload?.visible === "boolean" ? payload.visible : true));
+    case "view:ui_visibility": {
+      const visible = typeof payload?.visible === "boolean" ? payload.visible : true;
+      const keepTypes = Array.isArray(payload?.keep_window_types)
+        ? payload.keep_window_types.filter((item): item is string => typeof item === "string")
+        : [];
+      setUiCloaked(!visible, keepTypes);
       break;
+    }
     case "system:ping":
       sendToParent(makeEnvelope("tauri", "parent", "system:pong", {}));
       break;
@@ -186,7 +193,12 @@ async function handleIncomingMessage(envelope: Envelope): Promise<void> {
     case "game:loaded": {
       const loadingId = typeof payload?.loading_id === "number" ? payload.loading_id : null;
       if (state.isLoading && state.loadingStarted && !state.awaitingParameterSetup && loadingId === state.loadingId) {
+        const firstReady = !state.graphicLoadReady;
         state.graphicLoadReady = true;
+        if (firstReady) {
+          const nextScenario = (state.introDialog as Record<string, unknown> | null)?.nextScenario;
+          if (nextScenario) openMayorOfficeIfNeeded(nextScenario);
+        }
       }
       break;
     }

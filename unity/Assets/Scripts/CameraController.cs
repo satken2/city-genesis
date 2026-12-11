@@ -90,7 +90,8 @@ public partial class CameraController : MonoBehaviour
     private bool isFlyMode = false;
     private float lookYaw;   // Horizontal viewing angle in fly/capture mode (degrees about the world Y axis).
     private float lookPitch; // Pitch angle in fly/capture mode, in degrees.
-    private bool tauriUiHidden; // Whether a request to hide Tauri's UI has been sent for fly/capture mode or an active drive.
+    private bool tauriUiHidden; // Whether a request to hide Tauri's UI has been sent for fly/capture/drive/interior mode.
+    private string tauriUiKeepKey = ""; // Serialized keep_window_types last sent with view:ui_visibility.
 
     // TerrainManager reference used to clamp the camera to the map (heightmap) bounds.
     // Retained because GetMapWidth / GetMapHeight are instance methods; resolved lazily on first use.
@@ -352,7 +353,8 @@ public partial class CameraController : MonoBehaviour
     /// </summary>
     public void SuspendCameraSync()
     {
-        // Fly/capture mode hides Tauri's UI, so always exit before switching cities or returning to the menu.
+        // Fly/capture/interior modes hide Tauri's UI, so always exit before switching cities or returning to the menu.
+        InteriorMode.Instance?.ForceCloseImmediate();
         StopCinematicMode();
         SetFlyMode(false);
         syncEnabled = false;
@@ -411,7 +413,7 @@ public partial class CameraController : MonoBehaviour
     private void LateUpdate()
     {
         UpdateMenuBlur();
-        if (DriveMode.IsOpen) return;
+        if (DriveMode.IsOpen || InteriorMode.IsActive) return;
         // Do not save views from the observation-only window; the saved view belongs to the working window.
         if (!syncEnabled || ViewerSession.Enabled) return;
         if (GameStateManager.Instance != null && !GameStateManager.Instance.IsGameStarted()) return;
@@ -512,7 +514,7 @@ public partial class CameraController : MonoBehaviour
             return;
         }
         if (GameStateManager.Instance != null && !GameStateManager.Instance.IsWorldVisible) return;
-        if (DriveMode.BlocksCamera || CitizenFollow.BlocksCamera) return;
+        if (DriveMode.BlocksCamera || CitizenFollow.BlocksCamera || InteriorMode.BlocksCamera) return;
         // In scenes with GameStateManager (the main game), reject all camera controls before game start
         // or while loading locks the camera.
         // Scenes without GameStateManager, such as standalone mesh tests,
@@ -824,7 +826,7 @@ public partial class CameraController : MonoBehaviour
 
     public void ToggleTopDownMode()
     {
-        if (DriveMode.IsOpen) return;
+        if (DriveMode.IsOpen || InteriorMode.IsActive) return;
         SetTopDownMode(!isTopDownMode);
     }
 
@@ -884,11 +886,16 @@ public partial class CameraController : MonoBehaviour
         bool exclusive = isFlyMode || IsCinematicMode;
         Cursor.lockState = exclusive ? CursorLockMode.Locked : CursorLockMode.None;
         Cursor.visible = !exclusive;
-        bool hideUi = exclusive || DriveMode.IsRiding;
-        if (tauriUiHidden != hideUi)
+        bool hideUi = exclusive || DriveMode.IsRiding || InteriorMode.IsActive;
+        string[] keepTypes = (!exclusive && !DriveMode.IsRiding && InteriorMode.IsActive)
+            ? InteriorMode.ActiveKeepWindowTypes
+            : null;
+        string keepKey = keepTypes != null && keepTypes.Length > 0 ? string.Join(",", keepTypes) : "";
+        if (tauriUiHidden != hideUi || (hideUi && tauriUiKeepKey != keepKey))
         {
             tauriUiHidden = hideUi;
-            IpcClient.Instance?.EmitUiVisibility(!hideUi);
+            tauriUiKeepKey = hideUi ? keepKey : "";
+            IpcClient.Instance?.EmitUiVisibility(!hideUi, keepTypes);
         }
 
         if (modeTextDisplayRef == null)
@@ -919,7 +926,7 @@ public partial class CameraController : MonoBehaviour
 
     public void ToggleFlyMode()
     {
-        if (DriveMode.IsOpen) return;
+        if (DriveMode.IsOpen || InteriorMode.IsActive) return;
         SetFlyMode(!isFlyMode);
     }
 

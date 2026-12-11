@@ -133,5 +133,9 @@
     "SCENARIO_OPTION_FIXED": "Instellingen die door het scenario zijn vastgelegd, kun je niet wijzigen.",
     "SCENARIO_OPTION_INVALID": "Een startinstelling heeft een ongeldige waarde.",
     "HEIGHTMAP_INVALID": "Dit hoogtebestand kan niet worden geïmporteerd. Controleer het formaat (PNG in grijstinten of .npy) en de ingevoerde waarden."
+  },
+  "mayorOffice": {
+    "chairTooltip": "Aantreden en starten",
+    "mayorTitle": "Burgemeester"
   }
 }

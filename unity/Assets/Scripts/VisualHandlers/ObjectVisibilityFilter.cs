@@ -19,6 +19,8 @@ public static class ObjectVisibilityFilter
 {
     private static readonly HashSet<int> hiddenBuildings = new HashSet<int>();
     private static readonly HashSet<int> hiddenPaths = new HashSet<int>();
+    // Host building temporarily hidden while viewing its interior; independent of user filter sets.
+    private static int? interiorHiddenBuildingId;
 
     /// <summary>Number of hidden buildings.</summary>
     public static int HiddenBuildingCount => hiddenBuildings.Count;
@@ -32,9 +34,20 @@ public static class ObjectVisibilityFilter
     /// <summary>Whether the filter hides the specified object.</summary>
     public static bool IsHidden(int objectType, int id)
     {
-        if (objectType == InputObjectType.BUILDING) return hiddenBuildings.Contains(id);
+        if (objectType == InputObjectType.BUILDING)
+            return (interiorHiddenBuildingId.HasValue && interiorHiddenBuildingId.Value == id)
+                || hiddenBuildings.Contains(id);
         if (objectType == InputObjectType.PATH) return hiddenPaths.Contains(id);
         return false;
+    }
+
+    /// <summary>Temporarily hide or restore the single host building currently entered in InteriorMode.</summary>
+    public static void SetInteriorHiddenBuilding(int? buildingId)
+    {
+        if (interiorHiddenBuildingId == buildingId) return;
+        interiorHiddenBuildingId = buildingId;
+        Revision++;
+        ApplyToExistingObjects();
     }
 
     /// <summary>
@@ -55,9 +68,10 @@ public static class ObjectVisibilityFilter
     /// <summary>Clear all hidden-object selections, such as on session reset.</summary>
     public static void Clear()
     {
-        if (hiddenBuildings.Count == 0 && hiddenPaths.Count == 0) return;
+        if (hiddenBuildings.Count == 0 && hiddenPaths.Count == 0 && !interiorHiddenBuildingId.HasValue) return;
         hiddenBuildings.Clear();
         hiddenPaths.Clear();
+        interiorHiddenBuildingId = null;
         Revision++;
         ApplyToExistingObjects();
     }

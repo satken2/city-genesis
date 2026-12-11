@@ -139,6 +139,7 @@ const commands: Record<string, Command> = {
     startLoadGame({ saveId: stringArg(args, "saveId", "start_load_game"), acceptBalanceChange: args.acceptBalanceChange as boolean | null }),
   get_frontend_status: () => getFrontendStatus(),
   get_core_version: () => coreInfo(),
+  get_steam_persona_name: () => null,
   create_session: (_caller, args) => createSession(args),
   end_session: () => endSession(),
   exit_app: () => {

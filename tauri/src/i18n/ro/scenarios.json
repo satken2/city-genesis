@@ -133,5 +133,9 @@
     "SCENARIO_OPTION_FIXED": "Setările fixate de scenariu nu pot fi schimbate.",
     "SCENARIO_OPTION_INVALID": "O setare de început are o valoare nevalidă.",
     "HEIGHTMAP_INVALID": "Acest fișier de altitudine nu poate fi importat. Verifică formatul (PNG în tonuri de gri sau .npy) și valorile introduse."
+  },
+  "mayorOffice": {
+    "chairTooltip": "Preia mandatul și începe",
+    "mayorTitle": "Primar"
   }
 }

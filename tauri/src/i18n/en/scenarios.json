@@ -133,5 +133,9 @@
     "SCENARIO_OPTION_FIXED": "Settings fixed by the scenario cannot be changed.",
     "SCENARIO_OPTION_INVALID": "A start setting has an invalid value.",
     "HEIGHTMAP_INVALID": "This elevation file cannot be imported. Check the format (grayscale PNG or .npy) and the values you entered."
+  },
+  "mayorOffice": {
+    "chairTooltip": "Take office & start",
+    "mayorTitle": "Mayor"
   }
 }

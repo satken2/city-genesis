@@ -169,8 +169,11 @@ public sealed class WeatherPrecipitation : MonoBehaviour
     {
         if (view == null || !view.isActiveAndEnabled) view = Camera.main;
         bool started = view != null && (OpeningMovie.HasLandscape || (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted()));
-        if (!started) { StopAll(); return; }
-        Vector3 focus = view.transform.position + view.transform.forward * 20f;
+        if (!started || InteriorMode.IsIsolatedStage) { StopAll(); return; }
+        // Keep rain/snow particles outside the window when viewing a room inside a building.
+        Vector3 focus = InteriorMode.TryGetWindowOutward(out Vector3 winOrigin, out Vector3 winOutward)
+            ? winOrigin + winOutward * 36f
+            : view.transform.position + view.transform.forward * 20f;
         Place(rain, ref rainEmitting, rainLevel > 0.01f && visibility > 0.01f, focus + Vector3.up * 22f);
         // Shift upwind by the expected wind drift so drifting snow collects around the camera.
         Vector3 snowAnchor = focus + Vector3.up * 4f - SnowWindVector() * Curve(SnowLife, snowLevel) * 0.5f;

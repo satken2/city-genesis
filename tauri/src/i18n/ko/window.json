@@ -62,7 +62,9 @@
     "agent_creation": "경제 주체 생성",
     "resource_edit": "자원 편집",
     "property_edit": "프로퍼티 편집",
-    "city_expansion_proposal": "도시 확장 제안"
+    "city_expansion_proposal": "도시 확장 제안",
+    "mayor_office_letter": "시장실",
+    "mayor_office_name": "도시 이름 변경"
   },
   "cityMap": {
     "layers": {

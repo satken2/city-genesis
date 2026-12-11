@@ -8,7 +8,7 @@ import { loadSettings, saveSettings } from "./settings";
 import { state } from "./state";
 
 export const LABEL = "hud-guide";
-const STARTUP_WINDOW_TYPES = ["development_notice", "scenario_start"];
+const STARTUP_WINDOW_TYPES = ["development_notice", "scenario_start", "mayor_office_letter"];
 
 export type GuideRect = { x: number; y: number; width: number; height: number };
 

@@ -62,7 +62,9 @@
     "agent_creation": "Wirtschaftsakteur erstellen",
     "resource_edit": "Ressourcen bearbeiten",
     "property_edit": "Eigenschaften bearbeiten",
-    "city_expansion_proposal": "Vorschlag zur Stadterweiterung"
+    "city_expansion_proposal": "Vorschlag zur Stadterweiterung",
+    "mayor_office_letter": "Büro des Bürgermeisters",
+    "mayor_office_name": "Stadtname"
   },
   "cityMap": {
     "layers": {

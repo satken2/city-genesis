@@ -81,12 +81,14 @@ const CityDevelopmentWindow = lazy(() => import("./components/development/CityDe
 const CityExpansionProposalWindow = lazy(() => import("./components/development/CityExpansionProposalWindow").then(m => ({ default: m.CityExpansionProposalWindow })));
 const ScenarioToolsWindow = lazy(() => import("./components/scenario/ScenarioToolsWindow").then(m => ({ default: m.ScenarioToolsWindow })));
 const AgentCreationPanel = lazy(() => import("./components/scenario/AgentCreationPanel").then(m => ({ default: m.AgentCreationPanel })));
+const MayorOfficeLetterWindow = lazy(() => import("./components/interior/MayorOfficeLetterWindow").then(m => ({ default: m.MayorOfficeLetterWindow })));
+const MayorOfficeNameWindow = lazy(() => import("./components/interior/MayorOfficeNameWindow").then(m => ({ default: m.MayorOfficeNameWindow })));
 // EpochReport is used only as a type; use a type-only import to exclude its implementation from the bundle.
 import type { EpochReport } from "./components/taskbar/EpochResultWindow";
 import type { PolicySelection } from "./components/policy/PolicyPlanningWindow";
 import type { ExpansionProposal } from "./components/development/CityExpansionProposalWindow";
 import type { PendingDirectAcquisition } from "./components/building/BuildingDirectAcquisitionConfirmWindow";
-import type { InfoDialogContent } from "./components/common/InfoDialogWindow";
+import type { InfoDialogContent, ScenarioIntro } from "./components/common/InfoDialogWindow";
 import type { VoiceRemark } from "./components/citizen/citizenVoiceRemark";
 import { emitConfirmDialogResult, type ConfirmDialogRequest } from "./utils/confirmDialog";
 import type { UnlockedAchievement } from "./utils/achievements";
@@ -114,7 +116,7 @@ import { MasterDataProvider } from "./contexts/MasterDataContext";
  * Window types with dedicated panels. Render these with dedicated components instead of the generic JSON
  * display.
  */
-const SPECIALIZED_PANEL_TYPES = new Set(["agent_detail", "parcel_detail", "zone_detail", "intersection_detail", "building_direct_acquisition", "confirm_dialog", "path_build", "path_shape_editor", "building_footprint_editor", "path_detail", "path_rebuild", "city_budget", "public_facilities", "transit_management", "transit_creation", "transit_detail", "road_detail", "settings", "credits", "asset_manager", "citizen_detail", "citizen_list", "top_page", "building_construction", "building_appearance", "parcel_creation", "save_load", "save_list", "scenario_manager", "scenario_tools", "scenario_sign", "scenario_metadata", "new_game", "city_government", "city_insignia", "climate_settings", "climate_effects", "system_stats", "resource_detail", "resource_edit", "prop_placement", "grading", "achievements", "city_regulation", "city_statistics", "display_options", "epoch_confirm", "city_notifications", "construction_projects", "epoch_result", "quest_complete", "achievement_unlocked", "info_dialog", "development_notice", "scenario_start", "terrain_editor", "terrain_3d_preview", "property_edit", "quest_edit", "city_map", "zone_edit", "city_development", "city_expansion_proposal", "agent_creation"]);
+const SPECIALIZED_PANEL_TYPES = new Set(["agent_detail", "parcel_detail", "zone_detail", "intersection_detail", "building_direct_acquisition", "confirm_dialog", "path_build", "path_shape_editor", "building_footprint_editor", "path_detail", "path_rebuild", "city_budget", "public_facilities", "transit_management", "transit_creation", "transit_detail", "road_detail", "settings", "credits", "asset_manager", "citizen_detail", "citizen_list", "top_page", "building_construction", "building_appearance", "parcel_creation", "save_load", "save_list", "scenario_manager", "scenario_tools", "scenario_sign", "scenario_metadata", "new_game", "city_government", "city_insignia", "climate_settings", "climate_effects", "system_stats", "resource_detail", "resource_edit", "prop_placement", "grading", "achievements", "city_regulation", "city_statistics", "display_options", "epoch_confirm", "city_notifications", "construction_projects", "epoch_result", "quest_complete", "achievement_unlocked", "info_dialog", "development_notice", "scenario_start", "mayor_office_letter", "mayor_office_name", "terrain_editor", "terrain_3d_preview", "property_edit", "quest_edit", "city_map", "zone_edit", "city_development", "city_expansion_proposal", "agent_creation"]);
 
 
 function App() {
@@ -398,6 +400,18 @@ function App() {
         <TipsWindow />
       ) : windowKind === "notification" ? (
         <NotificationWindow />
+      ) : windowKind === "popup" && context && context.window_type === "mayor_office_letter" ? (
+        <Suspense
+          key={`${context.window_type}:${context.label}:${context.open_seq}`}
+          fallback={null}
+        >
+          <MayorOfficeLetterWindow
+            key={String(windowExtra(context)?.openedAt ?? "")}
+            apiBaseUrl={context.api_base_url}
+            scenario={windowExtra(context)?.scenario as ScenarioIntro}
+            onClose={closeWindow}
+          />
+        </Suspense>
       ) : windowKind === "popup" && context ? (
         <main className={context.definition.chromeless ? "popup-shell popup-shell--chromeless" : "popup-shell"}>
           {!context.definition.chromeless && <header className="titlebar">
@@ -676,6 +690,13 @@ function App() {
               />
             ) : context.window_type === "info_dialog" || context.window_type === "development_notice" || context.window_type === "scenario_start" ? (
               <InfoDialogWindow apiBaseUrl={context.api_base_url} content={windowExtra(context) as InfoDialogContent} onClose={closeWindow} />
+            ) : context.window_type === "mayor_office_name" ? (
+              <MayorOfficeNameWindow
+                key={String(windowExtra(context)?.openedAt ?? "")}
+                apiBaseUrl={context.api_base_url}
+                initialName={(windowExtra(context)?.currentName as string | undefined) ?? ""}
+                onClose={closeWindow}
+              />
             ) : context.window_type === "city_map" ? (
               <CityMapWindow apiBaseUrl={context.api_base_url}
                 initialInfraProductId={windowExtra(context)?.initialInfraProductId as number | undefined} />

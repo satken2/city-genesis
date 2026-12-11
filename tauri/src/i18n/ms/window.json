@@ -62,7 +62,9 @@
     "agent_creation": "Cipta entiti ekonomi",
     "resource_edit": "Sunting sumber",
     "property_edit": "Sunting sifat",
-    "city_expansion_proposal": "Cadangan Peluasan Bandar"
+    "city_expansion_proposal": "Cadangan Peluasan Bandar",
+    "mayor_office_letter": "Pejabat Datuk Bandar",
+    "mayor_office_name": "Nama Bandar"
   },
   "cityMap": {
     "layers": {

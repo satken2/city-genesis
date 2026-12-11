@@ -278,9 +278,24 @@ export function setHudVisible(visible: boolean): void {
 /** iframe は常に 3D 画面の上にあるので、最前面の打ち直し(`reassert_topmost`)は要らない。 */
 export function reassertTopmost(): void {}
 
-/** フライ・撮影の間、表示状態を変えずに UI を全部隠す(`set_ui_cloaked`)。 */
-export function setUiCloaked(cloaked: boolean): void {
-  host.setCloaked(cloaked);
+/** フライ・撮影・室内モードの間、表示状態を変えずに UI を隠す(`set_ui_cloaked`)。keepWindowTypes の種別は除外する。 */
+export function setUiCloaked(cloaked: boolean, keepWindowTypes: string[] = []): void {
+  state.uiCloaked = cloaked;
+  state.uiCloakKeepTypes = cloaked ? keepWindowTypes : [];
+  reapplyUiCloak();
+}
+
+export function reapplyUiCloak(): void {
+  if (!state.uiCloaked) {
+    host.setCloaked(false);
+    return;
+  }
+  const kept = new Set<string>();
+  for (const w of state.openWindows.values()) {
+    if (!w.hidden && state.uiCloakKeepTypes.includes(w.windowType)) kept.add(w.label);
+  }
+  if (state.uiCloakKeepTypes.includes("tips")) kept.add("tips");
+  host.setCloaked(true, kept);
 }
 
 export function resizeIconPanel(height: number): void {
@@ -469,6 +484,7 @@ export async function openWindow(payload: OpenWindowPayload): Promise<void> {
     existing.params = payload.params;
     if (host.hasWindow(label)) {
       host.show(label);
+      reapplyUiCloak();
       host.focus(label);
       const context = toContext(label);
       if (context) emitTo(label, "window-context-updated", context);
@@ -499,6 +515,7 @@ export async function openWindow(payload: OpenWindowPayload): Promise<void> {
       host.setResizable(reuseLabel, definition.resizable);
       placePopup(reuseLabel, placement, definition.maximized);
       host.show(reuseLabel);
+      reapplyUiCloak();
       host.focus(reuseLabel);
       const context = toContext(reuseLabel);
       if (context) emitTo(reuseLabel, "window-context-updated", context);
@@ -522,6 +539,7 @@ export async function openWindow(payload: OpenWindowPayload): Promise<void> {
   host.createWindow(label, { url: appUrl(), placement, visible: false, title: definition.title, resizable: definition.resizable });
   if (definition.maximized) host.maximize(label);
   host.show(label);
+  reapplyUiCloak();
   host.focus(label);
   syncSystemMenuState(false);
 }
@@ -626,6 +644,9 @@ export function closeWindowByLabel(label: string): void {
     sendQuietly(windowType, "world:clear_highlights", { source: "path_rebuild" });
   } else if (windowType === "asset_manager") {
     sendQuietly(windowType, "asset_manager:preview_close", {});
+  } else if (windowType === "mayor_office_letter") {
+    sendQuietly(windowType, "interior:exit", {});
+    emit("mayor-office:closing", {});
   }
 
   const toDestroy: string[] = [];

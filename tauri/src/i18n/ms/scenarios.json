@@ -133,5 +133,9 @@
     "SCENARIO_OPTION_FIXED": "Tetapan yang ditetapkan oleh senario tidak boleh diubah.",
     "SCENARIO_OPTION_INVALID": "Nilai tetapan permulaan tidak sah.",
     "HEIGHTMAP_INVALID": "Fail ketinggian ini tidak dapat diimport. Semak format (PNG skala kelabu atau .npy) dan nilai yang dimasukkan."
+  },
+  "mayorOffice": {
+    "chairTooltip": "Mula bertugas",
+    "mayorTitle": "Datuk Bandar"
   }
 }

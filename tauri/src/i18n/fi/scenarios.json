@@ -133,5 +133,9 @@
     "SCENARIO_OPTION_FIXED": "Skenaarion lukitsemia asetuksia ei voi muuttaa.",
     "SCENARIO_OPTION_INVALID": "Aloitusasetuksen arvo on virheellinen.",
     "HEIGHTMAP_INVALID": "Tätä korkeustiedostoa ei voi tuoda. Tarkista muoto (harmaasävy-PNG tai .npy) ja syöttämäsi arvot."
+  },
+  "mayorOffice": {
+    "chairTooltip": "Astu virkaan ja aloita",
+    "mayorTitle": "Pormestari"
   }
 }

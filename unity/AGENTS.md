@@ -13,6 +13,7 @@ City Genesis の3D描画と入力を担当する Unity プロジェクト。都�
 | `VisualHandlers/` | 表示モード・ハイライト・可視化 |
 | `Vehicles/`・`Weather/` | 交通・環境・音の描画演出 |
 | `Animations/` | 建物の動きの描画演出 |
+| `Interior/` | 建物内部の閲覧・演出モード |
 | `Tutorial/` | UIから指示された一時的な案内と制限 |
 | `Utils/`・`UI/` | 共通処理と3D側のUI部品 |
 

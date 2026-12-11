@@ -24,12 +24,11 @@
  * The save format version is not shown; only missing packs and the reason a scenario cannot load appear.
  *
  * Start opens a settings confirmation overlay within the window, not a native popup. It lists only the start
- * settings chosen before loading because changing them afterwards renames or redraws the whole city (city language,
- * ground cover, asset pack) or cannot be changed at all (construction skipping and free supply, which lock achievements);
- * with none left, it only asks whether to start. During play, warn about unsaved changes
- * here. Keep the current city and Unity view until final Start.
+ * settings chosen before loading: city language, simulation days per epoch, ground cover, asset pack, and
+ * construction skipping / free supply (which lock achievements); with none left, it only asks whether to start.
+ * During play, warn about unsaved changes here. Keep the current city and Unity view until final Start.
  *
- * シナリオの都市が表示されたら試験版の案内を開く。「次へ」でシナリオの紹介と開始設定を並べたウィンドウを開く。
+ * シナリオの都市が表示されたら試験版の案内を開く。「次へ」で市長室の導入演出を開く。
  *
  * Scenario introductions are author-written multilingual text resolved in the display language, falling back to
  * English; the core resolves the initial city name in the city language. City language defaults to the app language.
@@ -61,7 +60,7 @@ import "./NewGameWindow.css";
 import { fetchApi } from "../../utils/api";
 import { STEAM_WISHLIST_LINK } from "../../utils/externalLinks";
 import { AssetPackEntry, SaveCompatibility, ScenarioEntry, ScenarioStartOption, fetchAssetPacks, prepareSaveLoad, saveError, scenarioDisplayTitle } from "../../utils/saves";
-import { ASSET_PACK_STANDARD, FREE_SUPPLY_OPTIONS, GROUND_COVER_TYPES, SKIP_CONSTRUCTION_OPTIONS } from "../../constants";
+import { ASSET_PACK_STANDARD, FREE_SUPPLY_OPTIONS, GROUND_COVER_TYPES, SIMULATION_DAYS_CHOICES, SKIP_CONSTRUCTION_OPTIONS } from "../../constants";
 import { SaveCompatibilityReason } from "../common/SaveVersionInfo";
 import type { InfoDialogContent, InfoDialogPage } from "../common/InfoDialogWindow";
 
@@ -171,7 +170,7 @@ function scenarioIntroOf(scenario: ScenarioEntry): InfoDialogContent {
   return {
     titleKey: "windowType.info_dialog",
     pages: [DEVELOPMENT_NOTICE],
-    buttonKey: "common.next",
+    buttonKey: "common.ok",
     nextScenario: { id, content_revision, scenario_title, scenario_city_name, scenario_description, scenario_objective },
   };
 }
@@ -242,6 +241,7 @@ export function NewGameWindow({
 
   // Input values in settings confirmation
   const [language, setLanguage] = useState("ja");
+  const [simulationDays, setSimulationDays] = useState<number>(SIMULATION_DAYS_CHOICES[0]);
   const [startOptions, setStartOptions] = useState(() => startOptionValuesOf(null));
   const [assists, setAssists] = useState(NO_ASSISTS);
   // Available additional asset packs and selected pack. Default to the scenario pack, or standard if unavailable.
@@ -318,6 +318,11 @@ export function NewGameWindow({
       // Default the city language to the app language so players start in their own language without extra action.
       const defaultLang = resolveSupportedLanguage(settings.language || i18n.language);
       setLanguage(defaultLang);
+      setSimulationDays(
+        (SIMULATION_DAYS_CHOICES as readonly number[]).includes(scenario.simulation_days)
+          ? scenario.simulation_days
+          : SIMULATION_DAYS_CHOICES[0],
+      );
       setStartOptions(startOptionValuesOf(scenario));
       setAssists(NO_ASSISTS);
       const packs = await fetchAssetPacks(apiBaseUrl).catch((): AssetPackEntry[] => []);
@@ -435,6 +440,7 @@ export function NewGameWindow({
         acceptBalanceChange: true,
         scenarioId: confirmSelection.scenarioId,
         language,
+        simulationDays: chosen("simulation_days", simulationDays),
         groundCover: chosen("ground_cover", startOptions.ground_cover),
         skipConstruction: chosenAssists("skip_construction"),
         freeSupply: chosenAssists("free_supply"),
@@ -448,7 +454,7 @@ export function NewGameWindow({
       setFailure(saveError(error, t) || t("newGame.startFailed"));
       setBusy(false);
     }
-  }, [apiBaseUrl, t, onClose, confirmSelection, hasCurrentGame, language, startOptions, assists, assetPack]);
+  }, [apiBaseUrl, t, onClose, confirmSelection, hasCurrentGame, language, simulationDays, startOptions, assists, assetPack]);
 
   /**
    * Close settings confirmation and return to tile selection.
@@ -718,6 +724,28 @@ export function NewGameWindow({
                         })}
                       </span>
                     )}
+                  </div>
+                )}
+
+                {/* Simulation days per epoch (scenario starts only) */}
+                {confirmScenario && !fixedOptions.has("simulation_days") && (
+                  <div className="new-game-confirm-field" data-option="simulation_days">
+                    <span className="new-game-confirm-label">{t("newGame.simulationDaysLabel")}</span>
+                    <div className="new-game-confirm-days">
+                      {SIMULATION_DAYS_CHOICES.map((days) => (
+                        <button
+                          key={days}
+                          className={`new-game-confirm-days-btn ${simulationDays === days ? "active" : ""}`}
+                          onClick={() => setSimulationDays(days)}
+                          disabled={busy}
+                          type="button"
+                          aria-pressed={simulationDays === days}
+                        >
+                          {t("newGame.daysOption", { days })}
+                        </button>
+                      ))}
+                    </div>
+                    <span className="new-game-confirm-note">{t("newGame.simulationDaysNote")}</span>
                   </div>
                 )}
 

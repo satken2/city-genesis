@@ -22,12 +22,13 @@ public partial class CameraController
 
     public bool IsCinematicMode => cinematicMode != CinematicMode.Off;
 
-    // Also block the frame when Esc exits fly or capture mode, preventing the same press from clearing the selection underneath.
-    public bool BlocksWorldInput => isFlyMode || IsCinematicMode || cameraModeExitFrame == Time.frameCount;
+    // Also block the frame when Esc exits fly, capture, or interior mode, preventing the same press from clearing the selection underneath.
+    public bool BlocksWorldInput => isFlyMode || IsCinematicMode || InteriorMode.BlocksWorldInput || cameraModeExitFrame == Time.frameCount;
 
     private bool CanStartCinematicMode()
     {
         return !DriveMode.IsOpen
+            && !InteriorMode.IsActive
             && (GameStateManager.Instance == null ||
                 (GameStateManager.Instance.IsGameStarted() && GameStateManager.Instance.IsWorldVisible))
             && (InputHandler.Instance == null || InputHandler.Instance.IsNormalMode);

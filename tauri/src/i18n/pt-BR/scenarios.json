@@ -133,5 +133,9 @@
     "SCENARIO_OPTION_FIXED": "Configurações fixadas pelo cenário não podem ser alteradas.",
     "SCENARIO_OPTION_INVALID": "Há um valor inválido nas configurações iniciais.",
     "HEIGHTMAP_INVALID": "Não é possível importar este arquivo de altitude. Verifique o formato (PNG em escala de cinza ou .npy) e os valores informados."
+  },
+  "mayorOffice": {
+    "chairTooltip": "Assumir o cargo e começar",
+    "mayorTitle": "Prefeito"
   }
 }

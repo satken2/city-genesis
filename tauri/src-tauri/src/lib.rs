@@ -428,11 +428,10 @@ fn close_registered_window(
 /// tutorial). Ask Unity to clear the previous city, hide topmenu and
 /// current popups, show Tips, then POST /api/v1/sessions to the backend.
 ///
-/// Pass extra parameters (language, ground cover, construction skipping, free supply, and asset pack) to the backend
+/// Pass extra parameters (language, simulation days, ground cover, construction skipping, free supply, and asset pack) to the backend
 /// as query parameters. Construction skipping and free supply are comma-separated choices.
 /// When loading a scenario, only settings not locked by the author may override scenario values (the core
-/// rejects different values for locked settings with 422). City name and simulation days are chosen after the
-/// city appears, in the scenario start window.
+/// rejects different values for locked settings with 422). City name and insignia are set in the mayor's office after the city appears.
 /// `intro_dialog` は都市の表示後に開く試験版の案内の内容。
 #[tauri::command]
 async fn create_session(
@@ -440,6 +439,7 @@ async fn create_session(
     state: tauri::State<'_, SharedState>,
     scenario_id: Option<String>,
     language: Option<String>,
+    simulation_days: Option<i32>,
     play_mode: Option<i32>,
     tutorial_id: Option<String>,
     accept_balance_change: Option<bool>,
@@ -454,8 +454,8 @@ async fn create_session(
         return Err("PLAY_MODE_FORBIDDEN".into());
     }
     log::info!(
-        "[create_session] scenario_id={:?} language={:?} play_mode={} tutorial_id={:?} ground_cover={:?} skip_construction={:?} free_supply={:?} asset_pack={:?}",
-        scenario_id, language, play_mode, tutorial_id, ground_cover, skip_construction, free_supply, asset_pack
+        "[create_session] scenario_id={:?} language={:?} simulation_days={:?} play_mode={} tutorial_id={:?} ground_cover={:?} skip_construction={:?} free_supply={:?} asset_pack={:?}",
+        scenario_id, language, simulation_days, play_mode, tutorial_id, ground_cover, skip_construction, free_supply, asset_pack
     );
 
     version::verify_core(state.inner()).await?;
@@ -500,6 +500,7 @@ async fn create_session(
     struct SessionParams {
         scenario_id: Option<String>,
         language: Option<String>,
+        simulation_days: Option<i32>,
         play_mode: i32,
         tutorial_id: Option<String>,
         accept_balance_change: bool,
@@ -511,6 +512,7 @@ async fn create_session(
     let query_params = SessionParams {
         scenario_id: scenario_id.clone(),
         language: language.clone(),
+        simulation_days,
         play_mode,
         tutorial_id: tutorial_id.clone(),
         accept_balance_change: accept_balance_change.unwrap_or(false),
@@ -1386,10 +1388,43 @@ fn send_game_start_ipc(state: &SharedState, _app: &tauri::AppHandle) {
     let _ = ipc::send_ui_action(state, "".into(), None, "game:start".into(), serde_json::json!({"loading_id": loading_id}));
 }
 
+/// Open the headless mayor's office controller if not already active so Unity enters the room behind the loading screen.
+pub(crate) fn open_mayor_office_if_needed(app: &tauri::AppHandle, state: &SharedState, scenario: serde_json::Value) {
+    let already_open = {
+        let guard = state.lock();
+        guard
+            .open_windows
+            .values()
+            .any(|w| !w.hidden && w.window_type == "mayor_office_letter")
+    };
+    if already_open {
+        return;
+    }
+    let opened_at = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_millis() as u64)
+        .unwrap_or(0);
+    let payload = messages::OpenWindowPayload {
+        window_type: "mayor_office_letter".into(),
+        entity: None,
+        params: Some(messages::OpenWindowParams {
+            preferred_position: None,
+            extra: Some(serde_json::json!({ "scenario": scenario, "openedAt": opened_at })),
+        }),
+    };
+    let (app, state) = (app.clone(), state.clone());
+    tauri::async_runtime::spawn(async move {
+        if let Err(err) = window::open_window(app, state, payload).await {
+            log::error!("[open_mayor_office_if_needed] Failed to open mayor's office controller: {err}");
+        }
+    });
+}
+
 fn show_game_controls(app: &tauri::AppHandle, state: &SharedState) {
     let _ = app.emit("initial-loading:finished", ());
     window::set_hud_visible(app, true);
     show_hintbar_if_enabled(app, state);
+    window::reapply_ui_cloak(app, state);
     let (tutorial_id, intro_dialog) = {
         let mut guard = state.lock();
         (guard.tutorial_id.clone(), guard.intro_dialog.take())
@@ -1407,6 +1442,9 @@ fn show_game_controls(app: &tauri::AppHandle, state: &SharedState) {
         let _ = app.emit("tutorial:show", tid);
     }
     if let Some(extra) = intro_dialog {
+        if let Some(scenario) = extra.get("nextScenario").filter(|v| !v.is_null()).cloned() {
+            open_mayor_office_if_needed(app, state, scenario);
+        }
         let payload = messages::OpenWindowPayload {
             window_type: "development_notice".into(),
             entity: None,
@@ -1892,6 +1930,19 @@ fn sync_steam_achievements(state: tauri::State<'_, SharedState>) {
     let _ = state;
 }
 
+/// Current Steam user's display name (persona name), or None without Steam integration.
+#[tauri::command]
+fn get_steam_persona_name() -> Option<String> {
+    #[cfg(feature = "steam")]
+    {
+        steam::persona_name()
+    }
+    #[cfg(not(feature = "steam"))]
+    {
+        None
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     setup_logging().unwrap_or_else(|e| eprintln!("Failed to initialize logging: {}", e));
@@ -2197,6 +2248,7 @@ pub fn run() {
             log_frontend_error,
             log_frontend_info,
             sync_steam_achievements,
+            get_steam_persona_name,
             show_notification,
             dismiss_notification,
             resize_notification_window,

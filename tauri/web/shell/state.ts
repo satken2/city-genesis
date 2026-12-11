@@ -142,6 +142,8 @@ export const state = {
   graphicVersion: null as string | null,
   epochPresentationId: null as string | null,
   systemMenuOpen: false,
+  uiCloaked: false,
+  uiCloakKeepTypes: [] as string[],
 };
 
 /** `get_window_context` の戻り値(WindowContextDto)。 */

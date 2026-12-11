@@ -62,7 +62,9 @@
     "agent_creation": "Tạo chủ thể kinh tế",
     "resource_edit": "Chỉnh sửa tài nguyên",
     "property_edit": "Chỉnh thuộc tính",
-    "city_expansion_proposal": "Đề xuất mở rộng thành phố"
+    "city_expansion_proposal": "Đề xuất mở rộng thành phố",
+    "mayor_office_letter": "Văn phòng Thị trưởng",
+    "mayor_office_name": "Tên thành phố"
   },
   "cityMap": {
     "layers": {

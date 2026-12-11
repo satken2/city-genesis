@@ -62,7 +62,9 @@
     "agent_creation": "Создание экономического субъекта",
     "resource_edit": "Редактирование ресурсов",
     "property_edit": "Редактирование свойств",
-    "city_expansion_proposal": "Предложение по расширению города"
+    "city_expansion_proposal": "Предложение по расширению города",
+    "mayor_office_letter": "Кабинет мэра",
+    "mayor_office_name": "Название города"
   },
   "cityMap": {
     "layers": {

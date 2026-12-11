@@ -62,7 +62,9 @@
     "agent_creation": "Create Agent",
     "resource_edit": "Edit Resources",
     "property_edit": "Edit Properties",
-    "city_expansion_proposal": "City Expansion Proposal"
+    "city_expansion_proposal": "City Expansion Proposal",
+    "mayor_office_letter": "Mayor's Office",
+    "mayor_office_name": "City Name"
   },
   "cityMap": {
     "layers": {

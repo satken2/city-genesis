@@ -110,6 +110,17 @@ pub fn game_language() -> Option<&'static str> {
     }
 }
 
+/// Current Steam user's display name (persona name), or None when Steam is unavailable.
+pub fn persona_name() -> Option<String> {
+    let name = CLIENT.get()?.friends().name();
+    let trimmed = name.trim();
+    if trimmed.is_empty() {
+        None
+    } else {
+        Some(trimmed.to_string())
+    }
+}
+
 /// Start core ticket verification on a separate thread. Do nothing if Steam initialization failed.
 pub fn start_verification(api_base_url: String) {
     let Some(client) = CLIENT.get().cloned() else { return };

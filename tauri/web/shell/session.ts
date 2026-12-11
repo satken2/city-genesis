@@ -22,6 +22,7 @@ import {
   openParameterSetupWindow,
   openTipsWindow,
   openWindow,
+  reapplyUiCloak,
   setHudVisible,
   showHintbarIfEnabled,
 } from "./windows";
@@ -186,10 +187,23 @@ export function sendGameStartIpc(): void {
   }
 }
 
+export function openMayorOfficeIfNeeded(scenario: unknown): void {
+  if (!scenario || typeof scenario !== "object") return;
+  for (const w of state.openWindows.values()) {
+    if (!w.hidden && w.windowType === "mayor_office_letter") return;
+  }
+  openWindow({
+    window_type: "mayor_office_letter",
+    entity: null,
+    params: { preferred_position: null, extra: { scenario, openedAt: Date.now() } },
+  }).catch((error) => console.error("[openMayorOfficeIfNeeded] Failed to open mayor's office controller:", error));
+}
+
 function showGameControls(): void {
   emit("initial-loading:finished", null);
   setHudVisible(true);
   showHintbarIfEnabled();
+  reapplyUiCloak();
   const introDialog = state.introDialog;
   state.introDialog = null;
   armHudGuide();
@@ -199,6 +213,8 @@ function showGameControls(): void {
   if (introDialog === null) startHudGuideIfDue();
   if (state.tutorialId !== null) emit("tutorial:show", state.tutorialId);
   if (introDialog !== null) {
+    const nextScenario = (introDialog as Record<string, unknown>)?.nextScenario;
+    if (nextScenario) openMayorOfficeIfNeeded(nextScenario);
     openWindow({ window_type: "development_notice", entity: null, params: { preferred_position: null, extra: introDialog } })
       .catch((error) => console.error("[showGameControls] Failed to open notice window:", error));
   }
@@ -388,6 +404,7 @@ async function fetchCity(base: string): Promise<unknown> {
 interface CreateSessionArgs {
   scenarioId?: string | null;
   language?: string | null;
+  simulationDays?: number | null;
   playMode?: number | null;
   tutorialId?: string | null;
   acceptBalanceChange?: boolean | null;
@@ -421,6 +438,7 @@ export async function createSession(args: CreateSessionArgs): Promise<void> {
   const optional: [string, unknown][] = [
     ["scenario_id", scenarioId],
     ["language", args.language],
+    ["simulation_days", args.simulationDays],
     ["play_mode", playMode],
     ["tutorial_id", args.tutorialId],
     ["accept_balance_change", args.acceptBalanceChange ?? false],

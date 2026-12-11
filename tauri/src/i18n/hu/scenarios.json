@@ -133,5 +133,9 @@
     "SCENARIO_OPTION_FIXED": "A forgatókönyv által rögzített beállítások nem módosíthatók.",
     "SCENARIO_OPTION_INVALID": "Egy kezdési beállítás értéke érvénytelen.",
     "HEIGHTMAP_INVALID": "Ez a domborzati fájl nem importálható. Ellenőrizd a formátumot (szürkeárnyalatos PNG vagy .npy) és a megadott értékeket."
+  },
+  "mayorOffice": {
+    "chairTooltip": "Hivatalba lépés és indítás",
+    "mayorTitle": "Polgármester"
   }
 }

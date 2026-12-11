@@ -133,5 +133,9 @@
     "SCENARIO_OPTION_FIXED": "Vom Szenario festgelegte Einstellungen können nicht geändert werden.",
     "SCENARIO_OPTION_INVALID": "Ein Wert der Starteinstellungen ist ungültig.",
     "HEIGHTMAP_INVALID": "Diese Höhendatei kann nicht importiert werden. Überprüfen Sie das Format (Graustufen-PNG oder .npy) und die eingegebenen Werte."
+  },
+  "mayorOffice": {
+    "chairTooltip": "Amt antreten & starten",
+    "mayorTitle": "Bürgermeister"
   }
 }

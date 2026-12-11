@@ -1,0 +1,90 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>
+/// Parameters for entering an interior view via `interior:enter`.
+/// Shared by the mayor's office intro and future household/building visits.
+/// </summary>
+public sealed class InteriorEnterRequest
+{
+    public string Kind;
+    public int? BuildingId;
+    public string Variant;
+    public string Floor;
+    public string[] KeepWindowTypes;
+    public Dictionary<string, string> Labels = new Dictionary<string, string>();
+    public Dictionary<string, object> Payload = new Dictionary<string, object>();
+
+    public string GetPayloadString(string key, string fallback = "")
+    {
+        if (Payload != null && Payload.TryGetValue(key, out object value) && value != null)
+            return value.ToString();
+        return fallback;
+    }
+
+    public bool GetPayloadBool(string key, bool fallback = false)
+    {
+        if (Payload == null || !Payload.TryGetValue(key, out object value) || value == null)
+            return fallback;
+        if (value is bool b) return b;
+        return bool.TryParse(value.ToString(), out bool parsed) ? parsed : fallback;
+    }
+
+    public string GetLabel(string key, string fallback = "")
+    {
+        if (Labels != null && Labels.TryGetValue(key, out string value) && !string.IsNullOrEmpty(value))
+            return value;
+        return fallback;
+    }
+}
+
+/// <summary>
+/// Incremental visual update while staying inside an interior (`interior:update`),
+/// such as refreshing the city nameplate texture without rebuilding the room.
+/// </summary>
+public sealed class InteriorUpdateRequest
+{
+    public Dictionary<string, object> Payload = new Dictionary<string, object>();
+
+    public string GetString(string key, string fallback = null)
+    {
+        if (Payload != null && Payload.TryGetValue(key, out object value) && value != null)
+            return value.ToString();
+        return fallback;
+    }
+}
+
+/// <summary>
+/// Camera framing and look-around constraints returned by a room builder in room-local space.
+/// Room-local +Z faces the front window / road; +Y is up.
+/// </summary>
+public struct InteriorViewConfig
+{
+    public Vector3 EyeLocal;
+    public Vector3 LookAtLocal;
+    public float MaxYawDelta;
+    public float MinPitch;
+    public float MaxPitch;
+    public float FieldOfView;
+    public float NearClipPlane;
+    public bool HasWindow;
+    public Vector3 WindowCenterLocal;
+    public string DefaultExitTransition;
+}
+
+/// <summary>
+/// Builder contract for a specific interior room kind (e.g. mayor_office, future household).
+/// </summary>
+public interface IInteriorRoomBuilder
+{
+    void Build(
+        Transform root,
+        InteriorEnterRequest request,
+        InteriorPlacementResult placement,
+        List<InteriorHotspot> hotspots,
+        out InteriorViewConfig viewConfig);
+
+    void UpdateRoom(InteriorUpdateRequest update);
+
+    void Dispose();
+}

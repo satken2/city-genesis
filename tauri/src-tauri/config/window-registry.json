@@ -595,6 +595,24 @@
     "policy": "single",
     "actions": []
   },
+  "mayor_office_letter": {
+    "title": "市長室",
+    "width": 1,
+    "height": 1,
+    "resizable": false,
+    "policy": "single",
+    "chromeless": true,
+    "empty_shell": true,
+    "actions": []
+  },
+  "mayor_office_name": {
+    "title": "都市名の変更",
+    "width": 420,
+    "height": 205,
+    "resizable": false,
+    "policy": "single",
+    "actions": []
+  },
   "terrain_editor": {
     "title": "地形エディタ",
     "width": 1600,

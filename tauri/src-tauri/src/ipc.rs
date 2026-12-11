@@ -798,9 +798,19 @@ pub fn handle_incoming_message(
             let _ = app.emit("world:map_pins", envelope.payload);
         }
         "view:ui_visibility" => {
-            // Start/end of fly or capture mode. Hide all UI to show only the 3D view while active.
+            // Start/end of fly, capture, drive, or interior mode. Cloak UI windows except any listed in keep_window_types.
             let visible = envelope.payload.get("visible").and_then(|v| v.as_bool()).unwrap_or(true);
-            window::set_ui_cloaked(app, !visible);
+            let keep_types: Vec<String> = envelope
+                .payload
+                .get("keep_window_types")
+                .and_then(|v| v.as_array())
+                .map(|arr| arr.iter().filter_map(|item| item.as_str().map(str::to_owned)).collect())
+                .unwrap_or_default();
+            window::set_ui_cloaked(app, state, !visible, keep_types);
+        }
+        "interior:state" | "interior:hotspot_clicked" => {
+            // Forward interior mode lifecycle and 3D hotspot clicks to open windows (e.g. mayor's office letter/name popups).
+            let _ = app.emit(&envelope.event, envelope.payload);
         }
         "citizen:follow_state" => {
             // Forward citizen following start/end (including Esc or entry into editing mode in Unity) to camera buttons in the citizen panel and tracking list.
@@ -851,9 +861,27 @@ pub fn handle_incoming_message(
         }
         "game:loaded" => {
             let loading_id = envelope.payload.get("loading_id").and_then(|v| v.as_u64());
-            let mut guard = state.lock();
-            if guard.is_loading && guard.loading_started && !guard.awaiting_parameter_setup && loading_id == Some(guard.loading_id) {
-                guard.graphic_load_ready = true;
+            let scenario_for_mayor = {
+                let mut guard = state.lock();
+                if guard.is_loading && guard.loading_started && !guard.awaiting_parameter_setup && loading_id == Some(guard.loading_id) {
+                    let first_ready = !guard.graphic_load_ready;
+                    guard.graphic_load_ready = true;
+                    if first_ready {
+                        guard
+                            .intro_dialog
+                            .as_ref()
+                            .and_then(|v| v.get("nextScenario"))
+                            .filter(|v| !v.is_null())
+                            .cloned()
+                    } else {
+                        None
+                    }
+                } else {
+                    None
+                }
+            };
+            if let Some(scenario) = scenario_for_mayor {
+                crate::open_mayor_office_if_needed(app, state, scenario);
             }
         }
         "opening:shown" => {
@@ -862,8 +890,8 @@ pub fn handle_incoming_message(
             }
         }
         "system:graphic_ready" => {
-            // A newly started Unity instance is not in fly or capture mode; restore UI hidden by the previous instance.
-            window::set_ui_cloaked(app, false);
+            // A newly started Unity instance is not in fly, capture, drive, or interior mode; restore UI hidden by the previous instance.
+            window::set_ui_cloaked(app, state, false, Vec::new());
             let expected = crate::version::definition();
             let compatible = envelope.payload["ipc_contract_version"] == expected["ipc_contract_version"]
                 && envelope.payload["core_compatible"] == true;
@@ -929,7 +957,7 @@ pub fn handle_incoming_message(
             // crashes. If Unity stops while waiting for rendering during development without a Unity
             // launch, game:loaded will never arrive; immediately switch Tips to the Start button. Restore
             // UI here as well, since stopping in fly or capture mode prevents the usual restore notification.
-            window::set_ui_cloaked(app, false);
+            window::set_ui_cloaked(app, state, false, Vec::new());
             let mut guard = state.lock();
             guard.graphic_connected = false;
             #[cfg(all(debug_assertions, dev))]

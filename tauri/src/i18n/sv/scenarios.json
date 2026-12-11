@@ -133,5 +133,9 @@
     "SCENARIO_OPTION_FIXED": "Inställningar som scenariot låser kan inte ändras.",
     "SCENARIO_OPTION_INVALID": "En startinställning har ett ogiltigt värde.",
     "HEIGHTMAP_INVALID": "Höjdfilen kan inte importeras. Kontrollera formatet (PNG i gråskala eller .npy) och värdena du angav."
+  },
+  "mayorOffice": {
+    "chairTooltip": "Tillträd och börja",
+    "mayorTitle": "Borgmästare"
   }
 }

@@ -118,6 +118,66 @@ export const IPC_EVENT_DRIVE_REQUEST = "drive:request";
 export async function openDriveMode(labels: Record<string, string>): Promise<void> {
   await invoke("send_window_action", { windowType: "cockpit", entity: null, action: "drive:open", params: labels });
 }
+/** Interior mode lifecycle notification from Unity (`interior:state`). */
+export type InteriorStateEvent = {
+  active: boolean;
+  kind: string;
+  building_id: number | null;
+  reason: "entered" | "exited" | "failed" | string;
+  steam_persona_name?: string | null;
+};
+export const IPC_EVENT_INTERIOR_STATE = "interior:state";
+/** Interactive object click inside an interior room (`interior:hotspot_clicked`). */
+export type InteriorHotspotEvent = { kind: string; hotspot: string };
+export const IPC_EVENT_INTERIOR_HOTSPOT_CLICKED = "interior:hotspot_clicked";
+/**
+ * Enter a rendering-only interior room in Unity (`interior:enter`).
+ * `buildingId=null` uses the isolated off-map stage (e.g. windowless mayor's office before city hall placement);
+ * a non-null ID hides that building and places the room on the chosen floor with real scenery outside.
+ */
+export async function sendInteriorEnter(params: {
+  windowType: string;
+  kind: string;
+  buildingId: number | null;
+  variant?: string;
+  floor?: string | number;
+  keepWindowTypes?: string[];
+  labels?: Record<string, string>;
+  payload?: Record<string, unknown>;
+}): Promise<void> {
+  await invoke("send_window_action", {
+    windowType: params.windowType,
+    entity: null,
+    action: "interior:enter",
+    params: {
+      kind: params.kind,
+      building_id: params.buildingId,
+      variant: params.variant ?? "",
+      floor: params.floor != null ? String(params.floor) : "top",
+      keep_window_types: params.keepWindowTypes ?? [],
+      labels: params.labels ?? {},
+      payload: params.payload ?? {},
+    },
+  });
+}
+/** Exit the active interior room with the requested transition (`pullout_overlook`, `fade_to_default`, `restore`, `immediate`). */
+export async function sendInteriorExit(windowType: string, transition?: string): Promise<void> {
+  await invoke("send_window_action", {
+    windowType,
+    entity: null,
+    action: "interior:exit",
+    params: { transition: transition ?? "" },
+  });
+}
+/** Push incremental visual updates into the open interior room (`interior:update`), such as a re-rendered nameplate PNG. */
+export async function sendInteriorUpdate(windowType: string, payload: Record<string, unknown>): Promise<void> {
+  await invoke("send_window_action", {
+    windowType,
+    entity: null,
+    action: "interior:update",
+    params: { payload },
+  });
+}
 /**
  * Start following a citizen in Unity. Unity creates the designated vehicle/pedestrian and route from the core's
  * estimated itinerary and follows by camera. Start/end notifications return via `citizen:follow_state`,

@@ -62,7 +62,9 @@
     "agent_creation": "Vytvoření ekonomického subjektu",
     "resource_edit": "Úprava zdrojů",
     "property_edit": "Úprava vlastností",
-    "city_expansion_proposal": "Návrh rozšíření města"
+    "city_expansion_proposal": "Návrh rozšíření města",
+    "mayor_office_letter": "Kancelář starosty",
+    "mayor_office_name": "Název města"
   },
   "cityMap": {
     "layers": {

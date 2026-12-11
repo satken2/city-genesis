@@ -31,6 +31,21 @@ public class SteamService : MonoBehaviour
     /// <summary>Whether SteamAPI.Init succeeded.</summary>
     public bool Initialized { get; private set; }
 
+    /// <summary>Current Steam user's display name (persona name), or null when Steam is unavailable.</summary>
+    public string PersonaName
+    {
+        get
+        {
+#if !DISABLESTEAMWORKS
+            if (!Initialized) return null;
+            string name = SteamFriends.GetPersonaName();
+            return string.IsNullOrWhiteSpace(name) ? null : name.Trim();
+#else
+            return null;
+#endif
+        }
+    }
+
     private void Awake()
     {
         if (Instance != null && Instance != this)

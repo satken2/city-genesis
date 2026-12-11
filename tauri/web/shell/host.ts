@@ -249,9 +249,13 @@ export function refitPopups(): void {
   }
 }
 
-/** 表示状態を変えずに全ウィンドウを隠す・戻す(DWM のクローキングに当たる)。 */
-export function setCloaked(cloaked: boolean): void {
-  layer.style.visibility = cloaked ? "hidden" : "";
+/** 表示状態を変えずにウィンドウを隠す・戻す(DWM のクローキングに当たる)。keepLabels のウィンドウは表示を保つ。 */
+export function setCloaked(cloaked: boolean, keepLabels?: ReadonlySet<string>): void {
+  layer.style.visibility = "";
+  for (const [label, entry] of windows) {
+    const hide = cloaked && !(keepLabels?.has(label) ?? false);
+    entry.box.style.visibility = hide ? "hidden" : "";
+  }
 }
 
 export function hideAll(): void {

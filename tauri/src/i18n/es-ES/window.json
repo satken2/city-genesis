@@ -62,7 +62,9 @@
     "agent_creation": "Crear agente económico",
     "resource_edit": "Editar recursos",
     "property_edit": "Editar propiedades",
-    "city_expansion_proposal": "Propuesta de expansión urbana"
+    "city_expansion_proposal": "Propuesta de expansión urbana",
+    "mayor_office_letter": "Despacho del Alcalde",
+    "mayor_office_name": "Nombre de la ciudad"
   },
   "cityMap": {
     "layers": {

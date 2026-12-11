@@ -133,5 +133,9 @@
     "SCENARIO_OPTION_FIXED": "Không thể thay đổi thiết lập đã được kịch bản cố định.",
     "SCENARIO_OPTION_INVALID": "Giá trị thiết lập khi bắt đầu không hợp lệ.",
     "HEIGHTMAP_INVALID": "Không thể nhập tệp cao độ này. Hãy kiểm tra định dạng (PNG thang độ xám hoặc .npy) và các giá trị đã nhập."
+  },
+  "mayorOffice": {
+    "chairTooltip": "Nhậm chức và bắt đầu",
+    "mayorTitle": "Thị trưởng"
   }
 }

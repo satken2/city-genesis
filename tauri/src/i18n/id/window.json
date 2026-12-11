@@ -62,7 +62,9 @@
     "agent_creation": "Buat pelaku ekonomi",
     "resource_edit": "Edit sumber daya",
     "property_edit": "Edit properti",
-    "city_expansion_proposal": "Usulan Perluasan Kota"
+    "city_expansion_proposal": "Usulan Perluasan Kota",
+    "mayor_office_letter": "Ruang Wali Kota",
+    "mayor_office_name": "Nama Kota"
   },
   "cityMap": {
     "layers": {

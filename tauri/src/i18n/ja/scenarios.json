@@ -133,5 +133,9 @@
     "SCENARIO_OPTION_FIXED": "シナリオで固定された設定は変更できません。",
     "SCENARIO_OPTION_INVALID": "開始設定の値が正しくありません。",
     "HEIGHTMAP_INVALID": "この標高ファイルは取り込めません。形式(グレースケールPNG・.npy)と入力値を確認してください。"
+  },
+  "mayorOffice": {
+    "chairTooltip": "就任して開始",
+    "mayorTitle": "市長"
   }
 }

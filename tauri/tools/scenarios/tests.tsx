@@ -7,6 +7,8 @@ import { ScenarioManagerWindow } from "../../src/components/scenario/ScenarioMan
 import { ScenarioMetadataWindow } from "../../src/components/scenario/ScenarioMetadataWindow";
 import { NewGameWindow } from "../../src/components/taskbar/NewGameWindow";
 import { InfoDialogWindow } from "../../src/components/common/InfoDialogWindow";
+import { MayorOfficeLetterWindow } from "../../src/components/interior/MayorOfficeLetterWindow";
+import { MayorOfficeNameWindow } from "../../src/components/interior/MayorOfficeNameWindow";
 import { SaveLoadWindow } from "../../src/components/taskbar/SaveLoadWindow";
 import { SaveListWindow } from "../../src/components/taskbar/SaveListWindow";
 import { SAVE_REQUEST_EVENT, errorCode, prepareSaveLoad, runSave, saveError, type SaveRequest } from "../../src/utils/saves";
@@ -718,8 +720,8 @@ assert.deepEqual(session.introDialog?.nextScenario?.scenario_description, entry.
   "the introduction matches the scenario details");
 assert.deepEqual([session.language, session.groundCover, session.assetPack], ["es-ES", 2, "standard"]);
 assert.deepEqual([session.skipConstruction, session.freeSupply], ["path", "electricity,vehicle_lease"], "assists are sent in the core's order");
-assert.ok(!("cityName" in session) && !("simulationDays" in session),
-  "city name and simulation days keep the scenario values until the start settings page");
+assert.ok(!("cityName" in session) && session.simulationDays === null,
+  "city name stays for the mayor's office and fixed simulation days keep the scenario value");
 delete state.results.load_app_settings;
 
 // チュートリアルは同梱の教材の都市から始まるので、地形の情報を出さずにIDだけを送る。
@@ -750,7 +752,7 @@ assert.equal(tutorialSession.introDialog, null, "tutorials open their own introd
 assert.ok(!("terrainMapId" in tutorialSession), "no terrain is sent for tutorials");
 await act(async () => { root.unmount(); });
 
-// 試験版の案内の「次へ」で、シナリオの紹介と開始設定を横に並べた別ウィンドウを開く。
+// 試験版の案内は市長室の手前に重ねて表示され、OK でそのまま閉じる(市長室自体はロード完了時に裏で入場済み)。
 let noticeClosed = 0;
 root = createRoot(container);
 await act(async () => { root.render(<InfoDialogWindow apiBaseUrl="http://test" content={session.introDialog} onClose={() => { noticeClosed++; }} />); });
@@ -758,39 +760,73 @@ await settle();
 assert.equal(container.querySelector(".info-dialog-heading")?.textContent, "newGame.developmentNotice.heading");
 assert.equal(container.querySelector(".info-dialog-image"), null, "the development notice renders without an image area");
 assert.equal(container.querySelector(".info-dialog-columns"), null);
-state.errors.open_registered_window = "UNKNOWN_ERROR";
-await act(async () => { button("common.next").click(); });
+await act(async () => { button("common.ok").click(); });
 await settle();
-assert.equal(noticeClosed, 0, "the notice stays open when the scenario start window fails to open");
-assert.ok(!button("common.next").disabled, "the scenario start window can be opened again");
-delete state.errors.open_registered_window;
-await act(async () => { button("common.next").click(); });
-await settle();
-const scenarioWindow = lastCall("open_registered_window");
-assert.equal(scenarioWindow.windowType, "scenario_start");
-assert.equal(scenarioWindow.params.extra.titleKey, "scenarios.startSettings");
-assert.equal(noticeClosed, 1, "opening the scenario start window closes the notice");
+assert.equal(noticeClosed, 1, "clicking OK dismisses the development notice over the already-loaded mayor's office");
 await act(async () => { root.unmount(); });
 
 let scenarioClosed = 0;
 root = createRoot(container);
-await act(async () => { root.render(<InfoDialogWindow apiBaseUrl="http://test" content={scenarioWindow.params.extra} onClose={() => { scenarioClosed++; }} />); });
+await act(async () => {
+  root.render(
+    <MayorOfficeLetterWindow
+      apiBaseUrl="http://test"
+      scenario={session.introDialog.nextScenario}
+      onClose={() => { scenarioClosed++; }}
+    />,
+  );
+});
 await settle();
-assert.equal(container.querySelector(".info-dialog-heading")?.textContent, "My scenario");
-assert.equal(container.querySelector(".info-dialog-text")?.textContent, "説明", "author text resolves in the display language");
-const startCityName = container.querySelector<HTMLInputElement>("#start-settings-city-name")!;
-assert.equal(startCityName.value, "港町", "the start settings begin with the loaded city's values");
-assert.ok(container.querySelector(".info-dialog .city-insignia-button"), "the emblem and flag open the editor from the start settings");
-assert.equal(container.querySelectorAll(".info-dialog-column").length, 2, "the introduction and the start settings sit side by side");
-await act(async () => { setText(startCityName, "新しい町"); });
-await act(async () => { container.querySelectorAll<HTMLButtonElement>(".new-game-confirm-days-btn")[0].click(); });
-const requestsBeforeStart = saveRequests.length;
-await act(async () => { button("newGame.startButton").click(); });
+assert.equal(container.innerHTML, "", "the mayor's office briefing renders on the 3D whiteboard with no overlay banner");
+const enterCall = lastCall("send_window_action");
+assert.equal(enterCall.action, "interior:enter");
+assert.equal(enterCall.params.kind, "mayor_office");
+assert.equal(enterCall.params.variant, "windowless", "without a city hall, the mayor's office uses the windowless room");
+assert.deepEqual(enterCall.params.keep_window_types, ["tips", "development_notice", "mayor_office_name", "city_insignia"],
+  "tips, notice, and edit popups stay visible over the 3D room");
+assert.ok("mayor_nameplate_png_base64" in enterCall.params.payload, "interior:enter includes the desk mayor nameplate payload");
+assert.ok("whiteboard_png_base64" in enterCall.params.payload, "interior:enter includes the 3D whiteboard briefing payload");
+
+await act(async () => {
+  await emit("interior:state", { active: true, kind: "mayor_office", building_id: null, reason: "entered", steam_persona_name: "satken2" });
+});
 await settle();
-assert.deepEqual(saveRequests.slice(requestsBeforeStart).map(request => [request.method, JSON.parse(String(request.body))]),
-  [["PATCH", { name: "新しい町", simulation_days: 7 }]]);
+assert.equal(lastCall("send_window_action").action, "interior:update", "Steam persona fallback from Unity updates the desk mayor nameplate");
+assert.ok("mayor_nameplate_png_base64" in lastCall("send_window_action").params.payload);
+
+await act(async () => { await emit("interior:hotspot_clicked", { kind: "mayor_office", hotspot: "city_flag" }); });
+await settle();
+assert.equal(lastCall("open_registered_window").windowType, "city_insignia", "clicking the wall flag opens the insignia editor");
+
+await act(async () => { await emit("interior:hotspot_clicked", { kind: "mayor_office", hotspot: "nameplate" }); });
+await settle();
+assert.equal(lastCall("open_registered_window").windowType, "mayor_office_name", "clicking the wall city plaque opens the city name dialog");
+
+const nameContainer = document.createElement("div");
+document.body.appendChild(nameContainer);
+const nameRoot = createRoot(nameContainer);
+let nameClosed = 0;
+await act(async () => {
+  nameRoot.render(<MayorOfficeNameWindow apiBaseUrl="http://test" initialName="港町" onClose={() => { nameClosed++; }} />);
+});
+await settle();
+const mayorNameInput = nameContainer.querySelector<HTMLInputElement>("#mayor-office-city-name")!;
+assert.equal(mayorNameInput.value, "港町", "the city name dialog starts with the loaded city name");
+await act(async () => { setText(mayorNameInput, "新しい町"); });
+const requestsBeforeRename = saveRequests.length;
+await act(async () => { nameContainer.querySelector<HTMLButtonElement>("button[type=submit]")!.click(); });
+await settle();
+assert.deepEqual(saveRequests.slice(requestsBeforeRename).map(request => [request.method, JSON.parse(String(request.body))]),
+  [["PATCH", { name: "新しい町" }]]);
 assert.ok(state.emitted.includes("city:renamed"), "the HUD learns the new name immediately");
-assert.equal(scenarioClosed, 1, "Start closes the scenario start window");
+assert.equal(nameClosed, 1, "saving closes the city name dialog");
+assert.equal(lastCall("send_window_action").action, "interior:update", "renaming updates the 3D wall city plaque");
+await act(async () => { nameRoot.unmount(); });
+nameContainer.remove();
+
+await act(async () => { await emit("interior:hotspot_clicked", { kind: "mayor_office", hotspot: "mayor_chair" }); });
+await settle();
+assert.equal(scenarioClosed, 1, "clicking the chair closes the mayor's office controller");
 saveRequests.length = 0;
 await act(async () => { root.unmount(); });
 

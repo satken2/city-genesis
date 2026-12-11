@@ -133,5 +133,9 @@
     "SCENARIO_OPTION_FIXED": "無法變更由場景固定的設定。",
     "SCENARIO_OPTION_INVALID": "開局設定的值不正確。",
     "HEIGHTMAP_INVALID": "無法匯入此高程檔案。請確認格式（灰階 PNG 或 .npy）與輸入值。"
+  },
+  "mayorOffice": {
+    "chairTooltip": "就職並開始",
+    "mayorTitle": "市長"
   }
 }

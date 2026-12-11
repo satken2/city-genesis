@@ -108,6 +108,10 @@ pub struct AppState {
     pub epoch_presentation_id: Option<String>,
     /// Last `system:menu_state` visibility sent to Unity (whether a visible `save_load` popup exists).
     pub system_menu_open: bool,
+    /// Whether Unity currently requests cloaking Tauri UI (fly, capture, drive, or interior mode).
+    pub ui_cloaked: bool,
+    /// Window types excluded from UI cloaking (e.g. mayor's office letter, name dialog, insignia editor).
+    pub ui_cloak_keep_types: Vec<String>,
 }
 
 #[derive(Clone)]
@@ -171,6 +175,8 @@ impl SharedState {
             graphic_version: None,
             epoch_presentation_id: None,
             system_menu_open: false,
+            ui_cloaked: false,
+            ui_cloak_keep_types: Vec::new(),
         })))
     }
 

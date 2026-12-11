@@ -62,7 +62,9 @@
     "agent_creation": "Skapa ekonomisk aktör",
     "resource_edit": "Redigera resurser",
     "property_edit": "Redigera egenskaper",
-    "city_expansion_proposal": "Förslag på stadsutbyggnad"
+    "city_expansion_proposal": "Förslag på stadsutbyggnad",
+    "mayor_office_letter": "Borgmästarens kontor",
+    "mayor_office_name": "Stadsnamn"
   },
   "cityMap": {
     "layers": {

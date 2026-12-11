@@ -62,7 +62,9 @@
     "agent_creation": "إنشاء جهة اقتصادية",
     "resource_edit": "تحرير الموارد",
     "property_edit": "تحرير الخصائص",
-    "city_expansion_proposal": "مقترح توسعة المدينة"
+    "city_expansion_proposal": "مقترح توسعة المدينة",
+    "mayor_office_letter": "مكتب العمدة",
+    "mayor_office_name": "اسم المدينة"
   },
   "cityMap": {
     "layers": {

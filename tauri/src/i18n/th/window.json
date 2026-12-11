@@ -62,7 +62,9 @@
     "agent_creation": "สร้างหน่วยเศรษฐกิจ",
     "resource_edit": "แก้ไขทรัพยากร",
     "property_edit": "แก้ไขคุณสมบัติ",
-    "city_expansion_proposal": "ข้อเสนอการขยายเมือง"
+    "city_expansion_proposal": "ข้อเสนอการขยายเมือง",
+    "mayor_office_letter": "ห้องนายกเทศมนตรี",
+    "mayor_office_name": "ชื่อเมือง"
   },
   "cityMap": {
     "layers": {
