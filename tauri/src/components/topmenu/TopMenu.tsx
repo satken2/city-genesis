@@ -184,16 +184,19 @@ export function TopMenu({ apiBaseUrl }: { apiBaseUrl: string }) {
        * GitHub button.
        * At bottom center, stack the icon and repository name vertically.
        * Click opens the developer's GitHub repository in the default browser.
+       * Temporarily hidden; change `false` back to show it again.
        */}
-      <button
-        className="topmenu-btn topmenu-btn-github"
-        onClick={handleGitHub}
-        aria-label="satken2/city-genesis"
-        title="satken2/city-genesis"
-      >
-        <img src={githubIcon} alt="GitHub" className="topmenu-github-icon" />
-        <span className="topmenu-github-label">satken2/city-genesis</span>
-      </button>
+      {false && (
+        <button
+          className="topmenu-btn topmenu-btn-github"
+          onClick={handleGitHub}
+          aria-label="satken2/city-genesis"
+          title="satken2/city-genesis"
+        >
+          <img src={githubIcon} alt="GitHub" className="topmenu-github-icon" />
+          <span className="topmenu-github-label">satken2/city-genesis</span>
+        </button>
+      )}
 
       <div className="topmenu-versions">
         <span>Core {coreAvailable ? `v${coreVersion}` : t("topmenu.coreConnectionFailed")}</span>
