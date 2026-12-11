@@ -37,8 +37,8 @@ public sealed class CameraAmbience : MonoBehaviour
             if (ipc != null) ipc.OnAmbienceVolume += SetVolume;
         }
         var camera = Camera.main;
-        // Silence world ambience while initial loading and Tips hide the scene; start on game:reveal.
-        bool active = camera != null && (OpeningMovie.HasLandscape ||
+        // Silence world ambience while initial loading/Tips hide the scene or while inside an interior room.
+        bool active = camera != null && !InteriorMode.SuppressesWorldAudio && (OpeningMovie.HasLandscape ||
             (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted() && GameStateManager.Instance.IsWorldVisible));
         if (!active) { StopAudio(); return; }
         var position = camera.transform.position;

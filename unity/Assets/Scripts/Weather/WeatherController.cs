@@ -158,7 +158,7 @@ public sealed class WeatherController : MonoBehaviour
             query = StartCoroutine(ReadCity());
         float seconds = Time.unscaledDeltaTime;
         bool executing = ipc != null && ipc.EpochExecuting;
-        Clock.WorldPaused = TrafficClock.Paused;
+        Clock.WorldPaused = TrafficClock.Paused || InteriorMode.IsActive;
         if (Clock.Advance(seconds, executing) && !Locked)
         {
             cloudSeed = NewSeed();
@@ -376,7 +376,7 @@ public sealed class WeatherController : MonoBehaviour
 
     private void AdvanceWeather(float seconds)
     {
-        if (Clock.IsPresenting || TrafficClock.Paused) return;
+        if (Clock.IsPresenting || TrafficClock.Paused || InteriorMode.IsActive) return;
         if (blend < 1f) blend = Mathf.Min(1f, blend + seconds / blendSeconds);
         if (Locked) return;
         dwellLeft -= seconds;

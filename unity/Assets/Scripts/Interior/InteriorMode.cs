@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 /// <summary>
@@ -19,12 +21,15 @@ public sealed class InteriorMode : MonoBehaviour
     private const float FadeInDuration = 0.30f;
     private const float LookSensitivity = 0.14f;
     private const float ClickDragThresholdSqr = 36f;
+    // URP Light Layer 1 dedicated to interior rooms so the outdoor sun never lights or casts shadows inside.
+    public const uint InteriorLightLayer = 1u << 1;
 
     public static InteriorMode Instance { get; private set; }
     public static bool IsActive => Instance != null && Instance.active;
     public static bool BlocksCamera => IsActive;
     public static bool BlocksWorldInput => IsActive || (Instance != null && Instance.exitFrame == Time.frameCount);
     public static bool IsIsolatedStage => IsActive && Instance.placement.IsIsolated;
+    public static bool SuppressesWorldAudio => IsActive && Instance.roomRoot != null;
     public static string[] ActiveKeepWindowTypes => IsActive && !Instance.exiting ? Instance.keepWindowTypes : null;
 
     private static readonly Dictionary<string, Func<IInteriorRoomBuilder>> BuilderFactories =
@@ -65,6 +70,13 @@ public sealed class InteriorMode : MonoBehaviour
     private bool pendingClick;
     private Vector2 clickDownPos;
     private InteriorHotspot pressedHotspot;
+
+    // Saved sun light-layer state so outdoor sunlight is excluded from InteriorLightLayer only while inside a room.
+    private Light isolatedSun;
+    private UniversalAdditionalLightData isolatedSunData;
+    private RenderingLayerMask savedSunLightLayers;
+    private bool savedSunCustomShadowLayers;
+    private RenderingLayerMask savedSunShadowLayers;
 
     // Screen-space dark fade overlay used for windowless / isolated exits.
     private CanvasGroup fadeOverlay;
@@ -264,7 +276,7 @@ public sealed class InteriorMode : MonoBehaviour
             roomRoot.transform.position = snappedPos;
             placement.RoomPosition = snappedPos;
         }
-        AddInteriorLights(roomRoot.transform);
+        SetupInteriorLighting(roomRoot.transform);
 
         // Apply camera pose and projection.
         cameraRef.orthographic = false;
@@ -286,15 +298,96 @@ public sealed class InteriorMode : MonoBehaviour
         enterCoroutine = null;
     }
 
-    private void AddInteriorLights(Transform parent)
+    private void SetupInteriorLighting(Transform parent)
     {
-        CreatePointLight(parent, "InteriorCeilingLight", new Vector3(0.45f, 2.55f, 0.45f),
-            new Color(1f, 0.94f, 0.84f), 2.2f, 14f);
-        CreatePointLight(parent, "InteriorFillLight", new Vector3(-1.4f, 2.25f, -1.1f),
-            new Color(0.95f, 0.96f, 1f), 1.15f, 14f);
+        IsolateOutdoorSun();
+
+        // Provide generic warm indoor lighting if a room builder did not author fixture-specific lights.
+        if (parent.GetComponentsInChildren<Light>(true).Length == 0)
+        {
+            CreateRoomSpotLight(
+                parent, "InteriorKeyLight", new Vector3(0.45f, 2.58f, 0.45f), Quaternion.Euler(90f, 0f, 0f),
+                new Color(1f, 0.90f, 0.75f), 7.5f, 13f, 155f, 60f,
+                castShadows: GraphicsConfig.SunShadows, shadowStrength: 0.58f);
+            CreateRoomPointLight(
+                parent, "InteriorBounceLight", new Vector3(-0.6f, 2.20f, -1.1f),
+                new Color(1f, 0.95f, 0.88f), 2.8f, 11f);
+        }
+
+        // Route all interior renderers and indoor lights onto InteriorLightLayer so outdoor sun and indoor lights never mix.
+        foreach (Renderer renderer in parent.GetComponentsInChildren<Renderer>(true))
+        {
+            if (renderer != null) renderer.renderingLayerMask = InteriorLightLayer;
+        }
+        foreach (Light light in parent.GetComponentsInChildren<Light>(true))
+        {
+            if (light == null) continue;
+            var lightData = light.GetUniversalAdditionalLightData();
+            lightData.renderingLayers = InteriorLightLayer;
+            lightData.customShadowLayers = false;
+            if (light.shadows != LightShadows.None)
+                lightData.softShadowQuality = SoftShadowQuality.High;
+        }
+
+        CreateRoomReflectionProbe(parent);
     }
 
-    private static void CreatePointLight(Transform parent, string name, Vector3 localPos, Color color, float intensity, float range)
+    private void IsolateOutdoorSun()
+    {
+        RestoreOutdoorSun();
+        Light sun = RenderSettings.sun;
+        if (sun == null) return;
+        var data = sun.GetUniversalAdditionalLightData();
+        if (data == null) return;
+
+        isolatedSun = sun;
+        isolatedSunData = data;
+        savedSunLightLayers = data.renderingLayers;
+        savedSunCustomShadowLayers = data.customShadowLayers;
+        savedSunShadowLayers = data.shadowRenderingLayers;
+
+        uint sunMask = (uint)savedSunLightLayers & ~InteriorLightLayer;
+        if (sunMask == 0u) sunMask = 1u;
+        data.renderingLayers = sunMask;
+        if (savedSunCustomShadowLayers)
+        {
+            uint shadowMask = (uint)savedSunShadowLayers & ~InteriorLightLayer;
+            if (shadowMask == 0u) shadowMask = 1u;
+            data.shadowRenderingLayers = shadowMask;
+        }
+    }
+
+    private void RestoreOutdoorSun()
+    {
+        if (isolatedSun != null && isolatedSunData != null)
+        {
+            isolatedSunData.renderingLayers = savedSunLightLayers;
+            isolatedSunData.customShadowLayers = savedSunCustomShadowLayers;
+            isolatedSunData.shadowRenderingLayers = savedSunShadowLayers;
+        }
+        isolatedSun = null;
+        isolatedSunData = null;
+    }
+
+    private static void CreateRoomReflectionProbe(Transform parent)
+    {
+        var go = new GameObject("InteriorReflectionProbe");
+        go.transform.SetParent(parent, false);
+        go.transform.localPosition = new Vector3(0f, 1.7f, 0f);
+        var probe = go.AddComponent<ReflectionProbe>();
+        probe.mode = ReflectionProbeMode.Realtime;
+        probe.refreshMode = ReflectionProbeRefreshMode.ViaScripting;
+        probe.timeSlicingMode = ReflectionProbeTimeSlicingMode.NoTimeSlicing;
+        probe.clearFlags = ReflectionProbeClearFlags.Skybox;
+        probe.boxProjection = true;
+        probe.size = new Vector3(8.0f, 3.8f, 6.6f);
+        probe.resolution = 128;
+        probe.importance = 10;
+        probe.RenderProbe();
+    }
+
+    public static Light CreateRoomPointLight(
+        Transform parent, string name, Vector3 localPos, Color color, float intensity, float range)
     {
         var go = new GameObject(name);
         go.transform.SetParent(parent, false);
@@ -306,6 +399,32 @@ public sealed class InteriorMode : MonoBehaviour
         light.range = range;
         light.shadows = LightShadows.None;
         light.renderMode = LightRenderMode.ForcePixel;
+        return light;
+    }
+
+    public static Light CreateRoomSpotLight(
+        Transform parent, string name, Vector3 localPos, Quaternion localRot, Color color,
+        float intensity, float range, float spotAngle, float innerSpotAngle,
+        bool castShadows = false, float shadowStrength = 0.6f)
+    {
+        var go = new GameObject(name);
+        go.transform.SetParent(parent, false);
+        go.transform.localPosition = localPos;
+        go.transform.localRotation = localRot;
+        var light = go.AddComponent<Light>();
+        light.type = LightType.Spot;
+        light.color = color;
+        light.intensity = intensity;
+        light.range = range;
+        light.spotAngle = spotAngle;
+        light.innerSpotAngle = innerSpotAngle;
+        light.shadows = castShadows ? LightShadows.Soft : LightShadows.None;
+        light.shadowStrength = shadowStrength;
+        light.shadowBias = 0.025f;
+        light.shadowNormalBias = 0.20f;
+        light.shadowNearPlane = 0.15f;
+        light.renderMode = LightRenderMode.ForcePixel;
+        return light;
     }
 
     private void Update()
@@ -508,6 +627,8 @@ public sealed class InteriorMode : MonoBehaviour
                 {
                     revealedBuilding = true;
                     CleanupRoomAndFilter();
+                    // Notify UI at the exact moment the camera leaves the room so city BGM fades in together with world ambience.
+                    IpcClient.Instance?.EmitInteriorState(true, currentKind, placement.BuildingId, "leaving");
                 }
 
                 // Face straight through the window until clearing the glass at uExit, then turn immediately with cubic ease-out.
@@ -541,6 +662,7 @@ public sealed class InteriorMode : MonoBehaviour
             }
             SetFadeAlpha(skipped ? 0f : 1f);
             CleanupRoomAndFilter();
+            IpcClient.Instance?.EmitInteriorState(true, currentKind, placement.BuildingId, "leaving");
             cameraRef.fieldOfView = savedFov;
             cameraRef.nearClipPlane = savedNear;
             cameraRef.transform.SetPositionAndRotation(targetPos, targetRot);
@@ -671,6 +793,7 @@ public sealed class InteriorMode : MonoBehaviour
 
     private void CleanupRoomAndFilter()
     {
+        RestoreOutdoorSun();
         SetHovered(null);
         hotspots.Clear();
         if (activeBuilder != null)

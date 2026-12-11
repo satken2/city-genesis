@@ -2,6 +2,12 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { loadAppSettings, type AppSettings } from "./settings";
 import { parseDaysSinceEpoch } from "./date";
+import {
+  INTERIOR_BGM_PRIORITY,
+  INTERIOR_BGM_REQUEST_ID,
+  IPC_EVENT_INTERIOR_STATE,
+  type InteriorStateEvent,
+} from "./ipc";
 
 import bgmDefault from "../assets/sounds/bgm-default.opus";
 import bgm01 from "../assets/sounds/bgm-01.opus";
@@ -34,6 +40,12 @@ const BGM_TRACKS: Record<string, string> = {
   "12": bgm12,
 };
 
+// Interior kind -> BGM track key ("none" silences city BGM until a dedicated room track is added).
+const INTERIOR_BGM_TRACKS: Record<string, string> = {
+  mayor_office: "none",
+};
+const INTERIOR_EXIT_FADE_IN_MS = 2000;
+
 export type BgmRequest = {
   id: string;
   track: string;
@@ -55,6 +67,8 @@ export class BgmManager {
 
   private masterVolume: number = 80;
   private bgmVolume: number = 60;
+  private fadeGain: number = 1;
+  private fadeTimerId: ReturnType<typeof setInterval> | null = null;
 
   private isGameActive: boolean = false;
   private currentMonth: number | null = null;
@@ -106,6 +120,10 @@ export class BgmManager {
         month = parsed.month;
       }
 
+      if (payload.current_save_id == null) {
+        this.overrideStack = this.overrideStack.filter((req) => req.id !== INTERIOR_BGM_REQUEST_ID);
+      }
+
       this.updateGameState(isGameActive, month);
     }).then((unlisten) => {
       if (this.destroyed) {
@@ -147,10 +165,29 @@ export class BgmManager {
     }).catch(console.error);
 
     // Listen to BGM release override event
-    listen<{ id: string }>("bgm:release", (event) => {
+    listen<{ id: string; fade_in_ms?: number }>("bgm:release", (event) => {
       if (this.destroyed) return;
       const payload = event.payload;
-      this.releaseBgm(payload.id);
+      this.releaseBgm(payload.id, payload.fade_in_ms ?? 0);
+    }).then((unlisten) => {
+      if (this.destroyed) {
+        unlisten();
+      } else {
+        this.unlistenFns.push(unlisten);
+      }
+    }).catch(console.error);
+
+    // Silence (or switch to dedicated) BGM while inside an interior room, and fade city BGM in when leaving.
+    listen<InteriorStateEvent>(IPC_EVENT_INTERIOR_STATE, ({ payload }) => {
+      if (this.destroyed || !payload) return;
+      if (payload.active && payload.reason !== "leaving") {
+        const track = INTERIOR_BGM_TRACKS[payload.kind];
+        if (track) {
+          this.requestBgm(INTERIOR_BGM_REQUEST_ID, track, INTERIOR_BGM_PRIORITY);
+        }
+      } else {
+        this.releaseBgm(INTERIOR_BGM_REQUEST_ID, INTERIOR_EXIT_FADE_IN_MS);
+      }
     }).then((unlisten) => {
       if (this.destroyed) {
         unlisten();
@@ -193,8 +230,41 @@ export class BgmManager {
   private updateVolume() {
     if (this.audio) {
       const volumeScale = (this.masterVolume / 100) * (this.bgmVolume / 100);
-      this.audio.volume = Math.max(0, Math.min(1, volumeScale));
+      this.audio.volume = Math.max(0, Math.min(1, volumeScale * this.fadeGain));
     }
+  }
+
+  private cancelFade() {
+    if (this.fadeTimerId !== null) {
+      clearInterval(this.fadeTimerId);
+      this.fadeTimerId = null;
+    }
+  }
+
+  private startFadeIn(audio: HTMLAudioElement, durationMs: number) {
+    this.cancelFade();
+    if (durationMs <= 0) {
+      this.fadeGain = 1;
+      this.updateVolume();
+      return;
+    }
+    this.fadeGain = 0;
+    this.updateVolume();
+    // Use setInterval rather than requestAnimationFrame so fade-in still ticks while the cockpit window is DWM-cloaked during exit.
+    const start = Date.now();
+    this.fadeTimerId = setInterval(() => {
+      if (this.destroyed || this.audio !== audio) {
+        this.cancelFade();
+        return;
+      }
+      const t = Math.min(1, Math.max(0, (Date.now() - start) / durationMs));
+      // Mild convex ramp sounds linear to human hearing on HTMLAudioElement's amplitude scale.
+      this.fadeGain = Math.pow(t, 1.4);
+      this.updateVolume();
+      if (t >= 1) {
+        this.cancelFade();
+      }
+    }, 33);
   }
 
   public updateGameState(isGameActive: boolean, month: number | null) {
@@ -224,9 +294,9 @@ export class BgmManager {
     this.evaluateTrack();
   }
 
-  public releaseBgm(id: string) {
+  public releaseBgm(id: string, fadeInMs: number = 0) {
     this.overrideStack = this.overrideStack.filter((req) => req.id !== id);
-    this.evaluateTrack();
+    this.evaluateTrack(fadeInMs);
   }
 
   private setOpeningStage(stage: number | null) {
@@ -245,7 +315,7 @@ export class BgmManager {
     return "default";
   }
 
-  private evaluateTrack() {
+  private evaluateTrack(fadeInMs: number = 0) {
     if (!this.isGameActive && this.openingStage === null) {
       this.stop();
       return;
@@ -270,10 +340,10 @@ export class BgmManager {
       return;
     }
 
-    this.play(targetTrackKey);
+    this.play(targetTrackKey, fadeInMs);
   }
 
-  private play(trackKey: string) {
+  private play(trackKey: string, fadeInMs: number = 0) {
     if (this.destroyed) return;
     const src = BGM_TRACKS[trackKey] || BGM_TRACKS.default;
 
@@ -282,16 +352,25 @@ export class BgmManager {
     this.audio = audio;
     this.currentTrackKey = trackKey;
     audio.loop = true;
+    this.fadeGain = fadeInMs > 0 ? 0 : 1;
     this.updateVolume();
 
-    void audio.play().catch((err) => {
-      if (this.audio !== audio) return;
-      this.stop();
-      console.error(`[BgmManager] Failed to play BGM track: ${trackKey}`, err);
-    });
+    void audio
+      .play()
+      .then(() => {
+        if (this.destroyed || this.audio !== audio) return;
+        if (fadeInMs > 0) this.startFadeIn(audio, fadeInMs);
+      })
+      .catch((err) => {
+        if (this.audio !== audio) return;
+        this.stop();
+        console.error(`[BgmManager] Failed to play BGM track: ${trackKey}`, err);
+      });
   }
 
   private stop() {
+    this.cancelFade();
+    this.fadeGain = 1;
     if (this.audio) {
       this.audio.pause();
       this.audio = null;

@@ -17,6 +17,8 @@ import { useTranslation } from "react-i18next";
 
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import {
+  INTERIOR_BGM_PRIORITY,
+  INTERIOR_BGM_REQUEST_ID,
   IPC_EVENT_INTERIOR_HOTSPOT_CLICKED,
   IPC_EVENT_INTERIOR_STATE,
   sendInteriorEnter,
@@ -107,6 +109,8 @@ export function MayorOfficeLetterWindow({ apiBaseUrl, scenario, onClose }: Mayor
   useEffect(() => {
     const controller = new AbortController();
     let disposed = false;
+    // Silence city BGM immediately while preparing the mayor's office so Tips dismissal never causes a brief audio blip.
+    void emit("bgm:request", { id: INTERIOR_BGM_REQUEST_ID, track: "none", priority: INTERIOR_BGM_PRIORITY }).catch(() => {});
 
     const startInterior = async () => {
       let loadedThumb: { image: HTMLImageElement; revoke: () => void } | null = null;
@@ -167,6 +171,9 @@ export function MayorOfficeLetterWindow({ apiBaseUrl, scenario, onClose }: Mayor
         });
       } catch (err) {
         if (!disposed && !controller.signal.aborted) {
+          if (!enteredRef.current) {
+            void emit("bgm:release", { id: INTERIOR_BGM_REQUEST_ID }).catch(() => {});
+          }
           const message = `[MayorOfficeLetterWindow] Failed to enter mayor's office: ${err instanceof Error ? err.message : String(err)}`;
           console.error(message);
           void invoke("log_frontend_error", { message }).catch(() => {});
@@ -181,6 +188,9 @@ export function MayorOfficeLetterWindow({ apiBaseUrl, scenario, onClose }: Mayor
     return () => {
       disposed = true;
       controller.abort();
+      if (!enteredRef.current) {
+        void emit("bgm:release", { id: INTERIOR_BGM_REQUEST_ID }).catch(() => {});
+      }
       if (!exitingRef.current && enteredRef.current) {
         exitingRef.current = true;
         void emit(EVENT_MAYOR_OFFICE_CLOSING).catch(() => {});

@@ -155,8 +155,8 @@ public sealed class VehicleAmbience : MonoBehaviour
             if (ipc != null) ipc.OnAmbienceVolume += SetVolume;
         }
         var camera = Camera.main;
-        // Silence vehicle loops while initial loading and Tips hide the scene; start on game:reveal.
-        bool active = camera != null && GameStateManager.Instance != null
+        // Silence vehicle loops while initial loading/Tips hide the scene or while inside an interior room.
+        bool active = camera != null && !InteriorMode.SuppressesWorldAudio && GameStateManager.Instance != null
             && GameStateManager.Instance.IsGameStarted() && GameStateManager.Instance.IsWorldVisible;
         if (!active) { StopAudio(); return; }
         running = true;

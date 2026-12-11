@@ -14,6 +14,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     private const string CityPlaqueSlotMaterial = "SLOT_CITY_NAMEPLATE";
     private const string MayorNameplateSlotMaterial = "SLOT_MAYOR_NAMEPLATE";
     private const string WhiteboardSlotMaterial = "SLOT_SCENARIO_WHITEBOARD";
+    private const string LampGlowMaterialPrefix = "MAT_LAMP_GLOW";
 
     private static readonly Vector3 MayorNameplateLocalPos = new Vector3(0.58f, 0.76f, 0.16f);
     private static readonly Vector3 MayorNameplateLocalEuler = new Vector3(0f, 14f, 0f);
@@ -30,6 +31,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     private Texture2D mayorNameplateTexture;
     private Material whiteboardMaterial;
     private Texture2D whiteboardTexture;
+    private Material lampGlowMaterial;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Register()
@@ -46,8 +48,11 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     {
         bool windowed = !placement.IsIsolated && request.Variant != "windowless";
 
-        InstantiatePart(windowed ? "shell_windowed" : "shell_windowless", root, Vector3.zero, Quaternion.identity);
-        InstantiatePart("furniture", root, Vector3.zero, Quaternion.identity);
+        GameObject shellGo = InstantiatePart(windowed ? "shell_windowed" : "shell_windowless", root, Vector3.zero, Quaternion.identity);
+        GameObject furnitureGo = InstantiatePart("furniture", root, Vector3.zero, Quaternion.identity);
+        ApplyEmissiveLampMaterial(shellGo);
+        ApplyEmissiveLampMaterial(furnitureGo);
+        BuildRoomLights(root, windowed);
 
         // Standing whiteboard on the left displaying the scenario briefing texture from Tauri.
         GameObject whiteboardGo = InstantiatePart("whiteboard", root, WhiteboardLocalPos, Quaternion.Euler(WhiteboardLocalEuler));
@@ -146,6 +151,94 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         DestroyRuntime(ref cityPlaqueTexture, ref cityPlaqueMaterial);
         DestroyRuntime(ref mayorNameplateTexture, ref mayorNameplateMaterial);
         DestroyRuntime(ref whiteboardTexture, ref whiteboardMaterial);
+        if (lampGlowMaterial != null)
+        {
+            UnityEngine.Object.Destroy(lampGlowMaterial);
+            lampGlowMaterial = null;
+        }
+    }
+
+    /// <summary>
+    /// Fixture-matched 4-light interior rig (stays within URP's 4-light per-object budget on all platforms):
+    /// shadow-casting ceiling pendant key, warm banker's desk lamp pool, cool window sky spill (or warm fill when windowless),
+    /// and a soft bounce light lifting the ceiling coffers, whiteboard, nameplate, and right-wall flag/plaque.
+    /// </summary>
+    private static void BuildRoomLights(Transform root, bool windowed)
+    {
+        // 1. Overhead pendant lamp (below opal globe at 0.45, 2.68, 0.45): warm key casting soft downward shadows.
+        InteriorMode.CreateRoomSpotLight(
+            root, "PendantKeyLight",
+            new Vector3(0.45f, 2.58f, 0.45f),
+            Quaternion.Euler(90f, 0f, 0f),
+            new Color(1.00f, 0.89f, 0.72f),
+            intensity: 8.0f,
+            range: 13f,
+            spotAngle: 160f,
+            innerSpotAngle: 65f,
+            castShadows: GraphicsConfig.SunShadows,
+            shadowStrength: 0.60f);
+
+        // 2. Banker's desk lamp (under green glass shade at 1.29, 1.085, 0.71): intimate warm amber pool on the desk.
+        InteriorMode.CreateRoomPointLight(
+            root, "DeskLampLight",
+            new Vector3(1.27f, 1.00f, 0.69f),
+            new Color(1.00f, 0.78f, 0.46f),
+            intensity: 0.26f,
+            range: 3.0f);
+
+        // 3. Window daylight sky spill (cool-neutral contrast) or cozy warm fill for windowless offices.
+        if (windowed)
+        {
+            InteriorMode.CreateRoomPointLight(
+                root, "WindowDaylightFill",
+                new Vector3(0.0f, 2.15f, 2.75f),
+                new Color(0.76f, 0.87f, 1.00f),
+                intensity: 4.2f,
+                range: 10.5f);
+        }
+        else
+        {
+            InteriorMode.CreateRoomPointLight(
+                root, "WindowlessFrontFill",
+                new Vector3(0.0f, 2.25f, 1.90f),
+                new Color(1.00f, 0.90f, 0.75f),
+                intensity: 3.2f,
+                range: 10.5f);
+        }
+
+        // 4. Soft interior bounce lifting ceiling coffers, whiteboard, desk nameplate, and right-wall flag/plaque.
+        InteriorMode.CreateRoomPointLight(
+            root, "InteriorBounceFill",
+            new Vector3(1.55f, 2.15f, -0.55f),
+            new Color(1.00f, 0.94f, 0.86f),
+            intensity: 3.2f,
+            range: 11.5f);
+    }
+
+    private void ApplyEmissiveLampMaterial(GameObject root)
+    {
+        if (root == null) return;
+        foreach (Renderer renderer in root.GetComponentsInChildren<Renderer>(true))
+        {
+            if (renderer == null) continue;
+            Material[] mats = renderer.sharedMaterials;
+            bool changed = false;
+            for (int i = 0; i < mats.Length; i++)
+            {
+                Material src = mats[i];
+                if (src == null || !src.name.StartsWith(LampGlowMaterialPrefix, StringComparison.Ordinal)) continue;
+                if (lampGlowMaterial == null)
+                {
+                    lampGlowMaterial = new Material(src) { name = LampGlowMaterialPrefix + " (Runtime Emissive)" };
+                    lampGlowMaterial.EnableKeyword("_EMISSION");
+                    if (lampGlowMaterial.HasProperty("_EmissionColor"))
+                        lampGlowMaterial.SetColor("_EmissionColor", new Color(1.0f, 0.86f, 0.58f) * 2.2f);
+                }
+                mats[i] = lampGlowMaterial;
+                changed = true;
+            }
+            if (changed) renderer.sharedMaterials = mats;
+        }
     }
 
     private static void DestroyRuntime(ref Texture2D tex, ref Material mat)
