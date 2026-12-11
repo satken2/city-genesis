@@ -612,14 +612,20 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
     }
 
     /// <summary>
-    /// Collider for a building that draws its far shape but must stay selectable: the footprint extruded to the distant box height.
+    /// Collider for a building that draws its far shape but must stay selectable: the footprint extruded to the distant box height
+    /// (prebuilt buildings use their fixed parcel-wide picking volume unless collapsed).
     /// </summary>
     public static Mesh GenerateFarCollider(BuildingSummary buildingData)
     {
-        Vector2[] footprint = BuildingMeshUtils.GetFootprint(buildingData);
+        Vector2[] footprint = (buildingData.polygonArray != null && buildingData.polygonArray.Length >= 3)
+            ? BuildingMeshUtils.GetFootprint(buildingData)
+            : null;
+        if (GetModelType(buildingData) == Constants.MODEL_PREBUILT && buildingData.status != Constants.STATUS_COLLAPSED)
+        {
+            Vector2[] parcelFootprint = BuildingMeshUtils.ResolveParcelContext(buildingData, out _, out _);
+            return PreBuiltBuildingMeshBuilder.GenerateCollider(parcelFootprint, footprint);
+        }
         if (footprint == null || footprint.Length < 3) return null;
-        footprint = (Vector2[])footprint.Clone();
-        if (PolygonUtils.SignedArea(footprint) < 0f) System.Array.Reverse(footprint);
         return GenerateColliderMesh(footprint,
             GetFarBoxHeight(buildingData.variant, buildingData.landmark, buildingData.floors ?? 1, buildingData.status));
     }

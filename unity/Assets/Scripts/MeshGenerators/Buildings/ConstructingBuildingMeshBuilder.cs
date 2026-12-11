@@ -246,11 +246,14 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         }
 
         // --- 5. Collider ---
-        // Use the box of what stands for picking. Crane protrusions may remain outside the pickable area
-        // (same approach as prebuilt top protrusions). ParcelObject handles site (dirt) picking.
+        // Use the box of what stands for picking. Crane protrusions may remain outside the pickable area.
+        // Prebuilt buildings keep their completed picking volume (full parcel × fixed height) so tall site models
+        // or single-floor full-height height_per_floor values do not create oversized blocks.
         // Standing units are picked as when completed: by the site's surface and each unit.
         Mesh colliderMesh = standingCollider
-            ?? BuildingMeshBuilder.GenerateColliderMesh(footprint ?? dirtPolygon, Mathf.Max(site.Top, floorHeight));
+            ?? (modelType == Constants.MODEL_PREBUILT
+                ? PreBuiltBuildingMeshBuilder.GenerateCollider(parcelFootprint, footprint)
+                : BuildingMeshBuilder.GenerateColliderMesh(footprint ?? dirtPolygon, Mathf.Max(site.Top, floorHeight)));
 
         var result = new BuildingMeshResult(finalMesh, site.Materials.ToArray(), colliderMesh) { CraneTops = site.CraneTops };
         return BuildingMeshBuilder.MergeSubMeshes(result);

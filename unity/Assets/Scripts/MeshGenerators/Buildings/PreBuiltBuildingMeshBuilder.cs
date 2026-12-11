@@ -22,8 +22,8 @@ using GeneratedModels;
 ///   dimensions differing from floor height may leave gaps/overlaps with the next level; accepted by design.
 /// - Advance levels only for parts whose files exist, so top rests on the ground
 ///   when base/mid are absent (allowing a complete model in top alone).
-/// - Collider follows actual rendered top, keeping top/base pickable even when they exceed logical height
-/// (floors × floor height).
+/// - Collider extrudes the full parcel polygon (falling back to footprint) to COLLIDER_HEIGHT (5m),
+///   keeping wide grounds pickable without blocking clicks above or behind tall models.
 /// - Do not generate top-closing panels. Unlike modular wall parts, prebuilt parts
 ///   are complete 3D models and must close their visible top surfaces themselves.
 ///
@@ -39,6 +39,20 @@ using GeneratedModels;
 /// </summary>
 public class PreBuiltBuildingMeshBuilder : IBuildingMeshGenerator
 {
+    /// <summary>Collider extrusion height (m) for prebuilt buildings.</summary>
+    public const float COLLIDER_HEIGHT = 5f;
+
+    /// <summary>
+    /// Generate the picking collider for a prebuilt building: the full parcel polygon (falling back to footprint)
+    /// extruded to <see cref="COLLIDER_HEIGHT"/>. Extruding to the rendered top would turn wide grounds around tall
+    /// models (e.g. civic hall forecourts or wind turbines) into oversized invisible blocks.
+    /// </summary>
+    public static Mesh GenerateCollider(Vector2[] parcelFootprint, Vector2[] footprint)
+    {
+        Vector2[] polygon = (parcelFootprint != null && parcelFootprint.Length >= 3) ? parcelFootprint : footprint;
+        return BuildingMeshBuilder.GenerateColliderMesh(polygon, COLLIDER_HEIGHT);
+    }
+
     /// <summary>
     /// Generate a prebuilt building mesh from BuildingSummary.
     /// With isDynamic=true, fences/tiles/ground panels follow terrain.
@@ -76,10 +90,8 @@ public class PreBuiltBuildingMeshBuilder : IBuildingMeshGenerator
         // --- Stacking ---
         // Stack parts on the floor-height grid. Advance levels only for parts with existing files,
         // so top rests on the ground even without base/mid.
-        // maxDrawnTop is the actual rendered mesh top (used for collider height).
         // Unscaled base/top dimensions may differ from floor height, leaving gaps/overlaps; intentional.
         float stackY = 0f;
-        float maxDrawnTop = 0f;
 
         Vector2[] footprint = (buildingData.polygonArray != null && buildingData.polygonArray.Length >= 3)
             ? BuildingMeshUtils.GetFootprint(buildingData)
@@ -90,16 +102,16 @@ public class PreBuiltBuildingMeshBuilder : IBuildingMeshGenerator
         {
             rotation = BuildingRoadAccess.PrebuiltRotation(footprint);
         }
-        Vector2[] fenceFootprint = BuildingMeshUtils.ResolveParcelContext(
+        Vector2[] parcelFootprint = BuildingMeshUtils.ResolveParcelContext(
             buildingData, out ParcelSummary parcel, out Vector3 centerPointWorld);
+        Vector2[] fenceFootprint = parcelFootprint;
         Vector3 planScale = SiteGrading.PrebuiltScale(buildingData, footprint);
 
         // fitHeight=null means actual size without scaling (base/top). Only mid Y-scales to floor height.
         // Use alignByOrigin: true to align model origin to ground (or previous level's top).
         if (baseModule != null)
         {
-            float drawn = BuildingMeshUtils.AddStackedModule(baseModule, stackY, null, combineInstances, materials, temporaryMeshes, rotation: rotation, alignByOrigin: true, planScale: planScale);
-            maxDrawnTop = Mathf.Max(maxDrawnTop, stackY + drawn);
+            BuildingMeshUtils.AddStackedModule(baseModule, stackY, null, combineInstances, materials, temporaryMeshes, rotation: rotation, alignByOrigin: true, planScale: planScale);
             stackY += floorHeight;
         }
 
@@ -111,14 +123,12 @@ public class PreBuiltBuildingMeshBuilder : IBuildingMeshGenerator
             {
                 BuildingMeshUtils.AddStackedModule(middleModule, stackY, floorHeight, combineInstances, materials, temporaryMeshes, rotation: rotation, alignByOrigin: true, planScale: planScale);
                 stackY += floorHeight;
-                maxDrawnTop = Mathf.Max(maxDrawnTop, stackY);
             }
         }
 
         if (topModule != null)
         {
-            float drawn = BuildingMeshUtils.AddStackedModule(topModule, stackY, null, combineInstances, materials, temporaryMeshes, rotation: rotation, alignByOrigin: true, planScale: planScale);
-            maxDrawnTop = Mathf.Max(maxDrawnTop, stackY + drawn);
+            BuildingMeshUtils.AddStackedModule(topModule, stackY, null, combineInstances, materials, temporaryMeshes, rotation: rotation, alignByOrigin: true, planScale: planScale);
         }
 
         // --- Site decorations (fences/tiles/scatter/ground panels) ---
@@ -154,11 +164,7 @@ public class PreBuiltBuildingMeshBuilder : IBuildingMeshGenerator
 
         CleanupMeshes(temporaryMeshes);
 
-        // Match collider to actual rendered height, keeping parts pickable even when actual dimensions
-        // exceed logical height (floors × floor height), such as wind turbines.
-        Vector2[] colliderFootprint = footprint;
-        float colliderHeight = Mathf.Max(maxDrawnTop, floorHeight);
-        Mesh colliderMesh = BuildingMeshBuilder.GenerateColliderMesh(colliderFootprint, colliderHeight);
+        Mesh colliderMesh = GenerateCollider(parcelFootprint, footprint);
 
         return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(finalMesh, materials.ToArray(), colliderMesh));
     }
