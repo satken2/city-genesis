@@ -3,7 +3,7 @@
     "startButton": "Începe",
     "controls": {
       "title": "Comenzi de bază",
-      "description": "Află ce fel de oraș urmărești să construiești ca primar și cum se joacă: întâi planifici, apoi dai timpul înainte. După ce afli cum se mișcă camera, vei prelungi un drum, vei crea un cartier rezidențial nou și îi vei asigura locuințe, curent și apă.",
+      "description": "Află ce fel de oraș urmărești să construiești ca primar și cum se joacă: întâi planifici, apoi dai timpul înainte. După ce afli cum se mișcă camera, vei prelungi un drum, vei crea o zonă rezidențială nouă și îi vei asigura locuințe, curent și apă.",
       "step1": {
         "title": "Începe să construiești orașul ca primar",
         "role": "În City Genesis îți dezvolți orașul ca primar. Planifici construcția drumurilor și a facilităților, hotărăști cum se folosește terenul, stabilești impozitele și bugetele pentru serviciile publice. Treaba primarului este să creeze condițiile în care locuitorii și firmele pot trăi și lucra. Apasă „Următorul” pentru a continua.",
@@ -13,15 +13,15 @@
       },
       "step2": {
         "title": "Mișcă camera",
-        "description": "Camera se controlează așa: tragere cu stânga pentru a muta vederea, tragere cu dreapta pentru rotire, W, A, S, D (sau săgețile) pentru deplasare, Q și E pentru rotire, R și F pentru înălțime, rotița mouse-ului pentru zoom. Încearcă cât vrei, apoi apasă „Următorul”."
+        "description": "Camera se controlează așa: tragere cu stânga pentru a muta vederea, tragere cu dreapta pentru rotire, W, A, S, D (sau săgețile) pentru deplasare, Q și E pentru rotire, R și F pentru înălțime, rotița mouse-ului pentru zoom. Încearcă comenzile, apoi apasă „$t(tutorial.nextButton)”."
       },
       "step3": {
         "title": "Modul zbor și modul foto",
-        "description": "Camera are două moduri speciale. În „modul zbor” intri cu Shift+F: W, A, S, D te duc în direcția în care privești, cu mouse-ul te uiți în jur, iar cu R și F urci și cobori. Ieși cu Esc. „Modul foto” pornește din butonul din stânga sus și te plimbă în jurul orașului: cu mouse-ul te uiți în jur, Shift comută între rotire și deplasare, Space pune pauză, Backspace redă invers, iar Esc încheie. În ambele moduri panourile de pe ecran se ascund și reapar când ieși cu Esc. După ce le-ai încercat, ieși din ambele moduri și apasă „Următorul”."
+        "description": "În „modul zbor” intri cu Shift+F. W, A, S, D te deplasează în direcția în care privești, cu mouse-ul te uiți în jur, iar cu R și F urci și cobori. Ieși cu Esc. „Modul foto” pornește din butonul din stânga sus. Camera se rotește în jurul orașului și te poți uita în jur cu mouse-ul. Shift comută între rotire și deplasare, Space pune pauză, iar Backspace redă invers. În ambele moduri panourile de pe ecran se ascund. După ce le-ai încercat, revino la ecranul obișnuit cu Esc și apasă „$t(tutorial.nextButton)”."
       },
       "step4": {
         "title": "Vezi limitele orașului",
-        "description": "Camera se află la marginea de est a orașului. Poți construi în interiorul dreptunghiului în care terenul se vede în detaliu. Și camera rămâne în aceste limite. Apasă „$t(tutorial.nextButton)” pentru a începe amenajarea unui cartier."
+        "description": "Am mutat camera la marginea de est a orașului. Dreptunghiul în care terenul se vede în detaliu este terenul pe care poți construi. Și camera se mișcă doar în aceste limite. După ce apeși „$t(tutorial.nextButton)”, vei crea o zonă rezidențială nouă."
       },
       "step5": {
         "title": "Lasă orașul să crească singur",
@@ -31,7 +31,7 @@
       },
       "step6": {
         "title": "Prelungește drumul",
-        "description": "Acum vei crea efectiv un cartier rezidențial pentru noii locuitori. Fără drumuri care să le lege, locuințele și locurile de muncă nu folosesc la nimic: oamenii nu pot circula, iar mărfurile nu ajung. Mai întâi prelungește spre vest strada est-vest a orașului, ca să deschizi drumul spre noul cartier. Apasă „Drumuri, căi ferate și infrastructură” pe panoul cu pictograme ca să deschizi panoul de construcție.",
+        "description": "Acum vei crea efectiv o zonă rezidențială pentru noii locuitori. Dacă locuințele și locurile de muncă nu sunt legate prin drumuri, oamenii nu pot circula între ele, iar mărfurile nu ajung. Mai întâi prelungește spre vest strada est-vest a orașului, ca să faci drum spre noua zonă rezidențială. Apasă „Drumuri, căi ferate și infrastructură” pe panoul cu pictograme ca să deschizi panoul de construcție.",
         "confirm": "Terenul de-a lungul drumului se împarte în parcele când drumul e finalizat. În panoul de construcție, la „Parcele de-a lungul drumului create la finalizare”, poți alege mărimea parcelelor separat pentru partea stângă și cea dreaptă. Alege după tipul de clădiri pe care le vrei: parcele mai mici pentru locuințe, parcele mari pentru fabrici sau ferme. De data asta faci un cartier rezidențial, așa că lasă setarea cum e. Apasă „Confirmă” în panoul de construcție ca să salvezi, apoi apasă butonul „Următorul”."
       },
       "step7": {
@@ -83,7 +83,7 @@
       },
       "step18": {
         "title": "Construiește o centrală solară",
-        "description": "Ca să aduci curent, ai nevoie mai întâi de o centrală care să-l producă. Construiește o „Centrală solară” pe parcela cu marcaj galben. În mod normal construcția durează, dar fiind tutorial, durata lucrărilor e sărită și centrala e gata imediat."
+        "description": "Ca să aduci curent, ai nevoie mai întâi de o centrală care să-l producă. Construiește o „Centrală solară” pe parcela cu marcaj galben. În mod normal construcția durează, dar fiindcă acesta e un tutorial, durata lucrărilor se omite și centrala e gata imediat."
       },
       "step19": {
         "title": "Construiește o stație de transformare",
@@ -108,11 +108,11 @@
       },
       "step24": {
         "title": "Construiește o pompă de apă subterană",
-        "description": "Pompa de apă subterană scoate apa din pământ, așa că trebuie construită acolo unde există o sursă de apă. Ca să funcționeze are nevoie și de curent și de muncitori – de aceea am adus întâi curentul. Construiește o „Pompă de apă subterană” pe parcela cu marcaj galben de deasupra sursei de apă. Fiind tutorial, durata lucrărilor e sărită."
+        "description": "Pompa de apă subterană scoate apa din pământ, așa că trebuie construită acolo unde există o sursă de apă. Ca să funcționeze are nevoie și de curent și de muncitori – de aceea am adus întâi curentul. Construiește o „Pompă de apă subterană” pe parcela cu marcaj galben de deasupra sursei de apă. Fiindcă acesta e un tutorial, durata lucrărilor se omite."
       },
       "step25": {
         "title": "Construiește o stație de pompare a apei",
-        "description": "Apa pompată nu poate fi distribuită așa cum e locuințelor. Așa cum stația de transformare distribuie curentul, stația de pompare a apei duce apa la clădirile din jur legate prin drumuri. Construiește o „Stație de pompare a apei” pe parcela cu marcaj galben de lângă blocul de locuințe."
+        "description": "Apa pompată nu poate fi trimisă direct în locuințe. Așa cum stația de transformare distribuie curentul, stația de pompare a apei duce apa la clădirile din jur legate prin drumuri. Construiește o „Stație de pompare a apei” pe parcela cu marcaj galben de lângă blocul de locuințe."
       },
       "step26": {
         "title": "Leagă-le cu o conductă de apă",
@@ -129,11 +129,11 @@
     },
     "hudGuideSkip": "Sari peste tutorial",
     "hudGuide": {
-      "welcome": "Bine ai venit în City Genesis. Iată o scurtă prezentare a comenzilor de bază.",
+      "welcome": "Bine ai venit în City Genesis. Dacă joci pentru prima dată, iată o scurtă prezentare a comenzilor.",
       "turnSystem": "Jocul este pe ture. Cât timp te gândești la decizii sau faci modificări, orașul nu se schimbă.",
       "turnAdvance": "Timpul avansează cu o lună sau o săptămână doar când cronometrul ajunge la 0 ori când apeși „Start”.",
       "turnTimer": "Cronometrul din stânga arată cât timp a rămas până pornește automat tura.",
-      "turnTimerControl": "E doar un reper. Dacă nu îți ajunge timpul, adaugă cu butonul + sau fă clic pe cronometru ca să îl oprești. Nu există nicio penalizare dacă adaugi timp.",
+      "turnTimerControl": "E doar un reper. Dacă nu îți ajunge timpul, adaugă timp cu butonul + sau fă clic pe cronometru ca să-l pui pe pauză. Nu există nicio penalizare dacă adaugi timp.",
       "turnExecute": "Când nu mai ai nimic de făcut în tura aceasta, apasă „Start” în dreapta ca să o rulezi imediat.",
       "turnExecuteActions": "Un clic deschide meniul de ture, iar dacă ții butonul apăsat tura pornește imediat, fără meniu.",
       "display": "Pictograma cu ochi îți permite să afișezi, să ascunzi sau să colorezi diferite obiecte din oraș.",
@@ -141,13 +141,13 @@
       "tracking": "Pictograma cu cameră te ajută să cauți locuitori după nume și să urmărești viața celor care te interesează.",
       "bulldozer": "Cu buldozerul poți șterge parcelele create și poți anula clădirile sau drumurile aflate încă în plan.",
       "bulldozerLimits": "Clădirile și drumurile deja în construcție ori finalizate nu pot fi șterse cu această unealtă; ele trebuie demolate.",
-      "services": "Indicatoarele cu fulger, picătură și navă arată câtă rezervă mai ai la energie, apă și comerț exterior. Cu cât se umplu mai mult, cu atât rămâne mai puțină rezervă.",
+      "services": "Indicatoarele cu fulger, picătură și navă arată câtă rezervă mai ai la energie, apă și comerț exterior. Cu cât se apropie de plin, cu atât cererea sau volumul de mărfuri e mai mare și rezerva mai mică.",
       "date": "Data arată ziua curentă din joc. Fă clic pe pictograma meteo din dreapta ei ca să schimbi vremea. Este doar un efect vizual și nu influențează dezvoltarea orașului.",
-      "climate": "Panoul de temperatură, precipitații, soare și vânt arată vremea medie din tura curentă. Depinde de hartă și de dată și nu poate fi modificată.",
-      "climateEffects": "Aceste condiții influențează agricultura și producția eoliană și solară. Aruncă o privire aici când scad recoltele sau energia verde.",
+      "climate": "Panoul de temperatură, precipitații, însorire și vânt arată vremea medie din tura curentă. Depinde de hartă și de dată și nu poate fi modificată.",
+      "climateEffects": "Aceste condiții influențează agricultura și producția eoliană și solară. Când recoltele sau energia regenerabilă produsă sunt mici, verifică și aici.",
       "score": "„Scor” arată per ansamblu cât de mulțumiți sunt locuitorii de viața din oraș. Când este mic, caută ce îi nemulțumește.",
       "budget": "„Buget” compară cheltuielile estimate pentru tura următoare cu veniturile din tura anterioară. Spre stânga cheltuielile depășesc veniturile; spre dreapta îți rămân bani.",
-      "budgetShortage": "Când indicatorul trage spre stânga, lipsesc bani. Redu activitatea clădirilor publice sau pune pe pauză șantierele ca să nu rămâi fără fonduri.",
+      "budgetShortage": "Când indicatorul trage spre stânga, lipsesc bani. Redu activitatea facilităților publice sau pune pe pauză șantierele ca să nu rămâi fără fonduri.",
       "budgetSurplus": "Când indicatorul trage spre dreapta, ai bani în plus. Banii ținuți deoparte nu cresc orașul, așa că investește-i în dezvoltare.",
       "notifications": "Pictograma de sirenă indică alerte și atenționări. Dacă clipește sau are un număr galben, există o problemă în oraș.",
       "notificationActions": "Fă clic pe ea ca să investighezi mai adânc problemele apărute și cauza lor.",
@@ -155,11 +155,11 @@
       "road": "Cu acest buton tragi drumuri, căi ferate, linii electrice și conducte de apă.",
       "land": "Înainte să apară clădiri, ai nevoie de „Parcele”. Când construiești un drum se creează automat parcele potrivite, dar de aici poți desena și tu parcele oriunde și în ce formă vrei.",
       "district": "Cartierele împart orașul în zone pe care le gestionezi separat, cu propriile reguli de construcție și statistici economice. Se formează automat, dar aici le poți schimba conturul.",
-      "construction": "De aici orașul planifică clădiri. Poți construi orice tip de clădire, nu doar instituții publice.",
+      "construction": "De aici orașul planifică clădiri. Poți construi orice tip de clădire, nu doar facilități publice.",
       "constructionPublic": "Locuințele, birourile și magazinele apar de obicei singure ca investiții private. Dacă le construiește orașul, devin locuințe publice, birouri publice sau magazine publice.",
-      "transport": "„Transport public” creează linii de autobuz, tren și monorail. Mai întâi trebuie să ai construite drumurile sau șinele pe care vor circula.",
+      "transport": "„Transport public” creează linii de autobuz, tren și monorail. Mai întâi trebuie să ai construite drumurile sau căile ferate pe care vor circula.",
       "propPlacement": "„Elemente decorative” sunt obiecte de decor pentru aspectul orașului. Le pui și le ștergi gratis oricând, dar sunt doar pentru decor și nu influențează dezvoltarea orașului.",
-      "cityDevelopment": "Acest buton așază simultan drumuri și parcele în zona pe care o marchezi pe hartă. Când orașul se mărește și e obositor să tragi fiecare stradă manual, îți prinde foarte bine.",
+      "cityDevelopment": "Acest buton așază simultan drumuri și parcele în zona pe care o marchezi pe hartă. Când orașul crește și e greu să tragi fiecare drum de mână, folosește această funcție.",
       "cityDevelopmentAuto": "În plus, dacă rămâne puțin loc liber pentru dezvoltare, orașul se poate extinde automat când dai tura înainte.",
       "constructionProjects": "În „Proiecte de construcție” vezi la un loc lucrările planificate și cele în desfășurare. Verifici unde se duc banii și poți pune pe pauză sau relua lucrări.",
       "regulation": "Aici stabilești regulile orașului: limite de viteză, program de lucru, protecție socială și primirea imigranților.",
@@ -303,15 +303,15 @@
       },
       "step12": {
         "title": "Recapitulare: construcția căii ferate",
-        "description": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Folosește și la alte căi ferate metoda de a ajusta traseul urmărind raza curbelor și pantele.",
-        "open": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Folosește și la alte căi ferate metoda de a ajusta traseul urmărind raza curbelor și pantele.",
-        "variant": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Folosește și la alte căi ferate metoda de a ajusta traseul urmărind raza curbelor și pantele.",
-        "start": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Folosește și la alte căi ferate metoda de a ajusta traseul urmărind raza curbelor și pantele.",
-        "end": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Folosește și la alte căi ferate metoda de a ajusta traseul urmărind raza curbelor și pantele.",
-        "confirm": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Folosește și la alte căi ferate metoda de a ajusta traseul urmărind raza curbelor și pantele.",
-        "town": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Folosește și la alte căi ferate metoda de a ajusta traseul urmărind raza curbelor și pantele.",
-        "new": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Folosește și la alte căi ferate metoda de a ajusta traseul urmărind raza curbelor și pantele.",
-        "east": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Folosește și la alte căi ferate metoda de a ajusta traseul urmărind raza curbelor și pantele."
+        "description": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Metoda de a ajusta traseul urmărind raza curbelor și pantele îți va folosi și când construiești alte linii.",
+        "open": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Metoda de a ajusta traseul urmărind raza curbelor și pantele îți va folosi și când construiești alte linii.",
+        "variant": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Metoda de a ajusta traseul urmărind raza curbelor și pantele îți va folosi și când construiești alte linii.",
+        "start": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Metoda de a ajusta traseul urmărind raza curbelor și pantele îți va folosi și când construiești alte linii.",
+        "end": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Metoda de a ajusta traseul urmărind raza curbelor și pantele îți va folosi și când construiești alte linii.",
+        "confirm": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Metoda de a ajusta traseul urmărind raza curbelor și pantele îți va folosi și când construiești alte linii.",
+        "town": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Metoda de a ajusta traseul urmărind raza curbelor și pantele îți va folosi și când construiești alte linii.",
+        "new": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Metoda de a ajusta traseul urmărind raza curbelor și pantele îți va folosi și când construiești alte linii.",
+        "east": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Metoda de a ajusta traseul urmărind raza curbelor și pantele îți va folosi și când construiești alte linii."
       }
     },
     "complete": {
@@ -429,8 +429,8 @@
         "title": "Adu curent la depou"
       },
       "step11": {
-        "description": "Din „Transport public” → „Linie nouă” → „Linie de transport de minereu”, pune stații pe peroanele de marfă pentru minereu de lângă munte și din port, apoi fă clic pe prima stație ca să închizi circuitul. Pe o cale simplă trenurile nu se pot încrucișa, așa că setează intervalul țintă între curse la 45 de minute, cât îi trebuie unei garnituri pentru un drum dus-întors, și confirmă.",
-        "title": "Deschide linia de transport de minereu"
+        "description": "Din „Transport public” → „Linie nouă” → „Linie de transport minereu”, pune stații pe peroanele de marfă pentru minereu de lângă munte și din port, apoi fă clic pe prima stație ca să închizi circuitul. Pe o cale simplă trenurile nu se pot încrucișa, așa că setează intervalul țintă între curse la 45 de minute, cât îi trebuie unei garnituri pentru un drum dus-întors, și confirmă.",
+        "title": "Deschide linia de transport minereu"
       },
       "step12": {
         "description": "Avansează timpul ca să pornească extracția, încărcarea, transportul feroviar, descărcarea și exportul. Procurarea garniturilor și pornirea transportului durează câteva luni.",
@@ -443,7 +443,7 @@
     },
     "tourism": {
       "title": "Dezvoltă turismul",
-      "description": "Pe insulă nu există un port și cazare pentru turiștii care vin la ruine și nici o linie de autobuz pentru ei. Construiește un hotel lângă ruine și deschide o linie de autobuz de la terminalul de pasageri până acolo. După ce sosesc turiștii, verifică numărul călătorilor și încasările restaurantului din fața ruinelor.",
+      "description": "Pe insulă nu există un port și cazare pentru turiștii care vin la ruine și nici o linie de autobuz pentru ei. Construiește un hotel lângă ruine și deschide o linie de autobuz de la terminalul de croazieră până acolo. După ce sosesc turiștii, verifică numărul călătorilor și încasările restaurantului din fața ruinelor.",
       "step1": {
         "description": "Construiește „Hotel turistic” pe parcela marcată cu galben din vestul ruinelor antice. Fiind un tutorial, durata lucrărilor se omite.",
         "title": "Construiește un hotel lângă ruine"
@@ -466,11 +466,11 @@
       }
     },
     "intro": {
-      "controls": "Ca nou primar, ți se cere să construiești un oraș în care locuitorii să trăiască liniștiți. Orașul acesta nu are încă locuințe pentru noii veniți și nici curent electric sau apă, de care viața de zi cu zi nu se poate lipsi. Prelungește drumul, amenajează un cartier și racordează noile locuințe la apă și electricitate.",
+      "controls": "Ca nou primar, ți se cere să construiești un oraș în care locuitorii să trăiască fără griji. Orașul acesta nu are încă locuințe pentru noii veniți și nici curent electric sau apă, de care viața de zi cu zi nu se poate lipsi. Prelungește strada, amenajează o zonă rezidențială și adu curent și apă în noile locuințe.",
       "scenario4": "Vrem să legăm cartierul de locuințe de zona cu locuri de muncă printr-o cale ferată, dar pe traseul planificat se află clădiri private și un spital public. Cumpără terenurile și demolează spitalul pentru a face loc căii ferate. Traversează drumul pe un viaduct, ținând cont de curbe și de pante. Când gările și depoul sunt gata, electrifică linia și pune trenurile în circulație.",
       "trade": "O fabrică locală de alimente ți-a cerut ajutorul ca să-și vândă produsele și peste hotare. Ar fi bine ca orașul să aibă și o cale de a aduce din străinătate mărfurile de care are nevoie. Trimite la export alimentele fabricii prin port și adu din țara vecină, cu trenul de marfă, bunurile care lipsesc în oraș.",
       "mining": "Sub această insulă zac resurse prețioase. Dar nu există niciun mijloc de a le transporta de la munte la port, iar insula nu le poate pune în folosul industriei sale. Deschide o mină în munți și transportă minereul cu trenul la port, ca insula să îl poată exporta.",
-      "tourism": "Locuitorii insulei vor ca tot mai mulți oameni să le vadă ruinele antice din interior. Dar nu există un port și cazare pentru turiști și nici o linie de autobuz de la port spre oraș. Construiește un hotel lângă ruine și deschide o linie de autobuz de la terminalul de pasageri până acolo. După ce sosesc turiștii, verifică numărul călătorilor și încasările restaurantului din fața ruinelor.",
+      "tourism": "Locuitorii insulei vor ca tot mai mulți oameni să le vadă ruinele antice din interior. Dar nu există un port și cazare pentru turiști și nici o linie de autobuz de la port spre oraș. Construiește un hotel lângă ruine și deschide o linie de autobuz de la terminalul de croazieră până acolo. După ce sosesc turiștii, verifică numărul călătorilor și încasările restaurantului din fața ruinelor.",
       "heading": "O rugăminte pentru primar",
       "windowTitle": "Tutorial",
       "marine": "Acest oraș de la malul golfului nu are încă nici port, nici instalații petroliere. Câștigă teren din mare pentru un cheu de petroliere și adu acolo prin conductă țițeiul din zăcământul submarin, pentru export. Construiește un pod suspendat la intrarea în golf și leagă insula de oraș printr-o linie de feribot."
@@ -496,7 +496,7 @@
       },
       "step5": {
         "title": "Aruncă un pod suspendat peste gura golfului",
-        "description": "Autostrada se întrerupe pe ambele maluri ale gurii golfului. Gura golfului are 1,6 km lățime, prea mult pentru un pod obișnuit pe șiruri de pile, așa că leag-o cu un pod suspendat, care poate trece o distanță mare dintr-o singură deschidere. Deschide „Drumuri, căi ferate și infrastructură” din panoul de pictograme, alege „Pod suspendat cu 4 benzi” din „Autostrăzi” și trasează-l de la capătul nordic (cercul bleu) până la capătul sudic (cercul galben). Fixează forma cu clic dreapta, apasă pe „Confirmă” în panoul de construcție, apoi apasă pe „Următorul”."
+        "description": "Autostrada se întrerupe pe ambele maluri ale gurii golfului. Gura golfului are 1,6 km lățime, prea mult pentru un pod obișnuit pe șiruri de pile, așa că leagă malurile cu un pod suspendat, care poate traversa o distanță mare dintr-o singură deschidere. Deschide „Drumuri, căi ferate și infrastructură” din panoul de pictograme, alege „Pod suspendat cu 4 benzi” din „Autostrăzi” și trasează-l de la capătul nordic (cercul bleu) până la capătul sudic (cercul galben). Fixează forma cu clic dreapta, apasă pe „Confirmă” în panoul de construcție, apoi apasă pe „Următorul”."
       },
       "step6": {
         "title": "Caută zăcământul de petrol submarin",
@@ -521,7 +521,7 @@
       },
       "step11": {
         "title": "Construiește un debarcader de feribot",
-        "description": "Insula din larg nu are cum să ajungă la oraș. Deschide o linie de feribot, ca locuitorii insulei să poată face naveta spre oraș. Mai întâi construiește un debarcader de feribot pe malul orașului. Deschide „Drumuri, căi ferate și infrastructură” din panoul de pictograme, alege „Debarcader de feribot” din „Rute navale” și trasează-l de pe mal (cercul bleu) spre mare (cercul galben). Fixează forma cu clic dreapta, apasă pe „Confirmă” în panoul de construcție, apoi apasă pe „Următorul”."
+        "description": "Locuitorii insulei din larg nu au cum să ajungă în oraș. Deschide o linie de feribot, ca locuitorii insulei să poată face naveta spre oraș. Mai întâi construiește un debarcader de feribot pe malul orașului. Deschide „Drumuri, căi ferate și infrastructură” din panoul de pictograme, alege „Debarcader de feribot” din „Rute navale” și trasează-l de pe mal (cercul bleu) spre mare (cercul galben). Fixează forma cu clic dreapta, apasă pe „Confirmă” în panoul de construcție, apoi apasă pe „Următorul”."
       },
       "step12": {
         "title": "Trasează ruta feribotului",
@@ -606,7 +606,7 @@
       },
       "tip18": {
         "title": "Iadul navetei",
-        "description": "O navetă lungă reduce timpul liber și consumul pentru divertisment. Verifică distanța dintre locuințe și locurile de muncă și aglomerația de pe drum. Pentru cetățenii care ajung acasă doar ca să doarmă, cartierul tău plin de viață e doar un peisaj văzut pe geam."
+        "description": "O navetă lungă reduce timpul liber și consumul pentru divertisment. Verifică distanța dintre locuințe și locurile de muncă și aglomerația de pe drum. Pentru cetățenii care ajung acasă doar ca să doarmă, centrul tău plin de viață e doar un peisaj văzut pe geam."
       },
       "tip19": {
         "title": "Viziune de viitor",

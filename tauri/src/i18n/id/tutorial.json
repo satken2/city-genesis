@@ -3,7 +3,7 @@
     "startButton": "Mulai",
     "controls": {
       "title": "Kontrol Dasar",
-      "description": "Pelajari kota seperti apa yang ingin Anda wujudkan sebagai wali kota, serta cara bermain dengan merencanakan dulu sebelum memajukan waktu. Setelah memahami cara menggerakkan kamera, mari langsung mencoba memperpanjang jalan untuk membuat kawasan perumahan baru, hingga menyediakan tempat tinggal serta listrik dan air bersih.",
+      "description": "Pelajari kota seperti apa yang ingin Anda wujudkan sebagai wali kota, serta cara bermain dengan merencanakan dulu sebelum memajukan waktu. Setelah memahami cara menggerakkan kamera, Anda akan langsung mencoba memperpanjang jalan, membuat kawasan perumahan baru, lalu menyediakan tempat tinggal serta listrik dan air bersih.",
       "step1": {
         "title": "Mulai membangun kota sebagai wali kota",
         "role": "City Genesis adalah game tempat Anda mengembangkan kota sebagai wali kota. Anda merencanakan pembangunan jalan dan fasilitas, serta menentukan penggunaan lahan, pajak, dan anggaran untuk layanan publik. Tugas wali kota adalah menciptakan lingkungan yang mendukung kehidupan dan kegiatan penduduk serta perusahaan. Tekan “Berikutnya” untuk melanjutkan penjelasan.",
@@ -13,11 +13,11 @@
       },
       "step2": {
         "title": "Gerakkan kamera",
-        "description": "Kamera bisa digerakkan dengan cara berikut: seret dengan tombol kiri mouse untuk menggeser sudut pandang, seret dengan tombol kanan untuk memutar, W/A/S/D (tombol panah) untuk bergerak, Q/E untuk memutar, R/F untuk mengubah ketinggian, dan roda mouse untuk zoom. Coba gerakkan kamera, lalu tekan “$t(tutorial.nextButton)”."
+        "description": "Seret dengan tombol kiri mouse untuk menggeser sudut pandang, dan seret dengan tombol kanan untuk memutar. Dengan keyboard, gunakan W/A/S/D atau tombol panah untuk bergerak, Q/E untuk memutar, dan R/F untuk mengubah ketinggian. Gunakan roda mouse untuk zoom. Setelah mencoba, tekan “$t(tutorial.nextButton)”."
       },
       "step3": {
         "title": "Mode terbang dan mode sinema",
-        "description": "Kamera memiliki dua mode khusus. “Mode terbang” diaktifkan dengan Shift+F: maju ke arah pandangan dengan W/A/S/D, lihat sekeliling dengan mouse, dan naik/turun dengan R/F. Tekan Esc untuk keluar. “Mode sinema” dimulai dengan tombol di kiri atas layar, dan Anda bisa memandangi kota sambil berputar mengelilinginya. Lihat sekeliling dengan mouse, ganti antara mengorbit dan bergerak dengan Shift, jeda dengan Space, putar mundur dengan Backspace, dan keluar dengan Esc. Saat salah satu mode ini aktif, panel di layar disembunyikan dan akan muncul kembali saat Anda keluar dengan Esc. Setelah selesai mencoba, keluar dari kedua mode, lalu tekan “Berikutnya”."
+        "description": "“Mode terbang” dimulai dengan Shift+F. Gunakan W/A/S/D untuk bergerak ke arah pandangan, mouse untuk melihat sekeliling, dan R/F untuk naik/turun. Tekan Esc untuk keluar. “Mode sinema” dimulai dengan tombol di kiri atas layar. Kamera berputar mengelilingi kota, dan Anda bisa melihat sekeliling dengan mouse. Tekan Shift untuk beralih antara mengorbit dan bergerak, Space untuk jeda, dan Backspace untuk memutar mundur. Di kedua mode, panel di layar disembunyikan. Setelah mencoba, tekan Esc untuk kembali ke layar biasa, lalu tekan “$t(tutorial.nextButton)”."
       },
       "step4": {
         "title": "Lihat batas kota",
@@ -27,7 +27,7 @@
         "title": "Biarkan kota berkembang sendiri",
         "run": "Pertama, mari majukan waktu. Tekan “Mulai” di kokpit satu kali saja.",
         "proposal": "Jika kavling kosong tinggal sedikit, kota akan mengusulkan perluasan jaringan jalan di akhir giliran. Di peta, garis adalah jalan baru dan kotak adalah kavling yang terbentuk saat jalan selesai. Periksa perkiraan biayanya, lalu tekan “OK” untuk menyetujui usulan.",
-        "explain": "Jalan yang disetujui berstatus “Pembangunan direncanakan”. Setelah selesai, kavling terbentuk di sepanjang jalan, lalu warga dan perusahaan mulai mendirikan bangunan. Anda tidak perlu menunggu usulan: Anda juga bisa mewarnai area dengan “Pengembangan kota otomatis” di panel ikon untuk memperluas kota. Berikutnya, mari membangun jalan dengan tangan Anda sendiri. Tekan “Berikutnya”."
+        "explain": "Jalan yang disetujui berstatus “Pembangunan direncanakan”. Setelah selesai, kavling terbentuk di sepanjang jalan, lalu penduduk dan perusahaan mulai mendirikan bangunan. Anda tidak perlu menunggu usulan: Anda juga bisa mewarnai area dengan “Pengembangan kota otomatis” di panel ikon untuk memperluas kota. Berikutnya, mari membangun jalan dengan tangan Anda sendiri. Tekan “Berikutnya”."
       },
       "step6": {
         "title": "Perpanjang jalan",
@@ -138,14 +138,14 @@
       "turnExecuteActions": "Klik tombol untuk membuka menu giliran, atau tekan dan tahan untuk langsung menjalankan giliran tanpa membuka menu.",
       "display": "Ikon mata digunakan untuk menampilkan, menyembunyikan, dan mewarnai berbagai objek di kota.",
       "map": "Ikon peta membuka peta datar seluruh kota.",
-      "tracking": "Ikon kamera pengawas memungkinkan Anda mencari warga berdasarkan nama dan memantau keseharian warga tertentu.",
+      "tracking": "Ikon kamera pengawas memungkinkan Anda mencari penduduk berdasarkan nama dan lainnya, serta memantau keseharian penduduk yang menarik perhatian Anda.",
       "bulldozer": "Ikon buldoser menghapus kavling yang sudah dibuat serta bangunan dan jalan yang masih dalam rencana.",
       "bulldozerLimits": "Bangunan dan jalan yang sudah mulai dibangun atau selesai tidak bisa dihapus dengan alat ini, melainkan harus dibongkar.",
-      "services": "Meteran petir, tetes air, dan kapal menunjukkan sisa kapasitas listrik, air, serta ekspor-impor. Makin mendekati penuh, makin sedikit ruang yang tersisa.",
+      "services": "Meteran petir, tetes air, dan kapal menunjukkan sisa kapasitas listrik, air, serta ekspor-impor. Makin mendekati penuh, makin besar permintaan atau volume yang ditangani, dan makin sedikit ruang yang tersisa.",
       "date": "Tanggal menunjukkan hari saat ini di dalam permainan. Klik ikon cuaca di sebelah kanannya untuk mengganti cuaca. Cuaca hanya efek visual dan tidak memengaruhi perkembangan kota.",
-      "climate": "Panel suhu, curah hujan, sinar matahari, dan angin menampilkan cuaca rata-rata giliran ini. Cuaca berubah mengikuti peta dan tanggal, serta tidak bisa diubah sendiri.",
+      "climate": "Panel suhu, curah hujan, sinar matahari, dan angin menampilkan cuaca rata-rata giliran ini. Cuaca berubah mengikuti parameter khas peta dan tanggal, dan tidak dapat diatur oleh pemain.",
       "climateEffects": "Kondisi ini memengaruhi hasil pertanian serta daya pembangkit angin dan surya. Periksa di sini jika hasil panen atau energi terbarukan rendah.",
-      "score": "“Skor” menunjukkan seberapa puas warga terhadap kehidupan di kota Anda secara keseluruhan. Jika skor rendah, cari tahu kendala yang dialami warga.",
+      "score": "“Skor” menunjukkan seberapa puas penduduk terhadap kehidupan di kota Anda secara keseluruhan. Jika skor rendah, cari tahu kendala yang dialami penduduk.",
       "budget": "“Anggaran” membandingkan perkiraan belanja giliran berikutnya dengan pemasukan giliran lalu. Miring ke kiri berarti belanja melebihi pemasukan; miring ke kanan berarti dana berlebih.",
       "budgetShortage": "Saat meteran miring ke kiri, dana sedang kurang. Turunkan operasional fasilitas umum atau hentikan sementara pembangunan agar kas tidak kosong.",
       "budgetSurplus": "Saat meteran miring ke kanan, dana berlebih. Menimbun uang tidak membuat kota berkembang, jadi investasikan untuk membangun kota.",
@@ -154,15 +154,15 @@
       "grading": "Berikutnya tombol-tombol di sisi kiri layar, dari atas ke bawah. Tombol ini meratakan lereng yang sulit dibangun atau mereklamasi laut untuk menambah lahan.",
       "road": "Tombol ini digunakan untuk membangun jalan, rel kereta, saluran listrik, dan pipa air.",
       "land": "Sebelum bangunan berdiri, Anda memerlukan “Kavling”. Menarik jalan otomatis membuat kavling dengan ukuran pas, tetapi dari sini Anda juga bisa membuat kavling di lokasi dan bentuk sesuai keinginan.",
-      "district": "Distrik membagi kota menjadi wilayah yang dikelola terpisah, lengkap dengan aturan bangunan dan statistik ekonomi sendiri. Distrik terbentuk otomatis, tetapi bentuknya bisa diatur dari tombol ini.",
+      "district": "Distrik membagi kota menjadi wilayah yang dikelola terpisah, lengkap dengan peraturan bangunan dan statistik ekonomi sendiri. Distrik terbentuk otomatis, tetapi bentuknya bisa diatur dari tombol ini.",
       "construction": "Lewat tombol ini, pemerintah kota merencanakan bangunan. Bukan hanya fasilitas umum, semua jenis bangunan bisa dibangun dari sini.",
-      "constructionPublic": "Rumah, kantor, dan toko biasanya muncul sendiri sebagai bangunan swasta. Jika dibangun oleh kota, bangunan tersebut menjadi perumahan publik, kantor publik, atau toko publik.",
+      "constructionPublic": "Rumah, kantor, dan toko biasanya muncul sendiri sebagai bangunan swasta. Jika dibangun oleh kota, bangunan tersebut menjadi “perumahan milik kota”, “kantor milik kota”, “fasilitas komersial milik kota”, dan sebagainya.",
       "transport": "“Transportasi umum” dipakai untuk membuat rute bus, kereta, dan monorel. Jalan atau rel dasarnya harus dibangun lebih dulu.",
       "propPlacement": "“Objek dekoratif” adalah hiasan untuk mempercantik kota. Memasang atau menghapusnya selalu gratis, tetapi sifatnya murni hiasan dan tidak memengaruhi pertumbuhan kota.",
       "cityDevelopment": "Tombol ini menata jalan dan kavling sekaligus pada area yang Anda pilih di peta. Manfaatkan saat kota membesar dan menarik jalan satu per satu mulai terasa merepotkan.",
       "cityDevelopmentAuto": "Selain itu, ketika ruang kosong untuk berkembang menipis, kota dapat meluas secara otomatis saat giliran dimajukan.",
       "constructionProjects": "“Proyek konstruksi” merangkum semua pekerjaan yang direncanakan dan sedang berjalan. Pantau pengeluaran tiap proyek, lalu jeda atau lanjutkan sesuai kebutuhan.",
-      "regulation": "Di sini Anda mengatur aturan kota, mulai dari batas kecepatan jalan, jam kerja, jaminan sosial, hingga penerimaan imigran.",
+      "regulation": "Di sini Anda mengatur peraturan kota, seperti batas kecepatan jalan, jam kerja, jaminan sosial, dan penerimaan pendatang.",
       "stat": "Di sini Anda bisa melihat grafik rinci tentang penduduk, pendapatan, komuter, kepuasan warga, skala ekonomi, dan harga.",
       "displayTray": "Di kiri bawah terdapat tombol alih tampilan. Dengan satu tombol, Anda dapat menampilkan atau menyembunyikan bangunan, jalan, objek dekoratif seperti pohon, kavling, garis kontur, distrik, serta proyek yang direncanakan. Gunakan saat bangunan menutupi jalan."
     },
@@ -260,10 +260,10 @@
         "variant": "Dengan “Rel kereta”, mulai dari titik sambung di permukaan tanah di sisi timur depo, putar lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, tempatkan rel dengan berpedoman pada titik tengah berwarna kuning. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut atau titik kendali.",
         "start": "Dengan “Rel kereta”, mulai dari titik sambung di permukaan tanah di sisi timur depo, putar lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, tempatkan rel dengan berpedoman pada titik tengah berwarna kuning. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut atau titik kendali.",
         "end": "Dengan “Rel kereta”, mulai dari titik sambung di permukaan tanah di sisi timur depo, putar lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, tempatkan rel dengan berpedoman pada titik tengah berwarna kuning. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut atau titik kendali.",
-        "confirm": "Dengan “Rel kereta”, mulailah dari titik sambung di permukaan tanah di sisi timur depo, berbelok lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6m. Agar tidak melanggar batas kelengkungan dan kemiringan, letakkan rel dengan berpatokan pada titik antara berwarna kuning. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut dan titik kendali.",
-        "town": "Dengan “Rel kereta”, mulailah dari titik sambung di permukaan tanah di sisi timur depo, berbelok lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6m. Agar tidak melanggar batas kelengkungan dan kemiringan, letakkan rel dengan berpatokan pada titik antara berwarna kuning. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut dan titik kendali.",
-        "new": "Dengan “Rel kereta”, mulailah dari titik sambung di permukaan tanah di sisi timur depo, berbelok lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6m. Agar tidak melanggar batas kelengkungan dan kemiringan, letakkan rel dengan berpatokan pada titik antara berwarna kuning. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut dan titik kendali.",
-        "east": "Dengan “Rel kereta”, mulailah dari titik sambung di permukaan tanah di sisi timur depo, berbelok lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6m. Agar tidak melanggar batas kelengkungan dan kemiringan, letakkan rel dengan berpatokan pada titik antara berwarna kuning. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut dan titik kendali."
+        "confirm": "Dengan “Rel kereta”, mulailah dari titik sambung di permukaan tanah di sisi timur depo, berbelok lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, letakkan rel dengan berpatokan pada titik antara berwarna kuning. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut dan titik kendali.",
+        "town": "Dengan “Rel kereta”, mulailah dari titik sambung di permukaan tanah di sisi timur depo, berbelok lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, letakkan rel dengan berpatokan pada titik antara berwarna kuning. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut dan titik kendali.",
+        "new": "Dengan “Rel kereta”, mulailah dari titik sambung di permukaan tanah di sisi timur depo, berbelok lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, letakkan rel dengan berpatokan pada titik antara berwarna kuning. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut dan titik kendali.",
+        "east": "Dengan “Rel kereta”, mulailah dari titik sambung di permukaan tanah di sisi timur depo, berbelok lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, letakkan rel dengan berpatokan pada titik antara berwarna kuning. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut dan titik kendali."
       },
       "step9": {
         "title": "Alirkan listrik dari pembangkit yang sudah ada ke depo",
@@ -345,7 +345,7 @@
         "title": "Bangun pelabuhan peti kemas"
       },
       "step2": {
-        "description": "Produksi pabrik dan pengangkutannya butuh beberapa bulan untuk mulai berjalan, jadi majukan waktu dan lihat hasil ekspor pelabuhan. Tutup detail Terminal peti kemas sekali, lalu buka kembali; Anda dapat melihat hasil ekspor-impor di informasi bongkar muat.",
+        "description": "Produksi pabrik dan pengangkutannya butuh beberapa bulan untuk mulai berjalan, jadi majukan waktu dan lihat hasil ekspor pelabuhan. Tutup detail Terminal peti kemas sekali, lalu buka kembali; Anda dapat melihat hasil ekspor-impor di tab “Bongkar muat”.",
         "title": "Periksa ekspor makanan"
       },
       "step3": {
@@ -412,8 +412,8 @@
         "title": "Bangun peron di samping stasiun"
       },
       "step7": {
-        "town": "Bentangkan rel barang dari ujung timur peron sisi pelabuhan, melewati sisi selatan titik antara di jalan, sampai ujung barat laut peron sisi gunung. Rel belum tersambung, jadi bentangkan sendiri. Samakan arah perjalanan dengan lengkungan, dan pada segmen yang mendaki gunung, atur opsi ikuti medan menjadi “Tidak ikuti”, lalu sesuaikan bentuknya hingga tidak ada lagi pelanggaran kemiringan dan kelengkungan yang berwarna merah. Tambahkan titik antara agar setiap segmen tidak lebih dari 500m.",
-        "climb": "Bentangkan rel barang dari ujung timur peron sisi pelabuhan, melewati sisi selatan titik antara di jalan, sampai ujung barat laut peron sisi gunung. Rel belum tersambung, jadi bentangkan sendiri. Samakan arah perjalanan dengan lengkungan, dan pada segmen yang mendaki gunung, atur opsi ikuti medan menjadi “Tidak ikuti”, lalu sesuaikan bentuknya hingga tidak ada lagi pelanggaran kemiringan dan kelengkungan yang berwarna merah. Tambahkan titik antara agar setiap segmen tidak lebih dari 500m.",
+        "town": "Bentangkan rel barang dari ujung timur peron sisi pelabuhan, melewati sisi selatan titik antara di jalan, sampai ujung barat laut peron sisi gunung. Rel belum tersambung, jadi bentangkan sendiri. Samakan arah perjalanan dengan lengkungan, dan pada segmen yang mendaki gunung, atur opsi ikuti medan menjadi “Tidak ikuti”, lalu sesuaikan bentuknya hingga tidak ada lagi pelanggaran kemiringan dan kelengkungan yang berwarna merah. Tambahkan titik antara agar setiap segmen tidak lebih dari 500 m.",
+        "climb": "Bentangkan rel barang dari ujung timur peron sisi pelabuhan, melewati sisi selatan titik antara di jalan, sampai ujung barat laut peron sisi gunung. Rel belum tersambung, jadi bentangkan sendiri. Samakan arah perjalanan dengan lengkungan, dan pada segmen yang mendaki gunung, atur opsi ikuti medan menjadi “Tidak ikuti”, lalu sesuaikan bentuknya hingga tidak ada lagi pelanggaran kemiringan dan kelengkungan yang berwarna merah. Tambahkan titik antara agar setiap segmen tidak lebih dari 500 m.",
         "title": "Hubungkan kedua stasiun dengan rel"
       },
       "step8": {
@@ -429,7 +429,7 @@
         "title": "Alirkan listrik ke depo"
       },
       "step11": {
-        "description": "Di Transportasi umum → Buat rute baru → Rute pengiriman bijih, letakkan halte di peron barang bijih sisi gunung dan sisi pelabuhan, lalu klik halte pertama untuk menutup putaran. Karena di rel tunggal kereta tidak dapat bersilang, atur target selang keberangkatan menjadi 45 menit agar satu kereta sempat pulang-pergi, lalu konfirmasi.",
+        "description": "Di Transportasi umum → Buat rute baru → Rute Pengiriman Bijih, letakkan halte di peron barang bijih sisi gunung dan sisi pelabuhan, lalu klik halte pertama untuk menutup putaran. Karena di rel tunggal kereta tidak dapat bersilang, atur target selang keberangkatan menjadi 45 menit agar satu kereta sempat pulang-pergi, lalu konfirmasi.",
         "title": "Buka rute pengiriman bijih"
       },
       "step12": {
@@ -443,7 +443,7 @@
     },
     "tourism": {
       "title": "Mari kembangkan pariwisata",
-      "description": "Belum ada pelabuhan dan penginapan untuk menyambut wisatawan ke situs reruntuhan di pulau ini, dan belum ada rute bus untuk wisatawan. Bangun hotel di dekat reruntuhan dan buka rute bus ke sana dari terminal penumpang. Saat wisatawan tiba, periksa jumlah penumpang bus dan penjualan restoran di depan reruntuhan.",
+      "description": "Belum ada pelabuhan dan penginapan untuk menyambut wisatawan ke situs reruntuhan di pulau ini, dan belum ada rute bus untuk wisatawan. Bangun hotel di dekat reruntuhan dan buka rute bus ke sana dari terminal kapal pesiar. Saat wisatawan tiba, periksa jumlah penumpang bus dan penjualan restoran di depan reruntuhan.",
       "step1": {
         "description": "Bangun “Hotel resor” di kavling bertanda kuning di sebelah barat situs reruntuhan kuno. Karena ini tutorial, durasi pembangunan dilewati.",
         "title": "Bangun hotel di dekat situs reruntuhan"
@@ -470,14 +470,14 @@
       "scenario4": "Kami ingin menghubungkan kawasan permukiman dan tempat kerja dengan kereta api, tetapi di lokasi rencana ada bangunan swasta dan rumah sakit umum. Beli lahan dan bongkar rumah sakit untuk membuka jalur rel. Lintasi jalan dengan jalur layang, sambil memeriksa tikungan dan kemiringannya. Setelah stasiun dan depo siap, sambungkan listrik dan jalankan kereta.",
       "trade": "Pabrik makanan lokal meminta bantuan agar produknya juga bisa dijual ke luar negeri. Kota ini juga ingin menyiapkan sarana untuk mendatangkan barang yang dibutuhkan dari luar negeri. Ekspor makanan dari pabrik melalui pelabuhan. Datangkan barang yang masih dibutuhkan kota dengan kereta barang dari negara tetangga.",
       "mining": "Pulau ini menyimpan sumber daya berharga. Namun, belum ada cara untuk mengangkutnya dari gunung ke pelabuhan, sehingga sumber daya yang berharga itu belum dapat dimanfaatkan untuk industri pulau. Buka tambang di pegunungan dan angkut bijihnya dengan kereta barang ke pelabuhan agar pulau ini bisa mengekspornya.",
-      "tourism": "Penduduk pulau berharap situs reruntuhan kuno di pedalaman dapat dilihat oleh lebih banyak orang. Namun, belum ada pelabuhan dan penginapan untuk menyambut wisatawan, dan belum ada rute bus dari pelabuhan ke kota. Bangun hotel di dekat reruntuhan dan buka rute bus ke sana dari terminal penumpang. Saat wisatawan tiba, periksa jumlah penumpang bus dan penjualan restoran di depan reruntuhan.",
+      "tourism": "Penduduk pulau berharap situs reruntuhan kuno di pedalaman dapat dilihat oleh lebih banyak orang. Namun, belum ada pelabuhan dan penginapan untuk menyambut wisatawan, dan belum ada rute bus dari pelabuhan ke kota. Bangun hotel di dekat reruntuhan dan buka rute bus ke sana dari terminal kapal pesiar. Saat wisatawan tiba, periksa jumlah penumpang bus dan penjualan restoran di depan reruntuhan.",
       "heading": "Permohonan kepada Wali Kota",
       "windowTitle": "Tutorial",
-      "marine": "Kota di tepi teluk ini belum memiliki pelabuhan maupun fasilitas minyak. Reklamasi sebagian pesisir untuk dermaga kapal tanker, lalu alirkan minyak mentah dari ladang lepas pantai ke dermaga melalui pipa untuk diekspor. Bangun jembatan gantung di mulut teluk dan hubungkan kota dengan pulau itu melalui layanan feri."
+      "marine": "Kota di tepi teluk ini belum memiliki pelabuhan maupun fasilitas minyak. Reklamasi sebagian pesisir untuk dermaga kapal tanker, lalu alirkan minyak mentah dari ladang lepas pantai ke dermaga melalui pipa untuk diekspor. Bangun jembatan gantung di mulut teluk dan hubungkan kota dengan pulau di lepas pantai melalui layanan feri."
     },
     "marine": {
       "title": "Mari kembangkan laut",
-      "description": "Kota di tepi teluk ini belum memiliki pelabuhan maupun fasilitas minyak. Reklamasi sebagian pesisir untuk dermaga kapal tanker, lalu alirkan minyak mentah dari ladang lepas pantai ke dermaga melalui pipa untuk diekspor. Bangun jembatan gantung di mulut teluk dan hubungkan kota dengan pulau itu melalui layanan feri.",
+      "description": "Kota di tepi teluk ini belum memiliki pelabuhan maupun fasilitas minyak. Reklamasi sebagian pesisir untuk dermaga kapal tanker, lalu alirkan minyak mentah dari ladang lepas pantai ke dermaga melalui pipa untuk diekspor. Bangun jembatan gantung di mulut teluk dan hubungkan kota dengan pulau di lepas pantai melalui layanan feri.",
       "step1": {
         "title": "Mari rencanakan pekerjaan reklamasi",
         "description": "Untuk membangun pelabuhan, diperlukan tembok dermaga tempat kapal besar dapat bersandar dan lahan untuk mendirikan fasilitas. Reklamasi laut di ujung dalam teluk untuk membuat lahan bagi pelabuhan. Tekan ikon pekerjaan tanah, klik kiri keempat penanda kuning secara berurutan untuk menggambar area, lalu klik kanan untuk menutupnya. Pastikan jenis perkiraan biayanya “Reklamasi”, lalu konfirmasi pekerjaannya."
@@ -496,7 +496,7 @@
       },
       "step5": {
         "title": "Mari bentangkan jembatan gantung di mulut teluk",
-        "description": "Jalan tol terputus di kedua sisi pintu masuk teluk. Lebar mulut teluk mencapai 1,6km, terlalu lebar untuk jembatan biasa yang berderet pilar, jadi hubungkan dengan jembatan gantung yang dapat melintasi jarak jauh sekaligus. Buka “Jalan, rel, dan infrastruktur” di panel ikon, pilih “Jembatan gantung 4 jalur” dari “Jalan tol”, lalu tarik dari ujung utara (lingkaran biru muda) ke ujung selatan (lingkaran kuning). Klik kanan untuk menetapkan bentuk, tekan “Konfirmasi” di panel pembangunan, lalu tekan “Berikutnya”."
+        "description": "Jalan tol terputus di kedua sisi pintu masuk teluk. Lebar mulut teluk mencapai 1,6 km, terlalu lebar untuk jembatan biasa yang berderet pilar, jadi hubungkan dengan jembatan gantung yang dapat melintasi jarak jauh sekaligus. Buka “Jalan, rel, dan infrastruktur” di panel ikon, pilih “Jembatan gantung 4 jalur” dari “Jalan tol”, lalu tarik dari ujung utara (lingkaran biru muda) ke ujung selatan (lingkaran kuning). Klik kanan untuk menetapkan bentuk, tekan “Konfirmasi” di panel pembangunan, lalu tekan “Berikutnya”."
       },
       "step6": {
         "title": "Mari cari ladang minyak bawah laut",

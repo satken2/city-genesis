@@ -13,21 +13,21 @@
       },
       "step2": {
         "title": "Mova a câmara",
-        "description": "A câmara controla-se assim: arraste com o botão esquerdo para deslocar a vista, arraste com o botão direito para rodar, use W/A/S/D (ou as setas) para mover, Q/E para rodar, R/F para mudar a altura e a roda do rato para aproximar ou afastar. Experimente à vontade e depois clique em «Seguinte»."
+        "description": "Arraste com o botão esquerdo para deslocar a vista e com o botão direito para rodar. No teclado, use W/A/S/D ou as setas para mover, Q/E para rodar e R/F para ajustar a altura. A roda do rato aproxima e afasta a vista. Depois de experimentar, clique em «$t(tutorial.nextButton)»."
       },
       "step3": {
         "title": "Modo de voo e modo cinema",
-        "description": "A câmara tem dois modos especiais. O «modo de voo» ativa-se com Shift+F: W/A/S/D fazem avançar na direção do olhar, o rato serve para olhar em redor e R/F para subir e descer. Prima Esc para sair. O «modo cinema» começa com o botão no canto superior esquerdo do ecrã e permite contemplar a cidade enquanto a contorna. Olhe em redor com o rato; Shift alterna entre orbitar e deslocar-se, Espaço pausa, Retrocesso inverte o sentido e Esc termina. Em ambos os modos, os painéis do ecrã ficam ocultos e voltam quando sair com Esc. Depois de experimentar, saia dos dois modos e clique em «Seguinte»."
+        "description": "O «modo de voo» ativa-se com Shift+F. W/A/S/D movem a câmara na direção do olhar, o rato serve para olhar em redor e R/F para subir e descer. Esc termina o modo. O «modo cinema» começa com o botão no canto superior esquerdo do ecrã. A câmara contorna a cidade e pode olhar em redor com o rato. Shift alterna entre orbitar e deslocar-se, Espaço pausa e Retrocesso inverte o sentido. Em ambos os modos, os painéis do ecrã ficam ocultos. Depois de experimentar, volte ao ecrã normal com Esc e clique em «$t(tutorial.nextButton)»."
       },
       "step4": {
         "title": "Veja o limite da cidade",
-        "description": "A câmara está no limite leste da vila. Pode construir dentro do retângulo onde o terreno aparece em pormenor. A câmara também só se move dentro destes limites. Clique em «$t(tutorial.nextButton)» para começar a traçar um bairro."
+        "description": "A câmara está no limite leste da vila. Pode construir dentro do retângulo onde o terreno aparece em pormenor. A câmara também só se move dentro destes limites. Clique em «$t(tutorial.nextButton)» para começar a criar um novo bairro residencial."
       },
       "step5": {
         "title": "Deixe a cidade crescer sozinha",
         "run": "Primeiro, vamos avançar no tempo. Clique uma vez em «Iniciar» no painel de comando.",
         "proposal": "Quando restam poucos lotes livres, a cidade propõe alargar a rede viária no fim de um turno. No mapa, as linhas são as estradas novas e os quadrados são os lotes criados quando as estradas estiverem concluídas. Verifique o custo estimado e clique em «OK» para aprovar a proposta.",
-        "explain": "As estradas aprovadas passam a «Construção planeada». Quando estiverem concluídas, surgem lotes ao longo delas, e os moradores e as empresas começam a erguer edifícios. Não é preciso esperar por uma proposta: também pode pintar uma área com «Desenvolvimento urbano automático» no painel de ícones para expandir a cidade. Agora, vamos construir uma estrada pelas suas próprias mãos. Clique em «Seguinte»."
+        "explain": "As estradas aprovadas passam a «Construção planeada». Quando estiverem concluídas, surgem lotes ao longo delas, e os moradores e as empresas começam a erguer edifícios. Não é preciso esperar por uma proposta: também pode pintar uma área com «Desenvolvimento urbano automático» no painel de ícones para expandir a cidade. Agora, vai traçar uma estrada por si. Clique em «Seguinte»."
       },
       "step6": {
         "title": "Prolongue a estrada",
@@ -58,7 +58,7 @@
       },
       "step12": {
         "title": "Defina-o como residencial",
-        "description": "Nos regulamentos de construção, na parte inferior do painel, escolhe os edifícios que podem ser construídos nos lotes deste bairro. Aqui queremos uma zona residencial tranquila, por isso clique em todos os edifícios exceto «Prédio de apartamentos» e «Moradia» para os desativar."
+        "description": "Nos regulamentos de construção, na parte inferior do painel, escolhe os edifícios que podem ser construídos nos lotes deste bairro. Aqui queremos uma zona residencial tranquila, por isso clique em todos os edifícios exceto «Habitação coletiva» e «Moradia» para os desativar."
       },
       "step13": {
         "title": "Verifique um lote",
@@ -66,20 +66,20 @@
       },
       "step14": {
         "title": "Os regulamentos foram aplicados",
-        "description": "Na parte inferior do painel do lote, vê-se o regulamento definido no bairro, que só permite «Prédio de apartamentos» e «Moradia». A partir de agora, nos lotes desta rua só se pode construir habitação. Não é preciso configurar lote a lote: basta definir a orientação do bairro para que toda a rua a siga."
+        "description": "Na parte inferior do painel do lote, vê-se o regulamento definido no bairro, que só permite «Habitação coletiva» e «Moradia». A partir de agora, nos lotes desta rua só se pode construir habitação. Não é preciso configurar lote a lote: basta definir a orientação do bairro para que toda a rua a siga."
       },
       "step15": {
         "title": "Construa habitação",
-        "description": "Chegou a hora de preparar habitação. Normalmente, quando há quem queira viver na cidade, o setor privado constrói habitação automaticamente; mas se o município construir habitação pública, a falta de casas resolve-se logo. Vamos construir aqui um prédio de apartamentos público. Clique em «Construção» no painel de ícones.",
-        "select": "Escolha «Prédio de apartamentos» na categoria «Habitação», clique num lote à sua escolha no novo bairro para definir o local da obra e clique em «Confirmar»."
+        "description": "Chegou a hora de preparar habitação. Normalmente, quando há quem queira viver na cidade, o setor privado constrói habitação automaticamente; mas se o município construir habitação pública, a falta de casas resolve-se logo. Vamos construir aqui um prédio de habitação público. Clique em «Construção» no painel de ícones.",
+        "select": "Escolha «Prédio de habitação» na categoria «Habitação», clique num lote à sua escolha no novo bairro para definir o local da obra e clique em «Confirmar»."
       },
       "step16": {
         "title": "Conclua a habitação",
-        "description": "Tal como as estradas, os edifícios não podem ser habitados só por estarem planeados. Um prédio de apartamentos demora mais de meio ano a ficar concluído. Avance no tempo com «Iniciar» e aguarde a conclusão."
+        "description": "Tal como as estradas, os edifícios não podem ser habitados só por estarem planeados. Um prédio de habitação demora mais de meio ano a ficar concluído. Avance no tempo com «Iniciar» e aguarde a conclusão."
       },
       "step17": {
         "title": "Verifique se a eletricidade chega",
-        "description": "Ter casa não basta: sem eletricidade nem água não há vida possível. Esta vila ainda não tem central elétrica nem abastecimento de água. Clique no prédio de apartamentos com o marcador amarelo, onde vivem os habitantes da vila, para abrir os detalhes; escolha um dos ocupantes no separador «Edifício» e abra o separador «Oferta, procura e comércio»: vai ver que a «Quantidade obtida» de «Eletricidade» é 0."
+        "description": "Ter casa não basta: sem eletricidade nem água não há vida possível. Esta vila ainda não tem central elétrica nem abastecimento de água. Clique no prédio de habitação com o marcador amarelo, onde vivem os habitantes da vila, para abrir os detalhes; escolha um dos ocupantes no separador «Edifício» e abra o separador «Oferta, procura e comércio»: vai ver que a «Quantidade obtida» de «Eletricidade» é 0."
       },
       "step18": {
         "title": "Construa uma central solar",
@@ -87,7 +87,7 @@
       },
       "step19": {
         "title": "Construa uma subestação",
-        "description": "A eletricidade de alta tensão produzida pela central não pode ser usada diretamente pelas casas. A subestação converte-a em eletricidade de uso doméstico e distribui-a pelos edifícios em redor ligados por estrada. Construa uma «Subestação» no lote com o marcador amarelo, perto do prédio de apartamentos."
+        "description": "A eletricidade de alta tensão produzida pela central não pode ser usada diretamente pelas casas. A subestação converte-a em eletricidade de uso doméstico e distribui-a pelos edifícios em redor ligados por estrada. Construa uma «Subestação» no lote com o marcador amarelo, perto do prédio de habitação."
       },
       "step20": {
         "title": "Ligue com uma linha elétrica",
@@ -99,7 +99,7 @@
       },
       "step22": {
         "title": "A eletricidade chegou às casas",
-        "description": "Nos detalhes do prédio de apartamentos, abra o separador «Oferta, procura e comércio» de um ocupante, tal como da primeira vez, e confirme que a «Quantidade obtida» de «Eletricidade» já não é 0. Pode ser preciso avançar mais 1 ou 2 meses até a eletricidade chegar às casas. Produzir na central, transportar pela linha elétrica, distribuir na subestação: só com estes três elos ligados é que a eletricidade chega às casas."
+        "description": "Nos detalhes do prédio de habitação, abra o separador «Oferta, procura e comércio» de um ocupante, tal como da primeira vez, e confirme que a «Quantidade obtida» de «Eletricidade» já não é 0. Pode ser preciso avançar mais 1 ou 2 meses até a eletricidade chegar às casas. Produzir na central, transportar pela linha elétrica, distribuir na subestação: só com estes três elos ligados é que a eletricidade chega às casas."
       },
       "step23": {
         "title": "Procure uma fonte de água",
@@ -112,7 +112,7 @@
       },
       "step25": {
         "title": "Construa uma estação elevatória",
-        "description": "A água extraída não pode ser distribuída diretamente às casas. Tal como a subestação distribui a eletricidade, a estação elevatória distribui a água pelos edifícios em redor ligados por estrada. Construa uma «Estação elevatória» no lote com o marcador amarelo, perto do prédio de apartamentos."
+        "description": "A água extraída não pode ser distribuída diretamente às casas. Tal como a subestação distribui a eletricidade, a estação elevatória distribui a água pelos edifícios em redor ligados por estrada. Construa uma «Estação elevatória» no lote com o marcador amarelo, perto do prédio de habitação."
       },
       "step26": {
         "title": "Ligue com uma conduta",
@@ -136,7 +136,7 @@
       "turnTimerControl": "É apenas uma referência. Se precisar de mais tempo, prima + para acrescentar ou clique no temporizador para o colocar em pausa. Aumentar o tempo restante não traz qualquer penalização.",
       "turnExecute": "Quando já não tiver nada para fazer neste turno, prima «Iniciar» à direita para avançar de imediato.",
       "turnExecuteActions": "Clicar abre o menu de turnos; manter o botão premido executa o turno logo sem abrir o menu.",
-      "display": "O ícone do olho mostra ou oculta os vários objetos e permite aplicá-los por cores.",
+      "display": "O ícone do olho mostra ou oculta os vários objetos e permite colori-los.",
       "map": "O ícone do mapa abre um mapa plano de toda a cidade.",
       "tracking": "O ícone da câmara permite procurar moradores pelo nome e acompanhar a vida dos habitantes que lhe interessam.",
       "bulldozer": "Com o ícone do bulldozer pode eliminar lotes criados e apagar edifícios ou estradas ainda planeados.",
@@ -466,7 +466,7 @@
       }
     },
     "intro": {
-      "controls": "Acabou de tomar posse como presidente da câmara e pedimos-lhe que construa uma cidade onde os moradores possam viver com tranquilidade. Esta cidade ainda não tem casas para receber novos moradores, nem a eletricidade e a água indispensáveis ao dia a dia. Prolongue a estrada, trace um bairro e leve água e eletricidade às novas casas.",
+      "controls": "Acabou de tomar posse como presidente da câmara e pedimos-lhe que construa uma cidade onde os moradores possam viver com tranquilidade. Esta cidade ainda não tem casas para receber novos moradores, nem a eletricidade e a água indispensáveis ao dia a dia. Prolongue a rua, crie um bairro residencial e leve eletricidade e água às novas casas.",
       "scenario4": "Queremos ligar a zona residencial às zonas de emprego por caminho de ferro, mas no local previsto há edifícios privados e um hospital público. Adquira os terrenos e mande demolir o hospital para abrir espaço para a linha. Atravesse a estrada em viaduto, tendo em conta as curvas e os declives. Quando as estações e o depósito estiverem prontos, eletrifique a linha e ponha os comboios a circular.",
       "trade": "Uma fábrica de alimentos local pediu ajuda para vender os seus produtos também no estrangeiro. A cidade também gostaria de ter uma forma de trazer do estrangeiro os produtos de que precisa. Exporte pelo porto os alimentos da fábrica e traga do país vizinho, em comboios de mercadorias, o que falta à vila.",
       "mining": "Esta ilha guarda recursos valiosos. No entanto, não há forma de os levar da montanha até ao porto, e esta riqueza continua por aproveitar na indústria da ilha. Abra uma mina na serra e leve o minério de comboio até ao porto para que a ilha o possa exportar.",
@@ -476,7 +476,7 @@
       "marine": "Esta cidade à beira da baía ainda não tem porto nem instalações petrolíferas. Conquiste terreno ao mar para instalar um cais para petroleiros. Leve o crude da jazida submarina até ao cais por oleoduto para o exportar. Construa uma ponte suspensa à entrada da baía e ligue a ilha à vila por ferry."
     },
     "marine": {
-      "title": "Desenvolver o mar",
+      "title": "Aproveitar o mar",
       "description": "Esta cidade à beira da baía ainda não tem porto nem instalações petrolíferas. Conquiste terreno ao mar para instalar um cais para petroleiros. Leve o crude da jazida submarina até ao cais por oleoduto para o exportar. Construa uma ponte suspensa à entrada da baía e ligue a ilha à vila por ferry.",
       "step1": {
         "title": "Planear uma obra de aterro",
@@ -529,7 +529,7 @@
       },
       "step13": {
         "title": "Abrir a linha de ferry",
-        "description": "Por fim, crie a linha de ferry que vai operar na rota. Em «Transportes públicos» → «+ Criar linha» → «Linha de ferry», coloque paragens no cais da ilha e no cais da cidade, clique na primeira paragem para fechar o circuito e confirme. Quando a linha estiver criada, este tutorial fica concluído. Para pôr os navios a navegar, também é precisa uma doca de manutenção que os alugue."
+        "description": "Por fim, crie a linha de ferry que vai operar na rota. Em «Transportes públicos» → «+ Criar linha» → «Linha de ferry», coloque paragens no cais da ilha e no cais da cidade, clique na primeira paragem para fechar o circuito e confirme. Quando a linha estiver criada, este tutorial fica concluído. Para pôr os navios a navegar, também é necessária uma doca de manutenção que os alugue."
       }
     }
   },
@@ -574,7 +574,7 @@
       },
       "tip10": {
         "title": "Grande incêndio",
-        "description": "Com os edifícios muito juntos, o incêndio num só edifício alastra facilmente aos vizinhos. Além dos meios de combate a incêndios, manter espaço entre os edifícios também ajuda a prevenir catástrofes."
+        "description": "Com os edifícios muito juntos, o incêndio num só edifício alastra facilmente aos vizinhos. Além de reforçar os meios de combate a incêndios, manter espaço entre os edifícios impede que o fogo alastre."
       },
       "tip11": {
         "title": "Escavar sem parar",

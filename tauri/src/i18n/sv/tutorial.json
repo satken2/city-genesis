@@ -13,11 +13,11 @@
       },
       "step2": {
         "title": "Flytta kameran",
-        "description": "Så här styr du kameran: dra med vänster musknapp för att flytta vyn, dra med höger musknapp för att rotera, W/A/S/D (eller piltangenterna) för att förflytta dig, Q/E för att rotera, R/F för att ändra höjden och mushjulet för att zooma. Prova fritt och tryck sedan på ”Nästa”."
+        "description": "Dra med vänster musknapp för att flytta vyn och med höger musknapp för att rotera. Med tangentbordet förflyttar du dig med W/A/S/D eller piltangenterna, roterar med Q/E och ändrar höjden med R/F. Zooma med mushjulet. När du har provat kontrollerna trycker du på ”$t(tutorial.nextButton)”."
       },
       "step3": {
         "title": "Flygläge och filmläge",
-        "description": "Kameran har två speciallägen. ”Flygläge” startar du med Shift+F: åk framåt i blickriktningen med W/A/S/D, se dig omkring med musen och stig eller sjunk med R/F. Med Esc lämnar du läget. ”Filmläge” startar du med knappen uppe till vänster på skärmen, och då kan du åka runt staden och betrakta den. Se dig omkring med musen, växla mellan kretsande och förflyttning med Shift, pausa med Space, spela baklänges med Backspace och avsluta med Esc. I båda lägena döljs panelerna på skärmen och kommer tillbaka när du trycker på Esc. När du har provat, avsluta båda lägena och tryck på ”Nästa”."
+        "description": "”Flygläge” startar du med Shift+F. Du förflyttar dig i blickriktningen med W/A/S/D, ser dig omkring med musen och stiger eller sjunker med R/F. Avsluta med Esc. ”Filmläge” startar du med knappen uppe till vänster på skärmen. Kameran kretsar runt staden, och du kan se dig omkring med musen. Shift växlar mellan kretsande och förflyttning, Space pausar och Backspace spelar baklänges. I båda lägena döljs panelerna på skärmen. När du har provat, gå tillbaka till den vanliga vyn med Esc och tryck på ”$t(tutorial.nextButton)”."
       },
       "step4": {
         "title": "Se stadens gräns",
@@ -27,7 +27,7 @@
         "title": "Låt staden växa av sig själv",
         "run": "Låt först tiden gå. Tryck på ”Start” i cockpiten en enda gång.",
         "proposal": "När de lediga tomterna börjar ta slut föreslår staden i slutet av en omgång att vägnätet byggs ut. På kartan är linjerna nya vägar och rutorna de tomter som skapas när vägarna är färdiga. Kontrollera den beräknade kostnaden och tryck sedan på ”OK” för att godkänna förslaget.",
-        "explain": "Godkända vägar får statusen ”Bygge planerat”. När de är färdiga skapas tomter längs dem, och invånare och företag börjar uppföra byggnader. Du behöver inte vänta på ett förslag: du kan också måla ett område med ”Automatisk stadsutveckling” i ikonpanelen för att bygga ut staden. Nu ska du bygga en väg med egna händer. Tryck på ”Nästa”."
+        "explain": "Godkända vägar får statusen ”Bygge planerat”. När de är färdiga skapas tomter längs dem, och invånare och företag börjar uppföra byggnader. Du behöver inte vänta på ett förslag: du kan också måla ett område med ”Automatisk stadsutveckling” i ikonpanelen för att bygga ut staden. Nu ska du själv bygga en väg. Tryck på ”Nästa”."
       },
       "step6": {
         "title": "Förläng vägen",
@@ -132,10 +132,10 @@
       "welcome": "Välkommen till City Genesis. Här får du en kort genomgång av kontrollerna för att komma igång.",
       "turnSystem": "Spelet är turbaserat. Medan du planerar eller gör ändringar står staden helt still.",
       "turnAdvance": "Tiden går bara framåt, en månad eller en vecka, när timern når 0 eller när du trycker på ”Start”.",
-      "turnTimer": "Timern till vänster visar hur lång tid det är kvar tills turen körs automatiskt.",
-      "turnTimerControl": "Den är bara ett riktmärke. Behöver du mer tid kan du lägga till med + eller klicka på timern för att pausa den. Det innebär ingen straffavgift att lägga till extra tid.",
-      "turnExecute": "När du inte har mer att göra den här turen trycker du på ”Start” till höger för att köra turen direkt.",
-      "turnExecuteActions": "Klicka för att öppna turmenyn, eller håll knappen nedtryckt för att köra turen direkt utan meny.",
+      "turnTimer": "Timern till vänster visar hur lång tid det är kvar tills omgången körs automatiskt.",
+      "turnTimerControl": "Den är bara ett riktmärke. Behöver du mer tid kan du lägga till med + eller klicka på timern för att pausa den. Det finns ingen nackdel med att lägga till extra tid.",
+      "turnExecute": "När du inte har mer att göra den här omgången trycker du på ”Start” till höger för att köra omgången direkt.",
+      "turnExecuteActions": "Klicka för att öppna menyn för omgången, eller håll knappen nedtryckt för att köra omgången direkt utan meny.",
       "display": "Ögonikonen visar eller döljer olika objekt i staden och färglägger dem.",
       "map": "Kartikonen öppnar en platt karta över staden.",
       "tracking": "Övervakningskameran låter dig söka efter invånare på namn och följa enskilda personers vardag.",
@@ -143,10 +143,10 @@
       "bulldozerLimits": "Byggnader och vägar som redan byggs eller är färdiga går inte att ta bort här. De måste rivas.",
       "services": "Mätarna med blixt, vattendroppe och fartyg visar hur mycket marginal som finns för el, vatten och handel. Ju fullare de blir, desto mindre reserv återstår.",
       "date": "Datumet visar dagens datum i spelet. Klicka på väderikonen till höger för att byta väder. Det är bara en visuell effekt och påverkar inte stadens utveckling.",
-      "climate": "Panelen med temperatur, nederbörd, sol och vind visar genomsnittsvädret under turen. Det styrs av kartan och datumet och går inte att ändra.",
+      "climate": "Panelen med temperatur, nederbörd, sol och vind visar genomsnittsvädret under omgången. Det styrs av kartan och datumet och går inte att ändra.",
       "climateEffects": "Vädret påverkar jordbruk samt vind- och solkraft. Titta här om skördar eller förnybar elproduktion är låg.",
       "score": "”Poäng” visar hur nöjda invånarna är med livet i staden. Är poängen låg, leta upp vad invånarna har problem med.",
-      "budget": "”Budget” jämför nästa turs beräknade utgifter med förra turens inkomster. Åt vänster överstiger utgifterna inkomsterna; åt höger har du pengar över.",
+      "budget": "”Budget” jämför nästa omgångs beräknade utgifter med förra omgångens inkomster. Åt vänster överstiger utgifterna inkomsterna; åt höger har du pengar över.",
       "budgetShortage": "Pekar mätaren åt vänster saknas pengar. Dra ned driften i offentliga anläggningar eller pausa pågående byggen så att kassan inte sinar.",
       "budgetSurplus": "Pekar mätaren åt höger har du pengar över. Pengar på hög får inte staden att växa, så investera dem i stadens utveckling.",
       "notifications": "Sirenikonen visar varningar och påpekanden. Blinkar den eller har en gul siffra har något problem uppstått i staden.",
@@ -160,7 +160,7 @@
       "transport": "Med ”Kollektivtrafik” skapar du buss-, tåg- och monoraillinjer. Vägar eller spår måste finnas på plats först.",
       "propPlacement": "”Dekorobjekt” är prydnader som snyggar till staden. De är alltid gratis att placera och ta bort, men är ren utsmyckning och påverkar inte stadens tillväxt.",
       "cityDevelopment": "Den här knappen lägger ut vägar och tomter samtidigt inom ett område du markerar på kartan. Använd den när staden växer och det blir jobbigt att dra varje väg för hand.",
-      "cityDevelopmentAuto": "När det blir ont om ledig byggmark kan staden dessutom expandera automatiskt när du går vidare till nästa tur.",
+      "cityDevelopmentAuto": "När det blir ont om ledig byggmark kan staden dessutom expandera automatiskt när du går vidare till nästa omgång.",
       "constructionProjects": "I ”Byggprojekt” ser du alla planerade och pågående arbeten samlade. Följ kostnaderna och pausa eller återuppta enskilda byggen.",
       "regulation": "Här ställer du in stadens regler, som hastighetsgränser, arbetstider, social trygghet och invandring.",
       "stat": "Här ser du detaljerade grafer över befolkning, inkomst, pendling, nöjdhet, ekonomi och priser.",
@@ -303,15 +303,15 @@
       },
       "step12": {
         "title": "Sammanfattning av järnvägsbygget",
-        "description": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Använd även metoden att justera linjeföringen med koll på kurvradie och lutning i dina kommande järnvägsbyggen.",
-        "open": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Använd även metoden att justera linjeföringen med koll på kurvradie och lutning i dina kommande järnvägsbyggen.",
-        "variant": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Använd även metoden att justera linjeföringen med koll på kurvradie och lutning i dina kommande järnvägsbyggen.",
-        "start": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Använd även metoden att justera linjeföringen med koll på kurvradie och lutning i dina kommande järnvägsbyggen.",
-        "end": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Använd även metoden att justera linjeföringen med koll på kurvradie och lutning i dina kommande järnvägsbyggen.",
-        "confirm": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Använd även metoden att justera linjeföringen med koll på kurvradie och lutning i dina kommande järnvägsbyggen.",
-        "town": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Använd även metoden att justera linjeföringen med koll på kurvradie och lutning i dina kommande järnvägsbyggen.",
-        "new": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Använd även metoden att justera linjeföringen med koll på kurvradie och lutning i dina kommande järnvägsbyggen.",
-        "east": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Använd även metoden att justera linjeföringen med koll på kurvradie och lutning i dina kommande järnvägsbyggen."
+        "description": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Samma sätt att justera linjeföringen efter kurvradie och lutning kan du använda när du bygger andra linjer.",
+        "open": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Samma sätt att justera linjeföringen efter kurvradie och lutning kan du använda när du bygger andra linjer.",
+        "variant": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Samma sätt att justera linjeföringen efter kurvradie och lutning kan du använda när du bygger andra linjer.",
+        "start": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Samma sätt att justera linjeföringen efter kurvradie och lutning kan du använda när du bygger andra linjer.",
+        "end": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Samma sätt att justera linjeföringen efter kurvradie och lutning kan du använda när du bygger andra linjer.",
+        "confirm": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Samma sätt att justera linjeföringen efter kurvradie och lutning kan du använda när du bygger andra linjer.",
+        "town": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Samma sätt att justera linjeföringen efter kurvradie och lutning kan du använda när du bygger andra linjer.",
+        "new": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Samma sätt att justera linjeföringen efter kurvradie och lutning kan du använda när du bygger andra linjer.",
+        "east": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Samma sätt att justera linjeföringen efter kurvradie och lutning kan du använda när du bygger andra linjer."
       }
     },
     "complete": {
@@ -429,8 +429,8 @@
         "title": "Mata depån med el"
       },
       "step11": {
-        "description": "Välj ”Kollektivtrafik” → ”Ny linje” → ”Malmtransportlinje”, placera hållplatser på malmplattformarna vid berget och vid hamnen och klicka på den första hållplatsen för att sluta slingan. Tågen kan inte mötas på enkelspår, så ställ in målintervallet för avgångar på 45 minuter, så att ett tågsätt hinner köra fram och tillbaka, och bekräfta.",
-        "title": "Öppna malmtransportlinjen"
+        "description": "Välj ”Kollektivtrafik” → ”Ny linje” → ”Malmgodslinje”, placera hållplatser på malmplattformarna vid berget och vid hamnen och klicka på den första hållplatsen för att sluta slingan. Tågen kan inte mötas på enkelspår, så ställ in målintervallet för avgångar på 45 minuter, så att ett tågsätt hinner köra fram och tillbaka, och bekräfta.",
+        "title": "Öppna malmgodslinjen"
       },
       "step12": {
         "description": "Låt tiden gå och sätt i gång brytning, lastning, järnvägstransport, lossning och export. Det tar några månader att skaffa fordon och få i gång transporterna.",
@@ -542,7 +542,7 @@
     "items": {
       "tip1": {
         "title": "Pengar måste rulla",
-        "description": "Stadens byggkostnader och lönerna i de offentliga anläggningarna blir inkomster för företag och hushåll, och de inkomsterna håller i gång handeln och nästa produktionsomgång. Att bara driva in skatt får inte ekonomin att snurra. Fördela budget till de tjänster och reparationer som behövs, så att pengarna går tillbaka ut i staden."
+        "description": "Stadens byggkostnader och lönerna i de offentliga anläggningarna blir inkomster för företag och hushåll, och de inkomsterna håller i gång handeln och ny produktion. Att bara driva in skatt får inte ekonomin att snurra. Fördela budget till de tjänster och reparationer som behövs, så att pengarna går tillbaka ut i staden."
       },
       "tip2": {
         "title": "Den långa kampen för tryggheten",

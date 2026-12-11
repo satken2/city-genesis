@@ -8,16 +8,16 @@
         "title": "Byg en by som borgmester",
         "role": "I City Genesis får du en by til at vokse som dens borgmester. Du planlægger veje og anlæg, bestemmer, hvordan jorden bruges, og fastsætter skatter og budgetter til offentlig service. Din opgave er at skabe gode rammer for indbyggernes liv og virksomhedernes aktiviteter. Tryk på »Næste« for at læse videre.",
         "goal": "Målet er en by, hvor indbyggerne kan leve et godt og trygt liv. Skab flere boliger og job, og sørg for el, vand, sundhedsvæsen og meget mere. Det koster også penge at udvide byen, så hold øje med både indbyggernes hverdag og kommunens økonomi, når du beslutter, hvad der skal forbedres.",
-        "epoch": "I dette spil går tiden én måned ad gangen. Først lægger du budgetter og byggeplaner, og når du er klar, trykker du på »Start«. Så går tiden, byggeriet skrider frem, og indbyggere og virksomheder går til og fra – og ud fra resultatet planlægger du næste skridt. Datoen står stille, indtil du trykker på »Start«, så du kan tænke dig godt om.",
-        "epoch_week": "I dette spil går tiden én uge ad gangen. Først lægger du budgetter og byggeplaner, og når du er klar, trykker du på »Start«. Så går tiden, byggeriet skrider frem, og indbyggere og virksomheder går til og fra – og ud fra resultatet planlægger du næste skridt. Datoen står stille, indtil du trykker på »Start«, så du kan tænke dig godt om."
+        "epoch": "I dette spil går tiden én måned ad gangen. Først lægger du budgetter og byggeplaner, og når du er klar, trykker du på »Start«. Så går tiden, byggeriet skrider frem, og indbyggere og virksomheder passer deres gøremål. Derefter ser du på resultatet og planlægger næste skridt. Datoen står stille, indtil du trykker på »Start«, så du kan tænke dig godt om.",
+        "epoch_week": "I dette spil går tiden én uge ad gangen. Først lægger du budgetter og byggeplaner, og når du er klar, trykker du på »Start«. Så går tiden, byggeriet skrider frem, og indbyggere og virksomheder passer deres gøremål. Derefter ser du på resultatet og planlægger næste skridt. Datoen står stille, indtil du trykker på »Start«, så du kan tænke dig godt om."
       },
       "step2": {
         "title": "Flyt kameraet",
-        "description": "Sådan styrer du kameraet: Træk med venstre museknap for at flytte visningen og med højre for at dreje. W/A/S/D (eller piletasterne) flytter, Q/E drejer, R/F ændrer højden, og musehjulet zoomer. Prøv dig frem, og tryk så på »Næste«."
+        "description": "Træk med venstre museknap for at flytte visningen og med højre for at dreje. På tastaturet flytter du med W/A/S/D eller piletasterne, drejer med Q/E og ændrer højden med R/F. Zoom med musehjulet. Når du har prøvet styringen, så tryk på »$t(tutorial.nextButton)«."
       },
       "step3": {
         "title": "Flyvetilstand og filmtilstand",
-        "description": "Kameraet har to særlige tilstande. »Flyvetilstand« starter du med Shift+F: Bevæg dig i synsretningen med W/A/S/D, se dig omkring med musen, og stig eller dyk med R/F. Tryk på Esc for at forlade den. »Filmtilstand« starter du med knappen øverst til venstre på skærmen, og så kan du kredse rundt om byen og nyde udsigten. Se dig omkring med musen; Shift skifter mellem kredsning og kørsel, Space sætter på pause, Backspace kører baglæns, og Esc afslutter. Mens en af tilstandene er aktiv, er panelerne på skærmen skjult, og de kommer tilbage, når du trykker på Esc. Når du har prøvet dem, så afslut begge tilstande, og tryk på »Næste«."
+        "description": "»Flyvetilstand« starter du med Shift+F. Med W/A/S/D bevæger du dig i synsretningen, med musen ser du dig omkring, og med R/F stiger og daler du. Afslut med Esc. »Filmtilstand« starter du med knappen øverst til venstre på skærmen. Kameraet kredser rundt om byen, og du kan se dig omkring med musen. Shift skifter mellem kredsning og bevægelse, Space sætter på pause, og Backspace afspiller baglæns. I begge tilstande er panelerne på skærmen skjult. Når du har prøvet dem, så vend tilbage til den normale visning med Esc, og tryk på »$t(tutorial.nextButton)«."
       },
       "step4": {
         "title": "Se byens grænse",
@@ -45,7 +45,7 @@
       },
       "step9": {
         "title": "Opret en bydel",
-        "description": "Før der bygges, så beslut, hvad denne gade skal udvikle sig til. Uden en plan kan der dukke en fabrik op lige ved siden af boligerne. Den slags retningslinjer fastlægges pr. »Bydel«. Bydele tildeles vej for vej, og en parcel hører til den bydel, som vejen ud for den tilhører. Tryk på »Bydele« i ikonpanelet for at åbne vinduet »Rediger bydele«: Lige nu er hele byen én bydel.",
+        "description": "Før der bygges, skal du beslutte, hvad denne gade skal udvikle sig til. Uden en plan kan der dukke en fabrik op lige ved siden af boligerne. Den slags retningslinjer fastlægges pr. bydel. Bydele tildeles vej for vej, og en parcel hører til den bydel, som vejen ud for den tilhører. Tryk på »Bydele« i ikonpanelet for at åbne vinduet »Rediger bydele«: Lige nu er hele byen én bydel.",
         "create": "Brug valgmetoden »Vejside«. Skift værktøjet til »Opret ny bydel«, hold Ctrl nede, og træk hen ad den vej, du har forlænget. Begge sider af den vej, du maler, og parcellerne ud til den bliver til en ny bydel."
       },
       "step10": {
@@ -82,7 +82,7 @@
         "description": "En bolig er ikke nok til et liv – folk har også brug for el og vand. Byen har endnu hverken kraftværk eller vandforsyning. Klik på etageboligblokken med den gule markør, hvor byens folk bor, for at åbne dens detaljer. Vælg en af lejerne under fanen »Bygning«, og åbn så fanen »Udbud, efterspørgsel og handel«: Her kan du se, at den opnåede mængde el er 0."
       },
       "step18": {
-        "title": "Byg et solcelleanlæg",
+        "title": "Byg en solcellepark",
         "description": "For at levere el skal du først have et kraftværk, der producerer den. Byg en »Solcellepark« på parcellen med den gule markør. Normalt tager det tid at bygge, men da det er en tutorial, springes byggetiden over."
       },
       "step19": {
@@ -91,11 +91,11 @@
       },
       "step20": {
         "title": "Forbind med en elledning",
-        "description": "Selv om kraftværket og transformerstationen ligger langt fra hinanden, kan de forbindes, hvis strømmen har en vej at løbe ad. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, vælg »Elledning« under »El«, og træk en ledning fra solcelleanlæggets tilslutningspunkt til transformerstationens tilslutningspunkt. Forbinder du punkterne i en lige linje, klares det med én ledning."
+        "description": "Selv om kraftværket og transformerstationen ligger langt fra hinanden, kan de forbindes, hvis strømmen har en vej at løbe ad. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, vælg »Elledning« under »El«, og træk en ledning fra solcelleparkens tilslutningspunkt til transformerstationens tilslutningspunkt. Forbinder du punkterne i en lige linje, klares det med én ledning."
       },
       "step21": {
         "title": "Bekræft elforsyningen",
-        "description": "Når forbindelsen er lavet, så tjek, at strømmen faktisk løber. Tryk på »Start« for at lade tiden gå, klik på transformerstationen for at åbne dens detaljer, og tjek under fanen »Udbud, efterspørgsel og handel«, at den modtagne mængde højspænding ikke er 0. Det kan tage et par måneder, før kraftværket kommer i gang, og strømmen når frem."
+        "description": "Når forbindelsen er lavet, så tjek, at strømmen faktisk løber. Tryk på »Start« for at lade tiden gå, klik på transformerstationen for at åbne dens detaljer, og tjek under fanen »Udbud, efterspørgsel og handel«, at den modtagne mængde »Højspændingsstrøm« ikke er 0. Det kan tage et par måneder, før kraftværket kommer i gang, og strømmen når frem."
       },
       "step22": {
         "title": "Strømmen er nået ud til boligerne",
@@ -120,7 +120,7 @@
       },
       "step27": {
         "title": "Bekræft vandforsyningen",
-        "description": "Tryk på »Start« for at lade tiden gå, klik på vandværket for at åbne dets detaljer, og tjek under fanen »Udbud, efterspørgsel og handel«, at den modtagne mængde råvand ikke er 0. Det kan tage et par måneder, før der kommer arbejdere til grundvandspumpen, og vandet når frem."
+        "description": "Tryk på »Start« for at lade tiden gå, klik på vandværket for at åbne dets detaljer, og tjek under fanen »Udbud, efterspørgsel og handel«, at den modtagne mængde »Råvand under tryk« ikke er 0. Det kan tage et par måneder, før der kommer arbejdere til grundvandspumpen, og vandet når frem."
       },
       "step28": {
         "title": "Grundstenene er lagt",
@@ -130,12 +130,12 @@
     "hudGuideSkip": "Spring tutorialen over",
     "hudGuide": {
       "welcome": "Velkommen til City Genesis. Her er en kort gennemgang af knapperne for dig, der er ny.",
-      "turnSystem": "Spillet er turbaseret. Mens du planlægger eller bygger, ændrer byen sig ikke.",
+      "turnSystem": "Spillet er turbaseret. Mens du planlægger eller foretager ændringer, står byen stille.",
       "turnAdvance": "Tiden går kun en måned eller en uge frem, når timeren rammer 0, eller når du trykker på »Start«.",
-      "turnTimer": "Timeren til venstre viser, hvor lang tid der er tilbage, før turen kører automatisk.",
+      "turnTimer": "Timeren til venstre viser, hvor lang tid der er tilbage, før runden kører automatisk.",
       "turnTimerControl": "Den er bare en pejling. Mangler du tid, kan du lægge mere til med + eller klikke på timeren for at sætte den på pause. Der er ingen straf for at lægge ekstra tid til.",
-      "turnExecute": "Har du ikke mere at gøre i denne tur, så tryk på »Start« til højre for at køre turen med det samme.",
-      "turnExecuteActions": "Klik for at åbne turmenuen, eller hold knappen nede for at køre turen straks uden at åbne menuen.",
+      "turnExecute": "Har du ikke mere at gøre i denne runde, så tryk på »Start« til højre for at køre runden med det samme.",
+      "turnExecuteActions": "Klik for at åbne menuen for runden, eller hold knappen nede for at køre runden straks uden at åbne menuen.",
       "display": "Øjeikonet skjuler eller viser objekter i byen og farvelægger dem efter data.",
       "map": "Kortikonet åbner et fladt kort over hele byen.",
       "tracking": "Overvågningskameraet lader dig søge efter indbyggere på navn og følge bestemte borgeres hverdag.",
@@ -143,16 +143,16 @@
       "bulldozerLimits": "Bygninger og veje, der allerede er under opførelse eller færdige, kan ikke fjernes her. De skal rives ned.",
       "services": "Målerne med lyn, vanddråbe og skib viser, hvor meget luft der er i el-, vand- og handelskapaciteten. Jo tættere på fuld, desto mindre reserve er der tilbage.",
       "date": "Datoen viser den aktuelle dag i spillet. Klik på vejrikonet til højre for at skifte vejr. Det er rent visuelt og påvirker ikke byens udvikling.",
-      "climate": "Panelet med temperatur, nedbør, sol og vind viser turens gennemsnitlige vejrforhold. De styres af kortet og datoen og kan ikke ændres manuelt.",
+      "climate": "Panelet med temperatur, nedbør, sol og vind viser rundens gennemsnitlige vejrforhold. De styres af kortet og datoen og kan ikke ændres manuelt.",
       "climateEffects": "Forholdene påvirker landbrug samt vind- og solenergi. Kig her, hvis høsten eller den grønne strømproduktion er lav.",
       "score": "»Score« viser samlet set, hvor tilfredse indbyggerne er med livet i byen. Er den lav, så find ud af, hvad der generer dem.",
-      "budget": "»Budget« sammenligner næste turs forventede udgifter med forrige turs indtægter. Mod venstre overstiger udgifterne indtægterne; mod højre er der penge i overskud.",
+      "budget": "»Budget« sammenligner næste rundes forventede udgifter med forrige rundes indtægter. Mod venstre overstiger udgifterne indtægterne; mod højre er der penge i overskud.",
       "budgetShortage": "Peger måleren mod venstre, mangler der penge. Skru ned for driften på offentlige anlæg eller sæt igangværende byggeri på pause, så kassen ikke løber tør.",
       "budgetSurplus": "Peger måleren mod højre, har du penge til overs. Penge på kistebunden får ikke byen til at vokse, så invester dem aktivt.",
       "notifications": "Sireneikonet viser advarsler og bemærkninger. Blinker det eller har et gult tal, er der et problem et sted i byen.",
       "notificationActions": "Klik på ikonet for at undersøge problemet og finde årsagen.",
-      "grading": "Her kommer knapperne til venstre, oppefra og ned. Med denne kan du jævne stejle skråninger til byggeri eller inddæmme havet for at få mere land.",
-      "road": "Her trækker du veje, jernbaner, elledninger og vandrør.",
+      "grading": "Her kommer knapperne til venstre, oppefra og ned. Med denne kan du jævne stejle skråninger til byggeri eller fylde havet op for at få mere land.",
+      "road": "Her trækker du veje, jernbaner, elledninger og vandledninger.",
       "land": "Før der kan bygges, skal der være »Parceller«. De oprettes automatisk i passende størrelse, når du anlægger en vej, men her kan du også selv oprette dem, hvor og i den form du vil.",
       "district": "Bydele opdeler byen i områder med egne byggeregler og egne økonomital. De opstår automatisk, men du kan selv tegne deres form her.",
       "construction": "Her planlægger byen sine egne bygninger. Du kan bygge alle typer bygninger herfra, ikke kun offentlige anlæg.",
@@ -160,7 +160,7 @@
       "transport": "Under »Kollektiv trafik« opretter du bus-, tog- og monoraillinjer. Veje eller skinner skal ligge klar først.",
       "propPlacement": "»Dekorationsobjekter« pynter i bybilledet. De er altid gratis at sætte op og fjerne, men er ren pynt og påvirker ikke byens udvikling.",
       "cityDevelopment": "Denne knap lægger både veje og parceller ud på én gang i det område, du markerer på kortet. Brug den, når byen vokser, og det bliver tungt at trække hver vej i hånden.",
-      "cityDevelopmentAuto": "Når der ikke er meget byggeplads tilbage, kan byen også udvide sig selv, når turene skrider frem.",
+      "cityDevelopmentAuto": "Når der ikke er meget byggeplads tilbage, kan byen også udvide sig selv, når du går videre til næste runde.",
       "constructionProjects": "Under »Byggeprojekter« ser du alle planlagte og igangværende byggerier samlet. Hold øje med udgifterne, og sæt projekter på pause eller genoptag dem.",
       "regulation": "Her fastsætter du byens regler, blandt andet fartgrænser, arbejdstid, social sikring og indvandring.",
       "stat": "Her kan du følge udviklingen i befolkning, indkomst, pendling, tilfredshed, økonomi og priser i detaljerede grafer.",
@@ -206,7 +206,7 @@
         "east": "Vælg »Dobbeltspor«, og læg et lige spor i 6 m højde fra den vestlige perrons østende til hovedvejens vestende. Sporet går hen over bygninger, så det kræver arealerhvervelse. Bekræft planen, og tryk på »Næste«. Byggetiden springes ikke over på denne strækning."
       },
       "step4": {
-        "title": "Beordr hospitalet revet ned",
+        "title": "Giv ordre til at rive hospitalet ned",
         "description": "På private grunde går forhandlingerne om opkøb i gang automatisk, men hospitalet er et kommunalt offentligt anlæg. Det fjernes ikke automatisk og forhindrer byggestart på sporet. Klik på hospitalet, og tryk på »Riv ned« blandt knapperne øverst. Når der står »Nedrivning planlagt«, trykker du på »Næste«.",
         "open": "På private grunde går forhandlingerne om opkøb i gang automatisk, men hospitalet er et kommunalt offentligt anlæg. Det fjernes ikke automatisk og forhindrer byggestart på sporet. Klik på hospitalet, og tryk på »Riv ned« blandt knapperne øverst. Når der står »Nedrivning planlagt«, trykker du på »Næste«.",
         "variant": "På private grunde går forhandlingerne om opkøb i gang automatisk, men hospitalet er et kommunalt offentligt anlæg. Det fjernes ikke automatisk og forhindrer byggestart på sporet. Klik på hospitalet, og tryk på »Riv ned« blandt knapperne øverst. Når der står »Nedrivning planlagt«, trykker du på »Næste«.",
@@ -219,15 +219,15 @@
       },
       "step5": {
         "title": "Vent på, at strækningen bliver færdig",
-        "description": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over – du ser sporet blive færdigt ved almindeligt byggeri.",
-        "open": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over – du ser sporet blive færdigt ved almindeligt byggeri.",
-        "variant": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over – du ser sporet blive færdigt ved almindeligt byggeri.",
-        "start": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over – du ser sporet blive færdigt ved almindeligt byggeri.",
-        "end": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over – du ser sporet blive færdigt ved almindeligt byggeri.",
-        "confirm": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over – du ser sporet blive færdigt ved almindeligt byggeri.",
-        "town": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over – du ser sporet blive færdigt ved almindeligt byggeri.",
-        "new": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over – du ser sporet blive færdigt ved almindeligt byggeri.",
-        "east": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over – du ser sporet blive færdigt ved almindeligt byggeri."
+        "description": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over, så du ser sporet blive færdigt ved almindeligt byggeri.",
+        "open": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over, så du ser sporet blive færdigt ved almindeligt byggeri.",
+        "variant": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over, så du ser sporet blive færdigt ved almindeligt byggeri.",
+        "start": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over, så du ser sporet blive færdigt ved almindeligt byggeri.",
+        "end": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over, så du ser sporet blive færdigt ved almindeligt byggeri.",
+        "confirm": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over, så du ser sporet blive færdigt ved almindeligt byggeri.",
+        "town": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over, så du ser sporet blive færdigt ved almindeligt byggeri.",
+        "new": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over, så du ser sporet blive færdigt ved almindeligt byggeri.",
+        "east": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over, så du ser sporet blive færdigt ved almindeligt byggeri."
       },
       "step6": {
         "title": "Læg spor lige over hovedvejen",
@@ -302,7 +302,7 @@
         "east": "Lad tiden gå, og tjek linjens kapacitet og afgangsinterval i oversigten over kollektiv trafik. Det tager flere måneder, før depotet har skaffet materiel. Når linjen har kapacitet, er den åbnet. Indbyggerne sammenligner også med at gå, når de vælger rute, så på en kort strækning mellem stationerne er der måske endnu ingen passagerer."
       },
       "step12": {
-        "title": "Status på jernbanebyggeriet",
+        "title": "Tilbageblik på jernbanebyggeriet",
         "description": "Kameraet er flyttet hen til den vestlige station. Se togene holde ved perronen. Du har anlagt perroner, stationsbygninger, hovedspor, depot med tilslutningsspor, elforsyning og en linje. Du har prøvet arealerhvervelse af private grunde og fjernelse af et offentligt anlæg, og på strækningen lige over vejen undgik du opkøb. Brug også det, du har lært om at justere linjeføringen efter kurveradius og stigning, når du bygger andre jernbaner.",
         "open": "Kameraet er flyttet hen til den vestlige station. Se togene holde ved perronen. Du har anlagt perroner, stationsbygninger, hovedspor, depot med tilslutningsspor, elforsyning og en linje. Du har prøvet arealerhvervelse af private grunde og fjernelse af et offentligt anlæg, og på strækningen lige over vejen undgik du opkøb. Brug også det, du har lært om at justere linjeføringen efter kurveradius og stigning, når du bygger andre jernbaner.",
         "variant": "Kameraet er flyttet hen til den vestlige station. Se togene holde ved perronen. Du har anlagt perroner, stationsbygninger, hovedspor, depot med tilslutningsspor, elforsyning og en linje. Du har prøvet arealerhvervelse af private grunde og fjernelse af et offentligt anlæg, og på strækningen lige over vejen undgik du opkøb. Brug også det, du har lært om at justere linjeføringen efter kurveradius og stigning, når du bygger andre jernbaner.",
@@ -333,7 +333,7 @@
       "confirmRoad": "Tryk på »Bekræft« i byggepanelet for at gemme, og tryk derefter på »Næste«.",
       "failed": "Forberedelsen eller kommunikationen mislykkedes. Hvis det ikke hjælper at prøve igen, så afslut og start tutorialen i en ny by.",
       "retry": "Prøv igen",
-      "placementRequired": "Placer den type og på de positioner, vejledningen viser.",
+      "placementRequired": "Brug den type og de positioner, som vejledningen viser.",
       "preparing": "Gør tutorialens udgangspunkt klar.",
       "finishFailed": "Tutorialen kunne ikke afsluttes. Prøv igen."
     },
@@ -370,7 +370,7 @@
         "description": "Læg et tilslutningsspor fra tilslutningspunktet i depotets østende til hovedsporet. Lad sporet løbe ind på hovedsporet i en flad vinkel mod øst i stedet for i en ret vinkel. Tryk på »Næste«, når du er færdig."
       },
       "step8": {
-        "description": "Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, og brug »Elledning« under »El« til at forbinde solcelleanlæggets tilslutningspunkt øst for byen med depotets tilslutningspunkt.",
+        "description": "Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, og brug »Elledning« under »El« til at forbinde solcelleparkens tilslutningspunkt øst for byen med depotets tilslutningspunkt.",
         "title": "Før strøm til depotet"
       },
       "step9": {
@@ -425,12 +425,12 @@
         "description": "Læg et tilslutningsspor fra tilslutningspunktet i terrænniveau i depotets østende til havneperronens vestende. Lad det løbe jævnt ind i en flad vinkel."
       },
       "step10": {
-        "description": "Træk en elledning fra det eksisterende solcelleanlægs tilslutningspunkt til det fælles tilslutningspunkt i depotets østende.",
+        "description": "Træk en elledning fra den eksisterende solcelleparks tilslutningspunkt til det fælles tilslutningspunkt i depotets østende.",
         "title": "Før strøm til depotet"
       },
       "step11": {
         "description": "Vælg »Kollektiv trafik« → »+ Ny linje« → »Malmlinje«, placer stoppesteder på malmperronerne ved bjerget og ved havnen, og klik på det første stoppested for at lukke sløjfen. Togene kan ikke krydse hinanden på enkeltsporet, så sæt det ønskede afgangsinterval til 45 minutter, så ét togsæt kan nå frem og tilbage, og bekræft.",
-        "title": "Åbn malmtransportlinjen"
+        "title": "Åbn malmlinjen"
       },
       "step12": {
         "description": "Lad tiden gå, og få udvinding, lastning, togtransport, losning og eksport i gang. Det tager nogle måneder at skaffe materiel og få transporten op at køre.",
@@ -443,7 +443,7 @@
     },
     "tourism": {
       "title": "Udvikl turismen",
-      "description": "Der er hverken havn eller overnatning til rejsende, der vil se øens ruiner, og der er heller ingen buslinje for turister. Byg et hotel ved ruinerne, og sæt en bus ind fra passagerterminalen. Når turisterne kommer, så se, hvor mange der tager bussen, og hvor meget restauranten ved ruinerne sælger.",
+      "description": "Der er hverken havn eller overnatning til rejsende, der vil se øens ruiner, og der er heller ingen buslinje for turister. Byg et hotel ved ruinerne, og sæt en bus ind fra krydstogtterminalen. Når turisterne kommer, så se, hvor mange der tager bussen, og hvor meget restauranten ved ruinerne sælger.",
       "step1": {
         "description": "Byg et »Ferieresort« på parcellen med den gule markør vest for oldtidsruinerne. Da det er en tutorial, springes byggetiden over.",
         "title": "Byg et hotel ved ruinerne"
@@ -466,11 +466,11 @@
       }
     },
     "intro": {
-      "controls": "Som nyvalgt borgmester beder vi dig skabe en by, hvor indbyggerne kan leve trygt. Byen har endnu hverken boliger til nye indbyggere eller den el og det vand, man ikke kan undvære i hverdagen. Forlæng vejen, anlæg et boligkvarter, og sørg for strøm og vand til de nye huse.",
+      "controls": "Du er netop valgt som borgmester, og vi beder dig skabe en by, hvor indbyggerne kan leve trygt. Byen har endnu hverken boliger til nye indbyggere eller den el og det vand, man ikke kan undvære i hverdagen. Forlæng vejen, anlæg et boligkvarter, og sørg for strøm og vand til de nye huse.",
       "scenario4": "Vi vil gerne forbinde boligkvarteret og arbejdspladserne med jernbane, men på det planlagte tracé står der private bygninger og et offentligt hospital. Køb jorden, og riv hospitalet ned for at gøre plads til sporene. Før banen over vejen på en viadukt, og hold øje med kurver og stigninger. Når stationerne og depotet er klar, kan du sætte strøm til banen og lade togene køre.",
       "trade": "En lokal fødevarefabrik har spurgt, om den kan få hjælp til også at sælge sine varer i udlandet. Byen vil samtidig gerne have en vej til at hente de varer hjem fra udlandet, som den har brug for. Udskib fabrikkens fødevarer fra havnen, og hent de varer, byen mangler, med godstog fra nabolandet.",
       "mining": "Under øen ligger værdifulde råstoffer. Men der er ingen måde at fragte dem fra bjerget til havnen, så øens erhvervsliv kan ikke få glæde af dem. Åbn en mine i bjergene, og kør malmen til havnen med godstog, så øen kan eksportere den.",
-      "tourism": "Øboerne ønsker, at flere skal se oldtidsruinerne inde i landet. Men der er hverken havn eller overnatning til de rejsende, og der går endnu ingen buslinje fra havnen til byen. Byg et hotel ved ruinerne, og sæt en bus ind fra passagerterminalen. Når turisterne kommer, så se, hvor mange der tager bussen, og hvor meget restauranten ved ruinerne sælger.",
+      "tourism": "Øboerne ønsker, at flere skal se oldtidsruinerne inde i landet. Men der er hverken havn eller overnatning til de rejsende, og der går endnu ingen buslinje fra havnen til byen. Byg et hotel ved ruinerne, og sæt en bus ind fra krydstogtterminalen. Når turisterne kommer, så se, hvor mange der tager bussen, og hvor meget restauranten ved ruinerne sælger.",
       "heading": "En bøn til borgmesteren",
       "windowTitle": "Tutorial",
       "marine": "Byen ved bugten har endnu hverken havn eller olieanlæg. Indvind land til en kaj for tankskibe, og før råolien fra feltet under havbunden til kajen gennem en rørledning, så den kan eksporteres. Byg en hængebro over indsejlingen til bugten, og opret en færgeforbindelse mellem byen og øen."
@@ -496,7 +496,7 @@
       },
       "step5": {
         "title": "Slå en hængebro over bugtens munding",
-        "description": "Motorvejen er afbrudt på begge sider af indsejlingen til bugten. Mundingen er hele 1,6 km bred – for bred til en almindelig bro på rækker af bropiller – så forbind den med en hængebro, der kan klare en lang strækning i ét spænd. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, vælg »Firesporet hængebro« under »Motorvej«, og træk den fra den nordlige ende (lyseblå cirkel) til den sydlige ende (gul cirkel). Højreklik for at fastlægge formen, tryk på »Bekræft« i byggepanelet, og tryk derefter på »Næste«."
+        "description": "Motorvejen er afbrudt på begge sider af indsejlingen til bugten. Mundingen er hele 1,6 km bred, for bred til en almindelig bro på rækker af bropiller, så forbind den med en hængebro, der kan klare en lang strækning i ét spænd. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, vælg »Firesporet hængebro« under »Motorvej«, og træk den fra den nordlige ende (lyseblå cirkel) til den sydlige ende (gul cirkel). Højreklik for at fastlægge formen, tryk på »Bekræft« i byggepanelet, og tryk derefter på »Næste«."
       },
       "step6": {
         "title": "Find oliefeltet under havbunden",
@@ -521,7 +521,7 @@
       },
       "step11": {
         "title": "Byg et færgeleje",
-        "description": "Øen ude i havet har ingen forbindelse til byen. Åbn en færgefart, så øens indbyggere kan komme til byen. Først bygger du et færgeleje ved byens kyst. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, vælg »Færgeleje« under »Sejlrute«, og træk det fra land (lyseblå cirkel) ud over havet (gul cirkel). Højreklik for at fastlægge formen, tryk på »Bekræft« i byggepanelet, og tryk derefter på »Næste«."
+        "description": "Øen ude i havet har ingen forbindelse til byen. Opret en færgeforbindelse, så øens indbyggere kan komme til byen. Først bygger du et færgeleje ved byens kyst. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, vælg »Færgeleje« under »Sejlrute«, og træk det fra land (lyseblå cirkel) ud over havet (gul cirkel). Højreklik for at fastlægge formen, tryk på »Bekræft« i byggepanelet, og tryk derefter på »Næste«."
       },
       "step12": {
         "title": "Træk færgeruten",
@@ -606,7 +606,7 @@
       },
       "tip18": {
         "title": "Spis, pendl, sov, gentag",
-        "description": "Lang transporttid til arbejde betyder mindre fritid og mindre forbrug af underholdning og lignende. Se på afstanden mellem bolig og arbejdsplads og på trængslen undervejs. Det fine forretningskvarter er bare udsigt fra vinduet for borgere, der kun kommer hjem for at sove."
+        "description": "Lang transporttid til arbejde betyder mindre fritid og mindre forbrug af underholdning og lignende. Se på afstanden mellem bolig og arbejdsplads og på trængslen undervejs. Byens livlige kvarterer er bare udsigt fra vinduet for borgere, der kun kommer hjem for at sove."
       },
       "tip19": {
         "title": "Rettidig omhu",
@@ -678,7 +678,7 @@
       },
       "tip36": {
         "title": "Overvågningssamfundet",
-        "description": "Klik på en fodgænger eller en bil for at føje en borger til din sporingsliste. Brug det, når du vil følge med i en bestemt indbyggers liv. Du kan se byen gennem ét menneskes hverdag og ikke kun gennem statistik for hele byen."
+        "description": "Klik på en fodgænger eller en bil for at føje borgeren til »Fulgte borgere«. Brug det, når du vil følge med i en bestemt indbyggers liv. Du kan se byen gennem ét menneskes hverdag og ikke kun gennem statistik for hele byen."
       },
       "tip37": {
         "title": "Grundlast",

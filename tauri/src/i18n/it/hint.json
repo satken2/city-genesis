@@ -2,7 +2,7 @@
   "hint": {
     "pathBuildSelect": "Costruisci strade, binari, linee elettriche e altro. Scegli un tipo e disegnane la forma nella vista 3D.",
     "pathBuild": "Clic sinistro: posiziona i vertici, clic destro: conferma la forma. Poi, trascina: sposta un vertice, clic su un segmento: aggiungi un vertice, clic destro: elimina. Ctrl: curve, aggancio ecc. 3/4: alza/abbassa il rilevato.",
-    "pathBuildElevated": "Clic sinistro: posiziona i vertici, clic destro: conferma la forma. Poi, trascina: sposta un vertice, clic su un segmento: aggiungi un vertice, clic destro: elimina. Ctrl: curve, aggancio ecc. 1/2: alza/abbassa l'altezza, 3/4: il rilevato.",
+    "pathBuildElevated": "Clic sinistro: posiziona i vertici, clic destro: conferma la forma. Poi, trascina: sposta un vertice, clic su un segmento: aggiungi un vertice, clic destro: elimina. Ctrl: curve, aggancio ecc. 1/2: altezza, 3/4: alza/abbassa il rilevato.",
     "pathBuildGrid": "Traccia una griglia di strade. Due clic sinistri fissano un lato, il terzo lo estende ad angolo retto per definire l'area. Imposta le suddivisioni nel pannello; premi “Annulla” per ricominciare.",
     "pathBuildStationHouse": "Traccia il fabbricato di stazione come linea: le banchine incrociate entrano nella stazione. Clic sinistro: posiziona i vertici, clic destro: conferma la forma. Solo aggancio alla griglia.",
     "pathBuildEdit": "Modifica la forma di un tracciato non ancora in costruzione. Trascina: sposta un vertice, clic su un segmento: aggiungi un vertice, clic destro: elimina un vertice. Ctrl: curve, aggancio ecc.",

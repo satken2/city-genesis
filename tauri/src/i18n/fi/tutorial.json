@@ -13,11 +13,11 @@
       },
       "step2": {
         "title": "Liikuta kameraa",
-        "description": "Kameraa ohjataan näin: vasen veto siirtää näkymää, oikea veto kääntää, W, A, S ja D (tai nuolinäppäimet) liikuttavat, Q ja E kääntävät, R ja F muuttavat korkeutta ja hiiren rulla zoomaa. Kokeile vapaasti ja paina sitten ”Seuraava”."
+        "description": "Kameraa ohjataan näin: vasen veto siirtää näkymää, oikea veto kääntää, W, A, S ja D (tai nuolinäppäimet) liikuttavat, Q ja E kääntävät, R ja F muuttavat korkeutta ja hiiren rulla zoomaa. Kokeile ohjausta ja paina sitten ”$t(tutorial.nextButton)”."
       },
       "step3": {
         "title": "Lentotila ja kuvaustila",
-        "description": "Kamerassa on kaksi erikoistilaa. ”Lentotilaan” pääset painamalla Shift+F: W, A, S ja D vievät katseen suuntaan, hiirellä katselet ympärillesi, ja R ja F nostavat ja laskevat. Esc lopettaa tilan. ”Kuvaustila” käynnistyy näytön vasemman yläkulman painikkeesta, ja siinä kamera kiertää kaupunkia. Hiirellä katselet ympärillesi, Shift vaihtaa kiertämisen ja liikkumisen välillä, välilyönti pysäyttää, Backspace toistaa taaksepäin ja Esc lopettaa. Kummassakin tilassa näytön paneelit piiloutuvat ja palaavat, kun poistut Escillä. Kun olet kokeillut, lopeta molemmat tilat ja paina ”Seuraava”."
+        "description": "”Lentotila” käynnistyy painamalla Shift+F. W, A, S ja D liikuttavat katseen suuntaan, hiirellä katselet ympärillesi, ja R ja F nostavat ja laskevat. Esc lopettaa tilan. ”Kuvaustila” käynnistyy näytön vasemman yläkulman painikkeesta. Kamera kiertää kaupunkia, ja hiirellä voit katsella ympärillesi. Shift vaihtaa kiertämisen ja liikkumisen välillä, välilyönti pysäyttää ja Backspace toistaa taaksepäin. Kummassakin tilassa näytön paneelit piiloutuvat. Kun olet kokeillut, palaa tavalliseen näkymään Escillä ja paina ”$t(tutorial.nextButton)”."
       },
       "step4": {
         "title": "Katso kaupungin rajaa",
@@ -66,7 +66,7 @@
       },
       "step14": {
         "title": "Määräykset ovat voimassa",
-        "description": "Tonttipaneelin alaosassa näkyy kaupunginosalle asetettu määräys, joka sallii vain ”Kerrostalon” ja ”Omakotitalon”. Tämän kadun tonteille voi nyt rakentaa vain asuntoja. Tontteja ei tarvitse määrittää yksitellen: kun linjaat kaupunginosan, koko katu noudattaa linjausta."
+        "description": "Tonttipaneelin alaosassa näkyy kaupunginosalle asetettu määräys, joka sallii vain tyypit ”Kerrostalo” ja ”Omakotitalo”. Tämän kadun tonteille voi nyt rakentaa vain asuntoja. Tontteja ei tarvitse määrittää yksitellen: kun linjaat kaupunginosan, koko katu noudattaa linjausta."
       },
       "step15": {
         "title": "Rakenna asuntoja",
@@ -75,7 +75,7 @@
       },
       "step16": {
         "title": "Rakenna asunnot valmiiksi",
-        "description": "Kuten tiehenkään, rakennukseen ei voi muuttaa pelkän suunnitelman perusteella. Kerrostalon valmistuminen kestää yli puoli vuotta. Anna ajan edetä ”Aloita”-painikkeella ja odota, että talo valmistuu."
+        "description": "Tien tavoin rakennukseenkaan ei voi muuttaa, kun se on vasta suunnitelma. Kerrostalon valmistuminen kestää yli puoli vuotta. Anna ajan edetä ”Aloita”-painikkeella ja odota, että talo valmistuu."
       },
       "step17": {
         "title": "Tarkista, tuleeko sähköä",
@@ -153,16 +153,16 @@
       "notificationActions": "Napsauttamalla kuvaketta pääset tutkimaan ongelmia ja niiden syitä tarkemmin.",
       "grading": "Käydään seuraavaksi läpi vasemman reunan painikkeet ylhäältä alas. Tällä tasoitat hankalat rinteet rakentamista varten tai täytät merta lisämaaksi.",
       "road": "Tällä vedät tiet, raiteet, voimalinjat ja vesiputket.",
-      "land": "Ennen rakentamista tarvitaan ”Tontit”. Tien vetäminen luo sopivia tontteja automaattisesti, mutta täältä voit tehdä tontteja myös itse haluamaasi paikkaan ja muotoon.",
+      "land": "Tässä pelissä rakennuksille on luotava ensin tontit. Tien vetäminen luo sopivia tontteja automaattisesti, mutta täältä voit tehdä tontteja myös itse haluamaasi paikkaan ja muotoon.",
       "district": "Kaupunginosat jakavat kaupungin hallittaviin alueisiin, joille voi asettaa omat rakennusmääräykset ja joista näkee taloustilastot. Ne syntyvät automaattisesti, mutta täällä voit muokata niiden rajoja.",
       "construction": "Täältä kaupunki suunnittelee rakennuksia. Pelkkien julkisten laitosten lisäksi voit rakentaa täältä kaikkia rakennustyyppejä.",
-      "constructionPublic": "Asunnot, toimistot ja kaupat ilmestyvät yleensä itsestään yksityisinä rakennuksina. Jos kaupunki rakentaa ne itse, niistä tulee julkisia asuntoja, toimistoja tai liikkeitä.",
+      "constructionPublic": "Asunnot, toimistot ja kaupat ilmestyvät yleensä itsestään yksityisinä rakennuksina. Jos kaupunki rakentaa ne itse, niistä tulee kunnallisia asuntoja, toimistoja tai liiketiloja.",
       "transport": "”Joukkoliikenne”-painikkeella perustat bussi-, juna- ja monorail-linjoja. Tarvittavien teiden tai raiteiden pitää olla ensin valmiina.",
       "propPlacement": "”Koriste-esineet” kaunistavat kaupunkikuvaa. Niiden asettaminen ja poistaminen on aina ilmaista, mutta ne ovat pelkkää koristetta eivätkä vaikuta kaupungin kehitykseen.",
       "cityDevelopment": "Tällä sijoitat tiet ja tontit kerralla kartalta rajaamallesi alueelle. Hyödynnä tätä, kun kaupunki kasvaa ja jokaisen tien vetäminen käsin käy raskaaksi.",
       "cityDevelopmentAuto": "Kun vapaa rakennustila alkaa käydä vähiin, kaupunki saattaa myös laajentua automaattisesti vuoron edetessä.",
       "constructionProjects": "”Rakennushankkeet” näyttää kaikki suunnitellut ja käynnissä olevat työmaat yhdessä paikassa. Näet mihin rahaa kuluu ja voit keskeyttää tai jatkaa töitä.",
-      "regulation": "Täältä säädät kaupungin säännöt: nopeusrajoitukset, työajat, sosiaaliturvan ja maahanmuuton.",
+      "regulation": "Täältä säädät kaupungin säännöt: nopeusrajoitukset, työajat, sosiaaliturvan ja tulomuuton.",
       "stat": "Täältä näet tarkat kaaviot väestöstä, tuloista, työmatkoista, tyytyväisyydestä, talouden koosta ja hinnoista.",
       "displayTray": "Vasemmassa alakulmassa ovat näkymän pikapainikkeet. Yhdellä napilla näytät tai piilotat rakennukset, tiet, koriste-esineet kuten puut, tontit, korkeuskäyrät, kaupunginosat ja suunnitellut työt. Käytä niitä, kun rakennukset peittävät teitä."
     },
@@ -443,7 +443,7 @@
     },
     "tourism": {
       "title": "Kehitä matkailua",
-      "description": "Saaren raunioille ei ole satamaa eikä majoitusta matkailijoita varten, eikä matkailijoille ole bussilinjaa. Rakenna hotelli raunioiden lähelle ja järjestä sinne bussiyhteys matkustajaterminaalista. Kun turistit saapuvat, tarkista bussin matkustajamäärä ja raunioiden luona olevan ravintolan myynti.",
+      "description": "Saaren raunioille saapuville matkailijoille ei ole satamaa, majoitusta eikä bussilinjaa. Rakenna hotelli raunioiden lähelle ja järjestä sinne bussiyhteys matkustajaterminaalista. Kun turistit saapuvat, tarkista bussin matkustajamäärä ja raunioiden luona olevan ravintolan myynti.",
       "step1": {
         "description": "Rakenna ”Lomahotelli” muinaisten raunioiden länsipuolelle tontille, jolla on keltainen merkki. Koska kyseessä on opetusohjelma, rakennusaika ohitetaan.",
         "title": "Rakenna hotelli raunioiden viereen"
@@ -574,7 +574,7 @@
       },
       "tip10": {
         "title": "Suurpalo",
-        "description": "Tiiviisti rakennetulla alueella yhden talon tulipalo leviää helposti naapureihin. Palokunnan lisäksi myös rakennusten väliin jätettävä tila suojaa kaupunkia."
+        "description": "Tiiviisti rakennetulla alueella yhden talon tulipalo leviää helposti naapureihin. Palokunnan lisäksi tulen leviämistä estää rakennusten väliin jätetty tila."
       },
       "tip11": {
         "title": "Kaiva syvemmältä",
@@ -642,7 +642,7 @@
       },
       "tip27": {
         "title": "Valitettava onnettomuus",
-        "description": "Rakentamisen tiellä olevan rakennuksen voi räjäyttää ja lavastaa onnettomuudeksi. Kaupunkilaisten mieliala kuitenkin heikkenee pahasti. Kun haluat vapauttaa maata, punnitse ostamisen ja raivauksen kustannuksia sekä sitä, millaisen jäljen väkivaltaiset keinot jättävät kaupunkiin."
+        "description": "Rakentamisen tiellä olevan rakennuksen voi räjäyttää ja lavastaa onnettomuudeksi. Kaupunkilaisten mieliala kuitenkin heikkenee pahasti. Kun haluat vapauttaa maata, punnitse ostamisen ja raivauksen kustannuksia sekä sitä, millaisen jäljen kovat otteet jättävät kaupunkiin."
       },
       "tip28": {
         "title": "Merelle!",

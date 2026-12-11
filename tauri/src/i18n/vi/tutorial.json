@@ -3,7 +3,7 @@
     "startButton": "Bắt đầu",
     "controls": {
       "title": "Thao tác cơ bản",
-      "description": "Tìm hiểu mục tiêu xây dựng thành phố của một thị trưởng và cách chơi “lập kế hoạch trước, cho thời gian trôi sau”. Sau khi nắm cách điều khiển camera, bạn sẽ thực hành kéo dài một con đường để tạo khu dân cư mới, rồi xây nhà ở và đưa điện, nước đến đó.",
+      "description": "Tìm hiểu mục tiêu xây dựng thành phố của một thị trưởng và cách chơi lập kế hoạch trước rồi mới cho thời gian trôi. Sau khi nắm cách điều khiển camera, bạn sẽ thực hành kéo dài một con đường để tạo khu dân cư mới, rồi xây nhà ở và đưa điện, nước đến đó.",
       "step1": {
         "title": "Bắt đầu xây dựng thành phố với vai trò thị trưởng",
         "role": "City Genesis là trò chơi bạn phát triển thành phố trong vai thị trưởng. Bạn lập kế hoạch xây đường sá và công trình, quyết định cách sử dụng đất, thuế và ngân sách cho dịch vụ công. Việc của thị trưởng là tạo môi trường giúp cư dân và doanh nghiệp sinh sống, hoạt động. Nhấn “$t(tutorial.nextButton)” để đọc tiếp.",
@@ -13,11 +13,11 @@
       },
       "step2": {
         "title": "Di chuyển camera",
-        "description": "Bạn có thể điều khiển camera như sau: kéo chuột trái để dời góc nhìn, kéo chuột phải để xoay, W, A, S, D (phím mũi tên) để di chuyển, Q, E để xoay, R, F để đổi độ cao, cuộn chuột để phóng to/thu nhỏ. Hãy thử di chuyển camera rồi nhấn “$t(tutorial.nextButton)”."
+        "description": "Kéo chuột trái để dời góc nhìn, kéo chuột phải để xoay. Trên bàn phím, dùng W, A, S, D hoặc phím mũi tên để di chuyển, Q, E để xoay, R, F để chỉnh độ cao. Cuộn chuột để phóng to/thu nhỏ. Hãy thử di chuyển camera rồi nhấn “$t(tutorial.nextButton)”."
       },
       "step3": {
         "title": "Chế độ bay và chế độ quay phim",
-        "description": "Camera có hai chế độ đặc biệt. Vào “chế độ bay” bằng Shift+F: dùng W, A, S, D để tiến theo hướng nhìn, chuột để nhìn quanh, R, F để bay lên, hạ xuống, và Esc để thoát. “Chế độ quay phim” bắt đầu bằng nút ở góc trên bên trái màn hình, giúp bạn vừa bay vòng quanh vừa ngắm thành phố: dùng chuột để nhìn quanh, Shift để chuyển giữa bay vòng và di chuyển, Space để tạm dừng, Backspace để phát ngược, Esc để kết thúc. Trong cả hai chế độ, các bảng trên màn hình sẽ ẩn đi và hiện lại khi nhấn Esc để thoát. Sau khi thử các chế độ, nhấn Esc để trở lại màn hình chính rồi nhấn “$t(tutorial.nextButton)”."
+        "description": "“Chế độ bay” bắt đầu bằng Shift+F. Dùng W, A, S, D để di chuyển theo hướng nhìn, chuột để nhìn quanh, R, F để bay lên, hạ xuống. Nhấn Esc để thoát. “Chế độ quay phim” bắt đầu bằng nút ở góc trên bên trái màn hình. Camera sẽ bay vòng quanh thành phố và bạn có thể dùng chuột để nhìn quanh. Shift để chuyển giữa bay vòng và di chuyển, Space để tạm dừng, Backspace để phát ngược. Ở cả hai chế độ, các bảng trên màn hình đều được ẩn đi. Thử xong, nhấn Esc để trở lại màn hình thường rồi nhấn “$t(tutorial.nextButton)”."
       },
       "step4": {
         "title": "Xem ranh giới thành phố",
@@ -27,7 +27,7 @@
         "title": "Để thành phố tự mở rộng",
         "run": "Trước tiên, hãy cho thời gian trôi. Nhấn “Bắt đầu” trên buồng lái đúng một lần.",
         "proposal": "Khi lô đất trống còn ít, thành phố sẽ đề xuất mở rộng mạng lưới đường vào cuối lượt. Trên bản đồ, các đường kẻ là đường mới, còn các ô vuông là lô đất sẽ hình thành khi đường hoàn công. Kiểm tra chi phí ước tính rồi nhấn “OK” để phê duyệt đề xuất.",
-        "explain": "Các tuyến đường được phê duyệt sẽ chuyển sang “Đã lên kế hoạch xây dựng”. Khi hoàn công, lô đất sẽ hình thành dọc theo đường, rồi cư dân và doanh nghiệp bắt đầu xây nhà. Bạn không cần chờ đề xuất: bạn cũng có thể tô một khu vực bằng “Tự động phát triển đô thị” trên bảng biểu tượng để mở rộng thành phố. Tiếp theo, hãy tự tay làm một con đường nhé. Nhấn “Tiếp”."
+        "explain": "Các tuyến đường được phê duyệt sẽ chuyển sang “Đã lên kế hoạch xây dựng”. Khi hoàn công, lô đất sẽ hình thành dọc theo đường, rồi cư dân và doanh nghiệp bắt đầu xây nhà. Không cần chờ đề xuất, bạn cũng có thể tô một khu vực bằng “Tự động phát triển đô thị” trên bảng biểu tượng để mở rộng thành phố. Tiếp theo, hãy tự tay làm một con đường nhé. Nhấn “Tiếp”."
       },
       "step6": {
         "title": "Kéo dài con đường",
@@ -138,16 +138,16 @@
       "turnExecuteActions": "Nhấp nút để mở menu chạy lượt, còn nhấn giữ sẽ chạy ngay mà không cần mở menu.",
       "display": "Biểu tượng con mắt dùng để bật tắt các đối tượng trong thành phố và tô màu theo thông tin.",
       "map": "Biểu tượng bản đồ mở bản đồ phẳng của cả thành phố.",
-      "tracking": "Biểu tượng camera cho phép tìm cư dân theo tên và theo dõi cuộc sống của những người bạn quan tâm.",
+      "tracking": "Biểu tượng camera giám sát cho phép tìm cư dân theo tên và theo dõi cuộc sống của những người bạn quan tâm.",
       "bulldozer": "Biểu tượng xe ủi dùng để xóa lô đất đã tạo, cũng như tòa nhà và đường đang lên kế hoạch.",
-      "bulldozerLimits": "Các tòa nhà và đường đã khởi công hoặc hoàn thiện không xóa được bằng công cụ này mà cần phá dỡ riêng.",
-      "services": "Các đồng hồ tia sét, giọt nước và con tàu cho biết điện, nước và xuất nhập khẩu còn dư bao nhiêu công suất. Càng gần đầy thì phần dư càng ít.",
+      "bulldozerLimits": "Các tòa nhà và đường đã khởi công hoặc hoàn thiện không xóa được bằng công cụ này mà phải giải tỏa.",
+      "services": "Các đồng hồ tia sét, giọt nước và con tàu cho biết điện, nước và xuất nhập khẩu còn dư bao nhiêu công suất. Càng gần đầy nghĩa là nhu cầu hay lượng hàng càng tăng và phần dư càng ít.",
       "date": "Mục ngày tháng hiển thị ngày hiện tại trong game. Bấm biểu tượng thời tiết bên phải để đổi kiểu thời tiết. Đây chỉ là hiệu ứng hình ảnh và không ảnh hưởng tới sự phát triển của thành phố.",
       "climate": "Bảng nhiệt độ, lượng mưa, nắng và gió cho biết thời tiết trung bình của lượt này. Thời tiết thay đổi theo bản đồ và ngày tháng, bạn không tự chỉnh được.",
       "climateEffects": "Thời tiết ảnh hưởng tới hiệu suất nông nghiệp, điện gió và điện mặt trời. Khi nông sản hay điện tái tạo thấp, hãy kiểm tra ở đây.",
       "score": "“Điểm” thể hiện mức độ hài lòng chung của cư dân với cuộc sống trong thành phố. Khi điểm thấp, hãy tìm xem người dân đang gặp khó khăn gì.",
       "budget": "“Ngân sách” so sánh chi tiêu dự kiến của lượt tới với thu nhập lượt trước. Lệch sang trái là chi vượt thu, còn lệch sang phải là đang dư tiền.",
-      "budgetShortage": "Khi thanh lệch sang trái nghĩa là đang thiếu tiền. Hãy giảm công suất cơ sở công cộng hoặc tạm dừng công trình đang xây để tránh hụt vốn.",
+      "budgetShortage": "Khi thanh lệch sang trái nghĩa là đang thiếu tiền. Hãy giảm công suất công trình công cộng hoặc tạm dừng công trình đang xây để tránh hụt vốn.",
       "budgetSurplus": "Khi thanh lệch sang phải nghĩa là đang dư tiền. Để tiền nằm im không giúp thành phố lớn lên, cứ mạnh dạn đầu tư phát triển nhé.",
       "notifications": "Biểu tượng còi báo động là cảnh báo và lưu ý. Nếu biểu tượng nhấp nháy hoặc có số màu vàng, thành phố đang gặp vấn đề nào đó.",
       "notificationActions": "Bấm vào biểu tượng này để xem kỹ vấn đề đang xảy ra và truy ra nguyên nhân.",
@@ -155,7 +155,7 @@
       "road": "Nút này dùng để kéo đường, đường ray, đường dây điện và ống dẫn nước.",
       "land": "Trước khi xây nhà cần có “Lô đất”. Khi kéo đường, lô đất vừa cỡ sẽ tự tạo, nhưng bạn cũng có thể dùng nút này để vẽ lô đất ở bất kỳ vị trí và hình dạng nào.",
       "district": "Khu vực là đơn vị gom một phần thành phố để quản lý riêng, đặt quy định xây dựng và xem thống kê kinh tế. Khu vực được tạo tự động, nhưng bạn có thể chỉnh lại hình dáng từ nút này.",
-      "construction": "Nút này giúp thành phố tự lên kế hoạch xây công trình. Không chỉ cơ sở công cộng, mọi loại tòa nhà đều có thể xây từ đây.",
+      "construction": "Nút này giúp thành phố tự lên kế hoạch xây công trình. Không chỉ công trình công cộng, mọi loại tòa nhà đều có thể xây từ đây.",
       "constructionPublic": "Nhà ở, văn phòng và cửa hàng thường tự mọc lên như công trình tư nhân. Nếu thành phố tự xây, chúng sẽ trở thành nhà ở công, văn phòng công hay cửa hàng công.",
       "transport": "“Giao thông công cộng” dùng để mở tuyến xe buýt, tàu hỏa và tàu một ray. Trước đó cần có sẵn đường hoặc đường ray làm nền.",
       "propPlacement": "“Vật trang trí” là đồ bày biện cho đẹp cảnh quan. Bạn đặt hay xóa lúc nào cũng miễn phí, nhưng chúng chỉ để làm đẹp và đặt bao nhiêu cũng không ảnh hưởng tới sự phát triển của thành phố.",
@@ -168,7 +168,7 @@
     },
     "scenario4": {
       "title": "Xây dựng đường sắt",
-      "description": "Chúng ta muốn nối khu dân cư với nơi làm việc bằng đường sắt, nhưng trên khu đất dự kiến lại có các tòa nhà tư nhân và một bệnh viện công. Hãy mua đất và tháo dỡ bệnh viện để lấy chỗ đặt đường ray. Cho đường sắt vượt qua đường bộ bằng cầu cạn, chú ý các khúc cua và độ dốc. Khi nhà ga và khu đầu máy đã sẵn sàng, hãy cấp điện cho tuyến và cho tàu chạy.",
+      "description": "Chúng ta muốn nối khu dân cư với nơi làm việc bằng đường sắt, nhưng trên khu đất dự kiến lại có các tòa nhà tư nhân và một bệnh viện công. Hãy mua đất và tháo dỡ bệnh viện để lấy chỗ đặt đường ray. Cho đường sắt vượt qua đường bộ bằng cầu cạn, chú ý các khúc cua và độ dốc. Khi nhà ga và depot đã sẵn sàng, hãy cấp điện cho tuyến và cho tàu chạy.",
       "step1": {
         "title": "Đặt sân ga trên cao",
         "description": "Vào “Đường, đường sắt và hạ tầng” → đường sắt, xây “Sân ga trên cao tiêu chuẩn cao (hai bên)” ở phía tây thị trấn và “Sân ga đường ray đôi (hai bên)” ở phía đông. Nhấp chuột trái vào điểm đầu và điểm cuối trong các vòng tròn, nhấp chuột phải để chốt hình dạng rồi xác nhận. Cả hai đều ở độ cao 6m.",
@@ -467,7 +467,7 @@
     },
     "intro": {
       "controls": "Bạn vừa nhậm chức thị trưởng, và người dân mong bạn xây dựng một thành phố nơi họ có thể sống yên ổn. Thị trấn này chưa có nhà ở để đón cư dân mới, cũng chưa có điện và nước, những thứ không thể thiếu trong cuộc sống. Hãy nối dài con đường, quy hoạch một khu dân cư và đưa điện, nước đến những ngôi nhà mới.",
-      "scenario4": "Chúng ta muốn nối khu dân cư với nơi làm việc bằng đường sắt, nhưng trên khu đất dự kiến lại có các tòa nhà tư nhân và một bệnh viện công. Hãy mua đất và tháo dỡ bệnh viện để lấy chỗ đặt đường ray. Cho đường sắt vượt qua đường bộ bằng cầu cạn, chú ý các khúc cua và độ dốc. Khi nhà ga và khu đầu máy đã sẵn sàng, hãy cấp điện cho tuyến và cho tàu chạy.",
+      "scenario4": "Chúng ta muốn nối khu dân cư với nơi làm việc bằng đường sắt, nhưng trên khu đất dự kiến lại có các tòa nhà tư nhân và một bệnh viện công. Hãy mua đất và tháo dỡ bệnh viện để lấy chỗ đặt đường ray. Cho đường sắt vượt qua đường bộ bằng cầu cạn, chú ý các khúc cua và độ dốc. Khi nhà ga và depot đã sẵn sàng, hãy cấp điện cho tuyến và cho tàu chạy.",
       "trade": "Nhà máy thực phẩm địa phương muốn đưa sản phẩm ra cả thị trường nước ngoài. Thị trấn cũng cần có đường để nhập về từ nước ngoài những mặt hàng mình cần. Hãy đưa thực phẩm của nhà máy ra cảng để xuất khẩu và chở những mặt hàng thị trấn còn thiếu về bằng tàu hàng từ nước láng giềng.",
       "mining": "Hòn đảo này ẩn chứa nguồn tài nguyên quý giá. Thế nhưng không có cách nào chở chúng từ núi ra cảng, nên tài nguyên quý ấy vẫn chưa thể phục vụ các ngành nghề của đảo. Hãy mở mỏ trên núi và chở quặng bằng tàu hàng ra cảng để đảo có thể xuất khẩu quặng.",
       "tourism": "Người dân trên đảo mong có thêm nhiều người đến thăm khu di tích cổ trong đất liền. Nhưng đảo chưa có cảng và chỗ nghỉ để đón du khách, cũng chưa có tuyến xe buýt từ cảng vào thị trấn. Hãy xây khách sạn gần khu di tích và mở tuyến xe buýt từ bến tàu khách đến đó. Khi du khách tới, hãy xem có bao nhiêu người đi xe buýt và quán ăn trước khu di tích bán được bao nhiêu.",
@@ -574,7 +574,7 @@
       },
       "tip10": {
         "title": "Đại hỏa hoạn",
-        "description": "Khi các tòa nhà san sát nhau, đám cháy ở một tòa dễ lan sang xung quanh. Bên cạnh lực lượng cứu hỏa, việc chừa khoảng cách giữa các tòa nhà cũng giúp phòng chống thảm họa."
+        "description": "Khi các tòa nhà san sát nhau, đám cháy ở một tòa dễ lan sang xung quanh. Bên cạnh lực lượng cứu hỏa, việc chừa khoảng cách giữa các tòa nhà cũng giúp ngăn lửa lan sang."
       },
       "tip11": {
         "title": "Cứ đào đi",

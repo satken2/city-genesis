@@ -13,11 +13,11 @@
       },
       "step2": {
         "title": "Flytt kameraet",
-        "description": "Slik styrer du kameraet: dra med venstre museknapp for å flytte visningen, dra med høyre for å rotere, W/A/S/D (eller piltastene) for å flytte, Q/E for å rotere, R/F for å endre høyden og musehjulet for å zoome. Prøv deg frem, og trykk på «Neste»."
+        "description": "Dra med venstre museknapp for å flytte visningen og med høyre for å rotere. Med tastaturet flytter du deg med W/A/S/D eller piltastene, roterer med Q/E og endrer høyden med R/F. Zoom med musehjulet. Når du har prøvd kontrollene, trykker du på «$t(tutorial.nextButton)»."
       },
       "step3": {
         "title": "Flymodus og filmmodus",
-        "description": "Kameraet har to spesialmoduser. «Flymodus» starter du med Shift+F: W/A/S/D beveger deg i blikkretningen, musen ser seg rundt, og R/F tar deg opp og ned. Trykk Esc for å gå ut. «Filmmodus» starter du med knappen øverst til venstre på skjermen, og da kan du sirkle rundt byen og se på den. Se deg rundt med musen; Shift bytter mellom å sirkle og å bevege seg, Space setter på pause, Backspace spiller baklengs, og Esc avslutter. Panelene på skjermen er skjult i begge modusene og kommer tilbake når du trykker Esc. Når du har prøvd dem, går du ut av begge modusene og trykker på «Neste»."
+        "description": "«Flymodus» starter du med Shift+F. Med W/A/S/D beveger du deg i blikkretningen, med musen ser du deg rundt, og med R/F stiger og synker du. Avslutt med Esc. «Filmmodus» starter du med knappen øverst til venstre på skjermen. Kameraet sirkler rundt byen, og du kan se deg rundt med musen. Shift bytter mellom å sirkle og å bevege seg, Space setter på pause, og Backspace spiller baklengs. Panelene på skjermen skjules i begge modusene. Når du har prøvd dem, går du tilbake til vanlig visning med Esc og trykker på «$t(tutorial.nextButton)»."
       },
       "step4": {
         "title": "Se byens grense",
@@ -27,7 +27,7 @@
         "title": "La byen vokse av seg selv",
         "run": "La først tiden gå. Trykk på «Start» i cockpiten én gang.",
         "proposal": "Når det blir få ledige parseller, foreslår byen ved slutten av en runde å bygge ut veinettet. På kartet er linjene nye veier og rutene parsellene som lages når veiene er ferdige. Sjekk den beregnede kostnaden, og trykk deretter på «OK» for å godkjenne forslaget.",
-        "explain": "Godkjente veier får statusen «Bygging planlagt». Når de er ferdige, lages det parseller langs dem, og innbyggere og bedrifter begynner å sette opp bygninger. Du trenger ikke vente på et forslag: Du kan også male et område med «Automatisk byutvikling» i ikonpanelet for å bygge ut byen. Nå skal du bygge en vei med egne hender. Trykk på «Neste»."
+        "explain": "Godkjente veier får statusen «Bygging planlagt». Når de er ferdige, lages det parseller langs dem, og innbyggere og bedrifter begynner å sette opp bygninger. Du trenger ikke vente på et forslag: Du kan også male et område med «Automatisk byutvikling» i ikonpanelet for å bygge ut byen. Nå skal du bygge en vei selv. Trykk på «Neste»."
       },
       "step6": {
         "title": "Forleng veien",
@@ -58,7 +58,7 @@
       },
       "step12": {
         "title": "Gjør den til et boligområde",
-        "description": "Med byggereguleringen nederst i panelet velger du hvilke bygninger som kan bygges på parsellene i bydelen. Her vil vi ha et rolig boligområde, så klikk på alle bygningene unntatt «Leilighetsbygg» og «Enebolig» for å slå dem av."
+        "description": "Med byggereguleringen nederst i panelet velger du hvilke bygninger som kan bygges på parsellene i bydelen. Her vil vi ha et rolig boligområde, så klikk på alle bygningene unntatt «Boligblokk» og «Enebolig» for å slå dem av."
       },
       "step13": {
         "title": "Sjekk en parsell",
@@ -66,7 +66,7 @@
       },
       "step14": {
         "title": "Reguleringen er tatt i bruk",
-        "description": "Nederst i parsellpanelet ser du at bydelens regulering, som bare tillater «Leilighetsbygg» og «Enebolig», gjelder her. Nå kan det bare bygges boliger langs denne gaten. I stedet for å stille inn parsellene én og én bestemmer du retningen for bydelen, så følger hele gaten den."
+        "description": "Nederst i parsellpanelet ser du at bydelens regulering, som bare tillater «Boligblokk» og «Enebolig», gjelder her. Nå kan det bare bygges boliger langs denne gaten. I stedet for å stille inn parsellene én og én bestemmer du retningen for bydelen, så følger hele gaten den."
       },
       "step15": {
         "title": "Bygg boliger",
@@ -132,10 +132,10 @@
       "welcome": "Velkommen til City Genesis. Her er en kort innføring i kontrollene for deg som er ny.",
       "turnSystem": "Spillet er turbasert. Mens du planlegger eller gjør endringer, står byen helt stille.",
       "turnAdvance": "Tiden går bare én måned eller én uke fremover når timeren når 0, eller når du trykker på «Start».",
-      "turnTimer": "Timeren til venstre viser hvor lang tid det er igjen til turen kjører av seg selv.",
+      "turnTimer": "Timeren til venstre viser hvor lang tid det er igjen til runden kjører av seg selv.",
       "turnTimerControl": "Den er bare en veiledning. Trenger du mer tid, kan du legge til med + eller klikke på timeren for å sette den på pause. Det gir ingen straff å legge til mer tid.",
-      "turnExecute": "Når du er ferdig for denne turen, trykker du på «Start» til høyre for å kjøre den med en gang.",
-      "turnExecuteActions": "Klikk for å åpne turmenyen, eller hold knappen inne for å kjøre turen direkte uten meny.",
+      "turnExecute": "Når du er ferdig for denne runden, trykker du på «Start» til høyre for å kjøre den med en gang.",
+      "turnExecuteActions": "Klikk for å åpne menyen for runden, eller hold knappen inne for å kjøre runden direkte uten meny.",
       "display": "Øyeikonet lar deg vise, skjule og fargelegge ulike objekter i byen.",
       "map": "Kartikonet åpner et flatt kart over byen.",
       "tracking": "Overvåkingskameraet lar deg søke etter innbyggere på navn og følge hverdagen til personer du vil følge med på.",
@@ -143,16 +143,16 @@
       "bulldozerLimits": "Bygninger og veier som allerede er under bygging eller ferdige kan ikke fjernes med dette verktøyet. De må rives.",
       "services": "Målerne med lyn, vanndråpe og skip viser hvor mye ledig kapasitet du har for strøm, vann og handel. Jo fullere de blir, desto mindre reserve er igjen.",
       "date": "Datoen viser gjeldende dag i spillet. Klikk på værikonet til høyre for å skifte vær. Det er bare visuelt og påvirker ikke byens utvikling.",
-      "climate": "Panelet for temperatur, nedbør, sol og vind viser gjennomsnittsværet denne turen. Det styres av kartet og datoen og kan ikke endres av deg.",
+      "climate": "Panelet for temperatur, nedbør, sol og vind viser gjennomsnittsværet denne runden. Det styres av kartet og datoen og kan ikke endres av deg.",
       "climateEffects": "Været påvirker jordbruk samt vind- og solkraft. Sjekk her når avlinger eller fornybar kraftproduksjon er lav.",
       "score": "«Poeng» viser samlet hvor fornøyde innbyggerne er med å bo i byen. Er den lav, bør du lete etter hva de sliter med.",
-      "budget": "«Budsjett» sammenligner neste turs anslåtte utgifter med forrige turs inntekter. Mot venstre er utgiftene høyere enn inntektene; mot høyre har du penger til overs.",
+      "budget": "«Budsjett» sammenligner neste rundes anslåtte utgifter med forrige rundes inntekter. Mot venstre er utgiftene høyere enn inntektene; mot høyre har du penger til overs.",
       "budgetShortage": "Når måleren peker mot venstre, mangler det penger. Senk driften i offentlige anlegg eller stopp pågående bygging så du ikke går tom for penger.",
       "budgetSurplus": "Når måleren peker mot høyre, har du penger til overs. Penger på bok utvikler ikke byen, så invester dem aktivt.",
       "notifications": "Sireneikonet viser varsler og advarsler. Blinker det eller har et gult tall, er det et problem i byen.",
       "notificationActions": "Klikk på ikonet for å grave dypere i problemet og se hva som forårsaker det.",
       "grading": "Her tar vi knappene til venstre ovenfra og ned. Denne flater ut bratte skråninger til bygging og fyller ut i sjøen for å få mer land.",
-      "road": "Med denne knappen legger du veier, jernbane, kraftlinjer og vannrør.",
+      "road": "Med denne knappen legger du veier, jernbane, kraftledninger og vannledninger.",
       "land": "Før bygninger kan settes opp, må det finnes «Parseller». Når du legger en vei lages de automatisk i passe størrelse, men her kan du også lage dine egne hvor og i hvilken form du vil.",
       "district": "Bydeler deler inn byen i områder du styrer hver for seg, med egne byggeregler og økonomitall. De opprettes automatisk, men du kan selv tegne grensene her.",
       "construction": "Her planlegger byen egne bygg. Du kan bygge alle typer bygninger herfra, ikke bare offentlige anlegg.",
@@ -160,7 +160,7 @@
       "transport": "Under «Kollektivtransport» lager du buss-, tog- og monoraillinjer. Veier eller skinner må være på plass først.",
       "propPlacement": "«Dekorobjekter» pynter opp i byen. De er alltid gratis å sette ut og fjerne, men er kun til pynt og påvirker ikke utviklingen av byen.",
       "cityDevelopment": "Denne knappen legger ut veier og parseller samtidig i et område du markerer på kartet. Kjekt når byen vokser og det blir mye jobb å trekke hver vei for hånd.",
-      "cityDevelopmentAuto": "Når det blir lite ledig byggeplass igjen, kan byen også utvide seg automatisk når turene går videre.",
+      "cityDevelopmentAuto": "Når det blir lite ledig byggeplass igjen, kan byen også utvide seg automatisk når du går videre til neste runde.",
       "constructionProjects": "Under «Byggeprosjekter» ser du alle planlagte og pågående arbeider samlet. Se hvor pengene går, og sett prosjekter på pause eller start dem igjen.",
       "regulation": "Her stiller du inn byens regler, som fartsgrenser, arbeidstid, sosiale ordninger og innvandring.",
       "stat": "Her får du detaljerte grafer for befolkning, inntekt, pendling, tilfredshet, økonomi og priser.",
@@ -350,7 +350,7 @@
       },
       "step3": {
         "description": "Nå har du et sted for import og eksport med skip. Neste steg er et sted for import og eksport med jernbane. Bygg en «Internasjonal godsterminal» på parsellen langs veien med den gule markøren. Ved grensen i øst går det et spor inn i nabolandet, og der ligger en grensegodsstasjon.",
-        "title": "Bygg en internasjonal godsstasjon"
+        "title": "Bygg en internasjonal godsterminal"
       },
       "step4": {
         "open": "Åpne «Vei, jernbane og infrastruktur» i ikonpanelet og velg «Containergodsplattform» under «Jernbane».",
@@ -429,8 +429,8 @@
         "title": "Før strøm til depotet"
       },
       "step11": {
-        "description": "Velg Kollektivtransport → Ny linje → Malmtransportlinje, sett holdeplasser på malmplattformene ved fjellet og ved havnen, og klikk på den første holdeplassen for å lukke sløyfen. Togene kan ikke møtes på enkeltspor, så sett ønsket avgangsintervall til 45 minutter, slik at ett togsett rekker en tur-retur, og bekreft.",
-        "title": "Åpne malmtransportlinjen"
+        "description": "Velg Kollektivtransport → Ny linje → Malmgodslinje, sett holdeplasser på malmplattformene ved fjellet og ved havnen, og klikk på den første holdeplassen for å lukke sløyfen. Togene kan ikke møtes på enkeltspor, så sett ønsket avgangsintervall til 45 minutter, slik at ett togsett rekker en tur-retur, og bekreft.",
+        "title": "Åpne malmgodslinjen"
       },
       "step12": {
         "description": "La tiden gå, og få i gang gruvedrift, lasting, jernbanetransport, lossing og eksport. Det tar noen måneder å skaffe togsett og få transporten i gang.",
@@ -443,7 +443,7 @@
     },
     "tourism": {
       "title": "Utvikle turismen",
-      "description": "Øya har verken havn eller overnatting for turister som vil se ruinene, og ingen busslinje for dem heller. Bygg et hotell ved ruinene og sett opp en bussrute dit fra passasjerterminalen. Når turistene kommer, sjekk hvor mange som tar bussen og hvor mye restauranten ved ruinene selger.",
+      "description": "Øya har verken havn eller overnatting for turister som vil se ruinene, og ingen busslinje for dem heller. Bygg et hotell ved ruinene og sett opp en busslinje dit fra cruiseterminalen. Når turistene kommer, sjekk hvor mange som tar bussen og hvor mye restauranten ved ruinene selger.",
       "step1": {
         "description": "Bygg et «Turisthotell» på parsellen med den gule markøren vest for de gamle ruinene. Siden dette er en opplæring, hoppes byggetiden over.",
         "title": "Bygg et hotell ved ruinene"
@@ -470,7 +470,7 @@
       "scenario4": "Vi vil knytte boligområdet og arbeidsplassene sammen med jernbane, men på den planlagte traseen står det private bygninger og et offentlig sykehus. Kjøp opp tomtene og riv sykehuset for å gi plass til sporet. Før banen over veien på en viadukt, og pass på svinger og stigning. Når stasjonene og depotet er på plass, kan du koble til strømmen og sette togene i drift.",
       "trade": "En lokal matvarefabrikk ønsker å selge produktene sine også i utlandet. Byen vil dessuten ha en vei for å hente inn varer den trenger fra utlandet. Skip ut matvarene fra fabrikken gjennom havnen, og hent varene byen mangler, med godstog fra nabolandet.",
       "mining": "Under denne øya ligger det verdifulle ressurser. Men det finnes ingen måte å frakte dem fra fjellet til havnen, så øyas næringsliv får ikke glede av dem. Åpne en gruve i fjellet og frakt malmen med godstog til havnen, slik at øya kan eksportere den.",
-      "tourism": "Øyboerne ønsker at flere skal få se de gamle ruinene inne på øya. Men det finnes verken havn eller overnatting for turister, og heller ingen busslinje fra havnen til byen. Bygg et hotell ved ruinene og sett opp en bussrute dit fra passasjerterminalen. Når turistene kommer, sjekk hvor mange som tar bussen og hvor mye restauranten ved ruinene selger.",
+      "tourism": "Øyboerne ønsker at flere skal få se de gamle ruinene inne på øya. Men det finnes verken havn eller overnatting for turister, og heller ingen busslinje fra havnen til byen. Bygg et hotell ved ruinene og sett opp en busslinje dit fra cruiseterminalen. Når turistene kommer, sjekk hvor mange som tar bussen og hvor mye restauranten ved ruinene selger.",
       "heading": "En henvendelse til ordføreren",
       "windowTitle": "Opplæring",
       "marine": "Denne byen ved bukten har ennå verken havn eller oljeanlegg. Fyll ut et område i sjøen til en kai for tankskip, og før råolje fra feltet under havbunnen i rør til kaien for eksport. Bygg en hengebru over innløpet til bukten og opprett et ferjesamband mellom byen og øya."
@@ -678,7 +678,7 @@
       },
       "tip36": {
         "title": "Storebror ordfører ser deg",
-        "description": "Klikk på en fotgjenger eller en bil for å føre innbyggeren opp på sporingslisten. Bruk den når du vil følge livet til en beboer du er nysgjerrig på. I tillegg til statistikk for hele byen kan du se byen gjennom hverdagen til ett menneske."
+        "description": "Klikk på en fotgjenger eller en bil for å føre innbyggeren opp på følgelisten. Bruk den når du vil følge livet til en beboer du er nysgjerrig på. I tillegg til statistikk for hele byen kan du se byen gjennom hverdagen til ett menneske."
       },
       "tip37": {
         "title": "Grunnlast",

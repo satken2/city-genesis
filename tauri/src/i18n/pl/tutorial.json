@@ -13,11 +13,11 @@
       },
       "step2": {
         "title": "Poruszaj kamerą",
-        "description": "Kamerą sterujesz tak: przeciąganie lewym przyciskiem myszy przesuwa widok, a prawym – obraca go. W/A/S/D (lub strzałki) przesuwają, Q/E obracają, R/F zmieniają wysokość, a kółko myszy przybliża i oddala. Wypróbuj to swobodnie, a potem naciśnij „Dalej”."
+        "description": "Przeciągnij lewym przyciskiem myszy, aby przesunąć widok, a prawym, aby go obrócić. Na klawiaturze W/A/S/D lub strzałki przesuwają widok, Q/E go obracają, a R/F zmieniają wysokość. Kółkiem myszy przybliżasz i oddalasz widok. Gdy wypróbujesz sterowanie, naciśnij „$t(tutorial.nextButton)”."
       },
       "step3": {
         "title": "Tryb lotu i tryb filmowy",
-        "description": "Kamera ma dwa specjalne tryby. „Tryb lotu” włączasz skrótem Shift+F: W/A/S/D przesuwają cię w kierunku patrzenia, myszą się rozglądasz, a R/F pozwalają się wznosić i opadać. Wychodzisz klawiszem Esc. „Tryb filmowy” uruchamiasz przyciskiem w lewym górnym rogu ekranu – kamera krąży wokół miasta, a ty podziwiasz widoki. Myszą się rozglądasz, Shift przełącza między krążeniem a przemieszczaniem się, Spacja wstrzymuje, Backspace odtwarza wstecz, a Esc kończy. W obu trybach panele na ekranie są ukryte i wracają po wyjściu klawiszem Esc. Gdy wypróbujesz oba tryby, wyjdź z nich i naciśnij „Dalej”."
+        "description": "„Tryb lotu” włączasz skrótem Shift+F. W/A/S/D przesuwają kamerę w kierunku patrzenia, myszą się rozglądasz, a R/F służą do wznoszenia się i opadania. Esc kończy ten tryb. „Tryb filmowy” uruchamiasz przyciskiem w lewym górnym rogu ekranu. Kamera krąży wokół miasta, a myszą możesz się rozglądać. Shift przełącza między krążeniem a przemieszczaniem się, Spacja wstrzymuje, a Backspace odtwarza wstecz. W obu trybach panele na ekranie są ukryte. Gdy wypróbujesz sterowanie, wróć klawiszem Esc do zwykłego widoku i naciśnij „$t(tutorial.nextButton)”."
       },
       "step4": {
         "title": "Zobacz granicę miasta",
@@ -27,7 +27,7 @@
         "title": "Niech miasto rozrasta się samo",
         "run": "Najpierw przesuńmy czas. Naciśnij raz „Start” w kokpicie.",
         "proposal": "Gdy zaczyna brakować wolnych działek, miasto pod koniec tury proponuje rozbudowę sieci dróg. Na mapie linie to nowe drogi, a kwadraty to działki, które powstaną po ukończeniu dróg. Sprawdź szacowany koszt i naciśnij „OK”, aby zatwierdzić propozycję.",
-        "explain": "Zatwierdzone drogi otrzymują status „Budowa w planach”. Po ich ukończeniu wzdłuż nich powstają działki, a mieszkańcy i firmy zaczynają stawiać budynki. Nie musisz czekać na propozycję: możesz też zamalować obszar w „Automatyczna rozbudowa miasta” na panelu ikon, aby rozbudować miasto. Teraz zbuduj drogę własnymi rękami. Naciśnij „Dalej”."
+        "explain": "Zatwierdzone drogi otrzymują status „Budowa w planach”. Po ich ukończeniu wzdłuż nich powstają działki, a mieszkańcy i firmy zaczynają stawiać budynki. Nie musisz czekać na propozycję: możesz też zamalować obszar w „Automatyczna rozbudowa miasta” na panelu ikon, aby rozbudować miasto. Teraz samodzielnie poprowadź drogę. Naciśnij „Dalej”."
       },
       "step6": {
         "title": "Przedłuż drogę",
@@ -141,13 +141,13 @@
       "tracking": "Ikona kamery pozwala wyszukiwać mieszkańców po imieniu i śledzić codzienne życie wybranych osób.",
       "bulldozer": "Buldożer usuwa utworzone działki oraz planowane budynki i drogi.",
       "bulldozerLimits": "Budynków i dróg już w budowie ani ukończonych nie usuniesz tym narzędziem. Trzeba je wyburzyć.",
-      "services": "Wskaźniki z błyskawicą, kroplą wody i statkiem pokazują zapas mocy dla prądu, wody i handlu. Im bliżej pełnego zapełnienia, tym mniej zapasu zostaje.",
+      "services": "Wskaźniki z błyskawicą, kroplą wody i statkiem pokazują zapas mocy dla prądu, wody i handlu. Im bardziej wskaźnik się zapełnia, tym większy popyt lub obroty i tym mniejszy zapas.",
       "date": "Data pokazuje aktualny dzień w grze. Kliknij ikonę pogody obok, żeby zmienić pogodę. To wyłącznie efekt wizualny i nie ma wpływu na rozwój miasta.",
       "climate": "Panel temperatury, opadów, nasłonecznienia i wiatru pokazuje średnie warunki pogodowe w tej turze. Zależą od mapy i daty, nie można ich zmieniać.",
       "climateEffects": "Warunki te wpływają na rolnictwo oraz produkcję z wiatru i słońca. Zajrzyj tutaj, gdy plony albo produkcja zielonej energii spadają.",
       "score": "„Ocena” pokazuje, jak bardzo mieszkańcy są zadowoleni z życia w mieście. Gdy jest niska, poszukaj, z czym mają problem.",
       "budget": "„Budżet” zestawia przewidywane wydatki kolejnej tury z dochodami z poprzedniej. Wychylenie w lewo oznacza przewagę wydatków nad dochodami, a w prawo nadwyżkę pieniędzy.",
-      "budgetShortage": "Gdy wskaźnik wychyla się w lewo, brakuje pieniędzy. Zmniejsz obłożenie obiektów publicznych albo wstrzymaj trwające budowy, żeby uniknąć braku gotówki.",
+      "budgetShortage": "Gdy wskaźnik wychyla się w lewo, brakuje pieniędzy. Ogranicz pracę obiektów publicznych albo wstrzymaj trwające budowy, żeby uniknąć braku gotówki.",
       "budgetSurplus": "Gdy wskaźnik wychyla się w prawo, masz wolne środki. Samo gromadzenie pieniędzy nie rozwija miasta, więc śmiało je inwestuj.",
       "notifications": "Ikona syreny oznacza ostrzeżenia i uwagi. Migająca ikona lub żółta liczba sygnalizują, że w mieście pojawił się jakiś problem.",
       "notificationActions": "Kliknij tę ikonę, żeby dokładniej zbadać problemy i sprawdzić ich przyczyny.",
@@ -161,7 +161,7 @@
       "propPlacement": "„Obiekty dekoracyjne” poprawiają wygląd miasta. Zawsze stawiasz i usuwasz je za darmo, ale to czysta ozdoba i nie wpływają na rozwój miasta.",
       "cityDevelopment": "Ten przycisk rozmieszcza drogi i działki jednocześnie na wybranym fragmencie mapy. Gdy miasto się rozrasta i ręczne rysowanie każdej ulicy staje się męczące, warto z niego skorzystać.",
       "cityDevelopmentAuto": "Ponadto, gdy zaczyna brakować wolnego terenu pod zabudowę, miasto może samo się rozbudować przy przejściu do kolejnej tury.",
-      "constructionProjects": "W „Projektach budowlanych” sprawdzisz naraz wszystkie planowane i trwające budowy. Zobacz, na co idą pieniądze, i wstrzymuj albo wznawiaj wybrane prace.",
+      "constructionProjects": "W oknie „Projekty budowlane” sprawdzisz naraz wszystkie planowane i trwające budowy. Zobacz, na co idą pieniądze, i wstrzymuj albo wznawiaj wybrane prace.",
       "regulation": "Tutaj ustalasz przepisy miejskie: ograniczenia prędkości, czas pracy, świadczenia socjalne czy politykę imigracyjną.",
       "stat": "Tutaj przejrzysz szczegółowe wykresy liczby ludności, dochodów, dojazdów, zadowolenia mieszkańców, gospodarki i cen.",
       "displayTray": "W lewym dolnym rogu znajdują się przyciski przełączania widoku. Jednym przyciskiem włączysz lub wyłączysz budynki, drogi, obiekty dekoracyjne takie jak drzewa, działki, poziomice, dzielnice i planowane prace. Przydają się, gdy budynki zasłaniają drogi."
@@ -349,7 +349,7 @@
         "title": "Sprawdź eksport żywności"
       },
       "step3": {
-        "description": "Masz już miejsce do importu i eksportu drogą morską. Teraz stwórz miejsce do importu i eksportu towarów koleją. Zbuduj „Międzynarodowa stacja towarowa” na działce przy drodze oznaczonej żółtym znacznikiem. Na wschodniej granicy znajdują się tor prowadzący do sąsiedniego kraju i graniczna stacja towarowa.",
+        "description": "Masz już miejsce do importu i eksportu drogą morską. Teraz stwórz miejsce do importu i eksportu towarów koleją. Zbuduj obiekt „Międzynarodowa stacja towarowa” na działce przy drodze oznaczonej żółtym znacznikiem. Na wschodniej granicy znajdują się tor prowadzący do sąsiedniego kraju i graniczna stacja towarowa.",
         "title": "Zbuduj międzynarodową stację towarową"
       },
       "step4": {
@@ -574,7 +574,7 @@
       },
       "tip10": {
         "title": "Wielki pożar",
-        "description": "W gęstej zabudowie pożar jednego budynku łatwo przenosi się na sąsiednie. Obok sprawnej straży pożarnej ochronie przed katastrofami służą też odstępy między budynkami."
+        "description": "W gęstej zabudowie pożar jednego budynku łatwo przenosi się na sąsiednie. Oprócz sprawnej straży pożarnej przed rozprzestrzenianiem się ognia chronią też odstępy między budynkami."
       },
       "tip11": {
         "title": "Kop, ile wlezie",

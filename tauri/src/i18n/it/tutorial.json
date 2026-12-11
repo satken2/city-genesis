@@ -13,21 +13,21 @@
       },
       "step2": {
         "title": "Muovi la telecamera",
-        "description": "Puoi muovere la telecamera così: trascina con il tasto sinistro per spostare la visuale, trascina con il tasto destro per ruotarla, usa W/A/S/D (o i tasti freccia) per spostarti, Q/E per ruotare, R/F per cambiare altezza e la rotellina del mouse per lo zoom. Provala come vuoi, poi premi “Avanti”."
+        "description": "Trascina con il tasto sinistro per spostare la visuale e con il tasto destro per ruotarla. Da tastiera, W/A/S/D o i tasti freccia spostano la visuale, Q/E la ruotano e R/F regolano l'altezza. Con la rotellina del mouse fai lo zoom. Dopo aver provato, premi “$t(tutorial.nextButton)”."
       },
       "step3": {
         "title": "Modalità volo e modalità cinematografica",
-        "description": "La telecamera ha due modalità speciali. Nella “Modalità volo”, che si attiva con Shift+F, avanzi nella direzione in cui guardi con W/A/S/D, ti guardi intorno con il mouse e sali o scendi con R/F. Per uscire premi Esc. La “Modalità cinematografica” si avvia con il pulsante in alto a sinistra dello schermo e ti permette di ammirare la città girandole intorno. Guardati intorno con il mouse, usa Shift per alternare tra rotazione e spostamento, Spazio per mettere in pausa, Backspace per riprodurre all'indietro ed Esc per uscire. In entrambe le modalità i pannelli sullo schermo vengono nascosti e ricompaiono quando esci con Esc. Quando le hai provate, esci da entrambe le modalità e premi “Avanti”."
+        "description": "La “Modalità volo” si attiva con Maiusc+F. Con W/A/S/D ti sposti nella direzione in cui guardi, con il mouse ti guardi intorno e con R/F sali o scendi. Per uscire premi Esc. La “Modalità cinematografica” si avvia con il pulsante in alto a sinistra dello schermo: la telecamera gira intorno alla città e puoi guardarti intorno con il mouse. Maiusc alterna tra rotazione e spostamento, Spazio mette in pausa e Backspace riproduce all'indietro. In entrambe le modalità i pannelli sullo schermo vengono nascosti. Quando le hai provate, torna alla schermata normale con Esc e premi “$t(tutorial.nextButton)”."
       },
       "step4": {
         "title": "Guarda il confine della città",
-        "description": "La telecamera si trova al confine est della città. Puoi costruire nel rettangolo dove il terreno è visibile in dettaglio. Anche la telecamera si muove entro questi limiti. Premi “$t(tutorial.nextButton)” per iniziare a costruire un quartiere."
+        "description": "La telecamera è stata spostata al confine est della città. Puoi costruire nel rettangolo dove il terreno è visibile in dettaglio. Anche la telecamera si muove entro questi limiti. Dopo aver premuto “$t(tutorial.nextButton)”, creerai una nuova zona residenziale."
       },
       "step5": {
         "title": "Lascia che la città cresca da sola",
         "run": "Per prima cosa facciamo avanzare il tempo. Premi una sola volta “Avvia” nel cockpit.",
         "proposal": "Quando i lotti liberi scarseggiano, alla fine di un turno la città propone di ampliare la rete stradale. Sulla mappa le linee sono le nuove strade e i quadrati sono i lotti che nasceranno al completamento delle strade. Controlla il costo stimato, poi premi “OK” per approvare la proposta.",
-        "explain": "Le strade approvate passano a “Costruzione pianificata”. Una volta completate, lungo di esse nascono lotti e residenti e aziende iniziano a costruire edifici. Non serve aspettare una proposta: puoi anche dipingere un’area con “Sviluppo automatico della città” nel pannello delle icone per espandere la città. Ora costruiamo una strada con le tue mani. Premi “Avanti”."
+        "explain": "Le strade approvate passano a “Costruzione pianificata”. Una volta completate, lungo di esse nascono lotti e residenti e aziende iniziano a costruire edifici. Non serve aspettare una proposta: puoi anche dipingere un’area con “Sviluppo automatico della città” nel pannello delle icone per espandere la città. Ora prova a tracciare tu una strada. Premi “Avanti”."
       },
       "step6": {
         "title": "Prolunga la strada",
@@ -71,7 +71,7 @@
       "step15": {
         "title": "Costruisci le abitazioni",
         "description": "È il momento di preparare le abitazioni. Di solito le case vengono costruite automaticamente dai privati quando c'è chi vuole abitarci, ma se il comune costruisce case popolari può coprire subito la carenza di alloggi. Qui costruiamo un complesso residenziale pubblico. Premi “Costruzione” nel pannello delle icone.",
-        "select": "Nella categoria “Residenziale” scegli “Complesso residenziale”, clicca su un lotto qualsiasi del nuovo quartiere per sceglierlo come luogo di costruzione, poi premi “Conferma”."
+        "select": "Nella categoria “Residenziale” scegli “Complesso residenziale”, clicca su un lotto qualsiasi del nuovo quartiere per sceglierlo come luogo di costruzione, poi premi “Conferma costruzione”."
       },
       "step16": {
         "title": "Completa le abitazioni",
@@ -171,15 +171,15 @@
       "description": "Vogliamo collegare la zona residenziale e i luoghi di lavoro con una ferrovia, ma nell'area prevista ci sono edifici privati e un ospedale pubblico. Acquista i terreni e demolisci l’ospedale per fare spazio ai binari. Supera la strada con un viadotto, controllando curve e pendenze. Quando le stazioni e il deposito saranno pronti, alimenta la linea e fai partire i treni.",
       "step1": {
         "title": "Posa le banchine sopraelevate",
-        "description": "In “Strade, ferrovie e infrastrutture” → Ferrovia, costruisci “Banchina laterale sopraelevata” sul lato ovest della città e “Banchine laterali per doppio binario” sul lato est. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Entrambe vanno a 6 m di altezza.",
-        "open": "In “Strade, ferrovie e infrastrutture” → Ferrovia, costruisci “Banchina laterale sopraelevata” sul lato ovest della città e “Banchine laterali per doppio binario” sul lato est. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Entrambe vanno a 6 m di altezza.",
-        "variant": "In “Strade, ferrovie e infrastrutture” → Ferrovia, costruisci “Banchina laterale sopraelevata” sul lato ovest della città e “Banchine laterali per doppio binario” sul lato est. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Entrambe vanno a 6 m di altezza.",
-        "start": "In “Strade, ferrovie e infrastrutture” → Ferrovia, costruisci “Banchina laterale sopraelevata” sul lato ovest della città e “Banchine laterali per doppio binario” sul lato est. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Entrambe vanno a 6 m di altezza.",
-        "end": "In “Strade, ferrovie e infrastrutture” → Ferrovia, costruisci “Banchina laterale sopraelevata” sul lato ovest della città e “Banchine laterali per doppio binario” sul lato est. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Entrambe vanno a 6 m di altezza.",
-        "confirm": "In “Strade, ferrovie e infrastrutture” → Ferrovia, costruisci “Banchina laterale sopraelevata” sul lato ovest della città e “Banchine laterali per doppio binario” sul lato est. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Entrambe vanno a 6 m di altezza.",
+        "description": "In “Strade, ferrovie e infrastrutture” → “Ferrovie”, costruisci “Banchina laterale sopraelevata” sul lato ovest della città e “Banchine laterali per doppio binario” sul lato est. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Entrambe vanno a 6 m di altezza.",
+        "open": "In “Strade, ferrovie e infrastrutture” → “Ferrovie”, costruisci “Banchina laterale sopraelevata” sul lato ovest della città e “Banchine laterali per doppio binario” sul lato est. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Entrambe vanno a 6 m di altezza.",
+        "variant": "In “Strade, ferrovie e infrastrutture” → “Ferrovie”, costruisci “Banchina laterale sopraelevata” sul lato ovest della città e “Banchine laterali per doppio binario” sul lato est. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Entrambe vanno a 6 m di altezza.",
+        "start": "In “Strade, ferrovie e infrastrutture” → “Ferrovie”, costruisci “Banchina laterale sopraelevata” sul lato ovest della città e “Banchine laterali per doppio binario” sul lato est. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Entrambe vanno a 6 m di altezza.",
+        "end": "In “Strade, ferrovie e infrastrutture” → “Ferrovie”, costruisci “Banchina laterale sopraelevata” sul lato ovest della città e “Banchine laterali per doppio binario” sul lato est. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Entrambe vanno a 6 m di altezza.",
+        "confirm": "In “Strade, ferrovie e infrastrutture” → “Ferrovie”, costruisci “Banchina laterale sopraelevata” sul lato ovest della città e “Banchine laterali per doppio binario” sul lato est. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Entrambe vanno a 6 m di altezza.",
         "town": "Posa la “Banchina laterale sopraelevata” sul lato ovest. A 6 m di altezza, clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma.",
-        "new": "Ora il lato est. Con “Indietro” nel pannello torna all'elenco dei tipi e scegli “Banchine laterali per doppio binario” in Ferrovia. A 6 m di altezza, clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Se hai chiuso il pannello, puoi riaprirlo da “Strade, ferrovie e infrastrutture”.",
-        "east": "Ora il lato est. Con “Indietro” nel pannello torna all'elenco dei tipi e scegli “Banchine laterali per doppio binario” in Ferrovia. A 6 m di altezza, clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Se hai chiuso il pannello, puoi riaprirlo da “Strade, ferrovie e infrastrutture”."
+        "new": "Ora il lato est. Con “Indietro” nel pannello torna all'elenco dei tipi e scegli “Banchine laterali per doppio binario” in “Ferrovie”. A 6 m di altezza, clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Se hai chiuso il pannello, puoi riaprirlo da “Strade, ferrovie e infrastrutture”.",
+        "east": "Ora il lato est. Con “Indietro” nel pannello torna all'elenco dei tipi e scegli “Banchine laterali per doppio binario” in “Ferrovie”. A 6 m di altezza, clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Se hai chiuso il pannello, puoi riaprirlo da “Strade, ferrovie e infrastrutture”."
       },
       "step2": {
         "title": "Costruisci i fabbricati di stazione e gli ingressi",
@@ -345,7 +345,7 @@
         "title": "Costruisci un porto container"
       },
       "step2": {
-        "description": "Ci vogliono alcuni mesi perché la produzione e il trasporto della fabbrica entrino a regime: fai avanzare il tempo e guarda le esportazioni del porto. Chiudi e riapri i dettagli del terminale per container: nelle informazioni sulla movimentazione merci puoi vedere i volumi di importazione ed esportazione.",
+        "description": "Ci vogliono alcuni mesi perché la produzione e il trasporto della fabbrica entrino a regime: fai avanzare il tempo e guarda le esportazioni del porto. Chiudi e riapri i dettagli del terminal container: nella scheda “Movimentazione merci” puoi vedere i volumi di importazione ed esportazione.",
         "title": "Verifica le esportazioni di alimenti"
       },
       "step3": {
@@ -429,8 +429,8 @@
         "title": "Porta l'elettricità al deposito"
       },
       "step11": {
-        "description": "Con Trasporto pubblico → Nuova linea → Linea di trasporto del minerale, posiziona le fermate sulle banchine merci del minerale lato montagna e lato porto, poi clicca sulla prima fermata per chiudere il giro. Su un binario unico i treni non possono incrociarsi, quindi imposta l'intervallo obiettivo tra le corse a 45 minuti, il tempo che serve a un treno per fare andata e ritorno, e conferma.",
-        "title": "Inaugura la linea di trasporto del minerale"
+        "description": "Con “Trasporto pubblico” → “Nuova linea” → “Linea merci per minerali”, posiziona le fermate sulle banchine merci del minerale lato montagna e lato porto, poi clicca sulla prima fermata per chiudere il giro. Su un binario unico i treni non possono incrociarsi, quindi imposta l'intervallo obiettivo tra le corse a 45 minuti, il tempo che serve a un treno per fare andata e ritorno, e conferma.",
+        "title": "Inaugura la linea merci per minerali"
       },
       "step12": {
         "description": "Fai avanzare il tempo per mettere in moto estrazione, carico, trasporto ferroviario, scarico ed esportazione. L'acquisizione dei veicoli e l'avvio del trasporto richiedono alcuni mesi.",
@@ -473,11 +473,11 @@
       "tourism": "Gli abitanti dell'isola vorrebbero che sempre più persone visitassero le antiche rovine dell'entroterra. Però mancano un porto e degli alloggi per accogliere i viaggiatori, e non c'è ancora una linea di autobus dal porto alla città. Costruisci un albergo vicino alle rovine e collegale al terminal passeggeri con una linea di autobus. Quando arrivano i turisti, controlla quanti prendono l’autobus e quanto incassa il ristorante davanti alle rovine.",
       "heading": "Una richiesta per il sindaco",
       "windowTitle": "Tutorial",
-      "marine": "Questa cittadina affacciata sulla baia non ha ancora né un porto né impianti petroliferi. Ricava dal mare il terreno per un attracco per petroliere e portaci il greggio del giacimento sottomarino con un oleodotto per esportarlo. Costruisci un ponte sospeso all’imbocco della baia e collega l’isola al paese con un traghetto."
+      "marine": "Questa cittadina affacciata sulla baia non ha ancora né un porto né impianti petroliferi. Ricava dal mare il terreno per un attracco per petroliere e portaci il greggio del giacimento sottomarino con un oleodotto per esportarlo. Costruisci un ponte sospeso all’imbocco della baia e collega l’isola alla cittadina con un traghetto."
     },
     "marine": {
       "title": "Sviluppa il mare",
-      "description": "Questa cittadina affacciata sulla baia non ha ancora né un porto né impianti petroliferi. Ricava dal mare il terreno per un attracco per petroliere e portaci il greggio del giacimento sottomarino con un oleodotto per esportarlo. Costruisci un ponte sospeso all’imbocco della baia e collega l’isola al paese con un traghetto.",
+      "description": "Questa cittadina affacciata sulla baia non ha ancora né un porto né impianti petroliferi. Ricava dal mare il terreno per un attracco per petroliere e portaci il greggio del giacimento sottomarino con un oleodotto per esportarlo. Costruisci un ponte sospeso all’imbocco della baia e collega l’isola alla cittadina con un traghetto.",
       "step1": {
         "title": "Pianifica una colmata",
         "description": "Per costruire un porto servono una banchina portuale dove possano attraccare le grandi navi e del terreno su cui costruire le strutture. Ricava dal mare il terreno per il porto colmando il fondo della baia. Premi l'icona Movimento terra, fai clic sinistro sui quattro indicatori gialli nell'ordine per tracciare l'area e fai clic destro per chiuderla. Verifica che il tipo di preventivo sia “Colmata” e conferma i lavori."
@@ -492,7 +492,7 @@
       },
       "step4": {
         "title": "Costruisci il molo per petroliere",
-        "description": "Le petroliere che trasportano il greggio sono grandi navi, quindi un porto si può costruire solo dove il mare davanti alla banchina portuale è abbastanza profondo. La banchina del terreno di colmata si affaccia su acque profonde ed è adatta a un porto. Premi l'icona degli edifici, scegli “Pontile petroliero” nella categoria “Porto”, fai clic sinistro dentro il cerchio giallo sulla banchina per scegliere la posizione e premi “Conferma” nel pannello di costruzione. In questa lezione il tempo di costruzione viene saltato."
+        "description": "Le petroliere che trasportano il greggio sono grandi navi, quindi un porto si può costruire solo dove il mare davanti alla banchina portuale è abbastanza profondo. La banchina del terreno di colmata si affaccia su acque profonde ed è adatta a un porto. Premi l'icona degli edifici, scegli “Pontile petroliero” nella categoria “Porti”, fai clic sinistro dentro il cerchio giallo sulla banchina per scegliere la posizione e premi “Conferma costruzione” nel pannello di costruzione. In questa lezione il tempo di costruzione viene saltato."
       },
       "step5": {
         "title": "Getta un ponte sospeso sull'imboccatura della baia",
@@ -505,11 +505,11 @@
       },
       "step7": {
         "title": "Costruisci il terminal petrolifero",
-        "description": "Il greggio estratto dal giacimento sottomarino viene inviato con un oleodotto al terminal petrolifero sulla costa e da lì immesso sul mercato. Il terminal va costruito affacciato su una banchina portuale, dove può arrivare l'oleodotto. Premi l'icona degli edifici, scegli “Terminal dell'oleodotto” nella categoria “Porto”, fai clic sinistro dentro il cerchio giallo sulla banchina per scegliere la posizione e premi “Conferma” nel pannello di costruzione. In questa lezione il tempo di costruzione viene saltato."
+        "description": "Il greggio estratto dal giacimento sottomarino viene inviato con un oleodotto al terminal petrolifero sulla costa e da lì immesso sul mercato. Il terminal va costruito affacciato su una banchina portuale, dove può arrivare l'oleodotto. Premi l'icona degli edifici, scegli “Terminal dell'oleodotto” nella categoria “Porti”, fai clic sinistro dentro il cerchio giallo sulla banchina per scegliere la posizione e premi “Conferma costruzione” nel pannello di costruzione. In questa lezione il tempo di costruzione viene saltato."
       },
       "step8": {
         "title": "Costruisci la piattaforma petrolifera",
-        "description": "La piattaforma petrolifera che estrae il greggio deve sorgere in mare, proprio sopra il giacimento. Premi l'icona degli edifici, scegli “Piattaforma petrolifera offshore” nella categoria “Agricoltura e risorse”, fai clic sinistro dentro il cerchio giallo sul mare per scegliere la posizione e premi “Conferma” nel pannello di costruzione. In questa lezione il tempo di costruzione viene saltato."
+        "description": "La piattaforma petrolifera che estrae il greggio deve sorgere in mare, proprio sopra il giacimento. Premi l'icona degli edifici, scegli “Piattaforma petrolifera offshore” nella categoria “Agricoltura e risorse”, fai clic sinistro dentro il cerchio giallo sul mare per scegliere la posizione e premi “Conferma costruzione” nel pannello di costruzione. In questa lezione il tempo di costruzione viene saltato."
       },
       "step9": {
         "title": "Collegali con un oleodotto",
@@ -678,7 +678,7 @@
       },
       "tip36": {
         "title": "Società della sorveglianza",
-        "description": "Cliccando su un pedone o un'auto puoi aggiungere un cittadino all'elenco di tracciamento. Usalo quando vuoi osservare la vita di un residente che ti incuriosisce. Oltre alle statistiche dell'intera città, puoi guardare la città attraverso la vita di una singola persona."
+        "description": "Cliccando su un pedone o un'auto puoi aggiungere un cittadino alla lista dei seguiti. Usalo quando vuoi osservare la vita di un residente che ti incuriosisce. Oltre alle statistiche dell'intera città, puoi guardare la città attraverso la vita di una singola persona."
       },
       "tip37": {
         "title": "Fonti di carico di base",

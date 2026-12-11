@@ -3,7 +3,7 @@
     "startButton": "Beginnen",
     "controls": {
       "title": "Basisbediening",
-      "description": "Ontdek wat je als burgemeester wilt bereiken en hoe je eerst plant en daarna de tijd laat lopen. Je bekijkt hoe je de camera beweegt. Daarna verleng je een weg, leg je een nieuwe woonwijk aan en zorg je voor woningen, stroom en water.",
+      "description": "Ontdek wat je als burgemeester wilt bereiken en hoe je eerst plant en daarna de tijd laat lopen. Na een kennismaking met de camerabediening verleng je een weg, leg je een nieuwe woonwijk aan en zorg je voor woningen, stroom en water.",
       "step1": {
         "title": "Bouw als burgemeester aan je stad",
         "role": "In City Genesis laat je als burgemeester een stad groeien. Je plant wegen en voorzieningen, bepaalt hoe de grond wordt gebruikt en stelt de belastingen en het budget voor openbare diensten vast. Jouw taak is een omgeving te scheppen waarin inwoners en bedrijven kunnen leven en werken. Klik op “Volgende” om verder te lezen.",
@@ -13,11 +13,11 @@
       },
       "step2": {
         "title": "Beweeg de camera",
-        "description": "Zo beweeg je de camera: sleep met de linkermuisknop om het beeld te verschuiven, sleep met de rechtermuisknop om te draaien, gebruik W/A/S/D (of de pijltjestoetsen) om te bewegen, Q/E om te draaien, R/F om de hoogte te veranderen en het muiswiel om te zoomen. Probeer het gerust uit en klik daarna op “Volgende”."
+        "description": "Sleep met de linkermuisknop om het beeld te verschuiven en met de rechtermuisknop om te draaien. Op het toetsenbord beweeg je met W/A/S/D of de pijltjestoetsen, draai je met Q/E en verander je de hoogte met R/F. Met het muiswiel zoom je in en uit. Heb je het uitgeprobeerd, klik dan op “$t(tutorial.nextButton)”."
       },
       "step3": {
         "title": "Vliegmodus en filmmodus",
-        "description": "De camera heeft twee speciale modi. De “vliegmodus” start je met Shift+F: met W/A/S/D beweeg je in je kijkrichting, met de muis kijk je rond en met R/F ga je omhoog of omlaag. Met Esc verlaat je de modus. De “filmmodus” start je met de knop linksboven in beeld; je cirkelt dan om de stad heen. Kijk rond met de muis, wissel met Shift tussen rondcirkelen en vooruitbewegen, pauzeer met de spatiebalk, speel achteruit af met Backspace en stop met Esc. In beide modi verdwijnen de panelen van het scherm; ze komen terug zodra je met Esc afsluit. Heb je ze uitgeprobeerd, verlaat dan beide modi en klik op “Volgende”."
+        "description": "De “vliegmodus” start je met Shift+F. Met W/A/S/D beweeg je in je kijkrichting, met de muis kijk je rond en met R/F ga je omhoog of omlaag. Met Esc stop je de modus. De “filmmodus” start je met de knop linksboven in beeld. De camera cirkelt dan om de stad heen en met de muis kijk je rond. Met Shift wissel je tussen rondcirkelen en vooruitbewegen, met de spatiebalk pauzeer je en met Backspace speel je achteruit af. In beide modi verdwijnen de panelen van het scherm. Heb je het uitgeprobeerd, ga dan met Esc terug naar het normale scherm en klik op “$t(tutorial.nextButton)”."
       },
       "step4": {
         "title": "Bekijk de stadsgrens",
@@ -25,9 +25,9 @@
       },
       "step5": {
         "title": "Laat de stad zelf groeien",
-        "run": "Laten we eerst de tijd laten lopen. Klik één keer op “Starten” in de cockpit.",
+        "run": "Laat eerst de tijd lopen. Klik één keer op “Starten” in de cockpit.",
         "proposal": "Als er weinig vrije percelen over zijn, stelt de stad aan het eind van een beurt voor om het wegennet uit te breiden. Op de kaart zijn de lijnen nieuwe wegen en de vierkanten de percelen die ontstaan wanneer de wegen zijn opgeleverd. Controleer de geschatte kosten en klik op “OK” om het voorstel goed te keuren.",
-        "explain": "Goedgekeurde wegen krijgen de status “Bouw gepland”. Zodra ze klaar zijn, ontstaan er percelen langs de weg en beginnen inwoners en bedrijven te bouwen. Je hoeft niet op een voorstel te wachten: je kunt ook een gebied inkleuren met “Automatische stadsontwikkeling” in het pictogrampaneel om de stad uit te breiden. Laten we nu zelf een weg aanleggen. Klik op “Volgende”."
+        "explain": "Goedgekeurde wegen krijgen de status “Bouw gepland”. Zodra ze klaar zijn, ontstaan er percelen langs de weg en beginnen inwoners en bedrijven te bouwen. Je hoeft niet op een voorstel te wachten: je kunt ook een gebied inkleuren met “Automatische stadsontwikkeling” in het pictogrammenpaneel om de stad uit te breiden. Laten we nu zelf een weg aanleggen. Klik op “Volgende”."
       },
       "step6": {
         "title": "Verleng de weg",
@@ -58,7 +58,7 @@
       },
       "step12": {
         "title": "Maak er een woonwijk van",
-        "description": "Met de bouwvoorschriften onder in het paneel kies je welke gebouwen op de percelen van deze wijk mogen komen. Dit moet een rustige plek om te wonen worden, dus klik alle gebouwen behalve “Appartementengebouw” en “Eengezinswoning” aan om ze uit te schakelen."
+        "description": "Met de bouwvoorschriften onder in het paneel kies je welke gebouwen op de percelen van deze wijk mogen komen. Dit moet een rustige plek om te wonen worden, dus klik alle gebouwen behalve “Appartementen” en “Eengezinswoning” aan om ze uit te schakelen."
       },
       "step13": {
         "title": "Bekijk een perceel",
@@ -66,12 +66,12 @@
       },
       "step14": {
         "title": "De voorschriften zijn doorgevoerd",
-        "description": "Onder in het perceelpaneel zie je dat het voorschrift van de wijk is doorgevoerd: alleen “Appartementengebouw” en “Eengezinswoning” zijn toegestaan. In deze straat kunnen nu alleen nog woningen komen. Je hoeft percelen dus niet één voor één in te stellen: bepaal de koers van een wijk en de hele straat volgt."
+        "description": "Onder in het perceelpaneel zie je dat het voorschrift van de wijk is doorgevoerd: alleen “Appartementen” en “Eengezinswoning” zijn toegestaan. In deze straat kunnen nu alleen nog woningen komen. Je hoeft percelen dus niet één voor één in te stellen: bepaal de koers van een wijk en de hele straat volgt."
       },
       "step15": {
         "title": "Bouw woningen",
-        "description": "Nu zorg je voor woningen. Normaal bouwen particulieren vanzelf woningen als er mensen zijn die hier willen wonen, maar met sociale huurwoningen van de gemeente vul je een woningtekort meteen aan. Bouw hier een gemeentelijk appartementengebouw. Klik in het pictogrammenpaneel op “Bouwen”.",
-        "select": "Kies in de categorie “Wonen” het “Appartementengebouw”, klik op een perceel naar keuze in de nieuwe wijk als bouwplaats en klik op “Bevestigen”."
+        "description": "Nu zorg je voor woningen. Normaal bouwen particulieren vanzelf woningen als er mensen zijn die hier willen wonen, maar met gemeentelijke woningen vul je een woningtekort meteen aan. Bouw hier een gemeentelijk appartementengebouw. Klik in het pictogrammenpaneel op “Bouwen”.",
+        "select": "Kies in de categorie “Wonen” het “Appartementencomplex”, klik op een perceel naar keuze in de nieuwe wijk als bouwplaats en klik op “Bevestigen”."
       },
       "step16": {
         "title": "Maak de woningen af",
@@ -116,7 +116,7 @@
       },
       "step26": {
         "title": "Verbind met een waterleiding",
-        "description": "Je hebt een leiding nodig die het water van de grondwaterpomp naar het waterpompstation brengt. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel, kies onder “Water” de “Waterleiding” en leg die van het aansluitpunt van de grondwaterpomp naar het aansluitpunt van het waterpompstation. Maak een ruime omweg langs de oostkant, zodat de leiding niet in de weg zit van de wegen en de hoogspanningsleiding."
+        "description": "Je hebt een leiding nodig die het water van de grondwaterpomp naar het waterpompstation brengt. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel, kies onder “Water” de “Waterleiding” en leg die van het aansluitpunt van de grondwaterpomp naar het aansluitpunt van het waterpompstation. Maak een ruime omweg langs de oostkant, zodat de leiding niet botst met de wegen en de hoogspanningsleiding."
       },
       "step27": {
         "title": "Controleer de watervoorziening",
@@ -144,18 +144,18 @@
       "services": "De meters met bliksem, waterdruppel en schip laten zien hoeveel ruimte je nog hebt voor stroom, water en handel. Hoe voller ze zijn, hoe krapper het wordt.",
       "date": "Hier staat de huidige datum in het spel. Klik op het weericoon ernaast om het weer te veranderen. Het is alleen visueel en heeft geen invloed op de groei van de stad.",
       "climate": "Het paneel voor temperatuur, neerslag, zon en wind toont het gemiddelde weer van deze beurt. Dat hangt af van de kaart en de datum en kun je niet zelf aanpassen.",
-      "climateEffects": "Deze omstandigheden beïnvloeden landbouw, windenergie en zonne-energie. Kijk hier even als de opbrengst tegenvalt.",
+      "climateEffects": "Deze omstandigheden beïnvloeden landbouw, windenergie en zonne-energie. Kijk hier ook even als de oogst of de opwekking van zonne- en windenergie tegenvalt.",
       "score": "“Score” laat zien hoe tevreden inwoners zijn met het leven in je stad. Is de score laag, zoek dan uit waar ze tegenaan lopen.",
       "budget": "“Begroting” zet de verwachte uitgaven van de volgende beurt af tegen de inkomsten van de vorige. Links van het midden geef je meer uit dan er binnenkomt; rechts heb je geld over.",
-      "budgetShortage": "Slaat de meter naar links uit, dan kom je geld tekort. Draai publieke voorzieningen terug of zet lopende bouw stil om niet zonder geld te komen zitten.",
+      "budgetShortage": "Slaat de meter naar links uit, dan kom je geld tekort. Draai openbare voorzieningen terug of zet lopende bouw stil om niet zonder geld te komen zitten.",
       "budgetSurplus": "Slaat de meter naar rechts uit, dan houd je geld over. Oppotten helpt de stad niet vooruit, dus investeer het gerust.",
       "notifications": "De sirene geeft waarschuwingen en meldingen aan. Knippert hij of staat er een geel cijfer bij, dan speelt er een probleem in de stad.",
       "notificationActions": "Klik op de sirene om de problemen en de oorzaken ervan verder uit te zoeken.",
       "grading": "Dan de knoppen links op het scherm, van boven naar beneden. Hiermee vlak je steile hellingen af om te bouwen of win je nieuw land op zee.",
-      "road": "Met deze knop leg je wegen, spoorlijnen, hoogspanningskabels en waterleidingen aan.",
+      "road": "Met deze knop leg je wegen, spoorlijnen, hoogspanningsleidingen en waterleidingen aan.",
       "land": "Voordat er gebouwd kan worden, zijn er “Percelen” nodig. Zodra je een weg trekt ontstaan die vanzelf op maat, maar via deze knop teken je ze ook zelf op elke gewenste plek en vorm.",
-      "district": "Wijken verdelen de stad in losse gebieden met eigen bouwregels en economische cijfers. Ze ontstaan vanzelf, maar hier kun je zelf de grenzen aanpassen.",
-      "construction": "Via deze knop plant de gemeente gebouwen. Je kunt hier alle soorten gebouwen neerzetten, niet alleen publieke voorzieningen.",
+      "district": "Wijken verdelen de stad in losse gebieden met eigen bouwvoorschriften en economische cijfers. Ze ontstaan vanzelf, maar hier kun je zelf de grenzen aanpassen.",
+      "construction": "Via deze knop plant de gemeente gebouwen. Je kunt hier alle soorten gebouwen neerzetten, niet alleen openbare voorzieningen.",
       "constructionPublic": "Woningen, kantoren en winkels verschijnen meestal vanzelf via particulieren. Bouwt de gemeente ze zelf, dan worden het bijvoorbeeld gemeentelijke woningen, kantoren of winkels.",
       "transport": "Met “Openbaar vervoer” leg je bus-, trein- en monoraillijnen aan. Zorg eerst dat de wegen of sporen er al liggen.",
       "propPlacement": "“Decorobjecten” kleden de stad aan. Je plaatst en verwijdert ze altijd gratis, maar ze zijn puur voor het uiterlijk en helpen de stad verder niet groeien.",
@@ -243,15 +243,15 @@
       },
       "step7": {
         "title": "Het depot bouwen",
-        "description": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel ten noorden van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
-        "open": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel ten noorden van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
-        "variant": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel ten noorden van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
-        "start": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel ten noorden van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
-        "end": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel ten noorden van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
-        "confirm": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel ten noorden van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
-        "town": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel ten noorden van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
-        "new": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel ten noorden van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
-        "east": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel ten noorden van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar."
+        "description": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
+        "open": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
+        "variant": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
+        "start": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
+        "end": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
+        "confirm": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
+        "town": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
+        "new": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
+        "east": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar."
       },
       "step8": {
         "title": "Bocht en helling bijstellen en aansluiten op de hoofdlijn",
@@ -303,15 +303,15 @@
       },
       "step12": {
         "title": "Terugblik op de spooraanleg",
-        "description": "De camera staat nu bij het westelijke station. Kijk eens naar de treinen die aan het perron stoppen. Je hebt perrons, stationsgebouwen, de hoofdlijn, een depot met aansluitspoor, stroomvoorziening en een lijn opgezet. Je hebt particuliere grond verworven en een openbare voorziening laten slopen, en boven de weg grondverwerving vermeden. Op dezelfde manier stel je bij je volgende spoorprojecten het tracé bij op boogstraal en helling.",
-        "open": "De camera staat nu bij het westelijke station. Kijk eens naar de treinen die aan het perron stoppen. Je hebt perrons, stationsgebouwen, de hoofdlijn, een depot met aansluitspoor, stroomvoorziening en een lijn opgezet. Je hebt particuliere grond verworven en een openbare voorziening laten slopen, en boven de weg grondverwerving vermeden. Op dezelfde manier stel je bij je volgende spoorprojecten het tracé bij op boogstraal en helling.",
-        "variant": "De camera staat nu bij het westelijke station. Kijk eens naar de treinen die aan het perron stoppen. Je hebt perrons, stationsgebouwen, de hoofdlijn, een depot met aansluitspoor, stroomvoorziening en een lijn opgezet. Je hebt particuliere grond verworven en een openbare voorziening laten slopen, en boven de weg grondverwerving vermeden. Op dezelfde manier stel je bij je volgende spoorprojecten het tracé bij op boogstraal en helling.",
-        "start": "De camera staat nu bij het westelijke station. Kijk eens naar de treinen die aan het perron stoppen. Je hebt perrons, stationsgebouwen, de hoofdlijn, een depot met aansluitspoor, stroomvoorziening en een lijn opgezet. Je hebt particuliere grond verworven en een openbare voorziening laten slopen, en boven de weg grondverwerving vermeden. Op dezelfde manier stel je bij je volgende spoorprojecten het tracé bij op boogstraal en helling.",
-        "end": "De camera staat nu bij het westelijke station. Kijk eens naar de treinen die aan het perron stoppen. Je hebt perrons, stationsgebouwen, de hoofdlijn, een depot met aansluitspoor, stroomvoorziening en een lijn opgezet. Je hebt particuliere grond verworven en een openbare voorziening laten slopen, en boven de weg grondverwerving vermeden. Op dezelfde manier stel je bij je volgende spoorprojecten het tracé bij op boogstraal en helling.",
-        "confirm": "De camera staat nu bij het westelijke station. Kijk eens naar de treinen die aan het perron stoppen. Je hebt perrons, stationsgebouwen, de hoofdlijn, een depot met aansluitspoor, stroomvoorziening en een lijn opgezet. Je hebt particuliere grond verworven en een openbare voorziening laten slopen, en boven de weg grondverwerving vermeden. Op dezelfde manier stel je bij je volgende spoorprojecten het tracé bij op boogstraal en helling.",
-        "town": "De camera staat nu bij het westelijke station. Kijk eens naar de treinen die aan het perron stoppen. Je hebt perrons, stationsgebouwen, de hoofdlijn, een depot met aansluitspoor, stroomvoorziening en een lijn opgezet. Je hebt particuliere grond verworven en een openbare voorziening laten slopen, en boven de weg grondverwerving vermeden. Op dezelfde manier stel je bij je volgende spoorprojecten het tracé bij op boogstraal en helling.",
-        "new": "De camera staat nu bij het westelijke station. Kijk eens naar de treinen die aan het perron stoppen. Je hebt perrons, stationsgebouwen, de hoofdlijn, een depot met aansluitspoor, stroomvoorziening en een lijn opgezet. Je hebt particuliere grond verworven en een openbare voorziening laten slopen, en boven de weg grondverwerving vermeden. Op dezelfde manier stel je bij je volgende spoorprojecten het tracé bij op boogstraal en helling.",
-        "east": "De camera staat nu bij het westelijke station. Kijk eens naar de treinen die aan het perron stoppen. Je hebt perrons, stationsgebouwen, de hoofdlijn, een depot met aansluitspoor, stroomvoorziening en een lijn opgezet. Je hebt particuliere grond verworven en een openbare voorziening laten slopen, en boven de weg grondverwerving vermeden. Op dezelfde manier stel je bij je volgende spoorprojecten het tracé bij op boogstraal en helling."
+        "description": "De camera staat nu bij het westelijke station. Kijk eens naar de treinen die aan het perron stoppen. Je hebt perrons, stationsgebouwen, de hoofdlijn, een depot met aansluitspoor, stroomvoorziening en een lijn opgezet. Je hebt particuliere grond verworven en een openbare voorziening laten slopen, en boven de weg grondverwerving vermeden. Het tracé bijstellen op boogstraal en helling komt ook bij andere spoorlijnen van pas.",
+        "open": "De camera staat nu bij het westelijke station. Kijk eens naar de treinen die aan het perron stoppen. Je hebt perrons, stationsgebouwen, de hoofdlijn, een depot met aansluitspoor, stroomvoorziening en een lijn opgezet. Je hebt particuliere grond verworven en een openbare voorziening laten slopen, en boven de weg grondverwerving vermeden. Het tracé bijstellen op boogstraal en helling komt ook bij andere spoorlijnen van pas.",
+        "variant": "De camera staat nu bij het westelijke station. Kijk eens naar de treinen die aan het perron stoppen. Je hebt perrons, stationsgebouwen, de hoofdlijn, een depot met aansluitspoor, stroomvoorziening en een lijn opgezet. Je hebt particuliere grond verworven en een openbare voorziening laten slopen, en boven de weg grondverwerving vermeden. Het tracé bijstellen op boogstraal en helling komt ook bij andere spoorlijnen van pas.",
+        "start": "De camera staat nu bij het westelijke station. Kijk eens naar de treinen die aan het perron stoppen. Je hebt perrons, stationsgebouwen, de hoofdlijn, een depot met aansluitspoor, stroomvoorziening en een lijn opgezet. Je hebt particuliere grond verworven en een openbare voorziening laten slopen, en boven de weg grondverwerving vermeden. Het tracé bijstellen op boogstraal en helling komt ook bij andere spoorlijnen van pas.",
+        "end": "De camera staat nu bij het westelijke station. Kijk eens naar de treinen die aan het perron stoppen. Je hebt perrons, stationsgebouwen, de hoofdlijn, een depot met aansluitspoor, stroomvoorziening en een lijn opgezet. Je hebt particuliere grond verworven en een openbare voorziening laten slopen, en boven de weg grondverwerving vermeden. Het tracé bijstellen op boogstraal en helling komt ook bij andere spoorlijnen van pas.",
+        "confirm": "De camera staat nu bij het westelijke station. Kijk eens naar de treinen die aan het perron stoppen. Je hebt perrons, stationsgebouwen, de hoofdlijn, een depot met aansluitspoor, stroomvoorziening en een lijn opgezet. Je hebt particuliere grond verworven en een openbare voorziening laten slopen, en boven de weg grondverwerving vermeden. Het tracé bijstellen op boogstraal en helling komt ook bij andere spoorlijnen van pas.",
+        "town": "De camera staat nu bij het westelijke station. Kijk eens naar de treinen die aan het perron stoppen. Je hebt perrons, stationsgebouwen, de hoofdlijn, een depot met aansluitspoor, stroomvoorziening en een lijn opgezet. Je hebt particuliere grond verworven en een openbare voorziening laten slopen, en boven de weg grondverwerving vermeden. Het tracé bijstellen op boogstraal en helling komt ook bij andere spoorlijnen van pas.",
+        "new": "De camera staat nu bij het westelijke station. Kijk eens naar de treinen die aan het perron stoppen. Je hebt perrons, stationsgebouwen, de hoofdlijn, een depot met aansluitspoor, stroomvoorziening en een lijn opgezet. Je hebt particuliere grond verworven en een openbare voorziening laten slopen, en boven de weg grondverwerving vermeden. Het tracé bijstellen op boogstraal en helling komt ook bij andere spoorlijnen van pas.",
+        "east": "De camera staat nu bij het westelijke station. Kijk eens naar de treinen die aan het perron stoppen. Je hebt perrons, stationsgebouwen, de hoofdlijn, een depot met aansluitspoor, stroomvoorziening en een lijn opgezet. Je hebt particuliere grond verworven en een openbare voorziening laten slopen, en boven de weg grondverwerving vermeden. Het tracé bijstellen op boogstraal en helling komt ook bij andere spoorlijnen van pas."
       }
     },
     "complete": {
@@ -333,13 +333,13 @@
       "confirmRoad": "Klik in het bouwpaneel op “Bevestigen” om op te slaan en klik daarna op “Volgende”.",
       "failed": "Voorbereiden of verbinden is mislukt. Helpt opnieuw proberen niet, sluit dan af en start de tutorial in een nieuwe stad.",
       "retry": "Opnieuw proberen",
-      "placementRequired": "Plaats het type op de posities die de uitleg aangeeft.",
+      "placementRequired": "Plaats het aangegeven type op de aangegeven plek.",
       "preparing": "Beginsituatie van de tutorial wordt voorbereid.",
       "finishFailed": "Kan de tutorial niet afsluiten. Probeer het opnieuw."
     },
     "trade": {
       "title": "Begin met internationale handel",
-      "description": "Een plaatselijke fabriek zoekt afzet in het buitenland. Verscheep de producten van de voedselfabriek via de haven en haal de goederen die de stad nodig heeft per goederentrein uit het buurland.",
+      "description": "Een plaatselijke fabriek zoekt afzet in het buitenland. Verscheep het voedsel van de fabriek via de haven en haal de goederen die de stad nodig heeft per goederentrein uit het buurland.",
       "step1": {
         "description": "Om het voedsel van dit eiland te exporteren, is een exportkade nodig. Bouw een “Containerterminal” op het perceel aan de kust met de gele markering. Omdat dit een tutorial is, wordt de bouwtijd overgeslagen.",
         "title": "Een containerhaven bouwen"
@@ -429,7 +429,7 @@
         "title": "Het depot van stroom voorzien"
       },
       "step11": {
-        "description": "Kies via Openbaar vervoer → Nieuwe lijn → Ertsgoederenlijn, zet haltes op het ertsperron bij de berg en dat bij de haven, en klik op de eerste halte om de rondrit te sluiten. Op enkelspoor kunnen treinen elkaar niet passeren, dus stel het beoogde interval in op 45 minuten – genoeg voor één treinstel om heen en weer te rijden – en bevestig.",
+        "description": "Kies via Openbaar vervoer → Nieuwe lijn → Ertsgoederenlijn, zet haltes op het ertsperron bij de berg en dat bij de haven, en klik op de eerste halte om de rondrit te sluiten. Op enkelspoor kunnen treinen elkaar niet passeren, dus stel het beoogde interval in op 45 minuten, genoeg voor één treinstel om heen en weer te rijden, en bevestig.",
         "title": "De ertsgoederenlijn openen"
       },
       "step12": {
@@ -443,7 +443,7 @@
     },
     "tourism": {
       "title": "Ontwikkel het toerisme",
-      "description": "Er is geen haven en geen onderdak voor bezoekers van de ruïnes op het eiland, en ook geen buslijn voor toeristen. Bouw een hotel bij de ruïnes en laat er vanaf de passagiersterminal een bus naartoe rijden. Kijk zodra de toeristen aankomen hoeveel mensen de bus nemen en wat de omzet is van het restaurant bij de ruïnes.",
+      "description": "Er is geen haven en geen onderdak voor bezoekers van de ruïnes op het eiland, en ook geen buslijn voor toeristen. Bouw een hotel bij de ruïnes en laat er vanaf de cruiseterminal een bus naartoe rijden. Kijk zodra de toeristen aankomen hoeveel mensen de bus nemen en wat de omzet is van het restaurant bij de ruïnes.",
       "step1": {
         "description": "Bouw een “Toeristenhotel” op het perceel met de gele markering ten westen van de oude ruïnes. Omdat dit een tutorial is, wordt de bouwtijd overgeslagen.",
         "title": "Een hotel bij de ruïnes bouwen"
@@ -466,18 +466,18 @@
       }
     },
     "intro": {
-      "controls": "Welkom, nieuwe burgemeester! We vragen je een stad te bouwen waar inwoners veilig en zorgeloos kunnen wonen. Deze stad heeft nog geen woningen voor nieuwe inwoners, en ook geen elektriciteit of drinkwater, die onmisbaar zijn om te leven. Trek de weg door, leg een woonwijk aan en sluit de nieuwe huizen aan op water en elektriciteit.",
+      "controls": "Je bent net aangetreden als burgemeester. We vragen je een stad te bouwen waar inwoners veilig en zorgeloos kunnen wonen. Deze stad heeft nog geen woningen voor nieuwe inwoners, en ook geen elektriciteit of drinkwater, die onmisbaar zijn om te leven. Trek de weg door, leg een woonwijk aan en sluit de nieuwe huizen aan op water en elektriciteit.",
       "scenario4": "We willen de woonwijk en de werkplekken per spoor verbinden, maar op het geplande tracé staan particuliere gebouwen en een openbaar ziekenhuis. Koop de grond aan en sloop het ziekenhuis om ruimte te maken voor het spoor. Steek de weg over met een viaduct en let op de bochten en hellingen. Zodra de stations en het depot klaar zijn, sluit je het spoor aan op het stroomnet en kunnen de treinen gaan rijden.",
       "trade": "Een plaatselijke voedselfabriek wil haar producten ook in het buitenland verkopen. En de stad wil een manier om goederen die ze nodig heeft uit het buitenland te halen. Verscheep de producten van de voedselfabriek via de haven en haal de goederen die de stad nodig heeft per goederentrein uit het buurland.",
       "mining": "Onder dit eiland liggen waardevolle grondstoffen. Maar er is geen manier om ze van de berg naar de haven te brengen, dus de industrie op het eiland heeft er niets aan. Open een mijn in de bergen en breng het erts per goederentrein naar de haven, zodat het eiland het kan exporteren.",
-      "tourism": "De eilanders willen dat meer mensen hun oude ruïnes in het binnenland komen bekijken. Maar er is geen haven en geen onderdak voor bezoekers, en ook nog geen buslijn van de haven naar de stad. Bouw een hotel bij de ruïnes en laat er vanaf de passagiersterminal een bus naartoe rijden. Kijk zodra de toeristen aankomen hoeveel mensen de bus nemen en wat de omzet is van het restaurant bij de ruïnes.",
+      "tourism": "De eilanders willen dat meer mensen hun oude ruïnes in het binnenland komen bekijken. Maar er is geen haven en geen onderdak voor bezoekers, en ook nog geen buslijn van de haven naar de stad. Bouw een hotel bij de ruïnes en laat er vanaf de cruiseterminal een bus naartoe rijden. Kijk zodra de toeristen aankomen hoeveel mensen de bus nemen en wat de omzet is van het restaurant bij de ruïnes.",
       "heading": "Een verzoek aan de burgemeester",
       "windowTitle": "Tutorial",
-      "marine": "Deze stad aan de baai heeft nog geen haven en geen olievoorzieningen. Win land op zee voor een tankersteiger en leg vanaf het olieveld onder de zeebodem een pijpleiding naar de steiger voor de export. Bouw een hangbrug over de monding van de baai en laat een veerboot varen tussen de stad en het eiland."
+      "marine": "Deze stad aan de baai heeft nog geen haven en geen olievoorzieningen. Win land op zee voor een tankersteiger en leg vanaf het olieveld onder de zeebodem een pijpleiding naar de steiger voor de export. Bouw een hangbrug over de monding van de baai en laat een veerboot varen tussen de stad en het eiland voor de kust."
     },
     "marine": {
       "title": "Ontwikkel de zee",
-      "description": "Deze stad aan de baai heeft nog geen haven en geen olievoorzieningen. Win land op zee voor een tankersteiger en leg vanaf het olieveld onder de zeebodem een pijpleiding naar de steiger voor de export. Bouw een hangbrug over de monding van de baai en laat een veerboot varen tussen de stad en het eiland.",
+      "description": "Deze stad aan de baai heeft nog geen haven en geen olievoorzieningen. Win land op zee voor een tankersteiger en leg vanaf het olieveld onder de zeebodem een pijpleiding naar de steiger voor de export. Bouw een hangbrug over de monding van de baai en laat een veerboot varen tussen de stad en het eiland voor de kust.",
       "step1": {
         "title": "Landaanwinning plannen",
         "description": "Een haven heeft een kade nodig waar grote schepen kunnen aanleggen, en grond om voorzieningen op te bouwen. Win land op de zee achter in de baai om ruimte voor een haven te maken. Klik op het pictogram Grondwerk, klik de vier gele markeringen een voor een met links aan om het gebied te tekenen en sluit het met rechts. Controleer dat de raming het type “Landaanwinning” heeft en bevestig het werk."
@@ -488,20 +488,20 @@
       },
       "step3": {
         "title": "Een weg naar het nieuwe land aanleggen",
-        "description": "Een haven of olieterminal op aangewonnen land heeft niets aan zonder weg: mensen kunnen er niet werken en goederen kunnen niet weg. Leg een weg aan van het einde van de stadsweg tot op het aangewonnen land. In deze les is een weg klaar zodra je hem bevestigt. Klik op “Wegen, spoor en infrastructuur” in het pictogrammenpaneel om het bouwpaneel te openen."
+        "description": "Aan een haven of olieterminal op aangewonnen land heb je niets zonder weg: mensen kunnen er niet werken en goederen kunnen niet weg. Leg een weg aan van het einde van de stadsweg tot op het aangewonnen land. In deze les is een weg klaar zodra je hem bevestigt. Klik op “Wegen, spoor en infrastructuur” in het pictogrammenpaneel om het bouwpaneel te openen."
       },
       "step4": {
         "title": "De tankerpier bouwen",
         "description": "Tankers die ruwe olie vervoeren zijn grote schepen. Een haven kan daarom alleen waar het water voor de kade diep genoeg is. Voor de kade van het aangewonnen land is het water diep, dus die plek is geschikt voor een haven. Klik op het gebouwpictogram, kies in de categorie “Havens” de “Tankerpier”, klik met links in de gele cirkel op de kade om de plek te kiezen en klik in het bouwpaneel op “Bevestigen”. In deze les wordt de bouwtijd overgeslagen."
       },
       "step5": {
-        "title": "Een hangbrug over de monding van de baai",
+        "title": "Een hangbrug over de monding van de baai bouwen",
         "description": "Aan beide oevers van de monding van de baai houdt de snelweg op. De monding is maar liefst 1,6 km breed: te breed voor een gewone brug op een rij pijlers. Verbind de oevers daarom met een hangbrug, die een lange afstand in één keer overspant. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel, kies bij “Snelwegen” de “4-strookshangbrug” en trek hem van het noordelijke einde (lichtblauwe cirkel) naar het zuidelijke einde (gele cirkel). Leg de vorm met rechts vast, klik in het bouwpaneel op “Bevestigen” en daarna op “Volgende”."
       },
       "step6": {
         "title": "Het olieveld onder zee zoeken",
         "description": "Nu ga je de grondstoffen van de zee benutten. Controleer voordat je een olieterminal bouwt of er in de buurt een olieveld onder de zeebodem ligt. Klik in de cockpit op “Weergave” om het weergavepaneel te openen.",
-        "show": "Kies in de verticale tabs “Natuurlijke hulpbronnen” en zet die op “Tonen”. Je ziet dan een olieveld onder de bodem van de baai. Klik op het olieveld bij de gele markering om de details te openen."
+        "show": "Kies in de verticale tabbladen “Natuurlijke hulpbronnen” en zet die op “Tonen”. Je ziet dan een olieveld onder de bodem van de baai. Klik op het olieveld bij de gele markering om de details te openen."
       },
       "step7": {
         "title": "De olieterminal bouwen",
@@ -525,7 +525,7 @@
       },
       "step12": {
         "title": "De veerroute trekken",
-        "description": "Trek nu de vaarroute waarover de veerboot van de steiger op het eiland naar die van de stad vaart. Een vaarroute kan niet over land, dus vaar om de noordkant van het eiland heen, onder de hangbrug in de monding door en de baai in. Klik onderweg met links om punten te plaatsen. Kies bij “Vaarroute” de “Veerroute”, verbind het uiteinde van de steiger op het eiland met het uiteinde van de steiger in de stad, bevestig en klik op “Volgende”."
+        "description": "Trek nu de vaarroute waarover de veerboot van de steiger op het eiland naar die van de stad vaart. Een vaarroute kan niet over land, dus laat hem om de noordkant van het eiland heen lopen, onder de hangbrug in de monding door en de baai in. Klik onderweg met links om punten te plaatsen. Kies bij “Vaarroute” de “Veerroute”, verbind het uiteinde van de steiger op het eiland met het uiteinde van de steiger in de stad, bevestig en klik op “Volgende”."
       },
       "step13": {
         "title": "De veerlijn openen",
@@ -574,7 +574,7 @@
       },
       "tip10": {
         "title": "Grote brand",
-        "description": "Staan gebouwen dicht op elkaar, dan slaat een brand in één gebouw makkelijk over naar de buren. Naast een goede brandweer helpt ook ruimte tussen gebouwen om rampen te voorkomen."
+        "description": "Staan gebouwen dicht op elkaar, dan slaat een brand in één gebouw makkelijk over naar de buren. Naast een goede brandweer helpt ook ruimte tussen gebouwen om te voorkomen dat een brand overslaat."
       },
       "tip11": {
         "title": "Graven maar",
@@ -586,7 +586,7 @@
       },
       "tip13": {
         "title": "Uitknijpen",
-        "description": "Belastingtarieven bepalen niet alleen de inkomsten van de gemeente, maar ook de lasten en de rendabiliteit van bedrijven. Je kunt ze ook als industriebeleid inzetten, bijvoorbeeld door een sector die je wilt laten groeien minder te belasten. Komen de inkomsten tekort, kijk dan eerst per sector hoe het ervoor staat voordat je alles over de hele linie verhoogt."
+        "description": "Belastingtarieven bepalen niet alleen de inkomsten van de gemeente, maar ook de lasten en de rendabiliteit van bedrijven. Je kunt ze ook als industriebeleid inzetten, bijvoorbeeld door een sector die je wilt laten groeien minder te belasten. Komen de inkomsten tekort, kijk dan eerst per sector hoe het ervoor staat voordat je de tarieven over de hele linie verhoogt."
       },
       "tip14": {
         "title": "Altijd een plan B",

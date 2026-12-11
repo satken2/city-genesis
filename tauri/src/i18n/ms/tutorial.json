@@ -13,11 +13,11 @@
       },
       "step2": {
         "title": "Gerakkan kamera",
-        "description": "Kamera boleh digerakkan seperti berikut: seret dengan butang kiri untuk mengalihkan pandangan, seret dengan butang kanan untuk memutar, W/A/S/D (atau kekunci anak panah) untuk bergerak, Q/E untuk memutar, R/F untuk menukar ketinggian, dan roda tetikus untuk zum. Cubalah sesuka hati, kemudian tekan “Seterusnya”."
+        "description": "Seret dengan butang kiri untuk mengalihkan pandangan dan seret dengan butang kanan untuk memutar. Dengan papan kekunci, gunakan W/A/S/D atau kekunci anak panah untuk bergerak, Q/E untuk memutar dan R/F untuk melaraskan ketinggian. Gunakan roda tetikus untuk zum. Selepas mencubanya, tekan “$t(tutorial.nextButton)”."
       },
       "step3": {
         "title": "Mod terbang dan mod sinematik",
-        "description": "Kamera mempunyai dua mod khas. “Mod terbang” dimulakan dengan Shift+F: bergerak mengikut arah pandangan dengan W/A/S/D, lihat sekeliling dengan tetikus, dan naik atau turun dengan R/F. Tekan Esc untuk keluar. “Mod sinematik” dimulakan dengan butang di penjuru kiri atas skrin dan membolehkan anda mengelilingi bandar sambil menikmati pemandangan. Lihat sekeliling dengan tetikus; Shift menukar antara mengelilingi dan bergerak, Space untuk jeda, Backspace untuk main undur, dan Esc untuk keluar. Panel di skrin disembunyikan semasa kedua-dua mod aktif dan muncul semula apabila anda menekan Esc. Selepas mencubanya, keluar daripada kedua-dua mod dan tekan “Seterusnya”."
+        "description": "“Mod terbang” dimulakan dengan Shift+F. Gunakan W/A/S/D untuk bergerak mengikut arah pandangan, tetikus untuk melihat sekeliling dan R/F untuk naik atau turun. Tekan Esc untuk keluar. “Mod sinematik” dimulakan dengan butang di penjuru kiri atas skrin. Kamera mengelilingi bandar dan anda boleh melihat sekeliling dengan tetikus. Shift menukar antara mengelilingi dan bergerak, Space untuk jeda dan Backspace untuk main undur. Dalam kedua-dua mod, panel di skrin disembunyikan. Selepas mencubanya, tekan Esc untuk kembali ke skrin biasa, kemudian tekan “$t(tutorial.nextButton)”."
       },
       "step4": {
         "title": "Lihat sempadan bandar",
@@ -141,7 +141,7 @@
       "tracking": "Ikon kamera litar tertutup membolehkan anda mencari penduduk mengikut nama dan menjejak kehidupan penduduk yang diminati.",
       "bulldozer": "Ikon jentolak memadam lot yang telah dibuat serta bangunan dan jalan yang masih dirancang.",
       "bulldozerLimits": "Bangunan dan jalan yang sudah mula dibina atau siap tidak boleh dipadam dengan alat ini, sebaliknya perlu dirobohkan.",
-      "services": "Meter kilat, titisan air dan kapal menunjukkan baki kapasiti elektrik, air serta eksport-import. Semakin penuh meter, semakin kurang baki yang tinggal.",
+      "services": "Meter kilat, titisan air dan kapal menunjukkan baki kapasiti elektrik, air serta eksport-import. Semakin penuh meter, semakin tinggi permintaan atau jumlah kendalian dan semakin sedikit baki kapasiti.",
       "date": "Tarikh menunjukkan hari semasa dalam permainan. Klik ikon cuaca di sebelah kanannya untuk menukar cuaca. Cuaca hanyalah kesan visual dan tidak menjejaskan pembangunan bandar.",
       "climate": "Panel suhu, hujan, cahaya matahari dan angin memaparkan cuaca purata giliran ini. Ia berubah mengikut peta dan tarikh serta tidak boleh diubah secara manual.",
       "climateEffects": "Keadaan ini mempengaruhi hasil pertanian serta jana kuasa angin dan suria. Semak di sini jika hasil tanaman atau tenaga boleh baharu rendah.",
@@ -151,14 +151,14 @@
       "budgetSurplus": "Apabila meter condong ke kanan, anda mempunyai lebihan wang. Menyimpan wang sahaja tidak memajukan bandar, jadi laburkannya untuk pembangunan.",
       "notifications": "Ikon siren memaparkan amaran dan perhatian. Jika ia berkelip atau ada nombor kuning, terdapat masalah yang berlaku di bandar.",
       "notificationActions": "Klik ikon ini untuk menyemak masalah yang berlaku serta puncanya dengan lebih mendalam.",
-      "grading": "Seterusnya butang di sebelah kiri skrin dari atas ke bawah. Butang ini meratakan cerun yang sukar dibina atau menambak laut untuk menambah tanah.",
-      "road": "Butang ini digunakan untuk membina jalan, landasan kereta api, talian kuasa dan paip air.",
+      "grading": "Seterusnya, kita lihat butang di sebelah kiri skrin dari atas ke bawah. Butang ini meratakan cerun yang sukar dibina atau menambak laut untuk menambah tanah.",
+      "road": "Butang ini digunakan untuk membina jalan, landasan kereta api, talian elektrik dan paip air.",
       "land": "Sebelum bangunan boleh dibina, “Lot tanah” perlu ada dahulu. Membina jalan menghasilkan lot bersaiz sesuai secara automatik, tetapi anda juga boleh melukis lot sendiri di mana-mana lokasi dan bentuk di sini.",
-      "district": "Daerah membahagikan bandar kepada kawasan yang diurus berasingan, dengan peraturan binaan dan statistik ekonomi sendiri. Daerah terbentuk secara automatik, namun bentuknya boleh diubah melalui butang ini.",
+      "district": "Daerah membahagikan bandar kepada kawasan yang diurus berasingan, dengan peraturan bangunan dan statistik ekonomi sendiri. Daerah terbentuk secara automatik, namun bentuknya boleh diubah melalui butang ini.",
       "construction": "Melalui butang ini, pihak bandar merancang bangunan. Bukan kemudahan awam sahaja, semua jenis bangunan boleh dibina dari sini.",
       "constructionPublic": "Rumah, pejabat dan kedai biasanya muncul sendiri sebagai bangunan swasta. Jika dibina oleh bandar, ia menjadi perumahan awam, pejabat awam atau kedai awam.",
       "transport": "“Pengangkutan awam” membina laluan bas, kereta api dan monorel. Jalan atau landasan asas perlu dibina terlebih dahulu.",
-      "propPlacement": "“Objek hiasan” adalah perhiasan untuk mencantikkan pemandangan bandar. Ia sentiasa percuma untuk diletak atau dipadam, tetapi sekadar hiasan dan tidak mempengaruhi perkembangan bandar.",
+      "propPlacement": "“Objek hiasan” ialah perhiasan untuk mencantikkan pemandangan bandar. Ia sentiasa percuma untuk diletak atau dipadam, tetapi sekadar hiasan dan tidak mempengaruhi perkembangan bandar.",
       "cityDevelopment": "Butang ini menyusun jalan dan lot tanah serentak di kawasan yang ditanda pada peta. Gunakan apabila bandar makin membesar dan membina jalan satu demi satu terasa rumit.",
       "cityDevelopmentAuto": "Selain itu, apabila ruang kosong untuk pembangunan semakin sedikit, bandar boleh berkembang secara automatik apabila giliran mara.",
       "constructionProjects": "“Projek pembinaan” menghimpunkan semua kerja yang dirancang dan sedang berjalan. Lihat di mana kos dibelanjakan, kemudian jeda atau sambung semula kerja.",
@@ -345,7 +345,7 @@
         "title": "Bina pelabuhan kontena"
       },
       "step2": {
-        "description": "Pengeluaran dan pengangkutan kilang mengambil masa beberapa bulan untuk bermula, jadi majukan masa dan lihat rekod eksport pelabuhan. Tutup butiran terminal kontena, buka semula, dan anda boleh melihat rekod import dan eksport dalam tab “Kargo”.",
+        "description": "Pengeluaran dan pengangkutan kilang mengambil masa beberapa bulan untuk bermula, jadi majukan masa dan lihat rekod eksport pelabuhan. Tutup butiran terminal kontena, buka semula, dan anda boleh melihat rekod import dan eksport dalam tab “Kendalian kargo”.",
         "title": "Semak eksport makanan"
       },
       "step3": {
@@ -429,8 +429,8 @@
         "title": "Salurkan elektrik ke depoh"
       },
       "step11": {
-        "description": "Dalam “Pengangkutan awam” → “Laluan baharu” → “Laluan pengangkutan bijih”, letakkan hentian di platform kargo bijih sebelah gunung dan sebelah pelabuhan, kemudian klik hentian pertama untuk menutup pusingan. Tren tidak dapat berselisih di landasan tunggal, jadi tetapkan sela masa sasaran kepada 45 minit supaya satu tren sempat berulang-alik, kemudian sahkan.",
-        "title": "Buka laluan pengangkutan bijih"
+        "description": "Dalam “Pengangkutan awam” → “Laluan baharu” → “Laluan angkutan bijih”, letakkan hentian di platform kargo bijih sebelah gunung dan sebelah pelabuhan, kemudian klik hentian pertama untuk menutup pusingan. Tren tidak dapat berselisih di landasan tunggal, jadi tetapkan sela masa sasaran kepada 45 minit supaya satu tren sempat berulang-alik, kemudian sahkan.",
+        "title": "Buka laluan angkutan bijih"
       },
       "step12": {
         "description": "Majukan masa untuk menggerakkan perlombongan, pemuatan, pengangkutan kereta api, pemunggahan dan eksport. Perolehan kenderaan dan permulaan pengangkutan mengambil masa beberapa bulan.",
@@ -590,7 +590,7 @@
       },
       "tip14": {
         "title": "Sandaran",
-        "description": "Apabila stesen jana kuasa atau talian elektrik terhenti akibat kemalangan atau bencana, kesannya merebak kepada kilang dan kehidupan warga kota yang menggunakan elektrik. Bagi infrastruktur penting, sediakan simpanan untuk kedua-dua kemudahan pembekal dan laluan penghantaran, supaya kerosakan di satu tempat tidak melumpuhkan seluruh bandar."
+        "description": "Apabila stesen jana kuasa atau talian elektrik terhenti akibat kemalangan atau bencana, kesannya merebak kepada kilang dan kehidupan warga kota yang menggunakan elektrik. Bagi infrastruktur penting, sediakan sandaran bagi kedua-dua kemudahan pembekal dan laluan penghantaran, supaya kerosakan di satu tempat tidak melumpuhkan seluruh bandar."
       },
       "tip15": {
         "title": "Mencari tempat berteduh",
@@ -698,7 +698,7 @@
       },
       "tip41": {
         "title": "Sewa sahajakah ukuran rumah?",
-        "description": "Penduduk membandingkan tempat tinggal baharu berdasarkan sewa, beban perjalanan ke tempat kerja, sekolah dan kedai, serta kualiti rumah dan persekitaran kediaman. Bunyi bising, pencemaran udara, keselamatan awam dan cahaya matahari juga penting. Rumah yang murah tetapi menyusahkan kurang dipilih, manakala rumah yang mudah pun masih perlu sewa yang sepadan dengan kemampuan dan ruang yang cukup untuk didiami."
+        "description": "Penduduk membandingkan tempat tinggal baharu berdasarkan sewa, beban perjalanan ke tempat kerja, sekolah dan kedai, serta kualiti rumah dan persekitaran kediaman. Bunyi bising, pencemaran udara, keselamatan awam dan cahaya matahari juga penting. Rumah yang murah tetapi tidak strategik kurang dipilih, manakala rumah yang strategik pun masih memerlukan sewa yang sepadan dengan kemampuan dan ruang yang cukup untuk didiami."
       },
       "tip42": {
         "title": "Jangan tunggu kapal tersadai",

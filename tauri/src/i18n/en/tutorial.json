@@ -5,39 +5,39 @@
       "title": "Basic Controls",
       "description": "Learn your goals as mayor and how to plan before advancing time. After learning how to move the camera, you will extend a road to create a new residential area and provide it with homes, electricity and water.",
       "step1": {
-        "title": "Build a city as mayor",
+        "title": "Start Building Your City as Mayor",
         "role": "In City Genesis, you grow a city as its mayor. You plan roads and facilities, decide how land is used, set taxes and allocate money to public services. Your job is to create the conditions that support residents and businesses. Press “Next” to continue.",
         "goal": "Aim for a city where residents can live comfortably and safely. Provide homes and jobs, electricity, water and healthcare. Growing the city also takes money. Consider both people’s lives and the city’s finances when deciding what to improve.",
         "epoch": "Time advances one month at a time. First set budgets and construction plans, then press “Start” when you are ready. Construction and the activities of residents and businesses advance; review the results before making your next plans. The date stays still until you start, so take your time.",
         "epoch_week": "Time advances one week at a time. First set budgets and construction plans, then press “Start” when you are ready. Construction and the activities of residents and businesses advance; review the results before making your next plans. The date stays still until you start, so take your time."
       },
       "step2": {
-        "title": "Move the camera",
-        "description": "You can move the camera like this: drag with the left button to move the view, drag with the right button to rotate, W/A/S/D (or the arrow keys) to move, Q/E to rotate, R/F to change the height, and the mouse wheel to zoom. Try moving the camera, then press “$t(tutorial.nextButton)”."
+        "title": "Move the Camera",
+        "description": "Drag with the left mouse button to move the view and with the right button to rotate it. On the keyboard, use W/A/S/D or the arrow keys to move, Q/E to rotate and R/F to adjust the height. Zoom with the mouse wheel. Once you've tried the controls, press “$t(tutorial.nextButton)”."
       },
       "step3": {
-        "title": "Fly mode and cinema mode",
-        "description": "The camera has two special modes. \"Fly mode\" starts with Shift+F: move along your view with W/A/S/D, look around with the mouse, and go up or down with R/F. Press Esc to leave it. \"Cinema mode\" starts from the button in the top-left corner of the screen and lets you circle around the city. Look around with the mouse; Shift switches between orbiting and travelling, Space pauses, Backspace reverses, and Esc exits. The on-screen panels are hidden while either mode is on and come back when you press Esc. When you’re done, press Esc to return to the normal view, then select “$t(tutorial.nextButton)”."
+        "title": "Fly Mode and Cinema Mode",
+        "description": "Press Shift+F to enter “Fly mode”. Use W/A/S/D to move in the direction you are looking, look around with the mouse, and press R/F to go up or down. Press Esc to exit. “Cinema mode” starts from the button in the top-left corner of the screen. The camera circles the city, and you can look around with the mouse. Shift switches between orbiting and moving, Space pauses, and Backspace plays in reverse. The on-screen panels are hidden in both modes. Once you've tried them, press Esc to return to the normal view, then press “$t(tutorial.nextButton)”."
       },
       "step4": {
-        "title": "See the city boundary",
-        "description": "The camera is at the eastern edge of town. The rectangle of detailed terrain is where you can build. The camera stays inside it, too. Select “$t(tutorial.nextButton)” to start laying out a neighborhood."
+        "title": "See the City Boundary",
+        "description": "The camera has moved to the eastern edge of town. The rectangle where the terrain is drawn in detail is the land you can build on, and the camera also stays inside it. After you press “$t(tutorial.nextButton)”, let's build a new residential area."
       },
       "step5": {
         "title": "Let the City Expand Itself",
         "run": "First, let's advance time. Press “Start” in the cockpit to advance time just once.",
         "proposal": "When vacant parcels run low, the city proposes expanding the road network at the end of a turn. On the map, the lines are new roads and the squares are the parcels made when the roads are completed. Check the estimated cost, then press “OK” to approve the proposal.",
-        "explain": "Approved roads become “Construction Planned”. Once they are completed, parcels appear along them, and residents and businesses start putting up buildings. You don't have to wait for a proposal: you can also paint an area with “Automatic City Development” on the icon panel to expand the city. Next, let's build a road with your own hands. Press “Next”."
+        "explain": "Approved roads become “Construction Planned”. Once they are completed, parcels appear along them, and residents and businesses start putting up buildings. You don't have to wait for a proposal: you can also paint an area with “Automatic City Development” on the icon panel to expand the city. Next, let's build a road yourself. Press “Next”."
       },
       "step6": {
         "title": "Extend the Road",
         "description": "Now let's build a residential area to welcome new residents. Homes and workplaces are no use unless roads connect them: people can't come and go, and goods can't arrive. First, extend the town’s east–west street to the west to open a way into the new neighborhood. Press “Roads, Rail & Infrastructure” on the icon panel to open the construction panel.",
-        "confirm": "The land along a road is divided into parcels when the road is completed. In “Roadside parcels made on completion” in the construction panel, you can choose the size of each parcel for the left and right sides of the road. Decide by the kind of buildings you want: smaller parcels suit housing, while larger ones suit factories and farms. This road is for a residential area, so leave it as it is. Confirm in the construction panel to save the road, then press \"Next\"."
+        "confirm": "The land along a road is divided into parcels when the road is completed. In “Roadside parcels made on completion” in the construction panel, you can choose the size of each parcel for the left and right sides of the road. Decide by the kind of buildings you want: smaller parcels suit housing, while larger ones suit factories and farms. This road is for a residential area, so leave it as it is. Press “Confirm” in the construction panel to save the road, then press “Next”."
       },
       "step7": {
         "title": "Complete the Road",
-        "description": "The road is still “Construction Planned”. A planned road can't be used yet — people and cars can only use it once the work is finished. Press “Start” in the cockpit 2–3 times to advance time and wait for it to be completed. Construction costs money every month while it is underway.",
-        "description_week": "The road is still “Construction Planned”. A planned road can't be used yet — people and cars can only use it once the work is finished. Press “Start” in the cockpit 2–3 times to advance time and wait for it to be completed. Construction costs money every week while it is underway."
+        "description": "The road is still “Construction Planned”. A planned road can't be used yet. People and cars can use it only after construction is finished. Press “Start” in the cockpit 2–3 times to advance time and wait for it to be completed. Construction costs money every month while it is underway.",
+        "description_week": "The road is still “Construction Planned”. A planned road can't be used yet. People and cars can use it only after construction is finished. Press “Start” in the cockpit 2–3 times to advance time and wait for it to be completed. Construction costs money every week while it is underway."
       },
       "step8": {
         "title": "Parcels Created",
@@ -45,7 +45,7 @@
       },
       "step9": {
         "title": "Create a District",
-        "description": "Before building, decide what this street should become. Without a plan, a factory might go up right next to the homes. Such plans are made per “District”. Districts are assigned road by road, and a parcel belongs to the district of the road it faces. Press “District” on the icon panel to open the Edit Districts window: right now the whole town is a single district.",
+        "description": "Before building, decide what this street should become. Without a plan, a factory might go up right next to the homes. You set these plans district by district. Districts are assigned road by road, and a parcel belongs to the district of the road it faces. Press “District” on the icon panel to open the Edit Districts window, and you'll see that the whole town is currently a single district.",
         "create": "Use the “Street Side” brush. Switch the tool to “Create New District”, hold Ctrl and drag along the road you extended. Both sides of the road you paint, along with the parcels facing them, become a new district."
       },
       "step10": {
@@ -58,7 +58,7 @@
       },
       "step12": {
         "title": "Make It Residential",
-        "description": "The building regulations near the bottom of the panel choose which buildings may be built on this district's parcels. We want a calm place to live here, so click every building other than “Apartment” and “House” to disable them."
+        "description": "In the building regulations near the bottom of the panel, you can choose which buildings may be built on this district's parcels. We want this to be a calm place to live, so click every building except “Apartment” and “House” to disable it."
       },
       "step13": {
         "title": "Check a Parcel",
@@ -66,12 +66,12 @@
       },
       "step14": {
         "title": "Regulation Applied",
-        "description": "Near the bottom of the parcel panel, you can see the district's regulation allowing only “Apartment” and “House”. Now only homes can be built on this street. Instead of setting parcels one by one, deciding a district's direction makes the whole street follow it."
+        "description": "Near the bottom of the parcel panel, you can see the district's regulation allowing only “Apartment” and “House”. Now only homes can be built on this street. You don't have to set parcels one by one: once you set a policy for the district, the whole street follows it."
       },
       "step15": {
         "title": "Build Homes",
         "description": "Now let's provide homes. Housing is normally built automatically by the private sector when people want to live here, but public housing built by the city quickly makes up for a shortage. Let's build a public apartment building here. Press “Construction” on the icon panel.",
-        "select": "Choose “Apartment Complex” in the “Residential” category, click any parcel in the new district as the site, and confirm."
+        "select": "Choose “Apartment Complex” in the “Residential” category, click any parcel in the new district as the site, and press “Confirm Construction”."
       },
       "step16": {
         "title": "Complete the Homes",
@@ -79,7 +79,7 @@
       },
       "step17": {
         "title": "Check for Electricity",
-        "description": "Homes alone don't make a life: people also need electricity and water. This town has no power plant and no water supply yet. Click the apartment building with the yellow marker, where the townspeople live, to open its details, pick one of the tenants in the “Building Info” tab, then open its “Supply, Demand & Trade” tab: you can confirm that the Acquired amount of Electricity is 0."
+        "description": "Even with homes, people can't live without electricity and water. This town has no power plant and no water supply yet. Click the apartment building with the yellow marker, where the townspeople live, to open its details, pick one of the tenants in the “Building Info” tab, then open its “Supply, Demand & Trade” tab: you can confirm that the Acquired amount of Electricity is 0."
       },
       "step18": {
         "title": "Build a Solar Power Plant",
@@ -99,7 +99,7 @@
       },
       "step22": {
         "title": "Power Reaches Homes",
-        "description": "From the apartment building's details, open a tenant's “Supply, Demand & Trade” tab as you did at first, and check that the Acquired amount of Electricity is no longer 0. It may take another month or two to reach households. Generate it at a power plant, carry it over power lines, distribute it from a substation — only when all three are connected does electricity reach homes."
+        "description": "From the apartment building's details, open a tenant's “Supply, Demand & Trade” tab as you did at first, and check that the Acquired amount of Electricity is no longer 0. It may take another month or two to reach households. Electricity is generated at a power plant, carried over power lines and distributed by a substation. Only when all three are connected does it reach homes."
       },
       "step23": {
         "title": "Find a Water Source",
@@ -124,7 +124,7 @@
       },
       "step28": {
         "title": "The Basics Are in Place",
-        "description": "Water has reached the pumping station, so homes around it can now use tap water. Lay roads, prepare parcels, decide each district's direction, build homes, and bring in electricity and water — that is the basic flow of city building. Press “Next” to finish the Basic Controls tutorial."
+        "description": "Water has reached the pumping station, so homes around it can now use tap water. Lay roads, prepare parcels, set each district's policy, build homes, and bring in electricity and water. That is the basic flow of city building. Press “Next” to finish the Basic Controls tutorial."
       }
     },
     "hudGuideSkip": "Skip tutorial",
@@ -171,152 +171,152 @@
       "description": "We want to connect the residential area and workplaces by railway, but private buildings and a public hospital obstruct the route. Buy the land and clear the hospital to make room for the tracks. Carry the line over the road on a viaduct, checking the curves and gradients. Once the stations and depot are ready, connect the power and start running trains.",
       "step1": {
         "title": "Lay elevated platforms",
-        "description": "Open Roads, Rail & Infrastructure → Railways. Build the high-standard elevated side platforms on the west side of town and the double-track side platforms on the east side. Left-click both marked endpoints at 6m, right-click to finish the shape, then confirm.",
-        "open": "Open Roads, Rail & Infrastructure → Railways. Build the high-standard elevated side platforms on the west side of town and the double-track side platforms on the east side. Left-click both marked endpoints at 6m, right-click to finish the shape, then confirm.",
-        "variant": "Open Roads, Rail & Infrastructure → Railways. Build the high-standard elevated side platforms on the west side of town and the double-track side platforms on the east side. Left-click both marked endpoints at 6m, right-click to finish the shape, then confirm.",
-        "start": "Open Roads, Rail & Infrastructure → Railways. Build the high-standard elevated side platforms on the west side of town and the double-track side platforms on the east side. Left-click both marked endpoints at 6m, right-click to finish the shape, then confirm.",
-        "end": "Open Roads, Rail & Infrastructure → Railways. Build the high-standard elevated side platforms on the west side of town and the double-track side platforms on the east side. Left-click both marked endpoints at 6m, right-click to finish the shape, then confirm.",
-        "confirm": "Open Roads, Rail & Infrastructure → Railways. Build the high-standard elevated side platforms on the west side of town and the double-track side platforms on the east side. Left-click both marked endpoints at 6m, right-click to finish the shape, then confirm.",
-        "town": "Build the western high-standard elevated side platforms at 6m. Left-click both marked endpoints, right-click to finish the shape, then confirm.",
-        "new": "Build the eastern double-track side platforms. Use Back to return to the cards and select this platform under Railways. Left-click both endpoints at 6m, right-click to finish the shape, then confirm. If the panel is closed, reopen Roads, Rail & Infrastructure.",
-        "east": "Build the eastern double-track side platforms. Use Back to return to the cards and select this platform under Railways. Left-click both endpoints at 6m, right-click to finish the shape, then confirm. If the panel is closed, reopen Roads, Rail & Infrastructure."
+        "description": "Open “Roads, Rail & Infrastructure” → “Railways”. Build an “Elevated Side Platform” on the west side of town and a “Double Track Side Platform” on the east side. Left-click the start and end circles, right-click to set the shape, then confirm. Both are 6 m high.",
+        "open": "Open “Roads, Rail & Infrastructure” → “Railways”. Build an “Elevated Side Platform” on the west side of town and a “Double Track Side Platform” on the east side. Left-click the start and end circles, right-click to set the shape, then confirm. Both are 6 m high.",
+        "variant": "Open “Roads, Rail & Infrastructure” → “Railways”. Build an “Elevated Side Platform” on the west side of town and a “Double Track Side Platform” on the east side. Left-click the start and end circles, right-click to set the shape, then confirm. Both are 6 m high.",
+        "start": "Open “Roads, Rail & Infrastructure” → “Railways”. Build an “Elevated Side Platform” on the west side of town and a “Double Track Side Platform” on the east side. Left-click the start and end circles, right-click to set the shape, then confirm. Both are 6 m high.",
+        "end": "Open “Roads, Rail & Infrastructure” → “Railways”. Build an “Elevated Side Platform” on the west side of town and a “Double Track Side Platform” on the east side. Left-click the start and end circles, right-click to set the shape, then confirm. Both are 6 m high.",
+        "confirm": "Open “Roads, Rail & Infrastructure” → “Railways”. Build an “Elevated Side Platform” on the west side of town and a “Double Track Side Platform” on the east side. Left-click the start and end circles, right-click to set the shape, then confirm. Both are 6 m high.",
+        "town": "Lay the western “Elevated Side Platform”. At a height of 6 m, left-click the start and end circles, right-click to set the shape, then confirm.",
+        "new": "Now the east side. Press “Back” in the panel to return to the list, then select “Double Track Side Platform” under “Railways”. At a height of 6 m, left-click the start and end circles, right-click to set the shape, then confirm. If you closed the panel, reopen it from “Roads, Rail & Infrastructure”.",
+        "east": "Now the east side. Press “Back” in the panel to return to the list, then select “Double Track Side Platform” under “Railways”. At a height of 6 m, left-click the start and end circles, right-click to set the shape, then confirm. If you closed the panel, reopen it from “Roads, Rail & Infrastructure”."
       },
       "step2": {
-        "title": "Build station entrances",
-        "description": "Choose Simple station building. Connect each pair of markers with a short passage across its platform. Place the entrances just outside both sides of the platform. Left-click the marked endpoints, right-click to finish the shape, then confirm both passages.",
-        "open": "Choose Simple station building. Connect each pair of markers with a short passage across its platform. Place the entrances just outside both sides of the platform. Left-click the marked endpoints, right-click to finish the shape, then confirm both passages.",
-        "variant": "Choose Simple station building. Connect each pair of markers with a short passage across its platform. Place the entrances just outside both sides of the platform. Left-click the marked endpoints, right-click to finish the shape, then confirm both passages.",
-        "start": "Choose Simple station building. Connect each pair of markers with a short passage across its platform. Place the entrances just outside both sides of the platform. Left-click the marked endpoints, right-click to finish the shape, then confirm both passages.",
-        "end": "Choose Simple station building. Connect each pair of markers with a short passage across its platform. Place the entrances just outside both sides of the platform. Left-click the marked endpoints, right-click to finish the shape, then confirm both passages.",
-        "confirm": "Choose Simple station building. Connect each pair of markers with a short passage across its platform. Place the entrances just outside both sides of the platform. Left-click the marked endpoints, right-click to finish the shape, then confirm both passages.",
-        "town": "Choose Simple station building. Connect each pair of markers with a short passage across its platform. Place the entrances just outside both sides of the platform. Left-click the marked endpoints, right-click to finish the shape, then confirm both passages.",
-        "new": "Choose Simple station building. Connect each pair of markers with a short passage across its platform. Place the entrances just outside both sides of the platform. Left-click the marked endpoints, right-click to finish the shape, then confirm both passages.",
-        "east": "Choose Simple station building. Connect each pair of markers with a short passage across its platform. Place the entrances just outside both sides of the platform. Left-click the marked endpoints, right-click to finish the shape, then confirm both passages."
+        "title": "Build station buildings and entrances",
+        "description": "Choose “Basic Station Building” and connect each pair of markers, west and east, to make a short passage across the platform. The entrances go just outside both sides of the platform. Left-click the start and end circles, right-click to set the shape, then confirm.",
+        "open": "Choose “Basic Station Building” and connect each pair of markers, west and east, to make a short passage across the platform. The entrances go just outside both sides of the platform. Left-click the start and end circles, right-click to set the shape, then confirm.",
+        "variant": "Choose “Basic Station Building” and connect each pair of markers, west and east, to make a short passage across the platform. The entrances go just outside both sides of the platform. Left-click the start and end circles, right-click to set the shape, then confirm.",
+        "start": "Choose “Basic Station Building” and connect each pair of markers, west and east, to make a short passage across the platform. The entrances go just outside both sides of the platform. Left-click the start and end circles, right-click to set the shape, then confirm.",
+        "end": "Choose “Basic Station Building” and connect each pair of markers, west and east, to make a short passage across the platform. The entrances go just outside both sides of the platform. Left-click the start and end circles, right-click to set the shape, then confirm.",
+        "confirm": "Choose “Basic Station Building” and connect each pair of markers, west and east, to make a short passage across the platform. The entrances go just outside both sides of the platform. Left-click the start and end circles, right-click to set the shape, then confirm.",
+        "town": "Choose “Basic Station Building” and connect each pair of markers, west and east, to make a short passage across the platform. The entrances go just outside both sides of the platform. Left-click the start and end circles, right-click to set the shape, then confirm.",
+        "new": "Choose “Basic Station Building” and connect each pair of markers, west and east, to make a short passage across the platform. The entrances go just outside both sides of the platform. Left-click the start and end circles, right-click to set the shape, then confirm.",
+        "east": "Choose “Basic Station Building” and connect each pair of markers, west and east, to make a short passage across the platform. The entrances go just outside both sides of the platform. Left-click the start and end circles, right-click to set the shape, then confirm."
       },
       "step3": {
         "title": "Plan the acquisition section",
-        "description": "Choose Double Railway Track. Draw a straight line at 6m from the eastern end of the west platform to the western end of the main road. Buildings obstruct this section, so it requires land acquisition. Confirm the plan and press Next. Construction time is not skipped here.",
-        "open": "Choose Double Railway Track. Draw a straight line at 6m from the eastern end of the west platform to the western end of the main road. Buildings obstruct this section, so it requires land acquisition. Confirm the plan and press Next. Construction time is not skipped here.",
-        "variant": "Choose Double Railway Track. Draw a straight line at 6m from the eastern end of the west platform to the western end of the main road. Buildings obstruct this section, so it requires land acquisition. Confirm the plan and press Next. Construction time is not skipped here.",
-        "start": "Choose Double Railway Track. Draw a straight line at 6m from the eastern end of the west platform to the western end of the main road. Buildings obstruct this section, so it requires land acquisition. Confirm the plan and press Next. Construction time is not skipped here.",
-        "end": "Choose Double Railway Track. Draw a straight line at 6m from the eastern end of the west platform to the western end of the main road. Buildings obstruct this section, so it requires land acquisition. Confirm the plan and press Next. Construction time is not skipped here.",
-        "confirm": "Choose Double Railway Track. Draw a straight line at 6m from the eastern end of the west platform to the western end of the main road. Buildings obstruct this section, so it requires land acquisition. Confirm the plan and press Next. Construction time is not skipped here.",
-        "town": "Choose Double Railway Track. Draw a straight line at 6m from the eastern end of the west platform to the western end of the main road. Buildings obstruct this section, so it requires land acquisition. Confirm the plan and press Next. Construction time is not skipped here.",
-        "new": "Choose Double Railway Track. Draw a straight line at 6m from the eastern end of the west platform to the western end of the main road. Buildings obstruct this section, so it requires land acquisition. Confirm the plan and press Next. Construction time is not skipped here.",
-        "east": "Choose Double Railway Track. Draw a straight line at 6m from the eastern end of the west platform to the western end of the main road. Buildings obstruct this section, so it requires land acquisition. Confirm the plan and press Next. Construction time is not skipped here."
+        "description": "Choose “Double Railway Track” and lay a straight line at a height of 6 m from the east end of the west platform to the west end of the main road. It crosses buildings, so land acquisition is required. Confirm the plan and press “Next”. Construction time is not skipped for this section.",
+        "open": "Choose “Double Railway Track” and lay a straight line at a height of 6 m from the east end of the west platform to the west end of the main road. It crosses buildings, so land acquisition is required. Confirm the plan and press “Next”. Construction time is not skipped for this section.",
+        "variant": "Choose “Double Railway Track” and lay a straight line at a height of 6 m from the east end of the west platform to the west end of the main road. It crosses buildings, so land acquisition is required. Confirm the plan and press “Next”. Construction time is not skipped for this section.",
+        "start": "Choose “Double Railway Track” and lay a straight line at a height of 6 m from the east end of the west platform to the west end of the main road. It crosses buildings, so land acquisition is required. Confirm the plan and press “Next”. Construction time is not skipped for this section.",
+        "end": "Choose “Double Railway Track” and lay a straight line at a height of 6 m from the east end of the west platform to the west end of the main road. It crosses buildings, so land acquisition is required. Confirm the plan and press “Next”. Construction time is not skipped for this section.",
+        "confirm": "Choose “Double Railway Track” and lay a straight line at a height of 6 m from the east end of the west platform to the west end of the main road. It crosses buildings, so land acquisition is required. Confirm the plan and press “Next”. Construction time is not skipped for this section.",
+        "town": "Choose “Double Railway Track” and lay a straight line at a height of 6 m from the east end of the west platform to the west end of the main road. It crosses buildings, so land acquisition is required. Confirm the plan and press “Next”. Construction time is not skipped for this section.",
+        "new": "Choose “Double Railway Track” and lay a straight line at a height of 6 m from the east end of the west platform to the west end of the main road. It crosses buildings, so land acquisition is required. Confirm the plan and press “Next”. Construction time is not skipped for this section.",
+        "east": "Choose “Double Railway Track” and lay a straight line at a height of 6 m from the east end of the west platform to the west end of the main road. It crosses buildings, so land acquisition is required. Confirm the plan and press “Next”. Construction time is not skipped for this section."
       },
       "step4": {
         "title": "Order the hospital demolished",
-        "description": "Negotiations to purchase private plots begin automatically, but the city's public hospital is not removed automatically and prevents track construction from starting. Click the hospital and press Bulldoze in the buttons at the top. Once it shows Demolition Planned, press Next.",
-        "open": "Negotiations to purchase private plots begin automatically, but the city's public hospital is not removed automatically and prevents track construction from starting. Click the hospital and press Bulldoze in the buttons at the top. Once it shows Demolition Planned, press Next.",
-        "variant": "Negotiations to purchase private plots begin automatically, but the city's public hospital is not removed automatically and prevents track construction from starting. Click the hospital and press Bulldoze in the buttons at the top. Once it shows Demolition Planned, press Next.",
-        "start": "Negotiations to purchase private plots begin automatically, but the city's public hospital is not removed automatically and prevents track construction from starting. Click the hospital and press Bulldoze in the buttons at the top. Once it shows Demolition Planned, press Next.",
-        "end": "Negotiations to purchase private plots begin automatically, but the city's public hospital is not removed automatically and prevents track construction from starting. Click the hospital and press Bulldoze in the buttons at the top. Once it shows Demolition Planned, press Next.",
-        "confirm": "Negotiations to purchase private plots begin automatically, but the city's public hospital is not removed automatically and prevents track construction from starting. Click the hospital and press Bulldoze in the buttons at the top. Once it shows Demolition Planned, press Next.",
-        "town": "Negotiations to purchase private plots begin automatically, but the city's public hospital is not removed automatically and prevents track construction from starting. Click the hospital and press Bulldoze in the buttons at the top. Once it shows Demolition Planned, press Next.",
-        "new": "Negotiations to purchase private plots begin automatically, but the city's public hospital is not removed automatically and prevents track construction from starting. Click the hospital and press Bulldoze in the buttons at the top. Once it shows Demolition Planned, press Next.",
-        "east": "Negotiations to purchase private plots begin automatically, but the city's public hospital is not removed automatically and prevents track construction from starting. Click the hospital and press Bulldoze in the buttons at the top. Once it shows Demolition Planned, press Next."
+        "description": "Negotiations to buy the private plots start automatically, but the hospital is a city public facility, so it isn't removed automatically and is keeping the track from starting construction. Click the hospital and press “Bulldoze” among the buttons at the top. Once it shows “Demolition Planned”, press “Next”.",
+        "open": "Negotiations to buy the private plots start automatically, but the hospital is a city public facility, so it isn't removed automatically and is keeping the track from starting construction. Click the hospital and press “Bulldoze” among the buttons at the top. Once it shows “Demolition Planned”, press “Next”.",
+        "variant": "Negotiations to buy the private plots start automatically, but the hospital is a city public facility, so it isn't removed automatically and is keeping the track from starting construction. Click the hospital and press “Bulldoze” among the buttons at the top. Once it shows “Demolition Planned”, press “Next”.",
+        "start": "Negotiations to buy the private plots start automatically, but the hospital is a city public facility, so it isn't removed automatically and is keeping the track from starting construction. Click the hospital and press “Bulldoze” among the buttons at the top. Once it shows “Demolition Planned”, press “Next”.",
+        "end": "Negotiations to buy the private plots start automatically, but the hospital is a city public facility, so it isn't removed automatically and is keeping the track from starting construction. Click the hospital and press “Bulldoze” among the buttons at the top. Once it shows “Demolition Planned”, press “Next”.",
+        "confirm": "Negotiations to buy the private plots start automatically, but the hospital is a city public facility, so it isn't removed automatically and is keeping the track from starting construction. Click the hospital and press “Bulldoze” among the buttons at the top. Once it shows “Demolition Planned”, press “Next”.",
+        "town": "Negotiations to buy the private plots start automatically, but the hospital is a city public facility, so it isn't removed automatically and is keeping the track from starting construction. Click the hospital and press “Bulldoze” among the buttons at the top. Once it shows “Demolition Planned”, press “Next”.",
+        "new": "Negotiations to buy the private plots start automatically, but the hospital is a city public facility, so it isn't removed automatically and is keeping the track from starting construction. Click the hospital and press “Bulldoze” among the buttons at the top. Once it shows “Demolition Planned”, press “Next”.",
+        "east": "Negotiations to buy the private plots start automatically, but the hospital is a city public facility, so it isn't removed automatically and is keeping the track from starting construction. Click the hospital and press “Bulldoze” among the buttons at the top. Once it shows “Demolition Planned”, press “Next”."
       },
       "step5": {
         "title": "Wait for the acquisition section to finish",
-        "description": "Advance time until private land acquisition, hospital demolition and track construction finish. This may take several months. This section completes through normal construction.",
-        "open": "Advance time until private land acquisition, hospital demolition and track construction finish. This may take several months. This section completes through normal construction.",
-        "variant": "Advance time until private land acquisition, hospital demolition and track construction finish. This may take several months. This section completes through normal construction.",
-        "start": "Advance time until private land acquisition, hospital demolition and track construction finish. This may take several months. This section completes through normal construction.",
-        "end": "Advance time until private land acquisition, hospital demolition and track construction finish. This may take several months. This section completes through normal construction.",
-        "confirm": "Advance time until private land acquisition, hospital demolition and track construction finish. This may take several months. This section completes through normal construction.",
-        "town": "Advance time until private land acquisition, hospital demolition and track construction finish. This may take several months. This section completes through normal construction.",
-        "new": "Advance time until private land acquisition, hospital demolition and track construction finish. This may take several months. This section completes through normal construction.",
-        "east": "Advance time until private land acquisition, hospital demolition and track construction finish. This may take several months. This section completes through normal construction."
+        "description": "Advance time and wait for the private land acquisition, the hospital demolition and the track construction to finish. This takes several months. Construction time isn't skipped for this section, so you can see the track completed through normal construction.",
+        "open": "Advance time and wait for the private land acquisition, the hospital demolition and the track construction to finish. This takes several months. Construction time isn't skipped for this section, so you can see the track completed through normal construction.",
+        "variant": "Advance time and wait for the private land acquisition, the hospital demolition and the track construction to finish. This takes several months. Construction time isn't skipped for this section, so you can see the track completed through normal construction.",
+        "start": "Advance time and wait for the private land acquisition, the hospital demolition and the track construction to finish. This takes several months. Construction time isn't skipped for this section, so you can see the track completed through normal construction.",
+        "end": "Advance time and wait for the private land acquisition, the hospital demolition and the track construction to finish. This takes several months. Construction time isn't skipped for this section, so you can see the track completed through normal construction.",
+        "confirm": "Advance time and wait for the private land acquisition, the hospital demolition and the track construction to finish. This takes several months. Construction time isn't skipped for this section, so you can see the track completed through normal construction.",
+        "town": "Advance time and wait for the private land acquisition, the hospital demolition and the track construction to finish. This takes several months. Construction time isn't skipped for this section, so you can see the track completed through normal construction.",
+        "new": "Advance time and wait for the private land acquisition, the hospital demolition and the track construction to finish. This takes several months. Construction time isn't skipped for this section, so you can see the track completed through normal construction.",
+        "east": "Advance time and wait for the private land acquisition, the hospital demolition and the track construction to finish. This takes several months. Construction time isn't skipped for this section, so you can see the track completed through normal construction."
       },
       "step6": {
         "title": "Lay track directly above the main road",
-        "description": "Lay Double Railway Track at 6m directly over the center of the main road from west to east. Using the road corridor avoids acquiring adjoining private plots. Moving off the road into buildings can still require acquisition or public-facility demolition.",
-        "open": "Lay Double Railway Track at 6m directly over the center of the main road from west to east. Using the road corridor avoids acquiring adjoining private plots. Moving off the road into buildings can still require acquisition or public-facility demolition.",
-        "variant": "Lay Double Railway Track at 6m directly over the center of the main road from west to east. Using the road corridor avoids acquiring adjoining private plots. Moving off the road into buildings can still require acquisition or public-facility demolition.",
-        "start": "Lay Double Railway Track at 6m directly over the center of the main road from west to east. Using the road corridor avoids acquiring adjoining private plots. Moving off the road into buildings can still require acquisition or public-facility demolition.",
-        "end": "Lay Double Railway Track at 6m directly over the center of the main road from west to east. Using the road corridor avoids acquiring adjoining private plots. Moving off the road into buildings can still require acquisition or public-facility demolition.",
-        "confirm": "Lay Double Railway Track at 6m directly over the center of the main road from west to east. Using the road corridor avoids acquiring adjoining private plots. Moving off the road into buildings can still require acquisition or public-facility demolition.",
-        "town": "Lay Double Railway Track at 6m directly over the center of the main road from west to east. Using the road corridor avoids acquiring adjoining private plots. Moving off the road into buildings can still require acquisition or public-facility demolition.",
-        "new": "Lay Double Railway Track at 6m directly over the center of the main road from west to east. Using the road corridor avoids acquiring adjoining private plots. Moving off the road into buildings can still require acquisition or public-facility demolition.",
-        "east": "Finally, lay Double Railway Track at 6 m from the east end of the arterial road to the west end of the eastern platform. Once both platforms are connected, Next completes construction."
+        "description": "Using “Double Railway Track”, lay track at a height of 6 m from the west end to the east end of the main road. Running it over the center of the road keeps it clear of the private roadside parcels and avoids land acquisition. If it leaves the road and crosses buildings, acquisition or the demolition of public facilities will be needed.",
+        "open": "Using “Double Railway Track”, lay track at a height of 6 m from the west end to the east end of the main road. Running it over the center of the road keeps it clear of the private roadside parcels and avoids land acquisition. If it leaves the road and crosses buildings, acquisition or the demolition of public facilities will be needed.",
+        "variant": "Using “Double Railway Track”, lay track at a height of 6 m from the west end to the east end of the main road. Running it over the center of the road keeps it clear of the private roadside parcels and avoids land acquisition. If it leaves the road and crosses buildings, acquisition or the demolition of public facilities will be needed.",
+        "start": "Using “Double Railway Track”, lay track at a height of 6 m from the west end to the east end of the main road. Running it over the center of the road keeps it clear of the private roadside parcels and avoids land acquisition. If it leaves the road and crosses buildings, acquisition or the demolition of public facilities will be needed.",
+        "end": "Using “Double Railway Track”, lay track at a height of 6 m from the west end to the east end of the main road. Running it over the center of the road keeps it clear of the private roadside parcels and avoids land acquisition. If it leaves the road and crosses buildings, acquisition or the demolition of public facilities will be needed.",
+        "confirm": "Using “Double Railway Track”, lay track at a height of 6 m from the west end to the east end of the main road. Running it over the center of the road keeps it clear of the private roadside parcels and avoids land acquisition. If it leaves the road and crosses buildings, acquisition or the demolition of public facilities will be needed.",
+        "town": "Using “Double Railway Track”, lay track at a height of 6 m from the west end to the east end of the main road. Running it over the center of the road keeps it clear of the private roadside parcels and avoids land acquisition. If it leaves the road and crosses buildings, acquisition or the demolition of public facilities will be needed.",
+        "new": "Using “Double Railway Track”, lay track at a height of 6 m from the west end to the east end of the main road. Running it over the center of the road keeps it clear of the private roadside parcels and avoids land acquisition. If it leaves the road and crosses buildings, acquisition or the demolition of public facilities will be needed.",
+        "east": "Finally, lay “Double Railway Track” at a height of 6 m from the east end of the main road to the west end of the eastern platform. Once the two platforms are connected, press “Next” to skip the construction time."
       },
       "step7": {
         "title": "Build the rail depot",
-        "description": "Select Rail depot in the construction panel and build it on the yellow plot north of town. Place the depot yourself. Next skips its construction time.",
-        "open": "Select Rail depot in the construction panel and build it on the yellow plot north of town. Place the depot yourself. Next skips its construction time.",
-        "variant": "Select Rail depot in the construction panel and build it on the yellow plot north of town. Place the depot yourself. Next skips its construction time.",
-        "start": "Select Rail depot in the construction panel and build it on the yellow plot north of town. Place the depot yourself. Next skips its construction time.",
-        "end": "Select Rail depot in the construction panel and build it on the yellow plot north of town. Place the depot yourself. Next skips its construction time.",
-        "confirm": "Select Rail depot in the construction panel and build it on the yellow plot north of town. Place the depot yourself. Next skips its construction time.",
-        "town": "Select Rail depot in the construction panel and build it on the yellow plot north of town. Place the depot yourself. Next skips its construction time.",
-        "new": "Select Rail depot in the construction panel and build it on the yellow plot north of town. Place the depot yourself. Next skips its construction time.",
-        "east": "Select Rail depot in the construction panel and build it on the yellow plot north of town. Place the depot yourself. Next skips its construction time."
+        "description": "Select “Rail Depot & Yard” in the construction panel and build it on the yellow parcel north of town. Place it yourself this time too. Pressing “Next” skips the depot's construction time and completes it.",
+        "open": "Select “Rail Depot & Yard” in the construction panel and build it on the yellow parcel north of town. Place it yourself this time too. Pressing “Next” skips the depot's construction time and completes it.",
+        "variant": "Select “Rail Depot & Yard” in the construction panel and build it on the yellow parcel north of town. Place it yourself this time too. Pressing “Next” skips the depot's construction time and completes it.",
+        "start": "Select “Rail Depot & Yard” in the construction panel and build it on the yellow parcel north of town. Place it yourself this time too. Pressing “Next” skips the depot's construction time and completes it.",
+        "end": "Select “Rail Depot & Yard” in the construction panel and build it on the yellow parcel north of town. Place it yourself this time too. Pressing “Next” skips the depot's construction time and completes it.",
+        "confirm": "Select “Rail Depot & Yard” in the construction panel and build it on the yellow parcel north of town. Place it yourself this time too. Pressing “Next” skips the depot's construction time and completes it.",
+        "town": "Select “Rail Depot & Yard” in the construction panel and build it on the yellow parcel north of town. Place it yourself this time too. Pressing “Next” skips the depot's construction time and completes it.",
+        "new": "Select “Rail Depot & Yard” in the construction panel and build it on the yellow parcel north of town. Place it yourself this time too. Pressing “Next” skips the depot's construction time and completes it.",
+        "east": "Select “Rail Depot & Yard” in the construction panel and build it on the yellow parcel north of town. Place it yourself this time too. Pressing “Next” skips the depot's construction time and completes it."
       },
       "step8": {
-        "title": "Shape the curved climbing branch",
-        "description": "Choose Railway Track. Start at the depot’s eastern ground-level terminal, make a broad loop east through the northeast marker, and connect to the main line’s merge point at 6m. To stay within the curvature and grade limits, place the track using the yellow intermediate points as a guide. After right-clicking to confirm the shape, you can adjust it by dragging vertices and control handles.",
-        "open": "Choose Railway Track. Start at the depot’s eastern ground-level terminal, make a broad loop east through the northeast marker, and connect to the main line’s merge point at 6m. To stay within the curvature and grade limits, place the track using the yellow intermediate points as a guide. After right-clicking to confirm the shape, you can adjust it by dragging vertices and control handles.",
-        "variant": "Choose Railway Track. Start at the depot’s eastern ground-level terminal, make a broad loop east through the northeast marker, and connect to the main line’s merge point at 6m. To stay within the curvature and grade limits, place the track using the yellow intermediate points as a guide. After right-clicking to confirm the shape, you can adjust it by dragging vertices and control handles.",
-        "start": "Choose Railway Track. Start at the depot’s eastern ground-level terminal, make a broad loop east through the northeast marker, and connect to the main line’s merge point at 6m. To stay within the curvature and grade limits, place the track using the yellow intermediate points as a guide. After right-clicking to confirm the shape, you can adjust it by dragging vertices and control handles.",
-        "end": "Choose Railway Track. Start at the depot’s eastern ground-level terminal, make a broad loop east through the northeast marker, and connect to the main line’s merge point at 6m. To stay within the curvature and grade limits, place the track using the yellow intermediate points as a guide. After right-clicking to confirm the shape, you can adjust it by dragging vertices and control handles.",
-        "confirm": "Choose Railway Track. Start at the depot’s eastern ground-level terminal, make a broad loop east through the northeast marker, and connect to the main line’s merge point at 6m. To stay within the curvature and grade limits, place the track using the yellow intermediate points as a guide. After right-clicking to confirm the shape, you can adjust it by dragging vertices and control handles.",
-        "town": "Choose Railway Track. Start at the depot’s eastern ground-level terminal, make a broad loop east through the northeast marker, and connect to the main line’s merge point at 6m. To stay within the curvature and grade limits, place the track using the yellow intermediate points as a guide. After right-clicking to confirm the shape, you can adjust it by dragging vertices and control handles.",
-        "new": "Choose Railway Track. Start at the depot’s eastern ground-level terminal, make a broad loop east through the northeast marker, and connect to the main line’s merge point at 6m. To stay within the curvature and grade limits, place the track using the yellow intermediate points as a guide. After right-clicking to confirm the shape, you can adjust it by dragging vertices and control handles.",
-        "east": "Choose Railway Track. Start at the depot’s eastern ground-level terminal, make a broad loop east through the northeast marker, and connect to the main line’s merge point at 6m. To stay within the curvature and grade limits, place the track using the yellow intermediate points as a guide. After right-clicking to confirm the shape, you can adjust it by dragging vertices and control handles."
+        "title": "Adjust curves and grades to join the main line",
+        "description": "Using “Railway Track”, start at the ground-level terminal on the east side of the depot, swing wide to the east, pass the northeast marker, and connect to the main line's merge point at 6 m. Use the yellow intermediate points as a guide so the track stays within the curvature and grade limits. After right-clicking to set the shape, you can drag vertices and control points to adjust it.",
+        "open": "Using “Railway Track”, start at the ground-level terminal on the east side of the depot, swing wide to the east, pass the northeast marker, and connect to the main line's merge point at 6 m. Use the yellow intermediate points as a guide so the track stays within the curvature and grade limits. After right-clicking to set the shape, you can drag vertices and control points to adjust it.",
+        "variant": "Using “Railway Track”, start at the ground-level terminal on the east side of the depot, swing wide to the east, pass the northeast marker, and connect to the main line's merge point at 6 m. Use the yellow intermediate points as a guide so the track stays within the curvature and grade limits. After right-clicking to set the shape, you can drag vertices and control points to adjust it.",
+        "start": "Using “Railway Track”, start at the ground-level terminal on the east side of the depot, swing wide to the east, pass the northeast marker, and connect to the main line's merge point at 6 m. Use the yellow intermediate points as a guide so the track stays within the curvature and grade limits. After right-clicking to set the shape, you can drag vertices and control points to adjust it.",
+        "end": "Using “Railway Track”, start at the ground-level terminal on the east side of the depot, swing wide to the east, pass the northeast marker, and connect to the main line's merge point at 6 m. Use the yellow intermediate points as a guide so the track stays within the curvature and grade limits. After right-clicking to set the shape, you can drag vertices and control points to adjust it.",
+        "confirm": "Using “Railway Track”, start at the ground-level terminal on the east side of the depot, swing wide to the east, pass the northeast marker, and connect to the main line's merge point at 6 m. Use the yellow intermediate points as a guide so the track stays within the curvature and grade limits. After right-clicking to set the shape, you can drag vertices and control points to adjust it.",
+        "town": "Using “Railway Track”, start at the ground-level terminal on the east side of the depot, swing wide to the east, pass the northeast marker, and connect to the main line's merge point at 6 m. Use the yellow intermediate points as a guide so the track stays within the curvature and grade limits. After right-clicking to set the shape, you can drag vertices and control points to adjust it.",
+        "new": "Using “Railway Track”, start at the ground-level terminal on the east side of the depot, swing wide to the east, pass the northeast marker, and connect to the main line's merge point at 6 m. Use the yellow intermediate points as a guide so the track stays within the curvature and grade limits. After right-clicking to set the shape, you can drag vertices and control points to adjust it.",
+        "east": "Using “Railway Track”, start at the ground-level terminal on the east side of the depot, swing wide to the east, pass the northeast marker, and connect to the main line's merge point at 6 m. Use the yellow intermediate points as a guide so the track stays within the curvature and grade limits. After right-clicking to set the shape, you can drag vertices and control points to adjust it."
       },
       "step9": {
         "title": "Power the depot from the existing plant",
-        "description": "To run trains, you need to connect a power line from the power plant. Use Power line to connect the plant’s terminal to the depot’s shared eastern terminal. Confirm the line.",
-        "open": "To run trains, you need to connect a power line from the power plant. Use Power line to connect the plant’s terminal to the depot’s shared eastern terminal. Confirm the line.",
-        "variant": "To run trains, you need to connect a power line from the power plant. Use Power line to connect the plant’s terminal to the depot’s shared eastern terminal. Confirm the line.",
-        "start": "To run trains, you need to connect a power line from the power plant. Use Power line to connect the plant’s terminal to the depot’s shared eastern terminal. Confirm the line.",
-        "end": "To run trains, you need to connect a power line from the power plant. Use Power line to connect the plant’s terminal to the depot’s shared eastern terminal. Confirm the line.",
-        "confirm": "To run trains, you need to connect a power line from the power plant. Use Power line to connect the plant’s terminal to the depot’s shared eastern terminal. Confirm the line.",
-        "town": "To run trains, you need to connect a power line from the power plant. Use Power line to connect the plant’s terminal to the depot’s shared eastern terminal. Confirm the line.",
-        "new": "To run trains, you need to connect a power line from the power plant. Use Power line to connect the plant’s terminal to the depot’s shared eastern terminal. Confirm the line.",
-        "east": "To run trains, you need to connect a power line from the power plant. Use Power line to connect the plant’s terminal to the depot’s shared eastern terminal. Confirm the line."
+        "description": "To run trains, you need to connect a power line from the power plant. Using “Power Transmission Line”, connect the power plant's connection terminal to the shared terminal on the east side of the depot, then confirm.",
+        "open": "To run trains, you need to connect a power line from the power plant. Using “Power Transmission Line”, connect the power plant's connection terminal to the shared terminal on the east side of the depot, then confirm.",
+        "variant": "To run trains, you need to connect a power line from the power plant. Using “Power Transmission Line”, connect the power plant's connection terminal to the shared terminal on the east side of the depot, then confirm.",
+        "start": "To run trains, you need to connect a power line from the power plant. Using “Power Transmission Line”, connect the power plant's connection terminal to the shared terminal on the east side of the depot, then confirm.",
+        "end": "To run trains, you need to connect a power line from the power plant. Using “Power Transmission Line”, connect the power plant's connection terminal to the shared terminal on the east side of the depot, then confirm.",
+        "confirm": "To run trains, you need to connect a power line from the power plant. Using “Power Transmission Line”, connect the power plant's connection terminal to the shared terminal on the east side of the depot, then confirm.",
+        "town": "To run trains, you need to connect a power line from the power plant. Using “Power Transmission Line”, connect the power plant's connection terminal to the shared terminal on the east side of the depot, then confirm.",
+        "new": "To run trains, you need to connect a power line from the power plant. Using “Power Transmission Line”, connect the power plant's connection terminal to the shared terminal on the east side of the depot, then confirm.",
+        "east": "To run trains, you need to connect a power line from the power plant. Using “Power Transmission Line”, connect the power plant's connection terminal to the shared terminal on the east side of the depot, then confirm."
       },
       "step10": {
         "title": "Open the railway service",
-        "description": "Open Public transport → New line and select a medium-distance railway line. Place stops on the west and east elevated platforms, then click the first stop to close the loop. Set fare to 0 and target headway to 5 minutes, then confirm.",
-        "open": "Open Public transport → New line and select a medium-distance railway line. Place stops on the west and east elevated platforms, then click the first stop to close the loop. Set fare to 0 and target headway to 5 minutes, then confirm.",
-        "variant": "Open Public transport → New line and select a medium-distance railway line. Place stops on the west and east elevated platforms, then click the first stop to close the loop. Set fare to 0 and target headway to 5 minutes, then confirm.",
-        "start": "Open Public transport → New line and select a medium-distance railway line. Place stops on the west and east elevated platforms, then click the first stop to close the loop. Set fare to 0 and target headway to 5 minutes, then confirm.",
-        "end": "Open Public transport → New line and select a medium-distance railway line. Place stops on the west and east elevated platforms, then click the first stop to close the loop. Set fare to 0 and target headway to 5 minutes, then confirm.",
-        "confirm": "Open Public transport → New line and select a medium-distance railway line. Place stops on the west and east elevated platforms, then click the first stop to close the loop. Set fare to 0 and target headway to 5 minutes, then confirm.",
-        "town": "Open Public transport → New line and select a medium-distance railway line. Place stops on the west and east elevated platforms, then click the first stop to close the loop. Set fare to 0 and target headway to 5 minutes, then confirm.",
-        "new": "Open Public transport → New line and select a medium-distance railway line. Place stops on the west and east elevated platforms, then click the first stop to close the loop. Set fare to 0 and target headway to 5 minutes, then confirm.",
-        "east": "Open Public transport → New line and select a medium-distance railway line. Place stops on the west and east elevated platforms, then click the first stop to close the loop. Set fare to 0 and target headway to 5 minutes, then confirm."
+        "description": "In “Public Transport” → “+ New line”, select “Regional Rail Line”. Place stops on the west and east elevated platforms, then click the first stop to close the loop. Set the fare to 0 and the target headway to 5 minutes, then confirm.",
+        "open": "In “Public Transport” → “+ New line”, select “Regional Rail Line”. Place stops on the west and east elevated platforms, then click the first stop to close the loop. Set the fare to 0 and the target headway to 5 minutes, then confirm.",
+        "variant": "In “Public Transport” → “+ New line”, select “Regional Rail Line”. Place stops on the west and east elevated platforms, then click the first stop to close the loop. Set the fare to 0 and the target headway to 5 minutes, then confirm.",
+        "start": "In “Public Transport” → “+ New line”, select “Regional Rail Line”. Place stops on the west and east elevated platforms, then click the first stop to close the loop. Set the fare to 0 and the target headway to 5 minutes, then confirm.",
+        "end": "In “Public Transport” → “+ New line”, select “Regional Rail Line”. Place stops on the west and east elevated platforms, then click the first stop to close the loop. Set the fare to 0 and the target headway to 5 minutes, then confirm.",
+        "confirm": "In “Public Transport” → “+ New line”, select “Regional Rail Line”. Place stops on the west and east elevated platforms, then click the first stop to close the loop. Set the fare to 0 and the target headway to 5 minutes, then confirm.",
+        "town": "In “Public Transport” → “+ New line”, select “Regional Rail Line”. Place stops on the west and east elevated platforms, then click the first stop to close the loop. Set the fare to 0 and the target headway to 5 minutes, then confirm.",
+        "new": "In “Public Transport” → “+ New line”, select “Regional Rail Line”. Place stops on the west and east elevated platforms, then click the first stop to close the loop. Set the fare to 0 and the target headway to 5 minutes, then confirm.",
+        "east": "In “Public Transport” → “+ New line”, select “Regional Rail Line”. Place stops on the west and east elevated platforms, then click the first stop to close the loop. Set the fare to 0 and the target headway to 5 minutes, then confirm."
       },
       "step11": {
         "title": "Confirm vehicles and service",
-        "description": "Advance time and check the line’s capacity and operating interval in public transport management. The depot needs several months to obtain vehicles. Positive capacity confirms that the service is running. Residents also compare walking routes, so this short line may not have passengers yet.",
-        "open": "Advance time and check the line’s capacity and operating interval in public transport management. The depot needs several months to obtain vehicles. Positive capacity confirms that the service is running. Residents also compare walking routes, so this short line may not have passengers yet.",
-        "variant": "Advance time and check the line’s capacity and operating interval in public transport management. The depot needs several months to obtain vehicles. Positive capacity confirms that the service is running. Residents also compare walking routes, so this short line may not have passengers yet.",
-        "start": "Advance time and check the line’s capacity and operating interval in public transport management. The depot needs several months to obtain vehicles. Positive capacity confirms that the service is running. Residents also compare walking routes, so this short line may not have passengers yet.",
-        "end": "Advance time and check the line’s capacity and operating interval in public transport management. The depot needs several months to obtain vehicles. Positive capacity confirms that the service is running. Residents also compare walking routes, so this short line may not have passengers yet.",
-        "confirm": "Advance time and check the line’s capacity and operating interval in public transport management. The depot needs several months to obtain vehicles. Positive capacity confirms that the service is running. Residents also compare walking routes, so this short line may not have passengers yet.",
-        "town": "Advance time and check the line’s capacity and operating interval in public transport management. The depot needs several months to obtain vehicles. Positive capacity confirms that the service is running. Residents also compare walking routes, so this short line may not have passengers yet.",
-        "new": "Advance time and check the line’s capacity and operating interval in public transport management. The depot needs several months to obtain vehicles. Positive capacity confirms that the service is running. Residents also compare walking routes, so this short line may not have passengers yet.",
-        "east": "Advance time and check the line’s capacity and operating interval in public transport management. The depot needs several months to obtain vehicles. Positive capacity confirms that the service is running. Residents also compare walking routes, so this short line may not have passengers yet."
+        "description": "Advance time and check the line's capacity and headway in the public transport management screen. It takes several months for the depot to obtain vehicles. Once the line has capacity, it is open. Residents choose their routes including walking, so a short hop between stations may not have passengers yet.",
+        "open": "Advance time and check the line's capacity and headway in the public transport management screen. It takes several months for the depot to obtain vehicles. Once the line has capacity, it is open. Residents choose their routes including walking, so a short hop between stations may not have passengers yet.",
+        "variant": "Advance time and check the line's capacity and headway in the public transport management screen. It takes several months for the depot to obtain vehicles. Once the line has capacity, it is open. Residents choose their routes including walking, so a short hop between stations may not have passengers yet.",
+        "start": "Advance time and check the line's capacity and headway in the public transport management screen. It takes several months for the depot to obtain vehicles. Once the line has capacity, it is open. Residents choose their routes including walking, so a short hop between stations may not have passengers yet.",
+        "end": "Advance time and check the line's capacity and headway in the public transport management screen. It takes several months for the depot to obtain vehicles. Once the line has capacity, it is open. Residents choose their routes including walking, so a short hop between stations may not have passengers yet.",
+        "confirm": "Advance time and check the line's capacity and headway in the public transport management screen. It takes several months for the depot to obtain vehicles. Once the line has capacity, it is open. Residents choose their routes including walking, so a short hop between stations may not have passengers yet.",
+        "town": "Advance time and check the line's capacity and headway in the public transport management screen. It takes several months for the depot to obtain vehicles. Once the line has capacity, it is open. Residents choose their routes including walking, so a short hop between stations may not have passengers yet.",
+        "new": "Advance time and check the line's capacity and headway in the public transport management screen. It takes several months for the depot to obtain vehicles. Once the line has capacity, it is open. Residents choose their routes including walking, so a short hop between stations may not have passengers yet.",
+        "east": "Advance time and check the line's capacity and headway in the public transport management screen. It takes several months for the depot to obtain vehicles. Once the line has capacity, it is open. Residents choose their routes including walking, so a short hop between stations may not have passengers yet."
       },
       "step12": {
         "title": "Review railway construction",
-        "description": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Shaping a line while watching curve radius and grade works the same way for any railway you build later.",
-        "open": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Shaping a line while watching curve radius and grade works the same way for any railway you build later.",
-        "variant": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Shaping a line while watching curve radius and grade works the same way for any railway you build later.",
-        "start": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Shaping a line while watching curve radius and grade works the same way for any railway you build later.",
-        "end": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Shaping a line while watching curve radius and grade works the same way for any railway you build later.",
-        "confirm": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Shaping a line while watching curve radius and grade works the same way for any railway you build later.",
-        "town": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Shaping a line while watching curve radius and grade works the same way for any railway you build later.",
-        "new": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Shaping a line while watching curve radius and grade works the same way for any railway you build later.",
-        "east": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built platforms, stations, tracks, a depot, its curved branch, power connection and a service. You handled private acquisition and public-facility demolition, and avoided acquisition over the road. Shaping a line while watching curve radius and grade works the same way for any railway you build later."
+        "description": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built the platforms, station buildings, main line, depot and branch line, power supply and line settings. You went through buying private land and demolishing a public facility, and avoided acquisition on the section over the road. Shaping the alignment while watching curve radius and grade works for any other line you build, too.",
+        "open": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built the platforms, station buildings, main line, depot and branch line, power supply and line settings. You went through buying private land and demolishing a public facility, and avoided acquisition on the section over the road. Shaping the alignment while watching curve radius and grade works for any other line you build, too.",
+        "variant": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built the platforms, station buildings, main line, depot and branch line, power supply and line settings. You went through buying private land and demolishing a public facility, and avoided acquisition on the section over the road. Shaping the alignment while watching curve radius and grade works for any other line you build, too.",
+        "start": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built the platforms, station buildings, main line, depot and branch line, power supply and line settings. You went through buying private land and demolishing a public facility, and avoided acquisition on the section over the road. Shaping the alignment while watching curve radius and grade works for any other line you build, too.",
+        "end": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built the platforms, station buildings, main line, depot and branch line, power supply and line settings. You went through buying private land and demolishing a public facility, and avoided acquisition on the section over the road. Shaping the alignment while watching curve radius and grade works for any other line you build, too.",
+        "confirm": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built the platforms, station buildings, main line, depot and branch line, power supply and line settings. You went through buying private land and demolishing a public facility, and avoided acquisition on the section over the road. Shaping the alignment while watching curve radius and grade works for any other line you build, too.",
+        "town": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built the platforms, station buildings, main line, depot and branch line, power supply and line settings. You went through buying private land and demolishing a public facility, and avoided acquisition on the section over the road. Shaping the alignment while watching curve radius and grade works for any other line you build, too.",
+        "new": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built the platforms, station buildings, main line, depot and branch line, power supply and line settings. You went through buying private land and demolishing a public facility, and avoided acquisition on the section over the road. Shaping the alignment while watching curve radius and grade works for any other line you build, too.",
+        "east": "The camera has moved to the west station. Take a look at the trains stopping at the platform. You built the platforms, station buildings, main line, depot and branch line, power supply and line settings. You went through buying private land and demolishing a public facility, and avoided acquisition on the section over the road. Shaping the alignment while watching curve radius and grade works for any other line you build, too."
       }
     },
     "complete": {
       "title": "Tutorial Complete",
-      "description": "Congratulations! You have completed the tutorial. Press \"Finish\" to close the guide and keep playing this city freely.",
+      "description": "Congratulations! You have completed the tutorial. Press “Finish” to close the guide and keep playing this city freely.",
       "button": "Finish"
     },
     "nextButton": "Next",
@@ -330,7 +330,7 @@
       "placeStart": "Left-click inside the cyan circle to place the start of the road.",
       "placeEnd": "Left-click inside the yellow circle to place the end of the road.",
       "finalizeRoad": "Right-click in the 3D view to finish the road shape.",
-      "confirmRoad": "Confirm in the construction panel to save the road, then press \"Next\".",
+      "confirmRoad": "Press “Confirm” in the construction panel to save the road, then press “Next”.",
       "failed": "Setup or communication failed. Retry; if the problem persists, exit and start the tutorial in a new city.",
       "retry": "Retry",
       "placementRequired": "Use the variant and positions shown by the guide.",
@@ -341,40 +341,40 @@
       "title": "Start international trade",
       "description": "A local factory wants to reach overseas customers. Ship the factory’s food out through the port and bring in the goods the town needs by freight train from across the border.",
       "step1": {
-        "description": "An export terminal is needed to ship the food produced on this island overseas. Build a \"Container Terminal\" on the coastal parcel with the yellow marker. Since this is a tutorial, the construction period is skipped.",
+        "description": "An export terminal is needed to ship the food produced on this island overseas. Build a “Container Terminal” on the coastal parcel with the yellow marker. Since this is a tutorial, the construction period is skipped.",
         "title": "Build a container port"
       },
       "step2": {
-        "description": "It takes a few months for the factory's production and transport to get going, so advance time and look at the port's export results. Close the Container Terminal's details once and reopen them, and you can see its import and export results in the Cargo tab.",
+        "description": "It takes a few months for the factory's production and transport to get going, so advance time and look at the port's export results. Close the “Container Terminal” details and reopen them to see its import and export results under “Cargo”.",
         "title": "Confirm food exports"
       },
       "step3": {
-        "description": "You now have a place to import and export by ship. Next, let's build a place to import and export goods by rail. Build an \"International Freight Depot\" on the parcel with the yellow marker along the road. At the eastern border, there is a railway leading into the neighboring country and a border freight station.",
+        "description": "You now have a place to import and export by ship. Next, let's build a place to import and export goods by rail. Build an “International Freight Depot” on the parcel with the yellow marker along the road. At the eastern border, there is a railway leading into the neighboring country and a border freight station.",
         "title": "Build an international freight station"
       },
       "step4": {
-        "open": "Open \"Roads, Rail & Infrastructure\" on the icon panel and choose \"Container Freight Platform\" under \"Railways\".",
-        "place": "Lay a platform north of the international freight station, parallel to it. Left-click inside the cyan circle (west) to place the start and inside the yellow circle (east) to place the end, then right-click in the 3D view to finish the shape. Switch \"Platform Side\" to \"Inside\" and check that the platform is on the station building's side (the south side) before confirming. When you're done, press \"Next\".",
+        "open": "Open “Roads, Rail & Infrastructure” on the icon panel and choose “Container Freight Platform” under “Railways”.",
+        "place": "Lay a platform north of the international freight station, parallel to it. Left-click inside the cyan circle (west) to place the start and inside the yellow circle (east) to place the end, then right-click in the 3D view to finish the shape. Switch “Platform Side” to “Inside” and check that the platform is on the station building's side (the south side) before confirming. When you're done, press “Next”.",
         "title": "Build a platform beside the station"
       },
       "step5": {
-        "description": "Press \"Back\" to return to the list, choose \"Railway Track\", and lay track from the east end of the platform to the west end of the track coming in from the border freight station outside the city.",
+        "description": "Press “Back” to return to the list, choose “Railway Track”, and lay track from the east end of the platform to the west end of the track coming in from the border freight station outside the city.",
         "title": "Lay track to the border"
       },
       "step6": {
         "title": "Build a Depot",
-        "description": "Build a \"Rail Depot & Yard\" on the parcel with the yellow marker along the track. Press \"Next\" and, since this is a tutorial, the construction period is skipped and the depot is completed."
+        "description": "Build a “Rail Depot & Yard” on the parcel with the yellow marker along the track. Press “Next” and, since this is a tutorial, the construction period is skipped and the depot is completed."
       },
       "step7": {
         "title": "Connect the Depot to the Main Line",
-        "description": "Lay a siding from the connection terminal at the east end of the depot to the main line. Join the main line at a shallow angle heading east rather than at a right angle. When you're done, press \"Next\"."
+        "description": "Lay a siding from the connection terminal at the east end of the depot to the main line. Join the main line at a shallow angle heading east rather than at a right angle. When you're done, press “Next”."
       },
       "step8": {
-        "description": "Open \"Roads, Rail & Infrastructure\" on the icon panel and use \"Power Transmission Line\" under \"Electricity\" to connect the connection terminal of the solar power plant east of town to the depot's connection terminal.",
+        "description": "Open “Roads, Rail & Infrastructure” on the icon panel and use “Power Transmission Line” under “Electricity” to connect the connection terminal of the solar power plant east of town to the depot's connection terminal.",
         "title": "Supply power to the depot"
       },
       "step9": {
-        "description": "In \"Public Transport\", press \"+ New line\" and choose \"International Freight Line\" as the line type. Place stops on the platforms of the international freight station and the border freight station, click the first stop to close the loop, and open the line. Trains cannot pass each other on single track, so set the target headway to 45 minutes so that one train can make the round trip.",
+        "description": "In “Public Transport”, press “+ New line” and choose “International Freight Line” as the line type. Place stops on the platforms of the international freight station and the border freight station, click the first stop to close the loop, and open the line. Trains cannot pass each other on single track, so set the target headway to 45 minutes so that one train can make the round trip.",
         "title": "Open the international freight line"
       },
       "step10": {
@@ -386,50 +386,50 @@
       "title": "Mine resources",
       "description": "Valuable resources lie beneath the island, but there's no way to haul them out. Open a mine in the mountains and run a freight line to the port so the island can export its ore.",
       "step1": {
-        "description": "Enable natural resources and open the detail panel of the southeastern ore deposit.",
+        "description": "Turn on the natural resources display and open the details panel of the southeastern ore vein.",
         "title": "Inspect the ore vein"
       },
       "step2": {
-        "description": "Build a Metal Mine on the yellow plot over the southeastern ore vein. Since this is a tutorial, construction time is skipped.",
+        "description": "Build a “Metal Mine” on the yellow parcel over the southeastern ore vein. Since this is a tutorial, construction time is skipped.",
         "title": "Build a mine"
       },
       "step3": {
-        "description": "Build an Ore loading station on the large existing plot southeast of the mine. An ore loading station lets you load the ore extracted at the mine onto trains.",
-        "title": "Build a loading station next to the mine"
+        "description": "Build an “Ore Loading Railhead” on the large existing parcel southeast of the mine. At an ore loading railhead, ore extracted at the mine is loaded onto trains.",
+        "title": "Build a loading railhead next to the mine"
       },
       "step4": {
-        "description": "Build an Ore unloading station on the large existing plot south of the harbor. An ore unloading station lets you carry out the ore brought in by train.",
-        "title": "Build an unloading station near the port"
+        "description": "Build an “Ore Unloading Railhead” on the large existing parcel south of the harbor. At an ore unloading railhead, ore brought in by train is unloaded and carried away.",
+        "title": "Build an unloading railhead near the port"
       },
       "step5": {
-        "description": "Build a Bulk port on the yellow coastal plot.",
-        "title": "Build a bulk port"
+        "description": "Build a “Bulk Freight Port” on the yellow coastal parcel.",
+        "title": "Build a bulk freight port"
       },
       "step6": {
-        "open": "Choose Ore freight platform and connect each pair of markers southwest of the loading station and south of the unloading station. Face the platforms toward their facilities.",
-        "loading": "Choose Ore freight platform and connect each pair of markers southwest of the loading station and south of the unloading station. Face the platforms toward their facilities.",
-        "unloading": "Choose Ore freight platform and connect each pair of markers southwest of the loading station and south of the unloading station. Face the platforms toward their facilities.",
+        "open": "Choose “Ore Freight Platform” under “Railways” and connect each pair of markers southwest of the loading railhead and south of the unloading railhead. Face each platform toward its facility.",
+        "loading": "Choose “Ore Freight Platform” under “Railways” and connect each pair of markers southwest of the loading railhead and south of the unloading railhead. Face each platform toward its facility.",
+        "unloading": "Choose “Ore Freight Platform” under “Railways” and connect each pair of markers southwest of the loading railhead and south of the unloading railhead. Face each platform toward its facility.",
         "title": "Build platforms beside the stations"
       },
       "step7": {
-        "town": "Lay freight track from the eastern harbor-platform end, passing south of the road’s midpoint, to the northwestern mountain-platform end. The track is not connected yet, so lay it yourself. Use curves to align the direction of travel, set Terrain Follow to \"No Follow\" for the climb, and adjust grade and radius until the red violations disappear. Add intermediate points so each span is 500m or less.",
-        "climb": "Lay freight track from the eastern harbor-platform end, passing south of the road’s midpoint, to the northwestern mountain-platform end. The track is not connected yet, so lay it yourself. Use curves to align the direction of travel, set Terrain Follow to \"No Follow\" for the climb, and adjust grade and radius until the red violations disappear. Add intermediate points so each span is 500m or less.",
+        "town": "Lay freight track from the east end of the harbor-side platform, passing south of the road's midpoint, to the northwest end of the mountain-side platform. The track isn't connected yet, so lay it yourself. Use curves to line up the direction of travel, set “Terrain Follow” to “No Follow” for the climb, and adjust the shape until there are no red grade or curvature violations. Add intermediate points so that each section is 500 m or less.",
+        "climb": "Lay freight track from the east end of the harbor-side platform, passing south of the road's midpoint, to the northwest end of the mountain-side platform. The track isn't connected yet, so lay it yourself. Use curves to line up the direction of travel, set “Terrain Follow” to “No Follow” for the climb, and adjust the shape until there are no red grade or curvature violations. Add intermediate points so that each section is 500 m or less.",
         "title": "Connect the two stations by rail"
       },
       "step8": {
         "title": "Build a Depot",
-        "description": "Build a Rail depot on the existing plot southwest of the harbor. Orient it so that a track can be led from the connection terminal at its eastern end to the harbor-side platform."
+        "description": "Build a “Rail Depot & Yard” on the existing parcel southwest of the harbor. Orient it so that a siding can run from the connection terminal at its east end to the harbor-side platform."
       },
       "step9": {
         "title": "Connect the Depot to the Main Line",
-        "description": "Connect the depot’s eastern terminal to the western harbor-platform end with a smooth shallow-angle branch."
+        "description": "Lay a siding from the ground-level terminal at the east end of the depot to the west end of the harbor-side platform. Join it smoothly at a shallow angle."
       },
       "step10": {
-        "description": "Connect the existing solar plant terminal to the depot’s eastern shared terminal with a power line.",
+        "description": "Lay a power line from the terminal of the existing solar power plant to the shared terminal at the east end of the depot.",
         "title": "Supply power to the depot"
       },
       "step11": {
-        "description": "Create an Ore transport line, place stops on both ore freight platforms, and click the first stop to close the return loop. Trains cannot pass each other on single track, so set the target headway to 45 minutes so that one train can make the round trip, then confirm.",
+        "description": "In “Public Transport” → “New line”, choose “Ore Freight Line” and place stops on the mountain-side and harbor-side ore freight platforms, then click the first stop to close the loop. Trains cannot pass each other on single track, so set the target headway to 45 minutes so that one train can make the round trip, then confirm.",
         "title": "Open the ore freight line"
       },
       "step12": {
@@ -437,31 +437,31 @@
         "title": "Advance time"
       },
       "step13": {
-        "description": "Advance time and check the ore receipts and exports in the coastal Bulk port’s details. Mining, vehicle procurement and transport take several months.",
+        "description": "Advance time and check the ore receipts and exports in the details of the coastal “Bulk Freight Port”. Vehicle procurement, mining and transport take several months.",
         "title": "Confirm ore exports"
       }
     },
     "tourism": {
       "title": "Develop tourism",
-      "description": "The island needs a harbor, accommodation, and a bus route to welcome visitors to its ruins. Build a hotel near the ruins and run a bus from the passenger terminal. Once visitors arrive, check how many ride the bus and how much the restaurant by the ruins sells.",
+      "description": "The island has no harbor or accommodation to welcome visitors to its ruins, and no bus route for them either. Build a hotel near the ruins and run a bus from the cruise ship terminal. Once visitors arrive, check how many ride the bus and how much the restaurant by the ruins sells.",
       "step1": {
-        "description": "Build a Tourist Hotel on the lot marked in yellow west of the ancient ruins. Since this is a tutorial, construction time is skipped.",
+        "description": "Build a “Resort Hotel” on the parcel with the yellow marker west of the ancient ruins. Since this is a tutorial, construction time is skipped.",
         "title": "Build a hotel beside the ruins"
       },
       "step2": {
-        "description": "A harbor is needed to receive tourists. Build a Passenger Terminal on the marked harbor lot.",
-        "title": "Build a passenger terminal"
+        "description": "A harbor is needed to receive tourists. Build a “Cruise Ship Terminal” on the marked harbor parcel.",
+        "title": "Build a cruise ship terminal"
       },
       "step3": {
-        "description": "Tourists do not have private cars, so public transport needs to be provided. Open Public Transport → New line and choose Bus Route. Place stops on the roads at the yellow markers in this order: harbor → housing → ruins → housing, then click the harbor stop to close the loop. Set the fare to 0 and the target headway to 1 minute, then confirm.",
-        "title": "Create a bus route from the harbor to the ruins"
+        "description": "Tourists don't have their own cars, so public transport is needed. Open “Public Transport” → “New line” and choose “Bus Line”. Place stops on the roads at the yellow markers in this order: harbor → housing → ruins → housing, then click the harbor stop to close the loop. Set the fare to 0 and the target headway to 1 minute, then confirm.",
+        "title": "Create a bus line from the harbor to the ruins"
       },
       "step4": {
         "description": "Advance time to welcome tourists. Facilities and bus vehicle procurement take a few months to get going.",
         "title": "Advance time"
       },
       "step5": {
-        "description": "Check the sales of the restaurant by the ruins and the passengers on the bus route you created. Complete this step when tourists have arrived, restaurant sales exceed their starting level, and the bus has passengers. Advance time further if needed.",
+        "description": "Check the sales of the restaurant by the ruins and the passengers on the bus line you created. This step is complete once tourists have arrived, the restaurant's sales are higher than at the start, and the bus has passengers. Advance time further if needed.",
         "title": "Check restaurant sales and bus passengers"
       }
     },
@@ -470,7 +470,7 @@
       "scenario4": "We want to connect the residential area and workplaces by railway, but private buildings and a public hospital obstruct the route. Buy the land and clear the hospital to make room for the tracks. Carry the line over the road on a viaduct, checking the curves and gradients. Once the stations and depot are ready, connect the power and start running trains.",
       "trade": "A local food factory has asked for help selling its products overseas. The town also wants a way to bring in goods it needs from abroad. Ship the factory’s food out through the port and bring in the goods the town needs by freight train from across the border.",
       "mining": "Valuable resources lie beneath this island, but there is no way to haul them from the mountain to the port. Without transport, the island can't turn that wealth into an industry. Open a mine in the mountains and run a freight line to the port so the island can export its ore.",
-      "tourism": "The islanders want to share their ancient inland ruins with more visitors. But they lack a passenger harbor, accommodation, and a bus route from the harbor to town. Build a hotel near the ruins and run a bus from the passenger terminal. Once visitors arrive, check how many ride the bus and how much the restaurant by the ruins sells.",
+      "tourism": "The islanders want more people to see their ancient inland ruins. But there is no harbor or accommodation for visitors, and no bus route from the harbor to town yet. Build a hotel near the ruins and run a bus from the cruise ship terminal. Once visitors arrive, check how many ride the bus and how much the restaurant by the ruins sells.",
       "heading": "A Request for the Mayor",
       "windowTitle": "Tutorial",
       "marine": "This bayside town has no port and no oil facilities yet. Reclaim land for a tanker pier and pipe crude oil to it from the offshore field for export. Span the mouth of the bay with a suspension bridge, then link the town to the island by ferry."
@@ -529,7 +529,7 @@
       },
       "step13": {
         "title": "Open the ferry line",
-        "description": "Finally, create the ferry line that runs on the lane. Create a Ferry Line, place stops on the island's pier and the town's pier, click the first stop to close the loop, and confirm. Once the line exists, this tutorial is complete. To actually run ships, you will also need a Maintenance Dock that leases them."
+        "description": "Finally, create the ferry line that runs on the lane. In “Public Transport” → “New line”, choose “Ferry Line”, place stops on the island's pier and the town's pier, click the first stop to close the loop, and confirm. Once the line exists, this tutorial is complete. To actually run ships, you will also need a “Maintenance Dock” that leases them."
       }
     }
   },

@@ -39,7 +39,7 @@
         "road": "Strg+Ziehen auf einem Stadtbezirk starten und eine Straßenseite übermalen; sie kommt samt angrenzenden Grundstücken hinzu. Gilt beim Loslassen. Ziehen verschiebt die Karte, Mausrad zoomt."
       }
     },
-    "zoneDetail": "Bevölkerung und Grundstücksangebot prüfen; Name, Farbe und Bauvorschriften ändern. Die Grenzen des Stadtbezirks ändert man unter „Stadtbezirke bearbeiten“.",
+    "zoneDetail": "Bevölkerung sowie Angebot und Nachfrage an Grundstücken prüfen; Name, Farbe und Bauvorschriften ändern. Die Grenzen des Stadtbezirks ändert man unter „Stadtbezirke bearbeiten“.",
     "cityDevelopmentArea": "Bereich per Strg+Ziehen übermalen, Straßen- und Grundstücksplan mit „Vorschau“ prüfen, dann bestätigen. Ziehen verschiebt die Karte, Mausrad zoomt.",
     "cityDevelopmentAutoGrowth": "Wachstumsbereich per Strg+Ziehen übermalen, vom Straßennetz ausgehende Hauptstraßen und Blöcke mit „Vorschau“ prüfen, dann bestätigen. Ziehen verschiebt die Karte, Mausrad zoomt.",
     "cityMap": "Karte der ganzen Stadt. Ziehen verschiebt die Karte, Mausrad zoomt. Ebenen und Heatmaps umschalten; links Orte suchen, Routen finden und Pins setzen.",

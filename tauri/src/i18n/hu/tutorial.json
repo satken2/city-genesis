@@ -13,11 +13,11 @@
       },
       "step2": {
         "title": "A kamera mozgatása",
-        "description": "A kamerát így mozgathatod: bal gombos húzással mozgatod a nézetet, jobb gombos húzással forgatod, W/A/S/D (vagy a nyílbillentyűk) – mozgatás, Q/E – forgatás, R/F – magasság, egérgörgő – nagyítás. Próbáld ki nyugodtan, aztán nyomd meg a „Tovább” gombot."
+        "description": "A kamerát így mozgathatod: bal gombos húzással mozgatod a nézetet, jobb gombos húzással forgatod, W/A/S/D (vagy a nyílbillentyűk) – mozgatás, Q/E – forgatás, R/F – magasság, egérgörgő – nagyítás. Próbáld ki, aztán nyomd meg a „$t(tutorial.nextButton)” gombot."
       },
       "step3": {
         "title": "Repülő mód és filmes mód",
-        "description": "A kamerának két különleges módja van. A „repülő mód” a Shift+F billentyűkkel indul: W/A/S/D-vel haladsz a nézés irányába, az egérrel nézelődsz, R/F-fel emelkedsz és süllyedsz. Az Esc billentyűvel léphetsz ki. A „filmes mód” a képernyő bal felső sarkában lévő gombbal indul, és körbejárhatod vele a várost. Az egérrel nézelődhetsz, a Shift vált a keringés és a haladás között, a Szóköz megállítja, a Backspace visszafelé játssza le a mozgást, az Esc kilép. Mindkét módban elrejtőznek a képernyő panelek, és az Esc megnyomásakor visszatérnek. Ha kipróbáltad, lépj ki mindkét módból, és nyomd meg a „Tovább” gombot."
+        "description": "A „repülő mód” a Shift+F billentyűkkel indul. W/A/S/D-vel a nézés irányában haladsz, az egérrel nézelődsz, R/F-fel emelkedsz és süllyedsz. Az Esc billentyűvel léphetsz ki. A „filmes mód” a képernyő bal felső sarkában lévő gombbal indul. A kamera körbejárja a várost, az egérrel pedig nézelődhetsz. A Shift vált a keringés és a haladás között, a Szóköz megállítja, a Backspace visszafelé játssza le a mozgást. Mindkét módban elrejtőznek a képernyő panelei. Ha kipróbáltad, az Esc billentyűvel térj vissza a normál nézetbe, és nyomd meg a „$t(tutorial.nextButton)” gombot."
       },
       "step4": {
         "title": "A város határa",
@@ -31,7 +31,7 @@
       },
       "step6": {
         "title": "Az út meghosszabbítása",
-        "description": "Most építsünk egy lakóterületet, ahol új lakókat fogadhatunk! A lakások és a munkahelyek semmit sem érnek, ha nem köti össze őket út: az emberek nem tudnak közlekedni, és az áruk sem érkeznek meg. Először hosszabbítsuk meg nyugat felé a település kelet–nyugati utcáját, hogy legyen út az új lakóterülethez. Nyomd meg az ikonpanelen az „Utak, vasút, infrastruktúra” gombot az építési panel megnyitásához.",
+        "description": "Most létrehozunk egy lakóterületet, ahol új lakókat fogadhatunk. Ha a lakásokat és a munkahelyeket nem köti össze út, az emberek nem tudnak közlekedni, és az áruk sem érkeznek meg. Először hosszabbítsuk meg nyugat felé a település kelet–nyugati utcáját, hogy legyen út az új lakóterülethez. Nyomd meg az ikonpanelen az „Utak, vasút, infrastruktúra” gombot az építési panel megnyitásához.",
         "confirm": "Az út menti földterület az út elkészülésekor telkekre oszlik. Az építési panel „Elkészüléskor létrehozott út menti telkek” beállításánál az út bal és jobb oldalára külön megadhatod a telkek méretét. Aszerint dönts, milyen épületeket vársz: lakásokhoz a kisebb, gyárakhoz és farmokhoz a nagyobb telkek valók. Ez az út lakóterülethez vezet, ezért hagyd így. A mentéshez nyomd meg az építési panel „Jóváhagyás” gombját, majd a „Tovább” gombot."
       },
       "step7": {
@@ -70,12 +70,12 @@
       },
       "step15": {
         "title": "Lakások építése",
-        "description": "Végre lakásokról gondoskodunk. Lakóházat általában a magánszektor épít automatikusan, ha vannak, akik ide szeretnének költözni, de ha a város önkormányzati lakásokat épít, azonnal enyhítheti a lakáshiányt. Építsünk most egy önkormányzati társasházat! Nyomd meg az ikonpanelen az „Építés” gombot.",
+        "description": "Végre lakásokról gondoskodunk. Lakóházat általában a magánszektor épít automatikusan, ha vannak, akik ide szeretnének költözni, de ha a város önkormányzati lakásokat épít, azonnal enyhítheti a lakáshiányt. Építsünk most egy önkormányzati társasházat. Nyomd meg az ikonpanelen az „Építés” gombot.",
         "select": "A „Lakóépületek” kategóriában válaszd a „Társasház” épületet, kattints az új kerület egyik tetszőleges telkére építési helyként, és nyomd meg az „Építés jóváhagyása” gombot."
       },
       "step16": {
         "title": "A lakások befejezése",
-        "description": "Az épületekbe – akárcsak az utakra – nem lehet beköltözni pusztán attól, hogy megtervezted őket. Egy társasház több mint fél év alatt készül el. Az „Indítás” gombbal léptesd az időt, és várd meg, amíg elkészül."
+        "description": "Az utakhoz hasonlóan az épületek sem használhatók, amíg csak tervként léteznek: még nem lehet beköltözni. Egy társasház több mint fél év alatt készül el. Az „Indítás” gombbal léptesd az időt, és várd meg, amíg elkészül."
       },
       "step17": {
         "title": "Van-e áram?",
@@ -86,12 +86,12 @@
         "description": "Az áram eljuttatásához először olyan erőmű kell, amely megtermeli. Építs „Naperőmű” létesítményt a sárga jelölővel ellátott telekre. Az építés rendes esetben időbe telik, de mivel ez oktatóanyag, az építési időt átugorjuk."
       },
       "step19": {
-        "title": "Transzformátorállomás építése",
+        "title": "Alállomás építése",
         "description": "Az erőmű által termelt nagyfeszültségű áramot a háztartások nem tudják közvetlenül használni. Az alállomás alakítja át háztartási árammá, és osztja el az úttal összekötött környező épületek között. Építs „Alállomás” létesítményt a társasház közelében lévő, sárga jelölővel ellátott telekre."
       },
       "step20": {
         "title": "Bekötés távvezetékkel",
-        "description": "Ha az erőmű és az alállomás távol is van egymástól, az áram eljuthat egyiktől a másikig, ha van út számára. Nyisd meg az ikonpanelen az „Utak, vasút, infrastruktúra” menüt, válaszd az „Áram” csoportban a „Távvezeték” elemet, és húzz vezetéket a naperőmű csatlakozási pontjától az alállomás csatlakozási pontjáig. Ha egyenesen kötöd össze a csatlakozási pontokat, egyetlen vezetékkel megoldható."
+        "description": "Az erőmű és az alállomás akkor is összeköthető, ha távol vannak egymástól: csak egy vezeték kell, amelyen az áram eljut. Nyisd meg az ikonpanelen az „Utak, vasút, infrastruktúra” menüt, válaszd az „Áram” csoportban a „Távvezeték” elemet, és húzz vezetéket a naperőmű csatlakozási pontjától az alállomás csatlakozási pontjáig. Ha egyenesen kötöd össze a csatlakozási pontokat, egyetlen vezetékkel megoldható."
       },
       "step21": {
         "title": "Az áramellátás ellenőrzése",
@@ -144,18 +144,18 @@
       "services": "A villám, a vízcsepp és a hajó mérője azt mutatja, mennyi tartalék maradt az áram-, víz- és kereskedelmi kapacitásban. Minél közelebb vannak a telihez, annál kisebb a mozgástér.",
       "date": "A dátum a játékbeli napot mutatja. A tőle jobbra lévő időjárás ikonra kattintva megváltoztathatod az időjárást. Ez csak látványelem, a város fejlődését nem befolyásolja.",
       "climate": "A hőmérséklet, csapadék, napsütés és szél panelje az aktuális kör átlagos időjárását mutatja. A térképtől és a dátumtól függ, kézzel nem állítható.",
-      "climateEffects": "Ezek a viszonyok befolyásolják a mezőgazdaság, a szél- és a napenergia teljesítményét. Ha visszaesik a termelés, ide is érdemes ránézni.",
+      "climateEffects": "Ezek a viszonyok befolyásolják a mezőgazdaság, a szél- és a napenergia teljesítményét. Ha kevés a termés vagy a megújuló forrásokból termelt áram, ide is érdemes ránézni.",
       "score": "A „Pontszám” összegzi, mennyire elégedettek a lakók a városi élettel. Ha alacsony, nézz utána, mi okoz nekik gondot.",
       "budget": "A „Költségvetés” a következő kör várható kiadásait veti össze az előző kör bevételével. Balra kilengve a kiadás meghaladja a bevételt, jobbra viszont marad plusz pénz.",
-      "budgetShortage": "Ha a mérő balra áll, kevés a pénz. Csökkentsd a közintézmények kihasználtságát vagy állíts le folyamatban lévő építkezéseket, hogy ne fogyjon el a keret.",
+      "budgetShortage": "Ha a mérő balra áll, kevés a pénz. Csökkentsd a közlétesítmények kihasználtságát vagy állíts le folyamatban lévő építkezéseket, hogy ne fogyjon el a keret.",
       "budgetSurplus": "Ha a mérő jobbra áll, van szabad pénzed. A halmozott pénztől nem nő a város, úgyhogy forgasd vissza bátran a fejlesztésbe.",
       "notifications": "A sziréna ikon a figyelmeztetéseket és jelzéseket mutatja. Ha villog vagy sárga szám látható rajta, valamilyen gond akadt a városban.",
       "notificationActions": "Az ikonra kattintva részletesen megvizsgálhatod a felmerült problémákat és azok okát.",
-      "grading": "Most nézzük végig a bal oldali gombokat fentről lefelé. Ezzel egyengetheted el a meredek lejtőket építkezéshez, vagy tölthetsz fel tengerpartot új földterületért.",
+      "grading": "Most nézzük végig a bal oldali gombokat fentről lefelé. Ezzel elegyengetheted a nehezen beépíthető lejtőket, vagy a tenger feltöltésével új földterületet nyerhetsz.",
       "road": "Ezzel a gombbal építhetsz utakat, vasúti síneket, távvezetékeket és vízvezetékeket.",
-      "land": "Épületek előtt „Telkek” kellenek. Út építésekor automatikusan létrejönnek megfelelő méretű telkek, de innen bárhol és bármilyen alakban kijelölhetsz sajátokat is.",
+      "land": "Ebben a játékban az épületekhez előbb telkeket kell létrehozni. Út építésekor automatikusan létrejönnek megfelelő méretű telkek, de innen bárhol és bármilyen alakban kijelölhetsz sajátokat is.",
       "district": "A kerületek a város külön kezelhető egységei: kerületenként állíthatsz be építési szabályokat, és megnézheted a gazdasági statisztikákat. Automatikusan is létrejönnek, de itt tetszőleges alakra formálhatod őket.",
-      "construction": "Itt a város tervezhet épületeket. Nemcsak közintézményeket, hanem mindenféle épületet felépíthetsz innen.",
+      "construction": "Itt a város tervezhet épületeket. Nemcsak közlétesítményeket, hanem mindenféle épületet felépíthetsz innen.",
       "constructionPublic": "Lakások, irodák és üzletek magánépületként maguktól is megjelennek. Ha a város építi őket, önkormányzati lakás, iroda vagy üzlet lesz belőlük.",
       "transport": "A „Tömegközlekedés” gombbal busz-, vasút- és egysínű járatokat hozhatsz létre. Előtte meg kell építeni az alapjukat adó utakat vagy síneket.",
       "propPlacement": "A „Díszelemek” a városkép szépítésére valók. Bármikor ingyen elhelyezhetők és törölhetők, de pusztán díszek, a város fejlődésére nincsenek hatással.",
@@ -303,15 +303,15 @@
       },
       "step12": {
         "title": "A vasútépítés áttekintése",
-        "description": "A kamera a nyugati állomásra ugrott. Nézd meg a peronnál álló vonatokat! Elkészültek a peronok, az állomásépületek, a fővonal, a járműtelep a bekötő vágánnyal, az áramellátás és a vonal beállításai. Megismerted a magántelkek megvásárlását és a közlétesítmények lebontását, az út fölötti szakaszon pedig elkerülted a telekvásárlást. Az ívsugár és az emelkedő ellenőrzésével történő vonalvezetést más vasútépítéseknél is hasznosíthatod.",
-        "open": "A kamera a nyugati állomásra ugrott. Nézd meg a peronnál álló vonatokat! Elkészültek a peronok, az állomásépületek, a fővonal, a járműtelep a bekötő vágánnyal, az áramellátás és a vonal beállításai. Megismerted a magántelkek megvásárlását és a közlétesítmények lebontását, az út fölötti szakaszon pedig elkerülted a telekvásárlást. Az ívsugár és az emelkedő ellenőrzésével történő vonalvezetést más vasútépítéseknél is hasznosíthatod.",
-        "variant": "A kamera a nyugati állomásra ugrott. Nézd meg a peronnál álló vonatokat! Elkészültek a peronok, az állomásépületek, a fővonal, a járműtelep a bekötő vágánnyal, az áramellátás és a vonal beállításai. Megismerted a magántelkek megvásárlását és a közlétesítmények lebontását, az út fölötti szakaszon pedig elkerülted a telekvásárlást. Az ívsugár és az emelkedő ellenőrzésével történő vonalvezetést más vasútépítéseknél is hasznosíthatod.",
-        "start": "A kamera a nyugati állomásra ugrott. Nézd meg a peronnál álló vonatokat! Elkészültek a peronok, az állomásépületek, a fővonal, a járműtelep a bekötő vágánnyal, az áramellátás és a vonal beállításai. Megismerted a magántelkek megvásárlását és a közlétesítmények lebontását, az út fölötti szakaszon pedig elkerülted a telekvásárlást. Az ívsugár és az emelkedő ellenőrzésével történő vonalvezetést más vasútépítéseknél is hasznosíthatod.",
-        "end": "A kamera a nyugati állomásra ugrott. Nézd meg a peronnál álló vonatokat! Elkészültek a peronok, az állomásépületek, a fővonal, a járműtelep a bekötő vágánnyal, az áramellátás és a vonal beállításai. Megismerted a magántelkek megvásárlását és a közlétesítmények lebontását, az út fölötti szakaszon pedig elkerülted a telekvásárlást. Az ívsugár és az emelkedő ellenőrzésével történő vonalvezetést más vasútépítéseknél is hasznosíthatod.",
-        "confirm": "A kamera a nyugati állomásra ugrott. Nézd meg a peronnál álló vonatokat! Elkészültek a peronok, az állomásépületek, a fővonal, a járműtelep a bekötő vágánnyal, az áramellátás és a vonal beállításai. Megismerted a magántelkek megvásárlását és a közlétesítmények lebontását, az út fölötti szakaszon pedig elkerülted a telekvásárlást. Az ívsugár és az emelkedő ellenőrzésével történő vonalvezetést más vasútépítéseknél is hasznosíthatod.",
-        "town": "A kamera a nyugati állomásra ugrott. Nézd meg a peronnál álló vonatokat! Elkészültek a peronok, az állomásépületek, a fővonal, a járműtelep a bekötő vágánnyal, az áramellátás és a vonal beállításai. Megismerted a magántelkek megvásárlását és a közlétesítmények lebontását, az út fölötti szakaszon pedig elkerülted a telekvásárlást. Az ívsugár és az emelkedő ellenőrzésével történő vonalvezetést más vasútépítéseknél is hasznosíthatod.",
-        "new": "A kamera a nyugati állomásra ugrott. Nézd meg a peronnál álló vonatokat! Elkészültek a peronok, az állomásépületek, a fővonal, a járműtelep a bekötő vágánnyal, az áramellátás és a vonal beállításai. Megismerted a magántelkek megvásárlását és a közlétesítmények lebontását, az út fölötti szakaszon pedig elkerülted a telekvásárlást. Az ívsugár és az emelkedő ellenőrzésével történő vonalvezetést más vasútépítéseknél is hasznosíthatod.",
-        "east": "A kamera a nyugati állomásra ugrott. Nézd meg a peronnál álló vonatokat! Elkészültek a peronok, az állomásépületek, a fővonal, a járműtelep a bekötő vágánnyal, az áramellátás és a vonal beállításai. Megismerted a magántelkek megvásárlását és a közlétesítmények lebontását, az út fölötti szakaszon pedig elkerülted a telekvásárlást. Az ívsugár és az emelkedő ellenőrzésével történő vonalvezetést más vasútépítéseknél is hasznosíthatod."
+        "description": "A kamera a nyugati állomásra ugrott. Nézd meg a peronnál álló vonatokat. Elkészültek a peronok, az állomásépületek, a fővonal, a járműtelep a bekötő vágánnyal, az áramellátás és a vonal beállításai. Megismerted a magántelkek megvásárlását és a közlétesítmények lebontását, az út fölötti szakaszon pedig elkerülted a telekvásárlást. Az ívsugár és az emelkedő ellenőrzésével történő vonalvezetést más vasútépítéseknél is hasznosíthatod.",
+        "open": "A kamera a nyugati állomásra ugrott. Nézd meg a peronnál álló vonatokat. Elkészültek a peronok, az állomásépületek, a fővonal, a járműtelep a bekötő vágánnyal, az áramellátás és a vonal beállításai. Megismerted a magántelkek megvásárlását és a közlétesítmények lebontását, az út fölötti szakaszon pedig elkerülted a telekvásárlást. Az ívsugár és az emelkedő ellenőrzésével történő vonalvezetést más vasútépítéseknél is hasznosíthatod.",
+        "variant": "A kamera a nyugati állomásra ugrott. Nézd meg a peronnál álló vonatokat. Elkészültek a peronok, az állomásépületek, a fővonal, a járműtelep a bekötő vágánnyal, az áramellátás és a vonal beállításai. Megismerted a magántelkek megvásárlását és a közlétesítmények lebontását, az út fölötti szakaszon pedig elkerülted a telekvásárlást. Az ívsugár és az emelkedő ellenőrzésével történő vonalvezetést más vasútépítéseknél is hasznosíthatod.",
+        "start": "A kamera a nyugati állomásra ugrott. Nézd meg a peronnál álló vonatokat. Elkészültek a peronok, az állomásépületek, a fővonal, a járműtelep a bekötő vágánnyal, az áramellátás és a vonal beállításai. Megismerted a magántelkek megvásárlását és a közlétesítmények lebontását, az út fölötti szakaszon pedig elkerülted a telekvásárlást. Az ívsugár és az emelkedő ellenőrzésével történő vonalvezetést más vasútépítéseknél is hasznosíthatod.",
+        "end": "A kamera a nyugati állomásra ugrott. Nézd meg a peronnál álló vonatokat. Elkészültek a peronok, az állomásépületek, a fővonal, a járműtelep a bekötő vágánnyal, az áramellátás és a vonal beállításai. Megismerted a magántelkek megvásárlását és a közlétesítmények lebontását, az út fölötti szakaszon pedig elkerülted a telekvásárlást. Az ívsugár és az emelkedő ellenőrzésével történő vonalvezetést más vasútépítéseknél is hasznosíthatod.",
+        "confirm": "A kamera a nyugati állomásra ugrott. Nézd meg a peronnál álló vonatokat. Elkészültek a peronok, az állomásépületek, a fővonal, a járműtelep a bekötő vágánnyal, az áramellátás és a vonal beállításai. Megismerted a magántelkek megvásárlását és a közlétesítmények lebontását, az út fölötti szakaszon pedig elkerülted a telekvásárlást. Az ívsugár és az emelkedő ellenőrzésével történő vonalvezetést más vasútépítéseknél is hasznosíthatod.",
+        "town": "A kamera a nyugati állomásra ugrott. Nézd meg a peronnál álló vonatokat. Elkészültek a peronok, az állomásépületek, a fővonal, a járműtelep a bekötő vágánnyal, az áramellátás és a vonal beállításai. Megismerted a magántelkek megvásárlását és a közlétesítmények lebontását, az út fölötti szakaszon pedig elkerülted a telekvásárlást. Az ívsugár és az emelkedő ellenőrzésével történő vonalvezetést más vasútépítéseknél is hasznosíthatod.",
+        "new": "A kamera a nyugati állomásra ugrott. Nézd meg a peronnál álló vonatokat. Elkészültek a peronok, az állomásépületek, a fővonal, a járműtelep a bekötő vágánnyal, az áramellátás és a vonal beállításai. Megismerted a magántelkek megvásárlását és a közlétesítmények lebontását, az út fölötti szakaszon pedig elkerülted a telekvásárlást. Az ívsugár és az emelkedő ellenőrzésével történő vonalvezetést más vasútépítéseknél is hasznosíthatod.",
+        "east": "A kamera a nyugati állomásra ugrott. Nézd meg a peronnál álló vonatokat. Elkészültek a peronok, az állomásépületek, a fővonal, a járműtelep a bekötő vágánnyal, az áramellátás és a vonal beállításai. Megismerted a magántelkek megvásárlását és a közlétesítmények lebontását, az út fölötti szakaszon pedig elkerülted a telekvásárlást. Az ívsugár és az emelkedő ellenőrzésével történő vonalvezetést más vasútépítéseknél is hasznosíthatod."
       }
     },
     "complete": {
@@ -349,7 +349,7 @@
         "title": "Az élelmiszer-export ellenőrzése"
       },
       "step3": {
-        "description": "Most már van hol hajóval exportálni és importálni. Következő lépésként építsünk helyet a vasúti exporthoz és importhoz! Építs „Nemzetközi teherpályaudvar” létesítményt az út menti, sárga jelölővel ellátott telekre. A keleti határon a szomszéd országba vezető vágány és egy határ menti teherpályaudvar található.",
+        "description": "Most már van hol hajóval exportálni és importálni. Következő lépésként építsünk helyet a vasúti exporthoz és importhoz. Építs „Nemzetközi teherpályaudvar” létesítményt az út menti, sárga jelölővel ellátott telekre. A keleti határon a szomszéd országba vezető vágány és egy határ menti teherpályaudvar található.",
         "title": "Nemzetközi teherpályaudvar építése"
       },
       "step4": {
@@ -450,7 +450,7 @@
       },
       "step2": {
         "description": "A turisták fogadásához kikötő kell. Építs „Tengerjáró-terminál” létesítményt a kikötőben jelölt telekre.",
-        "title": "Utasterminál építése"
+        "title": "Tengerjáró-terminál építése"
       },
       "step3": {
         "description": "A turistáknak nincs saját autójuk, ezért ki kell építeni a tömegközlekedést. A „Tömegközlekedés” → „Új vonal” menüben válaszd a „Buszvonal” típust. A sárga jelölővel ellátott utakon helyezz el megállókat ebben a sorrendben: kikötő → lakóházak → romok → lakóházak, végül kattints a kikötői megállóra a kör bezárásához. A viteldíj legyen 0, a tervezett követési idő 1 perc, majd hagyd jóvá.",
@@ -476,11 +476,11 @@
       "marine": "Ennek az öböl partján fekvő városnak még nincs kikötője, és olajipari létesítményei sincsenek. Tölts fel egy partszakaszt a tartályhajók kikötőjének, és vezesd oda csővezetéken a tenger alatti mezőről kitermelt nyersolajat, hogy hajóra kerülhessen. Építs függőhidat az öböl bejárata fölé, a várost és a szigetet pedig kösd össze komppal."
     },
     "marine": {
-      "title": "Hódítsuk meg a tengert!",
+      "title": "Hasznosítsuk a tengert!",
       "description": "Ennek az öböl partján fekvő városnak még nincs kikötője, és olajipari létesítményei sincsenek. Tölts fel egy partszakaszt a tartályhajók kikötőjének, és vezesd oda csővezetéken a tenger alatti mezőről kitermelt nyersolajat, hogy hajóra kerülhessen. Építs függőhidat az öböl bejárata fölé, a várost és a szigetet pedig kösd össze komppal.",
       "step1": {
         "title": "Tervezzünk tengerfeltöltést!",
-        "description": "A kikötőhöz olyan rakpart kell, ahol nagy hajók is kiköthetnek, valamint föld a létesítményeknek. Töltsük fel a tengert az öböl belső részén, hogy legyen hely a kikötőnek! Kattints a földmunka ikonra, bal kattintással jelöld ki sorban a négy sárga jelölőt a terület megrajzolásához, majd jobb kattintással zárd le. Ellenőrizd, hogy a költségbecslés típusa „Feltöltés”, majd hagyd jóvá a munkát."
+        "description": "A kikötőhöz olyan rakpart kell, ahol nagy hajók is kiköthetnek, valamint föld a létesítményeknek. Töltsük fel a tengert az öböl belső részén, hogy legyen hely a kikötőnek. Kattints a földmunka ikonra, bal kattintással jelöld ki sorban a négy sárga jelölőt a terület megrajzolásához, majd jobb kattintással zárd le. Ellenőrizd, hogy a költségbecslés típusa „Feltöltés”, majd hagyd jóvá a munkát."
       },
       "step2": {
         "title": "Fejezzük be a feltöltést!",
@@ -496,11 +496,11 @@
       },
       "step5": {
         "title": "Függőhíd az öböl bejáratánál",
-        "description": "Az öböl bejáratának két partján megszakad az autópálya. A bejárat 1,6 km széles, ezt pillérsoros hagyományos híddal nem lehet áthidalni, ezért kössük össze olyan függőhíddal, amely egyetlen nyílással nagy távolságot tud átívelni! Nyisd meg az ikonpanelen az „Utak, vasút, infrastruktúra” menüt, az „Autópályák” alatt válaszd a „Négysávos függőhíd” elemet, és húzd meg az északi végtől (világoskék kör) a déli végig (sárga kör). Jobb kattintással véglegesítsd az alakot, nyomd meg az építési panel „Jóváhagyás” gombját, majd a „Tovább” gombot."
+        "description": "Az öböl bejáratának két partján megszakad az autópálya. A bejárat 1,6 km széles, ezt pillérsoros hagyományos híddal nem lehet áthidalni, ezért kössük össze olyan függőhíddal, amely egyetlen nyílással nagy távolságot tud átívelni. Nyisd meg az ikonpanelen az „Utak, vasút, infrastruktúra” menüt, az „Autópályák” alatt válaszd a „Négysávos függőhíd” elemet, és húzd meg az északi végtől (világoskék kör) a déli végig (sárga kör). Jobb kattintással véglegesítsd az alakot, nyomd meg az építési panel „Jóváhagyás” gombját, majd a „Tovább” gombot."
       },
       "step6": {
         "title": "Keressük meg a tenger alatti olajmezőt!",
-        "description": "Most a tenger kincseit fogjuk hasznosítani. Mielőtt olajterminált építenénk, nézzük meg, van-e olajmező a közeli tengerfenék alatt. Nyomd meg a műszerfalon a „Nézet” gombot a nézetpanel megnyitásához.",
+        "description": "Most a tenger erőforrásait fogjuk hasznosítani. Mielőtt olajterminált építenénk, nézzük meg, van-e olajmező a közeli tengerfenék alatt. Nyomd meg a műszerfalon a „Nézet” gombot a nézetpanel megnyitásához.",
         "show": "A függőleges fülek közül válaszd a „Természeti erőforrások” fület, és kapcsold „Látható” állásba. Látni fogod, hogy az öböl tengerfeneke alatt olajmező terül el. Kattints a sárga jelölő közelében lévő olajmezőre, és nyisd meg az adatlapját."
       },
       "step7": {
@@ -513,7 +513,7 @@
       },
       "step9": {
         "title": "Kössük össze őket csővezetékkel!",
-        "description": "A platformon kitermelt nyersolajat tenger alatti csővezetéken juttassuk el az olajterminálig! Nyisd meg az ikonpanelen az „Utak, vasút, infrastruktúra” menüt, az „Olaj” alatt válaszd a „Tenger alatti olajvezeték” elemet, és húzd meg a platform csatlakozási pontjától az olajterminál csatlakozási pontjáig. Jóváhagyás után nyomd meg a „Tovább” gombot, és a csővezeték azonnal elkészül."
+        "description": "A platformon kitermelt nyersolajat tenger alatti csővezetéken juttassuk el az olajterminálig. Nyisd meg az ikonpanelen az „Utak, vasút, infrastruktúra” menüt, az „Olaj” alatt válaszd a „Tenger alatti olajvezeték” elemet, és húzd meg a platform csatlakozási pontjától az olajterminál csatlakozási pontjáig. Jóváhagyás után nyomd meg a „Tovább” gombot, és a csővezeték azonnal elkészül."
       },
       "step10": {
         "title": "Exportáljuk a nyersolajat!",
@@ -521,7 +521,7 @@
       },
       "step11": {
         "title": "Építsünk kompkikötőt!",
-        "description": "A távoli szigetről nem lehet átjutni a városba. Indítsunk kompjáratot, hogy a sziget lakói bejárhassanak a városba! Először építs kompkikötőt a város partján. Nyisd meg az ikonpanelen az „Utak, vasút, infrastruktúra” menüt, a „Hajóutak” alatt válaszd a „Kompkikötő” elemet, és húzd meg a partról (világoskék kör) a tenger fölé (sárga kör). Jobb kattintással véglegesítsd az alakot, nyomd meg az építési panel „Jóváhagyás” gombját, majd a „Tovább” gombot."
+        "description": "A távoli szigetről nem lehet átjutni a városba. Indítsunk kompjáratot, hogy a sziget lakói bejárhassanak a városba. Először építs kompkikötőt a város partján. Nyisd meg az ikonpanelen az „Utak, vasút, infrastruktúra” menüt, a „Hajóutak” alatt válaszd a „Kompkikötő” elemet, és húzd meg a partról (világoskék kör) a tenger fölé (sárga kör). Jobb kattintással véglegesítsd az alakot, nyomd meg az építési panel „Jóváhagyás” gombját, majd a „Tovább” gombot."
       },
       "step12": {
         "title": "Jelöljük ki a komp hajóútját!",
@@ -574,7 +574,7 @@
       },
       "tip10": {
         "title": "Nagy tűzvész",
-        "description": "Ha az épületek túl sűrűn állnak, egyetlen épület tüze könnyen átterjed a szomszédokra. A tűzoltóság mellett az épületek közötti távolság biztosítása is a katasztrófavédelmet szolgálja."
+        "description": "Ha az épületek túl sűrűn állnak, egyetlen épület tüze könnyen átterjed a szomszédokra. A tűzoltóság mellett az épületek közötti távolság is segít megakadályozni, hogy a tűz továbbterjedjen."
       },
       "tip11": {
         "title": "Ásni, ásni, ásni",

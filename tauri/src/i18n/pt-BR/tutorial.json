@@ -13,25 +13,25 @@
       },
       "step2": {
         "title": "Mova a câmera",
-        "description": "Você pode mover a câmera assim: arraste com o botão esquerdo para deslocar a visão, arraste com o botão direito para girar, use W/A/S/D (ou as setas) para mover, Q/E para girar, R/F para mudar a altura e a roda do mouse para dar zoom. Experimente à vontade e depois clique em “Próximo”."
+        "description": "Arraste com o botão esquerdo para mover a visão e com o botão direito para girar. No teclado, use W/A/S/D ou as setas para mover, Q/E para girar e R/F para ajustar a altura. Use a roda do mouse para dar zoom. Depois de experimentar, clique em “$t(tutorial.nextButton)”."
       },
       "step3": {
         "title": "Modo de voo e modo cinematográfico",
-        "description": "A câmera tem dois modos especiais. O “Modo de voo” é ativado com Shift+F: W/A/S/D avançam na direção do olhar, o mouse olha ao redor e R/F sobem e descem. Para sair, pressione Esc. O “Modo cinematográfico” começa pelo botão no canto superior esquerdo da tela e permite contemplar a cidade girando ao redor dela. O mouse olha ao redor, Shift alterna entre órbita e deslocamento, Espaço pausa, Backspace inverte o sentido e Esc encerra. Em ambos os modos, os painéis da tela ficam ocultos e voltam quando você sai com Esc. Depois de experimentar, saia dos dois modos e clique em “Próximo”."
+        "description": "O “Modo de voo” começa com Shift+F. W/A/S/D movem a câmera na direção do olhar, o mouse olha ao redor e R/F sobem e descem. Esc encerra o modo. O “Modo cinematográfico” começa pelo botão no canto superior esquerdo da tela. A câmera gira ao redor da cidade, e você pode olhar ao redor com o mouse. Shift alterna entre órbita e deslocamento, Espaço pausa e Backspace inverte o sentido. Nos dois modos, os painéis da tela ficam ocultos. Depois de experimentar, volte à tela normal com Esc e clique em “$t(tutorial.nextButton)”."
       },
       "step4": {
         "title": "Veja o limite da cidade",
-        "description": "A câmera está no limite leste da cidade. Você pode construir dentro do retângulo em que o terreno aparece em detalhe. A câmera também fica dentro desse limite. Clique em “$t(tutorial.nextButton)” para começar a traçar um bairro."
+        "description": "A câmera está no limite leste da cidade. Você pode construir dentro do retângulo em que o terreno aparece em detalhe. A câmera também fica dentro desse limite. Clique em “$t(tutorial.nextButton)” para começar a criar uma nova área residencial."
       },
       "step5": {
         "title": "Deixe a cidade crescer sozinha",
         "run": "Primeiro, vamos avançar o tempo. Clique em “Iniciar” no cockpit para avançar o tempo só uma vez.",
         "proposal": "Quando restam poucos lotes vagos, a cidade propõe ampliar a malha viária ao fim de um turno. No mapa, as linhas são as vias novas e os quadrados são os lotes criados quando as vias forem concluídas. Confira o custo estimado e clique em “OK” para aprovar a proposta.",
-        "explain": "As vias aprovadas passam para “Construção planejada”. Quando forem concluídas, surgem lotes ao longo delas, e moradores e empresas começam a erguer construções. Não é preciso esperar uma proposta: você também pode pintar uma área com “Desenvolvimento automático da cidade” no painel de ícones para expandir a cidade. Agora, vamos construir uma via com as próprias mãos. Clique em “Próximo”."
+        "explain": "As vias aprovadas passam para “Construção planejada”. Quando forem concluídas, surgem lotes ao longo delas, e moradores e empresas começam a erguer construções. Não é preciso esperar uma proposta: você também pode pintar uma área com “Desenvolvimento automático da cidade” no painel de ícones para expandir a cidade. Agora, trace você mesmo uma via. Clique em “Próximo”."
       },
       "step6": {
         "title": "Prolongue a via",
-        "description": "A partir daqui, você vai criar de verdade uma área residencial para receber novos moradores. Sem ligação por vias, nem moradias nem locais de trabalho funcionam: as pessoas não conseguem ir e vir e as mercadorias não chegam. Primeiro, prolongue para oeste a rua leste–oeste da cidade e abra o acesso à nova área residencial. Clique em “Vias, ferrovias e infraestrutura” no painel de ícones para abrir o painel de construção.",
+        "description": "A partir daqui, você vai criar de verdade uma área residencial para receber novos moradores. Sem ligação por vias, nem moradias nem locais de trabalho funcionam: as pessoas não conseguem ir e vir e as mercadorias não chegam. Primeiro, prolongue para oeste a rua leste-oeste da cidade e abra o acesso à nova área residencial. Clique em “Vias, ferrovias e infraestrutura” no painel de ícones para abrir o painel de construção.",
         "confirm": "O terreno ao longo da via é dividido em lotes quando a via fica pronta. O tamanho de cada lote pode ser escolhido para cada lado da via em “Lotes ao longo da via criados na conclusão”, no painel de construção. Decida conforme os edifícios que deseja atrair: lotes menores para áreas residenciais, lotes amplos para fábricas e áreas agrícolas. Desta vez a área será residencial, então deixe como está. Clique em “Confirmar” no painel de construção para salvar e depois clique no botão “Próximo”."
       },
       "step7": {
@@ -145,9 +145,9 @@
       "date": "A data marca o dia atual do jogo. Clique no ícone de tempo à direita dela para mudar o clima visual. É só um efeito estético e não altera o crescimento da cidade.",
       "climate": "O painel de temperatura, chuva, sol e vento mostra o clima médio deste turno. Ele varia conforme o mapa e a data e não pode ser alterado pelo jogador.",
       "climateEffects": "Essas condições afetam a agricultura e a geração eólica e solar. Se a produção agrícola ou renovável cair, vale conferir aqui.",
-      "score": "“Pontuação” reúne o quanto os moradores estão satisfeitos com a cidade. Se estiver baixa, procure o que está incomodando a população.",
+      "score": "“Pontuação” resume o grau de satisfação dos moradores com a vida na cidade. Se estiver baixa, procure o que está incomodando a população.",
       "budget": "“Orçamento” compara o gasto previsto para o próximo turno com a receita do anterior. Para a esquerda, o gasto supera a receita; para a direita, sobra dinheiro.",
-      "budgetShortage": "Com o medidor para a esquerda, falta dinheiro. Diminua a operação de serviços públicos ou pause obras em andamento para evitar ficar sem caixa.",
+      "budgetShortage": "Com o medidor para a esquerda, falta dinheiro. Reduza o funcionamento das instalações públicas ou pause obras em andamento para evitar ficar sem caixa.",
       "budgetSurplus": "Com o medidor para a direita, há dinheiro sobrando. Guardar verba parada não faz a cidade crescer, então invista para desenvolvê-la.",
       "notifications": "O ícone da sirene indica alertas e avisos. Se estiver piscando ou com um número amarelo, há algum problema acontecendo na cidade.",
       "notificationActions": "Clique nele para investigar cada problema a fundo e descobrir o que está causando.",
@@ -260,10 +260,10 @@
         "variant": "Com “Via férrea”, parta do ponto de conexão no nível do solo, no lado leste do depósito, faça uma curva ampla para o leste passando pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e de inclinação, use os pontos intermediários amarelos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
         "start": "Com “Via férrea”, parta do ponto de conexão no nível do solo, no lado leste do depósito, faça uma curva ampla para o leste passando pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e de inclinação, use os pontos intermediários amarelos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
         "end": "Com “Via férrea”, parta do ponto de conexão no nível do solo, no lado leste do depósito, faça uma curva ampla para o leste passando pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e de inclinação, use os pontos intermediários amarelos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
-        "confirm": "Com a “Via férrea”, saia do ponto de conexão no nível do solo, no lado leste do depósito, faça uma grande curva para o leste, passe pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6m de altura. Para não ultrapassar os limites de curvatura e inclinação, use os pontos intermediários amarelos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
-        "town": "Com a “Via férrea”, saia do ponto de conexão no nível do solo, no lado leste do depósito, faça uma grande curva para o leste, passe pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6m de altura. Para não ultrapassar os limites de curvatura e inclinação, use os pontos intermediários amarelos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
-        "new": "Com a “Via férrea”, saia do ponto de conexão no nível do solo, no lado leste do depósito, faça uma grande curva para o leste, passe pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6m de altura. Para não ultrapassar os limites de curvatura e inclinação, use os pontos intermediários amarelos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
-        "east": "Com a “Via férrea”, saia do ponto de conexão no nível do solo, no lado leste do depósito, faça uma grande curva para o leste, passe pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6m de altura. Para não ultrapassar os limites de curvatura e inclinação, use os pontos intermediários amarelos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle."
+        "confirm": "Com a “Via férrea”, saia do ponto de conexão no nível do solo, no lado leste do depósito, faça uma grande curva para o leste, passe pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e inclinação, use os pontos intermediários amarelos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
+        "town": "Com a “Via férrea”, saia do ponto de conexão no nível do solo, no lado leste do depósito, faça uma grande curva para o leste, passe pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e inclinação, use os pontos intermediários amarelos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
+        "new": "Com a “Via férrea”, saia do ponto de conexão no nível do solo, no lado leste do depósito, faça uma grande curva para o leste, passe pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e inclinação, use os pontos intermediários amarelos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
+        "east": "Com a “Via férrea”, saia do ponto de conexão no nível do solo, no lado leste do depósito, faça uma grande curva para o leste, passe pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e inclinação, use os pontos intermediários amarelos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle."
       },
       "step9": {
         "title": "Leve energia da usina existente ao depósito",
@@ -412,8 +412,8 @@
         "title": "Construa uma plataforma ao lado da estação"
       },
       "step7": {
-        "town": "Construa uma via férrea de carga da ponta leste da plataforma do porto até a ponta noroeste da plataforma da montanha, passando ao sul do ponto intermediário da via. A via férrea ainda não está ligada, então construa-a você mesmo. Use curvas para alinhar o sentido de circulação, defina o acompanhamento do terreno como “Não acompanhar” no trecho de subida da montanha e ajuste a forma até não haver violações de inclinação ou curvatura marcadas em vermelho. Adicione pontos intermediários para que cada trecho tenha no máximo 500m.",
-        "climb": "Construa uma via férrea de carga da ponta leste da plataforma do porto até a ponta noroeste da plataforma da montanha, passando ao sul do ponto intermediário da via. A via férrea ainda não está ligada, então construa-a você mesmo. Use curvas para alinhar o sentido de circulação, defina o acompanhamento do terreno como “Não acompanhar” no trecho de subida da montanha e ajuste a forma até não haver violações de inclinação ou curvatura marcadas em vermelho. Adicione pontos intermediários para que cada trecho tenha no máximo 500m.",
+        "town": "Construa uma via férrea de carga da ponta leste da plataforma do porto até a ponta noroeste da plataforma da montanha, passando ao sul do ponto intermediário da via. A via férrea ainda não está ligada, então construa-a você mesmo. Use curvas para alinhar o sentido de circulação, defina o acompanhamento do terreno como “Não acompanhar” no trecho de subida da montanha e ajuste a forma até não haver violações de inclinação ou curvatura marcadas em vermelho. Adicione pontos intermediários para que cada trecho tenha no máximo 500 m.",
+        "climb": "Construa uma via férrea de carga da ponta leste da plataforma do porto até a ponta noroeste da plataforma da montanha, passando ao sul do ponto intermediário da via. A via férrea ainda não está ligada, então construa-a você mesmo. Use curvas para alinhar o sentido de circulação, defina o acompanhamento do terreno como “Não acompanhar” no trecho de subida da montanha e ajuste a forma até não haver violações de inclinação ou curvatura marcadas em vermelho. Adicione pontos intermediários para que cada trecho tenha no máximo 500 m.",
         "title": "Ligue as duas estações com uma via férrea"
       },
       "step8": {
@@ -466,7 +466,7 @@
       }
     },
     "intro": {
-      "controls": "Você acaba de assumir como prefeito, e pedimos que construa uma cidade onde os moradores possam viver com tranquilidade. Esta cidade ainda não tem moradias para receber novos moradores, nem a eletricidade e a água encanada indispensáveis ao dia a dia. Prolongue a via, trace um bairro e leve água e energia às novas casas.",
+      "controls": "Você acaba de assumir como prefeito, e pedimos que construa uma cidade onde os moradores possam viver com tranquilidade. Esta cidade ainda não tem moradias para receber novos moradores, nem a eletricidade e a água encanada indispensáveis ao dia a dia. Prolongue a rua, crie uma área residencial e leve eletricidade e água às novas casas.",
       "scenario4": "Queremos ligar a área residencial aos locais de trabalho por ferrovia, mas no traçado previsto há edifícios privados e um hospital público. Compre os terrenos e demola o hospital para abrir espaço para os trilhos. Cruze a rua com um viaduto, de olho nas curvas e inclinações. Com as estações e o pátio prontos, ligue a ferrovia à rede elétrica e coloque os trens em circulação.",
       "trade": "Uma fábrica de alimentos local pediu ajuda para levar seus produtos também ao exterior. Também seria bom criar uma rota para trazer do exterior as mercadorias de que a cidade precisa. Exporte os alimentos da fábrica pelo porto e traga do país vizinho, por trem de carga, as mercadorias que faltam na cidade.",
       "mining": "Esta ilha guarda recursos valiosos. Mas, sem um meio de levá-los da montanha até o porto, essa riqueza não está sendo aproveitada pela indústria da ilha. Abra uma mina na montanha e leve o minério de trem até o porto para que a ilha possa exportá-lo.",
@@ -476,7 +476,7 @@
       "marine": "Esta cidade à beira da baía ainda não tem porto nem instalações de petróleo. Aterre uma área no mar para construir um píer para petroleiros e leve até ele, por oleoduto, o petróleo do campo submarino para exportação. Construa uma ponte pênsil na entrada da baía e ligue a ilha à cidade por balsa."
     },
     "marine": {
-      "title": "Desenvolva o mar",
+      "title": "Aproveite o mar",
       "description": "Esta cidade à beira da baía ainda não tem porto nem instalações de petróleo. Aterre uma área no mar para construir um píer para petroleiros e leve até ele, por oleoduto, o petróleo do campo submarino para exportação. Construa uma ponte pênsil na entrada da baía e ligue a ilha à cidade por balsa.",
       "step1": {
         "title": "Planeje uma obra de aterro",
@@ -495,7 +495,7 @@
         "description": "Os petroleiros que transportam petróleo bruto são navios grandes, por isso um porto só pode ser construído onde o mar diante do cais é profundo o bastante. O cais do aterro dá para águas profundas, o que é ideal para um porto. Clique no ícone de edifícios, escolha “Píer de petroleiros” na categoria “Portos”, clique com o botão esquerdo dentro do círculo amarelo sobre o cais para definir o local e clique em “Confirmar” no painel de construção. Nesta lição, o prazo de construção é pulado."
       },
       "step5": {
-        "title": "Construa uma ponte de suspensão na entrada da baía",
+        "title": "Construa uma ponte suspensa na entrada da baía",
         "description": "A via expressa está interrompida nas duas margens da entrada da baía. A entrada da baía tem 1,6 km de largura, e uma ponte comum apoiada em fileiras de pilares não consegue atravessá-la, então ligue as margens com uma ponte suspensa, capaz de vencer uma grande distância de uma só vez. Abra “Vias, ferrovias e infraestrutura” no painel de ícones, escolha “Ponte suspensa de 4 faixas” em “Vias expressas” e trace-a da ponta norte (círculo azul-claro) até a ponta sul (círculo amarelo). Clique com o botão direito para confirmar a forma, clique em “Confirmar” no painel de construção e depois em “Próximo”."
       },
       "step6": {
@@ -525,7 +525,7 @@
       },
       "step12": {
         "title": "Trace a rota da balsa",
-        "description": "Agora, trace a rota marítima por onde o barco vai passar, do cais da ilha até o cais da cidade. Como rotas marítimas não podem passar por terra, contorne o lado norte da ilha, passe por baixo da ponte de suspensão na entrada da baía e entre na baía, clicando com o botão esquerdo pelo caminho para colocar pontos. Escolha “Rota de balsa” em “Rotas marítimas”, ligue a ponta do cais da ilha à ponta do cais da cidade, confirme e depois clique em “Próximo”."
+        "description": "Agora, trace a rota marítima por onde o barco vai passar, do cais da ilha até o cais da cidade. Como rotas marítimas não podem passar por terra, contorne o lado norte da ilha, passe por baixo da ponte suspensa na entrada da baía e entre na baía, clicando com o botão esquerdo pelo caminho para colocar pontos. Escolha “Rota de balsa” em “Rotas marítimas”, ligue a ponta do cais da ilha à ponta do cais da cidade, confirme e depois clique em “Próximo”."
       },
       "step13": {
         "title": "Abra a linha de balsa",
@@ -574,7 +574,7 @@
       },
       "tip10": {
         "title": "O grande incêndio",
-        "description": "Quando os edifícios ficam muito próximos, o incêndio em um deles se espalha com facilidade para os vizinhos. Além de um bom serviço de bombeiros, manter espaço entre os edifícios também ajuda na prevenção de desastres."
+        "description": "Quando os edifícios ficam muito próximos, o incêndio em um deles se espalha com facilidade para os vizinhos. Além de ter um bom serviço de bombeiros, manter espaço entre os edifícios impede que o fogo se alastre."
       },
       "tip11": {
         "title": "Cave sem parar",

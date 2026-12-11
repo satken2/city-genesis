@@ -13,11 +13,11 @@
       },
       "step2": {
         "title": "Pohybujte kamerou",
-        "description": "Kameru ovládáte takto: tažením levým tlačítkem posunete pohled, tažením pravým tlačítkem ho otočíte, klávesami W/A/S/D (nebo šipkami) se pohybujete, Q/E otáčí, R/F mění výšku a kolečkem myši přibližujete. Klidně si to vyzkoušejte a pak stiskněte „Další“."
+        "description": "Tažením levým tlačítkem posunete pohled, tažením pravým tlačítkem ho otočíte. Na klávesnici se pohybujete klávesami W/A/S/D nebo šipkami, Q/E otáčíte a R/F měníte výšku. Kolečkem myši přibližujete a oddalujete. Až si ovládání vyzkoušíte, stiskněte „$t(tutorial.nextButton)“."
       },
       "step3": {
         "title": "Režim letu a filmový režim",
-        "description": "Kamera má dva zvláštní režimy. „Režim letu“ zapnete klávesami Shift+F: W/A/S/D vás posouvá ve směru pohledu, myší se rozhlížíte a R/F stoupáte či klesáte. Opustíte ho klávesou Esc. „Filmový režim“ spustíte tlačítkem v levém horním rohu obrazovky a můžete v něm kroužit kolem města. Myší se rozhlížíte, Shift přepíná mezi kroužením a přesunem, mezerník pozastaví, Backspace přehrává pozpátku a Esc režim ukončí. V obou režimech jsou panely na obrazovce skryté a po stisknutí Esc se vrátí. Až si je vyzkoušíte, oba režimy ukončete a stiskněte „Další“."
+        "description": "„Režim letu“ zapnete klávesami Shift+F. Klávesami W/A/S/D se pohybujete ve směru pohledu, myší se rozhlížíte a R/F stoupáte a klesáte. Klávesou Esc režim ukončíte. „Filmový režim“ spustíte tlačítkem v levém horním rohu obrazovky. Kamera krouží kolem města a myší se můžete rozhlížet. Shift přepíná mezi kroužením a pohybem, mezerník pozastaví a Backspace přehrává pozpátku. V obou režimech jsou panely na obrazovce skryté. Až si ovládání vyzkoušíte, vraťte se klávesou Esc do běžného zobrazení a stiskněte „$t(tutorial.nextButton)“."
       },
       "step4": {
         "title": "Prohlédněte si hranici města",
@@ -27,7 +27,7 @@
         "title": "Nechte město růst samo",
         "run": "Nejprve posuňte čas. Stiskněte v kokpitu jednou „Spustit“.",
         "proposal": "Když docházejí volné parcely, navrhne město na konci kola rozšíření silniční sítě. Na mapě jsou čáry nové silnice a čtverce parcely, které vzniknou po dokončení silnic. Zkontrolujte odhadované náklady a stisknutím „OK“ návrh schvalte.",
-        "explain": "Schválené silnice získají stav „Plánovaná výstavba“. Po dokončení podél nich vzniknou parcely a obyvatelé a firmy začnou stavět budovy. Na návrh čekat nemusíte: můžete také vybarvit oblast pomocí „Automatický rozvoj města“ na panelu ikon a město rozšířit. Teď postavíte silnici vlastníma rukama. Stiskněte „Další“."
+        "explain": "Schválené silnice získají stav „Plánovaná výstavba“. Po dokončení podél nich vzniknou parcely a obyvatelé a firmy začnou stavět budovy. Na návrh čekat nemusíte: můžete také vybarvit oblast pomocí „Automatický rozvoj města“ na panelu ikon a město rozšířit. Teď postavíte silnici sami. Stiskněte „Další“."
       },
       "step6": {
         "title": "Prodlužte silnici",
@@ -50,7 +50,7 @@
       },
       "step10": {
         "title": "Čtvrť je vytvořena",
-        "description": "Novou ulici se podařilo oddělit od centra města jako samostatnou čtvrť. V každé čtvrti můžete souhrnně sledovat počet obyvatel a ceny a určovat, jaké budovy se v ní smějí stavět, takže se každé místo může rozvíjet tak, jak mu to sluší. Až si to prohlédnete, zavřete okno Úprava čtvrtí."
+        "description": "Novou ulici se podařilo oddělit od centra města jako samostatnou čtvrť. V každé čtvrti můžete souhrnně sledovat počet obyvatel a ceny a určovat, jaké budovy se v ní smějí stavět, takže můžete každé místo rozvíjet podle toho, k čemu se hodí. Až si to prohlédnete, zavřete okno Úprava čtvrtí."
       },
       "step11": {
         "title": "Otevřete detail čtvrti",
@@ -132,21 +132,21 @@
       "welcome": "Vítejte v City Genesis. Tady je krátký úvod do ovládání pro začátek.",
       "turnSystem": "Hra je tahová. Dokud promýšlíte rozhodnutí nebo děláte úpravy, město se nemění.",
       "turnAdvance": "Čas se posune o měsíc nebo týden jen tehdy, když časovač dojde na 0 nebo stisknete „Spustit“.",
-      "turnTimer": "Časovač vlevo ukazuje, kolik času zbývá do automatického spuštění tahu.",
+      "turnTimer": "Časovač vlevo ukazuje, kolik času zbývá do automatického spuštění kola.",
       "turnTimerControl": "Je to jen orientační čas. Když nestíháte, přidejte si čas tlačítkem +, nebo časovač kliknutím pozastavte. Přidání času nemá žádný postih.",
-      "turnExecute": "Když v tomto tahu už nemáte co dělat, klikněte na „Spustit“ vpravo a tah poběží hned.",
-      "turnExecuteActions": "Kliknutím otevřete nabídku tahů, podržením tlačítka spustíte tah hned bez otevírání nabídky.",
+      "turnExecute": "Když v tomto kole už nemáte co dělat, klikněte na „Spustit“ vpravo a kolo se spustí hned.",
+      "turnExecuteActions": "Kliknutím otevřete nabídku spuštění kola, podržením tlačítka spustíte kolo hned bez otevírání nabídky.",
       "display": "Ikona oka slouží k zapínání, vypínání a barevnému odlišení různých objektů.",
       "map": "Ikona mapy otevře plochou mapu celého města.",
       "tracking": "Ikona kamery vám umožní hledat obyvatele podle jména a sledovat život těch, kteří vás zajímají.",
       "bulldozer": "Buldozerem odstraníte vytvořené parcely i plánované budovy a silnice.",
       "bulldozerLimits": "Budovy a silnice, které se už staví nebo jsou hotové, tímto nástrojem nesmažete. Musíte je zbourat.",
-      "services": "Ukazatele s bleskem, kapkou a lodí ukazují, kolik rezervy zbývá v kapacitě elektřiny, vody a obchodu. Čím víc se blíží plnému stavu, tím méně rezervy zbývá.",
+      "services": "Ukazatele s bleskem, kapkou a lodí ukazují, kolik rezervy zbývá v kapacitě elektřiny, vody a obchodu. Čím víc se blíží plnému stavu, tím vyšší je poptávka či objem a tím méně rezervy zbývá.",
       "date": "Datum udává aktuální den ve hře. Kliknutím na ikonu počasí vpravo můžete počasí změnit. Jde jen o vizuální efekt, který na rozvoj města nemá vliv.",
-      "climate": "Panel teploty, srážek, slunečního svitu a větru ukazuje průměrné počasí v tomto tahu. Mění se podle mapy a data a nelze ho ovlivnit.",
+      "climate": "Panel teploty, srážek, slunečního svitu a větru ukazuje průměrné počasí v tomto kole. Mění se podle mapy a data a nelze ho ovlivnit.",
       "climateEffects": "Tyto podmínky ovlivňují zemědělství a výkon větrných i solárních elektráren. Když výroba klesá, zkontrolujte i tento panel.",
       "score": "„Skóre“ vyjadřuje celkovou spokojenost obyvatel se životem ve městě. Když je nízké, zjistěte, co lidi trápí.",
-      "budget": "„Rozpočet“ porovnává očekávané výdaje příštího tahu s příjmy minulého. Výchylka doleva znamená, že výdaje převyšují příjmy; výchylka doprava znamená přebytek peněz.",
+      "budget": "„Rozpočet“ porovnává očekávané výdaje příštího kola s příjmy minulého. Výchylka doleva znamená, že výdaje převyšují příjmy; výchylka doprava znamená přebytek peněz.",
       "budgetShortage": "Když ukazatel míří doleva, peníze nestačí. Snižte provoz veřejných zařízení nebo pozastavte rozestavěné stavby, aby nedošly finance.",
       "budgetSurplus": "Když ukazatel míří doprava, máte peníze navíc. Hromaděním peněz město neporoste, tak je aktivně investujte do rozvoje.",
       "notifications": "Ikona sirény zobrazuje varování a upozornění. Blikající ikona nebo žluté číslo znamenají, že se ve městě objevil nějaký problém.",
@@ -159,8 +159,8 @@
       "constructionPublic": "Byty, kanceláře a obchody běžně vznikají samy jako soukromé budovy. Když je postaví město, vznikne obecní bydlení, obecní kanceláře nebo obecní obchody.",
       "transport": "„Veřejná doprava“ vytváří autobusové, železniční a jednokolejné linky. Nejprve však musíte postavit potřebné silnice nebo koleje.",
       "propPlacement": "„Dekorativní objekty“ slouží ke zkrášlení města. Můžete je kdykoli zdarma přidat i smazat, ale jsou jen na okrasu a na rozvoj města nemají vliv.",
-      "cityDevelopment": "Tímto tlačítkem rozmístíte silnice a parcely najednou na zvolené ploše mapy. Až město vyroste a kreslit každou ulici ručně bude zdlouhavé, ušetří vám spoustu práce.",
-      "cityDevelopmentAuto": "Navíc pokud ve městě dochází volný prostor, může se město při dalším tahu rozšířit i automaticky.",
+      "cityDevelopment": "Tímto tlačítkem rozmístíte silnice a parcely najednou na zvolené ploše mapy. Až město vyroste a kreslit každou ulici ručně bude zdlouhavé, využijte tuto funkci.",
+      "cityDevelopmentAuto": "Navíc pokud ve městě dochází volný prostor, může se město při dalším kole rozšířit i automaticky.",
       "constructionProjects": "„Stavební projekty“ zobrazí všechny plánované a rozestavěné stavby na jednom místě. Podívejte se, kam jdou výdaje, a stavby podle potřeby pozastavte nebo obnovte.",
       "regulation": "Tady nastavíte městské předpisy: rychlostní limity, pracovní dobu, sociální zabezpečení i přijímání přistěhovalců.",
       "stat": "Tady najdete podrobné grafy vývoje obyvatelstva, příjmů, dojíždění, spokojenosti, velikosti ekonomiky i cen.",
@@ -195,15 +195,15 @@
       },
       "step3": {
         "title": "Naplánujte úsek s výkupem pozemků",
-        "description": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. Doba výstavby se v tomto úseku nezkracuje.",
-        "open": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. Doba výstavby se v tomto úseku nezkracuje.",
-        "variant": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. Doba výstavby se v tomto úseku nezkracuje.",
-        "start": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. Doba výstavby se v tomto úseku nezkracuje.",
-        "end": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. Doba výstavby se v tomto úseku nezkracuje.",
-        "confirm": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. Doba výstavby se v tomto úseku nezkracuje.",
-        "town": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. Doba výstavby se v tomto úseku nezkracuje.",
-        "new": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. Doba výstavby se v tomto úseku nezkracuje.",
-        "east": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. Doba výstavby se v tomto úseku nezkracuje."
+        "description": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. V tomto úseku se doba výstavby nepřeskočí.",
+        "open": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. V tomto úseku se doba výstavby nepřeskočí.",
+        "variant": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. V tomto úseku se doba výstavby nepřeskočí.",
+        "start": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. V tomto úseku se doba výstavby nepřeskočí.",
+        "end": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. V tomto úseku se doba výstavby nepřeskočí.",
+        "confirm": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. V tomto úseku se doba výstavby nepřeskočí.",
+        "town": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. V tomto úseku se doba výstavby nepřeskočí.",
+        "new": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. V tomto úseku se doba výstavby nepřeskočí.",
+        "east": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. V tomto úseku se doba výstavby nepřeskočí."
       },
       "step4": {
         "title": "Nařiďte zbourání nemocnice",
@@ -219,15 +219,15 @@
       },
       "step5": {
         "title": "Počkejte na dokončení úseku s výkupem",
-        "description": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nezkracuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
-        "open": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nezkracuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
-        "variant": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nezkracuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
-        "start": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nezkracuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
-        "end": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nezkracuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
-        "confirm": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nezkracuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
-        "town": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nezkracuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
-        "new": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nezkracuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
-        "east": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nezkracuje, takže uvidíte, jak kolej vznikne běžnou stavbou."
+        "description": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nepřeskakuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
+        "open": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nepřeskakuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
+        "variant": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nepřeskakuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
+        "start": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nepřeskakuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
+        "end": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nepřeskakuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
+        "confirm": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nepřeskakuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
+        "town": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nepřeskakuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
+        "new": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nepřeskakuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
+        "east": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nepřeskakuje, takže uvidíte, jak kolej vznikne běžnou stavbou."
       },
       "step6": {
         "title": "Položte kolej přímo nad hlavní silnici",
@@ -333,7 +333,7 @@
       "confirmRoad": "Uložte silnici tlačítkem „Potvrdit“ v panelu výstavby a poté stiskněte „Další“.",
       "failed": "Příprava nebo komunikace selhala. Pokud opakování nepomůže, ukončete tutoriál a spusťte ho v novém městě.",
       "retry": "Zkusit znovu",
-      "placementRequired": "Použijte typ a pozice podle průvodce.",
+      "placementRequired": "Použijte typ a umístění podle průvodce.",
       "preparing": "Připravuje se výchozí stav tutoriálu.",
       "finishFailed": "Tutoriál se nepodařilo ukončit. Zkuste to prosím znovu."
     },
@@ -443,7 +443,7 @@
     },
     "tourism": {
       "title": "Rozviňte cestovní ruch",
-      "description": "Ostrov nemá přístav ani ubytování pro návštěvníky svých ruin a chybí i autobusová linka pro turisty. Postavte u zříceniny hotel a zaveďte k ní autobus od osobního přístavního terminálu. Až turisté dorazí, podívejte se, kolik lidí jezdí autobusem a jaké tržby má restaurace u zříceniny.",
+      "description": "Ostrov nemá přístav ani ubytování pro návštěvníky svých ruin a chybí i autobusová linka pro turisty. Postavte u ruin hotel a zaveďte k nim autobus od terminálu výletních lodí. Až turisté dorazí, podívejte se, kolik lidí jezdí autobusem a jaké tržby má restaurace u ruin.",
       "step1": {
         "description": "Na parcele se žlutou značkou západně od starověkých ruin postavte „Rekreační hotel“. V tutoriálu se doba výstavby přeskakuje.",
         "title": "Postavte hotel u ruin"
@@ -466,11 +466,11 @@
       }
     },
     "intro": {
-      "controls": "Ujímáte se úřadu starosty a obyvatelé od vás čekají město, kde se dá klidně a bezpečně žít. V tomto městě zatím nejsou domovy pro nové obyvatele a chybí i elektřina a voda, bez nichž se žít nedá. Prodlužte cestu, vytyčte obytnou čtvrť a přiveďte do nových domů vodu a elektřinu.",
+      "controls": "Ujímáte se úřadu starosty a obyvatelé od vás čekají město, kde se dá klidně a bezpečně žít. V tomto městě zatím nejsou domovy pro nové obyvatele a chybí i elektřina a voda, bez nichž se žít nedá. Prodlužte ulici, vytyčte obytnou čtvrť a přiveďte do nových domů vodu a elektřinu.",
       "scenario4": "Chceme železnicí propojit obytnou zástavbu s pracovišti, jenže v plánované trase stojí soukromé budovy a veřejná nemocnice. Vykupte pozemky a zbourejte nemocnici, aby vzniklo místo pro koleje. Silnici překonejte po viaduktu a pohlídejte si oblouky a sklon trati. Až budou stanice a depo hotové, přiveďte k trati elektřinu a vypravte vlaky.",
       "trade": "Místní potravinářská továrna by ráda prodávala své výrobky i v zahraničí. Město by také potřebovalo cestu, jak dovážet zboží, které mu chybí. Potraviny z továrny vyvážejte přes přístav. Co městu schází, přivezte ze sousední země nákladním vlakem.",
       "mining": "Pod tímto ostrovem leží cenné suroviny. Není však jak je dopravit z hor do přístavu, a tak z nich ostrovní průmysl nemá žádný užitek. Otevřete v horách důl a dopravte rudu nákladním vlakem do přístavu, odkud ji ostrov může vyvážet.",
-      "tourism": "Ostrované by rádi ukázali starověké ruiny ve vnitrozemí více lidem. Chybí však přístav a ubytování pro návštěvníky a není ani autobusová linka z přístavu do města. Postavte u zříceniny hotel a zaveďte k ní autobus od osobního přístavního terminálu. Až turisté dorazí, podívejte se, kolik lidí jezdí autobusem a jaké tržby má restaurace u zříceniny.",
+      "tourism": "Ostrované by rádi ukázali starověké ruiny ve vnitrozemí více lidem. Chybí však přístav a ubytování pro návštěvníky a není ani autobusová linka z přístavu do města. Postavte u ruin hotel a zaveďte k nim autobus od terminálu výletních lodí. Až turisté dorazí, podívejte se, kolik lidí jezdí autobusem a jaké tržby má restaurace u ruin.",
       "heading": "Prosba pro starostu",
       "windowTitle": "Tutoriál",
       "marine": "Toto město na břehu zálivu zatím nemá přístav ani ropná zařízení. Získejte násypem v moři místo pro tankerové molo a přiveďte k němu ropovod z podmořského ložiska, aby se ropa mohla vyvážet. Přes ústí zálivu postavte visutý most a spojte město s ostrovem trajektem."
@@ -574,7 +574,7 @@
       },
       "tip10": {
         "title": "Velký požár",
-        "description": "V husté zástavbě se požár jedné budovy snadno rozšíří na okolní. Před katastrofami chrání kromě hasičů i dostatečné rozestupy mezi budovami."
+        "description": "V husté zástavbě se požár jedné budovy snadno rozšíří na okolní. Šíření ohně kromě hasičů zabrání i dostatečné rozestupy mezi budovami."
       },
       "tip11": {
         "title": "Kopej, co to dá",
@@ -610,7 +610,7 @@
       },
       "tip19": {
         "title": "Prozíravost",
-        "description": "Dlouhé vlaky mohou jezdit, jen když se vejdou k nástupištím všech stanic na lince. Myslete na budoucí nárůst cestujících a plánujte délku nástupišť už při stavbě stanic. Prodloužení jedné stanice nepomůže, když jsou ostatní krátké."
+        "description": "Dlouhé vlaky mohou jezdit, jen když se vejdou k nástupištím všech stanic na lince. Myslete na budoucí nárůst cestujících a plánujte délku nástupišť už při stavbě stanic. Prodloužit nástupiště jen v jedné stanici nepomůže, když jsou jinde krátká."
       },
       "tip20": {
         "title": "Pod zem s tím",

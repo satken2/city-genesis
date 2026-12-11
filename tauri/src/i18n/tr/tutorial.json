@@ -13,11 +13,11 @@
       },
       "step2": {
         "title": "Kamerayı hareket ettirin",
-        "description": "Kamerayı şu kontrollerle hareket ettirebilirsiniz: sol tuşla sürükleyerek bakış noktasını kaydırın, sağ tuşla sürükleyerek döndürün; W/A/S/D (ok tuşları) ile hareket edin, Q/E ile döndürün, R/F ile yüksekliği değiştirin, fare tekerleğiyle yakınlaştırıp uzaklaştırın. İstediğiniz gibi deneyin, sonra “İleri” düğmesine basın."
+        "description": "Sol tuşla sürükleyerek bakış noktasını kaydırın, sağ tuşla sürükleyerek döndürün. Klavyede W/A/S/D veya ok tuşlarıyla hareket edebilir, Q/E ile döndürebilir, R/F ile yüksekliği ayarlayabilirsiniz. Fare tekerleğiyle yakınlaştırıp uzaklaştırın. Kontrolleri denedikten sonra “$t(tutorial.nextButton)” düğmesine basın."
       },
       "step3": {
         "title": "Uçuş modu ve sinema modu",
-        "description": "Kameranın iki özel modu var. “Uçuş modu” Shift+F ile başlar; W/A/S/D ile baktığınız yöne ilerler, fareyle etrafa bakar, R/F ile yükselip alçalırsınız. Esc ile çıkabilirsiniz. “Sinema modu” ekranın sol üstündeki düğmeyle başlar ve şehrin çevresinde dolaşarak manzarayı izlemenizi sağlar. Fareyle etrafa bakın; Shift ile çevresinde dönme ve ilerleme arasında geçiş yapın, Space ile duraklatın, Backspace ile geri oynatın, Esc ile çıkın. Her iki modda da ekrandaki paneller gizlenir ve Esc ile çıktığınızda geri gelir. Denemeyi bitirince iki moddan da çıkıp “İleri” düğmesine basın."
+        "description": "“Uçuş modu” Shift+F ile başlar. W/A/S/D ile baktığınız yöne göre ilerler, fareyle etrafa bakar, R/F ile yükselip alçalırsınız. Esc ile çıkılır. “Sinema modu” ekranın sol üstündeki düğmeyle başlar. Kamera şehrin çevresinde döner, siz de fareyle etrafa bakabilirsiniz. Shift ile çevresinde dönme ve ilerleme arasında geçiş yapın, Space ile duraklatın, Backspace ile geri oynatın. İki modda da ekrandaki paneller gizlenir. Denedikten sonra Esc ile normal ekrana dönün ve “$t(tutorial.nextButton)” düğmesine basın."
       },
       "step4": {
         "title": "Şehrin sınırına göz atın",
@@ -25,7 +25,7 @@
       },
       "step5": {
         "title": "Şehir kendi kendine büyüsün",
-        "run": "Önce zamanı ilerletelim. Kokpitteki “Başlat” düğmesine bir kez basarak zamanı yalnızca bir kez ilerletin.",
+        "run": "Önce zamanı ilerletelim. Kokpitteki “Başlat” düğmesine basarak zamanı yalnızca bir kez ilerletin.",
         "proposal": "Boş parseller azalınca şehir, bir turun sonunda yol ağını genişletmeyi önerir. Haritadaki çizgiler yeni yollar, kareler ise yollar tamamlandığında oluşacak parsellerdir. Tahmini maliyeti kontrol edin ve öneriyi onaylamak için “Tamam” düğmesine basın.",
         "explain": "Onaylanan yollar “İnşaat planlandı” durumuna geçer. Tamamlandıklarında boylarınca parseller oluşur ve sakinler ile şirketler bina yapmaya başlar. Öneriyi beklemeniz gerekmez: Simge panelindeki “Otomatik şehir geliştirme” ile bir alanı boyayarak da şehri genişletebilirsiniz. Şimdi kendi elinizle bir yol yapalım. “İleri” düğmesine basın."
       },
@@ -133,7 +133,7 @@
       "turnSystem": "Bu oyun tur tabanlıdır. Siz kararlarınızı düşünürken ya da düzenleme yaparken şehir değişmez.",
       "turnAdvance": "Zaman yalnızca sayaç 0’a indiğinde veya “Başlat” düğmesine bastığınızda bir ay ya da bir hafta ilerler.",
       "turnTimer": "Soldaki sayaç, turun otomatik olarak başlamasına kalan süreyi gösterir.",
-      "turnTimerControl": "Bu süre yalnızca bir rehberdir. Süre yetmezse + düğmesiyle uzatabilir veya sayaca tıklayarak durdurabilirsiniz. Süre eklemenin herhangi bir cezası yoktur.",
+      "turnTimerControl": "Ancak bu süre bağlayıcı değildir. Süre yetmezse + düğmesiyle uzatabilir veya sayaca tıklayarak durdurabilirsiniz. Süre eklemenin herhangi bir cezası yoktur.",
       "turnExecute": "Bu turda yapacak işiniz kalmadıysa sağdaki “Başlat” düğmesine basıp turu hemen ilerletebilirsiniz.",
       "turnExecuteActions": "Tıklayarak tur menüsünü açabilir, basılı tutarak menüyü açmadan turu hemen başlatabilirsiniz.",
       "display": "Göz simgesi, şehirdeki çeşitli nesneleri gizleyip göstermenizi ve renklendirmenizi sağlar.",
@@ -141,22 +141,22 @@
       "tracking": "Güvenlik kamerası simgesiyle sakinleri adıyla arayabilir, merak ettiğiniz kişilerin hayatını takip edebilirsiniz.",
       "bulldozer": "Buldozer simgesi, oluşturduğunuz parselleri ve henüz plan aşamasındaki bina ile yolları siler.",
       "bulldozerLimits": "İnşaatı başlamış veya tamamlanmış bina ve yollar bu araçla silinemez; bunları yıkım işlemiyle kaldırmanız gerekir.",
-      "services": "Şimşek, su damlası ve gemi göstergeleri elektrik, su ve dış ticaret kapasitesinde ne kadar pay kaldığını gösterir. Doldukça boş kapasite azalır.",
+      "services": "Şimşek, su damlası ve gemi göstergeleri elektrik, su ve dış ticaret kapasitesinde ne kadar pay kaldığını gösterir. Gösterge doldukça talep veya işlem hacmi artmış, boş kapasite azalmış demektir.",
       "date": "Tarih, oyundaki günü gösterir. Yanındaki hava durumu simgesine tıklayıp havayı değiştirebilirsiniz. Bu yalnızca görsel bir efekttir ve şehrin gelişimini etkilemez.",
       "climate": "Sıcaklık, yağış, güneş ve rüzgâr paneli bu turun ortalama hava koşullarını gösterir. Haritaya ve tarihe göre değişir, elle değiştirilemez.",
-      "climateEffects": "Bu koşullar tarım ile rüzgâr ve güneş enerjisinin verimini etkiler. Üretim düştüğünde burayı da kontrol edin.",
+      "climateEffects": "Bu koşullar tarım ile rüzgâr ve güneş enerjisinin verimini etkiler. Tarım ürünlerinin veya yenilenebilir enerjinin üretimi düşükse burayı da kontrol edin.",
       "score": "“Puan”, sakinlerin bu şehirdeki yaşamdan genel olarak ne kadar memnun olduğunu gösterir. Düşükse halkı neyin zorladığına bakın.",
       "budget": "“Bütçe”, önceki turun gelirine karşılık sonraki turun tahmini giderini gösterir. Sola kayıyorsa gider geliri aşıyordur; sağa kayıyorsa paranız artıyor demektir.",
       "budgetShortage": "Gösterge sola kaydığında para yetmiyor demektir. Nakit sıkıntısına düşmemek için kamu tesislerinin çalışma oranını düşürün veya süren inşaatları duraklatın.",
       "budgetSurplus": "Gösterge sağa kaydığında elinizde fazla para vardır. Kasada para biriktirmek şehri büyütmez; yatırım yapıp şehri geliştirin.",
-      "notifications": "Siren simgesi uyarı ve dikkat bildirimleridir. Yanıp sönüyorsa veya sarı bir sayı görünüyorsa şehirde bir sorun vardır.",
+      "notifications": "Siren simgesi uyarıları ve dikkat edilmesi gereken durumları gösterir. Yanıp sönüyorsa veya sarı bir sayı görünüyorsa şehirde bir sorun vardır.",
       "notificationActions": "Simgeye tıklayarak yaşanan sorunları ve nedenlerini ayrıntılı biçimde inceleyebilirsiniz.",
       "grading": "Şimdi soldaki düğmelere yukarıdan aşağıya bakalım. Bu düğme bina yapması zor yamaçları düzleştirir veya denizi doldurup yeni arazi açar.",
       "road": "Bu düğmeyle yollar, demiryolları, elektrik hatları ve su boruları çekebilirsiniz.",
-      "land": "Bina dikmeden önce “Parseller” gerekir. Yol çektiğinizde uygun boyutta parseller otomatik oluşur; isterseniz bu düğmeyle istediğiniz yerde ve şekilde kendiniz de oluşturabilirsiniz.",
+      "land": "Bina yapmadan önce “Parseller” oluşturmanız gerekir. Yol çektiğinizde uygun boyutta parseller otomatik oluşur; isterseniz bu düğmeyle istediğiniz yerde ve şekilde kendiniz de oluşturabilirsiniz.",
       "district": "Mahalleler, şehri ayrı ayrı yönetebileceğiniz bölümlere ayırır; her biri için yapı kuralları koyabilir ve ekonomi istatistiklerini görebilirsiniz. Otomatik oluşurlar ama buradan istediğiniz şekli verebilirsiniz.",
       "construction": "Buradan belediye olarak bina planlayabilirsiniz. Sadece kamu tesisleri değil, her türden binayı buradan dikebilirsiniz.",
-      "constructionPublic": "Konutlar, ofisler ve dükkanlar genelde özel yapı olarak kendiliğinden ortaya çıkar. Bunları belediye inşa ederse kamu konutu, kamu ofisi veya kamu ticaret alanı olur.",
+      "constructionPublic": "Konutlar, ofisler ve ticari tesisler genelde özel yapı olarak kendiliğinden ortaya çıkar. Bunları belediye inşa ederse kamu konutu, kamu ofisi veya kamu ticaret alanı olur.",
       "transport": "“Toplu taşıma” düğmesi otobüs, tren ve monoray hatları kurar. Bunun için önce altındaki yol veya rayların yapılmış olması gerekir.",
       "propPlacement": "“Dekor nesneleri” şehrin görünümünü güzelleştiren süslerdir. Her zaman ücretsiz ekleyip silebilirsiniz ama yalnızca görsel amaçlıdır; ne kadar koyarsanız koyun şehrin gelişimini etkilemez.",
       "cityDevelopment": "Bu düğme haritada işaretlediğiniz alana yolları ve parselleri topluca yerleştirir. Şehir büyürken her yolu tek tek elle çekmek zorlaştığında işinizi kolaylaştırır.",
@@ -303,15 +303,15 @@
       },
       "step12": {
         "title": "Demiryolu inşaatını gözden geçirin",
-        "description": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini diğer demiryolu projelerinizde de kullanın.",
-        "open": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini diğer demiryolu projelerinizde de kullanın.",
-        "variant": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini diğer demiryolu projelerinizde de kullanın.",
-        "start": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini diğer demiryolu projelerinizde de kullanın.",
-        "end": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini diğer demiryolu projelerinizde de kullanın.",
-        "confirm": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini diğer demiryolu projelerinizde de kullanın.",
-        "town": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini diğer demiryolu projelerinizde de kullanın.",
-        "new": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini diğer demiryolu projelerinizde de kullanın.",
-        "east": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini diğer demiryolu projelerinizde de kullanın."
+        "description": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini başka hatlar döşerken de kullanabilirsiniz.",
+        "open": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini başka hatlar döşerken de kullanabilirsiniz.",
+        "variant": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini başka hatlar döşerken de kullanabilirsiniz.",
+        "start": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini başka hatlar döşerken de kullanabilirsiniz.",
+        "end": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini başka hatlar döşerken de kullanabilirsiniz.",
+        "confirm": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini başka hatlar döşerken de kullanabilirsiniz.",
+        "town": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini başka hatlar döşerken de kullanabilirsiniz.",
+        "new": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini başka hatlar döşerken de kullanabilirsiniz.",
+        "east": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini başka hatlar döşerken de kullanabilirsiniz."
       }
     },
     "complete": {
@@ -549,7 +549,7 @@
         "description": "Kamu güvenliğinin zayıf olduğu bir ortamda büyüyen vatandaşlarda suça yatkınlık yetişkinlikte de sürer. Polis denetimini ve çocukların büyüdüğü ortamın iyileştirilmesini sürdürün. Kamu güvenliğini kökten iyileştirmek en az bir kuşak sürer."
       },
       "tip3": {
-        "title": "Yolu açın!",
+        "title": "Yol açın!",
         "description": "İtfaiye ancak olay yerine ulaşabildiğinde işe yarar. İtfaiye istasyonu olsa bile çok uzaktaysa ya da oraya giden yollar tıkalıysa hasar büyür. Bütçeyle birlikte tesislerin yerleşimini ve olay yerine giden yolları da gözden geçirin."
       },
       "tip5": {
@@ -585,7 +585,7 @@
         "description": "Belediye başkanı olarak konut veya ticari bina yaptırırsanız kiracılardan kira geliri elde edebilirsiniz. Boş birimler gelir getirmez; bu yüzden hangi kullanımlara talep olduğunu, çevredeki boş birimleri ve konumu kontrol edin."
       },
       "tip13": {
-        "title": "Suyunu çıkarın",
+        "title": "Son damlasına kadar sağın",
         "description": "Vergi oranları yalnızca belediyenin gelirini değil, şirketlerin yükünü ve kârlılığını da etkiler. Geliştirmek istediğiniz sektörün vergi yükünü hafifletmek gibi, sanayi politikası aracı olarak da kullanılabilir. Vergi geliri yetmediğinde de hepsini birden artırmadan önce her sektörün durumuna bakın."
       },
       "tip14": {
@@ -613,7 +613,7 @@
         "description": "Uzun trenler ancak hattaki her istasyonun peronuna sığıyorsa kullanılabilir. Gelecekte artacak yolculara hazırlıklı olmak için peron uzunluğunu istasyonu yaparken düşünün. Tek bir istasyonu uzatsanız bile diğer istasyonlar kısaysa kısıtlama devam eder."
       },
       "tip20": {
-        "title": "Halının altına süpür",
+        "title": "Halının altına süpürün",
         "description": "Yeraltına alınan yollar gürültü ve hava kirliliği yaymaz; konut bölgelerinin yaşam çevresini korumak için iyi bir seçenektir. Bazı sorunlar gerçekten de gömülerek çözülebilir."
       },
       "tip21": {
