@@ -181,6 +181,7 @@
     "load": "불러오기",
     "options": "옵션",
     "quit": "종료",
+    "confirmQuit": "게임을 종료하시겠습니까?",
     "quitting": "종료 중...",
     "assetManager": "에셋 관리자"
   },

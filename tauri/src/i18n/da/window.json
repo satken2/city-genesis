@@ -181,6 +181,7 @@
     "load": "Indlæs",
     "options": "Indstillinger",
     "quit": "Afslut",
+    "confirmQuit": "Vil du afslutte spillet?",
     "quitting": "Afslutter…",
     "assetManager": "Assetadministration"
   },

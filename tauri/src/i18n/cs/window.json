@@ -181,6 +181,7 @@
     "load": "Načíst",
     "options": "Možnosti",
     "quit": "Ukončit",
+    "confirmQuit": "Ukončit hru?",
     "quitting": "Ukončuje se…",
     "assetManager": "Správce assetů"
   },

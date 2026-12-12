@@ -181,6 +181,7 @@
     "load": "Läs in",
     "options": "Alternativ",
     "quit": "Avsluta",
+    "confirmQuit": "Vill du avsluta spelet?",
     "quitting": "Avslutar…",
     "assetManager": "Resurshanterare"
   },

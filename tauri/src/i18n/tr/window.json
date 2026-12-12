@@ -181,6 +181,7 @@
     "load": "Yükle",
     "options": "Seçenekler",
     "quit": "Çıkış",
+    "confirmQuit": "Oyundan çıkmak istiyor musunuz?",
     "quitting": "Çıkılıyor...",
     "assetManager": "Varlık yöneticisi"
   },

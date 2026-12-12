@@ -181,6 +181,7 @@
     "load": "ロード",
     "options": "オプション",
     "quit": "終了",
+    "confirmQuit": "ゲームを終了しますか？",
     "quitting": "終了中...",
     "assetManager": "アセットマネージャー"
   },

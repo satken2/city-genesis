@@ -10,6 +10,7 @@ using Object = UnityEngine.Object;
 internal sealed class HouseholdRoomBuilder : IInteriorRoomBuilder
 {
     public const string Kind = "household";
+    public const string ExitDoor = "household_door";
     internal bool Powered { get; private set; }
     private readonly Dictionary<(Material, Color), Material> tinted = new();
 
@@ -102,6 +103,15 @@ internal sealed class HouseholdRoomBuilder : IInteriorRoomBuilder
 
         float halfDepth = room.z * .5f;
         Part(Shell(room), root, Vector3.zero);
+        // 建具は背面の壁と一体のメッシュなので、扉の幅と高さにだけ判定を置く。
+        var door = new GameObject(ExitDoor);
+        door.transform.SetParent(root, false);
+        door.transform.localPosition = new Vector3(0f, 1.07f, -halfDepth + .075f);
+        door.AddComponent<BoxCollider>().size = new Vector3(.99f, 2.14f, .15f);
+        var exit = door.AddComponent<InteriorHotspot>();
+        exit.Configure(ExitDoor, request.GetLabel(ExitDoor, "Leave room (hold)"), holdDuration: InteriorHotspot.ExitHoldDuration);
+        hotspots.Add(exit);
+
         var sofa = Furniture("sofa");
         Part("shelf", sofa, new Vector3(0, 1.49f, -.298f));
         var stand = Furniture("console");

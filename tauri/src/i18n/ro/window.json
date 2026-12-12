@@ -181,6 +181,7 @@
     "load": "Încarcă",
     "options": "Opțiuni",
     "quit": "Ieșire",
+    "confirmQuit": "Vrei să ieși din joc?",
     "quitting": "Se închide…",
     "assetManager": "Manager de conținut"
   },

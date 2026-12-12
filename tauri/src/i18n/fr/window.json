@@ -181,6 +181,7 @@
     "load": "Charger",
     "options": "Options",
     "quit": "Quitter",
+    "confirmQuit": "Quitter le jeu ?",
     "quitting": "Fermeture...",
     "assetManager": "Gestionnaire de ressources"
   },

@@ -133,7 +133,8 @@ export type InteriorStateEvent = {
   steam_persona_name?: string | null;
 };
 export const IPC_EVENT_INTERIOR_STATE = "interior:state";
-/** 室内の操作確定。mayor_chair は Unity で長押しが完了したときだけ通知される。 */
+/** 市長室の扉はメニューで quit_game、都市で return_to_top を通知し、UI が確認する。
+ * mayor_chair は長押し完了時に通知する。住宅の扉は Unity 内で退出まで行う。 */
 export type InteriorHotspotEvent = { kind: string; hotspot: string };
 export const IPC_EVENT_INTERIOR_HOTSPOT_CLICKED = "interior:hotspot_clicked";
 /**

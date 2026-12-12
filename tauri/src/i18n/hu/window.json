@@ -181,6 +181,7 @@
     "load": "Betöltés",
     "options": "Beállítások",
     "quit": "Kilépés",
+    "confirmQuit": "Kilépsz a játékból?",
     "quitting": "Kilépés…",
     "assetManager": "Eszközkezelő"
   },

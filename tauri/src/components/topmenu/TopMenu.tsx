@@ -9,6 +9,7 @@ import assetManagerIcon from "../../assets/images/menu/display-building.svg";
 import settingIcon from "../../assets/images/setting.png";
 import "./TopMenu.css";
 import { achievementNameLabels } from "../../utils/achievements";
+import { requestConfirm } from "../../utils/confirmDialog";
 import {
   IPC_EVENT_INTERIOR_HOTSPOT_CLICKED,
   IPC_EVENT_INTERIOR_STATE,
@@ -76,6 +77,7 @@ export function TopMenu({ apiBaseUrl }: { apiBaseUrl: string }) {
     new_game: tRef.current("topmenu.newGame"),
     load_game: tRef.current("topmenu.load"),
     scenario_manager: tRef.current("scenarios.manage"),
+    quit_game: tRef.current("saveLoad.quitGame"),
   }), []);
 
   const buildMenuPayload = useCallback((persona: string | null) => ({
@@ -114,6 +116,16 @@ export function TopMenu({ apiBaseUrl }: { apiBaseUrl: string }) {
     }
   }, [buildMenuLabels, buildMenuPayload]);
 
+  const handleQuit = useCallback(async () => {
+    setQuitting(true);
+    try {
+      await invoke("exit_app");
+    } catch (error) {
+      setQuitting(false);
+      console.error("[TopMenu] handleQuit error:", error);
+    }
+  }, []);
+
   useEffect(() => {
     if (!apiBaseUrl) return;
     let active = true;
@@ -130,6 +142,18 @@ export function TopMenu({ apiBaseUrl }: { apiBaseUrl: string }) {
   useEffect(() => {
     let disposed = false;
     const unlisteners: (() => void)[] = [];
+
+    const confirmDoorExit = async () => {
+      const generation = enterGenerationRef.current;
+      const confirmed = await requestConfirm({
+        titleKey: "saveLoad.quitGame",
+        message: tRef.current("topmenu.confirmQuit"),
+        confirmLabel: tRef.current("topmenu.quit"),
+        tone: "danger",
+      });
+      if (confirmed && !disposed && menuActiveRef.current && generation === enterGenerationRef.current)
+        await handleQuit();
+    };
 
     const bind = async () => {
       const uConn = await appWindow.listen<{ connected: boolean }>("backend-connection", (event) => {
@@ -182,7 +206,12 @@ export function TopMenu({ apiBaseUrl }: { apiBaseUrl: string }) {
       unlisteners.push(uReconnect);
 
       const uHotspot = await listen<InteriorHotspotEvent>(IPC_EVENT_INTERIOR_HOTSPOT_CLICKED, ({ payload }) => {
-        if (disposed || !menuActiveRef.current || !coreAvailableRef.current || payload.kind !== "mayor_office") return;
+        if (disposed || !menuActiveRef.current || payload.kind !== "mayor_office") return;
+        if (payload.hotspot === "quit_game") {
+          void confirmDoorExit().catch(console.error);
+          return;
+        }
+        if (!coreAvailableRef.current) return;
         if (payload.hotspot === "new_game") {
           void invoke("open_registered_window", { windowType: "new_game" }).catch(console.error);
         } else if (payload.hotspot === "load_game") {
@@ -244,7 +273,7 @@ export function TopMenu({ apiBaseUrl }: { apiBaseUrl: string }) {
       disposed = true;
       for (const unlisten of unlisteners) unlisten();
     };
-  }, [appWindow, enterMenuOffice]);
+  }, [appWindow, enterMenuOffice, handleQuit]);
 
   // Retry entering the 3D mayor's office once backend connectivity comes up (send_window_action requires it).
   useEffect(() => {
@@ -272,15 +301,6 @@ export function TopMenu({ apiBaseUrl }: { apiBaseUrl: string }) {
       await invoke("open_registered_window", { windowType: "settings" });
     } catch (error) {
       console.error("[TopMenu] failed to open settings", error);
-    }
-  }
-
-  async function handleQuit() {
-    setQuitting(true);
-    try {
-      await invoke("exit_app");
-    } catch (error) {
-      console.error("[TopMenu] handleQuit error:", error);
     }
   }
 

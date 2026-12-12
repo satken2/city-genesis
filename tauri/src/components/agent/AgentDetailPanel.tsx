@@ -560,6 +560,7 @@ export function AgentDetailPanel({
           windowType: "agent_detail",
           kind: "household",
           buildingId: homeId,
+          labels: { household_door: t("mayorOffice.leaveChairTooltip") },
           payload: { household_id: householdId, use_loading_overlay: true, allow_gameplay_ui: true },
         });
         return;

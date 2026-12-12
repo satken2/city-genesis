@@ -181,6 +181,7 @@
     "load": "Carregar",
     "options": "Opções",
     "quit": "Sair",
+    "confirmQuit": "Sair do jogo?",
     "quitting": "Saindo...",
     "assetManager": "Gerenciador de assets"
   },

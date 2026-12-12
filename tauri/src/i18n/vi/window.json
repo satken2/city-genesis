@@ -181,6 +181,7 @@
     "load": "Tải",
     "options": "Tùy chọn",
     "quit": "Thoát",
+    "confirmQuit": "Thoát trò chơi?",
     "quitting": "Đang thoát…",
     "assetManager": "Trình quản lý tài nguyên"
   },

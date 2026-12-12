@@ -181,6 +181,7 @@
     "load": "Laden",
     "options": "Opties",
     "quit": "Afsluiten",
+    "confirmQuit": "Wil je het spel afsluiten?",
     "quitting": "Afsluiten…",
     "assetManager": "Assetbeheer"
   },

@@ -46,7 +46,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     private static readonly Vector3 WhiteboardLocalEuler = new Vector3(0f, -10f, 0f);
     private static readonly Vector3 WhiteboardLocalScale = new Vector3(1.10f, 1.046f, 1.0f);
     private static readonly Vector3 ChairLocalPos = new Vector3(0.55f, 0f, 1.36f);
-    private const float ChairHoldDuration = 1f;
+    private static readonly Vector3 DoorLocalPos = new Vector3(3f, 0f, -3.083f);
     private static readonly Vector3 ChairLocalEuler = new Vector3(0f, 8f, 0f);
     private static readonly Vector3 CurtainLeftLocalPos = new Vector3(-3.28f, 0f, 2.81f);
     private static readonly Vector3 CurtainRightLocalPos = new Vector3(3.28f, 0f, 2.81f);
@@ -86,6 +86,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     private GameObject cityEmblemGo;
     private GameObject cityFlagGo;
     private GameObject chairGo;
+    private InteriorHotspot door;
     private MayorOfficeTrophies trophies;
 
     private const string TransitionShaderPath = "Shaders/InteriorTransition";
@@ -152,7 +153,14 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         deskBooksGo = InstantiatePart("desk_books", root, Vector3.zero, Quaternion.identity);
         bookshelfGo = InstantiatePart("bookshelf", root, Vector3.zero, Quaternion.identity);
         InstantiatePart("trophy_shelf", root, Vector3.zero, Quaternion.identity);
-        trophies = new MayorOfficeTrophies(root, request, hotspots);
+        trophies = new MayorOfficeTrophies(root, request, hotspots, ResolveTransitionShader());
+        var doorGo = InstantiatePart("office_door", root, DoorLocalPos, Quaternion.identity);
+        if (doorGo != null)
+        {
+            door = doorGo.AddComponent<InteriorHotspot>();
+            ConfigureDoor(request, isMenu, !isLoadingBackdrop && !isLoadReveal);
+            hotspots.Add(door);
+        }
 
         if (!useWindowlessShell)
         {
@@ -245,7 +253,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         chairGo = InstantiatePart("chair", root, ChairLocalPos, Quaternion.Euler(ChairLocalEuler));
         if (chairGo != null && !isMenu && !isLoadingBackdrop && !isLoadReveal)
         {
-            AddHotspot(chairGo, "mayor_chair", request.GetLabel("mayor_chair", "Take Office (Hold)"), true, hotspots, ChairHoldDuration, showIdleCue: true);
+            AddHotspot(chairGo, "mayor_chair", request.GetLabel("mayor_chair", "Take Office (Hold)"), true, hotspots, InteriorHotspot.ExitHoldDuration, showIdleCue: true);
         }
 
         SetCurtainOpen(curtainStartsClosed ? 0f : 1f);
@@ -279,6 +287,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         trophies?.Refresh();
 
         bool isLoadReveal = request.Variant == "load_reveal";
+        ConfigureDoor(request, false, !isLoadReveal);
         allowDaylight = !placement.IsIsolated;
         bool curtainStartsClosed = request.GetPayloadBool("curtain_closed", true);
 
@@ -291,7 +300,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
 
         if (chairGo != null && !isLoadReveal)
         {
-            AddHotspot(chairGo, "mayor_chair", request.GetLabel("mayor_chair", "Take Office (Hold)"), true, hotspots, ChairHoldDuration, showIdleCue: true);
+            AddHotspot(chairGo, "mayor_chair", request.GetLabel("mayor_chair", "Take Office (Hold)"), true, hotspots, InteriorHotspot.ExitHoldDuration, showIdleCue: true);
         }
 
         string nextWhiteboardPng = request.GetPayloadString("whiteboard_png_base64");
@@ -413,6 +422,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         frameLight = null;
         cityFlagGo = null;
         chairGo = null;
+        door = null;
     }
 
     // 読み込み中に遅れて届いた写真で展示が変わらないよう、掲示済みの状態を保つ。
@@ -1001,10 +1011,19 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         return spot;
     }
 
-    private static void ClearHotspotsFromRoom(Transform root, List<InteriorHotspot> hotspots, Transform keepRoot)
+    private void ConfigureDoor(InteriorEnterRequest request, bool isMenu, bool interactive)
+    {
+        if (door == null) return;
+        // メニューと都市で同じ扉を使う。通知が切り替えをまたいでも退出先を取り違えないようにする。
+        string action = isMenu ? "quit_game" : "return_to_top";
+        string label = request.GetLabel(action, isMenu ? "Quit Game" : "Return to Main Menu");
+        door.Configure(action, interactive ? label : "", interactive, showIdleCue: interactive);
+    }
+
+    private void ClearHotspotsFromRoom(Transform root, List<InteriorHotspot> hotspots, Transform keepRoot)
     {
         bool Keep(InteriorHotspot spot) =>
-            spot != null && keepRoot != null && spot.transform.IsChildOf(keepRoot);
+            spot != null && (spot == door || (keepRoot != null && spot.transform.IsChildOf(keepRoot)));
 
         foreach (InteriorHotspot spot in root.GetComponentsInChildren<InteriorHotspot>(true))
         {

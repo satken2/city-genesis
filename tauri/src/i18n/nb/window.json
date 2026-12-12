@@ -181,6 +181,7 @@
     "load": "Last inn",
     "options": "Innstillinger",
     "quit": "Avslutt",
+    "confirmQuit": "Vil du avslutte spillet?",
     "quitting": "Avslutter …",
     "assetManager": "Ressursbehandler"
   },

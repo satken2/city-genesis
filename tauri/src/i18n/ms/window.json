@@ -181,6 +181,7 @@
     "load": "Muat",
     "options": "Pilihan",
     "quit": "Keluar",
+    "confirmQuit": "Keluar daripada permainan?",
     "quitting": "Sedang keluar...",
     "assetManager": "Pengurus aset"
   },

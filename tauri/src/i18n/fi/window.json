@@ -181,6 +181,7 @@
     "load": "Lataa",
     "options": "Asetukset",
     "quit": "Lopeta",
+    "confirmQuit": "Haluatko lopettaa pelin?",
     "quitting": "Lopetetaan…",
     "assetManager": "Sisällönhallinta"
   },

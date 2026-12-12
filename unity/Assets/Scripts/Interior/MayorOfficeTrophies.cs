@@ -66,23 +66,27 @@ internal sealed class MayorOfficeTrophies : IDisposable
         return (id, new Vector3(x, y, z), new Vector3(.06f, .29f, .34f), null);
     }
 
-    private readonly bool showAll = Debug.isDebugBuild;
     private readonly SteamService steam;
     private readonly InteriorHotspot[] spots;
     private readonly Material material;
+    private readonly Material preview;
 
     public Transform Root { get; }
 
-    public MayorOfficeTrophies(Transform parent, InteriorEnterRequest request, List<InteriorHotspot> hotspots)
+    public MayorOfficeTrophies(Transform parent, InteriorEnterRequest request, List<InteriorHotspot> hotspots, Shader transitionShader)
     {
         steam = SteamService.Instance;
-        if (!showAll && (steam == null || !steam.Initialized)) return;
 
         Root = new GameObject("AchievementTrophies").transform;
         Root.SetParent(parent, false);
         material = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = "Achievement Trophy" };
         material.SetColor("_BaseColor", new Color(.76f, .55f, .29f));
         material.SetFloat("_Smoothness", .35f);
+        // 室内演出用シェーダーは最前面だけを透かすため、複数の部品が重なる模型も同じ濃さになる。
+        preview = new Material(transitionShader) { name = "Locked Achievement Preview" };
+        preview.SetColor("_BaseColor", new Color(1f, .81f, .49f));
+        preview.SetFloat("_TransitionOpacity", .28f);
+        preview.SetColor("_TransitionGlow", new Color(.25f, .16f, .07f));
 
         spots = new InteriorHotspot[Slots.Length];
         for (int i = 0; i < Slots.Length; i++)
@@ -109,21 +113,19 @@ internal sealed class MayorOfficeTrophies : IDisposable
         }
 
         Refresh();
-        if (!showAll) steam.AchievementsChanged += Refresh;
+        if (steam != null) steam.AchievementsChanged += Refresh;
     }
 
     public void ApplyLabels(InteriorEnterRequest request)
     {
-        if (spots == null) return;
         foreach (var spot in spots)
             spot.TooltipLabel = request.GetLabel(spot.HotspotId, spot.TooltipLabel);
     }
 
     public void Refresh()
     {
-        if (spots == null) return;
         foreach (var spot in spots)
-            spot.gameObject.SetActive(showAll || steam.IsAchievementUnlocked(spot.HotspotId));
+            spot.SetHoverPreview(steam != null && steam.IsAchievementUnlocked(spot.HotspotId) ? null : preview);
     }
 
     public void Dispose()
@@ -131,5 +133,6 @@ internal sealed class MayorOfficeTrophies : IDisposable
         if (steam != null) steam.AchievementsChanged -= Refresh;
         HoverMaterials.Release(material);
         if (material != null) UnityEngine.Object.Destroy(material);
+        if (preview != null) UnityEngine.Object.Destroy(preview);
     }
 }

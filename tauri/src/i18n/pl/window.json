@@ -181,6 +181,7 @@
     "load": "Wczytaj",
     "options": "Opcje",
     "quit": "Wyjdź",
+    "confirmQuit": "Czy chcesz zakończyć grę?",
     "quitting": "Zamykanie...",
     "assetManager": "Menedżer zasobów"
   },

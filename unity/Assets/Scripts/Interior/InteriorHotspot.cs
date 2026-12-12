@@ -11,6 +11,7 @@ using UnityEngine.Rendering;
 public sealed class InteriorHotspot : MonoBehaviour
 {
     public const float CueCycleDuration = 5.0f;
+    public const float ExitHoldDuration = 1f;
 
     private const string CueShaderPath = "Shaders/InteriorHotspotCue";
     private const string CueShaderName = "CityGenesis/InteriorHotspotCue";
@@ -49,6 +50,7 @@ public sealed class InteriorHotspot : MonoBehaviour
     private float cueVisibility;
     private bool hovered;
     private bool highlightWhenNotInteractable;
+    private Material hoverPreview;
 
     private sealed class RendererEntry
     {
@@ -142,10 +144,24 @@ public sealed class InteriorHotspot : MonoBehaviour
         bool next = value && (Interactable || highlightWhenNotInteractable);
         if (hovered == next) return;
         hovered = next;
+        ApplyHover(updateVisibility: hoverPreview != null);
+    }
+
+    // 未解除の展示は当たり判定だけを常に残す。ホバー中に解除された場合も即座に通常表示へ戻す。
+    public void SetHoverPreview(Material preview)
+    {
+        if (hoverPreview == preview) return;
+        hoverPreview = preview;
+        ApplyHover(updateVisibility: true);
+    }
+
+    private void ApplyHover(bool updateVisibility)
+    {
         for (int i = 0; i < entries.Count; i++)
         {
             RendererEntry entry = entries[i];
             if (entry.Renderer == null) continue;
+            if (updateVisibility) entry.Renderer.enabled = hoverPreview == null || hovered;
             if (!hovered)
             {
                 entry.Renderer.sharedMaterials = entry.Originals;
@@ -154,7 +170,9 @@ public sealed class InteriorHotspot : MonoBehaviour
             var highlighted = new Material[entry.Originals.Length];
             for (int m = 0; m < entry.Originals.Length; m++)
             {
-                highlighted[m] = HoverMaterials.Get(entry.Originals[m]) ?? entry.Originals[m];
+                highlighted[m] = hoverPreview != null
+                    ? hoverPreview
+                    : HoverMaterials.Get(entry.Originals[m]) ?? entry.Originals[m];
             }
             entry.Renderer.sharedMaterials = highlighted;
         }

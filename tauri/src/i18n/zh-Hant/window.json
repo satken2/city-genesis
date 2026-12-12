@@ -181,6 +181,7 @@
     "load": "讀檔",
     "options": "選項",
     "quit": "結束",
+    "confirmQuit": "要結束遊戲嗎？",
     "quitting": "結束中...",
     "assetManager": "素材管理器"
   },

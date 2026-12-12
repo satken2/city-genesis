@@ -22,6 +22,8 @@ import { useTranslation } from "react-i18next";
 import { PLAY_MODE_TUTORIAL } from "../../constants";
 import { achievementNameLabels } from "../../utils/achievements";
 import { buildApiUrl, fetchApi } from "../../utils/api";
+import { requestConfirm, showNotice } from "../../utils/confirmDialog";
+import { describeError } from "../../utils/errors";
 import {
   IPC_EVENT_INTERIOR_HOTSPOT_CLICKED,
   IPC_EVENT_INTERIOR_STATE,
@@ -41,7 +43,7 @@ import {
   renderWhiteboardPngBase64,
 } from "./nameplateDrawing";
 
-const KEEP_WINDOW_TYPES = ["tips", "development_notice", "mayor_office_name", "city_insignia"];
+const KEEP_WINDOW_TYPES = ["tips", "development_notice", "mayor_office_name", "city_insignia", "confirm_dialog"];
 const LOAD_REVEAL_KEEP_WINDOW_TYPES = ["tips"];
 export const EVENT_MAYOR_OFFICE_CLOSING = "mayor-office:closing";
 
@@ -162,6 +164,22 @@ export function MayorOfficeLetterWindow({
     let disposed = false;
     const unlisteners: (() => void)[] = [];
 
+    const confirmReturnToTop = async () => {
+      const confirmed = await requestConfirm({
+        titleKey: "saveLoad.returnToTop",
+        message: tRef.current("saveLoad.confirmReturnToTop"),
+        confirmLabel: tRef.current("saveLoad.returnToTop"),
+        tone: "danger",
+      });
+      // 確認中に椅子や Esc で退出した場合は、その後の都市に操作を持ち越さない。
+      if (!confirmed || disposed || exitingRef.current) return;
+      try {
+        await invoke("end_session");
+      } catch (error) {
+        if (!disposed && !exitingRef.current) await showNotice({ message: describeError(error, tRef.current) });
+      }
+    };
+
     const bindListeners = async (): Promise<boolean> => {
       const u1 = await listen<InteriorHotspotEvent>(IPC_EVENT_INTERIOR_HOTSPOT_CLICKED, ({ payload }) => {
         if (disposed || exitingRef.current || isLoadReveal || payload.kind !== "mayor_office") return;
@@ -174,6 +192,8 @@ export function MayorOfficeLetterWindow({
           void invoke("open_registered_window", { windowType: "city_insignia" }).catch(console.error);
         } else if (payload.hotspot === "mayor_chair") {
           void finishAndCloseRef.current(true);
+        } else if (payload.hotspot === "return_to_top") {
+          void confirmReturnToTop().catch(console.error);
         }
       });
       if (disposed) { u1(); return false; }
@@ -329,6 +349,7 @@ export function MayorOfficeLetterWindow({
                 nameplate: tRef.current("newGame.cityNameLabel"),
                 city_flag: tRef.current("newGame.insigniaLabel"),
                 mayor_chair: tRef.current(isVisit ? "mayorOffice.leaveChairTooltip" : "mayorOffice.chairTooltip"),
+                return_to_top: tRef.current("saveLoad.returnToTop"),
               },
           payload,
         });

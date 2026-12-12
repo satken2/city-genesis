@@ -181,6 +181,7 @@
     "load": "Carica",
     "options": "Opzioni",
     "quit": "Esci",
+    "confirmQuit": "Vuoi uscire dal gioco?",
     "quitting": "Uscita in corso...",
     "assetManager": "Gestione asset"
   },

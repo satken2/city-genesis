@@ -1368,18 +1368,11 @@ public sealed class InteriorMode : MonoBehaviour
 
         if (!isMenuMode && !curtainOpening && Application.isFocused && InputUtil.KeyWasPressedThisFrame(Key.Escape))
         {
-            // Inauguration requires holding the chair (Esc only cancels an active hold); visits also allow Esc to leave.
-            if (viewConfig.ExitSeatLocal.HasValue && !viewConfig.AutoExitAfterCurtain)
-            {
-                if (pressedHotspot != null || !viewConfig.AllowEscapeExit)
-                    pressedHotspot = null;
-                else
-                    BeginExitTransition(viewConfig.DefaultExitTransition);
-            }
+            // 長押し中の Esc は操作の取消しに使い、訪問そのものは終了しない。
+            if (pressedHotspot != null || (!viewConfig.AllowEscapeExit && !viewConfig.AutoExitAfterCurtain))
+                pressedHotspot = null;
             else
-            {
                 BeginExitTransition(viewConfig.DefaultExitTransition);
-            }
             return;
         }
 
@@ -1671,7 +1664,10 @@ public sealed class InteriorMode : MonoBehaviour
         if (clicked == hitHotspot && clicked.Interactable)
         {
             PlayHotspotClickSound();
-            IpcClient.Instance?.EmitInteriorHotspotClicked(currentKind, clicked.HotspotId);
+            if (clicked.HotspotId == HouseholdRoomBuilder.ExitDoor)
+                BeginExitTransition(viewConfig.DefaultExitTransition, backOut: true);
+            else
+                IpcClient.Instance?.EmitInteriorHotspotClicked(currentKind, clicked.HotspotId);
         }
     }
 
@@ -1755,7 +1751,7 @@ public sealed class InteriorMode : MonoBehaviour
         }
     }
 
-    private void BeginExitTransition(string transition)
+    private void BeginExitTransition(string transition, bool backOut = false)
     {
         if (!active || exiting) return;
         exiting = true;
@@ -1767,14 +1763,15 @@ public sealed class InteriorMode : MonoBehaviour
         SyncControlsHudVisibility();
         CameraController.Instance?.RefreshCameraModePresentation();
         if (exitCoroutine != null) StopCoroutine(exitCoroutine);
-        exitCoroutine = StartCoroutine(ExitTransitionCoroutine(transition, sessionGeneration));
+        exitCoroutine = StartCoroutine(ExitTransitionCoroutine(transition, sessionGeneration, backOut));
     }
 
-    private IEnumerator ExitTransitionCoroutine(string transition, int expectedGeneration)
+    private IEnumerator ExitTransitionCoroutine(string transition, int expectedGeneration, bool backOut)
     {
         Vector3 targetPos = UsesIsolatedCamera && cameraRef != null ? cameraRef.transform.position : savedPos;
         Quaternion targetRot = UsesIsolatedCamera && cameraRef != null ? cameraRef.transform.rotation : savedRot;
         bool takeOffice = transition == "take_office" && viewConfig.ExitSeatLocal.HasValue;
+        backOut |= takeOffice;
         if (transition == "take_office") transition = viewConfig.DefaultExitTransition;
 
         if (transition == "pullout_overlook" && !placement.IsIsolated && roomRoot != null && cameraRef != null)
@@ -1837,7 +1834,7 @@ public sealed class InteriorMode : MonoBehaviour
                     Vector3.Lerp(c2 - c1, targetPos - c2, windowT), windowT);
                 windowControl -= tangent * (3f * uExit * uExit * (1f - uExit));
             }
-            Quaternion rFwd = Quaternion.LookRotation(takeOffice ? -fwd : fwd, Vector3.up);
+            Quaternion rFwd = Quaternion.LookRotation(backOut ? -fwd : fwd, Vector3.up);
             Vector3 startEuler = r0.eulerAngles;
             float yaw0 = startEuler.y;
             float pitch0 = startEuler.x > 180f ? startEuler.x - 360f : startEuler.x;
@@ -1862,8 +1859,8 @@ public sealed class InteriorMode : MonoBehaviour
 
                 float posT = SmoothStep01(u);
                 float turnS = Mathf.Clamp01((u - uExit) / Mathf.Max(0.05f, 1f - uExit));
-                // 室内では着席時の目線と画角を保ち、窓を抜けてから屋外の軌道に合流する。
-                float outdoorBlend = takeOffice ? SmoothStep01(turnS / 0.2f) : 1f;
+                // 椅子と住宅の扉からは室内を向いたまま後退し、窓を抜けてから画角を戻す。
+                float outdoorBlend = backOut ? SmoothStep01(turnS / 0.2f) : 1f;
                 Vector3 pos = takeOffice && u < uExit
                     ? SeatPullbackPosition(seatPos, windowControl, windowPos, u / uExit)
                     : CubicBezier(p0, c1, c2, targetPos, posT);
@@ -1902,7 +1899,7 @@ public sealed class InteriorMode : MonoBehaviour
                     IpcClient.Instance?.EmitInteriorState(true, currentKind, placement.BuildingId, "leaving", isMenuMode);
                 }
 
-                // 就任時は室内を向いたまま窓を越え、庁舎を見下ろす角度へ移る。
+                // 窓を越えてから建物を見下ろす角度へ移る。
                 float alignT = SmoothStep01(u / Mathf.Max(0.05f, uExit));
                 float oneMinusS = 1f - turnS;
                 float turnT = 3f * oneMinusS * oneMinusS * turnS * 0.45f

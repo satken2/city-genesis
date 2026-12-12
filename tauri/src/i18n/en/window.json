@@ -181,6 +181,7 @@
     "load": "Load",
     "options": "Options",
     "quit": "Quit",
+    "confirmQuit": "Quit the game?",
     "quitting": "Quitting...",
     "assetManager": "Asset Manager"
   },
