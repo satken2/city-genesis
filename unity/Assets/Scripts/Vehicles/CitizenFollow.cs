@@ -140,6 +140,8 @@ public sealed class CitizenFollow : MonoBehaviour
         if (id <= 0 || (input != null && !input.IsNormalMode)) { IpcClient.Instance?.EmitCitizenFollowState(id, false); return; }
         Stop(true);
         if (DriveMode.IsOpen) DriveMode.Instance.Close(false);
+        if (InteriorMode.IsActive && !InteriorMode.IsMenuMode && !InteriorMode.IsLoadingBackdrop)
+            InteriorMode.Instance.ForceCloseImmediate(restoreCamera: true);
         var controller = CameraController.Instance;
         if (controller != null) { controller.StopCinematicMode(); controller.SetFlyMode(false); controller.SetTopDownMode(false); }
         RadialMenuController.Instance?.CloseAndCancel();

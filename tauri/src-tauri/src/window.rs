@@ -1608,12 +1608,13 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
             );
         } else if wt == "mayor_office_letter" {
             // Exit Unity's interior mode and close companion dialogs even when hidden by Escape (no React unmount).
+            // Scope the exit to mayor_office so closing after switching directly to a household visit never closes that visit.
             let _ = ipc::send_ui_action(
                 state,
                 wt.clone(),
                 None,
                 "interior:exit".to_string(),
-                json!({}),
+                json!({ "kind": "mayor_office" }),
             );
             let _ = app.emit("mayor-office:closing", json!({}));
         }
@@ -1800,6 +1801,23 @@ pub fn close_all_popup_windows(app: &AppHandle, state: &SharedState) {
     let labels: Vec<String> = {
         let guard = state.lock();
         guard.open_windows.keys().cloned().collect()
+    };
+    for label in labels {
+        let _ = close_window_by_label(app, state, &label);
+    }
+}
+
+/// Close visible non-headless popups when entering a gameplay interior visit so leftover outdoor windows
+/// (such as the originating agent detail panel) do not cover the room while keeping headless controllers alive.
+pub fn close_non_headless_popup_windows(app: &AppHandle, state: &SharedState) {
+    let labels: Vec<String> = {
+        let guard = state.lock();
+        guard
+            .open_windows
+            .values()
+            .filter(|w| !w.hidden && !guard.registry.get(&w.window_type).is_some_and(|d| d.headless))
+            .map(|w| w.label.clone())
+            .collect()
     };
     for label in labels {
         let _ = close_window_by_label(app, state, &label);

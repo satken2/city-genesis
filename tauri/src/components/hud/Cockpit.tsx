@@ -106,7 +106,7 @@ const EXECUTE_HOLD_MS = 1000;
 export function Cockpit() {
   const { t, i18n } = useTranslation();
   const { visible, sessionId, apiBaseUrl, isLocked, populationLimitReached, cityName, population, currentDate, epochExecuting, epochSeq, playMode,
-    epochTemperature, epochPrecipitation, epochSunlight, epochWindSpeed, scheduledWorks, pendingWorks } = useHudSession();
+    epochTemperature, epochPrecipitation, epochSunlight, epochWindSpeed, scheduledWorks, pendingWorks, inInterior } = useHudSession();
   const hudGuideActive = useHudGuideActive();
   useHudGuideTarget(visible);
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
@@ -327,6 +327,13 @@ export function Cockpit() {
     };
   }, [apiBaseUrl, epochExecuting]);
 
+  // Entering an interior disables bulldozer controls; exit active bulldozer mode so Unity returns to STATE_NORMAL.
+  useEffect(() => {
+    if (!inInterior || mode !== "bulldozer") return;
+    void sendChangeState("STATE_NORMAL", undefined, "bulldozer").catch(console.error);
+    void setHudMode(null).catch(console.error);
+  }, [inInterior, mode]);
+
   /**
    * Toggle bulldozer (object removal) mode.
    * Enable sends STATE_REMOVE_OBJECTS; disable restores STATE_NORMAL in Unity.
@@ -335,6 +342,7 @@ export function Cockpit() {
    * windowType "bulldozer" is only a sender label; no window opens.
    */
   const toggleBulldozer = useCallback(async () => {
+    if (inInterior) return;
     const next = mode !== "bulldozer";
     try {
       await sendChangeState(
@@ -346,7 +354,7 @@ export function Cockpit() {
     } catch (error) {
       console.error("failed to toggle bulldozer mode", error);
     }
-  }, [mode, scenarioMode]);
+  }, [inInterior, mode, scenarioMode]);
 
   // 編集ウィンドウを開くと Rust がモードを解除するので、案内はモードから決める。
   useHintbarText(mode === "bulldozer" ? t(scenarioMode ? "hint.bulldozerInstant" : "hint.bulldozer") : "");
@@ -483,6 +491,7 @@ export function Cockpit() {
         <div className="cockpit-tools">
           {TOOL_ICONS.map((icon) => {
             const active = icon.id === "bulldozer" && mode === "bulldozer";
+            const disabled = Boolean(inInterior && icon.disabledInInterior);
             const bulldozerTooltipKey = scenarioMode
               ? (active ? "taskbar.bulldozerInstantOn" : "taskbar.bulldozerInstantOff")
               : (active ? "taskbar.bulldozerOn" : "taskbar.bulldozerOff");
@@ -495,6 +504,7 @@ export function Cockpit() {
                 type="button"
                 title={tooltip}
                 aria-pressed={icon.id === "bulldozer" ? active : undefined}
+                disabled={disabled}
                 style={{ padding: icon.padding }}
                 onClick={() => void handleToolClick(icon)}
               >

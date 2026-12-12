@@ -43,7 +43,6 @@ import {
   STATUS_DEMOLISHING,
 } from "../../constants";
 import { buildApiUrl, fetchApi } from "../../utils/api";
-import { snapshot as tutorialSnapshot } from "../../tutorial/bus";
 import {
   buildingWarningMask,
   evaluateRoadAccessWarning,
@@ -561,8 +560,7 @@ export function AgentDetailPanel({
           windowType: "agent_detail",
           kind: "household",
           buildingId: homeId,
-          keepWindowTypes: tutorialSnapshot()?.active ? ["tutorial"] : [],
-          payload: { household_id: householdId, use_loading_overlay: true },
+          payload: { household_id: householdId, use_loading_overlay: true, allow_gameplay_ui: true },
         });
         return;
       }

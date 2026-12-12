@@ -660,7 +660,7 @@ export function closeWindowByLabel(label: string): void {
   } else if (windowType === "asset_manager") {
     sendQuietly(windowType, "asset_manager:preview_close", {});
   } else if (windowType === "mayor_office_letter") {
-    sendQuietly(windowType, "interior:exit", {});
+    sendQuietly(windowType, "interior:exit", { kind: "mayor_office" });
     emit("mayor-office:closing", {});
   }
 
@@ -711,6 +711,14 @@ export function onWindowDestroyed(label: string): void {
 
 export function closeAllPopupWindows(): void {
   for (const label of [...state.openWindows.keys()]) closeWindowByLabel(label);
+}
+
+/** プレイ中の室内訪問に入ったとき、ヘッドレス制御以外の表示中ポップアップを閉じる(`close_non_headless_popup_windows`)。 */
+export function closeNonHeadlessPopupWindows(): void {
+  const labels = [...state.openWindows.values()]
+    .filter((window) => !window.hidden && !state.registry[window.windowType]?.headless)
+    .map((window) => window.label);
+  for (const label of labels) closeWindowByLabel(label);
 }
 
 export function getConnectionStatus() {

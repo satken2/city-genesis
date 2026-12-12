@@ -144,7 +144,7 @@ export function MayorOfficeLetterWindow({
     if (takeOffice) {
       // ウィンドウを閉じると通常退出も届くため、先に着席を伴う退出を指定する。
       try {
-        await sendInteriorExit("mayor_office_letter", "take_office");
+        await sendInteriorExit("mayor_office_letter", "take_office", "mayor_office");
       } catch (err) {
         exitingRef.current = false;
         console.error("Failed to take office", err);
@@ -312,6 +312,7 @@ export function MayorOfficeLetterWindow({
         if (isVisit) {
           payload.use_loading_overlay = true;
           payload.allow_escape_exit = true;
+          payload.allow_gameplay_ui = true;
         }
 
         await sendInteriorEnter({
@@ -354,7 +355,7 @@ export function MayorOfficeLetterWindow({
       if (!exitingRef.current && enteredRef.current) {
         exitingRef.current = true;
         void emit(EVENT_MAYOR_OFFICE_CLOSING).catch(() => {});
-        void sendInteriorExit("mayor_office_letter").catch(() => {});
+        void sendInteriorExit("mayor_office_letter", undefined, "mayor_office").catch(() => {});
       }
     };
   }, [apiBaseUrl, isLoadReveal, isVisit, scenario, tutorialScenario]);

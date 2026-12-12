@@ -123,11 +123,13 @@ export type InteriorStateEvent = {
   active: boolean;
   kind: string;
   building_id: number | null;
-  reason: "entered" | "leaving" | "exited" | "failed" | string;
+  reason: "entered" | "leaving" | "exited" | "replaced" | "failed" | "disconnected" | string;
   /** 世帯への入室完了時だけ、実際に描画した世帯と照明の状態が入る。 */
   household_id?: number;
   powered?: boolean;
   is_menu?: boolean;
+  /** Gameplay interior visits keep Tauri's HUD and non-edit popups visible once entered. */
+  allow_gameplay_ui?: boolean;
   steam_persona_name?: string | null;
 };
 export const IPC_EVENT_INTERIOR_STATE = "interior:state";
@@ -140,7 +142,8 @@ export const IPC_EVENT_INTERIOR_HOTSPOT_CLICKED = "interior:hotspot_clicked";
  * 建物IDがある場合は指定階の窓から実際の街並みを見せる。
  * Optional payload flags: `use_loading_overlay` covers the viewport with the shared LoadingOverlay while moving
  * from an arbitrary gameplay camera and waiting for cells around the target building to stream in; `allow_escape_exit`
- * allows Esc to leave even when the room has a hold-to-exit seat hotspot.
+ * allows Esc to leave even when the room has a hold-to-exit seat hotspot; `allow_gameplay_ui` keeps the HUD and
+ * non-edit popups visible after entry instead of cloaking them.
  * household は入居先の buildingId と payload.household_id を対で送る。階は Unity が実際の建物から決める。
  */
 export async function sendInteriorEnter(params: {
@@ -171,13 +174,14 @@ export async function sendInteriorEnter(params: {
 /**
  * `interior:exit` の演出は pullout_overlook / fade_to_default / restore / immediate / take_office。
  * take_office は椅子の長押し後に着席して退出する。省略時は部屋の標準演出を使う。
+ * kind を指定すると、一致する種別の室内だけを終了する(別室へ切り替えた直後の遅れた終了要求で誤退出しない)。
  */
-export async function sendInteriorExit(windowType: string, transition?: string): Promise<void> {
+export async function sendInteriorExit(windowType: string, transition?: string, kind?: string): Promise<void> {
   await invoke("send_window_action", {
     windowType,
     entity: null,
     action: "interior:exit",
-    params: { transition: transition ?? "" },
+    params: kind ? { transition: transition ?? "", kind } : { transition: transition ?? "" },
   });
 }
 /** Push incremental visual or label updates into the open interior room (`interior:update`). */

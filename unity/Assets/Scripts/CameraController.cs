@@ -909,7 +909,7 @@ public partial class CameraController : MonoBehaviour
         bool exclusive = isFlyMode || IsCinematicMode;
         Cursor.lockState = exclusive ? CursorLockMode.Locked : CursorLockMode.None;
         Cursor.visible = !exclusive;
-        bool interiorHidesUi = InteriorMode.IsActive && !InteriorMode.IsMenuMode && !InteriorMode.IsLoadingBackdrop;
+        bool interiorHidesUi = InteriorMode.HidesGameplayUi;
         bool hideUi = exclusive || DriveMode.IsRiding || interiorHidesUi;
         string[] keepTypes = (!exclusive && !DriveMode.IsRiding && interiorHidesUi)
             ? InteriorMode.ActiveKeepWindowTypes
@@ -1230,7 +1230,7 @@ public partial class CameraController : MonoBehaviour
     /// </summary>
     public void FocusOnArea(float minX, float minZ, float maxX, float maxZ)
     {
-        if (DriveMode.IsRiding || CitizenFollow.IsFollowing) return;
+        if (DriveMode.IsRiding || CitizenFollow.IsFollowing || InteriorMode.IsActive) return;
         if (cam == null) cam = GetComponent<Camera>();
 
         Vector3 pivot = new Vector3((minX + maxX) * 0.5f, 0f, (minZ + maxZ) * 0.5f);

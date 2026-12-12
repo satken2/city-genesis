@@ -10,7 +10,7 @@ import { requestAppExit } from "./process";
 import { beginInitialLoading, openMayorOfficeIfNeeded, publishBackendConnection, publishVerification, sendGameStartIpc } from "./session";
 import { state, type EntityRef, type OpenWindowPayload } from "./state";
 import { definition } from "./version";
-import { LABEL_COCKPIT, closeAllPopupWindows, closeWindowsByType, normalizeOpenWindowPayload, openWindow, reassertTopmost, setUiCloaked, syncSystemMenuState } from "./windows";
+import { LABEL_COCKPIT, closeAllPopupWindows, closeNonHeadlessPopupWindows, closeWindowsByType, normalizeOpenWindowPayload, openWindow, reassertTopmost, setUiCloaked, syncSystemMenuState } from "./windows";
 
 export interface Envelope {
   version: string;
@@ -136,7 +136,6 @@ const BROADCAST_EVENTS = new Set([
   "asset_manager:models",
   "asset_manager:thumbnail",
   "asset_manager:preview",
-  "interior:state",
   "interior:hotspot_clicked",
 ]);
 
@@ -181,6 +180,13 @@ async function handleIncomingMessage(envelope: Envelope): Promise<void> {
       setUiCloaked(!visible, keepTypes);
       break;
     }
+    case "interior:state": {
+      if (payload?.active === true && payload?.is_menu !== true && payload?.allow_gameplay_ui === true && payload?.reason === "entered") {
+        closeNonHeadlessPopupWindows();
+      }
+      emit("interior:state", payload);
+      break;
+    }
     case "system:ping":
       sendToParent(makeEnvelope("tauri", "parent", "system:pong", {}));
       break;
@@ -220,6 +226,14 @@ async function handleIncomingMessage(envelope: Envelope): Promise<void> {
       state.graphicConnected = false;
       if (DEVELOPMENT && state.isLoading && state.loadingStarted && !state.awaitingParameterSetup) state.graphicLoadReady = true;
       closeWindowsByType("mayor_office_letter");
+      emit("interior:state", {
+        active: false,
+        kind: "",
+        building_id: null,
+        reason: "disconnected",
+        is_menu: false,
+        allow_gameplay_ui: false,
+      });
       break;
     case "notification:show":
       emit("show-toast", payload);

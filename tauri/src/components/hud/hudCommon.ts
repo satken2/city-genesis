@@ -47,6 +47,8 @@ export type HudIconDef = {
   enabledWhenLocked?: boolean;
   /** Hidden in read-only mode (cities shown to the public on a public server) */
   hiddenWhenReadOnly?: boolean;
+  /** Disabled while visiting an interior room (controls that require 3D world editing or transit overlays) */
+  disabledInInterior?: boolean;
 };
 
 /**
@@ -58,13 +60,13 @@ export type HudIconDef = {
  * duplicate entry points.
  */
 export const MENU_ICONS: HudIconDef[] = [
-  { id: "grading", src: "menu_grading.png", tooltipKey: "taskbar.menuGrading", windowType: "grading", hiddenWhenReadOnly: true },
-  { id: "road", src: "menu_road.png", tooltipKey: "taskbar.menuRoad", windowType: "path_build", hiddenWhenReadOnly: true }, // Place road, railway, and infrastructure paths together.
-  { id: "land", src: "menu_land.png", tooltipKey: "taskbar.menuLand", windowType: "parcel_creation", hiddenWhenReadOnly: true },
+  { id: "grading", src: "menu_grading.png", tooltipKey: "taskbar.menuGrading", windowType: "grading", hiddenWhenReadOnly: true, disabledInInterior: true },
+  { id: "road", src: "menu_road.png", tooltipKey: "taskbar.menuRoad", windowType: "path_build", hiddenWhenReadOnly: true, disabledInInterior: true }, // Place road, railway, and infrastructure paths together.
+  { id: "land", src: "menu_land.png", tooltipKey: "taskbar.menuLand", windowType: "parcel_creation", hiddenWhenReadOnly: true, disabledInInterior: true },
   { id: "district", src: "menu_district.png", tooltipKey: "taskbar.menuDistrict", windowType: "zone_edit", hiddenWhenReadOnly: true },
-  { id: "construction", src: "menu_construction.png", tooltipKey: "taskbar.menuConstruction", windowType: "building_construction", enabledWhenLocked: true, hiddenWhenReadOnly: true },
-  { id: "transport", src: "menu_transport.png", tooltipKey: "taskbar.menuTransport", windowType: "transit_management" },
-  { id: "prop_placement", src: "menu_prop.png", tooltipKey: "taskbar.menuPropPlacement", windowType: "prop_placement", hiddenWhenReadOnly: true },
+  { id: "construction", src: "menu_construction.png", tooltipKey: "taskbar.menuConstruction", windowType: "building_construction", enabledWhenLocked: true, hiddenWhenReadOnly: true, disabledInInterior: true },
+  { id: "transport", src: "menu_transport.png", tooltipKey: "taskbar.menuTransport", windowType: "transit_management", disabledInInterior: true },
+  { id: "prop_placement", src: "menu_prop.png", tooltipKey: "taskbar.menuPropPlacement", windowType: "prop_placement", hiddenWhenReadOnly: true, disabledInInterior: true },
   { id: "city_development", src: "menu_city_development.png", tooltipKey: "taskbar.menuCityDevelopment", windowType: "city_development", hiddenWhenReadOnly: true },
   { id: "construction_projects", src: "menu_construction.png", tooltipKey: "taskbar.menuConstructionProjects", windowType: "construction_projects" },
   { id: "regulation", src: "menu_regulation.png", tooltipKey: "taskbar.menuRegulation", windowType: "city_regulation" },
@@ -78,7 +80,7 @@ export const TOOL_ICONS: HudIconDef[] = [
   { id: "visibility", src: iconUrl("visibility.png"), tooltipKey: "taskbar.menuView", padding: "4px", windowType: "display_options" },
   { id: "map", src: iconUrl("map.png"), tooltipKey: "taskbar.menuMap", padding: "4px", windowType: "city_map" },
   { id: "citizen_list", src: citizenListIcon, tooltipKey: "taskbar.menuCitizenList", padding: "3px", windowType: "citizen_list" },
-  { id: "bulldozer", src: iconUrl("bulldozer.png"), tooltipKey: "taskbar.bulldozerOff", padding: "3px" },
+  { id: "bulldozer", src: iconUrl("bulldozer.png"), tooltipKey: "taskbar.bulldozerOff", padding: "3px", disabledInInterior: true },
 ];
 
 /**

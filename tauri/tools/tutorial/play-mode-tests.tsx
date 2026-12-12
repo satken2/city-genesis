@@ -59,6 +59,24 @@ try {
   await update(PLAY_MODE_NORMAL);
   assert.equal(container.querySelector("#mode")!.textContent, String(PLAY_MODE_NORMAL), "tutorial finish reaches reused windows");
   assert.deepEqual(saveMenuItems().map(button => button.disabled), [false, false, false], "tutorial finish re-enables saving");
+
+  await act(async () => {
+    await emit("session-state", { current_save_id: "city", apiBaseUrl: "http://fixture", isLoading: false,
+      session: { session_id: "s1", play_mode: PLAY_MODE_NORMAL, debug_execution: true }, city: { city: { city_hall_placed: true } } });
+    await emit("interior:state", { active: true, kind: "mayor_office", building_id: 1, reason: "entered", is_menu: false, allow_gameplay_ui: true });
+  });
+  for (const id of ["grading", "road", "land", "construction", "transport", "prop_placement"]) {
+    assert.equal(container.querySelector<HTMLButtonElement>(`#${id}`)!.disabled, true, `interior disables ${id}`);
+  }
+  for (const id of ["district", "city_development", "construction_projects", "regulation", "stat"]) {
+    assert.equal(container.querySelector<HTMLButtonElement>(`#${id}`)!.disabled, false, `interior keeps ${id} enabled`);
+  }
+  await act(async () => {
+    await emit("interior:state", { active: false, kind: "mayor_office", building_id: 1, reason: "exited", is_menu: false, allow_gameplay_ui: false });
+  });
+  for (const id of ["grading", "road", "land", "construction", "transport", "prop_placement"]) {
+    assert.equal(container.querySelector<HTMLButtonElement>(`#${id}`)!.disabled, false, `exiting interior re-enables ${id}`);
+  }
   console.log("PASS: HUD and save menus follow normal/scenario/tutorial modes and live changes");
 } finally {
   await act(async () => root.unmount());

@@ -13,6 +13,7 @@ import { useEffect, useMemo, useState } from "react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { listen } from "@tauri-apps/api/event";
 import { EPOCH_RESULT_EVENT, type EpochResultParams } from "../../utils/epochExecution";
+import { IPC_EVENT_INTERIOR_STATE, type InteriorStateEvent } from "../../utils/ipc";
 
 type SessionStatePayload = {
   current_save_id: string | null;
@@ -62,6 +63,8 @@ export type HudSession = {
   scheduledWorks: number;
   /** City works on hold until the player orders construction to start. */
   pendingWorks: number;
+  /** Whether the player is currently inside an in-game interior room (disables 3D world-editing HUD icons). */
+  inInterior: boolean;
 };
 
 export function useHudSession(): HudSession {
@@ -85,14 +88,18 @@ export function useHudSession(): HudSession {
   const [epochSeq, setEpochSeq] = useState(0);
   const [scheduledWorks, setScheduledWorks] = useState(0);
   const [pendingWorks, setPendingWorks] = useState(0);
+  const [inInterior, setInInterior] = useState(false);
 
   useEffect(() => {
     let disposed = false;
+    let lastSessionId: string | null = null;
     let unlistenSession: (() => void) | undefined;
     let unlistenRename: (() => void) | undefined;
     let unlistenEpoch: (() => void) | undefined;
     let unlistenResult: (() => void) | undefined;
     let unlistenLoading: (() => void) | undefined;
+    let unlistenInterior: (() => void) | undefined;
+    let unlistenReconnect: (() => void) | undefined;
 
     listen("initial-loading:finished", () => {
       if (disposed) return;
@@ -113,7 +120,12 @@ export function useHudSession(): HudSession {
         appWindow.hide().catch(() => {});
       }
       setVisible(inPlay);
-      setSessionId(typeof payload.session?.session_id === "string" ? payload.session.session_id : null);
+      const nextSessionId = typeof payload.session?.session_id === "string" ? payload.session.session_id : null;
+      if (!inPlay || (lastSessionId !== null && nextSessionId !== lastSessionId)) {
+        setInInterior(false);
+      }
+      lastSessionId = nextSessionId;
+      setSessionId(nextSessionId);
       setApiBaseUrl(payload.apiBaseUrl);
       setPlayMode((payload.session?.play_mode as number) ?? PLAY_MODE_NORMAL);
       setDebugExecution((payload.session?.debug_execution as boolean) ?? false);
@@ -175,6 +187,25 @@ export function useHudSession(): HudSession {
       })
       .catch(console.error);
 
+    listen<InteriorStateEvent>(IPC_EVENT_INTERIOR_STATE, (event) => {
+      if (disposed || event.payload?.is_menu) return;
+      setInInterior(Boolean(event.payload?.active && event.payload?.reason !== "leaving"));
+    })
+      .then((fn) => {
+        if (disposed) fn();
+        else unlistenInterior = fn;
+      })
+      .catch(console.error);
+
+    listen("graphic-reconnected", () => {
+      if (!disposed) setInInterior(false);
+    })
+      .then((fn) => {
+        if (disposed) fn();
+        else unlistenReconnect = fn;
+      })
+      .catch(console.error);
+
     return () => {
       disposed = true;
       unlistenSession?.();
@@ -182,6 +213,8 @@ export function useHudSession(): HudSession {
       unlistenEpoch?.();
       unlistenResult?.();
       unlistenLoading?.();
+      unlistenInterior?.();
+      unlistenReconnect?.();
     };
   }, [appWindow]);
 
@@ -206,6 +239,7 @@ export function useHudSession(): HudSession {
     epochSeq,
     scheduledWorks,
     pendingWorks,
+    inInterior,
   };
 }
 

@@ -950,7 +950,7 @@ public class IpcClient : MonoBehaviour
                     break;
 
                 case "interior:exit":
-                    InteriorMode.Instance?.Exit(GetParamString(payload, "transition"));
+                    InteriorMode.Instance?.Exit(GetParamString(payload, "transition"), GetParamString(payload, "kind"));
                     break;
 
                 case "interior:update":
@@ -1711,7 +1711,7 @@ public class IpcClient : MonoBehaviour
 
     /// <summary>Sends interior:state when entering, exiting, or failing to enter an interior room.</summary>
     public void EmitInteriorState(bool active, string kind, int? buildingId, string reason, bool isMenu = false,
-        int? householdId = null, bool? powered = null)
+        int? householdId = null, bool? powered = null, bool allowGameplayUi = false)
     {
         var payload = new Dictionary<string, object>
         {
@@ -1720,6 +1720,7 @@ public class IpcClient : MonoBehaviour
             ["building_id"] = buildingId.HasValue ? (object)buildingId.Value : null,
             ["reason"] = reason ?? "",
             ["is_menu"] = isMenu,
+            ["allow_gameplay_ui"] = active && allowGameplayUi,
         };
         // 入室が完了した世帯と、実際に描画した照明の状態を対で伝える。
         if (householdId.HasValue && powered.HasValue)

@@ -46,7 +46,7 @@ function resolveIconSrc(icon: HudIconDef): string {
 
 export function IconPanel() {
   const { t } = useTranslation();
-  const { visible, playMode, isLocked, epochExecuting } = useHudSession();
+  const { visible, playMode, isLocked, epochExecuting, inInterior } = useHudSession();
   useHudGuideTarget(visible);
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
   const readOnly = playMode === PLAY_MODE_READ_ONLY;
@@ -107,7 +107,7 @@ export function IconPanel() {
               className="hud-icon-btn icon-panel-slot"
               type="button"
               title={t(icon.tooltipKey)}
-              disabled={isLocked && !icon.enabledWhenLocked}
+              disabled={(isLocked && !icon.enabledWhenLocked) || Boolean(inInterior && icon.disabledInInterior)}
               onClick={() => void handleIconClick(icon)}
             >
               <img src={resolveIconSrc(icon)} alt={t(icon.tooltipKey)} className="hud-icon-img" draggable={false} />

@@ -52,6 +52,13 @@ public sealed class InteriorMode : MonoBehaviour
     // Suppress world ambience and 3D effects throughout in-game interior visits, including loading transitions before the room builds.
     public static bool SuppressesWorldAudio =>
         IsActive && !Instance.isMenuMode && (Instance.roomRoot != null || Instance.isLoadingTransition);
+    // Gameplay visits keep Tauri's HUD and non-edit popups visible once the room is ready; startup intros,
+    // loading transitions, and exit animations continue cloaking Tauri UI.
+    public static bool AllowsGameplayUi =>
+        IsActive && !Instance.isMenuMode && !Instance.isLoadingBackdrop
+        && Instance.allowGameplayUi && !Instance.isLoadingTransition && !Instance.exiting;
+    public static bool HidesGameplayUi =>
+        IsActive && !Instance.isMenuMode && !Instance.isLoadingBackdrop && !AllowsGameplayUi;
     public static string[] ActiveKeepWindowTypes => IsActive && !Instance.exiting ? Instance.keepWindowTypes : null;
 
     private static readonly Dictionary<string, Func<IInteriorRoomBuilder>> BuilderFactories =
@@ -62,6 +69,7 @@ public sealed class InteriorMode : MonoBehaviour
     private bool isMenuMode;
     private bool isLoadingBackdrop;
     private bool isLoadingTransition;
+    private bool allowGameplayUi;
     private bool openingBlackout;
     private bool openingLocked;
     private int openingGeneration;
@@ -69,6 +77,7 @@ public sealed class InteriorMode : MonoBehaviour
     private bool curtainOpening;
     private int exitFrame = -1;
     private string currentKind;
+    private int? currentHouseholdId;
     private string[] keepWindowTypes;
     private InteriorPlacementResult placement;
     private InteriorViewConfig viewConfig;
@@ -90,6 +99,7 @@ public sealed class InteriorMode : MonoBehaviour
     private Coroutine curtainCoroutine;
     private Coroutine exitCoroutine;
     private Coroutine openingFadeCoroutine;
+    private Coroutine revalidateCoroutine;
     private int sessionGeneration;
     // Non-menu/non-backdrop enter still awaiting coroutine completion; notified if cancelled before becoming active.
     private string pendingEnterKind;
@@ -464,6 +474,8 @@ public sealed class InteriorMode : MonoBehaviour
             isMenuMode = false;
             isLoadingBackdrop = true;
             isLoadingTransition = false;
+            allowGameplayUi = false;
+            currentHouseholdId = null;
             curtainRevealStarted = false;
             curtainOpening = false;
             keepWindowTypes = new[] { "tips" };
@@ -527,8 +539,14 @@ public sealed class InteriorMode : MonoBehaviour
         }
     }
 
-    public void Exit(string transition)
+    public void Exit(string transition, string expectedKind = null)
     {
+        if (!string.IsNullOrEmpty(expectedKind))
+        {
+            string activeOrPendingKind = active ? currentKind : pendingEnterKind;
+            if (!string.Equals(activeOrPendingKind, expectedKind, StringComparison.Ordinal))
+                return;
+        }
         if (!active)
         {
             ForceCloseImmediate();
@@ -537,22 +555,22 @@ public sealed class InteriorMode : MonoBehaviour
         if (exiting) return;
         if (isLoadingTransition)
         {
-            ForceCloseImmediate();
+            CloseImmediate("exited", restoreCamera: !isMenuMode && !isLoadingBackdrop);
             return;
         }
         string resolved = string.IsNullOrEmpty(transition) ? viewConfig.DefaultExitTransition : transition;
         if (resolved == "immediate")
         {
-            ForceCloseImmediate();
+            CloseImmediate("exited", restoreCamera: !isMenuMode && !isLoadingBackdrop);
             return;
         }
         BeginExitTransition(resolved);
     }
 
-    /// <summary>Immediately tear down the interior without animations (city switch, reset, shutdown).</summary>
-    public void ForceCloseImmediate() => CloseImmediate("exited");
+    /// <summary>Immediately tear down the interior without animations (city switch, reset, shutdown, or mode handoff).</summary>
+    public void ForceCloseImmediate(bool restoreCamera = false) => CloseImmediate("exited", restoreCamera);
 
-    private void CloseImmediate(string reason)
+    private void CloseImmediate(string reason, bool restoreCamera = false)
     {
         sessionGeneration++;
         CancelCoroutines();
@@ -571,6 +589,8 @@ public sealed class InteriorMode : MonoBehaviour
         isMenuMode = false;
         isLoadingBackdrop = false;
         isLoadingTransition = false;
+        allowGameplayUi = false;
+        currentHouseholdId = null;
         curtainRevealStarted = false;
         curtainOpening = false;
         keepWindowTypes = null;
@@ -581,10 +601,12 @@ public sealed class InteriorMode : MonoBehaviour
         {
             cameraRef.fieldOfView = savedFov;
             cameraRef.nearClipPlane = savedNear;
-            if (wasLoadingTransition && CameraController.Instance != null
+            if ((wasLoadingTransition || restoreCamera) && CameraController.Instance != null
                 && GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted())
             {
-                CameraController.Instance.SetView(savedPos, savedRot);
+                Vector3 safePos = savedPos;
+                safePos.y = Mathf.Max(safePos.y, Utils.GetGroundHeight(safePos) + 2f);
+                CameraController.Instance.SetView(safePos, savedRot);
             }
         }
         LoadingOverlay.Refresh();
@@ -650,6 +672,7 @@ public sealed class InteriorMode : MonoBehaviour
         bool menuMode = request.Variant == "menu" || request.GetPayloadBool("menu_mode");
         bool loadingBackdrop = request.Variant == "loading_backdrop";
         bool useLoadingOverlay = !menuMode && !loadingBackdrop && request.GetPayloadBool("use_loading_overlay");
+        bool requestAllowGameplayUi = !menuMode && !loadingBackdrop && request.GetPayloadBool("allow_gameplay_ui");
 
         // Wait briefly for the initial session camera to settle so the exit target has the true default view.
         if (!menuMode && !loadingBackdrop)
@@ -693,6 +716,10 @@ public sealed class InteriorMode : MonoBehaviour
             CloseCompetingModes();
             bool hadActiveRoomEarly = active;
             bool prevUsedIsolatedEarly = isolatedCamera != null;
+            string prevKindEarly = currentKind;
+            int? prevBuildingEarly = placement.BuildingId;
+            bool prevMenuEarly = isMenuMode;
+            bool prevBackdropEarly = isLoadingBackdrop;
             if (hadActiveRoomEarly) CleanupRoomAndFilter();
             if (!hadActiveRoomEarly || prevUsedIsolatedEarly) CaptureSavedCamera();
             preparedUnderOverlay = true;
@@ -702,12 +729,20 @@ public sealed class InteriorMode : MonoBehaviour
             isMenuMode = false;
             isLoadingBackdrop = false;
             isLoadingTransition = true;
+            allowGameplayUi = requestAllowGameplayUi;
             currentKind = request.Kind;
+            currentHouseholdId = null;
             keepWindowTypes = null;
             curtainRevealStarted = false;
             curtainOpening = false;
             rotating = false;
             SetHovered(null);
+            if (hadActiveRoomEarly && !prevMenuEarly && !prevBackdropEarly && !string.IsNullOrEmpty(prevKindEarly))
+            {
+                // Notify the previous room's UI controller (e.g. headless mayor_office_letter) after switching
+                // currentKind so its close-triggered interior:exit(kind) cannot tear down the incoming room.
+                IpcClient.Instance?.EmitInteriorState(false, prevKindEarly, prevBuildingEarly, "replaced", false);
+            }
             SyncControlsHudVisibility();
             LoadingOverlay.Refresh();
             CameraController.Instance?.RefreshCameraModePresentation();
@@ -762,6 +797,8 @@ public sealed class InteriorMode : MonoBehaviour
             isMenuMode = false;
             isLoadingBackdrop = false;
             isLoadingTransition = false;
+            allowGameplayUi = requestAllowGameplayUi;
+            currentHouseholdId = request.Household?.agent_id;
             curtainRevealStarted = false;
             curtainOpening = false;
             exiting = false;
@@ -801,9 +838,10 @@ public sealed class InteriorMode : MonoBehaviour
                 pendingEnterKind = null;
                 pendingEnterBuildingId = null;
                 SyncControlsHudVisibility();
+                IpcClient.Instance?.EmitInteriorState(true, currentKind, placement.BuildingId, "entered", false,
+                    allowGameplayUi: allowGameplayUi);
                 CameraController.Instance?.RefreshCameraModePresentation();
                 CameraCellChecker.Instance?.ResetViewState();
-                IpcClient.Instance?.EmitInteriorState(true, currentKind, placement.BuildingId, "entered", false);
                 enterCoroutine = null;
                 yield break;
             }
@@ -813,16 +851,27 @@ public sealed class InteriorMode : MonoBehaviour
         {
             bool hadActiveRoom = active;
             bool prevUsedIsolated = isolatedCamera != null;
+            string prevKind = currentKind;
+            int? prevBuilding = placement.BuildingId;
+            bool prevMenu = isMenuMode;
+            bool prevBackdrop = isLoadingBackdrop;
             if (hadActiveRoom) CleanupRoomAndFilter();
             if (!hadActiveRoom || prevUsedIsolated) CaptureSavedCamera();
+            currentKind = request.Kind;
+            if (hadActiveRoom && !prevMenu && !prevBackdrop && !string.IsNullOrEmpty(prevKind))
+            {
+                IpcClient.Instance?.EmitInteriorState(false, prevKind, prevBuilding, "replaced", false);
+            }
         }
 
         placement = resolvedPlacement;
         currentKind = request.Kind;
+        currentHouseholdId = request.Household?.agent_id;
         keepWindowTypes = useLoadingOverlay ? null : request.KeepWindowTypes;
         isMenuMode = menuMode;
         isLoadingBackdrop = loadingBackdrop;
         isLoadingTransition = useLoadingOverlay;
+        allowGameplayUi = requestAllowGameplayUi;
         curtainRevealStarted = false;
         curtainOpening = false;
         active = true;
@@ -918,13 +967,15 @@ public sealed class InteriorMode : MonoBehaviour
         pendingEnterBuildingId = null;
         SyncControlsHudVisibility();
         LoadingOverlay.Refresh();
-        CameraController.Instance?.RefreshCameraModePresentation();
         enterCoroutine = null;
         if (!loadingBackdrop)
         {
+            // Emit entered before RefreshCameraModePresentation uncloaks gameplay UI so Tauri closes
+            // leftover outdoor popups and disables 3D-edit HUD icons before they reappear.
             IpcClient.Instance?.EmitInteriorState(true, currentKind, placement.BuildingId, "entered", isMenuMode,
-                request.Household?.agent_id, (activeBuilder as HouseholdRoomBuilder)?.Powered);
+                request.Household?.agent_id, (activeBuilder as HouseholdRoomBuilder)?.Powered, allowGameplayUi);
         }
+        CameraController.Instance?.RefreshCameraModePresentation();
         if ((isMenuMode && !openingLocked) || useLoadingOverlay)
         {
             // Bring Unity to the foreground so hotspots, movement, and Escape work immediately without an extra click.
@@ -1973,6 +2024,8 @@ public sealed class InteriorMode : MonoBehaviour
         isMenuMode = false;
         isLoadingBackdrop = false;
         isLoadingTransition = false;
+        allowGameplayUi = false;
+        currentHouseholdId = null;
         curtainRevealStarted = false;
         curtainOpening = false;
         keepWindowTypes = null;
@@ -2105,6 +2158,7 @@ public sealed class InteriorMode : MonoBehaviour
         if (enterCoroutine != null) { StopCoroutine(enterCoroutine); enterCoroutine = null; }
         if (curtainCoroutine != null) { StopCoroutine(curtainCoroutine); curtainCoroutine = null; }
         if (exitCoroutine != null) { StopCoroutine(exitCoroutine); exitCoroutine = null; }
+        if (revalidateCoroutine != null) { StopCoroutine(revalidateCoroutine); revalidateCoroutine = null; }
     }
 
     private void BindEvents()
@@ -2115,6 +2169,8 @@ public sealed class InteriorMode : MonoBehaviour
         if (ipc == null) return;
         // Keep the room alive during loading (EnterLoadingBackdrop handles game:loading); close on end or edit modes.
         ipc.OnSessionReset += HandleSessionReset;
+        ipc.OnSessionReload += HandleSessionReload;
+        ipc.OnSessionForceReload += HandleSessionReload;
         ipc.OnGameEnd += HandleGameEnd;
         ipc.OnWorldChangeState += HandleWorldChangeState;
         ipc.OnAmbienceVolume += SetSoundVolume;
@@ -2124,6 +2180,8 @@ public sealed class InteriorMode : MonoBehaviour
     {
         if (ipc == null) return;
         ipc.OnSessionReset -= HandleSessionReset;
+        ipc.OnSessionReload -= HandleSessionReload;
+        ipc.OnSessionForceReload -= HandleSessionReload;
         ipc.OnGameEnd -= HandleGameEnd;
         ipc.OnWorldChangeState -= HandleWorldChangeState;
         ipc.OnAmbienceVolume -= SetSoundVolume;
@@ -2146,6 +2204,82 @@ public sealed class InteriorMode : MonoBehaviour
         if (!isMenuMode && !isLoadingBackdrop) ForceCloseImmediate();
     }
 
+    private void HandleSessionReload()
+    {
+        if (!active || exiting || isMenuMode || isLoadingBackdrop || isLoadingTransition
+            || placement.IsIsolated || !placement.BuildingId.HasValue || placement.Building == null)
+            return;
+        if (revalidateCoroutine != null) StopCoroutine(revalidateCoroutine);
+        revalidateCoroutine = StartCoroutine(RevalidateRoomAfterReloadCoroutine(sessionGeneration));
+    }
+
+    /// <summary>
+    /// Verify after an epoch or map-based reload that the host building (and visited household, if any)
+    /// still exists with unchanged geometry; exit cleanly to the outdoor camera if demolished, rebuilt, or vacated.
+    /// </summary>
+    private IEnumerator RevalidateRoomAfterReloadCoroutine(int expectedGeneration)
+    {
+        int buildingId = placement.BuildingId.Value;
+        GeneratedModels.BuildingSummary before = placement.Building;
+        GeneratedModels.BuildingSummary after = null;
+        yield return ApiClient.Get<GeneratedModels.BuildingSummary>(
+            $"/buildings/{buildingId}",
+            fetched => after = fetched,
+            _ => { });
+        if (expectedGeneration != sessionGeneration || !active || exiting) yield break;
+
+        if (!IsSameHostBuilding(before, after))
+        {
+            revalidateCoroutine = null;
+            CloseImmediate("exited", restoreCamera: true);
+            yield break;
+        }
+
+        if (currentHouseholdId.HasValue)
+        {
+            int householdId = currentHouseholdId.Value;
+            GeneratedModels.AgentData household = null;
+            yield return ApiClient.Get<GeneratedModels.AgentResponse>(
+                $"/agents/{householdId}",
+                response => household = response?.economic_agent,
+                _ => { });
+            if (expectedGeneration != sessionGeneration || !active || exiting) yield break;
+
+            if (household == null || household.agent_id != householdId
+                || household.variant != Constants.VARIANT_HOUSEHOLD
+                || household.building_agent_id != buildingId)
+            {
+                revalidateCoroutine = null;
+                CloseImmediate("exited", restoreCamera: true);
+                yield break;
+            }
+        }
+
+        revalidateCoroutine = null;
+    }
+
+    private static bool IsSameHostBuilding(GeneratedModels.BuildingSummary before, GeneratedModels.BuildingSummary after)
+    {
+        if (before == null || after == null || after.agent_id != before.agent_id) return false;
+        if (after.status == Constants.STATUS_DEMOLISHING
+            || after.status == Constants.STATUS_COLLAPSED
+            || after.status == Constants.STATUS_CANCELED
+            || after.status == Constants.STATUS_EMPTY)
+            return false;
+        if (after.variant != before.variant
+            || after.floors != before.floors
+            || after.bd_type != before.bd_type
+            || !Mathf.Approximately(after.visual_variant, before.visual_variant))
+            return false;
+        float[] bcp = before.centerPointArray;
+        float[] acp = after.centerPointArray;
+        if (acp == null || acp.Length < 2) return false;
+        if (bcp != null && bcp.Length >= 2
+            && (Mathf.Abs(acp[0] - bcp[0]) > 0.05f || Mathf.Abs(acp[1] - bcp[1]) > 0.05f))
+            return false;
+        return true;
+    }
+
     private void HandleGameEnd()
     {
         if (!isMenuMode) ForceCloseImmediate();
@@ -2154,7 +2288,7 @@ public sealed class InteriorMode : MonoBehaviour
     private void HandleWorldChangeState(string state, Dictionary<string, object> _)
     {
         if (active && !isMenuMode && !isLoadingBackdrop && state != "STATE_NORMAL")
-            ForceCloseImmediate();
+            ForceCloseImmediate(restoreCamera: true);
     }
 
     private void EnsureFadeOverlay()

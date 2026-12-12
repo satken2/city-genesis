@@ -808,8 +808,19 @@ pub fn handle_incoming_message(
                 .unwrap_or_default();
             window::set_ui_cloaked(app, state, !visible, keep_types);
         }
-        "interior:state" | "interior:hotspot_clicked" => {
-            // Forward interior mode lifecycle and 3D hotspot clicks to open windows (e.g. mayor's office letter/name popups).
+        "interior:state" => {
+            // Clear leftover outdoor popups before gameplay visits uncloak the HUD, while preserving headless controllers.
+            let active = envelope.payload.get("active").and_then(|v| v.as_bool()).unwrap_or(false);
+            let is_menu = envelope.payload.get("is_menu").and_then(|v| v.as_bool()).unwrap_or(false);
+            let allow_gameplay_ui = envelope.payload.get("allow_gameplay_ui").and_then(|v| v.as_bool()).unwrap_or(false);
+            let reason = envelope.payload.get("reason").and_then(|v| v.as_str()).unwrap_or("");
+            if active && !is_menu && allow_gameplay_ui && reason == "entered" {
+                window::close_non_headless_popup_windows(app, state);
+            }
+            let _ = app.emit(&envelope.event, envelope.payload);
+        }
+        "interior:hotspot_clicked" => {
+            // Forward 3D hotspot clicks to open windows (e.g. mayor's office letter/name popups).
             let _ = app.emit(&envelope.event, envelope.payload);
         }
         "citizen:follow_state" => {
@@ -978,8 +989,20 @@ pub fn handle_incoming_message(
                     }
                 }
             }
-            // Unity can no longer emit interior:state after stopping, so close the headless controller directly.
+            // Unity can no longer emit interior:state after stopping, so close the headless controller directly
+            // and reset HUD interior state so indoor-disabled controls never remain locked.
             window::close_windows_by_type(app, state, "mayor_office_letter");
+            let _ = app.emit(
+                "interior:state",
+                json!({
+                    "active": false,
+                    "kind": "",
+                    "building_id": Value::Null,
+                    "reason": "disconnected",
+                    "is_menu": false,
+                    "allow_gameplay_ui": false,
+                }),
+            );
         }
         "notification:show" => {
             if let Some(win) = app.get_webview_window(crate::window::LABEL_COCKPIT) {
