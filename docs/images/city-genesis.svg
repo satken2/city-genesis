@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="50 64 700 280" role="img" aria-labelledby="title">
+  <title id="title">City Genesis</title>
+  <defs>
+    <linearGradient id="porcelain" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0" stop-color="#fdf8e8"/>
+      <stop offset=".46" stop-color="#fcf8e8"/>
+      <stop offset=".72" stop-color="#dceef6"/>
+      <stop offset="1" stop-color="#91d4ff"/>
+    </linearGradient>
+    <g id="letters">
+      <path id="city-c" d="M318 93 L300 116
+        C292 108 283 104 272 104 C252 104 237 119 237 138
+        C237 158 251 174 271 174 C283 174 292 168 300 158 L317 178
+        C305 191 289 198 270 198 C235 198 209 173 209 138
+        C209 103 236 76 272 76 C290 76 306 82 318 93 Z"/>
+      <path id="city-i" d="M330.5 78 H359 V193.5 H330.5 Z"/>
+      <path id="city-t" d="M372.5 78 H463 L472.5 104.5 H436.5 V193.5 H407.5 V104.5 H372.5 Z"/>
+      <path id="city-y" d="M473.5 78 H504 L529 126 L560 78 H591.5 L544.5 151 V193.5 H512.5 V151 Z"/>
+      <path id="genesis-g" d="M174.5 222 L155 242
+        C147 235 138 231.5 127 231.5 C105 231.5 88.5 246 88.5 267.5
+        C88.5 289 103.5 304 125 304 C134 304 142 301.5 149.5 296 V282.5
+        H118 V259.5 H176.5 V305.5
+        C164 318.5 146 327.5 124 327.5 C87 327.5 61.5 302.5 61.5 267.5
+        C61.5 233.5 88.5 207 126 207 C145 207 162 212 174.5 222 Z"/>
+      <path id="genesis-e1" d="M191 211 H273 V233.5 H217 V257 H266 V277.5 H217 V302 H273 V324 H191 Z"/>
+      <path id="genesis-n" d="M287 211 H313 L366.5 281 V211 H393.5 V324 H366.5 L316.5 259.5 V324 H287 Z"/>
+      <path id="genesis-e2" d="M411 211 H494 V233.5 H437.5 V257 H487 V277.5 H437.5 V302 H494 V324 H411 Z"/>
+      <path id="genesis-s1" d="M593.5 221 L577 241
+        C569 235 561 231 551 231 C543 231 538 235 538 241
+        C538 249 546 251 561 255 C581 260 593 269 593 288
+        C593 312 574 327.5 548 327.5 C530 327.5 516 322 504 312 L520 293
+        C528 300 537 305 548 305 C557 305 564 300 564 293
+        C564 286 557 283 543 280 C522 275 509.5 265 509.5 245
+        C509.5 222 528 207.5 553 207.5 C569 207.5 582 212 593.5 221 Z"/>
+      <path id="genesis-i" d="M605 211 H633.5 V324 H605 Z"/>
+      <path id="genesis-s2" d="M734.5 221 L718 241
+        C710 235 702 231 691 231 C682 231 675 235 675 241
+        C675 249 684 251 700 255 C722 260 735 269 735 288
+        C735 312 716 327.5 689 327.5 C671 327.5 657 322 645 312 L661 293
+        C669 300 679 305 690 305 C699 305 706 300 706 293
+        C706 286 698 283 684 280 C661 275 647.5 265 647.5 245
+        C647.5 222 667 207.5 693 207.5 C709 207.5 723 212 734.5 221 Z"/>
+    </g>
+  </defs>
+  <g stroke-linejoin="round">
+    <use xlink:href="#letters" id="shadow" transform="translate(2 3)" fill="#00122f" stroke="#00122f" stroke-width="19"/>
+    <use xlink:href="#letters" id="outline" fill="#00142f" stroke="#00142f" stroke-width="18"/>
+    <use xlink:href="#letters" id="face" fill="url(#porcelain)" stroke="#fff" stroke-width="3"/>
+  </g>
+  <g id="circuit" stroke="#007ddb" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M224 129 C231 96 264 82 297.5 96.5"/>
+    <path d="M345 98 V174.5"/>
+    <path d="M385 91.5 H460"/>
+    <path d="M422 100.5 V176"/>
+    <path d="M529 174.5 V145 L569.5 92"/>
+    <path d="M129.5 271 H168"/>
+    <path d="M302 227 V308.5"/>
+    <path d="M575 226 C553 214 522 219 522 243 C522 257 532 263 551 267 C579 273 587 291 572.5 309"/>
+    <path d="M619.5 227 V308.5"/>
+    <g id="terminals" fill="#fff">
+      <circle cx="297.5" cy="96.5" r="5"/>
+      <circle cx="345" cy="98" r="5"/>
+      <circle cx="345" cy="174.5" r="5"/>
+      <circle cx="385" cy="91.5" r="4.75"/>
+      <circle cx="460" cy="91.5" r="4.25"/>
+      <circle cx="422" cy="176" r="5.25"/>
+      <circle cx="569.5" cy="92" r="5"/>
+      <circle cx="129.5" cy="271" r="4.5"/>
+      <circle cx="302" cy="227" r="5"/>
+      <circle cx="302" cy="308.5" r="5"/>
+      <circle cx="575" cy="226" r="4.5"/>
+      <circle cx="572.5" cy="309" r="4.25"/>
+      <circle cx="619.5" cy="227" r="5"/>
+      <circle cx="619.5" cy="308.5" r="5"/>
+    </g>
+  </g>
+</svg>

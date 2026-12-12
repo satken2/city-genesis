@@ -480,7 +480,7 @@ public sealed class InteriorMode : MonoBehaviour
             CancelCoroutines();
             pendingEnterKind = null;
             pendingEnterBuildingId = null;
-            office.ClearWallDisplay();
+            office.PrepareForLoadingBackdrop(this);
             exiting = false;
             isMenuMode = false;
             isLoadingBackdrop = true;

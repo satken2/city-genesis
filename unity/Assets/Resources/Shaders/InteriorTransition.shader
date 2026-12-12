@@ -7,6 +7,8 @@ Shader "CityGenesis/InteriorTransition"
     {
         [MainTexture] _BaseMap("Base Map", 2D) = "white" {}
         [MainColor] _BaseColor("Base Color", Color) = (1, 1, 1, 1)
+        _EmissionMap("Emission Map", 2D) = "white" {}
+        [HDR] _EmissionColor("Emission Color", Color) = (0, 0, 0, 0)
         _Smoothness("Smoothness", Range(0, 1)) = 0.5
         _Metallic("Metallic", Range(0, 1)) = 0.0
         _MetallicGlossMap("Metallic Map", 2D) = "white" {}
@@ -38,6 +40,7 @@ Shader "CityGenesis/InteriorTransition"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
         TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
+        TEXTURE2D(_EmissionMap); SAMPLER(sampler_EmissionMap);
         TEXTURE2D(_MetallicGlossMap); SAMPLER(sampler_MetallicGlossMap);
         TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);
         TEXTURE2D(_OcclusionMap); SAMPLER(sampler_OcclusionMap);
@@ -45,6 +48,7 @@ Shader "CityGenesis/InteriorTransition"
         CBUFFER_START(UnityPerMaterial)
             float4 _BaseMap_ST;
             half4 _BaseColor;
+            half4 _EmissionColor;
             half _Smoothness;
             half _Metallic;
             half _UseMetallicMap;
@@ -212,7 +216,8 @@ Shader "CityGenesis/InteriorTransition"
                 surface.normalTS = half3(0, 0, 1);
                 surface.occlusion = occlusion;
                 surface.alpha = 1.0h;
-                surface.emission = _TransitionGlow.rgb * (1.0h + fresnel * _TransitionFresnel);
+                surface.emission = SAMPLE_TEXTURE2D(_EmissionMap, sampler_EmissionMap, input.uv).rgb * _EmissionColor.rgb
+                    + _TransitionGlow.rgb * (1.0h + fresnel * _TransitionFresnel);
 
                 half4 lit = UniversalFragmentPBR(inputData, surface);
                 return half4(lit.rgb, _TransitionOpacity);

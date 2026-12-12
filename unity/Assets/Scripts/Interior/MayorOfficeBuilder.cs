@@ -34,13 +34,13 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     private static readonly Vector3 CityFlagLocalEuler = new Vector3(0f, 8f, 0f);
     private static readonly Vector3 MenuPlantLocalPos = new Vector3(2.40f, 0f, 1.56f);
     private static readonly Vector3 MenuPlantLocalEuler = new Vector3(0f, -35f, 0f);
+    // 窓上の折上げ天井の下面に、吊り金具の上端を合わせる。
+    private static readonly Vector3 MenuLogoLocalPos = new Vector3(0f, 3.257f, 2.43f);
     // 脇机の天板右端を市長机の左端（X=-0.595）、手前の縁を Z=0.015 に揃える。
     private static readonly Vector3 DioramaLocalPos = new Vector3(-1.13f, 0f, 0.72f);
     // メインメニュー時の常時表示ビルボードを、脇机と市長机左袖の手前の縁(Z=0.015)の中央へ揃える。
     private static readonly Vector3 NewGameBillboardLocalPos = new Vector3(-1.13f, 0.71f, 0.015f);
     private static readonly Vector3 LoadGameBillboardLocalPos = new Vector3(-0.20f, 0.71f, 0.015f);
-    // 市長机の正面幕板に、独立した切り文字の背面原点を合わせる。
-    private static readonly Vector3 DeskLogoLocalPos = new Vector3(0.55f, 0.3835f, 0.094f);
     private static readonly Vector3 WhiteboardLocalPos = new Vector3(-1.47f, 0f, 0.38f);
     private static readonly Vector3 WhiteboardLocalEuler = new Vector3(0f, -10f, 0f);
     private static readonly Vector3 WhiteboardLocalScale = new Vector3(1.10f, 1.046f, 1.0f);
@@ -78,6 +78,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     private GameObject deskBooksGo;
     private GameObject bookshelfGo;
     private GameObject dioramaDeskGo;
+    private GameObject menuLogoGo;
     private GameObject whiteboardGo;
     private GameObject pottedPlantGo;
     private GameObject cityPlaqueGo;
@@ -103,6 +104,8 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
 
     private static readonly int BaseMapId = Shader.PropertyToID("_BaseMap");
     private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+    private static readonly int EmissionMapId = Shader.PropertyToID("_EmissionMap");
+    private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
     private static readonly int LegacyColorId = Shader.PropertyToID("_Color");
     private static readonly int SmoothnessId = Shader.PropertyToID("_Smoothness");
     private static readonly int MetallicId = Shader.PropertyToID("_Metallic");
@@ -148,7 +151,6 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
 
         InstantiatePart(useWindowlessShell ? "shell_windowless" : "shell_windowed", root, Vector3.zero, Quaternion.identity);
         InstantiatePart("furniture", root, Vector3.zero, Quaternion.identity);
-        InstantiatePart("desk_logo", root, DeskLogoLocalPos, Quaternion.identity);
         deskBooksGo = InstantiatePart("desk_books", root, Vector3.zero, Quaternion.identity);
         bookshelfGo = InstantiatePart("bookshelf", root, Vector3.zero, Quaternion.identity);
         InstantiatePart("trophy_shelf", root, Vector3.zero, Quaternion.identity);
@@ -193,6 +195,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
 
             if (isMenu)
             {
+                menuLogoGo = InstantiatePart("menu_logo", root, MenuLogoLocalPos, Quaternion.identity);
                 if (deskBooksGo != null)
                 {
                     InteriorHotspot spot = AddHotspot(deskBooksGo, "load_game", request.GetLabel("load_game", "Load"), true, hotspots, showIdleCue: true);
@@ -305,6 +308,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         viewConfig = BuildViewConfig(false, isLoadReveal, false, placement, request, curtainStartsClosed);
 
         transitionHost = coroutineHost;
+        DismissMenuLogo();
         if (coroutineHost != null)
         {
             activeSwapCoroutines.Add(coroutineHost.StartCoroutine(
@@ -414,11 +418,34 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         deskBooksGo = null;
         bookshelfGo = null;
         dioramaDeskGo = null;
+        menuLogoGo = null;
         whiteboardGo = null;
         pottedPlantGo = null;
         frameLight = null;
         cityFlagGo = null;
         chairGo = null;
+    }
+
+    public void PrepareForLoadingBackdrop(MonoBehaviour coroutineHost)
+    {
+        transitionHost = coroutineHost;
+        DismissMenuLogo();
+        ClearWallDisplay();
+    }
+
+    // 同じ部屋をロード背景へ引き継ぐ場合も、都市へ直接移る場合も、タイトルはメニューを離れる時点で下げる。
+    private void DismissMenuLogo()
+    {
+        if (menuLogoGo == null) return;
+        if (transitionHost == null)
+        {
+            DestroyGameObject(ref menuLogoGo);
+            return;
+        }
+        GameObject outgoing = menuLogoGo;
+        menuLogoGo = null;
+        activeSwapCoroutines.Add(transitionHost.StartCoroutine(
+            DisappearObjectCoroutine(outgoing, 0f, () => UnityEngine.Object.Destroy(outgoing))));
     }
 
     // 読み込み背景へ部屋を引き継ぐ時点で、遅れて届く写真の通知も止める。
@@ -641,6 +668,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         }
 
         var session = BeginTransition(target, shader, restoresOriginals: false, opacity: 1f, glow: 0f, fresnel: 0.6f);
+        session.PendingPeakAction = onDone;
         float elapsed = 0f;
         while (elapsed < DisappearDuration)
         {
@@ -670,7 +698,6 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         }
 
         FinishTransition(session);
-        onDone?.Invoke();
     }
 
     private IEnumerator AppearObjectsCoroutine(GameObject[] targets, float delay)
@@ -931,6 +958,13 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
                 mat.SetColor(BaseColorId, src.GetColor(BaseColorId));
             else if (src.HasProperty(LegacyColorId))
                 mat.SetColor(BaseColorId, src.GetColor(LegacyColorId));
+
+            // 吊りロゴの字面などの自発光は、退場時にも演出用の光とは独立して保つ。
+            if (src.IsKeywordEnabled("_EMISSION") && src.HasProperty(EmissionColorId))
+            {
+                mat.SetColor(EmissionColorId, src.GetColor(EmissionColorId));
+                if (src.HasProperty(EmissionMapId)) mat.SetTexture(EmissionMapId, src.GetTexture(EmissionMapId));
+            }
 
             if (src.HasProperty(SmoothnessId))
                 mat.SetFloat(SmoothnessId, src.GetFloat(SmoothnessId));
