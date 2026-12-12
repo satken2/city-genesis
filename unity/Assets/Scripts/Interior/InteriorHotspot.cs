@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 /// <summary>
-/// Interactive object inside an interior room (e.g. city diorama, desk books &amp; pen stand, bookshelf, nameplate, city flag, mayor chair).
+/// Object with a pointer target inside an interior room.
 /// Highlights its renderers via HoverMaterials on pointer hover, carries a localized tooltip label,
 /// and renders a subtle periodic sheen and breathing rim cue while idle to convey interactivity.
 /// </summary>
@@ -48,6 +48,7 @@ public sealed class InteriorHotspot : MonoBehaviour
     private MaterialPropertyBlock cueProps;
     private float cueVisibility;
     private bool hovered;
+    private bool highlightWhenNotInteractable;
 
     private sealed class RendererEntry
     {
@@ -61,13 +62,15 @@ public sealed class InteriorHotspot : MonoBehaviour
         string tooltipLabel,
         bool interactable = true,
         float holdDuration = 0f,
-        bool showIdleCue = false)
+        bool showIdleCue = false,
+        bool highlightWhenNotInteractable = false)
     {
         HotspotId = hotspotId;
         TooltipLabel = tooltipLabel;
         Interactable = interactable;
         HoldDuration = holdDuration;
         ShowIdleCue = showIdleCue;
+        this.highlightWhenNotInteractable = highlightWhenNotInteractable;
         CaptureOriginals();
         EnsureColliders();
     }
@@ -136,7 +139,7 @@ public sealed class InteriorHotspot : MonoBehaviour
 
     public void SetHovered(bool value)
     {
-        bool next = value && Interactable;
+        bool next = value && (Interactable || highlightWhenNotInteractable);
         if (hovered == next) return;
         hovered = next;
         for (int i = 0; i < entries.Count; i++)

@@ -10,7 +10,7 @@ using Steamworks;
 /// <summary>
 /// Singleton managing the SteamAPI lifecycle.
 ///
-/// Unity はオーバーレイ・スクリーンショットと市長室の表示名・アバターに Steam を使う。
+/// Unity はオーバーレイ・スクリーンショットと市長室のプレイヤー表示に Steam を使う。
 /// 認証チケットの取得と検証依頼は親プロセスの Tauri が担当する。
 ///
 /// The game continues even if initialization fails because Steam is not running,
@@ -48,9 +48,21 @@ public class SteamService : MonoBehaviour
     // 部屋を作り直しても同じ画像を使えるよう、テクスチャは SteamService が保持する。
     public Texture2D Avatar { get; private set; }
     public event System.Action AvatarLoaded;
+    public event System.Action AchievementsChanged;
+
+    public bool IsAchievementUnlocked(string apiName)
+    {
+#if !DISABLESTEAMWORKS
+        return Initialized && SteamUserStats.GetAchievement(apiName, out bool unlocked) && unlocked;
+#else
+        return false;
+#endif
+    }
 
 #if !DISABLESTEAMWORKS
     private Callback<AvatarImageLoaded_t> avatarCallback;
+    private Callback<UserStatsReceived_t> statsReceivedCallback;
+    private Callback<UserAchievementStored_t> achievementStoredCallback;
 
     private void LoadAvatar()
     {
@@ -106,6 +118,18 @@ public class SteamService : MonoBehaviour
             Initialized = SteamAPI.Init();
             if (Initialized)
             {
+                ulong gameId = new CGameID(SteamUtils.GetAppID()).m_GameID;
+                statsReceivedCallback = Callback<UserStatsReceived_t>.Create(data =>
+                {
+                    if (data.m_nGameID == gameId && data.m_eResult == EResult.k_EResultOK &&
+                        data.m_steamIDUser == SteamUser.GetSteamID())
+                        AchievementsChanged?.Invoke();
+                });
+                achievementStoredCallback = Callback<UserAchievementStored_t>.Create(data =>
+                {
+                    if (data.m_nGameID == gameId && data.m_nCurProgress == 0 && data.m_nMaxProgress == 0)
+                        AchievementsChanged?.Invoke();
+                });
                 LoadAvatar();
                 Debug.Log($"SteamService: SteamAPI 初期化に成功しました (AppID: {SteamUtils.GetAppID().m_AppId})");
             }
@@ -146,6 +170,8 @@ public class SteamService : MonoBehaviour
         if (Initialized)
         {
             avatarCallback?.Dispose();
+            statsReceivedCallback?.Dispose();
+            achievementStoredCallback?.Dispose();
             SteamAPI.Shutdown();
             Initialized = false;
         }

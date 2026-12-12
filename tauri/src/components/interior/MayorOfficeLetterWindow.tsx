@@ -18,6 +18,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { emit, listen } from "@tauri-apps/api/event";
 import { useTranslation } from "react-i18next";
 
+import { achievementNameLabels } from "../../utils/achievements";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import {
   INTERIOR_BGM_PRIORITY,
@@ -288,8 +289,9 @@ export function MayorOfficeLetterWindow({
           floor: "top",
           keepWindowTypes: isLoadReveal ? LOAD_REVEAL_KEEP_WINDOW_TYPES : KEEP_WINDOW_TYPES,
           labels: isLoadReveal
-            ? {}
+            ? achievementNameLabels(tRef.current)
             : {
+                ...achievementNameLabels(tRef.current),
                 nameplate: tRef.current("newGame.cityNameLabel"),
                 city_flag: tRef.current("newGame.insigniaLabel"),
                 mayor_chair: tRef.current(isVisit ? "mayorOffice.leaveChairTooltip" : "mayorOffice.chairTooltip"),

@@ -58,6 +58,12 @@ public static class HoverMaterials
         }
     }
 
+    internal static void Release(Material source)
+    {
+        if (source != null && materials.Remove(source, out var material) && material != null)
+            Object.Destroy(material);
+    }
+
     public static void Clear()
     {
         foreach (var material in materials.Values) if (material != null) Object.Destroy(material);

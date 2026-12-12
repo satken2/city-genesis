@@ -1,8 +1,17 @@
 import { invoke } from "@tauri-apps/api/core";
+import type { TFunction } from "i18next";
 import { buildApiUrl, fetchApi } from "./api";
 
 /** Achievement the core unlocked in this city. polygon is the planar location [[x, z], ...], or null for city-wide ones. */
 export type UnlockedAchievement = { id: string; polygon: number[][] | null };
+
+export function achievementNameLabels(t: TFunction): Record<string, string> {
+  const items = t("steamAchievements.items", { returnObjects: true });
+  if (typeof items !== "object" || items === null) return {};
+  return Object.fromEntries(
+    Object.entries(items as Record<string, { name: string }>).map(([id, { name }]) => [id, name]),
+  );
+}
 
 /**
  * Take achievements unlocked in this city that have not been shown yet (POST /api/v1/achievements/take-unshown).

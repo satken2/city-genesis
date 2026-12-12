@@ -8,6 +8,7 @@ import exitIcon from "../../assets/images/exit.png";
 import assetManagerIcon from "../../assets/images/menu/display-building.svg";
 import settingIcon from "../../assets/images/setting.png";
 import "./TopMenu.css";
+import { achievementNameLabels } from "../../utils/achievements";
 import {
   IPC_EVENT_INTERIOR_HOTSPOT_CLICKED,
   IPC_EVENT_INTERIOR_STATE,
@@ -71,6 +72,7 @@ export function TopMenu({ apiBaseUrl }: { apiBaseUrl: string }) {
   tRef.current = t;
 
   const buildMenuLabels = useCallback(() => ({
+    ...achievementNameLabels(tRef.current),
     new_game: tRef.current("topmenu.newGame"),
     load_game: tRef.current("topmenu.load"),
     scenario_manager: tRef.current("scenarios.manage"),

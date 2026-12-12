@@ -84,6 +84,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     private GameObject cityEmblemGo;
     private GameObject cityFlagGo;
     private GameObject chairGo;
+    private MayorOfficeTrophies trophies;
 
     private const string TransitionShaderPath = "Shaders/InteriorTransition";
     private const string TransitionShaderName = "CityGenesis/InteriorTransition";
@@ -151,6 +152,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         deskBooksGo = InstantiatePart("desk_books", root, Vector3.zero, Quaternion.identity);
         bookshelfGo = InstantiatePart("bookshelf", root, Vector3.zero, Quaternion.identity);
         InstantiatePart("trophy_shelf", root, Vector3.zero, Quaternion.identity);
+        trophies = new MayorOfficeTrophies(root, request, hotspots);
 
         if (!useWindowlessShell)
         {
@@ -266,7 +268,9 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         }
 
         StopSwapEffects();
-        ClearHotspotsFromRoom(root, hotspots);
+        ClearHotspotsFromRoom(root, hotspots, trophies?.Root);
+        trophies?.ApplyLabels(request);
+        trophies?.Refresh();
 
         bool isLoadReveal = request.Variant == "load_reveal";
         allowDaylight = !placement.IsIsolated;
@@ -397,6 +401,8 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     public void Dispose()
     {
         StopSwapEffects();
+        trophies?.Dispose();
+        trophies = null;
         ClearWallDisplay();
         DestroyRuntime(ref mayorNameplateTexture, ref mayorNameplateMaterial);
         DestroyRuntime(ref whiteboardTexture, ref whiteboardMaterial);
@@ -994,24 +1000,18 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         return spot;
     }
 
-    private static void ClearHotspotsFromRoom(Transform root, List<InteriorHotspot> hotspots)
+    private static void ClearHotspotsFromRoom(Transform root, List<InteriorHotspot> hotspots, Transform keepRoot)
     {
-        for (int i = 0; i < hotspots.Count; i++)
+        bool Keep(InteriorHotspot spot) =>
+            spot != null && keepRoot != null && spot.transform.IsChildOf(keepRoot);
+
+        foreach (InteriorHotspot spot in root.GetComponentsInChildren<InteriorHotspot>(true))
         {
-            if (hotspots[i] != null)
-            {
-                hotspots[i].SetHovered(false);
-                UnityEngine.Object.Destroy(hotspots[i]);
-            }
+            if (spot == null || Keep(spot)) continue;
+            spot.SetHovered(false);
+            UnityEngine.Object.Destroy(spot);
         }
-        hotspots.Clear();
-        if (root == null) return;
-        foreach (InteriorHotspot leftover in root.GetComponentsInChildren<InteriorHotspot>(true))
-        {
-            if (leftover == null) continue;
-            leftover.SetHovered(false);
-            UnityEngine.Object.Destroy(leftover);
-        }
+        hotspots.RemoveAll(spot => !Keep(spot));
     }
 
     private static void DestroyGameObject(ref GameObject go)
