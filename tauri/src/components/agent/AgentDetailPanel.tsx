@@ -121,6 +121,7 @@ type AgentDetailPanelProps = {
   apiBaseUrl: string;
   pathTemplate: string;
   initialEntityId: string;
+  onEntityChange?: (id: string) => void;
   /** 建物確定直後の自動表示では確定音と重ならないよう開始音を抑止する。 */
   silentOpen?: boolean;
 };
@@ -129,6 +130,7 @@ export function AgentDetailPanel({
   apiBaseUrl,
   pathTemplate,
   initialEntityId,
+  onEntityChange,
   silentOpen = false,
 }: AgentDetailPanelProps) {
   const { t, i18n } = useTranslation();
@@ -160,6 +162,8 @@ export function AgentDetailPanel({
   }, []);
 
   const currentEntityId = entityHistory[entityHistory.length - 1];
+  // 建物から入居者へ移動してもウィンドウの初期IDは変わらないため、履歴上の表示先を伝える。
+  useEffect(() => { onEntityChange?.(currentEntityId); }, [currentEntityId, onEntityChange]);
   const canGoBack = entityHistory.length > 1;
   const hasSupplyGraph = agentData?.agent_id === Number(currentEntityId) && supportsSupplyGraph(agentData, masterData);
   const supplyGraph = useSupplyGraph(apiBaseUrl, currentEntityId, hasSupplyGraph);

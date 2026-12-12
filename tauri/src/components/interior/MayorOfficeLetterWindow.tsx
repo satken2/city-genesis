@@ -10,7 +10,8 @@
  *   in `load_reveal` mode so Unity animates the curtains open and automatically flies out through the window.
  * - For gameplay visits (`mode === "visit"`), asks Unity to cover the screen with its shared LoadingOverlay first
  *   so jumping from a distant camera and streaming cells around City Hall stay smooth, opens with curtains already
- *   open and no briefing whiteboard, and lets the player leave via either the chair or Esc.
+ *   open, restores the wall city plaque/emblem and whiteboard briefing from the active city, and lets the player
+ *   leave via either the chair or Esc.
  */
 
 import { useCallback, useEffect, useRef } from "react";
@@ -18,11 +19,10 @@ import { invoke } from "@tauri-apps/api/core";
 import { emit, listen } from "@tauri-apps/api/event";
 import { useTranslation } from "react-i18next";
 
+import { PLAY_MODE_TUTORIAL } from "../../constants";
 import { achievementNameLabels } from "../../utils/achievements";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import {
-  INTERIOR_BGM_PRIORITY,
-  INTERIOR_BGM_REQUEST_ID,
   IPC_EVENT_INTERIOR_HOTSPOT_CLICKED,
   IPC_EVENT_INTERIOR_STATE,
   sendInteriorEnter,
@@ -31,7 +31,7 @@ import {
   type InteriorHotspotEvent,
   type InteriorStateEvent,
 } from "../../utils/ipc";
-import { resolveLocalizedText, textDirection } from "../../utils/locale";
+import { resolveLocalizedText, textDirection, type LocalizedText } from "../../utils/locale";
 import { scenarioDisplayTitle, type ScenarioStartOption } from "../../utils/saves";
 import type { ScenarioIntro } from "../common/InfoDialogWindow";
 import { TUTORIAL_SCENARIOS } from "../tutorial/tutorialSteps";
@@ -49,6 +49,9 @@ type CityIntroMeta = {
   name: string;
   city_hall_placed?: boolean;
   city_agent_id?: number | null;
+  scenario_title?: LocalizedText | null;
+  scenario_description?: LocalizedText | null;
+  scenario_objective?: LocalizedText | null;
   scenario_fixed_options?: ScenarioStartOption[] | null;
 };
 
@@ -79,16 +82,13 @@ async function loadImageUrl(
   return image ? { image, revoke: () => {} } : null;
 }
 
-async function loadScenarioThumbnail(
-  apiBaseUrl: string,
-  scenario: ScenarioIntro,
+async function loadBlobImage(
+  url: string,
   signal: AbortSignal,
 ): Promise<{ image: HTMLImageElement; revoke: () => void } | null> {
-  if (!apiBaseUrl || !scenario?.id || typeof Image === "undefined" || typeof URL?.createObjectURL !== "function") {
+  if (!url || typeof Image === "undefined" || typeof URL?.createObjectURL !== "function") {
     return null;
   }
-  const revisionQuery = scenario.content_revision === undefined ? "" : `&revision=${scenario.content_revision}`;
-  const url = `${apiBaseUrl.replace(/\/+$/, "")}/api/v1/saves/${encodeURIComponent(scenario.id)}/thumbnail?scenario=true${revisionQuery}`;
   try {
     const blob = await fetchApi<Blob | undefined>(url, { responseType: "blob", signal });
     if (!blob || signal.aborted) return null;
@@ -104,6 +104,17 @@ async function loadScenarioThumbnail(
   }
 }
 
+async function loadScenarioThumbnail(
+  apiBaseUrl: string,
+  scenario: ScenarioIntro,
+  signal: AbortSignal,
+): Promise<{ image: HTMLImageElement; revoke: () => void } | null> {
+  if (!apiBaseUrl || !scenario?.id) return null;
+  const revisionQuery = scenario.content_revision === undefined ? "" : `&revision=${scenario.content_revision}`;
+  const url = `${apiBaseUrl.replace(/\/+$/, "")}/api/v1/saves/${encodeURIComponent(scenario.id)}/thumbnail?scenario=true${revisionQuery}`;
+  return await loadBlobImage(url, signal);
+}
+
 export function MayorOfficeLetterWindow({
   apiBaseUrl,
   mode = null,
@@ -115,7 +126,6 @@ export function MayorOfficeLetterWindow({
   const tutorialScenario = tutorialId ? (TUTORIAL_SCENARIOS.find((s) => s.id === tutorialId) ?? null) : null;
   const isVisit = mode === "visit";
   const isLoadReveal = !isVisit && scenario == null && tutorialScenario == null;
-  const isNewGame = !isLoadReveal && !isVisit;
   const cityNameRef = useRef("");
   const exitingRef = useRef(false);
   const enteredRef = useRef(false);
@@ -151,13 +161,11 @@ export function MayorOfficeLetterWindow({
     const controller = new AbortController();
     let disposed = false;
     const unlisteners: (() => void)[] = [];
-    // Silence city BGM immediately while preparing the mayor's office so Tips dismissal never causes a brief audio blip.
-    void emit("bgm:request", { id: INTERIOR_BGM_REQUEST_ID, track: "none", priority: INTERIOR_BGM_PRIORITY }).catch(() => {});
 
     const bindListeners = async (): Promise<boolean> => {
       const u1 = await listen<InteriorHotspotEvent>(IPC_EVENT_INTERIOR_HOTSPOT_CLICKED, ({ payload }) => {
         if (disposed || exitingRef.current || isLoadReveal || payload.kind !== "mayor_office") return;
-        if (isNewGame && payload.hotspot === "nameplate") {
+        if (payload.hotspot === "nameplate") {
           void invoke("open_registered_window", {
             windowType: "mayor_office_name",
             params: { extra: { currentName: cityNameRef.current, openedAt: Date.now() } },
@@ -193,7 +201,7 @@ export function MayorOfficeLetterWindow({
       unlisteners.push(u2);
 
       const u3 = await listen<{ name: string }>("city:renamed", ({ payload }) => {
-        if (disposed || exitingRef.current || !isNewGame || !payload?.name) return;
+        if (disposed || exitingRef.current || isLoadReveal || !payload?.name) return;
         cityNameRef.current = payload.name;
         const png = renderCityPlaquePngBase64(payload.name, dirRef.current);
         void sendInteriorUpdate("mayor_office_letter", {
@@ -219,20 +227,34 @@ export function MayorOfficeLetterWindow({
       try {
         // Subscribe before sending interior:enter so immediate failure/exit notifications from Unity are never missed.
         if (!(await bindListeners())) return;
-        const [{ city }, steamPersona, thumbResult] = await Promise.all([
+        const [{ city }, steamPersona, sessionMeta, initialThumb] = await Promise.all([
           fetchApi<{ city: CityIntroMeta }>(
             buildApiUrl(apiBaseUrl, "/api/v1/city/"),
             { signal: controller.signal, cache: "reload" },
           ),
           invoke<string | null>("get_steam_persona_name").catch(() => null),
+          isVisit
+            ? fetchApi<{ play_mode?: number }>(buildApiUrl(apiBaseUrl, "/api/v1/sessions"), { signal: controller.signal }).catch(() => null)
+            : Promise.resolve(null),
           scenario
             ? loadScenarioThumbnail(apiBaseUrl, scenario, controller.signal)
             : tutorialScenario
               ? loadImageUrl(tutorialScenario.image, controller.signal)
               : Promise.resolve(null),
         ]);
-        loadedThumb = thumbResult;
+        loadedThumb = initialThumb;
         if (disposed || controller.signal.aborted) return;
+
+        const activeTutorial = tutorialScenario
+          ?? (isVisit && sessionMeta?.play_mode === PLAY_MODE_TUTORIAL
+            ? (TUTORIAL_SCENARIOS.find((s) => city.scenario_title?.en === `Tutorial ${s.id}`) ?? null)
+            : null);
+        if (isVisit && !loadedThumb) {
+          loadedThumb = activeTutorial
+            ? await loadImageUrl(activeTutorial.image, controller.signal)
+            : await loadBlobImage(buildApiUrl(apiBaseUrl, "/api/v1/scenario-tools/thumbnail"), controller.signal);
+          if (disposed || controller.signal.aborted) return;
+        }
 
         personaNameRef.current = typeof steamPersona === "string" ? steamPersona.trim() || null : null;
 
@@ -247,7 +269,7 @@ export function MayorOfficeLetterWindow({
           mayor_nameplate_png_base64: mayorNameplate,
           curtain_closed: !isVisit,
         };
-        if (isNewGame) {
+        if (!isLoadReveal) {
           cityNameRef.current = city.name;
           payload.city_name = city.name;
           payload.nameplate_png_base64 = renderCityPlaquePngBase64(city.name, dirRef.current);
@@ -263,22 +285,33 @@ export function MayorOfficeLetterWindow({
             thumbnail: loadedThumb?.image ?? null,
             direction: dirRef.current,
           });
-        } else if (tutorialScenario) {
+        } else if (activeTutorial) {
           payload.whiteboard_png_base64 = renderWhiteboardPngBase64({
             headerTitle: tRef.current("tutorial.intro.windowTitle"),
-            title: tRef.current(tutorialScenario.titleKey),
-            description: tRef.current(tutorialScenario.introKey),
+            title: tRef.current(activeTutorial.titleKey),
+            description: tRef.current(activeTutorial.introKey),
             objectiveLabel: tRef.current("newGame.detailObjectiveLabel"),
             objective: tRef.current("newGame.tutorialObjective"),
             thumbnail: loadedThumb?.image ?? null,
             direction: dirRef.current,
           });
         } else if (isVisit) {
-          payload.use_loading_overlay = true;
-          payload.allow_escape_exit = true;
+          payload.whiteboard_png_base64 = renderWhiteboardPngBase64({
+            headerTitle: tRef.current("mayorOffice.scenarioBriefingTitle"),
+            title: resolveLocalizedText(city.scenario_title ?? undefined, lang) || city.name,
+            description: resolveLocalizedText(city.scenario_description ?? undefined, lang) || tRef.current("newGame.detailNoDescription"),
+            objectiveLabel: tRef.current("newGame.detailObjectiveLabel"),
+            objective: resolveLocalizedText(city.scenario_objective ?? undefined, lang) || tRef.current("newGame.detailNoObjective"),
+            thumbnail: loadedThumb?.image ?? null,
+            direction: dirRef.current,
+          });
         } else {
           payload.auto_exit_after_curtain = true;
           payload.return_to_saved_camera = true;
+        }
+        if (isVisit) {
+          payload.use_loading_overlay = true;
+          payload.allow_escape_exit = true;
         }
 
         await sendInteriorEnter({
@@ -301,9 +334,6 @@ export function MayorOfficeLetterWindow({
         enteredRef.current = true;
       } catch (err) {
         if (!disposed && !controller.signal.aborted) {
-          if (!enteredRef.current) {
-            void emit("bgm:release", { id: INTERIOR_BGM_REQUEST_ID }).catch(() => {});
-          }
           const message = `[MayorOfficeLetterWindow] Failed to enter mayor's office: ${err instanceof Error ? err.message : String(err)}`;
           console.error(message);
           void invoke("log_frontend_error", { message }).catch(() => {});
@@ -321,16 +351,13 @@ export function MayorOfficeLetterWindow({
       disposed = true;
       controller.abort();
       for (const unlisten of unlisteners) unlisten();
-      if (!enteredRef.current) {
-        void emit("bgm:release", { id: INTERIOR_BGM_REQUEST_ID }).catch(() => {});
-      }
       if (!exitingRef.current && enteredRef.current) {
         exitingRef.current = true;
         void emit(EVENT_MAYOR_OFFICE_CLOSING).catch(() => {});
         void sendInteriorExit("mayor_office_letter").catch(() => {});
       }
     };
-  }, [apiBaseUrl, isLoadReveal, isNewGame, isVisit, scenario, tutorialScenario]);
+  }, [apiBaseUrl, isLoadReveal, isVisit, scenario, tutorialScenario]);
 
   return null;
 }

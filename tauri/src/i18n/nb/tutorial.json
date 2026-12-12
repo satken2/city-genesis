@@ -79,7 +79,8 @@
       },
       "step17": {
         "title": "Sjekk om strømmen kommer frem",
-        "description": "Klikk på boligblokken ved den gule markøren. Velg husstanden i listen «Leietakere» under «Bygning» og trykk på «Besøk hjemmet» for å se om lyset er på."
+        "description": "La oss se på en husstand for å finne ut om innbyggerne i byen har strøm.\nKlikk på boligblokken med den gule markøren. Velg husstanden under «Leietakere» på fanen «Bygning».",
+        "visit": "Med knappen «Besøk hjemmet» øverst i panelet kan du se hvordan det ser ut hjemme hos denne husstanden. La oss ta en titt."
       },
       "step18": {
         "title": "Bygg et solkraftverk",
@@ -326,7 +327,7 @@
     "stepProgress": "Trinn {{current}} / {{total}}",
     "guide": {
       "leaveHome": "Gå ut av rommet",
-      "homeDark": "Det er mørkt i rommet. Det henger bare en avrevet ledning fra taket. Boligen har ennå ikke strøm.",
+      "homeDark": "Det er mørkt i rommet. Det henger bare en avrevet ledning fra taket. Boligen har ennå ikke strøm.\nI husstandens panel kan du også se nøyaktig hvor mye den har fått av hver vare.",
       "homeLit": "Taklampen lyser! Strømmen fra kraftverket har nådd boligen via kraftledningen og transformatorstasjonen.",
       "openRoad": "Trykk på veiikonet for å åpne byggepanelet.",
       "selectRoad": "Velg 2-feltsveien på bakkenivå under «Gater». Bare den tillatte typen kan velges.",

@@ -79,7 +79,8 @@
       },
       "step17": {
         "title": "Revisemos la electricidad",
-        "description": "Haz clic en el edificio de la marca amarilla. En «Edificio», elige el hogar de la lista «Inquilinos» y pulsa «Visitar vivienda» para ver si hay luz."
+        "description": "Veamos cómo vive una familia para comprobar si los habitantes de la ciudad tienen electricidad.\nHaz clic en el bloque de pisos con el marcador amarillo. En la pestaña «Edificio», selecciona el hogar en «Inquilinos».",
+        "visit": "El botón «Visitar vivienda», en la parte superior del panel, te permite ver la vivienda por dentro. Echemos un vistazo."
       },
       "step18": {
         "title": "Construyamos un parque solar",
@@ -326,7 +327,7 @@
     "stepProgress": "Paso {{current}} / {{total}}",
     "guide": {
       "leaveHome": "Salir de la habitación",
-      "homeDark": "La habitación está en penumbra. Del techo solo cuelga un cable cortado. Todavía no llega la electricidad.",
+      "homeDark": "La habitación está en penumbra. Del techo solo cuelga un cable cortado. Todavía no llega la electricidad.\nEn el panel del hogar también puedes consultar la cantidad exacta que ha recibido de cada producto.",
       "homeLit": "¡La lámpara del techo está encendida! La electricidad de la central ha llegado hasta aquí por la línea eléctrica y la subestación.",
       "openRoad": "Abre el panel de construcción con el icono «Vías, ferrocarril e infraestructura».",
       "selectRoad": "Selecciona la calle de dos carriles a nivel del suelo. Solo está disponible la variante indicada.",

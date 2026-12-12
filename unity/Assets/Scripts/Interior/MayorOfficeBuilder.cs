@@ -8,7 +8,8 @@ using UnityEngine;
 /// Supports main-menu hub, background loading backdrop, saved-game curtain reveal, and scenario introduction
 /// sharing the same windowed room shell, unified camera framing, and animated wave curtains.
 /// When transitioning from the main menu / loading backdrop into a loaded city, swaps the diorama for the briefing board,
-/// potted plant -> city flag, and right-wall emblem &amp; city plaque in place via material glow fade transitions.
+/// potted plant -> city flag, and mayor portrait -> right-wall emblem &amp; city plaque in place by fading out removed props
+/// and materializing new ones with a brief material glow.
 /// </summary>
 public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
 {
@@ -62,6 +63,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     private Texture2D mayorNameplateTexture;
     private Light frameLight;
     private GameObject mayorPortraitGo;
+    private bool portraitUpdatesEnabled;
     private Material mayorAvatarMaterial;
     private Material mayorCaptionMaterial;
     private Texture2D mayorCaptionTexture;
@@ -77,10 +79,9 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
 
     private GameObject deskBooksGo;
     private GameObject bookshelfGo;
-    private GameObject dioramaDeskGo;
-    private GameObject menuLogoGo;
-    private GameObject whiteboardGo;
+    private GameObject dioramaDisplayGo;
     private GameObject pottedPlantGo;
+    private GameObject whiteboardGo;
     private GameObject cityPlaqueGo;
     private GameObject cityEmblemGo;
     private GameObject cityFlagGo;
@@ -95,9 +96,6 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     private const float AppearInitialGlow = 1.8f;
     private const float AppearPeakGlow = 2.6f;
     private const float DisappearDuration = 0.34f;
-    private const float DisappearRiseFraction = 0.22f;
-    private const float DisappearPeakGlow = 2.2f;
-    private const float DisappearTailGlow = 1.4f;
     private const float SwapFlashDuration = 0.48f;
     private const float SwapFlashPeakFraction = 0.30f;
     private const float SwapFlashPeakGlow = 2.6f;
@@ -168,7 +166,11 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
 
         if (isMenu || isLoadingBackdrop)
         {
-            dioramaDeskGo = InstantiatePart("diorama_desk", root, DioramaLocalPos, Quaternion.identity);
+            // 吊りロゴと都市模型は親を共有し、同じフェードで退場する。
+            dioramaDisplayGo = new GameObject("DioramaDisplay");
+            dioramaDisplayGo.transform.SetParent(root, false);
+            Transform display = dioramaDisplayGo.transform;
+            var dioramaDeskGo = InstantiatePart("diorama_desk", display, DioramaLocalPos, Quaternion.identity);
             if (dioramaDeskGo != null)
             {
                 // 机ごと退場させつつ、判定とハイライトは天板上の模型だけに限定する。
@@ -195,7 +197,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
 
             if (isMenu)
             {
-                menuLogoGo = InstantiatePart("menu_logo", root, MenuLogoLocalPos, Quaternion.identity);
+                InstantiatePart("menu_logo", display, MenuLogoLocalPos, Quaternion.identity);
                 if (deskBooksGo != null)
                 {
                     InteriorHotspot spot = AddHotspot(deskBooksGo, "load_game", request.GetLabel("load_game", "Load"), true, hotspots, showIdleCue: true);
@@ -225,6 +227,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
             {
                 BindSlotMaterial(mayorPortraitGo, "SLOT_MAYOR_AVATAR", ref mayorAvatarMaterial);
                 BindSlotMaterial(mayorPortraitGo, "SLOT_MAYOR_CAPTION", ref mayorCaptionMaterial);
+                portraitUpdatesEnabled = true;
                 SteamService.Instance.AvatarLoaded += RefreshPortrait;
             }
         }
@@ -279,11 +282,12 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         allowDaylight = !placement.IsIsolated;
         bool curtainStartsClosed = request.GetPayloadBool("curtain_closed", true);
 
-        ClearWallDisplay();
+        PrepareForLoadingBackdrop();
         ApplyPngToMaterial(mayorNameplateMaterial, ref mayorNameplateTexture, "MayorDeskNameplateTexture",
             request.GetPayloadString("mayor_nameplate_png_base64"));
         DestroyGameObject(ref cityFlagGo);
-        BuildCityDecor(root, request, isLoadReveal, hotspots, onSubtreeAdded, startHidden: true);
+        bool animate = coroutineHost != null;
+        BuildCityDecor(root, request, isLoadReveal, hotspots, onSubtreeAdded, startHidden: animate);
 
         if (chairGo != null && !isLoadReveal)
         {
@@ -291,59 +295,43 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         }
 
         string nextWhiteboardPng = request.GetPayloadString("whiteboard_png_base64");
-        bool keepWhiteboard = !string.IsNullOrEmpty(nextWhiteboardPng);
-        bool whiteboardNewlyCreated = false;
-        if (keepWhiteboard && whiteboardGo == null)
+        bool existingBoard = whiteboardGo != null;
+        if (!existingBoard && !string.IsNullOrEmpty(nextWhiteboardPng))
         {
             BuildWhiteboard(root, nextWhiteboardPng);
-            if (whiteboardGo != null)
-            {
-                onSubtreeAdded?.Invoke(whiteboardGo);
-                whiteboardGo.SetActive(false);
-                whiteboardNewlyCreated = true;
-            }
+            if (whiteboardGo != null) onSubtreeAdded?.Invoke(whiteboardGo);
         }
+        // 前の演出を中断して引き継ぐ場合も、新たに登場するボードだけを表示待ちにする。
+        if (whiteboardGo != null) whiteboardGo.SetActive(existingBoard || !animate);
 
         SetCurtainOpen(curtainStartsClosed ? 0f : 1f);
         viewConfig = BuildViewConfig(false, isLoadReveal, false, placement, request, curtainStartsClosed);
 
         transitionHost = coroutineHost;
-        DismissMenuLogo();
-        if (coroutineHost != null)
+        if (animate)
         {
+            if (existingBoard)
+                activeSwapCoroutines.Add(coroutineHost.StartCoroutine(TransitionWhiteboardCoroutine(nextWhiteboardPng)));
             activeSwapCoroutines.Add(coroutineHost.StartCoroutine(
-                dioramaDeskGo != null
-                    ? SwapObjectsCoroutine(dioramaDeskGo, whiteboardGo, 0f, () => DestroyGameObject(ref dioramaDeskGo))
-                    : TransitionWhiteboardCoroutine(nextWhiteboardPng, keepWhiteboard, whiteboardNewlyCreated, delay: 0f)));
+                SwapDecorCoroutine(dioramaDisplayGo, 0f, () => DestroyGameObject(ref dioramaDisplayGo),
+                    existingBoard ? null : whiteboardGo)));
             activeSwapCoroutines.Add(coroutineHost.StartCoroutine(
-                SwapObjectsCoroutine(
-                    pottedPlantGo,
-                    cityFlagGo,
-                    delay: 0.08f,
-                    onOutgoingDone: () => DestroyGameObject(ref pottedPlantGo))));
+                SwapDecorCoroutine(pottedPlantGo, 0.08f, () => DestroyGameObject(ref pottedPlantGo), cityFlagGo)));
             activeSwapCoroutines.Add(coroutineHost.StartCoroutine(
-                AppearObjectsCoroutine(
-                    new[] { cityEmblemGo, cityPlaqueGo },
-                    delay: 0.18f)));
+                SwapDecorCoroutine(mayorPortraitGo, 0.18f, ClearMayorPortrait, cityEmblemGo, cityPlaqueGo)));
         }
         else
         {
-            // Fallback without a coroutine host: apply all swaps immediately.
-            DestroyGameObject(ref dioramaDeskGo);
-            if (keepWhiteboard && whiteboardGo != null)
-            {
-                if (!whiteboardNewlyCreated && !string.IsNullOrEmpty(nextWhiteboardPng))
-                    ApplyPngToMaterial(whiteboardMaterial, ref whiteboardTexture, "ScenarioWhiteboardTexture", nextWhiteboardPng);
-                whiteboardGo.SetActive(true);
-            }
-            else if (!keepWhiteboard)
-            {
-                DestroyGameObject(ref whiteboardGo);
-            }
+            DestroyGameObject(ref dioramaDisplayGo);
             DestroyGameObject(ref pottedPlantGo);
-            if (cityFlagGo != null) cityFlagGo.SetActive(true);
-            if (cityEmblemGo != null) cityEmblemGo.SetActive(true);
-            if (cityPlaqueGo != null) cityPlaqueGo.SetActive(true);
+            ClearMayorPortrait();
+            if (existingBoard)
+            {
+                if (string.IsNullOrEmpty(nextWhiteboardPng))
+                    DestroyGameObject(ref whiteboardGo);
+                else
+                    ApplyPngToMaterial(whiteboardMaterial, ref whiteboardTexture, "ScenarioWhiteboardTexture", nextWhiteboardPng);
+            }
         }
 
         return true;
@@ -407,7 +395,11 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         StopSwapEffects();
         trophies?.Dispose();
         trophies = null;
-        ClearWallDisplay();
+        StopPortraitUpdates();
+        ClearCityWallDisplay();
+        DestroyGameObject(ref dioramaDisplayGo);
+        DestroyGameObject(ref pottedPlantGo);
+        ClearMayorPortrait();
         DestroyRuntime(ref mayorNameplateTexture, ref mayorNameplateMaterial);
         DestroyRuntime(ref whiteboardTexture, ref whiteboardMaterial);
         transitionShader = null;
@@ -417,49 +409,39 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         interiorBounceFill = null;
         deskBooksGo = null;
         bookshelfGo = null;
-        dioramaDeskGo = null;
-        menuLogoGo = null;
         whiteboardGo = null;
-        pottedPlantGo = null;
         frameLight = null;
         cityFlagGo = null;
         chairGo = null;
     }
 
-    public void PrepareForLoadingBackdrop(MonoBehaviour coroutineHost)
+    // 読み込み中に遅れて届いた写真で展示が変わらないよう、掲示済みの状態を保つ。
+    public void PrepareForLoadingBackdrop()
     {
-        transitionHost = coroutineHost;
-        DismissMenuLogo();
-        ClearWallDisplay();
+        StopPortraitUpdates();
+        ClearCityWallDisplay();
+        if (frameLight != null) frameLight.enabled = mayorPortraitGo != null && mayorPortraitGo.activeSelf;
     }
 
-    // 同じ部屋をロード背景へ引き継ぐ場合も、都市へ直接移る場合も、タイトルはメニューを離れる時点で下げる。
-    private void DismissMenuLogo()
-    {
-        if (menuLogoGo == null) return;
-        if (transitionHost == null)
-        {
-            DestroyGameObject(ref menuLogoGo);
-            return;
-        }
-        GameObject outgoing = menuLogoGo;
-        menuLogoGo = null;
-        activeSwapCoroutines.Add(transitionHost.StartCoroutine(
-            DisappearObjectCoroutine(outgoing, 0f, () => UnityEngine.Object.Destroy(outgoing))));
-    }
-
-    // 読み込み背景へ部屋を引き継ぐ時点で、遅れて届く写真の通知も止める。
-    public void ClearWallDisplay()
+    private void StopPortraitUpdates()
     {
         if (SteamService.Instance != null) SteamService.Instance.AvatarLoaded -= RefreshPortrait;
-        if (frameLight != null) frameLight.enabled = false;
-        if (mayorPortraitGo != null) mayorPortraitGo.SetActive(false);
+        portraitUpdatesEnabled = false;
+    }
+
+    private void ClearMayorPortrait()
+    {
         DestroyGameObject(ref mayorPortraitGo);
-        DestroyGameObject(ref cityPlaqueGo);
-        DestroyGameObject(ref cityEmblemGo);
+        if (frameLight != null) frameLight.enabled = cityEmblemGo != null || cityPlaqueGo != null;
         if (mayorAvatarMaterial != null) UnityEngine.Object.Destroy(mayorAvatarMaterial);
         mayorAvatarMaterial = null;
         DestroyRuntime(ref mayorCaptionTexture, ref mayorCaptionMaterial);
+    }
+
+    private void ClearCityWallDisplay()
+    {
+        DestroyGameObject(ref cityPlaqueGo);
+        DestroyGameObject(ref cityEmblemGo);
         DestroyRuntime(ref cityPlaqueTexture, ref cityPlaqueMaterial);
     }
 
@@ -473,7 +455,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     private void RefreshPortrait()
     {
         // Steam の写真と UI の銘板はどちらが先に届いても、両方揃ってから掲示する。
-        if (mayorPortraitGo == null) return;
+        if (!portraitUpdatesEnabled || mayorPortraitGo == null) return;
         Texture2D avatar = SteamService.Instance?.Avatar;
         bool ready = avatar != null && mayorAvatarMaterial != null && mayorCaptionTexture != null;
         if (ready)
@@ -517,10 +499,10 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
             if (startHidden) cityFlagGo.SetActive(false);
         }
 
-        // 都市名の銘板画像はニューゲームの導入時だけ UI から届く。
+        // Wall city plaque and emblem appear whenever the UI supplies the city nameplate (intro and revisit, not load_reveal).
         string cityPng = request.GetPayloadString("nameplate_png_base64");
         if (isLoadReveal || string.IsNullOrEmpty(cityPng)) return;
-        frameLight.enabled = true;
+        if (!startHidden) frameLight.enabled = true;
         // Wall-mounted city name plaque hung directly below the framed city emblem.
         cityPlaqueGo = InstantiatePart("city_name_plaque", root, CityNamePlaqueLocalPos, Quaternion.identity);
         if (cityPlaqueGo != null)
@@ -582,23 +564,13 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         };
     }
 
-    private IEnumerator TransitionWhiteboardCoroutine(string nextPng, bool keepWhiteboard, bool newlyCreated, float delay)
+    private IEnumerator TransitionWhiteboardCoroutine(string nextPng)
     {
-        if (!keepWhiteboard)
+        if (string.IsNullOrEmpty(nextPng))
         {
-            yield return DisappearObjectCoroutine(whiteboardGo, delay, () => DestroyGameObject(ref whiteboardGo));
+            yield return DisappearObjectCoroutine(whiteboardGo, () => DestroyGameObject(ref whiteboardGo));
             yield break;
         }
-        if (whiteboardGo == null) yield break;
-        if (newlyCreated)
-        {
-            yield return AppearObjectsCoroutine(new[] { whiteboardGo }, delay);
-            yield break;
-        }
-        if (string.IsNullOrEmpty(nextPng)) yield break;
-
-        if (delay > 0f) yield return WaitUnscaled(delay);
-        if (whiteboardGo == null) yield break;
 
         Shader shader = ResolveTransitionShader();
         if (shader == null)
@@ -639,22 +611,8 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         FinishTransition(session);
     }
 
-    private IEnumerator SwapObjectsCoroutine(GameObject outgoing, GameObject incoming, float delay, Action onOutgoingDone)
+    private IEnumerator DisappearObjectCoroutine(GameObject target, Action onDone)
     {
-        if (delay > 0f) yield return WaitUnscaled(delay);
-        if (outgoing != null)
-        {
-            yield return DisappearObjectCoroutine(outgoing, 0f, onOutgoingDone);
-        }
-        if (incoming != null)
-        {
-            yield return AppearObjectsCoroutine(new[] { incoming }, 0f);
-        }
-    }
-
-    private IEnumerator DisappearObjectCoroutine(GameObject target, float delay, Action onDone)
-    {
-        if (delay > 0f) yield return WaitUnscaled(delay);
         if (target == null)
         {
             onDone?.Invoke();
@@ -668,7 +626,8 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
             yield break;
         }
 
-        var session = BeginTransition(target, shader, restoresOriginals: false, opacity: 1f, glow: 0f, fresnel: 0.6f);
+        // 退場する展示物は白発光させず、元の見た目のまま透明度だけを落として消す。
+        var session = BeginTransition(target, shader, restoresOriginals: false, opacity: 1f, glow: 0f, fresnel: 0f);
         session.PendingPeakAction = onDone;
         float elapsed = 0f;
         while (elapsed < DisappearDuration)
@@ -676,50 +635,35 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
             if (target == null) break;
             elapsed += Time.unscaledDeltaTime;
             float u = Mathf.Clamp01(elapsed / DisappearDuration);
-            float opacity;
-            float glow;
-            float fresnel;
-            if (u < DisappearRiseFraction)
-            {
-                float p = u / DisappearRiseFraction;
-                opacity = 1f;
-                glow = DisappearPeakGlow * (1f - (1f - p) * (1f - p));
-                fresnel = Mathf.Lerp(0.6f, 2.2f, p);
-            }
-            else
-            {
-                float p = (u - DisappearRiseFraction) / (1f - DisappearRiseFraction);
-                opacity = Mathf.Pow(1f - p, 1.8f);
-                // Keep glow bright as opacity drops so the silhouette fades cleanly as light rather than turning muddy.
-                glow = Mathf.Lerp(DisappearPeakGlow, DisappearTailGlow, p);
-                fresnel = 2.2f;
-            }
-            session.SetState(opacity, glow, fresnel);
+            session.SetState(Mathf.SmoothStep(1f, 0f, u), 0f, 0f);
             yield return null;
         }
 
         FinishTransition(session);
     }
 
-    private IEnumerator AppearObjectsCoroutine(GameObject[] targets, float delay)
+    private IEnumerator SwapDecorCoroutine(GameObject outgoing, float delay, Action onOutgoingDone, params GameObject[] incoming)
     {
-        if (delay > 0f) yield return WaitUnscaled(delay);
-        if (targets == null || targets.Length == 0) yield break;
+        if (delay > 0f) yield return new WaitForSecondsRealtime(delay);
+        if (outgoing != null && outgoing.activeSelf)
+            yield return DisappearObjectCoroutine(outgoing, onOutgoingDone);
+        else
+            onOutgoingDone();
 
         Shader shader = ResolveTransitionShader();
         if (shader == null)
         {
-            for (int i = 0; i < targets.Length; i++)
+            for (int i = 0; i < incoming.Length; i++)
             {
-                if (targets[i] != null) targets[i].SetActive(true);
+                if (incoming[i] != null) incoming[i].SetActive(true);
             }
             yield break;
         }
 
-        var sessions = new List<MaterialTransitionSession>(targets.Length);
-        for (int i = 0; i < targets.Length; i++)
+        var sessions = new List<MaterialTransitionSession>(incoming.Length);
+        for (int i = 0; i < incoming.Length; i++)
         {
-            GameObject target = targets[i];
+            GameObject target = incoming[i];
             if (target == null) continue;
             var session = BeginTransition(target, shader, restoresOriginals: true, opacity: 0f, glow: AppearInitialGlow, fresnel: 2.0f);
             target.SetActive(true);
@@ -759,16 +703,6 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         for (int i = 0; i < sessions.Count; i++)
         {
             FinishTransition(sessions[i]);
-        }
-    }
-
-    private static IEnumerator WaitUnscaled(float seconds)
-    {
-        float t = 0f;
-        while (t < seconds)
-        {
-            t += Time.unscaledDeltaTime;
-            yield return null;
         }
     }
 
@@ -825,6 +759,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         private readonly InteriorHotspot hotspot;
         private readonly bool savedInteractable;
         private readonly List<RendererSlot> slots = new List<RendererSlot>();
+        private readonly List<LightSlot> lightSlots = new List<LightSlot>();
         private bool disposed;
 
         public Action PendingPeakAction;
@@ -834,6 +769,12 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
             public Renderer Renderer;
             public Material[] Originals;
             public Material[] Temps;
+        }
+
+        private struct LightSlot
+        {
+            public Light Light;
+            public float OriginalIntensity;
         }
 
         private MaterialTransitionSession(GameObject target, bool restoresOriginals)
@@ -873,6 +814,16 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
                 });
             }
 
+            foreach (Light light in target.GetComponentsInChildren<Light>(true))
+            {
+                if (light == null) continue;
+                session.lightSlots.Add(new LightSlot
+                {
+                    Light = light,
+                    OriginalIntensity = light.intensity,
+                });
+            }
+
             session.SetState(opacity, glow, fresnel);
             return session;
         }
@@ -909,6 +860,13 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
                     temp.SetFloat(TransitionFresnelId, fresnel);
                 }
             }
+            for (int i = 0; i < lightSlots.Count; i++)
+            {
+                if (lightSlots[i].Light != null)
+                {
+                    lightSlots[i].Light.intensity = lightSlots[i].OriginalIntensity * opacity;
+                }
+            }
         }
 
         public void CompleteAndDispose()
@@ -927,6 +885,13 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
                         slot.Renderer.sharedMaterials = slot.Originals;
                     }
                 }
+                for (int i = 0; i < lightSlots.Count; i++)
+                {
+                    if (lightSlots[i].Light != null)
+                    {
+                        lightSlots[i].Light.intensity = lightSlots[i].OriginalIntensity;
+                    }
+                }
                 if (hotspot != null)
                 {
                     hotspot.Interactable = savedInteractable;
@@ -943,6 +908,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
                 }
             }
             slots.Clear();
+            lightSlots.Clear();
         }
 
         private static Material CreateTransitionMaterial(Material src, Shader shader)
@@ -1138,7 +1104,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         }
     }
 
-    private static GameObject InstantiatePart(string partName, Transform parent, Vector3 localPos, Quaternion localRot)
+    internal static GameObject InstantiatePart(string partName, Transform parent, Vector3 localPos, Quaternion localRot)
     {
         if (ModelManager.Instance == null) return null;
         GameObject prefab = ModelManager.Instance.GetModel(ModelRoot + partName);

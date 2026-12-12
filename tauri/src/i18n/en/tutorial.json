@@ -79,7 +79,8 @@
       },
       "step17": {
         "title": "Check for Electricity",
-        "description": "Click the apartment building at the yellow marker. Under “Building Info”, select the household in “Tenants”, then choose “Visit Home” to see whether the lights are on."
+        "description": "Let's check whether the city's residents have electricity by looking at one household.\nClick the apartment building at the yellow marker. On the “Building Info” tab, select the household under “Tenants”.",
+        "visit": "The “Visit Home” button at the top of the panel lets you look inside this household’s home. Let’s see what it’s like."
       },
       "step18": {
         "title": "Build a Solar Power Plant",
@@ -326,7 +327,7 @@
     "stepProgress": "Step {{current}} / {{total}}",
     "guide": {
       "leaveHome": "Leave the room",
-      "homeDark": "The room is dim. Only a broken wire hangs from the ceiling. This home still has no power.",
+      "homeDark": "The room is dim. Only a broken wire hangs from the ceiling. This home still has no power.\nYou can also check the household panel to see exactly how much of each item the household received.",
       "homeLit": "The ceiling light is on! Electricity from the power plant has reached this home through the power line and substation.",
       "openRoad": "Open the construction panel using the road icon.",
       "selectRoad": "Select the ground-level two-lane street. Only the required variant is available.",

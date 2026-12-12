@@ -44,3 +44,18 @@ ffmpeg -i 188642__nightflame__drip.wav -map_metadata -1 -ac 1 -ar 44100 -c:a lib
 ```powershell
 ffmpeg -i trash.wav -map_metadata -1 -ac 1 -ar 44100 -c:a libvorbis -q:a 4 trash.ogg
 ```
+
+## confirm.ogg
+
+`confirm.ogg` は、市長室などの建物内部モード（`InteriorMode`）で操作対象（ホットスポット）のクリック・長押し確定を行った瞬間に再生する。UI の操作音なので 2D で鳴らし、音量は UI の効果音設定（`ambience:volume`）に従う。
+
+- 原音: [VS Button Click 04 — Vilkas_Sound / Freesound](https://freesound.org/s/707041/)
+- ライセンス: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- 変換元: `tauri/src/assets/sounds/confirm.mp3`、44.1 kHz / stereo / 320 kbps MP3、1.045秒、41,935 bytes。
+- 配布用: 44.1 kHz / mono / Ogg Vorbis quality 4、12,126 bytes。長さと音量は維持。
+- Unityでは短い単発音の遅延を避けるため、Decompress On Load・Preload Audio Dataを使用する。
+- ゲーム内の掲載データは `tauri/src/data/credits.ts`。
+
+```powershell
+ffmpeg -i confirm.mp3 -map_metadata -1 -ac 1 -ar 44100 -c:a libvorbis -q:a 4 confirm.ogg
+```

@@ -79,7 +79,8 @@
       },
       "step17": {
         "title": "Sprawdź, czy dociera prąd",
-        "description": "Kliknij blok przy żółtym znaczniku. Na karcie „Informacje o budynku” wybierz gospodarstwo z listy „Najemcy” i kliknij „Odwiedź dom”. Sprawdź, czy świeci się światło."
+        "description": "Przyjrzyjmy się jednemu gospodarstwu domowemu, aby sprawdzić, czy mieszkańcy miasta mają prąd.\nKliknij blok z żółtym znacznikiem. Na karcie „Informacje o budynku” wybierz gospodarstwo domowe w sekcji „Najemcy”.",
+        "visit": "Przycisk „Odwiedź dom” u góry panelu pozwala zajrzeć do mieszkania tej rodziny. Zobaczmy, jak jest w środku."
       },
       "step18": {
         "title": "Zbuduj elektrownię słoneczną",
@@ -326,7 +327,7 @@
     "stepProgress": "Krok {{current}} / {{total}}",
     "guide": {
       "leaveHome": "Wyjdź z pokoju",
-      "homeDark": "W pokoju jest ciemno. Z sufitu zwisa tylko urwany przewód. Tu jeszcze nie ma prądu.",
+      "homeDark": "W pokoju jest ciemno. Z sufitu zwisa tylko urwany przewód. Tu jeszcze nie ma prądu.\nW panelu gospodarstwa domowego można też sprawdzić, ile dokładnie otrzymało ono każdego towaru.",
       "homeLit": "Lampa na suficie świeci! Prąd z elektrowni dotarł do domu przez linię i stację transformatorową.",
       "openRoad": "Kliknij ikonę dróg, aby otworzyć panel budowy.",
       "selectRoad": "W kategorii „Ulice” wybierz naziemną drogę dwupasową. Można wybrać tylko dozwolony rodzaj.",

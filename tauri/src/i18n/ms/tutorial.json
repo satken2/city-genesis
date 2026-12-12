@@ -79,7 +79,8 @@
       },
       "step17": {
         "title": "Semak bekalan elektrik",
-        "description": "Klik apartmen pada penanda kuning. Di “Maklumat bangunan”, pilih isi rumah dalam senarai “Penyewa”, kemudian tekan “Lawati rumah” untuk melihat sama ada lampu menyala."
+        "description": "Mari kita lihat keadaan sebuah isi rumah untuk mengetahui sama ada penduduk bandar ini mendapat bekalan elektrik.\nKlik bangunan pangsapuri dengan penanda kuning. Pada tab “Maklumat bangunan”, pilih isi rumah di bawah “Penyewa”.",
+        "visit": "Butang “Lawati rumah” di bahagian atas panel membolehkan anda melihat bahagian dalam kediaman ini. Mari kita lihat keadaannya."
       },
       "step18": {
         "title": "Bina stesen jana kuasa solar",
@@ -326,7 +327,7 @@
     "stepProgress": "Langkah {{current}} / {{total}}",
     "guide": {
       "leaveHome": "Keluar dari bilik",
-      "homeDark": "Bilik ini suram. Hanya wayar putus yang tergantung dari siling. Rumah ini belum mendapat bekalan elektrik.",
+      "homeDark": "Bilik ini suram. Hanya wayar putus yang tergantung dari siling. Rumah ini belum mendapat bekalan elektrik.\nPanel isi rumah juga menunjukkan jumlah tepat setiap barangan yang diterima oleh isi rumah tersebut.",
       "homeLit": "Lampu siling menyala! Elektrik dari loji janakuasa sudah sampai ke rumah ini melalui talian penghantaran dan pencawang.",
       "openRoad": "Tekan ikon jalan untuk membuka panel pembinaan.",
       "selectRoad": "Pilih jalan aras tanah 2 lorong di bawah “Jalan bandar”. Hanya jenis yang dibenarkan boleh dipilih.",

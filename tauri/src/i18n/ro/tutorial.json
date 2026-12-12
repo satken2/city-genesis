@@ -79,7 +79,8 @@
       },
       "step17": {
         "title": "Verifică dacă ajunge curentul",
-        "description": "Apasă pe blocul de la marcajul galben. În „Clădire”, selectează familia din lista „Chiriași”, apoi apasă „Vizitează locuința” pentru a vedea dacă e lumină."
+        "description": "Să vedem cum trăiește o familie pentru a afla dacă locuitorii orașului au curent electric.\nDă clic pe blocul cu marcajul galben. În fila „Clădire”, selectează gospodăria din secțiunea „Chiriași”.",
+        "visit": "Butonul „Vizitează locuința” din partea de sus a panoului îți permite să vezi locuința familiei pe dinăuntru. Să aruncăm o privire."
       },
       "step18": {
         "title": "Construiește o centrală solară",
@@ -326,7 +327,7 @@
     "stepProgress": "Pasul {{current}} / {{total}}",
     "guide": {
       "leaveHome": "Ieși din cameră",
-      "homeDark": "În cameră e întuneric. Din tavan atârnă doar un fir rupt. Curentul încă nu a ajuns aici.",
+      "homeDark": "În cameră e întuneric. Din tavan atârnă doar un fir rupt. Curentul încă nu a ajuns aici.\nÎn panoul gospodăriei poți vedea și cantitatea exactă primită din fiecare produs.",
       "homeLit": "Lampa din tavan e aprinsă! Curentul de la centrală a ajuns în casă prin linia electrică și stația de transformare.",
       "openRoad": "Apasă pe pictograma de drum ca să deschizi panoul de construcție.",
       "selectRoad": "Alege drumul de suprafață cu 2 benzi din „Străzi”. Poți selecta doar tipurile permise.",

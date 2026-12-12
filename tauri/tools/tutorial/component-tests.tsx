@@ -81,6 +81,16 @@ try {
   assert.ok(button("tutorial.nextButton"), "next tutorial starts without remounting the window");
   await session(null); await session("second"); await show();
   assert.equal(introRequests(), 0);
+  const home = DEFINITIONS.controls.steps.find(step => step.id === "controls.house")!;
+  await settle(() => root.render(<>
+    <button>Back</button><button data-guide="visit-home"><span>Visit</span></button><button>Trade</button>
+  </>));
+  const [back, visit, trade] = container.querySelectorAll("button");
+  const releaseHome = installUiGuide(home.phases.find(phase => phase.id === "visit")!.ui, "agent_detail");
+  assert.deepEqual([back.inert, visit.inert, trade.inert], [true, false, true]);
+  assert.ok(visit.hasAttribute("data-tutorial-highlight"));
+  releaseHome();
+  assert.deepEqual([back.inert, visit.inert, trade.inert], [false, false, false]);
   // 採掘編の実際の許可リストで、貨物タブを開いてから指定カードを選べることを確認する。
   let selected = 0;
   function PlatformSelector() {

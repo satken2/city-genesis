@@ -79,7 +79,8 @@
       },
       "step17": {
         "title": "Controleer of er stroom is",
-        "description": "Klik op de flat bij de gele markering. Kies onder ‘Gebouwgegevens’ het huishouden uit de lijst ‘Huurders’ en klik op ‘Woning bezoeken’ om te zien of het licht brandt."
+        "description": "Laten we aan de hand van één huishouden kijken of de inwoners van deze stad stroom hebben.\nKlik op het flatgebouw met de gele markering. Selecteer het huishouden onder ‘Huurders’ op het tabblad ‘Gebouwgegevens’.",
+        "visit": "Met de knop ‘Woning bezoeken’ bovenaan het paneel kun je de woning van dit huishouden van binnen bekijken. Laten we eens binnenkijken."
       },
       "step18": {
         "title": "Bouw een zonnepark",
@@ -326,7 +327,7 @@
     "stepProgress": "Stap {{current}} / {{total}}",
     "guide": {
       "leaveHome": "Kamer verlaten",
-      "homeDark": "Het is schemerig in de kamer. Aan het plafond hangt alleen een afgebroken draad. Dit huis heeft nog geen stroom.",
+      "homeDark": "Het is schemerig in de kamer. Aan het plafond hangt alleen een afgebroken draad. Dit huis heeft nog geen stroom.\nIn het paneel van het huishouden zie je ook precies hoeveel het van elk product heeft ontvangen.",
       "homeLit": "De plafondlamp brandt! De stroom van de centrale bereikt het huis via de leiding en het onderstation.",
       "openRoad": "Klik op het wegpictogram om het bouwpaneel te openen.",
       "selectRoad": "Kies bij “Straten” de gelijkvloerse tweestrooksweg. Alleen de toegestane types zijn te kiezen.",

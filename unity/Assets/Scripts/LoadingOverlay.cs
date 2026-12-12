@@ -1,12 +1,8 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
-using UnityEngine.UI;
 
 /// <summary>
-/// Keep the loading overlay visible during startup title presentation, initial loading, and Tips display;
-/// reveal the world on game:reveal. Reuses the overlay background (top.png), floating dust, and logo sprite
-/// for the post-splash "Press Enter To Start" title screen while the 3D mayor's office builds behind it.
+/// Keep the loading overlay visible during initial loading and Tips display; reveal the world on game:reveal.
 /// Keep Camera.main enabled during loading because LOD generation uses it, but suppress 3D scene rendering
 /// (culling mask, shadows, post-processing) while the opaque overlay covers the viewport.
 /// Use CanvasGroup so this component stays enabled and can receive notifications for the next session.
@@ -14,31 +10,11 @@ using UnityEngine.UI;
 [RequireComponent(typeof(CanvasGroup))]
 public class LoadingOverlay : MonoBehaviour
 {
-    private const string StartPromptText = "Press Enter To Start";
-    private const float PromptFadeInDuration = 0.35f;
-    private const float PromptPulseSpeed = 2.6f;
-
     private static LoadingOverlay _instance;
 
-    private RectTransform _rectTransform;
     private CanvasGroup _canvasGroup;
     private Camera _cachedCamera;
     private LoadingDust _dust;
-    private Image _legacyLogo;
-    private TMP_Text _legacyText;
-    private GameObject _titleRoot;
-    private Image _titleLogo;
-    private RectTransform _titleLogoRect;
-    private RectTransform _promptRootRect;
-    private CanvasGroup _promptGroup;
-    private TextMeshProUGUI _promptShadow;
-    private TextMeshProUGUI _promptLabel;
-    private Vector2 _lastLayoutSize;
-    private bool _startupTitlePending;
-    private bool _startupTitleActive;
-    private bool _startupTitleReadyForInput;
-    private bool _startupTitleDismissing;
-    private float _promptElapsed;
     private bool _worldDrawSuppressed;
     private int _savedCullingMask;
     private CameraClearFlags _savedClearFlags;
@@ -48,13 +24,10 @@ public class LoadingOverlay : MonoBehaviour
     private bool _savedRenderPostProcessing;
 
     public static void Refresh() => _instance?.SyncVisibility();
-    public static void SetStartupTitleState(bool active, bool readyForInput) => _instance?.ApplyStartupTitleState(active, readyForInput);
-    public static void SetStartupTitleDismissing() => _instance?.ApplyStartupTitleDismissing();
 
     private void Awake()
     {
         _instance = this;
-        _rectTransform = transform as RectTransform;
         _canvasGroup = GetComponent<CanvasGroup>();
         if (_canvasGroup == null)
         {
@@ -62,14 +35,11 @@ public class LoadingOverlay : MonoBehaviour
         }
         _cachedCamera = Camera.main;
         _dust = LoadingDust.Create(transform);
-
-        _legacyLogo = transform.Find("LoadingImage")?.GetComponent<Image>();
-        _legacyText = transform.Find("Text (TMP)")?.GetComponent<TMP_Text>();
-        BuildStartupTitleUi();
-
-        // Start in pending title layout outside viewer mode so the post-splash frame never flashes "Waiting for game to start…".
-        _startupTitlePending = !ViewerSession.Enabled;
-        SyncTitlePresentation();
+        if (!ViewerSession.Enabled)
+        {
+            // Cover the post-splash viewport with solid black until the opening flow fades in the mayor's office.
+            InteriorMode.Ensure().BeginStartupBlackout();
+        }
     }
 
     private void OnEnable()
@@ -94,172 +64,6 @@ public class LoadingOverlay : MonoBehaviour
         }
     }
 
-    private void Update()
-    {
-        if (!_startupTitleActive && !_startupTitlePending) return;
-        if (_rectTransform != null && _rectTransform.rect.size != _lastLayoutSize)
-        {
-            UpdateTitleLayout();
-        }
-        if (_promptGroup == null) return;
-        if (_startupTitleActive && _startupTitleDismissing)
-        {
-            _promptGroup.alpha = 1f;
-        }
-        else if (_startupTitleActive && _startupTitleReadyForInput)
-        {
-            _promptElapsed += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
-            float fadeIn = Mathf.Clamp01(_promptElapsed / PromptFadeInDuration);
-            float pulse = _promptElapsed <= PromptFadeInDuration
-                ? 1f
-                : 0.75f + 0.25f * Mathf.Cos((_promptElapsed - PromptFadeInDuration) * PromptPulseSpeed);
-            _promptGroup.alpha = fadeIn * pulse;
-        }
-        else
-        {
-            _promptGroup.alpha = 0f;
-        }
-    }
-
-    private void BuildStartupTitleUi()
-    {
-        _titleRoot = new GameObject("StartupTitle", typeof(RectTransform));
-        _titleRoot.layer = gameObject.layer;
-        _titleRoot.transform.SetParent(transform, false);
-        var rootRect = _titleRoot.GetComponent<RectTransform>();
-        rootRect.anchorMin = Vector2.zero;
-        rootRect.anchorMax = Vector2.one;
-        rootRect.offsetMin = Vector2.zero;
-        rootRect.offsetMax = Vector2.zero;
-
-        var logoGo = new GameObject("TitleLogo", typeof(RectTransform), typeof(Image));
-        logoGo.layer = gameObject.layer;
-        logoGo.transform.SetParent(_titleRoot.transform, false);
-        _titleLogoRect = logoGo.GetComponent<RectTransform>();
-        _titleLogoRect.anchorMin = new Vector2(0.5f, 0.70f);
-        _titleLogoRect.anchorMax = new Vector2(0.5f, 0.70f);
-        _titleLogoRect.pivot = new Vector2(0.5f, 0.5f);
-        _titleLogoRect.anchoredPosition = Vector2.zero;
-        _titleLogo = logoGo.GetComponent<Image>();
-        _titleLogo.sprite = _legacyLogo != null ? _legacyLogo.sprite : null;
-        _titleLogo.preserveAspect = true;
-        _titleLogo.raycastTarget = false;
-
-        var promptGo = new GameObject("PressEnterPrompt", typeof(RectTransform), typeof(CanvasGroup));
-        promptGo.layer = gameObject.layer;
-        promptGo.transform.SetParent(_titleRoot.transform, false);
-        _promptRootRect = promptGo.GetComponent<RectTransform>();
-        _promptRootRect.anchorMin = new Vector2(0.5f, 0.24f);
-        _promptRootRect.anchorMax = new Vector2(0.5f, 0.24f);
-        _promptRootRect.pivot = new Vector2(0.5f, 0.5f);
-        _promptRootRect.anchoredPosition = Vector2.zero;
-        _promptGroup = promptGo.GetComponent<CanvasGroup>();
-        _promptGroup.alpha = 0f;
-        _promptGroup.interactable = false;
-        _promptGroup.blocksRaycasts = false;
-
-        TMP_FontAsset font = _legacyText != null && _legacyText.font != null
-            ? _legacyText.font
-            : TMP_Settings.defaultFontAsset;
-        _promptShadow = CreatePromptText("Shadow", _promptRootRect, font, new Color(0f, 0f, 0f, 0.75f));
-        _promptLabel = CreatePromptText("Label", _promptRootRect, font, new Color(0.98f, 0.99f, 1f, 1f));
-    }
-
-    private TextMeshProUGUI CreatePromptText(string name, Transform parent, TMP_FontAsset font, Color color)
-    {
-        var go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
-        go.layer = gameObject.layer;
-        go.transform.SetParent(parent, false);
-        var rect = go.GetComponent<RectTransform>();
-        rect.anchorMin = Vector2.zero;
-        rect.anchorMax = Vector2.one;
-        rect.offsetMin = Vector2.zero;
-        rect.offsetMax = Vector2.zero;
-
-        var label = go.GetComponent<TextMeshProUGUI>();
-        if (font != null) label.font = font;
-        label.text = StartPromptText;
-        label.fontStyle = FontStyles.Bold;
-        label.characterSpacing = 6f;
-        label.alignment = TextAlignmentOptions.Center;
-        label.textWrappingMode = TextWrappingModes.NoWrap;
-        label.overflowMode = TextOverflowModes.Overflow;
-        label.color = color;
-        label.raycastTarget = false;
-        return label;
-    }
-
-    private void UpdateTitleLayout()
-    {
-        if (_rectTransform == null || _titleLogoRect == null || _promptRootRect == null) return;
-        Rect rect = _rectTransform.rect;
-        if (rect.width <= 1f || rect.height <= 1f) return;
-        _lastLayoutSize = rect.size;
-
-        float spriteAspect = _titleLogo != null && _titleLogo.sprite != null && _titleLogo.sprite.rect.height > 0f
-            ? _titleLogo.sprite.rect.width / _titleLogo.sprite.rect.height
-            : 2f;
-        float logoHeight = Mathf.Min(rect.height * 0.36f, (rect.width * 0.72f) / spriteAspect);
-        _titleLogoRect.sizeDelta = new Vector2(logoHeight * spriteAspect, logoHeight);
-
-        float fontSize = Mathf.Clamp(rect.height * 0.034f, 18f, 84f);
-        _promptRootRect.sizeDelta = new Vector2(rect.width * 0.85f, fontSize * 2.2f);
-        if (_promptLabel != null) _promptLabel.fontSize = fontSize;
-        if (_promptShadow != null)
-        {
-            _promptShadow.fontSize = fontSize;
-            float shadowOffset = Mathf.Max(1.5f, rect.height / 1080f * 2.5f);
-            _promptShadow.rectTransform.anchoredPosition = new Vector2(0f, -shadowOffset);
-        }
-    }
-
-    private void ApplyStartupTitleState(bool active, bool readyForInput)
-    {
-        _startupTitlePending = false;
-        if (active && !_startupTitleActive)
-        {
-            _promptElapsed = 0f;
-            _startupTitleDismissing = false;
-        }
-        _startupTitleActive = active;
-        _startupTitleReadyForInput = active && readyForInput;
-        if (!active)
-        {
-            _startupTitleDismissing = false;
-            if (_promptGroup != null) _promptGroup.alpha = 0f;
-        }
-        SyncTitlePresentation();
-        SyncVisibility();
-    }
-
-    private void ApplyStartupTitleDismissing()
-    {
-        if (!_startupTitleActive) return;
-        _startupTitleDismissing = true;
-        if (_promptGroup != null) _promptGroup.alpha = 1f;
-    }
-
-    private void SyncTitlePresentation()
-    {
-        bool showTitle = _startupTitleActive || _startupTitlePending;
-        if (_titleRoot != null && _titleRoot.activeSelf != showTitle)
-        {
-            _titleRoot.SetActive(showTitle);
-        }
-        if (_legacyLogo != null && _legacyLogo.gameObject.activeSelf == showTitle)
-        {
-            _legacyLogo.gameObject.SetActive(!showTitle);
-        }
-        if (_legacyText != null && _legacyText.gameObject.activeSelf == showTitle)
-        {
-            _legacyText.gameObject.SetActive(!showTitle);
-        }
-        if (showTitle)
-        {
-            UpdateTitleLayout();
-        }
-    }
-
     /// <summary>
     /// Subscribe to GameStateManager state-change events.
     /// Unsubscribe before registering again to prevent duplicate subscriptions.
@@ -279,8 +83,7 @@ public class LoadingOverlay : MonoBehaviour
     {
         if (GameStateManager.Instance != null)
         {
-            bool shouldShow = (_startupTitleActive || _startupTitlePending)
-                || InteriorMode.IsLoadingTransition
+            bool shouldShow = InteriorMode.IsLoadingTransition
                 || (!InteriorMode.IsShowingRoom && !GameStateManager.Instance.IsWorldVisible);
             if (shouldShow && _canvasGroup.alpha < 0.01f)
             {
@@ -319,19 +122,9 @@ public class LoadingOverlay : MonoBehaviour
         }
 
         bool gameStarted = GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted();
-        if (gameStarted && (_startupTitlePending || _startupTitleActive))
-        {
-            _startupTitlePending = false;
-            _startupTitleActive = false;
-            _startupTitleReadyForInput = false;
-            _startupTitleDismissing = false;
-            SyncTitlePresentation();
-        }
-
-        bool titleVisible = _startupTitleActive || _startupTitlePending;
         bool interiorLoading = InteriorMode.IsLoadingTransition;
         bool roomVisible = InteriorMode.IsShowingRoom;
-        bool shouldShow = titleVisible || interiorLoading
+        bool shouldShow = interiorLoading
             || (!roomVisible && (GameStateManager.Instance == null || !GameStateManager.Instance.IsWorldVisible));
         float targetAlpha = shouldShow ? 1f : 0f;
         if (_canvasGroup.alpha != targetAlpha)

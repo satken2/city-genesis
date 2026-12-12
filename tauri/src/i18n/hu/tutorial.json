@@ -79,7 +79,8 @@
       },
       "step17": {
         "title": "Van-e áram?",
-        "description": "Kattints a sárga jelzésnél lévő házra. Az „Épület adatai” lapon válassz háztartást a „Bérlők” listából, majd a „Otthon meglátogatása” gombbal nézd meg, ég-e a lámpa."
+        "description": "Nézzünk meg egy háztartást, hogy kiderüljön, kapnak-e áramot a város lakói.\nKattints a sárga jelölővel megjelölt társasházra. A „Épület adatai” lapon a „Bérlők” közül válaszd ki a háztartást.",
+        "visit": "A panel tetején lévő „Otthon meglátogatása” gombbal benézhetsz a háztartás otthonába. Nézzünk körül!"
       },
       "step18": {
         "title": "Napelemes erőmű építése",
@@ -326,7 +327,7 @@
     "stepProgress": "{{current}}/{{total}}. lépés",
     "guide": {
       "leaveHome": "Kilépés a szobából",
-      "homeDark": "A szobában félhomály van. Csak egy szakadt vezeték lóg a mennyezetről. Ide még nem jutott el az áram.",
+      "homeDark": "A szobában félhomály van. Csak egy szakadt vezeték lóg a mennyezetről. Ide még nem jutott el az áram.\nA háztartás paneljén azt is pontosan láthatod, hogy melyik termékből mennyit kapott a háztartás.",
       "homeLit": "Világít a mennyezeti lámpa! Az erőműből a vezetéken és az alállomáson át eljutott az áram a lakásba.",
       "openRoad": "Az út ikonra kattintva nyisd meg az építési panelt.",
       "selectRoad": "Válaszd az „Utcák” közül a talajszinti kétsávos utat. Csak az engedélyezett típus választható.",

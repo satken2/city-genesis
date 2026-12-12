@@ -1,14 +1,10 @@
 use crate::{ipc, monitor_frame, settings, state::SharedState, window};
 use tauri::{AppHandle, Emitter, LogicalPosition, LogicalSize, Manager, Monitor};
 
-/// Startup title screen stage ("Press Enter To Start") presented by Unity after its splash screen.
-pub const STAGE_TITLE: i64 = -2;
-
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Phase {
     Setup,
     Splash { first_launch: bool },
-    Title { first_launch: bool },
     Scene(u8),
     Ending,
     Menu,
@@ -17,7 +13,6 @@ pub enum Phase {
 impl Phase {
     fn stage(self) -> Option<i64> {
         match self {
-            Self::Title { .. } => Some(STAGE_TITLE),
             Self::Scene(stage) => Some(i64::from(stage)),
             Self::Ending => Some(-1),
             _ => None,
@@ -72,28 +67,31 @@ pub fn windows_ready(app: &AppHandle, state: &SharedState, first_launch: bool, u
     Ok(())
 }
 
-/// Start the post-splash title screen once Unity connects, or restore the active stage on Unity restart.
+/// Start the post-splash introduction or mayor's office fade-in once Unity connects,
+/// or restore the active stage on Unity restart.
 pub fn graphic_ready(app: &AppHandle, state: &SharedState) -> Result<(), String> {
     let (phase, notify_clear) = {
         let mut guard = state.lock();
         if let Phase::Splash { first_launch } = guard.opening {
             guard.opening = if guard.is_loading || guard.last_session_id.is_some() {
                 Phase::Menu
+            } else if first_launch {
+                Phase::Scene(0)
             } else {
-                Phase::Title { first_launch }
+                Phase::Ending
             };
         }
-        if matches!(guard.opening, Phase::Title { .. }) {
-            // Expose the title stage immediately so TopMenu builds and renders the 3D mayor's office behind it.
-            guard.opening_presented_stage = Some(STAGE_TITLE);
-            let _ = app.emit("opening-stage", Some(STAGE_TITLE));
+        if guard.opening == Phase::Ending {
+            // Expose stage -1 immediately so TopMenu builds the 3D mayor's office behind the blackout.
+            guard.opening_presented_stage = Some(-1);
+            let _ = app.emit("opening-stage", Some(-1i64));
         }
         let notify_clear = guard.opening == Phase::Menu;
         (guard.opening, notify_clear)
     };
     if phase == Phase::Menu { show_menu(app, state); }
     if notify_clear {
-        // Tell restarted or late-attached Unity to clear its startup title hold immediately.
+        // Tell restarted or late-attached Unity to clear or fade out its startup blackout.
         ipc::send_ui_action(state, "opening".into(), None, "opening:stage".into(), serde_json::json!({ "stage": -1 }))
     } else {
         send_stage(state, phase)
@@ -102,24 +100,13 @@ pub fn graphic_ready(app: &AppHandle, state: &SharedState) -> Result<(), String>
 
 /// Advance captions or menu only after Unity finishes presenting/transitioning the requested stage.
 pub fn shown(app: &AppHandle, state: &SharedState, stage: i64) {
-    let next_stage = {
+    {
         let mut guard = state.lock();
         if guard.opening.stage() != Some(stage) { return; }
-        if let Phase::Title { first_launch } = guard.opening {
-            let next = if first_launch { Phase::Scene(0) } else { Phase::Ending };
-            guard.opening = next;
-            next.stage()
-        } else {
-            if guard.opening == Phase::Ending { guard.opening = Phase::Menu; }
-            // Distinguish requested and presented stages so captions update only after Unity finishes rendering.
-            guard.opening_presented_stage = (stage >= 0).then_some(stage);
-            let _ = app.emit("opening-stage", guard.opening_presented_stage);
-            None
-        }
-    };
-    if let Some(next) = next_stage {
-        let _ = ipc::send_ui_action(state, "opening".into(), None, "opening:stage".into(), serde_json::json!({ "stage": next }));
-        return;
+        if guard.opening == Phase::Ending { guard.opening = Phase::Menu; }
+        // Distinguish requested and presented stages so captions update only after Unity finishes rendering.
+        guard.opening_presented_stage = (stage >= 0).then_some(stage);
+        let _ = app.emit("opening-stage", guard.opening_presented_stage);
     }
     if stage == -1 {
         if let Some(caption) = app.get_webview_window("opening-caption") {
@@ -178,14 +165,12 @@ pub fn hide_for_city(app: &AppHandle, state: &SharedState) {
 
 #[cfg(test)]
 mod tests {
-    use super::{Phase, STAGE_TITLE};
+    use super::Phase;
 
     #[test]
     fn pages_advance_once_and_wait_for_the_last_graphic_acknowledgement() {
         assert_eq!(Phase::Splash { first_launch: true }.advance(0, false), None);
-        assert_eq!(Phase::Title { first_launch: true }.advance(0, false), None);
-        assert_eq!(Phase::Title { first_launch: true }.stage(), Some(STAGE_TITLE));
-        assert_eq!(Phase::Title { first_launch: false }.stage(), Some(STAGE_TITLE));
+        assert_eq!(Phase::Splash { first_launch: false }.stage(), None);
         assert_eq!(Phase::Scene(0).advance(0, false), Some(Phase::Scene(1)));
         assert_eq!(Phase::Scene(1).advance(0, false), None);
         assert_eq!(Phase::Scene(1).advance(1, false), Some(Phase::Ending));

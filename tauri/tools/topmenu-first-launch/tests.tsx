@@ -11,7 +11,7 @@ import * as host from "../../web/shell/host";
 import { createStartupWindows } from "../../web/shell/windows";
 import { loadSettings } from "../../web/shell/settings";
 import { emit } from "../../web/shell/events";
-import { STAGE_TITLE, getOpeningStage, showMenu, startWithoutOpening } from "../../web/shell/opening";
+import { getOpeningStage, showMenu, startWithoutOpening } from "../../web/shell/opening";
 import { runCommand } from "../../web/shell/commands";
 import { definition } from "../../web/shell/version";
 import { endSession } from "../../web/shell/session";
@@ -58,6 +58,9 @@ const ready = () => fromUnity("system:graphic_ready", { ...definition(), core_co
 const acknowledge = (stage: number) => fromUnity("opening:shown", { stage });
 const menu = () => host.isVisible("topmenu");
 const caption = () => host.isVisible("opening-caption");
+const assertClose = (actual: number, expected: number, message?: string) => {
+  assert.ok(Math.abs(actual - expected) < 1e-6, `${message ?? "volume"}: expected ${expected}, got ${actual}`);
+};
 const bgm = new BgmManager();
 await tick();
 showMenu();
@@ -66,31 +69,44 @@ assert.ok(!menu() && !caption(), "スプラッシュ中はどちらの窓も隠�
 
 if (mode === "no-graphic") {
   startWithoutOpening();
+  await tick();
   assert.ok(menu() && !caption() && !loadSettings().first_launch_presented);
+  assert.match(played.at(-1)!.src, /bgm-topmenu-/);
+  assert.equal(played.at(-1)!.paused, false);
+  assertClose(played.at(-1)!.volume, 0.8 * 0.6 * 0.2, "トップページBGMは小さい音量で再生する");
+  // メニュー表示後に購読を始めた場合も get_topmenu_state で追いついて再生する。
+  const lateBgm = new BgmManager();
+  await tick();
+  const lateAudio = played.at(-1)!;
+  assert.match(lateAudio.src, /bgm-topmenu-/);
+  assert.equal(lateAudio.paused, false);
+  assertClose(lateAudio.volume, 0.8 * 0.6 * 0.2);
+  lateBgm.destroy();
+  assert.equal(lateAudio.paused, true);
 } else {
   await ready();
   assert.ok(!menu() && !caption());
-  assert.deepEqual(stages, [STAGE_TITLE]);
-  const titleState = await runCommand("topmenu", "get_topmenu_state", {}) as { active: boolean; openingStage: number | null };
-  assert.deepEqual([titleState.active, titleState.openingStage], [false, STAGE_TITLE], "タイトル画面の裏で TopMenu が市長室を準備できる");
-
   if (mode === "returning" || mode === "legacy") {
-    await acknowledge(STAGE_TITLE);
-    assert.ok(!menu() && !caption(), "部屋のフェードイン完了まではメニュー操作を出さない");
-    assert.deepEqual(stages, [STAGE_TITLE, -1]);
+    assert.deepEqual(stages, [-1]);
+    const blackoutState = await runCommand("topmenu", "get_topmenu_state", {}) as { active: boolean; openingStage: number | null };
+    assert.deepEqual([blackoutState.active, blackoutState.openingStage], [false, -1], "暗転中に TopMenu が裏で市長室を準備できる");
+    assert.deepEqual(played, [], "暗転フェードイン完了まではBGMを鳴らさない");
     await acknowledge(-1);
     assert.ok(menu() && !caption());
     assert.equal(getOpeningStage(), null);
-    assert.deepEqual(played, []);
+    const menuAudio = played.at(-1)!;
+    assert.match(menuAudio.src, /bgm-topmenu-/);
+    assert.equal(menuAudio.paused, false);
+    assertClose(menuAudio.volume, 0.8 * 0.6 * 0.2, "トップページ表示時に小さい音量でBGMを流す");
 
-    // Reconnecting Unity while already in Menu skips the startup title screen.
+    // Reconnecting Unity while already in Menu sends stage -1 so Unity fades out its startup blackout.
     await ready();
-    assert.deepEqual(stages, [STAGE_TITLE, -1, -1]);
+    assert.deepEqual(stages, [-1, -1]);
     assert.ok(menu() && !caption());
+    assert.equal(played.at(-1), menuAudio, "トップページ継続中の再接続ではBGMをやり直さない");
+    assert.equal(menuAudio.paused, false);
   } else {
-    await acknowledge(STAGE_TITLE);
-    assert.ok(!menu() && !caption());
-    assert.deepEqual(stages, [STAGE_TITLE, 0]);
+    assert.deepEqual(stages, [0]);
     await acknowledge(0);
     assert.ok(!menu() && caption() && loadSettings().first_launch_presented);
     assert.deepEqual(played, [], "初回導入中もメインメニュー市長室に合わせて無音にする");
@@ -107,14 +123,14 @@ if (mode === "no-graphic") {
     const nextLabel = () => surface.querySelector(".opening-next")?.textContent?.trim();
     if (mode === "skip") {
       await click(".opening-skip");
-      assert.deepEqual(stages, [STAGE_TITLE, 0, -1]);
+      assert.deepEqual(stages, [0, -1]);
     } else if (mode === "skip-waiting") {
       await click(".opening-next");
       await click(".opening-next");
-      assert.deepEqual(stages, [STAGE_TITLE, 0, 1]);
+      assert.deepEqual(stages, [0, 1]);
       assert.equal(nextLabel(), jaCommon.common.loading, "次の景色の描画を待つ間は読み込み中と示す");
       await click(".opening-skip");
-      assert.deepEqual(stages, [STAGE_TITLE, 0, 1, -1], "次の景色を待つ間もスキップできる");
+      assert.deepEqual(stages, [0, 1, -1], "次の景色を待つ間もスキップできる");
       await acknowledge(1);
       assert.equal(getOpeningStage(), 0, "スキップ後に届いた場面の応答は捨てる");
     } else {
@@ -125,7 +141,7 @@ if (mode === "no-graphic") {
           assert.equal(nextLabel(), jaCommon.common.next);
           await click(".opening-next");
           assert.equal(surface.querySelector("p")?.textContent, line, "一度目のクリックで今の字幕を全文表示する");
-          assert.equal(stages.length, stage + 2);
+          assert.equal(stages.length, stage + 1);
           assert.ok(!actions.includes("game:loading"));
           const isFinal = stage === captions.length - 1 && page === pages.length - 1;
           if (isFinal) {
@@ -136,12 +152,12 @@ if (mode === "no-graphic") {
           if (page + 1 < pages.length) {
             await click(".opening-next");
             assert.equal(surface.querySelector("p")?.getAttribute("aria-label"), pages[page + 1]);
-            assert.equal(stages.length, stage + 2, "同じ景色の字幕送りで場面を切り替えない");
+            assert.equal(stages.length, stage + 1, "同じ景色の字幕送りで場面を切り替えない");
           }
         }
         if (stage === captions.length - 1) {
           await click(".opening-next");
-          assert.deepEqual(stages, [STAGE_TITLE, 0, 1, -1], "最後のボタンを押すと確認を挟まずメインメニューへ進む");
+          assert.deepEqual(stages, [0, 1, -1], "最後のボタンを押すと確認を挟まずメインメニューへ進む");
           const confirmDialogs = [...state.openWindows.values()].filter(w => w.windowType === "confirm_dialog" && !w.hidden);
           assert.equal(confirmDialogs.length, 0, "チュートリアル開始確認ダイアログを出さない");
           assert.ok(!menu());
@@ -154,7 +170,7 @@ if (mode === "no-graphic") {
         assert.equal(stages.at(-1), next);
         assert.equal(nextLabel(), jaCommon.common.loading, "次の景色の描画を待つ間は読み込み中と示す");
         await click(".opening-next");
-        assert.equal(stages.length, stage + 3, "重複クリックで場面を飛ばさない");
+        assert.equal(stages.length, stage + 2, "重複クリックで場面を飛ばさない");
         await acknowledge(stage);
         assert.ok(!menu(), "前の場面からの遅延応答でメニューを出さない");
         assert.equal(getOpeningStage(), stage, "描画の応答前は現在の場面を維持する");
@@ -167,19 +183,52 @@ if (mode === "no-graphic") {
       assert.ok(menu() && !caption());
     }
     assert.equal(getOpeningStage(), null);
-    assert.deepEqual(played, []);
+    assert.match(played.at(-1)!.src, /bgm-topmenu-/, "トップページ表示でラウンジBGMを開始する");
+    assert.equal(played.at(-1)!.paused, false);
+    assertClose(played.at(-1)!.volume, 0.8 * 0.6 * 0.2, "トップページBGMは小さい音量で再生する");
     await act(async () => root.unmount());
     surface.remove();
   }
 }
 if (mode === "first") {
+  const topMenuAudio = played.at(-1)!;
   emit("settings-updated", { volumes: { master: 50, bgm: 40 } });
   await tick();
-  for (const [month, track] of [[2, "02"], [3, "default"], [6, "06"], [8, "08"], [10, "10"], [11, "06"]] as const) {
+  assertClose(topMenuAudio.volume, 0.2 * 0.2, "音量設定変更がトップページBGMにも小さい倍率で反映される");
+
+  // 初期ロード中はトップページBGMを止め、開始(市長室表示)と同時にゲームBGMを流し始める。
+  emit("topmenu:visibility", false);
+  emit("session-state", { current_save_id: "save-1", city: { city: { current_date: 30 } }, apiBaseUrl: "http://localhost", isLoading: true });
+  await tick();
+  assert.equal(topMenuAudio.paused, true, "ロード開始でトップページBGMを止める");
+  const countBeforeStart = played.length;
+  emit("initial-loading:finished", null);
+  await tick();
+  assert.equal(played.length, countBeforeStart + 1, "市長室表示の開始通知で即座にゲームBGMを始める");
+  const mayorRoomBgm = played.at(-1)!;
+  assert.match(mayorRoomBgm.src, /bgm-02-/);
+  assert.equal(mayorRoomBgm.paused, false);
+  assertClose(mayorRoomBgm.volume, 0.2, "ゲーム開始後は通常音量で再生する");
+
+  // 市長室・通常世帯の訪問中もゲームBGMは止めずに継続する。
+  await fromUnity("interior:state", { active: true, kind: "mayor_office", building_id: 1, reason: "entered", is_menu: false });
+  assert.equal(played.at(-1), mayorRoomBgm);
+  assert.equal(mayorRoomBgm.paused, false, "市長室滞在中でもゲームBGMを継続する");
+  await fromUnity("interior:state", { active: false, kind: "mayor_office", building_id: 1, reason: "exited", is_menu: false });
+  assert.equal(played.at(-1), mayorRoomBgm);
+  assert.equal(mayorRoomBgm.paused, false);
+  await fromUnity("interior:state", { active: true, kind: "household", building_id: 2, reason: "entered", is_menu: false });
+  assert.equal(played.at(-1), mayorRoomBgm);
+  assert.equal(mayorRoomBgm.paused, false, "通常世帯の訪問中でもゲームBGMを継続する");
+  await fromUnity("interior:state", { active: false, kind: "household", building_id: 2, reason: "exited", is_menu: false });
+  assert.equal(played.at(-1), mayorRoomBgm);
+  assert.equal(mayorRoomBgm.paused, false);
+
+  for (const [month, track] of [[3, "default"], [6, "06"], [8, "08"], [10, "10"], [11, "06"]] as const) {
     bgm.updateGameState(true, month);
     assert.match(played.at(-1)!.src, new RegExp("bgm-" + track + "-"));
   }
-  assert.equal(played.at(-1)!.volume, .2);
+  assertClose(played.at(-1)!.volume, .2);
   // エポック実行中はBGMを止めず、完了まで開始時の曲を保つ。
   const beforeEpoch = played.at(-1)!;
   emit("epoch:executing", { executing: true });
@@ -190,10 +239,11 @@ if (mode === "first") {
   assert.equal(beforeEpoch.paused, false);
   emit("epoch:executing", { executing: false });
   await tick();
-  assert.match(played.at(-1)!.src, /bgm-12-/);
-  assert.equal(played.at(-1)!.paused, false);
+  const inGameBgm = played.at(-1)!;
+  assert.match(inGameBgm.src, /bgm-12-/);
+  assert.equal(inGameBgm.paused, false);
 
-  // Returning to the top menu tears down HUD, tutorial, BGM, and Unity state without waiting for session polling.
+  // Returning to the top menu tears down HUD, tutorial, and Unity state, and switches back to the quiet top-menu track.
   state.backendHealth.connected = true;
   state.lastSessionId = "session-1";
   state.sessionState = { current_save_id: "save-1", session_id: "session-1", play_mode: PLAY_MODE_TUTORIAL, verification_status: 0, debug_execution: true };
@@ -219,7 +269,10 @@ if (mode === "first") {
     assert.ok(!host.isVisible(label), `${label} hides immediately when returning to the top menu`);
   }
   assert.ok(menu(), "top menu appears immediately when returning to the top menu");
-  assert.ok(played.every(audio => audio.paused), "BGM stops immediately when returning to the top menu");
+  assert.equal(inGameBgm.paused, true, "ゲーム本編のBGMはトップページ復帰で止まる");
+  assert.match(played.at(-1)!.src, /bgm-topmenu-/, "トップページ復帰でラウンジBGMへ切り替わる");
+  assert.equal(played.at(-1)!.paused, false);
+  assertClose(played.at(-1)!.volume, 0.2 * 0.2);
 }
 bgm.destroy();
 layer.remove();

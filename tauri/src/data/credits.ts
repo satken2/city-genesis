@@ -333,6 +333,7 @@ export const CREDIT_ENTRIES: CreditEntry[] = [
     license: "CC BY 4.0",
     requiredText:
       '"VS Button Click 04" by Vilkas_Sound (https://freesound.org/s/707041/) — licensed under CC BY 4.0',
+    note: "Interior room hotspot click (confirm.ogg). Converted from MP3 to mono Ogg Vorbis quality 4 with ffmpeg.",
   },
   {
     title: "trash.wav",

@@ -1,6 +1,6 @@
 [package]
 name = "city-genesis"
-version = "0.0.43"
+version = "0.0.44"
 description = "UI component of city genesis"
 authors = ["Sato Kenta"]
 edition = "2021"

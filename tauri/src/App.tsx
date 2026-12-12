@@ -123,6 +123,7 @@ function App() {
   const { t } = useTranslation();
   const appWindow = useMemo(() => getCurrentWindow(), []);
   const [context, setContext] = useState<WindowContext | null>(null);
+  const [displayedEntityId, setDisplayedEntityId] = useState<string>();
   const [apiBaseUrl, setApiBaseUrl] = useState<string>("");
   const [backendConnected, setConnection] = useState(true);
   const [queryState, setQueryState] = useState<QueryState>({ status: "idle" });
@@ -208,6 +209,7 @@ function App() {
 
     appWindow
       .listen<WindowContext>("window-context-updated", (event) => {
+        setDisplayedEntityId(undefined);
         setContext(event.payload);
       })
       .then((fn) => {
@@ -368,7 +370,7 @@ function App() {
   return (
     <MasterDataProvider apiBaseUrl={apiBaseUrl} connected={backendConnected}>
       <div className="connection-content" {...(connectionBlocked ? { inert: "" } : {})}>
-      <TutorialLayer windowType={context?.window_type ?? windowKind} entity={context?.entity?.id} />
+      <TutorialLayer windowType={context?.window_type ?? windowKind} entity={displayedEntityId ?? context?.entity?.id} />
       {windowKind === "opening-caption" ? (
         <OpeningCaption />
       ) : windowKind === "topmenu" ? (
@@ -463,6 +465,7 @@ function App() {
                 apiBaseUrl={context.api_base_url}
                 pathTemplate={context.definition.fetch!.path_template}
                 initialEntityId={context.entity?.id ?? ""}
+                onEntityChange={setDisplayedEntityId}
                 silentOpen={windowExtra(context)?.silentOpen === true}
               />
             ) : context.window_type === "citizen_detail" ? (

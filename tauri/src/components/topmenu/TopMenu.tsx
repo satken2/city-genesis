@@ -160,7 +160,7 @@ export function TopMenu({ apiBaseUrl }: { apiBaseUrl: string }) {
       if (disposed) { uVis(); return; }
       unlisteners.push(uVis);
 
-      // Prepare the 3D mayor's office behind the startup title screen and first-launch blackout so reveal is instant.
+      // Prepare the 3D mayor's office behind the post-splash and first-launch blackout so fade-in starts as soon as it is ready.
       const uOpening = await listen<number | null>("opening-stage", (event) => {
         if (disposed) return;
         const active = event.payload !== null;

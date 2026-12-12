@@ -145,11 +145,7 @@ public class GameStateManager : MonoBehaviour
     {
         var newState = started ? GameState.Game : GameState.Menu;
         if (currentState == newState) return;
-        if (started)
-        {
-            InteriorMode.Instance?.ClearOpeningPresentation();
-            LoadingOverlay.SetStartupTitleState(false, false);
-        }
+        if (started) InteriorMode.Instance?.ClearOpeningPresentation();
         currentState = newState;
         this.savedataId = savedataId;
         OnStateChanged?.Invoke(currentState);

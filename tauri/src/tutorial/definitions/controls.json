@@ -159,9 +159,9 @@
                 0,
                 -30
               ],
-              "distance": 520,
+              "distance": 280,
               "yaw": 0,
-              "pitch": 55
+              "pitch": 50
             }
           },
           "until": {
@@ -190,9 +190,9 @@
                 0,
                 -30
               ],
-              "distance": 520,
+              "distance": 280,
               "yaw": 0,
-              "pitch": 55
+              "pitch": 50
             }
           },
           "until": {
@@ -238,9 +238,9 @@
                 0,
                 -30
               ],
-              "distance": 520,
+              "distance": 280,
               "yaw": 0,
-              "pitch": 55
+              "pitch": 50
             }
           },
           "until": {
@@ -1208,16 +1208,14 @@
       "legacyStep": 17,
       "phases": [
         {
-          "id": "visit",
+          "id": "select",
           "textKey": "tutorial.controls.step17.description",
           "ui": {
-            "policy": "highlight",
+            "policy": "related",
             "allow": [
-              "visit-home"
+              "window.agent_detail"
             ],
-            "highlight": [
-              "visit-home"
-            ]
+            "highlight": []
           },
           "world": {
             "mode": "observe",
@@ -1240,6 +1238,27 @@
             }
           },
           "until": {
+            "type": "window",
+            "window": "agent_detail",
+            "target": "support.resident"
+          }
+        },
+        {
+          "id": "visit",
+          "textKey": "tutorial.controls.step17.visit",
+          "ui": {
+            "policy": "strict",
+            "allow": [
+              "visit-home"
+            ],
+            "highlight": [
+              "visit-home"
+            ]
+          },
+          "world": {
+            "mode": "observe"
+          },
+          "until": {
             "type": "homeVisit",
             "target": "support.resident",
             "powered": false
@@ -1260,7 +1279,12 @@
             "type": "ack"
           }
         }
-      ]
+      ],
+      "complete": {
+        "type": "homeVisit",
+        "target": "support.resident",
+        "powered": false
+      }
     },
     {
       "id": "controls.solar",

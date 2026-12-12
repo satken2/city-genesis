@@ -131,9 +131,6 @@ export type InteriorStateEvent = {
   steam_persona_name?: string | null;
 };
 export const IPC_EVENT_INTERIOR_STATE = "interior:state";
-/** Shared BGM override id and priority while viewing an interior room (silent until dedicated tracks are added). */
-export const INTERIOR_BGM_REQUEST_ID = "interior";
-export const INTERIOR_BGM_PRIORITY = 20;
 /** 室内の操作確定。mayor_chair は Unity で長押しが完了したときだけ通知される。 */
 export type InteriorHotspotEvent = { kind: string; hotspot: string };
 export const IPC_EVENT_INTERIOR_HOTSPOT_CLICKED = "interior:hotspot_clicked";

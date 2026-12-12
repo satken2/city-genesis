@@ -79,7 +79,8 @@
       },
       "step17": {
         "title": "Verifica che arrivi l'elettricità",
-        "description": "Fai clic sul condominio al segnale giallo. In «Edificio», scegli la famiglia in «Inquilini» e premi «Visita l’abitazione» per vedere se c’è luce."
+        "description": "Vediamo come vive una famiglia per capire se gli abitanti della città ricevono elettricità.\nFai clic sul condominio con l’indicatore giallo. Nella scheda «Edificio», seleziona la famiglia in «Inquilini».",
+        "visit": "Il pulsante «Visita l’abitazione» in alto nel pannello permette di vedere l’interno della casa di questa famiglia. Diamo un’occhiata."
       },
       "step18": {
         "title": "Costruisci una centrale solare",
@@ -326,7 +327,7 @@
     "stepProgress": "Passo {{current}} / {{total}}",
     "guide": {
       "leaveHome": "Esci dalla stanza",
-      "homeDark": "La stanza è buia. Dal soffitto pende solo un filo spezzato. In questa casa non arriva ancora la corrente.",
+      "homeDark": "La stanza è buia. Dal soffitto pende solo un filo spezzato. In questa casa non arriva ancora la corrente.\nNel pannello della famiglia puoi anche verificare la quantità esatta di ciascun prodotto ricevuto.",
       "homeLit": "La luce sul soffitto è accesa! La corrente della centrale arriva in casa attraverso la linea elettrica e la sottostazione.",
       "openRoad": "Premi l'icona della strada per aprire il pannello di costruzione.",
       "selectRoad": "Scegli la strada a 2 corsie in superficie in “Strade urbane”. Puoi selezionare solo i tipi consentiti.",

@@ -79,7 +79,8 @@
       },
       "step17": {
         "title": "Prüfen, ob Strom ankommt",
-        "description": "Klicke auf das Wohnhaus an der gelben Markierung. Wähle unter „Gebäudeinfo“ bei „Mieter“ den Haushalt und dann „Zuhause besuchen“. Schau nach, ob das Licht brennt."
+        "description": "Sehen wir uns einen Haushalt an, um zu prüfen, ob die Menschen in dieser Stadt Strom haben.\nKlicke auf das Mehrfamilienhaus mit der gelben Markierung. Wähle im Reiter „Gebäudeinfo“ unter „Mieter“ den Haushalt aus.",
+        "visit": "Mit „Zuhause besuchen“ oben im Fenster kannst du dir die Wohnung dieses Haushalts ansehen. Werfen wir einen Blick hinein."
       },
       "step18": {
         "title": "Ein Solarkraftwerk bauen",
@@ -326,7 +327,7 @@
     "stepProgress": "Schritt {{current}} / {{total}}",
     "guide": {
       "leaveHome": "Zimmer verlassen",
-      "homeDark": "Das Zimmer ist dunkel. Von der Decke hängt nur ein abgerissenes Kabel. Hier kommt noch kein Strom an.",
+      "homeDark": "Das Zimmer ist dunkel. Von der Decke hängt nur ein abgerissenes Kabel. Hier kommt noch kein Strom an.\nIm Haushaltsfenster kannst du auch genau nachsehen, wie viel der Haushalt von jeder Ware erhalten hat.",
       "homeLit": "Die Deckenlampe leuchtet! Der Strom vom Kraftwerk erreicht das Haus über die Stromleitung und das Umspannwerk.",
       "openRoad": "Klicken Sie auf das Straßensymbol, um das Baupanel zu öffnen.",
       "selectRoad": "Wählen Sie unter „Stadtstraßen“ die ebenerdige zweispurige Straße. Nur die freigegebenen Typen sind auswählbar.",

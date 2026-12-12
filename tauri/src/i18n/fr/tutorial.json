@@ -79,7 +79,8 @@
       },
       "step17": {
         "title": "Vérifions l’électricité",
-        "description": "Cliquez sur l’immeuble au repère jaune. Dans « Bâtiment », sélectionnez le ménage sous « Occupants », puis « Visiter le logement » pour voir si la lumière est allumée."
+        "description": "Examinons un ménage pour vérifier si les habitants de la ville ont l’électricité.\nCliquez sur l’immeuble indiqué en jaune. Dans l’onglet « Bâtiment », sélectionnez le ménage sous « Occupants ».",
+        "visit": "Le bouton « Visiter le logement » en haut du panneau permet de voir l’intérieur du logement de ce ménage. Jetons un coup d’œil."
       },
       "step18": {
         "title": "Construisons une centrale solaire",
@@ -326,7 +327,7 @@
     "stepProgress": "Étape {{current}} / {{total}}",
     "guide": {
       "leaveHome": "Quitter la pièce",
-      "homeDark": "La pièce est sombre. Seul un fil coupé pend du plafond. Ce logement n’a pas encore d’électricité.",
+      "homeDark": "La pièce est sombre. Seul un fil coupé pend du plafond. Ce logement n’a pas encore d’électricité.\nLe panneau du ménage indique aussi la quantité exacte de chaque produit reçu.",
       "homeLit": "Le plafonnier est allumé ! L’électricité de la centrale est arrivée ici par la ligne et le poste de transformation.",
       "openRoad": "Ouvrez le panneau de construction avec l’icône de route.",
       "selectRoad": "Sélectionnez la rue à deux voies au niveau du sol. Seule la variante demandée est disponible.",

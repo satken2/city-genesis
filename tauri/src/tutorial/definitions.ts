@@ -56,7 +56,7 @@ export function validateDefinition(value: unknown): asserts value is Definition 
         const name = colon < 0 ? target : target.slice(0, colon), value = colon < 0 ? undefined : target.slice(colon + 1);
         if (value === undefined ? !TARGETS.includes(name) : !VALUE_TARGETS.includes(name) || !(VALUE_PATTERN[name] ?? /^\d+$/).test(value)) throw new Error(`Unknown tutorial target: ${target}`);
       }
-      if (phase.until.type === "homeVisit" && (phase.world.mode !== "observe" || !phase.world.camera)) throw new Error(`Home visits require an observation camera: ${step.id}`);
+      if (phase.until.type === "homeVisit" && (phase.world.mode !== "observe" || !step.phases.slice(0, index + 1).some(p => p.world.mode === "observe" && p.world.camera))) throw new Error(`Home visits require an observation camera: ${step.id}`);
       if (phase.ui.policy === "strict" && phase.ui.allow.some(t => t.startsWith("window."))) throw new Error("strict requires individual controls");
       if (phase.world.mode === "path" && !phase.world.path) throw new Error(`Missing path constraint: ${step.id}`);
       if (phase.world.path) {

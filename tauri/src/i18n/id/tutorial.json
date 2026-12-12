@@ -79,7 +79,8 @@
       },
       "step17": {
         "title": "Periksa apakah listrik sudah sampai",
-        "description": "Klik apartemen di penanda kuning. Di “Info bangunan”, pilih rumah tangga di daftar “Penyewa”, lalu klik “Kunjungi rumah” untuk melihat apakah lampu menyala."
+        "description": "Mari kita lihat satu rumah tangga untuk mengetahui apakah warga kota ini sudah mendapat listrik.\nKlik gedung apartemen dengan penanda kuning. Di tab “Info bangunan”, pilih rumah tangga di bagian “Penyewa”.",
+        "visit": "Tombol “Kunjungi rumah” di bagian atas panel memungkinkan Anda melihat isi rumah keluarga ini. Mari kita lihat ke dalam."
       },
       "step18": {
         "title": "Bangun pembangkit listrik tenaga surya",
@@ -326,7 +327,7 @@
     "stepProgress": "Langkah {{current}} / {{total}}",
     "guide": {
       "leaveHome": "Keluar dari ruangan",
-      "homeDark": "Kamarnya remang-remang. Hanya ada kabel putus yang menggantung dari langit-langit. Rumah ini belum dialiri listrik.",
+      "homeDark": "Kamarnya remang-remang. Hanya ada kabel putus yang menggantung dari langit-langit. Rumah ini belum dialiri listrik.\nPanel rumah tangga juga menunjukkan jumlah pasti setiap barang yang diterima rumah tangga tersebut.",
       "homeLit": "Lampu di langit-langit menyala! Listrik dari pembangkit sudah sampai ke rumah ini melalui saluran transmisi dan gardu induk.",
       "openRoad": "Tekan ikon jalan untuk membuka panel pembangunan.",
       "selectRoad": "Pilih jalan 2 lajur di permukaan tanah dari “Jalan kota”. Hanya jenis yang diizinkan yang dapat dipilih.",

@@ -17,7 +17,6 @@ const WHITEBOARD_HEIGHT = 1000;
 
 const PLAQUE_FONT_FAMILY = '"Yu Mincho", "Hiragino Mincho ProN", Georgia, "Noto Serif", serif';
 const NAME_FONT_FAMILY = '"Segoe UI", "Yu Gothic UI", "Hiragino Sans", "Noto Sans", sans-serif';
-const BILLBOARD_FONT_FAMILY = '"Yu Mincho", "Hiragino Mincho ProN", Georgia, "Noto Serif", "Segoe UI", "Yu Gothic UI", "Hiragino Sans", "Noto Sans", serif';
 
 function createPlaqueCanvas(width: number, height: number): {
   canvas: HTMLCanvasElement;
@@ -59,31 +58,9 @@ function canvasToPngBase64(canvas: HTMLCanvasElement): string {
   return comma >= 0 ? dataUrl.slice(comma + 1) : "";
 }
 
-function traceRoundedRect(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number,
-): void {
-  const radius = Math.min(r, w * 0.5, h * 0.5);
-  ctx.beginPath();
-  ctx.moveTo(x + radius, y);
-  ctx.lineTo(x + w - radius, y);
-  ctx.arcTo(x + w, y, x + w, y + radius, radius);
-  ctx.lineTo(x + w, y + h - radius);
-  ctx.arcTo(x + w, y + h, x + w - radius, y + h, radius);
-  ctx.lineTo(x + radius, y + h);
-  ctx.arcTo(x, y + h, x, y + h - radius, radius);
-  ctx.lineTo(x, y + radius);
-  ctx.arcTo(x, y, x + radius, y, radius);
-  ctx.closePath();
-}
-
 /**
- * 室内ホットスポット用の常時最前面ビルボード銘板を 2 倍解像度の透過 PNG で描く。
- * ブラウザのテキスト整形を使うことで、デスクトップ・Web の双方でアラビア語 RTL を含む全言語を崩さず表示できる。
+ * 室内ホットスポット用の常時最前面ビルボード文字を 2 倍解像度の透過 PNG で描く。
+ * 板や枠を置かずメイン UI と同じゴシック体の白文字＋暗影のみとし、全言語を崩さず表示する。
  */
 export function renderHotspotBillboardPngBase64(
   label: string,
@@ -95,79 +72,53 @@ export function renderHotspotBillboardPngBase64(
 
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
-  if (!ctx || typeof ctx.createLinearGradient !== "function") return "";
+  if (!ctx) return "";
 
-  const padOuter = 10;
-  const pillH = 84;
-  const padX = 36;
-  const minPillW = 216;
-  const maxPillW = 500;
-  const maxTextW = maxPillW - padX * 2;
+  const padX = 28;
+  const padY = 22;
+  const maxTextW = 480;
 
-  let fontSize = 42;
+  let fontSize = 44;
   ctx.direction = direction;
-  while (fontSize > 24) {
-    ctx.font = `700 ${fontSize}px ${BILLBOARD_FONT_FAMILY}`;
+  while (fontSize > 26) {
+    ctx.font = `700 ${fontSize}px ${NAME_FONT_FAMILY}`;
     if (ctx.measureText(text).width <= maxTextW) break;
     fontSize -= 2;
   }
 
-  ctx.font = `700 ${fontSize}px ${BILLBOARD_FONT_FAMILY}`;
+  ctx.font = `700 ${fontSize}px ${NAME_FONT_FAMILY}`;
   const measuredW = Math.min(ctx.measureText(text).width, maxTextW);
-  const pillW = Math.max(minPillW, Math.min(maxPillW, Math.ceil(measuredW + padX * 2)));
-  const width = pillW + padOuter * 2;
-  const height = pillH + padOuter * 2;
+  const width = Math.ceil(measuredW + padX * 2);
+  const height = Math.ceil(fontSize * 1.35 + padY * 2);
 
   canvas.width = width;
   canvas.height = height;
 
-  const px = padOuter;
-  const py = padOuter;
-
-  // Translucent dark walnut plaque with soft shadow so foreground text stays legible over dark or bright wood.
-  ctx.save();
-  ctx.shadowColor = "rgba(0, 0, 0, 0.72)";
-  ctx.shadowBlur = 12;
-  ctx.shadowOffsetX = 0;
-  ctx.shadowOffsetY = 3;
-  const bg = ctx.createLinearGradient(0, py, 0, py + pillH);
-  bg.addColorStop(0, "rgba(36, 23, 14, 0.88)");
-  bg.addColorStop(1, "rgba(18, 11, 7, 0.92)");
-  traceRoundedRect(ctx, px, py, pillW, pillH, 10);
-  ctx.fillStyle = bg;
-  ctx.fill();
-  ctx.restore();
-
-  // Antique brass hairline frame and subtle top inner bevel glint.
-  ctx.save();
-  traceRoundedRect(ctx, px + 1, py + 1, pillW - 2, pillH - 2, 9);
-  ctx.strokeStyle = "rgba(226, 188, 108, 0.84)";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  traceRoundedRect(ctx, px + 4, py + 4, pillW - 8, pillH - 8, 7);
-  ctx.strokeStyle = "rgba(255, 240, 200, 0.22)";
-  ctx.lineWidth = 1;
-  ctx.stroke();
-  ctx.restore();
-
-  // Warm ivory-gold lettering centered inside the plaque.
   ctx.direction = direction;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = `700 ${fontSize}px ${BILLBOARD_FONT_FAMILY}`;
+  ctx.font = `700 ${fontSize}px ${NAME_FONT_FAMILY}`;
   const cx = width * 0.5;
-  const cy = height * 0.5 + 1;
+  const cy = height * 0.5;
 
-  ctx.fillStyle = "rgba(0, 0, 0, 0.85)";
-  ctx.fillText(text, cx, cy + 2, maxTextW);
-
-  const gold = ctx.createLinearGradient(0, py + 12, 0, py + pillH - 12);
-  gold.addColorStop(0, "#fff8e4");
-  gold.addColorStop(0.55, "#f0d38c");
-  gold.addColorStop(1, "#d4aa54");
-  ctx.fillStyle = gold;
+  // 明るい木目や反射の上でも読めるよう、広い暗影と輪郭寄りの締まった影の二層を敷く。
+  ctx.save();
+  ctx.shadowColor = "rgba(0, 0, 0, 0.88)";
+  ctx.shadowBlur = 14;
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = 3;
+  ctx.fillStyle = "rgba(0, 0, 0, 0.72)";
   ctx.fillText(text, cx, cy, maxTextW);
+  ctx.restore();
+
+  ctx.save();
+  ctx.shadowColor = "rgba(0, 0, 0, 0.92)";
+  ctx.shadowBlur = 4;
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = 2;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(text, cx, cy, maxTextW);
+  ctx.restore();
 
   return canvasToPngBase64(canvas);
 }

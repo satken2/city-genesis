@@ -1,7 +1,7 @@
 {
   "name": "city-genesis/tauri",
   "private": true,
-  "version": "0.0.43",
+  "version": "0.0.44",
   "type": "module",
   "scripts": {
     "sync:version": "node tools/sync-version.mjs",

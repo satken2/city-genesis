@@ -79,7 +79,8 @@
       },
       "step17": {
         "title": "Elektriğin gelip gelmediğini kontrol edin",
-        "description": "Sarı işaretli apartmana tıklayın. “Bina bilgileri” sekmesindeki “Kiracılar” listesinden haneyi seçin. “Evi ziyaret et” düğmesine basıp ışığın yanıp yanmadığına bakın."
+        "description": "Şehir sakinlerinin elektrik alıp almadığını görmek için bir hanenin durumuna bakalım.\nSarı işaretli apartmana tıklayın. “Bina bilgileri” sekmesinde “Kiracılar” bölümünden haneyi seçin.",
+        "visit": "Panelin üst kısmındaki “Evi ziyaret et” düğmesiyle bu hanenin evini görebilirsiniz. İçeriye bir göz atalım."
       },
       "step18": {
         "title": "Güneş enerjisi santrali inşa edin",
@@ -326,7 +327,7 @@
     "stepProgress": "Adım {{current}} / {{total}}",
     "guide": {
       "leaveHome": "Odadan çık",
-      "homeDark": "Oda loş. Tavandan yalnızca kopmuş bir kablo sarkıyor. Bu eve henüz elektrik gelmemiş.",
+      "homeDark": "Oda loş. Tavandan yalnızca kopmuş bir kablo sarkıyor. Bu eve henüz elektrik gelmemiş.\nHane panelinde her üründen tam olarak ne kadar temin edildiğini de görebilirsiniz.",
       "homeLit": "Tavandaki ışık yanıyor! Santralde üretilen elektrik, iletim hattı ve trafo merkezi üzerinden eve ulaştı.",
       "openRoad": "Yol simgesine basarak inşaat panelini açın.",
       "selectRoad": "“Caddeler” altındaki zemin seviyesindeki 2 şeritli yolu seçin. Yalnızca izin verilen türler seçilebilir.",

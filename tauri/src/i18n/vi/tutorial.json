@@ -79,7 +79,8 @@
       },
       "step17": {
         "title": "Kiểm tra xem điện đã đến chưa",
-        "description": "Nhấp vào chung cư có dấu màu vàng. Trong “Thông tin tòa nhà”, chọn hộ gia đình ở danh sách “Đơn vị thuê”, rồi nhấn “Đến thăm nhà” để xem đèn có sáng không."
+        "description": "Hãy xem tình hình của một hộ gia đình để biết người dân thành phố đã có điện chưa.\nNhấp vào chung cư có dấu màu vàng. Trong thẻ “Thông tin tòa nhà”, chọn hộ gia đình ở mục “Đơn vị thuê”.",
+        "visit": "Nút “Đến thăm nhà” ở đầu bảng cho phép bạn xem bên trong nhà của hộ gia đình này. Hãy cùng xem tình hình trong nhà."
       },
       "step18": {
         "title": "Xây nhà máy điện mặt trời",
@@ -326,7 +327,7 @@
     "stepProgress": "Bước {{current}} / {{total}}",
     "guide": {
       "leaveHome": "Ra khỏi phòng",
-      "homeDark": "Căn phòng tối mờ. Trên trần chỉ có một đoạn dây điện đứt thõng xuống. Nhà này vẫn chưa có điện.",
+      "homeDark": "Căn phòng tối mờ. Trên trần chỉ có một đoạn dây điện đứt thõng xuống. Nhà này vẫn chưa có điện.\nBảng thông tin hộ gia đình cũng cho biết chính xác số lượng từng mặt hàng mà hộ đã nhận được.",
       "homeLit": "Đèn trần sáng rồi! Điện từ nhà máy đã qua đường dây và trạm biến áp để đến căn nhà này.",
       "openRoad": "Nhấn biểu tượng đường để mở bảng xây dựng.",
       "selectRoad": "Chọn đường 2 làn mặt đất trong mục “Đường phố”. Chỉ có thể chọn những loại được cho phép.",

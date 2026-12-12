@@ -123,9 +123,9 @@ internal sealed class HouseholdRoomBuilder : IInteriorRoomBuilder
         float potX = Pick(id, Detail.Pot, 2) == 0 ? -.65f : .65f;
         Part(goods.Plant, root, new Vector3(potX, .72f, halfDepth - .18f));
         Part(goods.Power ? "pendant" : "wire", root, Vector3.up * room.y);
-        // 停電時は窓からの光だけを残し、壁や天井からの回り込みを抑える。
+        // 未通電でも窓からの光とその反射を残し、逆光になる壁際の家具まで見えるようにする。
         InteriorMode.CreateRoomSpotLight(root, "Window", new Vector3(0,2.12f,halfDepth-.12f),
-            Quaternion.Euler(27,180,0), new Color(.86f,.93f,1f), goods.Power ? 7f : 2.2f, room.z+2f, 122, 70, GraphicsConfig.SunShadows);
+            Quaternion.Euler(27,180,0), new Color(.86f,.93f,1f), goods.Power ? 7f : 3.5f, room.z+2f, 122, 70, GraphicsConfig.SunShadows);
         if (goods.Power)
         {
             InteriorMode.CreateRoomPointLight(root, "Ceiling", new Vector3(0,2.05f,0),
@@ -136,7 +136,7 @@ internal sealed class HouseholdRoomBuilder : IInteriorRoomBuilder
         viewConfig = new InteriorViewConfig
         {
             RoomSize = room,
-            AmbientIntensity = goods.Power ? 1f : .13f,
+            AmbientIntensity = goods.Power ? 1f : .45f,
             EyeLocal = new Vector3(0, WindowHeight, -bounds.y),
             LookAtLocal = new Vector3(0, 1.06f, halfDepth * .5f),
             HasWindow = true,

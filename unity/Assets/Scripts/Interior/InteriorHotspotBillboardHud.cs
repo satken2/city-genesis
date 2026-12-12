@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// 室内ホットスポットの常時最前面ビルボードラベルを描画する表示専用のオーバーレイ HUD。
-/// Tauri 側で描画した多言語 PNG を優先表示し、未到着時やオフライン実行時は Unity フォントへフォールバックする。
+/// Tauri 側で描画した多言語 PNG を優先表示し、未到着時やオフライン実行時は枠なしの白ゴシック文字へフォールバックする。
 /// </summary>
 public sealed class InteriorHotspotBillboardHud
 {
@@ -21,20 +21,14 @@ public sealed class InteriorHotspotBillboardHud
     private const float FloatPhaseStep = 0.85f;
     private const float HoverScaleBoost = 1.07f;
     private const float HoverLerpSpeed = 8.0f;
-    private const int FallbackFontSize = 21;
-    private const float FallbackHeight = 42f;
-    private const float FallbackMinWidth = 108f;
-    private const float FallbackPadX = 36f;
+    private const int FallbackFontSize = 22;
+    private const float FallbackHeight = 36f;
+    private const float FallbackPadX = 16f;
 
-    // RawImage.color は [0, 1] にクランプされるため、通常時をわずかに抑えてホバー時に白で引き立てる。
-    private static readonly Color NormalImageTint = new Color(0.88f, 0.87f, 0.85f, 0.94f);
-    private static readonly Color HoverImageTint = Color.white;
-    private static readonly Color FallbackBgNormal = new Color(0.11f, 0.07f, 0.04f, 0.88f);
-    private static readonly Color FallbackBgHover = new Color(0.18f, 0.12f, 0.07f, 0.96f);
-    private static readonly Color FallbackBorderNormal = new Color(0.84f, 0.69f, 0.39f, 0.82f);
-    private static readonly Color FallbackBorderHover = new Color(0.98f, 0.86f, 0.56f, 1.00f);
-    private static readonly Color FallbackTextNormal = new Color(0.95f, 0.86f, 0.62f, 1.00f);
-    private static readonly Color FallbackTextHover = new Color(1.00f, 0.96f, 0.84f, 1.00f);
+    // RawImage.color は [0, 1] にクランプされるため、通常時をわずかに抑えてホバー時に完全な白で引き立てる。
+    private static readonly Color NormalTint = new Color(0.94f, 0.95f, 0.97f, 0.92f);
+    private static readonly Color HoverTint = Color.white;
+    private static readonly Color FallbackShadowColor = new Color(0f, 0f, 0f, 0.88f);
 
     private readonly GameObject canvasRoot;
     private readonly Canvas canvas;
@@ -50,9 +44,6 @@ public sealed class InteriorHotspotBillboardHud
         public InteriorHotspot Spot;
         public RectTransform Root;
         public RawImage TextureImage;
-        public GameObject FallbackRoot;
-        public Image FallbackBg;
-        public Outline FallbackBorder;
         public Text FallbackText;
         public int AppliedVersion = -1;
         public Vector2 LogicalSize;
@@ -219,7 +210,7 @@ public sealed class InteriorHotspotBillboardHud
         root.anchorMax = Vector2.zero;
         root.pivot = new Vector2(0.5f, 0.5f);
 
-        var rawGo = new GameObject("PlaqueTexture", typeof(RectTransform), typeof(RawImage));
+        var rawGo = new GameObject("LabelTexture", typeof(RectTransform), typeof(RawImage));
         var rawRect = rawGo.GetComponent<RectTransform>();
         rawRect.SetParent(root, false);
         rawRect.anchorMin = Vector2.zero;
@@ -228,25 +219,11 @@ public sealed class InteriorHotspotBillboardHud
         rawRect.offsetMax = Vector2.zero;
         var rawImage = rawGo.GetComponent<RawImage>();
         rawImage.raycastTarget = false;
-        rawImage.color = NormalImageTint;
+        rawImage.color = NormalTint;
 
-        var fbGo = new GameObject("FallbackBadge", typeof(RectTransform), typeof(Image), typeof(Outline));
-        var fbRect = fbGo.GetComponent<RectTransform>();
-        fbRect.SetParent(root, false);
-        fbRect.anchorMin = Vector2.zero;
-        fbRect.anchorMax = Vector2.one;
-        fbRect.offsetMin = Vector2.zero;
-        fbRect.offsetMax = Vector2.zero;
-        var fbBg = fbGo.GetComponent<Image>();
-        fbBg.color = FallbackBgNormal;
-        fbBg.raycastTarget = false;
-        var fbBorder = fbGo.GetComponent<Outline>();
-        fbBorder.effectColor = FallbackBorderNormal;
-        fbBorder.effectDistance = new Vector2(1.5f, -1.5f);
-
-        var textGo = new GameObject("Label", typeof(RectTransform), typeof(Text), typeof(Shadow));
+        var textGo = new GameObject("FallbackLabel", typeof(RectTransform), typeof(Text), typeof(Shadow));
         var textRect = textGo.GetComponent<RectTransform>();
-        textRect.SetParent(fbRect, false);
+        textRect.SetParent(root, false);
         textRect.anchorMin = Vector2.zero;
         textRect.anchorMax = Vector2.one;
         textRect.offsetMin = Vector2.zero;
@@ -255,13 +232,13 @@ public sealed class InteriorHotspotBillboardHud
         text.font = UiFontProvider.GetFont(FallbackFontSize);
         text.fontSize = FallbackFontSize;
         text.fontStyle = FontStyle.Bold;
-        text.color = FallbackTextNormal;
+        text.color = NormalTint;
         text.alignment = TextAnchor.MiddleCenter;
         text.horizontalOverflow = HorizontalWrapMode.Overflow;
         text.verticalOverflow = VerticalWrapMode.Overflow;
         text.raycastTarget = false;
         var shadow = textGo.GetComponent<Shadow>();
-        shadow.effectColor = new Color(0f, 0f, 0f, 0.85f);
+        shadow.effectColor = FallbackShadowColor;
         shadow.effectDistance = new Vector2(0f, -1.5f);
 
         rootGo.SetActive(false);
@@ -270,9 +247,6 @@ public sealed class InteriorHotspotBillboardHud
             Spot = spot,
             Root = root,
             TextureImage = rawImage,
-            FallbackRoot = fbGo,
-            FallbackBg = fbBg,
-            FallbackBorder = fbBorder,
             FallbackText = text,
         };
     }
@@ -284,7 +258,7 @@ public sealed class InteriorHotspotBillboardHud
         {
             item.TextureImage.texture = spot.BillboardTexture;
             item.TextureImage.gameObject.SetActive(true);
-            item.FallbackRoot.SetActive(false);
+            item.FallbackText.gameObject.SetActive(false);
 
             float w = spot.BillboardTexture.width * TextureDpiScale;
             float h = spot.BillboardTexture.height * TextureDpiScale;
@@ -296,15 +270,14 @@ public sealed class InteriorHotspotBillboardHud
             item.TextureImage.gameObject.SetActive(false);
             string label = spot.TooltipLabel ?? "";
             bool hasText = !string.IsNullOrEmpty(label);
-            item.FallbackRoot.SetActive(hasText);
+            item.FallbackText.gameObject.SetActive(hasText);
             item.FallbackText.text = label;
             if (hasText)
             {
                 float textW = item.FallbackText.preferredWidth > 1f
                     ? item.FallbackText.preferredWidth
                     : label.Length * FallbackFontSize * 0.65f;
-                float w = Mathf.Max(FallbackMinWidth, Mathf.Ceil(textW + FallbackPadX));
-                item.LogicalSize = new Vector2(w, FallbackHeight);
+                item.LogicalSize = new Vector2(Mathf.Ceil(textW + FallbackPadX), FallbackHeight);
             }
             else
             {
@@ -321,10 +294,9 @@ public sealed class InteriorHotspotBillboardHud
         float t = item.HoverT * item.HoverT * (3f - 2f * item.HoverT);
         float scale = item.BaseScale * Mathf.Lerp(1f, HoverScaleBoost, t);
         item.Root.localScale = new Vector3(scale, scale, 1f);
-        item.TextureImage.color = Color.Lerp(NormalImageTint, HoverImageTint, t);
-        item.FallbackBg.color = Color.Lerp(FallbackBgNormal, FallbackBgHover, t);
-        item.FallbackBorder.effectColor = Color.Lerp(FallbackBorderNormal, FallbackBorderHover, t);
-        item.FallbackText.color = Color.Lerp(FallbackTextNormal, FallbackTextHover, t);
+        Color tint = Color.Lerp(NormalTint, HoverTint, t);
+        item.TextureImage.color = tint;
+        item.FallbackText.color = tint;
     }
 
     private static void SetItemVisible(BillboardItem item, bool show)

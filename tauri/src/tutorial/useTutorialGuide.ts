@@ -44,6 +44,8 @@ export function useTutorialGuide(active: boolean, scenario: string, stepNumber: 
     stored.pendingCreates ??= {};
     // 常駐モードはステップが切り替わっても有効なので、ステップ外の購読結果を参照する。
     const facts: Facts = { windows: {}, pages: {}, get hudMode() { return hudModeRef.current ?? undefined; } };
+    const home = step?.phases.map(phase => phase.until).find(until => until.type === "homeVisit");
+    let inRoom = false;
     const passed = new Set<number>();
     const unlisten: (() => void)[] = [];
     let queue = Promise.resolve();
@@ -56,8 +58,8 @@ export function useTutorialGuide(active: boolean, scenario: string, stepNumber: 
       const phase = step?.phases[index];
       const world = phase ? JSON.parse(JSON.stringify(phase.world)) : { mode: preparing ? "blocked" : "observe" };
       // 住宅完成後に転居することがあるため、案内の開始時とエポック終了時に入居先を引き直す。
-      if (phase?.until.type === "homeVisit") {
-        const resident = env.bindings[phase.until.target];
+      if (home && world.camera) {
+        const resident = env.bindings[home.target];
         if (resident) {
           const [household] = await env.read("agents", resident.id);
           const parcelId = household?.parcel_id;
@@ -66,7 +68,7 @@ export function useTutorialGuide(active: boolean, scenario: string, stepNumber: 
             const center = parcel?.center_point;
             if (Array.isArray(center) && center.length === 2 && center.every(Number.isFinite)) {
               world.markers = [[center[0], 0, center[1]]];
-              if (world.camera) world.camera.target = world.markers[0];
+              world.camera.target = world.markers[0];
             }
           }
           assertCurrent();
@@ -112,7 +114,7 @@ export function useTutorialGuide(active: boolean, scenario: string, stepNumber: 
       if (!env || disposed) return false;
       try {
         await queue;
-        if (facts.homeVisit) return false;
+        if (inRoom) return false;
         if (!step) return true;
         await reconcile();
         // For steps with completion conditions, check those conditions directly rather than the stage (open panel). Next remains available even after confirmation closes the panel.
@@ -126,21 +128,22 @@ export function useTutorialGuide(active: boolean, scenario: string, stepNumber: 
       } catch (error) { fail(error); return false; }
     };
     void (async () => {
-      if (step?.phases.some(phase => phase.until.type === "homeVisit")) {
+      if (step && home) {
         await subscribe<InteriorStateEvent>(IPC_EVENT_INTERIOR_STATE, state => {
           if (disposed || !current?.active || state.kind !== "household" || state.is_menu) return;
           // 入室を要求しただけでは達成にしない。退出しても見た内容はこのステップの間だけ保持する。
           if (state.active && state.reason === "entered" && state.household_id != null && state.powered != null) {
             const entered = { householdId: state.household_id, powered: state.powered };
+            inRoom = true;
             setVisit(entered);
             queue = queue.then(async () => { facts.homeVisit = entered; await reconcile(); }).catch(fail);
           } else if (!state.active) {
+            inRoom = false;
             setVisit(undefined);
-            queue = queue.then(() => { delete facts.homeVisit; });
           }
         });
         await subscribe<{ executing: boolean }>("epoch:executing", data => {
-          if (!data.executing && step.phases[phaseIndex]?.until.type === "homeVisit") {
+          if (!data.executing && step.phases[phaseIndex]?.world.camera) {
             queue = queue.then(() => publish(phaseIndex)).catch(fail);
           }
         });

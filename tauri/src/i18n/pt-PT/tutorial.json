@@ -79,7 +79,8 @@
       },
       "step17": {
         "title": "Verifique se a eletricidade chega",
-        "description": "Clique no prédio junto à marca amarela. Em «Edifício», selecione a família em «Inquilinos» e clique em «Visitar a habitação» para ver se há luz."
+        "description": "Vamos observar uma família para ver se os habitantes da cidade têm eletricidade.\nClique no prédio com o marcador amarelo. No separador «Edifício», selecione a família em «Inquilinos».",
+        "visit": "O botão «Visitar a habitação» na parte superior do painel permite ver a casa desta família por dentro. Vamos espreitar."
       },
       "step18": {
         "title": "Construa uma central solar",
@@ -326,7 +327,7 @@
     "stepProgress": "Passo {{current}} / {{total}}",
     "guide": {
       "leaveHome": "Sair da divisão",
-      "homeDark": "A divisão está escura. Do teto pende apenas um fio cortado. A eletricidade ainda não chegou a esta casa.",
+      "homeDark": "A divisão está escura. Do teto pende apenas um fio cortado. A eletricidade ainda não chegou a esta casa.\nNo painel da família, também pode consultar a quantidade exata de cada produto recebido.",
       "homeLit": "A luz do teto está acesa! A eletricidade da central chegou a esta casa pela linha de transporte e pela subestação.",
       "openRoad": "Prima o ícone de estrada para abrir o painel de construção.",
       "selectRoad": "Selecione a estrada de 2 faixas ao nível do solo em «Ruas». Só é possível selecionar os tipos permitidos.",

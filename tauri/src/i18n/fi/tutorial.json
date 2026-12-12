@@ -79,7 +79,8 @@
       },
       "step17": {
         "title": "Tarkista, tuleeko sähköä",
-        "description": "Napsauta keltaisen merkin kohdalla olevaa kerrostaloa. Valitse välilehden ”Rakennustiedot” luettelosta ”Vuokralaiset” kotitalous ja paina ”Vieraile kotona”. Katso, palavatko valot."
+        "description": "Katsotaan yhden kotitalouden tilannetta ja tarkistetaan, saavatko kaupungin asukkaat sähköä.\nNapsauta keltaisella merkillä osoitettua kerrostaloa. Valitse kotitalous välilehden ”Rakennustiedot” kohdasta ”Vuokralaiset”.",
+        "visit": "Paneelin yläreunan ”Vieraile kotona” -painikkeella pääset katsomaan kotitalouden asuntoa sisältä. Kurkistetaan sisään."
       },
       "step18": {
         "title": "Rakenna aurinkovoimala",
@@ -326,7 +327,7 @@
     "stepProgress": "Vaihe {{current}} / {{total}}",
     "guide": {
       "leaveHome": "Poistu huoneesta",
-      "homeDark": "Huoneessa on hämärää. Katosta roikkuu vain katkennut johto. Kotiin ei vielä tule sähköä.",
+      "homeDark": "Huoneessa on hämärää. Katosta roikkuu vain katkennut johto. Kotiin ei vielä tule sähköä.\nKotitalouden paneelista näet myös tarkalleen, kuinka paljon kutakin tuotetta kotitalous on saanut.",
       "homeLit": "Kattolamppu palaa! Sähkö kulkee voimalasta sähkölinjan ja sähköaseman kautta kotiin.",
       "openRoad": "Avaa rakennuspaneeli tiekuvakkeesta.",
       "selectRoad": "Valitse kohdasta ”Kadut” maantason 2-kaistainen katu. Vain sallittu tyyppi on valittavissa.",

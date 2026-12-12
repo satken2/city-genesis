@@ -79,7 +79,8 @@
       },
       "step17": {
         "title": "Verifique se a eletricidade está chegando",
-        "description": "Clique no prédio com a marca amarela. Em “Edifício”, selecione a família em “Inquilinos” e clique em “Visitar residência” para ver se há luz."
+        "description": "Vamos observar uma família para ver se os moradores da cidade têm energia elétrica.\nClique no prédio residencial com o marcador amarelo. Na aba “Edifício”, selecione a família em “Inquilinos”.",
+        "visit": "O botão “Visitar residência” na parte superior do painel permite ver a casa dessa família por dentro. Vamos dar uma olhada."
       },
       "step18": {
         "title": "Construa uma usina de energia solar",
@@ -326,7 +327,7 @@
     "stepProgress": "Etapa {{current}} / {{total}}",
     "guide": {
       "leaveHome": "Sair do cômodo",
-      "homeDark": "O cômodo está escuro. Só há um fio cortado pendurado no teto. A energia ainda não chegou a esta casa.",
+      "homeDark": "O cômodo está escuro. Só há um fio cortado pendurado no teto. A energia ainda não chegou a esta casa.\nNo painel da família, você também pode consultar a quantidade exata de cada produto recebido.",
       "homeLit": "A luz do teto está acesa! A energia da usina chegou à casa pela linha de transmissão e pela subestação.",
       "openRoad": "Clique no ícone de vias para abrir o painel de construção.",
       "selectRoad": "Em “Ruas”, escolha a via de 2 faixas no nível do solo. Só é possível selecionar os tipos permitidos.",

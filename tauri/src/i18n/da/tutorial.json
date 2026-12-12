@@ -79,7 +79,8 @@
       },
       "step17": {
         "title": "Tjek, om der er el",
-        "description": "Klik på boligblokken ved den gule markør. Vælg husstanden på listen »Lejere« under »Bygning«, og tryk på »Besøg hjemmet« for at se, om lyset er tændt."
+        "description": "Lad os se på en husstand for at finde ud af, om byens borgere har strøm.\nKlik på boligblokken med den gule markør. Besøg hjemmetælg husstanden under »Lejere« på fanen »Bygning«.",
+        "visit": "Med knappen »Besøg hjemmet« øverst i panelet kan du se husstandens bolig indefra. Lad os tage et kig."
       },
       "step18": {
         "title": "Byg en solcellepark",
@@ -326,7 +327,7 @@
     "stepProgress": "Trin {{current}} / {{total}}",
     "guide": {
       "leaveHome": "Forlad rummet",
-      "homeDark": "Der er dunkelt i stuen. Kun en knækket ledning hænger fra loftet. Der er endnu ingen strøm i hjemmet.",
+      "homeDark": "Der er dunkelt i stuen. Kun en knækket ledning hænger fra loftet. Der er endnu ingen strøm i hjemmet.\nI husstandens panel kan du også se, hvor meget den har modtaget af hver vare.",
       "homeLit": "Loftslampen lyser! Strømmen fra kraftværket er nået frem via ledningen og transformerstationen.",
       "openRoad": "Tryk på vejikonet for at åbne byggepanelet.",
       "selectRoad": "Vælg den 2-sporede vej i terrænniveau under »Gade«. Kun de tilladte typer kan vælges.",

@@ -6,7 +6,7 @@ Shader "CityGenesis/PlanSurface"
 {
     Properties
     {
-        [MainColor] _BaseColor("Color", Color) = (0.86, 0.9, 0.95, 0.22)
+        [MainColor] _BaseColor("Color", Color) = (0.1, 0.48, 0.88, 0.44)
     }
     SubShader
     {

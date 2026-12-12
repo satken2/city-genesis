@@ -32,14 +32,6 @@ public static class InputUtil
         && !KeyPressed(Key.LeftAlt) && !KeyPressed(Key.RightAlt) && !KeyPressed(Key.LeftCtrl) && !KeyPressed(Key.RightCtrl)
         && !KeyPressed(Key.LeftShift) && !KeyPressed(Key.RightShift);
 
-    // Unmodified Enter for the startup title screen, read even while world input is blocked before the room finishes building.
-    public static bool RawEnterWasPressed =>
-        Keyboard.current != null
-        && (Keyboard.current[Key.Enter].wasPressedThisFrame || Keyboard.current[Key.NumpadEnter].wasPressedThisFrame)
-        && !Keyboard.current[Key.LeftAlt].isPressed && !Keyboard.current[Key.RightAlt].isPressed
-        && !Keyboard.current[Key.LeftCtrl].isPressed && !Keyboard.current[Key.RightCtrl].isPressed
-        && !Keyboard.current[Key.LeftShift].isPressed && !Keyboard.current[Key.RightShift].isPressed;
-
     public static bool LeftMouseWasPressedThisFrame =>
         !IsBlocked && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
 

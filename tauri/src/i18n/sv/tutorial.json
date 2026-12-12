@@ -79,7 +79,8 @@
       },
       "step17": {
         "title": "Kontrollera att elen når fram",
-        "description": "Klicka på flerbostadshuset vid den gula markören. Välj hushållet i listan ”Hyresgäster” under ”Byggnad” och tryck på ”Besök hemmet” för att se om det lyser."
+        "description": "Vi tittar närmare på ett hushåll för att se om stadens invånare har el.\nKlicka på flerbostadshuset med den gula markören. Besök hemmetälj hushållet under ”Hyresgäster” på fliken ”Byggnad”.",
+        "visit": "Med knappen ”Besök hemmet” högst upp i panelen kan du se hur det ser ut hemma hos det här hushållet. Vi tar en titt."
       },
       "step18": {
         "title": "Bygg ett solkraftverk",
@@ -326,7 +327,7 @@
     "stepProgress": "Steg {{current}}/{{total}}",
     "guide": {
       "leaveHome": "Lämna rummet",
-      "homeDark": "Det är dunkelt i rummet. Från taket hänger bara en trasig sladd. Hemmet har ännu ingen el.",
+      "homeDark": "Det är dunkelt i rummet. Från taket hänger bara en trasig sladd. Hemmet har ännu ingen el.\nI hushållets panel ser du också exakt hur mycket hushållet har fått av varje vara.",
       "homeLit": "Taklampan lyser! Elen från kraftverket har nått hemmet via ledningen och transformatorstationen.",
       "openRoad": "Tryck på vägikonen för att öppna byggpanelen.",
       "selectRoad": "Välj den tvåfiliga vägen i marknivå under ”Gator”. Bara tillåtna typer går att välja.",

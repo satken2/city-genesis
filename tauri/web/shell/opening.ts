@@ -4,11 +4,8 @@ import { sendUiAction } from "./ipc";
 import { loadSettings, saveSettings } from "./settings";
 import { state } from "./state";
 
-export const STAGE_TITLE = -2;
-
-// Numeric stage requested from Unity: -2 is the post-splash title screen, -1 waits for opening teardown.
+// Numeric stage requested from Unity: 0 and 1 are first-launch captions, -1 fades in the mayor's office and opens the menu.
 let phase: "splash" | "menu" | number = "splash";
-let firstLaunch = false;
 let presentedStage: number | null = null;
 export const getOpeningStage = () => presentedStage;
 
@@ -35,12 +32,13 @@ export function hideOpeningForCity(): void {
 
 export function openingGraphicReady(): void {
   if (phase === "splash") {
-    firstLaunch = !loadSettings().first_launch_presented;
-    phase = state.isLoading || state.lastSessionId !== null ? "menu" : STAGE_TITLE;
+    phase = state.isLoading || state.lastSessionId !== null
+      ? "menu"
+      : loadSettings().first_launch_presented ? -1 : 0;
   }
-  if (phase === STAGE_TITLE) {
-    // Expose the title stage immediately so TopMenu builds and renders the 3D mayor's office behind it.
-    presentStage(STAGE_TITLE);
+  if (phase === -1) {
+    // Expose stage -1 immediately so TopMenu builds the 3D mayor's office behind the blackout.
+    presentStage(-1);
   }
   if (typeof phase === "number") {
     sendUiAction("opening", null, "opening:stage", { stage: phase });
@@ -67,12 +65,6 @@ export function advanceOpening(stage: number, skip: boolean): void {
 
 export function openingShown(stage: unknown): void {
   if (typeof stage !== "number" || phase !== stage) return;
-  if (stage === STAGE_TITLE) {
-    const next = firstLaunch ? 0 : -1;
-    phase = next;
-    sendUiAction("opening", null, "opening:stage", { stage: next });
-    return;
-  }
   if (stage === -1) {
     phase = "menu";
     presentStage(null);

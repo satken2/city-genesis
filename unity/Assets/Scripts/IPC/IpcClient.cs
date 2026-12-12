@@ -357,7 +357,7 @@ public class IpcClient : MonoBehaviour
             {
                 case "opening:stage":
                     int stage = GetParamInt(payload, "stage");
-                    if (stage >= InteriorMode.StageTitle && stage <= 1) StartCoroutine(PresentOpeningStage(stage));
+                    if (stage >= -1 && stage <= 1) StartCoroutine(PresentOpeningStage(stage));
                     break;
 
                 case "tutorial:apply":
@@ -848,7 +848,6 @@ public class IpcClient : MonoBehaviour
 
                 case "session:reset":
                     InteriorMode.Instance?.ClearOpeningPresentation();
-                    LoadingOverlay.SetStartupTitleState(false, false);
                     TutorialRuntime.Clear();
                     TrafficClock.ResetAll();
                     EpochExecuting = false;
@@ -911,7 +910,6 @@ public class IpcClient : MonoBehaviour
 
                 case "game:loading":
                     InteriorMode.Instance?.ClearOpeningPresentation();
-                    LoadingOverlay.SetStartupTitleState(false, false);
                     GameStateManager.Instance?.BeginLoading();
                     InteriorMode.Ensure().EnterLoadingBackdrop();
                     OnGameLoading?.Invoke();
@@ -1949,16 +1947,12 @@ public class IpcClient : MonoBehaviour
     private System.Collections.IEnumerator PresentOpeningStage(int stage)
     {
         bool completed = false;
-        if (stage < 0 && stage != InteriorMode.StageTitle)
+        if (stage < 0)
         {
             if (InteriorMode.Instance != null)
             {
                 yield return InteriorMode.Instance.PresentOpeningStage(stage, ok => completed = ok);
                 if (!completed) yield break;
-            }
-            else
-            {
-                LoadingOverlay.SetStartupTitleState(false, false);
             }
         }
         else if (GameStateManager.Instance == null || !GameStateManager.Instance.IsGameStarted())

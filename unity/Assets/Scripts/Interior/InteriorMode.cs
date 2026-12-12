@@ -17,16 +17,13 @@ using UnityEngine.UI;
 [DefaultExecutionOrder(95)]
 public sealed class InteriorMode : MonoBehaviour
 {
-    public const int StageTitle = -2;
     private const float PulloutDuration = 2.6f;
     private const float SeatApproachDuration = 1.55f;
     private const float SeatPauseDuration = 0.30f;
     private const float FadeOutDuration = 0.24f;
     private const float FadeInDuration = 0.30f;
-    private const float TitleFadeOutDuration = 0.45f;
-    private const float TitleFadeHoldDuration = 0.06f;
-    private const float TitleFadeInDuration = 0.65f;
     private const float OpeningFadeInDuration = 0.75f;
+    private const float OpeningReadyTimeoutSeconds = 10f;
     private const float CurtainRevealDelay = 0.10f;
     private const float CurtainOpenDuration = 1.45f;
     private const float AutoExitAfterCurtainDelay = 0.30f;
@@ -37,6 +34,7 @@ public sealed class InteriorMode : MonoBehaviour
     private const float DefaultWallMargin = 0.25f;
     private Vector3 RoomSize => viewConfig.RoomSize;
     private const float ClickDragThresholdSqr = 36f;
+    private const string HotspotClickSoundResource = "Audio/Effects/confirm";
     // URP Light Layer 1 dedicated to interior rooms so the outdoor sun never lights or casts shadows inside.
     public const uint InteriorLightLayer = 1u << 1;
 
@@ -51,7 +49,9 @@ public sealed class InteriorMode : MonoBehaviour
     public static bool BlocksCamera => IsActive;
     public static bool BlocksWorldInput => IsActive || (Instance != null && Instance.exitFrame == Time.frameCount);
     public static bool IsIsolatedStage => IsActive && Instance.placement.IsIsolated;
-    public static bool SuppressesWorldAudio => IsActive && !Instance.isMenuMode && Instance.roomRoot != null;
+    // Suppress world ambience and 3D effects throughout in-game interior visits, including loading transitions before the room builds.
+    public static bool SuppressesWorldAudio =>
+        IsActive && !Instance.isMenuMode && (Instance.roomRoot != null || Instance.isLoadingTransition);
     public static string[] ActiveKeepWindowTypes => IsActive && !Instance.exiting ? Instance.keepWindowTypes : null;
 
     private static readonly Dictionary<string, Func<IInteriorRoomBuilder>> BuilderFactories =
@@ -62,7 +62,6 @@ public sealed class InteriorMode : MonoBehaviour
     private bool isMenuMode;
     private bool isLoadingBackdrop;
     private bool isLoadingTransition;
-    private bool openingTitleActive;
     private bool openingBlackout;
     private bool openingLocked;
     private int openingGeneration;
@@ -84,6 +83,9 @@ public sealed class InteriorMode : MonoBehaviour
     private Camera isolatedCamera;
     private Camera ActiveViewCamera => isolatedCamera != null ? isolatedCamera : cameraRef;
     private IpcClient ipc;
+    private AudioSource soundSource;
+    private AudioClip hotspotClickSound;
+    private float soundVolume;
     private Coroutine enterCoroutine;
     private Coroutine curtainCoroutine;
     private Coroutine exitCoroutine;
@@ -188,6 +190,11 @@ public sealed class InteriorMode : MonoBehaviour
         EnsureFadeOverlay();
         controlsHud = new InteriorControlsHud(transform);
         billboardHud = new InteriorHotspotBillboardHud(transform);
+        soundSource = gameObject.AddComponent<AudioSource>();
+        soundSource.playOnAwake = false;
+        soundSource.spatialBlend = 0f;
+        hotspotClickSound = Resources.Load<AudioClip>(HotspotClickSoundResource);
+        BindEvents();
     }
 
     private void OnDestroy()
@@ -257,74 +264,35 @@ public sealed class InteriorMode : MonoBehaviour
     }
 
     /// <summary>
-    /// Drive the startup title screen and first-launch introduction over the main-menu mayor's office:
-    /// stage -2 shows "Press Enter To Start" over the loading background while the room renders behind it,
-    /// then fades to black on Enter; stage 0 holds solid black for the first-launch welcome caption;
-    /// stage 1 fades out the blackout for the room introduction; stage -1 fades in from any remaining
-    /// blackout and unlocks main-menu room interaction.
+    /// Hold the viewport solid black from the first post-splash frame until the opening flow
+    /// either shows first-launch captions or fades in the main-menu mayor's office.
+    /// </summary>
+    public void BeginStartupBlackout()
+    {
+        if (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted()) return;
+        StopOpeningFade();
+        openingBlackout = true;
+        openingLocked = true;
+        EnsureFadeOverlay();
+        SetFadeAlpha(1f);
+        SyncControlsHudVisibility();
+    }
+
+    /// <summary>
+    /// Drive post-splash blackout and first-launch introduction over the main-menu mayor's office:
+    /// stage 0 holds solid black for the first-launch welcome caption; stage 1 waits for the room
+    /// and fades out the blackout for the room introduction; stage -1 waits for the room if still
+    /// blacked out, fades in smoothly, and unlocks main-menu room interaction.
     /// </summary>
     public IEnumerator PresentOpeningStage(int stage, Action<bool> onComplete = null)
     {
         int gen = ++openingGeneration;
 
-        if (stage == StageTitle)
-        {
-            StopOpeningFade();
-            openingTitleActive = true;
-            openingBlackout = false;
-            openingLocked = true;
-            EnsureFadeOverlay();
-            SetFadeAlpha(0f);
-            SetHovered(null);
-            SyncControlsHudVisibility();
-            LoadingOverlay.SetStartupTitleState(active: true, readyForInput: true);
-            WindowUtil.BringToForeground();
-
-            while (openingTitleActive && gen == openingGeneration)
-            {
-                if (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted())
-                {
-                    ClearOpeningPresentation();
-                    onComplete?.Invoke(false);
-                    yield break;
-                }
-                if (Application.isFocused && InputUtil.RawEnterWasPressed) break;
-                yield return null;
-            }
-            if (!openingTitleActive || gen != openingGeneration)
-            {
-                onComplete?.Invoke(false);
-                yield break;
-            }
-
-            LoadingOverlay.SetStartupTitleDismissing();
-            float elapsed = 0f;
-            while (elapsed < TitleFadeOutDuration)
-            {
-                if (gen != openingGeneration || (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted()))
-                {
-                    onComplete?.Invoke(false);
-                    yield break;
-                }
-                elapsed += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
-                SetFadeAlpha(SmoothStep01(elapsed / TitleFadeOutDuration));
-                yield return null;
-            }
-            SetFadeAlpha(1f);
-            openingTitleActive = false;
-            openingBlackout = true;
-            LoadingOverlay.SetStartupTitleState(active: false, readyForInput: false);
-            onComplete?.Invoke(true);
-            yield break;
-        }
-
         if (stage == 0)
         {
             StopOpeningFade();
-            openingTitleActive = false;
             openingBlackout = true;
             openingLocked = true;
-            LoadingOverlay.SetStartupTitleState(active: false, readyForInput: false);
             EnsureFadeOverlay();
             SetFadeAlpha(1f);
             SetHovered(null);
@@ -335,10 +303,8 @@ public sealed class InteriorMode : MonoBehaviour
 
         if (stage == 1)
         {
-            openingTitleActive = false;
             openingLocked = true;
-            LoadingOverlay.SetStartupTitleState(active: false, readyForInput: false);
-            float deadline = Time.unscaledTime + 5f;
+            float deadline = Time.unscaledTime + OpeningReadyTimeoutSeconds;
             while (openingLocked && gen == openingGeneration && !IsMenuOverlayVisible && Time.unscaledTime < deadline)
             {
                 if (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted())
@@ -353,6 +319,19 @@ public sealed class InteriorMode : MonoBehaviour
                 onComplete?.Invoke(false);
                 yield break;
             }
+            if (openingBlackout)
+            {
+                // Let the newly built room render two frames behind black so shaders and lighting settle before fading in.
+                for (int i = 0; i < 2; i++)
+                {
+                    if (!openingLocked || gen != openingGeneration || (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted()))
+                    {
+                        onComplete?.Invoke(false);
+                        yield break;
+                    }
+                    yield return null;
+                }
+            }
             SyncControlsHudVisibility();
             // Start fading out the blackout as the caption advances so the room reveals smoothly without showing a loading state.
             StopOpeningFade();
@@ -364,56 +343,59 @@ public sealed class InteriorMode : MonoBehaviour
             yield break;
         }
 
-        openingTitleActive = false;
-        LoadingOverlay.SetStartupTitleState(active: false, readyForInput: false);
         if (openingBlackout)
         {
             StopOpeningFade();
             EnsureFadeOverlay();
-            SetFadeAlpha(1f);
-            float deadline = Time.unscaledTime + 5f;
-            while (gen == openingGeneration && !IsMenuOverlayVisible && Time.unscaledTime < deadline)
+            float startAlpha = fadeOverlay != null ? fadeOverlay.alpha : 1f;
+            if (startAlpha > 0.001f)
             {
-                if (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted())
+                float deadline = Time.unscaledTime + OpeningReadyTimeoutSeconds;
+                while (gen == openingGeneration && !IsMenuOverlayVisible && Time.unscaledTime < deadline)
+                {
+                    if (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted())
+                    {
+                        onComplete?.Invoke(false);
+                        yield break;
+                    }
+                    yield return null;
+                }
+                if (gen != openingGeneration)
                 {
                     onComplete?.Invoke(false);
                     yield break;
                 }
-                yield return null;
-            }
-            if (gen != openingGeneration)
-            {
-                onComplete?.Invoke(false);
-                yield break;
-            }
-            // Hold briefly at black so at least one rendered frame of the room is present before fading in.
-            float hold = 0f;
-            while (hold < TitleFadeHoldDuration)
-            {
-                if (gen != openingGeneration || (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted()))
+                if (startAlpha >= 0.999f)
+                {
+                    // Let the newly built room render two frames behind black so shaders and lighting settle before fading in.
+                    for (int i = 0; i < 2; i++)
+                    {
+                        if (gen != openingGeneration || (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted()))
+                        {
+                            onComplete?.Invoke(false);
+                            yield break;
+                        }
+                        yield return null;
+                    }
+                }
+                float duration = OpeningFadeInDuration * startAlpha;
+                float elapsed = 0f;
+                while (elapsed < duration)
+                {
+                    if (gen != openingGeneration || (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted()))
+                    {
+                        onComplete?.Invoke(false);
+                        yield break;
+                    }
+                    elapsed += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+                    SetFadeAlpha(startAlpha * (1f - SmoothStep01(elapsed / duration)));
+                    yield return null;
+                }
+                if (gen != openingGeneration)
                 {
                     onComplete?.Invoke(false);
                     yield break;
                 }
-                hold += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
-                yield return null;
-            }
-            float elapsed = 0f;
-            while (elapsed < TitleFadeInDuration)
-            {
-                if (gen != openingGeneration || (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted()))
-                {
-                    onComplete?.Invoke(false);
-                    yield break;
-                }
-                elapsed += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
-                SetFadeAlpha(1f - SmoothStep01(elapsed / TitleFadeInDuration));
-                yield return null;
-            }
-            if (gen != openingGeneration)
-            {
-                onComplete?.Invoke(false);
-                yield break;
             }
         }
 
@@ -446,20 +428,17 @@ public sealed class InteriorMode : MonoBehaviour
         }
     }
 
-    /// <summary>Release any startup title overlay, first-launch blackout, and interaction lock.</summary>
+    /// <summary>Release any post-splash blackout, first-launch blackout, and interaction lock.</summary>
     public void ClearOpeningPresentation(bool bringToForegroundIfMenu = false)
     {
         openingGeneration++;
         StopOpeningFade();
         bool wasLocked = openingLocked;
         bool wasBlackout = openingBlackout;
-        bool wasTitle = openingTitleActive;
-        openingTitleActive = false;
         openingBlackout = false;
         openingLocked = false;
-        LoadingOverlay.SetStartupTitleState(false, false);
         if (wasBlackout && !exiting) SetFadeAlpha(0f);
-        if (wasLocked || wasBlackout || wasTitle) SyncControlsHudVisibility();
+        if (wasLocked || wasBlackout) SyncControlsHudVisibility();
         if (bringToForegroundIfMenu && wasLocked && active && isMenuMode && !exiting)
         {
             WindowUtil.BringToForeground();
@@ -480,7 +459,7 @@ public sealed class InteriorMode : MonoBehaviour
             CancelCoroutines();
             pendingEnterKind = null;
             pendingEnterBuildingId = null;
-            office.PrepareForLoadingBackdrop(this);
+            office.PrepareForLoadingBackdrop();
             exiting = false;
             isMenuMode = false;
             isLoadingBackdrop = true;
@@ -1285,6 +1264,7 @@ public sealed class InteriorMode : MonoBehaviour
 
     private void Update()
     {
+        if (ipc != IpcClient.Instance) BindEvents();
         if (!active)
         {
             SyncControlsHudVisibility();
@@ -1638,7 +1618,10 @@ public sealed class InteriorMode : MonoBehaviour
         InteriorHotspot clicked = pressedHotspot;
         pressedHotspot = null;
         if (clicked == hitHotspot && clicked.Interactable)
+        {
+            PlayHotspotClickSound();
             IpcClient.Instance?.EmitInteriorHotspotClicked(currentKind, clicked.HotspotId);
+        }
     }
 
     private InteriorHotspot RaycastHotspot(Vector2 screenPos)
@@ -1864,7 +1847,7 @@ public sealed class InteriorMode : MonoBehaviour
                 {
                     revealedBuilding = true;
                     CleanupRoomAndFilter();
-                    // Notify UI at the exact moment the camera leaves the room so city BGM fades in together with world ambience.
+                    // Notify UI when the camera leaves the room and world ambience resumes.
                     IpcClient.Instance?.EmitInteriorState(true, currentKind, placement.BuildingId, "leaving", isMenuMode);
                 }
 
@@ -2134,6 +2117,7 @@ public sealed class InteriorMode : MonoBehaviour
         ipc.OnSessionReset += HandleSessionReset;
         ipc.OnGameEnd += HandleGameEnd;
         ipc.OnWorldChangeState += HandleWorldChangeState;
+        ipc.OnAmbienceVolume += SetSoundVolume;
     }
 
     private void UnbindEvents()
@@ -2142,7 +2126,19 @@ public sealed class InteriorMode : MonoBehaviour
         ipc.OnSessionReset -= HandleSessionReset;
         ipc.OnGameEnd -= HandleGameEnd;
         ipc.OnWorldChangeState -= HandleWorldChangeState;
+        ipc.OnAmbienceVolume -= SetSoundVolume;
         ipc = null;
+    }
+
+    private void SetSoundVolume(float value)
+    {
+        soundVolume = float.IsNaN(value) || float.IsInfinity(value) ? 0f : Mathf.Clamp01(value);
+    }
+
+    private void PlayHotspotClickSound()
+    {
+        if (hotspotClickSound == null || soundSource == null || soundVolume <= 0f) return;
+        soundSource.PlayOneShot(hotspotClickSound, soundVolume);
     }
 
     private void HandleSessionReset()

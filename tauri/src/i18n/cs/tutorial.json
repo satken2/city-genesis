@@ -79,7 +79,8 @@
       },
       "step17": {
         "title": "Ověřte, zda dorazila elektřina",
-        "description": "Klikněte na dům u žluté značky. Na kartě „Budova“ vyberte domácnost v seznamu „Nájemci“ a klikněte na „Navštívit domov“. Podívejte se, zda se svítí."
+        "description": "Podívejme se na jednu domácnost a ověřme, zda mají obyvatelé města elektřinu.\nKlikněte na bytový dům se žlutou značkou. Na kartě „Budova“ vyberte domácnost v části „Nájemci“.",
+        "visit": "Tlačítkem „Navštívit domov“ v horní části panelu můžete nahlédnout do bytu této domácnosti. Podívejme se dovnitř."
       },
       "step18": {
         "title": "Postavte solární elektrárnu",
@@ -326,7 +327,7 @@
     "stepProgress": "Krok {{current}} / {{total}}",
     "guide": {
       "leaveHome": "Odejít z pokoje",
-      "homeDark": "V pokoji je šero. Ze stropu visí jen přetržený drát. Elektřina sem ještě nedorazila.",
+      "homeDark": "V pokoji je šero. Ze stropu visí jen přetržený drát. Elektřina sem ještě nedorazila.\nNa panelu domácnosti také najdete přesné množství jednotlivých druhů zboží, které domácnost získala.",
       "homeLit": "Stropní světlo svítí! Elektřina z elektrárny se sem dostala přes vedení a rozvodnu.",
       "openRoad": "Ikonou silnice otevřete panel výstavby.",
       "selectRoad": "V kategorii „Ulice“ vyberte pozemní dvoupruhovou silnici. Vybrat lze jen povolené typy.",
