@@ -2466,7 +2466,15 @@ public class BuildingManager : BaseApiDataManager
 
     private static readonly Dictionary<Material, Material> depthOffsetMaterials = new Dictionary<Material, Material>();
     private static Shader depthOffsetShader;
+    private static Shader foliageShader;
     private static bool depthOffsetShaderMissingWarned;
+
+    internal static bool UsesFoliageShader(Material material)
+    {
+        if (material == null) return false;
+        if (foliageShader == null) foliageShader = Resources.Load<Shader>("Shaders/Foliage");
+        return material.shader == foliageShader;
+    }
 
     /// <summary>
     /// Return one DepthOffsetLit version per original material, shared across all buildings.
@@ -2495,7 +2503,8 @@ public class BuildingManager : BaseApiDataManager
                 result[i] = insignia;
                 continue;
             }
-            if (src == null || src.shader == depthOffsetShader)
+            // 建物に組み込んだ樹木も、頂点色のAと葉の抜き画像を使って描画・影の両方を切り抜く。
+            if (src == null || src.shader == depthOffsetShader || UsesFoliageShader(src))
             {
                 result[i] = src;
                 continue;

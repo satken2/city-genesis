@@ -22,7 +22,7 @@ public static class WindowUtil
 #if UNITY_WEBGL && !UNITY_EDITOR
     [DllImport("__Internal")]
     private static extern void GenesisWeb_FocusCanvas();
-#elif UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX
+#elif UNITY_EDITOR_OSX || (UNITY_STANDALONE_OSX && !UNITY_EDITOR)
     private const string OBJC = "/usr/lib/libobjc.A.dylib";
 
     [DllImport(OBJC)]
@@ -39,7 +39,7 @@ public static class WindowUtil
 
     [DllImport(OBJC, EntryPoint = "objc_msgSend")]
     private static extern void SendIntPtrArg(IntPtr receiver, IntPtr selector, IntPtr value);
-#elif UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
+#elif UNITY_EDITOR_WIN || (UNITY_STANDALONE_WIN && !UNITY_EDITOR)
     [DllImport("user32.dll", SetLastError = true)]
     private static extern bool SetForegroundWindow(IntPtr hWnd);
 
@@ -66,7 +66,7 @@ public static class WindowUtil
     {
 #if UNITY_WEBGL && !UNITY_EDITOR
         GenesisWeb_FocusCanvas();
-#elif UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX
+#elif UNITY_EDITOR_OSX || (UNITY_STANDALONE_OSX && !UNITY_EDITOR)
         IntPtr app = SendIntPtr(objc_getClass("NSApplication"), sel_registerName("sharedApplication"));
         SendBool(app, sel_registerName("activateIgnoringOtherApps:"), true);
         IntPtr window = SendIntPtr(app, sel_registerName("mainWindow"));
@@ -76,7 +76,7 @@ public static class WindowUtil
             return;
         }
         SendIntPtrArg(window, sel_registerName("makeKeyAndOrderFront:"), IntPtr.Zero);
-#elif UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
+#elif UNITY_EDITOR_WIN || (UNITY_STANDALONE_WIN && !UNITY_EDITOR)
         AllowSetForegroundWindow(ASFW_ANY);
 
         IntPtr hWnd = GetActiveWindow();

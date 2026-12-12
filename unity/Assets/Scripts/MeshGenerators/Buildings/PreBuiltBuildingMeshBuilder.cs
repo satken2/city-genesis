@@ -160,7 +160,8 @@ public class PreBuiltBuildingMeshBuilder : IBuildingMeshGenerator
         finalMesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
         if (combineInstances.Count > 0) finalMesh.CombineMeshes(combineInstances.ToArray(), false, true);
         finalMesh.RecalculateBounds();
-        finalMesh.RecalculateNormals();
+        // 面から法線を作り直すと、樹冠の陰影が葉の板ごとに分かれてしまう。
+        if (!materials.Exists(BuildingManager.UsesFoliageShader)) finalMesh.RecalculateNormals();
 
         CleanupMeshes(temporaryMeshes);
 

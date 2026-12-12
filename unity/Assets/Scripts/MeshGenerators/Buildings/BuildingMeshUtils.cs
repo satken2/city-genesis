@@ -1221,34 +1221,13 @@ public static class BuildingMeshUtils
         float refHeight = StackHeight(prefab, moduleMesh, alignByOrigin, out Bounds bounds);
         float scaleY = fitHeight.HasValue ? fitHeight.Value / refHeight : 1f;
         Quaternion rot = rotation ?? Quaternion.identity;
-        bool hasRotation = rotation.HasValue;
         // planScale は回す前のモデルの水平の縮尺(整地した敷地の帯の内側へ収める既成建物、建物に合わせて縮めるクレーン)。
         Vector3 plan = planScale ?? Vector3.one;
 
-        Vector3[] vertices = moduleMesh.vertices;
-        for (int i = 0; i < vertices.Length; i++)
-        {
-            Vector3 v = vertices[i];
-            // alignByOrigin=true scales about origin (y=0); false aligns the mesh bottom to baseY.
-            v.y = alignByOrigin ? v.y * scaleY : (v.y - bounds.min.y) * scaleY;
-            v.x *= plan.x;
-            v.z *= plan.z;
-            if (hasRotation)
-            {
-                v = rot * v;
-            }
-            v.x += xzOffset.x;
-            v.y += baseY;
-            v.z += xzOffset.y;
-            vertices[i] = v;
-        }
-        moduleMesh.vertices = vertices;
-        moduleMesh.RecalculateNormals();
-        moduleMesh.RecalculateBounds();
-        BuildingMotionParts.Collect(prefab, prefab.transform,
-            Matrix4x4.TRS(new Vector3(xzOffset.x, baseY, xzOffset.y), rot, new Vector3(plan.x, scaleY, plan.z))
-                * Matrix4x4.Translate(new Vector3(0f, alignByOrigin ? 0f : -bounds.min.y, 0f)),
-            rot);
+        // 結合時に頂点と一緒に法線・接線も変換し、葉の板に焼いた樹冠の法線を保つ。
+        Matrix4x4 placement = Matrix4x4.TRS(new Vector3(xzOffset.x, baseY, xzOffset.y), rot, new Vector3(plan.x, scaleY, plan.z))
+            * Matrix4x4.Translate(new Vector3(0f, alignByOrigin ? 0f : -bounds.min.y, 0f));
+        BuildingMotionParts.Collect(prefab, prefab.transform, placement, rot);
 
         for (int subIndex = 0; subIndex < moduleMesh.subMeshCount; subIndex++)
         {
@@ -1256,7 +1235,7 @@ public static class BuildingMeshUtils
             {
                 mesh = moduleMesh,
                 subMeshIndex = subIndex,
-                transform = Matrix4x4.identity,
+                transform = placement,
             });
 
             Material material = null;

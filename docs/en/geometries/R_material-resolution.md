@@ -14,6 +14,8 @@ Ground panels alone may be omitted. They apply only to buildings with master `dr
 
 Buildings unify part materials to the first instance read for each name and shader during mesh combination, and at render time create one shared depth-offset copy per original material and share it across all buildings (exterior parts keep their original materials as-is). They are not replaced by materials looked up by name. Each building combines into one mesh and groups faces by material instance to reduce draws, so same-named faces from parts in different files combine.
 
+Trees embedded in buildings keep their shared `CityGenesis/Foliage` leaf materials. The shader uses vertex color alpha to identify leaf cards and the cutout texture to shape both the leaves and their shadows. When combining prebuilt buildings that include foliage, Unity also preserves the normals authored to follow the curvature of the canopy.
+
 Paths always use a shared pool keyed by material name. A same-named material looked up by name takes precedence. Otherwise the pool clones the part material and shifts render order one step later to avoid Z-fighting, sharing one instance per name. Intersection and sidewalk joins also use this pool instead of prefab materials directly.
 
 Path master `body_material` names the variant's representative surface material under `Assets/Resources/`, used by model-free faces such as intersection asphalt and far strips.

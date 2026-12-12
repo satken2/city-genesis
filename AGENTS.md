@@ -25,7 +25,7 @@ City Genesis の公開リポジトリ。Unity の3D描画、Tauri の操作UI、
 - 公開文書(`docs/`)には Unity や Tauri の開発者が知る必要のある情報だけを書き、個別の機能・画面の仕様はソースのコメントに書く。ソースを変えても、その基準で書くべき内容が変わらなければ文書は更新しない。非公開コアの内部ロジック・認証情報・運用情報を公開文書へ載せない。
 - 仕様・概念を説明するMarkdownの作成・更新・整理は、ソース変更に伴う文書更新も含め、Skill [genesis-docs](.claude/skills/genesis-docs/SKILL.md)に従う。
 - コメントは簡潔に、現在の仕様と隠れた意図を書く。変更経緯やコードから分かる説明、リストの行間へのコメントを書かない。
-- 全文検索は `tauri/src`・`tauri/src-tauri`・`unity/Assets/Scripts` の範囲に絞る。
+- 全文検索は `tauri/src`・`tauri/src-tauri/src`・`unity/Assets/Scripts` の範囲に絞る(`tauri/src-tauri/target` などのビルド出力は検索しない)。
 
 ## AGENTS.md の運用
 
