@@ -8,6 +8,7 @@
  * Find Scenarios is disabled because shared scenario browsing is unavailable. Select Terrain lists the scenarios
  * the bundled catalog tags terrain (bare terrains). Select Scenario shows tiled sections of collapsible tutorial
  * missions and all other scenarios, in the order of GET /api/v1/scenarios (bundled scenarios first).
+ * チュートリアルの欄は閉じた状態で始め、見出しに未クリアの数を赤丸で出す。
  * Development debug cities (source debug), included only when the core enables development debugging, appear
  * above tutorials in a separate Debug section and start like scenarios. There is no direct terrain start: import
  * elevation files as scenarios in scenario management first. Tutorials start from core-bundled lesson cities by
@@ -227,7 +228,7 @@ export function NewGameWindow({
   const [tutorialEntries, setTutorialEntries] = useState<Record<string, ScenarioEntry>>({});
   const [loading, setLoading] = useState(true);
   const [profile, setProfile] = useState<ProfileEntry | null>(null);
-  const [tutorialsExpanded, setTutorialsExpanded] = useState<boolean | null>(null);
+  const [tutorialsOpen, setTutorialsOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState("");
   const [hasCurrentGame, setHasCurrentGame] = useState<boolean | null>(null);
@@ -305,8 +306,8 @@ export function NewGameWindow({
 
   const isTutorialCleared = useCallback((id: string) => profile?.tutorials_cleared.includes(id) ?? false, [profile]);
   const isScenarioCleared = useCallback((id: string) => profile?.scenarios_cleared.includes(id) ?? false, [profile]);
-  // Keep the list collapsed while fetching records to avoid briefly expanding it for players who cleared everything. Respect manual expansion choices.
-  const tutorialsOpen = tutorialsExpanded ?? (profile !== null && !TUTORIAL_SCENARIOS.every(scenario => isTutorialCleared(scenario.id)));
+  // 記録の取得前は数えない(未取得の間はどれも未クリア扱いになり、全件の数が一瞬出るため)。
+  const unclearedTutorials = profile ? TUTORIAL_SCENARIOS.filter(scenario => !isTutorialCleared(scenario.id)).length : 0;
 
   /**
    * Start from a scenario.
@@ -559,9 +560,12 @@ export function NewGameWindow({
                   type="button"
                   aria-expanded={tutorialsOpen}
                   aria-controls="new-game-tutorials"
-                  onClick={() => setTutorialsExpanded(!tutorialsOpen)}
+                  onClick={() => setTutorialsOpen(!tutorialsOpen)}
                 >
-                  <span>{t("newGame.sectionTutorials")}</span>
+                  <span className="new-game-section-label">
+                    <span>{t("newGame.sectionTutorials")}</span>
+                    {unclearedTutorials > 0 && <span className="new-game-section-count">{unclearedTutorials}</span>}
+                  </span>
                   <span className="new-game-section-chevron rtl-mirror" aria-hidden="true" />
                 </button>
               </h3>

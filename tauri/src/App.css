@@ -116,6 +116,8 @@ input[type="range"] {
   --ui-close-bg: #b3261e;
   --ui-close-hover: #d43a31;
   --ui-close-edge: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 2px 0 #4d0c08;
+  --ui-count-badge-bg: var(--ui-close-bg); /* 未処理の数を知らせる赤丸。どのテーマでも閉じるボタンと同じ赤 */
+  --ui-count-badge-fg: #ffffff;
 
   --ui-text: var(--flat-text);
   --ui-text-body: var(--flat-text-body);

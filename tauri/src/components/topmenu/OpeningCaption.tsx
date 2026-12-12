@@ -3,8 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useTranslation } from "react-i18next";
-import { resolveIntlLocale } from "../../utils/locale";
-import { showNotice } from "../../utils/confirmDialog";
+import { PLAY_MODE_TUTORIAL } from "../../constants";
+import { resolveIntlLocale, resolveSupportedLanguage } from "../../utils/locale";
+import { requestConfirm, showNotice } from "../../utils/confirmDialog";
 import { describeError } from "../../utils/errors";
 import "./OpeningCaption.css";
 
@@ -57,7 +58,7 @@ function CaptionPage({ stage, captionKey, nextPage }: { stage: number; captionKe
   }, [line, i18n.language]);
   const [count, setCount] = useState(0);
   const [revealed, setRevealed] = useState(false);
-  // "next" waits for Unity to lift the blackout; "leave" finishes into the main menu. Skip remains available while waiting.
+  // "next" waits for Unity to lift the blackout; "leave" finishes the introduction. Skip remains available while waiting.
   const [pending, setPending] = useState<"next" | "leave" | null>(null);
   const complete = revealed || count >= ends.length;
   const isFinalPage = stage === captionsByStage.length - 1 && !nextPage;
@@ -80,11 +81,30 @@ function CaptionPage({ stage, captionKey, nextPage }: { stage: number; captionKe
     if (!skip && nextPage) { nextPage(); return; }
     setPending(isFinalPage || skip ? "leave" : "next");
     try {
-      await invoke("advance_opening", { stage, skip });
+      if (isFinalPage && !skip) await finish();
+      else await invoke("advance_opening", { stage, skip });
     } catch (error) {
       setPending(null);
       await showNotice({ message: describeError(error, t) });
     }
+  }
+
+  // 字幕は初回起動だけなので、この確認も一度しか出ない。断ったら最後の場面の advance_opening でメインメニューへ進む。
+  async function finish() {
+    const tutorial = await requestConfirm({
+      message: t("opening.tutorialConfirm"),
+      confirmLabel: t("opening.yes"),
+      cancelLabel: t("opening.no"),
+    });
+    if (!tutorial) {
+      await invoke("advance_opening", { stage, skip: false });
+      return;
+    }
+    await invoke("create_session", {
+      playMode: PLAY_MODE_TUTORIAL,
+      tutorialId: "controls",
+      language: resolveSupportedLanguage(i18n.language),
+    });
   }
 
   return (

@@ -170,6 +170,7 @@
     "trophies": "A medida que avances, en esta sala se exhibirán trofeos y medallas por tus logros.\nDeja tu huella en la ciudad y llena esta oficina de orgullo.",
     "start": "Empezar a construir mi ciudad",
     "skip": "Saltar",
+    "tutorialConfirm": "¿Quieres iniciar el tutorial?",
     "yes": "Sí",
     "no": "No"
   },

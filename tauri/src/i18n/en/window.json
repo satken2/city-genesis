@@ -170,6 +170,7 @@
     "trophies": "As you play, trophies and medals honoring your achievements will be displayed in this room.\nLeave your mark on the city and fill this office with pride.",
     "start": "Start building your city",
     "skip": "Skip",
+    "tutorialConfirm": "Would you like to start the tutorial?",
     "yes": "Yes",
     "no": "No"
   },

@@ -14,9 +14,11 @@ import { emit } from "../../web/shell/events";
 import { getOpeningStage, showMenu, startWithoutOpening } from "../../web/shell/opening";
 import { runCommand } from "../../web/shell/commands";
 import { definition } from "../../web/shell/version";
+import { markGraphicLoaded } from "../../web/shell/process";
 import { endSession } from "../../web/shell/session";
 import { state } from "../../web/shell/state";
 import { PLAY_MODE_TUTORIAL } from "../../src/constants";
+import { CONFIRM_DIALOG_RESULT_EVENT } from "../../src/utils/confirmDialog";
 import jaWindow from "../../src/i18n/ja/window.json";
 import jaCommon from "../../src/i18n/ja/common.json";
 
@@ -58,6 +60,15 @@ const ready = () => fromUnity("system:graphic_ready", { ...definition(), core_co
 const acknowledge = (stage: number) => fromUnity("opening:shown", { stage });
 const menu = () => host.isVisible("topmenu");
 const caption = () => host.isVisible("opening-caption");
+/** 最後の字幕で開いたチュートリアル開始の確認に答える。 */
+async function answerTutorialConfirm(confirmed: boolean) {
+  const dialog = [...state.openWindows.values()].find(window => window.windowType === "confirm_dialog" && !window.hidden);
+  assert.ok(dialog, "最後の字幕でチュートリアルを始めるか確認する");
+  const request = (dialog.params?.extra as { confirmRequest: { requestId: string; message: string; confirmLabel: string; cancelLabel: string } }).confirmRequest;
+  assert.deepEqual([request.message, request.confirmLabel, request.cancelLabel],
+    [jaWindow.opening.tutorialConfirm, jaWindow.opening.yes, jaWindow.opening.no]);
+  await act(async () => { emit(CONFIRM_DIALOG_RESULT_EVENT, { requestId: request.requestId, confirmed }); await tick(); });
+}
 const assertClose = (actual: number, expected: number, message?: string) => {
   assert.ok(Math.abs(actual - expected) < 1e-6, `${message ?? "volume"}: expected ${expected}, got ${actual}`);
 };
@@ -156,10 +167,35 @@ if (mode === "no-graphic") {
           }
         }
         if (stage === captions.length - 1) {
-          await click(".opening-next");
-          assert.deepEqual(stages, [0, 1, -1], "最後のボタンを押すと確認を挟まずメインメニューへ進む");
-          const confirmDialogs = [...state.openWindows.values()].filter(w => w.windowType === "confirm_dialog" && !w.hidden);
-          assert.equal(confirmDialogs.length, 0, "チュートリアル開始確認ダイアログを出さない");
+          state.backendHealth.connected = true;
+          markGraphicLoaded();
+          const requests: string[] = [];
+          const originalFetch = globalThis.fetch;
+          globalThis.fetch = async (input, init) => {
+            if (init?.method === "POST") requests.push(new URL(String(input)).search);
+            return Response.json({});
+          };
+          try {
+            await click(".opening-next");
+            assert.ok(surface.querySelector<HTMLButtonElement>(".opening-next")!.disabled, "確認に答えるまで演出を進めない");
+            assert.deepEqual(stages, [0, 1], "確認に答えるまで場面を切り替えない");
+            await answerTutorialConfirm(mode === "tutorial");
+          } finally {
+            globalThis.fetch = originalFetch;
+          }
+          if (mode === "tutorial") {
+            assert.equal(requests.length, 1);
+            const params = new URLSearchParams(requests[0]);
+            assert.equal(params.get("scenario_id"), null);
+            assert.equal(params.get("play_mode"), String(PLAY_MODE_TUTORIAL));
+            assert.equal(params.get("tutorial_id"), "controls");
+            assert.equal(params.get("language"), "ja");
+            assert.deepEqual(stages, [0, 1]);
+            assert.ok(actions.includes("game:loading") && host.isVisible("tips") && !menu() && !caption(), "はいを押すと基本操作のチュートリアルを読み込む");
+            break;
+          }
+          assert.equal(requests.length, 0);
+          assert.deepEqual(stages, [0, 1, -1], "いいえを押すとメインメニューへ進む");
           assert.ok(!menu());
           await acknowledge(-1);
           assert.ok(menu() && !caption());
@@ -183,9 +219,13 @@ if (mode === "no-graphic") {
       assert.ok(menu() && !caption());
     }
     assert.equal(getOpeningStage(), null);
-    assert.match(played.at(-1)!.src, /bgm-topmenu-/, "トップページ表示でラウンジBGMを開始する");
-    assert.equal(played.at(-1)!.paused, false);
-    assertClose(played.at(-1)!.volume, 0.8 * 0.6 * 0.2, "トップページBGMは小さい音量で再生する");
+    if (mode === "tutorial") {
+      assert.deepEqual(played, [], "チュートリアルの読み込み中はトップページBGMを鳴らさない");
+    } else {
+      assert.match(played.at(-1)!.src, /bgm-topmenu-/, "トップページ表示でラウンジBGMを開始する");
+      assert.equal(played.at(-1)!.paused, false);
+      assertClose(played.at(-1)!.volume, 0.8 * 0.6 * 0.2, "トップページBGMは小さい音量で再生する");
+    }
     await act(async () => root.unmount());
     surface.remove();
   }

@@ -170,6 +170,7 @@
     "trophies": "A játék során elért eredményeidért kapott trófeák és kitüntetések ebben a szobában kapnak helyet.\nHagyd rajta a kézjegyed a városon, és töltsd meg ezt az irodát büszkeséggel.",
     "start": "Városépítés megkezdése",
     "skip": "Kihagyás",
+    "tutorialConfirm": "Szeretnéd elindítani az oktatóanyagot?",
     "yes": "Igen",
     "no": "Nem"
   },
