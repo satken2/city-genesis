@@ -66,6 +66,7 @@ export interface OpenWindowState {
   params: OpenWindowParams | null;
   hidden: boolean;
   openSeq: number;
+  awaitingRender: boolean;
 }
 
 /** 記憶したポップアップの位置とサイズ(CSS ピクセル)。 */

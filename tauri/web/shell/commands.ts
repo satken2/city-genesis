@@ -32,6 +32,7 @@ import {
   normalizeOpenParams,
   openParameterSetupWindow,
   openWindow,
+  popupRendered,
   resetWindowGeometries,
   resizeCitizenVoice,
   resizeCockpit,
@@ -59,11 +60,8 @@ function optionalString(args: Args, key: string, command: string): string | null
 }
 
 const commands: Record<string, Command> = {
-  get_window_context: (caller) => {
-    const context = toContext(caller);
-    if (!context) throw "window context not found";
-    return context;
-  },
+  get_window_context: (caller) => state.openWindows.get(caller)?.hidden ? null : toContext(caller),
+  popup_rendered: (caller, args) => popupRendered(caller, Number(args.openSeq)),
   close_current_window: (caller) => closeWindowByLabel(caller),
   send_window_action: (_caller, args) => {
     requireBackend();

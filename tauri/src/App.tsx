@@ -1,6 +1,6 @@
 import { describeError } from "./utils/errors";
 import { configureBackendRequests, setBackendConnected } from "./utils/api";
-import { useCallback, useEffect, useMemo, useState, lazy, Suspense, type MouseEvent as ReactMouseEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState, lazy, Suspense, type MouseEvent as ReactMouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
@@ -119,6 +119,14 @@ import { MasterDataProvider } from "./contexts/MasterDataContext";
 const SPECIALIZED_PANEL_TYPES = new Set(["agent_detail", "parcel_detail", "zone_detail", "intersection_detail", "building_direct_acquisition", "confirm_dialog", "path_build", "path_shape_editor", "building_footprint_editor", "path_detail", "path_rebuild", "city_budget", "public_facilities", "transit_management", "transit_creation", "transit_detail", "road_detail", "settings", "credits", "asset_manager", "citizen_detail", "citizen_list", "top_page", "building_construction", "building_appearance", "parcel_creation", "save_load", "save_list", "scenario_manager", "scenario_tools", "scenario_sign", "scenario_metadata", "new_game", "city_government", "city_insignia", "climate_settings", "climate_effects", "system_stats", "resource_detail", "resource_edit", "prop_placement", "grading", "achievements", "city_regulation", "city_statistics", "display_options", "epoch_confirm", "city_notifications", "construction_projects", "epoch_result", "quest_complete", "achievement_unlocked", "info_dialog", "development_notice", "scenario_start", "mayor_office_letter", "mayor_office_name", "terrain_editor", "terrain_3d_preview", "property_edit", "quest_edit", "city_map", "zone_edit", "city_development", "city_expansion_proposal", "agent_creation"]);
 
 
+/** Suspense の内側で遅延ロードしたパネルの DOM が確定した時だけ通知する。非表示中は描画フレームを待てない。 */
+function PopupReady({ openSeq }: { openSeq: number }) {
+  useLayoutEffect(() => {
+    void invoke("popup_rendered", { openSeq }).catch(console.error);
+  }, [openSeq]);
+  return null;
+}
+
 function App() {
   const { t } = useTranslation();
   const appWindow = useMemo(() => getCurrentWindow(), []);
@@ -186,36 +194,31 @@ function App() {
         if (!receivedConnectionEvent) applyConnection(status.backend_connected);
       }
 
-      // Windows outside window-registry popups (HUD panels, top menu, notifications, Tips, hint bar, tutorial,
-      // initial setup, and entry-point-registered windows) are created directly by the shell and have no context.
-      const contextlessLabels = [
-        "main", "icon-panel", "cockpit", "system-tray", "display-tray", "citizen-voice", "epoch-result-card", "topmenu",
-        "opening-caption",
-        "notification", "tips", "hintbar", "tutorial", "parameter-setup", "hud-guide",
-      ];
-      if (!contextlessLabels.includes(label) && !extraWindow(label)) {
-        const initialContext = await invoke<WindowContext>("get_window_context");
-        if (!disposed) {
-          setContext(initialContext);
-        }
+      if (disposed || !label.startsWith("popup-")) return;
+
+      // 先に購読し、初期値の取得中に割り当てられた画面を古い応答で上書きしない。
+      let latest = -1;
+      type Update = WindowContext | { cancelled: true; open_seq: number };
+      const stop = await appWindow.listen<Update>("window-context-updated", ({ payload }) => {
+        if (disposed || payload.open_seq < latest) return;
+        latest = payload.open_seq;
+        setDisplayedEntityId(undefined);
+        setContext("cancelled" in payload ? null : payload);
+      });
+      if (disposed) {
+        stop();
+        return;
+      }
+      unlistenWindow = stop;
+      const initial = await invoke<WindowContext | null>("get_window_context");
+      if (!disposed && initial && initial.open_seq > latest) {
+        latest = initial.open_seq;
+        setContext(initial);
       }
     };
 
-    initialize().catch((error) => {
-      console.error(error);
-    });
-
     let unlistenWindow: (() => void) | undefined;
-
-    appWindow
-      .listen<WindowContext>("window-context-updated", (event) => {
-        setDisplayedEntityId(undefined);
-        setContext(event.payload);
-      })
-      .then((fn) => {
-        unlistenWindow = fn;
-      })
-      .catch(console.error);
+    void initialize().catch(console.error);
 
     return () => {
       disposed = true;
@@ -363,6 +366,7 @@ function App() {
   }
 
   configureBackendRequests(apiBaseUrl);
+  if (appWindow.label.startsWith("popup-") && !context) return null;
   const ExtraWindow = extraWindow(appWindow.label);
   const connectionBlocked = !backendConnected && windowKind !== "topmenu" && windowKind !== "opening-caption" && windowKind !== "system-tray"
     && !["settings", "credits"].includes(context?.window_type ?? "");
@@ -458,6 +462,7 @@ function App() {
               key={`${context.window_type}:${context.entity?.id ?? ""}:${context.label}:${context.open_seq}`}
               fallback={null}
             >
+            {!context.definition.headless && <PopupReady openSeq={context.open_seq} />}
             {context.definition.html_path ? (
               <HtmlPanel context={context} />
             ) : context.window_type === "agent_detail" ? (

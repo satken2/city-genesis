@@ -99,8 +99,13 @@ fn tutorial_placement(monitor: Option<&Monitor>) -> window::Placement {
 }
 
 #[tauri::command]
-fn get_window_context(window: tauri::Window, state: tauri::State<'_, SharedState>) -> Result<messages::WindowContextDto, String> {
-    window::get_window_context(state.inner(), window.label()).ok_or_else(|| "window context not found".to_string())
+fn get_window_context(window: tauri::Window, state: tauri::State<'_, SharedState>) -> Option<messages::WindowContextDto> {
+    window::get_window_context(state.inner(), window.label())
+}
+
+#[tauri::command]
+fn popup_rendered(window: tauri::WebviewWindow, state: tauri::State<'_, SharedState>, open_seq: u64) -> Result<(), String> {
+    window::popup_rendered(&window, state.inner(), open_seq)
 }
 
 #[tauri::command]
@@ -1265,6 +1270,7 @@ mod terrain_editor_tests {
                 entity: None,
                 params: Value::Null,
                 hidden: false,
+                awaiting_render: false,
                 open_seq: 0,
             },
         );
@@ -1283,6 +1289,7 @@ mod terrain_editor_tests {
                 entity: None,
                 params: Value::Null,
                 hidden: false,
+                awaiting_render: false,
                 open_seq: 0,
             },
         );
@@ -2294,6 +2301,7 @@ pub fn run() {
                 start_session_polling(state.clone(), app_handle.clone());
                 process::watch_children(&app_handle, &state);
             });
+            window::prewarm_popups(app.handle().clone(), setup_state.clone());
             Ok(())
         })
         .on_window_event({
@@ -2385,6 +2393,7 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             get_window_context,
+            popup_rendered,
             close_current_window,
             send_window_action,
             begin_epoch_presentation,

@@ -483,6 +483,7 @@ export async function openWindow(payload: OpenWindowPayload): Promise<void> {
       state.hiddenLru = state.hiddenLru.filter((hidden) => hidden !== label);
       applyMutexRules(payload.window_type);
       existing.hidden = false;
+      existing.awaitingRender = !definition.headless;
     } else if (hasExtra) {
       cleanupEditWindow(payload.window_type);
     }
@@ -492,7 +493,7 @@ export async function openWindow(payload: OpenWindowPayload): Promise<void> {
     existing.entity = payload.entity;
     existing.params = payload.params;
     if (host.hasWindow(label)) {
-      if (!definition.headless) {
+      if (!definition.headless && !existing.awaitingRender) {
         host.show(label);
         reapplyUiCloak();
         host.focus(label);
@@ -507,37 +508,9 @@ export async function openWindow(payload: OpenWindowPayload): Promise<void> {
   applyMutexRules(payload.window_type);
   const saved = state.savedGeometries.get(payload.window_type) ?? null;
 
-  const reuseLabel = state.hiddenLru[state.hiddenLru.length - 1];
-  if (reuseLabel !== undefined) {
-    const placement = definition.headless ? null : computeWindowGeometry(definition, payload, saved);
-    state.hiddenLru = state.hiddenLru.filter((hidden) => hidden !== reuseLabel);
-    const window = state.openWindows.get(reuseLabel);
-    if (window) {
-      window.windowType = payload.window_type;
-      window.instanceKey = instanceKey;
-      window.title = definition.title;
-      window.entity = payload.entity;
-      window.params = payload.params;
-      window.hidden = false;
-      window.openSeq += 1;
-    }
-    if (host.hasWindow(reuseLabel)) {
-      host.setTitle(reuseLabel, definition.title);
-      if (placement !== null) {
-        host.setResizable(reuseLabel, definition.resizable);
-        placePopup(reuseLabel, placement, definition.maximized);
-        host.show(reuseLabel);
-        reapplyUiCloak();
-        host.focus(reuseLabel);
-      }
-      const context = toContext(reuseLabel);
-      if (context) emitTo(reuseLabel, "window-context-updated", context);
-    }
-    syncSystemMenuState(false);
-    return;
-  }
-
-  const label = `popup-${nextWindowId++}`;
+  const reuseLabel = state.hiddenLru.pop();
+  const label = reuseLabel ?? `popup-${nextWindowId++}`;
+  const previous = state.openWindows.get(label);
   state.openWindows.set(label, {
     label,
     instanceKey,
@@ -546,17 +519,41 @@ export async function openWindow(payload: OpenWindowPayload): Promise<void> {
     entity: payload.entity,
     params: payload.params,
     hidden: false,
-    openSeq: 0,
+    openSeq: previous ? previous.openSeq + 1 : 0,
+    awaitingRender: !definition.headless,
   });
   const placement = computeWindowGeometry(definition, payload, saved);
-  host.createWindow(label, { url: appUrl(), placement, visible: false, title: definition.title, resizable: definition.resizable });
-  if (!definition.headless) {
+  if (host.hasWindow(label)) {
+    host.setTitle(label, definition.title);
+    if (!definition.headless) {
+      host.setResizable(label, definition.resizable);
+      placePopup(label, placement, definition.maximized);
+    }
+    const context = toContext(label);
+    if (context) emitTo(label, "window-context-updated", context);
+  } else {
+    host.createWindow(label, { url: appUrl(), placement, visible: false, title: definition.title, resizable: definition.resizable });
     if (definition.maximized) host.maximize(label);
-    host.show(label);
-    reapplyUiCloak();
-    host.focus(label);
   }
   syncSystemMenuState(false);
+}
+
+/** 常駐画面に続けて読み込む。用途を割り当てるまではコンテキストを持たない。 */
+export function prewarmPopups(): void {
+  for (let i = 0; i < 3 && state.hiddenLru.length < MAX_HIDDEN_WINDOWS; i++) {
+    const label = `popup-${nextWindowId++}`;
+    host.createWindow(label, { url: appUrl(), placement: centeredOnMonitor(800, 600), visible: false });
+    state.hiddenLru.unshift(label);
+  }
+}
+
+export function popupRendered(label: string, openSeq: number): void {
+  const popup = state.openWindows.get(label);
+  if (!popup?.awaitingRender || popup.hidden || popup.openSeq !== openSeq) return;
+  popup.awaitingRender = false;
+  host.show(label);
+  reapplyUiCloak();
+  host.focus(label);
 }
 
 function placePopup(label: string, placement: Placement, maximized: boolean): void {
@@ -671,6 +668,10 @@ export function closeWindowByLabel(label: string): void {
   }
   state.hiddenLru.push(label);
   window.hidden = true;
+  if (window.awaitingRender) {
+    window.awaitingRender = false;
+    emitTo(label, "window-context-updated", { cancelled: true, open_seq: window.openSeq });
+  }
   for (const old of toDestroy) {
     state.openWindows.delete(old);
     host.destroy(old);

@@ -15,7 +15,7 @@ import { closePopupMenu, showPopupMenu } from "./popupMenu";
 import { loadSettings } from "./settings";
 import { state } from "./state";
 import { definition } from "./version";
-import { onWindowDestroyed, recordWindowGeometry, relayoutForViewport } from "./windows";
+import { onWindowDestroyed, prewarmPopups, recordWindowGeometry, relayoutForViewport } from "./windows";
 
 function errorValue(error: unknown): ErrorInfo {
   const info = errorInfo(error);
@@ -93,4 +93,5 @@ export function bootShell(options: { createWindows: () => void; startGraphic: ()
 
   void options.startGraphic();
   void startSessionPolling();
+  prewarmPopups();
 }

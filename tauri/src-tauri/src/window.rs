@@ -1114,203 +1114,175 @@ fn requested_window_geometry(
     )
 }
 
-pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindowPayload) -> Result<(), String> {
-    let definition = {
-        let guard = state.lock();
-        guard
-            .registry
-            .get(&payload.window_type)
-            .cloned()
-            .ok_or_else(|| format!("unknown window_type: {}", payload.window_type))?
-    };
+fn next_popup_label() -> String {
+    format!("popup-{}", NEXT_WINDOW_ID.fetch_add(1, Ordering::Relaxed))
+}
 
-    let instance_key = make_instance_key(&payload.window_type, payload.entity.as_ref());
+fn popup_builder<'a>(app: &'a AppHandle, label: &str) -> WebviewWindowBuilder<'a, tauri::Wry, AppHandle> {
+    WebviewWindowBuilder::new(app, label, WebviewUrl::App("index.html".into()))
+        .decorations(false)
+        .always_on_top(true)
+        .focused(false)
+        .visible(false)
+}
 
-    // Priority 1: reuse a visible or hidden window with the same instance_key. Show
-    // hidden windows and remove them from LRU. Update context (entity/params) and focus.
-    let existing_label = {
-        let guard = state.lock();
-        guard
-            .open_windows
-            .values()
-            .find(|window| window.instance_key == instance_key)
-            .map(|window| window.label.clone())
-    };
-
-    if let Some(label) = existing_label {
-        let has_extra = payload
-            .params
-            .as_ref()
-            .and_then(|p| p.extra.as_ref())
-            .is_some_and(|v| !v.is_null());
-        let was_hidden = {
+/// 起動や子プロセスの準備を待たせず、先に生成したものから使えるようにする。
+pub fn prewarm_popups(app: AppHandle, state: SharedState) {
+    std::thread::spawn(move || {
+        for _ in 0..3 {
+            if state.lock().shutdown.load(Ordering::Relaxed) { break; }
+            let label = next_popup_label();
+            let window = match popup_builder(&app, &label).build() {
+                Ok(window) => window,
+                Err(error) => {
+                    log::warn!("Popup prewarm failed: {error}");
+                    break;
+                }
+            };
             let mut guard = state.lock();
-            let was_hidden = guard
-                .open_windows
-                .get(&label)
-                .map(|w| w.hidden)
-                .unwrap_or(false);
-            // Remove from LRU first so exclusive closing below cannot destroy it for exceeding the limit or repurpose it.
-            if was_hidden {
-                guard.hidden_lru.retain(|l| l != &label);
+            if guard.hidden_lru.len() >= MAX_HIDDEN_WINDOWS {
+                drop(guard);
+                dispose_window(&window, true);
+                break;
             }
-            was_hidden
-        };
-        // Showing a hidden window is a new opening, so apply exclusive groups. This window
-        // is still hidden and will not close itself even if its group includes its own type.
+            guard.hidden_lru.push_front(label);
+        }
+    });
+}
+
+/// 非表示の枠を確保する操作と用途の登録を同じロック内で行い、同時に開く別の画面への二重割り当てを防ぐ。
+fn assign_popup(guard: &mut AppState, payload: &OpenWindowPayload, definition: &WindowDefinition) -> String {
+    let label = guard.hidden_lru.pop_back().unwrap_or_else(next_popup_label);
+    let open_seq = guard.open_windows.get(&label).map_or(0, |w| w.open_seq + 1);
+    guard.open_windows.insert(label.clone(), OpenWindowState {
+        label: label.clone(),
+        instance_key: make_instance_key(&payload.window_type, payload.entity.as_ref()),
+        window_type: payload.window_type.clone(),
+        title: definition.title.clone(),
+        entity: payload.entity.clone(),
+        params: serde_json::to_value(&payload.params).unwrap_or(Value::Null),
+        hidden: false,
+        awaiting_render: !definition.headless,
+        open_seq,
+    });
+    label
+}
+
+pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindowPayload) -> Result<(), String> {
+    let instance_key = make_instance_key(&payload.window_type, payload.entity.as_ref());
+    let (definition, existing) = {
+        let mut guard = state.lock();
+        let definition = guard.registry.get(&payload.window_type).cloned()
+            .ok_or_else(|| format!("unknown window_type: {}", payload.window_type))?;
+        let existing = guard.open_windows.values()
+            .find(|w| w.instance_key == instance_key)
+            .map(|w| (w.label.clone(), w.hidden));
+        // 排他処理で別の画面を閉じても、再表示する枠が上限超過で破棄されないよう先に確保する。
+        if let Some((label, true)) = &existing {
+            guard.hidden_lru.retain(|l| l != label);
+        }
+        (definition, existing)
+    };
+
+    if let Some((label, was_hidden)) = existing {
+        let has_extra = payload.params.as_ref().and_then(|p| p.extra.as_ref()).is_some_and(|v| !v.is_null());
         if was_hidden {
             apply_mutex_rules(&app, &state, &payload.window_type)?;
         } else if has_extra {
-            // 表示中の編集ウィンドウを別の初期オプションで開き直すときは、再マウント前に前の編集状態と従属ウィンドウを片付ける。
             cleanup_edit_window(&app, &state, &payload.window_type);
         }
-        {
+        let focus = {
             let mut guard = state.lock();
-            // 非表示ウィンドウの再表示、または初期表示オプション(params.extra)付きの再要求では
-            // open_seq を進めて React パネルを再マウントし、指定状態へ初期化する。
-            // 引数なしの再要求(タスクバーからのフォーカス移動など)では編集中状態を壊さない。
+            let Some(w) = guard.open_windows.get_mut(&label) else { return Ok(()) };
+            // 表示中の画面への単純なフォーカス要求では編集中の内容を保持する。
             if was_hidden || has_extra {
-                if let Some(w) = guard.open_windows.get_mut(&label) {
-                    w.hidden = false;
-                    w.open_seq += 1;
-                }
-            }
-            // Overwrite entity/params with the latest request (the reference point may change despite the same instance_key).
-            if let Some(window) = guard.open_windows.get_mut(&label) {
-                window.entity = payload.entity.clone();
-                window.params =
-                    serde_json::to_value(payload.params.clone()).unwrap_or(Value::Null);
-            }
-        }
-
-        if let Some(window) = app.get_webview_window(&label) {
-            if !definition.headless {
-                // Hidden maximized windows cannot be repositioned on destination changes (`reset_window_geometries`), so move them to the destination here.
-                if definition.maximized {
-                    let target = popup_target(&app, &state);
-                    if !is_on_monitor(&window, target.monitor.as_ref()) {
-                        place_popup(&window, compute_window_geometry(&definition, &payload, None, &target), true);
-                    }
-                }
-                show_window(&window)?;
-                reapply_ui_cloak(&app, &state);
-                focus_window(&window);
-            }
-            if let Some(context) = state.lock().to_context(&label) {
-                window
-                    .emit_to(label.as_str(), "window-context-updated", context)
-                    .map_err(|err| err.to_string())?;
-            }
-        }
-        sync_system_menu_state(&state, false);
-        return Ok(());
-    }
-
-    apply_mutex_rules(&app, &state, &payload.window_type)?;
-
-    // Fetch layout inputs first (shared by creation and reuse).
-    let saved_geometry = {
-        let guard = state.lock();
-        guard.saved_geometries.get(&payload.window_type).copied()
-    };
-    let target = popup_target(&app, &state);
-
-    // Priority 2: repurpose a hidden popup awaiting reuse. Tauri cannot rename
-    // window labels, so retain the label and overwrite
-    // window_type/entity/params/instance_key/title, then reset size/position to the new
-    // definition. React receives the new context through window-context-updated and rerenders.
-    let reuse_label = {
-        let guard = state.lock();
-        guard.hidden_lru.back().cloned()
-    };
-
-    if let Some(label) = reuse_label {
-        let title = definition.title.clone();
-        let params_value = serde_json::to_value(payload.params.clone()).unwrap_or(Value::Null);
-
-        let placement = (!definition.headless)
-            .then(|| compute_window_geometry(&definition, &payload, saved_geometry, &target));
-
-        {
-            let mut guard = state.lock();
-            guard.hidden_lru.retain(|l| l != &label);
-            if let Some(w) = guard.open_windows.get_mut(&label) {
-                w.window_type = payload.window_type.clone();
-                w.instance_key = instance_key.clone();
-                w.title = title.clone();
-                w.entity = payload.entity.clone();
-                w.params = params_value;
-                w.hidden = false;
-                // Repurposing also counts as reopening, so advance the
-                // generation. Although window_type changes the React key,
-                // always increment because reuse for the same type is also possible.
                 w.open_seq += 1;
             }
-        }
-
+            if was_hidden {
+                w.hidden = false;
+                w.awaiting_render = !definition.headless;
+            }
+            w.entity = payload.entity.clone();
+            w.params = serde_json::to_value(&payload.params).unwrap_or(Value::Null);
+            !w.awaiting_render && !definition.headless
+        };
         if let Some(window) = app.get_webview_window(&label) {
-            let _ = window.set_title(&title);
-            if let Some(placement) = placement {
+            if focus {
+                show_popup(&window, &state)?;
+            }
+            send_popup_context(&window, &state)?;
+        }
+    } else {
+        apply_mutex_rules(&app, &state, &payload.window_type)?;
+        let label = assign_popup(&mut state.lock(), &payload, &definition);
+        let saved = state.lock().saved_geometries.get(&payload.window_type).copied();
+        let placement = compute_window_geometry(&definition, &payload, saved, &popup_target(&app, &state));
+        if let Some(window) = app.get_webview_window(&label) {
+            let _ = window.set_title(&definition.title);
+            if !definition.headless {
                 let _ = window.set_resizable(definition.resizable);
-                place_popup(&window, placement, definition.maximized);
-                show_window(&window)?;
-                reapply_ui_cloak(&app, &state);
-                focus_window(&window);
+                // 最大化の解除は非表示の窓を表示してしまうため、描画完了まで待つ。
+                if !window.is_maximized().unwrap_or(false) {
+                    placement.apply(&window);
+                }
             }
-            if let Some(context) = state.lock().to_context(&label) {
-                window
-                    .emit_to(label.as_str(), "window-context-updated", context)
-                    .map_err(|err| err.to_string())?;
+            send_popup_context(&window, &state)?;
+        } else {
+            let builder = popup_builder(&app, &label).title(&definition.title).resizable(definition.resizable);
+            if let Err(error) = build_placed(builder, placement, false) {
+                state.lock().open_windows.remove(&label);
+                return Err(error);
             }
         }
-        sync_system_menu_state(&state, false);
-        return Ok(());
-    }
-
-    // Priority 3: no reusable window exists; create a new one (legacy behavior).
-    let label = format!("popup-{}", NEXT_WINDOW_ID.fetch_add(1, Ordering::Relaxed));
-    let title = definition.title.clone();
-    let params_value = serde_json::to_value(payload.params.clone()).unwrap_or(Value::Null);
-
-    {
-        let mut guard = state.lock();
-        guard.open_windows.insert(
-            label.clone(),
-            OpenWindowState {
-                label: label.clone(),
-                instance_key: instance_key.clone(),
-                window_type: payload.window_type.clone(),
-                title: title.clone(),
-                entity: payload.entity.clone(),
-                params: params_value,
-                hidden: false,
-                open_seq: 0,
-            },
-        );
-    }
-
-    let placement = compute_window_geometry(&definition, &payload, saved_geometry, &target);
-
-    let builder = WebviewWindowBuilder::new(&app, label.clone(), WebviewUrl::App("index.html".into()))
-        .title(&title)
-        .decorations(false)
-        .resizable(definition.resizable)
-        .always_on_top(true);
-
-    // Maximization uses the current monitor, so move to the destination before maximizing.
-    // Headless windows stay hidden so they never show a frame, shadow, or steal focus.
-    let window = build_placed(builder, placement, false)?;
-    if !definition.headless {
-        if definition.maximized {
-            let _ = window.maximize();
-        }
-        show_window(&window)?;
-        reapply_ui_cloak(&app, &state);
-        focus_window(&window);
     }
     sync_system_menu_state(&state, false);
-
     Ok(())
+}
+
+fn send_popup_context(window: &WebviewWindow, state: &SharedState) -> Result<(), String> {
+    let context = state.lock().to_context(window.label());
+    if let Some(context) = context {
+        window.emit_to(window.label(), "window-context-updated", context).map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
+fn show_popup(window: &WebviewWindow, state: &SharedState) -> Result<(), String> {
+    show_window(window)?;
+    if state.lock().ui_cloaked {
+        reapply_ui_cloak(window.app_handle(), state);
+    } else {
+        reassert_topmost(window.app_handle());
+    }
+    focus_window(window);
+    Ok(())
+}
+
+fn take_rendered_popup(guard: &mut AppState, label: &str, open_seq: u64) -> Option<WindowContextDto> {
+    let w = guard.open_windows.get_mut(label)?;
+    if w.hidden || !w.awaiting_render || w.open_seq != open_seq { return None; }
+    w.awaiting_render = false;
+    guard.to_context(label)
+}
+
+/// 非表示中に閉じたり転用したりした画面の遅延ロードが終わっても、前の世代を表示しない。
+pub fn popup_rendered(window: &WebviewWindow, state: &SharedState, open_seq: u64) -> Result<(), String> {
+    let Some(context) = take_rendered_popup(&mut state.lock(), window.label(), open_seq) else { return Ok(()) };
+    if window.is_maximized().unwrap_or(false) {
+        let target = popup_target(window.app_handle(), state);
+        if !context.definition.maximized || !is_on_monitor(window, target.monitor.as_ref()) {
+            let saved = state.lock().saved_geometries.get(&context.window_type).copied();
+            let payload = OpenWindowPayload {
+                window_type: context.window_type,
+                entity: context.entity,
+                params: serde_json::from_value(context.params).ok(),
+            };
+            place_popup(window, compute_window_geometry(&context.definition, &payload, saved, &target), context.definition.maximized);
+        }
+    } else if context.definition.maximized {
+        let _ = window.maximize();
+    }
+    show_popup(window, state)
 }
 
 /// Place a popup. Move maximized windows to their destination before maximizing
@@ -1624,7 +1596,7 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
     // same window type immediately after closing, so retain it to
     // avoid WebView2 startup cost (about 0.4 seconds). If hidden_lru
     // exceeds MAX_HIDDEN_WINDOWS, actually destroy the oldest windows first.
-    let labels_to_destroy: Vec<String> = {
+    let (labels_to_destroy, cancelled) = {
         let mut guard = state.lock();
         let mut to_destroy = Vec::new();
         // While over the limit, select the oldest window (LRU front) for destruction.
@@ -1634,10 +1606,11 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
             }
         }
         guard.hidden_lru.push_back(label.to_string());
-        if let Some(w) = guard.open_windows.get_mut(label) {
+        let cancelled = guard.open_windows.get_mut(label).and_then(|w| {
             w.hidden = true;
-        }
-        to_destroy
+            std::mem::take(&mut w.awaiting_render).then_some(w.open_seq)
+        });
+        (to_destroy, cancelled)
     };
 
     // Actually close windows evicted by the LRU limit.
@@ -1653,7 +1626,10 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
         }
     }
 
-    // Hide the current window without destroying it.
+    // 読み込み中に閉じた編集画面が、非表示のままマウントされて編集を開始しないようにする。
+    if let Some(open_seq) = cancelled {
+        let _ = app.emit_to(label, "window-context-updated", json!({ "cancelled": true, "open_seq": open_seq }));
+    }
     if let Some(window) = app.get_webview_window(label) {
         let _ = window.hide();
     }
@@ -1763,7 +1739,9 @@ pub fn on_window_destroyed(app: &AppHandle, state: &SharedState, label: &str) {
 }
 
 pub fn get_window_context(state: &SharedState, label: &str) -> Option<WindowContextDto> {
-    state.lock().to_context(label)
+    let guard = state.lock();
+    if guard.open_windows.get(label)?.hidden { return None; }
+    guard.to_context(label)
 }
 
 pub fn close_from_frontend(app: &AppHandle, state: &SharedState, label: &str) -> Result<(), String> {
@@ -1776,7 +1754,7 @@ pub fn close_from_frontend(app: &AppHandle, state: &SharedState, label: &str) ->
 pub fn discard_hidden_popup(app: &AppHandle, state: &SharedState, label: &str) -> bool {
     let was_hidden = {
         let mut guard = state.lock();
-        if !guard.open_windows.get(label).is_some_and(|w| w.hidden) {
+        if !guard.hidden_lru.iter().any(|l| l == label) {
             return false;
         }
         guard.open_windows.remove(label);
@@ -2160,7 +2138,7 @@ pub fn reset_window_geometries(app: &AppHandle, state: &SharedState) -> Result<(
         let open_windows: Vec<(String, String, bool)> = guard
             .open_windows
             .iter()
-            .map(|(label, w_state)| (label.clone(), w_state.window_type.clone(), w_state.hidden))
+            .map(|(label, w_state)| (label.clone(), w_state.window_type.clone(), w_state.hidden || w_state.awaiting_render))
             .collect();
         let registry = guard.registry.clone();
         (open_windows, registry)
@@ -2175,7 +2153,7 @@ pub fn reset_window_geometries(app: &AppHandle, state: &SharedState) -> Result<(
             continue;
         };
         // Skip headless windows and hidden maximized windows (unmaximize would show them).
-        if definition.headless || (hidden && definition.maximized) {
+        if definition.headless || (hidden && (definition.maximized || window.is_maximized().unwrap_or(false))) {
             continue;
         }
 
@@ -2268,6 +2246,40 @@ mod tests {
     }
 
     #[test]
+    fn popup_slots_only_show_the_current_opening_once() {
+        use super::{assign_popup, take_rendered_popup};
+        use crate::{messages::OpenWindowPayload, process::Launch, state::SharedState};
+        let state = SharedState::new(crate::load_registry(), crate::load_mutex_groups(), Launch::connect_only(String::new()));
+        let mut guard = state.lock();
+        guard.hidden_lru.push_back("popup-test".into());
+        assert!(guard.to_context("popup-test").is_none());
+
+        let open = |guard: &mut crate::state::AppState, kind: &str| {
+            let definition = guard.registry[kind].clone();
+            let payload = OpenWindowPayload { window_type: kind.into(), ..Default::default() };
+            assign_popup(guard, &payload, &definition)
+        };
+        let label = open(&mut guard, "settings");
+        assert_eq!(label, "popup-test");
+        assert!(guard.hidden_lru.is_empty());
+        assert_eq!(guard.to_context(&label).unwrap().window_type, "settings");
+        let cold = open(&mut guard, "save_list");
+        assert_ne!(label, cold);
+        assert!(take_rendered_popup(&mut guard, &cold, 0).is_some());
+
+        guard.open_windows.get_mut(&label).unwrap().hidden = true;
+        assert!(take_rendered_popup(&mut guard, &label, 0).is_none());
+        guard.hidden_lru.push_back(label.clone());
+        assert_eq!(open(&mut guard, "credits"), label);
+        assert!(take_rendered_popup(&mut guard, &label, 0).is_none());
+        assert!(take_rendered_popup(&mut guard, &label, 1).is_some());
+        assert!(take_rendered_popup(&mut guard, &label, 1).is_none());
+
+        let controller = open(&mut guard, "mayor_office_letter");
+        assert!(take_rendered_popup(&mut guard, &controller, 0).is_none());
+    }
+
+    #[test]
     fn system_menu_open_tracks_visible_save_load_only() {
         use super::is_system_menu_open;
         use crate::state::OpenWindowState;
@@ -2286,6 +2298,7 @@ mod tests {
                 entity: None,
                 params: Value::Null,
                 hidden: false,
+                awaiting_render: false,
                 open_seq: 0,
             },
         );
@@ -2301,6 +2314,7 @@ mod tests {
                 entity: None,
                 params: Value::Null,
                 hidden: true,
+                awaiting_render: false,
                 open_seq: 0,
             },
         );

@@ -97,9 +97,7 @@ pub struct AppState {
     pub notification_showing: bool,
     /// Generation that prevents a manually closed notification's timer from closing the next notification.
     pub notification_generation: u64,
-    /// Labels of hidden popups (closed, awaiting reuse), with the most recently
-    /// hidden at the end. open_window searches these for reuse candidates; when
-    /// MAX_HIDDEN_WINDOWS is exceeded, actually destroy from the front (oldest).
+    /// 未使用のWebViewも閉じた画面と同じ上限で保持する。用途が決まるまでは open_windows に登録しない。
     pub hidden_lru: VecDeque<String>,
     /// Whether system:graphic_ready has ever been received from Graphic
     /// (Unity). Subsequent receipts indicate automatic restart after a
@@ -138,6 +136,8 @@ pub struct OpenWindowState {
     /// Whether the user closed this window, leaving it hidden and
     /// awaiting reuse. While true, open_window treats it as a reuse candidate.
     pub hidden: bool,
+    /// 開く要求を受理してから、その世代のパネルが描画されるまで。排他の対象だが再利用はできない。
+    pub awaiting_render: bool,
     /// Opening generation for this window (WebView), incremented
     /// whenever a hidden window is shown again or repurposed. React
     /// receives it as WindowContext.open_seq and includes it in the
