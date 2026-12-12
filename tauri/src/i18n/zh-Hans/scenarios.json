@@ -136,6 +136,7 @@
   },
   "mayorOffice": {
     "chairTooltip": "就职并开始",
-    "mayorTitle": "市长"
+    "mayorTitle": "市长",
+    "scenarioBriefingTitle": "剧本说明"
   }
 }

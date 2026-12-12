@@ -136,6 +136,7 @@
   },
   "mayorOffice": {
     "chairTooltip": "Aantreden en starten",
-    "mayorTitle": "Burgemeester"
+    "mayorTitle": "Burgemeester",
+    "scenarioBriefingTitle": "Scenariobeschrijving"
   }
 }

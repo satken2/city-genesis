@@ -136,6 +136,7 @@
   },
   "mayorOffice": {
     "chairTooltip": "Prendre vos fonctions et commencer",
-    "mayorTitle": "Maire"
+    "mayorTitle": "Maire",
+    "scenarioBriefingTitle": "Description du scénario"
   }
 }

@@ -3,7 +3,22 @@ guid: ab0baae92376f6d4f93ae01dbdbc5c28
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_BRASS_GOLD
+    second: {fileID: 2100000, guid: a1f707c09b6dcb4f7372c5fe48477b33, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_GOLD_CORD
+    second: {fileID: 2100000, guid: 1dffa3303f518aaffb9972e37bb1242f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_WOOD_DESK
+    second: {fileID: 2100000, guid: ca2f349b08b063efaa67d3bdf2ec2d42, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

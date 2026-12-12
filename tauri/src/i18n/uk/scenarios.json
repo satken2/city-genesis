@@ -136,6 +136,7 @@
   },
   "mayorOffice": {
     "chairTooltip": "Вступити на посаду й почати",
-    "mayorTitle": "Мер"
+    "mayorTitle": "Мер",
+    "scenarioBriefingTitle": "Опис сценарію"
   }
 }

@@ -78,6 +78,21 @@ public sealed class InteriorMode : MonoBehaviour
     private bool savedSunCustomShadowLayers;
     private RenderingLayerMask savedSunShadowLayers;
 
+    // Interior-scale SSAO renderer override and local reflection probe refreshed once the room becomes visible.
+    private UniversalAdditionalCameraData interiorRendererCameraData;
+    private bool swappedCameraRenderer;
+    private ReflectionProbe roomReflectionProbe;
+    private bool pendingProbeRefresh;
+
+    private static readonly int ShArId = Shader.PropertyToID("unity_SHAr");
+    private static readonly int ShAgId = Shader.PropertyToID("unity_SHAg");
+    private static readonly int ShAbId = Shader.PropertyToID("unity_SHAb");
+    private static readonly int ShBrId = Shader.PropertyToID("unity_SHBr");
+    private static readonly int ShBgId = Shader.PropertyToID("unity_SHBg");
+    private static readonly int ShBbId = Shader.PropertyToID("unity_SHBb");
+    private static readonly int ShCId = Shader.PropertyToID("unity_SHC");
+    private static readonly int ProbesOcclusionId = Shader.PropertyToID("unity_ProbesOcclusion");
+
     // Screen-space dark fade overlay used for windowless / isolated exits.
     private CanvasGroup fadeOverlay;
     private GUIStyle tooltipStyle;
@@ -301,23 +316,29 @@ public sealed class InteriorMode : MonoBehaviour
     private void SetupInteriorLighting(Transform parent)
     {
         IsolateOutdoorSun();
+        ApplyInteriorRenderer();
 
         // Provide generic warm indoor lighting if a room builder did not author fixture-specific lights.
         if (parent.GetComponentsInChildren<Light>(true).Length == 0)
         {
             CreateRoomSpotLight(
                 parent, "InteriorKeyLight", new Vector3(0.45f, 2.58f, 0.45f), Quaternion.Euler(90f, 0f, 0f),
-                new Color(1f, 0.90f, 0.75f), 7.5f, 13f, 155f, 60f,
-                castShadows: GraphicsConfig.SunShadows, shadowStrength: 0.58f);
+                new Color(1f, 0.88f, 0.70f), 9.2f, 7.2f, 124f, 54f,
+                castShadows: GraphicsConfig.SunShadows, shadowStrength: 0.82f);
             CreateRoomPointLight(
                 parent, "InteriorBounceLight", new Vector3(-0.6f, 2.20f, -1.1f),
-                new Color(1f, 0.95f, 0.88f), 2.8f, 11f);
+                new Color(1f, 0.93f, 0.84f), 1.75f, 8.5f);
         }
 
-        // Route all interior renderers and indoor lights onto InteriorLightLayer so outdoor sun and indoor lights never mix.
+        // Route interior renderers onto InteriorLightLayer and supply dedicated indoor SH ambient via CustomProvided
+        // so outdoor sky ambient never washes out shadows inside while the city visible through windows stays untouched.
+        MaterialPropertyBlock ambientBlock = BuildInteriorAmbientBlock(parent, viewConfig.HasWindow);
         foreach (Renderer renderer in parent.GetComponentsInChildren<Renderer>(true))
         {
-            if (renderer != null) renderer.renderingLayerMask = InteriorLightLayer;
+            if (renderer == null) continue;
+            renderer.renderingLayerMask = InteriorLightLayer;
+            renderer.lightProbeUsage = LightProbeUsage.CustomProvided;
+            renderer.SetPropertyBlock(ambientBlock);
         }
         foreach (Light light in parent.GetComponentsInChildren<Light>(true))
         {
@@ -326,10 +347,104 @@ public sealed class InteriorMode : MonoBehaviour
             lightData.renderingLayers = InteriorLightLayer;
             lightData.customShadowLayers = false;
             if (light.shadows != LightShadows.None)
-                lightData.softShadowQuality = SoftShadowQuality.High;
+            {
+                // Override outdoor city-scale pipeline shadow biases so close-range interior shadows do not peter-pan away.
+                lightData.usePipelineSettings = false;
+                lightData.additionalLightsShadowResolutionTier = UniversalAdditionalLightData.AdditionalLightsShadowResolutionTierHigh;
+                lightData.softShadowQuality = GraphicsConfig.SoftShadows ? SoftShadowQuality.Medium : SoftShadowQuality.Low;
+                if (!GraphicsConfig.SoftShadows) light.shadows = LightShadows.Hard;
+            }
         }
 
-        CreateRoomReflectionProbe(parent);
+        roomReflectionProbe = CreateRoomReflectionProbe(parent, viewConfig.HasWindow);
+        pendingProbeRefresh = roomReflectionProbe != null;
+    }
+
+    private void ApplyInteriorRenderer()
+    {
+        RestoreInteriorRenderer();
+        if (cameraRef == null) return;
+        var asset = UniversalRenderPipeline.asset;
+        if (asset == null) return;
+        var list = asset.rendererDataList;
+        if (list == null) return;
+
+        int interiorIndex = -1;
+        for (int i = 0; i < list.Length; i++)
+        {
+            var data = list[i];
+            if (data != null && data.name.IndexOf("Interior", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                interiorIndex = i;
+                break;
+            }
+        }
+        if (interiorIndex < 0) return;
+
+        var camData = cameraRef.GetUniversalAdditionalCameraData();
+        if (camData == null) return;
+        camData.SetRenderer(interiorIndex);
+        interiorRendererCameraData = camData;
+        swappedCameraRenderer = true;
+    }
+
+    private void RestoreInteriorRenderer()
+    {
+        if (swappedCameraRenderer && interiorRendererCameraData != null)
+        {
+            // -1 maps back to the pipeline asset's default outdoor renderer.
+            interiorRendererCameraData.SetRenderer(-1);
+        }
+        swappedCameraRenderer = false;
+        interiorRendererCameraData = null;
+    }
+
+    /// <summary>
+    /// Build a low, warm, directionally oriented L0/L1 Spherical Harmonics probe in linear space
+    /// aligned to the room transform so interior corners stay deep while window-facing curves pick up subtle sky fill.
+    /// </summary>
+    private static MaterialPropertyBlock BuildInteriorAmbientBlock(Transform room, bool windowed)
+    {
+        Vector3 up = room.up;
+        Vector3 fwd = room.forward;
+
+        // Accumulate non-negative linear hemisphere contributions: E(N) = constTerm + dot(dirTerm, N).
+        Color constTerm = windowed ? new Color(0.024f, 0.020f, 0.016f) : new Color(0.024f, 0.019f, 0.014f);
+        Vector3 dirR = Vector3.zero, dirG = Vector3.zero, dirB = Vector3.zero;
+
+        void AddHemisphere(Vector3 dir, Color linearColor)
+        {
+            constTerm.r += linearColor.r * 0.5f;
+            constTerm.g += linearColor.g * 0.5f;
+            constTerm.b += linearColor.b * 0.5f;
+            dirR += dir * (linearColor.r * 0.5f);
+            dirG += dir * (linearColor.g * 0.5f);
+            dirB += dir * (linearColor.b * 0.5f);
+        }
+
+        // Warm downward bounce from cream plaster ceiling & chandelier glow, and deep warm bounce from burgundy carpet.
+        AddHemisphere(up, windowed ? new Color(0.048f, 0.038f, 0.028f) : new Color(0.064f, 0.048f, 0.032f));
+        AddHemisphere(-up, windowed ? new Color(0.026f, 0.011f, 0.008f) : new Color(0.028f, 0.012f, 0.009f));
+        // Subtle cool daylight bounce from the +Z window wall (or warm bounce when windowless) plus soft rear-wall fill.
+        AddHemisphere(fwd, windowed ? new Color(0.054f, 0.068f, 0.090f) : new Color(0.036f, 0.028f, 0.020f));
+        AddHemisphere(-fwd, windowed ? new Color(0.024f, 0.019f, 0.015f) : new Color(0.026f, 0.020f, 0.015f));
+
+        var sh = new SphericalHarmonicsL2();
+        sh[0, 0] = constTerm.r; sh[0, 3] = dirR.x; sh[0, 1] = dirR.y; sh[0, 2] = dirR.z;
+        sh[1, 0] = constTerm.g; sh[1, 3] = dirG.x; sh[1, 1] = dirG.y; sh[1, 2] = dirG.z;
+        sh[2, 0] = constTerm.b; sh[2, 3] = dirB.x; sh[2, 1] = dirB.y; sh[2, 2] = dirB.z;
+
+        var coeffs = new SHCoefficients(sh);
+        var block = new MaterialPropertyBlock();
+        block.SetVector(ShArId, coeffs.SHAr);
+        block.SetVector(ShAgId, coeffs.SHAg);
+        block.SetVector(ShAbId, coeffs.SHAb);
+        block.SetVector(ShBrId, coeffs.SHBr);
+        block.SetVector(ShBgId, coeffs.SHBg);
+        block.SetVector(ShBbId, coeffs.SHBb);
+        block.SetVector(ShCId, coeffs.SHC);
+        block.SetVector(ProbesOcclusionId, coeffs.ProbesOcclusion);
+        return block;
     }
 
     private void IsolateOutdoorSun()
@@ -369,7 +484,7 @@ public sealed class InteriorMode : MonoBehaviour
         isolatedSunData = null;
     }
 
-    private static void CreateRoomReflectionProbe(Transform parent)
+    private static ReflectionProbe CreateRoomReflectionProbe(Transform parent, bool windowed)
     {
         var go = new GameObject("InteriorReflectionProbe");
         go.transform.SetParent(parent, false);
@@ -378,12 +493,14 @@ public sealed class InteriorMode : MonoBehaviour
         probe.mode = ReflectionProbeMode.Realtime;
         probe.refreshMode = ReflectionProbeRefreshMode.ViaScripting;
         probe.timeSlicingMode = ReflectionProbeTimeSlicingMode.NoTimeSlicing;
-        probe.clearFlags = ReflectionProbeClearFlags.Skybox;
+        probe.clearFlags = windowed ? ReflectionProbeClearFlags.Skybox : ReflectionProbeClearFlags.SolidColor;
+        probe.backgroundColor = new Color(0.06f, 0.04f, 0.03f, 1f);
         probe.boxProjection = true;
-        probe.size = new Vector3(8.0f, 3.8f, 6.6f);
-        probe.resolution = 128;
+        probe.size = new Vector3(7.6f, 3.4f, 6.2f);
+        probe.resolution = 256;
         probe.importance = 10;
         probe.RenderProbe();
+        return probe;
     }
 
     public static Light CreateRoomPointLight(
@@ -405,7 +522,8 @@ public sealed class InteriorMode : MonoBehaviour
     public static Light CreateRoomSpotLight(
         Transform parent, string name, Vector3 localPos, Quaternion localRot, Color color,
         float intensity, float range, float spotAngle, float innerSpotAngle,
-        bool castShadows = false, float shadowStrength = 0.6f)
+        bool castShadows = false, float shadowStrength = 0.85f,
+        float shadowBias = 0.32f, float shadowNormalBias = 0.32f, float shadowNearPlane = 0.15f)
     {
         var go = new GameObject(name);
         go.transform.SetParent(parent, false);
@@ -420,9 +538,9 @@ public sealed class InteriorMode : MonoBehaviour
         light.innerSpotAngle = innerSpotAngle;
         light.shadows = castShadows ? LightShadows.Soft : LightShadows.None;
         light.shadowStrength = shadowStrength;
-        light.shadowBias = 0.025f;
-        light.shadowNormalBias = 0.20f;
-        light.shadowNearPlane = 0.15f;
+        light.shadowBias = shadowBias;
+        light.shadowNormalBias = shadowNormalBias;
+        light.shadowNearPlane = shadowNearPlane;
         light.renderMode = LightRenderMode.ForcePixel;
         return light;
     }
@@ -441,6 +559,11 @@ public sealed class InteriorMode : MonoBehaviour
         {
             SetHovered(null);
             return;
+        }
+        if (pendingProbeRefresh)
+        {
+            pendingProbeRefresh = false;
+            if (roomReflectionProbe != null) roomReflectionProbe.RenderProbe();
         }
 
         if (Application.isFocused && InputUtil.KeyWasPressedThisFrame(Key.Escape))
@@ -793,7 +916,10 @@ public sealed class InteriorMode : MonoBehaviour
 
     private void CleanupRoomAndFilter()
     {
+        RestoreInteriorRenderer();
         RestoreOutdoorSun();
+        roomReflectionProbe = null;
+        pendingProbeRefresh = false;
         SetHovered(null);
         hotspots.Clear();
         if (activeBuilder != null)

@@ -136,6 +136,7 @@
   },
   "mayorOffice": {
     "chairTooltip": "เข้ารับตำแหน่งและเริ่มเกม",
-    "mayorTitle": "นายกเทศมนตรี"
+    "mayorTitle": "นายกเทศมนตรี",
+    "scenarioBriefingTitle": "คำอธิบายสถานการณ์"
   }
 }

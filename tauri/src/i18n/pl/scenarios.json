@@ -136,6 +136,7 @@
   },
   "mayorOffice": {
     "chairTooltip": "Obejmij urząd i rozpocznij",
-    "mayorTitle": "Burmistrz"
+    "mayorTitle": "Burmistrz",
+    "scenarioBriefingTitle": "Opis scenariusza"
   }
 }

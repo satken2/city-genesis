@@ -3,7 +3,22 @@ guid: 717911147b00d3d47984038b4e486488
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_CARPET_BURGUNDY
+    second: {fileID: 2100000, guid: bffd3224df77c0ccbc67fdf300d58bb4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_LEATHER_DARK
+    second: {fileID: 2100000, guid: 4d52875b38c4aca6b67c97c59a8935d4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_PAPER_IVORY
+    second: {fileID: 2100000, guid: 0b67bd8c876f1da0d317d37c414de32b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

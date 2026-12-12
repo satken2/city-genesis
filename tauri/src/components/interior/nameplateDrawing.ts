@@ -11,8 +11,9 @@ const CITY_PLAQUE_HEIGHT = 248;
 const MAYOR_PLATE_WIDTH = 768;
 const MAYOR_PLATE_HEIGHT = 200;
 
-const WHITEBOARD_WIDTH = 1280;
-const WHITEBOARD_HEIGHT = 960;
+// Matches the 3D whiteboard inner surface ratio (1.288 * 1.10) / (0.968 * 1.046) ≈ 1.40.
+const WHITEBOARD_WIDTH = 1400;
+const WHITEBOARD_HEIGHT = 1000;
 
 const PLAQUE_FONT_FAMILY = '"Yu Mincho", "Hiragino Mincho ProN", Georgia, "Noto Serif", serif';
 const NAME_FONT_FAMILY = '"Segoe UI", "Yu Gothic UI", "Hiragino Sans", "Noto Sans", sans-serif';
@@ -256,6 +257,7 @@ function drawMagnet(ctx: CanvasRenderingContext2D, cx: number, cy: number, radiu
 }
 
 export type WhiteboardBriefingOptions = {
+  headerTitle: string;
   title: string;
   description: string;
   objectiveLabel: string;
@@ -265,9 +267,11 @@ export type WhiteboardBriefingOptions = {
 };
 
 /**
- * Render the scenario briefing onto the 3D standing whiteboard (1280x960, 4:3).
- * Displays the title, an optional magnet-pinned scenario thumbnail, the scenario description,
- * and a highlighted objective card, auto-sizing body text so long localizations never clip.
+ * Render the scenario briefing onto the 3D standing whiteboard (1400x1000, 7:5 matching the 3D board surface).
+ * Top full-width header ("Scenario Description" + scenario title), followed by two columns:
+ * - Start column: natural-aspect-ratio pinned thumbnail photo and scenario description.
+ * - End column: pinned objective note card.
+ * Auto-sizes body text independently per column so long localizations never clip.
  */
 export function renderWhiteboardPngBase64(options: WhiteboardBriefingOptions): string {
   if (typeof document === "undefined") return "";
@@ -291,48 +295,87 @@ export function renderWhiteboardPngBase64(options: WhiteboardBriefingOptions): s
   ctx.lineWidth = 10;
   ctx.strokeRect(5, 5, WHITEBOARD_WIDTH - 10, WHITEBOARD_HEIGHT - 10);
 
-  const padX = 58;
+  const padX = 52;
+  const padTop = 36;
+  const padBottom = 42;
   const contentW = WHITEBOARD_WIDTH - padX * 2;
-  const startX = isRtl ? WHITEBOARD_WIDTH - padX : padX;
-  const align: CanvasTextAlign = isRtl ? "right" : "left";
+  const startAlign: CanvasTextAlign = isRtl ? "right" : "left";
+  const endAlign: CanvasTextAlign = isRtl ? "left" : "right";
+  const headerStartX = isRtl ? WHITEBOARD_WIDTH - padX : padX;
+  const headerEndX = isRtl ? padX : WHITEBOARD_WIDTH - padX;
 
   ctx.direction = direction;
-  ctx.textAlign = align;
+  ctx.textBaseline = "middle";
+
+  // --- Full-width top header ("Scenario Description" on start side + scenario title on end side) ---
+  const headerText = options.headerTitle.trim() || "Scenario Description";
+  const titleText = options.title.trim();
+  const headerMidY = padTop + 30;
+
+  let headerSize = 44;
+  ctx.font = `700 ${headerSize}px ${NAME_FONT_FAMILY}`;
+  let headerW = ctx.measureText(headerText).width;
+  const maxHeaderW = titleText ? contentW * 0.44 : contentW;
+  while (headerSize > 28 && headerW > maxHeaderW) {
+    headerSize -= 2;
+    ctx.font = `700 ${headerSize}px ${NAME_FONT_FAMILY}`;
+    headerW = ctx.measureText(headerText).width;
+  }
+
+  ctx.textAlign = startAlign;
+  ctx.fillStyle = "#162538";
+  ctx.fillText(headerText, headerStartX, headerMidY, maxHeaderW);
+
+  if (titleText) {
+    const titleMaxW = Math.max(180, contentW - headerW - 36);
+    let titleSize = 36;
+    ctx.font = `700 ${titleSize}px ${NAME_FONT_FAMILY}`;
+    while (titleSize > 22 && ctx.measureText(titleText).width > titleMaxW) {
+      titleSize -= 2;
+      ctx.font = `700 ${titleSize}px ${NAME_FONT_FAMILY}`;
+    }
+    ctx.textAlign = endAlign;
+    ctx.fillStyle = "#2b5d8f";
+    ctx.fillText(titleText, headerEndX, headerMidY + 2, titleMaxW);
+  }
+
+  // Marker underline bar separating header and 2-column body.
+  const ruleY = padTop + 68;
+  ctx.fillStyle = "#2b5d8f";
+  ctx.fillRect(padX, ruleY, contentW, 5);
+
+  // --- Two-column geometry (Start column: thumbnail + description / End column: objectives) ---
+  const bodyTop = ruleY + 26;
+  const bodyBottom = WHITEBOARD_HEIGHT - padBottom;
+  const colGap = 44;
+  const descColW = Math.round((contentW - colGap) * 0.555);
+  const objColW = contentW - colGap - descColW;
+
+  const descColLeft = isRtl ? WHITEBOARD_WIDTH - padX - descColW : padX;
+  const objColLeft = isRtl ? padX : padX + descColW + colGap;
+  const dividerX = isRtl ? objColLeft + objColW + colGap * 0.5 : descColLeft + descColW + colGap * 0.5;
+
+  // Subtle vertical separator between the two columns.
+  ctx.fillStyle = "rgba(43, 93, 143, 0.16)";
+  ctx.fillRect(Math.round(dividerX - 1), bodyTop + 4, 2, bodyBottom - bodyTop - 8);
+
+  ctx.textAlign = startAlign;
   ctx.textBaseline = "top";
 
-  // --- Title header ---
-  let y = 44;
-  let titleSize = 50;
-  let titleLines: string[] = [];
-  const titleText = options.title.trim() || "Scenario";
-  while (titleSize >= 32) {
-    ctx.font = `700 ${titleSize}px ${NAME_FONT_FAMILY}`;
-    titleLines = wrapTextLines(ctx, titleText, contentW);
-    if (titleLines.length <= 2) break;
-    titleSize -= 3;
-  }
-  const titleLineH = Math.round(titleSize * 1.24);
-  ctx.fillStyle = "#162538";
-  for (const line of titleLines.slice(0, 2)) {
-    ctx.fillText(line, startX, y, contentW);
-    y += titleLineH;
-  }
-
-  // Marker underline bar.
-  y += 6;
-  ctx.fillStyle = "#2b5d8f";
-  ctx.fillRect(padX, y, contentW, 5);
-  y += 24;
-
-  // --- Optional pinned scenario thumbnail photo ---
+  // --- Start column: natural-aspect-ratio pinned thumbnail photo + scenario description ---
+  let leftY = bodyTop;
   const thumb = options.thumbnail;
   if (thumb && thumb.naturalWidth > 0 && thumb.naturalHeight > 0) {
-    const photoH = 232;
-    const framePad = 8;
-    const boxX = padX;
-    const boxY = y;
-    const boxW = contentW;
-    const boxH = photoH + framePad * 2;
+    const framePad = 10;
+    const maxInnerW = descColW - framePad * 2;
+    const maxInnerH = 385;
+    const scale = Math.min(maxInnerW / thumb.naturalWidth, maxInnerH / thumb.naturalHeight);
+    const innerW = Math.max(1, Math.round(thumb.naturalWidth * scale));
+    const innerH = Math.max(1, Math.round(thumb.naturalHeight * scale));
+    const boxW = innerW + framePad * 2;
+    const boxH = innerH + framePad * 2;
+    const boxX = descColLeft + Math.round((descColW - boxW) * 0.5);
+    const boxY = leftY;
 
     ctx.save();
     ctx.fillStyle = "rgba(18, 30, 46, 0.14)";
@@ -342,107 +385,93 @@ export function renderWhiteboardPngBase64(options: WhiteboardBriefingOptions): s
     ctx.strokeStyle = "#cbd5e1";
     ctx.lineWidth = 2;
     ctx.strokeRect(boxX, boxY, boxW, boxH);
-
-    // Top-aligned cover crop matching ScenarioThumbnail (`object-fit: cover; object-position: top`).
-    const innerX = boxX + framePad;
-    const innerY = boxY + framePad;
-    const innerW = boxW - framePad * 2;
-    const innerH = photoH;
-    const srcAspect = thumb.naturalWidth / thumb.naturalHeight;
-    const dstAspect = innerW / innerH;
-    let sx = 0;
-    let sy = 0;
-    let sw = thumb.naturalWidth;
-    let sh = thumb.naturalHeight;
-    if (srcAspect > dstAspect) {
-      sw = thumb.naturalHeight * dstAspect;
-      sx = (thumb.naturalWidth - sw) * 0.5;
-    } else {
-      sh = thumb.naturalWidth / dstAspect;
-      sy = 0;
-    }
-    ctx.drawImage(thumb, sx, sy, sw, sh, innerX, innerY, innerW, innerH);
+    ctx.drawImage(thumb, 0, 0, thumb.naturalWidth, thumb.naturalHeight, boxX + framePad, boxY + framePad, innerW, innerH);
     ctx.restore();
 
-    drawMagnet(ctx, boxX + 24, boxY + 14, 12, "#c63d3a");
-    drawMagnet(ctx, boxX + boxW - 24, boxY + 14, 12, "#2b5d8f");
+    drawMagnet(ctx, boxX + 22, boxY + 14, 11, "#c63d3a");
+    drawMagnet(ctx, boxX + boxW - 22, boxY + 14, 11, "#2b5d8f");
 
-    y += boxH + 26;
+    leftY += boxH + 26;
   }
 
-  // --- Description + Objective note card (auto-fitted to remaining board height) ---
-  const bottomLimit = WHITEBOARD_HEIGHT - 42;
-  const availH = Math.max(160, bottomLimit - y);
-  const cardPadX = 28;
-  const cardPadY = 20;
-  const cardInnerW = contentW - cardPadX * 2;
-
-  let bodySize = 34;
+  const descAvailH = Math.max(140, bodyBottom - leftY);
+  const descTextX = isRtl ? descColLeft + descColW : descColLeft;
+  let descSize = 32;
+  let descLineH = 46;
   let descLines: string[] = [];
-  let objLines: string[] = [];
-  let lineH = 48;
-  let headingSize = 30;
-  let headingH = 38;
-  let gapBeforeCard = 24;
-
-  while (bodySize >= 18) {
-    lineH = Math.round(bodySize * 1.44);
-    headingSize = Math.max(18, Math.round(bodySize * 0.92));
-    headingH = Math.round(headingSize * 1.32);
-    gapBeforeCard = Math.max(14, Math.round(bodySize * 0.72));
-
-    ctx.font = `400 ${bodySize}px ${NAME_FONT_FAMILY}`;
-    descLines = wrapTextLines(ctx, options.description, contentW);
-    objLines = wrapTextLines(ctx, options.objective, cardInnerW);
-
-    const descH = descLines.length * lineH;
-    const cardH = cardPadY * 2 + headingH + 8 + objLines.length * lineH;
-    if (descH + gapBeforeCard + cardH <= availH) break;
-    bodySize -= 2;
+  while (descSize >= 18) {
+    descLineH = Math.round(descSize * 1.46);
+    ctx.font = `400 ${descSize}px ${NAME_FONT_FAMILY}`;
+    descLines = wrapTextLines(ctx, options.description, descColW);
+    if (descLines.length * descLineH <= descAvailH) break;
+    descSize -= 2;
   }
 
-  // Draw description text.
-  ctx.font = `400 ${bodySize}px ${NAME_FONT_FAMILY}`;
+  ctx.font = `400 ${descSize}px ${NAME_FONT_FAMILY}`;
   ctx.fillStyle = "#223042";
   for (const line of descLines) {
-    if (y + lineH > bottomLimit) break;
-    if (line) ctx.fillText(line, startX, y, contentW);
-    y += lineH;
+    if (leftY + descLineH > bodyBottom) break;
+    if (line) ctx.fillText(line, descTextX, leftY, descColW);
+    leftY += descLineH;
   }
 
-  // Draw pinned objective card.
-  y += gapBeforeCard;
-  const cardH = Math.min(bottomLimit - y, cardPadY * 2 + headingH + 8 + objLines.length * lineH);
-  if (cardH > headingH + cardPadY) {
-    ctx.save();
-    ctx.fillStyle = "rgba(18, 30, 46, 0.08)";
-    ctx.fillRect(padX + 3, y + 4, contentW, cardH);
-    ctx.fillStyle = "#e8f0f8";
-    ctx.fillRect(padX, y, contentW, cardH);
-    ctx.strokeStyle = "#b8cbe0";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(padX, y, contentW, cardH);
-    // Accent bar along the reading-start edge of the card.
-    ctx.fillStyle = "#2b5d8f";
-    ctx.fillRect(isRtl ? padX + contentW - 8 : padX, y, 8, cardH);
-    ctx.restore();
+  // --- End column: pinned objective note card ---
+  const cardPadX = 28;
+  const cardPadTop = 30;
+  const cardPadBottom = 26;
+  const cardInnerW = objColW - cardPadX * 2;
+  const cardMaxH = bodyBottom - bodyTop;
 
-    drawMagnet(ctx, WHITEBOARD_WIDTH * 0.5, y + 6, 10, "#2b5d8f");
+  let objSize = 32;
+  let objLineH = 46;
+  let objHeadingSize = 32;
+  let objHeadingH = 42;
+  let objLines: string[] = [];
+  while (objSize >= 18) {
+    objLineH = Math.round(objSize * 1.46);
+    objHeadingSize = Math.max(20, Math.round(objSize * 1.02));
+    objHeadingH = Math.round(objHeadingSize * 1.32);
+    ctx.font = `500 ${objSize}px ${NAME_FONT_FAMILY}`;
+    objLines = wrapTextLines(ctx, options.objective, cardInnerW);
+    const neededH = cardPadTop + objHeadingH + 18 + objLines.length * objLineH + cardPadBottom;
+    if (neededH <= cardMaxH) break;
+    objSize -= 2;
+  }
 
-    const cardTextX = isRtl ? padX + contentW - cardPadX : padX + cardPadX;
-    let cy = y + cardPadY;
-    ctx.font = `700 ${headingSize}px ${NAME_FONT_FAMILY}`;
-    ctx.fillStyle = "#1d4b7a";
-    ctx.fillText(options.objectiveLabel, cardTextX, cy, cardInnerW);
-    cy += headingH + 8;
+  const cardH = cardMaxH;
+  ctx.save();
+  ctx.fillStyle = "rgba(18, 30, 46, 0.08)";
+  ctx.fillRect(objColLeft + 4, bodyTop + 5, objColW, cardH);
+  ctx.fillStyle = "#e8f0f8";
+  ctx.fillRect(objColLeft, bodyTop, objColW, cardH);
+  ctx.strokeStyle = "#b8cbe0";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(objColLeft, bodyTop, objColW, cardH);
+  // Accent bar along the reading-start edge of the objective card.
+  ctx.fillStyle = "#2b5d8f";
+  ctx.fillRect(isRtl ? objColLeft + objColW - 8 : objColLeft, bodyTop, 8, cardH);
+  ctx.restore();
 
-    ctx.font = `500 ${bodySize}px ${NAME_FONT_FAMILY}`;
-    ctx.fillStyle = "#172536";
-    for (const line of objLines) {
-      if (cy + lineH > y + cardH - 8) break;
-      if (line) ctx.fillText(line, cardTextX, cy, cardInnerW);
-      cy += lineH;
-    }
+  drawMagnet(ctx, objColLeft + objColW * 0.5, bodyTop + 6, 11, "#2b5d8f");
+
+  const cardTextX = isRtl ? objColLeft + objColW - cardPadX : objColLeft + cardPadX;
+  let cy = bodyTop + cardPadTop;
+  ctx.font = `700 ${objHeadingSize}px ${NAME_FONT_FAMILY}`;
+  ctx.fillStyle = "#1d4b7a";
+  ctx.fillText(options.objectiveLabel, cardTextX, cy, cardInnerW);
+  cy += objHeadingH + 6;
+
+  // Subtle divider line below objective heading.
+  ctx.fillStyle = "rgba(43, 93, 143, 0.28)";
+  ctx.fillRect(objColLeft + cardPadX, cy, cardInnerW, 2);
+  cy += 14;
+
+  ctx.font = `500 ${objSize}px ${NAME_FONT_FAMILY}`;
+  ctx.fillStyle = "#172536";
+  for (const line of objLines) {
+    if (cy + objLineH > bodyTop + cardH - 12) break;
+    if (line) ctx.fillText(line, cardTextX, cy, cardInnerW);
+    cy += objLineH;
   }
 
   return canvasToBase64(canvas, 0.86);

@@ -136,6 +136,7 @@
   },
   "mayorOffice": {
     "chairTooltip": "Tiltræd og start",
-    "mayorTitle": "Borgmester"
+    "mayorTitle": "Borgmester",
+    "scenarioBriefingTitle": "Scenariebeskrivelse"
   }
 }

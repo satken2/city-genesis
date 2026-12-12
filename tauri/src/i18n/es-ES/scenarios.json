@@ -136,6 +136,7 @@
   },
   "mayorOffice": {
     "chairTooltip": "Tomar posesión y empezar",
-    "mayorTitle": "Alcalde"
+    "mayorTitle": "Alcalde",
+    "scenarioBriefingTitle": "Descripción del escenario"
   }
 }

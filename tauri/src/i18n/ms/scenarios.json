@@ -136,6 +136,7 @@
   },
   "mayorOffice": {
     "chairTooltip": "Mula bertugas",
-    "mayorTitle": "Datuk Bandar"
+    "mayorTitle": "Datuk Bandar",
+    "scenarioBriefingTitle": "Penerangan Senario"
   }
 }

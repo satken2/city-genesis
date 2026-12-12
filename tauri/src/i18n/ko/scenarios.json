@@ -136,6 +136,7 @@
   },
   "mayorOffice": {
     "chairTooltip": "취임하고 시작",
-    "mayorTitle": "시장"
+    "mayorTitle": "시장",
+    "scenarioBriefingTitle": "시나리오 설명"
   }
 }

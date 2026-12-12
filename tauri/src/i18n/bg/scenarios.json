@@ -136,6 +136,7 @@
   },
   "mayorOffice": {
     "chairTooltip": "Встъпете в длъжност и започнете",
-    "mayorTitle": "Кмет"
+    "mayorTitle": "Кмет",
+    "scenarioBriefingTitle": "Описание на сценария"
   }
 }

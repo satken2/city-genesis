@@ -136,6 +136,7 @@
   },
   "mayorOffice": {
     "chairTooltip": "تولّي المنصب والبدء",
-    "mayorTitle": "العمدة"
+    "mayorTitle": "العمدة",
+    "scenarioBriefingTitle": "وصف السيناريو"
   }
 }

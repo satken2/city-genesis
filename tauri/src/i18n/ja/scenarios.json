@@ -136,6 +136,7 @@
   },
   "mayorOffice": {
     "chairTooltip": "就任して開始",
-    "mayorTitle": "市長"
+    "mayorTitle": "市長",
+    "scenarioBriefingTitle": "シナリオ説明"
   }
 }

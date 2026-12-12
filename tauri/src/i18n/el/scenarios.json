@@ -136,6 +136,7 @@
   },
   "mayorOffice": {
     "chairTooltip": "Ανάληψη καθηκόντων & έναρξη",
-    "mayorTitle": "Δήμαρχος"
+    "mayorTitle": "Δήμαρχος",
+    "scenarioBriefingTitle": "Περιγραφή σεναρίου"
   }
 }

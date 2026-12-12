@@ -5,8 +5,9 @@ using UnityEngine;
 /// <summary>
 /// Interior room builder for the mayor's office scenario introduction (`kind = "mayor_office"`).
 /// Uses the windowed shell when placed on top of a city hall, or the windowless blind shell on the isolated stage.
-/// Wires the city flag/emblem via CityInsignia shared materials, the wall-mounted city name plaque below the flag,
-/// the desk mayor nameplate ("Mayor <Steam name>"), and the standing scenario briefing whiteboard via Canvas2D PNGs.
+/// Places the framed city emblem above the wall-mounted city name plaque on the right wall, stands the ceremonial
+/// city flag on a floor pole between the desk and the right wall, wires the desk mayor nameplate ("Mayor <Steam name>"),
+/// and displays the standing scenario briefing whiteboard via Canvas2D PNGs.
 /// </summary>
 public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
 {
@@ -18,11 +19,14 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
 
     private static readonly Vector3 MayorNameplateLocalPos = new Vector3(0.58f, 0.76f, 0.16f);
     private static readonly Vector3 MayorNameplateLocalEuler = new Vector3(0f, 14f, 0f);
-    private static readonly Vector3 CityNamePlaqueLocalPos = new Vector3(3.79f, 1.40f, 2.12f);
-    private static readonly Vector3 CityFlagLocalPos = new Vector3(3.79f, 2.24f, 1.84f);
-    private static readonly Vector3 WhiteboardLocalPos = new Vector3(-1.30f, 0f, 0.14f);
-    private static readonly Vector3 WhiteboardLocalEuler = new Vector3(0f, -22f, 0f);
-    private static readonly Vector3 ChairLocalPos = new Vector3(0.55f, 0f, 1.32f);
+    private static readonly Vector3 CityNamePlaqueLocalPos = new Vector3(3.79f, 1.42f, 1.70f);
+    private static readonly Vector3 CityEmblemLocalPos = new Vector3(3.79f, 2.28f, 1.70f);
+    private static readonly Vector3 CityFlagLocalPos = new Vector3(2.40f, 0f, 1.56f);
+    private static readonly Vector3 CityFlagLocalEuler = new Vector3(0f, 8f, 0f);
+    private static readonly Vector3 WhiteboardLocalPos = new Vector3(-1.47f, 0f, 0.38f);
+    private static readonly Vector3 WhiteboardLocalEuler = new Vector3(0f, -10f, 0f);
+    private static readonly Vector3 WhiteboardLocalScale = new Vector3(1.10f, 1.046f, 1.0f);
+    private static readonly Vector3 ChairLocalPos = new Vector3(0.55f, 0f, 1.36f);
     private static readonly Vector3 ChairLocalEuler = new Vector3(0f, 8f, 0f);
 
     private Material cityPlaqueMaterial;
@@ -58,6 +62,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         GameObject whiteboardGo = InstantiatePart("whiteboard", root, WhiteboardLocalPos, Quaternion.Euler(WhiteboardLocalEuler));
         if (whiteboardGo != null)
         {
+            whiteboardGo.transform.localScale = WhiteboardLocalScale;
             BindSlotMaterial(whiteboardGo, WhiteboardSlotMaterial, ref whiteboardMaterial);
             ApplyPngToMaterial(
                 whiteboardMaterial,
@@ -78,7 +83,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
                 request.GetPayloadString("mayor_nameplate_png_base64"));
         }
 
-        // Wall-mounted city name plaque hung directly below the city flag (clickable to rename city).
+        // Wall-mounted city name plaque hung directly below the framed city emblem (clickable to rename city).
         GameObject cityPlaqueGo = InstantiatePart("city_name_plaque", root, CityNamePlaqueLocalPos, Quaternion.identity);
         if (cityPlaqueGo != null)
         {
@@ -94,7 +99,18 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
             hotspots.Add(spot);
         }
 
-        GameObject flagGo = InstantiatePart("city_flag", root, CityFlagLocalPos, Quaternion.identity);
+        // Wall-mounted framed city emblem above the city name plaque (opens insignia editor).
+        GameObject emblemGo = InstantiatePart("city_emblem", root, CityEmblemLocalPos, Quaternion.identity);
+        if (emblemGo != null)
+        {
+            BindCityInsigniaMaterials(emblemGo);
+            var spot = emblemGo.AddComponent<InteriorHotspot>();
+            spot.Configure("city_flag", request.GetLabel("city_flag", "City Emblem & Flag"), true);
+            hotspots.Add(spot);
+        }
+
+        // Ceremonial standing city flag on a floor flagpole between the desk and the right wall.
+        GameObject flagGo = InstantiatePart("city_flag", root, CityFlagLocalPos, Quaternion.Euler(CityFlagLocalEuler));
         if (flagGo != null)
         {
             BindCityInsigniaMaterials(flagGo);
@@ -113,8 +129,8 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
 
         viewConfig = new InteriorViewConfig
         {
-            EyeLocal = new Vector3(-0.15f, 1.56f, -2.80f),
-            LookAtLocal = new Vector3(0.34f, 1.32f, 1.20f),
+            EyeLocal = new Vector3(-0.50f, 1.54f, -2.32f),
+            LookAtLocal = new Vector3(0.06f, 1.28f, 1.20f),
             MaxYawDelta = 42f,
             MinPitch = -18f,
             MaxPitch = 28f,
@@ -160,59 +176,79 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
 
     /// <summary>
     /// Fixture-matched 4-light interior rig (stays within URP's 4-light per-object budget on all platforms):
-    /// shadow-casting ceiling pendant key, warm banker's desk lamp pool, cool window sky spill (or warm fill when windowless),
-    /// and a soft bounce light lifting the ceiling coffers, whiteboard, nameplate, and right-wall flag/plaque.
+    /// shadow-casting ceiling pendant key, shadow-casting angled window daylight key (or warm blind fill when windowless),
+    /// warm banker's desk lamp pool, and a restrained bounce fill so shadows and recessed corners keep rich contrast.
     /// </summary>
     private static void BuildRoomLights(Transform root, bool windowed)
     {
-        // 1. Overhead pendant lamp (below opal globe at 0.45, 2.68, 0.45): warm key casting soft downward shadows.
+        // 1. Overhead chandelier key (below brass finial at Y=2.61): tight frustum for crisp room-scale soft shadows.
         InteriorMode.CreateRoomSpotLight(
             root, "PendantKeyLight",
             new Vector3(0.45f, 2.58f, 0.45f),
             Quaternion.Euler(90f, 0f, 0f),
-            new Color(1.00f, 0.89f, 0.72f),
-            intensity: 8.0f,
-            range: 13f,
-            spotAngle: 160f,
-            innerSpotAngle: 65f,
+            new Color(1.00f, 0.87f, 0.68f),
+            intensity: 9.2f,
+            range: 7.2f,
+            spotAngle: 124f,
+            innerSpotAngle: 54f,
             castShadows: GraphicsConfig.SunShadows,
-            shadowStrength: 0.60f);
+            shadowStrength: 0.82f,
+            shadowBias: 0.32f,
+            shadowNormalBias: 0.32f,
+            shadowNearPlane: 0.15f);
 
-        // 2. Banker's desk lamp (under green glass shade at 1.29, 1.085, 0.71): intimate warm amber pool on the desk.
+        // 2. Banker's desk lamp (under green glass shade at 1.29, 1.085, 0.70): focused warm amber pool on the desk.
         InteriorMode.CreateRoomPointLight(
             root, "DeskLampLight",
-            new Vector3(1.27f, 1.00f, 0.69f),
-            new Color(1.00f, 0.78f, 0.46f),
-            intensity: 0.26f,
-            range: 3.0f);
+            new Vector3(1.29f, 0.99f, 0.70f),
+            new Color(1.00f, 0.74f, 0.36f),
+            intensity: 0.85f,
+            range: 2.6f);
 
-        // 3. Window daylight sky spill (cool-neutral contrast) or cozy warm fill for windowless offices.
+        // 3. Angled window daylight key casting directional shadows across chair, desk, and right-wall moldings,
+        //    or warm front fill for the closed-blind windowless office.
         if (windowed)
         {
-            InteriorMode.CreateRoomPointLight(
-                root, "WindowDaylightFill",
-                new Vector3(0.0f, 2.15f, 2.75f),
-                new Color(0.76f, 0.87f, 1.00f),
-                intensity: 4.2f,
-                range: 10.5f);
+            Vector3 windowPos = new Vector3(-0.35f, 2.42f, 2.75f);
+            Vector3 windowTarget = new Vector3(0.45f, 0.50f, 0.10f);
+            InteriorMode.CreateRoomSpotLight(
+                root, "WindowDaylightKey",
+                windowPos,
+                Quaternion.LookRotation((windowTarget - windowPos).normalized, Vector3.up),
+                new Color(0.76f, 0.88f, 1.00f),
+                intensity: 7.8f,
+                range: 8.5f,
+                spotAngle: 114f,
+                innerSpotAngle: 46f,
+                castShadows: GraphicsConfig.SunShadows,
+                shadowStrength: 0.76f,
+                shadowBias: 0.32f,
+                shadowNormalBias: 0.32f,
+                shadowNearPlane: 0.20f);
         }
         else
         {
-            InteriorMode.CreateRoomPointLight(
+            Vector3 frontPos = new Vector3(0.0f, 2.45f, 1.85f);
+            Vector3 frontTarget = new Vector3(0.35f, 0.70f, 0.0f);
+            InteriorMode.CreateRoomSpotLight(
                 root, "WindowlessFrontFill",
-                new Vector3(0.0f, 2.25f, 1.90f),
-                new Color(1.00f, 0.90f, 0.75f),
-                intensity: 3.2f,
-                range: 10.5f);
+                frontPos,
+                Quaternion.LookRotation((frontTarget - frontPos).normalized, Vector3.up),
+                new Color(1.00f, 0.88f, 0.70f),
+                intensity: 3.6f,
+                range: 8.0f,
+                spotAngle: 120f,
+                innerSpotAngle: 50f,
+                castShadows: false);
         }
 
-        // 4. Soft interior bounce lifting ceiling coffers, whiteboard, desk nameplate, and right-wall flag/plaque.
+        // 4. Restrained rear-side bounce keeping whiteboard, desk front moldings, and plaques readable without washing out shadows.
         InteriorMode.CreateRoomPointLight(
             root, "InteriorBounceFill",
-            new Vector3(1.55f, 2.15f, -0.55f),
-            new Color(1.00f, 0.94f, 0.86f),
-            intensity: 3.2f,
-            range: 11.5f);
+            new Vector3(0.90f, 2.10f, -1.25f),
+            new Color(1.00f, 0.92f, 0.80f),
+            intensity: 1.75f,
+            range: 8.5f);
     }
 
     private void ApplyEmissiveLampMaterial(GameObject root)

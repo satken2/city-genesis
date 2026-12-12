@@ -136,6 +136,7 @@
   },
   "mayorOffice": {
     "chairTooltip": "Hivatalba lépés és indítás",
-    "mayorTitle": "Polgármester"
+    "mayorTitle": "Polgármester",
+    "scenarioBriefingTitle": "Forgatókönyv leírása"
   }
 }

@@ -136,6 +136,7 @@
   },
   "mayorOffice": {
     "chairTooltip": "Astu virkaan ja aloita",
-    "mayorTitle": "Pormestari"
+    "mayorTitle": "Pormestari",
+    "scenarioBriefingTitle": "Skenaarion kuvaus"
   }
 }

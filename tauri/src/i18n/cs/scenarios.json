@@ -136,6 +136,7 @@
   },
   "mayorOffice": {
     "chairTooltip": "Ujmout se úřadu a začít",
-    "mayorTitle": "Starosta"
+    "mayorTitle": "Starosta",
+    "scenarioBriefingTitle": "Popis scénáře"
   }
 }

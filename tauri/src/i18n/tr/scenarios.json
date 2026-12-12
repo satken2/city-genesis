@@ -136,6 +136,7 @@
   },
   "mayorOffice": {
     "chairTooltip": "Görevi devral ve başla",
-    "mayorTitle": "Belediye Başkanı"
+    "mayorTitle": "Belediye Başkanı",
+    "scenarioBriefingTitle": "Senaryo Açıklaması"
   }
 }

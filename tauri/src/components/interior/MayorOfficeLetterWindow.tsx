@@ -140,6 +140,7 @@ export function MayorOfficeLetterWindow({ apiBaseUrl, scenario, onClose }: Mayor
           dirRef.current,
         );
         const whiteboardPng = renderWhiteboardPngBase64({
+          headerTitle: tRef.current("mayorOffice.scenarioBriefingTitle"),
           title: scenarioDisplayTitle(scenario, lang),
           description: resolveLocalizedText(scenario.scenario_description, lang) || tRef.current("newGame.detailNoDescription"),
           objectiveLabel: tRef.current("newGame.detailObjectiveLabel"),

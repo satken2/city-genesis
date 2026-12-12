@@ -136,6 +136,7 @@
   },
   "mayorOffice": {
     "chairTooltip": "Tillträd och börja",
-    "mayorTitle": "Borgmästare"
+    "mayorTitle": "Borgmästare",
+    "scenarioBriefingTitle": "Scenariobeskrivning"
   }
 }

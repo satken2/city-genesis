@@ -136,6 +136,7 @@
   },
   "mayorOffice": {
     "chairTooltip": "Assumir o cargo e começar",
-    "mayorTitle": "Prefeito"
+    "mayorTitle": "Prefeito",
+    "scenarioBriefingTitle": "Descrição do cenário"
   }
 }

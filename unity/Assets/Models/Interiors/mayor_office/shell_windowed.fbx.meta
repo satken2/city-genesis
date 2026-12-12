@@ -3,7 +3,52 @@ guid: 07f67a17b0f11c644aced27c88021a6b
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_BRASS_GOLD
+    second: {fileID: 2100000, guid: a1f707c09b6dcb4f7372c5fe48477b33, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_CARPET_BURGUNDY
+    second: {fileID: 2100000, guid: bffd3224df77c0ccbc67fdf300d58bb4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_CARPET_RUG
+    second: {fileID: 2100000, guid: 5424ac7ead25e5187df1da4868770220, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_CURTAIN_VELVET
+    second: {fileID: 2100000, guid: 13f319b6e51135fc89b9bf7c68feb5ac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_GOLD_CORD
+    second: {fileID: 2100000, guid: 1dffa3303f518aaffb9972e37bb1242f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_LAMP_GLOW
+    second: {fileID: 2100000, guid: 8e302a2782a6afac7fd198156441d537, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_PLASTER_CREAM
+    second: {fileID: 2100000, guid: 2d2f6f47c359d36bed3fbc80f10f2c85, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_WOOD_OAK
+    second: {fileID: 2100000, guid: 8dfe889168c1beb2655ff879fcf05e48, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_WOOD_WALNUT
+    second: {fileID: 2100000, guid: bb63cb0e530c6becbc2f710c5ed36ebd, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
