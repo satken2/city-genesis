@@ -2,12 +2,11 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering.Universal;
 
 /// <summary>
 /// Interior room builder for the mayor's office (`kind = "mayor_office"`).
 /// Supports main-menu hub, background loading backdrop, saved-game curtain reveal, and scenario introduction
-/// sharing the same windowed room shell, unified camera framing, and animated velvet curtains.
+/// sharing the same windowed room shell, unified camera framing, and animated wave curtains.
 /// When transitioning from the main menu / loading backdrop into a loaded city, swaps the diorama for the briefing board,
 /// potted plant -> city flag, and right-wall emblem &amp; city plaque in place via material glow fade transitions.
 /// </summary>
@@ -17,21 +16,20 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     private const string CityPlaqueSlotMaterial = "SLOT_CITY_NAMEPLATE";
     private const string MayorNameplateSlotMaterial = "SLOT_MAYOR_NAMEPLATE";
     private const string WhiteboardSlotMaterial = "SLOT_SCENARIO_WHITEBOARD";
-    private const string LampGlowMaterialPrefix = "MAT_LAMP_GLOW";
 
     // Unified camera framing showing bookshelf, diorama or whiteboard, desk books, nameplate, flag/plant, and right wall
     // so main-menu -> loading -> city arrival transitions stay completely seamless with zero camera jump.
-    private static readonly Vector3 UnifiedEyeLocal = new Vector3(-0.36f, 1.54f, -2.52f);
-    private static readonly Vector3 UnifiedLookAtLocal = new Vector3(-0.06f, 1.28f, 1.20f);
-    // Walkable room-local XZ interior bounds (walls at X=±3.8, back Z=-3.1, front window/curtain Z≈2.64..2.88).
-    private static readonly Vector2 MoveBoundsMinXZ = new Vector2(-3.55f, -2.92f);
+    private static readonly Vector3 UnifiedEyeLocal = new Vector3(-0.25f, 1.50f, -2.72f);
+    private static readonly Vector3 UnifiedLookAtLocal = new Vector3(0.035f, 1.25f, 1.20f);
+    // 棚の開口ではなく左右の壁の仕上げ面と窓袖の手前で移動を止める。
+    private static readonly Vector2 MoveBoundsMinXZ = new Vector2(-3.02f, -2.92f);
     private static readonly Vector2 MoveBoundsMaxXZ = new Vector2(3.55f, 2.52f);
 
     private static readonly Vector3 MayorNameplateLocalPos = new Vector3(0.58f, 0.76f, 0.16f);
     private static readonly Vector3 MayorNameplateLocalEuler = new Vector3(0f, 14f, 0f);
     // トップの市長写真とニューゲームの市章は、右壁の同じ位置に掛ける。
-    private static readonly Vector3 WallFrameLocalPos = new Vector3(3.79f, 2.28f, 2.00f);
-    private static readonly Vector3 CityNamePlaqueLocalPos = new Vector3(3.79f, 1.42f, WallFrameLocalPos.z);
+    private static readonly Vector3 WallFrameLocalPos = new Vector3(3.748f, 2.28f, 1.70f);
+    private static readonly Vector3 CityNamePlaqueLocalPos = new Vector3(WallFrameLocalPos.x, 1.42f, WallFrameLocalPos.z);
     private static readonly Vector3 CityFlagLocalPos = new Vector3(2.40f, 0f, 1.56f);
     private static readonly Vector3 CityFlagLocalEuler = new Vector3(0f, 8f, 0f);
     private static readonly Vector3 MenuPlantLocalPos = new Vector3(2.40f, 0f, 1.56f);
@@ -49,13 +47,14 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     private static readonly Vector3 ChairLocalPos = new Vector3(0.55f, 0f, 1.36f);
     private const float ChairHoldDuration = 1f;
     private static readonly Vector3 ChairLocalEuler = new Vector3(0f, 8f, 0f);
-    private static readonly Vector3 CurtainLeftLocalPos = new Vector3(-3.04f, 0f, 2.795f);
-    private static readonly Vector3 CurtainRightLocalPos = new Vector3(3.04f, 0f, 2.795f);
+    private static readonly Vector3 CurtainLeftLocalPos = new Vector3(-3.28f, 0f, 2.81f);
+    private static readonly Vector3 CurtainRightLocalPos = new Vector3(3.28f, 0f, 2.81f);
 
     private static readonly Color ClosedFrontLightColor = new Color(1.00f, 0.88f, 0.70f);
-    private static readonly Color OpenDaylightColor = new Color(0.76f, 0.88f, 1.00f);
+    private static readonly Color OpenDaylightColor = new Color(1.00f, 0.94f, 0.86f);
     private const float ClosedFrontIntensity = 3.9f;
-    private const float ClosedBounceIntensity = 2.55f;
+    private const float ClosedBounceIntensity = 1.45f;
+    private const float OpenBounceIntensity = 0.60f;
 
     private Material cityPlaqueMaterial;
     private Texture2D cityPlaqueTexture;
@@ -68,7 +67,6 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     private Texture2D mayorCaptionTexture;
     private Material whiteboardMaterial;
     private Texture2D whiteboardTexture;
-    private Material lampGlowMaterial;
 
     private bool isWindowlessShell;
     private SkinnedMeshRenderer curtainLeft;
@@ -147,13 +145,12 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         allowDaylight = !useWindowlessShell && !isMenu && !isLoadingBackdrop && !placement.IsIsolated;
         bool curtainStartsClosed = request.GetPayloadBool("curtain_closed", isMenu || isLoadingBackdrop || !useWindowlessShell);
 
-        GameObject shellGo = InstantiatePart(useWindowlessShell ? "shell_windowless" : "shell_windowed", root, Vector3.zero, Quaternion.identity);
-        GameObject furnitureGo = InstantiatePart("furniture", root, Vector3.zero, Quaternion.identity);
+        InstantiatePart(useWindowlessShell ? "shell_windowless" : "shell_windowed", root, Vector3.zero, Quaternion.identity);
+        InstantiatePart("furniture", root, Vector3.zero, Quaternion.identity);
         InstantiatePart("desk_logo", root, DeskLogoLocalPos, Quaternion.identity);
         deskBooksGo = InstantiatePart("desk_books", root, Vector3.zero, Quaternion.identity);
         bookshelfGo = InstantiatePart("bookshelf", root, Vector3.zero, Quaternion.identity);
-        ApplyEmissiveLampMaterial(shellGo);
-        ApplyEmissiveLampMaterial(furnitureGo);
+        InstantiatePart("trophy_shelf", root, Vector3.zero, Quaternion.identity);
 
         if (!useWindowlessShell)
         {
@@ -163,7 +160,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
             curtainRight = rightGo?.GetComponentInChildren<SkinnedMeshRenderer>();
         }
 
-        BuildRoomLights(root, allowDaylight);
+        BuildRoomLights(root);
 
         if (isMenu || isLoadingBackdrop)
         {
@@ -275,8 +272,6 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         allowDaylight = !placement.IsIsolated;
         bool curtainStartsClosed = request.GetPayloadBool("curtain_closed", true);
 
-        ConfigureWindowFrontLight(allowDaylight);
-
         ClearWallDisplay();
         ApplyPngToMaterial(mayorNameplateMaterial, ref mayorNameplateTexture, "MayorDeskNameplateTexture",
             request.GetPayloadString("mayor_nameplate_png_base64"));
@@ -362,7 +357,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         }
     }
 
-    // 閉じた原形に対し、各シェイプは金具の移動と裾の遅れを含む等間隔の姿勢。
+    // 閉じた原形に対し、各シェイプは裾の遅れを含む等間隔の姿勢。
     // スキップや室内の再利用でも、直前の姿勢を残さず指定した開度を再現する。
     private static void SetDrapePose(SkinnedMeshRenderer panel, float opening)
     {
@@ -382,18 +377,20 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         SetDrapePose(curtainLeft, clamped);
         SetDrapePose(curtainRight, clamped);
 
-        // 暗くなりやすい机の正面や壁には、窓から光が入るまで暖色の回り込みを補う。
+        // 窓の左寄りから差す光を主光源にし、机の手前の影を埋めないように正面の補助光を絞る。
         float lightT = allowDaylight ? Mathf.SmoothStep(0f, 1f, clamped) : 0f;
         if (interiorBounceFill != null)
-            interiorBounceFill.intensity = Mathf.Lerp(ClosedBounceIntensity, 1.15f, lightT);
+            interiorBounceFill.intensity = Mathf.Lerp(ClosedBounceIntensity, OpenBounceIntensity, lightT);
         if (windowFrontLight != null)
         {
             // 深いひだの内側に光源が入ると布が白く光るため、中央が開くにつれて窓へ寄せる。
-            Vector3 frontPos = Vector3.Lerp(new Vector3(0f, 2.45f, 1.85f), new Vector3(-0.35f, 2.42f, 2.75f), lightT);
-            Vector3 frontTarget = Vector3.Lerp(new Vector3(0.35f, 0.70f, 0f), new Vector3(0.45f, 0.50f, 0.10f), lightT);
+            Vector3 frontPos = Vector3.Lerp(new Vector3(0f, 2.45f, 1.85f), new Vector3(-1.35f, 2.42f, 2.73f), lightT);
+            Vector3 frontTarget = Vector3.Lerp(new Vector3(0.35f, 0.70f, 0f), new Vector3(0.20f, 0.25f, -0.22f), lightT);
             windowFrontLight.transform.SetLocalPositionAndRotation(frontPos, Quaternion.LookRotation(frontTarget - frontPos));
+            windowFrontLight.spotAngle = Mathf.Lerp(120f, 114f, lightT);
+            windowFrontLight.innerSpotAngle = Mathf.Lerp(50f, 46f, lightT);
             windowFrontLight.color = Color.Lerp(ClosedFrontLightColor, OpenDaylightColor, lightT);
-            windowFrontLight.intensity = Mathf.Lerp(ClosedFrontIntensity, 6.2f, lightT);
+            windowFrontLight.intensity = Mathf.Lerp(ClosedFrontIntensity, 14.5f, lightT);
         }
     }
 
@@ -404,11 +401,6 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         DestroyRuntime(ref mayorNameplateTexture, ref mayorNameplateMaterial);
         DestroyRuntime(ref whiteboardTexture, ref whiteboardMaterial);
         transitionShader = null;
-        if (lampGlowMaterial != null)
-        {
-            UnityEngine.Object.Destroy(lampGlowMaterial);
-            lampGlowMaterial = null;
-        }
         curtainLeft = null;
         curtainRight = null;
         windowFrontLight = null;
@@ -1032,14 +1024,14 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     }
 
     /// <summary>
-    /// 部屋に常設する5灯。展示台の照明は模型の表示期間だけ使うため、展示台側に持たせる。
+    /// 部屋に常設する照明。展示台の照明は模型の表示期間だけ使うため、展示台側に持たせる。
     /// </summary>
-    private void BuildRoomLights(Transform root, bool windowed)
+    private void BuildRoomLights(Transform root)
     {
-        // 1. シャンデリアの下飾りが影を落とさないよう、最下端のすぐ下から机を照らす。
+        // リングの影が机に映らないよう、最下段の下から照らす。
         InteriorMode.CreateRoomSpotLight(
             root, "PendantKeyLight",
-            new Vector3(0.45f, 2.41f, 0.45f),
+            new Vector3(0.55f, 2.31f, 0.95f),
             Quaternion.Euler(90f, 0f, 0f),
             new Color(1.00f, 0.87f, 0.68f),
             intensity: 6.2f,
@@ -1047,20 +1039,25 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
             spotAngle: 130f,
             innerSpotAngle: 60f,
             castShadows: GraphicsConfig.SunShadows,
-            shadowStrength: 0.88f,
+            shadowStrength: 0.96f,
             shadowBias: 0.32f,
             shadowNormalBias: 0.32f,
             shadowNearPlane: 0.15f);
 
-        // 2. Banker's desk lamp (under green glass shade at 1.29, 1.085, 0.70): focused warm amber pool on the desk.
         InteriorMode.CreateRoomPointLight(
             root, "DeskLampLight",
-            new Vector3(1.29f, 0.99f, 0.70f),
-            new Color(1.00f, 0.74f, 0.36f),
-            intensity: 0.65f,
-            range: 2.6f);
+            new Vector3(1.29f, 1.12f, 0.404f),
+            new Color(1.00f, 0.88f, 0.68f),
+            intensity: 0.32f,
+            range: 1.65f);
 
-        // 3. Front window/curtain key: blends smoothly from warm indoor fill (closed) to daylight (open) in SetCurtainOpen.
+        // 左壁の二つの棚を一灯で照らし、奥の展示物まで光が届くようにする。
+        InteriorMode.CreateRoomSpotLight(
+            root, "ShelfLight", new Vector3(-2.15f, 2.73f, 1.62f),
+            Quaternion.LookRotation(new Vector3(-1.26f, -1.07f, 0.06f)),
+            new Color(1f, 0.83f, 0.61f), intensity: 3.65f, range: 3.8f, spotAngle: 112f, innerSpotAngle: 75f);
+
+        // 閉幕時もカーテンの手前に光源があるので、机を遮蔽物として扱う。
         windowFrontLight = InteriorMode.CreateRoomSpotLight(
             root, "WindowFrontKey",
             Vector3.zero,
@@ -1070,74 +1067,26 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
             range: 8.5f,
             spotAngle: 120f,
             innerSpotAngle: 50f,
-            castShadows: false,
-            shadowStrength: 0.82f,
+            castShadows: GraphicsConfig.SunShadows,
+            shadowStrength: 0.97f,
             shadowBias: 0.32f,
             shadowNormalBias: 0.32f,
             shadowNearPlane: 0.20f);
-        ConfigureWindowFrontLight(windowed);
 
-        // 4. Restrained rear-side bounce keeping whiteboard, desk front moldings, and plaques readable without washing out shadows.
+        // 机の幕板や銘板には手前から反射光を補う。
         interiorBounceFill = InteriorMode.CreateRoomPointLight(
             root, "InteriorBounceFill",
-            new Vector3(0.90f, 2.10f, -1.25f),
-            new Color(1.00f, 0.92f, 0.80f),
+            new Vector3(0.26f, 1.95f, -1.57f),
+            new Color(1.00f, 0.945f, 0.86f),
             intensity: ClosedBounceIntensity,
             range: 8.5f);
 
-        // 窓際の壁にはシャンデリアの光が届きにくいため、写真と市章を斜め上から照らす。
+        // 窓際の壁にはペンダントライトの光が届きにくいため、写真と市章を斜め上から照らす。
         frameLight = InteriorMode.CreateRoomSpotLight(
-            root, "FrameLight", new Vector3(2.14f, 2.91f, 2.22f),
+            root, "FrameLight", new Vector3(2.14f, 2.91f, WallFrameLocalPos.z + 0.22f),
             Quaternion.LookRotation(new Vector3(1.65f, -0.97f, -0.18f)),
             new Color(1f, 0.96f, 0.89f), intensity: 2.2f, range: 3.5f, spotAngle: 87f, innerSpotAngle: 48f);
         frameLight.enabled = false;
-    }
-
-    private void ConfigureWindowFrontLight(bool windowed)
-    {
-        if (windowFrontLight == null) return;
-        windowFrontLight.spotAngle = windowed ? 114f : 120f;
-        windowFrontLight.innerSpotAngle = windowed ? 46f : 50f;
-        bool castShadows = windowed && GraphicsConfig.SunShadows;
-        windowFrontLight.shadows = castShadows
-            ? (GraphicsConfig.SoftShadows ? LightShadows.Soft : LightShadows.Hard)
-            : LightShadows.None;
-        if (castShadows)
-        {
-            var lightData = windowFrontLight.GetUniversalAdditionalLightData();
-            if (lightData != null)
-            {
-                lightData.usePipelineSettings = false;
-                lightData.additionalLightsShadowResolutionTier = UniversalAdditionalLightData.AdditionalLightsShadowResolutionTierHigh;
-                lightData.softShadowQuality = GraphicsConfig.SoftShadows ? SoftShadowQuality.Medium : SoftShadowQuality.Low;
-            }
-        }
-    }
-
-    private void ApplyEmissiveLampMaterial(GameObject root)
-    {
-        if (root == null) return;
-        foreach (Renderer renderer in root.GetComponentsInChildren<Renderer>(true))
-        {
-            if (renderer == null) continue;
-            Material[] mats = renderer.sharedMaterials;
-            bool changed = false;
-            for (int i = 0; i < mats.Length; i++)
-            {
-                Material src = mats[i];
-                if (src == null || !src.name.StartsWith(LampGlowMaterialPrefix, StringComparison.Ordinal)) continue;
-                if (lampGlowMaterial == null)
-                {
-                    lampGlowMaterial = new Material(src) { name = LampGlowMaterialPrefix + " (Runtime Emissive)" };
-                    lampGlowMaterial.EnableKeyword("_EMISSION");
-                    if (lampGlowMaterial.HasProperty("_EmissionColor"))
-                        lampGlowMaterial.SetColor("_EmissionColor", new Color(1.0f, 0.86f, 0.58f) * 2.2f);
-                }
-                mats[i] = lampGlowMaterial;
-                changed = true;
-            }
-            if (changed) renderer.sharedMaterials = mats;
-        }
     }
 
     private static void DestroyRuntime(ref Texture2D tex, ref Material mat)

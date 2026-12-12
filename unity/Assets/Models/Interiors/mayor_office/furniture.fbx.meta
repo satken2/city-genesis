@@ -7,38 +7,43 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_BRASS_GOLD
-    second: {fileID: 2100000, guid: a1f707c09b6dcb4f7372c5fe48477b33, type: 2}
+      name: MAT_BLACK_MARBLE
+    second: {fileID: 2100000, guid: 1bbce83763efe9d67fad3c59262bfe3f, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_LAMP_GLOW
-    second: {fileID: 2100000, guid: 8e302a2782a6afac7fd198156441d537, type: 2}
+      name: MAT_BRONZE_REVEAL
+    second: {fileID: 2100000, guid: 48b268b81f753f83dc77594a78ece71c, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_LAMP_GREEN_GLASS
-    second: {fileID: 2100000, guid: 2765f5d1623fc38ea0824270f56326a2, type: 2}
+      name: MAT_BRUSHED_BRONZE
+    second: {fileID: 2100000, guid: f8f228ac12c427abe109569fa4895b8a, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_LEAF_GREEN
-    second: {fileID: 2100000, guid: 4cbe7d85103848c8d8f4e53fcd977ee3, type: 2}
+      name: MAT_COGNAC_HIDE
+    second: {fileID: 2100000, guid: e41a12a1f629afdedf770e6221c70f24, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_LEATHER_DARK
-    second: {fileID: 2100000, guid: 4d52875b38c4aca6b67c97c59a8935d4, type: 2}
+      name: MAT_COVE_LIGHT
+    second: {fileID: 2100000, guid: d9cc3bac9bcb98a47346087ff709ff4f, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_WOOD_DESK
-    second: {fileID: 2100000, guid: ca2f349b08b063efaa67d3bdf2ec2d42, type: 2}
+      name: MAT_LEATHER_PIPING
+    second: {fileID: 2100000, guid: 6ddddf2ae91b96171a755b19d6418404, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_WOOD_WALNUT
-    second: {fileID: 2100000, guid: bb63cb0e530c6becbc2f710c5ed36ebd, type: 2}
+      name: MAT_PAPER_IVORY
+    second: {fileID: 2100000, guid: 0b67bd8c876f1da0d317d37c414de32b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_SMOKED_WALNUT
+    second: {fileID: 2100000, guid: 14110df68f1dd68cce525bb4666199ac, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

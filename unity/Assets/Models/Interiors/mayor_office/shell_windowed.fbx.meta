@@ -7,33 +7,43 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_BRASS_GOLD
-    second: {fileID: 2100000, guid: a1f707c09b6dcb4f7372c5fe48477b33, type: 2}
+      name: MAT_BLACK_MARBLE
+    second: {fileID: 2100000, guid: 1bbce83763efe9d67fad3c59262bfe3f, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_CARPET_BURGUNDY
-    second: {fileID: 2100000, guid: bffd3224df77c0ccbc67fdf300d58bb4, type: 2}
+      name: MAT_BRONZE_REVEAL
+    second: {fileID: 2100000, guid: 48b268b81f753f83dc77594a78ece71c, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_CARPET_RUG
-    second: {fileID: 2100000, guid: 5424ac7ead25e5187df1da4868770220, type: 2}
+      name: MAT_BRUSHED_BRONZE
+    second: {fileID: 2100000, guid: f8f228ac12c427abe109569fa4895b8a, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_CUT_CRYSTAL
-    second: {fileID: 2100000, guid: cb896acbc190a4190b8ca10349ada23d, type: 2}
+      name: MAT_COVE_LIGHT
+    second: {fileID: 2100000, guid: d9cc3bac9bcb98a47346087ff709ff4f, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_GOLD_CORD
-    second: {fileID: 2100000, guid: 1dffa3303f518aaffb9972e37bb1242f, type: 2}
+      name: MAT_COVE_PLASTER
+    second: {fileID: 2100000, guid: ab4186c69f4f6f753e8e36a6aac2fe1b, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_OPAL_SHADE
-    second: {fileID: 2100000, guid: 6968e9f09fcb1626df716155a8cf8070, type: 2}
+      name: MAT_GEO_WOOL
+    second: {fileID: 2100000, guid: 10b438e23a030c41e494c9ae0aae554e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_IVORY_MARBLE
+    second: {fileID: 2100000, guid: 2cf1b52910566984f3df1ee66651d577, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_LEATHER_PIPING
+    second: {fileID: 2100000, guid: 6ddddf2ae91b96171a755b19d6418404, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -42,13 +52,13 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_WOOD_OAK
-    second: {fileID: 2100000, guid: 8dfe889168c1beb2655ff879fcf05e48, type: 2}
+      name: MAT_SMOKED_WALNUT
+    second: {fileID: 2100000, guid: 14110df68f1dd68cce525bb4666199ac, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_WOOD_WALNUT
-    second: {fileID: 2100000, guid: bb63cb0e530c6becbc2f710c5ed36ebd, type: 2}
+      name: MAT_SPOTLIGHT_BLACK
+    second: {fileID: 2100000, guid: 3a116bc39889ed49b61735ce6a26566e, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

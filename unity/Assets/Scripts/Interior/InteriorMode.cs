@@ -989,16 +989,18 @@ public sealed class InteriorMode : MonoBehaviour
         probe.size = new Vector3(Mathf.Abs(right.x) + Mathf.Abs(forward.x), RoomSize.y,
             Mathf.Abs(right.z) + Mathf.Abs(forward.z)) + Vector3.one * 0.2f;
         probe.blendDistance = 0.05f;
-        if (daylight)
+        if (QualitySettings.realtimeReflectionProbes)
         {
+            // 閉幕中も室内だけを撮って石の天板に照明と布を映す。背景に屋外の空を混ぜない。
             probe.mode = ReflectionProbeMode.Realtime;
-            probe.clearFlags = ReflectionProbeClearFlags.Skybox;
+            probe.clearFlags = daylight ? ReflectionProbeClearFlags.Skybox : ReflectionProbeClearFlags.SolidColor;
+            probe.backgroundColor = new Color(0.12f, 0.08f, 0.05f);
+            probe.farClipPlane = daylight ? 1000f : 6f;
             probe.RenderProbe();
         }
         else
         {
-            // 閉幕中は空を含む反射の再撮影を避け、室内灯のハイライトに暖色の間接反射だけを足す。
-            // リアルタイム反射が無効な画質でも、屋外の既定キューブマップへ戻さない。
+            // リアルタイム反射が無効な画質でも屋外の既定キューブマップへ戻さない。
             if (closedRoomReflection == null)
             {
                 const int size = 16;
@@ -1118,7 +1120,7 @@ public sealed class InteriorMode : MonoBehaviour
         Vector3 fwd = room.forward;
 
         // Accumulate non-negative linear hemisphere contributions: E(N) = constTerm + dot(dirTerm, N).
-        Color constTerm = windowed ? new Color(0.024f, 0.020f, 0.016f) : new Color(0.024f, 0.019f, 0.014f);
+        Color constTerm = windowed ? new Color(0.055f, 0.050f, 0.045f) : new Color(0.058f, 0.050f, 0.042f);
         Vector3 dirR = Vector3.zero, dirG = Vector3.zero, dirB = Vector3.zero;
 
         void AddHemisphere(Vector3 dir, Color linearColor)
@@ -1131,12 +1133,11 @@ public sealed class InteriorMode : MonoBehaviour
             dirB += dir * (linearColor.b * 0.5f);
         }
 
-        // Warm downward bounce from cream plaster ceiling & chandelier glow, and deep warm bounce from burgundy carpet.
-        AddHemisphere(up, windowed ? new Color(0.048f, 0.038f, 0.028f) : new Color(0.064f, 0.048f, 0.032f));
-        AddHemisphere(-up, windowed ? new Color(0.026f, 0.011f, 0.008f) : new Color(0.028f, 0.012f, 0.009f));
-        // Subtle cool daylight bounce from the +Z window wall (or warm bounce when windowless) plus soft rear-wall fill.
-        AddHemisphere(fwd, windowed ? new Color(0.054f, 0.068f, 0.090f) : new Color(0.036f, 0.028f, 0.020f));
-        AddHemisphere(-fwd, windowed ? new Color(0.024f, 0.019f, 0.015f) : new Color(0.026f, 0.020f, 0.015f));
+        // 窓側を向く面には天空光を足し、逆光になる面と床には室内で反射した分だけを残す。
+        AddHemisphere(up, windowed ? new Color(0.094f, 0.086f, 0.077f) : new Color(0.115f, 0.097f, 0.079f));
+        AddHemisphere(-up, windowed ? new Color(0.064f, 0.056f, 0.049f) : new Color(0.073f, 0.062f, 0.052f));
+        AddHemisphere(fwd, windowed ? new Color(0.19f, 0.204f, 0.225f) : new Color(0.052f, 0.047f, 0.04f));
+        AddHemisphere(-fwd, new Color(0.058f, 0.051f, 0.045f));
 
         var sh = new SphericalHarmonicsL2();
         sh[0, 0] = constTerm.r; sh[0, 3] = dirR.x; sh[0, 1] = dirR.y; sh[0, 2] = dirR.z;

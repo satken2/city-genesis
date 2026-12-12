@@ -4,8 +4,9 @@
  * without relying on Unity's legacy dynamic font renderer.
  */
 
-const CITY_PLAQUE_WIDTH = 1024;
-const CITY_PLAQUE_HEIGHT = 248;
+// 都市名板の文字面は 1.296 m × 0.243 m。1 px あたり 1.35 mm で刻む。
+const CITY_PLAQUE_WIDTH = 960;
+const CITY_PLAQUE_HEIGHT = 180;
 
 const MAYOR_PLATE_WIDTH = 768;
 const MAYOR_PLATE_HEIGHT = 200;
@@ -29,35 +30,20 @@ function createPlaqueCanvas(width: number, height: number): {
   const ctx = canvas.getContext("2d");
   if (!ctx || typeof ctx.createLinearGradient !== "function") return null;
 
-  // Warm dark walnut / bronze plaque background with subtle vertical sheen.
-  const bg = ctx.createLinearGradient(0, 0, 0, height);
-  bg.addColorStop(0, "#3a281a");
-  bg.addColorStop(0.5, "#28190f");
-  bg.addColorStop(1, "#1c1109");
+  // 立体の縁取りは台座側に持たせ、文字面にはヘアライン仕上げの真鍮の明暗だけを描く。
+  const bg = ctx.createLinearGradient(0, 0, width * 0.93, height);
+  bg.addColorStop(0, "#c49a59");
+  bg.addColorStop(0.36, "#f6dfaa");
+  bg.addColorStop(0.74, "#e4c488");
+  bg.addColorStop(1, "#b78a50");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, width, height);
-
-  // Double brass border frame.
-  ctx.strokeStyle = "#d8b46a";
-  ctx.lineWidth = Math.max(4, Math.round(height * 0.032));
-  const m1 = Math.round(height * 0.055);
-  ctx.strokeRect(m1, m1, width - m1 * 2, height - m1 * 2);
-
-  ctx.strokeStyle = "rgba(216, 180, 106, 0.55)";
-  ctx.lineWidth = Math.max(2, Math.round(height * 0.012));
-  const m2 = Math.round(height * 0.11);
-  ctx.strokeRect(m2, m2, width - m2 * 2, height - m2 * 2);
-
+  ctx.fillStyle = "rgba(98, 60, 27, 0.045)";
+  for (let y = 1; y < height; y += 3) ctx.fillRect(0, y, width, 1);
   return { canvas, ctx };
 }
 
-function makeGoldFill(ctx: CanvasRenderingContext2D, height: number): CanvasGradient {
-  const gold = ctx.createLinearGradient(0, height * 0.22, 0, height * 0.80);
-  gold.addColorStop(0, "#fbf0ca");
-  gold.addColorStop(0.52, "#e5c374");
-  gold.addColorStop(1, "#be9340");
-  return gold;
-}
+const ENGRAVING_COLOR = "#27190e";
 
 function canvasToBase64(canvas: HTMLCanvasElement, quality = 0.88): string {
   // Encode as JPEG (natively decoded by Unity Texture2D.LoadImage) so the combined
@@ -186,14 +172,14 @@ export function renderHotspotBillboardPngBase64(
   return canvasToPngBase64(canvas);
 }
 
-/** Render the large wall-mounted city name plaque hung below the city flag. */
+/** 右壁の市章の下に掛ける都市名板。 */
 export function renderCityPlaquePngBase64(cityName: string, direction: "ltr" | "rtl" = "ltr"): string {
   const surface = createPlaqueCanvas(CITY_PLAQUE_WIDTH, CITY_PLAQUE_HEIGHT);
   if (!surface) return "";
   const { canvas, ctx } = surface;
 
   const label = cityName.trim() || "City";
-  const maxWidth = CITY_PLAQUE_WIDTH - 120;
+  const maxWidth = CITY_PLAQUE_WIDTH - 56;
   let fontSize = 118;
   ctx.direction = direction;
   ctx.textAlign = "center";
@@ -206,9 +192,7 @@ export function renderCityPlaquePngBase64(cityName: string, direction: "ltr" | "
 
   const cx = CITY_PLAQUE_WIDTH / 2;
   const cy = CITY_PLAQUE_HEIGHT / 2 + 2;
-  ctx.fillStyle = "rgba(0, 0, 0, 0.58)";
-  ctx.fillText(label, cx + 3, cy + 4, maxWidth);
-  ctx.fillStyle = makeGoldFill(ctx, CITY_PLAQUE_HEIGHT);
+  ctx.fillStyle = ENGRAVING_COLOR;
   ctx.fillText(label, cx, cy, maxWidth);
 
   return canvasToBase64(canvas, 0.90);
@@ -233,6 +217,7 @@ export function renderMayorNameplatePngBase64(
   const cy = MAYOR_PLATE_HEIGHT / 2 + 2;
 
   ctx.textBaseline = "middle";
+  ctx.fillStyle = ENGRAVING_COLOR;
 
   if (!user) {
     let fontSize = 78;
@@ -243,9 +228,6 @@ export function renderMayorNameplatePngBase64(
       if (ctx.measureText(title).width <= maxWidth) break;
       fontSize -= 2;
     }
-    ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
-    ctx.fillText(title, MAYOR_PLATE_WIDTH / 2 + 2, cy + 3, maxWidth);
-    ctx.fillStyle = makeGoldFill(ctx, MAYOR_PLATE_HEIGHT);
     ctx.fillText(title, MAYOR_PLATE_WIDTH / 2, cy, maxWidth);
     return canvasToBase64(canvas);
   }
@@ -270,42 +252,28 @@ export function renderMayorNameplatePngBase64(
   }
 
   const totalW = Math.min(titleW + gap + nameW, maxWidth);
-  const gold = makeGoldFill(ctx, MAYOR_PLATE_HEIGHT);
-  const titleFill = "#dec07c";
 
   if (direction === "rtl") {
     const startX = (MAYOR_PLATE_WIDTH + totalW) / 2;
     ctx.direction = "rtl";
     ctx.textAlign = "right";
     ctx.font = `600 ${titleSize}px ${PLAQUE_FONT_FAMILY}`;
-    ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
-    ctx.fillText(title, startX + 2, cy + 3);
-    ctx.fillStyle = titleFill;
     ctx.fillText(title, startX, cy);
 
     const nameX = startX - titleW - gap;
     ctx.direction = "ltr";
     ctx.textAlign = "right";
     ctx.font = `700 ${nameSize}px ${NAME_FONT_FAMILY}`;
-    ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
-    ctx.fillText(user, nameX + 2, cy + 3);
-    ctx.fillStyle = gold;
     ctx.fillText(user, nameX, cy);
   } else {
     const startX = (MAYOR_PLATE_WIDTH - totalW) / 2;
     ctx.direction = "ltr";
     ctx.textAlign = "left";
     ctx.font = `600 ${titleSize}px ${PLAQUE_FONT_FAMILY}`;
-    ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
-    ctx.fillText(title, startX + 2, cy + 3);
-    ctx.fillStyle = titleFill;
     ctx.fillText(title, startX, cy);
 
     const nameX = startX + titleW + gap;
     ctx.font = `700 ${nameSize}px ${NAME_FONT_FAMILY}`;
-    ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
-    ctx.fillText(user, nameX + 2, cy + 3);
-    ctx.fillStyle = gold;
     ctx.fillText(user, nameX, cy);
   }
 

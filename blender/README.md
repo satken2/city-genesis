@@ -12,6 +12,7 @@ Original Blender libraries for City Genesis buildings, roads, props, vehicles, s
 | `vehicles.blend` | Cars and trains for traffic rendering | `unity/Assets/Models/Vehicles/` |
 | `stations.blend` | Station buildings | `unity/Assets/Models/Stations/` |
 | `interiors.blend` | Interior rooms and furniture parts | `unity/Assets/Models/Interiors/` |
+| `interiors_classic.blend` | Archived source for the classic mayor’s office | Excluded from export |
 
 - One file per category. Collection names are full FBX paths, such as `a200/0/base-w1`. Material instances are shared within each file.
 - Blender 5.2 format; Blender 4.x cannot open these files.
