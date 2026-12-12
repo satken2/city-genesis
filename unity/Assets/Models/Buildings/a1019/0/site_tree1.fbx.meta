@@ -3,7 +3,17 @@ guid: b9e3f886fecbfab4faba82ed3817a269
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_BROADLEAF_BARK
+    second: {fileID: 2100000, guid: 27189b226c647104e8946cd8499ee38b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PROP_LEAF_GREEN
+    second: {fileID: 2100000, guid: 56da84475fd84598900d0903bbc956ce, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

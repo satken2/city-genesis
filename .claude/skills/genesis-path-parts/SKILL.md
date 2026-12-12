@@ -49,7 +49,8 @@ description: City Genesisの道路・線路パーツ3Dモデル(body/line/sidewa
 - ロープウェイ602の`station_shell`も`CreateSplineMesh`を通り、`station_shell_close`へ切り替わる。ホーム461・462・502と602の接写設備は、非公開の制作ツール`genesis-gallery/pipeline/jobs/build_platform_close.py`が通常モデルから著作する。通常の各ジョブを再実行したら接写ジョブも後に実行する。8m周期・原点・bbox・材質を保持する。再生成・実Unity検証・ミラー同期は同ツールの`pipeline/jobs/platform_close.md`を参照。
 
 - スプラインに沿って敷く `body / line / sidewalk / wall / wall_underground / ceiling_underground / center`、線路の `track / wire / platform / platform_wall` が対象。高架用も `body_elevated_close` / `track_elevated_close` の命名で扱う。鉄道の架線柱・門型梁(`pole / beam`)も `TrackPath.GeneratePolesAndBeams` が `PathDrawContext.ResolvePrefab` 経由で Close へ切り替える。
-- 送電線1101/1102の`pillar_cap`も専用生成器がCloseへ切り替える。それ以外の`tree / pillar / pillar_cap`などのInstantiate配置、道路の点設備、ノード内のコネクタ・終端部品は無印を使う。**`_close` を書き出すだけでは切り替わらない。** 対象外パーツの接写対応を求められた場合は `genesis-path-geometry` で読み込み経路を確認し、アセットだけで対応済みとしない。
+- 送電線1101/1102の`pillar_cap`も専用生成器がCloseへ切り替える。それ以外の`pillar / pillar_cap`などのInstantiate配置、ノード内のコネクタ・終端部品は無印を使う。対象外パーツの接写対応を求められた場合は `genesis-path-geometry` で読み込み経路を確認する。
+- 開通した道路の街路樹など、`RoadEquipmentGenerator` がインスタンシングする設備は、無印を解決したパスから `PropRenderModel` が `_close` と `_far` を読み、`InstancedPartRenderer` が投影サイズで切り替える。単色プレビューは板を抜けないので専用遠景を優先する。p221・222・231・303・304・305の街路樹は3段階とも順に自由配置461〜466へ同期する。制作手順は非公開の `pipeline/jobs/foliage.md`。
 - 対象パーツのClose解決順は、バリアントの `_close` → バリアントの無印 → タイプの `_close` → タイプの無印。共通タイプにCloseを追加しても、専用バリアントの無印が優先される場合がある。
 
 ### 道路・線路の遠景
