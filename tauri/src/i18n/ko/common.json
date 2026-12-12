@@ -20,6 +20,8 @@
     "processing": "처리 중...",
     "cancel": "취소",
     "ok": "확인",
+    "yes": "예",
+    "no": "아니요",
     "delete": "삭제",
     "colorPresets": "색상 견본",
     "colorHex": "색상 코드"

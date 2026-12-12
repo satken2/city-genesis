@@ -1,10 +1,14 @@
 use crate::{ipc, monitor_frame, settings, state::SharedState, window};
 use tauri::{AppHandle, Emitter, LogicalPosition, LogicalSize, Manager, Monitor};
 
+/// Startup title screen stage ("Press Enter To Start") presented by Unity after its splash screen.
+pub const STAGE_TITLE: i64 = -2;
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Phase {
     Setup,
     Splash { first_launch: bool },
+    Title { first_launch: bool },
     Scene(u8),
     Ending,
     Menu,
@@ -13,17 +17,18 @@ pub enum Phase {
 impl Phase {
     fn stage(self) -> Option<i64> {
         match self {
+            Self::Title { .. } => Some(STAGE_TITLE),
             Self::Scene(stage) => Some(i64::from(stage)),
             Self::Ending => Some(-1),
             _ => None,
         }
     }
 
-    /// スキップは次の景色の描画を待っている間も受け付ける。
+    /// Accept skip even while waiting for the next scene to finish rendering.
     fn advance(self, from: u8, skip: bool) -> Option<Self> {
         match self {
             Self::Scene(_) if skip => Some(Self::Ending),
-            Self::Scene(current) if current == from => Some(if from == 3 { Self::Ending } else { Self::Scene(from + 1) }),
+            Self::Scene(current) if current == from => Some(if from == 1 { Self::Ending } else { Self::Scene(from + 1) }),
             _ => None,
         }
     }
@@ -37,11 +42,15 @@ pub fn placement(monitor: Option<&Monitor>) -> window::Placement {
         LogicalPosition::new(pos.x + (size.width - width) / 2.0, pos.y + size.height - height - 24.0))
 }
 
-pub fn show_menu(app: &AppHandle, state: &SharedState) {
+pub fn is_menu_active(state: &SharedState) -> bool {
     let guard = state.lock();
-    if guard.opening != Phase::Menu || guard.is_loading || guard.last_session_id.is_some() { return; }
-    drop(guard);
+    guard.opening == Phase::Menu && !guard.is_loading && guard.last_session_id.is_none()
+}
+
+pub fn show_menu(app: &AppHandle, state: &SharedState) {
+    if !is_menu_active(state) { return; }
     if let Some(menu) = app.get_webview_window("topmenu") { let _ = window::show_window(&menu); }
+    let _ = app.emit("topmenu:visibility", true);
 }
 
 fn send_stage(state: &SharedState, phase: Phase) -> Result<(), String> {
@@ -63,36 +72,59 @@ pub fn windows_ready(app: &AppHandle, state: &SharedState, first_launch: bool, u
     Ok(())
 }
 
-/// スプラッシュ終了後の接続で開始する。Unity が再起動したら、進行中の場面を復元する。
+/// Start the post-splash title screen once Unity connects, or restore the active stage on Unity restart.
 pub fn graphic_ready(app: &AppHandle, state: &SharedState) -> Result<(), String> {
-    let phase = {
+    let (phase, notify_clear) = {
         let mut guard = state.lock();
         if let Phase::Splash { first_launch } = guard.opening {
-            guard.opening = if guard.is_loading || guard.last_session_id.is_some() || !first_launch {
+            guard.opening = if guard.is_loading || guard.last_session_id.is_some() {
                 Phase::Menu
             } else {
-                Phase::Scene(0)
+                Phase::Title { first_launch }
             };
         }
-        guard.opening
+        if matches!(guard.opening, Phase::Title { .. }) {
+            // Expose the title stage immediately so TopMenu builds and renders the 3D mayor's office behind it.
+            guard.opening_presented_stage = Some(STAGE_TITLE);
+            let _ = app.emit("opening-stage", Some(STAGE_TITLE));
+        }
+        let notify_clear = guard.opening == Phase::Menu;
+        (guard.opening, notify_clear)
     };
     if phase == Phase::Menu { show_menu(app, state); }
-    send_stage(state, phase)
+    if notify_clear {
+        // Tell restarted or late-attached Unity to clear its startup title hold immediately.
+        ipc::send_ui_action(state, "opening".into(), None, "opening:stage".into(), serde_json::json!({ "stage": -1 }))
+    } else {
+        send_stage(state, phase)
+    }
 }
 
-/// Unity が絵を切り替えてから字幕やメニューを出す。遅れて届いた前の場面の応答は捨てる。
+/// Advance captions or menu only after Unity finishes presenting/transitioning the requested stage.
 pub fn shown(app: &AppHandle, state: &SharedState, stage: i64) {
-    {
+    let next_stage = {
         let mut guard = state.lock();
         if guard.opening.stage() != Some(stage) { return; }
-        if guard.opening == Phase::Ending { guard.opening = Phase::Menu; }
-        // 要求中の番号と区別し、字幕とBGMは同じ描画完了通知で切り替える。
-        guard.opening_presented_stage = (stage >= 0).then_some(stage);
-        let _ = app.emit("opening-stage", guard.opening_presented_stage);
+        if let Phase::Title { first_launch } = guard.opening {
+            let next = if first_launch { Phase::Scene(0) } else { Phase::Ending };
+            guard.opening = next;
+            next.stage()
+        } else {
+            if guard.opening == Phase::Ending { guard.opening = Phase::Menu; }
+            // Distinguish requested and presented stages so captions update only after Unity finishes rendering.
+            guard.opening_presented_stage = (stage >= 0).then_some(stage);
+            let _ = app.emit("opening-stage", guard.opening_presented_stage);
+            None
+        }
+    };
+    if let Some(next) = next_stage {
+        let _ = ipc::send_ui_action(state, "opening".into(), None, "opening:stage".into(), serde_json::json!({ "stage": next }));
+        return;
     }
-    let Some(caption) = app.get_webview_window("opening-caption") else { return };
     if stage == -1 {
-        let _ = caption.hide();
+        if let Some(caption) = app.get_webview_window("opening-caption") {
+            let _ = caption.hide();
+        }
         show_menu(app, state);
     } else {
         if stage == 0 {
@@ -102,7 +134,9 @@ pub fn shown(app: &AppHandle, state: &SharedState, stage: i64) {
                 if let Err(error) = settings::save_settings(app, &saved) { log::error!("Failed to save first-launch notice state: {error}"); }
             }
         }
-        let _ = window::show_window(&caption);
+        if let Some(caption) = app.get_webview_window("opening-caption") {
+            let _ = window::show_window(&caption);
+        }
     }
 }
 
@@ -130,7 +164,7 @@ pub fn advance_opening(state: tauri::State<'_, SharedState>, stage: u8, skip: bo
 
 pub fn hide_for_city(app: &AppHandle, state: &SharedState) {
     let mut guard = state.lock();
-    if guard.opening.stage().is_some() { guard.opening = Phase::Menu; }
+    if !matches!(guard.opening, Phase::Setup | Phase::Menu) { guard.opening = Phase::Menu; }
     if guard.opening_presented_stage.take().is_some() {
         let _ = app.emit("opening-stage", Option::<i64>::None);
     }
@@ -138,24 +172,26 @@ pub fn hide_for_city(app: &AppHandle, state: &SharedState) {
     for label in ["topmenu", "opening-caption"] {
         if let Some(window) = app.get_webview_window(label) { let _ = window.hide(); }
     }
+    let _ = app.emit("topmenu:visibility", false);
 }
 
 
 #[cfg(test)]
 mod tests {
-    use super::Phase;
+    use super::{Phase, STAGE_TITLE};
 
     #[test]
     fn pages_advance_once_and_wait_for_the_last_graphic_acknowledgement() {
         assert_eq!(Phase::Splash { first_launch: true }.advance(0, false), None);
+        assert_eq!(Phase::Title { first_launch: true }.advance(0, false), None);
+        assert_eq!(Phase::Title { first_launch: true }.stage(), Some(STAGE_TITLE));
+        assert_eq!(Phase::Title { first_launch: false }.stage(), Some(STAGE_TITLE));
         assert_eq!(Phase::Scene(0).advance(0, false), Some(Phase::Scene(1)));
         assert_eq!(Phase::Scene(1).advance(0, false), None);
-        assert_eq!(Phase::Scene(1).advance(1, false), Some(Phase::Scene(2)));
-        assert_eq!(Phase::Scene(2).advance(2, false), Some(Phase::Scene(3)));
-        assert_eq!(Phase::Scene(3).advance(3, false), Some(Phase::Ending));
+        assert_eq!(Phase::Scene(1).advance(1, false), Some(Phase::Ending));
         assert_eq!(Phase::Scene(0).advance(0, true), Some(Phase::Ending));
         assert_eq!(Phase::Scene(1).advance(0, true), Some(Phase::Ending));
-        assert_eq!(Phase::Ending.advance(3, true), None);
+        assert_eq!(Phase::Ending.advance(1, true), None);
         assert_eq!(Phase::Ending.stage(), Some(-1));
         assert_eq!(Phase::Menu.stage(), None);
     }

@@ -249,31 +249,13 @@ public class MasterDataStore : MonoBehaviour
 
 	// Use the public types in PathManager.cs for Path master data.
 
-	private sealed class RenderingOverride
-	{
-		public readonly Dictionary<int, AgentMasterItem> agents;
-		public readonly Dictionary<int, PathMasterItem> paths;
-		public readonly Dictionary<int, SubBuildingMasterItem> subBuildings;
-		public readonly GeneralParamsItem generalParams;
-
-		public RenderingOverride(Dictionary<int, AgentMasterItem> agents, Dictionary<int, PathMasterItem> paths,
-			Dictionary<int, SubBuildingMasterItem> subBuildings, GeneralParamsItem generalParams)
-		{
-			this.agents = agents;
-			this.paths = paths;
-			this.subBuildings = subBuildings;
-			this.generalParams = generalParams;
-		}
-	}
-
 	private bool backendInitialized = false;
-	private RenderingOverride renderingOverride;
 
-	public bool IsInitialized => backendInitialized || renderingOverride != null;
+	public bool IsInitialized => backendInitialized;
 
 	/// <summary>The current city's GENERAL_PARAMS (GET /parameters), fetched and replaced together with the master data.</summary>
 	private GeneralParamsItem backendGeneralParams;
-	public GeneralParamsItem GeneralParams => renderingOverride != null ? renderingOverride.generalParams : backendGeneralParams;
+	public GeneralParamsItem GeneralParams => backendGeneralParams;
 
 	private Dictionary<string, ProductItem> productMasterByKey = new Dictionary<string, ProductItem>();
 	private Dictionary<int, AgentMasterItem> agentMasterById = new Dictionary<int, AgentMasterItem>();
@@ -286,29 +268,9 @@ public class MasterDataStore : MonoBehaviour
 	private Dictionary<int, ParcelTypeItem> parcelTypesById = new Dictionary<int, ParcelTypeItem>();
 	private Dictionary<int, AgentTypeItem> agentTypesById = new Dictionary<int, AgentTypeItem>();
 
-	private Dictionary<int, AgentMasterItem> ActiveAgentMaster => renderingOverride?.agents ?? agentMasterById;
-	private Dictionary<int, SubBuildingMasterItem> ActiveSubBuildingMaster => renderingOverride?.subBuildings ?? subBuildingMasterById;
-	private Dictionary<int, PathMasterItem> ActivePathMaster => renderingOverride?.paths ?? pathMasterById;
-
-	/// <summary>
-	/// Temporarily serve bundled rendering masters during the opening movie without mutating backend masters or
-	/// backendInitialized, so a concurrent Initialize() cannot overwrite movie masters and closing the movie
-	/// cannot revert IsInitialized back to false.
-	/// </summary>
-	internal Action UseRenderingMasters(Dictionary<int, AgentMasterItem> agents, Dictionary<int, PathMasterItem> paths,
-		Dictionary<int, SubBuildingMasterItem> subBuildings, GeneralParamsItem parameters)
-	{
-		var previous = renderingOverride;
-		var current = new RenderingOverride(agents, paths, subBuildings, parameters);
-		renderingOverride = current;
-		return () =>
-		{
-			if (ReferenceEquals(renderingOverride, current))
-			{
-				renderingOverride = previous;
-			}
-		};
-	}
+	private Dictionary<int, AgentMasterItem> ActiveAgentMaster => agentMasterById;
+	private Dictionary<int, SubBuildingMasterItem> ActiveSubBuildingMaster => subBuildingMasterById;
+	private Dictionary<int, PathMasterItem> ActivePathMaster => pathMasterById;
 
 	private void Awake()
 	{

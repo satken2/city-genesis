@@ -20,6 +20,8 @@
     "processing": "Memproses...",
     "cancel": "Batal",
     "ok": "OK",
+    "yes": "Ya",
+    "no": "Tidak",
     "delete": "Hapus",
     "colorPresets": "Contoh warna",
     "colorHex": "Kode warna"

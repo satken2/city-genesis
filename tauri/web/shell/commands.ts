@@ -3,7 +3,7 @@
  * 引数の名前は Tauri と同じく JS 側の camelCase。失敗は共通のコードとパラメータで iframe へ返す。
  */
 import { finishHudGuide, reportHudGuideTarget, type GuideRect } from "./hudGuide";
-import { advanceOpening, getOpeningStage } from "./opening";
+import { advanceOpening, getOpeningStage, isMenuActive } from "./opening";
 import { emit } from "./events";
 import { sendUiAction } from "./ipc";
 import { requestAppExit } from "./process";
@@ -114,7 +114,7 @@ const commands: Record<string, Command> = {
   resize_display_tray: (_caller, args) => resizeDisplayTray(Number(args.width), Number(args.height)),
   get_opening_stage: getOpeningStage,
   advance_opening: (_caller, args) => advanceOpening(Number(args.stage), args.skip === true),
-  get_topmenu_state: () => ({ apiBaseUrl: state.apiBaseUrl }),
+  get_topmenu_state: () => ({ apiBaseUrl: state.apiBaseUrl, active: isMenuActive(), openingStage: getOpeningStage(), graphicConnected: state.graphicConnected }),
   switch_monitor: () => ({ monitorIndex: 0 }), // モニターは表示領域1枚なので、モニター1台の exe と同じ結果になる
   set_multi_display: (_caller, args) => {
     state.multiDisplay = args.enabled === true;

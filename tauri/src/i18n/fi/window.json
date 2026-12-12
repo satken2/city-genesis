@@ -166,15 +166,10 @@
   },
   "opening": {
     "welcome": "Tervetuloa City Genesisiin.\nOlet pormestari. Yhdessä tänne asettuvien ihmisten kanssa saat kaupungin kasvamaan.",
-    "plain": "Täällä ei vielä ole teitä eikä taloja.\nPuut huojuvat tuulessa ja oksilla kaikuu linnunlaulu.",
-    "firstRoad": "Mihin vetäisit ensimmäisen tien?\nEhkä metsänreunaa pitkin tai suoraan alas merenrantaan.",
-    "village": "Yksi tie ja muutama talo. Näin saa kylä alkunsa.\nTäällä asukkaat ansaitsevat elantonsa viljelemällä pieniä peltotilkkuja.",
-    "cityChoice": "Rakennatko pikkukaupungin, jossa pieni joukko ihmisiä saa elää kaikessa rauhassa, vai suurkaupungin, jonka katuja reunustavat tornitalot?\nPormestarina sinä päätät.",
-    "city": "Kaikki alkoi yhdestä tiestä.\nMillaisen kaupungin sinä rakennat tänne?",
-    "ready": "Oletko valmis?\nAloita peli valitsemalla ”$t(opening.start)”.",
+    "mayorOffice": "Tämä on pormestarin työhuoneesi.\nTäältä voit aloittaa uuden kaupungin tai ladata tallennetun pelin.",
+    "trophies": "Pelin edetessä tähän huoneeseen asetetaan esille pokaaleja ja kunniamerkkejä saavutuksistasi.\nJätä jälkesi kaupunkiin ja täytä työhuone ylpeydenaiheilla.",
     "start": "Aloita kaupungin rakentaminen",
     "skip": "Ohita",
-    "tutorialConfirm": "Haluatko aloittaa opetusohjelman?",
     "yes": "Kyllä",
     "no": "Ei"
   },

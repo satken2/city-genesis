@@ -3,6 +3,8 @@
     "back": "Zurück",
     "editAppearance": "Aussehen ändern",
     "relocateCityHall": "Rathaus verlegen",
+    "enterMayorOffice": "Raum betreten",
+    "enterMayorOfficeConfirm": "In den Raum zurückkehren?",
     "publicFacility": "Öffentliche Einrichtung",
     "underAcquisition": "Erwerb in Verhandlung",
     "publicFacilityPanel": {

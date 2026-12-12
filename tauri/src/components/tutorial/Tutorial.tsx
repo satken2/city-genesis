@@ -14,11 +14,11 @@
  *   normal play.
  *
  * Visibility:
- * - Rust controls display through tutorial.show() and tutorial:show.
+ * - Rust controls display through tutorial.show() and tutorial:show after the mayor's office introduction finishes.
  * - On game exit or when any city starts loading, Rust calls hide() and emits tutorial:hide.
  * - session-state supplies only API URL/save ID; repeated polling events with the same save ID do not restore
  *   progress.
- * - The introduction and guidance wait while the first-time HUD guide is showing, which covers this window.
+ * - Guidance waits while the first-time HUD guide is showing, which covers this window.
  */
 import { PLAY_MODE_NORMAL } from "../../constants";
 
@@ -26,7 +26,6 @@ import { PLAY_MODE_NORMAL } from "../../constants";
 import { useEffect, useMemo, useState, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import { listen } from "@tauri-apps/api/event";
 import { invoke } from "@tauri-apps/api/core";
 import { TUTORIAL_SCENARIOS } from "./tutorialSteps";
 import { useTutorialGuide } from "../../tutorial/useTutorialGuide";
@@ -34,14 +33,10 @@ import { useEpochPeriodUnit } from "../../hooks/useEpochPeriodUnit";
 import { useHudGuideActive } from "../hud/useHudGuide";
 import { fetchApi } from "../../utils/api";
 import { showNotification } from "../../utils/notification";
-import type { InfoDialogContent } from "../common/InfoDialogWindow";
 import "./Tutorial.css";
 
 /** localStorage key prefix for tutorial progress */
 const TUTORIAL_STORAGE_KEY_PREFIX = "tutorial_step_";
-
-/** Key prefix recording dismissal of the opening introduction, per scenario/save ID */
-const TUTORIAL_INTRO_KEY_PREFIX = "tutorial_intro_seen_";
 
 /**
  * Return the localStorage key for a save ID.
@@ -88,6 +83,7 @@ type SessionStatePayload = {
   apiBaseUrl?: string;
   isLoading?: boolean;
   tutorialId?: string | null;
+  tutorialPending?: boolean;
 };
 
 /** Completion button validation state */
@@ -107,9 +103,6 @@ export function Tutorial() {
   const [showComplete, setShowComplete] = useState(false);
   /** Whether Finish is being sent to exit scenario mode after completion */
   const [finishing, setFinishing] = useState(false);
-  /** Whether the opening introduction was dismissed. Do not start guidance or control restrictions before dismissal. */
-  const [introDone, setIntroDone] = useState(true);
-  const introOpenedRef = useRef<string | null>(null);
 
   const currentScenario = useMemo(() => {
     return TUTORIAL_SCENARIOS.find((s) => s.id === tutorialId) || TUTORIAL_SCENARIOS[0];
@@ -118,7 +111,7 @@ export function Tutorial() {
   const steps = currentScenario.steps;
   const totalSteps = steps.length;
   const hudGuideDone = useHudGuideActive() === false;
-  const guide = useTutorialGuide(visible && hudGuideDone && !completed && !showComplete && introDone, tutorialId, currentStep + 1, saveId, apiBaseUrl);
+  const guide = useTutorialGuide(visible && hudGuideDone && !completed && !showComplete, tutorialId, currentStep + 1, saveId, apiBaseUrl);
   const periodUnit = useEpochPeriodUnit(apiBaseUrl);
 
   /**
@@ -126,37 +119,6 @@ export function Tutorial() {
    * Polling repeatedly emits session-state with the same ID; restore progress only when the ID actually changes.
    */
   const prevSaveIdRef = useRef<string | null>(null);
-
-  /** Open the introduction once per session. Start guidance after dismissal through Start or ×. */
-  useEffect(() => {
-    if (!visible || !hudGuideDone || introDone || !saveId || completed) return;
-    const key = `${saveId}_${tutorialId}`;
-    if (introOpenedRef.current === key) return;
-    introOpenedRef.current = key;
-    const content: InfoDialogContent = {
-      titleKey: "tutorial.intro.windowTitle",
-      pages: [{
-        kind: "text",
-        image: currentScenario.image,
-        headingKey: currentScenario.titleKey,
-        subheadingKey: "tutorial.intro.heading",
-        textKey: currentScenario.introKey,
-      }],
-      buttonKey: "tutorial.startButton",
-    };
-    void invoke("open_registered_window", { windowType: "info_dialog", params: { extra: content } }).catch(console.error);
-  }, [visible, hudGuideDone, introDone, saveId, tutorialId, completed, currentScenario]);
-
-  useEffect(() => {
-    if (introDone || !saveId) return;
-    let stop: (() => void) | undefined, disposed = false;
-    void listen<{ window: string; visible: boolean }>("tutorial:window_visibility", (event) => {
-      if (event.payload.window !== "info_dialog" || event.payload.visible) return;
-      localStorage.setItem(`${TUTORIAL_INTRO_KEY_PREFIX}${tutorialId}_${saveId}`, "1");
-      setIntroDone(true);
-    }).then((fn) => { if (disposed) fn(); else stop = fn; });
-    return () => { disposed = true; stop?.(); };
-  }, [introDone, saveId, tutorialId]);
 
   useEffect(() => {
     let unlistenSession: (() => void) | undefined;
@@ -166,7 +128,7 @@ export function Tutorial() {
     // retaining existing UI state for repeated events with the same ID.
     appWindow
       .listen<SessionStatePayload>("session-state", (event) => {
-        const { current_save_id, tutorialId: nextTutorialId, isLoading } = event.payload;
+        const { current_save_id, tutorialId: nextTutorialId, isLoading, tutorialPending } = event.payload;
 
         let activeTutorialId = tutorialId;
         if (nextTutorialId) {
@@ -195,10 +157,8 @@ export function Tutorial() {
               setCurrentStep(storedStep);
               setCompleted(false);
               setShowComplete(false);
-              // Show the introduction only when starting from the first step, not when resuming midway.
-              setIntroDone(storedStep > 0 || localStorage.getItem(`${TUTORIAL_INTRO_KEY_PREFIX}${activeTutorialId}_${current_save_id}`) === "1");
               // Restore visibility after a WebView reload while a tutorial session is already active.
-              if (nextTutorialId && !isLoading) {
+              if (nextTutorialId && !isLoading && !tutorialPending) {
                 setVisible(true);
               }
             }
@@ -357,7 +317,7 @@ export function Tutorial() {
     }
   }, [finishing, apiBaseUrl, appWindow, t]);
 
-  if (!visible || !introDone) {
+  if (!visible || !hudGuideDone) {
     return null;
   }
 

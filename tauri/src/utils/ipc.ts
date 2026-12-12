@@ -124,19 +124,23 @@ export type InteriorStateEvent = {
   kind: string;
   building_id: number | null;
   reason: "entered" | "leaving" | "exited" | "failed" | string;
+  is_menu?: boolean;
   steam_persona_name?: string | null;
 };
 export const IPC_EVENT_INTERIOR_STATE = "interior:state";
 /** Shared BGM override id and priority while viewing an interior room (silent until dedicated tracks are added). */
 export const INTERIOR_BGM_REQUEST_ID = "interior";
 export const INTERIOR_BGM_PRIORITY = 20;
-/** Interactive object click inside an interior room (`interior:hotspot_clicked`). */
+/** 室内の操作確定。mayor_chair は Unity で長押しが完了したときだけ通知される。 */
 export type InteriorHotspotEvent = { kind: string; hotspot: string };
 export const IPC_EVENT_INTERIOR_HOTSPOT_CLICKED = "interior:hotspot_clicked";
 /**
  * Enter a rendering-only interior room in Unity (`interior:enter`).
  * `buildingId=null` uses the isolated off-map stage (e.g. windowless mayor's office before city hall placement);
  * a non-null ID hides that building and places the room on the chosen floor with real scenery outside.
+ * Optional payload flags: `use_loading_overlay` covers the viewport with the shared LoadingOverlay while moving
+ * from an arbitrary gameplay camera and waiting for cells around the target building to stream in; `allow_escape_exit`
+ * allows Esc to leave even when the room has a hold-to-exit seat hotspot.
  */
 export async function sendInteriorEnter(params: {
   windowType: string;
@@ -163,7 +167,10 @@ export async function sendInteriorEnter(params: {
     },
   });
 }
-/** Exit the active interior room with the requested transition (`pullout_overlook`, `fade_to_default`, `restore`, `immediate`). */
+/**
+ * `interior:exit` の演出は pullout_overlook / fade_to_default / restore / immediate / take_office。
+ * take_office は椅子の長押し後に着席して退出する。省略時は部屋の標準演出を使う。
+ */
 export async function sendInteriorExit(windowType: string, transition?: string): Promise<void> {
   await invoke("send_window_action", {
     windowType,
@@ -172,13 +179,17 @@ export async function sendInteriorExit(windowType: string, transition?: string):
     params: { transition: transition ?? "" },
   });
 }
-/** Push incremental visual updates into the open interior room (`interior:update`), such as a re-rendered nameplate PNG. */
-export async function sendInteriorUpdate(windowType: string, payload: Record<string, unknown>): Promise<void> {
+/** Push incremental visual or label updates into the open interior room (`interior:update`). */
+export async function sendInteriorUpdate(
+  windowType: string,
+  payload: Record<string, unknown>,
+  labels?: Record<string, string>,
+): Promise<void> {
   await invoke("send_window_action", {
     windowType,
     entity: null,
     action: "interior:update",
-    params: { payload },
+    params: labels ? { payload, labels } : { payload },
   });
 }
 /**

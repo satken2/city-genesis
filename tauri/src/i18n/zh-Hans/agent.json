@@ -3,6 +3,8 @@
     "back": "返回",
     "editAppearance": "更改外观",
     "relocateCityHall": "迁移市政厅",
+    "enterMayorOffice": "进入房间",
+    "enterMayorOfficeConfirm": "要返回房间吗？",
     "publicFacility": "公共设施",
     "underAcquisition": "收购谈判中",
     "publicFacilityPanel": {

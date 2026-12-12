@@ -23,6 +23,53 @@ public static class FarBuildingMeshBuilder
 {
     private static Mesh unitBox;
 
+    private sealed class CachedModelGeometry
+    {
+        public Vector3[] vertices;
+        public Vector2[] uvs;
+        public Bounds bounds;
+        public int[][] subMeshTriangles;
+        public Material[] materials;
+    }
+
+    private static readonly Dictionary<GameObject, CachedModelGeometry> modelGeometryCache = new Dictionary<GameObject, CachedModelGeometry>();
+
+    static FarBuildingMeshBuilder() => AssetPackStore.CityChanging += ClearModelGeometryCache;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ClearModelGeometryCache() => modelGeometryCache.Clear();
+
+    /// <summary>
+    /// Cache extracted managed geometry per distant-part prefab so hundreds of far buildings do not repeatedly
+    /// combine, copy vertex arrays from native Mesh memory, and destroy temporary meshes.
+    /// </summary>
+    private static CachedModelGeometry GetModelGeometry(GameObject model)
+    {
+        if (model == null) return null;
+        if (modelGeometryCache.TryGetValue(model, out CachedModelGeometry cached)) return cached;
+        Mesh combined = BuildingMeshUtils.CombineModuleMeshes(model, out Material[] materials);
+        if (combined == null)
+        {
+            modelGeometryCache[model] = null;
+            return null;
+        }
+        Vector2[] uv = combined.uv;
+        int vertexCount = combined.vertexCount;
+        var triangles = new int[combined.subMeshCount][];
+        for (int s = 0; s < combined.subMeshCount; s++) triangles[s] = combined.GetTriangles(s);
+        cached = new CachedModelGeometry
+        {
+            vertices = combined.vertices,
+            uvs = uv.Length == vertexCount ? uv : new Vector2[vertexCount],
+            bounds = combined.bounds,
+            subMeshTriangles = triangles,
+            materials = materials,
+        };
+        Object.Destroy(combined);
+        modelGeometryCache[model] = cached;
+        return cached;
+    }
+
     /// <returns>Null for buildings without wings or distant models (caller uses an extruded footprint box).</returns>
     public static BuildingMeshResult Generate(BuildingSummary buildingData)
     {
@@ -51,17 +98,14 @@ public static class FarBuildingMeshBuilder
                 GameObject model = span.Unit ? BuildingMeshUtils.GetPartBySuffixScan(prefix, span.Part + "_far", variantNumber) : null;
                 if (model == null) continue;
                 GameObject leg = span.Leg != null ? BuildingMeshUtils.GetPartBySuffixScan(prefix, span.Leg + "_far", variantNumber) : null;
-                Mesh body = BuildingMeshUtils.CombineModuleMeshes(model, out Material[] bodyMaterials);
-                Material[] supportMaterials = null;
-                Mesh support = leg != null ? BuildingMeshUtils.CombineModuleMeshes(leg, out supportMaterials) : null;
+                CachedModelGeometry body = GetModelGeometry(model);
+                CachedModelGeometry support = leg != null ? GetModelGeometry(leg) : null;
                 if (body == null) continue;
                 pieces.Clear();
                 legs.Clear();
                 OpenSpaceBuildingMeshBuilder.SpanTransforms(span, 2f * Mathf.Max(-body.bounds.min.x, body.bounds.max.x), support != null ? support.bounds.max.y : 0f, Ground, pieces, legs);
-                foreach (Matrix4x4 matrix in pieces) AddTransformed(body, bodyMaterials, matrix, parts);
-                if (support != null) foreach (Matrix4x4 matrix in legs) AddTransformed(support, supportMaterials, matrix, parts);
-                Object.Destroy(body);
-                if (support != null) Object.Destroy(support);
+                foreach (Matrix4x4 matrix in pieces) AddTransformed(body, matrix, parts);
+                if (support != null) foreach (Matrix4x4 matrix in legs) AddTransformed(support, matrix, parts);
             }
             foreach (OpenSpaceLayout.Surface crop in plan.Surfaces)
             {
@@ -163,37 +207,55 @@ public static class FarBuildingMeshBuilder
     /// </summary>
     private static void AddStretched(GameObject model, Rect? rect, float height, Quaternion rotation, Vector3 offset, Parts parts, Vector3? scale = null)
     {
-        Material[] materials = null;
-        Mesh source = model != null ? BuildingMeshUtils.CombineModuleMeshes(model, out materials) : null;
-        Mesh mesh = source != null ? source : UnitBox;
-        Bounds bounds = mesh.bounds;
-        float scaleY = height > 0f ? height / Mathf.Max(bounds.max.y, 0.01f) : 1f;
-        int first = parts.vertices.Count;
-        foreach (Vector3 v in mesh.vertices)
+        CachedModelGeometry source = GetModelGeometry(model);
+        Vector3[] vertices;
+        Vector2[] uv;
+        Bounds bounds;
+        int[][] subMeshTriangles;
+        Material[] materials;
+        if (source != null)
         {
+            vertices = source.vertices;
+            uv = source.uvs;
+            bounds = source.bounds;
+            subMeshTriangles = source.subMeshTriangles;
+            materials = source.materials;
+        }
+        else
+        {
+            Mesh box = UnitBox;
+            vertices = box.vertices;
+            Vector2[] boxUv = box.uv;
+            uv = boxUv.Length == vertices.Length ? boxUv : new Vector2[vertices.Length];
+            bounds = box.bounds;
+            subMeshTriangles = new int[box.subMeshCount][];
+            for (int s = 0; s < box.subMeshCount; s++) subMeshTriangles[s] = box.GetTriangles(s);
+            materials = null;
+        }
+        float scaleY = height > 0f ? height / Mathf.Max(bounds.max.y, 0.01f) : 1f;
+        Vector3 appliedScale = scale ?? Vector3.one;
+        int first = parts.vertices.Count;
+        for (int i = 0; i < vertices.Length; i++)
+        {
+            Vector3 v = vertices[i];
             var local = new Vector3(v.x, v.y * scaleY, v.z);
             if (rect is Rect fit)
             {
                 local.x = fit.xMin + (v.x - bounds.min.x) * fit.width / Mathf.Max(bounds.size.x, 0.01f);
                 local.z = fit.yMin + (v.z - bounds.min.z) * fit.height / Mathf.Max(bounds.size.z, 0.01f);
             }
-            parts.vertices.Add(rotation * Vector3.Scale(local, scale ?? Vector3.one) + offset);
+            parts.vertices.Add(rotation * Vector3.Scale(local, appliedScale) + offset);
         }
-        Vector2[] uv = mesh.uv;
-        if (uv.Length == mesh.vertexCount) parts.uvs.AddRange(uv);
-        else parts.uvs.AddRange(new Vector2[mesh.vertexCount]);
-        for (int s = 0; s < mesh.subMeshCount; s++)
+        parts.uvs.AddRange(uv);
+        for (int s = 0; s < subMeshTriangles.Length; s++)
         {
             Material material = materials != null && materials.Length > 0 ? materials[Mathf.Min(s, materials.Length - 1)] : null;
             List<int> triangles = parts.TrianglesFor(material);
-            foreach (int index in mesh.GetTriangles(s))
+            int[] indices = subMeshTriangles[s];
+            for (int i = 0; i < indices.Length; i++)
             {
-                triangles.Add(first + index);
+                triangles.Add(first + indices[i]);
             }
-        }
-        if (source != null)
-        {
-            Object.Destroy(source);
         }
     }
 
@@ -225,18 +287,19 @@ public static class FarBuildingMeshBuilder
         }
     }
 
-    /// <summary>Add a mesh through a transform relative to the building (a span's piece or leg, which is sheared or stretched).</summary>
-    private static void AddTransformed(Mesh mesh, Material[] materials, Matrix4x4 matrix, Parts parts)
+    /// <summary>Add cached model geometry through a transform relative to the building (a span's piece or leg, which is sheared or stretched).</summary>
+    private static void AddTransformed(CachedModelGeometry source, Matrix4x4 matrix, Parts parts)
     {
         int first = parts.vertices.Count;
-        foreach (Vector3 v in mesh.vertices) parts.vertices.Add(matrix.MultiplyPoint3x4(v));
-        Vector2[] uv = mesh.uv;
-        parts.uvs.AddRange(uv.Length == mesh.vertexCount ? uv : new Vector2[mesh.vertexCount]);
-        for (int s = 0; s < mesh.subMeshCount; s++)
+        Vector3[] vertices = source.vertices;
+        for (int i = 0; i < vertices.Length; i++) parts.vertices.Add(matrix.MultiplyPoint3x4(vertices[i]));
+        parts.uvs.AddRange(source.uvs);
+        for (int s = 0; s < source.subMeshTriangles.Length; s++)
         {
-            Material material = materials != null && materials.Length > 0 ? materials[Mathf.Min(s, materials.Length - 1)] : null;
+            Material material = source.materials != null && source.materials.Length > 0 ? source.materials[Mathf.Min(s, source.materials.Length - 1)] : null;
             List<int> triangles = parts.TrianglesFor(material);
-            foreach (int index in mesh.GetTriangles(s)) triangles.Add(first + index);
+            int[] indices = source.subMeshTriangles[s];
+            for (int i = 0; i < indices.Length; i++) triangles.Add(first + indices[i]);
         }
     }
 

@@ -20,6 +20,8 @@
     "processing": "处理中...",
     "cancel": "取消",
     "ok": "确定",
+    "yes": "是",
+    "no": "否",
     "delete": "删除",
     "colorPresets": "预设颜色",
     "colorHex": "颜色代码"

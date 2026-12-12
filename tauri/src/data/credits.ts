@@ -81,6 +81,14 @@ export type CreditEntry = {
  */
 export const CREDIT_ENTRIES: CreditEntry[] = [
   {
+    title: "3D都市モデル（Project PLATEAU）渋谷区（2025年度）",
+    category: "model",
+    source: "G空間情報センター",
+    url: "https://www.geospatial.jp/ckan/dataset/plateau-13113-shibuya-ku-2025",
+    license: "公共データ利用規約（第1.0版）",
+    requiredText: "出典：3D都市モデル（Project PLATEAU）渋谷区（2025年度）（https://www.geospatial.jp/ckan/dataset/plateau-13113-shibuya-ku-2025）\n建築物の形状と高さを抽出・簡略化し、市長室の都市模型を作成しました。\nhttps://www.mlit.go.jp/plateau/site-policy/",
+  },
+  {
     title: "久米島 · 地理院タイル",
     category: "terrain",
     author: "国土地理院",
@@ -226,7 +234,7 @@ export const CREDIT_ENTRIES: CreditEntry[] = [
     source: "Freesound",
     url: "https://freesound.org/people/Migfus20/sounds/683268/",
     license: "CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/",
-    note: "Opening scenes and February BGM (bgm-02.opus). Original title: Traveling in the Sea. Converted from MP3 to Ogg Opus at 112 kbps VBR. License verified 2026-11-29.",
+    note: "February BGM (bgm-02.opus). Original title: Traveling in the Sea. Converted from MP3 to Ogg Opus at 112 kbps VBR. License verified 2026-11-29.",
   },
   {
     title: "Emotional Piano",
@@ -254,15 +262,6 @@ export const CREDIT_ENTRIES: CreditEntry[] = [
     url: "https://freesound.org/people/Migfus20/sounds/683270/",
     license: "CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/",
     note: "October BGM (bgm-10.opus). Original title: I Got Lost. Converted from MP3 to Ogg Opus at 112 kbps VBR. License verified 2026-11-29.",
-  },
-  {
-    title: "LevelBGM",
-    category: "bgm",
-    author: "Colin.LeBlanc.Sound",
-    source: "Freesound",
-    url: "https://freesound.org/people/Colin.LeBlanc.Sound/sounds/796080/",
-    license: "CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/",
-    note: "Final city scene BGM (bgm-opening-city.opus). Gain reduced by 11 dB and converted from WAV to Ogg Opus at 112 kbps VBR. License verified 2026-11-29.",
   },
   {
     title: "Relaxing Orchestra Music (Village)",

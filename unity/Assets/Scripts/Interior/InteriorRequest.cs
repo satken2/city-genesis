@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -44,6 +45,7 @@ public sealed class InteriorEnterRequest
 /// </summary>
 public sealed class InteriorUpdateRequest
 {
+    public Dictionary<string, string> Labels = new Dictionary<string, string>();
     public Dictionary<string, object> Payload = new Dictionary<string, object>();
 
     public string GetString(string key, string fallback = null)
@@ -51,6 +53,14 @@ public sealed class InteriorUpdateRequest
         if (Payload != null && Payload.TryGetValue(key, out object value) && value != null)
             return value.ToString();
         return fallback;
+    }
+
+    public bool GetBool(string key, bool fallback = false)
+    {
+        if (Payload == null || !Payload.TryGetValue(key, out object value) || value == null)
+            return fallback;
+        if (value is bool b) return b;
+        return bool.TryParse(value.ToString(), out bool parsed) ? parsed : fallback;
     }
 }
 
@@ -69,7 +79,16 @@ public struct InteriorViewConfig
     public float NearClipPlane;
     public bool HasWindow;
     public Vector3 WindowCenterLocal;
+    public Pose? ExitSeatLocal;
+    public bool HasMoveBounds;
+    public Vector2 MoveBoundsMinXZ;
+    public Vector2 MoveBoundsMaxXZ;
     public string DefaultExitTransition;
+    public bool CurtainStartsClosed;
+    public bool OpenCurtainOnReveal;
+    public bool AutoExitAfterCurtain;
+    public bool ReturnToSavedCameraOnExit;
+    public bool AllowEscapeExit;
 }
 
 /// <summary>
@@ -84,7 +103,18 @@ public interface IInteriorRoomBuilder
         List<InteriorHotspot> hotspots,
         out InteriorViewConfig viewConfig);
 
+    bool TrySeamlessTransition(
+        Transform root,
+        InteriorEnterRequest request,
+        InteriorPlacementResult placement,
+        List<InteriorHotspot> hotspots,
+        MonoBehaviour coroutineHost,
+        Action<GameObject> onSubtreeAdded,
+        out InteriorViewConfig viewConfig);
+
     void UpdateRoom(InteriorUpdateRequest update);
+
+    void SetCurtainOpen(float open01);
 
     void Dispose();
 }

@@ -603,6 +603,7 @@
     "policy": "single",
     "chromeless": true,
     "empty_shell": true,
+    "headless": true,
     "actions": []
   },
   "mayor_office_name": {

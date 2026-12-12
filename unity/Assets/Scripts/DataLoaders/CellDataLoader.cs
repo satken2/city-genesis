@@ -447,14 +447,18 @@ public class CellDataLoader : MonoBehaviour
     /// <summary>
     /// Start object loading once the current batch's overview terrain is ready and the camera stops. While moving, batches are canceled by successors at each throttle interval;
     /// fetching and discarding them would congest the core and delay terrain tile responses too.
-    /// The citywide overview fills the resident area meanwhile.
+    /// During the hidden initial load (!isInitialLoadComplete), wait for the initial resident terrain tiles before starting object managers so parcels, paths, intersections,
+    /// props, and buildings are built once at final terrain height rather than rebuilt when tiles arrive.
     /// </summary>
     private IEnumerator StartObjectLoadWhenSettled()
     {
         try
         {
             while (pendingObjectLoad != null
-                && (overviewReadyBatch != activeLoadBatch || hasDeferredCameraCell || Time.unscaledTime < nextCameraBatchTime))
+                && (overviewReadyBatch != activeLoadBatch
+                    || (!isInitialLoadComplete && terrainManager != null)
+                    || hasDeferredCameraCell
+                    || Time.unscaledTime < nextCameraBatchTime))
                 yield return null;
         }
         finally { objectLoadWaiter = null; }
@@ -542,9 +546,28 @@ public class CellDataLoader : MonoBehaviour
     public void ReloadAllData()
     {
         Debug.Log("CellDataLoader: ReloadAllData invoked.");
+        bool resumingFreshSession = loadSuspendedUntilReload
+            && currentCenterCell.x == int.MinValue && currentCenterCell.y == int.MinValue;
         loadSuspendedUntilReload = false;
         int ticket = CityDataCache.Ensure().RequestSync();
-        if (reloadAfterSync != null) RenderWorkScheduler.Stop(this, reloadAfterSync);
+        if (reloadAfterSync != null)
+        {
+            RenderWorkScheduler.Stop(this, reloadAfterSync);
+            reloadAfterSync = null;
+        }
+        if (resumingFreshSession)
+        {
+            // All managers were cleared by session:reset, so there is no stale geometry to invalidate once Sync completes.
+            // Start non-cell session refreshes and let CameraCellChecker trigger the single initial load batch while
+            // CityDataCache syncs in parallel (PropManager automatically upgrades ForestOverview if built before Sync finishes).
+            RopewayNetworkStore.Instance?.RequestRefresh();
+            TransitDataStore.Instance?.Refresh();
+            StartCoroutine(CityInsignia.Refresh());
+            StartCoroutine(CityInfoStore.RefreshEpoch());
+            AlertManager.Instance?.Refresh();
+            CameraCellChecker.Instance?.ResetViewState();
+            return;
+        }
         reloadAfterSync = RenderWorkScheduler.Start(this, ReloadAfterSync(ticket), "CellDataLoader", () => false);
     }
 

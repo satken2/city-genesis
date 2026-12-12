@@ -149,7 +149,7 @@ globalThis.fetch = async (input, init) => {
   listFetches++;
   return new Response(JSON.stringify({ scenarios: Object.fromEntries(entries.map(value => [value.id, value])),
     tutorials: Object.fromEntries(TUTORIAL_SCENARIOS.map(({ id }) => [id, { id, compatibility: { loadable: true },
-      scenario_fixed_options: ["city_name", "language", "simulation_days", "ground_cover"] }])),
+      scenario_fixed_options: ["language", "simulation_days", "ground_cover", "skip_construction", "free_supply"] }])),
     upload_available: false }));
 };
 const settle = () => act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
@@ -781,10 +781,13 @@ assert.equal(container.innerHTML, "", "the mayor's office briefing renders on th
 const enterCall = lastCall("send_window_action");
 assert.equal(enterCall.action, "interior:enter");
 assert.equal(enterCall.params.kind, "mayor_office");
-assert.equal(enterCall.params.variant, "windowless", "without a city hall, the mayor's office uses the windowless room");
-assert.deepEqual(enterCall.params.keep_window_types, ["tips", "development_notice", "mayor_office_name", "city_insignia"],
-  "tips, notice, and edit popups stay visible over the 3D room");
+assert.equal(enterCall.params.variant, "windowed", "even without a city hall, the mayor's office uses the windowed room");
+assert.equal(enterCall.params.payload.curtain_closed, true, "curtains start closed until game:reveal");
+assert.deepEqual(enterCall.params.keep_window_types, ["tips", "development_notice", "mayor_office_name", "city_insignia", "confirm_dialog"],
+  "tips, notice, confirm, and edit popups stay visible over the 3D room");
 assert.ok("mayor_nameplate_png_base64" in enterCall.params.payload, "interior:enter includes the desk mayor nameplate payload");
+assert.ok("nameplate_png_base64" in enterCall.params.payload, "new game includes the city plaque");
+assert.ok(!("mayor_caption_png_base64" in enterCall.params.payload), "the portrait belongs to the menu");
 assert.ok("whiteboard_png_base64" in enterCall.params.payload, "interior:enter includes the 3D whiteboard briefing payload");
 
 await act(async () => {
@@ -793,6 +796,7 @@ await act(async () => {
 await settle();
 assert.equal(lastCall("send_window_action").action, "interior:update", "Steam persona fallback from Unity updates the desk mayor nameplate");
 assert.ok("mayor_nameplate_png_base64" in lastCall("send_window_action").params.payload);
+assert.ok(!("mayor_caption_png_base64" in lastCall("send_window_action").params.payload), "the fallback updates only the desk");
 
 await act(async () => { await emit("interior:hotspot_clicked", { kind: "mayor_office", hotspot: "city_flag" }); });
 await settle();
@@ -828,6 +832,70 @@ await act(async () => { await emit("interior:hotspot_clicked", { kind: "mayor_of
 await settle();
 assert.equal(scenarioClosed, 1, "clicking the chair closes the mayor's office controller");
 saveRequests.length = 0;
+await act(async () => { root.unmount(); });
+
+// チュートリアル開始演出(tutorialId指定): シナリオと同じ市長室でホワイトボードを描画し、都市名・市旗編集と就任退出を許可する。
+let tutorialMayorClosed = 0;
+root = createRoot(container);
+await act(async () => {
+  root.render(
+    <MayorOfficeLetterWindow
+      apiBaseUrl="http://test"
+      tutorialId={firstTutorial}
+      onClose={() => { tutorialMayorClosed++; }}
+    />,
+  );
+});
+await settle();
+const tutorialEnterCall = lastCall("send_window_action");
+assert.equal(tutorialEnterCall.action, "interior:enter");
+assert.equal(tutorialEnterCall.params.variant, "windowed", "tutorials use the same windowed mayor's office intro as scenarios");
+assert.equal(tutorialEnterCall.params.payload.curtain_closed, true);
+assert.equal(tutorialEnterCall.params.payload.nameplate_editable, true, "tutorials do not block city renaming in the mayor's office");
+assert.equal(tutorialEnterCall.params.payload.auto_exit_after_curtain, undefined, "tutorials wait for taking office instead of auto-exiting");
+assert.ok("whiteboard_png_base64" in tutorialEnterCall.params.payload, "tutorial mayor's office renders the briefing whiteboard");
+await act(async () => { await emit("interior:hotspot_clicked", { kind: "mayor_office", hotspot: "city_flag" }); });
+await settle();
+assert.equal(lastCall("open_registered_window").windowType, "city_insignia");
+await act(async () => { await emit("interior:hotspot_clicked", { kind: "mayor_office", hotspot: "nameplate" }); });
+await settle();
+assert.equal(lastCall("open_registered_window").windowType, "mayor_office_name");
+await act(async () => { await emit("interior:hotspot_clicked", { kind: "mayor_office", hotspot: "mayor_chair" }); });
+await settle();
+assert.equal(tutorialMayorClosed, 1, "clicking the chair exits the tutorial mayor's office");
+await act(async () => { root.unmount(); });
+
+// セーブデータのロード演出(scenario=null): 閉じたカーテンで市長室へ入り、自動退室完了(active:false)で閉じる。
+let loadRevealClosed = 0;
+root = createRoot(container);
+await act(async () => {
+  root.render(<MayorOfficeLetterWindow apiBaseUrl="http://test" scenario={null} onClose={() => { loadRevealClosed++; }} />);
+});
+await settle();
+const loadRevealEnter = lastCall("send_window_action");
+assert.equal(loadRevealEnter.action, "interior:enter");
+assert.equal(loadRevealEnter.params.variant, "load_reveal", "saved-game load opens the mayor's office in load_reveal mode");
+assert.equal(loadRevealEnter.params.payload.curtain_closed, true, "load_reveal curtains start closed");
+assert.equal(loadRevealEnter.params.payload.auto_exit_after_curtain, true, "load_reveal flies out after the curtains open");
+assert.deepEqual(loadRevealEnter.params.keep_window_types, ["tips"]);
+assert.ok(!("nameplate_png_base64" in loadRevealEnter.params.payload));
+assert.ok(!("mayor_caption_png_base64" in loadRevealEnter.params.payload));
+await act(async () => {
+  await emit("interior:state", { active: false, kind: "mayor_office", building_id: null, reason: "exited", is_menu: false });
+});
+await settle();
+assert.equal(loadRevealClosed, 1, "exiting after the load reveal closes the headless controller");
+await act(async () => { root.unmount(); });
+
+root = createRoot(container);
+await act(async () => {
+  root.render(<MayorOfficeLetterWindow apiBaseUrl="http://test" mode="visit" onClose={() => {}} />);
+});
+await settle();
+const visitEnter = lastCall("send_window_action");
+assert.equal(visitEnter.action, "interior:enter");
+assert.ok(!("nameplate_png_base64" in visitEnter.params.payload));
+assert.ok(!("mayor_caption_png_base64" in visitEnter.params.payload));
 await act(async () => { root.unmount(); });
 
 // クリア済みの札: プロフィールの記録と照らし、タイルの右上と詳細に出す。チュートリアルは教材ID、シナリオは一覧のidで引く。

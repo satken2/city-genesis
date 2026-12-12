@@ -6,7 +6,7 @@ import { DEVELOPMENT } from "./config";
 import { requireApiSuccess } from "../../src/utils/api";
 import { emit } from "./events";
 import * as host from "./host";
-import { armHudGuide, closeHudGuide, startHudGuideIfDue } from "./hudGuide";
+import { armHudGuide, closeHudGuide, startPostIntroGuidesIfDue } from "./hudGuide";
 import { sendUiAction } from "./ipc";
 import { apiBase, fetchWithTimeout, sleep } from "./net";
 import { hideOpeningForCity, showMenu } from "./opening";
@@ -32,6 +32,30 @@ const PLAY_MODE_SCENARIO = 1;
 const PLAY_MODE_TUTORIAL = 2;
 const GAME_VERIFIED = 0;
 const POLL_INTERVAL_MS = 5000;
+
+let pollWakeupGeneration = 0;
+let pollWakeupResolve: (() => void) | null = null;
+
+/** Wake session polling immediately so completed session creation does not wait out the 5-second sleep. */
+function wakeSessionPoll(): void {
+  pollWakeupGeneration += 1;
+  const resolve = pollWakeupResolve;
+  pollWakeupResolve = null;
+  resolve?.();
+}
+
+function waitPollInterval(sinceGeneration: number): Promise<void> {
+  if (pollWakeupGeneration !== sinceGeneration) return Promise.resolve();
+  return new Promise((resolve) => {
+    const finish = () => {
+      clearTimeout(timer);
+      if (pollWakeupResolve === finish) pollWakeupResolve = null;
+      resolve();
+    };
+    const timer = setTimeout(finish, POLL_INTERVAL_MS);
+    pollWakeupResolve = finish;
+  });
+}
 
 export function requireBackend(): void {
   if (!state.backendHealth.connected) throw "BACKEND_DISCONNECTED";
@@ -117,6 +141,7 @@ function emitSessionState(currentSaveId: string | null, session: unknown, city: 
     apiBaseUrl: state.apiBaseUrl,
     isLoading: state.isLoading,
     tutorialId: state.tutorialId,
+    tutorialPending: state.tutorialPendingShow,
     coreVersion: cachedCoreVersion(),
     backendConnected: connected,
   });
@@ -139,6 +164,11 @@ export function beginInitialLoading(needsSetup: boolean): number {
   state.awaitingParameterSetup = false;
   state.tutorialId = null;
   state.introDialog = null;
+  state.pendingLoadReveal = false;
+  state.gameControlsShown = false;
+  state.pendingMayorOffice = false;
+  state.pendingNoticeWindow = false;
+  state.tutorialPendingShow = false;
   // Notify windows immediately so HUD, hint bar, and BGM react before the next 5-second poll.
   emitSessionState(null, state.sessionState, null, state.backendHealth.connected);
   closeHudGuide();
@@ -163,6 +193,11 @@ function abortInitialLoading(): void {
   state.loadingStarted = false;
   state.graphicLoadReady = false;
   state.needsParameterSetup = false;
+  state.pendingLoadReveal = false;
+  state.gameControlsShown = false;
+  state.pendingMayorOffice = false;
+  state.pendingNoticeWindow = false;
+  state.tutorialPendingShow = false;
   // If a session still exists, rebuild the display on the next poll to recover.
   state.lastSessionId = null;
   const connected = state.backendHealth.connected;
@@ -187,16 +222,33 @@ export function sendGameStartIpc(): void {
   }
 }
 
-export function openMayorOfficeIfNeeded(scenario: unknown): void {
-  if (!scenario || typeof scenario !== "object") return;
+export type MayorOfficeMode =
+  | { kind: "scenario"; scenario: unknown }
+  | { kind: "tutorial"; tutorialId: string }
+  | { kind: "load_reveal" };
+
+export function openMayorOfficeIfNeeded(mode: MayorOfficeMode): void {
+  if (state.pendingMayorOffice || !state.graphicConnected) return;
   for (const w of state.openWindows.values()) {
     if (!w.hidden && w.windowType === "mayor_office_letter") return;
   }
+  const loadingId = state.loadingId;
+  state.pendingMayorOffice = true;
+  const extra = mode.kind === "scenario"
+    ? { scenario: mode.scenario, openedAt: Date.now() }
+    : mode.kind === "tutorial"
+      ? { tutorialId: mode.tutorialId, openedAt: Date.now() }
+      : { mode: "load_reveal", openedAt: Date.now() };
   openWindow({
     window_type: "mayor_office_letter",
     entity: null,
-    params: { preferred_position: null, extra: { scenario, openedAt: Date.now() } },
-  }).catch((error) => console.error("[openMayorOfficeIfNeeded] Failed to open mayor's office controller:", error));
+    params: { preferred_position: null, extra },
+  })
+    .catch((error) => console.error("[openMayorOfficeIfNeeded] Failed to open mayor's office controller:", error))
+    .finally(() => {
+      if (state.loadingId === loadingId) state.pendingMayorOffice = false;
+      startPostIntroGuidesIfDue();
+    });
 }
 
 function showGameControls(): void {
@@ -204,20 +256,27 @@ function showGameControls(): void {
   setHudVisible(true);
   showHintbarIfEnabled();
   reapplyUiCloak();
+  const loadingId = state.loadingId;
+  const tutorialId = state.tutorialId;
   const introDialog = state.introDialog;
   state.introDialog = null;
+  state.gameControlsShown = true;
+  state.tutorialPendingShow = tutorialId !== null;
   armHudGuide();
-  // Show the tutorial window before the guide so the overlay covers it, but send tutorial:show after the guide
-  // state so the tutorial waits for the guide before opening its introduction.
-  if (state.tutorialId !== null) host.show("tutorial");
-  if (introDialog === null) startHudGuideIfDue();
-  if (state.tutorialId !== null) emit("tutorial:show", state.tutorialId);
   if (introDialog !== null) {
     const nextScenario = (introDialog as Record<string, unknown>)?.nextScenario;
-    if (nextScenario) openMayorOfficeIfNeeded(nextScenario);
+    if (nextScenario) openMayorOfficeIfNeeded({ kind: "scenario", scenario: nextScenario });
+    state.pendingNoticeWindow = true;
     openWindow({ window_type: "development_notice", entity: null, params: { preferred_position: null, extra: introDialog } })
-      .catch((error) => console.error("[showGameControls] Failed to open notice window:", error));
+      .catch((error) => console.error("[showGameControls] Failed to open notice window:", error))
+      .finally(() => {
+        if (state.loadingId === loadingId) state.pendingNoticeWindow = false;
+        startPostIntroGuidesIfDue();
+      });
+  } else if (tutorialId !== null) {
+    openMayorOfficeIfNeeded({ kind: "tutorial", tutorialId });
   }
+  startPostIntroGuidesIfDue();
 }
 
 /** Clear the display and wait state on session end, session loss, or a persistent connection failure in development builds. */
@@ -235,6 +294,11 @@ function returnToTopmenu(): number {
   state.awaitingParameterSetup = false;
   state.tutorialId = null;
   state.introDialog = null;
+  state.pendingLoadReveal = false;
+  state.gameControlsShown = false;
+  state.pendingMayorOffice = false;
+  state.pendingNoticeWindow = false;
+  state.tutorialPendingShow = false;
   state.notificationQueue = [];
   const connected = state.backendHealth.connected;
   emitSessionState(null, clearedSessionPayload(previousSession, connected), null, connected);
@@ -248,12 +312,12 @@ function returnToTopmenu(): number {
   host.hide("hintbar");
   host.hide("tutorial");
   emit("tutorial:hide", null);
-  showMenu();
   try {
     sendUiAction("", null, "game:end", {});
   } catch {
     // Continue returning to the menu even when Unity is disconnected.
   }
+  showMenu();
   return loadingId;
 }
 
@@ -266,6 +330,7 @@ function disconnectedSessionState(coreVersion: unknown) {
     apiBaseUrl: state.apiBaseUrl,
     isLoading: false,
     tutorialId: null,
+    tutorialPending: false,
     coreVersion: coreVersion ?? null,
     backendConnected: false,
   };
@@ -297,8 +362,9 @@ export async function startSessionPolling(): Promise<void> {
   }
 
   while (!state.shutdown) {
+    const pollGeneration = pollWakeupGeneration;
     if (!state.apiBaseUrl) {
-      await sleep(POLL_INTERVAL_MS);
+      await waitPollInterval(pollGeneration);
       continue;
     }
     const base = apiBase();
@@ -311,12 +377,12 @@ export async function startSessionPolling(): Promise<void> {
     if (!sessionData) {
       if (!observeBackend(false)) break;
       if (state.lastSessionId === null && !state.isLoading) emit("session-state", disconnectedSessionState(core.core_version));
-      await sleep(POLL_INTERVAL_MS);
+      await waitPollInterval(pollGeneration);
       continue;
     }
     if (state.graphicContractError !== null) {
       if (!observeBackend(true)) break;
-      await sleep(POLL_INTERVAL_MS);
+      await waitPollInterval(pollGeneration);
       continue;
     }
 
@@ -369,7 +435,7 @@ export async function startSessionPolling(): Promise<void> {
     if (!observeBackend(true)) break;
     if (state.loadingId !== expectedLoadingId) continue;
     emitSessionState(currentSaveId, sessionData, cityData, true);
-    await sleep(POLL_INTERVAL_MS);
+    await waitPollInterval(pollGeneration);
   }
 }
 
@@ -431,7 +497,7 @@ export async function createSession(args: CreateSessionArgs): Promise<void> {
   closeAllPopupWindows();
   beginInitialLoading(scenarioId === null && playMode === PLAY_MODE_NORMAL);
   state.isLoading = true;
-  state.tutorialId = playMode === PLAY_MODE_TUTORIAL ? (args.tutorialId ?? "basic") : null;
+  state.tutorialId = playMode === PLAY_MODE_TUTORIAL ? (args.tutorialId ?? "controls") : null;
   state.introDialog = args.introDialog ?? null;
 
   const query = new URLSearchParams();
@@ -462,6 +528,7 @@ export async function startLoadGame(args: { saveId: string; acceptBalanceChange?
   // ロードを確定したら、前の都市に結び付いた詳細パネルなどを一掃する。
   closeAllPopupWindows();
   beginInitialLoading(false);
+  state.pendingLoadReveal = true;
   const query = new URLSearchParams({ save_id: args.saveId, accept_balance_change: String(accepted) });
   await postSessionStart(`${apiBase()}/api/v1/sessions?${query}`, "start_load_game");
 }
@@ -502,6 +569,7 @@ async function postSessionStart(url: string, what: string): Promise<void> {
     await requireApiSuccess(response);
   }
   state.backendLoadComplete = true;
+  wakeSessionPoll();
 }
 
 /** フリーモードの新規ゲームで、パラメータ設定を終えたあとに HUD を出す(`finish_parameter_setup`)。 */

@@ -408,7 +408,9 @@ function App() {
           <MayorOfficeLetterWindow
             key={String(windowExtra(context)?.openedAt ?? "")}
             apiBaseUrl={context.api_base_url}
-            scenario={windowExtra(context)?.scenario as ScenarioIntro}
+            mode={(windowExtra(context)?.mode as "load_reveal" | "visit" | undefined) ?? null}
+            scenario={(windowExtra(context)?.scenario as ScenarioIntro | undefined) ?? null}
+            tutorialId={(windowExtra(context)?.tutorialId as string | undefined) ?? null}
             onClose={closeWindow}
           />
         </Suspense>

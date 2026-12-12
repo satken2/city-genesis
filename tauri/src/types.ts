@@ -29,6 +29,8 @@ export type WindowDefinition = {
   empty_shell?: boolean;
   /** Omit the title bar (drag area and close button); the panel fills the window and handles closing. */
   chromeless?: boolean;
+  /** Keep the popup hidden without showing or focusing it (for background controllers). */
+  headless?: boolean;
 };
 
 export type WindowContext = {

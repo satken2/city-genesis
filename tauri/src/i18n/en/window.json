@@ -166,15 +166,10 @@
   },
   "opening": {
     "welcome": "Welcome to City Genesis.\nYou’re the mayor. Together with the people who settle here, you’ll grow a city.",
-    "plain": "There are no roads or houses yet.\nThe trees sway in the wind, and birdsong carries through the branches.",
-    "firstRoad": "Where would you lay the first road?\nAlong the edge of the woods, perhaps, or straight down to the sea.",
-    "village": "One road and a handful of homes. A town begins.\nThe people here make their living farming small plots of land.",
-    "cityChoice": "Will you build a small town where a few people can take life slowly, or a big city lined with high-rises?\nAs mayor, the choice is yours.",
-    "city": "This all began with a single road.\nWhat kind of city will you build here?",
-    "ready": "Are you ready?\nSelect “$t(opening.start)” to start the game.",
+    "mayorOffice": "This is your office as mayor.\nFrom here, you can start a new city or load a saved game.",
+    "trophies": "As you play, trophies and medals honoring your achievements will be displayed in this room.\nLeave your mark on the city and fill this office with pride.",
     "start": "Start building your city",
     "skip": "Skip",
-    "tutorialConfirm": "Would you like to start the tutorial?",
     "yes": "Yes",
     "no": "No"
   },

@@ -57,6 +57,15 @@ public class GraphicsSettingsPanel : MonoBehaviour
         EventSystem.current?.SetSelectedGameObject(null);
     }
 
+    /// <summary>Close the panel if it is currently open (e.g. when entering an interior room).</summary>
+    public void HidePanel()
+    {
+        if (panel != null && panel.gameObject.activeSelf)
+        {
+            panel.gameObject.SetActive(false);
+        }
+    }
+
     /// <summary>
     /// Build the panel on the root canvas, anchored to its center so it stays centered when the window is resized.
     /// It goes right after the canvas child holding the button, so it draws over the button row and below later canvas children such as the loading overlay.

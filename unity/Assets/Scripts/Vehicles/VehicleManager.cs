@@ -159,10 +159,11 @@ public partial class VehicleManager : MonoBehaviour
             if (active.Count > 0 || roads.Count > 0 || roadWorker != null || accessWorker != null) ClearVehicles();
             return;
         }
-        if (!poolWarmStarted && ModelManager.Instance != null)
+        if (!poolWarmStarted && ModelManager.Instance != null
+            && !(GameStateManager.Instance != null && GameStateManager.Instance.IsInitialLoading))
         {
             poolWarmStarted = true;
-            RenderWorkScheduler.Start(this, WarmPool(), "vehicleWarmup", () => false);
+            RenderWorkScheduler.Start(this, WarmPool(), "vehicleWarmup", () => false, RenderWorkPriority.Low);
         }
         float dt = Time.deltaTime;
         if (dt <= 0) return;

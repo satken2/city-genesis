@@ -678,6 +678,9 @@ pub fn set_ui_cloaked(app: &AppHandle, state: &SharedState, cloaked: bool, keep_
         guard.ui_cloak_keep_types = if cloaked { keep_window_types } else { Vec::new() };
     }
     reapply_ui_cloak(app, state);
+    if !cloaked {
+        crate::start_post_intro_guides_if_due(app, state);
+    }
 }
 
 /// Reapply the active UI cloak state to all existing windows. Called whenever a popup opens or is
@@ -831,11 +834,11 @@ pub fn record_window_geometry(app: &AppHandle, state: &SharedState, label: &str,
             return;
         };
         let wt = window.window_type.clone();
-        let docked = guard
-            .registry
-            .get(&wt)
-            .map(|d| is_docked_layout(&d.layout))
-            .unwrap_or(false);
+        let def = guard.registry.get(&wt);
+        if def.is_some_and(|d| d.headless) {
+            return;
+        }
+        let docked = def.map(|d| is_docked_layout(&d.layout)).unwrap_or(false);
         (wt, docked)
     };
 
@@ -1178,16 +1181,16 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
         }
 
         if let Some(window) = app.get_webview_window(&label) {
-            // Hidden maximized windows cannot be repositioned on destination changes (`reset_window_geometries`), so move them to the destination here.
-            if definition.maximized {
-                let target = popup_target(&app, &state);
-                if !is_on_monitor(&window, target.monitor.as_ref()) {
-                    place_popup(&window, compute_window_geometry(&definition, &payload, None, &target), true);
+            if !definition.headless {
+                // Hidden maximized windows cannot be repositioned on destination changes (`reset_window_geometries`), so move them to the destination here.
+                if definition.maximized {
+                    let target = popup_target(&app, &state);
+                    if !is_on_monitor(&window, target.monitor.as_ref()) {
+                        place_popup(&window, compute_window_geometry(&definition, &payload, None, &target), true);
+                    }
                 }
-            }
-            show_window(&window)?;
-            reapply_ui_cloak(&app, &state);
-            if payload.window_type != "mayor_office_letter" {
+                show_window(&window)?;
+                reapply_ui_cloak(&app, &state);
                 focus_window(&window);
             }
             if let Some(context) = state.lock().to_context(&label) {
@@ -1222,7 +1225,8 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
         let title = definition.title.clone();
         let params_value = serde_json::to_value(payload.params.clone()).unwrap_or(Value::Null);
 
-        let placement = compute_window_geometry(&definition, &payload, saved_geometry, &target);
+        let placement = (!definition.headless)
+            .then(|| compute_window_geometry(&definition, &payload, saved_geometry, &target));
 
         {
             let mut guard = state.lock();
@@ -1243,11 +1247,11 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
 
         if let Some(window) = app.get_webview_window(&label) {
             let _ = window.set_title(&title);
-            let _ = window.set_resizable(definition.resizable);
-            place_popup(&window, placement, definition.maximized);
-            show_window(&window)?;
-            reapply_ui_cloak(&app, &state);
-            if payload.window_type != "mayor_office_letter" {
+            if let Some(placement) = placement {
+                let _ = window.set_resizable(definition.resizable);
+                place_popup(&window, placement, definition.maximized);
+                show_window(&window)?;
+                reapply_ui_cloak(&app, &state);
                 focus_window(&window);
             }
             if let Some(context) = state.lock().to_context(&label) {
@@ -1291,13 +1295,14 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
         .always_on_top(true);
 
     // Maximization uses the current monitor, so move to the destination before maximizing.
+    // Headless windows stay hidden so they never show a frame, shadow, or steal focus.
     let window = build_placed(builder, placement, false)?;
-    if definition.maximized {
-        let _ = window.maximize();
-    }
-    show_window(&window)?;
-    reapply_ui_cloak(&app, &state);
-    if payload.window_type != "mayor_office_letter" {
+    if !definition.headless {
+        if definition.maximized {
+            let _ = window.maximize();
+        }
+        show_window(&window)?;
+        reapply_ui_cloak(&app, &state);
         focus_window(&window);
     }
     sync_system_menu_state(&state, false);
@@ -1654,7 +1659,7 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
         "label": label, "window": window_type, "entity": entity_id, "visible": false
     }));
     let _ = app.emit_to("hintbar", "hintbar:set-text", serde_json::json!({ "owner": label, "text": "" }));
-    crate::hud_guide::start_if_due(app, state);
+    crate::start_post_intro_guides_if_due(app, state);
 
     Ok(())
 }
@@ -2148,8 +2153,8 @@ pub fn reset_window_geometries(app: &AppHandle, state: &SharedState) -> Result<(
         let Some(definition) = registry.get(&window_type) else {
             continue;
         };
-        // Moving a hidden maximized window would show it; reposition when reopening instead (`open_window`).
-        if hidden && definition.maximized {
+        // Skip headless windows and hidden maximized windows (unmaximize would show them).
+        if definition.headless || (hidden && definition.maximized) {
             continue;
         }
 
@@ -2282,5 +2287,16 @@ mod tests {
 
         windows.get_mut("popup-2").unwrap().hidden = false;
         assert!(is_system_menu_open(&windows));
+    }
+
+    #[test]
+    fn mayor_office_controller_is_registered_headless() {
+        let registry: crate::messages::WindowRegistry = serde_json::from_str(include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/config/window-registry.json"
+        )))
+        .unwrap();
+        assert!(registry["mayor_office_letter"].headless);
+        assert!(!registry["mayor_office_name"].headless);
     }
 }

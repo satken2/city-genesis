@@ -135,7 +135,8 @@
     "HEIGHTMAP_INVALID": "이 표고 파일은 가져올 수 없습니다. 형식(그레이스케일 PNG 또는 .npy)과 입력값을 확인하세요."
   },
   "mayorOffice": {
-    "chairTooltip": "취임하고 시작",
+    "chairTooltip": "취임하고 시작 (길게 누르기)",
+    "leaveChairTooltip": "방 나가기 (길게 누르기)",
     "mayorTitle": "시장",
     "scenarioBriefingTitle": "시나리오 설명"
   }

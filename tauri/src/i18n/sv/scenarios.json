@@ -135,7 +135,8 @@
     "HEIGHTMAP_INVALID": "Höjdfilen kan inte importeras. Kontrollera formatet (PNG i gråskala eller .npy) och värdena du angav."
   },
   "mayorOffice": {
-    "chairTooltip": "Tillträd och börja",
+    "chairTooltip": "Tillträd och börja (håll in)",
+    "leaveChairTooltip": "Lämna rummet (håll in)",
     "mayorTitle": "Borgmästare",
     "scenarioBriefingTitle": "Scenariobeskrivning"
   }

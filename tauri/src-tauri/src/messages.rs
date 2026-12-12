@@ -147,6 +147,9 @@ pub struct WindowDefinition {
     /// When true, show the window maximized.
     #[serde(default)]
     pub maximized: bool,
+    /// When true, keep the popup hidden without showing or focusing it (for background controllers).
+    #[serde(default)]
+    pub headless: bool,
 }
 
 pub type WindowRegistry = HashMap<String, WindowDefinition>;

@@ -135,7 +135,8 @@
     "HEIGHTMAP_INVALID": "Diese Höhendatei kann nicht importiert werden. Überprüfen Sie das Format (Graustufen-PNG oder .npy) und die eingegebenen Werte."
   },
   "mayorOffice": {
-    "chairTooltip": "Amt antreten & starten",
+    "chairTooltip": "Amt antreten & starten (gedrückt halten)",
+    "leaveChairTooltip": "Raum verlassen (gedrückt halten)",
     "mayorTitle": "Bürgermeister",
     "scenarioBriefingTitle": "Szenariobeschreibung"
   }

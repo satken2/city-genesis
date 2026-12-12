@@ -15,18 +15,30 @@ public static class PerformanceConfig
     private static long CacheBudget(int memoryMiB, int divisor, int minimumMiB, int maximumMiB)
         => (long)System.Math.Max(minimumMiB, System.Math.Min(maximumMiB, memoryMiB / divisor)) * 1024 * 1024;
 
+    private static bool IsInitialLoading =>
+        (GameStateManager.Instance != null && GameStateManager.Instance.IsInitialLoading)
+        || InteriorMode.IsLoadingTransition;
+
     /// <summary>Cooperative yield interval preventing one generator from monopolizing the shared budget.</summary>
-    public static float SliceBudgetMs => Mathf.Max(0.05f, Mathf.Min(0.5f, FrameBudgetMs - (float)RenderWorkScheduler.UsedMs));
+    public static float SliceBudgetMs
+    {
+        get
+        {
+            float maxSlice = IsInitialLoading ? 8f : 0.5f;
+            return Mathf.Max(0.05f, Mathf.Min(maxSlice, FrameBudgetMs - (float)RenderWorkScheduler.UsedMs));
+        }
+    }
     /// <summary>
     /// Maximum per-frame processing time (milliseconds) for operations such as coroutine object generation.
-    /// A fixed share of the actual frame time, never less than that share of the target frame time.
-    /// When frames run slower than the target (heavy rendering during loading), generation keeps the same share of each frame
-    /// instead of a budget sized for the target rate, which would leave loading throughput falling with the frame rate.
+    /// During hidden initial loading, dedicate most of each frame (100ms) to building the scene while keeping
+    /// the window responsive. During interactive play, use a fixed share of the actual frame time, never less
+    /// than that share of the target frame time.
     /// </summary>
     public static float FrameBudgetMs
     {
         get
         {
+            if (IsInitialLoading) return 100f;
             float targetFps = Application.targetFrameRate > 0
                 ? Application.targetFrameRate
                 : 60f;

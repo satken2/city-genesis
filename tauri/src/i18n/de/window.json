@@ -166,15 +166,10 @@
   },
   "opening": {
     "welcome": "Willkommen bei City Genesis.\nSie leiten die Stadt. Gemeinsam mit den Menschen, die sich hier niederlassen, lassen Sie die Stadt wachsen.",
-    "plain": "Noch gibt es weder Straßen noch Häuser.\nDie Bäume wiegen sich im Wind, und in den Zweigen singen Vögel.",
-    "firstRoad": "Wo würden Sie die erste Straße anlegen?\nVielleicht am Waldrand entlang oder geradewegs hinunter zum Meer.",
-    "village": "Eine Straße, ein paar Häuser. So beginnt ein Ort.\nDie Menschen hier leben von dem, was sie auf ihren kleinen Feldern anbauen.",
-    "cityChoice": "Bauen Sie eine Kleinstadt, in der ein paar Menschen in Ruhe leben können, oder eine Großstadt mit Straßenzügen voller Hochhäuser?\nSie leiten die Stadt. Die Entscheidung liegt bei Ihnen.",
-    "city": "Das alles begann mit einer einzigen Straße.\nWas für eine Stadt werden Sie hier bauen?",
-    "ready": "Sind Sie bereit?\nWählen Sie „$t(opening.start)“, um das Spiel zu starten.",
+    "mayorOffice": "Dies ist Ihr Amtszimmer.\nVon hier aus können Sie eine neue Stadt gründen oder einen Spielstand laden.",
+    "trophies": "Im Laufe des Spiels werden in diesem Raum Trophäen und Orden für Ihre Verdienste ausgestellt.\nPrägen Sie die Stadt und schmücken Sie Ihr Amtszimmer mit Ihren Erfolgen.",
     "start": "Stadtbau beginnen",
     "skip": "Überspringen",
-    "tutorialConfirm": "Möchten Sie das Tutorial starten?",
     "yes": "Ja",
     "no": "Nein"
   },

@@ -371,6 +371,9 @@ public partial class TerrainManager : BaseApiDataManager
     /// and memory for height arrays awaiting publication, while allowing next-tile generation during publication.
     /// </summary>
     private const int MAX_PARALLEL_TILE_DOWNLOADS = 4;
+    private const int MAX_PARALLEL_DYNAMIC_CELL_FETCHES = 8;
+    /// <summary>Session-scoped cache of downloaded edited cells so batch cancellation never refetches cells already received.</summary>
+    private readonly Dictionary<Vector2Int, (int editVersion, float[] heights)> fetchedEditedCells = new Dictionary<Vector2Int, (int, float[])>();
 
     /// <summary>
     /// Jobs waiting for fetch slots. <see cref="GrantTileSlots"/> assigns available slots one at a time with view priority.
@@ -401,7 +404,10 @@ public partial class TerrainManager : BaseApiDataManager
     private const float FRESH_BUDGET_RATIO = 0.25f;
     private const int FRESH_BUDGET_MAX_WAIT_FRAMES = 8;
 
-    private static bool HasFreshBudget() => RenderWorkScheduler.UsedMs <= PerformanceConfig.FrameBudgetMs * FRESH_BUDGET_RATIO;
+    private static bool IsInitialLoading =>
+        (GameStateManager.Instance != null && GameStateManager.Instance.IsInitialLoading)
+        || InteriorMode.IsLoadingTransition;
+    private static bool HasFreshBudget() => IsInitialLoading || RenderWorkScheduler.UsedMs <= PerformanceConfig.FrameBudgetMs * FRESH_BUDGET_RATIO;
 
     private bool IsJobCanceled(TileJob job) => job.canceled || job.epoch != clearEpoch;
 
@@ -910,9 +916,12 @@ public partial class TerrainManager : BaseApiDataManager
     {
         for (int i = tileSlotWaiters.Count - 1; i >= 0; i--)
             if (tileSlotWaiters[i].done || IsJobCanceled(tileSlotWaiters[i])) tileSlotWaiters.RemoveAt(i);
-        if (tileSlotWaiters.Count == 0 || activeTileDownloads >= MAX_PARALLEL_TILE_DOWNLOADS) return;
+        int maxParallel = IsInitialLoading
+            ? Mathf.Clamp(SystemInfo.processorCount, MAX_PARALLEL_TILE_DOWNLOADS, 8)
+            : MAX_PARALLEL_TILE_DOWNLOADS;
+        if (tileSlotWaiters.Count == 0 || activeTileDownloads >= maxParallel) return;
         GetStreamViewpoint(out Vector3 camPos, out Vector3 fwd);
-        while (activeTileDownloads < MAX_PARALLEL_TILE_DOWNLOADS && tileSlotWaiters.Count > 0)
+        while (activeTileDownloads < maxParallel && tileSlotWaiters.Count > 0)
         {
             int best = 0;
             float bestScore = float.MaxValue;
@@ -1109,6 +1118,7 @@ public partial class TerrainManager : BaseApiDataManager
         cellVersionsGeneration++;
         surfaceSampler = null;
         nearHeights = null;
+        fetchedEditedCells.Clear();
 
         residentTerrainCells.Clear();
         ClearPrefetch();
@@ -1655,81 +1665,183 @@ public partial class TerrainManager : BaseApiDataManager
         TerrainSurfaceSampler previous = surfaceSampler;
         var edited = new Dictionary<Vector2Int, float[]>();
         var held = new Dictionary<Vector2Int, int>();
+        var toHash = new List<(Vector2Int unityCell, int version, float[] heights)>();
+        var changeFetches = new List<DynamicCellFetch>();
+        var fullFetches = new List<DynamicCellFetch>();
         int size = terrainSettings.cell_size / terrainSettings.dynamic_map_spacing + 1;
+        int expectedBytes = size * size * sizeof(float);
+
         foreach (var item in versions)
         {
+            // Cells with edit_version == 0 are unedited 3x3 neighbors (matching core TerrainSurface) and have no /terrain/dynamic payload.
+            int targetEditVersion = editVersions.TryGetValue(item.Key, out int ev) ? ev : 0;
+            if (targetEditVersion == 0) continue;
+
             Vector2Int backend = UnityCellToBackendCell(item.Key);
             float[] kept = null;
             bool hasKept = previous != null && previous.EditedCells.TryGetValue(backend, out kept);
-            if (previous != null && previous.Version(item.Key) == item.Value)
+            if (hasKept && previous.EditVersion(backend) == targetEditVersion)
             {
-                if (hasKept)
+                edited[backend] = kept;
+                held[backend] = targetEditVersion;
+                if (previous.Version(item.Key) != item.Value)
                 {
-                    edited[backend] = kept;
-                    held[backend] = previous.EditVersion(backend);
+                    uint[] prevBlocks = BlocksAt(item.Key, previous.Version(item.Key));
+                    if (prevBlocks != null) RecordCellBlocks(item.Key, item.Value, prevBlocks);
+                    else toHash.Add((item.Key, item.Value, kept));
                 }
                 continue;
             }
-            float[] heights = null;
-            uint[] blocks = null;
-            if (hasKept)
+            if (fetchedEditedCells.TryGetValue(backend, out var cached)
+                && cached.editVersion == targetEditVersion && cached.heights != null && cached.heights.Length == size * size)
             {
-                using (ApiRequest call = ApiClient.Request("GET",
-                    $"/terrain/dynamic/changes?cell_x={backend.x}&cell_z={backend.y}&since={previous.EditVersion(backend)}", timeoutSeconds: 30))
+                edited[backend] = cached.heights;
+                held[backend] = targetEditVersion;
+                if (BlocksAt(item.Key, item.Value) == null) toHash.Add((item.Key, item.Value, cached.heights));
+                continue;
+            }
+
+            var fetch = new DynamicCellFetch
+            {
+                unityCell = item.Key,
+                backend = backend,
+                version = item.Value,
+                editVersion = targetEditVersion,
+                kept = hasKept ? kept : null,
+                keptEditVersion = hasKept ? previous.EditVersion(backend) : 0,
+                prevVersion = hasKept ? previous.Version(item.Key) : -1,
+            };
+            if (hasKept) changeFetches.Add(fetch);
+            else fullFetches.Add(fetch);
+        }
+
+        // Fetch incremental cell diffs in parallel for previously loaded cells whose edit_version advanced.
+        for (int start = 0; start < changeFetches.Count; start += MAX_PARALLEL_DYNAMIC_CELL_FETCHES)
+        {
+            int count = Mathf.Min(MAX_PARALLEL_DYNAMIC_CELL_FETCHES, changeFetches.Count - start);
+            var requests = new ApiRequest[count];
+            try
+            {
+                for (int i = 0; i < count; i++)
                 {
-                    yield return call.Send();
+                    DynamicCellFetch f = changeFetches[start + i];
+                    requests[i] = ApiClient.Request("GET",
+                        $"/terrain/dynamic/changes?cell_x={f.backend.x}&cell_z={f.backend.y}&since={f.keptEditVersion}",
+                        timeoutSeconds: 30).Begin();
+                }
+                for (int i = 0; i < count; i++)
+                {
+                    yield return requests[i].Send(() => epoch != clearEpoch);
                     if (epoch != clearEpoch) { onDone(null); yield break; }
-                    // 取れなかったとき(この入口を持たないコアなど)は、下でセル全体を取る。
-                    byte[] body = call.Web.result == UnityWebRequest.Result.Success ? call.Web.downloadHandler.data ?? Array.Empty<byte>() : null;
+                    DynamicCellFetch f = changeFetches[start + i];
+                    UnityWebRequest web = requests[i].Web;
+                    byte[] body = web.result == UnityWebRequest.Result.Success ? web.downloadHandler.data ?? Array.Empty<byte>() : null;
                     if (body != null && body.Length == 0)
                     {
-                        heights = kept;
-                        blocks = BlocksAt(item.Key, previous.Version(item.Key));
+                        edited[f.backend] = f.kept;
+                        held[f.backend] = f.editVersion;
+                        fetchedEditedCells[f.backend] = (f.editVersion, f.kept);
+                        uint[] prevBlocks = BlocksAt(f.unityCell, f.prevVersion);
+                        if (prevBlocks != null) RecordCellBlocks(f.unityCell, f.version, prevBlocks);
+                        else toHash.Add((f.unityCell, f.version, f.kept));
                     }
                     else if (body != null)
                     {
-                        var copy = (float[])kept.Clone();
-                        if (TerrainSurfaceSampler.ApplyChanges(body, copy, size)) heights = copy;
+                        var copy = (float[])f.kept.Clone();
+                        if (TerrainSurfaceSampler.ApplyChanges(body, copy, size))
+                        {
+                            edited[f.backend] = copy;
+                            held[f.backend] = f.editVersion;
+                            fetchedEditedCells[f.backend] = (f.editVersion, copy);
+                            toHash.Add((f.unityCell, f.version, copy));
+                        }
+                        else fullFetches.Add(f);
                     }
+                    else fullFetches.Add(f);
                 }
             }
-            if (heights == null)
+            finally
             {
-                using (ApiRequest call = ApiClient.Request("GET", $"/terrain/dynamic?cell_x={backend.x}&cell_z={backend.y}", timeoutSeconds: 30))
-                {
-                    yield return call.Send();
-                    if (epoch != clearEpoch) { onDone(null); yield break; }
-                    if (call.Web.responseCode == 404) continue;
-                    if (call.Web.result != UnityWebRequest.Result.Success)
-                    {
-                        Debug.LogWarning($"編集済み地形セル{backend}の取得失敗: {call.Web.error}");
-                        onDone(null);
-                        yield break;
-                    }
-                    byte[] bytes = call.Web.downloadHandler.data;
-                    if (bytes.Length != size * size * sizeof(float))
-                    {
-                        Debug.LogError($"編集済み地形セル{backend}の大きさが不正です: {bytes.Length}バイト");
-                        onDone(null);
-                        yield break;
-                    }
-                    heights = new float[size * size];
-                    Buffer.BlockCopy(bytes, 0, heights, 0, bytes.Length);
-                }
+                for (int i = 0; i < count; i++) requests[i]?.Dispose();
             }
-            edited[backend] = heights;
-            held[backend] = editVersions.TryGetValue(item.Key, out int editVersion) ? editVersion : 0;
-            if (blocks == null)
-            {
-                float[] nodes = heights;
-                Task<uint[]> hash = BackgroundWork.Run(() => TerrainSurfaceSampler.BlockHashes(nodes, size));
-                yield return Utils.WaitTask(hash);
-                if (epoch != clearEpoch || hash.IsFaulted) { onDone(null); yield break; }
-                blocks = hash.Result;
-            }
-            RecordCellBlocks(item.Key, item.Value, blocks);
         }
+
+        // Fetch full edited cells in parallel waves and retain each received cell in fetchedEditedCells.
+        for (int start = 0; start < fullFetches.Count; start += MAX_PARALLEL_DYNAMIC_CELL_FETCHES)
+        {
+            int count = Mathf.Min(MAX_PARALLEL_DYNAMIC_CELL_FETCHES, fullFetches.Count - start);
+            var requests = new ApiRequest[count];
+            try
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    DynamicCellFetch f = fullFetches[start + i];
+                    requests[i] = ApiClient.Request("GET",
+                        $"/terrain/dynamic?cell_x={f.backend.x}&cell_z={f.backend.y}", timeoutSeconds: 30).Begin();
+                }
+                for (int i = 0; i < count; i++)
+                {
+                    yield return requests[i].Send(() => epoch != clearEpoch);
+                    if (epoch != clearEpoch) { onDone(null); yield break; }
+                    DynamicCellFetch f = fullFetches[start + i];
+                    UnityWebRequest web = requests[i].Web;
+                    if (web.responseCode == 404) continue;
+                    if (web.result != UnityWebRequest.Result.Success)
+                    {
+                        Debug.LogWarning($"編集済み地形セル{f.backend}の取得失敗: {web.error}");
+                        onDone(null);
+                        yield break;
+                    }
+                    byte[] bytes = web.downloadHandler.data;
+                    if (bytes == null || bytes.Length != expectedBytes)
+                    {
+                        Debug.LogError($"編集済み地形セル{f.backend}の大きさが不正です: {bytes?.Length ?? 0}バイト");
+                        onDone(null);
+                        yield break;
+                    }
+                    var heights = new float[size * size];
+                    Buffer.BlockCopy(bytes, 0, heights, 0, expectedBytes);
+                    edited[f.backend] = heights;
+                    held[f.backend] = f.editVersion;
+                    fetchedEditedCells[f.backend] = (f.editVersion, heights);
+                    toHash.Add((f.unityCell, f.version, heights));
+                }
+            }
+            finally
+            {
+                for (int i = 0; i < count; i++) requests[i]?.Dispose();
+            }
+        }
+
+        // Compute block hashes for all newly fetched or modified cells in one background task instead of one wait per cell.
+        if (toHash.Count > 0)
+        {
+            Task<uint[][]> hashTask = BackgroundWork.Run(() =>
+            {
+                var results = new uint[toHash.Count][];
+                for (int i = 0; i < toHash.Count; i++)
+                    results[i] = TerrainSurfaceSampler.BlockHashes(toHash[i].heights, size);
+                return results;
+            });
+            yield return Utils.WaitTask(hashTask);
+            if (epoch != clearEpoch || hashTask.IsFaulted) { onDone(null); yield break; }
+            uint[][] hashes = hashTask.Result;
+            for (int i = 0; i < toHash.Count; i++)
+                RecordCellBlocks(toHash[i].unityCell, toHash[i].version, hashes[i]);
+        }
+
         onDone(new TerrainSurfaceSampler(nearHeights, nearRows, nearCols, terrainSettings, edited, held, versions));
+    }
+
+    private struct DynamicCellFetch
+    {
+        public Vector2Int unityCell;
+        public Vector2Int backend;
+        public int version;
+        public int editVersion;
+        public float[] kept;
+        public int keptEditVersion;
+        public int prevVersion;
     }
 
     private IEnumerator EnsureOverview(long revision, LoadBatch batch)
@@ -2146,15 +2258,28 @@ public partial class TerrainManager : BaseApiDataManager
                     if (!canceled)
                     {
                         staged = new TerrainData { heightmapResolution = res, alphamapResolution = 16, size = terrainSize };
-                        yield return RenderWorkScheduler.Continue;
+                        if (!IsInitialLoading) yield return RenderWorkScheduler.Continue;
                     }
-                    for (int row = 0; row < res && !canceled; row += STREAM_BAND_ROWS)
+                    if (!canceled && IsInitialLoading)
                     {
-                        canceled = IsRequestCanceled(active, epoch);
-                        if (canceled) break;
-                        try { ApplyHeightBand(staged, active.heights, res, row, Mathf.Min(STREAM_BAND_ROWS, res-row)); }
-                        catch (Exception ex) { Debug.LogException(ex); canceled = true; break; }
-                        yield return RenderWorkScheduler.Continue;
+                        // While hidden behind the loading overlay, upload the full tile in one call rather than 9 per-frame bands.
+                        try
+                        {
+                            staged.SetHeightsDelayLOD(0, 0, active.heights);
+                            Utils.InvalidateHeightCache();
+                        }
+                        catch (Exception ex) { Debug.LogException(ex); canceled = true; }
+                    }
+                    else
+                    {
+                        for (int row = 0; row < res && !canceled; row += STREAM_BAND_ROWS)
+                        {
+                            canceled = IsRequestCanceled(active, epoch);
+                            if (canceled) break;
+                            try { ApplyHeightBand(staged, active.heights, res, row, Mathf.Min(STREAM_BAND_ROWS, res-row)); }
+                            catch (Exception ex) { Debug.LogException(ex); canceled = true; break; }
+                            yield return RenderWorkScheduler.Continue;
+                        }
                     }
                     ReturnHeightBuffer(active.heights);
                     active.heights = null;
@@ -2166,7 +2291,7 @@ public partial class TerrainManager : BaseApiDataManager
                         {
                             try { staged.SyncHeightmap(); }
                             catch (Exception ex) { Debug.LogException(ex); canceled = true; }
-                            yield return RenderWorkScheduler.Continue;
+                            if (!IsInitialLoading) yield return RenderWorkScheduler.Continue;
                         }
                     }
                     if (!canceled)
@@ -2805,7 +2930,6 @@ public partial class TerrainManager : BaseApiDataManager
     /// </summary>
     public Terrain GetTerrainAtPosition(Vector3 position)
     {
-        if (OpeningMovie.TryGetTerrain(position, out var openingTile)) return openingTile;
         int cx = Mathf.FloorToInt(position.x / terrainSize.x);
         int cz = Mathf.FloorToInt(position.z / terrainSize.z);
         if (TryGetVisibleTile(cx, cz, out Terrain terrain)) return terrain;
@@ -3141,7 +3265,7 @@ public partial class TerrainManager : BaseApiDataManager
     {
         get
         {
-            int groundCover = groundCoverPreview != 0 ? groundCoverPreview : OpeningMovie.GroundCover ?? cityGroundCover;
+            int groundCover = groundCoverPreview != 0 ? groundCoverPreview : cityGroundCover;
             if (groundCoverPalette == null && !groundCoverPaletteResolved)
             {
                 groundCoverPaletteResolved = true;

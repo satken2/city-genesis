@@ -48,15 +48,6 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
         OnEnable();
     }
 
-    internal IEnumerator PrepareWhileHidden()
-    {
-        while (jobs != null && completed < jobs.Count)
-        {
-            BuildNext();
-            yield return RenderWorkScheduler.Continue;
-        }
-    }
-
     private void OnEnable()
     {
         if (jobs == null || completed >= jobs.Count || !isActiveAndEnabled) return;

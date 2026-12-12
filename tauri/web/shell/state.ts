@@ -32,6 +32,7 @@ export interface WindowDefinition {
   width_ratio: number | null;
   height_ratio: number | null;
   maximized: boolean;
+  headless: boolean;
 }
 
 export interface EntityRef {
@@ -99,6 +100,7 @@ function normalizeDefinition(raw: Record<string, unknown>): WindowDefinition {
     width_ratio: (raw.width_ratio as number | undefined) ?? null,
     height_ratio: (raw.height_ratio as number | undefined) ?? null,
     maximized: raw.maximized === true,
+    headless: raw.headless === true,
   };
 }
 
@@ -130,6 +132,11 @@ export const state = {
   loadingStarted: false,
   tutorialId: null as string | null,
   introDialog: null as unknown,
+  pendingLoadReveal: false,
+  gameControlsShown: false,
+  pendingMayorOffice: false,
+  pendingNoticeWindow: false,
+  tutorialPendingShow: false,
   hudGuide: "idle" as "idle" | "waiting" | "showing",
   parameterSetupEditMode: false,
   notificationQueue: [] as NotificationPayload[],

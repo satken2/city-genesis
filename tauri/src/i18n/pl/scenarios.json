@@ -135,7 +135,8 @@
     "HEIGHTMAP_INVALID": "Nie można zaimportować tego pliku wysokości. Sprawdź format (PNG w skali szarości lub .npy) i wprowadzone wartości."
   },
   "mayorOffice": {
-    "chairTooltip": "Obejmij urząd i rozpocznij",
+    "chairTooltip": "Obejmij urząd i rozpocznij (przytrzymaj)",
+    "leaveChairTooltip": "Wyjdź z pokoju (przytrzymaj)",
     "mayorTitle": "Burmistrz",
     "scenarioBriefingTitle": "Opis scenariusza"
   }

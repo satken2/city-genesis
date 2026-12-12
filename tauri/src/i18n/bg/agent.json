@@ -3,6 +3,8 @@
     "back": "Назад",
     "editAppearance": "Промени облика",
     "relocateCityHall": "Премести кметството",
+    "enterMayorOffice": "Влез в стаята",
+    "enterMayorOfficeConfirm": "Да се върнете ли в стаята?",
     "publicFacility": "Обществен обект",
     "underAcquisition": "Преговори за изкупуване",
     "publicFacilityPanel": {

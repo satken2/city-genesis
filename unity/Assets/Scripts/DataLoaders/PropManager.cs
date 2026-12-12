@@ -207,39 +207,8 @@ public class PropManager : BaseApiDataManager
     private float ChunkSize => TerrainManager.CellSize / Mathf.Max(1, subdivisions);
     private Vector3 Offset => anchor != null ? anchor.position : Vector3.zero;
 
-    private bool snapshotOnly, presented = true;
-    internal Vector4 SnapshotClip { get; set; }
-    private Matrix4x4[] clippedMatrices;
-
-    internal PropManager CreateSnapshot(Transform owner)
-    {
-        var holder = new GameObject("Opening forest");
-        holder.SetActive(false);
-        holder.transform.SetParent(owner, false);
-        var next = holder.AddComponent<PropManager>();
-        next.snapshotOnly = true;
-        next.presented = false;
-        next.subdivisions = subdivisions;
-        next.maxResidentCandidates = maxResidentCandidates;
-        next.useGpuForests = useGpuForests;
-        holder.SetActive(true);
-        return next;
-    }
-
-    internal void PresentSnapshot()
-    {
-        presented = true;
-        forestOverview?.Bind();
-    }
-
     private void Awake()
     {
-        if (snapshotOnly)
-        {
-            anchor = Instance.anchor;
-            worker = RenderWorkScheduler.Start(this, DrawWorker(), "Opening forest", () => HasPendingDrawWork);
-            return;
-        }
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
         anchor = GetContainer("PropContainer");
@@ -337,18 +306,8 @@ public class PropManager : BaseApiDataManager
             forestOverview.SetLeafColor(1, Model(1));
             forestOverview.SetLeafColor(2, Model(2));
         }
-        forestOverview.Publish(raster, presented);
+        forestOverview.Publish(raster);
         appliedForestStateVersion = -1;
-    }
-
-    internal IEnumerator ShowSnapshot(ForestOverviewResponse response, List<Vector2Int> cells)
-    {
-        loadedCells.UnionWith(cells);
-        nearCells.UnionWith(cells);
-        var props = new PropListResponse { scatters = response.scatters, obstacles = response.obstacles, instances = new() };
-        yield return ApplySnapshot(props, cells, false, generation, null);
-        yield return ApplyForestOverview(response, overviewRevision);
-        while (HasPendingDrawWork) yield return null;
     }
 
     private IEnumerator Load(List<Vector2Int> cells, bool force, int serial, LoadBatch batch)
@@ -894,7 +853,7 @@ public class PropManager : BaseApiDataManager
                         if (terrainManager == null) continue;
                         var center = chunk.spec.rect.center;
                         var point = new Vector3(center.x, 0f, center.y);
-                        bool isCity = terrainManager.IsCityCell(chunk.spec.cell) || OpeningMovie.TryGetTerrain(point, out _);
+                        bool isCity = terrainManager.IsCityCell(chunk.spec.cell);
                         Terrain terrain = null;
                         Texture2D bgTex = null;
                         Vector2 bgOrigin = default, bgSize = default;
@@ -993,6 +952,7 @@ public class PropManager : BaseApiDataManager
                 }
                 else lastPassCamera = Vector3.positiveInfinity;
             }
+            if (GameStateManager.Instance != null && GameStateManager.Instance.IsInitialLoading && HasPendingDrawWork) continue;
             for (int i = 1; i < DrawLodConfig.REEVALUATE_INTERVAL_FRAMES; i++) yield return null;
         }
     }
@@ -1201,7 +1161,6 @@ public class PropManager : BaseApiDataManager
             }
             forestOverview.UpdateDetail(forestReadyRects, ChunkSize);
         }
-        if (!presented) return;
         GeometryUtility.CalculateFrustumPlanes(cam, planes);
         int shadowInstances = 0;
         foreach (var chunk in chunks.Values) foreach (var batch in chunk.batches)
@@ -1210,26 +1169,14 @@ public class PropManager : BaseApiDataManager
             bool shadows = GraphicsConfig.PropShadows && batch.shadows;
             if (chunk.offset != Offset || !shadows && !GeometryUtility.TestPlanesAABB(planes, batch.bounds)) continue;
             if (shadows) shadowInstances += batch.matrices.Length;
-            var parameters = new RenderParams(UndergroundMaterials.ForSurface(batch.part.material)) { worldBounds = batch.bounds, camera = OpeningMovie.InstanceDrawCamera(cam),
+            var parameters = new RenderParams(UndergroundMaterials.ForSurface(batch.part.material)) { worldBounds = batch.bounds, camera = cam,
                 shadowCastingMode = shadows ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.Off,
                 receiveShadows = true };
-            var matrices = batch.matrices;
-            int count = matrices.Length;
-            if (SnapshotClip != Vector4.zero)
-            {
-                clippedMatrices ??= new Matrix4x4[BatchSize];
-                count = 0;
-                foreach (var matrix in matrices)
-                    if (Vector4.Dot(SnapshotClip, matrix.GetColumn(3)) >= 0f) clippedMatrices[count++] = matrix;
-                if (count == 0) continue;
-                matrices = clippedMatrices;
-            }
-            Graphics.RenderMeshInstanced(parameters, batch.part.mesh, batch.part.submesh, matrices, count);
-            SubmittedBatchCount++; SubmittedInstanceCount += count;
+            Graphics.RenderMeshInstanced(parameters, batch.part.mesh, batch.part.submesh, batch.matrices, batch.matrices.Length);
+            SubmittedBatchCount++; SubmittedInstanceCount += batch.matrices.Length;
         }
         if (forestRenderer != null)
         {
-            forestRenderer.ClipPlane = SnapshotClip;
             SubmittedForestBatches = forestRenderer.Draw(cam, planes, GraphicsConfig.PropShadows, ref shadowInstances);
         }
         SubmittedShadowInstances = shadowInstances;

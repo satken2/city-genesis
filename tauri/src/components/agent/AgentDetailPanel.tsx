@@ -15,7 +15,7 @@ import { describeError } from "../../utils/errors";
 import { PLAY_MODE_READ_ONLY, PLAY_MODE_SCENARIO } from "../../constants";
 
 
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { readingArrow } from "../../utils/locale";
 import { invoke } from "@tauri-apps/api/core";
@@ -77,6 +77,7 @@ import "./AgentDetailPanel.css";
 // Import explicitly to reuse icon buttons (.operation-panel / .operation-btn).
 import "./AgentOperationPanel.css";
 import { playSound } from "../../utils/playSound";
+import { requestConfirm } from "../../utils/confirmDialog";
 import notificationSound from "../../assets/sounds/notification.mp3";
 import okSound from "../../assets/sounds/ok.mp3";
 import rocketIcon from "../../assets/images/ui/rocket.png";
@@ -91,6 +92,20 @@ function RelocateIcon() {
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path
         d="M12 2 L15.5 5.5 H13 V11 H18.5 V8.5 L22 12 L18.5 15.5 V13 H13 V18.5 H15.5 L12 22 L8.5 18.5 H11 V13 H5.5 V15.5 L2 12 L5.5 8.5 V11 H11 V5.5 H8.5 Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+/**
+ * Enter-room button icon (arrow entering an open doorway). Drawn as our own SVG to avoid adding asset credits.
+ */
+function EnterRoomIcon() {
+  return (
+    <svg className="rtl-mirror" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path
+        d="M11 3 H19 A1 1 0 0 1 20 4 V20 A1 1 0 0 1 19 21 H11 V19 H18 V5 H11 Z M2 11 H11.5 V8 L16 12 L11.5 16 V13 H2 Z"
         fill="currentColor"
       />
     </svg>
@@ -128,6 +143,15 @@ export function AgentDetailPanel({
   const [activeTab, setActiveTab] = useState<string>("basic");
   const [utilizationTarget, setUtilizationTarget] = useState<number>(100);
   const [statusSaving, setStatusSaving] = useState(false);
+  const [enteringRoom, setEnteringRoom] = useState(false);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const currentEntityId = entityHistory[entityHistory.length - 1];
   const canGoBack = entityHistory.length > 1;
@@ -495,6 +519,37 @@ export function AgentDetailPanel({
     }
   }
 
+  /**
+   * Confirm returning to the mayor's office, then open the headless interior controller in visit mode
+   * so Unity covers the screen with its shared LoadingOverlay before relocating into the room.
+   */
+  async function handleEnterMayorOffice() {
+    if (enteringRoom) return;
+    setEnteringRoom(true);
+    try {
+      const confirmed = await requestConfirm({
+        titleKey: "agent.enterMayorOffice",
+        message: t("agent.enterMayorOfficeConfirm"),
+        confirmLabel: t("common.yes"),
+        cancelLabel: t("common.no"),
+      });
+      if (!confirmed || !mountedRef.current) return;
+      await invoke("open_registered_window", {
+        windowType: "mayor_office_letter",
+        params: {
+          extra: {
+            mode: "visit",
+            openedAt: Date.now(),
+          },
+        },
+      });
+    } catch (err) {
+      console.error("Failed to enter mayor's office:", err);
+    } finally {
+      if (mountedRef.current) setEnteringRoom(false);
+    }
+  }
+
   function handleOperationClick(event: MouseEvent<HTMLDivElement>) {
     const button = (event.target as HTMLElement).closest<HTMLButtonElement>(".operation-panel .operation-btn");
     if (button && !button.disabled) {
@@ -609,8 +664,8 @@ export function AgentDetailPanel({
       )}
 
       {/*
- * City Hall relocation button. Opens the building construction panel in relocation mode and uses
- * the same placement controls as new construction (with no cost or construction work).
+ * City Hall operations: relocate City Hall (opens building construction in relocation mode with no
+ * cost or construction work) and enter the mayor's office (confirms first, then transitions via LoadingOverlay).
  */}
       {isRelocatableCityHall && (
         <div className="operation-panel">
@@ -631,6 +686,15 @@ export function AgentDetailPanel({
             }}
           >
             <RelocateIcon />
+          </button>
+          <button
+            className="operation-btn"
+            type="button"
+            title={t("agent.enterMayorOffice")}
+            disabled={enteringRoom}
+            onClick={() => void handleEnterMayorOffice()}
+          >
+            <EnterRoomIcon />
           </button>
         </div>
       )}

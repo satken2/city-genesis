@@ -10,7 +10,7 @@ import { requestAppExit } from "./process";
 import { beginInitialLoading, openMayorOfficeIfNeeded, publishBackendConnection, publishVerification, sendGameStartIpc } from "./session";
 import { state, type EntityRef, type OpenWindowPayload } from "./state";
 import { definition } from "./version";
-import { LABEL_COCKPIT, closeAllPopupWindows, normalizeOpenWindowPayload, openWindow, reassertTopmost, setUiCloaked, syncSystemMenuState } from "./windows";
+import { LABEL_COCKPIT, closeAllPopupWindows, closeWindowsByType, normalizeOpenWindowPayload, openWindow, reassertTopmost, setUiCloaked, syncSystemMenuState } from "./windows";
 
 export interface Envelope {
   version: string;
@@ -197,7 +197,14 @@ async function handleIncomingMessage(envelope: Envelope): Promise<void> {
         state.graphicLoadReady = true;
         if (firstReady) {
           const nextScenario = (state.introDialog as Record<string, unknown> | null)?.nextScenario;
-          if (nextScenario) openMayorOfficeIfNeeded(nextScenario);
+          if (nextScenario) {
+            openMayorOfficeIfNeeded({ kind: "scenario", scenario: nextScenario });
+          } else if (state.tutorialId !== null) {
+            openMayorOfficeIfNeeded({ kind: "tutorial", tutorialId: state.tutorialId });
+          } else if (state.pendingLoadReveal) {
+            state.pendingLoadReveal = false;
+            openMayorOfficeIfNeeded({ kind: "load_reveal" });
+          }
         }
       }
       break;
@@ -212,6 +219,7 @@ async function handleIncomingMessage(envelope: Envelope): Promise<void> {
       setUiCloaked(false);
       state.graphicConnected = false;
       if (DEVELOPMENT && state.isLoading && state.loadingStarted && !state.awaitingParameterSetup) state.graphicLoadReady = true;
+      closeWindowsByType("mayor_office_letter");
       break;
     case "notification:show":
       emit("show-toast", payload);

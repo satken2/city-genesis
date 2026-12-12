@@ -135,7 +135,8 @@
     "HEIGHTMAP_INVALID": "File elevasi ini tidak dapat diimpor. Periksa format (PNG skala abu-abu atau .npy) dan nilai yang dimasukkan."
   },
   "mayorOffice": {
-    "chairTooltip": "Mulai menjabat",
+    "chairTooltip": "Mulai menjabat (tekan dan tahan)",
+    "leaveChairTooltip": "Keluar dari ruangan (tekan dan tahan)",
     "mayorTitle": "Wali Kota",
     "scenarioBriefingTitle": "Deskripsi Skenario"
   }

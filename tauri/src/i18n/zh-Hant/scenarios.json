@@ -135,7 +135,8 @@
     "HEIGHTMAP_INVALID": "無法匯入此高程檔案。請確認格式（灰階 PNG 或 .npy）與輸入值。"
   },
   "mayorOffice": {
-    "chairTooltip": "就職並開始",
+    "chairTooltip": "就職並開始（長按）",
+    "leaveChairTooltip": "離開房間（長按）",
     "mayorTitle": "市長",
     "scenarioBriefingTitle": "劇本說明"
   }

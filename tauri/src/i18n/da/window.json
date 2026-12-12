@@ -166,15 +166,10 @@
   },
   "opening": {
     "welcome": "Velkommen til City Genesis.\nDu er borgmester. Sammen med dem, der slår sig ned her, skal du få byen til at vokse.",
-    "plain": "Her er endnu hverken veje eller huse.\nTræerne svajer i vinden, og fuglene synger i grenene.",
-    "firstRoad": "Hvor ville du anlægge den første vej?\nMåske langs skovbrynet eller lige ned til havet.",
-    "village": "En vej og nogle få huse. Sådan begynder en by.\nFolk her lever af at dyrke små jordlodder.",
-    "cityChoice": "Vil du bygge en lille by, hvor en håndfuld mennesker kan leve i ro og mag, eller en storby med højhuse langs gaderne?\nSom borgmester er det dig, der bestemmer.",
-    "city": "Det hele begyndte med en enkelt vej.\nHvilken by vil du bygge her?",
-    "ready": "Er du klar?\nVælg »$t(opening.start)« for at starte spillet.",
+    "mayorOffice": "Dette er dit borgmesterkontor.\nHerfra kan du starte en ny by eller indlæse et gemt spil.",
+    "trophies": "Efterhånden som du spiller, vil trofæer og medaljer for dine bedrifter blive udstillet i dette rum.\nSæt dit præg på byen, og fyld kontoret med stolthed.",
     "start": "Begynd at bygge din by",
     "skip": "Spring over",
-    "tutorialConfirm": "Vil du starte tutorialen?",
     "yes": "Ja",
     "no": "Nej"
   },

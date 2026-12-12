@@ -135,7 +135,8 @@
     "HEIGHTMAP_INVALID": "Acest fișier de altitudine nu poate fi importat. Verifică formatul (PNG în tonuri de gri sau .npy) și valorile introduse."
   },
   "mayorOffice": {
-    "chairTooltip": "Preia mandatul și începe",
+    "chairTooltip": "Preia mandatul și începe (ține apăsat)",
+    "leaveChairTooltip": "Ieși din cameră (ține apăsat)",
     "mayorTitle": "Primar",
     "scenarioBriefingTitle": "Descrierea scenariului"
   }

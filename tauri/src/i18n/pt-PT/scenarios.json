@@ -135,7 +135,8 @@
     "HEIGHTMAP_INVALID": "Não é possível importar este ficheiro de altitudes. Verifique o formato (PNG em tons de cinzento ou .npy) e os valores introduzidos."
   },
   "mayorOffice": {
-    "chairTooltip": "Tomar posse e começar",
+    "chairTooltip": "Tomar posse e começar (manter premido)",
+    "leaveChairTooltip": "Sair da sala (manter premido)",
     "mayorTitle": "Presidente",
     "scenarioBriefingTitle": "Descrição do cenário"
   }

@@ -166,15 +166,10 @@
   },
   "opening": {
     "welcome": "Vítejte v City Genesis.\nStojíte v čele města. Spolu s lidmi, kteří se tu usadí, mu pomůžete růst.",
-    "plain": "Zatím tu nejsou cesty ani domy.\nStromy se pohupují ve větru a ve větvích zpívají ptáci.",
-    "firstRoad": "Kudy byste vedli první cestu?\nTřeba podél lesa, nebo rovnou dolů k moři.",
-    "village": "Jedna cesta a pár domů. Tak vzniká vesnice.\nMístní lidé se živí obděláváním malých políček.",
-    "cityChoice": "Vybudujete městečko, kde může hrstka lidí v klidu žít, nebo velkoměsto s ulicemi lemovanými výškovými budovami?\nStojíte v čele města. Volba je na vás.",
-    "city": "To vše začalo jedinou cestou.\nJaké město tu vybudujete?",
-    "ready": "Jste připraveni?\nStisknutím tlačítka „$t(opening.start)“ zahájíte hru.",
+    "mayorOffice": "Toto je vaše kancelář v čele města.\nOdsud můžete založit nové město nebo načíst uloženou hru.",
+    "trophies": "Během hry se v této místnosti budou vystavovat trofeje a medaile za vaše úspěchy.\nZanechte ve městě svou stopu a proměňte tuto kancelář v chloubu radnice.",
     "start": "Začít budovat město",
     "skip": "Přeskočit",
-    "tutorialConfirm": "Chcete spustit tutoriál?",
     "yes": "Ano",
     "no": "Ne"
   },

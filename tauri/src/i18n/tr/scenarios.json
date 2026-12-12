@@ -135,7 +135,8 @@
     "HEIGHTMAP_INVALID": "Bu yükseklik dosyası içe aktarılamıyor. Biçimi (gri tonlamalı PNG veya .npy) ve girdiğiniz değerleri kontrol edin."
   },
   "mayorOffice": {
-    "chairTooltip": "Görevi devral ve başla",
+    "chairTooltip": "Görevi devral ve başla (basılı tut)",
+    "leaveChairTooltip": "Odadan çık (basılı tut)",
     "mayorTitle": "Belediye Başkanı",
     "scenarioBriefingTitle": "Senaryo Açıklaması"
   }

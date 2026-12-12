@@ -166,15 +166,10 @@
   },
   "opening": {
     "welcome": "Selamat datang di City Genesis.\nAnda adalah wali kota. Bersama orang-orang yang menetap di sini, Anda akan menumbuhkan sebuah kota.",
-    "plain": "Belum ada jalan ataupun rumah di sini.\nPepohonan bergoyang tertiup angin, dan kicau burung terdengar dari balik dahan.",
-    "firstRoad": "Di mana Anda akan membuka jalan pertama?\nMungkin menyusuri tepi hutan, atau lurus menuju laut.",
-    "village": "Satu jalan dan beberapa rumah. Sebuah permukiman mulai tumbuh.\nPenduduk di sini mencari nafkah dengan menggarap lahan-lahan kecil.",
-    "cityChoice": "Akankah Anda membangun kota kecil tempat segelintir orang hidup tenang, atau kota besar dengan deretan gedung tinggi?\nSebagai wali kota, Andalah yang menentukan.",
-    "city": "Semua ini bermula dari satu jalan.\nKota seperti apa yang akan Anda bangun di sini?",
-    "ready": "Apakah Anda siap?\nPilih “$t(opening.start)” untuk memulai permainan.",
+    "mayorOffice": "Ini adalah ruang kerja Anda sebagai wali kota.\nDari sini, Anda dapat memulai kota baru atau memuat permainan tersimpan.",
+    "trophies": "Seiring perjalanan Anda bermain, piala dan medali atas pencapaian Anda akan dipajang di ruangan ini.\nTorehkan prestasi untuk kota Anda dan penuhi ruangan ini dengan kebanggaan.",
     "start": "Mulai membangun kota",
     "skip": "Lewati",
-    "tutorialConfirm": "Apakah Anda ingin memulai tutorial?",
     "yes": "Ya",
     "no": "Tidak"
   },

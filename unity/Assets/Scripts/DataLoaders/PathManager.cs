@@ -1436,16 +1436,6 @@ public partial class PathManager : BaseApiDataManager
         }
     }
 
-    // A staged road network keeps its intersections and replacement meshes under the same presentation root.
-    internal Transform PresentationRoot { get; set; }
-
-    internal GameObject DetachPathVisual(int id)
-    {
-        var road = GetPathObject(id);
-        RemovePathObject(id);
-        return road;
-    }
-
     public override void ClearAllCells()
     {
         GetComponent<PathSpeedLimitOverlay>()?.Clear();
@@ -1921,17 +1911,22 @@ public partial class PathManager : BaseApiDataManager
 
                 rebuiltPathIds?.Add(p.path_id);
 
-                // Detect status changes (oldStatuses was saved before overwriting in phase 1)
+                // Detect status changes (oldStatuses was saved before overwriting in phase 1).
+                // During LOD batches, all rebuilt paths register their endpoint nodes in deferredLodIntersectionNodeIds below,
+                // so skip duplicating them into affectedNodeIds (which would re-evaluate every node after UpdateDeferredLodIntersections).
                 if (oldStatuses.TryGetValue(p.path_id, out int oldStatus))
                 {
                     if (oldStatus != p.status)
                     {
-                        if (p.start_node_id > 0) affectedNodeIds.Add(p.start_node_id);
-                        if (p.end_node_id > 0) affectedNodeIds.Add(p.end_node_id);
+                        if (!isLodPathBatchActive)
+                        {
+                            if (p.start_node_id > 0) affectedNodeIds.Add(p.start_node_id);
+                            if (p.end_node_id > 0) affectedNodeIds.Add(p.end_node_id);
+                        }
                         TriggerPathStatusEffect(p, oldStatus, p.status);
                     }
                 }
-                else
+                else if (!isLodPathBatchActive)
                 {
                     if (p.start_node_id > 0) affectedNodeIds.Add(p.start_node_id);
                     if (p.end_node_id > 0) affectedNodeIds.Add(p.end_node_id);
@@ -2653,7 +2648,7 @@ public partial class PathManager : BaseApiDataManager
         idInfo.id = path.path_id;
         idInfo.status = status;
         idInfo.isFarObject = true;
-        Transform container = PresentationRoot != null ? PresentationRoot : GetContainer("Paths");
+        Transform container = GetContainer("Paths");
         if (container != null) pathGO.transform.SetParent(container);
         
         pathGO.tag = PATH_TAG;
@@ -3383,7 +3378,7 @@ public partial class PathManager : BaseApiDataManager
             }
         }
         
-        Transform container = PresentationRoot != null ? PresentationRoot : GetContainer("Nodes");
+        Transform container = GetContainer("Nodes");
         if (container != null) nodeGO.transform.SetParent(container);
         
         nodeGO.SetActive(ShowNodes);
@@ -3939,7 +3934,7 @@ public partial class PathManager : BaseApiDataManager
         idInfo.id = path.path_id;
         idInfo.status = status;
         idInfo.isFarObject = false;
-        Transform container = PresentationRoot != null ? PresentationRoot : GetContainer("Paths");
+        Transform container = GetContainer("Paths");
         if (container != null) pathGO.transform.SetParent(container);
 
         pathGO.tag = PATH_TAG;
@@ -5893,7 +5888,6 @@ public partial class PathManager : BaseApiDataManager
         if (!nodeIntersectionMeshes.TryGetValue(nodeId, out var meshGO))
         {
             meshGO = new GameObject($"NodeMesh_{nodeId}");
-            if (PresentationRoot != null) meshGO.transform.SetParent(PresentationRoot, false);
             meshGO.transform.position = absolutePos;
             meshGO.transform.rotation = Quaternion.identity;
 

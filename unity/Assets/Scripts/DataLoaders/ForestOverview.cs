@@ -190,19 +190,19 @@ public sealed class ForestOverview : IDisposable
 
     private static Vector4 Mapping(Rect r) => new Vector4(r.xMin, r.yMin, 1 / r.width, 1 / r.height);
     private static Texture2D Texture(int width, int height) => new Texture2D(width, height, TextureFormat.RGBA32, false, true) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear, name = "Forest coverage" };
-    public void Publish(Raster raster, bool present = true)
+    public void Publish(Raster raster)
     {
         if (coverage != null && raster.hash == publishedHash) return;
         var next = Texture(raster.width, raster.height);
         next.SetPixels32(raster.pixels); next.Apply(false, true);
         var previous = coverage; coverage = next;
         coverageMapping = Mapping(raster.bounds);
-        if (present) Bind();
+        Bind();
         if (previous != null) UnityEngine.Object.Destroy(previous);
         publishedHash = raster.hash;
     }
 
-    internal void Bind()
+    private void Bind()
     {
         bound = this;
         Shader.SetGlobalTexture("_ForestCoverage", coverage);

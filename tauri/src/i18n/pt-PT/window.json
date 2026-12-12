@@ -166,15 +166,10 @@
   },
   "opening": {
     "welcome": "Boas-vindas a City Genesis.\nEstá à frente da câmara municipal. A cidade vai crescer consigo e com quem aqui se instalar.",
-    "plain": "Ainda não há estradas nem casas.\nAs árvores balançam ao vento e ouve-se o canto dos pássaros entre os ramos.",
-    "firstRoad": "Por onde traçaria a primeira estrada?\nTalvez junto à orla do bosque, ou a direito até ao mar.",
-    "village": "Uma estrada e algumas casas. Assim nasce uma povoação.\nOs habitantes vivem do cultivo de pequenas parcelas de terra.",
-    "cityChoice": "Vai construir uma pequena vila onde poucos habitantes levam uma vida tranquila, ou uma grande cidade com ruas ladeadas de prédios altos?\nEstá à frente da câmara. A escolha é sua.",
-    "city": "Tudo começou com uma única estrada.\nQue cidade vai construir aqui?",
-    "ready": "Tudo a postos?\nSelecione «$t(opening.start)» para começar o jogo.",
+    "mayorOffice": "Este é o seu gabinete na câmara municipal.\nDaqui pode iniciar uma nova cidade ou carregar um jogo guardado.",
+    "trophies": "À medida que joga, troféus e medalhas pelas suas conquistas serão expostos nesta sala.\nDeixe a sua marca na cidade e encha este gabinete de orgulho.",
     "start": "Começar a construir a minha cidade",
     "skip": "Saltar",
-    "tutorialConfirm": "Pretende iniciar o tutorial?",
     "yes": "Sim",
     "no": "Não"
   },

@@ -3,18 +3,15 @@ import { useEffect, useMemo, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useTranslation } from "react-i18next";
-import { PLAY_MODE_TUTORIAL } from "../../constants";
-import { resolveIntlLocale, resolveSupportedLanguage } from "../../utils/locale";
-import { requestConfirm, showNotice } from "../../utils/confirmDialog";
+import { resolveIntlLocale } from "../../utils/locale";
+import { showNotice } from "../../utils/confirmDialog";
 import { describeError } from "../../utils/errors";
 import "./OpeningCaption.css";
 
-// 同じ場面の字幕は Tauri 内で送り、最後の一枚を読み終えたときだけ次の景色を要求する。
+// Captions within the same stage advance inside Tauri; only the last caption of a stage asks Unity for the next step.
 const captionsByStage = [
   ["opening.welcome"],
-  ["opening.plain", "opening.firstRoad"],
-  ["opening.village", "opening.cityChoice"],
-  ["opening.city", "opening.ready"],
+  ["opening.mayorOffice", "opening.trophies"],
 ];
 
 export function OpeningCaption() {
@@ -22,11 +19,11 @@ export function OpeningCaption() {
   useEffect(() => {
     let disposed = false;
     let received = false;
-    const listener = getCurrentWindow().listen<number>("opening-stage", ({ payload }) => {
+    const listener = getCurrentWindow().listen<number | null>("opening-stage", ({ payload }) => {
       received = true;
       if (!disposed) setStage(payload);
     });
-    // 初回の通知が WebView の準備より早く届いたときは、購読後に現在の場面を受け取る。
+    // Catch up if the initial event arrived before this WebView finished subscribing.
     void listener.then(() => invoke<number | null>("get_opening_stage")).then(current => {
       if (!disposed && !received) setStage(current);
     }).catch(console.error);
@@ -35,7 +32,7 @@ export function OpeningCaption() {
       void listener.then(stop => stop());
     };
   }, []);
-  if (stage === null || !captionsByStage[stage]) return null;
+  if (stage === null || stage < 0 || !captionsByStage[stage]) return null;
   return <CaptionStage key={stage} stage={stage} />;
 }
 
@@ -60,10 +57,10 @@ function CaptionPage({ stage, captionKey, nextPage }: { stage: number; captionKe
   }, [line, i18n.language]);
   const [count, setCount] = useState(0);
   const [revealed, setRevealed] = useState(false);
-  // next は次の景色の描画を待つ間、leave は演出を終える操作の最中。描画を待つ間もスキップは受け付ける。
+  // "next" waits for Unity to lift the blackout; "leave" finishes into the main menu. Skip remains available while waiting.
   const [pending, setPending] = useState<"next" | "leave" | null>(null);
   const complete = revealed || count >= ends.length;
-  const startsGame = stage === captionsByStage.length - 1 && !nextPage;
+  const isFinalPage = stage === captionsByStage.length - 1 && !nextPage;
   useEffect(() => {
     if (revealed) return;
     const start = performance.now();
@@ -81,36 +78,17 @@ function CaptionPage({ stage, captionKey, nextPage }: { stage: number; captionKe
     if (pending === "leave" || (pending === "next" && !skip)) return;
     if (!skip && !complete) { setRevealed(true); return; }
     if (!skip && nextPage) { nextPage(); return; }
-    setPending(startsGame || skip ? "leave" : "next");
+    setPending(isFinalPage || skip ? "leave" : "next");
     try {
-      if (startsGame && !skip) await finish();
-      else await invoke("advance_opening", { stage, skip });
+      await invoke("advance_opening", { stage, skip });
     } catch (error) {
       setPending(null);
       await showNotice({ message: describeError(error, t) });
     }
   }
 
-  // 最後の場面の advance_opening は演出を閉じてメインメニューを出す。
-  async function finish() {
-    const tutorial = await requestConfirm({
-      message: t("opening.tutorialConfirm"),
-      confirmLabel: t("opening.yes"),
-      cancelLabel: t("opening.no"),
-    });
-    if (!tutorial) {
-      await invoke("advance_opening", { stage, skip: false });
-      return;
-    }
-    await invoke("create_session", {
-      playMode: PLAY_MODE_TUTORIAL,
-      tutorialId: "controls",
-      language: resolveSupportedLanguage(i18n.language),
-    });
-  }
-
   return (
-    <section className="opening-caption">
+    <section className="popup-shell opening-caption">
       <p className="opening-caption-text" aria-label={line}>
         <span aria-hidden="true">{complete ? line : line.slice(0, ends[count - 1] ?? 0)}</span>
       </p>
@@ -118,7 +96,7 @@ function CaptionPage({ stage, captionKey, nextPage }: { stage: number; captionKe
         <button type="button" className="opening-skip" disabled={pending === "leave"} onClick={() => advance(true)}>{t("opening.skip")}</button>
         <button type="button" className="opening-next" disabled={pending !== null} onClick={() => advance(false)}>
           {pending === "next" ? t("common.loading") : <>
-            {t(startsGame && complete ? "opening.start" : "common.next")} {complete && !startsGame && <span aria-hidden="true">▼</span>}
+            {t(isFinalPage && complete ? "opening.start" : "common.next")} {complete && !isFinalPage && <span aria-hidden="true">▼</span>}
           </>}
         </button>
       </div>

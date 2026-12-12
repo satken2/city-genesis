@@ -166,15 +166,10 @@
   },
   "opening": {
     "welcome": "Benvenuto in City Genesis.\nSei alla guida della città. Insieme a chi verrà a vivere qui, la farai crescere.",
-    "plain": "Non ci sono ancora strade né case.\nGli alberi ondeggiano al vento e tra i rami cantano gli uccelli.",
-    "firstRoad": "Dove faresti passare la prima strada?\nForse lungo il margine del bosco, oppure giù dritta fino al mare.",
-    "village": "Una strada e poche case. Nasce un paese.\nChi vive qui si guadagna da vivere coltivando piccoli appezzamenti di terra.",
-    "cityChoice": "Costruirai un piccolo paese dove pochi abitanti vivono senza fretta, o una metropoli dalle strade fiancheggiate da grattacieli?\nSei tu a guidare la città. La scelta è tua.",
-    "city": "Tutto è cominciato da una sola strada.\nChe città costruirai qui?",
-    "ready": "Tutto pronto?\nSeleziona «$t(opening.start)» per iniziare la partita.",
+    "mayorOffice": "Questo è il tuo ufficio alla guida della città.\nDa qui puoi fondare una nuova città o caricare una partita salvata.",
+    "trophies": "Man mano che giochi, in questa stanza verranno esposti trofei e medaglie per i tuoi traguardi.\nLascia il segno sulla città e rendi questo ufficio motivo di orgoglio.",
     "start": "Inizia a costruire la tua città",
     "skip": "Salta",
-    "tutorialConfirm": "Vuoi iniziare il tutorial?",
     "yes": "Sì",
     "no": "No"
   },

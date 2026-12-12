@@ -48,7 +48,6 @@ public sealed class PauseFrameOverlay : MonoBehaviour
         TrafficClock.SyncShaderTime();
 
         bool shouldShow = TrafficClock.ManualPaused
-            && !OpeningMovie.IsVisible
             && (GameStateManager.Instance == null || GameStateManager.Instance.IsWorldVisible);
         if (shouldShow == visible) return;
         visible = shouldShow;

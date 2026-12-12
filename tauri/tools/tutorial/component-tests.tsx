@@ -21,9 +21,9 @@ const settle = async (fn: () => void | Promise<void>) => {
   await act(async () => { await new Promise(r => setTimeout(r, 10)); });
 };
 const button = (label: string) => [...container.querySelectorAll<HTMLButtonElement>("button")].find(b => b.textContent === label);
-const session = async (id: string | null) => settle(() => emit("session-state", { current_save_id: id, apiBaseUrl: "http://fixture", tutorialId: "controls" }));
+const session = async (id: string | null, extra: Record<string, unknown> = {}) =>
+  settle(() => emit("session-state", { current_save_id: id, apiBaseUrl: "http://fixture", tutorialId: "controls", ...extra }));
 const show = () => settle(() => emit("tutorial:show", "controls"));
-const closeIntro = () => settle(() => emit("tutorial:window_visibility", { label: "info_dialog", window: "info_dialog", visible: false }));
 const introRequests = () => invocations.filter(([command, args]) => command === "open_registered_window" && (args as { windowType?: string }).windowType === "info_dialog").length;
 const originalFetch = globalThis.fetch;
 const requests: { url: string; method?: string; body?: string }[] = [];
@@ -36,13 +36,15 @@ globalThis.fetch = async (url, options) => {
 const patches = () => requests.filter(r => r.method === "PATCH");
 try {
   await settle(() => root.render(<Tutorial />));
-  await settle(() => emit("hud-guide:active", true));
-  await session("first"); await show();
-  assert.equal(introRequests(), 0, "the intro waits while the HUD guide covers the screen");
   await settle(() => emit("hud-guide:active", false));
-  assert.equal(introRequests(), 1, "a new tutorial opens the intro window once");
-  assert.equal(container.querySelector("button"), null, "guidance waits until the intro window is closed");
-  await closeIntro();
+  await session("first", { tutorialPending: true });
+  assert.equal(container.querySelector("button"), null, "tutorial stays hidden while the mayor's office intro is still active");
+  await settle(() => emit("hud-guide:active", true));
+  await show();
+  assert.equal(container.querySelector("button"), null, "guidance waits while the HUD guide covers the screen");
+  await settle(() => emit("hud-guide:active", false));
+  assert.equal(introRequests(), 0, "the tutorial introduction is shown in the mayor's office instead of a separate info dialog");
+  assert.ok(button("tutorial.nextButton"), "guidance starts directly once the HUD guide closes");
   assert.equal(button("tutorial.guide.exit"), undefined, "steps have no exit button (the system tray ends the game)");
   for (let step = 0; step < 3; step++) await settle(() => button("tutorial.nextButton")!.click());
   assert.equal(button("tutorial.nextButton"), undefined, "the last step leads to the completion message");
@@ -64,11 +66,11 @@ try {
   await show();
   assert.equal(windowState.hidden, true, "a finished tutorial hides its window again when shown");
   assert.equal(container.querySelector("button"), null);
-  await session("second"); await show(); await closeIntro();
-  assert.equal(introRequests(), 2, "each new save shows its own intro");
+  await session("second"); await show();
+  assert.equal(introRequests(), 0, "subsequent tutorials also start without opening info_dialog");
   assert.ok(button("tutorial.nextButton"), "next tutorial starts without remounting the window");
   await session(null); await session("second"); await show();
-  assert.equal(introRequests(), 2, "a closed intro is not shown again for the same save");
+  assert.equal(introRequests(), 0);
   // 採掘編の実際の許可リストで、貨物タブを開いてから指定カードを選べることを確認する。
   let selected = 0;
   function PlatformSelector() {

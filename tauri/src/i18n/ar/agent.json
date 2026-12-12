@@ -3,6 +3,8 @@
     "back": "رجوع",
     "editAppearance": "تغيير المظهر",
     "relocateCityHall": "نقل مبنى البلدية",
+    "enterMayorOffice": "دخول الغرفة",
+    "enterMayorOfficeConfirm": "هل تريد العودة إلى الغرفة؟",
     "publicFacility": "منشأة عامة",
     "underAcquisition": "قيد التفاوض على الاستملاك",
     "publicFacilityPanel": {

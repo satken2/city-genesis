@@ -357,7 +357,7 @@ public class IpcClient : MonoBehaviour
             {
                 case "opening:stage":
                     int stage = GetParamInt(payload, "stage");
-                    if (stage >= -1 && stage <= 3) StartCoroutine(PresentOpeningStage(stage));
+                    if (stage >= InteriorMode.StageTitle && stage <= 1) StartCoroutine(PresentOpeningStage(stage));
                     break;
 
                 case "tutorial:apply":
@@ -847,7 +847,8 @@ public class IpcClient : MonoBehaviour
                     break;
 
                 case "session:reset":
-                    OpeningMovie.Close();
+                    InteriorMode.Instance?.ClearOpeningPresentation();
+                    LoadingOverlay.SetStartupTitleState(false, false);
                     TutorialRuntime.Clear();
                     TrafficClock.ResetAll();
                     EpochExecuting = false;
@@ -909,8 +910,10 @@ public class IpcClient : MonoBehaviour
                     break;
 
                 case "game:loading":
-                    OpeningMovie.Close();
+                    InteriorMode.Instance?.ClearOpeningPresentation();
+                    LoadingOverlay.SetStartupTitleState(false, false);
                     GameStateManager.Instance?.BeginLoading();
+                    InteriorMode.Ensure().EnterLoadingBackdrop();
                     OnGameLoading?.Invoke();
                     break;
                 case "game:reveal":
@@ -1709,7 +1712,7 @@ public class IpcClient : MonoBehaviour
     }
 
     /// <summary>Sends interior:state when entering, exiting, or failing to enter an interior room.</summary>
-    public void EmitInteriorState(bool active, string kind, int? buildingId, string reason)
+    public void EmitInteriorState(bool active, string kind, int? buildingId, string reason, bool isMenu = false)
     {
         var payload = new Dictionary<string, object>
         {
@@ -1717,6 +1720,7 @@ public class IpcClient : MonoBehaviour
             ["kind"] = kind ?? "",
             ["building_id"] = buildingId.HasValue ? (object)buildingId.Value : null,
             ["reason"] = reason ?? "",
+            ["is_menu"] = isMenu,
         };
         if (active)
         {
@@ -1937,9 +1941,28 @@ public class IpcClient : MonoBehaviour
     // Acknowledge after the camera has had a frame to draw. Tauri owns the captions and page turns.
     private System.Collections.IEnumerator PresentOpeningStage(int stage)
     {
-        if (stage < 0) OpeningMovie.Close();
-        else if (GameStateManager.Instance == null || !GameStateManager.Instance.IsGameStarted()) yield return OpeningMovie.Show(stage);
-        else yield break;
+        bool completed = false;
+        if (stage < 0 && stage != InteriorMode.StageTitle)
+        {
+            if (InteriorMode.Instance != null)
+            {
+                yield return InteriorMode.Instance.PresentOpeningStage(stage, ok => completed = ok);
+                if (!completed) yield break;
+            }
+            else
+            {
+                LoadingOverlay.SetStartupTitleState(false, false);
+            }
+        }
+        else if (GameStateManager.Instance == null || !GameStateManager.Instance.IsGameStarted())
+        {
+            yield return InteriorMode.Ensure().PresentOpeningStage(stage, ok => completed = ok);
+            if (!completed) yield break;
+        }
+        else
+        {
+            yield break;
+        }
         yield return null;
         SendEnvelope("opening:shown", new Dictionary<string, object> { ["stage"] = stage });
     }
@@ -2035,6 +2058,11 @@ public class IpcClient : MonoBehaviour
     private static InteriorUpdateRequest ParseInteriorUpdateRequest(Dictionary<string, object> payload)
     {
         var req = new InteriorUpdateRequest();
+        if (GetParamToken(payload, "labels") is Newtonsoft.Json.Linq.JObject labelObj)
+        {
+            foreach (var prop in labelObj.Properties())
+                req.Labels[prop.Name] = prop.Value?.ToString() ?? "";
+        }
         if (GetParamToken(payload, "payload") is Newtonsoft.Json.Linq.JObject payloadObj)
         {
             foreach (var prop in payloadObj.Properties())

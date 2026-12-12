@@ -52,11 +52,6 @@ public static class IpcStateCoordinator
     public static event Action<string> OnStateApplied;
     public static void Apply(string state) => OnStateApplied?.Invoke(state);
 }
-public static class OpeningMovie
-{
-    public static bool IsVisible => false;
-    public static bool HasLandscape => false;
-}
 public class GameStateManager : MonoBehaviour
 {
     public enum GameState { Init, Menu, Game }

@@ -135,7 +135,8 @@
     "HEIGHTMAP_INVALID": "Tento soubor s výškovými daty nelze importovat. Zkontrolujte formát (PNG ve stupních šedi nebo .npy) a zadané hodnoty."
   },
   "mayorOffice": {
-    "chairTooltip": "Ujmout se úřadu a začít",
+    "chairTooltip": "Ujmout se úřadu a začít (podržet)",
+    "leaveChairTooltip": "Opustit místnost (podržet)",
     "mayorTitle": "Starosta",
     "scenarioBriefingTitle": "Popis scénáře"
   }

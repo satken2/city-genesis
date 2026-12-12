@@ -10,12 +10,11 @@ using Steamworks;
 /// <summary>
 /// Singleton managing the SteamAPI lifecycle.
 ///
-/// Unity initializes SteamAPI only to enable the Steam overlay (Shift+Tab)
-/// and screenshots in this 3D-rendering process. Tauri, the application launched by Steam,
-/// obtains authentication tickets and requests their verification.
+/// Unity はオーバーレイ・スクリーンショットと市長室の表示名・アバターに Steam を使う。
+/// 認証チケットの取得と検証依頼は親プロセスの Tauri が担当する。
 ///
 /// The game continues even if initialization fails because Steam is not running,
-/// the environment is outside Steam, or a DLL is missing. Only the overlay is unavailable; failure is not fatal.
+/// the environment is outside Steam, or a DLL is missing.
 ///
 /// Note: deliberately do not call SteamAPI.RestartAppIfNecessary.
 /// Steam launches Tauri, the parent process. Calling it from Unity, the child process,
@@ -46,6 +45,42 @@ public class SteamService : MonoBehaviour
         }
     }
 
+    // 部屋を作り直しても同じ画像を使えるよう、テクスチャは SteamService が保持する。
+    public Texture2D Avatar { get; private set; }
+    public event System.Action AvatarLoaded;
+
+#if !DISABLESTEAMWORKS
+    private Callback<AvatarImageLoaded_t> avatarCallback;
+
+    private void LoadAvatar()
+    {
+        int image = SteamFriends.GetLargeFriendAvatar(SteamUser.GetSteamID());
+        if (image == -1)
+        {
+            // ダウンロード中だけ完了通知を待ち、他のユーザーの通知は無視する。
+            avatarCallback ??= Callback<AvatarImageLoaded_t>.Create(data =>
+            {
+                if (data.m_steamID == SteamUser.GetSteamID()) LoadAvatar();
+            });
+            return;
+        }
+        avatarCallback?.Dispose();
+        avatarCallback = null;
+        if (image <= 0 || !SteamUtils.GetImageSize(image, out uint width, out uint height)) return;
+        var rgba = new byte[width * height * 4];
+        if (!SteamUtils.GetImageRGBA(image, rgba, rgba.Length)) return;
+
+        Avatar = new Texture2D((int)width, (int)height, TextureFormat.RGBA32, true)
+        {
+            name = "SteamAvatar",
+            wrapMode = TextureWrapMode.Clamp,
+        };
+        Avatar.SetPixelData(rgba, 0);
+        Avatar.Apply(true, true);
+        AvatarLoaded?.Invoke();
+    }
+#endif
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -71,6 +106,7 @@ public class SteamService : MonoBehaviour
             Initialized = SteamAPI.Init();
             if (Initialized)
             {
+                LoadAvatar();
                 Debug.Log($"SteamService: SteamAPI 初期化に成功しました (AppID: {SteamUtils.GetAppID().m_AppId})");
             }
             else
@@ -104,10 +140,12 @@ public class SteamService : MonoBehaviour
     {
         if (Instance != this) return;
         Instance = null;
+        if (Avatar != null) Destroy(Avatar);
 
 #if !DISABLESTEAMWORKS
         if (Initialized)
         {
+            avatarCallback?.Dispose();
             SteamAPI.Shutdown();
             Initialized = false;
         }

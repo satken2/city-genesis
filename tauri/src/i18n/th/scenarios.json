@@ -135,7 +135,8 @@
     "HEIGHTMAP_INVALID": "นำเข้าไฟล์ความสูงนี้ไม่ได้ โปรดตรวจสอบรูปแบบไฟล์ (PNG ระดับสีเทา, .npy) และค่าที่ป้อน"
   },
   "mayorOffice": {
-    "chairTooltip": "เข้ารับตำแหน่งและเริ่มเกม",
+    "chairTooltip": "เข้ารับตำแหน่งและเริ่มเกม (กดค้าง)",
+    "leaveChairTooltip": "ออกจากห้อง (กดค้าง)",
     "mayorTitle": "นายกเทศมนตรี",
     "scenarioBriefingTitle": "คำอธิบายสถานการณ์"
   }

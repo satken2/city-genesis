@@ -3,6 +3,8 @@
     "back": "Zpět",
     "editAppearance": "Změnit vzhled",
     "relocateCityHall": "Přestěhovat radnici",
+    "enterMayorOffice": "Vstoupit do místnosti",
+    "enterMayorOfficeConfirm": "Vrátit se do místnosti?",
     "publicFacility": "Veřejné zařízení",
     "underAcquisition": "Probíhá vyjednávání o výkupu",
     "publicFacilityPanel": {

@@ -135,7 +135,8 @@
     "HEIGHTMAP_INVALID": "この標高ファイルは取り込めません。形式(グレースケールPNG・.npy)と入力値を確認してください。"
   },
   "mayorOffice": {
-    "chairTooltip": "就任して開始",
+    "chairTooltip": "就任して開始（長押し）",
+    "leaveChairTooltip": "部屋を出る（長押し）",
     "mayorTitle": "市長",
     "scenarioBriefingTitle": "シナリオ説明"
   }

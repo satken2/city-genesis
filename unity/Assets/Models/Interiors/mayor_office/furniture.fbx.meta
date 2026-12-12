@@ -12,11 +12,6 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_CARPET_BURGUNDY
-    second: {fileID: 2100000, guid: bffd3224df77c0ccbc67fdf300d58bb4, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
       name: MAT_LAMP_GLOW
     second: {fileID: 2100000, guid: 8e302a2782a6afac7fd198156441d537, type: 2}
   - first:
@@ -27,23 +22,18 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: MAT_LEAF_GREEN
+    second: {fileID: 2100000, guid: 4cbe7d85103848c8d8f4e53fcd977ee3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: MAT_LEATHER_DARK
     second: {fileID: 2100000, guid: 4d52875b38c4aca6b67c97c59a8935d4, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_PAPER_IVORY
-    second: {fileID: 2100000, guid: 0b67bd8c876f1da0d317d37c414de32b, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
       name: MAT_WOOD_DESK
     second: {fileID: 2100000, guid: ca2f349b08b063efaa67d3bdf2ec2d42, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: MAT_WOOD_OAK
-    second: {fileID: 2100000, guid: 8dfe889168c1beb2655ff879fcf05e48, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

@@ -31,6 +31,6 @@ await build({
     "@tauri-apps/plugin-opener": runtime,
   },
 });
-for (const mode of ["first", "decline", "returning", "legacy", "skip", "skip-waiting", "no-graphic"]) {
+for (const mode of ["first", "returning", "legacy", "skip", "skip-waiting", "no-graphic"]) {
   await import(pathToFileURL(output).href + "?" + mode);
 }

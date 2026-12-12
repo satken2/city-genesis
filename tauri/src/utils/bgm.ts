@@ -1,4 +1,3 @@
-import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { loadAppSettings, type AppSettings } from "./settings";
 import { parseDaysSinceEpoch } from "./date";
@@ -21,12 +20,10 @@ import bgm09 from "../assets/sounds/bgm-09.opus";
 import bgm10 from "../assets/sounds/bgm-10.opus";
 import bgm12 from "../assets/sounds/bgm-12.opus";
 import bgmResult from "../assets/sounds/bgm-result.opus";
-import bgmOpeningCity from "../assets/sounds/bgm-opening-city.opus";
 
 const BGM_TRACKS: Record<string, string> = {
   default: bgmDefault,
   result: bgmResult,
-  "opening-city": bgmOpeningCity,
   "01": bgm01,
   "02": bgm02,
   "04": bgm04,
@@ -63,7 +60,6 @@ export type SessionStatePayload = {
 export class BgmManager {
   private audio: HTMLAudioElement | null = null;
   private currentTrackKey: string | null = null;
-  private openingStage: number | null = null;
 
   private masterVolume: number = 80;
   private bgmVolume: number = 60;
@@ -133,23 +129,6 @@ export class BgmManager {
       }
     }).catch(console.error);
 
-    // 購読前に導入が始まっていても、描画済みの場面を取得して再生する。
-    let receivedOpeningStage = false;
-    listen<number | null>("opening-stage", ({ payload }) => {
-      if (this.destroyed) return;
-      receivedOpeningStage = true;
-      this.setOpeningStage(payload);
-    }).then((unlisten) => {
-      if (this.destroyed) {
-        unlisten();
-        return;
-      }
-      this.unlistenFns.push(unlisten);
-      return invoke<number | null>("get_opening_stage").then(stage => {
-        if (!this.destroyed && !receivedOpeningStage) this.setOpeningStage(stage);
-      });
-    }).catch(console.error);
-
     // Listen to BGM request override event
     listen<{ id: string; track: string; priority?: number }>("bgm:request", (event) => {
       if (this.destroyed) return;
@@ -177,9 +156,9 @@ export class BgmManager {
       }
     }).catch(console.error);
 
-    // Silence (or switch to dedicated) BGM while inside an interior room, and fade city BGM in when leaving.
+    // Silence (or switch to dedicated) BGM while inside an in-game interior room, and fade city BGM in when leaving.
     listen<InteriorStateEvent>(IPC_EVENT_INTERIOR_STATE, ({ payload }) => {
-      if (this.destroyed || !payload) return;
+      if (this.destroyed || !payload || payload.is_menu) return;
       if (payload.active && payload.reason !== "leaving") {
         const track = INTERIOR_BGM_TRACKS[payload.kind];
         if (track) {
@@ -299,12 +278,6 @@ export class BgmManager {
     this.evaluateTrack(fadeInMs);
   }
 
-  private setOpeningStage(stage: number | null) {
-    if (stage === this.openingStage) return;
-    this.openingStage = stage;
-    this.evaluateTrack();
-  }
-
   private resolveMonthlyTrack(): string {
     if (this.currentMonth !== null) {
       const monthStr = this.currentMonth.toString().padStart(2, "0");
@@ -316,16 +289,14 @@ export class BgmManager {
   }
 
   private evaluateTrack(fadeInMs: number = 0) {
-    if (!this.isGameActive && this.openingStage === null) {
+    if (!this.isGameActive) {
       this.stop();
       return;
     }
 
     let targetTrackKey = "default";
 
-    if (!this.isGameActive) {
-      targetTrackKey = this.openingStage === 3 ? "opening-city" : "02";
-    } else if (this.overrideStack.length > 0) {
+    if (this.overrideStack.length > 0) {
       targetTrackKey = this.overrideStack[0].track;
     } else {
       targetTrackKey = this.resolveMonthlyTrack();

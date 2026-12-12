@@ -11,7 +11,7 @@ import i18n, { initializeTranslations } from "./index";
  * must not switch to light colors either.
  */
 const DARK_ONLY_WINDOW_LABELS = new Set([
-  "epoch-result-card", "opening-caption", "topmenu", "hintbar", "tutorial",
+  "epoch-result-card", "topmenu", "hintbar", "tutorial",
 ]);
 
 /** Window labels locked to the signage dark look regardless of the player's UI theme setting. */

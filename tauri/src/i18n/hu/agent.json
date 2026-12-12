@@ -3,6 +3,8 @@
     "back": "Vissza",
     "editAppearance": "Megjelenés módosítása",
     "relocateCityHall": "Városháza áthelyezése",
+    "enterMayorOffice": "Belépés a szobába",
+    "enterMayorOfficeConfirm": "Visszatérsz a szobába?",
     "publicFacility": "Közlétesítmény",
     "underAcquisition": "Felvásárlási tárgyalás folyik",
     "publicFacilityPanel": {

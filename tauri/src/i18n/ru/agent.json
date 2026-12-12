@@ -3,6 +3,8 @@
     "back": "Назад",
     "editAppearance": "Изменить внешний вид",
     "relocateCityHall": "Перенести мэрию",
+    "enterMayorOffice": "Войти в комнату",
+    "enterMayorOfficeConfirm": "Вернуться в комнату?",
     "publicFacility": "Муниципальный объект",
     "underAcquisition": "Идут переговоры о выкупе",
     "publicFacilityPanel": {

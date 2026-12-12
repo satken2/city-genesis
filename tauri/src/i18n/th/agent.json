@@ -3,6 +3,8 @@
     "back": "ย้อนกลับ",
     "editAppearance": "เปลี่ยนรูปลักษณ์",
     "relocateCityHall": "ย้ายศาลาว่าการ",
+    "enterMayorOffice": "เข้าห้อง",
+    "enterMayorOfficeConfirm": "กลับเข้าไปในห้องหรือไม่?",
     "publicFacility": "อาคารสาธารณะ",
     "underAcquisition": "กำลังเจรจาซื้อ",
     "publicFacilityPanel": {

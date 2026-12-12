@@ -38,11 +38,20 @@ public static class InteriorPlacement
         int? buildingId,
         string floorSpec,
         string kind,
+        bool isolatedOnly,
+        Vector3 referencePos,
+        Quaternion referenceRot,
         Action<InteriorPlacementResult> onResolved)
     {
-        if (!buildingId.HasValue || buildingId.Value <= 0)
+        if (isolatedOnly)
         {
             onResolved?.Invoke(MakeIsolated());
+            yield break;
+        }
+
+        if (!buildingId.HasValue || buildingId.Value <= 0)
+        {
+            onResolved?.Invoke(MakeFloatingOverlook(referencePos, referenceRot));
             yield break;
         }
 
@@ -61,7 +70,7 @@ public static class InteriorPlacement
 
         if (data == null || data.centerPointArray == null || data.centerPointArray.Length < 2)
         {
-            onResolved?.Invoke(MakeIsolated());
+            onResolved?.Invoke(MakeFloatingOverlook(referencePos, referenceRot));
             yield break;
         }
 
@@ -267,6 +276,43 @@ public static class InteriorPlacement
             RoomRotation = Quaternion.identity,
             BuildingCenter = IsolatedStageOrigin,
             BuildingTopY = IsolatedStageOrigin.y + 4f,
+            Building = null,
+        };
+    }
+
+    /// <summary>
+    /// Place a windowed interior in midair facing the initial session camera's scenery when no city hall exists yet.
+    /// Exiting flies out the window and looks back at the room's aerial spot above the city.
+    /// </summary>
+    private static InteriorPlacementResult MakeFloatingOverlook(Vector3 camPos, Quaternion camRot)
+    {
+        Vector3 rawFwd = camRot * Vector3.forward;
+        Vector3 flatFwd = Vector3.ProjectOnPlane(rawFwd, Vector3.up);
+        flatFwd = flatFwd.sqrMagnitude > 1e-4f ? flatFwd.normalized : Vector3.forward;
+        Quaternion roomRot = Quaternion.LookRotation(flatFwd, Vector3.up);
+
+        var groundPlane = new Plane(Vector3.up, Vector3.zero);
+        var ray = new Ray(camPos, rawFwd);
+        Vector3 focus = groundPlane.Raycast(ray, out float enter) && enter > 0f && enter < 2000f
+            ? ray.GetPoint(enter)
+            : camPos + flatFwd * 60f;
+
+        Vector3 roomXZ = focus - flatFwd * 48f;
+        float groundHere = Mathf.Max(0f, Utils.GetGroundHeight(new Vector3(roomXZ.x, 1000f, roomXZ.z)));
+        float groundFocus = Mathf.Max(0f, Utils.GetGroundHeight(new Vector3(focus.x, 1000f, focus.z)));
+        Vector3 roomPos = new Vector3(roomXZ.x, Mathf.Max(groundHere, groundFocus) + 22f, roomXZ.z);
+
+        return new InteriorPlacementResult
+        {
+            IsIsolated = false,
+            BuildingId = null,
+            RoomPosition = roomPos,
+            RoomRotation = roomRot,
+            HasWindowAnchor = false,
+            WindowAnchorPos = default,
+            BuildingCenter = roomPos,
+            BuildingTopY = roomPos.y + 4f,
+            FrontExtent = 3.5f,
             Building = null,
         };
     }

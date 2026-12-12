@@ -20,6 +20,8 @@
     "processing": "Procesando...",
     "cancel": "Cancelar",
     "ok": "Aceptar",
+    "yes": "Sí",
+    "no": "No",
     "delete": "Eliminar",
     "colorPresets": "Colores predefinidos",
     "colorHex": "Código de color"

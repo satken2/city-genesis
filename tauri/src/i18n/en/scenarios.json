@@ -135,7 +135,8 @@
     "HEIGHTMAP_INVALID": "This elevation file cannot be imported. Check the format (grayscale PNG or .npy) and the values you entered."
   },
   "mayorOffice": {
-    "chairTooltip": "Take office & start",
+    "chairTooltip": "Take office & start (hold)",
+    "leaveChairTooltip": "Leave room (hold)",
     "mayorTitle": "Mayor",
     "scenarioBriefingTitle": "Scenario Description"
   }

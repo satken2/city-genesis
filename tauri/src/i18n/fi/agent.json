@@ -3,6 +3,8 @@
     "back": "Takaisin",
     "editAppearance": "Muuta ulkoasua",
     "relocateCityHall": "Siirrä kaupungintalo",
+    "enterMayorOffice": "Mene huoneeseen",
+    "enterMayorOfficeConfirm": "Palataanko huoneeseen?",
     "publicFacility": "Julkinen laitos",
     "underAcquisition": "Ostoneuvottelut käynnissä",
     "publicFacilityPanel": {

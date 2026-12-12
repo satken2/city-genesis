@@ -797,8 +797,7 @@ public sealed partial class PedestrianManager : MonoBehaviour
 
     private void LateUpdate()
     {
-        var opening = OpeningMovie.Traffic;
-        if (active.Count == 0 && transitStops.Count == 0 && opening == null) return;
+        if (active.Count == 0 && transitStops.Count == 0) return;
         EnsureModels();
         if (models.Count == 0) return;
         foreach (var model in models) model.figures.Clear();
@@ -808,10 +807,9 @@ public sealed partial class PedestrianManager : MonoBehaviour
             p.Sample(out Vector3 position, out Vector3 tangent);
             AddFigure(position, tangent, p.variant, p.walked, p.moving, Mathf.Clamp01(p.fading ? 1 - p.fadeElapsed / fadeTime : p.age / fadeTime));
         }
-        opening?.DrawPedestrians(AddFigure);
         AddTransitFigures();
         float radius = renderRadius + despawnMargin;
-        var bounds = opening != null ? opening.Bounds : new Bounds(lastCenter, new Vector3(radius * 2, 2000, radius * 2));
+        var bounds = new Bounds(lastCenter, new Vector3(radius * 2, 2000, radius * 2));
         figureProperties ??= new MaterialPropertyBlock();
         figureProperties.SetFloat(StepLengthId, stepLength);
         foreach (var model in models)

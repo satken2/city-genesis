@@ -861,18 +861,28 @@ pub fn handle_incoming_message(
         }
         "game:loaded" => {
             let loading_id = envelope.payload.get("loading_id").and_then(|v| v.as_u64());
-            let scenario_for_mayor = {
+            let mayor_mode = {
                 let mut guard = state.lock();
                 if guard.is_loading && guard.loading_started && !guard.awaiting_parameter_setup && loading_id == Some(guard.loading_id) {
                     let first_ready = !guard.graphic_load_ready;
                     guard.graphic_load_ready = true;
                     if first_ready {
-                        guard
+                        if let Some(scenario) = guard
                             .intro_dialog
                             .as_ref()
                             .and_then(|v| v.get("nextScenario"))
                             .filter(|v| !v.is_null())
                             .cloned()
+                        {
+                            Some(crate::MayorOfficeMode::Scenario(scenario))
+                        } else if let Some(tid) = guard.tutorial_id.clone() {
+                            Some(crate::MayorOfficeMode::Tutorial(tid))
+                        } else if guard.pending_load_reveal {
+                            guard.pending_load_reveal = false;
+                            Some(crate::MayorOfficeMode::LoadReveal)
+                        } else {
+                            None
+                        }
                     } else {
                         None
                     }
@@ -880,8 +890,8 @@ pub fn handle_incoming_message(
                     None
                 }
             };
-            if let Some(scenario) = scenario_for_mayor {
-                crate::open_mayor_office_if_needed(app, state, scenario);
+            if let Some(mode) = mayor_mode {
+                crate::open_mayor_office_if_needed(app, state, mode);
             }
         }
         "opening:shown" => {
@@ -958,14 +968,18 @@ pub fn handle_incoming_message(
             // launch, game:loaded will never arrive; immediately switch Tips to the Start button. Restore
             // UI here as well, since stopping in fly or capture mode prevents the usual restore notification.
             window::set_ui_cloaked(app, state, false, Vec::new());
-            let mut guard = state.lock();
-            guard.graphic_connected = false;
-            #[cfg(all(debug_assertions, dev))]
             {
-                if guard.is_loading && guard.loading_started && !guard.awaiting_parameter_setup {
-                    guard.graphic_load_ready = true;
+                let mut guard = state.lock();
+                guard.graphic_connected = false;
+                #[cfg(all(debug_assertions, dev))]
+                {
+                    if guard.is_loading && guard.loading_started && !guard.awaiting_parameter_setup {
+                        guard.graphic_load_ready = true;
+                    }
                 }
             }
+            // Unity can no longer emit interior:state after stopping, so close the headless controller directly.
+            window::close_windows_by_type(app, state, "mayor_office_letter");
         }
         "notification:show" => {
             if let Some(win) = app.get_webview_window(crate::window::LABEL_COCKPIT) {

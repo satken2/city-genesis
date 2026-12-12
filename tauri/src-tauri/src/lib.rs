@@ -46,9 +46,9 @@ fn load_mutex_groups() -> MutexGroups {
     .expect("failed to parse window-mutex-groups.json")
 }
 
-/// Top menu size
-const TOPMENU_WIDTH: f64 = 800.0;
-const TOPMENU_HEIGHT: f64 = 600.0;
+/// Compact bottom-right tray size for the 3D main menu (Asset Manager, Options, and Exit buttons with outer margin).
+const TOPMENU_WIDTH: f64 = 200.0;
+const TOPMENU_HEIGHT: f64 = 88.0;
 
 /// Hint bar height. Match the actual CSS display size (padding + border +
 /// two text lines) exactly to avoid transparent, noninteractive margins.
@@ -64,6 +64,16 @@ fn monitor_frame(monitor: Option<&Monitor>) -> (LogicalPosition<f64>, LogicalSiz
         }
         None => (LogicalPosition::new(0.0, 0.0), LogicalSize::new(1920.0, 1080.0)),
     }
+}
+
+/// Top menu tray placement: bottom-right corner of the target monitor, leaving the 3D mayor's office clickable.
+fn topmenu_placement(monitor: Option<&Monitor>) -> window::Placement {
+    let (pos, size) = monitor_frame(monitor);
+    window::Placement::on_monitor(
+        monitor,
+        LogicalSize::new(TOPMENU_WIDTH, TOPMENU_HEIGHT),
+        LogicalPosition::new(pos.x + size.width - TOPMENU_WIDTH, pos.y + size.height - TOPMENU_HEIGHT),
+    )
 }
 
 /// Hint bar placement: top center, 55% of screen width (CSS fills the window width).
@@ -282,6 +292,9 @@ fn get_topmenu_state(state: tauri::State<'_, SharedState>) -> Value {
     let guard = state.lock();
     serde_json::json!({
         "apiBaseUrl": guard.api_base_url,
+        "active": guard.opening == opening::Phase::Menu && !guard.is_loading && guard.last_session_id.is_none(),
+        "openingStage": guard.opening_presented_stage,
+        "graphicConnected": guard.graphic_connected,
     })
 }
 
@@ -324,9 +337,9 @@ fn switch_monitor(app: tauri::AppHandle, state: tauri::State<'_, SharedState>, d
         tutorial_placement(Some(monitor)).apply(&tutorial);
     }
     hud_guide::reposition(&app, state.inner());
-    // Synchronize the position here so the top menu appears on the HUD monitor when shown after the game ends.
+    // Synchronize the position here so the top menu tray stays anchored to the bottom-right corner of the HUD monitor.
     if let Some(topmenu) = app.get_webview_window("topmenu") {
-        window::centered_on_monitor(Some(monitor), TOPMENU_WIDTH, TOPMENU_HEIGHT).apply(&topmenu);
+        topmenu_placement(Some(monitor)).apply(&topmenu);
     }
 
     let mut settings = settings::load_settings(&app);
@@ -541,11 +554,14 @@ async fn create_session(
         }
         return Err(error);
     }
+    // Drain the response body before dropping so Windows/asyncio does not log ConnectionResetError (WinError 10054).
+    let _ = res.bytes().await;
 
     // The initial camera view bypasses the UI. On game:start, the graphics module
     // reads camera (stored in save data or the scenario) directly from GET /api/v1/city.
     log::info!("[create_session] Session creation request succeeded; waiting for session polling");
     state.lock().backend_load_complete = true;
+    state.wake_session_poll();
     Ok(())
 }
 
@@ -575,6 +591,7 @@ async fn start_load_game(
     window::close_all_popup_windows(&app, state.inner());
 
     begin_initial_loading(&app, state.inner(), false)?;
+    state.lock().pending_load_reveal = true;
 
 
     let api_base_url = {
@@ -602,9 +619,12 @@ async fn start_load_game(
         }
         return Err(error);
     }
+    // Drain the response body before dropping so Windows/asyncio does not log ConnectionResetError (WinError 10054).
+    let _ = res.bytes().await;
 
     log::info!("[start_load_game] Load request succeeded; waiting for session polling");
     state.lock().backend_load_complete = true;
+    state.wake_session_poll();
     Ok(())
 }
 
@@ -1205,6 +1225,69 @@ mod terrain_editor_tests {
         assert_eq!(super::cleared_session_payload(Some(&active), false), json!(null));
         assert_eq!(super::cleared_session_payload(None, true), json!(null));
     }
+
+    #[test]
+    fn intro_blocking_waits_for_controls_startup_windows_and_uncloak() {
+        use crate::state::{OpenWindowState, SharedState};
+        use serde_json::Value;
+        use std::collections::HashMap;
+
+        let shared = SharedState::new(
+            HashMap::new(),
+            HashMap::new(),
+            crate::process::Launch::connect_only("http://127.0.0.1:5000".into()),
+        );
+        let mut guard = shared.lock();
+        assert!(super::is_intro_blocking(&guard), "blocked before show_game_controls");
+
+        guard.game_controls_shown = true;
+        assert!(!super::is_intro_blocking(&guard));
+
+        guard.pending_mayor_office = true;
+        assert!(super::is_intro_blocking(&guard));
+        guard.pending_mayor_office = false;
+
+        guard.pending_notice_window = true;
+        assert!(super::is_intro_blocking(&guard));
+        guard.pending_notice_window = false;
+
+        guard.ui_cloaked = true;
+        assert!(super::is_intro_blocking(&guard));
+        guard.ui_cloaked = false;
+
+        guard.open_windows.insert(
+            "popup-1".into(),
+            OpenWindowState {
+                label: "popup-1".into(),
+                instance_key: "mayor_office_letter".into(),
+                window_type: "mayor_office_letter".into(),
+                title: "Mayor's Office".into(),
+                entity: None,
+                params: Value::Null,
+                hidden: false,
+                open_seq: 0,
+            },
+        );
+        assert!(super::is_intro_blocking(&guard));
+
+        guard.open_windows.get_mut("popup-1").unwrap().hidden = true;
+        assert!(!super::is_intro_blocking(&guard), "hidden startup windows awaiting reuse do not block");
+
+        guard.open_windows.insert(
+            "popup-2".into(),
+            OpenWindowState {
+                label: "popup-2".into(),
+                instance_key: "development_notice".into(),
+                window_type: "development_notice".into(),
+                title: "Notice".into(),
+                entity: None,
+                params: Value::Null,
+                hidden: false,
+                open_seq: 0,
+            },
+        );
+        assert!(super::is_intro_blocking(&guard));
+    }
 }
 
 /// Exit the entire application after the player confirmed it with an Exit button. The core does not write the
@@ -1307,6 +1390,7 @@ fn emit_session_state_locked(
         "apiBaseUrl": guard.api_base_url,
         "isLoading": guard.is_loading,
         "tutorialId": guard.tutorial_id,
+        "tutorialPending": guard.tutorial_pending_show,
         "coreVersion": core_version,
         "backendConnected": connected,
     }));
@@ -1328,6 +1412,11 @@ fn begin_initial_loading(app: &tauri::AppHandle, state: &SharedState, needs_setu
         guard.awaiting_parameter_setup = false;
         guard.tutorial_id = None;
         guard.intro_dialog = None;
+        guard.pending_load_reveal = false;
+        guard.game_controls_shown = false;
+        guard.pending_mayor_office = false;
+        guard.pending_notice_window = false;
+        guard.tutorial_pending_show = false;
         let session = guard.session_state.clone().unwrap_or(Value::Null);
         let connected = guard.backend_health.connected;
         // Notify windows immediately so HUD, hint bar, and BGM react before the next 5-second poll.
@@ -1358,6 +1447,11 @@ fn abort_initial_loading(app: &tauri::AppHandle, state: &SharedState) {
         guard.loading_started = false;
         guard.graphic_load_ready = false;
         guard.needs_parameter_setup = false;
+        guard.pending_load_reveal = false;
+        guard.game_controls_shown = false;
+        guard.pending_mayor_office = false;
+        guard.pending_notice_window = false;
+        guard.tutorial_pending_show = false;
         // If a session still exists, rebuild the display on the next poll to recover.
         guard.last_session_id = None;
         let connected = guard.backend_health.connected;
@@ -1388,35 +1482,95 @@ fn send_game_start_ipc(state: &SharedState, _app: &tauri::AppHandle) {
     let _ = ipc::send_ui_action(state, "".into(), None, "game:start".into(), serde_json::json!({"loading_id": loading_id}));
 }
 
-/// Open the headless mayor's office controller if not already active so Unity enters the room behind the loading screen.
-pub(crate) fn open_mayor_office_if_needed(app: &tauri::AppHandle, state: &SharedState, scenario: serde_json::Value) {
-    let already_open = {
-        let guard = state.lock();
-        guard
-            .open_windows
-            .values()
-            .any(|w| !w.hidden && w.window_type == "mayor_office_letter")
-    };
-    if already_open {
-        return;
+pub(crate) enum MayorOfficeMode {
+    Scenario(serde_json::Value),
+    Tutorial(String),
+    LoadReveal,
+}
+
+/// Whether startup windows or the mayor's office presentation still block the HUD guide and tutorial.
+pub(crate) fn is_intro_blocking(guard: &state::AppState) -> bool {
+    if !guard.game_controls_shown || guard.pending_mayor_office || guard.pending_notice_window || guard.ui_cloaked {
+        return true;
     }
+    guard
+        .open_windows
+        .values()
+        .any(|w| !w.hidden && hud_guide::is_startup_window_type(&w.window_type))
+}
+
+/// Start the first-time HUD guide and any waiting tutorial once all startup windows have closed and
+/// the mayor's office exit animation has restored UI visibility.
+pub(crate) fn start_post_intro_guides_if_due(app: &tauri::AppHandle, state: &SharedState) {
+    let tutorial_to_show = {
+        let mut guard = state.lock();
+        if is_intro_blocking(&guard) {
+            return;
+        }
+        if guard.tutorial_pending_show {
+            guard.tutorial_pending_show = false;
+            guard.tutorial_id.clone()
+        } else {
+            None
+        }
+    };
+    // Show the tutorial window before the guide so the overlay covers it, but send tutorial:show after the guide
+    // state so the tutorial waits for the guide before starting guidance.
+    if tutorial_to_show.is_some() {
+        if let Some(tutorial) = app.get_webview_window("tutorial") {
+            let _ = window::show_window(&tutorial);
+        }
+    }
+    hud_guide::start_if_due(app, state);
+    if let Some(tid) = tutorial_to_show {
+        let _ = app.emit("tutorial:show", tid);
+    }
+}
+
+/// Open the headless mayor's office controller if not already active so Unity enters the room behind the loading screen.
+pub(crate) fn open_mayor_office_if_needed(app: &tauri::AppHandle, state: &SharedState, mode: MayorOfficeMode) {
+    let loading_id = {
+        let mut guard = state.lock();
+        let already_open = guard.pending_mayor_office
+            || guard
+                .open_windows
+                .values()
+                .any(|w| !w.hidden && w.window_type == "mayor_office_letter");
+        if already_open || !guard.graphic_connected {
+            return;
+        }
+        guard.pending_mayor_office = true;
+        guard.loading_id
+    };
     let opened_at = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_millis() as u64)
         .unwrap_or(0);
+    let extra = match mode {
+        MayorOfficeMode::Scenario(value) => serde_json::json!({ "scenario": value, "openedAt": opened_at }),
+        MayorOfficeMode::Tutorial(tid) => serde_json::json!({ "tutorialId": tid, "openedAt": opened_at }),
+        MayorOfficeMode::LoadReveal => serde_json::json!({ "mode": "load_reveal", "openedAt": opened_at }),
+    };
     let payload = messages::OpenWindowPayload {
         window_type: "mayor_office_letter".into(),
         entity: None,
         params: Some(messages::OpenWindowParams {
             preferred_position: None,
-            extra: Some(serde_json::json!({ "scenario": scenario, "openedAt": opened_at })),
+            extra: Some(extra),
         }),
     };
     let (app, state) = (app.clone(), state.clone());
     tauri::async_runtime::spawn(async move {
-        if let Err(err) = window::open_window(app, state, payload).await {
+        if let Err(err) = window::open_window(app.clone(), state.clone(), payload).await {
             log::error!("[open_mayor_office_if_needed] Failed to open mayor's office controller: {err}");
         }
+        {
+            let mut guard = state.lock();
+            if guard.loading_id == loading_id {
+                guard.pending_mayor_office = false;
+            }
+        }
+        start_post_intro_guides_if_due(&app, &state);
     });
 }
 
@@ -1425,25 +1579,22 @@ fn show_game_controls(app: &tauri::AppHandle, state: &SharedState) {
     window::set_hud_visible(app, true);
     show_hintbar_if_enabled(app, state);
     window::reapply_ui_cloak(app, state);
-    let (tutorial_id, intro_dialog) = {
+    let (loading_id, tutorial_id, intro_dialog) = {
         let mut guard = state.lock();
-        (guard.tutorial_id.clone(), guard.intro_dialog.take())
+        guard.game_controls_shown = true;
+        guard.tutorial_pending_show = guard.tutorial_id.is_some();
+        (guard.loading_id, guard.tutorial_id.clone(), guard.intro_dialog.take())
     };
     hud_guide::arm(app, state);
-    // Show the tutorial window before the guide so the overlay covers it, but send tutorial:show after the guide
-    // state so the tutorial waits for the guide before opening its introduction.
-    if tutorial_id.is_some() {
-        if let Some(tutorial) = app.get_webview_window("tutorial") { let _ = window::show_window(&tutorial); }
-    }
-    if intro_dialog.is_none() {
-        hud_guide::start_if_due(app, state);
-    }
-    if let Some(tid) = tutorial_id {
-        let _ = app.emit("tutorial:show", tid);
-    }
     if let Some(extra) = intro_dialog {
         if let Some(scenario) = extra.get("nextScenario").filter(|v| !v.is_null()).cloned() {
-            open_mayor_office_if_needed(app, state, scenario);
+            open_mayor_office_if_needed(app, state, MayorOfficeMode::Scenario(scenario));
+        }
+        {
+            let mut guard = state.lock();
+            if guard.loading_id == loading_id {
+                guard.pending_notice_window = true;
+            }
         }
         let payload = messages::OpenWindowPayload {
             window_type: "development_notice".into(),
@@ -1453,11 +1604,21 @@ fn show_game_controls(app: &tauri::AppHandle, state: &SharedState) {
         // finish_parameter_setup runs on the main thread, so do not wait for window creation here.
         let (app, state) = (app.clone(), state.clone());
         tauri::async_runtime::spawn(async move {
-            if let Err(err) = window::open_window(app, state, payload).await {
+            if let Err(err) = window::open_window(app.clone(), state.clone(), payload).await {
                 log::error!("[show_game_controls] Failed to open notice window: {err}");
             }
+            {
+                let mut guard = state.lock();
+                if guard.loading_id == loading_id {
+                    guard.pending_notice_window = false;
+                }
+            }
+            start_post_intro_guides_if_due(&app, &state);
         });
+    } else if let Some(tid) = tutorial_id {
+        open_mayor_office_if_needed(app, state, MayorOfficeMode::Tutorial(tid));
     }
+    start_post_intro_guides_if_due(app, state);
 }
 
 /// Command called after parameter setup for a new free-mode game. Close
@@ -1553,6 +1714,11 @@ fn return_to_topmenu(app: &tauri::AppHandle, state: &SharedState) -> u64 {
         guard.awaiting_parameter_setup = false;
         guard.tutorial_id = None;
         guard.intro_dialog = None;
+        guard.pending_load_reveal = false;
+        guard.game_controls_shown = false;
+        guard.pending_mayor_office = false;
+        guard.pending_notice_window = false;
+        guard.tutorial_pending_show = false;
         guard.notification_queue.clear();
         let connected = guard.backend_health.connected;
         let session = cleared_session_payload(previous_session.as_ref(), connected);
@@ -1569,8 +1735,9 @@ fn return_to_topmenu(app: &tauri::AppHandle, state: &SharedState) -> u64 {
     if let Some(hintbar) = app.get_webview_window("hintbar") { let _ = hintbar.hide(); }
     if let Some(tutorial) = app.get_webview_window("tutorial") { let _ = tutorial.hide(); }
     let _ = app.emit("tutorial:hide", ());
-    opening::show_menu(app, state);
+    // Send game:end before showing the menu so Unity tears down the city before entering the main-menu mayor's office.
     let _ = ipc::send_ui_action(state, "".into(), None, "game:end".into(), serde_json::json!({}));
+    opening::show_menu(app, state);
     loading_id
 }
 
@@ -1583,6 +1750,7 @@ fn disconnected_session_state(api_base_url: &str, core_version: &Value) -> Value
         "apiBaseUrl": api_base_url,
         "isLoading": false,
         "tutorialId": null,
+        "tutorialPending": false,
         "coreVersion": core_version,
         "backendConnected": false,
     })
@@ -1630,7 +1798,10 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
             return;
         }
 
+        let poll_wakeup = state.poll_wakeup();
+
         loop {
+            let poll_generation = *poll_wakeup.0.lock().expect("poll wakeup lock poisoned");
             let (api_base_url, should_stop) = {
                 let guard = state.lock();
                 (guard.api_base_url.clone(), guard.shutdown.clone())
@@ -1641,7 +1812,7 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
             }
 
             if api_base_url.is_empty() {
-                std::thread::sleep(Duration::from_secs(5));
+                state::wait_session_poll(&poll_wakeup, poll_generation, Duration::from_secs(5));
                 continue;
             }
 
@@ -1718,13 +1889,13 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
                     let _ = app.emit("session-state", disconnected_session_state(&api_base_url, &core["core_version"]));
                 }
                 drop(guard);
-                std::thread::sleep(Duration::from_secs(5));
+                state::wait_session_poll(&poll_wakeup, poll_generation, Duration::from_secs(5));
                 continue;
             }
             // Even if an IPC contract mismatch blocks screen startup, do not count a successful HTTP response as a connection failure.
             if state.lock().graphic_contract_error.is_some() {
                 if !observe_backend(&app, &state, true) { break; }
-                std::thread::sleep(Duration::from_secs(5));
+                state::wait_session_poll(&poll_wakeup, poll_generation, Duration::from_secs(5));
                 continue;
             }
 
@@ -1843,7 +2014,7 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
                 emit_session_state_locked(&app, &guard, current_save_id, session_payload, city_payload, true);
             }
 
-            std::thread::sleep(Duration::from_secs(5));
+            state::wait_session_poll(&poll_wakeup, poll_generation, Duration::from_secs(5));
         }
     });
 }
@@ -2009,8 +2180,7 @@ pub fn run() {
             }
             let target_monitor = target_monitor.as_ref();
 
-            // Create the top menu centered on target_monitor (the monitor matching
-            // monitor_index in settings, or the primary monitor). The opening controls its first reveal.
+            // Create the compact bottom-right top menu tray (Asset Manager, Options, Exit) over the 3D mayor's office.
             let topmenu_builder = WebviewWindowBuilder::new(
                 app,
                 "topmenu",
@@ -2019,11 +2189,12 @@ pub fn run() {
             .title("City Genesis")
             .decorations(false)
             .transparent(true)
+            .shadow(false)
             .always_on_top(true)
             .resizable(false);
             window::build_placed(
                 topmenu_builder,
-                window::centered_on_monitor(target_monitor, TOPMENU_WIDTH, TOPMENU_HEIGHT),
+                topmenu_placement(target_monitor),
                 false,
             )
                 .expect("failed to create topmenu window");
@@ -2031,7 +2202,7 @@ pub fn run() {
             let first_launch = !loaded_settings.first_launch_presented;
             if first_launch && !ui_only {
                 let caption = WebviewWindowBuilder::new(app, "opening-caption", WebviewUrl::App("index.html".into()))
-                    .title("City Genesis").decorations(false).transparent(true).shadow(false)
+                    .title("City Genesis").decorations(false)
                     .always_on_top(true).skip_taskbar(true).resizable(false);
                 window::build_placed(caption, opening::placement(target_monitor), false)
                     .expect("failed to create opening caption");

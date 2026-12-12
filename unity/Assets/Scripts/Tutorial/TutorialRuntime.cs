@@ -128,6 +128,7 @@ public sealed class TutorialRuntime : MonoBehaviour
     {
         var controller = CameraController.Instance;
         if (pendingCamera == null || controller == null || !controller.IsSessionCameraReady) return;
+        if (InteriorMode.IsActive) return;
         if (GameStateManager.Instance != null && !GameStateManager.Instance.IsGameStarted()) return;
         controller.FocusOn(GroundPoint(pendingCamera.target), pendingCamera.distance, pendingCamera.yaw, pendingCamera.pitch, CameraMoveSeconds);
         pendingCamera = null;

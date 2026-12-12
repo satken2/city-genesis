@@ -27,13 +27,18 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: MAT_CUT_CRYSTAL
+    second: {fileID: 2100000, guid: cb896acbc190a4190b8ca10349ada23d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: MAT_GOLD_CORD
     second: {fileID: 2100000, guid: 1dffa3303f518aaffb9972e37bb1242f, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_LAMP_GLOW
-    second: {fileID: 2100000, guid: 8e302a2782a6afac7fd198156441d537, type: 2}
+      name: MAT_OPAL_SHADE
+    second: {fileID: 2100000, guid: 6968e9f09fcb1626df716155a8cf8070, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

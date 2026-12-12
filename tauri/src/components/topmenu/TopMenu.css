@@ -1,105 +1,28 @@
 .topmenu {
   width: 100%;
   height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  color: var(--ui-text);
   position: relative;
   overflow: hidden;
+  background: transparent;
+  color: var(--ui-text);
 }
 
-.topmenu-links {
-  position: absolute;
-  top: 1rem;
-  inset-inline-start: 1rem;
-  max-inline-size: calc(100% - 5rem);
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.5rem;
-  z-index: 1;
-}
-
-.topmenu-minimize {
-  position: absolute;
-  top: 1rem;
-  inset-inline-end: 1rem;
-  width: 2.667rem;
-  height: 2.667rem;
+/**
+ * Shared corner action buttons (Asset Manager, Options, Exit).
+ * Fixed signage-dark styling matching the legacy top menu's bottom-right corner buttons.
+ */
+.topmenu-btn {
   padding: 0;
+  border: none;
+  border-radius: var(--ui-key-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: none;
-  border-radius: var(--ui-key-radius);
-  background: color-mix(in srgb, var(--ui-key-bg) 80%, transparent);
-  color: var(--ui-key-fg);
-  cursor: pointer;
-  z-index: 1;
-}
-
-.topmenu-minimize:hover {
-  background: var(--ui-key-hover);
-}
-
-.topmenu-minimize:focus-visible {
-  outline: 2px solid var(--ui-accent);
-  outline-offset: 2px;
-}
-
-.topmenu-minimize > span {
-  width: 1rem;
-  height: 2px;
-  background: currentColor;
-}
-
-/**
- * Main button container.
- * Fix at 45% from the top, horizontally centered, with 35% width.
- * This keeps buttons stable regardless of debug information or messages.
- */
-.topmenu-main-buttons {
-  position: absolute;
-  top: 45%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 33%;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  z-index: 1;
-}
-
-/* In narrow windows, allow enough width to keep button text on one line. */
-@media (max-width: 600px) {
-  .topmenu-main-buttons {
-    width: 70%;
-  }
-}
-
-/**
- * Shared buttons, such as Load.
- * Fixed signage-dark styling: solid flat plates with 4px corners, bold labels, and drop shadows over the splash image.
- */
-.topmenu-btn {
-  padding: 16px 40px;
-  font-size: 1.53rem;
-  font-weight: 700;
-
-  background: var(--ui-key-bg);
-  border: none;
-  color: var(--ui-key-fg);
-
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
-
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
-  text-align: center;
-  border-radius: var(--ui-key-radius);
 }
 
 .topmenu-btn:hover {
@@ -109,13 +32,11 @@
   transform: translateY(-2px);
 }
 
-/* Pressed appearance: lower the surface and reduce its shadow. */
 .topmenu-btn:active {
   transform: translateY(0) scale(0.98);
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.48);
 }
 
-/* Disabled buttons turn gray and ignore the pointer, so hover effects and tooltips never fire. */
 .topmenu-btn:disabled {
   background: #2e3136;
   color: #6f747a;
@@ -127,34 +48,12 @@
   opacity: 0.35;
 }
 
-/* Primary New Game button uses the signage high-contrast light plate. */
-.topmenu-btn-primary {
-  background: var(--ui-key-on-bg);
-  color: var(--ui-key-on-fg);
-}
-
-.topmenu-btn-primary:hover {
-  background: var(--ui-key-on-hover);
-  color: var(--ui-key-on-fg);
-}
-
-/**
- * Exit button.
- * Square at bottom right, with zero padding and a centered icon.
- */
 .topmenu-btn-quit {
   position: absolute;
   bottom: 20px;
   inset-inline-end: 20px;
   width: 48px;
   height: 48px;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 0;
-  background: var(--ui-key-bg);
-  color: var(--ui-key-fg);
 }
 
 .topmenu-btn-quit:hover {
@@ -168,26 +67,12 @@
   display: block;
 }
 
-/**
- * Asset manager button.
- * Square to the left of Options, displaying only its icon image.
- */
 .topmenu-btn-asset-manager {
   position: absolute;
   bottom: 20px;
   inset-inline-end: 132px;
   width: 48px;
   height: 48px;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--ui-key-bg);
-  color: var(--ui-key-fg);
-}
-
-.topmenu-btn-asset-manager:hover {
-  background: var(--ui-key-hover);
 }
 
 .topmenu-asset-manager-icon {
@@ -196,26 +81,12 @@
   display: block;
 }
 
-/**
- * Options button.
- * Square to the left of Exit, displaying only its icon image.
- */
 .topmenu-btn-options {
   position: absolute;
   bottom: 20px;
   inset-inline-end: 76px;
   width: 48px;
   height: 48px;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--ui-key-bg);
-  color: var(--ui-key-fg);
-}
-
-.topmenu-btn-options:hover {
-  background: var(--ui-key-hover);
 }
 
 .topmenu-options-icon {
@@ -223,58 +94,3 @@
   height: 24px;
   display: block;
 }
-
-/**
- * GitHub button.
- * Bottom center, with icon and repository name side by side on a solid light signage plate.
- */
-.topmenu-btn-github {
-  position: absolute;
-  background: var(--ui-key-on-bg);
-  border: none;
-  border-radius: var(--ui-key-radius);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 8px 12px;
-  width: auto;
-  height: auto;
-  min-width: 48px;
-}
-
-/**
- * Preserve left: 50% + translateX(-50%) centering while applying the active scale effect.
- * Otherwise active would override translateX(-50%) and shift the button right.
- */
-.topmenu-btn-github:active {
-  transform: translateX(-50%) scale(0.98);
-  background: color-mix(in srgb, var(--ui-key-on-bg) 90%, var(--ui-key-bg));
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
-}
-
-.topmenu-btn-github:hover {
-  transform: translateX(-50%) translateY(-2px);
-  background: var(--ui-key-on-hover);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
-}
-
-.topmenu-github-icon {
-  width: 24px;
-  height: 24px;
-  display: block;
-}
-
-.topmenu-github-label {
-  font-size: 1rem;
-  font-weight: 700;
-  white-space: nowrap;
-  color: var(--ui-key-on-fg);
-}
-
-.topmenu-versions { position: absolute; bottom: 20px; inset-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; font-size: 1rem; color: var(--ui-text-body); }

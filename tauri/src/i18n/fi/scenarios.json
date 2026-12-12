@@ -135,7 +135,8 @@
     "HEIGHTMAP_INVALID": "Tätä korkeustiedostoa ei voi tuoda. Tarkista muoto (harmaasävy-PNG tai .npy) ja syöttämäsi arvot."
   },
   "mayorOffice": {
-    "chairTooltip": "Astu virkaan ja aloita",
+    "chairTooltip": "Astu virkaan ja aloita (pidä painettuna)",
+    "leaveChairTooltip": "Poistu huoneesta (pidä painettuna)",
     "mayorTitle": "Pormestari",
     "scenarioBriefingTitle": "Skenaarion kuvaus"
   }

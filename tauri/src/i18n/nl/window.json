@@ -166,15 +166,10 @@
   },
   "opening": {
     "welcome": "Welkom bij City Genesis.\nJij bent de burgemeester. Samen met de mensen die hier komen wonen, laat je de stad groeien.",
-    "plain": "Er zijn nog geen wegen of huizen.\nDe bomen wiegen in de wind en tussen de takken zingen vogels.",
-    "firstRoad": "Waar zou je de eerste weg aanleggen?\nMisschien langs de bosrand, of juist recht naar zee.",
-    "village": "Een weg en een paar huizen. Zo begint een dorp.\nDe mensen hier verdienen de kost door kleine akkers te bewerken.",
-    "cityChoice": "Bouw je een klein stadje waar een handvol mensen in alle rust kan leven, of een grote stad waar de straten vol hoogbouw staan?\nAls burgemeester is de keuze aan jou.",
-    "city": "Dit alles begon met één weg.\nWat voor stad ga jij hier bouwen?",
-    "ready": "Ben je er klaar voor?\nKies ‘$t(opening.start)’ om het spel te starten.",
+    "mayorOffice": "Dit is jouw burgemeesterskamer.\nVan hieruit kun je een nieuwe stad starten of een opgeslagen spel laden.",
+    "trophies": "Naarmate je verder speelt, worden trofeeën en medailles voor je prestaties in deze kamer tentoongesteld.\nDruk je stempel op de stad en maak deze kamer iets om trots op te zijn.",
     "start": "Begin met bouwen",
     "skip": "Overslaan",
-    "tutorialConfirm": "Wil je de tutorial starten?",
     "yes": "Ja",
     "no": "Nee"
   },

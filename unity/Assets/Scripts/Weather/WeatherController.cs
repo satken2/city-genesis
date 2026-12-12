@@ -453,8 +453,7 @@ public sealed class WeatherController : MonoBehaviour
     private void ApplyEnvironment()
     {
         Look look = Blended();
-        // 導入では保存都市の昼景を見せる。本編のエポック時計はそのまま進行を管理する。
-        float phase = OpeningMovie.IsVisible ? .5f : Clock.Phase;
+        float phase = Clock.Phase;
         float elevation = WeatherClock.ElevationAt(phase), darkness = Clock.Darkness;
         // Blend toward sunset colors as the sun lowers, and night colors during darkness/twilight. Thick cloud weakens sunset coloration.
         float golden = (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(2f, 22f, elevation))) * (1f - 0.8f * look.Coverage);

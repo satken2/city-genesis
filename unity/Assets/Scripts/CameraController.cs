@@ -103,6 +103,12 @@ public partial class CameraController : MonoBehaviour
     private ModeTextDisplay modeTextDisplayRef;
     private bool modeTextDisplayLookupDone = false;
 
+    // Top-left Unity HUD panels (camera toolbar and compass) hidden while inside an interior room.
+    private GameObject cameraPanelRef;
+    private GameObject compassPanelRef;
+    private GraphicsSettingsPanel graphicsSettingsPanelRef;
+    private bool topLeftHudLookupDone = false;
+
     // Editor manager used to decide when dragging starts. Retained to avoid scanning all objects on every press;
     // look it up again only if not yet created or destroyed (Unity null semantics), including presses immediately after editing starts.
     private ParcelShapeEditManager parcelShapeEditManagerRef;
@@ -262,6 +268,7 @@ public partial class CameraController : MonoBehaviour
         }
         TrafficClock.PausedChanged += HandleTrafficPausedChanged;
         UpdateUIButtons();
+        SyncTopLeftHudVisibility(InteriorMode.IsActive);
 
         currentHeight = transform.position.y; // Record the initial height.
         Debug.Log($"CameraController: スケール適用済み設定 - 移動速度: {scaledMoveSpeed}, 高度速度: {scaledHeightSpeed}, 初期高度: {scaledInitialHeight}");
@@ -353,8 +360,12 @@ public partial class CameraController : MonoBehaviour
     /// </summary>
     public void SuspendCameraSync()
     {
-        // Fly/capture/interior modes hide Tauri's UI, so always exit before switching cities or returning to the menu.
-        InteriorMode.Instance?.ForceCloseImmediate();
+        // Fly/capture/in-game interior modes hide Tauri's UI, so always exit before switching cities or returning to the menu.
+        // Leave the main-menu / loading-backdrop interior alive so the mayor's office stays visible across city loading.
+        if (!InteriorMode.IsMenuMode && !InteriorMode.IsLoadingBackdrop)
+        {
+            InteriorMode.Instance?.ForceCloseImmediate();
+        }
         StopCinematicMode();
         SetFlyMode(false);
         syncEnabled = false;
@@ -386,20 +397,32 @@ public partial class CameraController : MonoBehaviour
         }
 
         UpdateScaledValues();
-        if (saved != null)
+        Vector3 targetPos = saved != null
+            ? new Vector3(saved.x, saved.y, saved.z)
+            : new Vector3(0f, scaledInitialHeight, 0f);
+        Quaternion targetRot = saved != null
+            ? Quaternion.Euler(saved.pitch, saved.yaw, 0f)
+            : defaultRotation;
+        if (InteriorMode.IsActive && !InteriorMode.UsesIsolatedCamera)
         {
-            SetView(new Vector3(saved.x, saved.y, saved.z), Quaternion.Euler(saved.pitch, saved.yaw, 0f));
+            // Keep Camera.main inside the windowed room; record the incoming city view for exit.
+            InteriorMode.Instance.SetPendingSessionCamera(targetPos, targetRot);
         }
         else
         {
-            // Cities without a saved view start with the default at the origin (scene-placed orientation and initial altitude).
-            SetView(new Vector3(0f, scaledInitialHeight, 0f), defaultRotation);
+            // On isolated interior stages Camera.main is not rendering the room, so move it directly
+            // to the incoming city viewpoint so terrain/building/path loaders stream around the true view.
+            SetView(targetPos, targetRot);
+            if (InteriorMode.IsActive)
+            {
+                InteriorMode.Instance.SetPendingSessionCamera(targetPos, targetRot);
+            }
         }
-        defaultPosition = new Vector3(transform.position.x, scaledInitialHeight, transform.position.z);
+        defaultPosition = new Vector3(targetPos.x, scaledInitialHeight, targetPos.z);
 
         // Mark the applied pose as already sent when starting synchronization, avoiding an immediate redundant send.
-        syncLastPosition = transform.position;
-        syncLastRotation = transform.rotation;
+        syncLastPosition = targetPos;
+        syncLastRotation = targetRot;
         syncDirty = false;
         syncStillSince = Time.unscaledTime;
         syncEnabled = true;
@@ -886,8 +909,9 @@ public partial class CameraController : MonoBehaviour
         bool exclusive = isFlyMode || IsCinematicMode;
         Cursor.lockState = exclusive ? CursorLockMode.Locked : CursorLockMode.None;
         Cursor.visible = !exclusive;
-        bool hideUi = exclusive || DriveMode.IsRiding || InteriorMode.IsActive;
-        string[] keepTypes = (!exclusive && !DriveMode.IsRiding && InteriorMode.IsActive)
+        bool interiorHidesUi = InteriorMode.IsActive && !InteriorMode.IsMenuMode && !InteriorMode.IsLoadingBackdrop;
+        bool hideUi = exclusive || DriveMode.IsRiding || interiorHidesUi;
+        string[] keepTypes = (!exclusive && !DriveMode.IsRiding && interiorHidesUi)
             ? InteriorMode.ActiveKeepWindowTypes
             : null;
         string keepKey = keepTypes != null && keepTypes.Length > 0 ? string.Join(",", keepTypes) : "";
@@ -897,6 +921,8 @@ public partial class CameraController : MonoBehaviour
             tauriUiKeepKey = hideUi ? keepKey : "";
             IpcClient.Instance?.EmitUiVisibility(!hideUi, keepTypes);
         }
+
+        SyncTopLeftHudVisibility(InteriorMode.IsActive);
 
         if (modeTextDisplayRef == null)
         {
@@ -921,6 +947,36 @@ public partial class CameraController : MonoBehaviour
         else
         {
             modeTextDisplayRef.Clear();
+        }
+    }
+
+    private void SyncTopLeftHudVisibility(bool hide)
+    {
+        if (!topLeftHudLookupDone)
+        {
+            topLeftHudLookupDone = true;
+            Button anyPanelButton = cameraModeButton ?? flyModeButton ?? trafficPauseButton
+                ?? driveModeButton ?? cinematicModeButton ?? dioramaModeButton;
+            if (anyPanelButton != null && anyPanelButton.transform.parent != null)
+            {
+                cameraPanelRef = anyPanelButton.transform.parent.gameObject;
+                graphicsSettingsPanelRef = cameraPanelRef.GetComponentInChildren<GraphicsSettingsPanel>(true);
+            }
+            CompassPanel compass = FindAnyObjectByType<CompassPanel>(FindObjectsInactive.Include);
+            if (compass != null) compassPanelRef = compass.gameObject;
+        }
+
+        if (hide && graphicsSettingsPanelRef != null)
+        {
+            graphicsSettingsPanelRef.HidePanel();
+        }
+        if (cameraPanelRef != null && cameraPanelRef.activeSelf == hide)
+        {
+            cameraPanelRef.SetActive(!hide);
+        }
+        if (compassPanelRef != null && compassPanelRef.activeSelf == hide)
+        {
+            compassPanelRef.SetActive(!hide);
         }
     }
 

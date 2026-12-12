@@ -22,6 +22,11 @@ public class GameStateManager : MonoBehaviour
     private GameState currentState = GameState.Init;
     private string savedataId = null;
     public bool IsWorldVisible { get; private set; }
+    /// <summary>
+    /// True while initial city loading is actively building the scene behind the opaque loading overlay.
+    /// Reverts once loading completes (game:loaded emitted) so post-load idle frames while Tips remain open use normal budgets.
+    /// </summary>
+    public bool IsInitialLoading => waitingForInitialLoad && !IsWorldVisible && !loadedNotified;
     private int loadingId;
     private bool waitingForInitialLoad;
     private bool loadedNotified;
@@ -140,7 +145,11 @@ public class GameStateManager : MonoBehaviour
     {
         var newState = started ? GameState.Game : GameState.Menu;
         if (currentState == newState) return;
-        if (started) OpeningMovie.Close();
+        if (started)
+        {
+            InteriorMode.Instance?.ClearOpeningPresentation();
+            LoadingOverlay.SetStartupTitleState(false, false);
+        }
         currentState = newState;
         this.savedataId = savedataId;
         OnStateChanged?.Invoke(currentState);

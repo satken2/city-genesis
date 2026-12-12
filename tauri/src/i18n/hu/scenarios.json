@@ -135,7 +135,8 @@
     "HEIGHTMAP_INVALID": "Ez a domborzati fájl nem importálható. Ellenőrizd a formátumot (szürkeárnyalatos PNG vagy .npy) és a megadott értékeket."
   },
   "mayorOffice": {
-    "chairTooltip": "Hivatalba lépés és indítás",
+    "chairTooltip": "Hivatalba lépés és indítás (nyomva tartás)",
+    "leaveChairTooltip": "Kilépés a szobából (nyomva tartás)",
     "mayorTitle": "Polgármester",
     "scenarioBriefingTitle": "Forgatókönyv leírása"
   }

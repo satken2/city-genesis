@@ -135,7 +135,8 @@
     "HEIGHTMAP_INVALID": "Không thể nhập tệp cao độ này. Hãy kiểm tra định dạng (PNG thang độ xám hoặc .npy) và các giá trị đã nhập."
   },
   "mayorOffice": {
-    "chairTooltip": "Nhậm chức và bắt đầu",
+    "chairTooltip": "Nhậm chức và bắt đầu (nhấn giữ)",
+    "leaveChairTooltip": "Rời khỏi phòng (nhấn giữ)",
     "mayorTitle": "Thị trưởng",
     "scenarioBriefingTitle": "Mô tả kịch bản"
   }

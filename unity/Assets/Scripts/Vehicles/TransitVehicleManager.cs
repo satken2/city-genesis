@@ -104,11 +104,12 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
         driveDelta = Time.deltaTime * DriveMode.SpeedMultiplier * TrafficClock.Scale;
         clock += driveDelta;
         if (revision != store.Revision) { revision = store.Revision; RebuildLines(store.Lines); }
-        if (warmWorker == null && warmedRevision != revision && lines.Count > 0 && ModelManager.Instance != null)
+        if (warmWorker == null && warmedRevision != revision && lines.Count > 0 && ModelManager.Instance != null
+            && !(GameStateManager.Instance != null && GameStateManager.Instance.IsInitialLoading))
         {
             warmedRevision = revision;
             // Resident auxiliary work, excluded from initial-render completion waits.
-            warmWorker = RenderWorkScheduler.Start(this, WarmPool(new List<Line>(lines)), "transitWarmup", () => false);
+            warmWorker = RenderWorkScheduler.Start(this, WarmPool(new List<Line>(lines)), "transitWarmup", () => false, RenderWorkPriority.Low);
         }
         Vector3 center = CameraCellChecker.Instance.CurrentWorldPosition;
         if (DriveMode.TryGetLoadCenter(out var rideCenter)) center = rideCenter;

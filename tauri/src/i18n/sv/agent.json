@@ -3,6 +3,8 @@
     "back": "Tillbaka",
     "editAppearance": "Ändra utseende",
     "relocateCityHall": "Flytta stadshuset",
+    "enterMayorOffice": "Gå in i rummet",
+    "enterMayorOfficeConfirm": "Vill du återvända till rummet?",
     "publicFacility": "Offentlig anläggning",
     "underAcquisition": "Förhandlar om uppköp",
     "publicFacilityPanel": {

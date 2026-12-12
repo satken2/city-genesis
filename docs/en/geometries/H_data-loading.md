@@ -35,7 +35,7 @@ Objects compare the terrain signature of the area whose heights they read (`Terr
 ## Dependent rendering order
 
 1. Obtain terrain versions, citywide current elevation, and background, then establish resident cells. Tile retrieval and publication proceed concurrently from here.
-2. Once the camera stops, fetch roads, districts, resources, and props. Fetch and apply parcels before buildings, because water-parcel buildings use parcel reference elevation. While moving, defer object retrieval and use the citywide overview.
+2. Once the camera stops, fetch roads, districts, resources, and props. Fetch and apply parcels before buildings, because water-parcel buildings use parcel reference elevation. While moving, defer object retrieval and use the citywide overview. During the initial load only, object retrieval waits until the initial resident terrain tiles are published, avoiding immediate rebuilds of objects placed on provisional heights.
 3. Start buildings and roads at Far on citywide elevation; create detail only after their grounding or traversed resident tiles are published.
 4. On each tile publication, managers adjust objects in and around that cell to the new terrain.
 
@@ -49,5 +49,5 @@ Stop camera-driven retrieval from `session:reset` until `session:reload`, while 
 
 ## Initial-load completion
 
-Unity sends `game:loaded` once the initial resident view's terrain, parcels, buildings, roads, districts, resources, and props are ready, along with citywide terrain and overview, and the saved camera has been restored. It does not wait for detailed models across the entire city. Keep the camera used for LOD evaluation moving during preparation while disabling input only.
+Unity sends `game:loaded` once the initial resident view's terrain, parcels, buildings, roads, districts, resources, and props are ready, along with citywide terrain and overview, and the saved camera has been restored. It does not wait for detailed models across the entire city. During preparation, keep the camera used for LOD evaluation enabled while suppressing 3D scene rendering and input behind the opaque overlay, dedicating frame time to loading.
 

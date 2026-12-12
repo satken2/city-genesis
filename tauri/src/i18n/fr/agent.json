@@ -3,6 +3,8 @@
     "back": "Retour",
     "editAppearance": "Modifier l'apparence",
     "relocateCityHall": "Déménager l'hôtel de ville",
+    "enterMayorOffice": "Entrer dans la pièce",
+    "enterMayorOfficeConfirm": "Retourner dans la pièce ?",
     "publicFacility": "Service public",
     "underAcquisition": "Négociation d'acquisition en cours",
     "publicFacilityPanel": {

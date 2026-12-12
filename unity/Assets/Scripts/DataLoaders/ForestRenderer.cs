@@ -14,7 +14,6 @@ public sealed class ForestRenderer : IDisposable
     readonly Dictionary<Material, Material> materials = new Dictionary<Material, Material>();
     readonly Dictionary<(Vector2Int cell, int source, int type), Group> groups = new Dictionary<(Vector2Int, int, int), Group>();
     readonly int kernel;
-    internal Vector4 ClipPlane { get; set; }
     public bool Supported => compute != null && shader != null && shader.isSupported;
 
     struct GpuPoint { public Vector4 positionScale, rotationVisible; } // Same layout as ForestPoint in ForestPlacement.compute.
@@ -339,7 +338,6 @@ public sealed class ForestRenderer : IDisposable
         var properties = g.properties;
         properties.SetBuffer("_ForestPoints", g.points);
         properties.SetVector("_ForestCamera", position);
-        properties.SetVector("_ForestClipPlane", ClipPlane);
         properties.SetFloat("_DetailDistance", DetailDistance);
         properties.SetFloat("_TransitionWidth", TransitionWidth);
         properties.SetFloat("_MaxDistance", DrawLodConfig.PropHiddenEnterDistance);
@@ -368,7 +366,7 @@ public sealed class ForestRenderer : IDisposable
             if (shadows) shadowInstances += count;
             g.properties.SetMatrix("_PartLocal", part.local);
             g.properties.SetMatrix("_PartNormal", part.local.inverse.transpose);
-            var rp = new RenderParams(MaterialFor(part.material)) { camera = OpeningMovie.InstanceDrawCamera(camera), worldBounds = bounds,
+            var rp = new RenderParams(MaterialFor(part.material)) { camera = camera, worldBounds = bounds,
                 matProps = g.properties, receiveShadows = true,
                 shadowCastingMode = shadows ? ShadowCastingMode.On : ShadowCastingMode.Off };
             Graphics.RenderMeshPrimitives(rp, part.mesh, part.submesh, count);

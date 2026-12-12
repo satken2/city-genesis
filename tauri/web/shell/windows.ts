@@ -7,7 +7,7 @@ import { APP_PAGE } from "./config";
 import { emit, emitTo } from "./events";
 import * as host from "./host";
 import type { Placement } from "./host";
-import { LABEL as HUD_GUIDE_LABEL, createHudGuideWindow, startHudGuideIfDue } from "./hudGuide";
+import { LABEL as HUD_GUIDE_LABEL, createHudGuideWindow, startPostIntroGuidesIfDue } from "./hudGuide";
 import { sendUiAction } from "./ipc";
 import { loadSettings } from "./settings";
 import {
@@ -41,8 +41,8 @@ const HUD_CARD_EMPTY_SIZE = 1;
 const HUD_BOTTOM_RESERVED = COCKPIT_HEIGHT + HUD_MARGIN;
 const HUD_LEFT_RESERVED = ICON_PANEL_WIDTH + HUD_MARGIN;
 
-const TOPMENU_WIDTH = 800;
-const TOPMENU_HEIGHT = 600;
+const TOPMENU_WIDTH = 200;
+const TOPMENU_HEIGHT = 88;
 const HINTBAR_HEIGHT = 68;
 const TUTORIAL_HEIGHT = 200;
 const TIPS_WIDTH = 680;
@@ -102,6 +102,11 @@ function centeredOnMonitor(width: number, height: number): Placement {
   return host.fitToViewport({ x: m.x + (m.width - width) / 2, y: m.y + (m.height - height) / 2, width, height }, m);
 }
 
+function topmenuPlacement(): Placement {
+  const m = host.monitor();
+  return host.fitToViewport({ x: m.x + m.width - TOPMENU_WIDTH, y: m.y + m.height - TOPMENU_HEIGHT, width: TOPMENU_WIDTH, height: TOPMENU_HEIGHT }, m);
+}
+
 function hintbarPlacement(): Placement {
   const m = host.monitor();
   const width = m.width * 0.55;
@@ -146,7 +151,7 @@ function notificationPlacement(height: number): Placement {
 export function createStartupWindows(hud: HudWindowSpec[] = DESKTOP_HUD, guides = true): void {
   host.createWindow("topmenu", {
     url: appUrl(),
-    placement: centeredOnMonitor(TOPMENU_WIDTH, TOPMENU_HEIGHT),
+    placement: topmenuPlacement(),
     visible: false,
     title: "City Genesis",
   });
@@ -172,7 +177,7 @@ export function createStartupWindows(hud: HudWindowSpec[] = DESKTOP_HUD, guides 
 /** 表示領域の大きさが変わったとき、モニターに合わせて置く固定のウィンドウを置き直す。 */
 export function relayoutForViewport(): void {
   layoutHudWindows(null, null);
-  if (host.hasWindow("topmenu")) host.place("topmenu", centeredOnMonitor(TOPMENU_WIDTH, TOPMENU_HEIGHT));
+  if (host.hasWindow("topmenu")) host.place("topmenu", topmenuPlacement());
   if (host.hasWindow("hintbar")) host.place("hintbar", hintbarPlacement());
   if (host.hasWindow("opening-caption")) host.place("opening-caption", openingPlacement());
   if (host.hasWindow("tutorial")) host.place("tutorial", tutorialPlacement());
@@ -283,6 +288,7 @@ export function setUiCloaked(cloaked: boolean, keepWindowTypes: string[] = []): 
   state.uiCloaked = cloaked;
   state.uiCloakKeepTypes = cloaked ? keepWindowTypes : [];
   reapplyUiCloak();
+  if (!cloaked) startPostIntroGuidesIfDue();
 }
 
 export function reapplyUiCloak(): void {
@@ -331,6 +337,7 @@ export function recordWindowGeometry(label: string, recordPosition: boolean): vo
   const window = state.openWindows.get(label);
   if (!window) return;
   const definition = state.registry[window.windowType];
+  if (definition?.headless) return;
   const docked = definition ? isDockedLayout(definition) : false;
   if (host.isMaximized(label)) return;
   const rect = host.rect(label);
@@ -483,9 +490,11 @@ export async function openWindow(payload: OpenWindowPayload): Promise<void> {
     existing.entity = payload.entity;
     existing.params = payload.params;
     if (host.hasWindow(label)) {
-      host.show(label);
-      reapplyUiCloak();
-      host.focus(label);
+      if (!definition.headless) {
+        host.show(label);
+        reapplyUiCloak();
+        host.focus(label);
+      }
       const context = toContext(label);
       if (context) emitTo(label, "window-context-updated", context);
     }
@@ -498,7 +507,7 @@ export async function openWindow(payload: OpenWindowPayload): Promise<void> {
 
   const reuseLabel = state.hiddenLru[state.hiddenLru.length - 1];
   if (reuseLabel !== undefined) {
-    const placement = computeWindowGeometry(definition, payload, saved);
+    const placement = definition.headless ? null : computeWindowGeometry(definition, payload, saved);
     state.hiddenLru = state.hiddenLru.filter((hidden) => hidden !== reuseLabel);
     const window = state.openWindows.get(reuseLabel);
     if (window) {
@@ -512,11 +521,13 @@ export async function openWindow(payload: OpenWindowPayload): Promise<void> {
     }
     if (host.hasWindow(reuseLabel)) {
       host.setTitle(reuseLabel, definition.title);
-      host.setResizable(reuseLabel, definition.resizable);
-      placePopup(reuseLabel, placement, definition.maximized);
-      host.show(reuseLabel);
-      reapplyUiCloak();
-      host.focus(reuseLabel);
+      if (placement !== null) {
+        host.setResizable(reuseLabel, definition.resizable);
+        placePopup(reuseLabel, placement, definition.maximized);
+        host.show(reuseLabel);
+        reapplyUiCloak();
+        host.focus(reuseLabel);
+      }
       const context = toContext(reuseLabel);
       if (context) emitTo(reuseLabel, "window-context-updated", context);
     }
@@ -537,10 +548,12 @@ export async function openWindow(payload: OpenWindowPayload): Promise<void> {
   });
   const placement = computeWindowGeometry(definition, payload, saved);
   host.createWindow(label, { url: appUrl(), placement, visible: false, title: definition.title, resizable: definition.resizable });
-  if (definition.maximized) host.maximize(label);
-  host.show(label);
-  reapplyUiCloak();
-  host.focus(label);
+  if (!definition.headless) {
+    if (definition.maximized) host.maximize(label);
+    host.show(label);
+    reapplyUiCloak();
+    host.focus(label);
+  }
   syncSystemMenuState(false);
 }
 
@@ -665,7 +678,7 @@ export function closeWindowByLabel(label: string): void {
   syncSystemMenuState(false);
   emitTo("tutorial", "tutorial:window_visibility", { label, window: windowType, entity: entityId, visible: false });
   emitTo("hintbar", "hintbar:set-text", { owner: label, text: "" });
-  startHudGuideIfDue();
+  startPostIntroGuidesIfDue();
 }
 
 export function closeWindowsByType(windowType: string): void {
@@ -790,7 +803,7 @@ export function resetWindowGeometries(): void {
   for (const window of state.openWindows.values()) {
     const definition = state.registry[window.windowType];
     if (!definition || !host.hasWindow(window.label)) continue;
-    if (window.hidden && definition.maximized) continue;
+    if (definition.headless || (window.hidden && definition.maximized)) continue;
     const payload: OpenWindowPayload = { window_type: window.windowType, entity: null, params: null };
     placePopup(window.label, computeWindowGeometry(definition, payload, null), definition.maximized);
   }

@@ -3,6 +3,8 @@
     "back": "戻る",
     "editAppearance": "外観を変更",
     "relocateCityHall": "市庁舎を移転",
+    "enterMayorOffice": "部屋に入る",
+    "enterMayorOfficeConfirm": "部屋に戻りますか？",
     "publicFacility": "公共施設",
     "underAcquisition": "買収交渉中",
     "publicFacilityPanel": {

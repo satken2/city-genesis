@@ -1,6 +1,5 @@
 /**
- * Render mayor's office textures (wall city plaque, desk mayor nameplate, and 3D standing whiteboard)
- * as base64-encoded PNGs using Canvas2D.
+ * 市長室の銘板とホワイトボードを Canvas2D で描き、Base64 にして送る。
  * Using the browser's text shaper preserves all 31 languages (including Arabic RTL shaping and CJK glyphs)
  * without relying on Unity's legacy dynamic font renderer.
  */
@@ -17,6 +16,7 @@ const WHITEBOARD_HEIGHT = 1000;
 
 const PLAQUE_FONT_FAMILY = '"Yu Mincho", "Hiragino Mincho ProN", Georgia, "Noto Serif", serif';
 const NAME_FONT_FAMILY = '"Segoe UI", "Yu Gothic UI", "Hiragino Sans", "Noto Sans", sans-serif';
+const BILLBOARD_FONT_FAMILY = '"Yu Mincho", "Hiragino Mincho ProN", Georgia, "Noto Serif", "Segoe UI", "Yu Gothic UI", "Hiragino Sans", "Noto Sans", serif';
 
 function createPlaqueCanvas(width: number, height: number): {
   canvas: HTMLCanvasElement;
@@ -65,6 +65,125 @@ function canvasToBase64(canvas: HTMLCanvasElement, quality = 0.88): string {
   const dataUrl = canvas.toDataURL("image/jpeg", quality);
   const comma = dataUrl.indexOf(",");
   return comma >= 0 ? dataUrl.slice(comma + 1) : "";
+}
+
+function canvasToPngBase64(canvas: HTMLCanvasElement): string {
+  const dataUrl = canvas.toDataURL("image/png");
+  const comma = dataUrl.indexOf(",");
+  return comma >= 0 ? dataUrl.slice(comma + 1) : "";
+}
+
+function traceRoundedRect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+): void {
+  const radius = Math.min(r, w * 0.5, h * 0.5);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.lineTo(x + w - radius, y);
+  ctx.arcTo(x + w, y, x + w, y + radius, radius);
+  ctx.lineTo(x + w, y + h - radius);
+  ctx.arcTo(x + w, y + h, x + w - radius, y + h, radius);
+  ctx.lineTo(x + radius, y + h);
+  ctx.arcTo(x, y + h, x, y + h - radius, radius);
+  ctx.lineTo(x, y + radius);
+  ctx.arcTo(x, y, x + radius, y, radius);
+  ctx.closePath();
+}
+
+/**
+ * 室内ホットスポット用の常時最前面ビルボード銘板を 2 倍解像度の透過 PNG で描く。
+ * ブラウザのテキスト整形を使うことで、デスクトップ・Web の双方でアラビア語 RTL を含む全言語を崩さず表示できる。
+ */
+export function renderHotspotBillboardPngBase64(
+  label: string,
+  direction: "ltr" | "rtl" = "ltr",
+): string {
+  if (typeof document === "undefined") return "";
+  const text = label.trim();
+  if (!text) return "";
+
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  if (!ctx || typeof ctx.createLinearGradient !== "function") return "";
+
+  const padOuter = 10;
+  const pillH = 84;
+  const padX = 36;
+  const minPillW = 216;
+  const maxPillW = 500;
+  const maxTextW = maxPillW - padX * 2;
+
+  let fontSize = 42;
+  ctx.direction = direction;
+  while (fontSize > 24) {
+    ctx.font = `700 ${fontSize}px ${BILLBOARD_FONT_FAMILY}`;
+    if (ctx.measureText(text).width <= maxTextW) break;
+    fontSize -= 2;
+  }
+
+  ctx.font = `700 ${fontSize}px ${BILLBOARD_FONT_FAMILY}`;
+  const measuredW = Math.min(ctx.measureText(text).width, maxTextW);
+  const pillW = Math.max(minPillW, Math.min(maxPillW, Math.ceil(measuredW + padX * 2)));
+  const width = pillW + padOuter * 2;
+  const height = pillH + padOuter * 2;
+
+  canvas.width = width;
+  canvas.height = height;
+
+  const px = padOuter;
+  const py = padOuter;
+
+  // Translucent dark walnut plaque with soft shadow so foreground text stays legible over dark or bright wood.
+  ctx.save();
+  ctx.shadowColor = "rgba(0, 0, 0, 0.72)";
+  ctx.shadowBlur = 12;
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = 3;
+  const bg = ctx.createLinearGradient(0, py, 0, py + pillH);
+  bg.addColorStop(0, "rgba(36, 23, 14, 0.88)");
+  bg.addColorStop(1, "rgba(18, 11, 7, 0.92)");
+  traceRoundedRect(ctx, px, py, pillW, pillH, 10);
+  ctx.fillStyle = bg;
+  ctx.fill();
+  ctx.restore();
+
+  // Antique brass hairline frame and subtle top inner bevel glint.
+  ctx.save();
+  traceRoundedRect(ctx, px + 1, py + 1, pillW - 2, pillH - 2, 9);
+  ctx.strokeStyle = "rgba(226, 188, 108, 0.84)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  traceRoundedRect(ctx, px + 4, py + 4, pillW - 8, pillH - 8, 7);
+  ctx.strokeStyle = "rgba(255, 240, 200, 0.22)";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.restore();
+
+  // Warm ivory-gold lettering centered inside the plaque.
+  ctx.direction = direction;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = `700 ${fontSize}px ${BILLBOARD_FONT_FAMILY}`;
+  const cx = width * 0.5;
+  const cy = height * 0.5 + 1;
+
+  ctx.fillStyle = "rgba(0, 0, 0, 0.85)";
+  ctx.fillText(text, cx, cy + 2, maxTextW);
+
+  const gold = ctx.createLinearGradient(0, py + 12, 0, py + pillH - 12);
+  gold.addColorStop(0, "#fff8e4");
+  gold.addColorStop(0.55, "#f0d38c");
+  gold.addColorStop(1, "#d4aa54");
+  ctx.fillStyle = gold;
+  ctx.fillText(text, cx, cy, maxTextW);
+
+  return canvasToPngBase64(canvas);
 }
 
 /** Render the large wall-mounted city name plaque hung below the city flag. */
@@ -190,6 +309,43 @@ export function renderMayorNameplatePngBase64(
     ctx.fillText(user, nameX, cy);
   }
 
+  return canvasToBase64(canvas);
+}
+
+// 机には肩書きと名前、写真下の銀の銘板には Steam 表示名だけを刻む。
+export function renderMayorPlates(mayorTitle: string, personaName: string | null, direction: "ltr" | "rtl") {
+  const name = personaName?.trim();
+  return {
+    mayor_nameplate_png_base64: renderMayorNameplatePngBase64(mayorTitle, name, direction),
+    mayor_caption_png_base64: name ? renderPortraitCaption(name, direction) : "",
+  };
+}
+
+function renderPortraitCaption(name: string, direction: "ltr" | "rtl"): string {
+  if (typeof document === "undefined") return "";
+  const canvas = document.createElement("canvas");
+  canvas.width = 640;
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d");
+  if (!ctx || typeof ctx.createLinearGradient !== "function") return "";
+
+  const silver = ctx.createLinearGradient(0, 0, 0, canvas.height);
+  silver.addColorStop(0, "#aab3bf");
+  silver.addColorStop(0.36, "#f0f3f6");
+  silver.addColorStop(1, "#adb7c2");
+  ctx.fillStyle = silver;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.direction = direction;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const maxWidth = canvas.width - 32;
+  ctx.font = `700 80px ${NAME_FONT_FAMILY}`;
+  const size = Math.min(80, Math.max(32, 80 * maxWidth / ctx.measureText(name).width));
+  ctx.font = `700 ${size}px ${NAME_FONT_FAMILY}`;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(name, 320, 66, maxWidth);
+  ctx.fillStyle = "#17202a";
+  ctx.fillText(name, 320, 64, maxWidth);
   return canvasToBase64(canvas);
 }
 

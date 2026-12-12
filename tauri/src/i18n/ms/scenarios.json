@@ -135,7 +135,8 @@
     "HEIGHTMAP_INVALID": "Fail ketinggian ini tidak dapat diimport. Semak format (PNG skala kelabu atau .npy) dan nilai yang dimasukkan."
   },
   "mayorOffice": {
-    "chairTooltip": "Mula bertugas",
+    "chairTooltip": "Mula bertugas (tekan dan tahan)",
+    "leaveChairTooltip": "Keluar dari bilik (tekan dan tahan)",
     "mayorTitle": "Datuk Bandar",
     "scenarioBriefingTitle": "Penerangan Senario"
   }

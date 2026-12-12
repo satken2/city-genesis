@@ -1,11 +1,14 @@
-.opening-caption {
+/**
+ * First-launch caption bar styles.
+ * Outer window surface and edge come from `.popup-shell` in App.css;
+ * this file defines only the caption layout, large body text, and theme-token action buttons.
+ */
+
+.popup-shell.opening-caption {
   height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: clamp(12px, 2vw, 26px) clamp(18px, 4vw, 48px);
-  color: #faf7ee;
-  background: rgba(18, 29, 34, 0.95);
-  border: 1px solid #85968e;
+  padding: clamp(16px, 2.2vw, 28px) clamp(20px, 4vw, 48px);
 }
 
 .opening-caption-text {
@@ -13,8 +16,9 @@
   min-height: 0;
   overflow-y: auto;
   margin: 0;
+  color: var(--ui-text);
   font-size: clamp(20px, 1.9rem, 32px);
-  line-height: 1.45;
+  line-height: 1.5;
   text-align: start;
   white-space: pre-line;
 }
@@ -24,29 +28,46 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: 8px;
+  margin-top: 12px;
 }
 
 .opening-caption-actions button {
-  font: inherit;
+  border: none;
+  border-radius: var(--ui-key-radius);
+  box-shadow: var(--ui-key-edge);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.opening-caption-actions button:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
 }
 
 .opening-skip {
-  border: 0;
-  padding: 6px 0;
-  color: #d2dbd6;
-  background: transparent;
+  padding: 8px 18px;
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+}
+
+.opening-skip:hover:not(:disabled) {
+  background: var(--ui-key-hover);
 }
 
 .opening-next {
-  padding: 6px 1.5rem;
-  color: #162721;
-  background: #eeeede;
-  border: 1px solid #fff;
+  padding: 8px 22px;
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
+}
+
+.opening-next:hover:not(:disabled) {
+  background: var(--ui-key-on-hover);
 }
 
 .opening-caption-actions button:disabled {
-  cursor: default;
-  opacity: 0.6;
+  cursor: not-allowed;
+  opacity: 0.4;
 }

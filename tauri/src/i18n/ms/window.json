@@ -166,15 +166,10 @@
   },
   "opening": {
     "welcome": "Selamat datang ke City Genesis.\nAnda datuk bandar. Bersama penduduk yang bakal menetap di sini, anda akan membangunkan sebuah bandar.",
-    "plain": "Belum ada jalan atau rumah di sini.\nPepohon berayun ditiup angin, sementara burung berkicau di celah dahan.",
-    "firstRoad": "Di manakah anda akan membina jalan pertama?\nMungkin menyusuri pinggir hutan, atau terus menuju ke laut.",
-    "village": "Sebatang jalan dan beberapa buah rumah. Begitulah bermulanya sebuah petempatan.\nPenduduk di sini mencari nafkah dengan mengusahakan tanah pertanian yang kecil.",
-    "cityChoice": "Adakah anda akan membina pekan kecil tempat segelintir penduduk hidup dengan tenang, atau bandar raya dengan deretan bangunan tinggi?\nSebagai datuk bandar, pilihan di tangan anda.",
-    "city": "Semuanya bermula dengan sebatang jalan.\nBandar apakah yang akan anda bina di sini?",
-    "ready": "Sudah bersedia?\nTekan “$t(opening.start)” untuk memulakan permainan.",
+    "mayorOffice": "Ini ialah pejabat anda sebagai datuk bandar.\nDari sini, anda boleh memulakan bandar baharu atau memuatkan permainan yang disimpan.",
+    "trophies": "Sepanjang permainan, trofi dan pingat bagi menghargai pencapaian anda akan dipamerkan di bilik ini.\nTinggalkan legasi di bandar ini dan hiasi pejabat anda dengan penuh kebanggaan.",
     "start": "Mula membina bandar",
     "skip": "Langkau",
-    "tutorialConfirm": "Adakah anda mahu memulakan tutorial?",
     "yes": "Ya",
     "no": "Tidak"
   },

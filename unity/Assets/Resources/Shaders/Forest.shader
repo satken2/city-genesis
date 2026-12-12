@@ -28,7 +28,6 @@ Shader "CityGenesis/Forest"
         half _Smoothness, _Metallic, _UndergroundAlpha, _Foliage;
         float4x4 _PartLocal, _PartNormal;
         float3 _ForestCamera;
-        float4 _ForestClipPlane;
         float _DetailDistance, _TransitionWidth, _MaxDistance;
         int _ForestLod, _ForestPointOffset;
         float3 _LightDirection;
@@ -49,7 +48,7 @@ Shader "CityGenesis/Forest"
             bool near = distance < threshold;
             float modelWeight = ForestModelWeight(p.positionScale.xyz, _ForestCamera);
             if (p.rotationVisible.y < .5 || distance >= _MaxDistance || near != (_ForestLod == 0)
-                || modelWeight <= p.rotationVisible.w || dot(_ForestClipPlane,float4(p.positionScale.xyz,1)) < 0)
+                || modelWeight <= p.rotationVisible.w)
             {
                 o.positionCS = float4(2,2,2,1);
                 return o;

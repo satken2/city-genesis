@@ -166,15 +166,10 @@
   },
   "opening": {
     "welcome": "City Genesis’e hoş geldiniz.\nBelediye başkanı sizsiniz. Buraya yerleşen insanlarla birlikte şehri büyüteceksiniz.",
-    "plain": "Henüz ne yol var ne de ev.\nAğaçlar rüzgârda sallanıyor, dalların arasından kuş sesleri yükseliyor.",
-    "firstRoad": "İlk yolu nereden geçirirdiniz?\nBelki ormanın kıyısından, belki de dosdoğru denize doğru.",
-    "village": "Bir yol ve birkaç ev. Bir kasaba böyle doğar.\nBurada yaşayanlar küçük tarlalarını ekip biçerek geçimlerini sağlar.",
-    "cityChoice": "Bir avuç insanın sakin bir hayat sürebileceği küçük bir kasaba mı kuracaksınız, yoksa caddeleri yüksek binalarla çevrili bir büyükşehir mi?\nBelediye başkanı olarak seçim sizin.",
-    "city": "Her şey tek bir yolla başladı.\nBurada nasıl bir şehir kuracaksınız?",
-    "ready": "Hazır mısınız?\nOyunu başlatmak için “$t(opening.start)” düğmesine basın.",
+    "mayorOffice": "Burası belediye başkanı olarak makam odanız.\nBuradan yeni bir şehir kurabilir veya kayıtlı bir oyunu yükleyebilirsiniz.",
+    "trophies": "Oynadıkça başarılarınızı onurlandıran kupalar ve madalyalar bu odada sergilenecek.\nŞehre izinizi bırakın ve bu odayı gururla doldurun.",
     "start": "Şehri kurmaya başla",
     "skip": "Atla",
-    "tutorialConfirm": "Eğitimi başlatmak ister misiniz?",
     "yes": "Evet",
     "no": "Hayır"
   },

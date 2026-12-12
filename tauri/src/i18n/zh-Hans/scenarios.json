@@ -135,7 +135,8 @@
     "HEIGHTMAP_INVALID": "无法导入此高程文件。请检查格式（灰度 PNG 或 .npy）和输入值。"
   },
   "mayorOffice": {
-    "chairTooltip": "就职并开始",
+    "chairTooltip": "就职并开始（长按）",
+    "leaveChairTooltip": "离开房间（长按）",
     "mayorTitle": "市长",
     "scenarioBriefingTitle": "剧本说明"
   }

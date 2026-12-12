@@ -17,6 +17,10 @@ const EVENT_ACTIVE: &str = "hud-guide:active";
 const EVENT_TARGET: &str = "hud-guide:target";
 const STARTUP_WINDOW_TYPES: [&str; 3] = ["development_notice", "scenario_start", "mayor_office_letter"];
 
+pub(crate) fn is_startup_window_type(window_type: &str) -> bool {
+    STARTUP_WINDOW_TYPES.contains(&window_type)
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Phase {
     #[default]
@@ -73,18 +77,11 @@ pub fn reposition(app: &AppHandle, state: &SharedState) {
     }
 }
 
-/// Show the waiting guide once no startup window is open. Also called whenever a popup closes.
+/// Show the waiting guide once no startup window is open and UI cloaking has ended.
 pub fn start_if_due(app: &AppHandle, state: &SharedState) {
     {
         let mut guard = state.lock();
-        if guard.hud_guide != Phase::Waiting {
-            return;
-        }
-        let startup_open = guard
-            .open_windows
-            .values()
-            .any(|w| !w.hidden && STARTUP_WINDOW_TYPES.contains(&w.window_type.as_str()));
-        if startup_open {
+        if guard.hud_guide != Phase::Waiting || crate::is_intro_blocking(&guard) {
             return;
         }
         guard.hud_guide = Phase::Showing;

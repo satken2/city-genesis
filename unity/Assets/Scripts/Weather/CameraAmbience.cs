@@ -38,8 +38,8 @@ public sealed class CameraAmbience : MonoBehaviour
         }
         var camera = Camera.main;
         // Silence world ambience while initial loading/Tips hide the scene or while inside an interior room.
-        bool active = camera != null && !InteriorMode.SuppressesWorldAudio && (OpeningMovie.HasLandscape ||
-            (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted() && GameStateManager.Instance.IsWorldVisible));
+        bool active = camera != null && !InteriorMode.SuppressesWorldAudio
+            && GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted() && GameStateManager.Instance.IsWorldVisible;
         if (!active) { StopAudio(); return; }
         var position = camera.transform.position;
         float proximity = Proximity(RelativeHeight(position.y, Utils.GetGroundHeight(position)));

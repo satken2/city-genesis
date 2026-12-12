@@ -20,14 +20,28 @@ export function armHudGuide(): void {
   if (host.hasWindow(LABEL) && !loadSettings().hud_guide_presented) state.hudGuide = "waiting";
 }
 
+export function isIntroBlocking(): boolean {
+  if (!state.gameControlsShown || state.pendingMayorOffice || state.pendingNoticeWindow || state.uiCloaked) return true;
+  return [...state.openWindows.values()].some((w) => !w.hidden && STARTUP_WINDOW_TYPES.includes(w.windowType));
+}
+
 export function startHudGuideIfDue(): void {
-  if (state.hudGuide !== "waiting") return;
-  if ([...state.openWindows.values()].some((w) => !w.hidden && STARTUP_WINDOW_TYPES.includes(w.windowType))) return;
+  if (state.hudGuide !== "waiting" || isIntroBlocking()) return;
   state.hudGuide = "showing";
   emit("hud-guide:active", true);
   host.place(LABEL, host.monitor());
   host.show(LABEL);
   host.focus(LABEL);
+}
+
+/** Start the first-time HUD guide and any waiting tutorial once startup windows and mayor's office exit complete. */
+export function startPostIntroGuidesIfDue(): void {
+  if (isIntroBlocking()) return;
+  const tutorialToShow = state.tutorialPendingShow ? state.tutorialId : null;
+  if (state.tutorialPendingShow) state.tutorialPendingShow = false;
+  if (tutorialToShow !== null) host.show("tutorial");
+  startHudGuideIfDue();
+  if (tutorialToShow !== null) emit("tutorial:show", tutorialToShow);
 }
 
 export function closeHudGuide(): void {

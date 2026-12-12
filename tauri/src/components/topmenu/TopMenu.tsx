@@ -1,19 +1,27 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import { openUrl } from "@tauri-apps/plugin-opener";
 import { useTranslation } from "react-i18next";
 
-import splashImage from "../../assets/images/splash.png";
 import exitIcon from "../../assets/images/exit.png";
-import githubIcon from "../../assets/images/github.png";
 import assetManagerIcon from "../../assets/images/menu/display-building.svg";
 import settingIcon from "../../assets/images/setting.png";
 import "./TopMenu.css";
-import { GAME_VERIFIED } from "../../constants";
-import { PLAYTEST_FEEDBACK_LINK, STEAM_WISHLIST_LINK } from "../../utils/externalLinks";
-import { CoreVersion, frontendVersion } from "../../utils/version";
-import { ExternalLinkButton } from "../common/ExternalLinkButton";
+import {
+  IPC_EVENT_INTERIOR_HOTSPOT_CLICKED,
+  IPC_EVENT_INTERIOR_STATE,
+  sendInteriorEnter,
+  sendInteriorUpdate,
+  type InteriorHotspotEvent,
+  type InteriorStateEvent,
+} from "../../utils/ipc";
+import { textDirection } from "../../utils/locale";
+import { CoreVersion } from "../../utils/version";
+import {
+  renderHotspotBillboardPngBase64,
+  renderMayorPlates,
+} from "../interior/nameplateDrawing";
 
 type SessionStatePayload = {
   session: Record<string, unknown> | null;
@@ -21,17 +29,93 @@ type SessionStatePayload = {
   backendConnected: boolean;
 };
 
+type TopMenuStatePayload = {
+  apiBaseUrl?: string;
+  active?: boolean;
+  openingStage?: number | null;
+  graphicConnected?: boolean;
+};
+
+/**
+ * Compact bottom-right action tray (Asset Manager, Options, Exit) and 3D mayor's office controller for the main menu.
+ *
+ * The 3D mayor's office replaces the legacy splash-screen menu: clicking the city diorama opens New Game, the desk books
+ * open Load, and the bookshelf opens Scenario Manager, while this small transparent window stays anchored at the
+ * bottom-right corner without blocking clicks on the 3D scene.
+ */
 export function TopMenu({ apiBaseUrl }: { apiBaseUrl: string }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const appWindow = useMemo(() => getCurrentWindow(), []);
   const [coreVersion, setCoreVersion] = useState<string | null>(null);
   const [backendConnected, setBackendConnected] = useState(false);
+  const [menuActive, setMenuActive] = useState(false);
+  const [openingActive, setOpeningActive] = useState(false);
+  const [quitting, setQuitting] = useState(false);
+
   const coreAvailable = backendConnected && !!coreVersion;
   const menuDisabled = !coreAvailable;
+  const coreAvailableRef = useRef(coreAvailable);
+  coreAvailableRef.current = coreAvailable;
+
+  const menuActiveRef = useRef(menuActive);
+  menuActiveRef.current = menuActive;
+  const openingActiveRef = useRef(openingActive);
+  openingActiveRef.current = openingActive;
+  const personaNameRef = useRef<string | null>(null);
+  const enteredRoomRef = useRef(false);
+  const enterGenerationRef = useRef(0);
+  const dir = textDirection(i18n.language);
+  const dirRef = useRef(dir);
+  const tRef = useRef(t);
+  dirRef.current = dir;
+  tRef.current = t;
+
+  const buildMenuLabels = useCallback(() => ({
+    new_game: tRef.current("topmenu.newGame"),
+    load_game: tRef.current("topmenu.load"),
+    scenario_manager: tRef.current("scenarios.manage"),
+  }), []);
+
+  const buildMenuPayload = useCallback((persona: string | null) => ({
+    ...renderMayorPlates(
+      tRef.current("mayorOffice.mayorTitle"),
+      persona,
+      dirRef.current,
+    ),
+    new_game_label_png_base64: renderHotspotBillboardPngBase64(tRef.current("topmenu.newGame"), dirRef.current),
+    load_game_label_png_base64: renderHotspotBillboardPngBase64(tRef.current("topmenu.load"), dirRef.current),
+    curtain_closed: true,
+    menu_mode: true,
+  }), []);
+
+  const enterMenuOffice = useCallback(async (force = false) => {
+    if (!force && enteredRoomRef.current) return;
+    const generation = ++enterGenerationRef.current;
+    try {
+      const steamPersona = await invoke<string | null>("get_steam_persona_name").catch(() => null);
+      if ((!menuActiveRef.current && !openingActiveRef.current) || generation !== enterGenerationRef.current) return;
+      const persona = typeof steamPersona === "string" ? steamPersona.trim() || null : personaNameRef.current;
+      personaNameRef.current = persona;
+      enteredRoomRef.current = true;
+      await sendInteriorEnter({
+        windowType: "topmenu",
+        kind: "mayor_office",
+        buildingId: null,
+        variant: "menu",
+        floor: "top",
+        labels: buildMenuLabels(),
+        payload: buildMenuPayload(persona),
+      });
+    } catch (error) {
+      if (generation === enterGenerationRef.current) enteredRoomRef.current = false;
+      console.error("[TopMenu] Failed to enter main-menu mayor's office:", error);
+    }
+  }, [buildMenuLabels, buildMenuPayload]);
+
   useEffect(() => {
     if (!apiBaseUrl) return;
     let active = true;
-    void invoke<CoreVersion>("get_core_version").then(value => {
+    void invoke<CoreVersion>("get_core_version").then((value) => {
       if (!active) return;
       setCoreVersion(value.core_version);
     }).catch(() => {
@@ -40,65 +124,138 @@ export function TopMenu({ apiBaseUrl }: { apiBaseUrl: string }) {
     });
     return () => { active = false; };
   }, [apiBaseUrl]);
-  const [quitting, setQuitting] = useState(false);
-  const [debugExecution, setDebugExecution] = useState(false);
-  const [verified, setVerified] = useState<boolean | null>(null); // null (hidden) while session state is unavailable.
 
-  // ウィンドウの表示順は起動演出とセッションを管理するシェルが決める。
   useEffect(() => {
-    let unlisten: (() => void) | undefined;
-    const connectionListener = appWindow.listen<{ connected: boolean }>("backend-connection", (event) => {
-      setBackendConnected(event.payload.connected);
-    });
-    appWindow
-      .listen<SessionStatePayload>("session-state", (event) => {
-        const payload = event.payload;
-        setCoreVersion(payload.coreVersion);
-        setBackendConnected(payload.backendConnected);
-        setDebugExecution((payload.session?.debug_execution as boolean) ?? false);
-        const verificationStatus = payload.session?.verification_status;
-        setVerified(typeof verificationStatus === "number" ? verificationStatus === GAME_VERIFIED : null);
-      })
-      .then((fn) => {
-        unlisten = fn;
-      })
-      .catch(console.error);
-    return () => {
-      unlisten?.();
-      void connectionListener.then((stop) => stop());
+    let disposed = false;
+    const unlisteners: (() => void)[] = [];
+
+    const bind = async () => {
+      const uConn = await appWindow.listen<{ connected: boolean }>("backend-connection", (event) => {
+        if (!disposed) setBackendConnected(event.payload.connected);
+      });
+      if (disposed) { uConn(); return; }
+      unlisteners.push(uConn);
+
+      const uSession = await appWindow.listen<SessionStatePayload>("session-state", (event) => {
+        if (disposed) return;
+        setCoreVersion(event.payload.coreVersion);
+        setBackendConnected(event.payload.backendConnected);
+      });
+      if (disposed) { uSession(); return; }
+      unlisteners.push(uSession);
+
+      const uVis = await listen<boolean>("topmenu:visibility", (event) => {
+        if (disposed) return;
+        const visible = event.payload === true;
+        menuActiveRef.current = visible;
+        setMenuActive(visible);
+        if (visible) {
+          void enterMenuOffice();
+        } else {
+          enteredRoomRef.current = false;
+        }
+      });
+      if (disposed) { uVis(); return; }
+      unlisteners.push(uVis);
+
+      // Prepare the 3D mayor's office behind the startup title screen and first-launch blackout so reveal is instant.
+      const uOpening = await listen<number | null>("opening-stage", (event) => {
+        if (disposed) return;
+        const active = event.payload !== null;
+        openingActiveRef.current = active;
+        setOpeningActive(active);
+        if (active) {
+          void enterMenuOffice();
+        }
+      });
+      if (disposed) { uOpening(); return; }
+      unlisteners.push(uOpening);
+
+      const uReconnect = await listen("graphic-reconnected", () => {
+        if (!disposed && (menuActiveRef.current || openingActiveRef.current)) {
+          void enterMenuOffice(true);
+        }
+      });
+      if (disposed) { uReconnect(); return; }
+      unlisteners.push(uReconnect);
+
+      const uHotspot = await listen<InteriorHotspotEvent>(IPC_EVENT_INTERIOR_HOTSPOT_CLICKED, ({ payload }) => {
+        if (disposed || !menuActiveRef.current || !coreAvailableRef.current || payload.kind !== "mayor_office") return;
+        if (payload.hotspot === "new_game") {
+          void invoke("open_registered_window", { windowType: "new_game" }).catch(console.error);
+        } else if (payload.hotspot === "load_game") {
+          void invoke("open_registered_window", { windowType: "save_list" }).catch(console.error);
+        } else if (payload.hotspot === "scenario_manager") {
+          void invoke("open_registered_window", { windowType: "scenario_manager" }).catch(console.error);
+        }
+      });
+      if (disposed) { uHotspot(); return; }
+      unlisteners.push(uHotspot);
+
+      const uState = await listen<InteriorStateEvent>(IPC_EVENT_INTERIOR_STATE, ({ payload }) => {
+        if (disposed || payload.kind !== "mayor_office" || !payload.is_menu) return;
+        if (!payload.active) {
+          enteredRoomRef.current = false;
+          return;
+        }
+        if (!menuActiveRef.current && !openingActiveRef.current) return;
+        // Fallback for dev runs where Unity has Steam initialized while Tauri was built without the steam feature.
+        const unityPersona = typeof payload.steam_persona_name === "string" ? payload.steam_persona_name.trim() || null : null;
+        if (unityPersona && unityPersona !== personaNameRef.current) {
+          personaNameRef.current = unityPersona;
+          const plates = renderMayorPlates(
+            tRef.current("mayorOffice.mayorTitle"),
+            unityPersona,
+            dirRef.current,
+          );
+          void sendInteriorUpdate("topmenu", plates).catch(console.error);
+        }
+      });
+      if (disposed) { uState(); return; }
+      unlisteners.push(uState);
+
+      // Catch up if the shell already connected or entered the menu phase before this WebView finished binding listeners.
+      const [status, initial] = await Promise.all([
+        invoke<{ backend_connected?: boolean }>("get_connection_status").catch(() => null),
+        invoke<TopMenuStatePayload>("get_topmenu_state").catch(() => null),
+      ]);
+      if (!disposed && typeof status?.backend_connected === "boolean") {
+        setBackendConnected(status.backend_connected);
+      }
+      const initialMenu = initial?.active === true;
+      const initialOpening = initial?.openingStage !== null && initial?.openingStage !== undefined;
+      if (!disposed && initialMenu) {
+        menuActiveRef.current = true;
+        setMenuActive(true);
+      }
+      if (!disposed && initialOpening) {
+        openingActiveRef.current = true;
+        setOpeningActive(true);
+      }
+      if (!disposed && (initialMenu || initialOpening) && initial?.graphicConnected !== false) {
+        void enterMenuOffice();
+      }
     };
-  }, [appWindow]);
 
-  /**
-   * New Game button handler.
-   *
-   * Open scenario selection (new_game). After selecting a tutorial/scenario, NewGameWindow calls create_session.
-   * Launch/reset Unity and show Tips only after starting options are confirmed.
-   */
-  async function handleNewGame() {
-    try {
-      await invoke("open_registered_window", { windowType: "new_game" });
-    } catch (error) {
-      console.error("[TopMenu] handleNewGame error:", error);
-    }
-  }
+    void bind();
+    return () => {
+      disposed = true;
+      for (const unlisten of unlisteners) unlisten();
+    };
+  }, [appWindow, enterMenuOffice]);
 
-  async function handleLoad() {
-    try {
-      await invoke("open_registered_window", { windowType: "save_list" });
-    } catch (error) {
-      console.error("[TopMenu] handleLoad error:", error);
+  // Retry entering the 3D mayor's office once backend connectivity comes up (send_window_action requires it).
+  useEffect(() => {
+    if (backendConnected && (menuActive || openingActive) && !enteredRoomRef.current) {
+      void enterMenuOffice();
     }
-  }
+  }, [backendConnected, menuActive, openingActive, enterMenuOffice]);
 
-  /** Scenario management (list, terrain import, introduction, terrain editor) runs entirely in the UI. Unity is already running, started with the app by process::start_children. */
-  async function handleScenarioManager() {
-    try {
-      await invoke("open_registered_window", { windowType: "scenario_manager" });
-    } catch (error) {
-      console.error("[TopMenu] handleScenarioManager error:", error);
-    }
-  }
+  // Refresh the desk nameplate title and hotspot tooltips when the display language changes.
+  useEffect(() => {
+    if ((!menuActive && !openingActive) || !enteredRoomRef.current) return;
+    void sendInteriorUpdate("topmenu", buildMenuPayload(personaNameRef.current), buildMenuLabels()).catch(() => {});
+  }, [i18n.language, menuActive, openingActive, buildMenuLabels, buildMenuPayload]);
 
   async function handleAssetManager() {
     try {
@@ -116,20 +273,6 @@ export function TopMenu({ apiBaseUrl }: { apiBaseUrl: string }) {
     }
   }
 
-  async function handleMinimize() {
-    try {
-      await appWindow.minimize();
-    } catch (error) {
-      console.error("[TopMenu] failed to minimize window", error);
-    }
-  }
-
-  /**
-   * Exit handling.
-   *
-   * Rust's exit_app owns shutdown: notify Unity → coordinated backend shutdown → exit UI.
-   * The application coordinates child-process termination, so frontend shutdown polling is unnecessary.
-   */
   async function handleQuit() {
     setQuitting(true);
     try {
@@ -139,108 +282,36 @@ export function TopMenu({ apiBaseUrl }: { apiBaseUrl: string }) {
     }
   }
 
-  async function handleGitHub() {
-    await openUrl("https://github.com/satken2/city-genesis");
-  }
-
   return (
-    <div className="topmenu" data-ui-theme="signage" data-ui-mode="dark" data-tauri-drag-region style={{ backgroundImage: `url(${splashImage})` }}>
-      <div className="topmenu-links">
-        <ExternalLinkButton link={STEAM_WISHLIST_LINK} />
-        <ExternalLinkButton link={PLAYTEST_FEEDBACK_LINK} />
-      </div>
-      <button
-        className="topmenu-minimize"
-        onClick={handleMinimize}
-        type="button"
-        aria-label={t("topmenu.minimize")}
-        title={t("topmenu.minimize")}
-      >
-        <span aria-hidden="true" />
-      </button>
-      {/**
-       * Main buttons.
-       * Position absolutely at 45% from the splash screen's top, horizontally centered, with 35% screen width.
-       * Keep placement stable regardless of debug displays/messages.
-       */}
-      <div className="topmenu-main-buttons">
-        <button
-          className="topmenu-btn topmenu-btn-primary"
-          onClick={handleNewGame}
-          disabled={menuDisabled}
-          type="button"
-        >
-          {t("topmenu.newGame")}
-        </button>
-        <button className="topmenu-btn" onClick={handleLoad} disabled={menuDisabled} type="button">
-          {t("topmenu.load")}
-        </button>
-        <button className="topmenu-btn" onClick={handleScenarioManager} disabled={menuDisabled} type="button">
-          {t("scenarios.manage")}
-        </button>
-      </div>
-
-      {/**
-       * GitHub button.
-       * At bottom center, stack the icon and repository name vertically.
-       * Click opens the developer's GitHub repository in the default browser.
-       * Temporarily hidden; change `false` back to show it again.
-       */}
-      {false && (
-        <button
-          className="topmenu-btn topmenu-btn-github"
-          onClick={handleGitHub}
-          aria-label="satken2/city-genesis"
-          title="satken2/city-genesis"
-        >
-          <img src={githubIcon} alt="GitHub" className="topmenu-github-icon" />
-          <span className="topmenu-github-label">satken2/city-genesis</span>
-        </button>
-      )}
-
-      <div className="topmenu-versions">
-        <span>Core {coreAvailable ? `v${coreVersion}` : t("topmenu.coreConnectionFailed")}</span>
-        <span>Graphic v{frontendVersion.frontend_version}</span>
-        {/* Keep English regardless of language, as with the version label. */}
-        {verified !== null && <span>{verified ? `Verified by ${debugExecution ? "Debug" : "Steam"}` : "Unverified"}</span>}
-      </div>
-      {/**
-       * Asset manager button.
-       * Square to the left of Options, displaying only its icon image.
-       */}
+    <div className="topmenu" data-ui-theme="signage" data-ui-mode="dark">
       <button
         className="topmenu-btn topmenu-btn-asset-manager"
         onClick={handleAssetManager}
         disabled={menuDisabled}
         aria-label={t("topmenu.assetManager")}
         title={t("topmenu.assetManager")}
+        type="button"
       >
         <img src={assetManagerIcon} alt={t("topmenu.assetManager")} className="topmenu-asset-manager-icon" />
       </button>
 
-      {/**
-       * Options button.
-       * Square to the left of Exit, displaying only its icon image.
-       */}
       <button
         className="topmenu-btn topmenu-btn-options"
         onClick={handleOptions}
         aria-label={t("topmenu.options")}
         title={t("topmenu.options")}
+        type="button"
       >
         <img src={settingIcon} alt={t("topmenu.options")} className="topmenu-options-icon" />
       </button>
 
-      {/**
-       * Exit button.
-       * Square at bottom right, displaying an icon image.
-       */}
       <button
         className="topmenu-btn topmenu-btn-quit"
         onClick={handleQuit}
         disabled={quitting}
         aria-label={quitting ? t("topmenu.quitting") : t("topmenu.quit")}
         title={quitting ? t("topmenu.quitting") : t("topmenu.quit")}
+        type="button"
       >
         <img src={exitIcon} alt={quitting ? t("topmenu.quitting") : t("topmenu.quit")} className="topmenu-quit-icon" />
       </button>

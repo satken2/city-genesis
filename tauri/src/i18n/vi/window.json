@@ -166,15 +166,10 @@
   },
   "opening": {
     "welcome": "Chào mừng đến với City Genesis.\nBạn là thị trưởng. Cùng những người đến đây sinh sống, bạn sẽ gây dựng một thành phố.",
-    "plain": "Nơi đây vẫn chưa có đường sá hay nhà cửa.\nCây đung đưa trong gió, tiếng chim hót vang giữa những tán lá.",
-    "firstRoad": "Bạn sẽ mở con đường đầu tiên ở đâu?\nCó thể men theo bìa rừng, hoặc đi thẳng xuống biển.",
-    "village": "Một con đường và vài mái nhà. Một xóm nhỏ ra đời.\nNgười dân nơi đây kiếm sống bằng cách canh tác trên những thửa ruộng nhỏ.",
-    "cityChoice": "Bạn sẽ xây một thị trấn nhỏ nơi vài người dân có thể thong thả sống, hay một đô thị lớn với những dãy nhà cao tầng san sát?\nLà thị trưởng, bạn có quyền lựa chọn.",
-    "city": "Tất cả bắt đầu từ một con đường.\nBạn sẽ xây dựng thành phố như thế nào ở đây?",
-    "ready": "Bạn đã sẵn sàng chưa?\nNhấn “$t(opening.start)” để bắt đầu trò chơi.",
+    "mayorOffice": "Đây là phòng làm việc của bạn trên cương vị thị trưởng.\nTừ đây, bạn có thể bắt đầu một thành phố mới hoặc tải lại trò chơi đã lưu.",
+    "trophies": "Trong quá trình chơi, những chiếc cúp và huân chương ghi nhận thành tựu của bạn sẽ được trưng bày tại căn phòng này.\nHãy để lại dấu ấn cho thành phố và tô điểm căn phòng thật rực rỡ nhé.",
     "start": "Bắt đầu xây thành phố",
     "skip": "Bỏ qua",
-    "tutorialConfirm": "Bạn có muốn bắt đầu phần hướng dẫn không?",
     "yes": "Có",
     "no": "Không"
   },

@@ -1,8 +1,9 @@
 import type { Phase } from "./model";
 
-/** Keep saving, recovery, exit, and related screens independent of the scenario allowlist. */
+/** Keep saving, recovery, exit, mayor's office, and city identity screens independent of the scenario allowlist. */
 const unrestrictedWindows = new Set([
-  "tutorial", "hud-guide", "info_dialog", "notification", "tips", "system-tray", "settings", "credits",
+  "tutorial", "hud-guide", "info_dialog", "development_notice", "mayor_office_letter", "mayor_office_name",
+  "city_insignia", "notification", "tips", "system-tray", "settings", "credits",
   "save_load", "save_list", "new_game", "confirm_dialog",
 ]);
 

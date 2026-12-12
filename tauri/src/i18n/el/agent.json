@@ -3,6 +3,8 @@
     "back": "Πίσω",
     "editAppearance": "Αλλαγή εμφάνισης",
     "relocateCityHall": "Μεταφορά δημαρχείου",
+    "enterMayorOffice": "Είσοδος στο δωμάτιο",
+    "enterMayorOfficeConfirm": "Επιστροφή στο δωμάτιο;",
     "publicFacility": "Δημόσια εγκατάσταση",
     "underAcquisition": "Σε διαπραγμάτευση εξαγοράς",
     "publicFacilityPanel": {

@@ -11,25 +11,46 @@ using UnityEngine.UI;
 /// <summary>
 /// Rendering-only interior view mode for entering buildings (mayor's office intro, future household visits).
 /// Never modifies simulation state or economic time. Manages camera takeover, target-building hiding,
-/// look-around input, hotspot interaction, and exit transitions (camera pullout or dark fade).
+/// look-around and bounded horizontal movement, top-left controls hint HUD, hotspot interaction,
+/// and exit transitions (camera pullout or dark fade).
 /// </summary>
 [DefaultExecutionOrder(95)]
 public sealed class InteriorMode : MonoBehaviour
 {
+    public const int StageTitle = -2;
     private const float PulloutDuration = 2.6f;
+    private const float SeatApproachDuration = 1.55f;
+    private const float SeatPauseDuration = 0.30f;
     private const float FadeOutDuration = 0.24f;
     private const float FadeInDuration = 0.30f;
+    private const float TitleFadeOutDuration = 0.45f;
+    private const float TitleFadeHoldDuration = 0.06f;
+    private const float TitleFadeInDuration = 0.65f;
+    private const float OpeningFadeInDuration = 0.75f;
+    private const float CurtainRevealDelay = 0.10f;
+    private const float CurtainOpenDuration = 1.45f;
+    private const float AutoExitAfterCurtainDelay = 0.30f;
+    private const float LoadingTransitionTimeoutSeconds = 12f;
+    private const float DirectPulloutMaxDistance = 180f;
     private const float LookSensitivity = 0.14f;
+    private const float MoveSpeed = 2.4f;
+    private const float DefaultWallMargin = 0.25f;
     private const float ClickDragThresholdSqr = 36f;
     // URP Light Layer 1 dedicated to interior rooms so the outdoor sun never lights or casts shadows inside.
     public const uint InteriorLightLayer = 1u << 1;
 
     public static InteriorMode Instance { get; private set; }
     public static bool IsActive => Instance != null && Instance.active;
+    public static bool IsMenuMode => IsActive && Instance.isMenuMode;
+    public static bool IsLoadingBackdrop => IsActive && Instance.isLoadingBackdrop;
+    public static bool IsLoadingTransition => IsActive && Instance.isLoadingTransition;
+    public static bool IsMenuOverlayVisible => IsActive && Instance.isMenuMode && Instance.roomRoot != null;
+    public static bool IsShowingRoom => IsActive && !Instance.isLoadingTransition && Instance.roomRoot != null;
+    public static bool UsesIsolatedCamera => IsActive && Instance.isolatedCamera != null;
     public static bool BlocksCamera => IsActive;
     public static bool BlocksWorldInput => IsActive || (Instance != null && Instance.exitFrame == Time.frameCount);
     public static bool IsIsolatedStage => IsActive && Instance.placement.IsIsolated;
-    public static bool SuppressesWorldAudio => IsActive && Instance.roomRoot != null;
+    public static bool SuppressesWorldAudio => IsActive && !Instance.isMenuMode && Instance.roomRoot != null;
     public static string[] ActiveKeepWindowTypes => IsActive && !Instance.exiting ? Instance.keepWindowTypes : null;
 
     private static readonly Dictionary<string, Func<IInteriorRoomBuilder>> BuilderFactories =
@@ -37,6 +58,15 @@ public sealed class InteriorMode : MonoBehaviour
 
     private bool active;
     private bool exiting;
+    private bool isMenuMode;
+    private bool isLoadingBackdrop;
+    private bool isLoadingTransition;
+    private bool openingTitleActive;
+    private bool openingBlackout;
+    private bool openingLocked;
+    private int openingGeneration;
+    private bool curtainRevealStarted;
+    private bool curtainOpening;
     private int exitFrame = -1;
     private string currentKind;
     private string[] keepWindowTypes;
@@ -45,13 +75,22 @@ public sealed class InteriorMode : MonoBehaviour
     private IInteriorRoomBuilder activeBuilder;
     private GameObject roomRoot;
     private readonly List<InteriorHotspot> hotspots = new List<InteriorHotspot>();
+    private readonly List<float> hotspotCuePhases = new List<float>();
+    private float hotspotCueElapsed;
     private InteriorHotspot hoveredHotspot;
 
     private Camera cameraRef;
+    private Camera isolatedCamera;
+    private Camera ActiveViewCamera => isolatedCamera != null ? isolatedCamera : cameraRef;
     private IpcClient ipc;
     private Coroutine enterCoroutine;
+    private Coroutine curtainCoroutine;
     private Coroutine exitCoroutine;
+    private Coroutine openingFadeCoroutine;
     private int sessionGeneration;
+    // Non-menu/non-backdrop enter still awaiting coroutine completion; notified if cancelled before becoming active.
+    private string pendingEnterKind;
+    private int? pendingEnterBuildingId;
 
     // Saved camera state before entering the room.
     private Vector3 savedPos;
@@ -60,14 +99,17 @@ public sealed class InteriorMode : MonoBehaviour
     private float savedNear;
     private Vector3 savedLoadCenter;
 
-    // Look-around angles in room-local space relative to initial gaze.
+    // Look-around angles and walkable position in room-local space relative to initial gaze.
+    private Vector3 currentEyeLocal;
+    private Vector2 moveBoundsMinXZ;
+    private Vector2 moveBoundsMaxXZ;
     private float baseLocalYaw;
     private float baseLocalPitch;
     private float yawOffset;
     private float pitchOffset;
     private bool rotating;
     private Vector2 prevMouse;
-    private bool pendingClick;
+    private double pressStartedAt;
     private Vector2 clickDownPos;
     private InteriorHotspot pressedHotspot;
 
@@ -82,6 +124,8 @@ public sealed class InteriorMode : MonoBehaviour
     private UniversalAdditionalCameraData interiorRendererCameraData;
     private bool swappedCameraRenderer;
     private ReflectionProbe roomReflectionProbe;
+    private Cubemap closedRoomReflection;
+    private MaterialPropertyBlock roomAmbient;
     private bool pendingProbeRefresh;
 
     private static readonly int ShArId = Shader.PropertyToID("unity_SHAr");
@@ -93,10 +137,32 @@ public sealed class InteriorMode : MonoBehaviour
     private static readonly int ShCId = Shader.PropertyToID("unity_SHC");
     private static readonly int ProbesOcclusionId = Shader.PropertyToID("unity_ProbesOcclusion");
 
-    // Screen-space dark fade overlay used for windowless / isolated exits.
+    // Screen-space dark fade overlay used for windowless / isolated exits, and top-left controls hint bar.
     private CanvasGroup fadeOverlay;
+    private InteriorControlsHud controlsHud;
+    private InteriorHotspotBillboardHud billboardHud;
     private GUIStyle tooltipStyle;
     private Texture2D tooltipBg;
+
+    private bool ShouldShowControlsHud =>
+        active
+        && !exiting
+        && !isLoadingBackdrop
+        && !isLoadingTransition
+        && !openingLocked
+        && roomRoot != null
+        && !viewConfig.AutoExitAfterCurtain
+        && (isMenuMode || GameStateManager.Instance == null || GameStateManager.Instance.IsWorldVisible);
+
+    private bool ShouldShowHotspotBillboards =>
+        active
+        && !exiting
+        && !isLoadingBackdrop
+        && !isLoadingTransition
+        && !openingLocked
+        && !curtainOpening
+        && roomRoot != null
+        && (isMenuMode || GameStateManager.Instance == null || GameStateManager.Instance.IsWorldVisible);
 
     public static void RegisterBuilder(string kind, Func<IInteriorRoomBuilder> factory)
     {
@@ -119,24 +185,30 @@ public sealed class InteriorMode : MonoBehaviour
         }
         Instance = this;
         EnsureFadeOverlay();
+        controlsHud = new InteriorControlsHud(transform);
+        billboardHud = new InteriorHotspotBillboardHud(transform);
     }
 
     private void OnDestroy()
     {
         ForceCloseImmediate();
         UnbindEvents();
+        controlsHud?.Dispose();
+        controlsHud = null;
+        billboardHud?.Dispose();
+        billboardHud = null;
         if (tooltipBg != null) Destroy(tooltipBg);
         if (fadeOverlay != null) Destroy(fadeOverlay.gameObject);
         if (Instance == this) Instance = null;
     }
 
     /// <summary>
-    /// Cell streaming center while inside an interior: the host building for windowed rooms,
-    /// or the saved overview camera position for isolated rooms so the starting area keeps loading in the background.
+    /// Cell streaming center while inside a windowed interior: the host building / room position.
+    /// Returns false on isolated stages because Camera.main stays at the outdoor city viewpoint.
     /// </summary>
     public static bool TryGetLoadCenter(out Vector3 center)
     {
-        if (!IsActive)
+        if (!IsActive || UsesIsolatedCamera || Instance.roomRoot == null)
         {
             center = default;
             return false;
@@ -168,8 +240,289 @@ public sealed class InteriorMode : MonoBehaviour
         if (request == null || string.IsNullOrEmpty(request.Kind)) return;
         BindEvents();
         CancelCoroutines();
-        if (active) CleanupRoomAndFilter();
+        bool menuMode = request.Variant == "menu" || request.GetPayloadBool("menu_mode");
+        bool loadingBackdrop = request.Variant == "loading_backdrop";
+        if (!menuMode && !loadingBackdrop)
+        {
+            pendingEnterKind = request.Kind;
+            pendingEnterBuildingId = request.BuildingId;
+        }
+        else
+        {
+            pendingEnterKind = null;
+            pendingEnterBuildingId = null;
+        }
         enterCoroutine = StartCoroutine(EnterCoroutine(request, ++sessionGeneration));
+    }
+
+    /// <summary>
+    /// Drive the startup title screen and first-launch introduction over the main-menu mayor's office:
+    /// stage -2 shows "Press Enter To Start" over the loading background while the room renders behind it,
+    /// then fades to black on Enter; stage 0 holds solid black for the first-launch welcome caption;
+    /// stage 1 fades out the blackout for the room introduction; stage -1 fades in from any remaining
+    /// blackout and unlocks main-menu room interaction.
+    /// </summary>
+    public IEnumerator PresentOpeningStage(int stage, Action<bool> onComplete = null)
+    {
+        int gen = ++openingGeneration;
+
+        if (stage == StageTitle)
+        {
+            StopOpeningFade();
+            openingTitleActive = true;
+            openingBlackout = false;
+            openingLocked = true;
+            EnsureFadeOverlay();
+            SetFadeAlpha(0f);
+            SetHovered(null);
+            SyncControlsHudVisibility();
+            LoadingOverlay.SetStartupTitleState(active: true, readyForInput: true);
+            WindowUtil.BringToForeground();
+
+            while (openingTitleActive && gen == openingGeneration)
+            {
+                if (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted())
+                {
+                    ClearOpeningPresentation();
+                    onComplete?.Invoke(false);
+                    yield break;
+                }
+                if (Application.isFocused && InputUtil.RawEnterWasPressed) break;
+                yield return null;
+            }
+            if (!openingTitleActive || gen != openingGeneration)
+            {
+                onComplete?.Invoke(false);
+                yield break;
+            }
+
+            LoadingOverlay.SetStartupTitleDismissing();
+            float elapsed = 0f;
+            while (elapsed < TitleFadeOutDuration)
+            {
+                if (gen != openingGeneration || (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted()))
+                {
+                    onComplete?.Invoke(false);
+                    yield break;
+                }
+                elapsed += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+                SetFadeAlpha(SmoothStep01(elapsed / TitleFadeOutDuration));
+                yield return null;
+            }
+            SetFadeAlpha(1f);
+            openingTitleActive = false;
+            openingBlackout = true;
+            LoadingOverlay.SetStartupTitleState(active: false, readyForInput: false);
+            onComplete?.Invoke(true);
+            yield break;
+        }
+
+        if (stage == 0)
+        {
+            StopOpeningFade();
+            openingTitleActive = false;
+            openingBlackout = true;
+            openingLocked = true;
+            LoadingOverlay.SetStartupTitleState(active: false, readyForInput: false);
+            EnsureFadeOverlay();
+            SetFadeAlpha(1f);
+            SetHovered(null);
+            SyncControlsHudVisibility();
+            onComplete?.Invoke(true);
+            yield break;
+        }
+
+        if (stage == 1)
+        {
+            openingTitleActive = false;
+            openingLocked = true;
+            LoadingOverlay.SetStartupTitleState(active: false, readyForInput: false);
+            float deadline = Time.unscaledTime + 5f;
+            while (openingLocked && gen == openingGeneration && !IsMenuOverlayVisible && Time.unscaledTime < deadline)
+            {
+                if (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted())
+                {
+                    onComplete?.Invoke(false);
+                    yield break;
+                }
+                yield return null;
+            }
+            if (!openingLocked || gen != openingGeneration)
+            {
+                onComplete?.Invoke(false);
+                yield break;
+            }
+            SyncControlsHudVisibility();
+            // Start fading out the blackout as the caption advances so the room reveals smoothly without showing a loading state.
+            StopOpeningFade();
+            if (openingBlackout)
+            {
+                openingFadeCoroutine = StartCoroutine(OpeningFadeInCoroutine());
+            }
+            onComplete?.Invoke(true);
+            yield break;
+        }
+
+        openingTitleActive = false;
+        LoadingOverlay.SetStartupTitleState(active: false, readyForInput: false);
+        if (openingBlackout)
+        {
+            StopOpeningFade();
+            EnsureFadeOverlay();
+            SetFadeAlpha(1f);
+            float deadline = Time.unscaledTime + 5f;
+            while (gen == openingGeneration && !IsMenuOverlayVisible && Time.unscaledTime < deadline)
+            {
+                if (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted())
+                {
+                    onComplete?.Invoke(false);
+                    yield break;
+                }
+                yield return null;
+            }
+            if (gen != openingGeneration)
+            {
+                onComplete?.Invoke(false);
+                yield break;
+            }
+            // Hold briefly at black so at least one rendered frame of the room is present before fading in.
+            float hold = 0f;
+            while (hold < TitleFadeHoldDuration)
+            {
+                if (gen != openingGeneration || (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted()))
+                {
+                    onComplete?.Invoke(false);
+                    yield break;
+                }
+                hold += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+                yield return null;
+            }
+            float elapsed = 0f;
+            while (elapsed < TitleFadeInDuration)
+            {
+                if (gen != openingGeneration || (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted()))
+                {
+                    onComplete?.Invoke(false);
+                    yield break;
+                }
+                elapsed += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+                SetFadeAlpha(1f - SmoothStep01(elapsed / TitleFadeInDuration));
+                yield return null;
+            }
+            if (gen != openingGeneration)
+            {
+                onComplete?.Invoke(false);
+                yield break;
+            }
+        }
+
+        ClearOpeningPresentation(bringToForegroundIfMenu: true);
+        onComplete?.Invoke(true);
+    }
+
+    private IEnumerator OpeningFadeInCoroutine()
+    {
+        float elapsed = 0f;
+        while (openingBlackout && elapsed < OpeningFadeInDuration)
+        {
+            if (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted()) break;
+            elapsed += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+            float t = SmoothStep01(elapsed / OpeningFadeInDuration);
+            SetFadeAlpha(1f - t);
+            yield return null;
+        }
+        openingBlackout = false;
+        openingFadeCoroutine = null;
+        if (!exiting) SetFadeAlpha(0f);
+    }
+
+    private void StopOpeningFade()
+    {
+        if (openingFadeCoroutine != null)
+        {
+            StopCoroutine(openingFadeCoroutine);
+            openingFadeCoroutine = null;
+        }
+    }
+
+    /// <summary>Release any startup title overlay, first-launch blackout, and interaction lock.</summary>
+    public void ClearOpeningPresentation(bool bringToForegroundIfMenu = false)
+    {
+        openingGeneration++;
+        StopOpeningFade();
+        bool wasLocked = openingLocked;
+        bool wasBlackout = openingBlackout;
+        bool wasTitle = openingTitleActive;
+        openingTitleActive = false;
+        openingBlackout = false;
+        openingLocked = false;
+        LoadingOverlay.SetStartupTitleState(false, false);
+        if (wasBlackout && !exiting) SetFadeAlpha(0f);
+        if (wasLocked || wasBlackout || wasTitle) SyncControlsHudVisibility();
+        if (bringToForegroundIfMenu && wasLocked && active && isMenuMode && !exiting)
+        {
+            WindowUtil.BringToForeground();
+        }
+    }
+
+    /// <summary>
+    /// Keep (or immediately open) the closed-curtain mayor's office while a city loads behind Tips
+    /// so the player stays inside the room without a black loading overlay.
+    /// </summary>
+    public void EnterLoadingBackdrop()
+    {
+        BindEvents();
+        ClearOpeningPresentation();
+        if (active && roomRoot != null && activeBuilder is MayorOfficeBuilder office && placement.IsIsolated)
+        {
+            sessionGeneration++;
+            CancelCoroutines();
+            pendingEnterKind = null;
+            pendingEnterBuildingId = null;
+            office.ClearWallDisplay();
+            exiting = false;
+            isMenuMode = false;
+            isLoadingBackdrop = true;
+            isLoadingTransition = false;
+            curtainRevealStarted = false;
+            curtainOpening = false;
+            keepWindowTypes = new[] { "tips" };
+            SetHovered(null);
+            hotspotCueElapsed = 0f;
+            for (int i = 0; i < hotspots.Count; i++)
+            {
+                if (hotspots[i] != null) hotspots[i].Interactable = false;
+            }
+            activeBuilder?.SetCurtainOpen(0f);
+            SetRoomEnvironment(false);
+            ResetCameraPoseToViewConfig();
+            SetFadeAlpha(0f);
+            SyncControlsHudVisibility();
+            LoadingOverlay.Refresh();
+            CameraController.Instance?.RefreshCameraModePresentation();
+            return;
+        }
+
+        Enter(new InteriorEnterRequest
+        {
+            Kind = "mayor_office",
+            BuildingId = null,
+            Variant = "loading_backdrop",
+            Floor = "top",
+            KeepWindowTypes = new[] { "tips" },
+        });
+    }
+
+    /// <summary>
+    /// Record the newly loaded city's initial session camera without disturbing the active room camera,
+    /// and update cell streaming so terrain and buildings load around the incoming city viewpoint.
+    /// </summary>
+    public void SetPendingSessionCamera(Vector3 pos, Quaternion rot)
+    {
+        savedPos = pos;
+        savedRot = rot;
+        savedLoadCenter = ComputeGroundPoint(pos, rot);
+        CameraCellChecker.Instance?.ResetViewState();
     }
 
     public void UpdateRoom(InteriorUpdateRequest update)
@@ -177,17 +530,36 @@ public sealed class InteriorMode : MonoBehaviour
         if (!active || activeBuilder == null || update == null) return;
         activeBuilder.UpdateRoom(update);
         for (int i = 0; i < hotspots.Count; i++)
-            hotspots[i]?.RefreshOriginalMaterials();
+        {
+            var spot = hotspots[i];
+            if (spot == null) continue;
+            if (update.Labels != null && update.Labels.TryGetValue(spot.HotspotId, out string label) && !string.IsNullOrEmpty(label))
+            {
+                spot.TooltipLabel = label;
+                spot.MarkBillboardDirty();
+            }
+            if (spot.HasBillboardLabel && !string.IsNullOrEmpty(spot.BillboardTextureKey))
+            {
+                string png = update.GetString(spot.BillboardTextureKey);
+                if (!string.IsNullOrEmpty(png)) spot.UpdateBillboardTexture(png);
+            }
+            spot.RefreshOriginalMaterials();
+        }
     }
 
     public void Exit(string transition)
     {
         if (!active)
         {
-            CancelCoroutines();
+            ForceCloseImmediate();
             return;
         }
         if (exiting) return;
+        if (isLoadingTransition)
+        {
+            ForceCloseImmediate();
+            return;
+        }
         string resolved = string.IsNullOrEmpty(transition) ? viewConfig.DefaultExitTransition : transition;
         if (resolved == "immediate")
         {
@@ -203,54 +575,53 @@ public sealed class InteriorMode : MonoBehaviour
         sessionGeneration++;
         CancelCoroutines();
         bool wasActive = active;
+        bool wasMenu = isMenuMode;
+        bool wasLoadingTransition = isLoadingTransition;
+        bool wasIsolated = isolatedCamera != null;
         string oldKind = currentKind;
         int? oldBuilding = placement.BuildingId;
+        string cancelledKind = pendingEnterKind;
+        int? cancelledBuilding = pendingEnterBuildingId;
+        pendingEnterKind = null;
+        pendingEnterBuildingId = null;
         active = false;
         exiting = false;
+        isMenuMode = false;
+        isLoadingBackdrop = false;
+        isLoadingTransition = false;
+        curtainRevealStarted = false;
+        curtainOpening = false;
         keepWindowTypes = null;
         CleanupRoomAndFilter();
-        SetFadeAlpha(0f);
-        if (wasActive && cameraRef != null)
+        if (!openingBlackout) SetFadeAlpha(0f);
+        SyncControlsHudVisibility();
+        if (wasActive && !wasIsolated && cameraRef != null && savedFov > 1f && savedNear > 0f)
         {
             cameraRef.fieldOfView = savedFov;
             cameraRef.nearClipPlane = savedNear;
+            if (wasLoadingTransition && CameraController.Instance != null
+                && GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted())
+            {
+                CameraController.Instance.SetView(savedPos, savedRot);
+            }
         }
+        LoadingOverlay.Refresh();
         if (wasActive)
         {
             exitFrame = Time.frameCount;
+            IpcClient.Instance?.EmitInteriorState(false, oldKind, oldBuilding, "exited", wasMenu);
             CameraController.Instance?.RefreshCameraModePresentation();
             CameraCellChecker.Instance?.ResetViewState();
-            IpcClient.Instance?.EmitInteriorState(false, oldKind, oldBuilding, "exited");
+        }
+        if (!string.IsNullOrEmpty(cancelledKind) && (!wasActive || wasMenu || oldKind != cancelledKind))
+        {
+            // Notify the headless UI controller when a player room enter is cancelled before becoming active.
+            IpcClient.Instance?.EmitInteriorState(false, cancelledKind, cancelledBuilding, "exited", false);
         }
     }
 
-    private IEnumerator EnterCoroutine(InteriorEnterRequest request, int expectedGeneration)
+    private void CloseCompetingModes()
     {
-        // Wait briefly for the initial session camera to settle so the exit target has the true default view.
-        float deadline = Time.unscaledTime + 5f;
-        while (CameraController.Instance != null && !CameraController.Instance.IsSessionCameraReady && Time.unscaledTime < deadline)
-            yield return null;
-        if (expectedGeneration != sessionGeneration) yield break;
-
-        if (!BuilderFactories.TryGetValue(request.Kind, out Func<IInteriorRoomBuilder> factory))
-        {
-            Debug.LogWarning($"InteriorMode: unknown interior kind '{request.Kind}'");
-            IpcClient.Instance?.EmitInteriorState(false, request.Kind, request.BuildingId, "failed");
-            yield break;
-        }
-
-        cameraRef = Camera.main;
-        if (cameraRef == null)
-        {
-            IpcClient.Instance?.EmitInteriorState(false, request.Kind, request.BuildingId, "failed");
-            yield break;
-        }
-
-        InteriorPlacementResult resolvedPlacement = default;
-        yield return InteriorPlacement.Resolve(request.BuildingId, request.Floor, request.Kind, r => resolvedPlacement = r);
-        if (expectedGeneration != sessionGeneration) yield break;
-
-        // Close competing camera / follow / drive modes cleanly before taking over the camera.
         DriveMode.Instance?.Close(true);
         CitizenFollow.Instance?.Stop(true);
         RadialMenuController.Instance?.CloseAndCancel();
@@ -260,21 +631,201 @@ public sealed class InteriorMode : MonoBehaviour
             CameraController.Instance.SetFlyMode(false);
             CameraController.Instance.SetTopDownMode(false);
         }
+    }
 
+    private void CaptureSavedCamera()
+    {
         savedPos = cameraRef.transform.position;
         savedRot = cameraRef.transform.rotation;
         savedFov = cameraRef.fieldOfView;
         savedNear = cameraRef.nearClipPlane;
         savedLoadCenter = ComputeGroundPoint(savedPos, savedRot);
+    }
+
+    private void ApplyRoomPlacementTransform()
+    {
+        if (roomRoot == null) return;
+        roomRoot.transform.SetPositionAndRotation(placement.RoomPosition, placement.RoomRotation);
+        // When the building model embeds an interior window marker, snap the room's window center directly onto it.
+        if (placement.HasWindowAnchor)
+        {
+            Vector3 snappedPos = placement.WindowAnchorPos - placement.RoomRotation * viewConfig.WindowCenterLocal;
+            roomRoot.transform.position = snappedPos;
+            placement.RoomPosition = snappedPos;
+        }
+    }
+
+    private IEnumerator EnterCoroutine(InteriorEnterRequest request, int expectedGeneration)
+    {
+        bool menuMode = request.Variant == "menu" || request.GetPayloadBool("menu_mode");
+        bool loadingBackdrop = request.Variant == "loading_backdrop";
+        bool useLoadingOverlay = !menuMode && !loadingBackdrop && request.GetPayloadBool("use_loading_overlay");
+
+        // Wait briefly for the initial session camera to settle so the exit target has the true default view.
+        if (!menuMode && !loadingBackdrop)
+        {
+            float deadline = Time.unscaledTime + 5f;
+            while (CameraController.Instance != null && !CameraController.Instance.IsSessionCameraReady && Time.unscaledTime < deadline)
+                yield return null;
+            if (expectedGeneration != sessionGeneration) yield break;
+        }
+
+        if (!BuilderFactories.TryGetValue(request.Kind, out Func<IInteriorRoomBuilder> factory))
+        {
+            pendingEnterKind = null;
+            pendingEnterBuildingId = null;
+            Debug.LogWarning($"InteriorMode: unknown interior kind '{request.Kind}'");
+            IpcClient.Instance?.EmitInteriorState(false, request.Kind, request.BuildingId, "failed", menuMode);
+            yield break;
+        }
+
+        // Camera.main returns null while LoadingOverlay disables the camera in GameState.Menu,
+        // so fall back to CameraController's camera component.
+        cameraRef = ResolveMainCamera();
+        if (cameraRef == null)
+        {
+            pendingEnterKind = null;
+            pendingEnterBuildingId = null;
+            Debug.LogWarning($"InteriorMode: failed to resolve main camera for kind '{request.Kind}' (menu={menuMode})");
+            IpcClient.Instance?.EmitInteriorState(false, request.Kind, request.BuildingId, "failed", menuMode);
+            yield break;
+        }
+
+        // On isolated stages Camera.main stays at the outdoor city viewpoint; inside windowed rooms use savedPos/savedRot.
+        Vector3 refPos = (active && !UsesIsolatedCamera) ? savedPos : cameraRef.transform.position;
+        Quaternion refRot = (active && !UsesIsolatedCamera) ? savedRot : cameraRef.transform.rotation;
+
+        // When entering from gameplay, cover the viewport with the shared LoadingOverlay first so jumping
+        // from a distant camera and streaming cells around the destination building never pop or stutter.
+        bool preparedUnderOverlay = false;
+        if (useLoadingOverlay)
+        {
+            CloseCompetingModes();
+            bool hadActiveRoomEarly = active;
+            bool prevUsedIsolatedEarly = isolatedCamera != null;
+            if (hadActiveRoomEarly) CleanupRoomAndFilter();
+            if (!hadActiveRoomEarly || prevUsedIsolatedEarly) CaptureSavedCamera();
+            preparedUnderOverlay = true;
+
+            active = true;
+            exiting = false;
+            isMenuMode = false;
+            isLoadingBackdrop = false;
+            isLoadingTransition = true;
+            currentKind = request.Kind;
+            keepWindowTypes = null;
+            curtainRevealStarted = false;
+            curtainOpening = false;
+            rotating = false;
+            SetHovered(null);
+            SyncControlsHudVisibility();
+            LoadingOverlay.Refresh();
+            CameraController.Instance?.RefreshCameraModePresentation();
+            // Let Unity present one full frame of the opaque loading overlay before relocating the camera.
+            yield return null;
+            if (expectedGeneration != sessionGeneration) yield break;
+        }
+
+        InteriorPlacementResult resolvedPlacement = default;
+        yield return InteriorPlacement.Resolve(
+            request.BuildingId,
+            request.Floor,
+            request.Kind,
+            menuMode || loadingBackdrop,
+            refPos,
+            refRot,
+            r => resolvedPlacement = r);
+        if (expectedGeneration != sessionGeneration) yield break;
+
+        if (!preparedUnderOverlay)
+        {
+            // Close competing camera / follow / drive modes cleanly before taking over the camera.
+            CloseCompetingModes();
+        }
+
+        // Seamless in-place transition from an already-displayed room (menu / loading backdrop -> loaded city).
+        if (!preparedUnderOverlay && active && roomRoot != null && activeBuilder != null && currentKind == request.Kind && !menuMode && !loadingBackdrop)
+        {
+            bool wasUsingIsolated = isolatedCamera != null;
+            if (wasUsingIsolated && !resolvedPlacement.IsIsolated)
+            {
+                // Capture the live outdoor city camera before handing Camera.main over to the windowed room.
+                CaptureSavedCamera();
+            }
+
+            placement = resolvedPlacement;
+            keepWindowTypes = request.KeepWindowTypes;
+            isMenuMode = false;
+            isLoadingBackdrop = false;
+            isLoadingTransition = false;
+            curtainRevealStarted = false;
+            curtainOpening = false;
+            exiting = false;
+            rotating = false;
+            SetHovered(null);
+
+            ObjectVisibilityFilter.SetInteriorHiddenBuilding(placement.BuildingId);
+            roomRoot.transform.SetPositionAndRotation(placement.RoomPosition, placement.RoomRotation);
+
+            if (activeBuilder.TrySeamlessTransition(
+                roomRoot.transform,
+                request,
+                placement,
+                hotspots,
+                this,
+                ApplyInteriorRenderingToSubtree,
+                out InteriorViewConfig nextConfig))
+            {
+                viewConfig = nextConfig;
+                ApplyRoomPlacementTransform();
+                if (wasUsingIsolated && !placement.IsIsolated)
+                {
+                    RestoreInteriorRenderer();
+                    DestroyIsolatedCamera();
+                    LoadingOverlay.Refresh();
+                    ApplyInteriorRenderer(cameraRef);
+                    cameraRef.enabled = true;
+                    cameraRef.orthographic = false;
+                    cameraRef.fieldOfView = viewConfig.FieldOfView > 1f ? viewConfig.FieldOfView : 56f;
+                    cameraRef.nearClipPlane = viewConfig.NearClipPlane > 0.005f ? viewConfig.NearClipPlane : 0.06f;
+                }
+                RefreshInteriorLightingForRoom(roomRoot.transform);
+                ResetCameraPoseToViewConfig();
+                RebuildHotspotCuePhases();
+                billboardHud?.Clear();
+                hotspotCueElapsed = 0f;
+
+                pendingEnterKind = null;
+                pendingEnterBuildingId = null;
+                SyncControlsHudVisibility();
+                CameraController.Instance?.RefreshCameraModePresentation();
+                CameraCellChecker.Instance?.ResetViewState();
+                IpcClient.Instance?.EmitInteriorState(true, currentKind, placement.BuildingId, "entered", false);
+                enterCoroutine = null;
+                yield break;
+            }
+        }
+
+        if (!preparedUnderOverlay)
+        {
+            bool hadActiveRoom = active;
+            bool prevUsedIsolated = isolatedCamera != null;
+            if (hadActiveRoom) CleanupRoomAndFilter();
+            if (!hadActiveRoom || prevUsedIsolated) CaptureSavedCamera();
+        }
 
         placement = resolvedPlacement;
         currentKind = request.Kind;
-        keepWindowTypes = request.KeepWindowTypes;
+        keepWindowTypes = useLoadingOverlay ? null : request.KeepWindowTypes;
+        isMenuMode = menuMode;
+        isLoadingBackdrop = loadingBackdrop;
+        isLoadingTransition = useLoadingOverlay;
+        curtainRevealStarted = false;
+        curtainOpening = false;
         active = true;
         exiting = false;
         rotating = false;
-        pendingClick = false;
-        hoveredHotspot = null;
+        SetHovered(null);
 
         ObjectVisibilityFilter.SetInteriorHiddenBuilding(placement.BuildingId);
 
@@ -284,39 +835,90 @@ public sealed class InteriorMode : MonoBehaviour
 
         activeBuilder = factory();
         activeBuilder.Build(roomRoot.transform, request, placement, hotspots, out viewConfig);
-        // When the building model embeds an interior window marker, snap the room's window center directly onto it.
-        if (placement.HasWindowAnchor)
-        {
-            Vector3 snappedPos = placement.WindowAnchorPos - placement.RoomRotation * viewConfig.WindowCenterLocal;
-            roomRoot.transform.position = snappedPos;
-            placement.RoomPosition = snappedPos;
-        }
-        SetupInteriorLighting(roomRoot.transform);
+        RebuildHotspotCuePhases();
+        hotspotCueElapsed = 0f;
+        ApplyRoomPlacementTransform();
 
-        // Apply camera pose and projection.
-        cameraRef.orthographic = false;
-        cameraRef.fieldOfView = viewConfig.FieldOfView > 1f ? viewConfig.FieldOfView : 56f;
-        cameraRef.nearClipPlane = viewConfig.NearClipPlane > 0.005f ? viewConfig.NearClipPlane : 0.06f;
+        Camera viewCam = placement.IsIsolated ? EnsureIsolatedCamera() : cameraRef;
+        SetupInteriorLighting(roomRoot.transform, viewCam);
 
-        Vector3 localDir = (viewConfig.LookAtLocal - viewConfig.EyeLocal).normalized;
-        Quaternion baseLocalRot = Quaternion.LookRotation(localDir, Vector3.up);
-        Vector3 baseEuler = baseLocalRot.eulerAngles;
-        baseLocalYaw = baseEuler.y;
-        baseLocalPitch = baseEuler.x > 180f ? baseEuler.x - 360f : baseEuler.x;
-        yawOffset = 0f;
-        pitchOffset = 0f;
-        ApplyCameraPose();
+        // Apply camera pose and projection to the active interior view camera (isolatedCamera for off-map stages,
+        // Camera.main for windowed in-city rooms so the outdoor world renders through the window).
+        viewCam.enabled = true;
+        viewCam.orthographic = false;
+        viewCam.fieldOfView = viewConfig.FieldOfView > 1f ? viewConfig.FieldOfView : 56f;
+        viewCam.nearClipPlane = viewConfig.NearClipPlane > 0.005f ? viewConfig.NearClipPlane : 0.06f;
 
-        CameraController.Instance?.RefreshCameraModePresentation();
+        ResetCameraPoseToViewConfig();
         CameraCellChecker.Instance?.ResetViewState();
-        IpcClient.Instance?.EmitInteriorState(true, currentKind, placement.BuildingId, "entered");
+
+        if (useLoadingOverlay)
+        {
+            if (!placement.IsIsolated && CellDataLoader.Instance != null)
+            {
+                // Let CameraCellChecker submit the cell change around the destination room before polling readiness.
+                yield return null;
+                if (expectedGeneration != sessionGeneration) yield break;
+
+                int readyFrames = 0;
+                float deadline = Time.unscaledTime + LoadingTransitionTimeoutSeconds;
+                while (readyFrames < 3 && Time.unscaledTime < deadline)
+                {
+                    bool ready = CellDataLoader.Instance == null || CellDataLoader.Instance.IsInitialSceneReady;
+                    readyFrames = ready ? readyFrames + 1 : 0;
+                    yield return null;
+                    if (expectedGeneration != sessionGeneration) yield break;
+                }
+
+                // Re-resolve placement once surrounding terrain and the host building have streamed in
+                // so the window height matches the detailed building rather than overview terrain.
+                if (placement.BuildingId.HasValue)
+                {
+                    InteriorPlacementResult refreshed = default;
+                    yield return InteriorPlacement.Resolve(
+                        request.BuildingId,
+                        request.Floor,
+                        request.Kind,
+                        false,
+                        refPos,
+                        refRot,
+                        r => refreshed = r);
+                    if (expectedGeneration != sessionGeneration) yield break;
+                    if (!refreshed.IsIsolated && refreshed.BuildingId == placement.BuildingId)
+                    {
+                        placement = refreshed;
+                        ApplyRoomPlacementTransform();
+                        ResetCameraPoseToViewConfig();
+                        RefreshInteriorLightingForRoom(roomRoot.transform);
+                    }
+                }
+            }
+
+            keepWindowTypes = request.KeepWindowTypes;
+            isLoadingTransition = false;
+        }
+
+        pendingEnterKind = null;
+        pendingEnterBuildingId = null;
+        SyncControlsHudVisibility();
+        LoadingOverlay.Refresh();
+        CameraController.Instance?.RefreshCameraModePresentation();
         enterCoroutine = null;
+        if (!loadingBackdrop)
+        {
+            IpcClient.Instance?.EmitInteriorState(true, currentKind, placement.BuildingId, "entered", isMenuMode);
+        }
+        if ((isMenuMode && !openingLocked) || useLoadingOverlay)
+        {
+            // Bring Unity to the foreground so hotspots, movement, and Escape work immediately without an extra click.
+            WindowUtil.BringToForeground();
+        }
     }
 
-    private void SetupInteriorLighting(Transform parent)
+    private void SetupInteriorLighting(Transform parent, Camera viewCam)
     {
         IsolateOutdoorSun();
-        ApplyInteriorRenderer();
+        ApplyInteriorRenderer(viewCam);
 
         // Provide generic warm indoor lighting if a room builder did not author fixture-specific lights.
         if (parent.GetComponentsInChildren<Light>(true).Length == 0)
@@ -330,16 +932,12 @@ public sealed class InteriorMode : MonoBehaviour
                 new Color(1f, 0.93f, 0.84f), 1.75f, 8.5f);
         }
 
-        // Route interior renderers onto InteriorLightLayer and supply dedicated indoor SH ambient via CustomProvided
-        // so outdoor sky ambient never washes out shadows inside while the city visible through windows stays untouched.
-        MaterialPropertyBlock ambientBlock = BuildInteriorAmbientBlock(parent, viewConfig.HasWindow);
-        foreach (Renderer renderer in parent.GetComponentsInChildren<Renderer>(true))
-        {
-            if (renderer == null) continue;
-            renderer.renderingLayerMask = InteriorLightLayer;
-            renderer.lightProbeUsage = LightProbeUsage.CustomProvided;
-            renderer.SetPropertyBlock(ambientBlock);
-        }
+        roomReflectionProbe = CreateRoomReflectionProbe(parent);
+        RefreshInteriorLightingForRoom(parent);
+    }
+
+    private void RefreshInteriorLightingForRoom(Transform parent)
+    {
         foreach (Light light in parent.GetComponentsInChildren<Light>(true))
         {
             if (light == null) continue;
@@ -355,15 +953,120 @@ public sealed class InteriorMode : MonoBehaviour
                 if (!GraphicsConfig.SoftShadows) light.shadows = LightShadows.Hard;
             }
         }
-
-        roomReflectionProbe = CreateRoomReflectionProbe(parent, viewConfig.HasWindow);
-        pendingProbeRefresh = roomReflectionProbe != null;
+        SetRoomEnvironment(!viewConfig.CurtainStartsClosed);
+        pendingProbeRefresh = roomReflectionProbe.mode == ReflectionProbeMode.Realtime;
     }
 
-    private void ApplyInteriorRenderer()
+    private void ApplyInteriorRenderingToSubtree(GameObject subtree)
+    {
+        if (subtree == null || roomRoot == null) return;
+        foreach (Renderer renderer in subtree.GetComponentsInChildren<Renderer>(true))
+        {
+            if (renderer == null || renderer is ParticleSystemRenderer) continue;
+            renderer.renderingLayerMask = InteriorLightLayer;
+            renderer.lightProbeUsage = LightProbeUsage.CustomProvided;
+            renderer.SetPropertyBlock(roomAmbient);
+        }
+    }
+
+    private void SetRoomEnvironment(bool curtainOpen)
+    {
+        bool daylight = curtainOpen && viewConfig.HasWindow && !placement.IsIsolated;
+        Transform room = roomRoot.transform;
+        roomAmbient = BuildInteriorAmbientBlock(room, daylight);
+        ApplyInteriorRenderingToSubtree(roomRoot);
+
+        // 反射の境界が天井や壁に重なると、屋外の空が混ざる。部屋の回転を含む外接箱の外で混ぜる。
+        var probe = roomReflectionProbe;
+        Vector3 right = room.right * 7.6f;
+        Vector3 forward = room.forward * 6.2f;
+        probe.size = new Vector3(Mathf.Abs(right.x) + Mathf.Abs(forward.x), 3.4f,
+            Mathf.Abs(right.z) + Mathf.Abs(forward.z)) + Vector3.one * 0.2f;
+        probe.blendDistance = 0.05f;
+        if (daylight)
+        {
+            probe.mode = ReflectionProbeMode.Realtime;
+            probe.clearFlags = ReflectionProbeClearFlags.Skybox;
+            probe.RenderProbe();
+        }
+        else
+        {
+            // 閉幕中は空を含む反射の再撮影を避け、室内灯のハイライトに暖色の間接反射だけを足す。
+            // リアルタイム反射が無効な画質でも、屋外の既定キューブマップへ戻さない。
+            if (closedRoomReflection == null)
+            {
+                const int size = 16;
+                closedRoomReflection = new Cubemap(size, TextureFormat.RGBA32, true) { name = "ClosedRoomReflection" };
+                var pixels = new Color[size * size];
+                Array.Fill(pixels, new Color(0.12f, 0.08f, 0.05f));
+                for (int face = 0; face < 6; face++)
+                    closedRoomReflection.SetPixels(pixels, (CubemapFace)face);
+                closedRoomReflection.Apply(true, true);
+            }
+            probe.mode = ReflectionProbeMode.Custom;
+            probe.customBakedTexture = closedRoomReflection;
+        }
+        pendingProbeRefresh = false;
+    }
+
+    /// <summary>
+    /// Dedicated Base camera for isolated off-map stages (menu, loading backdrop, windowless rooms).
+    /// Keeps Camera.main untouched at the outdoor city viewpoint so terrain/building/path streaming
+    /// and LOD evaluation run against the real city camera during background loading.
+    /// </summary>
+    private Camera EnsureIsolatedCamera()
+    {
+        if (isolatedCamera != null) return isolatedCamera;
+        var go = new GameObject("InteriorIsolatedCamera");
+        go.transform.SetParent(transform, false);
+        isolatedCamera = go.AddComponent<Camera>();
+        isolatedCamera.clearFlags = CameraClearFlags.SolidColor;
+        isolatedCamera.backgroundColor = Color.black;
+        isolatedCamera.cullingMask = ~(1 << 5);
+        isolatedCamera.depth = (cameraRef != null ? cameraRef.depth : -1f) + 1f;
+        isolatedCamera.allowHDR = cameraRef != null ? cameraRef.allowHDR : true;
+        isolatedCamera.allowMSAA = cameraRef != null ? cameraRef.allowMSAA : true;
+        isolatedCamera.farClipPlane = 80f;
+        isolatedCamera.orthographic = false;
+
+        var urpData = isolatedCamera.GetUniversalAdditionalCameraData();
+        if (urpData != null)
+        {
+            urpData.renderType = CameraRenderType.Base;
+            urpData.renderShadows = true;
+            urpData.renderPostProcessing = true;
+            if (cameraRef != null)
+            {
+                var mainData = cameraRef.GetUniversalAdditionalCameraData();
+                if (mainData != null)
+                {
+                    urpData.antialiasing = mainData.antialiasing;
+                    urpData.antialiasingQuality = mainData.antialiasingQuality;
+                    urpData.volumeLayerMask = mainData.volumeLayerMask;
+                    urpData.dithering = mainData.dithering;
+                    urpData.stopNaN = mainData.stopNaN;
+                }
+            }
+        }
+        return isolatedCamera;
+    }
+
+    private void DestroyIsolatedCamera()
+    {
+        if (isolatedCamera != null)
+        {
+            // Disable immediately because Destroy defers removal until after this frame renders.
+            isolatedCamera.enabled = false;
+            isolatedCamera.gameObject.SetActive(false);
+            Destroy(isolatedCamera.gameObject);
+            isolatedCamera = null;
+        }
+    }
+
+    private void ApplyInteriorRenderer(Camera targetCamera)
     {
         RestoreInteriorRenderer();
-        if (cameraRef == null) return;
+        if (targetCamera == null) return;
         var asset = UniversalRenderPipeline.asset;
         if (asset == null) return;
         var list = asset.rendererDataList;
@@ -381,7 +1084,7 @@ public sealed class InteriorMode : MonoBehaviour
         }
         if (interiorIndex < 0) return;
 
-        var camData = cameraRef.GetUniversalAdditionalCameraData();
+        var camData = targetCamera.GetUniversalAdditionalCameraData();
         if (camData == null) return;
         camData.SetRenderer(interiorIndex);
         interiorRendererCameraData = camData;
@@ -484,22 +1187,17 @@ public sealed class InteriorMode : MonoBehaviour
         isolatedSunData = null;
     }
 
-    private static ReflectionProbe CreateRoomReflectionProbe(Transform parent, bool windowed)
+    private static ReflectionProbe CreateRoomReflectionProbe(Transform parent)
     {
         var go = new GameObject("InteriorReflectionProbe");
         go.transform.SetParent(parent, false);
         go.transform.localPosition = new Vector3(0f, 1.7f, 0f);
         var probe = go.AddComponent<ReflectionProbe>();
-        probe.mode = ReflectionProbeMode.Realtime;
         probe.refreshMode = ReflectionProbeRefreshMode.ViaScripting;
         probe.timeSlicingMode = ReflectionProbeTimeSlicingMode.NoTimeSlicing;
-        probe.clearFlags = windowed ? ReflectionProbeClearFlags.Skybox : ReflectionProbeClearFlags.SolidColor;
-        probe.backgroundColor = new Color(0.06f, 0.04f, 0.03f, 1f);
         probe.boxProjection = true;
-        probe.size = new Vector3(7.6f, 3.4f, 6.2f);
         probe.resolution = 256;
         probe.importance = 10;
-        probe.RenderProbe();
         return probe;
     }
 
@@ -547,39 +1245,162 @@ public sealed class InteriorMode : MonoBehaviour
 
     private void Update()
     {
-        if (!active) return;
-        if (GameStateManager.Instance != null && !GameStateManager.Instance.IsGameStarted())
+        if (!active)
+        {
+            SyncControlsHudVisibility();
+            return;
+        }
+        if (!isMenuMode && !isLoadingBackdrop && GameStateManager.Instance != null && !GameStateManager.Instance.IsGameStarted())
         {
             ForceCloseImmediate();
             return;
         }
-        if (exiting) return;
-        // Wait until the loading screen lifts before accepting look-around, clicks, or Escape.
-        if (GameStateManager.Instance != null && !GameStateManager.Instance.IsWorldVisible)
+        if (exiting || isLoadingTransition)
         {
+            SyncControlsHudVisibility();
             SetHovered(null);
             return;
         }
+
+        // During background loading (e.g. sessions without a mayor's office intro), exit smoothly once revealed.
+        if (isLoadingBackdrop)
+        {
+            SyncControlsHudVisibility();
+            SetHovered(null);
+            if (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted() && GameStateManager.Instance.IsWorldVisible)
+            {
+                BeginExitTransition("fade_to_default");
+            }
+            return;
+        }
+
+        // Wait until the loading screen lifts before accepting look-around, clicks, Escape, or curtain reveal.
+        if (!isMenuMode && GameStateManager.Instance != null && !GameStateManager.Instance.IsWorldVisible)
+        {
+            SyncControlsHudVisibility();
+            SetHovered(null);
+            return;
+        }
+        SyncControlsHudVisibility();
         if (pendingProbeRefresh)
         {
             pendingProbeRefresh = false;
             if (roomReflectionProbe != null) roomReflectionProbe.RenderProbe();
         }
 
-        if (Application.isFocused && InputUtil.KeyWasPressedThisFrame(Key.Escape))
+        if (!isMenuMode && viewConfig.OpenCurtainOnReveal && !curtainRevealStarted)
         {
-            BeginExitTransition(viewConfig.DefaultExitTransition);
+            curtainRevealStarted = true;
+            curtainOpening = true;
+            curtainCoroutine = StartCoroutine(CurtainOpenCoroutine(sessionGeneration));
+        }
+
+        if (!isMenuMode && !curtainOpening && Application.isFocused && InputUtil.KeyWasPressedThisFrame(Key.Escape))
+        {
+            // Inauguration requires holding the chair (Esc only cancels an active hold); visits also allow Esc to leave.
+            if (viewConfig.ExitSeatLocal.HasValue && !viewConfig.AutoExitAfterCurtain)
+            {
+                if (pressedHotspot != null || !viewConfig.AllowEscapeExit)
+                    pressedHotspot = null;
+                else
+                    BeginExitTransition(viewConfig.DefaultExitTransition);
+            }
+            else
+            {
+                BeginExitTransition(viewConfig.DefaultExitTransition);
+            }
+            return;
+        }
+
+        if (openingLocked)
+        {
+            SetHovered(null);
             return;
         }
 
         HandleLookAround();
-        HandleHotspots();
+        HandleMovement();
+        if (!curtainOpening)
+        {
+            HandleHotspots();
+            billboardHud?.Sync(roomRoot != null ? roomRoot.transform : null, ActiveViewCamera, hotspots, hoveredHotspot, Time.unscaledDeltaTime);
+            RenderHotspotCues(allowCue: true);
+        }
+        else
+        {
+            billboardHud?.SetVisible(false);
+            SetHovered(null);
+            hotspotCueElapsed = 0f;
+            RenderHotspotCues(allowCue: false);
+        }
+    }
+
+    private IEnumerator CurtainOpenCoroutine(int expectedGeneration)
+    {
+        bool skipped = false;
+        float wait = 0f;
+        while (wait < CurtainRevealDelay)
+        {
+            if (expectedGeneration != sessionGeneration) yield break;
+            if (SkipPressed()) { skipped = true; break; }
+            wait += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        if (!skipped)
+        {
+            float elapsed = 0f;
+            while (elapsed < CurtainOpenDuration)
+            {
+                if (expectedGeneration != sessionGeneration) yield break;
+                if (SkipPressed()) { skipped = true; break; }
+                elapsed += Time.unscaledDeltaTime;
+                float u = Mathf.Clamp01(elapsed / CurtainOpenDuration);
+                activeBuilder?.SetCurtainOpen(Mathf.SmoothStep(0f, 1f, u));
+                yield return null;
+            }
+        }
+
+        if (expectedGeneration != sessionGeneration) yield break;
+        activeBuilder?.SetCurtainOpen(1f);
+        SetRoomEnvironment(true);
+        curtainOpening = false;
+        curtainCoroutine = null;
+
+        if (viewConfig.AutoExitAfterCurtain)
+        {
+            if (!skipped)
+            {
+                float pause = 0f;
+                while (pause < AutoExitAfterCurtainDelay)
+                {
+                    if (expectedGeneration != sessionGeneration) yield break;
+                    if (SkipPressed()) break;
+                    pause += Time.unscaledDeltaTime;
+                    yield return null;
+                }
+            }
+            if (expectedGeneration == sessionGeneration && active && !exiting)
+            {
+                BeginExitTransition(viewConfig.DefaultExitTransition);
+            }
+        }
     }
 
     private void HandleLookAround()
     {
+        if (!Application.isFocused || viewConfig.AutoExitAfterCurtain)
+        {
+            rotating = false;
+            return;
+        }
         if (InputUtil.RightMouseWasPressedThisFrame)
         {
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            {
+                rotating = false;
+                return;
+            }
             rotating = true;
             prevMouse = InputUtil.MousePosition;
         }
@@ -603,22 +1424,143 @@ public sealed class InteriorMode : MonoBehaviour
         ApplyCameraPose();
     }
 
+    private void HandleMovement()
+    {
+        if (!Application.isFocused || roomRoot == null || viewConfig.AutoExitAfterCurtain) return;
+
+        float moveX = 0f;
+        float moveZ = 0f;
+        if (InputUtil.KeyPressed(Key.D) || InputUtil.KeyPressed(Key.RightArrow)) moveX += 1f;
+        if (InputUtil.KeyPressed(Key.A) || InputUtil.KeyPressed(Key.LeftArrow)) moveX -= 1f;
+        if (InputUtil.KeyPressed(Key.W) || InputUtil.KeyPressed(Key.UpArrow)) moveZ += 1f;
+        if (InputUtil.KeyPressed(Key.S) || InputUtil.KeyPressed(Key.DownArrow)) moveZ -= 1f;
+        if (moveX == 0f && moveZ == 0f) return;
+
+        // Horizontal movement along the camera's current yaw only; keep eye height fixed with no bobbing.
+        float yawRad = (baseLocalYaw + yawOffset) * Mathf.Deg2Rad;
+        float sin = Mathf.Sin(yawRad);
+        float cos = Mathf.Cos(yawRad);
+        Vector3 localForward = new Vector3(sin, 0f, cos);
+        Vector3 localRight = new Vector3(cos, 0f, -sin);
+        Vector3 dir = localForward * moveZ + localRight * moveX;
+        if (dir.sqrMagnitude > 1f) dir.Normalize();
+
+        float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+        Vector3 next = currentEyeLocal + dir * (MoveSpeed * dt);
+        next.x = Mathf.Clamp(next.x, moveBoundsMinXZ.x, moveBoundsMaxXZ.x);
+        next.y = viewConfig.EyeLocal.y;
+        next.z = Mathf.Clamp(next.z, moveBoundsMinXZ.y, moveBoundsMaxXZ.y);
+        if ((next - currentEyeLocal).sqrMagnitude < 1e-10f) return;
+
+        currentEyeLocal = next;
+        ApplyCameraPose();
+    }
+
+    private void ResetCameraPoseToViewConfig()
+    {
+        Vector3 localDir = (viewConfig.LookAtLocal - viewConfig.EyeLocal).normalized;
+        Quaternion baseLocalRot = Quaternion.LookRotation(localDir, Vector3.up);
+        Vector3 baseEuler = baseLocalRot.eulerAngles;
+        baseLocalYaw = baseEuler.y;
+        baseLocalPitch = baseEuler.x > 180f ? baseEuler.x - 360f : baseEuler.x;
+        currentEyeLocal = viewConfig.EyeLocal;
+        yawOffset = 0f;
+        pitchOffset = 0f;
+        ResolveMoveBounds();
+        ApplyCameraPose();
+    }
+
+    private void ResolveMoveBounds()
+    {
+        Vector3 eye = viewConfig.EyeLocal;
+        if (viewConfig.HasMoveBounds)
+        {
+            moveBoundsMinXZ = new Vector2(
+                Mathf.Min(viewConfig.MoveBoundsMinXZ.x, eye.x),
+                Mathf.Min(viewConfig.MoveBoundsMinXZ.y, eye.z));
+            moveBoundsMaxXZ = new Vector2(
+                Mathf.Max(viewConfig.MoveBoundsMaxXZ.x, eye.x),
+                Mathf.Max(viewConfig.MoveBoundsMaxXZ.y, eye.z));
+            return;
+        }
+
+        // Fallback when a room builder omits explicit bounds: derive local XZ bounds from room meshes inset by a wall margin.
+        if (roomRoot != null && TryComputeRoomLocalXZBounds(roomRoot.transform, out Vector2 minXZ, out Vector2 maxXZ))
+        {
+            float minX = minXZ.x + DefaultWallMargin;
+            float maxX = maxXZ.x - DefaultWallMargin;
+            float minZ = minXZ.y + DefaultWallMargin;
+            float maxZ = maxXZ.y - DefaultWallMargin;
+            if (minX > maxX) minX = maxX = eye.x;
+            if (minZ > maxZ) minZ = maxZ = eye.z;
+            moveBoundsMinXZ = new Vector2(Mathf.Min(minX, eye.x), Mathf.Min(minZ, eye.z));
+            moveBoundsMaxXZ = new Vector2(Mathf.Max(maxX, eye.x), Mathf.Max(maxZ, eye.z));
+            return;
+        }
+
+        moveBoundsMinXZ = new Vector2(eye.x, eye.z);
+        moveBoundsMaxXZ = new Vector2(eye.x, eye.z);
+    }
+
+    private static bool TryComputeRoomLocalXZBounds(Transform root, out Vector2 minXZ, out Vector2 maxXZ)
+    {
+        float minX = float.PositiveInfinity;
+        float maxX = float.NegativeInfinity;
+        float minZ = float.PositiveInfinity;
+        float maxZ = float.NegativeInfinity;
+        bool found = false;
+
+        foreach (MeshFilter mf in root.GetComponentsInChildren<MeshFilter>(false))
+        {
+            if (mf == null || mf.sharedMesh == null) continue;
+            Bounds b = mf.sharedMesh.bounds;
+            Vector3 c = b.center;
+            Vector3 e = b.extents;
+            for (int sx = -1; sx <= 1; sx += 2)
+            {
+                for (int sy = -1; sy <= 1; sy += 2)
+                {
+                    for (int sz = -1; sz <= 1; sz += 2)
+                    {
+                        Vector3 localCorner = new Vector3(c.x + sx * e.x, c.y + sy * e.y, c.z + sz * e.z);
+                        Vector3 roomLocal = root.InverseTransformPoint(mf.transform.TransformPoint(localCorner));
+                        if (roomLocal.x < minX) minX = roomLocal.x;
+                        if (roomLocal.x > maxX) maxX = roomLocal.x;
+                        if (roomLocal.z < minZ) minZ = roomLocal.z;
+                        if (roomLocal.z > maxZ) maxZ = roomLocal.z;
+                        found = true;
+                    }
+                }
+            }
+        }
+
+        minXZ = found ? new Vector2(minX, minZ) : Vector2.zero;
+        maxXZ = found ? new Vector2(maxX, maxZ) : Vector2.zero;
+        return found;
+    }
+
     private void ApplyCameraPose()
     {
-        if (cameraRef == null || roomRoot == null) return;
+        Camera viewCam = ActiveViewCamera;
+        if (viewCam == null || roomRoot == null) return;
         Transform t = roomRoot.transform;
-        Vector3 worldPos = t.TransformPoint(viewConfig.EyeLocal);
+        Vector3 worldPos = t.TransformPoint(currentEyeLocal);
         Quaternion localRot = Quaternion.Euler(baseLocalPitch + pitchOffset, baseLocalYaw + yawOffset, 0f);
-        cameraRef.transform.SetPositionAndRotation(worldPos, t.rotation * localRot);
+        viewCam.transform.SetPositionAndRotation(worldPos, t.rotation * localRot);
+    }
+
+    private void SyncControlsHudVisibility()
+    {
+        controlsHud?.SetVisible(ShouldShowControlsHud);
+        if (!ShouldShowHotspotBillboards) billboardHud?.SetVisible(false);
     }
 
     private void HandleHotspots()
     {
-        if (cameraRef == null || roomRoot == null) return;
-        if (!Application.isFocused || (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()))
+        if (ActiveViewCamera == null || roomRoot == null || !Application.isFocused
+            || (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()))
         {
             SetHovered(null);
-            pendingClick = false;
             return;
         }
 
@@ -627,40 +1569,43 @@ public sealed class InteriorMode : MonoBehaviour
 
         if (InputUtil.LeftMouseWasPressedThisFrame && hitHotspot != null && hitHotspot.Interactable)
         {
-            pendingClick = true;
+            pressStartedAt = Time.unscaledTimeAsDouble;
             clickDownPos = InputUtil.MousePosition;
             pressedHotspot = hitHotspot;
         }
-        if (pendingClick && ((Vector2)InputUtil.MousePosition - clickDownPos).sqrMagnitude > ClickDragThresholdSqr)
-        {
-            pendingClick = false;
-            pressedHotspot = null;
-        }
-        if (pendingClick && InputUtil.LeftMouseWasReleasedThisFrame)
-        {
-            InteriorHotspot clicked = pressedHotspot;
-            pendingClick = false;
-            pressedHotspot = null;
-            if (clicked != null && clicked == hitHotspot && clicked.Interactable)
-            {
-                OnHotspotClicked(clicked);
-            }
-        }
-    }
+        if (pressedHotspot == null) return;
 
-    private void OnHotspotClicked(InteriorHotspot hotspot)
-    {
-        IpcClient.Instance?.EmitInteriorHotspotClicked(currentKind, hotspot.HotspotId);
-        // Clicking the mayor's chair starts the exit transition immediately while UI closes its windows.
-        if (hotspot.HotspotId == "mayor_chair")
+        // 長押しは対象の上での手ぶれを許容し、離すのを待たずに一度だけ確定する。
+        if (pressedHotspot.HoldDuration > 0f)
         {
-            BeginExitTransition(viewConfig.DefaultExitTransition);
+            if (!InputUtil.LeftMouseIsPressed || hitHotspot != pressedHotspot || !pressedHotspot.Interactable || rotating)
+            {
+                pressedHotspot = null;
+                return;
+            }
+            if (Time.unscaledTimeAsDouble - pressStartedAt < pressedHotspot.HoldDuration) return;
         }
+        else
+        {
+            if (((Vector2)InputUtil.MousePosition - clickDownPos).sqrMagnitude > ClickDragThresholdSqr)
+            {
+                pressedHotspot = null;
+                return;
+            }
+            if (!InputUtil.LeftMouseWasReleasedThisFrame) return;
+        }
+
+        InteriorHotspot clicked = pressedHotspot;
+        pressedHotspot = null;
+        if (clicked == hitHotspot && clicked.Interactable)
+            IpcClient.Instance?.EmitInteriorHotspotClicked(currentKind, clicked.HotspotId);
     }
 
     private InteriorHotspot RaycastHotspot(Vector2 screenPos)
     {
-        Ray ray = cameraRef.ScreenPointToRay(screenPos);
+        Camera viewCam = ActiveViewCamera;
+        if (viewCam == null) return null;
+        Ray ray = viewCam.ScreenPointToRay(screenPos);
         RaycastHit[] hits = Physics.RaycastAll(ray, 25f, ~0, QueryTriggerInteraction.Ignore);
         InteriorHotspot best = null;
         float bestDist = float.PositiveInfinity;
@@ -679,19 +1624,73 @@ public sealed class InteriorMode : MonoBehaviour
 
     private void SetHovered(InteriorHotspot next)
     {
+        if (next == null) pressedHotspot = null;
         if (hoveredHotspot == next) return;
         if (hoveredHotspot != null) hoveredHotspot.SetHovered(false);
         hoveredHotspot = next;
         if (hoveredHotspot != null) hoveredHotspot.SetHovered(true);
     }
 
+    private void RebuildHotspotCuePhases()
+    {
+        hotspotCuePhases.Clear();
+        if (hotspots.Count == 0) return;
+
+        // Space sweep phases evenly only across cue-enabled HotspotIds so disabled props do not consume cycle slots
+        // while separate highlighted targets glide sequentially rather than flashing in lockstep.
+        var groupIndex = new Dictionary<string, int>(StringComparer.Ordinal);
+        int groupCount = 0;
+        for (int i = 0; i < hotspots.Count; i++)
+        {
+            InteriorHotspot spot = hotspots[i];
+            if (spot == null || !spot.ShowIdleCue) continue;
+            string key = !string.IsNullOrEmpty(spot.HotspotId) ? spot.HotspotId : i.ToString();
+            if (!groupIndex.ContainsKey(key))
+                groupIndex[key] = groupCount++;
+        }
+
+        float step = groupCount > 1 ? InteriorHotspot.CueCycleDuration / groupCount : 0f;
+        for (int i = 0; i < hotspots.Count; i++)
+        {
+            InteriorHotspot spot = hotspots[i];
+            if (spot == null || !spot.ShowIdleCue)
+            {
+                hotspotCuePhases.Add(0f);
+                continue;
+            }
+            string key = !string.IsNullOrEmpty(spot.HotspotId) ? spot.HotspotId : i.ToString();
+            hotspotCuePhases.Add(groupIndex[key] * step);
+        }
+    }
+
+    private void RenderHotspotCues(bool allowCue)
+    {
+        if (hotspots.Count == 0) return;
+        Camera viewCam = ActiveViewCamera;
+        if (viewCam == null) return;
+
+        float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+        if (allowCue) hotspotCueElapsed += dt;
+
+        for (int i = 0; i < hotspots.Count; i++)
+        {
+            InteriorHotspot spot = hotspots[i];
+            if (spot == null) continue;
+            float phase = i < hotspotCuePhases.Count ? hotspotCuePhases[i] : 0f;
+            spot.RenderCue(viewCam, hotspotCueElapsed, phase, allowCue, dt);
+        }
+    }
+
     private void BeginExitTransition(string transition)
     {
         if (!active || exiting) return;
         exiting = true;
+        curtainOpening = false;
+        if (curtainCoroutine != null) { StopCoroutine(curtainCoroutine); curtainCoroutine = null; }
         SetHovered(null);
         // Hide the kept intro windows immediately while the exit animation plays.
         keepWindowTypes = null;
+        SyncControlsHudVisibility();
         CameraController.Instance?.RefreshCameraModePresentation();
         if (exitCoroutine != null) StopCoroutine(exitCoroutine);
         exitCoroutine = StartCoroutine(ExitTransitionCoroutine(transition, sessionGeneration));
@@ -699,19 +1698,49 @@ public sealed class InteriorMode : MonoBehaviour
 
     private IEnumerator ExitTransitionCoroutine(string transition, int expectedGeneration)
     {
-        Vector3 targetPos = savedPos;
-        Quaternion targetRot = savedRot;
+        Vector3 targetPos = UsesIsolatedCamera && cameraRef != null ? cameraRef.transform.position : savedPos;
+        Quaternion targetRot = UsesIsolatedCamera && cameraRef != null ? cameraRef.transform.rotation : savedRot;
+        bool takeOffice = transition == "take_office" && viewConfig.ExitSeatLocal.HasValue;
+        if (transition == "take_office") transition = viewConfig.DefaultExitTransition;
 
         if (transition == "pullout_overlook" && !placement.IsIsolated && roomRoot != null && cameraRef != null)
         {
-            ComputeBuildingOverlookView(out targetPos, out targetRot);
-            Vector3 p0 = cameraRef.transform.position;
-            Quaternion r0 = cameraRef.transform.rotation;
-
-            // Single continuous cubic Bezier: glides straight through the window (aligned to the building's exterior facade),
-            // then immediately arcs upward while turning ~180 deg back toward city hall.
-            Vector3 fwd = (placement.RoomRotation * Vector3.forward).normalized;
             Vector3 roomOrigin = placement.RoomPosition;
+            bool distantSavedReturn = viewConfig.ReturnToSavedCameraOnExit
+                && Vector3.Distance(roomOrigin, savedPos) > DirectPulloutMaxDistance;
+            if (!viewConfig.ReturnToSavedCameraOnExit || distantSavedReturn)
+            {
+                ComputeBuildingOverlookView(out targetPos, out targetRot);
+            }
+            if (takeOffice)
+            {
+                Pose seat = viewConfig.ExitSeatLocal.Value.GetTransformedBy(roomRoot.transform);
+                Transform cam = cameraRef.transform;
+                Pose start = new Pose(cam.position, cam.rotation);
+                float time = 0f;
+                while (time < SeatApproachDuration + SeatPauseDuration)
+                {
+                    yield return null;
+                    if (expectedGeneration != sessionGeneration) yield break;
+                    if (SkipPressed())
+                    {
+                        FinishExit(targetPos, targetRot);
+                        yield break;
+                    }
+                    time += Time.unscaledDeltaTime;
+                    Pose pose = SeatApproachPose(start, seat, time / SeatApproachDuration);
+                    cam.SetPositionAndRotation(pose.position, pose.rotation);
+                }
+            }
+
+            // 着席時も窓を通過する時刻と奥行きは標準視点からの引きと揃える。
+            Vector3 p0 = takeOffice ? roomRoot.transform.TransformPoint(viewConfig.EyeLocal) : cameraRef.transform.position;
+            Vector3 seatPos = cameraRef.transform.position;
+            Quaternion r0 = cameraRef.transform.rotation;
+            float roomNear = cameraRef.nearClipPlane;
+
+            Vector3 fwd = (placement.RoomRotation * Vector3.forward).normalized;
+            Vector3 right = placement.RoomRotation * Vector3.right;
             float windowPassLocalZ = viewConfig.WindowCenterLocal.z + 0.45f;
 
             Vector3 c1 = roomRoot.transform.TransformPoint(new Vector3(0f, viewConfig.WindowCenterLocal.y, viewConfig.WindowCenterLocal.z + 5.4f));
@@ -722,7 +1751,19 @@ public sealed class InteriorMode : MonoBehaviour
 
             float uExit = FindWindowExitU(p0, c1, c2, targetPos, roomOrigin, fwd, windowPassLocalZ);
 
-            Quaternion rFwd = Quaternion.LookRotation(fwd, Vector3.up);
+            float windowT = SmoothStep01(uExit);
+            Vector3 windowPos = CubicBezier(p0, c1, c2, targetPos, windowT);
+            // 窓の手前は二乗時間のベジェ曲線で加速する。終端の速度は制御点から終点への
+            // ベクトルの6倍なので、屋外の軌道を通過時刻で微分した値から最後の制御点を求める。
+            Vector3 windowControl = windowPos;
+            if (takeOffice)
+            {
+                Vector3 tangent = Vector3.Lerp(
+                    Vector3.Lerp(c1 - p0, c2 - c1, windowT),
+                    Vector3.Lerp(c2 - c1, targetPos - c2, windowT), windowT);
+                windowControl -= tangent * (3f * uExit * uExit * (1f - uExit));
+            }
+            Quaternion rFwd = Quaternion.LookRotation(takeOffice ? -fwd : fwd, Vector3.up);
             Vector3 startEuler = r0.eulerAngles;
             float yaw0 = startEuler.y;
             float pitch0 = startEuler.x > 180f ? startEuler.x - 360f : startEuler.x;
@@ -735,41 +1776,88 @@ public sealed class InteriorMode : MonoBehaviour
             float turnDeltaYaw = Mathf.DeltaAngle(yawWindow, yawEnd);
 
             bool revealedBuilding = false;
+            bool skippedPullout = false;
+            float duration = distantSavedReturn ? 0.95f : PulloutDuration;
             float elapsed = 0f;
-            while (elapsed < PulloutDuration)
+            while (elapsed < duration)
             {
                 if (expectedGeneration != sessionGeneration) yield break;
-                if (SkipPressed()) break;
+                if (SkipPressed()) { skippedPullout = true; break; }
                 elapsed += Time.unscaledDeltaTime;
-                float u = Mathf.Clamp01(elapsed / PulloutDuration);
+                float u = Mathf.Clamp01(elapsed / duration);
 
                 float posT = SmoothStep01(u);
-                Vector3 pos = CubicBezier(p0, c1, c2, targetPos, posT);
+                float turnS = Mathf.Clamp01((u - uExit) / Mathf.Max(0.05f, 1f - uExit));
+                // 室内では着席時の目線と画角を保ち、窓を抜けてから屋外の軌道に合流する。
+                float outdoorBlend = takeOffice ? SmoothStep01(turnS / 0.2f) : 1f;
+                Vector3 pos = takeOffice && u < uExit
+                    ? SeatPullbackPosition(seatPos, windowControl, windowPos, u / uExit)
+                    : CubicBezier(p0, c1, c2, targetPos, posT);
+
+                if (takeOffice)
+                {
+                    // 室内では椅子の真後ろを通る。屋外の軌道が椅子の延長線を越えたら
+                    // 横移動を滑らかに始め、窓の中央へ寄ってから折り返す動きを防ぐ。
+                    float lateral = Vector3.Dot(pos - seatPos, right);
+                    float follow = u < uExit ? 0f : SmoothStep01(lateral / 0.8f);
+                    pos -= right * (lateral * (1f - follow));
+                    pos.y = Mathf.Lerp(seatPos.y, pos.y, outdoorBlend);
+                    // 背もたれの内側を通る間だけ手前を切り、離れたら椅子全体が見えるようにする。
+                    cameraRef.nearClipPlane = u < uExit
+                        ? Mathf.Min(0.65f, roomNear + Vector3.Dot(seatPos - pos, r0 * Vector3.forward))
+                        : roomNear;
+                }
 
                 if (!revealedBuilding && (u >= uExit || Vector3.Dot(pos - roomOrigin, fwd) >= windowPassLocalZ))
                 {
                     revealedBuilding = true;
                     CleanupRoomAndFilter();
                     // Notify UI at the exact moment the camera leaves the room so city BGM fades in together with world ambience.
-                    IpcClient.Instance?.EmitInteriorState(true, currentKind, placement.BuildingId, "leaving");
+                    IpcClient.Instance?.EmitInteriorState(true, currentKind, placement.BuildingId, "leaving", isMenuMode);
                 }
 
-                // Face straight through the window until clearing the glass at uExit, then turn immediately with cubic ease-out.
+                // 就任時は室内を向いたまま窓を越え、庁舎を見下ろす角度へ移る。
                 float alignT = SmoothStep01(u / Mathf.Max(0.05f, uExit));
-                float turnS = Mathf.Clamp01((u - uExit) / Mathf.Max(0.05f, 1f - uExit));
                 float oneMinusS = 1f - turnS;
                 float turnT = 3f * oneMinusS * oneMinusS * turnS * 0.45f
                     + 3f * oneMinusS * turnS * turnS
                     + turnS * turnS * turnS;
                 float yaw = yaw0 + alignDeltaYaw * alignT + turnDeltaYaw * turnT;
-                float basePitch = Mathf.Lerp(pitch0, 0f, alignT);
+                float basePitch = takeOffice ? Mathf.Lerp(pitch0, 18f, outdoorBlend) : Mathf.Lerp(pitch0, 0f, alignT);
                 float pitch = Mathf.Lerp(basePitch, pitchEnd, turnT);
 
                 cameraRef.transform.SetPositionAndRotation(pos, Quaternion.Euler(pitch, yaw, 0f));
-                cameraRef.fieldOfView = Mathf.Lerp(viewConfig.FieldOfView, savedFov, posT);
+                cameraRef.fieldOfView = Mathf.Lerp(viewConfig.FieldOfView, savedFov, posT * outdoorBlend);
+                if (distantSavedReturn && u > 0.55f)
+                {
+                    SetFadeAlpha(Mathf.Clamp01((u - 0.55f) / 0.45f));
+                }
                 yield return null;
             }
             if (!revealedBuilding) CleanupRoomAndFilter();
+
+            // When returning to a saved camera far from city hall, fade cleanly onto the saved viewpoint after clearing the window.
+            if (distantSavedReturn)
+            {
+                targetPos = savedPos;
+                targetRot = savedRot;
+                cameraRef.fieldOfView = savedFov;
+                cameraRef.nearClipPlane = savedNear;
+                cameraRef.transform.SetPositionAndRotation(targetPos, targetRot);
+                if (!skippedPullout)
+                {
+                    float fadeIn = 0f;
+                    while (fadeIn < FadeInDuration)
+                    {
+                        if (expectedGeneration != sessionGeneration) yield break;
+                        if (SkipPressed()) break;
+                        fadeIn += Time.unscaledDeltaTime;
+                        SetFadeAlpha(1f - Mathf.Clamp01(fadeIn / FadeInDuration));
+                        yield return null;
+                    }
+                }
+                SetFadeAlpha(0f);
+            }
         }
         else if (transition == "fade_to_default" && cameraRef != null)
         {
@@ -785,7 +1873,7 @@ public sealed class InteriorMode : MonoBehaviour
             }
             SetFadeAlpha(skipped ? 0f : 1f);
             CleanupRoomAndFilter();
-            IpcClient.Instance?.EmitInteriorState(true, currentKind, placement.BuildingId, "leaving");
+            IpcClient.Instance?.EmitInteriorState(true, currentKind, placement.BuildingId, "leaving", isMenuMode);
             cameraRef.fieldOfView = savedFov;
             cameraRef.nearClipPlane = savedNear;
             cameraRef.transform.SetPositionAndRotation(targetPos, targetRot);
@@ -813,14 +1901,33 @@ public sealed class InteriorMode : MonoBehaviour
         FinishExit(targetPos, targetRot);
     }
 
+    private static Pose SeatApproachPose(Pose start, Pose seat, float t)
+    {
+        // 移動と着座を同じ時間配分で進め、振り向く間も水平線を保つ。
+        Vector3 from = start.rotation.eulerAngles;
+        Vector3 to = seat.rotation.eulerAngles;
+        float turn = SmoothStep01(t);
+        Vector3 pos = Vector3.Lerp(start.position, seat.position, turn);
+        return new Pose(pos, Quaternion.Euler(
+            Mathf.LerpAngle(from.x, to.x, turn), Mathf.LerpAngle(from.y, to.y, turn), 0f));
+    }
+
+    private static Vector3 SeatPullbackPosition(Vector3 seat, Vector3 control, Vector3 window, float t)
+    {
+        // 着席後は高さだけを先に変えず、窓へ向かう線上からゆっくり後退を始める。
+        Vector3 startControl = Vector3.Lerp(seat, window, 0.15f);
+        return CubicBezier(seat, startControl, control, window, t * t);
+    }
+
     private void FinishExit(Vector3 finalPos, Quaternion finalRot)
     {
         string oldKind = currentKind;
         int? oldBuilding = placement.BuildingId;
+        bool wasMenu = isMenuMode;
         CleanupRoomAndFilter();
         SetFadeAlpha(0f);
 
-        if (cameraRef != null)
+        if (cameraRef != null && savedFov > 1f && savedNear > 0f)
         {
             cameraRef.fieldOfView = savedFov;
             cameraRef.nearClipPlane = savedNear;
@@ -828,10 +1935,18 @@ public sealed class InteriorMode : MonoBehaviour
 
         active = false;
         exiting = false;
+        isMenuMode = false;
+        isLoadingBackdrop = false;
+        isLoadingTransition = false;
+        curtainRevealStarted = false;
+        curtainOpening = false;
         keepWindowTypes = null;
         exitFrame = Time.frameCount;
         exitCoroutine = null;
+        SyncControlsHudVisibility();
+        LoadingOverlay.Refresh();
 
+        IpcClient.Instance?.EmitInteriorState(false, oldKind, oldBuilding, "exited", wasMenu);
         if (CameraController.Instance != null)
         {
             Vector3 safePos = finalPos;
@@ -840,12 +1955,11 @@ public sealed class InteriorMode : MonoBehaviour
             CameraController.Instance.RefreshCameraModePresentation();
         }
         CameraCellChecker.Instance?.ResetViewState();
-        IpcClient.Instance?.EmitInteriorState(false, oldKind, oldBuilding, "exited");
     }
 
     /// <summary>
     /// Close overlook framing in front of the building's window-facing facade, elevated well above roof height
-    /// so flying out the window and rotating ~180 degrees clears buildings across the street and frames city hall closely.
+    /// so the pullout clears buildings across the street and frames city hall closely.
     /// </summary>
     private void ComputeBuildingOverlookView(out Vector3 pos, out Quaternion rot)
     {
@@ -906,6 +2020,13 @@ public sealed class InteriorMode : MonoBehaviour
             || InputUtil.LeftMouseWasPressedThisFrame;
     }
 
+    private static Camera ResolveMainCamera()
+    {
+        if (Camera.main != null) return Camera.main;
+        if (CameraController.Instance != null) return CameraController.Instance.GetComponent<Camera>();
+        return null;
+    }
+
     private static Vector3 ComputeGroundPoint(Vector3 pos, Quaternion rot)
     {
         Vector3 fwd = rot * Vector3.forward;
@@ -917,11 +2038,18 @@ public sealed class InteriorMode : MonoBehaviour
     private void CleanupRoomAndFilter()
     {
         RestoreInteriorRenderer();
+        DestroyIsolatedCamera();
         RestoreOutdoorSun();
         roomReflectionProbe = null;
+        roomAmbient = null;
+        if (closedRoomReflection != null) Destroy(closedRoomReflection);
+        closedRoomReflection = null;
         pendingProbeRefresh = false;
         SetHovered(null);
+        billboardHud?.Clear();
         hotspots.Clear();
+        hotspotCuePhases.Clear();
+        hotspotCueElapsed = 0f;
         if (activeBuilder != null)
         {
             activeBuilder.Dispose();
@@ -933,11 +2061,13 @@ public sealed class InteriorMode : MonoBehaviour
             roomRoot = null;
         }
         ObjectVisibilityFilter.SetInteriorHiddenBuilding(null);
+        LoadingOverlay.Refresh();
     }
 
     private void CancelCoroutines()
     {
         if (enterCoroutine != null) { StopCoroutine(enterCoroutine); enterCoroutine = null; }
+        if (curtainCoroutine != null) { StopCoroutine(curtainCoroutine); curtainCoroutine = null; }
         if (exitCoroutine != null) { StopCoroutine(exitCoroutine); exitCoroutine = null; }
     }
 
@@ -947,24 +2077,34 @@ public sealed class InteriorMode : MonoBehaviour
         UnbindEvents();
         ipc = IpcClient.Instance;
         if (ipc == null) return;
-        // Close on city switches/end or entering an edit mode, but stay open across session:reload (triggered when saving the city flag).
-        ipc.OnSessionReset += ForceCloseImmediate;
-        ipc.OnGameEnd += ForceCloseImmediate;
+        // Keep the room alive during loading (EnterLoadingBackdrop handles game:loading); close on end or edit modes.
+        ipc.OnSessionReset += HandleSessionReset;
+        ipc.OnGameEnd += HandleGameEnd;
         ipc.OnWorldChangeState += HandleWorldChangeState;
     }
 
     private void UnbindEvents()
     {
         if (ipc == null) return;
-        ipc.OnSessionReset -= ForceCloseImmediate;
-        ipc.OnGameEnd -= ForceCloseImmediate;
+        ipc.OnSessionReset -= HandleSessionReset;
+        ipc.OnGameEnd -= HandleGameEnd;
         ipc.OnWorldChangeState -= HandleWorldChangeState;
         ipc = null;
     }
 
+    private void HandleSessionReset()
+    {
+        if (!isMenuMode && !isLoadingBackdrop) ForceCloseImmediate();
+    }
+
+    private void HandleGameEnd()
+    {
+        if (!isMenuMode) ForceCloseImmediate();
+    }
+
     private void HandleWorldChangeState(string state, Dictionary<string, object> _)
     {
-        if (active && state != "STATE_NORMAL")
+        if (active && !isMenuMode && !isLoadingBackdrop && state != "STATE_NORMAL")
             ForceCloseImmediate();
     }
 
@@ -996,9 +2136,12 @@ public sealed class InteriorMode : MonoBehaviour
 
     private void OnGUI()
     {
-        if (!active || exiting || hoveredHotspot == null || string.IsNullOrEmpty(hoveredHotspot.TooltipLabel))
+        if (!active || exiting || isLoadingTransition || hoveredHotspot == null || string.IsNullOrEmpty(hoveredHotspot.TooltipLabel))
             return;
-        if (GameStateManager.Instance != null && !GameStateManager.Instance.IsWorldVisible)
+        if (isLoadingBackdrop || (!isMenuMode && GameStateManager.Instance != null && !GameStateManager.Instance.IsWorldVisible))
+            return;
+        // 常時表示ビルボードが出ている対象にはカーソル追従ツールチップを重複表示しない。
+        if (billboardHud != null && billboardHud.IsVisibleFor(hoveredHotspot) && hoveredHotspot.HoldDuration <= 0f)
             return;
 
         if (tooltipStyle == null)
@@ -1022,5 +2165,17 @@ public sealed class InteriorMode : MonoBehaviour
         float x = Mathf.Clamp(mouse.x + 16f, 8f, Mathf.Max(8f, Screen.width - size.x - 8f));
         float y = Mathf.Clamp(Screen.height - mouse.y - size.y - 14f, 8f, Mathf.Max(8f, Screen.height - size.y - 8f));
         GUI.Box(new Rect(x, y, size.x, size.y), content, tooltipStyle);
+        if (pressedHotspot == hoveredHotspot && pressedHotspot.HoldDuration > 0f)
+        {
+            float progress = Mathf.Clamp01((float)((Time.unscaledTimeAsDouble - pressStartedAt) / pressedHotspot.HoldDuration));
+            Rect track = new Rect(x, y + size.y - 4f, size.x, 4f);
+            Color previous = GUI.color;
+            GUI.color = new Color(0.36f, 0.33f, 0.30f);
+            GUI.DrawTexture(track, Texture2D.whiteTexture);
+            track.width *= progress;
+            GUI.color = new Color(1f, 0.81f, 0.43f);
+            GUI.DrawTexture(track, Texture2D.whiteTexture);
+            GUI.color = previous;
+        }
     }
 }

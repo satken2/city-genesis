@@ -3,7 +3,8 @@ use crate::messages::{MutexGroups, NotificationPayload, WindowContextDto, Window
 use serde_json::Value;
 use std::collections::{HashMap, VecDeque};
 use std::sync::atomic::AtomicBool;
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Condvar, Mutex};
+use std::time::Duration;
 
 /// Window position and size: size in logical pixels, position in physical
 /// pixels (virtual screen coordinates). Physical positions avoid ambiguity
@@ -52,6 +53,8 @@ pub struct AppState {
     pub processes: crate::process::Processes,
     /// Reader thread shutdown flag.
     pub shutdown: Arc<AtomicBool>,
+    /// Generation counter and condvar used to wake the session-polling thread immediately on session changes.
+    pub poll_wakeup: Arc<(Mutex<u64>, Condvar)>,
     /// Last fetched session information.
     pub session_state: Option<serde_json::Value>,
     pub backend_health: crate::backend_health::BackendHealth,
@@ -70,6 +73,16 @@ pub struct AppState {
     pub tutorial_id: Option<String>,
     /// 新しい都市の表示後に開く試験版の案内の内容。development_notice の `params.extra` に渡す。
     pub intro_dialog: Option<Value>,
+    /// True while loading a saved game so Unity prepares the mayor's office curtain-open reveal behind Tips.
+    pub pending_load_reveal: bool,
+    /// True once show_game_controls has revealed the city UI for the current session.
+    pub game_controls_shown: bool,
+    /// True while an async open_window task for `mayor_office_letter` is still in flight.
+    pub pending_mayor_office: bool,
+    /// True while an async open_window task for `development_notice` is still in flight.
+    pub pending_notice_window: bool,
+    /// True while a tutorial waits for startup windows and the mayor's office exit to finish before showing.
+    pub tutorial_pending_show: bool,
     pub hud_guide: crate::hud_guide::Phase,
     /// Whether parameter setup opened in in-game editing mode. false
     /// (default): initial setup for a new free-mode game; show HUD on
@@ -149,6 +162,7 @@ impl SharedState {
             game_time: None,
             processes: crate::process::Processes::new(launch),
             shutdown: Arc::new(AtomicBool::new(false)),
+            poll_wakeup: Arc::new((Mutex::new(0), Condvar::new())),
             session_state: None,
             backend_health: Default::default(),
             last_session_id: None,
@@ -161,6 +175,11 @@ impl SharedState {
             loading_started: false,
             tutorial_id: None,
             intro_dialog: None,
+            pending_load_reveal: false,
+            game_controls_shown: false,
+            pending_mayor_office: false,
+            pending_notice_window: false,
+            tutorial_pending_show: false,
             hud_guide: Default::default(),
             parameter_setup_edit_mode: false,
             notification_queue: VecDeque::new(),
@@ -182,6 +201,58 @@ impl SharedState {
 
     pub fn lock(&self) -> std::sync::MutexGuard<'_, AppState> {
         self.0.lock().expect("shared state lock poisoned")
+    }
+
+    pub fn poll_wakeup(&self) -> Arc<(Mutex<u64>, Condvar)> {
+        self.lock().poll_wakeup.clone()
+    }
+
+    /// Wake the session-polling thread immediately so load completion does not wait out the 5-second sleep.
+    pub fn wake_session_poll(&self) {
+        let wakeup = self.poll_wakeup();
+        let mut generation = wakeup.0.lock().expect("poll wakeup lock poisoned");
+        *generation = generation.wrapping_add(1);
+        wakeup.1.notify_all();
+    }
+}
+
+/// Sleep up to `duration` unless `wake_session_poll` advances the generation past `since_generation`.
+pub fn wait_session_poll(wakeup: &(Mutex<u64>, Condvar), since_generation: u64, duration: Duration) {
+    let guard = wakeup.0.lock().expect("poll wakeup lock poisoned");
+    let _ = wakeup
+        .1
+        .wait_timeout_while(guard, duration, |generation| *generation == since_generation)
+        .expect("poll wakeup lock poisoned");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::time::Instant;
+
+    #[test]
+    fn wake_session_poll_unblocks_wait_immediately() {
+        let wakeup = Arc::new((Mutex::new(0u64), Condvar::new()));
+        let since = *wakeup.0.lock().unwrap();
+        let notifier = wakeup.clone();
+        let handle = std::thread::spawn(move || {
+            std::thread::sleep(Duration::from_millis(20));
+            let mut generation = notifier.0.lock().unwrap();
+            *generation = generation.wrapping_add(1);
+            notifier.1.notify_all();
+        });
+        let started = Instant::now();
+        wait_session_poll(&wakeup, since, Duration::from_secs(5));
+        handle.join().unwrap();
+        assert!(started.elapsed() < Duration::from_secs(1));
+    }
+
+    #[test]
+    fn wake_session_poll_before_wait_returns_without_sleeping() {
+        let wakeup = (Mutex::new(1u64), Condvar::new());
+        let started = Instant::now();
+        wait_session_poll(&wakeup, 0, Duration::from_secs(5));
+        assert!(started.elapsed() < Duration::from_millis(200));
     }
 }
 

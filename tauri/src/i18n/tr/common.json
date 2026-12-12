@@ -20,6 +20,8 @@
     "processing": "İşleniyor...",
     "cancel": "İptal",
     "ok": "Tamam",
+    "yes": "Evet",
+    "no": "Hayır",
     "delete": "Sil",
     "colorPresets": "Renk örnekleri",
     "colorHex": "Renk kodu"
