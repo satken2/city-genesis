@@ -6,7 +6,7 @@
  * UI が持つのは周期の長さ・時間を止めているか・正午に置くかだけで、変わったときと Unity の再起動時に送る。
  * 開始ボタンが押せない間(市庁舎の建設前)も止めて送る。時間を止めても交通の演出は止めない。
  *
- * 周期の長さは、直近3ターンにかけた時間の平均を10秒単位で切り上げたもの(記録が無ければ2分)。かけた時間は
+ * 周期の長さは、直近3ターンにかけた時間の平均を10秒単位で切り上げたもの(記録が無ければ2分、最短30秒)。かけた時間は
  * 前のエポックの完了から次のエポックの開始までの実時間で、時間を止めていても延長しても固定していても同じに数える。
  * 記録は保存せず、下の停止状態と同じく都市を開く・切り替えるたびとモードが変わるたびに捨てる。
  * 残り時間の延長(`extendClock`)は Unity がその日だけ太陽を遅くするもので、UI の周期の長さは変えない。
@@ -29,6 +29,7 @@ import { resolveSfxVolume } from "../../utils/playSound";
 import { loadAppSettings, type AppSettings } from "../../utils/settings";
 
 const FIRST_CYCLE_SECONDS = 120;
+const MIN_CYCLE_SECONDS = 30;
 const CYCLE_HISTORY_TURNS = 3;
 const CYCLE_ROUNDING_SECONDS = 10;
 /** 延長ボタン1回で延ばす秒数。 */
@@ -38,7 +39,7 @@ const CLOCK_EXTENSION_SECONDS = 60;
 export function epochCycleSeconds(turnSeconds: readonly number[]): number {
   if (turnSeconds.length === 0) return FIRST_CYCLE_SECONDS;
   const average = turnSeconds.reduce((sum, seconds) => sum + seconds, 0) / turnSeconds.length;
-  return Math.ceil(average / CYCLE_ROUNDING_SECONDS) * CYCLE_ROUNDING_SECONDS;
+  return Math.max(MIN_CYCLE_SECONDS, Math.ceil(average / CYCLE_ROUNDING_SECONDS) * CYCLE_ROUNDING_SECONDS);
 }
 
 /** プレイモードごとの既定の停止状態。通常モードだけ進めて始める。 */

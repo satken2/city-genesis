@@ -253,7 +253,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
 }
 
 // useEpochClock は受信リスナーの登録完了を待ってから clock:set を送り、都市開始時の 2 連送信(stopped: true→false)を起こさない。
-// 周期は直近3ターンにかけた実時間の平均を10秒単位で切り上げたもの(記録が無ければ2分)。
+// 周期は直近3ターンにかけた実時間の平均を10秒単位で切り上げたもの(記録が無ければ2分、最短30秒)。
 {
   const require = createRequire(import.meta.url);
   const React = require("react");
@@ -458,8 +458,11 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       assert.equal(latest.stopped, false);
       assert.equal(latest.awaitingResidents, false);
 
-      // 7. 周期は直近3ターンにかけた秒数の平均を10秒単位で切り上げる。記録が無ければ2分。
-      assert.deepEqual([[], [45], [50], [0.1], [45, 100], [45, 100, 31]].map((turns) => exports.epochCycleSeconds(turns)), [120, 50, 50, 10, 80, 60]);
+      // 7. 周期は直近3ターンにかけた秒数の平均を10秒単位で切り上げ、最短30秒とする。記録が無ければ2分。
+      assert.deepEqual(
+        [[], [0], [0.1], [20], [30], [31], [45], [50], [45, 100], [45, 100, 31]].map((turns) => exports.epochCycleSeconds(turns)),
+        [120, 30, 30, 30, 30, 40, 50, 50, 80, 60],
+      );
 
       // 8. かけた時間は前のエポックの完了から次のエポックの開始までの実時間。完了時に周期と停止の解除を1回で送る。
       const turn = async (props) => {
@@ -566,7 +569,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
         root.render(wrap({ visible: true, playMode: 1, population: 500, blocked: false, sessionId: "city-b", epochSeq: 6, onDue: () => {} }));
         await flush();
       });
-      assert.deepEqual(sent, [{ cycleSeconds: 20, stopped: true, holdNoon: false }]);
+      assert.deepEqual(sent, [{ cycleSeconds: 30, stopped: true, holdNoon: false }]);
       assert.equal(latest.stopped, true);
 
       // 12. graphic-reconnected 受信時に最新設定を再送する。
@@ -577,7 +580,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
         }
         await flush();
       });
-      assert.deepEqual(sent, [{ cycleSeconds: 20, stopped: true, holdNoon: false }]);
+      assert.deepEqual(sent, [{ cycleSeconds: 30, stopped: true, holdNoon: false }]);
 
       await React.act(async () => {
         root.unmount();
