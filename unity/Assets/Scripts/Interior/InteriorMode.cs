@@ -10,7 +10,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Rendering-only interior view mode for entering buildings (mayor's office intro, future household visits).
-/// Never modifies simulation state or economic time. Manages camera takeover, target-building hiding,
+/// Never modifies simulation state or economic time. Manages camera takeover, host building visibility,
 /// look-around and bounded horizontal movement, top-left controls hint HUD, hotspot interaction,
 /// and exit transitions (camera pullout or dark fade).
 /// </summary>
@@ -35,6 +35,7 @@ public sealed class InteriorMode : MonoBehaviour
     private const float LookSensitivity = 0.14f;
     private const float MoveSpeed = 2.4f;
     private const float DefaultWallMargin = 0.25f;
+    private static readonly Vector3 RoomSize = new Vector3(7.6f, 3.4f, 6.2f);
     private const float ClickDragThresholdSqr = 36f;
     // URP Light Layer 1 dedicated to interior rooms so the outdoor sun never lights or casts shadows inside.
     public const uint InteriorLightLayer = 1u << 1;
@@ -653,6 +654,14 @@ public sealed class InteriorMode : MonoBehaviour
             roomRoot.transform.position = snappedPos;
             placement.RoomPosition = snappedPos;
         }
+
+        // 窓の位置が確定した建物は、室内に重なる面だけを除き、窓下の外構や左右の別棟を残す。
+        bool keepGrounds = viewConfig.HasWindow && placement.HasWindowAnchor;
+        ObjectVisibilityFilter.SetInteriorHiddenBuilding(keepGrounds ? null : placement.BuildingId);
+        Vector3 offset = placement.RoomPosition - placement.BuildingCenter;
+        Vector3 right = roomRoot.transform.right;
+        var opening = new Rect(Vector3.Dot(offset, right) - RoomSize.x * 0.5f, offset.y, RoomSize.x, RoomSize.y);
+        BuildingManager.Instance?.SetInteriorOpening(keepGrounds ? placement.BuildingId : null, right, opening);
     }
 
     private IEnumerator EnterCoroutine(InteriorEnterRequest request, int expectedGeneration)
@@ -764,7 +773,6 @@ public sealed class InteriorMode : MonoBehaviour
             rotating = false;
             SetHovered(null);
 
-            ObjectVisibilityFilter.SetInteriorHiddenBuilding(placement.BuildingId);
             roomRoot.transform.SetPositionAndRotation(placement.RoomPosition, placement.RoomRotation);
 
             if (activeBuilder.TrySeamlessTransition(
@@ -826,8 +834,6 @@ public sealed class InteriorMode : MonoBehaviour
         exiting = false;
         rotating = false;
         SetHovered(null);
-
-        ObjectVisibilityFilter.SetInteriorHiddenBuilding(placement.BuildingId);
 
         roomRoot = new GameObject($"Interior_{request.Kind}");
         roomRoot.transform.SetPositionAndRotation(placement.RoomPosition, placement.RoomRotation);
@@ -978,9 +984,9 @@ public sealed class InteriorMode : MonoBehaviour
 
         // 反射の境界が天井や壁に重なると、屋外の空が混ざる。部屋の回転を含む外接箱の外で混ぜる。
         var probe = roomReflectionProbe;
-        Vector3 right = room.right * 7.6f;
-        Vector3 forward = room.forward * 6.2f;
-        probe.size = new Vector3(Mathf.Abs(right.x) + Mathf.Abs(forward.x), 3.4f,
+        Vector3 right = room.right * RoomSize.x;
+        Vector3 forward = room.forward * RoomSize.z;
+        probe.size = new Vector3(Mathf.Abs(right.x) + Mathf.Abs(forward.x), RoomSize.y,
             Mathf.Abs(right.z) + Mathf.Abs(forward.z)) + Vector3.one * 0.2f;
         probe.blendDistance = 0.05f;
         if (daylight)
@@ -2061,6 +2067,7 @@ public sealed class InteriorMode : MonoBehaviour
             roomRoot = null;
         }
         ObjectVisibilityFilter.SetInteriorHiddenBuilding(null);
+        BuildingManager.Instance?.SetInteriorOpening(null);
         LoadingOverlay.Refresh();
     }
 

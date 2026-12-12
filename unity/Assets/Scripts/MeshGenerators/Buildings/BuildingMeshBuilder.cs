@@ -357,6 +357,39 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         return Constants.MODEL_MODULAR_FLAT;
     }
 
+    // 庁舎と外構が一体のため、窓に正対した平面に投影し、部屋の上下左右の
+    // いずれか同じ側に3頂点が揃う面を残す。奥行きのある外壁や窓枠もまとめて除く。
+    // 生成直後の描画用メッシュの面だけを絞り、材質の並びと建物全体の境界は保つ。
+    internal static void OpenInteriorView(Mesh mesh, Vector3 right, Rect opening)
+    {
+        if (mesh == null) return;
+        Vector3[] vertices = mesh.vertices;
+        var sides = new byte[vertices.Length];
+        for (int i = 0; i < vertices.Length; i++)
+        {
+            float x = Vector3.Dot(vertices[i], right);
+            float y = vertices[i].y;
+            if (x < opening.xMin) sides[i] |= 1;
+            if (x > opening.xMax) sides[i] |= 2;
+            if (y < opening.yMin) sides[i] |= 4;
+            if (y > opening.yMax) sides[i] |= 8;
+        }
+        for (int sub = 0; sub < mesh.subMeshCount; sub++)
+        {
+            int[] indices = mesh.GetTriangles(sub);
+            int count = 0;
+            for (int i = 0; i < indices.Length; i += 3)
+            {
+                int a = indices[i], b = indices[i + 1], c = indices[i + 2];
+                if ((sides[a] & sides[b] & sides[c]) == 0) continue;
+                indices[count++] = a;
+                indices[count++] = b;
+                indices[count++] = c;
+            }
+            if (count != indices.Length) mesh.SetTriangles(indices, 0, count, sub, false);
+        }
+    }
+
     /// <summary>
     /// Resolve the materials to the instances shared by all buildings (<see cref="SharedMaterial"/>) and merge submeshes
     /// with the same material to minimize draw calls. Every building generator ends with this.
