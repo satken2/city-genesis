@@ -13,6 +13,7 @@ export type Condition =
   | { type: "pathVariant"; value: Value }
   | { type: "pathPoints"; count: number; phase?: string }
   | { type: "hudMode"; mode: "bulldozer" }
+  | { type: "homeVisit"; target: string; powered: boolean }
   | { type: "entity"; resource: Resource; where: Match[]; bind?: string; target?: string }
   | { type: "budgetRatio"; category: string; min: number }
   | { type: "connected"; from: string; to: string; terminal: string; where: Match[] };
@@ -46,6 +47,7 @@ export type Facts = {
   pathShape?: { selected_points: number[][]; phase: string; is_curved?: boolean };
   /** Persistent HUD mode (bulldozer). Unset in normal state. */
   hudMode?: "bulldozer";
+  homeVisit?: { householdId: number; powered: boolean };
   /** Pages advanced through Next (`page` condition IDs). Reset to empty when restarting a step. */
   pages?: Record<string, boolean>;
 };

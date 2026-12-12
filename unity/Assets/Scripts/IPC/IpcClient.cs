@@ -1712,7 +1712,8 @@ public class IpcClient : MonoBehaviour
     }
 
     /// <summary>Sends interior:state when entering, exiting, or failing to enter an interior room.</summary>
-    public void EmitInteriorState(bool active, string kind, int? buildingId, string reason, bool isMenu = false)
+    public void EmitInteriorState(bool active, string kind, int? buildingId, string reason, bool isMenu = false,
+        int? householdId = null, bool? powered = null)
     {
         var payload = new Dictionary<string, object>
         {
@@ -1722,6 +1723,12 @@ public class IpcClient : MonoBehaviour
             ["reason"] = reason ?? "",
             ["is_menu"] = isMenu,
         };
+        // 入室が完了した世帯と、実際に描画した照明の状態を対で伝える。
+        if (householdId.HasValue && powered.HasValue)
+        {
+            payload["household_id"] = householdId.Value;
+            payload["powered"] = powered.Value;
+        }
         if (active)
         {
             string persona = SteamService.Instance?.PersonaName;

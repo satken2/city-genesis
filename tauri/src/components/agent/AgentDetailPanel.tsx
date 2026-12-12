@@ -22,6 +22,7 @@ import { invoke } from "@tauri-apps/api/core";
 import type { AgentData, AgentResponse } from "../../types";
 import {
   sendCameraFocus,
+  sendInteriorEnter,
   sendChangeState,
   sendEditConnectorShow,
   sendEditConnectorHide,
@@ -31,6 +32,9 @@ import {
   TYPE_BUILDING,
   TYPE_CITY,
   TYPE_HOUSEHOLD,
+  VARIANT_HOUSEHOLD,
+  BUILDING_HOUSE,
+  BUILDING_APARTMENT,
   TYPE_TRADE,
   TYPE_STANDARD,
   STATUS_SCHEDULED_CONSTRUCTION,
@@ -39,6 +43,7 @@ import {
   STATUS_DEMOLISHING,
 } from "../../constants";
 import { buildApiUrl, fetchApi } from "../../utils/api";
+import { snapshot as tutorialSnapshot } from "../../tutorial/bus";
 import {
   buildingWarningMask,
   evaluateRoadAccessWarning,
@@ -144,6 +149,7 @@ export function AgentDetailPanel({
   const [utilizationTarget, setUtilizationTarget] = useState<number>(100);
   const [statusSaving, setStatusSaving] = useState(false);
   const [enteringRoom, setEnteringRoom] = useState(false);
+  const [homeId, setHomeId] = useState<number | null>(null);
   const mountedRef = useRef(true);
 
   useEffect(() => {
@@ -277,6 +283,7 @@ export function AgentDetailPanel({
     setLoading(true);
     setError(null);
     setSpatialWarnings([]);
+    setHomeId(null);
 
     const url = buildApiUrl(apiBaseUrl, pathTemplate, currentEntityId);
 
@@ -289,6 +296,18 @@ export function AgentDetailPanel({
           setAgentData(response.economic_agent);
           setSpatialWarnings(warnings);
           setLoading(false);
+          // 仮入居でも入居先IDは付く。実体のある住宅だけが /buildings に含まれる。
+          const tenant = response.economic_agent;
+          const id = tenant.building_agent_id;
+          if (tenant.variant === VARIANT_HOUSEHOLD && id != null && id > 0) {
+            const home = await fetchApi<{ bd_type?: number }>(
+              buildApiUrl(apiBaseUrl, `/api/v1/buildings/${id}`),
+              { signal: controller.signal },
+            ).catch(() => null);
+            if (!controller.signal.aborted && (home?.bd_type === BUILDING_HOUSE || home?.bd_type === BUILDING_APARTMENT)) {
+              setHomeId(id);
+            }
+          }
         }
       })
       .catch((err: unknown) => {
@@ -446,6 +465,8 @@ export function AgentDetailPanel({
   // Display conditions for each detail section.
   const showBasicInfo = !isImportOrExport;
   const showHouseholdInfo = agentData.type === TYPE_HOUSEHOLD;
+  const canVisitHome = showHouseholdInfo && homeId != null && homeId === agentData.building_agent_id;
+  const enterRoomTitle = canVisitHome ? t("agent.visitHome") : t("agent.enterMayorOffice");
   const hasBasicInfoTab = showBasicInfo;
   const hasEducationInfoTab = agentData.supply_product_id === PRODUCT_EDUCATION;
 
@@ -519,21 +540,29 @@ export function AgentDetailPanel({
     }
   }
 
-  /**
-   * Confirm returning to the mayor's office, then open the headless interior controller in visit mode
-   * so Unity covers the screen with its shared LoadingOverlay before relocating into the room.
-   */
-  async function handleEnterMayorOffice() {
+  async function handleEnterRoom() {
     if (enteringRoom) return;
+    const householdId = canVisitHome ? agentData?.agent_id : null;
     setEnteringRoom(true);
     try {
       const confirmed = await requestConfirm({
-        titleKey: "agent.enterMayorOffice",
-        message: t("agent.enterMayorOfficeConfirm"),
+        titleKey: householdId ? "agent.visitHome" : "agent.enterMayorOffice",
+        message: householdId ? t("agent.visitHomeConfirm") : t("agent.enterMayorOfficeConfirm"),
         confirmLabel: t("common.yes"),
         cancelLabel: t("common.no"),
       });
       if (!confirmed || !mountedRef.current) return;
+      if (householdId && homeId) {
+        await sendInteriorEnter({
+          windowType: "agent_detail",
+          kind: "household",
+          buildingId: homeId,
+          keepWindowTypes: tutorialSnapshot()?.active ? ["tutorial"] : [],
+          payload: { household_id: householdId, use_loading_overlay: true },
+        });
+        return;
+      }
+      if (!isRelocatableCityHall) return;
       await invoke("open_registered_window", {
         windowType: "mayor_office_letter",
         params: {
@@ -544,7 +573,7 @@ export function AgentDetailPanel({
         },
       });
     } catch (err) {
-      console.error("Failed to enter mayor's office:", err);
+      console.error("Failed to enter room:", err);
     } finally {
       if (mountedRef.current) setEnteringRoom(false);
     }
@@ -663,36 +692,36 @@ export function AgentDetailPanel({
         />
       )}
 
-      {/*
- * City Hall operations: relocate City Hall (opens building construction in relocation mode with no
- * cost or construction work) and enter the mayor's office (confirms first, then transitions via LoadingOverlay).
- */}
-      {isRelocatableCityHall && (
+      {(isRelocatableCityHall || canVisitHome) && (
         <div className="operation-panel">
-          <button
-            className="operation-btn"
-            type="button"
-            title={t("agent.relocateCityHall")}
-            onClick={() => {
-              void invoke("open_registered_window", {
-                windowType: "building_construction",
-                params: {
-                  extra: {
-                    relocateCityHall: true,
-                    titleKey: "building_construction.relocateTitle",
+          {isRelocatableCityHall && (
+            <button
+              className="operation-btn"
+              type="button"
+              title={t("agent.relocateCityHall")}
+              onClick={() => {
+                void invoke("open_registered_window", {
+                  windowType: "building_construction",
+                  params: {
+                    extra: {
+                      relocateCityHall: true,
+                      titleKey: "building_construction.relocateTitle",
+                    },
                   },
-                },
-              });
-            }}
-          >
-            <RelocateIcon />
-          </button>
+                });
+              }}
+            >
+              <RelocateIcon />
+            </button>
+          )}
           <button
             className="operation-btn"
             type="button"
-            title={t("agent.enterMayorOffice")}
+            data-guide={canVisitHome ? "visit-home" : undefined}
+            title={enterRoomTitle}
+            aria-label={enterRoomTitle}
             disabled={enteringRoom}
-            onClick={() => void handleEnterMayorOffice()}
+            onClick={() => void handleEnterRoom()}
           >
             <EnterRoomIcon />
           </button>

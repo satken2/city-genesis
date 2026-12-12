@@ -1208,12 +1208,16 @@
       "legacyStep": 17,
       "phases": [
         {
-          "id": "perform",
+          "id": "visit",
           "textKey": "tutorial.controls.step17.description",
           "ui": {
             "policy": "highlight",
-            "allow": [],
-            "highlight": []
+            "allow": [
+              "visit-home"
+            ],
+            "highlight": [
+              "visit-home"
+            ]
           },
           "world": {
             "mode": "observe",
@@ -1234,6 +1238,23 @@
               "yaw": 0,
               "pitch": 50
             }
+          },
+          "until": {
+            "type": "homeVisit",
+            "target": "support.resident",
+            "powered": false
+          }
+        },
+        {
+          "id": "observed",
+          "textKey": "tutorial.guide.homeDark",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe"
           },
           "until": {
             "type": "ack"
@@ -1675,15 +1696,16 @@
       "legacyStep": 22,
       "phases": [
         {
-          "id": "perform",
+          "id": "visit",
           "textKey": "tutorial.controls.step22.description",
           "ui": {
             "policy": "highlight",
             "allow": [
-              "hud.execute"
+              "hud.execute",
+              "visit-home"
             ],
             "highlight": [
-              "hud.execute"
+              "visit-home"
             ]
           },
           "world": {
@@ -1705,6 +1727,23 @@
               "yaw": 0,
               "pitch": 50
             }
+          },
+          "until": {
+            "type": "homeVisit",
+            "target": "support.resident",
+            "powered": true
+          }
+        },
+        {
+          "id": "observed",
+          "textKey": "tutorial.guide.homeLit",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe"
           },
           "until": {
             "type": "ack"

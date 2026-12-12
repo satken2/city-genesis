@@ -79,7 +79,7 @@
       },
       "step17": {
         "title": "Periksa apakah listrik sudah sampai",
-        "description": "Meskipun ada tempat tinggal, kehidupan tidak dapat berjalan tanpa listrik dan air. Kota ini belum memiliki pembangkit listrik maupun air bersih. Klik apartemen dengan penanda kuning, tempat warga kota tinggal, untuk membuka detailnya. Pilih salah satu penyewa di tab “Info bangunan”, lalu buka tab “Pasar & transaksi”. Di sana Anda dapat memastikan bahwa jumlah listrik yang diperoleh adalah 0."
+        "description": "Klik apartemen di penanda kuning. Di “Info bangunan”, pilih rumah tangga di daftar “Penyewa”, lalu klik “Kunjungi rumah” untuk melihat apakah lampu menyala."
       },
       "step18": {
         "title": "Bangun pembangkit listrik tenaga surya",
@@ -95,11 +95,11 @@
       },
       "step21": {
         "title": "Periksa pasokan listrik",
-        "description": "Setelah terhubung, pastikan listrik benar-benar mengalir. Majukan waktu dengan “Mulai”, klik gardu induk untuk membuka detailnya, lalu di tab “Pasar & transaksi” pastikan jumlah listrik tegangan tinggi yang diterima bukan 0. Butuh beberapa bulan hingga pembangkit mulai beroperasi dan listrik sampai."
+        "description": "Majukan waktu. Listrik dari pembangkit surya mungkin perlu beberapa bulan untuk sampai ke gardu induk melalui saluran transmisi."
       },
       "step22": {
-        "title": "Listrik telah sampai ke rumah tangga",
-        "description": "Dari detail apartemen, buka tab “Pasar & transaksi” milik penyewa seperti saat pertama kali memeriksa, lalu pastikan jumlah listrik yang diperoleh sudah bukan 0. Terkadang waktu perlu dimajukan 1–2 bulan lagi hingga listrik sampai ke rumah tangga. Dihasilkan di pembangkit, dialirkan lewat saluran listrik, lalu didistribusikan oleh gardu induk. Hanya jika ketiganya terhubung, listrik dapat sampai ke rumah tangga."
+        "title": "Periksa kembali lampunya",
+        "description": "Kunjungi lagi keluarga yang sama di penanda kuning. Jika masih gelap, tekan Esc untuk keluar, majukan waktu, lalu kembali."
       },
       "step23": {
         "title": "Cari sumber air",
@@ -325,6 +325,9 @@
     "completed": "Tutorial selesai! Kerja bagus.",
     "stepProgress": "Langkah {{current}} / {{total}}",
     "guide": {
+      "leaveHome": "Keluar dari ruangan",
+      "homeDark": "Kamarnya remang-remang. Hanya ada kabel putus yang menggantung dari langit-langit. Rumah ini belum dialiri listrik.",
+      "homeLit": "Lampu di langit-langit menyala! Listrik dari pembangkit sudah sampai ke rumah ini melalui saluran transmisi dan gardu induk.",
       "openRoad": "Tekan ikon jalan untuk membuka panel pembangunan.",
       "selectRoad": "Pilih jalan 2 lajur di permukaan tanah dari “Jalan kota”. Hanya jenis yang diizinkan yang dapat dipilih.",
       "placeStart": "Klik kiri di dalam lingkaran biru muda untuk meletakkan titik awal jalan.",

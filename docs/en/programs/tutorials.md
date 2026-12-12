@@ -18,6 +18,8 @@ Lessons use declarative combinations of defined conditions and actions. They do 
 
 For steps that judge work on the city, guidance stages derive from current screen and city state. Closing panels or canceling actions midway must leave guidance aligned with actual interaction state. Steps that only ask the player to open and look at screens keep stages once satisfied; closing the inspected panel neither rewinds guidance nor blocks advancing.
 
+For an interior visit, Tauri guides the player to the household’s current home. Once the room is visible, Unity reports the household and the lighting state it rendered. Tauri checks both against the lesson requirements. Requesting or canceling a visit does not count. The explanation stays visible inside the room, and the player can continue after leaving.
+
 Conditions are read-only and separate from city-changing actions. Definitions explicitly specify action timing; progression management prevents repeated creation actions.
 
 ## Restrictions and guidance

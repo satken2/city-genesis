@@ -79,7 +79,7 @@
       },
       "step17": {
         "title": "Verifica che arrivi l'elettricità",
-        "description": "Anche con una casa, senza elettricità e acqua non si può vivere. In questa cittadina non ci sono ancora né centrali elettriche né acquedotto. Clicca sul complesso residenziale con il segnalino giallo, dove vivono gli abitanti della cittadina, per aprirne i dettagli; scegli uno degli inquilini nella scheda “Edificio”, poi apri la scheda “Domanda, offerta e scambi”: vedrai che la quantità di elettricità ottenuta è 0."
+        "description": "Fai clic sul condominio al segnale giallo. In «Edificio», scegli la famiglia in «Inquilini» e premi «Visita l’abitazione» per vedere se c’è luce."
       },
       "step18": {
         "title": "Costruisci una centrale solare",
@@ -95,11 +95,11 @@
       },
       "step21": {
         "title": "Verifica la fornitura di elettricità",
-        "description": "Una volta fatto il collegamento, verifica che l'elettricità scorra davvero. Fai avanzare il tempo con “Avvia”, clicca sulla sottostazione per aprirne i dettagli e controlla nella scheda “Domanda, offerta e scambi” che la quantità ricevuta di elettricità ad alta tensione non sia 0. Possono servire alcuni mesi perché la centrale entri in funzione e l'elettricità arrivi."
+        "description": "Fai avanzare il tempo. Possono volerci alcuni mesi prima che l’elettricità della centrale solare raggiunga la sottostazione attraverso la linea elettrica."
       },
       "step22": {
-        "title": "L'elettricità arriva nelle case",
-        "description": "Dai dettagli del complesso residenziale apri, come la prima volta, la scheda “Domanda, offerta e scambi” di un inquilino e controlla che la quantità di elettricità ottenuta non sia più 0. A volte servono altri 1-2 mesi perché arrivi nelle case. Produrla nella centrale, trasportarla con la linea elettrica, distribuirla con la sottostazione: solo quando questi tre elementi sono collegati l'elettricità arriva nelle case."
+        "title": "Controlla di nuovo le luci",
+        "description": "Torna a trovare la stessa famiglia al segnale giallo. Se la stanza è ancora buia, esci con Esc, fai avanzare il tempo e torna."
       },
       "step23": {
         "title": "Trova una fonte d'acqua",
@@ -325,6 +325,9 @@
     "completed": "Tutorial completato! Ottimo lavoro.",
     "stepProgress": "Passo {{current}} / {{total}}",
     "guide": {
+      "leaveHome": "Esci dalla stanza",
+      "homeDark": "La stanza è buia. Dal soffitto pende solo un filo spezzato. In questa casa non arriva ancora la corrente.",
+      "homeLit": "La luce sul soffitto è accesa! La corrente della centrale arriva in casa attraverso la linea elettrica e la sottostazione.",
       "openRoad": "Premi l'icona della strada per aprire il pannello di costruzione.",
       "selectRoad": "Scegli la strada a 2 corsie in superficie in “Strade urbane”. Puoi selezionare solo i tipi consentiti.",
       "placeStart": "Fai clic sinistro dentro il cerchio azzurro per posizionare l'inizio della strada.",

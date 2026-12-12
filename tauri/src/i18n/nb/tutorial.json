@@ -79,7 +79,7 @@
       },
       "step17": {
         "title": "Sjekk om strømmen kommer frem",
-        "description": "Et hjem er ikke nok – folk trenger også strøm og vann. Denne byen har verken kraftverk eller vannforsyning ennå. Klikk på leilighetsbygget med den gule markøren, der byens folk bor, for å åpne detaljene. Velg en av leietakerne i fanen «Bygning», og åpne fanen «Tilbud, etterspørsel og handel»: der ser du at anskaffet mengde «Strøm» er 0."
+        "description": "Klikk på boligblokken ved den gule markøren. Velg husstanden i listen «Leietakere» under «Bygning» og trykk på «Besøk hjemmet» for å se om lyset er på."
       },
       "step18": {
         "title": "Bygg et solkraftverk",
@@ -95,11 +95,11 @@
       },
       "step21": {
         "title": "Sjekk strømforsyningen",
-        "description": "Når alt er koblet sammen, må du sjekke at strømmen faktisk flyter. Trykk på «Start» for å la tiden gå, klikk på transformatorstasjonen for å åpne detaljene, og kontroller i fanen «Tilbud, etterspørsel og handel» at mottatt mengde «Høyspent strøm» ikke er 0. Det kan ta noen måneder før kraftverket kommer i gang og strømmen kommer frem."
+        "description": "La tiden gå. Det kan ta noen måneder før strømmen fra solkraftverket når transformatorstasjonen via kraftledningen."
       },
       "step22": {
-        "title": "Strømmen har nådd hjemmene",
-        "description": "Åpne fanen «Tilbud, etterspørsel og handel» for en leietaker i detaljene for leilighetsbygget, slik du gjorde først, og sjekk at anskaffet mengde «Strøm» ikke lenger er 0. Det kan ta en måned eller to til før strømmen når husholdningene. Produser den i et kraftverk, frakt den i kraftledninger og fordel den fra en transformatorstasjon – først når alle tre henger sammen, kommer strømmen frem til hjemmene."
+        "title": "Sjekk lyset igjen",
+        "description": "Besøk samme husstand ved den gule markøren på nytt. Er det fortsatt mørkt, gå ut med Esc, la tiden gå og kom tilbake."
       },
       "step23": {
         "title": "Finn en vannkilde",
@@ -325,6 +325,9 @@
     "completed": "Opplæringen er fullført! Godt jobbet.",
     "stepProgress": "Trinn {{current}} / {{total}}",
     "guide": {
+      "leaveHome": "Gå ut av rommet",
+      "homeDark": "Det er mørkt i rommet. Det henger bare en avrevet ledning fra taket. Boligen har ennå ikke strøm.",
+      "homeLit": "Taklampen lyser! Strømmen fra kraftverket har nådd boligen via kraftledningen og transformatorstasjonen.",
       "openRoad": "Trykk på veiikonet for å åpne byggepanelet.",
       "selectRoad": "Velg 2-feltsveien på bakkenivå under «Gater». Bare den tillatte typen kan velges.",
       "placeStart": "Venstreklikk inne i den lyseblå sirkelen for å sette startpunktet for veien.",

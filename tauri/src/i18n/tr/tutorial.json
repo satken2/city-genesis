@@ -79,7 +79,7 @@
       },
       "step17": {
         "title": "Elektriğin gelip gelmediğini kontrol edin",
-        "description": "Konut olsa bile elektrik ve su gelmezse yaşam sürdürülemez. Bu kasabada henüz ne enerji santrali ne de su şebekesi var. Kasaba halkının yaşadığı, sarı işaretli apartmana tıklayarak ayrıntılarını açın; “Bina bilgileri” sekmesinden bir kiracı seçip “Arz, talep ve ticaret” sekmesini açtığınızda edinilen elektrik miktarının 0 olduğunu görebilirsiniz."
+        "description": "Sarı işaretli apartmana tıklayın. “Bina bilgileri” sekmesindeki “Kiracılar” listesinden haneyi seçin. “Evi ziyaret et” düğmesine basıp ışığın yanıp yanmadığına bakın."
       },
       "step18": {
         "title": "Güneş enerjisi santrali inşa edin",
@@ -95,11 +95,11 @@
       },
       "step21": {
         "title": "Elektrik arzını kontrol edin",
-        "description": "Bağladıktan sonra elektriğin gerçekten akıp akmadığını kontrol edin. “Başlat” ile zamanı ilerletin, trafo merkezine tıklayarak ayrıntılarını açın ve “Arz, talep ve ticaret” sekmesinde alınan yüksek gerilimli elektrik miktarının 0 olmadığını doğrulayın. Santralin çalışmaya başlayıp elektriğin ulaşması birkaç ay sürebilir."
+        "description": "Zamanı ilerletin. Güneş santralinden gelen elektriğin hat üzerinden trafo merkezine ulaşması birkaç ay sürebilir."
       },
       "step22": {
-        "title": "Elektrik evlere ulaştı",
-        "description": "Apartmanın ayrıntılarından, ilk kontrol ettiğinizde olduğu gibi bir kiracının “Arz, talep ve ticaret” sekmesini açın ve edinilen elektrik miktarının artık 0 olmadığını doğrulayın. Elektriğin evlere ulaşması için zamanı 1-2 ay daha ilerletmeniz gerekebilir. Santralde üretmek, elektrik hatlarıyla taşımak, trafo merkezinde dağıtmak: elektrik ancak bu üçü birbirine bağlandığında evlere ulaşır."
+        "title": "Işığı tekrar kontrol edin",
+        "description": "Sarı işarette aynı haneyi tekrar ziyaret edin. Oda hâlâ karanlıksa Esc ile çıkın, zamanı ilerletin ve tekrar gelin."
       },
       "step23": {
         "title": "Su kaynağı bulun",
@@ -325,6 +325,9 @@
     "completed": "Eğitim tamamlandı! Emeğinize sağlık.",
     "stepProgress": "Adım {{current}} / {{total}}",
     "guide": {
+      "leaveHome": "Odadan çık",
+      "homeDark": "Oda loş. Tavandan yalnızca kopmuş bir kablo sarkıyor. Bu eve henüz elektrik gelmemiş.",
+      "homeLit": "Tavandaki ışık yanıyor! Santralde üretilen elektrik, iletim hattı ve trafo merkezi üzerinden eve ulaştı.",
       "openRoad": "Yol simgesine basarak inşaat panelini açın.",
       "selectRoad": "“Caddeler” altındaki zemin seviyesindeki 2 şeritli yolu seçin. Yalnızca izin verilen türler seçilebilir.",
       "placeStart": "Açık mavi dairenin içine sol tıklayarak yolun başlangıç noktasını yerleştirin.",

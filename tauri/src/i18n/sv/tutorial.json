@@ -79,7 +79,7 @@
       },
       "step17": {
         "title": "Kontrollera att elen når fram",
-        "description": "Det räcker inte med bostäder – utan el och vatten fungerar inte vardagen. Staden har ännu varken kraftverk eller vattenförsörjning. Klicka på flerbostadshuset med den gula markören, där stadens invånare bor, för att öppna detaljerna. Välj en av hyresgästerna på fliken ”Byggnad” och öppna sedan fliken ”Utbud, efterfrågan och handel”. Där ser du att den erhållna mängden el är 0."
+        "description": "Klicka på flerbostadshuset vid den gula markören. Välj hushållet i listan ”Hyresgäster” under ”Byggnad” och tryck på ”Besök hemmet” för att se om det lyser."
       },
       "step18": {
         "title": "Bygg ett solkraftverk",
@@ -95,11 +95,11 @@
       },
       "step21": {
         "title": "Kontrollera elförsörjningen",
-        "description": "När allt är anslutet, kontrollera att elen verkligen flödar. Tryck på ”Start” för att låta tiden gå, klicka på transformatorstationen för att öppna detaljerna och kontrollera på fliken ”Utbud, efterfrågan och handel” att den mottagna mängden högspänningsel inte är 0. Det kan ta några månader innan kraftverket kommer igång och elen når fram."
+        "description": "Låt tiden gå. Det kan ta några månader innan elen från solkraftverket når transformatorstationen via ledningen."
       },
       "step22": {
-        "title": "Elen har nått hemmen",
-        "description": "Öppna flerbostadshusets detaljer och sedan en hyresgästs flik ”Utbud, efterfrågan och handel”, precis som första gången, och kontrollera att den erhållna mängden el inte längre är 0. Det kan behövas ytterligare en eller två månader innan elen når hushållen. Kraftverket producerar, kraftledningen transporterar och transformatorstationen fördelar – först när alla tre hänger ihop når elen hemmen."
+        "title": "Kontrollera ljuset igen",
+        "description": "Besök samma hushåll igen vid den gula markören. Om det ännu är mörkt, gå ut med Esc, låt tiden gå och kom tillbaka."
       },
       "step23": {
         "title": "Hitta en vattentäkt",
@@ -325,6 +325,9 @@
     "completed": "Handledningen är klar! Bra jobbat.",
     "stepProgress": "Steg {{current}}/{{total}}",
     "guide": {
+      "leaveHome": "Lämna rummet",
+      "homeDark": "Det är dunkelt i rummet. Från taket hänger bara en trasig sladd. Hemmet har ännu ingen el.",
+      "homeLit": "Taklampan lyser! Elen från kraftverket har nått hemmet via ledningen och transformatorstationen.",
       "openRoad": "Tryck på vägikonen för att öppna byggpanelen.",
       "selectRoad": "Välj den tvåfiliga vägen i marknivå under ”Gator”. Bara tillåtna typer går att välja.",
       "placeStart": "Vänsterklicka inuti den ljusblå cirkeln för att placera vägens startpunkt.",

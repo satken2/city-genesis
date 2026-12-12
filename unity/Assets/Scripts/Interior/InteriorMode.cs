@@ -9,7 +9,7 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 /// <summary>
-/// Rendering-only interior view mode for entering buildings (mayor's office intro, future household visits).
+/// Rendering-only interior view mode for entering buildings (mayor's office and household visits).
 /// Never modifies simulation state or economic time. Manages camera takeover, host building visibility,
 /// look-around and bounded horizontal movement, top-left controls hint HUD, hotspot interaction,
 /// and exit transitions (camera pullout or dark fade).
@@ -35,7 +35,7 @@ public sealed class InteriorMode : MonoBehaviour
     private const float LookSensitivity = 0.14f;
     private const float MoveSpeed = 2.4f;
     private const float DefaultWallMargin = 0.25f;
-    private static readonly Vector3 RoomSize = new Vector3(7.6f, 3.4f, 6.2f);
+    private Vector3 RoomSize => viewConfig.RoomSize;
     private const float ClickDragThresholdSqr = 36f;
     // URP Light Layer 1 dedicated to interior rooms so the outdoor sun never lights or casts shadows inside.
     public const uint InteriorLightLayer = 1u << 1;
@@ -571,7 +571,9 @@ public sealed class InteriorMode : MonoBehaviour
     }
 
     /// <summary>Immediately tear down the interior without animations (city switch, reset, shutdown).</summary>
-    public void ForceCloseImmediate()
+    public void ForceCloseImmediate() => CloseImmediate("exited");
+
+    private void CloseImmediate(string reason)
     {
         sessionGeneration++;
         CancelCoroutines();
@@ -580,7 +582,7 @@ public sealed class InteriorMode : MonoBehaviour
         bool wasLoadingTransition = isLoadingTransition;
         bool wasIsolated = isolatedCamera != null;
         string oldKind = currentKind;
-        int? oldBuilding = placement.BuildingId;
+        int? oldBuilding = pendingEnterBuildingId ?? placement.BuildingId;
         string cancelledKind = pendingEnterKind;
         int? cancelledBuilding = pendingEnterBuildingId;
         pendingEnterKind = null;
@@ -610,14 +612,14 @@ public sealed class InteriorMode : MonoBehaviour
         if (wasActive)
         {
             exitFrame = Time.frameCount;
-            IpcClient.Instance?.EmitInteriorState(false, oldKind, oldBuilding, "exited", wasMenu);
+            IpcClient.Instance?.EmitInteriorState(false, oldKind, oldBuilding, reason, wasMenu);
             CameraController.Instance?.RefreshCameraModePresentation();
             CameraCellChecker.Instance?.ResetViewState();
         }
         if (!string.IsNullOrEmpty(cancelledKind) && (!wasActive || wasMenu || oldKind != cancelledKind))
         {
             // Notify the headless UI controller when a player room enter is cancelled before becoming active.
-            IpcClient.Instance?.EmitInteriorState(false, cancelledKind, cancelledBuilding, "exited", false);
+            IpcClient.Instance?.EmitInteriorState(false, cancelledKind, cancelledBuilding, reason, false);
         }
     }
 
@@ -735,16 +737,30 @@ public sealed class InteriorMode : MonoBehaviour
             if (expectedGeneration != sessionGeneration) yield break;
         }
 
+        if (request.Kind == HouseholdRoomBuilder.Kind)
+        {
+            yield return HouseholdRoomBuilder.LoadHousehold(request);
+            if (expectedGeneration != sessionGeneration) yield break;
+            if (request.Household == null)
+            {
+                CloseImmediate("failed");
+                yield break;
+            }
+        }
+
         InteriorPlacementResult resolvedPlacement = default;
         yield return InteriorPlacement.Resolve(
-            request.BuildingId,
-            request.Floor,
-            request.Kind,
+            request,
             menuMode || loadingBackdrop,
             refPos,
             refRot,
             r => resolvedPlacement = r);
         if (expectedGeneration != sessionGeneration) yield break;
+        if (request.Household != null && resolvedPlacement.Building == null)
+        {
+            CloseImmediate("failed");
+            yield break;
+        }
 
         if (!preparedUnderOverlay)
         {
@@ -840,7 +856,16 @@ public sealed class InteriorMode : MonoBehaviour
         hotspots.Clear();
 
         activeBuilder = factory();
-        activeBuilder.Build(roomRoot.transform, request, placement, hotspots, out viewConfig);
+        try
+        {
+            activeBuilder.Build(roomRoot.transform, request, placement, hotspots, out viewConfig);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogException(ex);
+            CloseImmediate("failed");
+            yield break;
+        }
         RebuildHotspotCuePhases();
         hotspotCueElapsed = 0f;
         ApplyRoomPlacementTransform();
@@ -882,14 +907,17 @@ public sealed class InteriorMode : MonoBehaviour
                 {
                     InteriorPlacementResult refreshed = default;
                     yield return InteriorPlacement.Resolve(
-                        request.BuildingId,
-                        request.Floor,
-                        request.Kind,
+                        request,
                         false,
                         refPos,
                         refRot,
                         r => refreshed = r);
                     if (expectedGeneration != sessionGeneration) yield break;
+                    if (request.Household != null && (refreshed.Building == null || refreshed.BuildingId != placement.BuildingId))
+                    {
+                        CloseImmediate("failed");
+                        yield break;
+                    }
                     if (!refreshed.IsIsolated && refreshed.BuildingId == placement.BuildingId)
                     {
                         placement = refreshed;
@@ -900,6 +928,9 @@ public sealed class InteriorMode : MonoBehaviour
                 }
             }
 
+            // 地盤高の再解決後の室内を一度描画してからカバーを外す。
+            yield return null;
+            if (expectedGeneration != sessionGeneration) yield break;
             keepWindowTypes = request.KeepWindowTypes;
             isLoadingTransition = false;
         }
@@ -912,7 +943,8 @@ public sealed class InteriorMode : MonoBehaviour
         enterCoroutine = null;
         if (!loadingBackdrop)
         {
-            IpcClient.Instance?.EmitInteriorState(true, currentKind, placement.BuildingId, "entered", isMenuMode);
+            IpcClient.Instance?.EmitInteriorState(true, currentKind, placement.BuildingId, "entered", isMenuMode,
+                request.Household?.agent_id, (activeBuilder as HouseholdRoomBuilder)?.Powered);
         }
         if ((isMenuMode && !openingLocked) || useLoadingOverlay)
         {
@@ -979,11 +1011,12 @@ public sealed class InteriorMode : MonoBehaviour
     {
         bool daylight = curtainOpen && viewConfig.HasWindow && !placement.IsIsolated;
         Transform room = roomRoot.transform;
-        roomAmbient = BuildInteriorAmbientBlock(room, daylight);
+        roomAmbient = BuildInteriorAmbientBlock(room, daylight, viewConfig.AmbientIntensity ?? 1f);
         ApplyInteriorRenderingToSubtree(roomRoot);
 
         // 反射の境界が天井や壁に重なると、屋外の空が混ざる。部屋の回転を含む外接箱の外で混ぜる。
         var probe = roomReflectionProbe;
+        probe.intensity = viewConfig.AmbientIntensity ?? 1f;
         Vector3 right = room.right * RoomSize.x;
         Vector3 forward = room.forward * RoomSize.z;
         probe.size = new Vector3(Mathf.Abs(right.x) + Mathf.Abs(forward.x), RoomSize.y,
@@ -1114,7 +1147,7 @@ public sealed class InteriorMode : MonoBehaviour
     /// Build a low, warm, directionally oriented L0/L1 Spherical Harmonics probe in linear space
     /// aligned to the room transform so interior corners stay deep while window-facing curves pick up subtle sky fill.
     /// </summary>
-    private static MaterialPropertyBlock BuildInteriorAmbientBlock(Transform room, bool windowed)
+    private static MaterialPropertyBlock BuildInteriorAmbientBlock(Transform room, bool windowed, float intensity)
     {
         Vector3 up = room.up;
         Vector3 fwd = room.forward;
@@ -1144,7 +1177,7 @@ public sealed class InteriorMode : MonoBehaviour
         sh[1, 0] = constTerm.g; sh[1, 3] = dirG.x; sh[1, 1] = dirG.y; sh[1, 2] = dirG.z;
         sh[2, 0] = constTerm.b; sh[2, 3] = dirB.x; sh[2, 1] = dirB.y; sh[2, 2] = dirB.z;
 
-        var coeffs = new SHCoefficients(sh);
+        var coeffs = new SHCoefficients(sh * intensity);
         var block = new MaterialPropertyBlock();
         block.SetVector(ShArId, coeffs.SHAr);
         block.SetVector(ShAgId, coeffs.SHAg);
@@ -1194,11 +1227,11 @@ public sealed class InteriorMode : MonoBehaviour
         isolatedSunData = null;
     }
 
-    private static ReflectionProbe CreateRoomReflectionProbe(Transform parent)
+    private ReflectionProbe CreateRoomReflectionProbe(Transform parent)
     {
         var go = new GameObject("InteriorReflectionProbe");
         go.transform.SetParent(parent, false);
-        go.transform.localPosition = new Vector3(0f, 1.7f, 0f);
+        go.transform.localPosition = new Vector3(0f, RoomSize.y * 0.5f, 0f);
         var probe = go.AddComponent<ReflectionProbe>();
         probe.refreshMode = ReflectionProbeRefreshMode.ViaScripting;
         probe.timeSlicingMode = ReflectionProbeTimeSlicingMode.NoTimeSlicing;
@@ -1800,6 +1833,18 @@ public sealed class InteriorMode : MonoBehaviour
                 Vector3 pos = takeOffice && u < uExit
                     ? SeatPullbackPosition(seatPos, windowControl, windowPos, u / uExit)
                     : CubicBezier(p0, c1, c2, targetPos, posT);
+
+                // 高層住宅の低層階では、屋上へ向かう曲線が窓の手前で天井を突き抜ける。
+                // 窓までは奥行きだけを曲線から取り、窓の中心を抜けてから上昇する。
+                if (currentKind == HouseholdRoomBuilder.Kind)
+                {
+                    float depth = Vector3.Dot(pos - p0, fwd);
+                    Vector3 window = placement.WindowAnchorPos - p0;
+                    float distance = Vector3.Dot(window, fwd);
+                    Vector3 through = p0 + fwd * depth
+                        + (window - fwd * distance) * SmoothStep01(depth / Mathf.Max(.01f, distance));
+                    pos = Vector3.Lerp(through, pos, SmoothStep01(turnS / .35f));
+                }
 
                 if (takeOffice)
                 {

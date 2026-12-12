@@ -35,14 +35,13 @@ public static class InteriorPlacement
     private const string WindowMarkerPrefix = "interior_window_";
 
     public static IEnumerator Resolve(
-        int? buildingId,
-        string floorSpec,
-        string kind,
+        InteriorEnterRequest request,
         bool isolatedOnly,
         Vector3 referencePos,
         Quaternion referenceRot,
         Action<InteriorPlacementResult> onResolved)
     {
+        int? buildingId = request.BuildingId;
         if (isolatedOnly)
         {
             onResolved?.Invoke(MakeIsolated());
@@ -74,6 +73,13 @@ public static class InteriorPlacement
             yield break;
         }
 
+        if (request.Household != null && (data.agent_id != id || data.polygonArray == null || data.polygonArray.Length < 3 ||
+            (data.bd_type != Constants.BUILDING_HOUSE && data.bd_type != Constants.BUILDING_APARTMENT)))
+        {
+            onResolved?.Invoke(default);
+            yield break;
+        }
+
         float[] cp = data.centerPointArray;
         float baseY = ResolveBaseHeight(id, cp[0], cp[1]);
         Quaternion rotation = ResolveFrontRotation(data);
@@ -84,14 +90,17 @@ public static class InteriorPlacement
         bool groundOnly = master != null && (master.slum == true || master.model_type == Constants.MODEL_HUTS);
         int effectiveFloors = groundOnly ? 1 : rawFloors;
 
-        int floorIndex = ResolveFloorIndex(floorSpec, effectiveFloors);
+        int floorIndex = request.Household == null
+            ? ResolveFloorIndex(request.Floor, effectiveFloors)
+            : HouseholdRoomLayout.FloorIndex(request.Household.agent_id, data.bd_type.Value, effectiveFloors);
         float roomY = baseY + floorIndex * floorHeight;
         float topY = baseY + effectiveFloors * floorHeight;
 
         Vector3 center = new Vector3(cp[0], baseY, cp[1]);
         float frontExtent = ComputeFrontExtent(data, rotation);
 
-        if (TryResolveWindowMarker(data, master?.model_type, baseY, floorHeight, kind,
+        // 既成建物のマーカーは最上段を優先する。世帯は指定階の正面に窓を揃える。
+        if (request.Household == null && TryResolveWindowMarker(data, master?.model_type, baseY, floorHeight, request.Kind,
                 out Vector3 windowWorldPos, out Quaternion markerRotation, out float modelTopY))
         {
             onResolved?.Invoke(new InteriorPlacementResult
@@ -115,14 +124,21 @@ public static class InteriorPlacement
         Vector3 fwd = rotation * Vector3.forward;
         float frontShift = Mathf.Max(0f, frontExtent - 3.15f);
         Vector3 roomPos = new Vector3(cp[0], roomY, cp[1]) + fwd * frontShift;
+        if (request.Household != null)
+        {
+            Vector2[] footprint = BuildingMeshUtils.GetFootprint(data);
+            Vector2 front = (footprint[0] + footprint[1]) * 0.5f;
+            // 指定階の正面中央を窓の基準点にし、部屋の奥行きは共通の窓合わせで吸収する。
+            roomPos = new Vector3(cp[0] + front.x, roomY + HouseholdRoomLayout.WindowHeight, cp[1] + front.y);
+        }
         onResolved?.Invoke(new InteriorPlacementResult
         {
             IsIsolated = false,
             BuildingId = id,
             RoomPosition = roomPos,
             RoomRotation = rotation,
-            HasWindowAnchor = false,
-            WindowAnchorPos = default,
+            HasWindowAnchor = request.Household != null,
+            WindowAnchorPos = request.Household != null ? roomPos : default,
             BuildingCenter = center,
             BuildingTopY = topY,
             FrontExtent = frontExtent,

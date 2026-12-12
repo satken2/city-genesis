@@ -79,7 +79,7 @@
       },
       "step17": {
         "title": "Prüfen, ob Strom ankommt",
-        "description": "Eine Wohnung allein reicht zum Leben nicht, wenn weder Strom noch Wasser ankommen. In diesem Ort gibt es noch kein Kraftwerk und keine Wasserversorgung. Klicken Sie auf das Mehrfamilienhaus mit der gelben Markierung, in dem die Menschen des Ortes wohnen, um seine Details zu öffnen. Wählen Sie im Reiter „Gebäudeinfo“ einen der Mieter aus und öffnen Sie dann den Reiter „Angebot, Nachfrage & Handel“: Dort sehen Sie, dass die bezogene Strommenge 0 beträgt."
+        "description": "Klicke auf das Wohnhaus an der gelben Markierung. Wähle unter „Gebäudeinfo“ bei „Mieter“ den Haushalt und dann „Zuhause besuchen“. Schau nach, ob das Licht brennt."
       },
       "step18": {
         "title": "Ein Solarkraftwerk bauen",
@@ -95,11 +95,11 @@
       },
       "step21": {
         "title": "Die Stromversorgung prüfen",
-        "description": "Prüfen Sie nach dem Verbinden, ob wirklich Strom fließt. Lassen Sie die Zeit mit „Start“ voranschreiten, klicken Sie auf das Umspannwerk, um seine Details zu öffnen, und prüfen Sie im Reiter „Angebot, Nachfrage & Handel“, dass die aufgenommene Menge an Hochspannungsstrom nicht 0 ist. Bis das Kraftwerk den Betrieb aufnimmt und der Strom ankommt, können einige Monate vergehen."
+        "description": "Lass die Zeit weiterlaufen. Es kann einige Monate dauern, bis der Strom vom Solarkraftwerk über die Leitung das Umspannwerk erreicht."
       },
       "step22": {
-        "title": "Der Strom erreicht die Haushalte",
-        "description": "Öffnen Sie in den Details des Mehrfamilienhauses wie beim ersten Mal den Reiter „Angebot, Nachfrage & Handel“ eines Mieters und prüfen Sie, dass die bezogene Strommenge nicht mehr 0 ist. Unter Umständen müssen Sie die Zeit noch 1–2 Monate voranschreiten lassen, bis der Strom die Haushalte erreicht. Im Kraftwerk erzeugen, über Stromleitungen transportieren, im Umspannwerk verteilen: Erst wenn diese drei verbunden sind, kommt der Strom in den Haushalten an."
+        "title": "Sieh noch einmal nach dem Licht",
+        "description": "Besuche denselben Haushalt an der gelben Markierung erneut. Ist es noch dunkel, geh mit Esc hinaus, lass die Zeit weiterlaufen und komm wieder."
       },
       "step23": {
         "title": "Eine Wasserquelle suchen",
@@ -325,6 +325,9 @@
     "completed": "Tutorial abgeschlossen! Gut gemacht.",
     "stepProgress": "Schritt {{current}} / {{total}}",
     "guide": {
+      "leaveHome": "Zimmer verlassen",
+      "homeDark": "Das Zimmer ist dunkel. Von der Decke hängt nur ein abgerissenes Kabel. Hier kommt noch kein Strom an.",
+      "homeLit": "Die Deckenlampe leuchtet! Der Strom vom Kraftwerk erreicht das Haus über die Stromleitung und das Umspannwerk.",
       "openRoad": "Klicken Sie auf das Straßensymbol, um das Baupanel zu öffnen.",
       "selectRoad": "Wählen Sie unter „Stadtstraßen“ die ebenerdige zweispurige Straße. Nur die freigegebenen Typen sind auswählbar.",
       "placeStart": "Klicken Sie mit der linken Maustaste in den hellblauen Kreis, um den Anfangspunkt der Straße zu setzen.",

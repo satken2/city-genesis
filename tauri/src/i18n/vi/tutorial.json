@@ -79,7 +79,7 @@
       },
       "step17": {
         "title": "Kiểm tra xem điện đã đến chưa",
-        "description": "Có nhà ở mà không có điện, nước thì cũng không thể sinh sống. Thị trấn này vẫn chưa có nhà máy điện lẫn hệ thống cấp nước. Hãy nhấp vào chung cư có điểm đánh dấu màu vàng nơi người dân đang sống để mở chi tiết, chọn một bên thuê trong thẻ “Thông tin tòa nhà”, rồi mở thẻ “Cung cầu và giao dịch”; bạn sẽ thấy lượng điện nhận được đang là 0."
+        "description": "Nhấp vào chung cư có dấu màu vàng. Trong “Thông tin tòa nhà”, chọn hộ gia đình ở danh sách “Đơn vị thuê”, rồi nhấn “Đến thăm nhà” để xem đèn có sáng không."
       },
       "step18": {
         "title": "Xây nhà máy điện mặt trời",
@@ -95,11 +95,11 @@
       },
       "step21": {
         "title": "Kiểm tra việc cấp điện",
-        "description": "Nối xong rồi, hãy kiểm tra xem điện có thực sự chạy không. Nhấn “Bắt đầu” để cho thời gian trôi, nhấp vào trạm biến áp để mở chi tiết, rồi kiểm tra trong thẻ “Cung cầu và giao dịch” rằng lượng điện cao thế nhận vào khác 0. Có thể mất vài tháng để nhà máy điện bắt đầu hoạt động và điện đến nơi."
+        "description": "Cho thời gian trôi đi. Có thể mất vài tháng để điện từ nhà máy điện mặt trời theo đường dây đến trạm biến áp."
       },
       "step22": {
-        "title": "Điện đã đến từng nhà",
-        "description": "Từ chi tiết chung cư, mở thẻ “Cung cầu và giao dịch” của bên thuê như lần kiểm tra đầu tiên, và xác nhận lượng điện nhận được đã khác 0. Đôi khi cần cho thời gian trôi thêm 1–2 tháng nữa thì điện mới đến các hộ gia đình. Nhà máy điện tạo ra điện, đường dây điện truyền tải, trạm biến áp phân phối. Chỉ khi cả ba được nối với nhau, điện mới đến được từng nhà."
+        "title": "Kiểm tra lại đèn",
+        "description": "Hãy thăm lại hộ gia đình đó tại dấu màu vàng. Nếu phòng vẫn tối, nhấn Esc để ra ngoài, cho thời gian trôi đi rồi quay lại."
       },
       "step23": {
         "title": "Tìm nguồn nước",
@@ -325,6 +325,9 @@
     "completed": "Hoàn thành hướng dẫn! Bạn đã làm rất tốt.",
     "stepProgress": "Bước {{current}} / {{total}}",
     "guide": {
+      "leaveHome": "Ra khỏi phòng",
+      "homeDark": "Căn phòng tối mờ. Trên trần chỉ có một đoạn dây điện đứt thõng xuống. Nhà này vẫn chưa có điện.",
+      "homeLit": "Đèn trần sáng rồi! Điện từ nhà máy đã qua đường dây và trạm biến áp để đến căn nhà này.",
       "openRoad": "Nhấn biểu tượng đường để mở bảng xây dựng.",
       "selectRoad": "Chọn đường 2 làn mặt đất trong mục “Đường phố”. Chỉ có thể chọn những loại được cho phép.",
       "placeStart": "Nhấp chuột trái bên trong vòng tròn màu xanh nhạt để đặt điểm đầu của con đường.",

@@ -559,6 +559,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         return new InteriorViewConfig
         {
             EyeLocal = UnifiedEyeLocal,
+            RoomSize = new Vector3(7.6f, 3.4f, 6.2f),
             LookAtLocal = UnifiedLookAtLocal,
             MaxYawDelta = 180f,
             MinPitch = -60f,

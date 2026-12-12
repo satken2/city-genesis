@@ -697,8 +697,11 @@ pub fn reapply_ui_cloak(app: &AppHandle, state: &SharedState) {
                 .filter(|w| !w.hidden && guard.ui_cloak_keep_types.iter().any(|k| k == &w.window_type))
                 .map(|w| w.label.clone())
                 .collect();
-            if guard.ui_cloak_keep_types.iter().any(|k| k == "tips") {
-                labels.insert("tips".to_string());
+            // 常駐ウィンドウはポップアップの管理表に載らない。
+            for label in ["tips", "tutorial"] {
+                if guard.ui_cloak_keep_types.iter().any(|k| k == label) {
+                    labels.insert(label.to_string());
+                }
             }
             (true, labels)
         }

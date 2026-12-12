@@ -79,7 +79,7 @@
       },
       "step17": {
         "title": "Controleer of er stroom is",
-        "description": "Met alleen een woning kom je er niet: zonder stroom en water valt er niet te leven. Dit dorp heeft nog geen elektriciteitscentrale en geen waterleiding. Klik op het appartementengebouw met de gele markering, waar de dorpelingen wonen, om de gegevens te openen. Kies op het tabblad “Gebouwgegevens” een van de huurders en open dan het tabblad “Vraag, aanbod en handel”: je ziet dat de verkregen hoeveelheid elektriciteit 0 is."
+        "description": "Klik op de flat bij de gele markering. Kies onder ‘Gebouwgegevens’ het huishouden uit de lijst ‘Huurders’ en klik op ‘Woning bezoeken’ om te zien of het licht brandt."
       },
       "step18": {
         "title": "Bouw een zonnepark",
@@ -95,11 +95,11 @@
       },
       "step21": {
         "title": "Controleer de stroomvoorziening",
-        "description": "Controleer na het aansluiten of er echt stroom loopt. Laat de tijd lopen met “Starten”, klik op het onderstation om de gegevens te openen en kijk op het tabblad “Vraag, aanbod en handel” of de ontvangen hoeveelheid hoogspanningsstroom niet 0 is. Het kan een paar maanden duren voordat de centrale draait en de stroom aankomt."
+        "description": "Laat de tijd doorlopen. Het kan enkele maanden duren voordat de stroom van de zonnecentrale via de leiding het onderstation bereikt."
       },
       "step22": {
-        "title": "De huizen hebben stroom",
-        "description": "Open net als de eerste keer via de gegevens van het appartementengebouw het tabblad “Vraag, aanbod en handel” van een huurder en controleer of de verkregen hoeveelheid elektriciteit niet meer 0 is. Soms moet je nog een à twee maanden verder voordat de stroom bij de huishoudens aankomt. Opwekken in een centrale, transporteren via hoogspanningsleidingen en verdelen vanuit een onderstation: pas als die drie verbonden zijn, komt de stroom bij de mensen thuis."
+        "title": "Kijk opnieuw of het licht brandt",
+        "description": "Bezoek hetzelfde huishouden opnieuw bij de gele markering. Is het nog donker, ga dan met Esc naar buiten, laat de tijd doorlopen en kom terug."
       },
       "step23": {
         "title": "Zoek een waterbron",
@@ -325,6 +325,9 @@
     "completed": "Tutorial voltooid! Goed gedaan.",
     "stepProgress": "Stap {{current}} / {{total}}",
     "guide": {
+      "leaveHome": "Kamer verlaten",
+      "homeDark": "Het is schemerig in de kamer. Aan het plafond hangt alleen een afgebroken draad. Dit huis heeft nog geen stroom.",
+      "homeLit": "De plafondlamp brandt! De stroom van de centrale bereikt het huis via de leiding en het onderstation.",
       "openRoad": "Klik op het wegpictogram om het bouwpaneel te openen.",
       "selectRoad": "Kies bij “Straten” de gelijkvloerse tweestrooksweg. Alleen de toegestane types zijn te kiezen.",
       "placeStart": "Klik met links in de lichtblauwe cirkel om het beginpunt van de weg te plaatsen.",

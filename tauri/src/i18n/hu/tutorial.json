@@ -79,7 +79,7 @@
       },
       "step17": {
         "title": "Van-e áram?",
-        "description": "Lakás önmagában még nem elég az élethez: áram és víz is kell. Ebben a településben még nincs sem erőmű, sem vízellátás. Kattints a sárga jelölővel ellátott társasházra, ahol a település lakói élnek, és nyisd meg az adatlapját. Az „Épület adatai” lapon válassz ki egy bérlőt, majd nyisd meg a „Kereslet, kínálat, kereskedelem” lapot: láthatod, hogy az áram „Megszerzett” értéke 0."
+        "description": "Kattints a sárga jelzésnél lévő házra. Az „Épület adatai” lapon válassz háztartást a „Bérlők” listából, majd a „Otthon meglátogatása” gombbal nézd meg, ég-e a lámpa."
       },
       "step18": {
         "title": "Napelemes erőmű építése",
@@ -95,11 +95,11 @@
       },
       "step21": {
         "title": "Az áramellátás ellenőrzése",
-        "description": "Bekötés után győződj meg róla, hogy tényleg folyik az áram. Az „Indítás” gombbal léptesd az időt, kattints az alállomásra az adatlapja megnyitásához, és a „Kereslet, kínálat, kereskedelem” lapon ellenőrizd, hogy a nagyfeszültségű áram fogadott mennyisége nem 0. Néhány hónapba is beletelhet, mire az erőmű beindul, és megérkezik az áram."
+        "description": "Indítsd el az időt. Több hónapba is telhet, mire az áram a naperőműből a vezetéken át eljut az alállomásra."
       },
       "step22": {
-        "title": "Az áram eljutott az otthonokba",
-        "description": "Nyisd meg a társasház adatlapján – ugyanúgy, mint először – egy bérlő „Kereslet, kínálat, kereskedelem” lapját, és ellenőrizd, hogy az áram „Megszerzett” értéke már nem 0. Előfordulhat, hogy még egy-két hónapot léptetni kell, mire a háztartásokig is eljut. Az erőmű megtermeli, a távvezeték elszállítja, az alállomás elosztja: az áram csak akkor jut el az otthonokba, ha mindhárom össze van kötve."
+        "title": "Nézd meg újra a világítást",
+        "description": "Látogasd meg újra ugyanazt a családot a sárga jelzésnél. Ha még sötét van, az Esc billentyűvel lépj ki, léptesd az időt, majd térj vissza."
       },
       "step23": {
         "title": "Vízforrás keresése",
@@ -325,6 +325,9 @@
     "completed": "Oktatóanyag teljesítve! Szép munka.",
     "stepProgress": "{{current}}/{{total}}. lépés",
     "guide": {
+      "leaveHome": "Kilépés a szobából",
+      "homeDark": "A szobában félhomály van. Csak egy szakadt vezeték lóg a mennyezetről. Ide még nem jutott el az áram.",
+      "homeLit": "Világít a mennyezeti lámpa! Az erőműből a vezetéken és az alállomáson át eljutott az áram a lakásba.",
       "openRoad": "Az út ikonra kattintva nyisd meg az építési panelt.",
       "selectRoad": "Válaszd az „Utcák” közül a talajszinti kétsávos utat. Csak az engedélyezett típus választható.",
       "placeStart": "Kattints bal gombbal a világoskék körön belülre, hogy letedd az út kezdőpontját.",

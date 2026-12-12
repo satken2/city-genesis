@@ -79,7 +79,7 @@
       },
       "step17": {
         "title": "Verifică dacă ajunge curentul",
-        "description": "Locuința singură nu ajunge: fără curent și apă nu se poate trăi. Orașul nu are încă nici centrală electrică, nici alimentare cu apă. Fă clic pe blocul de locuințe cu marcaj galben, unde locuiesc oamenii orașului, ca să-i deschizi detaliile. Alege unul dintre chiriași în fila „Clădire”, apoi deschide fila „Cerere, ofertă și tranzacții”: vei vedea că la energie electrică cantitatea obținută este 0."
+        "description": "Apasă pe blocul de la marcajul galben. În „Clădire”, selectează familia din lista „Chiriași”, apoi apasă „Vizitează locuința” pentru a vedea dacă e lumină."
       },
       "step18": {
         "title": "Construiește o centrală solară",
@@ -95,11 +95,11 @@
       },
       "step21": {
         "title": "Verifică alimentarea cu energie",
-        "description": "După ce le-ai legat, verifică dacă trece într-adevăr curentul. Dă timpul înainte cu „Start”, fă clic pe stația de transformare ca să-i deschizi detaliile și verifică în fila „Cerere, ofertă și tranzacții” că la „Electricitate de înaltă tensiune” cantitatea primită nu este 0. Pot trece câteva luni până când centrala pornește și curentul ajunge."
+        "description": "Lasă timpul să treacă. Pot trece câteva luni până când curentul de la centrala solară ajunge prin linia electrică la stația de transformare."
       },
       "step22": {
-        "title": "Curentul a ajuns în locuințe",
-        "description": "Din detaliile blocului de locuințe, deschide ca la început fila „Cerere, ofertă și tranzacții” a unui chiriaș și verifică dacă la „Electricitate” cantitatea obținută nu mai este 0. Uneori trebuie să mai avansezi 1–2 luni până ajunge curentul în locuințe. Centrala îl produce, linia electrică îl transportă, stația de transformare îl distribuie: abia când toate trei sunt legate, curentul ajunge în case."
+        "title": "Verifică din nou lumina",
+        "description": "Vizitează din nou aceeași familie la marcajul galben. Dacă e încă întuneric, ieși cu Esc, avansează timpul și revino."
       },
       "step23": {
         "title": "Caută o sursă de apă",
@@ -325,6 +325,9 @@
     "completed": "Tutorial finalizat! Bravo!",
     "stepProgress": "Pasul {{current}} / {{total}}",
     "guide": {
+      "leaveHome": "Ieși din cameră",
+      "homeDark": "În cameră e întuneric. Din tavan atârnă doar un fir rupt. Curentul încă nu a ajuns aici.",
+      "homeLit": "Lampa din tavan e aprinsă! Curentul de la centrală a ajuns în casă prin linia electrică și stația de transformare.",
       "openRoad": "Apasă pe pictograma de drum ca să deschizi panoul de construcție.",
       "selectRoad": "Alege drumul de suprafață cu 2 benzi din „Străzi”. Poți selecta doar tipurile permise.",
       "placeStart": "Fă clic stânga în interiorul cercului bleu ca să pui începutul drumului.",

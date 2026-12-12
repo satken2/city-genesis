@@ -79,7 +79,7 @@
       },
       "step17": {
         "title": "Sprawdź, czy dociera prąd",
-        "description": "Same mieszkania nie wystarczą – bez prądu i wody nie da się żyć. W tym miasteczku nie ma jeszcze ani elektrowni, ani wodociągu. Kliknij budynek wielorodzinny z żółtym znacznikiem, w którym żyją mieszkańcy miasteczka, aby otworzyć jego szczegóły. Na karcie „Informacje o budynku” wybierz jednego z najemców, a następnie otwórz kartę „Podaż, popyt i handel” – zobaczysz, że ilość pozyskanej energii elektrycznej wynosi 0."
+        "description": "Kliknij blok przy żółtym znaczniku. Na karcie „Informacje o budynku” wybierz gospodarstwo z listy „Najemcy” i kliknij „Odwiedź dom”. Sprawdź, czy świeci się światło."
       },
       "step18": {
         "title": "Zbuduj elektrownię słoneczną",
@@ -95,11 +95,11 @@
       },
       "step21": {
         "title": "Sprawdź dostawy prądu",
-        "description": "Po podłączeniu sprawdź, czy prąd naprawdę płynie. Przesuń czas przyciskiem „Start”, kliknij podstację, aby otworzyć jej szczegóły, i na karcie „Podaż, popyt i handel” sprawdź, czy ilość odebranej energii elektrycznej wysokiego napięcia jest większa od 0. Uruchomienie elektrowni i dotarcie prądu może potrwać kilka miesięcy."
+        "description": "Uruchom upływ czasu. Zanim prąd z elektrowni słonecznej dotrze linią do stacji transformatorowej, może minąć kilka miesięcy."
       },
       "step22": {
-        "title": "Prąd dotarł do domów",
-        "description": "W szczegółach budynku wielorodzinnego otwórz kartę „Podaż, popyt i handel” najemcy, tak jak za pierwszym razem, i sprawdź, czy ilość pozyskanej energii elektrycznej nie wynosi już 0. Aby prąd dotarł do domów, może być konieczne przesunięcie czasu o kolejne 1–2 miesiące. Wytworzyć w elektrowni, przesłać linią energetyczną, rozprowadzić z podstacji – dopiero gdy te trzy ogniwa są połączone, prąd dociera do domów."
+        "title": "Sprawdź ponownie, czy jest światło",
+        "description": "Odwiedź ponownie tę samą rodzinę przy żółtym znaczniku. Jeśli nadal jest ciemno, wyjdź klawiszem Esc, przesuń czas i wróć."
       },
       "step23": {
         "title": "Znajdź źródło wody",
@@ -325,6 +325,9 @@
     "completed": "Samouczek ukończony! Dobra robota.",
     "stepProgress": "Krok {{current}} / {{total}}",
     "guide": {
+      "leaveHome": "Wyjdź z pokoju",
+      "homeDark": "W pokoju jest ciemno. Z sufitu zwisa tylko urwany przewód. Tu jeszcze nie ma prądu.",
+      "homeLit": "Lampa na suficie świeci! Prąd z elektrowni dotarł do domu przez linię i stację transformatorową.",
       "openRoad": "Kliknij ikonę dróg, aby otworzyć panel budowy.",
       "selectRoad": "W kategorii „Ulice” wybierz naziemną drogę dwupasową. Można wybrać tylko dozwolony rodzaj.",
       "placeStart": "Kliknij lewym przyciskiem myszy wewnątrz jasnoniebieskiego okręgu, aby umieścić początek drogi.",

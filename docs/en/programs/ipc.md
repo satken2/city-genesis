@@ -27,6 +27,8 @@ Source comments are authoritative for individual event semantics and payloads; t
 - Match asynchronous results to the request generation so old validation or loading results cannot affect a newer edit or city.
 - Answer requests that expect responses even on failure or cancellation. Resend current state after reconnection.
 
+For a home visit, the UI sends the IDs of the household and its building. Unity fetches the household on entry and verifies that it still lives in that building before drawing the room. The same home retains its wallpaper and furniture layout. Lighting and household items reflect the latest quantities received by product. The room requires no write to the city data.
+
 ## Editing state and confirmation
 
 Unity has one editing state at a time, combining target-specific [input modes](unity-input.md) and [visual modes](unity-visual-modes.md). The UI specifies the editing purpose and initial conditions; Unity configures input, display, and editing state.

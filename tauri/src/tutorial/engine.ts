@@ -69,6 +69,8 @@ export async function evaluate(condition: Condition, env: Environment): Promise<
     case "pathPoints": return (env.facts.pathShape?.selected_points.length ?? 0) >= condition.count
       && (!condition.phase || env.facts.pathShape?.phase === condition.phase);
     case "hudMode": return env.facts.hudMode === condition.mode;
+    case "homeVisit": return env.facts.homeVisit?.powered === condition.powered
+      && env.facts.homeVisit.householdId === env.bindings[condition.target]?.id;
     case "entity": {
       const target = condition.target ? env.bindings[condition.target] : undefined;
       if (condition.target && !target) return false;

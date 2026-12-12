@@ -706,6 +706,16 @@
         {
           "type": "object",
           "properties": {
+            "type": { "const": "homeVisit" },
+            "target": { "type": "string", "minLength": 1 },
+            "powered": { "type": "boolean" }
+          },
+          "required": ["type", "target", "powered"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
             "type": {
               "const": "hudMode"
             },

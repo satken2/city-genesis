@@ -124,6 +124,9 @@ export type InteriorStateEvent = {
   kind: string;
   building_id: number | null;
   reason: "entered" | "leaving" | "exited" | "failed" | string;
+  /** 世帯への入室完了時だけ、実際に描画した世帯と照明の状態が入る。 */
+  household_id?: number;
+  powered?: boolean;
   is_menu?: boolean;
   steam_persona_name?: string | null;
 };
@@ -137,10 +140,11 @@ export const IPC_EVENT_INTERIOR_HOTSPOT_CLICKED = "interior:hotspot_clicked";
 /**
  * Enter a rendering-only interior room in Unity (`interior:enter`).
  * `buildingId=null` uses the isolated off-map stage (e.g. windowless mayor's office before city hall placement);
- * a non-null ID hides that building and places the room on the chosen floor with real scenery outside.
+ * 建物IDがある場合は指定階の窓から実際の街並みを見せる。
  * Optional payload flags: `use_loading_overlay` covers the viewport with the shared LoadingOverlay while moving
  * from an arbitrary gameplay camera and waiting for cells around the target building to stream in; `allow_escape_exit`
  * allows Esc to leave even when the room has a hold-to-exit seat hotspot.
+ * household は入居先の buildingId と payload.household_id を対で送る。階は Unity が実際の建物から決める。
  */
 export async function sendInteriorEnter(params: {
   windowType: string;

@@ -79,7 +79,7 @@
       },
       "step17": {
         "title": "Tjek, om der er el",
-        "description": "En bolig er ikke nok til et liv – folk har også brug for el og vand. Byen har endnu hverken kraftværk eller vandforsyning. Klik på etageboligblokken med den gule markør, hvor byens folk bor, for at åbne dens detaljer. Vælg en af lejerne under fanen »Bygning«, og åbn så fanen »Udbud, efterspørgsel og handel«: Her kan du se, at den opnåede mængde el er 0."
+        "description": "Klik på boligblokken ved den gule markør. Vælg husstanden på listen »Lejere« under »Bygning«, og tryk på »Besøg hjemmet« for at se, om lyset er tændt."
       },
       "step18": {
         "title": "Byg en solcellepark",
@@ -95,11 +95,11 @@
       },
       "step21": {
         "title": "Bekræft elforsyningen",
-        "description": "Når forbindelsen er lavet, så tjek, at strømmen faktisk løber. Tryk på »Start« for at lade tiden gå, klik på transformerstationen for at åbne dens detaljer, og tjek under fanen »Udbud, efterspørgsel og handel«, at den modtagne mængde »Højspændingsstrøm« ikke er 0. Det kan tage et par måneder, før kraftværket kommer i gang, og strømmen når frem."
+        "description": "Lad tiden gå. Der kan gå et par måneder, før strømmen fra solcelleanlægget når frem til transformerstationen via ledningen."
       },
       "step22": {
-        "title": "Strømmen er nået ud til boligerne",
-        "description": "Åbn ligesom før en lejers fane »Udbud, efterspørgsel og handel« fra etageboligblokkens detaljer, og tjek, at den opnåede mængde el ikke længere er 0. Det kan tage endnu en måned eller to, før strømmen når ud til husstandene. Producér den på et kraftværk, før den gennem elledninger, og fordel den fra en transformerstation – først når alle tre er forbundet, når strømmen ud til boligerne."
+        "title": "Tjek lyset igen",
+        "description": "Besøg den samme husstand ved den gule markør igen. Er der stadig mørkt, så gå ud med Esc, lad tiden gå, og kom tilbage."
       },
       "step23": {
         "title": "Find en vandkilde",
@@ -325,6 +325,9 @@
     "completed": "Tutorial gennemført! Godt klaret.",
     "stepProgress": "Trin {{current}} / {{total}}",
     "guide": {
+      "leaveHome": "Forlad rummet",
+      "homeDark": "Der er dunkelt i stuen. Kun en knækket ledning hænger fra loftet. Der er endnu ingen strøm i hjemmet.",
+      "homeLit": "Loftslampen lyser! Strømmen fra kraftværket er nået frem via ledningen og transformerstationen.",
       "openRoad": "Tryk på vejikonet for at åbne byggepanelet.",
       "selectRoad": "Vælg den 2-sporede vej i terrænniveau under »Gade«. Kun de tilladte typer kan vælges.",
       "placeStart": "Venstreklik inde i den lyseblå cirkel for at placere vejens startpunkt.",

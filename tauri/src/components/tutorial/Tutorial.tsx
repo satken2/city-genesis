@@ -383,32 +383,37 @@ export function Tutorial() {
               {step ? t(step.titleKey) : ""}
             </div>
             <div className="tutorial-step-description" key={guide.failed ? "failed" : guide.textKey || step?.descriptionKey}>
-              {guide.failed ? t("tutorial.guide.failed") : guide.textKey ? t(guide.textKey, { context: periodUnit }) : step ? t(step.descriptionKey, { context: periodUnit }) : ""}
+              {guide.visit ? t(guide.visit.powered ? "tutorial.guide.homeLit" : "tutorial.guide.homeDark")
+                : guide.failed ? t("tutorial.guide.failed") : guide.textKey ? t(guide.textKey, { context: periodUnit }) : step ? t(step.descriptionKey, { context: periodUnit }) : ""}
             </div>
-            <div className="tutorial-actions">
-              {guide.failed && <button className="tutorial-complete-button" type="button" onClick={guide.retry}>{t("tutorial.guide.retry")}</button>}
-              {checkState === "failed" && (
-                <span className="tutorial-status tutorial-status--error">
-                  {t("tutorial.failed")}
-                </span>
-              )}
-              {checkState === "success" && (
-                <span className="tutorial-status tutorial-status--success">
-                  {t("tutorial.completed")}
-                </span>
-              )}
-              <button
-                className="tutorial-complete-button"
-                onClick={() => void handleComplete()}
-                disabled={checkState === "checking" || !guide.ready}
-                type="button"
-              >
-                {checkState === "checking"
-                  ? t("tutorial.checking")
-                  : t("tutorial.nextButton")}
-              </button>
-            </div>
-            {import.meta.env.DEV && guide.managed && <details className="tutorial-guide-debug"><summary>Guide</summary>{guide.debug}</details>}
+            {guide.visit ? (
+              <div className="tutorial-actions"><kbd>Esc</kbd> {t("tutorial.guide.leaveHome")}</div>
+            ) : (
+              <div className="tutorial-actions">
+                {guide.failed && <button className="tutorial-complete-button" type="button" onClick={guide.retry}>{t("tutorial.guide.retry")}</button>}
+                {checkState === "failed" && (
+                  <span className="tutorial-status tutorial-status--error">
+                    {t("tutorial.failed")}
+                  </span>
+                )}
+                {checkState === "success" && (
+                  <span className="tutorial-status tutorial-status--success">
+                    {t("tutorial.completed")}
+                  </span>
+                )}
+                <button
+                  className="tutorial-complete-button"
+                  onClick={() => void handleComplete()}
+                  disabled={checkState === "checking" || !guide.ready}
+                  type="button"
+                >
+                  {checkState === "checking"
+                    ? t("tutorial.checking")
+                    : t("tutorial.nextButton")}
+                </button>
+              </div>
+            )}
+            {import.meta.env.DEV && guide.managed && !guide.visit && <details className="tutorial-guide-debug"><summary>Guide</summary>{guide.debug}</details>}
           </div>
         </div>
         {renderProgress()}

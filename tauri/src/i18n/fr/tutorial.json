@@ -79,7 +79,7 @@
       },
       "step17": {
         "title": "Vérifions l’électricité",
-        "description": "Un logement ne suffit pas pour vivre : il faut aussi de l’électricité et de l’eau. Cette ville n’a encore ni centrale électrique ni eau courante. Cliquez sur le logement collectif au repère jaune, où vivent les habitants, pour ouvrir son détail, choisissez l’un des occupants dans l’onglet « Bâtiment », puis ouvrez son onglet « Offre, demande et échanges » : vous verrez que la quantité obtenue d’électricité est de 0."
+        "description": "Cliquez sur l’immeuble au repère jaune. Dans « Bâtiment », sélectionnez le ménage sous « Occupants », puis « Visiter le logement » pour voir si la lumière est allumée."
       },
       "step18": {
         "title": "Construisons une centrale solaire",
@@ -95,11 +95,11 @@
       },
       "step21": {
         "title": "Vérifions l’alimentation électrique",
-        "description": "Une fois raccordées, vérifiez que l’électricité circule vraiment. Appuyez sur « Démarrer » pour faire avancer le temps, cliquez sur la sous-station pour ouvrir son détail et, dans l’onglet « Offre, demande et échanges », vérifiez que la quantité reçue d’électricité haute tension n’est pas nulle. Il peut falloir quelques mois pour que la centrale démarre et que l’électricité arrive."
+        "description": "Faites avancer le temps. Il peut s’écouler quelques mois avant que l’électricité de la centrale solaire arrive au poste par la ligne électrique."
       },
       "step22": {
-        "title": "L’électricité arrive dans les foyers",
-        "description": "Depuis le détail du logement collectif, ouvrez comme au début l’onglet « Offre, demande et échanges » d’un occupant et vérifiez que la quantité obtenue d’électricité n’est plus nulle. Il peut falloir encore un ou deux mois pour qu’elle atteigne les foyers. Produire à la centrale, transporter par la ligne, distribuer depuis la sous-station : ce n’est que lorsque les trois sont reliés que l’électricité arrive dans les foyers."
+        "title": "Vérifiez à nouveau l’éclairage",
+        "description": "Retournez chez le même ménage au repère jaune. Si la pièce est encore sombre, appuyez sur Échap pour sortir, avancez le temps et revenez."
       },
       "step23": {
         "title": "Cherchons une source d’eau",
@@ -325,6 +325,9 @@
     "completed": "Tutoriel terminé ! Beau travail.",
     "stepProgress": "Étape {{current}} / {{total}}",
     "guide": {
+      "leaveHome": "Quitter la pièce",
+      "homeDark": "La pièce est sombre. Seul un fil coupé pend du plafond. Ce logement n’a pas encore d’électricité.",
+      "homeLit": "Le plafonnier est allumé ! L’électricité de la centrale est arrivée ici par la ligne et le poste de transformation.",
       "openRoad": "Ouvrez le panneau de construction avec l’icône de route.",
       "selectRoad": "Sélectionnez la rue à deux voies au niveau du sol. Seule la variante demandée est disponible.",
       "placeStart": "Faites un clic gauche dans le cercle cyan pour placer le début de la route.",

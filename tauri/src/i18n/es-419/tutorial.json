@@ -79,7 +79,7 @@
       },
       "step17": {
         "title": "Revisemos la electricidad",
-        "description": "Tener vivienda no basta para vivir: también hacen falta electricidad y agua. Este pueblo todavía no tiene central eléctrica ni agua potable. Haz clic en la vivienda colectiva del marcador amarillo, donde vive la gente del pueblo, para abrir su detalle, elige uno de los inquilinos en la pestaña «Edificio» y abre su pestaña «Oferta, demanda y comercio»: comprobarás que la cantidad obtenida de electricidad es 0."
+        "description": "Haz clic en el edificio de la marca amarilla. En «Edificio», elige el hogar de la lista «Inquilinos» y pulsa «Visitar vivienda» para ver si hay luz."
       },
       "step18": {
         "title": "Construyamos un parque solar",
@@ -95,11 +95,11 @@
       },
       "step21": {
         "title": "Comprobemos el suministro eléctrico",
-        "description": "Una vez conectadas, comprueba que la electricidad fluye de verdad. Presiona «Iniciar» para avanzar el tiempo, haz clic en la subestación para abrir su detalle y, en la pestaña «Oferta, demanda y comercio», confirma que la cantidad recibida de electricidad de alto voltaje no sea 0. La central puede tardar unos meses en ponerse en marcha y en que llegue la electricidad."
+        "description": "Avanza el tiempo. La electricidad de la planta solar puede tardar unos meses en llegar a la subestación por la línea eléctrica."
       },
       "step22": {
-        "title": "La electricidad llegó a los hogares",
-        "description": "Desde el detalle de la vivienda colectiva, abre como al principio la pestaña «Oferta, demanda y comercio» de un inquilino y comprueba que la cantidad obtenida de electricidad ya no sea 0. Puede tardar uno o dos meses más en llegar a los hogares. Generarla en la central, transportarla por la línea y repartirla desde la subestación: solo cuando las tres partes están conectadas llega la electricidad a los hogares."
+        "title": "Comprueba de nuevo si hay luz",
+        "description": "Vuelve a visitar a la misma familia en la marca amarilla. Si sigue a oscuras, sal con Esc, avanza el tiempo y vuelve."
       },
       "step23": {
         "title": "Busquemos una fuente de agua",
@@ -325,6 +325,9 @@
     "completed": "¡Tutorial completado! Buen trabajo.",
     "stepProgress": "Paso {{current}} / {{total}}",
     "guide": {
+      "leaveHome": "Salir de la habitación",
+      "homeDark": "La habitación está en penumbra. Del techo solo cuelga un cable cortado. Todavía no llega la electricidad.",
+      "homeLit": "¡La lámpara del techo está encendida! La electricidad de la central ha llegado hasta aquí por la línea eléctrica y la subestación.",
       "openRoad": "Abre el panel de construcción con el ícono «Calles, ferrocarril e infraestructura».",
       "selectRoad": "Selecciona la calle de dos carriles a nivel del suelo. Solo está disponible la variante indicada.",
       "placeStart": "Haz clic izquierdo dentro del círculo celeste para colocar el inicio de la calle.",

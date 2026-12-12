@@ -79,7 +79,7 @@
       },
       "step17": {
         "title": "Verifique se a eletricidade está chegando",
-        "description": "Mesmo com moradia, a vida não se sustenta sem eletricidade e água. Esta cidade ainda não tem usina de energia nem abastecimento de água. Clique no condomínio residencial com o marcador amarelo, onde vivem os moradores da cidade, para abrir os detalhes. Escolha um dos ocupantes na aba “Edifício” e abra a aba “Oferta, demanda e comércio”: você vai confirmar que a quantidade obtida de eletricidade é 0."
+        "description": "Clique no prédio com a marca amarela. Em “Edifício”, selecione a família em “Inquilinos” e clique em “Visitar residência” para ver se há luz."
       },
       "step18": {
         "title": "Construa uma usina de energia solar",
@@ -95,11 +95,11 @@
       },
       "step21": {
         "title": "Confira o fornecimento de energia",
-        "description": "Depois de conectar, verifique se a eletricidade está mesmo fluindo. Avance o tempo com “Iniciar”, clique na subestação para abrir os detalhes e, na aba “Oferta, demanda e comércio”, confirme que a quantidade recebida de eletricidade de alta tensão não é 0. Pode levar alguns meses até a usina começar a funcionar e a energia chegar."
+        "description": "Avance o tempo. A energia da usina solar pode levar alguns meses para chegar à subestação pela linha de transmissão."
       },
       "step22": {
-        "title": "A eletricidade chegou às casas",
-        "description": "Nos detalhes do condomínio residencial, abra a aba “Oferta, demanda e comércio” de um ocupante, como você fez da primeira vez, e confirme que a quantidade obtida de eletricidade deixou de ser 0. Às vezes é preciso avançar mais 1 ou 2 meses até que ela chegue às casas. Produzir na usina, transportar pela linha de transmissão e distribuir na subestação: só quando essas três etapas estão conectadas a eletricidade chega às casas."
+        "title": "Veja se já tem luz",
+        "description": "Visite a mesma família na marca amarela. Se ainda estiver escuro, saia com Esc, avance o tempo e volte."
       },
       "step23": {
         "title": "Encontre uma fonte de água",
@@ -325,6 +325,9 @@
     "completed": "Tutorial concluído! Bom trabalho.",
     "stepProgress": "Etapa {{current}} / {{total}}",
     "guide": {
+      "leaveHome": "Sair do cômodo",
+      "homeDark": "O cômodo está escuro. Só há um fio cortado pendurado no teto. A energia ainda não chegou a esta casa.",
+      "homeLit": "A luz do teto está acesa! A energia da usina chegou à casa pela linha de transmissão e pela subestação.",
       "openRoad": "Clique no ícone de vias para abrir o painel de construção.",
       "selectRoad": "Em “Ruas”, escolha a via de 2 faixas no nível do solo. Só é possível selecionar os tipos permitidos.",
       "placeStart": "Clique com o botão esquerdo dentro do círculo azul-claro para colocar o início da via.",

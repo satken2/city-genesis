@@ -4,12 +4,13 @@ using UnityEngine;
 
 /// <summary>
 /// Parameters for entering an interior view via `interior:enter`.
-/// Shared by the mayor's office intro and future household/building visits.
+/// 市長室と世帯訪問の共通要求。世帯の調達実績は入室時に Unity が取得する。
 /// </summary>
 public sealed class InteriorEnterRequest
 {
     public string Kind;
     public int? BuildingId;
+    public GeneratedModels.AgentData Household;
     public string Variant;
     public string Floor;
     public string[] KeepWindowTypes;
@@ -70,6 +71,8 @@ public sealed class InteriorUpdateRequest
 /// </summary>
 public struct InteriorViewConfig
 {
+    public Vector3 RoomSize;
+    public float? AmbientIntensity;
     public Vector3 EyeLocal;
     public Vector3 LookAtLocal;
     public float MaxYawDelta;
@@ -92,7 +95,7 @@ public struct InteriorViewConfig
 }
 
 /// <summary>
-/// Builder contract for a specific interior room kind (e.g. mayor_office, future household).
+/// Builder contract for a specific interior room kind (mayor_office, household).
 /// </summary>
 public interface IInteriorRoomBuilder
 {

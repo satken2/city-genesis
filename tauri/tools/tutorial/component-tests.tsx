@@ -7,7 +7,7 @@ import { Tutorial } from "../../src/components/tutorial/Tutorial";
 import { FlatTabs } from "../../src/components/common/FlatTabs";
 import { DEFINITIONS } from "../../src/tutorial/definitions";
 import { installUiGuide } from "../../src/tutorial/dom";
-import { emit, notifications, invocations, windowState } from "./mock-runtime";
+import { emit, notifications, invocations, room, windowState } from "./mock-runtime";
 
 const browser = new Window();
 for (const name of ["window", "document", "navigator", "localStorage"]) Object.defineProperty(globalThis, name, { configurable: true, value: name === "window" ? browser : (browser as any)[name] });
@@ -45,6 +45,16 @@ try {
   await settle(() => emit("hud-guide:active", false));
   assert.equal(introRequests(), 0, "the tutorial introduction is shown in the mayor's office instead of a separate info dialog");
   assert.ok(button("tutorial.nextButton"), "guidance starts directly once the HUD guide closes");
+  for (const powered of [false, true]) {
+    room.visit = { householdId: 13, powered };
+    await settle(() => root.render(<Tutorial />));
+    assert.equal(button("tutorial.nextButton"), undefined);
+    assert.equal(container.querySelector(".tutorial-step-description")?.textContent, powered ? "tutorial.guide.homeLit" : "tutorial.guide.homeDark");
+    assert.equal(container.querySelector("kbd")?.textContent, "Esc");
+  }
+  room.visit = undefined;
+  await settle(() => root.render(<Tutorial />));
+  assert.ok(button("tutorial.nextButton"));
   assert.equal(button("tutorial.guide.exit"), undefined, "steps have no exit button (the system tray ends the game)");
   for (let step = 0; step < 3; step++) await settle(() => button("tutorial.nextButton")!.click());
   assert.equal(button("tutorial.nextButton"), undefined, "the last step leads to the completion message");

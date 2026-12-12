@@ -6,7 +6,7 @@ import { evaluate, execute, findPhase, resolve } from "./engine";
 import { acceptSnapshot, GUIDE_OBSERVE, GUIDE_QUERY, GUIDE_STATE } from "./bus";
 import { useMasterData } from "../contexts/MasterDataContext";
 import { useHudMode } from "../components/hud/hudMode";
-import { sendTutorialGuide } from "../utils/ipc";
+import { IPC_EVENT_INTERIOR_STATE, sendTutorialGuide, type InteriorStateEvent } from "../utils/ipc";
 import type { Bindings, Environment, Facts, Phase, Snapshot } from "./model";
 
 type Observation = { runId: string; revision: number; label?: string; window?: string; visible?: boolean; entity?: number; pathVariant?: number; pathShape?: Facts["pathShape"]; savedPaths?: number[] };
@@ -19,6 +19,7 @@ export function useTutorialGuide(active: boolean, scenario: string, stepNumber: 
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [textKey, setTextKey] = useState<string>();
+  const [visit, setVisit] = useState<Facts["homeVisit"]>();
   const [debug, setDebug] = useState("");
   const [attempt, setAttempt] = useState(0);
   const checkRef = useRef<() => Promise<boolean>>(async () => false);
@@ -33,6 +34,7 @@ export function useTutorialGuide(active: boolean, scenario: string, stepNumber: 
   }, [hudMode]);
 
   useEffect(() => {
+    setVisit(undefined);
     if (!active || !saveId || !base || !definition || !master) { setReady(!definition); setTextKey(undefined); return; }
     let disposed = false, current: Snapshot | undefined, env: Environment | undefined, phaseIndex = -1;
     const runId = crypto.randomUUID();
@@ -53,6 +55,23 @@ export function useTutorialGuide(active: boolean, scenario: string, stepNumber: 
       if (disposed || !env) return;
       const phase = step?.phases[index];
       const world = phase ? JSON.parse(JSON.stringify(phase.world)) : { mode: preparing ? "blocked" : "observe" };
+      // 住宅完成後に転居することがあるため、案内の開始時とエポック終了時に入居先を引き直す。
+      if (phase?.until.type === "homeVisit") {
+        const resident = env.bindings[phase.until.target];
+        if (resident) {
+          const [household] = await env.read("agents", resident.id);
+          const parcelId = household?.parcel_id;
+          if (typeof parcelId === "number" && parcelId > 0) {
+            const [parcel] = await env.read("parcels", parcelId);
+            const center = parcel?.center_point;
+            if (Array.isArray(center) && center.length === 2 && center.every(Number.isFinite)) {
+              world.markers = [[center[0], 0, center[1]]];
+              if (world.camera) world.camera.target = world.markers[0];
+            }
+          }
+          assertCurrent();
+        }
+      }
       if (world.path) world.path.variant = resolve(world.path.variant, env);
       if (world.building) world.building.variant = resolve(world.building.variant, env);
       current = { active: preparing || !!phase, runId, revision: (current?.revision ?? 0) + 1, saveId, scenario, stepId: step?.id ?? "", phaseId: phase?.id ?? "", ui: preparing ? { policy: "strict", allow: [], highlight: [] } : phase?.ui ?? idleUi, world };
@@ -93,6 +112,7 @@ export function useTutorialGuide(active: boolean, scenario: string, stepNumber: 
       if (!env || disposed) return false;
       try {
         await queue;
+        if (facts.homeVisit) return false;
         if (!step) return true;
         await reconcile();
         // For steps with completion conditions, check those conditions directly rather than the stage (open panel). Next remains available even after confirmation closes the panel.
@@ -106,6 +126,25 @@ export function useTutorialGuide(active: boolean, scenario: string, stepNumber: 
       } catch (error) { fail(error); return false; }
     };
     void (async () => {
+      if (step?.phases.some(phase => phase.until.type === "homeVisit")) {
+        await subscribe<InteriorStateEvent>(IPC_EVENT_INTERIOR_STATE, state => {
+          if (disposed || !current?.active || state.kind !== "household" || state.is_menu) return;
+          // 入室を要求しただけでは達成にしない。退出しても見た内容はこのステップの間だけ保持する。
+          if (state.active && state.reason === "entered" && state.household_id != null && state.powered != null) {
+            const entered = { householdId: state.household_id, powered: state.powered };
+            setVisit(entered);
+            queue = queue.then(async () => { facts.homeVisit = entered; await reconcile(); }).catch(fail);
+          } else if (!state.active) {
+            setVisit(undefined);
+            queue = queue.then(() => { delete facts.homeVisit; });
+          }
+        });
+        await subscribe<{ executing: boolean }>("epoch:executing", data => {
+          if (!data.executing && step.phases[phaseIndex]?.until.type === "homeVisit") {
+            queue = queue.then(() => publish(phaseIndex)).catch(fail);
+          }
+        });
+      }
       await subscribe<Observation>(GUIDE_OBSERVE, data => {
         if (!current?.active || data.runId !== runId || data.revision !== current.revision) return;
         if (data.label && data.window) {
@@ -145,6 +184,6 @@ export function useTutorialGuide(active: boolean, scenario: string, stepNumber: 
     };
   }, [active, scenario, stepNumber, saveId, base, attempt, definition, step, master]);
 
-  return { managed: !!step, hasSetup: !!definition?.setup, ready: definition ? ready : true, failed, textKey, debug,
+  return { managed: !!step, hasSetup: !!definition?.setup, ready: definition ? ready : true, failed, textKey, debug, visit,
     check: () => checkRef.current(), advance: () => advanceRef.current(), retry: () => setAttempt(a => a + 1) };
 }

@@ -19,6 +19,7 @@ public static class CityInfoStore
     /// <summary>City traffic side (Constants.TRAFFIC_HAND_LEFT / TRAFFIC_HAND_RIGHT).</summary>
     public static int TrafficHand { get; private set; } = Constants.TRAFFIC_HAND_LEFT;
     public static int? CityAgentId { get; private set; }
+    public static int SimulationDays { get; private set; }
 
     /// <summary>
     /// Number of the city's current epoch. Visual effects that are drawn once per epoch use it as the lottery key.
@@ -31,6 +32,7 @@ public static class CityInfoStore
     {
         TrafficHand = Constants.TRAFFIC_HAND_LEFT;
         CityAgentId = null;
+        SimulationDays = 0;
         Epoch = 0;
         yield return ApiClient.Get<CityEnvelope>("/city/",
             env =>
@@ -38,20 +40,26 @@ public static class CityInfoStore
                 if (env?.city == null) return;
                 TrafficHand = env.city.traffic_hand;
                 CityAgentId = env.city.city_agent_id;
+                SimulationDays = env.city.simulation_days;
                 Epoch = env.city.epoch ?? 0;
             },
             err => Debug.LogWarning($"CityInfoStore: 都市情報の取得に失敗: {err}"));
     }
 
-    /// <summary>Fetch only the epoch number, keeping the other settings (a failed fetch keeps the last number).</summary>
+    /// <summary>初回実行前に日数を変更できるため、獲得実績の換算に使う日数もエポックと一緒に更新する。</summary>
     public static IEnumerator RefreshEpoch()
     {
-        yield return ApiClient.Get<CityEnvelope>("/city/", env => { if (env?.city?.epoch != null) Epoch = env.city.epoch.Value; }, _ => { });
+        yield return ApiClient.Get<CityEnvelope>("/city/", env =>
+        {
+            if (env?.city?.epoch == null) return;
+            Epoch = env.city.epoch.Value;
+            SimulationDays = env.city.simulation_days;
+        }, _ => { });
     }
 
     // GET /api/v1/city response (required fields only).
     [Serializable]
     private class CityEnvelope { public CityInfo city; }
     [Serializable]
-    private class CityInfo { public int traffic_hand; public int? city_agent_id; public int? epoch; }
+    private class CityInfo { public int traffic_hand; public int? city_agent_id; public int? epoch; public int simulation_days; }
 }

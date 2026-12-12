@@ -79,7 +79,7 @@
       },
       "step17": {
         "title": "Tarkista, tuleeko sähköä",
-        "description": "Asunto ei riitä, jos sähköä ja vettä ei tule. Kaupungissa ei ole vielä voimalaitosta eikä vesihuoltoa. Napsauta keltaisella merkillä merkittyä kerrostaloa, jossa kaupunkilaiset asuvat, ja avaa sen tiedot. Valitse ”Rakennustiedot”-välilehdeltä yksi vuokralainen ja avaa ”Kysyntä, tarjonta ja kauppa” -välilehti. Näet, että saatu sähkömäärä on 0."
+        "description": "Napsauta keltaisen merkin kohdalla olevaa kerrostaloa. Valitse välilehden ”Rakennustiedot” luettelosta ”Vuokralaiset” kotitalous ja paina ”Vieraile kotona”. Katso, palavatko valot."
       },
       "step18": {
         "title": "Rakenna aurinkovoimala",
@@ -95,11 +95,11 @@
       },
       "step21": {
         "title": "Tarkista sähkönjakelu",
-        "description": "Tarkista yhdistämisen jälkeen, että sähköä todella kulkee. Anna ajan edetä ”Aloita”-painikkeella, napsauta sähköasemaa ja avaa sen tiedot. Tarkista ”Kysyntä, tarjonta ja kauppa” -välilehdeltä, että vastaanotettu suurjännitesähkö ei ole 0. Voimalaitoksen käynnistymiseen ja sähkön perillemenoon voi kulua useita kuukausia."
+        "description": "Anna ajan kulua. Voi kestää muutaman kuukauden, ennen kuin sähkö kulkee aurinkovoimalasta sähkölinjaa pitkin sähköasemalle."
       },
       "step22": {
-        "title": "Sähkö on kodeissa",
-        "description": "Avaa kerrostalon tiedoista vuokralaisen ”Kysyntä, tarjonta ja kauppa” -välilehti samoin kuin aiemmin ja tarkista, että saatu sähkömäärä ei ole enää 0. Joskus aikaa on annettava edetä vielä 1–2 kuukautta, ennen kuin sähkö on kodeissa. Voimalaitos tuottaa, voimalinja siirtää ja sähköasema jakaa. Vasta kun kaikki kolme on yhdistetty, sähkö tulee kotiin."
+        "title": "Tarkista valot uudelleen",
+        "description": "Käy uudelleen samassa kodissa keltaisen merkin kohdalla. Jos siellä on yhä pimeää, poistu Esc-näppäimellä, anna ajan kulua ja palaa."
       },
       "step23": {
         "title": "Etsi vesilähde",
@@ -325,6 +325,9 @@
     "completed": "Opetusohjelma suoritettu! Hyvää työtä.",
     "stepProgress": "Vaihe {{current}} / {{total}}",
     "guide": {
+      "leaveHome": "Poistu huoneesta",
+      "homeDark": "Huoneessa on hämärää. Katosta roikkuu vain katkennut johto. Kotiin ei vielä tule sähköä.",
+      "homeLit": "Kattolamppu palaa! Sähkö kulkee voimalasta sähkölinjan ja sähköaseman kautta kotiin.",
       "openRoad": "Avaa rakennuspaneeli tiekuvakkeesta.",
       "selectRoad": "Valitse kohdasta ”Kadut” maantason 2-kaistainen katu. Vain sallittu tyyppi on valittavissa.",
       "placeStart": "Aseta tien alkupiste napsauttamalla hiiren vasemmalla painikkeella vaaleansinisen ympyrän sisällä.",

@@ -79,7 +79,7 @@
       },
       "step17": {
         "title": "Verifique se a eletricidade chega",
-        "description": "Ter casa não basta: sem eletricidade nem água não há vida possível. Esta vila ainda não tem central elétrica nem abastecimento de água. Clique no prédio de habitação com o marcador amarelo, onde vivem os habitantes da vila, para abrir os detalhes; escolha um dos ocupantes no separador «Edifício» e abra o separador «Oferta, procura e comércio»: vai ver que a «Quantidade obtida» de «Eletricidade» é 0."
+        "description": "Clique no prédio junto à marca amarela. Em «Edifício», selecione a família em «Inquilinos» e clique em «Visitar a habitação» para ver se há luz."
       },
       "step18": {
         "title": "Construa uma central solar",
@@ -95,11 +95,11 @@
       },
       "step21": {
         "title": "Verifique o abastecimento de eletricidade",
-        "description": "Depois de ligar, confirme que a eletricidade está mesmo a passar. Avance no tempo com «Iniciar», clique na subestação para abrir os detalhes e, no separador «Oferta, procura e comércio», confirme que a «Quantidade recebida» de «Eletricidade de alta tensão» não é 0. Pode demorar alguns meses até a central arrancar e a eletricidade chegar."
+        "description": "Avance o tempo. A eletricidade da central solar pode demorar alguns meses a chegar à subestação pela linha de transporte."
       },
       "step22": {
-        "title": "A eletricidade chegou às casas",
-        "description": "Nos detalhes do prédio de habitação, abra o separador «Oferta, procura e comércio» de um ocupante, tal como da primeira vez, e confirme que a «Quantidade obtida» de «Eletricidade» já não é 0. Pode ser preciso avançar mais 1 ou 2 meses até a eletricidade chegar às casas. Produzir na central, transportar pela linha elétrica, distribuir na subestação: só com estes três elos ligados é que a eletricidade chega às casas."
+        "title": "Veja se já há luz",
+        "description": "Volte a visitar a mesma família na marca amarela. Se ainda estiver escuro, saia com Esc, avance o tempo e volte."
       },
       "step23": {
         "title": "Procure uma fonte de água",
@@ -325,6 +325,9 @@
     "completed": "Tutorial concluído! Bom trabalho.",
     "stepProgress": "Passo {{current}} / {{total}}",
     "guide": {
+      "leaveHome": "Sair da divisão",
+      "homeDark": "A divisão está escura. Do teto pende apenas um fio cortado. A eletricidade ainda não chegou a esta casa.",
+      "homeLit": "A luz do teto está acesa! A eletricidade da central chegou a esta casa pela linha de transporte e pela subestação.",
       "openRoad": "Prima o ícone de estrada para abrir o painel de construção.",
       "selectRoad": "Selecione a estrada de 2 faixas ao nível do solo em «Ruas». Só é possível selecionar os tipos permitidos.",
       "placeStart": "Clique com o botão esquerdo dentro do círculo azul-claro para colocar o início da estrada.",

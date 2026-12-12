@@ -300,7 +300,9 @@ export function reapplyUiCloak(): void {
   for (const w of state.openWindows.values()) {
     if (!w.hidden && state.uiCloakKeepTypes.includes(w.windowType)) kept.add(w.label);
   }
-  if (state.uiCloakKeepTypes.includes("tips")) kept.add("tips");
+  for (const label of ["tips", "tutorial"]) {
+    if (state.uiCloakKeepTypes.includes(label)) kept.add(label);
+  }
   host.setCloaked(true, kept);
 }
 

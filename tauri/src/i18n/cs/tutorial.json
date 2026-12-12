@@ -79,7 +79,7 @@
       },
       "step17": {
         "title": "Ověřte, zda dorazila elektřina",
-        "description": "Bez elektřiny a vody se ani v novém bytě žít nedá. Toto město zatím nemá elektrárnu ani vodovod. Klikněte na bytový dům se žlutou značkou, kde bydlí místní obyvatelé, a otevřete jeho detail. Na kartě „Budova“ vyberte jednoho z nájemců a otevřete jeho kartu „Nabídka, poptávka a obchod“: uvidíte, že položka „Získáno“ u elektřiny je 0."
+        "description": "Klikněte na dům u žluté značky. Na kartě „Budova“ vyberte domácnost v seznamu „Nájemci“ a klikněte na „Navštívit domov“. Podívejte se, zda se svítí."
       },
       "step18": {
         "title": "Postavte solární elektrárnu",
@@ -95,11 +95,11 @@
       },
       "step21": {
         "title": "Ověřte dodávku elektřiny",
-        "description": "Po propojení ověřte, že elektřina opravdu teče. Posuňte čas tlačítkem „Spustit“, klikněte na rozvodnu, otevřete její detail a na kartě „Nabídka, poptávka a obchod“ zkontrolujte, že „Přijaté množství“ vysokonapěťové elektřiny není 0. Než se elektrárna rozběhne a elektřina dorazí, může to trvat několik měsíců."
+        "description": "Nechte běžet čas. Než elektřina ze solární elektrárny dorazí po vedení do rozvodny, může uplynout několik měsíců."
       },
       "step22": {
-        "title": "Elektřina dorazila do domácností",
-        "description": "V detailu bytového domu otevřete stejně jako na začátku kartu „Nabídka, poptávka a obchod“ některého nájemce a zkontrolujte, že položka „Získáno“ u elektřiny už není 0. Než elektřina dorazí do domácností, může být potřeba posunout čas ještě o měsíc či dva. Elektrárna elektřinu vyrobí, vedení ji přenese a rozvodna ji rozvede – teprve když jsou propojeny všechny tři, dorazí elektřina do domácností."
+        "title": "Znovu zkontrolujte světla",
+        "description": "Navštivte stejnou domácnost u žluté značky. Pokud je stále tma, odejděte klávesou Esc, posuňte čas a vraťte se."
       },
       "step23": {
         "title": "Najděte vodní zdroj",
@@ -325,6 +325,9 @@
     "completed": "Tutoriál dokončen! Dobrá práce.",
     "stepProgress": "Krok {{current}} / {{total}}",
     "guide": {
+      "leaveHome": "Odejít z pokoje",
+      "homeDark": "V pokoji je šero. Ze stropu visí jen přetržený drát. Elektřina sem ještě nedorazila.",
+      "homeLit": "Stropní světlo svítí! Elektřina z elektrárny se sem dostala přes vedení a rozvodnu.",
       "openRoad": "Ikonou silnice otevřete panel výstavby.",
       "selectRoad": "V kategorii „Ulice“ vyberte pozemní dvoupruhovou silnici. Vybrat lze jen povolené typy.",
       "placeStart": "Kliknutím levým tlačítkem do světle modrého kruhu umístěte začátek silnice.",
