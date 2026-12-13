@@ -32,9 +32,9 @@ export function installUiGuide(ui: Phase["ui"], windowType: string): () => void 
     return id ? [`hud.${id}`] : [];
   };
   const listed = (list: string[], el: Element) => targetNames(el).some(name => list.includes(name));
-  // アイコンパネルとコックピットは各段階の入口(時間を進める開始ボタンも含む)なので、
-  // policy によらず allow に挙げたボタンだけを許可する。highlight だけの説明段階では押せない。
-  const menu = windowType === "icon-panel" || windowType === "cockpit";
+  // Persistent HUD toolbars gate each step's entry points (including Start and layer toggles), so they allow only
+  // explicitly listed buttons regardless of policy and stay locked during highlight-only explanations.
+  const menu = windowType === "icon-panel" || windowType === "cockpit" || windowType === "display-tray";
   const allowed = (el: Element) => {
     if (el.closest(".titlebar, [data-guide-escape]")) return true;
     if (menu) return listed(ui.allow, el);

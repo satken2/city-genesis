@@ -31,7 +31,7 @@
       },
       "step6": {
         "title": "Prolunga la strada",
-        "description": "Da qui in poi creerai davvero una zona residenziale per accogliere nuovi residenti. Se case e luoghi di lavoro non sono collegati da strade, le persone non possono spostarsi e le merci non arrivano. Per prima cosa prolunga verso ovest la via che attraversa la cittadina da est a ovest, così da aprire la strada verso la zona residenziale. Premi “Strade, ferrovie e infrastrutture” nel pannello delle icone per aprire il pannello di costruzione.",
+        "description": "Naturalmente, come sindaco puoi anche costruire strade manualmente. Prolunga verso ovest la via che attraversa la cittadina da est a ovest, così da aprire la strada verso la zona residenziale. Premi “Strade, ferrovie e infrastrutture” nel pannello delle icone per aprire il pannello di costruzione.",
         "confirm": "Il terreno lungo la strada viene suddiviso in lotti quando la strada è completata. Nel pannello di costruzione, in “Lotti lungo la strada creati al completamento”, puoi scegliere la dimensione dei lotti separatamente per il lato sinistro e il lato destro della strada. Decidi in base agli edifici che vuoi accogliere: lotti piccoli per una zona residenziale, lotti ampi per fabbriche o terreni agricoli. Questa volta sarà una zona residenziale, quindi lascia tutto com'è. Premi “Conferma” nel pannello di costruzione per salvare, poi premi il pulsante “Avanti”."
       },
       "step7": {
@@ -62,7 +62,7 @@
       },
       "step13": {
         "title": "Controlla un lotto",
-        "description": "Le norme stabilite per il quartiere valgono per tutti i suoi lotti. Clicca sul lotto con il segnalino giallo per aprirne i dettagli."
+        "description": "Le norme stabilite per il quartiere valgono per tutti i suoi lotti. Clicca sul lotto con il segnalino rosso per aprirne i dettagli."
       },
       "step14": {
         "title": "Le norme sono state applicate",
@@ -70,7 +70,7 @@
       },
       "step15": {
         "title": "Costruisci le abitazioni",
-        "description": "È il momento di preparare le abitazioni. Di solito le case vengono costruite automaticamente dai privati quando c'è chi vuole abitarci, ma se il comune costruisce case popolari può coprire subito la carenza di alloggi. Qui costruiamo un complesso residenziale pubblico. Premi “Costruzione” nel pannello delle icone.",
+        "description": "Costruiamo case popolari. Di solito le case vengono costruite automaticamente dai privati quando c'è chi vuole abitarci, ma se il comune costruisce case popolari può coprire subito la carenza di alloggi. Premi “Costruzione” nel pannello delle icone.",
         "select": "Nella categoria “Residenziale” scegli “Complesso residenziale”, clicca su un lotto qualsiasi del nuovo quartiere per sceglierlo come luogo di costruzione, poi premi “Conferma costruzione”."
       },
       "step16": {
@@ -79,16 +79,16 @@
       },
       "step17": {
         "title": "Verifica che arrivi l'elettricità",
-        "description": "Vediamo come vive una famiglia per capire se gli abitanti della città ricevono elettricità.\nFai clic sul condominio con l’indicatore giallo. Nella scheda «Edificio», seleziona la famiglia in «Inquilini».",
+        "description": "Vediamo come vive una famiglia per capire se gli abitanti della città ricevono elettricità.\nFai clic sul condominio con l’indicatore rosso. Nella scheda «Edificio», seleziona la famiglia in «Inquilini».",
         "visit": "Il pulsante «Visita l’abitazione» in alto nel pannello permette di vedere l’interno della casa di questa famiglia. Diamo un’occhiata."
       },
       "step18": {
         "title": "Costruisci una centrale solare",
-        "description": "Per portare l'elettricità serve innanzitutto una centrale che la produca. Costruisci una “Centrale solare” sul lotto con il segnalino giallo. Normalmente servirebbe tempo per completarla, ma dato che è un tutorial il tempo di costruzione viene saltato."
+        "description": "Per portare l'elettricità serve innanzitutto una centrale che la produca. Costruisci una “Centrale solare” sul lotto con il segnalino rosso. Normalmente servirebbe tempo per completarla, ma dato che è un tutorial il tempo di costruzione viene saltato."
       },
       "step19": {
         "title": "Costruisci una sottostazione",
-        "description": "L'elettricità ad alta tensione prodotta dalla centrale non può essere usata così com'è nelle abitazioni. La sottostazione la trasforma in elettricità per uso domestico e la distribuisce agli edifici circostanti collegati dalla strada. Costruisci una “Sottostazione elettrica” sul lotto con il segnalino giallo vicino al complesso residenziale."
+        "description": "L'elettricità ad alta tensione prodotta dalla centrale non può essere usata così com'è nelle abitazioni. La sottostazione la trasforma in elettricità per uso domestico e la distribuisce agli edifici circostanti collegati dalla strada. Costruisci una “Sottostazione elettrica” sul lotto con il segnalino rosso vicino al complesso residenziale."
       },
       "step20": {
         "title": "Collega con una linea elettrica",
@@ -100,20 +100,20 @@
       },
       "step22": {
         "title": "Controlla di nuovo le luci",
-        "description": "Torna a trovare la stessa famiglia al segnale giallo. Se la stanza è ancora buia, esci con Esc, fai avanzare il tempo e torna."
+        "description": "Torna a trovare la stessa famiglia al segnale rosso. Se la stanza è ancora buia, esci con Esc, fai avanzare il tempo e torna."
       },
       "step23": {
         "title": "Trova una fonte d'acqua",
         "description": "Ora passiamo all'acqua. L'acqua del rubinetto viene pompata dal sottosuolo e inviata alla cittadina. Per prima cosa scopri dove si può pompare l'acqua. Premi “Visualizzazione” nel cockpit per aprire il pannello di visualizzazione.",
-        "show": "Dalle schede verticali scegli “Risorse naturali” e impostala su “Visibile”. Le fonti d'acqua sono indicate in azzurro sulla mappa. Clicca sulla fonte d'acqua con il segnalino giallo per aprirne i dettagli."
+        "show": "Dalle schede verticali scegli “Risorse naturali” e impostala su “Visibile”. Le fonti d'acqua sono indicate in azzurro sulla mappa. Clicca sulla fonte d'acqua con il segnalino rosso per aprirne i dettagli."
       },
       "step24": {
         "title": "Costruisci un impianto di pompaggio delle acque sotterranee",
-        "description": "L'impianto di pompaggio delle acque sotterranee estrae l'acqua dal sottosuolo, quindi va costruito dove c'è una fonte d'acqua. Per funzionare ha bisogno anche di elettricità e di lavoratori: per questo abbiamo portato prima l'elettricità. Costruisci un “Impianto di pompaggio delle acque sotterranee” sul lotto con il segnalino giallo sopra la fonte d'acqua. Dato che è un tutorial, il tempo di costruzione viene saltato."
+        "description": "L'impianto di pompaggio delle acque sotterranee estrae l'acqua dal sottosuolo, quindi va costruito dove c'è una fonte d'acqua. Per funzionare ha bisogno anche di elettricità e di lavoratori: per questo abbiamo portato prima l'elettricità. Costruisci un “Impianto di pompaggio delle acque sotterranee” sul lotto con il segnalino rosso sopra la fonte d'acqua. Dato che è un tutorial, il tempo di costruzione viene saltato."
       },
       "step25": {
         "title": "Costruisci una stazione di pompaggio dell'acqua",
-        "description": "L'acqua estratta non può essere distribuita alle abitazioni così com'è. Come la sottostazione distribuisce l'elettricità, la stazione di pompaggio distribuisce l'acqua agli edifici circostanti collegati dalla strada. Costruisci una “Stazione di pompaggio dell’acqua” sul lotto con il segnalino giallo vicino al complesso residenziale."
+        "description": "L'acqua estratta non può essere distribuita alle abitazioni così com'è. Come la sottostazione distribuisce l'elettricità, la stazione di pompaggio distribuisce l'acqua agli edifici circostanti collegati dalla strada. Costruisci una “Stazione di pompaggio dell’acqua” sul lotto con il segnalino rosso vicino al complesso residenziale."
       },
       "step26": {
         "title": "Collega con una condotta",
@@ -244,27 +244,27 @@
       },
       "step7": {
         "title": "Costruisci il deposito",
-        "description": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto giallo a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
-        "open": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto giallo a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
-        "variant": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto giallo a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
-        "start": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto giallo a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
-        "end": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto giallo a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
-        "confirm": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto giallo a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
-        "town": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto giallo a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
-        "new": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto giallo a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
-        "east": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto giallo a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato."
+        "description": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto con il segnalino rosso a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
+        "open": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto con il segnalino rosso a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
+        "variant": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto con il segnalino rosso a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
+        "start": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto con il segnalino rosso a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
+        "end": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto con il segnalino rosso a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
+        "confirm": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto con il segnalino rosso a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
+        "town": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto con il segnalino rosso a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
+        "new": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto con il segnalino rosso a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
+        "east": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto con il segnalino rosso a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato."
       },
       "step8": {
         "title": "Regola curve e pendenze e collegati alla linea principale",
-        "description": "Con “Binario ferroviario”, parti dal punto di allaccio a livello del suolo sul lato est del deposito, fai un ampio giro verso est passando per il segnalino a nord-est e collegati al punto di confluenza della linea principale, a 6 m di altezza. Per rispettare i limiti di curvatura e pendenza, usa come riferimento i punti intermedi gialli. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
-        "open": "Con “Binario ferroviario”, parti dal punto di allaccio a livello del suolo sul lato est del deposito, fai un ampio giro verso est passando per il segnalino a nord-est e collegati al punto di confluenza della linea principale, a 6 m di altezza. Per rispettare i limiti di curvatura e pendenza, usa come riferimento i punti intermedi gialli. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
-        "variant": "Con “Binario ferroviario”, parti dal punto di allaccio a livello del suolo sul lato est del deposito, fai un ampio giro verso est passando per il segnalino a nord-est e collegati al punto di confluenza della linea principale, a 6 m di altezza. Per rispettare i limiti di curvatura e pendenza, usa come riferimento i punti intermedi gialli. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
-        "start": "Con “Binario ferroviario”, parti dal punto di allaccio a livello del suolo sul lato est del deposito, fai un ampio giro verso est passando per il segnalino a nord-est e collegati al punto di confluenza della linea principale, a 6 m di altezza. Per rispettare i limiti di curvatura e pendenza, usa come riferimento i punti intermedi gialli. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
-        "end": "Con “Binario ferroviario”, parti dal punto di allaccio a livello del suolo sul lato est del deposito, fai un ampio giro verso est passando per il segnalino a nord-est e collegati al punto di confluenza della linea principale, a 6 m di altezza. Per rispettare i limiti di curvatura e pendenza, usa come riferimento i punti intermedi gialli. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
-        "confirm": "Con “Binario ferroviario”, parti dal punto di allaccio a terra sul lato est del deposito, compi un ampio giro verso est passando per l'indicatore a nord-est e arriva al punto di innesto sulla linea principale, a 6 m di altezza. Per non superare i limiti di curvatura e pendenza, posiziona il binario usando come riferimento i punti intermedi gialli. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
-        "town": "Con “Binario ferroviario”, parti dal punto di allaccio a terra sul lato est del deposito, compi un ampio giro verso est passando per l'indicatore a nord-est e arriva al punto di innesto sulla linea principale, a 6 m di altezza. Per non superare i limiti di curvatura e pendenza, posiziona il binario usando come riferimento i punti intermedi gialli. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
-        "new": "Con “Binario ferroviario”, parti dal punto di allaccio a terra sul lato est del deposito, compi un ampio giro verso est passando per l'indicatore a nord-est e arriva al punto di innesto sulla linea principale, a 6 m di altezza. Per non superare i limiti di curvatura e pendenza, posiziona il binario usando come riferimento i punti intermedi gialli. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
-        "east": "Con “Binario ferroviario”, parti dal punto di allaccio a terra sul lato est del deposito, compi un ampio giro verso est passando per l'indicatore a nord-est e arriva al punto di innesto sulla linea principale, a 6 m di altezza. Per non superare i limiti di curvatura e pendenza, posiziona il binario usando come riferimento i punti intermedi gialli. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo."
+        "description": "Con “Binario ferroviario”, parti dal punto di allaccio a livello del suolo sul lato est del deposito, fai un ampio giro verso est passando per il segnalino a nord-est e collegati al punto di confluenza della linea principale, a 6 m di altezza. Per rispettare i limiti di curvatura e pendenza, usa come riferimento i punti intermedi rossi. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
+        "open": "Con “Binario ferroviario”, parti dal punto di allaccio a livello del suolo sul lato est del deposito, fai un ampio giro verso est passando per il segnalino a nord-est e collegati al punto di confluenza della linea principale, a 6 m di altezza. Per rispettare i limiti di curvatura e pendenza, usa come riferimento i punti intermedi rossi. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
+        "variant": "Con “Binario ferroviario”, parti dal punto di allaccio a livello del suolo sul lato est del deposito, fai un ampio giro verso est passando per il segnalino a nord-est e collegati al punto di confluenza della linea principale, a 6 m di altezza. Per rispettare i limiti di curvatura e pendenza, usa come riferimento i punti intermedi rossi. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
+        "start": "Con “Binario ferroviario”, parti dal punto di allaccio a livello del suolo sul lato est del deposito, fai un ampio giro verso est passando per il segnalino a nord-est e collegati al punto di confluenza della linea principale, a 6 m di altezza. Per rispettare i limiti di curvatura e pendenza, usa come riferimento i punti intermedi rossi. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
+        "end": "Con “Binario ferroviario”, parti dal punto di allaccio a livello del suolo sul lato est del deposito, fai un ampio giro verso est passando per il segnalino a nord-est e collegati al punto di confluenza della linea principale, a 6 m di altezza. Per rispettare i limiti di curvatura e pendenza, usa come riferimento i punti intermedi rossi. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
+        "confirm": "Con “Binario ferroviario”, parti dal punto di allaccio a terra sul lato est del deposito, compi un ampio giro verso est passando per l'indicatore a nord-est e arriva al punto di innesto sulla linea principale, a 6 m di altezza. Per non superare i limiti di curvatura e pendenza, posiziona il binario usando come riferimento i punti intermedi rossi. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
+        "town": "Con “Binario ferroviario”, parti dal punto di allaccio a terra sul lato est del deposito, compi un ampio giro verso est passando per l'indicatore a nord-est e arriva al punto di innesto sulla linea principale, a 6 m di altezza. Per non superare i limiti di curvatura e pendenza, posiziona il binario usando come riferimento i punti intermedi rossi. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
+        "new": "Con “Binario ferroviario”, parti dal punto di allaccio a terra sul lato est del deposito, compi un ampio giro verso est passando per l'indicatore a nord-est e arriva al punto di innesto sulla linea principale, a 6 m di altezza. Per non superare i limiti di curvatura e pendenza, posiziona il binario usando come riferimento i punti intermedi rossi. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
+        "east": "Con “Binario ferroviario”, parti dal punto di allaccio a terra sul lato est del deposito, compi un ampio giro verso est passando per l'indicatore a nord-est e arriva al punto di innesto sulla linea principale, a 6 m di altezza. Per non superare i limiti di curvatura e pendenza, posiziona il binario usando come riferimento i punti intermedi rossi. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo."
       },
       "step9": {
         "title": "Porta l'elettricità al deposito dalla centrale esistente",
@@ -331,8 +331,8 @@
       "homeLit": "La luce sul soffitto è accesa! La corrente della centrale arriva in casa attraverso la linea elettrica e la sottostazione.",
       "openRoad": "Premi l'icona della strada per aprire il pannello di costruzione.",
       "selectRoad": "Scegli la strada a 2 corsie in superficie in “Strade urbane”. Puoi selezionare solo i tipi consentiti.",
-      "placeStart": "Fai clic sinistro dentro il cerchio azzurro per posizionare l'inizio della strada.",
-      "placeEnd": "Fai clic sinistro dentro il cerchio giallo per posizionare la fine della strada.",
+      "placeStart": "Fai clic sinistro dentro il cerchio blu per posizionare l'inizio della strada.",
+      "placeEnd": "Fai clic sinistro dentro il cerchio rosso per posizionare la fine della strada.",
       "finalizeRoad": "Fai clic destro nella vista 3D per confermare la forma della strada.",
       "confirmRoad": "Premi “Conferma” nel pannello di costruzione per salvare, poi premi il pulsante “Avanti”.",
       "failed": "Preparazione o comunicazione non riuscita. Se riprovando il problema persiste, esci e avvia il tutorial in una nuova città.",
@@ -345,7 +345,7 @@
       "title": "Avvia il commercio internazionale",
       "description": "Una fabbrica locale cerca sbocchi commerciali all'estero. Spedisci dal porto gli alimenti della fabbrica e fai arrivare dal paese vicino, con i treni merci, quello che manca in città.",
       "step1": {
-        "description": "Serve un molo da cui esportare gli alimenti prodotti su quest'isola. Costruisci un “Terminal container” sul lotto costiero con l'indicatore giallo. Trattandosi di un tutorial, il tempo di costruzione viene saltato.",
+        "description": "Serve un molo da cui esportare gli alimenti prodotti su quest'isola. Costruisci un “Terminal container” sul lotto costiero con l'indicatore rosso. Trattandosi di un tutorial, il tempo di costruzione viene saltato.",
         "title": "Costruisci un porto container"
       },
       "step2": {
@@ -353,12 +353,12 @@
         "title": "Verifica le esportazioni di alimenti"
       },
       "step3": {
-        "description": "Ora hai un luogo per importare ed esportare via nave. Adesso creiamo un luogo per importare ed esportare merci via ferrovia. Costruisci un “Scalo merci internazionale” sul lotto lungo la strada con l'indicatore giallo. Al confine orientale ci sono un binario che prosegue nel paese confinante e una stazione merci di confine.",
+        "description": "Ora hai un luogo per importare ed esportare via nave. Adesso creiamo un luogo per importare ed esportare merci via ferrovia. Costruisci un “Scalo merci internazionale” sul lotto lungo la strada con l'indicatore rosso. Al confine orientale ci sono un binario che prosegue nel paese confinante e una stazione merci di confine.",
         "title": "Costruisci la stazione merci internazionale"
       },
       "step4": {
         "open": "Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone e scegli “Banchina merci per container” in “Ferrovie”.",
-        "place": "Posa una piattaforma a nord della stazione merci internazionale, parallela alla stazione. Fai clic sinistro dentro il cerchio azzurro (ovest) per posizionare l'inizio e dentro il cerchio giallo (est) per posizionare la fine, poi fai clic destro nella vista 3D per confermare la forma. Imposta “Lato banchina” su “Interno”, verifica che la banchina si trovi dal lato del fabbricato di stazione (lato sud) e conferma. Quando hai finito, premi il pulsante “Avanti”.",
+        "place": "Posa una piattaforma a nord della stazione merci internazionale, parallela alla stazione. Fai clic sinistro dentro il cerchio blu (ovest) per posizionare l'inizio e dentro il cerchio rosso (est) per posizionare la fine, poi fai clic destro nella vista 3D per confermare la forma. Imposta “Lato banchina” su “Interno”, verifica che la banchina si trovi dal lato del fabbricato di stazione (lato sud) e conferma. Quando hai finito, premi il pulsante “Avanti”.",
         "title": "Costruisci una piattaforma accanto alla stazione"
       },
       "step5": {
@@ -367,7 +367,7 @@
       },
       "step6": {
         "title": "Costruisci un deposito",
-        "description": "Costruisci un “Deposito ferroviario” sul lotto lungo il binario con l'indicatore giallo. Trattandosi di un tutorial, premendo “Avanti” il tempo di costruzione viene saltato e il deposito viene completato."
+        "description": "Costruisci un “Deposito ferroviario” sul lotto lungo il binario con l'indicatore rosso. Trattandosi di un tutorial, premendo “Avanti” il tempo di costruzione viene saltato e il deposito viene completato."
       },
       "step7": {
         "title": "Collega il deposito alla linea principale",
@@ -394,7 +394,7 @@
         "title": "Esamina il filone"
       },
       "step2": {
-        "description": "Costruisci una “Miniera di metallo” sul lotto giallo sopra il filone a sud-est. Trattandosi di un tutorial, il tempo di costruzione viene saltato.",
+        "description": "Costruisci una “Miniera di metallo” sul lotto con il segnalino rosso sopra il filone a sud-est. Trattandosi di un tutorial, il tempo di costruzione viene saltato.",
         "title": "Costruisci la miniera"
       },
       "step3": {
@@ -406,7 +406,7 @@
         "title": "Costruisci una stazione di scarico vicino al porto"
       },
       "step5": {
-        "description": "Costruisci un “Porto per rinfuse” sul lotto giallo lungo la costa.",
+        "description": "Costruisci un “Porto per rinfuse” sul lotto con il segnalino rosso lungo la costa.",
         "title": "Costruisci il porto per rinfuse"
       },
       "step6": {
@@ -449,7 +449,7 @@
       "title": "Sviluppa il turismo",
       "description": "Mancano un porto e degli alloggi per accogliere i viaggiatori diretti alle rovine dell'isola, e non c'è nemmeno una linea di autobus per loro. Costruisci un albergo vicino alle rovine e collegale al terminal passeggeri con una linea di autobus. Quando arrivano i turisti, controlla quanti prendono l’autobus e quanto incassa il ristorante davanti alle rovine.",
       "step1": {
-        "description": "Costruisci un “Hotel di villeggiatura” sul lotto con l'indicatore giallo a ovest delle rovine antiche. Trattandosi di un tutorial, il tempo di costruzione viene saltato.",
+        "description": "Costruisci un “Hotel di villeggiatura” sul lotto con l'indicatore rosso a ovest delle rovine antiche. Trattandosi di un tutorial, il tempo di costruzione viene saltato.",
         "title": "Costruisci un hotel vicino alle rovine"
       },
       "step2": {
@@ -457,7 +457,7 @@
         "title": "Costruisci il terminal per navi da crociera"
       },
       "step3": {
-        "description": "I turisti non hanno un'auto propria, quindi devi predisporre il trasporto pubblico. Apri “Trasporto pubblico” → “Nuova linea” e scegli “Linea di autobus”. Posiziona le fermate sulle strade con gli indicatori gialli in quest'ordine: porto → abitazioni → rovine → abitazioni, poi clicca sulla fermata del porto per chiudere il giro. Imposta la tariffa a 0 e l'intervallo obiettivo tra le corse a 1 minuto, poi conferma.",
+        "description": "I turisti non hanno un'auto propria, quindi devi predisporre il trasporto pubblico. Apri “Trasporto pubblico” → “Nuova linea” e scegli “Linea di autobus”. Posiziona le fermate sulle strade con gli indicatori rossi in quest'ordine: porto → abitazioni → rovine → abitazioni, poi clicca sulla fermata del porto per chiudere il giro. Imposta la tariffa a 0 e l'intervallo obiettivo tra le corse a 1 minuto, poi conferma.",
         "title": "Crea una linea di autobus tra il porto e le rovine"
       },
       "step4": {
@@ -484,7 +484,7 @@
       "description": "Questa cittadina affacciata sulla baia non ha ancora né un porto né impianti petroliferi. Ricava dal mare il terreno per un attracco per petroliere e portaci il greggio del giacimento sottomarino con un oleodotto per esportarlo. Costruisci un ponte sospeso all’imbocco della baia e collega l’isola alla cittadina con un traghetto.",
       "step1": {
         "title": "Pianifica una colmata",
-        "description": "Per costruire un porto servono una banchina portuale dove possano attraccare le grandi navi e del terreno su cui costruire le strutture. Ricava dal mare il terreno per il porto colmando il fondo della baia. Premi l'icona Movimento terra, fai clic sinistro sui quattro indicatori gialli nell'ordine per tracciare l'area e fai clic destro per chiuderla. Verifica che il tipo di preventivo sia “Colmata” e conferma i lavori."
+        "description": "Per costruire un porto servono una banchina portuale dove possano attraccare le grandi navi e del terreno su cui costruire le strutture. Ricava dal mare il terreno per il porto colmando il fondo della baia. Premi l'icona Movimento terra, fai clic sinistro sui quattro indicatori rossi nell'ordine per tracciare l'area e fai clic destro per chiuderla. Verifica che il tipo di preventivo sia “Colmata” e conferma i lavori."
       },
       "step2": {
         "title": "Completa il terreno di colmata",
@@ -496,24 +496,24 @@
       },
       "step4": {
         "title": "Costruisci il molo per petroliere",
-        "description": "Le petroliere che trasportano il greggio sono grandi navi, quindi un porto si può costruire solo dove il mare davanti alla banchina portuale è abbastanza profondo. La banchina del terreno di colmata si affaccia su acque profonde ed è adatta a un porto. Premi l'icona degli edifici, scegli “Pontile petroliero” nella categoria “Porti”, fai clic sinistro dentro il cerchio giallo sulla banchina per scegliere la posizione e premi “Conferma costruzione” nel pannello di costruzione. In questa lezione il tempo di costruzione viene saltato."
+        "description": "Le petroliere che trasportano il greggio sono grandi navi, quindi un porto si può costruire solo dove il mare davanti alla banchina portuale è abbastanza profondo. La banchina del terreno di colmata si affaccia su acque profonde ed è adatta a un porto. Premi l'icona degli edifici, scegli “Pontile petroliero” nella categoria “Porti”, fai clic sinistro dentro il cerchio rosso sulla banchina per scegliere la posizione e premi “Conferma costruzione” nel pannello di costruzione. In questa lezione il tempo di costruzione viene saltato."
       },
       "step5": {
         "title": "Getta un ponte sospeso sull'imboccatura della baia",
-        "description": "Su entrambe le sponde dell'imboccatura della baia l'autostrada si interrompe. L'imboccatura è larga ben 1,6 km: un normale ponte su una fila di piloni non basta, quindi collega le due sponde con un ponte sospeso, capace di coprire una lunga distanza in un'unica campata. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Ponte sospeso a 4 corsie” in “Autostrade” e traccialo dall'estremità nord (cerchio azzurro) all'estremità sud (cerchio giallo). Fai clic destro per confermare la forma, premi “Conferma” nel pannello di costruzione e poi “Avanti”."
+        "description": "Su entrambe le sponde dell'imboccatura della baia l'autostrada si interrompe. L'imboccatura è larga ben 1,6 km: un normale ponte su una fila di piloni non basta, quindi collega le due sponde con un ponte sospeso, capace di coprire una lunga distanza in un'unica campata. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Ponte sospeso a 4 corsie” in “Autostrade” e traccialo dall'estremità nord (cerchio blu) all'estremità sud (cerchio rosso). Fai clic destro per confermare la forma, premi “Conferma” nel pannello di costruzione e poi “Avanti”."
       },
       "step6": {
         "title": "Trova il giacimento petrolifero sottomarino",
         "description": "Ora sfrutterai le risorse del mare. Prima di costruire il terminal petrolifero, verifica che sotto il mare vicino ci sia un giacimento di petrolio. Premi “Visualizzazione” nel cockpit per aprire il pannello di visualizzazione.",
-        "show": "Tra le schede verticali scegli “Risorse naturali” e impostala su “Visibile”. Vedrai un giacimento petrolifero esteso sotto il fondale della baia. Clicca sul giacimento vicino all'indicatore giallo per aprirne i dettagli."
+        "show": "Tra le schede verticali scegli “Risorse naturali” e impostala su “Visibile”. Vedrai un giacimento petrolifero esteso sotto il fondale della baia. Clicca sul giacimento vicino all'indicatore rosso per aprirne i dettagli."
       },
       "step7": {
         "title": "Costruisci il terminal petrolifero",
-        "description": "Il greggio estratto dal giacimento sottomarino viene inviato con un oleodotto al terminal petrolifero sulla costa e da lì immesso sul mercato. Il terminal va costruito affacciato su una banchina portuale, dove può arrivare l'oleodotto. Premi l'icona degli edifici, scegli “Terminal dell'oleodotto” nella categoria “Porti”, fai clic sinistro dentro il cerchio giallo sulla banchina per scegliere la posizione e premi “Conferma costruzione” nel pannello di costruzione. In questa lezione il tempo di costruzione viene saltato."
+        "description": "Il greggio estratto dal giacimento sottomarino viene inviato con un oleodotto al terminal petrolifero sulla costa e da lì immesso sul mercato. Il terminal va costruito affacciato su una banchina portuale, dove può arrivare l'oleodotto. Premi l'icona degli edifici, scegli “Terminal dell'oleodotto” nella categoria “Porti”, fai clic sinistro dentro il cerchio rosso sulla banchina per scegliere la posizione e premi “Conferma costruzione” nel pannello di costruzione. In questa lezione il tempo di costruzione viene saltato."
       },
       "step8": {
         "title": "Costruisci la piattaforma petrolifera",
-        "description": "La piattaforma petrolifera che estrae il greggio deve sorgere in mare, proprio sopra il giacimento. Premi l'icona degli edifici, scegli “Piattaforma petrolifera offshore” nella categoria “Agricoltura e risorse”, fai clic sinistro dentro il cerchio giallo sul mare per scegliere la posizione e premi “Conferma costruzione” nel pannello di costruzione. In questa lezione il tempo di costruzione viene saltato."
+        "description": "La piattaforma petrolifera che estrae il greggio deve sorgere in mare, proprio sopra il giacimento. Premi l'icona degli edifici, scegli “Piattaforma petrolifera offshore” nella categoria “Agricoltura e risorse”, fai clic sinistro dentro il cerchio rosso sul mare per scegliere la posizione e premi “Conferma costruzione” nel pannello di costruzione. In questa lezione il tempo di costruzione viene saltato."
       },
       "step9": {
         "title": "Collegali con un oleodotto",
@@ -525,7 +525,7 @@
       },
       "step11": {
         "title": "Costruisci un molo per traghetti",
-        "description": "L'isola al largo non ha alcun collegamento con la città. Attiva un servizio di traghetti, così che i suoi residenti possano raggiungere la città. Per prima cosa, costruisci un molo per traghetti sulla costa della città. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Molo dei traghetti” in “Rotte marittime” e traccialo dalla riva (cerchio azzurro) verso il mare (cerchio giallo). Fai clic destro per confermare la forma, premi “Conferma” nel pannello di costruzione e poi “Avanti”."
+        "description": "L'isola al largo non ha alcun collegamento con la città. Attiva un servizio di traghetti, così che i suoi residenti possano raggiungere la città. Per prima cosa, costruisci un molo per traghetti sulla costa della città. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Molo dei traghetti” in “Rotte marittime” e traccialo dalla riva (cerchio blu) verso il mare (cerchio rosso). Fai clic destro per confermare la forma, premi “Conferma” nel pannello di costruzione e poi “Avanti”."
       },
       "step12": {
         "title": "Traccia la rotta dei traghetti",

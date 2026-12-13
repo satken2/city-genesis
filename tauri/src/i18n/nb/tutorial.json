@@ -31,7 +31,7 @@
       },
       "step6": {
         "title": "Forleng veien",
-        "description": "Nå skal vi bygge et boligområde som kan ta imot nye beboere. Boliger og arbeidsplasser er til liten nytte uten vei: folk kommer seg ikke frem og tilbake, og varer kommer ikke frem. Begynn med å forlenge byens øst–vest-gate mot vest, så du får en vei inn til det nye boligområdet. Trykk på «Vei, jernbane og infrastruktur» i ikonpanelet for å åpne byggepanelet.",
+        "description": "Som borgermester kan du selvfølgelig også bygge veier selv for hånd. Prøv å forlenge byens øst–vest-gate mot vest for å lage en vei inn til boligområdet. Trykk på «Vei, jernbane og infrastruktur» i ikonpanelet for å åpne byggepanelet.",
         "confirm": "Langs en vei deles landet opp i parseller når veien er ferdig. Under «Parseller langs veien ved ferdigstillelse» i byggepanelet kan du velge størrelsen på parsellene for hver side av veien. Velg ut fra hvilke bygninger du vil ha: små parseller passer for boliger, store for fabrikker og gårder. Denne veien skal gå til et boligområde, så la innstillingen stå. Trykk på «Bekreft» i byggepanelet for å lagre, og trykk deretter på «Neste»."
       },
       "step7": {
@@ -62,7 +62,7 @@
       },
       "step13": {
         "title": "Sjekk en parsell",
-        "description": "Reguleringen du bestemmer for en bydel, gjelder alle parsellene i den. Klikk på parsellen med den gule markøren for å åpne parselldetaljene."
+        "description": "Rerøderingen du bestemmer for en bydel, gjelder alle parsellene i den. Klikk på parsellen med den røde markøren for å åpne parselldetaljene."
       },
       "step14": {
         "title": "Reguleringen er tatt i bruk",
@@ -70,7 +70,7 @@
       },
       "step15": {
         "title": "Bygg boliger",
-        "description": "Nå er det tid for å skaffe boliger. Vanligvis bygger private aktører boliger automatisk når folk vil bo her, men kommunale boliger dekker raskt et underskudd. Her skal vi bygge et kommunalt leilighetsbygg. Trykk på «Bygging» i ikonpanelet.",
+        "description": "La oss bygge kommunale boliger. Vanligvis bygger private aktører boliger automatisk når folk vil bo her, men kommunale boliger dekker raskt et underskudd. Trykk på «Bygging» i ikonpanelet.",
         "select": "Velg «Leilighetsbygg» i kategorien «Bolig», klikk på en valgfri parsell i den nye bydelen som byggested, og trykk på «Bekreft»."
       },
       "step16": {
@@ -79,16 +79,16 @@
       },
       "step17": {
         "title": "Sjekk om strømmen kommer frem",
-        "description": "La oss se på en husstand for å finne ut om innbyggerne i byen har strøm.\nKlikk på boligblokken med den gule markøren. Velg husstanden under «Leietakere» på fanen «Bygning».",
+        "description": "La oss se på en husstand for å finne ut om innbyggerne i byen har strøm.\nKlikk på boligblokken med den røde markøren. Velg husstanden under «Leietakere» på fanen «Bygning».",
         "visit": "Med knappen «Besøk hjemmet» øverst i panelet kan du se hvordan det ser ut hjemme hos denne husstanden. La oss ta en titt."
       },
       "step18": {
         "title": "Bygg et solkraftverk",
-        "description": "For å levere strøm trenger du først et kraftverk som produserer den. Bygg et «Solkraftverk» på parsellen med den gule markøren. Vanligvis tar det tid før det er ferdig, men siden dette er opplæringen, hoppes byggetiden over."
+        "description": "For å levere strøm trenger du først et kraftverk som produserer den. Bygg et «Solkraftverk» på parsellen med den røde markøren. Vanligvis tar det tid før det er ferdig, men siden dette er opplæringen, hoppes byggetiden over."
       },
       "step19": {
         "title": "Bygg en transformatorstasjon",
-        "description": "Høyspent strøm fra et kraftverk kan ikke brukes i husholdningene som den er. En transformatorstasjon gjør den om til strøm som hjemmene kan bruke, og fordeler den til bygningene rundt som er knyttet til den via vei. Bygg en «Transformatorstasjon» på parsellen med den gule markøren nær leilighetsbygget."
+        "description": "Høyspent strøm fra et kraftverk kan ikke brukes i husholdningene som den er. En transformatorstasjon gjør den om til strøm som hjemmene kan bruke, og fordeler den til bygningene rundt som er knyttet til den via vei. Bygg en «Transformatorstasjon» på parsellen med den røde markøren nær leilighetsbygget."
       },
       "step20": {
         "title": "Koble til med kraftledning",
@@ -100,20 +100,20 @@
       },
       "step22": {
         "title": "Sjekk lyset igjen",
-        "description": "Besøk samme husstand ved den gule markøren på nytt. Er det fortsatt mørkt, gå ut med Esc, la tiden gå og kom tilbake."
+        "description": "Besøk samme husstand ved den røde markøren på nytt. Er det fortsatt mørkt, gå ut med Esc, la tiden gå og kom tilbake."
       },
       "step23": {
         "title": "Finn en vannkilde",
         "description": "Neste steg er vann. Vannet i springen er grunnvann som pumpes opp og sendes til byen. Finn først ut hvor det er mulig å pumpe opp vann. Trykk på «Visning» i cockpiten for å åpne visningspanelet.",
-        "show": "Velg «Naturressurser» blant de loddrette fanene, og sett den til «Vis». Vannkildene vises i lyseblått på kartet. Klikk på vannkilden med den gule markøren for å åpne detaljene."
+        "show": "Velg «Naturressurser» blant de loddrette fanene, og sett den til «Vis». Vannkildene vises i lyseblått på kartet. Klikk på vannkilden med den røde markøren for å åpne detaljene."
       },
       "step24": {
         "title": "Bygg en grunnvannspumpe",
-        "description": "En grunnvannspumpe henter opp vann fra grunnen, så den må bygges der det finnes en vannkilde. Den trenger også strøm og arbeidere for å gå, og det er derfor vi la inn strøm først. Bygg en «Grunnvannspumpe» på parsellen med den gule markøren over vannkilden. Siden dette er opplæringen, hoppes byggetiden over."
+        "description": "En grunnvannspumpe henter opp vann fra grunnen, så den må bygges der det finnes en vannkilde. Den trenger også strøm og arbeidere for å gå, og det er derfor vi la inn strøm først. Bygg en «Grunnvannspumpe» på parsellen med den røde markøren over vannkilden. Siden dette er opplæringen, hoppes byggetiden over."
       },
       "step25": {
         "title": "Bygg en vannpumpestasjon",
-        "description": "Oppumpet vann kan ikke leveres til husholdningene som det er. På samme måte som en transformatorstasjon fordeler strøm, fordeler en vannpumpestasjon vann til bygningene rundt som er knyttet til den via vei. Bygg en «Vannpumpestasjon» på parsellen med den gule markøren nær leilighetsbygget."
+        "description": "Oppumpet vann kan ikke leveres til husholdningene som det er. På samme måte som en transformatorstasjon fordeler strøm, fordeler en vannpumpestasjon vann til bygningene rundt som er knyttet til den via vei. Bygg en «Vannpumpestasjon» på parsellen med den røde markøren nær leilighetsbygget."
       },
       "step26": {
         "title": "Koble til med vannledning",
@@ -244,27 +244,27 @@
       },
       "step7": {
         "title": "Bygg depotet",
-        "description": "Velg «Jernbanedepot» i byggepanelet og bygg det på den gule parsellen nord i byen. Også her plasserer du det selv. Trykk «Neste» for å hoppe over byggetiden og fullføre depotet.",
-        "open": "Velg «Jernbanedepot» i byggepanelet og bygg det på den gule parsellen nord i byen. Også her plasserer du det selv. Trykk «Neste» for å hoppe over byggetiden og fullføre depotet.",
-        "variant": "Velg «Jernbanedepot» i byggepanelet og bygg det på den gule parsellen nord i byen. Også her plasserer du det selv. Trykk «Neste» for å hoppe over byggetiden og fullføre depotet.",
-        "start": "Velg «Jernbanedepot» i byggepanelet og bygg det på den gule parsellen nord i byen. Også her plasserer du det selv. Trykk «Neste» for å hoppe over byggetiden og fullføre depotet.",
-        "end": "Velg «Jernbanedepot» i byggepanelet og bygg det på den gule parsellen nord i byen. Også her plasserer du det selv. Trykk «Neste» for å hoppe over byggetiden og fullføre depotet.",
-        "confirm": "Velg «Jernbanedepot» i byggepanelet og bygg det på den gule parsellen nord i byen. Også her plasserer du det selv. Trykk «Neste» for å hoppe over byggetiden og fullføre depotet.",
-        "town": "Velg «Jernbanedepot» i byggepanelet og bygg det på den gule parsellen nord i byen. Også her plasserer du det selv. Trykk «Neste» for å hoppe over byggetiden og fullføre depotet.",
-        "new": "Velg «Jernbanedepot» i byggepanelet og bygg det på den gule parsellen nord i byen. Også her plasserer du det selv. Trykk «Neste» for å hoppe over byggetiden og fullføre depotet.",
-        "east": "Velg «Jernbanedepot» i byggepanelet og bygg det på den gule parsellen nord i byen. Også her plasserer du det selv. Trykk «Neste» for å hoppe over byggetiden og fullføre depotet."
+        "description": "Velg «Jernbanedepot» i byggepanelet og bygg det på parsellen med den røde markøren nord i byen. Også her plasserer du det selv. Trykk «Neste» for å hoppe over byggetiden og fullføre depotet.",
+        "open": "Velg «Jernbanedepot» i byggepanelet og bygg det på parsellen med den røde markøren nord i byen. Også her plasserer du det selv. Trykk «Neste» for å hoppe over byggetiden og fullføre depotet.",
+        "variant": "Velg «Jernbanedepot» i byggepanelet og bygg det på parsellen med den røde markøren nord i byen. Også her plasserer du det selv. Trykk «Neste» for å hoppe over byggetiden og fullføre depotet.",
+        "start": "Velg «Jernbanedepot» i byggepanelet og bygg det på parsellen med den røde markøren nord i byen. Også her plasserer du det selv. Trykk «Neste» for å hoppe over byggetiden og fullføre depotet.",
+        "end": "Velg «Jernbanedepot» i byggepanelet og bygg det på parsellen med den røde markøren nord i byen. Også her plasserer du det selv. Trykk «Neste» for å hoppe over byggetiden og fullføre depotet.",
+        "confirm": "Velg «Jernbanedepot» i byggepanelet og bygg det på parsellen med den røde markøren nord i byen. Også her plasserer du det selv. Trykk «Neste» for å hoppe over byggetiden og fullføre depotet.",
+        "town": "Velg «Jernbanedepot» i byggepanelet og bygg det på parsellen med den røde markøren nord i byen. Også her plasserer du det selv. Trykk «Neste» for å hoppe over byggetiden og fullføre depotet.",
+        "new": "Velg «Jernbanedepot» i byggepanelet og bygg det på parsellen med den røde markøren nord i byen. Også her plasserer du det selv. Trykk «Neste» for å hoppe over byggetiden og fullføre depotet.",
+        "east": "Velg «Jernbanedepot» i byggepanelet og bygg det på parsellen med den røde markøren nord i byen. Også her plasserer du det selv. Trykk «Neste» for å hoppe over byggetiden og fullføre depotet."
       },
       "step8": {
         "title": "Juster kurver og stigning og koble til hovedstrekningen",
-        "description": "Velg «Jernbanespor». Start ved tilkoblingspunktet på bakkenivå på østsiden av depotet, ta en vid sving østover forbi markøren i nordøst, og koble til sammenføyningspunktet på hovedstrekningen i 6 m høyde. Bruk de gule mellompunktene som rettesnor, så holder du deg innenfor grensene for kurvatur og stigning. Når du har høyreklikket for å fastsette formen, kan du justere den ved å dra i punktene og kontrollhåndtakene.",
-        "open": "Velg «Jernbanespor». Start ved tilkoblingspunktet på bakkenivå på østsiden av depotet, ta en vid sving østover forbi markøren i nordøst, og koble til sammenføyningspunktet på hovedstrekningen i 6 m høyde. Bruk de gule mellompunktene som rettesnor, så holder du deg innenfor grensene for kurvatur og stigning. Når du har høyreklikket for å fastsette formen, kan du justere den ved å dra i punktene og kontrollhåndtakene.",
-        "variant": "Velg «Jernbanespor». Start ved tilkoblingspunktet på bakkenivå på østsiden av depotet, ta en vid sving østover forbi markøren i nordøst, og koble til sammenføyningspunktet på hovedstrekningen i 6 m høyde. Bruk de gule mellompunktene som rettesnor, så holder du deg innenfor grensene for kurvatur og stigning. Når du har høyreklikket for å fastsette formen, kan du justere den ved å dra i punktene og kontrollhåndtakene.",
-        "start": "Velg «Jernbanespor». Start ved tilkoblingspunktet på bakkenivå på østsiden av depotet, ta en vid sving østover forbi markøren i nordøst, og koble til sammenføyningspunktet på hovedstrekningen i 6 m høyde. Bruk de gule mellompunktene som rettesnor, så holder du deg innenfor grensene for kurvatur og stigning. Når du har høyreklikket for å fastsette formen, kan du justere den ved å dra i punktene og kontrollhåndtakene.",
-        "end": "Velg «Jernbanespor». Start ved tilkoblingspunktet på bakkenivå på østsiden av depotet, ta en vid sving østover forbi markøren i nordøst, og koble til sammenføyningspunktet på hovedstrekningen i 6 m høyde. Bruk de gule mellompunktene som rettesnor, så holder du deg innenfor grensene for kurvatur og stigning. Når du har høyreklikket for å fastsette formen, kan du justere den ved å dra i punktene og kontrollhåndtakene.",
-        "confirm": "Velg «Jernbanespor». Start ved tilkoblingspunktet på bakkenivå på østsiden av depotet, ta en vid sving østover forbi markøren i nordøst, og koble til sammenføyningspunktet på hovedstrekningen i 6 m høyde. Bruk de gule mellompunktene som rettesnor, så holder du deg innenfor grensene for kurvatur og stigning. Når du har høyreklikket for å fastsette formen, kan du justere den ved å dra i punktene og kontrollhåndtakene.",
-        "town": "Velg «Jernbanespor». Start ved tilkoblingspunktet på bakkenivå på østsiden av depotet, ta en vid sving østover forbi markøren i nordøst, og koble til sammenføyningspunktet på hovedstrekningen i 6 m høyde. Bruk de gule mellompunktene som rettesnor, så holder du deg innenfor grensene for kurvatur og stigning. Når du har høyreklikket for å fastsette formen, kan du justere den ved å dra i punktene og kontrollhåndtakene.",
-        "new": "Velg «Jernbanespor». Start ved tilkoblingspunktet på bakkenivå på østsiden av depotet, ta en vid sving østover forbi markøren i nordøst, og koble til sammenføyningspunktet på hovedstrekningen i 6 m høyde. Bruk de gule mellompunktene som rettesnor, så holder du deg innenfor grensene for kurvatur og stigning. Når du har høyreklikket for å fastsette formen, kan du justere den ved å dra i punktene og kontrollhåndtakene.",
-        "east": "Velg «Jernbanespor». Start ved tilkoblingspunktet på bakkenivå på østsiden av depotet, ta en vid sving østover forbi markøren i nordøst, og koble til sammenføyningspunktet på hovedstrekningen i 6 m høyde. Bruk de gule mellompunktene som rettesnor, så holder du deg innenfor grensene for kurvatur og stigning. Når du har høyreklikket for å fastsette formen, kan du justere den ved å dra i punktene og kontrollhåndtakene."
+        "description": "Velg «Jernbanespor». Start ved tilkoblingspunktet på bakkenivå på østsiden av depotet, ta en vid sving østover forbi markøren i nordøst, og koble til sammenføyningspunktet på hovedstrekningen i 6 m høyde. Bruk de røde mellompunktene som rettesnor, så holder du deg innenfor grensene for kurvatur og stigning. Når du har høyreklikket for å fastsette formen, kan du justere den ved å dra i punktene og kontrollhåndtakene.",
+        "open": "Velg «Jernbanespor». Start ved tilkoblingspunktet på bakkenivå på østsiden av depotet, ta en vid sving østover forbi markøren i nordøst, og koble til sammenføyningspunktet på hovedstrekningen i 6 m høyde. Bruk de røde mellompunktene som rettesnor, så holder du deg innenfor grensene for kurvatur og stigning. Når du har høyreklikket for å fastsette formen, kan du justere den ved å dra i punktene og kontrollhåndtakene.",
+        "variant": "Velg «Jernbanespor». Start ved tilkoblingspunktet på bakkenivå på østsiden av depotet, ta en vid sving østover forbi markøren i nordøst, og koble til sammenføyningspunktet på hovedstrekningen i 6 m høyde. Bruk de røde mellompunktene som rettesnor, så holder du deg innenfor grensene for kurvatur og stigning. Når du har høyreklikket for å fastsette formen, kan du justere den ved å dra i punktene og kontrollhåndtakene.",
+        "start": "Velg «Jernbanespor». Start ved tilkoblingspunktet på bakkenivå på østsiden av depotet, ta en vid sving østover forbi markøren i nordøst, og koble til sammenføyningspunktet på hovedstrekningen i 6 m høyde. Bruk de røde mellompunktene som rettesnor, så holder du deg innenfor grensene for kurvatur og stigning. Når du har høyreklikket for å fastsette formen, kan du justere den ved å dra i punktene og kontrollhåndtakene.",
+        "end": "Velg «Jernbanespor». Start ved tilkoblingspunktet på bakkenivå på østsiden av depotet, ta en vid sving østover forbi markøren i nordøst, og koble til sammenføyningspunktet på hovedstrekningen i 6 m høyde. Bruk de røde mellompunktene som rettesnor, så holder du deg innenfor grensene for kurvatur og stigning. Når du har høyreklikket for å fastsette formen, kan du justere den ved å dra i punktene og kontrollhåndtakene.",
+        "confirm": "Velg «Jernbanespor». Start ved tilkoblingspunktet på bakkenivå på østsiden av depotet, ta en vid sving østover forbi markøren i nordøst, og koble til sammenføyningspunktet på hovedstrekningen i 6 m høyde. Bruk de røde mellompunktene som rettesnor, så holder du deg innenfor grensene for kurvatur og stigning. Når du har høyreklikket for å fastsette formen, kan du justere den ved å dra i punktene og kontrollhåndtakene.",
+        "town": "Velg «Jernbanespor». Start ved tilkoblingspunktet på bakkenivå på østsiden av depotet, ta en vid sving østover forbi markøren i nordøst, og koble til sammenføyningspunktet på hovedstrekningen i 6 m høyde. Bruk de røde mellompunktene som rettesnor, så holder du deg innenfor grensene for kurvatur og stigning. Når du har høyreklikket for å fastsette formen, kan du justere den ved å dra i punktene og kontrollhåndtakene.",
+        "new": "Velg «Jernbanespor». Start ved tilkoblingspunktet på bakkenivå på østsiden av depotet, ta en vid sving østover forbi markøren i nordøst, og koble til sammenføyningspunktet på hovedstrekningen i 6 m høyde. Bruk de røde mellompunktene som rettesnor, så holder du deg innenfor grensene for kurvatur og stigning. Når du har høyreklikket for å fastsette formen, kan du justere den ved å dra i punktene og kontrollhåndtakene.",
+        "east": "Velg «Jernbanespor». Start ved tilkoblingspunktet på bakkenivå på østsiden av depotet, ta en vid sving østover forbi markøren i nordøst, og koble til sammenføyningspunktet på hovedstrekningen i 6 m høyde. Bruk de røde mellompunktene som rettesnor, så holder du deg innenfor grensene for kurvatur og stigning. Når du har høyreklikket for å fastsette formen, kan du justere den ved å dra i punktene og kontrollhåndtakene."
       },
       "step9": {
         "title": "Før strøm fra kraftverket til depotet",
@@ -331,8 +331,8 @@
       "homeLit": "Taklampen lyser! Strømmen fra kraftverket har nådd boligen via kraftledningen og transformatorstasjonen.",
       "openRoad": "Trykk på veiikonet for å åpne byggepanelet.",
       "selectRoad": "Velg 2-feltsveien på bakkenivå under «Gater». Bare den tillatte typen kan velges.",
-      "placeStart": "Venstreklikk inne i den lyseblå sirkelen for å sette startpunktet for veien.",
-      "placeEnd": "Venstreklikk inne i den gule sirkelen for å sette sluttpunktet for veien.",
+      "placeStart": "Venstreklikk inne i den blå sirkelen for å sette startpunktet for veien.",
+      "placeEnd": "Venstreklikk inne i den røde sirkelen for å sette sluttpunktet for veien.",
       "finalizeRoad": "Høyreklikk i 3D-visningen for å fastsette formen på veien.",
       "confirmRoad": "Trykk «Bekreft» i byggepanelet for å lagre, og trykk deretter på «Neste».",
       "failed": "Klargjøringen eller kommunikasjonen mislyktes. Hvis det ikke hjelper å prøve igjen, avslutter du og starter opplæringen i en ny by.",
@@ -345,7 +345,7 @@
       "title": "Kom i gang med internasjonal handel",
       "description": "En lokal fabrikk vil selge til kunder i utlandet. Skip ut matvarene fra fabrikken gjennom havnen, og hent varene byen mangler, med godstog fra nabolandet.",
       "step1": {
-        "description": "Det trengs en eksportkai for å sende matvarene som produseres på øya, ut av landet. Bygg en «Containerterminal» på parsellen ved kysten med den gule markøren. Siden dette er en opplæring, hoppes byggetiden over.",
+        "description": "Det trengs en eksportkai for å sende matvarene som produseres på øya, ut av landet. Bygg en «Containerterminal» på parsellen ved kysten med den røde markøren. Siden dette er en opplæring, hoppes byggetiden over.",
         "title": "Bygg en containerhavn"
       },
       "step2": {
@@ -353,12 +353,12 @@
         "title": "Sjekk eksporten av matvarer"
       },
       "step3": {
-        "description": "Nå har du et sted for import og eksport med skip. Neste steg er et sted for import og eksport med jernbane. Bygg en «Internasjonal godsterminal» på parsellen langs veien med den gule markøren. Ved grensen i øst går det et spor inn i nabolandet, og der ligger en grensegodsstasjon.",
+        "description": "Nå har du et sted for import og eksport med skip. Neste steg er et sted for import og eksport med jernbane. Bygg en «Internasjonal godsterminal» på parsellen langs veien med den røde markøren. Ved grensen i øst går det et spor inn i nabolandet, og der ligger en grensegodsstasjon.",
         "title": "Bygg en internasjonal godsterminal"
       },
       "step4": {
         "open": "Åpne «Vei, jernbane og infrastruktur» i ikonpanelet og velg «Containergodsplattform» under «Jernbane».",
-        "place": "Legg en plattform nord for den internasjonale godsterminalen, parallelt med stasjonen. Venstreklikk inne i den lyseblå sirkelen (vest) for å sette startpunktet og inne i den gule sirkelen (øst) for å sette sluttpunktet, og høyreklikk i 3D-visningen for å fastsette formen. Sett «Plattformside» til «Innside», og kontroller at plattformen havner på samme side som stasjonsbygningen (sørsiden) før du bekrefter. Når du er ferdig, trykker du «Neste».",
+        "place": "Legg en plattform nord for den internasjonale godsterminalen, parallelt med stasjonen. Venstreklikk inne i den blå sirkelen (vest) for å sette startpunktet og inne i den røde sirkelen (øst) for å sette sluttpunktet, og høyreklikk i 3D-visningen for å fastsette formen. Sett «Plattformside» til «Innside», og kontroller at plattformen havner på samme side som stasjonsbygningen (sørsiden) før du bekrefter. Når du er ferdig, trykker du «Neste».",
         "title": "Bygg en plattform ved siden av stasjonen"
       },
       "step5": {
@@ -367,7 +367,7 @@
       },
       "step6": {
         "title": "Bygg et depot",
-        "description": "Bygg et «Jernbanedepot» på parsellen langs sporet med den gule markøren. Når du trykker «Neste», hoppes byggetiden over og depotet blir ferdig, siden dette er en opplæring."
+        "description": "Bygg et «Jernbanedepot» på parsellen langs sporet med den røde markøren. Når du trykker «Neste», hoppes byggetiden over og depotet blir ferdig, siden dette er en opplæring."
       },
       "step7": {
         "title": "Koble depotet til hovedstrekningen",
@@ -394,7 +394,7 @@
         "title": "Se på malmforekomsten"
       },
       "step2": {
-        "description": "Bygg en «Metallgruve» på den gule parsellen over malmforekomsten i sørøst. Siden dette er en opplæring, hoppes byggetiden over.",
+        "description": "Bygg en «Metallgruve» på parsellen med den røde markøren over malmforekomsten i sørøst. Siden dette er en opplæring, hoppes byggetiden over.",
         "title": "Bygg en gruve"
       },
       "step3": {
@@ -406,7 +406,7 @@
         "title": "Bygg en lossestasjon ved havnen"
       },
       "step5": {
-        "description": "Bygg en «Bulkhavn» på den gule parsellen langs kysten.",
+        "description": "Bygg en «Bulkhavn» på parsellen med den røde markøren langs kysten.",
         "title": "Bygg en bulkhavn"
       },
       "step6": {
@@ -449,7 +449,7 @@
       "title": "Utvikle turismen",
       "description": "Øya har verken havn eller overnatting for turister som vil se ruinene, og ingen busslinje for dem heller. Bygg et hotell ved ruinene og sett opp en busslinje dit fra cruiseterminalen. Når turistene kommer, sjekk hvor mange som tar bussen og hvor mye restauranten ved ruinene selger.",
       "step1": {
-        "description": "Bygg et «Turisthotell» på parsellen med den gule markøren vest for de gamle ruinene. Siden dette er en opplæring, hoppes byggetiden over.",
+        "description": "Bygg et «Turisthotell» på parsellen med den røde markøren vest for de gamle ruinene. Siden dette er en opplæring, hoppes byggetiden over.",
         "title": "Bygg et hotell ved ruinene"
       },
       "step2": {
@@ -457,7 +457,7 @@
         "title": "Bygg en cruiseterminal"
       },
       "step3": {
-        "description": "Turistene har ikke egen bil, så det trengs kollektivtransport. Velg «Kollektivtransport» → «Ny linje» og velg «Busslinje». Sett holdeplasser på veiene ved de gule markørene i denne rekkefølgen: havnen → boligene → ruinene → boligene, og klikk til slutt på holdeplassen ved havnen for å lukke sløyfen. Sett billettprisen til 0 og ønsket avgangsintervall til 1 minutt, og bekreft.",
+        "description": "Turistene har ikke egen bil, så det trengs kollektivtransport. Velg «Kollektivtransport» → «Ny linje» og velg «Busslinje». Sett holdeplasser på veiene ved de røde markørene i denne rekkefølgen: havnen → boligene → ruinene → boligene, og klikk til slutt på holdeplassen ved havnen for å lukke sløyfen. Sett billettprisen til 0 og ønsket avgangsintervall til 1 minutt, og bekreft.",
         "title": "Lag en busslinje mellom havnen og ruinene"
       },
       "step4": {
@@ -484,7 +484,7 @@
       "description": "Denne byen ved bukten har ennå verken havn eller oljeanlegg. Fyll ut et område i sjøen til en kai for tankskip, og før råolje fra feltet under havbunnen i rør til kaien for eksport. Bygg en hengebru over innløpet til bukten og opprett et ferjesamband mellom byen og øya.",
       "step1": {
         "title": "Planlegg en utfylling",
-        "description": "En havn trenger en kai der store skip kan legge til, og land til anleggene. Fyll ut sjøen innerst i bukten for å skaffe land til havnen. Trykk på grunnarbeidsikonet, venstreklikk på de fire gule markørene etter tur for å tegne området, og høyreklikk for å lukke det. Kontroller at typen i overslaget er «Utfylling i sjø», og bekreft arbeidet."
+        "description": "En havn trenger en kai der store skip kan legge til, og land til anleggene. Fyll ut sjøen innerst i bukten for å skaffe land til havnen. Trykk på grunnarbeidsikonet, venstreklikk på de fire røde markørene etter tur for å tegne området, og høyreklikk for å lukke det. Kontroller at typen i overslaget er «Utfylling i sjø», og bekreft arbeidet."
       },
       "step2": {
         "title": "Gjør ferdig det utfylte landet",
@@ -496,24 +496,24 @@
       },
       "step4": {
         "title": "Bygg tankskipkaien",
-        "description": "Tankskip som frakter råolje, er store, så en havn kan bare bygges der sjøen foran kaien er dyp nok. Kaien på det utfylte landet vender mot dypt vann og passer godt til havn. Trykk på bygningsikonet, velg «Tankskipkai» i kategorien «Havn», venstreklikk inne i den gule sirkelen på kaien for å bestemme plasseringen, og trykk «Bekreft» i byggepanelet. I denne opplæringen hoppes byggetiden over."
+        "description": "Tankskip som frakter råolje, er store, så en havn kan bare bygges der sjøen foran kaien er dyp nok. Kaien på det utfylte landet vender mot dypt vann og passer godt til havn. Trykk på bygningsikonet, velg «Tankskipkai» i kategorien «Havn», venstreklikk inne i den røde sirkelen på kaien for å bestemme plasseringen, og trykk «Bekreft» i byggepanelet. I denne opplæringen hoppes byggetiden over."
       },
       "step5": {
         "title": "Slå en hengebru over innløpet",
-        "description": "Motorveien slutter på begge sider av innløpet til bukten. Innløpet er hele 1,6 km bredt, for bredt for en vanlig bru på rader av brupilarer, så knytt det sammen med en hengebru som krysser lange avstander i ett spenn. Åpne «Vei, jernbane og infrastruktur» i ikonpanelet, velg «4-felts hengebru» under «Motorveier», og trekk den fra nordenden (lyseblå sirkel) til sørenden (gul sirkel). Høyreklikk for å fastsette formen, trykk «Bekreft» i byggepanelet, og trykk deretter «Neste»."
+        "description": "Motorveien slutter på begge sider av innløpet til bukten. Innløpet er hele 1,6 km bredt, for bredt for en vanlig bru på rader av brupilarer, så knytt det sammen med en hengebru som krysser lange avstander i ett spenn. Åpne «Vei, jernbane og infrastruktur» i ikonpanelet, velg «4-felts hengebru» under «Motorveier», og trekk den fra nordenden (blå sirkel) til sørenden (rød sirkel). Høyreklikk for å fastsette formen, trykk «Bekreft» i byggepanelet, og trykk deretter «Neste»."
       },
       "step6": {
         "title": "Finn oljefeltet under havbunnen",
         "description": "Nå skal du ta i bruk havets ressurser. Før du bygger en oljeterminal, må du sjekke at det finnes et oljefelt under havbunnen i nærheten. Trykk «Visning» i cockpiten for å åpne visningspanelet.",
-        "show": "Velg «Naturressurser» blant de loddrette fanene og sett den til «Vis». Nå ser du et oljefelt som brer seg under havbunnen i bukten. Klikk på oljefeltet ved den gule markøren for å åpne detaljene."
+        "show": "Velg «Naturressurser» blant de loddrette fanene og sett den til «Vis». Nå ser du et oljefelt som brer seg under havbunnen i bukten. Klikk på oljefeltet ved den røde markøren for å åpne detaljene."
       },
       "step7": {
         "title": "Bygg oljeterminalen",
-        "description": "Råoljen som pumpes opp fra oljefeltet under havbunnen, sendes i rørledning til en oljeterminal på land og selges derfra. Oljeterminalen bygges ut mot kaien, der rørledningen kan føres inn. Trykk på bygningsikonet, velg «Oljemottaksterminal» i kategorien «Havn», venstreklikk inne i den gule sirkelen på kaien for å bestemme plasseringen, og trykk «Bekreft» i byggepanelet. I denne opplæringen hoppes byggetiden over."
+        "description": "Råoljen som pumpes opp fra oljefeltet under havbunnen, sendes i rørledning til en oljeterminal på land og selges derfra. Oljeterminalen bygges ut mot kaien, der rørledningen kan føres inn. Trykk på bygningsikonet, velg «Oljemottaksterminal» i kategorien «Havn», venstreklikk inne i den røde sirkelen på kaien for å bestemme plasseringen, og trykk «Bekreft» i byggepanelet. I denne opplæringen hoppes byggetiden over."
       },
       "step8": {
         "title": "Bygg oljeplattformen",
-        "description": "Oljeplattformen som pumper opp råolje, må stå i sjøen rett over oljefeltet. Trykk på bygningsikonet, velg «Oljeplattform til havs» i kategorien «Landbruk og ressurser», venstreklikk inne i den gule sirkelen på sjøen for å bestemme plasseringen, og trykk «Bekreft» i byggepanelet. I denne opplæringen hoppes byggetiden over."
+        "description": "Oljeplattformen som pumper opp råolje, må stå i sjøen rett over oljefeltet. Trykk på bygningsikonet, velg «Oljeplattform til havs» i kategorien «Landbruk og ressurser», venstreklikk inne i den røde sirkelen på sjøen for å bestemme plasseringen, og trykk «Bekreft» i byggepanelet. I denne opplæringen hoppes byggetiden over."
       },
       "step9": {
         "title": "Koble dem sammen med en rørledning",
@@ -525,7 +525,7 @@
       },
       "step11": {
         "title": "Bygg en ferjekai",
-        "description": "Øya utenfor kysten har ingen forbindelse til byen. Åpne en ferjeforbindelse, slik at øyboerne kan reise til byen. Først bygger du en ferjekai ved byens strand. Åpne «Vei, jernbane og infrastruktur» i ikonpanelet, velg «Ferjekai» under «Skipsleder», og trekk den fra land (lyseblå sirkel) ut over sjøen (gul sirkel). Høyreklikk for å fastsette formen, trykk «Bekreft» i byggepanelet, og trykk deretter «Neste»."
+        "description": "Øya utenfor kysten har ingen forbindelse til byen. Åpne en ferjeforbindelse, slik at øyboerne kan reise til byen. Først bygger du en ferjekai ved byens strand. Åpne «Vei, jernbane og infrastruktur» i ikonpanelet, velg «Ferjekai» under «Skipsleder», og trekk den fra land (blå sirkel) ut over sjøen (rød sirkel). Høyreklikk for å fastsette formen, trykk «Bekreft» i byggepanelet, og trykk deretter «Neste»."
       },
       "step12": {
         "title": "Tegn ferjeleden",

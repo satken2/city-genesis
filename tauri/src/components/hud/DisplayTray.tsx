@@ -137,16 +137,19 @@ const MISSING_FACILITY_PRIORITY: readonly { id: string | number; initialCategory
 
 type TrayButtonProps = {
   id: string;
+  guideValue: string;
   icon: string;
   on: boolean;
   tooltip: string;
   onClick: () => void;
 };
 
-function TrayButton({ id, icon, on, tooltip, onClick }: TrayButtonProps) {
+function TrayButton({ id, guideValue, icon, on, tooltip, onClick }: TrayButtonProps) {
   return (
     <button
       id={id}
+      data-guide="hud.displayTray"
+      data-guide-value={guideValue}
       className={`hud-icon-btn display-tray-icon${on ? "" : " display-tray-icon--off"}`}
       type="button"
       title={tooltip}
@@ -284,13 +287,14 @@ export function DisplayTray() {
       {playMode === PLAY_MODE_NORMAL && (
         <MissingFacilityCard apiBaseUrl={apiBaseUrl} epochExecuting={epochExecuting} cityHallPlaced={cityHallPlaced} />
       )}
-      <div className="hud-panel display-tray" data-guide="hud.displayTray">
+      <div className="hud-panel display-tray">
         {TRAY_ITEMS.map((item) => {
           const on = isOn(item);
           return (
             <TrayButton
               key={item.layerId}
               id={`display_tray_${item.layerId}`}
+              guideValue={item.layerId}
               icon={item.icon}
               on={on}
               tooltip={t("display.trayTooltip", {
@@ -304,6 +308,7 @@ export function DisplayTray() {
         <div className="display-tray-divider" />
         <TrayButton
           id="display_tray_plan"
+          guideValue="plan"
           icon={planIcon}
           on={planOn}
           tooltip={t("display.trayTooltip", {

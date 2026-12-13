@@ -140,8 +140,13 @@ public static class TutorialQA
             camera.Render(); RenderTexture.active = camera.targetTexture;
             var image = new Texture2D(800, 400, TextureFormat.RGB24, false);
             image.ReadPixels(new Rect(0, 0, 800, 400), 0, 0); image.Apply();
-            int colored = 0; foreach (Color pixel in image.GetPixels()) if (pixel.g > .7f) colored++;
-            Check(colored > 100, "rendered image contains visible markers");
+            int red = 0, blue = 0;
+            foreach (Color pixel in image.GetPixels())
+            {
+                if (pixel.r > .7f && pixel.g < .3f) red++;
+                if (pixel.b > .5f && pixel.g < .3f) blue++;
+            }
+            Check(red > 50 && blue > 20, "rendered image contains visible red and blue markers");
             File.WriteAllBytes(root + "/Temp/TutorialQA/markers.png", image.EncodeToPNG());
             Static("Clear"); Check(!runtime.GetComponentInChildren<MeshFilter>(true).gameObject.activeSelf, "cleanup hides marker mesh");
             File.WriteAllText(report, $"PASS: {checks} tutorial Unity checks\n");

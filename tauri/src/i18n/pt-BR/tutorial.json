@@ -31,7 +31,7 @@
       },
       "step6": {
         "title": "Prolongue a via",
-        "description": "A partir daqui, você vai criar de verdade uma área residencial para receber novos moradores. Sem ligação por vias, nem moradias nem locais de trabalho funcionam: as pessoas não conseguem ir e vir e as mercadorias não chegam. Primeiro, prolongue para oeste a rua leste-oeste da cidade e abra o acesso à nova área residencial. Clique em “Vias, ferrovias e infraestrutura” no painel de ícones para abrir o painel de construção.",
+        "description": "Claro, como prefeito você também pode construir vias manualmente. Prolongue para oeste a rua leste-oeste da cidade para abrir o caminho até a área residencial. Clique em “Vias, ferrovias e infraestrutura” no painel de ícones para abrir o painel de construção.",
         "confirm": "O terreno ao longo da via é dividido em lotes quando a via fica pronta. O tamanho de cada lote pode ser escolhido para cada lado da via em “Lotes ao longo da via criados na conclusão”, no painel de construção. Decida conforme os edifícios que deseja atrair: lotes menores para áreas residenciais, lotes amplos para fábricas e áreas agrícolas. Desta vez a área será residencial, então deixe como está. Clique em “Confirmar” no painel de construção para salvar e depois clique no botão “Próximo”."
       },
       "step7": {
@@ -62,7 +62,7 @@
       },
       "step13": {
         "title": "Confira um lote",
-        "description": "Os regulamentos definidos no bairro valem para todos os lotes dele. Clique no lote com o marcador amarelo para abrir os detalhes do lote."
+        "description": "Os regulamentos definidos no bairro valem para todos os lotes dele. Clique no lote com o marcador vermelho para abrir os detalhes do lote."
       },
       "step14": {
         "title": "Os regulamentos foram aplicados",
@@ -70,7 +70,7 @@
       },
       "step15": {
         "title": "Construa moradias",
-        "description": "Chegou a hora de preparar as moradias. Normalmente, quando há gente querendo morar, o setor privado constrói moradias automaticamente, mas, se a cidade construir habitações públicas, a falta de moradia é suprida rapidamente. Aqui, vamos construir um condomínio residencial público. Clique em “Construção” no painel de ícones.",
+        "description": "Vamos construir habitação pública. Normalmente, quando há gente querendo morar, o setor privado constrói moradias automaticamente, mas, se a cidade construir habitações públicas, a falta de moradia é suprida rapidamente. Clique em “Construção” no painel de ícones.",
         "select": "Na categoria “Residencial”, escolha “Condomínio residencial”, clique em qualquer lote do novo bairro para definir o local da obra e clique em “Confirmar”."
       },
       "step16": {
@@ -79,16 +79,16 @@
       },
       "step17": {
         "title": "Verifique se a eletricidade está chegando",
-        "description": "Vamos observar uma família para ver se os moradores da cidade têm energia elétrica.\nClique no prédio residencial com o marcador amarelo. Na aba “Edifício”, selecione a família em “Inquilinos”.",
+        "description": "Vamos observar uma família para ver se os moradores da cidade têm energia elétrica.\nClique no prédio residencial com o marcador vermelho. Na aba “Edifício”, selecione a família em “Inquilinos”.",
         "visit": "O botão “Visitar residência” na parte superior do painel permite ver a casa dessa família por dentro. Vamos dar uma olhada."
       },
       "step18": {
         "title": "Construa uma usina de energia solar",
-        "description": "Para levar eletricidade, primeiro é preciso uma usina que a produza. Construa uma “Usina de energia solar” no lote com o marcador amarelo. Normalmente leva tempo para ficar pronta, mas, como este é um tutorial, o prazo de construção será pulado e ela será concluída na hora."
+        "description": "Para levar eletricidade, primeiro é preciso uma usina que a produza. Construa uma “Usina de energia solar” no lote com o marcador vermelho. Normalmente leva tempo para ficar pronta, mas, como este é um tutorial, o prazo de construção será pulado e ela será concluída na hora."
       },
       "step19": {
         "title": "Construa uma subestação",
-        "description": "A eletricidade de alta tensão produzida pela usina não pode ser usada diretamente nas casas. A subestação a converte em eletricidade de uso doméstico e a distribui aos edifícios ao redor conectados por vias. Construa uma “Subestação elétrica” no lote com o marcador amarelo, perto do condomínio residencial."
+        "description": "A eletricidade de alta tensão produzida pela usina não pode ser usada diretamente nas casas. A subestação a converte em eletricidade de uso doméstico e a distribui aos edifícios ao redor conectados por vias. Construa uma “Subestação elétrica” no lote com o marcador vermelho, perto do condomínio residencial."
       },
       "step20": {
         "title": "Conecte com uma linha de transmissão",
@@ -100,20 +100,20 @@
       },
       "step22": {
         "title": "Veja se já tem luz",
-        "description": "Visite a mesma família na marca amarela. Se ainda estiver escuro, saia com Esc, avance o tempo e volte."
+        "description": "Visite a mesma família na marca vermelha. Se ainda estiver escuro, saia com Esc, avance o tempo e volte."
       },
       "step23": {
         "title": "Encontre uma fonte de água",
         "description": "Agora é a vez da água. A água encanada vem da água subterrânea, que é bombeada e enviada à cidade. Primeiro, descubra onde é possível bombear água. Clique em “Exibição” no cockpit para abrir o painel de exibição.",
-        "show": "Nas abas verticais, escolha “Recursos naturais” e mude para “Visível”. As fontes de água aparecem em azul-claro no mapa. Clique na fonte de água com o marcador amarelo para abrir os detalhes."
+        "show": "Nas abas verticais, escolha “Recursos naturais” e mude para “Visível”. As fontes de água aparecem em azul-claro no mapa. Clique na fonte de água com o marcador vermelho para abrir os detalhes."
       },
       "step24": {
         "title": "Construa uma estação de bombeamento de água subterrânea",
-        "description": "A estação de bombeamento de água subterrânea retira a água do subsolo, por isso precisa ser construída onde há uma fonte de água. Para funcionar, ela também precisa de eletricidade e de trabalhadores, e é por isso que levamos a eletricidade primeiro. Construa uma “Estação de bombeamento de água subterrânea” no lote com o marcador amarelo sobre a fonte de água. Como este é um tutorial, o prazo de construção será pulado."
+        "description": "A estação de bombeamento de água subterrânea retira a água do subsolo, por isso precisa ser construída onde há uma fonte de água. Para funcionar, ela também precisa de eletricidade e de trabalhadores, e é por isso que levamos a eletricidade primeiro. Construa uma “Estação de bombeamento de água subterrânea” no lote com o marcador vermelho sobre a fonte de água. Como este é um tutorial, o prazo de construção será pulado."
       },
       "step25": {
         "title": "Construa uma estação de bombeamento de água",
-        "description": "A água bombeada não pode ser distribuída diretamente às casas. Assim como a subestação distribui a eletricidade, a estação de bombeamento de água distribui a água aos edifícios ao redor conectados por vias. Construa uma “Estação de bombeamento de água” no lote com o marcador amarelo, perto do condomínio residencial."
+        "description": "A água bombeada não pode ser distribuída diretamente às casas. Assim como a subestação distribui a eletricidade, a estação de bombeamento de água distribui a água aos edifícios ao redor conectados por vias. Construa uma “Estação de bombeamento de água” no lote com o marcador vermelho, perto do condomínio residencial."
       },
       "step26": {
         "title": "Conecte com uma adutora",
@@ -244,27 +244,27 @@
       },
       "step7": {
         "title": "Construa o depósito",
-        "description": "No painel de construção, escolha “Pátio e depósito ferroviário” e construa-o no lote amarelo ao norte da cidade. Aqui também, posicione-o você mesmo. Clique em “Próximo” para pular o prazo de construção do depósito e concluí-lo.",
-        "open": "No painel de construção, escolha “Pátio e depósito ferroviário” e construa-o no lote amarelo ao norte da cidade. Aqui também, posicione-o você mesmo. Clique em “Próximo” para pular o prazo de construção do depósito e concluí-lo.",
-        "variant": "No painel de construção, escolha “Pátio e depósito ferroviário” e construa-o no lote amarelo ao norte da cidade. Aqui também, posicione-o você mesmo. Clique em “Próximo” para pular o prazo de construção do depósito e concluí-lo.",
-        "start": "No painel de construção, escolha “Pátio e depósito ferroviário” e construa-o no lote amarelo ao norte da cidade. Aqui também, posicione-o você mesmo. Clique em “Próximo” para pular o prazo de construção do depósito e concluí-lo.",
-        "end": "No painel de construção, escolha “Pátio e depósito ferroviário” e construa-o no lote amarelo ao norte da cidade. Aqui também, posicione-o você mesmo. Clique em “Próximo” para pular o prazo de construção do depósito e concluí-lo.",
-        "confirm": "No painel de construção, escolha “Pátio e depósito ferroviário” e construa-o no lote amarelo ao norte da cidade. Aqui também, posicione-o você mesmo. Clique em “Próximo” para pular o prazo de construção do depósito e concluí-lo.",
-        "town": "No painel de construção, escolha “Pátio e depósito ferroviário” e construa-o no lote amarelo ao norte da cidade. Aqui também, posicione-o você mesmo. Clique em “Próximo” para pular o prazo de construção do depósito e concluí-lo.",
-        "new": "No painel de construção, escolha “Pátio e depósito ferroviário” e construa-o no lote amarelo ao norte da cidade. Aqui também, posicione-o você mesmo. Clique em “Próximo” para pular o prazo de construção do depósito e concluí-lo.",
-        "east": "No painel de construção, escolha “Pátio e depósito ferroviário” e construa-o no lote amarelo ao norte da cidade. Aqui também, posicione-o você mesmo. Clique em “Próximo” para pular o prazo de construção do depósito e concluí-lo."
+        "description": "No painel de construção, escolha “Pátio e depósito ferroviário” e construa-o no lote com o marcador vermelho ao norte da cidade. Aqui também, posicione-o você mesmo. Clique em “Próximo” para pular o prazo de construção do depósito e concluí-lo.",
+        "open": "No painel de construção, escolha “Pátio e depósito ferroviário” e construa-o no lote com o marcador vermelho ao norte da cidade. Aqui também, posicione-o você mesmo. Clique em “Próximo” para pular o prazo de construção do depósito e concluí-lo.",
+        "variant": "No painel de construção, escolha “Pátio e depósito ferroviário” e construa-o no lote com o marcador vermelho ao norte da cidade. Aqui também, posicione-o você mesmo. Clique em “Próximo” para pular o prazo de construção do depósito e concluí-lo.",
+        "start": "No painel de construção, escolha “Pátio e depósito ferroviário” e construa-o no lote com o marcador vermelho ao norte da cidade. Aqui também, posicione-o você mesmo. Clique em “Próximo” para pular o prazo de construção do depósito e concluí-lo.",
+        "end": "No painel de construção, escolha “Pátio e depósito ferroviário” e construa-o no lote com o marcador vermelho ao norte da cidade. Aqui também, posicione-o você mesmo. Clique em “Próximo” para pular o prazo de construção do depósito e concluí-lo.",
+        "confirm": "No painel de construção, escolha “Pátio e depósito ferroviário” e construa-o no lote com o marcador vermelho ao norte da cidade. Aqui também, posicione-o você mesmo. Clique em “Próximo” para pular o prazo de construção do depósito e concluí-lo.",
+        "town": "No painel de construção, escolha “Pátio e depósito ferroviário” e construa-o no lote com o marcador vermelho ao norte da cidade. Aqui também, posicione-o você mesmo. Clique em “Próximo” para pular o prazo de construção do depósito e concluí-lo.",
+        "new": "No painel de construção, escolha “Pátio e depósito ferroviário” e construa-o no lote com o marcador vermelho ao norte da cidade. Aqui também, posicione-o você mesmo. Clique em “Próximo” para pular o prazo de construção do depósito e concluí-lo.",
+        "east": "No painel de construção, escolha “Pátio e depósito ferroviário” e construa-o no lote com o marcador vermelho ao norte da cidade. Aqui também, posicione-o você mesmo. Clique em “Próximo” para pular o prazo de construção do depósito e concluí-lo."
       },
       "step8": {
         "title": "Ajuste curvas e inclinações para conectar à linha principal",
-        "description": "Com “Via férrea”, parta do ponto de conexão no nível do solo, no lado leste do depósito, faça uma curva ampla para o leste passando pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e de inclinação, use os pontos intermediários amarelos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
-        "open": "Com “Via férrea”, parta do ponto de conexão no nível do solo, no lado leste do depósito, faça uma curva ampla para o leste passando pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e de inclinação, use os pontos intermediários amarelos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
-        "variant": "Com “Via férrea”, parta do ponto de conexão no nível do solo, no lado leste do depósito, faça uma curva ampla para o leste passando pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e de inclinação, use os pontos intermediários amarelos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
-        "start": "Com “Via férrea”, parta do ponto de conexão no nível do solo, no lado leste do depósito, faça uma curva ampla para o leste passando pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e de inclinação, use os pontos intermediários amarelos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
-        "end": "Com “Via férrea”, parta do ponto de conexão no nível do solo, no lado leste do depósito, faça uma curva ampla para o leste passando pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e de inclinação, use os pontos intermediários amarelos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
-        "confirm": "Com a “Via férrea”, saia do ponto de conexão no nível do solo, no lado leste do depósito, faça uma grande curva para o leste, passe pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e inclinação, use os pontos intermediários amarelos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
-        "town": "Com a “Via férrea”, saia do ponto de conexão no nível do solo, no lado leste do depósito, faça uma grande curva para o leste, passe pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e inclinação, use os pontos intermediários amarelos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
-        "new": "Com a “Via férrea”, saia do ponto de conexão no nível do solo, no lado leste do depósito, faça uma grande curva para o leste, passe pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e inclinação, use os pontos intermediários amarelos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
-        "east": "Com a “Via férrea”, saia do ponto de conexão no nível do solo, no lado leste do depósito, faça uma grande curva para o leste, passe pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e inclinação, use os pontos intermediários amarelos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle."
+        "description": "Com “Via férrea”, parta do ponto de conexão no nível do solo, no lado leste do depósito, faça uma curva ampla para o leste passando pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e de inclinação, use os pontos intermediários vermelhos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
+        "open": "Com “Via férrea”, parta do ponto de conexão no nível do solo, no lado leste do depósito, faça uma curva ampla para o leste passando pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e de inclinação, use os pontos intermediários vermelhos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
+        "variant": "Com “Via férrea”, parta do ponto de conexão no nível do solo, no lado leste do depósito, faça uma curva ampla para o leste passando pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e de inclinação, use os pontos intermediários vermelhos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
+        "start": "Com “Via férrea”, parta do ponto de conexão no nível do solo, no lado leste do depósito, faça uma curva ampla para o leste passando pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e de inclinação, use os pontos intermediários vermelhos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
+        "end": "Com “Via férrea”, parta do ponto de conexão no nível do solo, no lado leste do depósito, faça uma curva ampla para o leste passando pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e de inclinação, use os pontos intermediários vermelhos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
+        "confirm": "Com a “Via férrea”, saia do ponto de conexão no nível do solo, no lado leste do depósito, faça uma grande curva para o leste, passe pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e inclinação, use os pontos intermediários vermelhos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
+        "town": "Com a “Via férrea”, saia do ponto de conexão no nível do solo, no lado leste do depósito, faça uma grande curva para o leste, passe pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e inclinação, use os pontos intermediários vermelhos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
+        "new": "Com a “Via férrea”, saia do ponto de conexão no nível do solo, no lado leste do depósito, faça uma grande curva para o leste, passe pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e inclinação, use os pontos intermediários vermelhos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle.",
+        "east": "Com a “Via férrea”, saia do ponto de conexão no nível do solo, no lado leste do depósito, faça uma grande curva para o leste, passe pelo marcador a nordeste e conecte ao ponto de junção da linha principal, a 6 m de altura. Para não ultrapassar os limites de curvatura e inclinação, use os pontos intermediários vermelhos como referência. Depois de confirmar a forma com o botão direito, você pode ajustá-la arrastando os vértices e os pontos de controle."
       },
       "step9": {
         "title": "Leve energia da usina existente ao depósito",
@@ -331,8 +331,8 @@
       "homeLit": "A luz do teto está acesa! A energia da usina chegou à casa pela linha de transmissão e pela subestação.",
       "openRoad": "Clique no ícone de vias para abrir o painel de construção.",
       "selectRoad": "Em “Ruas”, escolha a via de 2 faixas no nível do solo. Só é possível selecionar os tipos permitidos.",
-      "placeStart": "Clique com o botão esquerdo dentro do círculo azul-claro para colocar o início da via.",
-      "placeEnd": "Clique com o botão esquerdo dentro do círculo amarelo para colocar o fim da via.",
+      "placeStart": "Clique com o botão esquerdo dentro do círculo azul para colocar o início da via.",
+      "placeEnd": "Clique com o botão esquerdo dentro do círculo vermelho para colocar o fim da via.",
       "finalizeRoad": "Clique com o botão direito na visualização 3D para confirmar a forma da via.",
       "confirmRoad": "Clique em “Confirmar” no painel de construção para salvar e, depois, clique no botão “Próximo”.",
       "failed": "Falha na preparação ou na comunicação. Se tentar novamente não resolver, saia e inicie o tutorial em uma nova cidade.",
@@ -345,7 +345,7 @@
       "title": "Faça comércio internacional",
       "description": "Uma fábrica local quer vender seus produtos no exterior. Exporte os alimentos da fábrica pelo porto e traga do país vizinho, por trem de carga, as mercadorias que faltam na cidade.",
       "step1": {
-        "description": "É preciso um cais de exportação para enviar ao exterior os alimentos produzidos nesta ilha. Construa um “Terminal de contêineres” no lote à beira-mar com o marcador amarelo. Como é um tutorial, o prazo de construção será pulado.",
+        "description": "É preciso um cais de exportação para enviar ao exterior os alimentos produzidos nesta ilha. Construa um “Terminal de contêineres” no lote à beira-mar com o marcador vermelho. Como é um tutorial, o prazo de construção será pulado.",
         "title": "Construa um porto de contêineres"
       },
       "step2": {
@@ -353,12 +353,12 @@
         "title": "Confira a exportação de alimentos"
       },
       "step3": {
-        "description": "Agora você já tem um lugar para importar e exportar por navio. Em seguida, vamos criar um lugar para importar e exportar mercadorias por ferrovia. Construa uma “Estação internacional de cargas” no lote com o marcador amarelo ao lado da via. Na fronteira leste, há uma via férrea que segue para o país vizinho e uma estação de cargas da fronteira.",
+        "description": "Agora você já tem um lugar para importar e exportar por navio. Em seguida, vamos criar um lugar para importar e exportar mercadorias por ferrovia. Construa uma “Estação internacional de cargas” no lote com o marcador vermelho ao lado da via. Na fronteira leste, há uma via férrea que segue para o país vizinho e uma estação de cargas da fronteira.",
         "title": "Construa a estação internacional de cargas"
       },
       "step4": {
         "open": "Abra “Vias, ferrovias e infraestrutura” no painel de ícones e, em “Ferrovias”, escolha “Plataforma de carga de contêineres”.",
-        "place": "Construa uma plataforma ao norte da estação internacional de cargas, paralela a ela. Clique com o botão esquerdo dentro do círculo azul-claro (oeste) para colocar o início e dentro do círculo amarelo (leste) para colocar o fim; depois, clique com o botão direito na visualização 3D para confirmar a forma. Mude “Lado da plataforma” para “Interno”, verifique se a plataforma fica do lado do edifício da estação (lado sul) e confirme. Ao terminar, clique no botão “Próximo”.",
+        "place": "Construa uma plataforma ao norte da estação internacional de cargas, paralela a ela. Clique com o botão esquerdo dentro do círculo azul (oeste) para colocar o início e dentro do círculo vermelho (leste) para colocar o fim; depois, clique com o botão direito na visualização 3D para confirmar a forma. Mude “Lado da plataforma” para “Interno”, verifique se a plataforma fica do lado do edifício da estação (lado sul) e confirme. Ao terminar, clique no botão “Próximo”.",
         "title": "Construa uma plataforma ao lado da estação"
       },
       "step5": {
@@ -367,7 +367,7 @@
       },
       "step6": {
         "title": "Construa um depósito",
-        "description": "Construa um “Pátio e depósito ferroviário” no lote com o marcador amarelo ao lado da via férrea. Como é um tutorial, ao clicar em “Próximo” o prazo de construção será pulado e a obra ficará pronta."
+        "description": "Construa um “Pátio e depósito ferroviário” no lote com o marcador vermelho ao lado da via férrea. Como é um tutorial, ao clicar em “Próximo” o prazo de construção será pulado e a obra ficará pronta."
       },
       "step7": {
         "title": "Ligue o depósito à linha principal",
@@ -394,7 +394,7 @@
         "title": "Confira o veio de minério"
       },
       "step2": {
-        "description": "Construa uma “Mina de metal” no lote amarelo sobre o veio de minério a sudeste. Como é um tutorial, o prazo de construção será pulado.",
+        "description": "Construa uma “Mina de metal” no lote com o marcador vermelho sobre o veio de minério a sudeste. Como é um tutorial, o prazo de construção será pulado.",
         "title": "Construa a mina"
       },
       "step3": {
@@ -406,7 +406,7 @@
         "title": "Construa o terminal de descarga perto do porto"
       },
       "step5": {
-        "description": "Construa um “Porto de granéis” no lote amarelo à beira-mar.",
+        "description": "Construa um “Porto de granéis” no lote com o marcador vermelho à beira-mar.",
         "title": "Construa o porto de granéis"
       },
       "step6": {
@@ -449,7 +449,7 @@
       "title": "Desenvolva o turismo",
       "description": "A ilha não tem porto nem hospedagem para receber os visitantes de suas ruínas, nem uma linha de ônibus para eles. Construa um hotel perto das ruínas e crie uma linha de ônibus do terminal de passageiros até lá. Quando os turistas chegarem, confira quantos usam o ônibus e quanto vende o restaurante em frente às ruínas.",
       "step1": {
-        "description": "Construa um “Hotel resort” no lote com o marcador amarelo a oeste das ruínas antigas. Como é um tutorial, o prazo de construção será pulado.",
+        "description": "Construa um “Hotel resort” no lote com o marcador vermelho a oeste das ruínas antigas. Como é um tutorial, o prazo de construção será pulado.",
         "title": "Construa um hotel perto das ruínas"
       },
       "step2": {
@@ -457,7 +457,7 @@
         "title": "Construa o terminal de navios de cruzeiro"
       },
       "step3": {
-        "description": "Os turistas não têm carro próprio, então é preciso oferecer transporte público. Em “Transporte público” → “Criar linha”, escolha “Linha de ônibus”. Nas vias com marcadores amarelos, coloque paradas nesta ordem: porto → em frente às casas → em frente às ruínas → em frente às casas e, por fim, clique na parada do porto para fechar o circuito. Defina a tarifa em 0 e o intervalo entre partidas desejado em 1 minuto e confirme.",
+        "description": "Os turistas não têm carro próprio, então é preciso oferecer transporte público. Em “Transporte público” → “Criar linha”, escolha “Linha de ônibus”. Nas vias com marcadores vermelhos, coloque paradas nesta ordem: porto → em frente às casas → em frente às ruínas → em frente às casas e, por fim, clique na parada do porto para fechar o circuito. Defina a tarifa em 0 e o intervalo entre partidas desejado em 1 minuto e confirme.",
         "title": "Crie uma linha de ônibus entre o porto e as ruínas"
       },
       "step4": {
@@ -484,7 +484,7 @@
       "description": "Esta cidade à beira da baía ainda não tem porto nem instalações de petróleo. Aterre uma área no mar para construir um píer para petroleiros e leve até ele, por oleoduto, o petróleo do campo submarino para exportação. Construa uma ponte pênsil na entrada da baía e ligue a ilha à cidade por balsa.",
       "step1": {
         "title": "Planeje uma obra de aterro",
-        "description": "Para fazer um porto, é preciso um cais onde navios grandes possam atracar e terreno para construir as instalações. Aterre o mar no fundo da baía para criar o terreno do porto. Clique no ícone de Terraplenagem, clique com o botão esquerdo nos 4 marcadores amarelos em ordem para desenhar a área e clique com o botão direito para fechá-la. Verifique se o tipo de orçamento está como “Aterro” e confirme a obra."
+        "description": "Para fazer um porto, é preciso um cais onde navios grandes possam atracar e terreno para construir as instalações. Aterre o mar no fundo da baía para criar o terreno do porto. Clique no ícone de Terraplenagem, clique com o botão esquerdo nos 4 marcadores vermelhos em ordem para desenhar a área e clique com o botão direito para fechá-la. Verifique se o tipo de orçamento está como “Aterro” e confirme a obra."
       },
       "step2": {
         "title": "Conclua o aterro",
@@ -496,24 +496,24 @@
       },
       "step4": {
         "title": "Construa o píer de petroleiros",
-        "description": "Os petroleiros que transportam petróleo bruto são navios grandes, por isso um porto só pode ser construído onde o mar diante do cais é profundo o bastante. O cais do aterro dá para águas profundas, o que é ideal para um porto. Clique no ícone de edifícios, escolha “Píer de petroleiros” na categoria “Portos”, clique com o botão esquerdo dentro do círculo amarelo sobre o cais para definir o local e clique em “Confirmar” no painel de construção. Nesta lição, o prazo de construção é pulado."
+        "description": "Os petroleiros que transportam petróleo bruto são navios grandes, por isso um porto só pode ser construído onde o mar diante do cais é profundo o bastante. O cais do aterro dá para águas profundas, o que é ideal para um porto. Clique no ícone de edifícios, escolha “Píer de petroleiros” na categoria “Portos”, clique com o botão esquerdo dentro do círculo vermelho sobre o cais para definir o local e clique em “Confirmar” no painel de construção. Nesta lição, o prazo de construção é pulado."
       },
       "step5": {
         "title": "Construa uma ponte suspensa na entrada da baía",
-        "description": "A via expressa está interrompida nas duas margens da entrada da baía. A entrada da baía tem 1,6 km de largura, e uma ponte comum apoiada em fileiras de pilares não consegue atravessá-la, então ligue as margens com uma ponte suspensa, capaz de vencer uma grande distância de uma só vez. Abra “Vias, ferrovias e infraestrutura” no painel de ícones, escolha “Ponte suspensa de 4 faixas” em “Vias expressas” e trace-a da ponta norte (círculo azul-claro) até a ponta sul (círculo amarelo). Clique com o botão direito para confirmar a forma, clique em “Confirmar” no painel de construção e depois em “Próximo”."
+        "description": "A via expressa está interrompida nas duas margens da entrada da baía. A entrada da baía tem 1,6 km de largura, e uma ponte comum apoiada em fileiras de pilares não consegue atravessá-la, então ligue as margens com uma ponte suspensa, capaz de vencer uma grande distância de uma só vez. Abra “Vias, ferrovias e infraestrutura” no painel de ícones, escolha “Ponte suspensa de 4 faixas” em “Vias expressas” e trace-a da ponta norte (círculo azul) até a ponta sul (círculo vermelho). Clique com o botão direito para confirmar a forma, clique em “Confirmar” no painel de construção e depois em “Próximo”."
       },
       "step6": {
         "title": "Encontre o campo de petróleo submarino",
         "description": "Agora, vamos aproveitar os recursos do mar. Antes de construir o terminal de petróleo, verifique se há um campo de petróleo no fundo do mar ali perto. Clique em “Exibição” no cockpit para abrir o painel Exibição.",
-        "show": "Nas abas verticais, escolha “Recursos naturais” e mude para “Visível”. Você verá um campo de petróleo se estendendo pelo fundo da baía. Clique no campo de petróleo perto do marcador amarelo para abrir os detalhes."
+        "show": "Nas abas verticais, escolha “Recursos naturais” e mude para “Visível”. Você verá um campo de petróleo se estendendo pelo fundo da baía. Clique no campo de petróleo perto do marcador vermelho para abrir os detalhes."
       },
       "step7": {
         "title": "Construa o terminal de petróleo",
-        "description": "O petróleo bruto extraído do campo submarino é enviado por oleoduto até o terminal de petróleo na costa e, de lá, vendido no mercado. O terminal de petróleo é construído de frente para o cais, onde o oleoduto pode chegar. Clique no ícone de edifícios, escolha “Terminal de oleodutos” na categoria “Portos”, clique com o botão esquerdo dentro do círculo amarelo sobre o cais para definir o local e clique em “Confirmar” no painel de construção. Nesta lição, o prazo de construção é pulado."
+        "description": "O petróleo bruto extraído do campo submarino é enviado por oleoduto até o terminal de petróleo na costa e, de lá, vendido no mercado. O terminal de petróleo é construído de frente para o cais, onde o oleoduto pode chegar. Clique no ícone de edifícios, escolha “Terminal de oleodutos” na categoria “Portos”, clique com o botão esquerdo dentro do círculo vermelho sobre o cais para definir o local e clique em “Confirmar” no painel de construção. Nesta lição, o prazo de construção é pulado."
       },
       "step8": {
         "title": "Construa a plataforma de petróleo",
-        "description": "A plataforma de petróleo, que extrai o petróleo bruto, precisa ser construída no mar, bem em cima do campo de petróleo. Clique no ícone de edifícios, escolha “Plataforma de petróleo offshore” na categoria “Agricultura e recursos”, clique com o botão esquerdo dentro do círculo amarelo sobre o mar para definir o local e clique em “Confirmar” no painel de construção. Nesta lição, o prazo de construção é pulado."
+        "description": "A plataforma de petróleo, que extrai o petróleo bruto, precisa ser construída no mar, bem em cima do campo de petróleo. Clique no ícone de edifícios, escolha “Plataforma de petróleo offshore” na categoria “Agricultura e recursos”, clique com o botão esquerdo dentro do círculo vermelho sobre o mar para definir o local e clique em “Confirmar” no painel de construção. Nesta lição, o prazo de construção é pulado."
       },
       "step9": {
         "title": "Ligue tudo com um oleoduto",
@@ -525,7 +525,7 @@
       },
       "step11": {
         "title": "Construa um cais de balsa",
-        "description": "A ilha ao largo não tem como chegar à cidade. Para que os moradores da ilha possam ir à cidade, vamos abrir uma linha de balsa. Primeiro, construa um cais de balsa na margem da cidade. Abra “Vias, ferrovias e infraestrutura” no painel de ícones, escolha “Cais de balsa” em “Rotas marítimas” e trace-o da terra (círculo azul-claro) até o mar (círculo amarelo). Clique com o botão direito para confirmar a forma, clique em “Confirmar” no painel de construção e depois em “Próximo”."
+        "description": "A ilha ao largo não tem como chegar à cidade. Para que os moradores da ilha possam ir à cidade, vamos abrir uma linha de balsa. Primeiro, construa um cais de balsa na margem da cidade. Abra “Vias, ferrovias e infraestrutura” no painel de ícones, escolha “Cais de balsa” em “Rotas marítimas” e trace-o da terra (círculo azul) até o mar (círculo vermelho). Clique com o botão direito para confirmar a forma, clique em “Confirmar” no painel de construção e depois em “Próximo”."
       },
       "step12": {
         "title": "Trace a rota da balsa",

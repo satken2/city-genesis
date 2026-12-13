@@ -19,6 +19,9 @@ public sealed class TutorialRuntime : MonoBehaviour
     private string lastCameraKey;
     private CameraRule pendingCamera;
     private const float CameraMoveSeconds = 1.5f;
+    // Linear-space overlay vertex colors chosen to stay vivid and high-contrast against bright terrain and water.
+    private static readonly Color MarkerColor = new Color(1f, 0.015f, 0.015f);
+    private static readonly Color StartMarkerColor = new Color(0f, 0.03f, 0.68f);
     public static bool BlocksWorldInput => Instance != null && Instance.current?.active == true && Instance.current.world.mode == "blocked";
     public static bool PathRestricted => Instance != null && Instance.current?.active == true && Instance.current.world.path != null;
     public static PathRule CurrentPath => PathRestricted ? Instance.current.world.path : null;
@@ -144,11 +147,11 @@ public sealed class TutorialRuntime : MonoBehaviour
         {
             // Draw the actual acceptance radius on the surface, rather than a fixed screen size. Even for elevated points, acceptance uses horizontal distance.
             for (int index = 0; index < 2; index++)
-                AddRing(SurfacePoint(current.world.path.points[index]) + Vector3.up * .1f, current.world.path.radius, index == 0 ? Color.cyan : Color.yellow);
-            overlay.AddDashedLine(GroundPoint(current.world.path.points[0]) + Vector3.up * .1f, GroundPoint(current.world.path.points[1]) + Vector3.up * .1f, Color.yellow, 3);
+                AddRing(SurfacePoint(current.world.path.points[index]) + Vector3.up * .1f, current.world.path.radius, index == 0 ? StartMarkerColor : MarkerColor);
+            overlay.AddDashedLine(GroundPoint(current.world.path.points[0]) + Vector3.up * .1f, GroundPoint(current.world.path.points[1]) + Vector3.up * .1f, MarkerColor, 3);
         }
-        else foreach (var marker in current.world.markers ?? Array.Empty<float[]>()) overlay.AddCircle(GroundPoint(marker) + Vector3.up * .1f, 14f, Color.yellow);
-        if (current.world.building != null) AddRing(SurfacePoint(current.world.building.point) + Vector3.up * .1f, current.world.building.radius, Color.yellow);
+        else foreach (var marker in current.world.markers ?? Array.Empty<float[]>()) overlay.AddCircle(GroundPoint(marker) + Vector3.up * .1f, 14f, MarkerColor);
+        if (current.world.building != null) AddRing(SurfacePoint(current.world.building.point) + Vector3.up * .1f, current.world.building.radius, MarkerColor);
         overlay.EndFrame(Camera.main);
     }
     private void AddRing(Vector3 center, float radius, Color color)

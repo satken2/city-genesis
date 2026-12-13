@@ -31,7 +31,7 @@
       },
       "step6": {
         "title": "Jatka tietä",
-        "description": "Nyt rakennat asuinalueen, jolle uudet asukkaat voivat muuttaa. Ilman tieyhteyttä ihmiset eivät pääse kotien ja työpaikkojen välillä, eivätkä tavarat kulje. Jatka ensin kaupungin itä–länsisuuntaista katua länteen ja rakenna tie asuinalueelle. Avaa rakennuspaneeli painamalla kuvakepaneelin ”Tiet, raiteet ja infra” -painiketta.",
+        "description": "Pormestarina voit tietysti rakentaa teitä myös itse käsin. Kokeile jatkaa kaupungin itä–länsisuuntaista katua länteen ja rakenna tie asuinalueelle. Avaa rakennuspaneeli painamalla kuvakepaneelin ”Tiet, raiteet ja infra” -painiketta.",
         "confirm": "Tien varren maa jaetaan tonteiksi, kun tie valmistuu. Tontin koon voi valita rakennuspaneelin kohdasta ”Valmistuessa luotavat tienvarsitontit” erikseen tien kummallekin puolelle. Valitse koko sen mukaan, millaisia rakennuksia haluat: asuinalueelle pienehköt tontit, tehtaille ja maatiloille suuret. Nyt alueesta tulee asuinalue, joten jätä asetus ennalleen. Tallenna painamalla rakennuspaneelin ”Vahvista”-painiketta ja paina sitten ”Seuraava”."
       },
       "step7": {
@@ -62,7 +62,7 @@
       },
       "step13": {
         "title": "Tarkista tontti",
-        "description": "Kaupunginosalle asetetut määräykset koskevat kaikkia sen tontteja. Napsauta keltaisella merkillä merkittyä tonttia ja avaa sen tiedot."
+        "description": "Kaupunginosalle asetetut määräykset koskevat kaikkia sen tontteja. Napsauta punaisella merkillä merkittyä tonttia ja avaa sen tiedot."
       },
       "step14": {
         "title": "Määräykset ovat voimassa",
@@ -70,7 +70,7 @@
       },
       "step15": {
         "title": "Rakenna asuntoja",
-        "description": "Hanki nyt asunnot. Yleensä yksityiset rakentavat asuntoja automaattisesti, kun asukkaita on tulossa, mutta rakentamalla kunnallisia asuntoja kaupunki voi korjata asuntopulan heti. Rakenna nyt kunnallinen kerrostalo. Paina kuvakepaneelin ”Rakentaminen”-painiketta.",
+        "description": "Rakennetaan kunnallisia asuntoja. Yleensä yksityiset rakentavat asuntoja automaattisesti, kun asukkaita on tulossa, mutta rakentamalla kunnallisia asuntoja kaupunki voi korjata asuntopulan heti. Paina kuvakepaneelin ”Rakentaminen”-painiketta.",
         "select": "Valitse ”Asuminen”-luokasta ”Kerrostalo”, valitse rakennuspaikaksi mikä tahansa uuden kaupunginosan tontti napsauttamalla ja paina ”Vahvista”."
       },
       "step16": {
@@ -79,16 +79,16 @@
       },
       "step17": {
         "title": "Tarkista, tuleeko sähköä",
-        "description": "Katsotaan yhden kotitalouden tilannetta ja tarkistetaan, saavatko kaupungin asukkaat sähköä.\nNapsauta keltaisella merkillä osoitettua kerrostaloa. Valitse kotitalous välilehden ”Rakennustiedot” kohdasta ”Vuokralaiset”.",
+        "description": "Katsotaan yhden kotitalouden tilannetta ja tarkistetaan, saavatko kaupungin asukkaat sähköä.\nNapsauta punaisella merkillä osoitettua kerrostaloa. Valitse kotitalous välilehden ”Rakennustiedot” kohdasta ”Vuokralaiset”.",
         "visit": "Paneelin yläreunan ”Vieraile kotona” -painikkeella pääset katsomaan kotitalouden asuntoa sisältä. Kurkistetaan sisään."
       },
       "step18": {
         "title": "Rakenna aurinkovoimala",
-        "description": "Sähkön jakeluun tarvitaan ensin voimalaitos, joka tuottaa sähköä. Rakenna ”Aurinkovoimala” keltaisella merkillä merkitylle tontille. Tavallisesti valmistuminen vie aikaa, mutta opetusohjelmassa rakennusaika ohitetaan."
+        "description": "Sähkön jakeluun tarvitaan ensin voimalaitos, joka tuottaa sähköä. Rakenna ”Aurinkovoimala” punaisella merkillä merkitylle tontille. Tavallisesti valmistuminen vie aikaa, mutta opetusohjelmassa rakennusaika ohitetaan."
       },
       "step19": {
         "title": "Rakenna sähköasema",
-        "description": "Voimalaitoksen tuottamaa suurjännitesähköä ei voi sellaisenaan käyttää kodeissa. Sähköasema muuntaa sen kotitalouksille sopivaksi ja jakaa sen tieyhteyden päässä oleviin ympäröiviin rakennuksiin. Rakenna ”Sähköasema” kerrostalon lähellä olevalle keltaisella merkillä merkitylle tontille."
+        "description": "Voimalaitoksen tuottamaa suurjännitesähköä ei voi sellaisenaan käyttää kodeissa. Sähköasema muuntaa sen kotitalouksille sopivaksi ja jakaa sen tieyhteyden päässä oleviin ympäröiviin rakennuksiin. Rakenna ”Sähköasema” kerrostalon lähellä olevalle punaisella merkillä merkitylle tontille."
       },
       "step20": {
         "title": "Yhdistä voimalinjalla",
@@ -100,20 +100,20 @@
       },
       "step22": {
         "title": "Tarkista valot uudelleen",
-        "description": "Käy uudelleen samassa kodissa keltaisen merkin kohdalla. Jos siellä on yhä pimeää, poistu Esc-näppäimellä, anna ajan kulua ja palaa."
+        "description": "Käy uudelleen samassa kodissa punaisen merkin kohdalla. Jos siellä on yhä pimeää, poistu Esc-näppäimellä, anna ajan kulua ja palaa."
       },
       "step23": {
         "title": "Etsi vesilähde",
         "description": "Seuraavaksi vesihuolto. Vesijohtovesi pumpataan maan alta ja johdetaan kaupunkiin. Selvitä ensin, mistä vettä voi pumpata. Avaa näkymäpaneeli painamalla ohjaamon ”Näkymä”-painiketta.",
-        "show": "Valitse pystysuorista välilehdistä ”Luonnonvarat” ja vaihda asetukseksi ”Näytä”. Vesilähteet näkyvät kartalla vaaleansinisinä. Napsauta keltaisella merkillä merkittyä vesilähdettä ja avaa sen tiedot."
+        "show": "Valitse pystysuorista välilehdistä ”Luonnonvarat” ja vaihda asetukseksi ”Näytä”. Vesilähteet näkyvät kartalla vaaleansinisinä. Napsauta punaisella merkillä merkittyä vesilähdettä ja avaa sen tiedot."
       },
       "step24": {
         "title": "Rakenna pohjavesipumppu",
-        "description": "Pohjavesipumppu pumppaa vettä maan alta, joten se on rakennettava vesilähteen kohdalle. Toimiakseen se tarvitsee myös sähköä ja työntekijöitä, ja siksi sähkö vedettiin ensin. Rakenna ”Pohjavesipumppu” vesilähteen päällä olevalle keltaisella merkillä merkitylle tontille. Opetusohjelmassa rakennusaika ohitetaan."
+        "description": "Pohjavesipumppu pumppaa vettä maan alta, joten se on rakennettava vesilähteen kohdalle. Toimiakseen se tarvitsee myös sähköä ja työntekijöitä, ja siksi sähkö vedettiin ensin. Rakenna ”Pohjavesipumppu” vesilähteen päällä olevalle punaisella merkillä merkitylle tontille. Opetusohjelmassa rakennusaika ohitetaan."
       },
       "step25": {
         "title": "Rakenna vesipumppaamo",
-        "description": "Pumpattua vettä ei voi sellaisenaan jakaa kotitalouksiin. Samaan tapaan kuin sähköasema jakaa sähköä, vesipumppaamo jakaa vettä tieyhteyden päässä oleviin ympäröiviin rakennuksiin. Rakenna ”Vesipumppaamo” kerrostalon lähellä olevalle keltaisella merkillä merkitylle tontille."
+        "description": "Pumpattua vettä ei voi sellaisenaan jakaa kotitalouksiin. Samaan tapaan kuin sähköasema jakaa sähköä, vesipumppaamo jakaa vettä tieyhteyden päässä oleviin ympäröiviin rakennuksiin. Rakenna ”Vesipumppaamo” kerrostalon lähellä olevalle punaisella merkillä merkitylle tontille."
       },
       "step26": {
         "title": "Yhdistä siirtovesijohdolla",
@@ -244,27 +244,27 @@
       },
       "step7": {
         "title": "Rakenna varikko",
-        "description": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle keltaiselle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
-        "open": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle keltaiselle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
-        "variant": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle keltaiselle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
-        "start": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle keltaiselle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
-        "end": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle keltaiselle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
-        "confirm": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle keltaiselle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
-        "town": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle keltaiselle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
-        "new": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle keltaiselle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
-        "east": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle keltaiselle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen."
+        "description": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle punaisella merkillä merkitylle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
+        "open": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle punaisella merkillä merkitylle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
+        "variant": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle punaisella merkillä merkitylle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
+        "start": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle punaisella merkillä merkitylle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
+        "end": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle punaisella merkillä merkitylle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
+        "confirm": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle punaisella merkillä merkitylle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
+        "town": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle punaisella merkillä merkitylle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
+        "new": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle punaisella merkillä merkitylle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
+        "east": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle punaisella merkillä merkitylle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen."
       },
       "step8": {
         "title": "Säädä kaarteet ja kaltevuus ja liitä pääväylään",
-        "description": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä keltaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
-        "open": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä keltaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
-        "variant": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä keltaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
-        "start": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä keltaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
-        "end": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä keltaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
-        "confirm": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä keltaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
-        "town": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä keltaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
-        "new": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä keltaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
-        "east": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä keltaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä."
+        "description": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä punaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
+        "open": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä punaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
+        "variant": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä punaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
+        "start": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä punaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
+        "end": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä punaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
+        "confirm": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä punaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
+        "town": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä punaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
+        "new": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä punaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
+        "east": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä punaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä."
       },
       "step9": {
         "title": "Johda sähkö voimalaitokselta varikolle",
@@ -331,8 +331,8 @@
       "homeLit": "Kattolamppu palaa! Sähkö kulkee voimalasta sähkölinjan ja sähköaseman kautta kotiin.",
       "openRoad": "Avaa rakennuspaneeli tiekuvakkeesta.",
       "selectRoad": "Valitse kohdasta ”Kadut” maantason 2-kaistainen katu. Vain sallittu tyyppi on valittavissa.",
-      "placeStart": "Aseta tien alkupiste napsauttamalla hiiren vasemmalla painikkeella vaaleansinisen ympyrän sisällä.",
-      "placeEnd": "Aseta tien loppupiste napsauttamalla hiiren vasemmalla painikkeella keltaisen ympyrän sisällä.",
+      "placeStart": "Aseta tien alkupiste napsauttamalla hiiren vasemmalla painikkeella sinisen ympyrän sisällä.",
+      "placeEnd": "Aseta tien loppupiste napsauttamalla hiiren vasemmalla painikkeella punaisen ympyrän sisällä.",
       "finalizeRoad": "Viimeistele tien muoto napsauttamalla 3D-näkymää hiiren oikealla painikkeella.",
       "confirmRoad": "Tallenna painamalla rakennuspaneelin ”Vahvista” ja paina sitten ”Seuraava”.",
       "failed": "Valmistelu tai tiedonsiirto epäonnistui. Jos uusi yritys ei auta, lopeta ja aloita opetusohjelma uudessa kaupungissa.",
@@ -345,7 +345,7 @@
       "title": "Aloita kansainvälinen kauppa",
       "description": "Paikallinen tehdas haluaa myydä tuotteitaan ulkomaille. Vie tehtaan elintarvikkeita sataman kautta ulkomaille ja tuo naapurimaasta tavarajunalla tuotteita, joista kaupungissa on pulaa.",
       "step1": {
-        "description": "Saarella tuotettujen elintarvikkeiden vientiin tarvitaan vientisatama. Rakenna ”Konttiterminaali” rannikon tontille, jolla on keltainen merkki. Koska kyseessä on opetusohjelma, rakennusaika ohitetaan.",
+        "description": "Saarella tuotettujen elintarvikkeiden vientiin tarvitaan vientisatama. Rakenna ”Konttiterminaali” rannikon tontille, jolla on punainen merkki. Koska kyseessä on opetusohjelma, rakennusaika ohitetaan.",
         "title": "Rakenna konttisatama"
       },
       "step2": {
@@ -353,12 +353,12 @@
         "title": "Tarkista elintarvikkeiden vienti"
       },
       "step3": {
-        "description": "Nyt sinulla on paikka, jossa tuodaan ja viedään tavaraa laivoilla. Rakennetaan seuraavaksi paikka, jossa tavaraa tuodaan ja viedään rautateitse. Rakenna ”Kansainvälinen rahtiasema” tien varren tontille, jolla on keltainen merkki. Itärajalla on naapurimaahan johtava raide ja rajan rahtiasema.",
+        "description": "Nyt sinulla on paikka, jossa tuodaan ja viedään tavaraa laivoilla. Rakennetaan seuraavaksi paikka, jossa tavaraa tuodaan ja viedään rautateitse. Rakenna ”Kansainvälinen rahtiasema” tien varren tontille, jolla on punainen merkki. Itärajalla on naapurimaahan johtava raide ja rajan rahtiasema.",
         "title": "Rakenna kansainvälinen rahtiasema"
       },
       "step4": {
         "open": "Avaa kuvakepaneelista ”Tiet, raiteet ja infra” ja valitse kohdasta ”Rautatiet” ”Konttirahtilaituri”.",
-        "place": "Rakenna laituri kansainvälisen rahtiaseman pohjoispuolelle aseman suuntaisesti. Aseta alkupiste napsauttamalla hiiren vasemmalla painikkeella vaaleansinisen ympyrän sisällä (länsi) ja loppupiste keltaisen ympyrän sisällä (itä) ja viimeistele muoto napsauttamalla 3D-näkymää oikealla painikkeella. Vaihda ”Laiturin puoli” asentoon ”Sisäpuoli” ja varmista ennen vahvistamista, että laituri tulee asemarakennuksen puolelle (etelään). Kun olet valmis, paina ”Seuraava”.",
+        "place": "Rakenna laituri kansainvälisen rahtiaseman pohjoispuolelle aseman suuntaisesti. Aseta alkupiste napsauttamalla hiiren vasemmalla painikkeella sinisen ympyrän sisällä (länsi) ja loppupiste punaisen ympyrän sisällä (itä) ja viimeistele muoto napsauttamalla 3D-näkymää oikealla painikkeella. Vaihda ”Laiturin puoli” asentoon ”Sisäpuoli” ja varmista ennen vahvistamista, että laituri tulee asemarakennuksen puolelle (etelään). Kun olet valmis, paina ”Seuraava”.",
         "title": "Rakenna laituri aseman viereen"
       },
       "step5": {
@@ -367,7 +367,7 @@
       },
       "step6": {
         "title": "Rakenna varikko",
-        "description": "Rakenna ”Junavarikko” raiteen varren tontille, jolla on keltainen merkki. Kun painat ”Seuraava”, rakennusaika ohitetaan, koska kyseessä on opetusohjelma, ja varikko valmistuu."
+        "description": "Rakenna ”Junavarikko” raiteen varren tontille, jolla on punainen merkki. Kun painat ”Seuraava”, rakennusaika ohitetaan, koska kyseessä on opetusohjelma, ja varikko valmistuu."
       },
       "step7": {
         "title": "Liitä varikko pääväylään",
@@ -394,7 +394,7 @@
         "title": "Tarkista malmio"
       },
       "step2": {
-        "description": "Rakenna ”Metallikaivos” kaakkoisen malmion päällä olevalle keltaiselle tontille. Koska kyseessä on opetusohjelma, rakennusaika ohitetaan.",
+        "description": "Rakenna ”Metallikaivos” kaakkoisen malmion päällä olevalle punaisella merkillä merkitylle tontille. Koska kyseessä on opetusohjelma, rakennusaika ohitetaan.",
         "title": "Rakenna kaivos"
       },
       "step3": {
@@ -406,7 +406,7 @@
         "title": "Rakenna purkuasema sataman lähelle"
       },
       "step5": {
-        "description": "Rakenna ”Bulkkisatama” rannikon keltaiselle tontille.",
+        "description": "Rakenna ”Bulkkisatama” rannikon punaisella merkillä merkitylle tontille.",
         "title": "Rakenna bulkkisatama"
       },
       "step6": {
@@ -449,7 +449,7 @@
       "title": "Kehitä matkailua",
       "description": "Saaren raunioille saapuville matkailijoille ei ole satamaa, majoitusta eikä bussilinjaa. Rakenna hotelli raunioiden lähelle ja järjestä sinne bussiyhteys matkustajaterminaalista. Kun turistit saapuvat, tarkista bussin matkustajamäärä ja raunioiden luona olevan ravintolan myynti.",
       "step1": {
-        "description": "Rakenna ”Lomahotelli” muinaisten raunioiden länsipuolelle tontille, jolla on keltainen merkki. Koska kyseessä on opetusohjelma, rakennusaika ohitetaan.",
+        "description": "Rakenna ”Lomahotelli” muinaisten raunioiden länsipuolelle tontille, jolla on punainen merkki. Koska kyseessä on opetusohjelma, rakennusaika ohitetaan.",
         "title": "Rakenna hotelli raunioiden viereen"
       },
       "step2": {
@@ -457,7 +457,7 @@
         "title": "Rakenna risteilyterminaali"
       },
       "step3": {
-        "description": "Matkailijoilla ei ole omaa autoa, joten tarvitaan joukkoliikennettä. Valitse ”Joukkoliikenne” → ”Uusi linja” ja tyypiksi ”Bussilinja”. Sijoita pysäkit keltaisilla merkeillä merkityille teille järjestyksessä satama → asuintalot → rauniot → asuintalot ja sulje kierros lopuksi napsauttamalla sataman pysäkkiä. Aseta lipun hinnaksi 0 ja tavoitevuoroväliksi 1 minuutti ja vahvista.",
+        "description": "Matkailijoilla ei ole omaa autoa, joten tarvitaan joukkoliikennettä. Valitse ”Joukkoliikenne” → ”Uusi linja” ja tyypiksi ”Bussilinja”. Sijoita pysäkit punaisilla merkeillä merkityille teille järjestyksessä satama → asuintalot → rauniot → asuintalot ja sulje kierros lopuksi napsauttamalla sataman pysäkkiä. Aseta lipun hinnaksi 0 ja tavoitevuoroväliksi 1 minuutti ja vahvista.",
         "title": "Perusta bussilinja satamasta raunioille"
       },
       "step4": {
@@ -484,7 +484,7 @@
       "description": "Lahden rannalla sijaitsevassa kaupungissa ei vielä ole satamaa eikä öljylaitoksia. Täytä merta säiliöaluslaituria varten ja johda raakaöljy vedenalaiselta öljykentältä putkea pitkin laituriin vietäväksi. Rakenna lahden suulle riippusilta ja avaa kaupungista lauttayhteys saareen.",
       "step1": {
         "title": "Suunnittele maantäyttö",
-        "description": "Satama tarvitsee laiturin, johon suuret laivat voivat kiinnittyä, ja maata laitoksille. Täytä merta lahden pohjukassa, niin satamalle syntyy maata. Paina maanrakennuskuvaketta, piirrä alue napsauttamalla neljää keltaista merkkiä järjestyksessä hiiren vasemmalla painikkeella ja sulje se oikealla painikkeella. Varmista, että arvion tyyppi on ”Täyttö”, ja vahvista työ."
+        "description": "Satama tarvitsee laiturin, johon suuret laivat voivat kiinnittyä, ja maata laitoksille. Täytä merta lahden pohjukassa, niin satamalle syntyy maata. Paina maanrakennuskuvaketta, piirrä alue napsauttamalla neljää punaista merkkiä järjestyksessä hiiren vasemmalla painikkeella ja sulje se oikealla painikkeella. Varmista, että arvion tyyppi on ”Täyttö”, ja vahvista työ."
       },
       "step2": {
         "title": "Viimeistele täyttömaa",
@@ -496,24 +496,24 @@
       },
       "step4": {
         "title": "Rakenna tankkerilaituri",
-        "description": "Raakaöljyä kuljettavat tankkerit ovat suuria laivoja, joten satama voidaan rakentaa vain paikkaan, jossa laiturin edessä on riittävän syvää vettä. Täyttömaan laiturin edessä on syvää vettä, joten se sopii satamaksi. Paina rakennuskuvaketta, valitse luokasta ”Satamat” ”Tankkerilaituri”, valitse paikka napsauttamalla laiturilla olevan keltaisen ympyrän sisällä hiiren vasemmalla painikkeella ja paina rakennuspaneelin ”Vahvista”. Tässä opetusohjelmassa rakennusaika ohitetaan."
+        "description": "Raakaöljyä kuljettavat tankkerit ovat suuria laivoja, joten satama voidaan rakentaa vain paikkaan, jossa laiturin edessä on riittävän syvää vettä. Täyttömaan laiturin edessä on syvää vettä, joten se sopii satamaksi. Paina rakennuskuvaketta, valitse luokasta ”Satamat” ”Tankkerilaituri”, valitse paikka napsauttamalla laiturilla olevan punaisen ympyrän sisällä hiiren vasemmalla painikkeella ja paina rakennuspaneelin ”Vahvista”. Tässä opetusohjelmassa rakennusaika ohitetaan."
       },
       "step5": {
         "title": "Rakenna riippusilta lahden suulle",
-        "description": "Moottoritie katkeaa lahden suun molemmilla rannoilla. Lahden suu on 1,6 km leveä, eikä sitä voi ylittää tavallisella pilarisillalla, joten yhdistä rannat riippusillalla, joka ylittää pitkän matkan yhdellä jänteellä. Avaa kuvakepaneelista ”Tiet, raiteet ja infra”, valitse kohdasta ”Moottoritiet” ”Nelikaistainen riippusilta” ja vedä se pohjoisesta päästä (vaaleansininen ympyrä) eteläiseen päähän (keltainen ympyrä). Viimeistele muoto oikealla painikkeella, paina rakennuspaneelin ”Vahvista” ja paina sitten ”Seuraava”."
+        "description": "Moottoritie katkeaa lahden suun molemmilla rannoilla. Lahden suu on 1,6 km leveä, eikä sitä voi ylittää tavallisella pilarisillalla, joten yhdistä rannat riippusillalla, joka ylittää pitkän matkan yhdellä jänteellä. Avaa kuvakepaneelista ”Tiet, raiteet ja infra”, valitse kohdasta ”Moottoritiet” ”Nelikaistainen riippusilta” ja vedä se pohjoisesta päästä (sininen ympyrä) eteläiseen päähän (punainen ympyrä). Viimeistele muoto oikealla painikkeella, paina rakennuspaneelin ”Vahvista” ja paina sitten ”Seuraava”."
       },
       "step6": {
         "title": "Etsi merenalainen öljykenttä",
         "description": "Seuraavaksi hyödynnetään meren luonnonvaroja. Tarkista ennen öljyterminaalin rakentamista, onko lähistön merenpohjassa öljykenttää. Avaa näkymäpaneeli painamalla ohjaamon ”Näkymä”.",
-        "show": "Valitse pystysuuntaisista välilehdistä ”Luonnonvarat” ja vaihda se tilaan ”Näytä”. Näet lahden pohjassa laajan öljykentän. Avaa öljykentän tiedot napsauttamalla sitä keltaisen merkin kohdalta."
+        "show": "Valitse pystysuuntaisista välilehdistä ”Luonnonvarat” ja vaihda se tilaan ”Näytä”. Näet lahden pohjassa laajan öljykentän. Avaa öljykentän tiedot napsauttamalla sitä punaisen merkin kohdalta."
       },
       "step7": {
         "title": "Rakenna öljyterminaali",
-        "description": "Merenalaisesta öljykentästä pumpattu raakaöljy johdetaan öljyputkea pitkin rannalla olevaan öljyterminaaliin, josta se myydään markkinoille. Öljyterminaali rakennetaan laiturin äärelle, jonne öljyputki voidaan tuoda. Paina rakennuskuvaketta, valitse luokasta ”Satamat” ”Öljyputken vastaanottoterminaali”, valitse paikka napsauttamalla laiturilla olevan keltaisen ympyrän sisällä hiiren vasemmalla painikkeella ja paina rakennuspaneelin ”Vahvista”. Tässä opetusohjelmassa rakennusaika ohitetaan."
+        "description": "Merenalaisesta öljykentästä pumpattu raakaöljy johdetaan öljyputkea pitkin rannalla olevaan öljyterminaaliin, josta se myydään markkinoille. Öljyterminaali rakennetaan laiturin äärelle, jonne öljyputki voidaan tuoda. Paina rakennuskuvaketta, valitse luokasta ”Satamat” ”Öljyputken vastaanottoterminaali”, valitse paikka napsauttamalla laiturilla olevan punaisen ympyrän sisällä hiiren vasemmalla painikkeella ja paina rakennuspaneelin ”Vahvista”. Tässä opetusohjelmassa rakennusaika ohitetaan."
       },
       "step8": {
         "title": "Rakenna öljynporauslautta",
-        "description": "Raakaöljyä pumppaava öljynporauslautta on rakennettava merelle suoraan öljykentän päälle. Paina rakennuskuvaketta, valitse luokasta ”Maatalous ja luonnonvarat” ”Öljynporauslautta”, valitse paikka napsauttamalla meren päällä olevan keltaisen ympyrän sisällä hiiren vasemmalla painikkeella ja paina rakennuspaneelin ”Vahvista”. Tässä opetusohjelmassa rakennusaika ohitetaan."
+        "description": "Raakaöljyä pumppaava öljynporauslautta on rakennettava merelle suoraan öljykentän päälle. Paina rakennuskuvaketta, valitse luokasta ”Maatalous ja luonnonvarat” ”Öljynporauslautta”, valitse paikka napsauttamalla meren päällä olevan punaisen ympyrän sisällä hiiren vasemmalla painikkeella ja paina rakennuspaneelin ”Vahvista”. Tässä opetusohjelmassa rakennusaika ohitetaan."
       },
       "step9": {
         "title": "Yhdistä öljyputkella",
@@ -525,7 +525,7 @@
       },
       "step11": {
         "title": "Rakenna lauttalaituri",
-        "description": "Ulkosaarelta ei pääse mitenkään kaupunkiin. Avaa lauttayhteys, jotta saaren asukkaat voivat kulkea kaupunkiin. Rakenna ensin lauttalaituri kaupungin rantaan. Avaa kuvakepaneelista ”Tiet, raiteet ja infra”, valitse kohdasta ”Vesiväylä” ”Lauttalaituri” ja vedä se rannalta (vaaleansininen ympyrä) merelle (keltainen ympyrä). Viimeistele muoto oikealla painikkeella, paina rakennuspaneelin ”Vahvista” ja paina sitten ”Seuraava”."
+        "description": "Ulkosaarelta ei pääse mitenkään kaupunkiin. Avaa lauttayhteys, jotta saaren asukkaat voivat kulkea kaupunkiin. Rakenna ensin lauttalaituri kaupungin rantaan. Avaa kuvakepaneelista ”Tiet, raiteet ja infra”, valitse kohdasta ”Vesiväylä” ”Lauttalaituri” ja vedä se rannalta (sininen ympyrä) merelle (punainen ympyrä). Viimeistele muoto oikealla painikkeella, paina rakennuspaneelin ”Vahvista” ja paina sitten ”Seuraava”."
       },
       "step12": {
         "title": "Vedä lauttaväylä",

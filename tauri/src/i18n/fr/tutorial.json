@@ -31,7 +31,7 @@
       },
       "step6": {
         "title": "Prolongeons la route",
-        "description": "Créons maintenant un quartier résidentiel pour accueillir de nouveaux habitants. Si logements et lieux de travail ne sont pas reliés par des routes, les gens ne peuvent pas circuler et les marchandises n’arrivent pas. Prolongez d’abord vers l’ouest la rue est-ouest de la ville pour ouvrir l’accès au nouveau quartier. Appuyez sur « Routes, voies ferrées et infrastructures » dans le panneau d’icônes pour ouvrir le panneau de construction.",
+        "description": "Bien sûr, en tant que maire, vous pouvez aussi construire des routes manuellement. Prolongez vers l’ouest la rue est-ouest de la ville pour ouvrir une voie vers le quartier résidentiel. Appuyez sur « Routes, voies ferrées et infrastructures » dans le panneau d’icônes pour ouvrir le panneau de construction.",
         "confirm": "Le terrain le long d’une route est découpé en parcelles quand la route est achevée. Dans « Parcelles en bordure créées à l'achèvement » du panneau de construction, vous choisissez la taille de chaque parcelle pour les côtés gauche et droit. Décidez selon les bâtiments que vous voulez accueillir : de petites parcelles pour l’habitat, de grandes pour les usines et les fermes. Cette route desservira un quartier résidentiel, laissez donc le réglage tel quel. Appuyez sur « Valider » dans le panneau de construction pour enregistrer la route, puis sur « Suivant »."
       },
       "step7": {
@@ -62,7 +62,7 @@
       },
       "step13": {
         "title": "Vérifions une parcelle",
-        "description": "La réglementation d’un quartier s’applique à toutes ses parcelles. Cliquez sur la parcelle au repère jaune pour ouvrir son détail."
+        "description": "La réglementation d’un quartier s’applique à toutes ses parcelles. Cliquez sur la parcelle au repère rouge pour ouvrir son détail."
       },
       "step14": {
         "title": "La réglementation est appliquée",
@@ -70,7 +70,7 @@
       },
       "step15": {
         "title": "Construisons des logements",
-        "description": "Préparons maintenant des logements. D’ordinaire, le secteur privé en construit automatiquement quand des gens veulent s’installer, mais les logements publics construits par la ville comblent rapidement une pénurie. Construisons ici un logement collectif public. Appuyez sur « Construction » dans le panneau d’icônes.",
+        "description": "Construisons des logements publics. D’ordinaire, le secteur privé en construit automatiquement quand des gens veulent s’installer, mais les logements publics construits par la ville comblent rapidement une pénurie. Appuyez sur « Construction » dans le panneau d’icônes.",
         "select": "Choisissez « Immeuble résidentiel » dans la catégorie « Logement », cliquez sur n’importe quelle parcelle du nouveau quartier comme site de chantier, puis validez."
       },
       "step16": {
@@ -79,16 +79,16 @@
       },
       "step17": {
         "title": "Vérifions l’électricité",
-        "description": "Examinons un ménage pour vérifier si les habitants de la ville ont l’électricité.\nCliquez sur l’immeuble indiqué en jaune. Dans l’onglet « Bâtiment », sélectionnez le ménage sous « Occupants ».",
+        "description": "Examinons un ménage pour vérifier si les habitants de la ville ont l’électricité.\nCliquez sur l’immeuble indiqué en rouge. Dans l’onglet « Bâtiment », sélectionnez le ménage sous « Occupants ».",
         "visit": "Le bouton « Visiter le logement » en haut du panneau permet de voir l’intérieur du logement de ce ménage. Jetons un coup d’œil."
       },
       "step18": {
         "title": "Construisons une centrale solaire",
-        "description": "Pour apporter l’électricité, il faut d’abord une centrale pour la produire. Construisez une « Centrale solaire » sur la parcelle au repère jaune. Normalement, l’achèvement prend du temps, mais comme il s’agit d’un tutoriel, la durée du chantier est ignorée."
+        "description": "Pour apporter l’électricité, il faut d’abord une centrale pour la produire. Construisez une « Centrale solaire » sur la parcelle au repère rouge. Normalement, l’achèvement prend du temps, mais comme il s’agit d’un tutoriel, la durée du chantier est ignorée."
       },
       "step19": {
         "title": "Construisons une sous-station",
-        "description": "L’électricité haute tension d’une centrale ne peut pas être utilisée telle quelle dans les foyers. La sous-station la convertit en électricité domestique et la distribue aux bâtiments voisins reliés par la route. Construisez une « Sous-station électrique » sur la parcelle au repère jaune, près du logement collectif."
+        "description": "L’électricité haute tension d’une centrale ne peut pas être utilisée telle quelle dans les foyers. La sous-station la convertit en électricité domestique et la distribue aux bâtiments voisins reliés par la route. Construisez une « Sous-station électrique » sur la parcelle au repère rouge, près du logement collectif."
       },
       "step20": {
         "title": "Raccordons par une ligne électrique",
@@ -100,20 +100,20 @@
       },
       "step22": {
         "title": "Vérifiez à nouveau l’éclairage",
-        "description": "Retournez chez le même ménage au repère jaune. Si la pièce est encore sombre, appuyez sur Échap pour sortir, avancez le temps et revenez."
+        "description": "Retournez chez le même ménage au repère rouge. Si la pièce est encore sombre, appuyez sur Échap pour sortir, avancez le temps et revenez."
       },
       "step23": {
         "title": "Cherchons une source d’eau",
         "description": "Passons à l’eau. L’eau du robinet est de l’eau souterraine pompée puis envoyée en ville. Cherchez d’abord où l’on peut pomper de l’eau. Appuyez sur « Affichage » dans le cockpit pour ouvrir le panneau.",
-        "show": "Choisissez « Ressources naturelles » dans les onglets verticaux et passez sur « Affiché ». Les sources d’eau apparaissent en bleu clair sur la carte. Cliquez sur la source d’eau au repère jaune pour ouvrir son détail."
+        "show": "Choisissez « Ressources naturelles » dans les onglets verticaux et passez sur « Affiché ». Les sources d’eau apparaissent en bleu clair sur la carte. Cliquez sur la source d’eau au repère rouge pour ouvrir son détail."
       },
       "step24": {
         "title": "Construisons une pompe à eau souterraine",
-        "description": "Une pompe à eau souterraine puise l’eau du sous-sol : elle doit donc être construite là où se trouve une source d’eau. Elle a aussi besoin d’électricité et de main-d’œuvre pour fonctionner, c’est pourquoi nous avons d’abord amené l’électricité. Construisez une « Pompe à eau souterraine » sur la parcelle au repère jaune, au-dessus de la source d’eau. Comme il s’agit d’un tutoriel, la durée du chantier est ignorée."
+        "description": "Une pompe à eau souterraine puise l’eau du sous-sol : elle doit donc être construite là où se trouve une source d’eau. Elle a aussi besoin d’électricité et de main-d’œuvre pour fonctionner, c’est pourquoi nous avons d’abord amené l’électricité. Construisez une « Pompe à eau souterraine » sur la parcelle au repère rouge, au-dessus de la source d’eau. Comme il s’agit d’un tutoriel, la durée du chantier est ignorée."
       },
       "step25": {
         "title": "Construisons une station de pompage",
-        "description": "L’eau pompée ne peut pas être distribuée telle quelle aux foyers. Comme la sous-station distribue l’électricité, la station de pompage distribue l’eau aux bâtiments voisins reliés par la route. Construisez une « Station de pompage d'eau » sur la parcelle au repère jaune, près du logement collectif."
+        "description": "L’eau pompée ne peut pas être distribuée telle quelle aux foyers. Comme la sous-station distribue l’électricité, la station de pompage distribue l’eau aux bâtiments voisins reliés par la route. Construisez une « Station de pompage d'eau » sur la parcelle au repère rouge, près du logement collectif."
       },
       "step26": {
         "title": "Raccordons par une conduite",
@@ -244,27 +244,27 @@
       },
       "step7": {
         "title": "Construire le dépôt ferroviaire",
-        "description": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle jaune au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
-        "open": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle jaune au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
-        "variant": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle jaune au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
-        "start": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle jaune au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
-        "end": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle jaune au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
-        "confirm": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle jaune au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
-        "town": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle jaune au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
-        "new": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle jaune au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
-        "east": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle jaune au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé."
+        "description": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle au repère rouge au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
+        "open": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle au repère rouge au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
+        "variant": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle au repère rouge au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
+        "start": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle au repère rouge au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
+        "end": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle au repère rouge au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
+        "confirm": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle au repère rouge au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
+        "town": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle au repère rouge au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
+        "new": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle au repère rouge au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
+        "east": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle au repère rouge au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé."
       },
       "step8": {
         "title": "Régler courbes et pentes pour rejoindre la ligne principale",
-        "description": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires jaunes. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
-        "open": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires jaunes. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
-        "variant": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires jaunes. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
-        "start": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires jaunes. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
-        "end": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires jaunes. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
-        "confirm": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires jaunes. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
-        "town": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires jaunes. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
-        "new": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires jaunes. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
-        "east": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires jaunes. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle."
+        "description": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires rouges. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
+        "open": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires rouges. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
+        "variant": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires rouges. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
+        "start": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires rouges. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
+        "end": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires rouges. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
+        "confirm": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires rouges. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
+        "town": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires rouges. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
+        "new": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires rouges. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
+        "east": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires rouges. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle."
       },
       "step9": {
         "title": "Alimenter le dépôt depuis la centrale existante",
@@ -331,8 +331,8 @@
       "homeLit": "Le plafonnier est allumé ! L’électricité de la centrale est arrivée ici par la ligne et le poste de transformation.",
       "openRoad": "Ouvrez le panneau de construction avec l’icône de route.",
       "selectRoad": "Sélectionnez la rue à deux voies au niveau du sol. Seule la variante demandée est disponible.",
-      "placeStart": "Faites un clic gauche dans le cercle cyan pour placer le début de la route.",
-      "placeEnd": "Faites un clic gauche dans le cercle jaune pour placer la fin de la route.",
+      "placeStart": "Faites un clic gauche dans le cercle bleu pour placer le début de la route.",
+      "placeEnd": "Faites un clic gauche dans le cercle rouge pour placer la fin de la route.",
       "finalizeRoad": "Faites un clic droit dans la vue 3D pour terminer le tracé de la route.",
       "confirmRoad": "Appuyez sur « Valider » dans le panneau de construction pour enregistrer la route, puis sur « Suivant ».",
       "failed": "Échec de la préparation ou de la communication. Réessayez ; si le problème persiste, quittez et lancez le tutoriel dans une nouvelle ville.",
@@ -345,7 +345,7 @@
       "title": "Développer le commerce international",
       "description": "Une usine locale cherche des clients à l'étranger. Expédiez les produits de l’usine par le port. Faites venir du pays voisin, par train de marchandises, ce qui manque en ville.",
       "step1": {
-        "description": "Un terminal d'exportation est nécessaire pour expédier à l'étranger les aliments produits sur cette île. Construisez un « Terminal à conteneurs » sur la parcelle côtière au repère jaune. Comme il s'agit d'un tutoriel, la durée du chantier est ignorée.",
+        "description": "Un terminal d'exportation est nécessaire pour expédier à l'étranger les aliments produits sur cette île. Construisez un « Terminal à conteneurs » sur la parcelle côtière au repère rouge. Comme il s'agit d'un tutoriel, la durée du chantier est ignorée.",
         "title": "Construire un port à conteneurs"
       },
       "step2": {
@@ -353,12 +353,12 @@
         "title": "Vérifier les exportations alimentaires"
       },
       "step3": {
-        "description": "Vous disposez maintenant d'un lieu pour importer et exporter par bateau. Passons au chemin de fer : créez un lieu pour importer et exporter des marchandises par rail. Construisez une « Gare internationale de fret » sur la parcelle au repère jaune le long de la route. À la frontière est se trouvent une voie ferrée qui mène au pays voisin et une gare de fret frontalière.",
+        "description": "Vous disposez maintenant d'un lieu pour importer et exporter par bateau. Passons au chemin de fer : créez un lieu pour importer et exporter des marchandises par rail. Construisez une « Gare internationale de fret » sur la parcelle au repère rouge le long de la route. À la frontière est se trouvent une voie ferrée qui mène au pays voisin et une gare de fret frontalière.",
         "title": "Construire une gare de fret internationale"
       },
       "step4": {
         "open": "Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d'icônes et choisissez « Quai de fret conteneurs » dans « Chemin de fer ».",
-        "place": "Posez un quai au nord de la gare de fret internationale, parallèlement à celle-ci. Faites un clic gauche dans le cercle cyan (ouest) pour placer le début, puis dans le cercle jaune (est) pour placer la fin, et faites un clic droit dans la vue 3D pour terminer le tracé. Réglez le « Côté du quai » sur « Intérieur » et vérifiez que le quai se trouve du côté du bâtiment de la gare (côté sud) avant de valider. Une fois la pose terminée, appuyez sur « Suivant ».",
+        "place": "Posez un quai au nord de la gare de fret internationale, parallèlement à celle-ci. Faites un clic gauche dans le cercle bleu (ouest) pour placer le début, puis dans le cercle rouge (est) pour placer la fin, et faites un clic droit dans la vue 3D pour terminer le tracé. Réglez le « Côté du quai » sur « Intérieur » et vérifiez que le quai se trouve du côté du bâtiment de la gare (côté sud) avant de valider. Une fois la pose terminée, appuyez sur « Suivant ».",
         "title": "Construire un quai à côté de la gare"
       },
       "step5": {
@@ -367,7 +367,7 @@
       },
       "step6": {
         "title": "Construire le dépôt",
-        "description": "Construisez un « Dépôt ferroviaire » sur la parcelle au repère jaune le long de la voie. En appuyant sur « Suivant », comme il s'agit d'un tutoriel, la durée du chantier est ignorée et le dépôt est terminé."
+        "description": "Construisez un « Dépôt ferroviaire » sur la parcelle au repère rouge le long de la voie. En appuyant sur « Suivant », comme il s'agit d'un tutoriel, la durée du chantier est ignorée et le dépôt est terminé."
       },
       "step7": {
         "title": "Relier le dépôt à la ligne principale",
@@ -394,7 +394,7 @@
         "title": "Inspecter le filon"
       },
       "step2": {
-        "description": "Construisez une « Mine de métaux » sur la parcelle jaune du gisement au sud-est. Comme il s’agit d’un tutoriel, la durée du chantier est ignorée.",
+        "description": "Construisez une « Mine de métaux » sur la parcelle au repère rouge du gisement au sud-est. Comme il s’agit d’un tutoriel, la durée du chantier est ignorée.",
         "title": "Construire une mine"
       },
       "step3": {
@@ -406,7 +406,7 @@
         "title": "Construire la gare de déchargement près du port"
       },
       "step5": {
-        "description": "Construisez un « Port de vrac » sur la parcelle côtière jaune.",
+        "description": "Construisez un « Port de vrac » sur la parcelle côtière au repère rouge.",
         "title": "Construire un port de vrac"
       },
       "step6": {
@@ -449,7 +449,7 @@
       "title": "Développer le tourisme",
       "description": "L’île a besoin d’un port, d’hébergements et d’une ligne de bus pour accueillir les visiteurs de ses ruines. Construisez un hôtel près des ruines et ouvrez une ligne de bus depuis le terminal passagers. À l’arrivée des touristes, regardez combien prennent le bus et suivez le chiffre d’affaires du restaurant devant les ruines.",
       "step1": {
-        "description": "Construisez un « Hôtel de villégiature » sur la parcelle marquée en jaune à l’ouest des ruines antiques. Comme il s’agit d’un tutoriel, la durée du chantier est ignorée.",
+        "description": "Construisez un « Hôtel de villégiature » sur la parcelle marquée en rouge à l’ouest des ruines antiques. Comme il s’agit d’un tutoriel, la durée du chantier est ignorée.",
         "title": "Construire un hôtel près des ruines"
       },
       "step2": {
@@ -457,7 +457,7 @@
         "title": "Construire un terminal de passagers"
       },
       "step3": {
-        "description": "Les touristes n’ont pas de voiture personnelle : il faut donc mettre en place des transports publics. Ouvrez « Transports publics » → « Nouvelle ligne » et choisissez « Ligne de bus ». Placez les arrêts sur la route aux repères jaunes : port → logements → ruines → logements, puis cliquez sur l’arrêt du port pour fermer la boucle. Fixez le tarif à 0 et l’intervalle cible à 1 minute, puis confirmez.",
+        "description": "Les touristes n’ont pas de voiture personnelle : il faut donc mettre en place des transports publics. Ouvrez « Transports publics » → « Nouvelle ligne » et choisissez « Ligne de bus ». Placez les arrêts sur la route aux repères rouges : port → logements → ruines → logements, puis cliquez sur l’arrêt du port pour fermer la boucle. Fixez le tarif à 0 et l’intervalle cible à 1 minute, puis confirmez.",
         "title": "Créer une ligne de bus du port aux ruines"
       },
       "step4": {
@@ -484,7 +484,7 @@
       "description": "Cette ville au bord de la baie n’a encore ni port ni installation pétrolière. Gagnez du terrain sur la mer pour y aménager un quai pétrolier. Acheminez-y par oléoduc le brut du gisement sous-marin pour l’exporter. Construisez un pont suspendu à l’entrée de la baie et reliez l’île à la ville par ferry.",
       "step1": {
         "title": "Planifier un remblaiement",
-        "description": "Un port a besoin d’un quai où les grands navires peuvent accoster et de terrain pour ses installations. Remblayez la mer au fond de la baie pour créer le terrain d’un port. Ouvrez l’outil de terrassement, cliquez avec le bouton gauche sur les quatre repères jaunes dans l’ordre pour dessiner la zone, puis fermez-la avec un clic droit. Vérifiez que le type indiqué dans le devis est « Remblaiement sur la mer », puis validez les travaux."
+        "description": "Un port a besoin d’un quai où les grands navires peuvent accoster et de terrain pour ses installations. Remblayez la mer au fond de la baie pour créer le terrain d’un port. Ouvrez l’outil de terrassement, cliquez avec le bouton gauche sur les quatre repères rouges dans l’ordre pour dessiner la zone, puis fermez-la avec un clic droit. Vérifiez que le type indiqué dans le devis est « Remblaiement sur la mer », puis validez les travaux."
       },
       "step2": {
         "title": "Achever le terrain gagné",
@@ -496,24 +496,24 @@
       },
       "step4": {
         "title": "Construire le quai pétrolier",
-        "description": "Les pétroliers qui transportent le brut sont de grands navires : un port ne peut donc être construit que là où la mer devant le quai est assez profonde. Le quai du remblai donne sur des eaux profondes, idéales pour un port. Ouvrez l’outil de bâtiments, choisissez « Quai pétrolier » dans la catégorie « Ports », faites un clic gauche dans le cercle jaune sur le quai pour fixer son emplacement, puis appuyez sur « Valider la construction » dans le panneau de construction. Cette leçon ignore la durée du chantier."
+        "description": "Les pétroliers qui transportent le brut sont de grands navires : un port ne peut donc être construit que là où la mer devant le quai est assez profonde. Le quai du remblai donne sur des eaux profondes, idéales pour un port. Ouvrez l’outil de bâtiments, choisissez « Quai pétrolier » dans la catégorie « Ports », faites un clic gauche dans le cercle rouge sur le quai pour fixer son emplacement, puis appuyez sur « Valider la construction » dans le panneau de construction. Cette leçon ignore la durée du chantier."
       },
       "step5": {
         "title": "Jeter un pont suspendu sur l’entrée de la baie",
-        "description": "L’autoroute s’interrompt de part et d’autre de l’entrée de la baie. Cette entrée mesure 1,6 km de large, trop pour un pont ordinaire posé sur des rangées de piles : reliez-la par un pont suspendu, capable de franchir une grande distance d’une seule portée. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Pont suspendu à 4 voies » sous « Autoroutes » et tracez-le de l’extrémité nord (cercle cyan) à l’extrémité sud (cercle jaune). Terminez le tracé avec un clic droit, appuyez sur « Valider » dans le panneau de construction, puis sur « Suivant »."
+        "description": "L’autoroute s’interrompt de part et d’autre de l’entrée de la baie. Cette entrée mesure 1,6 km de large, trop pour un pont ordinaire posé sur des rangées de piles : reliez-la par un pont suspendu, capable de franchir une grande distance d’une seule portée. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Pont suspendu à 4 voies » sous « Autoroutes » et tracez-le de l’extrémité nord (cercle bleu) à l’extrémité sud (cercle rouge). Terminez le tracé avec un clic droit, appuyez sur « Valider » dans le panneau de construction, puis sur « Suivant »."
       },
       "step6": {
         "title": "Trouver le gisement sous-marin",
         "description": "Passons maintenant aux ressources de la mer. Avant de construire un terminal pétrolier, vérifiez qu’un gisement de pétrole se trouve sous la mer toute proche. Appuyez sur « Affichage » dans le cockpit pour ouvrir le panneau.",
-        "show": "Choisissez « Ressources naturelles » dans les onglets verticaux et passez sur « Affiché ». Un gisement de pétrole s’étend sous la baie. Cliquez sur le gisement près du repère jaune pour ouvrir ses détails."
+        "show": "Choisissez « Ressources naturelles » dans les onglets verticaux et passez sur « Affiché ». Un gisement de pétrole s’étend sous la baie. Cliquez sur le gisement près du repère rouge pour ouvrir ses détails."
       },
       "step7": {
         "title": "Construire le terminal pétrolier",
-        "description": "Le brut pompé dans le gisement sous-marin est envoyé par oléoduc à un terminal sur la côte, d’où il est vendu. Le terminal se construit face au quai, par où arrive l’oléoduc. Ouvrez l’outil de bâtiments, choisissez « Terminal pétrolier d'oléoduc » dans la catégorie « Ports », faites un clic gauche dans le cercle jaune sur le quai pour fixer son emplacement, puis appuyez sur « Valider la construction » dans le panneau de construction. Cette leçon ignore la durée du chantier."
+        "description": "Le brut pompé dans le gisement sous-marin est envoyé par oléoduc à un terminal sur la côte, d’où il est vendu. Le terminal se construit face au quai, par où arrive l’oléoduc. Ouvrez l’outil de bâtiments, choisissez « Terminal pétrolier d'oléoduc » dans la catégorie « Ports », faites un clic gauche dans le cercle rouge sur le quai pour fixer son emplacement, puis appuyez sur « Valider la construction » dans le panneau de construction. Cette leçon ignore la durée du chantier."
       },
       "step8": {
         "title": "Construire la plateforme pétrolière",
-        "description": "La plateforme qui pompe le brut doit se dresser en mer, juste au-dessus du gisement. Ouvrez l’outil de bâtiments, choisissez « Plateforme pétrolière offshore » dans la catégorie « Agriculture et ressources », faites un clic gauche dans le cercle jaune en mer pour fixer son emplacement, puis appuyez sur « Valider la construction » dans le panneau de construction. Cette leçon ignore la durée du chantier."
+        "description": "La plateforme qui pompe le brut doit se dresser en mer, juste au-dessus du gisement. Ouvrez l’outil de bâtiments, choisissez « Plateforme pétrolière offshore » dans la catégorie « Agriculture et ressources », faites un clic gauche dans le cercle rouge en mer pour fixer son emplacement, puis appuyez sur « Valider la construction » dans le panneau de construction. Cette leçon ignore la durée du chantier."
       },
       "step9": {
         "title": "Les relier par un oléoduc",
@@ -525,7 +525,7 @@
       },
       "step11": {
         "title": "Construire un embarcadère de ferry",
-        "description": "L’île au large n’a aucun moyen de rejoindre la ville. Ouvrez une liaison par ferry pour que ses habitants puissent venir en ville. Construisez d’abord un embarcadère sur la rive de la ville. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Embarcadère de ferry » sous « Voie navigable » et tracez-le depuis la rive (cercle cyan) jusqu’au-dessus de la mer (cercle jaune). Terminez le tracé avec un clic droit, appuyez sur « Valider » dans le panneau de construction, puis sur « Suivant »."
+        "description": "L’île au large n’a aucun moyen de rejoindre la ville. Ouvrez une liaison par ferry pour que ses habitants puissent venir en ville. Construisez d’abord un embarcadère sur la rive de la ville. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Embarcadère de ferry » sous « Voie navigable » et tracez-le depuis la rive (cercle bleu) jusqu’au-dessus de la mer (cercle rouge). Terminez le tracé avec un clic droit, appuyez sur « Valider » dans le panneau de construction, puis sur « Suivant »."
       },
       "step12": {
         "title": "Tracer le couloir de ferry",

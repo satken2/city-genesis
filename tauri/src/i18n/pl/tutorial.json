@@ -31,7 +31,7 @@
       },
       "step6": {
         "title": "Przedłuż drogę",
-        "description": "Teraz w praktyce stworzysz osiedle mieszkaniowe, które przyjmie nowych mieszkańców. Jeśli domy i miejsca pracy nie są połączone drogą, ludzie nie mogą się przemieszczać, a towary nie docierają. Najpierw przedłuż w kierunku zachodnim ulicę, która biegnie przez miasteczko ze wschodu na zachód, aby utworzyć dojazd do osiedla. Naciśnij „Drogi, kolej i infrastruktura” w panelu ikon, aby otworzyć panel budowy.",
+        "description": "Oczywiście jako burmistrz możesz też budować drogi ręcznie. Przedłuż w kierunku zachodnim ulicę biegnącą przez miasteczko ze wschodu na zachód, aby wytyczyć drogę do osiedla. Naciśnij „Drogi, kolej i infrastruktura” w panelu ikon, aby otworzyć panel budowy.",
         "confirm": "Teren wzdłuż drogi zostanie podzielony na działki, gdy droga będzie ukończona. Wielkość pojedynczej działki możesz wybrać osobno dla lewej i prawej strony drogi w opcji „Działki przydrożne tworzone po ukończeniu” w panelu budowy. Decyduj zależnie od tego, jakie budynki chcesz przyciągnąć: na osiedle mieszkaniowe mniejsze działki, na fabryki lub pola uprawne – większe. Tym razem powstanie tu osiedle mieszkaniowe, więc zostaw ustawienie bez zmian. Naciśnij „Zatwierdź” w panelu budowy, aby zapisać drogę, a potem naciśnij przycisk „Dalej”."
       },
       "step7": {
@@ -62,7 +62,7 @@
       },
       "step13": {
         "title": "Sprawdź działkę",
-        "description": "Przepisy ustalone dla dzielnicy obowiązują na wszystkich jej działkach. Kliknij działkę z żółtym znacznikiem, aby otworzyć jej szczegóły."
+        "description": "Przepisy ustalone dla dzielnicy obowiązują na wszystkich jej działkach. Kliknij działkę z czerwonym znacznikiem, aby otworzyć jej szczegóły."
       },
       "step14": {
         "title": "Przepisy obowiązują",
@@ -70,7 +70,7 @@
       },
       "step15": {
         "title": "Zbuduj mieszkania",
-        "description": "Czas zapewnić mieszkania. Zwykle, gdy są chętni do zamieszkania, budynki mieszkalne stawia automatycznie sektor prywatny, ale jeśli miasto zbuduje mieszkania komunalne, szybko uzupełni ich niedobór. Tutaj zbudujemy komunalny budynek wielorodzinny. Naciśnij „Budowa” w panelu ikon.",
+        "description": "Zbudujmy mieszkania komunalne. Zwykle, gdy są chętni do zamieszkania, budynki mieszkalne stawia automatycznie sektor prywatny, ale jeśli miasto zbuduje mieszkania komunalne, szybko uzupełni ich niedobór. Naciśnij „Budowa” w panelu ikon.",
         "select": "W kategorii „Mieszkalne” wybierz „Kompleks mieszkaniowy”, kliknij dowolną działkę w nowej dzielnicy, aby wskazać miejsce budowy, i naciśnij „Zatwierdź”."
       },
       "step16": {
@@ -79,16 +79,16 @@
       },
       "step17": {
         "title": "Sprawdź, czy dociera prąd",
-        "description": "Przyjrzyjmy się jednemu gospodarstwu domowemu, aby sprawdzić, czy mieszkańcy miasta mają prąd.\nKliknij blok z żółtym znacznikiem. Na karcie „Informacje o budynku” wybierz gospodarstwo domowe w sekcji „Najemcy”.",
+        "description": "Przyjrzyjmy się jednemu gospodarstwu domowemu, aby sprawdzić, czy mieszkańcy miasta mają prąd.\nKliknij blok z czerwonym znacznikiem. Na karcie „Informacje o budynku” wybierz gospodarstwo domowe w sekcji „Najemcy”.",
         "visit": "Przycisk „Odwiedź dom” u góry panelu pozwala zajrzeć do mieszkania tej rodziny. Zobaczmy, jak jest w środku."
       },
       "step18": {
         "title": "Zbuduj elektrownię słoneczną",
-        "description": "Aby dostarczać prąd, najpierw potrzebujesz elektrowni, która go wytworzy. Zbuduj obiekt „Elektrownia słoneczna” na działce z żółtym znacznikiem. Normalnie budowa trwa pewien czas, ale ponieważ to samouczek, czas budowy zostanie pominięty."
+        "description": "Aby dostarczać prąd, najpierw potrzebujesz elektrowni, która go wytworzy. Zbuduj obiekt „Elektrownia słoneczna” na działce z czerwonym znacznikiem. Normalnie budowa trwa pewien czas, ale ponieważ to samouczek, czas budowy zostanie pominięty."
       },
       "step19": {
         "title": "Zbuduj podstację",
-        "description": "Prądu wysokiego napięcia z elektrowni nie można bezpośrednio używać w domach. Podstacja przetwarza go na prąd do użytku domowego i rozprowadza do okolicznych budynków połączonych drogami. Zbuduj obiekt „Podstacja elektroenergetyczna” na działce z żółtym znacznikiem w pobliżu budynku wielorodzinnego."
+        "description": "Prądu wysokiego napięcia z elektrowni nie można bezpośrednio używać w domach. Podstacja przetwarza go na prąd do użytku domowego i rozprowadza do okolicznych budynków połączonych drogami. Zbuduj obiekt „Podstacja elektroenergetyczna” na działce z czerwonym znacznikiem w pobliżu budynku wielorodzinnego."
       },
       "step20": {
         "title": "Połącz linią energetyczną",
@@ -100,20 +100,20 @@
       },
       "step22": {
         "title": "Sprawdź ponownie, czy jest światło",
-        "description": "Odwiedź ponownie tę samą rodzinę przy żółtym znaczniku. Jeśli nadal jest ciemno, wyjdź klawiszem Esc, przesuń czas i wróć."
+        "description": "Odwiedź ponownie tę samą rodzinę przy czerwonym znaczniku. Jeśli nadal jest ciemno, wyjdź klawiszem Esc, przesuń czas i wróć."
       },
       "step23": {
         "title": "Znajdź źródło wody",
         "description": "Teraz pora na wodociąg. Woda w wodociągu to woda podziemna, którą się wypompowuje i przesyła do miasteczka. Najpierw sprawdź, gdzie można ją pompować. Naciśnij „Widok” w kokpicie, aby otworzyć panel widoku.",
-        "show": "Na pionowych kartach wybierz „Zasoby naturalne” i przełącz na „Widoczne”. Źródła wody są oznaczone na mapie kolorem jasnoniebieskim. Kliknij źródło wody z żółtym znacznikiem, aby otworzyć jego szczegóły."
+        "show": "Na pionowych kartach wybierz „Zasoby naturalne” i przełącz na „Widoczne”. Źródła wody są oznaczone na mapie kolorem jasnoniebieskim. Kliknij źródło wody z czerwonym znacznikiem, aby otworzyć jego szczegóły."
       },
       "step24": {
         "title": "Zbuduj pompę wód podziemnych",
-        "description": "Pompa wód podziemnych wydobywa wodę spod ziemi, dlatego trzeba ją zbudować tam, gdzie jest źródło wody. Do działania potrzebuje też prądu i pracowników – właśnie dlatego najpierw doprowadziliśmy prąd. Zbuduj obiekt „Pompa wód podziemnych” na działce z żółtym znacznikiem nad źródłem wody. Ponieważ to samouczek, czas budowy zostanie pominięty."
+        "description": "Pompa wód podziemnych wydobywa wodę spod ziemi, dlatego trzeba ją zbudować tam, gdzie jest źródło wody. Do działania potrzebuje też prądu i pracowników – właśnie dlatego najpierw doprowadziliśmy prąd. Zbuduj obiekt „Pompa wód podziemnych” na działce z czerwonym znacznikiem nad źródłem wody. Ponieważ to samouczek, czas budowy zostanie pominięty."
       },
       "step25": {
         "title": "Zbuduj przepompownię wody",
-        "description": "Wypompowanej wody nie można rozprowadzić bezpośrednio do domów. Tak jak podstacja rozprowadza prąd, przepompownia wody rozprowadza wodę do okolicznych budynków połączonych drogami. Zbuduj obiekt „Przepompownia wody” na działce z żółtym znacznikiem w pobliżu budynku wielorodzinnego."
+        "description": "Wypompowanej wody nie można rozprowadzić bezpośrednio do domów. Tak jak podstacja rozprowadza prąd, przepompownia wody rozprowadza wodę do okolicznych budynków połączonych drogami. Zbuduj obiekt „Przepompownia wody” na działce z czerwonym znacznikiem w pobliżu budynku wielorodzinnego."
       },
       "step26": {
         "title": "Połącz rurociągiem",
@@ -244,27 +244,27 @@
       },
       "step7": {
         "title": "Zbuduj zajezdnię",
-        "description": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na żółtej działce po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
-        "open": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na żółtej działce po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
-        "variant": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na żółtej działce po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
-        "start": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na żółtej działce po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
-        "end": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na żółtej działce po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
-        "confirm": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na żółtej działce po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
-        "town": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na żółtej działce po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
-        "new": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na żółtej działce po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
-        "east": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na żółtej działce po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć."
+        "description": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na działce z czerwonym znacznikiem po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
+        "open": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na działce z czerwonym znacznikiem po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
+        "variant": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na działce z czerwonym znacznikiem po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
+        "start": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na działce z czerwonym znacznikiem po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
+        "end": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na działce z czerwonym znacznikiem po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
+        "confirm": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na działce z czerwonym znacznikiem po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
+        "town": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na działce z czerwonym znacznikiem po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
+        "new": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na działce z czerwonym znacznikiem po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
+        "east": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na działce z czerwonym znacznikiem po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć."
       },
       "step8": {
         "title": "Dopasuj łuki i nachylenie i połącz z linią główną",
-        "description": "Wybierz „Tor kolejowy” i poprowadź go od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez znacznik na północnym wschodzie, aż do punktu włączenia w linię główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się żółtymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem możesz go dopracować, przeciągając wierzchołki i punkty kontrolne.",
-        "open": "Wybierz „Tor kolejowy” i poprowadź go od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez znacznik na północnym wschodzie, aż do punktu włączenia w linię główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się żółtymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem możesz go dopracować, przeciągając wierzchołki i punkty kontrolne.",
-        "variant": "Wybierz „Tor kolejowy” i poprowadź go od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez znacznik na północnym wschodzie, aż do punktu włączenia w linię główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się żółtymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem możesz go dopracować, przeciągając wierzchołki i punkty kontrolne.",
-        "start": "Wybierz „Tor kolejowy” i poprowadź go od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez znacznik na północnym wschodzie, aż do punktu włączenia w linię główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się żółtymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem możesz go dopracować, przeciągając wierzchołki i punkty kontrolne.",
-        "end": "Wybierz „Tor kolejowy” i poprowadź go od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez znacznik na północnym wschodzie, aż do punktu włączenia w linię główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się żółtymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem możesz go dopracować, przeciągając wierzchołki i punkty kontrolne.",
-        "confirm": "Wybierz „Tor kolejowy” i poprowadź tor od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez północno-wschodni znacznik, do punktu połączenia z linią główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się żółtymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem myszy możesz go jeszcze dopasować, przeciągając wierzchołki i punkty kontrolne.",
-        "town": "Wybierz „Tor kolejowy” i poprowadź tor od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez północno-wschodni znacznik, do punktu połączenia z linią główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się żółtymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem myszy możesz go jeszcze dopasować, przeciągając wierzchołki i punkty kontrolne.",
-        "new": "Wybierz „Tor kolejowy” i poprowadź tor od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez północno-wschodni znacznik, do punktu połączenia z linią główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się żółtymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem myszy możesz go jeszcze dopasować, przeciągając wierzchołki i punkty kontrolne.",
-        "east": "Wybierz „Tor kolejowy” i poprowadź tor od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez północno-wschodni znacznik, do punktu połączenia z linią główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się żółtymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem myszy możesz go jeszcze dopasować, przeciągając wierzchołki i punkty kontrolne."
+        "description": "Wybierz „Tor kolejowy” i poprowadź go od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez znacznik na północnym wschodzie, aż do punktu włączenia w linię główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się czerwonymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem możesz go dopracować, przeciągając wierzchołki i punkty kontrolne.",
+        "open": "Wybierz „Tor kolejowy” i poprowadź go od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez znacznik na północnym wschodzie, aż do punktu włączenia w linię główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się czerwonymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem możesz go dopracować, przeciągając wierzchołki i punkty kontrolne.",
+        "variant": "Wybierz „Tor kolejowy” i poprowadź go od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez znacznik na północnym wschodzie, aż do punktu włączenia w linię główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się czerwonymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem możesz go dopracować, przeciągając wierzchołki i punkty kontrolne.",
+        "start": "Wybierz „Tor kolejowy” i poprowadź go od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez znacznik na północnym wschodzie, aż do punktu włączenia w linię główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się czerwonymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem możesz go dopracować, przeciągając wierzchołki i punkty kontrolne.",
+        "end": "Wybierz „Tor kolejowy” i poprowadź go od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez znacznik na północnym wschodzie, aż do punktu włączenia w linię główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się czerwonymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem możesz go dopracować, przeciągając wierzchołki i punkty kontrolne.",
+        "confirm": "Wybierz „Tor kolejowy” i poprowadź tor od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez północno-wschodni znacznik, do punktu połączenia z linią główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się czerwonymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem myszy możesz go jeszcze dopasować, przeciągając wierzchołki i punkty kontrolne.",
+        "town": "Wybierz „Tor kolejowy” i poprowadź tor od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez północno-wschodni znacznik, do punktu połączenia z linią główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się czerwonymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem myszy możesz go jeszcze dopasować, przeciągając wierzchołki i punkty kontrolne.",
+        "new": "Wybierz „Tor kolejowy” i poprowadź tor od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez północno-wschodni znacznik, do punktu połączenia z linią główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się czerwonymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem myszy możesz go jeszcze dopasować, przeciągając wierzchołki i punkty kontrolne.",
+        "east": "Wybierz „Tor kolejowy” i poprowadź tor od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez północno-wschodni znacznik, do punktu połączenia z linią główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się czerwonymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem myszy możesz go jeszcze dopasować, przeciągając wierzchołki i punkty kontrolne."
       },
       "step9": {
         "title": "Doprowadź prąd z istniejącej elektrowni do zajezdni",
@@ -331,8 +331,8 @@
       "homeLit": "Lampa na suficie świeci! Prąd z elektrowni dotarł do domu przez linię i stację transformatorową.",
       "openRoad": "Kliknij ikonę dróg, aby otworzyć panel budowy.",
       "selectRoad": "W kategorii „Ulice” wybierz naziemną drogę dwupasową. Można wybrać tylko dozwolony rodzaj.",
-      "placeStart": "Kliknij lewym przyciskiem myszy wewnątrz jasnoniebieskiego okręgu, aby umieścić początek drogi.",
-      "placeEnd": "Kliknij lewym przyciskiem myszy wewnątrz żółtego okręgu, aby umieścić koniec drogi.",
+      "placeStart": "Kliknij lewym przyciskiem myszy wewnątrz niebieskiego okręgu, aby umieścić początek drogi.",
+      "placeEnd": "Kliknij lewym przyciskiem myszy wewnątrz czerwonego okręgu, aby umieścić koniec drogi.",
       "finalizeRoad": "Kliknij prawym przyciskiem myszy w widoku 3D, aby zatwierdzić kształt drogi.",
       "confirmRoad": "Kliknij „Zatwierdź” w panelu budowy, aby zapisać drogę, a potem kliknij przycisk „Dalej”.",
       "failed": "Przygotowanie lub komunikacja nie powiodły się. Jeśli ponowna próba nie pomoże, zakończ samouczek i rozpocznij go w nowym mieście.",
@@ -345,7 +345,7 @@
       "title": "Rozpocznij handel międzynarodowy",
       "description": "Miejscowa fabryka szuka rynków zbytu za granicą. Wyślij żywność z fabryki za granicę przez port, a brakujące w mieście towary sprowadź pociągiem towarowym z sąsiedniego kraju.",
       "step1": {
-        "description": "Do eksportu żywności produkowanej na tej wyspie potrzebne jest nabrzeże eksportowe. Zbuduj „Terminal kontenerowy” na nadmorskiej działce oznaczonej żółtym znacznikiem. To samouczek, więc czas budowy zostanie pominięty.",
+        "description": "Do eksportu żywności produkowanej na tej wyspie potrzebne jest nabrzeże eksportowe. Zbuduj „Terminal kontenerowy” na nadmorskiej działce oznaczonej czerwonym znacznikiem. To samouczek, więc czas budowy zostanie pominięty.",
         "title": "Zbuduj port kontenerowy"
       },
       "step2": {
@@ -353,12 +353,12 @@
         "title": "Sprawdź eksport żywności"
       },
       "step3": {
-        "description": "Masz już miejsce do importu i eksportu drogą morską. Teraz stwórz miejsce do importu i eksportu towarów koleją. Zbuduj obiekt „Międzynarodowa stacja towarowa” na działce przy drodze oznaczonej żółtym znacznikiem. Na wschodniej granicy znajdują się tor prowadzący do sąsiedniego kraju i graniczna stacja towarowa.",
+        "description": "Masz już miejsce do importu i eksportu drogą morską. Teraz stwórz miejsce do importu i eksportu towarów koleją. Zbuduj obiekt „Międzynarodowa stacja towarowa” na działce przy drodze oznaczonej czerwonym znacznikiem. Na wschodniej granicy znajdują się tor prowadzący do sąsiedniego kraju i graniczna stacja towarowa.",
         "title": "Zbuduj międzynarodową stację towarową"
       },
       "step4": {
         "open": "W panelu ikon otwórz menu „Drogi, kolej i infrastruktura” i w kategorii „Kolej” wybierz wariant „Platforma frachtowa kontenerowa”.",
-        "place": "Ułóż platformę na północ od międzynarodowej stacji towarowej, równolegle do niej. Kliknij lewym przyciskiem myszy wewnątrz jasnoniebieskiego okręgu (zachód), aby umieścić początek, i wewnątrz żółtego okręgu (wschód), aby umieścić koniec, a potem kliknij prawym przyciskiem w widoku 3D, aby zatwierdzić kształt. Ustaw opcję „Strona peronu” na „Wewnętrzna” i przed zatwierdzeniem sprawdź, czy peron znajduje się po stronie budynku stacji (od południa). Gdy skończysz, kliknij przycisk „Dalej”.",
+        "place": "Ułóż platformę na północ od międzynarodowej stacji towarowej, równolegle do niej. Kliknij lewym przyciskiem myszy wewnątrz niebieskiego okręgu (zachód), aby umieścić początek, i wewnątrz czerwonego okręgu (wschód), aby umieścić koniec, a potem kliknij prawym przyciskiem w widoku 3D, aby zatwierdzić kształt. Ustaw opcję „Strona peronu” na „Wewnętrzna” i przed zatwierdzeniem sprawdź, czy peron znajduje się po stronie budynku stacji (od południa). Gdy skończysz, kliknij przycisk „Dalej”.",
         "title": "Zbuduj platformę obok stacji"
       },
       "step5": {
@@ -367,7 +367,7 @@
       },
       "step6": {
         "title": "Zbuduj zajezdnię",
-        "description": "Zbuduj „Zaplecze kolejowe” na działce przy torze oznaczonej żółtym znacznikiem. To samouczek, więc po kliknięciu „Dalej” czas budowy zostanie pominięty, a obiekt od razu zostanie ukończony."
+        "description": "Zbuduj „Zaplecze kolejowe” na działce przy torze oznaczonej czerwonym znacznikiem. To samouczek, więc po kliknięciu „Dalej” czas budowy zostanie pominięty, a obiekt od razu zostanie ukończony."
       },
       "step7": {
         "title": "Połącz zajezdnię z linią główną",
@@ -394,7 +394,7 @@
         "title": "Sprawdź żyłę rudy"
       },
       "step2": {
-        "description": "Zbuduj obiekt „Kopalnia metalu” na żółtej działce nad żyłą rudy na południowym wschodzie. To samouczek, więc czas budowy zostanie pominięty.",
+        "description": "Zbuduj obiekt „Kopalnia metalu” na działce z czerwonym znacznikiem nad żyłą rudy na południowym wschodzie. To samouczek, więc czas budowy zostanie pominięty.",
         "title": "Zbuduj kopalnię"
       },
       "step3": {
@@ -406,7 +406,7 @@
         "title": "Zbuduj stację rozładunkową w pobliżu portu"
       },
       "step5": {
-        "description": "Zbuduj „Port ładunków masowych” na żółtej działce przy wybrzeżu.",
+        "description": "Zbuduj „Port ładunków masowych” na działce z czerwonym znacznikiem przy wybrzeżu.",
         "title": "Zbuduj port ładunków masowych"
       },
       "step6": {
@@ -449,7 +449,7 @@
       "title": "Rozwiń turystykę",
       "description": "Na wyspie brakuje portu i noclegów dla turystów odwiedzających ruiny, a także linii autobusowej dla podróżnych. Zbuduj hotel przy ruinach i uruchom linię autobusową z terminalu pasażerskiego do ruin. Gdy pojawią się turyści, sprawdź liczbę pasażerów autobusu i obroty restauracji przy ruinach.",
       "step1": {
-        "description": "Zbuduj „Hotel wypoczynkowy” na działce oznaczonej żółtym znacznikiem na zachód od starożytnych ruin. To samouczek, więc czas budowy zostanie pominięty.",
+        "description": "Zbuduj „Hotel wypoczynkowy” na działce oznaczonej czerwonym znacznikiem na zachód od starożytnych ruin. To samouczek, więc czas budowy zostanie pominięty.",
         "title": "Zbuduj hotel obok ruin"
       },
       "step2": {
@@ -457,7 +457,7 @@
         "title": "Zbuduj terminal statków wycieczkowych"
       },
       "step3": {
-        "description": "Turyści nie mają własnych samochodów, więc trzeba zapewnić transport publiczny. W menu „Transport publiczny” → „Nowa linia” wybierz rodzaj „Linia autobusowa”. Na drogach z żółtymi znacznikami umieść przystanki w kolejności: port → osiedle → ruiny → osiedle, a na koniec kliknij przystanek w porcie, aby zamknąć pętlę. Ustaw cenę biletu na 0 i docelowy odstęp między kursami na 1 minutę, a następnie zatwierdź.",
+        "description": "Turyści nie mają własnych samochodów, więc trzeba zapewnić transport publiczny. W menu „Transport publiczny” → „Nowa linia” wybierz rodzaj „Linia autobusowa”. Na drogach z czerwonymi znacznikami umieść przystanki w kolejności: port → osiedle → ruiny → osiedle, a na koniec kliknij przystanek w porcie, aby zamknąć pętlę. Ustaw cenę biletu na 0 i docelowy odstęp między kursami na 1 minutę, a następnie zatwierdź.",
         "title": "Utwórz linię autobusową łączącą port z ruinami"
       },
       "step4": {
@@ -484,7 +484,7 @@
       "description": "To miasto nad zatoką nie ma jeszcze ani portu, ani instalacji naftowych. Usyp w morzu teren pod nabrzeże dla tankowców i doprowadź do niego rurociąg z podmorskiego złoża, aby eksportować ropę. Przerzuć most wiszący nad wejściem do zatoki i połącz wyspę z miastem promem.",
       "step1": {
         "title": "Zaplanuj zasypywanie akwenu",
-        "description": "Port potrzebuje nabrzeża, przy którym mogą cumować duże statki, oraz terenu pod obiekty. Zasyp akwen w głębi zatoki, aby powstał teren pod port. Kliknij ikonę robót ziemnych, klikaj po kolei lewym przyciskiem myszy cztery żółte znaczniki, aby wyznaczyć obszar, i zamknij go prawym przyciskiem. Sprawdź, czy w kosztorysie jako rodzaj robót widnieje „Zasypywanie akwenu”, i zatwierdź prace."
+        "description": "Port potrzebuje nabrzeża, przy którym mogą cumować duże statki, oraz terenu pod obiekty. Zasyp akwen w głębi zatoki, aby powstał teren pod port. Kliknij ikonę robót ziemnych, klikaj po kolei lewym przyciskiem myszy cztery czerwone znaczniki, aby wyznaczyć obszar, i zamknij go prawym przyciskiem. Sprawdź, czy w kosztorysie jako rodzaj robót widnieje „Zasypywanie akwenu”, i zatwierdź prace."
       },
       "step2": {
         "title": "Ukończ teren odzyskany z morza",
@@ -496,24 +496,24 @@
       },
       "step4": {
         "title": "Zbuduj molo dla tankowców",
-        "description": "Tankowce przewożące ropę to duże statki, więc port można zbudować tylko tam, gdzie morze przed nabrzeżem jest wystarczająco głębokie. Przed nabrzeżem zasypanego terenu woda jest głęboka, więc to dobre miejsce na port. Kliknij ikonę budynków, w kategorii „Porty” wybierz „Nabrzeże tankowców”, kliknij lewym przyciskiem myszy wewnątrz żółtego okręgu na nabrzeżu, aby wskazać miejsce, i kliknij „Zatwierdź” w panelu budowy. W tym samouczku czas budowy zostanie pominięty."
+        "description": "Tankowce przewożące ropę to duże statki, więc port można zbudować tylko tam, gdzie morze przed nabrzeżem jest wystarczająco głębokie. Przed nabrzeżem zasypanego terenu woda jest głęboka, więc to dobre miejsce na port. Kliknij ikonę budynków, w kategorii „Porty” wybierz „Nabrzeże tankowców”, kliknij lewym przyciskiem myszy wewnątrz czerwonego okręgu na nabrzeżu, aby wskazać miejsce, i kliknij „Zatwierdź” w panelu budowy. W tym samouczku czas budowy zostanie pominięty."
       },
       "step5": {
         "title": "Przerzuć most wiszący nad wejściem do zatoki",
-        "description": "Autostrada urywa się na obu brzegach wejścia do zatoki. Wejście ma aż 1,6 km szerokości i zwykły most na rzędzie filarów go nie pokona, więc połącz brzegi mostem wiszącym, który pokonuje długi dystans jednym przęsłem. W panelu ikon otwórz menu „Drogi, kolej i infrastruktura”, w kategorii „Autostrady” wybierz „4-pasowy most wiszący” i poprowadź go od północnego końca (jasnoniebieski okrąg) do południowego (żółty okrąg). Zatwierdź kształt prawym przyciskiem myszy, kliknij „Zatwierdź” w panelu budowy, a potem „Dalej”."
+        "description": "Autostrada urywa się na obu brzegach wejścia do zatoki. Wejście ma aż 1,6 km szerokości i zwykły most na rzędzie filarów go nie pokona, więc połącz brzegi mostem wiszącym, który pokonuje długi dystans jednym przęsłem. W panelu ikon otwórz menu „Drogi, kolej i infrastruktura”, w kategorii „Autostrady” wybierz „4-pasowy most wiszący” i poprowadź go od północnego końca (niebieski okrąg) do południowego (czerwony okrąg). Zatwierdź kształt prawym przyciskiem myszy, kliknij „Zatwierdź” w panelu budowy, a potem „Dalej”."
       },
       "step6": {
         "title": "Znajdź podmorskie złoże ropy",
         "description": "Teraz wykorzystasz zasoby morza. Zanim zbudujesz terminal naftowy, sprawdź, czy pod pobliskim dnem morskim jest złoże ropy. Kliknij „Widok” w kokpicie, aby otworzyć panel widoku.",
-        "show": "Na pionowej liście kart wybierz „Zasoby naturalne” i przełącz na „Widoczne”. Zobaczysz złoże ropy rozciągające się pod dnem zatoki. Kliknij złoże w pobliżu żółtego znacznika, aby otworzyć jego szczegóły."
+        "show": "Na pionowej liście kart wybierz „Zasoby naturalne” i przełącz na „Widoczne”. Zobaczysz złoże ropy rozciągające się pod dnem zatoki. Kliknij złoże w pobliżu czerwonego znacznika, aby otworzyć jego szczegóły."
       },
       "step7": {
         "title": "Zbuduj terminal naftowy",
-        "description": "Ropa wydobyta z podmorskiego złoża płynie rurociągiem do terminalu naftowego na brzegu, skąd trafia na rynek. Terminal buduje się przy nabrzeżu, do którego można doprowadzić rurociąg. Kliknij ikonę budynków, w kategorii „Porty” wybierz „Terminal rurociągu naftowego”, kliknij lewym przyciskiem myszy wewnątrz żółtego okręgu na nabrzeżu, aby wskazać miejsce, i kliknij „Zatwierdź” w panelu budowy. W tym samouczku czas budowy zostanie pominięty."
+        "description": "Ropa wydobyta z podmorskiego złoża płynie rurociągiem do terminalu naftowego na brzegu, skąd trafia na rynek. Terminal buduje się przy nabrzeżu, do którego można doprowadzić rurociąg. Kliknij ikonę budynków, w kategorii „Porty” wybierz „Terminal rurociągu naftowego”, kliknij lewym przyciskiem myszy wewnątrz czerwonego okręgu na nabrzeżu, aby wskazać miejsce, i kliknij „Zatwierdź” w panelu budowy. W tym samouczku czas budowy zostanie pominięty."
       },
       "step8": {
         "title": "Zbuduj platformę naftową",
-        "description": "Platformę naftową, która wydobywa ropę, trzeba zbudować na morzu dokładnie nad złożem. Kliknij ikonę budynków, w kategorii „Rolnictwo i zasoby” wybierz obiekt „Platforma naftowa na morzu”, kliknij lewym przyciskiem myszy wewnątrz żółtego okręgu na morzu, aby wskazać miejsce, i kliknij „Zatwierdź” w panelu budowy. W tym samouczku czas budowy zostanie pominięty."
+        "description": "Platformę naftową, która wydobywa ropę, trzeba zbudować na morzu dokładnie nad złożem. Kliknij ikonę budynków, w kategorii „Rolnictwo i zasoby” wybierz obiekt „Platforma naftowa na morzu”, kliknij lewym przyciskiem myszy wewnątrz czerwonego okręgu na morzu, aby wskazać miejsce, i kliknij „Zatwierdź” w panelu budowy. W tym samouczku czas budowy zostanie pominięty."
       },
       "step9": {
         "title": "Połącz je rurociągiem",
@@ -525,7 +525,7 @@
       },
       "step11": {
         "title": "Zbuduj molo promowe",
-        "description": "Z wyspy u wybrzeża nie da się dostać do miasta. Uruchom prom, aby jej mieszkańcy mogli dojeżdżać do miasta. Najpierw zbuduj molo promowe na brzegu miasta. W panelu ikon otwórz menu „Drogi, kolej i infrastruktura”, w kategorii „Szlaki żeglugowe” wybierz „Molo promowe” i poprowadź je od brzegu (jasnoniebieski okrąg) w morze (żółty okrąg). Zatwierdź kształt prawym przyciskiem myszy, kliknij „Zatwierdź” w panelu budowy, a potem „Dalej”."
+        "description": "Z wyspy u wybrzeża nie da się dostać do miasta. Uruchom prom, aby jej mieszkańcy mogli dojeżdżać do miasta. Najpierw zbuduj molo promowe na brzegu miasta. W panelu ikon otwórz menu „Drogi, kolej i infrastruktura”, w kategorii „Szlaki żeglugowe” wybierz „Molo promowe” i poprowadź je od brzegu (niebieski okrąg) w morze (czerwony okrąg). Zatwierdź kształt prawym przyciskiem myszy, kliknij „Zatwierdź” w panelu budowy, a potem „Dalej”."
       },
       "step12": {
         "title": "Wytycz szlak promowy",

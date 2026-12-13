@@ -31,7 +31,7 @@
       },
       "step6": {
         "title": "Perpanjang jalan",
-        "description": "Sekarang, mari membuat kawasan perumahan untuk menyambut penduduk baru. Tempat tinggal maupun tempat kerja yang tidak terhubung oleh jalan tidak bisa didatangi orang, dan barang pun tidak bisa sampai. Pertama, perpanjang jalan timur-barat kota ke arah barat untuk membuka jalan menuju kawasan perumahan. Tekan “Jalan, rel, dan infrastruktur” di panel ikon untuk membuka panel konstruksi.",
+        "description": "Tentu saja, sebagai wali kota Anda juga dapat membangun jalan secara manual. Mari perpanjang jalan timur-barat kota ke arah barat untuk membuka jalan menuju kawasan perumahan. Tekan “Jalan, rel, dan infrastruktur” di panel ikon untuk membuka panel konstruksi.",
         "confirm": "Lahan di sepanjang jalan akan dibagi menjadi kavling saat jalan selesai dibangun. Luas setiap kavling dapat dipilih untuk sisi kiri dan kanan jalan di “Kavling tepi jalan yang dibuat saat selesai” pada panel konstruksi. Tentukan berdasarkan bangunan yang Anda harapkan berdiri di sana: kavling yang lebih kecil untuk perumahan, kavling yang luas untuk pabrik atau lahan pertanian. Kali ini kita akan membuat kawasan perumahan, jadi biarkan seperti apa adanya. Tekan “Konfirmasi” di panel konstruksi untuk menyimpan, lalu tekan tombol “Berikutnya”."
       },
       "step7": {
@@ -62,7 +62,7 @@
       },
       "step13": {
         "title": "Periksa kavling",
-        "description": "Peraturan yang ditetapkan untuk distrik berlaku pada semua kavling di distrik tersebut. Klik kavling dengan penanda kuning untuk membuka detail kavling."
+        "description": "Peraturan yang ditetapkan untuk distrik berlaku pada semua kavling di distrik tersebut. Klik kavling dengan penanda merah untuk membuka detail kavling."
       },
       "step14": {
         "title": "Peraturan telah diterapkan",
@@ -70,7 +70,7 @@
       },
       "step15": {
         "title": "Bangun perumahan",
-        "description": "Akhirnya, saatnya menyediakan tempat tinggal. Biasanya, perumahan dibangun otomatis oleh swasta jika ada orang yang ingin tinggal, tetapi jika kota membangun perumahan milik kota, kekurangan tempat tinggal dapat segera teratasi. Di sini, mari bangun apartemen milik kota. Tekan “Konstruksi” di panel ikon.",
+        "description": "Mari membangun perumahan milik kota. Biasanya, perumahan dibangun otomatis oleh swasta jika ada orang yang ingin tinggal, tetapi jika kota membangun perumahan milik kota, kekurangan tempat tinggal dapat segera teratasi. Tekan “Konstruksi” di panel ikon.",
         "select": "Pilih “Kompleks apartemen” dari kategori “Perumahan”, klik kavling mana saja di distrik baru sebagai lokasi pembangunan, lalu tekan “Konfirmasi”."
       },
       "step16": {
@@ -79,16 +79,16 @@
       },
       "step17": {
         "title": "Periksa apakah listrik sudah sampai",
-        "description": "Mari kita lihat satu rumah tangga untuk mengetahui apakah warga kota ini sudah mendapat listrik.\nKlik gedung apartemen dengan penanda kuning. Di tab “Info bangunan”, pilih rumah tangga di bagian “Penyewa”.",
+        "description": "Mari kita lihat satu rumah tangga untuk mengetahui apakah warga kota ini sudah mendapat listrik.\nKlik gedung apartemen dengan penanda merah. Di tab “Info bangunan”, pilih rumah tangga di bagian “Penyewa”.",
         "visit": "Tombol “Kunjungi rumah” di bagian atas panel memungkinkan Anda melihat isi rumah keluarga ini. Mari kita lihat ke dalam."
       },
       "step18": {
         "title": "Bangun pembangkit listrik tenaga surya",
-        "description": "Untuk mengalirkan listrik, pertama-tama dibutuhkan pembangkit listrik yang menghasilkannya. Bangun “Pembangkit listrik tenaga surya” di kavling dengan penanda kuning. Biasanya butuh waktu hingga selesai, tetapi karena ini tutorial, durasi pembangunan dilewati dan bangunan langsung selesai."
+        "description": "Untuk mengalirkan listrik, pertama-tama dibutuhkan pembangkit listrik yang menghasilkannya. Bangun “Pembangkit listrik tenaga surya” di kavling dengan penanda merah. Biasanya butuh waktu hingga selesai, tetapi karena ini tutorial, durasi pembangunan dilewati dan bangunan langsung selesai."
       },
       "step19": {
         "title": "Bangun gardu induk",
-        "description": "Listrik tegangan tinggi yang dihasilkan pembangkit tidak dapat langsung digunakan oleh rumah tangga. Gardu induklah yang mengubahnya menjadi listrik yang dapat digunakan rumah tangga dan mendistribusikannya ke bangunan di sekitarnya yang terhubung oleh jalan. Bangun “Gardu induk” di kavling dengan penanda kuning di dekat apartemen."
+        "description": "Listrik tegangan tinggi yang dihasilkan pembangkit tidak dapat langsung digunakan oleh rumah tangga. Gardu induklah yang mengubahnya menjadi listrik yang dapat digunakan rumah tangga dan mendistribusikannya ke bangunan di sekitarnya yang terhubung oleh jalan. Bangun “Gardu induk” di kavling dengan penanda merah di dekat apartemen."
       },
       "step20": {
         "title": "Hubungkan dengan saluran listrik",
@@ -100,20 +100,20 @@
       },
       "step22": {
         "title": "Periksa kembali lampunya",
-        "description": "Kunjungi lagi keluarga yang sama di penanda kuning. Jika masih gelap, tekan Esc untuk keluar, majukan waktu, lalu kembali."
+        "description": "Kunjungi lagi keluarga yang sama di penanda merah. Jika masih gelap, tekan Esc untuk keluar, majukan waktu, lalu kembali."
       },
       "step23": {
         "title": "Cari sumber air",
         "description": "Berikutnya adalah air bersih. Air bersih diperoleh dengan memompa air tanah lalu mengalirkannya ke kota. Pertama, cari tahu di mana lokasi yang airnya dapat dipompa. Tekan “Tampilan” di kokpit untuk membuka panel tampilan.",
-        "show": "Pilih “Sumber daya alam” dari tab yang berjajar vertikal, lalu ubah ke “Terlihat”. Sumber air ditandai dengan warna biru muda di peta. Klik sumber air dengan penanda kuning untuk membuka detailnya."
+        "show": "Pilih “Sumber daya alam” dari tab yang berjajar vertikal, lalu ubah ke “Terlihat”. Sumber air ditandai dengan warna biru muda di peta. Klik sumber air dengan penanda merah untuk membuka detailnya."
       },
       "step24": {
         "title": "Bangun pompa air tanah",
-        "description": "Pompa air tanah adalah fasilitas untuk memompa air dari bawah tanah, sehingga harus dibangun di tempat yang memiliki sumber air. Untuk beroperasi, pompa ini juga membutuhkan listrik dan pekerja; itulah sebabnya listrik dialirkan lebih dulu. Bangun “Pompa air tanah” di kavling dengan penanda kuning di atas sumber air. Karena ini tutorial, durasi pembangunan dilewati."
+        "description": "Pompa air tanah adalah fasilitas untuk memompa air dari bawah tanah, sehingga harus dibangun di tempat yang memiliki sumber air. Untuk beroperasi, pompa ini juga membutuhkan listrik dan pekerja; itulah sebabnya listrik dialirkan lebih dulu. Bangun “Pompa air tanah” di kavling dengan penanda merah di atas sumber air. Karena ini tutorial, durasi pembangunan dilewati."
       },
       "step25": {
         "title": "Bangun stasiun pompa air",
-        "description": "Air yang dipompa tidak dapat langsung dibagikan ke rumah tangga. Sama seperti gardu induk mendistribusikan listrik, stasiun pompa air mendistribusikan air ke bangunan di sekitarnya yang terhubung oleh jalan. Bangun “Stasiun pompa air” di kavling dengan penanda kuning di dekat apartemen."
+        "description": "Air yang dipompa tidak dapat langsung dibagikan ke rumah tangga. Sama seperti gardu induk mendistribusikan listrik, stasiun pompa air mendistribusikan air ke bangunan di sekitarnya yang terhubung oleh jalan. Bangun “Stasiun pompa air” di kavling dengan penanda merah di dekat apartemen."
       },
       "step26": {
         "title": "Hubungkan dengan pipa air baku",
@@ -244,27 +244,27 @@
       },
       "step7": {
         "title": "Bangun depo",
-        "description": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
-        "open": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
-        "variant": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
-        "start": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
-        "end": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
-        "confirm": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
-        "town": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
-        "new": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
-        "east": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling kuning di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya."
+        "description": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling dengan penanda merah di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
+        "open": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling dengan penanda merah di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
+        "variant": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling dengan penanda merah di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
+        "start": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling dengan penanda merah di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
+        "end": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling dengan penanda merah di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
+        "confirm": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling dengan penanda merah di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
+        "town": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling dengan penanda merah di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
+        "new": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling dengan penanda merah di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya.",
+        "east": "Pilih “Depo kereta” di panel konstruksi, lalu bangun di kavling dengan penanda merah di sisi utara kota. Bagian ini juga perlu Anda tempatkan sendiri. Tekan “Berikutnya” untuk melewati durasi pembangunan depo dan langsung menyelesaikannya."
       },
       "step8": {
         "title": "Atur lengkung dan kemiringan untuk tersambung ke jalur utama",
-        "description": "Dengan “Rel kereta”, mulai dari titik sambung di permukaan tanah di sisi timur depo, putar lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, tempatkan rel dengan berpedoman pada titik tengah berwarna kuning. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut atau titik kendali.",
-        "open": "Dengan “Rel kereta”, mulai dari titik sambung di permukaan tanah di sisi timur depo, putar lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, tempatkan rel dengan berpedoman pada titik tengah berwarna kuning. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut atau titik kendali.",
-        "variant": "Dengan “Rel kereta”, mulai dari titik sambung di permukaan tanah di sisi timur depo, putar lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, tempatkan rel dengan berpedoman pada titik tengah berwarna kuning. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut atau titik kendali.",
-        "start": "Dengan “Rel kereta”, mulai dari titik sambung di permukaan tanah di sisi timur depo, putar lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, tempatkan rel dengan berpedoman pada titik tengah berwarna kuning. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut atau titik kendali.",
-        "end": "Dengan “Rel kereta”, mulai dari titik sambung di permukaan tanah di sisi timur depo, putar lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, tempatkan rel dengan berpedoman pada titik tengah berwarna kuning. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut atau titik kendali.",
-        "confirm": "Dengan “Rel kereta”, mulailah dari titik sambung di permukaan tanah di sisi timur depo, berbelok lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, letakkan rel dengan berpatokan pada titik antara berwarna kuning. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut dan titik kendali.",
-        "town": "Dengan “Rel kereta”, mulailah dari titik sambung di permukaan tanah di sisi timur depo, berbelok lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, letakkan rel dengan berpatokan pada titik antara berwarna kuning. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut dan titik kendali.",
-        "new": "Dengan “Rel kereta”, mulailah dari titik sambung di permukaan tanah di sisi timur depo, berbelok lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, letakkan rel dengan berpatokan pada titik antara berwarna kuning. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut dan titik kendali.",
-        "east": "Dengan “Rel kereta”, mulailah dari titik sambung di permukaan tanah di sisi timur depo, berbelok lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, letakkan rel dengan berpatokan pada titik antara berwarna kuning. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut dan titik kendali."
+        "description": "Dengan “Rel kereta”, mulai dari titik sambung di permukaan tanah di sisi timur depo, putar lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, tempatkan rel dengan berpedoman pada titik tengah berwarna merah. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut atau titik kendali.",
+        "open": "Dengan “Rel kereta”, mulai dari titik sambung di permukaan tanah di sisi timur depo, putar lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, tempatkan rel dengan berpedoman pada titik tengah berwarna merah. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut atau titik kendali.",
+        "variant": "Dengan “Rel kereta”, mulai dari titik sambung di permukaan tanah di sisi timur depo, putar lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, tempatkan rel dengan berpedoman pada titik tengah berwarna merah. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut atau titik kendali.",
+        "start": "Dengan “Rel kereta”, mulai dari titik sambung di permukaan tanah di sisi timur depo, putar lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, tempatkan rel dengan berpedoman pada titik tengah berwarna merah. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut atau titik kendali.",
+        "end": "Dengan “Rel kereta”, mulai dari titik sambung di permukaan tanah di sisi timur depo, putar lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, tempatkan rel dengan berpedoman pada titik tengah berwarna merah. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut atau titik kendali.",
+        "confirm": "Dengan “Rel kereta”, mulailah dari titik sambung di permukaan tanah di sisi timur depo, berbelok lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, letakkan rel dengan berpatokan pada titik antara berwarna merah. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut dan titik kendali.",
+        "town": "Dengan “Rel kereta”, mulailah dari titik sambung di permukaan tanah di sisi timur depo, berbelok lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, letakkan rel dengan berpatokan pada titik antara berwarna merah. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut dan titik kendali.",
+        "new": "Dengan “Rel kereta”, mulailah dari titik sambung di permukaan tanah di sisi timur depo, berbelok lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, letakkan rel dengan berpatokan pada titik antara berwarna merah. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut dan titik kendali.",
+        "east": "Dengan “Rel kereta”, mulailah dari titik sambung di permukaan tanah di sisi timur depo, berbelok lebar ke arah timur, lewati penanda di timur laut, lalu sambungkan ke titik pertemuan jalur utama setinggi 6 m. Agar tidak melanggar batas kelengkungan dan kemiringan, letakkan rel dengan berpatokan pada titik antara berwarna merah. Setelah menetapkan bentuk dengan klik kanan, Anda dapat menyesuaikan bentuknya dengan menyeret titik sudut dan titik kendali."
       },
       "step9": {
         "title": "Alirkan listrik dari pembangkit yang sudah ada ke depo",
@@ -331,8 +331,8 @@
       "homeLit": "Lampu di langit-langit menyala! Listrik dari pembangkit sudah sampai ke rumah ini melalui saluran transmisi dan gardu induk.",
       "openRoad": "Tekan ikon jalan untuk membuka panel pembangunan.",
       "selectRoad": "Pilih jalan 2 lajur di permukaan tanah dari “Jalan kota”. Hanya jenis yang diizinkan yang dapat dipilih.",
-      "placeStart": "Klik kiri di dalam lingkaran biru muda untuk meletakkan titik awal jalan.",
-      "placeEnd": "Klik kiri di dalam lingkaran kuning untuk meletakkan titik akhir jalan.",
+      "placeStart": "Klik kiri di dalam lingkaran biru untuk meletakkan titik awal jalan.",
+      "placeEnd": "Klik kiri di dalam lingkaran merah untuk meletakkan titik akhir jalan.",
       "finalizeRoad": "Klik kanan di layar 3D untuk menetapkan bentuk jalan.",
       "confirmRoad": "Tekan “Konfirmasi” di panel pembangunan untuk menyimpan, lalu tekan tombol “Berikutnya”.",
       "failed": "Persiapan atau komunikasi gagal. Jika masalahnya tetap ada setelah mencoba lagi, keluarlah dan mulai tutorial di kota baru.",
@@ -345,7 +345,7 @@
       "title": "Mari mulai perdagangan internasional",
       "description": "Pabrik lokal sedang mencari pasar di luar negeri. Ekspor makanan dari pabrik melalui pelabuhan. Datangkan barang yang masih dibutuhkan kota dengan kereta barang dari negara tetangga.",
       "step1": {
-        "description": "Diperlukan dermaga ekspor untuk mengekspor makanan yang diproduksi di pulau ini. Bangun “Terminal peti kemas” di kavling tepi laut yang bertanda kuning. Karena ini tutorial, durasi pembangunan dilewati.",
+        "description": "Diperlukan dermaga ekspor untuk mengekspor makanan yang diproduksi di pulau ini. Bangun “Terminal peti kemas” di kavling tepi laut yang bertanda merah. Karena ini tutorial, durasi pembangunan dilewati.",
         "title": "Bangun pelabuhan peti kemas"
       },
       "step2": {
@@ -353,12 +353,12 @@
         "title": "Periksa ekspor makanan"
       },
       "step3": {
-        "description": "Kini Anda sudah memiliki tempat untuk ekspor-impor lewat kapal. Selanjutnya, mari buat tempat untuk ekspor-impor barang lewat kereta api. Bangun “Depo barang internasional” di kavling bertanda kuning di tepi jalan. Di perbatasan timur, ada rel yang menuju negara tetangga dan stasiun barang perbatasan.",
+        "description": "Kini Anda sudah memiliki tempat untuk ekspor-impor lewat kapal. Selanjutnya, mari buat tempat untuk ekspor-impor barang lewat kereta api. Bangun “Depo barang internasional” di kavling bertanda merah di tepi jalan. Di perbatasan timur, ada rel yang menuju negara tetangga dan stasiun barang perbatasan.",
         "title": "Bangun depo barang internasional"
       },
       "step4": {
         "open": "Buka “Jalan, rel, dan infrastruktur” di panel ikon, lalu pilih “Peron barang peti kemas” dari “Kereta api”.",
-        "place": "Bentangkan peron di sisi utara depo barang internasional, sejajar dengan stasiunnya. Klik kiri di dalam lingkaran biru muda (barat) untuk meletakkan titik awal dan di dalam lingkaran kuning (timur) untuk meletakkan titik akhir, lalu klik kanan di layar 3D untuk menetapkan bentuk. Ubah “Sisi peron” menjadi “Dalam”, pastikan peron berada di sisi bangunan stasiun (sisi selatan), lalu konfirmasi. Setelah selesai, tekan tombol “Berikutnya”.",
+        "place": "Bentangkan peron di sisi utara depo barang internasional, sejajar dengan stasiunnya. Klik kiri di dalam lingkaran biru (barat) untuk meletakkan titik awal dan di dalam lingkaran merah (timur) untuk meletakkan titik akhir, lalu klik kanan di layar 3D untuk menetapkan bentuk. Ubah “Sisi peron” menjadi “Dalam”, pastikan peron berada di sisi bangunan stasiun (sisi selatan), lalu konfirmasi. Setelah selesai, tekan tombol “Berikutnya”.",
         "title": "Bangun peron di samping stasiun"
       },
       "step5": {
@@ -367,7 +367,7 @@
       },
       "step6": {
         "title": "Bangun depo",
-        "description": "Bangun “Depo kereta” di kavling bertanda kuning di tepi rel. Karena ini tutorial, setelah Anda menekan “Berikutnya”, durasi pembangunan dilewati dan depo langsung selesai."
+        "description": "Bangun “Depo kereta” di kavling bertanda merah di tepi rel. Karena ini tutorial, setelah Anda menekan “Berikutnya”, durasi pembangunan dilewati dan depo langsung selesai."
       },
       "step7": {
         "title": "Sambungkan depo ke jalur utama",
@@ -394,7 +394,7 @@
         "title": "Periksa urat bijih"
       },
       "step2": {
-        "description": "Bangun “Tambang logam” di kavling kuning di atas urat bijih tenggara. Karena ini tutorial, durasi pembangunan dilewati.",
+        "description": "Bangun “Tambang logam” di kavling dengan penanda merah di atas urat bijih tenggara. Karena ini tutorial, durasi pembangunan dilewati.",
         "title": "Bangun tambang"
       },
       "step3": {
@@ -406,7 +406,7 @@
         "title": "Bangun stasiun bongkar di dekat pelabuhan"
       },
       "step5": {
-        "description": "Bangun “Pelabuhan curah” di kavling kuning di sepanjang pantai.",
+        "description": "Bangun “Pelabuhan curah” di kavling dengan penanda merah di sepanjang pantai.",
         "title": "Bangun pelabuhan curah"
       },
       "step6": {
@@ -449,7 +449,7 @@
       "title": "Mari kembangkan pariwisata",
       "description": "Belum ada pelabuhan dan penginapan untuk menyambut wisatawan ke situs reruntuhan di pulau ini, dan belum ada rute bus untuk wisatawan. Bangun hotel di dekat reruntuhan dan buka rute bus ke sana dari terminal kapal pesiar. Saat wisatawan tiba, periksa jumlah penumpang bus dan penjualan restoran di depan reruntuhan.",
       "step1": {
-        "description": "Bangun “Hotel resor” di kavling bertanda kuning di sebelah barat situs reruntuhan kuno. Karena ini tutorial, durasi pembangunan dilewati.",
+        "description": "Bangun “Hotel resor” di kavling bertanda merah di sebelah barat situs reruntuhan kuno. Karena ini tutorial, durasi pembangunan dilewati.",
         "title": "Bangun hotel di dekat situs reruntuhan"
       },
       "step2": {
@@ -457,7 +457,7 @@
         "title": "Bangun terminal kapal pesiar"
       },
       "step3": {
-        "description": "Wisatawan tidak memiliki mobil pribadi, jadi transportasi umum perlu disediakan. Di “Transportasi umum” → “Buat rute baru”, pilih “Rute bus”. Di jalan yang bertanda kuning, letakkan halte dengan urutan pelabuhan → depan permukiman → depan reruntuhan → depan permukiman, lalu terakhir klik halte pelabuhan untuk menutup putaran. Atur tarif menjadi 0 dan target selang keberangkatan menjadi 1 menit, lalu konfirmasi.",
+        "description": "Wisatawan tidak memiliki mobil pribadi, jadi transportasi umum perlu disediakan. Di “Transportasi umum” → “Buat rute baru”, pilih “Rute bus”. Di jalan yang bertanda merah, letakkan halte dengan urutan pelabuhan → depan permukiman → depan reruntuhan → depan permukiman, lalu terakhir klik halte pelabuhan untuk menutup putaran. Atur tarif menjadi 0 dan target selang keberangkatan menjadi 1 menit, lalu konfirmasi.",
         "title": "Buat rute bus yang menghubungkan pelabuhan dan reruntuhan"
       },
       "step4": {
@@ -484,7 +484,7 @@
       "description": "Kota di tepi teluk ini belum memiliki pelabuhan maupun fasilitas minyak. Reklamasi sebagian pesisir untuk dermaga kapal tanker, lalu alirkan minyak mentah dari ladang lepas pantai ke dermaga melalui pipa untuk diekspor. Bangun jembatan gantung di mulut teluk dan hubungkan kota dengan pulau di lepas pantai melalui layanan feri.",
       "step1": {
         "title": "Mari rencanakan pekerjaan reklamasi",
-        "description": "Untuk membangun pelabuhan, diperlukan tembok dermaga tempat kapal besar dapat bersandar dan lahan untuk mendirikan fasilitas. Reklamasi laut di ujung dalam teluk untuk membuat lahan bagi pelabuhan. Tekan ikon pekerjaan tanah, klik kiri keempat penanda kuning secara berurutan untuk menggambar area, lalu klik kanan untuk menutupnya. Pastikan jenis perkiraan biayanya “Reklamasi”, lalu konfirmasi pekerjaannya."
+        "description": "Untuk membangun pelabuhan, diperlukan tembok dermaga tempat kapal besar dapat bersandar dan lahan untuk mendirikan fasilitas. Reklamasi laut di ujung dalam teluk untuk membuat lahan bagi pelabuhan. Tekan ikon pekerjaan tanah, klik kiri keempat penanda merah secara berurutan untuk menggambar area, lalu klik kanan untuk menutupnya. Pastikan jenis perkiraan biayanya “Reklamasi”, lalu konfirmasi pekerjaannya."
       },
       "step2": {
         "title": "Mari selesaikan lahan reklamasi",
@@ -496,24 +496,24 @@
       },
       "step4": {
         "title": "Mari bangun dermaga tanker",
-        "description": "Kapal tanker pengangkut minyak mentah adalah kapal besar, jadi pelabuhan hanya dapat dibangun di tempat yang lautnya di depan tembok dermaga cukup dalam. Tembok dermaga di lahan reklamasi menghadap laut yang dalam, sehingga cocok untuk pelabuhan. Tekan ikon bangunan, pilih “Dermaga tanker” dari kategori “Pelabuhan”, klik kiri di dalam lingkaran kuning di atas tembok dermaga untuk menentukan lokasinya, lalu tekan “Konfirmasi” di panel pembangunan. Dalam pelajaran ini, durasi pembangunan dilewati."
+        "description": "Kapal tanker pengangkut minyak mentah adalah kapal besar, jadi pelabuhan hanya dapat dibangun di tempat yang lautnya di depan tembok dermaga cukup dalam. Tembok dermaga di lahan reklamasi menghadap laut yang dalam, sehingga cocok untuk pelabuhan. Tekan ikon bangunan, pilih “Dermaga tanker” dari kategori “Pelabuhan”, klik kiri di dalam lingkaran merah di atas tembok dermaga untuk menentukan lokasinya, lalu tekan “Konfirmasi” di panel pembangunan. Dalam pelajaran ini, durasi pembangunan dilewati."
       },
       "step5": {
         "title": "Mari bentangkan jembatan gantung di mulut teluk",
-        "description": "Jalan tol terputus di kedua sisi pintu masuk teluk. Lebar mulut teluk mencapai 1,6 km, terlalu lebar untuk jembatan biasa yang berderet pilar, jadi hubungkan dengan jembatan gantung yang dapat melintasi jarak jauh sekaligus. Buka “Jalan, rel, dan infrastruktur” di panel ikon, pilih “Jembatan gantung 4 jalur” dari “Jalan tol”, lalu tarik dari ujung utara (lingkaran biru muda) ke ujung selatan (lingkaran kuning). Klik kanan untuk menetapkan bentuk, tekan “Konfirmasi” di panel pembangunan, lalu tekan “Berikutnya”."
+        "description": "Jalan tol terputus di kedua sisi pintu masuk teluk. Lebar mulut teluk mencapai 1,6 km, terlalu lebar untuk jembatan biasa yang berderet pilar, jadi hubungkan dengan jembatan gantung yang dapat melintasi jarak jauh sekaligus. Buka “Jalan, rel, dan infrastruktur” di panel ikon, pilih “Jembatan gantung 4 jalur” dari “Jalan tol”, lalu tarik dari ujung utara (lingkaran biru) ke ujung selatan (lingkaran merah). Klik kanan untuk menetapkan bentuk, tekan “Konfirmasi” di panel pembangunan, lalu tekan “Berikutnya”."
       },
       "step6": {
         "title": "Mari cari ladang minyak bawah laut",
         "description": "Selanjutnya, mari manfaatkan sumber daya laut. Sebelum membangun terminal minyak, pastikan ada ladang minyak di dasar laut terdekat. Tekan “Tampilan” di kokpit untuk membuka panel Tampilan.",
-        "show": "Pilih “Sumber daya alam” dari tab yang berjajar vertikal, lalu ubah menjadi “Terlihat”. Anda akan melihat ladang minyak yang membentang di dasar laut di dalam teluk. Klik ladang minyak di sekitar penanda kuning untuk membuka detailnya."
+        "show": "Pilih “Sumber daya alam” dari tab yang berjajar vertikal, lalu ubah menjadi “Terlihat”. Anda akan melihat ladang minyak yang membentang di dasar laut di dalam teluk. Klik ladang minyak di sekitar penanda merah untuk membuka detailnya."
       },
       "step7": {
         "title": "Mari bangun terminal minyak",
-        "description": "Minyak mentah yang dipompa dari ladang minyak bawah laut dikirim lewat pipa ke terminal minyak di pantai, lalu dijual ke pasar dari sana. Terminal minyak dibangun menghadap tembok dermaga tempat pipa dapat ditarik masuk. Tekan ikon bangunan, pilih “Terminal Pipa Minyak” dari kategori “Pelabuhan”, klik kiri di dalam lingkaran kuning di atas tembok dermaga untuk menentukan lokasinya, lalu tekan “Konfirmasi” di panel pembangunan. Dalam pelajaran ini, durasi pembangunan dilewati."
+        "description": "Minyak mentah yang dipompa dari ladang minyak bawah laut dikirim lewat pipa ke terminal minyak di pantai, lalu dijual ke pasar dari sana. Terminal minyak dibangun menghadap tembok dermaga tempat pipa dapat ditarik masuk. Tekan ikon bangunan, pilih “Terminal Pipa Minyak” dari kategori “Pelabuhan”, klik kiri di dalam lingkaran merah di atas tembok dermaga untuk menentukan lokasinya, lalu tekan “Konfirmasi” di panel pembangunan. Dalam pelajaran ini, durasi pembangunan dilewati."
       },
       "step8": {
         "title": "Mari bangun anjungan minyak",
-        "description": "Anjungan minyak yang memompa minyak mentah harus dibangun di laut tepat di atas ladang minyak. Tekan ikon bangunan, pilih “Anjungan minyak lepas pantai” dari kategori “Pertanian & sumber daya”, klik kiri di dalam lingkaran kuning di atas laut untuk menentukan lokasinya, lalu tekan “Konfirmasi” di panel pembangunan. Dalam pelajaran ini, durasi pembangunan dilewati."
+        "description": "Anjungan minyak yang memompa minyak mentah harus dibangun di laut tepat di atas ladang minyak. Tekan ikon bangunan, pilih “Anjungan minyak lepas pantai” dari kategori “Pertanian & sumber daya”, klik kiri di dalam lingkaran merah di atas laut untuk menentukan lokasinya, lalu tekan “Konfirmasi” di panel pembangunan. Dalam pelajaran ini, durasi pembangunan dilewati."
       },
       "step9": {
         "title": "Mari sambungkan dengan pipa",
@@ -525,7 +525,7 @@
       },
       "step11": {
         "title": "Mari bangun dermaga feri",
-        "description": "Pulau terpencil di lepas pantai tidak memiliki sarana untuk menyeberang ke kota. Mari buka layanan feri agar penduduk pulau dapat bepergian ke kota. Pertama, bangun dermaga feri di pantai kota. Buka “Jalan, rel, dan infrastruktur” di panel ikon, pilih “Dermaga Feri” dari “Jalur pelayaran”, lalu tarik dari atas daratan (lingkaran biru muda) ke atas laut (lingkaran kuning). Klik kanan untuk menetapkan bentuk, tekan “Konfirmasi” di panel pembangunan, lalu tekan “Berikutnya”."
+        "description": "Pulau terpencil di lepas pantai tidak memiliki sarana untuk menyeberang ke kota. Mari buka layanan feri agar penduduk pulau dapat bepergian ke kota. Pertama, bangun dermaga feri di pantai kota. Buka “Jalan, rel, dan infrastruktur” di panel ikon, pilih “Dermaga Feri” dari “Jalur pelayaran”, lalu tarik dari atas daratan (lingkaran biru) ke atas laut (lingkaran merah). Klik kanan untuk menetapkan bentuk, tekan “Konfirmasi” di panel pembangunan, lalu tekan “Berikutnya”."
       },
       "step12": {
         "title": "Mari tarik lintasan feri",

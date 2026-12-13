@@ -31,7 +31,7 @@
       },
       "step6": {
         "title": "Verleng de weg",
-        "description": "Vanaf hier leg je echt een woonwijk aan voor nieuwe inwoners. Woningen en werkplekken hebben weinig zin zonder wegen ertussen: mensen kunnen niet heen en weer en goederen komen niet aan. Verleng eerst de oost-weststraat van het dorp naar het westen, zodat er een weg naar de nieuwe woonwijk komt. Klik in het pictogrammenpaneel op “Wegen, spoor en infrastructuur” om het bouwpaneel te openen.",
+        "description": "Natuurlijk kun je als burgemeester ook zelf handmatig wegen aanleggen. Verleng de oost-weststraat van het dorp naar het westen, zodat er een weg naar de woonwijk komt. Klik in het pictogrammenpaneel op “Wegen, spoor en infrastructuur” om het bouwpaneel te openen.",
         "confirm": "De grond langs een weg wordt in percelen verdeeld zodra de weg is opgeleverd. Bij “Percelen langs de weg na oplevering” in het bouwpaneel kies je voor de linker- en rechterkant van de weg apart hoe groot elk perceel wordt. Laat dat afhangen van de gebouwen die je er wilt hebben: kleinere percelen voor woningen, grotere voor fabrieken en landbouw. Deze weg is voor een woonwijk, dus laat de instelling zoals ze is. Klik in het bouwpaneel op “Bevestigen” om de weg op te slaan en klik daarna op “Volgende”."
       },
       "step7": {
@@ -62,7 +62,7 @@
       },
       "step13": {
         "title": "Bekijk een perceel",
-        "description": "De voorschriften van een wijk gelden voor alle percelen in die wijk. Klik op het perceel met de gele markering om de perceelgegevens te openen."
+        "description": "De voorschriften van een wijk gelden voor alle percelen in die wijk. Klik op het perceel met de rode markering om de perceelgegevens te openen."
       },
       "step14": {
         "title": "De voorschriften zijn doorgevoerd",
@@ -70,7 +70,7 @@
       },
       "step15": {
         "title": "Bouw woningen",
-        "description": "Nu zorg je voor woningen. Normaal bouwen particulieren vanzelf woningen als er mensen zijn die hier willen wonen, maar met gemeentelijke woningen vul je een woningtekort meteen aan. Bouw hier een gemeentelijk appartementengebouw. Klik in het pictogrammenpaneel op “Bouwen”.",
+        "description": "Laten we gemeentelijke woningen bouwen. Normaal bouwen particulieren vanzelf woningen als er mensen zijn die hier willen wonen, maar met gemeentelijke woningen vul je een woningtekort meteen aan. Klik in het pictogrammenpaneel op “Bouwen”.",
         "select": "Kies in de categorie “Wonen” het “Appartementencomplex”, klik op een perceel naar keuze in de nieuwe wijk als bouwplaats en klik op “Bevestigen”."
       },
       "step16": {
@@ -79,16 +79,16 @@
       },
       "step17": {
         "title": "Controleer of er stroom is",
-        "description": "Laten we aan de hand van één huishouden kijken of de inwoners van deze stad stroom hebben.\nKlik op het flatgebouw met de gele markering. Selecteer het huishouden onder ‘Huurders’ op het tabblad ‘Gebouwgegevens’.",
+        "description": "Laten we aan de hand van één huishouden kijken of de inwoners van deze stad stroom hebben.\nKlik op het flatgebouw met de rode markering. Selecteer het huishouden onder ‘Huurders’ op het tabblad ‘Gebouwgegevens’.",
         "visit": "Met de knop ‘Woning bezoeken’ bovenaan het paneel kun je de woning van dit huishouden van binnen bekijken. Laten we eens binnenkijken."
       },
       "step18": {
         "title": "Bouw een zonnepark",
-        "description": "Om stroom te leveren heb je eerst een centrale nodig die stroom opwekt. Bouw een “Zonnepark” op het perceel met de gele markering. Normaal duurt het even voordat zo’n park klaar is, maar omdat dit een tutorial is, wordt de bouwtijd overgeslagen."
+        "description": "Om stroom te leveren heb je eerst een centrale nodig die stroom opwekt. Bouw een “Zonnepark” op het perceel met de rode markering. Normaal duurt het even voordat zo’n park klaar is, maar omdat dit een tutorial is, wordt de bouwtijd overgeslagen."
       },
       "step19": {
         "title": "Bouw een onderstation",
-        "description": "De hoogspanningsstroom uit een centrale kunnen huishoudens niet direct gebruiken. Een onderstation zet die om in stroom voor huishoudens en verdeelt hem over de gebouwen in de buurt die via de weg verbonden zijn. Bouw een “Onderstation” op het perceel met de gele markering vlak bij het appartementengebouw."
+        "description": "De hoogspanningsstroom uit een centrale kunnen huishoudens niet direct gebruiken. Een onderstation zet die om in stroom voor huishoudens en verdeelt hem over de gebouwen in de buurt die via de weg verbonden zijn. Bouw een “Onderstation” op het perceel met de rode markering vlak bij het appartementengebouw."
       },
       "step20": {
         "title": "Verbind met een hoogspanningsleiding",
@@ -100,20 +100,20 @@
       },
       "step22": {
         "title": "Kijk opnieuw of het licht brandt",
-        "description": "Bezoek hetzelfde huishouden opnieuw bij de gele markering. Is het nog donker, ga dan met Esc naar buiten, laat de tijd doorlopen en kom terug."
+        "description": "Bezoek hetzelfde huishouden opnieuw bij de rode markering. Is het nog donker, ga dan met Esc naar buiten, laat de tijd doorlopen en kom terug."
       },
       "step23": {
         "title": "Zoek een waterbron",
         "description": "Nu het water. Leidingwater is grondwater dat wordt opgepompt en naar het dorp gestuurd. Zoek eerst uit waar je water kunt oppompen. Klik in de cockpit op “Weergave” om het weergavepaneel te openen.",
-        "show": "Kies bij de verticale tabbladen “Natuurlijke hulpbronnen” en zet die op “Tonen”. Waterbronnen zie je in lichtblauw op de kaart. Klik op de waterbron met de gele markering om de gegevens te openen."
+        "show": "Kies bij de verticale tabbladen “Natuurlijke hulpbronnen” en zet die op “Tonen”. Waterbronnen zie je in lichtblauw op de kaart. Klik op de waterbron met de rode markering om de gegevens te openen."
       },
       "step24": {
         "title": "Bouw een grondwaterpomp",
-        "description": "Een grondwaterpomp pompt water uit de grond op en moet dus op een plek met een waterbron staan. Om te draaien heeft hij ook stroom en personeel nodig; daarom hebben we eerst de stroom aangelegd. Bouw een “Grondwaterpomp” op het perceel met de gele markering boven de waterbron. Omdat dit een tutorial is, wordt de bouwtijd overgeslagen."
+        "description": "Een grondwaterpomp pompt water uit de grond op en moet dus op een plek met een waterbron staan. Om te draaien heeft hij ook stroom en personeel nodig; daarom hebben we eerst de stroom aanrodegd. Bouw een “Grondwaterpomp” op het perceel met de rode markering boven de waterbron. Omdat dit een tutorial is, wordt de bouwtijd overgeslagen."
       },
       "step25": {
         "title": "Bouw een waterpompstation",
-        "description": "Opgepompt water kun je niet zomaar aan huishoudens leveren. Zoals een onderstation stroom verdeelt, levert een waterpompstation water aan de gebouwen in de buurt die via de weg verbonden zijn. Bouw een “Waterpompstation” op het perceel met de gele markering vlak bij het appartementengebouw."
+        "description": "Opgepompt water kun je niet zomaar aan huishoudens leveren. Zoals een onderstation stroom verdeelt, levert een waterpompstation water aan de gebouwen in de buurt die via de weg verbonden zijn. Bouw een “Waterpompstation” op het perceel met de rode markering vlak bij het appartementengebouw."
       },
       "step26": {
         "title": "Verbind met een waterleiding",
@@ -244,27 +244,27 @@
       },
       "step7": {
         "title": "Het depot bouwen",
-        "description": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
-        "open": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
-        "variant": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
-        "start": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
-        "end": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
-        "confirm": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
-        "town": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
-        "new": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
-        "east": "Kies in het bouwpaneel “Spoordepot” en bouw het op het gele perceel aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar."
+        "description": "Kies in het bouwpaneel “Spoordepot” en bouw het op het perceel met de rode markering aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
+        "open": "Kies in het bouwpaneel “Spoordepot” en bouw het op het perceel met de rode markering aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
+        "variant": "Kies in het bouwpaneel “Spoordepot” en bouw het op het perceel met de rode markering aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
+        "start": "Kies in het bouwpaneel “Spoordepot” en bouw het op het perceel met de rode markering aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
+        "end": "Kies in het bouwpaneel “Spoordepot” en bouw het op het perceel met de rode markering aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
+        "confirm": "Kies in het bouwpaneel “Spoordepot” en bouw het op het perceel met de rode markering aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
+        "town": "Kies in het bouwpaneel “Spoordepot” en bouw het op het perceel met de rode markering aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
+        "new": "Kies in het bouwpaneel “Spoordepot” en bouw het op het perceel met de rode markering aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar.",
+        "east": "Kies in het bouwpaneel “Spoordepot” en bouw het op het perceel met de rode markering aan de noordkant van de stad. Ook dit plaats je zelf. Met “Volgende” wordt de bouwtijd van het depot overgeslagen en is het meteen klaar."
       },
       "step8": {
         "title": "Bocht en helling bijstellen en aansluiten op de hoofdlijn",
-        "description": "Leg met “Enkelspoor” een tracé vanaf het aansluitpunt op maaiveldniveau aan de oostkant van het depot, met een ruime boog naar het oosten langs de markering in het noordoosten, naar het aansluitpunt van de hoofdlijn op 6 m hoogte. Gebruik de gele tussenpunten als richtlijn, zodat je binnen de grenzen voor boogstraal en helling blijft. Heb je de vorm met rechts vastgelegd, dan kun je hem nog bijstellen door hoekpunten en controlepunten te verslepen.",
-        "open": "Leg met “Enkelspoor” een tracé vanaf het aansluitpunt op maaiveldniveau aan de oostkant van het depot, met een ruime boog naar het oosten langs de markering in het noordoosten, naar het aansluitpunt van de hoofdlijn op 6 m hoogte. Gebruik de gele tussenpunten als richtlijn, zodat je binnen de grenzen voor boogstraal en helling blijft. Heb je de vorm met rechts vastgelegd, dan kun je hem nog bijstellen door hoekpunten en controlepunten te verslepen.",
-        "variant": "Leg met “Enkelspoor” een tracé vanaf het aansluitpunt op maaiveldniveau aan de oostkant van het depot, met een ruime boog naar het oosten langs de markering in het noordoosten, naar het aansluitpunt van de hoofdlijn op 6 m hoogte. Gebruik de gele tussenpunten als richtlijn, zodat je binnen de grenzen voor boogstraal en helling blijft. Heb je de vorm met rechts vastgelegd, dan kun je hem nog bijstellen door hoekpunten en controlepunten te verslepen.",
-        "start": "Leg met “Enkelspoor” een tracé vanaf het aansluitpunt op maaiveldniveau aan de oostkant van het depot, met een ruime boog naar het oosten langs de markering in het noordoosten, naar het aansluitpunt van de hoofdlijn op 6 m hoogte. Gebruik de gele tussenpunten als richtlijn, zodat je binnen de grenzen voor boogstraal en helling blijft. Heb je de vorm met rechts vastgelegd, dan kun je hem nog bijstellen door hoekpunten en controlepunten te verslepen.",
-        "end": "Leg met “Enkelspoor” een tracé vanaf het aansluitpunt op maaiveldniveau aan de oostkant van het depot, met een ruime boog naar het oosten langs de markering in het noordoosten, naar het aansluitpunt van de hoofdlijn op 6 m hoogte. Gebruik de gele tussenpunten als richtlijn, zodat je binnen de grenzen voor boogstraal en helling blijft. Heb je de vorm met rechts vastgelegd, dan kun je hem nog bijstellen door hoekpunten en controlepunten te verslepen.",
-        "confirm": "Leg met “Enkelspoor” een tracé vanaf het aansluitpunt op maaiveldniveau aan de oostkant van het depot, met een ruime boog naar het oosten langs de markering in het noordoosten, naar het aansluitpunt van de hoofdlijn op 6 m hoogte. Gebruik de gele tussenpunten als richtlijn, zodat je binnen de grenzen voor boogstraal en helling blijft. Heb je de vorm met rechts vastgelegd, dan kun je hem nog bijstellen door hoekpunten en controlepunten te verslepen.",
-        "town": "Leg met “Enkelspoor” een tracé vanaf het aansluitpunt op maaiveldniveau aan de oostkant van het depot, met een ruime boog naar het oosten langs de markering in het noordoosten, naar het aansluitpunt van de hoofdlijn op 6 m hoogte. Gebruik de gele tussenpunten als richtlijn, zodat je binnen de grenzen voor boogstraal en helling blijft. Heb je de vorm met rechts vastgelegd, dan kun je hem nog bijstellen door hoekpunten en controlepunten te verslepen.",
-        "new": "Leg met “Enkelspoor” een tracé vanaf het aansluitpunt op maaiveldniveau aan de oostkant van het depot, met een ruime boog naar het oosten langs de markering in het noordoosten, naar het aansluitpunt van de hoofdlijn op 6 m hoogte. Gebruik de gele tussenpunten als richtlijn, zodat je binnen de grenzen voor boogstraal en helling blijft. Heb je de vorm met rechts vastgelegd, dan kun je hem nog bijstellen door hoekpunten en controlepunten te verslepen.",
-        "east": "Leg met “Enkelspoor” een tracé vanaf het aansluitpunt op maaiveldniveau aan de oostkant van het depot, met een ruime boog naar het oosten langs de markering in het noordoosten, naar het aansluitpunt van de hoofdlijn op 6 m hoogte. Gebruik de gele tussenpunten als richtlijn, zodat je binnen de grenzen voor boogstraal en helling blijft. Heb je de vorm met rechts vastgelegd, dan kun je hem nog bijstellen door hoekpunten en controlepunten te verslepen."
+        "description": "Leg met “Enkelspoor” een tracé vanaf het aansluitpunt op maaiveldniveau aan de oostkant van het depot, met een ruime boog naar het oosten langs de markering in het noordoosten, naar het aansluitpunt van de hoofdlijn op 6 m hoogte. Gebruik de rode tussenpunten als richtlijn, zodat je binnen de grenzen voor boogstraal en helling blijft. Heb je de vorm met rechts vastrodegd, dan kun je hem nog bijstellen door hoekpunten en controlepunten te verslepen.",
+        "open": "Leg met “Enkelspoor” een tracé vanaf het aansluitpunt op maaiveldniveau aan de oostkant van het depot, met een ruime boog naar het oosten langs de markering in het noordoosten, naar het aansluitpunt van de hoofdlijn op 6 m hoogte. Gebruik de rode tussenpunten als richtlijn, zodat je binnen de grenzen voor boogstraal en helling blijft. Heb je de vorm met rechts vastrodegd, dan kun je hem nog bijstellen door hoekpunten en controlepunten te verslepen.",
+        "variant": "Leg met “Enkelspoor” een tracé vanaf het aansluitpunt op maaiveldniveau aan de oostkant van het depot, met een ruime boog naar het oosten langs de markering in het noordoosten, naar het aansluitpunt van de hoofdlijn op 6 m hoogte. Gebruik de rode tussenpunten als richtlijn, zodat je binnen de grenzen voor boogstraal en helling blijft. Heb je de vorm met rechts vastrodegd, dan kun je hem nog bijstellen door hoekpunten en controlepunten te verslepen.",
+        "start": "Leg met “Enkelspoor” een tracé vanaf het aansluitpunt op maaiveldniveau aan de oostkant van het depot, met een ruime boog naar het oosten langs de markering in het noordoosten, naar het aansluitpunt van de hoofdlijn op 6 m hoogte. Gebruik de rode tussenpunten als richtlijn, zodat je binnen de grenzen voor boogstraal en helling blijft. Heb je de vorm met rechts vastrodegd, dan kun je hem nog bijstellen door hoekpunten en controlepunten te verslepen.",
+        "end": "Leg met “Enkelspoor” een tracé vanaf het aansluitpunt op maaiveldniveau aan de oostkant van het depot, met een ruime boog naar het oosten langs de markering in het noordoosten, naar het aansluitpunt van de hoofdlijn op 6 m hoogte. Gebruik de rode tussenpunten als richtlijn, zodat je binnen de grenzen voor boogstraal en helling blijft. Heb je de vorm met rechts vastrodegd, dan kun je hem nog bijstellen door hoekpunten en controlepunten te verslepen.",
+        "confirm": "Leg met “Enkelspoor” een tracé vanaf het aansluitpunt op maaiveldniveau aan de oostkant van het depot, met een ruime boog naar het oosten langs de markering in het noordoosten, naar het aansluitpunt van de hoofdlijn op 6 m hoogte. Gebruik de rode tussenpunten als richtlijn, zodat je binnen de grenzen voor boogstraal en helling blijft. Heb je de vorm met rechts vastrodegd, dan kun je hem nog bijstellen door hoekpunten en controlepunten te verslepen.",
+        "town": "Leg met “Enkelspoor” een tracé vanaf het aansluitpunt op maaiveldniveau aan de oostkant van het depot, met een ruime boog naar het oosten langs de markering in het noordoosten, naar het aansluitpunt van de hoofdlijn op 6 m hoogte. Gebruik de rode tussenpunten als richtlijn, zodat je binnen de grenzen voor boogstraal en helling blijft. Heb je de vorm met rechts vastrodegd, dan kun je hem nog bijstellen door hoekpunten en controlepunten te verslepen.",
+        "new": "Leg met “Enkelspoor” een tracé vanaf het aansluitpunt op maaiveldniveau aan de oostkant van het depot, met een ruime boog naar het oosten langs de markering in het noordoosten, naar het aansluitpunt van de hoofdlijn op 6 m hoogte. Gebruik de rode tussenpunten als richtlijn, zodat je binnen de grenzen voor boogstraal en helling blijft. Heb je de vorm met rechts vastrodegd, dan kun je hem nog bijstellen door hoekpunten en controlepunten te verslepen.",
+        "east": "Leg met “Enkelspoor” een tracé vanaf het aansluitpunt op maaiveldniveau aan de oostkant van het depot, met een ruime boog naar het oosten langs de markering in het noordoosten, naar het aansluitpunt van de hoofdlijn op 6 m hoogte. Gebruik de rode tussenpunten als richtlijn, zodat je binnen de grenzen voor boogstraal en helling blijft. Heb je de vorm met rechts vastrodegd, dan kun je hem nog bijstellen door hoekpunten en controlepunten te verslepen."
       },
       "step9": {
         "title": "Stroom van de centrale naar het depot",
@@ -331,8 +331,8 @@
       "homeLit": "De plafondlamp brandt! De stroom van de centrale bereikt het huis via de leiding en het onderstation.",
       "openRoad": "Klik op het wegpictogram om het bouwpaneel te openen.",
       "selectRoad": "Kies bij “Straten” de gelijkvloerse tweestrooksweg. Alleen de toegestane types zijn te kiezen.",
-      "placeStart": "Klik met links in de lichtblauwe cirkel om het beginpunt van de weg te plaatsen.",
-      "placeEnd": "Klik met links in de gele cirkel om het eindpunt van de weg te plaatsen.",
+      "placeStart": "Klik met links in de blauwe cirkel om het beginpunt van de weg te plaatsen.",
+      "placeEnd": "Klik met links in de rode cirkel om het eindpunt van de weg te plaatsen.",
       "finalizeRoad": "Klik met rechts in de 3D-weergave om de vorm van de weg vast te leggen.",
       "confirmRoad": "Klik in het bouwpaneel op “Bevestigen” om op te slaan en klik daarna op “Volgende”.",
       "failed": "Voorbereiden of verbinden is mislukt. Helpt opnieuw proberen niet, sluit dan af en start de tutorial in een nieuwe stad.",
@@ -345,7 +345,7 @@
       "title": "Begin met internationale handel",
       "description": "Een plaatselijke fabriek zoekt afzet in het buitenland. Verscheep het voedsel van de fabriek via de haven en haal de goederen die de stad nodig heeft per goederentrein uit het buurland.",
       "step1": {
-        "description": "Om het voedsel van dit eiland te exporteren, is een exportkade nodig. Bouw een “Containerterminal” op het perceel aan de kust met de gele markering. Omdat dit een tutorial is, wordt de bouwtijd overgeslagen.",
+        "description": "Om het voedsel van dit eiland te exporteren, is een exportkade nodig. Bouw een “Containerterminal” op het perceel aan de kust met de rode markering. Omdat dit een tutorial is, wordt de bouwtijd overgeslagen.",
         "title": "Een containerhaven bouwen"
       },
       "step2": {
@@ -353,12 +353,12 @@
         "title": "Voedselexport controleren"
       },
       "step3": {
-        "description": "Je hebt nu een plek om per schip te importeren en exporteren. Maak nu ook een plek voor import en export per spoor. Bouw een “Internationaal vrachtstation” op het perceel langs de weg met de gele markering. Bij de oostgrens liggen een spoorlijn naar het buurland en een grensvrachtstation.",
+        "description": "Je hebt nu een plek om per schip te importeren en exporteren. Maak nu ook een plek voor import en export per spoor. Bouw een “Internationaal vrachtstation” op het perceel langs de weg met de rode markering. Bij de oostgrens liggen een spoorlijn naar het buurland en een grensvrachtstation.",
         "title": "Een internationaal vrachtstation bouwen"
       },
       "step4": {
         "open": "Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel en kies bij “Spoorwegen” het “Containerperron”.",
-        "place": "Leg ten noorden van het internationale vrachtstation een perron aan, evenwijdig aan het station. Klik met links in de lichtblauwe cirkel (west) voor het beginpunt en in de gele cirkel (oost) voor het eindpunt, en klik met rechts in de 3D-weergave om de vorm vast te leggen. Zet “Kant van het perron” op “Binnenkant” en controleer vóór het bevestigen dat het perron aan de kant van het stationsgebouw (de zuidkant) ligt. Klik daarna op “Volgende”.",
+        "place": "Leg ten noorden van het internationale vrachtstation een perron aan, evenwijdig aan het station. Klik met links in de blauwe cirkel (west) voor het beginpunt en in de rode cirkel (oost) voor het eindpunt, en klik met rechts in de 3D-weergave om de vorm vast te leggen. Zet “Kant van het perron” op “Binnenkant” en controleer vóór het bevestigen dat het perron aan de kant van het stationsgebouw (de zuidkant) ligt. Klik daarna op “Volgende”.",
         "title": "Een perron naast het station bouwen"
       },
       "step5": {
@@ -367,7 +367,7 @@
       },
       "step6": {
         "title": "Een depot bouwen",
-        "description": "Bouw een “Spoordepot” op het perceel langs het spoor met de gele markering. Omdat dit een tutorial is, wordt na een klik op “Volgende” de bouwtijd overgeslagen en is het depot meteen klaar."
+        "description": "Bouw een “Spoordepot” op het perceel langs het spoor met de rode markering. Omdat dit een tutorial is, wordt na een klik op “Volgende” de bouwtijd overgeslagen en is het depot meteen klaar."
       },
       "step7": {
         "title": "Het depot op de hoofdlijn aansluiten",
@@ -394,7 +394,7 @@
         "title": "De ertsader bekijken"
       },
       "step2": {
-        "description": "Bouw een “Metaalmijn” op het gele perceel boven de ertsader in het zuidoosten. Omdat dit een tutorial is, wordt de bouwtijd overgeslagen.",
+        "description": "Bouw een “Metaalmijn” op het perceel met de rode markering boven de ertsader in het zuidoosten. Omdat dit een tutorial is, wordt de bouwtijd overgeslagen.",
         "title": "Een mijn bouwen"
       },
       "step3": {
@@ -406,7 +406,7 @@
         "title": "Een losstation bij de haven bouwen"
       },
       "step5": {
-        "description": "Bouw een “Bulkhaven” op het gele perceel aan de kust.",
+        "description": "Bouw een “Bulkhaven” op het perceel met de rode markering aan de kust.",
         "title": "Een bulkhaven bouwen"
       },
       "step6": {
@@ -449,7 +449,7 @@
       "title": "Ontwikkel het toerisme",
       "description": "Er is geen haven en geen onderdak voor bezoekers van de ruïnes op het eiland, en ook geen buslijn voor toeristen. Bouw een hotel bij de ruïnes en laat er vanaf de cruiseterminal een bus naartoe rijden. Kijk zodra de toeristen aankomen hoeveel mensen de bus nemen en wat de omzet is van het restaurant bij de ruïnes.",
       "step1": {
-        "description": "Bouw een “Toeristenhotel” op het perceel met de gele markering ten westen van de oude ruïnes. Omdat dit een tutorial is, wordt de bouwtijd overgeslagen.",
+        "description": "Bouw een “Toeristenhotel” op het perceel met de rode markering ten westen van de oude ruïnes. Omdat dit een tutorial is, wordt de bouwtijd overgeslagen.",
         "title": "Een hotel bij de ruïnes bouwen"
       },
       "step2": {
@@ -457,7 +457,7 @@
         "title": "Een cruiseterminal bouwen"
       },
       "step3": {
-        "description": "Toeristen hebben geen eigen auto, dus er moet openbaar vervoer komen. Kies via “Openbaar vervoer” → “Nieuwe lijn” een “Buslijn”. Zet op de wegen bij de gele markeringen haltes in deze volgorde: haven → woningen → ruïnes → woningen, en klik tot slot op de halte bij de haven om de rondrit te sluiten. Bevestig met tarief 0 en een beoogd interval van 1 minuut.",
+        "description": "Toeristen hebben geen eigen auto, dus er moet openbaar vervoer komen. Kies via “Openbaar vervoer” → “Nieuwe lijn” een “Buslijn”. Zet op de wegen bij de rode markeringen haltes in deze volgorde: haven → woningen → ruïnes → woningen, en klik tot slot op de halte bij de haven om de rondrit te sluiten. Bevestig met tarief 0 en een beoogd interval van 1 minuut.",
         "title": "Een buslijn tussen haven en ruïnes aanleggen"
       },
       "step4": {
@@ -484,7 +484,7 @@
       "description": "Deze stad aan de baai heeft nog geen haven en geen olievoorzieningen. Win land op zee voor een tankersteiger en leg vanaf het olieveld onder de zeebodem een pijpleiding naar de steiger voor de export. Bouw een hangbrug over de monding van de baai en laat een veerboot varen tussen de stad en het eiland voor de kust.",
       "step1": {
         "title": "Landaanwinning plannen",
-        "description": "Een haven heeft een kade nodig waar grote schepen kunnen aanleggen, en grond om voorzieningen op te bouwen. Win land op de zee achter in de baai om ruimte voor een haven te maken. Klik op het pictogram Grondwerk, klik de vier gele markeringen een voor een met links aan om het gebied te tekenen en sluit het met rechts. Controleer dat de raming het type “Landaanwinning” heeft en bevestig het werk."
+        "description": "Een haven heeft een kade nodig waar grote schepen kunnen aanleggen, en grond om voorzieningen op te bouwen. Win land op de zee achter in de baai om ruimte voor een haven te maken. Klik op het pictogram Grondwerk, klik de vier rode markeringen een voor een met links aan om het gebied te tekenen en sluit het met rechts. Controleer dat de raming het type “Landaanwinning” heeft en bevestig het werk."
       },
       "step2": {
         "title": "De landaanwinning voltooien",
@@ -496,24 +496,24 @@
       },
       "step4": {
         "title": "De tankerpier bouwen",
-        "description": "Tankers die ruwe olie vervoeren zijn grote schepen. Een haven kan daarom alleen waar het water voor de kade diep genoeg is. Voor de kade van het aangewonnen land is het water diep, dus die plek is geschikt voor een haven. Klik op het gebouwpictogram, kies in de categorie “Havens” de “Tankerpier”, klik met links in de gele cirkel op de kade om de plek te kiezen en klik in het bouwpaneel op “Bevestigen”. In deze les wordt de bouwtijd overgeslagen."
+        "description": "Tankers die ruwe olie vervoeren zijn grote schepen. Een haven kan daarom alleen waar het water voor de kade diep genoeg is. Voor de kade van het aangewonnen land is het water diep, dus die plek is geschikt voor een haven. Klik op het gebouwpictogram, kies in de categorie “Havens” de “Tankerpier”, klik met links in de rode cirkel op de kade om de plek te kiezen en klik in het bouwpaneel op “Bevestigen”. In deze les wordt de bouwtijd overgeslagen."
       },
       "step5": {
         "title": "Een hangbrug over de monding van de baai bouwen",
-        "description": "Aan beide oevers van de monding van de baai houdt de snelweg op. De monding is maar liefst 1,6 km breed: te breed voor een gewone brug op een rij pijlers. Verbind de oevers daarom met een hangbrug, die een lange afstand in één keer overspant. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel, kies bij “Snelwegen” de “4-strookshangbrug” en trek hem van het noordelijke einde (lichtblauwe cirkel) naar het zuidelijke einde (gele cirkel). Leg de vorm met rechts vast, klik in het bouwpaneel op “Bevestigen” en daarna op “Volgende”."
+        "description": "Aan beide oevers van de monding van de baai houdt de snelweg op. De monding is maar liefst 1,6 km breed: te breed voor een gewone brug op een rij pijlers. Verbind de oevers daarom met een hangbrug, die een lange afstand in één keer overspant. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel, kies bij “Snelwegen” de “4-strookshangbrug” en trek hem van het noordelijke einde (blauwe cirkel) naar het zuidelijke einde (rode cirkel). Leg de vorm met rechts vast, klik in het bouwpaneel op “Bevestigen” en daarna op “Volgende”."
       },
       "step6": {
         "title": "Het olieveld onder zee zoeken",
         "description": "Nu ga je de grondstoffen van de zee benutten. Controleer voordat je een olieterminal bouwt of er in de buurt een olieveld onder de zeebodem ligt. Klik in de cockpit op “Weergave” om het weergavepaneel te openen.",
-        "show": "Kies in de verticale tabbladen “Natuurlijke hulpbronnen” en zet die op “Tonen”. Je ziet dan een olieveld onder de bodem van de baai. Klik op het olieveld bij de gele markering om de details te openen."
+        "show": "Kies in de verticale tabbladen “Natuurlijke hulpbronnen” en zet die op “Tonen”. Je ziet dan een olieveld onder de bodem van de baai. Klik op het olieveld bij de rode markering om de details te openen."
       },
       "step7": {
         "title": "De olieterminal bouwen",
-        "description": "Ruwe olie uit het olieveld onder zee gaat via een pijpleiding naar een olieterminal aan de kust en wordt vandaar op de markt gebracht. De olieterminal bouw je aan de kade, waar de pijpleiding kan binnenkomen. Klik op het gebouwpictogram, kies in de categorie “Havens” de “Olieterminal”, klik met links in de gele cirkel op de kade om de plek te kiezen en klik in het bouwpaneel op “Bevestigen”. In deze les wordt de bouwtijd overgeslagen."
+        "description": "Ruwe olie uit het olieveld onder zee gaat via een pijpleiding naar een olieterminal aan de kust en wordt vandaar op de markt gebracht. De olieterminal bouw je aan de kade, waar de pijpleiding kan binnenkomen. Klik op het gebouwpictogram, kies in de categorie “Havens” de “Olieterminal”, klik met links in de rode cirkel op de kade om de plek te kiezen en klik in het bouwpaneel op “Bevestigen”. In deze les wordt de bouwtijd overgeslagen."
       },
       "step8": {
         "title": "Het olieplatform bouwen",
-        "description": "Een olieplatform dat ruwe olie oppompt, moet in zee pal boven het olieveld staan. Klik op het gebouwpictogram, kies in de categorie “Landbouw en grondstoffen” het “Olieplatform”, klik met links in de gele cirkel op zee om de plek te kiezen en klik in het bouwpaneel op “Bevestigen”. In deze les wordt de bouwtijd overgeslagen."
+        "description": "Een olieplatform dat ruwe olie oppompt, moet in zee pal boven het olieveld staan. Klik op het gebouwpictogram, kies in de categorie “Landbouw en grondstoffen” het “Olieplatform”, klik met links in de rode cirkel op zee om de plek te kiezen en klik in het bouwpaneel op “Bevestigen”. In deze les wordt de bouwtijd overgeslagen."
       },
       "step9": {
         "title": "Verbinden met een pijpleiding",
@@ -525,7 +525,7 @@
       },
       "step11": {
         "title": "Een veersteiger bouwen",
-        "description": "Het eiland voor de kust heeft geen verbinding met de stad. Open een veerdienst, zodat de eilandbewoners naar de stad kunnen reizen. Bouw eerst een veersteiger aan de kust van de stad. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel, kies bij “Vaarroute” de “Veersteiger” en trek hem van de wal (lichtblauwe cirkel) het water op (gele cirkel). Leg de vorm met rechts vast, klik in het bouwpaneel op “Bevestigen” en daarna op “Volgende”."
+        "description": "Het eiland voor de kust heeft geen verbinding met de stad. Open een veerdienst, zodat de eilandbewoners naar de stad kunnen reizen. Bouw eerst een veersteiger aan de kust van de stad. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel, kies bij “Vaarroute” de “Veersteiger” en trek hem van de wal (blauwe cirkel) het water op (rode cirkel). Leg de vorm met rechts vast, klik in het bouwpaneel op “Bevestigen” en daarna op “Volgende”."
       },
       "step12": {
         "title": "De veerroute trekken",

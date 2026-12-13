@@ -3,7 +3,7 @@ import { Window } from "happy-dom";
 import { DEFINITIONS, validateDefinition } from "../../src/tutorial/definitions";
 import { evaluate, execute, findPhase, entityId } from "../../src/tutorial/engine";
 import { acceptSnapshot, allowsPathBody, snapshot } from "../../src/tutorial/bus";
-import { installUiGuide } from "../../src/tutorial/dom";
+import { findGuideTargets, installUiGuide } from "../../src/tutorial/dom";
 import { createEnvironment } from "../../src/tutorial/environment";
 import type { Action, Environment, Snapshot } from "../../src/tutorial/model";
 import type { MasterData } from "../../src/types";
@@ -255,7 +255,8 @@ for (const mutate of [
   check(selectingSteps >= 33, true, "every building, path and transit selection step was covered");
 }
 const browser = new Window();
-for (const key of ["document", "Element", "HTMLElement", "KeyboardEvent", "MutationObserver"]) Object.assign(globalThis, { [key]: (browser as any)[key] });
+for (const key of ["document", "Element", "HTMLElement", "KeyboardEvent", "MutationObserver", "CSS"]) Object.assign(globalThis, { [key]: (browser as any)[key] });
+if (!(globalThis as any).CSS?.escape) Object.assign(globalThis, { CSS: { escape: (value: string) => value.replace(/([^\w-])/g, "\\$1") } });
 document.body.innerHTML = '<div class="titlebar"><button id="close">×</button></div><button id="road">Road</button><button id="other">Other</button><button id="existing" inert>Inert</button><button data-guide="path.confirm"><span>Confirm</span></button>';
 let clicks = 0; document.body.addEventListener("click", () => clicks++);
 const other = document.getElementById("other") as HTMLElement;
@@ -287,6 +288,22 @@ menu();
 const menuOnly = installUiGuide({ policy: "highlight", allow: [], highlight: ["hud.road"] }, "icon-panel");
 check([road.inert, road.hasAttribute("data-tutorial-highlight"), other.inert], [true, true, true], "icon panel blocks buttons during highlight-only explanation");
 menuOnly();
+{
+  // Display tray buttons share data-guide="hud.displayTray" with per-layer data-guide-value so HudGuide still locates the whole tray while tutorial steps can allow and highlight a single button.
+  document.body.innerHTML = '<div class="hud-panel display-tray"><button id="display_tray_building" data-guide="hud.displayTray" data-guide-value="building"></button><button id="display_tray_district" data-guide="hud.displayTray" data-guide-value="district"></button><button id="display_tray_plan" data-guide="hud.displayTray" data-guide-value="plan"></button></div>';
+  check(findGuideTargets("hud.displayTray").length, 3, "HudGuide still locates every button in the display tray");
+  const trayButtons = () => [...document.querySelectorAll<HTMLButtonElement>("button")];
+  const trayLocked = installUiGuide({ policy: "highlight", allow: [], highlight: [] }, "display-tray");
+  check(trayButtons().map(b => b.inert), [true, true, true], "display tray blocks buttons during highlight-only explanation");
+  trayLocked();
+  const step11 = DEFINITIONS.controls.steps.find(s => s.id === "controls.zone_detail")!;
+  check(step11.phases[0].ui, { policy: "strict", allow: ["hud.displayTray:district"], highlight: ["hud.displayTray:district"] }, "step 11 highlights and allows only the display-tray district button");
+  const trayStep11 = installUiGuide(step11.phases[0].ui, "display-tray");
+  check(trayButtons().map(b => [b.inert, b.hasAttribute("data-tutorial-highlight")]), [[true, false], [false, true], [true, false]], "step 11 highlights and unlocks only the district tray button");
+  trayStep11();
+  const step28 = DEFINITIONS.controls.steps.find(s => s.id === "controls.summary")!;
+  check([step28.phases[0].world.markers, step28.phases[0].world.camera], [undefined, undefined], "step 28 summary shows no marker and does not move the camera");
+}
 {
   document.body.innerHTML = '<button data-guide="path.variant" data-guide-value="221">Street</button><button data-guide="path.variant" data-guide-value="222" disabled>Lane</button>'
     + '<button data-guide="building.variant" data-guide-value="1054">Solar</button><button data-guide="building.variant" data-guide-value="1062">Substation</button>';

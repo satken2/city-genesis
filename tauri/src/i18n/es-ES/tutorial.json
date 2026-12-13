@@ -31,7 +31,7 @@
       },
       "step6": {
         "title": "Prolonguemos la vía",
-        "description": "Ahora crearemos un barrio residencial para recibir a nuevos habitantes. Las viviendas y los lugares de trabajo no sirven si no hay vías que los conecten: la gente no puede ir y venir y las mercancías no llegan. Primero, prolonga hacia el oeste la calle este-oeste del pueblo para abrir el camino al nuevo barrio. Pulsa «Vías, ferrocarril e infraestructura» en el panel de iconos para abrir el panel de construcción.",
+        "description": "Por supuesto, como alcalde también puedes construir vías manualmente. Prolonga hacia el oeste la calle este-oeste del pueblo para abrir el camino a la zona residencial. Pulsa «Vías, ferrocarril e infraestructura» en el panel de iconos para abrir el panel de construcción.",
         "confirm": "El terreno a lo largo de una vía se divide en parcelas cuando la vía se termina. En «Parcelas junto a la vía al terminarla», en el panel de construcción, puedes elegir el tamaño de cada parcela para el lado izquierdo y el derecho. Decide según los edificios que quieras recibir: las parcelas pequeñas sirven para viviendas y las grandes, para fábricas y granjas. Esta vía será residencial, así que déjalo como está. Confirma en el panel de construcción para guardar la vía y luego pulsa «Siguiente»."
       },
       "step7": {
@@ -62,7 +62,7 @@
       },
       "step13": {
         "title": "Revisemos una parcela",
-        "description": "La normativa de un distrito se aplica a todas sus parcelas. Haz clic en la parcela del marcador amarillo para abrir su detalle."
+        "description": "La normativa de un distrito se aplica a todas sus parcelas. Haz clic en la parcela del marcador rojo para abrir su detalle."
       },
       "step14": {
         "title": "La normativa se aplicó",
@@ -70,7 +70,7 @@
       },
       "step15": {
         "title": "Construyamos viviendas",
-        "description": "Ahora prepararemos viviendas. Normalmente el sector privado las construye automáticamente cuando hay gente que quiere vivir aquí, pero la vivienda pública que construye la ciudad cubre rápido la falta de viviendas. Construyamos aquí una vivienda colectiva pública. Pulsa «Construcción» en el panel de iconos.",
+        "description": "Construyamos vivienda pública. Normalmente el sector privado construye viviendas automáticamente cuando hay gente que quiere vivir aquí, pero la vivienda pública que construye la ciudad cubre rápido la falta de viviendas. Pulsa «Construcción» en el panel de iconos.",
         "select": "Elige «Edificio de apartamentos» en la categoría «Vivienda», haz clic en cualquier parcela del nuevo distrito como sitio de obra y confirma."
       },
       "step16": {
@@ -79,16 +79,16 @@
       },
       "step17": {
         "title": "Revisemos la electricidad",
-        "description": "Veamos cómo vive una familia para comprobar si los habitantes de la ciudad tienen electricidad.\nHaz clic en el bloque de pisos con el marcador amarillo. En la pestaña «Edificio», selecciona el hogar en «Inquilinos».",
+        "description": "Veamos cómo vive una familia para comprobar si los habitantes de la ciudad tienen electricidad.\nHaz clic en el bloque de pisos con el marcador rojo. En la pestaña «Edificio», selecciona el hogar en «Inquilinos».",
         "visit": "El botón «Visitar vivienda», en la parte superior del panel, te permite ver la vivienda por dentro. Echemos un vistazo."
       },
       "step18": {
         "title": "Construyamos un parque solar",
-        "description": "Para llevar electricidad, primero hace falta una central que la genere. Construye un «Parque solar» en la parcela del marcador amarillo. Normalmente tarda en terminarse, pero como es un tutorial, se omitirá el plazo de obra."
+        "description": "Para llevar electricidad, primero hace falta una central que la genere. Construye un «Parque solar» en la parcela del marcador rojo. Normalmente tarda en terminarse, pero como es un tutorial, se omitirá el plazo de obra."
       },
       "step19": {
         "title": "Construyamos una subestación",
-        "description": "La electricidad de alto voltaje de la central no puede usarse tal cual en los hogares. La subestación la convierte en electricidad de uso doméstico y la reparte a los edificios de alrededor conectados por vía. Construye una «Subestación eléctrica» en la parcela del marcador amarillo, cerca de la vivienda colectiva."
+        "description": "La electricidad de alto voltaje de la central no puede usarse tal cual en los hogares. La subestación la convierte en electricidad de uso doméstico y la reparte a los edificios de alrededor conectados por vía. Construye una «Subestación eléctrica» en la parcela del marcador rojo, cerca de la vivienda colectiva."
       },
       "step20": {
         "title": "Conectemos con una línea eléctrica",
@@ -100,20 +100,20 @@
       },
       "step22": {
         "title": "Comprueba de nuevo si hay luz",
-        "description": "Vuelve a visitar a la misma familia en la marca amarilla. Si sigue a oscuras, sal con Esc, avanza el tiempo y vuelve."
+        "description": "Vuelve a visitar a la misma familia en la marca roja. Si sigue a oscuras, sal con Esc, avanza el tiempo y vuelve."
       },
       "step23": {
         "title": "Busquemos una fuente de agua",
         "description": "Ahora el agua potable. El agua del grifo es agua subterránea que se bombea y se envía al pueblo. Primero averigua dónde se puede bombear agua. Pulsa «Visualización» en el panel de mando para abrir el panel.",
-        "show": "Elige «Recursos naturales» en las pestañas verticales y cambia a «Visible». Las fuentes de agua aparecen en azul claro en el mapa. Haz clic en la fuente de agua del marcador amarillo para abrir su detalle."
+        "show": "Elige «Recursos naturales» en las pestañas verticales y cambia a «Visible». Las fuentes de agua aparecen en azul claro en el mapa. Haz clic en la fuente de agua del marcador rojo para abrir su detalle."
       },
       "step24": {
         "title": "Construyamos una estación de bombeo de aguas subterráneas",
-        "description": "La estación de bombeo de aguas subterráneas extrae agua del subsuelo, así que debe construirse donde hay una fuente de agua. Además necesita electricidad y trabajadores para funcionar; por eso llevamos primero la electricidad. Construye una «Estación de bombeo de aguas subterráneas» en la parcela del marcador amarillo, sobre la fuente de agua. Como es un tutorial, se omitirá el plazo de obra."
+        "description": "La estación de bombeo de aguas subterráneas extrae agua del subsuelo, así que debe construirse donde hay una fuente de agua. Además necesita electricidad y trabajadores para funcionar; por eso llevamos primero la electricidad. Construye una «Estación de bombeo de aguas subterráneas» en la parcela del marcador rojo, sobre la fuente de agua. Como es un tutorial, se omitirá el plazo de obra."
       },
       "step25": {
         "title": "Construyamos una estación de bombeo",
-        "description": "El agua bombeada no puede entregarse tal cual a los hogares. Igual que la subestación reparte la electricidad, la estación de bombeo reparte el agua a los edificios de alrededor conectados por vía. Construye una «Estación de bombeo de agua» en la parcela del marcador amarillo, cerca de la vivienda colectiva."
+        "description": "El agua bombeada no puede entregarse tal cual a los hogares. Igual que la subestación reparte la electricidad, la estación de bombeo reparte el agua a los edificios de alrededor conectados por vía. Construye una «Estación de bombeo de agua» en la parcela del marcador rojo, cerca de la vivienda colectiva."
       },
       "step26": {
         "title": "Conectemos con una tubería",
@@ -244,27 +244,27 @@
       },
       "step7": {
         "title": "Construye las cocheras ferroviarias",
-        "description": "En Construcción elige Cocheras ferroviarias y colócalas tú mismo en la parcela amarilla al norte. Siguiente completará su obra.",
-        "open": "En Construcción elige Cocheras ferroviarias y colócalas tú mismo en la parcela amarilla al norte. Siguiente completará su obra.",
-        "variant": "En Construcción elige Cocheras ferroviarias y colócalas tú mismo en la parcela amarilla al norte. Siguiente completará su obra.",
-        "start": "En Construcción elige Cocheras ferroviarias y colócalas tú mismo en la parcela amarilla al norte. Siguiente completará su obra.",
-        "end": "En Construcción elige Cocheras ferroviarias y colócalas tú mismo en la parcela amarilla al norte. Siguiente completará su obra.",
-        "confirm": "En Construcción elige Cocheras ferroviarias y colócalas tú mismo en la parcela amarilla al norte. Siguiente completará su obra.",
-        "town": "En Construcción elige Cocheras ferroviarias y colócalas tú mismo en la parcela amarilla al norte. Siguiente completará su obra.",
-        "new": "En Construcción elige Cocheras ferroviarias y colócalas tú mismo en la parcela amarilla al norte. Siguiente completará su obra.",
-        "east": "En Construcción elige Cocheras ferroviarias y colócalas tú mismo en la parcela amarilla al norte. Siguiente completará su obra."
+        "description": "En Construcción elige Cocheras ferroviarias y colócalas tú mismo en la parcela con el marcador rojo al norte. Siguiente completará su obra.",
+        "open": "En Construcción elige Cocheras ferroviarias y colócalas tú mismo en la parcela con el marcador rojo al norte. Siguiente completará su obra.",
+        "variant": "En Construcción elige Cocheras ferroviarias y colócalas tú mismo en la parcela con el marcador rojo al norte. Siguiente completará su obra.",
+        "start": "En Construcción elige Cocheras ferroviarias y colócalas tú mismo en la parcela con el marcador rojo al norte. Siguiente completará su obra.",
+        "end": "En Construcción elige Cocheras ferroviarias y colócalas tú mismo en la parcela con el marcador rojo al norte. Siguiente completará su obra.",
+        "confirm": "En Construcción elige Cocheras ferroviarias y colócalas tú mismo en la parcela con el marcador rojo al norte. Siguiente completará su obra.",
+        "town": "En Construcción elige Cocheras ferroviarias y colócalas tú mismo en la parcela con el marcador rojo al norte. Siguiente completará su obra.",
+        "new": "En Construcción elige Cocheras ferroviarias y colócalas tú mismo en la parcela con el marcador rojo al norte. Siguiente completará su obra.",
+        "east": "En Construcción elige Cocheras ferroviarias y colócalas tú mismo en la parcela con el marcador rojo al norte. Siguiente completará su obra."
       },
       "step8": {
         "title": "Ajusta la curva y la pendiente",
-        "description": "Con Vía férrea, parte del punto de conexión este de las cocheras a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios amarillos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
-        "open": "Con Vía férrea, parte del punto de conexión este de las cocheras a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios amarillos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
-        "variant": "Con Vía férrea, parte del punto de conexión este de las cocheras a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios amarillos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
-        "start": "Con Vía férrea, parte del punto de conexión este de las cocheras a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios amarillos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
-        "end": "Con Vía férrea, parte del punto de conexión este de las cocheras a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios amarillos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
-        "confirm": "Con Vía férrea, parte del punto de conexión este de las cocheras a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios amarillos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
-        "town": "Con Vía férrea, parte del punto de conexión este de las cocheras a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios amarillos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
-        "new": "Con Vía férrea, parte del punto de conexión este de las cocheras a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios amarillos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
-        "east": "Con Vía férrea, parte del punto de conexión este de las cocheras a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios amarillos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control."
+        "description": "Con Vía férrea, parte del punto de conexión este de las cocheras a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios rojos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
+        "open": "Con Vía férrea, parte del punto de conexión este de las cocheras a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios rojos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
+        "variant": "Con Vía férrea, parte del punto de conexión este de las cocheras a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios rojos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
+        "start": "Con Vía férrea, parte del punto de conexión este de las cocheras a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios rojos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
+        "end": "Con Vía férrea, parte del punto de conexión este de las cocheras a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios rojos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
+        "confirm": "Con Vía férrea, parte del punto de conexión este de las cocheras a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios rojos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
+        "town": "Con Vía férrea, parte del punto de conexión este de las cocheras a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios rojos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
+        "new": "Con Vía férrea, parte del punto de conexión este de las cocheras a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios rojos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
+        "east": "Con Vía férrea, parte del punto de conexión este de las cocheras a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios rojos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control."
       },
       "step9": {
         "title": "Lleva la electricidad a las cocheras",
@@ -331,8 +331,8 @@
       "homeLit": "¡La lámpara del techo está encendida! La electricidad de la central ha llegado hasta aquí por la línea eléctrica y la subestación.",
       "openRoad": "Abre el panel de construcción con el icono «Vías, ferrocarril e infraestructura».",
       "selectRoad": "Selecciona la calle de dos carriles a nivel del suelo. Solo está disponible la variante indicada.",
-      "placeStart": "Haz clic izquierdo dentro del círculo celeste para colocar el inicio de la vía.",
-      "placeEnd": "Haz clic izquierdo dentro del círculo amarillo para colocar el final de la vía.",
+      "placeStart": "Haz clic izquierdo dentro del círculo azul para colocar el inicio de la vía.",
+      "placeEnd": "Haz clic izquierdo dentro del círculo rojo para colocar el final de la vía.",
       "finalizeRoad": "Haz clic derecho en la vista 3D para finalizar la forma de la vía.",
       "confirmRoad": "Confirma en el panel de construcción para guardar la vía y luego pulsa «Siguiente».",
       "failed": "Falló la preparación o la comunicación. Reintenta; si el problema persiste, sal e inicia el tutorial en una ciudad nueva.",
@@ -345,7 +345,7 @@
       "title": "Iniciar el comercio internacional",
       "description": "Una fábrica local busca clientes en el extranjero. Exporta por el puerto los alimentos de la fábrica y trae del país vecino, en tren de mercancías, lo que le falta al pueblo.",
       "step1": {
-        "description": "Se necesita una terminal de exportación para enviar al extranjero los alimentos producidos en esta isla. Construye una «Terminal de contenedores» en la parcela costera del marcador amarillo. Como es un tutorial, se omitirá el plazo de obra.",
+        "description": "Se necesita una terminal de exportación para enviar al extranjero los alimentos producidos en esta isla. Construye una «Terminal de contenedores» en la parcela costera del marcador rojo. Como es un tutorial, se omitirá el plazo de obra.",
         "title": "Construir un puerto de contenedores"
       },
       "step2": {
@@ -353,12 +353,12 @@
         "title": "Confirmar exportaciones de alimentos"
       },
       "step3": {
-        "description": "Ya tienes un lugar para importar y exportar por barco. Ahora construyamos un lugar para importar y exportar mercancías por ferrocarril. Construye una «Estación internacional de mercancías» en la parcela del marcador amarillo junto a la vía. En la frontera este hay una vía férrea que continúa hasta el país vecino y una estación fronteriza de mercancías.",
+        "description": "Ya tienes un lugar para importar y exportar por barco. Ahora construyamos un lugar para importar y exportar mercancías por ferrocarril. Construye una «Estación internacional de mercancías» en la parcela del marcador rojo junto a la vía. En la frontera este hay una vía férrea que continúa hasta el país vecino y una estación fronteriza de mercancías.",
         "title": "Construir una estación internacional de mercancías"
       },
       "step4": {
         "open": "Abre «Vías, ferrocarril e infraestructura» en el panel de iconos y elige «Andén de carga de contenedores» en «Ferrocarril».",
-        "place": "Tiende un andén al norte de la estación internacional de mercancías, paralelo a ella. Haz clic izquierdo dentro del círculo celeste (oeste) para colocar el inicio y dentro del círculo amarillo (este) para colocar el final; luego haz clic derecho en la vista 3D para finalizar la forma. Cambia «Lado del andén» a «Interior» y comprueba que el andén quede del lado del edificio de la estación (el lado sur) antes de confirmar. Cuando termines, pulsa «Siguiente».",
+        "place": "Tiende un andén al norte de la estación internacional de mercancías, paralelo a ella. Haz clic izquierdo dentro del círculo azul (oeste) para colocar el inicio y dentro del círculo rojo (este) para colocar el final; luego haz clic derecho en la vista 3D para finalizar la forma. Cambia «Lado del andén» a «Interior» y comprueba que el andén quede del lado del edificio de la estación (el lado sur) antes de confirmar. Cuando termines, pulsa «Siguiente».",
         "title": "Construir un andén junto a la estación"
       },
       "step5": {
@@ -367,7 +367,7 @@
       },
       "step6": {
         "title": "Construir las cocheras",
-        "description": "Construye unas «Cocheras ferroviarias» en la parcela del marcador amarillo junto a la vía. Al pulsar «Siguiente», como es un tutorial, se omitirá el plazo de obra y se completarán las cocheras."
+        "description": "Construye unas «Cocheras ferroviarias» en la parcela del marcador rojo junto a la vía. Al pulsar «Siguiente», como es un tutorial, se omitirá el plazo de obra y se completarán las cocheras."
       },
       "step7": {
         "title": "Conectar las cocheras a la vía principal",
@@ -394,7 +394,7 @@
         "title": "Inspeccionar la veta mineral"
       },
       "step2": {
-        "description": "Construye una «Mina de metales» en la parcela amarilla sobre el yacimiento del sureste. Al ser un tutorial, se omite el plazo de obra.",
+        "description": "Construye una «Mina de metales» en la parcela con el marcador rojo sobre el yacimiento del sureste. Al ser un tutorial, se omite el plazo de obra.",
         "title": "Construir una mina"
       },
       "step3": {
@@ -406,7 +406,7 @@
         "title": "Construir la terminal de descarga cerca del puerto"
       },
       "step5": {
-        "description": "Construye un puerto de graneles en la parcela costera amarilla.",
+        "description": "Construye un puerto de graneles en la parcela costera con el marcador rojo.",
         "title": "Construir un puerto de graneles"
       },
       "step6": {
@@ -449,7 +449,7 @@
       "title": "Desarrollar el turismo",
       "description": "La isla necesita un puerto, alojamiento y una línea de autobús para recibir visitantes en sus ruinas. Construye un hotel cerca de las ruinas y abre una línea de autobús desde la terminal de cruceros hasta las ruinas. Cuando lleguen los turistas, consulta cuántos usan el autobús y cuánto factura el restaurante que hay frente a las ruinas.",
       "step1": {
-        "description": "Construye un Complejo hotelero en el terreno marcado en amarillo al oeste de las ruinas antiguas. Como es un tutorial, se omite el plazo de obra.",
+        "description": "Construye un Complejo hotelero en el terreno marcado en rojo al oeste de las ruinas antiguas. Como es un tutorial, se omite el plazo de obra.",
         "title": "Construye un hotel junto a las ruinas"
       },
       "step2": {
@@ -457,7 +457,7 @@
         "title": "Construye una terminal de cruceros"
       },
       "step3": {
-        "description": "Los turistas no tienen vehículo propio, así que hay que preparar el transporte público. Abre Transporte público → Nueva línea y elige Línea de autobús. Coloca paradas sobre las vías en los marcadores amarillos: puerto → viviendas → ruinas → viviendas, y haz clic en la parada del puerto para cerrar el recorrido. Fija la tarifa en 0 y el intervalo de paso objetivo en 1 minuto, y confirma.",
+        "description": "Los turistas no tienen vehículo propio, así que hay que preparar el transporte público. Abre Transporte público → Nueva línea y elige Línea de autobús. Coloca paradas sobre las vías en los marcadores rojos: puerto → viviendas → ruinas → viviendas, y haz clic en la parada del puerto para cerrar el recorrido. Fija la tarifa en 0 y el intervalo de paso objetivo en 1 minuto, y confirma.",
         "title": "Crea una línea de autobús entre el puerto y las ruinas"
       },
       "step4": {
@@ -484,7 +484,7 @@
       "description": "Este pueblo junto a la bahía todavía no tiene puerto ni instalaciones petrolíferas. Gana terreno al mar para construir un muelle para petroleros. Lleva el crudo del yacimiento submarino hasta el muelle por un oleoducto para exportarlo. Tiende un puente colgante sobre la entrada de la bahía y conecta la isla con el pueblo por ferri.",
       "step1": {
         "title": "Planifica un relleno costero",
-        "description": "Un puerto necesita un muelle donde atraquen barcos grandes y terreno para sus instalaciones. Gana terreno al mar en el fondo de la bahía para abrir un puerto. Abre la herramienta de movimiento de tierras, haz clic izquierdo en los cuatro marcadores amarillos en orden para dibujar el área y ciérrala con clic derecho. Comprueba que el presupuesto sea de relleno costero y confirma el proyecto."
+        "description": "Un puerto necesita un muelle donde atraquen barcos grandes y terreno para sus instalaciones. Gana terreno al mar en el fondo de la bahía para abrir un puerto. Abre la herramienta de movimiento de tierras, haz clic izquierdo en los cuatro marcadores rojos en orden para dibujar el área y ciérrala con clic derecho. Comprueba que el presupuesto sea de relleno costero y confirma el proyecto."
       },
       "step2": {
         "title": "Completa el terreno ganado al mar",
@@ -496,24 +496,24 @@
       },
       "step4": {
         "title": "Construye el muelle para petroleros",
-        "description": "Los petroleros que transportan crudo son barcos grandes, así que un puerto solo puede construirse donde el mar frente al muelle tiene suficiente profundidad. El muelle del terreno ganado da a aguas profundas, ideal para un puerto. Abre la herramienta de edificios, elige «Muelle para petroleros» en la categoría «Puertos», haz clic izquierdo dentro del círculo amarillo sobre el muelle para fijar su lugar y confirma en el panel de construcción. En esta lección se omite el plazo de obra."
+        "description": "Los petroleros que transportan crudo son barcos grandes, así que un puerto solo puede construirse donde el mar frente al muelle tiene suficiente profundidad. El muelle del terreno ganado da a aguas profundas, ideal para un puerto. Abre la herramienta de edificios, elige «Muelle para petroleros» en la categoría «Puertos», haz clic izquierdo dentro del círculo rojo sobre el muelle para fijar su lugar y confirma en el panel de construcción. En esta lección se omite el plazo de obra."
       },
       "step5": {
         "title": "Tiende un puente sobre la boca de la bahía",
-        "description": "La autopista se interrumpe a ambos lados de la boca de la bahía. La boca mide 1,6 km de ancho, demasiado para un puente común sobre hileras de pilares, así que únela con un puente colgante que cruce una gran distancia de un solo tramo. Abre «Vías, ferrocarril e infraestructura» en el panel de iconos, elige «Puente colgante de 4 carriles» en «Autopistas» y trázalo desde el extremo norte (círculo celeste) hasta el extremo sur (círculo amarillo). Finaliza la forma con clic derecho, confirma en el panel de construcción y pulsa «Siguiente»."
+        "description": "La autopista se interrumpe a ambos lados de la boca de la bahía. La boca mide 1,6 km de ancho, demasiado para un puente común sobre hileras de pilares, así que únela con un puente colgante que cruce una gran distancia de un solo tramo. Abre «Vías, ferrocarril e infraestructura» en el panel de iconos, elige «Puente colgante de 4 carriles» en «Autopistas» y trázalo desde el extremo norte (círculo azul) hasta el extremo sur (círculo rojo). Finaliza la forma con clic derecho, confirma en el panel de construcción y pulsa «Siguiente»."
       },
       "step6": {
         "title": "Busca el yacimiento submarino",
         "description": "Ahora vas a aprovechar los recursos del mar. Antes de construir una terminal petrolífera, comprueba que haya un yacimiento de petróleo bajo el mar cercano. Pulsa «Visualización» en el panel de mando para abrir el panel.",
-        "show": "Elige «Recursos naturales» en las pestañas verticales y cambia a «Visible». Verás un yacimiento de petróleo extendido bajo la bahía. Haz clic en el yacimiento junto al marcador amarillo para abrir sus detalles."
+        "show": "Elige «Recursos naturales» en las pestañas verticales y cambia a «Visible». Verás un yacimiento de petróleo extendido bajo la bahía. Haz clic en el yacimiento junto al marcador rojo para abrir sus detalles."
       },
       "step7": {
         "title": "Construye la terminal petrolífera",
-        "description": "El crudo extraído del yacimiento submarino se envía por oleoducto a una terminal en la costa y desde allí se vende. La terminal se construye frente al muelle, por donde entra el oleoducto. Abre la herramienta de edificios, elige «Terminal de recepción de oleoducto» en la categoría «Puertos», haz clic izquierdo dentro del círculo amarillo sobre el muelle para fijar su lugar y confirma en el panel de construcción. En esta lección se omite el plazo de obra."
+        "description": "El crudo extraído del yacimiento submarino se envía por oleoducto a una terminal en la costa y desde allí se vende. La terminal se construye frente al muelle, por donde entra el oleoducto. Abre la herramienta de edificios, elige «Terminal de recepción de oleoducto» en la categoría «Puertos», haz clic izquierdo dentro del círculo rojo sobre el muelle para fijar su lugar y confirma en el panel de construcción. En esta lección se omite el plazo de obra."
       },
       "step8": {
         "title": "Construye la plataforma petrolífera",
-        "description": "La plataforma que extrae el crudo debe levantarse en el mar, justo encima del yacimiento. Abre la herramienta de edificios, elige «Plataforma petrolífera marina» en la categoría «Agricultura y recursos», haz clic izquierdo dentro del círculo amarillo sobre el mar para fijar su lugar y confirma en el panel de construcción. En esta lección se omite el plazo de obra."
+        "description": "La plataforma que extrae el crudo debe levantarse en el mar, justo encima del yacimiento. Abre la herramienta de edificios, elige «Plataforma petrolífera marina» en la categoría «Agricultura y recursos», haz clic izquierdo dentro del círculo rojo sobre el mar para fijar su lugar y confirma en el panel de construcción. En esta lección se omite el plazo de obra."
       },
       "step9": {
         "title": "Conéctalas con un oleoducto",
@@ -525,7 +525,7 @@
       },
       "step11": {
         "title": "Construye un muelle de ferri",
-        "description": "Los habitantes de la isla de enfrente no tienen cómo llegar al pueblo. Abre una línea de ferri para que puedan ir y venir. Primero construye un muelle de ferri en la costa del pueblo. Abre «Vías, ferrocarril e infraestructura» en el panel de iconos, elige «Muelle de ferri» en «Vía navegable» y trázalo desde tierra (círculo celeste) hasta el mar (círculo amarillo). Finaliza la forma con clic derecho, confirma en el panel de construcción y pulsa «Siguiente»."
+        "description": "Los habitantes de la isla de enfrente no tienen cómo llegar al pueblo. Abre una línea de ferri para que puedan ir y venir. Primero construye un muelle de ferri en la costa del pueblo. Abre «Vías, ferrocarril e infraestructura» en el panel de iconos, elige «Muelle de ferri» en «Vía navegable» y trázalo desde tierra (círculo azul) hasta el mar (círculo rojo). Finaliza la forma con clic derecho, confirma en el panel de construcción y pulsa «Siguiente»."
       },
       "step12": {
         "title": "Traza la ruta de ferri",

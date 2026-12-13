@@ -28,6 +28,8 @@ public partial class RoadPlanManager
     private static readonly Color LotOutlineColor = new Color(0.2f, 0.6f, 1f, 1f); // Same as parcel creation previews (ParcelPlanRenderer)
     private const float LotOutlineThickness = 1f;
     private const float LotOutlineLift = 0.1f; // Height above the ground (m), as in ParcelPlanRenderer
+    // Dark green in linear space for cursor, start-point, and snap markers so they stay legible on sunlit terrain.
+    private static readonly Color PlacingMarkerColor = new Color(0.01f, 0.22f, 0.03f, 1f);
 
     private void UpdateOverlay()
     {
@@ -408,8 +410,7 @@ public partial class RoadPlanManager
         if (Vector3.Dot(markerPos - cam.transform.position, cam.transform.forward) < 0f)
             return;
 
-        Color markerColor = new Color(0.65f, 0.89f, 0.63f);
-        overlayRenderer.AddCircle(markerPos, pointCircleRadius * 1.2f, markerColor);
+        overlayRenderer.AddCircle(markerPos, pointCircleRadius * 1.2f, PlacingMarkerColor);
     }
 
     /// <summary>
@@ -433,7 +434,7 @@ public partial class RoadPlanManager
             switch (points[i].role)
             {
                 case PathPointRole.Start:
-                    c = new Color(0.65f, 0.89f, 0.63f);
+                    c = PlacingMarkerColor;
                     break;
                 case PathPointRole.End:
                     c = new Color(0.95f, 0.55f, 0.66f);
@@ -547,7 +548,7 @@ public partial class RoadPlanManager
         if (!isStraightLineSnapActive) return;
 
         Color guideLineColor = new Color(1f, 0.7f, 0.3f, 0.5f);
-        Color markerColor = new Color(0.65f, 0.89f, 0.63f, 0.8f);
+        Color markerColor = new Color(PlacingMarkerColor.r, PlacingMarkerColor.g, PlacingMarkerColor.b, 0.85f);
 
         // Two extension reference points (projected onto terrain height)
         Vector3 anchor = straightLineSnapAnchor;
@@ -591,8 +592,8 @@ public partial class RoadPlanManager
         if (!isRightAngleSnapActive) return;
 
         Color targetLineColor = new Color(1f, 0.92f, 0.016f, 0.9f); // Yellow
-        Color guideLineColor = new Color(0.65f, 0.89f, 0.63f, 0.6f); // Green dashed line
-        Color markerColor = new Color(0.65f, 0.89f, 0.63f, 0.8f);   // Green marker
+        Color guideLineColor = new Color(PlacingMarkerColor.r, PlacingMarkerColor.g, PlacingMarkerColor.b, 0.7f); // Green dashed line
+        Color markerColor = new Color(PlacingMarkerColor.r, PlacingMarkerColor.g, PlacingMarkerColor.b, 0.85f);   // Green marker
 
         Vector3 origin = rightAngleSnapOrigin;
         origin.y = Utils.GetPathSurfaceHeight(origin);

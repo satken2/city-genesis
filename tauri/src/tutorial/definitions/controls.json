@@ -157,11 +157,11 @@
               "target": [
                 240,
                 0,
-                -30
+                -110
               ],
-              "distance": 280,
+              "distance": 190,
               "yaw": 0,
-              "pitch": 50
+              "pitch": 45
             }
           },
           "until": {
@@ -188,11 +188,11 @@
               "target": [
                 240,
                 0,
-                -30
+                -110
               ],
-              "distance": 280,
+              "distance": 190,
               "yaw": 0,
-              "pitch": 50
+              "pitch": 45
             }
           },
           "until": {
@@ -236,11 +236,11 @@
               "target": [
                 240,
                 0,
-                -30
+                -110
               ],
-              "distance": 280,
+              "distance": 190,
               "yaw": 0,
-              "pitch": 50
+              "pitch": 45
             }
           },
           "until": {
@@ -901,11 +901,13 @@
           "id": "perform",
           "textKey": "tutorial.controls.step11.description",
           "ui": {
-            "policy": "highlight",
+            "policy": "strict",
             "allow": [
-              "hud.district"
+              "hud.displayTray:district"
             ],
-            "highlight": []
+            "highlight": [
+              "hud.displayTray:district"
+            ]
           },
           "world": {
             "mode": "observe",
@@ -2298,24 +2300,7 @@
             "highlight": []
           },
           "world": {
-            "mode": "observe",
-            "markers": [
-              [
-                363.5,
-                0,
-                -22
-              ]
-            ],
-            "camera": {
-              "target": [
-                363.5,
-                0,
-                -22
-              ],
-              "distance": 140,
-              "yaw": 0,
-              "pitch": 50
-            }
+            "mode": "observe"
           },
           "until": {
             "type": "ack"

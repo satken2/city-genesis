@@ -31,7 +31,7 @@
       },
       "step6": {
         "title": "Die Straße verlängern",
-        "description": "Ab jetzt legen Sie tatsächlich ein Wohngebiet an, das neue Einwohner aufnimmt. Weder Wohnungen noch Arbeitsstätten nützen etwas, wenn sie nicht durch Straßen verbunden sind: Menschen können nicht kommen und gehen, und Güter kommen nicht an. Verlängern Sie zuerst die Ost-West-Straße des Ortes nach Westen, um einen Weg zum Wohngebiet zu schaffen. Klicken Sie in der Symbolleiste auf „Straßen, Bahnen und Infrastruktur“, um das Baupanel zu öffnen.",
+        "description": "Natürlich können Sie als Bürgermeister auch selbst von Hand Straßen bauen. Verlängern Sie die Ost-West-Straße des Ortes nach Westen, um einen Weg ins Wohngebiet anzulegen. Klicken Sie in der Symbolleiste auf „Straßen, Bahnen und Infrastruktur“, um das Baupanel zu öffnen.",
         "confirm": "Das Land entlang einer Straße wird bei ihrer Fertigstellung in Grundstücke aufgeteilt. Die Größe eines Grundstücks können Sie im Baupanel unter „Bei Fertigstellung angelegte Grundstücke entlang der Straße“ für die linke und die rechte Straßenseite getrennt wählen. Entscheiden Sie danach, welche Gebäude Sie ansiedeln möchten: für Wohngebiete eher kleine Grundstücke, für Fabriken oder Ackerland große. Da hier ein Wohngebiet entstehen soll, lassen Sie die Einstellung unverändert. Klicken Sie im Baupanel auf „Bestätigen“, um zu speichern, und dann auf die Schaltfläche „Weiter“."
       },
       "step7": {
@@ -62,7 +62,7 @@
       },
       "step13": {
         "title": "Ein Grundstück prüfen",
-        "description": "Die im Stadtbezirk festgelegten Vorschriften gelten für alle Grundstücke dieses Stadtbezirks. Klicken Sie auf das Grundstück mit der gelben Markierung, um seine Details zu öffnen."
+        "description": "Die im Stadtbezirk festgelegten Vorschriften gelten für alle Grundstücke dieses Stadtbezirks. Klicken Sie auf das Grundstück mit der roten Markierung, um seine Details zu öffnen."
       },
       "step14": {
         "title": "Die Vorschriften wurden übernommen",
@@ -70,7 +70,7 @@
       },
       "step15": {
         "title": "Wohnhäuser bauen",
-        "description": "Jetzt sorgen Sie für Wohnraum. Normalerweise baut der private Sektor Wohnhäuser automatisch, wenn Menschen hier wohnen möchten. Baut die Stadt jedoch selbst Wohnungen, lässt sich ein Mangel an Wohnraum sofort beheben. Bauen Sie hier ein städtisches Mehrfamilienhaus. Klicken Sie in der Symbolleiste auf „Bau“.",
+        "description": "Bauen wir städtischen Wohnraum. Normalerweise baut der private Sektor Wohnhäuser automatisch, wenn Menschen hier wohnen möchten. Baut die Stadt jedoch selbst Wohnungen, lässt sich ein Mangel an Wohnraum sofort beheben. Klicken Sie in der Symbolleiste auf „Bau“.",
         "select": "Wählen Sie in der Kategorie „Wohnen“ das „Mehrfamilienhaus“, klicken Sie auf ein beliebiges Grundstück im neuen Stadtbezirk, um es als Bauplatz festzulegen, und klicken Sie dann auf „Bestätigen“."
       },
       "step16": {
@@ -79,16 +79,16 @@
       },
       "step17": {
         "title": "Prüfen, ob Strom ankommt",
-        "description": "Sehen wir uns einen Haushalt an, um zu prüfen, ob die Menschen in dieser Stadt Strom haben.\nKlicke auf das Mehrfamilienhaus mit der gelben Markierung. Wähle im Reiter „Gebäudeinfo“ unter „Mieter“ den Haushalt aus.",
+        "description": "Sehen wir uns einen Haushalt an, um zu prüfen, ob die Menschen in dieser Stadt Strom haben.\nKlicke auf das Mehrfamilienhaus mit der roten Markierung. Wähle im Reiter „Gebäudeinfo“ unter „Mieter“ den Haushalt aus.",
         "visit": "Mit „Zuhause besuchen“ oben im Fenster kannst du dir die Wohnung dieses Haushalts ansehen. Werfen wir einen Blick hinein."
       },
       "step18": {
         "title": "Ein Solarkraftwerk bauen",
-        "description": "Um Strom zu liefern, braucht es zuerst ein Kraftwerk, das ihn erzeugt. Bauen Sie auf dem Grundstück mit der gelben Markierung ein „Solarkraftwerk“. Normalerweise dauert die Fertigstellung eine Weile, aber da dies ein Tutorial ist, wird die Bauzeit übersprungen und das Kraftwerk sofort fertiggestellt."
+        "description": "Um Strom zu liefern, braucht es zuerst ein Kraftwerk, das ihn erzeugt. Bauen Sie auf dem Grundstück mit der roten Markierung ein „Solarkraftwerk“. Normalerweise dauert die Fertigstellung eine Weile, aber da dies ein Tutorial ist, wird die Bauzeit übersprungen und das Kraftwerk sofort fertiggestellt."
       },
       "step19": {
         "title": "Ein Umspannwerk bauen",
-        "description": "Den Hochspannungsstrom eines Kraftwerks können Haushalte nicht direkt nutzen. Das Umspannwerk wandelt ihn in haushaltstauglichen Strom um und verteilt ihn an die umliegenden Gebäude, die über Straßen verbunden sind. Bauen Sie auf dem Grundstück mit der gelben Markierung in der Nähe des Mehrfamilienhauses ein „Umspannwerk“."
+        "description": "Den Hochspannungsstrom eines Kraftwerks können Haushalte nicht direkt nutzen. Das Umspannwerk wandelt ihn in haushaltstauglichen Strom um und verteilt ihn an die umliegenden Gebäude, die über Straßen verbunden sind. Bauen Sie auf dem Grundstück mit der roten Markierung in der Nähe des Mehrfamilienhauses ein „Umspannwerk“."
       },
       "step20": {
         "title": "Mit einer Stromleitung verbinden",
@@ -100,20 +100,20 @@
       },
       "step22": {
         "title": "Sieh noch einmal nach dem Licht",
-        "description": "Besuche denselben Haushalt an der gelben Markierung erneut. Ist es noch dunkel, geh mit Esc hinaus, lass die Zeit weiterlaufen und komm wieder."
+        "description": "Besuche denselben Haushalt an der roten Markierung erneut. Ist es noch dunkel, geh mit Esc hinaus, lass die Zeit weiterlaufen und komm wieder."
       },
       "step23": {
         "title": "Eine Wasserquelle suchen",
         "description": "Als Nächstes ist die Wasserversorgung an der Reihe. Leitungswasser wird aus dem Untergrund hochgepumpt und in den Ort geleitet. Finden Sie zuerst heraus, wo sich Wasser hochpumpen lässt. Klicken Sie im Cockpit auf „Anzeige“, um das Anzeigepanel zu öffnen.",
-        "show": "Wählen Sie in den senkrecht angeordneten Reitern „Natürliche Ressourcen“ und schalten Sie auf „Sichtbar“ um. Wasserquellen werden auf der Karte hellblau dargestellt. Klicken Sie auf die Wasserquelle mit der gelben Markierung, um ihre Details zu öffnen."
+        "show": "Wählen Sie in den senkrecht angeordneten Reitern „Natürliche Ressourcen“ und schalten Sie auf „Sichtbar“ um. Wasserquellen werden auf der Karte hellblau dargestellt. Klicken Sie auf die Wasserquelle mit der roten Markierung, um ihre Details zu öffnen."
       },
       "step24": {
         "title": "Eine Grundwasserpumpe bauen",
-        "description": "Eine Grundwasserpumpe fördert Wasser aus dem Untergrund und muss daher an einem Ort mit Wasserquelle gebaut werden. Für den Betrieb braucht sie außerdem Strom und Arbeitskräfte. Deshalb wurde zuerst der Strom angeschlossen. Bauen Sie auf dem Grundstück mit der gelben Markierung über der Wasserquelle eine „Grundwasserpumpe“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen."
+        "description": "Eine Grundwasserpumpe fördert Wasser aus dem Untergrund und muss daher an einem Ort mit Wasserquelle gebaut werden. Für den Betrieb braucht sie außerdem Strom und Arbeitskräfte. Deshalb wurde zuerst der Strom angeschlossen. Bauen Sie auf dem Grundstück mit der roten Markierung über der Wasserquelle eine „Grundwasserpumpe“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen."
       },
       "step25": {
         "title": "Ein Wasserpumpwerk bauen",
-        "description": "Das hochgepumpte Wasser lässt sich nicht direkt an die Haushalte verteilen. So wie das Umspannwerk den Strom verteilt, verteilt das Wasserpumpwerk das Wasser an die umliegenden Gebäude, die über Straßen verbunden sind. Bauen Sie auf dem Grundstück mit der gelben Markierung in der Nähe des Mehrfamilienhauses ein „Wasserpumpwerk“."
+        "description": "Das hochgepumpte Wasser lässt sich nicht direkt an die Haushalte verteilen. So wie das Umspannwerk den Strom verteilt, verteilt das Wasserpumpwerk das Wasser an die umliegenden Gebäude, die über Straßen verbunden sind. Bauen Sie auf dem Grundstück mit der roten Markierung in der Nähe des Mehrfamilienhauses ein „Wasserpumpwerk“."
       },
       "step26": {
         "title": "Mit einer Fernwasserleitung verbinden",
@@ -244,27 +244,27 @@
       },
       "step7": {
         "title": "Den Betriebshof bauen",
-        "description": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem gelben Grundstück im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
-        "open": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem gelben Grundstück im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
-        "variant": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem gelben Grundstück im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
-        "start": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem gelben Grundstück im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
-        "end": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem gelben Grundstück im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
-        "confirm": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem gelben Grundstück im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
-        "town": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem gelben Grundstück im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
-        "new": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem gelben Grundstück im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
-        "east": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem gelben Grundstück im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt."
+        "description": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem Grundstück mit der roten Markierung im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
+        "open": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem Grundstück mit der roten Markierung im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
+        "variant": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem Grundstück mit der roten Markierung im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
+        "start": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem Grundstück mit der roten Markierung im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
+        "end": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem Grundstück mit der roten Markierung im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
+        "confirm": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem Grundstück mit der roten Markierung im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
+        "town": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem Grundstück mit der roten Markierung im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
+        "new": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem Grundstück mit der roten Markierung im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
+        "east": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem Grundstück mit der roten Markierung im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt."
       },
       "step8": {
         "title": "Kurven und Steigungen anpassen und an die Hauptstrecke anschließen",
-        "description": "Führen Sie das „Eisenbahngleis“ vom ebenerdigen Anschluss auf der Ostseite des Betriebshofs in einem weiten Bogen nach Osten und über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den gelben Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie durch Ziehen von Eckpunkten und Kontrollpunkten anpassen.",
-        "open": "Führen Sie das „Eisenbahngleis“ vom ebenerdigen Anschluss auf der Ostseite des Betriebshofs in einem weiten Bogen nach Osten und über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den gelben Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie durch Ziehen von Eckpunkten und Kontrollpunkten anpassen.",
-        "variant": "Führen Sie das „Eisenbahngleis“ vom ebenerdigen Anschluss auf der Ostseite des Betriebshofs in einem weiten Bogen nach Osten und über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den gelben Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie durch Ziehen von Eckpunkten und Kontrollpunkten anpassen.",
-        "start": "Führen Sie das „Eisenbahngleis“ vom ebenerdigen Anschluss auf der Ostseite des Betriebshofs in einem weiten Bogen nach Osten und über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den gelben Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie durch Ziehen von Eckpunkten und Kontrollpunkten anpassen.",
-        "end": "Führen Sie das „Eisenbahngleis“ vom ebenerdigen Anschluss auf der Ostseite des Betriebshofs in einem weiten Bogen nach Osten und über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den gelben Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie durch Ziehen von Eckpunkten und Kontrollpunkten anpassen.",
-        "confirm": "Verlegen Sie mit „Eisenbahngleis“ ein Gleis vom ebenerdigen Anschluss an der Ostseite des Betriebshofs in einem weiten Bogen nach Osten, über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den gelben Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie anpassen, indem Sie Eckpunkte und Kontrollpunkte ziehen.",
-        "town": "Verlegen Sie mit „Eisenbahngleis“ ein Gleis vom ebenerdigen Anschluss an der Ostseite des Betriebshofs in einem weiten Bogen nach Osten, über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den gelben Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie anpassen, indem Sie Eckpunkte und Kontrollpunkte ziehen.",
-        "new": "Verlegen Sie mit „Eisenbahngleis“ ein Gleis vom ebenerdigen Anschluss an der Ostseite des Betriebshofs in einem weiten Bogen nach Osten, über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den gelben Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie anpassen, indem Sie Eckpunkte und Kontrollpunkte ziehen.",
-        "east": "Verlegen Sie mit „Eisenbahngleis“ ein Gleis vom ebenerdigen Anschluss an der Ostseite des Betriebshofs in einem weiten Bogen nach Osten, über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den gelben Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie anpassen, indem Sie Eckpunkte und Kontrollpunkte ziehen."
+        "description": "Führen Sie das „Eisenbahngleis“ vom ebenerdigen Anschluss auf der Ostseite des Betriebshofs in einem weiten Bogen nach Osten und über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den roten Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie durch Ziehen von Eckpunkten und Kontrollpunkten anpassen.",
+        "open": "Führen Sie das „Eisenbahngleis“ vom ebenerdigen Anschluss auf der Ostseite des Betriebshofs in einem weiten Bogen nach Osten und über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den roten Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie durch Ziehen von Eckpunkten und Kontrollpunkten anpassen.",
+        "variant": "Führen Sie das „Eisenbahngleis“ vom ebenerdigen Anschluss auf der Ostseite des Betriebshofs in einem weiten Bogen nach Osten und über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den roten Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie durch Ziehen von Eckpunkten und Kontrollpunkten anpassen.",
+        "start": "Führen Sie das „Eisenbahngleis“ vom ebenerdigen Anschluss auf der Ostseite des Betriebshofs in einem weiten Bogen nach Osten und über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den roten Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie durch Ziehen von Eckpunkten und Kontrollpunkten anpassen.",
+        "end": "Führen Sie das „Eisenbahngleis“ vom ebenerdigen Anschluss auf der Ostseite des Betriebshofs in einem weiten Bogen nach Osten und über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den roten Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie durch Ziehen von Eckpunkten und Kontrollpunkten anpassen.",
+        "confirm": "Verlegen Sie mit „Eisenbahngleis“ ein Gleis vom ebenerdigen Anschluss an der Ostseite des Betriebshofs in einem weiten Bogen nach Osten, über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den roten Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie anpassen, indem Sie Eckpunkte und Kontrollpunkte ziehen.",
+        "town": "Verlegen Sie mit „Eisenbahngleis“ ein Gleis vom ebenerdigen Anschluss an der Ostseite des Betriebshofs in einem weiten Bogen nach Osten, über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den roten Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie anpassen, indem Sie Eckpunkte und Kontrollpunkte ziehen.",
+        "new": "Verlegen Sie mit „Eisenbahngleis“ ein Gleis vom ebenerdigen Anschluss an der Ostseite des Betriebshofs in einem weiten Bogen nach Osten, über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den roten Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie anpassen, indem Sie Eckpunkte und Kontrollpunkte ziehen.",
+        "east": "Verlegen Sie mit „Eisenbahngleis“ ein Gleis vom ebenerdigen Anschluss an der Ostseite des Betriebshofs in einem weiten Bogen nach Osten, über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den roten Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie anpassen, indem Sie Eckpunkte und Kontrollpunkte ziehen."
       },
       "step9": {
         "title": "Den Betriebshof vom bestehenden Kraftwerk aus mit Strom versorgen",
@@ -331,8 +331,8 @@
       "homeLit": "Die Deckenlampe leuchtet! Der Strom vom Kraftwerk erreicht das Haus über die Stromleitung und das Umspannwerk.",
       "openRoad": "Klicken Sie auf das Straßensymbol, um das Baupanel zu öffnen.",
       "selectRoad": "Wählen Sie unter „Stadtstraßen“ die ebenerdige zweispurige Straße. Nur die freigegebenen Typen sind auswählbar.",
-      "placeStart": "Klicken Sie mit der linken Maustaste in den hellblauen Kreis, um den Anfangspunkt der Straße zu setzen.",
-      "placeEnd": "Klicken Sie mit der linken Maustaste in den gelben Kreis, um den Endpunkt der Straße zu setzen.",
+      "placeStart": "Klicken Sie mit der linken Maustaste in den blauen Kreis, um den Anfangspunkt der Straße zu setzen.",
+      "placeEnd": "Klicken Sie mit der linken Maustaste in den roten Kreis, um den Endpunkt der Straße zu setzen.",
       "finalizeRoad": "Klicken Sie mit der rechten Maustaste in die 3D-Ansicht, um die Form der Straße festzulegen.",
       "confirmRoad": "Klicken Sie im Baupanel auf „Bestätigen“, um zu speichern, und dann auf „Weiter“.",
       "failed": "Die Vorbereitung oder die Kommunikation ist fehlgeschlagen. Falls ein erneuter Versuch nicht hilft, beenden Sie das Tutorial und starten Sie es in einer neuen Stadt.",
@@ -345,7 +345,7 @@
       "title": "Internationalen Handel aufbauen",
       "description": "Eine örtliche Fabrik sucht Absatzwege ins Ausland. Verschiffen Sie die Lebensmittel der Fabrik über den Hafen. Was der Stadt fehlt, soll per Güterzug aus dem Nachbarland kommen.",
       "step1": {
-        "description": "Um die auf dieser Insel produzierten Lebensmittel zu exportieren, wird ein Exportterminal benötigt. Bauen Sie auf dem Grundstück mit der gelben Markierung an der Küste ein „Containerterminal“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen.",
+        "description": "Um die auf dieser Insel produzierten Lebensmittel zu exportieren, wird ein Exportterminal benötigt. Bauen Sie auf dem Grundstück mit der roten Markierung an der Küste ein „Containerterminal“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen.",
         "title": "Einen Containerhafen bauen"
       },
       "step2": {
@@ -353,12 +353,12 @@
         "title": "Lebensmittelexporte überprüfen"
       },
       "step3": {
-        "description": "Damit haben Sie einen Ort für den Import und Export per Schiff geschaffen. Als Nächstes bauen Sie einen Ort für den Import und Export von Gütern per Bahn. Bauen Sie auf dem Grundstück mit der gelben Markierung an der Straße das Gebäude „Internationaler Güterbahnhof“. An der Ostgrenze gibt es ein Gleis ins Nachbarland und einen Grenzgüterbahnhof.",
+        "description": "Damit haben Sie einen Ort für den Import und Export per Schiff geschaffen. Als Nächstes bauen Sie einen Ort für den Import und Export von Gütern per Bahn. Bauen Sie auf dem Grundstück mit der roten Markierung an der Straße das Gebäude „Internationaler Güterbahnhof“. An der Ostgrenze gibt es ein Gleis ins Nachbarland und einen Grenzgüterbahnhof.",
         "title": "Einen internationalen Güterbahnhof bauen"
       },
       "step4": {
         "open": "Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“ und wählen Sie unter „Eisenbahn“ die „Container-Frachtplattform“.",
-        "place": "Legen Sie nördlich des internationalen Güterbahnhofs parallel dazu eine Plattform an. Setzen Sie mit einem Linksklick in den hellblauen Kreis (Westen) den Anfangspunkt und mit einem Linksklick in den gelben Kreis (Osten) den Endpunkt und legen Sie dann mit einem Rechtsklick in die 3D-Ansicht die Form fest. Stellen Sie „Bahnsteigseite“ auf „Innen“ und vergewissern Sie sich vor dem Bestätigen, dass der Bahnsteig auf der Seite des Bahnhofsgebäudes (Südseite) liegt. Wenn Sie fertig sind, klicken Sie auf „Weiter“.",
+        "place": "Legen Sie nördlich des internationalen Güterbahnhofs parallel dazu eine Plattform an. Setzen Sie mit einem Linksklick in den blauen Kreis (Westen) den Anfangspunkt und mit einem Linksklick in den roten Kreis (Osten) den Endpunkt und legen Sie dann mit einem Rechtsklick in die 3D-Ansicht die Form fest. Stellen Sie „Bahnsteigseite“ auf „Innen“ und vergewissern Sie sich vor dem Bestätigen, dass der Bahnsteig auf der Seite des Bahnhofsgebäudes (Südseite) liegt. Wenn Sie fertig sind, klicken Sie auf „Weiter“.",
         "title": "Eine Plattform neben dem Bahnhof bauen"
       },
       "step5": {
@@ -367,7 +367,7 @@
       },
       "step6": {
         "title": "Einen Betriebshof bauen",
-        "description": "Bauen Sie auf dem Grundstück mit der gelben Markierung an den Gleisen ein „Bahnbetriebswerk“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen und der Betriebshof fertiggestellt, sobald Sie auf „Weiter“ klicken."
+        "description": "Bauen Sie auf dem Grundstück mit der roten Markierung an den Gleisen ein „Bahnbetriebswerk“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen und der Betriebshof fertiggestellt, sobald Sie auf „Weiter“ klicken."
       },
       "step7": {
         "title": "Den Betriebshof an die Hauptstrecke anschließen",
@@ -394,7 +394,7 @@
         "title": "Die Erzader untersuchen"
       },
       "step2": {
-        "description": "Bauen Sie auf dem gelben Grundstück über der Erzader im Südosten eine „Metallmine“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen.",
+        "description": "Bauen Sie auf dem Grundstück mit der roten Markierung über der Erzader im Südosten eine „Metallmine“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen.",
         "title": "Ein Bergwerk bauen"
       },
       "step3": {
@@ -406,7 +406,7 @@
         "title": "Eine Entladestation in Hafennähe bauen"
       },
       "step5": {
-        "description": "Bauen Sie auf dem gelben Grundstück an der Küste einen „Massenguthafen“.",
+        "description": "Bauen Sie auf dem Grundstück mit der roten Markierung an der Küste einen „Massenguthafen“.",
         "title": "Einen Massenguthafen bauen"
       },
       "step6": {
@@ -449,7 +449,7 @@
       "title": "Den Tourismus fördern",
       "description": "Für Besucher der Ruinen auf der Insel gibt es weder einen Hafen noch Unterkünfte und auch keine Buslinie für Reisende. Bauen Sie ein Hotel bei den Ruinen und richten Sie eine Buslinie vom Kreuzfahrtterminal dorthin ein. Sobald die Gäste eintreffen, schauen Sie sich die Fahrgastzahlen und den Umsatz des Restaurants bei den Ruinen an.",
       "step1": {
-        "description": "Bauen Sie auf dem gelb markierten Grundstück westlich der antiken Ruinen ein „Ferienhotel“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen.",
+        "description": "Bauen Sie auf dem rot markierten Grundstück westlich der antiken Ruinen ein „Ferienhotel“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen.",
         "title": "Ein Hotel bei den Ruinen bauen"
       },
       "step2": {
@@ -457,7 +457,7 @@
         "title": "Ein Kreuzfahrtterminal bauen"
       },
       "step3": {
-        "description": "Touristen haben kein eigenes Auto, daher muss der öffentliche Verkehr ausgebaut werden. Wählen Sie unter „Öffentlicher Verkehr“ → „Neue Linie“ die „Buslinie“. Setzen Sie Haltestellen auf die Straßen an den gelben Markierungen in der Reihenfolge Hafen → Wohngebiet → Ruinen → Wohngebiet und klicken Sie zum Schluss auf die Haltestelle am Hafen, um den Rundkurs zu schließen. Stellen Sie den Fahrpreis auf 0 und den Ziel-Taktabstand auf 1 Minute und bestätigen Sie.",
+        "description": "Touristen haben kein eigenes Auto, daher muss der öffentliche Verkehr ausgebaut werden. Wählen Sie unter „Öffentlicher Verkehr“ → „Neue Linie“ die „Buslinie“. Setzen Sie Haltestellen auf die Straßen an den roten Markierungen in der Reihenfolge Hafen → Wohngebiet → Ruinen → Wohngebiet und klicken Sie zum Schluss auf die Haltestelle am Hafen, um den Rundkurs zu schließen. Stellen Sie den Fahrpreis auf 0 und den Ziel-Taktabstand auf 1 Minute und bestätigen Sie.",
         "title": "Eine Buslinie zwischen Hafen und Ruinen einrichten"
       },
       "step4": {
@@ -484,7 +484,7 @@
       "description": "Diese Stadt an der Bucht hat noch keinen Hafen und keine Ölanlagen. Gewinnen Sie Land für einen Tankeranleger und leiten Sie das Rohöl aus dem Ölfeld unter dem Meer per Pipeline dorthin, um es zu exportieren. Überspannen Sie die Einfahrt zur Bucht mit einer Hängebrücke und verbinden Sie die Stadt per Fähre mit der vorgelagerten Insel.",
       "step1": {
         "title": "Landgewinnung planen",
-        "description": "Für einen Hafen brauchen Sie eine Kaimauer, an der große Schiffe anlegen können, und Land für die Einrichtungen. Gewinnen Sie im hinteren Teil der Bucht Land aus dem Meer, um Platz für einen Hafen zu schaffen. Klicken Sie auf das Symbol für Erdarbeiten, klicken Sie die vier gelben Markierungen nacheinander mit der linken Maustaste an, um den Bereich zu zeichnen, und schließen Sie ihn mit einem Rechtsklick. Vergewissern Sie sich, dass als Art der Kostenschätzung „Landgewinnung“ angegeben ist, und bestätigen Sie die Arbeiten."
+        "description": "Für einen Hafen brauchen Sie eine Kaimauer, an der große Schiffe anlegen können, und Land für die Einrichtungen. Gewinnen Sie im hinteren Teil der Bucht Land aus dem Meer, um Platz für einen Hafen zu schaffen. Klicken Sie auf das Symbol für Erdarbeiten, klicken Sie die vier roten Markierungen nacheinander mit der linken Maustaste an, um den Bereich zu zeichnen, und schließen Sie ihn mit einem Rechtsklick. Vergewissern Sie sich, dass als Art der Kostenschätzung „Landgewinnung“ angegeben ist, und bestätigen Sie die Arbeiten."
       },
       "step2": {
         "title": "Das Neuland fertigstellen",
@@ -496,24 +496,24 @@
       },
       "step4": {
         "title": "Einen Tankerpier bauen",
-        "description": "Tanker, die Rohöl transportieren, sind große Schiffe. Deshalb kann ein Hafen nur dort gebaut werden, wo das Wasser vor der Kaimauer tief genug ist. Vor der Kaimauer des Neulands ist das Meer tief, daher eignet sie sich gut für einen Hafen. Klicken Sie auf das Gebäudesymbol, wählen Sie in der Kategorie „Häfen“ den „Tankerpier“, legen Sie den Standort mit einem Linksklick in den gelben Kreis auf der Kaimauer fest und klicken Sie im Baupanel auf „Bestätigen“. In dieser Lektion wird die Bauzeit übersprungen."
+        "description": "Tanker, die Rohöl transportieren, sind große Schiffe. Deshalb kann ein Hafen nur dort gebaut werden, wo das Wasser vor der Kaimauer tief genug ist. Vor der Kaimauer des Neulands ist das Meer tief, daher eignet sie sich gut für einen Hafen. Klicken Sie auf das Gebäudesymbol, wählen Sie in der Kategorie „Häfen“ den „Tankerpier“, legen Sie den Standort mit einem Linksklick in den roten Kreis auf der Kaimauer fest und klicken Sie im Baupanel auf „Bestätigen“. In dieser Lektion wird die Bauzeit übersprungen."
       },
       "step5": {
         "title": "Eine Hängebrücke über die Buchteinfahrt bauen",
-        "description": "An beiden Ufern der Buchteinfahrt endet die Autobahn. Die Einfahrt ist ganze 1,6 km breit und damit zu breit für eine gewöhnliche Brücke auf vielen Pfeilern. Verbinden Sie die Ufer deshalb mit einer Hängebrücke, die große Entfernungen in einem Stück überspannt. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Autobahnen“ die „4-spurige Hängebrücke“ und ziehen Sie sie vom nördlichen Ende (hellblauer Kreis) bis zum südlichen Ende (gelber Kreis). Legen Sie die Form mit einem Rechtsklick fest, klicken Sie im Baupanel auf „Bestätigen“ und anschließend auf „Weiter“."
+        "description": "An beiden Ufern der Buchteinfahrt endet die Autobahn. Die Einfahrt ist ganze 1,6 km breit und damit zu breit für eine gewöhnliche Brücke auf vielen Pfeilern. Verbinden Sie die Ufer deshalb mit einer Hängebrücke, die große Entfernungen in einem Stück überspannt. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Autobahnen“ die „4-spurige Hängebrücke“ und ziehen Sie sie vom nördlichen Ende (blauer Kreis) bis zum südlichen Ende (roter Kreis). Legen Sie die Form mit einem Rechtsklick fest, klicken Sie im Baupanel auf „Bestätigen“ und anschließend auf „Weiter“."
       },
       "step6": {
         "title": "Das Ölfeld unter dem Meer finden",
         "description": "Als Nächstes nutzen Sie die Ressourcen des Meeres. Prüfen Sie vor dem Bau eines Ölterminals, ob es in der Nähe ein Ölfeld unter dem Meeresboden gibt. Klicken Sie im Cockpit auf „Anzeige“, um das Anzeigepanel zu öffnen.",
-        "show": "Wählen Sie in den senkrecht angeordneten Reitern „Natürliche Ressourcen“ und stellen Sie auf „Sichtbar“ um. Nun sehen Sie, dass sich unter dem Meeresboden der Bucht ein Ölfeld erstreckt. Klicken Sie auf das Ölfeld bei der gelben Markierung, um die Details zu öffnen."
+        "show": "Wählen Sie in den senkrecht angeordneten Reitern „Natürliche Ressourcen“ und stellen Sie auf „Sichtbar“ um. Nun sehen Sie, dass sich unter dem Meeresboden der Bucht ein Ölfeld erstreckt. Klicken Sie auf das Ölfeld bei der roten Markierung, um die Details zu öffnen."
       },
       "step7": {
         "title": "Ein Ölterminal bauen",
-        "description": "Das aus dem Ölfeld unter dem Meer geförderte Rohöl wird per Pipeline zum Ölterminal an Land geleitet und von dort auf den Markt gebracht. Das Ölterminal wird an einer Kaimauer gebaut, an der die Pipeline ankommen kann. Klicken Sie auf das Gebäudesymbol, wählen Sie in der Kategorie „Häfen“ das „Ölleitungsterminal“, legen Sie den Standort mit einem Linksklick in den gelben Kreis auf der Kaimauer fest und klicken Sie im Baupanel auf „Bestätigen“. In dieser Lektion wird die Bauzeit übersprungen."
+        "description": "Das aus dem Ölfeld unter dem Meer geförderte Rohöl wird per Pipeline zum Ölterminal an Land geleitet und von dort auf den Markt gebracht. Das Ölterminal wird an einer Kaimauer gebaut, an der die Pipeline ankommen kann. Klicken Sie auf das Gebäudesymbol, wählen Sie in der Kategorie „Häfen“ das „Ölleitungsterminal“, legen Sie den Standort mit einem Linksklick in den roten Kreis auf der Kaimauer fest und klicken Sie im Baupanel auf „Bestätigen“. In dieser Lektion wird die Bauzeit übersprungen."
       },
       "step8": {
         "title": "Eine Ölplattform bauen",
-        "description": "Eine Ölplattform, die Rohöl fördert, muss im Meer direkt über dem Ölfeld stehen. Klicken Sie auf das Gebäudesymbol, wählen Sie in der Kategorie „Landwirtschaft & Rohstoffe“ die „Offshore-Ölplattform“, legen Sie den Standort mit einem Linksklick in den gelben Kreis auf dem Meer fest und klicken Sie im Baupanel auf „Bestätigen“. In dieser Lektion wird die Bauzeit übersprungen."
+        "description": "Eine Ölplattform, die Rohöl fördert, muss im Meer direkt über dem Ölfeld stehen. Klicken Sie auf das Gebäudesymbol, wählen Sie in der Kategorie „Landwirtschaft & Rohstoffe“ die „Offshore-Ölplattform“, legen Sie den Standort mit einem Linksklick in den roten Kreis auf dem Meer fest und klicken Sie im Baupanel auf „Bestätigen“. In dieser Lektion wird die Bauzeit übersprungen."
       },
       "step9": {
         "title": "Mit einer Pipeline verbinden",
@@ -525,7 +525,7 @@
       },
       "step11": {
         "title": "Einen Fähranleger bauen",
-        "description": "Von der vorgelagerten Insel gibt es keine Möglichkeit, in die Stadt überzusetzen. Richten Sie eine Fähre ein, damit die Einwohner der Insel in die Stadt pendeln können. Bauen Sie zunächst einen Fähranleger am Ufer der Stadt. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Schifffahrtsrouten“ den „Fähranleger“ und ziehen Sie ihn vom Ufer (hellblauer Kreis) aufs Meer hinaus (gelber Kreis). Legen Sie die Form mit einem Rechtsklick fest, klicken Sie im Baupanel auf „Bestätigen“ und anschließend auf „Weiter“."
+        "description": "Von der vorgelagerten Insel gibt es keine Möglichkeit, in die Stadt überzusetzen. Richten Sie eine Fähre ein, damit die Einwohner der Insel in die Stadt pendeln können. Bauen Sie zunächst einen Fähranleger am Ufer der Stadt. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Schifffahrtsrouten“ den „Fähranleger“ und ziehen Sie ihn vom Ufer (blauer Kreis) aufs Meer hinaus (roter Kreis). Legen Sie die Form mit einem Rechtsklick fest, klicken Sie im Baupanel auf „Bestätigen“ und anschließend auf „Weiter“."
       },
       "step12": {
         "title": "Eine Fährroute ziehen",

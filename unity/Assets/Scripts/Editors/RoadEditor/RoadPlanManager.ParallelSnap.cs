@@ -154,13 +154,14 @@ public partial class RoadPlanManager
         float length = Vector3.Dot(parallelGuidePosition - parallelGuideAnchor, direction);
         DrawParallelGuideLine(parallelGuideAnchor + direction * (Mathf.Min(0, length) - 30),
             parallelGuideAnchor + direction * (Mathf.Max(0, length) + 30), new Color(0.3f, 0.8f, 1f, 0.7f));
+        Color snapGreen = new Color(PlacingMarkerColor.r, PlacingMarkerColor.g, PlacingMarkerColor.b, 0.9f);
         if (parallelEndAligned && EndAlignmentEnabled)
-            DrawParallelGuideLine(parallelGuideEnd, parallelGuidePosition, new Color(0.7f, 1f, 0.4f, 0.9f));
+            DrawParallelGuideLine(parallelGuideEnd, parallelGuidePosition, snapGreen);
         if (parallelSnapActive)
         {
             Vector3 marker = parallelGuidePosition;
             marker.y = Utils.GetPathSurfaceHeight(marker);
-            overlayRenderer.AddCircle(marker, pointCircleRadius * 1.2f, new Color(0.7f, 1f, 0.4f, 0.9f));
+            overlayRenderer.AddCircle(marker, pointCircleRadius * 1.2f, snapGreen);
         }
     }
 

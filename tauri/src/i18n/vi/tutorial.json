@@ -31,7 +31,7 @@
       },
       "step6": {
         "title": "Kéo dài con đường",
-        "description": "Từ đây, bạn sẽ thực sự tạo một khu dân cư để đón cư dân mới. Nhà ở hay nơi làm việc mà không được nối bằng đường thì người không qua lại được, hàng hóa cũng không đến được. Trước tiên, hãy kéo dài con phố đông – tây của thị trấn về phía tây để làm lối vào khu dân cư. Nhấn “Đường, đường sắt và hạ tầng” trên bảng biểu tượng để mở bảng xây dựng.",
+        "description": "Tất nhiên, với tư cách thị trưởng bạn cũng có thể tự làm đường thủ công. Hãy thử kéo dài con phố đông – tây của thị trấn về phía tây để mở đường vào khu dân cư. Nhấn “Đường, đường sắt và hạ tầng” trên bảng biểu tượng để mở bảng xây dựng.",
         "confirm": "Đất dọc theo đường sẽ được chia thành lô đất khi con đường hoàn công. Diện tích mỗi lô có thể chọn riêng cho từng bên đường tại mục “Lô đất ven đường tạo khi hoàn công” trong bảng xây dựng. Hãy quyết định theo loại tòa nhà muốn đón: khu dân cư thì lô nhỏ, nhà máy hay đất nông nghiệp thì lô rộng. Lần này là khu dân cư nên cứ giữ nguyên. Nhấn “Xác nhận” trong bảng xây dựng để lưu, rồi nhấn nút “Tiếp”."
       },
       "step7": {
@@ -62,7 +62,7 @@
       },
       "step13": {
         "title": "Kiểm tra lô đất",
-        "description": "Quy định đặt cho khu vực sẽ áp dụng cho tất cả lô đất trong khu vực đó. Hãy nhấp vào lô đất có điểm đánh dấu màu vàng để mở chi tiết lô đất."
+        "description": "Quy định đặt cho khu vực sẽ áp dụng cho tất cả lô đất trong khu vực đó. Hãy nhấp vào lô đất có điểm đánh dấu màu đỏ để mở chi tiết lô đất."
       },
       "step14": {
         "title": "Quy định đã được áp dụng",
@@ -70,7 +70,7 @@
       },
       "step15": {
         "title": "Xây nhà ở",
-        "description": "Đã đến lúc chuẩn bị chỗ ở. Thông thường, khi có người muốn đến sống, khu vực tư nhân sẽ tự động xây nhà ở; nhưng nếu thành phố xây nhà ở công, tình trạng thiếu nhà sẽ được bù đắp ngay. Ở đây, hãy xây một chung cư công. Nhấn “Xây dựng” trên bảng biểu tượng.",
+        "description": "Hãy thử xây dựng nhà ở công. Thông thường, khi có người muốn đến sống, khu vực tư nhân sẽ tự động xây nhà ở; nhưng nếu thành phố xây nhà ở công, tình trạng thiếu nhà sẽ được bù đắp ngay. Nhấn “Xây dựng” trên bảng biểu tượng.",
         "select": "Chọn “Chung cư” trong nhóm “Nhà ở”, nhấp vào một lô đất tùy ý trong khu vực mới để chọn làm nơi xây dựng, rồi nhấn “Xác nhận”."
       },
       "step16": {
@@ -79,16 +79,16 @@
       },
       "step17": {
         "title": "Kiểm tra xem điện đã đến chưa",
-        "description": "Hãy xem tình hình của một hộ gia đình để biết người dân thành phố đã có điện chưa.\nNhấp vào chung cư có dấu màu vàng. Trong thẻ “Thông tin tòa nhà”, chọn hộ gia đình ở mục “Đơn vị thuê”.",
+        "description": "Hãy xem tình hình của một hộ gia đình để biết người dân thành phố đã có điện chưa.\nNhấp vào chung cư có dấu màu đỏ. Trong thẻ “Thông tin tòa nhà”, chọn hộ gia đình ở mục “Đơn vị thuê”.",
         "visit": "Nút “Đến thăm nhà” ở đầu bảng cho phép bạn xem bên trong nhà của hộ gia đình này. Hãy cùng xem tình hình trong nhà."
       },
       "step18": {
         "title": "Xây nhà máy điện mặt trời",
-        "description": "Muốn đưa điện đến, trước hết cần có nhà máy điện để tạo ra điện. Hãy xây “Nhà máy điện mặt trời” trên lô đất có điểm đánh dấu màu vàng. Bình thường cần thời gian để hoàn công, nhưng vì đây là phần hướng dẫn nên thời gian thi công sẽ được bỏ qua."
+        "description": "Muốn đưa điện đến, trước hết cần có nhà máy điện để tạo ra điện. Hãy xây “Nhà máy điện mặt trời” trên lô đất có điểm đánh dấu màu đỏ. Bình thường cần thời gian để hoàn công, nhưng vì đây là phần hướng dẫn nên thời gian thi công sẽ được bỏ qua."
       },
       "step19": {
         "title": "Xây trạm biến áp",
-        "description": "Điện cao thế do nhà máy điện tạo ra chưa thể dùng ngay trong gia đình. Trạm biến áp sẽ chuyển nó thành điện dùng cho gia đình và phân phối đến các tòa nhà xung quanh được nối bằng đường. Hãy xây “Trạm biến áp” trên lô đất có điểm đánh dấu màu vàng gần chung cư."
+        "description": "Điện cao thế do nhà máy điện tạo ra chưa thể dùng ngay trong gia đình. Trạm biến áp sẽ chuyển nó thành điện dùng cho gia đình và phân phối đến các tòa nhà xung quanh được nối bằng đường. Hãy xây “Trạm biến áp” trên lô đất có điểm đánh dấu màu đỏ gần chung cư."
       },
       "step20": {
         "title": "Nối bằng đường dây điện",
@@ -100,20 +100,20 @@
       },
       "step22": {
         "title": "Kiểm tra lại đèn",
-        "description": "Hãy thăm lại hộ gia đình đó tại dấu màu vàng. Nếu phòng vẫn tối, nhấn Esc để ra ngoài, cho thời gian trôi đi rồi quay lại."
+        "description": "Hãy thăm lại hộ gia đình đó tại dấu màu đỏ. Nếu phòng vẫn tối, nhấn Esc để ra ngoài, cho thời gian trôi đi rồi quay lại."
       },
       "step23": {
         "title": "Tìm nguồn nước",
         "description": "Tiếp theo là nước máy. Nước máy được bơm từ nước ngầm lên rồi đưa vào thị trấn. Trước hết, hãy tìm xem nơi nào có thể bơm nước lên. Nhấn “Hiển thị” trên buồng lái để mở bảng hiển thị.",
-        "show": "Chọn “Tài nguyên thiên nhiên” trong các thẻ xếp dọc, rồi chuyển sang “Hiện”. Những chỗ màu xanh nhạt trên bản đồ là nguồn nước. Hãy nhấp vào nguồn nước có điểm đánh dấu màu vàng để mở chi tiết."
+        "show": "Chọn “Tài nguyên thiên nhiên” trong các thẻ xếp dọc, rồi chuyển sang “Hiện”. Những chỗ màu xanh nhạt trên bản đồ là nguồn nước. Hãy nhấp vào nguồn nước có điểm đánh dấu màu đỏ để mở chi tiết."
       },
       "step24": {
         "title": "Xây trạm bơm nước ngầm",
-        "description": "Trạm bơm nước ngầm là cơ sở bơm nước dưới lòng đất lên, nên phải xây ở nơi có nguồn nước. Để vận hành còn cần điện và người làm, đó là lý do ta đưa điện đến trước. Hãy xây “Trạm bơm nước ngầm” trên lô đất có điểm đánh dấu màu vàng nằm trên nguồn nước. Vì đây là phần hướng dẫn nên thời gian thi công sẽ được bỏ qua."
+        "description": "Trạm bơm nước ngầm là cơ sở bơm nước dưới lòng đất lên, nên phải xây ở nơi có nguồn nước. Để vận hành còn cần điện và người làm, đó là lý do ta đưa điện đến trước. Hãy xây “Trạm bơm nước ngầm” trên lô đất có điểm đánh dấu màu đỏ nằm trên nguồn nước. Vì đây là phần hướng dẫn nên thời gian thi công sẽ được bỏ qua."
       },
       "step25": {
         "title": "Xây trạm bơm cấp nước",
-        "description": "Nước bơm lên chưa thể phân phối ngay cho các hộ gia đình. Cũng như trạm biến áp phân phối điện, trạm bơm cấp nước sẽ phân phối nước đến các tòa nhà xung quanh được nối bằng đường. Hãy xây “Trạm bơm cấp nước” trên lô đất có điểm đánh dấu màu vàng gần chung cư."
+        "description": "Nước bơm lên chưa thể phân phối ngay cho các hộ gia đình. Cũng như trạm biến áp phân phối điện, trạm bơm cấp nước sẽ phân phối nước đến các tòa nhà xung quanh được nối bằng đường. Hãy xây “Trạm bơm cấp nước” trên lô đất có điểm đánh dấu màu đỏ gần chung cư."
       },
       "step26": {
         "title": "Nối bằng ống dẫn nước",
@@ -244,27 +244,27 @@
       },
       "step7": {
         "title": "Xây depot",
-        "description": "Trên bảng xây dựng, chọn “Depot đường sắt” và xây trên lô đất màu vàng ở phía bắc thị trấn. Lần này bạn cũng tự chọn vị trí. Nhấn “Tiếp” để bỏ qua thời gian thi công và hoàn thành depot.",
-        "open": "Trên bảng xây dựng, chọn “Depot đường sắt” và xây trên lô đất màu vàng ở phía bắc thị trấn. Lần này bạn cũng tự chọn vị trí. Nhấn “Tiếp” để bỏ qua thời gian thi công và hoàn thành depot.",
-        "variant": "Trên bảng xây dựng, chọn “Depot đường sắt” và xây trên lô đất màu vàng ở phía bắc thị trấn. Lần này bạn cũng tự chọn vị trí. Nhấn “Tiếp” để bỏ qua thời gian thi công và hoàn thành depot.",
-        "start": "Trên bảng xây dựng, chọn “Depot đường sắt” và xây trên lô đất màu vàng ở phía bắc thị trấn. Lần này bạn cũng tự chọn vị trí. Nhấn “Tiếp” để bỏ qua thời gian thi công và hoàn thành depot.",
-        "end": "Trên bảng xây dựng, chọn “Depot đường sắt” và xây trên lô đất màu vàng ở phía bắc thị trấn. Lần này bạn cũng tự chọn vị trí. Nhấn “Tiếp” để bỏ qua thời gian thi công và hoàn thành depot.",
-        "confirm": "Trên bảng xây dựng, chọn “Depot đường sắt” và xây trên lô đất màu vàng ở phía bắc thị trấn. Lần này bạn cũng tự chọn vị trí. Nhấn “Tiếp” để bỏ qua thời gian thi công và hoàn thành depot.",
-        "town": "Trên bảng xây dựng, chọn “Depot đường sắt” và xây trên lô đất màu vàng ở phía bắc thị trấn. Lần này bạn cũng tự chọn vị trí. Nhấn “Tiếp” để bỏ qua thời gian thi công và hoàn thành depot.",
-        "new": "Trên bảng xây dựng, chọn “Depot đường sắt” và xây trên lô đất màu vàng ở phía bắc thị trấn. Lần này bạn cũng tự chọn vị trí. Nhấn “Tiếp” để bỏ qua thời gian thi công và hoàn thành depot.",
-        "east": "Trên bảng xây dựng, chọn “Depot đường sắt” và xây trên lô đất màu vàng ở phía bắc thị trấn. Lần này bạn cũng tự chọn vị trí. Nhấn “Tiếp” để bỏ qua thời gian thi công và hoàn thành depot."
+        "description": "Trên bảng xây dựng, chọn “Depot đường sắt” và xây trên lô đất có điểm đánh dấu màu đỏ ở phía bắc thị trấn. Lần này bạn cũng tự chọn vị trí. Nhấn “Tiếp” để bỏ qua thời gian thi công và hoàn thành depot.",
+        "open": "Trên bảng xây dựng, chọn “Depot đường sắt” và xây trên lô đất có điểm đánh dấu màu đỏ ở phía bắc thị trấn. Lần này bạn cũng tự chọn vị trí. Nhấn “Tiếp” để bỏ qua thời gian thi công và hoàn thành depot.",
+        "variant": "Trên bảng xây dựng, chọn “Depot đường sắt” và xây trên lô đất có điểm đánh dấu màu đỏ ở phía bắc thị trấn. Lần này bạn cũng tự chọn vị trí. Nhấn “Tiếp” để bỏ qua thời gian thi công và hoàn thành depot.",
+        "start": "Trên bảng xây dựng, chọn “Depot đường sắt” và xây trên lô đất có điểm đánh dấu màu đỏ ở phía bắc thị trấn. Lần này bạn cũng tự chọn vị trí. Nhấn “Tiếp” để bỏ qua thời gian thi công và hoàn thành depot.",
+        "end": "Trên bảng xây dựng, chọn “Depot đường sắt” và xây trên lô đất có điểm đánh dấu màu đỏ ở phía bắc thị trấn. Lần này bạn cũng tự chọn vị trí. Nhấn “Tiếp” để bỏ qua thời gian thi công và hoàn thành depot.",
+        "confirm": "Trên bảng xây dựng, chọn “Depot đường sắt” và xây trên lô đất có điểm đánh dấu màu đỏ ở phía bắc thị trấn. Lần này bạn cũng tự chọn vị trí. Nhấn “Tiếp” để bỏ qua thời gian thi công và hoàn thành depot.",
+        "town": "Trên bảng xây dựng, chọn “Depot đường sắt” và xây trên lô đất có điểm đánh dấu màu đỏ ở phía bắc thị trấn. Lần này bạn cũng tự chọn vị trí. Nhấn “Tiếp” để bỏ qua thời gian thi công và hoàn thành depot.",
+        "new": "Trên bảng xây dựng, chọn “Depot đường sắt” và xây trên lô đất có điểm đánh dấu màu đỏ ở phía bắc thị trấn. Lần này bạn cũng tự chọn vị trí. Nhấn “Tiếp” để bỏ qua thời gian thi công và hoàn thành depot.",
+        "east": "Trên bảng xây dựng, chọn “Depot đường sắt” và xây trên lô đất có điểm đánh dấu màu đỏ ở phía bắc thị trấn. Lần này bạn cũng tự chọn vị trí. Nhấn “Tiếp” để bỏ qua thời gian thi công và hoàn thành depot."
       },
       "step8": {
         "title": "Điều chỉnh đường cong và độ dốc để nối vào đường chính",
-        "description": "Dùng “Đường ray đơn”, xuất phát từ điểm đấu nối mặt đất ở phía đông depot, vòng rộng về phía đông, đi qua điểm đánh dấu ở phía đông bắc rồi nối vào điểm nhập ở độ cao 6m của đường chính. Hãy lấy các điểm trung gian màu vàng làm mốc để không vượt giới hạn độ cong và độ dốc. Sau khi nhấp chuột phải để chốt hình dạng, bạn có thể kéo các đỉnh và điểm điều khiển để chỉnh lại.",
-        "open": "Dùng “Đường ray đơn”, xuất phát từ điểm đấu nối mặt đất ở phía đông depot, vòng rộng về phía đông, đi qua điểm đánh dấu ở phía đông bắc rồi nối vào điểm nhập ở độ cao 6m của đường chính. Hãy lấy các điểm trung gian màu vàng làm mốc để không vượt giới hạn độ cong và độ dốc. Sau khi nhấp chuột phải để chốt hình dạng, bạn có thể kéo các đỉnh và điểm điều khiển để chỉnh lại.",
-        "variant": "Dùng “Đường ray đơn”, xuất phát từ điểm đấu nối mặt đất ở phía đông depot, vòng rộng về phía đông, đi qua điểm đánh dấu ở phía đông bắc rồi nối vào điểm nhập ở độ cao 6m của đường chính. Hãy lấy các điểm trung gian màu vàng làm mốc để không vượt giới hạn độ cong và độ dốc. Sau khi nhấp chuột phải để chốt hình dạng, bạn có thể kéo các đỉnh và điểm điều khiển để chỉnh lại.",
-        "start": "Dùng “Đường ray đơn”, xuất phát từ điểm đấu nối mặt đất ở phía đông depot, vòng rộng về phía đông, đi qua điểm đánh dấu ở phía đông bắc rồi nối vào điểm nhập ở độ cao 6m của đường chính. Hãy lấy các điểm trung gian màu vàng làm mốc để không vượt giới hạn độ cong và độ dốc. Sau khi nhấp chuột phải để chốt hình dạng, bạn có thể kéo các đỉnh và điểm điều khiển để chỉnh lại.",
-        "end": "Dùng “Đường ray đơn”, xuất phát từ điểm đấu nối mặt đất ở phía đông depot, vòng rộng về phía đông, đi qua điểm đánh dấu ở phía đông bắc rồi nối vào điểm nhập ở độ cao 6m của đường chính. Hãy lấy các điểm trung gian màu vàng làm mốc để không vượt giới hạn độ cong và độ dốc. Sau khi nhấp chuột phải để chốt hình dạng, bạn có thể kéo các đỉnh và điểm điều khiển để chỉnh lại.",
-        "confirm": "Dùng “Đường ray đơn”, xuất phát từ điểm đấu nối mặt đất ở phía đông depot, vòng rộng về phía đông, đi qua điểm đánh dấu ở phía đông bắc rồi nối vào điểm nhập ở độ cao 6m của đường chính. Hãy lấy các điểm trung gian màu vàng làm mốc để không vượt giới hạn độ cong và độ dốc. Sau khi nhấp chuột phải để chốt hình dạng, bạn có thể kéo các đỉnh và điểm điều khiển để chỉnh lại.",
-        "town": "Dùng “Đường ray đơn”, xuất phát từ điểm đấu nối mặt đất ở phía đông depot, vòng rộng về phía đông, đi qua điểm đánh dấu ở phía đông bắc rồi nối vào điểm nhập ở độ cao 6m của đường chính. Hãy lấy các điểm trung gian màu vàng làm mốc để không vượt giới hạn độ cong và độ dốc. Sau khi nhấp chuột phải để chốt hình dạng, bạn có thể kéo các đỉnh và điểm điều khiển để chỉnh lại.",
-        "new": "Dùng “Đường ray đơn”, xuất phát từ điểm đấu nối mặt đất ở phía đông depot, vòng rộng về phía đông, đi qua điểm đánh dấu ở phía đông bắc rồi nối vào điểm nhập ở độ cao 6m của đường chính. Hãy lấy các điểm trung gian màu vàng làm mốc để không vượt giới hạn độ cong và độ dốc. Sau khi nhấp chuột phải để chốt hình dạng, bạn có thể kéo các đỉnh và điểm điều khiển để chỉnh lại.",
-        "east": "Dùng “Đường ray đơn”, xuất phát từ điểm đấu nối mặt đất ở phía đông depot, vòng rộng về phía đông, đi qua điểm đánh dấu ở phía đông bắc rồi nối vào điểm nhập ở độ cao 6m của đường chính. Hãy lấy các điểm trung gian màu vàng làm mốc để không vượt giới hạn độ cong và độ dốc. Sau khi nhấp chuột phải để chốt hình dạng, bạn có thể kéo các đỉnh và điểm điều khiển để chỉnh lại."
+        "description": "Dùng “Đường ray đơn”, xuất phát từ điểm đấu nối mặt đất ở phía đông depot, vòng rộng về phía đông, đi qua điểm đánh dấu ở phía đông bắc rồi nối vào điểm nhập ở độ cao 6m của đường chính. Hãy lấy các điểm trung gian màu đỏ làm mốc để không vượt giới hạn độ cong và độ dốc. Sau khi nhấp chuột phải để chốt hình dạng, bạn có thể kéo các đỉnh và điểm điều khiển để chỉnh lại.",
+        "open": "Dùng “Đường ray đơn”, xuất phát từ điểm đấu nối mặt đất ở phía đông depot, vòng rộng về phía đông, đi qua điểm đánh dấu ở phía đông bắc rồi nối vào điểm nhập ở độ cao 6m của đường chính. Hãy lấy các điểm trung gian màu đỏ làm mốc để không vượt giới hạn độ cong và độ dốc. Sau khi nhấp chuột phải để chốt hình dạng, bạn có thể kéo các đỉnh và điểm điều khiển để chỉnh lại.",
+        "variant": "Dùng “Đường ray đơn”, xuất phát từ điểm đấu nối mặt đất ở phía đông depot, vòng rộng về phía đông, đi qua điểm đánh dấu ở phía đông bắc rồi nối vào điểm nhập ở độ cao 6m của đường chính. Hãy lấy các điểm trung gian màu đỏ làm mốc để không vượt giới hạn độ cong và độ dốc. Sau khi nhấp chuột phải để chốt hình dạng, bạn có thể kéo các đỉnh và điểm điều khiển để chỉnh lại.",
+        "start": "Dùng “Đường ray đơn”, xuất phát từ điểm đấu nối mặt đất ở phía đông depot, vòng rộng về phía đông, đi qua điểm đánh dấu ở phía đông bắc rồi nối vào điểm nhập ở độ cao 6m của đường chính. Hãy lấy các điểm trung gian màu đỏ làm mốc để không vượt giới hạn độ cong và độ dốc. Sau khi nhấp chuột phải để chốt hình dạng, bạn có thể kéo các đỉnh và điểm điều khiển để chỉnh lại.",
+        "end": "Dùng “Đường ray đơn”, xuất phát từ điểm đấu nối mặt đất ở phía đông depot, vòng rộng về phía đông, đi qua điểm đánh dấu ở phía đông bắc rồi nối vào điểm nhập ở độ cao 6m của đường chính. Hãy lấy các điểm trung gian màu đỏ làm mốc để không vượt giới hạn độ cong và độ dốc. Sau khi nhấp chuột phải để chốt hình dạng, bạn có thể kéo các đỉnh và điểm điều khiển để chỉnh lại.",
+        "confirm": "Dùng “Đường ray đơn”, xuất phát từ điểm đấu nối mặt đất ở phía đông depot, vòng rộng về phía đông, đi qua điểm đánh dấu ở phía đông bắc rồi nối vào điểm nhập ở độ cao 6m của đường chính. Hãy lấy các điểm trung gian màu đỏ làm mốc để không vượt giới hạn độ cong và độ dốc. Sau khi nhấp chuột phải để chốt hình dạng, bạn có thể kéo các đỉnh và điểm điều khiển để chỉnh lại.",
+        "town": "Dùng “Đường ray đơn”, xuất phát từ điểm đấu nối mặt đất ở phía đông depot, vòng rộng về phía đông, đi qua điểm đánh dấu ở phía đông bắc rồi nối vào điểm nhập ở độ cao 6m của đường chính. Hãy lấy các điểm trung gian màu đỏ làm mốc để không vượt giới hạn độ cong và độ dốc. Sau khi nhấp chuột phải để chốt hình dạng, bạn có thể kéo các đỉnh và điểm điều khiển để chỉnh lại.",
+        "new": "Dùng “Đường ray đơn”, xuất phát từ điểm đấu nối mặt đất ở phía đông depot, vòng rộng về phía đông, đi qua điểm đánh dấu ở phía đông bắc rồi nối vào điểm nhập ở độ cao 6m của đường chính. Hãy lấy các điểm trung gian màu đỏ làm mốc để không vượt giới hạn độ cong và độ dốc. Sau khi nhấp chuột phải để chốt hình dạng, bạn có thể kéo các đỉnh và điểm điều khiển để chỉnh lại.",
+        "east": "Dùng “Đường ray đơn”, xuất phát từ điểm đấu nối mặt đất ở phía đông depot, vòng rộng về phía đông, đi qua điểm đánh dấu ở phía đông bắc rồi nối vào điểm nhập ở độ cao 6m của đường chính. Hãy lấy các điểm trung gian màu đỏ làm mốc để không vượt giới hạn độ cong và độ dốc. Sau khi nhấp chuột phải để chốt hình dạng, bạn có thể kéo các đỉnh và điểm điều khiển để chỉnh lại."
       },
       "step9": {
         "title": "Cấp điện cho depot từ nhà máy điện có sẵn",
@@ -331,8 +331,8 @@
       "homeLit": "Đèn trần sáng rồi! Điện từ nhà máy đã qua đường dây và trạm biến áp để đến căn nhà này.",
       "openRoad": "Nhấn biểu tượng đường để mở bảng xây dựng.",
       "selectRoad": "Chọn đường 2 làn mặt đất trong mục “Đường phố”. Chỉ có thể chọn những loại được cho phép.",
-      "placeStart": "Nhấp chuột trái bên trong vòng tròn màu xanh nhạt để đặt điểm đầu của con đường.",
-      "placeEnd": "Nhấp chuột trái bên trong vòng tròn màu vàng để đặt điểm cuối của con đường.",
+      "placeStart": "Nhấp chuột trái bên trong vòng tròn màu xanh dương để đặt điểm đầu của con đường.",
+      "placeEnd": "Nhấp chuột trái bên trong vòng tròn màu đỏ để đặt điểm cuối của con đường.",
       "finalizeRoad": "Nhấp chuột phải trong màn hình 3D để chốt hình dạng con đường.",
       "confirmRoad": "Nhấn “Xác nhận” trên bảng xây dựng để lưu, rồi nhấn nút “Tiếp”.",
       "failed": "Chuẩn bị hoặc kết nối thất bại. Nếu thử lại vẫn không được, hãy thoát ra và bắt đầu phần hướng dẫn trong một thành phố mới.",
@@ -345,7 +345,7 @@
       "title": "Giao thương quốc tế",
       "description": "Một nhà máy địa phương đang tìm đầu ra ở nước ngoài. Hãy đưa thực phẩm của nhà máy ra cảng để xuất khẩu và chở những mặt hàng thị trấn còn thiếu về bằng tàu hàng từ nước láng giềng.",
       "step1": {
-        "description": "Cần có bến xuất khẩu để đưa thực phẩm sản xuất trên đảo này ra nước ngoài. Hãy xây “Cảng container” trên lô đất ven biển có điểm đánh dấu màu vàng. Vì đây là hướng dẫn nên thời gian thi công sẽ được bỏ qua.",
+        "description": "Cần có bến xuất khẩu để đưa thực phẩm sản xuất trên đảo này ra nước ngoài. Hãy xây “Cảng container” trên lô đất ven biển có điểm đánh dấu màu đỏ. Vì đây là hướng dẫn nên thời gian thi công sẽ được bỏ qua.",
         "title": "Xây cảng container"
       },
       "step2": {
@@ -353,12 +353,12 @@
         "title": "Kiểm tra xuất khẩu thực phẩm"
       },
       "step3": {
-        "description": "Vậy là bạn đã có nơi xuất nhập khẩu bằng tàu biển. Tiếp theo, hãy xây nơi xuất nhập khẩu hàng hóa bằng đường sắt. Hãy xây “Ga hàng hóa quốc tế” trên lô đất ven đường có điểm đánh dấu màu vàng. Ở biên giới phía đông có đường ray dẫn sang nước láng giềng và một ga hàng hóa biên giới.",
+        "description": "Vậy là bạn đã có nơi xuất nhập khẩu bằng tàu biển. Tiếp theo, hãy xây nơi xuất nhập khẩu hàng hóa bằng đường sắt. Hãy xây “Ga hàng hóa quốc tế” trên lô đất ven đường có điểm đánh dấu màu đỏ. Ở biên giới phía đông có đường ray dẫn sang nước láng giềng và một ga hàng hóa biên giới.",
         "title": "Xây ga hàng hóa quốc tế"
       },
       "step4": {
         "open": "Mở “Đường, đường sắt và hạ tầng” trên bảng biểu tượng, rồi chọn “Sân ga hàng container” trong mục “Đường sắt”.",
-        "place": "Đặt một sân ga ở phía bắc ga hàng hóa quốc tế, song song với nhà ga. Nhấp chuột trái bên trong vòng tròn xanh nhạt (phía tây) để đặt điểm đầu, bên trong vòng tròn vàng (phía đông) để đặt điểm cuối, rồi nhấp chuột phải trong màn hình 3D để chốt hình dạng. Chuyển “Phía đặt sân ga” sang “Bên trong”, kiểm tra sân ga nằm về phía nhà ga (phía nam) rồi mới xác nhận. Đặt xong, hãy nhấn nút “Tiếp”.",
+        "place": "Đặt một sân ga ở phía bắc ga hàng hóa quốc tế, song song với nhà ga. Nhấp chuột trái bên trong vòng tròn xanh dương (phía tây) để đặt điểm đầu, bên trong vòng tròn đỏ (phía đông) để đặt điểm cuối, rồi nhấp chuột phải trong màn hình 3D để chốt hình dạng. Chuyển “Phía đặt sân ga” sang “Bên trong”, kiểm tra sân ga nằm về phía nhà ga (phía nam) rồi mới xác nhận. Đặt xong, hãy nhấn nút “Tiếp”.",
         "title": "Xây sân ga cạnh nhà ga"
       },
       "step5": {
@@ -367,7 +367,7 @@
       },
       "step6": {
         "title": "Xây depot",
-        "description": "Hãy xây “Depot đường sắt” trên lô đất ven đường ray có điểm đánh dấu màu vàng. Vì đây là hướng dẫn, khi nhấn “Tiếp”, thời gian thi công sẽ được bỏ qua và depot hoàn thành ngay."
+        "description": "Hãy xây “Depot đường sắt” trên lô đất ven đường ray có điểm đánh dấu màu đỏ. Vì đây là hướng dẫn, khi nhấn “Tiếp”, thời gian thi công sẽ được bỏ qua và depot hoàn thành ngay."
       },
       "step7": {
         "title": "Nối depot vào đường chính",
@@ -394,7 +394,7 @@
         "title": "Kiểm tra mạch quặng"
       },
       "step2": {
-        "description": "Hãy xây “Mỏ kim loại” trên lô đất màu vàng nằm trên mạch quặng phía đông nam. Vì đây là hướng dẫn nên thời gian thi công sẽ được bỏ qua.",
+        "description": "Hãy xây “Mỏ kim loại” trên lô đất có điểm đánh dấu màu đỏ nằm trên mạch quặng phía đông nam. Vì đây là hướng dẫn nên thời gian thi công sẽ được bỏ qua.",
         "title": "Xây mỏ"
       },
       "step3": {
@@ -406,7 +406,7 @@
         "title": "Xây ga dỡ quặng gần cảng"
       },
       "step5": {
-        "description": "Hãy xây “Cảng hàng rời” trên lô đất màu vàng ven biển.",
+        "description": "Hãy xây “Cảng hàng rời” trên lô đất có điểm đánh dấu màu đỏ ven biển.",
         "title": "Xây cảng hàng rời"
       },
       "step6": {
@@ -449,7 +449,7 @@
       "title": "Phát triển du lịch",
       "description": "Hòn đảo chưa có cảng và chỗ nghỉ để đón du khách đến thăm khu di tích, cũng chưa có tuyến xe buýt dành cho du khách. Hãy xây khách sạn gần khu di tích và mở tuyến xe buýt từ bến tàu khách đến đó. Khi du khách tới, hãy xem có bao nhiêu người đi xe buýt và quán ăn trước khu di tích bán được bao nhiêu.",
       "step1": {
-        "description": "Hãy xây “Khách sạn du lịch” trên lô đất có điểm đánh dấu màu vàng ở phía tây khu di tích cổ. Vì đây là hướng dẫn nên thời gian thi công sẽ được bỏ qua.",
+        "description": "Hãy xây “Khách sạn du lịch” trên lô đất có điểm đánh dấu màu đỏ ở phía tây khu di tích cổ. Vì đây là hướng dẫn nên thời gian thi công sẽ được bỏ qua.",
         "title": "Xây khách sạn cạnh khu di tích"
       },
       "step2": {
@@ -457,7 +457,7 @@
         "title": "Xây bến tàu khách"
       },
       "step3": {
-        "description": "Du khách không có xe riêng nên cần phải có giao thông công cộng. Vào “Giao thông công cộng” → “Mở tuyến mới” và chọn “Tuyến xe buýt”. Trên các con đường có điểm đánh dấu màu vàng, đặt điểm dừng theo thứ tự cảng → trước khu nhà ở → trước khu di tích → trước khu nhà ở, cuối cùng nhấp vào điểm dừng ở cảng để khép vòng. Đặt giá vé 0, giãn cách chuyến mục tiêu 1 phút rồi xác nhận.",
+        "description": "Du khách không có xe riêng nên cần phải có giao thông công cộng. Vào “Giao thông công cộng” → “Mở tuyến mới” và chọn “Tuyến xe buýt”. Trên các con đường có điểm đánh dấu màu đỏ, đặt điểm dừng theo thứ tự cảng → trước khu nhà ở → trước khu di tích → trước khu nhà ở, cuối cùng nhấp vào điểm dừng ở cảng để khép vòng. Đặt giá vé 0, giãn cách chuyến mục tiêu 1 phút rồi xác nhận.",
         "title": "Mở tuyến xe buýt nối cảng với khu di tích"
       },
       "step4": {
@@ -484,7 +484,7 @@
       "description": "Thị trấn bên vịnh này vẫn chưa có cảng cũng như cơ sở dầu mỏ. Hãy lấn biển lấy chỗ xây cầu cảng cho tàu dầu, rồi dẫn dầu thô từ mỏ dưới đáy biển về cảng bằng đường ống để xuất khẩu. Bắc cầu treo qua cửa vịnh và mở tuyến phà nối đảo với thị trấn.",
       "step1": {
         "title": "Quy hoạch công trình lấn biển",
-        "description": "Muốn có cảng thì cần bờ kè cho tàu lớn cập vào và đất để xây các công trình. Hãy lấn biển ở phía trong vịnh để tạo đất mở cảng. Nhấn biểu tượng san lấp mặt bằng, lần lượt nhấp chuột trái vào bốn điểm đánh dấu màu vàng để vẽ phạm vi, rồi nhấp chuột phải để khép lại. Kiểm tra loại dự toán là “Lấn biển” rồi xác nhận công trình."
+        "description": "Muốn có cảng thì cần bờ kè cho tàu lớn cập vào và đất để xây các công trình. Hãy lấn biển ở phía trong vịnh để tạo đất mở cảng. Nhấn biểu tượng san lấp mặt bằng, lần lượt nhấp chuột trái vào bốn điểm đánh dấu màu đỏ để vẽ phạm vi, rồi nhấp chuột phải để khép lại. Kiểm tra loại dự toán là “Lấn biển” rồi xác nhận công trình."
       },
       "step2": {
         "title": "Hoàn thành khu đất lấn biển",
@@ -496,24 +496,24 @@
       },
       "step4": {
         "title": "Xây cầu cảng dầu",
-        "description": "Tàu chở dầu thô là tàu lớn, nên chỉ có thể xây cảng ở nơi vùng biển trước bờ kè đủ sâu. Bờ kè của khu đất lấn biển giáp vùng nước sâu nên rất hợp để làm cảng. Nhấn biểu tượng tòa nhà, chọn “Cầu cảng dầu” trong danh mục “Cảng”, nhấp chuột trái bên trong vòng tròn màu vàng trên bờ kè để chọn vị trí, rồi nhấn “Xác nhận” trên bảng xây dựng. Bài hướng dẫn này bỏ qua thời gian thi công."
+        "description": "Tàu chở dầu thô là tàu lớn, nên chỉ có thể xây cảng ở nơi vùng biển trước bờ kè đủ sâu. Bờ kè của khu đất lấn biển giáp vùng nước sâu nên rất hợp để làm cảng. Nhấn biểu tượng tòa nhà, chọn “Cầu cảng dầu” trong danh mục “Cảng”, nhấp chuột trái bên trong vòng tròn màu đỏ trên bờ kè để chọn vị trí, rồi nhấn “Xác nhận” trên bảng xây dựng. Bài hướng dẫn này bỏ qua thời gian thi công."
       },
       "step5": {
         "title": "Bắc cầu treo qua cửa vịnh",
-        "description": "Đường cao tốc đang bị đứt ở hai bờ cửa vịnh. Cửa vịnh rộng tới 1,6 km, cầu thông thường với hàng trụ cầu không thể vượt qua, nên hãy nối bằng cầu treo có thể vượt khoảng cách dài chỉ trong một nhịp. Mở “Đường, đường sắt và hạ tầng” trên bảng biểu tượng, chọn “Cầu treo đường bộ 4 làn” trong mục “Đường cao tốc”, rồi kéo từ đầu phía bắc (vòng tròn xanh nhạt) đến đầu phía nam (vòng tròn vàng). Nhấp chuột phải để chốt hình dạng, nhấn “Xác nhận” trên bảng xây dựng rồi nhấn “Tiếp”."
+        "description": "Đường cao tốc đang bị đứt ở hai bờ cửa vịnh. Cửa vịnh rộng tới 1,6 km, cầu thông thường với hàng trụ cầu không thể vượt qua, nên hãy nối bằng cầu treo có thể vượt khoảng cách dài chỉ trong một nhịp. Mở “Đường, đường sắt và hạ tầng” trên bảng biểu tượng, chọn “Cầu treo đường bộ 4 làn” trong mục “Đường cao tốc”, rồi kéo từ đầu phía bắc (vòng tròn xanh dương) đến đầu phía nam (vòng tròn đỏ). Nhấp chuột phải để chốt hình dạng, nhấn “Xác nhận” trên bảng xây dựng rồi nhấn “Tiếp”."
       },
       "step6": {
         "title": "Tìm mỏ dầu dưới đáy biển",
         "description": "Tiếp theo, hãy tận dụng tài nguyên biển. Trước khi xây trạm dầu, hãy kiểm tra xem dưới đáy biển gần đó có mỏ dầu không. Nhấn “Hiển thị” trên buồng lái để mở bảng hiển thị.",
-        "show": "Chọn “Tài nguyên thiên nhiên” trong các thẻ xếp dọc và chuyển sang “Hiện”. Bạn sẽ thấy mỏ dầu trải rộng dưới đáy vịnh. Nhấp vào mỏ dầu gần điểm đánh dấu màu vàng để mở bảng chi tiết."
+        "show": "Chọn “Tài nguyên thiên nhiên” trong các thẻ xếp dọc và chuyển sang “Hiện”. Bạn sẽ thấy mỏ dầu trải rộng dưới đáy vịnh. Nhấp vào mỏ dầu gần điểm đánh dấu màu đỏ để mở bảng chi tiết."
       },
       "step7": {
         "title": "Xây trạm dầu",
-        "description": "Dầu thô bơm lên từ mỏ dầu dưới đáy biển được đưa qua đường ống đến trạm dầu trên bờ, rồi từ đó bán ra thị trường. Trạm dầu được xây giáp bờ kè, nơi có thể kéo đường ống vào. Nhấn biểu tượng tòa nhà, chọn “Trạm tiếp nhận đường ống dầu” trong danh mục “Cảng”, nhấp chuột trái bên trong vòng tròn màu vàng trên bờ kè để chọn vị trí, rồi nhấn “Xác nhận” trên bảng xây dựng. Bài hướng dẫn này bỏ qua thời gian thi công."
+        "description": "Dầu thô bơm lên từ mỏ dầu dưới đáy biển được đưa qua đường ống đến trạm dầu trên bờ, rồi từ đó bán ra thị trường. Trạm dầu được xây giáp bờ kè, nơi có thể kéo đường ống vào. Nhấn biểu tượng tòa nhà, chọn “Trạm tiếp nhận đường ống dầu” trong danh mục “Cảng”, nhấp chuột trái bên trong vòng tròn màu đỏ trên bờ kè để chọn vị trí, rồi nhấn “Xác nhận” trên bảng xây dựng. Bài hướng dẫn này bỏ qua thời gian thi công."
       },
       "step8": {
         "title": "Xây giàn khoan dầu",
-        "description": "Giàn khoan bơm dầu thô phải được xây trên biển, ngay phía trên mỏ dầu. Nhấn biểu tượng tòa nhà, chọn “Giàn khoan dầu ngoài khơi” trong danh mục “Nông nghiệp và tài nguyên”, nhấp chuột trái bên trong vòng tròn màu vàng trên mặt biển để chọn vị trí, rồi nhấn “Xác nhận” trên bảng xây dựng. Bài hướng dẫn này bỏ qua thời gian thi công."
+        "description": "Giàn khoan bơm dầu thô phải được xây trên biển, ngay phía trên mỏ dầu. Nhấn biểu tượng tòa nhà, chọn “Giàn khoan dầu ngoài khơi” trong danh mục “Nông nghiệp và tài nguyên”, nhấp chuột trái bên trong vòng tròn màu đỏ trên mặt biển để chọn vị trí, rồi nhấn “Xác nhận” trên bảng xây dựng. Bài hướng dẫn này bỏ qua thời gian thi công."
       },
       "step9": {
         "title": "Nối bằng đường ống",
@@ -525,7 +525,7 @@
       },
       "step11": {
         "title": "Xây bến phà",
-        "description": "Hòn đảo ngoài khơi không có cách nào sang thị trấn. Hãy mở tuyến phà để cư dân trên đảo có thể qua lại thị trấn. Trước hết, xây bến phà ở bờ biển của thị trấn. Mở “Đường, đường sắt và hạ tầng” trên bảng biểu tượng, chọn “Bến phà” trong mục “Luồng tàu thủy”, rồi kéo từ trên bờ (vòng tròn xanh nhạt) ra mặt biển (vòng tròn vàng). Nhấp chuột phải để chốt hình dạng, nhấn “Xác nhận” trên bảng xây dựng rồi nhấn “Tiếp”."
+        "description": "Hòn đảo ngoài khơi không có cách nào sang thị trấn. Hãy mở tuyến phà để cư dân trên đảo có thể qua lại thị trấn. Trước hết, xây bến phà ở bờ biển của thị trấn. Mở “Đường, đường sắt và hạ tầng” trên bảng biểu tượng, chọn “Bến phà” trong mục “Luồng tàu thủy”, rồi kéo từ trên bờ (vòng tròn xanh dương) ra mặt biển (vòng tròn đỏ). Nhấp chuột phải để chốt hình dạng, nhấn “Xác nhận” trên bảng xây dựng rồi nhấn “Tiếp”."
       },
       "step12": {
         "title": "Vạch luồng phà",
