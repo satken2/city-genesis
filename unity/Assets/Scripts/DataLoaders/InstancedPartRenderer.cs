@@ -182,17 +182,17 @@ public sealed class InstancedPartRenderer : MonoBehaviour
     private static bool Evaluate(InstancedPartMember member, List<int> indices, Vector3 camera, float projection, bool orthographic)
     {
         bool changed = false;
-        bool ownerClose = LodCamera.Settled && GraphicsConfig.CloseModels && GraphicsConfig.DetailModels
-            && member.ownerLod != null && member.ownerLod.drawLod == DrawLod.Close;
+        bool ownerClose = member.ownerLod != null && member.ownerLod.drawLod == DrawLod.Close;
         foreach (int i in indices)
         {
             var render = member.models[i]?.render;
             if (render == null) continue;
             float distance = Vector3.Distance(member.centers[i], camera);
-            DrawLod lod = ownerClose ? DrawLod.Close
-                : DrawLodEvaluator.PropHiddenByDistance(distance, member.lods[i]) ? DrawLod.Hidden
-                : DrawLodEvaluator.LimitDetail(DrawLodEvaluator.EvaluateBySize(render.Radius, distance, projection, member.lods[i], true, orthographic));
-            if (lod == member.lods[i]) continue;
+            DrawLod current = member.lods[i];
+            DrawLod lod = ownerClose && DrawLodEvaluator.CanUseClose(current) ? DrawLod.Close
+                : DrawLodEvaluator.PropHiddenByDistance(distance, current) ? DrawLod.Hidden
+                : DrawLodEvaluator.LimitDetail(DrawLodEvaluator.EvaluateBySize(render.Radius, distance, projection, current, true, orthographic));
+            if (lod == current) continue;
             member.lods[i] = lod;
             changed = true;
         }

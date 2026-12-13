@@ -73,6 +73,10 @@ public static class DrawLodEvaluator
         return radius / (d * tanHalfFov);
     }
 
+    // 静止を待つのは昇格時だけ。視点の微調整で表示中の接写を作り直さない。
+    internal static bool CanUseClose(DrawLod current) =>
+        GraphicsConfig.CloseModels && GraphicsConfig.DetailModels && (current == DrawLod.Close || LodCamera.Settled);
+
     /// <summary>
     /// 接写は画面での大きさだけで選ぶ。正射影でも通常モデルの範囲には実距離を使う。
     /// 高速移動時の制限は新規生成に適用し、表示済みの都市の一括差し替えは行わない。
@@ -80,7 +84,7 @@ public static class DrawLodEvaluator
     public static DrawLod EvaluateBySize(float radius, float distance, float tanHalfFov, DrawLod current, bool allowClose, bool orthographic = false)
     {
         if (LodCamera.Fast) return DrawLod.Far;
-        if (allowClose && LodCamera.Settled && GraphicsConfig.CloseModels && GraphicsConfig.DetailModels)
+        if (allowClose && CanUseClose(current))
         {
             float ratio = ProjectedRatio(radius, orthographic ? 1f : distance, tanHalfFov);
             if (ratio >= (current == DrawLod.Close ? DrawLodConfig.CLOSE_EXIT_RATIO : DrawLodConfig.CLOSE_ENTER_RATIO))

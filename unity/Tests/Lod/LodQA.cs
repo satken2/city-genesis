@@ -469,7 +469,7 @@ public static class LodQA
         camera.transform.SetPositionAndRotation(new Vector3(0,100,0), Quaternion.identity);
         camera.fieldOfView = 60;
         void Sample(double time) => Static("LodCamera","Sample",camera,time,.1f,false);
-        int Road() => (int)Static("DrawLodEvaluator","EvaluatePath",40f,120f,Lod(1),true);
+        int Road(int current = 1) => (int)Static("DrawLodEvaluator","EvaluatePath",40f,120f,Lod(current),true);
         try
         {
             Sample(0);
@@ -481,7 +481,7 @@ public static class LodQA
             Check(Level(16,120) == 1 && Road() == 1, "Fast camera created detail");
             camera.transform.position += Vector3.right * .1f;
             Sample(.3);
-            Check(Level(16,120) == 2 && Road() == 2, "Slow camera should allow only Normal");
+            Check(Level(16,120) == 2 && Road() == 2, "Slow camera promoted a new object to Close");
             Call(state, "UpdateDetail", camera);
             Call(distanceState, "UpdateProjection", camera, 4f);
             Sample(.6);
@@ -489,11 +489,22 @@ public static class LodQA
             Sample(.71);
             Check(Road() == 3 && (bool)Call(state, "UpdateDetail", camera)
                 && (bool)Call(distanceState, "UpdateProjection", camera, 4f), "Stationary view did not resume detail generation");
-            camera.transform.rotation = Quaternion.Euler(0, 180, 0);
+            camera.transform.position += Vector3.right * .1f;
             Sample(.81);
+            Check(Level(16,120,3) == 3 && Road(3) == 3, "Small pan demoted existing Close models");
+            Check(Level(13,120,3) == 3 && Level(10,120,3) == 2, "Moving view ignored the Close exit threshold");
+            Check(Level(16,120,2) == 2 && Road(2) == 2, "Small pan started a new Close model");
+            Check((int)Static("DrawLodEvaluator","EvaluateBySize",16f,120f,.5f,Lod(3),false) == 2,
+                "Close retention bypassed the candidate limit");
+            Sample(1.1);
+            Check(Road(3) == 3 && Road(2) == 2, "Brief pause switched Close models");
+            Sample(1.22);
+            Check(Road(2) == 3, "Close promotion did not resume after the pan");
+            camera.transform.rotation = Quaternion.Euler(0, 180, 0);
+            Sample(1.32);
             Check(Road() == 1 && (bool)Static("LodCamera","InView",new Vector3(25,100,-100),5f), "Turn failed to refresh view and speed");
             camera.fieldOfView = 30;
-            Sample(1.1);
+            Sample(1.6);
             Check(Road() == 1, "Zoom did not suppress detail");
         }
         finally { Static("LodCamera","Reset"); }
@@ -593,6 +604,22 @@ public static class LodQA
                 Check(Desired() == 1, "Fast turn generated building details");
                 Static("LodCamera","Sample",camera,.6d,.1f,false);
                 Check(Desired() == 2, "Turn in place failed to restore building details");
+
+                var previous = camera.transform.position;
+                camera.transform.position = details[0].transform.position + new Vector3(0, 20, -100);
+                Static("LodCamera","Sample",camera,.7d,.1f,false);
+                Static("LodCamera","Sample",camera,1.2d,.1f,false);
+                Check(Desired() == 3, "Close building setup failed");
+                var info = details[0].GetComponent(Type("DrawLodInfo"));
+                Set(info, "drawLod", Lod(3));
+                yield return null; // 接写候補の距離順位はフレーム内で共有される。
+                camera.transform.position += Vector3.right * .1f;
+                Static("LodCamera","Sample",camera,1.3d,.1f,false);
+                Call(manager,"ReevaluateBuildingDrawLod",81000,camera.transform.position,.58f,false);
+                Check(pending.Count == 0 && ReferenceEquals(active[81000], details[0]) && Desired() == 3,
+                    "Small pan queued a replacement for the displayed Close building");
+                Set(info, "drawLod", Lod(2));
+                camera.transform.position = previous;
             }
             finally { Static("LodCamera","Reset"); }
             string originalKey = (string)Call(manager, "BuildingRenderKey", summaries[0], Lod(2));
