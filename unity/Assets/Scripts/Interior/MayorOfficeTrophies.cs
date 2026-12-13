@@ -101,7 +101,9 @@ internal sealed class MayorOfficeTrophies : IDisposable
                 trophy.transform.SetParent(Root, false);
                 trophy.transform.localPosition = slot.Center;
                 trophy.transform.localScale = slot.Size;
-                trophy.GetComponent<Renderer>().sharedMaterial = material;
+                var renderer = trophy.GetComponent<Renderer>();
+                renderer.sharedMaterial = material;
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             }
             trophy.name = slot.Id;
 

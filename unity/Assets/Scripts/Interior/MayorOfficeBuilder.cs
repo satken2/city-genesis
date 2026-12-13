@@ -76,6 +76,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     private Light windowFrontLight;
     private Light interiorBounceFill;
     private bool allowDaylight;
+    private MayorOfficeShadows shadows;
 
     private GameObject deskBooksGo;
     private GameObject bookshelfGo;
@@ -198,9 +199,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
                 InteriorMode.CreateRoomSpotLight(
                     dioramaDeskGo.transform, "DioramaLight", pivot + direction * 0.19f,
                     Quaternion.LookRotation(direction),
-                    new Color(1f, 0.97f, 0.93f), intensity: 1.25f, range: 1.85f, spotAngle: 86f, innerSpotAngle: 48f,
-                    castShadows: GraphicsConfig.SunShadows, shadowStrength: 0.65f,
-                    shadowBias: 0.16f, shadowNormalBias: 0.15f, shadowNearPlane: 0.06f);
+                    new Color(1f, 0.97f, 0.93f), intensity: 1.25f, range: 1.85f, spotAngle: 86f, innerSpotAngle: 48f);
             }
 
             if (isMenu)
@@ -256,6 +255,8 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
             AddHotspot(chairGo, "mayor_chair", request.GetLabel("mayor_chair", "Take Office (Hold)"), true, hotspots, InteriorHotspot.ExitHoldDuration, showIdleCue: true);
         }
 
+        if (GraphicsConfig.SunShadows) shadows = new MayorOfficeShadows(root);
+        UpdateShadowLayout();
         SetCurtainOpen(curtainStartsClosed ? 0f : 1f);
         viewConfig = BuildViewConfig(isMenu || isLoadingBackdrop, isLoadReveal, useWindowlessShell, placement, request, curtainStartsClosed);
     }
@@ -313,6 +314,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         // 前の演出を中断して引き継ぐ場合も、新たに登場するボードだけを表示待ちにする。
         if (whiteboardGo != null) whiteboardGo.SetActive(existingBoard || !animate);
 
+        UpdateShadowLayout();
         SetCurtainOpen(curtainStartsClosed ? 0f : 1f);
         viewConfig = BuildViewConfig(false, isLoadReveal, false, placement, request, curtainStartsClosed);
 
@@ -341,6 +343,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
                 else
                     ApplyPngToMaterial(whiteboardMaterial, ref whiteboardTexture, "ScenarioWhiteboardTexture", nextWhiteboardPng);
             }
+            UpdateShadowLayout();
         }
 
         return true;
@@ -384,6 +387,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
 
         // 窓の左寄りから差す光を主光源にし、机の手前の影を埋めないように正面の補助光を絞る。
         float lightT = allowDaylight ? Mathf.SmoothStep(0f, 1f, clamped) : 0f;
+        shadows?.SetDaylight(lightT);
         if (interiorBounceFill != null)
             interiorBounceFill.intensity = Mathf.Lerp(ClosedBounceIntensity, OpenBounceIntensity, lightT);
         if (windowFrontLight != null)
@@ -399,9 +403,17 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         }
     }
 
+    private void UpdateShadowLayout(GameObject fading = null, float opacity = 1f)
+    {
+        float Weight(GameObject go) => go == null || !go.activeSelf ? 0f : go == fading ? opacity : 1f;
+        shadows?.SetLayout(Weight(dioramaDisplayGo), Weight(whiteboardGo));
+    }
+
     public void Dispose()
     {
         StopSwapEffects();
+        shadows?.Dispose();
+        shadows = null;
         trophies?.Dispose();
         trophies = null;
         StopPortraitUpdates();
@@ -633,6 +645,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         if (shader == null)
         {
             onDone?.Invoke();
+            UpdateShadowLayout();
             yield break;
         }
 
@@ -645,7 +658,9 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
             if (target == null) break;
             elapsed += Time.unscaledDeltaTime;
             float u = Mathf.Clamp01(elapsed / DisappearDuration);
-            session.SetState(Mathf.SmoothStep(1f, 0f, u), 0f, 0f);
+            float opacity = Mathf.SmoothStep(1f, 0f, u);
+            session.SetState(opacity, 0f, 0f);
+            if (target == dioramaDisplayGo || target == whiteboardGo) UpdateShadowLayout(target, opacity);
             yield return null;
         }
 
@@ -667,6 +682,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
             {
                 if (incoming[i] != null) incoming[i].SetActive(true);
             }
+            UpdateShadowLayout();
             yield break;
         }
 
@@ -681,6 +697,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         }
         if (sessions.Count == 0) yield break;
 
+        bool showBoard = whiteboardGo != null && Array.IndexOf(incoming, whiteboardGo) >= 0;
         float elapsed = 0f;
         while (elapsed < AppearDuration)
         {
@@ -707,6 +724,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
             {
                 sessions[i].SetState(opacity, glow, fresnel);
             }
+            if (showBoard) UpdateShadowLayout(whiteboardGo, opacity);
             yield return null;
         }
 
@@ -1057,12 +1075,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
             intensity: 6.2f,
             range: 7.2f,
             spotAngle: 130f,
-            innerSpotAngle: 60f,
-            castShadows: GraphicsConfig.SunShadows,
-            shadowStrength: 0.96f,
-            shadowBias: 0.32f,
-            shadowNormalBias: 0.32f,
-            shadowNearPlane: 0.15f);
+            innerSpotAngle: 60f);
 
         InteriorMode.CreateRoomPointLight(
             root, "DeskLampLight",
@@ -1086,12 +1099,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
             intensity: ClosedFrontIntensity,
             range: 8.5f,
             spotAngle: 120f,
-            innerSpotAngle: 50f,
-            castShadows: GraphicsConfig.SunShadows,
-            shadowStrength: 0.97f,
-            shadowBias: 0.32f,
-            shadowNormalBias: 0.32f,
-            shadowNearPlane: 0.20f);
+            innerSpotAngle: 50f);
 
         // 机の幕板や銘板には手前から反射光を補う。
         interiorBounceFill = InteriorMode.CreateRoomPointLight(
@@ -1129,6 +1137,8 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         GameObject prefab = ModelManager.Instance.GetModel(ModelRoot + partName);
         if (prefab == null) return null;
         GameObject instance = UnityEngine.Object.Instantiate(prefab, parent);
+        foreach (Renderer renderer in instance.GetComponentsInChildren<Renderer>(true))
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         instance.name = partName;
         instance.transform.localPosition = localPos;
         instance.transform.localRotation = localRot;
