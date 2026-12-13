@@ -63,7 +63,7 @@ public sealed class SplinePartLod : MonoBehaviour
     {
         if (Time.frameCount == tickFrame) return;
         tickFrame = Time.frameCount;
-        if (sharedView.UpdatePosition(Camera.main, DrawLodConfig.REEVALUATE_CAMERA_MOVE_DISTANCE)) cameraEpoch++;
+        if (!LodCamera.Fast && sharedView.UpdateProjection(Camera.main, DrawLodConfig.REEVALUATE_CAMERA_MOVE_DISTANCE)) cameraEpoch++;
     }
 
     /// <summary>
@@ -178,7 +178,7 @@ public sealed class SplinePartLod : MonoBehaviour
                 foreach (var segment in part.segments)
                 {
                     float distance = Mathf.Sqrt(segment.bounds.SqrDistance(position));
-                    if (DrawLodEvaluator.EvaluatePathByDistance(distance, segment.lod, true) != segment.lod)
+                    if (part.Desired(segment, distance) != segment.lod)
                         order.Add((distance, part, segment));
                 }
             }
@@ -197,6 +197,11 @@ public sealed class SplinePartLod : MonoBehaviour
         }
     }
 
+    // 差し替え待ちの道路は最初の表示を完了させる。表示済みの区間は高速移動中に作り直さない。
+    private DrawLod Desired(Segment segment, float distance) =>
+        LodCamera.Fast && segment.lod != DrawLod.Hidden ? segment.lod
+            : DrawLodEvaluator.EvaluatePath(farWidth, distance, segment.lod, true);
+
     /// <summary>
     /// Switch a section to the LOD for the current camera. Return false if it already matches,
     /// so obsolete detail parts are not generated after the camera moved since collection.
@@ -205,7 +210,7 @@ public sealed class SplinePartLod : MonoBehaviour
     {
         using var scope = applyMarker.Auto();
         Vector3 position = transform.InverseTransformPoint(cameraPosition);
-        DrawLod desired = DrawLodEvaluator.EvaluatePathByDistance(Mathf.Sqrt(segment.bounds.SqrDistance(position)), segment.lod, true);
+        DrawLod desired = Desired(segment, Mathf.Sqrt(segment.bounds.SqrDistance(position)));
         if (desired == segment.lod) return false;
         string key = segment.from.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + ":" + desired;
         GameObject next = cache.Take(key);

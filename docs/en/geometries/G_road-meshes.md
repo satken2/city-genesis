@@ -48,7 +48,7 @@ Dedicated structures such as suspension bridges, on-street LRT, and ropeway stat
 
 Search appearance, then variant, then type, omitting absent parts. Missing `body` alone falls back to a white strip of `width` so play can continue.
 
-Draw LOD follows camera distance per path or per section for long roads ([LOD](E_lod.md)). Close prefers `_close` spline parts. Far repeats the `far` model, searched in the appearance and then the variant folder, along points (falling back to a strip of `width`), and variants with `far_elevated` switch to it on elevated spans only. Far models are tiled at actual size without width scaling, so the type folder is not searched. The strip stands in for a physical body, so `outline` paths, which have none, draw nothing at Far or in the citywide overview.
+Each path, or each section of a long road, uses projected road width for Close and camera distance for Normal and Far ([LOD](E_lod.md)). Close prefers `_close` spline parts. Far repeats the `far` model, searched in the appearance and then the variant folder, along points (falling back to a strip of `width`), and variants with `far_elevated` switch to it on elevated spans only. Far models are tiled at actual size without width scaling, so the type folder is not searched. The strip stands in for a physical body, so `outline` paths, which have none, draw nothing at Far or in the citywide overview.
 
 ## Elevated and underground paths
 

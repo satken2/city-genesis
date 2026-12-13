@@ -36,6 +36,7 @@ public class CameraCellChecker : MonoBehaviour
     /// </summary>
     public void ResetViewState()
     {
+        LodCamera.Reset();
         viewState = default;
         nextCheck = 0f;
     }
@@ -43,6 +44,8 @@ public class CameraCellChecker : MonoBehaviour
     void Update()
     {
         if (GameStateManager.Instance != null && !GameStateManager.Instance.IsGameStarted()) return;
+        LodCamera.Sample(gameCamera, Time.unscaledTimeAsDouble, Time.unscaledDeltaTime,
+            GameStateManager.Instance != null && GameStateManager.Instance.IsInitialLoading);
         if (Time.unscaledTime < nextCheck) return;
         nextCheck = Time.unscaledTime + 0.1f;
         if (!viewState.Update(gameCamera)) return;

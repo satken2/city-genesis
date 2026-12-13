@@ -100,7 +100,7 @@ public sealed class RoadMarkingAtlas : MonoBehaviour
         while (true)
         {
             var camera = Camera.main;
-            if (camera == null) { yield return null; continue; }
+            if (camera == null || LodCamera.Fast) { yield return null; continue; }
             int generation = epoch;
             yield return Collect(camera);
             int pending = 0;
@@ -109,13 +109,13 @@ public sealed class RoadMarkingAtlas : MonoBehaviour
             for (int index = 0; index < requests.Count; index++)
             {
                 var request = requests[index];
-                if (generation != epoch) break;
+                if (generation != epoch || LodCamera.Fast) break;
                 bool complete = Process(request);
                 while (!complete && frameBudgetBlocked && Time.unscaledTime < refreshAt)
                 {
                     yield return null;
                     sliceWatch.Restart();
-                    if (generation != epoch) break;
+                    if (generation != epoch || LodCamera.Fast) break;
                     complete = Process(request);
                 }
                 if (!complete) pending++;
@@ -136,7 +136,7 @@ public sealed class RoadMarkingAtlas : MonoBehaviour
         cycle++; requests.Clear();
         GeometryUtility.CalculateFrustumPlanes(camera, planes);
         // Cell counts cannot limit density; use both spatial queries and frame budgets.
-        var nearby = new HashSet<RoadMarkingSurface>(spatial.Query(camera.transform.position, DrawLodConfig.PathNormalExitDistance));
+        var nearby = new HashSet<RoadMarkingSurface>(spatial.Query(camera.transform.position, DrawLodConfig.NormalExitDistance));
         sliceWatch.Restart();
         foreach (var surface in nearby)
         {
@@ -145,11 +145,12 @@ public sealed class RoadMarkingAtlas : MonoBehaviour
             {
                 yield return RenderWorkScheduler.Continue;
                 sliceWatch.Restart();
+                if (LodCamera.Fast) yield break;
             }
             if (surface == null || !surface.isActiveAndEnabled || surface.Renderer == null || !surface.Renderer.enabled) continue;
             Bounds bounds = surface.Renderer.bounds;
             float distance = Mathf.Sqrt(bounds.SqrDistance(camera.transform.position));
-            if (distance > DrawLodConfig.PathNormalExitDistance || !GeometryUtility.TestPlanesAABB(planes, bounds)) continue;
+            if (distance > DrawLodConfig.NormalExitDistance || !GeometryUtility.TestPlanesAABB(planes, bounds)) continue;
             surface.EnsureTable();
             foreach (var tile in surface.Tiles)
             {
@@ -157,9 +158,9 @@ public sealed class RoadMarkingAtlas : MonoBehaviour
                 float d = Vector3.Distance(position, camera.transform.position);
                 float pixels = camera.orthographic ? RoadMarkingPlan.TileSize * camera.pixelHeight / (2f * camera.orthographicSize)
                     : RoadMarkingPlan.TileSize * camera.pixelHeight / (2f * Mathf.Max(1f, d) * Mathf.Tan(camera.fieldOfView * .5f * Mathf.Deg2Rad));
-                int tier = pixels > 640f && d < DrawLodConfig.PATH_CLOSE_EXIT_DISTANCE ? 2 : pixels > 240f ? 1 : 0;
+                int tier = pixels > 640f && LodCamera.Settled ? 2 : pixels > 240f ? 1 : 0;
                 // Add margin around resolution boundaries to avoid rebaking on tiny zoom oscillations.
-                if (tile.Page != null && tile.Page.Tier == 2 && pixels > 500f && d < DrawLodConfig.PATH_CLOSE_EXIT_DISTANCE) tier = 2;
+                if (tile.Page != null && tile.Page.Tier == 2 && pixels > 500f) tier = 2;
                 else if (tile.Page != null && tile.Page.Tier == 1 && pixels > 180f && tier == 0) tier = 1;
                 requests.Add(new Request { Tile = tile, Tier = tier, Priority = d });
                 // Do not evict/regenerate pages within the same view solely because enumeration order changed.

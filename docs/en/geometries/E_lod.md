@@ -9,7 +9,8 @@ Unity independently decides which cells remain resident, how terrain is rendered
 | Resident range | `LodConfig` / `CameraCellChecker` | Select cells around the focus and camera using field of view and distance |
 | Terrain rendering | `TerrainManager` / Unity Terrain | Current-elevation tiles in resident cells; overview land and background terrain outside |
 | Grounding | `Utils.GetGroundHeight` | Displayed terrain tiles, falling back to citywide current elevation or background terrain |
-| Building and road draw LOD | `DrawLodEvaluator` | Building screen size and road nearest-point distance |
+| Detail generation timing | `CameraCellChecker` / `LodCamera` | Camera translation, rotation, zoom speed, and time at rest |
+| Building and road draw LOD | `DrawLodEvaluator` | Screen coverage for Close and physical distance for Normal |
 | Props | `PropManager` | Screen size and physical distance |
 | Generation time budget | `RenderWorkScheduler` | Total synchronous work across generators |
 
@@ -37,7 +38,14 @@ Use `Utils.GetGroundHeight` for CPU ground queries. It returns visible tile heig
 
 ## Object draw LOD
 
-Buildings and roads choose Close, Normal, or Far individually; props also support Hidden. Buildings use screen size, roads use distance to their anchor polyline, and props use both screen size and actual distance. Different promotion and demotion thresholds prevent oscillation. Expensive Close assembly is limited to a few nearby objects. Values live in `DrawLodConfig`; the distance for switching to Far and the distance beyond which props are not drawn scale with multipliers in the player's graphics settings, which can also switch Close and detailed models off ([visual effects and building animations](Y_effects-and-building-animations.md)). With detailed models off, props use Far models. Nearby buildings switch to their Far shape and remain selectable. Nearby power lines use simplified geometry while retaining selection and support placement. Roads stay Normal to keep their connections at intersections. See [building meshes](F_building-meshes.md) for building parts and [road meshes](G_road-meshes.md) for far roads.
+Buildings and roads choose Close, Normal, or Far individually. Props also support Hidden.
+
+- Close uses projected size as a fraction of screen height. Buildings use the diameter of a sphere enclosing their footprint and height. Roads use their width. Close has no separate distance or altitude cap. Costly Close assemblies are limited to a few of the nearest qualifying objects.
+- When Close does not apply, the 3D distance to the building center or the nearest point on the road's anchor polyline determines Normal or Far. This includes height differences even in orthographic views. Separate promotion and demotion thresholds for both screen coverage and distance prevent oscillation.
+
+`LodCamera` estimates camera speed relative to screen height. During fast motion, new buildings and roads start at Far while existing geometry stays in place to avoid mass rebuilds. Normal becomes available as the camera slows down and Close after it stays still. Each transition triggers reevaluation even after movement stops. Building detail generation waits until the building bounds intersect the view. Turning in place also updates the visible set.
+
+`DrawLodConfig` defines the thresholds. The distance for switching to Far and the distance beyond which props are not drawn scale with multipliersthe distance for switching to Far and the distance beyond which props are not drawn scale with multipliers in the player's graphics settings, which can also switch Close and detailed models off ([visual effects and building animations](Y_effects-and-building-animations.md)). With detailed models off, props use Far models. Nearby buildings switch to their Far shape and remain selectable. Nearby power lines use simplified geometry while retaining selection and support placement. Roads stay Normal to keep their connections at intersections. See [building meshes](F_building-meshes.md) for building parts and [road meshes](G_road-meshes.md) for far roads.
 
 Promotion from Far waits until the terrain tile beneath a building or crossed by a road is published, avoiding immediate reconstruction of detailed shapes built on coarse citywide elevation. Long paths divide parts extruded along the spline, such as road surfaces and pipes, into fixed spline sections with independent draw LOD.
 

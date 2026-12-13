@@ -18,40 +18,13 @@ public enum DrawLod
     Close = 3,
 }
 
-/// <summary>
-/// Render LOD thresholds, primarily based on screen size (projected ratio) rather than distance.
-/// Projected ratio = bounding sphere radius / (distance × tan(FOV/2)), approximately the fraction of screen height occupied.
-/// Do not rely on distance alone, so rendering effort follows visible detail in overview, low views, and zoom.
-/// Separate promotion (approaching) and demotion (departing) thresholds prevent boundary oscillation (flicker).
-/// These are initial values intended for adjustment using phase 0 measurements.
-/// The Normal/Far switch follows GraphicsConfig.FarDistanceScale and the prop hiding distance follows GraphicsConfig.PropDistanceScale.
-/// </summary>
+/// <summary>接写の画面占有率と通常モデルの実距離は、それぞれ昇格と降格に差を設ける。</summary>
 public static class DrawLodConfig
 {
-    /// <summary>Projected ratio promoting Normal to Close (close-up at or above this value).</summary>
     public const float CLOSE_ENTER_RATIO = 0.25f;
-    /// <summary>Projected ratio demoting Close to Normal (exit close-up below this value).</summary>
     public const float CLOSE_EXIT_RATIO = 0.18f;
-    /// <summary>
-    /// Maximum close-up distance (m). Close assembly is expensive, so limit it to immediately nearby objects.
-    /// Large facilities have high projected ratios even far away, so projected ratio alone is insufficient.
-    /// </summary>
-    public const float CLOSE_MAX_DISTANCE = 50f;
-    /// <summary>Maximum distance (m) for keeping Close once shown.</summary>
-    public const float CLOSE_EXIT_MAX_DISTANCE = CLOSE_MAX_DISTANCE * 1.15f;
-    /// <summary>Projected ratio promoting Far to Normal at FarDistanceScale 1. LODGroups use the same ratios and follow the scale through QualitySettings.lodBias.</summary>
-    public const float NORMAL_ENTER_RATIO = 0.045f;
-    /// <summary>Projected ratio demoting Normal to Far at FarDistanceScale 1.</summary>
-    public const float NORMAL_EXIT_RATIO = 0.03f;
-
-    /// <summary>
-    /// Paths are elongated, making bounding spheres unsuitable; use nearest distance (m) to the path centerline.
-    /// Close/Normal distance thresholds (promotion/demotion).
-    /// </summary>
-    public const float PATH_CLOSE_ENTER_DISTANCE = 50f;
-    public const float PATH_CLOSE_EXIT_DISTANCE = 65f;
-    public static float PathNormalEnterDistance => 450f * GraphicsConfig.FarDistanceScale;
-    public static float PathNormalExitDistance => 550f * GraphicsConfig.FarDistanceScale;
+    public static float NormalEnterDistance => 450f * GraphicsConfig.FarDistanceScale;
+    public static float NormalExitDistance => 550f * GraphicsConfig.FarDistanceScale;
 
     /// <summary>
     /// Actual camera distance (m) beyond which props become Hidden. Use actual distance rather than projected ratio
@@ -101,43 +74,26 @@ public static class DrawLodEvaluator
     }
 
     /// <summary>
-    /// Evaluate render LOD for objects whose size is represented by a bounding sphere, such as buildings.
-    /// current is the current render LOD (for hysteresis). allowClose=false never returns Close, including for objects
-    /// currently Close; neither do the graphics settings with close-up or detailed models off. Never return Hidden (buildings retain the distant skyline).
+    /// 接写は画面での大きさだけで選ぶ。正射影でも通常モデルの範囲には実距離を使う。
+    /// 高速移動時の制限は新規生成に適用し、表示済みの都市の一括差し替えは行わない。
     /// </summary>
     public static DrawLod EvaluateBySize(float radius, float distance, float tanHalfFov, DrawLod current, bool allowClose, bool orthographic = false)
     {
-        float ratio = ProjectedRatio(radius, orthographic ? 1f : distance, tanHalfFov);
+        if (LodCamera.Fast) return DrawLod.Far;
+        if (allowClose && LodCamera.Settled && GraphicsConfig.CloseModels && GraphicsConfig.DetailModels)
+        {
+            float ratio = ProjectedRatio(radius, orthographic ? 1f : distance, tanHalfFov);
+            if (ratio >= (current == DrawLod.Close ? DrawLodConfig.CLOSE_EXIT_RATIO : DrawLodConfig.CLOSE_ENTER_RATIO))
+                return DrawLod.Close;
+        }
 
-        bool closeNow = allowClose && GraphicsConfig.CloseModels && GraphicsConfig.DetailModels && (current == DrawLod.Close
-            ? ratio >= DrawLodConfig.CLOSE_EXIT_RATIO && distance <= DrawLodConfig.CLOSE_EXIT_MAX_DISTANCE
-            : ratio >= DrawLodConfig.CLOSE_ENTER_RATIO && distance <= DrawLodConfig.CLOSE_MAX_DISTANCE);
-        if (closeNow) return DrawLod.Close;
-
-        // The projected ratio falls in inverse proportion to distance, so this multiplication moves the Normal/Far boundary FarDistanceScale times farther.
-        float farRatio = ratio * GraphicsConfig.FarDistanceScale;
-        bool normalNow = current >= DrawLod.Normal
-            ? farRatio >= DrawLodConfig.NORMAL_EXIT_RATIO
-            : farRatio >= DrawLodConfig.NORMAL_ENTER_RATIO;
-        return normalNow ? DrawLod.Normal : DrawLod.Far;
+        float range = current >= DrawLod.Normal ? DrawLodConfig.NormalExitDistance : DrawLodConfig.NormalEnterDistance;
+        return distance <= range ? DrawLod.Normal : DrawLod.Far;
     }
 
-    /// <summary>
-    /// Evaluate path render LOD using nearest distance to its centerline. allowClose=false never returns Close;
-    /// neither do the graphics settings with close-up or detailed models off. Never return Hidden.
-    /// </summary>
-    public static DrawLod EvaluatePathByDistance(float distance, DrawLod current, bool allowClose)
-    {
-        bool closeNow = allowClose && GraphicsConfig.CloseModels && GraphicsConfig.DetailModels && (current == DrawLod.Close
-            ? distance <= DrawLodConfig.PATH_CLOSE_EXIT_DISTANCE
-            : distance <= DrawLodConfig.PATH_CLOSE_ENTER_DISTANCE);
-        if (closeNow) return DrawLod.Close;
-
-        bool normalNow = current >= DrawLod.Normal
-            ? distance <= DrawLodConfig.PathNormalExitDistance
-            : distance <= DrawLodConfig.PathNormalEnterDistance;
-        return normalNow ? DrawLod.Normal : DrawLod.Far;
-    }
+    // 長さにかかわらず、道路の断面が画面に占める幅で接写を判定する。
+    public static DrawLod EvaluatePath(float width, float distance, DrawLod current, bool allowClose) =>
+        EvaluateBySize(width * .5f, distance, LodCamera.Projection, current, allowClose, LodCamera.Orthographic);
 
     /// <summary>
     /// 詳細モデルを無効にしたとき、見た目に使うLODの上限を遠景にする。選択判定を持つ物体では描画形状の選択にだけ使う。

@@ -94,22 +94,10 @@ public class BuildingManager : BaseApiDataManager
     /// </summary>
     [SerializeField] private int maxDetailedBuildingObjects = 2000;
 
-    /// <summary>
-    /// Horizontal half-angle (degrees) for detail generation view checks. Positions within this angle of camera forward (plus nearby positions)
-    /// are considered in view. Fetch batches finish restoration and outline display first; DetailGenerationWorker then handles
-    /// restorable deferredDetailBuildings requests, followed by ungenerated requests in view.
-    /// The view frustum weights processing order rather than filtering generation eligibility; buildings outside the view
-    /// can also be filled in during idle time while capacity remains (reducing pop-in when turning).
-    /// </summary>
-    private const float BUILDING_VIEW_HALF_ANGLE_DEG = 75f;
-
-    /// <summary>Distance (m) within which positions count as in view regardless of camera direction.</summary>
-    private const float BUILDING_VIEW_NEAR_DISTANCE = 100f;
-
     /// <summary>Frame interval for the LRU visibility sweep.</summary>
     private const int VISIBILITY_SWEEP_INTERVAL_FRAMES = 15;
 
-    /// <summary>Building request whose generation is deferred because it is outside the view.</summary>
+    /// <summary>表示中の形状を保ちながら詳細生成を待つ建物。</summary>
     private struct DeferredDetailRequest
     {
         public BuildingSummary data;
@@ -128,9 +116,10 @@ public class BuildingManager : BaseApiDataManager
     /// </summary>
     private readonly List<(float distance, int id)> closeRanking = new List<(float distance, int id)>();
     private int closeRankingFrame = -1;
+    private float closeRankingReach;
 
-    /// <summary>Bounding sphere radius per building ID (from the farthest footprint point and height). Used for projected ratio checks.</summary>
-    private readonly Dictionary<int, float> buildingBoundsRadius = new Dictionary<int, float>();
+    // 中心の高さは地表からの相対値で持ち、地形の更新時にも寸法を使い回す。
+    private readonly Dictionary<int, (float radius, float halfHeight)> buildingDimensions = new Dictionary<int, (float, float)>();
 
     /// <summary>Building ID to deferred generation request. The latest request replaces earlier requests for the same ID.</summary>
     private readonly Dictionary<int, DeferredDetailRequest> deferredDetailBuildings = new Dictionary<int, DeferredDetailRequest>();
@@ -236,7 +225,7 @@ public class BuildingManager : BaseApiDataManager
         // Prepare the site light overlays (persistent rendering that references building data).
         PublicFacilityGlowOverlay.Ensure();
         VariantSiteGlowOverlay.Ensure();
-        // Persistent worker processing detail meshes deferred because they were outside the view.
+        // 詳細生成は、常駐セルの確定と地形の到着を待ってから進める。
         RenderWorkScheduler.Start(this, DetailGenerationWorker(), "BuildingManager", () => HasPendingInitialDetails);
         // Persistent worker reevaluating per-building render LOD as the camera moves.
         RenderWorkScheduler.Start(this, DrawLodReevaluationWorker(), "BuildingManager", () => false);
@@ -253,40 +242,30 @@ public class BuildingManager : BaseApiDataManager
         // Update the last-visible frame for detailed buildings currently in view.
         // Skip while the camera is stationary. Buildings generated then receive their last-visible frame in MarkBuildingDetailed, preserving LRU order.
         if (Time.frameCount % VISIBILITY_SWEEP_INTERVAL_FRAMES != 0) return;
-        if (detailedBuildingIds.Count == 0) return;
+        if (LodCamera.Fast || detailedBuildingIds.Count == 0) return;
 
         Camera cam = Camera.main;
         if (cam == null) return;
         if (!sweepViewState.Update(cam)) return;
-        Vector3 camPos = cam.transform.position;
-        Vector3 fwd = GetHorizontalForward(cam);
-
         foreach (int id in detailedBuildingIds)
         {
             if (!buildingObjectsCache.TryGetValue(id, out GameObject obj) || obj == null) continue;
             // Visible buildings are always active (unloading moves them to the parked cache). Handle inactive objects defensively:
             // do not update their last-visible frame, which would keep them out of LRU eviction indefinitely.
             if (!obj.activeInHierarchy) continue;
-            if (IsPositionInGenerationView(obj.transform.position, camPos, fwd))
+            if (InGenerationView(id, obj.transform.position))
             {
                 buildingLastVisibleFrame[id] = Time.frameCount;
             }
         }
     }
 
-    /// <summary>Normalized horizontal component of camera forward. Implemented by the shared Utils helper.</summary>
-    private static Vector3 GetHorizontalForward(Camera cam)
+    private bool InGenerationView(int id, Vector3 position)
     {
-        return Utils.GetCameraHorizontalForward(cam);
-    }
-
-    /// <summary>
-    /// Whether the position is in view for immediate detail mesh generation.
-    /// Nearby positions (within BUILDING_VIEW_NEAR_DISTANCE) count as in view regardless of direction.
-    /// </summary>
-    private static bool IsPositionInGenerationView(Vector3 position, Vector3 camPos, Vector3 camForwardHorizontal)
-    {
-        return Utils.IsInHorizontalView(position, camPos, camForwardHorizontal, BUILDING_VIEW_NEAR_DISTANCE, BUILDING_VIEW_HALF_ANGLE_DEG);
+        if (!buildingDataCache.TryGetValue(id, out var data)) return false;
+        var dimensions = GetBuildingDimensions(data);
+        position.y += dimensions.halfHeight;
+        return LodCamera.InView(position, dimensions.radius);
     }
 
     private void OnDestroy()
@@ -355,7 +334,7 @@ public class BuildingManager : BaseApiDataManager
     internal Rect GetBuildingTerrainBounds(BuildingSummary data, ParcelSummary parcel)
     {
         float[] cp = data.centerPointArray;
-        float radius = GetBuildingBoundsRadius(data);
+        float radius = GetBuildingDimensions(data).radius;
         var bounds = new Rect(cp != null ? cp[0]-radius : 0, cp != null ? cp[1]-radius : 0, 2*radius, 2*radius);
         if (parcel == null) return bounds;
         ParcelKeyPart part = GetParcelKeyPart(parcel);
@@ -419,7 +398,7 @@ public class BuildingManager : BaseApiDataManager
         detailedBuildingIds.Clear();
         buildingLastVisibleFrame.Clear();
         closeRankingFrame = -1;
-        buildingBoundsRadius.Clear();
+        buildingDimensions.Clear();
         pendingUnloadCells.Clear();
         previewCellsWithObjects.Clear();
         cellsWithShownObjects.Clear();
@@ -661,7 +640,6 @@ public class BuildingManager : BaseApiDataManager
         // refresh it after every yield.
         Camera viewCam = Camera.main;
         Vector3 viewCamPos = viewCam != null ? viewCam.transform.position : Vector3.zero;
-        Vector3 viewCamFwd = viewCam != null ? GetHorizontalForward(viewCam) : Vector3.forward;
         float tanHalfFov = DrawLodEvaluator.GetTanHalfFov(viewCam);
         bool viewOrtho = viewCam != null && viewCam.orthographic;
 
@@ -739,7 +717,6 @@ public class BuildingManager : BaseApiDataManager
                         // (do not read cellBuildingLod, which retains the old tier until ApplyLodCellChanges after loading finishes).
                         UnityLog.If(LocalConstants.UNITY_LOG_LOADER, () => $"BuildingManager: 建物 {b.agent_id} の再描画を開始 (version {cachedVersion} -> {b.version}, tier -> {desiredTier})");
 
-                        // Determine render LOD solely from each building's projected ratio (screen size), independent of cell tier (per E_LOD処理.md).
                         DrawLod desiredDrawLod = DetermineDesiredDrawLod(b, viewCamPos, tanHalfFov, viewOrtho);
 
                         PrepareBuildingRepresentation(b, desiredTier == LodTier.Dynamic, desiredDrawLod);
@@ -752,13 +729,12 @@ public class BuildingManager : BaseApiDataManager
                 {
                     // Enforce the detail mesh count limit at budget slice boundaries
                     // (scanning all buildings after each one would make scanning the dominant cost).
-                    EvictDetailedBuildingsOverCap(viewCamPos, viewCamFwd, justCreatedId: b.agent_id);
+                    EvictDetailedBuildingsOverCap(justCreatedId: b.agent_id);
                     yield return RenderWorkScheduler.Continue;
                     stopwatch.Restart();
                     // Refresh camera state because the pause may span frames.
                     viewCam = Camera.main;
                     viewCamPos = viewCam != null ? viewCam.transform.position : Vector3.zero;
-                    viewCamFwd = viewCam != null ? GetHorizontalForward(viewCam) : Vector3.forward;
                     tanHalfFov = DrawLodEvaluator.GetTanHalfFov(viewCam);
                     viewOrtho = viewCam != null && viewCam.orthographic;
                 }
@@ -767,7 +743,7 @@ public class BuildingManager : BaseApiDataManager
         finally { preparingRepresentations--; }
 
         // Enforce the count limit for the final slice too.
-        EvictDetailedBuildingsOverCap(viewCamPos, viewCamFwd, justCreatedId: 0);
+        EvictDetailedBuildingsOverCap(justCreatedId: 0);
     }
 
     /// <summary>
@@ -934,7 +910,7 @@ public class BuildingManager : BaseApiDataManager
             buildingLastVisibleFrame.Remove(id);
             deferredDetailBuildings.Remove(id);
             buildingVersionCache.Remove(id);
-            buildingBoundsRadius.Remove(id);
+            buildingDimensions.Remove(id);
             buildingTerrainSignatures.Remove(id);
             buildingGeometryRevisions.Remove(id);
         }
@@ -955,17 +931,9 @@ public class BuildingManager : BaseApiDataManager
     {
         get
         {
-            var cam = Camera.main;
-            bool capReached = cam != null && detailedBuildingIds.Count >= maxDetailedBuildingObjects;
+            // 常駐が確定していないセルの要求は、セルの読み込みが終わるまで処理できない。
             foreach (var request in deferredDetailBuildings)
-            {
-                // Do not wait for requests in unregistered cells that the worker cannot select. Bulk fetching itself blocks completion for cells being fetched.
-                if (!IsDeferredCellReady(request.Value.data)) continue;
-                if (!capReached) return true;
-                if (!buildingDataCache.TryGetValue(request.Key, out var data)) continue;
-                if (ScoreDeferredBuilding(data, cam.transform.position, GetHorizontalForward(cam)) < DEFERRED_OUT_OF_VIEW_PENALTY) return true;
-            }
-            // Buildings deferred outside the view at capacity are generated by normal LOD processing after camera movement.
+                if (IsDeferredCellReady(request.Value.data)) return true;
             return false;
         }
     }
@@ -990,9 +958,7 @@ public class BuildingManager : BaseApiDataManager
 
     /// <summary>
     /// Persistent worker processing the deferred generation queue (deferredDetailBuildings).
-    /// Generate detail meshes within the frame budget, starting with buildings in view and closest to the camera. Generate buildings outside the view
-    /// during idle time while the count remains below maxDetailedBuildingObjects (reducing pop-in when turning).
-    /// At capacity, leave out-of-view detail requests queued and process only requests satisfied by Far.
+    /// 視野内の建物を距離順に処理する。待機中に視野外へ出た要求は遠景で完了する。
     /// Select the top DEFERRED_TOP_CANDIDATES in one scan and reuse them until exhausted or the viewpoint changes.
     /// If no request can progress, do not scan again until the queue, bookkeeping, or camera changes.
     /// </summary>
@@ -1005,7 +971,7 @@ public class BuildingManager : BaseApiDataManager
         int topCount = 0, topCursor = 0;
         long topRevision = 0;
         // Whether this candidate set generated or removed anything. If exhausted without progress, wait instead of reselecting
-        // (to avoid repeated scans selecting the same candidates when all are deferred for capacity).
+        // 地形待ちの候補を同じ状態で繰り返し調べるのを防ぐ。
         bool topUseful = false;
         LodViewState topView = default;
         bool stalled = false;
@@ -1014,7 +980,7 @@ public class BuildingManager : BaseApiDataManager
         int restoreRevision = -1;
         while (true)
         {
-            if (deferredDetailBuildings.Count == 0)
+            if (LodCamera.Fast || deferredDetailBuildings.Count == 0)
             {
                 stalled = false;
                 topCount = topCursor = 0;
@@ -1053,7 +1019,6 @@ public class BuildingManager : BaseApiDataManager
             // Requests keep arriving while later pages are prepared; reselect so nearer new requests come before the remaining candidates.
             if (topRevision != DeferredSelectionRevision) topCount = topCursor = 0;
             Vector3 camPos = cam.transform.position;
-            Vector3 fwd = GetHorizontalForward(cam);
             float tanHalfFov = DrawLodEvaluator.GetTanHalfFov(cam);
             bool ortho = cam.orthographic;
 
@@ -1069,7 +1034,7 @@ public class BuildingManager : BaseApiDataManager
                         exhausted = true;
                         break;
                     }
-                    topCount = SelectTopDeferredBuildings(camPos, fwd, topScore, topId);
+                    topCount = SelectTopDeferredBuildings(camPos, topScore, topId);
                     topCursor = 0;
                     topRevision = DeferredSelectionRevision;
                     topUseful = false;
@@ -1080,7 +1045,6 @@ public class BuildingManager : BaseApiDataManager
                     }
                 }
                 int id = topId[topCursor];
-                float score = topScore[topCursor];
                 topCursor++;
 
                 if (!deferredDetailBuildings.TryGetValue(id, out DeferredDetailRequest req)) continue;
@@ -1111,9 +1075,6 @@ public class BuildingManager : BaseApiDataManager
                 // Data may change while waiting, so reevaluate using the latest data and current camera.
                 bool isDynamic = IsBuildingInDynamicCell(latest);
                 DrawLod lod = DetermineDesiredDrawLod(latest, camPos, tanHalfFov, ortho);
-                // At capacity, leave out-of-view detail requests queued and advance to later candidates (such as requests satisfied by Far).
-                // Far-satisfied requests remaining deferred outside the candidate set are consumed as boxes when camera movement reevaluates render LOD.
-                if (lod != DrawLod.Far && score >= DEFERRED_OUT_OF_VIEW_PENALTY && detailedBuildingIds.Count >= maxDetailedBuildingObjects) continue;
                 deferredDetailBuildings.Remove(id);
                 progressed = true;
                 topUseful = true;
@@ -1123,7 +1084,7 @@ public class BuildingManager : BaseApiDataManager
                     if (lod == DrawLod.Far) CreateFarBuildingObject(latest);
                     else CreateOrUpdateBuildingObject(latest, isDynamic, forceRebuild: true, drawLod: lod);
                     buildingVersionCache[id] = latest.version;
-                    EvictDetailedBuildingsOverCap(camPos, fwd, justCreatedId: id);
+                    EvictDetailedBuildingsOverCap(justCreatedId: id);
                 }
                 catch (System.Exception ex)
                 {
@@ -1151,17 +1112,14 @@ public class BuildingManager : BaseApiDataManager
         var watch = System.Diagnostics.Stopwatch.StartNew();
         foreach (int id in ids)
         {
-            if (preparingRepresentations > 0) yield break;
+            if (LodCamera.Fast || preparingRepresentations > 0) yield break;
             var cam = Camera.main;
             if (cam == null) yield break;
             if (deferredDetailBuildings.TryGetValue(id, out var request) && IsDeferredCellReady(request.data)
                 && buildingDataCache.TryGetValue(id, out var latest))
             {
                 DrawLod lod = DetermineDesiredDrawLod(latest, cam.transform.position, DrawLodEvaluator.GetTanHalfFov(cam), cam.orthographic);
-                bool canRestore = lod == DrawLod.Far || detailedBuildingIds.Count < maxDetailedBuildingObjects
-                    || ScoreDeferredBuilding(latest, cam.transform.position, GetHorizontalForward(cam)) < DEFERRED_OUT_OF_VIEW_PENALTY;
-                if (canRestore && RestoreBuildingDetail(latest, lod))
-                    EvictDetailedBuildingsOverCap(cam.transform.position, GetHorizontalForward(cam), id);
+                if (RestoreBuildingDetail(latest, lod)) EvictDetailedBuildingsOverCap(id);
             }
             if (watch.Elapsed.TotalMilliseconds > PerformanceConfig.SliceBudgetMs)
             {
@@ -1177,7 +1135,7 @@ public class BuildingManager : BaseApiDataManager
     /// (details built at overview heights would need rebuilding on tile arrival). Tile arrival advances detailTerrainRevision and triggers reselection.
     /// Requests missing center_point (score float.MaxValue) are also selected if slots remain.
     /// </summary>
-    private int SelectTopDeferredBuildings(Vector3 camPos, Vector3 camForwardHorizontal, float[] topScore, int[] topId)
+    private int SelectTopDeferredBuildings(Vector3 camPos, float[] topScore, int[] topId)
     {
         using var scope = selectCandidatesMarker.Auto();
         int capacity = topId.Length;
@@ -1187,7 +1145,9 @@ public class BuildingManager : BaseApiDataManager
         {
             if (!IsDeferredCellReady(kvp.Value.data)) continue;
             if (terrain != null && !terrain.IsDetailTerrainReady(GetBuildingTerrainBounds(kvp.Value.data, GetParcelManager()?.GetParcelSummary(kvp.Value.data.parcel_id)))) continue;
-            float score = ScoreDeferredBuilding(kvp.Value.data, camPos, camForwardHorizontal);
+            var cp = kvp.Value.data.centerPointArray;
+            float score = cp == null || cp.Length < 2 ? float.MaxValue
+                : (new Vector2(cp[0] - camPos.x, cp[1] - camPos.z)).sqrMagnitude;
             if (count == capacity && !(score < topScore[capacity - 1])) continue;
             int at = count < capacity ? count : capacity - 1;
             while (at > 0 && score < topScore[at - 1])
@@ -1203,23 +1163,6 @@ public class BuildingManager : BaseApiDataManager
         return count;
     }
 
-    /// <summary>Processing penalty added to deferred buildings outside the view. Always places them after in-view requests (distance only).</summary>
-    private const float DEFERRED_OUT_OF_VIEW_PENALTY = 100000f;
-
-    /// <summary>Deferred queue processing score (lower is earlier). Distance in view; distance plus a large penalty outside it.</summary>
-    private static float ScoreDeferredBuilding(BuildingSummary data, Vector3 camPos, Vector3 camForwardHorizontal)
-    {
-        float[] cp = data.centerPointArray;
-        if (cp == null || cp.Length < 2) return float.MaxValue;
-        Vector3 to = new Vector3(cp[0] - camPos.x, 0f, cp[1] - camPos.z);
-        float dist = to.magnitude;
-        if (dist > BUILDING_VIEW_NEAR_DISTANCE && Vector3.Angle(camForwardHorizontal, to) > BUILDING_VIEW_HALF_ANGLE_DEG)
-        {
-            dist += DEFERRED_OUT_OF_VIEW_PENALTY;
-        }
-        return dist;
-    }
-
     /// <summary>
     /// While detail mesh count exceeds the limit, discard out-of-view buildings that have been unseen longest.
     /// Discard only the GameObject: retain the data cache and cell reverse index, clear the version cache, and
@@ -1227,7 +1170,7 @@ public class BuildingManager : BaseApiDataManager
     /// (temporarily exceed the limit to preserve appearance if in-view buildings alone exceed it).
     /// Take candidates from evictionOrder in order and rebuild the ordering at most once per call.
     /// </summary>
-    private void EvictDetailedBuildingsOverCap(Vector3 camPos, Vector3 camForwardHorizontal, int justCreatedId)
+    private void EvictDetailedBuildingsOverCap(int justCreatedId)
     {
         using var scope = evictOverCapMarker.Auto();
         bool rebuilt = false;
@@ -1236,7 +1179,7 @@ public class BuildingManager : BaseApiDataManager
             if (evictionCursor >= evictionOrder.Count || Time.frameCount - evictionOrderFrame >= VISIBILITY_SWEEP_INTERVAL_FRAMES)
             {
                 if (rebuilt) break;
-                RebuildEvictionOrder(camPos, camForwardHorizontal);
+                RebuildEvictionOrder();
                 rebuilt = true;
             }
             while (evictionCursor < evictionOrder.Count)
@@ -1245,7 +1188,7 @@ public class BuildingManager : BaseApiDataManager
                 if (id == justCreatedId || !detailedBuildingIds.Contains(id)) continue;
                 // Do not evict buildings that entered the view after sorting.
                 if (buildingObjectsCache.TryGetValue(id, out GameObject obj) && obj != null && obj.activeInHierarchy
-                    && IsPositionInGenerationView(obj.transform.position, camPos, camForwardHorizontal)) continue;
+                    && InGenerationView(id, obj.transform.position)) continue;
                 EvictDetailedBuilding(id);
                 break;
             }
@@ -1256,7 +1199,7 @@ public class BuildingManager : BaseApiDataManager
     /// Reorder LRU eviction candidates by oldest last-visible frame. Put orphaned bookkeeping entries first,
     /// exclude active in-view objects, and include inactive objects (defensive handling) regardless of view.
     /// </summary>
-    private void RebuildEvictionOrder(Vector3 camPos, Vector3 camForwardHorizontal)
+    private void RebuildEvictionOrder()
     {
         evictionOrder.Clear();
         evictionCursor = 0;
@@ -1265,7 +1208,7 @@ public class BuildingManager : BaseApiDataManager
         {
             int lastSeen;
             if (!buildingObjectsCache.TryGetValue(id, out GameObject obj) || obj == null) lastSeen = int.MinValue;
-            else if (obj.activeInHierarchy && IsPositionInGenerationView(obj.transform.position, camPos, camForwardHorizontal)) continue;
+            else if (obj.activeInHierarchy && InGenerationView(id, obj.transform.position)) continue;
             else lastSeen = buildingLastVisibleFrame.TryGetValue(id, out int frame) ? frame : 0;
             evictionOrder.Add((lastSeen, id));
         }
@@ -1316,12 +1259,11 @@ public class BuildingManager : BaseApiDataManager
     /// <summary>
     /// Building bounding sphere radius (m). Combines the farthest point from the footprint center (including a slum's drawn range, where huts stand
     /// beyond the footprint) with building height for projected ratio checks.
-    /// Cache per building and reuse assuming geometry remains unchanged across versions
-    /// (minor discrepancies from floor count changes are negligible relative to coarse thresholds).
+    /// 建物データを登録し直すまで半径と高さを再利用する。
     /// </summary>
-    private float GetBuildingBoundsRadius(BuildingSummary data)
+    private (float radius, float halfHeight) GetBuildingDimensions(BuildingSummary data)
     {
-        if (buildingBoundsRadius.TryGetValue(data.agent_id, out float cached)) return cached;
+        if (buildingDimensions.TryGetValue(data.agent_id, out var cached)) return cached;
         float horizontal = 0f;
         foreach (float[][] poly in new[] { data.polygonArray, data.fringePolygonArray })
         {
@@ -1335,23 +1277,23 @@ public class BuildingManager : BaseApiDataManager
         }
         float height = Mathf.Max(1, data.floors ?? 1) * BuildingMeshUtils.GetFloorHeight(data);
         float radius = Mathf.Max(3f, Mathf.Sqrt(horizontal * horizontal + 0.25f * height * height));
-        buildingBoundsRadius[data.agent_id] = radius;
-        return radius;
+        return buildingDimensions[data.agent_id] = (radius, height * .5f);
     }
 
     /// <summary>
-    /// Desired building render LOD, determined solely by projected ratio (screen size), independent of cell tier (per E_LOD処理.md).
+    /// 接写は投影サイズ、通常は距離で選び、セルの常駐範囲とは独立に扱う。
     /// Use the existing object's render LOD as the hysteresis reference.
     /// </summary>
     internal DrawLod DetermineDesiredDrawLod(BuildingSummary data, Vector3 camPos, float tanHalfFov, bool orthographic)
     {
         float[] cp = data.centerPointArray;
         if (cp == null || cp.Length < 2) return DrawLod.Normal;
+        if (LodCamera.Fast) return DrawLod.Far;
         ResolveBuildingLodBase(data, cp, out DrawLod current, out float baseY);
         return EvaluateBuildingDrawLod(data, current, baseY, camPos, tanHalfFov, orthographic);
     }
 
-    /// <summary>Hysteresis reference and base height for render LOD: the existing object's values, otherwise Normal at the terrain height.</summary>
+    /// <summary>Hysteresis reference and base height for render LOD: the existing object's values, otherwise Far at the terrain height.</summary>
     private void ResolveBuildingLodBase(BuildingSummary data, float[] cp, out DrawLod current, out float baseY)
     {
         if (buildingObjectsCache.TryGetValue(data.agent_id, out GameObject existing) && existing != null)
@@ -1360,7 +1302,7 @@ public class BuildingManager : BaseApiDataManager
             baseY = existing.transform.position.y;
             return;
         }
-        current = DrawLod.Normal;
+        current = DrawLod.Far;
         baseY = Utils.GetGroundHeight(new Vector3(cp[0], 1000f, cp[1]));
     }
 
@@ -1372,35 +1314,32 @@ public class BuildingManager : BaseApiDataManager
     /// (the few-meter difference from parcel elevation is negligible relative to the hysteresis band).
     /// limitClose=true allows Close only for the nearest close-up candidates (closeRanking); false evaluates the close-up condition alone to build that ranking.
     /// </summary>
-    private DrawLod EvaluateBuildingDrawLod(BuildingSummary data, DrawLod current, float baseY, Vector3 camPos, float tanHalfFov, bool orthographic, bool limitClose, out float distance)
+    private DrawLod EvaluateBuildingDrawLod(BuildingSummary data, DrawLod current, float baseY, Vector3 camPos, float tanHalfFov, bool orthographic, bool limitClose, out float distance, bool keepOutside = false)
     {
         distance = float.MaxValue;
         float[] cp = data.centerPointArray;
         if (cp == null || cp.Length < 2) return DrawLod.Normal;
-        float radius = GetBuildingBoundsRadius(data);
-        distance = Vector3.Distance(camPos, new Vector3(cp[0], baseY + radius * 0.5f, cp[1]));
-        bool allowClose = !limitClose || IsAmongNearestCloseBuildings(data.agent_id, distance, camPos, tanHalfFov, orthographic);
-        return DrawLodEvaluator.EvaluateBySize(radius, distance, tanHalfFov, current, allowClose, orthographic);
+        var (radius, halfHeight) = GetBuildingDimensions(data);
+        Vector3 center = new Vector3(cp[0], baseY + halfHeight, cp[1]);
+        distance = Vector3.Distance(camPos, center);
+        DrawLod lod = DrawLodEvaluator.EvaluateBySize(radius, distance, tanHalfFov, current, true, orthographic);
+        if (lod == DrawLod.Far) return lod;
+
+        // 視野外へ出た瞬間に作り直さず、未生成の詳細だけを見送る。境界に掛かる建物は残す。
+        if (!LodCamera.InView(center, radius)) return keepOutside ? current : DrawLod.Far;
+        if (lod != DrawLod.Close || !limitClose) return lod;
+        RefreshCloseRanking(camPos, tanHalfFov, orthographic, distance);
+        return DrawLodEvaluator.IsAmongNearest(closeRanking, data.agent_id, distance, DrawLodConfig.MAX_CLOSE_BUILDINGS)
+            ? lod : DrawLodEvaluator.EvaluateBySize(radius, distance, tanHalfFov, current, false, orthographic);
     }
 
-    private bool IsAmongNearestCloseBuildings(int id, float distance, Vector3 camPos, float tanHalfFov, bool orthographic)
+    // 候補自身より近い建物だけで順位が決まる。検索範囲は候補に応じて広げ、同じフレーム内では使い回す。
+    private void RefreshCloseRanking(Vector3 camPos, float tanHalfFov, bool orthographic, float distanceToCandidate)
     {
-        // Beyond this distance Close is impossible, so most evaluations skip building the ranking.
-        if (distance > DrawLodConfig.CLOSE_EXIT_MAX_DISTANCE) return false;
-        RefreshCloseRanking(camPos, tanHalfFov, orthographic);
-        return DrawLodEvaluator.IsAmongNearest(closeRanking, id, distance, DrawLodConfig.MAX_CLOSE_BUILDINGS);
-    }
-
-    /// <summary>
-    /// Rebuild closeRanking from registered buildings whose centers lie within the close-up distance, once per frame.
-    /// Candidates use the same hysteresis inputs as their own evaluation, so a ranked building stays consistent with its result.
-    /// </summary>
-    private void RefreshCloseRanking(Vector3 camPos, float tanHalfFov, bool orthographic)
-    {
-        if (closeRankingFrame == Time.frameCount) return;
+        if (closeRankingFrame == Time.frameCount && distanceToCandidate <= closeRankingReach) return;
         closeRankingFrame = Time.frameCount;
         closeRanking.Clear();
-        float reach = DrawLodConfig.CLOSE_EXIT_MAX_DISTANCE;
+        float reach = closeRankingReach = distanceToCandidate + TerrainManager.CellSize * .25f;
         Vector2Int min = TerrainManager.WorldToCell(new Vector3(camPos.x - reach, 0f, camPos.z - reach));
         Vector2Int max = TerrainManager.WorldToCell(new Vector3(camPos.x + reach, 0f, camPos.z + reach));
         for (int x = min.x; x <= max.x; x++)
@@ -1416,7 +1355,7 @@ public class BuildingManager : BaseApiDataManager
                     float dx = cp[0] - camPos.x, dz = cp[1] - camPos.z;
                     if (dx * dx + dz * dz > reach * reach) continue;
                     ResolveBuildingLodBase(data, cp, out DrawLod current, out float baseY);
-                    if (EvaluateBuildingDrawLod(data, current, baseY, camPos, tanHalfFov, orthographic, false, out float distance) == DrawLod.Close)
+                    if (EvaluateBuildingDrawLod(data, current, baseY, camPos, tanHalfFov, orthographic, false, out float distance) == DrawLod.Close && distance <= reach)
                         closeRanking.Add((distance, id));
                 }
             }
@@ -1434,7 +1373,7 @@ public class BuildingManager : BaseApiDataManager
         deferredRevision++;
     }
 
-    /// <summary>Camera state for detecting projected ratio changes in the render LOD worker (UpdateProjection only).</summary>
+    /// <summary>描画範囲・投影と移動状態の変化を記録する。</summary>
     private LodViewState drawViewState;
 
     /// <summary>Snapshot of IDs for one reevaluation pass, avoiding dictionary enumeration across yields.</summary>
@@ -1442,7 +1381,7 @@ public class BuildingManager : BaseApiDataManager
 
     /// <summary>
     /// Persistent worker reevaluating render LOD for buildings in loaded cells as the camera moves.
-    /// Projected ratio depends only on position and FOV (orthographic size), so rotation alone does not trigger scans.
+    /// 向きだけが変わったときも新たに視野に入った建物を拾う。
     /// Split scans by frame budget. Far boxes are cheap and generated immediately; enqueue Normal/Close detail requests for
     /// DetailGenerationWorker to generate within budget, prioritizing the view. Keep old objects until generation finishes.
     /// </summary>
@@ -1452,10 +1391,10 @@ public class BuildingManager : BaseApiDataManager
         while (true)
         {
             for (int i = 0; i < DrawLodConfig.REEVALUATE_INTERVAL_FRAMES; i++) yield return null;
-            if (loadedCells.Count == 0) continue;
+            if (LodCamera.Fast || loadedCells.Count == 0) continue;
             Camera cam = Camera.main;
             if (cam == null) continue;
-            if (!drawViewState.UpdateProjection(cam, DrawLodConfig.REEVALUATE_CAMERA_MOVE_DISTANCE)) continue;
+            if (!drawViewState.UpdateDetail(cam)) continue;
 
             drawLodScanIds.Clear();
             foreach (var cell in loadedCells)
@@ -1475,7 +1414,7 @@ public class BuildingManager : BaseApiDataManager
                     yield return RenderWorkScheduler.Continue;
                     watch.Restart();
                     cam = Camera.main;
-                    if (cam == null)
+                    if (cam == null || LodCamera.Fast)
                     {
                         // Clear the recorded camera state so buildings not reached in this scan are picked up next time.
                         drawViewState = default;
@@ -1505,11 +1444,11 @@ public class BuildingManager : BaseApiDataManager
         if (hasObj && !obj.activeSelf) return false;
 
         DrawLodInfo info = hasObj ? obj.GetComponent<DrawLodInfo>() : null;
-        DrawLod current = info != null ? info.drawLod : DrawLod.Normal;
+        DrawLod current = info != null ? info.drawLod : DrawLod.Far;
         float[] cp = data.centerPointArray;
         float baseY = hasObj ? obj.transform.position.y
             : (cp != null && cp.Length >= 2 ? Utils.GetGroundHeight(new Vector3(cp[0], 1000f, cp[1])) : 0f);
-        DrawLod desired = EvaluateBuildingDrawLod(data, current, baseY, camPos, tanHalfFov, ortho);
+        DrawLod desired = EvaluateBuildingDrawLod(data, current, baseY, camPos, tanHalfFov, ortho, true, out _, keepOutside: !pending);
         if (desired == DrawLod.Far)
         {
             if (current == DrawLod.Far && !pending) return false;
@@ -2172,7 +2111,7 @@ public class BuildingManager : BaseApiDataManager
 
         buildingDataCache[buildingData.agent_id] = buildingData;
         BuildingRoadAccessIndex.Register(buildingData);
-        buildingBoundsRadius.Remove(buildingData.agent_id);
+        buildingDimensions.Remove(buildingData.agent_id);
         SyncConstructionSound(buildingData);
 
         if (BuildingMeshBuilder.GetModelType(buildingData) == Constants.MODEL_PORT) portBuildingIds.Add(buildingData.agent_id);
@@ -2293,9 +2232,6 @@ public class BuildingManager : BaseApiDataManager
     public void OnReclaimedLandsChanged()
     {
         if (portBuildingIds.Count == 0) return;
-        Camera cam = Camera.main;
-        Vector3 camPos = cam != null ? cam.transform.position : Vector3.zero;
-        Vector3 camFwd = cam != null ? GetHorizontalForward(cam) : Vector3.forward;
         // Rebuilding may modify the set through RegisterBuildingDataToCache, so copy before iterating.
         foreach (int id in new List<int>(portBuildingIds))
         {
@@ -2307,7 +2243,7 @@ public class BuildingManager : BaseApiDataManager
             {
                 if (lod == DrawLod.Far) continue;
                 bool isDynamic = IsBuildingInDynamicCell(building);
-                if (cam == null || IsPositionInGenerationView(obj.transform.position, camPos, camFwd))
+                if (!LodCamera.Fast && InGenerationView(id, obj.transform.position))
                     CreateOrUpdateBuildingObject(building, isDynamic, forceRebuild: true, drawLod: lod);
                 else
                     QueueDeferredDetail(id, building, isDynamic, lod);

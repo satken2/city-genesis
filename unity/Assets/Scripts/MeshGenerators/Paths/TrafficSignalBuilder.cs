@@ -117,7 +117,7 @@ public static class TrafficSignalBuilder
         go.AddComponent<IntersectionMeshOwner>().OwnedMesh = mesh;
         // Omit distant signals like road equipment, based on each intersection signal group's vertical screen fraction.
         var lod = go.AddComponent<LODGroup>();
-        lod.SetLODs(new[] { new LOD(DrawLodConfig.NORMAL_EXIT_RATIO, new Renderer[] { renderer }) });
+        lod.SetLODs(new[] { new LOD(0.03f, new Renderer[] { renderer }) });
         lod.RecalculateBounds();
     }
 

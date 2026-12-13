@@ -16,7 +16,11 @@ Reflect added, changed, and removed placements using reloaded prop data. Disting
 
 ## Rendering
 
-`PropManager` subdivides resident terrain cells and creates candidates, exclusions, and rendering batches per subarea. Except for near-only types (grass), `ForestRenderer` scatters area placements on the GPU using the same grid and `seed`. GPU-placed points are gathered into one buffer per terrain cell and scatter; Far models are drawn per that unit, and Normal models per subarea within the switching distance. Neither creates GameObjects or Colliders per prop. Shared models use GPU instancing and screen-size-based Close, Normal, or Far without reducing counts. Scatter previews and bulldozer selection reproduce the same candidates, preserving positions across confirmation. See [LOD](E_lod.md).
+`PropManager` subdivides resident terrain cells and creates candidates, exclusions, and rendering batches per subarea. Except for near-only types (grass), `ForestRenderer` scatters area placements on the GPU using the same grid and `seed`. GPU-placed points are gathered into one buffer per terrain cell and scatter; Far models are drawn per that unit, and Normal models per subarea within the switching distance. Neither creates GameObjects or Colliders per prop. Shared models use GPU instancing. During fast motion, forests use only Far models while keeping the same tree count.
+
+Grass candidates are generated when the ground at the horizontally closest point in the subarea lies within the 3D residency range. Fast motion suspends grass generation. CPU-placed props use screen coverage for Close and physical distance for Normal, Far, and Hidden. `PropRenderModel` measures the Normal model for placement and loads a dedicated `_close` model on first use. Scattered building parts and roadside equipment share this loading behavior.
+
+Scatter previews and bulldozer selection reproduce the same candidates, preserving positions across confirmation. See [LOD](E_lod.md).
 
 ## Model names
 

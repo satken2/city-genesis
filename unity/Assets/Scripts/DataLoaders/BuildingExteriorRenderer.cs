@@ -65,6 +65,7 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
         {
             while (pending.Count > 0)
             {
+                if (LodCamera.Fast) { yield return null; continue; }
                 Nearest().BuildNext();
                 yield return RenderWorkScheduler.Continue;
             }

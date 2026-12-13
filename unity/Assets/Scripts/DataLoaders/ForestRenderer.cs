@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 /// <summary>Generate area-placed props on the GPU. Retain only areas and patches on the CPU.</summary>
 public sealed class ForestRenderer : IDisposable
 {
-    public static float DetailDistance => GraphicsConfig.DetailModels ? 200f * GraphicsConfig.FarDistanceScale : 0f; // Distance where trees switch from normal to far models.
+    public static float DetailDistance => GraphicsConfig.DetailModels && !LodCamera.Fast ? 200f * GraphicsConfig.FarDistanceScale : 0f; // Distance where trees switch from normal to far models.
     public const float TransitionWidth = 30f;
     public const int CandidateBudget = 2000000;
     readonly ComputeShader compute;
@@ -338,12 +338,15 @@ public sealed class ForestRenderer : IDisposable
         var properties = g.properties;
         properties.SetBuffer("_ForestPoints", g.points);
         properties.SetVector("_ForestCamera", position);
-        properties.SetFloat("_DetailDistance", DetailDistance);
-        properties.SetFloat("_TransitionWidth", TransitionWidth);
+        float distance = DetailDistance;
+        // 遠景だけを送るときはシェーダー側にも近景へ振り分ける帯を残さない。
+        float transition = distance > 0f ? TransitionWidth : 0f;
+        properties.SetFloat("_DetailDistance", distance);
+        properties.SetFloat("_TransitionWidth", transition);
         properties.SetFloat("_MaxDistance", DrawLodConfig.PropHiddenEnterDistance);
         int draws = 0;
         // Near and Far use the same fixed random values when switching, avoiding duplicate rendering or boundary bands.
-        float detail = DetailDistance + TransitionWidth * .5f;
+        float detail = distance + transition * .5f;
         if (nearest < detail)
             foreach (var p in g.Members)
             {

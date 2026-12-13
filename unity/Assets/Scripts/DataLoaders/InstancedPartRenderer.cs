@@ -182,7 +182,8 @@ public sealed class InstancedPartRenderer : MonoBehaviour
     private static bool Evaluate(InstancedPartMember member, List<int> indices, Vector3 camera, float projection, bool orthographic)
     {
         bool changed = false;
-        bool ownerClose = member.ownerLod != null && member.ownerLod.drawLod == DrawLod.Close;
+        bool ownerClose = LodCamera.Settled && GraphicsConfig.CloseModels && GraphicsConfig.DetailModels
+            && member.ownerLod != null && member.ownerLod.drawLod == DrawLod.Close;
         foreach (int i in indices)
         {
             var render = member.models[i]?.render;
@@ -204,23 +205,24 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         var keys = new List<Vector2Int>();
         while (true)
         {
+            if (LodCamera.Fast) { yield return null; continue; }
             keys.Clear();
             keys.AddRange(groups.Keys);
             var timer = System.Diagnostics.Stopwatch.StartNew();
             foreach (var key in keys)
             {
                 var cam = Camera.main;
-                if (cam == null) break;
+                if (cam == null || LodCamera.Fast) break;
                 if (!groups.TryGetValue(key, out var group)) continue;
                 Vector3 position = cam.transform.position;
                 float projection = DrawLodEvaluator.GetTanHalfFov(cam);
                 float move = DrawLodConfig.REEVALUATE_CAMERA_MOVE_DISTANCE;
                 if ((position - group.lastCamera).sqrMagnitude < move * move && projection == group.lastProjection
-                    && cam.orthographic == group.lastOrthographic && group.lastDistanceVersion == GraphicsConfig.DistanceVersion) continue;
+                    && cam.orthographic == group.lastOrthographic && group.lastDistanceVersion == LodCamera.Version) continue;
                 group.lastCamera = position;
                 group.lastProjection = projection;
                 group.lastOrthographic = cam.orthographic;
-                group.lastDistanceVersion = GraphicsConfig.DistanceVersion;
+                group.lastDistanceVersion = LodCamera.Version;
                 foreach (var member in group.members)
                 {
                     if (member.models == null) Resolve(member);

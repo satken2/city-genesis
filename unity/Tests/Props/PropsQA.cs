@@ -134,6 +134,17 @@ public static partial class PropsQA
             var dense=GameObject.CreatePrimitive(PrimitiveType.Sphere);dense.SetActive(false);
             dense.GetComponent<Renderer>().sharedMaterial=new Material(Shader.Find("Universal Render Pipeline/Lit"));
             cache["Models/Props/991"]=dense;
+            var modelClass = asm.GetType("PropRenderModel");
+            using (var probe = (IDisposable)Activator.CreateInstance(modelClass, new object[]{991}))
+            {
+                Check(((IList)Field(probe,"normal")).Count > 0 && ((IList)Field(probe,"closeParts")).Count == 0, "Close loaded with Normal");
+                cache["Models/Props/991_close"] = dense;
+                var close = modelClass.GetProperty("close");
+                var parts = (IList)close.GetValue(probe);
+                Check(parts.Count > 0 && (bool)modelClass.GetProperty("DedicatedClose").GetValue(probe)
+                    && ReferenceEquals(parts, close.GetValue(probe)), "Deferred Close asset was not resolved and reused");
+                cache.Remove("Models/Props/991_close");
+            }
             CheckGeometry();
             CheckManualPlacement();
             CheckGrass();
@@ -244,7 +255,11 @@ public static partial class PropsQA
     static void RefreshGrass()
     {
         foreach (var chunk in Chunks.Values)
-            Drain((IEnumerator)managerType.GetMethod("RefreshDetail", flags).Invoke(manager, new object[]{chunk, camera}));
+        {
+            bool wanted = (bool)managerType.GetMethod("DetailWanted", flags).Invoke(manager, new object[]{chunk, camera.transform.position});
+            if (wanted != (bool)Field(chunk,"detailResident"))
+                Drain((IEnumerator)managerType.GetMethod("RefreshDetail", flags).Invoke(manager, new object[]{chunk, wanted}));
+        }
     }
     static void CheckGrass()
     {
@@ -253,6 +268,10 @@ public static partial class PropsQA
         camera.transform.position = new Vector3(250, 2, 250);
         Apply(grass, true);
         Check(Points().Count == 0, "grass generated across resident cells before near streaming");
+        camera.transform.position = new Vector3(250, 1000, 250);
+        RefreshGrass();
+        Check(Points().Count == 0, "high camera generated grass underneath");
+        camera.transform.position = new Vector3(250, 2, 250);
         RefreshGrass(); Build(false);
         var original = Points();
         Check(original.Count > 0 && original.Count <= 65536, "grass resident budget");
@@ -340,15 +359,35 @@ public static partial class PropsQA
             var normal=(IList)Field(m,"normal");var far=(IList)Field(m,"far");Check(far.Count>0,"missing far representation");
             foreach(var p in far)
             {
-                var mesh=(Mesh)Field(p,"mesh");Check(mesh.vertexCount<=200 || normal.Cast<object>().Any(n=>ReferenceEquals(Field(n,"mesh"),mesh)),"far mesh not simplified");
+                var mesh=(Mesh)Field(p,"mesh");
+                // 自動簡略化は面ごとの法線のために頂点を分ける。格子の上限は異なる頂点位置の数に適用する。
+                if (mesh.name == "PropFarClustered")
+                    Check(mesh.vertices.Distinct().Count() <= 4*8*4, "cluster count exceeded the simplification grid");
+                else
+                    Check(mesh.vertexCount<=200 || normal.Cast<object>().Any(n=>ReferenceEquals(Field(n,"mesh"),mesh)),
+                        $"far mesh not simplified: {mesh.name} ({mesh.vertexCount})");
                 var b=mesh.bounds;Check(b.size.sqrMagnitude>0,"empty envelope");
                 Check(((Material)Field(p,"material")).enableInstancing,"instancing disabled");
             }
             results.Add($"model normalParts={normal.Count}, normalVertices={normal.Cast<object>().Sum(p=>((Mesh)Field(p,"mesh")).vertexCount)}, farParts={far.Count}, farVertices={far.Cast<object>().Sum(p=>((Mesh)Field(p,"mesh")).vertexCount)}");
-            Check(far.Cast<object>().Sum(p=>((Mesh)Field(p,"mesh")).vertexCount) < normal.Cast<object>().Sum(p=>((Mesh)Field(p,"mesh")).vertexCount), "far model did not reduce vertices");
+            long Indices(IList parts) => parts.Cast<object>().Sum(p => (long)((Mesh)Field(p,"mesh")).GetIndexCount((int)Field(p,"submesh")));
+            Check(Indices(far) < Indices(normal), "far model did not reduce triangle count");
+            if ((bool)m.GetType().GetProperty("DedicatedFar").GetValue(m))
+                Check(far.Cast<object>().Sum(p=>((Mesh)Field(p,"mesh")).vertexCount) < normal.Cast<object>().Sum(p=>((Mesh)Field(p,"mesh")).vertexCount),
+                    "dedicated far model did not reduce vertices");
         }
     }
     static int renderStage, renderFrame;
+    // この森林は樹種1のみ。幹や葉のパーツ数がLODごとに違うため、各モデルの先頭パーツで本数を数える。
+    static int DrawnTrees()
+    {
+        object tree = ((IDictionary)Field(manager,"models"))[1];
+        var first = new HashSet<object>();
+        foreach (string lod in new[]{"normal","far","distant"})
+            first.Add(((IList)Field(tree,lod))[0]);
+        return Chunks.Values.Cast<object>().SelectMany(c=>((IList)Field(c,"batches")).Cast<object>())
+            .Where(b=>first.Contains(Field(b,"part"))).Sum(b=>((Array)Field(b,"matrices")).Length);
+    }
     static void CheckForestLod()
     {
         int expected = Points().Count(p=>p.Value);
@@ -356,24 +395,22 @@ public static partial class PropsQA
         foreach (float size in new[]{300f,1000f,100000f,300f})
         {
             camera.orthographicSize=size; Build(true);
-            int actual=Chunks.Values.Cast<object>().Sum(c=>((IList)Field(c,"batches")).Cast<object>()
-                .Sum(b=>((Array)Field(b,"matrices")).Length));
+            int actual=DrawnTrees();
             Check(actual==expected,"LOD thinned forest: "+size+" "+actual+"/"+expected);
             foreach(var c in Chunks.Values) foreach(var p in (Array)Field(c,"points"))
-                if((bool)Field(p,"visible")) Check((bool)Field(p,"distant")== (size>300f),"distant crown selection");
+                if((bool)Field(p,"visible")) Check((bool)Field(p,"distant")== ((int)Field(p,"lod") == 1 && size>300f),"distant crown selection");
         }
         camera.orthographic=false;
     }
     // Verify that objects become Hidden at the actual distance from the camera and the same count is restored when returning. The point 1,800 m before the parcel (0–500 m) is farther than the 1,500 m entry threshold.
     static void CheckDistanceHidden()
     {
-        int Drawn()=>Chunks.Values.Cast<object>().Sum(c=>((IList)Field(c,"batches")).Cast<object>().Sum(b=>((Array)Field(b,"matrices")).Length));
-        int expected=Drawn();
+        int expected=DrawnTrees();
         Check(expected>0,"distance test needs drawn props");
         var savedPosition=camera.transform.position; var savedRotation=camera.transform.rotation;
         camera.transform.position=new Vector3(250,380,-1800);camera.transform.LookAt(new Vector3(250,0,250));
         Build(true);
-        Check(Drawn()==0,"props beyond hide distance still drawn");
+        Check(DrawnTrees()==0,"props beyond hide distance still drawn");
         foreach(var c in Chunks.Values)
         {
             Check((bool)Field(c,"hidden"),"chunk beyond hide distance not flagged");
@@ -382,7 +419,7 @@ public static partial class PropsQA
         }
         camera.transform.position=savedPosition;camera.transform.rotation=savedRotation;
         Build(true);
-        Check(Drawn()==expected,"props not restored within hide distance");
+        Check(DrawnTrees()==expected,"props not restored within hide distance");
         foreach(var c in Chunks.Values) Check(!(bool)Field(c,"hidden"),"chunk within hide distance still flagged");
     }
     static void CheckManualPlacement()
@@ -425,7 +462,7 @@ public static partial class PropsQA
         var initialize=placementType.GetMethod("InitializePlacement");
         var click=placementType.GetMethod("OnTerrainLeftClick");
         var original=(GameObject)((IList)Field(placement,"placedObjects"))[0];
-        initialize.Invoke(placement,new object[]{"instance",2,45f,2f,400f,7,-2.25f});
+        initialize.Invoke(placement,new object[]{"instance",2,45f,2f,400f,7,-2.25f,0f});
         Check(placed.Count==1 && original.activeSelf,"type change discarded manual placement");
         Check(Field(placement,"hoverGhost")==null,"type change retained previous ghost");
         hover.Invoke(placement,new object[]{new Vector3(260,0,260)});
@@ -437,16 +474,16 @@ public static partial class PropsQA
         Check(Mathf.Abs(original.transform.position.y-5.5f)<.001f,"type change moved existing placement");
         Check(Mathf.Abs((float)placed[1].GetType().GetField("Item5").GetValue(placed[1])-45f)<.001f
             && Mathf.Abs((float)placed[1].GetType().GetField("Item6").GetValue(placed[1])-2f)<.001f,"mixed placement lost settings");
-        initialize.Invoke(placement,new object[]{"instance",1,0f,1f,400f,7,0f});
+        initialize.Invoke(placement,new object[]{"instance",1,0f,1f,400f,7,0f,0f});
         Check(placed.Count==2,"switching back discarded mixed placement");
         placementType.GetMethod("OnTerrainRightClick").Invoke(placement,new object[]{Vector3.zero});
         Check(placed.Count==1 && ReferenceEquals(original,((IList)Field(placement,"placedObjects"))[0]),"undo removed wrong type");
         placementType.GetMethod("ResetPlacement").Invoke(placement,null);
         Check(placed.Count==0 && ((IList)Field(placement,"placedObjects")).Count==0,"reset retained mixed placement");
         click.Invoke(placement,new object[]{new Vector3(270,0,270)});
-        initialize.Invoke(placement,new object[]{"scatter",2,0f,1f,400f,7,0f});
+        initialize.Invoke(placement,new object[]{"scatter",2,0f,1f,400f,7,0f,0f});
         Check(placed.Count==0,"mode change retained manual placement");
-        initialize.Invoke(placement,new object[]{"instance",1,0f,1f,400f,7,0f});
+        initialize.Invoke(placement,new object[]{"instance",1,0f,1f,400f,7,0f,0f});
         click.Invoke(placement,new object[]{new Vector3(280,0,280)});
         placementType.GetMethod("FinishPlacement").Invoke(placement,null);
         Check(placed.Count==0 && !(bool)Field(placement,"active"),"finish retained placement session");
@@ -473,6 +510,18 @@ public static partial class PropsQA
     }
     static readonly Stopwatch renderTimer = new Stopwatch();
     static double cpuTotal;
+    static bool fastForest;
+    static int settledForestBatches;
+    static void SimulateFastPan()
+    {
+        // 同じ位置と向きで描画し、直前のフレームからの移動量だけを変える。
+        var sample = asm.GetType("LodCamera").GetMethod("Sample");
+        var position = camera.transform.position;
+        camera.transform.position = position - Vector3.right * 25;
+        sample.Invoke(null,new object[]{camera,0d,.1f,false});
+        camera.transform.position = position;
+        sample.Invoke(null,new object[]{camera,.1d,.1f,false});
+    }
     static void RenderTick()
     {
         try
@@ -483,6 +532,7 @@ public static partial class PropsQA
                 {
                     camera.transform.position=new Vector3(250,24,160);
                     camera.transform.LookAt(new Vector3(250,0,250));
+                    if (renderStage == 1) SimulateFastPan();
                     Build(renderStage==1);
                 }
                 else if (renderStage == 2)
@@ -519,6 +569,7 @@ public static partial class PropsQA
                     camera.transform.position=new Vector3(267,17,268);camera.transform.LookAt(new Vector3(250,3,250));
                     Build(false);
                 }
+                else if (fastForest) SimulateFastPan();
                 else SetupGpuRender();
                 if (renderStage == 10) SetupForestBoundaryRender();
                 camera.targetTexture=new RenderTexture(1200,850,24);
@@ -532,6 +583,7 @@ public static partial class PropsQA
             if(renderFrame<30)return;
             string filename=renderStage==0?"preview-near.png":renderStage==1?"preview-far.png":renderStage==2?"preview-50000.png":renderStage==3?"forest-conifer.png":renderStage==4?"forest-broadleaf.png":renderStage==5?"station-stair-props.png":renderStage==6?"gpu-forest-near.png":renderStage==7?"gpu-forest-far.png":renderStage==8?"gpu-forest-mountain.png":"gpu-forest-mountain-no-cluster.png";
             if (renderStage == 10) filename="gpu-forest-overview-boundary.png";
+            if (fastForest) filename="gpu-forest-fast.png";
             results.Add(filename+" warmed submit+Camera.Render CPUms/frame="+(cpuTotal/20).ToString("F2")+
                 ", submittedBatches="+managerType.GetProperty("SubmittedBatchCount").GetValue(manager)+
                 ", submeshInstances="+managerType.GetProperty("SubmittedInstanceCount").GetValue(manager)+
@@ -543,7 +595,21 @@ public static partial class PropsQA
             Check(tex.GetPixels32().Count(c=>c.r>230 && c.g<30 && c.b>230)<1000,"shader error pixels in "+filename);
             if(renderStage==9)CheckForestSunlight(tex);
             UnityEngine.Object.DestroyImmediate(tex);UnityEngine.Object.DestroyImmediate(rt);
-            renderFrame=0;renderStage++;
+            renderFrame=0;
+            if (renderStage == 1 || fastForest) asm.GetType("LodCamera").GetMethod("Reset").Invoke(null,null);
+            if (renderStage == 6)
+            {
+                int batches = (int)managerType.GetProperty("SubmittedForestBatches").GetValue(manager);
+                if (!fastForest)
+                {
+                    settledForestBatches = batches;
+                    fastForest = true;
+                    return;
+                }
+                Check(batches < settledForestBatches,"Fast movement did not suppress detailed forest draws");
+                fastForest = false;
+            }
+            renderStage++;
             if(renderStage<11)return;
             EditorApplication.update-=RenderTick;
             var buffers=Chunks.Values.Cast<object>().SelectMany(c=>((IList)Field(c,"forests")).Cast<object>()).Select(p=>(GraphicsBuffer)Field(Field(p,"group"),"points")).Distinct().ToArray();

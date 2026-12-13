@@ -14,7 +14,7 @@ public static partial class PropsQA
     {
         var renderer = Field(manager,"forestRenderer");
         foreach (var chunk in Chunks.Values) foreach (var patch in (IList)Field(chunk,"forests"))
-            Check((bool)renderer.GetType().GetMethod("Generate").Invoke(renderer,new object[]{patch,forestTerrain,Vector3.zero}),"GPU generation unavailable");
+            Check((bool)renderer.GetType().GetMethod("Generate", new[]{patch.GetType(),typeof(Terrain),typeof(Vector3)}).Invoke(renderer,new object[]{patch,forestTerrain,Vector3.zero}),"GPU generation unavailable");
     }
     // Points of one patch: its range in the buffer shared by one scatter within one terrain cell.
     static GpuPoint[] PatchPoints(object patch)
@@ -80,6 +80,9 @@ public static partial class PropsQA
             Check(patches.Length>1 && patches.Select(p=>Field(p,"group")).Distinct().Count()==1,"patches of one cell and scatter were not drawn together");
             managerType.GetMethod("HideSource").Invoke(manager,new object[]{true,1});
             Check(Chunks.Values.Cast<object>().All(c=>((IList)Field(c,"forests")).Cast<object>().All(p=>(bool)Field(p,"hidden"))),"scatter deletion did not hide GPU forest");
+            // GPUバッファの消去は描画直前にまとめて反映する。
+            var group = Field(patches[0], "group");
+            group.GetType().GetMethod("FlushClears").Invoke(group,null);
             Check(patches.All(p=>PatchPoints(p).All(q=>q.rotationVisible.y<.5f)),"hidden GPU forest left visible points");
         }
         CheckScatterOptions();
@@ -177,7 +180,7 @@ public static partial class PropsQA
         var converter = AppDomain.CurrentDomain.GetAssemblies().First(a=>a.GetName().Name=="Newtonsoft.Json").GetType("Newtonsoft.Json.JsonConvert");
         object Parse(string json) => converter.GetMethod("DeserializeObject",new[]{typeof(string),typeof(Type)}).Invoke(null,new object[]{json,responseType});
         var response = Parse(Snapshot(50000,true).TrimEnd('}') + ",\"coastline\":{\"type\":\"Polygon\",\"coordinates\":[[[0,0],[400,0],[400,500],[0,500],[0,0]],[[50,50],[100,50],[100,100],[50,100],[50,50]]]}}");
-        var raster = type.GetMethod("Build").Invoke(null,new object[]{response,System.Threading.CancellationToken.None});
+        var raster = type.GetMethod("Build").Invoke(null,new object[]{response,null,System.Threading.CancellationToken.None});
         var bounds = (Rect)Field(raster,"bounds");
         int width=(int)Field(raster,"width"), height=(int)Field(raster,"height");
         var pixels=(Color32[])Field(raster,"pixels");
@@ -190,7 +193,7 @@ public static partial class PropsQA
         Check(width<=2048 && height<=2048,"forest mask exceeded texture budget");
         var scatter = ((IList)Field(response, "scatters"))[0];
         Set(scatter, "allow_water", true); Set(scatter, "edge_fade_width", 100f);
-        var softened = type.GetMethod("Build").Invoke(null, new object[] { response, System.Threading.CancellationToken.None });
+        var softened = type.GetMethod("Build").Invoke(null, new object[] { response, null, System.Threading.CancellationToken.None });
         var softenedPixels = (Color32[])Field(softened, "pixels");
         byte SoftAt(float x, float z) => softenedPixels[Mathf.FloorToInt((z-bounds.yMin)/bounds.height*height)*width+Mathf.FloorToInt((x-bounds.xMin)/bounds.width*width)].r;
         Check(SoftAt(75,75) > 0 && SoftAt(450,150) > 0, "overview water permission ignored");
@@ -199,7 +202,7 @@ public static partial class PropsQA
         using(var cancel=new System.Threading.CancellationTokenSource())
         {
             cancel.Cancel(); bool canceled=false;
-            try { type.GetMethod("Build").Invoke(null,new object[]{response,cancel.Token}); }
+            try { type.GetMethod("Build").Invoke(null,new object[]{response,null,cancel.Token}); }
             catch(System.Reflection.TargetInvocationException e) { canceled=e.InnerException is OperationCanceledException; }
             Check(canceled,"overview ignored session cancellation");
         }
@@ -336,7 +339,7 @@ public static partial class PropsQA
         var overview=Activator.CreateInstance(type);
         var converter=AppDomain.CurrentDomain.GetAssemblies().First(a=>a.GetName().Name=="Newtonsoft.Json").GetType("Newtonsoft.Json.JsonConvert");
         var response=converter.GetMethod("DeserializeObject",new[]{typeof(string),typeof(Type)}).Invoke(null,new object[]{Snapshot(10000,true).Replace("\"prop_type\":1","\"prop_type\":2"),asm.GetType("ForestOverviewResponse")});
-        var raster=type.GetMethod("Build").Invoke(null,new object[]{response,System.Threading.CancellationToken.None});
+        var raster=type.GetMethod("Build").Invoke(null,new object[]{response,null,System.Threading.CancellationToken.None});
         type.GetMethod("Publish").Invoke(overview,new[]{raster});
         var model=managerType.GetMethod("Model",flags).Invoke(manager,new object[]{2});
         type.GetMethod("SetLeafColor").Invoke(overview,new[]{(object)2,model});

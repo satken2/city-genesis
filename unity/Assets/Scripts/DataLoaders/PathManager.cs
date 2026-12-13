@@ -925,6 +925,7 @@ public partial class PathManager : BaseApiDataManager
     private readonly List<(float distance, int id)> closeRanking = new List<(float distance, int id)>();
     private readonly HashSet<int> closeRankingVisited = new HashSet<int>();
     private int closeRankingFrame = -1;
+    private float closeRankingReach;
 
     /// <summary>Camera position at the previous render LOD evaluation. Reevaluate only after moving a specified distance.</summary>
     private Vector3 lastPathDrawLodCameraPos = new Vector3(float.NaN, 0f, 0f);
@@ -944,7 +945,7 @@ public partial class PathManager : BaseApiDataManager
 
     /// <summary>
     /// Determine the path's desired render LOD and detailed section.
-    /// Choose Close/Normal/Far by nearest distance to anchor points (start, waypoints, end),
+    /// 近景はアンカー点列までの最近接距離、接写はその位置での道幅の投影サイズで選ぶ。
     /// independent of data tier; use the existing object's render LOD for hysteresis.
     /// Promote Far to detail only after terrain tiles for crossed resident cells arrive (overview-based generation
     /// would need rebuilding when tiles arrive). Roads already detailed retain their geometry while waiting for terrain updates.
@@ -969,15 +970,15 @@ public partial class PathManager : BaseApiDataManager
         List<Vector3> anchors = GetAnchorPolyline(path, out float length);
         if (anchors.Count < 2) return DrawLod.Normal;
 
-        DrawLod current = DrawLod.Normal;
-        bool hasExisting = pathObjectsCache.TryGetValue(path.path_id, out GameObject existing) && existing != null;
+        DrawLod current = DrawLod.Far;
+        bool hasExisting = pathObjectsCache.TryGetValue(path.path_id, out GameObject existing) && existing != null && existing.activeSelf;
         if (hasExisting)
         {
             current = DrawLodInfo.GetDrawLod(existing, DrawLod.Normal);
         }
         distance = DrawLodEvaluator.MinDistanceToPolyline(anchors, camPos);
-        bool allowClose = !limitClose || IsAmongNearestClosePaths(path.path_id, distance, camPos);
-        DrawLod lod = DrawLodEvaluator.EvaluatePathByDistance(distance, current, allowClose);
+        DrawLod lod = DrawLodEvaluator.EvaluatePath(path.width, distance, current, true);
+        if (!limitClose && lod != DrawLod.Close) return lod;
         TerrainManager terrain = Utils.CachedTerrainManager;
         if (lod != DrawLod.Far && (!hasExisting || current == DrawLod.Far)
             && terrain != null && !terrain.IsDetailTerrainReady(GetPathCoveredCellsCached(path))) return DrawLod.Far;
@@ -986,30 +987,27 @@ public partial class PathManager : BaseApiDataManager
         // For roads with SplinePartLod fixed-section bodies, keep the parent at Normal and let sections switch Close/Normal
         // (rebuilding parents regenerates all sections, equipment, and pillars). Sectioning depends on intersection-clipped render length, construction state, and tunnel splits,
         // so inspect actual objects if generated. Far has no sections, so estimate as for first generation.
-        if (existing != null && current != DrawLod.Far) return HasBodySegments(existing) ? DrawLod.Normal : DrawLod.Close;
-        return IsSegmentedLongRoad(path, anchors, length) ? DrawLod.Normal : DrawLod.Close;
+        if (hasExisting && current != DrawLod.Far ? HasBodySegments(existing) : IsSegmentedLongRoad(path, anchors, length))
+            return DrawLod.Normal;
+        return !limitClose || IsAmongNearestClosePaths(path.path_id, distance, camPos)
+            ? DrawLod.Close : DrawLodEvaluator.EvaluatePath(path.width, distance, current, false);
     }
 
     private bool IsAmongNearestClosePaths(int pathId, float distance, Vector3 camPos)
     {
-        // Beyond this distance Close is impossible, so most evaluations skip building the ranking.
-        if (distance > DrawLodConfig.PATH_CLOSE_EXIT_DISTANCE) return false;
-        RefreshCloseRanking(camPos);
+        RefreshCloseRanking(camPos, distance);
         return DrawLodEvaluator.IsAmongNearest(closeRanking, pathId, distance, DrawLodConfig.MAX_CLOSE_PATHS);
     }
 
-    /// <summary>
-    /// Rebuild closeRanking from registered paths crossing cells within the close-up distance, once per frame.
-    /// Roads whose fixed sections switch Close themselves never evaluate to Close, so they take no slot.
-    /// </summary>
-    private void RefreshCloseRanking(Vector3 camPos)
+    // 道幅で接写距離が変わる。候補自身より近いパスだけを調べ、区間ごとに切り替える長い道路は数えない。
+    private void RefreshCloseRanking(Vector3 camPos, float distanceToCandidate)
     {
         using var scope = closeRankingMarker.Auto();
-        if (closeRankingFrame == Time.frameCount) return;
+        if (closeRankingFrame == Time.frameCount && distanceToCandidate <= closeRankingReach) return;
         closeRankingFrame = Time.frameCount;
         closeRanking.Clear();
         closeRankingVisited.Clear();
-        float reach = DrawLodConfig.PATH_CLOSE_EXIT_DISTANCE;
+        float reach = closeRankingReach = distanceToCandidate + TerrainManager.CellSize * .25f;
         Vector2Int min = TerrainManager.WorldToCell(new Vector3(camPos.x - reach, 0f, camPos.z - reach));
         Vector2Int max = TerrainManager.WorldToCell(new Vector3(camPos.x + reach, 0f, camPos.z + reach));
         for (int x = min.x; x <= max.x; x++)
@@ -1020,8 +1018,7 @@ public partial class PathManager : BaseApiDataManager
                 foreach (int id in ids)
                 {
                     if (!closeRankingVisited.Add(id) || !pathDataCache.TryGetValue(id, out PathSummary path)) continue;
-                    if (DrawLodEvaluator.MinDistanceToPolyline(GetAnchorPolyline(path, out _), camPos) > reach) continue;
-                    if (EvaluatePathDrawLod(path, camPos, false, out float distance) == DrawLod.Close)
+                    if (EvaluatePathDrawLod(path, camPos, false, out float distance) == DrawLod.Close && distance <= reach)
                         closeRanking.Add((distance, id));
                 }
             }
@@ -1131,12 +1128,15 @@ public partial class PathManager : BaseApiDataManager
     /// If the camera moves again after rebuilding for a fixed frame interval, discard the rest of the list and rescan,
     /// so roads near the current camera always come before the remainder of a list made at an old position.
     /// During an LOD batch, leave only roads the batch plans to build to the batch, as TerrainFollowRebuildWorker does.
-    /// Rotation/FOV do not change distance-based LOD. Keep old objects visible until regeneration finishes.
+    /// 画角も接写の判定に影響する。生成が終わるまでは表示中の形状を保つ。
     /// </summary>
     private LodViewState drawViewState;
 
     // Scans are split into shared-budget slices, so iterate a copy of keys instead of enumerating the dictionary directly.
     private readonly List<int> drawLodScanIds = new List<int>();
+    // 地上ビューで遠景を描かないトンネルも、移動後に坑口の再表示が必要になる。
+    // 表示オブジェクトがまだ無い場合も、常駐範囲内なら通常の再評価に含める。
+    private readonly HashSet<int> hiddenFarPathIds = new HashSet<int>();
     private readonly List<(float distance, int id)> drawLodChangeIds = new List<(float distance, int id)>();
     private readonly System.Diagnostics.Stopwatch drawLodScanWatch = new System.Diagnostics.Stopwatch();
 
@@ -1155,17 +1155,18 @@ public partial class PathManager : BaseApiDataManager
                 rescanAfterBatch = false;
                 drawViewState = default;
             }
-            if (pathObjectsCache.Count == 0) continue;
+            if (pathObjectsCache.Count == 0 && hiddenFarPathIds.Count == 0) continue;
 
             Camera cam = Camera.main;
             if (cam == null) continue;
-            if (!drawViewState.UpdatePosition(cam, DrawLodConfig.REEVALUATE_CAMERA_MOVE_DISTANCE)) continue;
+            if (LodCamera.Fast || !drawViewState.UpdateProjection(cam, DrawLodConfig.REEVALUATE_CAMERA_MOVE_DISTANCE)) continue;
             Vector3 camPos = cam.transform.position;
             Vector3 scanPos = camPos;
-            RenderWorkScheduler.CountEvent("path.lodScanned", pathObjectsCache.Count);
-
             drawLodScanIds.Clear();
             drawLodScanIds.AddRange(pathObjectsCache.Keys);
+            foreach (int id in hiddenFarPathIds)
+                if (!pathObjectsCache.ContainsKey(id)) drawLodScanIds.Add(id);
+            RenderWorkScheduler.CountEvent("path.lodScanned", drawLodScanIds.Count);
             drawLodChangeIds.Clear();
             bool aborted = false;
             drawLodScanWatch.Restart();
@@ -1177,7 +1178,7 @@ public partial class PathManager : BaseApiDataManager
                     drawLodScanWatch.Restart();
                     cam = Camera.main;
                     // Clear the reference position to guarantee a rescan next cycle.
-                    if (cam == null)
+                    if (cam == null || LodCamera.Fast)
                     {
                         aborted = true;
                         drawViewState = default;
@@ -1186,10 +1187,13 @@ public partial class PathManager : BaseApiDataManager
                     camPos = cam.transform.position;
                 }
                 int id = drawLodScanIds[i];
-                if (!pathObjectsCache.TryGetValue(id, out GameObject obj) || obj == null || !obj.activeSelf) continue;
+                pathObjectsCache.TryGetValue(id, out GameObject obj);
+                bool hiddenFar = obj == null || !obj.activeSelf;
+                if (hiddenFar && (!hiddenFarPathIds.Contains(id) || !pathCellsById.TryGetValue(id, out var cells)
+                    || !AnyCellIn(cells, cellsToKeepVisible))) continue;
                 if (!pathDataCache.TryGetValue(id, out PathSummary path)) continue;
                 DrawLod desired = DeterminePathDrawLod(path, LodTier.Near, camPos, out double from, out double to, out float distance);
-                if (DrawLodMatches(obj, desired, from, to, DrawPathWithFarShape(path, desired))) continue;
+                if (hiddenFar ? desired == DrawLod.Far : DrawLodMatches(obj, desired, from, to, DrawPathWithFarShape(path, desired))) continue;
                 drawLodChangeIds.Add((distance, id));
             }
             drawLodScanIds.Clear();
@@ -1204,7 +1208,7 @@ public partial class PathManager : BaseApiDataManager
             for (int i = 0; i < drawLodChangeIds.Count; i++)
             {
                 cam = Camera.main;
-                if (cam == null) break;
+                if (cam == null || LodCamera.Fast) break;
                 // drawViewState still holds scanPos, so the next cycle rescans immediately.
                 if (Time.frameCount >= nextScanFrame && (cam.transform.position - scanPos).sqrMagnitude >= moveSqr) break;
                 int id = drawLodChangeIds[i].id;
@@ -1472,6 +1476,7 @@ public partial class PathManager : BaseApiDataManager
             if (obj != null) Destroy(obj);
         }
         pathObjectsCache.Clear();
+        hiddenFarPathIds.Clear();
         unregisteredPathObjectIds.Clear();
 
         // Remove waypoints (managed as path children, so no independent management is needed; defensively search tags for remnants)
@@ -2608,6 +2613,7 @@ public partial class PathManager : BaseApiDataManager
                 existingUnderground.SetActive(false);
             }
             RegisterPathCells(path);
+            hiddenFarPathIds.Add(path.path_id);
             return;
         }
 
@@ -6236,6 +6242,7 @@ public partial class PathManager : BaseApiDataManager
     /// <summary>Register a path GameObject. Track in unregisteredPathObjectIds if crossed cells are unregistered.</summary>
     private void SetPathObject(int pathId, GameObject pathGO)
     {
+        hiddenFarPathIds.Remove(pathId);
         pathObjectsCache[pathId] = pathGO;
         if (!pathCellsById.ContainsKey(pathId)) unregisteredPathObjectIds.Add(pathId);
         TrafficAccidentEffectManager.Instance?.RefreshPath(pathId);
@@ -6250,6 +6257,7 @@ public partial class PathManager : BaseApiDataManager
 
     private void UnregisterPathCells(int pathId)
     {
+        hiddenFarPathIds.Remove(pathId);
         pathCellsVersion.Remove(pathId);
         pathPlanBoundsById.Remove(pathId);
         if (pathObjectsCache.ContainsKey(pathId)) unregisteredPathObjectIds.Add(pathId);

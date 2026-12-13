@@ -15,11 +15,29 @@ public sealed class PropRenderModel : IDisposable
         public SignBoards.Kind sign; // Sign face whose image SignBoards replaces at close range, by the model's material name.
     }
     public readonly List<Part> normal = new List<Part>();
-    public readonly List<Part> close = new List<Part>();
+    private readonly List<Part> closeParts = new List<Part>();
+    private string pendingClosePath;
+    // 通常モデルは配置寸法と遠景の代替に必要。接写専用のメッシュと材質は初めて使うときにだけ解決する。
+    public List<Part> close
+    {
+        get
+        {
+            if (pendingClosePath != null)
+            {
+                var prefab = ModelManager.Instance.GetModel(pendingClosePath, true);
+                if (prefab != null) Extract(prefab, closeParts);
+                pendingClosePath = null;
+                dedicatedClose = closeParts.Count > 0;
+                if (!dedicatedClose) closeParts.AddRange(normal);
+            }
+            return closeParts;
+        }
+    }
     public readonly List<Part> far = new List<Part>();
     public readonly List<Part> distant = new List<Part>();
     /// <summary>Whether fixed-name loading found dedicated `{name}_close` / `{name}_far` models. If false, Close uses unsuffixed models and Far uses automatic aggregation.</summary>
-    public bool DedicatedClose { get; private set; }
+    private bool dedicatedClose;
+    public bool DedicatedClose { get { _ = close; return dedicatedClose; } }
     public bool DedicatedFar { get; private set; }
     public Bounds bounds;
     public float Radius => bounds.extents.magnitude;
@@ -91,10 +109,7 @@ public sealed class PropRenderModel : IDisposable
         Extract(prefab, normal);
         if (normal.Count == 0) return;
         CalculateBounds();
-        var closePrefab = manager.GetModel($"{path}_close", true);
-        if (closePrefab != null) Extract(closePrefab, close);
-        DedicatedClose = close.Count > 0;
-        if (close.Count == 0) close.AddRange(normal);
+        pendingClosePath = $"{path}_close";
         var farPrefab = manager.GetModel($"{path}_far", true);
         if (farPrefab != null) Extract(farPrefab, far);
         DedicatedFar = far.Count > 0;
@@ -254,6 +269,7 @@ public sealed class PropRenderModel : IDisposable
             if (Application.isPlaying) UnityEngine.Object.Destroy(obj);
             else UnityEngine.Object.DestroyImmediate(obj);
         }
+        pendingClosePath = null;
         owned.Clear();
     }
 }

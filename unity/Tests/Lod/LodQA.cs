@@ -297,7 +297,7 @@ public static class LodQA
             var part = rootObject.AddComponent(Type("SplinePartLod"));
             var factory = typeof(LodQA).GetMethod("SegmentFactory", BindingFlags.Static | BindingFlags.NonPublic)
                 .MakeGenericMethod(Type("DrawLod")).Invoke(null, new object[] { rootObject, (Action)(() => {}) });
-            Call(part,"Configure",spline,8f,0f,0f,false,null,null,false,0d,1d,factory);
+            Call(part,"Configure",spline,8f,0f,0f,false,0,0,8f,false,0d,1d,factory);
             return rootObject;
         }
         var old = new GameObject("VisibleRoad");
@@ -343,7 +343,7 @@ public static class LodQA
         int builds = 0;
         var factory = typeof(LodQA).GetMethod("SegmentFactory", BindingFlags.Static | BindingFlags.NonPublic)
             .MakeGenericMethod(Type("DrawLod")).Invoke(null, new object[] { parent, (Action)(() => builds++) });
-        Call(component, "Configure", spline, 8f, 0f, 0f, false, null, null, false, 0d, 1d, factory);
+        Call(component, "Configure", spline, 8f, 0f, 0f, false, 0, 0, 8f, false, 0d, 1d, factory);
         var segments = (IList)Field(component, "segments");
         Check(segments.Count == 4, "512m road must have four fixed intervals");
         for (int i = 0; i < 24; i++) yield return null;
@@ -431,7 +431,7 @@ public static class LodQA
                 builds++;
                 camera.transform.position = new Vector3(0,5000,0);
             }) });
-        Call(component,"Configure",spline,8f,0f,0f,false,null,null,false,0d,1d,factory);
+        Call(component,"Configure",spline,8f,0f,0f,false,0,0,8f,false,0d,1d,factory);
         for (int i=0;i<30;i++) yield return null;
         Check(builds == 1,"Camera moved away during generation but obsolete detailed road intervals were still built");
         foreach (var segment in (IList)Field(component,"segments"))
@@ -458,8 +458,47 @@ public static class LodQA
         camera.transform.position += Vector3.right;
         Check((bool)Call(distanceState,"UpdatePosition",camera,4f),"Accumulated movement was ignored by distance LOD");
         camera.transform.rotation = Quaternion.Euler(45,0,0);
-        object normal = Static("DrawLodEvaluator","EvaluateBySize",10f,500f,50f,Lod(1),true,true);
-        Check((int)normal == 2, "Orthographic distance incorrectly alters projected size");
+        int Level(float radius, float distance, int current = 1, bool ortho = false) =>
+            (int)Static("DrawLodEvaluator","EvaluateBySize",radius,distance,ortho ? 50f : .5f,Lod(current),true,ortho);
+        Check(Level(16, 120) == 3 && Level(10, 120) == 2, "Close should depend on projected size beyond 80m");
+        Check(Level(100, 700) == 3 && Level(60, 700) == 1, "Distant projection promoted to the wrong level");
+        Check(Level(10, 500, 1, true) == 1 && Level(13, 900, 1, true) == 3, "Orthographic level mixed projection and distance");
+        Check(Level(.1f, 450) == 2 && Level(25, 451) == 1 && Level(.1f, 550, 2) == 2 && Level(.1f, 551, 2) == 1,
+            "Normal LOD distance or hysteresis depends on object size");
+        Check(Level(13, 120, 3) == 3 && Level(10, 120, 3) == 2, "Close hysteresis changed");
+        camera.transform.SetPositionAndRotation(new Vector3(0,100,0), Quaternion.identity);
+        camera.fieldOfView = 60;
+        void Sample(double time) => Static("LodCamera","Sample",camera,time,.1f,false);
+        int Road() => (int)Static("DrawLodEvaluator","EvaluatePath",40f,120f,Lod(1),true);
+        try
+        {
+            Sample(0);
+            Check(Road() == 3 && (int)Static("DrawLodEvaluator","EvaluatePath",8f,120f,Lod(1),true) == 2,"Path close did not use width");
+            Check((bool)Static("LodCamera","InView",new Vector3(0,100,100),5f)
+                && !(bool)Static("LodCamera","InView",new Vector3(0,100,-100),5f), "Front/back view rejection");
+            camera.transform.position += Vector3.right * 25;
+            Sample(.1);
+            Check(Level(16,120) == 1 && Road() == 1, "Fast camera created detail");
+            camera.transform.position += Vector3.right * .1f;
+            Sample(.3);
+            Check(Level(16,120) == 2 && Road() == 2, "Slow camera should allow only Normal");
+            Call(state, "UpdateDetail", camera);
+            Call(distanceState, "UpdateProjection", camera, 4f);
+            Sample(.6);
+            Check(Road() == 2 && !(bool)Call(state, "UpdateDetail", camera), "Premature promotion on brief pause");
+            Sample(.71);
+            Check(Road() == 3 && (bool)Call(state, "UpdateDetail", camera)
+                && (bool)Call(distanceState, "UpdateProjection", camera, 4f), "Stationary view did not resume detail generation");
+            camera.transform.rotation = Quaternion.Euler(0, 180, 0);
+            Sample(.81);
+            Check(Road() == 1 && (bool)Static("LodCamera","InView",new Vector3(25,100,-100),5f), "Turn failed to refresh view and speed");
+            camera.fieldOfView = 30;
+            Sample(1.1);
+            Check(Road() == 1, "Zoom did not suppress detail");
+        }
+        finally { Static("LodCamera","Reset"); }
+        camera.transform.position = new Vector3(0,600,-600); camera.transform.rotation = Quaternion.Euler(45,0,0);
+        camera.fieldOfView = 45;
         object sets = Static("LodConfig","CalculateCellSets",Vector2Int.zero,Vector3.zero,camera.transform.position,camera.transform.forward,null,500f,100000,100000);
         var cells = (List<Vector2Int>)Field(sets,"farCells");
         Check(cells.Count > 0 && cells.Count <= 81,"Residency budget exceeded");
@@ -487,7 +526,7 @@ public static class LodQA
     {
         foreach (var existing in Object.FindObjectsByType<Camera>(FindObjectsSortMode.None)) Object.DestroyImmediate(existing.gameObject);
         var camera = new GameObject("BuildingReturnCamera").AddComponent<Camera>(); camera.tag = "MainCamera";
-        camera.transform.position = new Vector3(250, 80, -600);
+        camera.transform.position = new Vector3(250, 80, -200);
         var go = new GameObject("BuildingReturnQA"); go.SetActive(false);
         var manager = go.AddComponent(Type("BuildingManager"));
         var terrain = go.AddComponent(Type("TerrainManager"));
@@ -523,7 +562,6 @@ public static class LodQA
                 int id = 81000 + i;
                 var data = Summary(id); summaries.Add(data);
                 Call(manager, "RegisterBuildingDataToCache", data);
-                ((IDictionary)Field(manager, "buildingBoundsRadius"))[id] = 50f;
                 var detail = new GameObject("CachedDetail" + id); details.Add(detail);
                 var cp = (List<object>)Field(data, "center_point");
                 detail.transform.position = new Vector3((float)cp[0], .01f, (float)cp[1]);
@@ -544,6 +582,19 @@ public static class LodQA
                 Check(!mesh.isReadable && (long)Static("RenderObjectCache", "EstimateMeshBytes", mesh) * 2 == before,
                     "Finished display mesh retained its CPU copy or became unaccountable");
             }
+            try
+            {
+                camera.transform.rotation = Quaternion.Euler(0,180,0);
+                Static("LodCamera","Sample",camera,0d,.1f,false);
+                int Desired() => (int)Call(manager,"DetermineDesiredDrawLod",summaries[0],camera.transform.position,.58f,false);
+                Check(Desired() == 1, "Building behind camera requested a new detail mesh");
+                camera.transform.rotation = Quaternion.identity;
+                Static("LodCamera","Sample",camera,.1d,.1f,false);
+                Check(Desired() == 1, "Fast turn generated building details");
+                Static("LodCamera","Sample",camera,.6d,.1f,false);
+                Check(Desired() == 2, "Turn in place failed to restore building details");
+            }
+            finally { Static("LodCamera","Reset"); }
             string originalKey = (string)Call(manager, "BuildingRenderKey", summaries[0], Lod(2));
             for (int round = 0; round < 3; round++)
             {
@@ -665,7 +716,6 @@ public static class LodQA
         var latest = Activator.CreateInstance(Type("GeneratedModels.BuildingSummary"));
         Set(latest,"agent_id",71001); Set(latest,"center_point",new List<object> {100f,100f}); Set(latest,"version",2);
         ((IDictionary)Field(manager,"buildingDataCache"))[71001] = latest;
-        ((IDictionary)Field(manager,"buildingBoundsRadius"))[71001] = 3f;
         var far = new GameObject("DeferredFarBuilding"); far.transform.position = new Vector3(100,0,100);
         Set(Static("DrawLodInfo","Ensure",far),"drawLod",Lod(1));
         Set(far.AddComponent(Type("RenderCacheIdentity")),"key",Call(manager,"BuildingRenderKey",latest,Lod(1)));
@@ -730,11 +780,12 @@ public static class LodQA
             {
                 Set(manager,"isLodPathBatchActive",true);
                 var cells = new List<Vector2Int> { Vector2Int.zero }; var set = new HashSet<Vector2Int>(cells);
-                var load = (IEnumerator)Call(manager,"LoadMergedPaths",cells,set,set,null,null,null,null);
+                object response = null;
+                yield return Call(manager, "FetchMergedPaths", cells, (Action<object>)(value => response = value));
+                Check(response != null, "Road request failed");
+                var load = (IEnumerator)Call(manager,"LoadMergedPaths",response,cells,set,set);
                 try
                 {
-                    Check(load.MoveNext(),"Road did not request its API page");
-                    yield return load.Current;
                     Check(load.MoveNext(),"Pending road was skipped on retry");
                     Check(((IDictionary)Field(manager,"pathDataCache")).Contains(73001),"Road response was not received");
                     Check(!((IDictionary)Field(manager,"pathVersionCache")).Contains(73001),"Road version committed before mesh generation");
@@ -798,6 +849,21 @@ public static class LodQA
         Call(manager,"ClearTerrainFollowQueue");
         Call(manager,"ClearAllCells");
         Static("Utils","RegisterTerrainManager",(object)null);
+        var tunnel = Path(74003,20f);
+        Set(tunnel,"start_point",new List<object>{20f,-5f,10f});
+        var portal = new GameObject("TunnelPortal");
+        Set(Static("DrawLodInfo","Ensure",portal),"drawLod",Lod(2));
+        Set(portal.AddComponent(Type("RenderCacheIdentity")),"key",Call(manager,"PathRenderKey",tunnel,Lod(2),false));
+        Call(manager,"SetPathObject",74003,portal);
+        ((HashSet<Vector2Int>)Field(manager,"cellsToKeepVisible")).Add(Vector2Int.zero);
+        Call(manager,"CreateOrUpdateFarPath",tunnel);
+        Check(!portal.activeSelf,"Tunnel should be hidden at Far");
+        camera.transform.position = new Vector3(20,100,10);
+        var scan = (IEnumerator)Call(manager,"PathDrawLodReevaluationWorker");
+        for (int i=0; i<4 && !portal.activeSelf; i++) scan.MoveNext();
+        (scan as IDisposable)?.Dispose();
+        Check(portal.activeSelf && ReferenceEquals(objects[74003],portal), "Near tunnel did not recover its hidden portal after motion");
+        Call(manager,"ClearAllCells");
         Object.Destroy(go); Object.Destroy(camera.gameObject);
         yield return null;
         results.Add("Terrain follow: hidden roads stay current on re-entry; tile arrival queues affected far roads and their intersections only");

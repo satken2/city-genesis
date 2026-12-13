@@ -775,14 +775,20 @@ public class PropManager : BaseApiDataManager
         }
     }
 
-    private bool DetailWanted(Chunk chunk, Vector3 worldCamera) =>
-        ChunkDistance(chunk, worldCamera) <= PropRenderPolicy.DetailResidentDistance
-        && chunk.spec.scatters.Exists(s => PropRenderPolicy.NearOnly(s.data.prop_type));
-
-    private IEnumerator RefreshDetail(Chunk chunk, Camera cam)
+    private bool DetailWanted(Chunk chunk, Vector3 worldCamera)
     {
-        bool wanted = DetailWanted(chunk, cam.transform.position);
-        if (wanted == chunk.detailResident) yield break;
+        // 草は小区画の水平範囲に近いときだけ地表を調べる。表示距離との差で起伏と移動の余裕を取る。
+        if (LodCamera.Fast || ChunkDistance(chunk, worldCamera) > PropRenderPolicy.DetailResidentDistance
+            || !chunk.spec.scatters.Exists(s => PropRenderPolicy.NearOnly(s.data.prop_type))) return false;
+        Vector3 local = worldCamera - Offset;
+        Rect area = chunk.spec.rect;
+        Vector3 nearest = new Vector3(Mathf.Clamp(local.x, area.xMin, area.xMax), 0f, Mathf.Clamp(local.z, area.yMin, area.yMax));
+        nearest.y = Height(nearest);
+        return (local - nearest).sqrMagnitude <= PropRenderPolicy.DetailResidentDistance * PropRenderPolicy.DetailResidentDistance;
+    }
+
+    private IEnumerator RefreshDetail(Chunk chunk, bool wanted)
+    {
         int serial = generation, revision = chunk.revision;
         var timer = System.Diagnostics.Stopwatch.StartNew();
         var sampled = new StableSample<Candidate>(PropRenderPolicy.DetailQuota(ChunkSize));
@@ -795,7 +801,7 @@ public class PropManager : BaseApiDataManager
                 if ((++visited & 127) == 0 && timer.ElapsedMilliseconds > PerformanceConfig.SliceBudgetMs)
                 {
                     yield return RenderWorkScheduler.Continue; timer.Restart();
-                    if (serial != generation || revision != chunk.revision) yield break;
+                    if (LodCamera.Fast || serial != generation || revision != chunk.revision) yield break;
                 }
             }
         }
@@ -810,7 +816,7 @@ public class PropManager : BaseApiDataManager
             if ((i & 127) == 0 && timer.ElapsedMilliseconds > PerformanceConfig.SliceBudgetMs)
             {
                 yield return RenderWorkScheduler.Continue; timer.Restart();
-                if (serial != generation || revision != chunk.revision) yield break;
+                if (LodCamera.Fast || serial != generation || revision != chunk.revision) yield break;
             }
         }
         if (!chunks.TryGetValue(chunk.spec.key, out live) || live != chunk) yield break;
@@ -831,7 +837,7 @@ public class PropManager : BaseApiDataManager
             Vector3 passCamera = cam.transform.position, passOffset = Offset;
             float passProjection = DrawLodEvaluator.GetTanHalfFov(cam);
             bool passOrtho = cam.orthographic;
-            int passDistanceVersion = GraphicsConfig.DistanceVersion;
+            int passDistanceVersion = LodCamera.Version;
             // With the same viewpoint and distance settings as the last completed pass and no unprocessed patches, another pass changes nothing.
             bool idle = passCamera == lastPassCamera && passOffset == lastPassOffset && passProjection == lastPassProjection
                 && passOrtho == lastPassOrtho && passDistanceVersion == lastPassDistanceVersion && !HasPendingDrawWork;
@@ -845,7 +851,8 @@ public class PropManager : BaseApiDataManager
                 {
                     var key = drawKeys[k];
                     if (!chunks.TryGetValue(key, out var chunk)) continue;
-                    if (DetailWanted(chunk, cam.transform.position) != chunk.detailResident) yield return RefreshDetail(chunk, cam);
+                    bool wanted = DetailWanted(chunk, cam.transform.position);
+                    if (wanted != chunk.detailResident) yield return RefreshDetail(chunk, wanted);
                     if (!chunks.TryGetValue(key, out var live) || live != chunk) continue;
                     for (int f = 0; f < chunk.forests.Count; f++)
                     {
@@ -914,6 +921,7 @@ public class PropManager : BaseApiDataManager
                         { yield return RenderWorkScheduler.Continue; timer.Restart(); }
                         continue;
                     }
+                    if (LodCamera.Fast && !chunk.dirty && !chunk.heightDirty && chunk.offset == Offset) continue;
                     var pos = cam.transform.position;
                     float projection = DrawLodEvaluator.GetTanHalfFov(cam);
                     bool far = !nearCells.Contains(chunk.spec.cell);
@@ -925,7 +933,7 @@ public class PropManager : BaseApiDataManager
                     bool beyond = chunkDistance >= DrawLodConfig.PropHiddenEnterDistance;
                     if (chunk.hidden && beyond && !chunk.dirty && !chunk.heightDirty && chunk.offset == Offset) continue;
                     if (chunk.dirty || chunk.heightDirty || chunk.offset != Offset || chunk.far != far || projection != chunk.lastProjection || moved
-                        || chunk.lastDistanceVersion != GraphicsConfig.DistanceVersion)
+                        || chunk.lastDistanceVersion != LodCamera.Version)
                     {
                         if (chunk.heightDirty)
                         {
@@ -968,7 +976,7 @@ public class PropManager : BaseApiDataManager
         int revision = chunk.revision;
         Vector3 offset = Offset;
         Vector3 cameraPosition = cam.transform.position;
-        int distanceVersion = GraphicsConfig.DistanceVersion;
+        int distanceVersion = LodCamera.Version;
         var timer = System.Diagnostics.Stopwatch.StartNew();
         bool structural = chunk.dirty || chunk.offset != offset;
         bool changed = false;
@@ -980,7 +988,7 @@ public class PropManager : BaseApiDataManager
         for (int i = 0; i < points.Length; i++)
         {
             if ((i & 127) == 0 && timer.ElapsedMilliseconds > PerformanceConfig.SliceBudgetMs)
-            { yield return RenderWorkScheduler.Continue; timer.Restart(); if (serial != generation) yield break; }
+            { yield return RenderWorkScheduler.Continue; timer.Restart(); if (serial != generation || distanceVersion != LodCamera.Version) yield break; }
             var p = points[i]; if (!p.visible) continue;
             var lod = DrawLod.Hidden;
             bool distant = false;
@@ -990,12 +998,12 @@ public class PropManager : BaseApiDataManager
                 float distance = Vector3.Distance(p.position + offset + model.bounds.center * p.scale, cameraPosition);
                 if (!PropRenderPolicy.Hidden(p.type, distance, p.lod))
                 {
-                    float ratio = DrawLodEvaluator.ProjectedRatio(model.Radius * p.scale, cam.orthographic ? 1 : distance, projection);
-                    lod = PropRenderPolicy.NearOnly(p.type) ? DrawLod.Close
-                        : DrawLodEvaluator.LimitDetail(DrawLodEvaluator.EvaluateBySize(model.Radius * p.scale, distance, projection, p.lod, true, cam.orthographic));
+                    float radius = model.Radius * p.scale;
+                    lod = DrawLodEvaluator.LimitDetail(DrawLodEvaluator.EvaluateBySize(radius, distance, projection, p.lod, true, cam.orthographic));
                     // Retain instance counts within residency; replace props below 1% of screen height with square pyramids.
                     // Use 1.2% for returning to prevent boundary oscillation from flickering models.
-                    distant = lod == DrawLod.Far && model.distant.Count > 0 && ratio < (p.distant ? .012f : .01f);
+                    distant = lod == DrawLod.Far && model.distant.Count > 0
+                        && DrawLodEvaluator.ProjectedRatio(radius, cam.orthographic ? 1 : distance, projection) < (p.distant ? .012f : .01f);
                 }
             }
             if (lod == DrawLod.Hidden) hiddenCount++;
@@ -1018,7 +1026,7 @@ public class PropManager : BaseApiDataManager
         for (int i = 0; i < points.Length; i++)
         {
             if ((i & 127) == 0 && timer.ElapsedMilliseconds > PerformanceConfig.SliceBudgetMs)
-            { yield return RenderWorkScheduler.Continue; timer.Restart(); if (serial != generation) yield break; }
+            { yield return RenderWorkScheduler.Continue; timer.Restart(); if (serial != generation || distanceVersion != LodCamera.Version) yield break; }
             var p = points[i];
             if (!p.visible || p.lod == DrawLod.Hidden) continue;
             int sign = p.explicitInstance && p.lod == DrawLod.Close && Model(p.type).HasSignFace ? p.sourceId : 0;
@@ -1055,7 +1063,7 @@ public class PropManager : BaseApiDataManager
                         shadows = shadowEligible && PropRenderPolicy.WithinShadowDistance(bounds, cameraPosition),
                         sign = part.sign != SignBoards.Kind.None ? sign : null });
                     if (timer.ElapsedMilliseconds > PerformanceConfig.SliceBudgetMs)
-                    { yield return RenderWorkScheduler.Continue; timer.Restart(); if (serial != generation) yield break; }
+                    { yield return RenderWorkScheduler.Continue; timer.Restart(); if (serial != generation || distanceVersion != LodCamera.Version) yield break; }
                 }
         }
         if (serial == generation && revision == chunk.revision && offset == Offset && chunks.TryGetValue(chunk.spec.key, out live) && live == chunk)
