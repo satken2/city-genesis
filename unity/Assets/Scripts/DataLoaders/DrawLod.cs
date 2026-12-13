@@ -140,9 +140,7 @@ public static class DrawLodEvaluator
     }
 
     /// <summary>
-    /// Limit from GraphicsConfig.DetailModels for objects that are only drawn (props, scatter parts, ambient vehicles): Far when it is off.
-    /// Buildings and paths keep their render LOD instead, because selection and connections depend on the detailed object:
-    /// buildings then draw their far shape (BuildingManager), and paths stay as they are.
+    /// 詳細モデルを無効にしたとき、見た目に使うLODの上限を遠景にする。選択判定を持つ物体では描画形状の選択にだけ使う。
     /// </summary>
     public static DrawLod LimitDetail(DrawLod lod) => GraphicsConfig.DetailModels || lod <= DrawLod.Far ? lod : DrawLod.Far;
 
@@ -200,7 +198,7 @@ public class DrawLodInfo : MonoBehaviour
     /// <summary>Detailed path section (spline fraction). 0–1 for full length. Unused by buildings.</summary>
     public float detailFrom = 0f;
     public float detailTo = 1f;
-    /// <summary>Whether a detailed building was drawn with its far shape (GraphicsConfig.DetailModels off). Unused by paths.</summary>
+    /// <summary>選択用のオブジェクトを保ったまま、遠景相当の形状で描いたか。</summary>
     public bool farShape;
 
     public bool HasPartialDetailRange => detailFrom > 0.0001f || detailTo < 0.9999f;

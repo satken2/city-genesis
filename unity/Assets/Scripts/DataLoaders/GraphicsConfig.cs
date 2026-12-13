@@ -21,7 +21,7 @@ public static class GraphicsConfig
     public static float PropDistanceScale = 1f; // Multiplier on the camera distance beyond which props are not drawn. Takes effect through ApplyDistances.
     public static float FarDistanceScale = 1f;  // Multiplier on the distance at which objects switch to far models. Takes effect through ApplyDistances.
     public static bool CloseModels = true;        // Close-up drawing LOD. Takes effect through ApplyDistances.
-    public static bool DetailModels = true;       // Off draws every object with its far model and no close-up. Takes effect through ApplyDistances.
+    public static bool DetailModels = true;       // オフで接写を止め、差し替えに対応する物体を遠景相当の形状で描く。ApplyDistances で反映する。
     public static bool BuildingAnimations = true; // Motion of buildings (BuildingAnimation). Off leaves every animation at rest.
     public static bool Vehicles = true;           // Cars moving on roads and parked along streets.
     public static bool Pedestrians = true;        // Pedestrians, including people at stations and stops.

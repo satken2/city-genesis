@@ -281,6 +281,8 @@ Unityが停留所の下地パスへ相対式ホーム（各軌道の外側）を
 
 鉄塔pillar_capは通常と_closeを著作し、PowerLinePathがPathDrawContext.ResolvePrefab経由で選択する（Instantiate配置の例外）。大型は38m・3段二導体、小型は17m・3相。Farは鉄塔1基と1径間（120m）のたわんだ電線をまとめた`far`で、他のパスと同じく並べる。bodyは120m径間の制作見本で、実行時のたるみは支持点間に生成する。道路幅へ横縮小しない。共有ノードはPowerLineSupportが1基だけ表示する。著作・寸法・再生成は非公開制作ツールgenesis-galleryのpipeline/jobs/power_lines.mdとbuild_power_lines.py、実FBXのLOD・共有所有権の検証はunity/Tests/PowerLines/run.ps1。
 
+`pillar_cap_far` は `far` の鉄塔部分を同じ原点で書き出す。詳細モデルをオフにしたときの近くの送電線に使い、電線は支持点間に簡略な形状で生成する。
+
 ## フェリー桟橋702
 
 `model_type` が `pier` のバリアントは `PierPath` が描く。桟橋は水の上の端の水面の高さで水平に描かれ、船は中心線上に停まる。部品はどれも原点=中心線・水面で、敷設方向の右側だけの係船岸の上に実寸で著作する(幅の伸縮・横位置と高さの補正をしない。係船岸の天端の高さはモデルが持つ)。`body` は係船岸の一様な断面、`far` はその遠景で、係船岸の上の設備(`bollard`・`light`・`gate`・`office`・`parking`・`shelter`)は `PierPath` が1つずつ置く。規約と置き方の正は `PierPath.cs` のコメント、著作・寸法・再生成は非公開制作ツールgenesis-galleryの`pipeline/jobs/ferry.md`と`build_ferry_pier.py`、実FBXでの検証は `unity/Tests/Pier/run.ps1`。

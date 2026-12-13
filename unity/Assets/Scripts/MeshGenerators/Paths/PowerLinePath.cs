@@ -136,8 +136,11 @@ public sealed class PowerLinePath : IPathMeshGenerator
 
     public static void GenerateInto(GameObject root, PathSummary path, List<Vector3> points, DrawLod lod)
     {
+        // 支柱の配置と架線の接続を共有し、描画する形状だけを軽くする。
+        DrawLod visualLod = DrawLodEvaluator.LimitDetail(lod);
+        bool far = visualLod == DrawLod.Far;
         var supports = Plan(path,points);
-        var reference = PathDrawContext.ResolvePrefab($"{PathParts.Folder(path)}/pillar_cap",null,out _);
+        var reference = ResolveTower(PathParts.Folder(path), far);
         Material metal = null;
         if (reference != null)
             foreach (var renderer in reference.GetComponentsInChildren<MeshRenderer>())
@@ -154,8 +157,8 @@ public sealed class PowerLinePath : IPathMeshGenerator
             if (constructing && (float)(i+1)/supports.Count > ConstructionPathBuilder.PierProgress(progress)) continue;
             var holder = new GameObject("PowerSupport"); holder.transform.SetParent(root.transform,false);
             var visual = new GameObject("TowerVisual"); visual.transform.SetParent(holder.transform,false);
-            if (s.IsGantry) PowerLineRailGantry.Generate(visual,s,metal,lod);
-            else GenerateTower(visual,s,metal);
+            if (s.IsGantry) PowerLineRailGantry.Generate(visual, s, metal, visualLod);
+            else GenerateTower(visual, s, metal, far);
             if (s.node > 0) holder.AddComponent<PowerLineSupport>().Initialize(s.node,path.path_id,visual,lod);
             if (i == 0) continue;
             if (constructing && (float)i/(supports.Count-1) > ConstructionPathBuilder.DeckProgress(progress)) continue;
@@ -165,9 +168,9 @@ public sealed class PowerLinePath : IPathMeshGenerator
             int bundles = large ? 2 : 1;
             for (int circuit=0; circuit<circuits; circuit++) for (int bundle=0;bundle<bundles;bundle++)
             {
-                Cable(wires,SupportAttachment(previous,circuit,bundle),SupportAttachment(s,circuit,bundle),large ? .045f : .032f);
+                Cable(wires, SupportAttachment(previous,circuit,bundle), SupportAttachment(s,circuit,bundle), large ? .045f : .032f, far);
             }
-            Cable(wires,ShieldAttachment(previous),ShieldAttachment(s),.025f);
+            Cable(wires, ShieldAttachment(previous), ShieldAttachment(s), .025f, far);
         }
         wires.Finish();
     }
@@ -183,9 +186,17 @@ public sealed class PowerLinePath : IPathMeshGenerator
         ? PowerLineRailGantry.ShieldAttachment(support)
         : support.position + Vector3.up * (support.variant == Constants.PATH_VARIANT_GRID ? 38 : 17);
 
-    static void GenerateTower(GameObject visual, Support s, Material metal)
+    static GameObject ResolveTower(string folder, bool far)
     {
-        var prefab = PathDrawContext.ResolvePrefab($"{s.folder}/pillar_cap",null,out _);
+        string key = $"{folder}/pillar_cap";
+        if (!far) return PathDrawContext.ResolvePrefab(key, null, out _);
+        var models = ModelManager.Instance;
+        return models != null ? models.GetModel(key + "_far", true) ?? models.GetModel(key) : null;
+    }
+
+    static void GenerateTower(GameObject visual, Support s, Material metal, bool far)
+    {
+        var prefab = ResolveTower(s.folder, far);
         if (prefab != null)
         {
             var tower = UnityEngine.Object.Instantiate(prefab,visual.transform);
@@ -209,16 +220,16 @@ public sealed class PowerLinePath : IPathMeshGenerator
     }
 
     public static float Sag(float length) => Mathf.Min(length * .045f, 6);
-    static void Cable(PathStructureMesh mesh, Vector3 a, Vector3 b, float radius)
+    static void Cable(PathStructureMesh mesh, Vector3 a, Vector3 b, float radius, bool far)
     {
         float length=Vector3.Distance(a,b);
-        int steps=Mathf.Clamp(Mathf.CeilToInt(length/5),4,80);
+        int steps = far ? Mathf.Clamp(Mathf.CeilToInt(length / 20f), 2, 20) : Mathf.Clamp(Mathf.CeilToInt(length / 5f), 4, 80);
         Vector3 previous=a;
         for (int i=1;i<=steps;i++)
         {
             float t=(float)i/steps;
             Vector3 p=Vector3.Lerp(a,b,t)-Vector3.up*(Sag(length)*4*t*(1-t));
-            mesh.Bar(previous,p,radius,sides:6);
+            mesh.Bar(previous, p, radius, sides: far ? 3 : 6);
             previous=p;
         }
     }

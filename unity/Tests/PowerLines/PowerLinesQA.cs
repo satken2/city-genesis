@@ -72,7 +72,7 @@ public static class PowerLinesQA
             if(variant==1101||variant==1102)Set(master,"model_type","power_line");
             masters[variant]=master;
         }
-        T("MasterDataStore").GetField("<IsInitialized>k__BackingField",BindingFlags.NonPublic|BindingFlags.Instance).SetValue(store,true);
+        T("MasterDataStore").GetField("backendInitialized",BindingFlags.NonPublic|BindingFlags.Instance).SetValue(store,true);
         return store;
     }
     static GameObject Generate(object path,string lod,List<Vector3> points=null)
@@ -133,6 +133,7 @@ public static class PowerLinesQA
                     Check(cable.Min(v=>v.y)<(variant==1101?20:10),"Sag below attachment height");
                     UnityEngine.Object.DestroyImmediate(line);
                 }
+                VerifyDetailedModelSetting(variant);
             }
             var a=Generate(PathData(1101,10),"Normal");
             var b=Generate(PathData(1101,20),"Close");
@@ -168,6 +169,55 @@ public static class PowerLinesQA
         catch(Exception e){File.WriteAllText("result.txt","FAIL\n"+e); Debug.LogException(e);EditorApplication.Exit(1);}
     }
 
+    static void VerifyDetailedModelSetting(int variant)
+    {
+        var setting = T("GraphicsConfig").GetField("DetailModels");
+        var manager = new GameObject("QA_DetailSetting").AddComponent(T("PathManager"));
+        var paths = (IDictionary)T("PathManager").GetField("pathObjectsCache", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(manager);
+        var updatePath = T("PathManager").GetMethod("CreateOrUpdatePath");
+        var path = PathData(variant);
+        var camera = new GameObject("QA_DetailCamera").AddComponent<Camera>();
+        var view = Activator.CreateInstance(T("LodViewState"));
+        var updateView = T("LodViewState").GetMethod("UpdatePosition");
+        var desiredShape = T("PathManager").GetMethod("DrawPathWithFarShape", BindingFlags.NonPublic | BindingFlags.Static);
+        var lodMatches = T("PathManager").GetMethod("DrawLodMatches", BindingFlags.NonPublic | BindingFlags.Static);
+        GameObject previous = null;
+        int fullWireVertices = 0;
+        try
+        {
+            foreach (bool detailed in new[] { true, false, true })
+            {
+                setting.SetValue(null, detailed);
+                Call("GraphicsConfig", "ApplyDistances");
+                Check((bool)updateView.Invoke(view, new object[] { camera, 4f }), "Graphics toggle is noticed without camera motion");
+                bool farShape = (bool)desiredShape.Invoke(null, new[] { path, Lod("Normal") });
+                Check(farShape == !detailed, "Near power path follows the graphics setting");
+                if (previous != null)
+                    Check(!(bool)lodMatches.Invoke(null, new object[] { previous, Lod("Normal"), 0d, 1d, farShape }), "Graphics toggle requests a redraw at the same LOD");
+                updatePath.Invoke(manager, new[] { path, false, false, Lod("Normal"), 0d, 1d });
+                var line = (GameObject)paths[1];
+                Check(line.GetComponent(T("PathInputHandler")) != null, "Near power path remains selectable");
+                var filters = line.GetComponentsInChildren<MeshFilter>();
+                string towerName = detailed ? "pillar_cap" : "pillar_cap_far";
+                var tower = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Models/Paths/p{variant}/{towerName}.fbx");
+                var towerMesh = tower.GetComponentInChildren<MeshFilter>().sharedMesh;
+                int towers = filters.Count(f => f.sharedMesh == towerMesh);
+                Check(towers == 3, $"Expected three {towerName} supports for {variant}, found {towers}");
+                int wireVertices = filters.Where(f => f.name == "PowerConductors").Sum(f => f.sharedMesh.vertexCount);
+                if (detailed) fullWireVertices = wireVertices;
+                else Check(wireVertices > 0 && wireVertices < fullWireVertices / 3, "Simplified wires use less geometry");
+                previous = line;
+            }
+        }
+        finally
+        {
+            setting.SetValue(null, true);
+            if (paths[1] is GameObject line) UnityEngine.Object.DestroyImmediate(line);
+            UnityEngine.Object.DestroyImmediate(camera.gameObject);
+            UnityEngine.Object.DestroyImmediate(manager.gameObject);
+        }
+    }
+
     static void VerifyRailGantries(IDictionary modelCache)
     {
         var store = cityMaster;
@@ -195,7 +245,7 @@ public static class PowerLinesQA
         for(int circuit=0;circuit<3;circuit++)
             Check(Vector3.Distance((Vector3)Call("PowerLinePath","SupportAttachment",support,circuit,0),(Vector3)Call("PowerLinePath","SupportAttachment",branchSupport,circuit,0))<.001f,"Mixed feeders share gantry attachments");
         int previous=0;
-        foreach(string lod in new[]{"Normal","Close"})
+        foreach(string lod in new[]{"Far","Normal","Close"})
         {
             var line=Generate(main,lod,new List<Vector3>{new Vector3(-80,0,-60),Vector3.zero});
             var gantry=line.GetComponentsInChildren<MeshFilter>().Where(f=>f.name=="RailPowerGantry").ToArray();

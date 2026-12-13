@@ -57,11 +57,11 @@ public partial class PathManager : BaseApiDataManager
         }
     }
 
-    private string PathRenderKey(PathSummary path, DrawLod lod, bool invalidate)
+    private string PathRenderKey(PathSummary path, DrawLod lod, bool invalidate, bool farShape = false)
     {
         geometryRevisions.TryGetValue(path.path_id, out int revision);
         if (invalidate) geometryRevisions[path.path_id] = ++revision;
-        return path.path_id + ":" + path.version + ":" + path.status + ":" + revision + ":" + lod + ":" + ConstructionPathBuilder.Progress(path) + ":" + UndergroundView.IsActive;
+        return path.path_id + ":" + path.version + ":" + path.status + ":" + revision + ":" + lod + ":" + ConstructionPathBuilder.Progress(path) + ":" + UndergroundView.IsActive + (farShape ? ":far" : "");
     }
 
     private void OnUndergroundChanged()
@@ -1103,12 +1103,15 @@ public partial class PathManager : BaseApiDataManager
         return result;
     }
 
-    /// <summary>Whether the generated path's render LOD and detailed section effectively match desired values.</summary>
-    private static bool DrawLodMatches(GameObject pathGO, DrawLod lod, double detailFrom, double detailTo)
+    private static bool DrawPathWithFarShape(PathSummary path, DrawLod lod) =>
+        lod > DrawLod.Far && DrawLodEvaluator.LimitDetail(lod) == DrawLod.Far && PowerLinePath.Handles(path);
+
+    /// <summary>描画LOD・形状の詳細度・詳細区間が、現在の要求と一致するか。</summary>
+    private static bool DrawLodMatches(GameObject pathGO, DrawLod lod, double detailFrom, double detailTo, bool farShape)
     {
         var info = pathGO != null ? pathGO.GetComponent<DrawLodInfo>() : null;
-        if (info == null) return lod == DrawLod.Normal && detailFrom <= 0.0 && detailTo >= 1.0;
-        if (info.drawLod != lod) return false;
+        if (info == null) return !farShape && lod == DrawLod.Normal && detailFrom <= 0.0 && detailTo >= 1.0;
+        if (info.drawLod != lod || info.farShape != farShape) return false;
         if (lod == DrawLod.Far) return true;
         return System.Math.Abs(info.detailFrom - detailFrom) <= DrawLodConfig.PATH_DETAIL_RANGE_REBUILD_TOLERANCE
             && System.Math.Abs(info.detailTo - detailTo) <= DrawLodConfig.PATH_DETAIL_RANGE_REBUILD_TOLERANCE;
@@ -1186,7 +1189,7 @@ public partial class PathManager : BaseApiDataManager
                 if (!pathObjectsCache.TryGetValue(id, out GameObject obj) || obj == null || !obj.activeSelf) continue;
                 if (!pathDataCache.TryGetValue(id, out PathSummary path)) continue;
                 DrawLod desired = DeterminePathDrawLod(path, LodTier.Near, camPos, out double from, out double to, out float distance);
-                if (DrawLodMatches(obj, desired, from, to)) continue;
+                if (DrawLodMatches(obj, desired, from, to, DrawPathWithFarShape(path, desired))) continue;
                 drawLodChangeIds.Add((distance, id));
             }
             drawLodScanIds.Clear();
@@ -3885,7 +3888,8 @@ public partial class PathManager : BaseApiDataManager
         using var scope = createOrUpdateMarker.Auto();
         EnsureEndIntersectionsVisible(path);
         if (drawLod == DrawLod.Far || drawLod == DrawLod.Hidden) drawLod = DrawLod.Normal;
-        string renderKey = PathRenderKey(path, drawLod, forceRebuild);
+        bool farShape = DrawPathWithFarShape(path, drawLod);
+        string renderKey = PathRenderKey(path, drawLod, forceRebuild, farShape);
         if (RestorePathLod(path, renderKey, drawLod, updateIntersections)) return;
         geometryRevisions.TryGetValue(path.path_id, out int buildRevision);
         long buildSerial = ++pathBuildSerialCounter;
@@ -3900,7 +3904,7 @@ public partial class PathManager : BaseApiDataManager
                   bool existingIsFar = existingIdInfo != null && existingIdInfo.isFarObject;
                   // Verify this is not Far to avoid reusing simplified objects. Render LOD and detailed section must also match.
                    if (currentStatus == path.status && !existingIsFar && pathDataCache.ContainsKey(path.path_id)
-                       && DrawLodMatches(existingPath, drawLod, detailFrom, detailTo))
+                       && DrawLodMatches(existingPath, drawLod, detailFrom, detailTo, farShape))
                   {
                       // Pool reuse: reshow a hidden object
                       if (!existingPath.activeSelf)
@@ -4009,6 +4013,7 @@ public partial class PathManager : BaseApiDataManager
 
         var drawInfo = DrawLodInfo.Ensure(pathGO);
         drawInfo.drawLod = drawLod;
+        drawInfo.farShape = farShape;
         drawInfo.detailFrom = usePartialRange ? (float)detailFrom : 0f;
         drawInfo.detailTo = usePartialRange ? (float)detailTo : 1f;
         if (usePartialRange)

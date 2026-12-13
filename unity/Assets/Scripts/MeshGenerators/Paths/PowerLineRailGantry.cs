@@ -85,6 +85,7 @@ public static class PowerLineRailGantry
     public static void Generate(GameObject parent, PowerLinePath.Support s, Material metal, DrawLod lod)
     {
         bool close = lod == DrawLod.Close;
+        bool far = lod == DrawLod.Far;
         var mesh = new PathStructureMesh(parent,"RailPowerGantry",new[] { metal });
         float height = BeamHeight(s);
         int sides = close ? 6 : 4;
@@ -99,6 +100,7 @@ public static class PowerLineRailGantry
                 const float half = .32f;
                 for (int a = -1; a <= 1; a += 2) for (int b = -1; b <= 1; b += 2)
                     Bar(P(x+a*half,bottom,z+b*half),P(x+a*half,top,z+b*half),.075f);
+                if (far) continue;
                 int levels = Mathf.Max(1,Mathf.CeilToInt((top-bottom)/2f));
                 for (int i = 0; i < levels; i++)
                 {
@@ -120,6 +122,7 @@ public static class PowerLineRailGantry
                 Vector3 lowA = a + across * side, lowB = b + across * side;
                 Vector3 highA = lowA + Vector3.up * TrussHeight, highB = lowB + Vector3.up * TrussHeight;
                 Bar(lowA,lowB,.08f); Bar(highA,highB,.08f);
+                if (far) continue;
                 int bays = Mathf.Max(1,Mathf.CeilToInt(Vector3.Distance(a,b)/1.4f));
                 for (int i = 0; i < bays; i++)
                 {
@@ -138,7 +141,7 @@ public static class PowerLineRailGantry
             foreach (float z in new[] { -HalfDepth,HalfDepth })
             {
                 Bar(P(x,height,z),P(x,height-InsulatorLength,z),.065f);
-                int discs = close ? 9 : 5;
+                int discs = far ? 0 : close ? 9 : 5;
                 for (int i = 0; i < discs; i++)
                 {
                     float y = height - (.2f + i * 1.05f/(discs-1)) * HeightScale;
@@ -148,7 +151,7 @@ public static class PowerLineRailGantry
                     Bar(P(x-.22f,height-InsulatorLength,z),P(x+.22f,height-InsulatorLength,z),.045f);
             }
             // Jumpers between front/rear beams stay above regular railway overhead wires.
-            int steps = 12;
+            int steps = far ? 3 : 12;
             Vector3 previous = P(x,height-InsulatorLength,-HalfDepth);
             for (int i = 1; i <= steps; i++)
             {
