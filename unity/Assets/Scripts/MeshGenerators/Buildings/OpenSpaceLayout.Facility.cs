@@ -24,7 +24,7 @@ public static partial class OpenSpaceLayout
     const double ScatterTurn = Math.PI * 25 / 180;  // Largest turn of a loose thing off the site's axes (rad).
 
     /// <summary>Parts the plant plans place, for resolving them from the model folder.</summary>
-    public static readonly string[] FacilityParts = { "gate", "site_asphalt", "site_gravel", "site_light", "site_pipe", "site_office",
+    public static readonly string[] FacilityParts = { "site_main", "site_garage", "site_annex", "gate", "site_asphalt", "site_gravel", "site_light", "site_pipe", "site_office",
         "site_transformer", "site_regulator", "site_switchgear", "site_gantry",
         "site_pump", "site_generator", "site_tank", "site_pctank", "site_reservoir",
         "site_blower", "site_digester", "site_clarifier", "site_basin",
@@ -32,7 +32,7 @@ public static partial class OpenSpaceLayout
         "site_crusher", "site_conveyor", "site_rom", "site_workshop", "site_pond",
         "site_excavator", "site_truck", "site_loader", "site_pickup", "site_drill",
         "site_canopy", "site_fascia", "site_store", "site_sign", "site_fill", "site_vent", "site_air", "site_dumpster", "site_tanker",
-        "site_bollard", "site_stop", "site_pad", "site_joint", "site_paving", "site_curb", "site_grass", "site_marking", "lane",
+        "site_bollard", "site_stop", "site_pad", "site_joint", "site_paving", "site_curb", "site_grass", "site_marking", "site_yellow", "lane",
         "site_turbine", "site_boiler", "site_stack", "site_duct", "site_trestle", "site_wire", "site_riser",
         "site_rack", "site_rackbridge", "site_branch", "site_dike", "site_reactor", "site_cooling", "site_cwpipe",
         "site_furnace", "site_meltshop", "site_mill", "site_hopper", "site_rail", "site_torpedo", "site_gasmain", "site_gaspipe", "site_holder",
@@ -48,7 +48,7 @@ public static partial class OpenSpaceLayout
     public static bool IsFacilityModel(int modelType) => modelType == Constants.MODEL_SUBSTATION
         || modelType == Constants.MODEL_WATER_STATION || modelType == Constants.MODEL_SEWAGE_PLANT || modelType == Constants.MODEL_WASTE_PLANT
         || modelType == Constants.MODEL_OPEN_PIT || modelType == Constants.MODEL_QUARRY || modelType == Constants.MODEL_GAS_STATION
-        || modelType == Constants.MODEL_HUTS || modelType == Constants.MODEL_FARM || IsWorksModel(modelType);
+        || modelType == Constants.MODEL_HUTS || modelType == Constants.MODEL_FARM || modelType == Constants.MODEL_EMERGENCY_SERVICES || IsWorksModel(modelType);
 
     /// <summary>Where the front of a building in a <see cref="FacilityYard.ListRow"/> points.</summary>
     enum Face { Street, Spine, Yard }

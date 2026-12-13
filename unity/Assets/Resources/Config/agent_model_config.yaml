@@ -152,16 +152,19 @@ agents:
     prebuilt: false
     variants:
       - 0
+      - 500
   1052:
     model: true
-    prebuilt: true
+    prebuilt: false
     variants:
       - 0
+      - 500
   1053:
     model: true
     prebuilt: false
     variants:
       - 0
+      - 500
   1054:
     model: true
     prebuilt: false

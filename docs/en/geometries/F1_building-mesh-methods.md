@@ -63,6 +63,12 @@ Every plant opens a gate on the road-facing edge, runs a service road in from th
 
 Equipment uses `site_{name}` models such as `site_office` and `site_transformer`, which can have a close-up `_close` and a distant `_far` with the same origin and footprint. Equipment is combined into the building mesh, while small parts such as pipes and yard lights are drawn from shared models like the trees in a park. The perimeter fence is the site decoration `fence-w`, opened at the gate, where `gate` is placed. Each unit rests at the terrain elevation of its own position, and the distant view places each unit's `_far` in the same layout. Parts missing from the model folder are not placed.
 
+## Hospitals, fire stations and police stations
+
+For hospitals, fire stations and police stations (`MODEL_EMERGENCY_SERVICES`), Unity places the main building (`site_main`) and the garage or ambulance entrance (`site_garage`) side by side along the road-facing edge of the parcel. The garage part includes the vehicles. The approach to the garage stays clear all the way to the road. The main building has a walkway to the entrance and parking spaces for visitors. Unity looks for room for the annex (`site_annex`) behind the garage first, then behind the main building.
+
+Each building has a fixed height for its design. Its floors do not repeat to match the floor count. On a narrow parcel, Unity first shortens the forecourt, then omits the garage if necessary. If the main building still cannot fit at full size, Unity scales it down horizontally to fit inside the parcel. Unity determines the layout at render time without using mashup placement data.
+
 ## Gas stations
 
 Gas stations (`MODEL_GAS_STATION`) also build a placement plan from the parcel's shape. The backend does not send the placement, and players cannot edit it. Because the building footprint is smaller than the parcel, the plan uses the whole parcel as its site instead of the footprint, and treats the parcel edge that the footprint's front edge faces as the road-facing edge. When the parcel cannot be resolved, the footprint is used.
