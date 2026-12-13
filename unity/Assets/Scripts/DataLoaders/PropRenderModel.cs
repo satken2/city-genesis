@@ -12,6 +12,7 @@ public sealed class PropRenderModel : IDisposable
         public int submesh;
         public Material material;
         public Matrix4x4 local;
+        public SignBoards.Kind sign; // Sign face whose image SignBoards replaces at close range, by the model's material name.
     }
     public readonly List<Part> normal = new List<Part>();
     public readonly List<Part> close = new List<Part>();
@@ -22,6 +23,8 @@ public sealed class PropRenderModel : IDisposable
     public bool DedicatedFar { get; private set; }
     public Bounds bounds;
     public float Radius => bounds.extents.magnitude;
+    private bool? hasSignFace;
+    public bool HasSignFace => hasSignFace ??= close.Exists(part => part.sign != SignBoards.Kind.None);
     /// <summary>
     /// Obstacle clearance for area scatter. Reduces canopies overlapping walls/roads when only trunks clear obstacles.
     /// Derived from bounding box half-width assuming the origin is centered in XZ.
@@ -179,7 +182,7 @@ public sealed class PropRenderModel : IDisposable
                 }
                 // Cancel root transforms and retain only child local transforms. The model origin becomes its placement point.
                 parts.Add(new Part { mesh = filter.sharedMesh, submesh = i, material = mat,
-                    local = prefab.transform.worldToLocalMatrix * filter.transform.localToWorldMatrix });
+                    local = prefab.transform.worldToLocalMatrix * filter.transform.localToWorldMatrix, sign = SignBoards.KindOf(source[i].name) });
             }
         }
     }

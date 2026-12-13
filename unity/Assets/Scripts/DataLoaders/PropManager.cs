@@ -131,6 +131,7 @@ public class PropManager : BaseApiDataManager
         public Bounds bounds;
         public bool shadows;
         public bool shadowEligible; // Whether this type casts shadows. Retained so camera movement updates only shadow distance checks
+        public SignBoards.Sign sign; // Set on the face part of a placed sign at close range, which is batched alone to take its own face image
     }
     private sealed class Chunk
     {
@@ -162,8 +163,9 @@ public class PropManager : BaseApiDataManager
     private readonly HashSet<Vector2Int> obstacleReadyCells = new HashSet<Vector2Int>();
     private readonly Plane[] planes = new Plane[6];
     // RebuildBatches scratch space. Shared because the sole caller, DrawWorker, runs sequentially.
-    private readonly Dictionary<(int, DrawLod, bool), List<Matrix4x4>> groupScratch = new Dictionary<(int, DrawLod, bool), List<Matrix4x4>>();
-    private readonly List<(int, DrawLod, bool)> groupKeys = new List<(int, DrawLod, bool)>();
+    private readonly Dictionary<(int, DrawLod, bool, int), List<Matrix4x4>> groupScratch = new Dictionary<(int, DrawLod, bool, int), List<Matrix4x4>>();
+    private readonly List<(int, DrawLod, bool, int)> groupKeys = new List<(int, DrawLod, bool, int)>();
+    private readonly Dictionary<int, SignBoards.Sign> signScratch = new Dictionary<int, SignBoards.Sign>();
     private readonly List<DrawBatch> batchScratch = new List<DrawBatch>();
     private readonly List<Vector2Int> drawKeys = new List<Vector2Int>();
     private Vector3 lastPassCamera = Vector3.positiveInfinity, lastPassOffset;
@@ -1019,9 +1021,14 @@ public class PropManager : BaseApiDataManager
             { yield return RenderWorkScheduler.Continue; timer.Restart(); if (serial != generation) yield break; }
             var p = points[i];
             if (!p.visible || p.lod == DrawLod.Hidden) continue;
-            var group = (p.type, p.lod, p.distant);
+            int sign = p.explicitInstance && p.lod == DrawLod.Close && Model(p.type).HasSignFace ? p.sourceId : 0;
+            var group = (p.type, p.lod, p.distant, sign);
             if (!groupScratch.TryGetValue(group, out var matrices)) groupScratch[group] = matrices = new List<Matrix4x4>();
-            if (matrices.Count == 0) groupKeys.Add(group);
+            if (matrices.Count == 0)
+            {
+                groupKeys.Add(group);
+                if (sign != 0) signScratch[sign] = new SignBoards.Sign(sign, new Vector2(p.position.x, p.position.z), p.rotation);
+            }
             matrices.Add(Matrix4x4.TRS(p.position + offset, Quaternion.Euler(0,p.rotation,0), Vector3.one * p.scale));
         }
         for (int g = 0; g < groupKeys.Count; g++)
@@ -1031,6 +1038,7 @@ public class PropManager : BaseApiDataManager
             var model = Model(key.Item1);
             var parts = key.Item3 ? model.distant : key.Item2 == DrawLod.Far ? model.far : key.Item2 == DrawLod.Close ? model.close : model.normal;
             bool shadowEligible = !PropRenderPolicy.NearOnly(key.Item1);
+            var sign = key.Item4 != 0 ? signScratch[key.Item4] : null;
             foreach (var part in parts)
                 for (int start = 0; start < transforms.Count; start += BatchSize)
                 {
@@ -1044,7 +1052,8 @@ public class PropManager : BaseApiDataManager
                         if (i == 0) bounds = b; else bounds.Encapsulate(b);
                     }
                     batchScratch.Add(new DrawBatch { part = part, matrices = matrices, bounds = bounds, shadowEligible = shadowEligible,
-                        shadows = shadowEligible && PropRenderPolicy.WithinShadowDistance(bounds, cameraPosition) });
+                        shadows = shadowEligible && PropRenderPolicy.WithinShadowDistance(bounds, cameraPosition),
+                        sign = part.sign != SignBoards.Kind.None ? sign : null });
                     if (timer.ElapsedMilliseconds > PerformanceConfig.SliceBudgetMs)
                     { yield return RenderWorkScheduler.Continue; timer.Restart(); if (serial != generation) yield break; }
                 }
@@ -1171,7 +1180,7 @@ public class PropManager : BaseApiDataManager
             if (shadows) shadowInstances += batch.matrices.Length;
             var parameters = new RenderParams(UndergroundMaterials.ForSurface(batch.part.material)) { worldBounds = batch.bounds, camera = cam,
                 shadowCastingMode = shadows ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.Off,
-                receiveShadows = true };
+                receiveShadows = true, matProps = batch.sign != null ? SignBoards.Properties(batch.sign, batch.part.sign) : null };
             Graphics.RenderMeshInstanced(parameters, batch.part.mesh, batch.part.submesh, batch.matrices, batch.matrices.Length);
             SubmittedBatchCount++; SubmittedInstanceCount += batch.matrices.Length;
         }

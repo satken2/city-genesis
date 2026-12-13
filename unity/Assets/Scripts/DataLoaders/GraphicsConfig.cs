@@ -25,6 +25,7 @@ public static class GraphicsConfig
     public static bool BuildingAnimations = true; // Motion of buildings (BuildingAnimation). Off leaves every animation at rest.
     public static bool Vehicles = true;           // Cars moving on roads and parked along streets.
     public static bool Pedestrians = true;        // Pedestrians, including people at stations and stops.
+    public static bool SignText = true;           // District and firm names on placed signs at close range (SignBoards). Off keeps each model's fixed image.
 
     /// <summary>Advanced by ApplyDistances when a value deciding drawing LOD changed. LOD workers that wait for camera movement also reevaluate when it changes.</summary>
     public static int DistanceVersion { get; private set; }
@@ -50,6 +51,7 @@ public static class GraphicsConfig
         public bool BuildingAnimations = GraphicsConfig.BuildingAnimations;
         public bool Vehicles = GraphicsConfig.Vehicles;
         public bool Pedestrians = GraphicsConfig.Pedestrians;
+        public bool SignText = GraphicsConfig.SignText;
     }
 
     /// <summary>
@@ -75,6 +77,7 @@ public static class GraphicsConfig
             BuildingAnimations = saved.BuildingAnimations;
             Vehicles = saved.Vehicles;
             Pedestrians = saved.Pedestrians;
+            SignText = saved.SignText;
         }
         catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is JsonException)
         {
