@@ -132,6 +132,9 @@ if (mode === "no-graphic") {
     await act(async () => { root.render(<I18nextProvider i18n={i18n}><OpeningCaption /></I18nextProvider>); });
     const click = async (selector: string) => { await act(async () => surface.querySelector<HTMLButtonElement>(selector)!.click()); };
     const nextLabel = () => surface.querySelector(".opening-next")?.textContent?.trim();
+    const press = async (key: string) => {
+      await act(async () => { window.dispatchEvent(new window.KeyboardEvent("keydown", { key })); await tick(); });
+    };
     if (mode === "skip") {
       await click(".opening-skip");
       assert.deepEqual(stages, [0, -1]);
@@ -139,14 +142,16 @@ if (mode === "no-graphic") {
       await click(".opening-next");
       await click(".opening-next");
       assert.deepEqual(stages, [0, 1]);
-      assert.equal(nextLabel(), jaCommon.common.loading, "次の景色の描画を待つ間は読み込み中と示す");
+      assert.equal(nextLabel(), undefined, "次の景色を待つ間は字幕を消す");
+      assert.equal(surface.querySelector("p"), null);
       await click(".opening-skip");
       assert.deepEqual(stages, [0, 1, -1], "次の景色を待つ間もスキップできる");
       await acknowledge(1);
       assert.equal(getOpeningStage(), 0, "スキップ後に届いた場面の応答は捨てる");
     } else {
-      const { welcome, mayorOffice, trophies, start } = jaWindow.opening;
-      const captions = [[welcome], [mayorOffice, trophies]];
+      const { welcome, mayor, mayorOffice, trophies, superMayor, start } = jaWindow.opening;
+      const captions = [[welcome], [mayor, mayorOffice], [trophies], [superMayor]];
+      const lastStage = captions.length - 1;
       for (const [stage, pages] of captions.entries()) {
         for (const [page, line] of pages.entries()) {
           assert.equal(nextLabel(), jaCommon.common.next);
@@ -155,13 +160,9 @@ if (mode === "no-graphic") {
           assert.equal(stages.length, stage + 1);
           assert.ok(!actions.includes("game:loading"));
           const isFinal = stage === captions.length - 1 && page === pages.length - 1;
-          if (isFinal) {
-            assert.equal(nextLabel(), start);
-          } else {
-            assert.equal(nextLabel(), jaCommon.common.next + " ▼");
-          }
+          assert.equal(nextLabel(), isFinal ? start : jaCommon.common.next);
           if (page + 1 < pages.length) {
-            await click(".opening-next");
+            await press(" ");
             assert.equal(surface.querySelector("p")?.getAttribute("aria-label"), pages[page + 1]);
             assert.equal(stages.length, stage + 1, "同じ景色の字幕送りで場面を切り替えない");
           }
@@ -177,8 +178,8 @@ if (mode === "no-graphic") {
           };
           try {
             await click(".opening-next");
-            assert.ok(surface.querySelector<HTMLButtonElement>(".opening-next")!.disabled, "確認に答えるまで演出を進めない");
-            assert.deepEqual(stages, [0, 1], "確認に答えるまで場面を切り替えない");
+            assert.equal(surface.querySelector("button"), null, "確認に答えるまで字幕を出さない");
+            assert.deepEqual(stages, [0, 1, 2, lastStage], "確認に答えるまで場面を切り替えない");
             await answerTutorialConfirm(mode === "tutorial");
           } finally {
             globalThis.fetch = originalFetch;
@@ -190,23 +191,27 @@ if (mode === "no-graphic") {
             assert.equal(params.get("play_mode"), String(PLAY_MODE_TUTORIAL));
             assert.equal(params.get("tutorial_id"), "controls");
             assert.equal(params.get("language"), "ja");
-            assert.deepEqual(stages, [0, 1]);
+            assert.deepEqual(stages, [0, 1, 2, lastStage]);
             assert.ok(actions.includes("game:loading") && host.isVisible("tips") && !menu() && !caption(), "はいを押すと基本操作のチュートリアルを読み込む");
             break;
           }
           assert.equal(requests.length, 0);
-          assert.deepEqual(stages, [0, 1, -1], "いいえを押すとメインメニューへ進む");
+          assert.deepEqual(stages, [0, 1, 2, lastStage, -1], "いいえを押すとメインメニューへ進む");
           assert.ok(!menu());
           await acknowledge(-1);
           assert.ok(menu() && !caption());
           break;
         }
-        await click(".opening-next");
+        // 場面の最後の字幕は、次へ・Enter・3D 側からの確定キーのどれでも進む。
+        if (stage === 0) await click(".opening-next");
+        else if (stage === 1) await press("Enter");
+        else await fromUnity("world:confirm_key", {});
         const next = stage + 1;
         assert.equal(stages.at(-1), next);
-        assert.equal(nextLabel(), jaCommon.common.loading, "次の景色の描画を待つ間は読み込み中と示す");
-        await click(".opening-next");
-        assert.equal(stages.length, stage + 2, "重複クリックで場面を飛ばさない");
+        assert.equal(nextLabel(), undefined, "次の景色を待つ間は字幕を消す");
+        assert.ok(surface.querySelector(".opening-skip"), "次の景色を待つ間もスキップを残す");
+        await press("Enter");
+        assert.equal(stages.length, stage + 2, "重複の入力で場面を飛ばさない");
         await acknowledge(stage);
         assert.ok(!menu(), "前の場面からの遅延応答でメニューを出さない");
         assert.equal(getOpeningStage(), stage, "描画の応答前は現在の場面を維持する");

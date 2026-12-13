@@ -165,9 +165,11 @@
     "menuCitizenList": "Seznam občanů"
   },
   "opening": {
-    "welcome": "Vítejte v City Genesis.\nStojíte v čele města. Spolu s lidmi, kteří se tu usadí, mu pomůžete růst.",
-    "mayorOffice": "Toto je vaše kancelář v čele města.\nOdsud můžete založit nové město nebo načíst uloženou hru.",
-    "trophies": "Během hry se v této místnosti budou vystavovat trofeje a medaile za vaše úspěchy.\nZanechte ve městě svou stopu a proměňte tuto kancelář v chloubu radnice.",
+    "welcome": "Vítejte v City Genesis.",
+    "mayor": "V této hře stanete v čele radnice a vybudujete vlastní město.",
+    "mayorOffice": "Tato místnost je vaše kancelář, základna pro budování vašeho města.",
+    "trophies": "Jak bude vaše město růst, budete odemykat úspěchy a v této místnosti přibudou trofeje.",
+    "superMayor": "Odemkněte všechny úspěchy a získejte titul Superstarosta.",
     "start": "Začít budovat město",
     "skip": "Přeskočit",
     "tutorialConfirm": "Chcete spustit tutoriál?",

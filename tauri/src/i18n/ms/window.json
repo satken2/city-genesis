@@ -165,9 +165,11 @@
     "menuCitizenList": "Senarai warga kota"
   },
   "opening": {
-    "welcome": "Selamat datang ke City Genesis.\nAnda datuk bandar. Bersama penduduk yang bakal menetap di sini, anda akan membangunkan sebuah bandar.",
-    "mayorOffice": "Ini ialah pejabat anda sebagai datuk bandar.\nDari sini, anda boleh memulakan bandar baharu atau memuatkan permainan yang disimpan.",
-    "trophies": "Sepanjang permainan, trofi dan pingat bagi menghargai pencapaian anda akan dipamerkan di bilik ini.\nTinggalkan legasi di bandar ini dan hiasi pejabat anda dengan penuh kebanggaan.",
+    "welcome": "Selamat datang ke City Genesis.",
+    "mayor": "Dalam permainan ini, anda menjadi datuk bandar dan membina bandar anda sendiri.",
+    "mayorOffice": "Bilik ini ialah pejabat anda, pangkalan untuk membina bandar anda.",
+    "trophies": "Apabila bandar anda berkembang, anda akan membuka pencapaian dan trofi akan tersusun di bilik ini.",
+    "superMayor": "Buka semua pencapaian dan raih gelaran Datuk Bandar Super.",
     "start": "Mula membina bandar",
     "skip": "Langkau",
     "tutorialConfirm": "Adakah anda mahu memulakan tutorial?",

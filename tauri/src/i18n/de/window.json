@@ -165,9 +165,11 @@
     "menuCitizenList": "Bürgerliste"
   },
   "opening": {
-    "welcome": "Willkommen bei City Genesis.\nSie leiten die Stadt. Gemeinsam mit den Menschen, die sich hier niederlassen, lassen Sie die Stadt wachsen.",
-    "mayorOffice": "Dies ist Ihr Amtszimmer.\nVon hier aus können Sie eine neue Stadt gründen oder einen Spielstand laden.",
-    "trophies": "Im Laufe des Spiels werden in diesem Raum Trophäen und Orden für Ihre Verdienste ausgestellt.\nPrägen Sie die Stadt und schmücken Sie Ihr Amtszimmer mit Ihren Erfolgen.",
+    "welcome": "Willkommen bei City Genesis.",
+    "mayor": "In diesem Spiel leiten Sie die Stadtverwaltung und bauen Ihre eigene Stadt auf.",
+    "mayorOffice": "Dieser Raum ist Ihr Büro – der Ausgangspunkt für Ihren Städtebau.",
+    "trophies": "Wächst Ihre Stadt, schalten Sie Errungenschaften frei, und in diesem Raum reihen sich die Trophäen aneinander.",
+    "superMayor": "Schalten Sie alle Errungenschaften frei und sichern Sie sich den Titel Super-Bürgermeister.",
     "start": "Stadtbau beginnen",
     "skip": "Überspringen",
     "tutorialConfirm": "Möchten Sie das Tutorial starten?",

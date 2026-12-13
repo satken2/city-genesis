@@ -165,9 +165,11 @@
     "menuCitizenList": "Borgerliste"
   },
   "opening": {
-    "welcome": "Velkommen til City Genesis.\nDu er borgmester. Sammen med dem, der slår sig ned her, skal du få byen til at vokse.",
-    "mayorOffice": "Dette er dit borgmesterkontor.\nHerfra kan du starte en ny by eller indlæse et gemt spil.",
-    "trophies": "Efterhånden som du spiller, vil trofæer og medaljer for dine bedrifter blive udstillet i dette rum.\nSæt dit præg på byen, og fyld kontoret med stolthed.",
+    "welcome": "Velkommen til City Genesis.",
+    "mayor": "I dette spil er du borgmester og bygger din egen by.",
+    "mayorOffice": "Dette rum er dit kontor, udgangspunktet for alt dit byggeri i byen.",
+    "trophies": "Når din by vokser, låser du præstationer op, og trofæer stilles op i dette rum.",
+    "superMayor": "Lås alle præstationer op, og gør dig fortjent til titlen Superborgmester.",
     "start": "Begynd at bygge din by",
     "skip": "Spring over",
     "tutorialConfirm": "Vil du starte tutorialen?",

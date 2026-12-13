@@ -165,9 +165,11 @@
     "menuCitizenList": "Medborgarlista"
   },
   "opening": {
-    "welcome": "Välkommen till City Genesis.\nDu är borgmästare. Tillsammans med dem som slår sig ner här får du staden att växa.",
-    "mayorOffice": "Det här är ditt borgmästarkontor.\nHärifrån kan du starta en ny stad eller ladda ett sparat spel.",
-    "trophies": "Allt eftersom du spelar kommer troféer och medaljer för dina bedrifter att ställas ut i det här rummet.\nSätt din prägel på staden och fyll kontoret med stolthet.",
+    "welcome": "Välkommen till City Genesis.",
+    "mayor": "I det här spelet är du borgmästare och bygger din egen stad.",
+    "mayorOffice": "Det här rummet är ditt kontor, basen för allt ditt stadsbyggande.",
+    "trophies": "När staden växer låser du upp prestationer, och troféer ställs upp i det här rummet.",
+    "superMayor": "Lås upp alla prestationer och ta titeln Superborgmästare.",
     "start": "Börja bygga din stad",
     "skip": "Hoppa över",
     "tutorialConfirm": "Vill du starta handledningen?",

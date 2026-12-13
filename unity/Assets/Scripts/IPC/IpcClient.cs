@@ -357,7 +357,7 @@ public class IpcClient : MonoBehaviour
             {
                 case "opening:stage":
                     int stage = GetParamInt(payload, "stage");
-                    if (stage >= -1 && stage <= 1) StartCoroutine(PresentOpeningStage(stage));
+                    if (stage >= -1 && stage <= InteriorMode.OpeningLastStage) StartCoroutine(PresentOpeningStage(stage));
                     break;
 
                 case "tutorial:apply":
@@ -1288,8 +1288,8 @@ public class IpcClient : MonoBehaviour
     }
 
     /// <summary>
-    /// Sends world:confirm_key when Enter is pressed in the 3D view. Confirmation belongs to the panel,
-    /// so Unity only reports the key and the visible panel presses its confirm button.
+    /// Sends world:confirm_key when Enter (or Space during the first-launch introduction) is pressed in the 3D view.
+    /// Confirmation belongs to the UI, so Unity only reports the key and the visible panel or caption acts on it.
     /// </summary>
     public void EmitConfirmKey()
     {

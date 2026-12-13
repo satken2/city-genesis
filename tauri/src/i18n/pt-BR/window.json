@@ -165,9 +165,11 @@
     "menuCitizenList": "Lista de cidadãos"
   },
   "opening": {
-    "welcome": "Boas-vindas a City Genesis.\nVocê está à frente da prefeitura. Junto com quem vier morar aqui, vai fazer a cidade crescer.",
-    "mayorOffice": "Este é o seu gabinete na prefeitura.\nDaqui, você pode começar uma nova cidade ou carregar um jogo salvo.",
-    "trophies": "Conforme você joga, troféus e medalhas pelas suas conquistas serão exibidos nesta sala.\nDeixe sua marca na cidade e encha este gabinete de orgulho.",
+    "welcome": "Boas-vindas a City Genesis.",
+    "mayor": "Neste jogo, você assume a prefeitura e constrói a sua própria cidade.",
+    "mayorOffice": "Esta sala é o seu escritório, a base de todo o seu trabalho na cidade.",
+    "trophies": "Conforme a sua cidade cresce, você desbloqueia conquistas, e os troféus vão se enfileirando nesta sala.",
+    "superMayor": "Desbloqueie todas as conquistas e ganhe o título de Super Prefeito.",
     "start": "Começar a construir minha cidade",
     "skip": "Pular",
     "tutorialConfirm": "Deseja iniciar o tutorial?",

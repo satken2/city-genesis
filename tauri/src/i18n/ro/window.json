@@ -165,9 +165,11 @@
     "menuCitizenList": "Lista cetățenilor"
   },
   "opening": {
-    "welcome": "Bun venit în City Genesis!\nEști la conducerea primăriei. Împreună cu oamenii care se vor stabili aici, vei face orașul să crească.",
-    "mayorOffice": "Acesta este biroul tău de la primărie.\nDe aici poți începe un oraș nou sau poți încărca un joc salvat.",
-    "trophies": "Pe măsură ce joci, trofee și medalii pentru realizările tale vor fi expuse în această încăpere.\nLasă-ți amprenta asupra orașului și umple acest birou de mândrie.",
+    "welcome": "Bun venit în City Genesis!",
+    "mayor": "În acest joc preiei conducerea primăriei și îți construiești propriul oraș.",
+    "mayorOffice": "Această cameră este biroul tău, baza de la care îți construiești orașul.",
+    "trophies": "Pe măsură ce orașul crește, vei debloca realizări, iar trofeele se vor alinia în această cameră.",
+    "superMayor": "Deblochează toate realizările și obține titlul de Super Primar.",
     "start": "Începe să construiești orașul",
     "skip": "Sari peste",
     "tutorialConfirm": "Vrei să începi tutorialul?",

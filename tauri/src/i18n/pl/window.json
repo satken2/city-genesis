@@ -165,9 +165,11 @@
     "menuCitizenList": "Lista obywateli"
   },
   "opening": {
-    "welcome": "Witaj w City Genesis.\nObejmujesz urząd burmistrza. Wraz z ludźmi, którzy tu zamieszkają, rozwiniesz miasto.",
-    "mayorOffice": "To Twój gabinet na czele miasta.\nStąd możesz rozpocząć nowe miasto lub wczytać zapisaną grę.",
-    "trophies": "W miarę postępów w tym pokoju będą pojawiać się trofea i medale za Twoje osiągnięcia.\nOdciśnij swój ślad na mieście i wypełnij ten gabinet powodami do dumy.",
+    "welcome": "Witaj w City Genesis.",
+    "mayor": "W tej grze obejmujesz urząd burmistrza i budujesz własne miasto.",
+    "mayorOffice": "Ten pokój to Twoje biuro – baza, z której będziesz rozbudowywać miasto.",
+    "trophies": "W miarę rozwoju miasta odblokujesz osiągnięcia, a w tym pokoju ustawią się trofea.",
+    "superMayor": "Odblokuj wszystkie osiągnięcia i zdobądź tytuł Super Burmistrza.",
     "start": "Zacznij budować miasto",
     "skip": "Pomiń",
     "tutorialConfirm": "Czy chcesz rozpocząć samouczek?",

@@ -15,7 +15,7 @@ using UnityEngine.UI;
 /// and exit transitions (camera pullout or dark fade).
 /// </summary>
 [DefaultExecutionOrder(95)]
-public sealed class InteriorMode : MonoBehaviour
+public sealed partial class InteriorMode : MonoBehaviour
 {
     private const float PulloutDuration = 2.6f;
     private const float SeatApproachDuration = 1.55f;
@@ -98,7 +98,7 @@ public sealed class InteriorMode : MonoBehaviour
     private Coroutine enterCoroutine;
     private Coroutine curtainCoroutine;
     private Coroutine exitCoroutine;
-    private Coroutine openingFadeCoroutine;
+    private Coroutine openingSceneCoroutine;
     private Coroutine revalidateCoroutine;
     private int sessionGeneration;
     // Non-menu/non-backdrop enter still awaiting coroutine completion; notified if cancelled before becoming active.
@@ -217,6 +217,7 @@ public sealed class InteriorMode : MonoBehaviour
         billboardHud = null;
         if (tooltipBg != null) Destroy(tooltipBg);
         if (fadeOverlay != null) Destroy(fadeOverlay.gameObject);
+        DisposeOpeningScenes();
         if (Instance == this) Instance = null;
     }
 
@@ -280,7 +281,7 @@ public sealed class InteriorMode : MonoBehaviour
     public void BeginStartupBlackout()
     {
         if (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted()) return;
-        StopOpeningFade();
+        StopOpeningScene();
         openingBlackout = true;
         openingLocked = true;
         EnsureFadeOverlay();
@@ -289,18 +290,18 @@ public sealed class InteriorMode : MonoBehaviour
     }
 
     /// <summary>
-    /// Drive post-splash blackout and first-launch introduction over the main-menu mayor's office:
-    /// stage 0 holds solid black for the first-launch welcome caption; stage 1 waits for the room
-    /// and fades out the blackout for the room introduction; stage -1 waits for the room if still
-    /// blacked out, fades in smoothly, and unlocks main-menu room interaction.
+    /// メインメニューの市長室で、スプラッシュ後の暗転と初回起動の導入を進める。
+    /// 場面 0 は暗転のまま歓迎の字幕を待つ。場面 1 以降は部屋の準備を待って上下に黒帯を出し、その場面のカットを映す。
+    /// 場面 -1 は既定の構図に戻して帯を外し(導入が無い起動では暗転からフェードインし)、部屋の操作を有効にする。
+    /// onComplete(true) で Tauri に字幕を出してよいことを知らせる。
     /// </summary>
     public IEnumerator PresentOpeningStage(int stage, Action<bool> onComplete = null)
     {
         int gen = ++openingGeneration;
+        StopOpeningScene();
 
         if (stage == 0)
         {
-            StopOpeningFade();
             openingBlackout = true;
             openingLocked = true;
             EnsureFadeOverlay();
@@ -311,7 +312,7 @@ public sealed class InteriorMode : MonoBehaviour
             yield break;
         }
 
-        if (stage == 1)
+        if (stage > 0)
         {
             openingLocked = true;
             float deadline = Time.unscaledTime + OpeningReadyTimeoutSeconds;
@@ -334,7 +335,7 @@ public sealed class InteriorMode : MonoBehaviour
                 // Let the newly built room render two frames behind black so shaders and lighting settle before fading in.
                 for (int i = 0; i < 2; i++)
                 {
-                    if (!openingLocked || gen != openingGeneration || (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted()))
+                    if (!openingLocked || OpeningCancelled(gen))
                     {
                         onComplete?.Invoke(false);
                         yield break;
@@ -343,19 +344,38 @@ public sealed class InteriorMode : MonoBehaviour
                 }
             }
             SyncControlsHudVisibility();
-            // Start fading out the blackout as the caption advances so the room reveals smoothly without showing a loading state.
-            StopOpeningFade();
-            if (openingBlackout)
+            // 導入が終わるまで暗転幕はカットの切り替えに使う。
+            openingBlackout = true;
+            EnsureFadeOverlay();
+            SetCinemaBars(1f);
+            SetOpeningFocus(true);
+            ShowAllTrophies(true);
+            bool captionReady = false;
+            openingSceneCoroutine = StartCoroutine(PlayOpeningScene(OpeningScenes[stage - 1], () => captionReady = true));
+            while (!captionReady)
             {
-                openingFadeCoroutine = StartCoroutine(OpeningFadeInCoroutine());
+                if (!openingLocked || OpeningCancelled(gen))
+                {
+                    onComplete?.Invoke(false);
+                    yield break;
+                }
+                yield return null;
             }
             onComplete?.Invoke(true);
             yield break;
         }
 
-        if (openingBlackout)
+        if (cinemaBarsShown > 0f)
         {
-            StopOpeningFade();
+            yield return EndOpeningScenes(gen);
+            if (OpeningCancelled(gen))
+            {
+                onComplete?.Invoke(false);
+                yield break;
+            }
+        }
+        else if (openingBlackout)
+        {
             EnsureFadeOverlay();
             float startAlpha = fadeOverlay != null ? fadeOverlay.alpha : 1f;
             if (startAlpha > 0.001f)
@@ -380,7 +400,7 @@ public sealed class InteriorMode : MonoBehaviour
                     // Let the newly built room render two frames behind black so shaders and lighting settle before fading in.
                     for (int i = 0; i < 2; i++)
                     {
-                        if (gen != openingGeneration || (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted()))
+                        if (OpeningCancelled(gen))
                         {
                             onComplete?.Invoke(false);
                             yield break;
@@ -388,20 +408,8 @@ public sealed class InteriorMode : MonoBehaviour
                         yield return null;
                     }
                 }
-                float duration = OpeningFadeInDuration * startAlpha;
-                float elapsed = 0f;
-                while (elapsed < duration)
-                {
-                    if (gen != openingGeneration || (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted()))
-                    {
-                        onComplete?.Invoke(false);
-                        yield break;
-                    }
-                    elapsed += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
-                    SetFadeAlpha(startAlpha * (1f - SmoothStep01(elapsed / duration)));
-                    yield return null;
-                }
-                if (gen != openingGeneration)
+                yield return OpeningTween(OpeningFadeInDuration * startAlpha, gen, t => SetFadeAlpha(startAlpha * (1f - t)));
+                if (OpeningCancelled(gen))
                 {
                     onComplete?.Invoke(false);
                     yield break;
@@ -413,40 +421,27 @@ public sealed class InteriorMode : MonoBehaviour
         onComplete?.Invoke(true);
     }
 
-    private IEnumerator OpeningFadeInCoroutine()
+    private void StopOpeningScene()
     {
-        float elapsed = 0f;
-        while (openingBlackout && elapsed < OpeningFadeInDuration)
+        if (openingSceneCoroutine != null)
         {
-            if (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted()) break;
-            elapsed += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
-            float t = SmoothStep01(elapsed / OpeningFadeInDuration);
-            SetFadeAlpha(1f - t);
-            yield return null;
-        }
-        openingBlackout = false;
-        openingFadeCoroutine = null;
-        if (!exiting) SetFadeAlpha(0f);
-    }
-
-    private void StopOpeningFade()
-    {
-        if (openingFadeCoroutine != null)
-        {
-            StopCoroutine(openingFadeCoroutine);
-            openingFadeCoroutine = null;
+            StopCoroutine(openingSceneCoroutine);
+            openingSceneCoroutine = null;
         }
     }
 
-    /// <summary>Release any post-splash blackout, first-launch blackout, and interaction lock.</summary>
+    /// <summary>Release any post-splash blackout, first-launch blackout, cinema bars, and interaction lock.</summary>
     public void ClearOpeningPresentation(bool bringToForegroundIfMenu = false)
     {
         openingGeneration++;
-        StopOpeningFade();
+        StopOpeningScene();
         bool wasLocked = openingLocked;
         bool wasBlackout = openingBlackout;
         openingBlackout = false;
         openingLocked = false;
+        SetCinemaBars(0f);
+        SetOpeningFocus(false);
+        if (wasLocked) ShowAllTrophies(false);
         if (wasBlackout && !exiting) SetFadeAlpha(0f);
         if (wasLocked || wasBlackout) SyncControlsHudVisibility();
         if (bringToForegroundIfMenu && wasLocked && active && isMenuMode && !exiting)
@@ -1316,6 +1311,9 @@ public sealed class InteriorMode : MonoBehaviour
     private void Update()
     {
         if (ipc != IpcClient.Instance) BindEvents();
+        // 導入の字幕は Tauri の「次へ」で進む。3D 側にフォーカスがあっても Enter と Space で進められるよう、確定キーとして知らせる。
+        if (openingLocked && Application.isFocused && (InputUtil.WorldEnterWasPressed || InputUtil.KeyWasPressedThisFrame(Key.Space)))
+            IpcClient.Instance?.EmitConfirmKey();
         if (!active)
         {
             SyncControlsHudVisibility();

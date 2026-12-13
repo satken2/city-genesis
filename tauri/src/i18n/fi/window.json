@@ -165,9 +165,11 @@
     "menuCitizenList": "Kaupunkilaisluettelo"
   },
   "opening": {
-    "welcome": "Tervetuloa City Genesisiin.\nOlet pormestari. Yhdessä tänne asettuvien ihmisten kanssa saat kaupungin kasvamaan.",
-    "mayorOffice": "Tämä on pormestarin työhuoneesi.\nTäältä voit aloittaa uuden kaupungin tai ladata tallennetun pelin.",
-    "trophies": "Pelin edetessä tähän huoneeseen asetetaan esille pokaaleja ja kunniamerkkejä saavutuksistasi.\nJätä jälkesi kaupunkiin ja täytä työhuone ylpeydenaiheilla.",
+    "welcome": "Tervetuloa City Genesisiin.",
+    "mayor": "Tässä pelissä olet pormestari ja rakennat oman kaupunkisi.",
+    "mayorOffice": "Tämä huone on toimistosi ja kaupunkisi rakentamisen tukikohta.",
+    "trophies": "Kun kaupunkisi kasvaa, avaat saavutuksia ja tähän huoneeseen kertyy pokaaleja.",
+    "superMayor": "Avaa kaikki saavutukset ja ansaitse Superpormestarin arvonimi.",
     "start": "Aloita kaupungin rakentaminen",
     "skip": "Ohita",
     "tutorialConfirm": "Haluatko aloittaa opetusohjelman?",

@@ -165,9 +165,11 @@
     "menuCitizenList": "Daftar warga"
   },
   "opening": {
-    "welcome": "Selamat datang di City Genesis.\nAnda adalah wali kota. Bersama orang-orang yang menetap di sini, Anda akan menumbuhkan sebuah kota.",
-    "mayorOffice": "Ini adalah ruang kerja Anda sebagai wali kota.\nDari sini, Anda dapat memulai kota baru atau memuat permainan tersimpan.",
-    "trophies": "Seiring perjalanan Anda bermain, piala dan medali atas pencapaian Anda akan dipajang di ruangan ini.\nTorehkan prestasi untuk kota Anda dan penuhi ruangan ini dengan kebanggaan.",
+    "welcome": "Selamat datang di City Genesis.",
+    "mayor": "Dalam game ini, Anda menjadi wali kota dan membangun kota Anda sendiri.",
+    "mayorOffice": "Ruangan ini adalah kantor Anda, markas untuk membangun kota Anda.",
+    "trophies": "Seiring kota Anda berkembang, Anda akan membuka prestasi, dan trofi akan berjajar di ruangan ini.",
+    "superMayor": "Buka semua prestasi dan raih gelar Super Wali Kota.",
     "start": "Mulai membangun kota",
     "skip": "Lewati",
     "tutorialConfirm": "Apakah Anda ingin memulai tutorial?",

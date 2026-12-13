@@ -1,73 +1,58 @@
 /**
- * First-launch caption bar styles.
- * Outer window surface and edge come from `.popup-shell` in App.css;
- * this file defines only the caption layout, large body text, and theme-token action buttons.
+ * First-launch captions drawn straight onto the bottom cinema bar that Unity paints.
+ * The window covers exactly that bar and stays transparent. The bar is black under every UI theme,
+ * so the text and buttons are white instead of theme tokens.
  */
 
-.popup-shell.opening-caption {
+.opening-caption {
   height: 100vh;
-  display: flex;
-  flex-direction: column;
-  padding: clamp(16px, 2.2vw, 28px) clamp(20px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 64vw) minmax(0, 1fr);
+  grid-template-areas: "skip text next";
+  align-items: center;
+  color: #ffffff;
 }
 
+/* 帯の高さは画面の高さに比例するので、文字も帯(このウィンドウ)の高さに合わせる。 */
 .opening-caption-text {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
+  grid-area: text;
   margin: 0;
-  color: var(--ui-text);
-  font-size: clamp(20px, 1.9rem, 32px);
-  line-height: 1.5;
-  text-align: start;
+  font-size: clamp(16px, 21vh, 34px);
+  line-height: 1.4;
+  text-align: center;
   white-space: pre-line;
 }
 
-.opening-caption-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 12px;
-}
-
-.opening-caption-actions button {
+.opening-caption button {
+  padding: 0.4em 1em;
   border: none;
-  border-radius: var(--ui-key-radius);
-  box-shadow: var(--ui-key-edge);
+  background: transparent;
+  color: inherit;
   font-family: inherit;
   font-size: 1rem;
   font-weight: 600;
+  opacity: 0.7;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: opacity 0.15s ease;
 }
 
-.opening-caption-actions button:focus-visible {
-  outline: 2px solid var(--ui-accent);
+.opening-caption button:hover {
+  opacity: 1;
+}
+
+.opening-caption button:focus-visible {
+  outline: 2px solid currentColor;
   outline-offset: 2px;
 }
 
 .opening-skip {
-  padding: 8px 18px;
-  background: var(--ui-key-bg);
-  color: var(--ui-key-fg);
-}
-
-.opening-skip:hover:not(:disabled) {
-  background: var(--ui-key-hover);
+  grid-area: skip;
+  justify-self: start;
+  margin-inline-start: 2vw;
 }
 
 .opening-next {
-  padding: 8px 22px;
-  background: var(--ui-key-on-bg);
-  color: var(--ui-key-on-fg);
-}
-
-.opening-next:hover:not(:disabled) {
-  background: var(--ui-key-on-hover);
-}
-
-.opening-caption-actions button:disabled {
-  cursor: not-allowed;
-  opacity: 0.4;
+  grid-area: next;
+  justify-self: end;
+  margin-inline-end: 2vw;
 }

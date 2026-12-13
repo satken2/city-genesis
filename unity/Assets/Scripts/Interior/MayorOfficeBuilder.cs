@@ -362,6 +362,11 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         }
     }
 
+    public void ShowAllTrophies(bool show)
+    {
+        trophies?.ShowAll(show);
+    }
+
     // 閉じた原形に対し、各シェイプは裾の遅れを含む等間隔の姿勢。
     // スキップや室内の再利用でも、直前の姿勢を残さず指定した開度を再現する。
     private static void SetDrapePose(SkinnedMeshRenderer panel, float opening)

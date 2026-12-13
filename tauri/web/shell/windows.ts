@@ -113,11 +113,11 @@ function hintbarPlacement(): Placement {
   return { x: m.x + (m.width - width) / 2, y: m.y + 4, width, height: HINTBAR_HEIGHT };
 }
 
+/** 字幕は Unity が描く下の黒帯に重ねる。帯の高さの比は `opening.rs` の CINEMA_BAR_RATIO と揃える。 */
 function openingPlacement(): Placement {
   const m = host.monitor();
-  const width = Math.min(m.width * 0.88, 1080);
-  const height = Math.min(m.height, Math.max(155, Math.min(230, m.height * 0.32)));
-  return host.fitToViewport({ x: m.x + (m.width - width) / 2, y: m.y + m.height - height - 24, width, height }, m);
+  const height = m.height * 0.125;
+  return host.fitToViewport({ x: m.x, y: m.y + m.height - height, width: m.width, height }, m);
 }
 
 function tutorialPlacement(): Placement {

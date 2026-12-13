@@ -165,9 +165,11 @@
     "menuCitizenList": "Liste des citoyens"
   },
   "opening": {
-    "welcome": "Bienvenue dans City Genesis.\nVous êtes maire. Avec les habitants qui s’installeront ici, vous ferez grandir la ville.",
-    "mayorOffice": "Voici votre bureau de maire.\nDepuis cette pièce, vous pouvez fonder une nouvelle ville ou charger une partie.",
-    "trophies": "Au fil de vos parties, des trophées et des médailles récompensant vos exploits viendront orner cette pièce.\nMarquez la ville de votre empreinte et faites rayonner votre bureau.",
+    "welcome": "Bienvenue dans City Genesis.",
+    "mayor": "Dans ce jeu, vous devenez maire et bâtissez votre propre ville.",
+    "mayorOffice": "Cette pièce est votre bureau, le point de départ de tous vos projets pour la ville.",
+    "trophies": "En faisant grandir votre ville, vous débloquerez des succès, et des trophées s’aligneront dans cette pièce.",
+    "superMayor": "Débloquez tous les succès pour obtenir le titre de Super Maire.",
     "start": "Commencer à bâtir ma ville",
     "skip": "Passer",
     "tutorialConfirm": "Voulez-vous commencer le tutoriel ?",

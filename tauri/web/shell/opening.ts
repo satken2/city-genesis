@@ -4,8 +4,10 @@ import { sendUiAction } from "./ipc";
 import { loadSettings, saveSettings } from "./settings";
 import { state } from "./state";
 
-// Numeric stage requested from Unity: 0 and 1 are first-launch captions, -1 fades in the mayor's office and opens the menu.
+// Numeric stage requested from Unity: 0 to LAST_SCENE are first-launch captions, -1 fades in the mayor's office and opens the menu.
 let phase: "splash" | "menu" | number = "splash";
+/** 字幕を出す最後の場面。`opening.rs` の LAST_SCENE と揃える。 */
+const LAST_SCENE = 3;
 let presentedStage: number | null = null;
 export const getOpeningStage = () => presentedStage;
 
@@ -58,7 +60,7 @@ export function startWithoutOpening(): void {
 /** Accept skip even while waiting for the next scene to finish rendering. */
 export function advanceOpening(stage: number, skip: boolean): void {
   if (typeof phase !== "number" || phase < 0 || (!skip && phase !== stage)) return;
-  const next = skip || stage === 1 ? -1 : stage + 1;
+  const next = skip || stage === LAST_SCENE ? -1 : stage + 1;
   sendUiAction("opening", null, "opening:stage", { stage: next });
   phase = next;
 }
