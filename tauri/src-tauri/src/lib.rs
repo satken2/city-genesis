@@ -2209,7 +2209,7 @@ pub fn run() {
             let first_launch = !loaded_settings.first_launch_presented;
             if first_launch && !ui_only {
                 let caption = WebviewWindowBuilder::new(app, "opening-caption", WebviewUrl::App("index.html".into()))
-                    .title("City Genesis").decorations(false)
+                    .title("City Genesis").decorations(false).transparent(true).shadow(false)
                     .always_on_top(true).skip_taskbar(true).resizable(false);
                 window::build_placed(caption, opening::placement(target_monitor), false)
                     .expect("failed to create opening caption");

@@ -165,9 +165,11 @@
     "menuCitizenList": "Elenco cittadini"
   },
   "opening": {
-    "welcome": "Benvenuto in City Genesis.\nSei alla guida della città. Insieme a chi verrà a vivere qui, la farai crescere.",
-    "mayorOffice": "Questo è il tuo ufficio alla guida della città.\nDa qui puoi fondare una nuova città o caricare una partita salvata.",
-    "trophies": "Man mano che giochi, in questa stanza verranno esposti trofei e medaglie per i tuoi traguardi.\nLascia il segno sulla città e rendi questo ufficio motivo di orgoglio.",
+    "welcome": "Benvenuto in City Genesis.",
+    "mayor": "In questo gioco guidi il comune e costruisci la tua città.",
+    "mayorOffice": "Questa stanza è il tuo ufficio, la base da cui costruirai la tua città.",
+    "trophies": "Facendo crescere la città sbloccherai obiettivi, e i trofei si allineeranno in questa stanza.",
+    "superMayor": "Sblocca tutti gli obiettivi e conquista il titolo di Super Sindaco.",
     "start": "Inizia a costruire la tua città",
     "skip": "Salta",
     "tutorialConfirm": "Vuoi iniziare il tutorial?",

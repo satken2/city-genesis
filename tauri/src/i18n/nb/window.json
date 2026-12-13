@@ -165,9 +165,11 @@
     "menuCitizenList": "Innbyggerliste"
   },
   "opening": {
-    "welcome": "Velkommen til City Genesis.\nDu er ordfører. Sammen med dem som slår seg ned her, skal du få byen til å vokse.",
-    "mayorOffice": "Dette er ordførerkontoret ditt.\nHerfra kan du starte en ny by eller laste inn et lagret spill.",
-    "trophies": "Etter hvert som du spiller, vil trofeer og medaljer for bragdene dine bli stilt ut i dette rommet.\nSett ditt preg på byen og fyll kontoret med stolthet.",
+    "welcome": "Velkommen til City Genesis.",
+    "mayor": "I dette spillet er du ordfører og bygger din egen by.",
+    "mayorOffice": "Dette rommet er kontoret ditt, utgangspunktet for alt du bygger i byen.",
+    "trophies": "Når byen vokser, låser du opp prestasjoner, og trofeer stilles opp i dette rommet.",
+    "superMayor": "Lås opp alle prestasjonene og sikre deg tittelen Superordfører.",
     "start": "Begynn å bygge byen din",
     "skip": "Hopp over",
     "tutorialConfirm": "Vil du starte opplæringen?",

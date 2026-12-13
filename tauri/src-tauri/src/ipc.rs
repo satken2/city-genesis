@@ -680,7 +680,7 @@ pub fn handle_incoming_message(
             let _ = app.emit("roads:changed", envelope.payload);
         }
         "world:confirm_key" => {
-            // 3D上で押された Enter。Enter で押す確定ボタンを持つ表示中のパネルが、そのボタンを押す(App.tsx)。
+            // 3D上で押された確定キー(Enter。初回起動の導入中は Space も)。Enter で押す確定ボタンを持つ表示中のパネル(App.tsx)と導入の字幕(OpeningCaption.tsx)が受け取る。
             let _ = app.emit("world:confirm_key", envelope.payload);
         }
         "edit_path:select_split_point" => {

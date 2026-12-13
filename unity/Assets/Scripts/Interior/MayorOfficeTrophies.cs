@@ -70,6 +70,7 @@ internal sealed class MayorOfficeTrophies : IDisposable
     private readonly InteriorHotspot[] spots;
     private readonly Material material;
     private readonly Material preview;
+    private bool showAll;
 
     public Transform Root { get; }
 
@@ -127,7 +128,14 @@ internal sealed class MayorOfficeTrophies : IDisposable
     public void Refresh()
     {
         foreach (var spot in spots)
-            spot.SetHoverPreview(steam != null && steam.IsAchievementUnlocked(spot.HotspotId) ? null : preview);
+            spot.SetHoverPreview(showAll || (steam != null && steam.IsAchievementUnlocked(spot.HotspotId)) ? null : preview);
+    }
+
+    // 初回起動の導入の映像では、未解除のものも含めてすべての展示を解除済みと同じ見た目で並べる。
+    public void ShowAll(bool show)
+    {
+        showAll = show;
+        Refresh();
     }
 
     public void Dispose()

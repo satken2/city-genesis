@@ -165,9 +165,11 @@
     "menuCitizenList": "Burgerlijst"
   },
   "opening": {
-    "welcome": "Welkom bij City Genesis.\nJij bent de burgemeester. Samen met de mensen die hier komen wonen, laat je de stad groeien.",
-    "mayorOffice": "Dit is jouw burgemeesterskamer.\nVan hieruit kun je een nieuwe stad starten of een opgeslagen spel laden.",
-    "trophies": "Naarmate je verder speelt, worden trofeeën en medailles voor je prestaties in deze kamer tentoongesteld.\nDruk je stempel op de stad en maak deze kamer iets om trots op te zijn.",
+    "welcome": "Welkom bij City Genesis.",
+    "mayor": "In dit spel ben jij de burgemeester en bouw je je eigen stad.",
+    "mayorOffice": "Deze kamer is jouw kantoor, de uitvalsbasis voor het bouwen van je stad.",
+    "trophies": "Naarmate je stad groeit, ontgrendel je prestaties en verschijnen er trofeeën in deze kamer.",
+    "superMayor": "Ontgrendel alle prestaties en verdien de titel Superburgemeester.",
     "start": "Begin met bouwen",
     "skip": "Overslaan",
     "tutorialConfirm": "Wil je de tutorial starten?",

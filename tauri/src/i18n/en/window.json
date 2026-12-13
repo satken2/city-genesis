@@ -165,9 +165,11 @@
     "menuCitizenList": "Citizen list"
   },
   "opening": {
-    "welcome": "Welcome to City Genesis.\nYou’re the mayor. Together with the people who settle here, you’ll grow a city.",
-    "mayorOffice": "This is your office as mayor.\nFrom here, you can start a new city or load a saved game.",
-    "trophies": "As you play, trophies and medals honoring your achievements will be displayed in this room.\nLeave your mark on the city and fill this office with pride.",
+    "welcome": "Welcome to City Genesis.",
+    "mayor": "In this game, you become the mayor and build a city of your own.",
+    "mayorOffice": "This room is your office, the base for all your city building.",
+    "trophies": "As your city grows, you’ll unlock achievements, and trophies will line up in this room.",
+    "superMayor": "Unlock every achievement and earn the title of Super Mayor.",
     "start": "Start building your city",
     "skip": "Skip",
     "tutorialConfirm": "Would you like to start the tutorial?",

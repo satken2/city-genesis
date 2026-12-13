@@ -165,9 +165,11 @@
     "menuCitizenList": "Danh sách công dân"
   },
   "opening": {
-    "welcome": "Chào mừng đến với City Genesis.\nBạn là thị trưởng. Cùng những người đến đây sinh sống, bạn sẽ gây dựng một thành phố.",
-    "mayorOffice": "Đây là phòng làm việc của bạn trên cương vị thị trưởng.\nTừ đây, bạn có thể bắt đầu một thành phố mới hoặc tải lại trò chơi đã lưu.",
-    "trophies": "Trong quá trình chơi, những chiếc cúp và huân chương ghi nhận thành tựu của bạn sẽ được trưng bày tại căn phòng này.\nHãy để lại dấu ấn cho thành phố và tô điểm căn phòng thật rực rỡ nhé.",
+    "welcome": "Chào mừng đến với City Genesis.",
+    "mayor": "Trong trò chơi này, bạn sẽ trở thành thị trưởng và xây dựng thành phố của riêng mình.",
+    "mayorOffice": "Căn phòng này là văn phòng của bạn, nơi khởi đầu cho mọi công cuộc xây dựng thành phố.",
+    "trophies": "Khi thành phố phát triển, bạn sẽ mở khóa thành tựu và những chiếc cúp sẽ lần lượt được bày trong căn phòng này.",
+    "superMayor": "Hãy mở khóa mọi thành tựu và giành lấy danh hiệu Siêu Thị trưởng.",
     "start": "Bắt đầu xây thành phố",
     "skip": "Bỏ qua",
     "tutorialConfirm": "Bạn có muốn bắt đầu phần hướng dẫn không?",

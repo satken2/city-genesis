@@ -165,9 +165,11 @@
     "menuCitizenList": "Polgárlista"
   },
   "opening": {
-    "welcome": "Üdvözlünk a City Genesisben!\nTe vagy a polgármester. Az ide költözőkkel együtt építheted fel a várost.",
-    "mayorOffice": "Ez a polgármesteri irodád.\nInnen új várost indíthatsz, vagy betölthetsz egy mentett játékot.",
-    "trophies": "A játék során elért eredményeidért kapott trófeák és kitüntetések ebben a szobában kapnak helyet.\nHagyd rajta a kézjegyed a városon, és töltsd meg ezt az irodát büszkeséggel.",
+    "welcome": "Üdvözlünk a City Genesisben!",
+    "mayor": "Ebben a játékban te leszel a polgármester, és felépíted a saját városodat.",
+    "mayorOffice": "Ez a szoba az irodád, innen irányítod a városépítést.",
+    "trophies": "Ahogy a városod fejlődik, teljesítményeket oldasz fel, és ebben a szobában sorakoznak majd a trófeák.",
+    "superMayor": "Oldd fel az összes teljesítményt, és szerezd meg a Szuperpolgármester címet!",
     "start": "Városépítés megkezdése",
     "skip": "Kihagyás",
     "tutorialConfirm": "Szeretnéd elindítani az oktatóanyagot?",

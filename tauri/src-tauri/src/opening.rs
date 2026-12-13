@@ -1,6 +1,11 @@
 use crate::{ipc, monitor_frame, settings, state::SharedState, window};
 use tauri::{AppHandle, Emitter, LogicalPosition, LogicalSize, Manager, Monitor};
 
+/// 字幕を出す最後の場面。Unity の `InteriorMode.OpeningScenes` と React の `captionsByStage` の場面の数と揃える。
+const LAST_SCENE: u8 = 3;
+/// 字幕ウィンドウを重ねる下の黒帯の高さ(画面の高さに対する比)。Unity の `InteriorMode.CinemaBarRatio` と揃える。
+const CINEMA_BAR_RATIO: f64 = 0.125;
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Phase {
     Setup,
@@ -23,18 +28,18 @@ impl Phase {
     fn advance(self, from: u8, skip: bool) -> Option<Self> {
         match self {
             Self::Scene(_) if skip => Some(Self::Ending),
-            Self::Scene(current) if current == from => Some(if from == 1 { Self::Ending } else { Self::Scene(from + 1) }),
+            Self::Scene(current) if current == from => Some(if from == LAST_SCENE { Self::Ending } else { Self::Scene(from + 1) }),
             _ => None,
         }
     }
 }
 
+/// 字幕は Unity が描く下の黒帯に、背景なしの文字で重ねる。
 pub fn placement(monitor: Option<&Monitor>) -> window::Placement {
     let (pos, size) = monitor_frame(monitor);
-    let width = (size.width * 0.88).min(1080.0);
-    let height = (size.height * 0.32).clamp(155.0, 230.0).min(size.height);
-    window::Placement::on_monitor(monitor, LogicalSize::new(width, height),
-        LogicalPosition::new(pos.x + (size.width - width) / 2.0, pos.y + size.height - height - 24.0))
+    let height = size.height * CINEMA_BAR_RATIO;
+    window::Placement::on_monitor(monitor, LogicalSize::new(size.width, height),
+        LogicalPosition::new(pos.x, pos.y + size.height - height))
 }
 
 pub fn is_menu_active(state: &SharedState) -> bool {
@@ -173,10 +178,11 @@ mod tests {
         assert_eq!(Phase::Splash { first_launch: false }.stage(), None);
         assert_eq!(Phase::Scene(0).advance(0, false), Some(Phase::Scene(1)));
         assert_eq!(Phase::Scene(1).advance(0, false), None);
-        assert_eq!(Phase::Scene(1).advance(1, false), Some(Phase::Ending));
+        assert_eq!(Phase::Scene(1).advance(1, false), Some(Phase::Scene(2)));
+        assert_eq!(Phase::Scene(3).advance(3, false), Some(Phase::Ending));
         assert_eq!(Phase::Scene(0).advance(0, true), Some(Phase::Ending));
-        assert_eq!(Phase::Scene(1).advance(0, true), Some(Phase::Ending));
-        assert_eq!(Phase::Ending.advance(1, true), None);
+        assert_eq!(Phase::Scene(2).advance(1, true), Some(Phase::Ending));
+        assert_eq!(Phase::Ending.advance(3, true), None);
         assert_eq!(Phase::Ending.stage(), Some(-1));
         assert_eq!(Phase::Menu.stage(), None);
     }

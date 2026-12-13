@@ -165,9 +165,11 @@
     "menuCitizenList": "Vatandaş listesi"
   },
   "opening": {
-    "welcome": "City Genesis’e hoş geldiniz.\nBelediye başkanı sizsiniz. Buraya yerleşen insanlarla birlikte şehri büyüteceksiniz.",
-    "mayorOffice": "Burası belediye başkanı olarak makam odanız.\nBuradan yeni bir şehir kurabilir veya kayıtlı bir oyunu yükleyebilirsiniz.",
-    "trophies": "Oynadıkça başarılarınızı onurlandıran kupalar ve madalyalar bu odada sergilenecek.\nŞehre izinizi bırakın ve bu odayı gururla doldurun.",
+    "welcome": "City Genesis’e hoş geldiniz.",
+    "mayor": "Bu oyunda belediye başkanı olarak kendi şehrinizi kuruyorsunuz.",
+    "mayorOffice": "Bu oda sizin ofisiniz; şehir kurma serüveninizin merkezi burası.",
+    "trophies": "Şehrinizi büyüttükçe başarımların kilidi açılacak ve bu odada kupalar sıralanacak.",
+    "superMayor": "Tüm başarımların kilidini açın ve Süper Belediye Başkanı unvanını kazanın.",
     "start": "Şehri kurmaya başla",
     "skip": "Atla",
     "tutorialConfirm": "Eğitimi başlatmak ister misiniz?",
