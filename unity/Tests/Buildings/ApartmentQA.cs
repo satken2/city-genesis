@@ -11,7 +11,7 @@ public static partial class RoadsideStoreQA
     static Vector2[] Box(float x, float z, float width, float depth) => new[] {
         new Vector2(x,z), new Vector2(x+width,z), new Vector2(x+width,z+depth), new Vector2(x,z+depth) };
 
-    static void EntranceLots(Vector3 center, Func<Material, Material> offset, int buildingType)
+    static void EntranceLots(Vector3 center, Func<Material, Material> offset, Material roadSurface, Material parking, Material grass, int buildingType)
     {
         var layout = assembly.GetType("OpenSpaceLayout");
         var builder = assembly.GetType("OpenSpaceBuildingMeshBuilder");
@@ -27,7 +27,7 @@ public static partial class RoadsideStoreQA
         var street = GameObject.CreatePrimitive(PrimitiveType.Cube);
         UnityEngine.Object.DestroyImmediate(street.GetComponent<Collider>());
         street.transform.localScale = new Vector3(120, .1f, 7);
-        street.GetComponent<Renderer>().sharedMaterial = new Material(Shader.Find("Custom/DepthOffsetLit")) { color = new Color(.36f,.37f,.39f) };
+        street.GetComponent<Renderer>().sharedMaterial = roadSurface;
         var cases = new (string name, Vector2[] lot, Vector2[] body, int minimum)[] {
             ("front", road, Box(-10,-6,20,24), 5),
             ("rear", road, Box(-13,-18,20,24), 5),
@@ -59,6 +59,8 @@ public static partial class RoadsideStoreQA
             foreach (var key in new[]{"site_asphalt","site_grass","site_curb","site_paving","site_stop","site_marking","site_tree1","site_car1","site_shrub1"})
                 Require(parts.ContainsKey(key),prefix + "/" + n + ": " + key);
             var sizes = parts.ToDictionary(p=>p.Key,p=>Size(p.Value));
+            Require(offset(parts["site_asphalt"].GetComponentInChildren<Renderer>().sharedMaterial) == parking, prefix + " site asphalt");
+            Require(offset(parts["site_grass"].GetComponentInChildren<Renderer>().sharedMaterial) == grass, prefix + " site grass");
             var sites = variant == 2008 ? new (string name, Vector2[] lot, Vector2[] body, int minimum)[] {
                 ("front", Box(-42,-46,84,92), Box(-34,-14,57,53), 40),
                 ("compact", Box(-27,-27,54,54), Box(-24,-18,43,43), 8),
@@ -115,6 +117,11 @@ public static partial class RoadsideStoreQA
                 if(c.name=="rear") Require(stops.All(p=>Pos(p).y>6),name+" rear stalls");
                 bool Asphalt(float x,float z) => surfaces.Any(s=>(string)Field(s,"Material")=="site_asphalt" &&
                     Inside((Vector2[])Field(s,"Polygon"),new Vector2(x,z)));
+                if (c.name=="front" && variant!=2008 && variant!=2017)
+                {
+                    float side=Asphalt(13,-19)?1:-1;
+                    Require(Asphalt(side*11,-19.95f) && !Asphalt(side*11,-19.1f),name+" rounded driveway");
+                }
                 if(variant==2008 && c.name=="front")
                 {
                     Require(stops.Select(p=>Mathf.RoundToInt(Pos(p).y)).Distinct().Count()>=2,name+" multiple rows");
@@ -169,6 +176,14 @@ public static partial class RoadsideStoreQA
                     go.AddComponent<MeshRenderer>().sharedMaterials=materials.Select(offset).ToArray();
                     var target = center + new Vector3((facade[0].x+facade[1].x)*.5f,variant==2008?3.7f:buildingType==16?2.8f:1.7f,c.body[0].y);
                     Capture(name+"-"+lod,target,variant==2008?12f:6.5f,16f,18f);
+                    if (name=="a2003-0-front" && lod=="Close")
+                    {
+                        float side = Asphalt(13,-19) ? 1 : -1;
+                        var corner = center + new Vector3(side * 11.15f, .1f, -18.9f);
+                        Capture(name+"-driveway",center + new Vector3(side * 6.8f, .85f, -14.4f),4.5f,21f,-28f*side);
+                        Capture(name+"-curb",corner,2.7f,31f,-135f*side);
+                        Capture(name+"-detail",corner,1.25f,38f,-125f*side);
+                    }
                     if(lod=="Normal") Capture(name,center+Vector3.up*(floors*floorHeight*.32f),Mathf.Max(c.lot.Max(p=>p.magnitude)*.92f, floors*floorHeight*.9f),41f,c.name=="rear"?208f:23f);
                     UnityEngine.Object.DestroyImmediate(go);
                     UnityEngine.Object.DestroyImmediate(mesh);

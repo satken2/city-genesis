@@ -655,8 +655,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         return lift;
     }
     /// <summary>
-    /// Triangulate surfaces counterclockwise: ear clipping, or constrained Delaunay for holes and for rings where ear clipping finds
-    /// no ear (long thin bands whose collinear vertices a parcel's rotation leaves slightly off their line).
+    /// 面を反時計回りに三角形分割する。穴がある面や曲がった縁石、耳切り法で分割できない細い帯には
+    /// 制約付きドロネー分割を使う。
     /// Repairs float-rounded rings with Buffer(0) and drops degenerate surfaces that still fail triangulation.
     /// </summary>
     public static void Triangulate(OpenSpaceLayout.Surface surface,out List<Vector2> points,out List<int> triangles)
@@ -664,7 +664,10 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         points=new List<Vector2>();triangles=new List<int>();
         if(surface.Polygon==null || surface.Polygon.Length<3)return;
         bool plain=surface.Holes==null || surface.Holes.Length==0;
-        if(plain)
+        // 丸めた縁石を端から順に切ると、角の頂点ごとに敷地を横断する細長い三角形ができる。
+        // 地形との交点が増えないよう、近い頂点同士を結ぶ制約付きドロネー分割に回す。
+        bool lotEdge=surface.Material=="site_curb" || surface.Side=="site_curb";
+        if(plain && (!lotEdge || surface.Polygon.Length<=4))
         {
             var outer=Oriented(surface.Polygon,true);
             var ears=BuildingMeshBuilder.TriangulateEarClip(outer);
@@ -770,24 +773,29 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         void Wall(Vector2[] ring)
         {
             float along=0;
+            Vector2 previous=Vector2.zero;
             for(int i=0;i<ring.Length;i++)
             {
                 Vector2 a=ring[i],b=ring[(i+1)%ring.Length];
                 float length=Vector2.Distance(a,b);
+                if(length<.00001f)continue;
                 int steps=Mathf.Max(1,Mathf.CeilToInt(length/SideStep));
-                for(int k=0;k<steps;k++)
+                // 建物への結合時に法線を再計算する。地形の分割点と緩い曲がりでは頂点を共有して
+                // 側面の陰影をつなぎ、縁石の切り口や直角では頂点を分けて稜線を残す。
+                Vector2 direction=(b-a)/length;
+                bool join=Vector2.Dot(previous,direction)>.8f;
+                for(int k=join?1:0;k<=steps;k++)
                 {
-                    Vector2 p0=Vector2.Lerp(a,b,k/(float)steps),p1=Vector2.Lerp(a,b,(k+1)/(float)steps);
-                    float g0=Ground(p0),g1=Ground(p1);
-                    int start=vertices.Count;
-                    vertices.Add(new Vector3(p0.x,g0-SideFooting,p0.y));vertices.Add(new Vector3(p0.x,g0+top,p0.y));
-                    vertices.Add(new Vector3(p1.x,g1+top,p1.y));vertices.Add(new Vector3(p1.x,g1-SideFooting,p1.y));
-                    float u0=along+length*k/steps,u1=along+length*(k+1)/steps;
-                    uv.Add(new Vector2(u0,0));uv.Add(new Vector2(u0,top+SideFooting));uv.Add(new Vector2(u1,top+SideFooting));uv.Add(new Vector2(u1,0));
-                    // On a CCW perimeter edge a→b, this ordering gives a rightward (exterior) normal.
-                    indices.Add(start);indices.Add(start+1);indices.Add(start+2);
-                    indices.Add(start);indices.Add(start+2);indices.Add(start+3);
+                    Vector2 p=Vector2.Lerp(a,b,k/(float)steps);
+                    float ground=Ground(p),u=along+length*k/steps;
+                    int start=vertices.Count-2;
+                    vertices.Add(new Vector3(p.x,ground-SideFooting,p.y));vertices.Add(new Vector3(p.x,ground+top,p.y));
+                    uv.Add(new Vector2(u,0));uv.Add(new Vector2(u,top+SideFooting));
+                    if(k==0)continue;
+                    indices.Add(start);indices.Add(start+1);indices.Add(start+3);
+                    indices.Add(start);indices.Add(start+3);indices.Add(start+2);
                 }
+                previous=direction;
                 along+=length;
             }
         }

@@ -393,6 +393,8 @@ public static class ModularBodyBuilder
             : BuildingMeshUtils.CurrentDrawLod == DrawLod.Close ? GROUND_PANEL_EXACT : GROUND_PANEL_TOLERANCE;
         if (BuildingExteriorRenderer.Capture != null)
         {
+            // 別描画の床は建物本体のマテリアル差し替えを通らない。
+            material = BuildingManager.GetSiteMaterial(material) ?? material;
             BuildingExteriorRenderer.Capture.Add((meshes, materials, temporary) =>
                 AddGroundPanelMesh(polygon, material, centerPointWorld, tolerance, meshes, materials, temporary));
             return;

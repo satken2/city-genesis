@@ -19,6 +19,7 @@ Shader "Custom/RoadSurface"
         [HideInInspector] _Cull("Cull", Float) = 2
         [HideInInspector] _ZWrite("ZWrite", Float) = 1
         [HideInInspector] _Surface("Surface", Float) = 0
+        [HideInInspector] _SlopeOffset("Slope Offset", Float) = 0
         _RoadPageTable("Marking Page Table", 2D) = "black" {}
         _RoadPaintEnabled("Paint Enabled", Float) = 0
     }
@@ -29,8 +30,8 @@ Shader "Custom/RoadSurface"
         {
             Name "ForwardLit"
             Tags { "LightMode"="UniversalForward" }
-            // 傾き依存の補正は反復するbodyの端面を路面より手前へ出すため、一定量の補正だけを使う。
-            Cull Back ZWrite On Offset 0, -1
+            // 道路は反復する部材の端面が浮かないよう一定量だけ補正する。敷地の舗装は下地と同じ傾き補正を使う。
+            Cull Back ZWrite On Offset [_SlopeOffset], -1
             HLSLPROGRAM
             #pragma target 4.5
             #pragma vertex RoadVertex

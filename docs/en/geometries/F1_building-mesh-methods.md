@@ -19,6 +19,8 @@ Roofs are generated without shape parts, taking surface material from `ceil` and
 
 A modular building whose appearance folder has the stall lines' material `site_marking` draws the parking lot together with the other grounds around the building. The placement plan is built and its parts are held as for [gas stations](#gas-stations), treating the parcel edge that the footprint's front edge faces as the road-facing edge. On a graded parcel the layout stays on level ground.
 
+To preserve stall width, the layout rounds the corners of planted strips that project into driveways and entrances. The pavement and curbs follow the same outline. Short edges use smaller curves to preserve narrow strips.
+
 Each parked car `site_car1`… is drawn only while the building's operation rate exceeds the rate fixed for its stall. The more a building operates, the more cars stand in its lot, and a paused or vacant building has none. The number of stalls drawn does not affect simulated parking capacity.
 
 #### Apartments, offices, shops, and hotels

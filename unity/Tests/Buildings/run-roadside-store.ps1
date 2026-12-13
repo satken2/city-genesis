@@ -51,6 +51,11 @@ New-Item -ItemType Directory -Path "$qaRoot/Assets/Shaders" -Force | Out-Null
 $offsetShader = Get-Content -LiteralPath "$unityRoot/Assets/Resources/Shaders/DepthOffsetLit.shader" -Raw -Encoding UTF8
 Copy-Item "$unityRoot/Assets/Resources/Shaders/DepthOffsetLit.shader*" "$qaRoot/Assets/Shaders" -Force
 Copy-Item "$unityRoot/Assets/Shaders/Foliage.hlsl*" "$qaRoot/Assets/Shaders" -Force
+New-Item -ItemType Directory -Path "$qaRoot/Assets/Resources/Textures" -Force | Out-Null
+Copy-Item "$unityRoot/Assets/Resources/PATH_ASPHALT.mat*", "$unityRoot/Assets/Resources/BD_GRASS.mat*" "$qaRoot/Assets/Resources" -Force
+Copy-Item "$unityRoot/Assets/Resources/Textures/path-asphalt-*", "$unityRoot/Assets/Resources/Textures/site-grass-*" "$qaRoot/Assets/Resources/Textures" -Force
+Copy-Item "$unityRoot/Assets/Resources/Shaders/RoadSurface.shader*", "$unityRoot/Assets/Resources/Shaders/PathTriplanarLit.shader*" "$qaRoot/Assets/Resources/Shaders" -Force
+Copy-Item "$unityRoot/Assets/Shaders/RoadSurface.hlsl*" "$qaRoot/Assets/Shaders" -Force
 $terrainShader = $offsetShader.Replace('Shader "Custom/DepthOffsetLit"', 'Shader "Tests/DepthOffsetTerrainQA"').Replace('Offset -1, -1', 'Offset 1, 1')
 [IO.File]::WriteAllText("$qaRoot/Assets/Shaders/DepthOffsetTerrainQA.shader", $terrainShader)
 $manifest = Get-Content "$unityRoot/Packages/manifest.json" -Raw | ConvertFrom-Json

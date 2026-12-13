@@ -12,7 +12,9 @@ Ground panels alone may be omitted. They apply only to buildings with master `dr
 
 ## Buildings and paths
 
-Buildings unify part materials to the first instance read for each name and shader during mesh combination, and at render time create one shared depth-offset copy per original material and share it across all buildings (exterior parts keep their original materials as-is). They are not replaced by materials looked up by name. Each building combines into one mesh and groups faces by material instance to reduce draws, so same-named faces from parts in different files combine.
+When combining meshes, buildings use the first material instance found for each name and shader pair. Faces using the same instance are grouped to reduce draw calls. At render time, buildings generally share one depth-offset copy per original material. Exterior parts drawn separately keep their original materials.
+
+Ground panels and paved areas use the same surface materials even when drawn separately from the building. Both `PATH_ASPHALT` and `BD_ASPHALT_FLOOR` use a building-specific copy of the road's `PATH_ASPHALT` with the same road surface shader, color and texture scale. The copy omits road markings and streetlight emission. The lot draws its own stall lines. Lawns use the named material `BD_GRASS`. Both surfaces project color and normal maps in world space so the textures stay continuous across faces split to follow the terrain.
 
 Trees embedded in buildings keep their shared `CityGenesis/Foliage` leaf materials. The shader uses vertex color alpha to identify leaf cards and the cutout texture to shape both the leaves and their shadows. When combining prebuilt buildings that include foliage, Unity also preserves the normals authored to follow the curvature of the canopy.
 

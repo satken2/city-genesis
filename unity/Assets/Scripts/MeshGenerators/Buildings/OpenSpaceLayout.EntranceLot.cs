@@ -87,10 +87,7 @@ public static partial class OpenSpaceLayout
                 parking = drive.IsEmpty ? row : Union(drive, row);
             }
             if (!parking.IsEmpty)
-            {
-                parking = Minus(And(site, parking).Buffer(0), walk);
-                Emit(plan, f, parking, "site_asphalt", .01f);
-            }
+                parking = EmitLotAsphalt(plan, f, site, And(site, parking).Buffer(0), walk);
         }
 
         // 玄関脇の店先や庇の下にも舗装を続ける。浅い前庭では駐車列の手前までに収める。
@@ -113,7 +110,7 @@ public static partial class OpenSpaceLayout
         Geometry green = Minus(site, Union(paths, walls));
         if (green.IsEmpty) return plan;
         if (!paths.IsEmpty)
-            Emit(plan, f, And(green, paths.Buffer(.14, Mitre())), "site_curb", .105f, "site_curb");
+            Emit(plan, f, And(green, paths.Buffer(.14, LotRound())), "site_curb", .105f, "site_curb");
         PlantEntranceLot(plan, f, sizes, green, seed);
         return plan;
     }

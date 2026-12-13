@@ -128,28 +128,48 @@ public static partial class RoadsideStoreQA
         return inside;
     }
 
+    // 本編では床だけを後から描く。建物本体の差し替えを経なくても同じ材質が届くことを確認する。
+    static void CheckDeferredFloor(Material source, Material expected)
+    {
+        var capture = assembly.GetType("BuildingExteriorRenderer").GetField("Capture", BindingFlags.Static | BindingFlags.NonPublic);
+        var jobs = (IList)Activator.CreateInstance(capture.FieldType);
+        var temporary = new List<Mesh>();
+        var materials = new List<Material>();
+        try
+        {
+            capture.SetValue(null, jobs);
+            assembly.GetType("ModularBodyBuilder").GetMethod("AppendGroundPanel").Invoke(null,
+                new object[] { Box(-3,-3,6,6), source, Vector3.zero, false, null, null, null });
+            ((Delegate)jobs[0]).DynamicInvoke(new List<CombineInstance>(), materials, temporary);
+            Require(materials.Single() == expected, "Deferred ground " + source.name);
+        }
+        finally
+        {
+            capture.SetValue(null, null);
+            foreach (Mesh mesh in temporary) UnityEngine.Object.DestroyImmediate(mesh);
+        }
+    }
+
     static void Suite()
     {
         // Same depth offsets as the game: buildings use Custom/DepthOffsetLit (-1,-1) and the terrain is pushed back (1,1).
         var lit = Shader.Find("Custom/DepthOffsetLit");
         var terrainShader = Shader.Find("Tests/DepthOffsetTerrainQA");
         Require(lit != null && terrainShader != null, "Missing depth-offset shaders");
-        var converted = new Dictionary<Material, Material>();
-        Material Offset(Material source)
-        {
-            // The leaves of the planting keep their own shader.
-            if (source == null || source.shader == lit || source.shader.name.Contains("Foliage")) return source;
-            if (!converted.TryGetValue(source, out Material material))
-            {
-                converted[source] = material = new Material(source) { shader = lit };
-                // 看板などの標準シェーダーの画像と色を、本編の深度オフセット用シェーダーへ引き継ぐ。
-                if (source.HasProperty("_MainTex") && source.GetTexture("_MainTex") is Texture texture)
-                    material.SetTexture("_BaseMap", texture);
-                if (source.HasProperty("_Color") && !source.HasProperty("_BaseColor"))
-                    material.SetColor("_BaseColor",source.GetColor("_Color"));
-            }
-            return material;
-        }
+        const BindingFlags hidden = BindingFlags.Static | BindingFlags.NonPublic;
+        var resolve = assembly.GetType("BuildingManager").GetMethod("GetSharedDepthOffsetMaterials", hidden);
+        Material Offset(Material source) => ((Material[])resolve.Invoke(null, new object[] { new[] { source } }))[0];
+        var asphalt = Resources.Load<Material>("PATH_ASPHALT");
+        var road = (Material)assembly.GetType("RoadMarkingSurface").GetMethod("SurfaceMaterial", hidden).Invoke(null, new object[] { asphalt });
+        var parking = Offset(asphalt);
+        Require(road != parking && parking != asphalt && road.shader.name == "Custom/RoadSurface" && parking.shader == road.shader, "Separate site asphalt");
+        Require(road.color == parking.color && parking.GetFloat("_RoadPaintEnabled") == 0, "Asphalt tint and paint");
+        Require(road.GetFloat("_SlopeOffset") == 0 && parking.GetFloat("_SlopeOffset") == -1, "Asphalt above lawn");
+        Require(parking.GetTextureScale("_BaseMap") == road.GetTextureScale("_BaseMap"), "Asphalt scale");
+        foreach (string slot in new[] { "_BaseMap", "_BumpMap" })
+            Require(road.GetTexture(slot) != null && parking.GetTexture(slot) == road.GetTexture(slot), "Asphalt " + slot);
+        var grass = Resources.Load<Material>("BD_GRASS");
+        Require(grass.shader.name == "Custom/PathTriplanarLit" && grass.GetTexture("_BaseMap") && grass.GetTexture("_BumpMap"), "Grass maps");
         var layout = assembly.GetType("OpenSpaceLayout");
         var lotBuilder = assembly.GetType("OpenSpaceBuildingMeshBuilder");
         var bodyBuilder = assembly.GetType("ModularBuildingMeshBuilder");
@@ -186,7 +206,7 @@ public static partial class RoadsideStoreQA
         if (!output.EndsWith("/RoadsideStoreQA"))
         {
             Shape((x,z) => 70);
-            EntranceLots(new Vector3(0, Ground(0,0), 0), Offset, output.EndsWith("/OfficeQA") ? 16 : output.EndsWith("/RetailQA") ? 4 : 1);
+            EntranceLots(new Vector3(0, Ground(0,0), 0), Offset, road, parking, grass, output.EndsWith("/OfficeQA") ? 16 : output.EndsWith("/RetailQA") ? 4 : 1);
             UnityEngine.Object.DestroyImmediate(terrainObject);
             return;
         }
@@ -203,6 +223,10 @@ public static partial class RoadsideStoreQA
         var floor = (GameObject)utils.GetMethod("GetPartNoPosition").Invoke(null, new object[] { Prefix, "floor", 0, true });
         Require(floor != null, "Missing part floor");
         Material floorSource = floor.GetComponentInChildren<Renderer>().sharedMaterial;
+        Require(Offset(floorSource) == parking, "Asphalt floor " + floorSource.name);
+        Require(Offset(parts["site_grass"].GetComponentInChildren<Renderer>().sharedMaterial) == grass, "Planted strip");
+        CheckDeferredFloor(floorSource, parking);
+        CheckDeferredFloor(parts["site_grass"].GetComponentInChildren<Renderer>().sharedMaterial, grass);
 
         // (name, parcel with the road-facing edge first, footprint from the core's setback shape with a floor of 300 m2, least stalls expected)
         var cases = new (string name, Vector2[] parcel, Vector2[] footprint, int stalls)[]
@@ -265,6 +289,12 @@ public static partial class RoadsideStoreQA
             if (!props.Any(p => Part(p).StartsWith("site_shrub"))) unexpected.Add(name + ": no shrub in the planted strip");
             if (cars == 0) unexpected.Add(name + ": no stall ever takes a car");
             var surfaces = ((IEnumerable)Field(plan, "Surfaces")).Cast<object>().ToList();
+            if (item.name == "medium")
+            {
+                var island = surfaces.Where(s => (string)Field(s, "Material") == "site_grass")
+                    .Select(s => (Vector2[])Field(s, "Polygon")).Single(ring => Inside(ring, new Vector2(0, -22)));
+                Require(island.Length >= 12 && island.Length <= 24, "Rounded planting strip " + island.Length);
+            }
             Require(surfaces.Count(s => (string)Field(s, "Material") == "site_marking") == stalls * 2, name + ": a stall does not have its two lines");
 
             // Parcels lie at any angle: the same lot turned keeps its stalls, and every surface triangulates to its own area
@@ -334,6 +364,7 @@ public static partial class RoadsideStoreQA
                 Capture(name + tag, center, radius * .8f, 42f, inward + 25f);
                 if (rate == 1f)
                 {
+                    if (item.name == "medium") Capture(name + "-curb", new Vector3(9.7f, Ground(9.7f,-21.5f), -21.5f), 1.9f, 29f, -138f);
                     Capture(name + "-street", center, Mathf.Min(radius * .6f, 28f), 12f, inward - 30f);
                     Capture(name + "-front", new Vector3(door.x, Ground(door.x, door.y) + 1.5f, door.y), 10f, 14f, inward + 20f);
                     Capture(name + "-rear", center, radius * .8f, 35f, inward + 200f);

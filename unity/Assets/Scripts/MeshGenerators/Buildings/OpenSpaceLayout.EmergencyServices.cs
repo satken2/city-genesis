@@ -72,7 +72,7 @@ public static partial class OpenSpaceLayout
                 if (!withGarage || annex.x > garage.x || !Attach(left + width - garage.x * .5, setback + garage.y))
                     Attach(door, apron + main.y);
             }
-            Emit(plan, f, paved, "site_asphalt", .01f);
+            paved = EmitLotAsphalt(plan, f, site, paved);
             Emit(plan, f, Union(Rect(door - 1.45, 0, door + 1.45, apron),
                 Rect(left, apron - 1.25, left + main.x, apron)), "site_paving", .04f);
             // 駐車枠の後方に必要な車路は、浅い前庭では道路と共用する。
@@ -91,7 +91,7 @@ public static partial class OpenSpaceLayout
             Geometry green = Minus(site, paved);
             if (!green.IsEmpty)
             {
-                Emit(plan, f, And(green, paved.Buffer(.16, Mitre())), "site_curb", .1f, "site_curb");
+                Emit(plan, f, And(green, paved.Buffer(.16, LotRound())), "site_curb", .1f, "site_curb");
                 PlantEntranceLot(plan, f, sizes, green, seed);
             }
             return true;

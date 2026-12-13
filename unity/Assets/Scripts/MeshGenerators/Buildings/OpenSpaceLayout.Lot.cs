@@ -124,6 +124,75 @@ public static partial class OpenSpaceLayout
         return plan;
     }
 
+    static BufferParameters LotRound() => new BufferParameters { JoinStyle = JoinStyle.Round, QuadrantSegments = 3 };
+
+    // 駐車枠の白線は舗装の端まで届く。植栽帯が車路へ張り出す角だけを切り、舗装と縁石で境界を共有する。
+    // 全体を一度縮めてから膨らませると、狭い敷地の細い植栽帯や出入口の脇が消えてしまう。
+    static Geometry RoundLotCorners(Geometry site, Geometry paved)
+    {
+        if (paved.IsEmpty) return paved;
+        var green = Minus(site, paved);
+        bool changed = false;
+        LinearRing RoundRing(LineString ring, bool hole)
+        {
+            var points = Oriented(ring.Coordinates, hole);
+            int count = points.Length - 1;
+            var result = new List<Coordinate>(points.Length);
+            for (int i = 0; i < count; i++)
+            {
+                var a = points[(i + count - 1) % count];
+                var b = points[i];
+                var c = points[i + 1];
+                double u = a.Distance(b), v = c.Distance(b);
+                double reach = Math.Min(.85, .45 * Math.Min(u, v));
+                double turn = (b.X - a.X) * (c.Y - b.Y) - (b.Y - a.Y) * (c.X - b.X);
+                // 隅切りの面が Emit の最小面積に届かないような短辺はそのまま残す。
+                if (reach < .35 || turn < .7 * u * v || !paved.IsWithinDistance(Nts.CreatePoint(b), .001))
+                {
+                    result.Add(b);
+                    continue;
+                }
+                // 四分円を両辺に沿って写す。短い角は少ない分割で収め、直線には頂点を足さない。
+                int steps = Math.Max(2, (int)Math.Ceiling(reach / .2));
+                for (int k = 0; k <= steps; k++)
+                {
+                    double angle = Math.PI * .5 * k / steps;
+                    double x = reach * (1 - Math.Sin(angle)) / u, y = reach * (1 - Math.Cos(angle)) / v;
+                    result.Add(new Coordinate(b.X + x * (a.X - b.X) + y * (c.X - b.X),
+                        b.Y + x * (a.Y - b.Y) + y * (c.Y - b.Y)));
+                }
+                changed = true;
+            }
+            result.Add(result[0].Copy());
+            return Nts.CreateLinearRing(result.ToArray());
+        }
+
+        var patches = new List<Polygon>();
+        foreach (var patch in Polygons(green))
+        {
+            var holes = new LinearRing[patch.NumInteriorRings];
+            for (int h = 0; h < holes.Length; h++) holes[h] = RoundRing(patch.GetInteriorRingN(h), true);
+            patches.Add(Nts.CreatePolygon(RoundRing(patch.ExteriorRing, false), holes));
+        }
+        if (!changed) return paved;
+        var rounded = Nts.CreateMultiPolygon(patches.ToArray());
+        return rounded.IsValid ? Minus(site, rounded) : paved;
+    }
+
+    // 隅切りを本体と一緒に三角形分割すると、丸みの各頂点から対岸へ細長い三角形が伸び、
+    // 地形に沿わせる際に交点が増える。描画用の面だけを角ごとに分け、縁石には一続きの輪郭を渡す。
+    static Geometry EmitLotAsphalt(Plan plan, Frame f, Geometry site, Geometry paved, Geometry walk = null)
+    {
+        Geometry WithoutWalk(Geometry area) => walk == null || walk.IsEmpty ? area : Minus(area, walk);
+        Geometry main = WithoutWalk(paved);
+        Emit(plan, f, main, "site_asphalt", .01f);
+        Geometry rounded = RoundLotCorners(site, paved);
+        if (ReferenceEquals(rounded, paved)) return main;
+        Geometry whole = WithoutWalk(rounded);
+        Emit(plan, f, Minus(whole, main), "site_asphalt", .01f);
+        return whole;
+    }
+
     /// <summary>
     /// The planted strip around a lot, with its curb: the site outside paved, which is the site inside the edge strip joined by the
     /// driveways through the strip on the road-facing edge (one at each end of a frontage wide enough, else one over the frontage;
@@ -144,9 +213,10 @@ public static partial class OpenSpaceLayout
         else if (hi > lo) driveways.Add(Rect(lo, -1, hi, edge + .01));
         Geometry open = paved;
         foreach (var driveway in driveways) open = Union(open, And(site, driveway));
+        open = RoundLotCorners(site, open);
         Geometry planter = Minus(site, open);
         Emit(p, f, planter, "site_grass", Curb, "site_curb");
-        Emit(p, f, And(planter, open.Buffer(.2, Round())), "site_curb", Curb + .003f);
+        Emit(p, f, And(planter, open.Buffer(.2, LotRound())), "site_curb", Curb + .003f);
         return planter;
     }
 
@@ -168,7 +238,9 @@ public static partial class OpenSpaceLayout
         // A front reaching into the lot's planted edge keeps its walk on the paved ground.
         width = Math.Min(width, 2 * Math.Min(s - y.Env.MinX, y.Env.MaxX - s));
         if (width < LotStallWidth || !y.Claim(s, front - LotWalk * .5, 0, 1, width, LotWalk)) return;
-        Emit(y.Plan, y.F, Rect(s - width * .5, front - LotWalk, s + width * .5, front), "site_paving", Curb, "site_curb");
+        const double radius = .32;
+        var walk = Rect(s - width * .5 + radius, front - LotWalk + radius, s + width * .5 - radius, front - radius);
+        Emit(y.Plan, y.F, walk.Buffer(radius, LotRound()), "site_paving", Curb, "site_curb");
         int slot = 0;
         for (double at = s - width * .5 + 1.2; at <= s + width * .5 - 1.2; at += 2.1, slot += 2)
         {

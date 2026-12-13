@@ -45,12 +45,19 @@ public sealed class RoadMarkingSurface : MonoBehaviour
     {
         if (source == null || source.shader.name == "Custom/RoadSurface") return source;
         if (materials.TryGetValue(source, out var material) && material != null) return material;
-        shader ??= Resources.Load<Shader>("Shaders/RoadSurface");
-        if (shader == null) return source;
-        material = new Material(source) { shader = shader, name = source.name + " (road surface)" };
+        material = CreateSurfaceMaterial(source);
+        if (material == null) return source;
         NightLights.Adopt(material, source);
         materials[source] = material;
         return material;
+    }
+
+    // 路面と敷地は色・粒度・凹凸をそろえ、白線や夜間の発光を設定する実体は別々に持つ。
+    internal static Material CreateSurfaceMaterial(Material source)
+    {
+        if (source == null) return null;
+        if (shader == null) shader = Resources.Load<Shader>("Shaders/RoadSurface");
+        return shader == null ? null : new Material(source) { shader = shader, name = source.name + " (road surface)" };
     }
 
     public void EnsureTable()

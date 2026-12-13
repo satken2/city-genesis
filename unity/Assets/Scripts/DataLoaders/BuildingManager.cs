@@ -2496,6 +2496,31 @@ public class BuildingManager : BaseApiDataManager
         return shared;
     }
 
+    private static Material siteAsphalt, siteGrass;
+
+    // 敷地全体の床と部分舗装は同じ地表を使う。どちらもワールド投影と深度補正を持つので
+    // 汎用の DepthOffsetLit へ差し替えず、地形に沿って分割した面でも模様を連続させる。
+    internal static Material GetSiteMaterial(Material source)
+    {
+        if (source == null || source == siteAsphalt || source == siteGrass) return source;
+        switch (source.name)
+        {
+            case "PATH_ASPHALT":
+            case "BD_ASPHALT_FLOOR":
+                if (siteAsphalt == null)
+                {
+                    siteAsphalt = RoadMarkingSurface.CreateSurfaceMaterial(AssetPackStore.LoadNamedMaterial("PATH_ASPHALT"));
+                    if (siteAsphalt != null) siteAsphalt.SetFloat("_SlopeOffset", -1f);
+                }
+                return siteAsphalt;
+            case "BD_GRASS":
+                if (siteGrass == null) siteGrass = AssetPackStore.LoadNamedMaterial("BD_GRASS");
+                return siteGrass;
+            default:
+                return null;
+        }
+    }
+
     private static readonly Dictionary<Material, Material> depthOffsetMaterials = new Dictionary<Material, Material>();
     private static Shader depthOffsetShader;
     private static Shader foliageShader;
@@ -2513,7 +2538,7 @@ public class BuildingManager : BaseApiDataManager
     /// VisualModeObject changes individual building colors through sharedMaterials replacement and property blocks, so
     /// sharing is safe (never modify each building renderer's .material). Retain across sessions.
     /// The city flag and emblem slot materials resolve to the city's insignia materials instead (<see cref="CityInsignia"/>).
-    /// Copies of window glass and road surfaces glow at night (<see cref="NightLights"/>).
+    /// 敷地の芝とアスファルトは専用の深度補正を使う。敷地の舗装は道路の街灯による発光の対象外。
     /// </summary>
     internal static Material[] GetSharedDepthOffsetMaterials(Material[] source)
     {
@@ -2529,10 +2554,10 @@ public class BuildingManager : BaseApiDataManager
         for (int i = 0; i < source.Length; i++)
         {
             Material src = source[i];
-            Material insignia = CityInsignia.MaterialFor(src);
-            if (insignia != null)
+            Material replacement = GetSiteMaterial(src) ?? CityInsignia.MaterialFor(src);
+            if (replacement != null)
             {
-                result[i] = insignia;
+                result[i] = replacement;
                 continue;
             }
             // 建物に組み込んだ樹木も、頂点色のAと葉の抜き画像を使って描画・影の両方を切り抜く。
@@ -2563,8 +2588,13 @@ public class BuildingManager : BaseApiDataManager
     }
 
     private static Material farBuildingMaterial;
-    // Distant materials derive from default building materials (asset pack materials when available), so recreate them when switching cities.
-    static BuildingManager() => AssetPackStore.CityChanging += () => farBuildingMaterial = null;
+    // 都市ごとにアセットパックを選び直す。芝はパックまたは Resources が所有する。
+    static BuildingManager() => AssetPackStore.CityChanging += () =>
+    {
+        farBuildingMaterial = null;
+        if (siteAsphalt != null) Destroy(siteAsphalt);
+        siteAsphalt = siteGrass = null;
+    };
 
     public static Material GetFarBuildingMaterial()
     {
