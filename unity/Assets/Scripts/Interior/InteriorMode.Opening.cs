@@ -18,6 +18,7 @@ public sealed partial class InteriorMode
     private const float CinemaBarRetractDuration = 0.9f;
     private const float OpeningFocalLength = 50f;
     private const float OpeningAperture = 4f;
+    private const string OpeningDepthOfFieldProfileResource = "Interior/OpeningDepthOfFieldProfile";
 
     // 座標は市長室のローカル。+Z が窓、-X が左の壁。
     private static readonly Vector3 OpeningLogoCenter = new Vector3(0f, 2.16f, 2.43f);
@@ -199,24 +200,33 @@ public sealed partial class InteriorMode
         {
             if (!on) return;
             // 室内カメラの Volume のレイヤー(Default)に置く全体の Volume。
+            // URP のビルド時シェーダー除外で BokehDepthOfField が落ちないよう、Bokeh を有効にした
+            // VolumeProfile アセットを原本に持ち、実行時は Volume.profile の複製を書き換える。
             var go = new GameObject("OpeningDepthOfField");
             go.transform.SetParent(transform, false);
             openingVolume = go.AddComponent<Volume>();
             openingVolume.isGlobal = true;
             openingVolume.priority = 100f;
-            VolumeProfile profile = ScriptableObject.CreateInstance<VolumeProfile>();
-            openingFocus = profile.Add<DepthOfField>();
+            openingVolume.sharedProfile = Resources.Load<VolumeProfile>(OpeningDepthOfFieldProfileResource);
+            VolumeProfile profile = openingVolume.profile;
+            if (!profile.TryGet(out openingFocus)) openingFocus = profile.Add<DepthOfField>();
             openingFocus.mode.Override(DepthOfFieldMode.Bokeh);
             openingFocus.focusDistance.Override(10f);
             openingFocus.focalLength.Override(OpeningFocalLength);
             openingFocus.aperture.Override(OpeningAperture);
-            openingVolume.sharedProfile = profile;
         }
         openingVolume.enabled = on;
     }
 
     private void DisposeOpeningScenes()
     {
-        if (openingVolume != null) Destroy(openingVolume.sharedProfile);
+        openingFocus = null;
+        if (openingVolume == null || !openingVolume.HasInstantiatedProfile()) return;
+        VolumeProfile profile = openingVolume.profile;
+        openingVolume.profile = null;
+        if (profile == null) return;
+        foreach (VolumeComponent component in profile.components)
+            if (component != null) Destroy(component);
+        Destroy(profile);
     }
 }
