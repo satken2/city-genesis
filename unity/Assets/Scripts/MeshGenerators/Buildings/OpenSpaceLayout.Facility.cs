@@ -81,9 +81,16 @@ public static partial class OpenSpaceLayout
         double spineEnd, spineBefore;   // How far in the spine road reaches, and its value before the last cross road.
 
         // Rows start exactly on the field's edges, so allow for rounding when testing whether a part lies in it.
-        public void Prepare()
+        public void Prepare(Geometry drivingArea = null)
         {
             field = PreparedGeometryFactory.Prepare(Field.Buffer(.01));
+            // 車路の範囲が既知ならそれを使う。歩道を横切っても駐車枠は歩道に出さない。
+            if (drivingArea != null)
+            {
+                run = PreparedGeometryFactory.Prepare(drivingArea.Buffer(.01));
+                reach = field;
+                return;
+            }
             run = Run == null ? field : PreparedGeometryFactory.Prepare(Union(Field, Run).Buffer(.01));
             reach = Run == null ? field : PreparedGeometryFactory.Prepare(Union(Field, And(Run, Site)).Buffer(.01));
         }

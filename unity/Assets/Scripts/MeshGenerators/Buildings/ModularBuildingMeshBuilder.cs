@@ -47,18 +47,8 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
 
         Material floorMaterial = BuildingMeshUtils.ResolveFloorMaterialFromMaster(buildingData, prefix);
 
-        // A building whose model folder has the stall parts lays its parcel out as a parking lot, in place of the fence,
-        // the scatter parts, and the bare ground panel.
-        BuildingMeshResult lot = modelType == Constants.MODEL_MODULAR_GROUND || fenceFootprint == null ? null
-            : OpenSpaceBuildingMeshBuilder.BuildLot(buildingData, prefix, centerPointWorld, floorMaterial);
-        if (lot != null)
-        {
-            fenceFootprint = null;
-            floorMaterial = null;
-        }
-
         return GenerateInternal(footprint, floors, prefix, floorHeight, visual_variant, visual_variant2, modelType, buildingShape, fenceFootprint, centerPointWorld, isDynamic && flatGround == null,
-            floorMaterial: floorMaterial, fillFringe: BuildingMeshUtils.GetFringe(buildingData), lot: lot);
+            floorMaterial: floorMaterial, fillFringe: BuildingMeshUtils.GetFringe(buildingData), siteOwner: buildingData);
     }
 
     /// <summary>
@@ -151,7 +141,8 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
         Vector2[] fillFringe = null,
         BuildingMeshResult lot = null,
         int builtFloors = int.MaxValue,
-        bool siteDecorations = true)
+        bool siteDecorations = true,
+        BuildingSummary siteOwner = null)
     {
         bool complete = builtFloors >= floors;
         bool isGroundModel = modelType == Constants.MODEL_MODULAR_GROUND;
@@ -160,6 +151,17 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
         Vector2[] occupiedFootprint = footprint;
         var layout = CreateLayout(footprint, floors, prefix, floorHeight, visual_variant, modelType, buildingShape);
         if (layout != null) footprint = layout.Body;
+
+        // 台形では玄関のために壁を後退させると辺の中点も動く。玄関の採否と位置を確定してから通路を引く。
+        if (siteOwner != null && !isGroundModel && fenceFootprint != null)
+        {
+            lot = OpenSpaceBuildingMeshBuilder.BuildLot(siteOwner, prefix, centerPointWorld, floorMaterial, layout);
+            if (lot != null)
+            {
+                fenceFootprint = null;
+                floorMaterial = null;
+            }
+        }
 
         // 1. Generate walls, ground, fences, and scatter parts.
         var bodyData = ModularBodyBuilder.GenerateBody(

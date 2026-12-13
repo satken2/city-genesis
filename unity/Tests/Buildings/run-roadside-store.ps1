@@ -1,4 +1,4 @@
-param([string]$UnityExe)
+param([string]$UnityExe, [switch]$Apartments)
 $ErrorActionPreference = 'Stop'
 $unityRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 & (Join-Path $PSScriptRoot '../BuildRuntime.ps1')
@@ -8,19 +8,29 @@ if (!$UnityExe) {
     $UnityExe = Join-Path ($core.HintPath -replace '[\/]Data[\/].*$', '') 'Unity.exe'
 }
 if (!(Test-Path -LiteralPath $UnityExe)) { throw "Unity.exe not found: $UnityExe" }
-$qaRoot = Join-Path $unityRoot 'Temp/RoadsideStoreQA'
+$qaRoot = Join-Path $unityRoot $(if ($Apartments) { 'Temp/ApartmentQA' } else { 'Temp/RoadsideStoreQA' })
 $buildings = 'Assets/Models/Buildings'
 foreach ($folder in @('Assets/Editor', $buildings, 'Assets/Settings', 'Assets/Resources/Config', 'Packages', 'ProjectSettings')) {
     New-Item -ItemType Directory -Path (Join-Path $qaRoot $folder) -Force | Out-Null
 }
 Copy-Item "$PSScriptRoot/RoadsideStoreQA.cs" "$qaRoot/Assets/Editor" -Force
+Copy-Item "$PSScriptRoot/ApartmentQA.cs" "$qaRoot/Assets/Editor" -Force
 # The game resolves parts through the weights table and the mirror prefabs, which the standard generator makes here from the FBXs.
 Copy-Item "$unityRoot/Assets/Editor/ModelPrefabGenerator.cs", "$unityRoot/Assets/Editor/ModelImportSettings.cs" "$qaRoot/Assets/Editor" -Force
 Copy-Item -LiteralPath "$unityRoot/Assets/Resources/Config/model_weights.json" -Destination "$qaRoot/Assets/Resources/Config" -Force
-foreach ($stale in "$qaRoot/$buildings/a2020", "$qaRoot/Assets/Resources/Models") {
-    if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force }
+$prefixes = if ($Apartments) { 'a2001','a2006','a2007','a2019' } else { 'a2020' }
+foreach ($prefix in $prefixes) {
+    $target = Join-Path $qaRoot "$buildings/$prefix"
+    if (Test-Path -LiteralPath $target) {
+        $resolved = (Resolve-Path -LiteralPath $target).Path
+        if ($resolved -ne [IO.Path]::GetFullPath($target) -or !(Split-Path $resolved -Parent).StartsWith($qaRoot + '\')) { throw "Unexpected QA path: $resolved" }
+        Remove-Item -LiteralPath $resolved -Recurse -Force
+    }
+    Copy-Item -LiteralPath "$unityRoot/$buildings/$prefix" -Destination "$qaRoot/$buildings" -Recurse -Force
 }
-Copy-Item "$unityRoot/$buildings/a2020" "$qaRoot/$buildings" -Recurse -Force
+if ($Apartments) {
+    Copy-Item -LiteralPath "$unityRoot/$buildings/Materials", "$unityRoot/$buildings/Textures" -Destination "$qaRoot/$buildings" -Recurse -Force
+}
 foreach ($name in @('PC_RPAsset.asset', 'PC_Renderer.asset', 'DefaultVolumeProfile.asset', 'UniversalRenderPipelineGlobalSettings.asset')) {
     Copy-Item "$unityRoot/Assets/Settings/$name*" "$qaRoot/Assets/Settings" -Force
 }
@@ -29,6 +39,9 @@ Copy-Item "$unityRoot/ProjectSettings/ProjectVersion.txt" "$qaRoot/ProjectSettin
 Copy-Item "$unityRoot/Assets/Resources/COMMON_CONCRETE.mat*", "$unityRoot/Assets/Resources/BuildingMaterial.mat*" "$qaRoot/Assets/Resources" -Force
 # The shared leaf materials of the planting, with their shader and color texture.
 Copy-Item -LiteralPath "$unityRoot/Assets/Models/Materials" -Destination "$qaRoot/Assets/Models" -Recurse -Force
+Copy-Item "$unityRoot/Assets/Resources/MAT_BROADLEAF_BARK.mat*" "$qaRoot/Assets/Resources" -Force
+New-Item -ItemType Directory -Path "$qaRoot/Assets/Models/Paths/Textures" -Force | Out-Null
+Copy-Item "$unityRoot/Assets/Models/Paths/Textures/MAT_BROADLEAF_BARK_*.png*" "$qaRoot/Assets/Models/Paths/Textures" -Force
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Resources/Shaders" -Force | Out-Null
 Copy-Item "$unityRoot/Assets/Resources/Shaders/Foliage.shader*" "$qaRoot/Assets/Resources/Shaders" -Force
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Models/Props/Textures" -Force | Out-Null
@@ -50,6 +63,7 @@ if (!$process.WaitForExit(1200000)) { Stop-Process -Id $process.Id; throw 'Roads
 $result = Get-Content "$qaRoot/result.txt" -Raw
 Write-Output $result
 if ($process.ExitCode -ne 0 -or !$result.StartsWith('PASS')) { throw 'Roadside store QA failed' }
+if ($Apartments) { return }
 # Even while the main editor is running, hand over the import settings and the mirror prefabs the standard generator made here,
 # when the main project has neither yet (its own may have been fixed by hand).
 $mirror = "$unityRoot/Assets/Resources/Models/Buildings/a2020"

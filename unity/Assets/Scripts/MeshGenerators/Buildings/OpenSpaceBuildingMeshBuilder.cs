@@ -13,6 +13,9 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         "site_diamond","site_track","site_pitch","site_court","site_backstop","site_goal","site_net","site_fence","site_floodlight","site_stand"};
     // 番号付きの部品。1から連番である分だけ使う。
     static readonly string[] Series={"site_tree","site_shrub","site_feature","site_play","site_flower"};
+    // 集合住宅の棟ごとに工場設備まで探さず、敷地に使う部品だけを解決する。
+    static readonly string[] ApartmentParts={"site_asphalt","site_paving","site_grass","site_curb","site_marking","site_stop"};
+    static readonly string[] ApartmentSeries={"site_car","site_shrub","site_tree"};
     // Plans placed from part sizes (parks, plants) are costly to rebuild on every render-LOD change, so reuse them per building while the inputs match.
     static readonly Dictionary<int,(string signature,OpenSpaceLayout.Plan plan)> sizedPlans=new Dictionary<int,(string,OpenSpaceLayout.Plan)>();
     const int SizedPlanCacheSize=256;
@@ -37,13 +40,18 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     /// the lines and planted strip, the things standing on the lot, and the fence of a lot with a gate, for combining with the
     /// building's body. Parked cars follow the building's operation rate. Null for buildings without the part or without a parcel.
     /// </summary>
-    public static BuildingMeshResult BuildLot(BuildingSummary data,string prefix,Vector3 center,Material floorMaterial)
+    public static BuildingMeshResult BuildLot(BuildingSummary data,string prefix,Vector3 center,Material floorMaterial,ExteriorStairBuilder.Layout layout)
     {
         if(BuildingMeshUtils.FindPartSuffix(prefix,"site_marking",BuildingMeshUtils.ResolveModelId(prefix,data.visual_variant))<0)return null;
-        if(BuildingMeshUtils.ResolveParcelContext(data,out _,out _)==null)return null;
         var parts=new Dictionary<string,GameObject>();
-        var paths=CollectParts(prefix,data.visual_variant,true,parts);
-        return Build(SizedPlan(data,Constants.MODEL_MODULAR_FLAT,paths,true),parts,center,true,floorMaterial,paths,prefix);
+        var master=MasterDataStore.Instance!=null && MasterDataStore.Instance.IsInitialized?MasterDataStore.Instance.GetAgentMaster(data.variant):null;
+        bool residential=(master?.bd_type??data.bd_type)==Constants.BUILDING_APARTMENT;
+        var paths=residential?CollectFrom(prefix,data.visual_variant,parts,false,ApartmentParts,ApartmentSeries)
+            :CollectParts(prefix,data.visual_variant,true,parts);
+        var plan=SizedPlan(data,Constants.MODEL_MODULAR_FLAT,paths,true,layout,residential);
+        if(residential && parts.TryGetValue("site_grass",out var grass) && BuildingMeshUtils.GetModuleMaterials(grass) is {Length:>0} mats)
+            floorMaterial=mats[0]??floorMaterial;
+        return Build(plan,parts,center,true,floorMaterial,paths,prefix);
     }
     /// <summary>
     /// Resolve the parts a plan uses from the selected model folder: those of plants and parking lots (facility), or of open spaces.
@@ -51,6 +59,9 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     /// (<see cref="OpenSpaceLayout.OwnFolderParts"/>). Returns their resource paths (before the render-LOD suffix).
     /// </summary>
     static Dictionary<string,string> CollectParts(string prefix,float visualVariant,bool facility,Dictionary<string,GameObject> parts,bool ownFolder=false)
+        =>CollectFrom(prefix,visualVariant,parts,ownFolder,facility?OpenSpaceLayout.FacilityParts:Parts,facility?OpenSpaceLayout.FacilitySeries:Series);
+
+    static Dictionary<string,string> CollectFrom(string prefix,float visualVariant,Dictionary<string,GameObject> parts,bool ownFolder,string[] names,string[] numbered)
     {
         var paths=new Dictionary<string,string>();
         int modelId=BuildingMeshUtils.ResolveModelId(prefix,visualVariant);
@@ -64,14 +75,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             paths[part]=BuildingMeshUtils.PartPath(prefix,part,suffix);
             return true;
         }
-        if(facility)
-        {
-            foreach(string part in OpenSpaceLayout.FacilityParts)Collect(part);
-            foreach(string series in OpenSpaceLayout.FacilitySeries)for(int n=1;Collect(series+n);n++){}
-            return paths;
-        }
-        foreach(string part in Parts)Collect(part);
-        foreach(string series in Series)for(int n=1;Collect(series+n);n++){}
+        foreach(string part in names)Collect(part);
+        foreach(string series in numbered)for(int n=1;Collect(series+n);n++){}
         return paths;
     }
     /// <summary>Plan of a plant (<see cref="OpenSpaceLayout.IsFacilityModel"/>), as the detailed mesh places it. For the distant mesh.</summary>
@@ -112,7 +117,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     /// Its site is the footprint, or the parcel for model types whose plan covers it (<see cref="OpenSpaceLayout.CoversParcel"/>)
     /// and for the parking lot around a building (lot), which the footprint stands on.
     /// </summary>
-    static OpenSpaceLayout.Plan SizedPlan(BuildingSummary data,int modelType,Dictionary<string,string> paths,bool lot=false)
+    static OpenSpaceLayout.Plan SizedPlan(BuildingSummary data,int modelType,Dictionary<string,string> paths,bool lot=false,ExteriorStairBuilder.Layout layout=null,bool residential=false)
     {
         var key=new System.Text.StringBuilder();
         void Add(float value)=>key.Append(value.ToString("R",System.Globalization.CultureInfo.InvariantCulture)).Append(':');
@@ -125,6 +130,12 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         var master=MasterDataStore.Instance!=null && MasterDataStore.Instance.IsInitialized?MasterDataStore.Instance.GetAgentMaster(data.variant):null;
         Vector2[] flat=coversParcel || master?.building_shape==Constants.SHAPE_FULL?SiteGrading.Flat(data,summary,parcel,center):null;
         if(flat!=null)site=SiteGrading.StartAlong(flat,site[0],site[1]);
+        if(residential)
+        {
+            key.Append("housing:");
+            Add(layout?.Entrance?.size.x??0);
+            if(layout!=null)foreach(Vector2 point in layout.Body){Add(point.x);Add(point.y);}
+        }
         foreach(Vector2 point in site){Add(point.x);Add(point.y);}
         if(lot)foreach(Vector2 point in footprint){Add(point.x);Add(point.y);}
         foreach(var pair in paths)key.Append(pair.Value).Append(':');
@@ -141,7 +152,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             sizes[pair.Key]=new Vector2(2*Mathf.Max(-b.min.x,b.max.x),2*Mathf.Max(-b.min.z,b.max.z));
             heights[pair.Key]=b.max.y;
         }
-        var plan=lot?OpenSpaceLayout.CreateLot(site,footprint,data.visual_variant2,sizes)
+        var plan=residential?OpenSpaceLayout.CreateApartmentLot(site,footprint,layout?.Body,layout?.Entrance?.size.x??0,data.visual_variant2,sizes)
+            :lot?OpenSpaceLayout.CreateLot(site,footprint,data.visual_variant2,sizes)
             :OpenSpaceLayout.Create(site,modelType,data.visual_variant2,data.visual_variant3,sizes,heights);
         if(sizedPlans.Count>=SizedPlanCacheSize)sizedPlans.Clear();
         sizedPlans[data.agent_id]=(signature,plan);

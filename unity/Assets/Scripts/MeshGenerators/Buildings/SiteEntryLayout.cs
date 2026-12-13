@@ -64,13 +64,15 @@ public static class SiteEntryLayout
         {
             exit = RAY_BACKOFF;
         }
-        float reach = FirstHit(site, origin, direction, exit, out _);
+        float reach = FirstHit(site, origin, direction, exit, out int siteEdge);
         if (float.IsInfinity(reach))
         {
             return false;
         }
         Vector2 perimeter = origin + direction * reach;
-        float back = FirstHit(fence, perimeter, -direction, 0f, out int fenceEdge);
+        // 柵を設けない敷地では接道側の境界自体を終点にする。境界上から逆向きに引き直すと丸め誤差で反対側を拾い得る。
+        int fenceEdge = siteEdge;
+        float back = site == fence ? 0f : FirstHit(fence, perimeter, -direction, 0f, out fenceEdge);
         if (float.IsInfinity(back))
         {
             return false;

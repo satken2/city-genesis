@@ -14,7 +14,7 @@ using UnityEngine.Rendering;
 // site starts with the road-facing parcel edge, everything stays on the parcel and off the building, stalls are laid on every
 // parcel, and the parked cars follow the building's operation rate (none at 0, all at 1). Also reports the generation time.
 [InitializeOnLoad]
-public static class RoadsideStoreQA
+public static partial class RoadsideStoreQA
 {
     const string Prefix = "a2020";
     const float FloorHeight = 4f;
@@ -37,7 +37,8 @@ public static class RoadsideStoreQA
         AssetDatabase.Refresh();
         // Leaves embedded in the FBXs are assigned to the shared foliage materials, as the main project's import settings do.
         var shared = Directory.GetFiles("Assets/Models/Materials", "*.mat").ToDictionary(Path.GetFileNameWithoutExtension, f => AssetDatabase.LoadAssetAtPath<Material>(f.Replace('\\', '/')));
-        foreach (string file in Directory.GetFiles("Assets/Models/Buildings/" + Prefix, "*.fbx", SearchOption.AllDirectories))
+        shared.Add("MAT_BROADLEAF_BARK", AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/MAT_BROADLEAF_BARK.mat"));
+        foreach (string file in Directory.GetFiles("Assets/Models/Buildings", "*.fbx", SearchOption.AllDirectories))
         {
             string path = file.Replace('\\', '/');
             var importer = (ModelImporter)AssetImporter.GetAtPath(path);
@@ -50,7 +51,11 @@ public static class RoadsideStoreQA
                 importer.AddRemap(id, target);
                 changed = true;
             }
-            if (changed) importer.SaveAndReimport();
+            // 初回に参照先のマテリアルが揃わなかった部品は、キャッシュに空のスロットが残る。
+            bool Missing() => AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponentsInChildren<Renderer>()
+                .Any(r => r.sharedMaterials.Any(m => m == null));
+            if (changed || Missing()) importer.SaveAndReimport();
+            if (Missing()) stats.Add("Missing FBX material: " + path);
         }
         // The game resolves parts through the mirror prefabs under Resources.
         ModelPrefabGenerator.SyncAll();
@@ -65,8 +70,13 @@ public static class RoadsideStoreQA
         if (!EditorApplication.isPlaying) { EditorApplication.delayCall += Start; return; }
         SessionState.SetBool("RoadsideStoreQA", false);
         var args = Environment.GetCommandLineArgs();
-        string root = args[Array.IndexOf(args, "-sourceRoot") + 1];
-        output = root + "/Temp/RoadsideStoreQA";
+        string root = args[Array.IndexOf(args, "-sourceRoot") + 1].Replace('\\', '/');
+        output = Directory.GetParent(Application.dataPath).FullName.Replace('\\', '/');
+        if (output != root + "/Temp/RoadsideStoreQA" && output != root + "/Temp/ApartmentQA")
+        {
+            EditorApplication.Exit(1);
+            return;
+        }
         if (Directory.Exists(output + "/Captures")) Directory.Delete(output + "/Captures", true);
         Directory.CreateDirectory(output + "/Captures");
         try
@@ -165,10 +175,17 @@ public static class RoadsideStoreQA
         }
         Shape(Rolling);
         Capture("warmup", Vector3.zero, 10f, 30f, 0f);
+        if (output.EndsWith("/ApartmentQA"))
+        {
+            Shape((x,z) => 70);
+            Apartments(new Vector3(0, Ground(0,0), 0), Offset);
+            UnityEngine.Object.DestroyImmediate(terrainObject);
+            return;
+        }
 
         // The parts as the game resolves them: the model folder picked by the weights table, through the mirror prefabs.
         var parts = new Dictionary<string, GameObject>();
-        lotBuilder.GetMethod("CollectParts", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { Prefix, .5f, true, parts });
+        lotBuilder.GetMethod("CollectParts", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { Prefix, .5f, true, parts, false });
         foreach (string part in new[] { "site_paving", "site_curb", "site_grass", "site_marking", "site_stop", "site_bollard", "site_sign", "site_light",
             "site_clutter1", "site_car1", "site_shrub1", "site_tree1" })
             Require(parts.ContainsKey(part), "Missing part " + part);
@@ -270,17 +287,17 @@ public static class RoadsideStoreQA
             {
                 all.Clear();
                 foreach (object prop in props) if (Use(prop) <= 0f || rate > Use(prop)) all.Add(prop);
-                object ground = lotBuilder.GetMethod("Build").Invoke(null, new object[] { plan, parts, center, true, floorSource, null, null });
+                object ground = lotBuilder.GetMethod("Build").Invoke(null, new object[] { plan, parts, center, true, floorSource, null, null, null });
                 all.Clear();
                 foreach (object prop in props) all.Add(prop);
-                return generate.Invoke(null, new object[] { item.footprint, 1, Prefix, FloorHeight, .5f, .2f, flat, setback, null, center, false, true, null, null, ground });
+                return generate.Invoke(null, new object[] { item.footprint, 1, Prefix, FloorHeight, .5f, .2f, flat, setback, null, center, false, true, null, null, ground, int.MaxValue, true, null });
             }
             int Parked(float rate) => props.Count(p => Use(p) > 0f && rate > Use(p));
             Require(Parked(0f) == 0 && Parked(1f) == cars, $"{name}: {Parked(0f)} cars at rate 0, {Parked(1f)} of {cars} at rate 1");
             if (cars >= 4) Require(Parked(.5f) > 0 && Parked(.5f) < cars, $"{name}: {Parked(.5f)} of {cars} cars at rate 0.5");
 
             // The body alone: one floor of walls ending in the parapet.
-            object body = generate.Invoke(null, new object[] { item.footprint, 1, Prefix, FloorHeight, .5f, .2f, flat, setback, null, center, false, true, null, null, null });
+            object body = generate.Invoke(null, new object[] { item.footprint, 1, Prefix, FloorHeight, .5f, .2f, flat, setback, null, center, false, true, null, null, null, int.MaxValue, true, null });
             float top = ((Mesh)Field(body, "Mesh")).bounds.max.y;
             Require(top > FloorHeight + .3f && top < FloorHeight + .8f, name + ": the store's walls do not end in the parapet: " + top);
             UnityEngine.Object.DestroyImmediate((Mesh)Field(body, "Mesh"));
@@ -340,7 +357,7 @@ public static class RoadsideStoreQA
     {
         var sun = new GameObject("Sun").AddComponent<Light>();
         sun.type = LightType.Directional; sun.intensity = 1.4f; sun.shadows = LightShadows.Soft;
-        sun.transform.rotation = Quaternion.Euler(48, -30, 0);
+        sun.transform.rotation = Quaternion.Euler(48, output.EndsWith("/ApartmentQA") && name.EndsWith("-rear") ? 150 : -30, 0);
         RenderSettings.ambientMode = AmbientMode.Flat;
         RenderSettings.ambientLight = new Color(0.45f, 0.48f, 0.52f);
         var camera = new GameObject("Camera").AddComponent<Camera>();

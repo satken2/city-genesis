@@ -8,6 +8,8 @@ Building rendering uses the `polygon` returned by the core as the horizontal foo
 
 In the construction panel, the player can also draw the footprint of a building placed on a parcel. The front end sends the drawn vertices to the core in the same relative coordinates, and the core validates them and returns a `polygon` whose vertex order follows the convention above. Render this `polygon`, not the drawn vertices.
 
+When automatically placing an apartment building, an apartment building with shops, high-rise housing, or a luxury condominium, the core shifts the building to leave a continuous area accessible to cars from the street, provided the footprint area stays the same. The preview shows this position. Player-drawn footprints are exempt, and changing only the floor count leaves the building in place.
+
 ## Shape categories (`building_shape`)
 
 Master `building_shape` describes the footprint category, separately from `model_type`, which describes mesh assembly. `SHAPE_FULL` uses the entire parcel as its footprint and also affects Unity rendering ([building mesh methods](F1_building-mesh-methods.md)). Do not infer a specific footprint from the category; use the returned `polygon` for every category.

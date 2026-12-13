@@ -2,6 +2,8 @@
 
 ## 実行
 
+- `./run-roadside-store.ps1 -Apartments` で集合住宅4種の全17外観を検証する。玄関から道路までの通路、前面・背面・側面の駐車列、狭い敷地や台形での収まり、回転時の枠数、通常表示と接写の部材を確認する。結果は `unity/Temp/ApartmentQA/result.txt`、画像は同じフォルダの `Captures` に出る。
+
 - `./run-unity.ps1`: 角パーツ(`*-c1.fbx`)がどの内角・向きでも両側の辺に沿うことと、フェンスのパーツの解決を、本編の `ModularBodyBuilder` で確かめる。
 - `./run-generation.ps1`: 実FBXの多層躯体の生成結果と、生成時間・一時Mesh数を確かめる。
 - `./run-crane.ps1`: 工事中クレーンの組み立てと旋回を確かめる。

@@ -17,11 +17,19 @@ Roofs are generated without shape parts, taking surface material from `ceil` and
 
 ### Parking lots around buildings
 
-A modular building whose appearance folder has the stall lines' material `site_marking` draws its whole parcel as a parking lot, in place of the fence, the scatter parts, and the ground panel. The placement plan is built and its parts are held as for [gas stations](#gas-stations), treating the parcel edge that the footprint's front edge faces as the road-facing edge.
+A modular building whose appearance folder has the stall lines' material `site_marking` draws the parking lot together with the other grounds around the building. The placement plan is built and its parts are held as for [gas stations](#gas-stations), treating the parcel edge that the footprint's front edge faces as the road-facing edge. On a graded parcel the layout stays on level ground.
+
+Each parked car `site_car1`… is drawn only while the building's operation rate exceeds the rate fixed for its stall. The more a building operates, the more cars stand in its lot, and a paused or vacant building has none. The number of stalls drawn does not affect simulated parking capacity.
+
+#### Apartment buildings
+
+When `bd_type` is `BUILDING_APARTMENT`, the front wall is first set back to accommodate the ground-floor entrance `entrance`. A walkway `site_paving` runs from the entrance to the site boundary. It widens to the width of the doorway at the entrance and stays clear of parking stalls and plants.
+
+The parking row goes behind the building if a driveway can reach it along one side, beside the building if the row and its aisle fit there, or in front otherwise. Shallow front yards use direct access from the street. Parking is omitted if the stalls and access cannot fit. Only vehicle areas receive `site_asphalt`. The remaining lawn `site_grass` has curbs `site_curb` and, where space permits, shrubs and trees.
+
+#### Other buildings
 
 The whole site is paved. A planted strip with a curb runs around its edge and opens for driveways on the road-facing edge. Parking stalls are drawn in front of the walk along the building's front, in facing rows on open ground, and along the site's edges, each with a drive aisle left clear behind it. On a shallow site, a driveway and the road beyond it serve as the aisle. The items in front of the shop `site_clutter1`… stand on the front walk near the entrance, and the planted strip holds the sign `site_sign`, lights `site_light`, shrubs `site_shrub1`…, and trees `site_tree1`….
-
-Each parked car `site_car1`… is drawn only while the building's operation rate exceeds the rate fixed for its stall. The more a building operates, the more cars stand in its lot, and a paused or vacant building has none.
 
 The parts in the appearance folder change how the site is laid out. A building with a gate `gate` encloses its site with the fence `fence-w`, opens it at a single gate at one end of the road-facing edge, and stands a guardhouse `site_guard` beside it. Behind the fence, stalls are also drawn along the road-facing edge. A building with lorries `site_lorry1`… has loading bays before its entrance in place of the front walk. Lorries are numbered from the largest, and each bay takes the largest one that leaves a drive aisle clear before it, coming and going with the operation rate as cars do. Stalls facing the front are drawn on both sides of the bays, and `site_clutter1`… stand against the wall.
 
