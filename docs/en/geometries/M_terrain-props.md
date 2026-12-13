@@ -30,6 +30,8 @@ Models live in `Assets/Models/Props/`; originals are in `blender/props.blend`.
 
 To allow manual placement of vehicles and similar objects, export the same geometry under numeric-ID aliases registered in `prop_master`. Moving-vehicle aliases share geometry with [vehicle rendering](O_vehicle-rendering.md) models.
 
+The sign face materials `PROP_SIGN_BLUE` and `PROP_SIGN_GREEN` (guide signs) and `PROP_BILLBOARD` (roadside billboards) are read by name by the rendering code. When an individually placed sign is drawn at close range, Unity paints that face with an image made from the city data it already holds for drawing (district and firm names), without asking the core. Signs whose content cannot be decided, and all signs while the graphics setting is off, keep the model's image.
+
 ## Scenarios
 
 Scenarios contain initial placement; imported elevation files do not. The terrain editor passes received props back unchanged ([terrain](D_terrain.md)). The scenario terrain API returns scattering as the outer ring of the largest part only, so saving through the terrain editor replaces regions containing holes or multiple parts with that shape.

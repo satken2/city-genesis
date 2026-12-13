@@ -32,6 +32,7 @@ public class GraphicsSettingsPanel : MonoBehaviour
         ("Building animations", () => GraphicsConfig.BuildingAnimations, v => GraphicsConfig.BuildingAnimations = v),
         ("Cars", () => GraphicsConfig.Vehicles, v => GraphicsConfig.Vehicles = v),
         ("Pedestrians", () => GraphicsConfig.Pedestrians, v => GraphicsConfig.Pedestrians = v),
+        ("Sign text", () => GraphicsConfig.SignText, v => { GraphicsConfig.SignText = v; if (!v) SignBoards.Clear(); }),
     };
 
     private static readonly (string label, Func<float> get, Action<float> set, Func<string> format)[] Sliders =

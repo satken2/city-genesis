@@ -4,7 +4,7 @@ Everything that moves in Unity (building animations, cars, pedestrians, aircraft
 
 ## Keeping rendering light
 
-Visual effects take no part in the city's results, so the city develops the same way however many of them are reduced or switched off. To let the game run on weak PCs, effects and detailed rendering can be switched off in the player's graphics settings (`GraphicsConfig`). Rendering features such as shadows, Close models, detailed models, building animations, cars, and pedestrians each have their own switch.
+Visual effects take no part in the city's results, so the city develops the same way however many of them are reduced or switched off. To let the game run on weak PCs, effects and detailed rendering can be switched off in the player's graphics settings (`GraphicsConfig`). Rendering features such as shadows, Close models, detailed models, building animations, cars, pedestrians, and sign text each have their own switch.
 
 A new effect either follows one of the existing settings or adds one. Operations such as selecting and building must work the same with effects switched off. What the player asked to see (the car being ridden, the citizen being followed) is drawn even when its setting is off.
 
