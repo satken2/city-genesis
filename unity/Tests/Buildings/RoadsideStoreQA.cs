@@ -72,7 +72,7 @@ public static partial class RoadsideStoreQA
         var args = Environment.GetCommandLineArgs();
         string root = args[Array.IndexOf(args, "-sourceRoot") + 1].Replace('\\', '/');
         output = Directory.GetParent(Application.dataPath).FullName.Replace('\\', '/');
-        if (output != root + "/Temp/RoadsideStoreQA" && output != root + "/Temp/ApartmentQA")
+        if (output != root + "/Temp/RoadsideStoreQA" && output != root + "/Temp/ApartmentQA" && output != root + "/Temp/OfficeQA")
         {
             EditorApplication.Exit(1);
             return;
@@ -175,10 +175,10 @@ public static partial class RoadsideStoreQA
         }
         Shape(Rolling);
         Capture("warmup", Vector3.zero, 10f, 30f, 0f);
-        if (output.EndsWith("/ApartmentQA"))
+        if (output.EndsWith("/ApartmentQA") || output.EndsWith("/OfficeQA"))
         {
             Shape((x,z) => 70);
-            Apartments(new Vector3(0, Ground(0,0), 0), Offset);
+            EntranceLots(new Vector3(0, Ground(0,0), 0), Offset, output.EndsWith("/OfficeQA"));
             UnityEngine.Object.DestroyImmediate(terrainObject);
             return;
         }
@@ -357,7 +357,7 @@ public static partial class RoadsideStoreQA
     {
         var sun = new GameObject("Sun").AddComponent<Light>();
         sun.type = LightType.Directional; sun.intensity = 1.4f; sun.shadows = LightShadows.Soft;
-        sun.transform.rotation = Quaternion.Euler(48, output.EndsWith("/ApartmentQA") && name.EndsWith("-rear") ? 150 : -30, 0);
+        sun.transform.rotation = Quaternion.Euler(48, !output.EndsWith("/RoadsideStoreQA") && name.EndsWith("-rear") ? 150 : -30, 0);
         RenderSettings.ambientMode = AmbientMode.Flat;
         RenderSettings.ambientLight = new Color(0.45f, 0.48f, 0.52f);
         var camera = new GameObject("Camera").AddComponent<Camera>();

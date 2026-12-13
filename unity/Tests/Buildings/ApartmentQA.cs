@@ -11,7 +11,7 @@ public static partial class RoadsideStoreQA
     static Vector2[] Box(float x, float z, float width, float depth) => new[] {
         new Vector2(x,z), new Vector2(x+width,z), new Vector2(x+width,z+depth), new Vector2(x,z+depth) };
 
-    static void Apartments(Vector3 center, Func<Material, Material> offset)
+    static void EntranceLots(Vector3 center, Func<Material, Material> offset, bool office)
     {
         var layout = assembly.GetType("OpenSpaceLayout");
         var builder = assembly.GetType("OpenSpaceBuildingMeshBuilder");
@@ -38,14 +38,18 @@ public static partial class RoadsideStoreQA
             ("trapezoid", new[]{new Vector2(-17,-18),new Vector2(17,-18),new Vector2(13,13),new Vector2(-12,18)},
                 new[]{new Vector2(-10,-8),new Vector2(11,-8),new Vector2(7,11),new Vector2(-9,12)}, 3)
         };
-        foreach (string prefix in new[] { "a2001", "a2006", "a2007", "a2019" })
-        for (int n = 0; n < 1000; n += prefix == "a2001" ? 200 : 250)
+        var buildings = office
+            ? new[] { ("a2002",2,5,5), ("a2010",6,3,1), ("a2011",10,2,3), ("a2012",10,2,5) }
+            : new[] { ("a2001",5,2,5), ("a2006",5,3,4), ("a2007",10,2,4), ("a2019",5,2,4) };
+        float floorHeight = office ? 3.5f : 3f;
+        foreach (var (prefix,stories,shape,appearances) in buildings)
+        for (int iAppearance = 0; iAppearance < appearances; iAppearance++)
         {
-            float appearance = (n + 50) / 1000f;
-            int floors = prefix == "a2007" ? 10 : 5;
-            int shape = prefix == "a2006" ? 3 : 2;
+            float appearance = (iAppearance + .5f) / appearances;
+            int n = (int)utils.GetMethod("ResolveModelId").Invoke(null,new object[]{prefix,appearance});
             utils.GetProperty("CurrentDrawLod").SetValue(null, Enum.Parse(assembly.GetType("DrawLod"),"Normal"));
-            Require((int)utils.GetMethod("ResolveModelId").Invoke(null,new object[]{prefix,appearance})==n,prefix+"/"+n);
+            var ids = (IReadOnlyList<int>)utils.GetMethod("ModelIds").Invoke(null,new object[]{prefix});
+            Require(ids.Count==appearances && ids[iAppearance]==n,prefix+"/"+n);
             var parts = new Dictionary<string,GameObject>();
             builder.GetMethod("CollectParts",hidden).Invoke(null,new object[]{prefix,appearance,true,parts,false});
             foreach (var key in new[]{"site_asphalt","site_grass","site_curb","site_paving","site_stop","site_marking","site_tree1","site_car1","site_shrub1"})
@@ -53,10 +57,11 @@ public static partial class RoadsideStoreQA
             var sizes = parts.ToDictionary(p=>p.Key,p=>Size(p.Value));
             foreach (var c in cases)
             {
-                if ((prefix != "a2001" || n != 0) && c.name != "front" && c.name != "rear") continue;
+                if ((prefix != buildings[0].Item1 || n != 0) && c.name != "front" && c.name != "rear") continue;
+                int floors = prefix == "a2002" && c.name == "compact" ? 1 : stories;
                 var name = $"{prefix}-{n}-{c.name}";
                 street.transform.position = center + new Vector3(0,-.04f,c.lot[0].y-3.5f);
-                var fit = modular.GetMethod("CreateLayout",hidden).Invoke(null,new object[]{c.body,floors,prefix,3f,appearance,1,shape});
+                var fit = modular.GetMethod("CreateLayout",hidden).Invoke(null,new object[]{c.body,floors,prefix,floorHeight,appearance,1,shape});
                 Require(fit != null && Field(fit,"Entrance") != null,name+" entrance");
                 var facade = (Vector2[])Field(fit,"Body");
                 var entrance = (Bounds)Field(fit,"Entrance");
@@ -67,7 +72,7 @@ public static partial class RoadsideStoreQA
                 void Set(string key, object value) => owner.GetType().GetField(key).SetValue(owner,value);
                 Set("agent_id",1);
                 Set("parcel_id",1);
-                Set("bd_type",1);
+                Set("bd_type",office ? 16 : 1);
                 Set("variant",int.Parse(prefix.Substring(1)));
                 Set("visual_variant",appearance);
                 Set("visual_variant2",.23f);
@@ -75,8 +80,8 @@ public static partial class RoadsideStoreQA
                 Set("polygon",Points(c.body));
                 land.GetType().GetField("polygon").SetValue(land,Points(parcel));
                 Require(lot[0] == c.lot[0] && lot[1] == c.lot[1], name+" frontage");
-                var create = layout.GetMethod("CreateApartmentLot");
-                object Plan(float seed) => create.Invoke(null,new object[]{lot,c.body,facade,entrance.size.x,seed,sizes});
+                var create = layout.GetMethod("CreateEntranceLot");
+                object Plan(float seed) => create.Invoke(null,new object[]{lot,c.body,facade,entrance.size.x,seed,sizes,office});
                 object plan = Plan(.23f);
                 var watch = Stopwatch.StartNew();
                 for (int i=0; i<8; i++) Plan(.1f*i);
@@ -90,13 +95,18 @@ public static partial class RoadsideStoreQA
                 if (n==0)
                 {
                     Vector2[] Rotate(Vector2[] ring) => ring.Select(p=>new Vector2(.8f*p.x-.6f*p.y,.6f*p.x+.8f*p.y)).ToArray();
-                    var turned=create.Invoke(null,new object[]{Rotate(lot),Rotate(c.body),Rotate(facade),entrance.size.x,.23f,sizes});
+                    var turned=create.Invoke(null,new object[]{Rotate(lot),Rotate(c.body),Rotate(facade),entrance.size.x,.23f,sizes,office});
                     var count=((IEnumerable)Field(turned,"Props")).Cast<object>().Count(p=>Part(p)=="site_stop");
                     Require(count==stops.Count,name+" rotated "+count+" vs "+stops.Count);
                 }
                 Require(stops.Count>=c.minimum && (c.minimum>0 || stops.Count==0),name+" stalls "+stops.Count);
                 Require(surfaces.Count(p=>(string)Field(p,"Material")=="site_marking")==2*stops.Count,name+" lines");
                 if(c.name=="rear") Require(stops.All(p=>Pos(p).y>6),name+" rear stalls");
+                if(office && (c.name=="rear" || c.name=="full"))
+                {
+                    Vector2 atShop = Vector2.Lerp(facade[0],facade[1],.2f) - Vector2.up*.15f;
+                    Require(walks.Any(p=>Inside(p,atShop)),name+" pavement along facade");
+                }
                 if(c.name!="full")
                 {
                     float x=(facade[0].x+facade[1].x)*.5f;
@@ -114,7 +124,7 @@ public static partial class RoadsideStoreQA
                 foreach (string lod in new[]{"Normal","Close"})
                 {
                     utils.GetProperty("CurrentDrawLod").SetValue(null, Enum.Parse(assembly.GetType("DrawLod"),lod));
-                    var result = modular.GetMethod("GenerateInternal",hidden).Invoke(null,new object[]{c.body,floors,prefix,3f,appearance,.23f,1,shape,parcel,center,false,true,null,null,null,int.MaxValue,true,owner});
+                    var result = modular.GetMethod("GenerateInternal",hidden).Invoke(null,new object[]{c.body,floors,prefix,floorHeight,appearance,.23f,1,shape,parcel,center,false,true,null,null,null,int.MaxValue,true,owner});
                     var mesh = (Mesh)Field(result,"Mesh");
                     var materials = (Material[])Field(result,"Materials");
                     Require(mesh!=null && mesh.vertexCount>0,name+" "+lod+" mesh");
@@ -132,9 +142,9 @@ public static partial class RoadsideStoreQA
                     go.transform.position=center;
                     go.AddComponent<MeshFilter>().sharedMesh=mesh;
                     go.AddComponent<MeshRenderer>().sharedMaterials=materials.Select(offset).ToArray();
-                    var target = center + new Vector3((facade[0].x+facade[1].x)*.5f,1.7f,c.body[0].y);
+                    var target = center + new Vector3((facade[0].x+facade[1].x)*.5f,office?2.8f:1.7f,c.body[0].y);
                     Capture(name+"-"+lod,target,6.5f,16f,18f);
-                    if(lod=="Normal") Capture(name,center+Vector3.up*(floors*.75f),Mathf.Max(c.lot.Max(p=>p.magnitude)*.92f, floors*2.6f),41f,c.name=="rear"?208f:23f);
+                    if(lod=="Normal") Capture(name,center+Vector3.up*(floors*floorHeight*.32f),Mathf.Max(c.lot.Max(p=>p.magnitude)*.92f, floors*floorHeight*.9f),41f,c.name=="rear"?208f:23f);
                     UnityEngine.Object.DestroyImmediate(go);
                     UnityEngine.Object.DestroyImmediate(mesh);
                     UnityEngine.Object.DestroyImmediate((Mesh)Field(result,"ColliderMesh"));

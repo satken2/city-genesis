@@ -8,7 +8,9 @@ Building rendering uses the `polygon` returned by the core as the horizontal foo
 
 In the construction panel, the player can also draw the footprint of a building placed on a parcel. The front end sends the drawn vertices to the core in the same relative coordinates, and the core validates them and returns a `polygon` whose vertex order follows the convention above. Render this `polygon`, not the drawn vertices.
 
-When automatically placing an apartment building, an apartment building with shops, high-rise housing, or a luxury condominium, the core shifts the building to leave a continuous area accessible to cars from the street, provided the footprint area stays the same. The preview shows this position. Player-drawn footprints are exempt, and changing only the floor count leaves the building in place.
+For automatic placement, the core shifts the building to leave a continuous area accessible to cars from the street, provided the footprint area stays the same. This applies to apartment buildings, apartment buildings with shops, high-rise housing, luxury condominiums, office buildings with shops, office buildings with shops and housing, and large office buildings. The preview shows this position. Player-drawn footprints are exempt, and changing only the floor count leaves the building in place.
+
+For these office buildings, the core first tries to fit parking behind the building with a driveway along one side. If space is limited, it tries the side and then the front. Small office buildings use `SHAPE_SETBACK` to sit toward the rear of the site, leaving the front yard for parking.
 
 ## Shape categories (`building_shape`)
 

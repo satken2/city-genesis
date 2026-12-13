@@ -1,4 +1,4 @@
-param([string]$UnityExe, [switch]$Apartments)
+param([string]$UnityExe, [switch]$Apartments, [switch]$Offices)
 $ErrorActionPreference = 'Stop'
 $unityRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 & (Join-Path $PSScriptRoot '../BuildRuntime.ps1')
@@ -8,7 +8,7 @@ if (!$UnityExe) {
     $UnityExe = Join-Path ($core.HintPath -replace '[\/]Data[\/].*$', '') 'Unity.exe'
 }
 if (!(Test-Path -LiteralPath $UnityExe)) { throw "Unity.exe not found: $UnityExe" }
-$qaRoot = Join-Path $unityRoot $(if ($Apartments) { 'Temp/ApartmentQA' } else { 'Temp/RoadsideStoreQA' })
+$qaRoot = Join-Path $unityRoot $(if ($Offices) { 'Temp/OfficeQA' } elseif ($Apartments) { 'Temp/ApartmentQA' } else { 'Temp/RoadsideStoreQA' })
 $buildings = 'Assets/Models/Buildings'
 foreach ($folder in @('Assets/Editor', $buildings, 'Assets/Settings', 'Assets/Resources/Config', 'Packages', 'ProjectSettings')) {
     New-Item -ItemType Directory -Path (Join-Path $qaRoot $folder) -Force | Out-Null
@@ -18,7 +18,7 @@ Copy-Item "$PSScriptRoot/ApartmentQA.cs" "$qaRoot/Assets/Editor" -Force
 # The game resolves parts through the weights table and the mirror prefabs, which the standard generator makes here from the FBXs.
 Copy-Item "$unityRoot/Assets/Editor/ModelPrefabGenerator.cs", "$unityRoot/Assets/Editor/ModelImportSettings.cs" "$qaRoot/Assets/Editor" -Force
 Copy-Item -LiteralPath "$unityRoot/Assets/Resources/Config/model_weights.json" -Destination "$qaRoot/Assets/Resources/Config" -Force
-$prefixes = if ($Apartments) { 'a2001','a2006','a2007','a2019' } else { 'a2020' }
+$prefixes = if ($Offices) { 'a2002','a2010','a2011','a2012' } elseif ($Apartments) { 'a2001','a2006','a2007','a2019' } else { 'a2020' }
 foreach ($prefix in $prefixes) {
     $target = Join-Path $qaRoot "$buildings/$prefix"
     if (Test-Path -LiteralPath $target) {
@@ -28,7 +28,7 @@ foreach ($prefix in $prefixes) {
     }
     Copy-Item -LiteralPath "$unityRoot/$buildings/$prefix" -Destination "$qaRoot/$buildings" -Recurse -Force
 }
-if ($Apartments) {
+if ($Apartments -or $Offices) {
     Copy-Item -LiteralPath "$unityRoot/$buildings/Materials", "$unityRoot/$buildings/Textures" -Destination "$qaRoot/$buildings" -Recurse -Force
 }
 foreach ($name in @('PC_RPAsset.asset', 'PC_Renderer.asset', 'DefaultVolumeProfile.asset', 'UniversalRenderPipelineGlobalSettings.asset')) {
@@ -63,7 +63,7 @@ if (!$process.WaitForExit(1200000)) { Stop-Process -Id $process.Id; throw 'Roads
 $result = Get-Content "$qaRoot/result.txt" -Raw
 Write-Output $result
 if ($process.ExitCode -ne 0 -or !$result.StartsWith('PASS')) { throw 'Roadside store QA failed' }
-if ($Apartments) { return }
+if ($Apartments -or $Offices) { return }
 # Even while the main editor is running, hand over the import settings and the mirror prefabs the standard generator made here,
 # when the main project has neither yet (its own may have been fixed by hand).
 $mirror = "$unityRoot/Assets/Resources/Models/Buildings/a2020"
