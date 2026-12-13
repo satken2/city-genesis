@@ -72,7 +72,7 @@ public static partial class RoadsideStoreQA
         var args = Environment.GetCommandLineArgs();
         string root = args[Array.IndexOf(args, "-sourceRoot") + 1].Replace('\\', '/');
         output = Directory.GetParent(Application.dataPath).FullName.Replace('\\', '/');
-        if (output != root + "/Temp/RoadsideStoreQA" && output != root + "/Temp/ApartmentQA" && output != root + "/Temp/OfficeQA")
+        if (output != root + "/Temp/RoadsideStoreQA" && output != root + "/Temp/ApartmentQA" && output != root + "/Temp/OfficeQA" && output != root + "/Temp/RetailQA")
         {
             EditorApplication.Exit(1);
             return;
@@ -139,7 +139,15 @@ public static partial class RoadsideStoreQA
         {
             // The leaves of the planting keep their own shader.
             if (source == null || source.shader == lit || source.shader.name.Contains("Foliage")) return source;
-            if (!converted.TryGetValue(source, out Material material)) converted[source] = material = new Material(source) { shader = lit };
+            if (!converted.TryGetValue(source, out Material material))
+            {
+                converted[source] = material = new Material(source) { shader = lit };
+                // 看板などの標準シェーダーの画像と色を、本編の深度オフセット用シェーダーへ引き継ぐ。
+                if (source.HasProperty("_MainTex") && source.GetTexture("_MainTex") is Texture texture)
+                    material.SetTexture("_BaseMap", texture);
+                if (source.HasProperty("_Color") && !source.HasProperty("_BaseColor"))
+                    material.SetColor("_BaseColor",source.GetColor("_Color"));
+            }
             return material;
         }
         var layout = assembly.GetType("OpenSpaceLayout");
@@ -175,10 +183,10 @@ public static partial class RoadsideStoreQA
         }
         Shape(Rolling);
         Capture("warmup", Vector3.zero, 10f, 30f, 0f);
-        if (output.EndsWith("/ApartmentQA") || output.EndsWith("/OfficeQA"))
+        if (!output.EndsWith("/RoadsideStoreQA"))
         {
             Shape((x,z) => 70);
-            EntranceLots(new Vector3(0, Ground(0,0), 0), Offset, output.EndsWith("/OfficeQA"));
+            EntranceLots(new Vector3(0, Ground(0,0), 0), Offset, output.EndsWith("/OfficeQA") ? 16 : output.EndsWith("/RetailQA") ? 4 : 1);
             UnityEngine.Object.DestroyImmediate(terrainObject);
             return;
         }

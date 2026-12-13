@@ -21,13 +21,17 @@ A modular building whose appearance folder has the stall lines' material `site_m
 
 Each parked car `site_car1`… is drawn only while the building's operation rate exceeds the rate fixed for its stall. The more a building operates, the more cars stand in its lot, and a paused or vacant building has none. The number of stalls drawn does not affect simulated parking capacity.
 
-#### Apartment and office buildings
+#### Apartments, offices, shops, and hotels
 
-When `bd_type` is `BUILDING_APARTMENT` or `BUILDING_OFFICE`, the front wall is first set back to accommodate the ground-floor entrance `entrance`. A walkway `site_paving` runs from the entrance to the road-facing edge of the site. It widens to the width of the doorway at the entrance and stays clear of parking stalls and plants.
+For apartment buildings, office buildings, small shops, commercial buildings, shopping malls, and business hotels, the front wall is set back to accommodate the ground-floor entrance `entrance`. A walkway `site_paving` runs from the entrance to the road-facing edge of the site. It widens to the width of the doorway at the entrance and stays clear of parking stalls and plants. For shops with doors built into the wall, the walkway starts at the center of the storefront.
 
-The walkway is 60% of the doorway width, clamped to 1.8–4 m for apartment buildings and 2.4–4 m for office buildings. For office buildings, paving continues along the front wall past storefronts and under canopies. It extends up to 1.8 m beyond the footprint toward the street, stopping at the parking area or site boundary.
+The walkway is 60% of the entrance part's width, clamped to 1.8–4 m for apartment buildings and 2.4–4 m for the other buildings in this group. Except for apartments, paving continues along the front wall past storefronts and under canopies. It extends up to 1.8 m beyond the footprint toward the street (2.4 m for malls), stopping at the parking area or site boundary.
 
 The parking row goes behind the building if a driveway can reach it along one side, beside the building if the row and its aisle fit there, or in front otherwise. Shallow front yards use direct access from the street. Parking is omitted if the stalls and access cannot fit. Only vehicle areas receive `site_asphalt`. The remaining lawn `site_grass` has curbs `site_curb` and, where space permits, shrubs and trees.
+
+Shopping malls favor parking in front. The depth of the yard determines how many rows fit on either side of the walkway. Where there is room for drive aisles, both ends of the lot connect to the street. Paving extends under the garden center on the side. If a driveway fits around it and across the rear, it leads to the rooftop ramp.
+
+Business hotels have a driveway under the entrance canopy that meets the street on either side of the walkway. The walkway remains even if the driveway cannot fit.
 
 #### Other buildings
 

@@ -10,7 +10,11 @@ In the construction panel, the player can also draw the footprint of a building 
 
 For automatic placement, the core shifts the building to leave a continuous area accessible to cars from the street, provided the footprint area stays the same. This applies to apartment buildings, apartment buildings with shops, high-rise housing, luxury condominiums, office buildings with shops, office buildings with shops and housing, and large office buildings. The preview shows this position. Player-drawn footprints are exempt, and changing only the floor count leaves the building in place.
 
-For these office buildings, the core first tries to fit parking behind the building with a driveway along one side. If space is limited, it tries the side and then the front. Small office buildings use `SHAPE_SETBACK` to sit toward the rear of the site, leaving the front yard for parking.
+The same area and preview rules apply to commercial buildings, business hotels, and shopping malls. The preferred location of parking depends on the use of the building.
+
+- For the office buildings above, commercial buildings, and business hotels, the core first tries to fit parking behind the building with a driveway along one side. If space is limited, it tries the side and then the front. Business hotels leave room for vehicles to reach the covered drop-off area.
+- Shopping malls favor a large front parking lot. Where space permits, a driveway runs past the garden center on the side to the rooftop ramp at the back.
+- Small office buildings and small shops use `SHAPE_SETBACK` to sit toward the rear of the site, leaving the front yard for parking.
 
 ## Shape categories (`building_shape`)
 

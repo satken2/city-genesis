@@ -13,7 +13,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         "site_diamond","site_track","site_pitch","site_court","site_backstop","site_goal","site_net","site_fence","site_floodlight","site_stand"};
     // 番号付きの部品。1から連番である分だけ使う。
     static readonly string[] Series={"site_tree","site_shrub","site_feature","site_play","site_flower"};
-    // 集合住宅とオフィスは玄関前の通路・駐車場・庭に使う部品だけを解決する。
+    // 玄関から通路を引く建物は、通路・駐車場・庭に使う部品だけを解決する。
     static readonly string[] EntranceLotParts={"site_asphalt","site_paving","site_grass","site_curb","site_marking","site_stop"};
     static readonly string[] EntranceLotSeries={"site_car","site_shrub","site_tree"};
     // Plans placed from part sizes (parks, plants) are costly to rebuild on every render-LOD change, so reuse them per building while the inputs match.
@@ -46,10 +46,11 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         var parts=new Dictionary<string,GameObject>();
         var master=MasterDataStore.Instance!=null && MasterDataStore.Instance.IsInitialized?MasterDataStore.Instance.GetAgentMaster(data.variant):null;
         int? type=master?.bd_type??data.bd_type;
-        bool entranceLot=type==Constants.BUILDING_APARTMENT || type==Constants.BUILDING_OFFICE;
+        var kind=OpenSpaceLayout.EntranceKind(type,data.variant);
+        bool entranceLot=kind!=OpenSpaceLayout.EntranceSite.None;
         var paths=entranceLot?CollectFrom(prefix,data.visual_variant,parts,false,EntranceLotParts,EntranceLotSeries)
             :CollectParts(prefix,data.visual_variant,true,parts);
-        var plan=SizedPlan(data,Constants.MODEL_MODULAR_FLAT,paths,true,layout,entranceLot?type:null);
+        var plan=SizedPlan(data,Constants.MODEL_MODULAR_FLAT,paths,true,layout,kind);
         if(entranceLot && parts.TryGetValue("site_grass",out var grass) && BuildingMeshUtils.GetModuleMaterials(grass) is {Length:>0} mats)
             floorMaterial=mats[0]??floorMaterial;
         return Build(plan,parts,center,true,floorMaterial,paths,prefix);
@@ -118,7 +119,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     /// Its site is the footprint, or the parcel for model types whose plan covers it (<see cref="OpenSpaceLayout.CoversParcel"/>)
     /// and for the parking lot around a building (lot), which the footprint stands on.
     /// </summary>
-    static OpenSpaceLayout.Plan SizedPlan(BuildingSummary data,int modelType,Dictionary<string,string> paths,bool lot=false,ExteriorStairBuilder.Layout layout=null,int? entranceType=null)
+    static OpenSpaceLayout.Plan SizedPlan(BuildingSummary data,int modelType,Dictionary<string,string> paths,bool lot=false,ExteriorStairBuilder.Layout layout=null,OpenSpaceLayout.EntranceSite kind=OpenSpaceLayout.EntranceSite.None)
     {
         var key=new System.Text.StringBuilder();
         void Add(float value)=>key.Append(value.ToString("R",System.Globalization.CultureInfo.InvariantCulture)).Append(':');
@@ -131,9 +132,10 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         var master=MasterDataStore.Instance!=null && MasterDataStore.Instance.IsInitialized?MasterDataStore.Instance.GetAgentMaster(data.variant):null;
         Vector2[] flat=coversParcel || master?.building_shape==Constants.SHAPE_FULL?SiteGrading.Flat(data,summary,parcel,center):null;
         if(flat!=null)site=SiteGrading.StartAlong(flat,site[0],site[1]);
-        if(entranceType.HasValue)
+        bool entranceLot=kind!=OpenSpaceLayout.EntranceSite.None;
+        if(entranceLot)
         {
-            key.Append("entrance:").Append(entranceType.Value).Append(':');
+            key.Append("entrance:").Append((int)kind).Append(':');
             Add(layout?.Entrance?.size.x??0);
             if(layout!=null)foreach(Vector2 point in layout.Body){Add(point.x);Add(point.y);}
         }
@@ -153,7 +155,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             sizes[pair.Key]=new Vector2(2*Mathf.Max(-b.min.x,b.max.x),2*Mathf.Max(-b.min.z,b.max.z));
             heights[pair.Key]=b.max.y;
         }
-        var plan=entranceType.HasValue?OpenSpaceLayout.CreateEntranceLot(site,footprint,layout?.Body,layout?.Entrance?.size.x??0,data.visual_variant2,sizes,entranceType==Constants.BUILDING_OFFICE)
+        var plan=entranceLot?OpenSpaceLayout.CreateEntranceLot(site,footprint,layout?.Body,layout?.Entrance?.size.x??0,data.visual_variant2,sizes,kind)
             :lot?OpenSpaceLayout.CreateLot(site,footprint,data.visual_variant2,sizes)
             :OpenSpaceLayout.Create(site,modelType,data.visual_variant2,data.visual_variant3,sizes,heights);
         if(sizedPlans.Count>=SizedPlanCacheSize)sizedPlans.Clear();

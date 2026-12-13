@@ -4,6 +4,7 @@
 
 - `./run-roadside-store.ps1 -Apartments` で集合住宅4種の全17外観を検証する。玄関から道路までの通路、前面・背面・側面の駐車列、狭い敷地や台形での収まり、回転時の枠数、通常表示と接写の部材を確認する。結果は `unity/Temp/ApartmentQA/result.txt`、画像は同じフォルダの `Captures` に出る。
 - `./run-roadside-store.ps1 -Offices` でオフィスビル4種の全14外観を検証する。集合住宅と共通の検査に加えて、玄関脇の店先まで舗装が続くことを確認する。結果は `unity/Temp/OfficeQA/result.txt`、画像は同じフォルダの `Captures` に出る。
+- `./run-roadside-store.ps1 -Retail` で小規模商店・ショッピングモール・商業ビル・ビジネスホテルの全10外観を検証する。店先から道路への通路、モールの複数の駐車列と屋上スロープへの車路、ホテルの車寄せを確認する。結果は `unity/Temp/RetailQA/result.txt`、画像は同じフォルダの `Captures` に出る。
 
 - `./run-unity.ps1`: 角パーツ(`*-c1.fbx`)がどの内角・向きでも両側の辺に沿うことと、フェンスのパーツの解決を、本編の `ModularBodyBuilder` で確かめる。
 - `./run-generation.ps1`: 実FBXの多層躯体の生成結果と、生成時間・一時Mesh数を確かめる。
