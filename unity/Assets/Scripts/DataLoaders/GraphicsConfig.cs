@@ -8,7 +8,7 @@ using UnityEngine.Rendering.Universal;
 /// <summary>
 /// Player graphics settings: on/off switches for costly rendering features and visual effects, and multipliers on render distances.
 /// Everything here changes only what is drawn. The city's results come from the core, so no combination of these values changes them.
-/// Defaults keep full quality and the standard distances.
+/// Defaults keep full quality and the standard distances, except outdoor MSAA which starts off for performance.
 /// GraphicsSettingsPanel writes these values and saves them to graphics_settings.json in the user directory; AppRoot loads them at startup.
 /// Values without an Apply method are read where they apply.
 /// </summary>
@@ -18,6 +18,8 @@ public static class GraphicsConfig
     public static bool SoftShadows = true;      // 7x7 filtering of sun shadow edges.
     public static bool PropShadows = true;      // Tree and prop shadows within the shadow distance.
     public static bool AmbientOcclusion = true; // SSAO and its depth-normals prepass. Takes effect through ApplyAmbientOcclusion.
+    public static bool Smaa = true;             // Post-processing SMAA on the scene camera. Takes effect through ApplyAntiAliasing.
+    public static bool Msaa = false;            // 4x MSAA outdoors (off by default for performance). InteriorMode forces it on while a room is shown.
     public static float PropDistanceScale = 1f; // Multiplier on the camera distance beyond which props are not drawn. Takes effect through ApplyDistances.
     public static float FarDistanceScale = 1f;  // Multiplier on the distance at which objects switch to far models. Takes effect through ApplyDistances.
     public static bool CloseModels = true;        // Close-up drawing LOD. Takes effect through ApplyDistances.
@@ -31,8 +33,10 @@ public static class GraphicsConfig
     public static int DistanceVersion { get; private set; }
 
     private const string FILE_NAME = "graphics_settings.json";
+    private const int MsaaSamples = 4;
 
     private static readonly Dictionary<ScriptableRendererFeature, bool> originalAmbientOcclusion = new Dictionary<ScriptableRendererFeature, bool>();
+    private static readonly Dictionary<UniversalRenderPipelineAsset, int> originalMsaa = new Dictionary<UniversalRenderPipelineAsset, int>();
     private static float? originalLodBias;
 
     /// <summary>
@@ -44,6 +48,8 @@ public static class GraphicsConfig
         public bool SoftShadows = GraphicsConfig.SoftShadows;
         public bool PropShadows = GraphicsConfig.PropShadows;
         public bool AmbientOcclusion = GraphicsConfig.AmbientOcclusion;
+        public bool Smaa = GraphicsConfig.Smaa;
+        public bool Msaa = GraphicsConfig.Msaa;
         public float PropDistanceScale = GraphicsConfig.PropDistanceScale;
         public float FarDistanceScale = GraphicsConfig.FarDistanceScale;
         public bool CloseModels = GraphicsConfig.CloseModels;
@@ -70,6 +76,8 @@ public static class GraphicsConfig
             SoftShadows = saved.SoftShadows;
             PropShadows = saved.PropShadows;
             AmbientOcclusion = saved.AmbientOcclusion;
+            Smaa = saved.Smaa;
+            Msaa = saved.Msaa;
             PropDistanceScale = saved.PropDistanceScale;
             FarDistanceScale = saved.FarDistanceScale;
             CloseModels = saved.CloseModels;
@@ -122,6 +130,45 @@ public static class GraphicsConfig
     }
 
     /// <summary>
+    /// Reflect MSAA on the active pipeline asset and SMAA on the active scene cameras.
+    /// MSAA is automatically enabled while an interior room is shown; outdoors it follows <see cref="Msaa"/>.
+    /// Restore pipeline MSAA on quit so an Editor play session does not leave the URP asset rewritten.
+    /// </summary>
+    public static void ApplyAntiAliasing()
+    {
+        var asset = UniversalRenderPipeline.asset;
+        if (asset != null)
+        {
+            int targetMsaa = (InteriorMode.IsShowingRoom || Msaa) ? MsaaSamples : 1;
+            if (asset.msaaSampleCount != targetMsaa)
+            {
+                if (originalMsaa.Count == 0) Application.quitting += RestoreAntiAliasing;
+                if (!originalMsaa.ContainsKey(asset)) originalMsaa.Add(asset, asset.msaaSampleCount);
+                asset.msaaSampleCount = targetMsaa;
+            }
+        }
+
+        ApplyCameraAntiAliasing(ResolveMainCamera());
+        ApplyCameraAntiAliasing(InteriorMode.IsolatedCamera);
+    }
+
+    /// <summary>Reflect <see cref="Smaa"/> on a single camera (such as a newly created isolated interior camera).</summary>
+    public static void ApplyCameraAntiAliasing(Camera camera)
+    {
+        if (camera == null) return;
+        var data = camera.GetUniversalAdditionalCameraData();
+        if (data == null) return;
+        data.antialiasing = Smaa ? AntialiasingMode.SubpixelMorphologicalAntiAliasing : AntialiasingMode.None;
+        data.antialiasingQuality = AntialiasingQuality.High;
+    }
+
+    private static Camera ResolveMainCamera()
+    {
+        if (Camera.main != null) return Camera.main;
+        return CameraController.Instance != null ? CameraController.Instance.GetComponent<Camera>() : null;
+    }
+
+    /// <summary>
     /// Reflect the values deciding drawing LOD. DrawLodConfig and DrawLodEvaluator read them directly; LODGroups switch through QualitySettings.lodBias,
     /// so scale the quality level's own bias by FarDistanceScale. Restore the bias on quit so an Editor play session does not leave the project's quality settings rewritten.
     /// </summary>
@@ -149,5 +196,13 @@ public static class GraphicsConfig
         foreach (var pair in originalAmbientOcclusion)
             if (pair.Key != null) pair.Key.SetActive(pair.Value);
         originalAmbientOcclusion.Clear();
+    }
+
+    private static void RestoreAntiAliasing()
+    {
+        Application.quitting -= RestoreAntiAliasing;
+        foreach (var pair in originalMsaa)
+            if (pair.Key != null) pair.Key.msaaSampleCount = pair.Value;
+        originalMsaa.Clear();
     }
 }

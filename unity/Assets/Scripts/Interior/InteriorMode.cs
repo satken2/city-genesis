@@ -46,6 +46,7 @@ public sealed class InteriorMode : MonoBehaviour
     public static bool IsMenuOverlayVisible => IsActive && Instance.isMenuMode && Instance.roomRoot != null;
     public static bool IsShowingRoom => IsActive && !Instance.isLoadingTransition && Instance.roomRoot != null;
     public static bool UsesIsolatedCamera => IsActive && Instance.isolatedCamera != null;
+    internal static Camera IsolatedCamera => Instance != null ? Instance.isolatedCamera : null;
     public static bool BlocksCamera => IsActive;
     public static bool BlocksWorldInput => IsActive || (Instance != null && Instance.exitFrame == Time.frameCount);
     public static bool IsIsolatedStage => IsActive && Instance.placement.IsIsolated;
@@ -491,6 +492,7 @@ public sealed class InteriorMode : MonoBehaviour
             SetFadeAlpha(0f);
             SyncControlsHudVisibility();
             LoadingOverlay.Refresh();
+            GraphicsConfig.ApplyAntiAliasing();
             CameraController.Instance?.RefreshCameraModePresentation();
             return;
         }
@@ -745,6 +747,7 @@ public sealed class InteriorMode : MonoBehaviour
             }
             SyncControlsHudVisibility();
             LoadingOverlay.Refresh();
+            GraphicsConfig.ApplyAntiAliasing();
             CameraController.Instance?.RefreshCameraModePresentation();
             // Let Unity present one full frame of the opaque loading overlay before relocating the camera.
             yield return null;
@@ -838,6 +841,7 @@ public sealed class InteriorMode : MonoBehaviour
                 pendingEnterKind = null;
                 pendingEnterBuildingId = null;
                 SyncControlsHudVisibility();
+                GraphicsConfig.ApplyAntiAliasing();
                 IpcClient.Instance?.EmitInteriorState(true, currentKind, placement.BuildingId, "entered", false,
                     allowGameplayUi: allowGameplayUi);
                 CameraController.Instance?.RefreshCameraModePresentation();
@@ -967,6 +971,7 @@ public sealed class InteriorMode : MonoBehaviour
         pendingEnterBuildingId = null;
         SyncControlsHudVisibility();
         LoadingOverlay.Refresh();
+        GraphicsConfig.ApplyAntiAliasing();
         enterCoroutine = null;
         if (!loadingBackdrop)
         {
@@ -1118,6 +1123,7 @@ public sealed class InteriorMode : MonoBehaviour
                     urpData.stopNaN = mainData.stopNaN;
                 }
             }
+            GraphicsConfig.ApplyCameraAntiAliasing(isolatedCamera);
         }
         return isolatedCamera;
     }
@@ -2148,6 +2154,7 @@ public sealed class InteriorMode : MonoBehaviour
         ObjectVisibilityFilter.SetInteriorHiddenBuilding(null);
         BuildingManager.Instance?.SetInteriorOpening(null);
         LoadingOverlay.Refresh();
+        GraphicsConfig.ApplyAntiAliasing();
     }
 
     private void CancelCoroutines()

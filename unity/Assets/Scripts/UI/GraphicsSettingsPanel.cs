@@ -27,6 +27,8 @@ public class GraphicsSettingsPanel : MonoBehaviour
         ("Soft shadows", () => GraphicsConfig.SoftShadows, v => GraphicsConfig.SoftShadows = v),
         ("Tree and prop shadows", () => GraphicsConfig.PropShadows, v => GraphicsConfig.PropShadows = v),
         ("Ambient occlusion", () => GraphicsConfig.AmbientOcclusion, v => { GraphicsConfig.AmbientOcclusion = v; GraphicsConfig.ApplyAmbientOcclusion(); }),
+        ("Anti-aliasing (SMAA)", () => GraphicsConfig.Smaa, v => { GraphicsConfig.Smaa = v; GraphicsConfig.ApplyAntiAliasing(); }),
+        ("Anti-aliasing (MSAA)", () => GraphicsConfig.Msaa, v => { GraphicsConfig.Msaa = v; GraphicsConfig.ApplyAntiAliasing(); }),
         ("Close-up models", () => GraphicsConfig.CloseModels, v => { GraphicsConfig.CloseModels = v; GraphicsConfig.ApplyDistances(); }),
         ("Detailed models", () => GraphicsConfig.DetailModels, v => { GraphicsConfig.DetailModels = v; GraphicsConfig.ApplyDistances(); }),
         ("Building animations", () => GraphicsConfig.BuildingAnimations, v => GraphicsConfig.BuildingAnimations = v),
