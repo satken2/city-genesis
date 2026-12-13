@@ -124,6 +124,10 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         var key=new System.Text.StringBuilder();
         void Add(float value)=>key.Append(value.ToString("R",System.Globalization.CultureInfo.InvariantCulture)).Append(':');
         Add(modelType);Add(lot?1:0);Add(data.visual_variant2);Add(data.visual_variant3);
+        bool emergency = modelType == Constants.MODEL_EMERGENCY_SERVICES;
+        int appearance = emergency ? BuildingMeshUtils.ResolveModelId(BuildingMeshUtils.GetGlbPrefix1(data), data.visual_variant) : 0;
+        float storey = emergency ? BuildingMeshUtils.GetFloorHeight(data) : 0;
+        if (emergency) { Add(data.variant); Add(appearance); Add(data.floors ?? 1); Add(storey); }
         Vector2[] footprint=BuildingMeshUtils.GetFootprint(data),site=footprint;
         Vector2[] parcel=BuildingMeshUtils.ResolveParcelContext(data,out GeneratedModels.ParcelSummary summary,out Vector3 center);
         bool coversParcel=lot || OpenSpaceLayout.CoversParcel(modelType);
@@ -155,7 +159,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             sizes[pair.Key]=new Vector2(2*Mathf.Max(-b.min.x,b.max.x),2*Mathf.Max(-b.min.z,b.max.z));
             heights[pair.Key]=b.max.y;
         }
-        var plan=entranceLot?OpenSpaceLayout.CreateEntranceLot(site,footprint,layout?.Body,layout?.Entrance?.size.x??0,data.visual_variant2,sizes,kind)
+        var plan=emergency?OpenSpaceLayout.EmergencyServices(site,data.visual_variant2,sizes,data.variant,appearance!=0,data.floors??1,storey)
+            :entranceLot?OpenSpaceLayout.CreateEntranceLot(site,footprint,layout?.Body,layout?.Entrance?.size.x??0,data.visual_variant2,sizes,kind)
             :lot?OpenSpaceLayout.CreateLot(site,footprint,data.visual_variant2,sizes)
             :OpenSpaceLayout.Create(site,modelType,data.visual_variant2,data.visual_variant3,sizes,heights);
         if(sizedPlans.Count>=SizedPlanCacheSize)sizedPlans.Clear();
@@ -291,6 +296,26 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             foreach(var prop in props)
             {
                 if(!parts.TryGetValue(prop.Part,out var prefab))continue;
+                if (prop is OpenSpaceLayout.EmergencyBody body)
+                {
+                    float elevation = terrain ? Utils.GetGroundHeight(new Vector3(center.x + body.Position.x, 1000, center.z + body.Position.y)) - center.y : 0;
+                    var geometry = new BuildingMeshParts();
+                    EmergencyBuildingMesh.Append(body, prefab, BuildingMeshUtils.CurrentDrawLod, elevation + .02f, geometry);
+                    Mesh shell = geometry.ToMesh();
+                    owned.Add(shell);
+                    Append(shell, geometry.materials.ToArray(), Matrix4x4.identity);
+                    unitRects?.Add(body.GroundFloor);
+                    void Hit(Vector2[] ring, float bottom, float height)
+                    {
+                        var hit = BuildingMeshBuilder.GenerateColliderMesh(ring, height);
+                        if (hit == null) return;
+                        owned.Add(hit);
+                        colliders.Add(new CombineInstance { mesh = hit, transform = Matrix4x4.Translate(Vector3.up * (elevation + bottom)) });
+                    }
+                    Hit(body.GroundFloor, 0, body.FloorHeight);
+                    if (body.Floors > 1) Hit(body.Upper, body.FloorHeight, (body.Floors - 1) * body.FloorHeight);
+                    continue;
+                }
                 Bounds b;Mesh mesh=null;string path=null;
                 if(sink!=null && !prop.Unit && paths.TryGetValue(prop.Part,out path))
                 {

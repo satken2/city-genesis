@@ -76,7 +76,7 @@ public static class FarBuildingMeshBuilder
         string prefix = BuildingMeshUtils.GetGlbPrefix1(buildingData);
         int variantNumber = BuildingMeshUtils.ResolveModelId(prefix, buildingData.visual_variant);
         float floorHeight = BuildingMeshUtils.GetFloorHeight(buildingData);
-        var parts = new Parts();
+        var parts = new BuildingMeshParts();
 
         int modelType = BuildingMeshBuilder.GetModelType(buildingData);
         if (OpenSpaceLayout.IsFacilityModel(modelType))
@@ -88,6 +88,11 @@ public static class FarBuildingMeshBuilder
             {
                 GameObject model = unit.Unit ? BuildingMeshUtils.GetPartBySuffixScan(prefix, unit.Part + "_far", variantNumber) : null;
                 if (model == null) continue;
+                if (unit is OpenSpaceLayout.EmergencyBody body)
+                {
+                    EmergencyBuildingMesh.Append(body, model, DrawLod.Far, Ground(unit.Position) + .02f, parts);
+                    continue;
+                }
                 AddStretched(model, null, 0f, Quaternion.LookRotation(new Vector3(unit.Forward.x, 0f, unit.Forward.y)),
                     new Vector3(unit.Position.x, Ground(unit.Ground ?? unit.Position) + unit.Lift, unit.Position.y), parts, unit.Scale);
             }
@@ -167,45 +172,14 @@ public static class FarBuildingMeshBuilder
         {
             return null;
         }
-        var mesh = new Mesh
-        {
-            indexFormat = parts.vertices.Count > 65535 ? UnityEngine.Rendering.IndexFormat.UInt32 : UnityEngine.Rendering.IndexFormat.UInt16,
-        };
-        mesh.SetVertices(parts.vertices);
-        mesh.SetUVs(0, parts.uvs);
-        mesh.subMeshCount = parts.triangles.Count;
-        for (int i = 0; i < parts.triangles.Count; i++)
-        {
-            mesh.SetTriangles(parts.triangles[i], i);
-        }
-        mesh.RecalculateNormals();
-        mesh.RecalculateBounds();
-        return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(mesh, parts.materials.ToArray()));
-    }
-
-    /// <summary>Accumulated stretched geometry. triangles[i] is the submesh drawn with materials[i].</summary>
-    private sealed class Parts
-    {
-        public readonly List<Vector3> vertices = new List<Vector3>();
-        public readonly List<Vector2> uvs = new List<Vector2>();
-        public readonly List<Material> materials = new List<Material>();
-        public readonly List<List<int>> triangles = new List<List<int>>();
-
-        public List<int> TrianglesFor(Material material)
-        {
-            int index = materials.IndexOf(material);
-            if (index >= 0) return triangles[index];
-            materials.Add(material);
-            triangles.Add(new List<int>());
-            return triangles[triangles.Count - 1];
-        }
+        return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(parts.ToMesh(), parts.materials.ToArray()));
     }
 
     /// <summary>
     /// Stretch the model (or unit cube) in unrotated local space to rect in XZ and height vertically, then rotate/translate into place.
     /// A null rect keeps the authored XZ about the model origin; a height of 0 keeps the authored height. scale then applies along the model's axes.
     /// </summary>
-    private static void AddStretched(GameObject model, Rect? rect, float height, Quaternion rotation, Vector3 offset, Parts parts, Vector3? scale = null)
+    private static void AddStretched(GameObject model, Rect? rect, float height, Quaternion rotation, Vector3 offset, BuildingMeshParts parts, Vector3? scale = null)
     {
         CachedModelGeometry source = GetModelGeometry(model);
         Vector3[] vertices;
@@ -265,7 +239,7 @@ public static class FarBuildingMeshBuilder
     /// A crop's top from afar: the surface's outline at its height above the ground read at each vertex, without the edge's side,
     /// drawn with the top material of the crop's part.
     /// </summary>
-    private static void AddCrop(OpenSpaceLayout.Surface crop, GameObject part, System.Func<Vector2, float> ground, Parts parts)
+    private static void AddCrop(OpenSpaceLayout.Surface crop, GameObject part, System.Func<Vector2, float> ground, BuildingMeshParts parts)
     {
         Material[] materials = part != null ? BuildingMeshUtils.GetModuleMaterials(part) : null;
         if (materials == null || materials.Length == 0) return;
@@ -288,7 +262,7 @@ public static class FarBuildingMeshBuilder
     }
 
     /// <summary>Add cached model geometry through a transform relative to the building (a span's piece or leg, which is sheared or stretched).</summary>
-    private static void AddTransformed(CachedModelGeometry source, Matrix4x4 matrix, Parts parts)
+    private static void AddTransformed(CachedModelGeometry source, Matrix4x4 matrix, BuildingMeshParts parts)
     {
         int first = parts.vertices.Count;
         Vector3[] vertices = source.vertices;

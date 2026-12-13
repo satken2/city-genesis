@@ -67,9 +67,11 @@ Equipment uses `site_{name}` models such as `site_office` and `site_transformer`
 
 ## Hospitals, fire stations and police stations
 
-For hospitals, fire stations and police stations (`MODEL_EMERGENCY_SERVICES`), Unity places the main building (`site_main`) and the garage or ambulance entrance (`site_garage`) side by side along the road-facing edge of the parcel. The garage part includes the vehicles. The approach to the garage stays clear all the way to the road. The main building has a walkway to the entrance and parking spaces for visitors. Unity looks for room for the annex (`site_annex`) behind the garage first, then behind the main building.
+For hospitals, fire stations and police stations (`MODEL_EMERGENCY_SERVICES`), Unity takes the road-facing edge of the parcel as the front and uses the flat portion of the site if it has been graded. It reserves room for the garage or ambulance entrance (`site_garage`), including its vehicles and access from the road, at full size. If space permits, it places an annex (`site_annex`) behind the garage. On narrow sites, Unity shortens the forecourt and omits the garage if it still cannot fit beside the main building.
 
-Each building has a fixed height for its design. Its floors do not repeat to match the floor count. On a narrow parcel, Unity first shortens the forecourt, then omits the garage if necessary. If the main building still cannot fit at full size, Unity scales it down horizontally to fit inside the parcel. Unity determines the layout at render time without using mashup placement data.
+The ground floor follows the site boundary with a small setback, excluding the forecourt, garage and other reserved areas. Unity places the entrance on an edge with a straight path to the road and fits parking spaces to the frontage and forecourt depth. On wide, deep sites, a courtyard opens to the rear. Upper floors step back according to the building's use and design. Hospitals have either rounded ward corners or a roof garden between two wings.
+
+The floor count and floor height determine the height of the main building. Window spacing follows the length of each wall. Unity uses `site_main` as the material reference for each design. Close, normal and distant views, construction stages and colliders share the same layout.
 
 ## Gas stations
 

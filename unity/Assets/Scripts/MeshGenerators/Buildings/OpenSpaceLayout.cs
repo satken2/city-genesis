@@ -22,7 +22,7 @@ public static partial class OpenSpaceLayout
         public Vector2? Rows;      // Direction a crop's rows run. The top's UVs then run u across the rows and v along them (1 m = 1) from RowOrigin, and the distant mesh draws the top.
         public Vector2 RowOrigin;
     }
-    public sealed class Prop
+    public class Prop
     {
         public string Part;
         public Vector2 Position;
@@ -107,7 +107,7 @@ public static partial class OpenSpaceLayout
         if (modelType == Constants.MODEL_HUTS) { Huts(plan, seed, partSizes); return plan; }
         if (modelType == Constants.MODEL_PLAZA) { Plaza(plan, partSizes); return plan; }
         if (modelType == Constants.MODEL_FARM) { Farm(plan, seed, partSizes, partHeights); return plan; }
-        if (modelType == Constants.MODEL_EMERGENCY_SERVICES) { EmergencyServices(plan, seed, partSizes); return plan; }
+        if (modelType == Constants.MODEL_EMERGENCY_SERVICES) return EmergencyServices(polygon, visualVariant2, partSizes);
         if (IsWorksModel(modelType)) { Works(plan, modelType, seed, partSizes, partHeights); return plan; }
         var grid = MakeGrid(polygon);
         if (grid.Entry < 0) return plan;
