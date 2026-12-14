@@ -3,6 +3,8 @@
     "diagnosis": "Diagnose",
     "city_notifications": "Maßnahmenplanung",
     "city_map": "Stadtkarte",
+    "mayor_office_map": "Stadtkarte",
+    "aerial_capture": "Luftbild erstellen",
     "zone_edit": "Stadtbezirke bearbeiten",
     "city_development": "Automatische Stadtentwicklung",
     "agent_detail": "Einrichtungsdetails",
@@ -120,7 +122,20 @@
       "west": "W"
     },
     "fitView": "Alles anzeigen",
-    "reload": "Neu laden"
+    "reload": "Neu laden",
+    "aerial": {
+      "photo": "Luftbild",
+      "map": "Karte"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "Karte anzeigen",
+    "update": "Luftbild aktualisieren",
+    "confirm": "Es wird ein hochaufgelöstes Bild der gesamten Stadt gerendert. Dieser Vorgang dauert einige Minuten.",
+    "continue": "Fortfahren",
+    "progress": "Wird erstellt … {{percent}} %",
+    "cancel": "Abbrechen",
+    "failed": "Das Luftbild konnte nicht erstellt werden."
   },
   "taskbar": {
     "menuMap": "Karte",

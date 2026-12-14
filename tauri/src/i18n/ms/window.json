@@ -3,6 +3,8 @@
     "diagnosis": "Diagnosis",
     "city_notifications": "Penggubalan dasar",
     "city_map": "Peta bandar",
+    "mayor_office_map": "Peta bandar",
+    "aerial_capture": "Menjana foto udara",
     "zone_edit": "Suntingan daerah",
     "city_development": "Pembangunan bandar automatik",
     "agent_detail": "Butiran kemudahan",
@@ -120,7 +122,20 @@
       "west": "B"
     },
     "fitView": "Papar keseluruhan",
-    "reload": "Muat semula"
+    "reload": "Muat semula",
+    "aerial": {
+      "photo": "Foto udara",
+      "map": "Peta"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "Lihat peta",
+    "update": "Kemas kini foto udara",
+    "confirm": "Imej beresolusi tinggi bagi seluruh bandar akan dijana. Proses ini mengambil masa beberapa minit.",
+    "continue": "Teruskan",
+    "progress": "Menjana… {{percent}}%",
+    "cancel": "Hentikan",
+    "failed": "Foto udara tidak dapat dijana."
   },
   "taskbar": {
     "menuMap": "Peta",

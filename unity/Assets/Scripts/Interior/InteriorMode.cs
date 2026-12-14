@@ -71,6 +71,7 @@ public sealed partial class InteriorMode : MonoBehaviour
     private bool isLoadingBackdrop;
     private bool isLoadingTransition;
     private bool allowGameplayUi;
+    private bool suspended;
     private bool openingBlackout;
     private bool openingLocked;
     private int openingGeneration;
@@ -163,6 +164,7 @@ public sealed partial class InteriorMode : MonoBehaviour
         && !isLoadingBackdrop
         && !isLoadingTransition
         && !openingLocked
+        && !suspended
         && roomRoot != null
         && !viewConfig.AutoExitAfterCurtain
         && (isMenuMode || GameStateManager.Instance == null || GameStateManager.Instance.IsWorldVisible);
@@ -174,6 +176,7 @@ public sealed partial class InteriorMode : MonoBehaviour
         && !isLoadingTransition
         && !openingLocked
         && !curtainOpening
+        && !suspended
         && roomRoot != null
         && (isMenuMode || GameStateManager.Instance == null || GameStateManager.Instance.IsWorldVisible);
 
@@ -227,7 +230,7 @@ public sealed partial class InteriorMode : MonoBehaviour
     /// </summary>
     public static bool TryGetLoadCenter(out Vector3 center)
     {
-        if (!IsActive || UsesIsolatedCamera || Instance.roomRoot == null)
+        if (!IsActive || UsesIsolatedCamera || Instance.roomRoot == null || Instance.suspended)
         {
             center = default;
             return false;
@@ -565,6 +568,33 @@ public sealed partial class InteriorMode : MonoBehaviour
 
     /// <summary>Immediately tear down the interior without animations (city switch, reset, shutdown, or mode handoff).</summary>
     public void ForceCloseImmediate(bool restoreCamera = false) => CloseImmediate("exited", restoreCamera);
+
+    /// <summary>
+    /// Hand Camera.main and the city around the room to the aerial photo and back. While suspended the room is hidden, the host
+    /// building is shown whole, the camera uses the outdoor renderer, streaming follows the camera, and input is ignored.
+    /// The caller restores the camera pose itself.
+    /// </summary>
+    public void SetSuspended(bool value)
+    {
+        if (suspended == value || roomRoot == null) return;
+        suspended = value;
+        roomRoot.SetActive(!value);
+        if (isolatedCamera != null) isolatedCamera.enabled = !value;
+        if (value)
+        {
+            ObjectVisibilityFilter.SetInteriorHiddenBuilding(null);
+            BuildingManager.Instance?.SetInteriorOpening(null);
+            RestoreInteriorRenderer();
+        }
+        else
+        {
+            ApplyRoomPlacementTransform();
+            ApplyInteriorRenderer(ActiveViewCamera);
+        }
+        SetHovered(null);
+        SyncControlsHudVisibility();
+        CameraCellChecker.Instance?.ResetViewState();
+    }
 
     private void CloseImmediate(string reason, bool restoreCamera = false)
     {
@@ -1332,7 +1362,7 @@ public sealed partial class InteriorMode : MonoBehaviour
             ForceCloseImmediate();
             return;
         }
-        if (exiting || isLoadingTransition)
+        if (exiting || isLoadingTransition || suspended)
         {
             SyncControlsHudVisibility();
             SetHovered(null);
@@ -2141,6 +2171,7 @@ public sealed partial class InteriorMode : MonoBehaviour
 
     private void CleanupRoomAndFilter()
     {
+        suspended = false;
         RestoreInteriorRenderer();
         DestroyIsolatedCamera();
         RestoreOutdoorSun();

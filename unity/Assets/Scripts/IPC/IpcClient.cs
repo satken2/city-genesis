@@ -1035,6 +1035,14 @@ public class IpcClient : MonoBehaviour
                     OnCameraCaptureThumbnail?.Invoke(GetParamString(payload, "id"));
                     break;
 
+                case "aerial:capture":
+                    AerialPhotoCapture.Ensure().Begin(GetParamString(payload, "save_id"));
+                    break;
+
+                case "aerial:cancel":
+                    AerialPhotoCapture.Instance?.Cancel();
+                    break;
+
                 case "path:query_appearances":
                     EmitPathAppearances(GetParamInt(payload, "variant"));
                     break;
@@ -1874,6 +1882,21 @@ public class IpcClient : MonoBehaviour
     public void EmitCameraThumbnailCaptured(string id, bool success)
     {
         SendEnvelope("camera:thumbnail_captured", new Dictionary<string, object> { ["id"] = id, ["success"] = success });
+    }
+
+    /// <summary>Sends aerial:progress: shots finished out of all shots of the aerial photo being captured.</summary>
+    public void EmitAerialProgress(int done, int total)
+    {
+        SendEnvelope("aerial:progress", new Dictionary<string, object> { ["done"] = done, ["total"] = total });
+    }
+
+    /// <summary>
+    /// Sends aerial:finished, the reply to aerial:capture. result is "done", "cancelled", or "failed"; always sent so the UI's
+    /// progress window can close. save_id is the save whose folder the photo was written to.
+    /// </summary>
+    public void EmitAerialFinished(string result, string saveId)
+    {
+        SendEnvelope("aerial:finished", new Dictionary<string, object> { ["result"] = result, ["save_id"] = saveId });
     }
 
     /// <summary>

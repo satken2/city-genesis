@@ -138,6 +138,7 @@
     "chairTooltip": "Asumir el cargo y comenzar (mantén presionado)",
     "leaveChairTooltip": "Salir de la habitación (mantén presionado)",
     "mayorTitle": "Alcalde",
-    "scenarioBriefingTitle": "Descripción del escenario"
+    "scenarioBriefingTitle": "Descripción del escenario",
+    "cityMap": "Mapa de la ciudad"
   }
 }

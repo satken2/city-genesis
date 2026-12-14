@@ -3,6 +3,8 @@
     "diagnosis": "Teşhis",
     "city_notifications": "Politika planlama",
     "city_map": "Şehir haritası",
+    "mayor_office_map": "Şehir haritası",
+    "aerial_capture": "Hava fotoğrafı oluşturma",
     "zone_edit": "Mahalleleri düzenle",
     "city_development": "Otomatik şehir geliştirme",
     "agent_detail": "Tesis ayrıntıları",
@@ -120,7 +122,20 @@
       "west": "B"
     },
     "fitView": "Tümünü göster",
-    "reload": "Yeniden yükle"
+    "reload": "Yeniden yükle",
+    "aerial": {
+      "photo": "Hava fotoğrafı",
+      "map": "Harita"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "Haritayı görüntüle",
+    "update": "Hava fotoğrafını güncelle",
+    "confirm": "Tüm şehrin yüksek çözünürlüklü bir görüntüsü oluşturulacak. Bu işlem birkaç dakika sürer.",
+    "continue": "Devam",
+    "progress": "Oluşturuluyor… %{{percent}}",
+    "cancel": "Durdur",
+    "failed": "Hava fotoğrafı oluşturulamadı."
   },
   "taskbar": {
     "menuMap": "Harita",

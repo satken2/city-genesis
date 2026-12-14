@@ -49,6 +49,11 @@
  *   - labels: everything drawn by mapLabels.ts (district names; station, interchange, and facility symbols/names; road names).
  *     Symbols are also drawn as labels, so disabling this layer also hides interchange and facility symbols.
  *
+ * Aerial photo (aerialPhoto, tiles in aerialPhoto.ts):
+ *   The photo replaces everything it shows inside the city: terrain, coastline, parks, roads, tracks, stations, and buildings
+ *   are not drawn. Layers the photo cannot show (districts, parcels, contours, grid, transit lines, heatmaps, infrastructure,
+ *   labels, highlights) still follow their settings on top of it.
+ *
  * Land outside the city:
  *   For maps with background terrain, fill the distant coastline (GET /api/v1/terrain/background/coastline, a coarse
  *   outline created with the map and unchanged during play) with the land color only outside the city rectangle.
@@ -122,6 +127,7 @@ import {
   type InfrastructureStats, type ServiceCoverageData,
 } from "./infraOverlay";
 import { interchangeDisplayName } from "../intersection/interchangeName";
+import { AerialTiles, type AerialPhoto } from "./aerialPhoto";
 import { placementCorners, type SubBuildingPlacement } from "../../utils/subBuilding";
 import { fetchRoadList, hasRoad, ROADS_CHANGED_EVENT } from "../road/roadApi";
 import type { RoadSummary } from "../road/roadTypes";
@@ -316,6 +322,8 @@ export type CityMapCanvasProps = {
   infraSelection?: InfraSelection | null;
   /** 地下資源の範囲。地形の上に重ね、道路や建物はその上に描く。 */
   resourceAreas?: CityMapResourceArea[];
+  /** Aerial photo drawn in place of the layers it shows (see "Aerial photo" above). Pass a stable object; null draws the map. */
+  aerialPhoto?: AerialPhoto | null;
   /** Initial display bounds in world coordinates. Defaults to fitting the entire map. */
   initialBounds?: CityMapBounds;
   /** Whether to allow mouse/touch pan and zoom (false is recommended for embedded previews). */
@@ -1294,6 +1302,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
       zoneFill,
       infraSelection = null,
       resourceAreas,
+      aerialPhoto = null,
       className,
     },
     ref
@@ -1325,6 +1334,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
     const vectorsCbRef = useRef<CityMapCanvasProps["onVectorsLoaded"]>(onVectorsLoaded);
     const infraSelectionRef = useRef<InfraSelection | null>(infraSelection);
     const resourcePathsRef = useRef<{ color: string; path: Path2D }[]>([]);
+    const aerialRef = useRef<AerialTiles | null>(null);
     const masterDataRef = useRef<MasterData | null>(masterData);
     // Unnamed interchange labels are translated at draw time, so also update them when the language changes.
     const { t } = useTranslation();
@@ -1440,6 +1450,16 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
       })) ?? [];
       engineRef.current?.draw();
     }, [resourceAreas]);
+
+    useEffect(() => {
+      const tiles = aerialPhoto ? new AerialTiles(aerialPhoto, () => engineRef.current?.draw()) : null;
+      aerialRef.current = tiles;
+      engineRef.current?.draw();
+      return () => {
+        tiles?.dispose();
+        if (aerialRef.current === tiles) aerialRef.current = null;
+      };
+    }, [aerialPhoto]);
 
     /* ---- Cursor shape: follow the parent's hover detection. ---- */
     useEffect(() => {
@@ -1668,9 +1688,14 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
 
         const z = view.zoom;
         const px = (w: number) => w / z; // Convert stroke widths from screen pixels to world units.
+        const aerial = aerialRef.current;
+        // Layers for what the aerial photo already shows. Labels keep following L.
+        const shown: CityMapLayerVisibility = aerial
+          ? { ...L, elevation: false, coastline: false, trunkRoads: false, allRoads: false, railways: false, stations: false, buildings: false, buildings3d: false }
+          : L;
         // Draw detailed shapes only at readable scales. Facility symbols/names use a separate zoom threshold.
-        const showMinorRoads = L.allRoads && (z > 0.3 || heat.mode === "sources");
-        const showBuildingShapes = L.buildings && (z > 0.7 || heat.mode === "sources");
+        const showMinorRoads = shown.allRoads && (z > 0.3 || heat.mode === "sources");
+        const showBuildingShapes = shown.buildings && (z > 0.7 || heat.mode === "sources");
         const showParcels = L.parcels && z > 1;
 
         // Land outside the city. Fill outside a city rectangle shrunk by 1 px so boundary pixels extend beneath city land,
@@ -1689,9 +1714,11 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
           ctx.restore();
         }
 
+        if (aerial) aerial.draw(ctx, getViewBounds(), z, dpr);
+
         // Elevation colors (map the full-resolution colored near-field image onto the world rectangle).
         // When elevation is off and a coastline is available, skip this because the coastline fill below covers all land.
-        if (terrain && settings && (L.elevation || !coastPath)) {
+        if (!aerial && terrain && settings && (L.elevation || !coastPath)) {
           ctx.save();
           if (coastPath) ctx.clip(coastPath, "evenodd");
           ctx.imageSmoothingEnabled = true;
@@ -1710,7 +1737,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         }
 
         // Fill the land outline together with river/lake holes to preserve water regardless of elevation display.
-        if (coastPath && !L.elevation) {
+        if (!aerial && coastPath && !L.elevation) {
           ctx.fillStyle = COLOR_LAND;
           ctx.fill(coastPath, "evenodd");
         }
@@ -1776,7 +1803,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         if (infra.coverage) drawCoverageFill(ctx, infra.coverage);
 
         // Coastline
-        if (L.coastline && coastPath) {
+        if (shown.coastline && coastPath) {
           ctx.strokeStyle = COLOR_COASTLINE;
           ctx.lineWidth = px(0.8);
           ctx.setLineDash([]);
@@ -1803,7 +1830,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
 
         // Stations (convex hulls of platforms belonging to the same station building). Translucent red fill and outlines
         // show the extent of one station. Platforms (tracks) are drawn above this.
-        if (L.stations && vec.stationHullPath) {
+        if (shown.stations && vec.stationHullPath) {
           ctx.globalAlpha = 0.22;
           ctx.fillStyle = COLOR_STATION;
           ctx.fill(vec.stationHullPath);
@@ -1834,7 +1861,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         const dimmed = focus.focusDimOthers && (vec.focusPath !== null || vec.previewPath !== null);
         if (dimmed) ctx.globalAlpha = FOCUS_DIM_ALPHA;
         for (const band of vec.roadBands) {
-          if (!(band.trunk ? L.trunkRoads : showMinorRoads)) continue;
+          if (!(band.trunk ? shown.trunkRoads : showMinorRoads)) continue;
           const color = band.color ?? (band.kind === "motorway" ? COLOR_MOTORWAY
             : band.trunk ? COLOR_STREET_TRUNK : COLOR_STREET);
           ctx.fillStyle = color;
@@ -1845,7 +1872,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
             ctx.stroke(band.path);
           }
         }
-        if (L.railways && vec.railPath) {
+        if (shown.railways && vec.railPath) {
           ctx.strokeStyle = COLOR_RAIL;
           ctx.lineWidth = px(1.6);
           ctx.setLineDash([]);
@@ -1858,7 +1885,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         ctx.globalAlpha = 1.0;
 
         // Simple 3D buildings overlap roads/tracks, so draw after them and before reading overlays (lines, highlights, labels).
-        if (showBuildingShapes && L.buildings3d) drawBuildingSolids();
+        if (showBuildingShapes && shown.buildings3d) drawBuildingSolids();
 
         // Public transport lines (bands along actual roads/tracks and stops), above tracks/roads and below overlays.
         const variant = transitVariantRef.current;

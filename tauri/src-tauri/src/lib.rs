@@ -1,5 +1,6 @@
 mod errors;
 use errors::ApiFailure;
+mod aerial;
 mod asset_manager;
 mod ipc;
 mod opening;
@@ -2449,6 +2450,8 @@ pub fn run() {
             asset_manager::load_asset_weights,
             asset_manager::save_asset_weights,
             asset_manager::read_asset_thumbnail,
+            aerial::read_aerial_manifest,
+            aerial::read_aerial_tile,
             client_stats::get_client_system_stats,
         ])
         .run(tauri::generate_context!())

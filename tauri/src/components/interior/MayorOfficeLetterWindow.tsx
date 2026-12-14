@@ -12,6 +12,8 @@
  *   so jumping from a distant camera and streaming cells around City Hall stay smooth, opens with curtains already
  *   open, restores the wall city plaque/emblem and whiteboard briefing from the active city, and lets the player
  *   leave via either the chair or Esc.
+ * Every city room hangs the save's aerial photo on the right-wall map (Unity reads it by `aerial_save_id`); clicking the
+ * map opens `mayor_office_map`.
  */
 
 import { useCallback, useEffect, useRef } from "react";
@@ -43,7 +45,7 @@ import {
   renderWhiteboardPngBase64,
 } from "./nameplateDrawing";
 
-const KEEP_WINDOW_TYPES = ["tips", "development_notice", "mayor_office_name", "city_insignia", "confirm_dialog"];
+const KEEP_WINDOW_TYPES = ["tips", "development_notice", "mayor_office_name", "city_insignia", "confirm_dialog", "mayor_office_map", "aerial_capture", "city_map"];
 const LOAD_REVEAL_KEEP_WINDOW_TYPES = ["tips"];
 export const EVENT_MAYOR_OFFICE_CLOSING = "mayor-office:closing";
 
@@ -190,6 +192,8 @@ export function MayorOfficeLetterWindow({
           }).catch(console.error);
         } else if (payload.hotspot === "city_flag") {
           void invoke("open_registered_window", { windowType: "city_insignia" }).catch(console.error);
+        } else if (payload.hotspot === "city_map") {
+          void invoke("open_registered_window", { windowType: "mayor_office_map" }).catch(console.error);
         } else if (payload.hotspot === "mayor_chair") {
           void finishAndCloseRef.current(true);
         } else if (payload.hotspot === "return_to_top") {
@@ -253,9 +257,9 @@ export function MayorOfficeLetterWindow({
             { signal: controller.signal, cache: "reload" },
           ),
           invoke<string | null>("get_steam_persona_name").catch(() => null),
-          isVisit
-            ? fetchApi<{ play_mode?: number }>(buildApiUrl(apiBaseUrl, "/api/v1/sessions"), { signal: controller.signal }).catch(() => null)
-            : Promise.resolve(null),
+          fetchApi<{ play_mode?: number; current_save_id?: string | null }>(
+            buildApiUrl(apiBaseUrl, "/api/v1/sessions"), { signal: controller.signal },
+          ).catch(() => null),
           scenario
             ? loadScenarioThumbnail(apiBaseUrl, scenario, controller.signal)
             : tutorialScenario
@@ -288,6 +292,7 @@ export function MayorOfficeLetterWindow({
         const payload: Record<string, unknown> = {
           mayor_nameplate_png_base64: mayorNameplate,
           curtain_closed: !isVisit,
+          aerial_save_id: sessionMeta?.current_save_id ?? null,
         };
         if (!isLoadReveal) {
           cityNameRef.current = city.name;
@@ -348,6 +353,7 @@ export function MayorOfficeLetterWindow({
                 ...achievementNameLabels(tRef.current),
                 nameplate: tRef.current("newGame.cityNameLabel"),
                 city_flag: tRef.current("newGame.insigniaLabel"),
+                city_map: tRef.current("mayorOffice.cityMap"),
                 mayor_chair: tRef.current(isVisit ? "mayorOffice.leaveChairTooltip" : "mayorOffice.chairTooltip"),
                 return_to_top: tRef.current("saveLoad.returnToTop"),
               },

@@ -138,6 +138,7 @@
     "chairTooltip": "Amt antreten & starten (gedrückt halten)",
     "leaveChairTooltip": "Raum verlassen (gedrückt halten)",
     "mayorTitle": "Bürgermeister",
-    "scenarioBriefingTitle": "Szenariobeschreibung"
+    "scenarioBriefingTitle": "Szenariobeschreibung",
+    "cityMap": "Stadtkarte"
   }
 }

@@ -3,6 +3,8 @@
     "diagnosis": "Diagnose",
     "city_notifications": "Beleidsplanning",
     "city_map": "Stadskaart",
+    "mayor_office_map": "Stadskaart",
+    "aerial_capture": "Luchtfoto maken",
     "zone_edit": "Wijken bewerken",
     "city_development": "Automatische stadsontwikkeling",
     "agent_detail": "Voorzieningsgegevens",
@@ -120,7 +122,20 @@
       "west": "W"
     },
     "fitView": "Alles tonen",
-    "reload": "Opnieuw laden"
+    "reload": "Opnieuw laden",
+    "aerial": {
+      "photo": "Luchtfoto",
+      "map": "Kaart"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "Kaart bekijken",
+    "update": "Luchtfoto bijwerken",
+    "confirm": "Er wordt een afbeelding van de hele stad in hoge resolutie gemaakt. Dit duurt enkele minuten.",
+    "continue": "Doorgaan",
+    "progress": "Bezig… {{percent}}%",
+    "cancel": "Stoppen",
+    "failed": "De luchtfoto kon niet worden gemaakt."
   },
   "taskbar": {
     "menuMap": "Kaart",

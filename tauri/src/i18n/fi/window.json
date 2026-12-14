@@ -3,6 +3,8 @@
     "diagnosis": "Vianmääritys",
     "city_notifications": "Politiikan suunnittelu",
     "city_map": "Kaupunkikartta",
+    "mayor_office_map": "Kaupunkikartta",
+    "aerial_capture": "Ilmakuvan luonti",
     "zone_edit": "Kaupunginosien muokkaus",
     "city_development": "Kaupungin automaattinen kehitys",
     "agent_detail": "Laitoksen tiedot",
@@ -120,7 +122,20 @@
       "west": "L"
     },
     "fitView": "Näytä kaikki",
-    "reload": "Lataa uudelleen"
+    "reload": "Lataa uudelleen",
+    "aerial": {
+      "photo": "Ilmakuva",
+      "map": "Kartta"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "Näytä kartta",
+    "update": "Päivitä ilmakuva",
+    "confirm": "Koko kaupungista luodaan korkearesoluutioinen kuva. Tämä kestää muutaman minuutin.",
+    "continue": "Jatka",
+    "progress": "Luodaan… {{percent}} %",
+    "cancel": "Keskeytä",
+    "failed": "Ilmakuvaa ei voitu luoda."
   },
   "taskbar": {
     "menuMap": "Kartta",

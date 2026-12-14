@@ -138,6 +138,7 @@
     "chairTooltip": "Assumir o cargo e começar (mantenha pressionado)",
     "leaveChairTooltip": "Sair da sala (mantenha pressionado)",
     "mayorTitle": "Prefeito",
-    "scenarioBriefingTitle": "Descrição do cenário"
+    "scenarioBriefingTitle": "Descrição do cenário",
+    "cityMap": "Mapa da cidade"
   }
 }

@@ -66,3 +66,12 @@
 .mayor-name-dialog__btn--primary:hover:not(:disabled) {
   background-color: var(--ui-key-on-hover);
 }
+
+/* Two stacked choices opened from the wall map. */
+.mayor-map-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  justify-content: center;
+}

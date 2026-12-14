@@ -138,6 +138,7 @@
     "chairTooltip": "Prendre vos fonctions et commencer (maintenir)",
     "leaveChairTooltip": "Quitter la pièce (maintenir)",
     "mayorTitle": "Maire",
-    "scenarioBriefingTitle": "Description du scénario"
+    "scenarioBriefingTitle": "Description du scénario",
+    "cityMap": "Carte de la ville"
   }
 }

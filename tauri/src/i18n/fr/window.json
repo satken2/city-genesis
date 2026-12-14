@@ -3,6 +3,8 @@
     "diagnosis": "Diagnostic",
     "city_notifications": "Planification des politiques",
     "city_map": "Carte de la ville",
+    "mayor_office_map": "Carte de la ville",
+    "aerial_capture": "Création de la photo aérienne",
     "zone_edit": "Modifier les quartiers",
     "city_development": "Développement urbain automatique",
     "agent_detail": "Détail de l'installation",
@@ -120,7 +122,20 @@
       "west": "O"
     },
     "fitView": "Vue d'ensemble",
-    "reload": "Recharger"
+    "reload": "Recharger",
+    "aerial": {
+      "photo": "Photo aérienne",
+      "map": "Carte"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "Voir la carte",
+    "update": "Mettre à jour la photo aérienne",
+    "confirm": "Une image haute résolution de toute la ville va être générée. Cette opération prend quelques minutes.",
+    "continue": "Continuer",
+    "progress": "Création… {{percent}} %",
+    "cancel": "Arrêter",
+    "failed": "Impossible de créer la photo aérienne."
   },
   "taskbar": {
     "menuMap": "Carte",

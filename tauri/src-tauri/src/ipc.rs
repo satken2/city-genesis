@@ -855,6 +855,10 @@ pub fn handle_incoming_message(
             // Notification that one interactive building preview frame was written. Read the image by filename with read_asset_thumbnail.
             let _ = app.emit("asset_manager:preview", envelope.payload);
         }
+        "aerial:progress" | "aerial:finished" => {
+            // Aerial photo capture progress and its end (done/cancelled/failed) for the progress window. Tiles are read from files.
+            let _ = app.emit(&envelope.event, envelope.payload);
+        }
         "system:ping" => {
             send_to_parent(
                 state,

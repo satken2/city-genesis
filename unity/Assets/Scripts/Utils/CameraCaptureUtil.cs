@@ -28,12 +28,27 @@ public static class CameraCaptureUtil
 
     private static byte[] Capture(Camera camera, int width, int height, Func<Texture2D, byte[]> encode)
     {
+        Texture2D texture = CaptureTexture(camera, width, height);
+        try
+        {
+            return encode(texture);
+        }
+        finally
+        {
+            UnityEngine.Object.Destroy(texture);
+        }
+    }
+
+    /// <summary>Return the same supersampled capture as an RGB24 texture whose row 0 is the bottom edge. The caller destroys it.</summary>
+    public static Texture2D CaptureTexture(Camera camera, int width, int height)
+    {
         RenderTexture large = RenderTexture.GetTemporary(width * 2, height * 2, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
         RenderTexture small = RenderTexture.GetTemporary(width, height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
         RenderTexture previousActive = RenderTexture.active;
         var texture = new Texture2D(width, height, TextureFormat.RGB24, false);
         bool previousCapturing = IsCapturing;
         IsCapturing = true;
+        bool done = false;
         try
         {
             var request = new RenderPipeline.StandardRequest { destination = large };
@@ -52,7 +67,8 @@ public static class CameraCaptureUtil
             RenderTexture.active = small;
             texture.ReadPixels(new Rect(0, 0, width, height), 0, 0);
             texture.Apply(false);
-            return encode(texture);
+            done = true;
+            return texture;
         }
         finally
         {
@@ -60,7 +76,7 @@ public static class CameraCaptureUtil
             RenderTexture.active = previousActive;
             RenderTexture.ReleaseTemporary(large);
             RenderTexture.ReleaseTemporary(small);
-            UnityEngine.Object.Destroy(texture);
+            if (!done) UnityEngine.Object.Destroy(texture);
         }
     }
 }

@@ -3,6 +3,8 @@
     "diagnosis": "Diagnose",
     "city_notifications": "Politikplanlægning",
     "city_map": "Bykort",
+    "mayor_office_map": "Bykort",
+    "aerial_capture": "Opret luftfoto",
     "zone_edit": "Rediger bydele",
     "city_development": "Automatisk byudvikling",
     "agent_detail": "Anlægsdetaljer",
@@ -120,7 +122,20 @@
       "west": "V"
     },
     "fitView": "Vis alt",
-    "reload": "Genindlæs"
+    "reload": "Genindlæs",
+    "aerial": {
+      "photo": "Luftfoto",
+      "map": "Kort"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "Vis kort",
+    "update": "Opdater luftfoto",
+    "confirm": "Der laves et billede i høj opløsning af hele byen. Det tager et par minutter.",
+    "continue": "Fortsæt",
+    "progress": "Opretter … {{percent}} %",
+    "cancel": "Stop",
+    "failed": "Luftfotoet kunne ikke oprettes."
   },
   "taskbar": {
     "menuMap": "Kort",

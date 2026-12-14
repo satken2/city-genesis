@@ -3,6 +3,8 @@
     "diagnosis": "診断",
     "city_notifications": "政策立案",
     "city_map": "都市マップ",
+    "mayor_office_map": "都市マップ",
+    "aerial_capture": "航空写真の作成",
     "zone_edit": "地区編集",
     "city_development": "都市の自動開発",
     "agent_detail": "施設の詳細",
@@ -120,7 +122,20 @@
       "west": "西"
     },
     "fitView": "全体表示",
-    "reload": "再読み込み"
+    "reload": "再読み込み",
+    "aerial": {
+      "photo": "航空写真",
+      "map": "地図"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "地図を見る",
+    "update": "航空写真を更新",
+    "confirm": "都市全体の高解像度レンダリング画像を作成します。この処理には数分かかります。",
+    "continue": "続行",
+    "progress": "作成中… {{percent}}%",
+    "cancel": "中止",
+    "failed": "航空写真を作成できませんでした。"
   },
   "taskbar": {
     "menuMap": "マップ",

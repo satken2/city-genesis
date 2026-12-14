@@ -3,6 +3,8 @@
     "diagnosis": "Chẩn đoán",
     "city_notifications": "Hoạch định chính sách",
     "city_map": "Bản đồ thành phố",
+    "mayor_office_map": "Bản đồ thành phố",
+    "aerial_capture": "Tạo ảnh hàng không",
     "zone_edit": "Chỉnh sửa khu vực",
     "city_development": "Tự động phát triển đô thị",
     "agent_detail": "Chi tiết cơ sở",
@@ -120,7 +122,20 @@
       "west": "T"
     },
     "fitView": "Xem toàn bộ",
-    "reload": "Tải lại"
+    "reload": "Tải lại",
+    "aerial": {
+      "photo": "Ảnh hàng không",
+      "map": "Bản đồ"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "Xem bản đồ",
+    "update": "Cập nhật ảnh hàng không",
+    "confirm": "Hình ảnh độ phân giải cao của toàn thành phố sẽ được tạo. Quá trình này mất vài phút.",
+    "continue": "Tiếp tục",
+    "progress": "Đang tạo… {{percent}}%",
+    "cancel": "Dừng",
+    "failed": "Không thể tạo ảnh hàng không."
   },
   "taskbar": {
     "menuMap": "Bản đồ",

@@ -138,6 +138,7 @@
     "chairTooltip": "Ανάληψη καθηκόντων & έναρξη (παρατεταμένο πάτημα)",
     "leaveChairTooltip": "Έξοδος από το δωμάτιο (παρατεταμένο πάτημα)",
     "mayorTitle": "Δήμαρχος",
-    "scenarioBriefingTitle": "Περιγραφή σεναρίου"
+    "scenarioBriefingTitle": "Περιγραφή σεναρίου",
+    "cityMap": "Χάρτης πόλης"
   }
 }

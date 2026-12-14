@@ -138,6 +138,7 @@
     "chairTooltip": "Obejmij urząd i rozpocznij (przytrzymaj)",
     "leaveChairTooltip": "Wyjdź z pokoju (przytrzymaj)",
     "mayorTitle": "Burmistrz",
-    "scenarioBriefingTitle": "Opis scenariusza"
+    "scenarioBriefingTitle": "Opis scenariusza",
+    "cityMap": "Mapa miasta"
   }
 }

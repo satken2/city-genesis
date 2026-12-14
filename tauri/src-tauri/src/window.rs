@@ -1578,6 +1578,15 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
                 "asset_manager:preview_close".to_string(),
                 json!({}),
             );
+        } else if wt == "aerial_capture" {
+            // Closing the progress window (cancel button, close button, or Escape) cancels the capture. Unity ignores it after the end.
+            let _ = ipc::send_ui_action(
+                state,
+                wt.clone(),
+                None,
+                "aerial:cancel".to_string(),
+                json!({}),
+            );
         } else if wt == "mayor_office_letter" {
             // Exit Unity's interior mode and close companion dialogs even when hidden by Escape (no React unmount).
             // Scope the exit to mayor_office so closing after switching directly to a household visit never closes that visit.

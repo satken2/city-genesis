@@ -3,6 +3,8 @@
     "diagnosis": "Diagnos",
     "city_notifications": "Policyplanering",
     "city_map": "Stadskarta",
+    "mayor_office_map": "Stadskarta",
+    "aerial_capture": "Skapa flygfoto",
     "zone_edit": "Redigera stadsdelar",
     "city_development": "Automatisk stadsutveckling",
     "agent_detail": "Anläggningsdetaljer",
@@ -120,7 +122,20 @@
       "west": "V"
     },
     "fitView": "Visa allt",
-    "reload": "Läs in igen"
+    "reload": "Läs in igen",
+    "aerial": {
+      "photo": "Flygfoto",
+      "map": "Karta"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "Visa karta",
+    "update": "Uppdatera flygfoto",
+    "confirm": "En högupplöst bild av hela staden renderas. Det tar några minuter.",
+    "continue": "Fortsätt",
+    "progress": "Skapar… {{percent}} %",
+    "cancel": "Avbryt",
+    "failed": "Flygfotot kunde inte skapas."
   },
   "taskbar": {
     "menuMap": "Karta",

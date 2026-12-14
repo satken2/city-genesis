@@ -3,6 +3,8 @@
     "diagnosis": "진단",
     "city_notifications": "정책 수립",
     "city_map": "도시 지도",
+    "mayor_office_map": "도시 지도",
+    "aerial_capture": "항공 사진 생성",
     "zone_edit": "지구 편집",
     "city_development": "도시 자동 개발",
     "agent_detail": "시설 상세",
@@ -120,7 +122,20 @@
       "west": "서"
     },
     "fitView": "전체 보기",
-    "reload": "다시 불러오기"
+    "reload": "다시 불러오기",
+    "aerial": {
+      "photo": "항공 사진",
+      "map": "지도"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "지도 보기",
+    "update": "항공 사진 업데이트",
+    "confirm": "도시 전체의 고해상도 렌더링 이미지를 생성합니다. 이 작업은 몇 분 정도 걸립니다.",
+    "continue": "계속",
+    "progress": "생성 중… {{percent}}%",
+    "cancel": "중지",
+    "failed": "항공 사진을 생성하지 못했습니다."
   },
   "taskbar": {
     "menuMap": "지도",

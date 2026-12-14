@@ -13,6 +13,7 @@ internal sealed class MayorOfficeTrophies : IDisposable
     private const float UpperPlateY = 1.92f;
 
     // 解除順にかかわらず各実績の位置を固定する。棚は左から節目・交通・産業の列に揃える。
+    // 右壁のプレートは中央の石の面を地図に譲り、扉側の石の面に3列で並べる。
     private static readonly (string Id, Vector3 Center, Vector3 Size, string Model)[] Slots =
     {
         OnDesk("POPULATION_10K", -.43f, .13f, new Vector3(.16f, .135f, .15f)),
@@ -40,12 +41,12 @@ internal sealed class MayorOfficeTrophies : IDisposable
         OnWall("FLOORS_10", LeftPlateX, LowerPlateY, -.95f),
         OnWall("FLOORS_20", LeftPlateX, UpperPlateY, -.95f),
 
-        OnWall("YEARS_10", RightPlateX, LowerPlateY, -2.24f),
-        OnWall("YEARS_100", RightPlateX, UpperPlateY, -2.24f),
-        OnWall("TOURISTS_1", RightPlateX, LowerPlateY, -.68f),
-        OnWall("TOURISTS_1K", RightPlateX, UpperPlateY, -.68f),
-        OnWall("POPULATION_100K", RightPlateX, LowerPlateY, .51f),
-        OnWall("POPULATION_500K", RightPlateX, UpperPlateY, .51f),
+        OnWall("YEARS_10", RightPlateX, LowerPlateY, -2.66f),
+        OnWall("YEARS_100", RightPlateX, UpperPlateY, -2.66f),
+        OnWall("TOURISTS_1", RightPlateX, LowerPlateY, -2.26f),
+        OnWall("TOURISTS_1K", RightPlateX, UpperPlateY, -2.26f),
+        OnWall("POPULATION_100K", RightPlateX, LowerPlateY, -1.86f),
+        OnWall("POPULATION_500K", RightPlateX, UpperPlateY, -1.86f),
 
         ("YEARS_1000", new Vector3(3.45f, .87f, .86f), new Vector3(.34f, 1.74f, .28f), null),
     };

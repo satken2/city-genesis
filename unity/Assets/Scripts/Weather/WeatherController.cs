@@ -55,6 +55,7 @@ public sealed class WeatherController : MonoBehaviour
 #endif
     private ReflectionProbe reflection;
     private WeatherPrecipitation precipitation;
+    private bool aerialLook;
 
     public const float SunRotationIntervalSeconds = 5f;
     private const float ClockToleranceSeconds = 0.5f; // Drift from the UI's local countdown tolerated before resending clock:state.
@@ -408,6 +409,20 @@ public sealed class WeatherController : MonoBehaviour
 
     private Look Blended() => Look.Lerp(fromLook, toLook, Mathf.SmoothStep(0f, 1f, blend));
 
+    private Look Displayed() => aerialLook ? Look.Of(WeatherPreset.All[WeatherPreset.IndexOf("clear")]) : Blended();
+
+    /// <summary>
+    /// Draw clear noon while the aerial photo is captured so every tile shares one light. Only the drawing changes: the clock,
+    /// the weather sequence, and what the UI shows keep running from where they were.
+    /// </summary>
+    public void SetAerialLook(bool value)
+    {
+        if (aerialLook == value || sky == null) return;
+        aerialLook = value;
+        ApplyEnvironment();
+        RefreshSky(true);
+    }
+
     /// <summary>Select and display weather. Default is immediate switching and locking for capture.</summary>
     public void SelectWeather(int index, bool lockWeather = true, bool immediate = true)
     {
@@ -452,9 +467,9 @@ public sealed class WeatherController : MonoBehaviour
 
     private void ApplyEnvironment()
     {
-        Look look = Blended();
-        float phase = Clock.Phase;
-        float elevation = WeatherClock.ElevationAt(phase), darkness = Clock.Darkness;
+        Look look = Displayed();
+        float phase = aerialLook ? WeatherClock.NoonPhase : Clock.Phase;
+        float elevation = WeatherClock.ElevationAt(phase), darkness = aerialLook ? 0f : Clock.Darkness;
         // Blend toward sunset colors as the sun lowers, and night colors during darkness/twilight. Thick cloud weakens sunset coloration.
         float golden = (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(2f, 22f, elevation))) * (1f - 0.8f * look.Coverage);
         Color zenith = Color.Lerp(Color.Lerp(look.Zenith, LowSunZenith, golden), NightZenith, darkness);
@@ -466,7 +481,7 @@ public sealed class WeatherController : MonoBehaviour
         float lowSun = Mathf.Lerp(0.6f, 1f, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, 30f, elevation)));
         // Snap directional light rotation to discrete intervals during normal daytime to prevent continuous shadow-map texel swimming;
         // keep epoch sunset/sunrise transitions smooth.
-        float lightPhase = Clock.IsPresenting ? phase : SnapSunPhase(phase);
+        float lightPhase = Clock.IsPresenting && !aerialLook ? phase : SnapSunPhase(phase);
         // Bearing points toward the sun, whereas Light.forward follows the light, so reverse it. Do not illuminate from below the horizon.
         sun.transform.rotation = Quaternion.Euler(Mathf.Max(WeatherClock.ElevationAt(lightPhase), 2f), WeatherClock.AzimuthAt(lightPhase) + 180f, 0f);
         sun.color = sunlight;
@@ -483,7 +498,7 @@ public sealed class WeatherController : MonoBehaviour
         sky.SetColor("_Horizon", horizon);
         sky.SetColor("_SunColor", sunlight * (1f - darkness));
         sky.SetColor("_CloudColor", cloudColor);
-        sky.SetVector("_SunDirection", SunDirection(elevation, Clock.Azimuth));
+        sky.SetVector("_SunDirection", SunDirection(elevation, WeatherClock.AzimuthAt(phase)));
         sky.SetFloat("_Coverage", look.Coverage);
         sky.SetFloat("_Thickness", look.Thickness);
         sky.SetFloat("_Seed", cloudSeed);
@@ -516,7 +531,7 @@ public sealed class WeatherController : MonoBehaviour
     /// <summary>Sky reflections and cloud shadows are expensive to rebuild, so update only after sufficient change and at fixed intervals.</summary>
     private void RefreshSky(bool force)
     {
-        Look look = Blended();
+        Look look = Displayed();
         float now = Time.unscaledTime;
         bool cloudsMoved = Mathf.Abs(look.Coverage - cookieCoverage) > 0.02f || Mathf.Abs(look.Thickness - cookieThickness) > 0.04f;
         if (force || (cloudsMoved && now >= cookieAt))

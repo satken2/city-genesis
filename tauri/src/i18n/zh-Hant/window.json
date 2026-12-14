@@ -3,6 +3,8 @@
     "diagnosis": "診斷",
     "city_notifications": "政策規劃",
     "city_map": "城市地圖",
+    "mayor_office_map": "城市地圖",
+    "aerial_capture": "產生空拍圖",
     "zone_edit": "編輯地區",
     "city_development": "城市自動開發",
     "agent_detail": "設施詳情",
@@ -120,7 +122,20 @@
       "west": "西"
     },
     "fitView": "全圖顯示",
-    "reload": "重新載入"
+    "reload": "重新載入",
+    "aerial": {
+      "photo": "空拍圖",
+      "map": "地圖"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "查看地圖",
+    "update": "更新空拍圖",
+    "confirm": "將算繪整座城市的高解析度影像。此處理需要數分鐘。",
+    "continue": "繼續",
+    "progress": "產生中… {{percent}}%",
+    "cancel": "中止",
+    "failed": "無法產生空拍圖。"
   },
   "taskbar": {
     "menuMap": "地圖",
