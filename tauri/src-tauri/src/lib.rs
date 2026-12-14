@@ -2413,7 +2413,7 @@ pub fn run() {
             resize_epoch_result_card,
             resize_display_tray,
             get_topmenu_state,
-            opening::get_opening_stage,
+            opening::get_opening_caption_state,
             opening::advance_opening,
             switch_monitor,
             set_multi_display,

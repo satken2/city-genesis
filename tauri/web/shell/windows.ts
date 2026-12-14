@@ -680,6 +680,10 @@ export function closeWindowByLabel(label: string): void {
   }
 
   host.hide(label);
+  if (windowType === "confirm_dialog" && state.graphicConnected) {
+    // 確認モーダルははい・いいえ・閉じるのいずれで閉じても Unity へフォーカスを戻す。
+    sendQuietly("", "system:focus", {});
+  }
   syncSystemMenuState(false);
   emitTo("tutorial", "tutorial:window_visibility", { label, window: windowType, entity: entityId, visible: false });
   emitTo("hintbar", "hintbar:set-text", { owner: label, text: "" });

@@ -218,7 +218,7 @@ async function handleIncomingMessage(envelope: Envelope): Promise<void> {
       break;
     }
     case "opening:shown":
-      openingShown(payload?.stage);
+      openingShown(payload?.stage, typeof payload?.can_advance === "boolean" ? payload.can_advance : true);
       break;
     case "system:graphic_ready":
       onGraphicReady(payload);

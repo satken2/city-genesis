@@ -356,7 +356,8 @@ public class IpcClient : MonoBehaviour
             {
                 case "opening:stage":
                     int stage = GetParamInt(payload, "stage");
-                    if (stage >= -1 && stage <= InteriorMode.OpeningLastStage) StartCoroutine(PresentOpeningStage(stage));
+                    bool skip = GetParamBool(payload, "skip");
+                    if (stage >= -1 && stage <= InteriorMode.OpeningLastStage) StartCoroutine(PresentOpeningStage(stage, skip));
                     break;
 
                 case "tutorial:apply":
@@ -1964,28 +1965,49 @@ public class IpcClient : MonoBehaviour
     }
 
     // Acknowledge after the camera has had a frame to draw. Tauri owns the captions and page turns.
-    private System.Collections.IEnumerator PresentOpeningStage(int stage)
+    private System.Collections.IEnumerator PresentOpeningStage(int stage, bool skip)
     {
         bool completed = false;
         if (stage < 0)
         {
             if (InteriorMode.Instance != null)
             {
-                yield return InteriorMode.Instance.PresentOpeningStage(stage, ok => completed = ok);
+                yield return InteriorMode.Instance.PresentOpeningStage(stage, skip, (ok, _) => completed = ok);
                 if (!completed) yield break;
             }
-        }
-        else if (GameStateManager.Instance == null || !GameStateManager.Instance.IsGameStarted())
-        {
-            yield return InteriorMode.Ensure().PresentOpeningStage(stage, ok => completed = ok);
-            if (!completed) yield break;
-        }
-        else
-        {
+            yield return null;
+            SendEnvelope("opening:shown", new Dictionary<string, object> { ["stage"] = stage });
             yield break;
         }
+        if (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted())
+            yield break;
+
+        bool canAdvance = true;
+        bool captionNotified = false;
+        bool pendingAdvanceReady = false;
+        yield return InteriorMode.Ensure().PresentOpeningStage(
+            stage,
+            skip,
+            (ok, advanceReady) =>
+            {
+                completed = ok;
+                canAdvance = advanceReady;
+            },
+            () =>
+            {
+                if (captionNotified)
+                    SendEnvelope("opening:shown", new Dictionary<string, object> { ["stage"] = stage, ["can_advance"] = true });
+                else
+                    pendingAdvanceReady = true;
+            });
+        if (!completed) yield break;
         yield return null;
-        SendEnvelope("opening:shown", new Dictionary<string, object> { ["stage"] = stage });
+        captionNotified = true;
+        SendEnvelope("opening:shown", new Dictionary<string, object>
+        {
+            ["stage"] = stage,
+            ["can_advance"] = canAdvance || pendingAdvanceReady,
+        });
     }
 
     /// <summary>
@@ -2136,6 +2158,9 @@ public class IpcClient : MonoBehaviour
         }
         return new Dictionary<string, object>();
     }
+
+    private static bool GetParamBool(Dictionary<string, object> payload, string key) =>
+        bool.TryParse(GetParamString(payload, key), out bool result) && result;
 
     private static int GetParamInt(Dictionary<string, object> payload, string key)
     {

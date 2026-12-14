@@ -87,11 +87,17 @@ public sealed partial class InteriorMode
     private bool OpeningCancelled(int gen) =>
         gen != openingGeneration || (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted());
 
+    private bool OpeningSceneCancelled(int sceneGen) =>
+        sceneGen != openingSceneGeneration || (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted());
+
     /// <summary>0→1 の進み具合を滑らかに加減速させて毎フレーム渡す。導入が取り消されたらそこで止める。</summary>
-    private IEnumerator OpeningTween(float duration, int gen, Action<float> apply)
+    private IEnumerator OpeningTween(float duration, int gen, Action<float> apply) =>
+        OpeningTween(duration, () => OpeningCancelled(gen), apply);
+
+    private IEnumerator OpeningTween(float duration, Func<bool> cancelled, Action<float> apply)
     {
         float elapsed = 0f;
-        while (elapsed < duration && !OpeningCancelled(gen))
+        while (elapsed < duration && !cancelled())
         {
             elapsed += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
             apply(SmoothStep01(elapsed / duration));
@@ -100,15 +106,19 @@ public sealed partial class InteriorMode
     }
 
     /// <summary>カットを順に映す。各カットは暗転してから始め、映し終えた構図のまま次の場面を待つ。</summary>
-    private IEnumerator PlayOpeningScene(OpeningScene scene, Action captionReady)
+    private IEnumerator PlayOpeningScene(OpeningScene scene, int sceneGen, Action captionReady, Action cutsFinished)
     {
-        int gen = openingGeneration;
+        Func<bool> cancelled = () => OpeningSceneCancelled(sceneGen);
         for (int i = 0; i < scene.Cuts.Length; i++)
         {
             OpeningCut cut = scene.Cuts[i];
             float from = fadeOverlay != null ? fadeOverlay.alpha : 1f;
-            if (from < 1f) yield return OpeningTween(CutFadeOutDuration, gen, t => SetFadeAlpha(Mathf.Lerp(from, 1f, t)));
-            if (OpeningCancelled(gen)) yield break;
+            if (from < 1f) yield return OpeningTween(CutFadeOutDuration, cancelled, t => SetFadeAlpha(Mathf.Lerp(from, 1f, t)));
+            if (cancelled())
+            {
+                FinishOpeningScene(sceneGen);
+                yield break;
+            }
             SetFadeAlpha(1f);
             ApplyOpeningCut(cut, 0f);
             if (i == 0 && !scene.CaptionAfterCuts) captionReady();
@@ -116,14 +126,27 @@ public sealed partial class InteriorMode
             float elapsed = 0f;
             while (elapsed < cut.MoveDelay + cut.MoveDuration)
             {
-                if (OpeningCancelled(gen)) yield break;
+                if (cancelled())
+                {
+                    FinishOpeningScene(sceneGen);
+                    yield break;
+                }
                 elapsed += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
                 SetFadeAlpha(1f - SmoothStep01(elapsed / CutFadeInDuration));
                 ApplyOpeningCut(cut, SmoothStep01((elapsed - cut.MoveDelay) / cut.MoveDuration));
                 yield return null;
             }
         }
+        FinishOpeningScene(sceneGen);
         if (scene.CaptionAfterCuts) captionReady();
+        else cutsFinished?.Invoke();
+    }
+
+    private void FinishOpeningScene(int sceneGen)
+    {
+        if (sceneGen != openingSceneGeneration) return;
+        openingSceneCoroutine = null;
+        openingSceneStage = 0;
     }
 
     /// <summary>最後の場面から暗転し、既定の構図でフェードインしてから帯を外す。</summary>

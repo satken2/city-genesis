@@ -519,6 +519,22 @@ pub fn send_to_parent(state: &SharedState, envelope: Envelope) -> Result<(), Str
     writer.write_message(data)
 }
 
+/// Windows ではフォアグラウンドのプロセス(Tauri)が許可を出さないと別プロセス(Unity)の SetForegroundWindow が拒否される。
+pub fn allow_foreground_handoff() {
+    #[cfg(target_os = "windows")]
+    unsafe {
+        use windows_sys::Win32::UI::WindowsAndMessaging::{AllowSetForegroundWindow, ASFW_ANY};
+        AllowSetForegroundWindow(ASFW_ANY);
+    }
+}
+
+/// グラフィック(Unity)ウィンドウへフォーカスを移す。接続していなければ何もしない。
+pub fn focus_graphic(state: &SharedState) {
+    if !state.lock().graphic_connected { return; }
+    allow_foreground_handoff();
+    let _ = send_ui_action(state, String::new(), None, "system:focus".into(), serde_json::json!({}));
+}
+
 /// Send a UI action (such as a mode change or session operation) to Unity.
 pub fn send_ui_action(
     state: &SharedState,
@@ -527,6 +543,12 @@ pub fn send_ui_action(
     action: String,
     params: Value,
 ) -> Result<(), String> {
+    if matches!(
+        action.as_str(),
+        "system:focus" | "opening:stage" | "world:change_state" | "interior:enter" | "drive_mode:start"
+    ) {
+        allow_foreground_handoff();
+    }
     let payload = UiActionPayload {
         action,
         window_type,
@@ -911,7 +933,8 @@ pub fn handle_incoming_message(
         }
         "opening:shown" => {
             if let Some(stage) = envelope.payload["stage"].as_i64() {
-                crate::opening::shown(app, state, stage);
+                let can_advance = envelope.payload["can_advance"].as_bool().unwrap_or(true);
+                crate::opening::shown(app, state, stage, can_advance);
             }
         }
         "system:graphic_ready" => {

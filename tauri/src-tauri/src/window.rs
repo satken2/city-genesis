@@ -1639,8 +1639,17 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
     if let Some(open_seq) = cancelled {
         let _ = app.emit_to(label, "window-context-updated", json!({ "cancelled": true, "open_seq": open_seq }));
     }
+    let focus_graphic = window_type.as_deref() == Some("confirm_dialog");
+    if focus_graphic {
+        // 確認モーダルを隠す前(まだフォアグラウンドの間)に Unity への前面化を許可する。
+        ipc::allow_foreground_handoff();
+    }
     if let Some(window) = app.get_webview_window(label) {
         let _ = window.hide();
+    }
+    if focus_graphic {
+        // 確認モーダルははい・いいえ・閉じるのいずれで閉じても Unity へフォーカスを戻す。
+        ipc::focus_graphic(state);
     }
     sync_system_menu_state(state, false);
     // Explicitly invalidate guide display conditions because reused WebViews do not unmount.

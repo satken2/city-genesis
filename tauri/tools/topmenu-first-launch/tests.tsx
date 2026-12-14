@@ -8,7 +8,7 @@ import { OpeningCaption } from "../../src/components/topmenu/OpeningCaption";
 import { ConfirmDialogWindow } from "../../src/components/common/ConfirmDialogWindow";
 import { installGraphicBridge, makeEnvelope } from "../../web/shell/ipc";
 import * as host from "../../web/shell/host";
-import { createStartupWindows } from "../../web/shell/windows";
+import { closeWindowByLabel, createStartupWindows } from "../../web/shell/windows";
 import { loadSettings } from "../../web/shell/settings";
 import { emit } from "../../web/shell/events";
 import { getOpeningStage, showMenu, startWithoutOpening } from "../../web/shell/opening";
@@ -46,28 +46,41 @@ createStartupWindows();
 installGraphicBridge();
 const bridge = (globalThis as any).__genesisGraphicBridge;
 const stages: number[] = [];
+const stageCalls: { stage: number; skip?: boolean }[] = [];
 const actions: string[] = [];
 bridge.attach((json: string) => {
   const message = JSON.parse(json);
   actions.push(message.payload?.action);
-  if (message.payload?.action === "opening:stage") stages.push(message.payload.params.stage);
+  if (message.payload?.action === "opening:stage") {
+    stages.push(message.payload.params.stage);
+    stageCalls.push(message.payload.params);
+  }
 });
 async function fromUnity(event: string, payload: unknown) {
   bridge.receive(JSON.stringify(makeEnvelope("unity", "tauri", event, payload)));
   await act(tick);
 }
 const ready = () => fromUnity("system:graphic_ready", { ...definition(), core_compatible: true });
-const acknowledge = (stage: number) => fromUnity("opening:shown", { stage });
+const acknowledge = (stage: number, canAdvance?: boolean) =>
+  fromUnity("opening:shown", canAdvance === undefined ? { stage } : { stage, can_advance: canAdvance });
 const menu = () => host.isVisible("topmenu");
 const caption = () => host.isVisible("opening-caption");
-/** 最後の字幕で開いたチュートリアル開始の確認に答える。 */
+const findConfirmDialog = () => [...state.openWindows.values()].find(window => window.windowType === "confirm_dialog" && !window.hidden);
+/** シネマモード解除後に開いたチュートリアル開始の確認に答える。 */
 async function answerTutorialConfirm(confirmed: boolean) {
-  const dialog = [...state.openWindows.values()].find(window => window.windowType === "confirm_dialog" && !window.hidden);
-  assert.ok(dialog, "最後の字幕でチュートリアルを始めるか確認する");
+  const dialog = findConfirmDialog();
+  assert.ok(dialog, "シネマモード解除後にチュートリアルを始めるか確認する");
   const request = (dialog.params?.extra as { confirmRequest: { requestId: string; message: string; confirmLabel: string; cancelLabel: string } }).confirmRequest;
   assert.deepEqual([request.message, request.confirmLabel, request.cancelLabel],
     [jaWindow.opening.tutorialConfirm, jaWindow.opening.yes, jaWindow.opening.no]);
-  await act(async () => { emit(CONFIRM_DIALOG_RESULT_EVENT, { requestId: request.requestId, confirmed }); await tick(); });
+  const actionsBeforeAnswer = actions.length;
+  await act(async () => {
+    emit(CONFIRM_DIALOG_RESULT_EVENT, { requestId: request.requestId, confirmed });
+    closeWindowByLabel(dialog.label);
+    await tick();
+    await tick();
+  });
+  assert.ok(actions.slice(actionsBeforeAnswer).includes("system:focus"), "確認モーダルを閉じたらはい・いいえ問わず Unity にフォーカスを移す");
 }
 const assertClose = (actual: number, expected: number, message?: string) => {
   assert.ok(Math.abs(actual - expected) < 1e-6, `${message ?? "volume"}: expected ${expected}, got ${actual}`);
@@ -102,8 +115,10 @@ if (mode === "no-graphic") {
     const blackoutState = await runCommand("topmenu", "get_topmenu_state", {}) as { active: boolean; openingStage: number | null };
     assert.deepEqual([blackoutState.active, blackoutState.openingStage], [false, -1], "暗転中に TopMenu が裏で市長室を準備できる");
     assert.deepEqual(played, [], "暗転フェードイン完了まではBGMを鳴らさない");
+    const actionsBeforeShow = actions.length;
     await acknowledge(-1);
     assert.ok(menu() && !caption());
+    assert.ok(actions.slice(actionsBeforeShow).includes("system:focus"), "起動暗転の解除後に Unity へフォーカスを移す");
     assert.equal(getOpeningStage(), null);
     const menuAudio = played.at(-1)!;
     assert.match(menuAudio.src, /bgm-topmenu-/);
@@ -138,6 +153,7 @@ if (mode === "no-graphic") {
     if (mode === "skip") {
       await click(".opening-skip");
       assert.deepEqual(stages, [0, -1]);
+      assert.equal(stageCalls.at(-1)?.skip, true);
     } else if (mode === "skip-waiting") {
       await click(".opening-next");
       await click(".opening-next");
@@ -146,6 +162,7 @@ if (mode === "no-graphic") {
       assert.equal(surface.querySelector("p"), null);
       await click(".opening-skip");
       assert.deepEqual(stages, [0, 1, -1], "次の景色を待つ間もスキップできる");
+      assert.equal(stageCalls.at(-1)?.skip, true);
       await acknowledge(1);
       assert.equal(getOpeningStage(), 0, "スキップ後に届いた場面の応答は捨てる");
     } else {
@@ -154,13 +171,28 @@ if (mode === "no-graphic") {
       const lastStage = captions.length - 1;
       for (const [stage, pages] of captions.entries()) {
         for (const [page, line] of pages.entries()) {
-          assert.equal(nextLabel(), jaCommon.common.next);
-          await click(".opening-next");
-          assert.equal(surface.querySelector("p")?.textContent, line, "一度目のクリックで今の字幕を全文表示する");
-          assert.equal(stages.length, stage + 1);
-          assert.ok(!actions.includes("game:loading"));
           const isFinal = stage === captions.length - 1 && page === pages.length - 1;
-          assert.equal(nextLabel(), isFinal ? start : jaCommon.common.next);
+          if (stage >= 2) {
+            // トロフィーとスーパーメイヤーの場面は、カット完了まで字幕だけを表示しっぱなしにして「次へ」を出さない。
+            assert.equal(surface.querySelector("p")?.getAttribute("aria-label"), line);
+            assert.equal(nextLabel(), undefined, "カット再生中は次へボタンを出さない");
+            assert.ok(surface.querySelector(".opening-skip"), "カット再生中もスキップは押せる");
+            await press("Enter");
+            assert.equal(surface.querySelector("p")?.textContent, line, "一度目の確定キーで字幕を全文表示する");
+            await press("Enter");
+            assert.equal(stages.length, stage + 1, "カット完了前は確定キーで次の場面へ進まない");
+            assert.equal(surface.querySelector("p")?.textContent, line, "カット完了まで字幕を表示しっぱなしにする");
+            await acknowledge(stage, true);
+            assert.equal(surface.querySelector("p")?.textContent, line, "カット完了で字幕をやり直さず保つ");
+            assert.equal(nextLabel(), isFinal ? start : jaCommon.common.next, "カット完了のタイミングで次へを表示する");
+          } else {
+            assert.equal(nextLabel(), jaCommon.common.next);
+            await click(".opening-next");
+            assert.equal(surface.querySelector("p")?.textContent, line, "一度目のクリックで今の字幕を全文表示する");
+            assert.equal(stages.length, stage + 1);
+            assert.ok(!actions.includes("game:loading"));
+            assert.equal(nextLabel(), isFinal ? start : jaCommon.common.next);
+          }
           if (page + 1 < pages.length) {
             await press(" ");
             assert.equal(surface.querySelector("p")?.getAttribute("aria-label"), pages[page + 1]);
@@ -178,8 +210,13 @@ if (mode === "no-graphic") {
           };
           try {
             await click(".opening-next");
-            assert.equal(surface.querySelector("button"), null, "確認に答えるまで字幕を出さない");
-            assert.deepEqual(stages, [0, 1, 2, lastStage], "確認に答えるまで場面を切り替えない");
+            assert.equal(surface.querySelector("button"), null, "終了演出を待つ間は字幕とボタンを出さない");
+            assert.deepEqual(stages, [0, 1, 2, lastStage, -1], "最後の字幕を進めると終了演出を要求する");
+            assert.equal(stageCalls.at(-1)?.skip, false, "通常終了では最後のカットを見終えてから切り替える");
+            assert.equal(findConfirmDialog(), undefined, "シネマモード解除前はチュートリアル確認を出さない");
+            assert.ok(!menu());
+            await acknowledge(-1);
+            assert.ok(menu() && !caption(), "シネマモード解除後にメインメニューへ戻る");
             await answerTutorialConfirm(mode === "tutorial");
           } finally {
             globalThis.fetch = originalFetch;
@@ -191,14 +228,12 @@ if (mode === "no-graphic") {
             assert.equal(params.get("play_mode"), String(PLAY_MODE_TUTORIAL));
             assert.equal(params.get("tutorial_id"), "controls");
             assert.equal(params.get("language"), "ja");
-            assert.deepEqual(stages, [0, 1, 2, lastStage]);
+            assert.deepEqual(stages, [0, 1, 2, lastStage, -1]);
             assert.ok(actions.includes("game:loading") && host.isVisible("tips") && !menu() && !caption(), "はいを押すと基本操作のチュートリアルを読み込む");
             break;
           }
           assert.equal(requests.length, 0);
-          assert.deepEqual(stages, [0, 1, 2, lastStage, -1], "いいえを押すとメインメニューへ進む");
-          assert.ok(!menu());
-          await acknowledge(-1);
+          assert.deepEqual(stages, [0, 1, 2, lastStage, -1], "いいえを押すとそのままメインメニューに残る");
           assert.ok(menu() && !caption());
           break;
         }
@@ -215,17 +250,20 @@ if (mode === "no-graphic") {
         await acknowledge(stage);
         assert.ok(!menu(), "前の場面からの遅延応答でメニューを出さない");
         assert.equal(getOpeningStage(), stage, "描画の応答前は現在の場面を維持する");
-        await acknowledge(next);
+        await acknowledge(next, next < 2);
       }
     }
     if (mode === "skip" || mode === "skip-waiting") {
       assert.ok(!menu());
+      const actionsBeforeSkipEnd = actions.length;
       await acknowledge(-1);
       assert.ok(menu() && !caption());
+      assert.equal(findConfirmDialog(), undefined, "スキップ時はチュートリアル確認を出さない");
+      assert.ok(actions.slice(actionsBeforeSkipEnd).includes("system:focus"), "スキップで導入が終わったら Unity にフォーカスを移す");
     }
     assert.equal(getOpeningStage(), null);
     if (mode === "tutorial") {
-      assert.deepEqual(played, [], "チュートリアルの読み込み中はトップページBGMを鳴らさない");
+      assert.equal(played.at(-1)!.paused, true, "チュートリアルの読み込み中はトップページBGMを止める");
     } else {
       assert.match(played.at(-1)!.src, /bgm-topmenu-/, "トップページ表示でラウンジBGMを開始する");
       assert.equal(played.at(-1)!.paused, false);

@@ -75,6 +75,8 @@ public sealed partial class InteriorMode : MonoBehaviour
     private bool openingBlackout;
     private bool openingLocked;
     private int openingGeneration;
+    private int openingSceneGeneration;
+    private int openingSceneStage;
     private bool curtainRevealStarted;
     private bool curtainOpening;
     private int exitFrame = -1;
@@ -284,6 +286,7 @@ public sealed partial class InteriorMode : MonoBehaviour
     public void BeginStartupBlackout()
     {
         if (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted()) return;
+        openingGeneration++;
         StopOpeningScene();
         openingBlackout = true;
         openingLocked = true;
@@ -295,13 +298,15 @@ public sealed partial class InteriorMode : MonoBehaviour
     /// <summary>
     /// メインメニューの市長室で、スプラッシュ後の暗転と初回起動の導入を進める。
     /// 場面 0 は暗転のまま歓迎の字幕を待つ。場面 1 以降は部屋の準備を待って上下に黒帯を出し、その場面のカットを映す。
-    /// 場面 -1 は既定の構図に戻して帯を外し(導入が無い起動では暗転からフェードインし)、部屋の操作を有効にする。
-    /// onComplete(true) で Tauri に字幕を出してよいことを知らせる。
+    /// 前の場面のカットが再生中なら、次の場面へ進む要求や通常終了(-1, skip=false)はそのカットを見終えるまで待ってから切り替える。
+    /// 場面 -1 は既定の構図に戻して帯を外し(導入が無い起動では暗転からフェードインし)、部屋の操作を有効にする。skip=true のときは再生中のカットを待たずに中断する。
+    /// onComplete(true, canAdvance) で Tauri に字幕を出してよいことと、その時点で次へ進んでよいかを知らせる。
+    /// 字幕をカット開始と一緒に出す場面は canAdvance=false で返し、全カットを見終えたタイミングで onCutsFinished を呼ぶ。
     /// </summary>
-    public IEnumerator PresentOpeningStage(int stage, Action<bool> onComplete = null)
+    public IEnumerator PresentOpeningStage(int stage, bool skip = false, Action<bool, bool> onComplete = null, Action onCutsFinished = null)
     {
         int gen = ++openingGeneration;
-        StopOpeningScene();
+        if (skip || stage == 0 || (stage > 0 && stage <= openingSceneStage)) StopOpeningScene();
 
         if (stage == 0)
         {
@@ -311,8 +316,19 @@ public sealed partial class InteriorMode : MonoBehaviour
             SetFadeAlpha(1f);
             SetHovered(null);
             SyncControlsHudVisibility();
-            onComplete?.Invoke(true);
+            onComplete?.Invoke(true, true);
             yield break;
+        }
+
+        // 前の場面のカットが再生中なら途中で打ち切らず、見終えたところで次の場面や終了へ移る。
+        while (openingSceneStage != 0)
+        {
+            if (!openingLocked || OpeningCancelled(gen))
+            {
+                onComplete?.Invoke(false, false);
+                yield break;
+            }
+            yield return null;
         }
 
         if (stage > 0)
@@ -323,24 +339,24 @@ public sealed partial class InteriorMode : MonoBehaviour
             {
                 if (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted())
                 {
-                    onComplete?.Invoke(false);
+                    onComplete?.Invoke(false, false);
                     yield break;
                 }
                 yield return null;
             }
             if (!openingLocked || gen != openingGeneration)
             {
-                onComplete?.Invoke(false);
+                onComplete?.Invoke(false, false);
                 yield break;
             }
-            if (openingBlackout)
+            if (openingBlackout && cinemaBarsShown <= 0f)
             {
                 // Let the newly built room render two frames behind black so shaders and lighting settle before fading in.
                 for (int i = 0; i < 2; i++)
                 {
                     if (!openingLocked || OpeningCancelled(gen))
                     {
-                        onComplete?.Invoke(false);
+                        onComplete?.Invoke(false, false);
                         yield break;
                     }
                     yield return null;
@@ -353,18 +369,22 @@ public sealed partial class InteriorMode : MonoBehaviour
             SetCinemaBars(1f);
             SetOpeningFocus(true);
             ShowAllTrophies(true);
+            OpeningScene scene = OpeningScenes[stage - 1];
             bool captionReady = false;
-            openingSceneCoroutine = StartCoroutine(PlayOpeningScene(OpeningScenes[stage - 1], () => captionReady = true));
+            int sceneGen = ++openingSceneGeneration;
+            openingSceneStage = stage;
+            openingSceneCoroutine = StartCoroutine(PlayOpeningScene(scene, sceneGen, () => captionReady = true, onCutsFinished));
+            if (openingSceneStage == 0) openingSceneCoroutine = null;
             while (!captionReady)
             {
                 if (!openingLocked || OpeningCancelled(gen))
                 {
-                    onComplete?.Invoke(false);
+                    onComplete?.Invoke(false, false);
                     yield break;
                 }
                 yield return null;
             }
-            onComplete?.Invoke(true);
+            onComplete?.Invoke(true, scene.CaptionAfterCuts);
             yield break;
         }
 
@@ -373,7 +393,7 @@ public sealed partial class InteriorMode : MonoBehaviour
             yield return EndOpeningScenes(gen);
             if (OpeningCancelled(gen))
             {
-                onComplete?.Invoke(false);
+                onComplete?.Invoke(false, false);
                 yield break;
             }
         }
@@ -388,14 +408,14 @@ public sealed partial class InteriorMode : MonoBehaviour
                 {
                     if (GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted())
                     {
-                        onComplete?.Invoke(false);
+                        onComplete?.Invoke(false, false);
                         yield break;
                     }
                     yield return null;
                 }
                 if (gen != openingGeneration)
                 {
-                    onComplete?.Invoke(false);
+                    onComplete?.Invoke(false, false);
                     yield break;
                 }
                 if (startAlpha >= 0.999f)
@@ -405,7 +425,7 @@ public sealed partial class InteriorMode : MonoBehaviour
                     {
                         if (OpeningCancelled(gen))
                         {
-                            onComplete?.Invoke(false);
+                            onComplete?.Invoke(false, false);
                             yield break;
                         }
                         yield return null;
@@ -414,18 +434,20 @@ public sealed partial class InteriorMode : MonoBehaviour
                 yield return OpeningTween(OpeningFadeInDuration * startAlpha, gen, t => SetFadeAlpha(startAlpha * (1f - t)));
                 if (OpeningCancelled(gen))
                 {
-                    onComplete?.Invoke(false);
+                    onComplete?.Invoke(false, false);
                     yield break;
                 }
             }
         }
 
         ClearOpeningPresentation(bringToForegroundIfMenu: true);
-        onComplete?.Invoke(true);
+        onComplete?.Invoke(true, true);
     }
 
     private void StopOpeningScene()
     {
+        openingSceneGeneration++;
+        openingSceneStage = 0;
         if (openingSceneCoroutine != null)
         {
             StopCoroutine(openingSceneCoroutine);

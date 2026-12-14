@@ -19,40 +19,75 @@ const captionsByStage = [
   ["opening.superMayor"],
 ];
 
+type CaptionState = {
+  stage: number | null;
+  canAdvance: boolean;
+};
+
 export function OpeningCaption() {
-  const [stage, setStage] = useState<number | null>(null);
+  const { t, i18n } = useTranslation();
+  const [captionState, setCaptionState] = useState<CaptionState>({ stage: null, canAdvance: false });
+  // 最後の場面を終えて黒帯が外れた後にだけ、チュートリアルを始めるかを一度だけ尋ねる。
+  const promptTutorialRef = useRef(async () => {});
+  promptTutorialRef.current = async () => {
+    try {
+      const tutorial = await requestConfirm({
+        message: t("opening.tutorialConfirm"),
+        confirmLabel: t("opening.yes"),
+        cancelLabel: t("opening.no"),
+      });
+      if (!tutorial) return;
+      await invoke("create_session", {
+        playMode: PLAY_MODE_TUTORIAL,
+        tutorialId: "controls",
+        language: resolveSupportedLanguage(i18n.language),
+      });
+    } catch (error) {
+      await showNotice({ message: describeError(error, t) });
+    }
+  };
   useEffect(() => {
     let disposed = false;
     let received = false;
-    const listener = getCurrentWindow().listen<number | null>("opening-stage", ({ payload }) => {
+    const stateListener = getCurrentWindow().listen<CaptionState>("opening-caption-state", ({ payload }) => {
       received = true;
-      if (!disposed) setStage(payload);
+      if (!disposed) setCaptionState(payload);
+    });
+    const promptListener = getCurrentWindow().listen("opening:tutorial-prompt", () => {
+      if (!disposed) void promptTutorialRef.current();
     });
     // Catch up if the initial event arrived before this WebView finished subscribing.
-    void listener.then(() => invoke<number | null>("get_opening_stage")).then(current => {
-      if (!disposed && !received) setStage(current);
+    void stateListener.then(() => invoke<CaptionState>("get_opening_caption_state")).then(current => {
+      if (!disposed && !received) setCaptionState(current);
     }).catch(console.error);
     return () => {
       disposed = true;
-      void listener.then(stop => stop());
+      void stateListener.then(stop => stop());
+      void promptListener.then(stop => stop());
     };
   }, []);
-  if (stage === null || stage < 0 || !captionsByStage[stage]) return null;
-  return <CaptionStage key={stage} stage={stage} />;
+  if (captionState.stage === null || captionState.stage < 0 || !captionsByStage[captionState.stage]) return null;
+  return <CaptionStage key={captionState.stage} stage={captionState.stage} canAdvance={captionState.canAdvance} />;
 }
 
-function CaptionStage({ stage }: { stage: number }) {
+function CaptionStage({ stage, canAdvance }: { stage: number; canAdvance: boolean }) {
   const [page, setPage] = useState(0);
   const captions = captionsByStage[stage];
   return <CaptionPage
     key={page}
     stage={stage}
     captionKey={captions[page]}
+    canAdvance={canAdvance}
     nextPage={page + 1 < captions.length ? () => setPage(page + 1) : undefined}
   />;
 }
 
-function CaptionPage({ stage, captionKey, nextPage }: { stage: number; captionKey: string; nextPage?: () => void }) {
+function CaptionPage({ stage, captionKey, canAdvance, nextPage }: {
+  stage: number;
+  captionKey: string;
+  canAdvance: boolean;
+  nextPage?: () => void;
+}) {
   const { t, i18n } = useTranslation();
   const line = t(captionKey);
   const ends = useMemo(() => {
@@ -82,11 +117,11 @@ function CaptionPage({ stage, captionKey, nextPage }: { stage: number; captionKe
   async function advance(skip: boolean) {
     if (pending === "leave" || (pending === "next" && !skip)) return;
     if (!skip && !complete) { setRevealed(true); return; }
+    if (!skip && !canAdvance) return;
     if (!skip && nextPage) { nextPage(); return; }
     setPending(isFinalPage || skip ? "leave" : "next");
     try {
-      if (isFinalPage && !skip) await finish();
-      else await invoke("advance_opening", { stage, skip });
+      await invoke("advance_opening", { stage, skip });
     } catch (error) {
       setPending(null);
       await showNotice({ message: describeError(error, t) });
@@ -116,25 +151,7 @@ function CaptionPage({ stage, captionKey, nextPage }: { stage: number; captionKe
     };
   }, []);
 
-  // 字幕は初回起動だけなので、この確認も一度しか出ない。断ったら最後の場面の advance_opening でメインメニューへ進む。
-  async function finish() {
-    const tutorial = await requestConfirm({
-      message: t("opening.tutorialConfirm"),
-      confirmLabel: t("opening.yes"),
-      cancelLabel: t("opening.no"),
-    });
-    if (!tutorial) {
-      await invoke("advance_opening", { stage, skip: false });
-      return;
-    }
-    await invoke("create_session", {
-      playMode: PLAY_MODE_TUTORIAL,
-      tutorialId: "controls",
-      language: resolveSupportedLanguage(i18n.language),
-    });
-  }
-
-  // 次の場面を待つ間は字幕を消し、スキップだけを残す。導入を終えるときは帯が外れるので何も出さない。
+  // 次の場面を待つ間は字幕を消し、スキップだけを残す。カット再生中は字幕だけを表示し、カット完了後に次へを出す。導入を終えるときは帯が外れるので何も出さない。
   return (
     <section className="opening-caption">
       {pending !== "leave" && (
@@ -144,9 +161,11 @@ function CaptionPage({ stage, captionKey, nextPage }: { stage: number; captionKe
         <p className="opening-caption-text" aria-label={line}>
           <span aria-hidden="true">{complete ? line : line.slice(0, ends[count - 1] ?? 0)}</span>
         </p>
-        <button type="button" className="opening-next" onClick={() => advance(false)}>
-          {t(isFinalPage && complete ? "opening.start" : "common.next")}
-        </button>
+        {canAdvance && (
+          <button type="button" className="opening-next" onClick={() => advance(false)}>
+            {t(isFinalPage && complete ? "opening.start" : "common.next")}
+          </button>
+        )}
       </>}
     </section>
   );

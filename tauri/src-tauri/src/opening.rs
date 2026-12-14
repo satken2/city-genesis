@@ -8,12 +8,21 @@ const CINEMA_BAR_RATIO: f64 = 0.125;
 /// 初回字幕の版。保存済みの版がこれより小さいと起動時に字幕を出す。プレイテストを見たプレイヤーにも製品版で見せ直すため、製品版の公開時に上げる。
 pub const OPENING_EDITION: u32 = 1;
 
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CaptionState {
+    pub stage: Option<i64>,
+    pub can_advance: bool,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Phase {
     Setup,
     Splash { first_launch: bool },
     Scene(u8),
-    Ending,
+    /// 導入の終了演出(暗転・既定視点への復帰・黒帯解除)を待つ。
+    /// `skip` は再生中のカットを待たずに打ち切るか、`prompt_tutorial` はシネマモード解除後にチュートリアル開始を尋ねるか。
+    Ending { skip: bool, prompt_tutorial: bool },
     Menu,
 }
 
@@ -21,7 +30,7 @@ impl Phase {
     fn stage(self) -> Option<i64> {
         match self {
             Self::Scene(stage) => Some(i64::from(stage)),
-            Self::Ending => Some(-1),
+            Self::Ending { .. } => Some(-1),
             _ => None,
         }
     }
@@ -29,8 +38,12 @@ impl Phase {
     /// Accept skip even while waiting for the next scene to finish rendering.
     fn advance(self, from: u8, skip: bool) -> Option<Self> {
         match self {
-            Self::Scene(_) if skip => Some(Self::Ending),
-            Self::Scene(current) if current == from => Some(if from == LAST_SCENE { Self::Ending } else { Self::Scene(from + 1) }),
+            Self::Scene(_) if skip => Some(Self::Ending { skip: true, prompt_tutorial: false }),
+            Self::Scene(current) if current == from => Some(if from == LAST_SCENE {
+                Self::Ending { skip: false, prompt_tutorial: true }
+            } else {
+                Self::Scene(from + 1)
+            }),
             _ => None,
         }
     }
@@ -57,7 +70,11 @@ pub fn show_menu(app: &AppHandle, state: &SharedState) {
 
 fn send_stage(state: &SharedState, phase: Phase) -> Result<(), String> {
     if let Some(stage) = phase.stage() {
-        ipc::send_ui_action(state, "opening".into(), None, "opening:stage".into(), serde_json::json!({ "stage": stage }))?;
+        let params = match phase {
+            Phase::Ending { skip, .. } => serde_json::json!({ "stage": stage, "skip": skip }),
+            _ => serde_json::json!({ "stage": stage }),
+        };
+        ipc::send_ui_action(state, "opening".into(), None, "opening:stage".into(), params)?;
     }
     Ok(())
 }
@@ -85,13 +102,15 @@ pub fn graphic_ready(app: &AppHandle, state: &SharedState) -> Result<(), String>
             } else if first_launch {
                 Phase::Scene(0)
             } else {
-                Phase::Ending
+                Phase::Ending { skip: false, prompt_tutorial: false }
             };
         }
-        if guard.opening == Phase::Ending {
+        if matches!(guard.opening, Phase::Ending { .. }) {
             // Expose stage -1 immediately so TopMenu builds the 3D mayor's office behind the blackout.
             guard.opening_presented_stage = Some(-1);
+            guard.opening_can_advance = false;
             let _ = app.emit("opening-stage", Some(-1i64));
+            let _ = app.emit("opening-caption-state", CaptionState { stage: Some(-1), can_advance: false });
         }
         let notify_clear = guard.opening == Phase::Menu;
         (guard.opening, notify_clear)
@@ -106,21 +125,41 @@ pub fn graphic_ready(app: &AppHandle, state: &SharedState) -> Result<(), String>
 }
 
 /// Advance captions or menu only after Unity finishes presenting/transitioning the requested stage.
-pub fn shown(app: &AppHandle, state: &SharedState, stage: i64) {
-    {
+/// カットと字幕を同時に出す場面は `can_advance = false` で先に字幕を出し、カット完了時に同じ stage へ `can_advance = true` が届く。
+pub fn shown(app: &AppHandle, state: &SharedState, stage: i64, can_advance: bool) {
+    let (prompt_tutorial, was_same_stage) = {
         let mut guard = state.lock();
         if guard.opening.stage() != Some(stage) { return; }
-        if guard.opening == Phase::Ending { guard.opening = Phase::Menu; }
+        let prompt_tutorial = matches!(guard.opening, Phase::Ending { prompt_tutorial: true, .. });
+        let next_presented = (stage >= 0).then_some(stage);
+        let was_same_stage = guard.opening_presented_stage == next_presented;
+        if matches!(guard.opening, Phase::Ending { .. }) { guard.opening = Phase::Menu; }
         // Distinguish requested and presented stages so captions update only after Unity finishes rendering.
-        guard.opening_presented_stage = (stage >= 0).then_some(stage);
-        let _ = app.emit("opening-stage", guard.opening_presented_stage);
-    }
+        guard.opening_presented_stage = next_presented;
+        guard.opening_can_advance = stage >= 0 && can_advance;
+        if !was_same_stage {
+            let _ = app.emit("opening-stage", guard.opening_presented_stage);
+        }
+        let _ = app.emit("opening-caption-state", CaptionState {
+            stage: guard.opening_presented_stage,
+            can_advance: guard.opening_can_advance,
+        });
+        (prompt_tutorial, was_same_stage)
+    };
     if stage == -1 {
+        // ウィンドウを隠す前(まだ Tauri がフォアグラウンドの間)に Unity への前面化を許可する。
+        ipc::allow_foreground_handoff();
         if let Some(caption) = app.get_webview_window("opening-caption") {
             let _ = caption.hide();
         }
         show_menu(app, state);
-    } else {
+        if prompt_tutorial {
+            let _ = app.emit("opening:tutorial-prompt", ());
+        } else {
+            // topmenu 表示でフォーカスが UI に残るのを防ぎ、導入終了後にそのまま Unity を操作できるようにする。
+            ipc::focus_graphic(state);
+        }
+    } else if !was_same_stage {
         if stage == 0 {
             let mut saved = settings::load_settings(app);
             if saved.opening_presented_edition < OPENING_EDITION {
@@ -135,14 +174,16 @@ pub fn shown(app: &AppHandle, state: &SharedState, stage: i64) {
 }
 
 #[tauri::command]
-pub fn get_opening_stage(state: tauri::State<'_, SharedState>) -> Option<i64> {
-    state.lock().opening_presented_stage
+pub fn get_opening_caption_state(state: tauri::State<'_, SharedState>) -> CaptionState {
+    let guard = state.lock();
+    CaptionState { stage: guard.opening_presented_stage, can_advance: guard.opening_can_advance }
 }
 
 #[tauri::command]
 pub fn advance_opening(state: tauri::State<'_, SharedState>, stage: u8, skip: bool) -> Result<(), String> {
     let (previous, next) = {
         let mut guard = state.lock();
+        if !skip && !guard.opening_can_advance { return Ok(()); }
         let previous = guard.opening;
         let Some(next) = previous.advance(stage, skip) else { return Ok(()) };
         guard.opening = next;
@@ -159,8 +200,13 @@ pub fn advance_opening(state: tauri::State<'_, SharedState>, stage: u8, skip: bo
 pub fn hide_for_city(app: &AppHandle, state: &SharedState) {
     let mut guard = state.lock();
     if !matches!(guard.opening, Phase::Setup | Phase::Menu) { guard.opening = Phase::Menu; }
-    if guard.opening_presented_stage.take().is_some() {
+    let had_presented = guard.opening_presented_stage.take().is_some();
+    let had_advance = std::mem::replace(&mut guard.opening_can_advance, false);
+    if had_presented {
         let _ = app.emit("opening-stage", Option::<i64>::None);
+    }
+    if had_presented || had_advance {
+        let _ = app.emit("opening-caption-state", CaptionState { stage: None, can_advance: false });
     }
     drop(guard);
     for label in ["topmenu", "opening-caption"] {
@@ -181,11 +227,11 @@ mod tests {
         assert_eq!(Phase::Scene(0).advance(0, false), Some(Phase::Scene(1)));
         assert_eq!(Phase::Scene(1).advance(0, false), None);
         assert_eq!(Phase::Scene(1).advance(1, false), Some(Phase::Scene(2)));
-        assert_eq!(Phase::Scene(3).advance(3, false), Some(Phase::Ending));
-        assert_eq!(Phase::Scene(0).advance(0, true), Some(Phase::Ending));
-        assert_eq!(Phase::Scene(2).advance(1, true), Some(Phase::Ending));
-        assert_eq!(Phase::Ending.advance(3, true), None);
-        assert_eq!(Phase::Ending.stage(), Some(-1));
+        assert_eq!(Phase::Scene(3).advance(3, false), Some(Phase::Ending { skip: false, prompt_tutorial: true }));
+        assert_eq!(Phase::Scene(0).advance(0, true), Some(Phase::Ending { skip: true, prompt_tutorial: false }));
+        assert_eq!(Phase::Scene(2).advance(1, true), Some(Phase::Ending { skip: true, prompt_tutorial: false }));
+        assert_eq!(Phase::Ending { skip: false, prompt_tutorial: true }.advance(3, true), None);
+        assert_eq!(Phase::Ending { skip: false, prompt_tutorial: true }.stage(), Some(-1));
         assert_eq!(Phase::Menu.stage(), None);
     }
 }

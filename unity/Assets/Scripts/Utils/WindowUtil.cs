@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using AOT;
 using UnityEngine;
 
 /// <summary>
@@ -40,6 +41,8 @@ public static class WindowUtil
     [DllImport(OBJC, EntryPoint = "objc_msgSend")]
     private static extern void SendIntPtrArg(IntPtr receiver, IntPtr selector, IntPtr value);
 #elif UNITY_EDITOR_WIN || (UNITY_STANDALONE_WIN && !UNITY_EDITOR)
+    private delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
+
     [DllImport("user32.dll", SetLastError = true)]
     private static extern bool SetForegroundWindow(IntPtr hWnd);
 
@@ -49,10 +52,56 @@ public static class WindowUtil
     [DllImport("user32.dll", SetLastError = true)]
     private static extern IntPtr GetActiveWindow();
 
+    [DllImport("user32.dll")]
+    private static extern bool IsWindow(IntPtr hWnd);
+
+    [DllImport("user32.dll")]
+    private static extern bool IsWindowVisible(IntPtr hWnd);
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr GetWindow(IntPtr hWnd, uint uCmd);
+
+    [DllImport("user32.dll")]
+    private static extern bool EnumThreadWindows(uint dwThreadId, EnumWindowsProc lpfn, IntPtr lParam);
+
+    [DllImport("kernel32.dll")]
+    private static extern uint GetCurrentThreadId();
+
     /// <summary>
     /// Constant allowing all processes to call SetForegroundWindow.
     /// </summary>
     private const uint ASFW_ANY = unchecked((uint)-1);
+    private const uint GW_OWNER = 4;
+    private static IntPtr cachedHwnd;
+    private static IntPtr enumFoundHwnd;
+
+    [MonoPInvokeCallback(typeof(EnumWindowsProc))]
+    private static bool CollectTopLevelWindow(IntPtr hWnd, IntPtr lParam)
+    {
+        if (!IsWindowVisible(hWnd) || GetWindow(hWnd, GW_OWNER) != IntPtr.Zero) return true;
+        enumFoundHwnd = hWnd;
+        return false;
+    }
+
+    // Tauri にフォーカスがある間は GetActiveWindow() が IntPtr.Zero を返すため、
+    // 記憶した HWND か自スレッドの可視トップレベルウィンドウから Unity のウィンドウを特定する。
+    private static IntPtr FindUnityWindow()
+    {
+        IntPtr active = GetActiveWindow();
+        if (active != IntPtr.Zero)
+        {
+            cachedHwnd = active;
+            return active;
+        }
+        if (cachedHwnd != IntPtr.Zero && IsWindow(cachedHwnd) && IsWindowVisible(cachedHwnd))
+        {
+            return cachedHwnd;
+        }
+        enumFoundHwnd = IntPtr.Zero;
+        EnumThreadWindows(GetCurrentThreadId(), CollectTopLevelWindow, IntPtr.Zero);
+        if (enumFoundHwnd != IntPtr.Zero) cachedHwnd = enumFoundHwnd;
+        return enumFoundHwnd;
+    }
 #endif
 
     /// <summary>
@@ -79,10 +128,10 @@ public static class WindowUtil
 #elif UNITY_EDITOR_WIN || (UNITY_STANDALONE_WIN && !UNITY_EDITOR)
         AllowSetForegroundWindow(ASFW_ANY);
 
-        IntPtr hWnd = GetActiveWindow();
+        IntPtr hWnd = FindUnityWindow();
         if (hWnd == IntPtr.Zero)
         {
-            Debug.LogWarning("[WindowUtil] GetActiveWindow が IntPtr.Zero を返しました。前面化をスキップします。");
+            Debug.LogWarning("[WindowUtil] Unity ウィンドウを特定できなかったため前面化をスキップします。");
             return;
         }
 
