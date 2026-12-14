@@ -7,6 +7,16 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: MAT_ANODIZED_BLACK
+    second: {fileID: 2100000, guid: 7787cb5e650483cceff0b33b99168c77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_BRASS_GOLD
+    second: {fileID: 2100000, guid: a1f707c09b6dcb4f7372c5fe48477b33, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: MAT_BRONZE_REVEAL
     second: {fileID: 2100000, guid: 48b268b81f753f83dc77594a78ece71c, type: 2}
   - first:
@@ -62,6 +72,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: MAT_RUG_GREIGE
+    second: {fileID: 2100000, guid: 21f3c9b71faee58d2d37c32cbfe05214, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: MAT_SATIN_SILVER
     second: {fileID: 2100000, guid: 72b22a56ec0d64e484c41366601e1adc, type: 2}
   - first:
@@ -74,11 +89,6 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: MAT_WOOD_BLIND
     second: {fileID: 2100000, guid: 4226a57ca66eb9aa3dff4db9ab3ad1fb, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: MAT_WOOD_OAK
-    second: {fileID: 2100000, guid: 8dfe889168c1beb2655ff879fcf05e48, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
