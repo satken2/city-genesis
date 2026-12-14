@@ -28,6 +28,7 @@ Shader "CityGenesis/Forest"
         half _Smoothness, _Metallic, _UndergroundAlpha, _Foliage;
         float4x4 _PartLocal, _PartNormal;
         float3 _ForestCamera;
+        float4 _ForestDetailStart; // xyz は移動前の位置、w は高速移動中だけ 1。
         float _DetailDistance, _TransitionWidth, _MaxDistance;
         int _ForestLod, _ForestPointOffset;
         float3 _LightDirection;
@@ -46,6 +47,11 @@ Shader "CityGenesis/Forest"
             float distance = length(p.positionScale.xyz-_ForestCamera);
             float threshold = _DetailDistance + (p.rotationVisible.z-.5)*_TransitionWidth;
             bool near = distance < threshold;
+            if (_ForestDetailStart.w > 0 && near)
+            {
+                float3 delta = p.positionScale.xyz - _ForestDetailStart.xyz;
+                near = dot(delta, delta) < threshold * threshold;
+            }
             float modelWeight = ForestModelWeight(p.positionScale.xyz, _ForestCamera);
             if (p.rotationVisible.y < .5 || distance >= _MaxDistance || near != (_ForestLod == 0)
                 || modelWeight <= p.rotationVisible.w)

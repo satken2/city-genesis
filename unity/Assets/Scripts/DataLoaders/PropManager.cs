@@ -999,7 +999,11 @@ public class PropManager : BaseApiDataManager
                 if (!PropRenderPolicy.Hidden(p.type, distance, p.lod))
                 {
                     float radius = model.Radius * p.scale;
-                    lod = DrawLodEvaluator.LimitDetail(DrawLodEvaluator.EvaluateBySize(radius, distance, projection, p.lod, true, cam.orthographic));
+                    // 草の出入りや接地の更新でバッチを作り直す場合も、表示中の木は高速移動だけでは遠景に落とさない。
+                    var desired = LodCamera.Fast && p.lod >= DrawLod.Normal
+                        ? p.lod
+                        : DrawLodEvaluator.EvaluateBySize(radius, distance, projection, p.lod, true, cam.orthographic);
+                    lod = DrawLodEvaluator.LimitDetail(desired);
                     // Retain instance counts within residency; replace props below 1% of screen height with square pyramids.
                     // Use 1.2% for returning to prevent boundary oscillation from flickering models.
                     distant = lod == DrawLod.Far && model.distant.Count > 0

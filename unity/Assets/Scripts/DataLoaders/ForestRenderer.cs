@@ -6,10 +6,7 @@ using UnityEngine.Rendering;
 /// <summary>Generate area-placed props on the GPU. Retain only areas and patches on the CPU.</summary>
 public sealed class ForestRenderer : IDisposable
 {
-    // 森林は描画中の木も一斉に切り替わるため、短い視点調整で瞬間的に速度が上がっても近景を保つ。
-    private const float FarOnlyMotionScreens = .5f;
-    public static float DetailDistance => GraphicsConfig.DetailModels && LodCamera.FastMotionScreens < FarOnlyMotionScreens
-        ? 200f * GraphicsConfig.FarDistanceScale : 0f;
+    public static float DetailDistance => GraphicsConfig.DetailModels ? 200f * GraphicsConfig.FarDistanceScale : 0f;
     public const float TransitionWidth = 30f;
     public const int CandidateBudget = 2000000;
     readonly ComputeShader compute;
@@ -341,6 +338,9 @@ public sealed class ForestRenderer : IDisposable
         var properties = g.properties;
         properties.SetBuffer("_ForestPoints", g.points);
         properties.SetVector("_ForestCamera", position);
+        // 高速移動中は移動前と現在の両方で近い木を残す。遠景の一括描画にも同じ範囲を渡す。
+        Vector3 start = LodCamera.FastStartPosition;
+        properties.SetVector("_ForestDetailStart", new Vector4(start.x, start.y, start.z, LodCamera.Fast ? 1f : 0f));
         float distance = DetailDistance;
         // 遠景だけを送るときはシェーダー側にも近景へ振り分ける帯を残さない。
         float transition = distance > 0f ? TransitionWidth : 0f;
@@ -350,10 +350,12 @@ public sealed class ForestRenderer : IDisposable
         int draws = 0;
         // Near and Far use the same fixed random values when switching, avoiding duplicate rendering or boundary bands.
         float detail = distance + transition * .5f;
-        if (nearest < detail)
+        float detailSquared = detail * detail;
+        if (nearest < detail && (!LodCamera.Fast || g.bounds.SqrDistance(start) < detailSquared))
             foreach (var p in g.Members)
             {
-                if (!p.ready || p.hidden || p.bounds.SqrDistance(position) >= detail * detail) continue;
+                if (!p.ready || p.hidden || p.bounds.SqrDistance(position) >= detailSquared) continue;
+                if (LodCamera.Fast && p.bounds.SqrDistance(start) >= detailSquared) continue;
                 bool patchShadows = PropRenderPolicy.WithinShadowDistance(p.bounds, position, shadowDistance);
                 if (!patchShadows && !GeometryUtility.TestPlanesAABB(planes, p.bounds)) continue;
                 draws += DrawParts(g, g.model.normal, camera, 0, patchShadows, p.offset, p.count, p.bounds, ref shadowInstances);

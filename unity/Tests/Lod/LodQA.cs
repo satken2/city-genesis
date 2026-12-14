@@ -507,12 +507,14 @@ public static class LodQA
             Sample(1.6);
             Check(Road() == 1, "Zoom did not suppress detail");
             float ForestDistance() => (float)Type("ForestRenderer").GetProperty("DetailDistance").GetValue(null);
-            Check(ForestDistance() == 0f, "Large camera motion did not switch forests to Far");
+            Vector3 FastStart() => (Vector3)Type("LodCamera").GetProperty("FastStartPosition").GetValue(null);
+            Check(ForestDistance() > 0f && FastStart() == camera.transform.position, "Turn or zoom discarded the nearby forest");
+            camera.transform.position += Vector3.right;
             Sample(1.8);
-            Check(ForestDistance() > 0f, "Forest detail did not recover after deceleration");
-            camera.transform.rotation = Quaternion.Euler(0, 181, 0);
+            var panStart = camera.transform.position;
+            camera.transform.position += Vector3.right;
             Static("LodCamera","Sample",camera,1.82d,.02f,false);
-            Check(Road() == 1 && ForestDistance() > 0f, "Small turn inherited the preceding fast motion");
+            Check(Road() == 1 && FastStart() == panStart, "Pan reused the previous forest detail region");
         }
         finally { Static("LodCamera","Reset"); }
         camera.transform.position = new Vector3(0,600,-600); camera.transform.rotation = Quaternion.Euler(45,0,0);

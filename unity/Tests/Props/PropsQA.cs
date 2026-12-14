@@ -512,6 +512,9 @@ public static partial class PropsQA
     static double cpuTotal;
     static bool fastForest;
     static int settledForestBatches;
+    static int DetailedTreeCount() => Chunks.Values.Cast<object>().SelectMany(c => ((Array)Field(c,"points")).Cast<object>())
+        .Count(p => (bool)Field(p,"visible") && (int)Field(p,"lod") >= 2);
+
     static void SimulateFastPan(float distance, int frames)
     {
         // 描画時の視点を揃え、カメラの移動履歴だけを変える。
@@ -536,8 +539,17 @@ public static partial class PropsQA
                 {
                     camera.transform.position=new Vector3(250,24,160);
                     camera.transform.LookAt(new Vector3(250,0,250));
-                    if (renderStage == 1) SimulateFastPan(25f, 6);
+                    if (renderStage == 1)
+                    {
+                        // CPU 散布の再描画でも、表示済みの木と移動中に初めて描く木を区別する。
+                        int existing = DetailedTreeCount();
+                        SimulateFastPan(.5f, 1);
+                        Build(false);
+                        Check(existing > 0 && DetailedTreeCount() == existing, "CPU scatter lost detailed trees during a brief pan");
+                        Apply(Snapshot(10000,true),true);
+                    }
                     Build(renderStage==1);
+                    if (renderStage == 1) Check(DetailedTreeCount() == 0, "New CPU scatter promoted trees during fast motion");
                 }
                 else if (renderStage == 2)
                 {
@@ -573,24 +585,32 @@ public static partial class PropsQA
                     camera.transform.position=new Vector3(267,17,268);camera.transform.LookAt(new Vector3(250,3,250));
                     Build(false);
                 }
-                else if (fastForest) SimulateFastPan(25f, 30);
-                else SetupGpuRender();
+                else if (!fastForest) SetupGpuRender();
                 if (renderStage == 10) SetupForestBoundaryRender();
                 camera.targetTexture=new RenderTexture(1200,850,24);
                 cpuTotal=0;
             }
             bool nearForest = renderStage == 6 && !fastForest;
             if (nearForest && renderFrame == 1) SimulateFastPan(.5f, 1);
+            if (nearForest && renderFrame == 2) SimulateFastPan(500f, 30);
+            if (nearForest && renderFrame == 3)
+                asm.GetType("LodCamera").GetMethod("Sample").Invoke(null, new object[]{camera, .75d, 1f / 60f, false});
+            if (fastForest)
+            {
+                // 75cm の往復を繰り返し、最終フレームは静止画と同一の視点で描く。
+                if (renderFrame > 0 && renderFrame <= 28)
+                    camera.transform.position += Vector3.right * (renderFrame % 2 == 1 ? .75f : -.75f);
+                asm.GetType("LodCamera").GetMethod("Sample").Invoke(null, new object[]{camera, renderFrame / 60d, 1f / 60f, false});
+            }
             renderTimer.Restart();
             managerType.GetMethod("LateUpdate",flags).Invoke(manager,null);camera.Render();
             renderTimer.Stop();
-            if (nearForest && renderFrame == 0)
-                settledForestBatches = (int)managerType.GetProperty("SubmittedForestBatches").GetValue(manager);
-            if (nearForest && renderFrame == 1)
+            if (nearForest && renderFrame <= 3)
             {
                 int batches = (int)managerType.GetProperty("SubmittedForestBatches").GetValue(manager);
-                Check(batches == settledForestBatches, $"Brief pan changed GPU forest draws: {settledForestBatches} -> {batches}");
-                asm.GetType("LodCamera").GetMethod("Reset").Invoke(null,null);
+                if (renderFrame == 0) settledForestBatches = batches;
+                else if (renderFrame == 2) Check(batches > 0 && batches < settledForestBatches, "Fast travel loaded new detailed trees");
+                else Check(batches == settledForestBatches, $"Forest draws after pan or recovery: {settledForestBatches} -> {batches}");
             }
             if(renderFrame>=10)cpuTotal+=renderTimer.Elapsed.TotalMilliseconds;
             renderFrame++;
@@ -607,6 +627,20 @@ public static partial class PropsQA
             var tex=new Texture2D(1200,850,TextureFormat.RGB24,false);tex.ReadPixels(new Rect(0,0,1200,850),0,0);tex.Apply();
             File.WriteAllBytes(output+"/"+filename,tex.EncodeToPNG());RenderTexture.active=null;camera.targetTexture=null;
             Check(tex.GetPixels32().Count(c=>c.r>230 && c.g<30 && c.b>230)<1000,"shader error pixels in "+filename);
+            if (fastForest)
+            {
+                Check((bool)asm.GetType("LodCamera").GetProperty("Fast").GetValue(null), "Repeated pan did not reach fast camera speed");
+                var reference = new Texture2D(2,2);
+                reference.LoadImage(File.ReadAllBytes(output+"/gpu-forest-near.png"));
+                var still = reference.GetPixels32();
+                var moved = tex.GetPixels32();
+                UnityEngine.Object.DestroyImmediate(reference);
+                int changed = 0;
+                for (int i = 0; i < still.Length; i++)
+                    if (Math.Abs(still[i].g - moved[i].g) > 8) changed++;
+                results.Add($"GPU forest after repeated pan: {changed}/{still.Length} changed pixels");
+                Check(changed < still.Length / 1000, $"Repeated pan changed the forest at the same viewpoint: {changed}/{still.Length} pixels");
+            }
             if(renderStage==9)CheckForestSunlight(tex);
             UnityEngine.Object.DestroyImmediate(tex);UnityEngine.Object.DestroyImmediate(rt);
             renderFrame=0;
@@ -616,10 +650,11 @@ public static partial class PropsQA
                 int batches = (int)managerType.GetProperty("SubmittedForestBatches").GetValue(manager);
                 if (!fastForest)
                 {
+                    asm.GetType("LodCamera").GetMethod("Reset").Invoke(null,null);
                     fastForest = true;
                     return;
                 }
-                Check(batches < settledForestBatches,"Fast movement did not suppress detailed forest draws");
+                Check(batches == settledForestBatches, "Repeated pan changed GPU forest draws");
                 fastForest = false;
             }
             renderStage++;
