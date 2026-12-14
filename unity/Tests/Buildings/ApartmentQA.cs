@@ -54,6 +54,16 @@ public static partial class RoadsideStoreQA
             utils.GetProperty("CurrentDrawLod").SetValue(null, Enum.Parse(assembly.GetType("DrawLod"),"Normal"));
             var ids = (IReadOnlyList<int>)utils.GetMethod("ModelIds").Invoke(null,new object[]{prefix});
             Require(ids.Count==appearances && ids[iAppearance]==n,prefix+"/"+n);
+            if (variant == 2006)
+            {
+                var far = Resources.Load<GameObject>($"Models/Buildings/{prefix}/{n}/far");
+                Require(far != null, prefix + "/" + n + " far prefab");
+                var renderer = far.GetComponentInChildren<MeshRenderer>();
+                int roof = Array.FindIndex(renderer.sharedMaterials, m => m && m.name == "MAT_ROOF_MEMBRANE");
+                var mesh = renderer.GetComponent<MeshFilter>().sharedMesh;
+                Require(roof >= 0 && roof < mesh.subMeshCount && renderer.sharedMaterials[roof].mainTexture &&
+                    mesh.GetIndexCount(roof) >= 6, prefix + "/" + n + " far roof");
+            }
             var parts = new Dictionary<string,GameObject>();
             builder.GetMethod("CollectParts",hidden).Invoke(null,new object[]{prefix,appearance,true,parts,false});
             foreach (var key in new[]{"site_asphalt","site_grass","site_curb","site_paving","site_stop","site_marking","site_tree1","site_car1","site_shrub1"})
@@ -181,7 +191,7 @@ public static partial class RoadsideStoreQA
                     bool framed = dedicated || (tower && variant != 2019) || narrowTower;
                     int track = Array.FindIndex(materials,m=>m.name=="MAT_ROOF_TRACK");
                     Require((track>=0)==framed,name+" roof selection");
-                    if (variant == 2001)
+                    if (variant is 2001 or 2006)
                     {
                         int sheet = Array.FindIndex(materials,m=>m.name=="MAT_ROOF_MEMBRANE");
                         Require(sheet>=0 && materials[sheet].mainTexture,name+" apartment waterproofing");
