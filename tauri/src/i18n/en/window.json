@@ -125,7 +125,8 @@
     "reload": "Reload",
     "aerial": {
       "photo": "Aerial Photo",
-      "map": "Map"
+      "map": "Map",
+      "unavailable": "No aerial photo has been created yet. You can create one in the Mayor's Office."
     }
   },
   "aerialPhoto": {

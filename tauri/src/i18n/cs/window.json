@@ -125,7 +125,8 @@
     "reload": "Znovu načíst",
     "aerial": {
       "photo": "Letecký snímek",
-      "map": "Mapa"
+      "map": "Mapa",
+      "unavailable": "Letecký snímek zatím nebyl vytvořen. Můžete jej vytvořit v Kanceláři starosty."
     }
   },
   "aerialPhoto": {

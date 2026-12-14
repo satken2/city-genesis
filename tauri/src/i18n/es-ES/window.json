@@ -125,7 +125,8 @@
     "reload": "Recargar",
     "aerial": {
       "photo": "Foto aérea",
-      "map": "Mapa"
+      "map": "Mapa",
+      "unavailable": "Todavía no se ha creado ninguna foto aérea. Puedes crearla en el Despacho del Alcalde."
     }
   },
   "aerialPhoto": {

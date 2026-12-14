@@ -125,7 +125,8 @@
     "reload": "Last inn på nytt",
     "aerial": {
       "photo": "Flyfoto",
-      "map": "Kart"
+      "map": "Kart",
+      "unavailable": "Det er ikke laget noe flyfoto ennå. Du kan lage et på Ordførerens kontor."
     }
   },
   "aerialPhoto": {

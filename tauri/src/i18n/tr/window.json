@@ -125,7 +125,8 @@
     "reload": "Yeniden yükle",
     "aerial": {
       "photo": "Hava fotoğrafı",
-      "map": "Harita"
+      "map": "Harita",
+      "unavailable": "Henüz hava fotoğrafı oluşturulmadı. Belediye Başkanı Makamı'ndan oluşturabilirsiniz."
     }
   },
   "aerialPhoto": {

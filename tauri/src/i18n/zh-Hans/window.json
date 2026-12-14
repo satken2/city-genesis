@@ -125,7 +125,8 @@
     "reload": "重新载入",
     "aerial": {
       "photo": "航拍图",
-      "map": "地图"
+      "map": "地图",
+      "unavailable": "尚未生成航拍图。可在市长办公室中生成。"
     }
   },
   "aerialPhoto": {

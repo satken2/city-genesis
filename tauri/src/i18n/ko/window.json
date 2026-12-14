@@ -125,7 +125,8 @@
     "reload": "다시 불러오기",
     "aerial": {
       "photo": "항공 사진",
-      "map": "지도"
+      "map": "지도",
+      "unavailable": "아직 항공 사진이 생성되지 않았습니다. 시장실에서 생성할 수 있습니다."
     }
   },
   "aerialPhoto": {

@@ -125,7 +125,8 @@
     "reload": "Recharger",
     "aerial": {
       "photo": "Photo aérienne",
-      "map": "Carte"
+      "map": "Carte",
+      "unavailable": "Aucune photo aérienne n'a encore été créée. Vous pouvez la créer depuis le Bureau du maire."
     }
   },
   "aerialPhoto": {

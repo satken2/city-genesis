@@ -125,7 +125,8 @@
     "reload": "Muat semula",
     "aerial": {
       "photo": "Foto udara",
-      "map": "Peta"
+      "map": "Peta",
+      "unavailable": "Foto udara belum dijana lagi. Anda boleh menjananya di Pejabat Datuk Bandar."
     }
   },
   "aerialPhoto": {

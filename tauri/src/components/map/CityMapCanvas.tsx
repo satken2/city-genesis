@@ -324,6 +324,8 @@ export type CityMapCanvasProps = {
   resourceAreas?: CityMapResourceArea[];
   /** Aerial photo drawn in place of the layers it shows (see "Aerial photo" above). Pass a stable object; null draws the map. */
   aerialPhoto?: AerialPhoto | null;
+  /** Tiled watermark message shown on a white background when aerial mode is active without a photo. */
+  aerialPlaceholder?: string | null;
   /** Initial display bounds in world coordinates. Defaults to fitting the entire map. */
   initialBounds?: CityMapBounds;
   /** Whether to allow mouse/touch pan and zoom (false is recommended for embedded previews). */
@@ -1303,6 +1305,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
       infraSelection = null,
       resourceAreas,
       aerialPhoto = null,
+      aerialPlaceholder = null,
       className,
     },
     ref
@@ -1335,6 +1338,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
     const infraSelectionRef = useRef<InfraSelection | null>(infraSelection);
     const resourcePathsRef = useRef<{ color: string; path: Path2D }[]>([]);
     const aerialRef = useRef<AerialTiles | null>(null);
+    const aerialPlaceholderRef = useRef<string | null>(aerialPlaceholder ?? null);
     const masterDataRef = useRef<MasterData | null>(masterData);
     // Unnamed interchange labels are translated at draw time, so also update them when the language changes.
     const { t } = useTranslation();
@@ -1460,6 +1464,11 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         if (aerialRef.current === tiles) aerialRef.current = null;
       };
     }, [aerialPhoto]);
+
+    useEffect(() => {
+      aerialPlaceholderRef.current = aerialPlaceholder ?? null;
+      engineRef.current?.draw();
+    }, [aerialPlaceholder]);
 
     /* ---- Cursor shape: follow the parent's hover detection. ---- */
     useEffect(() => {
@@ -1674,10 +1683,36 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         if (disposed || canvasW === 0 || canvasH === 0) return;
         const L = layersRef.current;
         const dpr = window.devicePixelRatio || 1;
+        const aerial = aerialRef.current;
+        const aerialPlaceholder = !aerial ? aerialPlaceholderRef.current : null;
+        const isAerialView = aerial !== null || aerialPlaceholder !== null;
 
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.fillStyle = BG_COLOR;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        if (aerialPlaceholder) {
+          // Draw a white background tiled with staggered light-gray text that pans with the map in screen space.
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvasW, canvasH);
+          ctx.font = '13px "Segoe UI", sans-serif';
+          ctx.fillStyle = "#b0b7bf";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          const measured = ctx.measureText ? ctx.measureText(aerialPlaceholder).width : aerialPlaceholder.length * 13;
+          const cellW = Math.max(240, Math.ceil(measured + 72));
+          const rowH = 68;
+          const tileH = rowH * 2;
+          const ox = ((-view.offsetX * view.zoom) % cellW + cellW) % cellW;
+          const oy = ((view.offsetY * view.zoom) % tileH + tileH) % tileH;
+          for (let y = oy - tileH; y < canvasH + tileH; y += tileH) {
+            for (let x = ox - cellW; x < canvasW + cellW; x += cellW) {
+              ctx.fillText(aerialPlaceholder, x + cellW / 2, y + rowH / 2);
+              ctx.fillText(aerialPlaceholder, x, y + rowH * 1.5);
+            }
+          }
+        } else {
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.fillStyle = BG_COLOR;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.save();
@@ -1688,9 +1723,8 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
 
         const z = view.zoom;
         const px = (w: number) => w / z; // Convert stroke widths from screen pixels to world units.
-        const aerial = aerialRef.current;
         // Layers for what the aerial photo already shows. Labels keep following L.
-        const shown: CityMapLayerVisibility = aerial
+        const shown: CityMapLayerVisibility = isAerialView
           ? { ...L, elevation: false, coastline: false, trunkRoads: false, allRoads: false, railways: false, stations: false, buildings: false, buildings3d: false }
           : L;
         // Draw detailed shapes only at readable scales. Facility symbols/names use a separate zoom threshold.
@@ -1699,8 +1733,8 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         const showParcels = L.parcels && z > 1;
 
         // Land outside the city. Fill outside a city rectangle shrunk by 1 px so boundary pixels extend beneath city land,
-        // preventing a blue seam between them.
-        if (backgroundLandPath && settings) {
+        // preventing a blue seam between them. Skip when displaying the white missing-aerial placeholder.
+        if (!aerialPlaceholder && backgroundLandPath && settings) {
           const halfW = settings.map_width / 2 - px(1);
           const halfH = settings.map_height / 2 - px(1);
           const bounds = getViewBounds();
@@ -1718,7 +1752,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
 
         // Elevation colors (map the full-resolution colored near-field image onto the world rectangle).
         // When elevation is off and a coastline is available, skip this because the coastline fill below covers all land.
-        if (!aerial && terrain && settings && (L.elevation || !coastPath)) {
+        if (!isAerialView && terrain && settings && (L.elevation || !coastPath)) {
           ctx.save();
           if (coastPath) ctx.clip(coastPath, "evenodd");
           ctx.imageSmoothingEnabled = true;
@@ -1737,7 +1771,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         }
 
         // Fill the land outline together with river/lake holes to preserve water regardless of elevation display.
-        if (!aerial && coastPath && !L.elevation) {
+        if (!isAerialView && coastPath && !L.elevation) {
           ctx.fillStyle = COLOR_LAND;
           ctx.fill(coastPath, "evenodd");
         }

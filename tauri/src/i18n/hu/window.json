@@ -125,7 +125,8 @@
     "reload": "Újratöltés",
     "aerial": {
       "photo": "Légifotó",
-      "map": "Térkép"
+      "map": "Térkép",
+      "unavailable": "Még nem készült légifotó. A Polgármesteri irodában készítheted el."
     }
   },
   "aerialPhoto": {

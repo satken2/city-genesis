@@ -1,63 +1,94 @@
-/* City map window styles. */
+/* City map window styles. Full-bleed map canvas with transparent floating overlays. */
 
 .city-map-window {
-  display: flex;
-  flex-direction: row;
+  position: relative;
   width: 100%;
   height: 100%;
   min-height: 0;
+  overflow: hidden;
   color: var(--ui-text-body);
   background: var(--ui-window-fill);
 }
 
-.city-map-window__main {
+/* ---- Top floating overlay (search/pins + layer/overlay toolbar) ---- */
+
+/* Reserve physical right clearance for CityMapCanvas's fixed 76px north-up compass at top-right. */
+.city-map-window__top {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  padding-right: 88px;
   display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-  flex: 1;
+  align-items: flex-start;
+  gap: 12px;
+  pointer-events: none;
+  z-index: 3;
 }
 
-/* ---- Toolbar ---- */
-
-/* First row: layers and overlay selection. Second row: settings for the selected overlay. */
+/* Transparent toolbar container so drags/clicks between buttons pass through to the map. */
 .city-map-window__toolbar {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 8px 12px;
+  flex: 1;
+  min-width: 0;
+  padding-top: 3px; /* Align 34px button row vertically with the 40px floating search bar. */
+  pointer-events: none;
 }
 
 .city-map-window__toolbar-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   flex-wrap: wrap;
+  pointer-events: none;
 }
 
 .city-map-window__layer-toggles {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
+  pointer-events: none;
 }
 
-/* In narrow windows, use one horizontally scrolling toolbar row to leave more space for the map. */
-@media (max-width: 600px) {
+/* In narrow windows, place the toolbar in a scrolling row above the floating search bar so expanding cards never shift it. */
+@media (max-width: 760px) {
+  .city-map-window__top {
+    top: 8px;
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    flex-direction: column;
+    gap: 8px;
+  }
+
   .city-map-window__toolbar {
-    padding: 6px 8px;
+    order: -1;
+    flex: 0 0 auto;
+    width: 100%;
+    padding-top: 0;
   }
 
   .city-map-window__toolbar-row {
     flex-wrap: nowrap;
     overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: -6px;
+    pointer-events: auto;
   }
 
   .city-map-window__layer-toggles,
   .city-map-window__heatmap,
-  .city-map-window__overlay,
-  .city-map-window__actions {
+  .city-map-window__overlay {
     flex-wrap: nowrap;
     flex-shrink: 0;
+  }
+
+  .city-map-window__top .map-nav {
+    width: min(340px, 100%);
+    flex: 1 1 auto;
   }
 }
 
@@ -75,7 +106,8 @@
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
-  box-shadow: var(--ui-key-edge);
+  box-shadow: var(--ui-key-edge), var(--ui-card-shadow);
+  pointer-events: auto;
 }
 
 .city-map-toggle input {
@@ -90,15 +122,21 @@
 /* ---- Overlay selection ---- */
 
 .city-map-window__overlay {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
+  height: 34px;
+  padding-inline: 10px 4px;
+  border-radius: var(--ui-key-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge), var(--ui-card-shadow);
+  pointer-events: auto;
 }
 
 .city-map-window__overlay-label {
-  margin-inline-end: 2px;
   font-size: 1rem;
-  color: var(--ui-text-muted);
+  color: var(--ui-text-label);
   white-space: nowrap;
 }
 
@@ -106,11 +144,24 @@
   height: 34px;
   padding: 0 8px;
   border: none;
-  border-radius: var(--ui-well-radius);
-  background: var(--ui-well-bg);
-  color: var(--ui-well-fg);
+  border-radius: var(--ui-key-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
   font-size: 1rem;
-  box-shadow: var(--ui-well-edge);
+  box-shadow: var(--ui-key-edge), var(--ui-card-shadow);
+  pointer-events: auto;
+}
+
+.city-map-window__select--inline {
+  height: 100%;
+  padding-inline: 4px 6px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.city-map-window__overlay:hover,
+.city-map-window__select:not(.city-map-window__select--inline):hover {
+  background: var(--ui-key-hover);
 }
 
 .city-map-window__select:focus-visible {
@@ -123,7 +174,9 @@
 .city-map-window__heatmap {
   display: flex;
   align-items: center;
-  gap: 4px;
+  flex-wrap: wrap;
+  gap: 5px;
+  pointer-events: none;
 }
 
 .city-map-heatmap-btn {
@@ -135,7 +188,8 @@
   color: var(--ui-key-fg);
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: var(--ui-key-edge);
+  box-shadow: var(--ui-key-edge), var(--ui-card-shadow);
+  pointer-events: auto;
 }
 
 .city-map-heatmap-btn:hover {
@@ -150,7 +204,7 @@
 .city-map-window__actions {
   display: flex;
   gap: 6px;
-  margin-inline-start: auto;
+  pointer-events: none;
 }
 
 .city-map-window__btn {
@@ -161,77 +215,79 @@
   color: var(--ui-key-fg);
   font-size: 1rem;
   cursor: pointer;
-  box-shadow: var(--ui-key-edge);
+  box-shadow: var(--ui-key-edge), var(--ui-card-shadow);
+  pointer-events: auto;
 }
 
 .city-map-window__btn:hover {
   background: var(--ui-key-hover);
 }
 
-/* ---- Map area ---- */
+/* ---- Bottom-end stack (fit-view / reload actions above scale bar & zoom) ---- */
 
-.city-map-window__map {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-}
-
-/* サイドバー開閉用のハンドル。地図領域の開始端中央に密着させ、開閉どちらの状態でも同じ位置から操作できる。 */
-.city-map-window__sidebar-toggle {
+.city-map-window__bottom-end {
   position: absolute;
-  inset-inline-start: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 3;
+  inset-inline-end: 12px;
+  bottom: 12px;
+  z-index: 2;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 56px;
-  padding: 0;
-  border: none;
-  border-radius: var(--ui-radius);
-  background: var(--ui-key-bg);
-  color: var(--ui-key-fg);
-  box-shadow: var(--ui-key-edge);
-  cursor: pointer;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
 }
 
-.city-map-window__sidebar-toggle:hover {
-  background: var(--ui-key-hover);
-}
-
-.city-map-window__sidebar-toggle:focus-visible {
-  outline: 2px solid var(--ui-accent);
-  outline-offset: -2px;
-}
-
-/* Cursor coordinate and zoom overlay. */
+/* Google Maps-style metric scale bar and zoom percentage. */
 .city-map-window__status {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  display: flex;
+  display: inline-flex;
+  align-items: center;
   gap: 10px;
-  padding: 3px 10px;
-  border-radius: var(--ui-well-radius);
-  background: var(--ui-well-bg);
+  padding: 4px 10px;
+  border-radius: var(--ui-radius);
+  background: var(--ui-plate-bg);
   font-family: Consolas, Menlo, monospace;
   font-size: 1rem;
-  color: var(--ui-text-label);
+  color: var(--ui-text);
   pointer-events: none;
-  box-shadow: var(--ui-well-edge);
+  box-shadow: var(--ui-plate-edge), var(--ui-card-shadow);
+}
+
+.city-map-window__scale {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  direction: ltr;
+}
+
+.city-map-window__scale-label {
+  color: var(--ui-text-label);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.city-map-window__scale-bar {
+  display: inline-block;
+  height: 7px;
+  border-left: 2px solid var(--ui-text);
+  border-right: 2px solid var(--ui-text);
+  border-bottom: 2px solid var(--ui-text);
+  box-sizing: border-box;
 }
 
 .city-map-window__status-zoom {
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid var(--ui-line);
   color: var(--ui-text);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Lower-left stack of the legend and the map/aerial photo switch, clear of the status display. */
+/* ---- Bottom-start stack (legend and Google Maps-style base map switcher) ---- */
+
 .city-map-window__corner {
   position: absolute;
-  left: 8px;
-  bottom: 8px;
+  inset-inline-start: 12px;
+  bottom: 12px;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -239,28 +295,38 @@
   pointer-events: none;
 }
 
-.city-map-window__aerial-toggle {
-  padding: 6px 14px;
-  font-size: 1rem;
+.city-map-window__basemap-toggle {
+  width: 68px;
+  height: 68px;
+  padding: 3px;
   border: none;
-  border-radius: var(--ui-key-radius);
-  background: var(--ui-key-bg);
-  color: var(--ui-key-fg);
-  box-shadow: var(--ui-key-edge);
+  border-radius: var(--ui-card-radius);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge), var(--ui-card-shadow);
   cursor: pointer;
   pointer-events: auto;
+  overflow: hidden;
+  display: block;
 }
 
-.city-map-window__aerial-toggle:hover {
-  background: var(--ui-key-hover);
+.city-map-window__basemap-toggle:hover {
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge), var(--ui-card-shadow), 0 0 0 2px var(--ui-accent);
 }
 
-.city-map-window__aerial-toggle:focus-visible {
+.city-map-window__basemap-toggle:focus-visible {
   outline: 2px solid var(--ui-accent);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
-/* Heatmap legend overlay. */
+.city-map-window__basemap-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: max(2px, calc(var(--ui-card-radius) - 3px));
+}
+
+/* Heatmap / infrastructure / resource legend overlay. */
 .city-map-window__legend {
   display: flex;
   align-items: center;
@@ -271,7 +337,7 @@
   font-size: 1rem;
   color: var(--ui-text-label);
   pointer-events: none;
-  box-shadow: var(--ui-plate-edge);
+  box-shadow: var(--ui-plate-edge), var(--ui-card-shadow);
 }
 
 /* Stack infrastructure and resource legend entries by type. */
@@ -343,20 +409,25 @@
   background: var(--ui-key-on-hover);
 }
 
-.city-map-window__toolbar button:focus-visible {
+.city-map-window__toolbar button:focus-visible,
+.city-map-window__actions button:focus-visible {
   outline: 2px solid var(--ui-accent);
   outline-offset: 2px;
 }
 
-.city-map-window__heatmap { flex-wrap: wrap; }
-
 .city-map-window__source-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  margin-inline-start: 0.5rem;
+  gap: 0.45rem;
+  height: 34px;
+  padding-inline: 8px 10px;
+  border-radius: var(--ui-key-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
   font-size: 1rem;
-  color: var(--ui-text-label);
+  white-space: nowrap;
+  box-shadow: var(--ui-key-edge), var(--ui-card-shadow);
+  pointer-events: auto;
 }
 
 .city-map-source-switch {
@@ -365,9 +436,9 @@
   padding: 0.15rem;
   border: none;
   border-radius: var(--ui-key-radius);
-  background: var(--ui-key-bg);
+  background: var(--ui-well-bg);
   cursor: pointer;
-  box-shadow: var(--ui-key-edge);
+  box-shadow: var(--ui-well-edge);
 }
 
 .city-map-source-switch:hover {
@@ -388,6 +459,6 @@
 }
 
 .city-map-source-switch[aria-checked="true"] span {
-  transform: translateX(1rem);
+  transform: translateX(calc(1rem * var(--inline-sign)));
   background: var(--ui-key-on-fg);
 }

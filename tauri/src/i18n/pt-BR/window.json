@@ -125,7 +125,8 @@
     "reload": "Recarregar",
     "aerial": {
       "photo": "Foto aérea",
-      "map": "Mapa"
+      "map": "Mapa",
+      "unavailable": "Nenhuma foto aérea foi criada ainda. Você pode criá-la no Gabinete do Prefeito."
     }
   },
   "aerialPhoto": {

@@ -125,7 +125,8 @@
     "reload": "Neu laden",
     "aerial": {
       "photo": "Luftbild",
-      "map": "Karte"
+      "map": "Karte",
+      "unavailable": "Es wurde noch kein Luftbild erstellt. Du kannst es im Büro des Bürgermeisters erstellen."
     }
   },
   "aerialPhoto": {

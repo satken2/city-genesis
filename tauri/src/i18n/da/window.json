@@ -125,7 +125,8 @@
     "reload": "Genindlæs",
     "aerial": {
       "photo": "Luftfoto",
-      "map": "Kort"
+      "map": "Kort",
+      "unavailable": "Der er endnu ikke oprettet noget luftfoto. Du kan oprette et på Borgmesterens kontor."
     }
   },
   "aerialPhoto": {

@@ -125,7 +125,8 @@
     "reload": "Recarregar",
     "aerial": {
       "photo": "Fotografia aérea",
-      "map": "Mapa"
+      "map": "Mapa",
+      "unavailable": "Ainda não foi criada nenhuma fotografia aérea. Podes criá-la no Gabinete do Presidente."
     }
   },
   "aerialPhoto": {

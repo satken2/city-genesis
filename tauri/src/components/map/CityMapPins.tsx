@@ -1,5 +1,5 @@
 /**
- * Pins tab of the city map. Clicking the map places a pin in the chosen color and right-clicking a pin removes it.
+ * Pin mode of the city map. Clicking the map places a pin in the chosen color and right-clicking a pin removes it.
  *
  * Unity shows the same pins in 3D and holds the list for the session, because the pins must stay after the map closes.
  * The map therefore reads the list back from Unity when it opens and sends the whole list after each change.

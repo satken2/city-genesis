@@ -184,7 +184,7 @@
     "height_ratio": 0.85,
     "resizable": true,
     "policy": "single",
-    "empty_shell": false,
+    "empty_shell": true,
     "actions": []
   },
   "zone_edit": {

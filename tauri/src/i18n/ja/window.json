@@ -125,7 +125,8 @@
     "reload": "再読み込み",
     "aerial": {
       "photo": "航空写真",
-      "map": "地図"
+      "map": "地図",
+      "unavailable": "航空写真が作成されていません。市長室で作成できます。"
     }
   },
   "aerialPhoto": {

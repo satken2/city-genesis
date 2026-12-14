@@ -87,25 +87,31 @@ export function DebugMap({ apiBaseUrl }: { apiBaseUrl: string }) {
 
   return (
     <div className="city-map-window">
-      <div className="city-map-window__main">
+      <CityMapCanvas
+        ref={mapRef}
+        apiBaseUrl={apiBaseUrl}
+        layers={controls.layers}
+        heatmap={controls.heatmap}
+        heatmapMode={controls.heatmapMode}
+        transitVariant={controls.transitVariant}
+        infraSelection={controls.infraSelection}
+        resourceAreas={controls.resourceAreas}
+        aerialPhoto={controls.aerialPhoto}
+        aerialPlaceholder={controls.aerialPlaceholder}
+        interactive
+        onHeatmapStats={controls.onHeatmapStats}
+        onVectorsLoaded={handleVectorsLoaded}
+        onMapClick={handleMapClick}
+      />
+      <div className="city-map-window__top">
         {controls.toolbar}
-        <div className="city-map-window__map">
-          <CityMapCanvas
-            ref={mapRef}
-            apiBaseUrl={apiBaseUrl}
-            layers={controls.layers}
-            heatmap={controls.heatmap}
-            heatmapMode={controls.heatmapMode}
-            transitVariant={controls.transitVariant}
-            infraSelection={controls.infraSelection}
-            resourceAreas={controls.resourceAreas}
-            interactive
-            onHeatmapStats={controls.onHeatmapStats}
-            onVectorsLoaded={handleVectorsLoaded}
-            onMapClick={handleMapClick}
-          />
-          {controls.legend}
-        </div>
+      </div>
+      <div className="city-map-window__corner">
+        {controls.legend}
+        {controls.baseMapToggle}
+      </div>
+      <div className="city-map-window__bottom-end">
+        {controls.actions}
       </div>
     </div>
   );

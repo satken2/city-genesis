@@ -125,7 +125,8 @@
     "reload": "Odśwież",
     "aerial": {
       "photo": "Zdjęcie lotnicze",
-      "map": "Mapa"
+      "map": "Mapa",
+      "unavailable": "Nie utworzono jeszcze zdjęcia lotniczego. Możesz je utworzyć w Gabinecie burmistrza."
     }
   },
   "aerialPhoto": {

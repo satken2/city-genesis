@@ -125,7 +125,8 @@
     "reload": "重新載入",
     "aerial": {
       "photo": "空拍圖",
-      "map": "地圖"
+      "map": "地圖",
+      "unavailable": "尚未產生空拍圖。可在市長辦公室中產生。"
     }
   },
   "aerialPhoto": {

@@ -45,6 +45,7 @@ function context() {
     drawImage: function (image, x, z, width, height) { images.push({ image, x, z, width, height, south: this.point(x, z), north: this.point(x, z + height) }); },
     measureText: (text) => ({ width: text.length * 8 }),
     fill: function () { paints.push({ op: "fill", style: this.fillStyle, alpha: this.globalAlpha ?? 1 }); },
+    fillRect: function () { paints.push({ op: "fillRect", style: this.fillStyle, alpha: this.globalAlpha ?? 1 }); },
     stroke: function () { paints.push({ op: "stroke", style: this.strokeStyle, alpha: this.globalAlpha ?? 1 }); },
   }, { get: (obj, key) => obj[key] ?? (() => {}) });
 }
@@ -228,6 +229,17 @@ await renderMap({ heatmap: "noise", heatmapMode: "sources", onHeatmapStats: (val
 assert.ok(heatmapRequests.includes("/api/v1/city/environment-sources/noise"));
 assert.ok(!heatmapRequests.some((url) => url.includes("/heatmaps/")), "sources do not request a raster");
 assert.ok(paints.some((paint) => paint.op === "fill" && paint.style?.startsWith("rgb(")), "sources color road and building surfaces");
+
+// 航空写真が未作成のときは白背景へ薄い灰色の案内文をタイル状に繰り返し描き、道路・建物は描かない。
+texts.length = 0;
+paints.length = 0;
+const notice = "航空写真が作成されていません。市長室で作成できます。";
+await renderMap({ aerialPlaceholder: notice }, { allRoads: true, buildings: true });
+assert.ok(paints.some((p) => p.op === "fillRect" && p.style === "#ffffff"), "missing aerial fills a white background");
+assert.ok(!paints.some((p) => p.op === "fill" && p.style === "#aab7c1"), "missing aerial hides roads");
+const tiledNotices = texts.filter((entry) => entry.text === notice);
+assert.ok(tiledNotices.length >= 6, `expected tiled watermark notices, got ${tiledNotices.length}`);
+assert.ok(tiledNotices.every((entry) => entry.upright), "watermark tiles are drawn upright");
 assert.equal(stats.mode, "sources");
 assert.equal(stats.max, 100);
 

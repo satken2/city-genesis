@@ -125,7 +125,8 @@
     "reload": "Tải lại",
     "aerial": {
       "photo": "Ảnh hàng không",
-      "map": "Bản đồ"
+      "map": "Bản đồ",
+      "unavailable": "Chưa có ảnh hàng không nào được tạo. Bạn có thể tạo tại Văn phòng Thị trưởng."
     }
   },
   "aerialPhoto": {

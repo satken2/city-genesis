@@ -125,7 +125,8 @@
     "reload": "Opnieuw laden",
     "aerial": {
       "photo": "Luchtfoto",
-      "map": "Kaart"
+      "map": "Kaart",
+      "unavailable": "Er is nog geen luchtfoto gemaakt. Je kunt er een maken in het Kantoor van de burgemeester."
     }
   },
   "aerialPhoto": {

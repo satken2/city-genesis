@@ -125,7 +125,8 @@
     "reload": "Reîncarcă",
     "aerial": {
       "photo": "Fotografie aeriană",
-      "map": "Hartă"
+      "map": "Hartă",
+      "unavailable": "Nu a fost creată încă nicio fotografie aeriană. O poți crea în Biroul primarului."
     }
   },
   "aerialPhoto": {

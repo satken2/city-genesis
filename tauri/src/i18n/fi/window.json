@@ -125,7 +125,8 @@
     "reload": "Lataa uudelleen",
     "aerial": {
       "photo": "Ilmakuva",
-      "map": "Kartta"
+      "map": "Kartta",
+      "unavailable": "Ilmakuvaa ei ole vielä luotu. Voit luoda sen Pormestarin toimistossa."
     }
   },
   "aerialPhoto": {

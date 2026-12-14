@@ -125,7 +125,8 @@
     "reload": "Läs in igen",
     "aerial": {
       "photo": "Flygfoto",
-      "map": "Karta"
+      "map": "Karta",
+      "unavailable": "Inget flygfoto har skapats än. Du kan skapa ett på Borgmästarens kontor."
     }
   },
   "aerialPhoto": {

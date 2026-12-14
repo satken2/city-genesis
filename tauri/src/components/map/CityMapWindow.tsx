@@ -1,19 +1,17 @@
 /**
  * City map window (window_type="city_map").
  *
- * Display the shared CityMapCanvas component as a window with the CityMapControls layer toolbar above it.
- * Delegate map rendering itself to CityMapCanvas.
+ * Fill the window with the shared CityMapCanvas and float controls directly over it:
+ *   - Top-start: a small toggle button switching between search and pins beside a rounded floating search bar,
+ *     with search results, place details, directions, or the pins panel appearing in a separate vertical card below.
+ *   - Top: transparent floating layer toggle buttons and overlay controls from CityMapControls.
+ *   - Bottom-start: overlay legend and a framed square thumbnail button cycling base maps (flat -> terrain -> aerial).
+ *   - Bottom-end: fit-view and reload buttons stacked above a Google Maps-style metric scale bar and zoom percentage.
  *
  * Overlay the 3D view camera's position and direction as a marker (see "Camera marker" below).
- *
- * The left sidebar is collapsible and has two tabs. Search and directions show batch route calculation results read-only;
- * pins mark places on the map and in 3D. Map clicks go to the selected tab.
- *
- * When the open save has an aerial photo (taken from the mayor's office map), a button in the lower left switches between
- * the map and the photo. A retake reloads the photo when Unity reports it finished.
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { listen } from "@tauri-apps/api/event";
 import {
@@ -25,13 +23,13 @@ import { IPC_EVENT_AERIAL_FINISHED, IPC_EVENT_CAMERA_STATE, sendCameraQueryState
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { loadAerialManifest, type AerialManifest } from "./aerialPhoto";
 import "./CityMapWindow.css";
-import { useCityMapControls } from "./CityMapControls";
+import { MapIcon, useCityMapControls } from "./CityMapControls";
 import { useMapNavigation } from "./CityMapNavigation";
 import { useMapPins } from "./CityMapPins";
-import { FlatTabs } from "../common/FlatTabs";
+import { computeMapScale } from "./mapScale";
 import { useHintbarText } from "../../utils/hintbar";
 
-type SidebarTab = "search" | "pins";
+type LeftMode = "search" | "pins";
 
 /*
  * ---- Camera marker ----
@@ -62,35 +60,37 @@ const CAMERA_MARKER_TIP_PX = 17;
 const CAMERA_MARKER_HALF_WIDTH_PX = 8;
 const CAMERA_MARKER_RADIUS_PX = 4;
 
+const INITIAL_SCALE = computeMapScale(1);
+
 export function CityMapWindow({ apiBaseUrl, initialInfraProductId }: { apiBaseUrl: string; initialInfraProductId?: number }) {
   const { t } = useTranslation();
   useHintbarText(t("hint.cityMap"));
   const mapRef = useRef<CityMapCanvasHandle>(null);
-  const coordRef = useRef<HTMLSpanElement | null>(null);
+  const scaleLabelRef = useRef<HTMLSpanElement | null>(null);
+  const scaleBarRef = useRef<HTMLSpanElement | null>(null);
   const zoomRef = useRef<HTMLSpanElement | null>(null);
-  const navigation = useMapNavigation(apiBaseUrl, mapRef);
+  const [mode, setMode] = useState<LeftMode>("search");
+  const activateSearch = useCallback(() => setMode("search"), []);
+  const navigation = useMapNavigation(apiBaseUrl, mapRef, {
+    active: mode === "search",
+    onActivate: activateSearch,
+  });
   const pins = useMapPins();
-  const [tab, setTab] = useState<SidebarTab>("search");
-  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [camera, setCamera] = useState<CameraMarker | null>(null);
   const [aerial, setAerial] = useState<{ saveId: string; manifest: AerialManifest } | null>(null);
-  const [aerialOn, setAerialOn] = useState(false);
   const aerialRequestRef = useRef(0);
 
   /**
- * Cursor coordinates and zoom update on every mouse movement, so write directly to the DOM
- * without React state to avoid rerendering.
- */
-  const handleCursor = useCallback((pos: { x: number; z: number } | null) => {
-    if (!coordRef.current) return;
-    coordRef.current.textContent = pos
-      ? `${pos.x.toFixed(1)}, ${pos.z.toFixed(1)}`
-      : "---, ---";
-  }, []);
-
+   * Zoom and scale bar update on every wheel/pinch frame, so write directly to the DOM
+   * without React state to avoid rerendering.
+   */
   const handleZoom = useCallback((zoom: number) => {
-    if (!zoomRef.current) return;
-    zoomRef.current.textContent = `${Math.round(zoom * 100)}%`;
+    if (zoomRef.current) {
+      zoomRef.current.textContent = `${Math.round(zoom * 100)}%`;
+    }
+    const scale = computeMapScale(zoom);
+    if (scaleLabelRef.current) scaleLabelRef.current.textContent = scale.label;
+    if (scaleBarRef.current) scaleBarRef.current.style.width = `${Math.round(scale.widthPx)}px`;
   }, []);
 
   /** Receive camera position/direction from Unity and request a marker redraw. */
@@ -146,8 +146,6 @@ export function CityMapWindow({ apiBaseUrl, initialInfraProductId }: { apiBaseUr
     };
   }, [loadAerial]);
 
-  const aerialPhoto = useMemo(() => (aerialOn ? aerial : null), [aerialOn, aerial]);
-
   /** Reload camera position together with map data. */
   const handleReload = useCallback(() => {
     mapRef.current?.reload();
@@ -155,12 +153,12 @@ export function CityMapWindow({ apiBaseUrl, initialInfraProductId }: { apiBaseUr
     void loadAerial();
     void sendCameraQueryState().catch(console.error);
   }, [navigation.reload, loadAerial]);
-  const controls = useCityMapControls(apiBaseUrl, mapRef, handleReload, initialInfraProductId);
+  const controls = useCityMapControls(apiBaseUrl, mapRef, handleReload, initialInfraProductId, aerial);
 
   /**
- * Camera position marker overlay. ctx already has the world-coordinate view transform, allowing direct world-coordinate
- * drawing (divide only dimensions that must stay constant on screen by zoom).
- */
+   * Camera position marker overlay. ctx already has the world-coordinate view transform, allowing direct world-coordinate
+   * drawing (divide only dimensions that must stay constant on screen by zoom).
+   */
   const drawCameraMarker = useCallback(
     (ctx: CanvasRenderingContext2D, view: CityMapViewState) => {
       navigation.draw(ctx, view);
@@ -198,90 +196,76 @@ export function CityMapWindow({ apiBaseUrl, initialInfraProductId }: { apiBaseUr
     [camera, navigation.draw, pins.draw]
   );
 
-  const sidebarTabs: { id: SidebarTab; label: string; content: ReactNode }[] = [
-    { id: "search", label: t("mapNavigation.search"), content: navigation.sidebar },
-    { id: "pins", label: t("mapNavigation.pins.tab"), content: pins.panel },
-  ];
+  const cardContent = mode === "pins" ? pins.panel : navigation.card;
+
   return (
     <div className="city-map-window">
-      {/* タブ切替やサイドバー開閉時に入力内容と検索結果を保つため、非表示時もアンマウントしない。 */}
-      <aside id="city-map-sidebar" className="map-nav" aria-label={t("mapNavigation.title")} hidden={!sidebarOpen}>
-        <FlatTabs tabs={sidebarTabs} active={tab} onChange={setTab} idPrefix="city-map-sidebar" />
-        {sidebarTabs.map(({ id, content }) => (
-          <div key={id} className="map-nav__panel" role="tabpanel" id={`city-map-sidebar-panel-${id}`}
-            aria-labelledby={`city-map-sidebar-tab-${id}`} hidden={tab !== id}>
-            {content}
-          </div>
-        ))}
-      </aside>
-      <div className="city-map-window__main">
-      {/* Toolbar: layer toggles and action buttons. */}
-      {controls.toolbar}
+      <CityMapCanvas
+        ref={mapRef}
+        apiBaseUrl={apiBaseUrl}
+        layers={controls.layers}
+        heatmap={controls.heatmap}
+        heatmapMode={controls.heatmapMode}
+        transitVariant={controls.transitVariant}
+        infraSelection={controls.infraSelection}
+        resourceAreas={controls.resourceAreas}
+        interactive
+        onZoomChange={handleZoom}
+        onHeatmapStats={controls.onHeatmapStats}
+        overlayDraw={drawCameraMarker}
+        overlayVersion={(camera?.seq ?? 0) + navigation.overlayVersion + pins.overlayVersion}
+        onMapClick={mode === "pins" ? pins.onMapClick : navigation.onMapClick}
+        onContextMenu={mode === "pins" ? pins.onContextMenu : undefined}
+        cursor={mode === "pins" || navigation.picking ? "crosshair" : undefined}
+        focusPathIds={navigation.roadFocus?.pathIds ?? null}
+        focusColor={navigation.roadFocus?.color ?? null}
+        aerialPhoto={controls.aerialPhoto}
+        aerialPlaceholder={controls.aerialPlaceholder}
+      />
 
-      {/* Map content. */}
-      <div className="city-map-window__map">
-        <CityMapCanvas
-          ref={mapRef}
-          apiBaseUrl={apiBaseUrl}
-          layers={controls.layers}
-          heatmap={controls.heatmap}
-          heatmapMode={controls.heatmapMode}
-          transitVariant={controls.transitVariant}
-          infraSelection={controls.infraSelection}
-          resourceAreas={controls.resourceAreas}
-          interactive
-          onCursorWorldPos={handleCursor}
-          onZoomChange={handleZoom}
-          onHeatmapStats={controls.onHeatmapStats}
-          overlayDraw={drawCameraMarker}
-          overlayVersion={(camera?.seq ?? 0) + navigation.overlayVersion + pins.overlayVersion}
-          onMapClick={tab === "pins" ? pins.onMapClick : navigation.onMapClick}
-          onContextMenu={tab === "pins" ? pins.onContextMenu : undefined}
-          cursor={tab === "pins" || navigation.picking ? "crosshair" : undefined}
-          focusPathIds={navigation.roadFocus?.pathIds ?? null}
-          focusColor={navigation.roadFocus?.color ?? null}
-          aerialPhoto={aerialPhoto}
-        />
-        <button
-          type="button"
-          className="city-map-window__sidebar-toggle"
-          aria-expanded={sidebarOpen}
-          aria-controls="city-map-sidebar"
-          aria-label={t(sidebarOpen ? "mapNavigation.closeSidebar" : "mapNavigation.openSidebar")}
-          title={t(sidebarOpen ? "mapNavigation.closeSidebar" : "mapNavigation.openSidebar")}
-          onClick={() => setSidebarOpen((open) => !open)}
-        >
-          <svg
-            className="rtl-mirror"
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d={sidebarOpen ? "M15 6L9 12L15 18" : "M9 6L15 12L9 18"} />
-          </svg>
-        </button>
-        <div className="city-map-window__corner">
-          {controls.legend}
-          {aerial && (
-            <button type="button" className="city-map-window__aerial-toggle" onClick={() => setAerialOn((on) => !on)}>
-              {t(aerialOn ? "cityMap.aerial.map" : "cityMap.aerial.photo")}
+      <div className="city-map-window__top">
+        <aside className="map-nav" aria-label={t("mapNavigation.title")}>
+          <div className="map-nav__bar">
+            <button
+              type="button"
+              className="map-nav__mode-toggle"
+              aria-pressed={mode === "pins"}
+              aria-label={t("mapNavigation.pins.tab")}
+              title={t("mapNavigation.pins.tab")}
+              onClick={() => setMode((current) => (current === "pins" ? "search" : "pins"))}
+            >
+              <MapIcon name="pin" size={18} />
             </button>
-          )}
-        </div>
-        {/* Status overlay (cursor world coordinates and zoom). */}
+            {navigation.topBar}
+          </div>
+          {cardContent && <div className="map-nav__card">{cardContent}</div>}
+        </aside>
+        {controls.toolbar}
+      </div>
+
+      <div className="city-map-window__corner">
+        {controls.legend}
+        {controls.baseMapToggle}
+      </div>
+
+      <div className="city-map-window__bottom-end">
+        {controls.actions}
         <div className="city-map-window__status">
-          <span ref={coordRef}>---, ---</span>
+          <span className="city-map-window__scale">
+            <span ref={scaleLabelRef} className="city-map-window__scale-label">
+              {INITIAL_SCALE.label}
+            </span>
+            <span
+              ref={scaleBarRef}
+              className="city-map-window__scale-bar"
+              style={{ width: `${Math.round(INITIAL_SCALE.widthPx)}px` }}
+              aria-hidden="true"
+            />
+          </span>
           <span ref={zoomRef} className="city-map-window__status-zoom">
             100%
           </span>
         </div>
-      </div>
       </div>
     </div>
   );
