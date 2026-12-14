@@ -30,7 +30,7 @@ Building regulations restrict building types, height, volume ratio, and building
 
 Slopes, road access, and surrounding land uses affect how suitable a location is. Slopes increase construction burdens, while distance from roads increases travel and freight burdens.
 
-The location multiplier (`agent_multiplier`) expresses how suitable a parcel is for an industry or household. Shops depend on traffic along the fronting road and clusters of similar businesses, factories on clusters of the same and related industries, extractive facilities on natural resources, and households on the living environment. How much a shop gains from that traffic depends on the building it occupies: shops in a building that faces the street draw pedestrians more easily, and shops in a building with a parking lot draw cars. A location's suitability depends on its use.
+The location multiplier (`agent_multiplier`) expresses how favorable factors such as natural resources and the living environment are for each use. For retail stores, the multiplier is 1. Households choose stores based on the price of their purchases and the cost of travel. When they have two errands on the same day, they also compare combinations of stores they can visit in one trip. A shop that opens near another store may gain orders from households that can combine their errands more easily. Factories and offices also consider access for workers and the cost of transporting materials.
 
 ## 4.4. Earthworks
 
