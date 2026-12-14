@@ -93,6 +93,8 @@ public static class LodCamera
     private static int revision;
     public static int Version => unchecked(GraphicsConfig.DistanceVersion + revision);
     public static bool Fast { get; private set; }
+    // 高速と判定したフレームの移動量だけを、画面の縦幅を単位に積算する。
+    public static float FastMotionScreens { get; private set; }
     public static bool Settled { get; private set; } = true;
     public static bool Orthographic { get; private set; }
     public static float Projection { get; private set; } = Mathf.Tan(30f * Mathf.Deg2Rad);
@@ -103,6 +105,7 @@ public static class LodCamera
         Projection = Mathf.Tan(30f * Mathf.Deg2Rad);
         Orthographic = false;
         Fast = false;
+        FastMotionScreens = 0f;
         Settled = true;
         lastMotion = lastFast = double.NegativeInfinity;
         revision++;
@@ -130,9 +133,14 @@ public static class LodCamera
             float chord = (rotation * Vector3.forward - orientation * Vector3.forward).magnitude;
             float turn = 2f * Mathf.Asin(Mathf.Min(1f, chord * .5f)) * Mathf.Rad2Deg / Mathf.Max(1f, camera.fieldOfView);
             float zoom = Orthographic != camera.orthographic ? 1f : Mathf.Abs(projection - Projection) / projection;
-            float speed = Mathf.Max(pan, Mathf.Max(turn, zoom)) / Mathf.Max(.001f, deltaTime);
+            float motion = Mathf.Max(pan, Mathf.Max(turn, zoom));
+            float speed = motion / Mathf.Max(.001f, deltaTime);
             if (speed > .001f) lastMotion = now;
-            if (speed >= FastScreensPerSecond) lastFast = now;
+            if (speed >= FastScreensPerSecond)
+            {
+                FastMotionScreens += motion;
+                lastFast = now;
+            }
         }
         if (changed)
         {
@@ -146,6 +154,7 @@ public static class LodCamera
         }
 
         bool fast = now - lastFast < FastHoldSeconds;
+        if (!fast) FastMotionScreens = 0f;
         bool settled = now - lastMotion >= SettleSeconds;
         if (first || Fast != fast || Settled != settled) revision++;
         Fast = fast;

@@ -512,15 +512,19 @@ public static partial class PropsQA
     static double cpuTotal;
     static bool fastForest;
     static int settledForestBatches;
-    static void SimulateFastPan()
+    static void SimulateFastPan(float distance, int frames)
     {
-        // 同じ位置と向きで描画し、直前のフレームからの移動量だけを変える。
-        var sample = asm.GetType("LodCamera").GetMethod("Sample");
+        // 描画時の視点を揃え、カメラの移動履歴だけを変える。
+        var lodCamera = asm.GetType("LodCamera");
+        var sample = lodCamera.GetMethod("Sample");
         var position = camera.transform.position;
-        camera.transform.position = position - Vector3.right * 25;
-        sample.Invoke(null,new object[]{camera,0d,.1f,false});
-        camera.transform.position = position;
-        sample.Invoke(null,new object[]{camera,.1d,.1f,false});
+        lodCamera.GetMethod("Reset").Invoke(null,null);
+        for (int i = 0; i <= frames; i++)
+        {
+            camera.transform.position = position - Vector3.right * (distance * (frames - i) / frames);
+            sample.Invoke(null,new object[]{camera,i / 60d,1f / 60f,false});
+        }
+        Check((bool)lodCamera.GetProperty("Fast").GetValue(null), "Pan did not reach fast camera speed");
     }
     static void RenderTick()
     {
@@ -532,7 +536,7 @@ public static partial class PropsQA
                 {
                     camera.transform.position=new Vector3(250,24,160);
                     camera.transform.LookAt(new Vector3(250,0,250));
-                    if (renderStage == 1) SimulateFastPan();
+                    if (renderStage == 1) SimulateFastPan(25f, 6);
                     Build(renderStage==1);
                 }
                 else if (renderStage == 2)
@@ -569,15 +573,25 @@ public static partial class PropsQA
                     camera.transform.position=new Vector3(267,17,268);camera.transform.LookAt(new Vector3(250,3,250));
                     Build(false);
                 }
-                else if (fastForest) SimulateFastPan();
+                else if (fastForest) SimulateFastPan(25f, 30);
                 else SetupGpuRender();
                 if (renderStage == 10) SetupForestBoundaryRender();
                 camera.targetTexture=new RenderTexture(1200,850,24);
                 cpuTotal=0;
             }
+            bool nearForest = renderStage == 6 && !fastForest;
+            if (nearForest && renderFrame == 1) SimulateFastPan(.5f, 1);
             renderTimer.Restart();
             managerType.GetMethod("LateUpdate",flags).Invoke(manager,null);camera.Render();
             renderTimer.Stop();
+            if (nearForest && renderFrame == 0)
+                settledForestBatches = (int)managerType.GetProperty("SubmittedForestBatches").GetValue(manager);
+            if (nearForest && renderFrame == 1)
+            {
+                int batches = (int)managerType.GetProperty("SubmittedForestBatches").GetValue(manager);
+                Check(batches == settledForestBatches, $"Brief pan changed GPU forest draws: {settledForestBatches} -> {batches}");
+                asm.GetType("LodCamera").GetMethod("Reset").Invoke(null,null);
+            }
             if(renderFrame>=10)cpuTotal+=renderTimer.Elapsed.TotalMilliseconds;
             renderFrame++;
             if(renderFrame<30)return;
@@ -602,7 +616,6 @@ public static partial class PropsQA
                 int batches = (int)managerType.GetProperty("SubmittedForestBatches").GetValue(manager);
                 if (!fastForest)
                 {
-                    settledForestBatches = batches;
                     fastForest = true;
                     return;
                 }

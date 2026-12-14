@@ -6,7 +6,10 @@ using UnityEngine.Rendering;
 /// <summary>Generate area-placed props on the GPU. Retain only areas and patches on the CPU.</summary>
 public sealed class ForestRenderer : IDisposable
 {
-    public static float DetailDistance => GraphicsConfig.DetailModels && !LodCamera.Fast ? 200f * GraphicsConfig.FarDistanceScale : 0f; // Distance where trees switch from normal to far models.
+    // 森林は描画中の木も一斉に切り替わるため、短い視点調整で瞬間的に速度が上がっても近景を保つ。
+    private const float FarOnlyMotionScreens = .5f;
+    public static float DetailDistance => GraphicsConfig.DetailModels && LodCamera.FastMotionScreens < FarOnlyMotionScreens
+        ? 200f * GraphicsConfig.FarDistanceScale : 0f;
     public const float TransitionWidth = 30f;
     public const int CandidateBudget = 2000000;
     readonly ComputeShader compute;
