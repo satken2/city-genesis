@@ -125,10 +125,6 @@
       "accident": {
         "title": "Kemalangan jalan raya!",
         "description": "Kemalangan jalan raya telah berlaku di jalan ini."
-      },
-      "noStationHouse": {
-        "title": "Tiada bangunan stesen",
-        "description": "Platform ini tidak tergolong dalam mana-mana stesen. Lukis garis bangunan stesen yang merentasi platform ini dari tab “Bangunan stesen” dalam panel “Pembinaan landasan”."
       }
     },
     "tabConstructionInfo": "Kerja pembinaan",

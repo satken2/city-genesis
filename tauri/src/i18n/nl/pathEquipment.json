@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Wegmeubilair",
+    "platformTitle": "Perronuitrusting",
     "streetlight_type": "Straatverlichting",
     "fence_type": "Hekken",
     "street_tree_type": "Straatbomen",
@@ -9,10 +10,14 @@
     "standard": "Standaard",
     "overhead": "Bovengronds",
     "underground": "Ondergronds",
+    "simple": "Eenvoudig",
+    "full": "Volledig",
     "apply": "Toepassen",
     "bench_type": "Bankjes",
     "bin_type": "Afvalbakken",
     "planter_type": "Plantenbakken",
-    "advert_type": "Reclame"
+    "advert_type": "Reclame",
+    "shelter_type": "Overkapping",
+    "platform_door_type": "Perrondeuren"
   }
 }

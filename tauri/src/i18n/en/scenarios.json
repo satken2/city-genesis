@@ -138,6 +138,7 @@
     "chairTooltip": "Take office & start (hold)",
     "leaveChairTooltip": "Leave room (hold)",
     "mayorTitle": "Mayor",
-    "scenarioBriefingTitle": "Scenario Description"
+    "scenarioBriefingTitle": "Scenario Description",
+    "cityMap": "City Map"
   }
 }

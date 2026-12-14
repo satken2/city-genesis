@@ -138,6 +138,7 @@
     "chairTooltip": "Tiltræd og start (hold nede)",
     "leaveChairTooltip": "Forlad lokalet (hold nede)",
     "mayorTitle": "Borgmester",
-    "scenarioBriefingTitle": "Scenariebeskrivelse"
+    "scenarioBriefingTitle": "Scenariebeskrivelse",
+    "cityMap": "Bykort"
   }
 }

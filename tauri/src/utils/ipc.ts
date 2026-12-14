@@ -112,6 +112,21 @@ export async function closeAssetManagerPreview(): Promise<void> {
     windowType: "asset_manager", entity: null, action: "asset_manager:preview_close", params: {},
   });
 }
+/** Shots finished out of all shots while Unity captures the aerial photo. */
+export type AerialProgress = { done: number; total: number };
+/** Reply to `requestAerialCapture`, always sent: save_id is the save whose aerial folder was written. */
+export type AerialFinished = { result: "done" | "cancelled" | "failed"; save_id: string };
+export const IPC_EVENT_AERIAL_PROGRESS = "aerial:progress";
+export const IPC_EVENT_AERIAL_FINISHED = "aerial:finished";
+/**
+ * Ask Unity to render the whole city top-down into the aerial tile pyramid of saveId (read with `read_aerial_manifest` and
+ * `read_aerial_tile`). Unity covers the screen meanwhile and reports `aerial:progress`; closing the aerial_capture window cancels.
+ */
+export async function requestAerialCapture(saveId: string): Promise<void> {
+  await invoke("send_window_action", {
+    windowType: "aerial_capture", entity: null, action: "aerial:capture", params: { save_id: saveId },
+  });
+}
 /** The 3D drive button was pressed. The cockpit holds current-language wording and responds with `openDriveMode` to start. */
 export const IPC_EVENT_DRIVE_REQUEST = "drive:request";
 /** Unity displays the boarding selection screen. Supply all wording together in the UI's current language. */
@@ -1003,19 +1018,11 @@ export async function sendEditPathFinish(pathIds: number[]): Promise<void> {
   });
 }
 
-/** Apply station building passage mode (elevated/ground/underground) to the placement preview. Initial value comes from STATE_EDIT_PATH passage_mode. */
-export async function sendSetPassageMode(passageMode: string): Promise<void> {
+/** Apply the exits at both ends of a station building (STATION_EXIT_*) to the placement preview. Initial values come from STATE_EDIT_PATH start_exit / end_exit. */
+export async function sendSetStationExits(startExit: string, endExit: string): Promise<void> {
   await invoke("send_window_action", {
     windowType: "path_build", entity: null,
-    action: "edit_path:change_passage_mode", params: { passage_mode: passageMode },
-  });
-}
-
-/** Apply station building ends (both/start/end) to the placement preview. Initial value comes from STATE_EDIT_PATH house_ends. */
-export async function sendSetHouseEnds(houseEnds: string): Promise<void> {
-  await invoke("send_window_action", {
-    windowType: "path_build", entity: null,
-    action: "edit_path:change_house_ends", params: { house_ends: houseEnds },
+    action: "edit_path:change_station_exits", params: { start_exit: startExit, end_exit: endExit },
   });
 }
 

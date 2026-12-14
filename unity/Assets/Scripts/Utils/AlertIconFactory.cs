@@ -55,8 +55,6 @@ public class AlertIconFactory : MonoBehaviour
     [SerializeField] private Sprite pathConstructionShortageIcon;
     [Tooltip("ALERT_PATH_ACCIDENT ビット用アイコン。道路上で事故が発生している場合に表示。")]
     [SerializeField] private Sprite pathAccidentIcon;
-    [Tooltip("ALERT_PATH_NO_STATION_HOUSE ビット用アイコン。どの駅舎パスにも属していない駅ホームに表示。")]
-    [SerializeField] private Sprite pathNoStationHouseIcon;
 
     [Header("Spatial Warning Icons (L1)")]
     [SerializeField] private Sprite resourceWarningIcon;
@@ -105,7 +103,6 @@ public class AlertIconFactory : MonoBehaviour
             _alertIcons[("agent", Constants.ALERT_AGENT_ROAD_FAR)]              = agentRoadFarIcon;
             _alertIcons[("path",  Constants.ALERT_PATH_CONSTRUCTION_SHORTAGE)] = pathConstructionShortageIcon;
             _alertIcons[("path",  Constants.ALERT_PATH_ACCIDENT)]              = pathAccidentIcon;
-            _alertIcons[("path",  Constants.ALERT_PATH_NO_STATION_HOUSE)]      = pathNoStationHouseIcon;
         }
         catch (Exception e)
         {

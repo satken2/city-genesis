@@ -11,13 +11,14 @@
     "noStops": "Nu există puncte de oprire la această stație",
     "lineRunning": "În circulație",
     "lineSuspended": "Circulație suspendată",
-    "houseEnds": "Amplasarea clădirii stației",
-    "houseEnds_both": "La ambele capete",
-    "houseEnds_start": "La început",
-    "houseEnds_end": "La capăt",
+    "startExit": "Ieșirea de la început",
+    "endExit": "Ieșirea de la capăt",
+    "exit_none": "Fără",
+    "exit_stairs": "Scări",
+    "exit_house": "Clădirea stației",
     "passageMode": "Amplasarea pasajului",
-    "passageMode_elevated": "Suspendat",
+    "passageMode_elevated": "Deasupra căii ferate",
     "passageMode_ground": "La sol",
-    "passageMode_underground": "Subteran"
+    "passageMode_under": "Sub calea ferată"
   }
 }

@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Vybavení silnice",
+    "platformTitle": "Vybavení nástupiště",
     "streetlight_type": "Pouliční osvětlení",
     "fence_type": "Ploty",
     "street_tree_type": "Stromořadí",
@@ -9,10 +10,14 @@
     "standard": "Standardní",
     "overhead": "Nadzemní vedení",
     "underground": "Podzemní vedení",
+    "simple": "Jednoduchý",
+    "full": "Plnohodnotný",
     "apply": "Použít",
     "bench_type": "Lavičky",
     "bin_type": "Odpadkové koše",
     "planter_type": "Záhony",
-    "advert_type": "Reklama"
+    "advert_type": "Reklama",
+    "shelter_type": "Přístřešek",
+    "platform_door_type": "Nástupištní dveře"
   }
 }

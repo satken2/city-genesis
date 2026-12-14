@@ -620,6 +620,10 @@ export type PathMasterEntry = {
   default_advert_type: number;
   utility_mode_allowed: boolean;
   default_utility_mode: number;
+  shelter_type_allowed: boolean;
+  default_shelter_type: number;
+  platform_door_type_allowed: boolean;
+  default_platform_door_type: number;
 
   display_name: string;
   description: string;
@@ -723,8 +727,6 @@ export type PathMasterEntry = {
   house_depth?: number | null;
   house_placement?: "outside" | "inside";
   house_offset?: number | null;
-  /** Passage mode for new station buildings. Defaults to elevated. Does not apply to saved paths. */
-  default_passage_mode?: "ground" | "elevated" | "underground";
 };
 
 /**
@@ -890,7 +892,10 @@ export type NearbyZoneEntry = {
  */
 export type PathData = {
   travel_direction: number;
-  house_ends: string;
+  /** Exits at each end of a station building path (STATION_EXIT_*). Only a house occupies land. */
+  start_exit: string;
+  end_exit: string;
+  /** Station building passage mode (PASSAGE_*). */
   passage_mode: string;
   streetlight_type: number;
   fence_type: number;
@@ -899,6 +904,8 @@ export type PathData = {
   bin_type: number;
   planter_type: number;
   advert_type: number;
+  shelter_type: number;
+  platform_door_type: number;
   utility_mode: number;
   /** Appearance number (PATH_APPEARANCE_STANDARD = standard). Which numbers exist is known only to Unity's models. */
   appearance: number;

@@ -3,6 +3,8 @@
     "diagnosis": "Diagnoza",
     "city_notifications": "Planowanie polityki",
     "city_map": "Mapa miasta",
+    "mayor_office_map": "Mapa miasta",
+    "aerial_capture": "Tworzenie zdjęcia lotniczego",
     "zone_edit": "Edycja dzielnic",
     "city_development": "Automatyczna rozbudowa miasta",
     "agent_detail": "Szczegóły obiektu",
@@ -120,7 +122,20 @@
       "west": "W"
     },
     "fitView": "Pokaż całość",
-    "reload": "Odśwież"
+    "reload": "Odśwież",
+    "aerial": {
+      "photo": "Zdjęcie lotnicze",
+      "map": "Mapa"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "Pokaż mapę",
+    "update": "Zaktualizuj zdjęcie lotnicze",
+    "confirm": "Zostanie wygenerowany obraz całego miasta w wysokiej rozdzielczości. Potrwa to kilka minut.",
+    "continue": "Kontynuuj",
+    "progress": "Tworzenie… {{percent}}%",
+    "cancel": "Przerwij",
+    "failed": "Nie udało się utworzyć zdjęcia lotniczego."
   },
   "taskbar": {
     "menuMap": "Mapa",
@@ -260,7 +275,6 @@
     "alertAgentRoadFar": "Budynki daleko od drogi",
     "alertPathConstructionShortage": "Drogi, których budowa stoi z braku środków",
     "alertPathAccident": "Drogi, na których doszło do wypadku",
-    "alertPathNoStationHouse": "Perony nienależące do budynku stacji",
     "alertDisplayRuin": "Zawalone lub spalone budynki i drogi",
     "alertResourceWarning": "Zasoby naturalne bliskie wyczerpania lub wyczerpane",
     "alertFacilityWarning": "Obiekty publiczne, które nie mogą działać",

@@ -7,13 +7,13 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_BRUSHED_BRONZE
-    second: {fileID: 2100000, guid: f8f228ac12c427abe109569fa4895b8a, type: 2}
+      name: MAT_CHAMPAGNE_DRAPE
+    second: {fileID: 2100000, guid: c9ae6a6bc2567f8ed4a1ac7fd6df13d0, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_CHAMPAGNE_DRAPE
-    second: {fileID: 2100000, guid: c9ae6a6bc2567f8ed4a1ac7fd6df13d0, type: 2}
+      name: MAT_HOME_PAINT
+    second: {fileID: 2100000, guid: d0b780ee078f2684408f5fad445423e5, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

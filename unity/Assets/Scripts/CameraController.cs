@@ -436,7 +436,7 @@ public partial class CameraController : MonoBehaviour
     private void LateUpdate()
     {
         UpdateMenuBlur();
-        if (DriveMode.IsOpen || InteriorMode.IsActive) return;
+        if (DriveMode.IsOpen || InteriorMode.IsActive || AerialPhotoCapture.IsCapturing) return;
         // Do not save views from the observation-only window; the saved view belongs to the working window.
         if (!syncEnabled || ViewerSession.Enabled) return;
         if (GameStateManager.Instance != null && !GameStateManager.Instance.IsGameStarted()) return;
@@ -537,7 +537,7 @@ public partial class CameraController : MonoBehaviour
             return;
         }
         if (GameStateManager.Instance != null && !GameStateManager.Instance.IsWorldVisible) return;
-        if (DriveMode.BlocksCamera || CitizenFollow.BlocksCamera || InteriorMode.BlocksCamera) return;
+        if (DriveMode.BlocksCamera || CitizenFollow.BlocksCamera || InteriorMode.BlocksCamera || AerialPhotoCapture.IsCapturing) return;
         // In scenes with GameStateManager (the main game), reject all camera controls before game start
         // or while loading locks the camera.
         // Scenes without GameStateManager, such as standalone mesh tests,

@@ -656,6 +656,8 @@ export function closeWindowByLabel(label: string): void {
     sendQuietly(windowType, "world:clear_highlights", { source: "path_rebuild" });
   } else if (windowType === "asset_manager") {
     sendQuietly(windowType, "asset_manager:preview_close", {});
+  } else if (windowType === "aerial_capture") {
+    sendQuietly(windowType, "aerial:cancel", {});
   } else if (windowType === "mayor_office_letter") {
     sendQuietly(windowType, "interior:exit", { kind: "mayor_office" });
     emit("mayor-office:closing", {});

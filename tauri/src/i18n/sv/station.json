@@ -11,13 +11,14 @@
     "noStops": "Inga hållplatser vid stationen",
     "lineRunning": "I trafik",
     "lineSuspended": "Inställd",
-    "houseEnds": "Stationshusens placering",
-    "houseEnds_both": "Båda ändar",
-    "houseEnds_start": "Start",
-    "houseEnds_end": "Slut",
+    "startExit": "Utgång vid startsidan",
+    "endExit": "Utgång vid slutsidan",
+    "exit_none": "Ingen",
+    "exit_stairs": "Trappa",
+    "exit_house": "Stationsbyggnad",
     "passageMode": "Gångarnas placering",
-    "passageMode_elevated": "Upphöjd",
+    "passageMode_elevated": "Över spåren",
     "passageMode_ground": "Marknivå",
-    "passageMode_underground": "Under jord"
+    "passageMode_under": "Under spåren"
   }
 }

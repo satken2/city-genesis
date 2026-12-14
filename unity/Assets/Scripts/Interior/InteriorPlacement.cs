@@ -127,8 +127,14 @@ public static class InteriorPlacement
         if (request.Household != null)
         {
             Vector2[] footprint = BuildingMeshUtils.GetFootprint(data);
-            Vector2 front = (footprint[0] + footprint[1]) * 0.5f;
-            // 指定階の正面中央を窓の基準点にし、部屋の奥行きは共通の窓合わせで吸収する。
+            int householdId = request.Household.agent_id;
+            float half = HouseholdRoomLayout.Size(householdId, data, master).x * 0.5f;
+            Vector2 along = (footprint[1] - footprint[0]).normalized;
+            // 部屋の +X は footprint[0] を向く。指定階の正面の角に部屋の側壁を合わせて角部屋にし、
+            // 部屋の幅の中央を窓の基準点にする。部屋の奥行きは共通の窓合わせで吸収する。
+            Vector2 front = HouseholdRoomLayout.Side(householdId) > 0
+                ? footprint[0] + along * half
+                : footprint[1] - along * half;
             roomPos = new Vector3(cp[0] + front.x, roomY + HouseholdRoomLayout.WindowHeight, cp[1] + front.y);
         }
         onResolved?.Invoke(new InteriorPlacementResult

@@ -138,6 +138,7 @@
     "chairTooltip": "เข้ารับตำแหน่งและเริ่มเกม (กดค้าง)",
     "leaveChairTooltip": "ออกจากห้อง (กดค้าง)",
     "mayorTitle": "นายกเทศมนตรี",
-    "scenarioBriefingTitle": "คำอธิบายสถานการณ์"
+    "scenarioBriefingTitle": "คำอธิบายสถานการณ์",
+    "cityMap": "แผนที่เมือง"
   }
 }

@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: MAT_ANODIZED_BLACK
+    second: {fileID: 2100000, guid: 7787cb5e650483cceff0b33b99168c77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: MAT_BRUSHED_BRONZE
     second: {fileID: 2100000, guid: f8f228ac12c427abe109569fa4895b8a, type: 2}
   - first:
@@ -22,13 +27,33 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: MAT_DISPLAY_GLASS
+    second: {fileID: 2100000, guid: cbc3f6a98ebf6641cc52d04184ed3649, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: MAT_GEO_WOOL
     second: {fileID: 2100000, guid: 10b438e23a030c41e494c9ae0aae554e, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: MAT_HOME_PAINT
+    second: {fileID: 2100000, guid: d0b780ee078f2684408f5fad445423e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_PAPER_IVORY
+    second: {fileID: 2100000, guid: 0b67bd8c876f1da0d317d37c414de32b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: MAT_PLASTER_CREAM
     second: {fileID: 2100000, guid: 2d2f6f47c359d36bed3fbc80f10f2c85, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_SATIN_SILVER
+    second: {fileID: 2100000, guid: 72b22a56ec0d64e484c41366601e1adc, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

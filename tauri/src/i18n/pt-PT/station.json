@@ -11,13 +11,14 @@
     "noStops": "Nenhuma paragem nesta estação",
     "lineRunning": "Em serviço",
     "lineSuspended": "Serviço suspenso",
-    "houseEnds": "Posição dos edifícios",
-    "houseEnds_both": "Ambas as pontas",
-    "houseEnds_start": "Início",
-    "houseEnds_end": "Fim",
+    "startExit": "Saída do lado inicial",
+    "endExit": "Saída do lado final",
+    "exit_none": "Nenhuma",
+    "exit_stairs": "Escadas",
+    "exit_house": "Edifício da estação",
     "passageMode": "Posição da passagem",
-    "passageMode_elevated": "Superior",
+    "passageMode_elevated": "Sobre as vias férreas",
     "passageMode_ground": "Ao nível do solo",
-    "passageMode_underground": "Subterrânea"
+    "passageMode_under": "Sob as vias férreas"
   }
 }

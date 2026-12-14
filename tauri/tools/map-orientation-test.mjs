@@ -124,6 +124,7 @@ for (const [id, expected] of [[-1, false], [0, false], [null, false], [undefined
 }
 imports["./transitLineDraw"] = { drawTransitLines() {} };
 imports["./infraOverlay"] = { buildCoverageRender() {}, buildNetworkRender() {}, drawCoverageFill() {}, drawCoverageOutlines() {}, drawNetwork() {} };
+imports["./aerialPhoto"] = { AerialTiles: class { draw() {} dispose() {} } };
 imports["../intersection/interchangeName"] = load("../src/components/intersection/interchangeName.ts");
 imports["../constants"] = { MASHUP_CELL_SIZE: 8 };
 imports["../../utils/subBuilding"] = load("../src/utils/subBuilding.ts");

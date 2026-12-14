@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Εξοπλισμός δρόμου",
+    "platformTitle": "Εξοπλισμός αποβάθρας",
     "streetlight_type": "Φωτιστικά δρόμου",
     "fence_type": "Φράχτες",
     "street_tree_type": "Δέντρα δρόμου",
@@ -9,10 +10,14 @@
     "standard": "Τυπικό",
     "overhead": "Εναέρια",
     "underground": "Υπόγεια",
+    "simple": "Απλό",
+    "full": "Πλήρες",
     "apply": "Εφαρμογή",
     "bench_type": "Παγκάκια",
     "bin_type": "Κάδοι",
     "planter_type": "Ζαρντινιέρες",
-    "advert_type": "Διαφημίσεις"
+    "advert_type": "Διαφημίσεις",
+    "shelter_type": "Στέγαστρο",
+    "platform_door_type": "Θύρες αποβάθρας"
   }
 }

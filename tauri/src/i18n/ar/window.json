@@ -3,6 +3,8 @@
     "diagnosis": "التشخيص",
     "city_notifications": "صياغة السياسات",
     "city_map": "خريطة المدينة",
+    "mayor_office_map": "خريطة المدينة",
+    "aerial_capture": "إنشاء الصورة الجوية",
     "zone_edit": "تحرير الأحياء",
     "city_development": "التطوير التلقائي للمدينة",
     "agent_detail": "تفاصيل المنشأة",
@@ -120,7 +122,20 @@
       "west": "غرب"
     },
     "fitView": "عرض الكل",
-    "reload": "إعادة التحميل"
+    "reload": "إعادة التحميل",
+    "aerial": {
+      "photo": "صورة جوية",
+      "map": "خريطة"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "عرض الخريطة",
+    "update": "تحديث الصورة الجوية",
+    "confirm": "سيتم إنشاء صورة عالية الدقة للمدينة بأكملها. تستغرق هذه العملية بضع دقائق.",
+    "continue": "متابعة",
+    "progress": "جارٍ الإنشاء… {{percent}}%",
+    "cancel": "إيقاف",
+    "failed": "تعذّر إنشاء الصورة الجوية."
   },
   "taskbar": {
     "menuMap": "الخريطة",
@@ -260,7 +275,6 @@
     "alertAgentRoadFar": "مبانٍ بعيدة عن الطريق",
     "alertPathConstructionShortage": "طرق متعثر بناؤها لنقص التمويل",
     "alertPathAccident": "طرق وقع فيها حادث مرور",
-    "alertPathNoStationHouse": "أرصفة لا تتبع أي مبنى محطة",
     "alertDisplayRuin": "مبانٍ وطرق منهارة أو محترقة",
     "alertResourceWarning": "موارد طبيعية أوشكت على النضوب أو نضبت",
     "alertFacilityWarning": "منشآت عامة عاجزة عن العمل",

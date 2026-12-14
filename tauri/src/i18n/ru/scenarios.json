@@ -138,6 +138,7 @@
     "chairTooltip": "Вступить в должность и начать (удерживайте)",
     "leaveChairTooltip": "Выйти из комнаты (удерживайте)",
     "mayorTitle": "Мэр",
-    "scenarioBriefingTitle": "Описание сценария"
+    "scenarioBriefingTitle": "Описание сценария",
+    "cityMap": "Карта города"
   }
 }

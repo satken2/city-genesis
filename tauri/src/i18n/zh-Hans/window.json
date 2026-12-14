@@ -3,6 +3,8 @@
     "diagnosis": "诊断",
     "city_notifications": "政策规划",
     "city_map": "城市地图",
+    "mayor_office_map": "城市地图",
+    "aerial_capture": "生成航拍图",
     "zone_edit": "编辑地区",
     "city_development": "城市自动开发",
     "agent_detail": "设施详情",
@@ -120,7 +122,20 @@
       "west": "西"
     },
     "fitView": "全图显示",
-    "reload": "重新载入"
+    "reload": "重新载入",
+    "aerial": {
+      "photo": "航拍图",
+      "map": "地图"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "查看地图",
+    "update": "更新航拍图",
+    "confirm": "将渲染整座城市的高分辨率图像。此过程需要几分钟。",
+    "continue": "继续",
+    "progress": "生成中… {{percent}}%",
+    "cancel": "中止",
+    "failed": "无法生成航拍图。"
   },
   "taskbar": {
     "menuMap": "地图",
@@ -260,7 +275,6 @@
     "alertAgentRoadFar": "距离道路过远的建筑",
     "alertPathConstructionShortage": "因资金不足而停工的道路",
     "alertPathAccident": "发生交通事故的道路",
-    "alertPathNoStationHouse": "未归属站房的站台",
     "alertDisplayRuin": "倒塌·烧毁的建筑与道路",
     "alertResourceWarning": "即将耗尽或已耗尽的天然资源",
     "alertFacilityWarning": "无法运营的公共设施",

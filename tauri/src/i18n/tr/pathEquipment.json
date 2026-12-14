@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Yol donanımı",
+    "platformTitle": "Peron donanımı",
     "streetlight_type": "Sokak lambaları",
     "fence_type": "Çitler",
     "street_tree_type": "Sokak ağaçları",
@@ -9,10 +10,14 @@
     "standard": "Standart",
     "overhead": "Havai hat",
     "underground": "Yeraltı",
+    "simple": "Basit",
+    "full": "Tam",
     "apply": "Uygula",
     "bench_type": "Banklar",
     "bin_type": "Çöp kutuları",
     "planter_type": "Çiçeklikler",
-    "advert_type": "Reklam"
+    "advert_type": "Reklam",
+    "shelter_type": "Sundurma",
+    "platform_door_type": "Peron kapıları"
   }
 }

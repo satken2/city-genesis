@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Tievarusteet",
+    "platformTitle": "Laiturivarusteet",
     "streetlight_type": "Katuvalot",
     "fence_type": "Aidat",
     "street_tree_type": "Katupuut",
@@ -9,10 +10,14 @@
     "standard": "Vakio",
     "overhead": "Ilmajohdot",
     "underground": "Maakaapelit",
+    "simple": "Yksinkertainen",
+    "full": "Kattava",
     "apply": "Käytä",
     "bench_type": "Penkit",
     "bin_type": "Roska-astiat",
     "planter_type": "Istutukset",
-    "advert_type": "Mainokset"
+    "advert_type": "Mainokset",
+    "shelter_type": "Katos",
+    "platform_door_type": "Laituriovet"
   }
 }

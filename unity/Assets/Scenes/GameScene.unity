@@ -571,7 +571,6 @@ MonoBehaviour:
   agentRoadFarIcon: {fileID: 21300000, guid: 3e6dcf5e907b4558b9cb4746600f1b9f, type: 3}
   pathConstructionShortageIcon: {fileID: 21300000, guid: 0bfb3f30954e0b5469b353c8be2fdb5f, type: 3}
   pathAccidentIcon: {fileID: 21300000, guid: 333de04c1087e854f8f47bda967c1e20, type: 3}
-  pathNoStationHouseIcon: {fileID: 21300000, guid: 271fe7fb6134472cb9d148ebaf534d9d, type: 3}
   resourceWarningIcon: {fileID: 21300000, guid: 433d8db156765bb4881ca5edfff7dbf7, type: 3}
   facilityWarningIcon: {fileID: 21300000, guid: ede2fcc8be644383acc01a6bdaa13982, type: 3}
   sanitationWarningIcon: {fileID: 21300000, guid: 9ac55f1b9f7e47708ed3da2f3ad882d0, type: 3}

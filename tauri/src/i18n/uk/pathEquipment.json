@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Облаштування дороги",
+    "platformTitle": "Облаштування платформи",
     "streetlight_type": "Ліхтарі",
     "fence_type": "Огорожі",
     "street_tree_type": "Дерева вздовж вулиці",
@@ -9,10 +10,14 @@
     "standard": "Стандартно",
     "overhead": "Повітряне",
     "underground": "Підземне",
+    "simple": "Простий",
+    "full": "Капітальний",
     "apply": "Застосувати",
     "bench_type": "Лавки",
     "bin_type": "Смітники",
     "planter_type": "Квітники",
-    "advert_type": "Реклама"
+    "advert_type": "Реклама",
+    "shelter_type": "Навіс",
+    "platform_door_type": "Платформні двері"
   }
 }

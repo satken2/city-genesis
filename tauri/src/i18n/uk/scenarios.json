@@ -138,6 +138,7 @@
     "chairTooltip": "Вступити на посаду й почати (утримуйте)",
     "leaveChairTooltip": "Вийти з кімнати (утримуйте)",
     "mayorTitle": "Мер",
-    "scenarioBriefingTitle": "Опис сценарію"
+    "scenarioBriefingTitle": "Опис сценарію",
+    "cityMap": "Карта міста"
   }
 }

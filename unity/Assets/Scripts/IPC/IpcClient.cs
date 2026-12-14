@@ -75,8 +75,7 @@ public class IpcClient : MonoBehaviour
     // Station platform side changes (Constants.PLATFORM_SIDE_*) from the UI panel toggle,
     // switching the side platforms extend in construction previews.
     public event Action<int> OnEditPathChangePlatformSide;
-    public event Action<string> OnEditPathChangeHouseEnds;
-    public event Action<string> OnEditPathChangePassageMode;
+    public event Action<string, string> OnEditPathChangeStationExits;
     // Individual terrain-following setting changes (-1=unset/0=off/1=on) from the UI toggle,
     // switching preview terrain following and tunnel visualization.
     public event Action<int> OnEditPathSetFollowTerrain;
@@ -478,11 +477,8 @@ public class IpcClient : MonoBehaviour
                     }
                     break;
 
-                case "edit_path:change_passage_mode":
-                    OnEditPathChangePassageMode?.Invoke(GetParamString(payload, "passage_mode"));
-                    break;
-                case "edit_path:change_house_ends":
-                    OnEditPathChangeHouseEnds?.Invoke(GetParamString(payload, "house_ends"));
+                case "edit_path:change_station_exits":
+                    OnEditPathChangeStationExits?.Invoke(GetParamString(payload, "start_exit"), GetParamString(payload, "end_exit"));
                     break;
                 case "edit_path:change_platform_side":
                     {
@@ -1037,6 +1033,14 @@ public class IpcClient : MonoBehaviour
                 case "camera:capture_thumbnail":
                     Debug.Log("IpcClient: camera:capture_thumbnail");
                     OnCameraCaptureThumbnail?.Invoke(GetParamString(payload, "id"));
+                    break;
+
+                case "aerial:capture":
+                    AerialPhotoCapture.Ensure().Begin(GetParamString(payload, "save_id"));
+                    break;
+
+                case "aerial:cancel":
+                    AerialPhotoCapture.Instance?.Cancel();
                     break;
 
                 case "path:query_appearances":
@@ -1878,6 +1882,21 @@ public class IpcClient : MonoBehaviour
     public void EmitCameraThumbnailCaptured(string id, bool success)
     {
         SendEnvelope("camera:thumbnail_captured", new Dictionary<string, object> { ["id"] = id, ["success"] = success });
+    }
+
+    /// <summary>Sends aerial:progress: shots finished out of all shots of the aerial photo being captured.</summary>
+    public void EmitAerialProgress(int done, int total)
+    {
+        SendEnvelope("aerial:progress", new Dictionary<string, object> { ["done"] = done, ["total"] = total });
+    }
+
+    /// <summary>
+    /// Sends aerial:finished, the reply to aerial:capture. result is "done", "cancelled", or "failed"; always sent so the UI's
+    /// progress window can close. save_id is the save whose folder the photo was written to.
+    /// </summary>
+    public void EmitAerialFinished(string result, string saveId)
+    {
+        SendEnvelope("aerial:finished", new Dictionary<string, object> { ["result"] = result, ["save_id"] = saveId });
     }
 
     /// <summary>

@@ -52,10 +52,13 @@ internal sealed class HouseholdRoomBuilder : IInteriorRoomBuilder
         var goods = new HouseholdRoomFurnishing(request.Household, CityInfoStore.SimulationDays);
         Powered = goods.Power;
         Color Choose(Detail key, Color32[] colors, int slot = 0) => colors[Pick(id, key, colors.Length, slot)];
+        // 建物モデルと同じ名前のフォルダ(高級コンドミニアムなら a2019)にある部品を、同名の標準部品より優先する。
+        string folder = BuildingMeshUtils.GetGlbPrefix1(building);
 
         Transform Part(string name, Transform parent, Vector3 position, float yaw = 0, int slot = 0)
         {
-            var prefab = ModelManager.Instance.GetModel("Models/Interiors/household/" + name);
+            var prefab = ModelManager.Instance.GetModel($"Models/Interiors/household/{folder}/{name}", true)
+                ?? ModelManager.Instance.GetModel("Models/Interiors/household/" + name);
             if (prefab == null) throw new InvalidOperationException($"住宅の部品がありません。{name}");
             var go = Object.Instantiate(prefab, parent);
             go.name = name;
@@ -102,7 +105,15 @@ internal sealed class HouseholdRoomBuilder : IInteriorRoomBuilder
         }
 
         float halfDepth = room.z * .5f;
-        Part(Shell(room), root, Vector3.zero);
+        float halfWidth = room.x * .5f;
+        int side = Side(id);
+        // 殻は側面の窓とバルコニーを +X に作り、部屋を置いた角の側へ左右反転する。
+        var shell = Part(Shell(room), root, Vector3.zero);
+        shell.localScale = new Vector3(side, 1f, 1f);
+        Bounds outline = VehicleModelResolver.ModelBounds(shell);
+        float front = outline.max.z;
+        Rect Area(float x0, float x1, float z0, float z1) =>
+            side > 0 ? Rect.MinMaxRect(x0, z0, x1, z1) : Rect.MinMaxRect(-x1, z0, -x0, z1);
         // 建具は背面の壁と一体のメッシュなので、扉の幅と高さにだけ判定を置く。
         var door = new GameObject(ExitDoor);
         door.transform.SetParent(root, false);
@@ -142,18 +153,25 @@ internal sealed class HouseholdRoomBuilder : IInteriorRoomBuilder
                 new Color(1f,.85f,.66f), 3.2f, room.x + 1f);
         }
 
-        var bounds = new Vector2(room.x * .5f - 1.35f, halfDepth - .44f);
+        // 室内は家具の並ぶ壁際を避け、殻が部屋より張り出した正面と側面(バルコニー)を歩ける範囲に足す。
+        float walk = halfWidth - 1.35f, back = -(halfDepth - .44f);
+        var areas = new[]
+        {
+            Area(-walk, walk, back, front - .5f),
+            Area(outline.min.x + .5f, outline.max.x - .5f, halfDepth + .5f, front - .5f),
+            Area(halfWidth + .5f, outline.max.x - .5f, outline.min.z + .5f, front - .5f),
+        };
         viewConfig = new InteriorViewConfig
         {
             RoomSize = room,
             AmbientIntensity = goods.Power ? 1f : .45f,
-            EyeLocal = new Vector3(0, WindowHeight, -bounds.y),
+            EyeLocal = new Vector3(0, WindowHeight, back),
             LookAtLocal = new Vector3(0, 1.06f, halfDepth * .5f),
             HasWindow = true,
-            WindowCenterLocal = new Vector3(0, WindowHeight, halfDepth),
-            HasMoveBounds = true,
-            MoveBoundsMinXZ = -bounds,
-            MoveBoundsMaxXZ = bounds,
+            WindowCenterLocal = new Vector3(0, WindowHeight, front),
+            MoveAreas = Array.FindAll(areas, area => area.width >= 0f && area.height >= 0f),
+            OpeningX = side > 0 ? new Vector2(outline.min.x, outline.max.x) : new Vector2(-outline.max.x, -outline.min.x),
+            OpeningBackZ = outline.min.z,
             FieldOfView = 68f,
             NearClipPlane = .045f,
             MaxYawDelta = 180f,

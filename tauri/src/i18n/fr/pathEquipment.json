@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Équipements routiers",
+    "platformTitle": "Équipements du quai",
     "streetlight_type": "Éclairage public",
     "fence_type": "Barrières",
     "street_tree_type": "Arbres",
@@ -9,10 +10,14 @@
     "standard": "Standard",
     "overhead": "Aériens",
     "underground": "Souterrains",
+    "simple": "Simple",
+    "full": "Complet",
     "apply": "Appliquer",
     "bench_type": "Bancs",
     "bin_type": "Poubelles",
     "planter_type": "Jardinières",
-    "advert_type": "Publicités"
+    "advert_type": "Publicités",
+    "shelter_type": "Abri",
+    "platform_door_type": "Portes palières"
   }
 }

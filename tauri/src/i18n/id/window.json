@@ -3,6 +3,8 @@
     "diagnosis": "Diagnosis",
     "city_notifications": "Perumusan kebijakan",
     "city_map": "Peta kota",
+    "mayor_office_map": "Peta kota",
+    "aerial_capture": "Membuat foto udara",
     "zone_edit": "Edit distrik",
     "city_development": "Pengembangan kota otomatis",
     "agent_detail": "Detail fasilitas",
@@ -120,7 +122,20 @@
       "west": "B"
     },
     "fitView": "Tampilkan semua",
-    "reload": "Muat ulang"
+    "reload": "Muat ulang",
+    "aerial": {
+      "photo": "Foto udara",
+      "map": "Peta"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "Lihat peta",
+    "update": "Perbarui foto udara",
+    "confirm": "Gambar beresolusi tinggi dari seluruh kota akan dibuat. Proses ini memerlukan beberapa menit.",
+    "continue": "Lanjutkan",
+    "progress": "Membuat… {{percent}}%",
+    "cancel": "Hentikan",
+    "failed": "Foto udara tidak dapat dibuat."
   },
   "taskbar": {
     "menuMap": "Peta",
@@ -260,7 +275,6 @@
     "alertAgentRoadFar": "Bangunan yang jauh dari jalan",
     "alertPathConstructionShortage": "Jalan yang pembangunannya terhenti karena kekurangan dana",
     "alertPathAccident": "Jalan dengan kecelakaan lalu lintas",
-    "alertPathNoStationHouse": "Peron yang tidak termasuk bangunan stasiun",
     "alertDisplayRuin": "Bangunan dan jalan yang runtuh atau terbakar",
     "alertResourceWarning": "Sumber daya alam yang hampir habis atau sudah habis",
     "alertFacilityWarning": "Fasilitas umum yang tidak beroperasi",

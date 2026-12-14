@@ -3,6 +3,8 @@
     "diagnosis": "Diagnosis",
     "city_notifications": "Policy planning",
     "city_map": "City Map",
+    "mayor_office_map": "City Map",
+    "aerial_capture": "Creating Aerial Photo",
     "zone_edit": "Edit Districts",
     "city_development": "Automatic City Development",
     "agent_detail": "Facility Details",
@@ -120,7 +122,20 @@
       "west": "W"
     },
     "fitView": "Fit View",
-    "reload": "Reload"
+    "reload": "Reload",
+    "aerial": {
+      "photo": "Aerial Photo",
+      "map": "Map"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "View Map",
+    "update": "Update Aerial Photo",
+    "confirm": "A high-resolution image of the entire city will be rendered. This takes a few minutes.",
+    "continue": "Continue",
+    "progress": "Rendering… {{percent}}%",
+    "cancel": "Cancel",
+    "failed": "The aerial photo could not be created."
   },
   "taskbar": {
     "menuMap": "Map",
@@ -260,7 +275,6 @@
     "alertAgentRoadFar": "Buildings far from a road",
     "alertPathConstructionShortage": "Roads stalled by funding shortage",
     "alertPathAccident": "Roads with a traffic accident",
-    "alertPathNoStationHouse": "Platforms not belonging to a station building",
     "alertDisplayRuin": "Collapsed and burnt-down buildings and roads",
     "alertResourceWarning": "Natural resources nearing depletion or depleted",
     "alertFacilityWarning": "Inoperative public facilities",

@@ -11,13 +11,14 @@
     "noStops": "لا توجد مواقف في هذه المحطة",
     "lineRunning": "في الخدمة",
     "lineSuspended": "متوقف عن الخدمة",
-    "houseEnds": "موضع مبنى المحطة",
-    "houseEnds_both": "الطرفان",
-    "houseEnds_start": "نقطة البداية",
-    "houseEnds_end": "نقطة النهاية",
+    "startExit": "مخرج جهة البداية",
+    "endExit": "مخرج جهة النهاية",
+    "exit_none": "بلا",
+    "exit_stairs": "درج",
+    "exit_house": "مبنى المحطة",
     "passageMode": "موضع الممر",
-    "passageMode_elevated": "علوي",
+    "passageMode_elevated": "فوق السكة",
     "passageMode_ground": "على مستوى الأرض",
-    "passageMode_underground": "تحت الأرض"
+    "passageMode_under": "تحت السكة"
   }
 }

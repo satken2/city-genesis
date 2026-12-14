@@ -401,12 +401,6 @@ assert.equal(resolveAgentAlertAction("infraDisconnected", powerPlant, mockMaster
 assert.notEqual(resolveAgentAlertAction("facilityWarning", powerPlant, mockMaster, readOnlyOpts), null);
 
 // パス詳細パネルの警告アクション
-assert.deepEqual(resolvePathAlertAction("noStationHouse", true), {
-  kind: "window",
-  windowType: "path_build",
-  params: { extra: { initialCategory: constants.PATH_STATION_HOUSE } },
-  edits: true,
-});
 assert.deepEqual(resolvePathAlertAction("constructionShortage", true), {
   kind: "window",
   windowType: "city_budget",
@@ -419,16 +413,16 @@ assert.deepEqual(resolvePathAlertAction("accident", true), {
   params: { extra: { initialTab: "traffic" } },
   edits: true,
 });
-assert.equal(resolvePathAlertAction("noStationHouse", false), null);
+assert.equal(resolvePathAlertAction("accident", false), null);
 
 const pathListEl = window.document.createElement("div");
 pathListEl.innerHTML = renderToStaticMarkup(createElement(AlertCardList, {
   cards: [{
-    key: "noStationHouse",
+    key: "accident",
     icon: "",
-    title: translations.path.alerts.noStationHouse.title,
-    description: translations.path.alerts.noStationHouse.description,
-    action: resolvePathAlertAction("noStationHouse", true),
+    title: translations.path.alerts.accident.title,
+    description: translations.path.alerts.accident.description,
+    action: resolvePathAlertAction("accident", true),
   }],
   onAction: () => {},
 }));

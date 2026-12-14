@@ -25,8 +25,8 @@ export type AppSettings = {
   multi_display: boolean;
   /** Popup monitor in multi-display mode. */
   popup_monitor_index: number;
-  /** 初回の案内を提示済みか。 */
-  first_launch_presented: boolean;
+  /** 提示済みの初回字幕の版。0 は未提示。 */
+  opening_presented_edition: number;
   /** Whether the player has read the first-time guide to the cockpit and icon panel to the end. */
   hud_guide_presented: boolean;
   /** ターンが終わるたびに都市の自動保存へ上書きするか。コアの終了時の自動保存はこの設定によらない。 */

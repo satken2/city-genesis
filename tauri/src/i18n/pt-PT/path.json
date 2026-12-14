@@ -125,10 +125,6 @@
       "accident": {
         "title": "Acidente de viação!",
         "description": "Ocorreu um acidente de viação nesta estrada."
-      },
-      "noStationHouse": {
-        "title": "Sem edifício da estação",
-        "description": "Esta plataforma não pertence a nenhuma estação. No separador «Edifícios da estação» do painel de construção ferroviária, desenhe o segmento de um edifício da estação que atravesse esta plataforma."
       }
     },
     "tabConstructionInfo": "Obra",

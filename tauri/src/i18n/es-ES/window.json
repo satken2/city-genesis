@@ -3,6 +3,8 @@
     "diagnosis": "Diagnóstico",
     "city_notifications": "Planificación de políticas",
     "city_map": "Mapa de la ciudad",
+    "mayor_office_map": "Mapa de la ciudad",
+    "aerial_capture": "Creación de foto aérea",
     "zone_edit": "Editar distritos",
     "city_development": "Desarrollo urbano automático",
     "agent_detail": "Detalle de la instalación",
@@ -120,7 +122,20 @@
       "west": "O"
     },
     "fitView": "Ajustar vista",
-    "reload": "Recargar"
+    "reload": "Recargar",
+    "aerial": {
+      "photo": "Foto aérea",
+      "map": "Mapa"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "Ver mapa",
+    "update": "Actualizar foto aérea",
+    "confirm": "Se generará una imagen de alta resolución de toda la ciudad. Este proceso tarda unos minutos.",
+    "continue": "Continuar",
+    "progress": "Creando… {{percent}} %",
+    "cancel": "Detener",
+    "failed": "No se ha podido crear la foto aérea."
   },
   "taskbar": {
     "menuMap": "Mapa",
@@ -260,7 +275,6 @@
     "alertAgentRoadFar": "Edificios lejos de la carretera",
     "alertPathConstructionShortage": "Vías con obras detenidas por falta de fondos",
     "alertPathAccident": "Vías con accidentes de tráfico",
-    "alertPathNoStationHouse": "Andenes que no pertenecen a un edificio de estación",
     "alertDisplayRuin": "Edificios y vías derrumbados o incendiados",
     "alertResourceWarning": "Recursos naturales próximos a agotarse o agotados",
     "alertFacilityWarning": "Instalaciones públicas inoperativas",

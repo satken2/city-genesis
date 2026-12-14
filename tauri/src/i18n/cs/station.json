@@ -11,13 +11,14 @@
     "noStops": "V této stanici nejsou žádné zastávky",
     "lineRunning": "V provozu",
     "lineSuspended": "Mimo provoz",
-    "houseEnds": "Umístění budov",
-    "houseEnds_both": "Oba konce",
-    "houseEnds_start": "Počátek",
-    "houseEnds_end": "Konec",
+    "startExit": "Východ na straně počátku",
+    "endExit": "Východ na straně konce",
+    "exit_none": "Žádný",
+    "exit_stairs": "Schodiště",
+    "exit_house": "Nádražní budova",
     "passageMode": "Umístění spojovací chodby",
-    "passageMode_elevated": "Nad zemí",
+    "passageMode_elevated": "Nad kolejemi",
     "passageMode_ground": "Na úrovni terénu",
-    "passageMode_underground": "Pod zemí"
+    "passageMode_under": "Pod kolejemi"
   }
 }

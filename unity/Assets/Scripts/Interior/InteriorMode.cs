@@ -71,6 +71,7 @@ public sealed partial class InteriorMode : MonoBehaviour
     private bool isLoadingBackdrop;
     private bool isLoadingTransition;
     private bool allowGameplayUi;
+    private bool suspended;
     private bool openingBlackout;
     private bool openingLocked;
     private int openingGeneration;
@@ -115,8 +116,7 @@ public sealed partial class InteriorMode : MonoBehaviour
 
     // Look-around angles and walkable position in room-local space relative to initial gaze.
     private Vector3 currentEyeLocal;
-    private Vector2 moveBoundsMinXZ;
-    private Vector2 moveBoundsMaxXZ;
+    private Rect[] moveAreas;
     private float baseLocalYaw;
     private float baseLocalPitch;
     private float yawOffset;
@@ -164,6 +164,7 @@ public sealed partial class InteriorMode : MonoBehaviour
         && !isLoadingBackdrop
         && !isLoadingTransition
         && !openingLocked
+        && !suspended
         && roomRoot != null
         && !viewConfig.AutoExitAfterCurtain
         && (isMenuMode || GameStateManager.Instance == null || GameStateManager.Instance.IsWorldVisible);
@@ -175,6 +176,7 @@ public sealed partial class InteriorMode : MonoBehaviour
         && !isLoadingTransition
         && !openingLocked
         && !curtainOpening
+        && !suspended
         && roomRoot != null
         && (isMenuMode || GameStateManager.Instance == null || GameStateManager.Instance.IsWorldVisible);
 
@@ -228,7 +230,7 @@ public sealed partial class InteriorMode : MonoBehaviour
     /// </summary>
     public static bool TryGetLoadCenter(out Vector3 center)
     {
-        if (!IsActive || UsesIsolatedCamera || Instance.roomRoot == null)
+        if (!IsActive || UsesIsolatedCamera || Instance.roomRoot == null || Instance.suspended)
         {
             center = default;
             return false;
@@ -567,6 +569,33 @@ public sealed partial class InteriorMode : MonoBehaviour
     /// <summary>Immediately tear down the interior without animations (city switch, reset, shutdown, or mode handoff).</summary>
     public void ForceCloseImmediate(bool restoreCamera = false) => CloseImmediate("exited", restoreCamera);
 
+    /// <summary>
+    /// Hand Camera.main and the city around the room to the aerial photo and back. While suspended the room is hidden, the host
+    /// building is shown whole, the camera uses the outdoor renderer, streaming follows the camera, and input is ignored.
+    /// The caller restores the camera pose itself.
+    /// </summary>
+    public void SetSuspended(bool value)
+    {
+        if (suspended == value || roomRoot == null) return;
+        suspended = value;
+        roomRoot.SetActive(!value);
+        if (isolatedCamera != null) isolatedCamera.enabled = !value;
+        if (value)
+        {
+            ObjectVisibilityFilter.SetInteriorHiddenBuilding(null);
+            BuildingManager.Instance?.SetInteriorOpening(null);
+            RestoreInteriorRenderer();
+        }
+        else
+        {
+            ApplyRoomPlacementTransform();
+            ApplyInteriorRenderer(ActiveViewCamera);
+        }
+        SetHovered(null);
+        SyncControlsHudVisibility();
+        CameraCellChecker.Instance?.ResetViewState();
+    }
+
     private void CloseImmediate(string reason, bool restoreCamera = false)
     {
         sessionGeneration++;
@@ -660,8 +689,11 @@ public sealed partial class InteriorMode : MonoBehaviour
         ObjectVisibilityFilter.SetInteriorHiddenBuilding(keepGrounds ? null : placement.BuildingId);
         Vector3 offset = placement.RoomPosition - placement.BuildingCenter;
         Vector3 right = roomRoot.transform.right;
-        var opening = new Rect(Vector3.Dot(offset, right) - RoomSize.x * 0.5f, offset.y, RoomSize.x, RoomSize.y);
-        BuildingManager.Instance?.SetInteriorOpening(keepGrounds ? placement.BuildingId : null, right, opening);
+        Vector3 forward = roomRoot.transform.forward;
+        float x = Vector3.Dot(offset, right);
+        var opening = Rect.MinMaxRect(x + viewConfig.OpeningX.x, offset.y, x + viewConfig.OpeningX.y, offset.y + RoomSize.y);
+        float back = Vector3.Dot(offset, forward) + viewConfig.OpeningBackZ;
+        BuildingManager.Instance?.SetInteriorOpening(keepGrounds ? placement.BuildingId : null, right, opening, forward, back);
     }
 
     private IEnumerator EnterCoroutine(InteriorEnterRequest request, int expectedGeneration)
@@ -1330,7 +1362,7 @@ public sealed partial class InteriorMode : MonoBehaviour
             ForceCloseImmediate();
             return;
         }
-        if (exiting || isLoadingTransition)
+        if (exiting || isLoadingTransition || suspended)
         {
             SyncControlsHudVisibility();
             SetHovered(null);
@@ -1515,9 +1547,8 @@ public sealed partial class InteriorMode : MonoBehaviour
 
         float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
         Vector3 next = currentEyeLocal + dir * (MoveSpeed * dt);
-        next.x = Mathf.Clamp(next.x, moveBoundsMinXZ.x, moveBoundsMaxXZ.x);
-        next.y = viewConfig.EyeLocal.y;
-        next.z = Mathf.Clamp(next.z, moveBoundsMinXZ.y, moveBoundsMaxXZ.y);
+        Vector2 reach = ClampToMoveAreas(new Vector2(next.x, next.z));
+        next = new Vector3(reach.x, viewConfig.EyeLocal.y, reach.y);
         if ((next - currentEyeLocal).sqrMagnitude < 1e-10f) return;
 
         currentEyeLocal = next;
@@ -1538,17 +1569,33 @@ public sealed partial class InteriorMode : MonoBehaviour
         ApplyCameraPose();
     }
 
+    // 重なった長方形の間は、移動先に最も近い範囲へ寄せることで行き来する。
+    private Vector2 ClampToMoveAreas(Vector2 target)
+    {
+        Vector2 best = target;
+        float bestDistance = float.PositiveInfinity;
+        foreach (Rect area in moveAreas)
+        {
+            var reach = new Vector2(Mathf.Clamp(target.x, area.xMin, area.xMax), Mathf.Clamp(target.y, area.yMin, area.yMax));
+            float distance = (reach - target).sqrMagnitude;
+            if (distance < bestDistance)
+            {
+                best = reach;
+                bestDistance = distance;
+            }
+        }
+        return best;
+    }
+
     private void ResolveMoveBounds()
     {
         Vector3 eye = viewConfig.EyeLocal;
-        if (viewConfig.HasMoveBounds)
+        if (viewConfig.MoveAreas != null && viewConfig.MoveAreas.Length > 0)
         {
-            moveBoundsMinXZ = new Vector2(
-                Mathf.Min(viewConfig.MoveBoundsMinXZ.x, eye.x),
-                Mathf.Min(viewConfig.MoveBoundsMinXZ.y, eye.z));
-            moveBoundsMaxXZ = new Vector2(
-                Mathf.Max(viewConfig.MoveBoundsMaxXZ.x, eye.x),
-                Mathf.Max(viewConfig.MoveBoundsMaxXZ.y, eye.z));
+            moveAreas = (Rect[])viewConfig.MoveAreas.Clone();
+            Rect first = moveAreas[0];
+            moveAreas[0] = Rect.MinMaxRect(Mathf.Min(first.xMin, eye.x), Mathf.Min(first.yMin, eye.z),
+                Mathf.Max(first.xMax, eye.x), Mathf.Max(first.yMax, eye.z));
             return;
         }
 
@@ -1561,13 +1608,11 @@ public sealed partial class InteriorMode : MonoBehaviour
             float maxZ = maxXZ.y - DefaultWallMargin;
             if (minX > maxX) minX = maxX = eye.x;
             if (minZ > maxZ) minZ = maxZ = eye.z;
-            moveBoundsMinXZ = new Vector2(Mathf.Min(minX, eye.x), Mathf.Min(minZ, eye.z));
-            moveBoundsMaxXZ = new Vector2(Mathf.Max(maxX, eye.x), Mathf.Max(maxZ, eye.z));
+            moveAreas = new[] { Rect.MinMaxRect(Mathf.Min(minX, eye.x), Mathf.Min(minZ, eye.z), Mathf.Max(maxX, eye.x), Mathf.Max(maxZ, eye.z)) };
             return;
         }
 
-        moveBoundsMinXZ = new Vector2(eye.x, eye.z);
-        moveBoundsMaxXZ = new Vector2(eye.x, eye.z);
+        moveAreas = new[] { new Rect(eye.x, eye.z, 0f, 0f) };
     }
 
     private static bool TryComputeRoomLocalXZBounds(Transform root, out Vector2 minXZ, out Vector2 maxXZ)
@@ -2126,6 +2171,7 @@ public sealed partial class InteriorMode : MonoBehaviour
 
     private void CleanupRoomAndFilter()
     {
+        suspended = false;
         RestoreInteriorRenderer();
         DestroyIsolatedCamera();
         RestoreOutdoorSun();

@@ -22,23 +22,27 @@ using GeneratedModels;
 ///             (about 5m above rail); code has no height parameter.
 ///   pole / beam ... Posts and portal beams, instantiated on both sides at wire_spacing.
 ///   wall / pillar ... Sound barriers/elevated piers, using RoadPath's shared helpers.
-///   platform / platform_wall / platform_panel ... Three station-platform parts described below.
+///   platform / platform_wall / platform_panel ... Station-platform parts described below.
 ///
 /// [Station platforms]
 /// Station width is track-corridor width, like ordinary tracks. Beds/tracks/intersection hulls/
 /// rail connectors render identically, joining neighboring tracks seamlessly.
-/// Platforms extend platform_width beyond beds and contain three elements:
+/// Platforms extend platform_width beyond beds and contain these elements:
 ///   - platform (track-side edge) ... Actual-size edge geometry at fixed ±PLATFORM_EDGE_OFFSET=1.5m from track center,
-///     projecting trackward from corridor edges. Includes yellow lines/tactile paving,
-///     platform doors, vertical edge faces, and platform-support posts. Place origin at track centerline/track surface;
+///     projecting trackward from corridor edges. Includes yellow tactile paving, vertical edge faces,
+///     and platform-support structure. Place origin at track centerline/track surface;
 ///     prefab geometry supplies lateral edge position and rise to platform top.
+///     platform_door, selected per path, uses the same origin (CreatePlatformEdge).
 ///   - Deck (platform top) ... Procedural suspended slab of thickness PLATFORM_DECK_THICKNESS (15cm),
 ///     with top PLATFORM_DECK_SINK below nominal PLATFORM_SURFACE_ABOVE_SPLINE.
 ///     Extends platform_width from edge to outer platform edge. Material comes from
 ///     platform_panel (material reference only), falling back to shared concrete.
-///   - platform_wall (outer edge) ... Actual-size walls/fences/benches at ±(width/2+platform_width),
+///   - platform_wall (outer edge) ... Actual-size walls/fences at ±(width/2+platform_width),
 ///     with origin at track centerline/surface and lateral outer-edge position supplied by geometry.
 ///     Omitted for island joins/nearby-track encroachment.
+///   - Shelter and furniture ... Belong to the platform face (one deck run between its two edges), not to a track,
+///     and follow the path's equipment selection (PlatformFurnishing). A side platform, an island station, and two
+///     single tracks joined into an island are all faces, furnished the same way.
 /// Master platform_width defines deck width; code height constants define height,
 /// structurally matching site/collider/rendering. Author edge/outer-edge prefab lateral positions
 /// and rise to match master values/PLATFORM_SURFACE_ABOVE_SPLINE
@@ -63,6 +67,7 @@ using GeneratedModels;
 ///   - Deck: lower path_id spans fully to neighbor edge; the other draws none
 ///     (one continuous island, following spacing adjustments).
 ///   - platform_wall: omit both sides.
+///   - Shelter and furniture: drawn with the deck, once for the island.
 ///   - Poles/beams: minimum-path_id track spans outside the full island width
 ///     (same main-track approach as bed-join pole corridors).
 /// For encroachment without a valid island (e.g. another bed overlaps platforms),
@@ -931,9 +936,9 @@ public class TrackPath : IPathMeshGenerator
         // At S joins, each edge and deck boundary moves with its track (converging tracks narrow the platform).
         TrackLateralSampler lateral = activeLateral;
         WithWarp(lateral != null ? new PartWarp { Shift = percent => lateral.ShiftAtPercent(leftIndex, percent) } : null, () =>
-            PathTunnelParts.GeneratePlatform(container, spline, path, variantBase, typeBase, leftTrack, false));
+            CreatePlatformEdge(container, spline, path, variantBase, typeBase, leftTrack, false));
         WithWarp(lateral != null ? new PartWarp { Shift = percent => lateral.ShiftAtPercent(rightIndex, percent) } : null, () =>
-            PathTunnelParts.GeneratePlatform(container, spline, path, variantBase, typeBase, rightTrack, true));
+            CreatePlatformEdge(container, spline, path, variantBase, typeBase, rightTrack, true));
 
         float edge = IslandEdgeDistance(width, laneCount, centerWidth);
         if (edge * 2f < PLATFORM_DECK_MIN_WIDTH || points == null || points.Count < 2) return;
@@ -957,6 +962,7 @@ public class TrackPath : IPathMeshGenerator
                 int e = i - 1;
                 if (e - s < 1 || cumLength[e] - cumLength[s] < PLATFORM_DECK_MIN_RUN_LENGTH) continue;
                 BuildPlatformDeckMesh(container, points, rightDir, cumLength, s, e, false, -edge, null, joined, edge, material, run++);
+                FurnishDeck(container, spline, path, null, points, rightDir, cumLength, s, e, false, -edge, null, joined, edge, variantBase, typeBase);
                 if (s > 0) CloseIslandDeck(container, endPrefab, points, rightDir, s, edge, isEnd: false);
                 if (e < n - 1) CloseIslandDeck(container, endPrefab, points, rightDir, e, edge, isEnd: true);
             }
@@ -1015,6 +1021,37 @@ public class TrackPath : IPathMeshGenerator
     }
 
     /// <summary>
+    /// Place the track-side parts of a platform along one track: the edge, and platform doors if the path selects them.
+    /// Both use origin=track centerline/track surface and are authored for the right side (mirror for the left).
+    /// </summary>
+    private static GameObject CreatePlatformEdge(GameObject container, SplineComputer spline, PathSummary path, string variantBase, string typeBase, float trackOffset, bool mirror)
+    {
+        GameObject Place(string part) => RoadPath.CreateSplineMesh(container, spline, $"{variantBase}/{part}", 0f, trackOffset,
+            RoadPartHeights.PLATFORM_BASE_ABOVE_SPLINE, mirror, $"{typeBase}/{part}",
+            stretchToWidth: false, compensatePivot: false, maxTileLength: 0f);
+        GameObject edge = Place("platform");
+        if (path.platform_door_type != Constants.PATH_EQUIPMENT_NONE) Place("platform_door");
+        return edge;
+    }
+
+    /// <summary>
+    /// Furnish the platform face over deck run [s,e] (PlatformFurnishing). The face has the deck's edges, so call this
+    /// while the deck's edge shifts are set. A run that joins another track's platform is an island shared with partner.
+    /// </summary>
+    private static void FurnishDeck(GameObject container, SplineComputer spline, PathSummary path, PathSummary partner, List<Vector3> points, Vector3[] rightDir, float[] cumLength, int s, int e, bool leftSide, float nearLat, float[] deckFar, bool[] joined, float defaultFar, string variantBase, string typeBase)
+    {
+        int count = e - s + 1;
+        var face = new PlatformFace { Points = points, RightDir = rightDir, CumulativeLength = cumLength, Start = s, End = e, Near = new float[count], Far = new float[count] };
+        for (int k = 0; k < count; k++)
+        {
+            DeckEdges(s + k, leftSide, nearLat, deckFar, defaultFar, out face.Near[k], out face.Far[k]);
+            face.TwoTracks |= joined != null && joined[s + k];
+        }
+        if (face.TwoTracks) face.Partner = partner;
+        PlatformFurnishing.Generate(container, spline, path, face, variantBase, typeBase, RoadPartHeights.PLATFORM_SURFACE_ABOVE_SPLINE - PLATFORM_DECK_SINK);
+    }
+
+    /// <summary>
     /// Generate one platform side (edge/deck/outer edge). trackOffset is the facing track's center lateral
     /// via PlatformTrackOffset (zero for single track); edge/outer edge/foundation origins use that centerline.
     ///
@@ -1024,11 +1061,11 @@ public class TrackPath : IPathMeshGenerator
     /// Author right-side parts; X-mirror left (origin on track center makes reflection symmetric about it):
     ///   platform (edge) ... Author edge at X=+PLATFORM_EDGE_OFFSET (fixed 1.5m,
     ///                      independent of path width). Prefab supplies rise to platform top
-    ///                      including vertical edge faces/support posts, and yellow lines/
-    ///                      tactile paving above.
+    ///                      including vertical edge faces/support structure, and yellow tactile paving above.
+    ///                      Passenger shelters and furniture are separate parts (PlatformFurnishing).
     ///                      Top details must match PLATFORM_SURFACE_ABOVE_SPLINE;
     ///                      the deck is a suspended 15cm slab without generated supports.
-    ///   platform_wall ... Author walls/fences/benches at X=+(width/lanes/2+platform_width)
+    ///   platform_wall ... Author walls/fences at X=+(width/lanes/2+platform_width)
     ///                     (single-track outer edge), rising from platform top. Combined double-track stations
     ///                     have the same distance from track to outer edge (width/2+platform_width).
     ///                     Omit vertical faces coplanar with deck outer sides (avoid Z-fighting).
@@ -1048,7 +1085,7 @@ public class TrackPath : IPathMeshGenerator
         // Tile at authored length to preserve post/fence periods. Models contain subdivisions for curve conformity.
         // platform edge: origin at track centerline, placed at track-surface reference.
         GameObject edge = null;
-        WithWarp(sideWarp, () => edge = PathTunnelParts.GeneratePlatform(container, spline, path, variantBase, typeBase, trackOffset, leftSide));
+        WithWarp(sideWarp, () => edge = CreatePlatformEdge(container, spline, path, variantBase, typeBase, trackOffset, leftSide));
         UnityLog.If(LocalConstants.UNITY_LOG_ROAD, () => $"[TrackPath] platform 淵({sideLabel}): {(edge != null ? "生成成功" : "プレハブなし")}");
 
         // Procedural deck: horizontal board from edge (PLATFORM_EDGE_OFFSET from facing track center)
@@ -1059,7 +1096,10 @@ public class TrackPath : IPathMeshGenerator
         int deckRuns;
         try
         {
-            deckRuns = BuildPlatformDeckRuns(container, corridor, points, rightDir, cumLength, leftSide, Mathf.Abs(trackOffset) + PLATFORM_EDGE_OFFSET, halfWidth + platformWidth, deckMaterial);
+            float nearLat = Mathf.Abs(trackOffset) + PLATFORM_EDGE_OFFSET, defaultFar = halfWidth + platformWidth;
+            PathSummary partner = corridor != null ? (leftSide ? corridor.LeftIslandPartner : corridor.RightIslandPartner) : null;
+            deckRuns = BuildPlatformDeckRuns(container, corridor, points, rightDir, cumLength, leftSide, nearLat, defaultFar, deckMaterial,
+                (s, e, deckFar, joined) => FurnishDeck(container, spline, path, partner, points, rightDir, cumLength, s, e, leftSide, nearLat, deckFar, joined, defaultFar, variantBase, typeBase));
         }
         finally
         {
@@ -1071,7 +1111,6 @@ public class TrackPath : IPathMeshGenerator
         // platform_wall: origin at track centerline, placed at track-surface reference;
         // prefab geometry supplies lateral outer-edge position.
         // Omit island joins/neighbor encroachment via percent clipping.
-        // Put always-visible details in platform, since platform_wall intervals can be omitted.
         List<TrackCorridorInfo.PercentRange> ranges = corridor != null
             ? corridor.GetPlatformWallPercentIntervals(leftSide, MERGE_WALL_MIN_RUN_LENGTH)
             : new List<TrackCorridorInfo.PercentRange> { new TrackCorridorInfo.PercentRange { From = 0.0, To = 1.0 } };
@@ -1132,9 +1171,9 @@ public class TrackPath : IPathMeshGenerator
     /// nearLat is platform edge distance from path centerline (PlatformEdgeDistance); defaultFar is
     /// outer edge (width/2 + platform_width). Follow corridor DeckFar
     /// (NaN=omit; includes island ownership/clamping); without a corridor,
-    /// use defaultFar throughout.
+    /// use defaultFar throughout. onRun receives each built run (point range, outer-edge array, island-join flags).
     /// </summary>
-    private static int BuildPlatformDeckRuns(GameObject container, TrackCorridorInfo corridor, List<Vector3> points, Vector3[] rightDir, float[] cumLength, bool leftSide, float nearLat, float defaultFar, Material deckMaterial)
+    private static int BuildPlatformDeckRuns(GameObject container, TrackCorridorInfo corridor, List<Vector3> points, Vector3[] rightDir, float[] cumLength, bool leftSide, float nearLat, float defaultFar, Material deckMaterial, System.Action<int, int, float[], bool[]> onRun)
     {
         if (deckMaterial == null || points == null || points.Count < 2) return 0;
 
@@ -1159,6 +1198,7 @@ public class TrackPath : IPathMeshGenerator
             if (cumLength[e] - cumLength[s] < PLATFORM_DECK_MIN_RUN_LENGTH) continue;
 
             BuildPlatformDeckMesh(container, points, rightDir, cumLength, s, e, leftSide, nearLat, deckFar, joined, defaultFar, deckMaterial, runIndex++);
+            onRun(s, e, deckFar, joined);
         }
         return runIndex;
     }

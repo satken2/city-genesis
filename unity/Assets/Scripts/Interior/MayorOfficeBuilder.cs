@@ -17,6 +17,8 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     private const string CityPlaqueSlotMaterial = "SLOT_CITY_NAMEPLATE";
     private const string MayorNameplateSlotMaterial = "SLOT_MAYOR_NAMEPLATE";
     private const string WhiteboardSlotMaterial = "SLOT_SCENARIO_WHITEBOARD";
+    private const string CityMapSlotMaterial = "SLOT_CITY_MAP";
+    private const string MenuCityMapTexture = "Textures/ground-grid-albedo";
 
     // Unified camera framing showing bookshelf, diorama or whiteboard, desk books, nameplate, flag/plant, and right wall
     // so main-menu -> loading -> city arrival transitions stay completely seamless with zero camera jump.
@@ -31,6 +33,8 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     // トップの市長写真とニューゲームの市章は、右壁の同じ位置に掛ける。
     private static readonly Vector3 WallFrameLocalPos = new Vector3(3.748f, 2.28f, 1.70f);
     private static readonly Vector3 CityNamePlaqueLocalPos = new Vector3(WallFrameLocalPos.x, 1.42f, WallFrameLocalPos.z);
+    // Hung on the middle stone panel of the right wall, outside the initial view.
+    private static readonly Vector3 CityMapLocalPos = new Vector3(WallFrameLocalPos.x, 1.62f, -0.68f);
     private static readonly Vector3 CityFlagLocalPos = new Vector3(2.40f, 0f, 1.56f);
     private static readonly Vector3 CityFlagLocalEuler = new Vector3(0f, 8f, 0f);
     private static readonly Vector3 MenuPlantLocalPos = new Vector3(2.40f, 0f, 1.56f);
@@ -69,6 +73,10 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     private Texture2D mayorCaptionTexture;
     private Material whiteboardMaterial;
     private Texture2D whiteboardTexture;
+    private GameObject cityMapGo;
+    private Material cityMapMaterial;
+    private Texture2D cityMapTexture;
+    private string cityMapSaveId;
 
     private bool isWindowlessShell;
     private SkinnedMeshRenderer curtainLeft;
@@ -155,6 +163,9 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         bookshelfGo = InstantiatePart("bookshelf", root, Vector3.zero, Quaternion.identity);
         InstantiatePart("trophy_shelf", root, Vector3.zero, Quaternion.identity);
         trophies = new MayorOfficeTrophies(root, request, hotspots, ResolveTransitionShader());
+        cityMapGo = InstantiatePart("city_map_board", root, CityMapLocalPos, Quaternion.identity);
+        if (cityMapGo != null) BindSlotMaterial(cityMapGo, CityMapSlotMaterial, ref cityMapMaterial);
+        AerialPhotoCapture.Updated += RefreshCityMap;
         var doorGo = InstantiatePart("office_door", root, DoorLocalPos, Quaternion.identity);
         if (doorGo != null)
         {
@@ -247,6 +258,10 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
             if (!string.IsNullOrEmpty(png))
                 BuildWhiteboard(root, png);
             BuildCityDecor(root, request, isLoadReveal, hotspots, null, startHidden: false);
+        }
+        else
+        {
+            ShowMenuCityMap();
         }
 
         chairGo = InstantiatePart("chair", root, ChairLocalPos, Quaternion.Euler(ChairLocalEuler));
@@ -428,6 +443,10 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         ClearMayorPortrait();
         DestroyRuntime(ref mayorNameplateTexture, ref mayorNameplateMaterial);
         DestroyRuntime(ref whiteboardTexture, ref whiteboardMaterial);
+        AerialPhotoCapture.Updated -= RefreshCityMap;
+        DestroyRuntime(ref cityMapTexture, ref cityMapMaterial);
+        cityMapGo = null;
+        cityMapSaveId = null;
         transitionShader = null;
         curtainLeft = null;
         curtainRight = null;
@@ -496,6 +515,57 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         frameLight.enabled = ready;
     }
 
+    // The menu and loading backdrop have no city, so the map shows plain grid paper.
+    private void ShowMenuCityMap()
+    {
+        cityMapSaveId = null;
+        SetCityMapTexture(Resources.Load<Texture2D>(MenuCityMapTexture), null);
+    }
+
+    /// <summary>
+    /// In a city, show the coarsest aerial photo level of the save (the whole city in one tile), or blank paper without a photo.
+    /// The photo keeps its aspect ratio centered on the square sheet with white margins. Also receives retakes of the same save.
+    /// </summary>
+    private void RefreshCityMap(string saveId)
+    {
+        if (cityMapMaterial == null || saveId != cityMapSaveId) return;
+        Texture2D photo = AerialPhotoCapture.LoadOverview(saveId);
+        if (photo == null)
+        {
+            SetCityMapTexture(Texture2D.whiteTexture, null);
+            return;
+        }
+        int size = Mathf.Max(photo.width, photo.height);
+        var pixels = new Color32[size * size];
+        Array.Fill(pixels, new Color32(255, 255, 255, 255));
+        Color32[] source = photo.GetPixels32();
+        int offsetX = (size - photo.width) / 2, offsetY = (size - photo.height) / 2;
+        for (int y = 0; y < photo.height; y++)
+            Array.Copy(source, y * photo.width, pixels, (offsetY + y) * size + offsetX, photo.width);
+        UnityEngine.Object.Destroy(photo);
+        var sheet = new Texture2D(size, size, TextureFormat.RGBA32, true)
+        {
+            name = "CityMapTexture",
+            wrapMode = TextureWrapMode.Clamp,
+            filterMode = FilterMode.Trilinear,
+        };
+        sheet.SetPixels32(pixels);
+        sheet.Apply(true, true);
+        SetCityMapTexture(sheet, sheet);
+    }
+
+    private void SetCityMapTexture(Texture texture, Texture2D owned)
+    {
+        if (cityMapMaterial == null) return;
+        if (cityMapTexture != null && cityMapTexture != owned) UnityEngine.Object.Destroy(cityMapTexture);
+        cityMapTexture = owned;
+        if (cityMapMaterial.HasProperty("_BaseMap"))
+            cityMapMaterial.SetTexture("_BaseMap", texture);
+        else
+            cityMapMaterial.mainTexture = texture;
+        HoverMaterials.Refresh(cityMapMaterial);
+    }
+
     private void BuildWhiteboard(Transform root, string png)
     {
         whiteboardGo = InstantiatePart("whiteboard", root, WhiteboardLocalPos, Quaternion.Euler(WhiteboardLocalEuler));
@@ -513,6 +583,11 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         Action<GameObject> onSubtreeAdded,
         bool startHidden)
     {
+        cityMapSaveId = request.GetPayloadString("aerial_save_id");
+        RefreshCityMap(cityMapSaveId);
+        if (cityMapGo != null && !isLoadReveal)
+            AddHotspot(cityMapGo, "city_map", request.GetLabel("city_map", "City Map"), true, hotspots);
+
         // Ceremonial standing city flag on a floor flagpole between the desk and the right wall.
         cityFlagGo = InstantiatePart("city_flag", root, CityFlagLocalPos, Quaternion.Euler(CityFlagLocalEuler));
         if (cityFlagGo != null)
@@ -565,10 +640,11 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         InteriorEnterRequest request,
         bool curtainStartsClosed)
     {
+        var roomSize = new Vector3(7.6f, 3.4f, 6.2f);
         return new InteriorViewConfig
         {
             EyeLocal = UnifiedEyeLocal,
-            RoomSize = new Vector3(7.6f, 3.4f, 6.2f),
+            RoomSize = roomSize,
             LookAtLocal = UnifiedLookAtLocal,
             MaxYawDelta = 180f,
             MinPitch = -60f,
@@ -579,9 +655,9 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
             WindowCenterLocal = new Vector3(0f, 1.85f, 3.1f),
             ExitSeatLocal = isMenuOrBackdrop || isLoadReveal ? null
                 : new Pose(ChairLocalPos + Vector3.up * 1.27f, Quaternion.Euler(13f, 180f, 0f)),
-            HasMoveBounds = true,
-            MoveBoundsMinXZ = MoveBoundsMinXZ,
-            MoveBoundsMaxXZ = MoveBoundsMaxXZ,
+            MoveAreas = new[] { Rect.MinMaxRect(MoveBoundsMinXZ.x, MoveBoundsMinXZ.y, MoveBoundsMaxXZ.x, MoveBoundsMaxXZ.y) },
+            OpeningX = new Vector2(-roomSize.x * .5f, roomSize.x * .5f),
+            OpeningBackZ = float.NegativeInfinity,
             DefaultExitTransition = (!useWindowlessShell && !placement.IsIsolated) ? "pullout_overlook" : "fade_to_default",
             CurtainStartsClosed = curtainStartsClosed,
             OpenCurtainOnReveal = !useWindowlessShell && !isMenuOrBackdrop && curtainStartsClosed,

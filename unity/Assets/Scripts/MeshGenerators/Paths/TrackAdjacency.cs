@@ -11,6 +11,9 @@ public class TrackNeighborInfo
     /// <summary>Neighboring candidate path ID.</summary>
     public int PathId;
 
+    /// <summary>Neighboring candidate path. A platform joined with this track's takes its equipment selection from both paths.</summary>
+    public PathSummary Path;
+
     /// <summary>Rendering points (world coordinates, terrain-conformed, sampled about every 5m).</summary>
     public List<Vector3> Points;
 
@@ -153,8 +156,13 @@ public class TrackCorridorInfo
 
     public bool[] RightDeckJoined;
 
+    /// <summary>Path whose facing platform joins this track's left platform into one island (null if none).</summary>
+    public PathSummary LeftIslandPartner;
+
+    public PathSummary RightIslandPartner;
+
     /// <summary>
-    /// Points omitting left platform_wall (outer walls/fences/benches):
+    /// Points omitting left platform_wall (outer walls/fences):
     /// island joins or other beds overlapping platform outer edges.
     /// </summary>
     public bool[] LeftPlatformWallOmit;
@@ -574,6 +582,7 @@ public static class TrackAdjacency
                         if (o > 0f)
                         {
                             islandRight = true;
+                            info.RightIslandPartner = nb.Path;
                             if (joinTo < islandJoinRight) { islandJoinRight = joinTo; islandProvisionalRight = nb.Provisional; islandStandaloneRight = standalone; }
                             if (nb.Provisional == ownProvisional && nb.PathId < islandMinIdRight) islandMinIdRight = nb.PathId;
                             if (nb.Provisional == ownProvisional && outerTo > islandOuterRight) islandOuterRight = outerTo;
@@ -581,6 +590,7 @@ public static class TrackAdjacency
                         else
                         {
                             islandLeft = true;
+                            info.LeftIslandPartner = nb.Path;
                             if (joinTo < islandJoinLeft) { islandJoinLeft = joinTo; islandProvisionalLeft = nb.Provisional; islandStandaloneLeft = standalone; }
                             if (nb.Provisional == ownProvisional && nb.PathId < islandMinIdLeft) islandMinIdLeft = nb.PathId;
                             if (nb.Provisional == ownProvisional && outerTo > islandOuterLeft) islandOuterLeft = outerTo;

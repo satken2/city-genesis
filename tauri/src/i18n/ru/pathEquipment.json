@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Обустройство дороги",
+    "platformTitle": "Обустройство платформы",
     "streetlight_type": "Уличные фонари",
     "fence_type": "Ограждения",
     "street_tree_type": "Уличные деревья",
@@ -9,10 +10,14 @@
     "standard": "Стандарт",
     "overhead": "Воздушная",
     "underground": "Подземная",
+    "simple": "Простой",
+    "full": "Капитальный",
     "apply": "Применить",
     "bench_type": "Скамейки",
     "bin_type": "Урны",
     "planter_type": "Клумбы",
-    "advert_type": "Реклама"
+    "advert_type": "Реклама",
+    "shelter_type": "Навес",
+    "platform_door_type": "Платформенные двери"
   }
 }

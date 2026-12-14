@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "道路設備",
+    "platformTitle": "ホーム設備",
     "streetlight_type": "街灯",
     "fence_type": "柵",
     "street_tree_type": "街路樹",
@@ -9,10 +10,14 @@
     "standard": "標準",
     "overhead": "架空配線",
     "underground": "地中配線",
+    "simple": "簡素",
+    "full": "しっかり",
     "apply": "適用",
     "bench_type": "ベンチ",
     "bin_type": "ゴミ箱",
     "planter_type": "植え込み",
-    "advert_type": "広告"
+    "advert_type": "広告",
+    "shelter_type": "上屋",
+    "platform_door_type": "ホームドア"
   }
 }

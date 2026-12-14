@@ -27,6 +27,10 @@ internal static class HouseholdRoomLayout
         }
     }
 
+    // 部屋を置く正面の角、殻の窓の向き、家具の左右を同じ抽選で決める。
+    // どの配置でもこの側の窓寄りにはソファか食卓が入るので、角部屋の側面の窓をふさがない。
+    internal static int Side(int householdId) => Pick(householdId, Detail.Mirror, 2) == 0 ? -1 : 1;
+
     internal static int FloorIndex(int id, int buildingType, int floors) =>
         buildingType == Constants.BUILDING_APARTMENT && floors > 1 ? id % floors : 0;
 
@@ -57,7 +61,7 @@ internal static class HouseholdRoomLayout
     internal static Pose AlongWall(int id, Vector3 size, string item)
     {
         int layout = Pick(id, Detail.Layout, 3);
-        int side = Pick(id, Detail.Mirror, 2) == 0 ? -1 : 1;
+        int side = Side(id);
         bool front = layout != 1;
         float inset;
         switch (item)

@@ -3,6 +3,8 @@
     "diagnosis": "Diagnózis",
     "city_notifications": "Intézkedések tervezése",
     "city_map": "Várostérkép",
+    "mayor_office_map": "Várostérkép",
+    "aerial_capture": "Légifotó készítése",
     "zone_edit": "Kerületek szerkesztése",
     "city_development": "Automatikus városfejlesztés",
     "agent_detail": "Létesítmény adatai",
@@ -120,7 +122,20 @@
       "west": "Ny"
     },
     "fitView": "Teljes nézet",
-    "reload": "Újratöltés"
+    "reload": "Újratöltés",
+    "aerial": {
+      "photo": "Légifotó",
+      "map": "Térkép"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "Térkép megtekintése",
+    "update": "Légifotó frissítése",
+    "confirm": "Nagy felbontású kép készül az egész városról. Ez néhány percig tart.",
+    "continue": "Folytatás",
+    "progress": "Készül… {{percent}}%",
+    "cancel": "Leállítás",
+    "failed": "Nem sikerült elkészíteni a légifotót."
   },
   "taskbar": {
     "menuMap": "Térkép",
@@ -260,7 +275,6 @@
     "alertAgentRoadFar": "Az úttól messze lévő épületek",
     "alertPathConstructionShortage": "Pénzhiány miatt elakadt építésű utak",
     "alertPathAccident": "Utak, ahol közlekedési baleset történt",
-    "alertPathNoStationHouse": "Állomásépülethez nem tartozó peronok",
     "alertDisplayRuin": "Összeomlott és leégett épületek és utak",
     "alertResourceWarning": "Kimerülőben lévő vagy kimerült természeti erőforrások",
     "alertFacilityWarning": "Nem működtethető közlétesítmények",

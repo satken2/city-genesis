@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: MAT_HOME_PAINT
+    second: {fileID: 2100000, guid: d0b780ee078f2684408f5fad445423e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: MAT_SPOTLIGHT_BLACK
     second: {fileID: 2100000, guid: 3a116bc39889ed49b61735ce6a26566e, type: 2}
   - first:

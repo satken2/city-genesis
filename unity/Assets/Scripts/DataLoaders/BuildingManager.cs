@@ -36,6 +36,8 @@ public class BuildingManager : BaseApiDataManager
     private int? interiorBuildingId;
     private Vector3 interiorRight;
     private Rect interiorOpening;
+    private Vector3 interiorForward;
+    private float interiorBack;
     private Dictionary<Vector2Int, LodTier> cellBuildingLod = new Dictionary<Vector2Int, LodTier>();
     private Dictionary<Vector2Int, HashSet<int>> buildingIdsByCell = new Dictionary<Vector2Int, HashSet<int>>();
     private Dictionary<int, Vector2Int> buildingCellById = new Dictionary<int, Vector2Int>();
@@ -278,7 +280,8 @@ public class BuildingManager : BaseApiDataManager
 
     /// <summary>
     /// Align buildings in a cell to new terrain after its tile is published. Buildings are placed at overview heights without waiting for tiles, so
-    /// only adjust Far heights and rebuild details with changed terrain signatures through the deferred queue. Also resume details awaiting terrain.
+    /// adjust heights and rebuild shapes that follow the terrain (<see cref="FollowsTerrain"/>) with changed terrain signatures through the deferred queue.
+    /// Also resume details awaiting terrain.
     /// </summary>
     private void OnTerrainTileReadyHandler(Vector2Int cellIndex, Terrain terrain)
     {
@@ -319,9 +322,9 @@ public class BuildingManager : BaseApiDataManager
             if (known && buildingTerrainSignatures.TryGetValue(buildingId, out long recorded) && recorded == signature) continue;
 
             UpdateBuildingHeight(obj);
-            // Far boxes have no terrain-following geometry, so height adjustment suffices even in Dynamic cells.
+            // A shape that does not follow the terrain needs only the height adjustment, even in Dynamic cells.
             DrawLod currentDrawLod = DrawLodInfo.GetDrawLod(obj, DrawLod.Normal);
-            if (isDynamic && currentDrawLod != DrawLod.Far)
+            if (isDynamic && FollowsTerrain(currentDrawLod, BuildingMeshBuilder.GetModelType(buildingData)))
                 QueueDeferredDetail(buildingId, buildingData, true, currentDrawLod);
 
             if (known) buildingTerrainSignatures[buildingId] = signature;
@@ -1778,9 +1781,9 @@ public class BuildingManager : BaseApiDataManager
     {
         ParcelSummary parcel = GetParcelManager()?.GetParcelSummary(data.parcel_id);
         var terrain = Utils.CachedTerrainManager;
-        string surface = lod == DrawLod.Far ? "-" : terrain != null ? terrain.GetContentStamp(GetBuildingTerrainBounds(data, parcel)) : "none";
-        buildingGeometryRevisions.TryGetValue(data.agent_id, out int revision);
         int modelType = BuildingMeshBuilder.GetModelType(data);
+        string surface = !FollowsTerrain(lod, modelType) ? "-" : terrain != null ? terrain.GetContentStamp(GetBuildingTerrainBounds(data, parcel)) : "none";
+        buildingGeometryRevisions.TryGetValue(data.agent_id, out int revision);
         string reclaimed = modelType == Constants.MODEL_PORT && lod != DrawLod.Far
             ? ReclaimedLandStore.ContentVersion.ToString(CultureInfo.InvariantCulture) : "-";
         string yardLead = modelType == Constants.MODEL_RAIL_YARD && lod != DrawLod.Far
@@ -1791,15 +1794,21 @@ public class BuildingManager : BaseApiDataManager
             revision.ToString(CultureInfo.InvariantCulture), ":", parcel != null ? GetParcelKeyPart(parcel).token : "-", ":",
             ((int)lod).ToString(CultureInfo.InvariantCulture), ":", surface, ":", reclaimed, ":", yardLead, ":", BuildingMeshBuilder.SiteKey(data, lod),
             lod != DrawLod.Far && !GraphicsConfig.DetailModels ? ":far" : "",
-            data.agent_id == interiorBuildingId ? FormattableString.Invariant($":opening:{interiorRight:R}:{interiorOpening:R}") : "",
+            data.agent_id == interiorBuildingId ? FormattableString.Invariant($":opening:{interiorRight:R}:{interiorOpening:R}:{interiorForward:R}:{interiorBack:R}") : "",
         });
     }
+
+    /// <summary>
+    /// Whether the shape at this LOD follows the terrain: details, and the distant shape of a site that lays its ground on the terrain
+    /// (<see cref="BuildingMeshBuilder.HasGroundSite"/>). Other distant shapes stand at the center's height and only move with it.
+    /// </summary>
+    private static bool FollowsTerrain(DrawLod lod, int modelType) => lod != DrawLod.Far || BuildingMeshBuilder.HasGroundSite(modelType);
 
     /// <summary>Keep objects generated using overview grounding separate from geometry built with complete terrain.</summary>
     private string BuildingGenerationKey(BuildingSummary data, DrawLod lod, string key)
     {
         var terrain = Utils.CachedTerrainManager;
-        if (lod == DrawLod.Far || terrain == null) return key;
+        if (!FollowsTerrain(lod, BuildingMeshBuilder.GetModelType(data)) || terrain == null) return key;
         Rect bounds = GetBuildingTerrainBounds(data, GetParcelManager()?.GetParcelSummary(data.parcel_id));
         return terrain.HasCurrentSurface(bounds) ? key : key + ":sampling:" + terrain.GetTerrainSignature(bounds).ToString(CultureInfo.InvariantCulture);
     }
@@ -1848,6 +1857,7 @@ public class BuildingManager : BaseApiDataManager
         using var scope = createFarMarker.Auto();
         string renderKey = BuildingRenderKey(buildingData, DrawLod.Far);
         if (RestoreBuildingLod(buildingData, DrawLod.Far, renderKey)) return;
+        renderKey = BuildingGenerationKey(buildingData, DrawLod.Far, renderKey);
         GameObject oldBuilding = null;
         if (buildingObjectsCache.TryGetValue(buildingData.agent_id, out GameObject existing))
         {
@@ -1901,7 +1911,7 @@ public class BuildingManager : BaseApiDataManager
         var farWatch = System.Diagnostics.Stopwatch.StartNew();
         BuildingMeshResult meshResult = new BuildingMeshBuilder().Generate(buildingData, false, DrawLod.Far, separateExterior: true);
         if (buildingData.agent_id == interiorBuildingId)
-            BuildingMeshBuilder.OpenInteriorView(meshResult?.Mesh, interiorRight, interiorOpening);
+            BuildingMeshBuilder.OpenInteriorView(meshResult?.Mesh, interiorRight, interiorOpening, interiorForward, interiorBack);
         // Far GameObjects have no colliders, so release the generated collider mesh here.
         if (meshResult?.ColliderMesh != null && meshResult.ColliderMesh != meshResult.Mesh)
             MeshBakeService.Release(meshResult.ColliderMesh);
@@ -1986,13 +1996,16 @@ public class BuildingManager : BaseApiDataManager
 
     // 入退室時は表示中の棟だけを切り替え、
     // 後から届く棟や別のLODにも同じ条件を生成・復元時に適用する。
-    internal void SetInteriorOpening(int? buildingId, Vector3 right = default, Rect opening = default)
+    internal void SetInteriorOpening(int? buildingId, Vector3 right = default, Rect opening = default, Vector3 forward = default, float back = 0f)
     {
-        if (interiorBuildingId == buildingId && (!buildingId.HasValue || (interiorRight == right && interiorOpening == opening))) return;
+        if (interiorBuildingId == buildingId && (!buildingId.HasValue ||
+            (interiorRight == right && interiorOpening == opening && interiorForward == forward && interiorBack == back))) return;
         int? previous = interiorBuildingId;
         interiorBuildingId = buildingId;
         interiorRight = right;
         interiorOpening = opening;
+        interiorForward = forward;
+        interiorBack = back;
         if (previous != buildingId) Refresh(previous);
         Refresh(buildingId);
 
@@ -2634,7 +2647,7 @@ public class BuildingManager : BaseApiDataManager
         {
             meshResult = new BuildingMeshBuilder().Generate(buildingData, true, farShape ? DrawLod.Far : drawLod, separateExterior: true, animate: true);
             if (buildingData.agent_id == interiorBuildingId)
-                BuildingMeshBuilder.OpenInteriorView(meshResult?.Mesh, interiorRight, interiorOpening);
+                BuildingMeshBuilder.OpenInteriorView(meshResult?.Mesh, interiorRight, interiorOpening, interiorForward, interiorBack);
         }
         catch
         {

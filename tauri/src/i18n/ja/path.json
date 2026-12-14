@@ -125,10 +125,6 @@
       "accident": {
         "title": "交通事故発生！",
         "description": "道路で交通事故が発生しました。"
-      },
-      "noStationHouse": {
-        "title": "駅舎がありません",
-        "description": "このプラットフォームはどの駅にも所属していません。軌道建設パネルの駅舎タブから、このプラットフォームを跨ぐ駅舎の線を敷設してください。"
       }
     },
     "tabConstructionInfo": "建設工事",

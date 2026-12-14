@@ -543,6 +543,24 @@
     "startError": "Start fehlgeschlagen. Bitte versuchen Sie es erneut.",
     "todaysTips": "Tipps des Tages",
     "gotIt": "Schließen",
+    "training": {
+      "label": "Pflichtschulung",
+      "prev": "Zurück",
+      "pages": {
+        "turnBased": {
+          "title": "Dieses Spiel ist rundenbasiert",
+          "description": "Wenn Sie Straßen und Gebäude platzieren, ändert sich die Stadt nicht sofort. Bau und Wirtschaft schreiten gesammelt voran, wenn eine Runde abläuft. Runden starten automatisch, aber Sie können die Zeit jederzeit anhalten, um in Ruhe zu planen, oder die nächste Runde sofort starten."
+        },
+        "permanent": {
+          "title": "Gebaute Gebäude und Straßen lassen sich nicht löschen",
+          "description": "Der Bulldozer entfernt nur Planungen, deren Bau noch nicht begonnen hat. Um ein Gebäude oder eine Straße nach Baubeginn zu entfernen, wählen Sie „Abreißen“: Der Abriss kostet wie der Bau Geld und Zeit. Prüfen Sie Lage und Form daher vor dem Baubeginn sorgfältig."
+        },
+        "moneyConserved": {
+          "title": "Geld entsteht nicht und verschwindet nicht",
+          "description": "Baukosten und Löhne, die die Stadt zahlt, verschwinden nicht: Sie werden zum Einkommen von Unternehmen und Bürgern und fließen durch die Stadt. Auch Steuern werden aus diesem Einkommen erhoben. Das Geld der Stadt wächst, wenn sie durch Exporte oder Tourismus von außerhalb verdient, und fließt ab, wenn sie importiert."
+        }
+      }
+    },
     "items": {
       "tip1": {
         "title": "Geld muss fließen",

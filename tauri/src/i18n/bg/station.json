@@ -11,13 +11,14 @@
     "noStops": "На тази гара няма спирки",
     "lineRunning": "В движение",
     "lineSuspended": "Спряно движение",
-    "houseEnds": "Разположение на сградите",
-    "houseEnds_both": "В двата края",
-    "houseEnds_start": "В началото",
-    "houseEnds_end": "В края",
+    "startExit": "Изход откъм началото",
+    "endExit": "Изход откъм края",
+    "exit_none": "Няма",
+    "exit_stairs": "Стълби",
+    "exit_house": "Станционна сграда",
     "passageMode": "Разположение на прохода",
-    "passageMode_elevated": "Надземен",
+    "passageMode_elevated": "Над коловозите",
     "passageMode_ground": "На нивото на терена",
-    "passageMode_underground": "Подземен"
+    "passageMode_under": "Под коловозите"
   }
 }

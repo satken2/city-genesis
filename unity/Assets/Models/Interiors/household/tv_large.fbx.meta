@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: MAT_ANODIZED_BLACK
+    second: {fileID: 2100000, guid: 7787cb5e650483cceff0b33b99168c77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: MAT_COVE_PLASTER
     second: {fileID: 2100000, guid: ab4186c69f4f6f753e8e36a6aac2fe1b, type: 2}
   - first:
@@ -29,11 +34,6 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: MAT_PLASTER_CREAM
     second: {fileID: 2100000, guid: 2d2f6f47c359d36bed3fbc80f10f2c85, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: MAT_SPOTLIGHT_BLACK
-    second: {fileID: 2100000, guid: 3a116bc39889ed49b61735ce6a26566e, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

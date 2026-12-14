@@ -11,13 +11,14 @@
     "noStops": "Er zijn geen haltes bij dit station",
     "lineRunning": "In dienst",
     "lineSuspended": "Buiten dienst",
-    "houseEnds": "Plaats van stationsgebouwen",
-    "houseEnds_both": "Beide uiteinden",
-    "houseEnds_start": "Begin",
-    "houseEnds_end": "Eind",
+    "startExit": "Uitgang aan beginzijde",
+    "endExit": "Uitgang aan eindzijde",
+    "exit_none": "Geen",
+    "exit_stairs": "Trap",
+    "exit_house": "Stationsgebouw",
     "passageMode": "Plaats van de verbindingsgang",
-    "passageMode_elevated": "Bovengronds (loopbrug)",
+    "passageMode_elevated": "Boven het spoor",
     "passageMode_ground": "Op maaiveld",
-    "passageMode_underground": "Ondergronds"
+    "passageMode_under": "Onder het spoor"
   }
 }

@@ -11,13 +11,14 @@
     "noStops": "Tiada hentian di stesen ini",
     "lineRunning": "Beroperasi",
     "lineSuspended": "Digantung",
-    "houseEnds": "Kedudukan bangunan stesen",
-    "houseEnds_both": "Kedua-dua hujung",
-    "houseEnds_start": "Titik mula",
-    "houseEnds_end": "Titik akhir",
+    "startExit": "Pintu keluar sisi mula",
+    "endExit": "Pintu keluar sisi akhir",
+    "exit_none": "Tiada",
+    "exit_stairs": "Tangga",
+    "exit_house": "Bangunan stesen",
     "passageMode": "Kedudukan koridor",
-    "passageMode_elevated": "Atas",
+    "passageMode_elevated": "Di atas landasan",
     "passageMode_ground": "Aras tanah",
-    "passageMode_underground": "Bawah tanah"
+    "passageMode_under": "Di bawah landasan"
   }
 }

@@ -543,6 +543,24 @@
     "startError": "Başlatılamadı. Lütfen tekrar deneyin.",
     "todaysTips": "Günün ipuçları",
     "gotIt": "Kapat",
+    "training": {
+      "label": "Zorunlu Eğitim",
+      "prev": "Geri",
+      "pages": {
+        "turnBased": {
+          "title": "Bu oyun tur tabanlıdır",
+          "description": "Yol ve bina yerleştirmek şehri hemen değiştirmez. İnşaat da ekonomi de bir tur çalıştırıldığında topluca ilerler. Turlar kendiliğinden başlar, ancak istediğiniz an zamanı durdurup sakince plan yapabilir ya da bir sonraki turu hemen başlatabilirsiniz."
+        },
+        "permanent": {
+          "title": "İnşa edilen binalar ve yollar silinemez",
+          "description": "Buldozer yalnızca inşaatı henüz başlamamış planları siler. İnşaatı başlamış bir binayı veya yolu kaldırmak için “Yık” emri verin; yıkım da inşaat gibi para ve zaman ister. İnşaata başlamadan önce yeri ve şekli iyice kontrol edin."
+        },
+        "moneyConserved": {
+          "title": "Para ne yoktan var olur ne de yok olur",
+          "description": "Şehrin ödediği inşaat masrafları ve maaşlar kaybolmaz; şirketlerin ve vatandaşların geliri olur ve şehirde dolaşır. Vergiler de bu gelirden toplanır. Şehrin parası, ihracat veya turizmle dışarıdan kazandığında artar; ithalat yaptığında ise dışarı akar."
+        }
+      }
+    },
     "items": {
       "tip1": {
         "title": "Para döner dolaşır",

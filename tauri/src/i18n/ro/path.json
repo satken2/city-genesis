@@ -125,10 +125,6 @@
       "accident": {
         "title": "Accident rutier!",
         "description": "A avut loc un accident rutier pe acest drum."
-      },
-      "noStationHouse": {
-        "title": "Nu există clădirea stației",
-        "description": "Acest peron nu aparține niciunei stații. Din fila „Clădiri de stație” a panoului de construcție a căilor ferate, trasează o linie de clădire a stației care să traverseze peronul."
       }
     },
     "tabConstructionInfo": "Lucrări de construcție",

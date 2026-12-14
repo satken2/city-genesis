@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Equipamento da estrada",
+    "platformTitle": "Equipamento da plataforma",
     "streetlight_type": "Candeeiros",
     "fence_type": "Vedações",
     "street_tree_type": "Árvores",
@@ -9,10 +10,14 @@
     "standard": "Normal",
     "overhead": "Aérea",
     "underground": "Subterrânea",
+    "simple": "Simples",
+    "full": "Completa",
     "apply": "Aplicar",
     "bench_type": "Bancos",
     "bin_type": "Papeleiras",
     "planter_type": "Floreiras",
-    "advert_type": "Publicidade"
+    "advert_type": "Publicidade",
+    "shelter_type": "Cobertura",
+    "platform_door_type": "Portas de plataforma"
   }
 }

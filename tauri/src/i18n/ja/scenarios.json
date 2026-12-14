@@ -138,6 +138,7 @@
     "chairTooltip": "就任して開始（長押し）",
     "leaveChairTooltip": "部屋を出る（長押し）",
     "mayorTitle": "市長",
-    "scenarioBriefingTitle": "シナリオ説明"
+    "scenarioBriefingTitle": "シナリオ説明",
+    "cityMap": "都市マップ"
   }
 }

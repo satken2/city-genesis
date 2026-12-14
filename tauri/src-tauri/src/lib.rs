@@ -1,5 +1,6 @@
 mod errors;
 use errors::ApiFailure;
+mod aerial;
 mod asset_manager;
 mod ipc;
 mod opening;
@@ -2206,7 +2207,7 @@ pub fn run() {
             )
                 .expect("failed to create topmenu window");
 
-            let first_launch = !loaded_settings.first_launch_presented;
+            let first_launch = loaded_settings.opening_presented_edition < opening::OPENING_EDITION;
             if first_launch && !ui_only {
                 let caption = WebviewWindowBuilder::new(app, "opening-caption", WebviewUrl::App("index.html".into()))
                     .title("City Genesis").decorations(false).transparent(true).shadow(false)
@@ -2449,6 +2450,8 @@ pub fn run() {
             asset_manager::load_asset_weights,
             asset_manager::save_asset_weights,
             asset_manager::read_asset_thumbnail,
+            aerial::read_aerial_manifest,
+            aerial::read_aerial_tile,
             client_stats::get_client_system_stats,
         ])
         .run(tauri::generate_context!())

@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Road equipment",
+    "platformTitle": "Platform equipment",
     "streetlight_type": "Streetlights",
     "fence_type": "Fences",
     "street_tree_type": "Street trees",
@@ -9,10 +10,14 @@
     "standard": "Standard",
     "overhead": "Overhead",
     "underground": "Underground",
+    "simple": "Simple",
+    "full": "Full",
     "apply": "Apply",
     "bench_type": "Benches",
     "bin_type": "Bins",
     "planter_type": "Planters",
-    "advert_type": "Advertising"
+    "advert_type": "Advertising",
+    "shelter_type": "Canopy",
+    "platform_door_type": "Platform screen doors"
   }
 }

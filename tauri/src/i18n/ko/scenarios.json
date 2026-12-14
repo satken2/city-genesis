@@ -138,6 +138,7 @@
     "chairTooltip": "취임하고 시작 (길게 누르기)",
     "leaveChairTooltip": "방 나가기 (길게 누르기)",
     "mayorTitle": "시장",
-    "scenarioBriefingTitle": "시나리오 설명"
+    "scenarioBriefingTitle": "시나리오 설명",
+    "cityMap": "도시 지도"
   }
 }

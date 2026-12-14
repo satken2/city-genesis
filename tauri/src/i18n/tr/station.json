@@ -11,13 +11,14 @@
     "noStops": "Bu istasyona bağlı durak yok",
     "lineRunning": "Seferde",
     "lineSuspended": "Askıda",
-    "houseEnds": "Bina yerleşimi",
-    "houseEnds_both": "İki uç",
-    "houseEnds_start": "Başlangıç",
-    "houseEnds_end": "Bitiş",
+    "startExit": "Başlangıç tarafı çıkışı",
+    "endExit": "Bitiş tarafı çıkışı",
+    "exit_none": "Yok",
+    "exit_stairs": "Merdiven",
+    "exit_house": "İstasyon binası",
     "passageMode": "Geçit yerleşimi",
-    "passageMode_elevated": "Üst geçit",
+    "passageMode_elevated": "Hattın üstünde",
     "passageMode_ground": "Zemin seviyesi",
-    "passageMode_underground": "Yeraltı"
+    "passageMode_under": "Hattın altında"
   }
 }

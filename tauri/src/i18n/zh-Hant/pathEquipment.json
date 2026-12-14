@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "道路設施",
+    "platformTitle": "月台設施",
     "streetlight_type": "路燈",
     "fence_type": "護欄",
     "street_tree_type": "行道樹",
@@ -9,10 +10,14 @@
     "standard": "標準",
     "overhead": "架空線路",
     "underground": "地下線路",
+    "simple": "簡易",
+    "full": "完整",
     "apply": "套用",
     "bench_type": "長椅",
     "bin_type": "垃圾桶",
     "planter_type": "花圃",
-    "advert_type": "廣告"
+    "advert_type": "廣告",
+    "shelter_type": "雨棚",
+    "platform_door_type": "月台門"
   }
 }

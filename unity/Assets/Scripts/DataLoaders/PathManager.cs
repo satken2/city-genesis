@@ -3709,6 +3709,7 @@ public partial class PathManager : BaseApiDataManager
         return new TrackNeighborInfo
         {
             PathId = other.path_id,
+            Path = other,
             Points = points,
             Width = width,
             OuterShifts = outerShifts,
@@ -6788,6 +6789,10 @@ public class PathMasterItem
     public int default_planter_type;
     public bool advert_type_allowed;
     public int default_advert_type;
+    public bool shelter_type_allowed;
+    public int default_shelter_type;
+    public bool platform_door_type_allowed;
+    public int default_platform_door_type;
     public bool utility_mode_allowed;
     public int default_utility_mode;
 

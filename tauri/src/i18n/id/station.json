@@ -11,13 +11,14 @@
     "noStops": "Tidak ada halte di stasiun ini",
     "lineRunning": "Beroperasi",
     "lineSuspended": "Layanan dihentikan sementara",
-    "houseEnds": "Penempatan gedung",
-    "houseEnds_both": "Kedua ujung",
-    "houseEnds_start": "Titik awal",
-    "houseEnds_end": "Titik akhir",
+    "startExit": "Pintu keluar sisi awal",
+    "endExit": "Pintu keluar sisi akhir",
+    "exit_none": "Tidak ada",
+    "exit_stairs": "Tangga",
+    "exit_house": "Bangunan stasiun",
     "passageMode": "Penempatan lorong",
-    "passageMode_elevated": "Di atas",
+    "passageMode_elevated": "Di atas rel",
     "passageMode_ground": "Permukaan tanah",
-    "passageMode_underground": "Bawah tanah"
+    "passageMode_under": "Di bawah rel"
   }
 }

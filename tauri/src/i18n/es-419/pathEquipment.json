@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Equipamiento vial",
+    "platformTitle": "Equipamiento de la plataforma",
     "streetlight_type": "Alumbrado",
     "fence_type": "Vallas",
     "street_tree_type": "Árboles",
@@ -9,10 +10,14 @@
     "standard": "Estándar",
     "overhead": "Aéreo",
     "underground": "Subterráneo",
+    "simple": "Sencilla",
+    "full": "Completa",
     "apply": "Aplicar",
     "bench_type": "Bancas",
     "bin_type": "Basureros",
     "planter_type": "Jardineras",
-    "advert_type": "Publicidad"
+    "advert_type": "Publicidad",
+    "shelter_type": "Marquesina",
+    "platform_door_type": "Puertas de plataforma"
   }
 }

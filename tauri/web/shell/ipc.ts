@@ -136,6 +136,8 @@ const BROADCAST_EVENTS = new Set([
   "asset_manager:models",
   "asset_manager:thumbnail",
   "asset_manager:preview",
+  "aerial:progress",
+  "aerial:finished",
   "interior:hotspot_clicked",
 ]);
 

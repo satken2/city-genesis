@@ -2,26 +2,41 @@ import { describeError } from "../../utils/errors";
 import { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMasterData } from "../../contexts/MasterDataContext";
-import type { PathData } from "../../types";
+import type { PathData, PathMasterEntry } from "../../types";
 import { fetchApi, buildApiUrl } from "../../utils/api";
 import { sendSessionReload } from "../../utils/ipc";
-import { PATH_EQUIPMENT_NONE, PATH_EQUIPMENT_STANDARD, PATH_UTILITY_UNDERGROUND } from "../../constants";
+import {
+  PATH_EQUIPMENT_FIELDS,
+  PATH_EQUIPMENT_NONE,
+  PATH_EQUIPMENT_STANDARD,
+  PATH_SHELTER_FULL,
+  PATH_SHELTER_SIMPLE,
+  PATH_UTILITY_OVERHEAD,
+  PATH_UTILITY_UNDERGROUND,
+} from "../../constants";
 
 import "./PathDetailPanel.css";
 import "./PathTrafficPanel.css";
 
-export const pathEquipmentFields = ["streetlight_type", "fence_type", "street_tree_type", "utility_mode", "bench_type", "bin_type", "planter_type", "advert_type"] as const;
-type Equipment = Pick<PathData, typeof pathEquipmentFields[number]>;
-const selection = (path: PathData): Equipment => ({
-  streetlight_type: path.streetlight_type,
-  fence_type: path.fence_type,
-  street_tree_type: path.street_tree_type,
-  utility_mode: path.utility_mode,
-  bench_type: path.bench_type,
-  bin_type: path.bin_type,
-  planter_type: path.planter_type,
-  advert_type: path.advert_type,
-});
+type AllowedField<K> = K extends `${infer Field}_allowed` ? Field : never;
+/** Equipment fields: the PathData keys whose variant master has a `<field>_allowed` flag (the PATH_EQUIPMENT_FIELDS set). */
+type EquipmentField = keyof PathData & AllowedField<keyof PathMasterEntry>;
+export const pathEquipmentFields = PATH_EQUIPMENT_FIELDS as EquipmentField[];
+type Equipment = Pick<PathData, EquipmentField>;
+const selection = (path: PathData) =>
+  Object.fromEntries(pathEquipmentFields.map(field => [field, path[field]])) as Equipment;
+
+type Choice = readonly [value: number, labelKey: string];
+const STANDARD_CHOICES: readonly Choice[] = [[PATH_EQUIPMENT_STANDARD, "pathEquipment.standard"]];
+/** Types offered besides "none" when the variant allows the field. Fields not listed offer only the standard type. */
+const FIELD_CHOICES: Partial<Record<EquipmentField, readonly Choice[]>> = {
+  utility_mode: [[PATH_UTILITY_OVERHEAD, "pathEquipment.overhead"], [PATH_UTILITY_UNDERGROUND, "pathEquipment.underground"]],
+  shelter_type: [[PATH_SHELTER_SIMPLE, "pathEquipment.simple"], [PATH_SHELTER_FULL, "pathEquipment.full"]],
+};
+
+/** Title of the equipment section and tab: platform equipment for variants with a platform, road equipment otherwise. */
+export const pathEquipmentTitleKey = (master: PathMasterEntry | undefined) =>
+  (master?.platform_width ?? 0) > 0 ? "pathEquipment.platformTitle" : "pathEquipment.title";
 
 export function PathEquipmentPanel({ path, apiBaseUrl, onSaved }: {
   path: PathData; apiBaseUrl: string; onSaved: (path: PathData) => void;
@@ -47,15 +62,15 @@ export function PathEquipmentPanel({ path, apiBaseUrl, onSaved }: {
     finally { setSaving(false); }
   }
   return <section className="agent-detail-section path-equipment-section">
-    <h3 className="agent-detail-section-title">{t("pathEquipment.title")}</h3>
+    <h3 className="agent-detail-section-title">{t(pathEquipmentTitleKey(master))}</h3>
     <div className="agent-detail-grid">
       {available.map(field => <Fragment key={field}>
         <label className="agent-detail-label" htmlFor={`path-equipment-${field}`}>{t(`pathEquipment.${field}`)}</label>
         <div className="agent-detail-value">
           <select id={`path-equipment-${field}`} className="zone-change-select" value={draft[field]} disabled={saving} onChange={e => setDraft(prev => ({ ...prev, [field]: Number(e.target.value) }))}>
             <option value={PATH_EQUIPMENT_NONE}>{t("pathEquipment.none")}</option>
-            {master?.[`${field}_allowed`] && <option value={PATH_EQUIPMENT_STANDARD}>{t(field === "utility_mode" ? "pathEquipment.overhead" : "pathEquipment.standard")}</option>}
-            {field === "utility_mode" && master?.utility_mode_allowed && <option value={PATH_UTILITY_UNDERGROUND}>{t("pathEquipment.underground")}</option>}
+            {master?.[`${field}_allowed`] && (FIELD_CHOICES[field] ?? STANDARD_CHOICES).map(([value, labelKey]) =>
+              <option key={value} value={value}>{t(labelKey)}</option>)}
           </select>
         </div>
       </Fragment>)}

@@ -3,6 +3,8 @@
     "diagnosis": "Diagnostic",
     "city_notifications": "Elaborarea politicilor",
     "city_map": "Harta orașului",
+    "mayor_office_map": "Harta orașului",
+    "aerial_capture": "Creare fotografie aeriană",
     "zone_edit": "Editarea cartierelor",
     "city_development": "Dezvoltare automată a orașului",
     "agent_detail": "Detaliile facilității",
@@ -120,7 +122,20 @@
       "west": "V"
     },
     "fitView": "Vedere de ansamblu",
-    "reload": "Reîncarcă"
+    "reload": "Reîncarcă",
+    "aerial": {
+      "photo": "Fotografie aeriană",
+      "map": "Hartă"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "Vezi harta",
+    "update": "Actualizează fotografia aeriană",
+    "confirm": "Va fi generată o imagine de înaltă rezoluție a întregului oraș. Procesul durează câteva minute.",
+    "continue": "Continuă",
+    "progress": "Se creează… {{percent}}%",
+    "cancel": "Oprește",
+    "failed": "Fotografia aeriană nu a putut fi creată."
   },
   "taskbar": {
     "menuMap": "Hartă",
@@ -260,7 +275,6 @@
     "alertAgentRoadFar": "Clădiri departe de drum",
     "alertPathConstructionShortage": "Drumuri cu construcția blocată din lipsă de fonduri",
     "alertPathAccident": "Drumuri cu accidente rutiere",
-    "alertPathNoStationHouse": "Peroane care nu aparțin unei clădiri a stației",
     "alertDisplayRuin": "Clădiri și drumuri prăbușite sau arse",
     "alertResourceWarning": "Resurse naturale aproape epuizate sau epuizate",
     "alertFacilityWarning": "Facilități publice care nu pot funcționa",

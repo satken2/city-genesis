@@ -232,6 +232,25 @@
   background: var(--ui-key-bg);
 }
 
+.tips-pager {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tips-page-count {
+  color: var(--ui-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tips-pager .tips-btn:disabled {
+  cursor: default;
+  opacity: 0.4;
+  background: var(--ui-key-bg);
+  transform: none;
+}
+
 .tips-loading {
   display: inline-flex;
   align-items: center;

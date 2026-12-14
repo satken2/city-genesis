@@ -83,7 +83,7 @@ public class LoadingOverlay : MonoBehaviour
     {
         if (GameStateManager.Instance != null)
         {
-            bool shouldShow = InteriorMode.IsLoadingTransition
+            bool shouldShow = AerialPhotoCapture.IsCapturing || InteriorMode.IsLoadingTransition
                 || (!InteriorMode.IsShowingRoom && !GameStateManager.Instance.IsWorldVisible);
             if (shouldShow && _canvasGroup.alpha < 0.01f)
             {
@@ -124,7 +124,8 @@ public class LoadingOverlay : MonoBehaviour
         bool gameStarted = GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted();
         bool interiorLoading = InteriorMode.IsLoadingTransition;
         bool roomVisible = InteriorMode.IsShowingRoom;
-        bool shouldShow = interiorLoading
+        bool capturing = AerialPhotoCapture.IsCapturing;
+        bool shouldShow = capturing || interiorLoading
             || (!roomVisible && (GameStateManager.Instance == null || !GameStateManager.Instance.IsWorldVisible));
         float targetAlpha = shouldShow ? 1f : 0f;
         if (_canvasGroup.alpha != targetAlpha)
@@ -139,9 +140,10 @@ public class LoadingOverlay : MonoBehaviour
 
         // While the opaque loading overlay hides the 3D scene or an isolated interior camera renders on top,
         // keep Camera.main enabled for LOD/streaming queries while skipping world draw.
-        bool suppressWorldDraw = InteriorMode.UsesIsolatedCamera
+        // The aerial photo renders the world through Camera.main behind the overlay, so it keeps the world drawn.
+        bool suppressWorldDraw = !capturing && (InteriorMode.UsesIsolatedCamera
             || interiorLoading
-            || (!roomVisible && gameStarted && !GameStateManager.Instance.IsWorldVisible);
+            || (!roomVisible && gameStarted && !GameStateManager.Instance.IsWorldVisible));
         SetWorldDrawSuppressed(suppressWorldDraw);
     }
 

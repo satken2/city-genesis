@@ -319,6 +319,14 @@ export const STATION_HOUSE_DEFAULT_WIDTH: number = 24.0;
 export const STATION_HOUSE_DEFAULT_DEPTH: number = 16.0;
 export const STATION_HOUSE_TRACK_CLEARANCE_MARGIN: number = 0.1;
 export const STATION_HOUSE_TRACK_SEARCH_RADIUS: number = 150.0;
+export const STATION_EXIT_NONE: string = "none";
+export const STATION_EXIT_STAIRS: string = "stairs";
+export const STATION_EXIT_HOUSE: string = "house";
+export const PASSAGE_ELEVATED: string = "elevated";
+export const PASSAGE_GROUND: string = "ground";
+export const PASSAGE_UNDER: string = "under";
+export const PASSAGE_BLOCK_MAX_HEIGHT: number = 4.0;
+export const PASSAGE_BLOCK_MAX_DEPTH: number = 1.0;
 export const CONVEYOR_MAX_NODE_DEGREE: number = 2;
 export const PATH_TANGENT_ALIGN_MAX_ANGLE_DEG: number = 20.0;
 export const RAIL_MIN_HEADWAY_MIN: number = 2.0;
@@ -476,7 +484,6 @@ export const ALERT_AGENT_NONCONFORMING: number = 2048;
 export const ALERT_AGENT_ROAD_FAR: number = 4096;
 export const ALERT_PATH_CONSTRUCTION_SHORTAGE: number = 1;
 export const ALERT_PATH_ACCIDENT: number = 2;
-export const ALERT_PATH_NO_STATION_HOUSE: number = 4;
 export const ALERT_PATH_MASK_SHIFT: number = 21;
 export const ALERT_DISPLAY_RUIN: number = 65536;
 export const ALERT_DISPLAY_RESOURCE_WARNING: number = 131072;
@@ -492,6 +499,8 @@ export const PATH_EQUIPMENT_STANDARD: number = 1;
 export const PATH_UTILITY_NONE: number = 0;
 export const PATH_UTILITY_OVERHEAD: number = 1;
 export const PATH_UTILITY_UNDERGROUND: number = 2;
+export const PATH_SHELTER_SIMPLE: number = 1;
+export const PATH_SHELTER_FULL: number = 2;
 export const PATH_APPEARANCE_STANDARD: number = 0;
 export const VARIANT_BORDER_CHECKPOINT: number = 4;
 
@@ -552,6 +561,10 @@ export const RAIL_VEHICLE_KEYS: number[] = [20, 21, 22, 23, 24];
 
 export const SHIP_VEHICLE_KEYS: number[] = [30];
 
+export const STATION_EXITS: string[] = ["none", "stairs", "house"];
+
+export const PASSAGE_MODES: string[] = ["elevated", "ground", "under"];
+
 export const GROUND_COVER_TYPES: number[] = [1, 2, 3, 4, 5, 6];
 
 export const CLIMATE_TYPES: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
@@ -580,6 +593,6 @@ export const ALERT_AGENT_ICON_BITS: number[] = [1, 8, 32, 1024, 2048, 4096];
 
 export const ALERT_AGENT_VFX_BITS: number[] = [2];
 
-export const ALERT_PATH_ICON_BITS: number[] = [1, 2, 4];
+export const ALERT_PATH_ICON_BITS: number[] = [1, 2];
 
-export const PATH_EQUIPMENT_FIELDS: string[] = ["streetlight_type", "fence_type", "street_tree_type", "utility_mode", "bench_type", "bin_type", "planter_type", "advert_type"];
+export const PATH_EQUIPMENT_FIELDS: string[] = ["streetlight_type", "fence_type", "street_tree_type", "utility_mode", "bench_type", "bin_type", "planter_type", "advert_type", "shelter_type", "platform_door_type"];

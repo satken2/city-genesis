@@ -12,7 +12,6 @@ public static class PathTunnelParts
     public const float DefaultWallWidth = 0.3f;
     private static readonly Dictionary<int, GameObject> DefaultWalls = new();
     private static readonly Dictionary<bool, GameObject> DefaultCeilings = new();
-    private static readonly Dictionary<Mesh, Mesh> PlatformsWithoutRoof = new();
 
     // Default wall/ceiling materials resolve by name (from asset packs if present); rebuild on city switches.
     static PathTunnelParts() => AssetPackStore.CityChanging += ForgetDefaultParts;
@@ -24,9 +23,6 @@ public static class PathTunnelParts
         foreach (var ceiling in DefaultCeilings.Values) if (ceiling != null) UnityEngine.Object.Destroy(ceiling);
         DefaultCeilings.Clear();
     }
-
-    // Authoring boundary separating platform floors/doors from shelters. Shelters/supports are independent members above this height.
-    public const float PlatformRoofHeight = 3.2f;
 
     public static bool IsTunnel(PathSummary path, Vector3 position)
         => TunnelSectionUtil.IsTunnelPoint(position, TunnelSectionUtil.GetClearanceHeight(path.path_variant));
@@ -106,83 +102,6 @@ public static class PathTunnelParts
                     fallbackPrefabName: $"Models/Paths/p{path.path_type}/{CeilingPart}", clipFrom: tunnel.From, clipTo: tunnel.To);
         }
         finally { PathDrawContext.PartCreated = previous; }
-    }
-
-    /// <summary>Preserve platform floors/doors; remove only independent members including shelters from underground sections.</summary>
-    public static GameObject GeneratePlatform(GameObject parent, SplineComputer spline, PathSummary path,
-        string variantBase, string typeBase, float trackOffset, bool mirror)
-    {
-        var tunnels = Ranges(spline, path);
-        var warp = PathDrawContext.Warp;
-        GameObject result = null;
-        void Draw(double from, double to)
-        {
-            result = RoadPath.CreateSplineMesh(parent, spline, variantBase + "/platform", 0f, trackOffset,
-                RoadPartHeights.PLATFORM_BASE_ABOVE_SPLINE, mirror, typeBase + "/platform",
-                stretchToWidth: false, clipFrom: from, clipTo: to, compensatePivot: false, maxTileLength: 0f);
-        }
-        foreach (var ground in Outside(0, 1, tunnels)) Draw(ground.From, ground.To);
-        try
-        {
-            PathDrawContext.Warp = new PartWarp { Shift = warp?.Shift, Scale = warp?.Scale, SourceMesh = WithoutPlatformRoof };
-            foreach (var tunnel in tunnels) Draw(tunnel.From, tunnel.To);
-        }
-        finally { PathDrawContext.Warp = warp; }
-        return result;
-    }
-
-    public static Mesh WithoutPlatformRoof(Mesh source)
-    {
-        if (PlatformsWithoutRoof.TryGetValue(source, out var cached) && cached != null) return cached;
-        var vertices = source.vertices;
-        var parents = new int[vertices.Length];
-        int Root(int vertex)
-        {
-            while (parents[vertex] != vertex) { parents[vertex] = parents[parents[vertex]]; vertex = parents[vertex]; }
-            return vertex;
-        }
-        void Join(int a, int b) => parents[Root(a)] = Root(b);
-        var positions = new Dictionary<Vector3, int>();
-        for (int i = 0; i < vertices.Length; i++)
-        {
-            parents[i] = i;
-            // Treat colocated vertices split by FBX normals/UV boundaries as the same member.
-            if (positions.TryGetValue(vertices[i], out int other)) Join(i, other);
-            else positions[vertices[i]] = i;
-        }
-        var triangles = new int[source.subMeshCount][];
-        for (int sub = 0; sub < triangles.Length; sub++)
-        {
-            triangles[sub] = source.GetTriangles(sub);
-            var indices = triangles[sub];
-            for (int i = 0; i < indices.Length; i += 3) { Join(indices[i], indices[i + 1]); Join(indices[i], indices[i + 2]); }
-        }
-        var roof = new bool[vertices.Length];
-        for (int i = 0; i < vertices.Length; i++) if (vertices[i].y > PlatformRoofHeight) roof[Root(i)] = true;
-        var mesh = UnityEngine.Object.Instantiate(source);
-        mesh.name = source.name + "_WithoutRoof";
-        Bounds bounds = default;
-        bool hasBounds = false;
-        for (int sub = 0; sub < triangles.Length; sub++)
-        {
-            var remaining = new List<int>();
-            var indices = triangles[sub];
-            for (int i = 0; i < indices.Length; i += 3)
-            {
-                if (roof[Root(indices[i])]) continue;
-                for (int j = 0; j < 3; j++)
-                {
-                    int vertex = indices[i + j];
-                    remaining.Add(vertex);
-                    if (hasBounds) bounds.Encapsulate(vertices[vertex]);
-                    else { bounds = new Bounds(vertices[vertex], Vector3.zero); hasBounds = true; }
-                }
-            }
-            mesh.SetTriangles(remaining, sub, false);
-        }
-        mesh.bounds = bounds;
-        PlatformsWithoutRoof[source] = mesh;
-        return mesh;
     }
 
     public static GameObject ResolveDefaultPart(string name)

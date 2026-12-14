@@ -104,7 +104,7 @@ public partial class RoadPlanManager
         {
             RegisterPreviewTracks(renderPoints, profiles);
             roadRenderer.UpdateSections(renderPoints, renderPoints, null, null, PathType,
-                PathSubtype, Curved, PlatformSide, LateralOffsets, TravelDirections, HouseEnds, profiles, PassageMode);
+                PathSubtype, Curved, PlatformSide, LateralOffsets, TravelDirections, Exits, profiles, PassageMode);
             return;
         }
         UpdatePreviewSections(renderPoints);
@@ -137,7 +137,7 @@ public partial class RoadPlanManager
                 ? GetMovingPreviewPoints(renderPoints, firstMoving, endMoving, placing) : null;
             RegisterPreviewTracks(renderPoints, null);
             roadRenderer.UpdateSections(renderPoints, before, moving, after, PathType,
-                PathSubtype, Curved, PlatformSide, LateralOffsets, TravelDirections, HouseEnds, passageMode: PassageMode);
+                PathSubtype, Curved, PlatformSide, LateralOffsets, TravelDirections, Exits, passageMode: PassageMode);
         }
         else
         {
@@ -163,7 +163,7 @@ public partial class RoadPlanManager
             profiles = null;
         }
         roadRenderer.RegisterPreviewTracks(committed, PathType, PathSubtype, Curved, PlatformSide, LateralOffsets,
-            TravelDirections, HouseEnds, PassageMode, pathId, profiles);
+            TravelDirections, Exits, PassageMode, pathId, profiles);
     }
 
     /// <summary>

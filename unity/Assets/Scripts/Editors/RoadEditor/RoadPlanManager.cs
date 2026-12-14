@@ -46,8 +46,10 @@ public partial class RoadPlanManager : MonoBehaviour
     /// Can only be specified during construction; ignored outside station variants.
     /// </summary>
     public int PlatformSide = Constants.PLATFORM_SIDE_OUTSIDE;
-    public string HouseEnds = "both";
-    public string PassageMode = "elevated";
+    /// <summary>Exits at the ends of the station-house path being laid.</summary>
+    public StationExits Exits;
+    /// <summary>Passage mode of the station-house path being edited. Null for a new path: the preview judges it from the line, as the core will.</summary>
+    public string PassageMode;
 
     /// <summary>
     /// Individual terrain-following override (Constants.VALUE_NONE=unset [variant default]/0=off/1=on).
@@ -381,19 +383,12 @@ public partial class RoadPlanManager : MonoBehaviour
     /// Changes during a construction session (placing/editing) immediately
     /// update the side where platforms extend.
     /// </summary>
-    public void SetPassageMode(string mode)
+    public void SetStationExits(string startExit, string endExit)
     {
-        if (mode != "elevated" && mode != "ground" && mode != "underground") return;
-        if (PassageMode == mode) return;
-        PassageMode = mode;
-        CommitShapeChange();
-    }
-
-    public void SetHouseEnds(string ends)
-    {
-        if (ends != "both" && ends != "start" && ends != "end") return;
-        if (HouseEnds == ends) return;
-        HouseEnds = ends;
+        if (System.Array.IndexOf(Constants.STATION_EXITS, startExit) < 0 || System.Array.IndexOf(Constants.STATION_EXITS, endExit) < 0) return;
+        var exits = new StationExits(startExit, endExit);
+        if (Exits.Equals(exits)) return;
+        Exits = exits;
         CommitShapeChange();
     }
 
@@ -556,7 +551,7 @@ public partial class RoadPlanManager : MonoBehaviour
 
                 points.Clear();
                 Curved = response.curved && IsCurveAllowed();
-                HouseEnds = response.house_ends ?? "both";
+                Exits = new StationExits(response.start_exit, response.end_exit);
                 PassageMode = response.passage_mode;
                 // Restore the individual terrain-following override (meaningless for height_editable=false variants).
                 PathFollowTerrainOverride = response.GetFollowTerrain();

@@ -47,8 +47,7 @@ import type {
 import {
   sendChangeState,
   sendSetPlatformSide,
-  sendSetHouseEnds,
-  sendSetPassageMode,
+  sendSetStationExits,
   sendEditPathChangeNode,
   sendEditPathChangeEmbankment,
   sendEditPathChangeLateralOffsets,
@@ -69,12 +68,14 @@ import type { PathAlignmentSummary } from "../../types";
 import { notifyRoadsChanged } from "../road/roadApi";
 import {
   DIR_BOTH,
+  PASSAGE_ELEVATED,
   PATH_BUILD_METHOD_SINGLE,
   PATH_GRID_BUILD_MAX_DIVISIONS,
   PATH_STATION_HOUSE,
   PATH_TRACK,
   PATH_VARIANT_ROPEWAY,
   PLATFORM_SIDE_OUTSIDE,
+  STATION_EXIT_HOUSE,
   TRAFFIC_HAND_LEFT,
 } from "../../constants";
 import { buildMethodsFor, DEFAULT_GRID_DIVISIONS } from "./pathBuildMethods";
@@ -259,16 +260,20 @@ export function usePathConstruction(
   // Meaningful only when a station variant with platform side selection (hasPlatformSide) is selected.
   // Set only during construction; cannot change afterward (backend restriction).
   const [platformSide, setPlatformSide] = useState<number>(PLATFORM_SIDE_OUTSIDE);
-  const [houseEnds, setHouseEnds] = useState("both");
-  const [passageMode, setPassageMode] = useState("elevated");
+  // Exits at each end of a station building path (STATION_EXIT_*). Chosen here only for new paths.
+  const [startExit, setStartExit] = useState(STATION_EXIT_HOUSE);
+  const [endExit, setEndExit] = useState(STATION_EXIT_HOUSE);
+  // Saved passage mode of the existing path being edited. New paths have none: the core chooses it on creation.
+  const [passageMode, setPassageMode] = useState(PASSAGE_ELEVATED);
   useEffect(() => {
     if (pathId == null || !apiBaseUrl) return;
     const controller = new AbortController();
-    fetchApi<{ house_ends: string; passage_mode: string }>(`${apiBaseUrl.replace(/\/+$/, "")}/api/v1/paths/${pathId}`, {
+    fetchApi<{ start_exit: string; end_exit: string; passage_mode: string }>(`${apiBaseUrl.replace(/\/+$/, "")}/api/v1/paths/${pathId}`, {
       signal: controller.signal,
     }).then((path) => {
       if (!controller.signal.aborted) {
-        setHouseEnds(path.house_ends);
+        setStartExit(path.start_exit);
+        setEndExit(path.end_exit);
         setPassageMode(path.passage_mode);
       }
     }).catch((err) => {
@@ -276,6 +281,8 @@ export function usePathConstruction(
     });
     return () => controller.abort();
   }, [apiBaseUrl, pathId]);
+  // STATE_EDIT_PATH carries passage_mode only for an existing path; Unity judges it for the preview of a new one.
+  const savedPassageMode = useMemo(() => (pathId != null ? { passage_mode: passageMode } : {}), [pathId, passageMode]);
   // Terrain-following override (-1 = unset/use variant default, 0 = disabled, 1 = enabled). Unity is the source of truth;
   // send toggles through sendEditPathSetFollowTerrain and update the value from follow_terrain
   // in edit_path:update_shape. Meaningful only for height_editable variants.
@@ -503,10 +510,6 @@ export function usePathConstruction(
     const variantData = masterData?.paths?.[variantId];
     const initialHeight = pathId == null && variantId === PATH_VARIANT_ROPEWAY ? 6 : 0;
     setHeight(initialHeight);
-    // Apply defaults only when selecting a type for new construction. Preserve continuous-placement choices and saved existing-path values.
-    const initialPassageMode = pathId == null && variantData?.type === PATH_STATION_HOUSE
-      ? variantData.default_passage_mode ?? "elevated" : passageMode;
-    setPassageMode(initialPassageMode);
     // Revert to single placement if the selected type does not support the current method.
     const method = pathId == null && buildMethodsFor(variantData?.type).includes(buildMethod)
       ? buildMethod : PATH_BUILD_METHOD_SINGLE;
@@ -520,8 +523,9 @@ export function usePathConstruction(
       // The effect below subsequently applies changes through edit_path:change_platform_side.
       // For variants without side selection, pass the same outside default used when platform_side is omitted.
       platform_side: hasPlatformSideChoice(variantData) ? platformSide : PLATFORM_SIDE_OUTSIDE,
-      house_ends: houseEnds,
-      passage_mode: initialPassageMode,
+      start_exit: startExit,
+      end_exit: endExit,
+      ...savedPassageMode,
       // Initial offsets/directions for parallel tracks, making the 3D preview show N parallel tracks.
       // The effect below applies later count/direction changes through edit_path:change_lateral_offsets.
       lateral_offsets: lateralOffsetsForVariant(variantId),
@@ -532,7 +536,7 @@ export function usePathConstruction(
     }).catch((err) => {
       console.error("[usePathConstruction] sendChangeState failed:", err);
     });
-  }, [masterData, pathId, houseEnds, passageMode, platformSide, lateralOffsetsForVariant, travelDirectionsForVariant, buildMethod, gridDivisions, sendPlacementState]);
+  }, [masterData, pathId, startExit, endExit, savedPassageMode, platformSide, lateralOffsetsForVariant, travelDirectionsForVariant, buildMethod, gridDivisions, sendPlacementState]);
 
   /** Clear variant selection and placement state, restoring Unity's normal state (panel back button). */
   const deselectVariant = useCallback(() => {
@@ -646,8 +650,9 @@ export function usePathConstruction(
       path_variant: selectedVariant,
       path_id: pathId ?? null,
       platform_side: hasPlatformSideChoice(variantData) ? platformSide : PLATFORM_SIDE_OUTSIDE,
-      house_ends: houseEnds,
-      passage_mode: passageMode,
+      start_exit: startExit,
+      end_exit: endExit,
+      ...savedPassageMode,
       initial_height: height,
       initial_embankment_height: embankmentHeight,
       initial_curved: curveMode === "curved",
@@ -659,7 +664,7 @@ export function usePathConstruction(
     }).catch((err) => {
       console.error("[usePathConstruction] sendChangeState (continue) failed:", err);
     });
-  }, [selectedVariant, masterData, pathId, houseEnds, passageMode, platformSide, height, embankmentHeight, curveMode, followTerrain, lateralOffsetsForVariant, travelDirectionsForVariant, buildMethod, gridDivisions, trackSpacingDelta, sendPlacementState]);
+  }, [selectedVariant, masterData, pathId, startExit, endExit, savedPassageMode, platformSide, height, embankmentHeight, curveMode, followTerrain, lateralOffsetsForVariant, travelDirectionsForVariant, buildMethod, gridDivisions, trackSpacingDelta, sendPlacementState]);
 
   /** Switch placement methods and ask Unity to restart placement with the new method. */
   const changeBuildMethod = useCallback((method: number) => {
@@ -773,10 +778,14 @@ export function usePathConstruction(
         align_station_tracks: (selectedVariantData?.platform_width ?? 0) > 0 && selectedVariantData?.type === PATH_TRACK,
       };
     }
+    const isStationHouse = selectedVariantData?.type === PATH_STATION_HOUSE;
     const pathData: Record<string, unknown> = {
       path_variant: selectedVariant,
-      house_ends: selectedVariantData?.type === PATH_STATION_HOUSE ? houseEnds : "both",
-      passage_mode: selectedVariantData?.type === PATH_STATION_HOUSE ? passageMode : "elevated",
+      // New paths send the exits and leave the passage mode to the core. Existing paths keep the saved passage
+      // mode; the core accepts exit changes only on their own.
+      ...(pathId == null
+        ? { start_exit: isStationHouse ? startExit : STATION_EXIT_HOUSE, end_exit: isStationHouse ? endExit : STATION_EXIT_HOUSE }
+        : { passage_mode: isStationHouse ? passageMode : PASSAGE_ELEVATED }),
       start_point: [rawPoints[0][0], rawPoints[0][1], rawPoints[0][2]],
       end_point: [rawPoints[rawPoints.length - 1][0], rawPoints[rawPoints.length - 1][1], rawPoints[rawPoints.length - 1][2]],
       curved: isCurved,
@@ -785,8 +794,6 @@ export function usePathConstruction(
     if (isSingleRailPathVariant(selectedVariantData)) {
       pathData.travel_direction = DIR_BOTH;
     }
-
-    if (pathId != null) delete pathData.house_ends;
 
     // Assign temporary IDs only for new creation.
     if (pathId == null) {
@@ -840,7 +847,7 @@ export function usePathConstruction(
       paths.push(attachedPathData(pathData, effectiveAttachedVariant, selectedVariantData?.attach_offset ?? 0));
     }
     return { paths, align_station_tracks: false };
-  }, [isLayoutBuild, currentLayout, selectedVariant, selectedVariantData, rawPoints, rawEmbankmentHeights, curveMode, startControl, endControl, rawWaypointControls, pathId, railComponents, hasPlatformSide, houseEnds, passageMode, platformSide, followTerrain, effectiveAttachedVariant]);
+  }, [isLayoutBuild, currentLayout, selectedVariant, selectedVariantData, rawPoints, rawEmbankmentHeights, curveMode, startControl, endControl, rawWaypointControls, pathId, railComponents, hasPlatformSide, startExit, endExit, passageMode, platformSide, followTerrain, effectiveAttachedVariant]);
 
   const [localCanConfirm, setLocalCanConfirm] = useState(false);
   const [maxSpanViolations, setMaxSpanViolations] = useState<PathMaxSpanViolation[]>([]);
@@ -1060,9 +1067,8 @@ export function usePathConstruction(
 
   useEffect(() => {
     if (pathId != null || selectedVariantData?.type !== PATH_STATION_HOUSE) return;
-    sendSetPassageMode(passageMode).catch(console.error);
-    sendSetHouseEnds(houseEnds).catch((err) => console.error("station preview update failed", err));
-  }, [houseEnds, passageMode, selectedVariantData, pathId]);
+    sendSetStationExits(startExit, endExit).catch((err) => console.error("station preview update failed", err));
+  }, [startExit, endExit, selectedVariantData, pathId]);
 
   /* ---- Notify Unity of platform side changes ---- */
   // When platform side toggles change for a station variant, immediately update
@@ -1343,10 +1349,10 @@ export function usePathConstruction(
     isInfrastructure,
     curveAllowed,
     isStationHouse: selectedVariantData?.type === PATH_STATION_HOUSE,
-    houseEnds,
-    setHouseEnds,
-    passageMode,
-    setPassageMode,
+    startExit,
+    setStartExit,
+    endExit,
+    setEndExit,
     hasPlatformSide,
     platformSide,
     setPlatformSide,

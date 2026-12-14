@@ -138,6 +138,7 @@
     "chairTooltip": "Hivatalba lépés és indítás (nyomva tartás)",
     "leaveChairTooltip": "Kilépés a szobából (nyomva tartás)",
     "mayorTitle": "Polgármester",
-    "scenarioBriefingTitle": "Forgatókönyv leírása"
+    "scenarioBriefingTitle": "Forgatókönyv leírása",
+    "cityMap": "Várostérkép"
   }
 }

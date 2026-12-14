@@ -3,6 +3,8 @@
     "diagnosis": "Diagnose",
     "city_notifications": "Politikkutforming",
     "city_map": "Bykart",
+    "mayor_office_map": "Bykart",
+    "aerial_capture": "Lag flyfoto",
     "zone_edit": "Rediger bydeler",
     "city_development": "Automatisk byutvikling",
     "agent_detail": "Anleggsdetaljer",
@@ -120,7 +122,20 @@
       "west": "V"
     },
     "fitView": "Vis alt",
-    "reload": "Last inn på nytt"
+    "reload": "Last inn på nytt",
+    "aerial": {
+      "photo": "Flyfoto",
+      "map": "Kart"
+    }
+  },
+  "aerialPhoto": {
+    "viewMap": "Vis kart",
+    "update": "Oppdater flyfoto",
+    "confirm": "Det lages et høyoppløst bilde av hele byen. Dette tar noen minutter.",
+    "continue": "Fortsett",
+    "progress": "Lager … {{percent}} %",
+    "cancel": "Avbryt",
+    "failed": "Kunne ikke lage flyfotoet."
   },
   "taskbar": {
     "menuMap": "Kart",
@@ -260,7 +275,6 @@
     "alertAgentRoadFar": "Bygninger langt fra vei",
     "alertPathConstructionShortage": "Veier der byggingen har stanset av pengemangel",
     "alertPathAccident": "Veier med trafikkulykke",
-    "alertPathNoStationHouse": "Plattformer uten stasjonsbygning",
     "alertDisplayRuin": "Sammenstyrtede og nedbrente bygninger og veier",
     "alertResourceWarning": "Naturressurser som snart er eller allerede er oppbrukt",
     "alertFacilityWarning": "Offentlige anlegg som ikke kan drives",

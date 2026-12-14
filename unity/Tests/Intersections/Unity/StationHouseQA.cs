@@ -48,7 +48,7 @@ public static class StationHouseQA
                 Require(Mathf.Abs(actual - test.expected) < .001f, "Station footprint placement mismatch");
             }
             foreach (int variant in new[] { 2001, 2002, 2003, 2011, 2012, 2013 })
-            foreach (string mode in new[] { "elevated", "ground", "underground" })
+            foreach (string mode in new[] { "elevated", "ground", "under" })
             {
                 bool existing = mode == "ground" ? variant == 2003 || variant == 2013 : variant == 2001 || variant == 2011;
                 string modelPath = existing ? $"p{variant}/body" : $"p20/passage_{(mode == "ground" ? "ground" : "elevated")}";
@@ -68,7 +68,8 @@ public static class StationHouseQA
                     pathType.GetField("path_id").SetValue(path, 1);
                     pathType.GetField("path_type").SetValue(path, 20);
                     pathType.GetField("path_variant").SetValue(path, variant);
-                    pathType.GetField("house_ends").SetValue(path, ends);
+                    pathType.GetField("start_exit").SetValue(path, ends == "end" ? "none" : "house");
+                    pathType.GetField("end_exit").SetValue(path, ends == "start" ? "none" : "house");
                     pathType.GetField("passage_mode").SetValue(path, mode);
                     pathType.GetField("start_point").SetValue(path, new List<object> { 0f, 0f, 0f });
                     pathType.GetField("end_point").SetValue(path, new List<object> { 0f, 0f, length * direction });
@@ -77,7 +78,8 @@ public static class StationHouseQA
                     var go = (GameObject)result.GetType().GetProperty("GeneratedObject").GetValue(result);
                     Require(go.GetComponentsInChildren<Transform>().Count(t => t.name == "House") == (ends == "both" ? 2 : 1), "Wrong number of station buildings");
                     var bridge = go.GetComponentsInChildren<MeshFilter>().Where(f => f.name.StartsWith("Models/Paths/") && f.sharedMesh != null).ToArray();
-                    if (mode == "underground")
+                    // No elevated track is crossed here, so a passage under the tracks is an underground one.
+                    if (mode == "under")
                     {
                         Require(bridge.Length == 0, "Underground passage must be invisible");
                         Require(result.GetType().GetProperty("Mesh").GetValue(result) == null, "Underground passage collider remains");

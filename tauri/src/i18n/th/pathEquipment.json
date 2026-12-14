@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "อุปกรณ์ริมถนน",
+    "platformTitle": "อุปกรณ์ชานชาลา",
     "streetlight_type": "ไฟถนน",
     "fence_type": "รั้ว",
     "street_tree_type": "ต้นไม้ริมทาง",
@@ -9,10 +10,14 @@
     "standard": "มาตรฐาน",
     "overhead": "สายอากาศ",
     "underground": "สายใต้ดิน",
+    "simple": "แบบเรียบง่าย",
+    "full": "แบบเต็มรูปแบบ",
     "apply": "ใช้",
     "bench_type": "ม้านั่ง",
     "bin_type": "ถังขยะ",
     "planter_type": "แปลงไม้ประดับ",
-    "advert_type": "ป้ายโฆษณา"
+    "advert_type": "ป้ายโฆษณา",
+    "shelter_type": "หลังคา",
+    "platform_door_type": "ประตูกั้นชานชาลา"
   }
 }

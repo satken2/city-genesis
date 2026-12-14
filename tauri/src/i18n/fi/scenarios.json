@@ -138,6 +138,7 @@
     "chairTooltip": "Astu virkaan ja aloita (pidä painettuna)",
     "leaveChairTooltip": "Poistu huoneesta (pidä painettuna)",
     "mayorTitle": "Pormestari",
-    "scenarioBriefingTitle": "Skenaarion kuvaus"
+    "scenarioBriefingTitle": "Skenaarion kuvaus",
+    "cityMap": "Kaupunkikartta"
   }
 }

@@ -638,10 +638,12 @@ public class IpcStateCoordinator : MonoBehaviour
                     travelDirections = ReadIntArray(tdObj);
                 }
             }
-            roadPlanManager.HouseEnds = ipcParams != null && ipcParams.TryGetValue("house_ends", out var he)
-                ? Convert.ToString(he) : "both";
-            roadPlanManager.PassageMode = ipcParams != null && ipcParams.TryGetValue("passage_mode", out var pm)
-                ? Convert.ToString(pm) : "elevated";
+            roadPlanManager.Exits = new StationExits(
+                ipcParams != null && ipcParams.TryGetValue("start_exit", out var startExit) ? Convert.ToString(startExit) : null,
+                ipcParams != null && ipcParams.TryGetValue("end_exit", out var endExit) ? Convert.ToString(endExit) : null);
+            // Sent only when editing an existing path; a new path's mode is judged from its line.
+            roadPlanManager.PassageMode = ipcParams != null && ipcParams.TryGetValue("passage_mode", out var pm) && pm != null
+                ? Convert.ToString(pm) : null;
             // Use the same localized rejection reason as the construction panel.
             roadPlanManager.CoastlinePlacementError = ipcParams != null && ipcParams.TryGetValue("outside_coastline_message", out var coastMessage)
                 ? Convert.ToString(coastMessage) : null;

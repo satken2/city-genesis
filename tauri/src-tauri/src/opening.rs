@@ -5,6 +5,8 @@ use tauri::{AppHandle, Emitter, LogicalPosition, LogicalSize, Manager, Monitor};
 const LAST_SCENE: u8 = 3;
 /// 字幕ウィンドウを重ねる下の黒帯の高さ(画面の高さに対する比)。Unity の `InteriorMode.CinemaBarRatio` と揃える。
 const CINEMA_BAR_RATIO: f64 = 0.125;
+/// 初回字幕の版。保存済みの版がこれより小さいと起動時に字幕を出す。プレイテストを見たプレイヤーにも製品版で見せ直すため、製品版の公開時に上げる。
+pub const OPENING_EDITION: u32 = 1;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Phase {
@@ -121,8 +123,8 @@ pub fn shown(app: &AppHandle, state: &SharedState, stage: i64) {
     } else {
         if stage == 0 {
             let mut saved = settings::load_settings(app);
-            if !saved.first_launch_presented {
-                saved.first_launch_presented = true;
+            if saved.opening_presented_edition < OPENING_EDITION {
+                saved.opening_presented_edition = OPENING_EDITION;
                 if let Err(error) = settings::save_settings(app, &saved) { log::error!("Failed to save first-launch notice state: {error}"); }
             }
         }

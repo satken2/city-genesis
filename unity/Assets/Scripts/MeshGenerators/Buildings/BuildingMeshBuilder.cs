@@ -113,7 +113,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
 
     /// <summary>
     /// Building mesh for distant (Far) rendering. Regardless of building type, stretch a distant model to the outline (<see cref="FarBuildingMeshBuilder"/>);
-    /// if unavailable, extrude the footprint into a box with height = floor count × floor height.
+    /// if unavailable, extrude the footprint into a box with height = floor count × floor height, except sites that draw their ground (<see cref="HasGroundSite"/>).
     /// Distant buildings are the most numerous, so avoid full-detail assembly followed by material replacement.
     /// During construction/demolition, use a box instead of a distant model so the unfinished state remains visible from afar:
     /// under construction as tall as the scaffolding stands, with the site's cranes (ConstructingBuildingMeshBuilder.GenerateFar); one floor under demolition.
@@ -178,6 +178,15 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
     /// Its footprint is ground with things standing on it, not the outline of one building.
     /// </summary>
     public static bool UsesPlacementPlan(int modelType) => IsOpenSpaceModel(modelType) || OpenSpaceLayout.IsFacilityModel(modelType);
+
+    /// <summary>
+    /// Whether the building draws its site's ground (sites drawn from a placement plan and ground assets). The distant shape lays that
+    /// ground on the terrain instead of standing a box (<see cref="FarBuildingMeshBuilder"/>), so it is rebuilt when the terrain arrives, as details are.
+    /// </summary>
+    public static bool HasGroundSite(int modelType) => UsesPlacementPlan(modelType) || modelType == Constants.MODEL_MODULAR_GROUND;
+
+    /// <summary>Whether the building is mostly ground from afar (ground assets, open spaces, farms): the citywide overview leaves it to the terrain instead of a box.</summary>
+    public static bool IsGroundFromAfar(int modelType) => modelType == Constants.MODEL_MODULAR_GROUND || IsOpenSpaceModel(modelType) || modelType == Constants.MODEL_FARM;
 
     private BuildingMeshResult GenerateDetailed(BuildingSummary buildingData, bool isDynamic, bool animateCrane)
     {
@@ -357,10 +366,10 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         return Constants.MODEL_MODULAR_FLAT;
     }
 
-    // 庁舎と外構が一体のため、窓に正対した平面に投影し、部屋の上下左右の
-    // いずれか同じ側に3頂点が揃う面を残す。奥行きのある外壁や窓枠もまとめて除く。
+    // 庁舎と外構が一体のため、窓に正対した平面に投影し、部屋の上下左右と奥の
+    // いずれか同じ側に3頂点が揃う面を残す。窓より外側は奥行きを問わず、外壁や窓枠もまとめて除く。
     // 生成直後の描画用メッシュの面だけを絞り、材質の並びと建物全体の境界は保つ。
-    internal static void OpenInteriorView(Mesh mesh, Vector3 right, Rect opening)
+    internal static void OpenInteriorView(Mesh mesh, Vector3 right, Rect opening, Vector3 forward, float back)
     {
         if (mesh == null) return;
         Vector3[] vertices = mesh.vertices;
@@ -373,6 +382,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
             if (x > opening.xMax) sides[i] |= 2;
             if (y < opening.yMin) sides[i] |= 4;
             if (y > opening.yMax) sides[i] |= 8;
+            if (Vector3.Dot(vertices[i], forward) < back) sides[i] |= 16;
         }
         for (int sub = 0; sub < mesh.subMeshCount; sub++)
         {

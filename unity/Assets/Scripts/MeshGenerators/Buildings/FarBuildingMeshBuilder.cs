@@ -11,6 +11,9 @@ using UnityEngine;
 ///   (wings are authored smaller than their cells and the remainder is the gap between wings), × the wing's assembled height
 ///   (MashupBuildingMeshBuilder.WingHeight), where the normal assembly draws the wing (MashupBuildingMeshBuilder.ResolveDrawnPlacement).
 ///   Wings without distant models stretch a unit cube to the occupied cells (sub-building master width×height cells).
+/// - Site that draws its ground (<see cref="BuildingMeshBuilder.HasGroundSite"/>): the floor of master draw_floor over the site the detailed mesh covers,
+///   laid on the terrain as a crop is, under everything else. A park also stands plain pyramids on it so it does not read as a flat board.
+///   Such a site with nothing to show from afar is the terrain itself, never a box.
 /// - A farm's crop: its top over the surface the plan gives it (<see cref="OpenSpaceLayout.Surface.Rows"/>), since the crop is what a field is from afar.
 /// - Plant unit: draw `{part}_far` at its authored size, scaled as the plan scales the unit, where the plan places it. Units without distant models are left out.
 ///   A unit span (<see cref="OpenSpaceLayout.Span.Unit"/>) draws `{part}_far` and its legs' `{leg}_far` piece by piece as the detailed mesh lays them.
@@ -70,7 +73,7 @@ public static class FarBuildingMeshBuilder
         return cached;
     }
 
-    /// <returns>Null for buildings without wings or distant models (caller uses an extruded footprint box).</returns>
+    /// <returns>Null for buildings without wings or distant models that do not draw their ground (caller uses an extruded footprint box).</returns>
     public static BuildingMeshResult Generate(BuildingSummary buildingData)
     {
         string prefix = BuildingMeshUtils.GetGlbPrefix1(buildingData);
@@ -79,10 +82,24 @@ public static class FarBuildingMeshBuilder
         var parts = new BuildingMeshParts();
 
         int modelType = BuildingMeshBuilder.GetModelType(buildingData);
+        bool site = BuildingMeshBuilder.HasGroundSite(modelType);
+        Vector3 center = Vector3.zero;
+        float Ground(Vector2 at) => Utils.GetGroundHeight(new Vector3(center.x + at.x, 1000f, center.z + at.y)) - center.y;
+        if (site)
+        {
+            BuildingMeshUtils.ResolveParcelContext(buildingData, out _, out center);
+            Vector2[] ground = modelType == Constants.MODEL_MODULAR_GROUND
+                ? ModularBuildingMeshBuilder.SitePolygon(buildingData, modelType, out _, out _)
+                : OpenSpaceBuildingMeshBuilder.GroundSite(buildingData, modelType);
+            Material floor = BuildingMeshUtils.ResolveFloorMaterialFromMaster(buildingData, prefix);
+            if (floor != null && ground != null && ground.Length >= 3)
+            {
+                AddSurface(new OpenSpaceLayout.Surface { Polygon = ground, Lift = ModularBodyBuilder.GROUND_OFFSET }, floor, Ground, parts);
+                if (modelType == Constants.MODEL_PARK) AddTrees(ground, center, Ground, parts);
+            }
+        }
         if (OpenSpaceLayout.IsFacilityModel(modelType))
         {
-            BuildingMeshUtils.ResolveParcelContext(buildingData, out _, out Vector3 center);
-            float Ground(Vector2 at) => Utils.GetGroundHeight(new Vector3(center.x + at.x, 1000f, center.z + at.y)) - center.y;
             OpenSpaceLayout.Plan plan = OpenSpaceBuildingMeshBuilder.FacilityPlan(buildingData, modelType);
             foreach (OpenSpaceLayout.Prop unit in plan.Props)
             {
@@ -114,18 +131,19 @@ public static class FarBuildingMeshBuilder
             }
             foreach (OpenSpaceLayout.Surface crop in plan.Surfaces)
             {
-                if (crop.Rows.HasValue) AddCrop(crop, BuildingMeshUtils.GetPartBySuffixScan(prefix, crop.Material, variantNumber), Ground, parts);
+                if (!crop.Rows.HasValue) continue;
+                GameObject part = BuildingMeshUtils.GetPartBySuffixScan(prefix, crop.Material, variantNumber);
+                Material[] materials = part != null ? BuildingMeshUtils.GetModuleMaterials(part) : null;
+                if (materials != null && materials.Length > 0) AddSurface(crop, materials[0], Ground, parts);
             }
-            // A site that keeps its terrain and has nothing to show from afar (a pasture) is the terrain itself, not a box.
-            if (parts.triangles.Count == 0 && plan.Bare) return new BuildingMeshResult(new Mesh(), new Material[0]);
         }
         else if (buildingData.sub_buildings != null && buildingData.sub_buildings.Count > 0)
         {
             // Building GO is placed at center terrain elevation; rest wings on their own terrain-height difference (same as normal assembly).
-            Vector2 center = buildingData.centerPointArray != null && buildingData.centerPointArray.Length >= 2
+            Vector2 origin = buildingData.centerPointArray != null && buildingData.centerPointArray.Length >= 2
                 ? new Vector2(buildingData.centerPointArray[0], buildingData.centerPointArray[1])
                 : Vector2.zero;
-            float centerY = Utils.GetGroundHeight(new Vector3(center.x, 1000f, center.y));
+            float centerY = Utils.GetGroundHeight(new Vector3(origin.x, 1000f, origin.y));
             foreach (SubBuildingPlacement placement in buildingData.sub_buildings)
             {
                 if (placement?.position == null || placement.position.Length < 2 || string.IsNullOrEmpty(placement.model_prefix))
@@ -136,7 +154,7 @@ public static class FarBuildingMeshBuilder
                 float halfWidth = (master?.width ?? 1f) * Constants.MASHUP_CELL_SIZE * 0.5f;
                 float halfDepth = (master?.height ?? 1f) * Constants.MASHUP_CELL_SIZE * 0.5f;
                 MashupBuildingMeshBuilder.ResolveDrawnPlacement(placement, buildingData.agent_id, out Vector2 offset, out float rotation);
-                float baseY = Utils.GetGroundHeight(new Vector3(center.x + offset.x, 1000f, center.y + offset.y)) - centerY;
+                float baseY = Utils.GetGroundHeight(new Vector3(origin.x + offset.x, 1000f, origin.y + offset.y)) - centerY;
                 GameObject model = BuildingMeshUtils.GetPartBySuffixScan(prefix, $"mashup-{placement.model_prefix}-far", variantNumber);
                 AddStretched(model, model != null ? (Rect?)null : new Rect(-halfWidth, -halfDepth, halfWidth * 2f, halfDepth * 2f),
                     MashupBuildingMeshBuilder.WingHeight(placement, prefix, variantNumber, floorHeight), Quaternion.Euler(0f, -rotation + 180f, 0f),
@@ -146,33 +164,35 @@ public static class FarBuildingMeshBuilder
         else
         {
             GameObject model = BuildingMeshUtils.GetPartBySuffixScan(prefix, "far", variantNumber);
-            if (model == null || buildingData.polygonArray == null || buildingData.polygonArray.Length < 3)
-            {
-                return null;
-            }
-            Vector2[] footprint = BuildingMeshUtils.GetFootprint(buildingData);
-            Quaternion rotation = BuildingRoadAccess.PrebuiltRotation(footprint);
-            Quaternion inverse = Quaternion.Inverse(rotation);
-            var min = new Vector2(float.MaxValue, float.MaxValue);
-            var max = new Vector2(float.MinValue, float.MinValue);
-            foreach (Vector2 point in footprint)
-            {
-                Vector3 local = inverse * new Vector3(point.x, 0f, point.y);
-                min = Vector2.Min(min, new Vector2(local.x, local.z));
-                max = Vector2.Max(max, new Vector2(local.x, local.z));
-            }
-            // 整地した敷地の帯の内側へ収める既成建物は、詳細の形と同じだけ縮める。
-            Vector3 planScale = SiteGrading.PrebuiltScale(buildingData, footprint);
-            Vector2 middle = (min + max) * .5f, half = Vector2.Scale((max - min) * .5f, new Vector2(planScale.x, planScale.z));
-            AddStretched(model, Rect.MinMaxRect(middle.x - half.x, middle.y - half.y, middle.x + half.x, middle.y + half.y),
-                Mathf.Max(1, buildingData.floors ?? 1) * floorHeight, rotation, Vector3.zero, parts);
+            if (model != null && buildingData.polygonArray != null && buildingData.polygonArray.Length >= 3) AddWhole(buildingData, model, floorHeight, parts);
         }
 
         if (parts.triangles.Count == 0)
         {
-            return null;
+            return site ? new BuildingMeshResult(new Mesh(), new Material[0]) : null;
         }
         return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(parts.ToMesh(), parts.materials.ToArray()));
+    }
+
+    /// <summary>The whole building's distant model, fitted to the footprint's bounding rectangle aligned to the front edge.</summary>
+    private static void AddWhole(BuildingSummary buildingData, GameObject model, float floorHeight, BuildingMeshParts parts)
+    {
+        Vector2[] footprint = BuildingMeshUtils.GetFootprint(buildingData);
+        Quaternion rotation = BuildingRoadAccess.PrebuiltRotation(footprint);
+        Quaternion inverse = Quaternion.Inverse(rotation);
+        var min = new Vector2(float.MaxValue, float.MaxValue);
+        var max = new Vector2(float.MinValue, float.MinValue);
+        foreach (Vector2 point in footprint)
+        {
+            Vector3 local = inverse * new Vector3(point.x, 0f, point.y);
+            min = Vector2.Min(min, new Vector2(local.x, local.z));
+            max = Vector2.Max(max, new Vector2(local.x, local.z));
+        }
+        // 整地した敷地の帯の内側へ収める既成建物は、詳細の形と同じだけ縮める。
+        Vector3 planScale = SiteGrading.PrebuiltScale(buildingData, footprint);
+        Vector2 middle = (min + max) * .5f, half = Vector2.Scale((max - min) * .5f, new Vector2(planScale.x, planScale.z));
+        AddStretched(model, Rect.MinMaxRect(middle.x - half.x, middle.y - half.y, middle.x + half.x, middle.y + half.y),
+            Mathf.Max(1, buildingData.floors ?? 1) * floorHeight, rotation, Vector3.zero, parts);
     }
 
     /// <summary>
@@ -233,21 +253,19 @@ public static class FarBuildingMeshBuilder
         }
     }
 
-    private const float CropStep = 24f;  // Longest edge of a distant crop's triangles between two readings of the ground (m).
+    private const float SurfaceStep = 24f;  // Longest edge of a distant surface's triangles between two readings of the ground (m).
 
     /// <summary>
-    /// A crop's top from afar: the surface's outline at its height above the ground read at each vertex, without the edge's side,
-    /// drawn with the top material of the crop's part.
+    /// A surface from afar (a site's ground, a crop's top): its outline at its height above the ground read at each vertex, without the edge's side.
+    /// UVs run across and along a crop's rows (<see cref="OpenSpaceLayout.Surface.Rows"/>); a surface without rows takes local XZ (1 m = 1).
     /// </summary>
-    private static void AddCrop(OpenSpaceLayout.Surface crop, GameObject part, System.Func<Vector2, float> ground, BuildingMeshParts parts)
+    private static void AddSurface(OpenSpaceLayout.Surface surface, Material material, System.Func<Vector2, float> ground, BuildingMeshParts parts)
     {
-        Material[] materials = part != null ? BuildingMeshUtils.GetModuleMaterials(part) : null;
-        if (materials == null || materials.Length == 0) return;
-        OpenSpaceBuildingMeshBuilder.Triangulate(crop, out List<Vector2> points, out List<int> source);
-        Vector2 along = crop.Rows.Value, across = new Vector2(along.y, -along.x);
+        OpenSpaceBuildingMeshBuilder.Triangulate(surface, out List<Vector2> points, out List<int> source);
+        Vector2 along = surface.Rows ?? Vector2.up, across = new Vector2(along.y, -along.x);
         int first = parts.vertices.Count;
-        List<int> triangles = parts.TrianglesFor(materials[0]);
-        foreach (var (a, b, c) in BuildingMeshBuilder.SubdivideTrianglesByEdgeLength(points, source, CropStep))
+        List<int> triangles = parts.TrianglesFor(material);
+        foreach (var (a, b, c) in BuildingMeshBuilder.SubdivideTrianglesByEdgeLength(points, source, SurfaceStep))
         {
             // Plan triangles are counterclockwise in XZ, which faces down; reverse them to face up.
             triangles.Add(first + a);
@@ -256,8 +274,64 @@ public static class FarBuildingMeshBuilder
         }
         foreach (Vector2 point in points)
         {
-            parts.vertices.Add(new Vector3(point.x, ground(point) + crop.Lift, point.y));
-            parts.uvs.Add(new Vector2(Vector2.Dot(point - crop.RowOrigin, across), Vector2.Dot(point - crop.RowOrigin, along)));
+            parts.vertices.Add(new Vector3(point.x, ground(point) + surface.Lift, point.y));
+            parts.uvs.Add(new Vector2(Vector2.Dot(point - surface.RowOrigin, across), Vector2.Dot(point - surface.RowOrigin, along)));
+        }
+    }
+
+    private const float TreeStep = 15f;              // Spacing of a park's distant pyramids, on a grid fixed to the world (m).
+    private const float TreeHalfBase = 5f;           // Half the base width of a distant pyramid (m).
+    private const float TreeHeight = 9f;             // Apex height above the ground at the pyramid's center (m).
+    private const float TreeSink = .3f;              // Base corners sit this far below the ground so slopes show no gap (m).
+    private const string TreeMaterial = "PATH_TREE"; // Plain opaque green. The trees' leaf shader needs vertex colors, which the distant mesh lacks.
+
+    /// <summary>
+    /// A park's trees from afar: a plain pyramid at each point of a grid fixed to the world whose base lies within the site, so the park
+    /// does not read as a flat board. They are not where the detailed mesh's trees are.
+    /// </summary>
+    private static void AddTrees(Vector2[] site, Vector3 center, System.Func<Vector2, float> ground, BuildingMeshParts parts)
+    {
+        Material material = AssetPackStore.LoadNamedMaterial(TreeMaterial);
+        if (material == null) return;
+        var min = new Vector2(float.MaxValue, float.MaxValue);
+        var max = new Vector2(float.MinValue, float.MinValue);
+        foreach (Vector2 point in site)
+        {
+            min = Vector2.Min(min, point);
+            max = Vector2.Max(max, point);
+        }
+        List<int> triangles = null;
+        var corners = new Vector2[4];
+        float startX = Mathf.Ceil((min.x + center.x) / TreeStep) * TreeStep - center.x;
+        float startZ = Mathf.Ceil((min.y + center.z) / TreeStep) * TreeStep - center.z;
+        for (float x = startX; x <= max.x; x += TreeStep)
+        {
+            for (float z = startZ; z <= max.y; z += TreeStep)
+            {
+                var at = new Vector2(x, z);
+                corners[0] = at + new Vector2(-TreeHalfBase, -TreeHalfBase);
+                corners[1] = at + new Vector2(TreeHalfBase, -TreeHalfBase);
+                corners[2] = at + new Vector2(TreeHalfBase, TreeHalfBase);
+                corners[3] = at + new Vector2(-TreeHalfBase, TreeHalfBase);
+                if (!OpenSpaceLayout.ContainsPolygon(site, corners)) continue;
+                var apex = new Vector3(x, ground(at) + TreeHeight, z);
+                triangles ??= parts.TrianglesFor(material);
+                for (int i = 0; i < 4; i++)
+                {
+                    // Each face has its own vertices so it shades flat, and the corners go counterclockwise in XZ, so (corner, apex, next) faces out.
+                    Vector2 a = corners[i], b = corners[(i + 1) % 4];
+                    int first = parts.vertices.Count;
+                    parts.vertices.Add(new Vector3(a.x, ground(a) - TreeSink, a.y));
+                    parts.vertices.Add(apex);
+                    parts.vertices.Add(new Vector3(b.x, ground(b) - TreeSink, b.y));
+                    parts.uvs.Add(Vector2.zero);
+                    parts.uvs.Add(Vector2.zero);
+                    parts.uvs.Add(Vector2.zero);
+                    triangles.Add(first);
+                    triangles.Add(first + 1);
+                    triangles.Add(first + 2);
+                }
+            }
         }
     }
 

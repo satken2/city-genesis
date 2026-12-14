@@ -11,13 +11,14 @@
     "noStops": "이 역에 서는 정류장이 없습니다",
     "lineRunning": "운행 중",
     "lineSuspended": "운휴",
-    "houseEnds": "역사 배치",
-    "houseEnds_both": "양쪽 끝",
-    "houseEnds_start": "시작점",
-    "houseEnds_end": "끝점",
+    "startExit": "시작점 쪽 출구",
+    "endExit": "끝점 쪽 출구",
+    "exit_none": "없음",
+    "exit_stairs": "계단",
+    "exit_house": "역사",
     "passageMode": "통로 배치",
-    "passageMode_elevated": "고가",
+    "passageMode_elevated": "선로 위",
     "passageMode_ground": "지상",
-    "passageMode_underground": "지하"
+    "passageMode_under": "선로 아래"
   }
 }

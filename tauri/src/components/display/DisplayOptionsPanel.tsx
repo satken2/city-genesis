@@ -18,7 +18,6 @@ import {
   ALERT_AGENT_VFX_BITS,
   ALERT_PATH_CONSTRUCTION_SHORTAGE,
   ALERT_PATH_ACCIDENT,
-  ALERT_PATH_NO_STATION_HOUSE,
   ALERT_PATH_ICON_BITS,
   ALERT_PATH_MASK_SHIFT,
   ALERT_DISPLAY_RUIN,
@@ -317,7 +316,6 @@ const ALERT_CARDS: { bit: number; icon: string; labelKey: string; iconFilter?: s
   ...[
     { bit: ALERT_PATH_CONSTRUCTION_SHORTAGE, icon: "alerts/road.png", labelKey: "display.alertPathConstructionShortage" },
     { bit: ALERT_PATH_ACCIDENT, icon: "alerts/car-accident.png", labelKey: "display.alertPathAccident" },
-    { bit: ALERT_PATH_NO_STATION_HOUSE, icon: "transport/t_train.png", labelKey: "display.alertPathNoStationHouse" },
   ]
     .filter((card) => ALERT_PATH_ICON_BITS.includes(card.bit))
     .map((card) => ({ ...card, bit: card.bit << ALERT_PATH_MASK_SHIFT })),

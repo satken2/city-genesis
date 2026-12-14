@@ -11,13 +11,14 @@
     "noStops": "Không có điểm dừng nào tại ga này",
     "lineRunning": "Đang chạy",
     "lineSuspended": "Tạm ngừng chạy",
-    "houseEnds": "Vị trí tòa nhà ga",
-    "houseEnds_both": "Hai đầu",
-    "houseEnds_start": "Điểm đầu",
-    "houseEnds_end": "Điểm cuối",
+    "startExit": "Lối ra phía điểm đầu",
+    "endExit": "Lối ra phía điểm cuối",
+    "exit_none": "Không có",
+    "exit_stairs": "Cầu thang",
+    "exit_house": "Nhà ga",
     "passageMode": "Vị trí lối đi",
-    "passageMode_elevated": "Trên cao",
+    "passageMode_elevated": "Phía trên đường ray",
     "passageMode_ground": "Mặt đất",
-    "passageMode_underground": "Dưới lòng đất"
+    "passageMode_under": "Phía dưới đường ray"
   }
 }

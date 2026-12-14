@@ -188,6 +188,11 @@ const commands: Record<string, Command> = {
   read_asset_thumbnail: () => {
     throw "Reading asset thumbnails is not supported in the web build";
   },
+  // 航空写真も Unity がユーザーフォルダへ書くものなので、どの都市も写真が無いものとして見せる。
+  read_aerial_manifest: () => null,
+  read_aerial_tile: () => {
+    throw "Reading aerial photos is not supported in the web build";
+  },
   log_frontend_error: (_caller, args) => console.error(`[frontend] ${String(args.message)}`),
   log_frontend_info: (_caller, args) => console.info(`[frontend] ${String(args.message)}`),
   sync_steam_achievements: () => null, // ブラウザ版は Steam と連携しない

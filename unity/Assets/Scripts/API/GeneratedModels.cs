@@ -378,9 +378,11 @@ namespace GeneratedModels
         public int utility_mode;
         /// <summary>Shared station grade reference line in the form [x, absolute elevation, z]. If empty, normal terrain following applies.</summary>
         public List<object> station_grade_profile;
-        /// <summary>Path ends with station buildings (both, start, or end).</summary>
-        public string house_ends;
-        /// <summary>Station building passage mode (elevated, ground, or underground).</summary>
+        /// <summary>Exit at the start of a station building path: none, stairs (occupies no land), or house (a station building that occupies land).</summary>
+        public string start_exit;
+        /// <summary>Exit at the end of a station building path: none, stairs, or house.</summary>
+        public string end_exit;
+        /// <summary>Station building passage mode: elevated (over the tracks), ground, or under (just below the tracks; an above-ground concourse under elevated tracks, otherwise underground). Chosen from the crossed tracks and roads when omitted on creation.</summary>
         public string passage_mode;
         /// <summary>Bench type (0 = none, 1 = standard). Saved for each road.</summary>
         public int bench_type;
@@ -390,6 +392,10 @@ namespace GeneratedModels
         public int planter_type;
         /// <summary>Advertising type (0 = none, 1 = standard). Saved for each road.</summary>
         public int advert_type;
+        /// <summary>Platform shelter type (0 = none, 1 = simple, 2 = full). Saved for each station path.</summary>
+        public int shelter_type;
+        /// <summary>Platform screen door type (0 = none, 1 = standard). Saved for each station path.</summary>
+        public int platform_door_type;
         /// <summary>Appearance (0 = standard, 1 or greater = appearance number within the variant). Saved for each path and used only for rendering.</summary>
         public int appearance;
         /// <summary>Number of vehicles parked on the street, including vehicles in dedicated parking spaces. Uses the larger of the daytime and nighttime counts.</summary>
@@ -509,9 +515,11 @@ namespace GeneratedModels
         public int utility_mode;
         /// <summary>Shared station grade reference line in the form [x, absolute elevation, z]. If empty, normal terrain following applies.</summary>
         public List<object> station_grade_profile;
-        /// <summary>Path ends with station buildings (both, start, or end).</summary>
-        public string house_ends;
-        /// <summary>Station building passage mode (elevated, ground, or underground).</summary>
+        /// <summary>Exit at the start of a station building path: none, stairs (occupies no land), or house (a station building that occupies land).</summary>
+        public string start_exit;
+        /// <summary>Exit at the end of a station building path: none, stairs, or house.</summary>
+        public string end_exit;
+        /// <summary>Station building passage mode: elevated (over the tracks), ground, or under (just below the tracks; an above-ground concourse under elevated tracks, otherwise underground). Chosen from the crossed tracks and roads when omitted on creation.</summary>
         public string passage_mode;
         /// <summary>Area (m²) of each land parcel to create along the left side, looking from start to end, when the road is completed. 0 means no parcels. Reset to 0 once the parcels are created.</summary>
         public float left_lot_area;
@@ -525,6 +533,10 @@ namespace GeneratedModels
         public int planter_type;
         /// <summary>Advertising type (0 = none, 1 = standard). Saved for each road.</summary>
         public int advert_type;
+        /// <summary>Platform shelter type (0 = none, 1 = simple, 2 = full). Saved for each station path.</summary>
+        public int shelter_type;
+        /// <summary>Platform screen door type (0 = none, 1 = standard). Saved for each station path.</summary>
+        public int platform_door_type;
         /// <summary>Appearance (0 = standard, 1 or greater = appearance number within the variant). Saved for each path and used only for rendering.</summary>
         public int appearance;
         /// <summary>Number of vehicles parked on the street, including vehicles in dedicated parking spaces. Uses the larger of the daytime and nighttime counts.</summary>
