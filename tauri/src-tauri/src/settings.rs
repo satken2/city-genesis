@@ -41,9 +41,8 @@ pub struct AppSettings {
     pub multi_display: bool,
     /// Popup monitor in multi-display mode.
     pub popup_monitor_index: usize,
-    /// 初回の案内を提示済みか。以前の確認画面を見たプレイヤーも引き継ぐ。
-    #[serde(alias = "first_launch_tutorial_prompted")]
-    pub first_launch_presented: bool,
+    /// 提示済みの初回字幕の版(`opening::OPENING_EDITION`)。0 は未提示。
+    pub opening_presented_edition: u32,
     /// Whether the player has read the first-time guide to the cockpit and icon panel to the end.
     pub hud_guide_presented: bool,
     /// ターンが終わるたびに都市の自動保存へ上書きするか。コアの終了時の自動保存はこの設定によらない。
@@ -68,7 +67,7 @@ impl Default for AppSettings {
             citizen_voice_visible: true,
             multi_display: false,
             popup_monitor_index: 0,
-            first_launch_presented: false,
+            opening_presented_edition: 0,
             hud_guide_presented: false,
             autosave: true,
         }
@@ -192,15 +191,7 @@ mod tests {
         assert_eq!(settings.language, "ja");
         assert_eq!(settings.currency_unit, None);
         assert_eq!(settings.ui_theme, "signage");
-        assert!(!settings.first_launch_presented);
-    }
-
-    #[test]
-    fn previous_first_launch_marker_survives_migration() {
-        let settings: AppSettings = serde_json::from_str(r#"{"first_launch_tutorial_prompted":true}"#).unwrap();
-        let saved = serde_json::to_string(&settings).unwrap();
-        let restored: AppSettings = serde_json::from_str(&saved).unwrap();
-        assert!(restored.first_launch_presented);
+        assert_eq!(settings.opening_presented_edition, 0);
     }
 
     #[test]

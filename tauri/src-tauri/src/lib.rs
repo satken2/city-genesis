@@ -2206,7 +2206,7 @@ pub fn run() {
             )
                 .expect("failed to create topmenu window");
 
-            let first_launch = !loaded_settings.first_launch_presented;
+            let first_launch = loaded_settings.opening_presented_edition < opening::OPENING_EDITION;
             if first_launch && !ui_only {
                 let caption = WebviewWindowBuilder::new(app, "opening-caption", WebviewUrl::App("index.html".into()))
                     .title("City Genesis").decorations(false).transparent(true).shadow(false)
