@@ -17,13 +17,13 @@ Material:
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
+  m_DoubleSidedGI: 1
   m_CustomRenderQueue: 3000
   stringTagMap:
     RenderType: Transparent
   disabledShaderPasses:
   - SHADOWCASTER
-  - DEPTHONLY
+  - DepthOnly
   - MOTIONVECTORS
   m_LockedProperties: 
   m_SavedProperties:
@@ -118,6 +118,8 @@ Material:
     - _QueueOffset: 0
     - _ReceiveShadows: 1
     - _Roughness: 1
+    - _ScreenSpaceReflections: 1
+    - _ScreenSpaceReflectionsContributeTransparent: 1
     - _Shininess: 0
     - _Smoothness: 0.905
     - _SmoothnessSource: 0
@@ -133,8 +135,8 @@ Material:
     - _XRMotionVectorsPass: 1
     - _ZWrite: 0
     m_Colors:
-    - _BaseColor: {r: 0.2600, g: 0.7400, b: 0.9100, a: 0.53}
-    - _Color: {r: 0.2600, g: 0.7400, b: 0.9100, a: 0.53}
+    - _BaseColor: {r: 0.26, g: 0.74, b: 0.91, a: 0.53}
+    - _Color: {r: 0.25999996, g: 0.74, b: 0.91, a: 0.53}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _HueVariation: {r: 1, g: 0.5, b: 0, a: 0.1}
     - _SpecColor: {r: 0.49056602, g: 0.45556632, b: 0.33090067, a: 1}
