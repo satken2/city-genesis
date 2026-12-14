@@ -38,11 +38,15 @@ internal static class HouseholdRoomLayout
         new Vector3(4f, 2.5f, 3.6f), new Vector3(5.5f, 2.5f, 4.5f), new Vector3(7f, 2.5f, 5.5f)
     };
 
+    // 玄関や外階段の張り出しを除いた、外壁が立つ本体の輪郭を返す。
+    internal static Vector2[] BodyOutline(BuildingSummary building) =>
+        ModularBuildingMeshBuilder.ResolveBodyOutline(building, BuildingMeshUtils.GetFootprint(building));
+
     // 同じ建物でも契約面積は毎期変動する。建物の間口・奥行きと貸出上限を基準に一室を選ぶ。
-    internal static Vector3 Size(int id, BuildingSummary building, MasterDataStore.AgentMasterItem master)
+    internal static Vector3 Size(int id, BuildingSummary building, MasterDataStore.AgentMasterItem master, Vector2[] outline = null)
     {
         if (master?.slum == true || master?.model_type == Constants.MODEL_HUTS) return Sizes[0];
-        var points = BuildingMeshUtils.GetFootprint(building);
+        var points = outline ?? BodyOutline(building);
         Vector2 edge = points[1] - points[0];
         Vector2 inward = new Vector2(-edge.y, edge.x).normalized;
         float depth = 0f;
