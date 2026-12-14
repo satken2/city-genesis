@@ -12,18 +12,8 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_CURTAIN_VELVET
-    second: {fileID: 2100000, guid: 13f319b6e51135fc89b9bf7c68feb5ac, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: MAT_GOLD_CORD
-    second: {fileID: 2100000, guid: 1dffa3303f518aaffb9972e37bb1242f, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: MAT_LEAF_GREEN
-    second: {fileID: 2100000, guid: 4cbe7d85103848c8d8f4e53fcd977ee3, type: 2}
+      name: MAT_HOME_PAINT
+    second: {fileID: 2100000, guid: d0b780ee078f2684408f5fad445423e5, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

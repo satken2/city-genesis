@@ -7,13 +7,8 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_PAPER_IVORY
-    second: {fileID: 2100000, guid: 0b67bd8c876f1da0d317d37c414de32b, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: MAT_WOOD_OAK
-    second: {fileID: 2100000, guid: 8dfe889168c1beb2655ff879fcf05e48, type: 2}
+      name: MAT_HOME_PAINT
+    second: {fileID: 2100000, guid: d0b780ee078f2684408f5fad445423e5, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
