@@ -366,10 +366,10 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         return Constants.MODEL_MODULAR_FLAT;
     }
 
-    // 庁舎と外構が一体のため、窓に正対した平面に投影し、部屋の上下左右の
-    // いずれか同じ側に3頂点が揃う面を残す。奥行きのある外壁や窓枠もまとめて除く。
+    // 庁舎と外構が一体のため、窓に正対した平面に投影し、部屋の上下左右と奥の
+    // いずれか同じ側に3頂点が揃う面を残す。窓より外側は奥行きを問わず、外壁や窓枠もまとめて除く。
     // 生成直後の描画用メッシュの面だけを絞り、材質の並びと建物全体の境界は保つ。
-    internal static void OpenInteriorView(Mesh mesh, Vector3 right, Rect opening)
+    internal static void OpenInteriorView(Mesh mesh, Vector3 right, Rect opening, Vector3 forward, float back)
     {
         if (mesh == null) return;
         Vector3[] vertices = mesh.vertices;
@@ -382,6 +382,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
             if (x > opening.xMax) sides[i] |= 2;
             if (y < opening.yMin) sides[i] |= 4;
             if (y > opening.yMax) sides[i] |= 8;
+            if (Vector3.Dot(vertices[i], forward) < back) sides[i] |= 16;
         }
         for (int sub = 0; sub < mesh.subMeshCount; sub++)
         {

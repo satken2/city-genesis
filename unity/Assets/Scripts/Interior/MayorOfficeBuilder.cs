@@ -565,10 +565,11 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         InteriorEnterRequest request,
         bool curtainStartsClosed)
     {
+        var roomSize = new Vector3(7.6f, 3.4f, 6.2f);
         return new InteriorViewConfig
         {
             EyeLocal = UnifiedEyeLocal,
-            RoomSize = new Vector3(7.6f, 3.4f, 6.2f),
+            RoomSize = roomSize,
             LookAtLocal = UnifiedLookAtLocal,
             MaxYawDelta = 180f,
             MinPitch = -60f,
@@ -579,9 +580,9 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
             WindowCenterLocal = new Vector3(0f, 1.85f, 3.1f),
             ExitSeatLocal = isMenuOrBackdrop || isLoadReveal ? null
                 : new Pose(ChairLocalPos + Vector3.up * 1.27f, Quaternion.Euler(13f, 180f, 0f)),
-            HasMoveBounds = true,
-            MoveBoundsMinXZ = MoveBoundsMinXZ,
-            MoveBoundsMaxXZ = MoveBoundsMaxXZ,
+            MoveAreas = new[] { Rect.MinMaxRect(MoveBoundsMinXZ.x, MoveBoundsMinXZ.y, MoveBoundsMaxXZ.x, MoveBoundsMaxXZ.y) },
+            OpeningX = new Vector2(-roomSize.x * .5f, roomSize.x * .5f),
+            OpeningBackZ = float.NegativeInfinity,
             DefaultExitTransition = (!useWindowlessShell && !placement.IsIsolated) ? "pullout_overlook" : "fade_to_default",
             CurtainStartsClosed = curtainStartsClosed,
             OpenCurtainOnReveal = !useWindowlessShell && !isMenuOrBackdrop && curtainStartsClosed,

@@ -83,9 +83,13 @@ public struct InteriorViewConfig
     public bool HasWindow;
     public Vector3 WindowCenterLocal;
     public Pose? ExitSeatLocal;
-    public bool HasMoveBounds;
-    public Vector2 MoveBoundsMinXZ;
-    public Vector2 MoveBoundsMaxXZ;
+    /// <summary>視点が動ける範囲。部屋ローカルの XZ の長方形を重ねた和で、空なら部屋のメッシュから求める。</summary>
+    public Rect[] MoveAreas;
+    /// <summary>
+    /// 窓の位置が決まった建物で面を消す範囲の左右(部屋ローカルの X)と奥(Z)。高さは床から RoomSize.y まで、窓より外側は無制限。
+    /// </summary>
+    public Vector2 OpeningX;
+    public float OpeningBackZ;
     public string DefaultExitTransition;
     public bool CurtainStartsClosed;
     public bool OpenCurtainOnReveal;

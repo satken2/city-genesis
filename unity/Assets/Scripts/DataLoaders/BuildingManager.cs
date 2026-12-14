@@ -36,6 +36,8 @@ public class BuildingManager : BaseApiDataManager
     private int? interiorBuildingId;
     private Vector3 interiorRight;
     private Rect interiorOpening;
+    private Vector3 interiorForward;
+    private float interiorBack;
     private Dictionary<Vector2Int, LodTier> cellBuildingLod = new Dictionary<Vector2Int, LodTier>();
     private Dictionary<Vector2Int, HashSet<int>> buildingIdsByCell = new Dictionary<Vector2Int, HashSet<int>>();
     private Dictionary<int, Vector2Int> buildingCellById = new Dictionary<int, Vector2Int>();
@@ -1792,7 +1794,7 @@ public class BuildingManager : BaseApiDataManager
             revision.ToString(CultureInfo.InvariantCulture), ":", parcel != null ? GetParcelKeyPart(parcel).token : "-", ":",
             ((int)lod).ToString(CultureInfo.InvariantCulture), ":", surface, ":", reclaimed, ":", yardLead, ":", BuildingMeshBuilder.SiteKey(data, lod),
             lod != DrawLod.Far && !GraphicsConfig.DetailModels ? ":far" : "",
-            data.agent_id == interiorBuildingId ? FormattableString.Invariant($":opening:{interiorRight:R}:{interiorOpening:R}") : "",
+            data.agent_id == interiorBuildingId ? FormattableString.Invariant($":opening:{interiorRight:R}:{interiorOpening:R}:{interiorForward:R}:{interiorBack:R}") : "",
         });
     }
 
@@ -1909,7 +1911,7 @@ public class BuildingManager : BaseApiDataManager
         var farWatch = System.Diagnostics.Stopwatch.StartNew();
         BuildingMeshResult meshResult = new BuildingMeshBuilder().Generate(buildingData, false, DrawLod.Far, separateExterior: true);
         if (buildingData.agent_id == interiorBuildingId)
-            BuildingMeshBuilder.OpenInteriorView(meshResult?.Mesh, interiorRight, interiorOpening);
+            BuildingMeshBuilder.OpenInteriorView(meshResult?.Mesh, interiorRight, interiorOpening, interiorForward, interiorBack);
         // Far GameObjects have no colliders, so release the generated collider mesh here.
         if (meshResult?.ColliderMesh != null && meshResult.ColliderMesh != meshResult.Mesh)
             MeshBakeService.Release(meshResult.ColliderMesh);
@@ -1994,13 +1996,16 @@ public class BuildingManager : BaseApiDataManager
 
     // 入退室時は表示中の棟だけを切り替え、
     // 後から届く棟や別のLODにも同じ条件を生成・復元時に適用する。
-    internal void SetInteriorOpening(int? buildingId, Vector3 right = default, Rect opening = default)
+    internal void SetInteriorOpening(int? buildingId, Vector3 right = default, Rect opening = default, Vector3 forward = default, float back = 0f)
     {
-        if (interiorBuildingId == buildingId && (!buildingId.HasValue || (interiorRight == right && interiorOpening == opening))) return;
+        if (interiorBuildingId == buildingId && (!buildingId.HasValue ||
+            (interiorRight == right && interiorOpening == opening && interiorForward == forward && interiorBack == back))) return;
         int? previous = interiorBuildingId;
         interiorBuildingId = buildingId;
         interiorRight = right;
         interiorOpening = opening;
+        interiorForward = forward;
+        interiorBack = back;
         if (previous != buildingId) Refresh(previous);
         Refresh(buildingId);
 
@@ -2642,7 +2647,7 @@ public class BuildingManager : BaseApiDataManager
         {
             meshResult = new BuildingMeshBuilder().Generate(buildingData, true, farShape ? DrawLod.Far : drawLod, separateExterior: true, animate: true);
             if (buildingData.agent_id == interiorBuildingId)
-                BuildingMeshBuilder.OpenInteriorView(meshResult?.Mesh, interiorRight, interiorOpening);
+                BuildingMeshBuilder.OpenInteriorView(meshResult?.Mesh, interiorRight, interiorOpening, interiorForward, interiorBack);
         }
         catch
         {
