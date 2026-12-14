@@ -6,6 +6,7 @@ using UnityEngine;
 
 /// <summary>
 /// Citywide overview. Immediately fill areas without resident detail using the same building boxes and road bands as Far rendering.
+/// Buildings that are mostly ground from afar (parks, farms, ground assets) get no box and are left to the terrain.
 /// Combine core overview lists (/buildings/overview and /paths/overview) into meshes per terrain cell,
 /// excluding buildings/roads with actual objects (Far, Normal, or Close) displayed or hidden by the display filter.
 /// Overlap lasts only until exclusions are applied; slightly shrink boxes inside actual objects and lower bands to avoid coplanar surfaces.
@@ -363,6 +364,13 @@ public class CityOverviewManager : MonoBehaviour
         return chunk;
     }
 
+    /// <summary>A building that is mostly ground from afar gets no box; the terrain stands for it (<see cref="BuildingMeshBuilder.IsGroundFromAfar"/>).</summary>
+    private static bool IsGroundFromAfar(int variant)
+    {
+        var master = MasterDataStore.Instance != null && MasterDataStore.Instance.IsInitialized ? MasterDataStore.Instance.GetAgentMaster(variant) : null;
+        return master?.model_type is int type && BuildingMeshBuilder.IsGroundFromAfar(type);
+    }
+
     private IEnumerator BuildBuildingChunk(Chunk chunk, System.Diagnostics.Stopwatch watch)
     {
         Snapshot s = snapshot;
@@ -371,7 +379,7 @@ public class CityOverviewManager : MonoBehaviour
         foreach (int i in chunk.items)
         {
             int id = s.buildingIds[i];
-            if (shownBuildings.Contains(id) || ObjectVisibilityFilter.IsHidden(InputObjectType.BUILDING, id)) continue;
+            if (shownBuildings.Contains(id) || ObjectVisibilityFilter.IsHidden(InputObjectType.BUILDING, id) || IsGroundFromAfar(s.variants[i])) continue;
             int start = s.polygonOffsets[i], end = s.polygonOffsets[i + 1];
             if (end - start < 3) continue;
             var footprint = new Vector2[end - start];

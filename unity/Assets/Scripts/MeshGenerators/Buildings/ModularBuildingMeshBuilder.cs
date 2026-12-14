@@ -31,24 +31,30 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
         int modelType = GetModelType(buildingData);
         int buildingShape = GetBuildingShape(buildingData);
 
-        Vector2[] fenceFootprint = BuildingMeshUtils.ResolveParcelContext(buildingData, out ParcelSummary parcel, out Vector3 centerPointWorld);
-
-        // For MODEL_MODULAR_GROUND without a parcel, fall back to the building footprint for fences.
-        if (fenceFootprint == null && modelType == Constants.MODEL_MODULAR_GROUND)
-        {
-            fenceFootprint = (Vector2[])footprint.Clone();
-            UnityLog.If(LocalConstants.UNITY_LOG_BUILDING,
-                () => $"[MBMB] parcel_id={buildingData.parcel_id} から fenceFootprint を取得できなかったため、building footprint をフォールバックします。");
-        }
-
-        // On a graded site the fence, tiles, and ground panel stand on the flat ground, which needs no terrain following.
-        Vector2[] flatGround = SiteGrading.Flat(buildingData, parcel, fenceFootprint, centerPointWorld);
-        if (flatGround != null) fenceFootprint = flatGround;
+        Vector2[] fenceFootprint = SitePolygon(buildingData, modelType, out Vector3 centerPointWorld, out bool graded);
 
         Material floorMaterial = BuildingMeshUtils.ResolveFloorMaterialFromMaster(buildingData, prefix);
 
-        return GenerateInternal(footprint, floors, prefix, floorHeight, visual_variant, visual_variant2, modelType, buildingShape, fenceFootprint, centerPointWorld, isDynamic && flatGround == null,
+        return GenerateInternal(footprint, floors, prefix, floorHeight, visual_variant, visual_variant2, modelType, buildingShape, fenceFootprint, centerPointWorld, isDynamic && !graded,
             floorMaterial: floorMaterial, fillFringe: BuildingMeshUtils.GetFringe(buildingData), siteOwner: buildingData);
+    }
+
+    /// <summary>
+    /// Site the fence, tiles, and ground panel cover (local XZ): the parcel, or the footprint for a ground model without one (null for other
+    /// models without one). On a graded site they stand on its flat ground (graded), which needs no terrain following.
+    /// </summary>
+    public static Vector2[] SitePolygon(BuildingSummary buildingData, int modelType, out Vector3 centerPointWorld, out bool graded)
+    {
+        Vector2[] site = BuildingMeshUtils.ResolveParcelContext(buildingData, out ParcelSummary parcel, out centerPointWorld);
+        if (site == null && modelType == Constants.MODEL_MODULAR_GROUND)
+        {
+            site = (Vector2[])BuildingMeshUtils.GetFootprint(buildingData).Clone();
+            UnityLog.If(LocalConstants.UNITY_LOG_BUILDING,
+                () => $"[MBMB] parcel_id={buildingData.parcel_id} から fenceFootprint を取得できなかったため、building footprint をフォールバックします。");
+        }
+        Vector2[] flatGround = SiteGrading.Flat(buildingData, parcel, site, centerPointWorld);
+        graded = flatGround != null;
+        return flatGround ?? site;
     }
 
     /// <summary>

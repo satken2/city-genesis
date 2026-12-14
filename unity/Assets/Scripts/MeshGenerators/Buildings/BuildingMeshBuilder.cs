@@ -113,7 +113,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
 
     /// <summary>
     /// Building mesh for distant (Far) rendering. Regardless of building type, stretch a distant model to the outline (<see cref="FarBuildingMeshBuilder"/>);
-    /// if unavailable, extrude the footprint into a box with height = floor count × floor height.
+    /// if unavailable, extrude the footprint into a box with height = floor count × floor height, except sites that draw their ground (<see cref="HasGroundSite"/>).
     /// Distant buildings are the most numerous, so avoid full-detail assembly followed by material replacement.
     /// During construction/demolition, use a box instead of a distant model so the unfinished state remains visible from afar:
     /// under construction as tall as the scaffolding stands, with the site's cranes (ConstructingBuildingMeshBuilder.GenerateFar); one floor under demolition.
@@ -178,6 +178,15 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
     /// Its footprint is ground with things standing on it, not the outline of one building.
     /// </summary>
     public static bool UsesPlacementPlan(int modelType) => IsOpenSpaceModel(modelType) || OpenSpaceLayout.IsFacilityModel(modelType);
+
+    /// <summary>
+    /// Whether the building draws its site's ground (sites drawn from a placement plan and ground assets). The distant shape lays that
+    /// ground on the terrain instead of standing a box (<see cref="FarBuildingMeshBuilder"/>), so it is rebuilt when the terrain arrives, as details are.
+    /// </summary>
+    public static bool HasGroundSite(int modelType) => UsesPlacementPlan(modelType) || modelType == Constants.MODEL_MODULAR_GROUND;
+
+    /// <summary>Whether the building is mostly ground from afar (ground assets, open spaces, farms): the citywide overview leaves it to the terrain instead of a box.</summary>
+    public static bool IsGroundFromAfar(int modelType) => modelType == Constants.MODEL_MODULAR_GROUND || IsOpenSpaceModel(modelType) || modelType == Constants.MODEL_FARM;
 
     private BuildingMeshResult GenerateDetailed(BuildingSummary buildingData, bool isDynamic, bool animateCrane)
     {

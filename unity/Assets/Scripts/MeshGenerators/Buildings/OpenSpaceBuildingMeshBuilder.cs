@@ -30,11 +30,15 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         int modelType=MasterDataStore.Instance?.GetAgentMaster(data.variant)?.model_type??Constants.MODEL_PARKING;
         var parts=new Dictionary<string,GameObject>();
         var paths=CollectParts(naming.Prefix,data.visual_variant,OpenSpaceLayout.IsFacilityModel(modelType),parts,OpenSpaceLayout.OwnFolderParts(modelType));
-        bool sized=modelType==Constants.MODEL_PARK || modelType==Constants.MODEL_PLAZA || OpenSpaceLayout.IsFacilityModel(modelType);
+        bool sized=Sized(modelType);
         var plan=sized?SizedPlan(data,modelType,paths):BuildingRoadAccessIndex.GetOpenSpacePlan(data);
         // Parks draw their thousands of trees and shrubs by instancing, plants their pipes and lights, open pits the machines in the pit. Parking lots and rotaries combine everything.
         return Build(plan,parts,center,true,BuildingMeshUtils.ResolveFloorMaterialFromMaster(data,naming.Prefix),sized?paths:null,naming.Prefix);
     }
+    /// <summary>Whether the plan is placed from the actual sizes of the parts (<see cref="SizedPlan"/>). Parking lots and rotaries are planned on a grid over the footprint.</summary>
+    static bool Sized(int modelType)=>modelType==Constants.MODEL_PARK || modelType==Constants.MODEL_PLAZA || OpenSpaceLayout.IsFacilityModel(modelType);
+    /// <summary>The site the plan covers, without placing the plan (for the distant mesh, which draws its ground).</summary>
+    public static Vector2[] GroundSite(BuildingSummary data,int modelType)=>Sized(modelType)?Site(data,modelType,false):BuildingMeshUtils.GetFootprint(data);
     /// <summary>
     /// The parking lot around a modular building whose model folder has the stall lines' material part (site_marking): the ground,
     /// the lines and planted strip, the things standing on the lot, and the fence of a lot with a gate, for combining with the
@@ -115,9 +119,22 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         return standing;
     }
     /// <summary>
-    /// Plan placed from the actual sizes of the parts in the selected model folder, so those sizes are inputs too.
-    /// Its site is the footprint, or the parcel for model types whose plan covers it (<see cref="OpenSpaceLayout.CoversParcel"/>)
+    /// Site of a plan placed from part sizes: the footprint, or the parcel for model types whose plan covers it (<see cref="OpenSpaceLayout.CoversParcel"/>)
     /// and for the parking lot around a building (lot), which the footprint stands on.
+    /// </summary>
+    static Vector2[] Site(BuildingSummary data,int modelType,bool lot)
+    {
+        Vector2[] site=BuildingMeshUtils.GetFootprint(data);
+        Vector2[] parcel=BuildingMeshUtils.ResolveParcelContext(data,out GeneratedModels.ParcelSummary summary,out Vector3 center);
+        bool coversParcel=lot || OpenSpaceLayout.CoversParcel(modelType);
+        if(coversParcel)site=OpenSpaceLayout.LotFacingRoad(parcel,site);
+        // 区画そのものを敷地にする計画と敷地いっぱいの形の建物は、整地した敷地では平らな地盤の上だけに置く。
+        var master=MasterDataStore.Instance!=null && MasterDataStore.Instance.IsInitialized?MasterDataStore.Instance.GetAgentMaster(data.variant):null;
+        Vector2[] flat=coversParcel || master?.building_shape==Constants.SHAPE_FULL?SiteGrading.Flat(data,summary,parcel,center):null;
+        return flat!=null?SiteGrading.StartAlong(flat,site[0],site[1]):site;
+    }
+    /// <summary>
+    /// Plan placed from the actual sizes of the parts in the selected model folder, so those sizes are inputs too. Its site is <see cref="Site"/>.
     /// </summary>
     static OpenSpaceLayout.Plan SizedPlan(BuildingSummary data,int modelType,Dictionary<string,string> paths,bool lot=false,ExteriorStairBuilder.Layout layout=null,OpenSpaceLayout.EntranceSite kind=OpenSpaceLayout.EntranceSite.None)
     {
@@ -128,14 +145,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         int appearance = emergency ? BuildingMeshUtils.ResolveModelId(BuildingMeshUtils.GetGlbPrefix1(data), data.visual_variant) : 0;
         float storey = emergency ? BuildingMeshUtils.GetFloorHeight(data) : 0;
         if (emergency) { Add(data.variant); Add(appearance); Add(data.floors ?? 1); Add(storey); }
-        Vector2[] footprint=BuildingMeshUtils.GetFootprint(data),site=footprint;
-        Vector2[] parcel=BuildingMeshUtils.ResolveParcelContext(data,out GeneratedModels.ParcelSummary summary,out Vector3 center);
-        bool coversParcel=lot || OpenSpaceLayout.CoversParcel(modelType);
-        if(coversParcel)site=OpenSpaceLayout.LotFacingRoad(parcel,site);
-        // 区画そのものを敷地にする計画と敷地いっぱいの形の建物は、整地した敷地では平らな地盤の上だけに置く。
-        var master=MasterDataStore.Instance!=null && MasterDataStore.Instance.IsInitialized?MasterDataStore.Instance.GetAgentMaster(data.variant):null;
-        Vector2[] flat=coversParcel || master?.building_shape==Constants.SHAPE_FULL?SiteGrading.Flat(data,summary,parcel,center):null;
-        if(flat!=null)site=SiteGrading.StartAlong(flat,site[0],site[1]);
+        Vector2[] footprint=BuildingMeshUtils.GetFootprint(data),site=Site(data,modelType,lot);
         bool entranceLot=kind!=OpenSpaceLayout.EntranceSite.None;
         if(entranceLot)
         {
