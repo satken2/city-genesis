@@ -2328,6 +2328,14 @@ public class RoadPath : IPathMeshGenerator
             obstacles = PillarClearance.NeighborProvider?.Invoke(pathData);
         var pillarBounds = PillarClearance.GetPrefabBounds(pillarPrefab);
         var capBounds = PillarClearance.GetPrefabBounds(pillarCapPrefab);
+        float postDrop = capBounds.HasValue ? Mathf.Max(0f, -capBounds.Value.min.y * pillarCapPrefab.transform.localScale.y) : 0f;
+        if (pillarCapPrefab == null && pathData.path_type == Constants.PATH_MOTORWAY)
+        {
+            // 梁のない高速道路は桁の厚みの中央で柱を止め、勾配やコンクリートの深度補正で柱の縁が路面に出るのを防ぐ。
+            var body = PathDrawContext.ResolvePrefab($"{variantBase}/body", $"{typeBase}/body", out _);
+            var mesh = body?.GetComponent<MeshFilter>()?.sharedMesh;
+            if (mesh != null) postDrop = Mathf.Max(0f, -mesh.bounds.center.y - RoadPartHeights.BODY_ABOVE_SPLINE);
+        }
         var portal = PortalPillar.Load(variantBase, typeBase, pathData.width);
         int placedCount = 0;
         // Stretch pier beams laterally by local road-width scale (track-join S curves, PathDrawContext.Warp).
@@ -2338,16 +2346,14 @@ public class RoadPath : IPathMeshGenerator
         {
             float capWidthScale = warp?.Scale != null ? warp.Scale(ClampSplinePercent(percent)) : 1f;
             if (onSupport == null)
-                return PlacePillar(container, pillarPrefab, pillarCapPrefab, pillarBounds, capBounds, obstacles, spline, percent, baseHeight, capWidthScale, portal, scaffold);
+                return PlacePillar(container, pillarPrefab, pillarCapPrefab, pillarBounds, capBounds, obstacles, spline, percent, baseHeight, postDrop, capWidthScale, portal, scaffold);
             Vector3 position = spline.EvaluatePosition(ClampSplinePercent(percent));
             float ground = Utils.GetGroundHeight(position);
-            // Exclude sites without enough height for cap bottom to reach ground (same cap-thickness definition as PlacePillar).
-            float capThickness = capBounds.HasValue ? Mathf.Max(0f, -capBounds.Value.min.y * (pillarCapPrefab != null ? pillarCapPrefab.transform.localScale.y : 1f)) : 0f;
-            if (position.y - ground + baseHeight - capThickness <= 0.1f) return false;
+            if (position.y - ground + baseHeight - postDrop <= 0.1f) return false;
             var support = new GameObject("ConstructionSupport");
             support.transform.SetParent(container.transform, false);
             support.transform.position = new Vector3(position.x, ground, position.z);
-            if (!PlacePillar(support, pillarPrefab, pillarCapPrefab, pillarBounds, capBounds, obstacles, spline, percent, baseHeight, capWidthScale, portal))
+            if (!PlacePillar(support, pillarPrefab, pillarCapPrefab, pillarBounds, capBounds, obstacles, spline, percent, baseHeight, postDrop, capWidthScale, portal))
             {
                 UnityEngine.Object.Destroy(support);
                 return false;
@@ -2363,9 +2369,7 @@ public class RoadPath : IPathMeshGenerator
         }
         if (scaffold != null)
         {
-            float capThickness = capBounds.HasValue
-                ? Mathf.Max(0f, -capBounds.Value.min.y * (pillarCapPrefab != null ? pillarCapPrefab.transform.localScale.y : 1f)) : 0f;
-            PathRepairScaffold.AddHangingDecks(scaffold, spline, pathData, pierPercents, capThickness);
+            PathRepairScaffold.AddHangingDecks(scaffold, spline, pathData, pierPercents, postDrop);
             PathRepairScaffold.Attach(container, scaffold);
         }
 
@@ -2420,7 +2424,7 @@ public class RoadPath : IPathMeshGenerator
     /// <summary>
     /// Place pillar/pillar_cap at the specified spline position.
     /// Place pillar_cap at road level (=sample point), without Y scaling.
-    /// pillar extends from below the cap by its thickness to ground (localGroundY).
+    /// 柱はスプラインから postDrop だけ下げた位置（梁の下面または桁の内部）から地面まで伸ばす。
     /// CalculatePathPoints already shifts Y by base_height, so sample.position.y is
     /// groundY + (relY - base_height) + offset; pillars extend down to ground.
     /// Rendering only; no game-logic effect.
@@ -2430,7 +2434,7 @@ public class RoadPath : IPathMeshGenerator
     /// </summary>
     private static bool PlacePillar(GameObject container, GameObject pillarPrefab, GameObject pillarCapPrefab,
         Bounds? pillarBounds, Bounds? capBounds, PillarClearance.ObstacleQuery obstacles,
-        SplineComputer spline, double percent, float baseHeight, float capWidthScale = 1f, PortalPillar portal = null,
+        SplineComputer spline, double percent, float baseHeight, float postDrop, float capWidthScale = 1f, PortalPillar portal = null,
         RepairScaffoldMesh scaffold = null)
     {
         SplineSample sample = spline.Evaluate(ClampSplinePercent(percent));
@@ -2440,8 +2444,7 @@ public class RoadPath : IPathMeshGenerator
         Quaternion rotation = Quaternion.LookRotation(forward.normalized, Vector3.up);
         Vector3 capScale = pillarCapPrefab != null ? pillarCapPrefab.transform.localScale : Vector3.one;
         capScale.x *= capWidthScale;
-        float capThickness = capBounds.HasValue ? Mathf.Max(0f, -capBounds.Value.min.y * capScale.y) : 0f;
-        Vector3 pillarPosition = sample.position + Vector3.down * capThickness;
+        Vector3 pillarPosition = sample.position + Vector3.down * postDrop;
         float height = pillarPosition.y - Utils.GetGroundHeight(sample.position);
         // No posts/caps where the surface rests on ground (surface tracks/cuttings).
         if (height + baseHeight <= 0.1f) return false;

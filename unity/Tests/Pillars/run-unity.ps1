@@ -15,7 +15,7 @@ Copy-Item -LiteralPath "$unityRoot/ProjectSettings/ProjectVersion.txt" -Destinat
 Copy-Item -LiteralPath "$PSScriptRoot/Unity/PillarQA.cs", "$unityRoot/Assets/Editor/ModelPrefabGenerator.cs", "$unityRoot/Assets/Editor/ModelImportSettings.cs" -Destination "$qaRoot/Assets/Editor" -Force
 # Assembled-pier components produced by the standard generator: portal frames (p4) and ropeway arm piers (p601).
 $synced = @('p4/pillar_leg', 'p4/pillar_crossbeam', 'p601/pillar_leg', 'p601/pillar_arm')
-foreach ($entry in $synced + @('p421/pillar', 'p421/pillar_cap', 'p601/pillar', 'p601/pillar_cap')) {
+foreach ($entry in $synced + @('p2/body', 'p2/pillar', 'p421/pillar', 'p421/pillar_cap', 'p601/pillar', 'p601/pillar_cap')) {
     $destination = Join-Path "$qaRoot/Assets/Models/Paths" (Split-Path $entry)
     New-Item -ItemType Directory -Path $destination -Force | Out-Null
     Copy-Item -LiteralPath "$unityRoot/Assets/Models/Paths/$entry.fbx" -Destination $destination -Force

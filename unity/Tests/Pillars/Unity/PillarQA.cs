@@ -37,7 +37,7 @@ public static class PillarQA
         var root = new GameObject("Pillars");
         var road = assembly.GetType("RoadPath");
         var spline = road.GetMethod("BuildSpline").Invoke(null, new object[] { root,
-            points ?? new List<Vector3> { new Vector3(-20, height, 0), new Vector3(20, height, 0) }, false });
+            points ?? new List<Vector3> { new Vector3(-20, height, 0), new Vector3(20, height, 0) }, false, null, null });
         if (construction)
             road.GetMethod("GenerateConstructionPillars").Invoke(null, new object[] { root, spline, 20f, 0f, path,
                 "Models/Paths/p" + variant, "Models/Paths/p4", (Action<GameObject, double>)((support, percent) =>
@@ -68,13 +68,16 @@ public static class PillarQA
             var masterType = assembly.GetType("MasterDataStore");
             var master = new GameObject("Master").AddComponent(masterType);
             masterType.GetField("<Instance>k__BackingField", BindingFlags.Static | BindingFlags.NonPublic).SetValue(null, master);
-            masterType.GetProperty("IsInitialized").SetValue(master, true);
+            masterType.GetField("backendInitialized", Private).SetValue(master, true);
             var item = Activator.CreateInstance(assembly.GetType("PathMasterItem"));
             Set(item, "width", 8f); Set(item, "height", 5f); Set(item, "pillar_spacing", 20f); Set(item, "height_editable", true);
             ((IDictionary)masterType.GetField("pathMasterById", Private).GetValue(master)).Add(2, item);
             var models = new GameObject("Models").AddComponent(assembly.GetType("ModelManager"));
             models.GetType().GetField("<Instance>k__BackingField", BindingFlags.Static | BindingFlags.NonPublic).SetValue(null, models);
             var cache = (IDictionary)models.GetType().GetField("_modelCache", Private).GetValue(models);
+            AssetDatabase.Refresh();
+            ModelPrefabGenerator.SyncAll();
+            MotorwayCases(cache);
             foreach (string part in new[] { "pillar", "pillar_cap" })
             {
                 var prefab = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -83,7 +86,7 @@ public static class PillarQA
                 var vertices = mesh.vertices;
                 for (int i = 0; i < vertices.Length; i++) vertices[i].y -= 0.5f;
                 mesh.vertices = vertices; mesh.RecalculateBounds(); prefab.GetComponent<MeshFilter>().sharedMesh = mesh;
-                cache.Add("Models/Paths/p2/" + part, prefab);
+                cache["Models/Paths/p2/" + part] = prefab;
             }
             manager = new GameObject("Paths").AddComponent(assembly.GetType("PathManager"));
             Call("Awake");
@@ -115,7 +118,8 @@ public static class PillarQA
             Set(curve, "end_control", new List<object> { -2000f / 3f, 0f, 10f });
             Call("SavePathToCache", curve);
             Check(pending.Contains(1), "Curve bulging out of anchor cells invalidates bridge");
-            Check(((IList)Call("GetPillarObstacles", bridge)).Count > 0, "Curve is found outside anchor cells");
+            var query = Call("GetPillarObstacles", bridge);
+            Check(((IList)query.GetType().GetMethod("Near").Invoke(query, new object[] { Vector3.zero, 2f })).Count > 0, "Curve is found outside anchor cells");
             Check(Generate(bridge) < 6, "Curved crossing removes support");
             Call("RemovePathFromCache", 3);
             Call("RemovePathFromCache", 1);
@@ -137,7 +141,7 @@ public static class PillarQA
             Check(pending.Contains(4), "Road move invalidates old arcade neighborhood");
             foreach (int id in new[] { 1, 2, 4 }) Call("RemovePathFromCache", id);
             PortalCases(master, masterType, cache);
-            File.WriteAllText(result, "PASS: Unity pillar placement, add/move/remove, data-only neighbor, LOD invalidation, curve cells, registration order, railway; real FBX portal, road widths, low beam, sidewalk legs, median piers, span limit, terrain, construction, preview render, ropeway ㄱ piers");
+            File.WriteAllText(result, "PASS: Unity pillar placement, two-lane motorway deck clearance, add/move/remove, data-only neighbor, LOD invalidation, curve cells, registration order, railway; real FBX portal, road widths, low beam, sidewalk legs, median piers, span limit, terrain, construction, preview render, ropeway ㄱ piers");
             EditorApplication.Exit(0);
         }
         catch (Exception ex)
@@ -146,6 +150,47 @@ public static class PillarQA
             Debug.LogException(ex); EditorApplication.Exit(1);
         }
     }
+
+    static void MotorwayCases(IDictionary cache)
+    {
+        const string folder = "Models/Paths/p2";
+        foreach (var part in new[] { "pillar", "body" })
+            cache[folder + "/" + part] = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/" + folder + "/" + part + ".prefab");
+        var road = assembly.GetType("RoadPath");
+        float lift = (float)assembly.GetType("RoadPartHeights").GetField("BODY_ABOVE_SPLINE").GetRawConstantValue();
+        foreach (float grade in new[] { .08f, -.08f, 0f })
+        {
+            var start = new Vector3(-30, 10 - 30 * grade, 0);
+            var end = new Vector3(30, 10 + 30 * grade, 0);
+            var path = Path(30, start, end, 100);
+            Set(path, "width", 7f);
+            var root = new GameObject("Motorway");
+            var spline = road.GetMethod("BuildSpline").Invoke(null, new object[] { root, new List<Vector3> { start, end }, false, null, null });
+            road.GetMethod("GeneratePillars").Invoke(null, new object[] { root, spline, 40f, 0f, path,
+                "Models/Paths/p100", folder, false, false });
+            var posts = root.GetComponentsInChildren<MeshFilter>();
+            Check(posts.Length == 3, "Two-lane motorway supports");
+            var post = posts.Select(WorldBounds).OrderBy(b => Mathf.Abs(b.center.x)).First();
+            var method = road.GetMethod("CreateSplineMesh");
+            var args = new object[] { root, spline, folder + "/body", 7f, 0f, lift }
+                .Concat(method.GetParameters().Skip(6).Select(p => p.DefaultValue)).ToArray();
+            var body = (GameObject)method.Invoke(null, args);
+            var filter = body.GetComponentInChildren<MeshFilter>();
+            // 道路の勾配を差し引いた座標で、水平な柱の上端のうち路面に最も近い下り側の角を調べる。
+            var ys = filter.sharedMesh.vertices.Select(filter.transform.TransformPoint).Select(v => v.y - grade * v.x).ToArray();
+            float surface = ys.Max();
+            float depth = surface - ys.Min();
+            float clearance = surface - (post.max.y - grade * post.center.x + Mathf.Abs(grade) * post.extents.x);
+            Debug.Log($"Motorway grade={grade} clearance={clearance} foot={post.min.y} depth={depth}");
+            Check(clearance > depth * .25f && clearance < depth * .75f, "Motorway post ends inside girder: " + clearance);
+            Check(post.min.y <= .005f && post.min.y > -.1f, "Motorway post contacts ground");
+            UnityEngine.Object.DestroyImmediate(root);
+        }
+    }
+
+    static bool Intersects(Bounds bounds, object obstacles)
+        => (bool)assembly.GetType("PillarClearance").GetMethod("Intersects", new[] { typeof(Bounds), obstacles.GetType() })
+            .Invoke(null, new object[] { bounds, obstacles });
 
     static Bounds WorldBounds(MeshFilter filter)
     {
@@ -157,8 +202,6 @@ public static class PillarQA
 
     static void PortalCases(object master, Type masterType, IDictionary cache)
     {
-        AssetDatabase.Refresh();
-        ModelPrefabGenerator.SyncAll();
         foreach (string entry in new[] { "p4/pillar_leg", "p4/pillar_crossbeam", "p421/pillar", "p421/pillar_cap" })
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Models/Paths/" + entry + ".prefab");
@@ -238,7 +281,7 @@ public static class PillarQA
             var root = new GameObject("Ropeway");
             var road = assembly.GetType("RoadPath");
             var spline = road.GetMethod("BuildSpline").Invoke(null, new object[] { root,
-                new List<Vector3> { new Vector3(-20, 15, 0), new Vector3(20, 15, 0) }, false });
+                new List<Vector3> { new Vector3(-20, 15, 0), new Vector3(20, 15, 0) }, false, null, null });
             road.GetMethod("GeneratePillars").Invoke(null, new object[] { root, spline, 20f, 0f, ropeway,
                 "Models/Paths/p601", "Models/Paths/p6", false, false });
             return root;
@@ -268,8 +311,7 @@ public static class PillarQA
         {
             var bounds = WorldBounds(post);
             Check(Mathf.Abs(bounds.min.y) < .005f, "ㄱ post contacts ground");
-            Check(!(bool)assembly.GetType("PillarClearance").GetMethod("Intersects").Invoke(null,
-                new object[] { bounds, obstacles }), "ㄱ post clears the road");
+            Check(!Intersects(bounds, obstacles), "ㄱ post clears the road");
             Check(Mathf.Abs(bounds.center.z) - bounds.extents.z >= 4f - .005f, "ㄱ post stands outside the ropeway band");
             float reach = Mathf.Abs(bounds.center.z) + bounds.extents.z;
             Check(reach <= 12f + .01f, "Arm within MaxArm: " + reach);
@@ -316,8 +358,7 @@ public static class PillarQA
         foreach (var leg in legs)
         {
             Check(Mathf.Abs(WorldBounds(leg).min.y) < .005f, "Leg contacts ground");
-            Check(!(bool)assembly.GetType("PillarClearance").GetMethod("Intersects").Invoke(null,
-                new object[] { WorldBounds(leg), obstacles }), "Portal legs must clear every corridor");
+            Check(!Intersects(WorldBounds(leg), obstacles), "Portal legs must clear every corridor");
         }
         return legs;
     }
@@ -368,8 +409,7 @@ public static class PillarQA
             Check(root.GetComponentsInChildren<MeshFilter>().Length == 9, "Rotated railway gets three portals at " + angle);
             var obstacles = Call("GetPillarObstacles", bridge);
             foreach (var part in root.GetComponentsInChildren<MeshFilter>())
-                Check(!(bool)assembly.GetType("PillarClearance").GetMethod("Intersects").Invoke(null,
-                    new object[] { WorldBounds(part), obstacles }), "Rotated portal clearance at " + angle);
+                Check(!Intersects(WorldBounds(part), obstacles), "Rotated portal clearance at " + angle);
             UnityEngine.Object.DestroyImmediate(root);
         }
     }
