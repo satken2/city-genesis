@@ -50,6 +50,7 @@ public sealed class InteriorHotspot : MonoBehaviour
     private float cueVisibility;
     private bool hovered;
     private bool highlightWhenNotInteractable;
+    private bool highlightOnHover = true;
     private Material hoverPreview;
 
     private sealed class RendererEntry
@@ -65,7 +66,8 @@ public sealed class InteriorHotspot : MonoBehaviour
         bool interactable = true,
         float holdDuration = 0f,
         bool showIdleCue = false,
-        bool highlightWhenNotInteractable = false)
+        bool highlightWhenNotInteractable = false,
+        bool highlightOnHover = true)
     {
         HotspotId = hotspotId;
         TooltipLabel = tooltipLabel;
@@ -73,6 +75,7 @@ public sealed class InteriorHotspot : MonoBehaviour
         HoldDuration = holdDuration;
         ShowIdleCue = showIdleCue;
         this.highlightWhenNotInteractable = highlightWhenNotInteractable;
+        this.highlightOnHover = highlightOnHover;
         CaptureOriginals();
         EnsureColliders();
     }
@@ -162,7 +165,7 @@ public sealed class InteriorHotspot : MonoBehaviour
             RendererEntry entry = entries[i];
             if (entry.Renderer == null) continue;
             if (updateVisibility) entry.Renderer.enabled = hoverPreview == null || hovered;
-            if (!hovered)
+            if (!hovered || (!highlightOnHover && hoverPreview == null))
             {
                 entry.Renderer.sharedMaterials = entry.Originals;
                 continue;

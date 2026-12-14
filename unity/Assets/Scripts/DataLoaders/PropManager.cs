@@ -827,6 +827,13 @@ public class PropManager : BaseApiDataManager
         chunk.points = combined; chunk.detailResident = wanted; chunk.dirty = true; chunk.revision++;
     }
 
+    /// <summary>Whether prop batches and GPU forest patches have caught up to the current camera and distance settings.</summary>
+    public bool IsDrawLodReadyForCapture(Camera cam) =>
+        !visible || cam == null
+        || (!HasPendingDrawWork
+            && lastPassDistanceVersion == LodCamera.Version
+            && lastPassCamera == cam.transform.position);
+
     private IEnumerator DrawWorker()
     {
         while (true)
@@ -962,8 +969,12 @@ public class PropManager : BaseApiDataManager
                 }
                 else lastPassCamera = Vector3.positiveInfinity;
             }
-            if (GameStateManager.Instance != null && GameStateManager.Instance.IsInitialLoading && HasPendingDrawWork) continue;
-            for (int i = 1; i < DrawLodConfig.REEVALUATE_INTERVAL_FRAMES; i++) yield return null;
+            if (((GameStateManager.Instance != null && GameStateManager.Instance.IsInitialLoading) || AerialPhotoCapture.IsCapturing) && HasPendingDrawWork) continue;
+            for (int i = 1; i < DrawLodConfig.REEVALUATE_INTERVAL_FRAMES; i++)
+            {
+                yield return null;
+                if (AerialPhotoCapture.IsCapturing) break;
+            }
         }
     }
     /// <summary>

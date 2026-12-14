@@ -412,6 +412,8 @@ public class BuildingManager : BaseApiDataManager
         evictionOrder.Clear();
         evictionCursor = 0;
         loadedCellsRevision++;
+        lastDrawLodVersion = -1;
+        lastDrawLodLoadedRevision = -1;
         DrawLodStats.ResetCounts(DrawLodStats.Category.Building);
     }
 
@@ -1378,9 +1380,21 @@ public class BuildingManager : BaseApiDataManager
 
     /// <summary>描画範囲・投影と移動状態の変化を記録する。</summary>
     private LodViewState drawViewState;
+    private bool isReevaluatingDrawLod;
+    private Vector3 lastDrawLodPos;
+    private int lastDrawLodVersion = -1;
+    private int lastDrawLodLoadedRevision = -1;
 
     /// <summary>Snapshot of IDs for one reevaluation pass, avoiding dictionary enumeration across yields.</summary>
     private readonly List<int> drawLodScanIds = new List<int>();
+
+    /// <summary>Whether render LOD reevaluation has finished for the current camera position, distance settings, and loaded cells.</summary>
+    public bool IsDrawLodReadyForCapture(Camera cam) =>
+        cam == null || loadedCells.Count == 0
+        || (!isReevaluatingDrawLod
+            && lastDrawLodVersion == LodCamera.Version
+            && lastDrawLodLoadedRevision == loadedCellsRevision
+            && (cam.transform.position - lastDrawLodPos).sqrMagnitude < 1f);
 
     /// <summary>
     /// Persistent worker reevaluating render LOD for buildings in loaded cells as the camera moves.
@@ -1393,43 +1407,67 @@ public class BuildingManager : BaseApiDataManager
         var watch = new System.Diagnostics.Stopwatch();
         while (true)
         {
-            for (int i = 0; i < DrawLodConfig.REEVALUATE_INTERVAL_FRAMES; i++) yield return null;
+            for (int i = 0; i < DrawLodConfig.REEVALUATE_INTERVAL_FRAMES; i++)
+            {
+                yield return null;
+                if (AerialPhotoCapture.IsCapturing) break;
+            }
             if (LodCamera.Fast || loadedCells.Count == 0) continue;
             Camera cam = Camera.main;
             if (cam == null) continue;
-            if (!drawViewState.UpdateDetail(cam)) continue;
+            int scanLoadedRevision = loadedCellsRevision;
+            bool captureRescan = AerialPhotoCapture.IsCapturing && lastDrawLodLoadedRevision != scanLoadedRevision;
+            if (!drawViewState.UpdateDetail(cam) && !captureRescan) continue;
 
-            drawLodScanIds.Clear();
-            foreach (var cell in loadedCells)
-                if (buildingIdsByCell.TryGetValue(cell, out HashSet<int> ids)) drawLodScanIds.AddRange(ids);
-            RenderWorkScheduler.CountEvent("building.lodScanned", drawLodScanIds.Count);
-
+            int scanVersion = LodCamera.Version;
             Vector3 camPos = cam.transform.position;
-            float tanHalfFov = DrawLodEvaluator.GetTanHalfFov(cam);
-            bool ortho = cam.orthographic;
-            float slice = PerformanceConfig.SliceBudgetMs;
-            watch.Restart();
-            for (int i = 0; i < drawLodScanIds.Count; i++)
+            Vector3 scanPos = camPos;
+            bool aborted = false;
+            isReevaluatingDrawLod = true;
+            try
             {
-                bool heavy = ReevaluateBuildingDrawLod(drawLodScanIds[i], camPos, tanHalfFov, ortho);
-                if ((heavy || (i & 31) == 31) && watch.Elapsed.TotalMilliseconds > slice)
+                drawLodScanIds.Clear();
+                foreach (var cell in loadedCells)
+                    if (buildingIdsByCell.TryGetValue(cell, out HashSet<int> ids)) drawLodScanIds.AddRange(ids);
+                RenderWorkScheduler.CountEvent("building.lodScanned", drawLodScanIds.Count);
+
+                float tanHalfFov = DrawLodEvaluator.GetTanHalfFov(cam);
+                bool ortho = cam.orthographic;
+                float slice = PerformanceConfig.SliceBudgetMs;
+                watch.Restart();
+                for (int i = 0; i < drawLodScanIds.Count; i++)
                 {
-                    yield return RenderWorkScheduler.Continue;
-                    watch.Restart();
-                    cam = Camera.main;
-                    if (cam == null || LodCamera.Fast)
+                    bool heavy = ReevaluateBuildingDrawLod(drawLodScanIds[i], camPos, tanHalfFov, ortho);
+                    if ((heavy || (i & 31) == 31) && watch.Elapsed.TotalMilliseconds > slice)
                     {
-                        // Clear the recorded camera state so buildings not reached in this scan are picked up next time.
-                        drawViewState = default;
-                        break;
+                        yield return RenderWorkScheduler.Continue;
+                        watch.Restart();
+                        cam = Camera.main;
+                        if (cam == null || LodCamera.Fast)
+                        {
+                            // Clear the recorded camera state so buildings not reached in this scan are picked up next time.
+                            drawViewState = default;
+                            aborted = true;
+                            break;
+                        }
+                        camPos = cam.transform.position;
+                        tanHalfFov = DrawLodEvaluator.GetTanHalfFov(cam);
+                        ortho = cam.orthographic;
+                        slice = PerformanceConfig.SliceBudgetMs;
                     }
-                    camPos = cam.transform.position;
-                    tanHalfFov = DrawLodEvaluator.GetTanHalfFov(cam);
-                    ortho = cam.orthographic;
-                    slice = PerformanceConfig.SliceBudgetMs;
                 }
+                drawLodScanIds.Clear();
             }
-            drawLodScanIds.Clear();
+            finally
+            {
+                isReevaluatingDrawLod = false;
+            }
+            if (!aborted)
+            {
+                lastDrawLodPos = scanPos;
+                lastDrawLodVersion = scanVersion;
+                lastDrawLodLoadedRevision = scanLoadedRevision;
+            }
         }
     }
 

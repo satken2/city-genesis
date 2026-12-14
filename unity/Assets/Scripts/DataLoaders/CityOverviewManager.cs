@@ -123,7 +123,7 @@ public class CityOverviewManager : MonoBehaviour
 
     private void Update()
     {
-        if (snapshot == null || Time.frameCount % SCAN_INTERVAL_FRAMES != 0) return;
+        if (snapshot == null || (Time.frameCount % SCAN_INTERVAL_FRAMES != 0 && !AerialPhotoCapture.IsCapturing)) return;
         scanBuildings.Clear();
         buildingManager?.CollectShownBuildingIds(scanBuildings);
         MarkChanged(scanBuildings, shownBuildings, snapshot.buildingCells, buildingChunks);

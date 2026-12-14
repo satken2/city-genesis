@@ -1139,15 +1139,34 @@ public partial class PathManager : BaseApiDataManager
     private readonly HashSet<int> hiddenFarPathIds = new HashSet<int>();
     private readonly List<(float distance, int id)> drawLodChangeIds = new List<(float distance, int id)>();
     private readonly System.Diagnostics.Stopwatch drawLodScanWatch = new System.Diagnostics.Stopwatch();
+    private bool rescanAfterBatch;
+    private bool isReevaluatingDrawLod;
+    private Vector3 lastDrawLodPos;
+    private int lastDrawLodVersion = -1;
+    private int pathActivationRevision;
+    private int lastDrawLodActivationRevision = -1;
+
+    /// <summary>Whether path render LOD reevaluation has finished for the current camera position, distance settings, and completed batches.</summary>
+    public bool IsDrawLodReadyForCapture(Camera cam) =>
+        cam == null || (pathObjectsCache.Count == 0 && hiddenFarPathIds.Count == 0)
+        || (!isReevaluatingDrawLod && !rescanAfterBatch && !isLodPathBatchActive
+            && lastDrawLodVersion == LodCamera.Version
+            && lastDrawLodActivationRevision == pathActivationRevision
+            && (cam.transform.position - lastDrawLodPos).sqrMagnitude < 1f);
 
     private IEnumerator PathDrawLodReevaluationWorker()
     {
         int nextScanFrame = 0;
-        bool rescanAfterBatch = false;
         float moveSqr = DrawLodConfig.REEVALUATE_CAMERA_MOVE_DISTANCE * DrawLodConfig.REEVALUATE_CAMERA_MOVE_DISTANCE;
         while (true)
         {
-            while (Time.frameCount < nextScanFrame) yield return null;
+            bool waited = false;
+            while (Time.frameCount < nextScanFrame && !AerialPhotoCapture.IsCapturing)
+            {
+                waited = true;
+                yield return null;
+            }
+            if (!waited) yield return null;
             nextScanFrame = Time.frameCount + DrawLodConfig.REEVALUATE_INTERVAL_FRAMES;
             // Roads left to a batch stay mismatched if it is canceled before building them, so rescan once it ends even without movement.
             if (rescanAfterBatch && !isLodPathBatchActive)
@@ -1159,72 +1178,90 @@ public partial class PathManager : BaseApiDataManager
 
             Camera cam = Camera.main;
             if (cam == null) continue;
-            if (LodCamera.Fast || !drawViewState.UpdateProjection(cam, DrawLodConfig.REEVALUATE_CAMERA_MOVE_DISTANCE)) continue;
+            int scanActivationRevision = pathActivationRevision;
+            bool captureRescan = AerialPhotoCapture.IsCapturing && !isLodPathBatchActive && lastDrawLodActivationRevision != scanActivationRevision;
+            if (LodCamera.Fast || (!drawViewState.UpdateProjection(cam, DrawLodConfig.REEVALUATE_CAMERA_MOVE_DISTANCE) && !captureRescan)) continue;
+            int scanVersion = LodCamera.Version;
             Vector3 camPos = cam.transform.position;
             Vector3 scanPos = camPos;
-            drawLodScanIds.Clear();
-            drawLodScanIds.AddRange(pathObjectsCache.Keys);
-            foreach (int id in hiddenFarPathIds)
-                if (!pathObjectsCache.ContainsKey(id)) drawLodScanIds.Add(id);
-            RenderWorkScheduler.CountEvent("path.lodScanned", drawLodScanIds.Count);
-            drawLodChangeIds.Clear();
             bool aborted = false;
-            drawLodScanWatch.Restart();
-            for (int i = 0; i < drawLodScanIds.Count; i++)
+            bool interrupted = false;
+            isReevaluatingDrawLod = true;
+            try
             {
-                if (drawLodScanWatch.Elapsed.TotalMilliseconds > PerformanceConfig.SliceBudgetMs)
-                {
-                    yield return RenderWorkScheduler.Continue;
-                    drawLodScanWatch.Restart();
-                    cam = Camera.main;
-                    // Clear the reference position to guarantee a rescan next cycle.
-                    if (cam == null || LodCamera.Fast)
-                    {
-                        aborted = true;
-                        drawViewState = default;
-                        break;
-                    }
-                    camPos = cam.transform.position;
-                }
-                int id = drawLodScanIds[i];
-                pathObjectsCache.TryGetValue(id, out GameObject obj);
-                bool hiddenFar = obj == null || !obj.activeSelf;
-                if (hiddenFar && (!hiddenFarPathIds.Contains(id) || !pathCellsById.TryGetValue(id, out var cells)
-                    || !AnyCellIn(cells, cellsToKeepVisible))) continue;
-                if (!pathDataCache.TryGetValue(id, out PathSummary path)) continue;
-                DrawLod desired = DeterminePathDrawLod(path, LodTier.Near, camPos, out double from, out double to, out float distance);
-                if (hiddenFar ? desired == DrawLod.Far : DrawLodMatches(obj, desired, from, to, DrawPathWithFarShape(path, desired))) continue;
-                drawLodChangeIds.Add((distance, id));
-            }
-            drawLodScanIds.Clear();
-            if (aborted)
-            {
+                drawLodScanIds.Clear();
+                drawLodScanIds.AddRange(pathObjectsCache.Keys);
+                foreach (int id in hiddenFarPathIds)
+                    if (!pathObjectsCache.ContainsKey(id)) drawLodScanIds.Add(id);
+                RenderWorkScheduler.CountEvent("path.lodScanned", drawLodScanIds.Count);
                 drawLodChangeIds.Clear();
-                continue;
-            }
-            drawLodChangeIds.Sort();
-            // Count the interval from the end of the scan so a scan slower than the interval still leaves time to rebuild.
-            nextScanFrame = Time.frameCount + DrawLodConfig.REEVALUATE_INTERVAL_FRAMES;
-            for (int i = 0; i < drawLodChangeIds.Count; i++)
-            {
-                cam = Camera.main;
-                if (cam == null || LodCamera.Fast) break;
-                // drawViewState still holds scanPos, so the next cycle rescans immediately.
-                if (Time.frameCount >= nextScanFrame && (cam.transform.position - scanPos).sqrMagnitude >= moveSqr) break;
-                int id = drawLodChangeIds[i].id;
-                // Building before the batch finalizes cut points would be wasted; the batch builds these itself.
-                if (isLodPathBatchActive && (lodBatchPendingBuildIds.Contains(id) || deferredIntersectionPathRebuildIds.Contains(id)))
+                drawLodScanWatch.Restart();
+                for (int i = 0; i < drawLodScanIds.Count; i++)
                 {
-                    rescanAfterBatch = true;
+                    if (drawLodScanWatch.Elapsed.TotalMilliseconds > PerformanceConfig.SliceBudgetMs)
+                    {
+                        yield return RenderWorkScheduler.Continue;
+                        drawLodScanWatch.Restart();
+                        cam = Camera.main;
+                        // Clear the reference position to guarantee a rescan next cycle.
+                        if (cam == null || LodCamera.Fast)
+                        {
+                            aborted = true;
+                            drawViewState = default;
+                            break;
+                        }
+                        camPos = cam.transform.position;
+                    }
+                    int id = drawLodScanIds[i];
+                    pathObjectsCache.TryGetValue(id, out GameObject obj);
+                    bool hiddenFar = obj == null || !obj.activeSelf;
+                    if (hiddenFar && (!hiddenFarPathIds.Contains(id) || !pathCellsById.TryGetValue(id, out var cells)
+                        || !AnyCellIn(cells, cellsToKeepVisible))) continue;
+                    if (!pathDataCache.TryGetValue(id, out PathSummary path)) continue;
+                    DrawLod desired = DeterminePathDrawLod(path, LodTier.Near, camPos, out double from, out double to, out float distance);
+                    if (hiddenFar ? desired == DrawLod.Far : DrawLodMatches(obj, desired, from, to, DrawPathWithFarShape(path, desired))) continue;
+                    drawLodChangeIds.Add((distance, id));
+                }
+                drawLodScanIds.Clear();
+                if (aborted)
+                {
+                    drawLodChangeIds.Clear();
                     continue;
                 }
-                // Data may be replaced during yields; resolve it again each time to avoid overwriting with stale instances.
-                if (!pathDataCache.TryGetValue(id, out PathSummary path)) continue;
-                // Outside batch duplicate tracking, so a batch can still rebuild this road after finalizing its cut points.
-                TryRebuildPathOnce(path, LodTier.Near, false, false, "描画LOD", batchMember: false);
-                yield return RenderWorkScheduler.Continue;
+                drawLodChangeIds.Sort();
+                // Count the interval from the end of the scan so a scan slower than the interval still leaves time to rebuild.
+                nextScanFrame = Time.frameCount + DrawLodConfig.REEVALUATE_INTERVAL_FRAMES;
+                for (int i = 0; i < drawLodChangeIds.Count; i++)
+                {
+                    cam = Camera.main;
+                    if (cam == null || LodCamera.Fast) { interrupted = true; break; }
+                    // drawViewState still holds scanPos, so the next cycle rescans immediately.
+                    if (Time.frameCount >= nextScanFrame && (cam.transform.position - scanPos).sqrMagnitude >= moveSqr) { interrupted = true; break; }
+                    int id = drawLodChangeIds[i].id;
+                    // Building before the batch finalizes cut points would be wasted; the batch builds these itself.
+                    if (isLodPathBatchActive && (lodBatchPendingBuildIds.Contains(id) || deferredIntersectionPathRebuildIds.Contains(id)))
+                    {
+                        rescanAfterBatch = true;
+                        continue;
+                    }
+                    // Data may be replaced during yields; resolve it again each time to avoid overwriting with stale instances.
+                    if (!pathDataCache.TryGetValue(id, out PathSummary path)) continue;
+                    // Outside batch duplicate tracking, so a batch can still rebuild this road after finalizing its cut points.
+                    TryRebuildPathOnce(path, LodTier.Near, false, false, "描画LOD", batchMember: false);
+                    yield return RenderWorkScheduler.Continue;
+                }
+                drawLodChangeIds.Clear();
             }
-            drawLodChangeIds.Clear();
+            finally
+            {
+                isReevaluatingDrawLod = false;
+            }
+            if (!aborted && !interrupted && !rescanAfterBatch)
+            {
+                lastDrawLodPos = scanPos;
+                lastDrawLodVersion = scanVersion;
+                lastDrawLodActivationRevision = scanActivationRevision;
+            }
         }
     }
 
@@ -1449,6 +1486,9 @@ public partial class PathManager : BaseApiDataManager
         RoadMarkingAtlas.Clear();
         Debug.Log("PathManager: 全ノード・道路データをクリア");
         closeRankingFrame = -1;
+        rescanAfterBatch = false;
+        lastDrawLodVersion = -1;
+        lastDrawLodActivationRevision = -1;
         lodCache.Clear();
         geometryRevisions.Clear();
         pendingBuildingAccessRebuilds.Clear();
@@ -1691,6 +1731,7 @@ public partial class PathManager : BaseApiDataManager
     private void EndLodPathBatch()
     {
         isLodPathBatchActive = false;
+        pathActivationRevision++;
         RequeueUnfinishedIntersectionRebuilds();
         // Start nearby-track regeneration queued during the batch. Exclude paths already built in this batch,
         // since they were generated after phase 1 bulk cache updates and already have correct joining.

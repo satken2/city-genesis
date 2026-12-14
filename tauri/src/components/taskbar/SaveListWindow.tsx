@@ -158,6 +158,7 @@ export function SaveListWindow({ apiBaseUrl, onClose }: SaveListWindowProps) {
     setFailure("");
     try {
       await fetchApi(buildApiUrl(apiBaseUrl, `/api/v1/saves/${encodeURIComponent(entry.id)}`), { method: "DELETE" });
+      void invoke("prune_orphan_aerials").catch(() => {});
       setSaveEntries(previous => previous.filter(value => value.id !== entry.id));
       setPending(null);
     } catch {

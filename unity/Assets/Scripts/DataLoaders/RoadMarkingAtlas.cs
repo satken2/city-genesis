@@ -171,7 +171,7 @@ public sealed class RoadMarkingAtlas : MonoBehaviour
         requests.Sort((a, b) => a.Priority.CompareTo(b.Priority));
     }
 
-    private bool Process(Request request)
+    private bool Process(Request request, bool ignoreFrameBudget = false)
     {
         frameBudgetBlocked = false;
         var tile = request.Tile;
@@ -187,7 +187,7 @@ public sealed class RoadMarkingAtlas : MonoBehaviour
                 return true;
             }
             int size = 256 << tier;
-            if (frameBakes >= MaxBakesPerFrame || framePixels + size * size > MaxPixelsPerFrame)
+            if (!ignoreFrameBudget && (frameBakes >= MaxBakesPerFrame || framePixels + size * size > MaxPixelsPerFrame))
             { frameBudgetBlocked = true; if (tile.Page != null) tile.Page.WantedCycle = cycle; return false; }
             Pool pool = GetPool(tier);
             if (pool == null) continue;
@@ -257,13 +257,14 @@ public sealed class RoadMarkingAtlas : MonoBehaviour
         Graphics.ExecuteCommandBuffer(command);
     }
 
-    /// <summary>Run actual page selection and baking for a full pass during validation too.</summary>
-    public static void Refresh(Camera camera)
+    /// <summary>Run actual page selection and baking for a full pass during validation or aerial capture.</summary>
+    public static void Refresh(Camera camera, bool ignoreFrameBudget = false)
     {
         if (instance == null) return;
+        instance.epoch++;
         var collection = instance.Collect(camera);
         while (collection.MoveNext()) { }
-        foreach (var request in instance.requests) instance.Process(request);
+        foreach (var request in instance.requests) instance.Process(request, ignoreFrameBudget);
     }
 
     public static void Clear()

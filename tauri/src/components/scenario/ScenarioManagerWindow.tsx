@@ -124,6 +124,7 @@ export function ScenarioManagerWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     if (!confirmed) return;
     try {
       await fetchApi(buildApiUrl(apiBaseUrl, `/api/v1/saves/${encodeURIComponent(entry.id)}?scenario=true`), { method: "DELETE" });
+      void invoke("prune_orphan_aerials").catch(() => {});
     } finally {
       await reload().catch(() => undefined);
     }

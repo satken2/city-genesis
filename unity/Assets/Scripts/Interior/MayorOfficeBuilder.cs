@@ -33,8 +33,8 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     // トップの市長写真とニューゲームの市章は、右壁の同じ位置に掛ける。
     private static readonly Vector3 WallFrameLocalPos = new Vector3(3.748f, 2.28f, 1.70f);
     private static readonly Vector3 CityNamePlaqueLocalPos = new Vector3(WallFrameLocalPos.x, 1.42f, WallFrameLocalPos.z);
-    // Hung on the middle stone panel of the right wall, outside the initial view.
-    private static readonly Vector3 CityMapLocalPos = new Vector3(WallFrameLocalPos.x, 1.62f, -0.68f);
+    // Hung on the right wall to the right of the floor trophy (YEARS_1000 at Z=0.72..1.00), outside the 16:9 initial view.
+    private static readonly Vector3 CityMapLocalPos = new Vector3(WallFrameLocalPos.x, 1.62f, -0.20f);
     private static readonly Vector3 CityFlagLocalPos = new Vector3(2.40f, 0f, 1.56f);
     private static readonly Vector3 CityFlagLocalEuler = new Vector3(0f, 8f, 0f);
     private static readonly Vector3 MenuPlantLocalPos = new Vector3(2.40f, 0f, 1.56f);
@@ -523,7 +523,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     }
 
     /// <summary>
-    /// In a city, show the coarsest aerial photo level of the save (the whole city in one tile), or blank paper without a photo.
+    /// In a city, show the save's aerial photo overview stitched to wall-map resolution, or blank paper without a photo.
     /// The photo keeps its aspect ratio centered on the square sheet with white margins. Also receives retakes of the same save.
     /// </summary>
     private void RefreshCityMap(string saveId)
@@ -548,6 +548,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
             name = "CityMapTexture",
             wrapMode = TextureWrapMode.Clamp,
             filterMode = FilterMode.Trilinear,
+            anisoLevel = 8,
         };
         sheet.SetPixels32(pixels);
         sheet.Apply(true, true);
@@ -586,7 +587,8 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         cityMapSaveId = request.GetPayloadString("aerial_save_id");
         RefreshCityMap(cityMapSaveId);
         if (cityMapGo != null && !isLoadReveal)
-            AddHotspot(cityMapGo, "city_map", request.GetLabel("city_map", "City Map"), true, hotspots);
+            // Keep the wall map unhighlighted on hover so inspecting it up close stays readable while preserving tooltip and click.
+            AddHotspot(cityMapGo, "city_map", request.GetLabel("city_map", "City Map"), true, hotspots, highlightOnHover: false);
 
         // Ceremonial standing city flag on a floor flagpole between the desk and the right wall.
         cityFlagGo = InstantiatePart("city_flag", root, CityFlagLocalPos, Quaternion.Euler(CityFlagLocalEuler));
@@ -1102,10 +1104,11 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         bool interactable,
         List<InteriorHotspot> hotspots,
         float holdDuration = 0f,
-        bool showIdleCue = false)
+        bool showIdleCue = false,
+        bool highlightOnHover = true)
     {
         var spot = target.GetComponent<InteriorHotspot>() ?? target.AddComponent<InteriorHotspot>();
-        spot.Configure(id, label, interactable, holdDuration, showIdleCue);
+        spot.Configure(id, label, interactable, holdDuration, showIdleCue, highlightOnHover: highlightOnHover);
         hotspots.Add(spot);
         return spot;
     }
@@ -1196,6 +1199,13 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
             Quaternion.LookRotation(new Vector3(1.65f, -0.97f, -0.18f)),
             new Color(1f, 0.96f, 0.89f), intensity: 2.2f, range: 3.5f, spotAngle: 87f, innerSpotAngle: 48f);
         frameLight.enabled = false;
+
+        // Right-wall map sits outside the pendant and window-key cones; light it evenly from above so the aerial photo keeps daytime brightness without glare on the marble.
+        var mapLightPos = new Vector3(1.75f, 2.55f, CityMapLocalPos.z);
+        InteriorMode.CreateRoomSpotLight(
+            root, "MapLight", mapLightPos,
+            Quaternion.LookRotation(new Vector3(CityMapLocalPos.x, 1.52f, CityMapLocalPos.z) - mapLightPos),
+            new Color(1f, 0.96f, 0.90f), intensity: 4.8f, range: 4.8f, spotAngle: 106f, innerSpotAngle: 70f);
     }
 
     private static void DestroyRuntime(ref Texture2D tex, ref Material mat)

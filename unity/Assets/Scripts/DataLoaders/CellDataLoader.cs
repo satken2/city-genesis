@@ -245,7 +245,7 @@ public class CellDataLoader : MonoBehaviour
         // Update the center cell even while coalescing, so ReloadAllData creates sets from the latest viewpoint
         // and a later coalesced issue uses the same sets without canceling the refetch.
         currentCenterCell = newCenterCellIndex;
-        if (Time.unscaledTime < nextCameraBatchTime)
+        if (Time.unscaledTime < nextCameraBatchTime && !AerialPhotoCapture.IsCapturing)
         {
             deferredCameraCell = newCenterCellIndex;
             hasDeferredCameraCell = true;
@@ -458,7 +458,7 @@ public class CellDataLoader : MonoBehaviour
                 && (overviewReadyBatch != activeLoadBatch
                     || (!isInitialLoadComplete && terrainManager != null)
                     || hasDeferredCameraCell
-                    || Time.unscaledTime < nextCameraBatchTime))
+                    || (Time.unscaledTime < nextCameraBatchTime && !AerialPhotoCapture.IsCapturing)))
                 yield return null;
         }
         finally { objectLoadWaiter = null; }

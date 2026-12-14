@@ -5,29 +5,41 @@ using System.IO;
 using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
+using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
 /// Aerial photo of the city rectangle for the UI's 2D map and the mayor's office wall map, written to
-/// <user folder>/aerial/<save id>/ as a JPEG tile pyramid. Level 0 is 1 m per pixel and each level halves the resolution.
+/// <user folder>/aerial/<save id>/ as a JPEG tile pyramid. Level 0 is 0.5 m per pixel and each level halves the resolution.
 /// Every level is cut into TileSize tiles numbered from the north-west (`<level>/<column>_<row>.jpg`) with edge tiles cropped
 /// to the city, so the last level is a single tile of the whole city. manifest.json lists each level's size.
 ///
-/// Each shot is one level-1 tile taken by Camera.main with the top-down orthographic projection of CameraController's top-down mode,
-/// which keeps streaming and draw LOD working as they do for the player. Shots run in quadtree order and every parent is reduced
-/// from its four children as soon as they exist, so only a few tiles stay in memory and no level is decoded from JPEG again.
-/// LoadingOverlay covers the screen meanwhile. The previous photo is replaced only after every tile is written.
+/// Each shot is one level-1 tile (512 m square at 0.5 m/px = 1024 px) taken by Camera.main with the top-down orthographic
+/// projection of CameraController's top-down mode, keeping streaming and near-LOD generation working while temporarily widening
+/// GraphicsConfig render distances so every building, road, and road marking in the shot renders with detail models.
+/// Shots run in quadtree order and every parent is reduced from its four children as soon as they exist, so only a few tiles
+/// stay in memory and no level is decoded from JPEG again. LoadingOverlay covers the screen meanwhile. The previous photo is
+/// replaced only after every tile is written.
 /// </summary>
+[DefaultExecutionOrder(5000)]
 public sealed class AerialPhotoCapture : MonoBehaviour
 {
     public const int TileSize = 512;
+    private const float BaseMetersPerPixel = 0.5f;
     private const int ShotLevel = 1;
-    private const int ShotMeters = TileSize << ShotLevel;
-    private const int JpegQuality = 50;
+    private const int ShotPixels = TileSize << ShotLevel;
+    private const float ShotMeters = ShotPixels * BaseMetersPerPixel;
+    private const int JpegQuality = 80;
+    private const int OverviewMaxSize = 2560;
     private const float ReadyTimeoutSeconds = 15f;
     private const int ReadyFrames = 3;
     private const string FolderName = "aerial";
     private const string ManifestName = "manifest.json";
+    // Straight-down orthographic shots drop Fresnel sky reflection to ~2%, making the normal deep water color nearly black.
+    // Swap water renderers to runtime clones with a brighter deep body color only while capturing, leaving assets untouched.
+    private static readonly Color AerialWaterDeepColor = new Color(0.08f, 0.22f, 0.35f, 1f);
+    private static readonly int DeepColorId = Shader.PropertyToID("_DeepColor");
+    private static readonly int RiverWaterColorId = Shader.PropertyToID("_RiverWaterColor");
 
     public static AerialPhotoCapture Instance { get; private set; }
     public static bool IsCapturing => Instance != null && Instance.capturing;
@@ -43,7 +55,8 @@ public sealed class AerialPhotoCapture : MonoBehaviour
 
     private sealed class Level
     {
-        public int meters_per_pixel, width, height, columns, rows;
+        public float meters_per_pixel;
+        public int width, height, columns, rows;
     }
 
     /// <summary>Pixels are in texture order: row 0 is the southern edge.</summary>
@@ -61,13 +74,29 @@ public sealed class AerialPhotoCapture : MonoBehaviour
     private bool capturing;
     private bool cancelRequested;
     private bool failed;
+    private bool capturePending;
+    private Color32[] capturedShot;
     private int shotsDone, shotsTotal;
     private Manifest manifest;
     private string partialFolder;
     private Camera cam;
     private TerrainManager terrain;
+    private BuildingManager buildings;
+    private PathManager paths;
+    private PropManager props;
     private UniversalRenderPipelineAsset pipeline;
     private float savedShadowDistance;
+    private bool aspectOverridden;
+    private bool graphicsOverridden;
+    private float savedFarDistanceScale;
+    private float savedPropDistanceScale;
+    private bool savedDetailModels;
+    private bool waterMaterialOverridden;
+    private readonly List<(Renderer renderer, Material original)> savedWaterMaterials = new List<(Renderer, Material)>();
+    private readonly List<Material> aerialWaterClones = new List<Material>();
+    private Vector4 savedRiverWaterColor;
+    private Volume vignetteOverrideVolume;
+    private VolumeProfile vignetteOverrideProfile;
     private IpcClient ipc;
 
     private bool Stopped => cancelRequested || failed;
@@ -80,11 +109,27 @@ public sealed class AerialPhotoCapture : MonoBehaviour
 
     private void Awake() { Instance = this; }
 
+    private void LateUpdate()
+    {
+        if (!capturePending) return;
+        capturePending = false;
+        if (Stopped || cam == null) return;
+        // Run after PropManager, InstancedPartRenderer, and vehicle/pedestrian managers submit Graphics.RenderMesh* in LateUpdate.
+        RoadMarkingAtlas.Refresh(cam, ignoreFrameBudget: true);
+        capturedShot = CaptureShot();
+    }
+
     private void OnDestroy()
     {
-        // The pipeline asset outlives play mode in the editor, so never leave the widened shadow distance behind.
+        capturePending = false;
+        capturedShot = null;
+        // The pipeline asset and GraphicsConfig outlive play mode in the editor, so never leave capture overrides behind.
         if (capturing && pipeline != null) pipeline.shadowDistance = savedShadowDistance;
+        if (aspectOverridden && cam != null) { cam.ResetAspect(); aspectOverridden = false; }
+        RestoreAerialWaterMaterial();
+        RestoreGraphicsOverrides();
         if (capturing) WeatherController.Instance?.SetAerialLook(false);
+        DisposeVignetteOverride();
         UnbindIpc();
         if (Instance == this) Instance = null;
     }
@@ -110,7 +155,11 @@ public sealed class AerialPhotoCapture : MonoBehaviour
         if (capturing) cancelRequested = true;
     }
 
-    /// <summary>The single coarsest tile showing the whole city, or null when the save has no photo. The caller destroys it.</summary>
+    /// <summary>
+    /// Stitch the finest pyramid level fitting within OverviewMaxSize into one whole-city texture for the wall map,
+    /// falling back to the single coarsest tile if any tile is missing. Returns null when the save has no photo.
+    /// The caller destroys the returned texture.
+    /// </summary>
     public static Texture2D LoadOverview(string saveId)
     {
         string folder = FolderFor(saveId);
@@ -118,11 +167,23 @@ public sealed class AerialPhotoCapture : MonoBehaviour
         try
         {
             var stored = JsonConvert.DeserializeObject<Manifest>(File.ReadAllText(Path.Combine(folder, ManifestName)));
-            if (stored?.levels == null || stored.levels.Count == 0) return null;
-            byte[] bytes = File.ReadAllBytes(TilePath(folder, stored.levels.Count - 1, 0, 0));
-            var texture = new Texture2D(2, 2, TextureFormat.RGB24, false) { name = "AerialOverview" };
-            if (texture.LoadImage(bytes)) return texture;
-            Destroy(texture);
+            if (stored?.levels == null || stored.levels.Count == 0 || stored.tile_size <= 0) return null;
+            int coarsest = stored.levels.Count - 1;
+            int selected = coarsest;
+            for (int i = 0; i < stored.levels.Count; i++)
+            {
+                Level candidate = stored.levels[i];
+                if (candidate != null && candidate.width > 0 && candidate.height > 0
+                    && Mathf.Max(candidate.width, candidate.height) <= OverviewMaxSize)
+                {
+                    selected = i;
+                    break;
+                }
+            }
+            Texture2D texture = TryLoadLevel(folder, stored.tile_size, selected, stored.levels[selected]);
+            if (texture != null) return texture;
+            if (selected != coarsest)
+                return TryLoadLevel(folder, stored.tile_size, coarsest, stored.levels[coarsest]);
         }
         catch (Exception e) when (e is FileNotFoundException || e is DirectoryNotFoundException) { }
         catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is JsonException)
@@ -130,6 +191,51 @@ public sealed class AerialPhotoCapture : MonoBehaviour
             Debug.LogWarning($"AerialPhotoCapture: failed to read the aerial overview: {e.Message}");
         }
         return null;
+    }
+
+    private static Texture2D TryLoadLevel(string folder, int tileSize, int levelIndex, Level level)
+    {
+        if (level == null || level.width <= 0 || level.height <= 0 || level.columns <= 0 || level.rows <= 0) return null;
+        if (level.columns == 1 && level.rows == 1)
+        {
+            string path = TilePath(folder, levelIndex, 0, 0);
+            if (!File.Exists(path)) return null;
+            byte[] bytes = File.ReadAllBytes(path);
+            var single = new Texture2D(2, 2, TextureFormat.RGB24, false) { name = "AerialOverview" };
+            if (single.LoadImage(bytes)) return single;
+            Destroy(single);
+            return null;
+        }
+
+        var pixels = new Color32[level.width * level.height];
+        var tileTex = new Texture2D(2, 2, TextureFormat.RGB24, false);
+        try
+        {
+            for (int row = 0; row < level.rows; row++)
+            for (int column = 0; column < level.columns; column++)
+            {
+                string path = TilePath(folder, levelIndex, column, row);
+                if (!File.Exists(path)) return null;
+                if (!tileTex.LoadImage(File.ReadAllBytes(path))) return null;
+                int tw = tileTex.width, th = tileTex.height;
+                int dstX = column * tileSize;
+                // Tiles are numbered north-to-south while Texture2D row 0 is the southern edge.
+                int dstY = level.height - (row * tileSize + th);
+                if (dstX < 0 || dstY < 0 || dstX + tw > level.width || dstY + th > level.height) return null;
+                Color32[] src = tileTex.GetPixels32();
+                for (int y = 0; y < th; y++)
+                    Array.Copy(src, y * tw, pixels, (dstY + y) * level.width + dstX, tw);
+            }
+        }
+        finally
+        {
+            Destroy(tileTex);
+        }
+
+        var result = new Texture2D(level.width, level.height, TextureFormat.RGB24, false) { name = "AerialOverview" };
+        result.SetPixels32(pixels);
+        result.Apply(false);
+        return result;
     }
 
     /// <summary>Save IDs and scenario IDs use only these characters, so the ID is safe as one folder name.</summary>
@@ -150,6 +256,9 @@ public sealed class AerialPhotoCapture : MonoBehaviour
         cancelRequested = failed = false;
         BindIpc();
         terrain = FindAnyObjectByType<TerrainManager>();
+        buildings = CellDataLoader.Instance != null ? CellDataLoader.Instance.buildingManager : FindAnyObjectByType<BuildingManager>();
+        paths = CellDataLoader.Instance != null ? CellDataLoader.Instance.pathManager : FindAnyObjectByType<PathManager>();
+        props = CellDataLoader.Instance != null ? CellDataLoader.Instance.propManager : FindAnyObjectByType<PropManager>();
         pipeline = UniversalRenderPipeline.asset;
         savedShadowDistance = pipeline != null ? pipeline.shadowDistance : 0f;
         var camPos = cam.transform.position;
@@ -159,6 +268,7 @@ public sealed class AerialPhotoCapture : MonoBehaviour
 
         InteriorMode.Instance?.SetSuspended(true);
         WeatherController.Instance?.SetAerialLook(true);
+        SetVignetteSuppressed(true);
         LoadingOverlay.Refresh();
         // Present one covered frame before the camera leaves the current view.
         yield return null;
@@ -171,12 +281,17 @@ public sealed class AerialPhotoCapture : MonoBehaviour
 
         if (!Stopped)
         {
+            ApplyGraphicsOverrides();
+            ApplyAerialWaterMaterial();
             Level shots = manifest.levels[ShotLevel];
             shotsTotal = shots.columns * shots.rows;
             shotsDone = 0;
             ipc?.EmitAerialProgress(shotsDone, shotsTotal);
             cam.orthographic = true;
             cam.orthographicSize = ShotMeters * .5f;
+            // Match the 1:1 shot bounds so frustum-based detail selection neither clips portrait edges nor builds off-shot widescreen details.
+            cam.aspect = 1f;
+            aspectOverridden = true;
             yield return BuildTile(manifest.levels.Count - 1, 0, 0, new TileSlot());
         }
 
@@ -197,12 +312,16 @@ public sealed class AerialPhotoCapture : MonoBehaviour
         cam.fieldOfView = camFov;
         cam.nearClipPlane = camNear;
         cam.farClipPlane = camFar;
+        if (aspectOverridden) { cam.ResetAspect(); aspectOverridden = false; }
         if (pipeline != null) pipeline.shadowDistance = savedShadowDistance;
+        RestoreAerialWaterMaterial();
+        RestoreGraphicsOverrides();
         InteriorMode.Instance?.SetSuspended(false);
         // Keep the cover until the view the player returns to has streamed back in.
-        yield return WaitUntilReady(stoppable: false);
+        yield return WaitUntilReady(stoppable: false, requireNearLod: false);
 
         WeatherController.Instance?.SetAerialLook(false);
+        SetVignetteSuppressed(false);
         capturing = false;
         manifest = null;
         UnbindIpc();
@@ -216,8 +335,11 @@ public sealed class AerialPhotoCapture : MonoBehaviour
         if (terrain == null) return null;
         int width = terrain.GetMapWidth(), height = terrain.GetMapHeight();
         var plan = new Manifest { tile_size = TileSize, min_x = -width * .5f, min_z = -height * .5f, width = width, height = height };
-        for (int w = width, h = height, scale = 1; ; w = (w + 1) / 2, h = (h + 1) / 2, scale *= 2)
+        int baseWidth = Mathf.CeilToInt(width / BaseMetersPerPixel);
+        int baseHeight = Mathf.CeilToInt(height / BaseMetersPerPixel);
+        for (int w = baseWidth, h = baseHeight; ; w = (w + 1) / 2, h = (h + 1) / 2)
         {
+            float scale = BaseMetersPerPixel * (1 << plan.levels.Count);
             var level = new Level { meters_per_pixel = scale, width = w, height = h, columns = (w + TileSize - 1) / TileSize, rows = (h + TileSize - 1) / TileSize };
             plan.levels.Add(level);
             if (plan.levels.Count > ShotLevel && level.columns == 1 && level.rows == 1) return plan;
@@ -266,11 +388,17 @@ public sealed class AerialPhotoCapture : MonoBehaviour
         // Shadows end at the shadow distance from the camera; reach the shot's farthest corner so tiles join without shadowless rims.
         if (pipeline != null)
             pipeline.shadowDistance = Mathf.Max(savedShadowDistance, Mathf.Sqrt(2f * half * half + (height - low) * (height - low)));
+        CameraCellChecker.Instance?.ResetViewState();
 
-        yield return WaitUntilReady(stoppable: true);
+        yield return WaitUntilReady(stoppable: true, requireNearLod: true);
         if (Stopped) yield break;
 
-        Color32[] shot = CaptureShot();
+        capturedShot = null;
+        capturePending = true;
+        while (capturePending) yield return null;
+        if (Stopped) yield break;
+        Color32[] shot = capturedShot;
+        capturedShot = null;
         if (shot == null) { failed = true; yield break; }
         for (int j = 0; j < 2; j++)
         for (int i = 0; i < 2; i++)
@@ -281,7 +409,7 @@ public sealed class AerialPhotoCapture : MonoBehaviour
             var tile = new Tile { Width = Mathf.Min(TileSize, level0.width - c * TileSize), Height = Mathf.Min(TileSize, level0.height - r * TileSize) };
             tile.Pixels = new Color32[tile.Width * tile.Height];
             for (int y = 0; y < tile.Height; y++)
-                Array.Copy(shot, (ShotMeters - 1 - (j * TileSize + y)) * ShotMeters + i * TileSize, tile.Pixels, (tile.Height - 1 - y) * tile.Width, tile.Width);
+                Array.Copy(shot, (ShotPixels - 1 - (j * TileSize + y)) * ShotPixels + i * TileSize, tile.Pixels, (tile.Height - 1 - y) * tile.Width, tile.Width);
             children[j * 2 + i] = tile;
             Write(0, c, r, tile);
         }
@@ -294,7 +422,7 @@ public sealed class AerialPhotoCapture : MonoBehaviour
         Texture2D texture = null;
         try
         {
-            texture = CameraCaptureUtil.CaptureTexture(cam, ShotMeters, ShotMeters);
+            texture = CameraCaptureUtil.CaptureTexture(cam, ShotPixels, ShotPixels);
             return texture.GetPixels32();
         }
         catch (Exception e)
@@ -365,10 +493,11 @@ public sealed class AerialPhotoCapture : MonoBehaviour
     }
 
     /// <summary>
-    /// Wait until the camera has settled and every streaming and generation job for its view has finished, as the visit transition does.
-    /// A timeout keeps one stuck job from blocking the capture.
+    /// Wait until the camera has settled and every streaming, terrain, and generation job for its view has finished.
+    /// During aerial shots (requireNearLod), also wait for per-object render LOD reevaluation and road-segment switching so
+    /// no Far buildings or roads remain in the frame. A timeout keeps one stuck job from blocking the capture.
     /// </summary>
-    private IEnumerator WaitUntilReady(bool stoppable)
+    private IEnumerator WaitUntilReady(bool stoppable, bool requireNearLod)
     {
         yield return null;
         float deadline = Time.unscaledTime + ReadyTimeoutSeconds;
@@ -378,9 +507,106 @@ public sealed class AerialPhotoCapture : MonoBehaviour
         {
             if (stoppable && Stopped) yield break;
             bool ready = LodCamera.Settled && (CellDataLoader.Instance == null || CellDataLoader.Instance.IsInitialSceneReady);
+            if (ready && requireNearLod)
+            {
+                ready = (buildings == null || buildings.IsDrawLodReadyForCapture(cam))
+                    && (paths == null || paths.IsDrawLodReadyForCapture(cam))
+                    && (props == null || props.IsDrawLodReadyForCapture(cam))
+                    && !SplinePartLod.IsBusy;
+            }
             readyFrames = ready ? readyFrames + 1 : 0;
             yield return null;
         }
+    }
+
+    // Keep Normal detail models active out to the farthest corner of any shot regardless of elevation span or player graphics settings.
+    private void ApplyGraphicsOverrides()
+    {
+        if (graphicsOverridden) return;
+        savedFarDistanceScale = GraphicsConfig.FarDistanceScale;
+        savedPropDistanceScale = GraphicsConfig.PropDistanceScale;
+        savedDetailModels = GraphicsConfig.DetailModels;
+        float half = ShotMeters * .5f;
+        float maxCornerDist = Mathf.Sqrt(3f * half * half);
+        Level shots = manifest.levels[ShotLevel];
+        for (int r = 0; r < shots.rows; r++)
+        for (int c = 0; c < shots.columns; c++)
+        {
+            float west = manifest.min_x + c * ShotMeters;
+            float north = manifest.min_z + manifest.height - r * ShotMeters;
+            GroundRange(west, north - ShotMeters, west + ShotMeters, north, out float low, out float high);
+            float vertical = high + half - low;
+            float cornerDist = Mathf.Sqrt(2f * half * half + vertical * vertical);
+            if (cornerDist > maxCornerDist) maxCornerDist = cornerDist;
+        }
+        // ForestRenderer has the tightest Normal threshold (200 m * FarDistanceScale + half TransitionWidth), so sizing for it covers buildings and paths too.
+        float requiredFarScale = Mathf.Max(2.5f, (maxCornerDist + 100f) / 200f);
+        float requiredPropScale = Mathf.Max(1f, (maxCornerDist + 100f) / 1350f);
+        GraphicsConfig.FarDistanceScale = Mathf.Max(savedFarDistanceScale, requiredFarScale);
+        GraphicsConfig.PropDistanceScale = Mathf.Max(savedPropDistanceScale, requiredPropScale);
+        GraphicsConfig.DetailModels = true;
+        GraphicsConfig.ApplyDistances();
+        graphicsOverridden = true;
+    }
+
+    private void RestoreGraphicsOverrides()
+    {
+        if (!graphicsOverridden) return;
+        GraphicsConfig.FarDistanceScale = savedFarDistanceScale;
+        GraphicsConfig.PropDistanceScale = savedPropDistanceScale;
+        GraphicsConfig.DetailModels = savedDetailModels;
+        GraphicsConfig.ApplyDistances();
+        graphicsOverridden = false;
+    }
+
+    private void ApplyAerialWaterMaterial()
+    {
+        if (waterMaterialOverridden) return;
+        waterMaterialOverridden = true;
+        savedWaterMaterials.Clear();
+        aerialWaterClones.Clear();
+        var visited = new HashSet<Renderer>();
+        var clonesByOriginal = new Dictionary<Material, Material>();
+        GameObject[] seaObjects;
+        try { seaObjects = GameObject.FindGameObjectsWithTag("SeaObject"); }
+        catch { seaObjects = Array.Empty<GameObject>(); }
+        foreach (GameObject go in seaObjects)
+        {
+            if (go == null) continue;
+            foreach (Renderer r in go.GetComponentsInChildren<Renderer>(true))
+            {
+                if (r == null || !visited.Add(r)) continue;
+                Material original = r.sharedMaterial;
+                if (original == null || !original.HasProperty(DeepColorId)) continue;
+                if (!clonesByOriginal.TryGetValue(original, out Material clone))
+                {
+                    clone = new Material(original) { name = original.name + " (Aerial)" };
+                    clone.SetColor(DeepColorId, AerialWaterDeepColor);
+                    clonesByOriginal.Add(original, clone);
+                    aerialWaterClones.Add(clone);
+                }
+                savedWaterMaterials.Add((r, original));
+                r.sharedMaterial = clone;
+            }
+        }
+        // Keep narrow terrain-baked riverbeds consistent with cloned river surfaces, restoring the raw linear vector without gamma drift.
+        savedRiverWaterColor = Shader.GetGlobalVector(RiverWaterColorId);
+        Color riverColor = AerialWaterDeepColor;
+        riverColor.a = savedRiverWaterColor.w;
+        Shader.SetGlobalColor(RiverWaterColorId, riverColor);
+    }
+
+    private void RestoreAerialWaterMaterial()
+    {
+        if (!waterMaterialOverridden) return;
+        waterMaterialOverridden = false;
+        foreach (var (r, original) in savedWaterMaterials)
+            if (r != null) r.sharedMaterial = original;
+        savedWaterMaterials.Clear();
+        foreach (Material clone in aerialWaterClones)
+            if (clone != null) Destroy(clone);
+        aerialWaterClones.Clear();
+        Shader.SetGlobalVector(RiverWaterColorId, savedRiverWaterColor);
     }
 
     private static void DeleteFolder(string path)
@@ -399,6 +625,48 @@ public sealed class AerialPhotoCapture : MonoBehaviour
         {
             Debug.LogWarning($"AerialPhotoCapture: failed to write the aerial photo: {e.Message}");
             return false;
+        }
+    }
+
+    // Suppress screen-edge vignette while shooting tiles so neighboring shots do not darken into a grid at tile seams.
+    private void SetVignetteSuppressed(bool suppressed)
+    {
+        if (suppressed)
+        {
+            if (vignetteOverrideVolume == null)
+            {
+                var go = new GameObject("AerialVignetteOverride");
+                go.transform.SetParent(transform, false);
+                vignetteOverrideVolume = go.AddComponent<Volume>();
+                vignetteOverrideVolume.isGlobal = true;
+                vignetteOverrideVolume.priority = 200f;
+                vignetteOverrideProfile = ScriptableObject.CreateInstance<VolumeProfile>();
+                var vignette = vignetteOverrideProfile.Add<Vignette>(true);
+                vignette.intensity.Override(0f);
+                vignetteOverrideVolume.sharedProfile = vignetteOverrideProfile;
+            }
+            vignetteOverrideVolume.enabled = true;
+        }
+        else if (vignetteOverrideVolume != null)
+        {
+            vignetteOverrideVolume.enabled = false;
+        }
+    }
+
+    private void DisposeVignetteOverride()
+    {
+        if (vignetteOverrideVolume != null)
+        {
+            vignetteOverrideVolume.sharedProfile = null;
+            Destroy(vignetteOverrideVolume.gameObject);
+            vignetteOverrideVolume = null;
+        }
+        if (vignetteOverrideProfile != null)
+        {
+            foreach (VolumeComponent component in vignetteOverrideProfile.components)
+                if (component != null) Destroy(component);
+            Destroy(vignetteOverrideProfile);
+            vignetteOverrideProfile = null;
         }
     }
 

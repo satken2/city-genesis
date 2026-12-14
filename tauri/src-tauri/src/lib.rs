@@ -660,6 +660,7 @@ async fn end_session(
     // Clear cached 3D display state before game:end switches Unity back to the menu state.
     let _ = ipc::send_ui_action(state.inner(), String::new(), None, "session:reset".into(), serde_json::json!({}));
     return_to_topmenu(&app, state.inner());
+    aerial::spawn_prune_orphans(api_base_url);
     Ok(())
 }
 
@@ -1805,6 +1806,7 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
             process::request_app_exit(&app, &state);
             return;
         }
+        aerial::spawn_prune_orphans(state.lock().api_base_url.clone());
 
         let poll_wakeup = state.poll_wakeup();
 
@@ -2452,6 +2454,7 @@ pub fn run() {
             asset_manager::read_asset_thumbnail,
             aerial::read_aerial_manifest,
             aerial::read_aerial_tile,
+            aerial::prune_orphan_aerials,
             client_stats::get_client_system_stats,
         ])
         .run(tauri::generate_context!())

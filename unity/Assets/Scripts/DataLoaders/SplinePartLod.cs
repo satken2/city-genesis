@@ -50,7 +50,19 @@ public sealed class SplinePartLod : MonoBehaviour
     /// The idle worker sleeps in WaitUntil (native waiting outside scheduler budget) until the generation changes.
     /// </summary>
     private static int cameraEpoch;
+    private static int workerSeenEpoch = -1;
+    private static bool workerBusy;
     private static int tickFrame = -1;
+
+    /// <summary>Whether any active road segment has a pending camera or part LOD switch.</summary>
+    public static bool IsBusy
+    {
+        get
+        {
+            Tick();
+            return active.Count > 0 && (workerBusy || partsChanged || cameraEpoch != workerSeenEpoch);
+        }
+    }
     private static LodViewState sharedView; // This is a struct; readonly would make UpdatePosition affect only a defensive copy, losing recorded state.
     private static readonly Comparison<(float distance, SplinePartLod part, Segment segment)> ByDistance = (a, b) => a.distance.CompareTo(b.distance);
     private static readonly StageMarker applyMarker = new StageMarker("Path.Segment.Apply");
@@ -159,40 +171,49 @@ public sealed class SplinePartLod : MonoBehaviour
             Tick();
             if (seenEpoch == cameraEpoch && !partsChanged) { yield return waitChange; continue; }
             seenEpoch = cameraEpoch;
+            workerSeenEpoch = seenEpoch;
             partsChanged = false;
-            Vector3 cameraPosition = camera.transform.position;
-            parts.Clear();
-            parts.AddRange(active);
-            order.Clear();
-            watch.Restart();
-            foreach (var part in parts)
+            workerBusy = true;
+            try
             {
-                if (watch.Elapsed.TotalMilliseconds > PerformanceConfig.SliceBudgetMs)
+                Vector3 cameraPosition = camera.transform.position;
+                parts.Clear();
+                parts.AddRange(active);
+                order.Clear();
+                watch.Restart();
+                foreach (var part in parts)
                 {
-                    yield return RenderWorkScheduler.Continue;
-                    watch.Restart();
+                    if (watch.Elapsed.TotalMilliseconds > PerformanceConfig.SliceBudgetMs)
+                    {
+                        yield return RenderWorkScheduler.Continue;
+                        watch.Restart();
+                    }
+                    if (part == null || !part.isActiveAndEnabled || part.spline == null) continue;
+                    RenderWorkScheduler.CountEvent("roadSegment.lodScanned", part.segments.Count);
+                    Vector3 position = part.transform.InverseTransformPoint(cameraPosition);
+                    foreach (var segment in part.segments)
+                    {
+                        float distance = Mathf.Sqrt(segment.bounds.SqrDistance(position));
+                        if (part.Desired(segment, distance) != segment.lod)
+                            order.Add((distance, part, segment));
+                    }
                 }
-                if (part == null || !part.isActiveAndEnabled || part.spline == null) continue;
-                RenderWorkScheduler.CountEvent("roadSegment.lodScanned", part.segments.Count);
-                Vector3 position = part.transform.InverseTransformPoint(cameraPosition);
-                foreach (var segment in part.segments)
+                order.Sort(ByDistance);
+                // Count the interval from the end of collection so a collection slower than the interval still leaves time to switch sections.
+                int nextScanFrame = Time.frameCount + DrawLodConfig.REEVALUATE_INTERVAL_FRAMES;
+                foreach (var (_, part, segment) in order)
                 {
-                    float distance = Mathf.Sqrt(segment.bounds.SqrDistance(position));
-                    if (part.Desired(segment, distance) != segment.lod)
-                        order.Add((distance, part, segment));
+                    Tick();
+                    if ((cameraEpoch != seenEpoch || partsChanged) && Time.frameCount >= nextScanFrame) break;
+                    if (part == null || !part.isActiveAndEnabled) continue;
+                    camera = Camera.main;
+                    if (camera == null) { seenEpoch = -1; workerSeenEpoch = -1; break; }
+                    if (part.Apply(segment, camera.transform.position)) yield return RenderWorkScheduler.Continue;
                 }
             }
-            order.Sort(ByDistance);
-            // Count the interval from the end of collection so a collection slower than the interval still leaves time to switch sections.
-            int nextScanFrame = Time.frameCount + DrawLodConfig.REEVALUATE_INTERVAL_FRAMES;
-            foreach (var (_, part, segment) in order)
+            finally
             {
-                Tick();
-                if ((cameraEpoch != seenEpoch || partsChanged) && Time.frameCount >= nextScanFrame) break;
-                if (part == null || !part.isActiveAndEnabled) continue;
-                camera = Camera.main;
-                if (camera == null) { seenEpoch = -1; break; }
-                if (part.Apply(segment, camera.transform.position)) yield return RenderWorkScheduler.Continue;
+                workerBusy = false;
             }
         }
     }

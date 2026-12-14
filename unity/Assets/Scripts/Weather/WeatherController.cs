@@ -420,6 +420,8 @@ public sealed class WeatherController : MonoBehaviour
         if (aerialLook == value || sky == null) return;
         aerialLook = value;
         ApplyEnvironment();
+        // Render all six faces on the next frame during aerial capture so the first shot never samples pre-capture weather/time.
+        reflection.timeSlicingMode = value ? ReflectionProbeTimeSlicingMode.NoTimeSlicing : ReflectionProbeTimeSlicingMode.IndividualFaces;
         RefreshSky(true);
     }
 
@@ -480,8 +482,8 @@ public sealed class WeatherController : MonoBehaviour
         float daylight = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-3f, 5f, elevation)) * (1f - darkness);
         float lowSun = Mathf.Lerp(0.6f, 1f, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, 30f, elevation)));
         // Snap directional light rotation to discrete intervals during normal daytime to prevent continuous shadow-map texel swimming;
-        // keep epoch sunset/sunrise transitions smooth.
-        float lightPhase = Clock.IsPresenting && !aerialLook ? phase : SnapSunPhase(phase);
+        // keep epoch sunset/sunrise transitions and aerial captures exact.
+        float lightPhase = Clock.IsPresenting || aerialLook ? phase : SnapSunPhase(phase);
         // Bearing points toward the sun, whereas Light.forward follows the light, so reverse it. Do not illuminate from below the horizon.
         sun.transform.rotation = Quaternion.Euler(Mathf.Max(WeatherClock.ElevationAt(lightPhase), 2f), WeatherClock.AzimuthAt(lightPhase) + 180f, 0f);
         sun.color = sunlight;

@@ -1,8 +1,9 @@
 /**
  * Aerial photo tiles for the city map. Unity renders the city top-down into a JPEG tile pyramid per save
- * (`<user folder>/aerial/<save id>/`, written by AerialPhotoCapture). Level 0 is 1 m per pixel and each level halves the
- * resolution; tiles are counted from the north-west and edge tiles are cropped to the city, so the last level is one tile
- * of the whole city. Read them only through the `read_aerial_manifest` / `read_aerial_tile` commands.
+ * (`<user folder>/aerial/<save id>/`, written by AerialPhotoCapture). Level 0 is the finest level
+ * (`manifest.levels[0].meters_per_pixel`, currently 0.5 m/px) and each level halves the resolution; tiles are counted
+ * from the north-west and edge tiles are cropped to the city, so the last level is one tile of the whole city. Read
+ * them only through the `read_aerial_manifest` / `read_aerial_tile` commands.
  */
 
 import { invoke } from "@tauri-apps/api/core";
@@ -55,7 +56,9 @@ export class AerialTiles {
     const { manifest } = this.photo;
     const top = manifest.levels.length - 1;
     if (top < 0) return;
-    const level = Math.max(0, Math.min(top, Math.floor(Math.log2(1 / (zoom * dpr)))));
+    const baseScale = manifest.levels[0].meters_per_pixel;
+    if (!(baseScale > 0)) return;
+    const level = Math.max(0, Math.min(top, Math.floor(Math.log2(1 / (zoom * dpr * baseScale)))));
     ctx.save();
     ctx.beginPath();
     ctx.rect(manifest.min_x, manifest.min_z, manifest.width, manifest.height);

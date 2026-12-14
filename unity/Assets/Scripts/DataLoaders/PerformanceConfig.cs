@@ -17,7 +17,8 @@ public static class PerformanceConfig
 
     private static bool IsInitialLoading =>
         (GameStateManager.Instance != null && GameStateManager.Instance.IsInitialLoading)
-        || InteriorMode.IsLoadingTransition;
+        || InteriorMode.IsLoadingTransition
+        || AerialPhotoCapture.IsCapturing;
 
     /// <summary>Cooperative yield interval preventing one generator from monopolizing the shared budget.</summary>
     public static float SliceBudgetMs

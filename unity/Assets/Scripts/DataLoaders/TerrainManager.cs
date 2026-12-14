@@ -406,7 +406,8 @@ public partial class TerrainManager : BaseApiDataManager
 
     private static bool IsInitialLoading =>
         (GameStateManager.Instance != null && GameStateManager.Instance.IsInitialLoading)
-        || InteriorMode.IsLoadingTransition;
+        || InteriorMode.IsLoadingTransition
+        || AerialPhotoCapture.IsCapturing;
     private static bool HasFreshBudget() => IsInitialLoading || RenderWorkScheduler.UsedMs <= PerformanceConfig.FrameBudgetMs * FRESH_BUDGET_RATIO;
 
     private bool IsJobCanceled(TileJob job) => job.canceled || job.epoch != clearEpoch;
