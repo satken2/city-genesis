@@ -17,6 +17,9 @@ Copy-Item -LiteralPath "$unityRoot/Assets/Resources/Config/model_weights.json" -
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Models/Props/Textures","$qaRoot/Assets/Models/Buildings/Textures" -Force | Out-Null
 # Tree and shrub FBXs are remapped to the shared leaf materials, which reference their images and the foliage shader by GUID.
 Copy-Item "$unityRoot/Assets/Models/Props/Textures/PROP_LEAF_GREEN_color.png*", "$unityRoot/Assets/Models/Props/Textures/PROP_PINE_GREEN_color.png*" "$qaRoot/Assets/Models/Props/Textures" -Force
+Copy-Item "$unityRoot/Assets/Resources/MAT_BROADLEAF_BARK.mat*" "$qaRoot/Assets/Resources" -Force
+New-Item -ItemType Directory -Path "$qaRoot/Assets/Models/Paths/Textures" -Force | Out-Null
+Copy-Item "$unityRoot/Assets/Models/Paths/Textures/MAT_BROADLEAF_BARK_*.png*" "$qaRoot/Assets/Models/Paths/Textures" -Force
 Copy-Item -LiteralPath "$unityRoot/Assets/Models/Materials" -Destination "$qaRoot/Assets/Models" -Recurse -Force
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Resources/Shaders","$qaRoot/Assets/Shaders" -Force | Out-Null
 Copy-Item "$unityRoot/Assets/Resources/Shaders/Foliage.shader*" "$qaRoot/Assets/Resources/Shaders" -Force

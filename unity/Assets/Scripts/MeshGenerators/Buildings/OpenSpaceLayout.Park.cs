@@ -186,7 +186,8 @@ public static partial class OpenSpaceLayout
         return Largest(Nts.CreatePolygon(ring).Buffer(0));
     }
 
-    static void Park(Plan p, uint seed, float density, IReadOnlyDictionary<string, Vector2> sizes)
+    static void Park(Plan p, uint seed, float density, IReadOnlyDictionary<string, Vector2> sizes,
+        IReadOnlyList<Vector2[]> wings = null, bool elementary = false)
     {
         Vector2 u = (p.Polygon[1] - p.Polygon[0]).normalized;
         if (u.sqrMagnitude < .5f) u = Vector2.right;
@@ -194,7 +195,17 @@ public static partial class OpenSpaceLayout
         Geometry site = LocalSite(p, f);
         if (site == null || site.Area < 12) return;
         // 競技場の輪郭は敷地から抜く。ここから先の園路・広場・木・小物は、すべて残りの敷地に作る。
-        var courts = ParkCourts(site, seed, sizes);
+        bool campus = wings != null;
+        var pavedParts = new List<Geometry>();
+        var entrances = new List<Coordinate>();
+        if (campus)
+        {
+            site = CampusYard(site, f, wings, pavedParts, entrances);
+            if (site == null || site.Area < 1) return;
+        }
+        var courts = campus
+            ? ParkCourts(site, seed, sizes, elementary ? SchoolFields.Value : UniversityFields.Value, 1)
+            : ParkCourts(site, seed, sizes);
         if (courts.Count > 0)
         {
             var outlines = new List<Geometry>();
@@ -206,22 +217,32 @@ public static partial class OpenSpaceLayout
 
         // 園路の幅と、園路を敷地の境界から離す幅。細い敷地では幅を詰めてもう一度ためす。
         double mainWidth = Math.Max(1.8, Math.Min(4.5, 1.6 + scale * .022));
+        double margin = campus ? .2 : 1.2;
+        if (campus) mainWidth = Math.Min(2.4, mainWidth);
         var nodes = new List<ParkNode>();
         var edges = new List<ParkEdge>();
         double laneInset = 0;
-        foreach (var setting in new[] { new[] { 1.2, mainWidth }, new[] { .4, Math.Min(mainWidth, 1.6) } })
+        foreach (var setting in new[] { new[] { margin, mainWidth }, new[] { .4, Math.Min(mainWidth, 1.6) } })
         {
             nodes.Clear(); edges.Clear();
             mainWidth = setting[1];
             var lane = Largest(site.Buffer(-(setting[0] + mainWidth * .5), Round()));
             if (lane == null || lane.Area < 4) continue;
             laneInset = setting[0] + mainWidth * .5;
-            ParkNetwork(site, lane, laneInset, scale, halfFront, mainWidth, seed, sizes, nodes, edges, CourtEntrances(courts, lane, laneInset));
+            var anchors = CourtEntrances(courts, lane, laneInset);
+            if (campus)
+            {
+                anchors ??= new List<Coordinate>();
+                var inside = new IndexedPointInAreaLocator(lane);
+                foreach (var at in entrances)
+                    if (inside.Locate(at) == Location.Interior) anchors.Add(at);
+            }
+            ParkNetwork(site, lane, laneInset, scale, halfFront, mainWidth, seed, sizes, nodes, edges, anchors, campus);
             if (edges.Count > 0) break;
         }
 
         // 面: 入口から最初の広場へ向かう園路と広場は舗装、枝の園路は土。交わる所の内側の角は膨らませて縮める操作で丸める。
-        var pavedParts = new List<Geometry>(); var softParts = new List<Geometry>(); var sandParts = new List<Geometry>();
+        var softParts = new List<Geometry>(); var sandParts = new List<Geometry>();
         foreach (var e in edges)
             (e.Flow > 0 ? pavedParts : softParts).Add(Nts.CreateLineString(e.Line.ToArray()).Buffer(e.Width * .5, Round()));
         for (int i = 0; i < nodes.Count; i++)
@@ -290,13 +311,13 @@ public static partial class OpenSpaceLayout
 
     /// <summary>
     /// 入口と広場を決め、近い点どうしを園路で結ぶ。lane は園路の中心線を通せる範囲で、敷地を laneInset だけ内側へ引いた形。
-    /// anchors は競技場の出入口の前の点で、園路をそこまで届かせる。
+    /// anchors は競技場の出入口や校舎の玄関の前の点で、園路をそこまで届かせる。
     /// </summary>
     static void ParkNetwork(Geometry site, Polygon lane, double laneInset, double scale, double halfFront, double mainWidth, uint seed,
-        IReadOnlyDictionary<string, Vector2> sizes, List<ParkNode> nodes, List<ParkEdge> edges, List<Coordinate> anchors)
+        IReadOnlyDictionary<string, Vector2> sizes, List<ParkNode> nodes, List<ParkEdge> edges, List<Coordinate> anchors, bool campus)
     {
         var env = lane.EnvelopeInternal;
-        double h = Math.Max(1.0, Math.Min(6.0, scale / 45));
+        double h = Math.Max(1.0, Math.Min(6.0, scale / (campus ? 75 : 45)));
         int width = Math.Max(1, (int)Math.Ceiling(env.Width / h)), height = Math.Max(1, (int)Math.Ceiling(env.Height / h));
         var inside = new bool[width * height];
         var clear = new double[width * height];
@@ -332,8 +353,8 @@ public static partial class OpenSpaceLayout
         var ring = Oriented(((Polygon)site).ExteriorRing.Coordinates, false);
         double perimeter = 0;
         for (int i = 0; i + 1 < ring.Length; i++) perimeter += ring[i].Distance(ring[i + 1]);
-        int gateCount = Math.Max(1, Math.Min(MaxParkGates, (int)Math.Round(perimeter / 75)));
-        double front = (Rand(seed, 40) - .5) * halfFront * .8;
+        int gateCount = campus ? 1 : Math.Max(1, Math.Min(MaxParkGates, (int)Math.Round(perimeter / 75)));
+        double front = campus ? 0 : (Rand(seed, 40) - .5) * halfFront * .8;
         double frontArc = 0, walked = 0, bestFront = double.MaxValue;
         for (int i = 0; i + 1 < ring.Length; i++)
         {
@@ -371,14 +392,14 @@ public static partial class OpenSpaceLayout
                 break;
             }
         }
-        if (nodes.Count == 0) return;
+        if (nodes.Count == 0 && !campus) return;
         int gates = nodes.Count;
 
         // ---- 広場: 境界から最も離れた所から順に、すでに置いた点から遠い所へ置く。中身は収まる物を番号順に割り当てる。
         var features = ParkSeries(sizes, "site_feature");
         bool playAvailable = ParkSeries(sizes, "site_play").Count > 0;
         var used = new HashSet<string>();
-        int want = Math.Max(1, Math.Min(MaxParkNodes, (int)(scale / 14 + .5)));
+        int want = Math.Max(1, Math.Min(MaxParkNodes, (int)(scale / (campus ? 50 : 14) + .5)));
         double spacing = Math.Max(5, scale * .09);
         double edge = laneInset - mainWidth * .5;
         for (int k = 0; k < want; k++)
@@ -426,10 +447,12 @@ public static partial class OpenSpaceLayout
             }
             nodes.Add(node);
         }
-        // 競技場の出入口の前は、園路の幅より少し広いだけの小さな広場にする(半径0の点は行き止まりの園路ごと外される)。
+        // 競技場の出入口の前には小さな広場を置く。学校には玄関前の舗装があるので広げない。
+        int firstAnchor = nodes.Count;
         if (anchors != null)
             foreach (var anchor in anchors)
-                nodes.Add(new ParkNode { S = anchor.X, T = anchor.Y, R = mainWidth * .5 + .3, Cell = Nearest(anchor.X, anchor.Y) });
+                nodes.Add(new ParkNode { S = anchor.X, T = anchor.Y, R = campus ? 0 : mainWidth * .5 + .3, Cell = Nearest(anchor.X, anchor.Y) });
+        if (nodes.Count == 0) return;
         if (nodes.Count == gates)
         {
             // 広場を置けない細い敷地は、入口から最も遠い所まで園路を1本だけ通す。
@@ -467,7 +490,7 @@ public static partial class OpenSpaceLayout
         for (bool pruned = true; pruned;)
         {
             pruned = false;
-            for (int c = gates + 1; c < count && !pruned; c++)
+            for (int c = gates + 1; c < firstAnchor && !pruned; c++)
             {
                 if (nodes[c].R > 0) continue;
                 int degree = 0, only = -1;
@@ -497,7 +520,16 @@ public static partial class OpenSpaceLayout
                 at = e.A == at ? e.B : e.A;
             }
         double softWidth = Math.Max(1.2, Math.Min(2.0, mainWidth * .55));
-        foreach (var e in linked) e.Width = e.Flow == 0 ? softWidth : Math.Max(softWidth, mainWidth * (.62 + .38 * e.Flow / most));
+        // 校舎へ向かう枝道も舗装し、正門から広場を結ぶ道に幅を持たせる。
+        foreach (var e in linked)
+        {
+            if (campus)
+            {
+                e.Width = e.Flow > 0 ? 3.6 : mainWidth;
+                e.Flow = 1;
+            }
+            else e.Width = e.Flow == 0 ? softWidth : Math.Max(softWidth, mainWidth * (.62 + .38 * e.Flow / most));
+        }
 
         // ---- 園路の形: 両端の向きを振り、長い園路は途中の点を左右へずらして蛇行させた曲線。
         // 敷地からはみ出すなら振りを弱め、それでも出るなら敷地の中の最短の道筋をなめらかにして使う。
@@ -516,7 +548,7 @@ public static partial class OpenSpaceLayout
             double side = random.Next() < .5 ? -1 : 1;
             for (int i = 0; i < bends; i++) { sway[i] = side * random.Range(.1, .26) * length / (bends + 1); side = -side; }
             List<Coordinate> line = null;
-            foreach (double k in new[] { 1.0, .5, 0 })
+            foreach (double k in campus ? new[] { .25, 0 } : new[] { 1.0, .5, 0 })
             {
                 (double s, double t) Dir(ParkNode n, double sign, double swing)
                 {

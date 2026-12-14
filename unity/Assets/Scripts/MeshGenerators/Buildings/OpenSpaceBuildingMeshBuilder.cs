@@ -13,6 +13,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         "site_diamond","site_track","site_pitch","site_court","site_backstop","site_goal","site_net","site_fence","site_floodlight","site_stand"};
     // 番号付きの部品。1から連番である分だけ使う。
     static readonly string[] Series={"site_tree","site_shrub","site_feature","site_play","site_flower"};
+    static readonly string[] CampusSeries={"site_tree","site_shrub","site_flower"};
     // 玄関から通路を引く建物は、通路・駐車場・庭に使う部品だけを解決する。
     static readonly string[] EntranceLotParts={"site_asphalt","site_paving","site_grass","site_curb","site_marking","site_stop"};
     static readonly string[] EntranceLotSeries={"site_car","site_shrub","site_tree"};
@@ -39,6 +40,16 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     static bool Sized(int modelType)=>modelType==Constants.MODEL_PARK || modelType==Constants.MODEL_PLAZA || OpenSpaceLayout.IsFacilityModel(modelType);
     /// <summary>The site the plan covers, without placing the plan (for the distant mesh, which draws its ground).</summary>
     public static Vector2[] GroundSite(BuildingSummary data,int modelType)=>Sized(modelType)?Site(data,modelType,false):BuildingMeshUtils.GetFootprint(data);
+
+    /// <summary>校庭の地面・白線・植栽の部品は運動公園と共有し、棟は学校のモデルをそのまま使う。</summary>
+    internal static BuildingMeshResult BuildCampus(BuildingSummary data, Vector3 center, out Vector2[] site)
+    {
+        var parts = new Dictionary<string, GameObject>();
+        var paths = CollectFrom("a3008", data.visual_variant, parts, false, Parts, CampusSeries);
+        var plan = SizedPlan(data, Constants.MODEL_MASHUP, paths);
+        site = plan.Polygon;
+        return Build(plan, parts, center, true, paths: paths);
+    }
     /// <summary>
     /// The parking lot around a modular building whose model folder has the stall lines' material part (site_marking): the ground,
     /// the lines and planted strip, the things standing on the lot, and the fence of a lot with a gate, for combining with the
@@ -126,7 +137,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     {
         Vector2[] site=BuildingMeshUtils.GetFootprint(data);
         Vector2[] parcel=BuildingMeshUtils.ResolveParcelContext(data,out GeneratedModels.ParcelSummary summary,out Vector3 center);
-        bool coversParcel=lot || OpenSpaceLayout.CoversParcel(modelType);
+        bool coversParcel=modelType==Constants.MODEL_MASHUP || lot || OpenSpaceLayout.CoversParcel(modelType);
         if(coversParcel)site=OpenSpaceLayout.LotFacingRoad(parcel,site);
         // 区画そのものを敷地にする計画と敷地いっぱいの形の建物は、整地した敷地では平らな地盤の上だけに置く。
         var master=MasterDataStore.Instance!=null && MasterDataStore.Instance.IsInitialized?MasterDataStore.Instance.GetAgentMaster(data.variant):null;
@@ -146,6 +157,16 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         float storey = emergency ? BuildingMeshUtils.GetFloorHeight(data) : 0;
         if (emergency) { Add(data.variant); Add(appearance); Add(data.floors ?? 1); Add(storey); }
         Vector2[] footprint=BuildingMeshUtils.GetFootprint(data),site=Site(data,modelType,lot);
+        bool campus=modelType==Constants.MODEL_MASHUP;
+        var wings = campus ? MashupBuildingMeshBuilder.CampusWings(data) : null;
+        if (campus)
+        {
+            // 棟の追加・移動・回転で、同じ敷地・外観でも通路と校庭の位置が変わる。
+            Add(data.variant);
+            foreach (var wing in wings)
+                foreach (Vector2 point in wing) { Add(point.x); Add(point.y); }
+            key.Append('|');
+        }
         bool entranceLot=kind!=OpenSpaceLayout.EntranceSite.None;
         if(entranceLot)
         {
@@ -170,6 +191,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             heights[pair.Key]=b.max.y;
         }
         var plan=emergency?OpenSpaceLayout.EmergencyServices(site,data.visual_variant2,sizes,data.variant,appearance!=0,data.floors??1,storey)
+            :campus?OpenSpaceLayout.CreateCampus(site,wings,data.variant==Constants.VARIANT_ELEMENRATY_SCHOOL,data.visual_variant2,data.visual_variant3,sizes)
             :entranceLot?OpenSpaceLayout.CreateEntranceLot(site,footprint,layout?.Body,layout?.Entrance?.size.x??0,data.visual_variant2,sizes,kind)
             :lot?OpenSpaceLayout.CreateLot(site,footprint,data.visual_variant2,sizes)
             :OpenSpaceLayout.Create(site,modelType,data.visual_variant2,data.visual_variant3,sizes,heights);

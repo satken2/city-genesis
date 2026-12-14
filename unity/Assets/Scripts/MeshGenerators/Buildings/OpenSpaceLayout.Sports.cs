@@ -116,7 +116,7 @@ public static partial class OpenSpaceLayout
     }
 
     /// <summary>陸上トラック(1周200m・6レーン)。内側は公園の芝のまま。ホームストレートの外に観覧席を並べる。</summary>
-    static CourtKind Track()
+    static CourtKind Track(bool practice = false)
     {
         const double half = 21.6, inner = 18, lane = 1.22, apron = 1, stand = 5;
         const int lanes = 6;
@@ -130,6 +130,7 @@ public static partial class OpenSpaceLayout
             pen.Fill(Minus(Oval(outer), Oval(inner)), "site_track");
             var lines = new List<Geometry> { LineY(half, oy - outer, oy - inner) };
             for (int k = 0; k <= lanes; k++) lines.Add(Stroke(Oval(inner + lane * k)));
+            if (practice) lines.AddRange(PracticePitch(pen, 30, 13, oy));
             pen.Lines(lines);
             if (pen.Sizes.TryGetValue("site_stand", out var size))
             {
@@ -152,17 +153,27 @@ public static partial class OpenSpaceLayout
         return new CourtKind { Surface = "site_pitch", Outline = outline, Turns = 2, Doors = new[] { (0, -1), (1, 0), (-1, 0), (0, 1) }, Draw = pen =>
         {
             pen.Fill(outline, "site_pitch");
-            var lines = new List<Geometry> { Stroke(Rect(-halfLength, -halfWidth, halfLength, halfWidth)), LineY(0, -halfWidth, halfWidth), Stroke(Disc(0, 0, circle)) };
+            var lines = Pitch(pen, halfLength, halfWidth, penaltyDepth, penaltyHalf, circle, 0);
             foreach (int side in new[] { -1, 1 })
-            {
-                lines.Add(Stroke(Rect(Math.Min(side * halfLength, side * (halfLength - penaltyDepth)), -penaltyHalf,
-                    Math.Max(side * halfLength, side * (halfLength - penaltyDepth)), penaltyHalf)));
-                if (pen.Sizes.TryGetValue("site_goal", out var size)) pen.Put("site_goal", side * (halfLength + size.y * .5), 0, -side, 0);
                 foreach (int sy in new[] { -1, 1 })
                     pen.Light(side * (halfLength + runoff - 1), sy * (halfWidth + runoff - 1), 0, 0);
-            }
             pen.Lines(lines);
         } };
+    }
+
+    static List<Geometry> Pitch(CourtPen pen, double x, double y, double penaltyDepth, double penaltyHalf, double circle, double center)
+    {
+        var lines = new List<Geometry> {
+            Stroke(Rect(-x, center - y, x, center + y)), LineY(0, center - y, center + y),
+            Stroke(Disc(0, center, circle))
+        };
+        foreach (int side in new[] { -1, 1 })
+        {
+            double edge = side * x, box = side * (x - penaltyDepth);
+            lines.Add(Stroke(Rect(Math.Min(edge, box), center - penaltyHalf, Math.Max(edge, box), center + penaltyHalf)));
+            if (pen.Sizes.TryGetValue("site_goal", out var goal)) pen.Put("site_goal", edge + side * goal.y * .5, center, -side, 0);
+        }
+        return lines;
     }
 
     /// <summary>テニスコート2面(1面 23.77×10.97m)。長辺を並べ、まとめてフェンスで囲う。</summary>
@@ -198,7 +209,8 @@ public static partial class OpenSpaceLayout
     /// 競技場の割り当て。境界から CourtMargin 内側・ほかの競技場から CourtGap 離れた所に輪郭が収まる種類だけを置く。
     /// 置き場は接道辺からいちばん奥に寄せ、手前に公園の部分をまとめて残す。左右のどちらへ寄せるかは seed で決まる。
     /// </summary>
-    static List<ParkCourt> ParkCourts(Geometry site, uint seed, IReadOnlyDictionary<string, Vector2> sizes)
+    static List<ParkCourt> ParkCourts(Geometry site, uint seed, IReadOnlyDictionary<string, Vector2> sizes,
+        CourtKind[] choices = null, int limit = int.MaxValue)
     {
         var courts = new List<ParkCourt>();
         if (sizes == null) return courts;
@@ -208,9 +220,10 @@ public static partial class OpenSpaceLayout
         var taken = new List<Geometry>();
         var probe = new Coordinate();
         double step = Math.Max(1.5, Math.Sqrt(site.Area) / 50);
-        for (int index = 0; index < CourtKinds.Value.Length; index++)
+        choices ??= CourtKinds.Value;
+        for (int index = 0; index < choices.Length; index++)
         {
-            var kind = CourtKinds.Value[index];
+            var kind = choices[index];
             if (!sizes.ContainsKey(kind.Surface)) continue;
             if (room == null)
             {
@@ -261,6 +274,7 @@ public static partial class OpenSpaceLayout
             if (best.Doors.Count == 0) continue;
             best.Door = best.Doors[0];
             courts.Add(best);
+            if (courts.Count >= limit) break;
             taken.Add(best.Outline.Buffer(CourtGap));
         }
         return courts;

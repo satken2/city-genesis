@@ -26,7 +26,7 @@ using GeneratedModels;
 /// to terrain elevation at its own position (difference from center elevation).
 ///
 /// Draw site decorations along the parcel: fences (fence-w / fence-c) opened at the front entry, gates and trails there, and ground panels (floor, only with master draw_floor=yes).
-/// Do not place tiles (tile).
+/// 小学校・大学の敷地には運動公園と共通の地面を敷き、棟を避けて校庭・通路・植栽を置く。
 /// Extrude the parcel polygon to the maximum rendered height for the collider
 /// (so clicking anywhere in the parcel selects the building).
 ///
@@ -59,8 +59,7 @@ public class MashupBuildingMeshBuilder : IBuildingMeshGenerator
         List<Material> materials = new List<Material>();
         List<Mesh> temporaryMeshes = new List<Mesh>();
 
-        // Parcel polygon (local XZ relative to center_point) and placement-reference world coordinates (terrain elevation at center).
-        Vector2[] fenceFootprint = BuildingMeshUtils.ResolveParcelContext(
+        Vector2[] sitePolygon = BuildingMeshUtils.ResolveParcelContext(
             buildingData, out ParcelSummary parcel, out Vector3 centerPointWorld);
 
         // --- Stack sub-buildings ---
@@ -81,23 +80,32 @@ public class MashupBuildingMeshBuilder : IBuildingMeshGenerator
             }
         }
 
-        // --- Site decorations (fences/ground panels) ---
-        // Shared with modular/prebuilt buildings. Pass null for tilePolygon to omit tiles.
-        // Buildings rest at center terrain elevation; make decorations terrain-following in ultra-near mode (isDynamic).
-        // On a graded site they stand on the flat ground instead.
-        Vector2[] flatGround = SiteGrading.Flat(buildingData, parcel, fenceFootprint, centerPointWorld);
-        if (flatGround != null) fenceFootprint = flatGround;
         Vector2[] footprint = (buildingData.polygonArray != null && buildingData.polygonArray.Length >= 3)
             ? BuildingMeshUtils.GetFootprint(buildingData)
             : null;
-        Vector2[] sitePolygon = (fenceFootprint != null && fenceFootprint.Length >= 3) ? fenceFootprint : footprint;
-        Material floorMaterial = BuildingMeshUtils.ResolveFloorMaterialFromMaster(buildingData, glbPrefix);
-        ModularBodyBuilder.GenerateSiteDecorations(
-            glbPrefix, 0,
-            fenceFootprint, null, sitePolygon,
-            floorMaterial,
-            centerPointWorld, deformToTerrain: isDynamic && flatGround == null,
-            combineInstances, materials, temporaryMeshes, frontFootprint: footprint);
+        if (footprint != null && (buildingData.variant is Constants.VARIANT_ELEMENRATY_SCHOOL or 201))
+        {
+            var campus = OpenSpaceBuildingMeshBuilder.BuildCampus(buildingData, centerPointWorld, out sitePolygon);
+            // クリック判定には全棟を含む敷地の押し出しを使う。地面と植栽は街の表示では別に描く。
+            if (campus.ColliderMesh != null) temporaryMeshes.Add(campus.ColliderMesh);
+            temporaryMeshes.Add(campus.Mesh);
+            if (campus.Mesh.vertexCount > 0)
+                BuildingMeshUtils.AddSubMeshInstances(campus.Mesh, Matrix4x4.identity, campus.Materials,
+                    combineInstances, materials, temporaryMeshes);
+        }
+        else
+        {
+            Vector2[] flatGround = SiteGrading.Flat(buildingData, parcel, sitePolygon, centerPointWorld);
+            Vector2[] fenceFootprint = flatGround ?? sitePolygon;
+            sitePolygon = fenceFootprint is { Length: >= 3 } ? fenceFootprint : footprint;
+            Material floorMaterial = BuildingMeshUtils.ResolveFloorMaterialFromMaster(buildingData, glbPrefix);
+            ModularBodyBuilder.GenerateSiteDecorations(
+                glbPrefix, 0,
+                fenceFootprint, null, sitePolygon,
+                floorMaterial,
+                centerPointWorld, deformToTerrain: isDynamic && flatGround == null,
+                combineInstances, materials, temporaryMeshes, frontFootprint: footprint);
+        }
 
         if (combineInstances.Count == 0 && !BuildingExteriorRenderer.HasCapturedWork)
         {
@@ -158,6 +166,40 @@ public class MashupBuildingMeshBuilder : IBuildingMeshGenerator
             cells.Add(cell);
         }
         return maxTopY;
+    }
+
+    /// <summary>割当セルには棟間の余白も含まれる。通路は通常モデルの地上階の実寸を基準にし、接写でも位置を保つ。</summary>
+    internal static List<Vector2[]> CampusWings(BuildingSummary data)
+    {
+        var wings = new List<Vector2[]>();
+        if (data.sub_buildings == null) return wings;
+        string prefix = BuildingMeshUtils.GetGlbPrefix1(data);
+        int modelId = BuildingMeshUtils.ResolveModelId(prefix, data.visual_variant);
+        foreach (var placement in data.sub_buildings)
+        {
+            if (!IsValidPlacement(placement, data)) continue;
+            Bounds bounds = new Bounds(Vector3.zero, Vector3.one * Constants.MASHUP_CELL_SIZE);
+            foreach (string level in new[] { "base", "mid", "top" })
+            {
+                string part = $"mashup-{placement.model_prefix}-{level}-prebuilt";
+                int number = BuildingMeshUtils.FindPartSuffix(prefix, part, modelId);
+                if (number < 0) continue;
+                var model = InstancedPartRenderer.GetModel(BuildingMeshUtils.PartPath(prefix, part, number));
+                if (model?.render == null) continue;
+                bounds = model.layout;
+                break;
+            }
+            ResolveDrawnPlacement(placement, data.agent_id, out Vector2 offset, out float angle);
+            var rotation = Quaternion.Euler(0, 180f - angle, 0);
+            Vector2 At(float x, float z)
+            {
+                Vector3 p = rotation * new Vector3(x, 0, z);
+                return offset + new Vector2(p.x, p.z);
+            }
+            Vector3 a = bounds.min, b = bounds.max;
+            wings.Add(new[] { At(b.x, b.z), At(a.x, b.z), At(a.x, a.z), At(b.x, a.z) });
+        }
+        return wings;
     }
 
     /// <summary>Wings <see cref="AppendStanding"/> stands one by one.</summary>

@@ -155,7 +155,7 @@ public static class BuildingMeshUtils
     /// adding corresponding materials in sync (use the last entry if short, or null if none).
     /// Add temporary meshes with repacked vertices to temporaryMeshes (destroyed after combining).
     /// </summary>
-    private static void AddSubMeshInstances(Mesh mesh, Matrix4x4 transform, Material[] rendererMaterials,
+    internal static void AddSubMeshInstances(Mesh mesh, Matrix4x4 transform, Material[] rendererMaterials,
         List<CombineInstance> instances, List<Material> materialList, List<Mesh> temporaryMeshes)
     {
         Mesh source = CompactSubMeshVertices(mesh);

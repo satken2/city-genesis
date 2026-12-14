@@ -33,7 +33,7 @@ public static class OpenSpaceQA
             surface.points=((List<Vector2>)args[1]).ToArray();surface.triangles=((List<int>)args[2]).ToArray();
             s.surfaces.Add(surface);
         }
-        foreach(var item in (IEnumerable)Field(plan,"Props"))s.props.Add(new Prop {part=(string)Field(item,"Part"),position=(Vector2)Field(item,"Position"),forward=(Vector2)Field(item,"Forward"),scale=(float)Field(item,"Scale")});
+        foreach(var item in (IEnumerable)Field(plan,"Props"))s.props.Add(new Prop {part=(string)Field(item,"Part"),position=(Vector2)Field(item,"Position"),forward=(Vector2)Field(item,"Forward"),scale=((Vector3)Field(item,"Scale")).x});
         return s;
     }
     // The park places furniture from the actual part sizes (X width, Z depth about the origin), measured as the main assembly does.
@@ -51,9 +51,50 @@ public static class OpenSpaceQA
         return sizes;
     }
     static object Plan(Vector2[] polygon,int model,float seed,Dictionary<string,GameObject> parts,float density=.5f)
-        =>layout.GetMethod("Create").Invoke(null,new object[]{polygon,model,seed,density,model==12?Sizes(parts):null});
+        =>layout.GetMethod("Create").Invoke(null,new object[]{polygon,model,seed,density,model==12?Sizes(parts):null,null});
     static object Build(object plan,Dictionary<string,GameObject> parts,Vector3 center,bool terrain)
-        =>builder.GetMethod("Build").Invoke(null,new object[]{plan,parts,center,terrain,null,null,null});
+        =>builder.GetMethod("Build").Invoke(null,new object[]{plan,parts,center,terrain,null,null,null,null});
+
+    static void CheckCampus(Dictionary<string,GameObject> sports)
+    {
+        var sizes = Sizes(sports);
+        foreach (var key in sizes.Keys.Where(k=>k.StartsWith("site_play") || k.StartsWith("site_feature")).ToList())
+            sizes.Remove(key);
+        var create = layout.GetMethod("CreateCampus");
+        Vector2[] Box(float x, float z, float w, float h) => new[] {
+            new Vector2(x,z), new Vector2(x+w,z), new Vector2(x+w,z+h), new Vector2(x,z+h) };
+        var site = Box(-50,-50,100,100);
+        var side = Box(20,-42,15,23);
+        var wings = new[] { Box(-38,-41,31,14), new[] {side[1],side[2],side[3],side[0]} };
+        Snapshot Campus(bool elementary) => Export(create.Invoke(null, new object[] { site, wings, elementary, .23f, .36f, sizes }));
+        bool Covers(Surface surface, Vector2 p) => ContainsPoint(surface.polygon,p) && !surface.holes.Any(h=>ContainsPoint(h.points,p));
+        foreach (bool elementary in new[] {true,false})
+        {
+            var plan = Campus(elementary);
+            Require(JsonUtility.ToJson(plan)==JsonUtility.ToJson(Campus(elementary)),"Campus reproducibility");
+            Require(plan.surfaces.Any(s=>s.material==(elementary?"site_diamond":"site_track")),"Missing school field");
+            Require(plan.surfaces.Any(s=>s.material=="site_marking") && plan.props.Any(p=>p.part.StartsWith("site_tree")),"Missing school lines or trees");
+            Require(plan.props.Count(p=>p.part=="site_goal")==2,"Expected one school pitch");
+            var paths = plan.surfaces.Where(s=>s.material=="site_paving").ToList();
+            Require(paths.Any(s=>s.polygon.Any(p=>p.y < -49.99f)),"Missing school gate");
+            foreach (var wing in wings)
+            {
+                Vector2 front = (wing[0]+wing[1])*.5f, outward = (front-(wing[0]+wing[2])*.5f).normalized;
+                Require(paths.Any(s=>Covers(s,front+outward)),"Missing entrance paving");
+                Require(plan.props.All(p=>!ContainsPoint(wing,p.position)),"Campus prop on building");
+                Require(plan.surfaces.All(s=>!Covers(s,(wing[0]+wing[2])*.5f)),"Campus surface under building");
+            }
+        }
+        site = new[] { site[0],site[1],new Vector2(50,3),new Vector2(8,3),new Vector2(8,50),site[3] };
+        var irregular = Campus(true);
+        Require(irregular.surfaces.Any(s=>s.material=="site_diamond"),"Missing field on L-shaped site");
+        Require(irregular.surfaces.All(s=>s.polygon.All(p=>ContainsPoint(site,p))),"Campus outside L-shaped site");
+        site = Box(-50,-50,100,100);
+        wings = new[] { Box(-40,-42,80,84) };
+        var crowded = Campus(true);
+        Require(!crowded.surfaces.Any(s=>s.material=="site_marking"),"Field overlaps edited wing");
+        Require(crowded.surfaces.Any(s=>s.material=="site_paving"),"Missing paths without field");
+    }
     [InitializeOnLoadMethod] static void Resume()
     {
         EditorApplication.delayCall+=()=>{if(SessionState.GetBool("OpenSpaceQA.Pending",false)&&EditorApplication.isPlaying){SessionState.SetBool("OpenSpaceQA.Pending",false);Run();}};
@@ -168,6 +209,7 @@ public static class OpenSpaceQA
             }
             // The sports park (3008) uses the park layout with courts: each court is laid out only where it fits, largest first, and the rest of the site stays a park.
             var sports=LoadParts(3008);
+            CheckCampus(sports);
             Vector2[] Box(float w,float h)=>new[]{new Vector2(-w/2,-h/2),new Vector2(w/2,-h/2),new Vector2(w/2,h/2),new Vector2(-w/2,h/2)};
             var courtSurfaces=new[]{"site_diamond","site_track","site_pitch","site_court"};
             var sportsCases=new (string name,Vector2[] polygon,string[] courts)[] {
@@ -282,7 +324,7 @@ public static class OpenSpaceQA
         if(variant==3002 && parts.TryGetValue("site_tree",out var tree))
         {
             var treeMesh=tree.GetComponentInChildren<MeshFilter>().sharedMesh;
-            Require(treeMesh.triangles.Length/3==892,"Tree triangle budget changed");
+            Require(treeMesh.triangles.Length/3==158,"Tree triangle budget changed");
             var foliage=Array.Find(tree.GetComponentInChildren<MeshRenderer>().sharedMaterials,m=>m.name=="PROP_LEAF_GREEN");
             Require(foliage!=null && foliage.mainTexture!=null,"Tree foliage texture missing");
         }
