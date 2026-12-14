@@ -16,7 +16,7 @@ FBX files live at `Assets/Models/Buildings/{prefix}/{number}/{part}.fbx`, with m
 | --- | --- |
 | `{level}-{type}{n}` | Modular exterior: levels `base`, `mid`, `top`, and site `fence`; types `w` for walls, `c` for corners, `stair` for exterior stairs. Position n refers to the edge starting at vertex n−1 for walls and stairs, or vertex n−1 for corners. Position 1 is the front |
 | `roofprop` / `entrance` / `interior-floor` | Rooftop structures, entrances, and floor slabs |
-| `ceil` / `floor` / `generic-wall` | Material-only sources for roofs, ground panels, and gable walls ([material resolution](R_material-resolution.md)) |
+| `ceil` / `floor` / `generic-wall` | Supply [materials](R_material-resolution.md) for roofs, ground panels, and gable walls. `ceil` can also specify the dimensions of a [flat roof's steel frame](F1_building-mesh-methods.md#modular-buildings) |
 | `gate` / `trail` | Gate at the site entry and walkway from the front to the entry |
 | `lane` | Lane leading into a parcel of huts from the street |
 | `tile` / `scatter{n}` / `scatter-single{n}` | Ground tiles and plants, vehicles, or materials scattered over the vacant site (`scatter-single` at most once per building) |

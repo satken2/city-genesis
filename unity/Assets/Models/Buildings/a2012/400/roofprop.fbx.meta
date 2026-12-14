@@ -3,7 +3,22 @@ guid: 8801b144bd037134d931cd2d2c609566
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_ROOF_EQUIPMENT
+    second: {fileID: 2100000, guid: 33ef02155a2fdbfe5d028ca7c283ce6f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_ROOF_ACCESS
+    second: {fileID: 2100000, guid: 216de2329ecc8fa8849c9fcefe089398, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_ROOF_GRATING
+    second: {fileID: 2100000, guid: 20dedfab8700c5da1c18fcd393050d3c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -15,6 +15,14 @@ Ordinary buildings place wall and corner parts around each floor's footprint. Si
 
 Roofs are generated without shape parts, taking surface material from `ceil` and windowless gable material from `generic-wall`. Roof rise scales with floor height, preventing taller buildings from receiving disproportionately large roofs. `interior-floor`, if present, supplies each floor and doubles as the rooftop for flat roofs. When `building_shape` is `SHAPE_FULL`, footprints filling their parcels ([building geometry](C_building-geometry.md)) render one top-floor layer of walls and corners with roof and rooftop structures.
 
+Generated flat roofs use the first material in `ceil` for the roof surface, with UVs aligned to the front edge at real-world scale. When the second material supplies a low parapet, the generator raises the waterproof membrane and the equipment on it by the thickness of the roof finish to prevent flickering where the membrane overlaps the tops of walls and corners.
+
+Specifying `MAT_ROOF_TRACK` in the second slot allows a steel frame and window-cleaning rails inside the top-floor parapet. The vertical distance between the centers of the two faces of `ceil` sets the height from the waterproof membrane to the tops of the beams. The horizontal distance sets the rail setback from the perimeter. The spaces between beams stay open, with service platforms only where needed.
+
+An exterior that supports the frame and includes a service platform in its own `roofprop` uses both parts at any floor count. Other compatible exteriors replace their usual rooftop structure with the shared `common/roofprop` and frame only on high-rise buildings. If the frame does not fit the footprint, the building keeps its usual rooftop.
+
+`roofprop` sits on the beams when a frame is present and on the roof surface otherwise. Equipment (`MAT_ROOF_EQUIPMENT`), rooftop access (`MAT_ROOF_ACCESS`), and service platforms (`MAT_ROOF_GRATING`) must fit together inside the parapet or rails. If the part includes a helipad (`MAT_ROOF_HELIPAD`), the landing mark is centered on the roof. If the whole assembly does not fit, the helipad is omitted and the remaining group is checked for a fit at the center.
+
 ### Parking lots around buildings
 
 A modular building whose appearance folder has the stall lines' material `site_marking` draws the parking lot together with the other grounds around the building. The placement plan is built and its parts are held as for [gas stations](#gas-stations), treating the parcel edge that the footprint's front edge faces as the road-facing edge. On a graded parcel the layout stays on level ground.

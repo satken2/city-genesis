@@ -31,6 +31,10 @@ foreach ($prefix in $prefixes) {
 if ($Apartments -or $Offices -or $Retail) {
     Copy-Item -LiteralPath "$unityRoot/$buildings/Materials", "$unityRoot/$buildings/Textures" -Destination "$qaRoot/$buildings" -Recurse -Force
 }
+if ($Apartments -or $Offices) {
+    New-Item -ItemType Directory -Path "$qaRoot/$buildings/common" -Force | Out-Null
+    Copy-Item "$unityRoot/$buildings/common/roofprop.fbx*" "$qaRoot/$buildings/common" -Force
+}
 foreach ($name in @('PC_RPAsset.asset', 'PC_Renderer.asset', 'DefaultVolumeProfile.asset', 'UniversalRenderPipelineGlobalSettings.asset')) {
     Copy-Item "$unityRoot/Assets/Settings/$name*" "$qaRoot/Assets/Settings" -Force
 }

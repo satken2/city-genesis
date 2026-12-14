@@ -16,7 +16,7 @@ FBX は `Assets/Models/Buildings/{prefix}/{番号}/{パーツ名}.fbx` に置き
 | --- | --- |
 | `{level}-{type}{n}` | モジュラー建物の外壁。level は `base`・`mid`・`top`（1階・中層・最上階）と `fence`（敷地のフェンス）、type は `w`（壁）・`c`（角）・`stair`（外階段）。n は位置番号で、壁・外階段は底面の頂点 n−1 から始まる辺、角は頂点 n−1 を指す（位置1が正面） |
 | `roofprop` / `entrance` / `interior-floor` | 塔屋・玄関・各階の床 |
-| `ceil` / `floor` / `generic-wall` | 形は使わず、屋根面・地面パネル・妻壁にマテリアルだけを渡す（[R_マテリアルの解決](R_マテリアルの解決.md)） |
+| `ceil` / `floor` / `generic-wall` | 屋根面・地面パネル・妻壁の[マテリアル](R_マテリアルの解決.md)を指定する。`ceil` は[平屋根の架台](F1_建物メッシュの生成方式.md#モジュラー建物)の寸法も指定できる |
 | `gate` / `trail` | 敷地の入口に置く門、正面から入口まで敷く通路 |
 | `lane` | 道路から小屋の敷地内へ続く路地 |
 | `tile` / `scatter{n}` / `scatter-single{n}` | 地面に敷き詰めるタイル、敷地の空き地に散らす植栽・車両・資材（`scatter-single` は1棟に1個まで） |

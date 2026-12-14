@@ -68,8 +68,11 @@ public static partial class RoadsideStoreQA
             } : cases;
             foreach (var c in sites)
             {
-                if ((prefix != buildings[0].Item1 || n != 0) && variant != 2008 && variant != 2017 && c.name != "front" && c.name != "rear") continue;
-                int floors = prefix == "a2002" && c.name == "compact" ? 1 : stories;
+                // 十分な広さの高層棟と、同じ外観の低層棟を比較する。高層住宅は着陸面が収まらない寸法でも検査する。
+                bool tower = c.name == "full" && variant is 2007 or 2010 or 2011 or 2012 or 2019;
+                bool narrowTower = c.name == "rear" && variant == 2007;
+                if ((prefix != buildings[0].Item1 || n != 0) && variant != 2008 && variant != 2017 && c.name != "front" && c.name != "rear" && !tower) continue;
+                int floors = tower ? 20 : narrowTower ? 30 : prefix == "a2002" && c.name == "compact" ? 1 : stories;
                 var name = $"{prefix}-{n}-{c.name}";
                 street.transform.position = center + new Vector3(0,-.04f,c.lot[0].y-3.5f);
                 var fit = modular.GetMethod("CreateLayout",hidden).Invoke(null,new object[]{c.body,floors,prefix,floorHeight,appearance,1,shape});
@@ -152,7 +155,7 @@ public static partial class RoadsideStoreQA
                     Require(Part(p).StartsWith("site_car") ? use>0 && use<1 : use==0,name+" operation rate");
                 }
                 stats.Add($"{name} {stops.Count} stalls, {all.Count(p=>Part(p).StartsWith("site_tree"))} trees, {all.Count} props, {ms:F2} ms/plan");
-                if (c.name=="rear" && n!=0) continue;
+                if (c.name=="rear" && n!=0 && !narrowTower) continue;
                 foreach (string lod in new[]{"Normal","Close"})
                 {
                     utils.GetProperty("CurrentDrawLod").SetValue(null, Enum.Parse(assembly.GetType("DrawLod"),lod));
@@ -174,6 +177,67 @@ public static partial class RoadsideStoreQA
                     go.transform.position=center;
                     go.AddComponent<MeshFilter>().sharedMesh=mesh;
                     go.AddComponent<MeshRenderer>().sharedMaterials=materials.Select(offset).ToArray();
+                    bool dedicated = variant == 2012 && n <= 400;
+                    bool framed = dedicated || (tower && variant != 2019) || narrowTower;
+                    int track = Array.FindIndex(materials,m=>m.name=="MAT_ROOF_TRACK");
+                    Require((track>=0)==framed,name+" roof selection");
+                    if (variant == 2001)
+                    {
+                        int sheet = Array.FindIndex(materials,m=>m.name=="MAT_ROOF_MEMBRANE");
+                        Require(sheet>=0 && materials[sheet].mainTexture,name+" apartment waterproofing");
+                        float height = floors*floorHeight;
+                        var slab = mesh.GetSubMesh(sheet).bounds;
+                        Require(slab.center.y>=height-.001f && slab.center.y<=height+.101f && slab.size.y<.01f,name+" apartment roof height");
+                        int equipment = Array.FindIndex(materials,m=>m.name=="MAT_ROOF_EQUIPMENT");
+                        if (equipment>=0)
+                            Require(Mathf.Abs(mesh.GetSubMesh(equipment).bounds.min.y-slab.center.y)<.01f,name+" equipment on membrane");
+                        Require(mesh.bounds.max.y>height+1f,name+" apartment rooftop equipment");
+                        if (lod=="Close" && c.name=="front")
+                            Capture(name+"-roof",center+slab.center,12.4f,49f,-28f);
+                    }
+                    if (framed)
+                    {
+                        bool largeRoof = tower && (!dedicated || n == 200);
+                        int deck = Array.FindIndex(materials,m=>m.name=="MAT_ROOF_GRATING");
+                        int access = Array.FindIndex(materials,m=>m.name=="MAT_ROOF_ACCESS");
+                        int pad = Array.FindIndex(materials,m=>m.name=="MAT_ROOF_HELIPAD");
+                        int units = Array.FindIndex(materials,m=>m.name=="MAT_ROOF_EQUIPMENT");
+                        Require(track>=0 && materials[track].mainTexture && mesh.GetIndexCount(track)<=660,name+" frame and rails");
+                        Require(deck>=0 && materials[deck].mainTexture && mesh.GetIndexCount(deck)<=18,name+" service landings");
+                        Require(access>=0 && materials[access].mainTexture,name+" rooftop access");
+                        Require(units>=0 && materials[units].mainTexture,name+" rooftop equipment");
+                        Require((pad>=0)==largeRoof,name+" helipad fit");
+                        var frame=mesh.GetSubMesh(track).bounds;
+                        float level=mesh.GetSubMesh(deck).bounds.max.y;
+                        float rim=floors*floorHeight+((variant,n) switch {
+                            (2007,0)=>1.25f, (2007,250)=>.6f, (2007,500)=>.92f, (2007,750)=>2.5f,
+                            (2010,0)=>1.1f, (2011,0)=>4.12f, (2011,300)=>1.3f, (2011,600)=>3.7f,
+                            (2012,0)=>2.49f, (2012,200)=>3.5f, (2012,400)=>1.2f, (2012,600)=>.9f, (2012,800)=>1f,
+                            _=>throw new Exception(name+" unknown parapet")
+                        });
+                        Require(Mathf.Abs(frame.min.y-floors*floorHeight)<.01f && frame.max.y>level && level>frame.min.y && frame.max.y<=rim,name+" frame inside parapet");
+                        Require(Mathf.Abs(mesh.GetSubMesh(access).bounds.min.y-level)<.01f,name+" door on landing");
+                        Require(Mathf.Abs(mesh.GetSubMesh(units).bounds.min.y-level)<.01f,name+" equipment on deck");
+                        var points=mesh.vertices;
+                        float surface=0;
+                        foreach (int part in new[]{track,deck})
+                        {
+                            var idx=mesh.GetTriangles(part);
+                            for(int j=0;j<idx.Length;j+=3)
+                                surface+=Mathf.Abs(Vector3.Cross(points[idx[j+1]]-points[idx[j]],points[idx[j+2]]-points[idx[j]]).y)*.5f;
+                        }
+                        Require(surface<.7f*Vector2.Distance(facade[0],facade[1])*Vector2.Distance(facade[1],facade[2]),name+" open frame");
+                        var roof=new Vector3(facade.Average(v=>v.x),level,facade.Average(v=>v.y));
+                        if(!dedicated || n==200)
+                        {
+                            var bounds=mesh.GetSubMesh(largeRoof?pad:deck).bounds;
+                            Require(Vector2.Distance(new Vector2(bounds.center.x,bounds.center.z),new Vector2(roof.x,roof.z))<.01f,name+" roof center");
+                            if(largeRoof) Require(materials[pad].mainTexture && mesh.GetIndexCount(pad)==30 && Mathf.Abs(bounds.min.y-level)<.01f && bounds.max.y<=rim,name+" helipad inside parapet");
+                        }
+                        if(lod=="Close") Capture(name+"-roof",center+roof,tower?19f:13f,49f,-25f);
+                    }
+                    if (tower && variant == 2019)
+                        Require(!materials.Any(m=>m.name.StartsWith("MAT_ROOF_")),name+" original condominium roof");
                     var target = center + new Vector3((facade[0].x+facade[1].x)*.5f,variant==2008?3.7f:buildingType==16?2.8f:1.7f,c.body[0].y);
                     Capture(name+"-"+lod,target,variant==2008?12f:6.5f,16f,18f);
                     if (name=="a2003-0-front" && lod=="Close")

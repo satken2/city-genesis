@@ -749,16 +749,12 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
     /// <summary>
     /// Place rooftop props (roofprop).
     /// </summary>
-    public static void GenerateRoofprop(string prefix, int suffix, float visual_variant2, Vector2[] footprint, float buildingHeight, List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes)
+    internal static void GenerateRoofprop(FlatRoofBuilder.PropPlacement placement, float visual_variant2, Vector2[] footprint,
+        List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes)
     {
         using var scope = roofpropMarker.Auto();
-        GameObject roofpropModule = BuildingMeshUtils.GetPartNoPosition(prefix, "roofprop", suffix, true);
-        if (roofpropModule == null)
-        {
-            UnityLog.If(LocalConstants.UNITY_LOG_BUILDING, $"[BMB] 塔屋: パーツなし ({prefix}/{suffix}/roofprop)");
-            return;
-        }
-        UnityLog.If(LocalConstants.UNITY_LOG_BUILDING, $"[BMB] 塔屋: パーツ取得成功");
+        GameObject roofpropModule = placement.Part;
+        if (roofpropModule == null) return;
 
         MeshFilter mf = roofpropModule.GetComponentInChildren<MeshFilter>();
         if (mf == null || mf.sharedMesh == null) return;
@@ -776,19 +772,50 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         float offsetX = Mathf.Cos(angle) * radius;
         float offsetZ = Mathf.Sin(angle) * radius;
 
-        Vector3 position3D = new Vector3(centroid.x + offsetX, buildingHeight, centroid.y + offsetZ);
+        Vector3 position3D = new Vector3(centroid.x + offsetX, placement.Height, centroid.y + offsetZ);
 
         // Use the same orientation as prebuilt parts (BuildingRoadAccess.PrebuiltRotation), authored with the origin on the roof surface.
         Vector2 firstEdge = footprint.Length >= 2 ? (footprint[1] - footprint[0]).normalized : Vector2.right;
         float edgeAngle = Mathf.Atan2(firstEdge.y, firstEdge.x) * Mathf.Rad2Deg;
         Quaternion rotation = Quaternion.Euler(0, -edgeAngle + 90, 0);
 
-        Vector3 origSize = mf.sharedMesh.bounds.size;
-        float scale = 1f;
+        bool Fits(Bounds bounds)
+        {
+            bounds.Expand(2f * placement.Clearance);
+            var rect = PortLayout.RotatedRect(new Vector2(position3D.x, position3D.z), rotation, bounds);
+            return OpenSpaceLayout.ContainsPolygon(footprint, rect);
+        }
+
+        Material[] moduleMaterials = placement.Materials;
+        // 設備・階段室・点検足場を同じまとまりで扱い、移動時も扉の前に踊り場を残す。
+        static bool IsEquipment(Material m) => m != null && m.name is "MAT_ROOF_EQUIPMENT" or "MAT_ROOF_GRATING" or "MAT_ROOF_ACCESS";
+        var equipment = new Bounds();
+        bool hasEquipment = false;
+        int helipad = -1;
+        for (int si = 0; moduleMaterials != null && si < moduleMaterials.Length && si < mf.sharedMesh.subMeshCount; si++)
+        {
+            var mat = moduleMaterials[si];
+            if (mat == null) continue;
+            if (mat.name == "MAT_ROOF_HELIPAD") helipad = si;
+            if (!IsEquipment(mat)) continue;
+            var bounds = mf.sharedMesh.GetSubMesh(si).bounds;
+            if (hasEquipment) equipment.Encapsulate(bounds);
+            else equipment = bounds;
+            hasEquipment = true;
+        }
+        bool omitHelipad = false;
+        if (helipad >= 0)
+        {
+            position3D = new Vector3(centroid.x, placement.Height, centroid.y);
+            omitHelipad = !Fits(mf.sharedMesh.bounds);
+            if (omitHelipad)
+                position3D -= rotation * new Vector3(equipment.center.x, 0, equipment.center.z);
+        }
+        bool omitEquipment = hasEquipment && !Fits(equipment);
 
         Mesh meshInstance = Object.Instantiate(mf.sharedMesh);
         Vector3[] vertices = meshInstance.vertices;
-        Matrix4x4 matrix = Matrix4x4.TRS(position3D, rotation, new Vector3(scale, scale, scale));
+        Matrix4x4 matrix = Matrix4x4.TRS(position3D, rotation, Vector3.one);
         for (int v = 0; v < vertices.Length; v++)
         {
             vertices[v] = matrix.MultiplyPoint3x4(vertices[v]);
@@ -799,9 +826,11 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         BuildingMotionParts.Collect(roofpropModule, mf.transform, matrix, rotation);
 
         int subMeshCount = meshInstance.subMeshCount;
-        Material[] moduleMaterials = BuildingMeshUtils.GetModuleMaterials(roofpropModule);
         for (int si = 0; si < subMeshCount; si++)
         {
+            Material mat = moduleMaterials is { Length: > 0 }
+                ? moduleMaterials[Mathf.Min(si, moduleMaterials.Length - 1)] : null;
+            if ((omitHelipad && si == helipad) || (omitEquipment && IsEquipment(mat))) continue;
             CombineInstance ci = new CombineInstance
             {
                 mesh = meshInstance,
@@ -809,12 +838,6 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
                 transform = Matrix4x4.identity
             };
             combineInstances.Add(ci);
-
-            Material mat = null;
-            if (moduleMaterials != null && moduleMaterials.Length > 0)
-            {
-                mat = moduleMaterials[Mathf.Min(si, moduleMaterials.Length - 1)];
-            }
             allMaterials.Add(mat);
         }
         temporaryMeshes.Add(meshInstance);

@@ -4,7 +4,7 @@ These conventions assign material instances to generated faces. [Building](F_bui
 
 ## Material sources
 
-Modeled components use their prefab materials. Faces without shape parts, including roofs, ground panels, gables, quays, and open-space surfaces, take material-only inputs such as `ceil`, `floor`, `generic-wall`, and `site_*`.
+Modeled components use their prefab materials. Generated surfaces, including roofs, ground panels, gables, quays, and open spaces, take materials from reference parts such as `ceil`, `floor`, `generic-wall`, and `site_*`.
 
 Common faces independent of parts use shared materials looked up by name: default `BuildingMaterial`, foundation concrete `COMMON_CONCRETE`, construction site `ConstructionMaterial` (for buildings; `ConstructionDirt` takes precedence when present) and `ConstructionPathDirt` (for paths), and collapse rubble and sand `CollapsedRubble` and `CollapsedSand`, and rebar of broken columns `CollapsedRebar`. `BuildingMaterial` is the final fallback, so building meshes never lack a material. A material looked up by name comes from the asset pack when it has one with that name, and otherwise from directly under `Assets/Resources/` ([asset packs](X_asset-packs.md)).
 

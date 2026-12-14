@@ -444,9 +444,11 @@ public static class BuildingMeshUtils
     /// if none exists, use the system default material.
     /// </summary>
     public static Material SelectRoofMaterial(string prefix, int suffix, Material[] fallbackMaterials)
+        => SelectRoofMaterial(GetModuleMaterials(GetPartNoPosition(prefix, "ceil", suffix)), fallbackMaterials);
+
+    internal static Material SelectRoofMaterial(Material[] ceiling, Material[] fallbackMaterials)
     {
-        Material moduleMaterial = GetPartMaterialBySuffix(prefix, "ceil", suffix);
-        if (moduleMaterial != null) return moduleMaterial;
+        if (ceiling is { Length: > 0 } && ceiling[0] != null) return ceiling[0];
         
         Material fallback = SelectFallbackMaterial(fallbackMaterials);
         if (fallback != null) return fallback;

@@ -213,8 +213,11 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
                 combineInstances, allMaterials, temporaryMeshes);
             // 2. Generate roof (select builder by model_type). A part-built body has none.
             BuildingMeshResult roofResult = null;
+            var placement = default(FlatRoofBuilder.PropPlacement);
             if (complete) using (roofMarker.Auto())
             {
+                placement = new FlatRoofBuilder.PropPlacement(
+                    BuildingMeshUtils.GetPartNoPosition(prefix, "roofprop", resolvedSuffix, true), buildingHeight);
                 switch (modelType)
                 {
                     case Constants.MODEL_MODULAR_HOUSE:
@@ -240,7 +243,7 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
                         if (!hasInteriorFloors)
                             roofResult = FlatRoofBuilder.GenerateRoof(
                                 footprint, buildingHeight, prefix, resolvedSuffix,
-                                allMaterials.Count > 0 ? allMaterials.ToArray() : null);
+                                allMaterials.Count > 0 ? allMaterials.ToArray() : null, floors, ref placement);
                         break;
                 }
             }
@@ -257,9 +260,11 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
             }
 
             // 3. Rooftop props.
-            if (complete) BuildingMeshBuilder.GenerateRoofprop(
-                prefix, resolvedSuffix, visual_variant2, footprint, buildingHeight,
-                combineInstances, allMaterials, temporaryMeshes);
+            if (complete)
+            {
+                BuildingMeshBuilder.GenerateRoofprop(placement, visual_variant2, footprint,
+                    combineInstances, allMaterials, temporaryMeshes);
+            }
 
             UnityLog.If(LocalConstants.UNITY_LOG_BUILDING, $"[MBMB-DEBUG] After roofprop. combineInstances.Count={combineInstances.Count}");
 
