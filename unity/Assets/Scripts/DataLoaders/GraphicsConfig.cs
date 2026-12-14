@@ -8,7 +8,7 @@ using UnityEngine.Rendering.Universal;
 /// <summary>
 /// Player graphics settings: on/off switches for costly rendering features and visual effects, and multipliers on render distances.
 /// Everything here changes only what is drawn. The city's results come from the core, so no combination of these values changes them.
-/// Defaults keep full quality and the standard distances, except outdoor MSAA which starts off for performance.
+/// Defaults keep full quality and the standard distances.
 /// GraphicsSettingsPanel writes these values and saves them to graphics_settings.json in the user directory; AppRoot loads them at startup.
 /// Values without an Apply method are read where they apply.
 /// </summary>
@@ -19,7 +19,7 @@ public static class GraphicsConfig
     public static bool PropShadows = true;      // Tree and prop shadows within the shadow distance.
     public static bool AmbientOcclusion = true; // SSAO and its depth-normals prepass. Takes effect through ApplyAmbientOcclusion.
     public static bool Smaa = true;             // Post-processing SMAA on the scene camera. Takes effect through ApplyAntiAliasing.
-    public static bool Msaa = false;            // 4x MSAA outdoors (off by default for performance). InteriorMode forces it on while a room is shown.
+    public static bool Msaa = true;             // 4x MSAA outdoors. Takes effect through ApplyAntiAliasing; InteriorMode forces it on while a room is shown.
     public static float PropDistanceScale = 1f; // Multiplier on the camera distance beyond which props are not drawn. Takes effect through ApplyDistances.
     public static float FarDistanceScale = 1f;  // Multiplier on the distance at which objects switch to far models. Takes effect through ApplyDistances.
     public static bool CloseModels = true;        // Close-up drawing LOD. Takes effect through ApplyDistances.
