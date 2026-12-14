@@ -40,12 +40,10 @@ public static class PlatformFurnishing
     private const float AUTHORED_FACE_WIDTH = 4f;
     // Narrower stretches of a face (tracks converging at a junction) stay bare.
     private const float MIN_FACE_WIDTH = 2f;
-    private const float END_CLEARANCE = 4f;
-    // Furniture repeats every two shelter tiles and stands midway between posts (posts every 4m from 2m).
-    private const float FURNITURE_PERIOD = 16f;
-    private const float BENCH_PHASE = 4f;
-    private const float BIN_PHASE = 12f;
-    private const float ADVERT_PHASE = 8f;
+    // Shelter parts are authored as tiles of this length with posts a quarter tile from each end. Furniture stands midway
+    // between posts, on the tiling the shelter gets over the same run: benches and bins mid-tile on alternate tiles,
+    // advertising boards on every other tile boundary.
+    private const float SHELTER_TILE_LENGTH = 8f;
     private const float OUTER_ROW_INSET = 0.45f;
     private const float ISLAND_BENCH_OFFSET = 0.35f;
 
@@ -80,9 +78,9 @@ public static class PlatformFurnishing
                 }
             }
             var instances = PathDrawContext.BatchedDrawing ? new List<InstancedPartRenderer.Instance>() : null;
-            if (bench) Furniture("platform_bench", BENCH_PHASE, run, instances, facesTrack: true);
-            if (bin) Furniture("platform_bin", BIN_PHASE, run, instances, facesTrack: false);
-            if (advert) Furniture("platform_advert", ADVERT_PHASE, run, instances, facesTrack: false);
+            if (bench) Furniture("platform_bench", .5f, run, instances, facesTrack: true);
+            if (bin) Furniture("platform_bin", 1.5f, run, instances, facesTrack: false);
+            if (advert) Furniture("platform_advert", 2f, run, instances, facesTrack: false);
             if (instances != null) InstancedPartMember.Add(container, instances, road: true);
         }
 
@@ -98,8 +96,9 @@ public static class PlatformFurnishing
             finally { PathDrawContext.Warp = previous; }
         }
 
+        // firstTile is the first position in tiles from the run start; positions repeat every two tiles.
         // An island's row is its centerline; benches stand back to back there, each facing its own track.
-        void Furniture(string part, float phase, Vector2 run, List<InstancedPartRenderer.Instance> instances, bool facesTrack)
+        void Furniture(string part, float firstTile, Vector2 run, List<InstancedPartRenderer.Instance> instances, bool facesTrack)
         {
             string resource = $"{variantBase}/{part}";
             GameObject prefab = ModelManager.Instance?.GetModel(resource, true);
@@ -109,7 +108,8 @@ public static class PlatformFurnishing
                 prefab = ModelManager.Instance?.GetModel(resource, true);
             }
             if (prefab == null) return;
-            for (float along = run.x + END_CLEARANCE + phase; along <= run.y - END_CLEARANCE; along += FURNITURE_PERIOD)
+            float tile = (run.y - run.x) / Mathf.Max(1, Mathf.RoundToInt((run.y - run.x) / SHELTER_TILE_LENGTH));
+            for (float along = run.x + tile * firstTile; along < run.y - tile * .25f; along += tile * 2f)
             {
                 float near = Edge(face, along, face.Near), far = Edge(face, along, face.Far);
                 float outward = Mathf.Sign(far - near);

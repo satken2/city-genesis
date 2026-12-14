@@ -44,7 +44,7 @@ description: City Genesisの道路・線路パーツ3Dモデル(body/line/sidewa
 
 ### `_close` が実際に使われる対象
 
-- モノレール502のホームドアはplatform本体に組み込む。通常・接写とも上屋と同じ8m周期で、独立パーツに分けない。非公開制作ツールのplatform_doors.pyが共通形状、build_monorail.pyとbuild_platform_close.pyが各LODを著作する。閉状態の外観モデル。
+- ホームドアは独立パーツ `platform_door`(+`_close`)で、淵と同じ原点・8m周期で線路ごとに置かれる(プレイヤーが設備として選ぶ)。閉状態の外観モデル。
 
 - ロープウェイ602の`station_shell`も`CreateSplineMesh`を通り、`station_shell_close`へ切り替わる。ホーム461・462・502と602の接写設備は、非公開の制作ツール`genesis-gallery/pipeline/jobs/build_platform_close.py`が通常モデルから著作する。通常の各ジョブを再実行したら接写ジョブも後に実行する。8m周期・原点・bbox・材質を保持する。再生成・実Unity検証・ミラー同期は同ツールの`pipeline/jobs/platform_close.md`を参照。
 
@@ -92,6 +92,7 @@ Farの距離と超遠景で街の全パスに並ぶので、`far` / `far_elevate
 | 分岐器のレールコネクタ | `rail` (無ければ `track` で代用) | — |
 | 電化(架線柱・門型梁) | `pole` / `beam` | `wire_spacing` |
 | 駅のホーム | `platform` / `platform_wall` / `platform_panel` | `platform_width` |
+| ホームの設備(パスごとの選択で置く) | `platform_door` / `shelter{n}_roof`・`shelter{n}_post` / `platform_bench`・`platform_bin`・`platform_advert` | パスの `platform_door_type`・`shelter_type`(n)・`bench_type`・`bin_type`・`advert_type` |
 | LRT停留所のホーム | `lrt_platform`(+ `lrt_platform_end` / `lrt_shelter`) | transit_master のLRT停留所リスト(下記「LRTの併用軌道と専用軌道」) |
 
 ### 既存アセットの実例
@@ -100,10 +101,10 @@ Farの距離と超遠景で街の全パスに並ぶので、`far` / `far_elevate
 p201/p2002/p2005   1個  body                      (最小構成)
 p1   4個  body line sidewalk tree                 (街路=PATH_STREET のタイプ既定)
 p2   7個  body line sidewalk tree wall center pillar   (高速道路=PATH_MOTORWAY のタイプ既定)
-p4   7個  body track platform pole beam pillar wall    (電化+駅)
+p4   7個  body track platform pole beam pillar wall    (電化+駅) + 鉄道の駅が共用するホームの設備(shelter1/shelter2 の roof・post、platform_door、各接写、platform_bench・platform_bin・platform_advert)
 p411 5個  body track wire pole beam                (電化地上線路)
 p413 9個  body track wire pole beam + 接写 + 外観2の 2/wall (電化鉄橋。poleは床組の端縦桁へ張り出し取付。小トラスは外観の大トラスと重なるので持たない)
-p461 8個  body track platform platform_wall platform_panel wire pole beam (電化駅+上屋)
+p461 8個  body track platform platform_wall platform_panel wire pole beam (電化駅。上屋と小物は p4 の設備)
 p463〜465 18〜19個 461と同じ線路・架線・高架の14個(メッシュ共有) + platform platform_wall platform_panel + 接写(463=platform_wall_close、464・465=platform_close platform_wall_close) (貨物PF)
 p421 13個 411の軌道・架線・高欄(共有) + 幅10mの body・body_elevated・pillar/pillar_cap・11m beam (軌道数2の複線)
 p423 11個 413の軌道・架線・架線柱(共有) + 幅10mの床組 body・pillar/pillar_cap・11m beam・外観2の 2/wall (軌道数2の鉄橋)
@@ -138,13 +139,16 @@ p472 17個 461の軌道・架線(共有) + 幅16mの道床・高架桁・橋脚 
 | `track` / `rail` | **枕木の下面** | 軌道スロットに実寸配置(スケールなし) |
 | `pole` | 設置面(柱は上方向) | 「右側用」。腕金は -X(軌道中心)向き。左側はY軸180°回転 |
 | `beam` | スプライン中心の設置面 | X幅が柱間に引き伸ばされる |
-| `platform` / `platform_wall` | **原点=線路中心線・線路面** | 「右側用」。縁は X=+1.5m 固定、上面造形は原点から1.5m高さ |
+| `platform` / `platform_wall` / `platform_door` | **原点=線路中心線・線路面** | 「右側用」。縁は X=+1.5m 固定、上面造形は原点から1.5m高さ。`platform` は淵と支持構造だけ、`platform_wall` は柵・外壁だけを持ち、上屋や小物を焼き込まない |
+| `shelter{n}_roof` | **原点=ホームの面の中心線・線路面** | 面の幅4m用に X=±2m で著作し、X だけ面の幅へ伸縮される。伸びても不自然でない部材(屋根板・母屋・鼻隠し・樋)だけで作る |
+| `shelter{n}_post` | 同上 | 実寸。柱は面の中心線、+X が外縁側(左の面はXミラー)。柱頭は屋根の X=0 の下面に合わせる |
+| `platform_bench` / `platform_bin` / `platform_advert` | 接地点の水平中心 | 点で置く実寸の小物(インスタンシング)。ベンチは -X が正面 |
 | `lrt_platform` | **原点=軌道中心線・レール踏面**(上面は踏面+0.30m) | 「右側用」。乗降縁は X=+1.35m 固定。左側はXミラー |
 | `lrt_platform_end` | デッキ端の断面中央・レール踏面 | +Z がデッキから外向き。左右対称でミラーしない |
 | `lrt_shelter` | デッキ上面・足跡中心 | 開放面が -X(軌道側)。左側はY軸180°回転 |
 
 - **Z方向(進行方向)が1タイル**の長さ。道路の連続面は10m程度でよい(生成側が1m以下へ圧縮して反復する)。
-  支柱・ベンチを含むホームは8mの造形周期を保ち、曲線用の分割をモデル内に持つ。
+  ホームの淵・外縁・上屋は8mの造形周期を保ち、曲線用の分割をモデル内に持つ。
 - **歩道は左側用（Unityの道路中心側が+X）**で右側をXミラーにする。
   **壁・ホームは右側用（道路中心側が-X）**で左側をXミラーにする。
   **架線柱poleは右側用**で左側をY軸180°回転する。
@@ -152,8 +156,10 @@ p472 17個 461の軌道・架線(共有) + 幅16mの道床・高架桁・橋脚 
   ホームの右側用はBlenderで **-X側**、UnityのsharedMeshで+X側に置く。
   Blenderの再インポートだけではUnityの符号を検証できないため、実Unityでも確認する。
 - **ホームの8mタイルを道路の1m上限で圧縮しない。** `TrackPath` は
-  platform / platform_wall を `maxTileLength: 0` で配置し、曲線追従のため
+  platform / platform_wall と上屋(`PlatformFurnishing`)を `maxTileLength: 0` で配置し、曲線追従のため
   モデル内を長手方向1m以下で分割する。上屋柱4m・柵柱1.6mの著作周期を保つ。
+- **上屋と小物はホームの面(床の1面)ごとに置かれる。** 線路ごとの `platform` / `platform_wall` に焼き込むと、
+  向かい合うホームが1面の島に結合されたとき二重になる。面の幅は駅ごとに違う(片面4m・島式8mなど)。
 - **`pillar` は Unity が「天端から地面までの高さ」を丸ごとZスケール倍率として掛ける。**
   天端を原点より下に著作すると、そのオフセットにも倍率が掛かって沈み、
   **どんな高さの高架でも橋脚が地中に埋もれて一切見えなくなる**(バリデータの

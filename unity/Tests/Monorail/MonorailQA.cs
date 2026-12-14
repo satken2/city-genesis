@@ -70,10 +70,13 @@ public static class MonorailQA
             var platform = Vertices("Paths/p502/platform");
             Check(platform.All(v => v.x >= .299f && v.x <= 4.501f), "Platform must face Unity +X");
             Near(platform.Where(v => Mathf.Abs(v.x - 1.5f) < .001f && v.y < 2f).Max(v => v.y), 1.5f, "Boarding edge");
-            Near(platform.Max(v => v.y), 5.22f, "Canopy ridge");
-            Check(platform.Any(v => Mathf.Abs(v.x - 1.5f) < .001f && v.y > 4.8f), "Canopy must cover boarding edge");
-            // Only the platform doors (X=1.54–1.79 m) are above the boarding edge. The canopy columns leave the boarding area clear.
-            Check(platform.Where(v => v.y > 1.51f && v.y < 4.7f && v.x > 1.8f).All(v => v.x > 3.4f), "Canopy columns must clear boarding area");
+            // The shelter, doors, and furniture are separate parts placed per platform face; the edge carries nothing above the platform top.
+            Check(platform.All(v => v.y < 1.6f), "Platform edge must stay below the platform top");
+            var roof = Vertices("Paths/p502/shelter2_roof");
+            Near(roof.Max(v => v.y), 5.22f, "Canopy ridge");
+            Check(roof.All(v => Mathf.Abs(v.x) <= 2.001f), "Canopy roof is authored for a 4 m wide face");
+            var doors = Vertices("Paths/p502/platform_door");
+            Check(doors.All(v => v.x >= 1.539f && v.x <= 1.791f), "Platform doors stand just inside the boarding edge");
             Near(platform.Min(v => v.y), -.62f, "Platform slab hangs from the raised guideway");
             Near(platform.Max(v => v.z) - platform.Min(v => v.z), 8, "Platform tile length");
             var wall = Vertices("Paths/p502/platform_wall");
