@@ -543,6 +543,24 @@
     "startError": "Aloittaminen epäonnistui. Yritä uudelleen.",
     "todaysTips": "Päivän vinkki",
     "gotIt": "Sulje",
+    "training": {
+      "label": "Pakollinen koulutus",
+      "prev": "Edellinen",
+      "pages": {
+        "turnBased": {
+          "title": "Tämä peli on vuoropohjainen",
+          "description": "Teiden ja rakennusten sijoittaminen ei muuta kaupunkia heti. Rakentaminen ja talous etenevät kerralla, kun vuoro suoritetaan. Vuorot alkavat automaattisesti, mutta voit milloin tahansa pysäyttää ajan ja suunnitella rauhassa tai aloittaa seuraavan vuoron heti."
+        },
+        "permanent": {
+          "title": "Rakennettuja rakennuksia ja teitä ei voi poistaa",
+          "description": "Puskutraktori poistaa vain suunnitelmat, joiden rakentaminen ei ole alkanut. Jos haluat poistaa rakennuksen tai tien rakentamisen alettua, anna käsky ”Raivaa”: purkaminen maksaa rahaa ja vie aikaa aivan kuten rakentaminen. Tarkista sijainti ja muoto huolella ennen rakentamisen aloitusta."
+        },
+        "moneyConserved": {
+          "title": "Raha ei synny eikä katoa",
+          "description": "Kaupungin maksamat rakennuskulut ja palkat eivät katoa, vaan niistä tulee yritysten ja kaupunkilaisten tuloja, jotka kiertävät kaupungissa. Myös verot kerätään näistä tuloista. Kaupungin rahat kasvavat, kun se ansaitsee ulkopuolelta viennillä tai matkailulla, ja virtaavat ulos tuonnin mukana."
+        }
+      }
+    },
     "items": {
       "tip1": {
         "title": "Raha kiertää",

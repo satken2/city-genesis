@@ -543,6 +543,24 @@
     "startError": "No se pudo iniciar. Inténtalo de nuevo.",
     "todaysTips": "Consejo del día",
     "gotIt": "Cerrar",
+    "training": {
+      "label": "Capacitación obligatoria",
+      "prev": "Anterior",
+      "pages": {
+        "turnBased": {
+          "title": "Este juego es por turnos",
+          "description": "Colocar calles y edificios no cambia la ciudad de inmediato. Las obras y la economía avanzan de una sola vez cuando se ejecuta un turno. Los turnos empiezan solos, pero puedes detener el tiempo cuando quieras para planificar con calma o iniciar el siguiente turno enseguida."
+        },
+        "permanent": {
+          "title": "Los edificios y calles construidos no se pueden borrar",
+          "description": "El bulldozer solo borra planes cuya obra aún no ha comenzado. Para quitar un edificio o una calle ya en obra, ordena «Demoler»: la demolición cuesta dinero y tiempo, igual que construir. Revisa bien la ubicación y la forma antes de iniciar la obra."
+        },
+        "moneyConserved": {
+          "title": "El dinero no se crea ni se destruye",
+          "description": "Los costos de obra y los salarios que paga la ciudad no desaparecen: se convierten en ingresos de empresas y ciudadanos y circulan por la ciudad. Los impuestos también se cobran de esos ingresos. El dinero de la ciudad aumenta cuando gana desde afuera con exportaciones o turismo, y sale cuando importa."
+        }
+      }
+    },
     "items": {
       "tip1": {
         "title": "Que circule el dinero",

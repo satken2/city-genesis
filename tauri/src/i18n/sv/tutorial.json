@@ -543,6 +543,24 @@
     "startError": "Det gick inte att starta. Försök igen.",
     "todaysTips": "Dagens tips",
     "gotIt": "Stäng",
+    "training": {
+      "label": "Obligatorisk utbildning",
+      "prev": "Föregående",
+      "pages": {
+        "turnBased": {
+          "title": "Det här spelet är turbaserat",
+          "description": "Att placera vägar och byggnader ändrar inte staden direkt. Byggen och ekonomi går framåt på en gång när en omgång körs. Omgångar startar automatiskt, men du kan när som helst stoppa tiden för att planera i lugn och ro, eller starta nästa omgång direkt."
+        },
+        "permanent": {
+          "title": "Byggda byggnader och vägar går inte att radera",
+          "description": "Bulldozern tar bara bort planer vars bygge inte har börjat. För att ta bort en byggnad eller väg efter byggstart beordrar du ”Riv”: rivningen kostar pengar och tid, precis som att bygga. Kontrollera läge och form noga före byggstart."
+        },
+        "moneyConserved": {
+          "title": "Pengar skapas inte och försvinner inte",
+          "description": "Byggkostnader och löner som staden betalar försvinner inte: de blir inkomster för företag och medborgare och cirkulerar i staden. Skatterna tas också ut från de inkomsterna. Stadens pengar ökar när den tjänar från utsidan genom export eller turism, och flödar ut när den importerar."
+        }
+      }
+    },
     "items": {
       "tip1": {
         "title": "Pengar måste rulla",

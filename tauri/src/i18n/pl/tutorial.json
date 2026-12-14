@@ -543,6 +543,24 @@
     "startError": "Nie udało się rozpocząć. Spróbuj ponownie.",
     "todaysTips": "Porady dnia",
     "gotIt": "Zamknij",
+    "training": {
+      "label": "Szkolenie obowiązkowe",
+      "prev": "Wstecz",
+      "pages": {
+        "turnBased": {
+          "title": "Ta gra jest turowa",
+          "description": "Postawienie dróg i budynków nie zmienia miasta od razu. Budowy i gospodarka posuwają się naprzód naraz, gdy wykonywana jest tura. Tury zaczynają się automatycznie, ale w każdej chwili możesz zatrzymać czas, by spokojnie planować, albo od razu rozpocząć następną turę."
+        },
+        "permanent": {
+          "title": "Zbudowanych budynków i dróg nie da się usunąć",
+          "description": "Spychacz usuwa tylko plany, których budowa jeszcze się nie zaczęła. Aby pozbyć się budynku lub drogi po rozpoczęciu budowy, zleć „Wyburz”: rozbiórka kosztuje pieniądze i czas, tak jak budowa. Przed rozpoczęciem budowy dobrze sprawdź położenie i kształt."
+        },
+        "moneyConserved": {
+          "title": "Pieniądze nie powstają ani nie znikają",
+          "description": "Koszty budów i pensje wypłacane przez miasto nie znikają: stają się dochodem firm i obywateli i krążą po mieście. Podatki również pobiera się z tych dochodów. Pieniędzy w mieście przybywa, gdy zarabia ono z zewnątrz na eksporcie lub turystyce, a ubywa, gdy importuje."
+        }
+      }
+    },
     "items": {
       "tip1": {
         "title": "Pieniądz krąży",

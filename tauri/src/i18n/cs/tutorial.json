@@ -543,6 +543,24 @@
     "startError": "Hru se nepodařilo spustit. Zkuste to prosím znovu.",
     "todaysTips": "Tip dne",
     "gotIt": "Zavřít",
+    "training": {
+      "label": "Povinné školení",
+      "prev": "Zpět",
+      "pages": {
+        "turnBased": {
+          "title": "Tato hra je tahová",
+          "description": "Umístění silnic a budov město hned nezmění. Stavby i ekonomika se posunou najednou, když proběhne kolo. Kola začínají automaticky, ale čas můžete kdykoli zastavit a v klidu plánovat, nebo hned spustit další kolo."
+        },
+        "permanent": {
+          "title": "Postavené budovy a silnice nelze smazat",
+          "description": "Buldozer odstraní jen plány, jejichž stavba ještě nezačala. Chcete-li odstranit budovu nebo silnici po zahájení stavby, zadejte „Zbourat“: demolice stojí peníze i čas stejně jako stavba. Před zahájením stavby proto pečlivě zkontrolujte umístění a tvar."
+        },
+        "moneyConserved": {
+          "title": "Peníze nevznikají ani nemizí",
+          "description": "Náklady na stavby a mzdy, které město platí, nemizí: stávají se příjmem firem a občanů a obíhají ve městě. Daně se vybírají právě z těchto příjmů. Peněz ve městě přibývá, když vydělává zvenčí vývozem nebo cestovním ruchem, a odtékají ven, když dováží."
+        }
+      }
+    },
     "items": {
       "tip1": {
         "title": "Peníze musí obíhat",

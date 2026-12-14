@@ -543,6 +543,24 @@
     "startError": "Không thể bắt đầu. Hãy thử lại.",
     "todaysTips": "Mẹo hôm nay",
     "gotIt": "Đóng",
+    "training": {
+      "label": "Đào tạo bắt buộc",
+      "prev": "Trước",
+      "pages": {
+        "turnBased": {
+          "title": "Trò chơi này theo lượt",
+          "description": "Đặt đường và tòa nhà không làm thành phố thay đổi ngay. Công trình và kinh tế cùng tiến lên một lần khi một lượt được chạy. Các lượt tự động bắt đầu, nhưng bạn có thể dừng thời gian bất cứ lúc nào để thong thả lập kế hoạch, hoặc bắt đầu ngay lượt tiếp theo."
+        },
+        "permanent": {
+          "title": "Tòa nhà và đường đã xây không thể xóa",
+          "description": "Xe ủi chỉ xóa được các quy hoạch chưa khởi công. Muốn bỏ một tòa nhà hay con đường đã khởi công, hãy ra lệnh “Giải tỏa”: việc phá dỡ tốn tiền và thời gian giống như xây dựng. Hãy kiểm tra kỹ vị trí và hình dạng trước khi khởi công."
+        },
+        "moneyConserved": {
+          "title": "Tiền không tự sinh ra cũng không mất đi",
+          "description": "Chi phí xây dựng và tiền lương mà thành phố trả không biến mất, mà trở thành thu nhập của doanh nghiệp và công dân rồi lưu chuyển trong thành phố. Thuế cũng được thu từ chính thu nhập đó. Tiền của cả thành phố tăng lên khi kiếm được từ bên ngoài nhờ xuất khẩu hay du lịch, và chảy ra ngoài khi nhập khẩu."
+        }
+      }
+    },
     "items": {
       "tip1": {
         "title": "Đồng tiền xoay vòng",

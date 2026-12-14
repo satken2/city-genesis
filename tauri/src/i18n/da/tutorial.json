@@ -543,6 +543,24 @@
     "startError": "Spillet kunne ikke startes. Prøv igen.",
     "todaysTips": "Dagens tip",
     "gotIt": "Luk",
+    "training": {
+      "label": "Obligatorisk oplæring",
+      "prev": "Forrige",
+      "pages": {
+        "turnBased": {
+          "title": "Dette spil er turbaseret",
+          "description": "At placere veje og bygninger ændrer ikke byen med det samme. Byggeri og økonomi rykker frem samlet, når en runde køres. Runderne starter automatisk, men du kan når som helst stoppe tiden for at planlægge i ro og mag eller starte næste runde med det samme."
+        },
+        "permanent": {
+          "title": "Byggede bygninger og veje kan ikke slettes",
+          "description": "Bulldozeren fjerner kun planer, hvor byggeriet ikke er gået i gang. For at fjerne en bygning eller vej efter byggestart skal du give ordren «Riv ned»: nedrivningen koster penge og tid, ligesom byggeriet. Tjek placering og form grundigt før byggestart."
+        },
+        "moneyConserved": {
+          "title": "Penge opstår ikke og forsvinder ikke",
+          "description": "Byggeomkostninger og lønninger, som byen betaler, forsvinder ikke: de bliver indtægt for virksomheder og borgere og cirkulerer i byen. Skatterne opkræves også af den indtægt. Byens penge vokser, når den tjener udefra gennem eksport eller turisme, og strømmer ud, når den importerer."
+        }
+      }
+    },
     "items": {
       "tip1": {
         "title": "Pengene går rundt",
