@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Kelengkapan jalan",
+    "platformTitle": "Kelengkapan platform",
     "streetlight_type": "Lampu jalan",
     "fence_type": "Pagar",
     "street_tree_type": "Pokok tepi jalan",
@@ -9,10 +10,14 @@
     "standard": "Standard",
     "overhead": "Pendawaian atas",
     "underground": "Pendawaian bawah tanah",
+    "simple": "Ringkas",
+    "full": "Lengkap",
     "apply": "Guna",
     "bench_type": "Bangku",
     "bin_type": "Tong sampah",
     "planter_type": "Petak tanaman",
-    "advert_type": "Iklan"
+    "advert_type": "Iklan",
+    "shelter_type": "Bumbung",
+    "platform_door_type": "Pintu platform"
   }
 }

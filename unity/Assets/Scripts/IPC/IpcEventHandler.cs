@@ -24,8 +24,7 @@ public class IpcEventHandler : MonoBehaviour
             IpcClient.Instance.OnEditPathChangeEmbankment += HandleEditPathChangeEmbankment;
             IpcClient.Instance.OnEditPathFinish += HandleEditPathFinish;
             IpcClient.Instance.OnEditPathChangePlatformSide += HandleEditPathChangePlatformSide;
-            IpcClient.Instance.OnEditPathChangeHouseEnds += HandleEditPathChangeHouseEnds;
-            IpcClient.Instance.OnEditPathChangePassageMode += HandleEditPathChangePassageMode;
+            IpcClient.Instance.OnEditPathChangeStationExits += HandleEditPathChangeStationExits;
             IpcClient.Instance.OnEditPathSetFollowTerrain += HandleEditPathSetFollowTerrain;
             IpcClient.Instance.OnEditPathChangeLateralOffsets += HandleEditPathChangeLateralOffsets;
             IpcClient.Instance.OnEditPathChangeGridDivisions += HandleEditPathChangeGridDivisions;
@@ -67,8 +66,7 @@ public class IpcEventHandler : MonoBehaviour
             IpcClient.Instance.OnEditPathChangeEmbankment -= HandleEditPathChangeEmbankment;
             IpcClient.Instance.OnEditPathFinish -= HandleEditPathFinish;
             IpcClient.Instance.OnEditPathChangePlatformSide -= HandleEditPathChangePlatformSide;
-            IpcClient.Instance.OnEditPathChangeHouseEnds -= HandleEditPathChangeHouseEnds;
-            IpcClient.Instance.OnEditPathChangePassageMode -= HandleEditPathChangePassageMode;
+            IpcClient.Instance.OnEditPathChangeStationExits -= HandleEditPathChangeStationExits;
             IpcClient.Instance.OnEditPathSetFollowTerrain -= HandleEditPathSetFollowTerrain;
             IpcClient.Instance.OnEditPathChangeLateralOffsets -= HandleEditPathChangeLateralOffsets;
             IpcClient.Instance.OnEditPathChangeGridDivisions -= HandleEditPathChangeGridDivisions;
@@ -196,14 +194,9 @@ public class IpcEventHandler : MonoBehaviour
     /// In response to the UI panel toggle, immediately switch
     /// the side where platforms extend in station construction previews.
     /// </summary>
-    private void HandleEditPathChangePassageMode(string mode)
+    private void HandleEditPathChangeStationExits(string startExit, string endExit)
     {
-        FindAnyObjectByType<RoadPlanManager>()?.SetPassageMode(mode);
-    }
-
-    private void HandleEditPathChangeHouseEnds(string ends)
-    {
-        FindAnyObjectByType<RoadPlanManager>()?.SetHouseEnds(ends);
+        FindAnyObjectByType<RoadPlanManager>()?.SetStationExits(startExit, endExit);
     }
 
     private void HandleEditPathChangePlatformSide(int platformSide)

@@ -19,7 +19,7 @@ public partial class RoadRenderer
     /// </summary>
     public void UpdateSections(List<Vector3> allPoints, List<Vector3> before,
         List<Vector3> moving, List<Vector3> after, int pathType, int variant, bool curved,
-        int platformSide, float[] offsets, int[] directions, string houseEnds, List<List<Vector3>> profiles = null, string passageMode = "elevated")
+        int platformSide, float[] offsets, int[] directions, StationExits exits, List<List<Vector3>> profiles = null, string passageMode = null)
     {
         if (previewMeshFilter == null) return;
         lastPathType = pathType;
@@ -54,15 +54,11 @@ public partial class RoadRenderer
                 section.UpdateStrip(points, variant, platformSide, offsets, directions);
             else
             {
-                bool startHouse = index == 0 && (houseEnds == "both" || houseEnds == "start");
-                bool endHouse = (station || index == 2 || (moving == null && after == null))
-                    && (houseEnds == "both" || houseEnds == "end");
-                string sectionEnds = startHouse ? (endHouse ? "both" : "start") : (endHouse ? "end" : "none");
                 section.FollowTerrain = FollowTerrain;
                 section.GroundedPreview = GroundedPreview;
                 section.UpdateRoadPreview(points, pathType, variant, curved,
                     platformSide, offsets, directions,
-                    pathType == Constants.PATH_STATION_HOUSE ? sectionEnds : houseEnds, profiles, passageMode);
+                    exits, profiles, passageMode);
             }
         }
     }

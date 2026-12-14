@@ -125,10 +125,6 @@
       "accident": {
         "title": "Traffic Accident!",
         "description": "A traffic accident has occurred on the road."
-      },
-      "noStationHouse": {
-        "title": "No Station Building",
-        "description": "This platform does not belong to any station. Draw a station building line across it from the Station Building tab of the Track Construction panel."
       }
     },
     "tabConstructionInfo": "Construction",

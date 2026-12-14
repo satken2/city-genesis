@@ -260,7 +260,6 @@
     "alertAgentRoadFar": "مبانٍ بعيدة عن الطريق",
     "alertPathConstructionShortage": "طرق متعثر بناؤها لنقص التمويل",
     "alertPathAccident": "طرق وقع فيها حادث مرور",
-    "alertPathNoStationHouse": "أرصفة لا تتبع أي مبنى محطة",
     "alertDisplayRuin": "مبانٍ وطرق منهارة أو محترقة",
     "alertResourceWarning": "موارد طبيعية أوشكت على النضوب أو نضبت",
     "alertFacilityWarning": "منشآت عامة عاجزة عن العمل",

@@ -260,7 +260,6 @@
     "alertAgentRoadFar": "Edifici lontani dalla strada",
     "alertPathConstructionShortage": "Strade bloccate dalla carenza di finanziamenti",
     "alertPathAccident": "Strade con un incidente stradale",
-    "alertPathNoStationHouse": "Banchine non appartenenti a un fabbricato di stazione",
     "alertDisplayRuin": "Edifici e strade crollati o bruciati",
     "alertResourceWarning": "Risorse naturali prossime all'esaurimento o esaurite",
     "alertFacilityWarning": "Strutture pubbliche non operative",

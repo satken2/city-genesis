@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Equipamentos da via",
+    "platformTitle": "Equipamentos da plataforma",
     "streetlight_type": "Postes de iluminação",
     "fence_type": "Cercas",
     "street_tree_type": "Arborização",
@@ -9,10 +10,14 @@
     "standard": "Padrão",
     "overhead": "Aérea",
     "underground": "Subterrânea",
+    "simple": "Simples",
+    "full": "Completa",
     "apply": "Aplicar",
     "bench_type": "Bancos",
     "bin_type": "Lixeiras",
     "planter_type": "Canteiros",
-    "advert_type": "Publicidade"
+    "advert_type": "Publicidade",
+    "shelter_type": "Cobertura",
+    "platform_door_type": "Portas de plataforma"
   }
 }

@@ -11,13 +11,14 @@
     "noStops": "На цій станції немає зупинок",
     "lineRunning": "Курсує",
     "lineSuspended": "Рух призупинено",
-    "houseEnds": "Розташування корпусів",
-    "houseEnds_both": "На обох кінцях",
-    "houseEnds_start": "На початку",
-    "houseEnds_end": "У кінці",
+    "startExit": "Вихід з боку початку",
+    "endExit": "Вихід з боку кінця",
+    "exit_none": "Немає",
+    "exit_stairs": "Сходи",
+    "exit_house": "Будівля станції",
     "passageMode": "Розташування переходу",
-    "passageMode_elevated": "Надземний",
+    "passageMode_elevated": "Над коліями",
     "passageMode_ground": "Наземний",
-    "passageMode_underground": "Підземний"
+    "passageMode_under": "Під коліями"
   }
 }

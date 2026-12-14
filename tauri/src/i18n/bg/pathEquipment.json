@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Пътно оборудване",
+    "platformTitle": "Оборудване на перона",
     "streetlight_type": "Улично осветление",
     "fence_type": "Огради",
     "street_tree_type": "Улични дървета",
@@ -9,10 +10,14 @@
     "standard": "Стандартно",
     "overhead": "Въздушно",
     "underground": "Подземно",
+    "simple": "Опростен",
+    "full": "Цялостен",
     "apply": "Приложи",
     "bench_type": "Пейки",
     "bin_type": "Кошчета",
     "planter_type": "Цветни кътове",
-    "advert_type": "Реклами"
+    "advert_type": "Реклами",
+    "shelter_type": "Навес",
+    "platform_door_type": "Перонни врати"
   }
 }

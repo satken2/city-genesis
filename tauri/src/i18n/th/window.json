@@ -260,7 +260,6 @@
     "alertAgentRoadFar": "อาคารที่อยู่ห่างจากถนน",
     "alertPathConstructionShortage": "ถนนที่การก่อสร้างหยุดชะงักเพราะเงินไม่พอ",
     "alertPathAccident": "ถนนที่เกิดอุบัติเหตุจราจร",
-    "alertPathNoStationHouse": "ชานชาลาที่ไม่ได้อยู่ในอาคารสถานีใด",
     "alertDisplayRuin": "อาคารและถนนที่ถล่มหรือถูกไฟไหม้",
     "alertResourceWarning": "ทรัพยากรธรรมชาติที่ใกล้หมดหรือหมดแล้ว",
     "alertFacilityWarning": "อาคารสาธารณะที่ดำเนินการไม่ได้",

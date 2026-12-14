@@ -11,13 +11,14 @@
     "noStops": "Asemalla ei ole pysäkkejä",
     "lineRunning": "Liikenteessä",
     "lineSuspended": "Keskeytetty",
-    "houseEnds": "Asemarakennusten sijoitus",
-    "houseEnds_both": "Molemmat päät",
-    "houseEnds_start": "Alkupää",
-    "houseEnds_end": "Loppupää",
+    "startExit": "Alkupään uloskäynti",
+    "endExit": "Loppupään uloskäynti",
+    "exit_none": "Ei uloskäyntiä",
+    "exit_stairs": "Portaat",
+    "exit_house": "Asemarakennus",
     "passageMode": "Kulkuyhteyden sijoitus",
-    "passageMode_elevated": "Yläkulku",
+    "passageMode_elevated": "Raiteiden yläpuolella",
     "passageMode_ground": "Maantaso",
-    "passageMode_underground": "Alikulku"
+    "passageMode_under": "Raiteiden alapuolella"
   }
 }

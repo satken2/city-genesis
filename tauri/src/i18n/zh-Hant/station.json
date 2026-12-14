@@ -11,13 +11,14 @@
     "noStops": "本站沒有停靠點",
     "lineRunning": "行駛中",
     "lineSuspended": "停駛",
-    "houseEnds": "站房配置",
-    "houseEnds_both": "兩端",
-    "houseEnds_start": "起點",
-    "houseEnds_end": "終點",
+    "startExit": "起點側出口",
+    "endExit": "終點側出口",
+    "exit_none": "無",
+    "exit_stairs": "樓梯",
+    "exit_house": "站房",
     "passageMode": "通道位置",
-    "passageMode_elevated": "高架",
+    "passageMode_elevated": "軌道上方",
     "passageMode_ground": "地面",
-    "passageMode_underground": "地下"
+    "passageMode_under": "軌道下方"
   }
 }

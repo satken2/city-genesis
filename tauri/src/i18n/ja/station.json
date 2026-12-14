@@ -11,13 +11,14 @@
     "noStops": "この駅に停まる停留所はありません",
     "lineRunning": "運行中",
     "lineSuspended": "運休",
-    "houseEnds": "建屋の配置",
-    "houseEnds_both": "両端",
-    "houseEnds_start": "始点",
-    "houseEnds_end": "終点",
+    "startExit": "始点側の出口",
+    "endExit": "終点側の出口",
+    "exit_none": "なし",
+    "exit_stairs": "階段",
+    "exit_house": "駅舎",
     "passageMode": "通路の配置",
-    "passageMode_elevated": "上空",
+    "passageMode_elevated": "線路の上",
     "passageMode_ground": "地上",
-    "passageMode_underground": "地下"
+    "passageMode_under": "線路の下"
   }
 }

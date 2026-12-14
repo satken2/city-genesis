@@ -11,13 +11,14 @@
     "noStops": "ไม่มีจุดจอดที่สถานีนี้",
     "lineRunning": "เปิดเดินรถ",
     "lineSuspended": "งดเดินรถ",
-    "houseEnds": "ตำแหน่งตัวอาคาร",
-    "houseEnds_both": "ทั้งสองปลาย",
-    "houseEnds_start": "จุดเริ่มต้น",
-    "houseEnds_end": "จุดสิ้นสุด",
+    "startExit": "ทางออกฝั่งจุดเริ่มต้น",
+    "endExit": "ทางออกฝั่งจุดสิ้นสุด",
+    "exit_none": "ไม่มี",
+    "exit_stairs": "บันได",
+    "exit_house": "อาคารสถานี",
     "passageMode": "ตำแหน่งทางเดิน",
-    "passageMode_elevated": "ยกระดับ",
+    "passageMode_elevated": "เหนือรางรถไฟ",
     "passageMode_ground": "ระดับพื้นดิน",
-    "passageMode_underground": "ใต้ดิน"
+    "passageMode_under": "ใต้รางรถไฟ"
   }
 }

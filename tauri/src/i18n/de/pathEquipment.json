@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Straßenausstattung",
+    "platformTitle": "Bahnsteigausstattung",
     "streetlight_type": "Straßenlaternen",
     "fence_type": "Zäune",
     "street_tree_type": "Straßenbäume",
@@ -9,10 +10,14 @@
     "standard": "Standard",
     "overhead": "Freileitung",
     "underground": "Erdverkabelung",
+    "simple": "Einfach",
+    "full": "Vollständig",
     "apply": "Anwenden",
     "bench_type": "Bänke",
     "bin_type": "Mülleimer",
     "planter_type": "Bepflanzung",
-    "advert_type": "Werbung"
+    "advert_type": "Werbung",
+    "shelter_type": "Bahnsteigdach",
+    "platform_door_type": "Bahnsteigtüren"
   }
 }

@@ -125,10 +125,6 @@
       "accident": {
         "title": "Tai nạn giao thông!",
         "description": "Đã xảy ra tai nạn giao thông trên đường."
-      },
-      "noStationHouse": {
-        "title": "Không có nhà ga",
-        "description": "Sân ga này không thuộc nhà ga nào. Hãy vẽ đường nhà ga cắt ngang sân ga này từ thẻ “Nhà ga” trong bảng xây dựng đường ray."
       }
     },
     "tabConstructionInfo": "Thi công",

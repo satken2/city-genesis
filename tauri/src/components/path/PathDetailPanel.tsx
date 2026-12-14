@@ -46,7 +46,6 @@ import {
   STATUS_COLLAPSED,
   ALERT_PATH_CONSTRUCTION_SHORTAGE,
   ALERT_PATH_ACCIDENT,
-  ALERT_PATH_NO_STATION_HOUSE,
   VALUE_NONE
 } from "../../constants";
 import { InfoHeader } from "../common/InfoHeader";
@@ -57,7 +56,7 @@ import { hasRoad, isNamedRoadPathType, notifyRoadsChanged, roadDisplayName, ROAD
 import { ZoneLink } from "../common/ZoneLink";
 import { StationInfoSection } from "./StationInfoSection";
 import { hasPathCondition, PathConditionPanel } from "./PathConditionPanel";
-import { PathEquipmentPanel, pathEquipmentFields } from "./PathEquipmentPanel";
+import { PathEquipmentPanel, pathEquipmentFields, pathEquipmentTitleKey } from "./PathEquipmentPanel";
 import { PathColorRow } from "./PathColorRow";
 import { PathAppearanceRow, usePathAppearances } from "./PathAppearanceRow";
 import { PathTrafficPanel } from "./PathTrafficPanel";
@@ -364,7 +363,7 @@ export function PathDetailPanel({
   const tabs: { id: string; label: string }[] = [];
   if (!isPreConstruction) {
     tabs.push({ id: "basic", label: t("path.tabs.basic") });
-    if (hasEquipment) tabs.push({ id: "equipment", label: t("pathEquipment.title") });
+    if (hasEquipment) tabs.push({ id: "equipment", label: t(pathEquipmentTitleKey(masterData?.paths[pathData.path_variant])) });
   }
   if (isStationHouse) tabs.push({ id: "station", label: t("station.sectionTitle") });
   if (showConstructionInfo) tabs.push({ id: "construction", label: t("path.tabs.construction") });
@@ -515,17 +514,6 @@ export function PathDetailPanel({
             title: t("path.alerts.accident.title"),
             description: t("path.alerts.accident.description"),
             action: resolvePathAlertAction("accident", canEdit),
-          });
-        }
-        // Station path (platform) without a station building. PathData has no station_id-equivalent field,
-        // so check only the alert bit (prompt placement from the track construction panel's station building tab).
-        if ((alertBits & ALERT_PATH_NO_STATION_HOUSE) !== 0) {
-          cards.push({
-            key: "noStationHouse",
-            icon: shortageIcon,
-            title: t("path.alerts.noStationHouse.title"),
-            description: t("path.alerts.noStationHouse.description"),
-            action: resolvePathAlertAction("noStationHouse", canEdit),
           });
         }
         return <AlertCardList cards={cards} onAction={handleAlertAction} />;

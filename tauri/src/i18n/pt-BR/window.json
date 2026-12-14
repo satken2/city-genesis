@@ -260,7 +260,6 @@
     "alertAgentRoadFar": "Edifícios longe da via",
     "alertPathConstructionShortage": "Vias com obras paralisadas por falta de recursos",
     "alertPathAccident": "Vias com acidente de trânsito",
-    "alertPathNoStationHouse": "Plataformas que não pertencem a um edifício da estação",
     "alertDisplayRuin": "Edifícios e vias desabados ou incendiados",
     "alertResourceWarning": "Recursos naturais próximos ao esgotamento ou esgotados",
     "alertFacilityWarning": "Instalações públicas inoperantes",

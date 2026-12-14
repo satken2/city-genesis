@@ -11,13 +11,14 @@
     "noStops": "Δεν υπάρχουν στάσεις σε αυτόν τον σταθμό",
     "lineRunning": "Σε λειτουργία",
     "lineSuspended": "Αναστολή δρομολογίων",
-    "houseEnds": "Θέση κτιρίων σταθμού",
-    "houseEnds_both": "Και στα δύο άκρα",
-    "houseEnds_start": "Αρχή",
-    "houseEnds_end": "Τέλος",
+    "startExit": "Έξοδος στην πλευρά της αρχής",
+    "endExit": "Έξοδος στην πλευρά του τέλους",
+    "exit_none": "Καμία",
+    "exit_stairs": "Σκάλες",
+    "exit_house": "Κτίριο σταθμού",
     "passageMode": "Θέση διαδρόμου",
-    "passageMode_elevated": "Υπερυψωμένος",
+    "passageMode_elevated": "Πάνω από τις σιδηροτροχιές",
     "passageMode_ground": "Στο ισόπεδο",
-    "passageMode_underground": "Υπόγειος"
+    "passageMode_under": "Κάτω από τις σιδηροτροχιές"
   }
 }

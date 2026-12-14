@@ -11,13 +11,14 @@
     "noStops": "An diesem Bahnhof gibt es keine Haltestellen",
     "lineRunning": "In Betrieb",
     "lineSuspended": "Eingestellt",
-    "houseEnds": "Lage der Gebäudeteile",
-    "houseEnds_both": "Beide Enden",
-    "houseEnds_start": "Anfang",
-    "houseEnds_end": "Ende",
+    "startExit": "Ausgang am Anfang",
+    "endExit": "Ausgang am Ende",
+    "exit_none": "Keiner",
+    "exit_stairs": "Treppe",
+    "exit_house": "Bahnhofsgebäude",
     "passageMode": "Lage des Verbindungswegs",
-    "passageMode_elevated": "Erhöht",
+    "passageMode_elevated": "Über den Gleisen",
     "passageMode_ground": "Ebenerdig",
-    "passageMode_underground": "Unterirdisch"
+    "passageMode_under": "Unter den Gleisen"
   }
 }

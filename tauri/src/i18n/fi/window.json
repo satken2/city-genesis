@@ -260,7 +260,6 @@
     "alertAgentRoadFar": "Rakennukset kaukana tiestä",
     "alertPathConstructionShortage": "Tiet, joiden rakentaminen on pysähtynyt rahapulaan",
     "alertPathAccident": "Tiet, joilla on sattunut liikenneonnettomuus",
-    "alertPathNoStationHouse": "Laiturit, jotka eivät kuulu asemarakennukseen",
     "alertDisplayRuin": "Sortuneet ja palaneet rakennukset ja tiet",
     "alertResourceWarning": "Ehtymässä olevat tai ehtyneet luonnonvarat",
     "alertFacilityWarning": "Julkiset laitokset, jotka eivät toimi",

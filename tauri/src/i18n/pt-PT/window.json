@@ -260,7 +260,6 @@
     "alertAgentRoadFar": "Edifícios longe da estrada",
     "alertPathConstructionShortage": "Estradas com a obra parada por falta de verbas",
     "alertPathAccident": "Estradas onde ocorreu um acidente de viação",
-    "alertPathNoStationHouse": "Plataformas sem edifício da estação",
     "alertDisplayRuin": "Edifícios e estradas desabados ou destruídos pelo fogo",
     "alertResourceWarning": "Recursos naturais esgotados ou quase esgotados",
     "alertFacilityWarning": "Equipamentos públicos sem funcionar",

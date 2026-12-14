@@ -363,9 +363,11 @@ export type PathSummary = {
   utility_mode: number;
   /** Shared station grade reference line in the form [x, absolute elevation, z]. If empty, normal terrain following applies. */
   station_grade_profile: any[];
-  /** Path ends with station buildings (both, start, or end). */
-  house_ends: string;
-  /** Station building passage mode (elevated, ground, or underground). */
+  /** Exit at the start of a station building path: none, stairs (occupies no land), or house (a station building that occupies land). */
+  start_exit: string;
+  /** Exit at the end of a station building path: none, stairs, or house. */
+  end_exit: string;
+  /** Station building passage mode: elevated (over the tracks), ground, or under (just below the tracks; an above-ground concourse under elevated tracks, otherwise underground). Chosen from the crossed tracks and roads when omitted on creation. */
   passage_mode: string;
   /** Bench type (0 = none, 1 = standard). Saved for each road. */
   bench_type: number;
@@ -375,6 +377,10 @@ export type PathSummary = {
   planter_type: number;
   /** Advertising type (0 = none, 1 = standard). Saved for each road. */
   advert_type: number;
+  /** Platform shelter type (0 = none, 1 = simple, 2 = full). Saved for each station path. */
+  shelter_type: number;
+  /** Platform screen door type (0 = none, 1 = standard). Saved for each station path. */
+  platform_door_type: number;
   /** Appearance (0 = standard, 1 or greater = appearance number within the variant). Saved for each path and used only for rendering. */
   appearance: number;
   /** Number of vehicles parked on the street, including vehicles in dedicated parking spaces. Uses the larger of the daytime and nighttime counts. */
@@ -492,9 +498,11 @@ export type PathData = {
   utility_mode: number;
   /** Shared station grade reference line in the form [x, absolute elevation, z]. If empty, normal terrain following applies. */
   station_grade_profile: any[];
-  /** Path ends with station buildings (both, start, or end). */
-  house_ends: string;
-  /** Station building passage mode (elevated, ground, or underground). */
+  /** Exit at the start of a station building path: none, stairs (occupies no land), or house (a station building that occupies land). */
+  start_exit: string;
+  /** Exit at the end of a station building path: none, stairs, or house. */
+  end_exit: string;
+  /** Station building passage mode: elevated (over the tracks), ground, or under (just below the tracks; an above-ground concourse under elevated tracks, otherwise underground). Chosen from the crossed tracks and roads when omitted on creation. */
   passage_mode: string;
   /** Area (m²) of each land parcel to create along the left side, looking from start to end, when the road is completed. 0 means no parcels. Reset to 0 once the parcels are created. */
   left_lot_area: number;
@@ -508,6 +516,10 @@ export type PathData = {
   planter_type: number;
   /** Advertising type (0 = none, 1 = standard). Saved for each road. */
   advert_type: number;
+  /** Platform shelter type (0 = none, 1 = simple, 2 = full). Saved for each station path. */
+  shelter_type: number;
+  /** Platform screen door type (0 = none, 1 = standard). Saved for each station path. */
+  platform_door_type: number;
   /** Appearance (0 = standard, 1 or greater = appearance number within the variant). Saved for each path and used only for rendering. */
   appearance: number;
   /** Number of vehicles parked on the street, including vehicles in dedicated parking spaces. Uses the larger of the daytime and nighttime counts. */

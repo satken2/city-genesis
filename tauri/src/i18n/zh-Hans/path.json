@@ -125,10 +125,6 @@
       "accident": {
         "title": "交通事故发生！",
         "description": "道路上发生了交通事故。"
-      },
-      "noStationHouse": {
-        "title": "没有站房",
-        "description": "该站台不属于任何车站。请在轨道建设面板的站房标签页中，铺设跨越该站台的站房线路。"
       }
     },
     "tabConstructionInfo": "建设工程",

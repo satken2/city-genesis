@@ -11,13 +11,14 @@
     "noStops": "Aucun arrêt dans cette gare",
     "lineRunning": "En service",
     "lineSuspended": "Interrompue",
-    "houseEnds": "Emplacement des bâtiments de gare",
-    "houseEnds_both": "Aux deux extrémités",
-    "houseEnds_start": "Début",
-    "houseEnds_end": "Fin",
+    "startExit": "Sortie côté début",
+    "endExit": "Sortie côté fin",
+    "exit_none": "Aucune",
+    "exit_stairs": "Escalier",
+    "exit_house": "Bâtiment de gare",
     "passageMode": "Emplacement du passage",
-    "passageMode_elevated": "En hauteur",
+    "passageMode_elevated": "Au-dessus des voies ferrées",
     "passageMode_ground": "Au sol",
-    "passageMode_underground": "Souterrain"
+    "passageMode_under": "Sous les voies ferrées"
   }
 }

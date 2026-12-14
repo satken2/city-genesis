@@ -125,10 +125,6 @@
       "accident": {
         "title": "Trafikkulykke!",
         "description": "Det har skjedd en trafikkulykke på veien."
-      },
-      "noStationHouse": {
-        "title": "Ingen stasjonsbygning",
-        "description": "Denne plattformen hører ikke til noen stasjon. Tegn en stasjonsbygningslinje over plattformen fra fanen «Stasjonsbygning» i panelet for sporbygging."
       }
     },
     "tabConstructionInfo": "Byggearbeid",

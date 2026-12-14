@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Attrezzature stradali",
+    "platformTitle": "Attrezzature della banchina",
     "streetlight_type": "Lampioni",
     "fence_type": "Recinzioni",
     "street_tree_type": "Alberature stradali",
@@ -9,10 +10,14 @@
     "standard": "Standard",
     "overhead": "Aereo",
     "underground": "Interrato",
+    "simple": "Semplice",
+    "full": "Completa",
     "apply": "Applica",
     "bench_type": "Panchine",
     "bin_type": "Cestini",
     "planter_type": "Aiuole",
-    "advert_type": "Pubblicità"
+    "advert_type": "Pubblicità",
+    "shelter_type": "Pensilina",
+    "platform_door_type": "Porte di banchina"
   }
 }

@@ -125,10 +125,6 @@
       "accident": {
         "title": "Verkehrsunfall!",
         "description": "Auf der Straße hat sich ein Verkehrsunfall ereignet."
-      },
-      "noStationHouse": {
-        "title": "Kein Bahnhofsgebäude",
-        "description": "Dieser Bahnsteig gehört zu keinem Bahnhof. Ziehen Sie im Tab „Bahnhofsgebäude“ des Gleisbau-Fensters eine Bahnhofsgebäude-Linie quer über diesen Bahnsteig."
       }
     },
     "tabConstructionInfo": "Bauarbeiten",

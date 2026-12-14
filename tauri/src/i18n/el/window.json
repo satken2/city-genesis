@@ -260,7 +260,6 @@
     "alertAgentRoadFar": "Κτίρια μακριά από δρόμο",
     "alertPathConstructionShortage": "Δρόμοι με κατασκευή σε στασιμότητα λόγω έλλειψης κεφαλαίων",
     "alertPathAccident": "Δρόμοι όπου σημειώθηκε τροχαίο",
-    "alertPathNoStationHouse": "Αποβάθρες που δεν ανήκουν σε κτίριο σταθμού",
     "alertDisplayRuin": "Κτίρια και δρόμοι που κατέρρευσαν ή κάηκαν",
     "alertResourceWarning": "Φυσικοί πόροι που εξαντλούνται ή έχουν εξαντληθεί",
     "alertFacilityWarning": "Δημόσιες εγκαταστάσεις που δεν μπορούν να λειτουργήσουν",

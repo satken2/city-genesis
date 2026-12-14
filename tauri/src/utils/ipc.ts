@@ -1003,19 +1003,11 @@ export async function sendEditPathFinish(pathIds: number[]): Promise<void> {
   });
 }
 
-/** Apply station building passage mode (elevated/ground/underground) to the placement preview. Initial value comes from STATE_EDIT_PATH passage_mode. */
-export async function sendSetPassageMode(passageMode: string): Promise<void> {
+/** Apply the exits at both ends of a station building (STATION_EXIT_*) to the placement preview. Initial values come from STATE_EDIT_PATH start_exit / end_exit. */
+export async function sendSetStationExits(startExit: string, endExit: string): Promise<void> {
   await invoke("send_window_action", {
     windowType: "path_build", entity: null,
-    action: "edit_path:change_passage_mode", params: { passage_mode: passageMode },
-  });
-}
-
-/** Apply station building ends (both/start/end) to the placement preview. Initial value comes from STATE_EDIT_PATH house_ends. */
-export async function sendSetHouseEnds(houseEnds: string): Promise<void> {
-  await invoke("send_window_action", {
-    windowType: "path_build", entity: null,
-    action: "edit_path:change_house_ends", params: { house_ends: houseEnds },
+    action: "edit_path:change_station_exits", params: { start_exit: startExit, end_exit: endExit },
   });
 }
 

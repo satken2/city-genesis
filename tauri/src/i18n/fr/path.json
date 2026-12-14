@@ -125,10 +125,6 @@
       "accident": {
         "title": "Accident de la route !",
         "description": "Un accident de la circulation s'est produit sur la route."
-      },
-      "noStationHouse": {
-        "title": "Aucun bâtiment de gare",
-        "description": "Ce quai n'est rattaché à aucune gare. Depuis l'onglet Bâtiment de gare du panneau de construction ferroviaire, tracez une ligne de gare traversant ce quai."
       }
     },
     "tabConstructionInfo": "Chantier",

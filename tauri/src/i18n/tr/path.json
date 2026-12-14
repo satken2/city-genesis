@@ -125,10 +125,6 @@
       "accident": {
         "title": "Trafik kazası!",
         "description": "Yolda bir trafik kazası meydana geldi."
-      },
-      "noStationHouse": {
-        "title": "İstasyon binası yok",
-        "description": "Bu peron hiçbir istasyona ait değil. Hat inşaatı panelindeki “İstasyon binası” sekmesinden bu peronu kesen bir istasyon binası çizgisi döşeyin."
       }
     },
     "tabConstructionInfo": "İnşaat",

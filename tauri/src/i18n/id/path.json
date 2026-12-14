@@ -125,10 +125,6 @@
       "accident": {
         "title": "Kecelakaan lalu lintas!",
         "description": "Terjadi kecelakaan lalu lintas di jalan ini."
-      },
-      "noStationHouse": {
-        "title": "Tidak ada bangunan stasiun",
-        "description": "Peron ini tidak termasuk stasiun mana pun. Dari tab Bangunan stasiun di panel pembangunan rel, pasang garis bangunan stasiun yang melintasi peron ini."
       }
     },
     "tabConstructionInfo": "Konstruksi",

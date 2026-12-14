@@ -11,13 +11,14 @@
     "noStops": "Ingen holdeplasser ved denne stasjonen",
     "lineRunning": "I drift",
     "lineSuspended": "Innstilt",
-    "houseEnds": "Plassering av stasjonsbygning",
-    "houseEnds_both": "Begge ender",
-    "houseEnds_start": "Start",
-    "houseEnds_end": "Slutt",
+    "startExit": "Utgang på startsiden",
+    "endExit": "Utgang på sluttsiden",
+    "exit_none": "Ingen",
+    "exit_stairs": "Trapp",
+    "exit_house": "Stasjonsbygning",
     "passageMode": "Plassering av gangforbindelse",
-    "passageMode_elevated": "Over bakken",
+    "passageMode_elevated": "Over sporene",
     "passageMode_ground": "På bakkenivå",
-    "passageMode_underground": "Under bakken"
+    "passageMode_under": "Under sporene"
   }
 }

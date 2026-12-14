@@ -260,7 +260,6 @@
     "alertAgentRoadFar": "Сгради, отдалечени от път",
     "alertPathConstructionShortage": "Пътища, чийто строеж е спрял поради липса на средства",
     "alertPathAccident": "Пътища с пътен инцидент",
-    "alertPathNoStationHouse": "Перони, които не принадлежат към станционна сграда",
     "alertDisplayRuin": "Срутени и изгорели сгради и пътища",
     "alertResourceWarning": "Изчерпващи се или изчерпани природни ресурси",
     "alertFacilityWarning": "Неработещи обществени обекти",

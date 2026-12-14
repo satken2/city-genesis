@@ -260,7 +260,6 @@
     "alertAgentRoadFar": "Bâtiments éloignés de la route",
     "alertPathConstructionShortage": "Routes à l'arrêt faute de financement",
     "alertPathAccident": "Routes touchées par un accident",
-    "alertPathNoStationHouse": "Quais non rattachés à un bâtiment de gare",
     "alertDisplayRuin": "Bâtiments et routes effondrés ou incendiés",
     "alertResourceWarning": "Ressources naturelles bientôt épuisées ou épuisées",
     "alertFacilityWarning": "Équipements publics hors service",

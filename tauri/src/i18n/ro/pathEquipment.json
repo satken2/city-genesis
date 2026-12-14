@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Echipamente stradale",
+    "platformTitle": "Echipamente de peron",
     "streetlight_type": "Iluminat stradal",
     "fence_type": "Garduri",
     "street_tree_type": "Arbori stradali",
@@ -9,10 +10,14 @@
     "standard": "Standard",
     "overhead": "Aeriene",
     "underground": "Subterane",
+    "simple": "Simplă",
+    "full": "Completă",
     "apply": "Aplică",
     "bench_type": "Bănci",
     "bin_type": "Coșuri de gunoi",
     "planter_type": "Jardiniere",
-    "advert_type": "Publicitate"
+    "advert_type": "Publicitate",
+    "shelter_type": "Copertină",
+    "platform_door_type": "Uși de peron"
   }
 }

@@ -716,18 +716,8 @@ public static class UndergroundQA
             && Mathf.Abs(stationCeilings[0].GetComponent<Renderer>().bounds.max.z-(stationWalls.Max(b=>b.center.z)-.1f))<.1f,"station ceiling covers the asymmetric platform width between both walls");
         var edges = station.GetComponentsInChildren<MeshFilter>().Where(f=>f.name.EndsWith("/platform")).ToArray();
         Check(edges.Length>0 && edges.All(f=>f.sharedMesh.triangles.All(i=>f.transform.TransformPoint(f.sharedMesh.vertices[i]).y<-15+3.31f)),"underground station keeps its platform without a canopy");
+        Check(!station.GetComponentsInChildren<MeshFilter>().Any(f=>f.name.Contains("/shelter")),"underground station has no platform shelter");
         UnityEngine.Object.DestroyImmediate(station);
-        foreach (int variant in new[]{461,462,502})
-            foreach (string part in new[]{"platform","platform_close"})
-            {
-                var model=(GameObject)modelCache[$"Models/Paths/p{variant}/{part}"];
-                var source=model.GetComponent<MeshFilter>().sharedMesh;
-                var filtered=(Mesh)Static("PathTunnelParts","WithoutPlatformRoof",source);
-                var vertices=filtered.vertices;
-                Check(filtered.triangles.Length>0 && filtered.triangles.All(i=>vertices[i].y<=3.2f),$"{variant}/{part} removes canopy and roof supports");
-                Check(source.bounds.max.y>4 && filtered.bounds.max.y>1.4f,$"{variant}/{part} leaves the source and platform floor intact");
-                if (variant==502) Check(filtered.triangles.Any(i=>vertices[i].y>2.7f),"monorail platform doors remain underground");
-            }
     }
 
     private static void CheckCeilingCulling(MeshFilter ceiling)

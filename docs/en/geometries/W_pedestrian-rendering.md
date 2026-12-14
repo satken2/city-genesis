@@ -12,7 +12,7 @@ These are also visual pedestrians. Counts use daily `ridership` in line `stop_po
 
 Platform waiting counts equal boardings per second multiplied by time since the previous departure. They use the vehicle line clock. When a train stops, alighting passengers emerge from doors and waiting passengers enter them.
 
-Bus stops and station entrances connect to road pedestrians. Passersby enter or queue with probability equal to boardings divided by road pedestrian traffic. Alighting and exiting people join road pedestrians; normal count adjustment preserves total traffic density. Station entrances lie at perpendicular projections from building ends to the nearest pedestrian road. Underground stops have no pedestrian rendering.
+Bus stops and station entrances connect to road pedestrians. Passersby enter or queue with probability equal to boardings divided by road pedestrian traffic. Alighting and exiting people join road pedestrians; normal count adjustment preserves total traffic density. Station entrances lie at perpendicular projections from the ends that have an exit to the nearest pedestrian road. Underground stops have no pedestrian rendering.
 
 ## Rendering and model names
 

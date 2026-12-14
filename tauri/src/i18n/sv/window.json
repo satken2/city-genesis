@@ -260,7 +260,6 @@
     "alertAgentRoadFar": "Byggnader långt från väg",
     "alertPathConstructionShortage": "Vägar vars bygge har avstannat av brist på pengar",
     "alertPathAccident": "Vägar där en trafikolycka har inträffat",
-    "alertPathNoStationHouse": "Plattformar som inte hör till någon stationsbyggnad",
     "alertDisplayRuin": "Rasade och nedbrunna byggnader och vägar",
     "alertResourceWarning": "Naturresurser som snart är eller redan är uttömda",
     "alertFacilityWarning": "Offentliga anläggningar som inte kan drivas",

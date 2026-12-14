@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Wyposażenie drogi",
+    "platformTitle": "Wyposażenie peronu",
     "streetlight_type": "Latarnie",
     "fence_type": "Ogrodzenia",
     "street_tree_type": "Drzewa przyuliczne",
@@ -9,10 +10,14 @@
     "standard": "Standardowe",
     "overhead": "Napowietrzne",
     "underground": "Podziemne",
+    "simple": "Prosta",
+    "full": "Pełna",
     "apply": "Zastosuj",
     "bench_type": "Ławki",
     "bin_type": "Kosze na śmieci",
     "planter_type": "Nasadzenia",
-    "advert_type": "Reklamy"
+    "advert_type": "Reklamy",
+    "shelter_type": "Wiata",
+    "platform_door_type": "Drzwi peronowe"
   }
 }

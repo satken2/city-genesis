@@ -260,7 +260,6 @@
     "alertAgentRoadFar": "Clădiri departe de drum",
     "alertPathConstructionShortage": "Drumuri cu construcția blocată din lipsă de fonduri",
     "alertPathAccident": "Drumuri cu accidente rutiere",
-    "alertPathNoStationHouse": "Peroane care nu aparțin unei clădiri a stației",
     "alertDisplayRuin": "Clădiri și drumuri prăbușite sau arse",
     "alertResourceWarning": "Resurse naturale aproape epuizate sau epuizate",
     "alertFacilityWarning": "Facilități publice care nu pot funcționa",

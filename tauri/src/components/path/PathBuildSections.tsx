@@ -263,6 +263,8 @@ export function PathBuildSections({
                 : [],
               build_method: pc.buildMethod,
               grid_divisions: pc.gridDivisions,
+              start_exit: pc.startExit,
+              end_exit: pc.endExit,
             }}
             onStartSetAngleMode={onStartSetAngleMode}
             onEndSetAngleMode={onEndSetAngleMode}

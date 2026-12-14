@@ -125,10 +125,6 @@
       "accident": {
         "title": "Közlekedési baleset!",
         "description": "Közlekedési baleset történt az úton."
-      },
-      "noStationHouse": {
-        "title": "Nincs állomásépület",
-        "description": "Ez a peron egyik állomáshoz sem tartozik. A vágányépítési panel Állomásépület lapján húzz egy állomásépület-vonalat, amely keresztezi ezt a peront."
       }
     },
     "tabConstructionInfo": "Építés",

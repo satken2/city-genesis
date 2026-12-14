@@ -125,10 +125,6 @@
       "accident": {
         "title": "Incidente stradale!",
         "description": "Sulla strada si è verificato un incidente stradale."
-      },
-      "noStationHouse": {
-        "title": "Nessun fabbricato di stazione",
-        "description": "Questa banchina non appartiene a nessuna stazione. Dalla scheda Fabbricato di stazione del pannello di costruzione dei binari, traccia una linea di fabbricato di stazione che attraversi questa banchina."
       }
     },
     "tabConstructionInfo": "Costruzione",

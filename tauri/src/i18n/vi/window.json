@@ -260,7 +260,6 @@
     "alertAgentRoadFar": "Tòa nhà cách xa đường",
     "alertPathConstructionShortage": "Đường bị đình trệ thi công do thiếu vốn",
     "alertPathAccident": "Đường xảy ra tai nạn giao thông",
-    "alertPathNoStationHouse": "Sân ga không thuộc nhà ga nào",
     "alertDisplayRuin": "Tòa nhà và đường bị sập hoặc cháy rụi",
     "alertResourceWarning": "Tài nguyên thiên nhiên sắp cạn hoặc đã cạn",
     "alertFacilityWarning": "Công trình công cộng không vận hành được",

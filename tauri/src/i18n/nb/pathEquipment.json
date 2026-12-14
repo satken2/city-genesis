@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Veiutstyr",
+    "platformTitle": "Plattformutstyr",
     "streetlight_type": "Gatelys",
     "fence_type": "Gjerder",
     "street_tree_type": "Gatetrær",
@@ -9,10 +10,14 @@
     "standard": "Standard",
     "overhead": "Luftledning",
     "underground": "Jordkabel",
+    "simple": "Enkelt",
+    "full": "Fullverdig",
     "apply": "Bruk",
     "bench_type": "Benker",
     "bin_type": "Søppelkasser",
     "planter_type": "Beplantning",
-    "advert_type": "Reklame"
+    "advert_type": "Reklame",
+    "shelter_type": "Plattformtak",
+    "platform_door_type": "Plattformdører"
   }
 }

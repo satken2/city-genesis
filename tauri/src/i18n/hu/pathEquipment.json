@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Útberendezések",
+    "platformTitle": "Peronberendezések",
     "streetlight_type": "Utcai lámpák",
     "fence_type": "Kerítések",
     "street_tree_type": "Utcafák",
@@ -9,10 +10,14 @@
     "standard": "Normál",
     "overhead": "Légvezeték",
     "underground": "Földkábel",
+    "simple": "Egyszerű",
+    "full": "Teljes",
     "apply": "Alkalmaz",
     "bench_type": "Padok",
     "bin_type": "Szemetesek",
     "planter_type": "Növénykazetták",
-    "advert_type": "Reklámok"
+    "advert_type": "Reklámok",
+    "shelter_type": "Perontető",
+    "platform_door_type": "Peronajtók"
   }
 }

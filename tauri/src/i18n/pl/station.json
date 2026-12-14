@@ -11,13 +11,14 @@
     "noStops": "Na tej stacji nie ma przystanków",
     "lineRunning": "Kursuje",
     "lineSuspended": "Zawieszona",
-    "houseEnds": "Rozmieszczenie budynków stacji",
-    "houseEnds_both": "Na obu końcach",
-    "houseEnds_start": "Na początku",
-    "houseEnds_end": "Na końcu",
+    "startExit": "Wyjście po stronie początku",
+    "endExit": "Wyjście po stronie końca",
+    "exit_none": "Brak",
+    "exit_stairs": "Schody",
+    "exit_house": "Budynek stacji",
     "passageMode": "Rozmieszczenie przejścia",
-    "passageMode_elevated": "Nadziemne",
+    "passageMode_elevated": "Nad torami",
     "passageMode_ground": "Naziemne",
-    "passageMode_underground": "Podziemne"
+    "passageMode_under": "Pod torami"
   }
 }

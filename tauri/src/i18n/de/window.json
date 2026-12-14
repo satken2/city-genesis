@@ -260,7 +260,6 @@
     "alertAgentRoadFar": "Gebäude weit entfernt von einer Straße",
     "alertPathConstructionShortage": "Straßen, deren Bau wegen Geldmangels stockt",
     "alertPathAccident": "Straßen mit Verkehrsunfall",
-    "alertPathNoStationHouse": "Bahnsteige ohne zugehöriges Bahnhofsgebäude",
     "alertDisplayRuin": "Eingestürzte oder abgebrannte Gebäude und Straßen",
     "alertResourceWarning": "Natürliche Ressourcen, die bald oder bereits erschöpft sind",
     "alertFacilityWarning": "Nicht funktionsfähige öffentliche Einrichtungen",

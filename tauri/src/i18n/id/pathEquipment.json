@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Perlengkapan jalan",
+    "platformTitle": "Perlengkapan peron",
     "streetlight_type": "Lampu jalan",
     "fence_type": "Pagar",
     "street_tree_type": "Pohon tepi jalan",
@@ -9,10 +10,14 @@
     "standard": "Standar",
     "overhead": "Kabel udara",
     "underground": "Kabel bawah tanah",
+    "simple": "Sederhana",
+    "full": "Lengkap",
     "apply": "Terapkan",
     "bench_type": "Bangku",
     "bin_type": "Tempat sampah",
     "planter_type": "Tanaman hias",
-    "advert_type": "Iklan"
+    "advert_type": "Iklan",
+    "shelter_type": "Kanopi",
+    "platform_door_type": "Pintu peron"
   }
 }

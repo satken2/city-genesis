@@ -10,7 +10,6 @@ import {
   PATH_ELECTRICITY,
   PATH_MONORAIL,
   PATH_PIPELINE,
-  PATH_STATION_HOUSE,
   PATH_STREET,
   PATH_TRACK,
   PATH_WATER,
@@ -408,7 +407,7 @@ export function resolveAgentAlertAction(
 
 /** パス詳細パネルの警告カードに対応するクリックアクションを返す。 */
 export function resolvePathAlertAction(
-  cardKey: "constructionShortage" | "accident" | "noStationHouse",
+  cardKey: "constructionShortage" | "accident",
   canEdit: boolean,
 ): AlertAction | null {
   let action: AlertAction;
@@ -426,14 +425,6 @@ export function resolvePathAlertAction(
         kind: "window",
         windowType: "city_regulation",
         params: { extra: { initialTab: "traffic" } },
-        edits: true,
-      };
-      break;
-    case "noStationHouse":
-      action = {
-        kind: "window",
-        windowType: "path_build",
-        params: { extra: { initialCategory: PATH_STATION_HOUSE } },
         edits: true,
       };
       break;

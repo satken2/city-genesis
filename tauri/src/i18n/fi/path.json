@@ -125,10 +125,6 @@
       "accident": {
         "title": "Liikenneonnettomuus!",
         "description": "Tiellä on sattunut liikenneonnettomuus."
-      },
-      "noStationHouse": {
-        "title": "Asemarakennus puuttuu",
-        "description": "Tämä laituri ei kuulu mihinkään asemaan. Vedä tämän laiturin poikki asemarakennuksen linja raiteiden rakennuspaneelin Asemarakennus-välilehdeltä."
       }
     },
     "tabConstructionInfo": "Rakennustyö",

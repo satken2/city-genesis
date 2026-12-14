@@ -260,7 +260,6 @@
     "alertAgentRoadFar": "도로에서 멀리 떨어진 건물",
     "alertPathConstructionShortage": "자금 부족으로 건설이 멈춘 도로",
     "alertPathAccident": "교통사고가 발생한 도로",
-    "alertPathNoStationHouse": "역사에 속하지 않은 승강장",
     "alertDisplayRuin": "붕괴·소실된 건물과 도로",
     "alertResourceWarning": "고갈이 임박하거나 고갈된 천연자원",
     "alertFacilityWarning": "운영할 수 없는 공공시설",

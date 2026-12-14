@@ -125,10 +125,6 @@
       "accident": {
         "title": "교통사고 발생!",
         "description": "도로에서 교통사고가 발생했습니다."
-      },
-      "noStationHouse": {
-        "title": "역사가 없습니다",
-        "description": "이 승강장은 어느 역에도 속해 있지 않습니다. 궤도 건설 패널의 역사 탭에서 이 승강장을 가로지르는 역사 선을 부설하세요."
       }
     },
     "tabConstructionInfo": "건설 공사",

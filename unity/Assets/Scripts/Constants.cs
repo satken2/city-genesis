@@ -324,6 +324,14 @@ public static class Constants
     public const float STATION_HOUSE_DEFAULT_DEPTH = 16.0f;
     public const float STATION_HOUSE_TRACK_CLEARANCE_MARGIN = 0.1f;
     public const float STATION_HOUSE_TRACK_SEARCH_RADIUS = 150.0f;
+    public const string STATION_EXIT_NONE = "none";
+    public const string STATION_EXIT_STAIRS = "stairs";
+    public const string STATION_EXIT_HOUSE = "house";
+    public const string PASSAGE_ELEVATED = "elevated";
+    public const string PASSAGE_GROUND = "ground";
+    public const string PASSAGE_UNDER = "under";
+    public const float PASSAGE_BLOCK_MAX_HEIGHT = 4.0f;
+    public const float PASSAGE_BLOCK_MAX_DEPTH = 1.0f;
     public const int CONVEYOR_MAX_NODE_DEGREE = 2;
     public const float PATH_TANGENT_ALIGN_MAX_ANGLE_DEG = 20.0f;
     public const float RAIL_MIN_HEADWAY_MIN = 2.0f;
@@ -481,7 +489,6 @@ public static class Constants
     public const int ALERT_AGENT_ROAD_FAR = 4096;
     public const int ALERT_PATH_CONSTRUCTION_SHORTAGE = 1;
     public const int ALERT_PATH_ACCIDENT = 2;
-    public const int ALERT_PATH_NO_STATION_HOUSE = 4;
     public const int ALERT_PATH_MASK_SHIFT = 21;
     public const int ALERT_DISPLAY_RUIN = 65536;
     public const int ALERT_DISPLAY_RESOURCE_WARNING = 131072;
@@ -497,6 +504,8 @@ public static class Constants
     public const int PATH_UTILITY_NONE = 0;
     public const int PATH_UTILITY_OVERHEAD = 1;
     public const int PATH_UTILITY_UNDERGROUND = 2;
+    public const int PATH_SHELTER_SIMPLE = 1;
+    public const int PATH_SHELTER_FULL = 2;
     public const int PATH_APPEARANCE_STANDARD = 0;
     public const int VARIANT_BORDER_CHECKPOINT = 4;
 
@@ -560,6 +569,10 @@ public static class Constants
 
     public static readonly int[] SHIP_VEHICLE_KEYS = new int[] { VEHICLE_FERRY };
 
+    public static readonly string[] STATION_EXITS = new string[] { STATION_EXIT_NONE, STATION_EXIT_STAIRS, STATION_EXIT_HOUSE };
+
+    public static readonly string[] PASSAGE_MODES = new string[] { PASSAGE_ELEVATED, PASSAGE_GROUND, PASSAGE_UNDER };
+
     public static readonly int[] GROUND_COVER_TYPES = new int[] { GROUND_COVER_GRASSLAND, GROUND_COVER_DESERT, GROUND_COVER_LUSH, GROUND_COVER_SNOW, GROUND_COVER_SEMI_ARID, GROUND_COVER_GRID };
 
     public static readonly int[] CLIMATE_TYPES = new int[] { CLIMATE_AF, CLIMATE_AM, CLIMATE_AW, CLIMATE_BWH, CLIMATE_BWK, CLIMATE_BSH, CLIMATE_BSK, CLIMATE_CSA, CLIMATE_CSB, CLIMATE_CFA, CLIMATE_CWA, CLIMATE_CFB, CLIMATE_CFC, CLIMATE_DFA, CLIMATE_DFB, CLIMATE_DFC, CLIMATE_DFD, CLIMATE_DWA, CLIMATE_ET, CLIMATE_EF, CLIMATE_H };
@@ -588,7 +601,7 @@ public static class Constants
 
     public static readonly int[] ALERT_AGENT_VFX_BITS = new int[] { ALERT_AGENT_ON_FIRE };
 
-    public static readonly int[] ALERT_PATH_ICON_BITS = new int[] { ALERT_PATH_CONSTRUCTION_SHORTAGE, ALERT_PATH_ACCIDENT, ALERT_PATH_NO_STATION_HOUSE };
+    public static readonly int[] ALERT_PATH_ICON_BITS = new int[] { ALERT_PATH_CONSTRUCTION_SHORTAGE, ALERT_PATH_ACCIDENT };
 
-    public static readonly string[] PATH_EQUIPMENT_FIELDS = new string[] { "streetlight_type", "fence_type", "street_tree_type", "utility_mode", "bench_type", "bin_type", "planter_type", "advert_type" };
+    public static readonly string[] PATH_EQUIPMENT_FIELDS = new string[] { "streetlight_type", "fence_type", "street_tree_type", "utility_mode", "bench_type", "bin_type", "planter_type", "advert_type", "shelter_type", "platform_door_type" };
 }

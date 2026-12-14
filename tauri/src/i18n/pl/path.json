@@ -125,10 +125,6 @@
       "accident": {
         "title": "Wypadek drogowy!",
         "description": "Na drodze doszło do wypadku."
-      },
-      "noStationHouse": {
-        "title": "Brak budynku stacji",
-        "description": "Ten peron nie należy do żadnej stacji. Na karcie „Budynek stacji” w panelu budowy torów poprowadź linię budynku stacji przecinającą ten peron."
       }
     },
     "tabConstructionInfo": "Budowa",

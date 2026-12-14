@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "تجهيزات الطريق",
+    "platformTitle": "تجهيزات الرصيف",
     "streetlight_type": "إنارة الشوارع",
     "fence_type": "السياج",
     "street_tree_type": "أشجار الشوارع",
@@ -9,10 +10,14 @@
     "standard": "قياسي",
     "overhead": "تمديد هوائي",
     "underground": "تمديد تحت الأرض",
+    "simple": "بسيطة",
+    "full": "كاملة",
     "apply": "تطبيق",
     "bench_type": "المقاعد",
     "bin_type": "سلال المهملات",
     "planter_type": "أحواض الزرع",
-    "advert_type": "الإعلانات"
+    "advert_type": "الإعلانات",
+    "shelter_type": "مظلة",
+    "platform_door_type": "أبواب الرصيف"
   }
 }

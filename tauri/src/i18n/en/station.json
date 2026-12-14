@@ -11,13 +11,14 @@
     "noStops": "No stops at this station",
     "lineRunning": "Running",
     "lineSuspended": "Suspended",
-    "houseEnds": "Station building placement",
-    "houseEnds_both": "Both ends",
-    "houseEnds_start": "Start",
-    "houseEnds_end": "End",
+    "startExit": "Start-side exit",
+    "endExit": "End-side exit",
+    "exit_none": "None",
+    "exit_stairs": "Stairs",
+    "exit_house": "Station building",
     "passageMode": "Passage placement",
-    "passageMode_elevated": "Elevated",
+    "passageMode_elevated": "Above the tracks",
     "passageMode_ground": "Ground level",
-    "passageMode_underground": "Underground"
+    "passageMode_under": "Below the tracks"
   }
 }

@@ -75,8 +75,7 @@ public class IpcClient : MonoBehaviour
     // Station platform side changes (Constants.PLATFORM_SIDE_*) from the UI panel toggle,
     // switching the side platforms extend in construction previews.
     public event Action<int> OnEditPathChangePlatformSide;
-    public event Action<string> OnEditPathChangeHouseEnds;
-    public event Action<string> OnEditPathChangePassageMode;
+    public event Action<string, string> OnEditPathChangeStationExits;
     // Individual terrain-following setting changes (-1=unset/0=off/1=on) from the UI toggle,
     // switching preview terrain following and tunnel visualization.
     public event Action<int> OnEditPathSetFollowTerrain;
@@ -478,11 +477,8 @@ public class IpcClient : MonoBehaviour
                     }
                     break;
 
-                case "edit_path:change_passage_mode":
-                    OnEditPathChangePassageMode?.Invoke(GetParamString(payload, "passage_mode"));
-                    break;
-                case "edit_path:change_house_ends":
-                    OnEditPathChangeHouseEnds?.Invoke(GetParamString(payload, "house_ends"));
+                case "edit_path:change_station_exits":
+                    OnEditPathChangeStationExits?.Invoke(GetParamString(payload, "start_exit"), GetParamString(payload, "end_exit"));
                     break;
                 case "edit_path:change_platform_side":
                     {

@@ -59,8 +59,7 @@ import { isRailType } from "./railBuild";
 import { PathVariantCard } from "./PathVariantCard";
 import { UnaffordableOverlay } from "../common/UnaffordableOverlay";
 import { RailTrackLayoutSettings } from "./RailTrackLayoutSettings";
-import { StationHouseEndsSelect } from "./StationHouseEndsSelect";
-import { StationPassageModeSelect } from "./StationPassageModeSelect";
+import { StationExitsSelect } from "./StationExitsSelect";
 import { PathAttachedVariantSelect } from "./PathAttachedVariantSelect";
 import { PathBuildSections } from "./PathBuildSections";
 import { PathBuildMethodSection } from "./PathBuildMethodSection";
@@ -491,11 +490,15 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId, initial
         />
       )}
 
-      {/* Set station building ends and passage mode during construction (ends cannot change after construction starts). */}
+      {/* Choose the exits of a new station building (they cannot change after construction starts). */}
       {isNewBuild && selectedPathType === PATH_STATION_HOUSE && (
         <div className="pc-section">
-          <StationHouseEndsSelect value={pathConstruction.houseEnds} onChange={pathConstruction.setHouseEnds} />
-          <StationPassageModeSelect value={pathConstruction.passageMode} onChange={pathConstruction.setPassageMode} />
+          <StationExitsSelect
+            startExit={pathConstruction.startExit}
+            endExit={pathConstruction.endExit}
+            onChangeStart={pathConstruction.setStartExit}
+            onChangeEnd={pathConstruction.setEndExit}
+          />
         </div>
       )}
 

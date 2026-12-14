@@ -6,32 +6,66 @@ using GeneratedModels;
 /// <summary>
 /// Station-house path (PATH_STATION_HOUSE, model_type="station_house") mesh generator.
 ///
-/// Stations are waypoint polylines rendered in two elements:
-///   1. Passage: passage_mode selects overhead/ground/underground. Underground has no rendering/strip collider. Set each anchor to terrain elevation directly below XZ;
-///      join anchors with straight lines (no terrain-following subdivision). Deck clearance/piers are body-prefab
-///      geometry (origin=ground; actual-size placement without width stretching).
-///   2. Buildings: place station models (Models/Stations/{variant}/body) in selected terminal exclusive rectangles,
-///      covering rectangles with ground panels (floor-part material). outside rectangles extend outward from terminals;
+/// Stations are waypoint polylines rendered in three elements:
+///   1. Passage: passage_mode selects over the tracks / ground / just under the tracks. Over the tracks and on the ground,
+///      each anchor sits at terrain elevation directly below its XZ and the body prefab supplies deck clearance and piers
+///      (origin=ground; actual-size placement without width stretching). Under the tracks, the floor is level, a fixed drop
+///      below the lowest elevated track the passage crosses; where that floor would lie in the ground the passage is an
+///      underground one and has no rendering or strip collider.
+///   2. Buildings: ends whose exit is a station building get the station model (Models/Stations/{variant}/body) in the exclusive
+///      rectangle, covered by a ground panel (floor-part material). outside rectangles extend outward from terminals;
 ///      inside shifts their outer edges to track outer edges. house_offset is shared. Model origin sits at
 ///      rectangle inner-edge midpoint (modelOrigin, same as path endpoint without sliding)
 ///      because prefab geometry supplies depth/lateral offset. Extend girders to that position too.
+///   3. Stairs: ends whose exit is stairs get a flight beside the passage end, or an entrance well for an underground passage.
+///      Stairs occupy no land.
 ///
 /// Calculate exclusive rectangles with the same deterministic placement rule as the core
-/// (ComputeEndFootprints). Keep both implementations consistent.
+/// (ComputeEndFootprints), and judge the passage mode of a path being laid by the core's rule (JudgePassageMode).
+/// Keep both implementations consistent.
 ///
 /// Picking uses PathObject (path details) like other paths; station=station-house path,
 /// with no dedicated station window (UI path-details panel shows station sections).
 /// Return bridge strip collider as PathMeshResult.Mesh; PathManager attaches the standard
-/// collider/tag/handler to pathGO. Building colliders are on children,
+/// collider/tag/handler to pathGO. Building and stair colliders are on children,
 /// so also give them PathObject tag, PathInputHandler, and ObjectIdInfo
 /// (InputHandler checks the hit collider's own GameObject).
 /// </summary>
+/// <summary>Exits at the two ends of a station-house path (Constants.STATION_EXIT_*). The default value means a building at each end.</summary>
+public readonly struct StationExits : System.IEquatable<StationExits>
+{
+    public readonly string Start, End;
+
+    public StationExits(string start, string end)
+    {
+        Start = start;
+        End = end;
+    }
+
+    public bool Equals(StationExits other) => Start == other.Start && End == other.End;
+    public override bool Equals(object other) => other is StationExits exits && Equals(exits);
+    public override int GetHashCode() => (Start, End).GetHashCode();
+}
+
 public class StationHousePath : IPathMeshGenerator
 {
     private const string PATH_TAG = "PathObject";
 
     // Placeholder box height if building prefab is missing (m). Only placeholders may scale; prefabs use actual dimensions.
     private const float FALLBACK_HOUSE_HEIGHT = 8f;
+
+    // Floor of a passage under the tracks, below the lowest elevated track it crosses (m): the viaduct girder plus headroom.
+    private const float UNDER_FLOOR_BELOW_TRACK = 4f;
+
+    // A passage under the tracks is drawn only when its floor is at least this far above the ground at every anchor (m).
+    private const float UNDER_FLOOR_MIN_HEIGHT = 1f;
+
+    // Stair models (Models/Stations/stairs, stairs_top) are authored to these dimensions (m): one flight unit climbs
+    // STAIR_RISE over STAIR_RUN, and the landing is STAIR_LANDING_DEPTH deep and STAIR_LANDING_LENGTH long before stretching.
+    private const float STAIR_RISE = 1f;
+    private const float STAIR_RUN = 1.8f;
+    private const float STAIR_LANDING_DEPTH = 2.4f;
+    private const float STAIR_LANDING_LENGTH = 4f;
 
     // Deduplicate missing-building-prefab warnings to once per variant.
     private static readonly HashSet<int> missingHousePrefabWarnedVariants = new HashSet<int>();
@@ -71,39 +105,64 @@ public class StationHousePath : IPathMeshGenerator
         GameObject container = new GameObject($"StationHouse_{pathData.path_id}");
 
         List<StationHouseFootprint> footprints = ComputeEndFootprints(pathData);
+        List<Vector3> anchors = BuildBridgeAnchorPoints(pathData, points, footprints);
 
-        // Underground passages have no surface rendering/picking plane; select stations via buildings.
+        string mode = pathData.passage_mode;
+        bool under = mode == Constants.PASSAGE_UNDER;
+        float? underFloor = under ? UnderFloorHeight(anchors, pathData.path_id) : null;
+        if (underFloor.HasValue)
+            for (int i = 0; i < anchors.Count; i++) anchors[i] = new Vector3(anchors[i].x, underFloor.Value, anchors[i].z);
+
+        // An underground passage has no surface rendering/picking plane; select the station via its exits.
         Mesh bridgeColliderMesh = null;
-        if (pathData.passage_mode != "underground")
+        float passageWidth = 0f;
+        if (!under || underFloor.HasValue)
         {
-            List<Vector3> anchors = BuildBridgeAnchorPoints(pathData, points, footprints);
             SplineComputer spline = RoadPath.BuildSpline(container, anchors, false);
-            bool ground = pathData.passage_mode == "ground";
-            string part = ground ? "passage_ground" : "passage_elevated";
+            bool ground = mode == Constants.PASSAGE_GROUND;
+            string part = under ? "passage_under" : ground ? "passage_ground" : "passage_elevated";
             string bodyPath = $"{PathParts.Folder(pathData)}/{part}";
             string bodyFallbackPath = $"Models/Paths/p{Constants.PATH_STATION_HOUSE}/{part}";
 
             // Use existing dedicated passages for supported modes; resolve other combinations to shared parts.
-            bool existingBody = ground
+            bool existingBody = !under && (ground
                 ? pathData.path_variant == 2004 || pathData.path_variant == 2007
-                : pathData.path_variant == 2002 || pathData.path_variant == 2005;
+                : pathData.path_variant == 2002 || pathData.path_variant == 2005);
             if (existingBody) bodyPath = $"{PathParts.Folder(pathData)}/body";
             RoadPath.CreateSplineMesh(container, spline, bodyPath, width,
                 0f, RoadPartHeights.STATION_BRIDGE_BASE_ABOVE_SPLINE, false, bodyFallbackPath,
                 stretchToWidth: false, singleSpan: singleSpan, maxTileLength: 0f, roadSurface: false, sectionLod: false);
 
+            Bounds? body = GetBodyBounds(bodyPath, bodyFallbackPath);
+            passageWidth = body.HasValue ? body.Value.size.x : 0f;
             bridgeColliderMesh = RoadPath.BuildColliderMeshFromSpline(spline, width);
             if (bridgeColliderMesh != null)
             {
-                OffsetMeshY(bridgeColliderMesh, GetBodyTopHeight(bodyPath, bodyFallbackPath));
+                OffsetMeshY(bridgeColliderMesh, body.HasValue ? Mathf.Max(0f, body.Value.max.y) : 0f);
                 bridgeColliderMesh.name = $"StationHouseBridgeCollider_{pathData.path_id}";
             }
         }
 
-        // ---- Buildings at selected terminals ----
+        // ---- Buildings at ends whose exit is a station building ----
         foreach (var footprint in footprints)
         {
             CreateHouseObject(container.transform, pathData, footprint);
+        }
+
+        // ---- Stairs at ends whose exit is stairs ----
+        // A ground passage needs none. Over the tracks, the floor height is the elevated passage models' authored one.
+        if (mode != Constants.PASSAGE_GROUND)
+        {
+            List<Vector2> line = PathAnchorPoints2D(pathData);
+            for (int endIndex = 0; endIndex < 2; endIndex++)
+            {
+                bool atEnd = endIndex == 1;
+                if (Exit(pathData, atEnd) != Constants.STATION_EXIT_STAIRS || !TryGetEndpointOutwardDir(line, atEnd, out Vector2 dir)) continue;
+                Vector2 tip = atEnd ? line[line.Count - 1] : line[0];
+                float? floor = under ? underFloor
+                    : Utils.GetGroundHeight(new Vector3(tip.x, 1000f, tip.y)) + RoadPartHeights.STATION_BRIDGE_FLOOR_ABOVE_SPLINE;
+                CreateStairs(container.transform, pathData, tip, dir, floor, passageWidth);
+            }
         }
 
         return new PathMeshResult(bridgeColliderMesh, true, container);
@@ -188,19 +247,19 @@ public class StationHousePath : IPathMeshGenerator
     }
 
     /// <summary>
-    /// Return body-prefab mesh top (local maximum Y). Prefab geometry supplies girder height;
-    /// use this to raise colliders to deck height. Zero if absent
+    /// Return body-prefab mesh bounds. Prefab geometry supplies girder height and passage width;
+    /// colliders rise to its top and stair landings span its width. Null if absent
     /// (fallback white strips render on the spline plane).
     /// </summary>
-    private static float GetBodyTopHeight(string bodyPath, string fallbackPath)
+    private static Bounds? GetBodyBounds(string bodyPath, string fallbackPath)
     {
-        if (ModelManager.Instance == null) return 0f;
+        if (ModelManager.Instance == null) return null;
 
         GameObject prefab = ModelManager.Instance.GetModel(bodyPath, suppressWarning: true)
             ?? ModelManager.Instance.GetModel(fallbackPath, suppressWarning: true);
         var mf = prefab != null ? prefab.GetComponent<MeshFilter>() : null;
-        if (mf == null || mf.sharedMesh == null) return 0f;
-        return Mathf.Max(0f, mf.sharedMesh.bounds.max.y);
+        if (mf == null || mf.sharedMesh == null) return null;
+        return mf.sharedMesh.bounds;
     }
 
     /// <summary>Translate all mesh vertices along Y.</summary>
@@ -376,11 +435,142 @@ public class StationHousePath : IPathMeshGenerator
     }
 
     // =====================================================================
+    // Exits and passage mode.
+    // =====================================================================
+
+    /// <summary>Exit at one end (Constants.STATION_EXIT_*). A path without the value (other path types' defaults) has buildings.</summary>
+    public static string Exit(PathSummary pathData, bool atEnd)
+        => (atEnd ? pathData.end_exit : pathData.start_exit) ?? Constants.STATION_EXIT_HOUSE;
+
+    /// <summary>
+    /// Passage mode the core gives a new station-house path along anchors (same rule as backend
+    /// geo_station_house.judge_passage_mode): the passage stays on the ground when it can, goes over the tracks when it
+    /// crosses a track on the ground, and goes just under the tracks when it crosses no such track but a road on the ground.
+    /// </summary>
+    public static string JudgePassageMode(List<Vector3> anchors)
+    {
+        bool crossesRoad = false;
+        foreach (var hit in CrossedSegments(anchors, 0))
+        {
+            int type = hit.path.path_type;
+            bool rail = type == Constants.PATH_TRACK || type == Constants.PATH_MONORAIL;
+            if (!rail && type != Constants.PATH_STREET && type != Constants.PATH_MOTORWAY) continue;
+            float height = hit.y - Utils.GetPathSurfaceHeight(new Vector3(hit.x, 1000f, hit.z));
+            if (height < -Constants.PASSAGE_BLOCK_MAX_DEPTH || height >= Constants.PASSAGE_BLOCK_MAX_HEIGHT) continue;
+            if (rail) return Constants.PASSAGE_ELEVATED;
+            crossesRoad = true;
+        }
+        return crossesRoad ? Constants.PASSAGE_UNDER : Constants.PASSAGE_GROUND;
+    }
+
+    /// <summary>
+    /// Floor elevation of a passage just under the tracks: a fixed drop below the lowest elevated track it crosses.
+    /// Null when it crosses none or the floor would not clear the ground at some anchor (an underground passage).
+    /// </summary>
+    private static float? UnderFloorHeight(List<Vector3> anchors, int ownPathId)
+    {
+        float lowest = float.PositiveInfinity;
+        foreach (var hit in CrossedSegments(anchors, ownPathId))
+        {
+            int type = hit.path.path_type;
+            if (type != Constants.PATH_TRACK && type != Constants.PATH_MONORAIL) continue;
+            if (hit.y - Utils.GetPathSurfaceHeight(new Vector3(hit.x, 1000f, hit.z)) < Constants.PASSAGE_BLOCK_MAX_HEIGHT) continue;
+            lowest = Mathf.Min(lowest, hit.y);
+        }
+        if (float.IsPositiveInfinity(lowest)) return null;
+        float floor = lowest - UNDER_FLOOR_BELOW_TRACK;
+        foreach (var anchor in anchors)
+            if (floor - Utils.GetGroundHeight(new Vector3(anchor.x, 1000f, anchor.z)) < UNDER_FLOOR_MIN_HEIGHT) return null;
+        return floor;
+    }
+
+    /// <summary>Points where the anchor polyline crosses other paths' centerlines in XZ, with the crossed path's elevation there.</summary>
+    private static List<(PathSummary path, float x, float y, float z)> CrossedSegments(List<Vector3> anchors, int ownPathId)
+    {
+        var hits = new List<(PathSummary, float, float, float)>();
+        var pathManager = Object.FindAnyObjectByType<PathManager>();
+        if (pathManager == null) return hits;
+        for (int i = 0; i + 1 < anchors.Count; i++)
+        {
+            Vector2 a = new Vector2(anchors[i].x, anchors[i].z), b = new Vector2(anchors[i + 1].x, anchors[i + 1].z);
+            Vector2 ab = b - a;
+            foreach (var seg in pathManager.QueryNearbySegments(new Vector3((a.x + b.x) * .5f, 0f, (a.y + b.y) * .5f), ab.magnitude * .5f + 1f))
+            {
+                if (seg.path == null || (ownPathId != 0 && seg.path.path_id == ownPathId)) continue;
+                Vector2 c = new Vector2(seg.a.x, seg.a.z), cd = new Vector2(seg.b.x - seg.a.x, seg.b.z - seg.a.z);
+                float det = ab.x * cd.y - ab.y * cd.x;
+                if (Mathf.Abs(det) < 1e-9f) continue;
+                Vector2 ac = c - a;
+                float t = (ac.x * cd.y - ac.y * cd.x) / det, u = (ac.x * ab.y - ac.y * ab.x) / det;
+                if (t < 0f || t > 1f || u < 0f || u > 1f) continue;
+                Vector2 point = a + ab * t;
+                hits.Add((seg.path, point.x, Mathf.Lerp(seg.a.y, seg.b.y, u), point.y));
+            }
+        }
+        return hits;
+    }
+
+    /// <summary>
+    /// Place the stairs of one exit. The flight runs beside the passage end, perpendicular to it, so it comes down along
+    /// the street or track the passage crosses instead of onto it; a landing as wide as the passage joins the two.
+    /// floor is the passage floor elevation; null (an underground passage) places an entrance well instead.
+    /// Flight units stack along the slope and stretch in height to meet the floor exactly.
+    /// </summary>
+    private static void CreateStairs(Transform parent, PathSummary pathData, Vector2 tip, Vector2 dir, float? floor, float passageWidth)
+    {
+        Vector2 side = RightAxis(dir);
+        Quaternion facing = Quaternion.LookRotation(new Vector3(-side.x, 0f, -side.y), Vector3.up);
+        if (!floor.HasValue)
+        {
+            GameObject well = ResolveStationPart(pathData.path_variant, "exit_down");
+            var wellMesh = well != null ? well.GetComponent<MeshFilter>()?.sharedMesh : null;
+            if (wellMesh == null) return;
+            Vector2 mouth = tip + side * wellMesh.bounds.max.z;
+            PlaceStairPart(parent, pathData, well, "ExitDown",
+                new Vector3(mouth.x, Utils.GetGroundHeight(new Vector3(mouth.x, 1000f, mouth.y)), mouth.y), facing, Vector3.one);
+            return;
+        }
+
+        GameObject flight = ResolveStationPart(pathData.path_variant, "stairs");
+        if (flight == null) return;
+        Vector2 top = tip + dir * (STAIR_LANDING_DEPTH * .5f) + side * (passageWidth * .5f);
+        int units = Mathf.Max(1, Mathf.RoundToInt((floor.Value - Utils.GetGroundHeight(new Vector3(top.x, 1000f, top.y))) / STAIR_RISE));
+        Vector2 foot = top + side * (units * STAIR_RUN);
+        float ground = Utils.GetGroundHeight(new Vector3(foot.x, 1000f, foot.y));
+        float rise = (floor.Value - ground) / units;
+        if (rise <= 0f) return;
+
+        GameObject landing = ResolveStationPart(pathData.path_variant, "stairs_top");
+        if (landing != null && passageWidth > 0f)
+            PlaceStairPart(parent, pathData, landing, "StairsTop", new Vector3(top.x, floor.Value, top.y), facing,
+                new Vector3(1f, 1f, passageWidth / STAIR_LANDING_LENGTH));
+        for (int i = 0; i < units; i++)
+        {
+            Vector2 at = foot - side * (i * STAIR_RUN);
+            PlaceStairPart(parent, pathData, flight, "Stairs", new Vector3(at.x, ground + rise * i, at.y), facing,
+                new Vector3(1f, rise / STAIR_RISE, 1f));
+        }
+    }
+
+    private static void PlaceStairPart(Transform parent, PathSummary pathData, GameObject prefab, string name, Vector3 position, Quaternion rotation, Vector3 scale)
+    {
+        GameObject go = Object.Instantiate(prefab, parent);
+        RoadPath.ApplyRoadMaterials(go);
+        go.name = name;
+        go.transform.localPosition = position;
+        go.transform.localRotation = rotation;
+        go.transform.localScale = Vector3.Scale(prefab.transform.localScale, scale);
+        go.SetActive(true);
+        EnsureHouseCollider(go);
+        foreach (var col in go.GetComponentsInChildren<Collider>()) SetupPathClick(col.gameObject, pathData);
+    }
+
+    // =====================================================================
     // Exclusive-area calculation follows the shared placement rule.
     // =====================================================================
 
     /// <summary>
-    /// Return exclusive areas (building footprints) at selected station-house terminals, at most two in start/end order.
+    /// Return exclusive areas (building footprints) at terminals whose exit is a station building, at most two in start/end order.
     ///
     /// Same algorithm as backend geo_station_house.station_house_end_rects:
     /// solve one-dimensional interval avoidance along s (outward terminal direction),
@@ -403,8 +593,7 @@ public class StationHousePath : IPathMeshGenerator
         for (int endIndex = 0; endIndex < 2; endIndex++)
         {
             bool atEnd = endIndex == 1;
-            string ends = pathData.house_ends ?? "both";
-            if (ends != "both" && ends != (atEnd ? "end" : "start")) continue;
+            if (Exit(pathData, atEnd) != Constants.STATION_EXIT_HOUSE) continue;
             if (!TryGetEndpointOutwardDir(anchors, atEnd, out Vector2 dir)) continue;
             Vector2 tip = atEnd ? anchors[anchors.Count - 1] : anchors[0];
 

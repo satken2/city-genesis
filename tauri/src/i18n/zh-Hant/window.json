@@ -260,7 +260,6 @@
     "alertAgentRoadFar": "距離道路過遠的建築",
     "alertPathConstructionShortage": "因資金不足而停工的道路",
     "alertPathAccident": "發生交通事故的道路",
-    "alertPathNoStationHouse": "未歸屬站房的月台",
     "alertDisplayRuin": "倒塌·燒毀的建築與道路",
     "alertResourceWarning": "即將耗盡或已耗盡的天然資源",
     "alertFacilityWarning": "無法營運的公共設施",

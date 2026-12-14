@@ -103,6 +103,13 @@ public static class RoadPartHeights
     public const float STATION_BRIDGE_BASE_ABOVE_SPLINE = 0.0f;
 
     /// <summary>
+    /// Floor height of station-house passages over the tracks, above their origin (m).
+    /// Model convention: every elevated passage body and the station buildings joining it are authored with the floor here;
+    /// stair exits climb to it.
+    /// </summary>
+    public const float STATION_BRIDGE_FLOOR_ABOVE_SPLINE = 5.5f;
+
+    /// <summary>
     /// Nominal station-platform surface height above spline.
     /// About 1.2m above rail top (track reference + prefab rise about 0.2m).
     /// The dynamically generated horizontal deck sits PLATFORM_DECK_SINK

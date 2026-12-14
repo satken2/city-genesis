@@ -11,7 +11,7 @@ using GeneratedModels;
 ///   or to the train end if absent, then disappear. Waiting passengers walk to doors and disappear.
 /// - Bus stops: passing pedestrians queue beside the shelter with probability boardings / road pedestrian traffic, then walk to stopped-bus doors and disappear.
 ///   Alighting passengers continue as ordinary pedestrians.
-/// - Station buildings: the entrance is the perpendicular projection from the building end to the nearest pedestrian road, matching core station exits. Passing pedestrians
+/// - Station exits (buildings and stairs): the entrance is the perpendicular projection from the path end to the nearest pedestrian road, matching core station exits. Passing pedestrians
 ///   enter and disappear with probability station boardings / road pedestrian traffic; passengers leave for the sidewalk at the same rate as station boardings.
 /// Do not render underground stops.
 /// </summary>
@@ -160,19 +160,26 @@ public sealed partial class PedestrianManager
             var anchors = StationHousePath.PathAnchorPoints2D(data);
             var footprints = StationHousePath.ComputeEndFootprints(data);
             if (anchors.Count < 2) continue;
-            foreach (var footprint in footprints)
+            int exitCount = 0;
+            for (int end = 0; end < 2; end++) if (StationHousePath.Exit(data, end == 1) != Constants.STATION_EXIT_NONE) exitCount++;
+            for (int end = 0; end < 2; end++)
             {
-                Vector2 tip = footprint.atEnd ? anchors[anchors.Count - 1] : anchors[0];
+                bool atEnd = end == 1;
+                if (StationHousePath.Exit(data, atEnd) == Constants.STATION_EXIT_NONE) continue;
+                Vector2 tip = atEnd ? anchors[anchors.Count - 1] : anchors[0];
                 if (!NearestWalk(new Vector3(tip.x, 0, tip.y), out var walk, out float s)) continue;
-                long key = ((long)data.path_id << 1) | (footprint.atEnd ? 1L : 0L);
+                long key = ((long)data.path_id << 1) | (atEnd ? 1L : 0L);
                 if (!houseGates.TryGetValue(key, out var gate)) houseGates[key] = gate = new Gate();
                 walk.line.Sample(s, true, out var axis, out var tangent);
-                var inside = new Vector3(footprint.center.x, 0, footprint.center.y);
+                // People head into the building, or to the stairs standing at the path end.
+                Vector2 target = tip;
+                foreach (var footprint in footprints) if (footprint.atEnd == atEnd) target = footprint.center;
+                var inside = new Vector3(target.x, 0, target.y);
                 inside.y = Utils.GetGroundHeight(new Vector3(inside.x, 1000f, inside.z));
                 gate.path = walk.data.path_id; gate.s = s; gate.inside = inside;
                 gate.side = Vector3.Dot(inside - axis, Vector3.Cross(Vector3.up, tangent)) < 0 ? -1 : 1;
-                gate.probability = JoinProbability(ridership / footprints.Count, walk.data);
-                gate.rate = ridership / footprints.Count * dailyToRate;
+                gate.probability = JoinProbability(ridership / exitCount, walk.data);
+                gate.rate = ridership / exitCount * dailyToRate;
                 gate.seen = generation;
             }
         }

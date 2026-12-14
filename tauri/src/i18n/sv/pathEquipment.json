@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Gatuutrustning",
+    "platformTitle": "Plattformsutrustning",
     "streetlight_type": "Gatubelysning",
     "fence_type": "Staket",
     "street_tree_type": "Gatuträd",
@@ -9,10 +10,14 @@
     "standard": "Standard",
     "overhead": "Luftledning",
     "underground": "Markförlagd",
+    "simple": "Enkelt",
+    "full": "Fullständigt",
     "apply": "Verkställ",
     "bench_type": "Bänkar",
     "bin_type": "Papperskorgar",
     "planter_type": "Planteringar",
-    "advert_type": "Reklam"
+    "advert_type": "Reklam",
+    "shelter_type": "Plattformstak",
+    "platform_door_type": "Plattformsdörrar"
   }
 }

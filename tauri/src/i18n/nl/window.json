@@ -260,7 +260,6 @@
     "alertAgentRoadFar": "Gebouwen ver van de weg",
     "alertPathConstructionShortage": "Wegen waarvan de aanleg stilligt door geldgebrek",
     "alertPathAccident": "Wegen met een verkeersongeval",
-    "alertPathNoStationHouse": "Perrons zonder stationsgebouw",
     "alertDisplayRuin": "Ingestorte en afgebrande gebouwen en wegen",
     "alertResourceWarning": "Bijna of geheel uitgeputte natuurlijke hulpbronnen",
     "alertFacilityWarning": "Openbare voorzieningen die niet functioneren",

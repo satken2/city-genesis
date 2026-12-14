@@ -22,7 +22,7 @@ Lines follow ordered stops and waypoints. Even out-and-back service is represent
 
 A line's operating sections are distinct from the underlying roads or tracks. Losing infrastructure permits a detour if another route exists; losing connectivity between stops suspends the entire line. Rail also has direction and reversal constraints.
 
-Stations consist of platforms and station buildings, which group platforms and entrances. See [stations](19_stations.md).
+Stations consist of platforms; a station building, where present, groups platforms and exits. See [stations](19_stations.md).
 
 ## 18.3. Vehicles and capacity
 

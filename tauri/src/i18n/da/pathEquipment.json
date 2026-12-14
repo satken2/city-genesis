@@ -1,6 +1,7 @@
 {
   "pathEquipment": {
     "title": "Vejudstyr",
+    "platformTitle": "Perronudstyr",
     "streetlight_type": "Gadelys",
     "fence_type": "Hegn",
     "street_tree_type": "Vejtræer",
@@ -9,10 +10,14 @@
     "standard": "Standard",
     "overhead": "Luftledninger",
     "underground": "Jordkabler",
+    "simple": "Enkelt",
+    "full": "Fuldt udbygget",
     "apply": "Anvend",
     "bench_type": "Bænke",
     "bin_type": "Skraldespande",
     "planter_type": "Plantekasser",
-    "advert_type": "Reklamer"
+    "advert_type": "Reklamer",
+    "shelter_type": "Perrontag",
+    "platform_door_type": "Perrondøre"
   }
 }

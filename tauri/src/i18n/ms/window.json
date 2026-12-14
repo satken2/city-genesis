@@ -260,7 +260,6 @@
     "alertAgentRoadFar": "Bangunan yang jauh dari jalan",
     "alertPathConstructionShortage": "Jalan yang pembinaannya tergendala kerana kekurangan dana",
     "alertPathAccident": "Jalan yang berlaku kemalangan",
-    "alertPathNoStationHouse": "Platform yang tidak dimiliki oleh bangunan stesen",
     "alertDisplayRuin": "Bangunan dan jalan yang runtuh atau terbakar",
     "alertResourceWarning": "Sumber asli yang hampir habis atau telah habis",
     "alertFacilityWarning": "Kemudahan awam yang tidak dapat beroperasi",
