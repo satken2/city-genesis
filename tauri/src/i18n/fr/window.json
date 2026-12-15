@@ -91,7 +91,10 @@
       "transitAll": "Toutes",
       "heatmap": "Carte thermique",
       "infra": "Infrastructures",
-      "resources": "Ressources du sous-sol"
+      "resources": "Ressources du sous-sol",
+      "industry": "Industries",
+      "floors": "Étages",
+      "landPrice": "Prix du terrain"
     },
     "resources": {
       "noData": "Cette ville ne possède aucune ressource du sous-sol"
@@ -128,6 +131,19 @@
       "photo": "Photo aérienne",
       "map": "Carte",
       "unavailable": "Aucune photo aérienne n'a encore été créée. Vous pouvez la créer depuis le Bureau du maire."
+    },
+    "industry": {
+      "industryLabel": "Secteur",
+      "variantLabel": "Activité",
+      "allIndustries": "Tous les secteurs",
+      "allVariants": "Toutes les activités",
+      "noData": "Aucune industrie active",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "Aucune parcelle à afficher",
+      "floorValue": "{{count}} ét.",
+      "landPricePerSqm": "Prix du terrain (/m²)"
     }
   },
   "aerialPhoto": {

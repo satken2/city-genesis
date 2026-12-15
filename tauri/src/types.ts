@@ -504,6 +504,8 @@ export type AgentMasterEntry = {
   // Building construction panel categories (BD_CATEGORY_* in constants.ts), present only on building variants.
   // Uncategorized buildings appear under Other (BD_CATEGORY_OTHER). Separate from building regulation bd_type.
   bd_category?: number;
+  /** Economic activity classification (INDUSTRY_* in constants.ts), matching GDP industry breakdown. */
+  industry?: number;
   building_shape?: number;
   cost_ratio?: number;
   min_space?: number;

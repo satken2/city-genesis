@@ -91,7 +91,10 @@
       "transitAll": "Tümü",
       "heatmap": "Isı haritası",
       "infra": "Altyapı",
-      "resources": "Yeraltı kaynakları"
+      "resources": "Yeraltı kaynakları",
+      "industry": "Sektörler",
+      "floors": "Kat sayısı",
+      "landPrice": "Arsa fiyatı"
     },
     "resources": {
       "noData": "Bu şehirde yeraltı kaynağı yok"
@@ -128,6 +131,19 @@
       "photo": "Hava fotoğrafı",
       "map": "Harita",
       "unavailable": "Henüz hava fotoğrafı oluşturulmadı. Belediye Başkanı Makamı'ndan oluşturabilirsiniz."
+    },
+    "industry": {
+      "industryLabel": "Sektör",
+      "variantLabel": "İşletme türü",
+      "allIndustries": "Tüm sektörler",
+      "allVariants": "Tüm türler",
+      "noData": "Aktif işletme yok",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "Gösterilecek parsel yok",
+      "floorValue": "{{count}} kat",
+      "landPricePerSqm": "Arsa fiyatı (/m²)"
     }
   },
   "aerialPhoto": {

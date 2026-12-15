@@ -91,7 +91,10 @@
       "transitAll": "ทั้งหมด",
       "heatmap": "ฮีตแมป",
       "infra": "สาธารณูปโภค",
-      "resources": "ทรัพยากรใต้ดิน"
+      "resources": "ทรัพยากรใต้ดิน",
+      "industry": "อุตสาหกรรม",
+      "floors": "จำนวนชั้น",
+      "landPrice": "ราคาที่ดิน"
     },
     "resources": {
       "noData": "เมืองนี้ไม่มีทรัพยากรใต้ดิน"
@@ -128,6 +131,19 @@
       "photo": "ภาพถ่ายทางอากาศ",
       "map": "แผนที่",
       "unavailable": "ยังไม่ได้สร้างภาพถ่ายทางอากาศ สามารถสร้างได้ที่ห้องนายกเทศมนตรี"
+    },
+    "industry": {
+      "industryLabel": "หมวดอุตสาหกรรม",
+      "variantLabel": "ประเภทกิจการ",
+      "allIndustries": "ทุกอุตสาหกรรม",
+      "allVariants": "ทุกประเภท",
+      "noData": "ไม่มีอุตสาหกรรมที่ดำเนินการ",
+      "locationCount": "{{count}} แห่ง"
+    },
+    "parcelMetric": {
+      "noData": "ไม่มีแปลงที่ดินให้แสดง",
+      "floorValue": "{{count}} ชั้น",
+      "landPricePerSqm": "ราคาที่ดิน (/ตร.ม.)"
     }
   },
   "aerialPhoto": {

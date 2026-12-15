@@ -79,6 +79,13 @@
  *   retains the actual value range, since only it has the actual values also shown in the legend.
  *   Value fills are mutually exclusive with heatmaps; do not pass both simultaneously.
  *
+ * Parcel metrics (parcelMetric selects "floors" or "land_price"):
+ *   Fetch citywide parcel polygons and values from GET /api/v1/city/parcel-metrics/{kind} and draw quantized white-to-red
+ *   fills beneath roads and outlines. While active, omit 2D building fills (keeping outlines) so parcel colors remain clear.
+ *
+ * Industry agglomeration (industryLocations supplies filtered locations):
+ *   Cluster and draw map-symbol SVG markers in screen space above labels so dense hubs scale with counts and expand on zoom.
+ *
  * Data fetching:
  *   - Fetch paths, parcels, and buildings with a bbox covering the viewport plus padding.
  *     Debounce refetching when the viewport leaves the fetched area.
@@ -138,6 +145,18 @@ import {
 } from "./mapHeatmap";
 export { getHeatmapRampStops } from "./mapHeatmap";
 export type { CityMapHeatmapKind, CityMapHeatmapActiveKind, CityMapHeatmapMode } from "./mapHeatmap";
+import {
+  buildParcelMetricRender,
+  PARCEL_METRIC_OUTLINE,
+  type ParcelMetricKind,
+  type ParcelMetricRender,
+  type ParcelMetricResponse,
+  type ParcelMetricStats,
+} from "./parcelMetricOverlay";
+export { getParcelMetricRampStops } from "./parcelMetricOverlay";
+export type { ParcelMetricKind, ParcelMetricActiveKind, ParcelMetricStats } from "./parcelMetricOverlay";
+import { drawIndustryOverlay, type IndustryLocation } from "./industryOverlay";
+export type { IndustryLocation } from "./industryOverlay";
 
 /* Public types */
 
@@ -320,6 +339,12 @@ export type CityMapCanvasProps = {
  * and the coverage good's supply facilities, effect ranges, and building colors. Do not use with a heatmap.
  */
   infraSelection?: InfraSelection | null;
+  /** Parcel-level metric to color citywide ("floors" or "land_price"; defaults to "none"). */
+  parcelMetric?: ParcelMetricKind;
+  /** Notification of the parcel metric's citywide range and count for legends. Receives null when hidden. */
+  onParcelMetricStats?: (stats: ParcelMetricStats | null) => void;
+  /** Filtered industry locations clustered and plotted as SVG map symbols above map labels. */
+  industryLocations?: IndustryLocation[];
   /** 地下資源の範囲。地形の上に重ね、道路や建物はその上に描く。 */
   resourceAreas?: CityMapResourceArea[];
   /** Aerial photo drawn in place of the layers it shows (see "Aerial photo" above). Pass a stable object; null draws the map. */
@@ -1303,6 +1328,9 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
       onVectorsLoaded,
       zoneFill,
       infraSelection = null,
+      parcelMetric = "none",
+      onParcelMetricStats,
+      industryLocations,
       resourceAreas,
       aerialPhoto = null,
       aerialPlaceholder = null,
@@ -1334,8 +1362,11 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
     const pointerCbRef = useRef({ onPointerDown, onPointerMove, onPointerUp, onContextMenu, onMapClick });
     const zoomCbRef = useRef<CityMapCanvasProps["onZoomChange"]>(onZoomChange);
     const heatmapStatsCbRef = useRef<CityMapCanvasProps["onHeatmapStats"]>(onHeatmapStats);
+    const parcelMetricStatsCbRef = useRef<CityMapCanvasProps["onParcelMetricStats"]>(onParcelMetricStats);
     const vectorsCbRef = useRef<CityMapCanvasProps["onVectorsLoaded"]>(onVectorsLoaded);
     const infraSelectionRef = useRef<InfraSelection | null>(infraSelection);
+    const parcelMetricRef = useRef<ParcelMetricKind>(parcelMetric);
+    const industryLocationsRef = useRef<IndustryLocation[]>([]);
     const resourcePathsRef = useRef<{ color: string; path: Path2D }[]>([]);
     const aerialRef = useRef<AerialTiles | null>(null);
     const aerialPlaceholderRef = useRef<string | null>(aerialPlaceholder ?? null);
@@ -1350,6 +1381,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
     pointerCbRef.current = { onPointerDown, onPointerMove, onPointerUp, onContextMenu, onMapClick };
     zoomCbRef.current = onZoomChange;
     heatmapStatsCbRef.current = onHeatmapStats;
+    parcelMetricStatsCbRef.current = onParcelMetricStats;
     vectorsCbRef.current = onVectorsLoaded;
 
     // Rendering engine operations. Constructed in the initialization effect and called from other effects
@@ -1364,6 +1396,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
       ensureVectors: () => void;
       ensureHeatmap: () => void;
       ensureInfra: () => void;
+      ensureParcelMetric: () => void;
       rebuildPathClassification: () => void;
       rebuildZoneFill: () => void;
       rebuildRoadFocus: () => void;
@@ -1425,6 +1458,18 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
       infraSelectionRef.current = { network: infraNetworkId, coverage: infraCoverageId };
       engineRef.current?.ensureInfra();
     }, [infraNetworkId, infraCoverageId]);
+
+    /* ---- Parcel metric changes (floor count / land price): fetch citywide parcel polygons and redraw. ---- */
+    useEffect(() => {
+      parcelMetricRef.current = parcelMetric;
+      engineRef.current?.ensureParcelMetric();
+    }, [parcelMetric]);
+
+    /* ---- Industry agglomeration locations: redraw markers above labels. ---- */
+    useEffect(() => {
+      industryLocationsRef.current = industryLocations ?? [];
+      engineRef.current?.draw();
+    }, [industryLocations]);
 
     /* ---- District value fill changes: load district data, rebuild Path2D, and redraw. ---- */
     useEffect(() => {
@@ -1564,6 +1609,13 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         network: InfraNetworkRender | null;
         coverage: InfraCoverageRender | null;
       } = { requestKey: "", generation: 0, network: null, coverage: null };
+
+      /** Parcel-level choropleth display (floor count / land price). */
+      const parcelMetricState: {
+        requestKey: ParcelMetricKind;
+        generation: number;
+        render: ParcelMetricRender | null;
+      } = { requestKey: "none", generation: 0, render: null };
       const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
       let vectorTimer: number | null = null;
@@ -1836,6 +1888,26 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         // Coverage fills. Draw before roads, buildings, and outlines to keep them visible.
         if (infra.coverage) drawCoverageFill(ctx, infra.coverage);
 
+        // Parcel metric fills (floors / land price). Drawn beneath roads and outlines; while active, 2D building
+        // fills are omitted below so parcel colors stay clearly legible across the entire city.
+        const parcelMetricRender = parcelMetricState.render;
+        const hasParcelMetricFill = parcelMetricRender !== null && parcelMetricRender.bands.length > 0;
+        if (hasParcelMetricFill) {
+          ctx.save();
+          ctx.globalAlpha = isAerialView ? 0.72 : 0.92;
+          for (const band of parcelMetricRender.bands) {
+            ctx.fillStyle = band.color;
+            ctx.fill(band.path);
+          }
+          ctx.restore();
+          if (parcelMetricRender.outlinePath) {
+            ctx.strokeStyle = PARCEL_METRIC_OUTLINE;
+            ctx.lineWidth = px(0.8);
+            ctx.setLineDash([]);
+            ctx.stroke(parcelMetricRender.outlinePath);
+          }
+        }
+
         // Coastline
         if (shown.coastline && coastPath) {
           ctx.strokeStyle = COLOR_COASTLINE;
@@ -1876,10 +1948,13 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         }
 
         // Building footprints (surfaces grouped by fill color, plus thin outlines).
+        // Skip solid 2D fills while a parcel metric overlay is active so parcel colors are not masked.
         if (showBuildingShapes && vec.buildingPath) {
-          for (const band of vec.buildingBands) {
-            ctx.fillStyle = band.color;
-            ctx.fill(band.path);
+          if (!hasParcelMetricFill) {
+            for (const band of vec.buildingBands) {
+              ctx.fillStyle = band.color;
+              ctx.fill(band.path);
+            }
           }
           ctx.strokeStyle = COLOR_BUILDING_BORDER;
           ctx.lineWidth = px(1);
@@ -2003,6 +2078,12 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
             }
           }
           drawMapLabels(ctx, view, canvasW, canvasH, vec.zones, places, roadLabels);
+        }
+
+        // Clustered industry map symbols, drawn above labels and below parent interaction overlays.
+        const indLocations = industryLocationsRef.current;
+        if (indLocations.length > 0) {
+          drawIndustryOverlay(ctx, view, canvasW, canvasH, indLocations);
         }
 
         // Parent component overlays (roads under construction, line maps, etc.).
@@ -2310,6 +2391,30 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
       };
 
       const ensureHeatmap = () => { void loadHeatmap(heatmapRef.current); };
+
+      const loadParcelMetric = async (kind: ParcelMetricKind) => {
+        if (parcelMetricState.requestKey === kind) return;
+        parcelMetricState.requestKey = kind;
+        const generation = ++parcelMetricState.generation;
+        parcelMetricState.render = null;
+        parcelMetricStatsCbRef.current?.(null);
+        draw();
+        if (kind === "none") return;
+        try {
+          const data = await fetchApi<ParcelMetricResponse>(
+            buildApiUrl(apiBaseUrl, `/api/v1/city/parcel-metrics/${kind}`),
+            { signal: abort.signal, cache: "reload" }
+          );
+          if (disposed || generation !== parcelMetricState.generation) return;
+          const render = buildParcelMetricRender(data);
+          parcelMetricState.render = render;
+          parcelMetricStatsCbRef.current?.(render.stats);
+          draw();
+        } catch (err) {
+          if (parcelMetricState.generation === generation) parcelMetricState.requestKey = "none";
+          if (!abort.signal.aborted) console.warn("[CityMapCanvas] failed to load parcel metric:", err);
+        }
+      };
 
       /**
  * Fetch infrastructure display data. Fetch networks and coverage in parallel and discard stale responses
@@ -2931,12 +3036,15 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         heat.generation++;
         infra.requestKey = "";
         infra.generation++;
+        parcelMetricState.requestKey = "none";
+        parcelMetricState.generation++;
         void (async () => {
           await Promise.all([loadTerrain(), loadCoastline(), loadBackgroundLand(), loadReclaimedLands()]);
           if (disposed) return;
           fetchVectorsForViewport();
           void loadHeatmap(heatmapRef.current);
           void loadInfra();
+          void loadParcelMetric(parcelMetricRef.current);
           draw();
         })();
       };
@@ -3016,6 +3124,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         }
         void loadHeatmap(heatmapRef.current);
         void loadInfra();
+        void loadParcelMetric(parcelMetricRef.current);
         draw();
       })();
 
@@ -3035,6 +3144,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         ensureVectors,
         ensureHeatmap,
         ensureInfra: () => { void loadInfra(); },
+        ensureParcelMetric: () => { void loadParcelMetric(parcelMetricRef.current); },
         rebuildPathClassification,
         rebuildZoneFill,
         rebuildRoadFocus,

@@ -91,7 +91,10 @@
       "transitAll": "Усі",
       "heatmap": "Теплова карта",
       "infra": "Інфраструктура",
-      "resources": "Підземні ресурси"
+      "resources": "Підземні ресурси",
+      "industry": "Галузі",
+      "floors": "Поверховість",
+      "landPrice": "Ціна землі"
     },
     "resources": {
       "noData": "У цьому місті немає підземних ресурсів"
@@ -128,6 +131,19 @@
       "photo": "Аерофото",
       "map": "Карта",
       "unavailable": "Аерофото ще не створено. Його можна створити в Кабінеті мера."
+    },
+    "industry": {
+      "industryLabel": "Галузь",
+      "variantLabel": "Тип підприємства",
+      "allIndustries": "Усі галузі",
+      "allVariants": "Усі типи",
+      "noData": "Немає активних підприємств",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "Немає ділянок для відображення",
+      "floorValue": "{{count}} пов.",
+      "landPricePerSqm": "Ціна землі (/м²)"
     }
   },
   "aerialPhoto": {

@@ -91,7 +91,10 @@
       "transitAll": "Alle",
       "heatmap": "Varmekort",
       "infra": "Infrastruktur",
-      "resources": "Undergrundsressourcer"
+      "resources": "Undergrundsressourcer",
+      "industry": "Erhverv",
+      "floors": "Etager",
+      "landPrice": "Grundpris"
     },
     "resources": {
       "noData": "Byen har ingen ressourcer i undergrunden"
@@ -128,6 +131,19 @@
       "photo": "Luftfoto",
       "map": "Kort",
       "unavailable": "Der er endnu ikke oprettet noget luftfoto. Du kan oprette et på Borgmesterens kontor."
+    },
+    "industry": {
+      "industryLabel": "Branche",
+      "variantLabel": "Virksomhedstype",
+      "allIndustries": "Alle brancher",
+      "allVariants": "Alle typer",
+      "noData": "Ingen aktive virksomheder",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "Ingen grunde at vise",
+      "floorValue": "{{count}} et.",
+      "landPricePerSqm": "Grundpris (/m²)"
     }
   },
   "aerialPhoto": {

@@ -91,7 +91,10 @@
       "transitAll": "Semua",
       "heatmap": "Peta haba",
       "infra": "Infrastruktur",
-      "resources": "Sumber bawah tanah"
+      "resources": "Sumber bawah tanah",
+      "industry": "Industri",
+      "floors": "Tingkat",
+      "landPrice": "Harga tanah"
     },
     "resources": {
       "noData": "Bandar ini tiada sumber bawah tanah"
@@ -128,6 +131,19 @@
       "photo": "Foto udara",
       "map": "Peta",
       "unavailable": "Foto udara belum dijana lagi. Anda boleh menjananya di Pejabat Datuk Bandar."
+    },
+    "industry": {
+      "industryLabel": "Kategori industri",
+      "variantLabel": "Jenis perniagaan",
+      "allIndustries": "Semua industri",
+      "allVariants": "Semua jenis",
+      "noData": "Tiada industri aktif",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "Tiada lot untuk dipaparkan",
+      "floorValue": "{{count}} tgkt",
+      "landPricePerSqm": "Harga tanah (/m²)"
     }
   },
   "aerialPhoto": {

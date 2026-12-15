@@ -91,7 +91,10 @@
       "transitAll": "Alla",
       "heatmap": "Värmekarta",
       "infra": "Infrastruktur",
-      "resources": "Underjordiska resurser"
+      "resources": "Underjordiska resurser",
+      "industry": "Branscher",
+      "floors": "Våningar",
+      "landPrice": "Markpris"
     },
     "resources": {
       "noData": "Staden har inga underjordiska resurser"
@@ -128,6 +131,19 @@
       "photo": "Flygfoto",
       "map": "Karta",
       "unavailable": "Inget flygfoto har skapats än. Du kan skapa ett på Borgmästarens kontor."
+    },
+    "industry": {
+      "industryLabel": "Bransch",
+      "variantLabel": "Verksamhetstyp",
+      "allIndustries": "Alla branscher",
+      "allVariants": "Alla typer",
+      "noData": "Inga aktiva verksamheter",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "Inga tomter att visa",
+      "floorValue": "{{count}} vån",
+      "landPricePerSqm": "Markpris (/m²)"
     }
   },
   "aerialPhoto": {

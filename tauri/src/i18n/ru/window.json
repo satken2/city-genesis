@@ -91,7 +91,10 @@
       "transitAll": "Все",
       "heatmap": "Тепловая карта",
       "infra": "Инфраструктура",
-      "resources": "Подземные ресурсы"
+      "resources": "Подземные ресурсы",
+      "industry": "Отрасли",
+      "floors": "Этажность",
+      "landPrice": "Цена земли"
     },
     "resources": {
       "noData": "В этом городе нет подземных ресурсов"
@@ -128,6 +131,19 @@
       "photo": "Аэрофото",
       "map": "Карта",
       "unavailable": "Аэрофото ещё не создано. Его можно создать в Кабинете мэра."
+    },
+    "industry": {
+      "industryLabel": "Отрасль",
+      "variantLabel": "Тип предприятия",
+      "allIndustries": "Все отрасли",
+      "allVariants": "Все типы",
+      "noData": "Нет действующих предприятий",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "Нет участков для отображения",
+      "floorValue": "{{count}} эт.",
+      "landPricePerSqm": "Цена земли (/м²)"
     }
   },
   "aerialPhoto": {

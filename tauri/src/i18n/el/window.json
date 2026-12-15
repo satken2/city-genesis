@@ -91,7 +91,10 @@
       "transitAll": "Όλα",
       "heatmap": "Θερμικός χάρτης",
       "infra": "Υποδομές",
-      "resources": "Υπόγειοι πόροι"
+      "resources": "Υπόγειοι πόροι",
+      "industry": "Κλάδοι",
+      "floors": "Όροφοι",
+      "landPrice": "Τιμή γης"
     },
     "resources": {
       "noData": "Η πόλη δεν διαθέτει υπόγειους πόρους"
@@ -128,6 +131,19 @@
       "photo": "Αεροφωτογραφία",
       "map": "Χάρτης",
       "unavailable": "Δεν έχει δημιουργηθεί ακόμη αεροφωτογραφία. Μπορείτε να τη δημιουργήσετε από το Γραφείο Δημάρχου."
+    },
+    "industry": {
+      "industryLabel": "Κλάδος",
+      "variantLabel": "Είδος επιχείρησης",
+      "allIndustries": "Όλοι οι κλάδοι",
+      "allVariants": "Όλα τα είδη",
+      "noData": "Δεν υπάρχουν ενεργές επιχειρήσεις",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "Δεν υπάρχουν οικόπεδα για εμφάνιση",
+      "floorValue": "{{count}} όρ.",
+      "landPricePerSqm": "Τιμή γης (/m²)"
     }
   },
   "aerialPhoto": {

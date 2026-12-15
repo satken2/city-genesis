@@ -93,6 +93,9 @@ export function DebugMap({ apiBaseUrl }: { apiBaseUrl: string }) {
         layers={controls.layers}
         heatmap={controls.heatmap}
         heatmapMode={controls.heatmapMode}
+        parcelMetric={controls.parcelMetric}
+        onParcelMetricStats={controls.onParcelMetricStats}
+        industryLocations={controls.industryLocations}
         transitVariant={controls.transitVariant}
         infraSelection={controls.infraSelection}
         resourceAreas={controls.resourceAreas}

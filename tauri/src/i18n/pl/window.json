@@ -91,7 +91,10 @@
       "transitAll": "Wszystkie",
       "heatmap": "Mapa cieplna",
       "infra": "Infrastruktura",
-      "resources": "Zasoby podziemne"
+      "resources": "Zasoby podziemne",
+      "industry": "Branże",
+      "floors": "Piętra",
+      "landPrice": "Cena gruntu"
     },
     "resources": {
       "noData": "W tym mieście nie ma zasobów podziemnych"
@@ -128,6 +131,19 @@
       "photo": "Zdjęcie lotnicze",
       "map": "Mapa",
       "unavailable": "Nie utworzono jeszcze zdjęcia lotniczego. Możesz je utworzyć w Gabinecie burmistrza."
+    },
+    "industry": {
+      "industryLabel": "Sektor",
+      "variantLabel": "Typ działalności",
+      "allIndustries": "Wszystkie sektory",
+      "allVariants": "Wszystkie typy",
+      "noData": "Brak aktywnych firm",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "Brak działek do wyświetlenia",
+      "floorValue": "{{count}} p.",
+      "landPricePerSqm": "Cena gruntu (/m²)"
     }
   },
   "aerialPhoto": {

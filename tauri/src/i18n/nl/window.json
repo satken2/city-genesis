@@ -91,7 +91,10 @@
       "transitAll": "Alle",
       "heatmap": "Hittekaart",
       "infra": "Infrastructuur",
-      "resources": "Ondergrondse hulpbronnen"
+      "resources": "Ondergrondse hulpbronnen",
+      "industry": "Sectoren",
+      "floors": "Verdiepingen",
+      "landPrice": "Grondprijs"
     },
     "resources": {
       "noData": "Deze stad heeft geen ondergrondse hulpbronnen"
@@ -128,6 +131,19 @@
       "photo": "Luchtfoto",
       "map": "Kaart",
       "unavailable": "Er is nog geen luchtfoto gemaakt. Je kunt er een maken in het Kantoor van de burgemeester."
+    },
+    "industry": {
+      "industryLabel": "Sector",
+      "variantLabel": "Bedrijfstype",
+      "allIndustries": "Alle sectoren",
+      "allVariants": "Alle typen",
+      "noData": "Geen actieve bedrijven",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "Geen kavels om weer te geven",
+      "floorValue": "{{count}} verd.",
+      "landPricePerSqm": "Grondprijs (/m²)"
     }
   },
   "aerialPhoto": {

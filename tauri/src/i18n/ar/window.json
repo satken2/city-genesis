@@ -91,7 +91,10 @@
       "transitAll": "الكل",
       "heatmap": "خريطة حرارية",
       "infra": "البنية التحتية",
-      "resources": "الموارد الجوفية"
+      "resources": "الموارد الجوفية",
+      "industry": "الصناعات",
+      "floors": "الطوابق",
+      "landPrice": "سعر الأرض"
     },
     "resources": {
       "noData": "لا توجد موارد جوفية في هذه المدينة"
@@ -128,6 +131,19 @@
       "photo": "صورة جوية",
       "map": "خريطة",
       "unavailable": "لم يتم إنشاء صورة جوية بعد. يمكنك إنشاؤها من مكتب العمدة."
+    },
+    "industry": {
+      "industryLabel": "القطاع",
+      "variantLabel": "نوع النشاط",
+      "allIndustries": "جميع القطاعات",
+      "allVariants": "جميع الأنواع",
+      "noData": "لا توجد صناعات نشطة",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "لا توجد قطع أرض للعرض",
+      "floorValue": "{{count}} ط",
+      "landPricePerSqm": "سعر الأرض (/م²)"
     }
   },
   "aerialPhoto": {

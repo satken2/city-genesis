@@ -91,7 +91,10 @@
       "transitAll": "全部",
       "heatmap": "熱力圖",
       "infra": "基礎設施",
-      "resources": "地下資源"
+      "resources": "地下資源",
+      "industry": "產業集聚",
+      "floors": "樓層數",
+      "landPrice": "地價"
     },
     "resources": {
       "noData": "這座城市沒有地下資源"
@@ -128,6 +131,19 @@
       "photo": "空拍圖",
       "map": "地圖",
       "unavailable": "尚未產生空拍圖。可在市長辦公室中產生。"
+    },
+    "industry": {
+      "industryLabel": "產業分類",
+      "variantLabel": "行業類型",
+      "allIndustries": "所有產業",
+      "allVariants": "所有類型",
+      "noData": "目前沒有營運中的產業",
+      "locationCount": "{{count}}處"
+    },
+    "parcelMetric": {
+      "noData": "沒有可顯示的土地區塊",
+      "floorValue": "{{count}}樓",
+      "landPricePerSqm": "地價（每m²）"
     }
   },
   "aerialPhoto": {

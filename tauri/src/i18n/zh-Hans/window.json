@@ -91,7 +91,10 @@
       "transitAll": "全部",
       "heatmap": "热力图",
       "infra": "基础设施",
-      "resources": "地下资源"
+      "resources": "地下资源",
+      "industry": "产业集聚",
+      "floors": "楼层数",
+      "landPrice": "地价"
     },
     "resources": {
       "noData": "这座城市没有地下资源"
@@ -128,6 +131,19 @@
       "photo": "航拍图",
       "map": "地图",
       "unavailable": "尚未生成航拍图。可在市长办公室中生成。"
+    },
+    "industry": {
+      "industryLabel": "产业分类",
+      "variantLabel": "行业类型",
+      "allIndustries": "所有产业",
+      "allVariants": "所有类型",
+      "noData": "暂无运营中的产业",
+      "locationCount": "{{count}}处"
+    },
+    "parcelMetric": {
+      "noData": "没有可显示的地块",
+      "floorValue": "{{count}}层",
+      "landPricePerSqm": "地价（每m²）"
     }
   },
   "aerialPhoto": {

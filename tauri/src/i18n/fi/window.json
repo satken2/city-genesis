@@ -91,7 +91,10 @@
       "transitAll": "Kaikki",
       "heatmap": "Lämpökartta",
       "infra": "Infra",
-      "resources": "Maanalaiset luonnonvarat"
+      "resources": "Maanalaiset luonnonvarat",
+      "industry": "Toimialat",
+      "floors": "Kerrokset",
+      "landPrice": "Maan hinta"
     },
     "resources": {
       "noData": "Kaupungissa ei ole maanalaisia luonnonvaroja"
@@ -128,6 +131,19 @@
       "photo": "Ilmakuva",
       "map": "Kartta",
       "unavailable": "Ilmakuvaa ei ole vielä luotu. Voit luoda sen Pormestarin toimistossa."
+    },
+    "industry": {
+      "industryLabel": "Toimiala",
+      "variantLabel": "Yritystyyppi",
+      "allIndustries": "Kaikki toimialat",
+      "allVariants": "Kaikki tyypit",
+      "noData": "Ei aktiivisia toimialoja",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "Ei näytettäviä tontteja",
+      "floorValue": "{{count}} krs",
+      "landPricePerSqm": "Maan hinta (/m²)"
     }
   },
   "aerialPhoto": {

@@ -91,7 +91,10 @@
       "transitAll": "Vše",
       "heatmap": "Teplotní mapa",
       "infra": "Infrastruktura",
-      "resources": "Podzemní zdroje"
+      "resources": "Podzemní zdroje",
+      "industry": "Odvětví",
+      "floors": "Podlaží",
+      "landPrice": "Cena pozemku"
     },
     "resources": {
       "noData": "Toto město nemá žádné podzemní zdroje"
@@ -128,6 +131,19 @@
       "photo": "Letecký snímek",
       "map": "Mapa",
       "unavailable": "Letecký snímek zatím nebyl vytvořen. Můžete jej vytvořit v Kanceláři starosty."
+    },
+    "industry": {
+      "industryLabel": "Odvětví",
+      "variantLabel": "Typ podniku",
+      "allIndustries": "Všechna odvětví",
+      "allVariants": "Všechny typy",
+      "noData": "Žádné aktivní podniky",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "Žádné parcely k zobrazení",
+      "floorValue": "{{count}} p.",
+      "landPricePerSqm": "Cena pozemku (/m²)"
     }
   },
   "aerialPhoto": {

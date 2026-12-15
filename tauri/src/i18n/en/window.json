@@ -91,7 +91,10 @@
       "transitAll": "All",
       "heatmap": "Heatmap",
       "infra": "Infrastructure",
-      "resources": "Underground resources"
+      "resources": "Underground resources",
+      "industry": "Industry",
+      "floors": "Floors",
+      "landPrice": "Land price"
     },
     "resources": {
       "noData": "This city has no underground resources"
@@ -128,6 +131,19 @@
       "photo": "Aerial Photo",
       "map": "Map",
       "unavailable": "No aerial photo has been created yet. You can create one in the Mayor's Office."
+    },
+    "industry": {
+      "industryLabel": "Industry category",
+      "variantLabel": "Business type",
+      "allIndustries": "All industries",
+      "allVariants": "All types",
+      "noData": "No active industries",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "No parcels to display",
+      "floorValue": "{{count}}F",
+      "landPricePerSqm": "Land price (/m²)"
     }
   },
   "aerialPhoto": {

@@ -91,7 +91,10 @@
       "transitAll": "Todas",
       "heatmap": "Mapa de calor",
       "infra": "Infraestrutura",
-      "resources": "Recursos do subsolo"
+      "resources": "Recursos do subsolo",
+      "industry": "Indústrias",
+      "floors": "Andares",
+      "landPrice": "Preço da terra"
     },
     "resources": {
       "noData": "Esta cidade não tem recursos no subsolo"
@@ -128,6 +131,19 @@
       "photo": "Foto aérea",
       "map": "Mapa",
       "unavailable": "Nenhuma foto aérea foi criada ainda. Você pode criá-la no Gabinete do Prefeito."
+    },
+    "industry": {
+      "industryLabel": "Setor",
+      "variantLabel": "Tipo de negócio",
+      "allIndustries": "Todos os setores",
+      "allVariants": "Todos os tipos",
+      "noData": "Nenhuma indústria ativa",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "Nenhum lote para exibir",
+      "floorValue": "{{count}}º",
+      "landPricePerSqm": "Preço da terra (/m²)"
     }
   },
   "aerialPhoto": {

@@ -91,7 +91,10 @@
       "transitAll": "Alle",
       "heatmap": "Varmekart",
       "infra": "Infrastruktur",
-      "resources": "Underjordiske ressurser"
+      "resources": "Underjordiske ressurser",
+      "industry": "Næringer",
+      "floors": "Etasjer",
+      "landPrice": "Tomtepris"
     },
     "resources": {
       "noData": "Denne byen har ingen underjordiske ressurser"
@@ -128,6 +131,19 @@
       "photo": "Flyfoto",
       "map": "Kart",
       "unavailable": "Det er ikke laget noe flyfoto ennå. Du kan lage et på Ordførerens kontor."
+    },
+    "industry": {
+      "industryLabel": "Næring",
+      "variantLabel": "Virksomhetstype",
+      "allIndustries": "Alle næringer",
+      "allVariants": "Alle typer",
+      "noData": "Ingen aktive virksomheter",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "Ingen tomter å vise",
+      "floorValue": "{{count}} etg.",
+      "landPricePerSqm": "Tomtepris (/m²)"
     }
   },
   "aerialPhoto": {

@@ -91,7 +91,10 @@
       "transitAll": "Всички",
       "heatmap": "Топлинна карта",
       "infra": "Инфраструктура",
-      "resources": "Подземни ресурси"
+      "resources": "Подземни ресурси",
+      "industry": "Отрасли",
+      "floors": "Етажи",
+      "landPrice": "Цена на земята"
     },
     "resources": {
       "noData": "В този град няма подземни ресурси"
@@ -128,6 +131,19 @@
       "photo": "Аерофотография",
       "map": "Карта",
       "unavailable": "Все още няма създадена аерофотография. Можете да я създадете в Кабинет на кмета."
+    },
+    "industry": {
+      "industryLabel": "Отрасъл",
+      "variantLabel": "Вид дейност",
+      "allIndustries": "Всички отрасли",
+      "allVariants": "Всички видове",
+      "noData": "Няма активни предприятия",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "Няма парцели за показване",
+      "floorValue": "{{count}} ет.",
+      "landPricePerSqm": "Цена на земята (/m²)"
     }
   },
   "aerialPhoto": {

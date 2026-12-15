@@ -91,7 +91,10 @@
       "transitAll": "Tất cả",
       "heatmap": "Bản đồ nhiệt",
       "infra": "Hạ tầng",
-      "resources": "Tài nguyên ngầm"
+      "resources": "Tài nguyên ngầm",
+      "industry": "Ngành nghề",
+      "floors": "Số tầng",
+      "landPrice": "Giá đất"
     },
     "resources": {
       "noData": "Thành phố này không có tài nguyên ngầm"
@@ -128,6 +131,19 @@
       "photo": "Ảnh hàng không",
       "map": "Bản đồ",
       "unavailable": "Chưa có ảnh hàng không nào được tạo. Bạn có thể tạo tại Văn phòng Thị trưởng."
+    },
+    "industry": {
+      "industryLabel": "Nhóm ngành",
+      "variantLabel": "Loại hình",
+      "allIndustries": "Tất cả ngành nghề",
+      "allVariants": "Tất cả loại hình",
+      "noData": "Không có cơ sở đang hoạt động",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "Không có lô đất để hiển thị",
+      "floorValue": "{{count}} tầng",
+      "landPricePerSqm": "Giá đất (/m²)"
     }
   },
   "aerialPhoto": {

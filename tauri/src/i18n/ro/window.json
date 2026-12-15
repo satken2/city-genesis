@@ -91,7 +91,10 @@
       "transitAll": "Toate",
       "heatmap": "Hartă termică",
       "infra": "Infrastructură",
-      "resources": "Resurse subterane"
+      "resources": "Resurse subterane",
+      "industry": "Industrii",
+      "floors": "Etaje",
+      "landPrice": "Prețul terenului"
     },
     "resources": {
       "noData": "Orașul nu are resurse subterane"
@@ -128,6 +131,19 @@
       "photo": "Fotografie aeriană",
       "map": "Hartă",
       "unavailable": "Nu a fost creată încă nicio fotografie aeriană. O poți crea în Biroul primarului."
+    },
+    "industry": {
+      "industryLabel": "Sector",
+      "variantLabel": "Tip de activitate",
+      "allIndustries": "Toate sectoarele",
+      "allVariants": "Toate tipurile",
+      "noData": "Nu există industrii active",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "Nu există parcele de afișat",
+      "floorValue": "{{count}} et.",
+      "landPricePerSqm": "Prețul terenului (/m²)"
     }
   },
   "aerialPhoto": {

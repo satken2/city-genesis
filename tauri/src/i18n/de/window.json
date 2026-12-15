@@ -91,7 +91,10 @@
       "transitAll": "Alle",
       "heatmap": "Heatmap",
       "infra": "Infrastruktur",
-      "resources": "Bodenschätze"
+      "resources": "Bodenschätze",
+      "industry": "Branchen",
+      "floors": "Stockwerke",
+      "landPrice": "Bodenpreis"
     },
     "resources": {
       "noData": "In dieser Stadt gibt es keine Bodenschätze"
@@ -128,6 +131,19 @@
       "photo": "Luftbild",
       "map": "Karte",
       "unavailable": "Es wurde noch kein Luftbild erstellt. Du kannst es im Büro des Bürgermeisters erstellen."
+    },
+    "industry": {
+      "industryLabel": "Branche",
+      "variantLabel": "Betriebsart",
+      "allIndustries": "Alle Branchen",
+      "allVariants": "Alle Arten",
+      "noData": "Keine aktiven Betriebe",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "Keine Grundstücke anzuzeigen",
+      "floorValue": "{{count}} OG",
+      "landPricePerSqm": "Bodenpreis (/m²)"
     }
   },
   "aerialPhoto": {

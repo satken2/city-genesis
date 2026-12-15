@@ -91,7 +91,10 @@
       "transitAll": "Semua",
       "heatmap": "Peta panas",
       "infra": "Infrastruktur",
-      "resources": "Sumber daya bawah tanah"
+      "resources": "Sumber daya bawah tanah",
+      "industry": "Industri",
+      "floors": "Lantai",
+      "landPrice": "Harga tanah"
     },
     "resources": {
       "noData": "Kota ini tidak memiliki sumber daya bawah tanah"
@@ -128,6 +131,19 @@
       "photo": "Foto udara",
       "map": "Peta",
       "unavailable": "Foto udara belum dibuat. Anda dapat membuatnya di Ruang Wali Kota."
+    },
+    "industry": {
+      "industryLabel": "Sektor industri",
+      "variantLabel": "Jenis usaha",
+      "allIndustries": "Semua industri",
+      "allVariants": "Semua jenis",
+      "noData": "Tidak ada industri aktif",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "Tidak ada lahan untuk ditampilkan",
+      "floorValue": "{{count}} lt",
+      "landPricePerSqm": "Harga tanah (/m²)"
     }
   },
   "aerialPhoto": {

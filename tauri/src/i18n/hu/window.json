@@ -91,7 +91,10 @@
       "transitAll": "Összes",
       "heatmap": "Hőtérkép",
       "infra": "Infrastruktúra",
-      "resources": "Föld alatti erőforrások"
+      "resources": "Föld alatti erőforrások",
+      "industry": "Iparágak",
+      "floors": "Emeletek",
+      "landPrice": "Telekár"
     },
     "resources": {
       "noData": "Ebben a városban nincsenek föld alatti erőforrások"
@@ -128,6 +131,19 @@
       "photo": "Légifotó",
       "map": "Térkép",
       "unavailable": "Még nem készült légifotó. A Polgármesteri irodában készítheted el."
+    },
+    "industry": {
+      "industryLabel": "Iparág",
+      "variantLabel": "Tevékenységtípus",
+      "allIndustries": "Összes iparág",
+      "allVariants": "Összes típus",
+      "noData": "Nincs aktív vállalkozás",
+      "locationCount": "{{count}}"
+    },
+    "parcelMetric": {
+      "noData": "Nincs megjeleníthető telek",
+      "floorValue": "{{count}} em.",
+      "landPricePerSqm": "Telekár (/m²)"
     }
   },
   "aerialPhoto": {

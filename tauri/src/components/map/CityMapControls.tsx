@@ -18,6 +18,7 @@ import { useTranslation } from "react-i18next";
 import {
   DEFAULT_CITY_MAP_LAYERS,
   getHeatmapRampStops,
+  getParcelMetricRampStops,
   type CityMapCanvasHandle,
   type CityMapHeatmapActiveKind,
   type CityMapHeatmapKind,
@@ -25,6 +26,9 @@ import {
   type CityMapHeatmapStats,
   type CityMapLayerVisibility,
   type CityMapResourceArea,
+  type IndustryLocation,
+  type ParcelMetricKind,
+  type ParcelMetricStats,
 } from "./CityMapCanvas";
 import "./CityMapWindow.css";
 import { MAP_SYMBOLS, type MapSymbol } from "./mapSymbols";
@@ -32,10 +36,18 @@ import { BaseMapPreview, type BaseMapMode } from "./BaseMapPreview";
 import type { AerialPhoto } from "./aerialPhoto";
 import { useInfraSelection, type InfraSelection } from "./infraOverlay";
 import { InfraMapLegend } from "./InfraMapLegend";
+import {
+  filterIndustryLocations,
+  industryStyle,
+  summarizeIndustryOptions,
+} from "./industryOverlay";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { RESOURCE_WATER } from "../../constants";
 import type { MasterData } from "../../types";
 import { buildApiUrl, describeError, fetchApi } from "../../utils/api";
+import { useCurrencyUnit } from "../../hooks/useCurrencyUnit";
+import { resolveIntlLocale } from "../../utils/locale";
+import { formatCompactAmount } from "../../utils/money";
 
 export function MapIcon({ name, size = 20, className }: { name: MapSymbol; size?: number; className?: string }) {
   return (
@@ -75,8 +87,8 @@ const LAYER_BUTTONS: { symbol: MapSymbol; layers: (keyof CityMapLayerVisibility)
   { symbol: "labels", layers: ["labels"] },
 ];
 
-type CityMapOverlay = "none" | "transit" | "heatmap" | "infra" | "resources";
-const OVERLAYS: CityMapOverlay[] = ["none", "transit", "heatmap", "infra", "resources"];
+type CityMapOverlay = "none" | "transit" | "heatmap" | "infra" | "resources" | "industry" | "floors" | "landPrice";
+const OVERLAYS: CityMapOverlay[] = ["none", "transit", "heatmap", "infra", "resources", "industry", "floors", "landPrice"];
 
 type ApiResourceArea = {
   resource_type: number;
@@ -113,6 +125,12 @@ export type CityMapControls = {
   layers: CityMapLayerVisibility;
   heatmap: CityMapHeatmapKind;
   heatmapMode: CityMapHeatmapMode;
+  /** Pass to CityMapCanvas's parcelMetric. */
+  parcelMetric: ParcelMetricKind;
+  /** Pass to CityMapCanvas's onParcelMetricStats. */
+  onParcelMetricStats: (stats: ParcelMetricStats | null) => void;
+  /** Pass to CityMapCanvas's industryLocations. */
+  industryLocations: IndustryLocation[] | undefined;
   /** Pass to CityMapCanvas's transitVariant. */
   transitVariant: number | null;
   /** Pass to CityMapCanvas's infraSelection. */
@@ -141,20 +159,27 @@ export function useCityMapControls(
   initialInfraProductId?: number,
   aerial?: AerialPhoto | null,
 ): CityMapControls {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  useCurrencyUnit();
+  const locale = resolveIntlLocale(i18n.language);
   const masterData = useMasterData();
   const infra = useInfraSelection(apiBaseUrl, initialInfraProductId);
   const [layers, setLayers] = useState<CityMapLayerVisibility>({ ...DEFAULT_CITY_MAP_LAYERS });
   const [baseMap, setBaseMap] = useState<BaseMapMode>("flat");
   const [overlay, setOverlay] = useState<CityMapOverlay>(initialInfraProductId == null ? "none" : "infra");
-  // Retain public transport type, heatmap type, and infrastructure goods separately to restore previous choices when switching overlays back.
+  // Retain per-overlay selections separately to restore previous choices when switching overlays back.
   const [transitVariant, setTransitVariant] = useState<number | null>(null);
   const [heatmapKind, setHeatmapKind] = useState<CityMapHeatmapActiveKind>(HEATMAP_KINDS[0]);
   const [heatmapMode, setHeatmapMode] = useState<CityMapHeatmapMode>("overlay");
   const [heatmapStats, setHeatmapStats] = useState<CityMapHeatmapStats | null>(null);
+  const [parcelMetricStats, setParcelMetricStats] = useState<ParcelMetricStats | null>(null);
+  const [selectedIndustry, setSelectedIndustry] = useState<number | null>(null);
+  const [selectedVariant, setSelectedVariant] = useState<number | null>(null);
+  const [industryResult, setIndustryResult] = useState<{ locations: IndustryLocation[] } | { error: unknown } | null>(null);
   const [resourceResult, setResourceResult] = useState<{ resources: ApiResourceArea[] } | { error: unknown } | null>(null);
-  const [resourceReloadVersion, setResourceReloadVersion] = useState(0);
+  const [overlayReloadVersion, setOverlayReloadVersion] = useState(0);
   const showResources = overlay === "resources";
+  const showIndustry = overlay === "industry";
 
   useEffect(() => {
     setResourceResult(null);
@@ -172,11 +197,30 @@ export function useCityMapControls(
         if (!controller.signal.aborted) setResourceResult({ error });
       });
     return () => controller.abort();
-  }, [apiBaseUrl, showResources, resourceReloadVersion]);
+  }, [apiBaseUrl, showResources, overlayReloadVersion]);
+
+  useEffect(() => {
+    setIndustryResult(null);
+    if (!showIndustry || !apiBaseUrl) return;
+
+    const controller = new AbortController();
+    fetchApi<{ locations: IndustryLocation[] }>(buildApiUrl(apiBaseUrl, "/api/v1/city/industry-locations"), {
+      signal: controller.signal,
+      cache: "reload",
+    })
+      .then(({ locations }) => {
+        if (!controller.signal.aborted) setIndustryResult({ locations: locations ?? [] });
+      })
+      .catch((error: unknown) => {
+        if (!controller.signal.aborted) setIndustryResult({ error });
+      });
+    return () => controller.abort();
+  }, [apiBaseUrl, showIndustry, overlayReloadVersion]);
 
   const reload = useCallback(() => {
     setResourceResult(null);
-    setResourceReloadVersion((version) => version + 1);
+    setIndustryResult(null);
+    setOverlayReloadVersion((version) => version + 1);
     onReload();
   }, [onReload]);
 
@@ -188,6 +232,55 @@ export function useCityMapControls(
   }, []);
 
   const transitTypes = Object.values(masterData?.transit ?? {});
+  const allIndustryLocations = showIndustry && industryResult && "locations" in industryResult
+    ? industryResult.locations
+    : undefined;
+  const industrySummary = useMemo(
+    () => (allIndustryLocations ? summarizeIndustryOptions(allIndustryLocations) : null),
+    [allIndustryLocations]
+  );
+
+  // Fall back to "all" if a reload removed all businesses of the previously selected industry or variant.
+  const effectiveIndustry = selectedIndustry !== null
+    && industrySummary?.industries.some((row) => row.industry === selectedIndustry)
+    ? selectedIndustry
+    : null;
+  const availableVariants = useMemo(() => {
+    if (!industrySummary) return [];
+    return effectiveIndustry === null
+      ? industrySummary.variants
+      : industrySummary.variants.filter((row) => row.industry === effectiveIndustry);
+  }, [industrySummary, effectiveIndustry]);
+  const effectiveVariant = selectedVariant !== null
+    && availableVariants.some((row) => row.variant === selectedVariant)
+    ? selectedVariant
+    : null;
+
+  const industryLocations = useMemo(
+    () => (allIndustryLocations
+      ? filterIndustryLocations(allIndustryLocations, effectiveIndustry, effectiveVariant)
+      : undefined),
+    [allIndustryLocations, effectiveIndustry, effectiveVariant]
+  );
+
+  const industryLabel = useCallback(
+    (industry: number) => t(`financialPolicy.industry.${industry}`),
+    [t]
+  );
+  const variantLabel = useCallback(
+    (variant: number) => masterData?.agents?.[variant]?.display_name ?? String(variant),
+    [masterData]
+  );
+
+  const variantsByIndustry = useMemo(() => {
+    const groups = new Map<number, { variant: number; count: number }[]>();
+    for (const row of availableVariants) {
+      const list = groups.get(row.industry);
+      if (list) list.push({ variant: row.variant, count: row.count });
+      else groups.set(row.industry, [{ variant: row.variant, count: row.count }]);
+    }
+    return [...groups.entries()].sort((a, b) => a[0] - b[0]);
+  }, [availableVariants]);
 
   const overlayContent = overlay === "transit" ? (
     <select
@@ -244,6 +337,54 @@ export function useCityMapControls(
         </option>
       ))}
     </select>
+  ) : overlay === "industry" ? (
+    <div className="city-map-window__industry">
+      <select
+        className="city-map-window__select"
+        aria-label={t("cityMap.industry.industryLabel")}
+        value={effectiveIndustry ?? ""}
+        onChange={(e) => {
+          const next = e.target.value === "" ? null : Number(e.target.value);
+          setSelectedIndustry(next);
+          setSelectedVariant(null);
+        }}
+      >
+        <option value="">
+          {industrySummary
+            ? `${t("cityMap.industry.allIndustries")} (${industrySummary.totalCount.toLocaleString(locale)})`
+            : t("cityMap.industry.allIndustries")}
+        </option>
+        {(industrySummary?.industries ?? []).map((row) => (
+          <option key={row.industry} value={row.industry}>
+            {`${industryLabel(row.industry)} (${row.count.toLocaleString(locale)})`}
+          </option>
+        ))}
+      </select>
+      <select
+        className="city-map-window__select"
+        aria-label={t("cityMap.industry.variantLabel")}
+        value={effectiveVariant ?? ""}
+        disabled={!industrySummary || availableVariants.length === 0}
+        onChange={(e) => setSelectedVariant(e.target.value === "" ? null : Number(e.target.value))}
+      >
+        <option value="">{t("cityMap.industry.allVariants")}</option>
+        {effectiveIndustry !== null
+          ? availableVariants.map((row) => (
+              <option key={row.variant} value={row.variant}>
+                {`${variantLabel(row.variant)} (${row.count.toLocaleString(locale)})`}
+              </option>
+            ))
+          : variantsByIndustry.map(([industryId, items]) => (
+              <optgroup key={industryId} label={industryLabel(industryId)}>
+                {items.map((item) => (
+                  <option key={item.variant} value={item.variant}>
+                    {`${variantLabel(item.variant)} (${item.count.toLocaleString(locale)})`}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+      </select>
+    </div>
   ) : null;
 
   const toolbar = (
@@ -343,7 +484,17 @@ export function useCityMapControls(
   const resourceKeys = [...new Map(resourceAreas?.map((area) => [area.resourceType, area])).values()]
     .sort((a, b) => a.resourceType - b.resourceType);
 
-  // Heatmap legend values use citywide intensity ranges for sources and fixed adverse-impact scores for grid display.
+  const parcelMetric: ParcelMetricKind = overlay === "floors" ? "floors" : overlay === "landPrice" ? "land_price" : "none";
+  const parcelMetricGradient = useMemo(() => `linear-gradient(to right, ${getParcelMetricRampStops().join(", ")})`, []);
+  const selectedIndustryCount = useMemo(
+    () => (industryLocations ?? []).reduce((sum, loc) => sum + loc.count, 0),
+    [industryLocations]
+  );
+  const selectedVariantIndustry = effectiveVariant !== null
+    ? availableVariants.find((row) => row.variant === effectiveVariant)?.industry ?? effectiveIndustry
+    : effectiveIndustry;
+
+  // Heatmap and parcel-metric legends show citywide ranges alongside the color gradient.
   const legend = infraSelection ? (
     <div className="city-map-window__legend city-map-window__legend--infra">
       <InfraMapLegend selection={infraSelection} />
@@ -358,6 +509,70 @@ export function useCityMapControls(
       )) : resourceAreas ? t("cityMap.resources.noData")
         : resourceResult && "error" in resourceResult ? describeError(resourceResult.error, t)
         : t("common.loading")}
+    </div>
+  ) : showIndustry ? (
+    <div className="city-map-window__legend city-map-window__legend--industry">
+      {industrySummary ? (
+        industrySummary.totalCount === 0 ? (
+          <span className="city-map-window__legend-empty">{t("cityMap.industry.noData")}</span>
+        ) : selectedVariantIndustry !== null ? (() => {
+          const style = industryStyle(selectedVariantIndustry);
+          const name = effectiveVariant !== null ? variantLabel(effectiveVariant) : industryLabel(selectedVariantIndustry);
+          return (
+            <span className="city-map-window__industry-key">
+              <span className="city-map-window__industry-badge" style={{ backgroundColor: style.color }}>
+                <MapIcon name={style.symbol} size={13} />
+              </span>
+              <span className="city-map-window__legend-title">{name}</span>
+              <span className="city-map-window__legend-value">
+                {t("cityMap.industry.locationCount", { count: selectedIndustryCount })}
+              </span>
+            </span>
+          );
+        })() : (
+          industrySummary.industries.map(({ industry, count }) => {
+            const style = industryStyle(industry);
+            return (
+              <span key={industry} className="city-map-window__industry-key">
+                <span className="city-map-window__industry-badge" style={{ backgroundColor: style.color }}>
+                  <MapIcon name={style.symbol} size={13} />
+                </span>
+                <span>{industryLabel(industry)}</span>
+                <span className="city-map-window__legend-value">{count.toLocaleString(locale)}</span>
+              </span>
+            );
+          })
+        )
+      ) : industryResult && "error" in industryResult ? (
+        describeError(industryResult.error, t)
+      ) : (
+        t("common.loading")
+      )}
+    </div>
+  ) : parcelMetric !== "none" ? (
+    <div className="city-map-window__legend">
+      {!parcelMetricStats || parcelMetricStats.kind !== parcelMetric ? (
+        <span className="city-map-window__legend-empty">{t("common.loading")}</span>
+      ) : parcelMetricStats.count === 0 ? (
+        <span className="city-map-window__legend-empty">{t("cityMap.parcelMetric.noData")}</span>
+      ) : (
+        <>
+          <span className="city-map-window__legend-title">
+            {t(parcelMetric === "floors" ? "cityMap.overlay.floors" : "cityMap.parcelMetric.landPricePerSqm")}
+          </span>
+          <span className="city-map-window__legend-value">
+            {parcelMetric === "floors"
+              ? t("cityMap.parcelMetric.floorValue", { count: Math.round(parcelMetricStats.min) })
+              : formatCompactAmount(parcelMetricStats.min, locale, true)}
+          </span>
+          <span className="city-map-window__legend-bar" style={{ background: parcelMetricGradient }} />
+          <span className="city-map-window__legend-value">
+            {parcelMetric === "floors"
+              ? t("cityMap.parcelMetric.floorValue", { count: Math.round(parcelMetricStats.max) })
+              : formatCompactAmount(parcelMetricStats.max, locale, true)}
+          </span>
+        </>
+      )}
     </div>
   ) : overlay === "heatmap" && heatmapStats && (
     <div className="city-map-window__legend">
@@ -394,6 +609,9 @@ export function useCityMapControls(
     layers: canvasLayers,
     heatmap: overlay === "heatmap" ? heatmapKind : "none",
     heatmapMode,
+    parcelMetric,
+    onParcelMetricStats: setParcelMetricStats,
+    industryLocations,
     transitVariant,
     infraSelection,
     resourceAreas,

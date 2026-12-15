@@ -91,7 +91,10 @@
       "transitAll": "전체",
       "heatmap": "히트맵",
       "infra": "인프라",
-      "resources": "지하자원"
+      "resources": "지하자원",
+      "industry": "산업 분포",
+      "floors": "층수",
+      "landPrice": "지가"
     },
     "resources": {
       "noData": "이 도시에는 지하자원이 없습니다"
@@ -128,6 +131,19 @@
       "photo": "항공 사진",
       "map": "지도",
       "unavailable": "아직 항공 사진이 생성되지 않았습니다. 시장실에서 생성할 수 있습니다."
+    },
+    "industry": {
+      "industryLabel": "산업 분류",
+      "variantLabel": "업종",
+      "allIndustries": "모든 산업",
+      "allVariants": "모든 업종",
+      "noData": "입지한 산업이 없습니다",
+      "locationCount": "{{count}}곳"
+    },
+    "parcelMetric": {
+      "noData": "표시할 구획이 없습니다",
+      "floorValue": "{{count}}층",
+      "landPricePerSqm": "지가 (m²당)"
     }
   },
   "aerialPhoto": {

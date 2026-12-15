@@ -8,7 +8,11 @@ import { mapActions, mapProps } from "./mock-map";
 import { mockState } from "./mock-runtime";
 
 master.data = {
-  agents: {},
+  agents: {
+    1004: { display_name: "食品工場", industry: 3 },
+    1029: { display_name: "自動車工場", industry: 3 },
+    1005: { display_name: "食料品店", industry: 6 },
+  },
   products: {},
   paths: {},
   transit: {},
@@ -63,6 +67,15 @@ globalThis.fetch = (async (input: RequestInfo | URL) => {
   }
   if (url.includes("/api/v1/infrastructure/products")) {
     return Response.json({ products: [] });
+  }
+  if (url.includes("/api/v1/city/industry-locations")) {
+    return Response.json({
+      locations: [
+        { x: 10, z: 20, industry: 3, variant: 1004, count: 2 },
+        { x: 30, z: 40, industry: 3, variant: 1029, count: 1 },
+        { x: 50, z: 60, industry: 6, variant: 1005, count: 4 },
+      ],
+    });
   }
   return Response.json({});
 }) as typeof fetch;
@@ -295,6 +308,50 @@ try {
   assert.equal(aerialCycleBtn.dataset.nextBasemap, "terrain");
   assert.equal(mapProps.layers?.elevation, false);
   assert.equal(mapProps.aerialPhoto, null);
+
+  // 7. New map overlays: industry agglomeration (category + variant dropdowns) and parcel metrics (floors / land price).
+  const overlaySelect = container.querySelector<HTMLSelectElement>(".city-map-window__overlay select");
+  assert.ok(overlaySelect, "overlay selector exists");
+  const setSelectValue = (select: HTMLSelectElement, value: string) => {
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value")?.set;
+    setter?.call(select, value);
+    select.dispatchEvent(new window.Event("change", { bubbles: true }));
+  };
+
+  await act(async () => { setSelectValue(overlaySelect, "industry"); });
+  await flush();
+  assert.equal(mapProps.industryLocations?.length, 3, "all industry locations passed by default");
+  const industrySelect = container.querySelector<HTMLSelectElement>("select[aria-label='cityMap.industry.industryLabel']");
+  const variantSelect = container.querySelector<HTMLSelectElement>("select[aria-label='cityMap.industry.variantLabel']");
+  assert.ok(industrySelect && variantSelect, "industry category and business type dropdowns rendered");
+
+  await act(async () => { setSelectValue(industrySelect, "3"); });
+  await flush();
+  assert.equal(mapProps.industryLocations?.length, 2, "filtered to manufacturing category");
+
+  await act(async () => { setSelectValue(variantSelect, "1029"); });
+  await flush();
+  assert.equal(mapProps.industryLocations?.length, 1, "filtered to single business variant");
+  assert.equal(mapProps.industryLocations?.[0].variant, 1029);
+
+  await act(async () => { setSelectValue(overlaySelect, "floors"); });
+  await flush();
+  assert.equal(mapProps.parcelMetric, "floors");
+  assert.equal(mapProps.industryLocations, undefined);
+  await act(async () => {
+    mapProps.onParcelMetricStats?.({ kind: "floors", min: 1, max: 8, count: 12 });
+  });
+  await flush();
+  assert.ok(container.querySelector(".city-map-window__legend .city-map-window__legend-bar"), "floors legend bar rendered");
+
+  await act(async () => { setSelectValue(overlaySelect, "landPrice"); });
+  await flush();
+  assert.equal(mapProps.parcelMetric, "land_price");
+  await act(async () => {
+    mapProps.onParcelMetricStats?.({ kind: "land_price", min: 1000, max: 50000, count: 12 });
+  });
+  await flush();
+  assert.ok(container.querySelector(".city-map-window__legend .city-map-window__legend-bar"), "land price legend bar rendered");
 
   console.log("PASS: city-map-window");
 } finally {
