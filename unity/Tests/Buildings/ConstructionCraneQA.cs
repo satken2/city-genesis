@@ -75,8 +75,9 @@ public static class ConstructionCraneQA
             Type managerType = assembly.GetType("ModelManager");
             var manager = new GameObject("Models").AddComponent(managerType);
             var cache = (IDictionary)managerType.GetField("_modelCache", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(manager);
-            foreach (string part in new[] { "crane-base", "crane-mid", "crane-top" })
+            foreach (string file in Directory.GetFiles("Assets/Crane", "*.fbx"))
             {
+                string part = Path.GetFileNameWithoutExtension(file);
                 string path = "Assets/Crane/" + part + ".fbx";
                 var importer = (ModelImporter)AssetImporter.GetAtPath(path);
                 importer.isReadable = true;
@@ -100,7 +101,7 @@ public static class ConstructionCraneQA
                     object site = Activator.CreateInstance(siteType, true);
                     IList tops = moving ? (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(placementType)) : null;
                     siteType.GetField("CraneTops").SetValue(site, tops);
-                    add.Invoke(null, new object[] { Part("crane-base"), Part("crane-mid"), Part("crane-top"), levels, at, 5f, facing, site });
+                    add.Invoke(null, new object[] { Part("crane-base"), Part("crane-mid"), Part("crane-top"), levels, 1f, at, 5f, facing, site });
                     parts = (List<CombineInstance>)siteType.GetField("Instances").GetValue(site);
                     temporary.AddRange((List<Mesh>)siteType.GetField("Temporary").GetValue(site));
                     return tops;
@@ -119,11 +120,12 @@ public static class ConstructionCraneQA
                 animator.GetMethod("Attach").Invoke(null, new object[] { building, placements, 91 });
                 Transform top = building.transform.GetChild(0);
                 Mesh topMesh = top.GetComponent<MeshFilter>().sharedMesh;
-                Vector3[] staticVertices = staticParts[movingParts.Count].mesh.vertices;
+                CombineInstance staticTop = staticParts[movingParts.Count];
+                Vector3[] staticVertices = staticTop.mesh.vertices;
                 Vector3[] localVertices = topMesh.vertices;
                 Require(localVertices.Length == staticVertices.Length, "Top geometry changed");
                 for (int i = 0; i < localVertices.Length; i++)
-                    Require(Vector3.Distance(position + rotation * localVertices[i], staticVertices[i]) < .001f, "Pivot or scale changed");
+                    Require(Vector3.Distance(position + rotation * localVertices[i], staticTop.transform.MultiplyPoint3x4(staticVertices[i])) < .001f, "Pivot or scale changed");
                 Require(top.GetComponent<Collider>() == null, "Unexpected crane collider");
                 Require(top.GetComponent(assembly.GetType("RenderCacheIdentity")) == null, "Shared top mesh must not be owned by a building");
                 Quaternion pose = top.localRotation;
@@ -138,7 +140,8 @@ public static class ConstructionCraneQA
                 UnityEngine.Object.DestroyImmediate(rebuilt);
                 foreach (Mesh mesh in temporary) UnityEngine.Object.DestroyImmediate(mesh);
             }
-            File.WriteAllText(report, $"PASS: {checks} checks; real crane FBX, 3 heights, static/split geometry, pose continuity, random isolation; maximum sampled speed {maxSpeed:F3} degrees/s");
+            CheckFarSites(assembly);
+            File.WriteAllText(report, $"PASS: {checks} checks; real crane FBX, 3 heights, static/split geometry, far sites, pose continuity, random isolation; maximum sampled speed {maxSpeed:F3} degrees/s");
             EditorApplication.Exit(0);
         }
         catch (Exception e)
@@ -147,5 +150,52 @@ public static class ConstructionCraneQA
             Debug.LogException(e);
             EditorApplication.Exit(1);
         }
+    }
+
+    static void CheckFarSites(Assembly assembly)
+    {
+        var masterType = assembly.GetType("MasterDataStore");
+        var store = new GameObject("Master").AddComponent(masterType);
+        const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Instance;
+        var masters = (IDictionary)masterType.GetField("agentMasterById", flags).GetValue(store);
+        masterType.GetField("backendInitialized", flags).SetValue(store, true);
+        var generate = assembly.GetType("BuildingMeshBuilder").GetMethod("GenerateFarBuilding");
+        int Value(string name) => (int)assembly.GetType("Constants").GetField(name).GetValue(null);
+        void Set(object item, string name, object value) => item.GetType().GetField(name).SetValue(item, value);
+        void Check(string model, float progress, float width, string crane, bool scaffold)
+        {
+            var master = Activator.CreateInstance(masterType.GetNestedType("AgentMasterItem"));
+            Set(master, "model_type", Value(model));
+            Set(master, "height_per_floor", 4f);
+            masters[0] = master;
+            var data = Activator.CreateInstance(assembly.GetType("GeneratedModels.BuildingSummary"));
+            Set(data, "status", Value("STATUS_CONSTRUCTING"));
+            Set(data, "floors", 10);
+            Set(data, "construction_progress", progress);
+            Set(data, "center_point", new List<object> { 0f, 0f });
+            float r = width / 2f;
+            List<object> Point(float x, float z) => new List<object> { x, z };
+            Set(data, "polygon", new List<object> { Point(-r, -r), Point(r, -r), Point(r, r), Point(-r, r) });
+            var result = generate.Invoke(null, new[] { data });
+            var mesh = (Mesh)result.GetType().GetProperty("Mesh").GetValue(result);
+            var materials = (Material[])result.GetType().GetProperty("Materials").GetValue(result);
+            int Slot(string name) => Array.FindIndex(materials, m => m != null && m.name == name);
+            int dirt = Slot("ConstructionDirt");
+            Require(dirt >= 0 && materials.Length == mesh.subMeshCount && Array.TrueForAll(materials, m => m != null), model + " materials");
+            Require(mesh.GetSubMesh(dirt).bounds.size.y < .01f && mesh.GetSubMesh(dirt).bounds.max.y < .1f, model + " dirt height");
+            Require((Slot("MAT_SCAFFOLD_SHEET") >= 0) == scaffold && (Slot("MAT_SCAFFOLD_PIPE") >= 0) == scaffold, model + " scaffold");
+            if (scaffold)
+            {
+                float top = mesh.GetSubMesh(Slot("MAT_SCAFFOLD_SHEET")).bounds.max.y;
+                Require(top > 0f && Mathf.Abs(mesh.GetSubMesh(Slot(crane)).bounds.min.y - top) < .01f, "Crane above scaffolding");
+                Require(mesh.GetSubMesh(Slot("BD_ORANGE_RUST")).bounds.max.y > top, "Missing steel frame");
+            }
+            Require(crane == null ? materials.Length == 1 : Slot(crane) >= 0, model + " crane");
+            UnityEngine.Object.DestroyImmediate(mesh);
+            UnityEngine.Object.DestroyImmediate((Mesh)result.GetType().GetProperty("ColliderMesh").GetValue(result));
+        }
+        Check("MODEL_MODULAR_FLAT", 5f, 24f, null, false);
+        Check("MODEL_PORT", 55f, 80f, "BD_YELLOW", false);
+        Check("MODEL_MODULAR_FLAT", 55f, 24f, "BD_RED", true);
     }
 }

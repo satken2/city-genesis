@@ -77,8 +77,6 @@ public static class FarBuildingMeshBuilder
     public static BuildingMeshResult Generate(BuildingSummary buildingData)
     {
         string prefix = BuildingMeshUtils.GetGlbPrefix1(buildingData);
-        int variantNumber = BuildingMeshUtils.ResolveModelId(prefix, buildingData.visual_variant);
-        float floorHeight = BuildingMeshUtils.GetFloorHeight(buildingData);
         var parts = new BuildingMeshParts();
 
         int modelType = BuildingMeshBuilder.GetModelType(buildingData);
@@ -94,13 +92,38 @@ public static class FarBuildingMeshBuilder
             Material floor = BuildingMeshUtils.ResolveFloorMaterialFromMaster(buildingData, prefix);
             if (floor != null && ground != null && ground.Length >= 3)
             {
-                AddSurface(new OpenSpaceLayout.Surface { Polygon = ground, Lift = ModularBodyBuilder.GROUND_OFFSET }, floor, Ground, parts);
+                AddGround(ground, floor, Ground, parts);
                 if (modelType == Constants.MODEL_PARK) AddTrees(ground, center, Ground, parts);
             }
         }
+        if (OpenSpaceLayout.IsFacilityModel(modelType) || buildingData.sub_buildings is { Count: > 0 })
+        {
+            AddPlacements(buildingData, modelType, prefix, Ground, parts);
+        }
+        else if (buildingData.polygonArray is { Length: >= 3 })
+        {
+            AddWhole(buildingData, prefix, Mathf.Max(1, buildingData.floors ?? 1) * BuildingMeshUtils.GetFloorHeight(buildingData), parts);
+        }
+
+        if (parts.triangles.Count == 0)
+        {
+            return site ? new BuildingMeshResult(new Mesh(), new Material[0]) : null;
+        }
+        return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(parts.ToMesh(), parts.materials.ToArray()));
+    }
+
+    internal static void AddGround(Vector2[] polygon, Material material, System.Func<Vector2, float> ground, BuildingMeshParts parts, float uvScale = 1f)
+        => AddSurface(new OpenSpaceLayout.Surface { Polygon = polygon, Lift = ModularBodyBuilder.GROUND_OFFSET }, material, ground, parts, uvScale);
+
+    // 建設中は詳細と同じ順序で建ったものを選び、その中で遠景モデルのあるものを描く。
+    internal static void AddPlacements(BuildingSummary buildingData, int modelType, string prefix,
+        System.Func<Vector2, float> Ground, BuildingMeshParts parts, float? standingShare = null)
+    {
+        int variantNumber = BuildingMeshUtils.ResolveModelId(prefix, buildingData.visual_variant);
         if (OpenSpaceLayout.IsFacilityModel(modelType))
         {
             OpenSpaceLayout.Plan plan = OpenSpaceBuildingMeshBuilder.FacilityPlan(buildingData, modelType);
+            if (standingShare.HasValue) plan = OpenSpaceBuildingMeshBuilder.Standing(plan, standingShare.Value);
             foreach (OpenSpaceLayout.Prop unit in plan.Props)
             {
                 GameObject model = unit.Unit ? BuildingMeshUtils.GetPartBySuffixScan(prefix, unit.Part + "_far", variantNumber) : null;
@@ -144,7 +167,9 @@ public static class FarBuildingMeshBuilder
                 ? new Vector2(buildingData.centerPointArray[0], buildingData.centerPointArray[1])
                 : Vector2.zero;
             float centerY = Utils.GetGroundHeight(new Vector3(origin.x, 1000f, origin.y));
-            foreach (SubBuildingPlacement placement in buildingData.sub_buildings)
+            float floorHeight = BuildingMeshUtils.GetFloorHeight(buildingData);
+            var wings = standingShare.HasValue ? MashupBuildingMeshBuilder.StandingWings(buildingData, standingShare.Value) : buildingData.sub_buildings;
+            foreach (SubBuildingPlacement placement in wings)
             {
                 if (placement?.position == null || placement.position.Length < 2 || string.IsNullOrEmpty(placement.model_prefix))
                 {
@@ -156,27 +181,20 @@ public static class FarBuildingMeshBuilder
                 MashupBuildingMeshBuilder.ResolveDrawnPlacement(placement, buildingData.agent_id, out Vector2 offset, out float rotation);
                 float baseY = Utils.GetGroundHeight(new Vector3(origin.x + offset.x, 1000f, origin.y + offset.y)) - centerY;
                 GameObject model = BuildingMeshUtils.GetPartBySuffixScan(prefix, $"mashup-{placement.model_prefix}-far", variantNumber);
+                if (standingShare.HasValue && model == null) continue;
                 AddStretched(model, model != null ? (Rect?)null : new Rect(-halfWidth, -halfDepth, halfWidth * 2f, halfDepth * 2f),
                     MashupBuildingMeshBuilder.WingHeight(placement, prefix, variantNumber, floorHeight), Quaternion.Euler(0f, -rotation + 180f, 0f),
                     new Vector3(offset.x, baseY, offset.y), parts);
             }
         }
-        else
-        {
-            GameObject model = BuildingMeshUtils.GetPartBySuffixScan(prefix, "far", variantNumber);
-            if (model != null && buildingData.polygonArray != null && buildingData.polygonArray.Length >= 3) AddWhole(buildingData, model, floorHeight, parts);
-        }
-
-        if (parts.triangles.Count == 0)
-        {
-            return site ? new BuildingMeshResult(new Mesh(), new Material[0]) : null;
-        }
-        return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(parts.ToMesh(), parts.materials.ToArray()));
     }
 
     /// <summary>The whole building's distant model, fitted to the footprint's bounding rectangle aligned to the front edge.</summary>
-    private static void AddWhole(BuildingSummary buildingData, GameObject model, float floorHeight, BuildingMeshParts parts)
+    internal static bool AddWhole(BuildingSummary buildingData, string prefix, float height, BuildingMeshParts parts)
     {
+        int variantNumber = BuildingMeshUtils.ResolveModelId(prefix, buildingData.visual_variant);
+        GameObject model = BuildingMeshUtils.GetPartBySuffixScan(prefix, "far", variantNumber);
+        if (model == null) return false;
         Vector2[] footprint = BuildingMeshUtils.GetFootprint(buildingData);
         Quaternion rotation = BuildingRoadAccess.PrebuiltRotation(footprint);
         Quaternion inverse = Quaternion.Inverse(rotation);
@@ -192,7 +210,8 @@ public static class FarBuildingMeshBuilder
         Vector3 planScale = SiteGrading.PrebuiltScale(buildingData, footprint);
         Vector2 middle = (min + max) * .5f, half = Vector2.Scale((max - min) * .5f, new Vector2(planScale.x, planScale.z));
         AddStretched(model, Rect.MinMaxRect(middle.x - half.x, middle.y - half.y, middle.x + half.x, middle.y + half.y),
-            Mathf.Max(1, buildingData.floors ?? 1) * floorHeight, rotation, Vector3.zero, parts);
+            height, rotation, Vector3.zero, parts);
+        return true;
     }
 
     /// <summary>
@@ -257,12 +276,12 @@ public static class FarBuildingMeshBuilder
 
     /// <summary>
     /// A surface from afar (a site's ground, a crop's top): its outline at its height above the ground read at each vertex, without the edge's side.
-    /// UVs run across and along a crop's rows (<see cref="OpenSpaceLayout.Surface.Rows"/>); a surface without rows takes local XZ (1 m = 1).
+    /// 作付けは畝に沿って、その他はローカルの XZ に沿って UV を取る。工事現場の土は詳細と同じ縮尺に合わせる。
     /// </summary>
-    private static void AddSurface(OpenSpaceLayout.Surface surface, Material material, System.Func<Vector2, float> ground, BuildingMeshParts parts)
+    private static void AddSurface(OpenSpaceLayout.Surface surface, Material material, System.Func<Vector2, float> ground, BuildingMeshParts parts, float uvScale = 1f)
     {
         OpenSpaceBuildingMeshBuilder.Triangulate(surface, out List<Vector2> points, out List<int> source);
-        Vector2 along = surface.Rows ?? Vector2.up, across = new Vector2(along.y, -along.x);
+        Vector2 along = (surface.Rows ?? Vector2.up) * uvScale, across = new Vector2(along.y, -along.x);
         int first = parts.vertices.Count;
         List<int> triangles = parts.TrianglesFor(material);
         foreach (var (a, b, c) in BuildingMeshBuilder.SubdivideTrianglesByEdgeLength(points, source, SurfaceStep))
@@ -333,6 +352,19 @@ public static class FarBuildingMeshBuilder
                 }
             }
         }
+    }
+
+    internal static System.Action<Matrix4x4> PartPlacer(GameObject model, BuildingMeshParts parts, out Bounds bounds)
+    {
+        CachedModelGeometry source = GetModelGeometry(model);
+        bounds = source?.bounds ?? default;
+        return source == null ? null : matrix => AddTransformed(source, matrix, parts);
+    }
+
+    internal static void AddPart(GameObject model, Matrix4x4 matrix, BuildingMeshParts parts)
+    {
+        CachedModelGeometry source = GetModelGeometry(model);
+        if (source != null) AddTransformed(source, matrix, parts);
     }
 
     /// <summary>Add cached model geometry through a transform relative to the building (a span's piece or leg, which is sheared or stretched).</summary>

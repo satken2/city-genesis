@@ -324,7 +324,7 @@ public class BuildingManager : BaseApiDataManager
             UpdateBuildingHeight(obj);
             // A shape that does not follow the terrain needs only the height adjustment, even in Dynamic cells.
             DrawLod currentDrawLod = DrawLodInfo.GetDrawLod(obj, DrawLod.Normal);
-            if (isDynamic && FollowsTerrain(currentDrawLod, BuildingMeshBuilder.GetModelType(buildingData)))
+            if (isDynamic && FollowsTerrain(currentDrawLod, BuildingMeshBuilder.GetModelType(buildingData), buildingData.status))
                 QueueDeferredDetail(buildingId, buildingData, true, currentDrawLod);
 
             if (known) buildingTerrainSignatures[buildingId] = signature;
@@ -1820,7 +1820,7 @@ public class BuildingManager : BaseApiDataManager
         ParcelSummary parcel = GetParcelManager()?.GetParcelSummary(data.parcel_id);
         var terrain = Utils.CachedTerrainManager;
         int modelType = BuildingMeshBuilder.GetModelType(data);
-        string surface = !FollowsTerrain(lod, modelType) ? "-" : terrain != null ? terrain.GetContentStamp(GetBuildingTerrainBounds(data, parcel)) : "none";
+        string surface = !FollowsTerrain(lod, modelType, data.status) ? "-" : terrain != null ? terrain.GetContentStamp(GetBuildingTerrainBounds(data, parcel)) : "none";
         buildingGeometryRevisions.TryGetValue(data.agent_id, out int revision);
         string reclaimed = modelType == Constants.MODEL_PORT && lod != DrawLod.Far
             ? ReclaimedLandStore.ContentVersion.ToString(CultureInfo.InvariantCulture) : "-";
@@ -1837,16 +1837,16 @@ public class BuildingManager : BaseApiDataManager
     }
 
     /// <summary>
-    /// Whether the shape at this LOD follows the terrain: details, and the distant shape of a site that lays its ground on the terrain
-    /// (<see cref="BuildingMeshBuilder.HasGroundSite"/>). Other distant shapes stand at the center's height and only move with it.
+    /// 建設中は完成時の形式にかかわらず遠景でも敷地に土を敷くので、中心以外の地形が変わっても作り直す。
     /// </summary>
-    private static bool FollowsTerrain(DrawLod lod, int modelType) => lod != DrawLod.Far || BuildingMeshBuilder.HasGroundSite(modelType);
+    private static bool FollowsTerrain(DrawLod lod, int modelType, int status) => lod != DrawLod.Far
+        || status == Constants.STATUS_CONSTRUCTING || BuildingMeshBuilder.HasGroundSite(modelType);
 
     /// <summary>Keep objects generated using overview grounding separate from geometry built with complete terrain.</summary>
     private string BuildingGenerationKey(BuildingSummary data, DrawLod lod, string key)
     {
         var terrain = Utils.CachedTerrainManager;
-        if (!FollowsTerrain(lod, BuildingMeshBuilder.GetModelType(data)) || terrain == null) return key;
+        if (terrain == null || !FollowsTerrain(lod, BuildingMeshBuilder.GetModelType(data), data.status)) return key;
         Rect bounds = GetBuildingTerrainBounds(data, GetParcelManager()?.GetParcelSummary(data.parcel_id));
         return terrain.HasCurrentSurface(bounds) ? key : key + ":sampling:" + terrain.GetTerrainSignature(bounds).ToString(CultureInfo.InvariantCulture);
     }

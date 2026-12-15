@@ -192,6 +192,6 @@ Scaffolding stacks to floor height; under construction it carries one actual-siz
 
 Machinery and materials on vacant land outside the scaffolding follow the same rule as a building's [scatter parts](F_building-meshes.md). `scatter{n}` in a building's folder belongs to the finished site, so construction sites use only the parts in `common`.
 
-The Far mesh of a site under construction is the footprint extruded to the scaffolding top, with the cranes' far models (`{part}_far`) where the detailed mesh stands them.
+At Far, dirt covers the construction site and follows the terrain. Facilities use far models for only the units and wings already standing. Buildings and towers use the building's far model up to the last finished floor, with dark scaffolding and a simplified frame of fewer columns and beams on the floors under construction above it. The cranes' far models (`{part}_far`) stand in the same positions as in the detailed mesh.
 
 A building under repair (active, with `under_maintenance` set) is drawn as completed, and only buildings whose footprint is one building's outline are surrounded by scaffolding. This scaffolding tiles no parts: it is generated as standards running from the ground to above the roof along the body's outline, and one deck per floor that passes through the body. Close-ups add a rail along each deck edge; the Far mesh has no scaffolding. Its materials are those of `scaffold-top-wall`. The start and completion of a repair also advance the building's version.

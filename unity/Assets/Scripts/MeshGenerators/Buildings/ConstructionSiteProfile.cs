@@ -27,7 +27,7 @@ public enum SiteKind
 /// What stands on a construction site at a given progress. One building is described by three heights in floors, bottom to top:
 /// the finished body (0 to <see cref="FinishedFloors"/>), scaffolding (up to <see cref="ScaffoldTop"/>), and the bare steel frame
 /// (<see cref="FrameLevels"/> more). The kinds differ only in how progress moves those heights.
-/// Shared by the detailed mesh and the distant box so both stand to the same height.
+/// 詳細と遠景で、工事中の階や建った設備の数がずれないように共有する。
 /// </summary>
 public readonly struct ConstructionSiteStage
 {

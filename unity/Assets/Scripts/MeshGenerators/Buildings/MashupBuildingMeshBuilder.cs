@@ -145,9 +145,8 @@ public class MashupBuildingMeshBuilder : IBuildingMeshGenerator
         float floorHeight = BuildingMeshUtils.GetFloorHeight(buildingData);
         string glbPrefix = BuildingMeshUtils.GetGlbPrefix1(buildingData);
         int variantNumber = BuildingMeshUtils.ResolveModelId(glbPrefix, buildingData.visual_variant);
-        var wings = buildingData.sub_buildings.FindAll(placement => IsValidPlacement(placement, buildingData));
         float maxTopY = 0f;
-        foreach (SubBuildingPlacement placement in wings.GetRange(0, ConstructionSiteStage.StandingCount(share, wings.Count)))
+        foreach (SubBuildingPlacement placement in StandingWings(buildingData, share))
         {
             maxTopY = Mathf.Max(maxTopY, GenerateSubBuilding(
                 placement, buildingData.agent_id, glbPrefix, variantNumber, floorHeight, centerPointWorld,
@@ -200,6 +199,12 @@ public class MashupBuildingMeshBuilder : IBuildingMeshGenerator
             wings.Add(new[] { At(b.x, b.z), At(a.x, b.z), At(a.x, a.z), At(b.x, a.z) });
         }
         return wings;
+    }
+
+    internal static List<SubBuildingPlacement> StandingWings(BuildingSummary buildingData, float share)
+    {
+        var wings = buildingData.sub_buildings.FindAll(placement => IsValidPlacement(placement, buildingData));
+        return wings.GetRange(0, ConstructionSiteStage.StandingCount(share, wings.Count));
     }
 
     /// <summary>Wings <see cref="AppendStanding"/> stands one by one.</summary>

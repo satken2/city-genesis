@@ -8,10 +8,12 @@ if (!$UnityExe) {
     $UnityExe = Join-Path ($core.HintPath -replace '[\\/]Data[\\/].*$', '') 'Unity.exe'
 }
 $qaRoot = Join-Path $unityRoot 'Temp/ConstructionCraneQA'
-New-Item -ItemType Directory -Path "$qaRoot/Assets/Editor", "$qaRoot/Assets/Crane", "$qaRoot/ProjectSettings" -Force | Out-Null
+New-Item -ItemType Directory -Path "$qaRoot/Assets/Editor", "$qaRoot/Assets/Crane", "$qaRoot/Assets/Resources/Config", "$qaRoot/ProjectSettings" -Force | Out-Null
 Copy-Item "$unityRoot/ProjectSettings/ProjectVersion.txt" "$qaRoot/ProjectSettings/ProjectVersion.txt" -Force
 Copy-Item "$PSScriptRoot/ConstructionCraneQA.cs" "$qaRoot/Assets/Editor/ConstructionCraneQA.cs" -Force
-Get-ChildItem "$unityRoot/Assets/Models/Buildings/common/crane-*.fbx*" -File | ForEach-Object {
+Copy-Item "$unityRoot/Assets/Resources/Config/model_weights.json", "$unityRoot/Assets/Resources/Config/agent_model_config.yaml" "$qaRoot/Assets/Resources/Config" -Force
+Copy-Item "$unityRoot/Assets/Resources/ConstructionDirt.mat*", "$unityRoot/Assets/Resources/BuildingMaterial.mat*" "$qaRoot/Assets/Resources" -Force
+Get-ChildItem "$unityRoot/Assets/Models/Buildings/common/*" -Include 'crane-*.fbx*', 'city-crane-*_far.fbx*', 'scaffold-wall.fbx*', 'frame-*.fbx*' -File | ForEach-Object {
     Copy-Item -LiteralPath $_.FullName -Destination "$qaRoot/Assets/Crane/$($_.Name)" -Force
 }
 Set-Content "$qaRoot/result.txt" 'RUNNING'

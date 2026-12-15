@@ -58,6 +58,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
     private static readonly StageMarker debrisMarker = new StageMarker("Building.Site.Debris");
 
     private const int MAX_FRAME_BAYS = 12;       // Wide sites stretch the beams instead of multiplying columns (bounds vertices per site).
+    private const int FAR_FRAME_BAYS = 2;        // 遠景は外周と中央の柱だけで、骨組みの開いた輪郭を残す。
     private const float DEBRIS_STOREY_MAX = 4f;  // Tallest storey (m) counted as floor debris; a prebuilt building's single floor is its whole height.
     private const string FAR_SUFFIX = "_far";    // Suffix of the crane parts' distant models.
     private static readonly StageMarker combineMarker = new StageMarker("Building.Site.Combine");
@@ -71,8 +72,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         public readonly List<Material> Materials = new List<Material>();
         public readonly List<Mesh> Temporary = new List<Mesh>();
         public List<ConstructionCraneAnimator.Placement> CraneTops;
-        /// <summary>Suffix of crane part names (<see cref="FAR_SUFFIX"/> for the distant mesh).</summary>
-        public string CraneSuffix = "";
+        public BuildingMeshParts FarParts;
         /// <summary>Highest thing standing (local Y), for the collider.</summary>
         public float Top;
 
@@ -260,54 +260,120 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
     }
 
     /// <summary>
-    /// Distant mesh of a site under construction: the footprint's box as tall as the scaffolding stands (one floor at least), and
-    /// the cranes' distant models where the detailed mesh stands the cranes, so a site under cranes reads as one from afar.
+    /// 遠景でも土は敷地全体に敷く。建物の底面は工事中の階を囲む足場の範囲で、施設では敷地自体に高さを持たせない。
     /// </summary>
     public BuildingMeshResult GenerateFar(BuildingSummary buildingData)
     {
-        Vector2[] footprint = BuildingMeshUtils.GetFootprint(buildingData);
+        Vector2[] footprint = buildingData.polygonArray is { Length: >= 3 } ? BuildingMeshUtils.GetFootprint(buildingData) : null;
+        Vector2[] ground = BuildingMeshUtils.ResolveParcelContext(buildingData, out _, out Vector3 center) ?? footprint;
+        if (ground == null) return new BuildingMeshResult(new Mesh(), null);
+
         int floors = Mathf.Max(1, buildingData.floors ?? 1);
         float floorHeight = BuildingMeshUtils.GetFloorHeight(buildingData);
         int modelType = BuildingMeshBuilder.GetModelType(buildingData);
         ConstructionSiteStage stage = ResolveStage(modelType, floors, Progress01(buildingData));
-        BuildingMeshResult box = BuildingMeshBuilder.GenerateSimpleBuildingWithHeight(footprint, Mathf.Max(1, stage.ScaffoldTop) * floorHeight);
-        if (!stage.Cranes || footprint == null || footprint.Length < 3) return box;
+        var parts = new BuildingMeshParts();
+        float Ground(Vector2 at) => Utils.GetGroundHeight(new Vector3(center.x + at.x, 1000f, center.z + at.y)) - center.y;
+        FarBuildingMeshBuilder.AddGround(ground, BuildingMeshBuilder.GetConstructionDirtMaterial(), Ground, parts, ModularBodyBuilder.GROUND_UV_SCALE);
+        if (footprint != null && !stage.Groundwork)
+        {
+            string prefix = BuildingMeshUtils.GetGlbPrefix1(buildingData);
+            if (stage.Kind == SiteKind.Facility)
+            {
+                FarBuildingMeshBuilder.AddPlacements(buildingData, modelType, prefix, Ground, parts, stage.StandingShare);
+                AddSiteCranes(buildingData, ground, center, new Site { FarParts = parts });
+            }
+            else if (stage.Kind is SiteKind.Building or SiteKind.Tower)
+            {
+                AddFarStructure(buildingData, stage, footprint, prefix, floorHeight, parts);
+            }
+        }
 
-        var site = new Site { CraneSuffix = FAR_SUFFIX };
-        if (stage.Kind == SiteKind.Facility)
-        {
-            Vector2[] parcelFootprint = BuildingMeshUtils.ResolveParcelContext(buildingData, out _, out Vector3 centerPointWorld);
-            AddSiteCranes(buildingData, parcelFootprint ?? footprint, centerPointWorld, site);
-        }
-        else
-        {
-            // The same outline as the detailed mesh, so the cranes stand at the same points in both.
-            AddBuildingCranes(buildingData, ModularBuildingMeshBuilder.ResolveBodyOutline(buildingData, footprint), stage.ScaffoldTop * floorHeight, site);
-        }
-        if (site.Instances.Count == 0) return box;
+        Mesh collider = BuildingMeshBuilder.GenerateColliderMesh(footprint ?? ground, Mathf.Max(1, stage.ScaffoldTop) * floorHeight);
+        return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(parts.ToMesh(), parts.materials.ToArray(), collider));
+    }
 
-        site.Append(box);
-        var mesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
-        mesh.CombineMeshes(site.Instances.ToArray(), false, true);
-        mesh.RecalculateNormals();
-        mesh.RecalculateBounds();
-        foreach (Mesh temp in site.Temporary)
+    private void AddFarStructure(BuildingSummary data, ConstructionSiteStage stage, Vector2[] footprint, string prefix,
+        float floorHeight, BuildingMeshParts parts)
+    {
+        float finishedY = stage.FinishedFloors * floorHeight;
+        if (stage.FinishedFloors > 0 && !FarBuildingMeshBuilder.AddWhole(data, prefix, finishedY, parts))
         {
-            Object.Destroy(temp);
+            BuildingMeshBuilder.AppendExtrudedFootprint(footprint, finishedY, Vector3.zero, parts.vertices,
+                parts.TrianglesFor(BuildingMeshBuilder.GetCommonConcreteMaterial()));
+            while (parts.uvs.Count < parts.vertices.Count) parts.uvs.Add(Vector2.zero);
         }
-        return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(mesh, site.Materials.ToArray(), box.ColliderMesh));
+        if (stage.HasScaffold)
+        {
+            var wall = BuildingMeshUtils.GetPartWithCommonFallback(prefix, profile.ScaffoldWallPart, data.visual_variant);
+            AddFarScaffold(footprint, stage, floorHeight, ModuleMaterials(wall), parts);
+        }
+        if (!stage.Cranes && stage.FrameLevels == 0) return;
+        var site = new Site { FarParts = parts };
+        Vector2[] body = ModularBuildingMeshBuilder.ResolveBodyOutline(data, footprint);
+        float topY = stage.ScaffoldTop * floorHeight;
+        AddFrame(body, prefix, data.visual_variant, topY, stage.FrameLevels, floorHeight, (data.floors ?? 1) * floorHeight, site);
+        if (stage.Cranes) AddBuildingCranes(data, body, topY, site);
+    }
+
+    // 遠景では細いパイプが消えるため、足場の暗い色を側面に広げ、シートの色で階の境と天面を示す。
+    private static void AddFarScaffold(Vector2[] footprint, ConstructionSiteStage stage, float floorHeight,
+        Material[] materials, BuildingMeshParts parts)
+    {
+        Material pipe = null, sheet = null;
+        if (materials != null)
+        {
+            foreach (Material material in materials)
+            {
+                if (material == null) continue;
+                if (material.name.Contains("PIPE")) pipe = material;
+                else sheet ??= material;
+            }
+        }
+        sheet ??= pipe ?? BuildingMeshBuilder.GetCommonConcreteMaterial();
+        var sides = parts.TrianglesFor(pipe ?? sheet);
+        var seams = parts.TrianglesFor(sheet);
+        for (int i = 0; i < footprint.Length; i++)
+        {
+            Vector2 a = footprint[i], b = footprint[(i + 1) % footprint.Length];
+            float width = Vector2.Distance(a, b);
+            void Edge(float y)
+            {
+                parts.vertices.Add(new Vector3(a.x, y, a.y));
+                parts.vertices.Add(new Vector3(b.x, y, b.y));
+                parts.uvs.Add(new Vector2(0, y));
+                parts.uvs.Add(new Vector2(width, y));
+            }
+            void Band(float y, List<int> triangles)
+            {
+                int first = parts.vertices.Count - 2;
+                Edge(y);
+                triangles.Add(first); triangles.Add(first + 2); triangles.Add(first + 1);
+                triangles.Add(first + 1); triangles.Add(first + 2); triangles.Add(first + 3);
+            }
+            Edge(stage.FinishedFloors * floorHeight);
+            for (int floor = stage.FinishedFloors; floor < stage.ScaffoldTop; floor++)
+            {
+                Band((floor + .9f) * floorHeight, sides);
+                Band((floor + 1) * floorHeight, seams);
+            }
+        }
+        BuildingMeshBuilder.AddHorizontalSurface(parts.vertices, seams, footprint, BuildingMeshBuilder.TriangulateOrFan(footprint),
+            stage.ScaffoldTop * floorHeight, true);
+        for (int i = parts.uvs.Count; i < parts.vertices.Count; i++)
+            parts.uvs.Add(new Vector2(parts.vertices[i].x, parts.vertices[i].z));
     }
 
     /// <summary>
     /// Reuse key fragment of the site: what it stands at its progress. Progresses that stand the same things share it, so the drawn
-    /// site is kept. Units and wings are counted only where the detailed mesh stands them (the distant mesh draws none).
+    /// site is kept. Units and wings follow the same construction progress at every LOD.
     /// </summary>
     public string SiteKey(BuildingSummary buildingData, DrawLod lod)
     {
         int modelType = BuildingMeshBuilder.GetModelType(buildingData);
         ConstructionSiteStage stage = ResolveStage(modelType, Mathf.Max(1, buildingData.floors ?? 1), Progress01(buildingData));
-        bool standsUnits = lod != DrawLod.Far
-            && (profile.ShrinksWithProgress ? modelType == Constants.MODEL_HUTS : stage.Kind == SiteKind.Facility && !stage.Groundwork);
+        bool standsUnits = profile.ShrinksWithProgress ? lod != DrawLod.Far && modelType == Constants.MODEL_HUTS
+            : stage.Kind == SiteKind.Facility && !stage.Groundwork;
         int units = standsUnits ? ConstructionSiteStage.StandingCount(stage.StandingShare, UnitCount(buildingData, modelType)) : -1;
         return string.Join(",", stage.Groundwork ? 1 : 0, stage.FinishedFloors, stage.ScaffoldTop, stage.FrameLevels, stage.Cranes ? 1 : 0, units);
     }
@@ -492,25 +558,38 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
     {
         if (levels < 1 || profile.FrameColumnPart == null || profile.FrameBeamPart == null) return;
         using var scope = frameMarker.Auto();
-        List<CombineInstance> combineInstances = site.Instances;
-        List<Material> allMaterials = site.Materials;
-        List<Mesh> temporaryMeshes = site.Temporary;
-        Mesh columnMesh = BuildingMeshUtils.CombineModuleMeshes(
-            BuildingMeshUtils.GetPartWithCommonFallback(prefix, profile.FrameColumnPart, visualVariant), out Material[] columnMaterials);
-        Mesh beamMesh = BuildingMeshUtils.CombineModuleMeshes(
-            BuildingMeshUtils.GetPartWithCommonFallback(prefix, profile.FrameBeamPart, visualVariant), out Material[] beamMaterials);
-        if (columnMesh != null) temporaryMeshes.Add(columnMesh);
-        if (beamMesh != null) temporaryMeshes.Add(beamMesh);
-        if (columnMesh == null || beamMesh == null) return;
+        System.Action<Matrix4x4> FramePart(string name, out Bounds bounds)
+        {
+            var model = BuildingMeshUtils.GetPartWithCommonFallback(prefix, name, visualVariant);
+            if (site.FarParts != null) return FarBuildingMeshBuilder.PartPlacer(model, site.FarParts, out bounds);
+            Mesh mesh = BuildingMeshUtils.CombineModuleMeshes(model, out Material[] materials);
+            bounds = mesh != null ? mesh.bounds : default;
+            if (mesh == null) return null;
+            site.Temporary.Add(mesh);
+            return transform =>
+            {
+                for (int subIndex = 0; subIndex < mesh.subMeshCount; subIndex++)
+                {
+                    site.Instances.Add(new CombineInstance { mesh = mesh, subMeshIndex = subIndex, transform = transform });
+                    site.Materials.Add(materials != null && materials.Length > 0
+                        ? materials[Mathf.Min(subIndex, materials.Length - 1)]
+                        : BuildingMeshBuilder.GetDefaultBuildingMaterial());
+                }
+            };
+        }
+        var column = FramePart(profile.FrameColumnPart, out Bounds columnBounds);
+        var beam = FramePart(profile.FrameBeamPart, out Bounds beamBounds);
+        if (column == null || beam == null) return;
 
         CollapsedBuildingMeshBuilder.LongestEdgeFrame(footprint, out Vector2 along, out Vector2 across,
             out float minA, out float maxA, out float minB, out float maxB);
-        float bay = beamMesh.bounds.size.x;
-        float inset = Mathf.Max(columnMesh.bounds.extents.x, columnMesh.bounds.extents.z);
+        float bay = beamBounds.size.x;
+        float inset = Mathf.Max(columnBounds.extents.x, columnBounds.extents.z);
         float spanA = maxA - minA - 2f * inset, spanB = maxB - minB - 2f * inset;
         if (bay <= 0f || spanA <= 0f || spanB <= 0f) return;
-        int baysA = Mathf.Clamp(Mathf.RoundToInt(spanA / bay), 1, MAX_FRAME_BAYS);
-        int baysB = Mathf.Clamp(Mathf.RoundToInt(spanB / bay), 1, MAX_FRAME_BAYS);
+        int maxBays = site.FarParts != null ? FAR_FRAME_BAYS : MAX_FRAME_BAYS;
+        int baysA = Mathf.Clamp(Mathf.RoundToInt(spanA / bay), 1, maxBays);
+        int baysB = Mathf.Clamp(Mathf.RoundToInt(spanB / bay), 1, maxBays);
 
         var points = new Vector2[baysA + 1, baysB + 1];
         var stands = new bool[baysA + 1, baysB + 1];
@@ -523,7 +602,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
             }
         }
 
-        void Place(Mesh mesh, Material[] materials, Vector2 position, Vector2 direction, float lengthScale)
+        void Place(System.Action<Matrix4x4> append, float height, Vector2 position, Vector2 direction, float lengthScale)
         {
             for (int level = 0; level < levels; level++)
             {
@@ -531,14 +610,8 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
                 // Rotation taking the part's X to direction. Parts stand on their origin, so scaling Y keeps their foot on the level.
                 Matrix4x4 transform = Matrix4x4.TRS(new Vector3(position.x, baseY, position.y),
                     Quaternion.LookRotation(new Vector3(-direction.y, 0f, direction.x), Vector3.up),
-                    new Vector3(lengthScale, Mathf.Min(1f, (roofY - baseY) / mesh.bounds.max.y), 1f));
-                for (int subIndex = 0; subIndex < mesh.subMeshCount; subIndex++)
-                {
-                    combineInstances.Add(new CombineInstance { mesh = mesh, subMeshIndex = subIndex, transform = transform });
-                    allMaterials.Add(materials != null && materials.Length > 0
-                        ? materials[Mathf.Min(subIndex, materials.Length - 1)]
-                        : BuildingMeshBuilder.GetDefaultBuildingMaterial());
-                }
+                    new Vector3(lengthScale, Mathf.Min(1f, (roofY - baseY) / height), 1f));
+                append(transform);
             }
         }
 
@@ -547,11 +620,11 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
             for (int ib = 0; ib <= baysB; ib++)
             {
                 if (!stands[ia, ib]) continue;
-                Place(columnMesh, columnMaterials, points[ia, ib], along, 1f);
+                Place(column, columnBounds.max.y, points[ia, ib], along, 1f);
                 if (ia < baysA && stands[ia + 1, ib])
-                    Place(beamMesh, beamMaterials, (points[ia, ib] + points[ia + 1, ib]) * 0.5f, along, spanA / baysA / bay);
+                    Place(beam, beamBounds.max.y, (points[ia, ib] + points[ia + 1, ib]) * 0.5f, along, spanA / baysA / bay);
                 if (ib < baysB && stands[ia, ib + 1])
-                    Place(beamMesh, beamMaterials, (points[ia, ib] + points[ia, ib + 1]) * 0.5f, across, spanB / baysB / bay);
+                    Place(beam, beamBounds.max.y, (points[ia, ib] + points[ia, ib + 1]) * 0.5f, across, spanB / baysB / bay);
             }
         }
     }
@@ -695,7 +768,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
     }
 
     private static GameObject CranePart(string prefix, string partName, float visualVariant, Site site)
-        => partName != null ? BuildingMeshUtils.GetPartWithCommonFallback(prefix, partName + site.CraneSuffix, visualVariant) : null;
+        => partName != null ? BuildingMeshUtils.GetPartWithCommonFallback(prefix, site.FarParts != null ? partName + FAR_SUFFIX : partName, visualVariant) : null;
 
     /// <summary>
     /// Stack one crane uniformly scaled by scale from baseY: the base, middles up to levels in all, then the top.
@@ -706,9 +779,18 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         Vector2 xzOffset, float baseY, Quaternion rotation, Site site)
     {
         using var scope = craneMarker.Auto();
-        float Stack(GameObject module, float y) => BuildingMeshUtils.AddStackedModule(module, y,
-            BuildingMeshUtils.StackedHeightByOrigin(module) * scale, site.Instances, site.Materials, site.Temporary,
-            xzOffset, rotation, alignByOrigin: true, planScale: new Vector3(scale, 1f, scale));
+        float Stack(GameObject module, float y)
+        {
+            float height = BuildingMeshUtils.StackedHeightByOrigin(module) * scale;
+            if (site.FarParts == null)
+                return BuildingMeshUtils.AddStackedModule(module, y, height, site.Instances, site.Materials, site.Temporary,
+                    xzOffset, rotation, alignByOrigin: true, planScale: new Vector3(scale, 1f, scale));
+
+            // 遠景の各段は共有モデルの頂点を直接書き込み、段ごとの一時メッシュを作らない。
+            var matrix = Matrix4x4.TRS(new Vector3(xzOffset.x, y, xzOffset.y), rotation, Vector3.one * scale);
+            FarBuildingMeshBuilder.AddPart(module, matrix, site.FarParts);
+            return height;
+        }
 
         float stackY = baseY;
         int remainingLevels = levels;

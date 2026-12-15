@@ -115,8 +115,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
     /// Building mesh for distant (Far) rendering. Regardless of building type, stretch a distant model to the outline (<see cref="FarBuildingMeshBuilder"/>);
     /// if unavailable, extrude the footprint into a box with height = floor count × floor height, except sites that draw their ground (<see cref="HasGroundSite"/>).
     /// Distant buildings are the most numerous, so avoid full-detail assembly followed by material replacement.
-    /// During construction/demolition, use a box instead of a distant model so the unfinished state remains visible from afar:
-    /// under construction as tall as the scaffolding stands, with the site's cranes (ConstructingBuildingMeshBuilder.GenerateFar); one floor under demolition.
+    /// 建設中は敷地の土と工事の進捗に応じた遠景を描く。解体中は1階分の箱で表す。
     /// Collapsed buildings draw one rubble plate over the area the debris covers, which spreads past the footprint a box would trace.
     /// </summary>
     public static BuildingMeshResult GenerateFarBuilding(BuildingSummary buildingData)
@@ -967,7 +966,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
 
     private const float TriangulationEpsilon = 1e-5f;
 
-    private static void AddHorizontalSurface(List<Vector3> vertices, List<int> triangles, Vector2[] footprint, List<int> triangleIndices, float height, bool invert)
+    internal static void AddHorizontalSurface(List<Vector3> vertices, List<int> triangles, Vector2[] footprint, List<int> triangleIndices, float height, bool invert)
     {
         if (footprint == null || triangleIndices == null || triangleIndices.Count < 3)
         {
