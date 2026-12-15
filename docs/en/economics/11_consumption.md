@@ -36,5 +36,5 @@ Nutrition and healthcare affect health; entertainment and material well-being af
 
 ## 11.4. Car use
 
-Cars are treated as rentals with recurring costs. Households choose them by considering convenience and expense. Use requires funds and vehicle supply, and public transport convenience also affects the choice. Households with cars use them for work, school, and shopping; others use walking and [public transport](18_public-transport.md).
+Cars are treated as rentals with recurring costs. Households choose them by considering convenience and expense. Use requires funds and vehicle supply, and public transport convenience also affects the choice. Households can combine walking and [public transport](18_public-transport.md) for work, school, and shopping. Those with a car compare this option with driving for each destination and choose the less burdensome round trip.
 
