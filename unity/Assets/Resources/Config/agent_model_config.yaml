@@ -74,17 +74,17 @@ agents:
       - 500
   1016:
     model: true
-    prebuilt: true
+    prebuilt: false
     variants:
       - 0
   1017:
     model: true
-    prebuilt: false
+    prebuilt: true
     variants:
       - 0
   1018:
     model: true
-    prebuilt: true
+    prebuilt: false
     variants:
       - 0
   1019:

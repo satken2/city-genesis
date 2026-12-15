@@ -6,7 +6,7 @@ using UnityEngine;
 
 /// <summary>
 /// Placement plans for works whose units depend on one another (thermal and nuclear power plants, steel works, chemical plants,
-/// concrete plants). They stand on the same yard as the utility plants (OpenSpaceLayout.Facility.cs: gate, spine road, cross
+/// concrete plants, sawmills and refineries). They stand on the same yard as the utility plants (OpenSpaceLayout.Facility.cs: gate, spine road, cross
 /// roads), but a unit's place follows from the unit it works with, and the plan then joins the two: bays that meet edge to edge
 /// into one hall, ducts, conveyors, pipes, wires, and tracks laid between the units' ports (<see cref="Span"/>), columns stacked
 /// from segments (<see cref="Prop.Lift"/>), and bund walls around tanks.
@@ -21,7 +21,8 @@ using UnityEngine;
 public static partial class OpenSpaceLayout
 {
     public static bool IsWorksModel(int modelType) => modelType == Constants.MODEL_THERMAL_PLANT || modelType == Constants.MODEL_NUCLEAR_PLANT
-        || modelType == Constants.MODEL_STEEL_WORKS || modelType == Constants.MODEL_CHEMICAL_PLANT || modelType == Constants.MODEL_CONCRETE_PLANT;
+        || modelType == Constants.MODEL_STEEL_WORKS || modelType == Constants.MODEL_CHEMICAL_PLANT || modelType == Constants.MODEL_CONCRETE_PLANT
+        || modelType == Constants.MODEL_SAWMILL || modelType == Constants.MODEL_OIL_REFINERY;
 
     const double WorksTrunk = 4.0;          // Strip beside the spine road kept for the trunk pipe rack (m).
     const double WorksRackWidth = 3.0;      // Width of the strip a pipe rack stands in (m).
@@ -87,6 +88,8 @@ public static partial class OpenSpaceLayout
                 : modelType == Constants.MODEL_NUCLEAR_PLANT ? NuclearPlant(y, seed)
                 : modelType == Constants.MODEL_STEEL_WORKS ? SteelWorks(y, seed)
                 : modelType == Constants.MODEL_CHEMICAL_PLANT ? ChemicalPlant(y, seed)
+                : modelType == Constants.MODEL_SAWMILL ? Sawmill(y)
+                : modelType == Constants.MODEL_OIL_REFINERY ? OilRefinery(y, seed)
                 : ConcretePlant(y, seed);
             if (placed || !y.Roads) { y.Close(); return; }
             p.Props.Clear(); p.Surfaces.Clear(); p.Spans.Clear();
@@ -622,6 +625,178 @@ public static partial class OpenSpaceLayout
         if (y.Sizes.TryGetValue("site_workshop", out var workshop) && y.Put("site_workshop", s0 + 1 + workshop.x * .5, front + workshop.y * .5, 0, -1))
             front += workshop.y + 3;
         Laydown(y, seed, s0 + 1, front, zone - 1.5, Math.Min(t1 - 2, front + 45), 2, "site_loader", "site_truck", "site_crane", "site_pickup");
+        return true;
+    }
+
+    // 構内道路のない小区画でも、門の内側には出入りの余地を残す。
+    static double WorksFront(FacilityYard y) => y.Roads ? y.Env.MinY : Math.Max(y.Env.MinY, 3.5);
+
+    // 間口の狭い区画は主設備を横向きにし、残りの設備を奥へ一列に並べる。
+    static bool CompactWorks(FacilityYard y, string part, Vector2 size, params string[] rear)
+    {
+        if (y.Roads) return false;
+        double front = WorksFront(y);
+        double depth = y.ListRow(front, 0, new[] { (part, Face.Spine) });
+        if (depth > 0)
+        {
+            double t = front + depth + 2;
+            var prev = y.F.Local(y.Plan.Props[0].Position);
+            foreach (string next in rear)
+            {
+                depth = y.ListRow(t, 0, new[] { (next, Face.Street) });
+                if (depth == 0) continue;
+                var at = y.F.Local(y.Plan.Props[y.Plan.Props.Count - 1].Position);
+                Link(y, "site_branch", prev.X, prev.Y, RackPipeLift, at.X, at.Y, RackPipeLift);
+                prev = at;
+                t += depth + 2;
+            }
+            return true;
+        }
+
+        // 実寸で入らないときも塔や集塵機の断面を保てるよう、全軸に同じ倍率を使う。
+        var pad = Largest(And(y.Field, Rect(y.Env.MinX - 1, front, y.Env.MaxX + 1, y.Env.MaxY + 1)));
+        if (pad == null) return false;
+        var center = pad.InteriorPoint.Coordinate;
+        var env = pad.EnvelopeInternal;
+        bool side = env.Height > env.Width;
+        double w = side ? size.y : size.x, d = side ? size.x : size.y;
+        float scale = (float)Math.Min(1, Math.Min(env.Width / w, env.Height / d));
+        while (scale > .1f && (center.Y - d * scale * .5 < env.MinY - 1e-5 || !y.Free(center.X, center.Y, w * scale, d * scale))) scale *= .9f;
+        if (scale <= .1f) return false;
+        y.Add(part, center.X, center.Y, side ? -1 : 0, side ? 0 : -1, true);
+        y.Plan.Props[0].Scale = Vector3.one * scale;
+        return true;
+    }
+
+    // 原木は製材棟の奥、出荷する束は門の側。搬入デッキ側の空きにローダーを置く。
+    static bool Sawmill(FacilityYard y)
+    {
+        if (!y.Sizes.TryGetValue("site_mill", out var mill)) return false;
+        double front = WorksFront(y);
+        double apron = y.Roads && y.Env.Height >= mill.y + FacilityRoad + 10 ? 8 : 0;
+        double road = y.CrossRoad(front + apron);
+        double t = front + apron + (road > 0 ? road + 1.5 : 0);
+        bool hasLoader = y.Sizes.TryGetValue("site_loader", out var loader);
+        double aisle = hasLoader ? loader.y + 2 : 3;
+        double depth = y.ListRow(t, aisle, new[] { ("site_mill", Face.Street) }, "site_mill", 1);
+        if (depth == 0) return CompactWorks(y, "site_mill", mill, "site_logs", "site_lumber");
+        if (hasLoader)
+        {
+            var at = y.F.Local(y.Plan.Props[0].Position);
+            int side = UnitRight(y);
+            double gap = (mill.x + aisle) * .5;
+            if (!y.Put("site_loader", at.X + side * gap, at.Y, -side, 0, false))
+                y.Put("site_loader", at.X - side * gap, at.Y, side, 0, false);
+        }
+        y.Row(t, "site_logs", 1.5);
+        if (apron > 0)
+            y.ListRow(front, 1.5, new[] { ("site_office", Face.Yard) }, "site_lumber", 5);
+        t += depth + 2;
+        for (int row = 0; row < 4; row++)
+        {
+            double logs = y.Row(t, "site_logs", 1.5);
+            if (logs == 0) break;
+            t += logs + 2;
+            y.SpineTo(t);
+            if (row == 0 && apron == 0) t += y.Row(t, "site_lumber", 1);
+        }
+        return true;
+    }
+
+    // 蒸留装置・分解装置と貯油列が一本のラックを挟む。タンクには個別の防油堤が含まれる。
+    static bool OilRefinery(FacilityYard y, uint seed)
+    {
+        if (!y.Sizes.TryGetValue("site_main", out var main)) return false;
+        bool racked = y.Has("site_rack") && y.Env.Width >= main.x + WorksTrunk;
+        double start = TrunkStart(y, racked, out double trunk), end = y.Env.MaxX, front = WorksFront(y);
+        double apron = y.Roads && y.Env.Height >= main.y + FacilityRoad + 36 ? 14 : 0;
+        double road = y.CrossRoad(front + apron);
+        double t = front + apron + (road > 0 ? road + 1.5 : 0);
+        double header = t + main.y + .5 + WorksRackWidth * .5;
+        racked &= header + WorksRackWidth * .5 <= y.Env.MaxY;
+        double cursor = start, right = trunk;
+        // 同じ深さにある設備は、奥の共通ラックへそれぞれ枝管を渡す。
+        bool Process(string part)
+        {
+            if (!y.Sizes.TryGetValue(part, out var size)) return false;
+            double at = t + main.y - size.y * .5;
+            foreach (var (lo, hi) in y.Stretches(at - size.y * .5, size.y))
+            {
+                double s = Math.Max(lo, cursor) + size.x * .5;
+                if (s + size.x * .5 > hi + 1e-6 || !y.Put(part, s, at, 0, -1)) continue;
+                if (racked) Link(y, "site_branch", s, at, RackPipeLift, s, header, RackPipeLift);
+                right = s + size.x * .5;
+                cursor = right + 4;
+                return true;
+            }
+            return false;
+        }
+        if (!Process("site_main")) return CompactWorks(y, "site_main", main, "site_tank", "site_cracker", "site_flare");
+        Process("site_cracker");
+        if (cursor + main.x + 20 <= end && Process("site_main")) Process("site_cracker");
+        if (y.Sizes.TryGetValue("site_flare", out var flare))
+        {
+            cursor = Math.Max(cursor + 3, end - flare.x - 1);
+            Process("site_flare");
+        }
+
+        var roads = new List<double>();
+        double first = header;
+        if (apron > 0)
+        {
+            double after = FrontRow(y, front, 5, out _, "site_loading", "site_office");
+            var loading = y.Plan.Props.Find(prop => prop.Part == "site_loading");
+            if (loading != null)
+            {
+                var at = y.F.Local(loading.Position);
+                // 出荷場の中央は積込み架台。ローリーは架台の脇を間口方向に通る。
+                if (y.Has("site_tanker"))
+                {
+                    y.Add("site_tanker", at.X, at.Y + 2.15, 1, 0, false);
+                    var truck = y.Plan.Props[y.Plan.Props.Count - 1];
+                    truck.Use = TankerLoading;
+                    truck.Lift = .15f;
+                    truck.Scale = Vector3.one * .85f;
+                }
+                first = front + apron - 2;
+                if (racked)
+                {
+                    Run(y, "site_rack", trunk, first, at.X, first);
+                    Link(y, "site_branch", at.X, at.Y, RackPipeLift, at.X, first, RackPipeLift);
+                }
+                roads.Add(front + apron);
+            }
+            Parking(y, seed, after, front, Math.Min(end, after + 12 * LotStallWidth), front + LotStallDepth + LotAisle, 1);
+        }
+
+        if (racked) y.Take(TrunkStrip(y, trunk, header));
+        double last = header;
+        for (int row = 0; row < 3; row++)
+        {
+            double tankFront = header + WorksRackWidth * .5 + .5;
+            var tanks = new List<Coordinate>();
+            double depth = y.Row(tankFront, "site_tank", 3, 0, tanks);
+            if (depth == 0 && row > 0) { y.DropCrossRoad(); break; }
+            if (racked)
+            {
+                foreach (var tank in tanks)
+                {
+                    Link(y, "site_branch", tank.X, tank.Y - depth * .25, RackPipeLift, tank.X, header, RackPipeLift, (tank.X, tank.Y));
+                    right = Math.Max(right, tank.X);
+                }
+                Run(y, "site_rack", trunk, header, right, header);
+                last = header;
+            }
+            if (depth == 0) break;
+            t = tankFront + depth + 1;
+            y.SpineTo(t);
+            if (row == 2 || t + FacilityRoad + WorksRackWidth + depth + 3 > y.Env.MaxY || y.CrossRoad(t) == 0) break;
+            roads.Add(t);
+            header = t + FacilityRoad + 1 + WorksRackWidth * .5;
+            right = trunk;
+        }
+        if (racked && last > first) Trunk(y, trunk, first, last, roads);
+        Lawn(y, seed, 3);
         return true;
     }
 
