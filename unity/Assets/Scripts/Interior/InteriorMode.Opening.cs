@@ -15,6 +15,8 @@ public sealed partial class InteriorMode
     private const float CinemaBarRatio = 0.125f;
     private const float CutFadeOutDuration = 0.6f;
     private const float CutFadeInDuration = 1.0f;
+    // 連続カットの終端で減速と重ねる暗転時間。フェードインと対称にして、動きながら暗転して止まるようにする。
+    private const float CutMoveFadeOutDuration = 1.0f;
     private const float CinemaBarRetractDuration = 0.9f;
     private const float OpeningFocalLength = 50f;
     private const float OpeningAperture = 4f;
@@ -29,6 +31,7 @@ public sealed partial class InteriorMode
     private static readonly Vector3 OpeningSkyline = OpeningBackWallTrophy + Vector3.forward * .14f;
 
     // 場面 1 以降。場面 0 は暗転のまま歓迎の字幕だけを出す。Tauri の字幕の場面(OpeningCaption.tsx)と数を揃える。
+    // 場面 2 の右壁は中央の地図(Z=-0.92..+0.52)を外し、扉側(Z=-1.86..-2.66)へ寄った3列のプレートを左から右へ映す。
     private static readonly OpeningScene[] OpeningScenes =
     {
         new OpeningScene(captionAfterCuts: true,
@@ -38,8 +41,8 @@ public sealed partial class InteriorMode
         new OpeningScene(captionAfterCuts: false,
             new OpeningCut(new Vector3(-2.62f, 2.55f, 1.95f), new Vector3(-2.62f, 1.05f, 1.95f),
                 new Vector3(-3.4f, 2.4f, 2.15f), new Vector3(-3.4f, .92f, 2.15f), 6f),
-            new OpeningCut(new Vector3(2.52f, 1.66f, .6f), new Vector3(2.52f, 1.66f, -2.5f),
-                new Vector3(3.72f, 1.62f, .6f), new Vector3(3.72f, 1.62f, -2.5f), 6f),
+            new OpeningCut(new Vector3(2.57f, 1.66f, -1.72f), new Vector3(2.57f, 1.66f, -2.60f),
+                new Vector3(3.72f, 1.66f, -1.95f), new Vector3(3.72f, 1.66f, -2.60f), 5f),
             new OpeningCut(new Vector3(-1.99f, 1.66f, -2.6f), new Vector3(-1.99f, 1.66f, -.7f),
                 new Vector3(-3.19f, 1.62f, -2.6f), new Vector3(-3.19f, 1.62f, -.7f), 6f)),
         new OpeningScene(captionAfterCuts: false,
@@ -110,7 +113,7 @@ public sealed partial class InteriorMode
         }
     }
 
-    /// <summary>カットを順に映す。各カットは暗転してから始め、映し終えた構図のまま次の場面を待つ。</summary>
+    /// <summary>カットを順に映す。連続カット間は終端の減速と重ねて暗転し、最終カットは映し終えた構図のまま次の場面を待つ。</summary>
     private IEnumerator PlayOpeningScene(OpeningScene scene, int sceneGen, Action captionReady, Action cutsFinished)
     {
         Func<bool> cancelled = () => OpeningSceneCancelled(sceneGen);
@@ -129,8 +132,10 @@ public sealed partial class InteriorMode
             ApplyOpeningCut(cut, 0f);
             if (i == 0 && !scene.CaptionAfterCuts) captionReady();
 
+            bool fadeOutAtEnd = i + 1 < scene.Cuts.Length;
+            float total = cut.MoveDelay + cut.MoveDuration;
             float elapsed = 0f;
-            while (elapsed < cut.MoveDelay + cut.MoveDuration)
+            while (elapsed < total)
             {
                 if (cancelled())
                 {
@@ -138,14 +143,43 @@ public sealed partial class InteriorMode
                     yield break;
                 }
                 elapsed += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
-                SetFadeAlpha(1f - SmoothStep01(elapsed / CutFadeInDuration));
-                ApplyOpeningCut(cut, SmoothStep01((elapsed - cut.MoveDelay) / cut.MoveDuration));
+                float fadeInAlpha = 1f - SmoothStep01(elapsed / CutFadeInDuration);
+                float fadeOutAlpha = fadeOutAtEnd
+                    ? SmoothStep01((elapsed - (total - CutMoveFadeOutDuration)) / CutMoveFadeOutDuration)
+                    : 0f;
+                SetFadeAlpha(Mathf.Max(fadeInAlpha, fadeOutAlpha));
+                ApplyOpeningCut(cut, EvaluateOpeningCutProgress(cut, elapsed));
                 yield return null;
             }
+            if (fadeOutAtEnd) SetFadeAlpha(1f);
         }
         FinishOpeningScene(sceneGen);
         if (scene.CaptionAfterCuts) captionReady();
         else cutsFinished?.Invoke();
+    }
+
+    // 暗転明けと同時に動き出すカットは、フェードインに合わせて巡航速度まで加速し、終端も減速しながら止める。
+    private static float EvaluateOpeningCutProgress(OpeningCut cut, float elapsed)
+    {
+        float moveElapsed = elapsed - cut.MoveDelay;
+        if (cut.MoveDelay > 0f) return SmoothStep01(moveElapsed / cut.MoveDuration);
+        return TrapezoidProgress(moveElapsed, cut.MoveDuration, CutFadeInDuration, CutMoveFadeOutDuration);
+    }
+
+    private static float TrapezoidProgress(float elapsed, float duration, float easeIn, float easeOut)
+    {
+        if (duration <= 0f) return 1f;
+        float t = Mathf.Clamp(elapsed, 0f, duration);
+        float a = Mathf.Clamp(easeIn, 0f, duration * 0.5f);
+        float d = Mathf.Clamp(easeOut, 0f, duration * 0.5f);
+        float cruising = duration - 0.5f * (a + d);
+        if (t < a) return (0.5f * t * t / a) / cruising;
+        if (t > duration - d)
+        {
+            float r = duration - t;
+            return 1f - (0.5f * r * r / d) / cruising;
+        }
+        return (t - 0.5f * a) / cruising;
     }
 
     private void FinishOpeningScene(int sceneGen)

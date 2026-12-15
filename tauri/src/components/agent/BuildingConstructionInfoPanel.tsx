@@ -1,7 +1,7 @@
 /**
  * Building construction information component
  *
- * Displayed in the detail panel for planned, under-construction, or demolishing agents, etc.
+ * Displayed in the construction tab when the construction sign is not shown (demolishing buildings, non-building agents, etc.).
  * Shows estimated construction cost and time. Building area, height, and floor area are left to the
  * construction sign and the building info tab.
  * During construction/demolition, also fetches cost per epoch and remaining epochs.
