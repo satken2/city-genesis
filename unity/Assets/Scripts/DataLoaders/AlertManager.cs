@@ -22,10 +22,11 @@ using UnityEngine.UI;
 /// Display method
 /// --------
 /// Place Images on a ScreenSpaceOverlay Canvas, as ZoneManager / ResourceManager do.
-/// Update() uses Camera.WorldToScreenPoint to convert world coordinates to screen coordinates
+/// LateUpdate() uses Camera.WorldToScreenPoint to convert world coordinates to screen coordinates
 /// and updates RectTransform.anchoredPosition. Icons therefore **always retain a constant
 /// screen size regardless of camera distance**. They are not children of buildings/roads, so
 /// VisualModeObject status changes and LOD unloading do not affect them.
+/// Hide the icon Canvas while InteriorMode is active so outdoor 2D icons do not bleed over room views.
 ///
 /// When several alert bits are set on one object, display the icons side by side.
 /// Center the fan-out with (i - (count-1)/2f) * spacing, as in ZoneManager.cs:763.
@@ -119,6 +120,10 @@ public class AlertManager : MonoBehaviour
 
     private bool _isVisible = true;
 
+    // Suppress 2D overlay icons while inside a room without changing the user/global toggle
+    // or hiding outdoor 3D fire/accident effects visible through windows.
+    private bool ShouldShowIcons => _isVisible && !InteriorMode.IsActive;
+
     /// <summary>
     /// Gets or sets alert visibility.
     /// </summary>
@@ -129,10 +134,7 @@ public class AlertManager : MonoBehaviour
         {
             if (_isVisible == value) return;
             _isVisible = value;
-            if (_uiCanvasRoot != null)
-            {
-                _uiCanvasRoot.SetActive(_isVisible);
-            }
+            SyncIconCanvasVisibility();
             if (FireEffectManager.Instance != null)
             {
                 FireEffectManager.Instance.IsVisible = _isVisible;
@@ -140,6 +142,16 @@ public class AlertManager : MonoBehaviour
             if (TrafficAccidentEffectManager.Instance != null)
                 TrafficAccidentEffectManager.Instance.IsVisible = _isVisible;
         }
+    }
+
+    private void SyncIconCanvasVisibility()
+    {
+        if (_uiCanvasRoot == null) return;
+        bool show = ShouldShowIcons;
+        if (_uiCanvasRoot.activeSelf == show) return;
+        _uiCanvasRoot.SetActive(show);
+        // Reproject immediately on reveal because camera pose may have changed while hidden.
+        if (show) _screenDirty = true;
     }
 
     /// <summary>
@@ -637,6 +649,12 @@ public class AlertManager : MonoBehaviour
     private void Update()
     {
         ProcessQueuedRequests();
+    }
+
+    private void LateUpdate()
+    {
+        // Sync after InteriorMode updates/coroutines so enter and exit transitions never flash icons for one frame.
+        SyncIconCanvasVisibility();
 
         if (_uiCanvasRoot == null || !_uiCanvasRoot.activeSelf) return;
         if (_entries.Count == 0) return;
@@ -742,7 +760,7 @@ public class AlertManager : MonoBehaviour
         _uiCanvas = Utils.CreateOverlayCanvas("AlertUICanvas", canvasSortingOrder, persistent: false); // In front of ZoneManager (60)
         _uiCanvasRoot = _uiCanvas.gameObject;
         _uiCanvasRect = _uiCanvasRoot.GetComponent<RectTransform>();
-        _uiCanvasRoot.SetActive(_isVisible);
+        _uiCanvasRoot.SetActive(ShouldShowIcons);
     }
 
     private static string MakeKey(string entityType, int id)
