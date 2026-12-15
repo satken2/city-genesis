@@ -4,7 +4,7 @@ Households obtain goods and services for daily life through the product market. 
 
 ## 11.1. Consumption budget
 
-Discretionary income (`discretionary_income`) represents the budget a household can spend in the market. Households reserve money for rent and basic security, then spend the remainder. Self-provision covers some minimum needs that cannot be purchased ([product market](09_product-market.md)).
+Discretionary income (`discretionary_income`) represents the budget a household can spend in the market. The budget is based on income, plus a small part of any savings beyond the household's basic security. It never exceeds the cash on hand after rent and that basic security are set aside. Self-provision covers some minimum needs that cannot be purchased ([product market](09_product-market.md)).
 
 ## 11.2. Demand categories
 
