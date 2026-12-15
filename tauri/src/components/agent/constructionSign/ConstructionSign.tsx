@@ -1,6 +1,6 @@
 /**
- * Construction sign shown in the agent detail panel, in place of the tabs, while a building is under
- * construction. The sign stands in the city, so its wording and design follow the city's naming language
+ * Construction sign shown in the agent detail panel, in place of the tabs, while a building is planned or
+ * under construction. The sign stands in the city, so its wording and design follow the city's naming language
  * rather than the UI language. It only rearranges data the panel already has.
  */
 import { useEffect, useState } from "react";

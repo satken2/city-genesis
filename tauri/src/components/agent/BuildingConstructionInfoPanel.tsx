@@ -2,7 +2,8 @@
  * Building construction information component
  *
  * Displayed in the detail panel for planned, under-construction, or demolishing agents, etc.
- * Shows building footprint area, height, total floor area, estimated construction cost and time.
+ * Shows estimated construction cost and time. Building area, height, and floor area are left to the
+ * construction sign and the building info tab.
  * During construction/demolition, also fetches cost per epoch and remaining epochs.
  * Uses ConstructionInfoCard, shared with path details, for the actual display.
  */
@@ -45,9 +46,6 @@ export function BuildingConstructionInfoPanel({
     <section className="agent-detail-section">
       <ConstructionInfoCard
         title={t("construction.info")}
-        buildingArea={agent.base_area ?? null}
-        totalHeight={agent.height ?? null}
-        totalFloorArea={agent.floor_area ?? null}
         estimatedCost={costData?.estimated_construction_cost ?? null}
         standardCost={costData?.standard_construction_cost ?? null}
         costRatioHelp={t("building_construction.costRatioHelp")}

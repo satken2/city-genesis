@@ -4,7 +4,8 @@ import { describeError } from "../../utils/errors";
  *
  * Dedicated panel in the window_type="agent_detail" popup window.
  * Displays the agent header (icon, status, name) and basic information.
- * While a building is under construction, a construction sign takes the place of the tabs.
+ * While a building is planned or under construction, a construction sign and the construction cost below it
+ * take the place of the tabs.
  *
  * Navigation:
  * Agent links navigate to another agent within the same panel. The back button returns to
@@ -511,7 +512,9 @@ export function AgentDetailPanel({
   ].includes(agentData.status);
 
   const showConstructionSign =
-    agentData.is_bd && agentData.status === STATUS_CONSTRUCTING && !isGradingVariant(agentData.variant);
+    agentData.is_bd &&
+    (isPreConstruction || agentData.status === STATUS_CONSTRUCTING) &&
+    !isGradingVariant(agentData.variant);
 
   const tabs: { id: string; label: string }[] = [];
   if (showConstructionSign) {
@@ -739,7 +742,10 @@ export function AgentDetailPanel({
       )}
 
       {showConstructionSign && (
-        <ConstructionSign agent={agentData} apiBaseUrl={apiBaseUrl} refreshKey={refreshKey} />
+        <>
+          <ConstructionSign agent={agentData} apiBaseUrl={apiBaseUrl} refreshKey={refreshKey} />
+          <BuildingConstructionInfoPanel agent={agentData} apiBaseUrl={apiBaseUrl} refreshKey={refreshKey} />
+        </>
       )}
 
       {/*
