@@ -50,7 +50,9 @@
     "statTraffic": "حوادث المرور",
     "statCrime": "الجرائم",
     "questCompleted": "أُنجزت!",
-    "questFailed": "انتهت المهلة"
+    "questFailed": "انتهت المهلة",
+    "autoRoad": "الطرق المخطط لها: {{count}}",
+    "autoFacility": "{{name}} – تم الإنشاء: {{count}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

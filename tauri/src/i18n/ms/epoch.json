@@ -50,7 +50,9 @@
     "statTraffic": "Kemalangan jalan raya",
     "statCrime": "Jenayah",
     "questCompleted": "Tercapai!",
-    "questFailed": "Tamat tempoh"
+    "questFailed": "Tamat tempoh",
+    "autoRoad": "Jalan dirancang: {{count}}",
+    "autoFacility": "{{name}} dibina: {{count}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

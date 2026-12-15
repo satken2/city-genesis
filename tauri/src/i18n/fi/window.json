@@ -66,7 +66,8 @@
     "property_edit": "Ominaisuuksien muokkaus",
     "city_expansion_proposal": "Kaupungin laajennusehdotus",
     "mayor_office_letter": "Pormestarin toimisto",
-    "mayor_office_name": "Kaupungin nimi"
+    "mayor_office_name": "Kaupungin nimi",
+    "city_facility_proposal": "Julkisten laitosten ehdotus"
   },
   "cityMap": {
     "layers": {

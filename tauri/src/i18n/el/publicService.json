@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "Κατώφλι δημόσιων κτιρίων",
     "repairThresholdPath": "Κατώφλι δρόμων",
     "unsavedChanges": "Υπάρχουν μη αποθηκευμένες αλλαγές",
-    "immigrationEnabled": "Να επιτρέπεται η μετανάστευση"
+    "immigrationEnabled": "Να επιτρέπεται η μετανάστευση",
+    "autoApprovalTitle": "Αυτόματη έγκριση",
+    "autoApprovalDescription": "Οι προτάσεις στο τέλος κάθε γύρου εγκρίνονται χωρίς επιβεβαίωση.",
+    "autoApproveExpansion": "Έγκριση αυτόματης επέκτασης δρόμων",
+    "autoApproveFacilities": "Έγκριση αυτόματης κατασκευής δημόσιων εγκαταστάσεων"
   },
   "publicServiceTrend": {
     "forecast": "Πρόβλεψη ζήτησης",

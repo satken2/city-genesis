@@ -50,7 +50,9 @@
     "statTraffic": "Dopravní nehody",
     "statCrime": "Kriminalita",
     "questCompleted": "Splněno!",
-    "questFailed": "Lhůta vypršela"
+    "questFailed": "Lhůta vypršela",
+    "autoRoad": "Naplánované silnice: {{count}}",
+    "autoFacility": "{{name}} – postaveno: {{count}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

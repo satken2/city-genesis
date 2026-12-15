@@ -52,7 +52,20 @@
       "legendArterial": "主干道",
       "legendLane": "支路",
       "legendParcel": "新建地块",
-      "suppressLabel": "暂时不再提示（{{epochs}} 个回合）"
+      "suppressLabel": "暂时不再提示（{{epochs}} 个回合）",
+      "autoApprove": "今后自动批准"
+    },
+    "facilityProposal": {
+      "message": "公共服务持续不足。是否建设以下公共设施？",
+      "reasonOutOfRange": "供应范围外有 {{count}} 个使用者",
+      "reasonShort": "仅满足了需求的 {{percent}}%",
+      "reasonSchool": "有 {{count}} 名儿童无法入学",
+      "cost": "预估费用 {{cost}}",
+      "acquisitions": "征地 {{count}} 块地块",
+      "total": "预估费用合计：{{cost}}",
+      "legendSite": "设施用地",
+      "legendRange": "供应范围",
+      "legendLine": "连接线路"
     }
   }
 }

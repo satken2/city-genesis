@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "Kamu binaları onarım eşiği",
     "repairThresholdPath": "Yollar onarım eşiği",
     "unsavedChanges": "Kaydedilmemiş değişiklikler var",
-    "immigrationEnabled": "Göçmen kabulüne izin ver"
+    "immigrationEnabled": "Göçmen kabulüne izin ver",
+    "autoApprovalTitle": "Otomatik onay",
+    "autoApprovalDescription": "Her turun sonunda gelen öneriler sorulmadan onaylanır.",
+    "autoApproveExpansion": "Otomatik yol genişletmeyi onayla",
+    "autoApproveFacilities": "Otomatik kamu tesisi inşasını onayla"
   },
   "publicServiceTrend": {
     "forecast": "Talep tahmini",

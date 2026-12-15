@@ -50,7 +50,9 @@
     "statTraffic": "Traffic Accidents",
     "statCrime": "Crime",
     "questCompleted": "Achieved!",
-    "questFailed": "Deadline passed"
+    "questFailed": "Deadline passed",
+    "autoRoad": "Roads planned: {{count}}",
+    "autoFacility": "{{name}} placed: {{count}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

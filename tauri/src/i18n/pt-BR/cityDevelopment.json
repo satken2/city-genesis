@@ -52,7 +52,20 @@
       "legendArterial": "Via arterial",
       "legendLane": "Rua local",
       "legendParcel": "Novos lotes",
-      "suppressLabel": "Não sugerir novamente por um tempo ({{epochs}} turnos)"
+      "suppressLabel": "Não sugerir novamente por um tempo ({{epochs}} turnos)",
+      "autoApprove": "Aprovar automaticamente daqui em diante"
+    },
+    "facilityProposal": {
+      "message": "Os serviços públicos continuam insuficientes. Construir as seguintes instalações públicas?",
+      "reasonOutOfRange": "{{count}} usuários estão fora da área atendida",
+      "reasonShort": "Apenas {{percent}}% da demanda é atendida",
+      "reasonSchool": "{{count}} crianças não conseguem vaga na escola",
+      "cost": "Custo est. {{cost}}",
+      "acquisitions": "Aquisição de terrenos: {{count}} lotes",
+      "total": "Custo total estimado: {{cost}}",
+      "legendSite": "Terreno da instalação",
+      "legendRange": "Área atendida",
+      "legendLine": "Linha de conexão"
     }
   }
 }

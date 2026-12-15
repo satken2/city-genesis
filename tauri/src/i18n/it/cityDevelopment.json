@@ -52,7 +52,20 @@
       "legendArterial": "Arteria principale",
       "legendLane": "Strada locale",
       "legendParcel": "Nuovi lotti",
-      "suppressLabel": "Non proporre di nuovo per un po' ({{epochs}} turni)"
+      "suppressLabel": "Non proporre di nuovo per un po' ({{epochs}} turni)",
+      "autoApprove": "Approva automaticamente d'ora in poi"
+    },
+    "facilityProposal": {
+      "message": "I servizi pubblici continuano a essere insufficienti. Costruire le seguenti strutture pubbliche?",
+      "reasonOutOfRange": "{{count}} utenti sono fuori dall'area servita",
+      "reasonShort": "Viene coperto solo il {{percent}}% della domanda",
+      "reasonSchool": "{{count}} bambini non trovano posto a scuola",
+      "cost": "Costo stim. {{cost}}",
+      "acquisitions": "Acquisizione dei terreni: {{count}} lotti",
+      "total": "Costo totale stimato: {{cost}}",
+      "legendSite": "Area della struttura",
+      "legendRange": "Area servita",
+      "legendLine": "Linea di collegamento"
     }
   }
 }

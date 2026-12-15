@@ -66,7 +66,8 @@
     "property_edit": "Редактирование свойств",
     "city_expansion_proposal": "Предложение по расширению города",
     "mayor_office_letter": "Кабинет мэра",
-    "mayor_office_name": "Название города"
+    "mayor_office_name": "Название города",
+    "city_facility_proposal": "Предложение по муниципальным объектам"
   },
   "cityMap": {
     "layers": {

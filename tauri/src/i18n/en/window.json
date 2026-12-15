@@ -66,7 +66,8 @@
     "property_edit": "Edit Properties",
     "city_expansion_proposal": "City Expansion Proposal",
     "mayor_office_letter": "Mayor's Office",
-    "mayor_office_name": "City Name"
+    "mayor_office_name": "City Name",
+    "city_facility_proposal": "Public Facility Proposal"
   },
   "cityMap": {
     "layers": {

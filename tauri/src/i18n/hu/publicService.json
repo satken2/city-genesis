@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "Középületek felújítási küszöbe",
     "repairThresholdPath": "Utak felújítási küszöbe",
     "unsavedChanges": "Nem mentett változtatások vannak",
-    "immigrationEnabled": "Bevándorlás engedélyezése"
+    "immigrationEnabled": "Bevándorlás engedélyezése",
+    "autoApprovalTitle": "Automatikus jóváhagyás",
+    "autoApprovalDescription": "A körök végén megjelenő javaslatokat kérdés nélkül jóváhagyja.",
+    "autoApproveExpansion": "Az automatikus útbővítés jóváhagyása",
+    "autoApproveFacilities": "A közlétesítmények automatikus építésének jóváhagyása"
   },
   "publicServiceTrend": {
     "forecast": "Várható kereslet",

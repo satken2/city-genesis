@@ -52,7 +52,20 @@
       "legendArterial": "主幹道",
       "legendLane": "支路",
       "legendParcel": "新建地塊",
-      "suppressLabel": "暫時不再提示（{{epochs}} 個回合）"
+      "suppressLabel": "暫時不再提示（{{epochs}} 個回合）",
+      "autoApprove": "今後自動核准"
+    },
+    "facilityProposal": {
+      "message": "公共服務持續不足。是否建設以下公共設施？",
+      "reasonOutOfRange": "供應範圍外有 {{count}} 個使用者",
+      "reasonShort": "僅滿足了需求的 {{percent}}%",
+      "reasonSchool": "有 {{count}} 名兒童無法入學",
+      "cost": "預估費用 {{cost}}",
+      "acquisitions": "徵地 {{count}} 塊地塊",
+      "total": "預估費用合計：{{cost}}",
+      "legendSite": "設施用地",
+      "legendRange": "供應範圍",
+      "legendLine": "連接線路"
     }
   }
 }

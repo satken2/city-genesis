@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "Праг за обществени сгради",
     "repairThresholdPath": "Праг за пътища",
     "unsavedChanges": "Има незапазени промени",
-    "immigrationEnabled": "Разрешаване на имиграцията"
+    "immigrationEnabled": "Разрешаване на имиграцията",
+    "autoApprovalTitle": "Автоматично одобрение",
+    "autoApprovalDescription": "Предложенията в края на всеки ход се одобряват без потвърждение.",
+    "autoApproveExpansion": "Одобрявай автоматичното разширяване на пътища",
+    "autoApproveFacilities": "Одобрявай автоматичното строителство на обществени обекти"
   },
   "publicServiceTrend": {
     "forecast": "Прогноза за търсенето",

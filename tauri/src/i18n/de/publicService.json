@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "Schwellenwert öffentliche Gebäude",
     "repairThresholdPath": "Schwellenwert Straßen",
     "unsavedChanges": "Es gibt ungespeicherte Änderungen",
-    "immigrationEnabled": "Zuwanderung erlauben"
+    "immigrationEnabled": "Zuwanderung erlauben",
+    "autoApprovalTitle": "Automatische Genehmigung",
+    "autoApprovalDescription": "Vorschläge am Ende jeder Runde werden ohne Rückfrage genehmigt.",
+    "autoApproveExpansion": "Automatischen Straßenausbau genehmigen",
+    "autoApproveFacilities": "Automatischen Bau öffentlicher Einrichtungen genehmigen"
   },
   "publicServiceTrend": {
     "forecast": "Nachfrageprognose",

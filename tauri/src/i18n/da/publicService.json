@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "Tærskel for offentlige bygninger",
     "repairThresholdPath": "Tærskel for veje",
     "unsavedChanges": "Du har ændringer, der ikke er gemt",
-    "immigrationEnabled": "Tillad tilflytning"
+    "immigrationEnabled": "Tillad tilflytning",
+    "autoApprovalTitle": "Automatisk godkendelse",
+    "autoApprovalDescription": "Forslag i slutningen af hver runde godkendes uden at spørge.",
+    "autoApproveExpansion": "Godkend automatisk vejudbygning",
+    "autoApproveFacilities": "Godkend automatisk opførelse af offentlige anlæg"
   },
   "publicServiceTrend": {
     "forecast": "Forventet efterspørgsel",

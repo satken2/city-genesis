@@ -50,7 +50,9 @@
     "statTraffic": "Verkeersongevallen",
     "statCrime": "Criminaliteit",
     "questCompleted": "Behaald!",
-    "questFailed": "Termijn verstreken"
+    "questFailed": "Termijn verstreken",
+    "autoRoad": "Geplande wegen: {{count}}",
+    "autoFacility": "{{name}} geplaatst: {{count}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

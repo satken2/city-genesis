@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "Práh oprav veřejných budov",
     "repairThresholdPath": "Práh oprav silnic",
     "unsavedChanges": "Máte neuložené změny",
-    "immigrationEnabled": "Povolit přistěhovalectví"
+    "immigrationEnabled": "Povolit přistěhovalectví",
+    "autoApprovalTitle": "Automatické schvalování",
+    "autoApprovalDescription": "Návrhy na konci každého kola se schválí bez potvrzení.",
+    "autoApproveExpansion": "Schvalovat automatické rozšiřování silnic",
+    "autoApproveFacilities": "Schvalovat automatickou výstavbu veřejných zařízení"
   },
   "publicServiceTrend": {
     "forecast": "Odhad poptávky",

@@ -52,7 +52,20 @@
       "legendArterial": "幹線道路",
       "legendLane": "路地",
       "legendParcel": "新規区画",
-      "suppressLabel": "しばらく提案しない（{{epochs}}ターン）"
+      "suppressLabel": "しばらく提案しない（{{epochs}}ターン）",
+      "autoApprove": "今後は自動で承認する"
+    },
+    "facilityProposal": {
+      "message": "公共サービスが足りない状態が続いています。以下の公共施設を建設しませんか？",
+      "reasonOutOfRange": "供給範囲の外に利用者が {{count}} 件あります",
+      "reasonShort": "需要の {{percent}}% しか供給できていません",
+      "reasonSchool": "学校に入れない子どもが {{count}} 人います",
+      "cost": "推定費用 {{cost}}",
+      "acquisitions": "用地買収 {{count}} 区画",
+      "total": "推定費用の合計: {{cost}}",
+      "legendSite": "施設の敷地",
+      "legendRange": "供給範囲",
+      "legendLine": "接続の線"
     }
   }
 }

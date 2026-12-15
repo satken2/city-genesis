@@ -52,7 +52,20 @@
       "legendArterial": "Hovedvej",
       "legendLane": "Lokalgade",
       "legendParcel": "Nye grunde",
-      "suppressLabel": "Foreslå ikke igen i et stykke tid ({{epochs}} runder)"
+      "suppressLabel": "Foreslå ikke igen i et stykke tid ({{epochs}} runder)",
+      "autoApprove": "Godkend automatisk fremover"
+    },
+    "facilityProposal": {
+      "message": "De offentlige ydelser slår stadig ikke til. Skal følgende offentlige anlæg bygges?",
+      "reasonOutOfRange": "{{count}} brugere ligger uden for forsyningsområdet",
+      "reasonShort": "Kun {{percent}} % af efterspørgslen dækkes",
+      "reasonSchool": "{{count}} børn kan ikke få en skoleplads",
+      "cost": "Ansl. omkostning {{cost}}",
+      "acquisitions": "Arealerhvervelse: {{count}} grunde",
+      "total": "Samlet anslået omkostning: {{cost}}",
+      "legendSite": "Anlæggets grund",
+      "legendRange": "Forsyningsområde",
+      "legendLine": "Tilslutningsledning"
     }
   }
 }

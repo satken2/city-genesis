@@ -66,7 +66,8 @@
     "property_edit": "แก้ไขคุณสมบัติ",
     "city_expansion_proposal": "ข้อเสนอการขยายเมือง",
     "mayor_office_letter": "ห้องนายกเทศมนตรี",
-    "mayor_office_name": "ชื่อเมือง"
+    "mayor_office_name": "ชื่อเมือง",
+    "city_facility_proposal": "ข้อเสนอการสร้างอาคารสาธารณะ"
   },
   "cityMap": {
     "layers": {

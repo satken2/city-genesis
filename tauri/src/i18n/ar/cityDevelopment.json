@@ -52,7 +52,20 @@
       "legendArterial": "طريق رئيسي",
       "legendLane": "شارع محلي",
       "legendParcel": "قطع جديدة",
-      "suppressLabel": "عدم الاقتراح لفترة ({{epochs}} جولات)"
+      "suppressLabel": "عدم الاقتراح لفترة ({{epochs}} جولات)",
+      "autoApprove": "الموافقة تلقائيًا من الآن فصاعدًا"
+    },
+    "facilityProposal": {
+      "message": "لا تزال الخدمات العامة غير كافية. هل تريد بناء المنشآت العامة التالية؟",
+      "reasonOutOfRange": "{{count}} مستخدمين خارج نطاق الخدمة",
+      "reasonShort": "يُلبّى {{percent}}% فقط من الطلب",
+      "reasonSchool": "{{count}} أطفال لا يجدون مقعدًا في المدرسة",
+      "cost": "التكلفة التقديرية {{cost}}",
+      "acquisitions": "استملاك الأراضي: {{count}} قطع أرض",
+      "total": "إجمالي التكلفة التقديرية: {{cost}}",
+      "legendSite": "موقع المنشأة",
+      "legendRange": "نطاق الخدمة",
+      "legendLine": "خط التوصيل"
     }
   }
 }

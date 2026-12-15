@@ -52,7 +52,20 @@
       "legendArterial": "Магістраль",
       "legendLane": "Провулок",
       "legendParcel": "Нові ділянки",
-      "suppressLabel": "Не пропонувати деякий час (ходів: {{epochs}})"
+      "suppressLabel": "Не пропонувати деякий час (ходів: {{epochs}})",
+      "autoApprove": "Надалі схвалювати автоматично"
+    },
+    "facilityProposal": {
+      "message": "Муніципальних послуг досі бракує. Збудувати такі муніципальні об'єкти?",
+      "reasonOutOfRange": "Поза зоною обслуговування: {{count}} споживачів",
+      "reasonShort": "Покрито лише {{percent}}% попиту",
+      "reasonSchool": "Дітей без місця в школі: {{count}}",
+      "cost": "Оцінка {{cost}}",
+      "acquisitions": "Викуп землі: ділянок {{count}}",
+      "total": "Загальна оцінка вартості: {{cost}}",
+      "legendSite": "Ділянка об'єкта",
+      "legendRange": "Зона обслуговування",
+      "legendLine": "Лінія підключення"
     }
   }
 }

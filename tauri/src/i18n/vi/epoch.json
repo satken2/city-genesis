@@ -50,7 +50,9 @@
     "statTraffic": "Tai nạn giao thông",
     "statCrime": "Tội phạm",
     "questCompleted": "Đã đạt!",
-    "questFailed": "Hết hạn"
+    "questFailed": "Hết hạn",
+    "autoRoad": "Đã quy hoạch {{count}} đường",
+    "autoFacility": "Đã đặt {{count}} {{name}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

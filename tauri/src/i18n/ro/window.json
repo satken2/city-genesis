@@ -66,7 +66,8 @@
     "property_edit": "Editarea proprietăților",
     "city_expansion_proposal": "Propunere de extindere a orașului",
     "mayor_office_letter": "Biroul primarului",
-    "mayor_office_name": "Numele orașului"
+    "mayor_office_name": "Numele orașului",
+    "city_facility_proposal": "Propunere de facilități publice"
   },
   "cityMap": {
     "layers": {

@@ -52,7 +52,20 @@
       "legendArterial": "Pääkatu",
       "legendLane": "Paikalliskatu",
       "legendParcel": "Uudet tontit",
-      "suppressLabel": "Älä ehdota hetkeen uudelleen ({{epochs}} vuoroa)"
+      "suppressLabel": "Älä ehdota hetkeen uudelleen ({{epochs}} vuoroa)",
+      "autoApprove": "Hyväksy jatkossa automaattisesti"
+    },
+    "facilityProposal": {
+      "message": "Julkiset palvelut eivät edelleenkään riitä. Rakennetaanko seuraavat julkiset laitokset?",
+      "reasonOutOfRange": "{{count}} käyttäjää on palvelualueen ulkopuolella",
+      "reasonShort": "Kysynnästä katetaan vain {{percent}} %",
+      "reasonSchool": "{{count}} lasta ei pääse kouluun",
+      "cost": "Arv. kustannus {{cost}}",
+      "acquisitions": "Maanhankinta: {{count}} tonttia",
+      "total": "Arvioidut kokonaiskustannukset: {{cost}}",
+      "legendSite": "Laitoksen tontti",
+      "legendRange": "Palvelualue",
+      "legendLine": "Liitäntälinja"
     }
   }
 }

@@ -52,7 +52,20 @@
       "legendArterial": "Hovedvei",
       "legendLane": "Lokalgate",
       "legendParcel": "Nye tomter",
-      "suppressLabel": "Ikke foreslå igjen på en stund ({{epochs}} runder)"
+      "suppressLabel": "Ikke foreslå igjen på en stund ({{epochs}} runder)",
+      "autoApprove": "Godkjenn automatisk heretter"
+    },
+    "facilityProposal": {
+      "message": "De offentlige tjenestene strekker fortsatt ikke til. Bygge følgende offentlige anlegg?",
+      "reasonOutOfRange": "{{count}} brukere er utenfor forsyningsområdet",
+      "reasonShort": "Bare {{percent}} % av etterspørselen dekkes",
+      "reasonSchool": "{{count}} barn får ikke skoleplass",
+      "cost": "Ansl. kostnad {{cost}}",
+      "acquisitions": "Grunnerverv: {{count}} tomter",
+      "total": "Samlet anslått kostnad: {{cost}}",
+      "legendSite": "Anleggets tomt",
+      "legendRange": "Forsyningsområde",
+      "legendLine": "Tilkoblingsledning"
     }
   }
 }

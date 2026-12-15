@@ -50,7 +50,9 @@
     "statTraffic": "Пътни произшествия",
     "statCrime": "Престъпност",
     "questCompleted": "Изпълнена!",
-    "questFailed": "Срокът изтече"
+    "questFailed": "Срокът изтече",
+    "autoRoad": "Планирани пътища: {{count}}",
+    "autoFacility": "{{name}} – поставени: {{count}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

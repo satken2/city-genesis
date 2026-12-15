@@ -50,7 +50,9 @@
     "statTraffic": "Verkehrsunfälle",
     "statCrime": "Kriminalität",
     "questCompleted": "Erreicht!",
-    "questFailed": "Frist abgelaufen"
+    "questFailed": "Frist abgelaufen",
+    "autoRoad": "Geplante Straßen: {{count}}",
+    "autoFacility": "{{name}} errichtet: {{count}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

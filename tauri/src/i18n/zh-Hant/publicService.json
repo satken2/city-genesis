@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "公共建築維修閾值",
     "repairThresholdPath": "道路維修閾值",
     "unsavedChanges": "有未儲存的變更",
-    "immigrationEnabled": "允許移民遷入"
+    "immigrationEnabled": "允許移民遷入",
+    "autoApprovalTitle": "自動核准",
+    "autoApprovalDescription": "回合結束時提出的建議將不經確認直接核准。",
+    "autoApproveExpansion": "核准道路自動擴展",
+    "autoApproveFacilities": "核准公共設施自動建設"
   },
   "publicServiceTrend": {
     "forecast": "需求預測",

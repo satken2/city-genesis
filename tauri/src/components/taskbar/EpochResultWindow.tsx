@@ -134,11 +134,20 @@ type ScoreLatest = {
   city_score_traffic_penalty: number;
 };
 
+/** Construction registered without asking because the player auto-approves end-of-epoch proposals. */
+export type AutoConstruction = {
+  kind: "road" | "facility";
+  /** Building variant when kind is "facility". */
+  variant: number | null;
+  count: number;
+};
+
 export type EpochReport = {
   construction_progress: ConstructionProgressItem[];
   construction_projects: ConstructionProjectReport[];
   population: PopulationReport;
   statistics: StatisticsReport;
+  auto_constructions?: AutoConstruction[];
 };
 
 type EpochResultWindowProps = {

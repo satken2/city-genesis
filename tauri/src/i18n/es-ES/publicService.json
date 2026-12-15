@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "Umbral de edificios públicos",
     "repairThresholdPath": "Umbral de vías",
     "unsavedChanges": "Hay cambios sin guardar",
-    "immigrationEnabled": "Permitir inmigración"
+    "immigrationEnabled": "Permitir inmigración",
+    "autoApprovalTitle": "Aprobación automática",
+    "autoApprovalDescription": "Las propuestas del final de cada turno se aprueban sin pedir confirmación.",
+    "autoApproveExpansion": "Aprobar la ampliación automática de vías",
+    "autoApproveFacilities": "Aprobar la construcción automática de instalaciones públicas"
   },
   "publicServiceTrend": {
     "forecast": "Demanda prevista",

@@ -146,3 +146,43 @@
 .expansion-proposal__actions .expansion-proposal__primary:hover:not(:disabled) {
   background: var(--ui-key-on-hover);
 }
+
+.expansion-proposal__items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.expansion-proposal__item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+  color: var(--ui-text-label);
+}
+
+.expansion-proposal__item-name {
+  color: var(--ui-text);
+  font-weight: 600;
+}
+
+.expansion-proposal__item-cost {
+  margin-inline-start: auto;
+}
+
+.expansion-proposal__swatch--site {
+  height: 0.75rem;
+  background: rgba(166, 227, 161, 0.45);
+  border: 1px solid rgba(166, 227, 161, 0.95);
+}
+
+.expansion-proposal__swatch--range {
+  height: 0.75rem;
+  border: 1px dashed rgba(137, 180, 250, 0.9);
+}
+
+.expansion-proposal__swatch--line {
+  background: rgba(243, 139, 168, 0.95);
+}

@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "公共建物 補修閾値",
     "repairThresholdPath": "道路 補修閾値",
     "unsavedChanges": "未保存の変更があります",
-    "immigrationEnabled": "移民の受け入れを許可"
+    "immigrationEnabled": "移民の受け入れを許可",
+    "autoApprovalTitle": "自動承認",
+    "autoApprovalDescription": "ターンの終わりに出る提案を、確認せずにそのまま承認します。",
+    "autoApproveExpansion": "道路の自動拡張を承認する",
+    "autoApproveFacilities": "公共施設の自動建設を承認する"
   },
   "publicServiceTrend": {
     "forecast": "需要見込み",

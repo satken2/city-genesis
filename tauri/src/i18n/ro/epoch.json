@@ -50,7 +50,9 @@
     "statTraffic": "Accidente rutiere",
     "statCrime": "Criminalitate",
     "questCompleted": "Îndeplinită!",
-    "questFailed": "Termen depășit"
+    "questFailed": "Termen depășit",
+    "autoRoad": "Drumuri planificate: {{count}}",
+    "autoFacility": "{{name}} amplasate: {{count}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

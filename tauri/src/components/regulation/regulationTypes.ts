@@ -40,7 +40,18 @@ export type RegulationsData = {
   pension_benefit_ratio: number;
   cash_payment_ratio: number;
   livelihood_assistance_ratio: number;
+  // Register end-of-epoch proposals without asking
+  auto_approve_expansion: boolean;
+  auto_approve_facilities: boolean;
 };
+
+/** Draft auto-approval settings for end-of-epoch proposals. */
+export type AutoApprovalRegulations = {
+  auto_approve_expansion: boolean;
+  auto_approve_facilities: boolean;
+};
+
+export type AutoApprovalKey = keyof AutoApprovalRegulations;
 
 /**
  * Draft social security policy values.

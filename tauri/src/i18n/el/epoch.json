@@ -50,7 +50,9 @@
     "statTraffic": "Τροχαία ατυχήματα",
     "statCrime": "Εγκληματικότητα",
     "questCompleted": "Επιτεύχθηκε!",
-    "questFailed": "Η προθεσμία έληξε"
+    "questFailed": "Η προθεσμία έληξε",
+    "autoRoad": "Σχεδιασμένοι δρόμοι: {{count}}",
+    "autoFacility": "{{name}} – τοποθετήθηκαν: {{count}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

@@ -50,7 +50,9 @@
     "statTraffic": "交通事故",
     "statCrime": "犯罪",
     "questCompleted": "達成！",
-    "questFailed": "已逾期"
+    "questFailed": "已逾期",
+    "autoRoad": "已規劃道路 {{count}} 條",
+    "autoFacility": "已設置{{name}} {{count}} 處"
   },
   "epochProgress": {
     "counter": "{{step}}（{{index}}/{{count}}）",

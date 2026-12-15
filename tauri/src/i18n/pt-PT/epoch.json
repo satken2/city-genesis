@@ -50,7 +50,9 @@
     "statTraffic": "Acidentes de viação",
     "statCrime": "Criminalidade",
     "questCompleted": "Concluída!",
-    "questFailed": "Prazo expirado"
+    "questFailed": "Prazo expirado",
+    "autoRoad": "Vias planeadas: {{count}}",
+    "autoFacility": "{{name}} instalado(s): {{count}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

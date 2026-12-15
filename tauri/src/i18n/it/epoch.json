@@ -50,7 +50,9 @@
     "statTraffic": "Incidenti stradali",
     "statCrime": "Criminalità",
     "questCompleted": "Raggiunto!",
-    "questFailed": "Scaduto"
+    "questFailed": "Scaduto",
+    "autoRoad": "Strade pianificate: {{count}}",
+    "autoFacility": "{{name}} realizzati: {{count}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

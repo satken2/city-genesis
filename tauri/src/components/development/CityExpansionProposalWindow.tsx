@@ -2,6 +2,7 @@
  * エポック終了時の自動都市拡張提案ウィンドウ。
  * 民間建設できる空き地が少ないときに画面中央へ開き、拡張する幹線・路地・土地区画を
  * 2D地図上にプレビュー表示する。OK を押すとそのまま道路の計画登録と区画作成を実行する。
+ * 「今後は自動で承認する」は今回の提案を承認し、以後の提案を窓を出さずに承認する設定(規制ウィンドウで戻せる)を入れる。
  *
  * ウィンドウは閉じても再利用されるため、proposal_id が変わるたびに内部状態と地図表示範囲を初期化する。
  */
@@ -111,11 +112,18 @@ export function CityExpansionProposalWindow({ apiBaseUrl, proposal, onClose }: P
     await onClose();
   }, [apiBaseUrl, onClose, proposalId, submitting, suppress]);
 
-  const handleApply = useCallback(async () => {
+  const handleApply = useCallback(async (autoApprove: boolean) => {
     if (!proposal || submitting !== null) return;
     setSubmitting("apply");
     setError(null);
     try {
+      if (autoApprove) {
+        await fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/city/regulations"), {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ auto_approve_expansion: true }),
+        });
+      }
       await fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/city-development/expansion-proposal/apply"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -233,10 +241,17 @@ export function CityExpansionProposalWindow({ apiBaseUrl, proposal, onClose }: P
           </button>
           <button
             type="button"
+            disabled={busy}
+            onClick={() => void handleApply(true)}
+          >
+            {t("cityDevelopment.proposal.autoApprove")}
+          </button>
+          <button
+            type="button"
             className="expansion-proposal__primary"
             data-guide="expansion.apply"
             disabled={busy}
-            onClick={() => void handleApply()}
+            onClick={() => void handleApply(false)}
           >
             {submitting === "apply" ? t("cityDevelopment.creating") : t("common.ok")}
           </button>

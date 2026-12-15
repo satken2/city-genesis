@@ -66,7 +66,8 @@
     "property_edit": "Edit properti",
     "city_expansion_proposal": "Usulan Perluasan Kota",
     "mayor_office_letter": "Ruang Wali Kota",
-    "mayor_office_name": "Nama Kota"
+    "mayor_office_name": "Nama Kota",
+    "city_facility_proposal": "Usulan Fasilitas Umum"
   },
   "cityMap": {
     "layers": {

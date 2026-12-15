@@ -5,6 +5,7 @@ import { emit } from "@tauri-apps/api/event";
 import { MAX_UNVERIFIED_POPULATION } from "../constants";
 import type { EpochReport } from "../components/taskbar/EpochResultWindow";
 import type { ExpansionProposal } from "../components/development/CityExpansionProposalWindow";
+import type { FacilityProposal } from "../components/development/CityFacilityProposalWindow";
 import type { QuestNotification } from "../types";
 import { showUnlockedAchievements, takeUnlockedAchievements } from "./achievements";
 import { buildApiUrl, fetchApi } from "./api";
@@ -33,6 +34,7 @@ type EpochResponse = {
   completed_quests?: QuestNotification[];
   failed_quests?: QuestNotification[];
   expansion_proposal?: ExpansionProposal | null;
+  facility_proposal?: FacilityProposal | null;
 };
 
 /**
@@ -144,6 +146,12 @@ export async function executeEpochs(options: {
       await invoke("open_registered_window", {
         windowType: "city_expansion_proposal",
         params: { extra: { proposal: data.expansion_proposal } },
+      });
+    }
+    if (data.facility_proposal) {
+      await invoke("open_registered_window", {
+        windowType: "city_facility_proposal",
+        params: { extra: { proposal: data.facility_proposal } },
       });
     }
     await presentation.finish();

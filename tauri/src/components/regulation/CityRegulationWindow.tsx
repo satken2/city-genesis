@@ -2,8 +2,8 @@ import { describeError } from "../../utils/errors";
 /**
  * Regulations window component
  *
- * Manages citywide regulations and policies across four tabs: labor and social security, traffic regulations,
- * building regulations (including repair settings), and immigration policy.
+ * Manages citywide regulations and policies across five tabs: labor and social security, traffic regulations,
+ * building regulations (including repair settings), immigration policy, and auto-approval of end-of-epoch proposals.
  * This component handles data retrieval, draft values, saving, and tab switching; components under `tabs/`
  * render each tab as a stack of sections.
  *
@@ -12,8 +12,8 @@ import { describeError } from "../../utils/errors";
  *
  * Two save destinations:
  * - PATCH /api/v1/city: speed limits (max_speed) and repair thresholds (repair_threshold*).
- * - PATCH /api/v1/city/regulations: working hours, building regulations, immigration regulations, and social
- *   security policies.
+ * - PATCH /api/v1/city/regulations: working hours, building regulations, immigration regulations, social
+ *   security policies, and auto-approval settings.
  */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -24,6 +24,8 @@ import tabSound from "../../assets/sounds/object-5.opus";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import type { PathMasterEntry } from "../../types";
 import type {
+  AutoApprovalKey,
+  AutoApprovalRegulations,
   BuildingRegKey,
   CityData,
   ImmigrationRegulations,
@@ -36,6 +38,7 @@ import { FALLBACK_SPEED_LIMIT, TrafficTab } from "./tabs/TrafficTab";
 import { BUILDING_REG_KEYS, BuildingRegulationTab, type RepairTarget } from "./tabs/BuildingRegulationTab";
 import { IMMIGRATION_SCALAR_KEYS, ImmigrationTab } from "./tabs/ImmigrationTab";
 import { LaborTab, WELFARE_KEYS, type WelfareKey } from "./tabs/LaborTab";
+import { AUTO_APPROVAL_KEYS, AutomationTab } from "./tabs/AutomationTab";
 import "./CityRegulationWindow.css";
 import { useHintbarText } from "../../utils/hintbar";
 
@@ -44,6 +47,7 @@ const TABS = [
   { id: "traffic", labelKey: "regulation.trafficTitle" },
   { id: "building", labelKey: "regulation.buildingRegulationTitle" },
   { id: "immigration", labelKey: "regulation.immigrationTitle" },
+  { id: "automation", labelKey: "regulation.autoApprovalTitle" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -105,6 +109,9 @@ export function CityRegulationWindow({
   const [pendingWelfare, setPendingWelfare] = useState<Partial<WelfareRegulations>>({});
 
   const [pendingWorkHours, setPendingWorkHours] = useState<number | null>(null);
+
+  const [cityAutoApproval, setCityAutoApproval] = useState<AutoApprovalRegulations | null>(null);
+  const [pendingAutoApproval, setPendingAutoApproval] = useState<Partial<AutoApprovalRegulations>>({});
 
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -185,6 +192,12 @@ export function CityRegulationWindow({
           livelihood_assistance_ratio: regulationsRes.livelihood_assistance_ratio,
         });
         setPendingWelfare({});
+
+        setCityAutoApproval({
+          auto_approve_expansion: regulationsRes.auto_approve_expansion,
+          auto_approve_facilities: regulationsRes.auto_approve_facilities,
+        });
+        setPendingAutoApproval({});
       } catch (err) {
         if (!controller.signal.aborted) {
           setError(describeError(err));
@@ -254,6 +267,10 @@ export function CityRegulationWindow({
     setPendingWelfare((prev) => ({ ...prev, [key]: apiValue }));
   }, []);
 
+  const handleAutoApprovalChange = useCallback((key: AutoApprovalKey, value: boolean) => {
+    setPendingAutoApproval((prev) => ({ ...prev, [key]: value }));
+  }, []);
+
   /* ==== Unsaved change detection ==== */
 
   /**
@@ -294,12 +311,17 @@ export function CityRegulationWindow({
       cityWelfare != null &&
       WELFARE_KEYS.some((key) => (pendingWelfare[key] ?? cityWelfare[key]) !== cityWelfare[key]);
 
+    const automation =
+      cityAutoApproval != null &&
+      AUTO_APPROVAL_KEYS.some((key) => (pendingAutoApproval[key] ?? cityAutoApproval[key]) !== cityAutoApproval[key]);
+
     const workHours = pendingWorkHours != null && pendingWorkHours !== cityRegulations?.work_hours;
     return {
       labor: workHours || welfare,
       traffic: speed,
       building: building || repair,
       immigration,
+      automation,
     };
   }, [
     pendingWorkHours,
@@ -314,6 +336,8 @@ export function CityRegulationWindow({
     cityImmigration,
     pendingWelfare,
     cityWelfare,
+    pendingAutoApproval,
+    cityAutoApproval,
   ]);
 
   const hasUnsavedChanges = TABS.some((tab) => dirtyTabs[tab.id]);
@@ -364,6 +388,11 @@ export function CityRegulationWindow({
           regulationPayload[key] = pendingWelfare[key] ?? cityWelfare[key];
         }
       }
+      if (cityAutoApproval) {
+        for (const key of AUTO_APPROVAL_KEYS) {
+          regulationPayload[key] = pendingAutoApproval[key] ?? cityAutoApproval[key];
+        }
+      }
 
       await Promise.all([
         fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/city/"), {
@@ -396,6 +425,8 @@ export function CityRegulationWindow({
     pendingImmigration,
     cityWelfare,
     pendingWelfare,
+    cityAutoApproval,
+    pendingAutoApproval,
     onClose,
   ]);
 
@@ -405,7 +436,7 @@ export function CityRegulationWindow({
     return <div className="regulation-window__error">{error}</div>;
   }
 
-  if (pathVariants.length === 0 || !cityRegulations || !cityImmigration || !cityWelfare || highSkillBoundary === null) {
+  if (pathVariants.length === 0 || !cityRegulations || !cityImmigration || !cityWelfare || !cityAutoApproval || highSkillBoundary === null) {
     return <div className="regulation-window__loading">{t("common.loading")}</div>;
   }
 
@@ -471,6 +502,13 @@ export function CityRegulationWindow({
             onNumberChange={handleImmNumberChange}
             onBoolChange={handleImmBoolChange}
             onSkillThresholdChange={handleSkillThresholdChange}
+          />
+        )}
+        {activeTab === "automation" && (
+          <AutomationTab
+            cityAutoApproval={cityAutoApproval}
+            pendingAutoApproval={pendingAutoApproval}
+            onChange={handleAutoApprovalChange}
           />
         )}
       </div>

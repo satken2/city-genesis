@@ -52,7 +52,20 @@
       "legendArterial": "Huvudgata",
       "legendLane": "Lokalgata",
       "legendParcel": "Nya tomter",
-      "suppressLabel": "Föreslå inte igen på ett tag ({{epochs}} omgångar)"
+      "suppressLabel": "Föreslå inte igen på ett tag ({{epochs}} omgångar)",
+      "autoApprove": "Godkänn automatiskt hädanefter"
+    },
+    "facilityProposal": {
+      "message": "De offentliga tjänsterna räcker fortfarande inte. Bygga följande offentliga anläggningar?",
+      "reasonOutOfRange": "{{count}} användare ligger utanför försörjningsområdet",
+      "reasonShort": "Endast {{percent}} % av efterfrågan täcks",
+      "reasonSchool": "{{count}} barn får ingen skolplats",
+      "cost": "Uppsk. kostnad {{cost}}",
+      "acquisitions": "Markförvärv: {{count}} tomter",
+      "total": "Total uppskattad kostnad: {{cost}}",
+      "legendSite": "Anläggningens tomt",
+      "legendRange": "Försörjningsområde",
+      "legendLine": "Anslutningsledning"
     }
   }
 }

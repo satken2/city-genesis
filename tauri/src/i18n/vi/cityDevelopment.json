@@ -52,7 +52,20 @@
       "legendArterial": "Đường trục chính",
       "legendLane": "Đường nhánh",
       "legendParcel": "Lô đất mới",
-      "suppressLabel": "Tạm thời không đề xuất nữa ({{epochs}} lượt)"
+      "suppressLabel": "Tạm thời không đề xuất nữa ({{epochs}} lượt)",
+      "autoApprove": "Tự động phê duyệt từ nay"
+    },
+    "facilityProposal": {
+      "message": "Dịch vụ công cộng tiếp tục thiếu hụt. Xây dựng các công trình công cộng sau?",
+      "reasonOutOfRange": "{{count}} người dùng nằm ngoài phạm vi cung cấp",
+      "reasonShort": "Chỉ đáp ứng được {{percent}}% nhu cầu",
+      "reasonSchool": "{{count}} trẻ em không có chỗ học",
+      "cost": "Ước tính {{cost}}",
+      "acquisitions": "Thu mua đất: {{count}} lô đất",
+      "total": "Tổng chi phí ước tính: {{cost}}",
+      "legendSite": "Khu đất công trình",
+      "legendRange": "Phạm vi cung cấp",
+      "legendLine": "Đường kết nối"
     }
   }
 }

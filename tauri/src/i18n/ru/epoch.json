@@ -50,7 +50,9 @@
     "statTraffic": "ДТП",
     "statCrime": "Преступность",
     "questCompleted": "Выполнено!",
-    "questFailed": "Срок истёк"
+    "questFailed": "Срок истёк",
+    "autoRoad": "Запланировано дорог: {{count}}",
+    "autoFacility": "Построено ({{name}}): {{count}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

@@ -52,7 +52,20 @@
       "legendArterial": "Hlavní silnice",
       "legendLane": "Místní ulice",
       "legendParcel": "Nové parcely",
-      "suppressLabel": "Nějakou dobu znovu nenavrhovat ({{epochs}} kol)"
+      "suppressLabel": "Nějakou dobu znovu nenavrhovat ({{epochs}} kol)",
+      "autoApprove": "Nadále schvalovat automaticky"
+    },
+    "facilityProposal": {
+      "message": "Veřejných služeb stále není dost. Postavit následující veřejná zařízení?",
+      "reasonOutOfRange": "Mimo oblast obsluhy: {{count}} odběratelů",
+      "reasonShort": "Pokryto jen {{percent}} % poptávky",
+      "reasonSchool": "Dětí bez místa ve škole: {{count}}",
+      "cost": "Odhad {{cost}}",
+      "acquisitions": "Výkup pozemků: {{count}} parcel",
+      "total": "Celkové odhadované náklady: {{cost}}",
+      "legendSite": "Pozemek zařízení",
+      "legendRange": "Oblast obsluhy",
+      "legendLine": "Přípojka"
     }
   }
 }

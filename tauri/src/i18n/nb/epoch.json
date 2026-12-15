@@ -50,7 +50,9 @@
     "statTraffic": "Trafikkulykker",
     "statCrime": "Kriminalitet",
     "questCompleted": "Fullført!",
-    "questFailed": "Fristen er ute"
+    "questFailed": "Fristen er ute",
+    "autoRoad": "Planlagte veier: {{count}}",
+    "autoFacility": "{{name}} plassert: {{count}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

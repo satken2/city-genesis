@@ -66,7 +66,8 @@
     "property_edit": "Tulajdonságok szerkesztése",
     "city_expansion_proposal": "Városbővítési javaslat",
     "mayor_office_letter": "Polgármesteri iroda",
-    "mayor_office_name": "Város neve"
+    "mayor_office_name": "Város neve",
+    "city_facility_proposal": "Közlétesítmény-javaslat"
   },
   "cityMap": {
     "layers": {

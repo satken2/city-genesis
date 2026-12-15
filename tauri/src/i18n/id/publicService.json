@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "Ambang perbaikan bangunan umum",
     "repairThresholdPath": "Ambang perbaikan jalan",
     "unsavedChanges": "Ada perubahan yang belum disimpan",
-    "immigrationEnabled": "Izinkan penerimaan pendatang"
+    "immigrationEnabled": "Izinkan penerimaan pendatang",
+    "autoApprovalTitle": "Persetujuan otomatis",
+    "autoApprovalDescription": "Usulan di akhir setiap giliran disetujui tanpa konfirmasi.",
+    "autoApproveExpansion": "Setujui perluasan jalan otomatis",
+    "autoApproveFacilities": "Setujui pembangunan fasilitas umum otomatis"
   },
   "publicServiceTrend": {
     "forecast": "Perkiraan permintaan",

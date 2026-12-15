@@ -66,7 +66,8 @@
     "property_edit": "プロパティ編集",
     "city_expansion_proposal": "都市の拡張提案",
     "mayor_office_letter": "市長室",
-    "mayor_office_name": "都市名の変更"
+    "mayor_office_name": "都市名の変更",
+    "city_facility_proposal": "公共施設の建設提案"
   },
   "cityMap": {
     "layers": {

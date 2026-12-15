@@ -52,7 +52,20 @@
       "legendArterial": "Магистраль",
       "legendLane": "Переулок",
       "legendParcel": "Новые участки",
-      "suppressLabel": "Не предлагать некоторое время (ходов: {{epochs}})"
+      "suppressLabel": "Не предлагать некоторое время (ходов: {{epochs}})",
+      "autoApprove": "Впредь одобрять автоматически"
+    },
+    "facilityProposal": {
+      "message": "Муниципальных услуг по-прежнему не хватает. Построить следующие муниципальные объекты?",
+      "reasonOutOfRange": "Вне зоны обслуживания: {{count}} потребителей",
+      "reasonShort": "Покрыто лишь {{percent}}% спроса",
+      "reasonSchool": "Детей без места в школе: {{count}}",
+      "cost": "Оценка {{cost}}",
+      "acquisitions": "Выкуп земли: участков {{count}}",
+      "total": "Общая оценка стоимости: {{cost}}",
+      "legendSite": "Участок объекта",
+      "legendRange": "Зона обслуживания",
+      "legendLine": "Линия подключения"
     }
   }
 }

@@ -50,7 +50,9 @@
     "statTraffic": "Liikenneonnettomuudet",
     "statCrime": "Rikollisuus",
     "questCompleted": "Saavutettu!",
-    "questFailed": "Määräaika umpeutui"
+    "questFailed": "Määräaika umpeutui",
+    "autoRoad": "Suunnitellut tiet: {{count}}",
+    "autoFacility": "{{name}} sijoitettu: {{count}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

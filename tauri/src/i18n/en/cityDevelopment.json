@@ -52,7 +52,20 @@
       "legendArterial": "Arterial road",
       "legendLane": "Local street",
       "legendParcel": "New parcels",
-      "suppressLabel": "Don't suggest again for a while ({{epochs}} turns)"
+      "suppressLabel": "Don't suggest again for a while ({{epochs}} turns)",
+      "autoApprove": "Auto-approve from now on"
+    },
+    "facilityProposal": {
+      "message": "Public services keep falling short. Build the following public facilities?",
+      "reasonOutOfRange": "{{count}} users are outside the service range",
+      "reasonShort": "Only {{percent}}% of demand is supplied",
+      "reasonSchool": "{{count}} children cannot get into school",
+      "cost": "Est. cost {{cost}}",
+      "acquisitions": "Land acquisition: {{count}} parcels",
+      "total": "Total est. cost: {{cost}}",
+      "legendSite": "Facility site",
+      "legendRange": "Service range",
+      "legendLine": "Connection line"
     }
   }
 }

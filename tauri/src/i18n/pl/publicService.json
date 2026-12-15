@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "Próg napraw budynków publicznych",
     "repairThresholdPath": "Próg napraw dróg",
     "unsavedChanges": "Masz niezapisane zmiany",
-    "immigrationEnabled": "Zezwalaj na imigrację"
+    "immigrationEnabled": "Zezwalaj na imigrację",
+    "autoApprovalTitle": "Automatyczne zatwierdzanie",
+    "autoApprovalDescription": "Propozycje z końca każdej tury są zatwierdzane bez pytania.",
+    "autoApproveExpansion": "Zatwierdzaj automatyczną rozbudowę dróg",
+    "autoApproveFacilities": "Zatwierdzaj automatyczną budowę obiektów publicznych"
   },
   "publicServiceTrend": {
     "forecast": "Prognoza popytu",

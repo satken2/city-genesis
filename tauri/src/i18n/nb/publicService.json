@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "Terskel for offentlige bygninger",
     "repairThresholdPath": "Terskel for veier",
     "unsavedChanges": "Du har ulagrede endringer",
-    "immigrationEnabled": "Tillat innflytting"
+    "immigrationEnabled": "Tillat innflytting",
+    "autoApprovalTitle": "Automatisk godkjenning",
+    "autoApprovalDescription": "Forslag på slutten av hver runde godkjennes uten å spørre.",
+    "autoApproveExpansion": "Godkjenn automatisk veiutbygging",
+    "autoApproveFacilities": "Godkjenn automatisk bygging av offentlige anlegg"
   },
   "publicServiceTrend": {
     "forecast": "Forventet etterspørsel",

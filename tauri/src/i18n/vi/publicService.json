@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "Ngưỡng sửa chữa tòa nhà công cộng",
     "repairThresholdPath": "Ngưỡng sửa chữa đường",
     "unsavedChanges": "Có thay đổi chưa lưu",
-    "immigrationEnabled": "Cho phép tiếp nhận người nhập cư"
+    "immigrationEnabled": "Cho phép tiếp nhận người nhập cư",
+    "autoApprovalTitle": "Tự động phê duyệt",
+    "autoApprovalDescription": "Các đề xuất vào cuối mỗi lượt sẽ được phê duyệt mà không cần xác nhận.",
+    "autoApproveExpansion": "Phê duyệt tự động mở rộng đường",
+    "autoApproveFacilities": "Phê duyệt tự động xây công trình công cộng"
   },
   "publicServiceTrend": {
     "forecast": "Nhu cầu dự kiến",

@@ -52,7 +52,20 @@
       "legendArterial": "Droga główna",
       "legendLane": "Ulica lokalna",
       "legendParcel": "Nowe działki",
-      "suppressLabel": "Nie proponuj przez jakiś czas ({{epochs}} tur)"
+      "suppressLabel": "Nie proponuj przez jakiś czas ({{epochs}} tur)",
+      "autoApprove": "Odtąd zatwierdzaj automatycznie"
+    },
+    "facilityProposal": {
+      "message": "Usług publicznych wciąż brakuje. Zbudować poniższe obiekty publiczne?",
+      "reasonOutOfRange": "Poza zasięgiem obsługi: {{count}} odbiorców",
+      "reasonShort": "Pokryto tylko {{percent}}% popytu",
+      "reasonSchool": "Dzieci bez miejsca w szkole: {{count}}",
+      "cost": "Szac. koszt {{cost}}",
+      "acquisitions": "Wykup gruntu: działek {{count}}",
+      "total": "Łączny szacowany koszt: {{cost}}",
+      "legendSite": "Teren obiektu",
+      "legendRange": "Zasięg obsługi",
+      "legendLine": "Linia przyłączeniowa"
     }
   }
 }

@@ -50,7 +50,9 @@
     "statTraffic": "ДТП",
     "statCrime": "Злочинність",
     "questCompleted": "Виконано!",
-    "questFailed": "Термін минув"
+    "questFailed": "Термін минув",
+    "autoRoad": "Заплановано доріг: {{count}}",
+    "autoFacility": "Збудовано ({{name}}): {{count}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

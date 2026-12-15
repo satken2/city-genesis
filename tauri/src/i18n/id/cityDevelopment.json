@@ -52,7 +52,20 @@
       "legendArterial": "Jalan utama",
       "legendLane": "Jalan lokal",
       "legendParcel": "Kavling baru",
-      "suppressLabel": "Jangan sarankan lagi untuk sementara ({{epochs}} giliran)"
+      "suppressLabel": "Jangan sarankan lagi untuk sementara ({{epochs}} giliran)",
+      "autoApprove": "Setujui otomatis mulai sekarang"
+    },
+    "facilityProposal": {
+      "message": "Layanan publik terus kurang. Bangun fasilitas umum berikut?",
+      "reasonOutOfRange": "{{count}} pengguna berada di luar jangkauan layanan",
+      "reasonShort": "Hanya {{percent}}% permintaan yang terpenuhi",
+      "reasonSchool": "{{count}} anak tidak mendapat tempat di sekolah",
+      "cost": "Perk. biaya {{cost}}",
+      "acquisitions": "Pengadaan lahan: {{count}} kavling",
+      "total": "Total perkiraan biaya: {{cost}}",
+      "legendSite": "Lahan fasilitas",
+      "legendRange": "Jangkauan layanan",
+      "legendLine": "Jalur sambungan"
     }
   }
 }

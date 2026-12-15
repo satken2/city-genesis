@@ -50,7 +50,9 @@
     "statTraffic": "Accidents de la route",
     "statCrime": "Délinquance",
     "questCompleted": "Atteint !",
-    "questFailed": "Échéance dépassée"
+    "questFailed": "Échéance dépassée",
+    "autoRoad": "Routes planifiées : {{count}}",
+    "autoFacility": "{{name}} implanté(s) : {{count}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

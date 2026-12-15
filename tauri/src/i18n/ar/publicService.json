@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "حد إصلاح المباني العامة",
     "repairThresholdPath": "حد إصلاح الطرق",
     "unsavedChanges": "توجد تغييرات غير محفوظة",
-    "immigrationEnabled": "السماح بقبول المهاجرين"
+    "immigrationEnabled": "السماح بقبول المهاجرين",
+    "autoApprovalTitle": "الموافقة التلقائية",
+    "autoApprovalDescription": "تتم الموافقة على المقترحات المقدمة في نهاية كل جولة دون تأكيد.",
+    "autoApproveExpansion": "الموافقة على التوسعة التلقائية للطرق",
+    "autoApproveFacilities": "الموافقة على البناء التلقائي للمنشآت العامة"
   },
   "publicServiceTrend": {
     "forecast": "الطلب المتوقع",

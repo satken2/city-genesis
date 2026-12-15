@@ -52,7 +52,20 @@
       "legendArterial": "ถนนสายหลัก",
       "legendLane": "ถนนซอย",
       "legendParcel": "แปลงใหม่",
-      "suppressLabel": "ไม่ต้องแนะนำสักพัก ({{epochs}} เทิร์น)"
+      "suppressLabel": "ไม่ต้องแนะนำสักพัก ({{epochs}} เทิร์น)",
+      "autoApprove": "อนุมัติอัตโนมัติตั้งแต่นี้"
+    },
+    "facilityProposal": {
+      "message": "บริการสาธารณะยังไม่เพียงพอต่อเนื่อง ต้องการสร้างอาคารสาธารณะต่อไปนี้หรือไม่",
+      "reasonOutOfRange": "มีผู้ใช้ {{count}} รายอยู่นอกพื้นที่ให้บริการ",
+      "reasonShort": "จ่ายได้เพียง {{percent}}% ของความต้องการ",
+      "reasonSchool": "มีเด็ก {{count}} คนที่เข้าโรงเรียนไม่ได้",
+      "cost": "ค่าใช้จ่ายโดยประมาณ {{cost}}",
+      "acquisitions": "เวนคืนที่ดิน {{count}} แปลง",
+      "total": "ค่าใช้จ่ายรวมโดยประมาณ: {{cost}}",
+      "legendSite": "ที่ตั้งอาคาร",
+      "legendRange": "พื้นที่ให้บริการ",
+      "legendLine": "สายเชื่อมต่อ"
     }
   }
 }

@@ -66,7 +66,8 @@
     "property_edit": "Rediger egenskaper",
     "city_expansion_proposal": "Forslag til byutvidelse",
     "mayor_office_letter": "Ordførerens kontor",
-    "mayor_office_name": "Bynavn"
+    "mayor_office_name": "Bynavn",
+    "city_facility_proposal": "Forslag om offentlige anlegg"
   },
   "cityMap": {
     "layers": {

@@ -52,7 +52,20 @@
       "legendArterial": "Hauptstraße",
       "legendLane": "Nebenstraße",
       "legendParcel": "Neue Parzellen",
-      "suppressLabel": "Eine Weile nicht mehr vorschlagen ({{epochs}} Runden)"
+      "suppressLabel": "Eine Weile nicht mehr vorschlagen ({{epochs}} Runden)",
+      "autoApprove": "Künftig automatisch genehmigen"
+    },
+    "facilityProposal": {
+      "message": "Öffentliche Dienste reichen weiterhin nicht aus. Sollen die folgenden öffentlichen Einrichtungen gebaut werden?",
+      "reasonOutOfRange": "{{count}} Nutzer liegen außerhalb des Versorgungsbereichs",
+      "reasonShort": "Nur {{percent}} % der Nachfrage werden gedeckt",
+      "reasonSchool": "{{count}} Kinder bekommen keinen Schulplatz",
+      "cost": "Gesch. Kosten {{cost}}",
+      "acquisitions": "Grunderwerb: {{count}} Grundstücke",
+      "total": "Geschätzte Gesamtkosten: {{cost}}",
+      "legendSite": "Standort der Einrichtung",
+      "legendRange": "Versorgungsbereich",
+      "legendLine": "Anschlussleitung"
     }
   }
 }

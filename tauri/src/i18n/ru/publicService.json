@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "Порог ремонта муниципальных зданий",
     "repairThresholdPath": "Порог ремонта дорог",
     "unsavedChanges": "Есть несохранённые изменения",
-    "immigrationEnabled": "Разрешить приём иммигрантов"
+    "immigrationEnabled": "Разрешить приём иммигрантов",
+    "autoApprovalTitle": "Автоодобрение",
+    "autoApprovalDescription": "Предложения в конце каждого хода одобряются без подтверждения.",
+    "autoApproveExpansion": "Одобрять автоматическое расширение дорог",
+    "autoApproveFacilities": "Одобрять автоматическое строительство муниципальных объектов"
   },
   "publicServiceTrend": {
     "forecast": "Прогноз спроса",

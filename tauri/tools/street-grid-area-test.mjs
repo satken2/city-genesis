@@ -60,6 +60,11 @@ globalThis.fetch = async (url, init) => {
       ? { path_ids: [1], parcel_ids: [10], rejected: {}, blocks_added: 4 }
       : { suppressed: Boolean(body.suppress), cooldown_until_epoch: 8, cooldown_epochs: 5 });
   }
+  if (url.endsWith("/city/regulations")) {
+    const body = JSON.parse(init.body);
+    requests.push({ url, body });
+    return Response.json(body);
+  }
   if (url.includes("/city-development")) {
     const body = JSON.parse(init.body);
     requests.push({ url, body });
@@ -213,7 +218,7 @@ try {
     onClose: () => { closed += 1; },
   })));
   const suppressCheck = host.querySelector('.expansion-proposal__suppress input[type="checkbox"]');
-  const [cancelBtn, okBtn] = host.querySelectorAll(".expansion-proposal__actions button");
+  const [cancelBtn] = host.querySelectorAll(".expansion-proposal__actions button");
   assert.equal(suppressCheck.checked, false);
   await act(async () => suppressCheck.click());
   assert.equal(suppressCheck.checked, true);
@@ -229,10 +234,23 @@ try {
     onClose: () => { closed += 1; },
   })));
   assert.equal(host.querySelector('.expansion-proposal__suppress input[type="checkbox"]').checked, false);
-  await act(async () => host.querySelectorAll(".expansion-proposal__actions button")[1].click());
+  await act(async () => host.querySelector(".expansion-proposal__primary").click());
   assert.ok(requests.at(-1).url.endsWith("/expansion-proposal/apply"));
   assert.deepEqual(requests.at(-1).body, { proposal_id: "prop-2" });
   assert.equal(closed, 2);
+
+  // 「今後は自動で承認する」は自動承認の設定を入れてから apply を送る。
+  await act(async () => root.render(createElement(CityExpansionProposalWindow, {
+    apiBaseUrl: "http://fixture",
+    proposal: { ...proposal, proposal_id: "prop-3" },
+    onClose: () => { closed += 1; },
+  })));
+  await act(async () => host.querySelectorAll(".expansion-proposal__actions button")[1].click());
+  assert.ok(requests.at(-2).url.endsWith("/city/regulations"));
+  assert.deepEqual(requests.at(-2).body, { auto_approve_expansion: true });
+  assert.ok(requests.at(-1).url.endsWith("/expansion-proposal/apply"));
+  assert.deepEqual(requests.at(-1).body, { proposal_id: "prop-3" });
+  assert.equal(closed, 3);
 } finally {
   await act(async () => root.unmount());
   await window.happyDOM.close();

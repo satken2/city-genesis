@@ -66,7 +66,8 @@
     "property_edit": "تحرير الخصائص",
     "city_expansion_proposal": "مقترح توسعة المدينة",
     "mayor_office_letter": "مكتب العمدة",
-    "mayor_office_name": "اسم المدينة"
+    "mayor_office_name": "اسم المدينة",
+    "city_facility_proposal": "مقترح المنشآت العامة"
   },
   "cityMap": {
     "layers": {

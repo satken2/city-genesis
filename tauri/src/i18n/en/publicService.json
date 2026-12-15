@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "Public Building Threshold",
     "repairThresholdPath": "Road Threshold",
     "unsavedChanges": "You have unsaved changes",
-    "immigrationEnabled": "Allow immigration"
+    "immigrationEnabled": "Allow immigration",
+    "autoApprovalTitle": "Auto-Approval",
+    "autoApprovalDescription": "Approve the proposals made at the end of each turn without asking.",
+    "autoApproveExpansion": "Approve automatic road expansion",
+    "autoApproveFacilities": "Approve automatic public facility construction"
   },
   "publicServiceTrend": {
     "forecast": "Demand forecast",

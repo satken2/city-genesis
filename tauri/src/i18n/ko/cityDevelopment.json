@@ -52,7 +52,20 @@
       "legendArterial": "간선 도로",
       "legendLane": "이면 도로",
       "legendParcel": "신규 필지",
-      "suppressLabel": "당분간 제안하지 않기 ({{epochs}}턴)"
+      "suppressLabel": "당분간 제안하지 않기 ({{epochs}}턴)",
+      "autoApprove": "앞으로 자동 승인"
+    },
+    "facilityProposal": {
+      "message": "공공 서비스 부족이 계속되고 있습니다. 다음 공공시설을 건설하시겠습니까?",
+      "reasonOutOfRange": "공급 범위 밖에 이용자가 {{count}}곳 있습니다",
+      "reasonShort": "수요의 {{percent}}%만 공급되고 있습니다",
+      "reasonSchool": "학교에 들어가지 못한 아이가 {{count}}명 있습니다",
+      "cost": "예상 비용 {{cost}}",
+      "acquisitions": "용지 매입 {{count}}구획",
+      "total": "예상 비용 합계: {{cost}}",
+      "legendSite": "시설 부지",
+      "legendRange": "공급 범위",
+      "legendLine": "연결선"
     }
   }
 }

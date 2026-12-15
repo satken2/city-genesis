@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "Поріг для муніципальних будівель",
     "repairThresholdPath": "Поріг для доріг",
     "unsavedChanges": "Є незбережені зміни",
-    "immigrationEnabled": "Дозволити імміграцію"
+    "immigrationEnabled": "Дозволити імміграцію",
+    "autoApprovalTitle": "Автосхвалення",
+    "autoApprovalDescription": "Пропозиції наприкінці кожного ходу схвалюються без підтвердження.",
+    "autoApproveExpansion": "Схвалювати автоматичне розширення доріг",
+    "autoApproveFacilities": "Схвалювати автоматичне будівництво муніципальних об'єктів"
   },
   "publicServiceTrend": {
     "forecast": "Прогноз попиту",

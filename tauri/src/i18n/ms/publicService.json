@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "Ambang pembaikan bangunan awam",
     "repairThresholdPath": "Ambang pembaikan jalan",
     "unsavedChanges": "Ada perubahan yang belum disimpan",
-    "immigrationEnabled": "Benarkan kemasukan imigran"
+    "immigrationEnabled": "Benarkan kemasukan imigran",
+    "autoApprovalTitle": "Kelulusan automatik",
+    "autoApprovalDescription": "Cadangan pada akhir setiap giliran diluluskan tanpa pengesahan.",
+    "autoApproveExpansion": "Luluskan peluasan jalan automatik",
+    "autoApproveFacilities": "Luluskan pembinaan kemudahan awam automatik"
   },
   "publicServiceTrend": {
     "forecast": "Unjuran permintaan",

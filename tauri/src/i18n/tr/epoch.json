@@ -50,7 +50,9 @@
     "statTraffic": "Trafik kazaları",
     "statCrime": "Suç",
     "questCompleted": "Tamamlandı!",
-    "questFailed": "Süresi doldu"
+    "questFailed": "Süresi doldu",
+    "autoRoad": "Planlanan yollar: {{count}}",
+    "autoFacility": "{{name}} kuruldu: {{count}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

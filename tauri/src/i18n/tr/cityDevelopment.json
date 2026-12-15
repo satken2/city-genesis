@@ -52,7 +52,20 @@
       "legendArterial": "Ana cadde",
       "legendLane": "Ara sokak",
       "legendParcel": "Yeni parseller",
-      "suppressLabel": "Bir süre tekrar önerme ({{epochs}} tur)"
+      "suppressLabel": "Bir süre tekrar önerme ({{epochs}} tur)",
+      "autoApprove": "Bundan sonra otomatik onayla"
+    },
+    "facilityProposal": {
+      "message": "Kamu hizmetleri yetersiz kalmaya devam ediyor. Aşağıdaki kamu tesisleri inşa edilsin mi?",
+      "reasonOutOfRange": "Hizmet alanı dışında {{count}} kullanıcı var",
+      "reasonShort": "Talebin yalnızca %{{percent}} kadarı karşılanıyor",
+      "reasonSchool": "Okula giremeyen {{count}} çocuk var",
+      "cost": "Tahm. maliyet {{cost}}",
+      "acquisitions": "Arazi edinimi: {{count}} parsel",
+      "total": "Toplam tahmini maliyet: {{cost}}",
+      "legendSite": "Tesis arsası",
+      "legendRange": "Hizmet alanı",
+      "legendLine": "Bağlantı hattı"
     }
   }
 }

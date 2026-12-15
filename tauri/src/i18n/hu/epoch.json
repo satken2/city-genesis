@@ -50,7 +50,9 @@
     "statTraffic": "Közlekedési balesetek",
     "statCrime": "Bűnözés",
     "questCompleted": "Teljesítve!",
-    "questFailed": "Lejárt a határidő"
+    "questFailed": "Lejárt a határidő",
+    "autoRoad": "Tervezett utak: {{count}}",
+    "autoFacility": "{{name}} – elhelyezve: {{count}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "Soglia di riparazione edifici pubblici",
     "repairThresholdPath": "Soglia di riparazione strade",
     "unsavedChanges": "Ci sono modifiche non salvate",
-    "immigrationEnabled": "Consenti l'immigrazione"
+    "immigrationEnabled": "Consenti l'immigrazione",
+    "autoApprovalTitle": "Approvazione automatica",
+    "autoApprovalDescription": "Le proposte di fine turno vengono approvate senza chiedere conferma.",
+    "autoApproveExpansion": "Approva l'espansione automatica delle strade",
+    "autoApproveFacilities": "Approva la costruzione automatica di strutture pubbliche"
   },
   "publicServiceTrend": {
     "forecast": "Domanda prevista",

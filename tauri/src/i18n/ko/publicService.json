@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "공공 건물 보수 임계값",
     "repairThresholdPath": "도로 보수 임계값",
     "unsavedChanges": "저장되지 않은 변경 사항이 있습니다",
-    "immigrationEnabled": "이민 허용"
+    "immigrationEnabled": "이민 허용",
+    "autoApprovalTitle": "자동 승인",
+    "autoApprovalDescription": "턴이 끝날 때 나오는 제안을 확인 없이 그대로 승인합니다.",
+    "autoApproveExpansion": "도로 자동 확장 승인",
+    "autoApproveFacilities": "공공시설 자동 건설 승인"
   },
   "publicServiceTrend": {
     "forecast": "수요 전망",

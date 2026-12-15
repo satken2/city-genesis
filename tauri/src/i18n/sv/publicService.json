@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "Gräns för offentliga byggnader",
     "repairThresholdPath": "Gräns för vägar",
     "unsavedChanges": "Det finns osparade ändringar",
-    "immigrationEnabled": "Tillåt invandring"
+    "immigrationEnabled": "Tillåt invandring",
+    "autoApprovalTitle": "Automatiskt godkännande",
+    "autoApprovalDescription": "Förslag i slutet av varje omgång godkänns utan att fråga.",
+    "autoApproveExpansion": "Godkänn automatisk vägutbyggnad",
+    "autoApproveFacilities": "Godkänn automatiskt byggande av offentliga anläggningar"
   },
   "publicServiceTrend": {
     "forecast": "Prognos för efterfrågan",

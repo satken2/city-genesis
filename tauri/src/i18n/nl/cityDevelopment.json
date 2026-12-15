@@ -52,7 +52,20 @@
       "legendArterial": "Hoofdweg",
       "legendLane": "Lokale straat",
       "legendParcel": "Nieuwe kavels",
-      "suppressLabel": "Even niet opnieuw voorstellen ({{epochs}} beurten)"
+      "suppressLabel": "Even niet opnieuw voorstellen ({{epochs}} beurten)",
+      "autoApprove": "Voortaan automatisch goedkeuren"
+    },
+    "facilityProposal": {
+      "message": "Openbare diensten blijven tekortschieten. De volgende openbare voorzieningen bouwen?",
+      "reasonOutOfRange": "{{count}} gebruikers liggen buiten het verzorgingsgebied",
+      "reasonShort": "Slechts {{percent}}% van de vraag wordt gedekt",
+      "reasonSchool": "{{count}} kinderen kunnen niet naar school",
+      "cost": "Gesch. kosten {{cost}}",
+      "acquisitions": "Grondverwerving: {{count}} percelen",
+      "total": "Totale geschatte kosten: {{cost}}",
+      "legendSite": "Terrein van de voorziening",
+      "legendRange": "Verzorgingsgebied",
+      "legendLine": "Aansluitlijn"
     }
   }
 }

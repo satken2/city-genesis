@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "Prag de reparație – clădiri publice",
     "repairThresholdPath": "Prag de reparație – drumuri",
     "unsavedChanges": "Ai modificări nesalvate",
-    "immigrationEnabled": "Permite imigrația"
+    "immigrationEnabled": "Permite imigrația",
+    "autoApprovalTitle": "Aprobare automată",
+    "autoApprovalDescription": "Propunerile de la sfârșitul fiecărei ture sunt aprobate fără confirmare.",
+    "autoApproveExpansion": "Aprobă extinderea automată a drumurilor",
+    "autoApproveFacilities": "Aprobă construcția automată a facilităților publice"
   },
   "publicServiceTrend": {
     "forecast": "Cerere estimată",

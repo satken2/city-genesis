@@ -66,7 +66,8 @@
     "property_edit": "Chỉnh thuộc tính",
     "city_expansion_proposal": "Đề xuất mở rộng thành phố",
     "mayor_office_letter": "Văn phòng Thị trưởng",
-    "mayor_office_name": "Tên thành phố"
+    "mayor_office_name": "Tên thành phố",
+    "city_facility_proposal": "Đề xuất công trình công cộng"
   },
   "cityMap": {
     "layers": {

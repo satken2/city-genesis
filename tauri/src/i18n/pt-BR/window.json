@@ -66,7 +66,8 @@
     "property_edit": "Editar propriedades",
     "city_expansion_proposal": "Proposta de expansão urbana",
     "mayor_office_letter": "Gabinete do Prefeito",
-    "mayor_office_name": "Nome da cidade"
+    "mayor_office_name": "Nome da cidade",
+    "city_facility_proposal": "Proposta de instalações públicas"
   },
   "cityMap": {
     "layers": {

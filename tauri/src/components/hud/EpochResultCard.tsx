@@ -2,7 +2,8 @@
  * エポック結果カード(左上の常駐ウィンドウ)
  *
  * エポック実行後に、当月の季節イラストを背景にフェード表示しながら、年月と主要3指標(人口と増減・GDP・
- * 失業率)をアイコン付きで知らせ、SHOW_MS 後に自動で左へスライドアウトする。ホバー中はカウントを止め、
+ * 失業率)をアイコン付きで知らせ、SHOW_MS 後に自動で左へスライドアウトする。自動承認でエポック終了時に
+ * 登録した道路・公共施設があれば、指標の下に1行ずつ並べる。ホバー中はカウントを止め、
  * 離れると残り時間から再開する。クリックで同じ結果の全画面ウィンドウ(`epoch_result`)を開く。
  *
  * - 結果は `utils/epochExecution` の EPOCH_RESULT_EVENT で届く。新しい結果が届くと表示中のカードを置き換える。
@@ -14,6 +15,7 @@ import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 
+import { useMasterData } from "../../contexts/MasterDataContext";
 import { useCurrencyUnit } from "../../hooks/useCurrencyUnit";
 import { EPOCH_RESULT_EVENT, type EpochResultParams } from "../../utils/epochExecution";
 import { formatEpochMonth } from "../../utils/date";
@@ -41,6 +43,7 @@ export function EpochResultCard() {
   const { t, i18n } = useTranslation();
   useCurrencyUnit();
   const { visible } = useHudSession();
+  const masterData = useMasterData();
   const [card, setCard] = useState<Card | null>(null);
   const [leaving, setLeaving] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -103,6 +106,7 @@ export function EpochResultCard() {
   const unemploymentRate = report.statistics.unemployment_rate;
   const unemploymentText = `${(unemploymentRate * 100).toFixed(1)}%`;
   const unemploymentTone = unemploymentRate >= UNEMPLOYMENT_DANGER ? "danger" : unemploymentRate >= UNEMPLOYMENT_WARN ? "warn" : "normal";
+  const autoConstructions = report.auto_constructions ?? [];
 
   return (
     <div ref={panelRef} className="epoch-result-card-frame" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
@@ -137,6 +141,20 @@ export function EpochResultCard() {
             <span className={`epoch-result-card-stat-value epoch-result-card-stat-value--${unemploymentTone}`}>{unemploymentText}</span>
           </span>
         </span>
+        {autoConstructions.length > 0 && (
+          <span className="epoch-result-card-auto">
+            {autoConstructions.map((entry, index) => (
+              <span key={index} className="epoch-result-card-auto-item">
+                {entry.kind === "road"
+                  ? t("epochResult.autoRoad", { count: entry.count })
+                  : t("epochResult.autoFacility", {
+                    name: (entry.variant !== null && masterData?.agents?.[entry.variant]?.display_name) || `#${entry.variant}`,
+                    count: entry.count,
+                  })}
+              </span>
+            ))}
+          </span>
+        )}
       </button>
     </div>
   );

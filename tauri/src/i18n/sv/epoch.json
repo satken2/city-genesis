@@ -50,7 +50,9 @@
     "statTraffic": "Trafikolyckor",
     "statCrime": "Brott",
     "questCompleted": "Uppnått!",
-    "questFailed": "Tidsgränsen har passerat"
+    "questFailed": "Tidsgränsen har passerat",
+    "autoRoad": "Planerade vägar: {{count}}",
+    "autoFacility": "{{name}} placerade: {{count}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

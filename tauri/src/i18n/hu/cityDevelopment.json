@@ -52,7 +52,20 @@
       "legendArterial": "Főút",
       "legendLane": "Mellékutca",
       "legendParcel": "Új telkek",
-      "suppressLabel": "Egy ideig ne javasolja újra ({{epochs}} kör)"
+      "suppressLabel": "Egy ideig ne javasolja újra ({{epochs}} kör)",
+      "autoApprove": "Mostantól automatikus jóváhagyás"
+    },
+    "facilityProposal": {
+      "message": "A közszolgáltatások továbbra sem elegendők. Megépítsük a következő közlétesítményeket?",
+      "reasonOutOfRange": "A szolgáltatási körzeten kívül: {{count}} felhasználó",
+      "reasonShort": "A keresletnek csak {{percent}}%-a teljesül",
+      "reasonSchool": "Iskolai hely nélküli gyerekek: {{count}}",
+      "cost": "Becs. költség {{cost}}",
+      "acquisitions": "Telekvásárlás: {{count}} telek",
+      "total": "Becsült összköltség: {{cost}}",
+      "legendSite": "A létesítmény telke",
+      "legendRange": "Szolgáltatási körzet",
+      "legendLine": "Bekötővezeték"
     }
   }
 }

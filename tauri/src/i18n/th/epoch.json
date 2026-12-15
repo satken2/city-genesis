@@ -50,7 +50,9 @@
     "statTraffic": "อุบัติเหตุจราจร",
     "statCrime": "อาชญากรรม",
     "questCompleted": "สำเร็จ!",
-    "questFailed": "หมดเวลา"
+    "questFailed": "หมดเวลา",
+    "autoRoad": "วางแผนถนน {{count}} เส้น",
+    "autoFacility": "ตั้ง{{name}} {{count}} แห่ง"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

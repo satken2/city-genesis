@@ -66,7 +66,8 @@
     "property_edit": "Redigera egenskaper",
     "city_expansion_proposal": "Förslag på stadsutbyggnad",
     "mayor_office_letter": "Borgmästarens kontor",
-    "mayor_office_name": "Stadsnamn"
+    "mayor_office_name": "Stadsnamn",
+    "city_facility_proposal": "Förslag på offentliga anläggningar"
   },
   "cityMap": {
     "layers": {

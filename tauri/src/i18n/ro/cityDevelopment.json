@@ -52,7 +52,20 @@
       "legendArterial": "Arteră principală",
       "legendLane": "Stradă locală",
       "legendParcel": "Parcele noi",
-      "suppressLabel": "Nu mai propune o vreme ({{epochs}} ture)"
+      "suppressLabel": "Nu mai propune o vreme ({{epochs}} ture)",
+      "autoApprove": "Aprobă automat de acum înainte"
+    },
+    "facilityProposal": {
+      "message": "Serviciile publice sunt în continuare insuficiente. Construiți următoarele facilități publice?",
+      "reasonOutOfRange": "{{count}} utilizatori sunt în afara zonei deservite",
+      "reasonShort": "Se acoperă doar {{percent}}% din cerere",
+      "reasonSchool": "{{count}} copii nu găsesc loc la școală",
+      "cost": "Cost est. {{cost}}",
+      "acquisitions": "Achiziție de terenuri: {{count}} parcele",
+      "total": "Cost total estimat: {{cost}}",
+      "legendSite": "Terenul facilității",
+      "legendRange": "Zonă deservită",
+      "legendLine": "Linie de racordare"
     }
   }
 }

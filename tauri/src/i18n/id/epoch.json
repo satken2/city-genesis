@@ -50,7 +50,9 @@
     "statTraffic": "Kecelakaan lalu lintas",
     "statCrime": "Kejahatan",
     "questCompleted": "Tercapai!",
-    "questFailed": "Melewati tenggat"
+    "questFailed": "Melewati tenggat",
+    "autoRoad": "Jalan direncanakan: {{count}}",
+    "autoFacility": "{{name}} dibangun: {{count}}"
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",

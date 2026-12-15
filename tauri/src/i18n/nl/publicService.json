@@ -72,7 +72,11 @@
     "repairThresholdBuilding": "Herstelgrens openbare gebouwen",
     "repairThresholdPath": "Herstelgrens wegen",
     "unsavedChanges": "Je hebt niet-opgeslagen wijzigingen",
-    "immigrationEnabled": "Immigratie toestaan"
+    "immigrationEnabled": "Immigratie toestaan",
+    "autoApprovalTitle": "Automatische goedkeuring",
+    "autoApprovalDescription": "Voorstellen aan het einde van elke beurt worden zonder bevestiging goedgekeurd.",
+    "autoApproveExpansion": "Automatische wegenuitbreiding goedkeuren",
+    "autoApproveFacilities": "Automatische bouw van openbare voorzieningen goedkeuren"
   },
   "publicServiceTrend": {
     "forecast": "Verwachte vraag",
