@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Här bygger vi",
+    "name": "Projekt",
+    "use": "Användning",
+    "site": "Plats",
+    "owner": "Byggherre",
+    "cityOwner": "Kommunen",
+    "floors": "Våningar",
+    "floorsValue": "{{floors}}",
+    "height": "Byggnadshöjd",
+    "buildingArea": "Byggnadsarea",
+    "floorArea": "Bruttoarea",
+    "period": "Byggtid",
+    "permitNo": "Bygglov nr {{id}}",
+    "rendering": "Illustration",
+    "notice": "Obehöriga äga ej tillträde."
+  }
+}

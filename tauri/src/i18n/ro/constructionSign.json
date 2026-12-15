@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Autorizație de construire",
+    "name": "Obiectiv",
+    "use": "Destinație",
+    "site": "Amplasament",
+    "owner": "Beneficiar",
+    "cityOwner": "Primăria",
+    "floors": "Niveluri",
+    "floorsValue": "{{floors}}",
+    "height": "Înălțime",
+    "buildingArea": "Suprafață construită",
+    "floorArea": "Suprafață desfășurată",
+    "period": "Durata lucrărilor",
+    "permitNo": "Autorizația nr. {{id}}",
+    "rendering": "Randare",
+    "notice": "Accesul persoanelor străine pe șantier este interzis."
+  }
+}

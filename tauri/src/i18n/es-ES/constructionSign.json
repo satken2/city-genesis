@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Licencia de obras",
+    "name": "Obra",
+    "use": "Uso",
+    "site": "Emplazamiento",
+    "owner": "Promotor",
+    "cityOwner": "Ayuntamiento",
+    "floors": "Plantas",
+    "floorsValue": "{{floors}}",
+    "height": "Altura",
+    "buildingArea": "Superficie ocupada",
+    "floorArea": "Superficie construida",
+    "period": "Plazo de ejecución",
+    "permitNo": "Licencia n.º {{id}}",
+    "rendering": "Infografía",
+    "notice": "Prohibido el paso a toda persona ajena a la obra."
+  }
+}

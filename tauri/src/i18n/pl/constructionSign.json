@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Tu powstaje",
+    "name": "Inwestycja",
+    "use": "Przeznaczenie",
+    "site": "Lokalizacja",
+    "owner": "Inwestor",
+    "cityOwner": "Urząd Miasta",
+    "floors": "Kondygnacje",
+    "floorsValue": "{{floors}}",
+    "height": "Wysokość budynku",
+    "buildingArea": "Powierzchnia zabudowy",
+    "floorArea": "Powierzchnia całkowita",
+    "period": "Okres budowy",
+    "permitNo": "Pozwolenie na budowę nr {{id}}",
+    "rendering": "Wizualizacja",
+    "notice": "Teren budowy. Wstęp wzbroniony."
+  }
+}

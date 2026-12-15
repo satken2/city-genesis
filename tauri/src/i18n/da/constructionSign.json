@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Her bygges",
+    "name": "Projekt",
+    "use": "Anvendelse",
+    "site": "Placering",
+    "owner": "Bygherre",
+    "cityOwner": "Kommunen",
+    "floors": "Etager",
+    "floorsValue": "{{floors}}",
+    "height": "Bygningshøjde",
+    "buildingArea": "Bebygget areal",
+    "floorArea": "Etageareal",
+    "period": "Byggeperiode",
+    "permitNo": "Byggetilladelse nr. {{id}}",
+    "rendering": "Visualisering",
+    "notice": "Adgang forbudt for uvedkommende."
+  }
+}

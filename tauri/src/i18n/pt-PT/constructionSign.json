@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Licença de construção",
+    "name": "Obra",
+    "use": "Utilização",
+    "site": "Local",
+    "owner": "Dono da obra",
+    "cityOwner": "Câmara Municipal",
+    "floors": "Pisos",
+    "floorsValue": "{{floors}}",
+    "height": "Altura",
+    "buildingArea": "Área de implantação",
+    "floorArea": "Área bruta de construção",
+    "period": "Prazo de execução",
+    "permitNo": "Alvará n.º {{id}}",
+    "rendering": "Imagem ilustrativa",
+    "notice": "Proibida a entrada a pessoas estranhas à obra."
+  }
+}

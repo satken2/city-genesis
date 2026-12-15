@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Tähän rakennetaan",
+    "name": "Hanke",
+    "use": "Käyttötarkoitus",
+    "site": "Sijainti",
+    "owner": "Rakennuttaja",
+    "cityOwner": "Kaupunki",
+    "floors": "Kerroksia",
+    "floorsValue": "{{floors}}",
+    "height": "Rakennuksen korkeus",
+    "buildingArea": "Rakennusala",
+    "floorArea": "Kerrosala",
+    "period": "Rakennusaika",
+    "permitNo": "Rakennuslupa nro {{id}}",
+    "rendering": "Havainnekuva",
+    "notice": "Asiaton oleskelu työmaalla kielletty."
+  }
+}

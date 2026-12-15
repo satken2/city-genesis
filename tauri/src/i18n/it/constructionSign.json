@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Cantiere edile",
+    "name": "Opera",
+    "use": "Destinazione d'uso",
+    "site": "Ubicazione",
+    "owner": "Committente",
+    "cityOwner": "Comune",
+    "floors": "Piani fuori terra",
+    "floorsValue": "{{floors}}",
+    "height": "Altezza",
+    "buildingArea": "Superficie coperta",
+    "floorArea": "Superficie lorda",
+    "period": "Durata dei lavori",
+    "permitNo": "Permesso di costruire n. {{id}}",
+    "rendering": "Rendering",
+    "notice": "Vietato l'accesso ai non addetti ai lavori."
+  }
+}

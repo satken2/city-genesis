@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Permis de construire",
+    "name": "Projet",
+    "use": "Destination",
+    "site": "Adresse du terrain",
+    "owner": "Bénéficiaire",
+    "cityOwner": "Commune",
+    "floors": "Niveaux",
+    "floorsValue": "{{floors}}",
+    "height": "Hauteur",
+    "buildingArea": "Emprise au sol",
+    "floorArea": "Surface de plancher",
+    "period": "Durée des travaux",
+    "permitNo": "N° {{id}}",
+    "rendering": "Perspective",
+    "notice": "Droit de recours : le délai de recours contentieux est de deux mois à compter du premier jour d'une période continue de deux mois d'affichage sur le terrain du présent panneau."
+  }
+}

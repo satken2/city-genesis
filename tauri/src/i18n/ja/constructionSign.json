@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "建築計画のお知らせ",
+    "name": "建築物の名称",
+    "use": "用途",
+    "site": "建築場所",
+    "owner": "建築主",
+    "cityOwner": "市長",
+    "floors": "階数",
+    "floorsValue": "地上{{floors}}階",
+    "height": "高さ",
+    "buildingArea": "建築面積",
+    "floorArea": "延べ面積",
+    "period": "工事期間",
+    "permitNo": "第{{id}}号",
+    "rendering": "完成予想図",
+    "notice": "この標識は、中高層建築物の建築に係る紛争の予防と調整に関する条例に基づき設置したものです。"
+  }
+}

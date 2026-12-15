@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Biển báo công trình",
+    "name": "Tên công trình",
+    "use": "Công năng",
+    "site": "Địa điểm xây dựng",
+    "owner": "Chủ đầu tư",
+    "cityOwner": "UBND thành phố",
+    "floors": "Số tầng",
+    "floorsValue": "{{floors}}",
+    "height": "Chiều cao",
+    "buildingArea": "Diện tích xây dựng",
+    "floorArea": "Tổng diện tích sàn",
+    "period": "Thời gian thi công",
+    "permitNo": "Giấy phép xây dựng số {{id}}",
+    "rendering": "Phối cảnh",
+    "notice": "Công trường đang thi công. Cấm người không phận sự."
+  }
+}

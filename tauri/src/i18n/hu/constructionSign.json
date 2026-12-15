@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Itt épül",
+    "name": "Beruházás",
+    "use": "Rendeltetés",
+    "site": "Helyszín",
+    "owner": "Építtető",
+    "cityOwner": "Polgármesteri Hivatal",
+    "floors": "Szintek",
+    "floorsValue": "{{floors}}",
+    "height": "Épületmagasság",
+    "buildingArea": "Beépített terület",
+    "floorArea": "Bruttó szintterület",
+    "period": "Kivitelezés ideje",
+    "permitNo": "Építési engedély száma: {{id}}",
+    "rendering": "Látványterv",
+    "notice": "Építési terület! Idegeneknek belépni tilos!"
+  }
+}

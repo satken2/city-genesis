@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Yapı Bilgi Tabelası",
+    "name": "Proje",
+    "use": "Kullanım amacı",
+    "site": "Konum",
+    "owner": "Yapı sahibi",
+    "cityOwner": "Belediye",
+    "floors": "Kat sayısı",
+    "floorsValue": "{{floors}}",
+    "height": "Yükseklik",
+    "buildingArea": "Taban alanı",
+    "floorArea": "Toplam inşaat alanı",
+    "period": "İnşaat süresi",
+    "permitNo": "Ruhsat No: {{id}}",
+    "rendering": "Görselleştirme",
+    "notice": "Şantiye alanına girmek tehlikeli ve yasaktır."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Her bygger vi",
+    "name": "Prosjekt",
+    "use": "Formål",
+    "site": "Sted",
+    "owner": "Byggherre",
+    "cityOwner": "Kommunen",
+    "floors": "Etasjer",
+    "floorsValue": "{{floors}}",
+    "height": "Byggehøyde",
+    "buildingArea": "Bebygd areal",
+    "floorArea": "Bruttoareal",
+    "period": "Byggeperiode",
+    "permitNo": "Byggetillatelse nr. {{id}}",
+    "rendering": "Illustrasjon",
+    "notice": "Adgang forbudt for uvedkommende."
+  }
+}

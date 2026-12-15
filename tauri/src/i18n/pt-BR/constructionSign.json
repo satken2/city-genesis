@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Alvará de construção",
+    "name": "Obra",
+    "use": "Uso",
+    "site": "Local",
+    "owner": "Proprietário",
+    "cityOwner": "Prefeitura",
+    "floors": "Pavimentos",
+    "floorsValue": "{{floors}}",
+    "height": "Altura",
+    "buildingArea": "Área ocupada",
+    "floorArea": "Área construída",
+    "period": "Prazo de execução",
+    "permitNo": "Alvará nº {{id}}",
+    "rendering": "Imagem ilustrativa",
+    "notice": "Proibida a entrada de pessoas estranhas à obra."
+  }
+}

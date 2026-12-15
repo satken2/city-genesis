@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Zde se staví",
+    "name": "Stavba",
+    "use": "Účel stavby",
+    "site": "Místo stavby",
+    "owner": "Stavebník",
+    "cityOwner": "Městský úřad",
+    "floors": "Podlaží",
+    "floorsValue": "{{floors}}",
+    "height": "Výška stavby",
+    "buildingArea": "Zastavěná plocha",
+    "floorArea": "Hrubá podlažní plocha",
+    "period": "Doba výstavby",
+    "permitNo": "Stavební povolení č. {{id}}",
+    "rendering": "Vizualizace",
+    "notice": "Nepovolaným vstup zakázán!"
+  }
+}

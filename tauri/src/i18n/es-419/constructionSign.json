@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Permiso de construcción",
+    "name": "Obra",
+    "use": "Uso",
+    "site": "Ubicación",
+    "owner": "Propietario",
+    "cityOwner": "Municipalidad",
+    "floors": "Pisos",
+    "floorsValue": "{{floors}}",
+    "height": "Altura",
+    "buildingArea": "Área de desplante",
+    "floorArea": "Área construida",
+    "period": "Plazo de obra",
+    "permitNo": "Licencia n.º {{id}}",
+    "rendering": "Imagen ilustrativa",
+    "notice": "Prohibido el paso a personas ajenas a la obra."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "工程概况牌",
+    "name": "工程名称",
+    "use": "建筑用途",
+    "site": "建设地点",
+    "owner": "建设单位",
+    "cityOwner": "市人民政府",
+    "floors": "层数",
+    "floorsValue": "地上{{floors}}层",
+    "height": "建筑高度",
+    "buildingArea": "占地面积",
+    "floorArea": "建筑面积",
+    "period": "工期",
+    "permitNo": "施工许可证编号 {{id}}",
+    "rendering": "效果图",
+    "notice": "安全第一 预防为主"
+  }
+}

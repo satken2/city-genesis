@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Papan Tanda Projek",
+    "name": "Projek",
+    "use": "Kegunaan",
+    "site": "Lokasi",
+    "owner": "Pemaju",
+    "cityOwner": "Majlis Bandaraya",
+    "floors": "Bilangan tingkat",
+    "floorsValue": "{{floors}}",
+    "height": "Ketinggian",
+    "buildingArea": "Keluasan tapak bangunan",
+    "floorArea": "Keluasan lantai kasar",
+    "period": "Tempoh pembinaan",
+    "permitNo": "No. kelulusan {{id}}",
+    "rendering": "Gambaran artis",
+    "notice": "Dilarang masuk kecuali pekerja."
+  }
+}

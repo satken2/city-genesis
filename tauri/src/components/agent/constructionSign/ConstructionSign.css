@@ -1,0 +1,388 @@
+/*
+ * Construction signs depict physical boards standing in the city. They keep their own board colors instead of
+ * the UI theme tokens, so a sign looks the same in every theme.
+ */
+.construction-sign {
+  margin-top: 10px;
+}
+
+/* Kept at class specificity so each design's own margins override it. */
+.construction-sign :where(h3, p, figure, dl, dd) {
+  margin: 0;
+}
+
+.construction-sign-board {
+  padding: 0.8rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.construction-sign figcaption {
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* ========== Board on two posts ========== */
+.construction-sign-stand {
+  display: flex;
+  flex-direction: column;
+}
+
+.construction-sign-posts {
+  position: relative;
+  height: 1.2rem;
+}
+
+.construction-sign-posts::before,
+.construction-sign-posts::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: #8a8f96;
+}
+
+.construction-sign-posts::before {
+  inset-inline-start: 18%;
+}
+
+.construction-sign-posts::after {
+  inset-inline-end: 18%;
+}
+
+/* ========== Rendering ========== */
+.construction-sign-rendering {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.construction-sign-rendering-wall {
+  fill: #ffffff;
+}
+
+.construction-sign-rendering-window {
+  fill: #b8d4ea;
+  stroke-width: 0.5;
+}
+
+.construction-sign-rendering-tree {
+  fill: #8fbf7a;
+}
+
+/* ========== NoticeBoard ========== */
+.notice-board {
+  background: #fbfbf7;
+  color: #1a1a1a;
+  border: 2px solid #2b2b2b;
+}
+
+.notice-board-title {
+  padding-bottom: 0.5rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+.notice-board-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.notice-board-table th,
+.notice-board-table td {
+  padding: 0.25rem 0.45rem;
+  border: 1px solid #2b2b2b;
+  font-weight: 400;
+  text-align: start;
+  vertical-align: top;
+}
+
+/* Labels are spread to the full cell width, as lettered on Japanese boards. */
+.notice-board-table th {
+  width: 7em;
+  white-space: nowrap;
+  text-align: justify;
+  text-align-last: justify;
+}
+
+.notice-board-note {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+}
+
+/* ========== OverviewBoard ========== */
+.overview-board {
+  background: #1f4f9a;
+  color: #ffffff;
+  border: 5px solid #c4c8cd;
+}
+
+.overview-board-title {
+  padding-bottom: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-align: center;
+}
+
+.overview-board-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.overview-board-table th,
+.overview-board-table td {
+  padding: 0.25rem 0.45rem;
+  border: 1px solid #dfe7f3;
+  text-align: start;
+  vertical-align: top;
+}
+
+.overview-board-table th {
+  width: 40%;
+  font-weight: 700;
+}
+
+.overview-board-number {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  text-align: end;
+}
+
+.overview-board-slogan {
+  margin-top: 0.4rem;
+  color: #ffd84a;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+/* ========== PermitBoard ========== */
+.permit-board {
+  padding: 0;
+  background: #ffffff;
+  color: #1a1a1a;
+  border: 2px solid #1b2f5e;
+}
+
+.permit-board-title {
+  padding: 0.45rem;
+  background: #1b2f5e;
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-align: center;
+}
+
+.permit-board-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.6rem;
+}
+
+.permit-board-details {
+  flex: 3 1 14rem;
+}
+
+.permit-board-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.permit-board-table th,
+.permit-board-table td {
+  padding: 0.2rem 0.35rem;
+  border: 1px solid #9aa4b8;
+  text-align: start;
+  vertical-align: top;
+}
+
+.permit-board-table th {
+  width: 40%;
+  background: #e9edf5;
+  font-weight: 600;
+}
+
+.permit-board-rendering {
+  flex: 2 1 9rem;
+  padding: 0.3rem;
+  background: #eef4fa;
+  color: #3a4a66;
+  border: 1px solid #9aa4b8;
+}
+
+.permit-board-number,
+.permit-board-note {
+  padding: 0 0.6rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+.permit-board-number {
+  font-weight: 700;
+}
+
+/* ========== ProjectBoard ========== */
+.project-board {
+  background: #ffffff;
+  color: #1f2a33;
+  border: 1px solid #b9bec4;
+}
+
+.project-board-kicker {
+  color: #5d6a75;
+  font-size: 0.9rem;
+}
+
+.project-board-name {
+  color: #1e5a3c;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.project-board-rendering {
+  margin: 0.5rem 0;
+  padding: 0.3rem;
+  background: #e3edf5;
+  color: #44505c;
+}
+
+.project-board-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.35rem 0.8rem;
+}
+
+.project-board-facts dt {
+  color: #5d6a75;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.project-board-warning {
+  margin: 0.7rem -0.8rem -0.8rem;
+  padding: 0.4rem 0.8rem;
+  background: #f5c400;
+  color: #111111;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ========== PermitPanel ========== */
+.permit-panel {
+  background: #f4cf3b;
+  color: #1a1a1a;
+  border: 2px solid #1a1a1a;
+}
+
+.permit-panel-title {
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid #1a1a1a;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.permit-panel-number {
+  margin: 0.35rem 0 0.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.permit-panel-fields > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.15rem 0;
+  border-bottom: 1px dotted #1a1a1a;
+}
+
+.permit-panel-fields dt {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.permit-panel-fields dd {
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+.permit-panel-legal {
+  margin-top: 0.5rem;
+  font-size: 0.7rem;
+  line-height: 1.3;
+}
+
+/* ========== DevelopmentSign ========== */
+.development-sign {
+  padding: 0;
+  background: #ffffff;
+  color: #111111;
+  border: 2px solid #111111;
+}
+
+.development-sign-title {
+  padding: 0.4rem 0.7rem;
+  background: #111111;
+  color: #ffffff;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.development-sign-name {
+  padding: 0.5rem 0.7rem 0.2rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.development-sign-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.3rem 0.7rem 0.6rem;
+}
+
+.development-sign-rendering {
+  flex: 2 1 8rem;
+  padding: 0.3rem;
+  background: #e6eef5;
+  color: #3d4a57;
+}
+
+.development-sign-facts {
+  display: flex;
+  flex: 3 1 12rem;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.development-sign-facts dt {
+  color: #555555;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.development-sign-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.35rem 0.7rem;
+  border-top: 2px solid #111111;
+  font-size: 0.75rem;
+}

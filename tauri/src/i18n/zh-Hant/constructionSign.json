@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "工程告示牌",
+    "name": "工程名稱",
+    "use": "建築用途",
+    "site": "工程地點",
+    "owner": "起造人",
+    "cityOwner": "市政府",
+    "floors": "樓層數",
+    "floorsValue": "地上{{floors}}層",
+    "height": "建築物高度",
+    "buildingArea": "建築面積",
+    "floorArea": "總樓地板面積",
+    "period": "施工期間",
+    "permitNo": "建造執照 第{{id}}號",
+    "rendering": "透視圖",
+    "notice": "工地重地 閒人免進"
+  }
+}

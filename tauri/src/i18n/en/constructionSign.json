@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Development Notice",
+    "name": "Project",
+    "use": "Proposed use",
+    "site": "Location",
+    "owner": "Applicant",
+    "cityOwner": "City Government",
+    "floors": "Stories",
+    "floorsValue": "{{floors}}",
+    "height": "Height",
+    "buildingArea": "Building footprint",
+    "floorArea": "Gross floor area",
+    "period": "Construction period",
+    "permitNo": "Permit No. {{id}}",
+    "rendering": "Artist's rendering",
+    "notice": "For more information, contact the City Planning Department."
+  }
+}

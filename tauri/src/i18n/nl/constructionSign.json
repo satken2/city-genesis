@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Hier wordt gebouwd",
+    "name": "Project",
+    "use": "Bestemming",
+    "site": "Locatie",
+    "owner": "Opdrachtgever",
+    "cityOwner": "Gemeente",
+    "floors": "Bouwlagen",
+    "floorsValue": "{{floors}}",
+    "height": "Bouwhoogte",
+    "buildingArea": "Bebouwd oppervlak",
+    "floorArea": "Bruto vloeroppervlak",
+    "period": "Bouwperiode",
+    "permitNo": "Omgevingsvergunning nr. {{id}}",
+    "rendering": "Impressie",
+    "notice": "Verboden toegang voor onbevoegden."
+  }
+}

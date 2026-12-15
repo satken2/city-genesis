@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Papan Informasi Proyek",
+    "name": "Nama proyek",
+    "use": "Fungsi bangunan",
+    "site": "Lokasi",
+    "owner": "Pemilik",
+    "cityOwner": "Pemerintah Kota",
+    "floors": "Jumlah lantai",
+    "floorsValue": "{{floors}}",
+    "height": "Tinggi bangunan",
+    "buildingArea": "Luas dasar bangunan",
+    "floorArea": "Luas total lantai",
+    "period": "Waktu pelaksanaan",
+    "permitNo": "Nomor izin {{id}}",
+    "rendering": "Gambar ilustrasi",
+    "notice": "Selain pekerja dilarang masuk."
+  }
+}

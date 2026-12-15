@@ -4,6 +4,7 @@ import { describeError } from "../../utils/errors";
  *
  * Dedicated panel in the window_type="agent_detail" popup window.
  * Displays the agent header (icon, status, name) and basic information.
+ * While a building is under construction, a construction sign takes the place of the tabs.
  *
  * Navigation:
  * Agent links navigate to another agent within the same panel. The back button returns to
@@ -75,6 +76,7 @@ import { EmploymentInfoPanel } from "./EmploymentInfoPanel";
 import { AgentOperationPanel } from "./AgentOperationPanel";
 import { PublicFacilityPanel } from "./PublicFacilityPanel";
 import { BuildingConstructionInfoPanel } from "./BuildingConstructionInfoPanel";
+import { ConstructionSign } from "./constructionSign/ConstructionSign";
 import { GradingConstructionInfoPanel } from "../grading/GradingConstructionInfoPanel";
 import { isGradingVariant } from "../grading/grading";
 import "./AgentDetailPanel.css";
@@ -508,8 +510,13 @@ export function AgentDetailPanel({
     STATUS_DEMOLISHING
   ].includes(agentData.status);
 
+  const showConstructionSign =
+    agentData.is_bd && agentData.status === STATUS_CONSTRUCTING && !isGradingVariant(agentData.variant);
+
   const tabs: { id: string; label: string }[] = [];
-  if (isPreConstruction) {
+  if (showConstructionSign) {
+    // The construction sign replaces the tabs.
+  } else if (isPreConstruction) {
     if (showConstructionTab) {
       tabs.push({ id: "construction", label: t("agent.tabConstructionInfo", "建設工事") });
     }
@@ -729,6 +736,10 @@ export function AgentDetailPanel({
             <EnterRoomIcon />
           </button>
         </div>
+      )}
+
+      {showConstructionSign && (
+        <ConstructionSign agent={agentData} apiBaseUrl={apiBaseUrl} refreshKey={refreshKey} />
       )}
 
       {/*

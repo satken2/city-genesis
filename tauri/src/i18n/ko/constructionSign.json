@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "건축허가표지판",
+    "name": "건축물 명칭",
+    "use": "용도",
+    "site": "대지위치",
+    "owner": "건축주",
+    "cityOwner": "시장",
+    "floors": "층수",
+    "floorsValue": "지상 {{floors}}층",
+    "height": "높이",
+    "buildingArea": "건축면적",
+    "floorArea": "연면적",
+    "period": "공사기간",
+    "permitNo": "허가번호 제{{id}}호",
+    "rendering": "조감도",
+    "notice": "공사 중 불편을 드려 죄송합니다."
+  }
+}

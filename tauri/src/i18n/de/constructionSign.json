@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "Hier entsteht",
+    "name": "Bauvorhaben",
+    "use": "Nutzung",
+    "site": "Standort",
+    "owner": "Bauherr",
+    "cityOwner": "Stadtverwaltung",
+    "floors": "Geschosse",
+    "floorsValue": "{{floors}}",
+    "height": "Gebäudehöhe",
+    "buildingArea": "Grundfläche",
+    "floorArea": "Bruttogeschossfläche",
+    "period": "Bauzeit",
+    "permitNo": "Baugenehmigung Nr. {{id}}",
+    "rendering": "Visualisierung",
+    "notice": "Baustelle betreten verboten! Eltern haften für ihre Kinder."
+  }
+}

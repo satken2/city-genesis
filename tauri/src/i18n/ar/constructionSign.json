@@ -1,0 +1,19 @@
+{
+  "constructionSign": {
+    "title": "لوحة المشروع",
+    "name": "اسم المشروع",
+    "use": "الاستخدام",
+    "site": "الموقع",
+    "owner": "المالك",
+    "cityOwner": "بلدية المدينة",
+    "floors": "عدد الطوابق",
+    "floorsValue": "{{floors}}",
+    "height": "الارتفاع",
+    "buildingArea": "مساحة البناء",
+    "floorArea": "إجمالي مساحة الطوابق",
+    "period": "مدة التنفيذ",
+    "permitNo": "رخصة بناء رقم {{id}}",
+    "rendering": "تصور المشروع",
+    "notice": "ممنوع الدخول لغير العاملين"
+  }
+}
