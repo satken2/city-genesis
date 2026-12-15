@@ -7,14 +7,14 @@ internal sealed class MayorOfficeTrophies : IDisposable
     // 棚板の高さは build_mayor_office.py の trophy_shelf と揃える。段と列は下・窓から遠い側を 0 とする。
     private const float ShelfBaseY = .814f;
     private const float ShelfPitchY = (2.641f - ShelfBaseY) / 4f;
-    private const float LeftPlateX = -3.192f;
-    private const float RightPlateX = 3.722f;
+    private const float LeftPlateX = -3.22f;
+    private const float RightPlateX = 3.75f;
     private const float LowerPlateY = 1.40f;
     private const float UpperPlateY = 1.92f;
 
     // 解除順にかかわらず各実績の位置を固定する。棚は左から節目・交通・産業の列に揃える。
     // 右壁のプレートは中央の石の面を地図に譲り、扉側の石の面に3列で並べる。
-    private static readonly (string Id, Vector3 Center, Vector3 Size, string Model)[] Slots =
+    private static readonly (string Id, Vector3 Center, Vector3 Size, Pose? Mount)[] Slots =
     {
         OnDesk("POPULATION_10K", -.43f, .13f, new Vector3(.16f, .135f, .15f)),
         OnDesk("FLOORS_5", .215f, .145f, new Vector3(.12f, .18f, .12f)),
@@ -38,8 +38,8 @@ internal sealed class MayorOfficeTrophies : IDisposable
         OnWall("BUS_LINES_1", LeftPlateX, UpperPlateY, -2.68f),
         OnWall("MONORAIL_LINES_1", LeftPlateX, LowerPlateY, -2.14f),
         OnWall("LRT_LINES_1", LeftPlateX, UpperPlateY, -2.14f),
-        OnWall("FLOORS_10", LeftPlateX, LowerPlateY, -.95f),
-        OnWall("FLOORS_20", LeftPlateX, UpperPlateY, -.95f),
+        OnWall("FLOORS_10", LeftPlateX, LowerPlateY, -1.60f),
+        OnWall("FLOORS_20", LeftPlateX, UpperPlateY, -1.60f),
 
         OnWall("YEARS_10", RightPlateX, LowerPlateY, -2.66f),
         OnWall("YEARS_100", RightPlateX, UpperPlateY, -2.66f),
@@ -51,20 +51,26 @@ internal sealed class MayorOfficeTrophies : IDisposable
         ("YEARS_1000", new Vector3(3.45f, .87f, .86f), new Vector3(.34f, 1.74f, .28f), null),
     };
 
-    private static (string Id, Vector3 Center, Vector3 Size, string Model) OnDesk(string id, float x, float z, Vector3 size)
+    // 置き物は台座の底、壁掛けは背板の中心を取付原点とし、どちらも模型の正面は −Z。
+    // 代替の箱だけは部屋座標の中心と寸法で置く。
+    private static (string, Vector3, Vector3, Pose?) OnDesk(string id, float x, float z, Vector3 size)
     {
-        return (id, new Vector3(x, .76f + size.y * .5f, z), size, "award_" + id.ToLowerInvariant());
+        var mount = new Pose(new Vector3(x, .76f, z), Quaternion.identity);
+        return (id, mount.position + Vector3.up * (size.y * .5f), size, mount);
     }
 
-    private static (string Id, Vector3 Center, Vector3 Size, string Model) OnShelf(string id, int row, int column, float height)
+    private static (string, Vector3, Vector3, Pose?) OnShelf(string id, int row, int column, float height)
     {
-        var center = new Vector3(-3.395f, ShelfBaseY + row * ShelfPitchY + height * .5f, 1.84f + column * .285f);
-        return (id, center, new Vector3(.18f, height, .19f), null);
+        var foot = new Vector3(-3.395f, ShelfBaseY + row * ShelfPitchY, 1.84f + column * .285f);
+        var mount = new Pose(foot, Quaternion.Euler(0f, -90f, 0f));
+        return (id, foot + Vector3.up * (height * .5f), new Vector3(.18f, height, .19f), mount);
     }
 
-    private static (string Id, Vector3 Center, Vector3 Size, string Model) OnWall(string id, float x, float y, float z)
+    private static (string, Vector3, Vector3, Pose?) OnWall(string id, float x, float y, float z)
     {
-        return (id, new Vector3(x, y, z), new Vector3(.06f, .29f, .34f), null);
+        var mount = new Pose(new Vector3(x, y, z), Quaternion.Euler(0f, Mathf.Sign(x) * 90f, 0f));
+        var size = new Vector3(.06f, .29f, .34f);
+        return (id, mount.position - mount.forward * (size.x * .5f), size, mount);
     }
 
     private readonly SteamService steam;
@@ -94,9 +100,8 @@ internal sealed class MayorOfficeTrophies : IDisposable
         for (int i = 0; i < Slots.Length; i++)
         {
             var slot = Slots[i];
-            // 卓上模型の原点は台座の底面中心。寸法は代替の箱だけに使い、模型は原寸で置く。
-            var trophy = slot.Model == null ? null : MayorOfficeBuilder.InstantiatePart(
-                slot.Model, Root, slot.Center - Vector3.up * (slot.Size.y * .5f), Quaternion.identity);
+            var trophy = slot.Mount is Pose mount ? MayorOfficeBuilder.InstantiatePart(
+                "award_" + slot.Id.ToLowerInvariant(), Root, mount.position, mount.rotation) : null;
             if (trophy == null)
             {
                 trophy = GameObject.CreatePrimitive(PrimitiveType.Cube);

@@ -23,7 +23,10 @@ public sealed partial class InteriorMode
     // 座標は市長室のローカル。+Z が窓、-X が左の壁。
     private static readonly Vector3 OpeningLogoCenter = new Vector3(0f, 2.16f, 2.43f);
     private static readonly Vector3 OpeningNameplate = new Vector3(.58f, .85f, .15f);
-    private static readonly Vector3 OpeningBackWallTrophy = new Vector3(-.6f, 1.85f, -3.1f);
+
+    // 盾の原点は背面の中心。ピントは大理石の仕上げ面から手前に出た街並みに合わせる。
+    private static readonly Vector3 OpeningBackWallTrophy = new Vector3(-.6f, 1.85f, -3.083f);
+    private static readonly Vector3 OpeningSkyline = OpeningBackWallTrophy + Vector3.forward * .14f;
 
     // 場面 1 以降。場面 0 は暗転のまま歓迎の字幕だけを出す。Tauri の字幕の場面(OpeningCaption.tsx)と数を揃える。
     private static readonly OpeningScene[] OpeningScenes =
@@ -40,8 +43,9 @@ public sealed partial class InteriorMode
             new OpeningCut(new Vector3(-1.99f, 1.66f, -2.6f), new Vector3(-1.99f, 1.66f, -.7f),
                 new Vector3(-3.19f, 1.62f, -2.6f), new Vector3(-3.19f, 1.62f, -.7f), 6f)),
         new OpeningScene(captionAfterCuts: false,
-            new OpeningCut(new Vector3(-.6f, 1.75f, -1.6f), new Vector3(-.6f, 1.6f, -.3f),
-                OpeningBackWallTrophy, OpeningBackWallTrophy + new Vector3(0f, -.05f, 0f), 7f)),
+            new OpeningCut(new Vector3(OpeningBackWallTrophy.x, 1.75f, -1.6f), new Vector3(OpeningBackWallTrophy.x, 1.6f, -.3f),
+                OpeningBackWallTrophy, OpeningBackWallTrophy - Vector3.up * .05f, 7f,
+                focusFrom: OpeningSkyline, focusTo: OpeningSkyline)),
     };
 
     public static int OpeningLastStage => OpeningScenes.Length;
@@ -51,6 +55,7 @@ public sealed partial class InteriorMode
     private float cinemaBarsShown;
     private Volume openingVolume;
     private DepthOfField openingFocus;
+    private GameObject openingTrophy;
 
     /// <summary>暗転からのフェードインと、始点から終点へのカメラの移動。ピントの位置を省くと注視点に合わせる。</summary>
     private readonly struct OpeningCut
@@ -120,6 +125,7 @@ public sealed partial class InteriorMode
                 yield break;
             }
             SetFadeAlpha(1f);
+            if (openingSceneStage == OpeningLastStage && i == 0) MountOpeningTrophy();
             ApplyOpeningCut(cut, 0f);
             if (i == 0 && !scene.CaptionAfterCuts) captionReady();
 
@@ -181,6 +187,27 @@ public sealed partial class InteriorMode
     private void ShowAllTrophies(bool show)
     {
         (activeBuilder as MayorOfficeBuilder)?.ShowAllTrophies(show);
+        if (!show && openingTrophy != null)
+        {
+            Destroy(openingTrophy);
+            openingTrophy = null;
+        }
+    }
+
+    // 称号の盾は導入映像の小道具。個々の実績とは独立し、背面を映す間だけ展示灯と一緒に置く。
+    private void MountOpeningTrophy()
+    {
+        if (openingTrophy != null || roomRoot == null) return;
+        openingTrophy = MayorOfficeBuilder.InstantiatePart("award_super_mayor", roomRoot.transform,
+            OpeningBackWallTrophy, Quaternion.Euler(0f, 180f, 0f));
+        if (openingTrophy == null) return;
+        ApplyInteriorRenderingToSubtree(openingTrophy);
+
+        var lamp = new Vector3(-.64f, .91f, -1.10f);
+        var light = CreateRoomSpotLight(openingTrophy.transform, "AwardLight", lamp,
+            Quaternion.LookRotation(Vector3.back * .14f - lamp),
+            new Color(1f, .92f, .78f), intensity: 3.4f, range: 3f, spotAngle: 65f, innerSpotAngle: 38f);
+        light.GetUniversalAdditionalLightData().renderingLayers = InteriorLightLayer;
     }
 
     /// <summary>上下の黒帯を出す割合(0 で無し、1 で全部)。暗転幕のすぐ下に描く。</summary>
