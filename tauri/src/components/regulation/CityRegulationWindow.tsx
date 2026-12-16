@@ -180,6 +180,7 @@ export function CityRegulationWindow({
           immigration_gender_policy: regulationsRes.immigration_gender_policy,
           immigration_skill_thresholds: { ...regulationsRes.immigration_skill_thresholds },
           immigration_quota: regulationsRes.immigration_quota,
+          immigration_max_unemployment_rate: regulationsRes.immigration_max_unemployment_rate,
         });
         setPendingImmigration({});
         setHighSkillBoundary(parametersRes.parameters.GENERAL_PARAMS.HIGH_SKILL_BOUNDARY);
@@ -227,7 +228,12 @@ export function CityRegulationWindow({
 
   const handleImmNumberChange = useCallback(
     (
-      key: "immigration_age_min" | "immigration_age_max" | "immigration_gender_policy" | "immigration_quota",
+      key:
+        | "immigration_age_min"
+        | "immigration_age_max"
+        | "immigration_gender_policy"
+        | "immigration_quota"
+        | "immigration_max_unemployment_rate",
       value: number,
     ) => {
       setPendingImmigration((prev) => ({ ...prev, [key]: value }));

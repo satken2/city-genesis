@@ -58,6 +58,8 @@
     "immigrationQuota": "الحد الأقصى للقبول",
     "immigrationQuotaUnit": "شخص / جولة",
     "immigrationQuotaHint": "0 = غير محدود",
+    "immigrationMaxUnemployment": "معدل البطالة الذي يوقف الهجرة",
+    "immigrationMaxUnemploymentHint": "إذا تجاوزت البطالة في الجولة السابقة هذه القيمة، فلن يصل مهاجرون في تلك الجولة. عند 100% لا تتوقف أبدًا.",
     "welfareTitle": "الضمان الاجتماعي",
     "retirementAge": "سن التقاعد",
     "retirementAgeUnit": "سنة",

@@ -58,6 +58,8 @@
     "immigrationQuota": "จำนวนรับสูงสุด",
     "immigrationQuotaUnit": "คน / เทิร์น",
     "immigrationQuotaHint": "0 = ไม่จำกัด",
+    "immigrationMaxUnemployment": "อัตราการว่างงานที่หยุดรับผู้ย้ายถิ่นเข้า",
+    "immigrationMaxUnemploymentHint": "ถ้าอัตราการว่างงานในเทิร์นก่อนสูงกว่าค่านี้ เทิร์นนั้นจะไม่มีผู้ย้ายถิ่นเข้ามา ที่ 100% จะไม่หยุดเลย",
     "welfareTitle": "สวัสดิการสังคม",
     "retirementAge": "อายุเกษียณ",
     "retirementAgeUnit": "ปี",

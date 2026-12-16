@@ -58,6 +58,8 @@
     "immigrationQuota": "Acceptance Quota",
     "immigrationQuotaUnit": "people / turn",
     "immigrationQuotaHint": "0 = unlimited",
+    "immigrationMaxUnemployment": "Unemployment rate that stops immigration",
+    "immigrationMaxUnemploymentHint": "If unemployment in the previous turn is above this value, no immigrants come that turn. At 100%, it never stops.",
     "welfareTitle": "Social Security",
     "retirementAge": "Retirement age",
     "retirementAgeUnit": "years",

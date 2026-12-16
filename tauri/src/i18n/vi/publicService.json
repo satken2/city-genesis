@@ -58,6 +58,8 @@
     "immigrationQuota": "Số người tiếp nhận tối đa",
     "immigrationQuotaUnit": "người / lượt",
     "immigrationQuotaHint": "0 = không giới hạn",
+    "immigrationMaxUnemployment": "Tỷ lệ thất nghiệp dừng nhập cư",
+    "immigrationMaxUnemploymentHint": "Nếu tỷ lệ thất nghiệp ở lượt trước vượt quá giá trị này, lượt đó sẽ không có người nhập cư. Ở mức 100%, không bao giờ dừng.",
     "welfareTitle": "An sinh xã hội",
     "retirementAge": "Tuổi nghỉ hưu",
     "retirementAgeUnit": "tuổi",

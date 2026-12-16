@@ -58,6 +58,8 @@
     "immigrationQuota": "Maks. antal tilflyttere",
     "immigrationQuotaUnit": "personer / runde",
     "immigrationQuotaHint": "0 = ubegrænset",
+    "immigrationMaxUnemployment": "Ledighed der stopper tilflytning",
+    "immigrationMaxUnemploymentHint": "Hvis ledigheden i forrige runde er over denne værdi, kommer der ingen tilflyttere i den runde. Ved 100 % stopper den aldrig.",
     "welfareTitle": "Social sikring",
     "retirementAge": "Pensionsalder",
     "retirementAgeUnit": "år",

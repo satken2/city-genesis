@@ -58,6 +58,8 @@
     "immigrationQuota": "Limite de admissão",
     "immigrationQuotaUnit": "pessoas / turno",
     "immigrationQuotaHint": "0 = ilimitado",
+    "immigrationMaxUnemployment": "Desemprego que interrompe a imigração",
+    "immigrationMaxUnemploymentHint": "Se o desemprego do turno anterior passar deste valor, nenhum imigrante chega naquele turno. Com 100%, nunca é interrompida.",
     "welfareTitle": "Seguridade social",
     "retirementAge": "Idade de aposentadoria",
     "retirementAgeUnit": "anos",

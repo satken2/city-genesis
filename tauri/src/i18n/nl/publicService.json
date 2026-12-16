@@ -58,6 +58,8 @@
     "immigrationQuota": "Toelatingsquotum",
     "immigrationQuotaUnit": "personen / beurt",
     "immigrationQuotaHint": "0 = onbeperkt",
+    "immigrationMaxUnemployment": "Werkloosheid waarbij immigratie stopt",
+    "immigrationMaxUnemploymentHint": "Als de werkloosheid in de vorige beurt hoger is dan deze waarde, komen er die beurt geen immigranten. Bij 100% stopt het nooit.",
     "welfareTitle": "Sociale zekerheid",
     "retirementAge": "Pensioenleeftijd",
     "retirementAgeUnit": "jaar",

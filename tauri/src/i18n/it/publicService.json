@@ -58,6 +58,8 @@
     "immigrationQuota": "Limite di immigrati accolti",
     "immigrationQuotaUnit": "persone / turno",
     "immigrationQuotaHint": "0 = illimitato",
+    "immigrationMaxUnemployment": "Disoccupazione che blocca l'immigrazione",
+    "immigrationMaxUnemploymentHint": "Se la disoccupazione del turno precedente supera questo valore, in quel turno non arrivano immigrati. Con il 100% non si blocca mai.",
     "welfareTitle": "Previdenza sociale",
     "retirementAge": "Età pensionabile",
     "retirementAgeUnit": "anni",

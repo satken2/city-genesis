@@ -58,6 +58,8 @@
     "immigrationQuota": "Batas jumlah penerimaan",
     "immigrationQuotaUnit": "orang / giliran",
     "immigrationQuotaHint": "0 = tanpa batas",
+    "immigrationMaxUnemployment": "Tingkat pengangguran penghenti pendatang",
+    "immigrationMaxUnemploymentHint": "Jika pengangguran pada giliran sebelumnya melebihi nilai ini, tidak ada pendatang pada giliran itu. Pada 100%, tidak pernah dihentikan.",
     "welfareTitle": "Jaminan sosial",
     "retirementAge": "Usia pensiun",
     "retirementAgeUnit": "tahun",

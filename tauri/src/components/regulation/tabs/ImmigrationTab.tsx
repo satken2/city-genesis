@@ -1,7 +1,7 @@
 /**
  * Immigration policy tab
  *
- * Admission: whether to accept immigrants at all, and the admission quota.
+ * Admission: whether to accept immigrants at all, the admission quota, and the unemployment rate that stops new applicants.
  * Household conditions and skill requirements: reject applicant immigrant households that do not meet them.
  *
  * Drafts use separate state from building regulations because fields include bool/dict types.
@@ -24,6 +24,7 @@ export const IMMIGRATION_SCALAR_KEYS = [
   "immigration_allow_with_children",
   "immigration_gender_policy",
   "immigration_quota",
+  "immigration_max_unemployment_rate",
 ] as const;
 
 /** Numeric input fields */
@@ -31,7 +32,8 @@ type ImmNumberKey =
   | "immigration_age_min"
   | "immigration_age_max"
   | "immigration_gender_policy"
-  | "immigration_quota";
+  | "immigration_quota"
+  | "immigration_max_unemployment_rate";
 
 /** Checkbox fields (allowed household compositions) */
 type ImmBoolKey =
@@ -113,6 +115,16 @@ export function ImmigrationTab({
     [onNumberChange],
   );
 
+  /** The API exchanges the stopping unemployment rate as a 0–1 ratio; the UI edits whole percentages. */
+  const handleUnemploymentLimitChange = useCallback(
+    (rawValue: string) => {
+      const parsed = parseInt(rawValue, 10);
+      if (isNaN(parsed) || parsed < 0 || parsed > 100) return;
+      onNumberChange("immigration_max_unemployment_rate", parsed / 100);
+    },
+    [onNumberChange],
+  );
+
   return (
     <>
       <RegulationSection title={t("regulation.immigrationAdmissionTitle")}>
@@ -163,6 +175,39 @@ export function ImmigrationTab({
           </div>
           <p className="regulation-immigration-quota-hint">
             {t("regulation.immigrationQuotaHint")}
+          </p>
+
+          <div className="regulation-immigration-row">
+            <span
+              className={[
+                "regulation-immigration-row__name",
+                isModified("immigration_max_unemployment_rate") && "regulation-immigration-row__name--modified",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+            >
+              {t("regulation.immigrationMaxUnemployment")}
+            </span>
+            <div className="regulation-immigration-row__input-group">
+              <input
+                type="number"
+                min={0}
+                max={100}
+                step={1}
+                className={[
+                  "regulation-immigration-input",
+                  isModified("immigration_max_unemployment_rate") && "regulation-immigration-input--modified",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                value={Math.round(getScalar("immigration_max_unemployment_rate") * 100)}
+                onChange={(e) => handleUnemploymentLimitChange(e.target.value)}
+              />
+              <span className="regulation-immigration-separator">%</span>
+            </div>
+          </div>
+          <p className="regulation-immigration-quota-hint">
+            {t("regulation.immigrationMaxUnemploymentHint")}
           </p>
         </div>
       </RegulationSection>

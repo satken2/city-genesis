@@ -58,6 +58,8 @@
     "immigrationQuota": "Ліміт прийому",
     "immigrationQuotaUnit": "осіб / хід",
     "immigrationQuotaHint": "0 = без обмежень",
+    "immigrationMaxUnemployment": "Безробіття, за якого іммігранти не прибувають",
+    "immigrationMaxUnemploymentHint": "Якщо безробіття в попередньому ході перевищує це значення, у цьому ході іммігранти не прибувають. За 100% приплив не зупиняється.",
     "welfareTitle": "Соціальний захист",
     "retirementAge": "Пенсійний вік",
     "retirementAgeUnit": "р.",

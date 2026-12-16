@@ -58,6 +58,8 @@
     "immigrationQuota": "Όριο αποδοχής",
     "immigrationQuotaUnit": "άτομα / γύρο",
     "immigrationQuotaHint": "0 = χωρίς όριο",
+    "immigrationMaxUnemployment": "Ανεργία που σταματά τη μετανάστευση",
+    "immigrationMaxUnemploymentHint": "Αν η ανεργία του προηγούμενου γύρου ξεπερνά αυτή την τιμή, δεν έρχονται μετανάστες σε αυτόν τον γύρο. Στο 100% δεν σταματά ποτέ.",
     "welfareTitle": "Κοινωνική ασφάλιση",
     "retirementAge": "Ηλικία συνταξιοδότησης",
     "retirementAgeUnit": "έτη",

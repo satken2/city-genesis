@@ -58,6 +58,8 @@
     "immigrationQuota": "受け入れ上限人数",
     "immigrationQuotaUnit": "人 / ターン",
     "immigrationQuotaHint": "0 = 無制限",
+    "immigrationMaxUnemployment": "移民を止める失業率",
+    "immigrationMaxUnemploymentHint": "前のターンの失業率がこの値を超えると、そのターンは移民が来ません。100% で止めません",
     "welfareTitle": "社会保障",
     "retirementAge": "退職年齢",
     "retirementAgeUnit": "歳",

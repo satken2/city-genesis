@@ -58,6 +58,8 @@
     "immigrationQuota": "接收人数上限",
     "immigrationQuotaUnit": "人 / 回合",
     "immigrationQuotaHint": "0 = 无限制",
+    "immigrationMaxUnemployment": "停止接收移民的失业率",
+    "immigrationMaxUnemploymentHint": "上一回合的失业率超过此值时，该回合不会有移民到来。设为 100% 时不会停止。",
     "welfareTitle": "社会保障",
     "retirementAge": "退休年龄",
     "retirementAgeUnit": "岁",

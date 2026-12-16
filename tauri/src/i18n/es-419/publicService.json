@@ -58,6 +58,8 @@
     "immigrationQuota": "Cupo máximo de admisión",
     "immigrationQuotaUnit": "personas / turno",
     "immigrationQuotaHint": "0 = sin límite",
+    "immigrationMaxUnemployment": "Desempleo que detiene la llegada de migrantes",
+    "immigrationMaxUnemploymentHint": "Si el desempleo del turno anterior supera este valor, no llegan migrantes en ese turno. Con 100 %, nunca se detiene.",
     "welfareTitle": "Seguridad social",
     "retirementAge": "Edad de jubilación",
     "retirementAgeUnit": "años",

@@ -58,6 +58,8 @@
     "immigrationQuota": "Квота за приемане",
     "immigrationQuotaUnit": "души / ход",
     "immigrationQuotaHint": "0 = без ограничение",
+    "immigrationMaxUnemployment": "Безработица, при която имиграцията спира",
+    "immigrationMaxUnemploymentHint": "Ако безработицата в предишния ход надвиши тази стойност, през този ход не идват имигранти. При 100% никога не спира.",
     "welfareTitle": "Социално осигуряване",
     "retirementAge": "Пенсионна възраст",
     "retirementAgeUnit": "г.",

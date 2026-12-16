@@ -58,6 +58,8 @@
     "immigrationQuota": "Befogadási keret",
     "immigrationQuotaUnit": "fő / kör",
     "immigrationQuotaHint": "0 = korlátlan",
+    "immigrationMaxUnemployment": "Bevándorlást leállító munkanélküliség",
+    "immigrationMaxUnemploymentHint": "Ha az előző kör munkanélküliségi rátája meghaladja ezt az értéket, abban a körben nem érkeznek bevándorlók. 100%-nál soha nem áll le.",
     "welfareTitle": "Szociális ellátás",
     "retirementAge": "Nyugdíjkorhatár",
     "retirementAgeUnit": "év",

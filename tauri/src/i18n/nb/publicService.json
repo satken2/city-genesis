@@ -58,6 +58,8 @@
     "immigrationQuota": "Mottakskvote",
     "immigrationQuotaUnit": "pers. / runde",
     "immigrationQuotaHint": "0 = ubegrenset",
+    "immigrationMaxUnemployment": "Ledighet som stopper innflytting",
+    "immigrationMaxUnemploymentHint": "Hvis ledigheten forrige runde er over denne verdien, kommer ingen innflyttere den runden. Ved 100 % stoppes den aldri.",
     "welfareTitle": "Trygd og stønader",
     "retirementAge": "Pensjonsalder",
     "retirementAgeUnit": "år",

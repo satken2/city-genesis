@@ -34,6 +34,7 @@ export type RegulationsData = {
   immigration_gender_policy: number; // 0 = unrestricted, 1 = male household heads only, 2 = female household heads only
   immigration_skill_thresholds: Record<string, number>; // skill_id (string) → minimum value
   immigration_quota: number; // Maximum people admitted per epoch. 0 = unlimited.
+  immigration_max_unemployment_rate: number; // 0–1. No new applicants after an epoch above this unemployment rate. 1 = never stop.
   // Social security policies (benefit rates as 0–1 ratios)
   retirement_age: number;
   unemployment_benefit_ratio: number;
@@ -80,6 +81,7 @@ export type ImmigrationRegulations = {
   immigration_gender_policy: number;
   immigration_skill_thresholds: Record<string, number>;
   immigration_quota: number;
+  immigration_max_unemployment_rate: number;
 };
 
 /**

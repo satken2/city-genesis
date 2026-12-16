@@ -58,6 +58,8 @@
     "immigrationQuota": "Număr maxim de imigranți acceptați",
     "immigrationQuotaUnit": "persoane / tură",
     "immigrationQuotaHint": "0 = nelimitat",
+    "immigrationMaxUnemployment": "Șomajul care oprește imigrația",
+    "immigrationMaxUnemploymentHint": "Dacă șomajul din tura anterioară depășește această valoare, în acea tură nu sosesc imigranți. La 100%, nu se oprește niciodată.",
     "welfareTitle": "Asigurări sociale",
     "retirementAge": "Vârsta de pensionare",
     "retirementAgeUnit": "ani",

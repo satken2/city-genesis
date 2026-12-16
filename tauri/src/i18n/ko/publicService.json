@@ -58,6 +58,8 @@
     "immigrationQuota": "수용 상한 인원",
     "immigrationQuotaUnit": "명 / 턴",
     "immigrationQuotaHint": "0 = 무제한",
+    "immigrationMaxUnemployment": "이민을 멈추는 실업률",
+    "immigrationMaxUnemploymentHint": "이전 턴의 실업률이 이 값을 넘으면 그 턴에는 이민이 오지 않습니다. 100%이면 멈추지 않습니다.",
     "welfareTitle": "사회보장",
     "retirementAge": "퇴직 연령",
     "retirementAgeUnit": "세",

@@ -58,6 +58,8 @@
     "immigrationQuota": "Max antal mottagna",
     "immigrationQuotaUnit": "personer / omgång",
     "immigrationQuotaHint": "0 = obegränsat",
+    "immigrationMaxUnemployment": "Arbetslöshet som stoppar invandring",
+    "immigrationMaxUnemploymentHint": "Om arbetslösheten under föregående omgång överstiger värdet kommer inga invandrare den omgången. Vid 100 % stoppas den aldrig.",
     "welfareTitle": "Social trygghet",
     "retirementAge": "Pensionsålder",
     "retirementAgeUnit": "år",

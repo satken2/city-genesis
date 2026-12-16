@@ -58,6 +58,8 @@
     "immigrationQuota": "Limit przyjęć",
     "immigrationQuotaUnit": "os. / turę",
     "immigrationQuotaHint": "0 = bez limitu",
+    "immigrationMaxUnemployment": "Bezrobocie wstrzymujące napływ imigrantów",
+    "immigrationMaxUnemploymentHint": "Jeśli bezrobocie w poprzedniej turze przekroczy tę wartość, w tej turze nie przybędą imigranci. Przy 100% napływ nigdy nie jest wstrzymywany.",
     "welfareTitle": "Zabezpieczenie społeczne",
     "retirementAge": "Wiek emerytalny",
     "retirementAgeUnit": "lat",

@@ -58,6 +58,8 @@
     "immigrationQuota": "Vastaanottokiintiö",
     "immigrationQuotaUnit": "henkeä / vuoro",
     "immigrationQuotaHint": "0 = rajoittamaton",
+    "immigrationMaxUnemployment": "Työttömyysaste, joka pysäyttää tulomuuton",
+    "immigrationMaxUnemploymentHint": "Jos edellisen vuoron työttömyysaste ylittää tämän arvon, tulomuuttajia ei tule sillä vuorolla. 100 %:lla tulomuutto ei koskaan pysähdy.",
     "welfareTitle": "Sosiaaliturva",
     "retirementAge": "Eläkeikä",
     "retirementAgeUnit": "vuotta",

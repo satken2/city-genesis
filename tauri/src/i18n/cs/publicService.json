@@ -58,6 +58,8 @@
     "immigrationQuota": "Maximální počet přijatých",
     "immigrationQuotaUnit": "osob / kolo",
     "immigrationQuotaHint": "0 = bez omezení",
+    "immigrationMaxUnemployment": "Nezaměstnanost, při které se zastaví přistěhovalectví",
+    "immigrationMaxUnemploymentHint": "Pokud nezaměstnanost v předchozím kole překročí tuto hodnotu, v tomto kole nepřijdou žádní přistěhovalci. Při 100 % se nikdy nezastaví.",
     "welfareTitle": "Sociální zabezpečení",
     "retirementAge": "Důchodový věk",
     "retirementAgeUnit": "let",

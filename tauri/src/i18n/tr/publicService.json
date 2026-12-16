@@ -58,6 +58,8 @@
     "immigrationQuota": "Kabul üst sınırı (kişi)",
     "immigrationQuotaUnit": "kişi / tur",
     "immigrationQuotaHint": "0 = sınırsız",
+    "immigrationMaxUnemployment": "Göçü durduran işsizlik oranı",
+    "immigrationMaxUnemploymentHint": "Önceki turdaki işsizlik oranı bu değeri aşarsa o tur göçmen gelmez. %100'de hiç durmaz.",
     "welfareTitle": "Sosyal güvenlik",
     "retirementAge": "Emeklilik yaşı",
     "retirementAgeUnit": "yaş",

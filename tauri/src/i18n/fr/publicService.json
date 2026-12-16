@@ -58,6 +58,8 @@
     "immigrationQuota": "Plafond d'accueil",
     "immigrationQuotaUnit": "personnes / tour",
     "immigrationQuotaHint": "0 = illimité",
+    "immigrationMaxUnemployment": "Taux de chômage qui suspend l'arrivée des migrants",
+    "immigrationMaxUnemploymentHint": "Si le chômage du tour précédent dépasse cette valeur, aucun migrant n'arrive pendant ce tour. À 100 %, l'arrivée n'est jamais suspendue.",
     "welfareTitle": "Protection sociale",
     "retirementAge": "Âge de la retraite",
     "retirementAgeUnit": "ans",

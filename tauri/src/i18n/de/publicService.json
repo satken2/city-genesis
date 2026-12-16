@@ -58,6 +58,8 @@
     "immigrationQuota": "Aufnahmeobergrenze",
     "immigrationQuotaUnit": "Personen / Runde",
     "immigrationQuotaHint": "0 = unbegrenzt",
+    "immigrationMaxUnemployment": "Arbeitslosenquote für Zuwanderungsstopp",
+    "immigrationMaxUnemploymentHint": "Liegt die Arbeitslosenquote der vorherigen Runde über diesem Wert, kommen in dieser Runde keine Zuwanderer. Bei 100 % wird nie gestoppt.",
     "welfareTitle": "Soziale Sicherheit",
     "retirementAge": "Rentenalter",
     "retirementAgeUnit": "Jahre",

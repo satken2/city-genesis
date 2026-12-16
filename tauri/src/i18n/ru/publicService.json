@@ -58,6 +58,8 @@
     "immigrationQuota": "Лимит приёма",
     "immigrationQuotaUnit": "чел. / ход",
     "immigrationQuotaHint": "0 = без ограничений",
+    "immigrationMaxUnemployment": "Безработица, при которой иммиграция прекращается",
+    "immigrationMaxUnemploymentHint": "Если безработица в предыдущем ходу выше этого значения, в этот ход иммигранты не прибывают. При 100% приём не прекращается.",
     "welfareTitle": "Социальное обеспечение",
     "retirementAge": "Пенсионный возраст",
     "retirementAgeUnit": "лет",
