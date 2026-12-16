@@ -2,6 +2,7 @@
   "weather": {
     "label": "Weather",
     "nightView": "Night view",
+    "nightBrightness": "Night brightness",
     "choose": "Choose weather",
     "loading": "Checking weather…",
     "unknown": "Unknown",

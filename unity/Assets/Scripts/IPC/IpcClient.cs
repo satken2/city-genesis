@@ -122,7 +122,7 @@ public class IpcClient : MonoBehaviour
     }
     public event Action OnWeatherQuery;
     public event Action<string> OnWeatherSet;
-    public event Action<bool> OnNightViewSet;
+    public event Action<bool, int?> OnNightViewSet;
     // Epoch clock settings from the UI (cycle seconds, whether time is stopped, whether the day rests at noon). Sent on
     // changes and Unity restarts only, so deliver the latest value on subscription like the ambience volume.
     private Action<float, bool, bool> _onClockSet;
@@ -969,7 +969,8 @@ public class IpcClient : MonoBehaviour
 
                 case "weather:night":
                     if (bool.TryParse(GetParamString(payload, "enabled"), out bool nightView))
-                        OnNightViewSet?.Invoke(nightView);
+                        OnNightViewSet?.Invoke(nightView,
+                            int.TryParse(GetParamString(payload, "brightness"), out int nightBrightness) ? nightBrightness : (int?)null);
                     break;
 
                 case "clock:set":
@@ -1847,11 +1848,12 @@ public class IpcClient : MonoBehaviour
         });
     }
 
-    public void EmitWeatherState(string id, bool locked, int rain, int snow, object[] presets, bool night)
+    public void EmitWeatherState(string id, bool locked, int rain, int snow, object[] presets, bool night, int nightBrightness)
     {
         SendEnvelope("weather:state", new Dictionary<string, object>
         {
-            ["id"] = id, ["locked"] = locked, ["rain"] = rain, ["snow"] = snow, ["presets"] = presets, ["night"] = night
+            ["id"] = id, ["locked"] = locked, ["rain"] = rain, ["snow"] = snow, ["presets"] = presets, ["night"] = night,
+            ["night_brightness"] = nightBrightness
         });
     }
 

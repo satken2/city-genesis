@@ -21,8 +21,8 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         public string path;
         public Matrix4x4 local;
         public float use;
-        // 街灯の光はモデルを持たず、灯具に合わせた配置行列だけを使う。
-        internal bool streetLight;
+        // 園内の灯具はモデルと光を一緒に扱う。光だけの部品は path を持たない。
+        internal RoadLightBatch.Kind lamp;
     }
 
     /// <summary>Shared part model. layout is the placement bounding box, measured as when combining into a building mesh. render is null without meshes.</summary>
@@ -49,7 +49,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
     {
         public readonly HashSet<InstancedPartMember> members = new HashSet<InstancedPartMember>();
         public readonly List<Batch> batches = new List<Batch>();
-        public List<Matrix4x4> lamps;
+        public Dictionary<RoadLightBatch.Kind, List<Matrix4x4>> lamps;
         public Bounds lampBounds;
         public bool dirty;
         public Vector3 lastCamera = Vector3.positiveInfinity;
@@ -66,7 +66,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         public bool shadows;
     }
 
-    private readonly RoadLightBatch streetLights = new(street: true);
+    private readonly Dictionary<RoadLightBatch.Kind, RoadLightBatch> lights = new();
     private static InstancedPartRenderer instance;
     public static int SubmittedBatchCount { get; private set; }
     public static int SubmittedInstanceCount { get; private set; }
@@ -167,7 +167,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         Matrix4x4 owner = member.transform.localToWorldMatrix;
         for (int i = 0; i < count; i++)
         {
-            var model = member.instances[i].streetLight ? null : GetModel(member.instances[i].path, member.road);
+            var model = member.instances[i].path == null ? null : GetModel(member.instances[i].path, member.road);
             member.models[i] = model;
             member.world[i] = owner * member.instances[i].local;
             member.centers[i] = member.world[i].MultiplyPoint3x4(model?.render != null ? model.render.bounds.center : Vector3.zero);
@@ -191,7 +191,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         foreach (int i in indices)
         {
             var render = member.models[i]?.render;
-            if (render == null && !member.instances[i].streetLight) continue;
+            if (render == null && member.instances[i].lamp == RoadLightBatch.Kind.None) continue;
             float distance = Vector3.Distance(member.centers[i], camera);
             DrawLod current = member.lods[i];
             DrawLod lod = ownerClose && DrawLodEvaluator.CanUseClose(current) ? DrawLod.Close
@@ -244,7 +244,9 @@ public sealed class InstancedPartRenderer : MonoBehaviour
     {
         group.dirty = false;
         group.batches.Clear();
-        group.lamps?.Clear();
+        if (group.lamps != null)
+            foreach (var poses in group.lamps.Values) poses.Clear();
+        bool hasLights = false;
         foreach (var list in placements.Values) list.Clear();
         foreach (var member in group.members)
         {
@@ -253,15 +255,20 @@ public sealed class InstancedPartRenderer : MonoBehaviour
             foreach (int i in indices)
             {
                 if (member.lods[i] == DrawLod.Hidden || !member.Shows(i)) continue;
-                if (member.instances[i].streetLight)
+                var model = member.models[i];
+                var render = model?.render;
+                var item = member.instances[i];
+                if (item.lamp != RoadLightBatch.Kind.None && member.LampsOn && (item.path == null || render != null))
                 {
-                    group.lamps ??= new List<Matrix4x4>();
-                    var bounds = Utils.TransformBounds(new Bounds(Vector3.zero, Vector3.one * 3f), member.world[i]);
-                    if (group.lamps.Count == 0) group.lampBounds = bounds; else group.lampBounds.Encapsulate(bounds);
-                    group.lamps.Add(member.world[i]);
-                    continue;
+                    var pose = member.world[i];
+                    if (model != null) pose *= RoadLightBatch.ParkLamp(item.lamp, model.layout);
+                    group.lamps ??= new();
+                    if (!group.lamps.TryGetValue(item.lamp, out var poses)) group.lamps.Add(item.lamp, poses = new());
+                    poses.Add(pose);
+                    var bounds = Utils.TransformBounds(RoadLightBatch.BoundsFor(item.lamp), pose);
+                    if (hasLights) group.lampBounds.Encapsulate(bounds); else group.lampBounds = bounds;
+                    hasLights = true;
                 }
-                var render = member.models[i]?.render;
                 if (render == null) continue;
                 var key = (render, member.lods[i], member.road);
                 if (!placements.TryGetValue(key, out var list)) placements.Add(key, list = new List<Matrix4x4>());
@@ -300,11 +307,20 @@ public sealed class InstancedPartRenderer : MonoBehaviour
             if (entry.Value.dirty) { Rebuild(entry.Key, entry.Value); RebuiltGroupCount++; }
         GeometryUtility.CalculateFrustumPlanes(cam, planes);
         Vector3 position = cam.transform.position;
+        // RenderTexture への撮影時にカメラを固定するとポールなどの部品だけが欠けるため、光点と同じくレイヤーで絞る。
+        var drawCamera = cam.targetTexture == null ? cam : null;
         float shadowDistance = GraphicsConfig.PropShadows ? PropRenderPolicy.ShadowDistance : 0f;
         foreach (var group in groups.Values)
         {
-            if (NightLights.Level > 0f && group.lamps is { Count: > 0 } && GeometryUtility.TestPlanesAABB(planes, group.lampBounds))
-                streetLights.Draw(cam, group.lamps);
+            if (NightLights.Level > 0f && group.lamps != null && GeometryUtility.TestPlanesAABB(planes, group.lampBounds))
+            {
+                foreach (var (kind, poses) in group.lamps)
+                {
+                    if (poses.Count == 0) continue;
+                    if (!lights.TryGetValue(kind, out var batch)) lights.Add(kind, batch = new RoadLightBatch(kind));
+                    batch.Draw(cam, poses);
+                }
+            }
             foreach (var batch in group.batches)
             {
                 // 影を落とすバッチは視界の外でも出す(影は視界の中へ届く。視界の外の本体は Unity が worldBounds で省く)。
@@ -312,7 +328,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
                 if (!shadows && !GeometryUtility.TestPlanesAABB(planes, batch.bounds)) continue;
                 var parameters = new RenderParams(UndergroundMaterials.ForSurface(batch.part.material))
                 {
-                    camera = cam, worldBounds = batch.bounds, receiveShadows = true,
+                    camera = drawCamera, worldBounds = batch.bounds, receiveShadows = true,
                     shadowCastingMode = shadows ? ShadowCastingMode.On : ShadowCastingMode.Off
                 };
                 Graphics.RenderMeshInstanced(parameters, batch.part.mesh, batch.part.submesh, batch.matrices);
@@ -324,7 +340,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
 
     private void OnDestroy()
     {
-        streetLights.Dispose();
+        foreach (var batch in lights.Values) batch.Dispose();
         if (instance == this)
         {
             SubmittedBatchCount = 0;
@@ -359,6 +375,9 @@ public sealed class InstancedPartMember : MonoBehaviour
     private Matrix4x4 matrix;
     /// <summary>Operation rate (0-1) of the owning building. Read only by members holding parts with a use threshold.</summary>
     private float rate = 1f;
+    // 停電中もポールや投光器の本体は描く。道路の街灯は建物の受電とは独立している。
+    private bool powered;
+    internal bool LampsOn => road || powered;
     private bool rated;
     private static readonly HashSet<InstancedPartMember> ratedMembers = new HashSet<InstancedPartMember>();
 
@@ -374,7 +393,7 @@ public sealed class InstancedPartMember : MonoBehaviour
             member.ownerLod = owner.GetComponent<DrawLodInfo>();
         }
         member.instances.AddRange(items);
-        if (!member.rated && items.Exists(item => item.use > 0f))
+        if (!member.rated && items.Exists(item => item.use > 0f || (!road && item.lamp != RoadLightBatch.Kind.None)))
         {
             member.rated = true;
             if (member.isActiveAndEnabled) ratedMembers.Add(member);
@@ -387,8 +406,7 @@ public sealed class InstancedPartMember : MonoBehaviour
     internal bool Shows(int i) => instances[i].use <= 0f || rate > instances[i].use;
 
     /// <summary>
-    /// Re-read the operation rate of every enabled building whose parts follow it. Call after the city cache synchronizes with
-    /// the core: the rate changes without a version bump, so the building's record is not regenerated for it.
+    /// 稼働率と受電状態は形状の版に関係なく変わるため、都市データの同期後に該当する建物だけを再確認する。
     /// </summary>
     public static void RefreshRates()
     {
@@ -396,14 +414,14 @@ public sealed class InstancedPartMember : MonoBehaviour
             if (member.ReadRate() && member.registered) InstancedPartRenderer.MarkDirty(member);
     }
 
-    /// <summary>Read the owner's operation rate from the city cache. Returns whether it changed.</summary>
     private bool ReadRate()
     {
-        float next = rate;
-        if (TryGetComponent(out ObjectIdInfo info) && CityDataCache.Instance != null
-            && CityDataCache.Instance.TryGetBuilding(info.id, out var record)) next = BuildingMotion.OperationRate(record);
-        if (next == rate) return false;
+        if (!TryGetComponent(out ObjectIdInfo info) || CityDataCache.Instance == null
+            || !CityDataCache.Instance.TryGetBuilding(info.id, out var record)) return false;
+        float next = BuildingMotion.OperationRate(record);
+        if (next == rate && powered == record.has_power) return false;
         rate = next;
+        powered = record.has_power;
         return true;
     }
 

@@ -237,14 +237,15 @@ export type WeatherState = {
   id: string;
   locked: boolean;
   night?: boolean;
+  night_brightness?: number;
   rain: number;
   snow: number;
   presets: { id: string; weight: number; rain: number; snow: number }[];
 };
 
 /** 夜景は時計・天気の固定と独立し、現在の指定は Unity の weather:state で受け取る。 */
-export async function setNightView(enabled: boolean): Promise<void> {
-  await invoke("send_window_action", { windowType: "cockpit", entity: null, action: "weather:night", params: { enabled } });
+export async function setNightView(enabled: boolean, brightness?: number): Promise<void> {
+  await invoke("send_window_action", { windowType: "cockpit", entity: null, action: "weather:night", params: { enabled, brightness } });
 }
 
 export async function queryWeather(): Promise<void> {

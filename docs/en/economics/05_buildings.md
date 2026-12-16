@@ -31,6 +31,8 @@ Construction requires land and construction services. Existing buildings may req
 
 Completed buildings allow facilities to produce and households or tenants to move in. Private buildings with low profitability or utilization pause and return to use when demand recovers.
 
+Active buildings buy electricity for their own use based on total floor area, separately from their occupants’ purchases. Parks and sports parks use site area. Facilities with their own buildings place one order for both building use and production. They use the electricity delivered for the building first and allocate the remainder to production. High-voltage electricity is a separate product.
+
 Buildings deteriorate with time and are kept up through daily upkeep and repairs. Public facilities pay for upkeep and repairs from the maintenance budget. Unused or unmaintainable buildings move toward demolition or rebuilding. Collapse caused by deterioration or fire leaves ruins and can harm people and the surrounding environment ([accidents and disasters](14_accidents-and-disasters.md)).
 
 See [agents](02_agents.md) for status definitions and transitions.

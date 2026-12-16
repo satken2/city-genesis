@@ -190,6 +190,25 @@
   flex-shrink: 0;
 }
 
+.cockpit-night-brightness {
+  contain: inline-size;
+  justify-self: stretch;
+  display: flex;
+  align-items: center;
+  direction: ltr;
+  gap: 6px;
+  padding-inline: 4px;
+  color: var(--ui-text-body);
+}
+
+.cockpit-night-brightness input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  accent-color: var(--ui-accent);
+  cursor: pointer;
+}
+
 /* Fit the city name to the date column, avoiding a gap before climate for long city names. */
 .cockpit-city {
   contain: inline-size;

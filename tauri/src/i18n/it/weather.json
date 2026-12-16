@@ -2,6 +2,7 @@
   "weather": {
     "label": "Meteo",
     "nightView": "Vista notturna",
+    "nightBrightness": "Luminosità notturna",
     "choose": "Scegli il meteo",
     "loading": "Verifica del meteo…",
     "unknown": "Sconosciuto",

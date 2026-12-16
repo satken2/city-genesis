@@ -3,15 +3,19 @@ using GeneratedModels;
 using UnityEngine;
 
 /// <summary>
-/// 窓の位置は建物メッシュに、エポックで変わる入居率は全棟共通のテクスチャに持つ。
+/// 窓の位置は建物メッシュに、エポックで変わる入居率と通電状態は全棟共通のテクスチャに持つ。
 /// 結合済みの遠景と退避中のメッシュも同じ画素を参照するので、入居率だけの変化で作り直さない。
 /// </summary>
 internal static class BuildingWindowLights
 {
     private const int Width = 1024;
+    private const int RowBytes = Width * 2; // R は窓の点灯率、G は入居率に依存しない施設照明の通電状態。
+    private const int Stadium = 1093;
+    private const int SportsPark = 3008;
+    private const float GroundLight = 0.25f;
     private static readonly int RatesId = Shader.PropertyToID("_BuildingWindowRates");
     private static readonly Dictionary<int, int> slots = new();
-    private static byte[] rates = new byte[Width];
+    private static byte[] rates = new byte[RowBytes];
     private static Texture2D texture;
     private static bool dirty;
 
@@ -23,7 +27,7 @@ internal static class BuildingWindowLights
     public static void Clear()
     {
         slots.Clear();
-        if (rates.Length > Width) rates = new byte[Width];
+        if (rates.Length > RowBytes) rates = new byte[RowBytes];
         dirty = false;
         if (texture != null) Object.Destroy(texture);
         texture = null;
@@ -35,8 +39,8 @@ internal static class BuildingWindowLights
         if (slots.TryGetValue(id, out int slot)) return slot;
         slot = slots.Count + 1;
         slots.Add(id, slot);
-        if (slot >= rates.Length) System.Array.Resize(ref rates, rates.Length * 2);
-        rates[slot] = 0;
+        if (slot * 2 >= rates.Length) System.Array.Resize(ref rates, rates.Length * 2);
+        rates[slot * 2] = rates[slot * 2 + 1] = 0;
         dirty = true;
         // 超遠景は一覧の同期より先に生成される場合がある。後着のレコードも Refresh に届く。
         if (CityDataCache.Instance != null && CityDataCache.Instance.TryGetBuilding(id, out var latest))
@@ -49,19 +53,22 @@ internal static class BuildingWindowLights
     public static void Refresh(BuildingSummary building)
     {
         if (!slots.TryGetValue(building.agent_id, out int slot)) return;
-        byte rate = (byte)Mathf.RoundToInt(255f * BuildingMotion.OperationRate(building));
-        if (rates[slot] == rate) return;
-        rates[slot] = rate;
+        int index = slot * 2;
+        byte power = building.has_power ? byte.MaxValue : (byte)0;
+        byte rate = (byte)Mathf.RoundToInt(power * BuildingMotion.OperationRate(building));
+        if (rates[index] == rate && rates[index + 1] == power) return;
+        rates[index] = rate;
+        rates[index + 1] = power;
         dirty = true;
     }
 
     public static void Upload()
     {
         if (!dirty) return;
-        if (texture == null || texture.height != rates.Length / Width)
+        if (texture == null || texture.height != rates.Length / RowBytes)
         {
             if (texture != null) Object.Destroy(texture);
-            texture = new Texture2D(Width, rates.Length / Width, TextureFormat.R8, false, true)
+            texture = new Texture2D(Width, rates.Length / RowBytes, TextureFormat.RG16, false, true)
                 { name = "Window occupancy", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
             Shader.SetGlobalTexture(RatesId, texture);
         }
@@ -88,7 +95,10 @@ internal static class BuildingWindowLights
         if (result.Materials != null)
             foreach (var material in result.Materials)
                 if (NightLights.IsWindow(material)) { glass = true; break; }
-        if (!glass && (!far || pattern == 4)) return;
+        bool stadium = building.variant == Stadium;
+        bool parkGround = far && building.variant == SportsPark;
+        bool hasWindows = glass || (far && pattern != 4);
+        if (!hasWindows && !stadium && !parkGround) return;
 
         int slot = Slot(building.agent_id, building);
         float floorHeight = BuildingMeshUtils.GetFloorHeight(building);
@@ -97,12 +107,83 @@ internal static class BuildingWindowLights
         for (int i = 0; i < vertices.Count; i++) windows.Add(default);
         for (int sub = 0; sub < mesh.subMeshCount; sub++)
         {
-            if (glass && (sub >= result.Materials.Length || !NightLights.IsWindow(result.Materials[sub]))) continue;
+            var material = result.Materials != null && sub < result.Materials.Length ? result.Materials[sub] : null;
+            if (!hasWindows || (glass && !NightLights.IsWindow(material)))
+            {
+                if (stadium) LightStadium(result, sub, material?.name, slot);
+                if (parkGround && material?.name == "BD_GRASS") LightSurface(mesh, sub, slot, GroundLight);
+                continue;
+            }
             mesh.GetTriangles(indices, sub);
             for (int i = 0; i < indices.Count; i += 3)
                 SetFace(vertices, windows, indices[i], indices[i+1], indices[i+2], slot, pattern, floorHeight, !glass);
         }
         mesh.SetUVs(4, windows);
+    }
+
+    // 面照明は UV4.z の負の値で強さを、w で通電状態の参照先を持つ。芝や白線の材質は共有できる。
+    public static void LightSportsGround(Mesh mesh, BuildingSummary building)
+    {
+        int slot = Slot(building.agent_id, building);
+        windows.Clear();
+        var light = new Vector4(0, 0, -GroundLight, slot);
+        for (int i = 0; i < mesh.vertexCount; i++) windows.Add(light);
+        mesh.SetUVs(4, windows);
+    }
+
+    private static void LightSurface(Mesh mesh, int sub, int slot, float strength, float radius = float.PositiveInfinity)
+    {
+        mesh.GetTriangles(indices, sub);
+        var light = new Vector4(0, 0, -strength, slot);
+        foreach (int i in indices)
+        {
+            Vector3 p = vertices[i];
+            if (p.x * p.x + p.z * p.z < radius * radius) windows[i] = light;
+        }
+    }
+
+    // a1093 はピッチと場外の四隅で芝を共用する。中心からの距離で分けると建物の回転に依存しない。
+    private static void LightStadium(BuildingMeshResult result, int sub, string material, int slot)
+    {
+        const float innerRadius = 90f;
+        Mesh mesh = result.Mesh;
+        switch (material)
+        {
+            case "BD_GRASS":
+            case "BD_WHITE_WALL":
+                LightSurface(mesh, sub, slot, 1.75f, innerRadius);
+                break;
+            case "BD_RED":
+            case "BD_GREY":
+                LightSurface(mesh, sub, slot, .72f);
+                break;
+            case "BD_CONCRETE":
+                LightSurface(mesh, sub, slot, .45f, innerRadius);
+                break;
+            case "BD_DARK_METAL":
+                // 屋根の開口部を囲む帯の各四角形から上辺を一度だけ取り、内側に投光器を並べる。
+                mesh.GetTriangles(indices, sub);
+                for (int i = 0; i < indices.Count; i += 3)
+                {
+                    Vector3 a = vertices[indices[i]], b = vertices[indices[i + 1]], c = vertices[indices[i + 2]];
+                    if (a.y < c.y) (a, c) = (c, a);
+                    if (b.y < c.y) (b, c) = (c, b);
+                    if (Mathf.Abs(a.y - b.y) > .01f || c.y >= a.y - .01f || c.y < mesh.bounds.max.y * .8f) continue;
+                    if (a.x * a.x + a.z * a.z > innerRadius * innerRadius) continue;
+                    int count = Mathf.Max(1, Mathf.RoundToInt(Vector3.Distance(a, b) / 4f));
+                    result.Scatter ??= new();
+                    for (int j = 0; j < count; j++)
+                    {
+                        Vector3 pos = Vector3.Lerp(a, b, (j + .5f) / count);
+                        pos.y = (a.y + c.y) * .5f;
+                        pos -= new Vector3(pos.x, 0, pos.z).normalized * .45f;
+                        result.Scatter.Add(new InstancedPartRenderer.Instance {
+                            lamp = RoadLightBatch.Kind.Stadium, local = Matrix4x4.Translate(pos)
+                        });
+                    }
+                }
+                break;
+        }
     }
 
     // 超遠景はセル内の建物を初めから一枚にまとめる。屋根・底面には窓を付けない。

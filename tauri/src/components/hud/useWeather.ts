@@ -41,5 +41,16 @@ export function useWeather(visible: boolean) {
     try { await setNightView(!weather.night); } catch { setFailed(true); }
   };
 
-  return { weather, failed, select, toggleNight };
+  const changeNightBrightness = async (brightness: number) => {
+    if (!visible || !weather?.night) return;
+    updateWeather({ ...weather, night_brightness: brightness });
+    try {
+      await setNightView(true, brightness);
+    } catch {
+      updateWeather(weather);
+      setFailed(true);
+    }
+  };
+
+  return { weather, failed, select, toggleNight, changeNightBrightness };
 }

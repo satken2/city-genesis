@@ -29,6 +29,8 @@ namespace GeneratedModels
     {
         public List<object> polygon;
         public List<object> center_point;
+        // 共用部を含めて直近のエポックに受電したか。建物の形状が同じでも同期で変わる。
+        public bool has_power;
         public float visual_variant;
         public float visual_variant2;
         public float visual_variant3;

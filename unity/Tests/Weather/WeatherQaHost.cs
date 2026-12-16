@@ -12,10 +12,11 @@ public class IpcClient : MonoBehaviour
     public event Action OnSessionReload, OnSessionForceReload, OnSessionReset, OnGameEnd, OnGameStart;
     public event Action OnWeatherQuery;
     public event Action<string> OnWeatherSet;
-    public event Action<bool> OnNightViewSet;
+    public event Action<bool, int?> OnNightViewSet;
     public event Action<float> OnClockExtend;
     public bool Night;
-    public void SetNight(bool value) => OnNightViewSet?.Invoke(value);
+    public int NightBrightness;
+    public void SetNight(bool value, int? brightness = null) => OnNightViewSet?.Invoke(value, brightness);
     public event Action<string> OnEpochPrepare;
     public event Action<string> OnEpochSunset;
     public event Action<bool> OnEpochExecuting;
@@ -41,8 +42,8 @@ public class IpcClient : MonoBehaviour
     public object[] Presets;
     public event Action<float> OnAmbienceVolume;
     public void Volume(float value) => OnAmbienceVolume?.Invoke(value);
-    public void EmitWeatherState(string id, bool locked, int rain, int snow, object[] presets, bool night)
-    { Night = night; Publishes++; WeatherId = id; Locked = locked; Rain = rain; Snow = snow; Presets = presets; }
+    public void EmitWeatherState(string id, bool locked, int rain, int snow, object[] presets, bool night, int nightBrightness)
+    { Night = night; NightBrightness = nightBrightness; Publishes++; WeatherId = id; Locked = locked; Rain = rain; Snow = snow; Presets = presets; }
     public void QueryWeather() => OnWeatherQuery?.Invoke();
     public void SetWeather(string id) => OnWeatherSet?.Invoke(id);
     private void Awake() => Instance = this;
@@ -611,26 +612,29 @@ public sealed class WeatherQaHost : MonoBehaviour
             mesh.GetVertices(points);
             for (int i = 0; i < points.Count; i++) points[i] = box.transform.TransformPoint(points[i]);
             var panes = new List<Vector4>();
-            int type = x < 0 ? Constants.BUILDING_APARTMENT : Constants.BUILDING_OFFICE;
+            int type = x < 0 ? Constants.BUILDING_APARTMENT : x <= 2 ? Constants.BUILDING_OFFICE : Constants.BUILDING_RETAIL;
             lights.GetMethod("AppendOverview").Invoke(null, new object[] { ++id, type, Constants.STATUS_ACTIVE,
                 new Vector3(x*38,0,z*38), 4f, points, new List<int>(mesh.triangles), 0, panes });
             mesh.SetUVs(4, panes);
             var pane = panes.Find(p => p.z > 0);
-            Check(pane.z == id && pane.w == (x < 0 ? -1 : -2), "overview window slot and pattern");
+            Check(pane.z == id && pane.w == (x < 0 ? -1 : x <= 2 ? -2 : -3), "overview window slot and pattern");
             var record = Activator.CreateInstance(recordType);
             recordType.GetField("agent_id").SetValue(record, id);
             recordType.GetField("status").SetValue(record, Constants.STATUS_ACTIVE);
+            recordType.GetField("has_power").SetValue(record, true);
             var rates = new List<float> { 1f };
             recordType.GetField("utilization").SetValue(record, rates);
             if (id == 1)
             {
-                foreach (float rate in new[] { 0f, 0.5f, 1f })
+                foreach (var (rate, powered) in new[] { (0f, true), (0.5f, true), (1f, false), (1f, true) })
                 {
+                    recordType.GetField("has_power").SetValue(record, powered);
                     rates[0] = rate;
                     lights.GetMethod("Refresh").Invoke(null, new[] { record });
                     lights.GetMethod("Upload").Invoke(null, null);
                     var map = (Texture2D)Shader.GetGlobalTexture("_BuildingWindowRates");
-                    Check(Mathf.Abs(map.GetPixel((int)pane.z, 0).r - rate) < 0.005f, "occupancy changes in place");
+                    var pixel = map.GetPixel((int)pane.z, 0);
+                    Check(Mathf.Abs(pixel.r - (powered ? rate : 0f)) < 0.005f && (pixel.g > 0) == powered, "window power and occupancy change in place");
                 }
             }
             else lights.GetMethod("Refresh").Invoke(null, new[] { record });
@@ -674,7 +678,27 @@ public sealed class WeatherQaHost : MonoBehaviour
         Check(sun.intensity > 0f && sun.shadowStrength == 0f, "moonlight without solar shadows");
         yield return Frames(16);
         Capture(camera, "t_night");
+        Check(ipc.NightBrightness == 4, "night defaults to level 4");
+        float defaultAmbient = RenderSettings.ambientProbe[1, 0], defaultMoon = sun.intensity;
+        float previousAmbient = 0f, previousMoon = 0f;
+        for (int level = 1; level <= 5; level++)
+        {
+            ipc.SetNight(true, level);
+            yield return Frames(3);
+            float ambient = RenderSettings.ambientProbe[1, 0];
+            Check(ipc.NightBrightness == level && NightLights.Level == 1f, "brightness leaves city lights on");
+            Check(ambient > previousAmbient && sun.intensity > previousMoon, "night levels are increasing");
+            if (level == 1) Check(ambient < defaultAmbient * 0.02f, "darkest night has minimal ambient light");
+            if (level == 4) Check(Mathf.Abs(ambient - defaultAmbient) < 0.00001f
+                && Mathf.Approximately(sun.intensity, defaultMoon), $"level 4 preserves the original night ({ambient} vs {defaultAmbient}, {sun.intensity} vs {defaultMoon})");
+            previousAmbient = ambient;
+            previousMoon = sun.intensity;
+            Capture(camera, $"t_night_{level}");
+        }
+        ipc.SetNight(true, 4);
+        yield return Frames(3);
         yield return CheckRoadLights(camera, runtime);
+        yield return CheckNightSky(camera, controller);
         Check(!UnityEditor.ShaderUtil.ShaderHasError(Shader.Find("Custom/DepthOffsetLit")), "window shader compilation");
         ipc.SetWeather("heavy_rain");
         yield return Frames(4);
@@ -711,6 +735,38 @@ public sealed class WeatherQaHost : MonoBehaviour
         lights.GetMethod("Clear").Invoke(null, null);
         Check(!ipc.Night && controller.Clock.FadeAlpha == 0f && controller.GetComponentInChildren<CanvasGroup>().alpha == 0f, "session switch clears the rendered blackout");
     }
+
+    private IEnumerator CheckNightSky(Camera camera, WeatherController controller)
+    {
+        // 街の灯りが混ざらないよう空だけを描き、夜の雲より明るい画素を同じ方角で比べる。
+        var rotation = camera.transform.rotation;
+        int mask = camera.cullingMask;
+        camera.cullingMask = 0;
+        camera.transform.rotation = Quaternion.Euler(-45f, 0, 0);
+        var target = camera.targetTexture;
+        var sample = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
+        int clearPixels = 0;
+        foreach (string weather in new[] { "clear", "broken_clouds", "overcast" })
+        {
+            controller.SelectWeather(Index(weather));
+            RenderSettings.skybox.SetFloat("_Seed", 18.32f);
+            yield return null;
+            var previous = RenderTexture.active;
+            RenderTexture.active = target;
+            sample.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+            RenderTexture.active = previous;
+            int bright = 0;
+            foreach (var pixel in sample.GetPixels32()) if (pixel.r > 128) bright++;
+            if (weather == "clear") clearPixels = bright;
+            if (weather == "broken_clouds") Check(bright > 0 && bright < clearPixels, "stars visible through cloud gaps");
+            if (weather == "overcast") Check(bright == 0, "overcast sky hides all stars");
+        }
+        Destroy(sample);
+        camera.cullingMask = mask;
+        camera.transform.rotation = rotation;
+        controller.SelectWeather(Index("clear"));
+    }
+
     // 同じ視点で路面と灯具を読み、描画呼び出しだけが成功する退行も検出する。
     private IEnumerator CheckRoadLights(Camera camera, System.Reflection.Assembly runtime)
     {
@@ -719,7 +775,9 @@ public sealed class WeatherQaHost : MonoBehaviour
         camera.transform.LookAt(Vector3.up);
         var setLevel = runtime.GetType("NightLights").GetMethod("SetLevel");
         setLevel.Invoke(null, new object[] { 1f });
-        var batch = Activator.CreateInstance(runtime.GetType("RoadLightBatch"), new object[] { true });
+        var lampKind = runtime.GetType("RoadLightBatch+Kind");
+        object Lamp(string kind) => Activator.CreateInstance(runtime.GetType("RoadLightBatch"), new[] { Enum.Parse(lampKind, kind) });
+        var batch = Lamp("Street");
         var draw = batch.GetType().GetMethod("Draw");
         var lamps = new List<Matrix4x4> { Matrix4x4.TRS(Vector3.zero, Quaternion.identity, new Vector3(6,6,8)) };
         var car = new GameObject("Test car");
@@ -732,17 +790,18 @@ public sealed class WeatherQaHost : MonoBehaviour
         var place = headlights.GetType().GetMethod("Place");
         var drawCars = headlights.GetType().GetMethod("Draw");
         var sample = new Texture2D(5,5,TextureFormat.RGB24,false);
-        float Brightness(Vector3 world)
+        Color Peak(Vector3 world)
         {
             Vector3 p = camera.WorldToScreenPoint(world);
             var target = RenderTexture.active;
             RenderTexture.active = camera.targetTexture;
             sample.ReadPixels(new Rect(Mathf.Round(p.x)-2, Mathf.Round(p.y)-2, 5,5),0,0);
             RenderTexture.active = target;
-            float peak = 0f;
-            foreach (var color in sample.GetPixels()) peak = Mathf.Max(peak, color.r);
+            Color peak = Color.black;
+            foreach (var color in sample.GetPixels()) if (color.r > peak.r) peak = color;
             return peak;
         }
+        float Brightness(Vector3 world) => Peak(world).r;
         Vector3 road = new Vector3(-2,.1f,-4);
         Vector3 front = new Vector3(.8f,1,-2.1f);
         yield return Frames(4);
@@ -756,6 +815,63 @@ public sealed class WeatherQaHost : MonoBehaviour
         place.Invoke(headlights, new object[] {car, false});
         for (int i = 0; i < 4; i++) { drawCars.Invoke(headlights, null); yield return null; }
         Check(Mathf.Abs(Brightness(front) - parked) < .02f, "stopped car headlights off");
+        // 地表の同じ場所を園灯と投光器で照らし、光の色と、光点だけの照明との差を確かめる。
+        lamps[0] = Matrix4x4.TRS(Vector3.zero, Quaternion.Euler(0, 180, 0), new Vector3(8, 4, 12));
+        using (var park = (IDisposable)Lamp("Park"))
+        {
+            draw.Invoke(park, new object[] {camera, lamps});
+            yield return null;
+            var orange = Peak(road);
+            Check(orange.r > unlit + .08f && orange.r > orange.b + .05f, "orange park light");
+        }
+        using (var flood = (IDisposable)Lamp("Floodlight"))
+        {
+            draw.Invoke(flood, new object[] {camera, lamps});
+            yield return null;
+            var white = Peak(road);
+            Check(white.r > unlit + .08f && Mathf.Abs(white.r - white.b) < .09f, "white sports lighting");
+        }
+        using (var stadium = (IDisposable)Lamp("Stadium"))
+        {
+            Vector3 rim = Vector3.up * 3;
+            lamps[0] = Matrix4x4.Translate(rim);
+            draw.Invoke(stadium, new object[] {camera, lamps});
+            yield return null;
+            var light = Peak(rim);
+            Check(light.r > .75f && light.b > .75f && Mathf.Abs(Brightness(road) - unlit) < .02f, "white stadium lamp without road projection");
+        }
+        // 芝と競技面で異なるシェーダーを通る。面に照明の情報を付けたときだけ明るくなることを確かめる。
+        var lights = runtime.GetType("BuildingWindowLights");
+        var recordType = runtime.GetType("GeneratedModels.BuildingSummary");
+        var parkRecord = Activator.CreateInstance(recordType);
+        recordType.GetField("agent_id").SetValue(parkRecord, 1001);
+        recordType.GetField("status").SetValue(parkRecord, Constants.STATUS_ACTIVE);
+        void Power(bool powered)
+        {
+            recordType.GetField("has_power").SetValue(parkRecord, powered);
+            lights.GetMethod("Refresh").Invoke(null, new[] { parkRecord });
+            lights.GetMethod("Upload").Invoke(null, null);
+        }
+        foreach (string shader in new[] { "Custom/PathTriplanarLit", "Custom/DepthOffsetLit" })
+        {
+            var field = MakeBox(road + Vector3.up * .1f, new Vector3(3, .1f, 3), Color.gray);
+            field.GetComponent<Renderer>().sharedMaterial.shader = Shader.Find(shader);
+            yield return Frames(2);
+            float dark = Brightness(road);
+            var mesh = field.GetComponent<MeshFilter>().mesh;
+            lights.GetMethod("LightSportsGround").Invoke(null, new object[] { mesh, parkRecord });
+            Power(true);
+            yield return Frames(2);
+            Check(Brightness(road) > dark + .06f, shader + " sports ground lighting");
+            Power(false);
+            yield return Frames(2);
+            Check(Mathf.Abs(Brightness(road) - dark) < .02f, shader + " outage");
+            Power(true);
+            yield return Frames(2);
+            Check(Brightness(road) > dark + .06f, shader + " restored power");
+            Destroy(field);
+            Destroy(mesh);
+        }
         ((IDisposable)headlights).Dispose();
         ((IDisposable)batch).Dispose();
         Destroy(sample);

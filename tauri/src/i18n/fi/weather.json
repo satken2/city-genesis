@@ -2,6 +2,7 @@
   "weather": {
     "label": "Sää",
     "nightView": "Yönäkymä",
+    "nightBrightness": "Yön kirkkaus",
     "choose": "Valitse sää",
     "loading": "Tarkistetaan säätä…",
     "unknown": "Tuntematon",

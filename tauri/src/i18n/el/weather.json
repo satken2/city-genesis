@@ -2,6 +2,7 @@
   "weather": {
     "label": "Καιρός",
     "nightView": "Νυχτερινή προβολή",
+    "nightBrightness": "Φωτεινότητα τη νύχτα",
     "choose": "Επιλογή καιρού",
     "loading": "Έλεγχος καιρού…",
     "unknown": "Άγνωστος",

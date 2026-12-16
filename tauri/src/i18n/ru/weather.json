@@ -2,6 +2,7 @@
   "weather": {
     "label": "Погода",
     "nightView": "Ночной вид",
+    "nightBrightness": "Яркость ночью",
     "choose": "Выбрать погоду",
     "loading": "Проверка погоды…",
     "unknown": "Неизвестно",

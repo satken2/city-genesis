@@ -2,6 +2,7 @@
   "weather": {
     "label": "Időjárás",
     "nightView": "Éjszakai nézet",
+    "nightBrightness": "Éjszakai fényerő",
     "choose": "Időjárás kiválasztása",
     "loading": "Időjárás lekérése…",
     "unknown": "Ismeretlen",

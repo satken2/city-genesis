@@ -2,6 +2,7 @@
   "weather": {
     "label": "天氣",
     "nightView": "夜景模式",
+    "nightBrightness": "夜間亮度",
     "choose": "選擇天氣",
     "loading": "正在取得天氣…",
     "unknown": "未知",

@@ -2,6 +2,7 @@
   "weather": {
     "label": "Wetter",
     "nightView": "Nachtansicht",
+    "nightBrightness": "Helligkeit bei Nacht",
     "choose": "Wetter auswählen",
     "loading": "Wetter wird abgefragt …",
     "unknown": "Unbekannt",

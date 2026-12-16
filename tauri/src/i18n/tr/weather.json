@@ -2,6 +2,7 @@
   "weather": {
     "label": "Hava durumu",
     "nightView": "Gece görünümü",
+    "nightBrightness": "Gece parlaklığı",
     "choose": "Hava durumunu seçin",
     "loading": "Hava durumu kontrol ediliyor…",
     "unknown": "Bilinmiyor",

@@ -19,6 +19,9 @@ Shader "Custom/RoadLights"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
 
             float _NightLightLevel;
+            float4 _Glow;
+            float3 _Pool;
+            float2 _Aim;
             struct Attributes
             {
                 float3 position : POSITION;
@@ -51,7 +54,7 @@ Shader "Custom/RoadLights"
                     float3 eye = GetWorldSpaceNormalizeViewDir(center);
                     if (car)
                         output.strength *= smoothstep(0, .62, dot(TransformObjectToWorldDir(float3(0,0,1)), eye));
-                    float radius = car ? .49 : 1.1;
+                    float radius = _Glow.w;
                     float minSize = 2.0 * clip.w / (_ScaledScreenParams.y * abs(UNITY_MATRIX_P._m11));
                     float size = max(radius, minSize * 3.2);
                     output.strength *= min(1, radius * 2 / size);
@@ -83,7 +86,7 @@ Shader "Custom/RoadLights"
                     float halo = exp2(-6.5 * dot(p,p)) * saturate(1 - dot(p,p));
                     p.y *= car ? 1.8 : 1.25;
                     float core = exp2(-64 * dot(p,p));
-                    color = (car ? float3(.88,.95,1) : float3(1,.74,.43)) * (core * 2.9 + halo * .25);
+                    color = _Glow.rgb * (core * 2.9 + halo * .25);
                     distanceToEye = -TransformWorldToView(TransformObjectToWorld(float3(0,0,0))).z;
                 }
                 else
@@ -98,13 +101,13 @@ Shader "Custom/RoadLights"
                     // 法線と高さで壁・屋根・別の高さを通る道路を除き、歩道の段差と道路の傾きには追従する。
                     float3 normal = cross(ddx(surface), ddy(surface));
                     float upward = abs(normal.y) * rsqrt(max(1e-16, dot(normal,normal)));
-                    // 灯具が張り出す車道側（-X）に配光の中心を寄せ、歩道の外側では早めに減衰させる。
-                    local.x += .17 * (1 - local.x * local.x);
+                    // 投影の縁を動かさず、車道側や投光器の正面へ明るさの中心を寄せる。
+                    local.xz -= _Aim * (1 - local.xz * local.xz);
                     // ガウス分布の裾が十分に暗くなってから投影の端で滑らかに消し、上空から輪郭が見えないようにする。
                     float r2 = dot(local.xz, local.xz);
                     float falloff = exp2(-5.0 * r2) * (1 - smoothstep(.5, 1, r2));
                     falloff *= (1 - smoothstep(.095, .30, abs(local.y))) * smoothstep(.55,.9,upward);
-                    color = float3(.135,.093,.051) * falloff;
+                    color = _Pool * falloff;
                     distanceToEye = -TransformWorldToView(surface).z;
                 }
                 half fog = ComputeFogFactorZ0ToFar(max(0, distanceToEye - _ProjectionParams.y));

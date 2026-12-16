@@ -2,6 +2,7 @@
   "weather": {
     "label": "Tempo",
     "nightView": "Vista noturna",
+    "nightBrightness": "Brilho noturno",
     "choose": "Escolher o tempo",
     "loading": "Verificando o tempo…",
     "unknown": "Desconhecido",

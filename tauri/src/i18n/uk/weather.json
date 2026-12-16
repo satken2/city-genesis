@@ -2,6 +2,7 @@
   "weather": {
     "label": "Погода",
     "nightView": "Нічний вигляд",
+    "nightBrightness": "Яскравість уночі",
     "choose": "Обрати погоду",
     "loading": "Перевірка погоди…",
     "unknown": "Невідомо",

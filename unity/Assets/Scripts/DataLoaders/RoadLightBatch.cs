@@ -3,15 +3,52 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 /// <summary>
-/// 街灯は灯具の下の光だまりと光点、車は左右の光点だけをまとめて描く。
+/// 道路と園内の照明は光だまりと光点、スタジアムと車は光点だけをまとめて描く。
 /// 位置と寸法は配置行列に収め、灯りごとに Light や Renderer を作らない。
 /// </summary>
 internal sealed class RoadLightBatch : System.IDisposable
 {
-    private readonly bool street;
+    internal enum Kind { None, Street, Park, Floodlight, Stadium, Headlights }
+    private readonly Kind kind;
     private Mesh mesh;
     private Material material;
-    public RoadLightBatch(bool street) => this.street = street;
+    public RoadLightBatch(Kind kind) => this.kind = kind;
+
+    // 光点の色と半径(m)。光だまりの色は路面や芝の色が残るように抑える。
+    private void SetLight(Material target)
+    {
+        Vector4 glow = kind switch
+        {
+            Kind.Park => new Vector4(1f, .35f, .065f, 1.45f),
+            Kind.Floodlight => new Vector4(.93f, .98f, 1.05f, .94f),
+            Kind.Stadium => new Vector4(1.45f, 1.52f, 1.6f, 4.2f),
+            Kind.Headlights => new Vector4(.88f, .95f, 1f, .49f),
+            _ => new Vector4(1f, .74f, .43f, 1.1f),
+        };
+        Vector3 pool = kind switch
+        {
+            Kind.Park => new Vector3(.23f, .095f, .019f),
+            Kind.Floodlight => new Vector3(.115f, .128f, .145f),
+            _ => new Vector3(.135f, .093f, .051f),
+        };
+        target.SetVector("_Glow", glow);
+        target.SetVector("_Pool", pool);
+        target.SetVector("_Aim", kind == Kind.Street ? new Vector2(-.17f, 0)
+            : kind == Kind.Floodlight ? new Vector2(0, .48f) : Vector2.zero);
+    }
+
+    // 通常の園灯は笠の下、投光器は前面のレンズ列の中心。部品の実寸と回転に合わせて配光も動かす。
+    internal static Matrix4x4 ParkLamp(Kind kind, Bounds model)
+    {
+        bool flood = kind == Kind.Floodlight;
+        float height = Mathf.Max(.1f, model.max.y * (flood ? .953f : .912f));
+        var origin = new Vector3(model.center.x, 0, flood ? model.center.z + model.extents.z * .56f : model.center.z);
+        var scale = height * (flood ? new Vector3(2.5f, 1f, 4.2f) : new Vector3(2f, 1f, 2f));
+        return Matrix4x4.TRS(origin, Quaternion.identity, scale);
+    }
+
+    internal static Bounds BoundsFor(Kind kind) =>
+        new Bounds(Vector3.zero, Vector3.one * (kind == Kind.Stadium ? 10f : 4f));
 
     public void Draw(Camera camera, List<Matrix4x4> poses)
     {
@@ -21,7 +58,8 @@ internal sealed class RoadLightBatch : System.IDisposable
             var shader = Resources.Load<Shader>("Shaders/RoadLights");
             if (shader == null) return;
             material = new Material(shader) { enableInstancing = true };
-            mesh = CreateMesh(street);
+            SetLight(material);
+            mesh = CreateMesh(kind);
         }
         // RenderTexture を使う撮影でも通常のシーンと同じ灯りを描く。描画先はカメラのレイヤーで絞る。
         var parameters = new RenderParams(material)
@@ -34,7 +72,7 @@ internal sealed class RoadLightBatch : System.IDisposable
             Graphics.RenderMeshInstanced(parameters, mesh, 0, poses, Mathf.Min(limit, poses.Count - i), i);
     }
 
-    private static Mesh CreateMesh(bool street)
+    private static Mesh CreateMesh(Kind kind)
     {
         var vertices = new List<Vector3>();
         var uv = new List<Vector3>();
@@ -45,11 +83,11 @@ internal sealed class RoadLightBatch : System.IDisposable
             for (int j = 0; j < 4; j++)
             {
                 vertices.Add(center);
-                uv.Add(new Vector3(j < 2 ? -1 : 1, j == 0 || j == 3 ? -1 : 1, street ? 1 : 2));
+                uv.Add(new Vector3(j < 2 ? -1 : 1, j == 0 || j == 3 ? -1 : 1, kind == Kind.Headlights ? 2 : 1));
             }
             triangles.AddRange(new[] { i, i+1, i+2, i, i+2, i+3 });
         }
-        if (street)
+        if (kind is Kind.Street or Kind.Park or Kind.Floodlight)
         {
             // 深度から路面を復元する範囲。内側の面を描き、運転席が範囲内に入っても光を残す。
             for (int i = 0; i < 8; i++)
@@ -60,18 +98,26 @@ internal sealed class RoadLightBatch : System.IDisposable
             triangles.AddRange(new[] {
                 0,3,2, 0,1,3, 4,7,5, 4,6,7, 0,6,4, 0,2,6,
                 1,7,3, 1,5,7, 0,5,1, 0,4,5, 2,7,6, 2,3,7 });
-            Glow(Vector3.up);
+            // 投光器は横3列・縦2段。光だまりと同じ行列を使い、レンズの間隔も灯具と一緒に拡縮する。
+            if (kind == Kind.Floodlight)
+            {
+                for (int row = -1; row <= 1; row += 2)
+                    for (int col = -1; col <= 1; col++)
+                        Glow(new Vector3(col * .022f, 1 + row * .025f, 0));
+            }
+            else Glow(Vector3.up);
         }
+        else if (kind == Kind.Stadium) Glow(Vector3.zero);
         else
         {
             Glow(Vector3.left);
             Glow(Vector3.right);
         }
-        var result = new Mesh { name = street ? "Street lights" : "Headlights" };
+        var result = new Mesh { name = kind.ToString() };
         result.SetVertices(vertices);
         result.SetUVs(0, uv);
         result.SetTriangles(triangles, 0);
-        result.bounds = new Bounds(Vector3.zero, Vector3.one * 4f);
+        result.bounds = BoundsFor(kind);
         result.UploadMeshData(true);
         return result;
     }

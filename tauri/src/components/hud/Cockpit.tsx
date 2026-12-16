@@ -110,7 +110,7 @@ export function Cockpit() {
   const hudGuideActive = useHudGuideActive();
   useHudGuideTarget(visible);
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
-  const { weather, failed: weatherFailed, select: selectWeather, toggleNight } = useWeather(visible);
+  const { weather, failed: weatherFailed, select: selectWeather, toggleNight, changeNightBrightness } = useWeather(visible);
   const mode = useHudMode();
   const panelRef = useRef<HTMLDivElement | null>(null);
   // Used to show the prop type name in the bulldozer deletion confirmation.
@@ -521,14 +521,29 @@ export function Cockpit() {
         />
 
         <div className="cockpit-status">
-          <button
-            className="cockpit-city"
-            type="button"
-            title={t("cityGovernment.tooltip")}
-            onClick={() => void openRegisteredWindow("city_government")}
-          >
-            {cityName || "—"}
-          </button>
+          {debugExecution && weather?.night ? (
+            <label className="cockpit-night-brightness" title={t("weather.nightBrightness")}>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M13.5 10.5A6.2 6.2 0 0 1 5.5 2.5a6.2 6.2 0 1 0 8 8Z" />
+              </svg>
+              <input type="range" min={1} max={5} step={1} aria-label={t("weather.nightBrightness")}
+                value={weather.night_brightness ?? 4}
+                onChange={(event) => void changeNightBrightness(event.currentTarget.valueAsNumber)} />
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.4">
+                <circle cx="8" cy="8" r="3" fill="none" />
+                <path d="M8 0v2.5M8 13.5V16M0 8h2.5M13.5 8H16M2.4 2.4l1.8 1.8m7.6 7.6 1.8 1.8M2.4 13.6l1.8-1.8m7.6-7.6 1.8-1.8" />
+              </svg>
+            </label>
+          ) : (
+            <button
+              className="cockpit-city"
+              type="button"
+              title={t("cityGovernment.tooltip")}
+              onClick={() => void openRegisteredWindow("city_government")}
+            >
+              {cityName || "—"}
+            </button>
+          )}
           <button type="button" className="cockpit-climate"
             disabled={isLocked || epochExecuting} data-guide="hud.climate"
             aria-label={t(scenarioMode ? "climateSettings.title" : "windowType.climate_effects")}

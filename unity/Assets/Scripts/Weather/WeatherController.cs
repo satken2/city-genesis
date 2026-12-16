@@ -59,6 +59,9 @@ public sealed class WeatherController : MonoBehaviour
     // 夜景は時計とは独立した表示指定。エポックの暗転は常に Clock.FadeAlpha だけで制御する。
     private bool nightView;
     private float nightBlend;
+    // 手動の夜景だけを調光する。4段目を基準に、暗い側では月明かりもほぼ消えるまで絞る。
+    private static readonly float[] NightBrightnessScales = { 0.01f, 0.12f, 0.43f, 1f, 1.75f };
+    private int nightBrightness = 4;
     private const float NightTransitionSeconds = 1.5f;
 
     public const float SunRotationIntervalSeconds = 5f;
@@ -467,8 +470,9 @@ public sealed class WeatherController : MonoBehaviour
         else PublishWeather();
     }
 
-    private void SetNightView(bool enabled)
+    private void SetNightView(bool enabled, int? brightness = null)
     {
+        if (brightness.HasValue) nightBrightness = Mathf.Clamp(brightness.Value, 1, NightBrightnessScales.Length);
         nightView = enabled;
         PublishWeather();
     }
@@ -483,7 +487,7 @@ public sealed class WeatherController : MonoBehaviour
             options[i] = new { id = preset.Id, weight = weights[i], rain = preset.Rain, snow = preset.Snow };
         }
         var current = WeatherPreset.All[CurrentIndex];
-        IpcClient.Instance.EmitWeatherState(current.Id, Locked, current.Rain, current.Snow, options, nightView);
+        IpcClient.Instance.EmitWeatherState(current.Id, Locked, current.Rain, current.Snow, options, nightView, nightBrightness);
     }
 
     private void ApplyEnvironment()
@@ -491,12 +495,15 @@ public sealed class WeatherController : MonoBehaviour
         Look look = Displayed();
         float phase = aerialLook ? WeatherClock.NoonPhase : Clock.Phase;
         float elevation = WeatherClock.ElevationAt(phase);
-        float darkness = aerialLook ? 0f : Mathf.Lerp(Clock.Darkness, 1f, Mathf.SmoothStep(0f, 1f, nightBlend));
+        float preview = aerialLook ? 0f : Mathf.SmoothStep(0f, 1f, nightBlend);
+        float darkness = aerialLook ? 0f : Mathf.Lerp(Clock.Darkness, 1f, preview);
+        float nightScale = Mathf.Lerp(1f, NightBrightnessScales[nightBrightness - 1], preview);
+        float skyScale = Mathf.Sqrt(nightScale);
         // Blend toward sunset colors as the sun lowers, and night colors during darkness/twilight. Thick cloud weakens sunset coloration.
         float golden = (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(2f, 22f, elevation))) * (1f - 0.8f * look.Coverage);
-        Color zenith = Color.Lerp(Color.Lerp(look.Zenith, LowSunZenith, golden), NightZenith, darkness);
-        Color horizon = Color.Lerp(Color.Lerp(look.Horizon, LowSunHorizon, golden), NightHorizon, darkness);
-        Color cloudColor = Color.Lerp(Color.Lerp(look.Cloud, LowSunCloud, golden), NightCloud, darkness);
+        Color zenith = Color.Lerp(Color.Lerp(look.Zenith, LowSunZenith, golden), NightZenith * skyScale, darkness);
+        Color horizon = Color.Lerp(Color.Lerp(look.Horizon, LowSunHorizon, golden), NightHorizon * skyScale, darkness);
+        Color cloudColor = Color.Lerp(Color.Lerp(look.Cloud, LowSunCloud, golden), NightCloud * skyScale, darkness);
         Color sunlight = Color.Lerp(look.Sun, LowSunLight, golden);
         // 太陽が低くなると大気を通る距離が延び、地平線を越えるまでに直射日光が弱まる。
         float daylight = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-3f, 5f, elevation)) * (1f - darkness);
@@ -512,7 +519,7 @@ public sealed class WeatherController : MonoBehaviour
         sun.color = Color.Lerp(sunlight, MoonLight, moon);
         // Exposure is fixed, so lift light falling on the city under cloud like the eye adapts; the sky keeps its own colors.
         float adaptation = Mathf.Pow(ClearIntensity / look.Intensity, AdaptationExponent);
-        sun.intensity = look.Intensity * lowSun * daylight * adaptation + moon * Mathf.Lerp(0.17f, 0.045f, look.Coverage);
+        sun.intensity = look.Intensity * lowSun * daylight * adaptation + moon * nightScale * Mathf.Lerp(0.17f, 0.045f, look.Coverage);
         NightLights.SetLevel(darkness);
         var shadows = !GraphicsConfig.SunShadows ? LightShadows.None : GraphicsConfig.SoftShadows ? LightShadows.Soft : LightShadows.Hard;
         if (sun.shadows != shadows) sun.shadows = shadows;
@@ -535,7 +542,7 @@ public sealed class WeatherController : MonoBehaviour
         // where the surrounding ground is shaded too. A hemisphere of value S on upward faces evaluates to S(1+n.y)/2, which SH L0 and L1y represent exactly.
         Color skylight = (horizon.linear * Mathf.Lerp(0.28f, 0.48f, look.Coverage) + zenith.linear * 0.12f) * adaptation;
         // 夜空と環境光の明るさを分け、無灯火の土地でも斜面や日陰の壁を見分けられるようにする。
-        skylight = Color.Lerp(skylight, new Color(0.128f, 0.178f, 0.276f), darkness);
+        skylight = Color.Lerp(skylight, new Color(0.128f, 0.178f, 0.276f) * nightScale, darkness);
         Color bounce = skylight * GroundAlbedo;
         var ambient = new SphericalHarmonicsL2();
         for (int c = 0; c < 3; c++)

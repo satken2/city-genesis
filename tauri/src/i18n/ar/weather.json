@@ -2,6 +2,7 @@
   "weather": {
     "label": "الطقس",
     "nightView": "المنظر الليلي",
+    "nightBrightness": "سطوع الليل",
     "choose": "اختيار الطقس",
     "loading": "جارٍ التحقق من الطقس…",
     "unknown": "غير معروف",

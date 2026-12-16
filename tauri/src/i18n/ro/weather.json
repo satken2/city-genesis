@@ -2,6 +2,7 @@
   "weather": {
     "label": "Vreme",
     "nightView": "Vedere nocturnă",
+    "nightBrightness": "Luminozitate nocturnă",
     "choose": "Alege vremea",
     "loading": "Se verifică vremea…",
     "unknown": "Necunoscut",

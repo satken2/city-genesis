@@ -13,7 +13,7 @@ internal sealed class VehicleHeadlights : System.IDisposable
         public int index = -1;
     }
 
-    private readonly RoadLightBatch batch = new(street: false);
+    private readonly RoadLightBatch batch = new(RoadLightBatch.Kind.Headlights);
     private readonly Dictionary<GameObject, Pair> pairs = new();
     private readonly List<Pair> moving = new();
     private readonly List<Matrix4x4> poses = new();

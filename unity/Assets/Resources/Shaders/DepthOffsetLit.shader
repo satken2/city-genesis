@@ -88,9 +88,9 @@ Shader "Custom/DepthOffsetLit"
 
     HLSLINCLUDE
     // UV4 は BuildingWindowLights が書く壁面上の横位置、階、入居率の画素番号、用途。
-    // 画素番号 0 は窓以外の面。結合後も各棟の位置が残るので、時刻やカメラには依存しない。
+    // z が 0 なら消灯、負なら競技面の照明の強さ。遠景で結合しても点灯範囲が残る。
     float _NightLightLevel;
-    Texture2D<float> _BuildingWindowRates;
+    Texture2D<float2> _BuildingWindowRates;
 
     float WindowRandom(float3 key)
     {
@@ -103,7 +103,7 @@ Shader "Custom/DepthOffsetLit"
     {
         if (_NightLightLevel <= 0 || data.z < 0.5) return 0;
         int slot = (int)round(data.z);
-        float occupancy = _BuildingWindowRates.Load(int3(slot % 1024, slot / 1024, 0));
+        float occupancy = _BuildingWindowRates.Load(int3(slot % 1024, slot / 1024, 0)).r;
         if (occupancy <= 0) return 0;
 
         float kind = round(abs(data.w));
@@ -117,12 +117,13 @@ Shader "Custom/DepthOffsetLit"
         float3 key = float3(col, row, seed);
         float chance = home ? 0.60 : (office ? 0.30 : (kind == 3 ? 0.70 : 0.48));
         if (WindowRandom(key) >= occupancy * chance) return 0;
-        float tint = WindowRandom(key + 7.71);
+        // 色温度は棟ごとに決め、同じ棟の部屋どうしにはわずかな色差を残す。
+        float tint = lerp(WindowRandom(float3(seed, 5.29, 2.61)), WindowRandom(key + 7.71), 0.24);
         // 見上げたときに天井側が明るく、足元には明かりが届きにくい。
         float intensity = (0.34 + WindowRandom(key + 3.17) * 0.72) * lerp(0.42, 1.25, frac(data.y));
-        float3 warm = lerp(float3(1.0, 0.47, 0.16), float3(1.0, 0.84, 0.62), tint);
-        float3 cool = lerp(float3(0.64, 0.81, 1.0), float3(1.0, 0.95, 0.78), tint);
-        float3 color = home && tint < 0.88 ? warm : (kind == 3 ? float3(1.0, 0.78, 0.53) : cool);
+        float3 warm = lerp(float3(1.0, 0.38, 0.10), float3(1.0, 0.72, 0.38), tint);
+        float3 white = lerp(float3(0.68, 0.84, 1.0), float3(1.0, 0.96, 0.86), tint);
+        float3 color = home ? warm : white;
         if (data.w < 0)
         {
             // 高さに合わせて引き伸ばしたガラスや、窓を省略した遠景の壁には階の境と窓枠を残す。
@@ -257,7 +258,7 @@ Shader "Custom/DepthOffsetLit"
             #else
                 LitPassFragment(input, color);
             #endif
-                if (_NightLightLevel <= 0 || pane.z < 0.5) return;
+                if (_NightLightLevel <= 0 || pane.z == 0) return;
                 // URP が合成済みの霧の色はそのままに、窓の光だけを同じ透過率で加算する。
             #ifdef _ADDITIONAL_LIGHTS_VERTEX
                 half fog = input.fogFactorAndVertexLight.x;
@@ -265,7 +266,16 @@ Shader "Custom/DepthOffsetLit"
                 half fog = input.fogFactor;
             #endif
                 fog = InitializeInputDataFog(float4(input.positionWS, 1.0), fog);
-                color.rgb += MixFogColor(WindowLight(pane), half3(0,0,0), fog);
+                half3 light;
+                if (pane.z < 0)
+                {
+                    half3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).rgb * _BaseColor.rgb;
+                    int slot = (int)round(pane.w);
+                    half power = _BuildingWindowRates.Load(int3(slot % 1024, slot / 1024, 0)).g;
+                    light = (albedo + 0.035h) * (-pane.z * _NightLightLevel * power);
+                }
+                else light = WindowLight(pane);
+                color.rgb += MixFogColor(light, half3(0,0,0), fog);
             }
             ENDHLSL
         }

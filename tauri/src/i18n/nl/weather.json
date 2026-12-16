@@ -2,6 +2,7 @@
   "weather": {
     "label": "Weer",
     "nightView": "Nachtweergave",
+    "nightBrightness": "Helderheid ’s nachts",
     "choose": "Weer kiezen",
     "loading": "Weer wordt opgehaald…",
     "unknown": "Onbekend",

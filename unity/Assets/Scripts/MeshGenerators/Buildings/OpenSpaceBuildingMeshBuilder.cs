@@ -34,7 +34,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         bool sized=Sized(modelType);
         var plan=sized?SizedPlan(data,modelType,paths):BuildingRoadAccessIndex.GetOpenSpacePlan(data);
         // Parks draw their thousands of trees and shrubs by instancing, plants their pipes and lights, open pits the machines in the pit. Parking lots and rotaries combine everything.
-        return Build(plan,parts,center,true,BuildingMeshUtils.ResolveFloorMaterialFromMaster(data,naming.Prefix),sized?paths:null,naming.Prefix);
+        return Build(plan,parts,center,true,BuildingMeshUtils.ResolveFloorMaterialFromMaster(data,naming.Prefix),sized?paths:null,naming.Prefix,owner:data);
     }
     /// <summary>Whether the plan is placed from the actual sizes of the parts (<see cref="SizedPlan"/>). Parking lots and rotaries are planned on a grid over the footprint.</summary>
     static bool Sized(int modelType)=>modelType==Constants.MODEL_PARK || modelType==Constants.MODEL_PLAZA || OpenSpaceLayout.IsFacilityModel(modelType);
@@ -260,7 +260,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     /// unitRects receives the ground each placed unit covers (may be null).
     /// </summary>
     public static BuildingMeshResult Build(OpenSpaceLayout.Plan plan,Dictionary<string,GameObject> parts,Vector3 center,bool terrain,Material floorOverride=null,
-        Dictionary<string,string> paths=null,string fencePrefix=null,List<Vector2[]> unitRects=null)
+        Dictionary<string,string> paths=null,string fencePrefix=null,List<Vector2[]> unitRects=null,BuildingSummary owner=null)
     {
         var instances=new List<CombineInstance>();var materials=new List<Material>();var owned=new List<Mesh>();
         var colliders=new List<CombineInstance>();
@@ -290,6 +290,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             // Decided here because deferred jobs run with the Normal LOD set.
             float tolerance=BuildingMeshUtils.CurrentDrawLod==DrawLod.Close?ModularBodyBuilder.GROUND_PANEL_EXACT:ModularBodyBuilder.GROUND_PANEL_TOLERANCE;
             Material floorMaterial=floorOverride??Resolve("floor")??BuildingMeshBuilder.GetCommonConcreteMaterial();
+            bool sportsPark = plan.IsPark && parts.ContainsKey("site_floodlight");
             var flush=new List<(OpenSpaceLayout.Surface surface,Material material)>();
             foreach(var surface in plan.Surfaces)
             {
@@ -303,6 +304,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             {
                 void Add(Mesh mesh,Material mat)
                 {
+                    // 外野やトラックの内側には下地の芝が見える。地形に沿わせた後の面にだけ明るさを持たせる。
+                    if (sportsPark && owner != null) BuildingWindowLights.LightSportsGround(mesh, owner);
                     if(apart)mat=BuildingManager.GetSharedDepthOffsetMaterials(new[]{mat})[0];
                     temporary.Add(mesh);
                     for(int s=0;s<mesh.subMeshCount;s++){meshes.Add(new CombineInstance {mesh=mesh,subMeshIndex=s,transform=Matrix4x4.identity});mats.Add(mat);}
@@ -439,7 +442,16 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 float y=HeightAt(foot);
                 var position=new Vector3(prop.Position.x,y+.02f+PropLift(raised,prop.Position)+prop.Lift,prop.Position.y);
                 var matrix=Matrix4x4.TRS(position,rotation,prop.Scale);
-                if(mesh==null)sink.Add(new InstancedPartRenderer.Instance {path=path,local=matrix,use=prop.Use});
+                if (mesh == null)
+                {
+                    var lamp = plan.IsPark ? prop.Part switch
+                    {
+                        "site_light" => RoadLightBatch.Kind.Park,
+                        "site_floodlight" => RoadLightBatch.Kind.Floodlight,
+                        _ => RoadLightBatch.Kind.None,
+                    } : RoadLightBatch.Kind.None;
+                    sink.Add(new InstancedPartRenderer.Instance { path = path, local = matrix, use = prop.Use, lamp = lamp });
+                }
                 else
                 {
                     Append(mesh,loadedMaterials[prop.Part],matrix);

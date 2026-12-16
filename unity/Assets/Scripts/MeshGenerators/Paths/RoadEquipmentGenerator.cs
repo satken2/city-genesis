@@ -147,7 +147,7 @@ public static class RoadEquipmentGenerator
                     if (sink != null)
                     {
                         var world = StreetLightPose(pose, bulb);
-                        sink.instances.Add(new InstancedPartRenderer.Instance { streetLight = true, local = parent.transform.worldToLocalMatrix * world });
+                        sink.instances.Add(new InstancedPartRenderer.Instance { lamp = RoadLightBatch.Kind.Street, local = parent.transform.worldToLocalMatrix * world });
                     }
                     if (PlacePrefab(parent, light, pose, sink, faceRoad: true)) continue;
                     metal.Box(pose, new Vector3(0f, 3f, 0f), new Vector3(0.12f, 6f, 0.12f));

@@ -2,6 +2,7 @@
   "weather": {
     "label": "Vær",
     "nightView": "Nattvisning",
+    "nightBrightness": "Lysstyrke om natten",
     "choose": "Velg vær",
     "loading": "Sjekker været …",
     "unknown": "Ukjent",

@@ -2,6 +2,7 @@
   "weather": {
     "label": "Cuaca",
     "nightView": "Tampilan malam",
+    "nightBrightness": "Kecerahan malam",
     "choose": "Pilih cuaca",
     "loading": "Memeriksa cuaca…",
     "unknown": "Tidak diketahui",

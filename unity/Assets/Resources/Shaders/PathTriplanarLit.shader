@@ -39,6 +39,8 @@ Shader "Custom/PathTriplanarLit"
         TEXTURE2D(_BumpMap);
         SAMPLER(sampler_BumpMap);
 
+        float _NightLightLevel;
+        Texture2D<float2> _BuildingWindowRates;
         CBUFFER_START(UnityPerMaterial)
             float4 _BaseMap_ST;
             half4 _BaseColor;
@@ -129,11 +131,12 @@ Shader "Custom/PathTriplanarLit"
                 half3 normalWS : TEXCOORD1;
                 half fogFactor : TEXCOORD2;
                 half3 vertexSH : TEXCOORD3;
+                half fieldLight : TEXCOORD4;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
-            Varyings TriplanarVert(Attributes input)
+            Varyings TriplanarVert(Attributes input, float4 lighting : TEXCOORD4)
             {
                 Varyings output = (Varyings)0;
                 UNITY_SETUP_INSTANCE_ID(input);
@@ -147,6 +150,14 @@ Shader "Custom/PathTriplanarLit"
                 output.normalWS = normInputs.normalWS;
                 output.fogFactor = ComputeFogFactor(posInputs.positionCS.z);
                 output.vertexSH = SampleSHVertex(normInputs.normalWS);
+                // 競技面の芝だけに DepthOffsetLit と同じ夜間照明を乗せる。
+                output.fieldLight = 0;
+                if (lighting.z < 0 && _NightLightLevel > 0)
+                {
+                    int slot = (int)round(lighting.w);
+                    half power = _BuildingWindowRates.Load(int3(slot % 1024, slot / 1024, 0)).g;
+                    output.fieldLight = -lighting.z * _NightLightLevel * power;
+                }
                 return output;
             }
 
@@ -171,6 +182,7 @@ Shader "Custom/PathTriplanarLit"
                 surfaceData.emission = _EmissionColor.rgb;
                 #endif
 
+                surfaceData.emission += (albedo + 0.035h) * input.fieldLight;
                 InputData inputData = (InputData)0;
                 inputData.positionWS = input.positionWS;
                 inputData.normalWS = normalWS;
