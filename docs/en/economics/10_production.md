@@ -12,13 +12,13 @@ Some public facilities follow demand, while others maintain spare capacity for f
 
 ## 10.3. Prices
 
-Private prices reflect materials, labor, rent, and margins responding to sales conditions. Higher efficiency reduces costs; shortages and unsold output affect prices.
+Private prices reflect materials, labor, rent, equipment depreciation, and margins responding to sales conditions. Higher efficiency reduces costs; shortages and unsold output affect prices.
 
 For public services such as healthcare, electricity, and water, the mayor sets a fixed price or a ratio to cost. Services can also be free. The difference between operating costs and revenue affects city government finances.
 
 ## 10.4. Location, equipment, and climate
 
-Foot traffic, industry clusters, and reputation built through long operation improve a facility's attractiveness or business conditions. Equipment investment raises production efficiency, but equipment depreciates over time.
+Foot traffic, industry clusters, and reputation built through long operation improve a facility's attractiveness or business conditions. Facilities choose equipment to minimize the combined cost of labor and equipment depreciation. They rely more on workers when wages are low and use more machinery as wages rise relative to equipment prices. Purchases depend on the credit available at opening and on funds available during operation. Surplus equipment depreciates over time.
 
 Solar power, wind power, and agriculture respond to sunshine, wind speed, temperature, and precipitation. Simulation uses the city's climate for each epoch, a separate state from the weather being rendered ([weather and lighting](../geometries/U_weather-and-lighting.md)).
 
