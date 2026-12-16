@@ -104,5 +104,10 @@
     "powerPlantCapacity": "Capacitatea centralelor electrice",
     "waterDistributionCapacity": "Capacitatea stațiilor de distribuție a apei",
     "waterIntakeCapacity": "Capacitatea instalațiilor de captare a apei"
+  },
+  "powerGeneration": {
+    "title": "Evoluția mixului energetic",
+    "chartLabel": "Istoricul producției de energie electrică pe surse ({{unit}})",
+    "total": "Total"
   }
 }

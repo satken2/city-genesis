@@ -102,5 +102,10 @@
     "powerPlantCapacity": "Capacidad de centrales eléctricas",
     "waterDistributionCapacity": "Capacidad de distribución de agua",
     "waterIntakeCapacity": "Capacidad de captación de agua"
+  },
+  "powerGeneration": {
+    "title": "Evolución de la matriz energética",
+    "chartLabel": "Historial de generación eléctrica por fuente ({{unit}})",
+    "total": "Total"
   }
 }

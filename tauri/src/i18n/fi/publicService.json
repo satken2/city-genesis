@@ -102,5 +102,10 @@
     "powerPlantCapacity": "Voimaloiden kapasiteetti",
     "waterDistributionCapacity": "Vedenjakelun kapasiteetti",
     "waterIntakeCapacity": "Vedenottamoiden kapasiteetti"
+  },
+  "powerGeneration": {
+    "title": "Sähköntuotantorakenteen kehitys",
+    "chartLabel": "Sähköntuotannon historia tuotantomuodoittain ({{unit}})",
+    "total": "Yhteensä"
   }
 }

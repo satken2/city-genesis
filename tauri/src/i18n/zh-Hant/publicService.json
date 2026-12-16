@@ -102,5 +102,10 @@
     "powerPlantCapacity": "發電廠容量",
     "waterDistributionCapacity": "配水設施容量",
     "waterIntakeCapacity": "取水設施容量"
+  },
+  "powerGeneration": {
+    "title": "發電結構趨勢",
+    "chartLabel": "各電源發電量歷史趨勢（{{unit}}）",
+    "total": "合計"
   }
 }

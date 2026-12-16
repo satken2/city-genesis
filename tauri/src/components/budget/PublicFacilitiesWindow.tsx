@@ -8,19 +8,22 @@ import { describeError } from "../../utils/errors";
  * One tab per public service (products whose public_service is true in products_master), followed by the
  * logistics tab (LogisticsPane: trade hubs, freight stations and freight routes).
  *
- * Each tab has two columns:
+ * Each public service tab uses a 2x2 grid:
  * - Top left: public service price controls, including method (fixed price / cost ratio), value
  *   (fixed price or cost multiplier), manufacturing cost, and charts for actual results,
  *   expected demand, and current facility capacity. Prices never fluctuate with the market;
  *   either fixed price or cost ratio always applies.
- * - Bottom left: table of facilities supplying the service and related high-pressure goods.
- * - Right: the same map as the city map infrastructure display. Supply facilities have workload
+ * - Top right: the same map as the city map infrastructure display. Supply facilities have workload
  *   pressure pie charts. Goods with service areas show those areas and building colors;
  *   goods whose suppliers receive infrastructure goods (electricity/water) also overlay the network.
+ * - Bottom left: on the electricity tab, stacked bar chart of historical power generation mix;
+ *   left blank on other tabs.
+ * - Bottom right: table of facilities supplying the service and related high-pressure goods.
  */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { PRODUCT_ELECTRICITY } from "../../constants";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { StatusBadge } from "../common/StatusBadge";
@@ -37,6 +40,7 @@ import { CityMapCanvas, type CityMapLayerVisibility } from "../map/CityMapCanvas
 import { useInfraProducts, type InfraSelection } from "../map/infraOverlay";
 import { InfraMapLegend } from "../map/InfraMapLegend";
 import { PublicServiceTrendChart } from "./PublicServiceTrendChart";
+import { PowerGenerationChart } from "./PowerGenerationChart";
 import type { PublicServiceHistoryData, PublicServiceProductHistory } from "./publicServiceTrend";
 import { getPublicServiceFacilities, getPublicServiceInfrastructure } from "./publicServiceInfrastructure";
 import { LogisticsPane } from "./LogisticsPane";
@@ -500,40 +504,30 @@ export function PublicFacilitiesWindow({
       {activeTab === LOGISTICS_TAB ? (
         <LogisticsPane apiBaseUrl={apiBaseUrl} />
       ) : (
-        <div className="pf-window__content">
-          <div className="pf-window__left">
+        <div className="pf-window__content pf-window__content--service">
+          <div className="pf-window__service">
             {activeProduct && (
-              <div className="pf-window__service">
-                <ServicePriceCard
-                  product={activeProduct}
-                  row={servicePrices[activeProduct.id]}
-                  supply={serviceSupplies[activeProduct.id]}
-                  infrastructureCapacity={infrastructureCapacity}
-                  capacityLabel={infrastructure ? t(`publicServiceTrend.${infrastructure.capacityLabel}`) : undefined}
-                  epochs={marketHistory.data?.epochs ?? []}
-                  history={marketHistory.data?.products.find((row) => row.product_id === activeProduct.id)}
-                  currentEpoch={marketHistory.data?.epoch ?? 0}
-                  simulationDays={simulationDays}
-                  draft={valueDrafts[activeProduct.id]}
-                  onDraftChange={(value) =>
-                    setValueDrafts((prev) => ({ ...prev, [activeProduct.id]: value }))
-                  }
-                  onModeChange={(mode) => handleModeChange(activeProduct.id, mode)}
-                  onCommit={() => handleValueCommit(activeProduct.id)}
-                />
-              </div>
-            )}
-
-            <div className="pf-window__facilities">
-              <SortableAgentTable
-                columns={columns}
-                rows={activeFacilities}
-                emptyText={t("budget.noFacilities")}
+              <ServicePriceCard
+                product={activeProduct}
+                row={servicePrices[activeProduct.id]}
+                supply={serviceSupplies[activeProduct.id]}
+                infrastructureCapacity={infrastructureCapacity}
+                capacityLabel={infrastructure ? t(`publicServiceTrend.${infrastructure.capacityLabel}`) : undefined}
+                epochs={marketHistory.data?.epochs ?? []}
+                history={marketHistory.data?.products.find((row) => row.product_id === activeProduct.id)}
+                currentEpoch={marketHistory.data?.epoch ?? 0}
+                simulationDays={simulationDays}
+                draft={valueDrafts[activeProduct.id]}
+                onDraftChange={(value) =>
+                  setValueDrafts((prev) => ({ ...prev, [activeProduct.id]: value }))
+                }
+                onModeChange={(mode) => handleModeChange(activeProduct.id, mode)}
+                onCommit={() => handleValueCommit(activeProduct.id)}
               />
-            </div>
+            )}
           </div>
 
-          <div className="pf-window__map-column">
+          <div className="pf-window__map-pane">
             <div className="pf-window__map">
               <CityMapCanvas
                 apiBaseUrl={apiBaseUrl}
@@ -547,6 +541,25 @@ export function PublicFacilitiesWindow({
                 <InfraMapLegend selection={mapSelection} />
               </div>
             )}
+          </div>
+
+          <div className="pf-window__subchart">
+            {activeProduct?.id === PRODUCT_ELECTRICITY && (
+              <PowerGenerationChart
+                apiBaseUrl={apiBaseUrl}
+                simulationDays={simulationDays}
+                unit={activeProduct.unit}
+                quantityScale={infrastructure?.quantityScale ?? 1}
+              />
+            )}
+          </div>
+
+          <div className="pf-window__facilities">
+            <SortableAgentTable
+              columns={columns}
+              rows={activeFacilities}
+              emptyText={t("budget.noFacilities")}
+            />
           </div>
         </div>
       )}

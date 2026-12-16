@@ -102,5 +102,10 @@
     "powerPlantCapacity": "ความจุโรงไฟฟ้า",
     "waterDistributionCapacity": "ความจุสถานีจ่ายน้ำ",
     "waterIntakeCapacity": "ความจุแหล่งสูบน้ำดิบ"
+  },
+  "powerGeneration": {
+    "title": "แนวโน้มสัดส่วนการผลิตไฟฟ้า",
+    "chartLabel": "ประวัติการผลิตไฟฟ้าแยกตามแหล่งพลังงาน ({{unit}})",
+    "total": "รวม"
   }
 }

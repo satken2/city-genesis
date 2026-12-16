@@ -102,5 +102,10 @@
     "powerPlantCapacity": "발전소 용량",
     "waterDistributionCapacity": "배수 시설 용량",
     "waterIntakeCapacity": "취수 시설 용량"
+  },
+  "powerGeneration": {
+    "title": "전원 구성 추이",
+    "chartLabel": "전원별 발전 실적 추이 ({{unit}})",
+    "total": "합계"
   }
 }

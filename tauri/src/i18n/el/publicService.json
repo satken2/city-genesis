@@ -102,5 +102,10 @@
     "powerPlantCapacity": "Δυναμικότητα σταθμών ηλεκτροπαραγωγής",
     "waterDistributionCapacity": "Δυναμικότητα διανομής νερού",
     "waterIntakeCapacity": "Δυναμικότητα υδροληψίας"
+  },
+  "powerGeneration": {
+    "title": "Εξέλιξη ενεργειακού μείγματος",
+    "chartLabel": "Ιστορικό παραγωγής ηλεκτρικής ενέργειας ανά πηγή ({{unit}})",
+    "total": "Σύνολο"
   }
 }

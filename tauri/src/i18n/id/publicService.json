@@ -102,5 +102,10 @@
     "powerPlantCapacity": "Kapasitas pembangkit listrik",
     "waterDistributionCapacity": "Kapasitas distribusi air",
     "waterIntakeCapacity": "Kapasitas pengambilan air"
+  },
+  "powerGeneration": {
+    "title": "Tren bauran pembangkit listrik",
+    "chartLabel": "Riwayat pembangkitan listrik menurut sumber ({{unit}})",
+    "total": "Total"
   }
 }

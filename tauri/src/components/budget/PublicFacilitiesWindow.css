@@ -1,10 +1,11 @@
 /**
  * Public service window styles
  *
- * Looks use the App.css UI theme role tokens: tabs use the tab roles, the rate card is a plate, and inputs and the map
+ * Looks use the App.css UI theme role tokens: tabs use the tab roles, cards are plates, and inputs and the map
  * are sunken.
- * The left column fits rates and supply/demand at the top; the facility list takes remaining height.
- * The right column contains the map and legend.
+ * Public service tabs use a 2x2 grid: rates and supply/demand at top-left, map and legend at top-right,
+ * power generation mix (electricity tab only; blank otherwise) at bottom-left, and facilities at bottom-right.
+ * The logistics tab uses the two-column .pf-window__left / .pf-window__map-column layout.
  */
 
 .pf-window {
@@ -25,8 +26,14 @@
   gap: 0.75rem;
 }
 
+.pf-window__content--service {
+  grid-template-rows: minmax(min-content, 1fr) minmax(0, 1fr);
+}
+
 .pf-window__left,
-.pf-window__map-column {
+.pf-window__map-column,
+.pf-window__map-pane,
+.pf-window__subchart {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -34,11 +41,15 @@
   gap: 0.75rem;
 }
 
+.pf-window__map-pane {
+  gap: 0.5rem;
+}
+
 .pf-window__service {
   display: flex;
   flex-direction: column;
-  flex: none;
   min-width: 0;
+  min-height: 0;
 }
 
 .pf-window__facilities {
@@ -56,6 +67,10 @@
   border-radius: var(--ui-well-radius);
   box-shadow: var(--ui-field-edge);
   overflow: hidden;
+}
+
+.pf-window__content--service .pf-window__map {
+  min-height: 0;
 }
 
 /* Legend (InfraMapLegend). Set font size and colors here. Two rows for goods overlaying networks and service areas. */
@@ -127,8 +142,10 @@
 .psp-card {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  flex: 1;
+  gap: 0.75rem;
   min-width: 0;
+  min-height: 0;
   padding: 12px 14px;
   border: none;
   border-radius: var(--ui-radius);
@@ -225,9 +242,11 @@
 .psp-trend {
   width: 100%;
   min-width: 0;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
 .psp-trend__header,
@@ -286,8 +305,103 @@
 }
 
 .psp-trend__chart {
-  height: 14rem;
+  flex: 1;
+  min-height: 9rem;
   min-width: 0;
+}
+
+/* ========== Power generation mix (electricity tab bottom-left) ========== */
+
+.psp-power {
+  gap: 0.5rem;
+}
+
+.psp-power__header,
+.psp-power__legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.psp-power__legend {
+  color: var(--ui-text-label);
+}
+
+.psp-power__legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.psp-power__swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: var(--ui-well-radius);
+  flex: 0 0 auto;
+}
+
+.psp-power__chart {
+  flex: 1;
+  min-height: 9rem;
+  min-width: 0;
+}
+
+.psp-power__empty,
+.psp-power__error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--ui-text-muted);
+  font-size: 1rem;
+}
+
+.psp-power__error {
+  color: var(--ui-danger);
+}
+
+.psp-power__tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem 0.7rem;
+  background: var(--ui-pop-bg);
+  border-radius: var(--ui-well-radius);
+  box-shadow: var(--ui-pop-edge);
+  color: var(--ui-text-body);
+  font-size: 1rem;
+}
+
+.psp-power__tooltip-label {
+  color: var(--ui-text);
+  font-weight: 600;
+}
+
+.psp-power__tooltip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.psp-power__tooltip-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.psp-power__tooltip-value {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.psp-power__tooltip-total {
+  margin-top: 0.2rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--ui-line);
+  color: var(--ui-text);
+  font-weight: 600;
 }
 
 /* ========== Logistics tab (LogisticsPane) ========== */
@@ -315,12 +429,26 @@
 
   .pf-window__left,
   .pf-window__map-column,
+  .pf-window__map-pane,
+  .pf-window__service,
+  .pf-window__subchart,
   .pf-window__facilities {
     flex: 0 0 auto;
   }
 
-  .pf-window__map {
+  .pf-window__subchart:empty {
+    display: none;
+  }
+
+  .pf-window__map,
+  .pf-window__content--service .pf-window__map {
     flex: none;
-    height: 24rem;
+    height: 20rem;
+  }
+
+  .psp-trend__chart,
+  .psp-power__chart {
+    flex: none;
+    height: 14rem;
   }
 }

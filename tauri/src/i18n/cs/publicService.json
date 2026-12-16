@@ -106,5 +106,10 @@
     "powerPlantCapacity": "Kapacita elektráren",
     "waterDistributionCapacity": "Kapacita rozvodu vody",
     "waterIntakeCapacity": "Kapacita jímacích zařízení"
+  },
+  "powerGeneration": {
+    "title": "Vývoj energetického mixu",
+    "chartLabel": "Historie výroby elektřiny podle zdrojů ({{unit}})",
+    "total": "Celkem"
   }
 }

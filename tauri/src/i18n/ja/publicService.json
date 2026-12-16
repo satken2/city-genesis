@@ -102,5 +102,10 @@
     "powerPlantCapacity": "発電所キャパシティ",
     "waterDistributionCapacity": "配水所キャパシティ",
     "waterIntakeCapacity": "取水施設キャパシティ"
+  },
+  "powerGeneration": {
+    "title": "電源構成の推移",
+    "chartLabel": "電源別の発電実績推移（{{unit}}）",
+    "total": "合計"
   }
 }

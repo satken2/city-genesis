@@ -102,5 +102,10 @@
     "powerPlantCapacity": "Kraftværkers kapacitet",
     "waterDistributionCapacity": "Vanddistributionens kapacitet",
     "waterIntakeCapacity": "Vandindvindingens kapacitet"
+  },
+  "powerGeneration": {
+    "title": "Udvikling i elmikset",
+    "chartLabel": "Historisk elproduktion efter kilde ({{unit}})",
+    "total": "I alt"
   }
 }

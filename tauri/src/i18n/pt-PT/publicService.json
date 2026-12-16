@@ -102,5 +102,10 @@
     "powerPlantCapacity": "Capacidade das centrais elétricas",
     "waterDistributionCapacity": "Capacidade de distribuição de água",
     "waterIntakeCapacity": "Capacidade de captação de água"
+  },
+  "powerGeneration": {
+    "title": "Evolução do mix elétrico",
+    "chartLabel": "Histórico de produção elétrica por fonte ({{unit}})",
+    "total": "Total"
   }
 }

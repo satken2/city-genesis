@@ -102,5 +102,10 @@
     "powerPlantCapacity": "Kraftverkens kapacitet",
     "waterDistributionCapacity": "Vattendistributionens kapacitet",
     "waterIntakeCapacity": "Vattentäkternas kapacitet"
+  },
+  "powerGeneration": {
+    "title": "Utveckling av elmixen",
+    "chartLabel": "Historisk elproduktion per kraftslag ({{unit}})",
+    "total": "Totalt"
   }
 }

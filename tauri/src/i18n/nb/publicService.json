@@ -102,5 +102,10 @@
     "powerPlantCapacity": "Kapasitet i kraftverk",
     "waterDistributionCapacity": "Kapasitet i vanndistribusjon",
     "waterIntakeCapacity": "Kapasitet i vanninntak"
+  },
+  "powerGeneration": {
+    "title": "Utvikling i kraftmiksen",
+    "chartLabel": "Historisk kraftproduksjon per kilde ({{unit}})",
+    "total": "Totalt"
   }
 }

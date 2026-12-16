@@ -106,5 +106,10 @@
     "months_many": "{{amount}} месяцев",
     "years_few": "{{amount}} года",
     "years_many": "{{amount}} лет"
+  },
+  "powerGeneration": {
+    "title": "Структура генерации",
+    "chartLabel": "История выработки электроэнергии по источникам ({{unit}})",
+    "total": "Итого"
   }
 }

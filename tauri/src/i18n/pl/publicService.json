@@ -106,5 +106,10 @@
     "months_many": "{{amount}} miesięcy",
     "years_few": "{{amount}} lata",
     "years_many": "{{amount}} lat"
+  },
+  "powerGeneration": {
+    "title": "Struktura wytwarzania energii",
+    "chartLabel": "Historia wytwarzania energii elektrycznej według źródeł ({{unit}})",
+    "total": "Razem"
   }
 }

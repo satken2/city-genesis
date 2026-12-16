@@ -102,5 +102,10 @@
     "powerPlantCapacity": "Kapazität der Kraftwerke",
     "waterDistributionCapacity": "Kapazität der Wasserverteilung",
     "waterIntakeCapacity": "Kapazität der Wassergewinnung"
+  },
+  "powerGeneration": {
+    "title": "Entwicklung des Strommixes",
+    "chartLabel": "Verlauf der Stromerzeugung nach Energiequelle ({{unit}})",
+    "total": "Gesamt"
   }
 }

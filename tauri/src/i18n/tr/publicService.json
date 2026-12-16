@@ -102,5 +102,10 @@
     "powerPlantCapacity": "Santral kapasitesi",
     "waterDistributionCapacity": "Su dağıtım kapasitesi",
     "waterIntakeCapacity": "Su alma tesisi kapasitesi"
+  },
+  "powerGeneration": {
+    "title": "Elektrik üretim dağılımı",
+    "chartLabel": "Kaynağa göre elektrik üretim geçmişi ({{unit}})",
+    "total": "Toplam"
   }
 }

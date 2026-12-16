@@ -102,5 +102,10 @@
     "powerPlantCapacity": "Power plant capacity",
     "waterDistributionCapacity": "Water distribution capacity",
     "waterIntakeCapacity": "Water intake capacity"
+  },
+  "powerGeneration": {
+    "title": "Power generation mix",
+    "chartLabel": "Historical electricity generation by source ({{unit}})",
+    "total": "Total"
   }
 }

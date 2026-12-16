@@ -102,5 +102,10 @@
     "powerPlantCapacity": "Erőművek kapacitása",
     "waterDistributionCapacity": "Vízelosztók kapacitása",
     "waterIntakeCapacity": "Vízkivételi létesítmények kapacitása"
+  },
+  "powerGeneration": {
+    "title": "Villamosenergia-mix alakulása",
+    "chartLabel": "Villamosenergia-termelés története forrás szerint ({{unit}})",
+    "total": "Összesen"
   }
 }

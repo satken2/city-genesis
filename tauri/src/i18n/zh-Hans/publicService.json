@@ -102,5 +102,10 @@
     "powerPlantCapacity": "发电厂容量",
     "waterDistributionCapacity": "配水设施容量",
     "waterIntakeCapacity": "取水设施容量"
+  },
+  "powerGeneration": {
+    "title": "电源构成趋势",
+    "chartLabel": "各电源发电量历史趋势（{{unit}}）",
+    "total": "合计"
   }
 }

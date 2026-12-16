@@ -102,5 +102,10 @@
     "powerPlantCapacity": "Capaciteit centrales",
     "waterDistributionCapacity": "Capaciteit waterdistributie",
     "waterIntakeCapacity": "Capaciteit waterinname"
+  },
+  "powerGeneration": {
+    "title": "Verloop van de stroommix",
+    "chartLabel": "Historische elektriciteitsproductie per bron ({{unit}})",
+    "total": "Totaal"
   }
 }

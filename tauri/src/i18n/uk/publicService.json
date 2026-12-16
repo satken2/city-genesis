@@ -106,5 +106,10 @@
     "powerPlantCapacity": "Потужність електростанцій",
     "waterDistributionCapacity": "Потужність розподілу води",
     "waterIntakeCapacity": "Потужність водозаборів"
+  },
+  "powerGeneration": {
+    "title": "Структура генерації",
+    "chartLabel": "Історія виробництва електроенергії за джерелами ({{unit}})",
+    "total": "Разом"
   }
 }

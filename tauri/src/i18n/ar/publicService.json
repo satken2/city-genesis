@@ -110,5 +110,10 @@
     "years_two": "{{amount}} سنتين",
     "years_few": "{{amount}} سنوات",
     "years_many": "{{amount}} سنة"
+  },
+  "powerGeneration": {
+    "title": "تطور مزيج توليد الكهرباء",
+    "chartLabel": "سجل توليد الكهرباء حسب المصدر ({{unit}})",
+    "total": "الإجمالي"
   }
 }

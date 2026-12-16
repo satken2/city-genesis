@@ -102,5 +102,10 @@
     "powerPlantCapacity": "Kapasiti stesen jana kuasa",
     "waterDistributionCapacity": "Kapasiti agihan air",
     "waterIntakeCapacity": "Kapasiti pengambilan air"
+  },
+  "powerGeneration": {
+    "title": "Trend campuran penjanaan elektrik",
+    "chartLabel": "Sejarah penjanaan elektrik mengikut sumber ({{unit}})",
+    "total": "Jumlah"
   }
 }
