@@ -89,7 +89,7 @@ public static partial class OpenSpaceLayout
     /// <summary>
     /// visualVariant2 seeds the layout. Parks also take visualVariant3 (tree density). Parks, civic squares and plants take the actual sizes
     /// (X width, Z depth) of the parts in the model folder; without sizes a park or a civic square gets its ground only and a plant nothing.
-    /// Works (<see cref="IsWorksModel"/>) and farms also take the parts' heights above their origins. A waterside intake takes the shore it lies on.
+    /// Works (<see cref="IsWorksModel"/>) and farms also take the parts' heights above their origins. A waterside plan (<see cref="IsWatersideModel"/>) takes the shore it lies on.
     /// </summary>
     public static Plan Create(Vector2[] polygon, int modelType, float visualVariant2, float visualVariant3 = .5f, IReadOnlyDictionary<string, Vector2> partSizes = null,
         IReadOnlyDictionary<string, float> partHeights = null, Shore shore = null)
@@ -111,6 +111,7 @@ public static partial class OpenSpaceLayout
         if (modelType == Constants.MODEL_EMERGENCY_SERVICES) return EmergencyServices(polygon, visualVariant2, partSizes);
         if (IsWorksModel(modelType)) { Works(plan, modelType, seed, partSizes, partHeights); return plan; }
         if (modelType == Constants.MODEL_WATER_INTAKE) { WaterIntake(plan, partSizes, partHeights, shore); return plan; }
+        if (modelType == Constants.MODEL_DESALINATION) { Desalination(plan, seed, partSizes, partHeights, shore); return plan; }
         if (modelType == Constants.MODEL_WELL_FIELD) { WellField(plan, seed, partSizes, partHeights); return plan; }
         var grid = MakeGrid(polygon);
         if (grid.Entry < 0) return plan;

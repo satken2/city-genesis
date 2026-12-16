@@ -177,7 +177,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         foreach(Vector2 point in site){Add(point.x);Add(point.y);}
         if(lot)foreach(Vector2 point in footprint){Add(point.x);Add(point.y);}
         // A waterside plan follows the shore, which moves when land is reclaimed.
-        bool waterside=modelType==Constants.MODEL_WATER_INTAKE;
+        bool waterside=OpenSpaceLayout.IsWatersideModel(modelType);
         if(waterside)Add(CoastlineStore.Version);
         foreach(var pair in paths)key.Append(pair.Value).Append(':');
         string signature=key.ToString();

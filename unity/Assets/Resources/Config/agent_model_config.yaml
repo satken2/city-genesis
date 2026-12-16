@@ -257,7 +257,7 @@ agents:
       - 0
   1074:
     model: true
-    prebuilt: true
+    prebuilt: false
     variants:
       - 0
   1077:
