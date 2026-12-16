@@ -111,7 +111,7 @@ public static class NightLights
     public static void SetLevel(float value)
     {
         Level = value;
-        Shader.SetGlobalFloat("_BuildingWindowLevel", value);
+        Shader.SetGlobalFloat("_NightLightLevel", value);
     }
 }
 public static class GraphicsConfig
@@ -674,6 +674,7 @@ public sealed class WeatherQaHost : MonoBehaviour
         Check(sun.intensity > 0f && sun.shadowStrength == 0f, "moonlight without solar shadows");
         yield return Frames(16);
         Capture(camera, "t_night");
+        yield return CheckRoadLights(camera, runtime);
         Check(!UnityEditor.ShaderUtil.ShaderHasError(Shader.Find("Custom/DepthOffsetLit")), "window shader compilation");
         ipc.SetWeather("heavy_rain");
         yield return Frames(4);
@@ -710,6 +711,60 @@ public sealed class WeatherQaHost : MonoBehaviour
         lights.GetMethod("Clear").Invoke(null, null);
         Check(!ipc.Night && controller.Clock.FadeAlpha == 0f && controller.GetComponentInChildren<CanvasGroup>().alpha == 0f, "session switch clears the rendered blackout");
     }
+    // 同じ視点で路面と灯具を読み、描画呼び出しだけが成功する退行も検出する。
+    private IEnumerator CheckRoadLights(Camera camera, System.Reflection.Assembly runtime)
+    {
+        var previous = new Pose(camera.transform.position, camera.transform.rotation);
+        camera.transform.position = new Vector3(0,6,-14);
+        camera.transform.LookAt(Vector3.up);
+        var setLevel = runtime.GetType("NightLights").GetMethod("SetLevel");
+        setLevel.Invoke(null, new object[] { 1f });
+        var batch = Activator.CreateInstance(runtime.GetType("RoadLightBatch"), new object[] { true });
+        var draw = batch.GetType().GetMethod("Draw");
+        var lamps = new List<Matrix4x4> { Matrix4x4.TRS(Vector3.zero, Quaternion.identity, new Vector3(6,6,8)) };
+        var car = new GameObject("Test car");
+        car.transform.rotation = Quaternion.Euler(0,180,0);
+        var lens = MakeBox(Vector3.zero, new Vector3(2,.15f,.2f), Color.black);
+        lens.transform.SetParent(car.transform, false);
+        lens.transform.localPosition = new Vector3(0,1,2);
+        lens.GetComponent<Renderer>().sharedMaterial.name = "PROP_Headlight";
+        var headlights = Activator.CreateInstance(runtime.GetType("VehicleHeadlights"));
+        var place = headlights.GetType().GetMethod("Place");
+        var drawCars = headlights.GetType().GetMethod("Draw");
+        var sample = new Texture2D(5,5,TextureFormat.RGB24,false);
+        float Brightness(Vector3 world)
+        {
+            Vector3 p = camera.WorldToScreenPoint(world);
+            var target = RenderTexture.active;
+            RenderTexture.active = camera.targetTexture;
+            sample.ReadPixels(new Rect(Mathf.Round(p.x)-2, Mathf.Round(p.y)-2, 5,5),0,0);
+            RenderTexture.active = target;
+            float peak = 0f;
+            foreach (var color in sample.GetPixels()) peak = Mathf.Max(peak, color.r);
+            return peak;
+        }
+        Vector3 road = new Vector3(-2,.1f,-4);
+        Vector3 front = new Vector3(.8f,1,-2.1f);
+        yield return Frames(4);
+        float unlit = Brightness(road), parked = Brightness(front);
+        for (int i = 0; i < 8; i++) { draw.Invoke(batch, new object[] {camera, lamps}); yield return null; }
+        Check(Brightness(road) > unlit + .05f, "streetlight illuminates the road");
+        place.Invoke(headlights, new object[] {car, true});
+        for (int i = 0; i < 8; i++) { drawCars.Invoke(headlights, null); yield return null; }
+        Check(Brightness(front) > parked + .2f, "moving car headlights");
+        Check(Mathf.Abs(Brightness(road) - unlit) < .02f, "headlights leave road dark");
+        place.Invoke(headlights, new object[] {car, false});
+        for (int i = 0; i < 4; i++) { drawCars.Invoke(headlights, null); yield return null; }
+        Check(Mathf.Abs(Brightness(front) - parked) < .02f, "stopped car headlights off");
+        ((IDisposable)headlights).Dispose();
+        ((IDisposable)batch).Dispose();
+        Destroy(sample);
+        Destroy(car);
+        camera.transform.SetPositionAndRotation(previous.position, previous.rotation);
+        setLevel.Invoke(null, new object[] { 0f });
+        NightLights.SetLevel(1f);
+    }
+
     private void Capture(Camera camera, string name)
     {
         RenderTexture.active = camera.targetTexture;

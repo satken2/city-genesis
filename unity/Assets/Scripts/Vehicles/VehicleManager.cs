@@ -127,7 +127,14 @@ public partial class VehicleManager : MonoBehaviour
         AssetPackStore.CityChanging += ForgetModels;
     }
 
-    private void OnDestroy() => AssetPackStore.CityChanging -= ForgetModels;
+    private readonly VehicleHeadlights headlights = new();
+    private void LateUpdate() => headlights.Draw();
+
+    private void OnDestroy()
+    {
+        AssetPackStore.CityChanging -= ForgetModels;
+        headlights.Dispose();
+    }
 
     /// <summary>Discard pooled bodies on city switches because they were instantiated from the city's asset-pack models.</summary>
     private void ForgetModels()
@@ -137,6 +144,7 @@ public partial class VehicleManager : MonoBehaviour
         pooled.Clear();
         pool.Clear();
         VehiclePaint.Reset();
+        headlights.Clear();
     }
 
     /// <summary>
@@ -878,7 +886,7 @@ public partial class VehicleManager : MonoBehaviour
                 }
                 break;
             }
-            Place(v);
+            Place(v, before);
             // Treat cars that remain stationary past their deadline as mutually blocked across an intersection and remove them.
             // Do not count pre-deadline stop-line waiting, preserving long queues with sparse traffic and isolated waiting cars.
             if (!v.ExitingRoad && !v.fading)
@@ -955,13 +963,15 @@ public partial class VehicleManager : MonoBehaviour
         return true;
     }
 
-    private void Place(Vehicle v)
+    private void Place(Vehicle v, Vector3? previous = null)
     {
         v.Sample(out Vector3 p, out Vector3 t);
         v.go.transform.SetPositionAndRotation(p, Quaternion.LookRotation(t, Vector3.up));
         VehicleAmbience.Report(VehicleAmbience.Kind.Car, AmbienceId(v.go), p, v.speed);
         float fade = v.fading ? 1 - v.fadeElapsed / Mathf.Max(.01f, fadeDuration) : v.ExitingRoad ? 1 : v.age / Mathf.Max(.01f, fadeDuration);
         v.go.transform.localScale = Vector3.one * Mathf.Clamp01(fade);
+        // 進めない交差点では予定速度が残るため、実際に動いたかで判定する。
+        headlights.Place(v.go, !v.fading && (previous.HasValue ? p != previous.Value : v.speed > 0f));
     }
 
     private static long PoolKey(int type, int variant) => ((long)type << 32) | (uint)variant;
@@ -1025,6 +1035,7 @@ public partial class VehicleManager : MonoBehaviour
         if (v == FollowedVehicle) EndFollowRun();
         if (v.go != null)
         {
+            headlights.Stop(v.go);
             VehicleAmbience.Remove(VehicleAmbience.Kind.Car, AmbienceId(v.go));
             v.go.transform.localScale = Vector3.zero;
             Enqueue(PoolKey(v.vehicleType, v.variantId), v.go);

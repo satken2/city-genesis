@@ -97,7 +97,7 @@ public class RoadPath : IPathMeshGenerator
         return targetMat;
     }
 
-    /// <summary>Window glass and road surfaces among the pooled copies glow at night (<see cref="NightLights"/>).</summary>
+    /// <summary>パスのガラスの発光は共有プールの複製だけに設定する。</summary>
     private static void RegisterRoadMaterial(string key, Material material, Material source)
     {
         int baseQueue = material.renderQueue < 0 ? material.shader.renderQueue : material.renderQueue;

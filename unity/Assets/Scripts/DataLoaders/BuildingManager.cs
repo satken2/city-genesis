@@ -2529,7 +2529,7 @@ public class BuildingManager : BaseApiDataManager
     /// VisualModeObject changes individual building colors through sharedMaterials replacement and property blocks, so
     /// sharing is safe (never modify each building renderer's .material). Retain across sessions.
     /// The city flag and emblem slot materials resolve to the city's insignia materials instead (<see cref="CityInsignia"/>).
-    /// 敷地の芝とアスファルトは専用の深度補正を使う。敷地の舗装は道路の街灯による発光の対象外。
+    /// 敷地の芝とアスファルトは専用の深度補正を使う。
     /// </summary>
     internal static Material[] GetSharedDepthOffsetMaterials(Material[] source)
     {
@@ -2570,7 +2570,6 @@ public class BuildingManager : BaseApiDataManager
                     shared.SetTextureOffset("_BaseMap", src.GetTextureOffset("_MainTex"));
                     if (src.HasProperty("_Color")) shared.SetColor("_BaseColor", src.GetColor("_Color"));
                 }
-                if (!NightLights.IsWindow(src)) NightLights.Adopt(shared, src);
                 depthOffsetMaterials[src] = shared;
             }
             result[i] = shared;

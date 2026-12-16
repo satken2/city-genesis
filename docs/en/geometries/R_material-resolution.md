@@ -14,7 +14,7 @@ Ground panels alone may be omitted. They apply only to buildings with master `dr
 
 When combining meshes, buildings use the first material instance found for each name and shader pair. Faces using the same instance are grouped to reduce draw calls. At render time, buildings generally share one depth-offset copy per original material. Exterior parts drawn separately keep their original materials.
 
-Ground panels and paved areas use the same surface materials even when drawn separately from the building. Both `PATH_ASPHALT` and `BD_ASPHALT_FLOOR` use a building-specific copy of the road's `PATH_ASPHALT` with the same road surface shader, color and texture scale. The copy omits road markings and streetlight emission. The lot draws its own stall lines. Lawns use the named material `BD_GRASS`. Both surfaces project color and normal maps in world space so the textures stay continuous across faces split to follow the terrain.
+Ground panels and paved areas use the same surface materials even when drawn separately from the building. Both `PATH_ASPHALT` and `BD_ASPHALT_FLOOR` use a building-specific copy of the road's `PATH_ASPHALT` with the same road surface shader, color and texture scale. The copy omits road markings. The lot draws its own stall lines. Lawns use the named material `BD_GRASS`. Both surfaces project color and normal maps in world space so the textures stay continuous across faces split to follow the terrain.
 
 Trees embedded in buildings keep their shared `CityGenesis/Foliage` leaf materials. The shader uses vertex color alpha to identify leaf cards and the cutout texture to shape both the leaves and their shadows. When combining prebuilt buildings that include foliage, Unity also preserves the normals authored to follow the curvature of the canopy.
 
@@ -30,7 +30,7 @@ A building model's materials whose names start with `SLOT_COLOR1` or `SLOT_COLOR
 
 Building materials whose names contain `WINDOW` or `GLASS` are treated as window glass. Occupancy determines how many lights are on, by window in homes and by section of each floor in offices. Distant residential, office and commercial models without windows use simplified window patterns on their walls. The fifth UV channel (`TEXCOORD4`) of a building mesh stores the position along the facade and the values needed to look up the building’s lighting data. Distant mesh batches preserve this information. City data synchronization updates occupancy and utilization in a shared texture even when the geometry version stays the same.
 
-The road materials named by the `body_material` of street and motorway variants use emission on their shared instances. Window and road emission follows the darkness of the sky and does not illuminate surrounding surfaces ([weather and lighting](U_weather-and-lighting.md)).
+Streetlights and headlights use GPU instancing. Shared road and vehicle materials hold no lighting state. Each streetlight projects a pool of light onto the ground below its fixture using camera depth. Headlights appear as points of light at the lamp positions of moving road vehicles and transit buses. They stay off on parked vehicles and cast no light onto the road ([weather and lighting](U_weather-and-lighting.md)).
 
 New generators should follow one of these two approaches rather than adding independent resource loading or `new Material` calls.
 

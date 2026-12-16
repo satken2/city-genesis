@@ -12,7 +12,9 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
     private readonly Dictionary<GameObject, (int line, int train)> trainByVehicle = new();
     private readonly Dictionary<GameObject, Renderer[]> pickRenderers = new();
     private void Awake() { Instance = this; }
-    private void OnDestroy() { if (Instance == this) Instance = null; }
+    private readonly VehicleHeadlights headlights = new();
+    private void LateUpdate() => headlights.Draw();
+    private void OnDestroy() { headlights.Dispose(); if (Instance == this) Instance = null; }
     // Iterators disposed before their first step skip finally, so clear the handle here to allow prewarming after re-enabling.
     private void OnDisable() { RenderWorkScheduler.Stop(this, warmWorker); warmWorker = null; warmedRevision = -1; }
 
@@ -94,6 +96,7 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
             HideUnused(true);
             TransitLivery.Reset();
             soundTrack.Clear();
+            headlights.Clear();
             VehicleAmbience.Clear(VehicleAmbience.Kind.Bus);
             VehicleAmbience.Clear(VehicleAmbience.Kind.Train);
         }
@@ -321,6 +324,7 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
                 Vector3 bodyForward = directions[car] * (reversed && line.type != Constants.VEHICLE_BUS ? -1 : 1);
                 if (model.ReverseBody) bodyForward = -bodyForward;
                 go.transform.SetPositionAndRotation(positions[car],Quaternion.LookRotation(bodyForward,Vector3.up));
+                if (bus) headlights.Place(go, !stopped);
                 if (driven && car == 0) DriveBody = go;
             }
             if (created) trainCreationsThisFrame++;
@@ -411,7 +415,9 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
         foreach(var entry in visible)
         {
             if(!all && used.Contains(entry.Key)) continue;
-            var go=entry.Value; go.SetActive(false);
+            var go=entry.Value;
+            headlights.Stop(go);
+            go.SetActive(false);
             if(!pool.TryGetValue(go.name,out var stack)) { stack=new Stack<GameObject>();pool[go.name]=stack; }
             stack.Push(go);hidden.Add(entry.Key);
         }

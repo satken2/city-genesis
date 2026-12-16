@@ -21,6 +21,8 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         public string path;
         public Matrix4x4 local;
         public float use;
+        // 街灯の光はモデルを持たず、灯具に合わせた配置行列だけを使う。
+        internal bool streetLight;
     }
 
     /// <summary>Shared part model. layout is the placement bounding box, measured as when combining into a building mesh. render is null without meshes.</summary>
@@ -47,6 +49,8 @@ public sealed class InstancedPartRenderer : MonoBehaviour
     {
         public readonly HashSet<InstancedPartMember> members = new HashSet<InstancedPartMember>();
         public readonly List<Batch> batches = new List<Batch>();
+        public List<Matrix4x4> lamps;
+        public Bounds lampBounds;
         public bool dirty;
         public Vector3 lastCamera = Vector3.positiveInfinity;
         public float lastProjection;
@@ -62,6 +66,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         public bool shadows;
     }
 
+    private readonly RoadLightBatch streetLights = new(street: true);
     private static InstancedPartRenderer instance;
     public static int SubmittedBatchCount { get; private set; }
     public static int SubmittedInstanceCount { get; private set; }
@@ -162,7 +167,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         Matrix4x4 owner = member.transform.localToWorldMatrix;
         for (int i = 0; i < count; i++)
         {
-            var model = GetModel(member.instances[i].path, member.road);
+            var model = member.instances[i].streetLight ? null : GetModel(member.instances[i].path, member.road);
             member.models[i] = model;
             member.world[i] = owner * member.instances[i].local;
             member.centers[i] = member.world[i].MultiplyPoint3x4(model?.render != null ? model.render.bounds.center : Vector3.zero);
@@ -186,11 +191,12 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         foreach (int i in indices)
         {
             var render = member.models[i]?.render;
-            if (render == null) continue;
+            if (render == null && !member.instances[i].streetLight) continue;
             float distance = Vector3.Distance(member.centers[i], camera);
             DrawLod current = member.lods[i];
             DrawLod lod = ownerClose && DrawLodEvaluator.CanUseClose(current) ? DrawLod.Close
                 : DrawLodEvaluator.PropHiddenByDistance(distance, current) ? DrawLod.Hidden
+                : render == null ? DrawLod.Normal
                 : DrawLodEvaluator.LimitDetail(DrawLodEvaluator.EvaluateBySize(render.Radius, distance, projection, current, true, orthographic));
             if (lod == current) continue;
             member.lods[i] = lod;
@@ -238,6 +244,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
     {
         group.dirty = false;
         group.batches.Clear();
+        group.lamps?.Clear();
         foreach (var list in placements.Values) list.Clear();
         foreach (var member in group.members)
         {
@@ -245,8 +252,17 @@ public sealed class InstancedPartRenderer : MonoBehaviour
             if (!member.cells.TryGetValue(groupKey, out var indices)) continue;
             foreach (int i in indices)
             {
+                if (member.lods[i] == DrawLod.Hidden || !member.Shows(i)) continue;
+                if (member.instances[i].streetLight)
+                {
+                    group.lamps ??= new List<Matrix4x4>();
+                    var bounds = Utils.TransformBounds(new Bounds(Vector3.zero, Vector3.one * 3f), member.world[i]);
+                    if (group.lamps.Count == 0) group.lampBounds = bounds; else group.lampBounds.Encapsulate(bounds);
+                    group.lamps.Add(member.world[i]);
+                    continue;
+                }
                 var render = member.models[i]?.render;
-                if (render == null || member.lods[i] == DrawLod.Hidden || !member.Shows(i)) continue;
+                if (render == null) continue;
                 var key = (render, member.lods[i], member.road);
                 if (!placements.TryGetValue(key, out var list)) placements.Add(key, list = new List<Matrix4x4>());
                 list.Add(member.world[i]);
@@ -286,6 +302,9 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         Vector3 position = cam.transform.position;
         float shadowDistance = GraphicsConfig.PropShadows ? PropRenderPolicy.ShadowDistance : 0f;
         foreach (var group in groups.Values)
+        {
+            if (NightLights.Level > 0f && group.lamps is { Count: > 0 } && GeometryUtility.TestPlanesAABB(planes, group.lampBounds))
+                streetLights.Draw(cam, group.lamps);
             foreach (var batch in group.batches)
             {
                 // 影を落とすバッチは視界の外でも出す(影は視界の中へ届く。視界の外の本体は Unity が worldBounds で省く)。
@@ -300,10 +319,12 @@ public sealed class InstancedPartRenderer : MonoBehaviour
                 SubmittedBatchCount++;
                 SubmittedInstanceCount += batch.matrices.Length;
             }
+        }
     }
 
     private void OnDestroy()
     {
+        streetLights.Dispose();
         if (instance == this)
         {
             SubmittedBatchCount = 0;

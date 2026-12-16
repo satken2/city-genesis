@@ -89,7 +89,7 @@ Shader "Custom/DepthOffsetLit"
     HLSLINCLUDE
     // UV4 は BuildingWindowLights が書く壁面上の横位置、階、入居率の画素番号、用途。
     // 画素番号 0 は窓以外の面。結合後も各棟の位置が残るので、時刻やカメラには依存しない。
-    float _BuildingWindowLevel;
+    float _NightLightLevel;
     Texture2D<float> _BuildingWindowRates;
 
     float WindowRandom(float3 key)
@@ -101,7 +101,7 @@ Shader "Custom/DepthOffsetLit"
 
     float3 WindowLight(float4 data)
     {
-        if (_BuildingWindowLevel <= 0 || data.z < 0.5) return 0;
+        if (_NightLightLevel <= 0 || data.z < 0.5) return 0;
         int slot = (int)round(data.z);
         float occupancy = _BuildingWindowRates.Load(int3(slot % 1024, slot / 1024, 0));
         if (occupancy <= 0) return 0;
@@ -131,7 +131,7 @@ Shader "Custom/DepthOffsetLit"
             float2 mask = 1.0 - smoothstep(border - 0.07, border + 0.025, pane);
             intensity *= mask.x * mask.y;
         }
-        return color * (intensity * _BuildingWindowLevel);
+        return color * (intensity * _NightLightLevel);
     }
     ENDHLSL
 
@@ -257,7 +257,7 @@ Shader "Custom/DepthOffsetLit"
             #else
                 LitPassFragment(input, color);
             #endif
-                if (_BuildingWindowLevel <= 0 || pane.z < 0.5) return;
+                if (_NightLightLevel <= 0 || pane.z < 0.5) return;
                 // URP が合成済みの霧の色はそのままに、窓の光だけを同じ透過率で加算する。
             #ifdef _ADDITIONAL_LIGHTS_VERTEX
                 half fog = input.fogFactorAndVertexLight.x;

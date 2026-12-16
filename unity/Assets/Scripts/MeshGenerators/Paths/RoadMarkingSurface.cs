@@ -47,12 +47,11 @@ public sealed class RoadMarkingSurface : MonoBehaviour
         if (materials.TryGetValue(source, out var material) && material != null) return material;
         material = CreateSurfaceMaterial(source);
         if (material == null) return source;
-        NightLights.Adopt(material, source);
         materials[source] = material;
         return material;
     }
 
-    // 路面と敷地は色・粒度・凹凸をそろえ、白線や夜間の発光を設定する実体は別々に持つ。
+    // 路面と敷地は色・粒度・凹凸をそろえ、白線を設定する実体は別々に持つ。
     internal static Material CreateSurfaceMaterial(Material source)
     {
         if (source == null) return null;

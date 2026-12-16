@@ -133,6 +133,8 @@ public static class RoadEquipmentGenerator
         }
         if (master.streetlight_type_allowed && path.streetlight_type == Constants.PATH_EQUIPMENT_STANDARD)
         {
+            var light = Prefab("streetlight");
+            Vector3 bulb = LampCenter(light);
             // Narrow residential roads use lighting only on the right along start→end.
             int firstSide = centralMall || path.path_variant == 211 || path.path_variant == 212 ? 1 : -1;
             foreach (float distance in Distances(length, LampSpacing, LampSpacing * 0.25f, outdoorClear))
@@ -141,7 +143,13 @@ public static class RoadEquipmentGenerator
                     if (access?.Blocks(side, distance, 1f) == true) continue;
                     Pose pose = Sample(along, distance, offset * side, surface);
                     if (Covered("streetlight", pose) || !Reserve(occupied, pose.position, 2f)) continue;
-                    if (PlacePrefab(parent, Prefab("streetlight"), pose, sink, faceRoad: true)) continue;
+                    // 配置判定に通った灯具だけを照明にも使う。単色プレビューは灯具の形だけを描く。
+                    if (sink != null)
+                    {
+                        var world = StreetLightPose(pose, bulb);
+                        sink.instances.Add(new InstancedPartRenderer.Instance { streetLight = true, local = parent.transform.worldToLocalMatrix * world });
+                    }
+                    if (PlacePrefab(parent, light, pose, sink, faceRoad: true)) continue;
                     metal.Box(pose, new Vector3(0f, 3f, 0f), new Vector3(0.12f, 6f, 0.12f));
                     metal.Box(pose, new Vector3(-0.65f, 6f, 0f), new Vector3(1.4f, 0.12f, 0.12f));
                     lamp.Box(pose, new Vector3(-1.15f, 5.9f, 0f), new Vector3(0.65f, 0.12f, 0.35f));
@@ -391,6 +399,36 @@ public static class RoadEquipmentGenerator
         if (prefab != null) return prefab;
         resource = $"Models/Paths/p{path.path_type}/{part}";
         return ModelManager.Instance?.GetModel(resource, true);
+    }
+
+    // 灯具のレンズだけに使うサブメッシュ。パス全体の同名材質（路盤）を発光させない。
+    internal static Vector3 LampCenter(GameObject prefab)
+    {
+        var filter = prefab != null ? prefab.GetComponentInChildren<MeshFilter>() : null;
+        if (filter == null || filter.sharedMesh == null || !filter.TryGetComponent<Renderer>(out var renderer))
+            return new Vector3(-1.15f, 5.9f, 0f);
+        var mesh = filter.sharedMesh;
+        var materials = renderer.sharedMaterials;
+        Vector3 center = new Vector3(mesh.bounds.center.x * 1.8f, mesh.bounds.max.y - .14f, mesh.bounds.center.z);
+        for (int i = 0; i < mesh.subMeshCount && i < materials.Length; i++)
+        {
+            if (materials[i] == null || materials[i].name != "PATH_ROADBED") continue;
+            center = mesh.GetSubMesh(i).bounds.center;
+            break;
+        }
+        var local = prefab.transform.worldToLocalMatrix * filter.transform.localToWorldMatrix;
+        center = Vector3.Scale(prefab.transform.localScale, local.MultiplyPoint3x4(center));
+        if (mesh.bounds.center.x > 0f) center = Quaternion.Euler(0, 180, 0) * center;
+        return center;
+    }
+
+    internal static Matrix4x4 StreetLightPose(Pose pose, Vector3 bulb)
+    {
+        // 配置行列の原点は灯具の真下。長手方向では隣の街灯と淡い光が重なる範囲まで確保する。
+        float height = Mathf.Max(1f, bulb.y);
+        float radius = Mathf.Clamp(height * 1.85f, 6.5f, 13f);
+        Vector3 origin = pose.position + pose.rotation * new Vector3(bulb.x, 0f, bulb.z);
+        return Matrix4x4.TRS(origin, pose.rotation, new Vector3(radius, height, radius * 1.62f));
     }
 
     private static bool PlacePrefab(GameObject parent, GameObject prefab, Pose pose, InstanceSink sink, bool faceRoad = false)
