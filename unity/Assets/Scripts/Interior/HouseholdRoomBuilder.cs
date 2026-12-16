@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using GeneratedModels;
 using UnityEngine;
+using UnityEngine.Rendering;
 using static HouseholdRoomLayout;
 using Object = UnityEngine.Object;
 
@@ -85,6 +86,7 @@ internal sealed class HouseholdRoomBuilder : IInteriorRoomBuilder
                     }
                     materials[i] = mat.name switch
                     {
+                        "MAT_DISPLAY_GLASS" when name == Shell(room) => WindowGlass(mat),
                         "MAT_PLASTER_CREAM" => Tint(mat, Choose(Detail.Wallpaper, Walls)),
                         "MAT_WOOD_BLIND" => Tint(mat, Choose(Detail.Floor, Woods)),
                         "MAT_WOOD_OAK" when parent == root => Tint(mat, Choose(Detail.Wood, Woods)),
@@ -193,6 +195,16 @@ internal sealed class HouseholdRoomBuilder : IInteriorRoomBuilder
             AllowEscapeExit = true,
             DefaultExitTransition = "pullout_overlook"
         };
+    }
+
+    private Material WindowGlass(Material source)
+    {
+        // 市長室の展示ケースと共有する材質。住宅の窓は夜景を遮らないよう、室内の映り込みにもガラスのアルファを掛ける。
+        var glass = Tint(source, source.color);
+        glass.SetFloat("_BlendModePreserveSpecular", 0f);
+        glass.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+        glass.DisableKeyword("_ALPHAPREMULTIPLY_ON");
+        return glass;
     }
 
     private Material ScreenMaterial(Material source, bool powered)
