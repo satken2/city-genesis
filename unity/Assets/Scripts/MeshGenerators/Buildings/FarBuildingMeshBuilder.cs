@@ -123,6 +123,12 @@ public static class FarBuildingMeshBuilder
         if (OpenSpaceLayout.IsFacilityModel(modelType))
         {
             OpenSpaceLayout.Plan plan = OpenSpaceBuildingMeshBuilder.FacilityPlan(buildingData, modelType);
+            if (plan.Waterside)
+            {
+                // A waterside plan's units stand at the water's surface over water, as its detailed mesh places them.
+                BuildingMeshUtils.ResolveParcelContext(buildingData, out _, out Vector3 center);
+                Ground = at => Utils.GetPathSurfaceHeight(new Vector3(center.x + at.x, 1000f, center.z + at.y)) - center.y;
+            }
             if (standingShare.HasValue) plan = OpenSpaceBuildingMeshBuilder.Standing(plan, standingShare.Value);
             foreach (OpenSpaceLayout.Prop unit in plan.Props)
             {

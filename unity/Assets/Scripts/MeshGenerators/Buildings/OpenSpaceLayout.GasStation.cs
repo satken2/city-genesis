@@ -26,7 +26,7 @@ public static partial class OpenSpaceLayout
 
     /// <summary>Whether a model type's plan lays out the building's whole parcel rather than its footprint, which does not fill the parcel.</summary>
     public static bool CoversParcel(int modelType) => modelType == Constants.MODEL_GAS_STATION || modelType == Constants.MODEL_HUTS
-        || modelType == Constants.MODEL_FARM || modelType == Constants.MODEL_EMERGENCY_SERVICES || IsWorksModel(modelType);
+        || modelType == Constants.MODEL_FARM || modelType == Constants.MODEL_EMERGENCY_SERVICES || IsWorksModel(modelType) || IsWaterSourceModel(modelType);
 
     static void GasStation(Plan p, uint seed, IReadOnlyDictionary<string, Vector2> sizes)
     {

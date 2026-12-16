@@ -64,6 +64,7 @@ public static partial class OpenSpaceLayout
         public Vector2[] Pit;      // Area the backend digs at an open pit or quarry. Null for other sites.
         public Vector2? PitFloor;  // Where a quarry's floor level is read (the backend cuts down to the ground here). Null where the backend digs as deep as it can.
         public bool Bare;          // The site keeps its terrain: no ground panel, only a surface to click on.
+        public bool Waterside;     // Heights are read at the water's surface where the plan lies over water, so units stand in the water.
         public readonly List<(Vector2 a, Vector2 b)> Lanes = new List<(Vector2, Vector2)>();  // Runs the building's lane part is tiled along.
         public readonly List<(Vector2 a, Vector2 b)> Ears = new List<(Vector2, Vector2)>();   // Rows of a crop that the ears part (site_ears) stands along at close-up.
     }
@@ -88,10 +89,10 @@ public static partial class OpenSpaceLayout
     /// <summary>
     /// visualVariant2 seeds the layout. Parks also take visualVariant3 (tree density). Parks, civic squares and plants take the actual sizes
     /// (X width, Z depth) of the parts in the model folder; without sizes a park or a civic square gets its ground only and a plant nothing.
-    /// Works (<see cref="IsWorksModel"/>) and farms also take the parts' heights above their origins.
+    /// Works (<see cref="IsWorksModel"/>) and farms also take the parts' heights above their origins. A waterside intake takes the shore it lies on.
     /// </summary>
     public static Plan Create(Vector2[] polygon, int modelType, float visualVariant2, float visualVariant3 = .5f, IReadOnlyDictionary<string, Vector2> partSizes = null,
-        IReadOnlyDictionary<string, float> partHeights = null)
+        IReadOnlyDictionary<string, float> partHeights = null, Shore shore = null)
     {
         var plan = new Plan { Polygon = polygon };
         if (polygon == null || polygon.Length < 3) return plan;
@@ -109,6 +110,8 @@ public static partial class OpenSpaceLayout
         if (modelType == Constants.MODEL_FARM) { Farm(plan, seed, partSizes, partHeights); return plan; }
         if (modelType == Constants.MODEL_EMERGENCY_SERVICES) return EmergencyServices(polygon, visualVariant2, partSizes);
         if (IsWorksModel(modelType)) { Works(plan, modelType, seed, partSizes, partHeights); return plan; }
+        if (modelType == Constants.MODEL_WATER_INTAKE) { WaterIntake(plan, partSizes, partHeights, shore); return plan; }
+        if (modelType == Constants.MODEL_WELL_FIELD) { WellField(plan, seed, partSizes, partHeights); return plan; }
         var grid = MakeGrid(polygon);
         if (grid.Entry < 0) return plan;
         if (modelType == Constants.MODEL_PARKING) Parking(plan, grid);

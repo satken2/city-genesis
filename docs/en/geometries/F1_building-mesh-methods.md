@@ -139,6 +139,14 @@ The number of main units, such as generating units and blast furnaces, has an up
 
 Units, and the spanning parts that have a distant `_far` (ducts, conveyors, and their legs), are combined into the building mesh and placed in the same layout in the distant view. Thin parts such as pipes, wires, and tracks are drawn from shared models and left out of the distant view. On a small site, units are given up in an order set for each facility.
 
+## Water sources
+
+The Water Intake Facility (`MODEL_WATER_INTAKE`) and the Groundwater Well Pump (`MODEL_WELL_FIELD`) place the equipment water passes through on its way from the source to the water main, and join it with ground pipes `site_pipe`. The pipes are laid the way service roads are, as a trunk with a branch to each row of units, with a valve `site_valve` where pipes meet. The layout does not come from the core, and the whole parcel is the site. Parts are held and drawn as for works whose units connect.
+
+The intake is laid out from the water's edge instead of the road-facing edge. The line where the coastline crosses the site is taken as the frontage: an intake tower `site_tower` stands in the water and a pump station `site_pump` on the bank, with a footbridge `site_bridge` between them. This set repeats along the water's edge as many times as it fits. The pipes join into one behind the pump stations, and the main goes underground at the inland end (`site_riser`). The site keeps its terrain and no ground is drawn, and parts standing over water are placed at the height of the water's surface. A site too small for a pump station gets the tower alone.
+
+The well pump has a pump house `site_pump`, a tank `site_tank`, and a control panel `site_panel` behind the gate, and rows of wells `site_well` behind them. The number of wells is capped: a larger site sets the wells wider apart and turns the ground between them into lawn. The gate and the perimeter fence are the same as for utility plants.
+
 ## Facilities connected to terrain or tracks
 
 ### Ports

@@ -114,6 +114,8 @@ public static class Constants
     public const int MODEL_EMERGENCY_SERVICES = 28;
     public const int MODEL_SAWMILL = 29;
     public const int MODEL_OIL_REFINERY = 30;
+    public const int MODEL_WATER_INTAKE = 31;
+    public const int MODEL_WELL_FIELD = 32;
     public const float MASHUP_CELL_SIZE = 12.0f;
     public const float MASHUP_GRID_PHASE_STEP = 0.5f;
     public const float OPEN_PIT_YARD_DEPTH = 40.0f;

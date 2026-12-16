@@ -94,7 +94,7 @@ agents:
       - 0
   1021:
     model: true
-    prebuilt: true
+    prebuilt: false
     variants:
       - 0
   1022:
@@ -104,12 +104,12 @@ agents:
       - 0
   1023:
     model: true
-    prebuilt: true
+    prebuilt: false
     variants:
       - 0
   1025:
     model: true
-    prebuilt: true
+    prebuilt: false
     variants:
       - 0
   1028:
@@ -134,12 +134,12 @@ agents:
       - 0
   1048:
     model: true
-    prebuilt: true
+    prebuilt: false
     variants:
       - 0
   1049:
     model: true
-    prebuilt: true
+    prebuilt: false
     variants:
       - 0
   1050:
@@ -177,12 +177,12 @@ agents:
       - 0
   1056:
     model: true
-    prebuilt: true
+    prebuilt: false
     variants:
       - 0
   1057:
     model: true
-    prebuilt: true
+    prebuilt: false
     variants:
       - 0
   1058:

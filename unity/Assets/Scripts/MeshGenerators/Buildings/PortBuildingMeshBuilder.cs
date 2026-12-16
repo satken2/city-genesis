@@ -893,7 +893,7 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
     /// (same interpretation as <see cref="CoastlineStore.IsLand"/> even-odd testing).
     /// Return null if no land exists.
     /// </summary>
-    private static Geometry GetLandGeometry()
+    internal static Geometry GetLandGeometry()
     {
         if (cachedCoastlineVersion == CoastlineStore.Version)
         {

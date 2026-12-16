@@ -124,7 +124,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     public static OpenSpaceLayout.Plan Standing(OpenSpaceLayout.Plan plan,float share)
     {
         var units=plan.Props.FindAll(prop=>prop.Unit);
-        var standing=new OpenSpaceLayout.Plan {Polygon=plan.Polygon,Bare=true};
+        var standing=new OpenSpaceLayout.Plan {Polygon=plan.Polygon,Bare=true,Waterside=plan.Waterside};
         standing.Props.AddRange(units.GetRange(0,ConstructionSiteStage.StandingCount(share,units.Count)));
         standing.Lanes.AddRange(plan.Lanes);
         return standing;
@@ -176,6 +176,9 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         }
         foreach(Vector2 point in site){Add(point.x);Add(point.y);}
         if(lot)foreach(Vector2 point in footprint){Add(point.x);Add(point.y);}
+        // A waterside plan follows the shore, which moves when land is reclaimed.
+        bool waterside=modelType==Constants.MODEL_WATER_INTAKE;
+        if(waterside)Add(CoastlineStore.Version);
         foreach(var pair in paths)key.Append(pair.Value).Append(':');
         string signature=key.ToString();
         if(sizedPlans.TryGetValue(data.agent_id,out var cached) && cached.signature==signature)return cached.plan;
@@ -194,10 +197,58 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             :campus?OpenSpaceLayout.CreateCampus(site,wings,data.variant==Constants.VARIANT_ELEMENRATY_SCHOOL,data.visual_variant2,data.visual_variant3,sizes)
             :entranceLot?OpenSpaceLayout.CreateEntranceLot(site,footprint,layout?.Body,layout?.Entrance?.size.x??0,data.visual_variant2,sizes,kind)
             :lot?OpenSpaceLayout.CreateLot(site,footprint,data.visual_variant2,sizes)
-            :OpenSpaceLayout.Create(site,modelType,data.visual_variant2,data.visual_variant3,sizes,heights);
+            :OpenSpaceLayout.Create(site,modelType,data.visual_variant2,data.visual_variant3,sizes,heights,waterside?ResolveShore(site,data):null);
         if(sizedPlans.Count>=SizedPlanCacheSize)sizedPlans.Clear();
         sizedPlans[data.agent_id]=(signature,plan);
         return plan;
+    }
+    const float ShoreReach=1f; // A coast within this of the site counts as its shore (m), so a coast that only touches the site's edge does too.
+    /// <summary>
+    /// The shore a waterside site lies on, from the coastline: the water's edge is the chord between the two farthest points of the
+    /// coast at the site, and the site's land decides which side of it is inland. Null where no coast passes the site.
+    /// </summary>
+    static OpenSpaceLayout.Shore ResolveShore(Vector2[] site,BuildingSummary data)
+    {
+        if(!CoastlineStore.IsLoaded || !CoastlineStore.HasCoastline)return null;
+        BuildingMeshUtils.ResolveParcelContext(data,out _,out Vector3 center);
+        try
+        {
+            Geometry land=PortBuildingMeshBuilder.GetLandGeometry();
+            if(land==null || land.IsEmpty)return null;
+            var factory=new GeometryFactory();
+            var ring=new Coordinate[site.Length+1];
+            for(int i=0;i<site.Length;i++)ring[i]=new Coordinate(center.x+site[i].x,center.z+site[i].y);
+            ring[site.Length]=ring[0].Copy();
+            Geometry parcel=factory.CreatePolygon(ring).Buffer(0);
+            Coordinate[] coast=land.Boundary.Intersection(parcel.Buffer(ShoreReach)).Coordinates;
+            int a=-1,b=-1;
+            double farthest=1;
+            for(int i=0;i<coast.Length;i++)for(int j=i+1;j<coast.Length;j++)
+            {
+                double distance=coast[i].Distance(coast[j]);
+                if(distance>farthest){farthest=distance;a=i;b=j;}
+            }
+            if(a<0)return null;
+            Vector2 Local(Coordinate c)=>new Vector2((float)c.X-center.x,(float)c.Y-center.z);
+            var shore=new OpenSpaceLayout.Shore {A=Local(coast[a]),B=Local(coast[b])};
+            Geometry ground=parcel.Intersection(land);
+            var outlines=new List<Vector2[]>();
+            for(int i=0;i<ground.NumGeometries;i++)
+            {
+                if(!(ground.GetGeometryN(i) is Polygon piece) || piece.IsEmpty)continue;
+                Coordinate[] outer=piece.ExteriorRing.Coordinates;
+                var outline=new Vector2[outer.Length-1];
+                for(int k=0;k<outline.Length;k++)outline[k]=Local(outer[k]);
+                outlines.Add(outline);
+            }
+            shore.Land=outlines.ToArray();
+            // The water is on the left of A→B: the site's land (or, on a site wholly in the water, the side away from the site) is on the right.
+            Vector2 inland=Local((ground.IsEmpty?parcel:ground).Centroid.Coordinate)-(shore.A+shore.B)*.5f,along=shore.B-shore.A;
+            bool onLeft=along.x*inland.y-along.y*inland.x>0;
+            if(onLeft==!ground.IsEmpty){var swap=shore.A;shore.A=shore.B;shore.B=swap;}
+            return shore;
+        }
+        catch(System.Exception){return null;}
     }
     /// <summary>
     /// Validation/exhibits use the same placement and actual FBXs as gameplay. flat is only for terrain-free exhibits.
@@ -321,6 +372,13 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 owned.Add(side);Append(side,new[]{Resolve(surface.Side)??mat},Matrix4x4.identity);
             }
             var sink=paths!=null?InstancedPartRenderer.Sink:null;
+            // Height a prop or a span's end stands at, relative to the building: the terrain, or for a waterside plan the water's surface over water.
+            float HeightAt(Vector2 at)
+            {
+                if(!terrain)return 0f;
+                var world=new Vector3(center.x+at.x,1000,center.z+at.y);
+                return (plan.Waterside?Utils.GetPathSurfaceHeight(world):Utils.GetGroundHeight(world))-center.y;
+            }
             var raised=new List<OpenSpaceLayout.Surface>();
             foreach(var surface in plan.Surfaces)if(surface.Side!=null)raised.Add(surface);
             var props=plan.Props;
@@ -378,7 +436,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 if(!prop.Fitted && !OpenSpaceLayout.ContainsPolygon(plan.Polygon,rect))continue;
                 if(prop.Unit)unitRects?.Add(rect);
                 Vector2 foot=prop.Ground??prop.Position;
-                float y=terrain?Utils.GetGroundHeight(new Vector3(center.x+foot.x,1000,center.z+foot.y))-center.y:0f;
+                float y=HeightAt(foot);
                 var position=new Vector3(prop.Position.x,y+.02f+PropLift(raised,prop.Position)+prop.Lift,prop.Position.y);
                 var matrix=Matrix4x4.TRS(position,rotation,prop.Scale);
                 if(mesh==null)sink.Add(new InstancedPartRenderer.Instance {path=path,local=matrix,use=prop.Use});
@@ -393,7 +451,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 if(collider!=null){owned.Add(collider);colliders.Add(new CombineInstance {mesh=collider,transform=Matrix4x4.Translate(new Vector3(0,y+prop.Lift,0))});}
             }
             // Spans: pieces and legs go the way props do, combined for units and instanced for the rest. They take no collider; a click passes to the ground under them.
-            float GroundAt(Vector2 at)=>(terrain?Utils.GetGroundHeight(new Vector3(center.x+at.x,1000,center.z+at.y))-center.y:0f)+.02f;
+            float GroundAt(Vector2 at)=>HeightAt(at)+.02f;
             var pieces=new List<Matrix4x4>();var legs=new List<Matrix4x4>();
             foreach(var span in plan.Spans)
             {
