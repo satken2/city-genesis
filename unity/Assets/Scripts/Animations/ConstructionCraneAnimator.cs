@@ -10,13 +10,15 @@ public sealed class ConstructionCraneAnimator : BuildingAnimation
         public readonly Vector3 Position;
         public readonly Quaternion Rotation;
         public readonly float Scale;
+        public readonly Vector3[] Beacons;
 
-        public Placement(GameObject prefab, Vector3 position, Quaternion rotation, float scale)
+        public Placement(GameObject prefab, Vector3 position, Quaternion rotation, float scale, Vector3[] beacons)
         {
             Prefab = prefab;
             Position = position;
             Rotation = rotation;
             Scale = scale;
+            Beacons = beacons;
         }
     }
 
@@ -46,6 +48,7 @@ public sealed class ConstructionCraneAnimator : BuildingAnimation
         animator.baseRotation = placement.Rotation;
         animator.craneRenderer = renderer;
         animator.Begin(seed);
+        InstancedPartMember.AddCraneLights(renderer, placement.Beacons);
     }
 
     // The heading comes from the clock alone, so a top shown again takes the current heading, and one at rest keeps its last.

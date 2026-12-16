@@ -73,6 +73,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         public readonly List<Mesh> Temporary = new List<Mesh>();
         public List<ConstructionCraneAnimator.Placement> CraneTops;
         public BuildingMeshParts FarParts;
+        public List<InstancedPartRenderer.Instance> Lights;
         /// <summary>Highest thing standing (local Y), for the collider.</summary>
         public float Top;
 
@@ -136,7 +137,11 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         float floorHeight = BuildingMeshUtils.GetFloorHeight(buildingData);
         ConstructionSiteStage stage = ResolveStage(modelType, floors, Progress01(buildingData));
 
-        var site = new Site { CraneTops = animateCrane ? new List<ConstructionCraneAnimator.Placement>() : null };
+        var site = new Site
+        {
+            CraneTops = animateCrane ? new List<ConstructionCraneAnimator.Placement>() : null,
+            Lights = InstancedPartRenderer.Sink,
+        };
         Material dirtMaterial = BuildingMeshBuilder.GetConstructionDirtMaterial();
 
         // --- 1. Site dirt, and the profile's hoarding around it (through every stage) ---
@@ -144,6 +149,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
             site.Instances, site.Materials, site.Temporary);
         if (profile.HoardingWallPart != null)
         {
+            AddWorkLights(site.Lights, dirtPolygon, centerPointWorld);
             ModularBodyBuilder.GenerateEnclosure(
                 BuildingMeshUtils.GetPartWithCommonFallback(BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix,
                     profile.HoardingWallPart, buildingData.visual_variant),
@@ -262,7 +268,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
     /// <summary>
     /// 遠景でも土は敷地全体に敷く。建物の底面は工事中の階を囲む足場の範囲で、施設では敷地自体に高さを持たせない。
     /// </summary>
-    public BuildingMeshResult GenerateFar(BuildingSummary buildingData)
+    public BuildingMeshResult GenerateFar(BuildingSummary buildingData, bool separateExterior = false)
     {
         Vector2[] footprint = buildingData.polygonArray is { Length: >= 3 } ? BuildingMeshUtils.GetFootprint(buildingData) : null;
         Vector2[] ground = BuildingMeshUtils.ResolveParcelContext(buildingData, out _, out Vector3 center) ?? footprint;
@@ -273,6 +279,8 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         int modelType = BuildingMeshBuilder.GetModelType(buildingData);
         ConstructionSiteStage stage = ResolveStage(modelType, floors, Progress01(buildingData));
         var parts = new BuildingMeshParts();
+        var site = new Site { FarParts = parts, Lights = separateExterior ? new List<InstancedPartRenderer.Instance>() : null };
+        AddWorkLights(site.Lights, ground, center);
         float Ground(Vector2 at) => Utils.GetGroundHeight(new Vector3(center.x + at.x, 1000f, center.z + at.y)) - center.y;
         FarBuildingMeshBuilder.AddGround(ground, BuildingMeshBuilder.GetConstructionDirtMaterial(), Ground, parts, ModularBodyBuilder.GROUND_UV_SCALE);
         if (footprint != null && !stage.Groundwork)
@@ -281,21 +289,22 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
             if (stage.Kind == SiteKind.Facility)
             {
                 FarBuildingMeshBuilder.AddPlacements(buildingData, modelType, prefix, Ground, parts, stage.StandingShare);
-                AddSiteCranes(buildingData, ground, center, new Site { FarParts = parts });
+                AddSiteCranes(buildingData, ground, center, site);
             }
             else if (stage.Kind is SiteKind.Building or SiteKind.Tower)
             {
-                AddFarStructure(buildingData, stage, footprint, prefix, floorHeight, parts);
+                AddFarStructure(buildingData, stage, footprint, prefix, floorHeight, site);
             }
         }
 
         Mesh collider = BuildingMeshBuilder.GenerateColliderMesh(footprint ?? ground, Mathf.Max(1, stage.ScaffoldTop) * floorHeight);
-        return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(parts.ToMesh(), parts.materials.ToArray(), collider));
+        return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(parts.ToMesh(), parts.materials.ToArray(), collider) { Scatter = site.Lights });
     }
 
     private void AddFarStructure(BuildingSummary data, ConstructionSiteStage stage, Vector2[] footprint, string prefix,
-        float floorHeight, BuildingMeshParts parts)
+        float floorHeight, Site site)
     {
+        var parts = site.FarParts;
         float finishedY = stage.FinishedFloors * floorHeight;
         if (stage.FinishedFloors > 0 && !FarBuildingMeshBuilder.AddWhole(data, prefix, finishedY, parts))
         {
@@ -309,7 +318,6 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
             AddFarScaffold(footprint, stage, floorHeight, ModuleMaterials(wall), parts);
         }
         if (!stage.Cranes && stage.FrameLevels == 0) return;
-        var site = new Site { FarParts = parts };
         Vector2[] body = ModularBuildingMeshBuilder.ResolveBodyOutline(data, footprint);
         float topY = stage.ScaffoldTop * floorHeight;
         AddFrame(body, prefix, data.visual_variant, topY, stage.FrameLevels, floorHeight, (data.floors ?? 1) * floorHeight, site);
@@ -737,7 +745,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         Quaternion rotation = FrontRotation(footprint);
         foreach (Vector2 at in CranePositions(footprint, count, buildingData.visual_variant2))
         {
-            AddCrane(null, mast, top, 1, scale, at, topY, rotation, site);
+            AddCrane(null, mast, top, 1, scale, at, topY, rotation, site, cityBeacons);
         }
     }
 
@@ -763,9 +771,55 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         foreach (Vector2 at in CranePositions(sitePolygon, count, buildingData.visual_variant2))
         {
             float groundY = Utils.GetGroundHeight(new Vector3(centerPointWorld.x + at.x, 1000f, centerPointWorld.z + at.y)) - centerPointWorld.y;
-            AddCrane(baseModule, midModule, topModule, levels, 1f, at, groundY, rotation, site);
+            AddCrane(baseModule, midModule, topModule, levels, 1f, at, groundY, rotation, site,
+                site.FarParts == null ? siteBeacons : farSiteBeacons);
         }
     }
+
+    // 仮囲いの内側に、囲いを少し越える高さの投光器を並べる。辺の分割数にかかわらず周長で台数を決める。
+    private static void AddWorkLights(List<InstancedPartRenderer.Instance> lights, Vector2[] ground, Vector3 center)
+    {
+        if (lights == null || ground.Length < 3) return;
+        float perimeter = 0;
+        for (int i = 0; i < ground.Length; i++)
+            perimeter += Vector2.Distance(ground[i], ground[(i + 1) % ground.Length]);
+        if (perimeter < 10f) return;
+        string path = BuildingMeshUtils.PartPath("a3008", "site_floodlight", 0);
+        var model = InstancedPartRenderer.GetModel(path);
+        if (model?.render == null || model.layout.max.y < .1f) return;
+        float spacing = perimeter / Mathf.Clamp(Mathf.RoundToInt(perimeter / 36f), 2, 10);
+        float next = spacing * .5f;
+        float winding = Mathf.Sign(PolygonUtils.SignedArea(ground));
+        Vector3 scale = Vector3.one * (3.8f / model.layout.max.y);
+        for (int i = 0; i < ground.Length; i++)
+        {
+            Vector2 edge = ground[(i + 1) % ground.Length] - ground[i];
+            float length = edge.magnitude;
+            if (length < .001f) continue;
+            var inward = new Vector2(-edge.y, edge.x) * (winding / length);
+            var heading = Quaternion.LookRotation(new Vector3(inward.x, 0, inward.y));
+            for (; next < length; next += spacing)
+            {
+                if (length < 2f) continue;
+                // 角のすぐ横では、光の横幅が隣の仮囲いを越える。短い辺は中央に寄せる。
+                float margin = Mathf.Min(8f, length * .5f);
+                var at = ground[i] + edge * (Mathf.Clamp(next, margin, length - margin) / length) + inward * .85f;
+                if (!PolygonUtils.Contains(ground, at)) continue;
+                float y = Utils.GetGroundHeight(new Vector3(center.x + at.x, 1000f, center.z + at.y)) - center.y;
+                lights.Add(new InstancedPartRenderer.Instance
+                {
+                    path = path, local = Matrix4x4.TRS(new Vector3(at.x, y, at.y), heading, scale),
+                    lamp = RoadLightBatch.Kind.WorkLight,
+                });
+            }
+            next -= length;
+        }
+    }
+
+    // 旋回部の原点から見たジブ先端、支柱の頂部、カウンターウェイトの上。水平ジブは遠景で桁が低くなる。
+    private static readonly Vector3[] cityBeacons = { new(-17.25f, 30.85f, 0), new(1.5f, 8.88f, 0), new(5.25f, 3.26f, 0) };
+    private static readonly Vector3[] siteBeacons = { new(-19.4f, 5.95f, 0), new(0, 8.92f, 0), new(7.8f, 5.84f, 0) };
+    private static readonly Vector3[] farSiteBeacons = { new(-19.4f, 3.56f, 0), new(0, 8.86f, 0), new(7.8f, 2.96f, 0) };
 
     private static GameObject CranePart(string prefix, string partName, float visualVariant, Site site)
         => partName != null ? BuildingMeshUtils.GetPartWithCommonFallback(prefix, site.FarParts != null ? partName + FAR_SUFFIX : partName, visualVariant) : null;
@@ -776,7 +830,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
     /// With <see cref="Site.CraneTops"/> the top is left out of the combined body for rendering-only rotation about its origin.
     /// </summary>
     private static void AddCrane(GameObject baseModule, GameObject midModule, GameObject topModule, int levels, float scale,
-        Vector2 xzOffset, float baseY, Quaternion rotation, Site site)
+        Vector2 xzOffset, float baseY, Quaternion rotation, Site site, Vector3[] beacons)
     {
         using var scope = craneMarker.Auto();
         float Stack(GameObject module, float y)
@@ -804,12 +858,20 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
             for (int i = 0; i < remainingLevels; i++) stackY += Stack(midModule, stackY);
         }
         if (topModule == null) return;
+        var pivot = new Vector3(xzOffset.x, stackY, xzOffset.y);
         if (site.CraneTops != null)
         {
-            site.CraneTops.Add(new ConstructionCraneAnimator.Placement(topModule, new Vector3(xzOffset.x, stackY, xzOffset.y), rotation, scale));
+            site.CraneTops.Add(new ConstructionCraneAnimator.Placement(topModule, pivot, rotation, scale, beacons));
             return;
         }
         Stack(topModule, stackY);
+        if (site.Lights == null) return;
+        foreach (var at in beacons)
+            site.Lights.Add(new InstancedPartRenderer.Instance
+            {
+                lamp = RoadLightBatch.Kind.Crane,
+                local = Matrix4x4.Translate(pivot + rotation * (at * scale)),
+            });
     }
 
     /// <summary>

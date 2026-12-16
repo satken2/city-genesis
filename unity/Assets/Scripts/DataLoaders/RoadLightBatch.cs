@@ -3,12 +3,12 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 /// <summary>
-/// 道路と園内の照明は光だまりと光点、スタジアムと車は光点だけをまとめて描く。
+/// 街灯と投光器は光だまりと光点、スタジアムと車とクレーンは光点だけをまとめて描く。
 /// 位置と寸法は配置行列に収め、灯りごとに Light や Renderer を作らない。
 /// </summary>
 internal sealed class RoadLightBatch : System.IDisposable
 {
-    internal enum Kind { None, Street, Park, Floodlight, Stadium, Headlights }
+    internal enum Kind { None, Street, Park, Floodlight, Stadium, Headlights, WorkLight, Crane }
     private readonly Kind kind;
     private Mesh mesh;
     private Material material;
@@ -21,6 +21,8 @@ internal sealed class RoadLightBatch : System.IDisposable
         {
             Kind.Park => new Vector4(1f, .35f, .065f, 1.45f),
             Kind.Floodlight => new Vector4(.93f, .98f, 1.05f, .94f),
+            Kind.WorkLight => new Vector4(1.25f, 1.31f, 1.38f, 1.15f),
+            Kind.Crane => new Vector4(1.65f, .018f, .009f, 1.55f),
             Kind.Stadium => new Vector4(1.45f, 1.52f, 1.6f, 4.2f),
             Kind.Headlights => new Vector4(.88f, .95f, 1f, .49f),
             _ => new Vector4(1f, .74f, .43f, 1.1f),
@@ -28,22 +30,25 @@ internal sealed class RoadLightBatch : System.IDisposable
         Vector3 pool = kind switch
         {
             Kind.Park => new Vector3(.23f, .095f, .019f),
+            Kind.WorkLight => new Vector3(.32f, .34f, .37f),
             Kind.Floodlight => new Vector3(.115f, .128f, .145f),
             _ => new Vector3(.135f, .093f, .051f),
         };
         target.SetVector("_Glow", glow);
         target.SetVector("_Pool", pool);
-        target.SetVector("_Aim", kind == Kind.Street ? new Vector2(-.17f, 0)
-            : kind == Kind.Floodlight ? new Vector2(0, .48f) : Vector2.zero);
+        target.SetVector("_Aim", kind == Kind.Street ? new Vector3(-.17f, 0, 0)
+            : kind == Kind.WorkLight ? new Vector3(0, .52f, 1)
+            : kind == Kind.Floodlight ? new Vector3(0, .48f, 0) : Vector3.zero);
     }
 
     // 通常の園灯は笠の下、投光器は前面のレンズ列の中心。部品の実寸と回転に合わせて配光も動かす。
-    internal static Matrix4x4 ParkLamp(Kind kind, Bounds model)
+    internal static Matrix4x4 LampPose(Kind kind, Bounds model)
     {
-        bool flood = kind == Kind.Floodlight;
+        bool flood = kind is Kind.Floodlight or Kind.WorkLight;
         float height = Mathf.Max(.1f, model.max.y * (flood ? .953f : .912f));
         var origin = new Vector3(model.center.x, 0, flood ? model.center.z + model.extents.z * .56f : model.center.z);
-        var scale = height * (flood ? new Vector3(2.5f, 1f, 4.2f) : new Vector3(2f, 1f, 2f));
+        var scale = height * (kind == Kind.WorkLight ? new Vector3(2.65f, 1f, 3.4f)
+            : flood ? new Vector3(2.5f, 1f, 4.2f) : new Vector3(2f, 1f, 2f));
         return Matrix4x4.TRS(origin, Quaternion.identity, scale);
     }
 
@@ -83,11 +88,11 @@ internal sealed class RoadLightBatch : System.IDisposable
             for (int j = 0; j < 4; j++)
             {
                 vertices.Add(center);
-                uv.Add(new Vector3(j < 2 ? -1 : 1, j == 0 || j == 3 ? -1 : 1, kind == Kind.Headlights ? 2 : 1));
+                uv.Add(new Vector3(j < 2 ? -1 : 1, j == 0 || j == 3 ? -1 : 1, kind == Kind.Headlights ? 2 : kind == Kind.Crane ? 3 : 1));
             }
             triangles.AddRange(new[] { i, i+1, i+2, i, i+2, i+3 });
         }
-        if (kind is Kind.Street or Kind.Park or Kind.Floodlight)
+        if (kind is Kind.Street or Kind.Park or Kind.Floodlight or Kind.WorkLight)
         {
             // 深度から路面を復元する範囲。内側の面を描き、運転席が範囲内に入っても光を残す。
             for (int i = 0; i < 8; i++)
@@ -107,7 +112,7 @@ internal sealed class RoadLightBatch : System.IDisposable
             }
             else Glow(Vector3.up);
         }
-        else if (kind == Kind.Stadium) Glow(Vector3.zero);
+        else if (kind is Kind.Stadium or Kind.Crane) Glow(Vector3.zero);
         else
         {
             Glow(Vector3.left);

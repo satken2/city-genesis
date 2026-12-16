@@ -23,6 +23,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         public float use;
         // 園内の灯具はモデルと光を一緒に扱う。光だけの部品は path を持たない。
         internal RoadLightBatch.Kind lamp;
+        internal bool NeedsPower => lamp is RoadLightBatch.Kind.Park or RoadLightBatch.Kind.Floodlight or RoadLightBatch.Kind.Stadium;
     }
 
     /// <summary>Shared part model. layout is the placement bounding box, measured as when combining into a building mesh. render is null without meshes.</summary>
@@ -67,6 +68,10 @@ public sealed class InstancedPartRenderer : MonoBehaviour
     }
 
     private readonly Dictionary<RoadLightBatch.Kind, RoadLightBatch> lights = new();
+    // 旋回部だけは静的なグループに入れず、描画時の姿勢を使う。旋回で周辺の配置を組み直さない。
+    private readonly HashSet<InstancedPartMember> cranes = new();
+    private readonly List<Matrix4x4> beaconPoses = new();
+    private readonly RoadLightBatch beacons = new(RoadLightBatch.Kind.Crane);
     private static InstancedPartRenderer instance;
     public static int SubmittedBatchCount { get; private set; }
     public static int SubmittedInstanceCount { get; private set; }
@@ -124,6 +129,11 @@ public sealed class InstancedPartRenderer : MonoBehaviour
             instance = new GameObject("InstancedParts").AddComponent<InstancedPartRenderer>();
             RenderWorkScheduler.Start(instance, instance.Worker(), "InstancedParts", () => false);
         }
+        if (member.craneLights != null)
+        {
+            instance.cranes.Add(member);
+            return;
+        }
         Resolve(member);
         var cam = Camera.main;
         foreach (var cell in member.cells)
@@ -146,7 +156,9 @@ public sealed class InstancedPartRenderer : MonoBehaviour
     /// <summary>Remove a member. Its groups are rebuilt before the next draw, so removed parts do not remain.</summary>
     internal static void Remove(InstancedPartMember member)
     {
-        if (instance == null || member.cells == null) return;
+        if (instance == null) return;
+        if (member.craneLights != null) { instance.cranes.Remove(member); return; }
+        if (member.cells == null) return;
         foreach (var key in member.cells.Keys)
         {
             if (!instance.groups.TryGetValue(key, out var group) || !group.members.Remove(member)) continue;
@@ -258,10 +270,10 @@ public sealed class InstancedPartRenderer : MonoBehaviour
                 var model = member.models[i];
                 var render = model?.render;
                 var item = member.instances[i];
-                if (item.lamp != RoadLightBatch.Kind.None && member.LampsOn && (item.path == null || render != null))
+                if (item.lamp != RoadLightBatch.Kind.None && (!item.NeedsPower || member.powered) && (item.path == null || render != null))
                 {
                     var pose = member.world[i];
-                    if (model != null) pose *= RoadLightBatch.ParkLamp(item.lamp, model.layout);
+                    if (model != null) pose *= RoadLightBatch.LampPose(item.lamp, model.layout);
                     group.lamps ??= new();
                     if (!group.lamps.TryGetValue(item.lamp, out var poses)) group.lamps.Add(item.lamp, poses = new());
                     poses.Add(pose);
@@ -306,6 +318,18 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         foreach (var entry in groups)
             if (entry.Value.dirty) { Rebuild(entry.Key, entry.Value); RebuiltGroupCount++; }
         GeometryUtility.CalculateFrustumPlanes(cam, planes);
+        if (NightLights.Level > 0f && cranes.Count > 0)
+        {
+            beaconPoses.Clear();
+            foreach (var crane in cranes)
+            {
+                if (!crane.source.isVisible) continue;
+                var pose = crane.transform.localToWorldMatrix;
+                foreach (var at in crane.craneLights)
+                    beaconPoses.Add(Matrix4x4.Translate(pose.MultiplyPoint3x4(at)));
+            }
+            beacons.Draw(cam, beaconPoses);
+        }
         Vector3 position = cam.transform.position;
         // RenderTexture への撮影時にカメラを固定するとポールなどの部品だけが欠けるため、光点と同じくレイヤーで絞る。
         var drawCamera = cam.targetTexture == null ? cam : null;
@@ -340,6 +364,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
 
     private void OnDestroy()
     {
+        beacons.Dispose();
         foreach (var batch in lights.Values) batch.Dispose();
         if (instance == this)
         {
@@ -370,14 +395,14 @@ public sealed class InstancedPartMember : MonoBehaviour
     internal bool road;
     /// <summary>持ち主の描画LOD。建物は自身が持ち、道路の部品の持ち主(パスの下のオブジェクト)は持たない(null)。</summary>
     internal DrawLodInfo ownerLod;
-    private MeshRenderer source;
+    internal MeshRenderer source;
+    internal Vector3[] craneLights;
     private bool registered, wasVisible;
     private Matrix4x4 matrix;
     /// <summary>Operation rate (0-1) of the owning building. Read only by members holding parts with a use threshold.</summary>
     private float rate = 1f;
-    // 停電中もポールや投光器の本体は描く。道路の街灯は建物の受電とは独立している。
-    private bool powered;
-    internal bool LampsOn => road || powered;
+    // 完成した施設の灯具だけが受電を要する。道路と工事中の仮設灯は独立して点く。
+    internal bool powered;
     private bool rated;
     private static readonly HashSet<InstancedPartMember> ratedMembers = new HashSet<InstancedPartMember>();
 
@@ -393,12 +418,20 @@ public sealed class InstancedPartMember : MonoBehaviour
             member.ownerLod = owner.GetComponent<DrawLodInfo>();
         }
         member.instances.AddRange(items);
-        if (!member.rated && items.Exists(item => item.use > 0f || (!road && item.lamp != RoadLightBatch.Kind.None)))
+        if (!member.rated && items.Exists(item => item.use > 0f || item.NeedsPower))
         {
             member.rated = true;
             if (member.isActiveAndEnabled) ratedMembers.Add(member);
             member.ReadRate();
         }
+        member.Reregister();
+    }
+
+    internal static void AddCraneLights(MeshRenderer top, Vector3[] positions)
+    {
+        var member = top.gameObject.AddComponent<InstancedPartMember>();
+        member.source = top;
+        member.craneLights = positions;
         member.Reregister();
     }
 
@@ -425,7 +458,7 @@ public sealed class InstancedPartMember : MonoBehaviour
         return true;
     }
 
-    private bool Visible => isActiveAndEnabled && instances.Count > 0 && (road ? RoadShown : source != null && source.enabled);
+    private bool Visible => isActiveAndEnabled && (craneLights != null || instances.Count > 0) && (road ? RoadShown : source != null && source.enabled);
 
     /// <summary>表示管理や差し替え待ちは生成の後から道路に付くので、その都度親から探す。どちらも無い道路(プレビューなど)は描く。</summary>
     private bool RoadShown

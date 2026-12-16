@@ -21,7 +21,7 @@ Shader "Custom/RoadLights"
             float _NightLightLevel;
             float4 _Glow;
             float3 _Pool;
-            float2 _Aim;
+            float3 _Aim;
             struct Attributes
             {
                 float3 position : POSITION;
@@ -50,7 +50,10 @@ Shader "Custom/RoadLights"
                 if (input.glow.z > 0)
                 {
                     // 光点の芯は遠くでも画素の間に消えないようにする。前照灯は後方から見せない。
-                    bool car = input.glow.z > 1.5;
+                    bool car = input.glow.z == 2;
+                    // クレーンの赤色灯は同じ周期で緩やかに明滅させる。暗い間も位置が分かる程度に残す。
+                    if (input.glow.z == 3)
+                        output.strength *= lerp(.12, 1, smoothstep(-.3, .65, sin(_Time.y * 3.6)));
                     float3 eye = GetWorldSpaceNormalizeViewDir(center);
                     if (car)
                         output.strength *= smoothstep(0, .62, dot(TransformObjectToWorldDir(float3(0,0,1)), eye));
@@ -81,7 +84,7 @@ Shader "Custom/RoadLights"
                 float distanceToEye;
                 if (input.glow.z > 0)
                 {
-                    bool car = input.glow.z > 1.5;
+                    bool car = abs(input.glow.z - 2) < .5;
                     float2 p = input.glow.xy;
                     float halo = exp2(-6.5 * dot(p,p)) * saturate(1 - dot(p,p));
                     p.y *= car ? 1.8 : 1.25;
@@ -102,12 +105,14 @@ Shader "Custom/RoadLights"
                     float3 normal = cross(ddx(surface), ddy(surface));
                     float upward = abs(normal.y) * rsqrt(max(1e-16, dot(normal,normal)));
                     // 投影の縁を動かさず、車道側や投光器の正面へ明るさの中心を寄せる。
-                    local.xz -= _Aim * (1 - local.xz * local.xz);
+                    // 仮囲いに背を向ける工事灯は、灯具の真下から現場の内側へだけ光を広げる。
+                    float forward = lerp(1, smoothstep(-.025, .24, local.z), _Aim.z);
+                    local.xz -= _Aim.xy * (1 - local.xz * local.xz);
                     // ガウス分布の裾が十分に暗くなってから投影の端で滑らかに消し、上空から輪郭が見えないようにする。
                     float r2 = dot(local.xz, local.xz);
                     float falloff = exp2(-5.0 * r2) * (1 - smoothstep(.5, 1, r2));
                     falloff *= (1 - smoothstep(.095, .30, abs(local.y))) * smoothstep(.55,.9,upward);
-                    color = _Pool * falloff;
+                    color = _Pool * (falloff * forward);
                     distanceToEye = -TransformWorldToView(surface).z;
                 }
                 half fog = ComputeFogFactorZ0ToFar(max(0, distanceToEye - _ProjectionParams.y));

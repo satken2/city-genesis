@@ -872,6 +872,20 @@ public sealed class WeatherQaHost : MonoBehaviour
             Destroy(field);
             Destroy(mesh);
         }
+        using (var work = (IDisposable)Lamp("WorkLight"))
+        using (var crane = (IDisposable)Lamp("Crane"))
+        {
+            var beacons = new List<Matrix4x4> { Matrix4x4.Translate(new Vector3(2, 3, 0)) };
+            lamps[0] = Matrix4x4.TRS(new Vector3(-2, 0, -1), Quaternion.Euler(0, 180, 0), new Vector3(8, 3.6f, 12));
+            draw.Invoke(work, new object[] {camera, lamps});
+            draw.Invoke(crane, new object[] {camera, beacons});
+            yield return null;
+            Color white = Peak(new Vector3(-2, 3.6f, -1));
+            Color red = Peak(new Vector3(2, 3, 0));
+            Check(white.r > .65f && white.g > .65f && white.b > .65f, "white work light");
+            Check(Brightness(road) > unlit + .08f, "floodlight reaches the work area");
+            Check(red.r > red.g + .18f && red.r > red.b + .18f, "red crane beacon");
+        }
         ((IDisposable)headlights).Dispose();
         ((IDisposable)batch).Dispose();
         Destroy(sample);

@@ -71,7 +71,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         bool far = drawLod == DrawLod.Far || drawLod == DrawLod.Hidden;
         if (far && !AssemblesAtFar(buildingData))
         {
-            return BuildingColorSlots.Paint(EnsureMaterials(GenerateFarBuilding(buildingData)), buildingData);
+            return BuildingColorSlots.Paint(EnsureMaterials(GenerateFarBuilding(buildingData, separateExterior)), buildingData);
         }
 
         DrawLod previous = BuildingMeshUtils.CurrentDrawLod;
@@ -118,12 +118,12 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
     /// 建設中は敷地の土と工事の進捗に応じた遠景を描く。解体中は1階分の箱で表す。
     /// Collapsed buildings draw one rubble plate over the area the debris covers, which spreads past the footprint a box would trace.
     /// </summary>
-    public static BuildingMeshResult GenerateFarBuilding(BuildingSummary buildingData)
+    public static BuildingMeshResult GenerateFarBuilding(BuildingSummary buildingData, bool separateExterior = false)
     {
         using var scope = farMarker.Auto();
         int status = buildingData.status;
         if (status == Constants.STATUS_COLLAPSED) return CollapsedBuildingMeshBuilder.GenerateFar(buildingData);
-        if (status == Constants.STATUS_CONSTRUCTING) return constructingGenerator.GenerateFar(buildingData);
+        if (status == Constants.STATUS_CONSTRUCTING) return constructingGenerator.GenerateFar(buildingData, separateExterior);
         if (status != Constants.STATUS_DEMOLISHING)
         {
             BuildingMeshResult far = FarBuildingMeshBuilder.Generate(buildingData);
