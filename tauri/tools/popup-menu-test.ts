@@ -76,5 +76,11 @@ assert.equal(selected.at(-1), "blizzard");
 await menu.close();
 assert.equal(closed[0], payload!.id);
 
+const anonymous = await Menu.new({ items: request.items.map(({ text, checked }, index) => ({ text, checked, action: () => selected.push(`idx:${index}`) })) });
+await anonymous.popup(new LogicalPosition(12, 60));
+choose!(payload!.items[1].id);
+assert.equal(selected.at(-1), "idx:1");
+await anonymous.close();
+
 await browser.happyDOM.close();
 console.log("PASS popup menus: all weather choices, iframe boundary, keyboard, automatic mode, cancellation and cleanup");

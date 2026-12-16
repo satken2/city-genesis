@@ -324,13 +324,14 @@ public sealed class WeatherController : MonoBehaviour
         bool changed = false;
         for (int i = 0; i < next.Count; i++) changed |= next[i] != weights[i];
         weights = next;
+        bool published = false;
         if (first && !Clock.IsPresenting)
         {
             // Session start is hidden behind loading, so reselect weather for that city's climate/season and begin in the morning.
-            if (!Locked) { cloudSeed = NewSeed(); StartWeather(WeatherChain.Sample(random, weights)); }
+            if (!Locked) { cloudSeed = NewSeed(); StartWeather(WeatherChain.Sample(random, weights)); published = true; }
             Clock.StartMorning();
         }
-        if (changed) PublishWeather();
+        if (changed && !published) PublishWeather();
     }
 
     private void SetClock(float cycleSeconds, bool stopped, bool holdNoon)

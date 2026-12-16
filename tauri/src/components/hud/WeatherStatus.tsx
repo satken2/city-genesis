@@ -29,12 +29,12 @@ export function WeatherStatus({ weather, failed, onSelect }: {
     let disposed = false;
     let created: Menu | undefined;
     // Open choices outside the WebView. The browser version uses the same API replacement to display outside the iframe.
+    // Omit fixed item IDs: Tauri keys JS action channels by item ID and removes them on drop, so reusing IDs lets a closing menu erase the rebuilt menu's handlers.
     void Menu.new({
       items: [
         { id: "auto", text: t("weather.automatic", { weather: label }) },
         ...weather.presets.map(({ id }) => ({ id, text: name(id) })),
       ].map(({ id, text }) => ({
-        id: `weather:${id}`,
         text,
         checked: id === (weather.locked ? weather.id : "auto"),
         action: () => { void onSelect(id === "auto" ? null : id); },
