@@ -73,6 +73,8 @@
     "repairDescription": "Opravy začnou, jakmile životnost klesne pod tuto hodnotu.",
     "repairThresholdBuilding": "Práh oprav veřejných budov",
     "repairThresholdPath": "Práh oprav silnic",
+    "obstructionLightHeight": "Minimální výška pro letecká překážková světla",
+    "obstructionLightDescription": "Na střechách vícepodlažních budov, které dosahují alespoň této výšky, v noci blikají červená světla. Nastavení nemá vliv na ekonomiku.",
     "unsavedChanges": "Máte neuložené změny",
     "immigrationEnabled": "Povolit přistěhovalectví",
     "autoApprovalTitle": "Automatické schvalování",

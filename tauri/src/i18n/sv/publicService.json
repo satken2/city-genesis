@@ -73,6 +73,8 @@
     "repairDescription": "Reparationsarbeten påbörjas när hållbarheten sjunker under detta värde.",
     "repairThresholdBuilding": "Gräns för offentliga byggnader",
     "repairThresholdPath": "Gräns för vägar",
+    "obstructionLightHeight": "Lägsta höjd för flyghinderljus",
+    "obstructionLightDescription": "På natten blinkar röda ljus på taken till flervåningshus som är minst så här höga. Inställningen påverkar inte ekonomin.",
     "unsavedChanges": "Det finns osparade ändringar",
     "immigrationEnabled": "Tillåt invandring",
     "autoApprovalTitle": "Automatiskt godkännande",

@@ -20,6 +20,9 @@ public static class CityInfoStore
     public static int TrafficHand { get; private set; } = Constants.TRAFFIC_HAND_LEFT;
     public static int? CityAgentId { get; private set; }
     public static int SimulationDays { get; private set; }
+    public static int ObstructionLightHeight { get; private set; } = DefaultLightHeight;
+    private const int DefaultLightHeight = 60;
+    private static int generation;
 
     /// <summary>
     /// Number of the city's current epoch. Visual effects that are drawn once per epoch use it as the lottery key.
@@ -30,6 +33,8 @@ public static class CityInfoStore
     /// <summary>Fetch the opened city's settings from /city/.</summary>
     public static IEnumerator Load()
     {
+        int request = ++generation;
+        ObstructionLightHeight = DefaultLightHeight;
         TrafficHand = Constants.TRAFFIC_HAND_LEFT;
         CityAgentId = null;
         SimulationDays = 0;
@@ -37,29 +42,47 @@ public static class CityInfoStore
         yield return ApiClient.Get<CityEnvelope>("/city/",
             env =>
             {
-                if (env?.city == null) return;
+                if (request != generation || env?.city == null) return;
                 TrafficHand = env.city.traffic_hand;
                 CityAgentId = env.city.city_agent_id;
+                ObstructionLightHeight = env.city.obstruction_light_height;
                 SimulationDays = env.city.simulation_days;
                 Epoch = env.city.epoch ?? 0;
             },
             err => Debug.LogWarning($"CityInfoStore: 都市情報の取得に失敗: {err}"));
     }
 
-    /// <summary>初回実行前に日数を変更できるため、獲得実績の換算に使う日数もエポックと一緒に更新する。</summary>
-    public static IEnumerator RefreshEpoch()
+    // 都市の同期と設定の保存が重なっても、先に送った要求で新しい値を上書きしない。
+    public static IEnumerator Refresh()
     {
+        int request = ++generation;
         yield return ApiClient.Get<CityEnvelope>("/city/", env =>
         {
-            if (env?.city?.epoch == null) return;
-            Epoch = env.city.epoch.Value;
+            if (request != generation || env?.city == null) return;
+            Epoch = env.city.epoch ?? 0;
             SimulationDays = env.city.simulation_days;
-        }, _ => { });
+            SetObstructionLightHeight(env.city.obstruction_light_height);
+        }, err => Debug.LogWarning($"CityInfoStore: 都市情報の更新に失敗: {err}"));
+    }
+
+    private static void SetObstructionLightHeight(int height)
+    {
+        int previous = ObstructionLightHeight;
+        if (height == previous) return;
+        ObstructionLightHeight = height;
+        BuildingManager.Instance?.RefreshRooftopLights(previous);
     }
 
     // GET /api/v1/city response (required fields only).
     [Serializable]
     private class CityEnvelope { public CityInfo city; }
     [Serializable]
-    private class CityInfo { public int traffic_hand; public int? city_agent_id; public int? epoch; public int simulation_days; }
+    private class CityInfo
+    {
+        public int traffic_hand;
+        public int? city_agent_id;
+        public int? epoch;
+        public int simulation_days;
+        public int obstruction_light_height = DefaultLightHeight;
+    }
 }

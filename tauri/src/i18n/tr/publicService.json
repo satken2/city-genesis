@@ -73,6 +73,8 @@
     "repairDescription": "Dayanıklılık bu değerin altına düştüğünde onarım çalışmaları başlar.",
     "repairThresholdBuilding": "Kamu binaları onarım eşiği",
     "repairThresholdPath": "Yollar onarım eşiği",
+    "obstructionLightHeight": "Uçak ikaz lambaları için asgari yükseklik",
+    "obstructionLightDescription": "Bu yüksekliğe ulaşan veya bu yüksekliği aşan çok katlı binaların çatılarında geceleri kırmızı ışıklar yanıp söner. Bu ayar ekonomiyi etkilemez.",
     "unsavedChanges": "Kaydedilmemiş değişiklikler var",
     "immigrationEnabled": "Göçmen kabulüne izin ver",
     "autoApprovalTitle": "Otomatik onay",

@@ -18,6 +18,8 @@ Copy-Item "$unityRoot/Assets/Scripts/Utils/PauseableParticles.cs" "$qaRoot/Asset
 Copy-Item "$unityRoot/Assets/Scripts/Utils/PolylineUtils.cs" "$qaRoot/Assets/Runtime" -Force
 Copy-Item "$unityRoot/Assets/Resources/Weather/*.shader" "$qaRoot/Assets/Resources/Weather" -Force
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Resources/Shaders" -Force | Out-Null
+New-Item -ItemType Directory -Path "$qaRoot/Assets/Resources/Textures" -Force | Out-Null
+Copy-Item "$unityRoot/Assets/Resources/Textures/path-dirt-detail.png*" "$qaRoot/Assets/Resources/Textures" -Force
 Copy-Item "$unityRoot/Assets/Resources/Shaders/RoadLights.shader" "$qaRoot/Assets/Resources/Shaders" -Force
 Copy-Item "$unityRoot/Assets/Resources/Shaders/PathTriplanarLit.shader" "$qaRoot/Assets/Resources/Shaders" -Force
 Copy-Item "$unityRoot/Assets/Resources/Shaders/DepthOffsetLit.shader" "$qaRoot/Assets/Resources" -Force

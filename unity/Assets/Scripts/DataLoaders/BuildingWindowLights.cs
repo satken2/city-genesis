@@ -86,6 +86,12 @@ internal static class BuildingWindowLights
         _ => 4,
     };
 
+    // 屋上設備は設置基準の高さに含めない。風車や観覧車などの単層の設備も対象外。
+    internal static float? BeaconRoofHeight(BuildingSummary building) =>
+        building.status == Constants.STATUS_ACTIVE && building.floors is > 1
+            ? building.floors.Value * BuildingMeshUtils.GetFloorHeight(building)
+            : null;
+
     public static void Prepare(BuildingMeshResult result, BuildingSummary building, bool far)
     {
         Mesh mesh = result?.Mesh;
@@ -98,11 +104,16 @@ internal static class BuildingWindowLights
         bool stadium = building.variant == Stadium;
         bool parkGround = far && building.variant == SportsPark;
         bool hasWindows = glass || (far && pattern != 4);
-        if (!hasWindows && !stadium && !parkGround) return;
-
-        int slot = Slot(building.agent_id, building);
-        float floorHeight = BuildingMeshUtils.GetFloorHeight(building);
+        bool surfaceLights = hasWindows || stadium || parkGround;
+        float? roofHeight = BeaconRoofHeight(building);
+        bool beacons = roofHeight >= CityInfoStore.ObstructionLightHeight;
+        if (!surfaceLights && !beacons) return;
         mesh.GetVertices(vertices);
+        if (beacons) AddRooftopBeacons(result, building, roofHeight.Value);
+        if (!surfaceLights) return;
+
+        float floorHeight = BuildingMeshUtils.GetFloorHeight(building);
+        int slot = Slot(building.agent_id, building);
         windows.Clear();
         for (int i = 0; i < vertices.Count; i++) windows.Add(default);
         for (int sub = 0; sub < mesh.subMeshCount; sub++)
@@ -119,6 +130,50 @@ internal static class BuildingWindowLights
                 SetFace(vertices, windows, indices[i], indices[i+1], indices[i+2], slot, pattern, floorHeight, !glass);
         }
         mesh.SetUVs(4, windows);
+    }
+
+    // 実際に組み上がった屋上を四方の斜めから見て最も外側の頂点を選ぶ。
+    // 屋上設備で高さが増しても、凹形の建物や上層の後退部分でも、灯りを空中に置かない。
+    private static void AddRooftopBeacons(BuildingMeshResult result, BuildingSummary building, float roofHeight)
+    {
+        var outline = building.polygonArray;
+        Vector2 axis = Vector2.right;
+        if (outline is { Length: >= 2 })
+        {
+            var edge = new Vector2(outline[1][0] - outline[0][0], outline[1][1] - outline[0][1]);
+            if (edge.sqrMagnitude > .01f) axis = edge.normalized;
+        }
+        Vector2 side = new(-axis.y, axis.x);
+        System.Span<Vector3> corners = stackalloc Vector3[4];
+        System.Span<float> scores = stackalloc float[4];
+        scores.Fill(float.NegativeInfinity);
+        foreach (var p in vertices)
+        {
+            if (p.y < roofHeight - .05f) continue;
+            var point = new Vector2(p.x, p.z);
+            float u = Vector2.Dot(point, axis), v = Vector2.Dot(point, side);
+            for (int i = 0; i < 4; i++)
+            {
+                float score = ((i & 1) == 0 ? u : -u) + ((i & 2) == 0 ? v : -v);
+                if (score < scores[i] || (score == scores[i] && p.y <= corners[i].y)) continue;
+                scores[i] = score;
+                corners[i] = p;
+            }
+        }
+        for (int i = 0; i < 4; i++)
+        {
+            if (float.IsNegativeInfinity(scores[i])) continue;
+            bool close = false;
+            for (int j = 0; j < i; j++)
+                if ((corners[i] - corners[j]).sqrMagnitude < 16f) close = true;
+            if (close) continue;
+            result.Scatter ??= new();
+            result.Scatter.Add(new InstancedPartRenderer.Instance
+            {
+                lamp = RoadLightBatch.Kind.Rooftop,
+                local = Matrix4x4.Translate(corners[i] + Vector3.up * .2f),
+            });
+        }
     }
 
     // 面照明は UV4.z の負の値で強さを、w で通電状態の参照先を持つ。芝や白線の材質は共有できる。

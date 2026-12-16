@@ -73,6 +73,8 @@
     "repairDescription": "Công tác sửa chữa bắt đầu khi độ bền giảm xuống dưới giá trị này.",
     "repairThresholdBuilding": "Ngưỡng sửa chữa tòa nhà công cộng",
     "repairThresholdPath": "Ngưỡng sửa chữa đường",
+    "obstructionLightHeight": "Chiều cao tối thiểu để lắp đèn báo không",
+    "obstructionLightDescription": "Ban đêm, đèn đỏ nhấp nháy trên mái các tòa nhà nhiều tầng có chiều cao từ mức này trở lên. Cài đặt này không ảnh hưởng đến kinh tế.",
     "unsavedChanges": "Có thay đổi chưa lưu",
     "immigrationEnabled": "Cho phép tiếp nhận người nhập cư",
     "autoApprovalTitle": "Tự động phê duyệt",

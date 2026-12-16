@@ -73,6 +73,8 @@
     "repairDescription": "A javítás megkezdődik, amint a tartósság ez az érték alá csökken.",
     "repairThresholdBuilding": "Középületek felújítási küszöbe",
     "repairThresholdPath": "Utak felújítási küszöbe",
+    "obstructionLightHeight": "A légiközlekedési akadályfények alsó magassághatára",
+    "obstructionLightDescription": "Éjszaka piros fények villognak az ennél nem alacsonyabb, többszintes épületek tetején. A beállítás nem befolyásolja a gazdaságot.",
     "unsavedChanges": "Nem mentett változtatások vannak",
     "immigrationEnabled": "Bevándorlás engedélyezése",
     "autoApprovalTitle": "Automatikus jóváhagyás",

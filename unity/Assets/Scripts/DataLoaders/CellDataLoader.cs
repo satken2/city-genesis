@@ -563,7 +563,7 @@ public class CellDataLoader : MonoBehaviour
             RopewayNetworkStore.Instance?.RequestRefresh();
             TransitDataStore.Instance?.Refresh();
             StartCoroutine(CityInsignia.Refresh());
-            StartCoroutine(CityInfoStore.RefreshEpoch());
+            StartCoroutine(CityInfoStore.Refresh());
             AlertManager.Instance?.Refresh();
             CameraCellChecker.Instance?.ResetViewState();
             return;
@@ -613,7 +613,7 @@ public class CellDataLoader : MonoBehaviour
         RopewayNetworkStore.Instance?.RequestRefresh();
         TransitDataStore.Instance?.Refresh();
         StartCoroutine(CityInsignia.Refresh());
-        StartCoroutine(CityInfoStore.RefreshEpoch());
+        StartCoroutine(CityInfoStore.Refresh());
         BuildingAnimation.RefreshAll();
         InstancedPartMember.RefreshRates();
         if (currentCenterCell.x != int.MinValue && currentCenterCell.y != int.MinValue)

@@ -7,13 +7,13 @@
 
 /**
  * Fields used by the regulations window from GET /api/v1/city.
- * Only speed limits and repair thresholds are needed.
  */
 export type CityData = {
   city: {
     max_speed: Record<string, number>;
     repair_threshold?: number;
     repair_threshold_path?: number;
+    obstruction_light_height: number;
   };
 };
 

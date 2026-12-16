@@ -73,6 +73,8 @@
     "repairDescription": "Les réparations commencent lorsque la durabilité passe sous cette valeur.",
     "repairThresholdBuilding": "Seuil des bâtiments publics",
     "repairThresholdPath": "Seuil des routes",
+    "obstructionLightHeight": "Hauteur minimale du balisage aérien",
+    "obstructionLightDescription": "La nuit, des feux rouges clignotent sur le toit des bâtiments à plusieurs niveaux qui atteignent ou dépassent cette hauteur. Ce réglage n’affecte pas l’économie.",
     "unsavedChanges": "Des modifications ne sont pas enregistrées",
     "immigrationEnabled": "Autoriser l’immigration",
     "autoApprovalTitle": "Approbation automatique",

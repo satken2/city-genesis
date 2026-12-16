@@ -40,7 +40,7 @@ export function RegulationNumberRow({
 }: {
   label: string;
   unit: string;
-  value: number;
+  value: number | "";
   modified: boolean;
   min?: number;
   max?: number;
@@ -60,6 +60,7 @@ export function RegulationNumberRow({
       <div className="regulation-building-row__input-group">
         <input
           type="number"
+          aria-label={label}
           min={min}
           max={max}
           step={step}

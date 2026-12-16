@@ -73,6 +73,8 @@
     "repairDescription": "Le riparazioni iniziano quando la durabilità scende sotto questo valore.",
     "repairThresholdBuilding": "Soglia di riparazione edifici pubblici",
     "repairThresholdPath": "Soglia di riparazione strade",
+    "obstructionLightHeight": "Altezza minima per le luci di segnalazione aerea",
+    "obstructionLightDescription": "Di notte, sui tetti degli edifici a più piani che raggiungono o superano questa altezza lampeggiano luci rosse. L’impostazione non influisce sull’economia.",
     "unsavedChanges": "Ci sono modifiche non salvate",
     "immigrationEnabled": "Consenti l'immigrazione",
     "autoApprovalTitle": "Approvazione automatica",

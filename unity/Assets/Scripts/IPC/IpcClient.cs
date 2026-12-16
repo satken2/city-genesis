@@ -804,6 +804,10 @@ public class IpcClient : MonoBehaviour
                     }
                     break;
 
+                case "world:refresh_city_settings":
+                    StartCoroutine(CityInfoStore.Refresh());
+                    break;
+
                 case "world:refresh_roads":
                     Debug.Log("IpcClient: world:refresh_roads");
                     OnWorldRefreshRoads?.Invoke();

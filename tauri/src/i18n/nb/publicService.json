@@ -73,6 +73,8 @@
     "repairDescription": "Reparasjonsarbeid starter når holdbarheten faller under denne verdien.",
     "repairThresholdBuilding": "Terskel for offentlige bygninger",
     "repairThresholdPath": "Terskel for veier",
+    "obstructionLightHeight": "Minstehøyde for flyvarsellys",
+    "obstructionLightDescription": "Om natten blinker røde lys på taket av bygninger med flere etasjer som er minst så høye. Innstillingen påvirker ikke økonomien.",
     "unsavedChanges": "Du har ulagrede endringer",
     "immigrationEnabled": "Tillat innflytting",
     "autoApprovalTitle": "Automatisk godkjenning",

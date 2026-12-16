@@ -73,6 +73,8 @@
     "repairDescription": "Repairs begin when durability falls below this value.",
     "repairThresholdBuilding": "Public Building Threshold",
     "repairThresholdPath": "Road Threshold",
+    "obstructionLightHeight": "Minimum height for aircraft warning lights",
+    "obstructionLightDescription": "At night, red lights flash on the roofs of multistorey buildings at or above this height. This setting does not affect the economy.",
     "unsavedChanges": "You have unsaved changes",
     "immigrationEnabled": "Allow immigration",
     "autoApprovalTitle": "Auto-Approval",

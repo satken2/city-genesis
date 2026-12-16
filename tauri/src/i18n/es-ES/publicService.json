@@ -73,6 +73,8 @@
     "repairDescription": "Las reparaciones comienzan cuando la durabilidad cae por debajo de este valor.",
     "repairThresholdBuilding": "Umbral de edificios públicos",
     "repairThresholdPath": "Umbral de vías",
+    "obstructionLightHeight": "Altura mínima para luces de obstáculo aéreo",
+    "obstructionLightDescription": "Por la noche, parpadean luces rojas en las azoteas de edificios de varias plantas que alcanzan o superan esta altura. Este ajuste no afecta a la economía.",
     "unsavedChanges": "Hay cambios sin guardar",
     "immigrationEnabled": "Permitir inmigración",
     "autoApprovalTitle": "Aprobación automática",

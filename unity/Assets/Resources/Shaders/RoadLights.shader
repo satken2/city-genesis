@@ -1,5 +1,9 @@
 Shader "Custom/RoadLights"
 {
+    Properties
+    {
+        [NoScaleOffset] _DirtDetailMap("Dirt Detail (RG Slopes, B Tone)", 2D) = "gray" {}
+    }
     SubShader
     {
         Tags { "RenderPipeline"="UniversalPipeline" "Queue"="Transparent-20" "RenderType"="Transparent" }
@@ -18,6 +22,8 @@ Shader "Custom/RoadLights"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
 
+            TEXTURE2D(_DirtDetailMap);
+            SAMPLER(sampler_DirtDetailMap);
             float _NightLightLevel;
             float4 _Glow;
             float3 _Pool;
@@ -51,7 +57,7 @@ Shader "Custom/RoadLights"
                 {
                     // 光点の芯は遠くでも画素の間に消えないようにする。前照灯は後方から見せない。
                     bool car = input.glow.z == 2;
-                    // クレーンの赤色灯は同じ周期で緩やかに明滅させる。暗い間も位置が分かる程度に残す。
+                    // クレーンと屋上の赤色灯は同じ周期で緩やかに明滅させる。暗い間も位置が分かる程度に残す。
                     if (input.glow.z == 3)
                         output.strength *= lerp(.12, 1, smoothstep(-.3, .65, sin(_Time.y * 3.6)));
                     float3 eye = GetWorldSpaceNormalizeViewDir(center);
@@ -76,6 +82,30 @@ Shader "Custom/RoadLights"
                 return output;
             }
 
+            float3 SurfaceAt(float2 uv)
+            {
+                float depth = SampleSceneDepth(uv);
+                #if !UNITY_REVERSED_Z
+                    depth = lerp(UNITY_NEAR_CLIP_VALUE, 1, depth);
+                #endif
+                return ComputeWorldSpacePosition(uv, depth, UNITY_MATRIX_I_VP);
+            }
+
+            // 重機や仮囲いの輪郭で別の面まで差分を取ると、隣の地面まで壁扱いになる。
+            // 両隣のうち中央の画素と空間的に近い側を使い、土の模様の縮小率も同じ面で求める。
+            float3 SurfaceStep(float2 uv, float2 offset, float3 surface)
+            {
+                float3 a = surface - SurfaceAt(uv - offset);
+                float3 b = SurfaceAt(uv + offset) - surface;
+                return dot(a,a) < dot(b,b) ? a : b;
+            }
+
+            float3 SurfaceNormal(float3 dx, float3 dy)
+            {
+                float3 n = cross(dx, dy);
+                return n * ((n.y < 0 ? -1 : 1) * rsqrt(max(1e-16, dot(n,n))));
+            }
+
             half4 Frag(Varyings input) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(input);
@@ -95,15 +125,10 @@ Shader "Custom/RoadLights"
                 else
                 {
                     float2 uv = input.position.xy / _ScaledScreenParams.xy;
-                    float depth = SampleSceneDepth(uv);
-                    #if !UNITY_REVERSED_Z
-                        depth = lerp(UNITY_NEAR_CLIP_VALUE, 1, depth);
-                    #endif
-                    float3 surface = ComputeWorldSpacePosition(uv, depth, UNITY_MATRIX_I_VP);
+                    float3 surface = SurfaceAt(uv);
                     float3 local = TransformWorldToObject(surface);
-                    // 法線と高さで壁・屋根・別の高さを通る道路を除き、歩道の段差と道路の傾きには追従する。
-                    float3 normal = cross(ddx(surface), ddy(surface));
-                    float upward = abs(normal.y) * rsqrt(max(1e-16, dot(normal,normal)));
+                    float3 dx = ddx(surface), dy = ddy(surface);
+                    float3 normal = SurfaceNormal(dx, dy);
                     // 投影の縁を動かさず、車道側や投光器の正面へ明るさの中心を寄せる。
                     // 仮囲いに背を向ける工事灯は、灯具の真下から現場の内側へだけ光を広げる。
                     float forward = lerp(1, smoothstep(-.025, .24, local.z), _Aim.z);
@@ -111,8 +136,30 @@ Shader "Custom/RoadLights"
                     // ガウス分布の裾が十分に暗くなってから投影の端で滑らかに消し、上空から輪郭が見えないようにする。
                     float r2 = dot(local.xz, local.xz);
                     float falloff = exp2(-5.0 * r2) * (1 - smoothstep(.5, 1, r2));
-                    falloff *= (1 - smoothstep(.095, .30, abs(local.y))) * smoothstep(.55,.9,upward);
-                    color = _Pool * (falloff * forward);
+                    falloff *= (1 - smoothstep(.095, .30, abs(local.y))) * forward;
+                    UNITY_BRANCH
+                    if (_Aim.z > .5 && falloff > 0)
+                    {
+                        // 工事灯の範囲内でも、普通の地面には周囲の深度を追加で読まない。
+                        UNITY_BRANCH
+                        if (normal.y < .9)
+                        {
+                            float2 pixel = rcp(_ScaledScreenParams.xy);
+                            dx = SurfaceStep(uv, float2(pixel.x, 0), surface);
+                            dy = SurfaceStep(uv, float2(0, pixel.y), surface);
+                            normal = SurfaceNormal(dx, dy);
+                        }
+                        // 2m 周期の傾きに灯具からの光を当てる。遠景ではミップで小石を平均化する。
+                        float3 dirt = SAMPLE_TEXTURE2D_GRAD(_DirtDetailMap, sampler_DirtDetailMap,
+                            surface.xz * .5, dx.xz * .5, dy.xz * .5).rgb;
+                        float3 toLamp = normalize(TransformObjectToWorld(float3(0,1,0)) - surface);
+                        float3 slope = float3(dirt.r * 2 - 1, 0, dirt.g * 2 - 1);
+                        float3 soil = normalize(normal + slope - normal * dot(normal, slope));
+                        float diffuse = saturate(dot(soil, toLamp));
+                        falloff *= (.35 + 1.18 * diffuse) * (1 + (dirt.b - .5) * 1.25);
+                    }
+                    // 壁・屋根・別の高さを通る道路を除き、歩道の段差と道路の傾きには追従する。
+                    color = _Pool * (falloff * smoothstep(.55, .9, normal.y));
                     distanceToEye = -TransformWorldToView(surface).z;
                 }
                 half fog = ComputeFogFactorZ0ToFar(max(0, distanceToEye - _ProjectionParams.y));

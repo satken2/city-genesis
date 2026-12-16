@@ -73,6 +73,8 @@
     "repairDescription": "Kerja pembaikan bermula apabila ketahanan jatuh di bawah nilai ini.",
     "repairThresholdBuilding": "Ambang pembaikan bangunan awam",
     "repairThresholdPath": "Ambang pembaikan jalan",
+    "obstructionLightHeight": "Ketinggian minimum lampu amaran pesawat",
+    "obstructionLightDescription": "Pada waktu malam, lampu merah berkelip di atas bumbung bangunan bertingkat yang mencapai atau melebihi ketinggian ini. Tetapan ini tidak menjejaskan ekonomi.",
     "unsavedChanges": "Ada perubahan yang belum disimpan",
     "immigrationEnabled": "Benarkan kemasukan imigran",
     "autoApprovalTitle": "Kelulusan automatik",

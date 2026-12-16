@@ -73,6 +73,8 @@
     "repairDescription": "Os reparos começam quando a durabilidade cai abaixo deste valor.",
     "repairThresholdBuilding": "Limite de reparo: edifícios públicos",
     "repairThresholdPath": "Limite de reparo: vias",
+    "obstructionLightHeight": "Altura mínima para luzes de sinalização aérea",
+    "obstructionLightDescription": "À noite, luzes vermelhas piscam no topo dos prédios de vários andares que atingem ou ultrapassam essa altura. Essa configuração não afeta a economia.",
     "unsavedChanges": "Há alterações não salvas",
     "immigrationEnabled": "Permitir imigração",
     "autoApprovalTitle": "Aprovação automática",

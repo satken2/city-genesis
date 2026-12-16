@@ -73,6 +73,8 @@
     "repairDescription": "耐久度がこの値を下回ると補修工事を開始します。",
     "repairThresholdBuilding": "公共建物 補修閾値",
     "repairThresholdPath": "道路 補修閾値",
+    "obstructionLightHeight": "航空障害灯の設置高さ",
+    "obstructionLightDescription": "2階建て以上の建物が指定の高さに達すると、夜間に屋上の赤い灯りが点滅します。経済シミュレーションには影響しません。",
     "unsavedChanges": "未保存の変更があります",
     "immigrationEnabled": "移民の受け入れを許可",
     "autoApprovalTitle": "自動承認",

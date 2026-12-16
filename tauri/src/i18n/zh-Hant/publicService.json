@@ -73,6 +73,8 @@
     "repairDescription": "耐久度低於該值時開始維修工程。",
     "repairThresholdBuilding": "公共建築維修閾值",
     "repairThresholdPath": "道路維修閾值",
+    "obstructionLightHeight": "航空障礙燈設置高度",
+    "obstructionLightDescription": "夜間，達到或超過此高度的多層建築會在屋頂閃爍紅燈。此設定不影響經濟模擬。",
     "unsavedChanges": "有未儲存的變更",
     "immigrationEnabled": "允許移民遷入",
     "autoApprovalTitle": "自動核准",

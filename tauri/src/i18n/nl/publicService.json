@@ -73,6 +73,8 @@
     "repairDescription": "Herstelwerkzaamheden beginnen zodra de duurzaamheid onder deze waarde zakt.",
     "repairThresholdBuilding": "Herstelgrens openbare gebouwen",
     "repairThresholdPath": "Herstelgrens wegen",
+    "obstructionLightHeight": "Minimumhoogte voor obstakelverlichting",
+    "obstructionLightDescription": "Vanaf deze hoogte knipperen er ’s nachts rode lichten op de daken van gebouwen met meerdere verdiepingen. Deze instelling heeft geen invloed op de economie.",
     "unsavedChanges": "Je hebt niet-opgeslagen wijzigingen",
     "immigrationEnabled": "Immigratie toestaan",
     "autoApprovalTitle": "Automatische goedkeuring",

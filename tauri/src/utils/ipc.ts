@@ -1251,6 +1251,16 @@ export async function sendClearRoadFocus(roadId?: number): Promise<void> {
   });
 }
 
+/** 都市に保存した夜景設定を Unity が /city/ から読み直す。都市全体の再ロードは行わない。 */
+export async function sendRefreshCitySettings(): Promise<void> {
+  await invoke("send_window_action", {
+    windowType: "city_regulation",
+    entity: null,
+    action: "world:refresh_city_settings",
+    params: {},
+  });
+}
+
 /**
  * `world.refresh_roads`
  * Send after road creation/rename/membership changes/deletion to make Unity refetch GET /api/v1/roads/. Rebuild

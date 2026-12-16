@@ -73,6 +73,8 @@
     "repairDescription": "تبدأ أعمال الإصلاح عندما تنخفض المتانة عن هذه القيمة.",
     "repairThresholdBuilding": "حد إصلاح المباني العامة",
     "repairThresholdPath": "حد إصلاح الطرق",
+    "obstructionLightHeight": "الحد الأدنى لارتفاع المبنى لأضواء تحذير الطائرات",
+    "obstructionLightDescription": "تومض أضواء حمراء ليلاً على أسطح المباني متعددة الطوابق التي يبلغ ارتفاعها هذه القيمة أو يتجاوزها. لا يؤثر هذا الإعداد في الاقتصاد.",
     "unsavedChanges": "توجد تغييرات غير محفوظة",
     "immigrationEnabled": "السماح بقبول المهاجرين",
     "autoApprovalTitle": "الموافقة التلقائية",

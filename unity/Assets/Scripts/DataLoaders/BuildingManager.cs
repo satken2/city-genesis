@@ -272,6 +272,20 @@ public class BuildingManager : BaseApiDataManager
 
     private void LateUpdate() => BuildingWindowLights.Upload();
 
+    // 描画用メッシュは生成後に CPU 側の頂点を手放す。設置の有無が変わる棟だけ既存の生成キューに戻し、
+    // 退避中の別 LOD は再利用キーで判別する。入居率・通電状態の更新では作り直さない。
+    internal void RefreshRooftopLights(int previousHeight)
+    {
+        int height = CityInfoStore.ObstructionLightHeight;
+        foreach (var (id, obj) in buildingObjectsCache)
+        {
+            if (obj == null || !buildingDataCache.TryGetValue(id, out var data)) continue;
+            float? roof = BuildingWindowLights.BeaconRoofHeight(data);
+            if ((roof >= previousHeight) == (roof >= height)) continue;
+            QueueDeferredDetail(id, data, IsBuildingInDynamicCell(data), DrawLodInfo.GetDrawLod(obj, DrawLod.Normal));
+        }
+    }
+
     private void OnDestroy()
     {
         BuildingWindowLights.Clear();
@@ -1846,6 +1860,7 @@ public class BuildingManager : BaseApiDataManager
             data.agent_id.ToString(CultureInfo.InvariantCulture), ":", buildingShapeKeys.GetValue(data, createBuildingShapeKey), ":",
             revision.ToString(CultureInfo.InvariantCulture), ":", parcel != null ? GetParcelKeyPart(parcel).token : "-", ":",
             ((int)lod).ToString(CultureInfo.InvariantCulture), ":", surface, ":", reclaimed, ":", yardLead, ":", BuildingMeshBuilder.SiteKey(data, lod),
+            BuildingWindowLights.BeaconRoofHeight(data) >= CityInfoStore.ObstructionLightHeight ? ":beacons" : "",
             lod != DrawLod.Far && !GraphicsConfig.DetailModels ? ":far" : "",
             data.agent_id == interiorBuildingId ? FormattableString.Invariant($":opening:{interiorRight:R}:{interiorOpening:R}:{interiorForward:R}:{interiorBack:R}") : "",
         });

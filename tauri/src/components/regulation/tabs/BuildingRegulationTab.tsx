@@ -2,7 +2,7 @@
  * 建築規制タブ
  *
  * 駐車場の附置義務（都市一律、今後の新築テナント建物に適用）と、
- * 公共建物・道路の補修を開始する耐久度閾値を扱う。
+ * 公共建物・道路の補修を開始する耐久度閾値、夜景の航空障害灯の設置高さを扱う。
  * 割合の値は API では 0〜1 の比率、UI では 0〜100 の百分率で表示・編集する。
  */
 
@@ -34,6 +34,9 @@ export function BuildingRegulationTab({
   cityRepair,
   pendingRepair,
   onRepairChange,
+  lightHeight,
+  lightHeightModified,
+  onLightHeightChange,
 }: {
   /** Saved values retrieved from the API */
   cityRegulations: RegulationsData;
@@ -46,6 +49,9 @@ export function BuildingRegulationTab({
   /** Draft repair thresholds; null for unedited targets. */
   pendingRepair: Record<RepairTarget, number | null>;
   onRepairChange: (target: RepairTarget, value: number) => void;
+  lightHeight: number | "";
+  lightHeightModified: boolean;
+  onLightHeightChange: (height: number | "") => void;
 }) {
   const { t } = useTranslation();
 
@@ -102,6 +108,23 @@ export function BuildingRegulationTab({
               />
             );
           })}
+        </div>
+      </RegulationSection>
+
+      <RegulationSection title={t("weather.nightView")} description={t("regulation.obstructionLightDescription")}>
+        <div className="regulation-building-list">
+          <RegulationNumberRow
+            label={t("regulation.obstructionLightHeight")}
+            unit={t("parcel.unitMeter")}
+            value={lightHeight}
+            modified={lightHeightModified}
+            step={1}
+            onChange={(raw) => {
+              if (raw === "") return onLightHeightChange("");
+              const height = Number(raw);
+              if (Number.isInteger(height) && height >= 0 && height <= 2 ** 31 - 1) onLightHeightChange(height);
+            }}
+          />
         </div>
       </RegulationSection>
     </>

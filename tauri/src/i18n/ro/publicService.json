@@ -73,6 +73,8 @@
     "repairDescription": "Reparațiile încep atunci când durabilitatea scade sub această valoare.",
     "repairThresholdBuilding": "Prag de reparație – clădiri publice",
     "repairThresholdPath": "Prag de reparație – drumuri",
+    "obstructionLightHeight": "Înălțime minimă pentru balizajul aerian",
+    "obstructionLightDescription": "Noaptea, pe acoperișurile clădirilor cu mai multe niveluri care ating sau depășesc această înălțime clipesc lumini roșii. Setarea nu afectează economia.",
     "unsavedChanges": "Ai modificări nesalvate",
     "immigrationEnabled": "Permite imigrația",
     "autoApprovalTitle": "Aprobare automată",

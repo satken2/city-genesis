@@ -698,6 +698,7 @@ public sealed class WeatherQaHost : MonoBehaviour
         ipc.SetNight(true, 4);
         yield return Frames(3);
         yield return CheckRoadLights(camera, runtime);
+        CheckRooftopLights(runtime);
         yield return CheckNightSky(camera, controller);
         Check(!UnityEditor.ShaderUtil.ShaderHasError(Shader.Find("Custom/DepthOffsetLit")), "window shader compilation");
         ipc.SetWeather("heavy_rain");
@@ -768,6 +769,60 @@ public sealed class WeatherQaHost : MonoBehaviour
     }
 
     // 同じ視点で路面と灯具を読み、描画呼び出しだけが成功する退行も検出する。
+    private void CheckRooftopLights(System.Reflection.Assembly runtime)
+    {
+        var recordType = runtime.GetType("GeneratedModels.BuildingSummary");
+        var resultType = runtime.GetType("BuildingMeshResult");
+        var prepare = runtime.GetType("BuildingWindowLights").GetMethod("Prepare");
+        var building = Activator.CreateInstance(recordType);
+        var mesh = new Mesh();
+        // 検証シーンの階高は 4m。幅の広い低層部と中央の高い設備を避け、屋上の輪郭を拾う。
+        IList Lights(int floors, int status, float width)
+        {
+            recordType.GetField("status").SetValue(building, status);
+            recordType.GetField("floors").SetValue(building, floors);
+            float y = floors * 4f;
+            mesh.vertices = new[] {
+                new Vector3(-20, y-4, -20), new Vector3(20, y-4, 20), new Vector3(0, y+10, 0),
+                new Vector3(-width, y, -6), new Vector3(width, y, -6), new Vector3(width, y, 6), new Vector3(-width, y, 6)
+            };
+            mesh.RecalculateBounds();
+            var result = Activator.CreateInstance(resultType, new object[] { mesh, null, null });
+            prepare.Invoke(null, new object[] { result, building, false });
+            return (IList)resultType.GetProperty("Scatter").GetValue(result);
+        }
+        Check((Lights(14, Constants.STATUS_ACTIVE, 8)?.Count ?? 0) == 0, "roof equipment alone does not qualify");
+        Check((Lights(15, Constants.STATUS_CONSTRUCTING, 8)?.Count ?? 0) == 0, "no rooftop lamps during construction");
+        Check(Lights(15, Constants.STATUS_ACTIVE, 1)?.Count == 2, "merge adjacent rooftop lamps");
+        var lamps = Lights(15, Constants.STATUS_ACTIVE, 8);
+        Check(lamps?.Count == 4, "four rooftop lamps at 60 m");
+        foreach (var lamp in lamps)
+        {
+            var local = (Matrix4x4)lamp.GetType().GetField("local").GetValue(lamp);
+            Check(Mathf.Abs(local.m03) == 8 && Mathf.Abs(local.m23) == 6 && local.m13 > 60 && local.m13 < 61,
+                "lamps follow the recessed roof corners");
+            var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            Check((bool)lamp.GetType().GetProperty("NeedsPower", flags).GetValue(lamp), "rooftop lamp requires building power");
+        }
+        var settings = runtime.GetType("CityInfoStore");
+        var setHeight = settings.GetMethod("SetObstructionLightHeight", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+        try
+        {
+            setHeight.Invoke(null, new object[] { 61 });
+            Check((Lights(15, Constants.STATUS_ACTIVE, 8)?.Count ?? 0) == 0, "raising the threshold excludes a 60 m roof");
+            setHeight.Invoke(null, new object[] { 56 });
+            Check(Lights(14, Constants.STATUS_ACTIVE, 8)?.Count == 4, "lowering the threshold includes a 56 m roof");
+            setHeight.Invoke(null, new object[] { 0 });
+            Check((Lights(1, Constants.STATUS_ACTIVE, 8)?.Count ?? 0) == 0, "single-storey equipment remains excluded");
+            Check(Lights(2, Constants.STATUS_ACTIVE, 8)?.Count == 4, "zero allows all multi-storey buildings");
+        }
+        finally
+        {
+            setHeight.Invoke(null, new object[] { 60 });
+            Destroy(mesh);
+        }
+    }
+
     private IEnumerator CheckRoadLights(Camera camera, System.Reflection.Assembly runtime)
     {
         var previous = new Pose(camera.transform.position, camera.transform.rotation);
@@ -883,7 +938,11 @@ public sealed class WeatherQaHost : MonoBehaviour
             Color white = Peak(new Vector3(-2, 3.6f, -1));
             Color red = Peak(new Vector3(2, 3, 0));
             Check(white.r > .65f && white.g > .65f && white.b > .65f, "white work light");
-            Check(Brightness(road) > unlit + .08f, "floodlight reaches the work area");
+            Color dirt = Peak(road);
+            Check(dirt.r > unlit + .08f && dirt.r > dirt.b + .04f, "white work light preserves the soil colour");
+            var material = (Material)work.GetType().GetField("material",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(work);
+            Check(material.GetTexture("_DirtDetailMap") != null, "work light has soil slopes and tone");
             Check(red.r > red.g + .18f && red.r > red.b + .18f, "red crane beacon");
         }
         ((IDisposable)headlights).Dispose();

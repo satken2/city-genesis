@@ -73,6 +73,8 @@
     "repairDescription": "Prace naprawcze rozpoczynają się, gdy trwałość spadnie poniżej tej wartości.",
     "repairThresholdBuilding": "Próg napraw budynków publicznych",
     "repairThresholdPath": "Próg napraw dróg",
+    "obstructionLightHeight": "Minimalna wysokość dla świateł przeszkodowych",
+    "obstructionLightDescription": "Nocą na dachach wielokondygnacyjnych budynków o co najmniej tej wysokości migają czerwone światła. Ustawienie nie wpływa na gospodarkę.",
     "unsavedChanges": "Masz niezapisane zmiany",
     "immigrationEnabled": "Zezwalaj na imigrację",
     "autoApprovalTitle": "Automatyczne zatwierdzanie",

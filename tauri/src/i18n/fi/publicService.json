@@ -73,6 +73,8 @@
     "repairDescription": "Korjaustyöt alkavat, kun kunto laskee tämän arvon alle.",
     "repairThresholdBuilding": "Julkisten rakennusten raja-arvo",
     "repairThresholdPath": "Teiden raja-arvo",
+    "obstructionLightHeight": "Lentoestevalojen vähimmäiskorkeus",
+    "obstructionLightDescription": "Öisin punaiset valot vilkkuvat vähintään näin korkeiden monikerroksisten rakennusten katoilla. Asetus ei vaikuta talouteen.",
     "unsavedChanges": "Tallentamattomia muutoksia",
     "immigrationEnabled": "Salli tulomuutto",
     "autoApprovalTitle": "Automaattinen hyväksyntä",

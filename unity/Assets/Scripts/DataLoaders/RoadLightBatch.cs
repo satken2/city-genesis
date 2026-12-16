@@ -3,12 +3,12 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 /// <summary>
-/// 街灯と投光器は光だまりと光点、スタジアムと車とクレーンは光点だけをまとめて描く。
+/// 街灯と投光器は光だまりと光点、スタジアム・車・クレーン・屋上の赤色灯は光点だけをまとめて描く。
 /// 位置と寸法は配置行列に収め、灯りごとに Light や Renderer を作らない。
 /// </summary>
 internal sealed class RoadLightBatch : System.IDisposable
 {
-    internal enum Kind { None, Street, Park, Floodlight, Stadium, Headlights, WorkLight, Crane }
+    internal enum Kind { None, Street, Park, Floodlight, Stadium, Headlights, WorkLight, Crane, Rooftop }
     private readonly Kind kind;
     private Mesh mesh;
     private Material material;
@@ -22,7 +22,7 @@ internal sealed class RoadLightBatch : System.IDisposable
             Kind.Park => new Vector4(1f, .35f, .065f, 1.45f),
             Kind.Floodlight => new Vector4(.93f, .98f, 1.05f, .94f),
             Kind.WorkLight => new Vector4(1.25f, 1.31f, 1.38f, 1.15f),
-            Kind.Crane => new Vector4(1.65f, .018f, .009f, 1.55f),
+            Kind.Crane or Kind.Rooftop => new Vector4(1.65f, .018f, .009f, 1.55f),
             Kind.Stadium => new Vector4(1.45f, 1.52f, 1.6f, 4.2f),
             Kind.Headlights => new Vector4(.88f, .95f, 1f, .49f),
             _ => new Vector4(1f, .74f, .43f, 1.1f),
@@ -30,10 +30,13 @@ internal sealed class RoadLightBatch : System.IDisposable
         Vector3 pool = kind switch
         {
             Kind.Park => new Vector3(.23f, .095f, .019f),
-            Kind.WorkLight => new Vector3(.32f, .34f, .37f),
+            Kind.WorkLight => new Vector3(.27f, .17f, .105f),
             Kind.Floodlight => new Vector3(.115f, .128f, .145f),
             _ => new Vector3(.135f, .093f, .051f),
         };
+        // 工事灯の光源は白色。地面側には土の反射色を使い、未舗装路と同じ小石の傾きと明暗を読む。
+        if (kind == Kind.WorkLight)
+            target.SetTexture("_DirtDetailMap", Resources.Load<Texture2D>("Textures/path-dirt-detail"));
         target.SetVector("_Glow", glow);
         target.SetVector("_Pool", pool);
         target.SetVector("_Aim", kind == Kind.Street ? new Vector3(-.17f, 0, 0)
@@ -88,7 +91,7 @@ internal sealed class RoadLightBatch : System.IDisposable
             for (int j = 0; j < 4; j++)
             {
                 vertices.Add(center);
-                uv.Add(new Vector3(j < 2 ? -1 : 1, j == 0 || j == 3 ? -1 : 1, kind == Kind.Headlights ? 2 : kind == Kind.Crane ? 3 : 1));
+                uv.Add(new Vector3(j < 2 ? -1 : 1, j == 0 || j == 3 ? -1 : 1, kind == Kind.Headlights ? 2 : kind is Kind.Crane or Kind.Rooftop ? 3 : 1));
             }
             triangles.AddRange(new[] { i, i+1, i+2, i, i+2, i+3 });
         }
@@ -112,7 +115,7 @@ internal sealed class RoadLightBatch : System.IDisposable
             }
             else Glow(Vector3.up);
         }
-        else if (kind is Kind.Stadium or Kind.Crane) Glow(Vector3.zero);
+        else if (kind is Kind.Stadium or Kind.Crane or Kind.Rooftop) Glow(Vector3.zero);
         else
         {
             Glow(Vector3.left);

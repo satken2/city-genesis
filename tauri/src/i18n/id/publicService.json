@@ -73,6 +73,8 @@
     "repairDescription": "Perbaikan dimulai saat daya tahan turun di bawah nilai ini.",
     "repairThresholdBuilding": "Ambang perbaikan bangunan umum",
     "repairThresholdPath": "Ambang perbaikan jalan",
+    "obstructionLightHeight": "Tinggi minimum untuk lampu peringatan pesawat",
+    "obstructionLightDescription": "Pada malam hari, lampu merah berkedip di atap gedung bertingkat yang mencapai atau melebihi tinggi ini. Pengaturan ini tidak memengaruhi perekonomian.",
     "unsavedChanges": "Ada perubahan yang belum disimpan",
     "immigrationEnabled": "Izinkan penerimaan pendatang",
     "autoApprovalTitle": "Persetujuan otomatis",

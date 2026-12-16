@@ -11,7 +11,7 @@ import { describeError } from "../../utils/errors";
  * hidden tabs remain noticeable.
  *
  * Two save destinations:
- * - PATCH /api/v1/city: speed limits (max_speed) and repair thresholds (repair_threshold*).
+ * - PATCH /api/v1/city: speed limits (max_speed), repair thresholds (repair_threshold*), and rooftop beacon height.
  * - PATCH /api/v1/city/regulations: working hours, building regulations, immigration regulations, social
  *   security policies, and auto-approval settings.
  */
@@ -19,6 +19,7 @@ import { describeError } from "../../utils/errors";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { buildApiUrl, fetchApi } from "../../utils/api";
+import { sendRefreshCitySettings } from "../../utils/ipc";
 import { playSound } from "../../utils/playSound";
 import tabSound from "../../assets/sounds/object-5.opus";
 import { useMasterData } from "../../contexts/MasterDataContext";
@@ -90,6 +91,10 @@ export function CityRegulationWindow({
     path: null,
   });
 
+  const [cityLightHeight, setCityLightHeight] = useState(0);
+  const [lightHeight, setLightHeight] = useState<number | "">(0);
+  const lightHeightModified = lightHeight !== cityLightHeight;
+
   /** Saved and draft building regulations (drafts use API units; absent keys use saved values). */
   const [cityRegulations, setCityRegulations] = useState<RegulationsData | null>(null);
   const [pendingRegulations, setPendingRegulations] = useState<Partial<RegulationsData>>({});
@@ -156,6 +161,8 @@ export function CityRegulationWindow({
         }
         setCityMaxSpeed(maxSpeed);
         setPendingSpeeds(maxSpeed);
+        setCityLightHeight(cityRes.city.obstruction_light_height);
+        setLightHeight(cityRes.city.obstruction_light_height);
 
         // Convert repair thresholds from API ratios (0–1) to UI percentages (0–100).
         setCityRepair((prev) => ({
@@ -346,7 +353,7 @@ export function CityRegulationWindow({
     return {
       labor: workHours || welfare,
       traffic: speed,
-      building: building || repair,
+      building: building || repair || lightHeightModified,
       immigration,
       automation,
     };
@@ -354,6 +361,7 @@ export function CityRegulationWindow({
     pendingWorkHours,
     pendingSpeeds,
     cityMaxSpeed,
+    lightHeightModified,
     pathVariants,
     pendingRegulations,
     cityRegulations,
@@ -376,16 +384,17 @@ export function CityRegulationWindow({
     setError(null);
 
     try {
-      // Send speed limits for every variant, rather than a diff.
-      const speedPayload: Record<string, number> = {};
-      for (const variant of pathVariants) {
-        const key = String(variant.id);
-        speedPayload[key] = pendingSpeeds[key] ?? variant.default_speed_limit;
+      // 制限速度の送信は既設道路の再計算を伴う。夜景だけの変更では経済や交通の設定に触れない。
+      const cityPatchPayload: Record<string, unknown> = {};
+      if (lightHeightModified) cityPatchPayload.obstruction_light_height = lightHeight;
+      if (dirtyTabs.traffic) {
+        const speedPayload: Record<string, number> = {};
+        for (const variant of pathVariants) {
+          const key = String(variant.id);
+          speedPayload[key] = pendingSpeeds[key] ?? variant.default_speed_limit;
+        }
+        cityPatchPayload.max_speed = speedPayload;
       }
-
-      // Payload for PATCH /api/v1/city (speed limits and repair thresholds)
-      // Convert UI repair percentages (0–100) back to API ratios (0–1).
-      const cityPatchPayload: Record<string, unknown> = { max_speed: speedPayload };
       if (pendingRepair.building != null) {
         cityPatchPayload.repair_threshold = pendingRepair.building / 100;
       }
@@ -400,40 +409,45 @@ export function CityRegulationWindow({
       if (pendingWorkHours != null) regulationPayload.work_hours = pendingWorkHours;
       if (cityRegulations) {
         for (const key of BUILDING_REG_KEYS) {
-          regulationPayload[key] = pendingRegulations[key] ?? cityRegulations[key];
+          if (pendingRegulations[key] != null) regulationPayload[key] = pendingRegulations[key];
         }
       }
-      if (cityImmigration) {
+      if (dirtyTabs.immigration && cityImmigration) {
         for (const key of IMMIGRATION_SCALAR_KEYS) {
           regulationPayload[key] = pendingImmigration[key] ?? cityImmigration[key];
         }
         regulationPayload.immigration_skill_thresholds =
           pendingImmigration.immigration_skill_thresholds ?? cityImmigration.immigration_skill_thresholds;
       }
-      if (cityWelfare) {
+      if (dirtyTabs.labor && cityWelfare) {
         for (const key of WELFARE_KEYS) {
           regulationPayload[key] = pendingWelfare[key] ?? cityWelfare[key];
         }
       }
-      if (cityAutoApproval) {
+      if (dirtyTabs.automation && cityAutoApproval) {
         regulationPayload.auto_approve_expansion =
           pendingAutoApproval.auto_approve_expansion ?? cityAutoApproval.auto_approve_expansion;
         regulationPayload.auto_approve_facilities =
           pendingAutoApproval.auto_approve_facilities ?? cityAutoApproval.auto_approve_facilities;
       }
 
-      await Promise.all([
-        fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/city/"), {
+      const patch = (path: string, payload: Record<string, unknown>) =>
+        fetchApi(buildApiUrl(apiBaseUrl, path), {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(cityPatchPayload),
-        }),
-        fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/city/regulations"), {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(regulationPayload),
-        }),
-      ]);
+          body: JSON.stringify(payload),
+        });
+
+      const requests: Promise<unknown>[] = [];
+      if (Object.keys(cityPatchPayload).length > 0) {
+        requests.push(patch("/api/v1/city/", cityPatchPayload).then(() => {
+          if (lightHeightModified) return sendRefreshCitySettings();
+        }));
+      }
+      if (Object.keys(regulationPayload).length > 0) {
+        requests.push(patch("/api/v1/city/regulations", regulationPayload));
+      }
+      await Promise.all(requests);
 
       onClose();
     } catch (err) {
@@ -443,6 +457,9 @@ export function CityRegulationWindow({
     }
   }, [
     apiBaseUrl,
+    dirtyTabs,
+    lightHeight,
+    lightHeightModified,
     pendingWorkHours,
     pathVariants,
     pendingSpeeds,
@@ -520,6 +537,9 @@ export function CityRegulationWindow({
             cityRepair={cityRepair}
             pendingRepair={pendingRepair}
             onRepairChange={handleRepairChange}
+            lightHeight={lightHeight}
+            lightHeightModified={lightHeightModified}
+            onLightHeightChange={setLightHeight}
           />
         )}
         {activeTab === "immigration" && (
@@ -551,7 +571,7 @@ export function CityRegulationWindow({
         <button
           className="regulation-window__save-btn"
           onClick={handleSave}
-          disabled={isSaving}
+          disabled={isSaving || lightHeight === ""}
           type="button"
         >
           {isSaving ? t("common.saving") : t("common.save")}

@@ -73,6 +73,8 @@
     "repairDescription": "Sinkt die Haltbarkeit unter diesen Wert, beginnen die Reparaturarbeiten.",
     "repairThresholdBuilding": "Schwellenwert öffentliche Gebäude",
     "repairThresholdPath": "Schwellenwert Straßen",
+    "obstructionLightHeight": "Mindesthöhe für Hindernisfeuer",
+    "obstructionLightDescription": "Ab dieser Höhe blinken nachts rote Lichter auf den Dächern mehrstöckiger Gebäude. Die Einstellung hat keinen Einfluss auf die Wirtschaft.",
     "unsavedChanges": "Es gibt ungespeicherte Änderungen",
     "immigrationEnabled": "Zuwanderung erlauben",
     "autoApprovalTitle": "Automatische Genehmigung",

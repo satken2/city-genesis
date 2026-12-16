@@ -73,6 +73,8 @@
     "repairDescription": "Ремонтні роботи починаються, коли міцність падає нижче цього значення.",
     "repairThresholdBuilding": "Поріг для муніципальних будівель",
     "repairThresholdPath": "Поріг для доріг",
+    "obstructionLightHeight": "Мінімальна висота для загороджувальних вогнів",
+    "obstructionLightDescription": "Уночі на дахах багатоповерхових будівель такої висоти й вище блимають червоні вогні. Налаштування не впливає на економіку.",
     "unsavedChanges": "Є незбережені зміни",
     "immigrationEnabled": "Дозволити імміграцію",
     "autoApprovalTitle": "Автосхвалення",
