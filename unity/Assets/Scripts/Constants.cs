@@ -139,6 +139,7 @@ public static class Constants
     public const int PARCEL_SHORE = 2;
     public const int PARCEL_WATER = 3;
     public const int PARCEL_RECLAIMED = 4;
+    public const int PARCEL_TEMPORARY = 5;
     public const int GOODS_RESOURCE = 0;
     public const int GOODS_MATERIAL = 1;
     public const int GOODS_RETAIL = 2;

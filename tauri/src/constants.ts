@@ -134,6 +134,7 @@ export const PARCEL_LAND: number = 1;
 export const PARCEL_SHORE: number = 2;
 export const PARCEL_WATER: number = 3;
 export const PARCEL_RECLAIMED: number = 4;
+export const PARCEL_TEMPORARY: number = 5;
 export const GOODS_RESOURCE: number = 0;
 export const GOODS_MATERIAL: number = 1;
 export const GOODS_RETAIL: number = 2;

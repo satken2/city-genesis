@@ -10,17 +10,22 @@ The district outline on the map represents its roads and parcels. Membership dep
 
 Parcels are units of land ownership and use. Every building occupies a parcel. Parcels have owners and land prices, and using private land for public works involves acquisition and compensation. Land prices reflect demand for the land and nearby rents.
 Each parcel records whether private construction is allowed (`allow_private_construction`). A newly created parcel allows it, but once the parcel becomes the site of a public facility it no longer does, and it remains city land where no private building is built even after the facility is gone. The player can switch this per parcel.
-Besides parcels the player creates, parcels are created along a street when it is completed. Each street holds a parcel area for each side (`left_lot_area`, `right_lot_area`; 0 means none), which the player chooses when laying it. Left and right are determined by the direction from the street's start to its end, and the values return to 0 once the parcels are created. The area is the size of a parcel when no street faces that side; where streets that create parcels face each other closely, they share the land between them, so the actual area varies with the spacing of the streets. Existing parcels are left as they are, and the share of an opposite street that is not yet completed is kept free until that street is completed. While a street is being laid, the core returns the parcels it would receive if completed now, using the same calculation (`POST /paths/lot-preview`), so the frontend shows those outlines instead of reproducing the layout.
+Besides parcels the player creates, parcels are created along a street when it is completed. Each street holds a parcel area for each side (`left_lot_area`, `right_lot_area`; 0 means none), which the player chooses when laying it. Left and right are determined by the direction from the street's start to its end, and the values return to 0 once the parcels are created. The area is the size of a parcel when no street faces that side; where streets that create parcels face each other closely, they share the land between them, so the actual area varies with the spacing of the streets. Existing permanent parcels are left as they are, and the share of an opposite street that is not yet completed is kept free until that street is completed. While a street is being laid, the core returns the parcels it would receive if completed now, using the same calculation (`POST /paths/lot-preview`), so the frontend shows those outlines instead of reproducing the layout.
 
-When no area is specified, automatic road expansion favors sites near existing parcels that share streets with developed blocks. If the city has several separate built-up areas, each candidate is evaluated using the distance to its nearest parcel.
+When no area is specified, automatic road expansion favors sites near existing permanent parcels that share streets with developed blocks. If the city has several separate built-up areas, each candidate is evaluated using the distance to its nearest permanent parcel.
 
-Parcels have three categories based on their relationship to the coastline. Buildings require compatible parcel types: ports use shore parcels, and offshore structures use water parcels.
+The coastline determines whether a parcel is land, shore, or water. Some onshore parcels are available for temporary use until the city expands. Buildings require compatible parcel types. Ports use shore parcels, and offshore structures use water parcels.
 
 | Type | Constant | Meaning |
 | --- | --- | --- |
 | Land | `PARCEL_LAND` | Land onshore |
 | Shore | `PARCEL_SHORE` | Land touching the coastline |
 | Water | `PARCEL_WATER` | Sites for offshore structures |
+| Temporary use | `PARCEL_TEMPORARY` | City land available until development |
+
+When a street opens, the city lays out permanent parcels first, then creates temporary use parcels on nearby gently sloping land. These can also appear on a side where the permanent parcel area is set to 0. In the standard master data, grain farms, fields, and ranches require a temporary use parcel of at least 500 m². The city retains ownership. These parcels belong to a district and are excluded from the built-up area and average land price.
+
+Automatic road expansion, permanent parcel creation, direct building placement, and grading treat temporary use parcels as vacant even when occupied. The new site takes the overlapping portion. If the remainder splits, the farm stays on the largest piece and its production capacity adjusts to the remaining area. Other pieces become vacant temporary use parcels. Pieces below the minimum area cease to be parcels.
 
 Ports stand only on shore parcels where the water in front of the quay reaches the depth the building requires.
 
