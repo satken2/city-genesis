@@ -5,8 +5,7 @@ using UnityEngine;
 /// <summary>
 /// Combine distant outline meshes into batches of up to 64 buildings per small spatial group (256m × parent),
 /// with one submesh per material shared by the members.
-/// When members enter or leave, immediately dismantle only their batch and restore individual rendering;
-/// the persistent worker recombines only dirty groups within budget.
+/// 詳細に切り替わるまで既存の結合は保つ。結合を解いた後は、詳細を待つ棟だけ個別に描いておく。
 /// </summary>
 public sealed class FarBuildingBatcher : MonoBehaviour
 {
@@ -61,7 +60,8 @@ public sealed class FarBuildingBatcher : MonoBehaviour
             member.batch = null;
             return;
         }
-        if (member.batch != null) instance.Dissolve(group, member.batch);
+        bool dissolved = member.batch != null;
+        if (dissolved) instance.Dissolve(group, member.batch);
         if (member.source != null) member.source.forceRenderingOff = false;
         member.batch = null;
         group.members.Remove(member);
@@ -70,7 +70,13 @@ public sealed class FarBuildingBatcher : MonoBehaviour
             for (int i = group.batches.Count - 1; i >= 0; i--) instance.Dissolve(group, group.batches[i]);
             instance.groups.Remove(group.key);
         }
-        else instance.MarkDirty(group);
+        else if (dissolved) instance.MarkDirty(group);
+    }
+
+    internal static void ResumeBatching(FarBuildingMember member)
+    {
+        if (instance != null && member.batch == null && instance.groups.TryGetValue(member.groupKey, out var group))
+            instance.MarkDirty(group);
     }
 
     private void MarkDirty(Group group)
@@ -98,7 +104,7 @@ public sealed class FarBuildingBatcher : MonoBehaviour
     private static bool IsCombinable(FarBuildingMember member)
     {
         return member != null && member.isActiveAndEnabled && member.mesh != null && member.source != null
-            && member.source.enabled && !member.source.HasPropertyBlock();
+            && !member.PendingDetail && member.source.enabled && !member.source.HasPropertyBlock();
     }
 
     private void CollectCandidates(Group group)
@@ -233,13 +239,20 @@ public sealed class FarBuildingMember : MonoBehaviour, IVisualModeHandler
     internal Mesh mesh;
     internal (int, int, EntityId) groupKey;
     internal FarBuildingBatcher.Batch batch;
+    private BuildingManager owner;
+    private ObjectIdInfo idInfo;
+    internal bool PendingDetail => owner != null && idInfo != null && owner.HasPendingDetail(idInfo.id);
     private bool registered, wasEnabled, hadPropertyBlock;
     private Matrix4x4 matrix;
     private readonly List<Material> materials = new List<Material>();
     private static readonly List<Material> currentMaterials = new List<Material>();
-    public void Configure(MeshRenderer renderer, Mesh sourceMesh)
+    public void Configure(MeshRenderer renderer, Mesh sourceMesh, BuildingManager manager = null)
     {
         source = renderer; mesh = sourceMesh;
+        owner = manager;
+        idInfo = GetComponent<ObjectIdInfo>();
+        // 結合の有無で周囲の影が明滅しないように、遠景は個別描画でも影を落とさない。
+        source.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         OnEnable();
     }
     private void OnEnable()
@@ -264,9 +277,8 @@ public sealed class FarBuildingMember : MonoBehaviour, IVisualModeHandler
     public void ApplyVisualMode(int mode)
     {
         if (source == null) return;
-        var id = GetComponent<ObjectIdInfo>();
-        bool visible = mode != VisualMode.MODE_HIDDEN && (id == null || !ObjectVisibilityFilter.IsHidden(InputObjectType.BUILDING, id.id));
-        if (id != null && (id.status == Constants.STATUS_PENDING || id.status == Constants.STATUS_TEMPORARY || id.status == Constants.STATUS_SCHEDULED_CONSTRUCTION))
+        bool visible = mode != VisualMode.MODE_HIDDEN && (idInfo == null || !ObjectVisibilityFilter.IsHidden(InputObjectType.BUILDING, idInfo.id));
+        if (idInfo != null && (idInfo.status == Constants.STATUS_PENDING || idInfo.status == Constants.STATUS_TEMPORARY || idInfo.status == Constants.STATUS_SCHEDULED_CONSTRUCTION))
             visible &= VisualModeHandler.Instance == null || (VisualModeHandler.Instance.GetFlags(InputObjectType.BUILDING) & VisualFlag.SHOW_PLAN) != 0;
         source.enabled = visible;
         var collider = GetComponent<Collider>();

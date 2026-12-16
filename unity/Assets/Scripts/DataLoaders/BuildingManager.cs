@@ -595,7 +595,7 @@ public class BuildingManager : BaseApiDataManager
             if (point != null && point.Length >= 2 && !cells.Contains(TerrainManager.WorldToCell(new Vector3(point[0], 0f, point[1]))))
                 obsoleteRequests.Add(item.Key);
         }
-        foreach (int id in obsoleteRequests) deferredDetailBuildings.Remove(id);
+        foreach (int id in obsoleteRequests) FinishDeferredDetail(id);
     }
 
     /// <summary>
@@ -916,7 +916,7 @@ public class BuildingManager : BaseApiDataManager
             // Remove view gate and LRU bookkeeping together
             detailedBuildingIds.Remove(id);
             buildingLastVisibleFrame.Remove(id);
-            deferredDetailBuildings.Remove(id);
+            FinishDeferredDetail(id);
             buildingVersionCache.Remove(id);
             buildingDimensions.Remove(id);
             buildingTerrainSignatures.Remove(id);
@@ -1059,7 +1059,7 @@ public class BuildingManager : BaseApiDataManager
                 if (!IsDeferredCellReady(req.data)) continue;
                 if (!buildingDataCache.TryGetValue(id, out BuildingSummary latest))
                 {
-                    deferredDetailBuildings.Remove(id);
+                    FinishDeferredDetail(id);
                     topUseful = true;
                     continue;
                 }
@@ -1074,7 +1074,7 @@ public class BuildingManager : BaseApiDataManager
                     Vector2Int cell = TerrainManager.WorldToCell(new Vector3(reqCp[0], 0f, reqCp[1]));
                     if (!loadedCells.Contains(cell))
                     {
-                        deferredDetailBuildings.Remove(id);
+                        FinishDeferredDetail(id);
                         topUseful = true;
                         continue;
                     }
@@ -1083,7 +1083,6 @@ public class BuildingManager : BaseApiDataManager
                 // Data may change while waiting, so reevaluate using the latest data and current camera.
                 bool isDynamic = IsBuildingInDynamicCell(latest);
                 DrawLod lod = DetermineDesiredDrawLod(latest, camPos, tanHalfFov, ortho);
-                deferredDetailBuildings.Remove(id);
                 progressed = true;
                 topUseful = true;
                 if (lod != req.drawLod) RenderWorkScheduler.CountEvent("building.deferredLodChanged");
@@ -1096,6 +1095,7 @@ public class BuildingManager : BaseApiDataManager
                 }
                 catch (System.Exception ex)
                 {
+                    FinishDeferredDetail(id);
                     // Isolate per-building mesh failures so one bad building never terminates the persistent detail worker.
                     Debug.LogError($"BuildingManager: failed to generate building {id} (variant={latest.variant}, lod={lod})");
                     Debug.LogException(ex);
@@ -1379,6 +1379,18 @@ public class BuildingManager : BaseApiDataManager
     {
         deferredDetailBuildings[id] = new DeferredDetailRequest { data = data, isDynamic = isDynamic, drawLod = drawLod };
         deferredRevision++;
+    }
+
+    internal bool HasPendingDetail(int id) =>
+        deferredDetailBuildings.TryGetValue(id, out var request) && request.drawLod > DrawLod.Far;
+
+    private void FinishDeferredDetail(int id)
+    {
+        // 生成待ちの間にカメラが離れると、遠景のまま同じ描画物を使うので再登録が起こらない。
+        if (deferredDetailBuildings.Remove(id) && !detailedBuildingIds.Contains(id)
+            && buildingObjectsCache.TryGetValue(id, out var shown) && shown != null
+            && shown.TryGetComponent<FarBuildingMember>(out var member))
+            FarBuildingBatcher.ResumeBatching(member);
     }
 
     /// <summary>描画範囲・投影と移動状態の変化を記録する。</summary>
@@ -1888,7 +1900,7 @@ public class BuildingManager : BaseApiDataManager
         UpdatePlannedIcon(ready, data);
         if (lod == DrawLod.Far) detailedBuildingIds.Remove(data.agent_id);
         else MarkBuildingDetailed(data.agent_id);
-        deferredDetailBuildings.Remove(data.agent_id);
+        FinishDeferredDetail(data.agent_id);
         buildingVersionCache[data.agent_id] = data.version;
         return true;
     }
@@ -1920,7 +1932,7 @@ public class BuildingManager : BaseApiDataManager
                     RegisterBuildingCell(buildingData.agent_id, existing.transform.position);
                     UpdatePlannedIcon(existing, buildingData);
                     // The tier is now Far, so invalidate any remaining deferred detail request.
-                    deferredDetailBuildings.Remove(buildingData.agent_id);
+                    FinishDeferredDetail(buildingData.agent_id);
                     return;
                 }
                 oldBuilding = existing;
@@ -1998,7 +2010,7 @@ public class BuildingManager : BaseApiDataManager
 
         UpdatePlannedIcon(buildingGO, buildingData);
 
-        if (meshResult?.Mesh != null) buildingGO.AddComponent<FarBuildingMember>().Configure(mr, meshResult.Mesh);
+        if (meshResult?.Mesh != null) buildingGO.AddComponent<FarBuildingMember>().Configure(mr, meshResult.Mesh, this);
         buildingGO.AddComponent<UndergroundGhostObject>();
         InstancedPartMember.Add(buildingGO, meshResult?.Scatter);
 
@@ -2011,7 +2023,7 @@ public class BuildingManager : BaseApiDataManager
         // Now that the building is Far (a box), remove it from detail LRU bookkeeping and deferred requests.
         detailedBuildingIds.Remove(buildingData.agent_id);
         buildingLastVisibleFrame.Remove(buildingData.agent_id);
-        deferredDetailBuildings.Remove(buildingData.agent_id);
+        FinishDeferredDetail(buildingData.agent_id);
 
         // Delay only destruction of the old object by a few frames.
         if (oldBuilding != null)
@@ -2335,7 +2347,7 @@ public class BuildingManager : BaseApiDataManager
         // Discard deferred requests for cells outside the range (to keep the worker from reviving
         // active buildings outside the loaded range). When the cell reloads,
         // merged loading enqueues them again.
-        foreach (int id in ids) deferredDetailBuildings.Remove(id);
+        foreach (int id in ids) FinishDeferredDetail(id);
     }
 
     /// <summary>
@@ -2395,7 +2407,7 @@ public class BuildingManager : BaseApiDataManager
     {
         if (loadedCells.Contains(cell)) return;
         if (!buildingCellById.TryGetValue(id, out Vector2Int currentCell) || currentCell != cell) return;
-        deferredDetailBuildings.Remove(id);
+        FinishDeferredDetail(id);
         if (!buildingObjectsCache.ContainsKey(id)) return;
         if (KeepBuildingPreviewCell(cell) && buildingDataCache.TryGetValue(id, out BuildingSummary data))
         {
@@ -2797,7 +2809,7 @@ public class BuildingManager : BaseApiDataManager
         DrawLodStats.OnDrawLodChanged(DrawLodStats.Category.Building,
             oldBuilding != null ? DrawLodInfo.GetDrawLod(oldBuilding, DrawLod.Normal) : (DrawLod?)null, drawLod);
         // The detail mesh is generated, so remaining deferred requests are unnecessary.
-        deferredDetailBuildings.Remove(buildingData.agent_id);
+        FinishDeferredDetail(buildingData.agent_id);
 
         // Delay only destruction of the old object by a few frames.
         if (oldBuilding != null)

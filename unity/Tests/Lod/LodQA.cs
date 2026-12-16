@@ -671,6 +671,40 @@ public static class LodQA
                 Check(pending.Count == 0, "Cache return entered the heavy generation queue");
                 results.Add($"Building return {round + 1}: 128 previews preserved; 128 exact mesh/object restores, 0 detailed rebuild requests; CPU={timer.Elapsed.TotalMilliseconds:F2}ms");
             }
+            // 同じ遠景グループの10棟のうち、6棟は順に詳細へ移り、2棟は待機中に遠景へ戻る。
+            for (int i = 8; i < 18; i++) Call(manager, "CreateFarBuildingObject", summaries[i]);
+            for (int frame = 0; frame < 12; frame++) yield return null;
+            MeshRenderer FarRenderer(int i) => ((GameObject)active[81000 + i]).GetComponent<MeshRenderer>();
+            var neighbor = FarRenderer(17);
+            Check(neighbor.forceRenderingOff, "Far neighbors were not batched before promotion");
+            for (int i = 8; i < 16; i++)
+                Call(manager, "ReevaluateBuildingDrawLod", 81000 + i, camera.transform.position, .58f, false);
+            Check(pending.Count == 8, "Expected eight neighboring buildings to request detail");
+            int dissolves = 0;
+            for (int i = 8; i < 14; i++)
+            {
+                bool combined = neighbor.forceRenderingOff;
+                Call(manager, "PrepareBuildingRepresentation", summaries[i], true, Lod(2));
+                Check(ReferenceEquals(active[81000 + i], details[i]), "Cached promotion failed");
+                if (combined && !neighbor.forceRenderingOff) dissolves++;
+                for (int frame = 0; frame < 3; frame++) yield return null;
+            }
+            Check(dissolves <= 1, $"Six promotions dissolved the same neighbor's far batch {dissolves} times");
+            Check(neighbor.forceRenderingOff, "Stable neighbors did not return to the far batch");
+            for (int i = 14; i < 16; i++)
+            {
+                var waiting = FarRenderer(i);
+                Check(!waiting.forceRenderingOff && waiting.enabled && waiting.gameObject.activeInHierarchy,
+                    "Pending preview was rebatched or hidden");
+                Check(waiting.shadowCastingMode == UnityEngine.Rendering.ShadowCastingMode.Off,
+                    "Individual far preview cast a shadow that the batch did not");
+                Call(manager, "ReevaluateBuildingDrawLod", 81000 + i, new Vector3(0, 2000, 0), .58f, false);
+                Check(ReferenceEquals(FarRenderer(i), waiting), "Canceling a promotion replaced its preview");
+            }
+            for (int frame = 0; frame < 12; frame++) yield return null;
+            Check(pending.Count == 0 && FarRenderer(14).forceRenderingOff && FarRenderer(15).forceRenderingOff,
+                "Canceled promotions left individual previews out of the batch");
+            results.Add($"Six staggered promotions, neighboring far batch dissolution count = {dissolves}, canceled previews rebatched");
             object statisticsOnly = Summary(81000, 12, 99);
             Call(manager, "PrepareBuildingRepresentation", statisticsOnly, true, Lod(2));
             Check(ReferenceEquals(active[81000], details[0]) && pending.Count == 0, "Statistics-only version change rebuilt geometry");
