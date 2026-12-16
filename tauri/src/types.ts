@@ -1053,6 +1053,7 @@ export type PublicServicePrice = {
  */
 export type PublicServiceSupply = {
   product_id: number;
+  /** Total capacity of active suppliers, scaled by the last epoch's climate yield (solar and wind fall below nominal). */
   supply_capacity: number;
   /** Count of supplying facilities under construction, updated at the end of each epoch. */
   constructing_count?: number;
