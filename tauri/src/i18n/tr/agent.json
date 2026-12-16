@@ -6,6 +6,7 @@
     "enterMayorOffice": "Odaya gir",
     "visitHome": "Evi ziyaret et",
     "visitHomeConfirm": "Bu hanenin evini ziyaret etmek istiyor musunuz?",
+    "homeGoodsTooltip": "{{product}}: satın alınan {{received}} {{unit}} / sipariş edilen {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Odaya dönülsün mü?",
     "publicFacility": "Kamu tesisi",
     "underAcquisition": "Satın alma görüşülüyor",

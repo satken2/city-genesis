@@ -6,6 +6,7 @@
     "enterMayorOffice": "Intră în cameră",
     "visitHome": "Vizitează locuința",
     "visitHomeConfirm": "Vrei să vizitezi locuința acestei familii?",
+    "homeGoodsTooltip": "{{product}}: cumpărat {{received}} {{unit}} / comandat {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Te întorci în cameră?",
     "publicFacility": "Facilitate publică",
     "underAcquisition": "Negocieri de achiziție în curs",

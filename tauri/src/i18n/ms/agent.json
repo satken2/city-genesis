@@ -6,6 +6,7 @@
     "enterMayorOffice": "Masuk ke bilik",
     "visitHome": "Lawati rumah",
     "visitHomeConfirm": "Lawati rumah isi rumah ini?",
+    "homeGoodsTooltip": "{{product}}: dibeli {{received}} {{unit}} / dipesan {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Kembali ke bilik?",
     "publicFacility": "Kemudahan awam",
     "underAcquisition": "Rundingan pembelian",

@@ -6,6 +6,7 @@
     "enterMayorOffice": "Vstoupit do místnosti",
     "visitHome": "Navštívit domov",
     "visitHomeConfirm": "Navštívit tuto domácnost u ní doma?",
+    "homeGoodsTooltip": "{{product}}: nakoupeno {{received}} {{unit}} / objednáno {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Vrátit se do místnosti?",
     "publicFacility": "Veřejné zařízení",
     "underAcquisition": "Probíhá vyjednávání o výkupu",

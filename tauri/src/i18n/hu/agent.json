@@ -6,6 +6,7 @@
     "enterMayorOffice": "Belépés a szobába",
     "visitHome": "Otthon meglátogatása",
     "visitHomeConfirm": "Meglátogatod a háztartást az otthonában?",
+    "homeGoodsTooltip": "{{product}}: vásárolt {{received}} {{unit}} / rendelt {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Visszatérsz a szobába?",
     "publicFacility": "Közlétesítmény",
     "underAcquisition": "Felvásárlási tárgyalás folyik",

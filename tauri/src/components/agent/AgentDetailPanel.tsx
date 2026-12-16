@@ -18,7 +18,7 @@ import { PLAY_MODE_READ_ONLY, PLAY_MODE_SCENARIO } from "../../constants";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { readingArrow } from "../../utils/locale";
+import { readingArrow, resolveIntlLocale } from "../../utils/locale";
 import { invoke } from "@tauri-apps/api/core";
 import type { AgentData, AgentResponse } from "../../types";
 import {
@@ -565,11 +565,27 @@ export function AgentDetailPanel({
       });
       if (!confirmed || !mountedRef.current) return;
       if (householdId && homeId) {
+        // 部屋の小物のツールチップ。どの小物がどの商品を表すかは Unity が決めるので、注文か購入のある商品をすべて送る。
+        const locale = resolveIntlLocale(i18n.language);
+        const amount = (value: number | undefined) => (value ?? 0).toLocaleString(locale, { maximumFractionDigits: 2 });
+        const goodsLabels = Object.fromEntries(
+          [...new Set([...Object.keys(demandAmount), ...Object.keys(receivedAmount)])]
+            .filter((id) => (demandAmount[id] ?? 0) !== 0 || (receivedAmount[id] ?? 0) !== 0)
+            .map((id) => {
+              const product = masterData?.products[Number(id)];
+              return [`product_${id}`, t("agent.homeGoodsTooltip", {
+                product: product?.display_name ?? id,
+                unit: product?.unit ?? "",
+                received: amount(receivedAmount[id]),
+                demand: amount(demandAmount[id]),
+              })];
+            })
+        );
         await sendInteriorEnter({
           windowType: "agent_detail",
           kind: "household",
           buildingId: homeId,
-          labels: { household_door: t("mayorOffice.leaveChairTooltip") },
+          labels: { household_door: t("mayorOffice.leaveChairTooltip"), ...goodsLabels },
           payload: { household_id: householdId, use_loading_overlay: true, allow_gameplay_ui: true },
         });
         return;

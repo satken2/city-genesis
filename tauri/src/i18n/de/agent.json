@@ -6,6 +6,7 @@
     "enterMayorOffice": "Raum betreten",
     "visitHome": "Zuhause besuchen",
     "visitHomeConfirm": "Diesen Haushalt zu Hause besuchen?",
+    "homeGoodsTooltip": "{{product}}: gekauft {{received}} {{unit}} / bestellt {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "In den Raum zurückkehren?",
     "publicFacility": "Öffentliche Einrichtung",
     "underAcquisition": "Erwerb in Verhandlung",

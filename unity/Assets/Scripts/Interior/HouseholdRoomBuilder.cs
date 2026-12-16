@@ -104,6 +104,17 @@ internal sealed class HouseholdRoomBuilder : IInteriorRoomBuilder
             return Part(name, root, pose.position, pose.rotation.eulerAngles.y);
         }
 
+        // 調達実績で描き分けた小物に、UI が商品ごとに作った購入量と注文量のツールチップを出す。
+        void Goods(Transform item, int product)
+        {
+            string key = "product_" + product;
+            string label = request.GetLabel(key);
+            if (string.IsNullOrEmpty(label)) return;
+            var spot = item.gameObject.AddComponent<InteriorHotspot>();
+            spot.Configure(key, label, interactable: false);
+            hotspots.Add(spot);
+        }
+
         float halfDepth = room.z * .5f;
         float halfWidth = room.x * .5f;
         int side = Side(id);
@@ -126,24 +137,26 @@ internal sealed class HouseholdRoomBuilder : IInteriorRoomBuilder
         var sofa = Furniture("sofa");
         Part("shelf", sofa, new Vector3(0, 1.49f, -.298f));
         var stand = Furniture("console");
-        if (goods.Television != null) Part(goods.Television, stand, new Vector3(0, .52f, 0));
+        if (goods.Television != null) Goods(Part(goods.Television, stand, new Vector3(0, .52f, 0)), Constants.PRODUCT_HOME_APPLIANCES_RETAIL);
         var rack = Furniture("rack");
         for (int slot = 0; slot < 8; slot++)
         {
             if (slot >= goods.Shirts && slot < 8 - goods.Coats) continue;
-            Part(slot < 6 ? "shirt" : "coat", rack, new Vector3((slot - 3.5f) * .118f, 0, 0), 12, slot);
+            bool shirt = slot < 6;
+            Goods(Part(shirt ? "shirt" : "coat", rack, new Vector3((slot - 3.5f) * .118f, 0, 0), 12, slot),
+                shirt ? Constants.PRODUCT_CLOTHING_RETAIL : Constants.PRODUCT_LUXURY_CLOTHING);
         }
         var table = Furniture("table");
-        if (goods.Food >= 1) Part("bread", table, new Vector3(-.292f,.75f,-.116f));
-        if (goods.Food >= 2) Part("fruit", table, new Vector3(0,.754f,.124f));
-        if (goods.Food >= 3) Part("bag", table, new Vector3(.359f,.75f,-.145f));
-        if (goods.Snacks) Part("snack", table, new Vector3(0,.754f,-.164f));
-        if (goods.Drinks >= 1) Part("bottle", table, new Vector3(-.49f,.75f,.19f));
-        if (goods.Drinks >= 2) Part("can", table, new Vector3(-.49f,.75f,.066f));
+        if (goods.Food >= 1) Goods(Part("bread", table, new Vector3(-.292f,.75f,-.116f)), Constants.PRODUCT_FOOD_RETAIL);
+        if (goods.Food >= 2) Goods(Part("fruit", table, new Vector3(0,.754f,.124f)), Constants.PRODUCT_FOOD_RETAIL);
+        if (goods.Food >= 3) Goods(Part("bag", table, new Vector3(.359f,.75f,-.145f)), Constants.PRODUCT_FOOD_RETAIL);
+        if (goods.Snacks) Goods(Part("snack", table, new Vector3(0,.754f,-.164f)), Constants.PRODUCT_PROCESSED_FOOD);
+        if (goods.Drinks >= 1) Goods(Part("bottle", table, new Vector3(-.49f,.75f,.19f)), Constants.PRODUCT_ALCOHOL_RETAIL);
+        if (goods.Drinks >= 2) Goods(Part("can", table, new Vector3(-.49f,.75f,.066f)), Constants.PRODUCT_ALCOHOL_RETAIL);
 
         float potX = Pick(id, Detail.Pot, 2) == 0 ? -.65f : .65f;
-        Part(goods.Plant, root, new Vector3(potX, .72f, halfDepth - .18f));
-        Part(goods.Power ? "pendant" : "wire", root, Vector3.up * room.y);
+        Goods(Part(goods.Plant, root, new Vector3(potX, .72f, halfDepth - .18f)), Constants.PRODUCT_WATER_SUPPLY);
+        Goods(Part(goods.Power ? "pendant" : "wire", root, Vector3.up * room.y), Constants.PRODUCT_ELECTRICITY);
         // 未通電でも窓からの光とその反射を残し、逆光になる壁際の家具まで見えるようにする。
         InteriorMode.CreateRoomSpotLight(root, "Window", new Vector3(0,2.12f,halfDepth-.12f),
             Quaternion.Euler(27,180,0), new Color(.86f,.93f,1f), goods.Power ? 7f : 3.5f, room.z+2f, 122, 70, GraphicsConfig.SunShadows);

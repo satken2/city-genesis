@@ -6,6 +6,7 @@
     "enterMayorOffice": "Увійти до кімнати",
     "visitHome": "Завітати в гості",
     "visitHomeConfirm": "Завітати в гості до цієї родини?",
+    "homeGoodsTooltip": "{{product}}: куплено {{received}} {{unit}} / замовлено {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Повернутися до кімнати?",
     "publicFacility": "Муніципальний об'єкт",
     "underAcquisition": "Тривають переговори про викуп",

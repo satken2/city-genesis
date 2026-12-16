@@ -6,6 +6,7 @@
     "enterMayorOffice": "進入房間",
     "visitHome": "拜訪住戶",
     "visitHomeConfirm": "要去這戶人家作客嗎？",
+    "homeGoodsTooltip": "{{product}} 購買{{received}}{{unit}}/訂購{{demand}}{{unit}}",
     "enterMayorOfficeConfirm": "要返回房間嗎？",
     "publicFacility": "公共設施",
     "underAcquisition": "收購談判中",

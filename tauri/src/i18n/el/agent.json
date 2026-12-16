@@ -6,6 +6,7 @@
     "enterMayorOffice": "Είσοδος στο δωμάτιο",
     "visitHome": "Επίσκεψη στο σπίτι",
     "visitHomeConfirm": "Θέλετε να επισκεφθείτε το σπίτι αυτού του νοικοκυριού;",
+    "homeGoodsTooltip": "{{product}}: αγοράστηκαν {{received}} {{unit}} / παραγγέλθηκαν {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Επιστροφή στο δωμάτιο;",
     "publicFacility": "Δημόσια εγκατάσταση",
     "underAcquisition": "Σε διαπραγμάτευση εξαγοράς",

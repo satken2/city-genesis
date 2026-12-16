@@ -6,6 +6,7 @@
     "enterMayorOffice": "Vào phòng",
     "visitHome": "Đến thăm nhà",
     "visitHomeConfirm": "Bạn có muốn đến thăm nhà của hộ dân này không?",
+    "homeGoodsTooltip": "{{product}}: đã mua {{received}} {{unit}} / đã đặt {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Quay lại phòng chứ?",
     "publicFacility": "Công trình công cộng",
     "underAcquisition": "Đang đàm phán thu mua",

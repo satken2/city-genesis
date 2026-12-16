@@ -6,6 +6,7 @@
     "enterMayorOffice": "Gå inn i rommet",
     "visitHome": "Besøk hjemmet",
     "visitHomeConfirm": "Vil du besøke denne husstanden hjemme?",
+    "homeGoodsTooltip": "{{product}}: kjøpt {{received}} {{unit}} / bestilt {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Vil du gå tilbake til rommet?",
     "publicFacility": "Offentlig anlegg",
     "underAcquisition": "Forhandler om kjøp",

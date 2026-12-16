@@ -6,6 +6,7 @@
     "enterMayorOffice": "Kamer binnengaan",
     "visitHome": "Woning bezoeken",
     "visitHomeConfirm": "Wil je de woning van dit huishouden bezoeken?",
+    "homeGoodsTooltip": "{{product}}: gekocht {{received}} {{unit}} / besteld {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Terugkeren naar de kamer?",
     "publicFacility": "Openbare voorziening",
     "underAcquisition": "Aankoop in onderhandeling",
