@@ -3,10 +3,8 @@ using UnityEngine;
 /// <summary>
 /// Rendering time doubles as the epoch countdown: one cycle runs from the low morning sun over noon down to an evening
 /// sun of the same height, and the next epoch starts there (the UI sets the cycle length and whether time is stopped).
-/// Night is never shown during play; the sun sets only after an epoch's calculation finishes, so the city stays
-/// viewable while it runs: an epoch started before the cycle's end lowers the sun to the evening over the time the
-/// previous epoch took, and the sun holds there, then sets, darkens, and rises into the next cycle's morning without
-/// waiting for the results.
+/// 計算を早く開始したときは前回の所要時間をかけて夕方まで進め、計算終了まで夕方で止める。
+/// 日没・暗転から翌朝への移行は結果表示を待たない。夜景の表示指定はこの時計に影響しない。
 /// </summary>
 public sealed class WeatherClock
 {

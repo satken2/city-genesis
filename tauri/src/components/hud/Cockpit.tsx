@@ -105,12 +105,12 @@ const EXECUTE_HOLD_MS = 1000;
 
 export function Cockpit() {
   const { t, i18n } = useTranslation();
-  const { visible, sessionId, apiBaseUrl, isLocked, populationLimitReached, cityName, population, currentDate, epochExecuting, epochSeq, playMode,
+  const { visible, sessionId, debugExecution, apiBaseUrl, isLocked, populationLimitReached, cityName, population, currentDate, epochExecuting, epochSeq, playMode,
     epochTemperature, epochPrecipitation, epochSunlight, epochWindSpeed, scheduledWorks, pendingWorks, inInterior } = useHudSession();
   const hudGuideActive = useHudGuideActive();
   useHudGuideTarget(visible);
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
-  const { weather, failed: weatherFailed, select: selectWeather } = useWeather(visible);
+  const { weather, failed: weatherFailed, select: selectWeather, toggleNight } = useWeather(visible);
   const mode = useHudMode();
   const panelRef = useRef<HTMLDivElement | null>(null);
   // Used to show the prop type name in the bulldozer deletion confirmation.
@@ -543,6 +543,14 @@ export function Cockpit() {
           <div className="cockpit-date-weather" data-guide="hud.date">
             <span className="cockpit-date">{formattedDate}</span>
             <WeatherStatus weather={weather} failed={weatherFailed} onSelect={selectWeather} />
+            {debugExecution && (
+              <button type="button" className="cockpit-weather cockpit-weather-select"
+                title={t("weather.nightView")} aria-label={t("weather.nightView")}
+                aria-pressed={weather?.night ?? false} disabled={!weather}
+                onClick={() => void toggleNight()}>
+                <span aria-hidden="true">🌙</span>
+              </button>
+            )}
           </div>
           <BudgetMiniMeter
             apiBaseUrl={apiBaseUrl}

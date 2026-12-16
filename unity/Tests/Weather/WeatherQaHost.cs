@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -11,6 +12,10 @@ public class IpcClient : MonoBehaviour
     public event Action OnSessionReload, OnSessionForceReload, OnSessionReset, OnGameEnd, OnGameStart;
     public event Action OnWeatherQuery;
     public event Action<string> OnWeatherSet;
+    public event Action<bool> OnNightViewSet;
+    public event Action<float> OnClockExtend;
+    public bool Night;
+    public void SetNight(bool value) => OnNightViewSet?.Invoke(value);
     public event Action<string> OnEpochPrepare;
     public event Action<string> OnEpochSunset;
     public event Action<bool> OnEpochExecuting;
@@ -22,7 +27,7 @@ public class IpcClient : MonoBehaviour
     public float ClockRemaining;
     public bool ClockRunning;
     public void SetClock(float cycleSeconds, bool stopped, bool holdNoon = false) => OnClockSet?.Invoke(cycleSeconds, stopped, holdNoon);
-    public void EmitClockState(float remainingSeconds, bool running) { ClockStates++; ClockRemaining = remainingSeconds; ClockRunning = running; }
+    public void EmitClockState(float remainingSeconds, bool running, bool worldPaused) { ClockStates++; ClockRemaining = remainingSeconds; ClockRunning = running; }
     public void EmitEpochDue() => Dues++;
     public string DarkenedId;
     public int Darkenings;
@@ -36,8 +41,8 @@ public class IpcClient : MonoBehaviour
     public object[] Presets;
     public event Action<float> OnAmbienceVolume;
     public void Volume(float value) => OnAmbienceVolume?.Invoke(value);
-    public void EmitWeatherState(string id, bool locked, int rain, int snow, object[] presets)
-    { Publishes++; WeatherId = id; Locked = locked; Rain = rain; Snow = snow; Presets = presets; }
+    public void EmitWeatherState(string id, bool locked, int rain, int snow, object[] presets, bool night)
+    { Night = night; Publishes++; WeatherId = id; Locked = locked; Rain = rain; Snow = snow; Presets = presets; }
     public void QueryWeather() => OnWeatherQuery?.Invoke();
     public void SetWeather(string id) => OnWeatherSet?.Invoke(id);
     private void Awake() => Instance = this;
@@ -94,10 +99,20 @@ public static class Utils
     public static float GroundHeight;
     public static float GetGroundHeight(Vector3 position) => GroundHeight;
 }
+public static class InteriorMode
+{
+    public static bool IsActive, IsIsolatedStage, SuppressesWorldAudio;
+    public static bool TryGetWindowOutward(out Vector3 origin, out Vector3 outward)
+    { origin = outward = default; return false; }
+}
 public static class NightLights
 {
     public static float Level = -1f;
-    public static void SetLevel(float value) => Level = value;
+    public static void SetLevel(float value)
+    {
+        Level = value;
+        Shader.SetGlobalFloat("_BuildingWindowLevel", value);
+    }
 }
 public static class GraphicsConfig
 {
@@ -579,13 +594,48 @@ public sealed class WeatherQaHost : MonoBehaviour
         MakeBox(new Vector3(0,-3,0), new Vector3(2400,6,2400), new Color(0.32f,0.38f,0.28f));
         MakeBox(new Vector3(0,0.03f,0), new Vector3(18,0.1f,650), new Color(0.2f,0.22f,0.23f));
         MakeBox(new Vector3(0,0.05f,0), new Vector3(650,0.1f,18), new Color(0.2f,0.22f,0.23f));
+        // テスト用の箱にも本体の超遠景と同じ窓を付け、結合前に割り当てた棟別の画素を検証する。
+        var runtime = System.Reflection.Assembly.Load(File.ReadAllBytes(Path.Combine(root, "../bin/Debug/Assembly-CSharp.dll")));
+        var lights = runtime.GetType("BuildingWindowLights");
+        var recordType = runtime.GetType("GeneratedModels.BuildingSummary");
+        int id = 0;
         var rng = new System.Random(47);
         for (int z=-3; z<7; z++) for (int x=-5; x<5; x++)
         {
             if (x == 0 || z == 0) continue;
             float h = 10 + (float)rng.NextDouble()*60;
-            MakeBox(new Vector3(x*38,h/2,z*38), new Vector3(22,h,24), Color.Lerp(new Color(0.45f,0.48f,0.51f), new Color(0.88f,0.84f,0.75f),(float)rng.NextDouble()));
+            var box = MakeBox(new Vector3(x*38,h/2,z*38), new Vector3(22,h,24), Color.Lerp(new Color(0.45f,0.48f,0.51f), new Color(0.88f,0.84f,0.75f),(float)rng.NextDouble()));
+            box.GetComponent<Renderer>().sharedMaterial.shader = Shader.Find("Custom/DepthOffsetLit");
+            var mesh = box.GetComponent<MeshFilter>().mesh;
+            var points = new List<Vector3>();
+            mesh.GetVertices(points);
+            for (int i = 0; i < points.Count; i++) points[i] = box.transform.TransformPoint(points[i]);
+            var panes = new List<Vector4>();
+            int type = x < 0 ? Constants.BUILDING_APARTMENT : Constants.BUILDING_OFFICE;
+            lights.GetMethod("AppendOverview").Invoke(null, new object[] { ++id, type, Constants.STATUS_ACTIVE,
+                new Vector3(x*38,0,z*38), 4f, points, new List<int>(mesh.triangles), 0, panes });
+            mesh.SetUVs(4, panes);
+            var pane = panes.Find(p => p.z > 0);
+            Check(pane.z == id && pane.w == (x < 0 ? -1 : -2), "overview window slot and pattern");
+            var record = Activator.CreateInstance(recordType);
+            recordType.GetField("agent_id").SetValue(record, id);
+            recordType.GetField("status").SetValue(record, Constants.STATUS_ACTIVE);
+            var rates = new List<float> { 1f };
+            recordType.GetField("utilization").SetValue(record, rates);
+            if (id == 1)
+            {
+                foreach (float rate in new[] { 0f, 0.5f, 1f })
+                {
+                    rates[0] = rate;
+                    lights.GetMethod("Refresh").Invoke(null, new[] { record });
+                    lights.GetMethod("Upload").Invoke(null, null);
+                    var map = (Texture2D)Shader.GetGlobalTexture("_BuildingWindowRates");
+                    Check(Mathf.Abs(map.GetPixel((int)pane.z, 0).r - rate) < 0.005f, "occupancy changes in place");
+                }
+            }
+            else lights.GetMethod("Refresh").Invoke(null, new[] { record });
         }
+        lights.GetMethod("Upload").Invoke(null, null);
         controller.Clock.StartMorning();
         controller.Clock.Step(4.5f);
         controller.Clock.Paused = true;
@@ -614,6 +664,29 @@ public sealed class WeatherQaHost : MonoBehaviour
         yield return Frames(8);
         Check(sun.intensity > 0f && sun.intensity < WeatherPreset.All[Index("clear")].Intensity, "low morning sun is weaker");
         Capture(camera, "t_cycle_start");
+        float phase = controller.Clock.Phase;
+        float timeLeft = controller.Clock.RemainingSeconds;
+        int darkenings = ipc.Darkenings;
+        ipc.SetNight(true);
+        yield return Until(() => NightLights.Level == 1f, 4f, "night preview");
+        Check(ipc.Night && controller.Clock.Phase == phase && controller.Clock.RemainingSeconds == timeLeft
+            && controller.Clock.FadeAlpha == 0f && darkenings == ipc.Darkenings, "night preview leaves the paused clock and blackout alone");
+        Check(sun.intensity > 0f && sun.shadowStrength == 0f, "moonlight without solar shadows");
+        yield return Frames(16);
+        Capture(camera, "t_night");
+        Check(!UnityEditor.ShaderUtil.ShaderHasError(Shader.Find("Custom/DepthOffsetLit")), "window shader compilation");
+        ipc.SetWeather("heavy_rain");
+        yield return Frames(4);
+        Check(controller.transform.Find("Camera rain").GetComponent<ParticleSystem>().emission.rateOverTime.constant > 0f
+            && ipc.Night && ipc.Rain == 3, "rain still visible at night");
+        controller.SetAerialLook(true);
+        Check(NightLights.Level == 0f, "aerial capture stays at noon");
+        controller.SetAerialLook(false);
+        Check(NightLights.Level == 1f, "aerial capture returns to night");
+        ipc.SetWeather("clear");
+        ipc.SetNight(false);
+        yield return Until(() => NightLights.Level == 0f, 4f, "return to daytime");
+        Check(!ipc.Night && controller.Clock.Phase == phase, "night toggle restores the clock's view");
         controller.Clock.Step(-1.4f);
         yield return Frames(8);
         Capture(camera, "t_sunrise");
@@ -630,10 +703,12 @@ public sealed class WeatherQaHost : MonoBehaviour
         Capture(camera, "t_epoch_evening");
         ipc.Sunset("capture");
         yield return Until(() => ipc.DarkenedId == "capture", 6f, "capture blackout");
-        Check(sun.intensity < 0.05f, "sun below the horizon casts no light");
+        Check(NightLights.Level == 1f && sun.shadowStrength == 0f, "sunset reaches night before blackout");
+        ipc.SetNight(true);
         Check(controller.GetComponentInChildren<CanvasGroup>().alpha == 1f, "fullscreen overlay is black before acknowledgement");
         ipc.ResetSession();
-        Check(controller.Clock.FadeAlpha == 0f && controller.GetComponentInChildren<CanvasGroup>().alpha == 0f, "session switch clears the rendered blackout");
+        lights.GetMethod("Clear").Invoke(null, null);
+        Check(!ipc.Night && controller.Clock.FadeAlpha == 0f && controller.GetComponentInChildren<CanvasGroup>().alpha == 0f, "session switch clears the rendered blackout");
     }
     private void Capture(Camera camera, string name)
     {
@@ -643,12 +718,13 @@ public sealed class WeatherQaHost : MonoBehaviour
         File.WriteAllBytes(root + $"/Captures/{name}.png", pixels.EncodeToPNG());
         Destroy(pixels); RenderTexture.active = null;
     }
-    private void MakeBox(Vector3 position, Vector3 scale, Color color)
+    private GameObject MakeBox(Vector3 position, Vector3 scale, Color color)
     {
         var box = GameObject.CreatePrimitive(PrimitiveType.Cube);
         box.transform.position = position; box.transform.localScale = scale;
         var material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
         material.color = color; material.SetFloat("_Smoothness",0.25f);
         box.GetComponent<Renderer>().sharedMaterial = material;
+        return box;
     }
 }

@@ -3,8 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Night lights drawn only as material emission; light does not fall on the surroundings.
-/// Window glass (a material name containing WINDOW or GLASS) glows with indoor light, and road surfaces
-/// (the body materials of street and motorway variants) return street light by their reflectance.
+/// パスの窓と路面は共有材質ごとに発光する。建物の窓は BuildingWindowLights が棟ごとに制御する。
 /// The weather sets the level to the darkness of the scene: lights come on only as it grows dark after sunset
 /// and are out by sunrise. Under the fixed exposure even a faint glow by day washes the colour out of dark glass.
 /// Copies made from a glowing material elsewhere (such as the road-marking surface) must be adopted too, or they keep the glow of the moment they were made.
@@ -23,6 +22,7 @@ public static class NightLights
     private static readonly List<Material> destroyed = new List<Material>();
     private static HashSet<string> streetSurfaces;
     private static float level;
+    private static readonly int WindowLevelId = Shader.PropertyToID("_BuildingWindowLevel");
 
     static NightLights() => AssetPackStore.CityChanging += () => streetSurfaces = null;
 
@@ -48,6 +48,7 @@ public static class NightLights
         float next = Mathf.Round(Mathf.Clamp01(value) * 256f) / 256f;
         if (next == level) return;
         level = next;
+        Shader.SetGlobalFloat(WindowLevelId, next);
         foreach (var pair in lights)
         {
             if (pair.Key == null) destroyed.Add(pair.Key);
@@ -57,10 +58,13 @@ public static class NightLights
         destroyed.Clear();
     }
 
+    internal static bool IsWindow(Material source) =>
+        source != null && (source.name.Contains("WINDOW") || source.name.Contains("GLASS"));
+
     private static bool LightOf(Material source, out Color light)
     {
         string name = source.name;
-        if (name.Contains("WINDOW") || name.Contains("GLASS"))
+        if (IsWindow(source))
         {
             light = WindowLight;
             return true;

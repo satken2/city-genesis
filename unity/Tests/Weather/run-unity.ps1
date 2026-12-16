@@ -14,8 +14,10 @@ Copy-Item "$unityRoot/Assets/Scripts/Weather/*.cs" "$qaRoot/Assets/Runtime" -For
 Copy-Item "$unityRoot/Assets/Scripts/Vehicles/TrafficClock.cs" "$qaRoot/Assets/Runtime" -Force
 Copy-Item "$unityRoot/Assets/Scripts/UI/UiFontProvider.cs" "$qaRoot/Assets/Runtime" -Force
 Copy-Item "$unityRoot/Assets/Scripts/Constants.cs" "$qaRoot/Assets/Runtime" -Force
+Copy-Item "$unityRoot/Assets/Scripts/Utils/PauseableParticles.cs" "$qaRoot/Assets/Runtime" -Force
 Copy-Item "$unityRoot/Assets/Scripts/Utils/PolylineUtils.cs" "$qaRoot/Assets/Runtime" -Force
 Copy-Item "$unityRoot/Assets/Resources/Weather/*.shader" "$qaRoot/Assets/Resources/Weather" -Force
+Copy-Item "$unityRoot/Assets/Resources/Shaders/DepthOffsetLit.shader" "$qaRoot/Assets/Resources" -Force
 Copy-Item "$PSScriptRoot/WeatherQaHost.cs" "$qaRoot/Assets/Runtime" -Force
 Copy-Item "$PSScriptRoot/WeatherQA.cs" "$qaRoot/Assets/Editor" -Force
 foreach ($name in @('PC_RPAsset.asset', 'PC_Renderer.asset', 'DefaultVolumeProfile.asset', 'UniversalRenderPipelineGlobalSettings.asset')) {

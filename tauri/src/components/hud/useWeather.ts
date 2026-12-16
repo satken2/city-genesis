@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
-import { IPC_EVENT_WEATHER_STATE, queryWeather, setWeather, type WeatherState } from "../../utils/ipc";
+import { IPC_EVENT_WEATHER_STATE, queryWeather, setNightView, setWeather, type WeatherState } from "../../utils/ipc";
 import { AmbienceVolumeSync } from "../../utils/weatherAudio";
 
 export function useWeather(visible: boolean) {
@@ -36,5 +36,10 @@ export function useWeather(visible: boolean) {
     try { await setWeather(id); } catch { setFailed(true); }
   }, [visible]);
 
-  return { weather, failed, select };
+  const toggleNight = async () => {
+    if (!visible || !weather) return;
+    try { await setNightView(!weather.night); } catch { setFailed(true); }
+  };
+
+  return { weather, failed, select, toggleNight };
 }

@@ -230,6 +230,10 @@
 .cockpit-weather-select { display: inline-flex; align-items: center; gap: 0.25rem; min-width: 0; border: 1px solid transparent; border-radius: 4px; padding: 0.15rem 0.3rem; background: transparent; cursor: pointer; }
 .cockpit-weather-select:hover { background: color-mix(in srgb, var(--ui-text) 10%, transparent); }
 .cockpit-weather-select:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 1px; }
+.cockpit-weather-select[aria-pressed="true"] {
+  background: var(--ui-key-on-bg);
+  border-color: var(--ui-accent);
+}
 .cockpit-weather--error { border-color: var(--ui-danger); }
 
 /* ─── Alerts (L1 notifications) ─── */

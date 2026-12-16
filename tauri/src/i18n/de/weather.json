@@ -1,6 +1,7 @@
 {
   "weather": {
     "label": "Wetter",
+    "nightView": "Nachtansicht",
     "choose": "Wetter auswählen",
     "loading": "Wetter wird abgefragt …",
     "unknown": "Unbekannt",

@@ -107,7 +107,7 @@ public sealed class WeatherPrecipitation : MonoBehaviour
         return system;
     }
 
-    /// <summary>Rain/snow intensity (0 to 3) and visibility (0 while dark). Visibility scales only particle count.</summary>
+    /// <summary>雨雪の強度は 0～3。視認性の係数（0～1）は粒子数だけに適用する。</summary>
     public void SetLevels(float rainValue, float snowValue, float visibilityValue)
     {
         rainValue = Mathf.Clamp(rainValue, 0f, 3f);

@@ -1,6 +1,7 @@
 {
   "weather": {
     "label": "Väder",
+    "nightView": "Nattvy",
     "choose": "Välj väder",
     "loading": "Kontrollerar vädret…",
     "unknown": "Okänt",

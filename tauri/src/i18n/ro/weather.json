@@ -1,6 +1,7 @@
 {
   "weather": {
     "label": "Vreme",
+    "nightView": "Vedere nocturnă",
     "choose": "Alege vremea",
     "loading": "Se verifică vremea…",
     "unknown": "Necunoscut",

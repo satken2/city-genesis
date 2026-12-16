@@ -1,6 +1,7 @@
 {
   "weather": {
     "label": "Meteo",
+    "nightView": "Vista notturna",
     "choose": "Scegli il meteo",
     "loading": "Verifica del meteo…",
     "unknown": "Sconosciuto",

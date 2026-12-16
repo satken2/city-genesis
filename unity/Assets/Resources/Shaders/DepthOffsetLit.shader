@@ -86,6 +86,55 @@ Shader "Custom/DepthOffsetLit"
         [HideInInspector][NoScaleOffset]unity_ShadowMasks("unity_ShadowMasks", 2DArray) = "" {}
     }
 
+    HLSLINCLUDE
+    // UV4 は BuildingWindowLights が書く壁面上の横位置、階、入居率の画素番号、用途。
+    // 画素番号 0 は窓以外の面。結合後も各棟の位置が残るので、時刻やカメラには依存しない。
+    float _BuildingWindowLevel;
+    Texture2D<float> _BuildingWindowRates;
+
+    float WindowRandom(float3 key)
+    {
+        float3 p = frac(key * float3(0.1031, 0.1030, 0.0973));
+        p += dot(p, p.yzx + 33.33);
+        return frac((p.x + p.y) * p.z);
+    }
+
+    float3 WindowLight(float4 data)
+    {
+        if (_BuildingWindowLevel <= 0 || data.z < 0.5) return 0;
+        int slot = (int)round(data.z);
+        float occupancy = _BuildingWindowRates.Load(int3(slot % 1024, slot / 1024, 0));
+        if (occupancy <= 0) return 0;
+
+        float kind = round(abs(data.w));
+        bool home = kind == 1, office = kind == 2;
+        float row = floor(data.y);
+        float seed = slot;
+        // 同じ階でも執務区画ごとに照明を分け、階ごとに区切りの位置をずらす。
+        float span = office ? 13.0 : (home ? 3.2 : 6.0);
+        float offset = WindowRandom(float3(seed, row, 1.37));
+        float col = floor(data.x / span + offset);
+        float3 key = float3(col, row, seed);
+        float chance = home ? 0.60 : (office ? 0.30 : (kind == 3 ? 0.70 : 0.48));
+        if (WindowRandom(key) >= occupancy * chance) return 0;
+        float tint = WindowRandom(key + 7.71);
+        // 見上げたときに天井側が明るく、足元には明かりが届きにくい。
+        float intensity = (0.34 + WindowRandom(key + 3.17) * 0.72) * lerp(0.42, 1.25, frac(data.y));
+        float3 warm = lerp(float3(1.0, 0.47, 0.16), float3(1.0, 0.84, 0.62), tint);
+        float3 cool = lerp(float3(0.64, 0.81, 1.0), float3(1.0, 0.95, 0.78), tint);
+        float3 color = home && tint < 0.88 ? warm : (kind == 3 ? float3(1.0, 0.78, 0.53) : cool);
+        if (data.w < 0)
+        {
+            // 高さに合わせて引き伸ばしたガラスや、窓を省略した遠景の壁には階の境と窓枠を残す。
+            float2 pane = abs(frac(float2(data.x / (office ? 2.0 : 3.2), data.y)) - 0.5);
+            float2 border = office ? float2(0.46, 0.34) : float2(0.34, 0.28);
+            float2 mask = 1.0 - smoothstep(border - 0.07, border + 0.025, pane);
+            intensity *= mask.x * mask.y;
+        }
+        return color * (intensity * _BuildingWindowLevel);
+    }
+    ENDHLSL
+
     SubShader
     {
         // Universal Pipeline tag is required. If Universal render pipeline is not set in the graphics settings
@@ -126,8 +175,8 @@ Shader "Custom/DepthOffsetLit"
 
             // -------------------------------------
             // Shader Stages
-            #pragma vertex LitPassVertex
-            #pragma fragment LitPassFragment
+            #pragma vertex CityLitVertex
+            #pragma fragment CityLitFragment
 
             // -------------------------------------
             // Material Keywords
@@ -190,6 +239,34 @@ Shader "Custom/DepthOffsetLit"
 
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitForwardPass.hlsl"
+
+            Varyings CityLitVertex(Attributes input, float4 window : TEXCOORD4, out float4 pane : TEXCOORD4)
+            {
+                pane = window;
+                return LitPassVertex(input);
+            }
+
+            void CityLitFragment(Varyings input, float4 pane : TEXCOORD4, out half4 color : SV_Target0
+            #ifdef _WRITE_RENDERING_LAYERS
+                , out uint layers : SV_Target1
+            #endif
+            )
+            {
+            #ifdef _WRITE_RENDERING_LAYERS
+                LitPassFragment(input, color, layers);
+            #else
+                LitPassFragment(input, color);
+            #endif
+                if (_BuildingWindowLevel <= 0 || pane.z < 0.5) return;
+                // URP が合成済みの霧の色はそのままに、窓の光だけを同じ透過率で加算する。
+            #ifdef _ADDITIONAL_LIGHTS_VERTEX
+                half fog = input.fogFactorAndVertexLight.x;
+            #else
+                half fog = input.fogFactor;
+            #endif
+                fog = InitializeInputDataFog(float4(input.positionWS, 1.0), fog);
+                color.rgb += MixFogColor(WindowLight(pane), half3(0,0,0), fog);
+            }
             ENDHLSL
         }
 
@@ -270,8 +347,8 @@ Shader "Custom/DepthOffsetLit"
 
             // -------------------------------------
             // Shader Stages
-            #pragma vertex LitGBufferPassVertex
-            #pragma fragment LitGBufferPassFragment
+            #pragma vertex CityGBufferVertex
+            #pragma fragment CityGBufferFragment
 
             // -------------------------------------
             // Material Keywords
@@ -330,6 +407,19 @@ Shader "Custom/DepthOffsetLit"
             // Includes
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitGBufferPass.hlsl"
+
+            Varyings CityGBufferVertex(Attributes input, float4 window : TEXCOORD4, out float4 pane : TEXCOORD10)
+            {
+                pane = window;
+                return LitGBufferPassVertex(input);
+            }
+
+            GBufferFragOutput CityGBufferFragment(Varyings input, float4 pane : TEXCOORD10)
+            {
+                GBufferFragOutput output = LitGBufferPassFragment(input);
+                output.color.rgb += WindowLight(pane);
+                return output;
+            }
             ENDHLSL
         }
 

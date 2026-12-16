@@ -1,6 +1,7 @@
 {
   "weather": {
     "label": "Thời tiết",
+    "nightView": "Cảnh đêm",
     "choose": "Chọn thời tiết",
     "loading": "Đang kiểm tra thời tiết…",
     "unknown": "Không rõ",

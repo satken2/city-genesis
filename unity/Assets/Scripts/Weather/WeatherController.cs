@@ -56,6 +56,10 @@ public sealed class WeatherController : MonoBehaviour
     private ReflectionProbe reflection;
     private WeatherPrecipitation precipitation;
     private bool aerialLook;
+    // 夜景は時計とは独立した表示指定。エポックの暗転は常に Clock.FadeAlpha だけで制御する。
+    private bool nightView;
+    private float nightBlend;
+    private const float NightTransitionSeconds = 1.5f;
 
     public const float SunRotationIntervalSeconds = 5f;
     private const float ClockToleranceSeconds = 0.5f; // Drift from the UI's local countdown tolerated before resending clock:state.
@@ -64,7 +68,9 @@ public sealed class WeatherController : MonoBehaviour
     private static readonly float ClearIntensity = WeatherPreset.All[WeatherPreset.IndexOf("clear")].Intensity;
     private static readonly int SunScatterId = Shader.PropertyToID("_SunScatterFraction");
     private static readonly Color LowSunZenith = Hex("696E9B"), LowSunHorizon = Hex("ECA68D"), LowSunLight = Hex("FFA477"), LowSunCloud = Hex("EDB7AB");
-    private static readonly Color NightZenith = Hex("05070D"), NightHorizon = Hex("0B1019"), NightCloud = Hex("0C1018");
+    private static readonly Color NightZenith = Hex("101C39"), NightHorizon = Hex("445779"), NightCloud = Hex("4C6082");
+    private static readonly Color MoonLight = Hex("A6C7FF");
+    private static readonly Quaternion MoonRotation = Quaternion.Euler(39f, 142f, 0f);
 
     private sealed class CityResponse { public CityState city; }
     private sealed class CityState { public int? epoch; public WeatherClimateSettings climate; public int? current_date; }
@@ -167,7 +173,10 @@ public sealed class WeatherController : MonoBehaviour
         }
         UpdateEpochClock(executing);
         AdvanceWeather(seconds);
+        float previous = nightBlend;
+        nightBlend = Mathf.MoveTowards(nightBlend, nightView ? 1f : 0f, seconds / NightTransitionSeconds);
         ApplyEnvironment();
+        if (previous != nightBlend && (nightBlend == 0f || nightBlend == 1f)) probeAt = 0f;
         fadeOverlay.alpha = Clock.FadeAlpha;
         // 黒い画面を1フレーム描いてから通知し、結果ウィンドウが日没を覆わないようにする。
         if (presentationId != null && !darkenedSent && blackFrame >= 0 && Time.frameCount > blackFrame)
@@ -200,6 +209,7 @@ public sealed class WeatherController : MonoBehaviour
                 ipc.OnEpochExecuting += SetEpochExecuting;
                 ipc.OnWeatherQuery += PublishWeather;
                 ipc.OnWeatherSet += SetWeatherFromUi;
+                ipc.OnNightViewSet += SetNightView;
                 ipc.OnClockSet += SetClock;
                 ipc.OnClockExtend += ExtendClock;
                 PublishWeather();
@@ -247,6 +257,8 @@ public sealed class WeatherController : MonoBehaviour
         awaitingDawn = darkenedSent = false;
         blackFrame = -1;
         Clock.StartMorning();
+        nightBlend = 0f;
+        if (nightView) SetNightView(false);
         if (fadeOverlay != null) fadeOverlay.alpha = 0f;
     }
 
@@ -455,6 +467,12 @@ public sealed class WeatherController : MonoBehaviour
         else PublishWeather();
     }
 
+    private void SetNightView(bool enabled)
+    {
+        nightView = enabled;
+        PublishWeather();
+    }
+
     public void PublishWeather()
     {
         if (sky == null || IpcClient.Instance == null) return;
@@ -465,38 +483,42 @@ public sealed class WeatherController : MonoBehaviour
             options[i] = new { id = preset.Id, weight = weights[i], rain = preset.Rain, snow = preset.Snow };
         }
         var current = WeatherPreset.All[CurrentIndex];
-        IpcClient.Instance.EmitWeatherState(current.Id, Locked, current.Rain, current.Snow, options);
+        IpcClient.Instance.EmitWeatherState(current.Id, Locked, current.Rain, current.Snow, options, nightView);
     }
 
     private void ApplyEnvironment()
     {
         Look look = Displayed();
         float phase = aerialLook ? WeatherClock.NoonPhase : Clock.Phase;
-        float elevation = WeatherClock.ElevationAt(phase), darkness = aerialLook ? 0f : Clock.Darkness;
+        float elevation = WeatherClock.ElevationAt(phase);
+        float darkness = aerialLook ? 0f : Mathf.Lerp(Clock.Darkness, 1f, Mathf.SmoothStep(0f, 1f, nightBlend));
         // Blend toward sunset colors as the sun lowers, and night colors during darkness/twilight. Thick cloud weakens sunset coloration.
         float golden = (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(2f, 22f, elevation))) * (1f - 0.8f * look.Coverage);
         Color zenith = Color.Lerp(Color.Lerp(look.Zenith, LowSunZenith, golden), NightZenith, darkness);
         Color horizon = Color.Lerp(Color.Lerp(look.Horizon, LowSunHorizon, golden), NightHorizon, darkness);
         Color cloudColor = Color.Lerp(Color.Lerp(look.Cloud, LowSunCloud, golden), NightCloud, darkness);
         Color sunlight = Color.Lerp(look.Sun, LowSunLight, golden);
-        // Remove direct light just below the horizon; represent post-sunset glow only through sky colors. Low sun weakens through its longer atmospheric path.
+        // 太陽が低くなると大気を通る距離が延び、地平線を越えるまでに直射日光が弱まる。
         float daylight = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-3f, 5f, elevation)) * (1f - darkness);
         float lowSun = Mathf.Lerp(0.6f, 1f, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, 30f, elevation)));
         // Snap directional light rotation to discrete intervals during normal daytime to prevent continuous shadow-map texel swimming;
         // keep epoch sunset/sunrise transitions and aerial captures exact.
         float lightPhase = Clock.IsPresenting || aerialLook ? phase : SnapSunPhase(phase);
         // Bearing points toward the sun, whereas Light.forward follows the light, so reverse it. Do not illuminate from below the horizon.
-        sun.transform.rotation = Quaternion.Euler(Mathf.Max(WeatherClock.ElevationAt(lightPhase), 2f), WeatherClock.AzimuthAt(lightPhase) + 180f, 0f);
-        sun.color = sunlight;
+        // 夕暮れの最後に同じ平行光を月明かりへ移す。空の太陽と影は日光とともに消す。
+        var sunRotation = Quaternion.Euler(Mathf.Max(WeatherClock.ElevationAt(lightPhase), 2f), WeatherClock.AzimuthAt(lightPhase) + 180f, 0f);
+        float moon = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.72f, 1f, darkness));
+        sun.transform.rotation = Quaternion.Slerp(sunRotation, MoonRotation, moon);
+        sun.color = Color.Lerp(sunlight, MoonLight, moon);
         // Exposure is fixed, so lift light falling on the city under cloud like the eye adapts; the sky keeps its own colors.
         float adaptation = Mathf.Pow(ClearIntensity / look.Intensity, AdaptationExponent);
-        sun.intensity = look.Intensity * lowSun * daylight * adaptation;
+        sun.intensity = look.Intensity * lowSun * daylight * adaptation + moon * Mathf.Lerp(0.17f, 0.045f, look.Coverage);
         NightLights.SetLevel(darkness);
         var shadows = !GraphicsConfig.SunShadows ? LightShadows.None : GraphicsConfig.SoftShadows ? LightShadows.Soft : LightShadows.Hard;
         if (sun.shadows != shadows) sun.shadows = shadows;
-        sun.shadowStrength = look.Shadow * daylight;
+        sun.shadowStrength = look.Shadow * daylight * (1f - moon);
         // Shadow strength is the fraction of sunlight arriving as a point source; clouds diffuse the rest, which water does not reflect sharply.
-        Shader.SetGlobalFloat(SunScatterId, 1f - look.Shadow);
+        Shader.SetGlobalFloat(SunScatterId, 1f - look.Shadow * (1f - moon));
         sky.SetColor("_Zenith", zenith);
         sky.SetColor("_Horizon", horizon);
         sky.SetColor("_SunColor", sunlight * (1f - darkness));
@@ -512,6 +534,8 @@ public sealed class WeatherController : MonoBehaviour
         // Skylight comes from the upper hemisphere and the ground returns only skylight from below: ambient light shows only in shadow,
         // where the surrounding ground is shaded too. A hemisphere of value S on upward faces evaluates to S(1+n.y)/2, which SH L0 and L1y represent exactly.
         Color skylight = (horizon.linear * Mathf.Lerp(0.28f, 0.48f, look.Coverage) + zenith.linear * 0.12f) * adaptation;
+        // 夜空と環境光の明るさを分け、無灯火の土地でも斜面や日陰の壁を見分けられるようにする。
+        skylight = Color.Lerp(skylight, new Color(0.128f, 0.178f, 0.276f), darkness);
         Color bounce = skylight * GroundAlbedo;
         var ambient = new SphericalHarmonicsL2();
         for (int c = 0; c < 3; c++)
@@ -525,10 +549,13 @@ public sealed class WeatherController : MonoBehaviour
         float altitude = Camera.main != null ? Mathf.Max(0f, Camera.main.transform.position.y) : 0f;
         float fogEnd = 1400f * Mathf.Pow(12f, clearness) + altitude * 4.5f * clearness;
         float fogStart = Mathf.Min(fogEnd * 0.15f + altitude * 1.5f * clearness, fogEnd * 0.7f);
+        // 夜は近くから薄く霞ませ、手前の街並みと遠くの点灯を分ける。上空では地表までの距離を確保する。
+        fogStart = Mathf.Lerp(fogStart, Mathf.Min(fogStart, 60f + altitude), darkness);
+        fogEnd = Mathf.Lerp(fogEnd, Mathf.Min(fogEnd, 2300f + altitude * 4f), darkness);
         RenderSettings.fogColor = horizon;
         RenderSettings.fogStartDistance = fogStart;
         RenderSettings.fogEndDistance = fogEnd;
-        precipitation.SetLevels(look.Rain, look.Snow, 1f - darkness);
+        precipitation.SetLevels(look.Rain, look.Snow, Mathf.Lerp(1f, 0.42f, darkness));
     }
 
     /// <summary>Sky reflections and cloud shadows are expensive to rebuild, so update only after sufficient change and at fixed intervals.</summary>
@@ -637,6 +664,7 @@ public sealed class WeatherController : MonoBehaviour
         ipc.OnEpochExecuting -= SetEpochExecuting;
         ipc.OnWeatherQuery -= PublishWeather;
         ipc.OnWeatherSet -= SetWeatherFromUi;
+        ipc.OnNightViewSet -= SetNightView;
         ipc.OnClockSet -= SetClock;
         ipc.OnClockExtend -= ExtendClock;
     }

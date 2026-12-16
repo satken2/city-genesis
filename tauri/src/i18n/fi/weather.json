@@ -1,6 +1,7 @@
 {
   "weather": {
     "label": "Sää",
+    "nightView": "Yönäkymä",
     "choose": "Valitse sää",
     "loading": "Tarkistetaan säätä…",
     "unknown": "Tuntematon",

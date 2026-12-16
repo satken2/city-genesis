@@ -270,8 +270,11 @@ public class BuildingManager : BaseApiDataManager
         return LodCamera.InView(position, dimensions.radius);
     }
 
+    private void LateUpdate() => BuildingWindowLights.Upload();
+
     private void OnDestroy()
     {
+        BuildingWindowLights.Clear();
         BuildingRoadAccessIndex.Clear();
         lodCache.Clear();
         TerrainManager.OnTerrainTileReady -= OnTerrainTileReadyHandler;
@@ -1950,6 +1953,7 @@ public class BuildingManager : BaseApiDataManager
         BuildingMeshResult meshResult = new BuildingMeshBuilder().Generate(buildingData, false, DrawLod.Far, separateExterior: true);
         if (buildingData.agent_id == interiorBuildingId)
             BuildingMeshBuilder.OpenInteriorView(meshResult?.Mesh, interiorRight, interiorOpening, interiorForward, interiorBack);
+        BuildingWindowLights.Prepare(meshResult, buildingData, true);
         // Far GameObjects have no colliders, so release the generated collider mesh here.
         if (meshResult?.ColliderMesh != null && meshResult.ColliderMesh != meshResult.Mesh)
             MeshBakeService.Release(meshResult.ColliderMesh);
@@ -2566,7 +2570,7 @@ public class BuildingManager : BaseApiDataManager
                     shared.SetTextureOffset("_BaseMap", src.GetTextureOffset("_MainTex"));
                     if (src.HasProperty("_Color")) shared.SetColor("_BaseColor", src.GetColor("_Color"));
                 }
-                NightLights.Adopt(shared, src);
+                if (!NightLights.IsWindow(src)) NightLights.Adopt(shared, src);
                 depthOffsetMaterials[src] = shared;
             }
             result[i] = shared;
@@ -2699,6 +2703,7 @@ public class BuildingManager : BaseApiDataManager
         renderIdentity.key = renderKey;
         renderIdentity.mesh = meshResult?.Mesh;
         renderIdentity.colliderMesh = colliderMesh;
+        BuildingWindowLights.Prepare(meshResult, buildingData, farShape);
         ReleaseBuildingCpuCopy(meshResult);
         DrawLodStats.AddGenerationMs(DrawLodStats.Category.Building, genWatch.Elapsed.TotalMilliseconds);
         DrawLodInfo lodInfo = DrawLodInfo.Ensure(buildingGO);

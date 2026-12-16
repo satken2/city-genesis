@@ -81,6 +81,7 @@ public sealed class CityDataCache : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+        buildings.Updated = BuildingWindowLights.Refresh;
         parcels.Removed = id => parcelObstacles.Remove(id);
         paths.Removed = id => pathObstacles.Remove(id);
     }
@@ -122,6 +123,8 @@ public sealed class CityDataCache : MonoBehaviour
         generation++;
         if (syncCoroutine != null) RenderWorkScheduler.Stop(this, syncCoroutine);
         syncCoroutine = null;
+        // 通常の建物だけを再描画するときには、超遠景のメッシュが引き続き同じ画素を参照する。
+        BuildingWindowLights.Clear();
         buildings.Clear(); paths.Clear(); parcels.Clear(); nodes.Clear(); scatters.Clear(); instances.Clear();
         water.Clear(); parcelObstacles.Clear(); pathObstacles.Clear(); motion.Clear(); motionPending.Clear();
         MotionActiveHours = 0;
@@ -577,6 +580,7 @@ public sealed class CityDataCache : MonoBehaviour
         private readonly Dictionary<Vector2Int, HashSet<int>> grid = new();
         /// <summary>Called with the ID whenever its record leaves the table, including just before a new record takes its place in Put.</summary>
         public Action<int> Removed;
+        public Action<T> Updated;
 
         public SpatialTable(Func<T, int> idOf, Func<T, int> versionOf, Func<T, Rect?> boundsOf)
         {
@@ -608,6 +612,7 @@ public sealed class CityDataCache : MonoBehaviour
             int id = idOf(item);
             Remove(id);
             rows[id] = item;
+            Updated?.Invoke(item);
             Rect? b = boundsOf(item);
             if (!b.HasValue) return;
             bounds[id] = b.Value;
@@ -630,7 +635,9 @@ public sealed class CityDataCache : MonoBehaviour
         public void Replace(T item)
         {
             int id = idOf(item);
-            if (rows.ContainsKey(id)) rows[id] = item;
+            if (!rows.ContainsKey(id)) return;
+            rows[id] = item;
+            Updated?.Invoke(item);
         }
 
         public void Remove(int id)

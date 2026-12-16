@@ -1,6 +1,7 @@
 {
   "weather": {
     "label": "天気",
+    "nightView": "夜景表示",
     "choose": "天気を選択",
     "loading": "天気を確認中…",
     "unknown": "不明",

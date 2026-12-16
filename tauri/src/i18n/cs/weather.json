@@ -1,6 +1,7 @@
 {
   "weather": {
     "label": "Počasí",
+    "nightView": "Noční pohled",
     "choose": "Vybrat počasí",
     "loading": "Zjišťuje se počasí…",
     "unknown": "Neznámé",

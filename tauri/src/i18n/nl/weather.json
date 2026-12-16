@@ -1,6 +1,7 @@
 {
   "weather": {
     "label": "Weer",
+    "nightView": "Nachtweergave",
     "choose": "Weer kiezen",
     "loading": "Weer wordt opgehaald…",
     "unknown": "Onbekend",

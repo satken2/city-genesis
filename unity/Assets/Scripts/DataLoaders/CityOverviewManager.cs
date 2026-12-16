@@ -364,22 +364,19 @@ public class CityOverviewManager : MonoBehaviour
         return chunk;
     }
 
-    /// <summary>A building that is mostly ground from afar gets no box; the terrain stands for it (<see cref="BuildingMeshBuilder.IsGroundFromAfar"/>).</summary>
-    private static bool IsGroundFromAfar(int variant)
-    {
-        var master = MasterDataStore.Instance != null && MasterDataStore.Instance.IsInitialized ? MasterDataStore.Instance.GetAgentMaster(variant) : null;
-        return master?.model_type is int type && BuildingMeshBuilder.IsGroundFromAfar(type);
-    }
-
     private IEnumerator BuildBuildingChunk(Chunk chunk, System.Diagnostics.Stopwatch watch)
     {
         Snapshot s = snapshot;
         var vertices = new List<Vector3>();
         var triangles = new List<int>();
+        var windows = new List<Vector4>();
+        var masters = MasterDataStore.Instance;
         foreach (int i in chunk.items)
         {
             int id = s.buildingIds[i];
-            if (shownBuildings.Contains(id) || ObjectVisibilityFilter.IsHidden(InputObjectType.BUILDING, id) || IsGroundFromAfar(s.variants[i])) continue;
+            if (shownBuildings.Contains(id) || ObjectVisibilityFilter.IsHidden(InputObjectType.BUILDING, id)) continue;
+            var master = masters != null && masters.IsInitialized ? masters.GetAgentMaster(s.variants[i]) : null;
+            if (master?.model_type is int type && BuildingMeshBuilder.IsGroundFromAfar(type)) continue;
             int start = s.polygonOffsets[i], end = s.polygonOffsets[i + 1];
             if (end - start < 3) continue;
             var footprint = new Vector2[end - start];
@@ -388,7 +385,11 @@ public class CityOverviewManager : MonoBehaviour
             float height = BuildingMeshBuilder.GetFarBoxHeight(s.variants[i], s.landmarks[i], s.floors[i], s.statuses[i]) * BOX_SHRINK;
             float x = s.centers[2 * i], z = s.centers[2 * i + 1];
             float baseY = float.IsNaN(s.bases[i]) ? GroundHeight(x, z) : s.bases[i];
-            BuildingMeshBuilder.AppendExtrudedFootprint(footprint, height, new Vector3(x, baseY, z), vertices, triangles);
+            var center = new Vector3(x, baseY, z);
+            int firstTriangle = triangles.Count;
+            BuildingMeshBuilder.AppendExtrudedFootprint(footprint, height, center, vertices, triangles);
+            BuildingWindowLights.AppendOverview(id, master?.bd_type, s.statuses[i], center, height / Mathf.Max(1, s.floors[i]),
+                vertices, triangles, firstTriangle, windows);
             if (watch.Elapsed.TotalMilliseconds > PerformanceConfig.SliceBudgetMs)
             {
                 yield return RenderWorkScheduler.Continue;
@@ -400,6 +401,7 @@ public class CityOverviewManager : MonoBehaviour
         {
             var mesh = new Mesh { name = "CityOverviewBuildings", indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
             mesh.SetVertices(vertices);
+            mesh.SetUVs(4, windows);
             mesh.SetTriangles(triangles, 0);
             mesh.RecalculateNormals();
             mesh.RecalculateBounds();

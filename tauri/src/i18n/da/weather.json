@@ -1,6 +1,7 @@
 {
   "weather": {
     "label": "Vejr",
+    "nightView": "Natvisning",
     "choose": "Vælg vejr",
     "loading": "Henter vejret…",
     "unknown": "Ukendt",
