@@ -78,7 +78,8 @@
     "autoApprovalTitle": "자동 승인",
     "autoApprovalDescription": "턴이 끝날 때 나오는 제안을 확인 없이 그대로 승인합니다.",
     "autoApproveExpansion": "도로 자동 확장 승인",
-    "autoApproveFacilities": "공공시설 자동 건설 승인"
+    "autoApproveFacilities": "공공시설 자동 건설 승인",
+    "autoApproveFacilityEducation": "초등 교육"
   },
   "publicServiceTrend": {
     "forecast": "수요 전망",

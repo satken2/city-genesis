@@ -1,10 +1,10 @@
 /**
- * End-of-epoch public facility proposal window.
+ * End-of-epoch public facility proposal window (one window per category).
  *
- * Opens when a public service keeps falling short. Lists each proposed facility with the shortage behind it and
- * previews the site, its service range, and the line that connects it to the utility network on the 2D map.
- * OK registers every listed facility; "auto-approve" also turns on the regulation setting that registers future
- * proposals without this window (it can be turned off in the regulations window).
+ * Opens when a public service category keeps falling short. Lists the proposed facilities for that category with the
+ * shortage behind them and previews each site, service range, and utility connection line on the 2D map.
+ * OK registers the listed facilities; "auto-approve" also turns on auto-approval for this category only (toggled in
+ * the regulations window).
  *
  * The window is reused after closing, so internal state and the map view reset whenever proposal_id changes.
  */
@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { describeError } from "../../utils/errors";
+import { facilityProposalCategoryLabel } from "../../utils/facilityProposalCategory";
 import { sendSessionReload } from "../../utils/ipc";
 import { resolveIntlLocale } from "../../utils/locale";
 import { formatExactAmount } from "../../utils/money";
@@ -36,6 +37,7 @@ export type FacilityProposalItem = {
 
 export type FacilityProposal = {
   proposal_id: string;
+  category: string;
   items: FacilityProposalItem[];
   estimated_cost: number;
   bounds: [number, number, number, number];
@@ -137,7 +139,7 @@ export function CityFacilityProposalWindow({ apiBaseUrl, proposal, onClose }: Pr
       await fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/city-development/facility-proposal/dismiss"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ proposal_id: proposalId ?? null, suppress }),
+        body: JSON.stringify({ proposal_id: proposalId ?? null, category: proposal?.category ?? null, suppress }),
       });
     } catch (err) {
       // Close the window even when dismissing fails so it never blocks play.
@@ -146,7 +148,7 @@ export function CityFacilityProposalWindow({ apiBaseUrl, proposal, onClose }: Pr
       setSubmitting(null);
     }
     await onClose();
-  }, [apiBaseUrl, onClose, proposalId, submitting, suppress]);
+  }, [apiBaseUrl, onClose, proposal?.category, proposalId, submitting, suppress]);
 
   const handleApply = useCallback(async (autoApprove: boolean) => {
     if (!proposal || submitting !== null) return;
@@ -157,7 +159,7 @@ export function CityFacilityProposalWindow({ apiBaseUrl, proposal, onClose }: Pr
         await fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/city/regulations"), {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ auto_approve_facilities: true }),
+          body: JSON.stringify({ auto_approve_facilities: { [proposal.category]: true } }),
         });
       }
       await fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/city-development/facility-proposal/apply"), {
@@ -204,9 +206,12 @@ export function CityFacilityProposalWindow({ apiBaseUrl, proposal, onClose }: Pr
         ? t("cityDevelopment.facilityProposal.reasonSchool", { count: item.count })
         : t("cityDevelopment.facilityProposal.reasonShort", { percent: Math.round(item.ratio * 100) });
 
+  const categoryLabel = facilityProposalCategoryLabel(proposal.category, masterData, t);
+
   return (
     <div className="expansion-proposal">
       <header className="expansion-proposal__header">
+        <h2 className="expansion-proposal__category">{categoryLabel}</h2>
         <p className="expansion-proposal__message">{t("cityDevelopment.facilityProposal.message")}</p>
         <ul className="expansion-proposal__items">
           {proposal.items.map((item, index) => (

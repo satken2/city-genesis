@@ -78,7 +78,8 @@
     "autoApprovalTitle": "Автоматично одобрение",
     "autoApprovalDescription": "Предложенията в края на всеки ход се одобряват без потвърждение.",
     "autoApproveExpansion": "Одобрявай автоматичното разширяване на пътища",
-    "autoApproveFacilities": "Одобрявай автоматичното строителство на обществени обекти"
+    "autoApproveFacilities": "Одобрявай автоматичното строителство на обществени обекти",
+    "autoApproveFacilityEducation": "Основно образование"
   },
   "publicServiceTrend": {
     "forecast": "Прогноза за търсенето",

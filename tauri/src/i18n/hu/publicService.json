@@ -78,7 +78,8 @@
     "autoApprovalTitle": "Automatikus jóváhagyás",
     "autoApprovalDescription": "A körök végén megjelenő javaslatokat kérdés nélkül jóváhagyja.",
     "autoApproveExpansion": "Az automatikus útbővítés jóváhagyása",
-    "autoApproveFacilities": "A közlétesítmények automatikus építésének jóváhagyása"
+    "autoApproveFacilities": "A közlétesítmények automatikus építésének jóváhagyása",
+    "autoApproveFacilityEducation": "Alapfokú oktatás"
   },
   "publicServiceTrend": {
     "forecast": "Várható kereslet",

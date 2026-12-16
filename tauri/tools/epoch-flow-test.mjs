@@ -111,7 +111,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
     vm.runInNewContext(code, {
       exports, console: { error: () => {} },
       require: (name) => {
-        if (name.endsWith("/core")) return { invoke: async (_command, args) => { calls.push(args.windowType); } };
+        if (name.endsWith("/core")) return { invoke: async (_command, args) => { calls.push(args.entityId ? `${args.windowType}:${args.entityId}` : args.windowType); } };
         if (name.endsWith("/event")) return { emit: async (event) => {
           calls.push(event);
           if (scenario === "result-error") throw new Error("cannot show results");
@@ -189,6 +189,10 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
     resolveCore({
       epoch: 3, current_date: 123, epoch_report: scenario === "no-report" ? undefined : {},
       completed_quests: [{ id: 1, name: "q", notify: "modal" }], expansion_proposal: { roads: [] },
+      facility_proposals: [
+        { proposal_id: "fp-1", category: "303", items: [], estimated_cost: 0, bounds: [0, 0, 1, 1], cooldown_epochs: 5 },
+        { proposal_id: "fp-2", category: "education", items: [], estimated_cost: 0, bounds: [0, 0, 1, 1], cooldown_epochs: 5 },
+      ],
     });
     await flush();
     if (scenario !== "sunset-error") {
@@ -204,7 +208,15 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
     assert.equal(finishes, cancelled ? 0 : 1);
     assert.equal(autosaves, scenario === "autosave-off" ? 0 : 1);
     if (scenario === "success") {
-      assert.deepEqual(calls.slice(-5), ["epoch:result", "quest_complete", "achievements", "city_expansion_proposal", "finish"]);
+      assert.deepEqual(calls.slice(-7), [
+        "epoch:result",
+        "quest_complete",
+        "achievements",
+        "city_expansion_proposal",
+        "city_facility_proposal:303",
+        "city_facility_proposal:education",
+        "finish",
+      ]);
     }
   }
 }

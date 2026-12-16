@@ -78,7 +78,8 @@
     "autoApprovalTitle": "الموافقة التلقائية",
     "autoApprovalDescription": "تتم الموافقة على المقترحات المقدمة في نهاية كل جولة دون تأكيد.",
     "autoApproveExpansion": "الموافقة على التوسعة التلقائية للطرق",
-    "autoApproveFacilities": "الموافقة على البناء التلقائي للمنشآت العامة"
+    "autoApproveFacilities": "الموافقة على البناء التلقائي للمنشآت العامة",
+    "autoApproveFacilityEducation": "التعليم الابتدائي"
   },
   "publicServiceTrend": {
     "forecast": "الطلب المتوقع",

@@ -78,7 +78,8 @@
     "autoApprovalTitle": "Tự động phê duyệt",
     "autoApprovalDescription": "Các đề xuất vào cuối mỗi lượt sẽ được phê duyệt mà không cần xác nhận.",
     "autoApproveExpansion": "Phê duyệt tự động mở rộng đường",
-    "autoApproveFacilities": "Phê duyệt tự động xây công trình công cộng"
+    "autoApproveFacilities": "Phê duyệt tự động xây công trình công cộng",
+    "autoApproveFacilityEducation": "Giáo dục phổ thông"
   },
   "publicServiceTrend": {
     "forecast": "Nhu cầu dự kiến",

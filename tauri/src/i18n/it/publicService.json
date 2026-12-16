@@ -78,7 +78,8 @@
     "autoApprovalTitle": "Approvazione automatica",
     "autoApprovalDescription": "Le proposte di fine turno vengono approvate senza chiedere conferma.",
     "autoApproveExpansion": "Approva l'espansione automatica delle strade",
-    "autoApproveFacilities": "Approva la costruzione automatica di strutture pubbliche"
+    "autoApproveFacilities": "Approva la costruzione automatica di strutture pubbliche",
+    "autoApproveFacilityEducation": "Istruzione primaria"
   },
   "publicServiceTrend": {
     "forecast": "Domanda prevista",

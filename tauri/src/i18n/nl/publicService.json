@@ -78,7 +78,8 @@
     "autoApprovalTitle": "Automatische goedkeuring",
     "autoApprovalDescription": "Voorstellen aan het einde van elke beurt worden zonder bevestiging goedgekeurd.",
     "autoApproveExpansion": "Automatische wegenuitbreiding goedkeuren",
-    "autoApproveFacilities": "Automatische bouw van openbare voorzieningen goedkeuren"
+    "autoApproveFacilities": "Automatische bouw van openbare voorzieningen goedkeuren",
+    "autoApproveFacilityEducation": "Basisonderwijs"
   },
   "publicServiceTrend": {
     "forecast": "Verwachte vraag",

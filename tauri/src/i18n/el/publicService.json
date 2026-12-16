@@ -78,7 +78,8 @@
     "autoApprovalTitle": "Αυτόματη έγκριση",
     "autoApprovalDescription": "Οι προτάσεις στο τέλος κάθε γύρου εγκρίνονται χωρίς επιβεβαίωση.",
     "autoApproveExpansion": "Έγκριση αυτόματης επέκτασης δρόμων",
-    "autoApproveFacilities": "Έγκριση αυτόματης κατασκευής δημόσιων εγκαταστάσεων"
+    "autoApproveFacilities": "Έγκριση αυτόματης κατασκευής δημόσιων εγκαταστάσεων",
+    "autoApproveFacilityEducation": "Βασική εκπαίδευση"
   },
   "publicServiceTrend": {
     "forecast": "Πρόβλεψη ζήτησης",

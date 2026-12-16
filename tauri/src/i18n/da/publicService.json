@@ -78,7 +78,8 @@
     "autoApprovalTitle": "Automatisk godkendelse",
     "autoApprovalDescription": "Forslag i slutningen af hver runde godkendes uden at spørge.",
     "autoApproveExpansion": "Godkend automatisk vejudbygning",
-    "autoApproveFacilities": "Godkend automatisk opførelse af offentlige anlæg"
+    "autoApproveFacilities": "Godkend automatisk opførelse af offentlige anlæg",
+    "autoApproveFacilityEducation": "Grunduddannelse"
   },
   "publicServiceTrend": {
     "forecast": "Forventet efterspørgsel",

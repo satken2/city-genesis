@@ -78,7 +78,8 @@
     "autoApprovalTitle": "อนุมัติอัตโนมัติ",
     "autoApprovalDescription": "อนุมัติข้อเสนอที่เกิดขึ้นเมื่อจบแต่ละเทิร์นโดยไม่ต้องยืนยัน",
     "autoApproveExpansion": "อนุมัติการขยายถนนอัตโนมัติ",
-    "autoApproveFacilities": "อนุมัติการสร้างอาคารสาธารณะอัตโนมัติ"
+    "autoApproveFacilities": "อนุมัติการสร้างอาคารสาธารณะอัตโนมัติ",
+    "autoApproveFacilityEducation": "การศึกษาขั้นพื้นฐาน"
   },
   "publicServiceTrend": {
     "forecast": "ความต้องการที่คาดการณ์",

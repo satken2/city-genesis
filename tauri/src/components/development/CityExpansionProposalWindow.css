@@ -20,6 +20,13 @@
   padding: 0.9rem 1.1rem 0.75rem;
 }
 
+.expansion-proposal__category {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ui-text);
+}
+
 .expansion-proposal__message {
   margin: 0;
   color: var(--ui-text);

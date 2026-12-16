@@ -78,7 +78,8 @@
     "autoApprovalTitle": "Aprobare automată",
     "autoApprovalDescription": "Propunerile de la sfârșitul fiecărei ture sunt aprobate fără confirmare.",
     "autoApproveExpansion": "Aprobă extinderea automată a drumurilor",
-    "autoApproveFacilities": "Aprobă construcția automată a facilităților publice"
+    "autoApproveFacilities": "Aprobă construcția automată a facilităților publice",
+    "autoApproveFacilityEducation": "Învățământ primar"
   },
   "publicServiceTrend": {
     "forecast": "Cerere estimată",

@@ -78,7 +78,8 @@
     "autoApprovalTitle": "Auto-Approval",
     "autoApprovalDescription": "Approve the proposals made at the end of each turn without asking.",
     "autoApproveExpansion": "Approve automatic road expansion",
-    "autoApproveFacilities": "Approve automatic public facility construction"
+    "autoApproveFacilities": "Approve automatic public facility construction",
+    "autoApproveFacilityEducation": "Primary Education"
   },
   "publicServiceTrend": {
     "forecast": "Demand forecast",

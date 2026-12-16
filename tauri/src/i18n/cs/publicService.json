@@ -78,7 +78,8 @@
     "autoApprovalTitle": "Automatické schvalování",
     "autoApprovalDescription": "Návrhy na konci každého kola se schválí bez potvrzení.",
     "autoApproveExpansion": "Schvalovat automatické rozšiřování silnic",
-    "autoApproveFacilities": "Schvalovat automatickou výstavbu veřejných zařízení"
+    "autoApproveFacilities": "Schvalovat automatickou výstavbu veřejných zařízení",
+    "autoApproveFacilityEducation": "Základní vzdělání"
   },
   "publicServiceTrend": {
     "forecast": "Odhad poptávky",

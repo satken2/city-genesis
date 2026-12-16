@@ -78,7 +78,8 @@
     "autoApprovalTitle": "自动批准",
     "autoApprovalDescription": "回合结束时提出的建议将不经确认直接批准。",
     "autoApproveExpansion": "批准道路自动扩展",
-    "autoApproveFacilities": "批准公共设施自动建设"
+    "autoApproveFacilities": "批准公共设施自动建设",
+    "autoApproveFacilityEducation": "初等教育"
   },
   "publicServiceTrend": {
     "forecast": "需求预测",

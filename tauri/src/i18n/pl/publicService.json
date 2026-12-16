@@ -78,7 +78,8 @@
     "autoApprovalTitle": "Automatyczne zatwierdzanie",
     "autoApprovalDescription": "Propozycje z końca każdej tury są zatwierdzane bez pytania.",
     "autoApproveExpansion": "Zatwierdzaj automatyczną rozbudowę dróg",
-    "autoApproveFacilities": "Zatwierdzaj automatyczną budowę obiektów publicznych"
+    "autoApproveFacilities": "Zatwierdzaj automatyczną budowę obiektów publicznych",
+    "autoApproveFacilityEducation": "Edukacja podstawowa"
   },
   "publicServiceTrend": {
     "forecast": "Prognoza popytu",

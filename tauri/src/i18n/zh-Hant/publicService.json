@@ -78,7 +78,8 @@
     "autoApprovalTitle": "自動核准",
     "autoApprovalDescription": "回合結束時提出的建議將不經確認直接核准。",
     "autoApproveExpansion": "核准道路自動擴展",
-    "autoApproveFacilities": "核准公共設施自動建設"
+    "autoApproveFacilities": "核准公共設施自動建設",
+    "autoApproveFacilityEducation": "初等教育"
   },
   "publicServiceTrend": {
     "forecast": "需求預測",

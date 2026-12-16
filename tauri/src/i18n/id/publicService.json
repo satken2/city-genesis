@@ -78,7 +78,8 @@
     "autoApprovalTitle": "Persetujuan otomatis",
     "autoApprovalDescription": "Usulan di akhir setiap giliran disetujui tanpa konfirmasi.",
     "autoApproveExpansion": "Setujui perluasan jalan otomatis",
-    "autoApproveFacilities": "Setujui pembangunan fasilitas umum otomatis"
+    "autoApproveFacilities": "Setujui pembangunan fasilitas umum otomatis",
+    "autoApproveFacilityEducation": "Pendidikan dasar"
   },
   "publicServiceTrend": {
     "forecast": "Perkiraan permintaan",

@@ -78,7 +78,8 @@
     "autoApprovalTitle": "自動承認",
     "autoApprovalDescription": "ターンの終わりに出る提案を、確認せずにそのまま承認します。",
     "autoApproveExpansion": "道路の自動拡張を承認する",
-    "autoApproveFacilities": "公共施設の自動建設を承認する"
+    "autoApproveFacilities": "公共施設の自動建設を承認する",
+    "autoApproveFacilityEducation": "初等教育"
   },
   "publicServiceTrend": {
     "forecast": "需要見込み",

@@ -34,7 +34,7 @@ type EpochResponse = {
   completed_quests?: QuestNotification[];
   failed_quests?: QuestNotification[];
   expansion_proposal?: ExpansionProposal | null;
-  facility_proposal?: FacilityProposal | null;
+  facility_proposals?: FacilityProposal[];
 };
 
 /**
@@ -148,10 +148,11 @@ export async function executeEpochs(options: {
         params: { extra: { proposal: data.expansion_proposal } },
       });
     }
-    if (data.facility_proposal) {
+    for (const proposal of data.facility_proposals ?? []) {
       await invoke("open_registered_window", {
         windowType: "city_facility_proposal",
-        params: { extra: { proposal: data.facility_proposal } },
+        entityId: proposal.category,
+        params: { extra: { proposal } },
       });
     }
     await presentation.finish();

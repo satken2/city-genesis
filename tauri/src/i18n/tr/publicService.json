@@ -78,7 +78,8 @@
     "autoApprovalTitle": "Otomatik onay",
     "autoApprovalDescription": "Her turun sonunda gelen öneriler sorulmadan onaylanır.",
     "autoApproveExpansion": "Otomatik yol genişletmeyi onayla",
-    "autoApproveFacilities": "Otomatik kamu tesisi inşasını onayla"
+    "autoApproveFacilities": "Otomatik kamu tesisi inşasını onayla",
+    "autoApproveFacilityEducation": "İlköğretim"
   },
   "publicServiceTrend": {
     "forecast": "Talep tahmini",

@@ -78,7 +78,8 @@
     "autoApprovalTitle": "Automatiskt godkännande",
     "autoApprovalDescription": "Förslag i slutet av varje omgång godkänns utan att fråga.",
     "autoApproveExpansion": "Godkänn automatisk vägutbyggnad",
-    "autoApproveFacilities": "Godkänn automatiskt byggande av offentliga anläggningar"
+    "autoApproveFacilities": "Godkänn automatiskt byggande av offentliga anläggningar",
+    "autoApproveFacilityEducation": "Grundutbildning"
   },
   "publicServiceTrend": {
     "forecast": "Prognos för efterfrågan",

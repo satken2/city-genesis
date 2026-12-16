@@ -78,7 +78,8 @@
     "autoApprovalTitle": "Automatische Genehmigung",
     "autoApprovalDescription": "Vorschläge am Ende jeder Runde werden ohne Rückfrage genehmigt.",
     "autoApproveExpansion": "Automatischen Straßenausbau genehmigen",
-    "autoApproveFacilities": "Automatischen Bau öffentlicher Einrichtungen genehmigen"
+    "autoApproveFacilities": "Automatischen Bau öffentlicher Einrichtungen genehmigen",
+    "autoApproveFacilityEducation": "Grundbildung"
   },
   "publicServiceTrend": {
     "forecast": "Nachfrageprognose",

@@ -43,16 +43,14 @@ export type RegulationsData = {
   livelihood_assistance_ratio: number;
   // Register end-of-epoch proposals without asking
   auto_approve_expansion: boolean;
-  auto_approve_facilities: boolean;
+  auto_approve_facilities: Record<string, boolean>; // category key (product ID string or "education") → auto-approve
 };
 
 /** Draft auto-approval settings for end-of-epoch proposals. */
 export type AutoApprovalRegulations = {
   auto_approve_expansion: boolean;
-  auto_approve_facilities: boolean;
+  auto_approve_facilities: Record<string, boolean>;
 };
-
-export type AutoApprovalKey = keyof AutoApprovalRegulations;
 
 /**
  * Draft social security policy values.

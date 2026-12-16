@@ -223,7 +223,7 @@
     "width": 820,
     "height": 680,
     "resizable": true,
-    "policy": "single",
+    "policy": "single_per_entity",
     "empty_shell": false,
     "actions": []
   },

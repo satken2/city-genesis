@@ -24,7 +24,6 @@ import tabSound from "../../assets/sounds/object-5.opus";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import type { PathMasterEntry } from "../../types";
 import type {
-  AutoApprovalKey,
   AutoApprovalRegulations,
   BuildingRegKey,
   CityData,
@@ -38,7 +37,7 @@ import { FALLBACK_SPEED_LIMIT, TrafficTab } from "./tabs/TrafficTab";
 import { BUILDING_REG_KEYS, BuildingRegulationTab, type RepairTarget } from "./tabs/BuildingRegulationTab";
 import { IMMIGRATION_SCALAR_KEYS, ImmigrationTab } from "./tabs/ImmigrationTab";
 import { LaborTab, WELFARE_KEYS, type WelfareKey } from "./tabs/LaborTab";
-import { AUTO_APPROVAL_KEYS, AutomationTab } from "./tabs/AutomationTab";
+import { AutomationTab } from "./tabs/AutomationTab";
 import "./CityRegulationWindow.css";
 import { useHintbarText } from "../../utils/hintbar";
 
@@ -196,7 +195,7 @@ export function CityRegulationWindow({
 
         setCityAutoApproval({
           auto_approve_expansion: regulationsRes.auto_approve_expansion,
-          auto_approve_facilities: regulationsRes.auto_approve_facilities,
+          auto_approve_facilities: { ...regulationsRes.auto_approve_facilities },
         });
         setPendingAutoApproval({});
       } catch (err) {
@@ -273,9 +272,22 @@ export function CityRegulationWindow({
     setPendingWelfare((prev) => ({ ...prev, [key]: apiValue }));
   }, []);
 
-  const handleAutoApprovalChange = useCallback((key: AutoApprovalKey, value: boolean) => {
-    setPendingAutoApproval((prev) => ({ ...prev, [key]: value }));
+  const handleAutoApproveExpansionChange = useCallback((value: boolean) => {
+    setPendingAutoApproval((prev) => ({ ...prev, auto_approve_expansion: value }));
   }, []);
+
+  const handleAutoApproveFacilityChange = useCallback(
+    (category: string, value: boolean) => {
+      setPendingAutoApproval((prev) => {
+        const current = prev.auto_approve_facilities ?? cityAutoApproval?.auto_approve_facilities ?? {};
+        return {
+          ...prev,
+          auto_approve_facilities: { ...current, [category]: value },
+        };
+      });
+    },
+    [cityAutoApproval],
+  );
 
   /* ==== Unsaved change detection ==== */
 
@@ -317,9 +329,18 @@ export function CityRegulationWindow({
       cityWelfare != null &&
       WELFARE_KEYS.some((key) => (pendingWelfare[key] ?? cityWelfare[key]) !== cityWelfare[key]);
 
-    const automation =
-      cityAutoApproval != null &&
-      AUTO_APPROVAL_KEYS.some((key) => (pendingAutoApproval[key] ?? cityAutoApproval[key]) !== cityAutoApproval[key]);
+    let automation = false;
+    if (cityAutoApproval) {
+      automation =
+        (pendingAutoApproval.auto_approve_expansion ?? cityAutoApproval.auto_approve_expansion) !==
+        cityAutoApproval.auto_approve_expansion;
+      const pendingFacilities = pendingAutoApproval.auto_approve_facilities;
+      if (!automation && pendingFacilities) {
+        const cityFacilities = cityAutoApproval.auto_approve_facilities;
+        const allKeys = new Set([...Object.keys(pendingFacilities), ...Object.keys(cityFacilities)]);
+        automation = Array.from(allKeys).some((k) => Boolean(pendingFacilities[k]) !== Boolean(cityFacilities[k]));
+      }
+    }
 
     const workHours = pendingWorkHours != null && pendingWorkHours !== cityRegulations?.work_hours;
     return {
@@ -395,9 +416,10 @@ export function CityRegulationWindow({
         }
       }
       if (cityAutoApproval) {
-        for (const key of AUTO_APPROVAL_KEYS) {
-          regulationPayload[key] = pendingAutoApproval[key] ?? cityAutoApproval[key];
-        }
+        regulationPayload.auto_approve_expansion =
+          pendingAutoApproval.auto_approve_expansion ?? cityAutoApproval.auto_approve_expansion;
+        regulationPayload.auto_approve_facilities =
+          pendingAutoApproval.auto_approve_facilities ?? cityAutoApproval.auto_approve_facilities;
       }
 
       await Promise.all([
@@ -514,7 +536,8 @@ export function CityRegulationWindow({
           <AutomationTab
             cityAutoApproval={cityAutoApproval}
             pendingAutoApproval={pendingAutoApproval}
-            onChange={handleAutoApprovalChange}
+            onExpansionChange={handleAutoApproveExpansionChange}
+            onFacilityCategoryChange={handleAutoApproveFacilityChange}
           />
         )}
       </div>

@@ -78,7 +78,8 @@
     "autoApprovalTitle": "Kelulusan automatik",
     "autoApprovalDescription": "Cadangan pada akhir setiap giliran diluluskan tanpa pengesahan.",
     "autoApproveExpansion": "Luluskan peluasan jalan automatik",
-    "autoApproveFacilities": "Luluskan pembinaan kemudahan awam automatik"
+    "autoApproveFacilities": "Luluskan pembinaan kemudahan awam automatik",
+    "autoApproveFacilityEducation": "Pendidikan rendah"
   },
   "publicServiceTrend": {
     "forecast": "Unjuran permintaan",

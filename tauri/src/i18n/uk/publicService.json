@@ -78,7 +78,8 @@
     "autoApprovalTitle": "Автосхвалення",
     "autoApprovalDescription": "Пропозиції наприкінці кожного ходу схвалюються без підтвердження.",
     "autoApproveExpansion": "Схвалювати автоматичне розширення доріг",
-    "autoApproveFacilities": "Схвалювати автоматичне будівництво муніципальних об'єктів"
+    "autoApproveFacilities": "Схвалювати автоматичне будівництво муніципальних об'єктів",
+    "autoApproveFacilityEducation": "Початкова освіта"
   },
   "publicServiceTrend": {
     "forecast": "Прогноз попиту",
