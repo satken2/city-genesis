@@ -207,7 +207,6 @@ public sealed class WeatherController : MonoBehaviour
                 ipc.OnSessionReset += Suspend;
                 ipc.OnGameEnd += Suspend;
                 ipc.OnGameStart += BeginSession;
-                ipc.OnEpochPrepare += PrepareEpoch;
                 ipc.OnEpochSunset += BeginSunset;
                 ipc.OnEpochExecuting += SetEpochExecuting;
                 ipc.OnWeatherQuery += PublishWeather;
@@ -273,8 +272,6 @@ public sealed class WeatherController : MonoBehaviour
 
     private void RequestCity() { pending = true; retryAt = 0; }
 
-    private void PrepareEpoch(string id) => Clock.BeginExecution(ipc.EpochCount);
-
     private void BeginSunset(string id)
     {
         if (suspended || string.IsNullOrEmpty(id) || presentationId == id) return;
@@ -287,12 +284,8 @@ public sealed class WeatherController : MonoBehaviour
     private void SetEpochExecuting(bool executing)
     {
         if (executing || suspended) return;
-        if (presentationId == null)
-        {
-            // Restore the daytime phase if execution ended before sunset so the countdown does not stay stuck at 0:00.
-            Clock.AbortExecution();
-            return;
-        }
+        // A run that failed before completing has no presentation; the clock returns to the countdown by itself.
+        if (presentationId == null) return;
         bool climateReady = climateReadPresentationId == presentationId && query == null && !pending;
         presentationId = climateReadPresentationId = null;
         if (climateReady)
@@ -308,7 +301,7 @@ public sealed class WeatherController : MonoBehaviour
     {
         // Serialize concurrent requests, retaining reloads received during a fetch as the next request.
         pending = false;
-        // 新しい日付を保証できるのは、エポックの計算完了を知らせる日没要求以降に始めた取得だけ。
+        // 新しい日付を保証できるのは、エポックの計算完了を知らせる暗転要求以降に始めた取得だけ。
         string requestedPresentationId = presentationId;
         bool received = false;
         yield return ApiClient.Get<CityResponse>("/city/", response =>
@@ -666,7 +659,6 @@ public sealed class WeatherController : MonoBehaviour
         ipc.OnSessionReset -= Suspend;
         ipc.OnGameEnd -= Suspend;
         ipc.OnGameStart -= BeginSession;
-        ipc.OnEpochPrepare -= PrepareEpoch;
         ipc.OnEpochSunset -= BeginSunset;
         ipc.OnEpochExecuting -= SetEpochExecuting;
         ipc.OnWeatherQuery -= PublishWeather;

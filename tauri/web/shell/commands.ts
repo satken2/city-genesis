@@ -75,7 +75,7 @@ const commands: Record<string, Command> = {
     const connected = state.graphicConnected;
     if (connected) {
       try {
-        sendUiAction("", null, "epoch:prepare", { id, count: Number(args.count) });
+        sendUiAction("", null, "epoch:prepare", { id });
       } catch (error) {
         finishEpochPresentation(id);
         throw error;

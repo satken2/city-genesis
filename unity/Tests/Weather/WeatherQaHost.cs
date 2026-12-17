@@ -21,8 +21,7 @@ public class IpcClient : MonoBehaviour
     public event Action<string> OnEpochSunset;
     public event Action<bool> OnEpochExecuting;
     public bool EpochExecuting;
-    public int EpochCount = 1;
-    public void Prepare(string id, int count) { EpochExecuting = true; EpochCount = count; OnEpochPrepare?.Invoke(id); }
+    public void Prepare(string id) { EpochExecuting = true; OnEpochPrepare?.Invoke(id); }
     public event Action<float, bool, bool> OnClockSet;
     public int ClockStates, Dues;
     public float ClockRemaining;
@@ -199,7 +198,8 @@ public sealed class WeatherQaHost : MonoBehaviour
         clock.Stopped = false;
         Check(Mathf.Abs(clock.RemainingSeconds - clock.CycleSeconds) < 0.01f, "a cycle counts down its full length from the morning");
         clock.Advance(clock.CycleSeconds * 0.5f, false);
-        Check(Mathf.Abs(clock.RemainingSeconds - clock.CycleSeconds * 0.5f) < 0.01f, "remaining seconds follow the sun");
+        Check(Mathf.Abs(clock.RemainingSeconds - clock.CycleSeconds * 0.5f) < 0.01f && clock.Elevation > 0f && clock.Darkness == 0f,
+            "remaining seconds follow the countdown under the daytime sun");
         float phaseBefore = clock.Phase;
         clock.Paused = true; clock.Advance(100f, false);
         Check(clock.Phase == phaseBefore && !clock.Running, "paused clock holds the time");
@@ -209,41 +209,45 @@ public sealed class WeatherQaHost : MonoBehaviour
         clock.Stopped = false;
         float remainingBefore = clock.RemainingSeconds;
         clock.CycleSeconds *= 2f;
+        clock.Advance(0f, false);
         Check(clock.Phase == phaseBefore && Mathf.Abs(clock.RemainingSeconds - remainingBefore * 2f) < 0.01f, "changing the cycle keeps the sun and rescales the countdown");
-        clock.Advance(clock.CycleSeconds, false);
-        Check(clock.CycleEnded && clock.Phase == WeatherClock.EveningPhase && !clock.Running && clock.RemainingSeconds == 0f
-            && Mathf.Abs(clock.Elevation - WeatherClock.ElevationAt(WeatherClock.MorningPhase)) < 0.01f,
-            "a cycle ends in the evening with the sun as high as it started");
-        clock.Advance(100f, false);
-        Check(clock.CycleEnded && clock.Phase == WeatherClock.EveningPhase, "the evening holds until the next epoch");
         clock.Paused = true;
         float hoursBefore = clock.Hours;
         clock.Step(-3f); Check(Mathf.Abs(clock.Hours - (hoursBefore - 3f)) < 0.01f, "stepping moves by hours");
         clock.Paused = false;
-        var rush = new WeatherClock();
-        rush.BeginExecution(1);
-        rush.Advance(WeatherClock.DefaultEpochSeconds * 0.5f, true);
-        Check(rush.Phase > WeatherClock.MorningPhase && rush.Phase < WeatherClock.EveningPhase && !rush.Running && rush.RemainingSeconds == 0f,
-            "an epoch start moves the sun toward the evening even while stopped");
-        rush.Advance(WeatherClock.DefaultEpochSeconds, true);
-        Check(rush.Phase == WeatherClock.EveningPhase && rush.Elevation > 3f && !rush.CycleEnded,
-            "the running epoch holds the evening with the sun still up, without becoming due again");
-        rush.BeginNight();
-        rush.StartMorning();
-        rush.BeginExecution(2);
-        rush.Advance(WeatherClock.DefaultEpochSeconds * 2.9f, true);
-        Check(rush.Phase < WeatherClock.EveningPhase, "the next run is still lowering the sun before its expected time");
-        rush.Advance(WeatherClock.DefaultEpochSeconds * 0.2f, true);
-        Check(rush.Phase == WeatherClock.EveningPhase, "the next run takes the measured time per epoch for each of its epochs");
+        var night = new WeatherClock { Stopped = false };
+        night.Advance(night.CycleSeconds * (WeatherClock.NightFraction - 0.1f), false);
+        Check(night.Elevation > 3f && night.Darkness == 0f, "the sun is still up shortly before night");
+        night.Advance(night.CycleSeconds * 0.1f + 0.01f, false);
+        Check(Mathf.Approximately(night.Phase, WeatherClock.NightPhase) && night.Darkness == 1f && night.Running && night.RemainingSeconds > 0f,
+            "night falls before the cycle ends and the countdown goes on");
+        night.Advance(night.CycleSeconds, false);
+        Check(night.CycleEnded && night.Darkness == 1f && !night.Running && night.RemainingSeconds == 0f, "a cycle ends at night");
+        night.Advance(100f, false);
+        Check(night.CycleEnded && night.Darkness == 1f, "the night holds until the next epoch");
+        night.Advance(0f, true);
+        night.Advance(100f, true);
+        Check(night.Current == WeatherClock.Stage.Dusk && night.Darkness == 1f && night.FadeAlpha == 0f && !night.CycleEnded,
+            "an epoch started at night stays at night without blacking out or becoming due again");
+        night.BeginNight();
+        night.Advance(WeatherClock.FadeSeconds, true);
+        Check(night.Current == WeatherClock.Stage.Night && night.FadeAlpha == 1f, "an epoch started at night blacks out as soon as it completes");
+        var rush = new WeatherClock { Stopped = false };
+        rush.Advance(rush.CycleSeconds * 0.25f, false);
+        rush.Advance(0f, true);
+        Check(rush.Current == WeatherClock.Stage.Dusk && !rush.Running && rush.RemainingSeconds == 0f && rush.Elevation > 3f,
+            "an epoch started in the day stops the countdown and begins the sunset");
+        rush.Advance(WeatherClock.SunsetSeconds, true);
+        Check(Mathf.Approximately(rush.Phase, WeatherClock.NightPhase) && rush.Darkness == 1f && rush.FadeAlpha == 0f, "the sun sets for the epoch without blacking out");
+        rush.Advance(100f, true);
+        Check(rush.Current == WeatherClock.Stage.Dusk && rush.Darkness == 1f && rush.FadeAlpha == 0f, "the night holds while the epoch runs");
         var aborted = new WeatherClock { Stopped = false };
         aborted.Advance(aborted.CycleSeconds * 0.25f, false);
         float phaseBeforeAbort = aborted.Phase;
-        aborted.BeginExecution(1);
-        aborted.Advance(WeatherClock.DefaultEpochSeconds, true);
-        aborted.AbortExecution();
+        aborted.Advance(WeatherClock.SunsetSeconds, true);
         aborted.Advance(0f, false);
-        Check(Mathf.Approximately(aborted.Phase, phaseBeforeAbort) && aborted.Running && aborted.RemainingSeconds > 0f,
-            "aborting before sunset restores the daytime phase and resumes the countdown");
+        Check(Mathf.Approximately(aborted.Phase, phaseBeforeAbort) && aborted.Darkness == 0f && aborted.Running && aborted.RemainingSeconds > 0f,
+            "a run that fails before completing returns to the countdown where it was");
         clock.StartMorning();
         Check(clock.Current == WeatherClock.Stage.Day && Mathf.Approximately(clock.Phase, WeatherClock.MorningPhase) && clock.Darkness == 0f, "session start resets to the morning");
 
@@ -272,26 +276,29 @@ public sealed class WeatherQaHost : MonoBehaviour
         Check(clock.Phase == heldMorning && clock.Paused, "normal clock remains paused after presentation");
         clock.Paused = false;
         clock.BeginNight();
-        clock.Advance(WeatherClock.DuskSeconds, true);
+        clock.Advance(WeatherClock.SunsetSeconds + WeatherClock.FadeSeconds, true);
         clock.RequestDawn();
         clock.Advance(0f, false);
         Check(clock.Current == WeatherClock.Stage.Dawn && clock.Phase < 0f, "dawn starts with the sun east below the horizon");
         clock.BeginNight();
         clock.Advance(WeatherClock.SunsetSeconds / 2f, true);
         Check(clock.Elevation < 0f, "sunset during dawn does not cross daylight again");
+        clock.StartMorning();
+        clock.BeginNight();
         clock.RequestDawn();
-        clock.Advance(WeatherClock.DuskSeconds, true);
-        Check(clock.Advance(0f, false), "early close waits for sunset before dawn");
+        Check(!clock.Advance(WeatherClock.SunsetSeconds, true) && clock.Current == WeatherClock.Stage.Dusk, "early close waits for the blackout");
+        clock.Advance(WeatherClock.FadeSeconds, true);
+        Check(clock.Advance(0f, false), "early close starts dawn after the blackout");
         clock.StartMorning();
         Check(!clock.IsPresenting && clock.FadeAlpha == 0f, "session reset clears blackout and pending dawn");
         var noon = new WeatherClock { HoldNoon = true, Stopped = false };
         noon.Advance(1000f, false);
         Check(!noon.CycleEnded && noon.Phase == WeatherClock.NoonPhase && !noon.Running, "a noon hold rests the day at noon without counting down");
-        noon.BeginExecution(1);
-        noon.Advance(WeatherClock.DefaultEpochSeconds, true);
-        Check(noon.Phase == WeatherClock.EveningPhase, "a noon hold still lowers the sun during an epoch");
+        noon.Advance(0f, true);
+        noon.Advance(WeatherClock.SunsetSeconds, true);
+        Check(noon.Darkness == 1f && noon.FadeAlpha == 0f, "a noon hold still turns to night during an epoch");
         noon.BeginNight();
-        noon.Advance(WeatherClock.DuskSeconds, true);
+        noon.Advance(WeatherClock.FadeSeconds, true);
         noon.RequestDawn();
         noon.Advance(0f, false);
         noon.Advance(WeatherClock.SunriseSeconds * 0.5f, false);
@@ -337,9 +344,9 @@ public sealed class WeatherQaHost : MonoBehaviour
         yield return Frames(2);
         Check(ipc.Dues == 2, "resuming at the cycle's end reports the epoch again");
         controller.Clock.StartMorning();
-        ipc.Prepare("early", 1);
+        ipc.Prepare("early");
         yield return Frames(2);
-        Check(ipc.Dues == 2 && !ipc.ClockRunning && controller.Clock.Phase > WeatherClock.MorningPhase, "an epoch started early lowers the sun toward the evening without becoming due");
+        Check(ipc.Dues == 2 && !ipc.ClockRunning && controller.Clock.Current == WeatherClock.Stage.Dusk, "an epoch started early sets the sun without becoming due");
         ipc.EpochExecuting = false;
         controller.Clock.StartMorning();
         yield return Frames(2);
@@ -722,11 +729,11 @@ public sealed class WeatherQaHost : MonoBehaviour
         Capture(camera, "t_evening");
         controller.Clock.Paused = false;
         controller.Clock.Stopped = false;
-        ipc.Prepare("capture", 1);
-        yield return Until(() => controller.Clock.Phase == WeatherClock.EveningPhase, 5f, "a running epoch reaches the evening");
+        ipc.Prepare("capture");
+        yield return Until(() => controller.Clock.Darkness == 1f, 5f, "a running epoch turns to night");
         yield return Frames(8);
-        Check(sun.intensity > 0f, "the evening where a running epoch holds still lights the city");
-        Capture(camera, "t_epoch_evening");
+        Check(NightLights.Level == 1f && controller.Clock.FadeAlpha == 0f, "the city stays visible at night while the epoch runs");
+        Capture(camera, "t_epoch_night");
         ipc.Sunset("capture");
         yield return Until(() => ipc.DarkenedId == "capture", 6f, "capture blackout");
         Check(NightLights.Level == 1f && sun.shadowStrength == 0f, "sunset reaches night before blackout");

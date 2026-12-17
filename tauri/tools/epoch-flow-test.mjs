@@ -60,7 +60,6 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       setTimeout: (fn) => { timeout = fn; return 1; }, clearTimeout: () => {},
       require: (name) => name.endsWith("/core") ? { invoke: async (requested, args) => {
         assert.equal(eventName, requested === "begin_epoch_sunset" ? "epoch:darkened" : "epoch:ready");
-        if (requested === "begin_epoch_presentation") assert.equal(args.count, 4);
         if (requested !== command) return true;
         if (scenario === "send-error") throw new Error("IPC unavailable");
         return scenario !== "disconnected";
@@ -70,15 +69,15 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
     });
     let presentation;
     if (stage === "sunset") {
-      presentation = await exports.beginEpochPresentation(4);
+      presentation = await exports.beginEpochPresentation();
       listener({ payload: { id: "epoch-id" } });
       await presentation.ready;
       unsubscribed = 0;
     }
     if (scenario === "send-error") {
-      await assert.rejects(stage === "prepare" ? exports.beginEpochPresentation(4) : presentation.sunset(), /IPC unavailable/);
+      await assert.rejects(stage === "prepare" ? exports.beginEpochPresentation() : presentation.sunset(), /IPC unavailable/);
     } else {
-      const ready = stage === "prepare" ? (await exports.beginEpochPresentation(4)).ready : presentation.sunset();
+      const ready = stage === "prepare" ? (await exports.beginEpochPresentation()).ready : presentation.sunset();
       void ready.then(() => { completed = true; });
       await flush();
       if (scenario !== "disconnected") {
@@ -116,8 +115,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
           calls.push(event);
           if (scenario === "result-error") throw new Error("cannot show results");
         } };
-        if (name === "./epochPresentation") return { beginEpochPresentation: async (count) => {
-          assert.equal(count, 3);
+        if (name === "./epochPresentation") return { beginEpochPresentation: async () => {
           return {
             id: "epoch-id", ready, isCurrent: async () => current,
             hideProgress: async () => { calls.push("hide-progress"); },
@@ -236,9 +234,8 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
   vm.runInNewContext(ts.transpileModule(source, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
   }).outputText, { exports, console, require: name => modules[name] ?? {} });
-  assert.equal(await exports.runCommand("cockpit", "begin_epoch_presentation", { id: "web-epoch", count: 2 }), true);
+  assert.equal(await exports.runCommand("cockpit", "begin_epoch_presentation", { id: "web-epoch" }), true);
   assert.equal(actions[0].action, "epoch:prepare");
-  assert.equal(actions[0].params.count, 2);
   assert.equal(await exports.runCommand("cockpit", "begin_epoch_sunset", { id: "old" }), false);
   assert.equal(actions.length, 1);
   assert.equal(await exports.runCommand("cockpit", "begin_epoch_sunset", { id: "web-epoch" }), true);

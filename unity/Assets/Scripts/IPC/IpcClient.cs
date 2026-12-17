@@ -143,9 +143,7 @@ public class IpcClient : MonoBehaviour
     public event Action<bool> OnEpochExecuting;
     // Start of an epoch execution (argument: execution ID). The UI starts the HTTP execution after EmitEpochReady returns the ID.
     public event Action<string> OnEpochPrepare;
-    // Number of epochs the run started by epoch:prepare calculates at once.
-    public int EpochCount { get; private set; } = 1;
-    // 計算完了後の日没要求。開始時の同期とは区別し、描画済みの暗転をepoch:darkenedで返す。
+    // 計算完了後の暗転要求。開始時の同期とは区別し、描画済みの暗転をepoch:darkenedで返す。
     public event Action<string> OnEpochSunset;
     // From epoch:prepare until the presentation ends (epoch:executing false). Blocks world input; cleared on session switches and game end.
     public bool EpochExecuting { get; private set; }
@@ -997,7 +995,6 @@ public class IpcClient : MonoBehaviour
                 case "epoch:prepare":
                     EpochExecuting = true;
                     epochPresentationId = GetParamString(payload, "id");
-                    EpochCount = Mathf.Max(1, GetParamInt(payload, "count"));
                     OnEpochPrepare?.Invoke(epochPresentationId);
                     break;
 

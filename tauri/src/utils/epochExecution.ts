@@ -68,7 +68,7 @@ export const EPOCH_RESULT_EVENT = "epoch:result";
  * 実行開始から演出の終わりまでHUDとワールドの操作を止め、計算中は街と進捗を表示する。
  * Unityが計算中にコアへ問い合わせず描画できるよう、都市の写しの同期完了を待って計算を始める。
  * 計算が終わったら、設定で止めていなければ都市の自動保存を裏で要求する(保存中の表示はシステムトレイ)。
- * 計算完了後に日没・暗転を待って都市を再取得し、結果をカードへ渡し、クエスト達成の祝い・実績・道路網拡張の提案を
+ * 計算完了後に暗転を待って都市を再取得し、結果をカードへ渡し、クエスト達成の祝い・実績・道路網拡張の提案を
  * 出して演出を終える。演出が終わるとUnityは日の出へ進む。結果の確認は待たない。
  *
  * 拒否・通信失敗では演出を解除して理由を通知する。未認証の人口上限では、再試行用の確認画面を閉じて
@@ -86,7 +86,7 @@ export async function executeEpochs(options: {
   let presentation: Awaited<ReturnType<typeof beginEpochPresentation>> | undefined;
   let simulationCompleted = false;
   try {
-    presentation = await beginEpochPresentation(count);
+    presentation = await beginEpochPresentation();
     playSound(epochStartSound);
     options.onStarted?.();
     await presentation.ready;

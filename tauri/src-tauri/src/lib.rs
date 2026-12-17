@@ -187,7 +187,7 @@ fn get_connection_status(state: tauri::State<'_, SharedState>) -> Value {
 }
 
 #[tauri::command]
-fn begin_epoch_presentation(app: tauri::AppHandle, state: tauri::State<'_, SharedState>, id: String, count: u32) -> Result<bool, String> {
+fn begin_epoch_presentation(app: tauri::AppHandle, state: tauri::State<'_, SharedState>, id: String) -> Result<bool, String> {
     require_backend(state.inner())?;
     let connected = {
         let mut guard = state.lock();
@@ -198,7 +198,7 @@ fn begin_epoch_presentation(app: tauri::AppHandle, state: tauri::State<'_, Share
         guard.graphic_connected
     };
     if connected {
-        if let Err(error) = ipc::send_ui_action(state.inner(), "".into(), None, "epoch:prepare".into(), serde_json::json!({"id": id, "count": count})) {
+        if let Err(error) = ipc::send_ui_action(state.inner(), "".into(), None, "epoch:prepare".into(), serde_json::json!({"id": id})) {
             window::finish_epoch_presentation(&app, state.inner(), &id);
             return Err(error);
         }
