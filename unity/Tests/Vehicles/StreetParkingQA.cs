@@ -88,7 +88,7 @@ public static partial class VehicleQA
                 (IList)layout.GetMethod("Build").Invoke(null, new object[] { line, 31, width, 2f, 0f, lanes, direction, hand, catalog, repair });
             var flat = Line(Vector3.zero, Vector3.forward * 150);
             var flatSlots = Build(flat);
-            Check(flatSlots.Count > 25, "Full road has insufficient parking slots");
+            Check(flatSlots.Count >= 15, "Single curb has insufficient parking slots");
             var again = Build(flat);
             for (int i = 0; i < flatSlots.Count; i++)
             {
@@ -98,22 +98,42 @@ public static partial class VehicleQA
             foreach (int direction in new[] { 0, 1, 2 }) foreach (int hand in new[] { 0, 1 })
             {
                 var slots = Build(flat, direction, hand);
+                int expectedSide = (hand == 0 ? -1 : 1) * (direction == 2 ? -1 : 1);
+                float occupied = 0;
                 foreach (var p in slots)
                 {
                     int side = (int)Get(p, "side");
+                    Check(side == expectedSide, "Two-lane parking uses the opposite side");
                     var position = (Vector3)Get(p, "position");
                     var forward = (Quaternion)Get(p, "rotation") * Vector3.forward;
                     bool expected = direction == 1 || (direction == 0 && side == (hand == 0 ? -1 : 1));
                     Check((forward.z > 0) == expected, "Parking faces against traffic");
                     var size = (Vector3)Get(catalog[(int)Get(p, "model")], "size");
+                    occupied = Mathf.Max(occupied, 4f - Mathf.Abs(position.x) + size.x * .5f);
                     Check(Mathf.Abs(position.x) + size.x * .5f <= 4.001f, "Car overlaps sidewalk");
                     Near(4f - Mathf.Abs(position.x) - size.x * .5f, .02f, .001f, "Parking is not at the carriageway edge");
                     Check(position.z - size.z * .5f >= 4.999f && position.z + size.z * .5f <= 145.001f, "Car intrudes into junction setback");
                     Near(position.y, .1f, .001f, "Parking does not use body surface height");
                 }
+                Check(occupied > 0, "Two-lane street has no parking");
+                var lanes = New("RoadLaneLayout", 12f, 2f, .5f, 0f, 2, direction);
+                float laneWidth = (8f - occupied) / 2;
+                for (int i = 0; i < 2; i++)
+                {
+                    bool along = direction == 0 ? i == 0 : direction == 1;
+                    float lateral = (float)Call(lanes, "VehicleCenter", direction == 0 ? 0 : i, hand, 1, 1.075f, along, occupied);
+                    float fromCurb = 4f - lateral * (along ? 1 : -1) * expectedSide;
+                    Near(fromCurb, occupied + (i + .5f) * laneWidth, .001f, "Traffic is not centered in the remaining road");
+                    Check(fromCurb - 1.075f > occupied && fromCurb + 1.075f < 8f, "Moving car meets parking or sidewalk");
+                }
+                foreach (int countLanes in new[] { 4, 6 })
+                {
+                    var sides = new HashSet<int>();
+                    foreach (var p in Build(flat, direction, hand, lanes: countLanes)) sides.Add((int)Get(p, "side"));
+                    Check(sides.Count == 2, "Multi-lane street lost a parking side");
+                }
                 var single = Build(flat, direction, hand, lanes: 1);
                 Check(single.Count > 0, "Single-lane street has no parking");
-                int expectedSide = (hand == 0 ? -1 : 1) * (direction == 2 ? -1 : 1);
                 foreach (var p in single)
                     Check((int)Get(p, "side") == expectedSide, "Single-lane parking uses the opposite side");
             }
@@ -193,6 +213,24 @@ public static partial class VehicleQA
             Call(manager,"Clear");
             Check(((IDictionary)Get(manager,"roads")).Count==0 && ((IList)Get(manager,"batches")).Count==0,"Session clear retains cars");
             RenderParkingPreview(flatSlots, templates, "parking-preview.png", new Vector3(32,45,18), new Vector3(0,0,61), 36);
+            var traffic = new List<object>();
+            float parkingWidth = 0;
+            foreach (var p in flatSlots)
+            {
+                traffic.Add(p);
+                parkingWidth = Mathf.Max(parkingWidth, ((Vector3)Get(catalog[(int)Get(p,"model")],"size")).x + .02f);
+            }
+            var street = New("RoadLaneLayout",12f,2f,.5f,0f,2,0);
+            foreach (bool along in new[] { true, false })
+            {
+                var car = New("ParkedVehicleLayout+Placement");
+                float offset = (float)Call(street, "VehicleCenter", 0, 0, 1, 1.075f, along, parkingWidth);
+                Set(car, "position", new Vector3(along ? offset : -offset, .1f, 60f));
+                Set(car, "rotation", Quaternion.LookRotation(along ? Vector3.forward : Vector3.back));
+                Set(car, "model", along ? 1 : 4);
+                traffic.Add(car);
+            }
+            RenderParkingPreview(traffic, templates, "parking-traffic.png", new Vector3(10,35,45), new Vector3(0,0,60), 8);
             var shown = new List<object>();
             float fill = (float)layout.GetField("RepairFill").GetRawConstantValue();
             for (int i = 0; i < Mathf.CeilToInt(repairSlots.Count * fill); i++) shown.Add(repairSlots[i]);
@@ -229,6 +267,8 @@ public static partial class VehicleQA
             ((IDictionary)Get(paths,"pathObjectsCache"))[7301]=pathObject;
             ((IDictionary)Get(paths,"pathIdsByCell"))[Vector2Int.zero]=new HashSet<int>{7301};
             Set(manager,"paths",paths);Set(manager,"modelsReady",true);
+            Call(manager,"OnEnable");
+            float Occupied() => (float)Call(manager,"OccupiedWidth",7301);
             var models=(IList)Get(manager,"models");var renderModels=(IList)Get(manager,"renderModels");
             foreach(var model in catalog)models.Add(model);
             foreach(var model in sources)renderModels.Add(model);
@@ -242,23 +282,61 @@ public static partial class VehicleQA
             Check(roads.Count==1,"Road cache did not receive eligible path");
             var road=roads[7301];var slots=Get(road,"slots");
             Check((int)Get(road,"count")==5 && ((IList)Get(manager,"batches")).Count>0,"Initial parking not drawn");
+            float Widest(int count)
+            {
+                float width = 0;
+                for (int i = 0; i < count; i++)
+                {
+                    var p = ((IList)slots)[i];
+                    width = Mathf.Max(width, ((Vector3)Get(catalog[(int)Get(p,"model")],"size")).x + .02f);
+                }
+                return width;
+            }
+            Near(Occupied(), Widest(5), .001f, "Unused parking slots affect driving positions");
+            var geometry = New("TransitRouteGeometry", paths);
+            var pathList = Array.CreateInstance(game.GetType("GeneratedModels.PathSummary"), 1);
+            pathList.SetValue(data, 0);
+            Call(geometry, "Refresh", new HashSet<int> { 7301 }, pathList);
+            var lanes = New("RoadLaneLayout", 12f, 2f, .5f, 0f, 2, 0);
+            var cars = pathObject.AddComponent(game.GetType("VehicleManager"));
+            var segment = New("VehicleManager+Road");
+            Set(segment, "data", data); Set(segment, "lanes", lanes);
+            foreach (bool forward in new[] { true, false })
+            {
+                var v = New("Vehicle");
+                Set(v, "vehicleType", 10); Set(v, "forward", forward);
+                Call(cars, "SetLane", v, segment, false);
+                var route = ConsistRoute(150, !forward);
+                Set(route, "VehicleType", 12);
+                Set(((IList)Get(route,"runs"))[0], "path", 7301);
+                object[] pose = { route, 75.0, 75.0, forward, 10f, null, null };
+                Check((bool)Call(geometry, "SampleBus", pose), "Bus on street with parking disappeared");
+                float expected = -4 + Occupied() + (forward ? .25f : .75f) * (8 - Occupied());
+                Near(((Vector3)pose[5]).x, expected, .001f, "Bus ignores parking");
+                Near((float)Get(v, "laneOffset") * (forward ? 1 : -1), expected, .001f, "Car ignores parking");
+            }
+            Near((float)Call(geometry, "GetOffset", 7301), (8 - Occupied()) * .25f, .001f, "Bus turnaround radius includes parking");
             var unchangedBatches=Get(manager,"batches");
             Refresh(Vector3.zero);
             Check(ReferenceEquals(unchangedBatches,Get(manager,"batches")),"Unchanged parking rebuilds GPU batches");
             Set(data,"parked_cars",12f);Refresh(Vector3.zero);
             Check((int)Get(roads[7301],"count")==12,"Same-version epoch parking update ignored");
+            Near(Occupied(), Widest(12), .001f, "Parking width did not follow the epoch count");
             Check(ReferenceEquals(slots,Get(roads[7301],"slots")),"Count-only change rebuilt placement");
             Set(item,"lanes",1);Refresh(Vector3.zero);
-            Check(!ReferenceEquals(slots,Get(roads[7301],"slots")),"Lane count change retained two-sided parking");
+            Check(!ReferenceEquals(slots,Get(roads[7301],"slots")),"Lane count change retained the previous curb margin");
+            Near(Occupied(), 0, 0, "Single-lane positions were shifted");
             foreach(var p in (IList)Get(roads[7301],"slots"))
                 Check((int)Get(p,"side")==-1,"Single-lane refresh retains parking on both sides");
             Set(item,"lanes",2);Refresh(Vector3.zero);
             Set(data,"parked_cars",0f);Refresh(Vector3.zero);
             Check(roads.Count==0 && ((IList)Get(manager,"batches")).Count==0,"Zero parking retains old vehicles");
+            Near(Occupied(), 0, 0, "Zero parking retains a driving offset");
             Set(data,"parked_cars",8f);Refresh(Vector3.zero);
             Check(roads.Count==1,"Parking failed to reappear");
             Set(data,"under_maintenance",1);Set(data,"parked_cars",0f);Refresh(Vector3.zero);
             var works=(IList)Get(roads[7301],"slots");
+            Near(Occupied(), 0, 0, "Roadworks are counted as parked vehicles");
             Check((bool)Get(roads[7301],"repair") && works.Count>0 && (int)Get(roads[7301],"count")==Mathf.CeilToInt(works.Count*.5f),"Street under repair does not show roadworks");
             foreach(var p in works)
                 Check((int)Get(catalog[(int)Get(p,"model")],"type")==-1,"Vehicle parked on a street under repair");
@@ -268,6 +346,7 @@ public static partial class VehicleQA
             Check(roads.Count==0 && ((IList)Get(manager,"batches")).Count==0,"Deleted road retains cars");
             ((IDictionary)Get(paths,"pathDataCache"))[7301]=data;Refresh(Vector3.zero);
             Call(manager,"Clear");
+            Near(Occupied(), 0, 0, "Session clear retains a parking offset");
             Check(roads.Count==0 && ((IList)Get(manager,"batches")).Count==0,"Session clear retains populated batches");
             models.Clear();renderModels.Clear();
         }

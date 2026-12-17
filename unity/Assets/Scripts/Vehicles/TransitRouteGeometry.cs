@@ -47,6 +47,9 @@ public sealed class TransitRouteGeometry
         /// <summary>Island-platform station. Reversing trains cross over after leaving the path to avoid crossing the platform between tracks.</summary>
         public bool island;
         public RoadLaneLayout lanes;
+        public float parkingWidth, busShift;
+        public float BusOffset(bool forward) =>
+            offset * (CityInfoStore.TrafficHand == Constants.TRAFFIC_HAND_LEFT ? -1 : 1) + (forward ? busShift : -busShift);
         public RoadMarkingTurns startTurns, endTurns;
         public Vector2 startIncoming, endIncoming;
     }
@@ -126,7 +129,12 @@ public sealed class TransitRouteGeometry
             {
                 RoadPath.GetPathMasterParams(data, out float width, out float sidewalk, out float side, out _, out int lanes, out _, out float divider, out _, out _, out _, out _);
                 g.lanes = new RoadLaneLayout(width,sidewalk,side,divider,lanes,data.travel_direction);
-                g.offset = Math.Abs(g.lanes.VehicleCenter(0,CityInfoStore.TrafficHand,data.path_type,busHalfWidth));
+                g.parkingWidth = ParkedVehicleManager.OccupiedWidth(data.path_id);
+                float outward = g.lanes.VehicleCenter(0, CityInfoStore.TrafficHand, data.path_type, busHalfWidth, true, g.parkingWidth);
+                float inward = g.lanes.VehicleCenter(0, CityInfoStore.TrafficHand, data.path_type, busHalfWidth, false, g.parkingWidth);
+                // 折り返しの半径は往復の走行位置の間隔の半分。片側駐車による中心の移動は半径に含めない。
+                g.offset = Mathf.Abs(outward + inward) * .5f;
+                g.busShift = (outward - inward) * .5f;
                 g.startIncoming = -RoadMarkingRules.Outward(data, data.start_node_id);
                 g.endIncoming = -RoadMarkingRules.Outward(data, data.end_node_id);
                 if (RoadMarkingRules.HasPaint(data) && g.trimmed.Length >= 25f)
@@ -330,8 +338,7 @@ public sealed class TransitRouteGeometry
         if (line.runs[index].Forward != forward && index > 0 && Math.Abs(line.runs[index].start-reference)<.001) index--;
         var run = line.runs[index]; var g = geometry[run.path];
         float s = (run.from+(float)((distance-run.start)/Math.Max(.001,run.end-run.start))*(run.to-run.from))*g.full.Length;
-        float sign = CityInfoStore.TrafficHand == Constants.TRAFFIC_HAND_LEFT ? -1 : 1;
-        g.full.SampleOffsetPose(s,run.Forward,g.offset*sign,length,out _,out tangent);
+        g.full.SampleOffsetPose(s,run.Forward,g.BusOffset(run.Forward),length,out _,out tangent);
         return true;
     }
 
@@ -406,6 +413,7 @@ public sealed class TransitRouteGeometry
             g.full.SampleOffset(s, forward, forward ? lateral : -lateral, out p, out t);
             t = (t + Vector3.Cross(Vector3.up, t).normalized * g.lateral.Slope(track, s, fromEnd)).normalized;
         }
+        else if (!g.rail && !tram) g.full.SampleOffset(s, forward, g.BusOffset(forward), out p, out t);
         else g.full.SampleOffset(s,forward,offset*sign*(arrivalTrack ? -1 : 1),out p,out t);
         p.y += tram ? LrtRoadParts.RailTopAboveSpline(g.data.path_variant)
             : g.rail ? RoadPartHeights.TRACK_ABOVE_SPLINE + RunningSurface(g) : RoadPartHeights.BODY_ABOVE_SPLINE;
@@ -429,8 +437,8 @@ public sealed class TransitRouteGeometry
         if (outgoing.sqrMagnitude < .1f) outgoing = RoadMarkingRules.Outward(next.data, node);
         var turn = RoadMarkingRules.Turn(run.Forward ? g.endIncoming : g.startIncoming, outgoing);
         int lane = RoadMarkingRules.LaneForTurn(available, turn, g.lanes.Count, CityInfoStore.TrafficHand);
-        float target = g.lanes.VehicleCenter(lane, CityInfoStore.TrafficHand, g.data.path_type, busHalfWidth);
-        float original = g.offset * (CityInfoStore.TrafficHand == Constants.TRAFFIC_HAND_LEFT ? -1 : 1);
+        float target = g.lanes.VehicleCenter(lane, CityInfoStore.TrafficHand, g.data.path_type, busHalfWidth, run.Forward, g.parkingWidth);
+        float original = g.BusOffset(run.Forward);
         float remaining = run.Forward ? g.trimEnd - s : s - g.trimStart;
         float length = Mathf.Min(30f, g.trimmed.Length * .4f);
         float blend = Mathf.SmoothStep(0f, 1f, 1f - Mathf.Clamp01((remaining - 12f) / Mathf.Max(1f, length)));

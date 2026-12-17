@@ -148,13 +148,13 @@ public static partial class VehicleQA
                 var constants=game.GetType("Constants");
                 int street=(int)constants.GetField("PATH_STREET").GetRawConstantValue();
                 int motorway=(int)constants.GetField("PATH_MOTORWAY").GetRawConstantValue();
-                float driving=(float)Call(layout,"VehicleCenter",i,hand,street,.9f);
+                float driving=(float)Call(layout,"VehicleCenter",i,hand,street,.9f,true,0f);
                 bool shared=direction==0 && lanes<=1;
                 if(shared)
                 {
                     Near(Mathf.Abs(driving),outer-.9f,.001f,"Two-way single-lane traffic does not keep to the band edge");
                     Check(driving*(hand==0?-1:1)>0,"Two-way single-lane traffic keeps to the wrong side");
-                    Near((float)Call(layout,"VehicleCenter",i,hand,street,outer+1f),0,0,"Car wider than the band leaves the centre");
+                    Near((float)Call(layout,"VehicleCenter",i,hand,street,outer+1f,true,0f),0,0,"Car wider than the band leaves the centre");
                 }
                 else if(lanes>=2 && middle!=0)
                 {
@@ -162,7 +162,7 @@ public static partial class VehicleQA
                     Check(driving*middle>=0 && Mathf.Abs(driving-middle)<=.351f,"Street traffic crosses the centerline or shifts too far");
                 }
                 else Near(driving,middle,0,"Centered traffic position changed");
-                Near((float)Call(layout,"VehicleCenter",i,hand,motorway,.9f),shared?driving:middle,0,"Motorway traffic position changed");
+                Near((float)Call(layout,"VehicleCenter",i,hand,motorway,.9f,true,0f),shared?driving:middle,0,"Motorway traffic position changed");
             }
         }
         var four=New("RoadLaneLayout",24f,3f,.5f,0f,4,0);

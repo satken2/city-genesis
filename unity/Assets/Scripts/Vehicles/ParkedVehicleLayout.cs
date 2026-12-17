@@ -82,12 +82,12 @@ public static class ParkedVehicleLayout
         var nearby = new SpatialHash<Placement>(16);
         float maxLength = 0;
         foreach (var model in models) maxLength = Mathf.Max(maxLength, model.size.magnitude);
-        // 中央線のない1車線道路は、順方向の通行側だけに駐車する。一方通行では許可された向きに合わせる。
-        int parkingSide = (trafficHand == Constants.TRAFFIC_HAND_LEFT ? -1 : 1)
-            * (direction == Constants.DIR_BACKWARD ? -1 : 1);
+        // 修繕中の工事物は車線を空けるための駐車制限を受けない。
+        bool singleSide = lanes <= 1 || (lanes == 2 && !repair);
+        int parkingSide = RoadLaneLayout.ParkingSide(direction, trafficHand);
         for (int side = -1; side <= 1; side += 2)
         {
-            if (lanes <= 1 && side != parkingSide) continue;
+            if (singleSide && side != parkingSide) continue;
             float cursor = EndMargin;
             int slot = 0;
             while (cursor < line.Length - EndMargin)

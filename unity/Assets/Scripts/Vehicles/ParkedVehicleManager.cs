@@ -11,6 +11,7 @@ using UnityEngine.Rendering;
 /// </summary>
 public sealed class ParkedVehicleManager : MonoBehaviour
 {
+    private static ParkedVehicleManager instance;
     private const float Radius = 480f;
     private const float CenterLead = 300f;   // Use the same management center as moving vehicles (VehicleManager.maxCenterLead).
     private const float ScanInterval = .5f;
@@ -43,7 +44,7 @@ public sealed class ParkedVehicleManager : MonoBehaviour
         public VehiclePolyline line;
         public long geometryRevision = -1;   // PathManager.GetPathGeometryRevision; -1 means unknown, requiring point-list comparison.
         public List<ParkedVehicleLayout.Placement> slots;
-        public float width, sidewalk, divider;
+        public float width, sidewalk, divider, parkingWidth;
         public int lanes, direction, hand, count;
         public bool repair;
     }
@@ -63,6 +64,13 @@ public sealed class ParkedVehicleManager : MonoBehaviour
     }
 
     private void Awake() => AssetPackStore.CityChanging += ForgetModels;
+
+    private void OnEnable() => instance = this;
+
+    // カメラに入る車だけで幅を決めると、視点の移動で走行中の車列が横に動く。
+    // 道路全体の採用済みの枠から、縁石と最も幅の広い車の内側との距離を共有する。
+    public static float OccupiedWidth(int pathId) =>
+        instance != null && instance.roads.TryGetValue(pathId, out var road) ? road.parkingWidth : 0f;
 
     private void Update()
     {
@@ -178,7 +186,16 @@ public sealed class ParkedVehicleManager : MonoBehaviour
                 else { road.data = data; road.geometryRevision = revision; }
                 int count = repair ? Mathf.CeilToInt(road.slots.Count * ParkedVehicleLayout.RepairFill)
                     : ParkedVehicleLayout.Count(data.parked_cars, road.slots.Count, data.path_id);
-                if (count != road.count) { road.count = count; changed = true; }
+                if (count != road.count)
+                {
+                    road.count = count;
+                    road.parkingWidth = 0f;
+                    if (lanes == 2 && !repair)
+                        for (int i = 0; i < count; i++)
+                            road.parkingWidth = Mathf.Max(road.parkingWidth,
+                                models[road.slots[i].model].size.x + ParkedVehicleLayout.CurbMargin);
+                    changed = true;
+                }
                 yield return RenderWorkScheduler.Continue;
             }
             foreach (int id in new List<int>(roads.Keys))
@@ -267,7 +284,11 @@ public sealed class ParkedVehicleManager : MonoBehaviour
         if (!modelsReady) DisposeModels();
     }
 
-    private void OnDisable() => Clear();
+    private void OnDisable()
+    {
+        if (instance == this) instance = null;
+        Clear();
+    }
 
     private void OnDestroy()
     {

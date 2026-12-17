@@ -10,13 +10,13 @@ Target vehicle counts approximate daily traffic divided by activity hours, multi
 
 Movement and count adjustment are separate. Vehicles continue through intersections; ordinary count differences are corrected through building entrances and managed-range boundaries. Rendering-only entrances (`RoadsideAccess`, shared with pedestrians) come from road-facing parcel edges, rather than model doors.
 
-The managed area is a circle around the camera focus, or the ride position when aboard, or the followed target when tracking a citizen. Parking and pedestrians use the same center. Lane bounds share `RoadLaneLayout` with markings; driving positions stay within those lanes, while parking positions follow the carriageway edge. At intersections, next roads are sampled by same-type traffic volume. Signals, yielding, and collisions are not modeled. These visual rules do not alter routing or core travel times.
+The managed area is a circle around the camera focus, or the ride position when aboard, or the followed target when tracking a citizen. Parking and pedestrians use the same center. Lane boundaries and road markings share `RoadLaneLayout`. Parking positions follow the carriageway edge. On two-lane streets with vehicles parked on one side, ordinary vehicles and buses share the remaining carriageway width while the markings stay in place. At intersections, next roads are sampled by same-type traffic volume. Signals, yielding, and collisions are not modeled. These visual rules do not alter routing or core travel times.
 
 Ordinary vehicles and pedestrians represent traffic rather than individual citizens one-to-one. Selection requests a core estimate; tracking visualizes that itinerary. Neither estimation nor tracking changes city state.
 
 ## Street parking
 
-`parked_cars` is the simultaneous parked count, including legal and excess parking, and needs no daily-traffic conversion. `ParkedVehicleManager` places stationary cars on streets with positive `street_parking_capacity`, capping display at capacity. Road-ID-based layouts remain stable as the camera moves.
+`parked_cars` is the simultaneous parked count, including legal and excess parking, and needs no daily-traffic conversion. `ParkedVehicleManager` places stationary cars on streets with positive `street_parking_capacity`. The number of available slots limits how many cars are drawn. Road-ID-based layouts remain stable as the camera moves.
 
 On a street under repair (`under_maintenance` at 1), no cars are drawn, and the same slots hold roadworks: stripped pavement (`construction_patch`), materials (`construction_material`), cones (`construction_cones`), and paving machines. Only the display is swapped; `parked_cars` does not change.
 
