@@ -66,7 +66,7 @@ public static partial class VehicleQA
                     catalog.Add(model);
                 }
             }
-            Check(catalog.Count == 16, "Road parking model catalog must reuse all 16 existing car/van/truck variants");
+            Check(catalog.Count == 15, "Road parking model catalog must reuse all 15 existing car/van/truck variants");
             var count = layout.GetMethod("Count");
             Check((int)count.Invoke(null, new object[] { 0f, 20, 9 }) == 0, "Zero parking creates cars");
             Check((int)count.Invoke(null, new object[] { 7f, 20, 9 }) == 7, "Integer parking changed count");

@@ -462,7 +462,11 @@ public static partial class VehicleQA
     {
         var paths=new List<string>();
         foreach(int type in new[]{10,11,12,13})
-            for(int variant=0;variant<(type==10?10:type==11?4:2);variant++)paths.Add($"{type}/{variant}");
+        {
+            for(int variant=0;variant<(type==10?10:type==11?3:2);variant++)paths.Add($"{type}/{variant}");
+            // Prop ID 363 (dump truck) moved from 11/3 to 15/0; keep its slot order right after 11/2.
+            if(type==11)paths.Add("15/0");
+        }
         paths.Add("14/0");paths.Add("14/middle");
         foreach(int type in new[]{20,21,22,23})
         {
@@ -541,17 +545,17 @@ public static partial class VehicleQA
         var manager=new GameObject("ModelManagerQA").AddComponent(game.GetType("ModelManager"));
         game.GetType("ModelManager").GetProperty("Instance").SetValue(null,manager);
         var resolver=game.GetType("VehicleModelResolver");
-        foreach(int vehicleType in new[]{10,11,12,13,14,20,21,22,23,24})
+        foreach(int vehicleType in new[]{10,11,12,13,14,15,20,21,22,23,24})
         {
             var variants=(IList)game.GetType("VehicleModelResolver").GetMethod("GetVariants").Invoke(null,new object[]{vehicleType});
-            Check(variants.Count==(vehicleType==10?10:vehicleType==11?4:vehicleType==14||vehicleType==20||vehicleType==21||vehicleType==24?5:vehicleType==12||vehicleType==13?2:3),"Configured variant count differs for "+vehicleType);
+            Check(variants.Count==(vehicleType==10?10:vehicleType==11||vehicleType==15?3:vehicleType==14||vehicleType==20||vehicleType==21||vehicleType==24?5:vehicleType==12||vehicleType==13?2:3),"Configured variant count differs for "+vehicleType);
             foreach(int variant in variants)
             {
                 string path=$"Assets/Models/Vehicles/{vehicleType}/{variant}.fbx";
                 var prefab=Resources.Load<GameObject>($"Models/Vehicles/{vehicleType}/{variant}");
                 Check(prefab!=null,"Missing vehicle wrapper: "+path);
                 Check(AssetDatabase.GetAssetPath(prefab.GetComponentInChildren<MeshFilter>(true).sharedMesh)==path,"Wrong FBX reference: "+path);
-                if(vehicleType>13)continue;
+                if(vehicleType>13 && vehicleType!=15)continue;
                 var car=(GameObject)resolver.GetMethod("CreateInstance").Invoke(null,new object[]{vehicleType,variant,null});
                 car.SetActive(true);
                 var renderers=car.GetComponentsInChildren<Renderer>();

@@ -286,6 +286,7 @@ export const VEHICLE_TRUCK: number = 11;
 export const VEHICLE_BUS: number = 12;
 export const VEHICLE_COMMERCIAL: number = 13;
 export const VEHICLE_TRAM: number = 14;
+export const VEHICLE_CONSTRUCTION: number = 15;
 export const VEHICLE_METRO_TRAIN: number = 20;
 export const VEHICLE_PASSANGER_TRAIN: number = 21;
 export const VEHICLE_FREIGHT_TRAIN: number = 22;
@@ -517,6 +518,7 @@ export const VEHICLE_TO_TRAFFIC: Record<number, number> = {
   12: 1,
   13: 1,
   14: 1,
+  15: 1,
   20: 2,
   21: 2,
   22: 2,
@@ -561,7 +563,7 @@ export const ALL_TRAFFICS: number[] = [0, 1, 2];
 
 export const PEDESTRIAN_VEHICLE_KEYS: number[] = [0];
 
-export const ROAD_VEHICLE_KEYS: number[] = [10, 11, 12, 13, 14];
+export const ROAD_VEHICLE_KEYS: number[] = [10, 11, 12, 13, 14, 15];
 
 export const RAIL_VEHICLE_KEYS: number[] = [20, 21, 22, 23, 24];
 

@@ -58,6 +58,7 @@ const VEHICLE_COLORS: Record<number, string> = {
   12: "#34d399",
   13: "#f472b6",
   14: "#a78bfa",
+  15: "#facc15",
 };
 const VEHICLE_COLOR_FALLBACK = "#94a3b8";
 

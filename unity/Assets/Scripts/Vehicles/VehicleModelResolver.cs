@@ -20,6 +20,7 @@ public static class VehicleModelResolver
         { Constants.VEHICLE_TRUCK,      new Color(0.90f, 0.55f, 0.20f) }, // Truck: orange.
         { Constants.VEHICLE_BUS,        new Color(0.20f, 0.55f, 0.90f) }, // Bus: blue.
         { Constants.VEHICLE_COMMERCIAL, new Color(0.30f, 0.75f, 0.40f) }, // Commercial vehicle: green.
+        { Constants.VEHICLE_CONSTRUCTION, new Color(0.92f, 0.78f, 0.15f) }, // Construction vehicle: yellow.
     };
 
     private static Material sharedBoxMaterial;

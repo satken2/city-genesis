@@ -778,7 +778,7 @@ public partial class VehicleManager : MonoBehaviour
     /// <summary>Choose a lane. Heavy vehicles choose the shoulder-side lane with probability heavyVehicleOuterLaneBias.</summary>
     private int ChooseLane(int type, Road road)
     {
-        bool heavy = type == Constants.VEHICLE_TRUCK || type == Constants.VEHICLE_BUS;
+        bool heavy = type == Constants.VEHICLE_TRUCK || type == Constants.VEHICLE_BUS || type == Constants.VEHICLE_CONSTRUCTION;
         return heavy && Random.value < heavyVehicleOuterLaneBias ? 0 : Random.Range(0, road.lanes.Count);
     }
 
@@ -1097,7 +1097,7 @@ public partial class VehicleManager : MonoBehaviour
         (p.path_type == Constants.PATH_MOTORWAY || p.path_type == Constants.PATH_STREET);
     private static float Traffic(PathSummary p, int type)
         => p.path_traffic != null && p.path_traffic.TryGetValue(type.ToString(), out float value) && !float.IsNaN(value) && !float.IsInfinity(value) ? Mathf.Max(0, value) : 0;
-    private static float SpeedFactor(int type) => type == Constants.VEHICLE_TRUCK || type == Constants.VEHICLE_BUS ? .8f : type == Constants.VEHICLE_COMMERCIAL ? .9f : 1;
+    private static float SpeedFactor(int type) => type == Constants.VEHICLE_TRUCK || type == Constants.VEHICLE_BUS || type == Constants.VEHICLE_CONSTRUCTION ? .8f : type == Constants.VEHICLE_COMMERCIAL ? .9f : 1;
     private static long Key(int path, int type) => ((long)path << 8) | (uint)type;
     private void OnGUI()
     {

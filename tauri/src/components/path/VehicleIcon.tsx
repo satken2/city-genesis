@@ -10,6 +10,7 @@ import type { ReactNode } from "react";
 import {
   VEHICLE_BUS,
   VEHICLE_COMMERCIAL,
+  VEHICLE_CONSTRUCTION,
   VEHICLE_FREIGHT_TRAIN,
   VEHICLE_HIGH_SPEED_TRAIN,
   VEHICLE_METRO_TRAIN,
@@ -60,6 +61,15 @@ const VEHICLE_SHAPES: Record<number, ReactNode> = {
       <path d="M13.5 7V11H18.5" />
       <circle cx="6.5" cy="16.8" r="2" />
       <circle cx="17" cy="16.8" r="2" />
+    </>
+  ),
+  [VEHICLE_CONSTRUCTION]: (
+    <>
+      <path d="M2 10.5L3.5 16.5H14V7H17" />
+      <path d="M3 10.5L6.5 8L11 8.5L14 10.5" />
+      <path d="M14 9.5H18.5L21.5 12.5V16.5H14" />
+      <circle cx="6.5" cy="17.5" r="2" />
+      <circle cx="17.5" cy="17.5" r="2" />
     </>
   ),
   [VEHICLE_TRAM]: (
