@@ -80,7 +80,8 @@
       "step17": {
         "title": "Elektriğin gelip gelmediğini kontrol edin",
         "description": "Şehir sakinlerinin elektrik alıp almadığını görmek için bir hanenin durumuna bakalım.\nKırmızı işaretli apartmana tıklayın. “Bina bilgileri” sekmesinde “Kiracılar” bölümünden haneyi seçin.",
-        "visit": "Panelin üst kısmındaki “Evi ziyaret et” düğmesiyle bu hanenin evini görebilirsiniz. İçeriye bir göz atalım."
+        "visit": "Panelin üst kısmındaki “Evi ziyaret et” düğmesiyle bu hanenin evini görebilirsiniz. İçeriye bir göz atalım.",
+        "night": "Gece olunca elektrik eksikliği kolayca görülür. Kullanıcısı olmayan ya da elektriğin ulaşmadığı binalarda ışıklar yanmaz."
       },
       "step18": {
         "title": "Güneş enerjisi santrali inşa edin",

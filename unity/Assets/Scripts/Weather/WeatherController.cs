@@ -470,7 +470,7 @@ public sealed class WeatherController : MonoBehaviour
         else PublishWeather();
     }
 
-    private void SetNightView(bool enabled, int? brightness = null)
+    public void SetNightView(bool enabled, int? brightness = null)
     {
         if (brightness.HasValue) nightBrightness = Mathf.Clamp(brightness.Value, 1, NightBrightnessScales.Length);
         nightView = enabled;

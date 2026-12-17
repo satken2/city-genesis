@@ -80,7 +80,8 @@
       "step17": {
         "title": "Revisemos la electricidad",
         "description": "Veamos cómo vive una familia para comprobar si los habitantes de la ciudad tienen electricidad.\nHaz clic en el bloque de pisos con el marcador rojo. En la pestaña «Edificio», selecciona el hogar en «Inquilinos».",
-        "visit": "El botón «Visitar vivienda», en la parte superior del panel, te permite ver la vivienda por dentro. Echemos un vistazo."
+        "visit": "El botón «Visitar vivienda», en la parte superior del panel, te permite ver la vivienda por dentro. Echemos un vistazo.",
+        "night": "De noche, la falta de electricidad se nota fácilmente. Las luces no se encienden en los edificios sin ocupantes o sin electricidad."
       },
       "step18": {
         "title": "Construyamos un parque solar",

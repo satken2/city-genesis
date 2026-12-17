@@ -80,7 +80,8 @@
       "step17": {
         "title": "Vérifions l’électricité",
         "description": "Examinons un ménage pour vérifier si les habitants de la ville ont l’électricité.\nCliquez sur l’immeuble indiqué en rouge. Dans l’onglet « Bâtiment », sélectionnez le ménage sous « Occupants ».",
-        "visit": "Le bouton « Visiter le logement » en haut du panneau permet de voir l’intérieur du logement de ce ménage. Jetons un coup d’œil."
+        "visit": "Le bouton « Visiter le logement » en haut du panneau permet de voir l’intérieur du logement de ce ménage. Jetons un coup d’œil.",
+        "night": "La nuit, le manque d’électricité se voit facilement. Les lumières restent éteintes dans les bâtiments sans occupants ou sans électricité."
       },
       "step18": {
         "title": "Construisons une centrale solaire",

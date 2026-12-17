@@ -7,7 +7,7 @@ Tutorials provide shared guidance and interaction restrictions over lesson citie
 | Component | Responsibility |
 | --- | --- |
 | Tauri | Lesson definitions, progression, completion checks, guidance, and UI restrictions |
-| Unity | Requested markers, camera guidance, and 3D interaction restrictions |
+| Unity | Requested markers, camera guidance, night view, and 3D interaction restrictions |
 | Core | Lesson city, city-related evaluation results, and explicitly requested delegated actions |
 
 Tauri owns progression. Unity applies current instructions without independently judging progress or success. Tutorial cities can continue in normal play ([sessions and saves](sessions-and-saves.md)).

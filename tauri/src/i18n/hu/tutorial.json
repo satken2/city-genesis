@@ -80,7 +80,8 @@
       "step17": {
         "title": "Van-e áram?",
         "description": "Nézzünk meg egy háztartást, hogy kiderüljön, kapnak-e áramot a város lakói.\nKattints a piros jelölővel megjelölt társasházra. A „Épület adatai” lapon a „Bérlők” közül válaszd ki a háztartást.",
-        "visit": "A panel tetején lévő „Otthon meglátogatása” gombbal benézhetsz a háztartás otthonába. Nézzünk körül!"
+        "visit": "A panel tetején lévő „Otthon meglátogatása” gombbal benézhetsz a háztartás otthonába. Nézzünk körül!",
+        "night": "Éjszaka jól látszik az áramhiány. Azokban az épületekben, ahol nincs használó vagy nincs áram, nem gyulladnak fel a fények."
       },
       "step18": {
         "title": "Napelemes erőmű építése",

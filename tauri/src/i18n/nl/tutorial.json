@@ -80,7 +80,8 @@
       "step17": {
         "title": "Controleer of er stroom is",
         "description": "Laten we aan de hand van één huishouden kijken of de inwoners van deze stad stroom hebben.\nKlik op het flatgebouw met de rode markering. Selecteer het huishouden onder ‘Huurders’ op het tabblad ‘Gebouwgegevens’.",
-        "visit": "Met de knop ‘Woning bezoeken’ bovenaan het paneel kun je de woning van dit huishouden van binnen bekijken. Laten we eens binnenkijken."
+        "visit": "Met de knop ‘Woning bezoeken’ bovenaan het paneel kun je de woning van dit huishouden van binnen bekijken. Laten we eens binnenkijken.",
+        "night": "’s Nachts is stroomtekort goed te zien. In gebouwen zonder gebruikers of zonder stroom gaat het licht niet aan."
       },
       "step18": {
         "title": "Bouw een zonnepark",

@@ -80,7 +80,8 @@
       "step17": {
         "title": "Check for Electricity",
         "description": "Let's check whether the city's residents have electricity by looking at one household.\nClick the apartment building at the red marker. On the “Building Info” tab, select the household under “Tenants”.",
-        "visit": "The “Visit Home” button at the top of the panel lets you look inside this household’s home. Let’s see what it’s like."
+        "visit": "The “Visit Home” button at the top of the panel lets you look inside this household’s home. Let’s see what it’s like.",
+        "night": "At night, power shortages are easy to spot. Lights stay off in buildings that have no occupants or no electricity."
       },
       "step18": {
         "title": "Build a Solar Power Plant",

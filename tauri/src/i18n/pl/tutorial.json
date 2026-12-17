@@ -80,7 +80,8 @@
       "step17": {
         "title": "Sprawdź, czy dociera prąd",
         "description": "Przyjrzyjmy się jednemu gospodarstwu domowemu, aby sprawdzić, czy mieszkańcy miasta mają prąd.\nKliknij blok z czerwonym znacznikiem. Na karcie „Informacje o budynku” wybierz gospodarstwo domowe w sekcji „Najemcy”.",
-        "visit": "Przycisk „Odwiedź dom” u góry panelu pozwala zajrzeć do mieszkania tej rodziny. Zobaczmy, jak jest w środku."
+        "visit": "Przycisk „Odwiedź dom” u góry panelu pozwala zajrzeć do mieszkania tej rodziny. Zobaczmy, jak jest w środku.",
+        "night": "Nocą niedobór prądu dobrze widać. W budynkach bez użytkowników lub bez prądu światła się nie zapalają."
       },
       "step18": {
         "title": "Zbuduj elektrownię słoneczną",

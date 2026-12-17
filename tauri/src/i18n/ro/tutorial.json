@@ -80,7 +80,8 @@
       "step17": {
         "title": "Verifică dacă ajunge curentul",
         "description": "Să vedem cum trăiește o familie pentru a afla dacă locuitorii orașului au curent electric.\nDă clic pe blocul cu marcajul roșu. În fila „Clădire”, selectează gospodăria din secțiunea „Chiriași”.",
-        "visit": "Butonul „Vizitează locuința” din partea de sus a panoului îți permite să vezi locuința familiei pe dinăuntru. Să aruncăm o privire."
+        "visit": "Butonul „Vizitează locuința” din partea de sus a panoului îți permite să vezi locuința familiei pe dinăuntru. Să aruncăm o privire.",
+        "night": "Noaptea, lipsa curentului se vede ușor. Luminile nu se aprind în clădirile fără ocupanți sau fără curent."
       },
       "step18": {
         "title": "Construiește o centrală solară",

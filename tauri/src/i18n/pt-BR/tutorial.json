@@ -80,7 +80,8 @@
       "step17": {
         "title": "Verifique se a eletricidade está chegando",
         "description": "Vamos observar uma família para ver se os moradores da cidade têm energia elétrica.\nClique no prédio residencial com o marcador vermelho. Na aba “Edifício”, selecione a família em “Inquilinos”.",
-        "visit": "O botão “Visitar residência” na parte superior do painel permite ver a casa dessa família por dentro. Vamos dar uma olhada."
+        "visit": "O botão “Visitar residência” na parte superior do painel permite ver a casa dessa família por dentro. Vamos dar uma olhada.",
+        "night": "À noite, a falta de energia fica fácil de ver. As luzes não acendem em edifícios sem ocupantes ou sem energia elétrica."
       },
       "step18": {
         "title": "Construa uma usina de energia solar",

@@ -80,7 +80,8 @@
       "step17": {
         "title": "Periksa apakah listrik sudah sampai",
         "description": "Mari kita lihat satu rumah tangga untuk mengetahui apakah warga kota ini sudah mendapat listrik.\nKlik gedung apartemen dengan penanda merah. Di tab “Info bangunan”, pilih rumah tangga di bagian “Penyewa”.",
-        "visit": "Tombol “Kunjungi rumah” di bagian atas panel memungkinkan Anda melihat isi rumah keluarga ini. Mari kita lihat ke dalam."
+        "visit": "Tombol “Kunjungi rumah” di bagian atas panel memungkinkan Anda melihat isi rumah keluarga ini. Mari kita lihat ke dalam.",
+        "night": "Pada malam hari, kekurangan listrik mudah terlihat. Lampu tidak menyala di bangunan yang tidak berpenghuni atau tidak teraliri listrik."
       },
       "step18": {
         "title": "Bangun pembangkit listrik tenaga surya",

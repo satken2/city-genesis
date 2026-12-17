@@ -80,7 +80,8 @@
       "step17": {
         "title": "Verifica che arrivi l'elettricità",
         "description": "Vediamo come vive una famiglia per capire se gli abitanti della città ricevono elettricità.\nFai clic sul condominio con l’indicatore rosso. Nella scheda «Edificio», seleziona la famiglia in «Inquilini».",
-        "visit": "Il pulsante «Visita l’abitazione» in alto nel pannello permette di vedere l’interno della casa di questa famiglia. Diamo un’occhiata."
+        "visit": "Il pulsante «Visita l’abitazione» in alto nel pannello permette di vedere l’interno della casa di questa famiglia. Diamo un’occhiata.",
+        "night": "Di notte la mancanza di elettricità si nota facilmente. Le luci restano spente negli edifici senza occupanti o senza corrente."
       },
       "step18": {
         "title": "Costruisci una centrale solare",

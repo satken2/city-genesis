@@ -80,7 +80,8 @@
       "step17": {
         "title": "Kiểm tra xem điện đã đến chưa",
         "description": "Hãy xem tình hình của một hộ gia đình để biết người dân thành phố đã có điện chưa.\nNhấp vào chung cư có dấu màu đỏ. Trong thẻ “Thông tin tòa nhà”, chọn hộ gia đình ở mục “Đơn vị thuê”.",
-        "visit": "Nút “Đến thăm nhà” ở đầu bảng cho phép bạn xem bên trong nhà của hộ gia đình này. Hãy cùng xem tình hình trong nhà."
+        "visit": "Nút “Đến thăm nhà” ở đầu bảng cho phép bạn xem bên trong nhà của hộ gia đình này. Hãy cùng xem tình hình trong nhà.",
+        "night": "Vào ban đêm, tình trạng thiếu điện rất dễ thấy. Những tòa nhà không có người sử dụng hoặc không có điện sẽ không sáng đèn."
       },
       "step18": {
         "title": "Xây nhà máy điện mặt trời",

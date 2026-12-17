@@ -80,7 +80,8 @@
       "step17": {
         "title": "Tjek, om der er el",
         "description": "Lad os se på en husstand for at finde ud af, om byens borgere har strøm.\nKlik på boligblokken med den røde markør. Besøg hjemmetælg husstanden under »Lejere« på fanen »Bygning«.",
-        "visit": "Med knappen »Besøg hjemmet« øverst i panelet kan du se husstandens bolig indefra. Lad os tage et kig."
+        "visit": "Med knappen »Besøg hjemmet« øverst i panelet kan du se husstandens bolig indefra. Lad os tage et kig.",
+        "night": "Om natten er strømmangel let at se. Lyset tændes ikke i bygninger uden beboere eller uden strøm."
       },
       "step18": {
         "title": "Byg en solcellepark",

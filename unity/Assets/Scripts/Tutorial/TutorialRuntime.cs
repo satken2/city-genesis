@@ -9,7 +9,7 @@ public sealed class TutorialRuntime : MonoBehaviour
     [Serializable] public sealed class PathRule { public float[][] points; public float radius; public int variant; public string bind; }
     [Serializable] public sealed class BuildingRule { public float[] point; public float radius; public int variant; }
     [Serializable] public sealed class CameraRule { public float[] target; public float distance; public float yaw; public float pitch; }
-    [Serializable] public sealed class WorldRule { public string mode; public float[][] markers; public PathRule path; public BuildingRule building; public CameraRule camera; }
+    [Serializable] public sealed class WorldRule { public string mode; public float[][] markers; public PathRule path; public BuildingRule building; public CameraRule camera; public bool night; }
     [Serializable] public sealed class Directive { public bool active; public string runId; public int revision; public WorldRule world; }
     public static TutorialRuntime Instance { get; private set; }
     private Directive current;
@@ -18,6 +18,8 @@ public sealed class TutorialRuntime : MonoBehaviour
     // Resending the same guidance target after a step change or reconnection preserves the player's view instead of moving the camera.
     private string lastCameraKey;
     private CameraRule pendingCamera;
+    // Only the night view this guidance turned on is turned off, leaving one the player chose untouched.
+    private bool nightShown;
     private const float CameraMoveSeconds = 1.5f;
     // Linear-space overlay vertex colors chosen to stay vivid and high-contrast against bright terrain and water.
     private static readonly Color MarkerColor = new Color(1f, 0.015f, 0.015f);
@@ -51,7 +53,8 @@ public sealed class TutorialRuntime : MonoBehaviour
         if (directive.active && !Valid(directive.world)) { Debug.LogError("TutorialRuntime: invalid directive"); Clear(); return; }
         if (current != null && current.runId != directive.runId) retiredRuns.Add(current.runId);
         current = directive;
-        if (!directive.active) { retiredRuns.Add(directive.runId); HideOverlay(); return; }
+        if (!directive.active) { retiredRuns.Add(directive.runId); HideOverlay(); ShowNight(false); return; }
+        ShowNight(directive.world.night);
         if (PathRestricted) FindAnyObjectByType<RoadPlanManager>()?.ApplyTutorialPathSettings();
         if (BuildingRestricted) FindAnyObjectByType<BuildingPlanManager>()?.ApplyTutorialPlacement();
         RequestCamera(directive.world.camera);
@@ -172,6 +175,13 @@ public sealed class TutorialRuntime : MonoBehaviour
         Instance.pendingCamera = null;
         Instance.lastCameraKey = null;
         Instance.HideOverlay();
+        Instance.ShowNight(false);
+    }
+    private void ShowNight(bool night)
+    {
+        if (night == nightShown) return;
+        nightShown = night;
+        WeatherController.Instance?.SetNightView(night);
     }
     private void OnDisable() { Clear(); }
     private void OnDestroy() { if (Instance == this) Instance = null; }

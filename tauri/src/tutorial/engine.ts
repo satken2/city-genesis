@@ -157,12 +157,18 @@ export async function execute(actions: Action[], env: Environment): Promise<void
  * Steps with complete judge work on the city, so their stages follow the current state: closing the panel midway
  * returns to the open-panel stage, which still offers the button to reopen it. Once complete is met they use the
  * final stage, so confirmation closing the panel does not send finished construction back to the open-panel stage.
+ * Page stages just before the final stage explain the finished work, so they are read through Next before it.
  * Steps without complete only ask the player to open and look at screens, so every satisfied stage condition,
  * including the final one, is kept in `passed`; closing a panel afterwards neither rewinds the guide nor blocks Next.
  */
 export async function findPhase(step: GuideStep, env: Environment, passed = new Set<number>()): Promise<number> {
   const last = step.phases.length - 1;
-  if (last > 0 && step.complete && await achieved(step.complete, env)) return last;
+  if (last > 0 && step.complete && await achieved(step.complete, env)) {
+    let index = last;
+    while (index > 0 && step.phases[index - 1].until.type === "page") index--;
+    while (index < last && await evaluate(step.phases[index].until, env)) index++;
+    return index;
+  }
   let index = 0;
   while (index <= last && (passed.has(index) || await evaluate(step.phases[index].until, env))) {
     if (!step.complete) passed.add(index);

@@ -80,7 +80,8 @@
       "step17": {
         "title": "Sjekk om strømmen kommer frem",
         "description": "La oss se på en husstand for å finne ut om innbyggerne i byen har strøm.\nKlikk på boligblokken med den røde markøren. Velg husstanden under «Leietakere» på fanen «Bygning».",
-        "visit": "Med knappen «Besøk hjemmet» øverst i panelet kan du se hvordan det ser ut hjemme hos denne husstanden. La oss ta en titt."
+        "visit": "Med knappen «Besøk hjemmet» øverst i panelet kan du se hvordan det ser ut hjemme hos denne husstanden. La oss ta en titt.",
+        "night": "Om natten er strømmangel lett å se. Lyset tennes ikke i bygninger uten brukere eller uten strøm."
       },
       "step18": {
         "title": "Bygg et solkraftverk",

@@ -80,7 +80,8 @@
       "step17": {
         "title": "Tarkista, tuleeko sähköä",
         "description": "Katsotaan yhden kotitalouden tilannetta ja tarkistetaan, saavatko kaupungin asukkaat sähköä.\nNapsauta punaisella merkillä osoitettua kerrostaloa. Valitse kotitalous välilehden ”Rakennustiedot” kohdasta ”Vuokralaiset”.",
-        "visit": "Paneelin yläreunan ”Vieraile kotona” -painikkeella pääset katsomaan kotitalouden asuntoa sisältä. Kurkistetaan sisään."
+        "visit": "Paneelin yläreunan ”Vieraile kotona” -painikkeella pääset katsomaan kotitalouden asuntoa sisältä. Kurkistetaan sisään.",
+        "night": "Yöllä sähköpula näkyy selvästi. Valot eivät syty rakennuksissa, joissa ei ole käyttäjiä tai sähköä."
       },
       "step18": {
         "title": "Rakenna aurinkovoimala",
