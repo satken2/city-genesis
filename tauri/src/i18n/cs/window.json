@@ -285,7 +285,6 @@
     "subBdOther": "Ostatní",
     "subBdPublic": "Veřejné zařízení",
     "alertAgentConstructionShortage": "Budovy, jejichž stavba vázne kvůli nedostatku peněz",
-    "alertAgentOnFire": "Hořící budovy",
     "alertAgentCrime": "Budovy zasažené trestnou činností",
     "alertAgentInfraDisconnected": "Zařízení nepřipojená k infrastrukturní síti",
     "alertAgentCapacityTight": "Zařízení využívající 90 % kapacity a více",

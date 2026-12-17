@@ -221,8 +221,8 @@ pub const SYSTEM_TRAY_HEIGHT: f64 = 40.0;
 /// Initial display tray size (bottom left: layer visibility toggle icons). Missing-facility cards stacked above the
 /// buttons add height, and a long card line adds width; React reports the measured size and overrides it with
 /// `resize_display_tray`. The buttons alone match `DisplayTray.css`: button 30px, divider 1px, gap 6px,
-/// horizontal padding 9px (30×7 + 1 + 6×7 + 9×2 = 271).
-pub const DISPLAY_TRAY_WIDTH: f64 = 271.0;
+/// horizontal padding 9px (30×8 + 1 + 6×8 + 9×2 = 307).
+pub const DISPLAY_TRAY_WIDTH: f64 = 307.0;
 pub const DISPLAY_TRAY_HEIGHT: f64 = 40.0;
 
 /// Card window size (citizen voice, epoch result) before React reports it. The window starts at 1×1 and stays there

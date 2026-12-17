@@ -166,7 +166,7 @@
       "constructionProjects": "“Projek pembinaan” menghimpunkan semua kerja yang dirancang dan sedang berjalan. Lihat di mana kos dibelanjakan, kemudian jeda atau sambung semula kerja.",
       "regulation": "Di sini anda menetapkan undang-undang bandar seperti had laju jalan, waktu bekerja, keselamatan sosial dan penerimaan imigran.",
       "stat": "Di sini anda boleh melihat graf terperinci bagi penduduk, pendapatan, perjalanan kerja, kepuasan penduduk, saiz ekonomi dan harga.",
-      "displayTray": "Di bahagian bawah kiri ialah butang togol paparan. Dengan satu butang, anda boleh memapar atau menyembunyikan bangunan, jalan, objek hiasan seperti pokok, lot, garis kontur, daerah dan kerja terancang. Gunakan apabila bangunan melindungi jalan."
+      "displayTray": "Di bahagian bawah kiri ialah butang togol paparan. Dengan satu butang, anda boleh memapar atau menyembunyikan bangunan, jalan, objek hiasan seperti pokok, lot, garis kontur, daerah, amaran dan kerja terancang. Gunakan apabila bangunan melindungi jalan."
     },
     "scenario4": {
       "title": "Bina kereta api",

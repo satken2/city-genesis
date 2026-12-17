@@ -166,7 +166,7 @@
       "constructionProjects": "“Progetti di costruzione” raccoglie tutti i cantieri pianificati e in corso. Controlla dove vanno le spese e metti in pausa o riprendi i lavori.",
       "regulation": "Qui imposti le regole cittadine: limiti di velocità, orari di lavoro, previdenza sociale e immigrazione.",
       "stat": "Qui consulti grafici dettagliati su popolazione, redditi, pendolarismo, soddisfazione, economia e prezzi.",
-      "displayTray": "In basso a sinistra ci sono i pulsanti di visualizzazione. Con un clic mostri o nascondi edifici, strade, elementi decorativi come alberi, lotti, curve di livello, quartieri e opere pianificate. Comodi quando gli edifici coprono le strade."
+      "displayTray": "In basso a sinistra ci sono i pulsanti di visualizzazione. Con un clic mostri o nascondi edifici, strade, elementi decorativi come alberi, lotti, curve di livello, quartieri, avvisi e opere pianificate. Comodi quando gli edifici coprono le strade."
     },
     "scenario4": {
       "title": "Costruisci una ferrovia",

@@ -166,7 +166,7 @@
       "constructionProjects": "Az „Építési projektek” egy helyen mutatja a tervezett és futó építkezéseket. Látod, mire megy el a pénz, és szüneteltetheted vagy folytathatod a munkákat.",
       "regulation": "Itt állíthatod be a város szabályait, például a sebességhatárokat, munkaidőt, szociális ellátást és bevándorlást.",
       "stat": "Itt részletes grafikonokon követheted a népesség, jövedelmek, ingázás, elégedettség, gazdaság és árak alakulását.",
-      "displayTray": "Balra lent vannak a nézetkapcsoló gombok. Egy gombbal ki- és bekapcsolhatod az épületek, utak, díszelemek (például fák), telkek, szintvonalak, kerületek és tervezett munkák megjelenítését. Használd, ha az épületek takarják az utakat."
+      "displayTray": "Balra lent vannak a nézetkapcsoló gombok. Egy gombbal ki- és bekapcsolhatod az épületek, utak, díszelemek (például fák), telkek, szintvonalak, kerületek, figyelmeztetések és tervezett munkák megjelenítését. Használd, ha az épületek takarják az utakat."
     },
     "scenario4": {
       "title": "Építsünk vasutat!",

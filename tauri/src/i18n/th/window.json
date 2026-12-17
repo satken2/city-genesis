@@ -285,7 +285,6 @@
     "subBdOther": "อื่นๆ",
     "subBdPublic": "อาคารสาธารณะ",
     "alertAgentConstructionShortage": "อาคารที่การก่อสร้างหยุดชะงักเพราะเงินไม่พอ",
-    "alertAgentOnFire": "อาคารที่เกิดเพลิงไหม้",
     "alertAgentCrime": "อาคารที่เกิดอาชญากรรม",
     "alertAgentInfraDisconnected": "อาคารที่ไม่ได้เชื่อมกับโครงข่ายสาธารณูปโภค",
     "alertAgentCapacityTight": "อาคารที่ใช้ขีดความสามารถตั้งแต่ 90% ขึ้นไป",

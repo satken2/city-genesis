@@ -166,7 +166,7 @@
       "constructionProjects": "“Construction Projects” lists all planned and ongoing works in one place. Check where the money is going, and pause or resume individual projects.",
       "regulation": "Set citywide laws and rules here, such as speed limits, working hours, social security, and immigration.",
       "stat": "Open detailed charts here to track population, income, commuting, resident satisfaction, the size of the economy, and prices.",
-      "displayTray": "At the bottom left are the display toggle buttons. Switch buildings, roads, props like trees, parcels, contour lines, districts, and planned works on or off with a single click. Useful when buildings get in the way of seeing roads."
+      "displayTray": "At the bottom left are the display toggle buttons. Switch buildings, roads, props like trees, parcels, contour lines, districts, alerts, and planned works on or off with a single click. Useful when buildings get in the way of seeing roads."
     },
     "scenario4": {
       "title": "Build a Railway",

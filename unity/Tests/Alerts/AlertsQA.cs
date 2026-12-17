@@ -125,8 +125,12 @@ public static class AlertsQA
             syncView.Invoke(view, new object[] { "STATE_NORMAL", null });
             applyView.Invoke(view, null);
             Check((int)filterField.GetValue(manager) == 0, "編集から戻ると通常表示の絞り込みを描画へ戻す");
+            var visibleProperty = managerType.GetProperty("IsVisible");
+            viewChange.Invoke(view, new object[] { "alert", "hidden", resourceBit.ToString(), null });
+            Check(!(bool)visibleProperty.GetValue(manager) && (int)filterField.GetValue(manager) == resourceBit, "非表示モードは絞り込みを保ったままアラートを隠す");
             viewType.GetMethod("HandleGameLoading", Flags).Invoke(view, null);
             Check((int)filterField.GetValue(manager) == full, "都市の読み込みでは既定の絞り込みを使う");
+            Check((bool)visibleProperty.GetValue(manager), "都市の読み込みでアラートを再表示");
             UnityEngine.Object.DestroyImmediate(viewGO);
 
             applyResponse(response);

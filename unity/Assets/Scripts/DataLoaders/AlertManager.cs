@@ -40,10 +40,9 @@ using UnityEngine.UI;
 ///
 /// Bits represented without icons
 /// --------------------------
-/// Fire (ALERT_AGENT_ON_FIRE) is represented by
-/// 3D particles (flames and smoke). This manager only forwards the API response to FireEffectManager
-/// and creates no icon (the effects still follow the display filter and visibility toggle).
-/// 交通事故はアイコンに加えて事故車と煙を描く。同じ取得結果をTrafficAccidentEffectManagerへ渡す。
+/// Fire (ALERT_AGENT_ON_FIRE) has no icon; FireEffectManager draws flames and smoke. Traffic accidents get an icon
+/// plus a wrecked car from TrafficAccidentEffectManager. Both receive the same response but are 3D scenery, so they
+/// ignore this manager's visibility toggle and filter.
 ///
 /// Display filter
 /// ------------
@@ -84,13 +83,6 @@ public class AlertManager : MonoBehaviour
     /// </summary>
     private static readonly int[] AGENT_ALERT_BITS = Constants.ALERT_AGENT_ICON_BITS;
 
-    /// <summary>
-    /// Building (agent) alert bits represented by 3D particles instead of icons.
-    /// No icons are created, but the bits remain in the display filter mask so the display panel toggle
-    /// can turn flames and smoke on or off.
-    /// </summary>
-    private static readonly int[] AGENT_VFX_BITS = Constants.ALERT_AGENT_VFX_BITS;
-
     /// <summary>Icon bits for roads (paths), also defining their display order.</summary>
     private static readonly int[] PATH_ALERT_BITS = Constants.ALERT_PATH_ICON_BITS;
 
@@ -101,7 +93,6 @@ public class AlertManager : MonoBehaviour
     {
         int mask = Constants.ALERT_DISPLAY_RUIN;
         foreach (int bit in AGENT_ALERT_BITS) mask |= bit;
-        foreach (int bit in AGENT_VFX_BITS) mask |= bit;
         foreach (int bit in PATH_ALERT_BITS) mask |= bit << Constants.ALERT_PATH_MASK_SHIFT;
         foreach (int bit in Constants.ALERT_WARNING_DISPLAY_BITS) mask |= bit;
         return mask;
@@ -120,8 +111,7 @@ public class AlertManager : MonoBehaviour
 
     private bool _isVisible = true;
 
-    // Suppress 2D overlay icons while inside a room without changing the user/global toggle
-    // or hiding outdoor 3D fire/accident effects visible through windows.
+    // Suppress 2D overlay icons while inside a room without changing the user's toggle.
     private bool ShouldShowIcons => _isVisible && !InteriorMode.IsActive;
 
     /// <summary>
@@ -135,12 +125,6 @@ public class AlertManager : MonoBehaviour
             if (_isVisible == value) return;
             _isVisible = value;
             SyncIconCanvasVisibility();
-            if (FireEffectManager.Instance != null)
-            {
-                FireEffectManager.Instance.IsVisible = _isVisible;
-            }
-            if (TrafficAccidentEffectManager.Instance != null)
-                TrafficAccidentEffectManager.Instance.IsVisible = _isVisible;
         }
     }
 
@@ -391,18 +375,10 @@ public class AlertManager : MonoBehaviour
     {
         _lastResponse = response;
 
-        // Fire effects depend on neither the icon Canvas nor AlertIconFactory, so
+        // 3D effects depend on neither the icon Canvas nor AlertIconFactory, so
         // synchronize them first regardless of whether the icon prerequisites are ready.
-        if (FireEffectManager.Instance != null)
-        {
-            FireEffectManager.Instance.IsVisible = _isVisible;
-            FireEffectManager.Instance.ApplyAlerts(response.agents, _filterMask);
-        }
-        if (TrafficAccidentEffectManager.Instance != null)
-        {
-            TrafficAccidentEffectManager.Instance.IsVisible = _isVisible;
-            TrafficAccidentEffectManager.Instance.ApplyAlerts(response.paths, _filterMask, response.epoch);
-        }
+        FireEffectManager.Instance?.ApplyAlerts(response.agents);
+        TrafficAccidentEffectManager.Instance?.ApplyAlerts(response.paths, response.epoch);
 
         EnsureUICanvas();
         if (_uiCanvasRect == null) return;

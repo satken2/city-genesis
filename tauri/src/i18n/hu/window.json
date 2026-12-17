@@ -285,7 +285,6 @@
     "subBdOther": "Egyéb",
     "subBdPublic": "Közlétesítmény",
     "alertAgentConstructionShortage": "Pénzhiány miatt elakadt építésű épületek",
-    "alertAgentOnFire": "Égő épületek",
     "alertAgentCrime": "Épületek, ahol bűncselekmény történt",
     "alertAgentInfraDisconnected": "Infrastruktúra-hálózatra nem csatlakozó létesítmények",
     "alertAgentCapacityTight": "Kapacitásuk legalább 90%-át kihasználó létesítmények",

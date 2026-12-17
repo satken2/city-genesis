@@ -285,7 +285,6 @@
     "subBdOther": "Annet",
     "subBdPublic": "Offentlig anlegg",
     "alertAgentConstructionShortage": "Bygninger der byggingen har stanset av pengemangel",
-    "alertAgentOnFire": "Bygninger som brenner",
     "alertAgentCrime": "Bygninger rammet av lovbrudd",
     "alertAgentInfraDisconnected": "Anlegg som ikke er koblet til infrastrukturnettet",
     "alertAgentCapacityTight": "Anlegg som bruker 90 % eller mer av kapasiteten",

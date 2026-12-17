@@ -285,7 +285,6 @@
     "subBdOther": "Άλλα",
     "subBdPublic": "Δημόσια εγκατάσταση",
     "alertAgentConstructionShortage": "Κτίρια με κατασκευή σε στασιμότητα λόγω έλλειψης κεφαλαίων",
-    "alertAgentOnFire": "Κτίρια που καίγονται",
     "alertAgentCrime": "Κτίρια όπου σημειώθηκε έγκλημα",
     "alertAgentInfraDisconnected": "Εγκαταστάσεις χωρίς σύνδεση με το δίκτυο υποδομών",
     "alertAgentCapacityTight": "Εγκαταστάσεις που χρησιμοποιούν το 90% ή περισσότερο της δυναμικότητάς τους",

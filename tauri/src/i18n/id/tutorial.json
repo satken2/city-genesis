@@ -166,7 +166,7 @@
       "constructionProjects": "“Proyek konstruksi” merangkum semua pekerjaan yang direncanakan dan sedang berjalan. Pantau pengeluaran tiap proyek, lalu jeda atau lanjutkan sesuai kebutuhan.",
       "regulation": "Di sini Anda mengatur peraturan kota, seperti batas kecepatan jalan, jam kerja, jaminan sosial, dan penerimaan pendatang.",
       "stat": "Di sini Anda bisa melihat grafik rinci tentang penduduk, pendapatan, komuter, kepuasan warga, skala ekonomi, dan harga.",
-      "displayTray": "Di kiri bawah terdapat tombol alih tampilan. Dengan satu tombol, Anda dapat menampilkan atau menyembunyikan bangunan, jalan, objek dekoratif seperti pohon, kavling, garis kontur, distrik, serta proyek yang direncanakan. Gunakan saat bangunan menutupi jalan."
+      "displayTray": "Di kiri bawah terdapat tombol alih tampilan. Dengan satu tombol, Anda dapat menampilkan atau menyembunyikan bangunan, jalan, objek dekoratif seperti pohon, kavling, garis kontur, distrik, peringatan, serta proyek yang direncanakan. Gunakan saat bangunan menutupi jalan."
     },
     "scenario4": {
       "title": "Bangun jalur kereta api",

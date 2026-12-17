@@ -285,7 +285,6 @@
     "subBdOther": "Інше",
     "subBdPublic": "Муніципальний об'єкт",
     "alertAgentConstructionShortage": "Будівлі, будівництво яких зупинилося через брак коштів",
-    "alertAgentOnFire": "Будівлі, де сталася пожежа",
     "alertAgentCrime": "Будівлі, де стався злочин",
     "alertAgentInfraDisconnected": "Об'єкти, не підключені до інфраструктурної мережі",
     "alertAgentCapacityTight": "Об'єкти, що використовують 90% потужності або більше",

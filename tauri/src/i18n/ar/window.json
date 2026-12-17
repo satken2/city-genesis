@@ -285,7 +285,6 @@
     "subBdOther": "أخرى",
     "subBdPublic": "منشأة عامة",
     "alertAgentConstructionShortage": "مبانٍ متعثر بناؤها لنقص التمويل",
-    "alertAgentOnFire": "مبانٍ يشتعل فيها حريق",
     "alertAgentCrime": "مبانٍ وقعت فيها جريمة",
     "alertAgentInfraDisconnected": "منشآت غير متصلة بشبكة البنية التحتية",
     "alertAgentCapacityTight": "منشآت تستخدم 90% أو أكثر من قدرتها",

@@ -166,7 +166,7 @@
       "constructionProjects": "I ”Byggprojekt” ser du alla planerade och pågående arbeten samlade. Följ kostnaderna och pausa eller återuppta enskilda byggen.",
       "regulation": "Här ställer du in stadens regler, som hastighetsgränser, arbetstider, social trygghet och invandring.",
       "stat": "Här ser du detaljerade grafer över befolkning, inkomst, pendling, nöjdhet, ekonomi och priser.",
-      "displayTray": "Längst ned till vänster finns visningsknapparna. Med en knapp växlar du visningen av byggnader, vägar, dekorobjekt som träd, tomter, höjdkurvor, stadsdelar och planerade byggen. Bra när byggnader skymmer vägarna."
+      "displayTray": "Längst ned till vänster finns visningsknapparna. Med en knapp växlar du visningen av byggnader, vägar, dekorobjekt som träd, tomter, höjdkurvor, stadsdelar, varningar och planerade byggen. Bra när byggnader skymmer vägarna."
     },
     "scenario4": {
       "title": "Bygg en järnväg",

@@ -4,8 +4,8 @@ using GeneratedModels;
 using UnityEngine;
 
 /// <summary>
-/// 事故の外観はUnity内で抽選し、同じエポック中は表示の退避やフィルター変更をまたいで保持する。
-/// コアの事故フラグは道路ごとに1件なので、走行中の個体とは独立した事故車を1台ずつ描く。
+/// Unity rolls each accident's look and keeps it across display eviction within the same epoch.
+/// The core flags at most one accident per road, so draw one wrecked car per road, independent of moving traffic.
 /// </summary>
 public sealed class TrafficAccidentEffectManager : MonoBehaviour
 {
@@ -21,7 +21,6 @@ public sealed class TrafficAccidentEffectManager : MonoBehaviour
     private PathManager paths;
     private Coroutine worker;
     private int? epoch;
-    private bool isVisible = true, filterEnabled = true;
     private float nextCull;
 
     private sealed class Accident
@@ -62,16 +61,9 @@ public sealed class TrafficAccidentEffectManager : MonoBehaviour
         if (worker != null) { RenderWorkScheduler.Stop(this, worker); worker = null; }
     }
 
-    public bool IsVisible
-    {
-        get => isVisible;
-        set { isVisible = value; RefreshVisibility(); }
-    }
-
-    public void ApplyAlerts(List<AlertItem> items, int mask, int? resultEpoch)
+    public void ApplyAlerts(List<AlertItem> items, int? resultEpoch)
     {
         if (epoch != resultEpoch) { ClearAll(); epoch = resultEpoch; }
-        filterEnabled = (mask & (Constants.ALERT_PATH_ACCIDENT << Constants.ALERT_PATH_MASK_SHIFT)) != 0;
         seen.Clear();
         if (items != null)
         {
@@ -238,7 +230,7 @@ public sealed class TrafficAccidentEffectManager : MonoBehaviour
     private void RefreshVisibility()
     {
         Camera camera = Camera.main;
-        bool show = isVisible && filterEnabled && camera != null
+        bool show = camera != null
             && (GameStateManager.Instance == null || GameStateManager.Instance.IsWorldVisible)
             && (VisualModeHandler.Instance == null || VisualModeHandler.Instance.GetMode(InputObjectType.PATH) != VisualMode.MODE_HIDDEN);
         foreach (var pair in accidents)

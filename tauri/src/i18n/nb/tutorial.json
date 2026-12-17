@@ -166,7 +166,7 @@
       "constructionProjects": "Under «Byggeprosjekter» ser du alle planlagte og pågående arbeider samlet. Se hvor pengene går, og sett prosjekter på pause eller start dem igjen.",
       "regulation": "Her stiller du inn byens regler, som fartsgrenser, arbeidstid, sosiale ordninger og innvandring.",
       "stat": "Her får du detaljerte grafer for befolkning, inntekt, pendling, tilfredshet, økonomi og priser.",
-      "displayTray": "Nederst til venstre ligger visningsknappene. Med én knapp skrur du bygninger, veier, dekorobjekter som trær, parseller, høydekurver, bydeler og planlagte arbeider av eller på. Bruk dem når bygninger skjuler veiene."
+      "displayTray": "Nederst til venstre ligger visningsknappene. Med én knapp skrur du bygninger, veier, dekorobjekter som trær, parseller, høydekurver, bydeler, varsler og planlagte arbeider av eller på. Bruk dem når bygninger skjuler veiene."
     },
     "scenario4": {
       "title": "Bygg en jernbane",

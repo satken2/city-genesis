@@ -8,14 +8,12 @@ import { useDisplayOptions } from "./useDisplayOptions";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import {
   ALERT_AGENT_CONSTRUCTION_SHORTAGE,
-  ALERT_AGENT_ON_FIRE,
   ALERT_AGENT_CRIME,
   ALERT_AGENT_INFRA_DISCONNECTED,
   ALERT_AGENT_CAPACITY_TIGHT,
   ALERT_AGENT_NONCONFORMING,
   ALERT_AGENT_ROAD_FAR,
   ALERT_AGENT_ICON_BITS,
-  ALERT_AGENT_VFX_BITS,
   ALERT_PATH_CONSTRUCTION_SHORTAGE,
   ALERT_PATH_ACCIDENT,
   ALERT_PATH_ICON_BITS,
@@ -295,8 +293,8 @@ function getLegendInfo(layerId: string, modeId: string, t: TFunction): LegendInf
 }
 
 /**
- * Card definitions for alert display filters. Include ALERT_AGENT_ICON_BITS + ALERT_AGENT_VFX_BITS /
- * Shared constant ALERT_PATH_ICON_BITS: the alerts Unity displays in 3D (fire uses particles rather than icons).
+ * Card definitions for alert display filters: the icon bits Unity shows (shared ALERT_AGENT_ICON_BITS /
+ * ALERT_PATH_ICON_BITS). Fire flames and accident cars are 3D scenery, not icons, so they have no card.
  * Exclude production bottleneck bits used only in detail panels.
  * Building (agent) and road (path) bit values overlap, so shift road bits upward by ALERT_PATH_MASK_SHIFT in the
  * filter mask to separate namespaces, matching Unity's AlertManager.
@@ -306,13 +304,12 @@ function getLegendInfo(layerId: string, modeId: string, t: TFunction): LegendInf
 const ALERT_CARDS: { bit: number; icon: string; labelKey: string; iconFilter?: string }[] = [
   ...[
     { bit: ALERT_AGENT_CONSTRUCTION_SHORTAGE, icon: "alerts/bribery.png", labelKey: "display.alertAgentConstructionShortage" },
-    { bit: ALERT_AGENT_ON_FIRE, icon: "alerts/fire.png", labelKey: "display.alertAgentOnFire" },
     { bit: ALERT_AGENT_CRIME, icon: "alerts/shooting.png", labelKey: "display.alertAgentCrime" },
     { bit: ALERT_AGENT_INFRA_DISCONNECTED, icon: "alerts/infra-disconnected.svg", labelKey: "display.alertAgentInfraDisconnected" },
     { bit: ALERT_AGENT_CAPACITY_TIGHT, icon: "alerts/capacity-tight.svg", labelKey: "display.alertAgentCapacityTight" },
     { bit: ALERT_AGENT_NONCONFORMING, icon: "alerts/nonconforming.svg", labelKey: "display.alertAgentNonconforming" },
     { bit: ALERT_AGENT_ROAD_FAR, icon: "alerts/road-far.svg", labelKey: "display.alertAgentRoadFar" },
-  ].filter((card) => ALERT_AGENT_ICON_BITS.includes(card.bit) || ALERT_AGENT_VFX_BITS.includes(card.bit)),
+  ].filter((card) => ALERT_AGENT_ICON_BITS.includes(card.bit)),
   ...[
     { bit: ALERT_PATH_CONSTRUCTION_SHORTAGE, icon: "alerts/road.png", labelKey: "display.alertPathConstructionShortage" },
     { bit: ALERT_PATH_ACCIDENT, icon: "alerts/car-accident.png", labelKey: "display.alertPathAccident" },
@@ -342,7 +339,7 @@ function AlertSection({
   const handleToggle = (bit: number) => {
     playSound(clickSrc);
     const nextMask = currentMask ^ bit;
-    onSelect("alert", "default", nextMask.toString());
+    onSelect("alert", selection.mode, nextMask.toString());
   };
 
   return (

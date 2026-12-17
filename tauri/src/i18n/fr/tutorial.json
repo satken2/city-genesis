@@ -166,7 +166,7 @@
       "constructionProjects": "« Projets de construction » rassemble tous les chantiers prévus ou en cours. Suivez ce que coûte chaque chantier, puis mettez-le en pause ou reprenez-le au besoin.",
       "regulation": "Définissez ici les règles de la ville : limitations de vitesse, temps de travail, protection sociale ou immigration.",
       "stat": "Consultez ici des graphiques détaillés sur la population, les revenus, les trajets, la satisfaction, l’économie et les prix.",
-      "displayTray": "En bas à gauche se trouvent les boutons d’affichage. D’un clic, affichez ou masquez bâtiments, routes, décors comme les arbres, parcelles, courbes de niveau, quartiers et chantiers planifiés. Utile quand les bâtiments cachent les routes."
+      "displayTray": "En bas à gauche se trouvent les boutons d’affichage. D’un clic, affichez ou masquez bâtiments, routes, décors comme les arbres, parcelles, courbes de niveau, quartiers, alertes et chantiers planifiés. Utile quand les bâtiments cachent les routes."
     },
     "scenario4": {
       "title": "Construisons un chemin de fer",

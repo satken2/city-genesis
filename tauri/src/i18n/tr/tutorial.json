@@ -166,7 +166,7 @@
       "constructionProjects": "“İnşaat projeleri” planlanan ve süren tüm işleri bir arada gösterir. Nereye ne kadar harcandığına bakıp işleri duraklatabilir veya yeniden başlatabilirsiniz.",
       "regulation": "Buradan hız sınırları, çalışma saatleri, sosyal güvence ve göç kabulü gibi şehir kurallarını ayarlayabilirsiniz.",
       "stat": "Burada nüfus, gelir, işe gidiş geliş, memnuniyet, ekonomi büyüklüğü ve fiyatlardaki değişimleri ayrıntılı grafiklerle görebilirsiniz.",
-      "displayTray": "Sol alttaki düğmeler görünüm anahtarlarıdır. Tek düğmeyle binaları, yolları, ağaç gibi dekor nesnelerini, parselleri, eş yükselti eğrilerini, mahalleleri ve planlanan işleri açıp kapatabilirsiniz. Binalar yolları kapattığında kullanın."
+      "displayTray": "Sol alttaki düğmeler görünüm anahtarlarıdır. Tek düğmeyle binaları, yolları, ağaç gibi dekor nesnelerini, parselleri, eş yükselti eğrilerini, mahalleleri, uyarıları ve planlanan işleri açıp kapatabilirsiniz. Binalar yolları kapattığında kullanın."
     },
     "scenario4": {
       "title": "Demiryolu inşa edin",

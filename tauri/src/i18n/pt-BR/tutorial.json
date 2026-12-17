@@ -166,7 +166,7 @@
       "constructionProjects": "“Projetos de construção” reúne todas as obras planejadas e em andamento. Veja onde o dinheiro está indo e pause ou retome obras quando quiser.",
       "regulation": "Aqui você define as leis da cidade, como limite de velocidade, jornada de trabalho, previdência social e imigração.",
       "stat": "Aqui você acompanha em gráficos detalhados a população, renda, deslocamentos, satisfação dos moradores, economia e preços.",
-      "displayTray": "No canto inferior esquerdo ficam os botões de exibição. Com um botão você liga ou desliga edifícios, vias, objetos decorativos como árvores, lotes, curvas de nível, bairros e obras planejadas. Útil quando os prédios tampam as ruas."
+      "displayTray": "No canto inferior esquerdo ficam os botões de exibição. Com um botão você liga ou desliga edifícios, vias, objetos decorativos como árvores, lotes, curvas de nível, bairros, alertas e obras planejadas. Útil quando os prédios tampam as ruas."
     },
     "scenario4": {
       "title": "Construa uma ferrovia",

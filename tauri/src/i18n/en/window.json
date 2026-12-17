@@ -285,7 +285,6 @@
     "subBdOther": "Other",
     "subBdPublic": "Public Facility",
     "alertAgentConstructionShortage": "Buildings stalled by funding shortage",
-    "alertAgentOnFire": "Buildings on fire",
     "alertAgentCrime": "Buildings hit by crime",
     "alertAgentInfraDisconnected": "Facilities not connected to the infrastructure network",
     "alertAgentCapacityTight": "Facilities using 90% or more of their capacity",

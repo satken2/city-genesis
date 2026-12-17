@@ -110,6 +110,7 @@ export const DISPLAY_LAYERS: DisplayLayer[] = [
     defaultMode: "default",
     modes: [
       { id: "default", tooltipKey: "display.layerAlert", icon: "alerts/siren.png" },
+      { id: "hidden", tooltipKey: "display.modeHidden", icon: "visual/invisible.png" },
     ],
   },
   {
