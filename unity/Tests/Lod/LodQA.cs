@@ -93,6 +93,7 @@ public static class LodQA
         BuildingFetchRects();
         BuildingCellIntake();
         yield return BuildingLotCache();
+        BuildingAppearance();
         ProjectionAndResidency();
         LargeMapCameraRange();
         yield return OverviewSessionSwitch();
@@ -846,6 +847,27 @@ public static class LodQA
         results.Add("Building lot: bounded LRU, worker completion, input change and reset passed");
     }
 
+    static void BuildingAppearance()
+    {
+        const string renderer = "InstancedPartRenderer";
+        var item = Activator.CreateInstance(Type(renderer + "+Instance"));
+        var appearance = Type(renderer + "+Appearance");
+        string Select(float span, string previous = "Original")
+            => Static(renderer, "SelectAppearance", item, span, Enum.Parse(appearance, previous)).ToString();
+        Check(Select(500) == "Original", "Non-lot equipment was simplified");
+        Set(item, "lotSize", 1.5f);
+        Check(Select(250) == "Omitted" && Select(200) == "Original" && Select(200, "Omitted") == "Omitted",
+            "Projected size or hysteresis for small lot parts is wrong");
+        Check(Select(100, "Omitted") == "Original", "Small lot parts did not return on approach");
+        Set(item, "lotSize", 4f);
+        Set(item, "parkedCar", true);
+        Check(Select(350) == "Palette" && Select(100, "Palette") == "Original",
+            "Parked car did not restore the original materials");
+        Check(Select(600) == "Omitted" && Select(350, "Omitted") == "Palette",
+            "Distant car did not return after zooming in");
+        results.Add("Building appearance: size selection, hysteresis, parked car and full detail restoration passed");
+    }
+
     static IEnumerator PendingRenderWork()
     {
         var go = new GameObject("PendingBuildingQA"); go.SetActive(false);
@@ -1244,14 +1266,20 @@ public static class LodQA
         var parent = new GameObject("ExteriorQA");
         var component = parent.AddComponent(Type("BuildingExteriorRenderer"));
         var buildType = Type("BuildingExteriorRenderer").GetNestedType("Build");
-        var jobs = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(buildType));
+        var jobs = (IList)Activator.CreateInstance(Type("BuildingExteriorRenderer+Jobs"));
         var job = Delegate.CreateDelegate(buildType, typeof(LodQA).GetMethod("ExteriorJob", BindingFlags.Static | BindingFlags.NonPublic));
         jobs.Add(job); jobs.Add(job);
+        Set(jobs, "GroundCount", 1);
         exteriorMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit"));
         Call(component, "Configure", jobs);
+        bool Pending(string name) => (bool)Type("RenderWorkScheduler").GetProperty(name,
+            BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic).GetValue(null);
+        Check(Pending("HasPendingDisplayWork"), "Initial display skipped paving");
         int frames = 0;
         while ((int)Field(component,"completed") == 0 && frames++ < 60) yield return null;
         Check((int)Field(component,"completed") == 1, "Exterior jobs did not yield between buildings");
+        Check(!Pending("HasPendingDisplayWork") && Pending("HasPendingInitialWork"),
+            "Decoration must delay capture but not the initial display");
         parent.SetActive(false);
         for(int i=0;i<4;i++) yield return null;
         Check((int)Field(component,"completed") == 1,"Parked exterior continued generating");

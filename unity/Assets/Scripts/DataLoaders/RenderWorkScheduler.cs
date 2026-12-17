@@ -91,7 +91,7 @@ public static class RenderWorkScheduler
         public int readyFrame;
         public EntityId ownerId;
         public bool blocked, done, stepping;
-        public Func<bool> hasPendingWork;
+        public Func<bool> hasPendingWork, blocksDisplay;
     }
     private static readonly Dictionary<Coroutine, Operation> operations = new Dictionary<Coroutine, Operation>();
     // Index stopping only the relevant operations when GameObjects disable/destroy. Key is owner.gameObject instanceID at start.
@@ -104,14 +104,18 @@ public static class RenderWorkScheduler
     public static string MaximumStepName { get; private set; } = "";
     public static long Steps { get; private set; }
     public static int WaitingCount => waiting.Count + priorityWaiting.Count + lowWaiting.Count;
-    public static bool HasPendingInitialWork
+    public static bool HasPendingInitialWork => HasPendingWork(false);
+    internal static bool HasPendingDisplayWork => HasPendingWork(true);
+
+    private static bool HasPendingWork(bool displayOnly)
     {
-        get
+        foreach (var operation in operations.Values)
         {
-            foreach (var operation in operations.Values)
-                if (!operation.done && (operation.hasPendingWork == null || operation.hasPendingWork())) return true;
-            return false;
+            if (operation.done) continue;
+            var check = displayOnly ? operation.blocksDisplay ?? operation.hasPendingWork : operation.hasPendingWork;
+            if (check == null || check()) return true;
         }
+        return false;
     }
     public static double UsedMs { get { BeginFrame(); return usedMs; } }
 
@@ -148,11 +152,13 @@ public static class RenderWorkScheduler
 
     public static double GetCategoryMilliseconds(string category) => categoryMs.TryGetValue(category, out double ms) ? ms : 0;
 
-    public static Coroutine Start(MonoBehaviour owner, IEnumerator routine, string category, Func<bool> hasPendingWork = null, RenderWorkPriority priority = RenderWorkPriority.Normal)
+    public static Coroutine Start(MonoBehaviour owner, IEnumerator routine, string category, Func<bool> hasPendingWork = null,
+        RenderWorkPriority priority = RenderWorkPriority.Normal, Func<bool> blocksDisplay = null)
     {
         EnsurePump();
         if (owner.GetComponent<RenderWorkLifetime>() == null) owner.gameObject.AddComponent<RenderWorkLifetime>();
-        var operation = new Operation { owner = owner, category = category, hasPendingWork = hasPendingWork, readyFrame = Time.frameCount + 1, ownerId = owner.gameObject.GetEntityId() };
+        var operation = new Operation { owner = owner, category = category, hasPendingWork = hasPendingWork,
+            blocksDisplay = blocksDisplay, readyFrame = Time.frameCount + 1, ownerId = owner.gameObject.GetEntityId() };
         operation.stack.Push(routine);
         operation.handle = owner.StartCoroutine(Lifetime(operation));
         if (operation.handle == null) { Finish(operation); return null; }

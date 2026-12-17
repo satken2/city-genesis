@@ -2,9 +2,10 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using LotPass = OpenSpaceBuildingMeshBuilder.LotPass;
 
 /// <summary>
-/// 本体の後に、配置の計算が済んだ外構や地面パネルをカメラに近い順に作る。
+/// 本体の後に、準備が済んだ地面・舗装、大型の配置物、細部の順に作る。同じ段階ではカメラに近い建物を優先する。
 /// 通常の生成後に残った時間を全棟で共有し、退避中の建物は再表示時に未完了の仕事から再開する。
 /// </summary>
 public sealed class BuildingExteriorRenderer : MonoBehaviour
@@ -13,7 +14,15 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
     internal sealed class Jobs : List<Build>
     {
         internal OpenSpaceBuildingMeshBuilder.DeferredLot Lot;
+        internal int GroundCount;
     }
+
+    internal static void CaptureGround(Build build)
+    {
+        if (Capture is Jobs jobs) jobs.Insert(jobs.GroundCount++, build);
+        else Capture.Add(build);
+    }
+
     /// <summary>Destination for deferred jobs while a shown building is generated. Null builds everything immediately (plan previews and thumbnails).</summary>
     internal static List<Build> Capture;
     /// <summary>Whether site decorations other than the ground panel are deferred as well (set per model type by BuildingMeshBuilder). Ground panels are always deferred while Capture is set.</summary>
@@ -29,6 +38,9 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
     private List<Build> jobs;
     private OpenSpaceBuildingMeshBuilder.DeferredLot lot;
     private int completed;
+    private Vector3 position;
+    private bool HasGround => jobs is Jobs queue && completed < queue.GroundCount;
+    private LotPass Stage => HasGround ? LotPass.Paving : lot?.Pass ?? LotPass.Details;
 
     /// <summary>Persistent host running site decoration jobs for all buildings. Recreated if destroyed.</summary>
     private static ExteriorWorkHost Host
@@ -55,11 +67,20 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
     private void OnEnable()
     {
         if (jobs == null || (lot == null && completed >= jobs.Count) || !isActiveAndEnabled) return;
+        position = transform.position;
         if (BackgroundWork.SupportsThreads && !LodCamera.Fast) lot?.Entry.TryStart();
         pending.Add(this);
         // The worker stops together with a destroyed host, so a missing host means it must be restarted.
         if (worker == null || host == null)
-            worker = RenderWorkScheduler.Start(Host, Work(), "BuildingExterior", () => pending.Count > 0, RenderWorkPriority.Low);
+            worker = RenderWorkScheduler.Start(Host, Work(), "BuildingExterior", () => pending.Count > 0,
+                RenderWorkPriority.Low, HasPendingGround);
+    }
+
+    private static bool HasPendingGround()
+    {
+        foreach (var item in pending)
+            if (item.Stage == LotPass.Paving) return true;
+        return false;
     }
 
     private void OnDisable() => pending.Remove(this);
@@ -91,9 +112,12 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
         BuildingExteriorRenderer start = null;
         float bestDistance = float.MaxValue;
         float startDistance = float.MaxValue;
+        LotPass stage = LotPass.Details;
         foreach (var candidate in pending)
         {
-            float distance = (candidate.transform.position - camPos).sqrMagnitude;
+            var candidateStage = candidate.Stage;
+            if (candidateStage > stage) continue;
+            float distance = (candidate.position - camPos).sqrMagnitude;
             if (candidate.lot != null && !candidate.lot.Entry.Ready)
             {
                 if (!candidate.lot.Entry.Waiting && distance < startDistance)
@@ -101,10 +125,11 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
                     startDistance = distance;
                     start = candidate;
                 }
-                if (candidate.completed >= candidate.jobs.Count) continue;
+                if (!candidate.HasGround) continue;
             }
-            if (distance < bestDistance)
+            if (candidateStage < stage || distance < bestDistance)
             {
+                stage = candidateStage;
                 bestDistance = distance;
                 best = candidate;
             }
@@ -112,7 +137,7 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
         if (start != null)
         {
             start.lot.Entry.TryStart();
-            if (start.lot.Entry.Ready && startDistance < bestDistance) return start;
+            if (start.lot.Entry.Ready && (stage > LotPass.Paving || startDistance < bestDistance)) return start;
         }
         return best;
     }
@@ -132,7 +157,7 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
         {
             InstancedPartRenderer.Sink = scatter;
             BuildingMeshResult result = null;
-            bool drawLot = lot != null && lot.Entry.Ready;
+            bool drawLot = !HasGround && lot != null && lot.Entry.Ready;
             if (drawLot)
             {
                 var work = lot;
@@ -141,7 +166,12 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
                 // 縁石などの立体だけが影を落とす。地面と区画線は他の地面パネルと同様に別の仕事に分ける。
                 Capture = jobs;
                 DeferSiteDecorations = true;
-                result = work.Render(work.Entry.Resolve());
+                result = work.Render(work);
+                if (work.Pass != LotPass.Details && work.Entry.Plan.Props.Count > 0)
+                {
+                    work.Pass++;
+                    lot = work;
+                }
                 mesh = result?.Mesh;
                 if (result?.ColliderMesh != null) AddPropColliders(result.ColliderMesh);
             }
@@ -203,7 +233,8 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
         {
             if (!TryGetComponent(out RenderCacheIdentity owner) || owner.colliderMesh == null) return;
             var whole = ModularBuildingMeshBuilder.CombineColliders(owner.colliderMesh, props);
-            RenderWorkScheduler.Start(Host, ReplaceCollider(owner, whole), "BuildingExterior", priority: RenderWorkPriority.Low);
+            RenderWorkScheduler.Start(Host, ReplaceCollider(owner, whole), "BuildingExterior",
+                priority: RenderWorkPriority.Low, blocksDisplay: () => false);
         }
         finally { Destroy(props); }
     }

@@ -43,10 +43,13 @@ public class CellDataLoader : MonoBehaviour
     /// Whether the initial scene is ready to display. Count throttled, pending camera batches (hasDeferredCameraCell) as unfinished too.
     /// While deferred, pendingObjectLoad is empty; excluding them would report readiness before issuing the final-viewpoint batch.
     /// </summary>
-    public bool IsInitialSceneReady => isInitialLoadComplete
+    private bool InitialBatchesReady => isInitialLoadComplete
         && !loadSuspendedUntilReload && !hasDeferredCameraCell && pendingObjectLoad == null
-        && (resourceManager == null || resourceManager.IsInitialLoadReady)
-        && !RenderWorkScheduler.HasPendingInitialWork;
+        && (resourceManager == null || resourceManager.IsInitialLoadReady);
+
+    // 操作開始後にも装飾を追加できる。航空写真と室内への移行には外構まで揃った状態を渡す。
+    internal bool IsInitialDisplayReady => InitialBatchesReady && !RenderWorkScheduler.HasPendingDisplayWork;
+    public bool IsInitialSceneReady => InitialBatchesReady && !RenderWorkScheduler.HasPendingInitialWork;
 
     /// <summary>
     /// Flag blocking camera-triggered loading between session:reset and session:reload.

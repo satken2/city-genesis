@@ -21,6 +21,8 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         public string path;
         public Matrix4x4 local;
         public float use;
+        internal float lotSize;
+        internal bool parkedCar;
         // 園内の灯具はモデルと光を一緒に扱う。光だけの部品は path を持たない。
         internal RoadLightBatch.Kind lamp;
         internal bool NeedsPower => lamp is RoadLightBatch.Kind.Park or RoadLightBatch.Kind.Floodlight
@@ -46,6 +48,26 @@ public sealed class InstancedPartRenderer : MonoBehaviour
     /// </summary>
     private const float GroupSize = 256f;
     private const int BatchSize = 511;
+
+    internal static float LongestSide(Bounds bounds, Vector3 scale)
+    {
+        var size = Vector3.Scale(bounds.size, scale);
+        return Mathf.Max(Mathf.Abs(size.x), Mathf.Max(Mathf.Abs(size.y), Mathf.Abs(size.z)));
+    }
+
+    internal enum Appearance : byte { Original, Palette, Omitted }
+
+    // 画面高1080px換算で、1mが8px以上なら最小の装飾まで戻す。境界付近での往復には1pxの幅を持たせる。
+    // 距離による既存のLODとは独立させ、敷地の小物を隠しても元のLODへの復帰条件を変えない。
+    internal static Appearance SelectAppearance(Instance item, float span, Appearance current)
+    {
+        if (!item.parkedCar && item.lotSize <= 0f) return Appearance.Original;
+        float pixelsPerMeter = 1080f / Mathf.Max(.01f, span);
+        if (pixelsPerMeter >= (current == Appearance.Original ? 7f : 8f)) return Appearance.Original;
+        if (item.lotSize > 0f && item.lotSize * pixelsPerMeter < (current == Appearance.Omitted ? 9f : 8f))
+            return Appearance.Omitted;
+        return item.parkedCar ? Appearance.Palette : Appearance.Original;
+    }
 
     private sealed class Group
     {
@@ -80,7 +102,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
     public static int GroupCount => instance != null ? instance.groups.Count : 0;
     private static readonly Dictionary<(string, bool), Model> models = new Dictionary<(string, bool), Model>();
     private readonly Dictionary<Vector2Int, Group> groups = new Dictionary<Vector2Int, Group>();
-    private readonly Dictionary<(PropRenderModel, DrawLod, bool), List<Matrix4x4>> placements = new Dictionary<(PropRenderModel, DrawLod, bool), List<Matrix4x4>>();
+    private readonly Dictionary<(PropRenderModel model, DrawLod lod, bool road, bool palette), List<Matrix4x4>> placements = new();
     private readonly Plane[] planes = new Plane[6];
 
     // Models resolve through ModelManager and may come from an asset pack. Reload them on city switches.
@@ -176,6 +198,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         member.world = new Matrix4x4[count];
         member.centers = new Vector3[count];
         member.lods = new DrawLod[count];
+        member.appearances = new Appearance[count];
         member.cells = new Dictionary<Vector2Int, List<int>>();
         Matrix4x4 owner = member.transform.localToWorldMatrix;
         for (int i = 0; i < count; i++)
@@ -211,7 +234,10 @@ public sealed class InstancedPartRenderer : MonoBehaviour
                 : DrawLodEvaluator.PropHiddenByDistance(distance, current) ? DrawLod.Hidden
                 : render == null ? DrawLod.Normal
                 : DrawLodEvaluator.LimitDetail(DrawLodEvaluator.EvaluateBySize(render.Radius, distance, projection, current, true, orthographic));
-            if (lod == current) continue;
+            var appearance = ownerClose || lod == DrawLod.Close ? Appearance.Original
+                : SelectAppearance(member.instances[i], 2f * projection * (orthographic ? 1f : distance), member.appearances[i]);
+            if (lod == current && member.appearances[i] == appearance) continue;
+            member.appearances[i] = appearance;
             member.lods[i] = lod;
             changed = true;
         }
@@ -267,7 +293,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
             if (!member.cells.TryGetValue(groupKey, out var indices)) continue;
             foreach (int i in indices)
             {
-                if (member.lods[i] == DrawLod.Hidden || !member.Shows(i)) continue;
+                if (member.lods[i] == DrawLod.Hidden || member.appearances[i] == Appearance.Omitted || !member.Shows(i)) continue;
                 var model = member.models[i];
                 var render = model?.render;
                 var item = member.instances[i];
@@ -283,7 +309,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
                     hasLights = true;
                 }
                 if (render == null) continue;
-                var key = (render, member.lods[i], member.road);
+                var key = (render, member.lods[i], member.road, member.appearances[i] == Appearance.Palette);
                 if (!placements.TryGetValue(key, out var list)) placements.Add(key, list = new List<Matrix4x4>());
                 list.Add(member.world[i]);
             }
@@ -292,14 +318,15 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         {
             var transforms = entry.Value;
             if (transforms.Count == 0) continue;
-            var render = entry.Key.Item1;
-            var parts = entry.Key.Item2 == DrawLod.Close ? render.close : entry.Key.Item2 == DrawLod.Far ? render.far : render.normal;
+            var (render, lod, road, palette) = entry.Key;
+            var parts = palette ? render.ParkedCar(lod == DrawLod.Far)
+                : lod == DrawLod.Close ? render.close : lod == DrawLod.Far ? render.far : render.normal;
             for (int start = 0; start < transforms.Count; start += BatchSize)
             {
                 Batch previous = null;
                 foreach (var part in parts)
                 {
-                    var batch = new Batch { part = part, shadows = entry.Key.Item3 };
+                    var batch = new Batch { part = part, shadows = road };
                     // 同じメッシュの材質ごとの描画では、配置行列とカリング範囲を共有できる。
                     if (previous != null && previous.part.mesh == part.mesh && previous.part.local.Equals(part.local))
                     {
@@ -405,6 +432,7 @@ public sealed class InstancedPartMember : MonoBehaviour
     internal Matrix4x4[] world;
     internal Vector3[] centers;
     internal DrawLod[] lods;
+    internal InstancedPartRenderer.Appearance[] appearances;
     /// <summary>グループの鍵から、そのグループに入る部品の番号。</summary>
     internal Dictionary<Vector2Int, List<int>> cells;
     /// <summary>道路の部品。材質を道路の共有プールから引き、影を落とし、表示を道路の表示状態に合わせる。</summary>

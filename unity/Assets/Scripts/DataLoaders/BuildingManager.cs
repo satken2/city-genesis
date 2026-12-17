@@ -407,6 +407,7 @@ public class BuildingManager : BaseApiDataManager
         buildingObjectsCache.Clear();
         buildingDataCache.Clear();
         OpenSpaceBuildingMeshBuilder.ClearPlans();
+        ModularBodyBuilder.ClearWalls();
         BuildingRoadAccessIndex.Clear();
         ConstructionAmbience.Clear(ConstructionAmbience.Kind.Building);
         buildingIdByInfraNodeId.Clear();

@@ -26,6 +26,67 @@ public static class ModularBodyBuilder
     private static readonly StageMarker deformToTerrainMarker = new StageMarker("Building.DeformToTerrain");
     private static readonly StageMarker groundPanelMarker = new StageMarker("Building.GroundPanel");
 
+    // 壁・角だけをまとめて持つ。基礎、敷地、塔屋、窓の点灯用UVは棟ごとの最終メッシュに加える。
+    private sealed class WallTemplate
+    {
+        internal string Key;
+        internal Mesh Mesh;
+        internal Material[] Materials;
+        internal long Bytes;
+    }
+
+    private const long WallBudget = 64L * 1024 * 1024;
+    private static long wallBytes;
+    private static readonly Dictionary<string, LinkedListNode<WallTemplate>> walls = new();
+    private static readonly LinkedList<WallTemplate> recentWalls = new();
+    private static readonly HashSet<string> seenWalls = new();
+
+    static ModularBodyBuilder() => AssetPackStore.CityChanging += ClearWalls;
+
+    internal static void ClearWalls()
+    {
+        foreach (var wall in recentWalls) Object.Destroy(wall.Mesh);
+        walls.Clear();
+        seenWalls.Clear();
+        recentWalls.Clear();
+        wallBytes = 0;
+    }
+
+    // 頂点の順で玄関と階段の位置が決まる。丸めた寸法や外接矩形の一致では共有しない。
+    private static string WallKey(string prefix, int suffix, int floors, float height, int shape, int type, Vector2[] outline)
+    {
+        var key = new System.Text.StringBuilder(prefix);
+        key.Append('|').Append(suffix).Append('|').Append(floors).Append('|').Append(System.BitConverter.SingleToInt32Bits(height))
+            .Append('|').Append(shape).Append('|').Append(type).Append('|').Append((int)BuildingMeshUtils.CurrentDrawLod);
+        foreach (var point in outline)
+            key.Append('|').Append(System.BitConverter.SingleToInt32Bits(point.x)).Append(',').Append(System.BitConverter.SingleToInt32Bits(point.y));
+        return key.ToString();
+    }
+
+    private static void StoreWalls(string key, List<CombineInstance> instances, List<Material> materials)
+    {
+        // 不整形な区画で一度しか使わない壁には、共有用の結合と頂点の詰め直しを行わない。
+        if (seenWalls.Count >= 1024) seenWalls.Clear();
+        if (seenWalls.Add(key)) return;
+        var combined = new Mesh { name = "ModularWalls", indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+        combined.CombineMeshes(instances.ToArray(), false, true);
+        var result = BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(combined, materials.ToArray()));
+        var mesh = BuildingMeshUtils.CompactSubMeshVertices(combined);
+        if (mesh != combined) Object.Destroy(combined);
+        long bytes = RenderObjectCache.EstimateMeshBytes(mesh);
+        if (bytes > WallBudget || mesh.vertexCount == 0) { Object.Destroy(mesh); return; }
+        while (wallBytes + bytes > WallBudget)
+        {
+            var oldest = recentWalls.Last.Value;
+            recentWalls.RemoveLast();
+            walls.Remove(oldest.Key);
+            wallBytes -= oldest.Bytes;
+            Object.Destroy(oldest.Mesh);
+        }
+        wallBytes += bytes;
+        walls[key] = recentWalls.AddFirst(new WallTemplate { Key = key, Mesh = mesh, Materials = result.Materials, Bytes = bytes });
+    }
+
     /// <summary>
     /// Holds wall/corner/ground-panel results from modular assembly.
     /// </summary>
@@ -169,7 +230,19 @@ public static class ModularBodyBuilder
         float resolvedBuildingHeight = floors * floorHeight;
 
         // --- Building body (base / mid / top) ---
-        if (!isGroundModel)
+        string key = !isGroundModel && builtFloors >= floors && occupiedFootprint != null
+            && BuildingExteriorRenderer.Capture is BuildingExteriorRenderer.Jobs
+            ? WallKey(prefix, resolvedSuffix, floors, floorHeight, building_shape, modelType, occupiedFootprint) : null;
+        if (key != null && walls.TryGetValue(key, out var cached))
+        {
+            recentWalls.Remove(cached);
+            recentWalls.AddFirst(cached);
+            var wall = cached.Value;
+            for (int i = 0; i < wall.Mesh.subMeshCount; i++)
+                combineInstances.Add(new CombineInstance { mesh = wall.Mesh, subMeshIndex = i, transform = Matrix4x4.identity });
+            allMaterials.AddRange(wall.Materials);
+        }
+        else if (!isGroundModel)
         {
             int n = footprint.Length;
 
@@ -277,6 +350,7 @@ public static class ModularBodyBuilder
                     midY = floorY;
                 }
             }
+            if (key != null && combineInstances.Count > 0) StoreWalls(key, combineInstances, allMaterials);
         }
 
         // No body parts and not GROUND → white-box fallback.
@@ -395,7 +469,7 @@ public static class ModularBodyBuilder
         {
             // 別描画の床は建物本体のマテリアル差し替えを通らない。
             material = BuildingManager.GetSiteMaterial(material) ?? material;
-            BuildingExteriorRenderer.Capture.Add((meshes, materials, temporary) =>
+            BuildingExteriorRenderer.CaptureGround((meshes, materials, temporary) =>
                 AddGroundPanelMesh(polygon, material, centerPointWorld, tolerance, meshes, materials, temporary));
             return;
         }

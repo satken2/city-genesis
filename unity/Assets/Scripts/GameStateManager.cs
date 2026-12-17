@@ -65,7 +65,7 @@ public class GameStateManager : MonoBehaviour
     {
         if (!waitingForInitialLoad) return;
         var loader = CellDataLoader.Instance;
-        bool ready = loader != null && loader.IsInitialSceneReady
+        bool ready = loader != null && loader.IsInitialDisplayReady
             && CameraController.Instance != null && CameraController.Instance.IsSessionCameraReady;
         readyFrames = ready ? readyFrames + 1 : 0;
         // Also wait for child work queued by generators on the next frame. Resending recovers from missed MMF messages.

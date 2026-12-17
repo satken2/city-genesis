@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-/// <summary>Extract rendering parts from shared models. Own only generated Meshes and Materials.</summary>
+/// <summary>共有モデルから描画部品を取り出し、自前で生成したメッシュ、材質、テクスチャだけを所有する。</summary>
 public sealed class PropRenderModel : IDisposable
 {
     public sealed class Part
@@ -35,6 +35,83 @@ public sealed class PropRenderModel : IDisposable
     }
     public readonly List<Part> far = new List<Part>();
     public readonly List<Part> distant = new List<Part>();
+    private List<Part> parkedNormal, parkedFar;
+
+    // 遠くの駐車車両は車体・ガラス・タイヤなどの色を一枚に収め、車種と描画LODごとに一度で描く。
+    // 元の部品は書き換えず、テクスチャや特殊なシェーダーを使うモデルもそのまま残す。
+    internal List<Part> ParkedCar(bool useFar) => useFar
+        ? parkedFar ??= PackColors(far)
+        : parkedNormal ??= PackColors(normal);
+
+    private List<Part> PackColors(List<Part> parts)
+    {
+        if (parts.Count < 2 || parts.Count > SystemInfo.maxTextureSize) return parts;
+        foreach (var part in parts)
+        {
+            var mat = part.material;
+            if (!part.mesh.isReadable || part.mesh.GetTopology(part.submesh) != MeshTopology.Triangles
+                || part.local.determinant <= 0f || mat.shader.name != "Universal Render Pipeline/Lit"
+                || mat.GetFloat("_Surface") != 0 || mat.GetFloat("_AlphaClip") != 0 || mat.IsKeywordEnabled("_EMISSION")
+                || mat.GetTexture("_BaseMap") != null || mat.GetTexture("_BumpMap") != null
+                || mat.GetTexture("_MetallicGlossMap") != null || mat.GetTexture("_OcclusionMap") != null
+                || mat.GetTexture("_DetailAlbedoMap") != null || mat.GetTexture("_ParallaxMap") != null) return parts;
+        }
+        var colors = new Color[parts.Count];
+        var vertices = new List<Vector3>();
+        var normals = new List<Vector3>();
+        var uvs = new List<Vector2>();
+        var indices = new List<int>();
+        var remap = new Dictionary<int, int>();
+        Mesh source = null;
+        Vector3[] positions = null, sourceNormals = null;
+        for (int i = 0; i < parts.Count; i++)
+        {
+            var part = parts[i];
+            colors[i] = part.material.GetColor("_BaseColor");
+            var uv = new Vector2((i + .5f) / parts.Count, .5f);
+            // 同じ車両のサブメッシュごとに頂点配列全体を読み戻さずに済むようにする。
+            if (source != part.mesh)
+            {
+                source = part.mesh;
+                positions = source.vertices;
+                sourceNormals = source.normals;
+                if (sourceNormals.Length != positions.Length) return parts;
+            }
+            var normalMatrix = part.local.inverse.transpose;
+            remap.Clear();
+            foreach (int index in part.mesh.GetTriangles(part.submesh))
+            {
+                if (!remap.TryGetValue(index, out int target))
+                {
+                    target = vertices.Count;
+                    remap.Add(index, target);
+                    vertices.Add(part.local.MultiplyPoint3x4(positions[index]));
+                    normals.Add(normalMatrix.MultiplyVector(sourceNormals[index]).normalized);
+                    uvs.Add(uv);
+                }
+                indices.Add(target);
+            }
+        }
+        if (vertices.Count == 0) return parts;
+        var mesh = new Mesh { name = "ParkedCar" };
+        if (vertices.Count > 65535) mesh.indexFormat = IndexFormat.UInt32;
+        mesh.SetVertices(vertices);
+        mesh.SetNormals(normals);
+        mesh.SetUVs(0, uvs);
+        mesh.SetTriangles(indices, 0);
+        mesh.UploadMeshData(true);
+        var palette = new Texture2D(colors.Length, 1, TextureFormat.RGBA32, false)
+            { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Point };
+        palette.SetPixels(colors);
+        palette.Apply(false, true);
+        var material = new Material(parts[0].material.shader) { name = "ParkedCar", enableInstancing = true };
+        material.SetTexture("_BaseMap", palette);
+        material.SetFloat("_Smoothness", .37f);
+        owned.Add(mesh);
+        owned.Add(material);
+        owned.Add(palette);
+        return new List<Part> { new Part { mesh = mesh, material = material, local = Matrix4x4.identity } };
+    }
     /// <summary>Whether fixed-name loading found dedicated `{name}_close` / `{name}_far` models. If false, Close uses unsuffixed models and Far uses automatic aggregation.</summary>
     private bool dedicatedClose;
     public bool DedicatedClose { get { _ = close; return dedicatedClose; } }
