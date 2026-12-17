@@ -1002,7 +1002,8 @@ export type PublicFacilityAgent = {
 
 /**
  * Public agents listed in the city government window. Entries from GET /api/v1/city/government-agents. Metrics
- * depend on agent type; absent metrics are undefined.
+ * depend on category and agent type; absent metrics are undefined.
+ * - Education: enrolled / max_students / enrollment_rate / balance / utilization_rate.
  * - Real estate: supply_floor / occupancy_rate / rent / balance / utilization_rate.
  * - Import/export hubs: capacity / import_handling / export_handling (all in t) / utilization_rate.
  * - Businesses: production / sold_amount / price / balance / utilization_rate.
@@ -1012,6 +1013,9 @@ export type GovernmentAgent = {
   agent_id: number;
   name: string;
   status: number;
+  enrolled?: number;
+  max_students?: number;
+  enrollment_rate?: number;
   supply_floor?: number;
   occupancy_rate?: number;
   rent?: number;

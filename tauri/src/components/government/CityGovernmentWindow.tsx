@@ -47,24 +47,30 @@ type CityOverview = {
 
 type MetricKey = Exclude<keyof GovernmentAgent, "agent_id" | "name" | "status">;
 
-type GroupKey = "real_estate" | "public_standard" | "open_space" | "education" | "port" | "intercity" | "city";
+type GroupKey = "real_estate" | "public_standard" | "open_space" | "education" | "port" | "intercity";
 
 const STANDARD_METRICS: MetricKey[] = ["production", "sold_amount", "price", "balance", "utilization_rate"];
 
 // Match key to the category keys returned by `GET /api/v1/city/government-agents`.
 const GROUPS: { key: GroupKey; labelKey: string; metrics: MetricKey[] }[] = [
   { key: "public_standard", labelKey: "cityGovernment.tabPublicStandard", metrics: STANDARD_METRICS },
-  { key: "education", labelKey: "cityGovernment.tabEducation", metrics: [] },
+  {
+    key: "education",
+    labelKey: "cityGovernment.tabEducation",
+    metrics: ["enrolled", "max_students", "enrollment_rate", "balance", "utilization_rate"],
+  },
   { key: "port", labelKey: "cityGovernment.tabPort", metrics: ["capacity", "import_handling", "export_handling", "utilization_rate"] },
   { key: "intercity", labelKey: "cityGovernment.tabIntercity", metrics: STANDARD_METRICS },
   { key: "real_estate", labelKey: "cityGovernment.tabRealEstate", metrics: ["supply_floor", "occupancy_rate", "rent", "balance", "utilization_rate"] },
   { key: "open_space", labelKey: "cityGovernment.tabOpenSpace", metrics: [] },
-  { key: "city", labelKey: "cityGovernment.tabCity", metrics: [] },
 ];
 
 type Format = "integer" | "decimal" | "percent" | "tons" | "money" | "price";
 
 const METRICS: Record<MetricKey, { labelKey: string; format: Format }> = {
+  enrolled: { labelKey: "cityGovernment.enrolled", format: "integer" },
+  max_students: { labelKey: "cityGovernment.maxStudents", format: "integer" },
+  enrollment_rate: { labelKey: "cityGovernment.enrollmentRate", format: "percent" },
   supply_floor: { labelKey: "cityGovernment.supplyFloor", format: "integer" },
   occupancy_rate: { labelKey: "cityGovernment.occupancyRate", format: "percent" },
   rent: { labelKey: "cityGovernment.rent", format: "money" },
