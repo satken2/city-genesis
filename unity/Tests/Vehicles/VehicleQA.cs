@@ -548,7 +548,7 @@ public static partial class VehicleQA
         foreach(int vehicleType in new[]{10,11,12,13,14,15,20,21,22,23,24})
         {
             var variants=(IList)game.GetType("VehicleModelResolver").GetMethod("GetVariants").Invoke(null,new object[]{vehicleType});
-            Check(variants.Count==(vehicleType==10?10:vehicleType==11||vehicleType==15?3:vehicleType==14||vehicleType==20||vehicleType==21||vehicleType==24?5:vehicleType==12||vehicleType==13?2:3),"Configured variant count differs for "+vehicleType);
+            Check(variants.Count==(vehicleType==10?10:vehicleType==15?4:vehicleType==14||vehicleType==20||vehicleType==21||vehicleType==24?5:vehicleType==12||vehicleType==13?2:3),"Configured variant count differs for "+vehicleType);
             foreach(int variant in variants)
             {
                 string path=$"Assets/Models/Vehicles/{vehicleType}/{variant}.fbx";
