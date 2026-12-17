@@ -9,6 +9,7 @@
     "pathLength": "Nyomvonal hossza",
     "estimatedDuration": "Építési idő",
     "estimatedCost": "Becsült költség",
+    "costRatioTooltip": "Építési költség: {{ratio}}× a sík terephez képest",
     "estimatedMaintenanceCost": "Becsült fenntartási költség",
     "revenueRatio": "(az időszak bevételének {{percent}}%-a)",
     "durationDays": "{{value}} nap",

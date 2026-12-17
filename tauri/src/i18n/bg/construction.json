@@ -9,6 +9,7 @@
     "pathLength": "Дължина на трасето",
     "estimatedDuration": "Срок на строежа",
     "estimatedCost": "Прогнозна стойност",
+    "costRatioTooltip": "Строителни разходи: {{ratio}}× спрямо равен терен",
     "estimatedMaintenanceCost": "Прогнозна поддръжка",
     "revenueRatio": "({{percent}}% от приходите за текущия ход)",
     "durationDays": "{{value}} дни",

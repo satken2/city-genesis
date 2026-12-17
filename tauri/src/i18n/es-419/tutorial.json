@@ -80,7 +80,8 @@
       "step17": {
         "title": "Revisemos la electricidad",
         "description": "Veamos cómo vive un hogar para comprobar si los habitantes de la ciudad tienen electricidad.\nHaz clic en el edificio de departamentos con el marcador rojo. En la pestaña «Edificio», selecciona el hogar en «Inquilinos».",
-        "visit": "El botón «Visitar vivienda», en la parte superior del panel, te permite ver el interior de la vivienda. Veamos cómo está."
+        "visit": "El botón «Visitar vivienda», en la parte superior del panel, te permite ver el interior de la vivienda. Veamos cómo está.",
+        "night": "De noche, la falta de electricidad se nota fácilmente. Las luces no se encienden en los edificios sin ocupantes o sin electricidad."
       },
       "step18": {
         "title": "Construyamos un parque solar",
@@ -165,7 +166,7 @@
       "constructionProjects": "«Proyectos de construcción» reúne las obras planeadas y en curso. Revisa en qué se gasta el dinero y pausa o reanuda cada obra cuando quieras.",
       "regulation": "Aquí fijas las leyes de la ciudad: límites de velocidad, jornada laboral, seguridad social e inmigración, entre otras.",
       "stat": "Aquí ves gráficos detallados sobre población, ingresos, traslados, satisfacción, tamaño de la economía y precios.",
-      "displayTray": "Abajo a la izquierda están los botones de visualización. Con un botón activas o desactivas edificios, calles, props como árboles, parcelas, curvas de nivel, distritos y obras planeadas. Úsalos cuando los edificios tapen las calles."
+      "displayTray": "Abajo a la izquierda están los botones de visualización. Con un botón activas o desactivas edificios, calles, props como árboles, parcelas, curvas de nivel, distritos, alertas y obras planeadas. Úsalos cuando los edificios tapen las calles."
     },
     "scenario4": {
       "title": "Construyamos un ferrocarril",

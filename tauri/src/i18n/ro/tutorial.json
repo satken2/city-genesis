@@ -80,7 +80,8 @@
       "step17": {
         "title": "Verifică dacă ajunge curentul",
         "description": "Să vedem cum trăiește o familie pentru a afla dacă locuitorii orașului au curent electric.\nDă clic pe blocul cu marcajul roșu. În fila „Clădire”, selectează gospodăria din secțiunea „Chiriași”.",
-        "visit": "Butonul „Vizitează locuința” din partea de sus a panoului îți permite să vezi locuința familiei pe dinăuntru. Să aruncăm o privire."
+        "visit": "Butonul „Vizitează locuința” din partea de sus a panoului îți permite să vezi locuința familiei pe dinăuntru. Să aruncăm o privire.",
+        "night": "Noaptea, lipsa curentului se vede ușor. Luminile nu se aprind în clădirile fără ocupanți sau fără curent."
       },
       "step18": {
         "title": "Construiește o centrală solară",
@@ -165,7 +166,7 @@
       "constructionProjects": "În „Proiecte de construcție” vezi la un loc lucrările planificate și cele în desfășurare. Verifici unde se duc banii și poți pune pe pauză sau relua lucrări.",
       "regulation": "Aici stabilești regulile orașului: limite de viteză, program de lucru, protecție socială și primirea imigranților.",
       "stat": "Aici urmărești în grafice detaliate populația, veniturile, naveta, mulțumirea locuitorilor, economia și prețurile.",
-      "displayTray": "În stânga jos sunt butoanele de afișare. Dintr-un singur buton arăți sau ascunzi clădiri, drumuri, elemente decorative ca copacii, parcele, curbe de nivel, cartiere și lucrări planificate. Folosește-le când clădirile acoperă drumurile."
+      "displayTray": "În stânga jos sunt butoanele de afișare. Dintr-un singur buton arăți sau ascunzi clădiri, drumuri, elemente decorative ca copacii, parcele, curbe de nivel, cartiere, alerte și lucrări planificate. Folosește-le când clădirile acoperă drumurile."
     },
     "scenario4": {
       "title": "Construiește o cale ferată",

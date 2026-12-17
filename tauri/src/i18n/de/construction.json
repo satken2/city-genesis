@@ -9,6 +9,7 @@
     "pathLength": "Trassenlänge",
     "estimatedDuration": "Bauzeit",
     "estimatedCost": "Geschätzte Kosten",
+    "costRatioTooltip": "Die Baukosten betragen das {{ratio}}-Fache von flachem Gelände",
     "estimatedMaintenanceCost": "Geschätzte Unterhaltskosten",
     "revenueRatio": "({{percent}}% der Einnahmen dieser Runde)",
     "durationDays": "{{value}} Tage",

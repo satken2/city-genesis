@@ -6,7 +6,6 @@ using UnityEngine.InputSystem;
 #endif
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
-using UnityEngine.UI;
 
 /// <summary>
 /// Manage Unity sky, lighting, fog, and precipitation from weather, time, and climate. Do not write to economics, master data, or saves.
@@ -32,13 +31,11 @@ public sealed class WeatherController : MonoBehaviour
     private GameStateManager state;
     private Coroutine query;
     private bool pending, suspended, sessionStart = true;
-    private bool awaitingDawn, darkenedSent;
+    private bool awaitingDawn;
     private bool editing, dueSent;
     private bool publishedRunning, publishedWorldPaused;
     private float publishedRemaining = -1f, publishedAt;
     private string presentationId, climateReadPresentationId;
-    private int blackFrame = -1;
-    private CanvasGroup fadeOverlay;
     private float retryAt, dwellLeft, probeAt, cookieAt;
     private Material sky;
     private Light sun;
@@ -56,7 +53,7 @@ public sealed class WeatherController : MonoBehaviour
     private ReflectionProbe reflection;
     private WeatherPrecipitation precipitation;
     private bool aerialLook;
-    // 夜景は時計とは独立した表示指定。エポックの暗転は常に Clock.FadeAlpha だけで制御する。
+    // 夜景は時計とは独立した表示指定。
     private bool nightView;
     private float nightBlend;
     // 手動の夜景だけを調光する。4段目を基準に、暗い側では月明かりもほぼ消えるまで絞る。
@@ -156,7 +153,6 @@ public sealed class WeatherController : MonoBehaviour
         precipitation = gameObject.AddComponent<WeatherPrecipitation>();
         cloudSeed = NewSeed();
         StartWeather(WeatherChain.Sample(random, weights));
-        CreateFadeOverlay();
         IpcStateCoordinator.OnStateApplied += StateApplied;
     }
 
@@ -169,10 +165,12 @@ public sealed class WeatherController : MonoBehaviour
         float seconds = Time.unscaledDeltaTime;
         bool executing = ipc != null && ipc.EpochExecuting;
         Clock.WorldPaused = TrafficClock.Paused || InteriorMode.IsActive;
+        // 新しい朝は更新後の気候と日付で天気を選び直し、見えている夜の天気から通常の速さで移り変わる。
         if (Clock.Advance(seconds, executing) && !Locked)
         {
-            cloudSeed = NewSeed();
-            StartWeather(WeatherChain.Sample(random, weights));
+            int next = WeatherChain.Sample(random, weights);
+            dwellLeft = WeatherChain.Dwell(random, next) * (float)random.NextDouble();
+            BeginTransition(next, TransitionSeconds);
         }
         UpdateEpochClock(executing);
         AdvanceWeather(seconds);
@@ -180,14 +178,6 @@ public sealed class WeatherController : MonoBehaviour
         nightBlend = Mathf.MoveTowards(nightBlend, nightView ? 1f : 0f, seconds / NightTransitionSeconds);
         ApplyEnvironment();
         if (previous != nightBlend && (nightBlend == 0f || nightBlend == 1f)) probeAt = 0f;
-        fadeOverlay.alpha = Clock.FadeAlpha;
-        // 黒い画面を1フレーム描いてから通知し、結果ウィンドウが日没を覆わないようにする。
-        if (presentationId != null && !darkenedSent && blackFrame >= 0 && Time.frameCount > blackFrame)
-        {
-            darkenedSent = true;
-            ipc?.EmitEpochDarkened(presentationId);
-        }
-        if (Clock.FadeAlpha >= 1f && blackFrame < 0) blackFrame = Time.frameCount;
         RefreshSky(false);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         HandleKeys();
@@ -207,8 +197,7 @@ public sealed class WeatherController : MonoBehaviour
                 ipc.OnSessionReset += Suspend;
                 ipc.OnGameEnd += Suspend;
                 ipc.OnGameStart += BeginSession;
-                ipc.OnEpochPrepare += PrepareEpoch;
-                ipc.OnEpochSunset += BeginSunset;
+                ipc.OnEpochCompleted += CompleteEpoch;
                 ipc.OnEpochExecuting += SetEpochExecuting;
                 ipc.OnWeatherQuery += PublishWeather;
                 ipc.OnWeatherSet += SetWeatherFromUi;
@@ -257,12 +246,10 @@ public sealed class WeatherController : MonoBehaviour
     private void ResetPresentation()
     {
         presentationId = climateReadPresentationId = null;
-        awaitingDawn = darkenedSent = false;
-        blackFrame = -1;
+        awaitingDawn = false;
         Clock.StartMorning();
         nightBlend = 0f;
         if (nightView) SetNightView(false);
-        if (fadeOverlay != null) fadeOverlay.alpha = 0f;
     }
 
     private void CancelQuery()
@@ -273,26 +260,19 @@ public sealed class WeatherController : MonoBehaviour
 
     private void RequestCity() { pending = true; retryAt = 0; }
 
-    private void PrepareEpoch(string id) => Clock.BeginExecution(ipc.EpochCount);
-
-    private void BeginSunset(string id)
+    private void CompleteEpoch(string id)
     {
         if (suspended || string.IsNullOrEmpty(id) || presentationId == id) return;
         presentationId = id;
-        awaitingDawn = darkenedSent = false;
-        blackFrame = -1;
-        Clock.BeginNight();
+        awaitingDawn = false;
+        Clock.CompleteEpoch();
     }
 
     private void SetEpochExecuting(bool executing)
     {
         if (executing || suspended) return;
-        if (presentationId == null)
-        {
-            // Restore the daytime phase if execution ended before sunset so the countdown does not stay stuck at 0:00.
-            Clock.AbortExecution();
-            return;
-        }
+        // A run that failed before completing has no presentation; the clock returns to the countdown by itself.
+        if (presentationId == null) return;
         bool climateReady = climateReadPresentationId == presentationId && query == null && !pending;
         presentationId = climateReadPresentationId = null;
         if (climateReady)
@@ -308,7 +288,7 @@ public sealed class WeatherController : MonoBehaviour
     {
         // Serialize concurrent requests, retaining reloads received during a fetch as the next request.
         pending = false;
-        // 新しい日付を保証できるのは、エポックの計算完了を知らせる日没要求以降に始めた取得だけ。
+        // 新しい日付を保証できるのは、エポックの計算完了の通知以降に始めた取得だけ。
         string requestedPresentationId = presentationId;
         bool received = false;
         yield return ApiClient.Get<CityResponse>("/city/", response =>
@@ -470,7 +450,7 @@ public sealed class WeatherController : MonoBehaviour
         else PublishWeather();
     }
 
-    private void SetNightView(bool enabled, int? brightness = null)
+    public void SetNightView(bool enabled, int? brightness = null)
     {
         if (brightness.HasValue) nightBrightness = Mathf.Clamp(brightness.Value, 1, NightBrightnessScales.Length);
         nightView = enabled;
@@ -638,26 +618,6 @@ public sealed class WeatherController : MonoBehaviour
     }
 #endif
 
-    private void CreateFadeOverlay()
-    {
-        // 光源に反応しない材質も含め、3D画面全体を同じ濃さで暗転させる。
-        var root = new GameObject("Epoch fade", typeof(RectTransform), typeof(Canvas), typeof(CanvasGroup));
-        root.transform.SetParent(transform, false);
-        var canvas = root.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = short.MaxValue;
-        fadeOverlay = root.GetComponent<CanvasGroup>();
-        fadeOverlay.alpha = 0f;
-        fadeOverlay.blocksRaycasts = false;
-        var image = new GameObject("Black", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
-        image.transform.SetParent(root.transform, false);
-        image.color = Color.black;
-        image.raycastTarget = false;
-        image.rectTransform.anchorMin = Vector2.zero;
-        image.rectTransform.anchorMax = Vector2.one;
-        image.rectTransform.offsetMin = image.rectTransform.offsetMax = Vector2.zero;
-    }
-
     private void UnbindIpc()
     {
         if (ipc == null) return;
@@ -666,8 +626,7 @@ public sealed class WeatherController : MonoBehaviour
         ipc.OnSessionReset -= Suspend;
         ipc.OnGameEnd -= Suspend;
         ipc.OnGameStart -= BeginSession;
-        ipc.OnEpochPrepare -= PrepareEpoch;
-        ipc.OnEpochSunset -= BeginSunset;
+        ipc.OnEpochCompleted -= CompleteEpoch;
         ipc.OnEpochExecuting -= SetEpochExecuting;
         ipc.OnWeatherQuery -= PublishWeather;
         ipc.OnWeatherSet -= SetWeatherFromUi;
@@ -725,7 +684,6 @@ public sealed class WeatherController : MonoBehaviour
     private void OnDestroy()
     {
         IpcStateCoordinator.OnStateApplied -= StateApplied;
-        if (fadeOverlay != null) Destroy(fadeOverlay.gameObject);
         if (Instance == this) Instance = null;
         if (sky != null) Destroy(sky);
         if (cookie != null) Destroy(cookie);

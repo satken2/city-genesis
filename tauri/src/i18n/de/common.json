@@ -24,7 +24,9 @@
     "no": "Nein",
     "delete": "Löschen",
     "colorPresets": "Farbvorlagen",
-    "colorHex": "Farbcode"
+    "colorHex": "Farbcode",
+    "selectAll": "Alle auswählen",
+    "deselectAll": "Auswahl aufheben"
   },
   "status": {
     "0": "Geplant",

@@ -2,5 +2,5 @@
 public static class FrontendVersion
 {
     public const string Version = "0.0.45";
-    public const int IpcContract = 13;
+    public const int IpcContract = 14;
 }

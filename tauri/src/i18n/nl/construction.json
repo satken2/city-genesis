@@ -9,6 +9,7 @@
     "pathLength": "Tracélengte",
     "estimatedDuration": "Bouwtijd",
     "estimatedCost": "Geschatte kosten",
+    "costRatioTooltip": "De bouwkosten zijn {{ratio}} keer die op vlak terrein",
     "estimatedMaintenanceCost": "Geschatte onderhoudskosten",
     "revenueRatio": "({{percent}}% van de inkomsten deze beurt)",
     "durationDays": "{{value}} dagen",

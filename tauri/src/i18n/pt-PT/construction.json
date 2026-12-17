@@ -9,6 +9,7 @@
     "pathLength": "Comprimento do traçado",
     "estimatedDuration": "Duração da obra",
     "estimatedCost": "Custo estimado",
+    "costRatioTooltip": "O custo de construção é {{ratio}} vezes o de um terreno plano",
     "estimatedMaintenanceCost": "Manutenção estimada",
     "revenueRatio": "({{percent}}% das receitas deste turno)",
     "durationDays": "{{value}} dias",

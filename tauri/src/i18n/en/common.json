@@ -24,7 +24,9 @@
     "no": "No",
     "delete": "Delete",
     "colorPresets": "Color presets",
-    "colorHex": "Color code"
+    "colorHex": "Color code",
+    "selectAll": "Select all",
+    "deselectAll": "Deselect all"
   },
   "status": {
     "0": "Planned",

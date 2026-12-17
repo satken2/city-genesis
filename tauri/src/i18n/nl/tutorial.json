@@ -80,7 +80,8 @@
       "step17": {
         "title": "Controleer of er stroom is",
         "description": "Laten we aan de hand van één huishouden kijken of de inwoners van deze stad stroom hebben.\nKlik op het flatgebouw met de rode markering. Selecteer het huishouden onder ‘Huurders’ op het tabblad ‘Gebouwgegevens’.",
-        "visit": "Met de knop ‘Woning bezoeken’ bovenaan het paneel kun je de woning van dit huishouden van binnen bekijken. Laten we eens binnenkijken."
+        "visit": "Met de knop ‘Woning bezoeken’ bovenaan het paneel kun je de woning van dit huishouden van binnen bekijken. Laten we eens binnenkijken.",
+        "night": "’s Nachts is stroomtekort goed te zien. In gebouwen zonder gebruikers of zonder stroom gaat het licht niet aan."
       },
       "step18": {
         "title": "Bouw een zonnepark",
@@ -165,7 +166,7 @@
       "constructionProjects": "In “Bouwprojecten” staan alle geplande en lopende bouwprojecten bij elkaar. Bekijk waar het geld naartoe gaat en pauzeer of hervat projecten.",
       "regulation": "Hier stel je de stadsregels in, zoals maximumsnelheden, werktijden, sociale zekerheid en immigratie.",
       "stat": "Hier bekijk je uitgebreide grafieken van bevolking, inkomen, woon-werkverkeer, tevredenheid, economie en prijzen.",
-      "displayTray": "Linksonder zitten de weergaveknoppen. Met één klik schakel je gebouwen, wegen, decorobjecten zoals bomen, percelen, hoogtelijnen, wijken en geplande werken aan of uit. Handig wanneer gebouwen het zicht op wegen blokkeren."
+      "displayTray": "Linksonder zitten de weergaveknoppen. Met één klik schakel je gebouwen, wegen, decorobjecten zoals bomen, percelen, hoogtelijnen, wijken, waarschuwingen en geplande werken aan of uit. Handig wanneer gebouwen het zicht op wegen blokkeren."
     },
     "scenario4": {
       "title": "Bouw een spoorlijn",

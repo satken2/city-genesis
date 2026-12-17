@@ -285,7 +285,6 @@
     "subBdOther": "Altro",
     "subBdPublic": "Struttura pubblica",
     "alertAgentConstructionShortage": "Edifici bloccati dalla carenza di finanziamenti",
-    "alertAgentOnFire": "Edifici in fiamme",
     "alertAgentCrime": "Edifici in cui è avvenuto un reato",
     "alertAgentInfraDisconnected": "Strutture non collegate alla rete infrastrutturale",
     "alertAgentCapacityTight": "Strutture che usano il 90% o più della loro capacità",

@@ -12,6 +12,7 @@ public sealed class TransitRouteGeometry
     private readonly PathManager paths;
     private readonly Dictionary<int, Geometry> geometry = new();
     private readonly Dictionary<int, List<VehiclePolyline>> railConnectors = new();
+    private float busHalfWidth;
     public class Route
     {
         public TransitMotionClock motion;
@@ -104,6 +105,7 @@ public sealed class TransitRouteGeometry
     public void Refresh(HashSet<int> routePaths, IEnumerable<PathSummary> candidates)
     {
         Clear();
+        busHalfWidth = VehicleModelResolver.GetVehicleWidth(Constants.VEHICLE_BUS) * .5f;
         foreach (var data in candidates)
         {
             if (!routePaths.Contains(data.path_id) || data.status != Constants.STATUS_ACTIVE || !paths.TryGetPathPolyline(data.path_id, out var full, false) || full.Count < 2) continue;
@@ -124,7 +126,7 @@ public sealed class TransitRouteGeometry
             {
                 RoadPath.GetPathMasterParams(data, out float width, out float sidewalk, out float side, out _, out int lanes, out _, out float divider, out _, out _, out _, out _);
                 g.lanes = new RoadLaneLayout(width,sidewalk,side,divider,lanes,data.travel_direction);
-                g.offset = Math.Abs(g.lanes.VehicleCenter(0,CityInfoStore.TrafficHand,data.path_type));
+                g.offset = Math.Abs(g.lanes.VehicleCenter(0,CityInfoStore.TrafficHand,data.path_type,busHalfWidth));
                 g.startIncoming = -RoadMarkingRules.Outward(data, data.start_node_id);
                 g.endIncoming = -RoadMarkingRules.Outward(data, data.end_node_id);
                 if (RoadMarkingRules.HasPaint(data) && g.trimmed.Length >= 25f)
@@ -427,7 +429,7 @@ public sealed class TransitRouteGeometry
         if (outgoing.sqrMagnitude < .1f) outgoing = RoadMarkingRules.Outward(next.data, node);
         var turn = RoadMarkingRules.Turn(run.Forward ? g.endIncoming : g.startIncoming, outgoing);
         int lane = RoadMarkingRules.LaneForTurn(available, turn, g.lanes.Count, CityInfoStore.TrafficHand);
-        float target = g.lanes.VehicleCenter(lane, CityInfoStore.TrafficHand, g.data.path_type);
+        float target = g.lanes.VehicleCenter(lane, CityInfoStore.TrafficHand, g.data.path_type, busHalfWidth);
         float original = g.offset * (CityInfoStore.TrafficHand == Constants.TRAFFIC_HAND_LEFT ? -1 : 1);
         float remaining = run.Forward ? g.trimEnd - s : s - g.trimStart;
         float length = Mathf.Min(30f, g.trimmed.Length * .4f);

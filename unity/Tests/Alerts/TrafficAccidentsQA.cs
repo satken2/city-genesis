@@ -27,22 +27,15 @@ public static class TrafficAccidentsQA
         itemType.GetField("alert").SetValue(item, bit("ALERT_PATH_ACCIDENT"));
         var items = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(itemType));
         items.Add(item);
-        int mask = bit("ALERT_PATH_ACCIDENT") << bit("ALERT_PATH_MASK_SHIFT");
-        Action<int, int> apply = (filter, epoch) => managerType.GetMethod("ApplyAlerts").Invoke(manager, new object[] { items, filter, epoch });
-        apply(mask, 1);
+        Action<int> apply = epoch => managerType.GetMethod("ApplyAlerts").Invoke(manager, new object[] { items, epoch });
+        apply(1);
         check(records.Count == 1, "事故フラグ1件につき事故車の状態1件");
         object original = records[17];
-        apply(mask, 1);
+        apply(1);
         check(ReferenceEquals(original, records[17]), "再取得で抽選を繰り返さない");
-        apply(bit("ALERT_AGENT_ON_FIRE"), 1);
-        check(!(bool)managerType.GetField("filterEnabled", InstanceFlags).GetValue(manager), "道路アラートの名前空間を分離");
-        check(ReferenceEquals(original, records[17]), "表示フィルターOFFでも外観を保持");
-        apply(mask, 1);
-        managerType.GetProperty("IsVisible").SetValue(manager, false);
-        managerType.GetProperty("IsVisible").SetValue(manager, true);
         managerType.GetMethod("RefreshPath").Invoke(manager, new object[] { 17 });
-        check(ReferenceEquals(original, records[17]), "カメラ移動・道路再生成・全体表示切り替えで外観を保持");
-        apply(mask, 2);
+        check(ReferenceEquals(original, records[17]), "カメラ移動・道路再生成で外観を保持");
+        apply(2);
         check(!ReferenceEquals(original, records[17]), "同じ道路の次エポックの事故は新しく抽選");
 
         var layoutType = source.GetType("RoadLaneLayout", true);
@@ -112,10 +105,10 @@ public static class TrafficAccidentsQA
         check(!smoke.activeSelf, "地下へ移った道路の煙を止める");
 
         itemType.GetField("alert").SetValue(item, 0);
-        apply(mask, 2);
+        apply(2);
         check(records.Count == 0 && !root.activeSelf, "事故解消で車体と煙を撤去");
         itemType.GetField("alert").SetValue(item, bit("ALERT_PATH_ACCIDENT"));
-        apply(mask, 2);
+        apply(2);
         managerType.GetMethod("ClearAll").Invoke(manager, null);
         check(records.Count == 0, "都市切り替えで抽選結果を破棄");
         UnityEngine.Object.DestroyImmediate(go);

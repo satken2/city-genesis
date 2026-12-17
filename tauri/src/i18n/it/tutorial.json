@@ -80,7 +80,8 @@
       "step17": {
         "title": "Verifica che arrivi l'elettricità",
         "description": "Vediamo come vive una famiglia per capire se gli abitanti della città ricevono elettricità.\nFai clic sul condominio con l’indicatore rosso. Nella scheda «Edificio», seleziona la famiglia in «Inquilini».",
-        "visit": "Il pulsante «Visita l’abitazione» in alto nel pannello permette di vedere l’interno della casa di questa famiglia. Diamo un’occhiata."
+        "visit": "Il pulsante «Visita l’abitazione» in alto nel pannello permette di vedere l’interno della casa di questa famiglia. Diamo un’occhiata.",
+        "night": "Di notte la mancanza di elettricità si nota facilmente. Le luci restano spente negli edifici senza occupanti o senza corrente."
       },
       "step18": {
         "title": "Costruisci una centrale solare",
@@ -165,7 +166,7 @@
       "constructionProjects": "“Progetti di costruzione” raccoglie tutti i cantieri pianificati e in corso. Controlla dove vanno le spese e metti in pausa o riprendi i lavori.",
       "regulation": "Qui imposti le regole cittadine: limiti di velocità, orari di lavoro, previdenza sociale e immigrazione.",
       "stat": "Qui consulti grafici dettagliati su popolazione, redditi, pendolarismo, soddisfazione, economia e prezzi.",
-      "displayTray": "In basso a sinistra ci sono i pulsanti di visualizzazione. Con un clic mostri o nascondi edifici, strade, elementi decorativi come alberi, lotti, curve di livello, quartieri e opere pianificate. Comodi quando gli edifici coprono le strade."
+      "displayTray": "In basso a sinistra ci sono i pulsanti di visualizzazione. Con un clic mostri o nascondi edifici, strade, elementi decorativi come alberi, lotti, curve di livello, quartieri, avvisi e opere pianificate. Comodi quando gli edifici coprono le strade."
     },
     "scenario4": {
       "title": "Costruisci una ferrovia",

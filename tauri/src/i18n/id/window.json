@@ -285,7 +285,6 @@
     "subBdOther": "Lainnya",
     "subBdPublic": "Fasilitas umum",
     "alertAgentConstructionShortage": "Bangunan yang pembangunannya terhenti karena kekurangan dana",
-    "alertAgentOnFire": "Bangunan terbakar",
     "alertAgentCrime": "Bangunan tempat terjadi kejahatan",
     "alertAgentInfraDisconnected": "Fasilitas tidak terhubung ke jaringan infrastruktur",
     "alertAgentCapacityTight": "Fasilitas yang menggunakan 90% atau lebih kapasitasnya",

@@ -24,7 +24,9 @@
     "processing": "Feldolgozás…",
     "minutes": "perc",
     "colorPresets": "Színminták",
-    "colorHex": "Színkód"
+    "colorHex": "Színkód",
+    "selectAll": "Összes kijelölése",
+    "deselectAll": "Kijelölés törlése"
   },
   "status": {
     "0": "Tervezett",

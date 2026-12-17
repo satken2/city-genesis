@@ -24,7 +24,9 @@
     "processing": "Se procesează…",
     "minutes": "min",
     "colorPresets": "Culori predefinite",
-    "colorHex": "Cod de culoare"
+    "colorHex": "Cod de culoare",
+    "selectAll": "Selectează tot",
+    "deselectAll": "Deselectează tot"
   },
   "status": {
     "0": "Planificat",

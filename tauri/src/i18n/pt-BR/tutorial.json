@@ -80,7 +80,8 @@
       "step17": {
         "title": "Verifique se a eletricidade está chegando",
         "description": "Vamos observar uma família para ver se os moradores da cidade têm energia elétrica.\nClique no prédio residencial com o marcador vermelho. Na aba “Edifício”, selecione a família em “Inquilinos”.",
-        "visit": "O botão “Visitar residência” na parte superior do painel permite ver a casa dessa família por dentro. Vamos dar uma olhada."
+        "visit": "O botão “Visitar residência” na parte superior do painel permite ver a casa dessa família por dentro. Vamos dar uma olhada.",
+        "night": "À noite, a falta de energia fica fácil de ver. As luzes não acendem em edifícios sem ocupantes ou sem energia elétrica."
       },
       "step18": {
         "title": "Construa uma usina de energia solar",
@@ -165,7 +166,7 @@
       "constructionProjects": "“Projetos de construção” reúne todas as obras planejadas e em andamento. Veja onde o dinheiro está indo e pause ou retome obras quando quiser.",
       "regulation": "Aqui você define as leis da cidade, como limite de velocidade, jornada de trabalho, previdência social e imigração.",
       "stat": "Aqui você acompanha em gráficos detalhados a população, renda, deslocamentos, satisfação dos moradores, economia e preços.",
-      "displayTray": "No canto inferior esquerdo ficam os botões de exibição. Com um botão você liga ou desliga edifícios, vias, objetos decorativos como árvores, lotes, curvas de nível, bairros e obras planejadas. Útil quando os prédios tampam as ruas."
+      "displayTray": "No canto inferior esquerdo ficam os botões de exibição. Com um botão você liga ou desliga edifícios, vias, objetos decorativos como árvores, lotes, curvas de nível, bairros, alertas e obras planejadas. Útil quando os prédios tampam as ruas."
     },
     "scenario4": {
       "title": "Construa uma ferrovia",

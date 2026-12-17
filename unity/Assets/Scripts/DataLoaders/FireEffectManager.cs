@@ -16,7 +16,6 @@ using UnityEngine;
 /// ----------
 /// Receive `AlertManager` results from `GET /api/v1/alerts` through
 /// `ApplyAlerts` without separate HTTP fetching (avoid two requests for the same information).
-/// Also follow the display filter (Alerts tab of the display panel) and global visibility toggle through `AlertManager`.
 ///
 /// Placement and lifetime
 /// ----------
@@ -85,7 +84,6 @@ public class FireEffectManager : MonoBehaviour
     private readonly List<FireEffect> _lightCandidates = new();
 
     private Transform _root;
-    private bool _isVisible = true;
     private float _lastCullTime = -1f;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -118,25 +116,10 @@ public class FireEffectManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Overall effect visibility, following `AlertManager.IsVisible`.
-    /// </summary>
-    public bool IsVisible
-    {
-        get => _isVisible;
-        set
-        {
-            if (_isVisible == value) return;
-            _isVisible = value;
-            if (_root != null) _root.gameObject.SetActive(_isVisible);
-        }
-    }
-
-    /// <summary>
     /// Synchronize fire effects from the alert list. Called by `AlertManager` immediately after receiving an API response.
     /// </summary>
     /// <param name="agents">agents array from GET /api/v1/alerts</param>
-    /// <param name="agentFilterMask">Alert filter from the display panel (lower agent-side bits)</param>
-    public void ApplyAlerts(List<AlertItem> agents, int agentFilterMask)
+    public void ApplyAlerts(List<AlertItem> agents)
     {
         if (_root == null) return;
 
@@ -146,7 +129,7 @@ public class FireEffectManager : MonoBehaviour
         {
             foreach (var item in agents)
             {
-                FireEffectFactory.PlumeKind? kind = ResolveKind(item, agentFilterMask);
+                FireEffectFactory.PlumeKind? kind = ResolveKind(item);
                 if (kind == null) continue;
 
                 alive.Add(item.id);
@@ -180,11 +163,9 @@ public class FireEffectManager : MonoBehaviour
     /// <summary>
     /// Determine effect type from alert bits and status. Null if not displayed.
     /// </summary>
-    private FireEffectFactory.PlumeKind? ResolveKind(AlertItem item, int agentFilterMask)
+    private FireEffectFactory.PlumeKind? ResolveKind(AlertItem item)
     {
-        bool onFire = (item.alert & Constants.ALERT_AGENT_ON_FIRE) != 0
-                      && (agentFilterMask & Constants.ALERT_AGENT_ON_FIRE) != 0;
-        if (!onFire) return null;
+        if ((item.alert & Constants.ALERT_AGENT_ON_FIRE) == 0) return null;
 
         // Render burned-down buildings as smoldering rubble rather than flames.
         return item.status == Constants.STATUS_COLLAPSED
@@ -349,7 +330,7 @@ public class FireEffectManager : MonoBehaviour
 
     private void Update()
     {
-        if (!_isVisible || _effects.Count == 0) return;
+        if (_effects.Count == 0) return;
 
         Camera cam = Camera.main;
         if (cam == null) return;

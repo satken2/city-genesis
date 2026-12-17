@@ -48,6 +48,8 @@ const BUILDING_TYPES: BuildingTypeDef[] = [
   { mask: BUILDING_PUBLIC,    labelKey: "parcel.bdPublic"    },
 ];
 
+const ALL_BD_MASK = BUILDING_TYPES.reduce((acc, { mask }) => acc | mask, 0);
+
 type AllowedBdMaskInputProps = {
   /** Bitmask of buildable building types. */
   value: number;
@@ -70,29 +72,41 @@ export function AllowedBdMaskInput({
     onChange(value ^ mask);
   }
 
+  const allSelected = (value & ALL_BD_MASK) === ALL_BD_MASK;
+
   return (
-    <div className={`bd-mask-grid${disabled ? " bd-mask-grid--disabled" : ""}`}>
-      {BUILDING_TYPES.map(({ mask, labelKey }) => {
-        const active = (value & mask) !== 0;
-        return (
-          <button
-            key={mask}
-            type="button"
-            className={`bd-mask-btn${active ? " bd-mask-btn--active" : ""}`}
-            onClick={() => toggleBit(mask)}
-            disabled={disabled}
-            title={getLabel(labelKey)}
-            aria-pressed={active}
-          >
-            <img
-              src={getBuildingIcon(mask)}
-              alt={getLabel(labelKey)}
-              className="bd-mask-btn-icon"
-              draggable={false}
-            />
-          </button>
-        );
-      })}
+    <div className={`bd-mask${disabled ? " bd-mask--disabled" : ""}`}>
+      <button
+        type="button"
+        className="bd-mask-action-btn"
+        onClick={() => onChange(allSelected ? 0 : ALL_BD_MASK)}
+        disabled={disabled}
+      >
+        {getLabel(allSelected ? "common.deselectAll" : "common.selectAll")}
+      </button>
+      <div className="bd-mask-grid">
+        {BUILDING_TYPES.map(({ mask, labelKey }) => {
+          const active = (value & mask) !== 0;
+          return (
+            <button
+              key={mask}
+              type="button"
+              className={`bd-mask-btn${active ? " bd-mask-btn--active" : ""}`}
+              onClick={() => toggleBit(mask)}
+              disabled={disabled}
+              title={getLabel(labelKey)}
+              aria-pressed={active}
+            >
+              <img
+                src={getBuildingIcon(mask)}
+                alt={getLabel(labelKey)}
+                className="bd-mask-btn-icon"
+                draggable={false}
+              />
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

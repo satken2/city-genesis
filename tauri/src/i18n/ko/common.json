@@ -24,7 +24,9 @@
     "no": "아니요",
     "delete": "삭제",
     "colorPresets": "색상 견본",
-    "colorHex": "색상 코드"
+    "colorHex": "색상 코드",
+    "selectAll": "모두 선택",
+    "deselectAll": "모두 선택 해제"
   },
   "status": {
     "0": "계획 중",

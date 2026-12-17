@@ -9,6 +9,7 @@
     "pathLength": "路徑長度",
     "estimatedDuration": "工期",
     "estimatedCost": "概算成本",
+    "costRatioTooltip": "建設費用是平坦土地的{{ratio}}倍",
     "estimatedMaintenanceCost": "概算維護費",
     "revenueRatio": "（本期收入的 {{percent}}%）",
     "durationDays": "{{value}}天",

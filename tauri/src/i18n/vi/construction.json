@@ -9,6 +9,7 @@
     "pathLength": "Chiều dài đường dẫn",
     "estimatedDuration": "Thời gian xây dựng",
     "estimatedCost": "Chi phí ước tính",
+    "costRatioTooltip": "Chi phí xây dựng gấp {{ratio}} lần so với đất bằng phẳng",
     "estimatedMaintenanceCost": "Chi phí duy trì ước tính",
     "revenueRatio": "(bằng {{percent}}% thu nhập lượt này)",
     "durationDays": "{{value}} ngày",

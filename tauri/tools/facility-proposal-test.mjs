@@ -139,6 +139,7 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
         reason: "short",
         count: 0,
         ratio: 0.6,
+        capacity: 120,
         polygon: [[0, 0], [20, 0], [20, 20], [0, 20]],
         center: [10, 10],
         effective_radius: null,
@@ -147,6 +148,7 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
         estimated_cost: 50000,
       },
     ],
+    shortfall: 40,
     estimated_cost: 50000,
     bounds: [0, 0, 20, 20],
     cooldown_epochs: 5,
@@ -160,6 +162,11 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
 
   const headings = collectNodes(tree, (n) => n.type === "h2" && n.props?.className === "expansion-proposal__category");
   assert.deepEqual(headings.map((n) => n.props.children), ["高圧電力"]);
+
+  // 不足量は合計の欄、能力は施設ごとの行に出す。
+  const texts = collectNodes(tree, (n) => n.type === "span" && typeof n.props?.children === "string").map((n) => n.props.children);
+  assert.ok(texts.includes("cityDevelopment.facilityProposal.capacity"));
+  assert.ok(texts.includes("cityDevelopment.facilityProposal.shortfall"));
 
   const buttons = collectNodes(tree, (n) => n.type === "button");
   const cancelBtn = buttons.find((b) => b.props.children === "common.cancel");

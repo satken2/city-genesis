@@ -24,7 +24,9 @@
     "no": "Non",
     "delete": "Supprimer",
     "colorPresets": "Couleurs prédéfinies",
-    "colorHex": "Code couleur"
+    "colorHex": "Code couleur",
+    "selectAll": "Tout sélectionner",
+    "deselectAll": "Tout désélectionner"
   },
   "status": {
     "0": "En projet",

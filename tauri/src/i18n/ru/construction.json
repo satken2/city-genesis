@@ -9,6 +9,7 @@
     "pathLength": "Длина трассы",
     "estimatedDuration": "Срок строительства",
     "estimatedCost": "Примерная стоимость",
+    "costRatioTooltip": "Стоимость строительства: {{ratio}}× относительно ровной местности",
     "estimatedMaintenanceCost": "Примерные расходы на содержание",
     "revenueRatio": "({{percent}}% доходов этого хода)",
     "durationDays": "{{value}} дн.",

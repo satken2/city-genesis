@@ -24,7 +24,9 @@
     "processing": "جارٍ المعالجة...",
     "minutes": "دقيقة",
     "colorPresets": "عينات الألوان",
-    "colorHex": "رمز اللون"
+    "colorHex": "رمز اللون",
+    "selectAll": "تحديد الكل",
+    "deselectAll": "إلغاء تحديد الكل"
   },
   "status": {
     "0": "مخطط",

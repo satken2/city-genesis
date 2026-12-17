@@ -34,7 +34,7 @@ export async function sendClockSettings(cycleSeconds: number, stopped: boolean, 
   });
 }
 /**
- * 今の周期の残り時間を seconds 秒延ばす。Unity はその日の残りの太陽を遅くし、日没で元の速さへ戻す。
+ * 今の周期の残り時間を seconds 秒延ばす。Unity はその日の残りの時計を遅くし、次の朝から元の速さへ戻す。
  * 残り時間が無いとき(周期の終わり・実行中)は何もしない。Unity は clock:state で応える。
  */
 export async function sendClockExtension(seconds: number): Promise<void> {

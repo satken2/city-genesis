@@ -80,7 +80,8 @@
       "step17": {
         "title": "Prüfen, ob Strom ankommt",
         "description": "Sehen wir uns einen Haushalt an, um zu prüfen, ob die Menschen in dieser Stadt Strom haben.\nKlicke auf das Mehrfamilienhaus mit der roten Markierung. Wähle im Reiter „Gebäudeinfo“ unter „Mieter“ den Haushalt aus.",
-        "visit": "Mit „Zuhause besuchen“ oben im Fenster kannst du dir die Wohnung dieses Haushalts ansehen. Werfen wir einen Blick hinein."
+        "visit": "Mit „Zuhause besuchen“ oben im Fenster kannst du dir die Wohnung dieses Haushalts ansehen. Werfen wir einen Blick hinein.",
+        "night": "Nachts ist Strommangel gut zu erkennen. In Gebäuden ohne Bewohner oder ohne Strom bleibt das Licht aus."
       },
       "step18": {
         "title": "Ein Solarkraftwerk bauen",
@@ -165,7 +166,7 @@
       "constructionProjects": "Unter „Bauprojekte“ sehen Sie alle geplanten und laufenden Baustellen auf einen Blick. Sehen Sie nach, wo Kosten anfallen, und pausieren Sie Projekte oder setzen Sie sie fort.",
       "regulation": "Hier legen Sie städtische Vorschriften fest, etwa Tempolimits, Arbeitszeiten, soziale Sicherung und Zuwanderung.",
       "stat": "Hier sehen Sie ausführliche Diagramme zu Einwohnerzahl, Einkommen, Pendelverkehr, Zufriedenheit, Wirtschaftsleistung und Preisen.",
-      "displayTray": "Unten links liegen die Anzeige-Schaltflächen. Mit einem Klick blenden Sie Gebäude, Straßen, Dekorationsobjekte wie Bäume, Grundstücke, Höhenlinien, Stadtbezirke sowie geplante Straßen und Gebäude ein oder aus. Praktisch, wenn Gebäude die Sicht auf Straßen verdecken."
+      "displayTray": "Unten links liegen die Anzeige-Schaltflächen. Mit einem Klick blenden Sie Gebäude, Straßen, Dekorationsobjekte wie Bäume, Grundstücke, Höhenlinien, Stadtbezirke, Warnungen sowie geplante Straßen und Gebäude ein oder aus. Praktisch, wenn Gebäude die Sicht auf Straßen verdecken."
     },
     "scenario4": {
       "title": "Eine Eisenbahn bauen",

@@ -24,7 +24,9 @@
     "processing": "処理中...",
     "minutes": "分",
     "colorPresets": "色見本",
-    "colorHex": "カラーコード"
+    "colorHex": "カラーコード",
+    "selectAll": "全選択",
+    "deselectAll": "全選択解除"
   },
   "status": {
     "0": "計画中",

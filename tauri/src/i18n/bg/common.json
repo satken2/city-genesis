@@ -24,7 +24,9 @@
     "processing": "Обработка…",
     "minutes": "мин",
     "colorPresets": "Цветови мостри",
-    "colorHex": "Код на цвета"
+    "colorHex": "Код на цвета",
+    "selectAll": "Избери всички",
+    "deselectAll": "Премахни избора"
   },
   "status": {
     "0": "Планирано",

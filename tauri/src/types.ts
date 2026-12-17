@@ -532,8 +532,8 @@ export type AgentMasterEntry = {
   // Slum. Only the simulation places, grows, and shrinks it; the city cannot build it and can only explode it,
   // so it never appears in construction panels (including scenario mode).
   slum?: boolean;
-  // Compatible parcel type (PARCEL_* in constants.ts). Build only on parcels with exactly matching
-  // parcel_type. Unset means PARCEL_LAND, matching backend is_building_compatible_with_parcel_type.
+  // Required parcel type (PARCEL_* in constants.ts). Unset means PARCEL_LAND. Builds only on a matching parcel,
+  // except that buildings requiring PARCEL_TEMPORARY also stand on PARCEL_LAND.
   parcel_type?: number;
 };
 

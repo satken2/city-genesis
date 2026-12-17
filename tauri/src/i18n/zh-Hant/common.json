@@ -24,7 +24,9 @@
     "no": "否",
     "delete": "刪除",
     "colorPresets": "預設顏色",
-    "colorHex": "顏色代碼"
+    "colorHex": "顏色代碼",
+    "selectAll": "全選",
+    "deselectAll": "取消全選"
   },
   "status": {
     "0": "規劃中",

@@ -2597,8 +2597,11 @@ public readonly struct RoadLaneLayout
     }
 
     // 街路では駐車車両との間隔を広げるため、車線内で中央寄りを走る。区画線の位置は変えない。
-    public float VehicleCenter(int lane, int trafficHand, int pathType)
+    // 中央線のない対面通行では、対向車との重なりを減らすため、車体の外側が走行帯の外縁に接するまで通行側へ寄る。
+    public float VehicleCenter(int lane, int trafficHand, int pathType, float halfWidth)
     {
+        if (centered && !OneWay && totalLanes <= 1)
+            return Mathf.Max(0, Outer - halfWidth) * (trafficHand == Constants.TRAFFIC_HAND_LEFT ? -1 : 1);
         float offset = Center(lane, trafficHand);
         if (pathType != Constants.PATH_STREET || totalLanes < 2 || centered) return offset;
         float laneWidth = OneWay ? 2 * Outer / Count : (Outer - Inner) / Count;

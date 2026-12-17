@@ -285,7 +285,6 @@
     "subBdOther": "Muut",
     "subBdPublic": "Julkinen laitos",
     "alertAgentConstructionShortage": "Rakennukset, joiden rakentaminen on pysähtynyt rahapulaan",
-    "alertAgentOnFire": "Palavat rakennukset",
     "alertAgentCrime": "Rakennukset, joissa on tehty rikos",
     "alertAgentInfraDisconnected": "Laitokset, joilla ei ole yhteyttä infraverkkoon",
     "alertAgentCapacityTight": "Laitokset, jotka käyttävät vähintään 90 % kapasiteetistaan",

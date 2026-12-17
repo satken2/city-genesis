@@ -9,6 +9,7 @@
     "pathLength": "경로 길이",
     "estimatedDuration": "건설 기간",
     "estimatedCost": "예상 비용",
+    "costRatioTooltip": "건설비는 평탄한 토지의 {{ratio}}배",
     "estimatedMaintenanceCost": "예상 유지비",
     "revenueRatio": "(이번 기 수입의 {{percent}}%)",
     "durationDays": "{{value}}일",

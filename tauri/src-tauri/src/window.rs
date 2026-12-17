@@ -221,8 +221,8 @@ pub const SYSTEM_TRAY_HEIGHT: f64 = 40.0;
 /// Initial display tray size (bottom left: layer visibility toggle icons). Missing-facility cards stacked above the
 /// buttons add height, and a long card line adds width; React reports the measured size and overrides it with
 /// `resize_display_tray`. The buttons alone match `DisplayTray.css`: button 30px, divider 1px, gap 6px,
-/// horizontal padding 9px (30×7 + 1 + 6×7 + 9×2 = 271).
-pub const DISPLAY_TRAY_WIDTH: f64 = 271.0;
+/// horizontal padding 9px (30×8 + 1 + 6×8 + 9×2 = 307).
+pub const DISPLAY_TRAY_WIDTH: f64 = 307.0;
 pub const DISPLAY_TRAY_HEIGHT: f64 = 40.0;
 
 /// Card window size (citizen voice, epoch result) before React reports it. The window starts at 1×1 and stays there
@@ -1330,13 +1330,13 @@ const EDIT_MODE_WINDOW_TYPES: &[&str] = &[
     "grading",
 ];
 
-/// 都市を切り替えたら同期・日没の待機を解放する。UIは実行IDの失効を確認し、古い計算や結果表示へ進まない。
+/// 都市を切り替えたら同期・花火の待機を解放する。UIは実行IDの失効を確認し、古い計算や結果表示へ進まない。
 pub fn cancel_epoch_presentation(app: &AppHandle, state: &SharedState) {
     let id = state.lock().epoch_presentation_id.clone();
     if let Some(id) = id {
         finish_epoch_presentation(app, state, &id);
         let _ = app.emit("epoch:ready", json!({"id": id}));
-        let _ = app.emit("epoch:darkened", json!({"id": id}));
+        let _ = app.emit("epoch:fireworks_done", json!({"id": id}));
     }
 }
 
@@ -1656,6 +1656,8 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
     let _ = app.emit_to("tutorial", "tutorial:window_visibility", serde_json::json!({
         "label": label, "window": window_type, "entity": entity_id, "visible": false
     }));
+    // 閉じるのを待つ呼び出し元へ。閉じるボタンだけでなく、一括で閉じた場合も届く。
+    let _ = app.emit("popup-closed", json!({ "window_type": window_type }));
     let _ = app.emit_to("hintbar", "hintbar:set-text", serde_json::json!({ "owner": label, "text": "" }));
     crate::start_post_intro_guides_if_due(app, state);
 

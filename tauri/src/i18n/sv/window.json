@@ -285,7 +285,6 @@
     "subBdOther": "Övrigt",
     "subBdPublic": "Offentlig anläggning",
     "alertAgentConstructionShortage": "Byggnader vars bygge har avstannat av brist på pengar",
-    "alertAgentOnFire": "Byggnader som brinner",
     "alertAgentCrime": "Byggnader som drabbats av brott",
     "alertAgentInfraDisconnected": "Anläggningar som inte är anslutna till infrastrukturnätet",
     "alertAgentCapacityTight": "Anläggningar som använder minst 90 % av sin kapacitet",

@@ -9,6 +9,7 @@
     "pathLength": "ความยาวเส้นทาง",
     "estimatedDuration": "ระยะเวลาก่อสร้าง",
     "estimatedCost": "ค่าใช้จ่ายโดยประมาณ",
+    "costRatioTooltip": "ค่าก่อสร้างเป็น {{ratio}} เท่าของพื้นที่ราบ",
     "estimatedMaintenanceCost": "ค่าบำรุงรักษาโดยประมาณ",
     "revenueRatio": "(คิดเป็น {{percent}}% ของรายได้งวดนี้)",
     "durationDays": "{{value}} วัน",

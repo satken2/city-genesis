@@ -69,8 +69,8 @@ function receive(json: string): void {
     case "epoch:prepare":
       send("epoch:ready", { id: params?.id });
       break;
-    case "epoch:sunset":
-      send("epoch:darkened", { id: params?.id });
+    case "epoch:fireworks":
+      send("epoch:fireworks_done", { id: params?.id });
       break;
     case "session:reload":
     case "session:force_reload":

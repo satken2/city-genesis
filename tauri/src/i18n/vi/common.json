@@ -24,7 +24,9 @@
     "processing": "Đang xử lý…",
     "minutes": "phút",
     "colorPresets": "Màu mẫu",
-    "colorHex": "Mã màu"
+    "colorHex": "Mã màu",
+    "selectAll": "Chọn tất cả",
+    "deselectAll": "Bỏ chọn tất cả"
   },
   "status": {
     "0": "Đang lên kế hoạch",

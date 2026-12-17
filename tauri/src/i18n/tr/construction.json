@@ -9,6 +9,7 @@
     "pathLength": "Güzergâh uzunluğu",
     "estimatedDuration": "İnşaat süresi",
     "estimatedCost": "Tahmini maliyet",
+    "costRatioTooltip": "İnşaat maliyeti düz araziye göre {{ratio}} kat",
     "estimatedMaintenanceCost": "Tahmini bakım gideri",
     "revenueRatio": "(bu turdaki gelire oranı: %{{percent}})",
     "durationDays": "{{value}} gün",

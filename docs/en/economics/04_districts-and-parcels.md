@@ -23,7 +23,7 @@ The coastline determines whether a parcel is land, shore, or water. Some onshore
 | Water | `PARCEL_WATER` | Sites for offshore structures |
 | Temporary use | `PARCEL_TEMPORARY` | City land available until development |
 
-When a street opens, the city lays out permanent parcels first, then creates temporary use parcels on nearby gently sloping land. These can also appear on a side where the permanent parcel area is set to 0. In the standard master data, grain farms, fields, and ranches require a temporary use parcel of at least 500 m². The city retains ownership. These parcels belong to a district and are excluded from the built-up area and average land price.
+When a street opens, the city lays out permanent parcels first, then creates temporary use parcels on nearby gently sloping land. These can also appear on a side where the permanent parcel area is set to 0. Temporary use parcels remain city-owned. They belong to a district but are excluded from the built-up area and average land price. Buildings that stand on temporary use parcels can also stand on land parcels, and no other buildings can use temporary use parcels. In the standard master data, these are grain farms, fields, and ranches, which need a parcel of at least 500 m².
 
 Automatic road expansion, permanent parcel creation, direct building placement, and grading treat temporary use parcels as vacant even when occupied. The new site takes the overlapping portion. If the remainder splits, the farm stays on the largest piece and its production capacity adjusts to the remaining area. Other pieces become vacant temporary use parcels. Pieces below the minimum area cease to be parcels.
 

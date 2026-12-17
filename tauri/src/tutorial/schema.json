@@ -276,6 +276,9 @@
                         "pitch"
                       ],
                       "additionalProperties": false
+                    },
+                    "night": {
+                      "type": "boolean"
                     }
                   },
                   "required": [

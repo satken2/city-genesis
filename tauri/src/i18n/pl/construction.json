@@ -9,6 +9,7 @@
     "pathLength": "Długość trasy",
     "estimatedDuration": "Czas budowy",
     "estimatedCost": "Szacowany koszt",
+    "costRatioTooltip": "Koszt budowy: {{ratio}}× względem płaskiego terenu",
     "estimatedMaintenanceCost": "Szacowany koszt utrzymania",
     "revenueRatio": "({{percent}}% przychodów w tej turze)",
     "durationDays": "{{value}} dni",

@@ -24,7 +24,9 @@
     "no": "Нет",
     "delete": "Удалить",
     "colorPresets": "Образцы цветов",
-    "colorHex": "Код цвета"
+    "colorHex": "Код цвета",
+    "selectAll": "Выбрать все",
+    "deselectAll": "Снять выбор"
   },
   "status": {
     "0": "Запланировано",

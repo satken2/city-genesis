@@ -9,6 +9,7 @@
     "pathLength": "Path Length",
     "estimatedDuration": "Construction Period",
     "estimatedCost": "Estimated Cost",
+    "costRatioTooltip": "Construction cost is {{ratio}}× that on flat land",
     "estimatedMaintenanceCost": "Estimated Upkeep",
     "revenueRatio": "({{percent}}% of this turn's revenue)",
     "durationDays": "{{value}} days",

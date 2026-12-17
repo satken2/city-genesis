@@ -9,6 +9,7 @@
     "pathLength": "Μήκος χάραξης",
     "estimatedDuration": "Διάρκεια κατασκευής",
     "estimatedCost": "Εκτιμώμενο κόστος",
+    "costRatioTooltip": "Το κόστος κατασκευής είναι {{ratio}} φορές αυτό σε επίπεδο έδαφος",
     "estimatedMaintenanceCost": "Εκτιμώμενο κόστος συντήρησης",
     "revenueRatio": "({{percent}}% των εσόδων του τρέχοντος γύρου)",
     "durationDays": "{{value}} ημέρες",

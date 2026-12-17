@@ -9,6 +9,7 @@
     "pathLength": "Panjang jalur",
     "estimatedDuration": "Durasi pembangunan",
     "estimatedCost": "Perkiraan biaya",
+    "costRatioTooltip": "Biaya konstruksi {{ratio}} kali biaya di lahan datar",
     "estimatedMaintenanceCost": "Perkiraan biaya pemeliharaan",
     "revenueRatio": "({{percent}}% dari pendapatan giliran ini)",
     "durationDays": "{{value}} hari",

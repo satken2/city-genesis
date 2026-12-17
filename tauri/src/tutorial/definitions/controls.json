@@ -1278,6 +1278,23 @@
             "mode": "observe"
           },
           "until": {
+            "type": "page",
+            "id": "house.dark"
+          }
+        },
+        {
+          "id": "night",
+          "textKey": "tutorial.controls.step17.night",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "night": true
+          },
+          "until": {
             "type": "ack"
           }
         }

@@ -68,7 +68,7 @@ public class IpcViewCoordinator : MonoBehaviour
         { "prop", ("visible", null, null) },
         { "transit", ("hidden", null, null) },
         { "resource", ("hidden", null, null) },
-        { "alert", ("visible", null, null) },
+        { "alert", ("default", null, null) },
         { "coverage", ("hidden", null, null) },
     };
 
@@ -639,7 +639,7 @@ public class IpcViewCoordinator : MonoBehaviour
             case "transit": ApplyTransitMode(mode, subMode); break;
             case "prop": ApplyPropMode(mode); break;
             case "coverage": ApplyCoverageMode(mode, subMode); break;
-            case "alert": ApplyAlertMode(subMode); break;
+            case "alert": ApplyAlertMode(mode, subMode); break;
             default: Debug.LogWarning($"IpcViewCoordinator: 未知のレイヤー: {layer}"); break;
         }
     }
@@ -924,14 +924,15 @@ public class IpcViewCoordinator : MonoBehaviour
     }
 
     /// <summary>
-    /// Applies alert layer filtering.
+    /// Applies alert layer visibility and filtering. "hidden" hides alerts while keeping the filter.
     /// subMode is an alert-type bitmask (low bits=ALERT_AGENT_*,
     /// ALERT_PATH_* shifted up by ALERT_PATH_MASK_SHIFT). Unspecified shows all types.
     /// </summary>
-    private void ApplyAlertMode(string subMode)
+    private void ApplyAlertMode(string mode, string subMode)
     {
         if (AlertManager.Instance != null)
         {
+            AlertManager.Instance.IsVisible = mode != "hidden";
             AlertManager.Instance.SetFilterMask(int.TryParse(subMode, out int mask) ? mask : AlertManager.DefaultFilterMask);
         }
     }

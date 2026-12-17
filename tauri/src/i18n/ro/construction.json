@@ -9,6 +9,7 @@
     "pathLength": "Lungimea traseului",
     "estimatedDuration": "Durata lucrărilor",
     "estimatedCost": "Cost estimat",
+    "costRatioTooltip": "Costul de construcție este de {{ratio}} ori cel de pe teren plat",
     "estimatedMaintenanceCost": "Cost de întreținere estimat",
     "revenueRatio": "({{percent}}% din veniturile turei curente)",
     "durationDays": "Zile: {{value}}",

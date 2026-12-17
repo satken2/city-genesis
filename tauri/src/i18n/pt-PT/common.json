@@ -24,7 +24,9 @@
     "processing": "A processar…",
     "minutes": "min",
     "colorPresets": "Amostras de cor",
-    "colorHex": "Código de cor"
+    "colorHex": "Código de cor",
+    "selectAll": "Selecionar tudo",
+    "deselectAll": "Desmarcar tudo"
   },
   "status": {
     "0": "Em planeamento",

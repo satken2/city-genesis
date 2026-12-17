@@ -285,7 +285,6 @@
     "subBdOther": "기타",
     "subBdPublic": "공공시설",
     "alertAgentConstructionShortage": "자금 부족으로 건설이 멈춘 건물",
-    "alertAgentOnFire": "화재가 발생한 건물",
     "alertAgentCrime": "범죄가 발생한 건물",
     "alertAgentInfraDisconnected": "인프라망에 연결되지 않은 시설",
     "alertAgentCapacityTight": "능력의 90% 이상을 쓰고 있는 시설",

@@ -2,7 +2,10 @@
  * End-of-epoch public facility proposal window (one window per category).
  *
  * Opens when a public service category keeps falling short. Lists the proposed facilities for that category with the
- * shortage behind them and previews each site, service range, and utility connection line on the 2D map.
+ * shortage behind them and each facility's capacity, and previews each site, service range, and utility connection
+ * line on the 2D map. Amounts are per epoch in the product's unit (primary schools count seats). Capacity is what the
+ * facility supplies even in the worst month and wind, the figure the core sizes it by, so solar and wind farms show
+ * less than the construction panel's nominal production.
  * OK registers the listed facilities; "auto-approve" also turns on auto-approval for this category only (toggled in
  * the regulations window).
  *
@@ -14,7 +17,7 @@ import { useTranslation } from "react-i18next";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { describeError } from "../../utils/errors";
-import { facilityProposalCategoryLabel } from "../../utils/facilityProposalCategory";
+import { FACILITY_PROPOSAL_EDUCATION_CATEGORY, facilityProposalCategoryLabel } from "../../utils/facilityProposalCategory";
 import { sendSessionReload } from "../../utils/ipc";
 import { resolveIntlLocale } from "../../utils/locale";
 import { formatExactAmount } from "../../utils/money";
@@ -27,6 +30,7 @@ export type FacilityProposalItem = {
   reason: "out_of_range" | "short" | "school";
   count: number;
   ratio: number;
+  capacity: number;
   polygon: [number, number][];
   center: [number, number];
   effective_radius: number | null;
@@ -39,6 +43,7 @@ export type FacilityProposal = {
   proposal_id: string;
   category: string;
   items: FacilityProposalItem[];
+  shortfall: number;
   estimated_cost: number;
   bounds: [number, number, number, number];
   cooldown_epochs: number;
@@ -207,6 +212,14 @@ export function CityFacilityProposalWindow({ apiBaseUrl, proposal, onClose }: Pr
         : t("cityDevelopment.facilityProposal.reasonShort", { percent: Math.round(item.ratio * 100) });
 
   const categoryLabel = facilityProposalCategoryLabel(proposal.category, masterData, t);
+  const unit = masterData?.products?.[Number(proposal.category)]?.unit ?? "";
+  const quantityText = (key: "shortfall" | "capacity", value: number) =>
+    proposal.category === FACILITY_PROPOSAL_EDUCATION_CATEGORY
+      ? t(`cityDevelopment.facilityProposal.${key}School`, { count: Math.round(value) })
+      : t(`cityDevelopment.facilityProposal.${key}`, {
+        amount: value.toLocaleString(locale, { maximumFractionDigits: 1 }),
+        unit,
+      });
 
   return (
     <div className="expansion-proposal">
@@ -220,6 +233,7 @@ export function CityFacilityProposalWindow({ apiBaseUrl, proposal, onClose }: Pr
                 {masterData?.agents?.[item.variant]?.display_name ?? `#${item.variant}`}
               </span>
               <span>{reasonText(item)}</span>
+              <span>{quantityText("capacity", item.capacity)}</span>
               <span className="expansion-proposal__item-cost">
                 {t("cityDevelopment.facilityProposal.cost", { cost: amount(item.estimated_cost) })}
                 {item.acquisitions > 0 && ` / ${t("cityDevelopment.facilityProposal.acquisitions", { count: item.acquisitions })}`}
@@ -228,6 +242,7 @@ export function CityFacilityProposalWindow({ apiBaseUrl, proposal, onClose }: Pr
           ))}
         </ul>
         <div className="expansion-proposal__summary">
+          <span>{quantityText("shortfall", proposal.shortfall)}</span>
           <span>{t("cityDevelopment.facilityProposal.total", { cost: amount(proposal.estimated_cost) })}</span>
         </div>
       </header>

@@ -19,7 +19,8 @@
  *   paths omit them). Null means loading/unconfirmed and displays "—".
  * - Show a multiplier badge such as "x1.3" beside estimated cost only when standard cost is positive.
  *   Zero/null standard costs occur with cost_ratio=0 (unpaved roads, etc.); avoid division by zero.
- * - costRatioHelp receives a translated hover explanation, since reasons for premiums vary by domain.
+ *   Its hover text states the multiple to two decimals, followed by costRatioHelp, the translated reason for
+ *   premiums, which varies by domain.
  * - nextEpochConstructionBudget adds the "X% of next period's construction budget" note for construction panels.
  * - maintenanceCost adds approximate maintenance cost per epoch for path construction panels.
  * - Positive epochRevenue (total city income in the latest completed epoch) adds revenue proportions
@@ -88,7 +89,7 @@ type ConstructionInfoCardProps = {
   estimatedCost: number | null;
   /** Standard construction cost on perfectly flat terrain; denominator of the multiplier badge. */
   standardCost: number | null;
-  /** Translated hover explanation for the multiplier badge. */
+  /** Translated reason for premiums, shown under the multiple in the badge's hover text. */
   costRatioHelp?: string;
   /** Construction time (days). */
   estimatedDurationDays: number | null;
@@ -149,6 +150,8 @@ export function ConstructionInfoCard({
         ? "severe"
         : "mild"
       : null;
+
+  const costRatio = estimatedCost != null && standardCost != null && standardCost > 0 ? estimatedCost / standardCost : null;
 
   const revenueRatio = (amount: number) =>
     epochRevenue != null && epochRevenue > 0 ? (
@@ -245,13 +248,18 @@ export function ConstructionInfoCard({
           ) : estimatedCost != null ? (
             <>
               <Money value={estimatedCost} unit />
-              {standardCost != null && standardCost > 0 && (
+              {costRatio != null && (
                 <span
                   className="construction-cost-ratio-badge"
-                  title={costRatioHelp}
-                  style={{ backgroundColor: costRatioColor(estimatedCost / standardCost) }}
+                  title={[
+                    t("construction.costRatioTooltip", {
+                      ratio: costRatio.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+                    }),
+                    costRatioHelp,
+                  ].filter(Boolean).join("\n")}
+                  style={{ backgroundColor: costRatioColor(costRatio) }}
                 >
-                  x{(estimatedCost / standardCost).toFixed(1)}
+                  x{costRatio.toFixed(1)}
                 </span>
               )}
               {revenueRatio(estimatedCost)}

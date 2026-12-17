@@ -80,7 +80,8 @@
       "step17": {
         "title": "Kiểm tra xem điện đã đến chưa",
         "description": "Hãy xem tình hình của một hộ gia đình để biết người dân thành phố đã có điện chưa.\nNhấp vào chung cư có dấu màu đỏ. Trong thẻ “Thông tin tòa nhà”, chọn hộ gia đình ở mục “Đơn vị thuê”.",
-        "visit": "Nút “Đến thăm nhà” ở đầu bảng cho phép bạn xem bên trong nhà của hộ gia đình này. Hãy cùng xem tình hình trong nhà."
+        "visit": "Nút “Đến thăm nhà” ở đầu bảng cho phép bạn xem bên trong nhà của hộ gia đình này. Hãy cùng xem tình hình trong nhà.",
+        "night": "Vào ban đêm, tình trạng thiếu điện rất dễ thấy. Những tòa nhà không có người sử dụng hoặc không có điện sẽ không sáng đèn."
       },
       "step18": {
         "title": "Xây nhà máy điện mặt trời",
@@ -165,7 +166,7 @@
       "constructionProjects": "“Dự án xây dựng” gom toàn bộ công trình đang lên kế hoạch và đang thi công vào một chỗ. Xem chi phí đổ vào đâu để tạm dừng hoặc cho chạy tiếp.",
       "regulation": "Nút này đặt các quy định của thành phố như tốc độ tối đa, giờ làm việc, an sinh xã hội và tiếp nhận nhập cư.",
       "stat": "Nút này cho xem biểu đồ chi tiết về dân số, thu nhập, đi lại, mức hài lòng, quy mô kinh tế và giá cả.",
-      "displayTray": "Góc dưới bên trái là dãy nút bật tắt hiển thị. Chỉ một nút bấm là tắt mở được tòa nhà, đường, vật trang trí như cây cối, lô đất, đường đồng mức, khu vực và công trình đang lên kế hoạch. Hãy dùng khi nhà che khuất đường."
+      "displayTray": "Góc dưới bên trái là dãy nút bật tắt hiển thị. Chỉ một nút bấm là tắt mở được tòa nhà, đường, vật trang trí như cây cối, lô đất, đường đồng mức, khu vực, cảnh báo và công trình đang lên kế hoạch. Hãy dùng khi nhà che khuất đường."
     },
     "scenario4": {
       "title": "Xây dựng đường sắt",

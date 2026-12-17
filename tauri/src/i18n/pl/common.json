@@ -24,7 +24,9 @@
     "no": "Nie",
     "delete": "Usuń",
     "colorPresets": "Próbki kolorów",
-    "colorHex": "Kod koloru"
+    "colorHex": "Kod koloru",
+    "selectAll": "Zaznacz wszystko",
+    "deselectAll": "Odznacz wszystko"
   },
   "status": {
     "0": "W planach",

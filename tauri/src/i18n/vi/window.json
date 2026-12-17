@@ -285,7 +285,6 @@
     "subBdOther": "Khác",
     "subBdPublic": "Công trình công cộng",
     "alertAgentConstructionShortage": "Tòa nhà bị đình trệ thi công do thiếu vốn",
-    "alertAgentOnFire": "Tòa nhà đang cháy",
     "alertAgentCrime": "Tòa nhà xảy ra vụ phạm tội",
     "alertAgentInfraDisconnected": "Cơ sở chưa nối với mạng lưới hạ tầng",
     "alertAgentCapacityTight": "Cơ sở đang dùng từ 90% công suất trở lên",

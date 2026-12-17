@@ -59,6 +59,14 @@ function optionalString(args: Args, key: string, command: string): string | null
   return value;
 }
 
+/** 実行中の演出の段階を Unity へ送る。古い実行IDや Unity の不在では送らずに false を返す。 */
+function sendEpochStage(id: string, event: string): boolean {
+  if (state.epochPresentationId !== id) return false;
+  const connected = state.graphicConnected;
+  if (connected) sendUiAction("", null, event, { id });
+  return connected;
+}
+
 const commands: Record<string, Command> = {
   get_window_context: (caller) => state.openWindows.get(caller)?.hidden ? null : toContext(caller),
   popup_rendered: (caller, args) => popupRendered(caller, Number(args.openSeq)),
@@ -75,7 +83,7 @@ const commands: Record<string, Command> = {
     const connected = state.graphicConnected;
     if (connected) {
       try {
-        sendUiAction("", null, "epoch:prepare", { id, count: Number(args.count) });
+        sendUiAction("", null, "epoch:prepare", { id });
       } catch (error) {
         finishEpochPresentation(id);
         throw error;
@@ -89,13 +97,8 @@ const commands: Record<string, Command> = {
     if (state.epochPresentationId !== stringArg(args, "id", "hide_epoch_progress")) return;
     emitEpochProgressVisible(false);
   },
-  begin_epoch_sunset: (_caller, args) => {
-    const id = stringArg(args, "id", "begin_epoch_sunset");
-    if (state.epochPresentationId !== id) return false;
-    const connected = state.graphicConnected;
-    if (connected) sendUiAction("", null, "epoch:sunset", { id });
-    return connected;
-  },
+  notify_epoch_completed: (_caller, args) => sendEpochStage(stringArg(args, "id", "notify_epoch_completed"), "epoch:completed"),
+  begin_epoch_fireworks: (_caller, args) => sendEpochStage(stringArg(args, "id", "begin_epoch_fireworks"), "epoch:fireworks"),
   finish_epoch_presentation: (_caller, args) => finishEpochPresentation(stringArg(args, "id", "finish_epoch_presentation")),
   is_epoch_presentation_current: (_caller, args) => state.epochPresentationId === stringArg(args, "id", "is_epoch_presentation_current"),
   request_thumbnail_capture: (_caller, args) => {

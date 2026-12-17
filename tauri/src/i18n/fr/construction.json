@@ -9,6 +9,7 @@
     "pathLength": "Longueur de la voie",
     "estimatedDuration": "Durée du chantier",
     "estimatedCost": "Coût estimé",
+    "costRatioTooltip": "Le coût de construction est {{ratio}} fois celui d'un terrain plat",
     "estimatedMaintenanceCost": "Entretien estimé",
     "revenueRatio": "({{percent}} % des recettes de ce tour)",
     "durationDays": "{{value}} jours",

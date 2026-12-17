@@ -80,7 +80,8 @@
       "step17": {
         "title": "Ověřte, zda dorazila elektřina",
         "description": "Podívejme se na jednu domácnost a ověřme, zda mají obyvatelé města elektřinu.\nKlikněte na bytový dům s červenou značkou. Na kartě „Budova“ vyberte domácnost v části „Nájemci“.",
-        "visit": "Tlačítkem „Navštívit domov“ v horní části panelu můžete nahlédnout do bytu této domácnosti. Podívejme se dovnitř."
+        "visit": "Tlačítkem „Navštívit domov“ v horní části panelu můžete nahlédnout do bytu této domácnosti. Podívejme se dovnitř.",
+        "night": "V noci je nedostatek elektřiny dobře vidět. V budovách bez obyvatel nebo bez elektřiny se nesvítí."
       },
       "step18": {
         "title": "Postavte solární elektrárnu",
@@ -165,7 +166,7 @@
       "constructionProjects": "„Stavební projekty“ zobrazí všechny plánované a rozestavěné stavby na jednom místě. Podívejte se, kam jdou výdaje, a stavby podle potřeby pozastavte nebo obnovte.",
       "regulation": "Tady nastavíte městské předpisy: rychlostní limity, pracovní dobu, sociální zabezpečení i přijímání přistěhovalců.",
       "stat": "Tady najdete podrobné grafy vývoje obyvatelstva, příjmů, dojíždění, spokojenosti, velikosti ekonomiky i cen.",
-      "displayTray": "Vlevo dole jsou tlačítka přepínání zobrazení. Jedním kliknutím zapnete či vypnete budovy, silnice, dekorativní objekty jako stromy, parcely, vrstevnice, čtvrti a plánované stavby. Hodí se, když budovy zakrývají silnice."
+      "displayTray": "Vlevo dole jsou tlačítka přepínání zobrazení. Jedním kliknutím zapnete či vypnete budovy, silnice, dekorativní objekty jako stromy, parcely, vrstevnice, čtvrti, upozornění a plánované stavby. Hodí se, když budovy zakrývají silnice."
     },
     "scenario4": {
       "title": "Postavte železnici",

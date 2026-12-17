@@ -80,7 +80,8 @@
       "step17": {
         "title": "Tarkista, tuleeko sähköä",
         "description": "Katsotaan yhden kotitalouden tilannetta ja tarkistetaan, saavatko kaupungin asukkaat sähköä.\nNapsauta punaisella merkillä osoitettua kerrostaloa. Valitse kotitalous välilehden ”Rakennustiedot” kohdasta ”Vuokralaiset”.",
-        "visit": "Paneelin yläreunan ”Vieraile kotona” -painikkeella pääset katsomaan kotitalouden asuntoa sisältä. Kurkistetaan sisään."
+        "visit": "Paneelin yläreunan ”Vieraile kotona” -painikkeella pääset katsomaan kotitalouden asuntoa sisältä. Kurkistetaan sisään.",
+        "night": "Yöllä sähköpula näkyy selvästi. Valot eivät syty rakennuksissa, joissa ei ole käyttäjiä tai sähköä."
       },
       "step18": {
         "title": "Rakenna aurinkovoimala",
@@ -165,7 +166,7 @@
       "constructionProjects": "”Rakennushankkeet” näyttää kaikki suunnitellut ja käynnissä olevat työmaat yhdessä paikassa. Näet mihin rahaa kuluu ja voit keskeyttää tai jatkaa töitä.",
       "regulation": "Täältä säädät kaupungin säännöt: nopeusrajoitukset, työajat, sosiaaliturvan ja tulomuuton.",
       "stat": "Täältä näet tarkat kaaviot väestöstä, tuloista, työmatkoista, tyytyväisyydestä, talouden koosta ja hinnoista.",
-      "displayTray": "Vasemmassa alakulmassa ovat näkymän pikapainikkeet. Yhdellä napilla näytät tai piilotat rakennukset, tiet, koriste-esineet kuten puut, tontit, korkeuskäyrät, kaupunginosat ja suunnitellut työt. Käytä niitä, kun rakennukset peittävät teitä."
+      "displayTray": "Vasemmassa alakulmassa ovat näkymän pikapainikkeet. Yhdellä napilla näytät tai piilotat rakennukset, tiet, koriste-esineet kuten puut, tontit, korkeuskäyrät, kaupunginosat, hälytykset ja suunnitellut työt. Käytä niitä, kun rakennukset peittävät teitä."
     },
     "scenario4": {
       "title": "Rakenna rautatie",

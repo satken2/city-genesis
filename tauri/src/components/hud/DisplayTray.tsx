@@ -41,6 +41,7 @@ import propIcon from "../../assets/images/menu/display-prop.svg";
 import parcelIcon from "../../assets/images/menu/display-parcel.svg";
 import terrainIcon from "../../assets/images/menu/display-terrain.svg";
 import districtIcon from "../../assets/images/menu/display-district.svg";
+import alertIcon from "../../assets/images/menu/display-alert.svg";
 import planIcon from "../../assets/images/menu/display-plan.svg";
 import "./hud.css";
 import "./DisplayTray.css";
@@ -113,6 +114,14 @@ const TRAY_ITEMS: DisplayTrayItem[] = [
     icon: districtIcon,
     labelKey: "display.layerDistrict",
     visibleMode: "border_icon",
+    onStateKey: "display.trayStateVisible",
+    offStateKey: "display.trayStateHidden",
+  },
+  {
+    layerId: "alert",
+    icon: alertIcon,
+    labelKey: "display.layerAlert",
+    visibleMode: "default",
     onStateKey: "display.trayStateVisible",
     offStateKey: "display.trayStateHidden",
   },

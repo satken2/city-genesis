@@ -285,7 +285,6 @@
     "subBdOther": "Diğer",
     "subBdPublic": "Kamu tesisi",
     "alertAgentConstructionShortage": "Finansman sıkıntısı nedeniyle durmuş binalar",
-    "alertAgentOnFire": "Yanan binalar",
     "alertAgentCrime": "Suç işlenen binalar",
     "alertAgentInfraDisconnected": "Altyapı ağına bağlı olmayan tesisler",
     "alertAgentCapacityTight": "Kapasitelerinin %90'ı veya daha fazlasını kullanan tesisler",

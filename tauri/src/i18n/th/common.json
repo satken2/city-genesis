@@ -24,7 +24,9 @@
     "processing": "กำลังดำเนินการ...",
     "minutes": "นาที",
     "colorPresets": "ตัวอย่างสี",
-    "colorHex": "รหัสสี"
+    "colorHex": "รหัสสี",
+    "selectAll": "เลือกทั้งหมด",
+    "deselectAll": "ยกเลิกทั้งหมด"
   },
   "status": {
     "0": "กำลังวางแผน",

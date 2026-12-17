@@ -31,6 +31,8 @@ export type WorldGuide = {
   /** Where the given building is placed. Unity places it freely and snaps the center onto point within radius. */
   building?: { point: number[]; radius: number; variant: Value };
   camera?: CameraGuide;
+  /** Show the night view while this stage is active. Unity turns it off when a later stage does not request it. */
+  night?: boolean;
 };
 export type Phase = {
   id: string;

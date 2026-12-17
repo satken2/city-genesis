@@ -24,7 +24,9 @@
     "processing": "Käsitellään…",
     "minutes": "min",
     "colorPresets": "Värimallit",
-    "colorHex": "Värikoodi"
+    "colorHex": "Värikoodi",
+    "selectAll": "Valitse kaikki",
+    "deselectAll": "Poista valinnat"
   },
   "status": {
     "0": "Suunniteltu",

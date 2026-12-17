@@ -25,16 +25,16 @@ async function requestEpochStage(id: string, eventName: string, command: string,
   return { ready: ready.finally(dispose) };
 }
 
-/** count は一度に計算するエポック数。Unity は前回の1エポックあたりの処理時間にこれを掛けた時間で太陽を傾ける。 */
-export async function beginEpochPresentation(count: number) {
+export async function beginEpochPresentation() {
   const id = crypto.randomUUID();
-  const { ready } = await requestEpochStage(id, "epoch:ready", "begin_epoch_presentation", { count });
+  const { ready } = await requestEpochStage(id, "epoch:ready", "begin_epoch_presentation");
   return {
     id,
     isCurrent: () => invoke<boolean>("is_epoch_presentation_current", { id }),
     ready,
-    sunset: async () => {
-      const stage = await requestEpochStage(id, "epoch:darkened", "begin_epoch_sunset");
+    complete: () => invoke<boolean>("notify_epoch_completed", { id }),
+    fireworks: async () => {
+      const stage = await requestEpochStage(id, "epoch:fireworks_done", "begin_epoch_fireworks");
       await stage.ready;
     },
     hideProgress: async () => {

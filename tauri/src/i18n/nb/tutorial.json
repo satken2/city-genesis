@@ -80,7 +80,8 @@
       "step17": {
         "title": "Sjekk om strømmen kommer frem",
         "description": "La oss se på en husstand for å finne ut om innbyggerne i byen har strøm.\nKlikk på boligblokken med den røde markøren. Velg husstanden under «Leietakere» på fanen «Bygning».",
-        "visit": "Med knappen «Besøk hjemmet» øverst i panelet kan du se hvordan det ser ut hjemme hos denne husstanden. La oss ta en titt."
+        "visit": "Med knappen «Besøk hjemmet» øverst i panelet kan du se hvordan det ser ut hjemme hos denne husstanden. La oss ta en titt.",
+        "night": "Om natten er strømmangel lett å se. Lyset tennes ikke i bygninger uten brukere eller uten strøm."
       },
       "step18": {
         "title": "Bygg et solkraftverk",
@@ -165,7 +166,7 @@
       "constructionProjects": "Under «Byggeprosjekter» ser du alle planlagte og pågående arbeider samlet. Se hvor pengene går, og sett prosjekter på pause eller start dem igjen.",
       "regulation": "Her stiller du inn byens regler, som fartsgrenser, arbeidstid, sosiale ordninger og innvandring.",
       "stat": "Her får du detaljerte grafer for befolkning, inntekt, pendling, tilfredshet, økonomi og priser.",
-      "displayTray": "Nederst til venstre ligger visningsknappene. Med én knapp skrur du bygninger, veier, dekorobjekter som trær, parseller, høydekurver, bydeler og planlagte arbeider av eller på. Bruk dem når bygninger skjuler veiene."
+      "displayTray": "Nederst til venstre ligger visningsknappene. Med én knapp skrur du bygninger, veier, dekorobjekter som trær, parseller, høydekurver, bydeler, varsler og planlagte arbeider av eller på. Bruk dem når bygninger skjuler veiene."
     },
     "scenario4": {
       "title": "Bygg en jernbane",
