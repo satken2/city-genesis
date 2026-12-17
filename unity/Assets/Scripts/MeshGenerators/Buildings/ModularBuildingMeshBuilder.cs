@@ -332,15 +332,10 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
         float colliderHeight = isGroundModel ? floorHeight : buildingHeight;
         Mesh colliderMesh = BuildingMeshBuilder.GenerateColliderMesh(colliderFootprint, colliderHeight);
         // The lot is part of the building to click on.
-        if (lot?.ColliderMesh != null && colliderMesh != null)
+        if (colliderMesh == null) colliderMesh = lot?.ColliderMesh;
+        else if (lot?.ColliderMesh != null)
         {
-            var whole = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
-            whole.CombineMeshes(new[]
-            {
-                new CombineInstance { mesh = colliderMesh, transform = Matrix4x4.identity },
-                new CombineInstance { mesh = lot.ColliderMesh, transform = Matrix4x4.identity },
-            }, true, true);
-            whole.RecalculateBounds();
+            var whole = CombineColliders(colliderMesh, lot.ColliderMesh);
             Object.Destroy(colliderMesh);
             Object.Destroy(lot.ColliderMesh);
             colliderMesh = whole;
@@ -348,6 +343,18 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
 
         var result = new BuildingMeshResult(finalMesh, allMaterials.ToArray(), colliderMesh);
         return BuildingMeshBuilder.MergeSubMeshes(result);
+    }
+
+    internal static Mesh CombineColliders(Mesh body, Mesh lot)
+    {
+        var whole = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+        whole.CombineMeshes(new[]
+        {
+            new CombineInstance { mesh = body, transform = Matrix4x4.identity },
+            new CombineInstance { mesh = lot, transform = Matrix4x4.identity },
+        }, true, true);
+        whole.RecalculateBounds();
+        return whole;
     }
 
     private static int GetModelType(BuildingSummary buildingData)

@@ -36,12 +36,12 @@ Objects compare the terrain signature of the area whose heights they read (`Terr
 
 1. Obtain terrain versions, citywide current elevation, and background, then establish resident cells. Tile retrieval and publication proceed concurrently from here.
 2. Once the camera stops, fetch roads, districts, resources, and props. Fetch and apply parcels before buildings, because water-parcel buildings use parcel reference elevation. While moving, defer object retrieval and use the citywide overview. During the initial load only, object retrieval waits until the initial resident terrain tiles are published, avoiding immediate rebuilds of objects placed on provisional heights.
-3. Start buildings and roads at Far on citywide elevation; create detail only after their grounding or traversed resident tiles are published.
+3. Start buildings and roads at Far on citywide elevation. Create detail only after their grounding or traversed resident tiles are published. Group building requests into rectangles and process cells in priority order based on the camera and its focus point. Start detail generation as each cell is processed and reserve time for it while the remaining cells arrive. Remove buildings absent from the results and switch the resident set only after all requested cells have been fetched successfully.
 4. On each tile publication, managers adjust objects in and around that cell to the new terrain.
 
 ## Rendering lifetime and time budget
 
-Generation and retirement progress within the shared [frame budget](E_lod.md). Departing roads and similar objects are hidden and retained, restoring when their rendering key matches. Buildings retain outlines nearby even after detail is retired. When a shown road or building is regenerated, keep the old one visible until all of the new one is ready, then replace it at once.
+Generation and retirement progress within the shared [frame budget](E_lod.md). Departing roads and similar objects are hidden and retained, restoring when their rendering key matches. Buildings retain outlines nearby even after detail is retired. When regenerating a visible road or building, keep the old one visible until the new road or building body is ready. Ground panels and site decorations appear progressively after the building body is replaced.
 
 ## Session switching
 

@@ -10,6 +10,13 @@ using System.Threading.Tasks;
 /// </summary>
 public static class BackgroundWork
 {
+    /// <summary>同期実行の環境では、先行計算もその処理の描画予算まで待つ。</summary>
+#if UNITY_WEBGL && !UNITY_EDITOR
+    public static bool SupportsThreads => false;
+#else
+    public static bool SupportsThreads => true;
+#endif
+
     public static Task Run(Action work, CancellationToken token = default)
     {
 #if UNITY_WEBGL && !UNITY_EDITOR

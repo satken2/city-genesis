@@ -91,6 +91,8 @@ public static class LodQA
     {
         StableSelection();
         BuildingFetchRects();
+        BuildingCellIntake();
+        yield return BuildingLotCache();
         ProjectionAndResidency();
         LargeMapCameraRange();
         yield return OverviewSessionSwitch();
@@ -753,6 +755,95 @@ public static class LodQA
             Object.Destroy(tileObject); Object.Destroy(terrainData); Object.Destroy(go); Object.Destroy(camera.gameObject); Object.Destroy(material);
         }
         yield return null;
+    }
+
+    static void BuildingCellIntake()
+    {
+        var go = new GameObject("CellIntakeQA");
+        go.SetActive(false);
+        var manager = go.AddComponent(Type("BuildingManager"));
+        var cache = (Component)Static("CityDataCache", "Ensure");
+        var first = Vector2Int.right;
+        var cells = new List<Vector2Int> { first, Vector2Int.zero };
+        var tiers = Activator.CreateInstance(typeof(Dictionary<,>).MakeGenericType(typeof(Vector2Int), Type("LodTier")));
+        var batch = (IEnumerator)Call(manager, "LoadMergedBuildingsAndApplyCells", cells, new HashSet<Vector2Int>(cells),
+            new HashSet<Vector2Int> { first }, new List<Vector2Int>(), tiers, new HashSet<Vector2Int>(), 0);
+        object Add(int id, float x)
+        {
+            var data = Activator.CreateInstance(Type("GeneratedModels.BuildingSummary"));
+            Set(data, "agent_id", id); Set(data, "center_point", new List<object> { x, 100f });
+            Call(Field(cache, "buildings"), "Put", data);
+            ((IDictionary)Field(manager, "buildingVersionCache"))[id] = Field(data, "version");
+            return data;
+        }
+        try
+        {
+            cache.GetType().GetProperty("IsComplete").SetValue(cache, true);
+            var near = Add(79001, 500f);
+            var later = Add(79002, 100f);
+            Add(79003, 1000f);
+            var active = (IDictionary)Field(manager, "buildingObjectsCache");
+            foreach (int id in new[] { 79001, 79003 })
+            {
+                var marker = new GameObject("Boundary");
+                marker.transform.SetParent(go.transform);
+                marker.SetActive(false);
+                active[id] = marker;
+            }
+            Check(batch.MoveNext(), "Missing merged building load");
+            var intake = (IEnumerator)batch.Current;
+            Check(intake.MoveNext(), "Missing first cell");
+            var page = (IEnumerator)intake.Current;
+            while (page.MoveNext()) { }
+            Check(((GameObject)active[79001]).activeSelf && !((GameObject)active[79003]).activeSelf,
+                "Cell must accept only its own side of the shared boundary");
+            Check(intake.MoveNext() && (bool)Call(manager, "IsDeferredCellReady", near)
+                && (bool)Call(manager, "IsBuildingInDynamicCell", near) && !(bool)Call(manager, "IsDeferredCellReady", later),
+                "Detailed generation waited for the entire load or ignored cell priority");
+            ((IDisposable)batch).Dispose();
+            Check(!(bool)Call(manager, "IsDeferredCellReady", near)
+                && ((HashSet<Vector2Int>)Field(manager, "loadedCells")).Count == 0, "Canceled batch left a cell ready");
+            results.Add("Building intake: priority, early detail and cancellation passed");
+        }
+        finally
+        {
+            ((IDisposable)batch).Dispose();
+            Object.DestroyImmediate(cache.gameObject);
+            Object.DestroyImmediate(go);
+        }
+    }
+
+    static IEnumerator BuildingLotCache()
+    {
+        const string builder = "OpenSpaceBuildingMeshBuilder";
+        var data = Activator.CreateInstance(Type("GeneratedModels.BuildingSummary"));
+        Set(data, "polygon", new List<object> { new List<object>{0f,0f}, new List<object>{10f,0f},
+            new List<object>{10f,10f}, new List<object>{0f,10f} });
+        var paths = new Dictionary<string, string>();
+        object Entry(int id)
+        {
+            Set(data, "agent_id", id);
+            return Static(builder, "PreparePlan", data, 1, paths, true);
+        }
+        Static(builder, "ClearPlans");
+        var first = Entry(1);
+        var second = Entry(2);
+        int capacity = (int)Type(builder).GetField("SizedPlanCacheSize", BindingFlags.Static | BindingFlags.NonPublic).GetRawConstantValue();
+        for (int i = 3; i <= capacity; i++) Entry(i);
+        Check(ReferenceEquals(first, Entry(1)), "Plan cache missed at capacity");
+        Entry(capacity + 1);
+        Check(ReferenceEquals(first, Entry(1)) && !ReferenceEquals(second, Entry(2)), "Plan cache did not evict only the least recently used entry");
+        Call(first, "TryStart");
+        Set(data, "visual_variant2", .5f);
+        var changed = Entry(1);
+        Check(!ReferenceEquals(first, changed), "Changed lot reused a plan with different inputs");
+        int frames = 0;
+        while (!(bool)first.GetType().GetProperty("Ready", Instance).GetValue(first) && frames++ < 180) yield return null;
+        Check(frames < 180 && Call(first, "Resolve") != null && ReferenceEquals(changed, Entry(1)), "Late placement replaced a newer plan");
+        Static(builder, "ClearPlans");
+        Check(!ReferenceEquals(changed, Entry(1)), "Plan survived a city change");
+        Static(builder, "ClearPlans");
+        results.Add("Building lot: bounded LRU, worker completion, input change and reset passed");
     }
 
     static IEnumerator PendingRenderWork()

@@ -188,6 +188,9 @@ public class BuildingManager : BaseApiDataManager
     /// </summary>
     private readonly HashSet<Vector2Int> staleBuildingCells = new HashSet<Vector2Int>();
 
+    // 受信を終えたセルは全域の確定前にも詳細化できる。中断時に既存の常駐範囲を残せるよう別に管理する。
+    private readonly Dictionary<Vector2Int, bool> preparedDynamicCells = new();
+
     /// <summary>Revision advanced on every MarkLoadedCellsStale call, identifying stale results from batches that span a refetch request.</summary>
     private int staleMarkRevision;
 
@@ -227,7 +230,7 @@ public class BuildingManager : BaseApiDataManager
         // Prepare the site light overlays (persistent rendering that references building data).
         PublicFacilityGlowOverlay.Ensure();
         VariantSiteGlowOverlay.Ensure();
-        // 詳細生成は、常駐セルの確定と地形の到着を待ってから進める。
+        // 詳細生成は、セル単位で建物の取り込みと地形の到着を待ってから進める。
         RenderWorkScheduler.Start(this, DetailGenerationWorker(), "BuildingManager", () => HasPendingInitialDetails);
         // Persistent worker reevaluating per-building render LOD as the camera moves.
         RenderWorkScheduler.Start(this, DrawLodReevaluationWorker(), "BuildingManager", () => false);
@@ -403,6 +406,7 @@ public class BuildingManager : BaseApiDataManager
         lodCache.Clear();
         buildingObjectsCache.Clear();
         buildingDataCache.Clear();
+        OpenSpaceBuildingMeshBuilder.ClearPlans();
         BuildingRoadAccessIndex.Clear();
         ConstructionAmbience.Clear(ConstructionAmbience.Kind.Building);
         buildingIdByInfraNodeId.Clear();
@@ -556,11 +560,12 @@ public class BuildingManager : BaseApiDataManager
         // Yield return the IEnumerator directly instead of using StartCoroutine.
         // Children launched with StartCoroutine survive StopCoroutine on their parent during camera movement,
         // allowing old-batch building generation to run alongside the new batch.
-        yield return LoadMergedBuildings(cellsToLoad, nearSet, dynamicSet, tierChangedBuildingCells, success => succeeded = success);
-
-        if (!succeeded) yield break;
-
-        ApplyLodCellChanges(cellsToLoad, cellsToUnload, lodUpdates, requestedStaleRevision);
+        try
+        {
+            yield return LoadMergedBuildings(cellsToLoad, nearSet, dynamicSet, tierChangedBuildingCells, success => succeeded = success);
+            if (succeeded) ApplyLodCellChanges(cellsToLoad, cellsToUnload, lodUpdates, requestedStaleRevision);
+        }
+        finally { preparedDynamicCells.Clear(); }
     }
 
     /// <summary>
@@ -591,8 +596,6 @@ public class BuildingManager : BaseApiDataManager
 
         loadedCellsRevision++;
 
-        // The merged BBOX bounds the resident cell set, so bulk fetching also queues buildings from nonresident cells.
-        // Those cells are never registered and the worker can never select them; remove them now that registration is finalized.
         RemoveDeferredRequestsOutside(loadedCells);
 
         // Alert icon heights depend on building GameObject mesh heights, so request reapplication here after generation finishes.
@@ -613,37 +616,44 @@ public class BuildingManager : BaseApiDataManager
     }
 
     /// <summary>
-    /// Read the cells' buildings from the city cache, a few rectangles (SplitFetchRects) at a time, in pages.
-    /// Restore buildings and display outlines page by page. If the cache cannot provide a rectangle (before the first
-    /// synchronization, when its range fetch fails), do not apply cells or delete buildings absent from the result
-    /// (cellsWithShownObjects retains shown buildings for reconciliation in the next batch).
+    /// 通信は矩形ごとにまとめ、表示は視点と注視点に近いセルから進める。
+    /// 一部でも取得に失敗した場合は削除と常駐範囲の確定を見送り、表示済みの建物を次の読み込みで照合する。
     /// </summary>
     private IEnumerator LoadMergedBuildings(List<Vector2Int> cells, HashSet<Vector2Int> nearSet, HashSet<Vector2Int> dynamicSet, HashSet<Vector2Int> tierChangedBuildingCells, Action<bool> onComplete = null)
     {
-        // Buildings on rectangle boundaries also appear in adjacent rectangles, so deduplicate by ID.
         var receivedIds = new HashSet<int>();
-        // Rectangles cover cells outside the fetch set (nonresident or loaded cells not being refetched).
-        // Do not generate their buildings (nonresident objects would remain outside every cell set; loaded cells can retain their existing objects).
-        var fetchSet = new HashSet<Vector2Int>(cells);
         float cellSize = TerrainManager.CellSize;
         CityDataCache cache = CityDataCache.Ensure();
-        foreach (var rect in SplitFetchRects(cells))
+        var unfetched = cache.IsComplete ? null : SplitFetchRects(cells);
+        foreach (var cell in cells)
         {
-            var area = Rect.MinMaxRect(rect.min.x * cellSize, rect.min.y * cellSize, (rect.max.x + 1) * cellSize, (rect.max.y + 1) * cellSize);
-            bool available = false;
-            yield return cache.EnsureRect(CityDataCache.Kind.Buildings, area, null, ok => available = ok);
-            if (!available)
+            if (unfetched != null && !cache.IsComplete)
             {
-                onComplete?.Invoke(false);
-                yield break;
+                for (int i = 0; i < unfetched.Count; i++)
+                {
+                    var (min, max) = unfetched[i];
+                    if (cell.x < min.x || cell.x > max.x || cell.y < min.y || cell.y > max.y) continue;
+                    var area = Rect.MinMaxRect(min.x * cellSize, min.y * cellSize, (max.x + 1) * cellSize, (max.y + 1) * cellSize);
+                    bool available = false;
+                    yield return cache.EnsureRect(CityDataCache.Kind.Buildings, area, null, ok => available = ok);
+                    if (!available)
+                    {
+                        onComplete?.Invoke(false);
+                        yield break;
+                    }
+                    unfetched.RemoveAt(i);
+                    break;
+                }
             }
-            List<BuildingSummary> buildings = cache.BuildingsIn(area);
+            var buildings = cache.BuildingsIn(new Rect(cell.x * cellSize, cell.y * cellSize, cellSize, cellSize));
             RenderWorkScheduler.CountEvent("building.received", buildings.Count);
-            for (int i = 0; i < buildings.Count; i += 500)
+            if (buildings.Count > 0)
             {
-                yield return PrepareReceivedBuildings(buildings.GetRange(i, Mathf.Min(500, buildings.Count - i)), receivedIds, fetchSet, nearSet, dynamicSet, tierChangedBuildingCells);
-                yield return null;
+                yield return PrepareReceivedBuildings(buildings, receivedIds, cell, nearSet, dynamicSet, tierChangedBuildingCells);
+                preparedDynamicCells[cell] = dynamicSet.Contains(cell);
+                deferredRevision++;
             }
+            yield return IntakeYield();
         }
 
         // Remove buildings absent from the result
@@ -652,8 +662,11 @@ public class BuildingManager : BaseApiDataManager
         onComplete?.Invoke(true);
     }
 
-    /// <summary>Classify one received page into unchanged buildings, cache restoration, and outline display with deferred detail requests.</summary>
-    private IEnumerator PrepareReceivedBuildings(List<BuildingSummary> buildings, HashSet<int> receivedIds, HashSet<Vector2Int> fetchSet,
+    // 高優先度の受信だけでフレームを使い切らず、先に届いたセルの詳細生成にも時間を残す。
+    private object IntakeYield() => preparedDynamicCells.Count > 0 && deferredDetailBuildings.Count > 0
+        && RenderWorkScheduler.UsedMs >= PerformanceConfig.FrameBudgetMs * .5f ? null : RenderWorkScheduler.Continue;
+
+    private IEnumerator PrepareReceivedBuildings(List<BuildingSummary> buildings, HashSet<int> receivedIds, Vector2Int cell,
         HashSet<Vector2Int> nearSet, HashSet<Vector2Int> dynamicSet, HashSet<Vector2Int> tierChangedBuildingCells)
     {
         var stopwatch = System.Diagnostics.Stopwatch.StartNew();
@@ -670,7 +683,7 @@ public class BuildingManager : BaseApiDataManager
         {
             foreach (var b in buildings)
             {
-                if (b == null || !receivedIds.Add(b.agent_id)) continue;
+                if (b == null) continue;
 
                 // Determine the LOD tier from the building center_point
                 float[] cp = b.centerPointArray;
@@ -679,12 +692,10 @@ public class BuildingManager : BaseApiDataManager
                     : Vector3.zero;
 
                 Vector2Int buildingCell = TerrainManager.WorldToCell(buildingPos);
-                if (!fetchSet.Contains(buildingCell))
-                {
-                    RenderWorkScheduler.CountEvent("building.outsideFetchSkipped");
-                }
+                // 矩形検索は両端を含む。隣接セルとの境界上では中心点を所有するセルだけで受理する。
+                if (buildingCell != cell || !receivedIds.Add(b.agent_id)) continue;
                 // Do not restore rubble to its original building when a bulk fetch started before the explosion arrives late.
-                else if (!explodedVersions.TryGetValue(b.agent_id, out int explodedVersion) || b.version >= explodedVersion)
+                if (!explodedVersions.TryGetValue(b.agent_id, out int explodedVersion) || b.version >= explodedVersion)
                 {
                     LodTier desiredTier = dynamicSet.Contains(buildingCell) ? LodTier.Dynamic : (nearSet.Contains(buildingCell) ? LodTier.Near : LodTier.Far);
 
@@ -752,7 +763,7 @@ public class BuildingManager : BaseApiDataManager
                     // Enforce the detail mesh count limit at budget slice boundaries
                     // (scanning all buildings after each one would make scanning the dominant cost).
                     EvictDetailedBuildingsOverCap(justCreatedId: b.agent_id);
-                    yield return RenderWorkScheduler.Continue;
+                    yield return IntakeYield();
                     stopwatch.Restart();
                     // Refresh camera state because the pause may span frames.
                     viewCam = Camera.main;
@@ -942,11 +953,13 @@ public class BuildingManager : BaseApiDataManager
     // Deferred generation worker and LRU eviction
     // ================================================================
 
-    /// <summary>Whether the requested building's cell belongs to the completed load set. Neither select nor delete requests for unregistered cells.</summary>
+    /// <summary>常駐中または今回の受信が済んだセルだけを詳細生成の対象にする。</summary>
     private bool IsDeferredCellReady(BuildingSummary data)
     {
         float[] point = data.centerPointArray;
-        return point == null || point.Length < 2 || loadedCells.Contains(TerrainManager.WorldToCell(new Vector3(point[0], 0f, point[1])));
+        if (point == null || point.Length < 2) return true;
+        var cell = TerrainManager.WorldToCell(point[0], point[1]);
+        return loadedCells.Contains(cell) || preparedDynamicCells.ContainsKey(cell);
     }
 
     private bool HasPendingInitialDetails
@@ -1082,16 +1095,11 @@ public class BuildingManager : BaseApiDataManager
                 // between enqueueing and processing here, generation would revive a building that should be hidden
                 // as an active GameObject. When the cell loads again, merged loading
                 // requeues it for deferred generation.
-                float[] reqCp = latest.centerPointArray;
-                if (reqCp != null && reqCp.Length >= 2)
+                if (!IsDeferredCellReady(latest))
                 {
-                    Vector2Int cell = TerrainManager.WorldToCell(new Vector3(reqCp[0], 0f, reqCp[1]));
-                    if (!loadedCells.Contains(cell))
-                    {
-                        FinishDeferredDetail(id);
-                        topUseful = true;
-                        continue;
-                    }
+                    FinishDeferredDetail(id);
+                    topUseful = true;
+                    continue;
                 }
 
                 // Data may change while waiting, so reevaluate using the latest data and current camera.
@@ -2474,7 +2482,7 @@ public class BuildingManager : BaseApiDataManager
     /// Use shared replacements of MeshRenderer materials with Custom/DepthOffsetLit to prevent Z-fighting.
     /// These are shared, so RenderCacheIdentity must not own them.
     /// </summary>
-    private static void ApplyDepthOffsetShader(MeshRenderer renderer, DrawLod drawLod)
+    internal static void ApplyDepthOffsetShader(MeshRenderer renderer, DrawLod drawLod)
     {
         if (renderer == null) return;
         Material[] source = renderer.sharedMaterials;
@@ -2804,7 +2812,7 @@ public class BuildingManager : BaseApiDataManager
             buildingGO.AddComponent<VisualBuildingObject>();
         }
 
-        if (meshResult?.ExteriorJobs != null && meshResult.ExteriorJobs.Count > 0)
+        if (BuildingExteriorRenderer.HasWork(meshResult?.ExteriorJobs))
             buildingGO.AddComponent<BuildingExteriorRenderer>().Configure(meshResult.ExteriorJobs);
 
         var stats = buildingGO.AddComponent<VisualBuildingStats>();
@@ -2957,15 +2965,14 @@ public class BuildingManager : BaseApiDataManager
 
     /// <summary>
     /// Whether the cell containing the building center_point is currently Dynamic.
-    /// Accurate only when cellBuildingLod has been updated (such as individual fetches).
-    /// During LoadMergedBuildings the tier table is stale; pass desiredTier directly.
+    /// 一括読込中は受信済みのセルについて新しい区分を優先する。
     /// </summary>
     private bool IsBuildingInDynamicCell(BuildingSummary buildingData)
     {
         float[] cp = buildingData.centerPointArray;
         if (cp == null || cp.Length < 2) return false;
         Vector2Int cell = TerrainManager.WorldToCell(new Vector3(cp[0], 0f, cp[1]));
-        return GetCellLodTier(cell) == LodTier.Dynamic;
+        return preparedDynamicCells.TryGetValue(cell, out bool isDynamic) ? isDynamic : GetCellLodTier(cell) == LodTier.Dynamic;
     }
 
     /// <summary>
@@ -2979,7 +2986,8 @@ public class BuildingManager : BaseApiDataManager
         Task bakeTask = MeshBakeService.Bake(mesh);
         yield return Utils.WaitTask(bakeTask);
 
-        if (targetGO != null && targetGO.TryGetComponent(out MeshCollider collider))
+        if (targetGO != null && targetGO.TryGetComponent(out RenderCacheIdentity owner)
+            && owner.colliderMesh == mesh && targetGO.TryGetComponent(out MeshCollider collider))
         {
             using (colliderAssignMarker.Auto())
                 collider.sharedMesh = mesh;

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 using GeneratedModels;
 using NetTopologySuite.Geometries;
@@ -17,10 +18,61 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     // 玄関から通路を引く建物は、通路・駐車場・庭に使う部品だけを解決する。
     static readonly string[] EntranceLotParts={"site_asphalt","site_paving","site_grass","site_curb","site_marking","site_stop"};
     static readonly string[] EntranceLotSeries={"site_car","site_shrub","site_tree"};
-    // Plans placed from part sizes (parks, plants) are costly to rebuild on every render-LOD change, so reuse them per building while the inputs match.
-    static readonly Dictionary<int,(string signature,OpenSpaceLayout.Plan plan)> sizedPlans=new Dictionary<int,(string,OpenSpaceLayout.Plan)>();
-    const int SizedPlanCacheSize=256;
-    static OpenSpaceBuildingMeshBuilder()=>AssetPackStore.CityChanging+=sizedPlans.Clear;
+    // 同じ建物の通常表示と近景は、計算中の配置も共有する。参照順の更新はメインスレッドに限る。
+    const int SizedPlanCacheSize = 1024;
+    static readonly Dictionary<int, LinkedListNode<PlanEntry>> sizedPlans = new();
+    static readonly LinkedList<PlanEntry> recentPlans = new();
+    static OpenSpaceBuildingMeshBuilder() => AssetPackStore.CityChanging += ClearPlans;
+
+    internal static void ClearPlans()
+    {
+        sizedPlans.Clear();
+        recentPlans.Clear();
+    }
+
+    internal sealed class PlanEntry
+    {
+        internal int Id;
+        internal string Signature;
+        internal Vector2[] Site;
+        internal OpenSpaceLayout.Plan Plan;
+        internal System.Func<OpenSpaceLayout.Plan> Calculate;
+        Task<OpenSpaceLayout.Plan> task;
+
+        // カメラが移動しても古い視野の計算を大量に積み残さない。未着手の敷地は表示中のものから選び直す。
+        const int MaxWorkers = 4;
+        static readonly List<Task> running = new();
+        internal bool Ready => Plan != null || task is { IsCompleted: true };
+        internal bool Waiting => task != null && !task.IsCompleted;
+        internal void TryStart()
+        {
+            if (Plan != null || task != null) return;
+            running.RemoveAll(t => t.IsCompleted);
+            if (running.Count >= MaxWorkers) return;
+            task = BackgroundWork.Run(Calculate);
+            running.Add(task);
+        }
+
+        internal OpenSpaceLayout.Plan Resolve()
+        {
+            if (Plan != null) return Plan;
+            // 同期プレビューは描画キューや別スレッドの完了を待たずに生成できる。
+            try
+            {
+                Plan = task is { IsCompleted: true } ? task.GetAwaiter().GetResult() : Calculate();
+                Calculate = null;
+                return Plan;
+            }
+            finally { task = null; }
+        }
+    }
+
+    internal sealed class DeferredLot
+    {
+        internal PlanEntry Entry;
+        internal DrawLod Lod;
+        internal System.Func<OpenSpaceLayout.Plan, BuildingMeshResult> Render;
+    }
     const float SideStep=1.25f; // Maximum subdivision length for terrain-following curb sides (m).
     const float ClickTolerance=.25f; // Gap (m) allowed between the terrain and the surface to click on, made in place of the deferred ground panel.
     const float SideFooting=.05f; // Lower side bottoms below ground by this amount to hide slope gaps (m).
@@ -51,9 +103,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         return Build(plan, parts, center, true, paths: paths);
     }
     /// <summary>
-    /// The parking lot around a modular building whose model folder has the stall lines' material part (site_marking): the ground,
-    /// the lines and planted strip, the things standing on the lot, and the fence of a lot with a gate, for combining with the
-    /// building's body. Parked cars follow the building's operation rate. Null for buildings without the part or without a parcel.
+    /// site_marking を持つモジュラー建物の外構。街の表示では敷地の当たり判定を返して配置を後回しにし、
+    /// プレビューでは地面・区画線・植栽・車両や柵を本体と一緒に組み立てる。
     /// </summary>
     public static BuildingMeshResult BuildLot(BuildingSummary data,string prefix,Vector3 center,Material floorMaterial,ExteriorStairBuilder.Layout layout)
     {
@@ -65,10 +116,29 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         bool entranceLot=kind!=OpenSpaceLayout.EntranceSite.None;
         var paths=entranceLot?CollectFrom(prefix,data.visual_variant,parts,false,EntranceLotParts,EntranceLotSeries)
             :CollectParts(prefix,data.visual_variant,true,parts);
-        var plan=SizedPlan(data,Constants.MODEL_MODULAR_FLAT,paths,true,layout,kind);
+        var entry=PreparePlan(data,Constants.MODEL_MODULAR_FLAT,paths,true,layout,kind);
         if(entranceLot && parts.TryGetValue("site_grass",out var grass) && BuildingMeshUtils.GetModuleMaterials(grass) is {Length:>0} mats)
             floorMaterial=mats[0]??floorMaterial;
-        return Build(plan,parts,center,true,floorMaterial,paths,prefix);
+        if (BuildingExteriorRenderer.Capture is BuildingExteriorRenderer.Jobs jobs && BuildingExteriorRenderer.DeferSiteDecorations)
+        {
+            jobs.Lot = new DeferredLot
+            {
+                Entry = entry,
+                Lod = BuildingMeshUtils.CurrentDrawLod,
+                Render = plan => BuildingColorSlots.Paint(BuildGeometry(plan, parts, center, true, floorMaterial, paths, prefix,
+                    null, null, groundColliderReady: true), data)
+            };
+            // 地面は配置に依存しない。外構が見える前から敷地を選択できるよう、本体の当たり判定に含める。
+            var click = ModularBodyBuilder.GenerateTerrainConformingFloorMesh(entry.Site, center, ClickTolerance);
+            if (click != null)
+            {
+                var vertices = click.vertices;
+                for (int i = 0; i < vertices.Length; i++) vertices[i].y += 2f * ClickTolerance;
+                click.vertices = vertices;
+            }
+            return new BuildingMeshResult(null, null, click);
+        }
+        return Build(entry.Resolve(),parts,center,true,floorMaterial,paths,prefix);
     }
     /// <summary>
     /// Resolve the parts a plan uses from the selected model folder: those of plants and parking lots (facility), or of open spaces.
@@ -147,7 +217,10 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     /// <summary>
     /// Plan placed from the actual sizes of the parts in the selected model folder, so those sizes are inputs too. Its site is <see cref="Site"/>.
     /// </summary>
-    static OpenSpaceLayout.Plan SizedPlan(BuildingSummary data,int modelType,Dictionary<string,string> paths,bool lot=false,ExteriorStairBuilder.Layout layout=null,OpenSpaceLayout.EntranceSite kind=OpenSpaceLayout.EntranceSite.None)
+    static OpenSpaceLayout.Plan SizedPlan(BuildingSummary data,int modelType,Dictionary<string,string> paths)
+        => PreparePlan(data, modelType, paths).Resolve();
+
+    static PlanEntry PreparePlan(BuildingSummary data,int modelType,Dictionary<string,string> paths,bool lot=false,ExteriorStairBuilder.Layout layout=null,OpenSpaceLayout.EntranceSite kind=OpenSpaceLayout.EntranceSite.None)
     {
         var key=new System.Text.StringBuilder();
         void Add(float value)=>key.Append(value.ToString("R",System.Globalization.CultureInfo.InvariantCulture)).Append(':');
@@ -181,7 +254,12 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         if(waterside)Add(CoastlineStore.Version);
         foreach(var pair in paths)key.Append(pair.Value).Append(':');
         string signature=key.ToString();
-        if(sizedPlans.TryGetValue(data.agent_id,out var cached) && cached.signature==signature)return cached.plan;
+        if (sizedPlans.TryGetValue(data.agent_id, out var cached) && cached.Value.Signature == signature)
+        {
+            recentPlans.Remove(cached);
+            recentPlans.AddFirst(cached);
+            return cached.Value;
+        }
         var sizes=new Dictionary<string,Vector2>();
         var heights=new Dictionary<string,float>();
         foreach(var pair in paths)
@@ -193,15 +271,28 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             sizes[pair.Key]=new Vector2(2*Mathf.Max(-b.min.x,b.max.x),2*Mathf.Max(-b.min.z,b.max.z));
             heights[pair.Key]=b.max.y;
         }
-        var plan=emergency?OpenSpaceLayout.EmergencyServices(site,data.visual_variant2,sizes,data.variant,appearance!=0,data.floors??1,storey)
+        var entry = new PlanEntry { Id = data.agent_id, Signature = signature, Site = site };
+        if (lot)
+            entry.Calculate = LotCalculation(site, footprint, layout?.Body, layout?.Entrance?.size.x ?? 0, data.visual_variant2, sizes, kind);
+        else entry.Plan=emergency?OpenSpaceLayout.EmergencyServices(site,data.visual_variant2,sizes,data.variant,appearance!=0,data.floors??1,storey)
             :campus?OpenSpaceLayout.CreateCampus(site,wings,data.variant==Constants.VARIANT_ELEMENRATY_SCHOOL,data.visual_variant2,data.visual_variant3,sizes)
-            :entranceLot?OpenSpaceLayout.CreateEntranceLot(site,footprint,layout?.Body,layout?.Entrance?.size.x??0,data.visual_variant2,sizes,kind)
-            :lot?OpenSpaceLayout.CreateLot(site,footprint,data.visual_variant2,sizes)
             :OpenSpaceLayout.Create(site,modelType,data.visual_variant2,data.visual_variant3,sizes,heights,waterside?ResolveShore(site,data):null);
-        if(sizedPlans.Count>=SizedPlanCacheSize)sizedPlans.Clear();
-        sizedPlans[data.agent_id]=(signature,plan);
-        return plan;
+        if (cached != null) recentPlans.Remove(cached);
+        sizedPlans[entry.Id] = recentPlans.AddFirst(entry);
+        if (recentPlans.Count > SizedPlanCacheSize)
+        {
+            sizedPlans.Remove(recentPlans.Last.Value.Id);
+            recentPlans.RemoveLast();
+        }
+        return entry;
     }
+
+    // ワーカーには座標と寸法だけを渡す。プレハブ・地形・都市キャッシュの参照はメインスレッドに閉じる。
+    static System.Func<OpenSpaceLayout.Plan> LotCalculation(Vector2[] site, Vector2[] footprint, Vector2[] facade,
+        float width, float seed, Dictionary<string, Vector2> sizes, OpenSpaceLayout.EntranceSite kind)
+        => () => kind == OpenSpaceLayout.EntranceSite.None
+            ? OpenSpaceLayout.CreateLot(site, footprint, seed, sizes)
+            : OpenSpaceLayout.CreateEntranceLot(site, footprint, facade, width, seed, sizes, kind);
     const float ShoreReach=1f; // A coast within this of the site counts as its shore (m), so a coast that only touches the site's edge does too.
     /// <summary>
     /// The shore a waterside site lies on, from the coastline: the water's edge is the chord between the two farthest points of the
@@ -261,6 +352,10 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     /// </summary>
     public static BuildingMeshResult Build(OpenSpaceLayout.Plan plan,Dictionary<string,GameObject> parts,Vector3 center,bool terrain,Material floorOverride=null,
         Dictionary<string,string> paths=null,string fencePrefix=null,List<Vector2[]> unitRects=null,BuildingSummary owner=null)
+        => BuildGeometry(plan,parts,center,terrain,floorOverride,paths,fencePrefix,unitRects,owner,false);
+
+    static BuildingMeshResult BuildGeometry(OpenSpaceLayout.Plan plan, Dictionary<string,GameObject> parts, Vector3 center, bool terrain,
+        Material floorOverride, Dictionary<string,string> paths, string fencePrefix, List<Vector2[]> unitRects, BuildingSummary owner, bool groundColliderReady)
     {
         var instances=new List<CombineInstance>();var materials=new List<Material>();var owned=new List<Mesh>();
         var colliders=new List<CombineInstance>();
@@ -327,7 +422,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             if(terrain && (plan.Bare || BuildingExteriorRenderer.Capture!=null))
             {
                 if(!plan.Bare)BuildingExteriorRenderer.Capture.Add((meshes,mats,temporary)=>Ground(meshes,mats,temporary,true));
-                click=ModularBodyBuilder.GenerateTerrainConformingFloorMesh(plan.Polygon,center,ClickTolerance);
+                click=groundColliderReady?null:ModularBodyBuilder.GenerateTerrainConformingFloorMesh(plan.Polygon,center,ClickTolerance);
                 if(click!=null)owned.Add(click);
                 // Raised by the most the coarse surface can dip (twice the tolerance, at its fans), so no part of it lies under the terrain.
                 clickLift=2f*ClickTolerance;
@@ -521,8 +616,12 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             // Nothing is left to draw now when the ground is deferred and the plan places no props.
             if(instances.Count>0)result.CombineMeshes(instances.ToArray(),false,true);
             result.RecalculateBounds();
-            var collision=new Mesh {name="OpenSpaceCollider",indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
-            collision.CombineMeshes(colliders.ToArray(),true,true);collision.RecalculateBounds();
+            Mesh collision=null;
+            if(colliders.Count>0)
+            {
+                collision=new Mesh {name="OpenSpaceCollider",indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
+                collision.CombineMeshes(colliders.ToArray(),true,true);collision.RecalculateBounds();
+            }
             return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(result,materials.ToArray(),collision));
         }
         finally {foreach(var mesh in owned)Object.Destroy(mesh);}

@@ -4,27 +4,30 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Generate ground panels and site decorations as work separate from the structure and collider. Scatter parts go to <see cref="InstancedPartRenderer"/>.
-/// One shared worker serves every building. It runs at low priority (only with budget left after normal render work, so it never delays
-/// building or road generation) and each step picks the pending building nearest to the camera.
-/// Building GameObjects have no scheduler lifetime component (RenderWorkLifetime), so the worker runs on a shared host;
-/// a hidden (parked) building leaves the queue in OnDisable and rejoins with its unfinished jobs when shown again.
+/// 本体の後に、配置の計算が済んだ外構や地面パネルをカメラに近い順に作る。
+/// 通常の生成後に残った時間を全棟で共有し、退避中の建物は再表示時に未完了の仕事から再開する。
 /// </summary>
 public sealed class BuildingExteriorRenderer : MonoBehaviour
 {
     public delegate void Build(List<CombineInstance> meshes, List<Material> materials, List<Mesh> temporary);
+    internal sealed class Jobs : List<Build>
+    {
+        internal OpenSpaceBuildingMeshBuilder.DeferredLot Lot;
+    }
     /// <summary>Destination for deferred jobs while a shown building is generated. Null builds everything immediately (plan previews and thumbnails).</summary>
     internal static List<Build> Capture;
     /// <summary>Whether site decorations other than the ground panel are deferred as well (set per model type by BuildingMeshBuilder). Ground panels are always deferred while Capture is set.</summary>
     internal static bool DeferSiteDecorations;
     /// <summary>Whether the building being generated has deferred jobs. Generators fall back to a white box only when there is nothing to draw now or later.</summary>
-    internal static bool HasCapturedWork => Capture != null && Capture.Count > 0;
+    internal static bool HasWork(List<Build> list) => list is { Count: > 0 } || list is Jobs { Lot: not null };
+    internal static bool HasCapturedWork => HasWork(Capture);
 
     private static readonly StageMarker jobMarker = new StageMarker("Building.Exterior");
     private static readonly HashSet<BuildingExteriorRenderer> pending = new HashSet<BuildingExteriorRenderer>();
     private static ExteriorWorkHost host;
     private static Coroutine worker;
     private List<Build> jobs;
+    private OpenSpaceBuildingMeshBuilder.DeferredLot lot;
     private int completed;
 
     /// <summary>Persistent host running site decoration jobs for all buildings. Recreated if destroyed.</summary>
@@ -45,12 +48,14 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
     public void Configure(List<Build> pendingJobs)
     {
         jobs = pendingJobs;
+        lot = (jobs as Jobs)?.Lot;
         OnEnable();
     }
 
     private void OnEnable()
     {
-        if (jobs == null || completed >= jobs.Count || !isActiveAndEnabled) return;
+        if (jobs == null || (lot == null && completed >= jobs.Count) || !isActiveAndEnabled) return;
+        if (BackgroundWork.SupportsThreads && !LodCamera.Fast) lot?.Entry.TryStart();
         pending.Add(this);
         // The worker stops together with a destroyed host, so a missing host means it must be restarted.
         if (worker == null || host == null)
@@ -66,7 +71,9 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
             while (pending.Count > 0)
             {
                 if (LodCamera.Fast) { yield return null; continue; }
-                Nearest().BuildNext();
+                var next = Nearest();
+                if (next == null) { yield return null; continue; }
+                next.BuildNext();
                 yield return RenderWorkScheduler.Continue;
             }
         }
@@ -81,15 +88,31 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
         Camera cam = Camera.main;
         Vector3 camPos = cam != null ? cam.transform.position : Vector3.zero;
         BuildingExteriorRenderer best = null;
+        BuildingExteriorRenderer start = null;
         float bestDistance = float.MaxValue;
+        float startDistance = float.MaxValue;
         foreach (var candidate in pending)
         {
             float distance = (candidate.transform.position - camPos).sqrMagnitude;
+            if (candidate.lot != null && !candidate.lot.Entry.Ready)
+            {
+                if (!candidate.lot.Entry.Waiting && distance < startDistance)
+                {
+                    startDistance = distance;
+                    start = candidate;
+                }
+                if (candidate.completed >= candidate.jobs.Count) continue;
+            }
             if (distance < bestDistance)
             {
                 bestDistance = distance;
                 best = candidate;
             }
+        }
+        if (start != null)
+        {
+            start.lot.Entry.TryStart();
+            if (start.lot.Entry.Ready && startDistance < bestDistance) return start;
         }
         return best;
     }
@@ -98,32 +121,54 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
     private void BuildNext()
     {
         using var scope = jobMarker.Auto();
-        Build job = jobs[completed++];
-        var parts = new List<CombineInstance>();
-        var materials = new List<Material>();
-        var temporary = new List<Mesh>();
+        List<Mesh> temporary = null;
         var scatter = new List<InstancedPartRenderer.Instance>();
         Mesh mesh = null;
         DrawLod previous = BuildingMeshUtils.CurrentDrawLod;
         var previousSink = InstancedPartRenderer.Sink;
+        var previousCapture = Capture;
+        bool previousDefer = DeferSiteDecorations;
         try
         {
-            // Share decoration geometry with the normal model, independent of structure close-up switching.
-            BuildingMeshUtils.CurrentDrawLod = DrawLod.Normal;
             InstancedPartRenderer.Sink = scatter;
-            job(parts, materials, temporary);
-            if (parts.Count > 0)
+            BuildingMeshResult result = null;
+            bool drawLot = lot != null && lot.Entry.Ready;
+            if (drawLot)
             {
-                mesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
-                mesh.CombineMeshes(parts.ToArray(), false, true);
-                mesh.RecalculateBounds();
-                var result = BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(mesh, materials.ToArray()));
+                var work = lot;
+                lot = null;
+                BuildingMeshUtils.CurrentDrawLod = work.Lod;
+                // 縁石などの立体だけが影を落とす。地面と区画線は他の地面パネルと同様に別の仕事に分ける。
+                Capture = jobs;
+                DeferSiteDecorations = true;
+                result = work.Render(work.Entry.Resolve());
+                mesh = result?.Mesh;
+                if (result?.ColliderMesh != null) AddPropColliders(result.ColliderMesh);
+            }
+            else
+            {
+                BuildingMeshUtils.CurrentDrawLod = DrawLod.Normal;
+                var parts = new List<CombineInstance>();
+                var materials = new List<Material>();
+                temporary = new List<Mesh>();
+                jobs[completed++](parts, materials, temporary);
+                if (parts.Count > 0)
+                {
+                    mesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+                    mesh.CombineMeshes(parts.ToArray(), false, true);
+                    mesh.RecalculateBounds();
+                    result = BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(mesh, materials.ToArray()));
+                }
+            }
+            if (mesh != null && mesh.vertexCount > 0)
+            {
                 var go = new GameObject("BuildingExterior");
                 go.transform.SetParent(transform, false);
                 go.AddComponent<MeshFilter>().sharedMesh = mesh;
                 var renderer = go.AddComponent<MeshRenderer>();
                 renderer.sharedMaterials = result.Materials;
-                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                if (drawLot) BuildingManager.ApplyDepthOffsetShader(renderer, BuildingMeshUtils.CurrentDrawLod);
+                else renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 go.AddComponent<RenderCacheIdentity>().mesh = mesh;
                 mesh = null;
                 GetComponent<VisualModeObject>()?.RefreshMaterials();
@@ -138,14 +183,45 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
         {
             BuildingMeshUtils.CurrentDrawLod = previous;
             InstancedPartRenderer.Sink = previousSink;
-            foreach (var item in temporary) if (item != null) Destroy(item);
+            Capture = previousCapture;
+            DeferSiteDecorations = previousDefer;
+            if (temporary != null)
+                foreach (var item in temporary) if (item != null) Destroy(item);
             if (mesh != null) Destroy(mesh);
         }
-        if (completed >= jobs.Count)
+        if (completed >= jobs.Count && lot == null)
         {
             jobs = null;
             pending.Remove(this);
         }
+    }
+
+    // クリック先は本体のままにする。植栽などを追加した当たり判定の準備中も本体と敷地は選択できる。
+    private void AddPropColliders(Mesh props)
+    {
+        try
+        {
+            if (!TryGetComponent(out RenderCacheIdentity owner) || owner.colliderMesh == null) return;
+            var whole = ModularBuildingMeshBuilder.CombineColliders(owner.colliderMesh, props);
+            RenderWorkScheduler.Start(Host, ReplaceCollider(owner, whole), "BuildingExterior", priority: RenderWorkPriority.Low);
+        }
+        finally { Destroy(props); }
+    }
+
+    private static IEnumerator ReplaceCollider(RenderCacheIdentity owner, Mesh whole)
+    {
+        try
+        {
+            var bake = MeshBakeService.Bake(whole);
+            yield return Utils.WaitTask(bake);
+            if (bake.IsFaulted || owner == null || !owner.TryGetComponent(out MeshCollider collider)) yield break;
+            var previous = owner.colliderMesh;
+            collider.sharedMesh = whole;
+            owner.colliderMesh = whole;
+            whole = null;
+            if (previous != owner.mesh) MeshBakeService.Release(previous);
+        }
+        finally { if (whole != null) MeshBakeService.Release(whole); }
     }
 }
 

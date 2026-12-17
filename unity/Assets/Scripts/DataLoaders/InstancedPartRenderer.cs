@@ -41,10 +41,10 @@ public sealed class InstancedPartRenderer : MonoBehaviour
     internal static List<Instance> Sink;
 
     /// <summary>
-    /// Group side (m). Keeps frustum culling effective and rebuilds cheap when one owner changes.
+    /// 同じモデルの描画をまとめる範囲の一辺（m）。出入りや描画LODの変更時も、該当する範囲だけを組み直す。
     /// 部品は自分の位置のグループに入る。道路のように長い持ち主の部品は複数のグループに分かれる。
     /// </summary>
-    private const float GroupSize = 64f;
+    private const float GroupSize = 256f;
     private const int BatchSize = 511;
 
     private sealed class Group
@@ -294,18 +294,33 @@ public sealed class InstancedPartRenderer : MonoBehaviour
             if (transforms.Count == 0) continue;
             var render = entry.Key.Item1;
             var parts = entry.Key.Item2 == DrawLod.Close ? render.close : entry.Key.Item2 == DrawLod.Far ? render.far : render.normal;
-            foreach (var part in parts)
-                for (int start = 0; start < transforms.Count; start += BatchSize)
+            for (int start = 0; start < transforms.Count; start += BatchSize)
+            {
+                Batch previous = null;
+                foreach (var part in parts)
                 {
-                    var batch = new Batch { part = part, shadows = entry.Key.Item3, matrices = new Matrix4x4[Mathf.Min(BatchSize, transforms.Count - start)] };
-                    for (int i = 0; i < batch.matrices.Length; i++)
+                    var batch = new Batch { part = part, shadows = entry.Key.Item3 };
+                    // 同じメッシュの材質ごとの描画では、配置行列とカリング範囲を共有できる。
+                    if (previous != null && previous.part.mesh == part.mesh && previous.part.local.Equals(part.local))
                     {
-                        batch.matrices[i] = transforms[start + i] * part.local;
-                        var bounds = Utils.TransformBounds(part.mesh.bounds, batch.matrices[i]);
-                        if (i == 0) batch.bounds = bounds; else batch.bounds.Encapsulate(bounds);
+                        batch.matrices = previous.matrices;
+                        batch.bounds = previous.bounds;
+                    }
+                    else
+                    {
+                        var localBounds = part.mesh.bounds;
+                        batch.matrices = new Matrix4x4[Mathf.Min(BatchSize, transforms.Count - start)];
+                        for (int i = 0; i < batch.matrices.Length; i++)
+                        {
+                            batch.matrices[i] = transforms[start + i] * part.local;
+                            var bounds = Utils.TransformBounds(localBounds, batch.matrices[i]);
+                            if (i == 0) batch.bounds = bounds; else batch.bounds.Encapsulate(bounds);
+                        }
                     }
                     group.batches.Add(batch);
+                    previous = batch;
                 }
+            }
         }
     }
 
