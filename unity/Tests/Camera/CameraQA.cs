@@ -4,6 +4,8 @@ using System.Linq;
 using System.Reflection;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 // Load the main assembly into an isolated Unity project and verify it with physics rays and actual Input System input.
 [InitializeOnLoad]
@@ -94,6 +96,34 @@ public static class CameraQA
         return (Vector3)args[0];
     }
 
+    private static void CheckMotionBlur()
+    {
+        var volume = camera.GetComponentInChildren<Volume>();
+        Check(volume != null && volume.sharedProfile != null, "camera blur profile loaded");
+        Check(volume.sharedProfile.TryGet<MotionBlur>(out var blur) && blur.active
+            && blur.mode.value == MotionBlurMode.CameraOnly && Mathf.Approximately(blur.intensity.value, .4f)
+            && blur.clamp.value > 0 && blur.clamp.value < .05f, "camera-only motion blur with limited streaks");
+        var setting = source.GetType("GraphicsConfig").GetField("MotionBlur");
+        bool Enabled(Camera view)
+        {
+            Call(controller, "UpdateMotionBlur", default(ScriptableRenderContext), view);
+            return volume.weight > 0;
+        }
+        Check((bool)setting.GetValue(null) && !Enabled(camera), "first frame stays sharp");
+        camera.transform.position += Vector3.right;
+        Check(Enabled(camera) && !Enabled(camera), "panning blurs and stopping immediately clears blur");
+        camera.transform.Rotate(0f, 5f, 0f);
+        Check(Enabled(camera), "rotation blurs");
+        var other = new GameObject("OtherCamera").AddComponent<Camera>();
+        Check(!Enabled(other), "secondary camera stays sharp");
+        UnityEngine.Object.Destroy(other.gameObject);
+        setting.SetValue(null, false);
+        camera.transform.position += Vector3.right;
+        Check(!Enabled(camera), "graphics switch disables blur");
+        setting.SetValue(null, true);
+        Check(!Enabled(camera), "reenabling starts a fresh motion history");
+    }
+
     static CameraQA()
     {
         if (SessionState.GetBool("CameraQA.Pending", false)) EditorApplication.delayCall += Run;
@@ -150,6 +180,7 @@ public static class CameraQA
             var button = new GameObject("MinimapToggleButton", typeof(RectTransform)).AddComponent(ui.GetType("UnityEngine.UI.Button"));
             Set(controller, "cinematicModeButton", button);
             Call(controller, "Start");
+            CheckMotionBlur();
             Check(File.ReadAllText(root + "/Assets/Scenes/GameScene.unity").Contains("cinematicModeButton: {fileID: 778018351}"),
                 "scene connects the reused minimap button");
 
@@ -326,7 +357,7 @@ public static class CameraQA
             sea.SetActive(false);
             ground.SetActive(false);
             Check(Vector3.Distance(Pivot(true), new Vector3(300, 0, 300)) < .02f, "height-field fallback resolves unloaded terrain within physics tolerance");
-            object[] undergroundRay = { new Ray(new Vector3(200, 5, 200), Vector3.down), Vector3.zero };
+            object[] undergroundRay = { new Ray(new Vector3(200, 5, 200), Vector3.down), 1000f, Vector3.zero };
             Check(!(bool)Call(controller, "RaycastTerrainHeightField", undergroundRay),
                 "a downward ray inside terrain does not invent a target above the camera");
             File.WriteAllText(report, $"PASS: {checks} Unity camera checks");

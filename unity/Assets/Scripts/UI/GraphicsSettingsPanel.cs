@@ -29,6 +29,7 @@ public class GraphicsSettingsPanel : MonoBehaviour
         ("Ambient occlusion", () => GraphicsConfig.AmbientOcclusion, v => { GraphicsConfig.AmbientOcclusion = v; GraphicsConfig.ApplyAmbientOcclusion(); }),
         ("Anti-aliasing (SMAA)", () => GraphicsConfig.Smaa, v => { GraphicsConfig.Smaa = v; GraphicsConfig.ApplyAntiAliasing(); }),
         ("Anti-aliasing (MSAA)", () => GraphicsConfig.Msaa, v => { GraphicsConfig.Msaa = v; GraphicsConfig.ApplyAntiAliasing(); }),
+        ("Motion blur", () => GraphicsConfig.MotionBlur, v => GraphicsConfig.MotionBlur = v),
         ("Close-up models", () => GraphicsConfig.CloseModels, v => { GraphicsConfig.CloseModels = v; GraphicsConfig.ApplyDistances(); }),
         ("Detailed models", () => GraphicsConfig.DetailModels, v => { GraphicsConfig.DetailModels = v; GraphicsConfig.ApplyDistances(); }),
         ("Building animations", () => GraphicsConfig.BuildingAnimations, v => GraphicsConfig.BuildingAnimations = v),

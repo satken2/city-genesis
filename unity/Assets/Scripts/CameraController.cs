@@ -277,6 +277,7 @@ public partial class CameraController : MonoBehaviour
     private void OnDestroy()
     {
         TrafficClock.PausedChanged -= HandleTrafficPausedChanged;
+        if (motionBlurVolume != null) Destroy(motionBlurVolume.gameObject);
         DisposeDioramaMode();
         DisposeMenuBlur();
     }
@@ -292,6 +293,7 @@ public partial class CameraController : MonoBehaviour
 
     private void OnDisable()
     {
+        DisableMotionBlur();
         StopCinematicMode();
         // Unsubscribe from events when the MonoBehaviour is disabled to prevent memory leaks.
         if (GameStateManager.Instance != null)

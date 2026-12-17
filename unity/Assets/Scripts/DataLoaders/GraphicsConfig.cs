@@ -20,6 +20,7 @@ public static class GraphicsConfig
     public static bool AmbientOcclusion = true; // SSAO and its depth-normals prepass. Takes effect through ApplyAmbientOcclusion.
     public static bool Smaa = true;             // Post-processing SMAA on the scene camera. Takes effect through ApplyAntiAliasing.
     public static bool Msaa = true;             // 4x MSAA outdoors. Takes effect through ApplyAntiAliasing; InteriorMode forces it on while a room is shown.
+    public static bool MotionBlur = true;
     public static float PropDistanceScale = 1f; // Multiplier on the camera distance beyond which props are not drawn. Takes effect through ApplyDistances.
     public static float FarDistanceScale = 1f;  // Multiplier on the distance at which objects switch to far models. Takes effect through ApplyDistances.
     public static bool CloseModels = true;        // Close-up drawing LOD. Takes effect through ApplyDistances.
@@ -50,6 +51,7 @@ public static class GraphicsConfig
         public bool AmbientOcclusion = GraphicsConfig.AmbientOcclusion;
         public bool Smaa = GraphicsConfig.Smaa;
         public bool Msaa = GraphicsConfig.Msaa;
+        public bool MotionBlur = GraphicsConfig.MotionBlur;
         public float PropDistanceScale = GraphicsConfig.PropDistanceScale;
         public float FarDistanceScale = GraphicsConfig.FarDistanceScale;
         public bool CloseModels = GraphicsConfig.CloseModels;
@@ -78,6 +80,7 @@ public static class GraphicsConfig
             AmbientOcclusion = saved.AmbientOcclusion;
             Smaa = saved.Smaa;
             Msaa = saved.Msaa;
+            MotionBlur = saved.MotionBlur;
             PropDistanceScale = saved.PropDistanceScale;
             FarDistanceScale = saved.FarDistanceScale;
             CloseModels = saved.CloseModels;

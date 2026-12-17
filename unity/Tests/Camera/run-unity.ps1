@@ -8,7 +8,15 @@ if (!$UnityExe) {
     $UnityExe = Join-Path ($core.HintPath -replace '[\\/]Data[\\/].*$', '') 'Unity.exe'
 }
 $qaRoot = Join-Path $unityRoot 'Temp/CameraQA'
-New-Item -ItemType Directory -Path "$qaRoot/Assets/Editor", "$qaRoot/ProjectSettings" -Force | Out-Null
+New-Item -ItemType Directory -Path "$qaRoot/Assets/Editor", "$qaRoot/Assets/Resources", "$qaRoot/ProjectSettings", "$qaRoot/Packages" -Force | Out-Null
+# 入力デバイスと描画プロファイルは隔離先でも Unity に初期化させる。
+$packages = (Get-Content -LiteralPath "$unityRoot/Packages/manifest.json" -Raw | ConvertFrom-Json).dependencies
+$dependencies = @{}
+foreach ($name in 'com.unity.inputsystem', 'com.unity.ugui', 'com.unity.render-pipelines.universal', 'com.unity.modules.physics') {
+    $dependencies[$name] = $packages.$name
+}
+@{ dependencies = $dependencies } | ConvertTo-Json | Set-Content -LiteralPath "$qaRoot/Packages/manifest.json" -Encoding utf8
+Copy-Item -LiteralPath "$unityRoot/Assets/Resources/CameraMotionBlur.asset" -Destination "$qaRoot/Assets/Resources/CameraMotionBlur.asset" -Force
 Copy-Item -LiteralPath "$unityRoot/ProjectSettings/ProjectVersion.txt" -Destination "$qaRoot/ProjectSettings/ProjectVersion.txt" -Force
 Copy-Item -LiteralPath "$unityRoot/ProjectSettings/TagManager.asset" -Destination "$qaRoot/ProjectSettings/TagManager.asset" -Force
 Copy-Item -LiteralPath "$PSScriptRoot/CameraQA.cs" -Destination "$qaRoot/Assets/Editor/CameraQA.cs" -Force
