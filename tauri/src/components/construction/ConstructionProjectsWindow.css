@@ -144,10 +144,37 @@
 }
 
 .cp-col-cost,
+.cp-col-cost-per-epoch,
 .cp-col-epochs {
-  text-align: end;
+  text-align: start;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.cp-col-speed {
+  width: 11rem;
+  text-align: start;
+  white-space: nowrap;
+}
+
+/* Scale construction speed meters over 0-500% with the exact percentage beside the bar. */
+.cp-speed-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cp-speed-cell .meter {
+  flex: 1;
+  min-width: 60px;
+}
+
+.cp-speed-value {
+  flex-shrink: 0;
+  min-width: 3.4rem;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+  color: var(--ui-text-body);
 }
 
 .cp-col-status {
@@ -162,7 +189,9 @@
 /* Make rows hidden in the 3D view immediately recognizable in the table too. */
 .cp-row--hidden .cp-col-name,
 .cp-row--hidden .cp-col-cost,
-.cp-row--hidden .cp-col-epochs {
+.cp-row--hidden .cp-col-cost-per-epoch,
+.cp-row--hidden .cp-col-epochs,
+.cp-row--hidden .cp-col-speed {
   opacity: 0.45;
   text-decoration: line-through;
 }

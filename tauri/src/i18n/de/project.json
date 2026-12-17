@@ -34,7 +34,9 @@
       "name": "Objekt",
       "status": "Status",
       "cost": "Restliche Baukosten",
-      "remaining": "Restliche Bauzeit"
+      "costPerEpoch": "Baukosten / Runde",
+      "remaining": "Restliche Bauzeit",
+      "speed": "Baugeschwindigkeit"
     }
   }
 }

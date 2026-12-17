@@ -34,7 +34,9 @@
       "name": "Objet",
       "status": "État",
       "cost": "Coût restant",
-      "remaining": "Durée restante"
+      "costPerEpoch": "Coût par tour",
+      "remaining": "Durée restante",
+      "speed": "Vitesse de construction"
     }
   }
 }

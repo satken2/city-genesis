@@ -50,6 +50,8 @@ export type TagProjectItem = {
   cost_per_epoch: number;
   /** Remaining epochs. null means it cannot finish as-is (such as zero construction speed). */
   remaining_epochs: number | null;
+  /** Construction speed multiplier (0.0 to MAX_CONSTRUCTION_SPEED_FACTOR, 1.0 = 100%). null when completed. */
+  utilization_target: number | null;
   completed: boolean;
   collapsed: boolean;
 };

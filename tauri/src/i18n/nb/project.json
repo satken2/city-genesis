@@ -34,7 +34,9 @@
       "name": "Objekt",
       "status": "Status",
       "cost": "Gjenstående kostnad",
-      "remaining": "Gjenstående tid"
+      "costPerEpoch": "Kostnad per runde",
+      "remaining": "Gjenstående tid",
+      "speed": "Byggehastighet"
     }
   }
 }

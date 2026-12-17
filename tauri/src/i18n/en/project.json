@@ -34,7 +34,9 @@
       "name": "Target",
       "status": "Status",
       "cost": "Cost left",
-      "remaining": "Time left"
+      "costPerEpoch": "Cost / turn",
+      "remaining": "Time left",
+      "speed": "Construction speed"
     }
   }
 }

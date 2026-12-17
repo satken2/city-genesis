@@ -34,7 +34,9 @@
       "name": "Oggetto",
       "status": "Stato",
       "cost": "Costo residuo",
-      "remaining": "Tempo residuo"
+      "costPerEpoch": "Costo per turno",
+      "remaining": "Tempo residuo",
+      "speed": "Velocità di costruzione"
     }
   }
 }

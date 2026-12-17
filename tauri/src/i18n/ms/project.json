@@ -34,7 +34,9 @@
       "name": "Sasaran",
       "status": "Status",
       "cost": "Baki kos pembinaan",
-      "remaining": "Baki tempoh pembinaan"
+      "costPerEpoch": "Kos setiap giliran",
+      "remaining": "Baki tempoh pembinaan",
+      "speed": "Kelajuan pembinaan"
     }
   }
 }

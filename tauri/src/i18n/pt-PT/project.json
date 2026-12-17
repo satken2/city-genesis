@@ -34,7 +34,9 @@
       "name": "Elemento",
       "status": "Estado",
       "cost": "Custo restante",
-      "remaining": "Tempo restante"
+      "costPerEpoch": "Custo por turno",
+      "remaining": "Tempo restante",
+      "speed": "Velocidade de construção"
     }
   }
 }

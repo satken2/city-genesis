@@ -24,7 +24,7 @@ import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import { emit, listen } from "@tauri-apps/api/event";
 
-import { DAYS_PER_MONTH } from "../../constants";
+import { DAYS_PER_MONTH, MAX_CONSTRUCTION_SPEED_FACTOR } from "../../constants";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { useObjectVisibility } from "../../hooks/useObjectVisibility";
 import { buildApiUrl, fetchApi } from "../../utils/api";
@@ -39,6 +39,7 @@ import {
 import { formatCompactAmount, formatExactAmount } from "../../utils/money";
 import { resolveIntlLocale } from "../../utils/locale";
 import { requestConfirm } from "../../utils/confirmDialog";
+import { Meter } from "../common/Meter";
 import { StatusBadge } from "../common/StatusBadge";
 import "./ConstructionProjectsWindow.css";
 import { useHintbarText } from "../../utils/hintbar";
@@ -217,7 +218,9 @@ export function ConstructionProjectsWindow({ apiBaseUrl }: ConstructionProjectsW
               <th className="cp-col-name">{t("constructionProjects.columns.name")}</th>
               <th className="cp-col-status">{t("constructionProjects.columns.status")}</th>
               <th className="cp-col-cost">{t("constructionProjects.columns.cost")}</th>
+              <th className="cp-col-cost-per-epoch">{t("constructionProjects.columns.costPerEpoch")}</th>
               <th className="cp-col-epochs">{t("constructionProjects.columns.remaining")}</th>
+              <th className="cp-col-speed">{t("constructionProjects.columns.speed")}</th>
             </tr>
           </thead>
           <tbody>
@@ -251,11 +254,35 @@ export function ConstructionProjectsWindow({ apiBaseUrl }: ConstructionProjectsW
                   <td className="cp-col-status">
                     <StatusBadge status={item.status} />
                   </td>
-                  <td className="cp-col-cost" title={formatExactAmount(item.remaining_cost, locale, true)}>
+                  <td
+                    className="cp-col-cost"
+                    title={item.completed ? undefined : formatExactAmount(item.remaining_cost, locale, true)}
+                  >
                     {item.completed ? "-" : formatCompactAmount(item.remaining_cost, locale, true)}
+                  </td>
+                  <td
+                    className="cp-col-cost-per-epoch"
+                    title={item.completed ? undefined : formatExactAmount(item.cost_per_epoch, locale, true)}
+                  >
+                    {item.completed ? "-" : formatCompactAmount(item.cost_per_epoch, locale, true)}
                   </td>
                   <td className="cp-col-epochs">
                     {item.completed ? t("constructionProjects.done") : formatRemaining(item.remaining_epochs)}
+                  </td>
+                  <td className="cp-col-speed">
+                    {item.completed || item.utilization_target == null ? (
+                      "-"
+                    ) : (
+                      <div className="cp-speed-cell">
+                        <Meter
+                          value={item.utilization_target / MAX_CONSTRUCTION_SPEED_FACTOR}
+                          color="var(--ui-accent)"
+                        />
+                        <span className="cp-speed-value">
+                          {`${Math.round(item.utilization_target * 100)}%`}
+                        </span>
+                      </div>
+                    )}
                   </td>
                 </tr>
               );

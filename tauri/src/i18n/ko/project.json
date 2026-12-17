@@ -34,7 +34,9 @@
       "name": "대상",
       "status": "상태",
       "cost": "남은 건설비",
-      "remaining": "남은 공기"
+      "costPerEpoch": "1턴당 건설비",
+      "remaining": "남은 공기",
+      "speed": "건설 속도"
     }
   }
 }

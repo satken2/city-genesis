@@ -34,7 +34,9 @@
       "name": "Objek",
       "status": "Status",
       "cost": "Sisa biaya pembangunan",
-      "remaining": "Sisa durasi pembangunan"
+      "costPerEpoch": "Biaya per giliran",
+      "remaining": "Sisa durasi pembangunan",
+      "speed": "Kecepatan pembangunan"
     }
   }
 }

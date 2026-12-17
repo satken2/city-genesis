@@ -34,7 +34,9 @@
       "name": "Item",
       "status": "Situação",
       "cost": "Custo restante",
-      "remaining": "Prazo restante"
+      "costPerEpoch": "Custo por turno",
+      "remaining": "Prazo restante",
+      "speed": "Velocidade de construção"
     }
   }
 }

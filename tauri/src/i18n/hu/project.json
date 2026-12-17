@@ -34,7 +34,9 @@
       "name": "Tárgy",
       "status": "Állapot",
       "cost": "Hátralévő költség",
-      "remaining": "Hátralévő idő"
+      "costPerEpoch": "Költség / kör",
+      "remaining": "Hátralévő idő",
+      "speed": "Építési sebesség"
     }
   }
 }

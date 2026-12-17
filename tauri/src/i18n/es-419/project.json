@@ -34,7 +34,9 @@
       "name": "Objetivo",
       "status": "Estado",
       "cost": "Costo restante",
-      "remaining": "Tiempo restante"
+      "costPerEpoch": "Costo por turno",
+      "remaining": "Tiempo restante",
+      "speed": "Velocidad de construcción"
     }
   }
 }

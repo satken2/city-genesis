@@ -34,7 +34,9 @@
       "name": "对象",
       "status": "状态",
       "cost": "剩余费用",
-      "remaining": "剩余工期"
+      "costPerEpoch": "每回合费用",
+      "remaining": "剩余工期",
+      "speed": "建设速度"
     }
   }
 }

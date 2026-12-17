@@ -34,7 +34,9 @@
       "name": "對象",
       "status": "狀態",
       "cost": "剩餘費用",
-      "remaining": "剩餘工期"
+      "costPerEpoch": "每回合費用",
+      "remaining": "剩餘工期",
+      "speed": "建設速度"
     }
   }
 }

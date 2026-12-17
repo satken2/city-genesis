@@ -34,7 +34,9 @@
       "name": "Obiect",
       "status": "Stare",
       "cost": "Cost rămas",
-      "remaining": "Durată rămasă"
+      "costPerEpoch": "Cost pe tură",
+      "remaining": "Durată rămasă",
+      "speed": "Viteza construcției"
     }
   }
 }

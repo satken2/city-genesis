@@ -34,7 +34,9 @@
       "name": "Object",
       "status": "Status",
       "cost": "Resterende kosten",
-      "remaining": "Resterende bouwtijd"
+      "costPerEpoch": "Kosten per beurt",
+      "remaining": "Resterende bouwtijd",
+      "speed": "Bouwsnelheid"
     }
   }
 }

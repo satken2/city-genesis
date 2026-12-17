@@ -34,7 +34,9 @@
       "name": "Objekt",
       "status": "Stav",
       "cost": "Zbývající náklady",
-      "remaining": "Zbývající doba"
+      "costPerEpoch": "Náklady za kolo",
+      "remaining": "Zbývající doba",
+      "speed": "Rychlost výstavby"
     }
   }
 }

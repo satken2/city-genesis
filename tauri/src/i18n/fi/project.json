@@ -34,7 +34,9 @@
       "name": "Kohde",
       "status": "Tila",
       "cost": "Kustannuksia jäljellä",
-      "remaining": "Aikaa jäljellä"
+      "costPerEpoch": "Kustannus / vuoro",
+      "remaining": "Aikaa jäljellä",
+      "speed": "Rakennusnopeus"
     }
   }
 }

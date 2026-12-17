@@ -34,7 +34,9 @@
       "name": "Đối tượng",
       "status": "Trạng thái",
       "cost": "Chi phí còn lại",
-      "remaining": "Thời gian còn lại"
+      "costPerEpoch": "Chi phí mỗi lượt",
+      "remaining": "Thời gian còn lại",
+      "speed": "Tốc độ xây dựng"
     }
   }
 }

@@ -34,7 +34,9 @@
       "name": "Obiekt",
       "status": "Stan",
       "cost": "Pozostały koszt",
-      "remaining": "Pozostały czas"
+      "costPerEpoch": "Koszt na turę",
+      "remaining": "Pozostały czas",
+      "speed": "Tempo budowy"
     }
   }
 }

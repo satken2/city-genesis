@@ -34,7 +34,9 @@
       "name": "対象",
       "status": "状態",
       "cost": "残り建設費",
-      "remaining": "残り工期"
+      "costPerEpoch": "1ターンの建設費",
+      "remaining": "残り工期",
+      "speed": "建設スピード"
     }
   }
 }
