@@ -40,6 +40,14 @@ public static class VehicleModelResolver
         return Mathf.Max(1,Mathf.Max(bounds.size.x,bounds.size.z));
     }
 
+    public static float GetVehicleWidth(int type, int variant = 0)
+    {
+        var prefab = ResolvePrefab(type,variant);
+        if(prefab == null)return BoxSize.x;
+        var bounds=ModelBounds(prefab.transform);
+        return Mathf.Min(bounds.size.x,bounds.size.z);
+    }
+
     /// <summary>
     /// Create one transit vehicle. part is an appearance index, a middle-series part, or a wagon series specified by line type.
     /// Do not recolor wagons whose liveryVariant is negative.

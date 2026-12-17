@@ -255,6 +255,9 @@ public class Vehicle
     public float entryLength;
     public float laneOffset, shoulderOffset;
     public float roadHalfWidth;
+    private float halfWidth = -1;
+    /// <summary>車体の半幅。外観は生成後に変わらないため、最初の参照で一度だけ測る。</summary>
+    public float HalfWidth => halfWidth >= 0 ? halfWidth : halfWidth = VehicleModelResolver.GetVehicleWidth(vehicleType, variantId) * .5f;
     public int destinationParcel, destinationBuilding;
     public int accessGeneration = -1, searchedPath = -1;
     public Vector3 destinationPoint;
