@@ -107,6 +107,7 @@ import {
   BD_CATEGORY_TOURISM,
   BD_CATEGORY_WATER,
   PARCEL_LAND,
+  PARCEL_TEMPORARY,
   VARIANT_CITY,
 } from "../../constants";
 import { isGradingVariant } from "../grading/grading";
@@ -130,6 +131,12 @@ const EVENT_ACQUISITION_CONFIRMED = "building_direct:acquisition_confirmed";
 // so apply mod 360 here before committing (e.g. 450→90, -90→270).
 function normalizeAngle(angle: number): number {
   return ((angle % 360) + 360) % 360;
+}
+
+// Whether a building requiring requiredType stands on a parcel of parcelType. Same rule as the core:
+// temporary use parcels are land awaiting development, so buildings for them also stand on regular land parcels.
+function parcelTypeFits(parcelType: number, requiredType: number): boolean {
+  return parcelType === requiredType || (requiredType === PARCEL_TEMPORARY && parcelType === PARCEL_LAND);
 }
 
 // Interpolation values of the insufficient_water_depth reason: the measured depth to one decimal, the requirement as written.
@@ -646,7 +653,6 @@ export function BuildingConstructionPanel({
   /**
  * Parcel type required by the selected variant (land if unset).
  * Offshore structures such as offshore wind farms require water parcels.
- * Parcel types must match exactly, as in backend is_building_compatible_with_parcel_type.
  */
   const requiredParcelType = selectedVariantData?.parcel_type ?? PARCEL_LAND;
   const requiredParcelTypeName =
@@ -656,7 +662,7 @@ export function BuildingConstructionPanel({
  * Unity ignores clicks on incompatible parcels, but switching variants after selecting a parcel
  * can leave an incompatible selection, so reject it in the panel before confirmation.
  */
-  const parcelTypeMismatch = parcelData != null && parcelData.parcel_type !== requiredParcelType;
+  const parcelTypeMismatch = parcelData != null && !parcelTypeFits(parcelData.parcel_type, requiredParcelType);
 
   /* ---- Fetch preview ---- */
 
@@ -2108,8 +2114,8 @@ export function BuildingConstructionPanel({
               <div className="bc-description-body bc-parcel-prompt">
                 <div className="bc-description-text">
                   {t("building_construction.selectParcelHint")}
-                  {/* For variants requiring non-land parcels (offshore structures, etc.), indicate which parcel type to seek in advance. */}
-                  {requiredParcelType !== PARCEL_LAND && (
+                  {/* For variants that cannot stand on regular land (offshore structures, etc.), indicate which parcel type to seek in advance. */}
+                  {!parcelTypeFits(PARCEL_LAND, requiredParcelType) && (
                     <>
                       <br />
                       {t("building_construction.parcelTypeRequired", { type: requiredParcelTypeName })}

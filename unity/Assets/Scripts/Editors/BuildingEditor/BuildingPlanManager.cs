@@ -963,6 +963,16 @@ public partial class BuildingPlanManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Whether a building requiring requiredType stands on a parcel of parcelType. Same rule as the backend:
+    /// temporary use parcels are land awaiting development, so buildings for them also stand on regular land parcels.
+    /// </summary>
+    private static bool ParcelTypeFits(int parcelType, int requiredType)
+    {
+        return parcelType == requiredType
+            || (requiredType == Constants.PARCEL_TEMPORARY && parcelType == Constants.PARCEL_LAND);
+    }
+
+    /// <summary>
     /// Why the building cannot stand on the parcel (SITE_* code), or null if it can. Same order and rule as the backend's
     /// site_incompatibility, with the city-hall ownership constraint when the owner and city IDs are available.
     /// </summary>
@@ -971,7 +981,7 @@ public partial class BuildingPlanManager : MonoBehaviour
         if (SelectedVariant == Constants.VARIANT_CITY && ownerAgentId.HasValue
             && CityInfoStore.CityAgentId is int cityAgentId && ownerAgentId.Value != cityAgentId)
             return SITE_NOT_CITY_LAND;
-        if (parcelType != ResolveRequiredParcelType(bdType)) return SITE_INCOMPATIBLE_PARCEL_TYPE;
+        if (!ParcelTypeFits(parcelType, ResolveRequiredParcelType(bdType))) return SITE_INCOMPATIBLE_PARCEL_TYPE;
         if (waterDepth < SelectedBerthDepth) return SITE_INSUFFICIENT_WATER_DEPTH;
         return null;
     }
