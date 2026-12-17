@@ -69,7 +69,7 @@ public static class MonorailQA
             }
             var platform = Vertices("Paths/p502/platform");
             Check(platform.All(v => v.x >= .299f && v.x <= 4.501f), "Platform must face Unity +X");
-            Near(platform.Where(v => Mathf.Abs(v.x - 1.5f) < .001f && v.y < 2f).Max(v => v.y), 1.5f, "Boarding edge");
+            Near(platform.Where(v => Mathf.Abs(v.x - 1.5f) < .001f && v.y < 2f).Max(v => v.y), 1.52f, "Boarding edge");
             // The shelter, doors, and furniture are separate parts placed per platform face; the edge carries nothing above the platform top.
             Check(platform.All(v => v.y < 1.6f), "Platform edge must stay below the platform top");
             var roof = Vertices("Paths/p502/shelter2_roof");

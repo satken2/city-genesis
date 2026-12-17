@@ -22,7 +22,7 @@ $result=Get-Content "$qaRoot/animation-result.txt" -Raw
 Write-Output $result
 if($process.ExitCode -ne 0 -or !$result.StartsWith('PASS')){exit 1}
 # Preserve the GUIDs of actual FBXs and synchronize only new assets created by the standard prefab generator.
-foreach($part in @('p601/cabin','p602/terminal_rotor','p602/terminal_support')) {
+foreach($part in @('p601/cabin','p601/cabin_close','p601/cabin_far','p602/terminal_rotor','p602/terminal_support')) {
     $meta="Assets/Models/Paths/$part.fbx.meta"
     if(Test-Path "$unityRoot/$meta") {
         if((Select-String -LiteralPath "$unityRoot/$meta" -Pattern '^guid:').Line -ne (Select-String -LiteralPath "$qaRoot/$meta" -Pattern '^guid:').Line){throw "GUID mismatch: $part"}

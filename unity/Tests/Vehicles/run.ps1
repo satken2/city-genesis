@@ -18,7 +18,7 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TransitConsistQA.cs') -Destinat
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TransitLiveryQA.cs') -Destination $editorAssets -Force
 Copy-Item -LiteralPath (Join-Path $unityRoot 'Assets/Editor/ModelPrefabGenerator.cs') -Destination $editorAssets -Force
 Copy-Item -LiteralPath (Join-Path $unityRoot 'Assets/Editor/ModelImportSettings.cs') -Destination $editorAssets -Force
-foreach ($vehicleType in @('10','11','12','13','14','20','21','22','23','24')) {
+foreach ($vehicleType in @('10','11','12','13','14','20','21','22','23','24','30')) {
     foreach ($relativeRoot in @('Assets/Models/Vehicles','Assets/Resources/Models/Vehicles')) {
         $destination = Join-Path $qaRoot $relativeRoot
         New-Item -ItemType Directory -Path $destination -Force | Out-Null

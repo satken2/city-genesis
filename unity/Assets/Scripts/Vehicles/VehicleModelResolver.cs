@@ -32,6 +32,38 @@ public static class VehicleModelResolver
     /// <summary>Projected ratio below which a body shows its `_far` model.</summary>
     public const float FarScreenRatio = .035f;
 
+    // 個別の LODGroup を持たない車両も、通常モデルの最大辺を基準に走行車と同じ画面比率で切り替える。
+    internal readonly struct InstanceView
+    {
+        readonly Vector3 eye;
+        readonly float projection;
+        readonly bool orthographic, detail, close;
+
+        public InstanceView(Camera camera)
+        {
+            eye = camera.transform.position;
+            orthographic = camera.orthographic;
+            projection = DrawLodEvaluator.GetTanHalfFov(camera);
+            detail = GraphicsConfig.DetailModels;
+            close = GraphicsConfig.CloseModels;
+        }
+
+        public bool Changed(InstanceView other) =>
+            (eye - other.eye).sqrMagnitude > 1f || !Mathf.Approximately(projection, other.projection)
+            || orthographic != other.orthographic || detail != other.detail || close != other.close;
+
+        public DrawLod Select(Bounds bounds, Matrix4x4 matrix)
+        {
+            if (projection == 0) return DrawLod.Normal;
+            if (!detail) return DrawLod.Far;
+            var r = bounds.extents;
+            float distance = orthographic ? 1f : Vector3.Distance(eye, matrix.MultiplyPoint3x4(bounds.center));
+            float ratio = DrawLodEvaluator.ProjectedRatio(Mathf.Max(r.x, Mathf.Max(r.y, r.z)), distance, projection);
+            if (close && ratio >= CloseScreenRatio) return DrawLod.Close;
+            return ratio < FarScreenRatio ? DrawLod.Far : DrawLod.Normal;
+        }
+    }
+
     public static float GetVehicleLength(int type)
     {
         var prefab = ResolvePrefab(type,0);

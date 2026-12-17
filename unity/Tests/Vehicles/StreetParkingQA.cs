@@ -6,8 +6,31 @@ using UnityEngine;
 
 public static partial class VehicleQA
 {
+    static void VehicleInstanceLods()
+    {
+        var camera = new GameObject("VehicleLodQA").AddComponent<Camera>();
+        try
+        {
+            camera.fieldOfView = 90;
+            var bounds = new Bounds(Vector3.zero, new Vector3(2, 1, 4));
+            string Level(float distance)
+            {
+                var view = New("VehicleModelResolver+InstanceView", camera);
+                return Call(view, "Select", bounds, Matrix4x4.Translate(Vector3.forward * distance)).ToString();
+            }
+            Check(Level(10) == "Close" && Level(30) == "Normal" && Level(100) == "Far", "Perspective vehicle LOD");
+            camera.orthographic = true;
+            camera.orthographicSize = 10;
+            Check(Level(100) == "Close", "Orthographic close-up");
+            camera.orthographicSize = 100;
+            Check(Level(10) == "Far", "Orthographic distant view");
+        }
+        finally { UnityEngine.Object.DestroyImmediate(camera.gameObject); }
+    }
+
     static void StreetParking()
     {
+        VehicleInstanceLods();
         var owner = new GameObject("ParkingModelsQA").AddComponent(game.GetType("ModelManager"));
         game.GetType("ModelManager").GetProperty("Instance").SetValue(null, owner);
         var manager = new GameObject("ParkingQA").AddComponent(game.GetType("ParkedVehicleManager"));
@@ -28,6 +51,11 @@ public static partial class VehicleQA
                     sources.Add((IDisposable)render);
                     var bounds = (Bounds)Get(render, "bounds");
                     Check(((IList)Get(render, "normal")).Count > 0, "Model extraction empty");
+                    int VertexCount(IList parts) => ((Mesh)Get(parts[0], "mesh")).vertexCount;
+                    int normal = VertexCount((IList)Get(render, "normal"));
+                    int close = VertexCount((IList)render.GetType().GetProperty("close").GetValue(render));
+                    int far = VertexCount((IList)Get(render, "far"));
+                    Check(close > normal && normal > far, $"Parking LOD vertices {type}/{variant}: {close}, {normal}, {far}");
                     Check(template.transform.Find("VehicleBox_" + type) == null, "Parking uses fallback instead of existing FBX");
                     Near(bounds.center.x, 0, .01f, "Model not centered in width");
                     Near(bounds.center.z, 0, .01f, "Model not centered in length");

@@ -39,6 +39,10 @@ Models live in `Assets/Models/Vehicles/{vehicle_type}/`, with originals in `blen
 | `wagon`, `wagon_{n}` | Freight wagons |
 | `{model}_close`, `{model}_far` | Optional Close and Far models |
 
+Moving vehicles use a `LODGroup` to switch models by projected size. The thresholds are Close at 12% or more of screen height, Far below 3.5%, and Normal in between. Keep the origin and placement dimensions consistent across levels. Smooth curved body panels and split normals at window frames and creases. Cut the body along the windshield boundary so glass and body panels do not cover the same surface.
+
+For street parking, `ParkedVehicleManager` applies the same thresholds to the longest dimension of the Normal model and batches vehicles by type, appearance, detail level, and paint. Placement updates also account for changes in camera height and field of view.
+
 Body colors of ordinary and parked vehicles are chosen per vehicle, by weight, from the colors in `Resources/Config/vehicle_paint.json`, even within one appearance. Only materials whose names start with `SLOT_CAR_PAINT` are recolored, so use a material of that name for body paint and for nothing else. Models without such a material keep their own colors.
 
 Numeric aliases of the same geometry are registered as [terrain props](M_terrain-props.md) for free placement.
@@ -54,4 +58,6 @@ Ordinary vehicles, public transport, ropeways, aircraft, ships, and pedestrians 
 ## Ropeway circulation
 
 `RopewayCabinManager` circulates cabins on completed `PATH_CONVEYOR` sections connecting at least two stations. This visual effect has no headway, vehicle procurement, or capacity and is independent of traffic volume and epochs. Cabin and terminal models live in `Models/Paths/`.
+
+On sections where the ropeway itself is rendered at Normal or Close, each cabin uses the vehicle screen thresholds to select `p601/cabin_close`, `p601/cabin`, or `p601/cabin_far`. All three models share the cable suspension point as their origin. Projected size uses the center of the complete model, including the passenger compartment.
 

@@ -208,6 +208,21 @@ public static class RopewayAnimationQA
     }
     static void Preview(string root)
     {
+        Mesh CabinMesh(string suffix)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Models/Paths/p601/cabin"+suffix+".prefab");
+            Check(prefab != null, "Cabin prefab " + suffix);
+            return prefab.GetComponentInChildren<MeshFilter>().sharedMesh;
+        }
+        var normal = CabinMesh("");
+        var close = CabinMesh("_close");
+        var far = CabinMesh("_far");
+        Check(close.vertexCount > normal.vertexCount && normal.vertexCount > far.vertexCount, "Cabin LOD vertices");
+        foreach (var mesh in new[] {close, far})
+        {
+            Check((mesh.bounds.min - normal.bounds.min).magnitude < .05f, "Cabin lower bounds");
+            Check((mesh.bounds.max - normal.bounds.max).magnitude < .05f, "Cabin upper bounds");
+        }
         var geometry=Straight();
         var material=new Material(Shader.Find("Standard")){color=new Color(.25f,.27f,.3f)};
         foreach(object leg in (IList)Get(geometry,"Legs"))

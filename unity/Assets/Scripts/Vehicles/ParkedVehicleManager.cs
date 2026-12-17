@@ -30,6 +30,7 @@ public sealed class ParkedVehicleManager : MonoBehaviour
     private int session = -1;
     private float nextScan;
     private Vector3 lastCenter;
+    private VehicleModelResolver.InstanceView lastView;
     private bool hasCenter;
     private Vector3 trackedCenter;
     private bool hasTrackedCenter;
@@ -182,11 +183,12 @@ public sealed class ParkedVehicleManager : MonoBehaviour
             }
             foreach (int id in new List<int>(roads.Keys))
                 if (!seen.Contains(id)) { roads.Remove(id); changed = true; }
-            if (!changed) yield break;
+            var camera = Camera.main;
+            var view = camera == null ? default : new VehicleModelResolver.InstanceView(camera);
+            if (!changed && !view.Changed(lastView)) yield break;
             // Row 0 of a model holds every placement; row 1 + c holds those painted with VehiclePaint color c.
             int rows = 1 + VehiclePaint.Colors.Count;
-            var placements = new List<Matrix4x4>[models.Count * rows];
-            for (int i = 0; i < placements.Length; i++) placements[i] = new List<Matrix4x4>();
+            var placements = new Dictionary<(int model, DrawLod lod), List<Matrix4x4>[]>();
             foreach (var entry in roads)
             {
                 if (!Eligible(paths.GetPathData(entry.Key)) || ObjectVisibilityFilter.IsHidden(InputObjectType.PATH, entry.Key)) continue;
@@ -196,21 +198,25 @@ public sealed class ParkedVehicleManager : MonoBehaviour
                     var p = road.slots[i];
                     if (Utils.XZDistanceSquared(p.position, center) > Radius * Radius) continue;
                     var matrix = Matrix4x4.TRS(p.position, p.rotation, Vector3.one);
-                    placements[p.model * rows].Add(matrix);
+                    var lod = road.repair ? DrawLod.Normal : view.Select(renderModels[p.model].bounds, matrix);
+                    if (!placements.TryGetValue((p.model, lod), out var group))
+                        placements[(p.model, lod)] = group = new List<Matrix4x4>[rows];
+                    (group[0] ??= new List<Matrix4x4>()).Add(matrix);
                     // The slot's fixed priority keeps a parked car's color while counts and the camera change.
                     int paint = VehiclePaint.PickIndex(p.priority);
-                    if (paint >= 0) placements[p.model * rows + 1 + paint].Add(matrix);
+                    if (paint >= 0) (group[1 + paint] ??= new List<Matrix4x4>()).Add(matrix);
                 }
                 yield return RenderWorkScheduler.Continue;
             }
             var next = new List<Batch>();
-            for (int model = 0; model < models.Count; model++)
-            foreach (var part in renderModels[model].normal)
+            foreach (var (key, group) in placements)
+            foreach (var part in Parts(renderModels[key.model], key.lod))
             {
                 bool painted = rows > 1 && VehiclePaint.IsPaint(part.material);
                 for (int row = painted ? 1 : 0; row < (painted ? rows : 1); row++)
                 {
-                    var placed = placements[model * rows + row];
+                    var placed = group[row];
+                    if (placed == null) continue;
                     var drawn = painted ? new PropRenderModel.Part { mesh = part.mesh, submesh = part.submesh, local = part.local,
                         material = Paint(part.material, row - 1) } : part;
                     for (int start = 0; start < placed.Count; start += 511)
@@ -228,10 +234,14 @@ public sealed class ParkedVehicleManager : MonoBehaviour
                 }
             }
             batches = next;
+            lastView = view;
             lastCenter = center; hasCenter = true; forceRebatch = false;
         }
         finally { worker = null; }
     }
+
+    private static List<PropRenderModel.Part> Parts(PropRenderModel model, DrawLod lod) =>
+        lod == DrawLod.Close ? model.close : lod == DrawLod.Far ? model.far : model.normal;
 
     private Material Paint(Material source, int color)
     {

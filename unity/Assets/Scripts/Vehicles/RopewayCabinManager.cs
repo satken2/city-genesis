@@ -11,6 +11,9 @@ public sealed class RopewayCabinManager : MonoBehaviour
     const float Radius = 480f;
     readonly Dictionary<int, State> states = new();
     readonly List<Matrix4x4> cabinMatrices = new();
+    readonly List<Matrix4x4> closeCabins = new();
+    readonly List<Matrix4x4> farCabins = new();
+    VehicleModelResolver.InstanceView cabinView;
     readonly List<Matrix4x4> rotorMatrices = new();
     readonly List<Matrix4x4> supportMatrices = new();
     readonly Matrix4x4[] batch = new Matrix4x4[511];
@@ -176,7 +179,7 @@ public sealed class RopewayCabinManager : MonoBehaviour
         if (ModelManager.Instance == null) return false;
         PropRenderModel Load(string part) => new PropRenderModel(ModelManager.Instance.GetModel(part, true));
         if (cabin == null && ModelManager.Instance.GetModel("Models/Paths/p601/cabin", true) != null)
-            cabin = Load("Models/Paths/p601/cabin");
+            cabin = PropRenderModel.FromPath("Models/Paths/p601/cabin");
         if (rotor == null && ModelManager.Instance.GetModel("Models/Paths/p602/terminal_rotor", true) != null)
             rotor = Load("Models/Paths/p602/terminal_rotor");
         if (support == null && ModelManager.Instance.GetModel("Models/Paths/p602/terminal_support", true) != null)
@@ -209,7 +212,10 @@ public sealed class RopewayCabinManager : MonoBehaviour
 
     void LateUpdate()
     {
-        cabinMatrices.Clear(); rotorMatrices.Clear(); supportMatrices.Clear();
+        cabinMatrices.Clear(); closeCabins.Clear(); farCabins.Clear();
+        rotorMatrices.Clear(); supportMatrices.Clear();
+        var camera = Camera.main;
+        if (camera != null) cabinView = new VehicleModelResolver.InstanceView(camera);
         bool enabled = GameStateManager.Instance != null && GameStateManager.Instance.IsWorldVisible
             && (VisualModeHandler.Instance == null || VisualModeHandler.Instance.GetMode(InputObjectType.PATH) != VisualMode.MODE_HIDDEN);
         foreach (var state in states.Values)
@@ -239,7 +245,15 @@ public sealed class RopewayCabinManager : MonoBehaviour
                 rotorMatrices.Add(Matrix4x4.TRS(terminal.Center, terminal.Rotation * Quaternion.Euler(0, -angle, 0), Vector3.one));
             }
         }
-        Draw(cabin, cabinMatrices); Draw(rotor, rotorMatrices); Draw(support, supportMatrices);
+        if (camera == null) return;
+        if (cabin != null)
+        {
+            if (closeCabins.Count > 0) Draw(cabin.close, closeCabins, camera);
+            Draw(cabin.normal, cabinMatrices, camera);
+            Draw(cabin.far, farCabins, camera);
+        }
+        Draw(rotor?.normal, rotorMatrices, camera);
+        Draw(support?.normal, supportMatrices, camera);
     }
 
     bool RouteCurrent(RopewayNetwork.Route route)
@@ -272,14 +286,17 @@ public sealed class RopewayCabinManager : MonoBehaviour
             if ((p - center).sqrMagnitude > Radius * Radius) continue;
             t.y = 0;
             if (t.sqrMagnitude < .001f) continue;
-            cabinMatrices.Add(Matrix4x4.TRS(p, Quaternion.LookRotation(t, Vector3.up), Vector3.one));
+            var matrix = Matrix4x4.TRS(p, Quaternion.LookRotation(t, Vector3.up), Vector3.one);
+            var lod = cabin == null ? DrawLod.Normal : cabinView.Select(cabin.bounds, matrix);
+            var group = lod == DrawLod.Close ? closeCabins : lod == DrawLod.Far ? farCabins : cabinMatrices;
+            group.Add(matrix);
         }
     }
 
-    void Draw(PropRenderModel model, List<Matrix4x4> matrices)
+    void Draw(List<PropRenderModel.Part> parts, List<Matrix4x4> matrices, Camera camera)
     {
-        if (model == null || Camera.main == null) return;
-        foreach (var part in model.normal)
+        if (parts == null || matrices.Count == 0) return;
+        foreach (var part in parts)
         for (int start = 0; start < matrices.Count; start += batch.Length)
         {
             int count = Math.Min(batch.Length, matrices.Count - start);
@@ -290,7 +307,7 @@ public sealed class RopewayCabinManager : MonoBehaviour
                 var item = Utils.TransformBounds(part.mesh.bounds, batch[i]);
                 if (i == 0) bounds = item; else bounds.Encapsulate(item);
             }
-            var parameters = new RenderParams(part.material) { camera = Camera.main, worldBounds = bounds,
+            var parameters = new RenderParams(part.material) { camera = camera, worldBounds = bounds,
                 shadowCastingMode = ShadowCastingMode.On, receiveShadows = true };
             Graphics.RenderMeshInstanced(parameters, part.mesh, part.submesh, batch, count);
         }
