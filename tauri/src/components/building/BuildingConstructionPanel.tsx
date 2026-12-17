@@ -958,7 +958,7 @@ export function BuildingConstructionPanel({
   /* ---- Direct placement: fetch footprint preview and validity ---- */
 
   /**
- * In direct placement mode (non-null pickedPosition), request a rectangular footprint preview
+ * In direct placement mode (non-null pickedPosition), request a preview of the footprint built on the rectangular site
  * whenever variant, point, size, rotation, or floors change. Send the returned polygon to Unity's
  * 3D preview (edit_building:update_shape) and update buildingPreview for the 2D canvas.
  * Keep valid/invalid_reason. For resizable=false variants, the backend forces width/depth to
@@ -2257,7 +2257,8 @@ export function BuildingConstructionPanel({
 
       {/*
  * Direct-placement settings: floors plus frontage/depth/rotation, shown before point selection.
- * The footprint is the rectangle itself, so there is no coverage ratio. For resizable=false variants,
+ * The rectangle is the site; the core builds the footprint on it at the district's coverage ratio, so there is no
+ * coverage ratio input. For resizable=false variants,
  * fix width/depth (inputs disabled) and allow only rotation editing.
  */}
       {selectedVariantData && isDirectMode && (
