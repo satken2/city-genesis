@@ -1,5 +1,6 @@
 {
   "publicFacilities": {
+    "freeSupplyEnabled": "已开启无限免费供应。",
     "productionCapacity": "生产容量",
     "balance": "收支",
     "utilizationRate": "利用率",

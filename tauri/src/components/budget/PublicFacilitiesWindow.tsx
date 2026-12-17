@@ -8,7 +8,8 @@ import { describeError } from "../../utils/errors";
  * One tab per public service (products whose public_service is true in products_master), followed by the
  * logistics tab (LogisticsPane: trade hubs, freight stations and freight routes).
  *
- * Each public service tab uses a 2x2 grid:
+ * 無限・無料供給の対象は施設の能力が供給上限にならないため、設定の案内だけを表示する。
+ * Other public service tabs use a 2x2 grid:
  * - Top left: public service price controls, including method (fixed price / cost ratio), value
  *   (fixed price or cost multiplier), manufacturing cost, and charts for actual results,
  *   expected demand, and current facility capacity. Prices never fluctuate with the market;
@@ -503,6 +504,8 @@ export function PublicFacilitiesWindow({
 
       {activeTab === LOGISTICS_TAB ? (
         <LogisticsPane apiBaseUrl={apiBaseUrl} />
+      ) : activeProduct && serviceSupplies[activeProduct.id]?.free_supply ? (
+        <div className="pf-window__notice">{t("publicFacilities.freeSupplyEnabled")}</div>
       ) : (
         <div className="pf-window__content pf-window__content--service">
           <div className="pf-window__service">

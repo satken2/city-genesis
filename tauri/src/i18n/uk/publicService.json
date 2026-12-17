@@ -1,5 +1,6 @@
 {
   "publicFacilities": {
+    "freeSupplyEnabled": "Необмежене безкоштовне постачання ввімкнено.",
     "productionCapacity": "Виробнича потужність",
     "balance": "Баланс",
     "utilizationRate": "Завантаженість",

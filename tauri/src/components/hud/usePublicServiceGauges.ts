@@ -36,6 +36,7 @@ export type SupplyGauge = {
   capacity: number;
   /** Whether an active or constructing facility exists for this gauge (planned-only facilities excluded). */
   hasFacility: boolean;
+  freeSupply?: boolean;
 };
 
 type TradeTotals = { capacity: number; handling: number; hasFacility: boolean };
@@ -57,9 +58,9 @@ export function isSupplyMissing({ load, capacity }: SupplyGauge): boolean {
   return load !== null && capacity <= 0;
 }
 
-/** No active or constructing facility yet (display tray missing-facility card). Never missing before retrieval. */
-export function isFacilityMissing({ load, hasFacility }: SupplyGauge): boolean {
-  return load !== null && !hasFacility;
+/** 無限・無料供給で不足分が補われる品目は、施設がなくても建設を促さない。 */
+export function isFacilityMissing({ load, hasFacility, freeSupply }: SupplyGauge): boolean {
+  return load !== null && !freeSupply && !hasFacility;
 }
 
 /** Gauges in meter order: the public services, then trade. */
@@ -108,6 +109,7 @@ export function usePublicServiceGauges(apiBaseUrl: string, epochExecuting: boole
       load: supplies[id]?.demand ?? null,
       capacity: getPublicServiceCapacity(id, supplies),
       hasFacility: hasPublicServiceFacility(id, supplies),
+      freeSupply: supplies[id]?.free_supply,
     })),
     {
       id: TRADE_GAUGE,

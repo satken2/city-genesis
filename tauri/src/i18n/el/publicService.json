@@ -1,5 +1,6 @@
 {
   "publicFacilities": {
+    "freeSupplyEnabled": "Η απεριόριστη δωρεάν παροχή είναι ενεργοποιημένη.",
     "productionCapacity": "Παραγωγική ικανότητα",
     "balance": "Ισοζύγιο",
     "utilizationRate": "Βαθμός χρήσης",

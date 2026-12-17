@@ -1,5 +1,6 @@
 {
   "publicFacilities": {
+    "freeSupplyEnabled": "Bekalan percuma tanpa had diaktifkan.",
     "productionCapacity": "Kapasiti pengeluaran",
     "balance": "Imbangan",
     "utilizationRate": "Kadar penggunaan",

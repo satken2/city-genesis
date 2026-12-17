@@ -1,5 +1,6 @@
 {
   "publicFacilities": {
+    "freeSupplyEnabled": "Ubegrænset gratis forsyning er slået til.",
     "productionCapacity": "Produktionskapacitet",
     "balance": "Balance",
     "utilizationRate": "Udnyttelse",

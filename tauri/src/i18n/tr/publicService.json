@@ -1,5 +1,6 @@
 {
   "publicFacilities": {
+    "freeSupplyEnabled": "Sınırsız ücretsiz tedarik etkin.",
     "productionCapacity": "Üretim kapasitesi",
     "balance": "Gelir-gider",
     "utilizationRate": "Kullanım oranı",

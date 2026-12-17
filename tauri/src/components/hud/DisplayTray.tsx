@@ -11,8 +11,7 @@
  * In normal mode, where a missing City Hall also locks the HUD, a card above the tray names one basic facility the
  * city still lacks, in `MISSING_FACILITY_PRIORITY` order, and opens the building construction panel on click
  * (pre-selecting that facility's category when applicable).
- * A facility counts as missing when City Hall is absent or no active or constructing facility supplies it
- * (`isFacilityMissing`).
+ * 市役所の有無は直接判定し、品目別の警告は無限・無料供給と建設中の施設を考慮する `isFacilityMissing` に従う。
  * The card extends the window upward, so report the measured size through `resize_display_tray` as with the system
  * tray. Left-docked popups do not avoid the card and cover it.
  */

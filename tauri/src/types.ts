@@ -1057,6 +1057,8 @@ export type PublicServicePrice = {
  */
 export type PublicServiceSupply = {
   product_id: number;
+  /** 開始設定で無限・無料供給の対象になっているか。今期の補填実績には依存しない。 */
+  free_supply: boolean;
   /** Total capacity of active suppliers, scaled by the last epoch's climate yield (solar and wind fall below nominal). */
   supply_capacity: number;
   /** Count of supplying facilities under construction, updated at the end of each epoch. */

@@ -1,5 +1,6 @@
 {
   "publicFacilities": {
+    "freeSupplyEnabled": "الإمداد المجاني غير المحدود مفعّل.",
     "productionCapacity": "الطاقة الإنتاجية",
     "balance": "الإيرادات والنفقات",
     "utilizationRate": "معدل التشغيل",

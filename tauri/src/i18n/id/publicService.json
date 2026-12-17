@@ -1,5 +1,6 @@
 {
   "publicFacilities": {
+    "freeSupplyEnabled": "Pasokan gratis tanpa batas diaktifkan.",
     "productionCapacity": "Kapasitas produksi",
     "balance": "Neraca",
     "utilizationRate": "Tingkat operasi",

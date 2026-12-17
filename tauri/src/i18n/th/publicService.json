@@ -1,5 +1,6 @@
 {
   "publicFacilities": {
+    "freeSupplyEnabled": "เปิดใช้งานการจัดหาสินค้าฟรีไม่จำกัดแล้ว",
     "productionCapacity": "กำลังการผลิต",
     "balance": "รายรับรายจ่าย",
     "utilizationRate": "อัตราการใช้กำลังการผลิต",

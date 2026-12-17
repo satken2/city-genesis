@@ -1,5 +1,6 @@
 {
   "publicFacilities": {
+    "freeSupplyEnabled": "Onbeperkte gratis levering is ingeschakeld.",
     "productionCapacity": "Productiecapaciteit",
     "balance": "Saldo",
     "utilizationRate": "Bezettingsgraad",

@@ -1,5 +1,6 @@
 {
   "publicFacilities": {
+    "freeSupplyEnabled": "A korlátlan ingyenes ellátás be van kapcsolva.",
     "productionCapacity": "Termelési kapacitás",
     "balance": "Egyenleg",
     "utilizationRate": "Kihasználtság",

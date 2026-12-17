@@ -1,5 +1,6 @@
 {
   "publicFacilities": {
+    "freeSupplyEnabled": "Aprovizionarea gratuită nelimitată este activată.",
     "productionCapacity": "Capacitate de producție",
     "balance": "Sold",
     "utilizationRate": "Grad de utilizare",

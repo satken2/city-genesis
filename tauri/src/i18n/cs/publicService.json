@@ -1,5 +1,6 @@
 {
   "publicFacilities": {
+    "freeSupplyEnabled": "Neomezené bezplatné zásobování je zapnuté.",
     "productionCapacity": "Výrobní kapacita",
     "balance": "Bilance",
     "utilizationRate": "Vytížení",

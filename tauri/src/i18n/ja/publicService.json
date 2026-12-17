@@ -1,5 +1,6 @@
 {
   "publicFacilities": {
+    "freeSupplyEnabled": "無限・無料供給がオンになっています。",
     "productionCapacity": "生産キャパシティ",
     "balance": "収支",
     "utilizationRate": "稼働率",

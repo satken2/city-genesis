@@ -1,5 +1,6 @@
 {
   "publicFacilities": {
+    "freeSupplyEnabled": "O fornecimento gratuito e ilimitado está ativado.",
     "productionCapacity": "Capacidade de produção",
     "balance": "Saldo",
     "utilizationRate": "Taxa de utilização",

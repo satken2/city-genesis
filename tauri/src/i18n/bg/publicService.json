@@ -1,5 +1,6 @@
 {
   "publicFacilities": {
+    "freeSupplyEnabled": "Неограниченото безплатно снабдяване е включено.",
     "productionCapacity": "Производствен капацитет",
     "balance": "Баланс",
     "utilizationRate": "Натовареност",

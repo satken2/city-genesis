@@ -17,7 +17,7 @@ import {
   getPublicServiceInfrastructure,
   hasPublicServiceFacility,
 } from "../src/components/budget/publicServiceInfrastructure";
-import { isFacilityMissing, isSupplyMissing, sumTrade, TRADE_GAUGE } from "../src/components/hud/usePublicServiceGauges";
+import { isFacilityMissing, isSupplyMissing, sumTrade, TRADE_GAUGE, type SupplyGauge } from "../src/components/hud/usePublicServiceGauges";
 import type { LogisticsHub } from "../src/components/budget/LogisticsPane";
 import type { PublicFacilityAgent, PublicServiceSupply } from "../src/types";
 
@@ -25,7 +25,7 @@ const facility = (agent_id: number, production_capacity: number | null): PublicF
   agent_id, production_capacity, name: String(agent_id), variant: 1, status: 1, reserves: 0, balance: 0, utilization_rate: 0.5,
 });
 const supply = (product_id: number, facilities: PublicFacilityAgent[]): PublicServiceSupply => ({
-  product_id, facilities, supply_capacity: 10, production: 9, demand: 8,
+  product_id, free_supply: false, facilities, supply_capacity: 10, production: 9, demand: 8,
 });
 const supplies = {
   [PRODUCT_ELECTRICITY]: supply(PRODUCT_ELECTRICITY, [facility(1, 3000)]),
@@ -56,7 +56,7 @@ assert.equal(getPublicServiceCapacity(PRODUCT_ELECTRICITY, { [PRODUCT_ELECTRICIT
   "高圧側の容量が無い場合は供給上限も0になる");
 
 const row = (product_id: number, supply_capacity: number, constructing_count = 0): PublicServiceSupply => ({
-  product_id, supply_capacity, constructing_count, production: 0, demand: 0,
+  product_id, free_supply: false, supply_capacity, constructing_count, production: 0, demand: 0,
 });
 assert.equal(hasPublicServiceFacility(PRODUCT_ELECTRICITY, {
   [PRODUCT_ELECTRICITY]: row(PRODUCT_ELECTRICITY, 0, 1),
@@ -95,6 +95,14 @@ assert.deepEqual(sumTrade([
   hub(2, 402, STATUS_CONSTRUCTING, 200),
 ]), { capacity: 100, handling: 20, hasFacility: true }, "メーター用の能力と取扱量は稼働中だけで集計する");
 
+const missingService = { load: 0, capacity: 0, hasFacility: false };
+const gauges: SupplyGauge[] = [
+  { ...missingService, id: PRODUCT_ELECTRICITY, freeSupply: true },
+  { ...missingService, id: PRODUCT_WATER_SUPPLY, freeSupply: false },
+  { ...missingService, id: TRADE_GAUGE },
+];
+assert.deepEqual(gauges.filter(isFacilityMissing).map(gauge => gauge.id), [PRODUCT_WATER_SUPPLY, TRADE_GAUGE],
+  "電力だけ無限・無料供給なら水道と輸出入の警告は残る");
 assert.equal(isSupplyMissing({ id: TRADE_GAUGE, load: 0, capacity: 0, hasFacility: true }), true, "建設中のみではメーターは×のまま");
 assert.equal(isFacilityMissing({ id: TRADE_GAUGE, load: 0, capacity: 0, hasFacility: true }), false, "建設中があれば警告カードは消える");
 assert.equal(isFacilityMissing({ id: TRADE_GAUGE, load: null, capacity: 0, hasFacility: false }), false, "取得前は欠如にしない");

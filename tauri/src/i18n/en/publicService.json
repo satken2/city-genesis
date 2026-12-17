@@ -1,5 +1,6 @@
 {
   "publicFacilities": {
+    "freeSupplyEnabled": "Unlimited free supply is enabled.",
     "productionCapacity": "Production capacity",
     "balance": "Balance",
     "utilizationRate": "Utilization",

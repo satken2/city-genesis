@@ -1,5 +1,6 @@
 {
   "publicFacilities": {
+    "freeSupplyEnabled": "Đã bật chế độ cung cấp miễn phí không giới hạn.",
     "productionCapacity": "Công suất sản xuất",
     "balance": "Thu chi",
     "utilizationRate": "Tỷ lệ vận hành",

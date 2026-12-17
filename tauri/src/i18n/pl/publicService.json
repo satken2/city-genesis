@@ -1,5 +1,6 @@
 {
   "publicFacilities": {
+    "freeSupplyEnabled": "Nieograniczone darmowe dostawy są włączone.",
     "productionCapacity": "Zdolność produkcyjna",
     "balance": "Bilans",
     "utilizationRate": "Wykorzystanie",

@@ -6,7 +6,7 @@ assert.equal(epochsToYears(1, 30) * 12, 1, "30日分は1か月として表示す
 assert.equal(epochsToYears(360 / 7, 7), 1, "7日進行も仮想暦の年数に換算する");
 assert.equal(epochsToYears(-24, 30), -2, "過去の履歴は現在からの負の年数で表示する");
 
-const supply = (demand: number, capacity = 200) => ({ product_id: 303, demand, production: demand - 5, supply_capacity: capacity });
+const supply = (demand: number, capacity = 200) => ({ product_id: 303, free_supply: false, demand, production: demand - 5, supply_capacity: capacity });
 const epochs = Array.from({ length: 80 }, (_, i) => i + 1);
 const history = {
   product_id: 303,

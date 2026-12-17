@@ -88,6 +88,10 @@
   padding-inline-end: 0.5rem;
 }
 
+.pf-window__notice {
+  margin: auto;
+}
+
 .pf-window__loading,
 .pf-window__error {
   display: flex;
