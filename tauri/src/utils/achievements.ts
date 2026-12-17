@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 import type { TFunction } from "i18next";
 import { buildApiUrl, fetchApi } from "./api";
 
@@ -27,13 +28,23 @@ export async function takeUnlockedAchievements(apiBaseUrl: string): Promise<Unlo
 
 /**
  * Open the achievement window and copy the player profile's achievements to Steam at the same moment,
- * so the in-game window and Steam's notification appear together.
+ * so the in-game window and Steam's notification appear together. 実績のウィンドウが閉じたら(一括で閉じた場合も)解決する。
  */
 export async function showUnlockedAchievements(achievements: UnlockedAchievement[]): Promise<void> {
   if (achievements.length === 0) return;
-  await invoke("open_registered_window", {
-    windowType: "achievement_unlocked",
-    params: { extra: { achievements, openedAt: Date.now() } },
+  let markClosed!: () => void;
+  const closed = new Promise<void>((resolve) => { markClosed = resolve; });
+  const unlisten = await listen<{ window_type: string | null }>("popup-closed", (event) => {
+    if (event.payload.window_type === "achievement_unlocked") markClosed();
   });
-  await invoke("sync_steam_achievements");
+  try {
+    await invoke("open_registered_window", {
+      windowType: "achievement_unlocked",
+      params: { extra: { achievements, openedAt: Date.now() } },
+    });
+    await invoke("sync_steam_achievements").catch(console.error);
+    await closed;
+  } finally {
+    unlisten();
+  }
 }

@@ -563,14 +563,14 @@ function placePopup(label: string, placement: Placement, maximized: boolean): vo
 }
 
 /**
- * 都市を切り替えたら同期・日没の待機を解放する。UIは実行IDの失効を確認し、古い計算や結果表示へ進まない。
+ * 都市を切り替えたら同期・花火の待機を解放する。UIは実行IDの失効を確認し、古い計算や結果表示へ進まない。
  */
 export function cancelEpochPresentation(): void {
   const id = state.epochPresentationId;
   if (id !== null) {
     finishEpochPresentation(id);
     emit("epoch:ready", { id });
-    emit("epoch:darkened", { id });
+    emit("epoch:fireworks_done", { id });
   }
 }
 
@@ -686,6 +686,8 @@ export function closeWindowByLabel(label: string): void {
   }
   syncSystemMenuState(false);
   emitTo("tutorial", "tutorial:window_visibility", { label, window: windowType, entity: entityId, visible: false });
+  // 閉じるのを待つ呼び出し元へ。閉じるボタンだけでなく、一括で閉じた場合も届く。
+  emit("popup-closed", { window_type: windowType });
   emitTo("hintbar", "hintbar:set-text", { owner: label, text: "" });
   startPostIntroGuidesIfDue();
 }

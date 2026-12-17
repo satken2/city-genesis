@@ -45,21 +45,21 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
   cleanup.forEach((fn) => fn?.());
 }
 
-// 計算前の同期と計算後の日没を別々に待ち、実行IDの照合・通信失敗時の解放を両方で検査する。
+// 計算前の同期と花火の打ち終わりを別々に待ち、実行IDの照合・通信失敗時の解放を両方で検査する。
 {
   const source = await readFile(new URL("../src/utils/epochPresentation.ts", import.meta.url), "utf8");
   const code = ts.transpileModule(source, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
   }).outputText;
-  for (const stage of ["prepare", "sunset"]) for (const scenario of ["connected", "disconnected", "timeout", "send-error"]) {
+  for (const stage of ["prepare", "fireworks"]) for (const scenario of ["connected", "disconnected", "timeout", "send-error"]) {
     let listener, eventName, timeout, unsubscribed = 0, completed = false;
-    const command = stage === "prepare" ? "begin_epoch_presentation" : "begin_epoch_sunset";
+    const command = stage === "prepare" ? "begin_epoch_presentation" : "begin_epoch_fireworks";
     const exports = {};
     vm.runInNewContext(code, {
       exports, console, crypto: { randomUUID: () => "epoch-id" },
       setTimeout: (fn) => { timeout = fn; return 1; }, clearTimeout: () => {},
       require: (name) => name.endsWith("/core") ? { invoke: async (requested, args) => {
-        assert.equal(eventName, requested === "begin_epoch_sunset" ? "epoch:darkened" : "epoch:ready");
+        assert.equal(eventName, requested === "begin_epoch_fireworks" ? "epoch:fireworks_done" : "epoch:ready");
         if (requested !== command) return true;
         if (scenario === "send-error") throw new Error("IPC unavailable");
         return scenario !== "disconnected";
@@ -68,16 +68,16 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       } } : { logInfoToFile: () => {} },
     });
     let presentation;
-    if (stage === "sunset") {
+    if (stage === "fireworks") {
       presentation = await exports.beginEpochPresentation();
       listener({ payload: { id: "epoch-id" } });
       await presentation.ready;
       unsubscribed = 0;
     }
     if (scenario === "send-error") {
-      await assert.rejects(stage === "prepare" ? exports.beginEpochPresentation() : presentation.sunset(), /IPC unavailable/);
+      await assert.rejects(stage === "prepare" ? exports.beginEpochPresentation() : presentation.fireworks(), /IPC unavailable/);
     } else {
-      const ready = stage === "prepare" ? (await exports.beginEpochPresentation()).ready : presentation.sunset();
+      const ready = stage === "prepare" ? (await exports.beginEpochPresentation()).ready : presentation.fireworks();
       void ready.then(() => { completed = true; });
       await flush();
       if (scenario !== "disconnected") {
@@ -92,21 +92,23 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
   }
 }
 
-// 計算の成功後だけ日没を始め、暗転の応答より先に再取得・結果表示へ進まない。
-// 結果はカードへ渡し、祝い・実績・拡張提案を出してから、結果の確認を待たずに演出を終える。
+// 計算の成功後に完了を知らせて夜のまま再取得する。実績があれば花火の応答と実績の表示を閉じるのを待ってから、
+// 結果をカードへ渡し、祝い・拡張提案を出して、結果の確認を待たずに演出を終える。
 // 計算が終わったら、設定で止めていなければ自動保存を1回要求する。
 {
   const source = await readFile(new URL("../src/utils/epochExecution.ts", import.meta.url), "utf8");
   const code = ts.transpileModule(source, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
   }).outputText;
-  for (const scenario of ["success", "failure", "population-limit", "no-report", "cancel-sunset", "sunset-error", "cancel-achievements", "result-error", "autosave-off"]) {
+  for (const scenario of ["success", "failure", "population-limit", "no-report", "cancel-complete", "complete-error", "cancel-achievements", "result-error", "autosave-off", "achievements", "cancel-fireworks"]) {
     const calls = [], playedSounds = [], notices = [], exports = {};
     const wishlistLink = { url: "steam-store-url", labelKey: "common.wishlistOnSteam" };
-    let resolveReady, resolveCore, resolveSunset, current = true, reloads = 0, finishes = 0, notifications = 0, autosaves = 0;
+    const unlocks = scenario === "achievements" || scenario === "cancel-fireworks";
+    let resolveReady, resolveCore, resolveFireworks, resolveClosed, current = true, reloads = 0, finishes = 0, notifications = 0, autosaves = 0;
     const ready = new Promise(resolve => { resolveReady = resolve; });
     const core = new Promise(resolve => { resolveCore = resolve; });
-    const sunset = new Promise(resolve => { resolveSunset = resolve; });
+    const fireworks = new Promise(resolve => { resolveFireworks = resolve; });
+    const closed = new Promise(resolve => { resolveClosed = resolve; });
     vm.runInNewContext(code, {
       exports, console: { error: () => {} },
       require: (name) => {
@@ -119,11 +121,13 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
           return {
             id: "epoch-id", ready, isCurrent: async () => current,
             hideProgress: async () => { calls.push("hide-progress"); },
-            sunset: async () => {
-              calls.push("sunset");
-              if (scenario === "sunset-error") throw new Error("IPC unavailable");
-              await sunset;
+            complete: async () => {
+              calls.push("complete");
+              if (scenario === "cancel-complete") current = false;
+              if (scenario === "complete-error") throw new Error("IPC unavailable");
+              return true;
             },
+            fireworks: async () => { calls.push("fireworks"); await fireworks; },
             finish: async () => { finishes++; calls.push("finish"); },
           };
         } };
@@ -139,8 +143,11 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
         };
         if (name === "./ipc") return { sendSessionReload: async () => { reloads++; calls.push("reload"); } };
         if (name === "./achievements") return {
-          takeUnlockedAchievements: async () => { if (scenario === "cancel-achievements") current = false; return []; },
-          showUnlockedAchievements: async () => { calls.push("achievements"); },
+          takeUnlockedAchievements: async () => {
+            if (scenario === "cancel-achievements") current = false;
+            return unlocks ? [{ id: "a", polygon: null }] : [];
+          },
+          showUnlockedAchievements: async () => { calls.push("achievements"); await closed; },
         };
         if (name === "./notification") return { showNotification: async () => { notifications++; } };
         if (name === "./playSound") return { playSound: (src) => { playedSounds.push(src); } };
@@ -193,29 +200,28 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       ],
     });
     await flush();
-    if (scenario !== "sunset-error") {
-      assert.deepEqual(calls, ["compute", "hide-progress", "sunset"]);
-      assert.equal(reloads, 0);
+    if (unlocks) {
+      assert.deepEqual(calls, ["compute", "hide-progress", "complete", "reload", "fireworks"]);
+      if (scenario === "cancel-fireworks") current = false;
+      resolveFireworks();
+      await flush();
+      if (scenario === "achievements") {
+        assert.deepEqual(calls.slice(-2), ["fireworks", "achievements"]);
+        assert.equal(finishes, 0);
+        resolveClosed();
+      }
     }
-    if (scenario === "cancel-sunset") current = false;
-    resolveSunset();
     const cancelled = scenario.startsWith("cancel-");
     assert.equal(await outcome, cancelled ? "superseded" : "completed");
-    assert.equal(reloads, scenario === "cancel-sunset" ? 0 : 1);
+    assert.deepEqual(calls.slice(0, 3), ["compute", "hide-progress", "complete"]);
+    assert.equal(reloads, scenario === "cancel-complete" ? 0 : 1);
+    assert.equal(calls.includes("achievements"), scenario === "achievements");
     assert.equal(calls.includes("epoch:result"), !cancelled && scenario !== "no-report");
     assert.equal(finishes, cancelled ? 0 : 1);
     assert.equal(autosaves, scenario === "autosave-off" ? 0 : 1);
-    if (scenario === "success") {
-      assert.deepEqual(calls.slice(-7), [
-        "epoch:result",
-        "quest_complete",
-        "achievements",
-        "city_expansion_proposal",
-        "city_facility_proposal:303",
-        "city_facility_proposal:education",
-        "finish",
-      ]);
-    }
+    const results = ["epoch:result", "quest_complete", "city_expansion_proposal", "city_facility_proposal:303", "city_facility_proposal:education", "finish"];
+    if (scenario === "success") assert.deepEqual(calls, ["compute", "hide-progress", "complete", "reload", ...results]);
+    if (scenario === "achievements") assert.deepEqual(calls, ["compute", "hide-progress", "complete", "reload", "fireworks", "achievements", ...results]);
   }
 }
 // ブラウザ版も同じ要求と応答を中継し、古い実行IDと未接続時の送信を除外する。
@@ -236,14 +242,16 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
   }).outputText, { exports, console, require: name => modules[name] ?? {} });
   assert.equal(await exports.runCommand("cockpit", "begin_epoch_presentation", { id: "web-epoch" }), true);
   assert.equal(actions[0].action, "epoch:prepare");
-  assert.equal(await exports.runCommand("cockpit", "begin_epoch_sunset", { id: "old" }), false);
+  assert.equal(await exports.runCommand("cockpit", "begin_epoch_fireworks", { id: "old" }), false);
   assert.equal(actions.length, 1);
-  assert.equal(await exports.runCommand("cockpit", "begin_epoch_sunset", { id: "web-epoch" }), true);
-  assert.equal(actions[1].action, "epoch:sunset");
-  assert.equal(actions[1].params.id, "web-epoch");
+  assert.equal(await exports.runCommand("cockpit", "notify_epoch_completed", { id: "web-epoch" }), true);
+  assert.equal(actions[1].action, "epoch:completed");
+  assert.equal(await exports.runCommand("cockpit", "begin_epoch_fireworks", { id: "web-epoch" }), true);
+  assert.equal(actions[2].action, "epoch:fireworks");
+  assert.equal(actions[2].params.id, "web-epoch");
   state.graphicConnected = false;
-  assert.equal(await exports.runCommand("cockpit", "begin_epoch_sunset", { id: "web-epoch" }), false);
-  assert.equal(actions.length, 2);
+  assert.equal(await exports.runCommand("cockpit", "begin_epoch_fireworks", { id: "web-epoch" }), false);
+  assert.equal(actions.length, 3);
 
   const ipcSource = await readFile(new URL("../web/shell/ipc.ts", import.meta.url), "utf8");
   const ipcSandbox = { exports: {}, console, queueMicrotask, require: name => modules[name] ?? {} };
@@ -253,12 +261,12 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
   ipcSandbox.exports.installGraphicBridge();
   events.length = 0;
   state.graphicConnected = true;
-  for (const event of ["epoch:ready", "epoch:darkened"]) {
+  for (const event of ["epoch:ready", "epoch:fireworks_done"]) {
     ipcSandbox.__genesisGraphicBridge.receive(JSON.stringify({ event, payload: { id: "old" } }));
     ipcSandbox.__genesisGraphicBridge.receive(JSON.stringify({ event, payload: { id: "web-epoch" } }));
   }
   await flush();
-  assert.deepEqual(events.map(item => item.event), ["epoch:ready", "epoch:darkened"]);
+  assert.deepEqual(events.map(item => item.event), ["epoch:ready", "epoch:fireworks_done"]);
 }
 
 // useEpochClock は受信リスナーの登録完了を待ってから clock:set を送り、都市開始時の 2 連送信(stopped: true→false)を起こさない。
@@ -604,4 +612,4 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
   }
 }
 
-console.log("PASS: Tips manual start, correlated stage replies, computation/sunset/card/finish order, recovery, epoch clock sync and Web IPC");
+console.log("PASS: Tips manual start, correlated stage replies, computation/fireworks/card/finish order, recovery, epoch clock sync and Web IPC");

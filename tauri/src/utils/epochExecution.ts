@@ -68,8 +68,9 @@ export const EPOCH_RESULT_EVENT = "epoch:result";
  * 実行開始から演出の終わりまでHUDとワールドの操作を止め、計算中は街と進捗を表示する。
  * Unityが計算中にコアへ問い合わせず描画できるよう、都市の写しの同期完了を待って計算を始める。
  * 計算が終わったら、設定で止めていなければ都市の自動保存を裏で要求する(保存中の表示はシステムトレイ)。
- * 計算完了後に暗転を待って都市を再取得し、結果をカードへ渡し、クエスト達成の祝い・実績・道路網拡張の提案を
- * 出して演出を終える。演出が終わるとUnityは日の出へ進む。結果の確認は待たない。
+ * 計算が終わったら夜のまま都市を再取得する。実績を解除していれば花火を打ち上げてから実績を出し、閉じるまで待つ。
+ * その後に結果をカードへ渡し、クエスト達成の祝い・道路網拡張の提案を出して演出を終える。演出が終わるとUnityは
+ * 日の出へ進む。結果と提案の確認は待たない。
  *
  * 拒否・通信失敗では演出を解除して理由を通知する。未認証の人口上限では、再試行用の確認画面を閉じて
  * Steam ストアへのボタンがあるお知らせを表示する。onStartedは実行の確定時に呼ぶ。
@@ -99,7 +100,7 @@ export async function executeEpochs(options: {
     if ((await loadAppSettings().catch(() => null))?.autosave !== false) void requestSave({ kind: "autosave" });
     await presentation.hideProgress();
     // 計算済みの結果は、Unityへの演出要求が失敗した場合も表示する。
-    await presentation.sunset().catch(console.error);
+    await presentation.complete().catch(console.error);
     if (!await presentation.isCurrent()) return "superseded";
     await sendSessionReload().catch(console.error);
     logInfoToFile(`epoch execution: done epoch=${data.epoch ?? "?"}`);
@@ -110,6 +111,12 @@ export async function executeEpochs(options: {
       return [];
     });
     if (!await presentation.isCurrent()) return "superseded";
+    if (achievements.length > 0) {
+      await presentation.fireworks().catch(console.error);
+      if (!await presentation.isCurrent()) return "superseded";
+      await showUnlockedAchievements(achievements).catch(console.error);
+      if (!await presentation.isCurrent()) return "superseded";
+    }
     const failedQuests: QuestNotification[] = data.failed_quests ?? [];
     const toastQuests = quests.filter((q) => q.notify === "toast");
     for (const q of toastQuests) {
@@ -141,7 +148,6 @@ export async function executeEpochs(options: {
         params: { extra: { quests, openedAt: Date.now() } },
       });
     }
-    await showUnlockedAchievements(achievements).catch(console.error);
     if (data.expansion_proposal) {
       await invoke("open_registered_window", {
         windowType: "city_expansion_proposal",

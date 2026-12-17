@@ -6,6 +6,7 @@ using System.Collections.Generic;
 /// Singleton playing visual particle effects and 3D sound effects when building or road statuses change.
 /// Created by AppRoot.
 /// Subscribe to settings master x sfx volume via ambience:volume; remain silent until received.
+/// エポックで実績を解除したときの花火もここで打ち上げる。
 /// </summary>
 public class VisualEffectManager : MonoBehaviour
 {
@@ -55,9 +56,18 @@ public class VisualEffectManager : MonoBehaviour
     {
         // IpcClient may be replaced after Unity restart or late startup, so compare its reference each frame as CameraAmbience does.
         if (ipc == IpcClient.Instance) return;
-        if (ipc != null) ipc.OnAmbienceVolume -= SetVolume;
+        Unsubscribe();
         ipc = IpcClient.Instance;
-        if (ipc != null) ipc.OnAmbienceVolume += SetVolume;
+        if (ipc == null) return;
+        ipc.OnAmbienceVolume += SetVolume;
+        ipc.OnEpochFireworks += PlayEpochFireworks;
+    }
+
+    private void Unsubscribe()
+    {
+        if (ipc == null) return;
+        ipc.OnAmbienceVolume -= SetVolume;
+        ipc.OnEpochFireworks -= PlayEpochFireworks;
     }
 
     public void SetVolume(float value)
@@ -69,7 +79,7 @@ public class VisualEffectManager : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (ipc != null) ipc.OnAmbienceVolume -= SetVolume;
+        Unsubscribe();
         if (Instance == this) Instance = null;
     }
 
@@ -101,6 +111,29 @@ public class VisualEffectManager : MonoBehaviour
         StartCoroutine(DestroyAfterWorldSeconds(effect, FireEffectFactory.EXPLOSION_SECONDS));
         // Keep sound audible from the overview camera but silent on the opposite side of the city.
         Play3DSound(explosionSound, position, 80f, 1800f);
+    }
+
+    /// <summary>
+    /// 画面中央の地面を中心に花火を打ち上げ、FIREWORKS_SECONDS 後に UI へ返す。UIはその後に実績を表示する。
+    /// 地面が画面中央に無いときは打ち上げずに同じ時間で返す。
+    /// </summary>
+    private void PlayEpochFireworks(string id)
+    {
+        var view = CameraController.Instance;
+        if (view != null && view.TryGetViewCenter(out Vector3 center))
+        {
+            var effect = FireEffectFactory.CreateFireworks(Vector3.Distance(view.transform.position, center), transform);
+            Track(effect);
+            effect.transform.position = center;
+            StartCoroutine(DestroyAfterRealtime(effect, FireEffectFactory.FIREWORKS_LIFETIME_SECONDS));
+        }
+        StartCoroutine(AnswerFireworks(id));
+    }
+
+    private IEnumerator AnswerFireworks(string id)
+    {
+        yield return new WaitForSecondsRealtime(FireEffectFactory.FIREWORKS_SECONDS);
+        ipc?.EmitEpochFireworksDone(id);
     }
 
     public void ClearTransientEffects()

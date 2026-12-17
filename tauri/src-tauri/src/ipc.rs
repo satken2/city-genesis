@@ -796,7 +796,7 @@ pub fn handle_incoming_message(
             // 次のエポックまでの残り時間と周期の終わり。残り時間の表示とエポックの開始はコックピットが持つ。
             let _ = app.emit_to(window::LABEL_COCKPIT, &envelope.event, envelope.payload);
         }
-        "epoch:ready" | "epoch:darkened" => {
+        "epoch:ready" | "epoch:fireworks_done" => {
             let current = state.lock().epoch_presentation_id.clone();
             if current.is_some() && envelope.payload.get("id").and_then(|id| id.as_str()) == current.as_deref() {
                 let _ = app.emit(&envelope.event, envelope.payload);

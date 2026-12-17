@@ -42,7 +42,7 @@
  *   通常モードで誰も住んでいない間は、開始ボタンが押せるようになると、その上で揺れる吹き出しが開始を促す。
  *   進行中に残り1分を切ると警告アイコンと同じ赤点滅を始め、残り10秒を切ると1秒ごとに短い電子音を鳴らす。
  * - Epoch execution: from start until the simulation returns, an overlay covering the whole panel shows the core's
- *   progress (`epoch:progress_visible` from Rust). Afterwards the panel stays dimmed through the blackout until the
+ *   progress (`epoch:progress_visible` from Rust). Afterwards the panel stays dimmed through the night until the
  *   presentation finishes.
  *
  * This is the only HUD window guaranteed to exist once, so it owns BGM playback and opening windows for 3D

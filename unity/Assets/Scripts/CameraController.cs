@@ -1386,6 +1386,9 @@ public partial class CameraController : MonoBehaviour
         }
     }
 
+    /// <summary>画面中央に見えている地面の点。地面が画面中央に無ければ false。</summary>
+    public bool TryGetViewCenter(out Vector3 point) => TryGetRotationPivotPoint(out point, false);
+
     private Vector3 GetRotationPivotPoint()
     {
         return TryGetRotationPivotPoint(out Vector3 pivot, false)

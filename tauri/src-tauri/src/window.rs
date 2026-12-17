@@ -1330,13 +1330,13 @@ const EDIT_MODE_WINDOW_TYPES: &[&str] = &[
     "grading",
 ];
 
-/// 都市を切り替えたら同期・日没の待機を解放する。UIは実行IDの失効を確認し、古い計算や結果表示へ進まない。
+/// 都市を切り替えたら同期・花火の待機を解放する。UIは実行IDの失効を確認し、古い計算や結果表示へ進まない。
 pub fn cancel_epoch_presentation(app: &AppHandle, state: &SharedState) {
     let id = state.lock().epoch_presentation_id.clone();
     if let Some(id) = id {
         finish_epoch_presentation(app, state, &id);
         let _ = app.emit("epoch:ready", json!({"id": id}));
-        let _ = app.emit("epoch:darkened", json!({"id": id}));
+        let _ = app.emit("epoch:fireworks_done", json!({"id": id}));
     }
 }
 
@@ -1656,6 +1656,8 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
     let _ = app.emit_to("tutorial", "tutorial:window_visibility", serde_json::json!({
         "label": label, "window": window_type, "entity": entity_id, "visible": false
     }));
+    // 閉じるのを待つ呼び出し元へ。閉じるボタンだけでなく、一括で閉じた場合も届く。
+    let _ = app.emit("popup-closed", json!({ "window_type": window_type }));
     let _ = app.emit_to("hintbar", "hintbar:set-text", serde_json::json!({ "owner": label, "text": "" }));
     crate::start_post_intro_guides_if_due(app, state);
 

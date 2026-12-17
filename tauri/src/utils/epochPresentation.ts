@@ -32,8 +32,9 @@ export async function beginEpochPresentation() {
     id,
     isCurrent: () => invoke<boolean>("is_epoch_presentation_current", { id }),
     ready,
-    sunset: async () => {
-      const stage = await requestEpochStage(id, "epoch:darkened", "begin_epoch_sunset");
+    complete: () => invoke<boolean>("notify_epoch_completed", { id }),
+    fireworks: async () => {
+      const stage = await requestEpochStage(id, "epoch:fireworks_done", "begin_epoch_fireworks");
       await stage.ready;
     },
     hideProgress: async () => {

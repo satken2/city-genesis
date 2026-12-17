@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>
 /// Rendering time doubles as the epoch countdown: one cycle runs from the low morning sun over noon to sunset, waits at
 /// night for its last part, and the next epoch starts at its end (the UI sets the cycle length and whether time is stopped).
-/// エポックの計算中は夜で止め、昼に始めた計算では先に日没させる。計算が終わると暗転し、結果表示を待たずに翌朝へ移る。
+/// エポックの計算中は夜で止め、昼に始めた計算では先に日没させる。計算が終わっても夜のまま待ち、演出の終わりで翌朝へ昇る。
 /// 夜景の表示指定はこの時計に影響しない。
 /// </summary>
 public sealed class WeatherClock
@@ -15,15 +15,14 @@ public sealed class WeatherClock
     public const float NightFraction = 0.8f;      // Share of the cycle the sun takes to set; the rest of the countdown waits at night.
     public const float SunsetSeconds = 1f;
     public const float SunriseSeconds = 1.5f;
-    public const float FadeSeconds = 0.5f;
     public const float MaxElevation = 55f;        // Noon sun elevation (degrees).
     public const float BelowHorizon = 0.02f;      // Below-horizon travel after sunset/before sunrise, as a fraction of daytime duration.
     public const float NightPhase = 1f + BelowHorizon; // Where the sun rests at night.
     public const float LowestElevation = -6f;     // Lowest below-horizon elevation (degrees).
 
     /// <summary>
-    /// Day counts down, ending at night. Dusk sets the sun for a running epoch and holds the night until the epoch completes
-    /// and blacks out. Night holds the blackout until the presentation ends, and Dawn fades in to the next morning.
+    /// Day counts down, ending at night. Dusk sets the sun for a running epoch and holds the night until the epoch completes.
+    /// Night holds the completed epoch until the presentation ends, and Dawn raises the sun to the next morning.
     /// </summary>
     public enum Stage { Day, Dusk, Night, Dawn }
 
@@ -35,7 +34,6 @@ public sealed class WeatherClock
     /// <summary>Ambient lighting: 0=day, 1=night.</summary>
     public float Darkness { get; private set; }
 
-    public float FadeAlpha { get; private set; }
     public bool IsPresenting => Current != Stage.Day;
     public bool IsDarkening => Current == Stage.Dusk || Current == Stage.Night;
 
@@ -61,9 +59,9 @@ public sealed class WeatherClock
     public bool WorldPaused;
 
     private float elapsed; // Countdown position within the cycle: 0=morning, 1=its end.
-    private float progress, startPhase, startDarkness, startFadeAlpha;
+    private float progress, startPhase, startDarkness;
     private float sunsetLength; // The usual sunset takes SunsetSeconds; an already darker sky needs only the rest of it.
-    private float fadeFrom = -1f; // Dusk progress at which the epoch completed; negative while it still runs.
+    private bool completed; // The epoch of this Dusk has completed; a run ending without it returns to the countdown.
     private float stretch = 1f; // Today's slowdown from extensions, kept apart from CycleSeconds so a resent clock:set does not undo it.
     private bool dawnRequested;
 
@@ -115,15 +113,12 @@ public sealed class WeatherClock
                 break;
             case Stage.Dusk:
                 // A run that failed before completing returns to the countdown where it was.
-                if (fadeFrom < 0f && !epochExecuting) { Current = Stage.Day; ShowDay(); break; }
+                if (!completed && !epochExecuting) { Current = Stage.Day; ShowDay(); break; }
                 progress += seconds;
                 float sunset = progress >= sunsetLength ? 1f : Mathf.SmoothStep(0f, 1f, progress / sunsetLength);
                 Phase = Mathf.Lerp(startPhase, NightPhase, sunset);
                 Darkness = Mathf.Lerp(startDarkness, 1f, sunset);
-                if (fadeFrom < 0f) break;
-                float fade = Mathf.Clamp01((progress - Mathf.Max(fadeFrom, sunsetLength)) / FadeSeconds);
-                FadeAlpha = Mathf.Lerp(startFadeAlpha, 1f, Mathf.SmoothStep(0f, 1f, fade));
-                if (fade >= 1f) { Current = Stage.Night; Phase = NightPhase; Darkness = FadeAlpha = 1f; }
+                if (completed && sunset >= 1f) Current = Stage.Night;
                 break;
             case Stage.Night:
                 if (!dawnRequested) break;
@@ -134,11 +129,10 @@ public sealed class WeatherClock
                 return true;
             case Stage.Dawn:
                 progress += seconds;
-                FadeAlpha = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(progress / FadeSeconds));
                 float sunrise = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(progress / SunriseSeconds));
                 Phase = Mathf.Lerp(-BelowHorizon, DayStartPhase, sunrise);
                 Darkness = 1f - sunrise;
-                if (progress >= SunriseSeconds) { Current = Stage.Day; elapsed = 0f; ShowDay(); FadeAlpha = 0f; }
+                if (progress >= SunriseSeconds) { Current = Stage.Day; elapsed = 0f; ShowDay(); }
                 break;
         }
         return false;
@@ -155,13 +149,13 @@ public sealed class WeatherClock
         stretch *= (remaining + seconds) / remaining;
     }
 
-    /// <summary>The epoch completed: black out once the sun has set.</summary>
-    public void BeginNight()
+    /// <summary>The epoch completed: once the sun has set, the night waits for RequestDawn.</summary>
+    public void CompleteEpoch()
     {
         dawnRequested = false;
         stretch = 1f;
         if (!IsDarkening) BeginDusk();
-        if (Current == Stage.Dusk && fadeFrom < 0f) fadeFrom = progress;
+        completed = true;
     }
 
     public void RequestDawn()
@@ -175,7 +169,6 @@ public sealed class WeatherClock
         Current = Stage.Day;
         elapsed = 0f;
         ShowDay();
-        FadeAlpha = 0f;
         dawnRequested = false;
         stretch = 1f;
     }
@@ -193,10 +186,9 @@ public sealed class WeatherClock
         // A sun still below the horizon during sunrise moves to the west so the sunset does not cross the daytime sky.
         startPhase = Phase < 0f ? NightPhase : Phase;
         startDarkness = Darkness;
-        startFadeAlpha = FadeAlpha;
         sunsetLength = SunsetSeconds * (1f - Darkness);
         progress = 0f;
-        fadeFrom = -1f;
+        completed = false;
         Current = Stage.Dusk;
     }
 

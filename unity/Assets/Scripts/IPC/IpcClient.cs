@@ -139,12 +139,14 @@ public class IpcClient : MonoBehaviour
     }
     // Seconds the UI adds to the current cycle's remaining time.
     public event Action<float> OnClockExtend;
-    // End of an epoch's presentation (false): the city has been refetched after the sunset, or the run failed. The start arrives as OnEpochPrepare.
+    // End of an epoch's presentation (false): the results have been shown, or the run failed. The start arrives as OnEpochPrepare.
     public event Action<bool> OnEpochExecuting;
     // Start of an epoch execution (argument: execution ID). The UI starts the HTTP execution after EmitEpochReady returns the ID.
     public event Action<string> OnEpochPrepare;
-    // 計算完了後の暗転要求。開始時の同期とは区別し、描画済みの暗転をepoch:darkenedで返す。
-    public event Action<string> OnEpochSunset;
+    // 計算の完了。UIはこの後に都市を再取得させる。
+    public event Action<string> OnEpochCompleted;
+    // 計算で実績を解除したときの花火。打ち終えたら EmitEpochFireworksDone で返す。
+    public event Action<string> OnEpochFireworks;
     // From epoch:prepare until the presentation ends (epoch:executing false). Blocks world input; cleared on session switches and game end.
     public bool EpochExecuting { get; private set; }
     private string epochPresentationId;
@@ -998,10 +1000,16 @@ public class IpcClient : MonoBehaviour
                     OnEpochPrepare?.Invoke(epochPresentationId);
                     break;
 
-                case "epoch:sunset":
-                    string sunsetId = GetParamString(payload, "id");
-                    if (EpochExecuting && !string.IsNullOrEmpty(sunsetId) && sunsetId == epochPresentationId)
-                        OnEpochSunset?.Invoke(sunsetId);
+                case "epoch:completed":
+                    string completedId = GetParamString(payload, "id");
+                    if (EpochExecuting && !string.IsNullOrEmpty(completedId) && completedId == epochPresentationId)
+                        OnEpochCompleted?.Invoke(completedId);
+                    break;
+
+                case "epoch:fireworks":
+                    string fireworksId = GetParamString(payload, "id");
+                    if (EpochExecuting && !string.IsNullOrEmpty(fireworksId) && fireworksId == epochPresentationId)
+                        OnEpochFireworks?.Invoke(fireworksId);
                     break;
 
                 case "view:set_grid":
@@ -1880,9 +1888,9 @@ public class IpcClient : MonoBehaviour
         SendEnvelope("epoch:ready", new Dictionary<string, object> { ["id"] = id });
     }
 
-    public void EmitEpochDarkened(string id)
+    public void EmitEpochFireworksDone(string id)
     {
-        SendEnvelope("epoch:darkened", new Dictionary<string, object> { ["id"] = id });
+        SendEnvelope("epoch:fireworks_done", new Dictionary<string, object> { ["id"] = id });
     }
 
     /// <summary>
