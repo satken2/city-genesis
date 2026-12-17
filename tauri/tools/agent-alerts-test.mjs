@@ -178,6 +178,16 @@ assert.equal(
   "海上区画は接道を持たないため対象外",
 );
 assert.equal(
+  evaluateRoadAccessWarning({ ...landBuilding, parcel_type: constants.PARCEL_TEMPORARY, front_path_id: 12, front_path_distance: 100 }),
+  null,
+  "暫定利用区画は道路から離れていても対象外",
+);
+assert.equal(
+  evaluateRoadAccessWarning({ ...landBuilding, parcel_type: constants.PARCEL_TEMPORARY, front_path_id: -1, front_path_distance: 0 }),
+  null,
+  "暫定利用区画は接道がなくても対象外",
+);
+assert.equal(
   evaluateRoadAccessWarning({ ...landBuilding, variant: constants.GRADING_VARIANTS[0], front_path_distance: 50 }),
   null,
   "造成工事は対象外",

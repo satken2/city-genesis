@@ -6,6 +6,7 @@ import {
   GOODS_INFRASTRUCTURE,
   GOODS_TRANSIT,
   GRADING_VARIANTS,
+  PARCEL_TEMPORARY,
   PARCEL_WATER,
   PATH_ELECTRICITY,
   PATH_MONORAIL,
@@ -77,7 +78,7 @@ export function buildingWarningMask(
 /**
  * 建物の立地区画が道路から離れすぎているか(または接道道路がないか)を判定する。
  * コアが計算済みの接道距離(front_path_distance)と接道ID(front_path_id)のみを使い、
- * 接道を持たない海上区画(PARCEL_WATER)と造成工事は対象外とする。
+ * 接道を持たない海上区画(PARCEL_WATER)、暫定利用区画(PARCEL_TEMPORARY)、造成工事は対象外とする。
  */
 export function evaluateRoadAccessWarning(
   agent: Pick<
@@ -87,7 +88,7 @@ export function evaluateRoadAccessWarning(
 ): RoadAccessWarning | null {
   if (!agent.is_bd || (agent.parcel_id ?? 0) <= 0) return null;
   if (GRADING_VARIANTS.includes(agent.variant)) return null;
-  if (agent.parcel_type === PARCEL_WATER) return null;
+  if (agent.parcel_type === PARCEL_WATER || agent.parcel_type === PARCEL_TEMPORARY) return null;
   if (agent.front_path_id == null && agent.front_path_distance == null) return null;
   if (agent.front_path_id != null && agent.front_path_id <= 0) {
     return { kind: "noRoad" };

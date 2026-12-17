@@ -182,7 +182,7 @@ public class RemovalManager : MonoBehaviour
             {
                 if (_parcelManager == null) _parcelManager = FindAnyObjectByType<ParcelManager>();
                 ParcelSummary s = _parcelManager != null ? _parcelManager.GetParcelSummary(id) : null;
-                return s != null && s.usage_id == Constants.VALUE_NONE;
+                return s != null && s.parcel_type != Constants.PARCEL_TEMPORARY && s.usage_id == Constants.VALUE_NONE;
             }
             case InputObjectType.BUILDING:
             {

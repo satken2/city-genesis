@@ -745,10 +745,30 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
         return parcelData.usage_id;
     }
 
+    /// <summary>
+    /// 暫定利用区画(PARCEL_TEMPORARY)かどうかを返す。
+    /// </summary>
+    private static bool IsTemporaryParcel(ParcelSummary parcelData)
+    {
+        return parcelData != null && parcelData.parcel_type == Constants.PARCEL_TEMPORARY;
+    }
+
     internal void CreateOrUpdateParcelObject(ParcelSummary parcelData)
     {
         float[][] polygon = parcelData.GetPolygonArray();
         float[] centerPoint = parcelData.GetCenterPointArray();
+
+        // 暫定利用区画は建物描画や車両・歩行者参照のためのデータと空間索引だけを保持し、
+        // GameObject・Collider・区画線を作らないことで描画・ハイライト・選択対象から一括で外す。
+        if (IsTemporaryParcel(parcelData))
+        {
+            if (parcelObjectsCache.ContainsKey(parcelData.parcel_id))
+            {
+                RemoveParcel(parcelData.parcel_id);
+            }
+            RegisterConvertedParcelData(parcelData, polygon, centerPoint);
+            return;
+        }
 
         GameObject existingParcel = GetParcelObject(parcelData.parcel_id);
         bool needRecreate = false;
@@ -1725,6 +1745,9 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
     /// </summary>
     private Color? ResolveDataVisColor(int mode, VisualParcelStats stats, ParcelOutlineData outline, int parcelId)
     {
+        if (stats.parcel_type == Constants.PARCEL_TEMPORARY)
+            return null;
+
         switch (mode)
         {
             case VisualModeParcel.LAND_PRICE:
@@ -1812,6 +1835,8 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
     /// </summary>
     private bool IsBuildable(VisualParcelStats stats, int buildingTypeBit)
     {
+        if (stats.parcel_type == Constants.PARCEL_TEMPORARY)
+            return false;
         // City hall uses the public-building placement rules, which permit city-owned sites regardless of the zoning mask.
         if (BuildingPlanManager.SelectedVariant != Constants.VARIANT_CITY && (stats.allowed_bd_mask & buildingTypeBit) == 0)
             return false;

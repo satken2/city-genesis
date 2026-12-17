@@ -73,6 +73,70 @@ public static class BuildingPlacementQA
         cityAgent.GetSetMethod(true).Invoke(null, new object[] { null });
     }
 
+    static void CheckTemporaryParcelHidden(Component manager, IDictionary agentMaster)
+    {
+        var constants = source.GetType("Constants");
+        var farmType = (int)constants.GetField("BUILDING_FARM").GetValue(null);
+        var landType = (int)constants.GetField("PARCEL_LAND").GetValue(null);
+        var tempType = (int)constants.GetField("PARCEL_TEMPORARY").GetValue(null);
+        var valueNone = (int)constants.GetField("VALUE_NONE").GetValue(null);
+        var farm = Activator.CreateInstance(source.GetType("MasterDataStore+AgentMasterItem"));
+        Set(farm, "bd_type", (int?)farmType);
+        Set(farm, "parcel_type", (int?)tempType);
+        agentMaster[99997] = farm;
+        Call(manager, "SetBuildingVariant", 99997);
+
+        var parcels = Add("ParcelManager");
+        var tempParcel = Activator.CreateInstance(source.GetType("GeneratedModels.ParcelSummary"));
+        Set(tempParcel, "parcel_id", 501);
+        Set(tempParcel, "parcel_type", tempType);
+        Set(tempParcel, "allowed_bd_mask", farmType);
+        Set(tempParcel, "usage_id", valueNone);
+        Set(tempParcel, "land_price", 10000f);
+        Set(tempParcel, "center_point", new System.Collections.Generic.List<object> { 10f, 10f });
+        Set(tempParcel, "polygon", new System.Collections.Generic.List<object>
+        {
+            new System.Collections.Generic.List<object> { 0f, 0f },
+            new System.Collections.Generic.List<object> { 20f, 0f },
+            new System.Collections.Generic.List<object> { 20f, 20f },
+            new System.Collections.Generic.List<object> { 0f, 20f },
+        });
+        Call(parcels, "CreateOrUpdateParcelObject", tempParcel);
+        Check(Call(parcels, "GetParcelObject", 501) == null, "temporary parcel creates no selectable GameObject");
+        Check(((IList)Get(parcels, "outlines")).Count == 0, "temporary parcel creates no outline");
+        Check(Call(parcels, "GetParcelSummary", 501) != null, "temporary parcel retains cached summary");
+        Check((int)Call(parcels, "GetParcelIdAtPoint", new Vector3(10f, 0f, 10f)) == 501,
+            "temporary parcel retains spatial lookup for buildings and traffic");
+
+        var stats = Add("VisualParcelStats");
+        var parcelVisualMode = source.GetType("VisualModeParcel");
+        int filterFarm = (int)parcelVisualMode.GetField("FILTER_FARM").GetValue(null);
+        int landPriceMode = (int)parcelVisualMode.GetField("LAND_PRICE").GetValue(null);
+        Call(stats, "InitFrom", tempParcel);
+        Check(Call(parcels, "ResolveDataVisColor", filterFarm, stats, null, 501) == null,
+            "temporary parcel is not highlighted in buildable farm filter");
+        Check(Call(parcels, "ResolveDataVisColor", landPriceMode, stats, null, 501) == null,
+            "temporary parcel is excluded from data visualization");
+
+        var landParcel = Activator.CreateInstance(source.GetType("GeneratedModels.ParcelSummary"));
+        Set(landParcel, "parcel_id", 502);
+        Set(landParcel, "parcel_type", landType);
+        Set(landParcel, "allowed_bd_mask", farmType);
+        Call(stats, "InitFrom", landParcel);
+        Check(Call(parcels, "ResolveDataVisColor", filterFarm, stats, null, 502) != null,
+            "regular land parcel remains highlighted for farms");
+
+        var removal = Add("RemovalManager");
+        Set(removal, "_parcelManager", parcels);
+        int parcelObjType = (int)source.GetType("InputObjectType").GetField("PARCEL").GetValue(null);
+        Check(!(bool)Call(removal, "IsRemovable", parcelObjType, 501),
+            "temporary parcel is not removable as a parcel");
+
+        UnityEngine.Object.DestroyImmediate(removal.gameObject);
+        UnityEngine.Object.DestroyImmediate(stats.gameObject);
+        UnityEngine.Object.DestroyImmediate(parcels.gameObject);
+    }
+
     // Of the cursor's terrain-hover handling (OnTerrainHoverDirect), resolve only the position and snapping, excluding preview-mesh generation.
     static void Hover(object manager, Vector3 cursor)
     {
@@ -199,7 +263,7 @@ public static class BuildingPlacementQA
             Set(street, "width", 12f);
             Set(street, "frontage_allowed", true);
             ((IDictionary)Get(master, "pathMasterById"))[88888] = street;
-            master.GetType().GetProperty("IsInitialized").GetSetMethod(true).Invoke(master, new object[] { true });
+            Set(master, "backendInitialized", true);
             var manager = Add("BuildingPlanManager");
             Call(manager, "SetBuildingVariant", 99999);
             Call(manager, "SetNewBuildingMode");
@@ -249,6 +313,7 @@ public static class BuildingPlacementQA
             Mode(manager, "Free");
             Check(Property(manager, "PlacementMode").ToString() == "Parcel", "copy placement cannot leave parcel mode");
             CheckCityHallOwnership(manager, (IDictionary)Get(master, "agentMasterById"));
+            CheckTemporaryParcelHidden(manager, (IDictionary)Get(master, "agentMasterById"));
             Call(manager, "SetBuildingMode", false);
             Check(!(bool)Property(manager, "PlacementActive"), "ending construction disables placement controls");
             File.WriteAllText(report, $"PASS: {checks} Unity building placement state checks");

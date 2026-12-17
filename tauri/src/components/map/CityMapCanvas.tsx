@@ -116,6 +116,7 @@ import type { InterchangeListResponse, InterchangeSummary, MasterData } from "..
 import { decodeFloat16Array } from "../terrain/terrainData";
 import { ELEVATION_RAMP, buildTerrainHillshade, terrainReliefColor } from "../terrain/terrainRelief";
 import {
+  PARCEL_TEMPORARY,
   PATH_MOTORWAY,
   PATH_STREET,
   PATH_WALKWAY,
@@ -462,6 +463,8 @@ type ApiPolygonItem = {
   sub_buildings?: (SubBuildingPlacement & { floors?: number; height_per_floor?: number })[] | null;
   /** Parcels only: parcel ID, used for selection and matching caller-provided values. */
   parcel_id?: number;
+  /** Parcels only: parcel type (PARCEL_*). */
+  parcel_type?: number;
   /** Parcels only: adjoining path ID (0 or less if none) and which side of the road the parcel is on (PATH_SIDE_*; -1 if undetermined). */
   front_path_id?: number;
   front_path_side?: number;
@@ -2745,7 +2748,11 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
               } else if (kind === "parcels") {
                 const data = await fetchApi<{ parcels: ApiPolygonItem[] }>(url, { signal: abort.signal });
                 vec.parcels = data.parcels ?? [];
-                vec.parcelPath = buildPolygonPath(vec.parcels, false);
+                // 暫定利用区画は開発前の農地用の枠であり、通常区画の区画線レイヤーには描かない。
+                vec.parcelPath = buildPolygonPath(
+                  vec.parcels.filter((p) => p.parcel_type !== PARCEL_TEMPORARY),
+                  false,
+                );
 
               } else {
                 const data = await fetchApi<{ buildings: ApiPolygonItem[] }>(url, { signal: abort.signal });
