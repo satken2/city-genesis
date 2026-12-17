@@ -19,7 +19,7 @@ import { describeError } from "../../utils/errors";
  * Regulation fields are enabled only when restriction_override=true.
  * The Save button sends changes in a PATCH request.
  */
-import { PLAY_MODE_SCENARIO } from "../../constants";
+import { PLAY_MODE_READ_ONLY, PLAY_MODE_SCENARIO } from "../../constants";
 
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
@@ -31,6 +31,7 @@ import { buildApiUrl, fetchApi } from "../../utils/api";
 import { showNotification } from "../../utils/notification";
 import { resolveParcelIcon } from "../../utils/parcelIcon";
 import { usePlayMode } from "../../hooks/usePlayMode";
+import { useEpochExecuting } from "../../hooks/useEpochExecuting";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { pathTitleWithId } from "../../utils/pathTitle";
 import { InfoHeader } from "../common/InfoHeader";
@@ -94,13 +95,16 @@ export function ParcelDetailPanel({
   const { t, i18n } = useTranslation();
   const locale = resolveIntlLocale(i18n.language);
   const masterData = useMasterData();
-  const scenarioMode = usePlayMode(apiBaseUrl) === PLAY_MODE_SCENARIO;
+  const playMode = usePlayMode(apiBaseUrl);
+  const scenarioMode = playMode === PLAY_MODE_SCENARIO;
   const [parcelData, setParcelData] = useState<ParcelData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
+  const epochExecuting = useEpochExecuting(() => setRefreshKey((k) => k + 1));
+  const canEdit = playMode !== PLAY_MODE_READ_ONLY && !epochExecuting;
   const [cityAgentId, setCityAgentId] = useState<number | null>(null);
 
   /** Whether shape editing mode is active. */
@@ -221,6 +225,14 @@ export function ParcelDetailPanel({
     isEditingShapeRef.current = isEditingShape;
   }, [isEditingShape]);
 
+  useEffect(() => {
+    if (!canEdit && isEditingShapeRef.current) {
+      void sendEditParcelCancelShapeEdit();
+      setIsEditingShape(false);
+      setEditingPolygon(null);
+    }
+  }, [canEdit]);
+
   /**
  * On unmount, notify Unity to cancel editing if shape editing is active.
  * This prevents editing visuals such as vertices from remaining after the panel closes.
@@ -308,7 +320,7 @@ export function ParcelDetailPanel({
  * Save edits with a PATCH request.
  */
   async function handleSave() {
-    if (!parcelData || saving || !restrictionsChanged) return;
+    if (!parcelData || saving || !restrictionsChanged || !canEdit) return;
     setSaving(true);
     setSaveError(null);
 
@@ -354,7 +366,7 @@ export function ParcelDetailPanel({
  * to refetch district display and candidates.
  */
   async function handleSaveFrontPath() {
-    if (!parcelData || selectedFrontPathId === null) return;
+    if (!parcelData || selectedFrontPathId === null || !canEdit) return;
     setFrontPathSaving(true);
     setFrontPathSaveError(null);
 
@@ -382,7 +394,7 @@ export function ParcelDetailPanel({
  * independently of regulation and facing-path saving.
  */
   async function handleTogglePrivateConstruction(allowed: boolean) {
-    if (!parcelData) return;
+    if (!parcelData || !canEdit) return;
     setPrivateSaving(true);
     setPrivateSaveError(null);
     try {
@@ -452,11 +464,14 @@ export function ParcelDetailPanel({
         apiBaseUrl={apiBaseUrl}
         onActionPerformed={() => setRefreshKey((k) => k + 1)}
         cityAgentId={cityAgentId ?? -1}
+        disabled={!canEdit}
         isEditingShape={isEditingShape}
-        canConfirmEdit={editingPolygon != null && editingPolygon.length >= 3}
-        onStartEditShape={() => setIsEditingShape(true)}
+        canConfirmEdit={canEdit && editingPolygon != null && editingPolygon.length >= 3}
+        onStartEditShape={() => {
+          if (canEdit) setIsEditingShape(true);
+        }}
         onConfirmEditShape={async () => {
-          if (!editingPolygon || editingPolygon.length < 3) return;
+          if (!canEdit || !editingPolygon || editingPolygon.length < 3) return;
           // UI directly PATCHes shape changes to the backend, matching responsibilities in other construction panels.
           // On success, send finish_shape_edit so Unity resets editing state and redraws.
           try {
@@ -579,7 +594,7 @@ export function ParcelDetailPanel({
                       <select
                         className="parcel-front-path-select"
                         value={effectiveSelected}
-                        disabled={frontPathSaving}
+                        disabled={frontPathSaving || !canEdit}
                         onChange={(e) => {
                           const next = Number(e.target.value);
                           // Selecting the current facing path again restores unchanged state (null).
@@ -602,7 +617,7 @@ export function ParcelDetailPanel({
                       <button
                         type="button"
                         className="parcel-save-btn"
-                        disabled={selectedFrontPathId === null || frontPathSaving}
+                        disabled={selectedFrontPathId === null || frontPathSaving || !canEdit}
                         onClick={() => void handleSaveFrontPath()}
                       >
                         {frontPathSaving
@@ -641,7 +656,7 @@ export function ParcelDetailPanel({
             <input
               type="checkbox"
               checked={Boolean(parcelData.allow_private_construction)}
-              disabled={privateSaving}
+              disabled={privateSaving || !canEdit}
               onChange={(e) => void handleTogglePrivateConstruction(e.target.checked)}
             />
             {privateSaveError && <span className="parcel-save-error">{privateSaveError}</span>}
@@ -692,10 +707,10 @@ export function ParcelDetailPanel({
         title={t("parcel.restrictions", "建築規制")}
         values={restrictionValues}
         onChange={setRestrictionValues}
-        disabled={!restrictionOverride || saving}
+        disabled={!restrictionOverride || saving || !canEdit}
         onSave={() => void handleSave()}
         saving={saving}
-        saveDisabled={!restrictionsChanged}
+        saveDisabled={!restrictionsChanged || !canEdit}
         saveError={saveError}
       >
         <div className="parcel-restriction-header">
@@ -704,7 +719,7 @@ export function ParcelDetailPanel({
               type="checkbox"
               className="parcel-restriction-override-check"
               checked={restrictionOverride}
-              disabled={saving}
+              disabled={saving || !canEdit}
               onChange={(e) => setRestrictionOverride(e.target.checked)}
             />
             <span className="agent-detail-label">{t("parcel.restrictionOverride")}</span>
@@ -716,6 +731,7 @@ export function ParcelDetailPanel({
         <button
           className="property-edit-open-btn"
           type="button"
+          disabled={!canEdit}
           onClick={() => {
             void invoke("open_registered_window", {
               windowType: "property_edit",

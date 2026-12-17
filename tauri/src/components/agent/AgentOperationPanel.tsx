@@ -65,6 +65,7 @@ type AgentOperationPanelProps = {
   agent: AgentData;
   apiBaseUrl: string;
   onActionPerformed: () => void;
+  disabled?: boolean;
 };
 
 const PRE_CONSTRUCTION = new Set([STATUS_TEMPORARY, STATUS_SCHEDULED_CONSTRUCTION, STATUS_PENDING]);
@@ -75,6 +76,7 @@ export function AgentOperationPanel({
   agent,
   apiBaseUrl,
   onActionPerformed,
+  disabled = false,
 }: AgentOperationPanelProps) {
   const { t } = useTranslation();
   const masterData = useMasterData();
@@ -101,6 +103,7 @@ export function AgentOperationPanel({
     body?: Record<string, unknown>,
     notify: boolean = true,
   ): Promise<boolean> {
+    if (disabled) return false;
     setLoading(true);
     try {
       const res = await fetch(`${base}/api/v1/agents/${agent.agent_id}`, {
@@ -177,6 +180,7 @@ export function AgentOperationPanel({
   // Residents and employees inside are confirmed as accident deaths next epoch, reducing the city score.
   // This is irreversible and accidental use has a high cost, so always request confirmation first.
   async function handleExplode() {
+    if (disabled) return;
     const confirmed = await requestConfirm({
       titleKey: "agent.action.explodeTitle",
       message: t("agent.action.explodeConfirm"),
@@ -209,6 +213,7 @@ export function AgentOperationPanel({
   // STATUS_CONSTRUCTING. Work then consumes construction service goods just like normal construction,
   // and completion restores STATUS_ACTIVE and full durability.
   async function handleReconstruct() {
+    if (disabled) return;
     if (!(await confirmAgentAction(t, "rebuild", agent.name))) return;
     setLoading(true);
     try {
@@ -225,6 +230,8 @@ export function AgentOperationPanel({
     }
   }
 
+  const isDisabled = disabled || loading;
+
   if (isPreConstruction) {
     return (
       <div className="operation-panel">
@@ -232,7 +239,7 @@ export function AgentOperationPanel({
           className="operation-btn"
           type="button"
           title={t("agent.action.delete")}
-          disabled={loading || !agent.public_facility}
+          disabled={isDisabled || !agent.public_facility}
           onClick={() => void handleDelete()}
         >
           <img src={trashIcon} alt={t("agent.action.delete")} />
@@ -242,7 +249,7 @@ export function AgentOperationPanel({
             className="operation-btn"
             type="button"
             title={t("agent.action.edit")}
-            disabled={loading}
+            disabled={isDisabled}
             onClick={() => void openBuildingEdit(agent.agent_id)}
           >
             <img src={editIcon} alt={t("agent.action.edit")} />
@@ -293,7 +300,7 @@ export function AgentOperationPanel({
         className="operation-btn"
         type="button"
         title={t("agent.action.purchase")}
-        disabled={loading || !canPurchase}
+        disabled={isDisabled || !canPurchase}
         onClick={() => void handlePurchase()}
       >
         <img src={purchaseIcon} alt={t("agent.action.purchase")} />
@@ -303,7 +310,7 @@ export function AgentOperationPanel({
         type="button"
         title={agent.status === STATUS_SCHEDULED_DEMOLITION ? t("agent.action.cancelBulldoze") : t("agent.action.bulldoze")}
         data-guide="agent.demolish"
-        disabled={loading || !canBulldoze}
+        disabled={isDisabled || !canBulldoze}
         onClick={() => void handleBulldoze()}
       >
         <img src={bulldozeIcon} alt={t("agent.action.bulldoze")} />
@@ -312,7 +319,7 @@ export function AgentOperationPanel({
         className="operation-btn"
         type="button"
         title={t("agent.action.pause")}
-        disabled={loading || !canPause}
+        disabled={isDisabled || !canPause}
         onClick={() => void handlePause()}
       >
         <img src={pauseIcon} alt={t("agent.action.pause")} />
@@ -321,7 +328,7 @@ export function AgentOperationPanel({
         className="operation-btn"
         type="button"
         title={t("agent.action.resume")}
-        disabled={loading || !canResume}
+        disabled={isDisabled || !canResume}
         onClick={() => void handleResume()}
       >
         <img src={playIcon} alt={t("agent.action.resume")} />
@@ -332,7 +339,7 @@ export function AgentOperationPanel({
           className="operation-btn"
           type="button"
           title={t("agent.action.rebuild")}
-          disabled={loading || !canReconstruct}
+          disabled={isDisabled || !canReconstruct}
           onClick={() => void handleReconstruct()}
         >
           <img src={repairIcon} alt={t("agent.action.rebuild")} />
@@ -342,7 +349,7 @@ export function AgentOperationPanel({
           className="operation-btn"
           type="button"
           title={t("agent.action.repair")}
-          disabled={loading || !canRepair}
+          disabled={isDisabled || !canRepair}
           onClick={() => void handleRepair()}
         >
           <img src={repairIcon} alt={t("agent.action.repair")} />
@@ -357,7 +364,7 @@ export function AgentOperationPanel({
           className="operation-btn operation-btn--danger"
           type="button"
           title={t("agent.action.explode")}
-          disabled={loading}
+          disabled={isDisabled}
           onClick={() => void handleExplode()}
         >
           <BombIcon />

@@ -59,6 +59,7 @@ type StationInfoSectionProps = {
   pathName: string;
   /** Refetch path details after a successful station-name PATCH. */
   onRenamed: () => void;
+  disabled?: boolean;
 };
 
 /** Clickable line-name link opening the line detail window (transit_detail). */
@@ -86,6 +87,7 @@ export function StationInfoSection({
   pathName,
   passageMode,
   onRenamed,
+  disabled = false,
 }: StationInfoSectionProps) {
   const { t } = useTranslation();
   const masterData = useMasterData();
@@ -96,6 +98,7 @@ export function StationInfoSection({
   const [revision, setRevision] = useState(0);
 
   async function savePassageMode(value: string) {
+    if (disabled) return;
     setSaving(true);
     setError("");
     try {
@@ -141,23 +144,24 @@ export function StationInfoSection({
 
   /** Save station name (= path name) with PATCH and ask the parent to refetch path details on success. */
   const handleRenameSave = useCallback(async (next: string) => {
+    if (disabled) return;
     await fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/paths/{id}", String(pathId)), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name: next }),
     });
     onRenamed();
-  }, [apiBaseUrl, pathId, onRenamed]);
+  }, [apiBaseUrl, disabled, pathId, onRenamed]);
 
   return (
     <section className="agent-detail-section">
       <h3 className="agent-detail-section-title">{t("station.sectionTitle")}</h3>
-      <StationPassageModeSelect value={passageMode} onChange={savePassageMode} disabled={saving} />
+      <StationPassageModeSelect value={passageMode} onChange={savePassageMode} disabled={disabled || saving} />
       {error && <p role="alert">{error}</p>}
       <div className="agent-detail-grid">
         <span className="agent-detail-label">{t("station.name")}</span>
         <span className="agent-detail-value">
-          <EditableLabel value={pathName} onSave={handleRenameSave} />
+          {disabled ? <span>{pathName}</span> : <EditableLabel value={pathName} onSave={handleRenameSave} />}
         </span>
         <span className="agent-detail-label">{t("station.ridership")}</span>
         <span className="agent-detail-value">

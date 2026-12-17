@@ -71,6 +71,11 @@
   outline-offset: -2px;
 }
 
+.path-speed-limit__input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .path-speed-limit__input[aria-invalid="true"] {
   outline: 2px solid var(--ui-danger);
   outline-offset: -2px;

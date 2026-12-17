@@ -9,7 +9,7 @@ import { describeError } from "../../utils/errors";
  * Road assignments are edited on the district editor's city map, opened from the icon panel, so this panel does
  * not handle them.
  */
-import { PLAY_MODE_SCENARIO, ROAD_COLOR_PALETTE } from "../../constants";
+import { PLAY_MODE_READ_ONLY, PLAY_MODE_SCENARIO, ROAD_COLOR_PALETTE } from "../../constants";
 
 
 import { useEffect, useState } from "react";
@@ -19,6 +19,7 @@ import { invoke } from "@tauri-apps/api/core";
 import type { ZoneData, ZoneResponse, ZoneSlotStarvation } from "../../types";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { usePlayMode } from "../../hooks/usePlayMode";
+import { useEpochExecuting } from "../../hooks/useEpochExecuting";
 import { sendCameraFocus, sendZoneUpdated } from "../../utils/ipc";
 import { InfoHeader } from "../common/InfoHeader";
 import { ColorSwatchPicker } from "../common/ColorSwatchPicker";
@@ -43,7 +44,11 @@ export function ZoneDetailPanel({
   const { t } = useTranslation();
   useHintbarText(t("hint.zoneDetail"));
   const master = useMasterData();
-  const scenarioMode = usePlayMode(apiBaseUrl) === PLAY_MODE_SCENARIO;
+  const playMode = usePlayMode(apiBaseUrl);
+  const scenarioMode = playMode === PLAY_MODE_SCENARIO;
+  const [refreshKey, setRefreshKey] = useState(0);
+  const epochExecuting = useEpochExecuting(() => setRefreshKey((k) => k + 1));
+  const canEdit = playMode !== PLAY_MODE_READ_ONLY && !epochExecuting;
 
   const [zoneData, setZoneData] = useState<ZoneData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -91,7 +96,7 @@ export function ZoneDetailPanel({
   };
 
   const saveColor = async (color: string) => {
-    if (!zoneData || colorSaving || color === zoneData.color.toLowerCase()) return;
+    if (!zoneData || colorSaving || !canEdit || color === zoneData.color.toLowerCase()) return;
     setColorSaving(true);
     setColorSaveError(false);
     try {
@@ -106,7 +111,7 @@ export function ZoneDetailPanel({
   // District regulations cannot be unset because parcels inherit them, so
   // reject empty fields before sending a save request.
   const saveRestrictions = async () => {
-    if (!zoneData || restrictionSaving || !restrictionsChanged) return;
+    if (!zoneData || restrictionSaving || !restrictionsChanged || !canEdit) return;
     if (
       restrictionValues.limit_coverage_ratio == null ||
       restrictionValues.limit_volume_ratio == null ||
@@ -141,7 +146,7 @@ export function ZoneDetailPanel({
 
   // Rename the district. Districts are city administrative divisions and can always be renamed.
   const saveName = async (next: string) => {
-    if (!zoneData) return;
+    if (!zoneData || !canEdit) return;
     await patchZone(zoneData.zone_id, { name: next });
   };
 
@@ -185,7 +190,7 @@ export function ZoneDetailPanel({
     return () => {
       controller.abort();
     };
-  }, [apiBaseUrl, pathTemplate, initialEntityId]);
+  }, [apiBaseUrl, pathTemplate, initialEntityId, refreshKey]);
 
   // --- Render ---
 
@@ -213,7 +218,7 @@ export function ZoneDetailPanel({
         variantName={t("zone.label", "地区")}
         name={displayName}
         showStatus={false}
-        onNameSave={saveName}
+        onNameSave={canEdit ? saveName : undefined}
         nameValue={zoneData.name ?? ""}
         onFocusCamera={
           zoneData.polygon.length > 0
@@ -231,7 +236,7 @@ export function ZoneDetailPanel({
             <ColorSwatchPicker
               value={zoneData.color.toLowerCase()}
               presets={ROAD_COLOR_PALETTE}
-              disabled={colorSaving}
+              disabled={colorSaving || !canEdit}
               onChange={(color) => void saveColor(color)}
             />
             {colorSaveError && <p className="zone-mgmt-error" role="alert">{t("zone.colorUpdateFailed")}</p>}
@@ -307,10 +312,10 @@ export function ZoneDetailPanel({
         title={t("zone.restrictions", "建築規制")}
         values={restrictionValues}
         onChange={setRestrictionValues}
-        disabled={restrictionSaving}
+        disabled={restrictionSaving || !canEdit}
         onSave={() => void saveRestrictions()}
         saving={restrictionSaving}
-        saveDisabled={!restrictionsChanged}
+        saveDisabled={!restrictionsChanged || !canEdit}
         saveError={restrictionSaveError}
       />
 
@@ -318,6 +323,7 @@ export function ZoneDetailPanel({
         <button
           className="property-edit-open-btn"
           type="button"
+          disabled={!canEdit}
           onClick={() => {
             void invoke("open_registered_window", {
               windowType: "property_edit",

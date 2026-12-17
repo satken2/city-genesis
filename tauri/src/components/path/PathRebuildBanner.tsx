@@ -21,9 +21,10 @@ type PathRebuildBannerProps = {
   path: PathData;
   apiBaseUrl: string;
   onCancelled: () => void;
+  disabled?: boolean;
 };
 
-export function PathRebuildBanner({ path, apiBaseUrl, onCancelled }: PathRebuildBannerProps) {
+export function PathRebuildBanner({ path, apiBaseUrl, onCancelled, disabled = false }: PathRebuildBannerProps) {
   const { t } = useTranslation();
   const masterData = useMasterData();
   const [cancelling, setCancelling] = useState(false);
@@ -45,7 +46,7 @@ export function PathRebuildBanner({ path, apiBaseUrl, onCancelled }: PathRebuild
   const roundedProgress = Math.round(progress);
 
   async function handleCancel() {
-    if (submitting.current) return;
+    if (disabled || submitting.current) return;
     submitting.current = true;
     setError(null);
     try {
@@ -94,7 +95,7 @@ export function PathRebuildBanner({ path, apiBaseUrl, onCancelled }: PathRebuild
           className="path-rebuild-banner__cancel-btn"
           type="button"
           data-guide="path.rebuild.cancel"
-          disabled={cancelling}
+          disabled={disabled || cancelling}
           onClick={() => void handleCancel()}
         >
           {cancelling ? t("path.topology.submitting") : t("path.rebuild.cancelButton")}

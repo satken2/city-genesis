@@ -735,6 +735,7 @@ export function getConnectionStatus() {
     api_base_url: state.apiBaseUrl,
     backend_connected: state.backendHealth.connected,
     open_window_count: [...state.openWindows.values()].filter((window) => !window.hidden).length,
+    epoch_executing: state.epochPresentationId !== null,
   };
 }
 

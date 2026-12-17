@@ -70,6 +70,8 @@ type PublicFacilityPanelProps = {
   constructionCostPerEpoch: number | null;
   /** Remaining construction time in epochs for a building under construction (null otherwise). */
   remainingEpochs: number | null;
+  /** Disable all mutating controls (e.g. during epoch execution or read-only play mode). */
+  disabled?: boolean;
 };
 
 const PRE_CONSTRUCTION = new Set([STATUS_TEMPORARY, STATUS_SCHEDULED_CONSTRUCTION, STATUS_PENDING]);
@@ -113,6 +115,7 @@ export function PublicFacilityPanel({
   onUtilizationCommit,
   constructionCostPerEpoch,
   remainingEpochs,
+  disabled = false,
 }: PublicFacilityPanelProps) {
   const { t, i18n } = useTranslation();
   const locale = resolveIntlLocale(i18n.language);
@@ -131,6 +134,7 @@ export function PublicFacilityPanel({
   const agentUrl = `${base}/api/v1/agents/${agent.agent_id}`;
 
   async function patchAgent(body: Record<string, unknown>) {
+    if (disabled) return;
     setLoading(true);
     try {
       await fetchApi<AgentResponse>(agentUrl, {
@@ -161,6 +165,7 @@ export function PublicFacilityPanel({
   // Refetching a deleted agent would only produce a 404, so do not call onActionPerformed;
   // close the window instead.
   async function handleDelete() {
+    if (disabled) return;
     if (!(await confirmAgentAction(t, "delete", agent.name))) return;
     setLoading(true);
     try {
@@ -205,6 +210,7 @@ export function PublicFacilityPanel({
 
   // Reconstruct a collapsed building in place (dedicated endpoint).
   async function handleReconstruct() {
+    if (disabled) return;
     if (!(await confirmAgentAction(t, "rebuild", agent.name))) return;
     setLoading(true);
     try {
@@ -233,8 +239,9 @@ export function PublicFacilityPanel({
   // Active/stopped facilities allow abandonment, repair, and stop/start toggles.
   const isRunningState = status === STATUS_ACTIVE || status === STATUS_PAUSED;
   const isPaused = status === STATUS_PAUSED;
+  const isDisabled = disabled || loading;
   // Abandoned facilities reject actions for maintained facilities (repair, stop/start, bulldoze, start construction).
-  const lockedByAbandon = loading || isAbandoned;
+  const lockedByAbandon = isDisabled || isAbandoned;
 
   // Display conditions for the target utilization slider (same as the previous card).
   // During construction: "Construction speed" (up to 500%); spare-capacity (>0) or fixed-quantity (<0) facilities: "Target utilization" (up to 100%).
@@ -260,7 +267,7 @@ export function PublicFacilityPanel({
                 className="operation-btn"
                 type="button"
                 title={status === STATUS_PENDING ? t("agent.action.startConstruction") : t("agent.action.stopConstruction")}
-                disabled={loading}
+                disabled={isDisabled}
                 onClick={() => void handleToggleStatus()}
               >
                 <img
@@ -274,7 +281,7 @@ export function PublicFacilityPanel({
                 className="operation-btn"
                 type="button"
                 title={t("agent.action.edit")}
-                disabled={loading}
+                disabled={isDisabled}
                 onClick={() => void openBuildingEdit(agent.agent_id)}
               >
                 <img src={editIcon} alt={t("agent.action.edit")} />
@@ -284,7 +291,7 @@ export function PublicFacilityPanel({
               className="operation-btn operation-btn--delete"
               type="button"
               title={t("agent.action.delete")}
-              disabled={loading}
+              disabled={isDisabled}
               onClick={() => void handleDelete()}
             >
               <img src={trashIcon} alt={t("agent.action.delete")} />
@@ -374,7 +381,7 @@ export function PublicFacilityPanel({
                     ? t("agent.action.cancelAbandon")
                     : `${t("agent.action.abandon")}(${t("agent.abandonHint")})`
                 }
-                disabled={loading || !isRunningState}
+                disabled={isDisabled || !isRunningState}
                 onClick={() => void handleAbandonToggle(!isAbandoned)}
               >
                 <img src={abandonIcon} alt={t("agent.action.abandon")} />
@@ -441,6 +448,7 @@ export function PublicFacilityPanel({
             min="0"
             max={sliderMax}
             value={utilizationTarget}
+            disabled={isDisabled}
             onChange={(e) => setUtilizationTarget(Number(e.target.value))}
             onMouseUp={onUtilizationCommit}
             onTouchEnd={onUtilizationCommit}

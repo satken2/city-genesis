@@ -1830,6 +1830,7 @@ pub fn get_connection_status(state: &SharedState) -> Value {
         "backend_connected": guard.backend_health.connected,
         // Exclude hidden windows awaiting reuse from the visible popup count.
         "open_window_count": guard.open_windows.values().filter(|w| !w.hidden).count(),
+        "epoch_executing": guard.epoch_presentation_id.is_some(),
     })
 }
 

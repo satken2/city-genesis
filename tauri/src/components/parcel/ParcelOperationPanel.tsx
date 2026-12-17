@@ -42,6 +42,7 @@ type ParcelOperationPanelProps = {
   onStartEditShape: () => void;
   onConfirmEditShape: () => void;
   onCancelEditShape: () => void;
+  disabled?: boolean;
 };
 
 export function ParcelOperationPanel({
@@ -53,6 +54,7 @@ export function ParcelOperationPanel({
   onStartEditShape,
   onConfirmEditShape,
   onCancelEditShape,
+  disabled = false,
 }: ParcelOperationPanelProps) {
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
@@ -75,6 +77,14 @@ export function ParcelOperationPanel({
   useEffect(() => {
     isExpandingRef.current = isExpanding;
   }, [isExpanding]);
+
+  useEffect(() => {
+    if (disabled && isExpandingRef.current) {
+      setMergeCandidates(null);
+      setMergeIndex(0);
+      void sendEditParcelUpdatePreview(MERGE_PREVIEW_MODE, []);
+    }
+  }, [disabled]);
 
   // Do not leave a 3D preview when refetching or window replacement unmounts the component.
   // Closing the window leaves it ready for reuse without unmounting,
@@ -107,6 +117,7 @@ export function ParcelOperationPanel({
   }
 
   async function handleDelete() {
+    if (disabled) return;
     setLoading(true);
     try {
       const res = await fetch(`${base}/api/v1/parcels/${parcel.parcel_id}`, {
@@ -122,13 +133,14 @@ export function ParcelOperationPanel({
   }
 
   async function handleEditShape() {
-    if (!canEditShape) return;
+    if (disabled || !canEditShape) return;
     onStartEditShape();
     await sendEditParcelStartShapeEdit(parcel.parcel_id, parcel.polygon);
   }
 
   /** Preview merging with the neighbor sharing the longest edge. */
   async function handleStartExpand() {
+    if (disabled) return;
     setLoading(true);
     try {
       const res = await fetchApi<{ candidates: MergeCandidate[] }>(
@@ -159,7 +171,7 @@ export function ParcelOperationPanel({
  * so refresh the 3D view and switch this panel to the new parcel.
  */
   async function handleConfirmExpand() {
-    if (!mergeCandidates) return;
+    if (disabled || !mergeCandidates) return;
     const target = mergeCandidates[mergeIndex];
     setLoading(true);
     try {
@@ -190,6 +202,8 @@ export function ParcelOperationPanel({
     ? undefined
     : t("parcel.action.disabledNotCityOwnedOrInUse");
 
+  const isDisabled = disabled || loading;
+
   return (
     <div className="operation-panel">
       {isEditingShape ? (
@@ -198,7 +212,7 @@ export function ParcelOperationPanel({
             className="operation-btn operation-btn--primary"
             type="button"
             title={t("parcel.action.confirmShape")}
-            disabled={!canConfirmEdit}
+            disabled={isDisabled || !canConfirmEdit}
             onClick={() => void onConfirmEditShape()}
           >
             <img src={submitIcon} alt={t("parcel.action.confirmShape")} />
@@ -218,7 +232,7 @@ export function ParcelOperationPanel({
             className="operation-btn"
             type="button"
             title={t("parcel.action.nextExpand")}
-            disabled={loading}
+            disabled={isDisabled}
             onClick={handleNextExpand}
           >
             <img src={nextIcon} alt={t("parcel.action.nextExpand")} />
@@ -227,7 +241,7 @@ export function ParcelOperationPanel({
             className="operation-btn operation-btn--primary"
             type="button"
             title={t("parcel.action.confirmExpand")}
-            disabled={loading}
+            disabled={isDisabled}
             onClick={() => void handleConfirmExpand()}
           >
             <img src={submitIcon} alt={t("parcel.action.confirmExpand")} />
@@ -236,7 +250,7 @@ export function ParcelOperationPanel({
             className="operation-btn"
             type="button"
             title={t("parcel.action.cancelExpand")}
-            disabled={loading}
+            disabled={isDisabled}
             onClick={endExpand}
           >
             <img src={cancelIcon} alt={t("parcel.action.cancelExpand")} />
@@ -248,7 +262,7 @@ export function ParcelOperationPanel({
             className="operation-btn"
             type="button"
             title={deleteDisabledTooltip ?? t("parcel.action.delete")}
-            disabled={loading || !isEmpty}
+            disabled={isDisabled || !isEmpty}
             onClick={() => void handleDelete()}
           >
             <img src={trashIcon} alt={t("parcel.action.delete")} />
@@ -257,7 +271,7 @@ export function ParcelOperationPanel({
             className="operation-btn"
             type="button"
             title={editDisabledTooltip ?? t("parcel.action.editShape")}
-            disabled={!canEditShape}
+            disabled={isDisabled || !canEditShape}
             onClick={() => void handleEditShape()}
           >
             <img src={editIcon} alt={t("parcel.action.editShape")} />
@@ -266,7 +280,7 @@ export function ParcelOperationPanel({
             className="operation-btn"
             type="button"
             title={deleteDisabledTooltip ?? t("parcel.action.expand")}
-            disabled={loading || !isEmpty}
+            disabled={isDisabled || !isEmpty}
             onClick={() => void handleStartExpand()}
           >
             <img src={expandIcon} alt={t("parcel.action.expand")} />

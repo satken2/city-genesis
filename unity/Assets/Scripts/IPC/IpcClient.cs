@@ -147,7 +147,7 @@ public class IpcClient : MonoBehaviour
     public event Action<string> OnEpochCompleted;
     // 計算で実績を解除したときの花火。打ち終えたら EmitEpochFireworksDone で返す。
     public event Action<string> OnEpochFireworks;
-    // From epoch:prepare until the presentation ends (epoch:executing false). Blocks world input; cleared on session switches and game end.
+    // From epoch:prepare until the presentation ends (epoch:executing false). Allows read-only normal selection clicks while blocking edits/drags; cleared on session switches and game end.
     public bool EpochExecuting { get; private set; }
     private string epochPresentationId;
     // Capture request just before saving a game/scenario (argument: request ID). Send the image directly to the core.

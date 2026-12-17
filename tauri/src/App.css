@@ -1070,8 +1070,13 @@ td {
   transition: background 0.15s;
 }
 
-.property-edit-open-btn:hover {
+.property-edit-open-btn:hover:not(:disabled) {
   background: var(--ui-key-hover);
+}
+
+.property-edit-open-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 /* Keep the existing screen while waiting for connectivity and block pointer/keyboard interaction. */
 .connection-content { display: contents; }

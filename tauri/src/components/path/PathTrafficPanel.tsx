@@ -99,9 +99,10 @@ type PathTrafficPanelProps = {
   path: PathData;
   apiBaseUrl: string;
   onSaved: (updated: PathData) => void;
+  disabled?: boolean;
 };
 
-export function PathTrafficPanel({ path, apiBaseUrl, onSaved }: PathTrafficPanelProps) {
+export function PathTrafficPanel({ path, apiBaseUrl, onSaved, disabled = false }: PathTrafficPanelProps) {
   const { t, i18n } = useTranslation();
   const masterData = useMasterData();
   const locale = resolveIntlLocale(i18n.language);
@@ -112,7 +113,7 @@ export function PathTrafficPanel({ path, apiBaseUrl, onSaved }: PathTrafficPanel
   const directionFixed = !masterData || isMultiTrackRailVariant(masterData.paths[path.path_variant]);
 
   const changeDirection = async () => {
-    if (directionSaving || directionFixed || path.status !== STATUS_ACTIVE) return;
+    if (disabled || directionSaving || directionFixed || path.status !== STATUS_ACTIVE) return;
     setDirectionSaving(true);
     setDirectionError(null);
     try {
@@ -166,14 +167,14 @@ export function PathTrafficPanel({ path, apiBaseUrl, onSaved }: PathTrafficPanel
         <div className="path-traffic-direction">
           <span className="agent-detail-label">{t("path.travelDirection")}</span>
           <PathDirectionButton direction={path.travel_direction}
-            disabled={directionSaving || directionFixed || path.status !== STATUS_ACTIVE}
+            disabled={disabled || directionSaving || directionFixed || path.status !== STATUS_ACTIVE}
             onClick={() => void changeDirection()} />
         </div>
       )}
       {directionError && <div className="agent-detail-error" role="alert">{directionError}</div>}
 
       {showSpeedLimit && (
-        <PathSpeedLimitEditor path={path} apiBaseUrl={apiBaseUrl} onSaved={onSaved} />
+        <PathSpeedLimitEditor path={path} apiBaseUrl={apiBaseUrl} onSaved={onSaved} disabled={disabled} />
       )}
 
       {streetParking && (

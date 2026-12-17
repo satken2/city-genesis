@@ -260,5 +260,62 @@ assert.equal(confirmCalls()[0].args.params.extra.titleKey, "path.action.rebuild"
 assert.equal(confirmCalls()[0].args.params.extra.confirmRequest.tone, "default");
 assert.deepEqual(requests, [{ url: "http://test/api/v1/paths/7/reconstruct", method: "POST", body: undefined }]);
 
+// 4. Disabled state (e.g. during epoch execution): all mutating buttons are disabled and send nothing.
+reset();
+await act(async () =>
+  root.render(
+    <PublicFacilityPanel
+      agent={baseAgent}
+      apiBaseUrl="http://test"
+      onActionPerformed={() => {}}
+      utilizationTarget={100}
+      setUtilizationTarget={() => {}}
+      onUtilizationCommit={() => {}}
+      constructionCostPerEpoch={null}
+      remainingEpochs={null}
+      disabled={true}
+    />,
+  ),
+);
+for (const btn of container.querySelectorAll<HTMLButtonElement>("button:not(.operation-btn--util)")) {
+  assert.equal(btn.disabled, true, `PublicFacilityPanel button "${btn.title}" must be disabled`);
+  await act(async () => btn.click());
+}
+assert.equal(requests.length, 0);
+assert.equal(confirmCalls().length, 0);
+
+reset();
+await act(async () =>
+  root.render(<AgentOperationPanel agent={baseAgent} apiBaseUrl="http://test" onActionPerformed={() => {}} disabled={true} />),
+);
+for (const btn of container.querySelectorAll<HTMLButtonElement>("button")) {
+  assert.equal(btn.disabled, true, `AgentOperationPanel button "${btn.title}" must be disabled`);
+  await act(async () => btn.click());
+}
+assert.equal(requests.length, 0);
+
+reset();
+await act(async () =>
+  root.render(
+    <PathOperationPanel
+      path={basePath}
+      displayName="国道1号(区間 #7)"
+      apiBaseUrl="http://test"
+      onActionPerformed={() => {}}
+      onStartTopologyEdit={() => {}}
+      topologyEditMode={null}
+      attachDeckAvailable={true}
+      attachDeckOpen={false}
+      onToggleAttachDeck={() => {}}
+      disabled={true}
+    />,
+  ),
+);
+for (const btn of container.querySelectorAll<HTMLButtonElement>("button")) {
+  assert.equal(btn.disabled, true, `PathOperationPanel button "${btn.title}" must be disabled`);
+  await act(async () => btn.click());
+}
+assert.equal(requests.length, 0);
+
 await act(async () => root.unmount());
-console.log("PASS: agent and path operation confirmations (skip pause/resume, repair durability, abandon notice, path actions)");
+console.log("PASS: agent and path operation confirmations (skip pause/resume, repair durability, abandon notice, path actions, disabled guards)");

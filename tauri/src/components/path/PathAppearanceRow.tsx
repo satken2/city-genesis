@@ -35,8 +35,8 @@ export function usePathAppearances(variant: number | undefined): number[] {
  * or a rebuilt variant) stays selectable so the player can see and change it; Unity draws it as standard.
  * The choice is saved immediately, and Unity redraws the path.
  */
-export function PathAppearanceRow({ path, appearances, apiBaseUrl, onSaved }: {
-  path: PathData; appearances: number[]; apiBaseUrl: string; onSaved: (path: PathData) => void;
+export function PathAppearanceRow({ path, appearances, apiBaseUrl, onSaved, disabled = false }: {
+  path: PathData; appearances: number[]; apiBaseUrl: string; onSaved: (path: PathData) => void; disabled?: boolean;
 }) {
   const { t } = useTranslation();
   const [saving, setSaving] = useState(false);
@@ -44,6 +44,7 @@ export function PathAppearanceRow({ path, appearances, apiBaseUrl, onSaved }: {
   useEffect(() => setError(null), [path.path_id]);
 
   async function save(appearance: number) {
+    if (disabled) return;
     setSaving(true); setError(null);
     try {
       const updated = await fetchApi<PathData>(buildApiUrl(apiBaseUrl, "/api/v1/paths/{id}", String(path.path_id)), {
@@ -59,7 +60,7 @@ export function PathAppearanceRow({ path, appearances, apiBaseUrl, onSaved }: {
   return <>
     <label className="agent-detail-label" htmlFor="path-appearance">{t("path.appearance")}</label>
     <span className="agent-detail-value">
-      <select id="path-appearance" className="zone-change-select" value={path.appearance} disabled={saving}
+      <select id="path-appearance" className="zone-change-select" value={path.appearance} disabled={disabled || saving}
         onChange={e => void save(Number(e.target.value))}>
         {options.map(number => <option key={number} value={number}>
           {number === PATH_APPEARANCE_STANDARD ? t("path.appearanceStandard") : t("path.appearanceNumber", { number })}

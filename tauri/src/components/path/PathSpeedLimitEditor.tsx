@@ -79,9 +79,10 @@ type PathSpeedLimitEditorProps = {
   path: PathData;
   apiBaseUrl: string;
   onSaved: (updated: PathData) => void;
+  disabled?: boolean;
 };
 
-export function PathSpeedLimitEditor({ path, apiBaseUrl, onSaved }: PathSpeedLimitEditorProps) {
+export function PathSpeedLimitEditor({ path, apiBaseUrl, onSaved, disabled = false }: PathSpeedLimitEditorProps) {
   const { t, i18n } = useTranslation();
   const locale = resolveIntlLocale(i18n.language);
   const inputId = useId();
@@ -99,8 +100,18 @@ export function PathSpeedLimitEditor({ path, apiBaseUrl, onSaved }: PathSpeedLim
   const latestInputRef = useRef(input);
   const savedOverrideRef = useRef<number | null>(savedOverrideOf(path));
   const savingRef = useRef(false);
+  const disabledRef = useRef(disabled);
+  disabledRef.current = disabled;
   const timerRef = useRef<number | null>(null);
   const saveRef = useRef<() => Promise<void>>(async () => {});
+
+  // Cancel any pending debounced PATCH if editing becomes disabled (e.g. epoch execution starts).
+  useEffect(() => {
+    if (disabled && timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  }, [disabled]);
 
   const pathId = path.path_id;
   const pathVariant = path.path_variant;
@@ -121,7 +132,7 @@ export function PathSpeedLimitEditor({ path, apiBaseUrl, onSaved }: PathSpeedLim
   }, [apiBaseUrl, pathVariant]);
 
   const save = useCallback(async () => {
-    if (savingRef.current) return; // Changes made during sending are sent by the post-completion recheck.
+    if (disabledRef.current || savingRef.current) return; // Changes made during sending are sent by the post-completion recheck.
     const target = overrideTargetOf(latestInputRef.current);
     if (target === undefined || sameOverride(target, savedOverrideRef.current)) return;
 
@@ -170,6 +181,7 @@ export function PathSpeedLimitEditor({ path, apiBaseUrl, onSaved }: PathSpeedLim
   useEffect(() => flush, [flush]);
 
   const handleChange = (text: string) => {
+    if (disabled) return;
     const next = toHalfWidth(text);
     latestInputRef.current = next;
     setInput(next);
@@ -239,6 +251,7 @@ export function PathSpeedLimitEditor({ path, apiBaseUrl, onSaved }: PathSpeedLim
             placeholder={t("path.roadSpeedLimitUnset")}
             title={t("path.roadSpeedLimitHelp")}
             aria-invalid={parsed.kind === "invalid"}
+            disabled={disabled}
             onChange={(e) => handleChange(e.target.value)}
             onBlur={flush}
             onKeyDown={(e) => {

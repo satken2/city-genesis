@@ -16,9 +16,10 @@ type TagRowProps = {
   apiBaseUrl: string;
   kind: "agent" | "path";
   entityId: number;
+  disabled?: boolean;
 };
 
-export function TagRow({ apiBaseUrl, kind, entityId }: TagRowProps) {
+export function TagRow({ apiBaseUrl, kind, entityId, disabled = false }: TagRowProps) {
   const { t } = useTranslation();
   const visibility = useObjectVisibility(kind === "path" ? "path_detail" : "agent_detail");
   const hidden = visibility.isHidden(kind, entityId);
@@ -26,7 +27,7 @@ export function TagRow({ apiBaseUrl, kind, entityId }: TagRowProps) {
   return (
     <div className="tag-row">
       <span className="tag-row__label">{t("tag.label")}</span>
-      <TagSelect apiBaseUrl={apiBaseUrl} kind={kind} entityId={entityId} />
+      <TagSelect apiBaseUrl={apiBaseUrl} kind={kind} entityId={entityId} disabled={disabled} />
       <button
         type="button"
         className={`tag-row__eye${hidden ? " tag-row__eye--hidden" : ""}`}

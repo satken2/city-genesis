@@ -45,6 +45,7 @@ public class IpcStateCoordinator : MonoBehaviour
             IpcClient.Instance.OnEditRoadCancel += HandleEditRoadCancel;
             IpcClient.Instance.OnEditGradingFinish += HandleEditGradingFinish;
             IpcClient.Instance.OnEditGradingPreviewHeight += HandleEditGradingPreviewHeight;
+            IpcClient.Instance.OnEpochPrepare += HandleEpochPrepare;
         }
     }
 
@@ -73,6 +74,24 @@ public class IpcStateCoordinator : MonoBehaviour
             IpcClient.Instance.OnEditRoadCancel -= HandleEditRoadCancel;
             IpcClient.Instance.OnEditGradingFinish -= HandleEditGradingFinish;
             IpcClient.Instance.OnEditGradingPreviewHeight -= HandleEditGradingPreviewHeight;
+            IpcClient.Instance.OnEpochPrepare -= HandleEpochPrepare;
+        }
+    }
+
+    /// <summary>
+    /// Leave connector drag-edit mode when an epoch starts so TERRAIN returns to MODE_NORMAL for read-only
+    /// browsing while keeping the read-only connector markers visible.
+    /// </summary>
+    private void HandleEpochPrepare(string epochId)
+    {
+        if (ConnectorEditManager.Instance != null && ConnectorEditManager.Instance.IsEditMode)
+        {
+            ConnectorEditManager.Instance.ExitEditMode();
+            if (InputSystemManager.Instance != null)
+            {
+                InputSystemManager.Instance.SetModePreset(InputModePreset.ALL_NORMAL);
+            }
+            OnStateApplied?.Invoke("STATE_NORMAL");
         }
     }
 
@@ -212,6 +231,13 @@ public class IpcStateCoordinator : MonoBehaviour
                 // Connector edit mode. Keep the initiating AgentDetailPanel
                 // in front, so unlike other states do not call WindowUtil.BringToForeground()
                 // (bringing Unity forward would make the right panel unusable).
+                // During epoch execution, keep read-only markers without entering drag-edit mode.
+                if (IpcClient.Instance != null && IpcClient.Instance.EpochExecuting)
+                {
+                    ReadConnectorParams(ipcParams, out int infraNodeId, out int depotNodeId, out _);
+                    GetOrCreateConnectorEditManager().ShowConnectors(infraNodeId, depotNodeId);
+                    return;
+                }
                 ApplyStateEditConnector(ipcParams);
                 break;
 
@@ -1044,6 +1070,21 @@ public class IpcStateCoordinator : MonoBehaviour
         Debug.Log($"IpcStateCoordinator: プロップ配置モード -> prop_type={propType}, mode={placementMode}");
     }
 
+    private static void ReadConnectorParams(Dictionary<string, object> ipcParams, out int infraNodeId, out int depotNodeId, out int agentId)
+    {
+        infraNodeId = 0;
+        depotNodeId = 0;
+        agentId = 0;
+        if (ipcParams == null) return;
+        if (ipcParams.TryGetValue("infra_node_id", out object inObj) && inObj != null)
+            infraNodeId = Convert.ToInt32(inObj);
+        if (ipcParams.TryGetValue("depot_node_id", out object dnObj) && dnObj != null)
+            depotNodeId = Convert.ToInt32(dnObj);
+        // Facility ID, used to resolve terminal movement bounds (the facility parcel).
+        if (ipcParams.TryGetValue("agent_id", out object agObj) && agObj != null)
+            agentId = Convert.ToInt32(agObj);
+    }
+
     /// <summary>
     /// STATE_EDIT_CONNECTOR: connector editing.
     /// ipcParams contains UI-selected agent_id / infra_node_id / depot_node_id.
@@ -1052,19 +1093,7 @@ public class IpcStateCoordinator : MonoBehaviour
     /// </summary>
     private void ApplyStateEditConnector(Dictionary<string, object> ipcParams)
     {
-        int infraNodeId = 0;
-        int depotNodeId = 0;
-        int agentId = 0;
-        if (ipcParams != null)
-        {
-            if (ipcParams.TryGetValue("infra_node_id", out object inObj) && inObj != null)
-                infraNodeId = Convert.ToInt32(inObj);
-            if (ipcParams.TryGetValue("depot_node_id", out object dnObj) && dnObj != null)
-                depotNodeId = Convert.ToInt32(dnObj);
-            // Facility ID, used to resolve terminal movement bounds (the facility parcel).
-            if (ipcParams.TryGetValue("agent_id", out object agObj) && agObj != null)
-                agentId = Convert.ToInt32(agObj);
-        }
+        ReadConnectorParams(ipcParams, out int infraNodeId, out int depotNodeId, out int agentId);
 
         // InputMode: connector editing preset (TERRAIN=MODE_EDIT_CONNECTOR, NODE=MODE_NONE, others=MODE_NORMAL).
         if (InputSystemManager.Instance != null)

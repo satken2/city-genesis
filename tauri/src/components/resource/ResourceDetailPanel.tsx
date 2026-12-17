@@ -14,7 +14,7 @@ import { describeError } from "../../utils/errors";
  *
  * Trim trailing zero padding from the API's newest-first arrays, then reverse() to plot oldest to newest.
  */
-import { PLAY_MODE_SCENARIO } from "../../constants";
+import { PLAY_MODE_READ_ONLY, PLAY_MODE_SCENARIO } from "../../constants";
 
 
 import { useEffect, useMemo, useState, useRef } from "react";
@@ -24,6 +24,7 @@ import { invoke } from "@tauri-apps/api/core";
 import type { ResourceData } from "../../types/generated";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { usePlayMode } from "../../hooks/usePlayMode";
+import { useEpochExecuting } from "../../hooks/useEpochExecuting";
 import { resolveResourceIcon } from "../../utils/resourceIcon";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { TimeSeriesChart } from "../common/TimeSeriesChart";
@@ -62,7 +63,11 @@ export function ResourceDetailPanel({
   const { t } = useTranslation();
   useHintbarText(t("hint.resourceDetail"));
   const masterData = useMasterData();
-  const scenarioMode = usePlayMode(apiBaseUrl) === PLAY_MODE_SCENARIO;
+  const playMode = usePlayMode(apiBaseUrl);
+  const scenarioMode = playMode === PLAY_MODE_SCENARIO;
+  const [refreshKey, setRefreshKey] = useState(0);
+  const epochExecuting = useEpochExecuting(() => setRefreshKey((k) => k + 1));
+  const canEdit = playMode !== PLAY_MODE_READ_ONLY && !epochExecuting;
   const [resourceData, setResourceData] = useState<ResourceData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -152,7 +157,7 @@ export function ResourceDetailPanel({
     return () => {
       controller.abort();
     };
-  }, [url]);
+  }, [url, refreshKey]);
 
   // Extraction history is per epoch, so multiply recovery by epoch length to compare on the same basis.
   const [simulationDays, setSimulationDays] = useState<number | null>(null);
@@ -306,6 +311,7 @@ export function ResourceDetailPanel({
         <button
           className="property-edit-open-btn"
           type="button"
+          disabled={!canEdit}
           onClick={() => {
             void invoke("open_registered_window", {
               windowType: "property_edit",

@@ -16,8 +16,8 @@ import "./PathDetailPanel.css";
  * The color is sent once when the picker commits (native change), not while dragging, since every save makes Unity
  * redraw the path.
  */
-export function PathColorRow({ path, apiBaseUrl, onSaved }: {
-  path: PathData; apiBaseUrl: string; onSaved: (path: PathData) => void;
+export function PathColorRow({ path, apiBaseUrl, onSaved, disabled = false }: {
+  path: PathData; apiBaseUrl: string; onSaved: (path: PathData) => void; disabled?: boolean;
 }) {
   const { t } = useTranslation();
   const defaultColor = useMasterData()?.paths[path.path_variant]?.default_color;
@@ -27,6 +27,7 @@ export function PathColorRow({ path, apiBaseUrl, onSaved }: {
   useEffect(() => setError(null), [path.path_id]);
 
   const save = useCallback(async (color: string | null) => {
+    if (disabled) return;
     setSaving(true); setError(null);
     try {
       const updated = await fetchApi<PathData>(buildApiUrl(apiBaseUrl, "/api/v1/paths/{id}", String(path.path_id)), {
@@ -36,7 +37,7 @@ export function PathColorRow({ path, apiBaseUrl, onSaved }: {
       await sendSessionReload();
     } catch (e) { setError(describeError(e)); }
     finally { setSaving(false); }
-  }, [apiBaseUrl, path.path_id, onSaved]);
+  }, [apiBaseUrl, disabled, path.path_id, onSaved]);
 
   useEffect(() => {
     const input = inputRef.current;
@@ -55,8 +56,8 @@ export function PathColorRow({ path, apiBaseUrl, onSaved }: {
     <span className="agent-detail-value">
       <span className="path-color-value">
         <input ref={inputRef} key={path.color} type="color" className="path-color-input" defaultValue={path.color.toLowerCase()}
-          disabled={saving} aria-label={t("path.color")} />
-        <button type="button" className="path-color-reset" disabled={saving || path.color === defaultColor}
+          disabled={disabled || saving} aria-label={t("path.color")} />
+        <button type="button" className="path-color-reset" disabled={disabled || saving || path.color === defaultColor}
           onClick={() => void save(null)}>{t("path.colorReset")}</button>
       </span>
       {error && <span className="zone-change-error" role="alert">{error}</span>}

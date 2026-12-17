@@ -45,7 +45,9 @@ import {
 import { useHintbarText } from "../../utils/hintbar";
 import { resolveIntlLocale } from "../../utils/locale";
 import { resolvePathIcon } from "../../utils/pathIcon";
-import { ROAD_COLOR_PALETTE, ROAD_NAME_MAX_LENGTH } from "../../constants";
+import { PLAY_MODE_READ_ONLY, ROAD_COLOR_PALETTE, ROAD_NAME_MAX_LENGTH } from "../../constants";
+import { usePlayMode } from "../../hooks/usePlayMode";
+import { useEpochExecuting } from "../../hooks/useEpochExecuting";
 import { InfoHeader } from "../common/InfoHeader";
 import { EditableLabel } from "../common/EditableLabel";
 import { ColorSwatchPicker } from "../common/ColorSwatchPicker";
@@ -152,6 +154,10 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
   const sessionRef = useRef(0);
 
   const refresh = useCallback(() => setRefreshKey((k) => k + 1), []);
+  const playMode = usePlayMode(apiBaseUrl);
+  const epochExecuting = useEpochExecuting(refresh);
+  const canEdit = playMode !== PLAY_MODE_READ_ONLY && !epochExecuting;
+  const editDisabled = busy || !canEdit;
 
   useHintbarText(t(memberEditing ? "hint.roadMemberEdit" : "hint.roadDetail"));
 
@@ -184,21 +190,16 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
     return () => controller.abort();
   }, [apiBaseUrl, roadId, initialEntityId, refreshKey]);
 
-  // Refetch after road changes in other windows or completed epochs (which change aggregate traffic values, etc.).
+  // Refetch after road changes in other windows (epoch completion is handled by useEpochExecuting).
   useEffect(() => {
-    const unlisteners: (() => void)[] = [];
+    let unlisten: (() => void) | undefined;
     let disposed = false;
-    const add = (p: Promise<() => void>) =>
-      p.then((fn) => (disposed ? fn() : unlisteners.push(fn))).catch(console.error);
-    add(listen(ROADS_CHANGED_EVENT, () => refresh()));
-    add(
-      listen<{ executing: boolean }>("epoch:executing", (event) => {
-        if (!event.payload.executing) refresh();
-      }),
-    );
+    listen(ROADS_CHANGED_EVENT, () => refresh())
+      .then((fn) => (disposed ? fn() : (unlisten = fn)))
+      .catch(console.error);
     return () => {
       disposed = true;
-      unlisteners.forEach((fn) => fn());
+      unlisten?.();
     };
   }, [refresh]);
 
@@ -353,7 +354,7 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
   }, [dropMemberEdit]);
 
   const startMemberEdit = useCallback(() => {
-    if (!road) return;
+    if (!road || !canEdit) return;
     editingRef.current = true;
     setMemberEditing(true);
     lastMembersSigRef.current = `${road.path_ids.join(",")}|`;
@@ -364,7 +365,15 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
     void sendStartRoadMemberEdit(road.road_id, road.color, road.path_ids, sessionRef.current);
     loadRoadList();
     setNotice(null);
-  }, [road, loadRoadList]);
+  }, [road, canEdit, loadRoadList]);
+
+  // End section editing and clear pending confirmation/preview if editing becomes disabled (e.g. epoch execution starts).
+  useEffect(() => {
+    if (canEdit) return;
+    endMemberEdit();
+    setTracePreview(null);
+    setConfirmDelete(false);
+  }, [canEdit, endMemberEdit]);
 
   // Also end section editing if the road disappears through another window (fetch 404).
   useEffect(() => {
@@ -470,6 +479,7 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
   );
 
   const handleTraceFromEnds = useCallback(async () => {
+    if (!canEdit) return;
     setBusy(true);
     try {
       const res = await traceRoad(apiBaseUrl, { roadId });
@@ -479,19 +489,19 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
     } finally {
       setBusy(false);
     }
-  }, [apiBaseUrl, roadId, showTracePreview, t]);
+  }, [apiBaseUrl, canEdit, roadId, showTracePreview, t]);
 
   // Immediately after creating a road, propose candidates traced straight ahead from the originating section once.
   useEffect(() => {
-    if (!road || !offerTrace || seedPathId == null || offeredRef.current) return;
+    if (!canEdit || !road || !offerTrace || seedPathId == null || offeredRef.current) return;
     offeredRef.current = true;
     traceRoad(apiBaseUrl, { pathId: seedPathId, roadId })
       .then((res) => showTracePreview(res, true))
       .catch(console.error);
-  }, [road, offerTrace, seedPathId, apiBaseUrl, roadId, showTracePreview]);
+  }, [canEdit, road, offerTrace, seedPathId, apiBaseUrl, roadId, showTracePreview]);
 
   const confirmTrace = useCallback(async () => {
-    if (!tracePreview) return;
+    if (!canEdit || !tracePreview) return;
     setBusy(true);
     try {
       const res = await updateRoadMembers(apiBaseUrl, roadId, { add: tracePreview.ids });
@@ -515,11 +525,12 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
   /* ---- Name, color, direction, deletion ---- */
   const saveRoad = useCallback(
     async (body: { name?: string; color?: string; reverse?: boolean }) => {
+      if (!canEdit) return;
       await updateRoad(apiBaseUrl, roadId, body);
       await notifyRoadsChanged(roadId);
       refresh();
     },
-    [apiBaseUrl, roadId, refresh],
+    [apiBaseUrl, canEdit, roadId, refresh],
   );
 
   /** Throwing keeps EditableLabel in edit mode with its generic rename-failed message; the thrown text itself is not shown. */
@@ -553,6 +564,7 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
   );
 
   const handleDelete = useCallback(async () => {
+    if (!canEdit) return;
     setBusy(true);
     try {
       endMemberEdit();
@@ -622,7 +634,7 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
         showStatus={false}
         variantName={lanesSummary(stats, t)}
         name={displayName}
-        onNameSave={handleNameSave}
+        onNameSave={canEdit ? handleNameSave : undefined}
         nameValue={road.name}
       />
       <div className="transit-detail__stripe" style={{ background: road.color }} aria-hidden="true" />
@@ -655,7 +667,7 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
             <button
               type="button"
               className="transit-detail__btn transit-detail__btn--primary"
-              disabled={busy}
+              disabled={editDisabled}
               onClick={() => void confirmTrace()}
             >
               {t("road.traceConfirm")}
@@ -857,14 +869,18 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
               <div className="agent-detail-grid transit-detail__settings-grid">
                 <span className="agent-detail-label">{t("road.settings.name")}</span>
                 <span className="agent-detail-value">
-                  <EditableLabel value={road.name} displayText={displayName} allowEmpty={true} onSave={handleNameSave} />
+                  {canEdit ? (
+                    <EditableLabel value={road.name} displayText={displayName} allowEmpty={true} onSave={handleNameSave} />
+                  ) : (
+                    <span>{displayName}</span>
+                  )}
                 </span>
                 <span className="agent-detail-label">{t("road.settings.color")}</span>
                 <span className="agent-detail-value transit-detail__color-value">
                   <ColorSwatchPicker
                     value={road.color.toLowerCase()}
                     presets={ROAD_COLOR_PALETTE.map((c) => c.toLowerCase())}
-                    disabled={busy}
+                    disabled={editDisabled}
                     onChange={(hex) => {
                       if (hex.toLowerCase() === road.color.toLowerCase()) return;
                       void runAction(() => saveRoad({ color: hex }));
@@ -881,7 +897,7 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
                 <button
                   type="button"
                   className="transit-detail__btn transit-detail__btn--ghost"
-                  disabled={busy}
+                  disabled={editDisabled}
                   onClick={() => void runAction(() => saveRoad({ reverse: true }))}
                 >
                   {t("road.settings.reverse")}
@@ -900,7 +916,7 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
                     {t("road.memberEditDone")}
                   </button>
                 ) : (
-                  <button type="button" className="transit-detail__btn transit-detail__btn--ghost" disabled={busy} onClick={startMemberEdit}>
+                  <button type="button" className="transit-detail__btn transit-detail__btn--ghost" disabled={editDisabled} onClick={startMemberEdit}>
                     {t("road.settings.editSegments")}
                   </button>
                 )}
@@ -910,7 +926,7 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
                 <button
                   type="button"
                   className="transit-detail__btn transit-detail__btn--ghost"
-                  disabled={busy}
+                  disabled={editDisabled}
                   onClick={() => void handleTraceFromEnds()}
                 >
                   {t("road.settings.trace")}
@@ -929,7 +945,7 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
                     <button
                       type="button"
                       className="transit-detail__btn transit-detail__btn--ghost"
-                      disabled={busy}
+                      disabled={editDisabled}
                       onClick={() => setConfirmDelete(false)}
                     >
                       {t("road.settings.cancel")}
@@ -937,7 +953,7 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
                     <button
                       type="button"
                       className="transit-detail__btn transit-detail__btn--danger-solid"
-                      disabled={busy}
+                      disabled={editDisabled}
                       onClick={() => void handleDelete()}
                     >
                       {busy ? t("common.processing") : t("road.settings.deleteConfirm")}
@@ -947,6 +963,7 @@ export function RoadDetailPanel({ apiBaseUrl, initialEntityId, offerTrace = fals
                   <button
                     type="button"
                     className="transit-detail__btn transit-detail__btn--danger"
+                    disabled={editDisabled}
                     onClick={() => setConfirmDelete(true)}
                   >
                     {t("road.settings.delete")}

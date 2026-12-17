@@ -33,6 +33,7 @@ import { buildApiUrl, fetchApi } from "../../utils/api";
 import { sendHighlightObjects, sendClearHighlights, sendCameraFocus } from "../../utils/ipc";
 import type { PathInterferenceHighlight } from "../../utils/ipc";
 import { usePlayMode } from "../../hooks/usePlayMode";
+import { useEpochExecuting } from "../../hooks/useEpochExecuting";
 import { resolvePathIcon } from "../../utils/pathIcon";
 import { pathTitleWithId } from "../../utils/pathTitle";
 import { useMasterData } from "../../contexts/MasterDataContext";
@@ -101,12 +102,13 @@ export function PathDetailPanel({
   const masterData = useMasterData();
   const playMode = usePlayMode(apiBaseUrl);
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
-  const canEdit = playMode !== PLAY_MODE_READ_ONLY;
   const [pathData, setPathData] = useState<(PathData & PathRoadFields) | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedTab, setSelectedTab] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
+  const epochExecuting = useEpochExecuting(() => setRefreshKey((k) => k + 1));
+  const canEdit = playMode !== PLAY_MODE_READ_ONLY && !epochExecuting;
   // Construction speed (utilization_target, integer percent) and construction cost/time for roads under construction.
   const [constructionSpeed, setConstructionSpeed] = useState<number>(100);
   const [statusSaving, setStatusSaving] = useState(false);
@@ -121,6 +123,13 @@ export function PathDetailPanel({
   }, [silentOpen]);
 
   useEffect(() => setAttachDeckOpen(false), [initialEntityId]);
+
+  useEffect(() => {
+    if (!canEdit) {
+      setTopologyEditMode(null);
+      setAttachDeckOpen(false);
+    }
+  }, [canEdit]);
 
   useEffect(() => {
     const unlisten = listen<{ path_id: number }>(PATH_REBUILD_CHANGED_EVENT, event => {
@@ -229,7 +238,7 @@ export function PathDetailPanel({
 
   /** PATCH construction speed (utilization_target, integer percent). */
   const handleConstructionSpeedChange = useCallback(() => {
-    if (!pathData) return;
+    if (!pathData || !canEdit) return;
     const base = apiBaseUrl.replace(/\/+$/, "");
     fetch(`${base}/api/v1/paths/${pathData.path_id}`, {
       method: "PATCH",
@@ -238,7 +247,7 @@ export function PathDetailPanel({
     })
       .then(() => setRefreshKey((k) => k + 1))
       .catch((err) => console.error("Failed to update construction speed:", err));
-  }, [pathData, apiBaseUrl, constructionSpeed]);
+  }, [pathData, apiBaseUrl, constructionSpeed, canEdit]);
 
   /**
  * Change the name (road/station name). Always allowed because all paths are public assets laid by the city.
@@ -256,7 +265,7 @@ export function PathDetailPanel({
 
   /** Handler that toggles between starting construction and holding it. */
   const handleStatusToggle = useCallback((checked: boolean) => {
-    if (!pathData || statusSaving) return;
+    if (!pathData || statusSaving || !canEdit) return;
     setStatusSaving(true);
     const newStatus = checked ? STATUS_SCHEDULED_CONSTRUCTION : STATUS_PENDING;
     const base = apiBaseUrl.replace(/\/+$/, "");
@@ -275,7 +284,7 @@ export function PathDetailPanel({
         console.error("Failed to update path status:", err);
       })
       .finally(() => setStatusSaving(false));
-  }, [pathData, apiBaseUrl, statusSaving]);
+  }, [pathData, apiBaseUrl, statusSaving, canEdit]);
 
   /**
  * Determine whether district reassignment is available from nearby_zones.
@@ -311,7 +320,7 @@ export function PathDetailPanel({
  */
   const handleZoneChange = useCallback(
     (newZoneId: number) => {
-      if (!pathData || zoneSaving) return;
+      if (!pathData || zoneSaving || !canEdit) return;
       setZoneSaving(true);
       setZoneError(null);
 
@@ -330,7 +339,7 @@ export function PathDetailPanel({
         })
         .finally(() => setZoneSaving(false));
     },
-    [pathData, apiBaseUrl, zoneSaving],
+    [pathData, apiBaseUrl, zoneSaving, canEdit],
   );
 
   const appearances = usePathAppearances(pathData?.path_variant);
@@ -424,7 +433,7 @@ export function PathDetailPanel({
         variantName={variantName}
         name={displayName}
         constructionProgress={pathData.construction_progress ?? undefined}
-        onNameSave={handleNameSave}
+        onNameSave={canEdit ? handleNameSave : undefined}
         nameValue={pathData.name}
         onFocusCamera={() => void sendCameraFocus("path_detail", pathData.polygon).catch(console.error)}
       />
@@ -435,7 +444,7 @@ export function PathDetailPanel({
  * and completed paths are still counted in the construction project window).
  */}
       {isTaggable("path", pathData.status) && (
-        <TagRow apiBaseUrl={apiBaseUrl} kind="path" entityId={pathData.path_id} />
+        <TagRow apiBaseUrl={apiBaseUrl} kind="path" entityId={pathData.path_id} disabled={!canEdit} />
       )}
 
       {/* Which named road this section belongs to. Only streets and highways can belong to roads. */}
@@ -445,6 +454,7 @@ export function PathDetailPanel({
           pathId={pathData.path_id}
           roadId={roadId}
           roads={roads}
+          disabled={!canEdit}
           onChanged={(next) =>
             setPathData((prev) => (prev ? { ...prev, road_id: next ?? VALUE_NONE } : prev))
           }
@@ -464,9 +474,10 @@ export function PathDetailPanel({
         attachDeckAvailable={attachChoices.length > 0}
         attachDeckOpen={attachDeckOpen}
         onToggleAttachDeck={() => setAttachDeckOpen((open) => !open)}
+        disabled={!canEdit}
       />
 
-      {attachDeckOpen && attachChoices.length > 0 && (
+      {canEdit && attachDeckOpen && attachChoices.length > 0 && (
         <PathAttachDeckSection
           key={pathData.path_id}
           apiBaseUrl={apiBaseUrl}
@@ -484,7 +495,7 @@ export function PathDetailPanel({
  * During merge/split: section for 3D target selection, length review, and confirmation.
  * Remount with key on mode changes to avoid retaining selection state.
  */}
-      {topologyEditMode && (
+      {canEdit && topologyEditMode && (
         <PathTopologyEditPanel
           key={topologyEditMode}
           apiBaseUrl={apiBaseUrl}
@@ -524,6 +535,7 @@ export function PathDetailPanel({
         path={pathData}
         apiBaseUrl={apiBaseUrl}
         onCancelled={() => setRefreshKey((k) => k + 1)}
+        disabled={!canEdit}
       />
 
       {/* Warning banner for construction not started (on hold). */}
@@ -535,7 +547,7 @@ export function PathDetailPanel({
           <button
             className="pending-banner__btn"
             type="button"
-            disabled={statusSaving}
+            disabled={statusSaving || !canEdit}
             onClick={() => handleStatusToggle(true)}
           >
             <img src={rocketIcon} alt="rocket" />
@@ -561,6 +573,7 @@ export function PathDetailPanel({
               min="0"
               max="500"
               value={constructionSpeed}
+              disabled={!canEdit}
               onChange={(e) => setConstructionSpeed(Number(e.target.value))}
               onMouseUp={handleConstructionSpeedChange}
               onTouchEnd={handleConstructionSpeedChange}
@@ -602,7 +615,7 @@ export function PathDetailPanel({
                               <select
                                 className="zone-change-select"
                                 value={pathData.zone_id ?? ""}
-                                disabled={zoneSaving}
+                                disabled={zoneSaving || !canEdit}
                                 onChange={(e) => handleZoneChange(Number(e.target.value))}
                               >
                                 {zoneOptions.map((z) => (
@@ -631,8 +644,8 @@ export function PathDetailPanel({
                           </span>
                         </>
                       )}
-                      {showColorRow && <PathColorRow path={pathData} apiBaseUrl={apiBaseUrl} onSaved={setPathData} />}
-                      {showAppearanceRow && <PathAppearanceRow path={pathData} appearances={appearances} apiBaseUrl={apiBaseUrl} onSaved={setPathData} />}
+                      {showColorRow && <PathColorRow path={pathData} apiBaseUrl={apiBaseUrl} onSaved={setPathData} disabled={!canEdit} />}
+                      {showAppearanceRow && <PathAppearanceRow path={pathData} appearances={appearances} apiBaseUrl={apiBaseUrl} onSaved={setPathData} disabled={!canEdit} />}
                     </div>
                   )}
                   {zoneError && (
@@ -647,12 +660,13 @@ export function PathDetailPanel({
                 path={pathData}
                 apiBaseUrl={apiBaseUrl}
                 onSaved={setPathData}
+                disabled={!canEdit}
               />
             </div>
           </div>
           {hasEquipment && (
             <div id="path-detail-equipment" hidden={activeTab !== "equipment"}>
-              <PathEquipmentPanel path={pathData} apiBaseUrl={apiBaseUrl} onSaved={setPathData} />
+              <PathEquipmentPanel path={pathData} apiBaseUrl={apiBaseUrl} onSaved={setPathData} disabled={!canEdit} />
             </div>
           )}
         </>
@@ -661,7 +675,7 @@ export function PathDetailPanel({
         <div id="path-detail-station" hidden={activeTab !== "station"}>
           <StationInfoSection apiBaseUrl={apiBaseUrl} pathId={pathData.path_id}
             passageMode={pathData.passage_mode}
-            pathName={displayName} onRenamed={() => setRefreshKey(k => k + 1)} />
+            pathName={displayName} onRenamed={() => setRefreshKey(k => k + 1)} disabled={!canEdit} />
         </div>
       )}
       {showConstructionInfo && (
@@ -673,6 +687,7 @@ export function PathDetailPanel({
         <button
           className="property-edit-open-btn"
           type="button"
+          disabled={!canEdit}
           onClick={() => {
             void invoke("open_registered_window", {
               windowType: "property_edit",

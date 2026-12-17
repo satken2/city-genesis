@@ -53,6 +53,7 @@ type PathOperationPanelProps = {
   attachDeckAvailable: boolean;
   attachDeckOpen: boolean;
   onToggleAttachDeck: () => void;
+  disabled?: boolean;
 };
 
 const PRE_CONSTRUCTION = new Set([STATUS_TEMPORARY, STATUS_SCHEDULED_CONSTRUCTION, STATUS_PENDING]);
@@ -67,9 +68,11 @@ export function PathOperationPanel({
   attachDeckAvailable,
   attachDeckOpen,
   onToggleAttachDeck,
+  disabled = false,
 }: PathOperationPanelProps) {
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
+  const isDisabled = disabled || loading;
 
   const base = apiBaseUrl.replace(/\/+$/, "");
   const isPreConstruction = PRE_CONSTRUCTION.has(path.status);
@@ -78,6 +81,7 @@ export function PathOperationPanel({
   const isRebuilding = isPathRebuilding(path);
 
   async function handleToggleStatus() {
+    if (disabled) return;
     setLoading(true);
     const isPlannedOrConstructing = path.status === STATUS_SCHEDULED_CONSTRUCTION || path.status === STATUS_CONSTRUCTING;
     const newStatus = isPlannedOrConstructing ? STATUS_PENDING : STATUS_SCHEDULED_CONSTRUCTION;
@@ -99,6 +103,7 @@ export function PathOperationPanel({
   }
 
   async function handleDelete() {
+    if (disabled) return;
     if (!(await confirmPathAction(t, "delete", displayName))) return;
     setLoading(true);
     try {
@@ -119,6 +124,7 @@ export function PathOperationPanel({
   }
 
   async function handleRepair() {
+    if (disabled) return;
     if (!(await confirmPathAction(t, "repair", displayName, { durability: path.durability }))) return;
     setLoading(true);
     try {
@@ -142,6 +148,7 @@ export function PathOperationPanel({
   // cancel with DELETE /demolish and return to STATUS_ACTIVE (toggle between the two).
   // Status changes affect 3D rendering, so request a Unity data reload.
   async function handleDemolish() {
+    if (disabled) return;
     const isDemolishing = path.status === STATUS_DEMOLISHING;
     if (!(await confirmPathAction(t, isDemolishing ? "cancelBulldoze" : "bulldoze", displayName))) return;
     setLoading(true);
@@ -165,6 +172,7 @@ export function PathOperationPanel({
   // Completion restores STATUS_ACTIVE and new durability. Because status changes affect 3D rendering,
   // request a Unity data reload and refetch the detail panel.
   async function handleReconstruct() {
+    if (disabled) return;
     if (!(await confirmPathAction(t, "rebuild", displayName))) return;
     setLoading(true);
     try {
@@ -190,7 +198,7 @@ export function PathOperationPanel({
       title={t("path.action.attachDeck")}
       aria-label={t("path.action.attachDeck")}
       data-guide="path.attachDeck.open"
-      disabled={loading}
+      disabled={isDisabled}
       onClick={onToggleAttachDeck}
     >
       <img src={attachDeckIcon} alt="" />
@@ -204,7 +212,7 @@ export function PathOperationPanel({
           className="operation-btn"
           type="button"
           title={t("path.action.delete")}
-          disabled={loading}
+          disabled={isDisabled}
           onClick={() => void handleDelete()}
         >
           <img src={trashIcon} alt={t("path.action.delete")} />
@@ -214,7 +222,7 @@ export function PathOperationPanel({
             className="operation-btn"
             type="button"
             title={t("path.action.startConstruction")}
-            disabled={loading}
+            disabled={isDisabled}
             onClick={() => void handleToggleStatus()}
           >
             <img src={rocketIcon} alt={t("path.action.startConstruction")} />
@@ -224,7 +232,7 @@ export function PathOperationPanel({
             className="operation-btn"
             type="button"
             title={t("path.action.stopConstruction")}
-            disabled={loading}
+            disabled={isDisabled}
             onClick={() => void handleToggleStatus()}
           >
             <img src={pendingIcon} alt={t("path.action.stopConstruction")} />
@@ -234,7 +242,7 @@ export function PathOperationPanel({
           className="operation-btn"
           type="button"
           title={t("path.action.editShape")}
-          disabled={loading}
+          disabled={isDisabled}
           onClick={() => {
             void openPathEdit(path.path_id);
           }}
@@ -254,7 +262,7 @@ export function PathOperationPanel({
           className="operation-btn"
           type="button"
           title={t("path.action.rebuild")}
-          disabled={loading}
+          disabled={isDisabled}
           onClick={() => void handleReconstruct()}
         >
           <img src={repairIcon} alt={t("path.action.rebuild")} />
@@ -266,7 +274,7 @@ export function PathOperationPanel({
               className="operation-btn"
               type="button"
               title={t("path.action.stopConstruction")}
-              disabled={loading}
+              disabled={isDisabled}
               onClick={() => void handleToggleStatus()}
             >
               <img src={pendingIcon} alt={t("path.action.stopConstruction")} />
@@ -281,7 +289,7 @@ export function PathOperationPanel({
               className="operation-btn"
               type="button"
               title={path.status === STATUS_DEMOLISHING ? t("path.action.cancelBulldoze") : t("path.action.bulldoze")}
-              disabled={loading}
+              disabled={isDisabled}
               onClick={() => void handleDemolish()}
             >
               <img src={bulldozeIcon} alt={t("path.action.bulldoze")} />
@@ -292,7 +300,7 @@ export function PathOperationPanel({
               className="operation-btn"
               type="button"
               title={t("path.action.repair")}
-              disabled={loading || !!path.under_maintenance || isRebuilding}
+              disabled={isDisabled || !!path.under_maintenance || isRebuilding}
               onClick={() => void handleRepair()}
             >
               <img src={repairIcon} alt={t("path.action.repair")} />
@@ -304,7 +312,7 @@ export function PathOperationPanel({
               {path.path_type !== PATH_TRANSPORT && (
                 <button className="operation-btn" type="button"
                   title={t("path.rebuild.title")} aria-label={t("path.rebuild.title")}
-                  data-guide="path.rebuild.open" disabled={loading || isRebuilding}
+                  data-guide="path.rebuild.open" disabled={isDisabled || isRebuilding}
                   onClick={() => {
                     void invoke("open_registered_window", {
                       windowType: "path_rebuild", entityId: String(path.path_id),
@@ -317,7 +325,7 @@ export function PathOperationPanel({
                 className={`operation-btn${topologyEditMode === "merge" ? " operation-btn--on" : ""}`}
                 type="button"
                 title={t("path.action.merge")}
-                disabled={loading}
+                disabled={isDisabled}
                 onClick={() => onStartTopologyEdit("merge")}
               >
                 <img src={mergeIcon} alt={t("path.action.merge")} />
@@ -326,7 +334,7 @@ export function PathOperationPanel({
                 className={`operation-btn${topologyEditMode === "split" ? " operation-btn--on" : ""}`}
                 type="button"
                 title={t("path.action.split")}
-                disabled={loading}
+                disabled={isDisabled}
                 onClick={() => onStartTopologyEdit("split")}
               >
                 <img src={splitIcon} alt={t("path.action.split")} />

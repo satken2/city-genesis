@@ -121,8 +121,13 @@
   transition: background 0.2s;
 }
 
-.pending-banner__btn:hover {
+.pending-banner__btn:hover:not(:disabled) {
   background: var(--ui-key-on-hover);
+}
+
+.pending-banner__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .pending-banner__btn img {

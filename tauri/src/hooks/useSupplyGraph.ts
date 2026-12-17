@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { fetchApi } from "../utils/api";
 import type { SupplyResponse } from "../components/supply/supplyGraph";
 
-export function useSupplyGraph(apiBaseUrl: string, agentId: string, enabled: boolean) {
+export function useSupplyGraph(apiBaseUrl: string, agentId: string, enabled: boolean, refreshKey = 0) {
   const [data, setData] = useState<SupplyResponse | null>(null);
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -20,7 +20,7 @@ export function useSupplyGraph(apiBaseUrl: string, agentId: string, enabled: boo
       .catch(() => { if (!controller.signal.aborted) setError(true); })
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
-  }, [apiBaseUrl, agentId, enabled]);
+  }, [apiBaseUrl, agentId, enabled, refreshKey]);
 
   return { data, error, loading };
 }

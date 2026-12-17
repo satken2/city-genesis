@@ -98,6 +98,7 @@ type EducationTabPanelProps = {
   pathTemplate: string;
   /** Called after admission capacity is saved successfully (the parent bumps refreshKey and refetches via GET). */
   onSaved: () => void;
+  disabled?: boolean;
 };
 
 export function EducationTabPanel({
@@ -105,6 +106,7 @@ export function EducationTabPanel({
   apiBaseUrl,
   pathTemplate,
   onSaved,
+  disabled = false,
 }: EducationTabPanelProps) {
   const { t } = useTranslation();
   const masterData = useMasterData();
@@ -172,7 +174,7 @@ export function EducationTabPanel({
     (sum, v) => sum + v,
     0
   );
-  const canSave = parsedWeights.valid && weightSum > 0 && !saving;
+  const canSave = !disabled && parsedWeights.valid && weightSum > 0 && !saving;
 
   // Live preview of allocated capacities (total capacity derives from total floor area and remains fixed).
   const previewAllocation = useMemo(
@@ -355,7 +357,7 @@ export function EducationTabPanel({
                       min={0}
                       step={1}
                       value={formValues[sk] ?? ""}
-                      disabled={saving}
+                      disabled={disabled || saving}
                       onChange={(e) =>
                         setFormValues((prev) => ({
                           ...prev,

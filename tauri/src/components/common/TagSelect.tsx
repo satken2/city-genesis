@@ -19,9 +19,10 @@ type TagSelectProps = {
   apiBaseUrl: string;
   kind: "agent" | "path";
   entityId: number;
+  disabled?: boolean;
 };
 
-export function TagSelect({ apiBaseUrl, kind, entityId }: TagSelectProps) {
+export function TagSelect({ apiBaseUrl, kind, entityId, disabled = false }: TagSelectProps) {
   const [current, setCurrent] = useState<string>("");
 
   const reload = useCallback(
@@ -52,12 +53,13 @@ export function TagSelect({ apiBaseUrl, kind, entityId }: TagSelectProps) {
 
   const commit = useCallback(
     async (nextTag: string) => {
+      if (disabled) return;
       await saveEntityTag(apiBaseUrl, kind, entityId, nextTag);
       setCurrent(nextTag);
       await emit(TAGS_CHANGED_EVENT, { tag: nextTag });
     },
-    [apiBaseUrl, kind, entityId],
+    [apiBaseUrl, disabled, kind, entityId],
   );
 
-  return <TagPicker apiBaseUrl={apiBaseUrl} value={current} onChange={commit} />;
+  return <TagPicker apiBaseUrl={apiBaseUrl} value={current} onChange={commit} disabled={disabled} />;
 }

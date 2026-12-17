@@ -52,6 +52,7 @@ import {
   type SpatialWarning,
 } from "../../utils/agentAlerts";
 import { usePlayMode } from "../../hooks/usePlayMode";
+import { isCurrentWindowVisible, useEpochExecuting } from "../../hooks/useEpochExecuting";
 import { useConstructionBudgetRow } from "../../hooks/useConstructionBudgetRow";
 import { resolveAgentIcon } from "../../utils/agentIcon";
 import { useMasterData } from "../../contexts/MasterDataContext";
@@ -139,7 +140,6 @@ export function AgentDetailPanel({
   const masterData = useMasterData();
   const playMode = usePlayMode(apiBaseUrl);
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
-  const canEdit = playMode !== PLAY_MODE_READ_ONLY;
   const [entityHistory, setEntityHistory] = useState<string[]>([
     initialEntityId,
   ]);
@@ -148,6 +148,8 @@ export function AgentDetailPanel({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
+  const epochExecuting = useEpochExecuting(() => setRefreshKey((k) => k + 1));
+  const canEdit = playMode !== PLAY_MODE_READ_ONLY && !epochExecuting;
   const [activeTab, setActiveTab] = useState<string>("basic");
   const [utilizationTarget, setUtilizationTarget] = useState<number>(100);
   const [statusSaving, setStatusSaving] = useState(false);
@@ -167,7 +169,7 @@ export function AgentDetailPanel({
   useEffect(() => { onEntityChange?.(currentEntityId); }, [currentEntityId, onEntityChange]);
   const canGoBack = entityHistory.length > 1;
   const hasSupplyGraph = agentData?.agent_id === Number(currentEntityId) && supportsSupplyGraph(agentData, masterData);
-  const supplyGraph = useSupplyGraph(apiBaseUrl, currentEntityId, hasSupplyGraph);
+  const supplyGraph = useSupplyGraph(apiBaseUrl, currentEntityId, hasSupplyGraph, refreshKey);
 
   // "Construction cost per epoch" and "remaining construction time (epochs)" for public buildings under construction.
   // (Cost and construction time calculations are centralized in get_budget_agents and fetched by a shared hook.)
@@ -192,33 +194,40 @@ export function AgentDetailPanel({
   }, [agentData]);
 
   // While the displayed facility has connector nodes (infra_node_id / depot_node_id),
-  // highlight them in Unity and allow dragging them as soon as the panel opens
-  // (connector editing mode). Replace the highlight when agent_id or the node ID changes,
-  // such as when navigating to another facility. Cleanup only sends edit_connector:hide (Unity returns
-  // to normal mode if editing connectors; STATE_NORMAL would also end other editing states such as building construction).
-  // Closing with the close button does not unmount the panel, so Rust (window.rs) sends the same notification.
+  // highlight them in Unity and allow dragging them when editing is permitted.
+  // During epoch execution or read-only mode, show read-only markers without entering edit mode.
+  // Check window visibility so hidden pooled popups do not clobber another panel's markers.
   const highlightInfraNodeId = agentData?.infra_node_id ?? 0;
   const highlightDepotNodeId = agentData?.depot_node_id ?? 0;
   const highlightAgentId = agentData?.agent_id ?? 0;
   useEffect(() => {
     if (highlightInfraNodeId <= 0 && highlightDepotNodeId <= 0) return;
-    void sendEditConnectorShow(highlightAgentId, highlightInfraNodeId, highlightDepotNodeId);
-    void sendChangeState(
-      "STATE_EDIT_CONNECTOR",
-      {
-        agent_id: highlightAgentId,
-        infra_node_id: highlightInfraNodeId,
-        depot_node_id: highlightDepotNodeId,
-      },
-      "agent_detail",
-    );
+    let cancelled = false;
+    let shown = false;
+    void isCurrentWindowVisible().then((visible) => {
+      if (cancelled || !visible) return;
+      shown = true;
+      void sendEditConnectorShow(highlightAgentId, highlightInfraNodeId, highlightDepotNodeId);
+      if (canEdit) {
+        void sendChangeState(
+          "STATE_EDIT_CONNECTOR",
+          {
+            agent_id: highlightAgentId,
+            infra_node_id: highlightInfraNodeId,
+            depot_node_id: highlightDepotNodeId,
+          },
+          "agent_detail",
+        );
+      }
+    });
     return () => {
-      void sendEditConnectorHide();
+      cancelled = true;
+      if (shown) void sendEditConnectorHide();
     };
-  }, [highlightAgentId, highlightInfraNodeId, highlightDepotNodeId]);
+  }, [highlightAgentId, highlightInfraNodeId, highlightDepotNodeId, canEdit]);
 
   const handleUtilizationTargetChange = async () => {
-    if (!agentData) return;
+    if (!agentData || !canEdit) return;
     const url = buildApiUrl(apiBaseUrl, pathTemplate, currentEntityId);
     try {
       const updated = await fetchApi<AgentResponse>(url, {
@@ -260,7 +269,7 @@ export function AgentDetailPanel({
 
   /** Handler that toggles between starting construction and holding it. */
   const handleStatusToggle = async (checked: boolean) => {
-    if (!agentData || statusSaving) return;
+    if (!agentData || statusSaving || !canEdit) return;
     setStatusSaving(true);
     const newStatus = checked ? STATUS_SCHEDULED_CONSTRUCTION : STATUS_PENDING;
     const url = buildApiUrl(apiBaseUrl, pathTemplate, currentEntityId);
@@ -553,7 +562,7 @@ export function AgentDetailPanel({
   }
 
   async function handleEnterRoom() {
-    if (enteringRoom) return;
+    if (enteringRoom || epochExecuting) return;
     const householdId = canVisitHome ? agentData?.agent_id : null;
     setEnteringRoom(true);
     try {
@@ -654,7 +663,7 @@ export function AgentDetailPanel({
               : undefined
         }
         iconFrameDotted={underAcquisition}
-        onNameSave={agentData.public_facility ? handleNameSave : undefined}
+        onNameSave={agentData.public_facility && canEdit ? handleNameSave : undefined}
         onFocusCamera={parcelId > 0 ? () => void focusCamera(parcelId).catch(console.error) : undefined}
       />
 
@@ -676,7 +685,7 @@ export function AgentDetailPanel({
  * row only then. (Tags persist after completion and count as completed in the construction projects window.)
  */}
       {agentData.is_bd && isTaggable("agent", agentData.status, agentData.public_facility) && (
-        <TagRow apiBaseUrl={apiBaseUrl} kind="agent" entityId={agentData.agent_id} />
+        <TagRow apiBaseUrl={apiBaseUrl} kind="agent" entityId={agentData.agent_id} disabled={!canEdit} />
       )}
 
       {/* Warning banner for construction not started (on hold). */}
@@ -688,7 +697,7 @@ export function AgentDetailPanel({
           <button
             className="pending-banner__btn"
             type="button"
-            disabled={statusSaving}
+            disabled={statusSaving || !canEdit}
             onClick={() => void handleStatusToggle(true)}
           >
             <img src={rocketIcon} alt="rocket" />
@@ -711,12 +720,14 @@ export function AgentDetailPanel({
           onUtilizationCommit={handleUtilizationTargetChange}
           constructionCostPerEpoch={constructionCostPerEpoch}
           remainingEpochs={remainingEpochs}
+          disabled={!canEdit}
         />
       ) : (
         <AgentOperationPanel
           agent={agentData}
           apiBaseUrl={apiBaseUrl}
           onActionPerformed={() => setRefreshKey((k) => k + 1)}
+          disabled={!canEdit}
         />
       )}
 
@@ -727,6 +738,7 @@ export function AgentDetailPanel({
               className="operation-btn"
               type="button"
               title={t("agent.relocateCityHall")}
+              disabled={!canEdit}
               onClick={() => {
                 void invoke("open_registered_window", {
                   windowType: "building_construction",
@@ -748,7 +760,7 @@ export function AgentDetailPanel({
             data-guide={canVisitHome ? "visit-home" : undefined}
             title={enterRoomTitle}
             aria-label={enterRoomTitle}
-            disabled={enteringRoom}
+            disabled={enteringRoom || epochExecuting}
             onClick={() => void handleEnterRoom()}
           >
             <EnterRoomIcon />
@@ -802,6 +814,7 @@ export function AgentDetailPanel({
               apiBaseUrl={apiBaseUrl}
               pathTemplate={pathTemplate}
               onSaved={() => setRefreshKey((k) => k + 1)}
+              disabled={!canEdit}
             />
           )}
 
@@ -856,6 +869,7 @@ export function AgentDetailPanel({
         <button
           className="property-edit-open-btn"
           type="button"
+          disabled={!canEdit}
           onClick={() => {
             void invoke("open_registered_window", {
               windowType: "building_appearance",
@@ -871,6 +885,7 @@ export function AgentDetailPanel({
         <button
           className="property-edit-open-btn"
           type="button"
+          disabled={!canEdit}
           onClick={() => {
             void invoke("open_registered_window", {
               windowType: "property_edit",

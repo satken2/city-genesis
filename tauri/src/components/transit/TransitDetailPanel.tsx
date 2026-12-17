@@ -35,7 +35,9 @@ import { NumberStepper } from "../common/NumberStepper";
 import { ColorSwatchPicker } from "../common/ColorSwatchPicker";
 import { Meter } from "../common/Meter";
 import { resolveTransitIcon } from "../../utils/pathIcon";
-import { STATUS_ACTIVE } from "../../constants";
+import { PLAY_MODE_READ_ONLY, STATUS_ACTIVE } from "../../constants";
+import { usePlayMode } from "../../hooks/usePlayMode";
+import { useEpochExecuting } from "../../hooks/useEpochExecuting";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { TRANSIT_LINE_COLOR_PRESETS, resolveTransitColor } from "../../local-constants";
 import { TransitLineMap } from "./TransitLineMap";
@@ -167,7 +169,10 @@ export function TransitDetailPanel({
   const [error, setError] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
   const [activeTab, setActiveTab] = useState<TabId>("basic");
-  const supplyGraph = useSupplyGraph(apiBaseUrl, initialEntityId, true);
+  const playMode = usePlayMode(apiBaseUrl);
+  const epochExecuting = useEpochExecuting(() => setRefreshKey((k) => k + 1));
+  const canEdit = playMode !== PLAY_MODE_READ_ONLY && !epochExecuting;
+  const supplyGraph = useSupplyGraph(apiBaseUrl, initialEntityId, true, refreshKey);
 
   // Draft fare, headway, cars per train, line color, and vehicle appearance.
   const [fare, setFare] = useState<number>(0);
@@ -180,6 +185,10 @@ export function TransitDetailPanel({
   const [deleting, setDeleting] = useState(false);
   // Two-step closure confirmation: first click shows confirmation row, second executes.
   const [confirmDelete, setConfirmDelete] = useState(false);
+
+  useEffect(() => {
+    if (!canEdit) setConfirmDelete(false);
+  }, [canEdit]);
 
   const url = buildApiUrl(apiBaseUrl, pathTemplate, initialEntityId);
 
@@ -226,12 +235,12 @@ export function TransitDetailPanel({
 
   /** Open the creation panel in route-edit mode to edit this line's stops/waypoints on the 3D map. */
   const openRouteEditor = useCallback(() => {
-    if (!line) return;
+    if (!line || !canEdit) return;
     void invoke("open_registered_window", {
       windowType: "transit_creation",
       params: { extra: { editLineId: line.line_agent_id, titleKey: "windowType.transit_route_edit" } },
     });
-  }, [line]);
+  }, [line, canEdit]);
 
   const isDirty =
     line != null &&
@@ -252,7 +261,7 @@ export function TransitDetailPanel({
   }, [line]);
 
   const handleSave = useCallback(async () => {
-    if (!line) return;
+    if (!line || !canEdit) return;
     setSaving(true);
     setSaveError(null);
     try {
@@ -279,10 +288,10 @@ export function TransitDetailPanel({
     } finally {
       setSaving(false);
     }
-  }, [apiBaseUrl, line, fare, headway, carsPerTrain, lineColor, vehicleModel]);
+  }, [apiBaseUrl, canEdit, line, fare, headway, carsPerTrain, lineColor, vehicleModel]);
 
   const handleDelete = useCallback(async () => {
-    if (!line) return;
+    if (!line || !canEdit) return;
     setDeleting(true);
     try {
       const res = await fetch(
@@ -298,7 +307,7 @@ export function TransitDetailPanel({
       setDeleting(false);
       setConfirmDelete(false);
     }
-  }, [apiBaseUrl, line]);
+  }, [apiBaseUrl, canEdit, line]);
 
   // Only while the settings tab is open, refetch profitability with draft values before saving to avoid discovering poor results afterward.
   const { estimate, loading: estimateLoading, error: estimateError } = useTransitEstimate(
@@ -513,21 +522,21 @@ export function TransitDetailPanel({
                   <>
                     <span className="agent-detail-label">{t("transit.fare")}</span>
                     <span className="agent-detail-value">
-                      <NumberStepper value={fare} onChange={setFare} min={0} max={100000} step={10} integerOnly={true} />
+                      <NumberStepper value={fare} onChange={setFare} min={0} max={100000} step={10} integerOnly={true} disabled={saving || !canEdit} />
                       <span className="transit-detail__unit">{currencyUnit}</span>
                     </span>
                   </>
                 )}
                 <span className="agent-detail-label">{t("transit.headway")}</span>
                 <span className="agent-detail-value">
-                  <NumberStepper value={headway} onChange={setHeadway} min={1} max={120} step={1} integerOnly={true} />
+                  <NumberStepper value={headway} onChange={setHeadway} min={1} max={120} step={1} integerOnly={true} disabled={saving || !canEdit} />
                   <span className="transit-detail__unit">{t("transit.minutesUnit")}</span>
                 </span>
                 {maxCars > 1 && (
                   <>
                     <span className="agent-detail-label">{t("transit.carsPerTrain")}</span>
                     <span className="agent-detail-value">
-                      <NumberStepper value={carsPerTrain} onChange={setCarsPerTrain} min={freight ? 2 : 1} max={maxCars} step={1} integerOnly={true} />
+                      <NumberStepper value={carsPerTrain} onChange={setCarsPerTrain} min={freight ? 2 : 1} max={maxCars} step={1} integerOnly={true} disabled={saving || !canEdit} />
                       <span className="transit-detail__unit">{t("transit.carsUnit")}</span>
                     </span>
                   </>
@@ -544,7 +553,7 @@ export function TransitDetailPanel({
                 </div>
                 <span className="agent-detail-label">{t("transit.lineColor")}</span>
                 <span className="agent-detail-value transit-detail__color-value">
-                  <ColorSwatchPicker value={lineColor} onChange={setLineColor} presets={TRANSIT_LINE_COLOR_PRESETS} />
+                  <ColorSwatchPicker value={lineColor} onChange={setLineColor} presets={TRANSIT_LINE_COLOR_PRESETS} disabled={saving || !canEdit} />
                 </span>
                 {hasVehicleOptions && (
                   <>
@@ -557,7 +566,7 @@ export function TransitDetailPanel({
                         pathVariant={line.path_variant}
                         value={vehicleModel}
                         onChange={setVehicleModel}
-                        disabled={saving}
+                        disabled={saving || !canEdit}
                       />
                     </div>
                   </>
@@ -573,7 +582,7 @@ export function TransitDetailPanel({
                   <button
                     type="button"
                     className="transit-detail__btn transit-detail__btn--ghost"
-                    disabled={!isDirty || saving}
+                    disabled={!isDirty || saving || !canEdit}
                     onClick={resetEdits}
                   >
                     {t("transit.discardChanges")}
@@ -581,7 +590,7 @@ export function TransitDetailPanel({
                   <button
                     type="button"
                     className="transit-detail__btn transit-detail__btn--primary"
-                    disabled={!isDirty || saving}
+                    disabled={!isDirty || saving || !canEdit}
                     onClick={() => void handleSave()}
                   >
                     {saving ? t("common.processing") : t("transit.save")}
@@ -595,7 +604,7 @@ export function TransitDetailPanel({
             <section className="agent-detail-section">
               <h3 className="agent-detail-section-title">{t("transit.routeSection")}</h3>
               <div className="transit-detail__route-row">
-                <button type="button" className="transit-detail__btn transit-detail__btn--ghost" onClick={openRouteEditor}>
+                <button type="button" className="transit-detail__btn transit-detail__btn--ghost" disabled={!canEdit} onClick={openRouteEditor}>
                   {t("transit.editRoute")}
                 </button>
               </div>
@@ -612,7 +621,7 @@ export function TransitDetailPanel({
                     <button
                       type="button"
                       className="transit-detail__btn transit-detail__btn--ghost"
-                      disabled={deleting}
+                      disabled={deleting || !canEdit}
                       onClick={() => setConfirmDelete(false)}
                     >
                       {t("transit.cancel")}
@@ -620,7 +629,7 @@ export function TransitDetailPanel({
                     <button
                       type="button"
                       className="transit-detail__btn transit-detail__btn--danger-solid"
-                      disabled={deleting}
+                      disabled={deleting || !canEdit}
                       onClick={() => void handleDelete()}
                     >
                       {deleting ? t("common.processing") : t("transit.deleteConfirm")}
@@ -630,6 +639,7 @@ export function TransitDetailPanel({
                   <button
                     type="button"
                     className="transit-detail__btn transit-detail__btn--danger"
+                    disabled={deleting || !canEdit}
                     onClick={() => setConfirmDelete(true)}
                   >
                     {t("transit.delete")}

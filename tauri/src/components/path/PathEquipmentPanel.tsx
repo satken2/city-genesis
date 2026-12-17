@@ -38,8 +38,8 @@ const FIELD_CHOICES: Partial<Record<EquipmentField, readonly Choice[]>> = {
 export const pathEquipmentTitleKey = (master: PathMasterEntry | undefined) =>
   (master?.platform_width ?? 0) > 0 ? "pathEquipment.platformTitle" : "pathEquipment.title";
 
-export function PathEquipmentPanel({ path, apiBaseUrl, onSaved }: {
-  path: PathData; apiBaseUrl: string; onSaved: (path: PathData) => void;
+export function PathEquipmentPanel({ path, apiBaseUrl, onSaved, disabled = false }: {
+  path: PathData; apiBaseUrl: string; onSaved: (path: PathData) => void; disabled?: boolean;
 }) {
   const { t } = useTranslation();
   const master = useMasterData()?.paths[path.path_variant];
@@ -51,6 +51,7 @@ export function PathEquipmentPanel({ path, apiBaseUrl, onSaved }: {
   if (!available.length) return null;
   const dirty = pathEquipmentFields.some(field => draft[field] !== path[field]);
   async function save() {
+    if (disabled) return;
     setSaving(true); setError(null);
     try {
       const updated = await fetchApi<PathData>(buildApiUrl(apiBaseUrl, "/api/v1/paths/{id}", String(path.path_id)), {
@@ -67,7 +68,7 @@ export function PathEquipmentPanel({ path, apiBaseUrl, onSaved }: {
       {available.map(field => <Fragment key={field}>
         <label className="agent-detail-label" htmlFor={`path-equipment-${field}`}>{t(`pathEquipment.${field}`)}</label>
         <div className="agent-detail-value">
-          <select id={`path-equipment-${field}`} className="zone-change-select" value={draft[field]} disabled={saving} onChange={e => setDraft(prev => ({ ...prev, [field]: Number(e.target.value) }))}>
+          <select id={`path-equipment-${field}`} className="zone-change-select" value={draft[field]} disabled={disabled || saving} onChange={e => setDraft(prev => ({ ...prev, [field]: Number(e.target.value) }))}>
             <option value={PATH_EQUIPMENT_NONE}>{t("pathEquipment.none")}</option>
             {master?.[`${field}_allowed`] && (FIELD_CHOICES[field] ?? STANDARD_CHOICES).map(([value, labelKey]) =>
               <option key={value} value={value}>{t(labelKey)}</option>)}
@@ -77,7 +78,7 @@ export function PathEquipmentPanel({ path, apiBaseUrl, onSaved }: {
     </div>
     <div className="path-save-row">
       {error && <span className="path-save-error" role="alert">{error}</span>}
-      <button className="path-save-btn" type="button" disabled={saving || !dirty} onClick={() => void save()}>{t("pathEquipment.apply")}</button>
+      <button className="path-save-btn" type="button" disabled={disabled || saving || !dirty} onClick={() => void save()}>{t("pathEquipment.apply")}</button>
     </div>
   </section>;
 }

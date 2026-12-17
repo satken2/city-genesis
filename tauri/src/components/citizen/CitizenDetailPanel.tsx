@@ -52,7 +52,9 @@ import { buildApiUrl, fetchApi } from "../../utils/api";
 import { playSound } from "../../utils/playSound";
 import okSound from "../../assets/sounds/ok.mp3";
 import { requestText, showNotice } from "../../utils/confirmDialog";
-import { MEMBER_MARRIED } from "../../constants";
+import { MEMBER_MARRIED, PLAY_MODE_READ_ONLY } from "../../constants";
+import { usePlayMode } from "../../hooks/usePlayMode";
+import { useEpochExecuting } from "../../hooks/useEpochExecuting";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { InfoHeader } from "../common/InfoHeader";
 import { CameraFocusButton } from "../common/CameraFocusButton";
@@ -159,7 +161,9 @@ export function CitizenDetailPanel({
   const [itinerary, setItinerary] = useState<CitizenItinerary | null>(null);
   const [itineraryFailed, setItineraryFailed] = useState(false);
   const [tracked, setTracked] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
   const followed = useFollowedCitizen();
+  const playMode = usePlayMode(apiBaseUrl);
   const portraitSettings = useCitizenPortraitSettings(apiBaseUrl);
   const citizenId = Number(initialEntityId);
 
@@ -187,6 +191,12 @@ export function CitizenDetailPanel({
       if (!signal?.aborted) console.error("failed to load tracked citizens", err);
     }
   }, [apiBaseUrl, citizenId]);
+
+  const epochExecuting = useEpochExecuting(() => {
+    setRefreshKey((k) => k + 1);
+    void loadItinerary();
+  });
+  const canEdit = playMode !== PLAY_MODE_READ_ONLY && !epochExecuting;
 
   useEffect(() => {
     if (!apiBaseUrl || !Number.isFinite(citizenId)) return;
@@ -217,17 +227,13 @@ export function CitizenDetailPanel({
     return () => controller.abort();
   }, [apiBaseUrl, citizenId, initialVoice, i18n]);
 
-  // Follow tracking changes in other windows and epoch execution, which changes routes and shopping destinations.
+  // Follow tracking changes in other windows (epoch completion is handled by useEpochExecuting).
   useEffect(() => {
     const unlistenTracked = listen(TRACKED_CITIZENS_CHANGED_EVENT, () => void loadTracked());
-    const unlistenEpoch = listen<{ executing: boolean }>("epoch:executing", (event) => {
-      if (!event.payload.executing) void loadItinerary();
-    });
     return () => {
       void unlistenTracked.then((fn) => fn());
-      void unlistenEpoch.then((fn) => fn());
     };
-  }, [loadItinerary, loadTracked]);
+  }, [loadTracked]);
 
   async function toggleFollow() {
     try {
@@ -244,6 +250,7 @@ export function CitizenDetailPanel({
   }
 
   async function toggleTracked() {
+    if (!canEdit) return;
     try {
       if (tracked) await untrackCitizen(apiBaseUrl, citizenId);
       else await trackCitizen(apiBaseUrl, citizenId);
@@ -255,12 +262,14 @@ export function CitizenDetailPanel({
   }
 
   async function handleAction(citizen: CitizenData, action: CitizenActionId) {
+    if (!canEdit) return;
     const target = { citizenId: citizen.citizen_id, name: citizen.name, householdAgentId: citizen.household_agent_id };
     const done = await runCitizenAction(apiBaseUrl, action, target, t, i18n.language);
     if (done && action === "expel") await invoke("close_current_window").catch(console.error);
   }
 
   async function giveName(citizen: CitizenData) {
+    if (!canEdit) return;
     const name = await requestText({
       titleKey: "citizenAction.name.label",
       message: t("citizenAction.name.message", { name: citizen.name }),
@@ -324,7 +333,7 @@ export function CitizenDetailPanel({
     return () => {
       controller.abort();
     };
-  }, [apiBaseUrl, url]);
+  }, [apiBaseUrl, url, refreshKey]);
 
   // 肌色・服装と吹き出しが、画面を開いた直後に切り替わらないようにする。
   if (loading || !masterData || portraitSettings === undefined || remark === undefined) {
@@ -414,6 +423,7 @@ export function CitizenDetailPanel({
           type="button"
           title={t(tracked ? "citizenTracking.untrack" : "citizenTracking.track")}
           aria-pressed={tracked}
+          disabled={!canEdit}
           onClick={() => void toggleTracked()}
         >
           <TrackIcon />
@@ -424,6 +434,7 @@ export function CitizenDetailPanel({
           title={t("citizenAction.name.label")}
           data-guide="citizen.action"
           data-guide-value="name"
+          disabled={!canEdit}
           onClick={() => void giveName(citizenData)}
         >
           <img src={nameIcon} alt={t("citizenAction.name.label")} />
@@ -436,6 +447,7 @@ export function CitizenDetailPanel({
             title={t(`citizenAction.${id}.label`)}
             data-guide="citizen.action"
             data-guide-value={id}
+            disabled={!canEdit}
             onClick={() => void handleAction(citizenData, id)}
           >
             <img src={icon} alt={t(`citizenAction.${id}.label`)} />

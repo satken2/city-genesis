@@ -190,10 +190,11 @@ type RoadMembershipRowProps = {
   roads: RoadSummary[];
   /** Membership changed (roadId=null restores an unnamed path). The caller refetches display data. */
   onChanged: (roadId: number | null) => void;
+  disabled?: boolean;
 };
 
 /** Road membership row in path details. Show only for street/highway paths; the caller checks eligibility. */
-export function RoadMembershipRow({ apiBaseUrl, pathId, roadId, roads, onChanged }: RoadMembershipRowProps) {
+export function RoadMembershipRow({ apiBaseUrl, pathId, roadId, roads, onChanged, disabled = false }: RoadMembershipRowProps) {
   const { t } = useTranslation();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -208,7 +209,7 @@ export function RoadMembershipRow({ apiBaseUrl, pathId, roadId, roads, onChanged
 
   const handleChange = useCallback(
     async (choice: RoadChoice) => {
-      if (choice.kind === "new") return;
+      if (disabled || choice.kind === "new") return;
       const next = choice.kind === "road" ? choice.roadId : null;
       if (next === (hasRoad(roadId) ? roadId : null)) return;
       setSaving(true);
@@ -225,11 +226,12 @@ export function RoadMembershipRow({ apiBaseUrl, pathId, roadId, roads, onChanged
         setSaving(false);
       }
     },
-    [apiBaseUrl, pathId, roadId, onChanged, t],
+    [apiBaseUrl, disabled, pathId, roadId, onChanged, t],
   );
 
   const handleCreate = useCallback(
     async (name: string) => {
+      if (disabled) return;
       setSaving(true);
       setError(null);
       try {
@@ -245,7 +247,7 @@ export function RoadMembershipRow({ apiBaseUrl, pathId, roadId, roads, onChanged
         setSaving(false);
       }
     },
-    [apiBaseUrl, pathId, onChanged, openRoadDetail, t],
+    [apiBaseUrl, disabled, pathId, onChanged, openRoadDetail, t],
   );
 
   return (
@@ -256,7 +258,7 @@ export function RoadMembershipRow({ apiBaseUrl, pathId, roadId, roads, onChanged
         value={roadChoiceOf(roadId)}
         onChange={(choice) => void handleChange(choice)}
         onCreate={(name) => void handleCreate(name)}
-        disabled={saving}
+        disabled={disabled || saving}
       />
       {hasRoad(roadId) && (
         <button type="button" className="tag-select__btn" onClick={() => openRoadDetail(roadId)}>
