@@ -7,7 +7,8 @@
  * facility supplies even in the worst month and wind, the figure the core sizes it by, so solar and wind farms show
  * less than the construction panel's nominal production.
  * OK registers the listed facilities; "auto-approve" also turns on auto-approval for this category only (toggled in
- * the regulations window).
+ * the regulations window). Checking "don't suggest again for a while" disables OK and auto-approve so only cancel can
+ * dismiss the proposal with suppression.
  *
  * The window is reused after closing, so internal state and the map view reset whenever proposal_id changes.
  */
@@ -156,7 +157,7 @@ export function CityFacilityProposalWindow({ apiBaseUrl, proposal, onClose }: Pr
   }, [apiBaseUrl, onClose, proposal?.category, proposalId, submitting, suppress]);
 
   const handleApply = useCallback(async (autoApprove: boolean) => {
-    if (!proposal || submitting !== null) return;
+    if (!proposal || submitting !== null || suppress) return;
     setSubmitting("apply");
     setError(null);
     try {
@@ -179,7 +180,7 @@ export function CityFacilityProposalWindow({ apiBaseUrl, proposal, onClose }: Pr
       setError(describeError(err, t));
       setSubmitting(null);
     }
-  }, [apiBaseUrl, onClose, proposal, submitting, t]);
+  }, [apiBaseUrl, onClose, proposal, submitting, suppress, t]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -294,13 +295,13 @@ export function CityFacilityProposalWindow({ apiBaseUrl, proposal, onClose }: Pr
           <button type="button" disabled={busy} onClick={() => void handleDismiss()}>
             {t("common.cancel")}
           </button>
-          <button type="button" disabled={busy} onClick={() => void handleApply(true)}>
+          <button type="button" disabled={busy || suppress} onClick={() => void handleApply(true)}>
             {t("cityDevelopment.proposal.autoApprove")}
           </button>
           <button
             type="button"
             className="expansion-proposal__primary"
-            disabled={busy}
+            disabled={busy || suppress}
             onClick={() => void handleApply(false)}
           >
             {submitting === "apply" ? t("cityDevelopment.creating") : t("common.ok")}

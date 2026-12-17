@@ -96,6 +96,8 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
     products: { 401: { display_name: "高圧電力" } },
     agents: { 1054: { display_name: "太陽光発電所" } },
   };
+  const states = [];
+  let stateIndex = 0;
   const { CityFacilityProposalWindow } = loadModule("../src/components/development/CityFacilityProposalWindow.tsx", {
     require: (name) => {
       if (name === "react") {
@@ -103,7 +105,11 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
           useCallback: (fn) => fn,
           useEffect() {},
           useMemo: (fn) => fn(),
-          useState: (value) => [value, () => {}],
+          useState: (value) => {
+            const idx = stateIndex++;
+            if (!(idx in states)) states[idx] = value;
+            return [states[idx], (next) => { states[idx] = typeof next === "function" ? next(states[idx]) : next; }];
+          },
         };
       }
       if (name === "react/jsx-runtime") return { jsx, jsxs: jsx, Fragment };
@@ -154,11 +160,15 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
     cooldown_epochs: 5,
   };
 
-  const tree = CityFacilityProposalWindow({
-    apiBaseUrl: "http://core",
-    proposal,
-    onClose: () => { closed += 1; },
-  });
+  const render = () => {
+    stateIndex = 0;
+    return CityFacilityProposalWindow({
+      apiBaseUrl: "http://core",
+      proposal,
+      onClose: () => { closed += 1; },
+    });
+  };
+  const tree = render();
 
   const headings = collectNodes(tree, (n) => n.type === "h2" && n.props?.className === "expansion-proposal__category");
   assert.deepEqual(headings.map((n) => n.props.children), ["高圧電力"]);
@@ -171,7 +181,11 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
   const buttons = collectNodes(tree, (n) => n.type === "button");
   const cancelBtn = buttons.find((b) => b.props.children === "common.cancel");
   const autoBtn = buttons.find((b) => b.props.children === "cityDevelopment.proposal.autoApprove");
-  assert.ok(cancelBtn && autoBtn);
+  const okBtn = buttons.find((b) => b.props.children === "common.ok");
+  assert.ok(cancelBtn && autoBtn && okBtn);
+  assert.equal(cancelBtn.props.disabled, false);
+  assert.equal(autoBtn.props.disabled, false);
+  assert.equal(okBtn.props.disabled, false);
 
   const flush = async () => {
     for (let i = 0; i < 6; i++) await new Promise((resolve) => setImmediate(resolve));
@@ -196,6 +210,32 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
     },
   ]);
   assert.equal(closed, 2);
+
+  const [suppressCheck] = collectNodes(tree, (n) => n.type === "input" && n.props?.type === "checkbox");
+  assert.ok(suppressCheck);
+  requests.length = 0;
+  suppressCheck.props.onChange({ currentTarget: { checked: true } });
+  const suppressedTree = render();
+  const suppressedButtons = collectNodes(suppressedTree, (n) => n.type === "button");
+  const suppressedCancelBtn = suppressedButtons.find((b) => b.props.children === "common.cancel");
+  const suppressedAutoBtn = suppressedButtons.find((b) => b.props.children === "cityDevelopment.proposal.autoApprove");
+  const suppressedOkBtn = suppressedButtons.find((b) => b.props.children === "common.ok");
+  assert.equal(requests.length, 0);
+  assert.equal(closed, 2);
+  assert.equal(suppressedCancelBtn.props.disabled, false);
+  assert.equal(suppressedAutoBtn.props.disabled, true);
+  assert.equal(suppressedOkBtn.props.disabled, true);
+
+  suppressedCancelBtn.props.onClick();
+  await flush();
+  assert.deepEqual(JSON.parse(JSON.stringify(requests)), [
+    {
+      url: "http://core/api/v1/city-development/facility-proposal/dismiss",
+      method: "POST",
+      body: { proposal_id: "prop-power", category: "401", suppress: true },
+    },
+  ]);
+  assert.equal(closed, 3);
 }
 
 // 4. executeEpochs は複数の facility_proposals をカテゴリーごとの entityId 付きで別ウィンドウとして開く。

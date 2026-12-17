@@ -1,10 +1,11 @@
 /**
- * エポック終了時の自動都市拡張提案ウィンドウ。
- * 民間建設できる空き地が少ないときに画面中央へ開き、拡張する幹線・路地・土地区画を
- * 2D地図上にプレビュー表示する。OK を押すとそのまま道路の計画登録と区画作成を実行する。
- * 「今後は自動で承認する」は今回の提案を承認し、以後の提案を窓を出さずに承認する設定(規制ウィンドウで戻せる)を入れる。
+ * End-of-epoch city expansion proposal window.
+ * Opens centered when buildable vacant land is low and previews proposed arterials, local streets, and parcels on the
+ * 2D map. OK registers the roads and parcels; "auto-approve" also enables future auto-approval (toggled in the
+ * regulations window). Checking "don't suggest again for a while" disables OK and auto-approve so only cancel can
+ * dismiss the proposal with suppression.
  *
- * ウィンドウは閉じても再利用されるため、proposal_id が変わるたびに内部状態と地図表示範囲を初期化する。
+ * The window is reused after closing, so internal state and the map view reset whenever proposal_id changes.
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -104,7 +105,7 @@ export function CityExpansionProposalWindow({ apiBaseUrl, proposal, onClose }: P
         body: JSON.stringify({ proposal_id: proposalId ?? null, suppress }),
       });
     } catch (err) {
-      // 見送り通信に失敗してもウィンドウ自体は閉じて操作を妨げない。
+      // Close the window even when dismissing fails so it never blocks play.
       console.error("failed to dismiss expansion proposal", err);
     } finally {
       setSubmitting(null);
@@ -113,7 +114,7 @@ export function CityExpansionProposalWindow({ apiBaseUrl, proposal, onClose }: P
   }, [apiBaseUrl, onClose, proposalId, submitting, suppress]);
 
   const handleApply = useCallback(async (autoApprove: boolean) => {
-    if (!proposal || submitting !== null) return;
+    if (!proposal || submitting !== null || suppress) return;
     setSubmitting("apply");
     setError(null);
     try {
@@ -136,7 +137,7 @@ export function CityExpansionProposalWindow({ apiBaseUrl, proposal, onClose }: P
       setError(describeError(err, t));
       setSubmitting(null);
     }
-  }, [apiBaseUrl, onClose, proposal, submitting, t]);
+  }, [apiBaseUrl, onClose, proposal, submitting, suppress, t]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -241,7 +242,7 @@ export function CityExpansionProposalWindow({ apiBaseUrl, proposal, onClose }: P
           </button>
           <button
             type="button"
-            disabled={busy}
+            disabled={busy || suppress}
             onClick={() => void handleApply(true)}
           >
             {t("cityDevelopment.proposal.autoApprove")}
@@ -250,7 +251,7 @@ export function CityExpansionProposalWindow({ apiBaseUrl, proposal, onClose }: P
             type="button"
             className="expansion-proposal__primary"
             data-guide="expansion.apply"
-            disabled={busy}
+            disabled={busy || suppress}
             onClick={() => void handleApply(false)}
           >
             {submitting === "apply" ? t("cityDevelopment.creating") : t("common.ok")}

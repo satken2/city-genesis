@@ -198,7 +198,7 @@ try {
     assert.ok(preview.disabled);
   }
 
-  // エポック終了時の拡張提案ウィンドウ: しばらく提案しない＋キャンセルで suppress=true、OKで apply を送る。
+  // End-of-epoch expansion proposal: checking suppress disables OK and auto-approve so only cancel submits dismiss.
   let closed = 0;
   const proposal = {
     proposal_id: "prop-1",
@@ -218,28 +218,37 @@ try {
     onClose: () => { closed += 1; },
   })));
   const suppressCheck = host.querySelector('.expansion-proposal__suppress input[type="checkbox"]');
-  const [cancelBtn] = host.querySelectorAll(".expansion-proposal__actions button");
+  const [cancelBtn, autoBtn, okBtn] = host.querySelectorAll(".expansion-proposal__actions button");
   assert.equal(suppressCheck.checked, false);
+  assert.equal(cancelBtn.disabled, false);
+  assert.equal(autoBtn.disabled, false);
+  assert.equal(okBtn.disabled, false);
   await act(async () => suppressCheck.click());
   assert.equal(suppressCheck.checked, true);
+  assert.equal(closed, 0);
+  assert.equal(cancelBtn.disabled, false);
+  assert.equal(autoBtn.disabled, true);
+  assert.equal(okBtn.disabled, true);
   await act(async () => cancelBtn.click());
   assert.ok(requests.at(-1).url.endsWith("/expansion-proposal/dismiss"));
   assert.deepEqual(requests.at(-1).body, { proposal_id: "prop-1", suppress: true });
   assert.equal(closed, 1);
 
-  // 別IDの提案で再利用されたらチェックは初期化され、OKで apply を送る。
+  // When reused for another proposal, the checkbox resets, buttons re-enable, and OK submits apply.
   await act(async () => root.render(createElement(CityExpansionProposalWindow, {
     apiBaseUrl: "http://fixture",
     proposal: { ...proposal, proposal_id: "prop-2" },
     onClose: () => { closed += 1; },
   })));
   assert.equal(host.querySelector('.expansion-proposal__suppress input[type="checkbox"]').checked, false);
+  assert.equal(host.querySelectorAll(".expansion-proposal__actions button")[1].disabled, false);
+  assert.equal(host.querySelector(".expansion-proposal__primary").disabled, false);
   await act(async () => host.querySelector(".expansion-proposal__primary").click());
   assert.ok(requests.at(-1).url.endsWith("/expansion-proposal/apply"));
   assert.deepEqual(requests.at(-1).body, { proposal_id: "prop-2" });
   assert.equal(closed, 2);
 
-  // 「今後は自動で承認する」は自動承認の設定を入れてから apply を送る。
+  // "Auto-approve from now on" enables auto-approval before submitting apply.
   await act(async () => root.render(createElement(CityExpansionProposalWindow, {
     apiBaseUrl: "http://fixture",
     proposal: { ...proposal, proposal_id: "prop-3" },
