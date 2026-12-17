@@ -80,6 +80,8 @@ public sealed partial class InteriorMode : MonoBehaviour
     private bool curtainRevealStarted;
     private bool curtainOpening;
     private int exitFrame = -1;
+    // Esc that asks to leave is not also a skip, so the exit plays like leaving by a held hotspot.
+    private int escapeExitFrame = -1;
     private string currentKind;
     private int? currentHouseholdId;
     private string[] keepWindowTypes;
@@ -1429,6 +1431,11 @@ public sealed partial class InteriorMode : MonoBehaviour
             // 長押し中の Esc は操作の取消しに使い、訪問そのものは終了しない。
             if (pressedHotspot != null || (!viewConfig.AllowEscapeExit && !viewConfig.AutoExitAfterCurtain))
                 pressedHotspot = null;
+            else if (viewConfig.AllowEscapeExit)
+            {
+                escapeExitFrame = Time.frameCount;
+                BeginExitTransition(viewConfig.DefaultExitTransition, backOut: true);
+            }
             else
                 BeginExitTransition(viewConfig.DefaultExitTransition);
             return;
@@ -2168,9 +2175,9 @@ public sealed partial class InteriorMode : MonoBehaviour
         return c * c * (3f - 2f * c);
     }
 
-    private static bool SkipPressed()
+    private bool SkipPressed()
     {
-        if (!Application.isFocused) return false;
+        if (!Application.isFocused || Time.frameCount == escapeExitFrame) return false;
         return InputUtil.KeyWasPressedThisFrame(Key.Escape)
             || InputUtil.KeyWasPressedThisFrame(Key.Space)
             || InputUtil.LeftMouseWasPressedThisFrame;
