@@ -707,15 +707,29 @@ export async function sendHighlightObjects(
 
 /**
  * `path_rebuild:preview`
- * While the rebuild window is open, ask Unity to draw the road as the chosen variant and cross-section shift
- * (`section_offset` from the rebuild interference check) in the road-preview look, junctions included.
+ * While the rebuild window is open, ask Unity to draw the road as the chosen variant and rebuilt centerline
+ * (`geometry` from the rebuild interference check) in the road-preview look, junctions included.
  */
-export async function sendPathRebuildPreview(pathId: number, variant: number, sectionOffset: number): Promise<void> {
+export async function sendPathRebuildPreview(
+  pathId: number,
+  variant: number,
+  geometry: {
+    start_point: number[];
+    end_point: number[];
+    start_control: number[] | null;
+    end_control: number[] | null;
+    waypoints: Array<{
+      position: number[];
+      control_in?: number[] | null;
+      control_out?: number[] | null;
+    }>;
+  },
+): Promise<void> {
   await invoke("send_window_action", {
     windowType: "path_rebuild",
     entity: null,
     action: "path_rebuild:preview",
-    params: { path_id: pathId, path_variant: variant, section_offset: sectionOffset },
+    params: { path_id: pathId, path_variant: variant, geometry },
   });
 }
 

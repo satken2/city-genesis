@@ -836,17 +836,14 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
 
     /// <summary>
     /// Inward-along-path XZ unit tangent at an endpoint (from Bezier control when curved, otherwise next anchor).
-    /// anchor is the end of the roadway's center line
-    /// (the node shifted by PathSectionOffset) so callers can compare it with sampled rendering points.
+    /// anchor is the end of the path's own centerline.
     /// </summary>
     internal static bool TryGetPathEndTangent(PathSummary path, bool atStart, out Vector2 anchor, out Vector2 outward)
     {
         outward = Vector2.zero;
         if (!TryGetPathEndReference(path, atStart, out anchor, out Vector2 reference)) return false;
         outward = (reference - anchor).normalized;
-        if (outward.sqrMagnitude <= 1e-6f) return false;
-        anchor = PathSectionOffset.ShiftPoint(path, anchor, atStart ? outward : -outward);
-        return true;
+        return outward.sqrMagnitude > 1e-6f;
     }
 
     private static bool TryGetPathEndReference(PathSummary path, bool atStart, out Vector2 nodePoint, out Vector2 directionPoint)

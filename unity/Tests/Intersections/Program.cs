@@ -100,7 +100,8 @@ internal static class Program
         string surfaces = CheckSlopedSurfaces(factory);
         int stationGrades = StationGradeQA.Run();
         int roadJoins = RoadContinuousJoinQA.Run();
-        Console.WriteLine($"PASS: {layouts} layouts, {constrained} constrained layouts, {mixedWidths} mixed-width corners, {shortPolylines} short polyline checks, original curve preservation, input-order invariance, {merges} motorway merge checks, {junctions} track junction checks, sloped surfaces [{surfaces}], {stationGrades} station grade checks, {roadJoins} continuous road join checks.");
+        int oneSideWidened = CheckOneSideWidenedJunctions(factory);
+        Console.WriteLine($"PASS: {layouts} layouts, {constrained} constrained layouts, {mixedWidths} mixed-width corners, {shortPolylines} short polyline checks, original curve preservation, input-order invariance, {merges} motorway merge checks, {junctions} track junction checks, sloped surfaces [{surfaces}], {stationGrades} station grade checks, {roadJoins} continuous road join checks, {oneSideWidened} one-side widened checks.");
     }
 
     private static int CheckMixedWidthCorners(GeometryFactory factory)
@@ -445,6 +446,72 @@ internal static class Program
             Check(plain > .01f, $"本線を使わない補間でも本線の縦断と一致しています(検査条件の誤り): {plain}");
             checks += 2;
         }
+        return checks;
+    }
+
+    private static int CheckOneSideWidenedJunctions(GeometryFactory factory)
+    {
+        int checks = 0;
+
+        // 4-way junction: west arm widened on one side (width 26m, endpoint shifted +9m in Z) while node stays at (0,0).
+        {
+            var paths = new List<PathSummary> {
+                new PathSummary { path_id = 1, start_node_id = 10, end_node_id = 1, width = 26f, path_type = Constants.PATH_STREET, path_variant = 223 },
+                new PathSummary { path_id = 2, start_node_id = 1, end_node_id = 11, width = 10f, path_type = Constants.PATH_STREET, path_variant = 221 },
+                new PathSummary { path_id = 3, start_node_id = 1, end_node_id = 12, width = 10f, path_type = Constants.PATH_STREET, path_variant = 221 },
+                new PathSummary { path_id = 4, start_node_id = 1, end_node_id = 13, width = 10f, path_type = Constants.PATH_STREET, path_variant = 221 },
+            };
+            var points = new Dictionary<int, List<Vector3>> {
+                [1] = new List<Vector3> { new Vector3(-100f, 0f, 9f), new Vector3(0f, 0f, 9f) },
+                [2] = new List<Vector3> { Vector3.zero, new Vector3(100f, 0f, 0f) },
+                [3] = new List<Vector3> { Vector3.zero, new Vector3(0f, 0f, 100f) },
+                [4] = new List<Vector3> { Vector3.zero, new Vector3(0f, 0f, -100f) },
+            };
+            var result = IntersectionPolygonUtil.ComputeIntersectionPolygon(1, Vector2.zero, paths, factory, null, p => points[p.path_id]);
+            Check(!result.RequiresMoreSpace && result.Geometry.IsValid && result.Geometry.Area > 0, "片側拡幅した十字路の交差点ポリゴンが無効です。");
+            Check(result.Sections[3].Center.y > 22f, $"北側の切断断面が片側拡幅道路の北縁(22m)の内側にめり込んでいます: {result.Sections[3].Center.y}");
+            foreach (var section in result.Sections.Values)
+                foreach (float side in new[] { -1f, 0f, 1f })
+                {
+                    var p = section.Center + section.Left * section.Width * 0.5f * side;
+                    Check(result.Geometry.Boundary.Distance(factory.CreatePoint(new Coordinate(p.x, p.y))) < 0.001f, "片側拡幅十字路の入口断面が境界から欠落しました。");
+                }
+            checks += 2;
+        }
+
+        // 2-way opposing roads with a lateral step (widened arm meeting unshifted arm at the same node): builds an S-transition slab.
+        {
+            var paths = new List<PathSummary> {
+                new PathSummary { path_id = 1, start_node_id = 10, end_node_id = 1, width = 26f, path_type = Constants.PATH_STREET, path_variant = 223 },
+                new PathSummary { path_id = 2, start_node_id = 1, end_node_id = 11, width = 10f, path_type = Constants.PATH_STREET, path_variant = 221 },
+            };
+            var points = new Dictionary<int, List<Vector3>> {
+                [1] = new List<Vector3> { new Vector3(-100f, 0f, 9f), new Vector3(0f, 0f, 9f) },
+                [2] = new List<Vector3> { Vector3.zero, new Vector3(100f, 0f, 0f) },
+            };
+            Check(RoadIntersectionMeshGenerator.TryContinuousRoadJoin(1, paths, p => points[p.path_id], out _) == null,
+                "中心がずれた2本を板なしの直進接続と誤判定しました。");
+            var result = IntersectionPolygonUtil.ComputeIntersectionPolygon(1, Vector2.zero, paths, factory, null, p => points[p.path_id]);
+            Check(!result.RequiresMoreSpace && result.Geometry.IsValid && result.Geometry.Area > 0, "中心がずれた対向接続の交差点ポリゴンが無効です。");
+            checks += 2;
+        }
+
+        // 2-way aligned extension from a one-side widened road (both endpoints at z=+9 while node stays at (0,0)): seamless continuous join.
+        {
+            var paths = new List<PathSummary> {
+                new PathSummary { path_id = 1, start_node_id = 10, end_node_id = 1, width = 26f, path_type = Constants.PATH_STREET, path_variant = 223 },
+                new PathSummary { path_id = 2, start_node_id = 1, end_node_id = 11, width = 26f, path_type = Constants.PATH_STREET, path_variant = 223 },
+            };
+            var points = new Dictionary<int, List<Vector3>> {
+                [1] = new List<Vector3> { new Vector3(-100f, 0f, 9f), new Vector3(0f, 0f, 9f) },
+                [2] = new List<Vector3> { new Vector3(0f, 0f, 9f), new Vector3(100f, 0f, 9f) },
+            };
+            var join = RoadIntersectionMeshGenerator.TryContinuousRoadJoin(1, paths, p => points[p.path_id], out var conn);
+            Check(join != null && Vector3.Distance(conn[1], new Vector3(0f, 0f, 9f)) < 0.001f,
+                "片側拡幅端から同幅で延長した道路がシームレス接続になりませんでした。");
+            checks += 1;
+        }
+
         return checks;
     }
 }

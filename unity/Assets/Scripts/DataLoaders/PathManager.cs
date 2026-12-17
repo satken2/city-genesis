@@ -2822,7 +2822,7 @@ public partial class PathManager : BaseApiDataManager
             List<Vector3> curvePoints = CalculatePathPoints(path);
             if (curvePoints.Count >= 2) return DecimatePolyline(curvePoints, FAR_SAMPLE_INTERVAL);
         }
-        return LevelFerryPath(path.path_type, PathSectionOffset.Apply(path, points));
+        return LevelFerryPath(path.path_type, points);
     }
 
     /// <summary>
@@ -4445,6 +4445,94 @@ public partial class PathManager : BaseApiDataManager
         return position;
     }
 
+    /// <summary>Maximum horizontal distance (m) a shifted road endpoint can lie from its node.</summary>
+    public float MaxNodeEndpointSnapOffset
+    {
+        get
+        {
+            float maxWidth = 0f;
+            var masters = MasterDataStore.Instance?.GetPathMasterDictionary();
+            if (masters != null)
+            {
+                foreach (var master in masters.Values)
+                    if (master != null && master.width > maxWidth) maxWidth = master.width;
+            }
+            return maxWidth > 0f ? maxWidth * 0.5f + 1f : 16f;
+        }
+    }
+
+    /// <summary>
+    /// Snapping position for a node endpoint on a connected path (without rendering offsets).
+    /// Uses the path's own anchor XZ so roads widened on one side snap at their roadway end rather than the unshifted node.
+    /// </summary>
+    private Vector3 GetConnectedPathEndSnapPosition(NodeData node, PathSummary path, bool atStart)
+    {
+        var anchor = atStart ? path.GetStartPointList() : path.GetEndPointList();
+        if (anchor == null || anchor.Count < 2) return GetNodeSnapPosition(node);
+        float x = anchor[0];
+        float z = anchor[anchor.Count - 1];
+        Vector3 position = new Vector3(x, 0f, z);
+        float surfaceY = Utils.GetPathSurfaceHeight(position);
+        if (path.station_grade_profile != null && path.station_grade_profile.Count >= 2)
+        {
+            position.y = surfaceY + path.GetRelativeHeightAtPoint(x, z);
+            return position;
+        }
+        float relY = anchor.Count >= 3 ? anchor[1] : node.GetRelativeHeight();
+        position.y = surfaceY + relY;
+        return position;
+    }
+
+    /// <summary>
+    /// Find the closest connection point for a node within threshold. Connected nodes use their connected paths'
+    /// own endpoint coordinates (preferring paths compatible with drawingPathVariant when specified); isolated
+    /// terminals fall back to GetNodeSnapPosition.
+    /// </summary>
+    public bool TryGetNearestNodeSnapPosition(NodeData node, Vector3 basePos, float threshold, int drawingPathVariant, out Vector3 snappedPos, out float distance)
+    {
+        Vector3 bestPos = basePos;
+        float bestDist = float.MaxValue;
+        var connected = GetPathsConnectedToNode(node.node_id);
+        Vector2 baseXZ = new Vector2(basePos.x, basePos.z);
+
+        bool TryScan(bool compatibleOnly)
+        {
+            bool sawCandidate = false;
+            foreach (var path in connected)
+            {
+                if (path == null) continue;
+                if (compatibleOnly && drawingPathVariant >= 0 && !InfraNetworkUtil.IsPathSnappable(path.path_variant, drawingPathVariant)) continue;
+                if (path.start_node_id == node.node_id)
+                {
+                    sawCandidate = true;
+                    Vector3 candidate = GetConnectedPathEndSnapPosition(node, path, true);
+                    float d = Vector2.Distance(baseXZ, new Vector2(candidate.x, candidate.z));
+                    if (d <= threshold && d < bestDist) { bestDist = d; bestPos = candidate; }
+                }
+                if (path.end_node_id == node.node_id)
+                {
+                    sawCandidate = true;
+                    Vector3 candidate = GetConnectedPathEndSnapPosition(node, path, false);
+                    float d = Vector2.Distance(baseXZ, new Vector2(candidate.x, candidate.z));
+                    if (d <= threshold && d < bestDist) { bestDist = d; bestPos = candidate; }
+                }
+            }
+            return sawCandidate;
+        }
+
+        bool sawAny = drawingPathVariant >= 0 ? TryScan(true) : false;
+        if (!sawAny) sawAny = TryScan(false);
+        if (!sawAny)
+        {
+            Vector3 nodePos = GetNodeSnapPosition(node);
+            float d = Vector2.Distance(baseXZ, new Vector2(nodePos.x, nodePos.z));
+            if (d <= threshold) { bestDist = d; bestPos = nodePos; }
+        }
+        snappedPos = bestPos;
+        distance = bestDist;
+        return bestDist <= threshold;
+    }
+
     /// <summary>Apply stored absolute elevations to rendering points.</summary>
     public static void ApplyStationGrade(PathSummary path, List<Vector3> points)
     {
@@ -4775,8 +4863,7 @@ public partial class PathManager : BaseApiDataManager
     /// </summary>
     private List<Vector3> ComputeUntrimmedPathPoints(PathSummary path)
     {
-        // The roadway is drawn on the line shifted by its cross-section offset; heights stay those of the line because the section is level.
-        List<Vector3> points = LevelFerryPath(path.path_type, PathSectionOffset.Apply(path, ComputeDesignedPathPoints(path)));
+        List<Vector3> points = LevelFerryPath(path.path_type, ComputeDesignedPathPoints(path));
         if (points == null || points.Count < 2 || !RoadAdjacency.IsRamp(path)) return points;
         var neighbors = GetAdjacentRoadNeighbors(path);
         if (neighbors.Count == 0) return points;
@@ -6486,11 +6573,11 @@ public partial class PathManager : BaseApiDataManager
     private PathSummary rebuildPreviewStandIn;
 
     /// <summary>
-    /// While the rebuild window is open, draw the path as the chosen variant and cross-section shift in the road-preview look.
+    /// While the rebuild window is open, draw the path as the chosen variant and rebuilt centerline in the road-preview look.
     /// The stand-in goes through the normal pipeline, so the junctions at both ends are rebuilt around it, and it replaces
     /// the record in the city cache so LOD redraws keep it until ClearRebuildPreview.
     /// </summary>
-    public void ShowRebuildPreview(int pathId, int variant, float sectionOffset)
+    public void ShowRebuildPreview(int pathId, int variant, Newtonsoft.Json.Linq.JObject geometry)
     {
         ClearRebuildPreview();
         var master = MasterDataStore.Instance?.GetPathMaster(variant);
@@ -6498,11 +6585,28 @@ public partial class PathManager : BaseApiDataManager
         var standIn = (PathSummary)MemberwiseCloneMethod.Invoke(original, null);
         standIn.path_variant = variant;
         standIn.width = master.width;
-        standIn.section_offset = sectionOffset;
+        if (geometry != null)
+        {
+            standIn.start_point = ToObjectList(geometry["start_point"]) ?? standIn.start_point;
+            standIn.end_point = ToObjectList(geometry["end_point"]) ?? standIn.end_point;
+            if (geometry.ContainsKey("start_control"))
+                standIn.start_control = ToObjectList(geometry["start_control"]);
+            if (geometry.ContainsKey("end_control"))
+                standIn.end_control = ToObjectList(geometry["end_control"]);
+            if (geometry.ContainsKey("waypoints"))
+                standIn.waypoints = ToObjectList(geometry["waypoints"]) ?? new List<object>();
+        }
         standIn.version = original.version + 1;
         rebuildPreviewOriginal = original;
         rebuildPreviewStandIn = standIn;
         DrawInPlace(standIn);
+    }
+
+    private static List<object> ToObjectList(Newtonsoft.Json.Linq.JToken token)
+    {
+        if (token is Newtonsoft.Json.Linq.JArray array)
+            return new List<object>(array);
+        return null;
     }
 
     /// <summary>

@@ -555,9 +555,9 @@ public class IpcEventHandler : MonoBehaviour
     }
 
     /// <summary>path_rebuild:preview → PathManager.ShowRebuildPreview(). Sent whenever the rebuild window's choice changes.</summary>
-    private void HandlePathRebuildPreview(int pathId, int variant, float sectionOffset)
+    private void HandlePathRebuildPreview(int pathId, int variant, Newtonsoft.Json.Linq.JObject geometry)
     {
-        GetPathManager()?.ShowRebuildPreview(pathId, variant, sectionOffset);
+        GetPathManager()?.ShowRebuildPreview(pathId, variant, geometry);
     }
 
     /// <summary>path_rebuild:clear_preview → PathManager.ClearRebuildPreview(). Sent when the rebuild window closes or the choice is cleared.</summary>

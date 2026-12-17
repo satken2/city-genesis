@@ -71,18 +71,34 @@ public static class IntersectionPolygonUtil
         {
             float length = Length(e.points);
             float cut = Math.Max(0.5f, maxWidth * 0.5f);
+            Vector2 eOrigin = XZ(e.points[0]);
             foreach (var other in entries)
             {
                 if (other.path.path_id == e.path.path_id) continue;
+                Vector2 delta = XZ(other.points[0]) - eOrigin;
                 float dot = Mathf.Clamp(Vector2.Dot(e.direction, other.direction), -1f, 1f);
                 float sin = Mathf.Sqrt(Mathf.Max(0f, 1f - dot * dot));
+                float cross = e.direction.x * other.direction.y - e.direction.y * other.direction.x;
+                // When a one-side widened road shifts its centerline while keeping its node, the two centerlines
+                // cross at s0 along e rather than at eOrigin. Shift the edge-crossing cut distance by s0.
+                float originShift = 0f;
+                if (Mathf.Abs(cross) > 0.1f && delta.sqrMagnitude > 1e-6f)
+                    originShift = (delta.x * other.direction.y - delta.y * other.direction.x) / cross;
                 // Cut back to where the facing edges of the two roads cross. Once that crossing falls behind either road,
                 // the angle is so open that the base cut (maxWidth / 2) already clears it, and opposing roads need only
                 // a width-transition section. Limit sharp same-direction branches by maximum length.
                 float along = other.width + e.width * dot;
                 float otherAlong = e.width + other.width * dot;
                 if (along > 0f && otherAlong > 0f)
-                    cut = Mathf.Max(cut, along * 0.5f / Mathf.Max(0.1f, sin));
+                    cut = Mathf.Max(cut, originShift + along * 0.5f / Mathf.Max(0.1f, sin));
+                else if (dot < -0.5f && delta.sqrMagnitude > 1e-6f)
+                {
+                    // Opposing roads whose centers are laterally offset at the shared node need extra transition length
+                    // so the junction slab bridges the step smoothly.
+                    float lateral = Mathf.Abs(delta.x * e.direction.y - delta.y * e.direction.x);
+                    float forward = Vector2.Dot(delta, e.direction);
+                    cut = Mathf.Max(cut, Mathf.Max(0f, forward) + lateral * 0.75f);
+                }
             }
             float limit = cutLimitResolver != null ? cutLimitResolver(e.path) : length * 0.95f;
             cut = Mathf.Min(cut + maxWidth * 0.25f, Mathf.Max(0f, limit));
@@ -250,7 +266,6 @@ public static class IntersectionPolygonUtil
 
     /// <summary>
     /// Planar Bezier evaluation prioritizing endpoint controls, for test scenes and virtual polyline nodes.
-    /// Returns the roadway's center line (shifted by PathSectionOffset), like the rendered points.
     /// </summary>
     public static List<Vector3> SamplePlan(PathSummary path)
     {
@@ -261,7 +276,7 @@ public static class IntersectionPolygonUtil
         var waypoints = path.GetWaypointList();
         if (waypoints != null) foreach (var w in waypoints) anchors.Add(new Vector3(w.position[0], w.position[1], w.position[2]));
         anchors.Add(new Vector3(end[0], end[1], end[2]));
-        if (!path.curved) return PathSectionOffset.Apply(path, anchors);
+        if (!path.curved) return anchors;
         var result = new List<Vector3> { anchors[0] };
         for (int i = 0; i < anchors.Count - 1; i++)
         {
@@ -276,6 +291,6 @@ public static class IntersectionPolygonUtil
             int count = Mathf.Max(2, Mathf.CeilToInt((Vector3.Distance(p0,p1) + Vector3.Distance(p1,p2) + Vector3.Distance(p2,p3)) / 1f));
             for (int j = 1; j <= count; j++) { float t = (float)j / count, u = 1f - t; result.Add(u*u*u*p0 + 3*u*u*t*p1 + 3*u*t*t*p2 + t*t*t*p3); }
         }
-        return PathSectionOffset.Apply(path, result);
+        return result;
     }
 }

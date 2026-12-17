@@ -160,8 +160,8 @@ public class IpcClient : MonoBehaviour
     // Road access (front_path) arrows, corresponding to parcel detail panel opening/closing.
     public event Action<int> OnParcelShowFrontPath;
     public event Action OnParcelHideFrontPath;
-    // Rebuild preview of a road (path id, target variant, cross-section shift), shown while the rebuild window is open.
-    public event Action<int, int, float> OnPathRebuildPreview;
+    // Rebuild preview of a road (path id, target variant, rebuilt centerline geometry), shown while the rebuild window is open.
+    public event Action<int, int, Newtonsoft.Json.Linq.JObject> OnPathRebuildPreview;
     public event Action OnPathRebuildClearPreview;
     // Highlight terminal nodes (infra_node_id / depot_node_id).
     // Corresponds to AgentDetailPanel opening/closing or changing displayed agents (read-only emphasis).
@@ -748,9 +748,9 @@ public class IpcClient : MonoBehaviour
                     {
                         int pathId = GetParamInt(payload, "path_id");
                         int variant = GetParamInt(payload, "path_variant");
-                        float sectionOffset = GetParamFloat(payload, "section_offset");
-                        Debug.Log($"IpcClient: path_rebuild:preview -> path={pathId} variant={variant} offset={sectionOffset}");
-                        OnPathRebuildPreview?.Invoke(pathId, variant, sectionOffset);
+                        var geometry = GetParamToken(payload, "geometry") as Newtonsoft.Json.Linq.JObject;
+                        Debug.Log($"IpcClient: path_rebuild:preview -> path={pathId} variant={variant} hasGeometry={geometry != null}");
+                        OnPathRebuildPreview?.Invoke(pathId, variant, geometry);
                     }
                     break;
 

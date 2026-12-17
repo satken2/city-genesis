@@ -235,7 +235,7 @@ export type AgentData = {
   members?: RefItem[];
   /** Household disposable income. */
   discretionary_income?: number;
-  /** Environmental score for the location. */
+  /** Household's utility of its current home, from residual income after rent and travel, living environment, and floor space per person. Higher is better; -1e9 means the household has no regular home or cannot afford its essentials there. */
   env_score?: number;
   /** Household quality-of-life (QOL) score. */
   qol_score?: number;
@@ -345,8 +345,6 @@ export type PathSummary = {
   center_point: any[];
   /** Width (m). */
   width: number;
-  /** Sideways shift (m) of the roadway cross-section from the path line; positive is to the right looking from start to end. The line and its nodes stay in place, so a road widened on one side has a nonzero value. */
-  section_offset: number;
   /** Noise level. */
   noise: number;
   /** Utilization rate (traffic volume divided by capacity). */
@@ -484,8 +482,6 @@ export type PathData = {
   center_point: any[];
   /** Width (m). */
   width: number;
-  /** Sideways shift (m) of the roadway cross-section from the path line; positive is to the right looking from start to end. The line and its nodes stay in place, so a road widened on one side has a nonzero value. */
-  section_offset: number;
   /** Physical path length (m). */
   length: number;
   /** Streetlight type (0 = none, 1 = standard). Saved for each road. */

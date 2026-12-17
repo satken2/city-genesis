@@ -3,7 +3,7 @@ import { describeError } from "../../utils/errors";
  * Confirmation screen for rebuilding an existing path as another variant of the same type while preserving its shape.
  * Shares construction-panel cards but does not enter Unity placement mode.
  * Validate and estimate each candidate with dry_run; the API validates again on confirmation.
- * Roads whose width changes can widen one side; the path line and nodes stay put and the roadway shifts sideways.
+ * Roads whose width changes can widen one side; nodes stay put while the path's centerline shifts sideways.
  * Each choice is previewed in 3D (the road drawn as rebuilt) with the same interference highlights as new construction;
  * the window's close handler clears both because hidden windows do not unmount.
  */
@@ -87,7 +87,7 @@ export function PathRebuildPanel({ apiBaseUrl, initialEntityId, onClose }: Props
       .then(data => {
         if (controller.signal.aborted) return;
         void sendHighlightObjects(data, "path_rebuild");
-        void sendPathRebuildPreview(path.path_id, selectedVariant, data.section_offset);
+        void sendPathRebuildPreview(path.path_id, selectedVariant, data.geometry);
       })
       .catch(() => {
         if (controller.signal.aborted) return;

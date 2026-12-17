@@ -42,8 +42,21 @@ export function requestPathRebuild(apiBaseUrl: string, pathId: number, variant: 
   });
 }
 
-/** Interference of the rebuilt shape (same as the planned-path check) plus the rebuilt cross-section shift for the 3D preview. */
-export type PathRebuildInterference = PathInterferenceHighlight & { section_offset: number };
+/** Rebuilt centerline geometry sent to Unity for the 3D rebuild preview. */
+export type PathRebuildPreviewGeometry = {
+  start_point: number[];
+  end_point: number[];
+  start_control: number[] | null;
+  end_control: number[] | null;
+  waypoints: Array<{
+    position: number[];
+    control_in?: number[] | null;
+    control_out?: number[] | null;
+  }>;
+};
+
+/** Interference of the rebuilt shape (same as the planned-path check) plus the rebuilt centerline for the 3D preview. */
+export type PathRebuildInterference = PathInterferenceHighlight & { geometry: PathRebuildPreviewGeometry };
 
 export function fetchPathRebuildInterference(apiBaseUrl: string, pathId: number, variant: number, widenSide: WidenSide,
   signal?: AbortSignal) {

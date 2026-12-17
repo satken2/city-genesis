@@ -764,7 +764,9 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
         }
 
         // === Grid search for nearby nodes ===
-        var nearby = pathManager.QueryNearbyNodes(basePos, threshold);
+        // Expand search radius by the maximum endpoint-to-node offset so roads widened on one side
+        // (whose anchor moved while keeping their node) are still found when snapping to the visible road end.
+        var nearby = pathManager.QueryNearbyNodes(basePos, threshold + pathManager.MaxNodeEndpointSnapOffset);
         snappedPos = basePos;
         if (nearby == null || nearby.Count == 0) return null;
 
@@ -777,10 +779,8 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
             if (!InfraNetworkUtil.IsNodeSnappable(node, drawingPathVariant, pathManager)) continue;
             if (drawingPathVariant >= 0 && !IsNodeSnapVisible(node, pathManager)) continue;
 
-            Vector3 nodePos = pathManager.GetNodeSnapPosition(node);
-
-            float dist = Vector2.Distance(new Vector2(basePos.x, basePos.z), new Vector2(nodePos.x, nodePos.z));
-            if (dist < minDist && dist <= threshold)
+            if (pathManager.TryGetNearestNodeSnapPosition(node, basePos, threshold, drawingPathVariant, out Vector3 nodePos, out float dist)
+                && dist < minDist)
             {
                 minDist = dist;
                 resultNode = node;
