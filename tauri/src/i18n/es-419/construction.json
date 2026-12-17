@@ -9,6 +9,7 @@
     "pathLength": "Longitud de la vía",
     "estimatedDuration": "Plazo de construcción",
     "estimatedCost": "Costo estimado",
+    "costRatioTooltip": "El costo de construcción es {{ratio}} veces el de un terreno plano",
     "estimatedMaintenanceCost": "Mantenimiento estimado",
     "revenueRatio": "({{percent}} % de los ingresos de este periodo)",
     "durationDays": "{{value}} días",

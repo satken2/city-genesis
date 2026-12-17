@@ -9,6 +9,7 @@
     "pathLength": "Tracélængde",
     "estimatedDuration": "Byggetid",
     "estimatedCost": "Anslåede omkostninger",
+    "costRatioTooltip": "Byggeomkostningerne er {{ratio}} gange dem på flad grund",
     "estimatedMaintenanceCost": "Anslåede vedligeholdelsesudgifter",
     "revenueRatio": "({{percent}} % af denne rundes indtægter)",
     "durationDays": "{{value}} dage",

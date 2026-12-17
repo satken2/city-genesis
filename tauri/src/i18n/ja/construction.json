@@ -9,6 +9,7 @@
     "pathLength": "パス長",
     "estimatedDuration": "建設期間",
     "estimatedCost": "概算コスト",
+    "costRatioTooltip": "建設費は平坦な土地の{{ratio}}倍",
     "estimatedMaintenanceCost": "概算維持費",
     "revenueRatio": "（今期収入の{{percent}}%）",
     "durationDays": "{{value}}日",

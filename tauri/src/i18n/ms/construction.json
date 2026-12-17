@@ -9,6 +9,7 @@
     "pathLength": "Panjang jajaran",
     "estimatedDuration": "Tempoh pembinaan",
     "estimatedCost": "Anggaran kos",
+    "costRatioTooltip": "Kos pembinaan ialah {{ratio}} kali ganda kos di tanah rata",
     "estimatedMaintenanceCost": "Anggaran kos penyelenggaraan",
     "revenueRatio": "({{percent}}% daripada hasil giliran ini)",
     "durationDays": "{{value}} hari",

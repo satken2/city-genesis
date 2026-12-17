@@ -9,6 +9,7 @@
     "pathLength": "Väylän pituus",
     "estimatedDuration": "Rakennusaika",
     "estimatedCost": "Arvioidut kustannukset",
+    "costRatioTooltip": "Rakennuskustannus on {{ratio}}-kertainen tasaiseen maahan verrattuna",
     "estimatedMaintenanceCost": "Arvioidut ylläpitokulut",
     "revenueRatio": "({{percent}} % tämän vuoron tuloista)",
     "durationDays": "{{value}} päivää",

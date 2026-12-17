@@ -9,6 +9,7 @@
     "pathLength": "طول المسار",
     "estimatedDuration": "مدة البناء",
     "estimatedCost": "التكلفة التقديرية",
+    "costRatioTooltip": "تكلفة البناء {{ratio}}× تكلفتها على أرض مستوية",
     "estimatedMaintenanceCost": "تكلفة الصيانة التقديرية",
     "revenueRatio": "({{percent}}% من إيرادات الفترة الحالية)",
     "durationDays": "{{value}} يوم",

@@ -9,6 +9,7 @@
     "pathLength": "Délka liniové stavby",
     "estimatedDuration": "Doba výstavby",
     "estimatedCost": "Odhadované náklady",
+    "costRatioTooltip": "Náklady na výstavbu: {{ratio}}× oproti rovnému terénu",
     "estimatedMaintenanceCost": "Odhadovaná údržba",
     "revenueRatio": "({{percent}} % příjmů tohoto kola)",
     "durationDays": "{{value}} dní",

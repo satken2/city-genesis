@@ -9,6 +9,7 @@
     "pathLength": "Довжина траси",
     "estimatedDuration": "Термін будівництва",
     "estimatedCost": "Орієнтовна вартість",
+    "costRatioTooltip": "Вартість будівництва: {{ratio}}× відносно рівної місцевості",
     "estimatedMaintenanceCost": "Орієнтовні витрати на утримання",
     "revenueRatio": "({{percent}}% доходу цього ходу)",
     "durationDays": "{{value}} дн.",

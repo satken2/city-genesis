@@ -9,6 +9,7 @@
     "pathLength": "Sträckningens längd",
     "estimatedDuration": "Byggtid",
     "estimatedCost": "Uppskattad kostnad",
+    "costRatioTooltip": "Byggkostnaden är {{ratio}} gånger den på plan mark",
     "estimatedMaintenanceCost": "Uppskattat underhåll",
     "revenueRatio": "({{percent}} % av omgångens intäkter)",
     "durationDays": "{{value}} dagar",

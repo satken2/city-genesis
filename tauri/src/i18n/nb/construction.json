@@ -9,6 +9,7 @@
     "pathLength": "Traselengde",
     "estimatedDuration": "Byggetid",
     "estimatedCost": "Anslått kostnad",
+    "costRatioTooltip": "Byggekostnaden er {{ratio}} ganger kostnaden på flat mark",
     "estimatedMaintenanceCost": "Anslått vedlikehold",
     "revenueRatio": "({{percent}} % av inntektene denne runden)",
     "durationDays": "{{value}} dager",
