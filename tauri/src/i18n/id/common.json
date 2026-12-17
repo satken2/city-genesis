@@ -24,7 +24,9 @@
     "no": "Tidak",
     "delete": "Hapus",
     "colorPresets": "Contoh warna",
-    "colorHex": "Kode warna"
+    "colorHex": "Kode warna",
+    "selectAll": "Pilih semua",
+    "deselectAll": "Batalkan semua"
   },
   "status": {
     "0": "Direncanakan",

@@ -24,7 +24,9 @@
     "processing": "Bearbetar…",
     "minutes": "min",
     "colorPresets": "Färgmallar",
-    "colorHex": "Färgkod"
+    "colorHex": "Färgkod",
+    "selectAll": "Markera alla",
+    "deselectAll": "Avmarkera alla"
   },
   "status": {
     "0": "Planerad",

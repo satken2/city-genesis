@@ -24,7 +24,9 @@
     "processing": "Zpracování…",
     "minutes": "min",
     "colorPresets": "Vzorník barev",
-    "colorHex": "Kód barvy"
+    "colorHex": "Kód barvy",
+    "selectAll": "Vybrat vše",
+    "deselectAll": "Zrušit výběr"
   },
   "status": {
     "0": "Plánováno",

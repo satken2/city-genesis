@@ -24,7 +24,9 @@
     "no": "否",
     "delete": "删除",
     "colorPresets": "预设颜色",
-    "colorHex": "颜色代码"
+    "colorHex": "颜色代码",
+    "selectAll": "全选",
+    "deselectAll": "取消全选"
   },
   "status": {
     "0": "规划中",

@@ -24,7 +24,9 @@
     "no": "Hayır",
     "delete": "Sil",
     "colorPresets": "Renk örnekleri",
-    "colorHex": "Renk kodu"
+    "colorHex": "Renk kodu",
+    "selectAll": "Tümünü seç",
+    "deselectAll": "Tüm seçimi kaldır"
   },
   "status": {
     "0": "Planlandı",

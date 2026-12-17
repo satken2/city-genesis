@@ -24,7 +24,9 @@
     "processing": "Behandler …",
     "minutes": "min",
     "colorPresets": "Fargeprøver",
-    "colorHex": "Fargekode"
+    "colorHex": "Fargekode",
+    "selectAll": "Velg alle",
+    "deselectAll": "Fjern alle valg"
   },
   "status": {
     "0": "Planlagt",

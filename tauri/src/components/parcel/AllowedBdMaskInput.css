@@ -5,15 +5,38 @@
  * 選択中のボタンは選択中のキーの面で示し、無効のときは全体を薄くする。
  */
 
+.bd-mask {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bd-mask--disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.bd-mask-action-btn {
+  align-self: flex-start;
+  padding: 0 8px;
+  font-size: 1rem;
+  border: none;
+  border-radius: var(--ui-key-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.bd-mask-action-btn:hover:not(:disabled) {
+  background: var(--ui-key-hover);
+}
+
 .bd-mask-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-}
-
-.bd-mask-grid--disabled {
-  opacity: 0.4;
-  pointer-events: none;
 }
 
 .bd-mask-btn {

@@ -24,7 +24,9 @@
     "processing": "Обробка...",
     "minutes": "хв",
     "colorPresets": "Зразки кольорів",
-    "colorHex": "Код кольору"
+    "colorHex": "Код кольору",
+    "selectAll": "Вибрати все",
+    "deselectAll": "Зняти вибір"
   },
   "status": {
     "0": "Заплановано",

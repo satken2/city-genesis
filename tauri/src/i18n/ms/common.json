@@ -24,7 +24,9 @@
     "processing": "Memproses...",
     "minutes": "minit",
     "colorPresets": "Contoh warna",
-    "colorHex": "Kod warna"
+    "colorHex": "Kod warna",
+    "selectAll": "Pilih semua",
+    "deselectAll": "Nyahpilih semua"
   },
   "status": {
     "0": "Dirancang",

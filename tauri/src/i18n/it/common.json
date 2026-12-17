@@ -24,7 +24,9 @@
     "no": "No",
     "delete": "Elimina",
     "colorPresets": "Campioni di colore",
-    "colorHex": "Codice colore"
+    "colorHex": "Codice colore",
+    "selectAll": "Seleziona tutto",
+    "deselectAll": "Deseleziona tutto"
   },
   "status": {
     "0": "Pianificato",

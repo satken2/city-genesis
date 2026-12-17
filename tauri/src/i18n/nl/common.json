@@ -24,7 +24,9 @@
     "processing": "Bezig…",
     "minutes": "min",
     "colorPresets": "Kleurstalen",
-    "colorHex": "Kleurcode"
+    "colorHex": "Kleurcode",
+    "selectAll": "Alles selecteren",
+    "deselectAll": "Alles deselecteren"
   },
   "status": {
     "0": "Gepland",
