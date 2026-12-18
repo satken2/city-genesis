@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Tur başına yıkım maliyeti",
     "remainingConstruction": "Kalan inşaat süresi",
     "remainingDemolition": "Kalan yıkım süresi",
-    "remainingEpochs": "~{{n}} tur"
+    "remainingEpochs": "~{{n}} tur",
+    "startsOn": "İnşaat {{date}} tarihinde başlıyor.",
+    "resumesOn": "İnşaat {{date}} tarihinde yeniden başlıyor.",
+    "stopped": "İnşaat beklemede.",
+    "resume": "Devam ettir"
   },
   "building_construction": {
     "placement": {

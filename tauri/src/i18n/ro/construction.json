@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Cost de demolare / tură",
     "remainingConstruction": "Durată rămasă a construcției",
     "remainingDemolition": "Durată rămasă a demolării",
-    "remainingEpochs": "Aprox. {{n}} ture"
+    "remainingEpochs": "Aprox. {{n}} ture",
+    "startsOn": "Lucrările încep pe {{date}}.",
+    "resumesOn": "Lucrările se reiau pe {{date}}.",
+    "stopped": "Lucrările sunt suspendate.",
+    "resume": "Reia"
   },
   "building_construction": {
     "placement": {

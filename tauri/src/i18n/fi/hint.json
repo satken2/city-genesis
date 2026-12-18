@@ -52,7 +52,7 @@
     "citizenList": "Etsi kaupunkilaisia nimen tai iän mukaan ja lisää heidät seurantalistaan. Kamerapainike seuraa kaupunkilaista.",
     "citizenDetail": "Tarkista kaupunkilaisen kotitalous, työ, elinolot ja toiminta. Voit seurata häntä kameralla tai ryhtyä toimiin, kuten myöntää palkkion tai häätää hänet.",
     "cityBudget": "Päätä terveydenhuollon, koulutuksen ym. budjetit ja veroasteet. Paina ”Muokkaa” ja aseta kukin osuutena tarpeesta; pienempi budjetti hidastaa laitosten toimintaa. Kun varat eivät riitä, vähiten tärkeitä leikataan ensin.",
-    "constructionProjects": "Rakennustyöt hankkeittain: kokonaiskustannus, jäljellä oleva aika ja edistyminen. Silmäkuvake näyttää tai piilottaa ne 3D-näkymässä.",
+    "constructionProjects": "Rakennustyöt hankkeittain: kokonaiskustannus, jäljellä oleva aika ja edistyminen. Silmäkuvake näyttää tai piilottaa ne 3D-näkymässä. Gantt-kaaviossa palkin vetäminen muuttaa alkamisajankohtaa ja sen oikean pään vetäminen päättymisajankohtaa.",
     "cityRegulation": "Päätä työ- ja sosiaaliturva-, liikenne-, rakentamis- ja tulomuuttosäännöt; Tallenna koskee kaikkia välilehtiä.",
     "cityStatistics": "Tilastot aiheittain: väestö, talous, työllisyys, liikkuminen ym. Vaihda aihetta vasemman reunan välilehdillä.",
     "publicFacilities": "Aseta julkisten palvelujen, kuten sähkön ja veden, hinnat ja tarkista kysyntä, kapasiteetti ja palvelualueet.",

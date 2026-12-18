@@ -75,8 +75,8 @@ An interchange (IC) connects a motorway to streets; a junction (JCT) connects mo
 | Status | Meaning |
 | --- | --- |
 | `STATUS_TEMPORARY` | Placed but unconfirmed |
-| `STATUS_PENDING` | Planned, with construction on hold |
-| `STATUS_SCHEDULED_CONSTRUCTION` | Construction requested; awaiting land |
+| `STATUS_PENDING` | Planned, waiting for its start date (including an undetermined one) |
+| `STATUS_SCHEDULED_CONSTRUCTION` | Start date reached; awaiting land |
 | `STATUS_CONSTRUCTING` | Under construction |
 | `STATUS_ACTIVE` | Operating; participates in transport and infrastructure networks |
 | `STATUS_DEMOLISHING` | Being demolished |
@@ -92,7 +92,7 @@ STATUS_PENDING --> deleted
 STATUS_SCHEDULED_CONSTRUCTION --> STATUS_CONSTRUCTING
 STATUS_SCHEDULED_CONSTRUCTION --> deleted
 STATUS_CONSTRUCTING --> STATUS_ACTIVE
-STATUS_CONSTRUCTING --> STATUS_PENDING
+STATUS_CONSTRUCTING --> deleted
 STATUS_ACTIVE --> STATUS_DEMOLISHING
 STATUS_DEMOLISHING --> STATUS_ACTIVE
 STATUS_DEMOLISHING --> deleted
@@ -102,7 +102,7 @@ STATUS_COLLAPSED --> STATUS_CONSTRUCTING
 
 Public transport section paths require no construction and are either operating or suspended ([public transport](18_public-transport.md)).
 
-Path construction requires land and construction services. Existing roadside land uses can require acquisition and demolition. Active paths can also be rebuilt. See [budgets](15_budgets.md) for costs.
+Path construction requires land and construction services. Start dates and stopping during construction work as for buildings ([agents](02_agents.md)), and a stopped work can be deleted to cancel it. Existing roadside land uses can require acquisition and demolition. Active paths can also be rebuilt. See [budgets](15_budgets.md) for costs.
 
 A path can run attached to the structure of another path (its host), like the lower deck of a suspension bridge. The host's `path_master` entries `attach_variants` and `attach_offset` define which variants can attach and the difference in surface height. The attached path is created in the same request as the host or later for an existing host, with the host's shape shifted vertically. Paired paths cannot change their shape or variant.
 

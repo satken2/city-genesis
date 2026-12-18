@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Koszt rozbiórki na turę",
     "remainingConstruction": "Pozostały czas budowy",
     "remainingDemolition": "Pozostały czas rozbiórki",
-    "remainingEpochs": "ok. {{n}} tur"
+    "remainingEpochs": "ok. {{n}} tur",
+    "startsOn": "Budowa rozpocznie się {{date}}.",
+    "resumesOn": "Budowa zostanie wznowiona {{date}}.",
+    "stopped": "Budowa jest wstrzymana.",
+    "resume": "Wznów"
   },
   "building_construction": {
     "placement": {

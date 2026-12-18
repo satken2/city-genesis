@@ -33,8 +33,8 @@ Standard facilities that remain unprofitable, and shared buildings with low occu
 | Status | Meaning |
 | --- | --- |
 | `STATUS_TEMPORARY` | A building is being placed and is unconfirmed; a standard facility without a building has entered and is awaiting premises |
-| `STATUS_PENDING` | Placed, with construction on hold |
-| `STATUS_SCHEDULED_CONSTRUCTION` | Construction requested; awaiting land acquisition or demolition of existing buildings |
+| `STATUS_PENDING` | Placed, waiting for its start date (including an undetermined one) |
+| `STATUS_SCHEDULED_CONSTRUCTION` | Start date reached; awaiting land acquisition or demolition of existing buildings |
 | `STATUS_CONSTRUCTING` | Under construction; progress depends on construction services obtained |
 | `STATUS_ACTIVE` | Operating |
 | `STATUS_PAUSED` | Inactive; economic activity stops and tenants leave |
@@ -51,7 +51,6 @@ STATUS_TEMPORARY --> STATUS_PENDING
 STATUS_TEMPORARY --> STATUS_SCHEDULED_CONSTRUCTION
 STATUS_PENDING <--> STATUS_SCHEDULED_CONSTRUCTION
 STATUS_SCHEDULED_CONSTRUCTION --> STATUS_CONSTRUCTING
-STATUS_CONSTRUCTING --> STATUS_PENDING
 STATUS_CONSTRUCTING --> STATUS_ACTIVE
 STATUS_ACTIVE <--> STATUS_PAUSED
 STATUS_ACTIVE <--> STATUS_SCHEDULED_DEMOLITION
@@ -63,4 +62,6 @@ STATUS_COLLAPSED --> STATUS_CONSTRUCTING
 STATUS_SCHEDULED_DEMOLITION --> STATUS_DEMOLISHING
 STATUS_DEMOLISHING --> STATUS_EMPTY
 ```
+
+City works (public facility buildings and paths) have a start date, `construction_start_date`, and neither start nor progress before it. Before construction the status follows that date: `STATUS_PENDING` until it comes, then `STATUS_SCHEDULED_CONSTRUCTION`. A work stopped during construction stays `STATUS_CONSTRUCTING` and makes no progress until its resume date, keeping the progress made so far. The start date is 0 (now or running) or a future date, and `CONSTRUCTION_START_NEVER` means undetermined. The construction speed (`utilization_target`) sets how fast a work progresses; its total cost does not depend on the speed.
 

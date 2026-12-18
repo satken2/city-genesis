@@ -52,7 +52,7 @@
     "citizenList": "Szukaj obywateli po imieniu lub wieku i dodawaj ich do listy obserwowanych. Przycisk kamery śledzi obywatela.",
     "citizenDetail": "Gospodarstwo domowe, praca, warunki życia i aktywności obywatela. Możesz śledzić go kamerą lub podjąć działania – od nagrody po eksmisję.",
     "cityBudget": "Ustal budżety m.in. ochrony zdrowia i edukacji oraz stawki podatków. Naciśnij „Edytuj” i ustaw budżet jako odsetek potrzeb – obniżenie ogranicza pracę obiektów. Przy braku środków najpierw cięte są niskie priorytety.",
-    "constructionProjects": "Budowy pogrupowane w projekty: łączny koszt, pozostały czas i postęp. Ikona oka pokazuje lub ukrywa je w widoku 3D.",
+    "constructionProjects": "Budowy pogrupowane w projekty: łączny koszt, pozostały czas i postęp. Ikona oka pokazuje lub ukrywa je w widoku 3D. Na wykresie Gantta przeciągnij pasek, aby zmienić początek, a jego prawy koniec, aby zmienić koniec.",
     "cityRegulation": "Ustal przepisy dot. pracy i zabezpieczenia społecznego, ruchu, budownictwa i imigracji; „Zapisz” stosuje zmiany ze wszystkich kart.",
     "cityStatistics": "Statystyki według dziedzin: ludność, gospodarka, zatrudnienie, przejazdy itd. Dziedziny przełączasz kartami po lewej.",
     "publicFacilities": "Ustal ceny usług publicznych, np. prądu i wody, i sprawdź popyt, wydajność oraz zasięg dostaw.",

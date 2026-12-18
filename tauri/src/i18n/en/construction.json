@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Demolition Cost / Turn",
     "remainingConstruction": "Remaining Duration",
     "remainingDemolition": "Remaining Demolition",
-    "remainingEpochs": "~{{n}} turns"
+    "remainingEpochs": "~{{n}} turns",
+    "startsOn": "Construction starts on {{date}}.",
+    "resumesOn": "Construction resumes on {{date}}.",
+    "stopped": "Construction is suspended.",
+    "resume": "Resume"
   },
   "building_construction": {
     "placement": {

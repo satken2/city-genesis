@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "ค่ารื้อถอนต่อเทิร์น",
     "remainingConstruction": "ระยะเวลาก่อสร้างที่เหลือ",
     "remainingDemolition": "ระยะเวลารื้อถอนที่เหลือ",
-    "remainingEpochs": "ประมาณ {{n}} เทิร์น"
+    "remainingEpochs": "ประมาณ {{n}} เทิร์น",
+    "startsOn": "จะเริ่มก่อสร้าง {{date}}",
+    "resumesOn": "จะก่อสร้างต่อ {{date}}",
+    "stopped": "พักการก่อสร้างอยู่",
+    "resume": "ดำเนินการต่อ"
   },
   "building_construction": {
     "placement": {

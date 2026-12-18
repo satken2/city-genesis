@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import type { PathData } from "../../types";
 import {
+  CONSTRUCTION_START_NEVER,
   STATUS_TEMPORARY,
   STATUS_SCHEDULED_CONSTRUCTION,
   STATUS_ACTIVE,
@@ -13,6 +14,7 @@ import {
   STATUS_DEMOLISHING,
   PATH_TRANSPORT,
 } from "../../constants";
+import { isConstructionStopped } from "../../utils/constructionTags";
 import { sendSessionReload } from "../../utils/ipc";
 import { confirmPathAction } from "../../utils/operationConfirm";
 import { notifyRoadsChanged } from "../road/roadApi";
@@ -76,20 +78,23 @@ export function PathOperationPanel({
 
   const base = apiBaseUrl.replace(/\/+$/, "");
   const isPreConstruction = PRE_CONSTRUCTION.has(path.status);
+  // A stopped work can also be deleted (cancelled), as before construction.
+  const isStopped = isConstructionStopped(path.status, path.construction_start_date);
   // Collapsed paths are reconstructed rather than repaired.
   const isCollapsed = path.status === STATUS_COLLAPSED;
   const isRebuilding = isPathRebuilding(path);
 
+  // A waiting work (on hold, or stopped during construction) starts now; any other is held with an undetermined
+  // start date.
   async function handleToggleStatus() {
     if (disabled) return;
     setLoading(true);
-    const isPlannedOrConstructing = path.status === STATUS_SCHEDULED_CONSTRUCTION || path.status === STATUS_CONSTRUCTING;
-    const newStatus = isPlannedOrConstructing ? STATUS_PENDING : STATUS_SCHEDULED_CONSTRUCTION;
+    const waiting = path.status === STATUS_PENDING || isStopped;
     try {
       const res = await fetch(`${base}/api/v1/paths/${path.path_id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: newStatus }),
+        body: JSON.stringify({ construction_start_date: waiting ? 0 : CONSTRUCTION_START_NEVER }),
       });
       await requireApiSuccess(res);
       // This changes planned/under-construction lengths in road details and dashed line-map rendering.
@@ -273,11 +278,25 @@ export function PathOperationPanel({
             <button
               className="operation-btn"
               type="button"
-              title={t("path.action.stopConstruction")}
+              title={isStopped ? t("construction.resume") : t("path.action.stopConstruction")}
               disabled={isDisabled}
               onClick={() => void handleToggleStatus()}
             >
-              <img src={pendingIcon} alt={t("path.action.stopConstruction")} />
+              <img
+                src={isStopped ? rocketIcon : pendingIcon}
+                alt={isStopped ? t("construction.resume") : t("path.action.stopConstruction")}
+              />
+            </button>
+          )}
+          {isStopped && (
+            <button
+              className="operation-btn"
+              type="button"
+              title={t("path.action.delete")}
+              disabled={isDisabled}
+              onClick={() => void handleDelete()}
+            >
+              <img src={trashIcon} alt={t("path.action.delete")} />
             </button>
           )}
           {/*

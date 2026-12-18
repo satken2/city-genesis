@@ -52,7 +52,7 @@
     "citizenList": "Bürger nach Name oder Alter suchen und auf die Beobachtungsliste setzen. Per Kamerasymbol mit der Kamera folgen.",
     "citizenDetail": "Haushalt, Arbeit, Lebenslage und Aktivitäten des Bürgers prüfen. Mit der Kamera folgen oder eingreifen, von Prämie bis Räumung.",
     "cityBudget": "Budgets für Gesundheit, Bildung usw. und Steuersätze festlegen. Mit „Bearbeiten“ jedes Budget als Anteil am Bedarf setzen; weniger drosselt die Einrichtungen. Bei Geldmangel wird zuerst bei niedriger Priorität gekürzt.",
-    "constructionProjects": "Bauarbeiten nach Projekt mit Gesamtkosten, Restbauzeit und Fortschritt. Das Augensymbol blendet sie in der 3D-Ansicht ein oder aus.",
+    "constructionProjects": "Bauarbeiten nach Projekt mit Gesamtkosten, Restbauzeit und Fortschritt. Das Augensymbol blendet sie in der 3D-Ansicht ein oder aus. Im Gantt-Diagramm ändert das Ziehen eines Balkens den Beginn, das Ziehen seines rechten Endes das Ende.",
     "cityRegulation": "Vorschriften zu Arbeit und Sozialem, Verkehr, Bau und Zuwanderung festlegen; „Speichern“ übernimmt alle Tabs.",
     "cityStatistics": "Statistiken nach Bereich, etwa Bevölkerung, Wirtschaft, Beschäftigung, Verkehr. Bereich über die Tabs links wechseln.",
     "publicFacilities": "Preise öffentlicher Dienste wie Strom und Wasser festlegen; Nachfrage, Kapazität und Versorgungsgebiete prüfen.",

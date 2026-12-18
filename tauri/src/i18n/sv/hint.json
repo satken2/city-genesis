@@ -52,7 +52,7 @@
     "citizenList": "Sök medborgare efter namn eller ålder och lägg till dem i bevakningslistan. Kameraknappen följer medborgaren.",
     "citizenDetail": "Se medborgarens hushåll, arbete, levnadsvillkor och aktiviteter. Följ med kameran eller agera, från belöning till vräkning.",
     "cityBudget": "Bestäm budget för sjukvård, utbildning m.m. och skattesatser. Tryck på ”Redigera” för att ange varje budget som andel av behovet; lägre budget stryper verksamheten. Vid pengabrist skärs lägst prioritet först.",
-    "constructionProjects": "Byggen per projekt, med total kostnad, återstående byggtid och förlopp. Ögonikonerna visar eller döljer dem i 3D-vyn.",
+    "constructionProjects": "Byggen per projekt, med total kostnad, återstående byggtid och förlopp. Ögonikonerna visar eller döljer dem i 3D-vyn. I Gantt-schemat drar du en stapel för att ändra när den startar och dess högra ände för att ändra när den slutar.",
     "cityRegulation": "Bestäm regler för arbete och välfärd, trafik, byggande och invandring; ”Spara” verkställer ändringarna på alla flikar.",
     "cityStatistics": "Statistik per kategori, som befolkning, ekonomi, jobb och resor. Byt kategori med flikarna till vänster.",
     "publicFacilities": "Bestäm priser för offentlig service som el och vatten, och se efterfrågan, kapacitet och täckningsområden.",

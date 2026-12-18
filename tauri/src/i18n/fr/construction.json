@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Coût de démolition par tour",
     "remainingConstruction": "Durée de chantier restante",
     "remainingDemolition": "Durée de démolition restante",
-    "remainingEpochs": "environ {{n}} tours"
+    "remainingEpochs": "environ {{n}} tours",
+    "startsOn": "Lancement du chantier le {{date}}.",
+    "resumesOn": "Reprise du chantier le {{date}}.",
+    "stopped": "Le chantier est en attente.",
+    "resume": "Reprendre"
   },
   "building_construction": {
     "placement": {

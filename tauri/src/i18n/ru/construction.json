@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Стоимость сноса за ход",
     "remainingConstruction": "Оставшийся срок строительства",
     "remainingDemolition": "Оставшийся срок сноса",
-    "remainingEpochs": "Около {{n}} ходов"
+    "remainingEpochs": "Около {{n}} ходов",
+    "startsOn": "Строительство начнётся {{date}}.",
+    "resumesOn": "Строительство возобновится {{date}}.",
+    "stopped": "Строительство приостановлено.",
+    "resume": "Возобновить"
   },
   "building_construction": {
     "placement": {

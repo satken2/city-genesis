@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "每回合拆除成本",
     "remainingConstruction": "剩餘工期",
     "remainingDemolition": "剩餘拆除期",
-    "remainingEpochs": "約{{n}}個回合"
+    "remainingEpochs": "約{{n}}個回合",
+    "startsOn": "將於{{date}}開工。",
+    "resumesOn": "將於{{date}}恢復施工。",
+    "stopped": "已暫停施工。",
+    "resume": "恢復"
   },
   "building_construction": {
     "placement": {

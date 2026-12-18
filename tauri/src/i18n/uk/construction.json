@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Вартість знесення за хід",
     "remainingConstruction": "До завершення будівництва",
     "remainingDemolition": "До завершення знесення",
-    "remainingEpochs": "Ходів: ~{{n}}"
+    "remainingEpochs": "Ходів: ~{{n}}",
+    "startsOn": "Будівництво почнеться {{date}}.",
+    "resumesOn": "Будівництво відновиться {{date}}.",
+    "stopped": "Будівництво призупинено.",
+    "resume": "Відновити"
   },
   "building_construction": {
     "placement": {

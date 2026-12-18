@@ -52,7 +52,7 @@
     "citizenList": "Keress polgárokat név vagy kor szerint, és vedd fel őket a követési listádra. A kamera gombbal követheted a polgárt.",
     "citizenDetail": "A polgár háztartása, munkája, életkörülményei és tevékenységei. Követheted a kamerával, vagy intézkedhetsz, például jutalmat adhatsz neki, vagy kilakoltathatod.",
     "cityBudget": "Állítsd be az egészségügy, oktatás stb. költségvetését és az adókulcsokat. A „Szerkesztés” gombbal a szükséges összeg arányában add meg; a csökkentés visszafogja a létesítményeket. Forráshiánykor először az alacsonyabb prioritású tételek csökkennek.",
-    "constructionProjects": "Építési munkák projektenként: teljes költség, hátralévő idő, készültség. A szem ikon ki-be kapcsolja őket a 3D nézetben.",
+    "constructionProjects": "Építési munkák projektenként: teljes költség, hátralévő idő, készültség. A szem ikon ki-be kapcsolja őket a 3D nézetben. A Gantt-diagramon a sáv húzása a kezdést, a jobb vége húzása a befejezést módosítja.",
     "cityRegulation": "Munkaügyi és szociális, közlekedési, építési és bevándorlási szabályok; a Mentés minden lap módosításait érvényesíti.",
     "cityStatistics": "Statisztikák témák szerint: népesség, gazdaság, foglalkoztatás, közlekedés stb. A témát a bal oldali lapokon választhatod.",
     "publicFacilities": "Állítsd be a közszolgáltatások (áram, víz stb.) árát, és nézd meg a keresletet, a kapacitást és az ellátási körzeteket.",

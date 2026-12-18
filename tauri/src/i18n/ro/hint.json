@@ -52,7 +52,7 @@
     "citizenList": "Caută cetățeni după nume sau vârstă și adaugă-i în „Lista de urmărire”. Butonul camerei îl urmărește pe cetățean.",
     "citizenDetail": "Vezi gospodăria, munca, traiul și activitățile cetățeanului. Îl poți urmări cu camera sau poți acționa, de la recompense la evacuare.",
     "cityBudget": "Stabilește bugetele pentru sănătate, educație și altele, plus impozitele. Apasă „Editează” ca să fixezi fiecare buget ca procent din necesar; mai puțin buget reduce activitatea facilităților. La lipsă de fonduri se taie întâi prioritățile mici.",
-    "constructionProjects": "Lucrările grupate pe proiecte, cu costul total, timpul rămas și progresul. Iconițele cu ochi le arată sau le ascund în vizualizarea 3D.",
+    "constructionProjects": "Lucrările grupate pe proiecte, cu costul total, timpul rămas și progresul. Iconițele cu ochi le arată sau le ascund în vizualizarea 3D. În diagrama Gantt, trageți o bară pentru a schimba începutul și capătul ei din dreapta pentru a schimba sfârșitul.",
     "cityRegulation": "Stabilește regulile de muncă, asigurări sociale, trafic, construcție și imigrație; „Salvează” aplică modificările din toate filele.",
     "cityStatistics": "Statistici pe domenii: populație, economie, locuri de muncă, deplasări și altele. Schimbă domeniul din filele din stânga.",
     "publicFacilities": "Stabilește prețurile serviciilor publice, ca electricitatea și apa, și verifică cererea, capacitatea și zonele deservite.",

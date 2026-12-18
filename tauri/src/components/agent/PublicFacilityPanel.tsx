@@ -28,6 +28,7 @@ import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import type { AgentData, AgentResponse } from "../../types";
 import {
+  CONSTRUCTION_START_NEVER,
   STATUS_ACTIVE,
   STATUS_PAUSED,
   STATUS_TEMPORARY,
@@ -39,6 +40,7 @@ import {
   TYPE_CITY,
 } from "../../constants";
 import { fetchApi } from "../../utils/api";
+import { isConstructionStopped } from "../../utils/constructionTags";
 import { sendSessionReload } from "../../utils/ipc";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { isGradingVariant } from "../grading/grading";
@@ -159,7 +161,7 @@ export function PublicFacilityPanel({
     await patchAgent(body);
   }
 
-  // Delete a planned facility (on hold or scheduled to start). Its 3D object remains in Unity after
+  // Delete a facility before construction, or one stopped during it. Its 3D object remains in Unity after
   // backend deletion until data is refreshed, so send session:reload after successful deletion
   // to synchronize changes (Unity destroys buildings absent from the fetched result).
   // Refetching a deleted agent would only produce a 404, so do not call onActionPerformed;
@@ -197,11 +199,11 @@ export function PublicFacilityPanel({
     await patchAgent({ status: agent.status === STATUS_PAUSED ? STATUS_ACTIVE : STATUS_PAUSED });
   }
 
-  // Start/hold toggle. Switch a start instruction to hold, or a hold to start.
+  // Start/hold toggle. A waiting work (on hold, or stopped during construction) starts now; any other is held with
+  // an undetermined start date.
   async function handleToggleStatus() {
-    const isPlannedOrConstructing = status === STATUS_SCHEDULED_CONSTRUCTION || status === STATUS_CONSTRUCTING;
-    const newStatus = isPlannedOrConstructing ? STATUS_PENDING : STATUS_SCHEDULED_CONSTRUCTION;
-    await patchAgent({ status: newStatus });
+    const waiting = status === STATUS_PENDING || isStopped;
+    await patchAgent({ construction_start_date: waiting ? 0 : CONSTRUCTION_START_NEVER });
   }
 
   async function handleRepair() {
@@ -248,7 +250,10 @@ export function PublicFacilityPanel({
   const agentMaster = masterData?.agents[agent.variant];
   const isHeadroomFacility = (agentMaster?.production_headroom ?? 0) !== 0;
   const isConstructing = status === STATUS_CONSTRUCTING;
+  // A stopped work can also be deleted (cancelled), as before construction.
+  const isStopped = isConstructionStopped(status, agent.construction_start_date);
   const showSlider = isConstructing || isHeadroomFacility;
+  const sliderMin = isConstructing ? 1 : 0;
   const sliderMax = isConstructing ? 500 : 100;
   const actualUtilization = agent.utilization?.[0];
   const actualUtilizationText = actualUtilization != null ? `${Math.round(actualUtilization * 100)}%` : "—";
@@ -327,16 +332,30 @@ export function PublicFacilityPanel({
               </button>
             )}
 
-            {/* Construction start toggle (start instructed / under construction). */}
+            {/* Stop/resume toggle while under construction. */}
             {isBuilding && status === STATUS_CONSTRUCTING && (
               <button
                 className="operation-btn"
                 type="button"
-                title={t("agent.action.stopConstruction")}
+                title={isStopped ? t("construction.resume") : t("agent.action.stopConstruction")}
                 disabled={lockedByAbandon}
                 onClick={() => void handleToggleStatus()}
               >
-                <img src={pendingIcon} alt={t("agent.action.stopConstruction")} />
+                <img
+                  src={isStopped ? rocketIcon : pendingIcon}
+                  alt={isStopped ? t("construction.resume") : t("agent.action.stopConstruction")}
+                />
+              </button>
+            )}
+            {isStopped && (
+              <button
+                className="operation-btn operation-btn--delete"
+                type="button"
+                title={t("agent.action.delete")}
+                disabled={isDisabled}
+                onClick={() => void handleDelete()}
+              >
+                <img src={trashIcon} alt={t("agent.action.delete")} />
               </button>
             )}
 
@@ -445,7 +464,7 @@ export function PublicFacilityPanel({
           </span>
           <input
             type="range"
-            min="0"
+            min={sliderMin}
             max={sliderMax}
             value={utilizationTarget}
             disabled={isDisabled}

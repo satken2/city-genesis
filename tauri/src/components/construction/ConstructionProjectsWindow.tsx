@@ -16,6 +16,8 @@
  *   This window handles viewing, visibility toggles, and tag deletion only.
  * - Visibility has two levels: per tag (heading eye icon) and per row (row eye icon). Unity keeps this state
  *   within the session (`useObjectVisibility`); it is not saved in the backend.
+ * - The Gantt view (`ConstructionGantt`) lays out the "All" works over time and reschedules them: start dates and
+ *   construction speeds. It is read-only during an epoch and in read-only play.
  */
 
 import { useCurrencyUnit } from "../../hooks/useCurrencyUnit";
@@ -24,9 +26,11 @@ import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import { emit, listen } from "@tauri-apps/api/event";
 
-import { DAYS_PER_MONTH, MAX_CONSTRUCTION_SPEED_FACTOR } from "../../constants";
+import { DAYS_PER_MONTH, MAX_CONSTRUCTION_SPEED_FACTOR, PLAY_MODE_READ_ONLY } from "../../constants";
 import { useMasterData } from "../../contexts/MasterDataContext";
+import { useEpochExecuting } from "../../hooks/useEpochExecuting";
 import { useObjectVisibility } from "../../hooks/useObjectVisibility";
+import { usePlayMode } from "../../hooks/usePlayMode";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import {
   TAGS_CHANGED_EVENT,
@@ -39,8 +43,10 @@ import {
 import { formatCompactAmount, formatExactAmount } from "../../utils/money";
 import { resolveIntlLocale } from "../../utils/locale";
 import { requestConfirm } from "../../utils/confirmDialog";
+import { FlatTabs } from "../common/FlatTabs";
 import { Meter } from "../common/Meter";
 import { StatusBadge } from "../common/StatusBadge";
+import { ConstructionGantt } from "./ConstructionGantt";
 import "./ConstructionProjectsWindow.css";
 import { useHintbarText } from "../../utils/hintbar";
 
@@ -59,8 +65,11 @@ export function ConstructionProjectsWindow({ apiBaseUrl }: ConstructionProjectsW
   const locale = resolveIntlLocale(i18n.language);
   const [data, setData] = useState<TagProjects | null>(null);
   const [simulationDays, setSimulationDays] = useState(0);
+  const [currentDate, setCurrentDate] = useState(0);
   const [loadFailed, setLoadFailed] = useState(false);
+  const [view, setView] = useState<"table" | "gantt">("table");
   const visibility = useObjectVisibility(WINDOW_TYPE);
+  const playMode = usePlayMode(apiBaseUrl);
 
   const reload = useCallback(
     async (signal?: AbortSignal) => {
@@ -68,11 +77,14 @@ export function ConstructionProjectsWindow({ apiBaseUrl }: ConstructionProjectsW
         // Popups may survive city changes, so refetch days per epoch along with the list.
         const [loaded, cityRes] = await Promise.all([
           fetchTagProjects(apiBaseUrl, signal),
-          fetchApi<{ city: { simulation_days: number } }>(buildApiUrl(apiBaseUrl, "/api/v1/city/"), { signal }),
+          fetchApi<{ city: { simulation_days: number; current_date: number } }>(
+            buildApiUrl(apiBaseUrl, "/api/v1/city/"), { signal },
+          ),
         ]);
         if (signal?.aborted) return;
         setData(loaded);
         setSimulationDays(cityRes.city.simulation_days);
+        setCurrentDate(cityRes.city.current_date);
         setLoadFailed(false);
       } catch (err) {
         if (!signal?.aborted) {
@@ -92,19 +104,16 @@ export function ConstructionProjectsWindow({ apiBaseUrl }: ConstructionProjectsW
   }, [apiBaseUrl, reload]);
 
   // Refetch when tags change in detail or construction panels, using events across windows.
-  // Also refetch after an epoch completes, since remaining time, costs, and completion counts advance.
+  // Also refetch after an epoch completes, since dates, remaining time, costs, and completion counts advance.
   useEffect(() => {
     const unlistenTags = listen(TAGS_CHANGED_EVENT, () => {
       void reload();
     });
-    const unlistenEpoch = listen<{ executing: boolean }>("epoch:executing", (event) => {
-      if (!event.payload.executing) void reload();
-    });
     return () => {
       void unlistenTags.then((unlisten) => unlisten());
-      void unlistenEpoch.then((unlisten) => unlisten());
     };
   }, [reload]);
+  const epochExecuting = useEpochExecuting(() => void reload());
 
   /** Open the detail window for the construction target (building or road). */
   async function openItemDetail(item: TagProjectItem) {
@@ -294,17 +303,37 @@ export function ConstructionProjectsWindow({ apiBaseUrl }: ConstructionProjectsW
   }
 
   return (
-    <div className="cp-root">
-      {visibility.hiddenCount > 0 && (
-        <div className="cp-toolbar">
+    <div className={`cp-root${view === "gantt" ? " cp-root--gantt" : ""}`}>
+      <div className="cp-toolbar">
+        <FlatTabs
+          tabs={[
+            { id: "table", label: t("constructionProjects.viewTable") },
+            { id: "gantt", label: t("constructionProjects.viewGantt") },
+          ]}
+          active={view}
+          onChange={setView}
+        />
+        {visibility.hiddenCount > 0 && (
           <button type="button" className="cp-showall-btn" onClick={visibility.showAll}>
             {t("constructionProjects.showAll", { count: visibility.hiddenCount })}
           </button>
-        </div>
-      )}
+        )}
+      </div>
 
       {data === null ? (
         <p className="cp-empty">{loadFailed ? t("constructionProjects.loadFailed") : "…"}</p>
+      ) : view === "gantt" ? (
+        <ConstructionGantt
+          apiBaseUrl={apiBaseUrl}
+          items={data.all.items}
+          tagOrder={data.projects.map((project) => project.tag)}
+          currentDate={currentDate}
+          simulationDays={simulationDays}
+          locale={locale}
+          editable={!epochExecuting && playMode !== null && playMode !== PLAY_MODE_READ_ONLY}
+          onChanged={() => reload()}
+          onOpenItem={(item) => void openItemDetail(item)}
+        />
       ) : data.all.items.length === 0 && data.projects.length === 0 ? (
         <p className="cp-empty">{t("constructionProjects.empty")}</p>
       ) : (

@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Custo de demolição por turno",
     "remainingConstruction": "Tempo de construção restante",
     "remainingDemolition": "Tempo de demolição restante",
-    "remainingEpochs": "~{{n}} turnos"
+    "remainingEpochs": "~{{n}} turnos",
+    "startsOn": "A obra começa em {{date}}.",
+    "resumesOn": "A obra será retomada em {{date}}.",
+    "stopped": "A obra está suspensa.",
+    "resume": "Retomar"
   },
   "building_construction": {
     "placement": {

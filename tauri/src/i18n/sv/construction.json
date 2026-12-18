@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Rivningskostnad per omgång",
     "remainingConstruction": "Återstående byggtid",
     "remainingDemolition": "Återstående rivningstid",
-    "remainingEpochs": "Ca {{n}} omgångar"
+    "remainingEpochs": "Ca {{n}} omgångar",
+    "startsOn": "Bygget startar {{date}}.",
+    "resumesOn": "Bygget återupptas {{date}}.",
+    "stopped": "Bygget är pausat.",
+    "resume": "Återuppta"
   },
   "building_construction": {
     "placement": {

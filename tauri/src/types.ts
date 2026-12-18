@@ -166,6 +166,8 @@ export type AgentData = {
    */
   received_amount?: Record<string, number>;
   utilization_target?: number;
+  /** Start date (resume date while under construction) of a city work; see `scheduleWork`. */
+  construction_start_date?: number;
   /**
    * Abandonment flag. true means the player has stopped maintaining this public building. Abandoned buildings
    * receive no automatic repairs and deteriorate naturally. Only public facilities that are buildings
@@ -947,6 +949,8 @@ export type PathData = {
   parked_cars?: number;
   street_parking_capacity?: number;
   utilization_target?: number | null;
+  /** Start date (resume date while under construction) of the work; see `scheduleWork`. */
+  construction_start_date?: number;
   durability: number | null;
   construction_progress: number | null;
   parcel_id?: number;

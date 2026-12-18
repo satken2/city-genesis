@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Biaya pembongkaran per giliran",
     "remainingConstruction": "Sisa durasi pembangunan",
     "remainingDemolition": "Sisa durasi pembongkaran",
-    "remainingEpochs": "Sekitar {{n}} giliran"
+    "remainingEpochs": "Sekitar {{n}} giliran",
+    "startsOn": "Pembangunan dimulai pada {{date}}.",
+    "resumesOn": "Pembangunan dilanjutkan pada {{date}}.",
+    "stopped": "Pembangunan ditunda.",
+    "resume": "Lanjutkan"
   },
   "building_construction": {
     "placement": {
