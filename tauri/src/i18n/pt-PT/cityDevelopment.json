@@ -9,7 +9,10 @@
       "sprawl_2": "Expansão dispersa 2",
       "sprawl_3": "Expansão dispersa 3",
       "planned_city_1": "Cidade planeada 1",
-      "split_1": "Subdivisão 1"
+      "split_1": "Subdivisão 1",
+      "suburb_rings": "Subúrbio (anéis)",
+      "suburb_terraces": "Subúrbio (terraços)",
+      "suburb_branches": "Subúrbio (ramificações)"
     },
     "spacing": "Espaçamento entre estradas",
     "blockLength": "Comprimento do quarteirão",

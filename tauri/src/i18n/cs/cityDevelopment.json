@@ -9,7 +9,10 @@
       "sprawl_2": "Živelná zástavba 2",
       "sprawl_3": "Živelná zástavba 3",
       "planned_city_1": "Plánované město 1",
-      "split_1": "Rozdělení 1"
+      "split_1": "Rozdělení 1",
+      "suburb_rings": "Předměstí (okruhy)",
+      "suburb_terraces": "Předměstí (vrstevnice)",
+      "suburb_branches": "Předměstí (větve)"
     },
     "spacing": "Rozestup silnic",
     "blockLength": "Délka bloku",

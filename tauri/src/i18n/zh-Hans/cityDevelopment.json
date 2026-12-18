@@ -9,7 +9,10 @@
       "sprawl_2": "蔓延式2",
       "sprawl_3": "蔓延式3",
       "planned_city_1": "规划城市1",
-      "split_1": "分割1"
+      "split_1": "分割1",
+      "suburb_rings": "郊区住宅（环状）",
+      "suburb_terraces": "郊区住宅（等高线）",
+      "suburb_branches": "郊区住宅（枝状）"
     },
     "spacing": "道路间距",
     "blockLength": "街区长度",

@@ -172,7 +172,8 @@ try {
   assert.equal(algorithm.value, "planned_city_1");
   assert.equal(algorithm.querySelectorAll("optgroup").length, 0);
   assert.deepEqual([...algorithm.options].map(option => option.value),
-    ["grid_1", "grid_2", "sprawl_1", "sprawl_2", "sprawl_3", "planned_city_1", "split_1"]);
+    ["grid_1", "grid_2", "sprawl_1", "sprawl_2", "sprawl_3", "planned_city_1", "split_1",
+      "suburb_rings", "suburb_terraces", "suburb_branches"]);
   assert.equal(guide("block_length"), null);
   assert.equal(roadTypes().length, 2);
   assert.deepEqual([...roadTypes()].map(input => input.checked), [true, true]);
@@ -218,7 +219,10 @@ try {
   assert.ok(preview.disabled);
 
   await act(async () => guide("create_parcels").click());
-  for (const pattern of ["grid_1", "grid_2", "sprawl_1", "sprawl_2", "sprawl_3", "planned_city_1"]) {
+  for (const pattern of [
+    "grid_1", "grid_2", "sprawl_1", "sprawl_2", "sprawl_3", "planned_city_1",
+    "suburb_rings", "suburb_terraces", "suburb_branches",
+  ]) {
     await paint(80, 80);
     await select(algorithm, pattern);
     assert.ok(create.disabled);

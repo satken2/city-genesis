@@ -9,7 +9,10 @@
       "sprawl_2": "Expansión dispersa 2",
       "sprawl_3": "Expansión dispersa 3",
       "planned_city_1": "Ciudad planificada 1",
-      "split_1": "División 1"
+      "split_1": "División 1",
+      "suburb_rings": "Suburbio (anillos)",
+      "suburb_terraces": "Suburbio (terrazas)",
+      "suburb_branches": "Suburbio (ramales)"
     },
     "spacing": "Separación de vías",
     "blockLength": "Longitud de manzana",

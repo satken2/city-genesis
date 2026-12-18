@@ -9,7 +9,10 @@
       "sprawl_2": "Szétterülő 2",
       "sprawl_3": "Szétterülő 3",
       "planned_city_1": "Tervezett város 1",
-      "split_1": "Felosztás 1"
+      "split_1": "Felosztás 1",
+      "suburb_rings": "Külváros (gyűrűs)",
+      "suburb_terraces": "Külváros (teraszos)",
+      "suburb_branches": "Külváros (elágazó)"
     },
     "spacing": "Utak távolsága",
     "blockLength": "Háztömb hossza",

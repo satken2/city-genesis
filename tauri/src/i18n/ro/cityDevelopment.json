@@ -9,7 +9,10 @@
       "sprawl_2": "Extindere haotică 2",
       "sprawl_3": "Extindere haotică 3",
       "planned_city_1": "Oraș planificat 1",
-      "split_1": "Subdivizare 1"
+      "split_1": "Subdivizare 1",
+      "suburb_rings": "Suburbie (inele)",
+      "suburb_terraces": "Suburbie (terase)",
+      "suburb_branches": "Suburbie (ramificații)"
     },
     "spacing": "Distanța dintre drumuri",
     "blockLength": "Lungimea cvartalului",

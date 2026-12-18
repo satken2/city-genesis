@@ -9,7 +9,10 @@
       "sprawl_2": "Byspredning 2",
       "sprawl_3": "Byspredning 3",
       "planned_city_1": "Planlagt by 1",
-      "split_1": "Oppdeling 1"
+      "split_1": "Oppdeling 1",
+      "suburb_rings": "Forstad (ringer)",
+      "suburb_terraces": "Forstad (terrasser)",
+      "suburb_branches": "Forstad (grener)"
     },
     "spacing": "Veiavstand",
     "blockLength": "Kvartalslengde",

@@ -9,7 +9,10 @@
       "sprawl_2": "スプロール風2",
       "sprawl_3": "スプロール風3",
       "planned_city_1": "計画都市1",
-      "split_1": "分割1"
+      "split_1": "分割1",
+      "suburb_rings": "郊外住宅地（環状）",
+      "suburb_terraces": "郊外住宅地（等高線）",
+      "suburb_branches": "郊外住宅地（枝道）"
     },
     "spacing": "道路の間隔",
     "blockLength": "街区の長さ",

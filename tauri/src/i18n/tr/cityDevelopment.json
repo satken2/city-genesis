@@ -9,7 +9,10 @@
       "sprawl_2": "Dağınık yayılma 2",
       "sprawl_3": "Dağınık yayılma 3",
       "planned_city_1": "Planlı şehir 1",
-      "split_1": "Bölme 1"
+      "split_1": "Bölme 1",
+      "suburb_rings": "Banliyö (halkalar)",
+      "suburb_terraces": "Banliyö (teraslar)",
+      "suburb_branches": "Banliyö (dallar)"
     },
     "spacing": "Yol aralığı",
     "blockLength": "Yapı adası uzunluğu",

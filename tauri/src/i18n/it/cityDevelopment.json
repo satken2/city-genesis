@@ -9,7 +9,10 @@
       "sprawl_2": "Sprawl 2",
       "sprawl_3": "Sprawl 3",
       "planned_city_1": "Città pianificata 1",
-      "split_1": "Suddivisione 1"
+      "split_1": "Suddivisione 1",
+      "suburb_rings": "Sobborgo (anelli)",
+      "suburb_terraces": "Sobborgo (terrazze)",
+      "suburb_branches": "Sobborgo (diramazioni)"
     },
     "spacing": "Distanza tra le strade",
     "blockLength": "Lunghezza dell'isolato",

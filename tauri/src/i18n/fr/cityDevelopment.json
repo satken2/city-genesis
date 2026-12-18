@@ -9,7 +9,10 @@
       "sprawl_2": "Étalement 2",
       "sprawl_3": "Étalement 3",
       "planned_city_1": "Ville planifiée 1",
-      "split_1": "Division 1"
+      "split_1": "Division 1",
+      "suburb_rings": "Banlieue (anneaux)",
+      "suburb_terraces": "Banlieue (terrasses)",
+      "suburb_branches": "Banlieue (branches)"
     },
     "spacing": "Espacement des routes",
     "blockLength": "Longueur des îlots",

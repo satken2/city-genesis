@@ -9,7 +9,10 @@
       "sprawl_2": "스프롤형 2",
       "sprawl_3": "스프롤형 3",
       "planned_city_1": "계획도시 1",
-      "split_1": "분할 1"
+      "split_1": "분할 1",
+      "suburb_rings": "교외 주택지(순환형)",
+      "suburb_terraces": "교외 주택지(등고선형)",
+      "suburb_branches": "교외 주택지(가지형)"
     },
     "spacing": "도로 간격",
     "blockLength": "블록 길이",

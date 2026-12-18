@@ -9,7 +9,10 @@
       "sprawl_2": "Wildgroei 2",
       "sprawl_3": "Wildgroei 3",
       "planned_city_1": "Planstad 1",
-      "split_1": "Opdelen 1"
+      "split_1": "Opdelen 1",
+      "suburb_rings": "Voorstad (ringen)",
+      "suburb_terraces": "Voorstad (terrassen)",
+      "suburb_branches": "Voorstad (zijstraten)"
     },
     "spacing": "Wegafstand",
     "blockLength": "Bloklengte",

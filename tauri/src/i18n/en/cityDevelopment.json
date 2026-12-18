@@ -9,7 +9,10 @@
       "sprawl_2": "Sprawl 2",
       "sprawl_3": "Sprawl 3",
       "planned_city_1": "Planned city 1",
-      "split_1": "Subdivide 1"
+      "split_1": "Subdivide 1",
+      "suburb_rings": "Suburban (rings)",
+      "suburb_terraces": "Suburban (terraces)",
+      "suburb_branches": "Suburban (branches)"
     },
     "spacing": "Road spacing",
     "blockLength": "Block length",

@@ -9,7 +9,10 @@
       "sprawl_2": "Espraiado 2",
       "sprawl_3": "Espraiado 3",
       "planned_city_1": "Cidade planejada 1",
-      "split_1": "Subdivisão 1"
+      "split_1": "Subdivisão 1",
+      "suburb_rings": "Subúrbio (anéis)",
+      "suburb_terraces": "Subúrbio (terraços)",
+      "suburb_branches": "Subúrbio (ramificações)"
     },
     "spacing": "Espaçamento entre vias",
     "blockLength": "Comprimento da quadra",

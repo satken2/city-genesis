@@ -9,7 +9,10 @@
       "sprawl_2": "Utspridd 2",
       "sprawl_3": "Utspridd 3",
       "planned_city_1": "Planerad stad 1",
-      "split_1": "Uppdelning 1"
+      "split_1": "Uppdelning 1",
+      "suburb_rings": "Förort (ringar)",
+      "suburb_terraces": "Förort (terrasser)",
+      "suburb_branches": "Förort (grenar)"
     },
     "spacing": "Vägavstånd",
     "blockLength": "Kvarterslängd",

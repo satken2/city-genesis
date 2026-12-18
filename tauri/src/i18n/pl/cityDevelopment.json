@@ -9,7 +9,10 @@
       "sprawl_2": "Zabudowa rozproszona 2",
       "sprawl_3": "Zabudowa rozproszona 3",
       "planned_city_1": "Miasto planowane 1",
-      "split_1": "Podział 1"
+      "split_1": "Podział 1",
+      "suburb_rings": "Przedmieście (pierścienie)",
+      "suburb_terraces": "Przedmieście (tarasy)",
+      "suburb_branches": "Przedmieście (odnogi)"
     },
     "spacing": "Odstęp między drogami",
     "blockLength": "Długość kwartału",

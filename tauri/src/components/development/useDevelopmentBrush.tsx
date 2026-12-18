@@ -18,6 +18,7 @@ import { drawDevelopmentOverlay, type PreviewRoad, type Stroke } from "./develop
 
 export const DEVELOPMENT_PATTERNS = [
   "grid_1", "grid_2", "sprawl_1", "sprawl_2", "sprawl_3", "planned_city_1", "split_1",
+  "suburb_rings", "suburb_terraces", "suburb_branches",
 ] as const;
 export type DevelopmentPattern = (typeof DEVELOPMENT_PATTERNS)[number];
 

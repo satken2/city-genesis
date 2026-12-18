@@ -9,7 +9,10 @@
       "sprawl_2": "Tự phát 2",
       "sprawl_3": "Tự phát 3",
       "planned_city_1": "Đô thị quy hoạch 1",
-      "split_1": "Chia nhỏ 1"
+      "split_1": "Chia nhỏ 1",
+      "suburb_rings": "Ngoại ô (vòng tròn)",
+      "suburb_terraces": "Ngoại ô (đường đồng mức)",
+      "suburb_branches": "Ngoại ô (nhánh)"
     },
     "spacing": "Khoảng cách đường",
     "blockLength": "Chiều dài ô phố",

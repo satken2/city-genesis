@@ -9,7 +9,10 @@
       "sprawl_2": "Hajarakenne 2",
       "sprawl_3": "Hajarakenne 3",
       "planned_city_1": "Suunniteltu kaupunki 1",
-      "split_1": "Jako 1"
+      "split_1": "Jako 1",
+      "suburb_rings": "Esikaupunki (kehät)",
+      "suburb_terraces": "Esikaupunki (rinteet)",
+      "suburb_branches": "Esikaupunki (haarat)"
     },
     "spacing": "Teiden väli",
     "blockLength": "Korttelin pituus",

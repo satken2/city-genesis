@@ -9,7 +9,10 @@
       "sprawl_2": "Gaya rebakan 2",
       "sprawl_3": "Gaya rebakan 3",
       "planned_city_1": "Bandar terancang 1",
-      "split_1": "Pecahan 1"
+      "split_1": "Pecahan 1",
+      "suburb_rings": "Pinggir bandar (gelung)",
+      "suburb_terraces": "Pinggir bandar (teres)",
+      "suburb_branches": "Pinggir bandar (cabang)"
     },
     "spacing": "Jarak antara jalan",
     "blockLength": "Panjang blok",

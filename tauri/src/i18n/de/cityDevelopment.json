@@ -9,7 +9,10 @@
       "sprawl_2": "Zersiedelung 2",
       "sprawl_3": "Zersiedelung 3",
       "planned_city_1": "Planstadt 1",
-      "split_1": "Unterteilung 1"
+      "split_1": "Unterteilung 1",
+      "suburb_rings": "Vorort (Ringe)",
+      "suburb_terraces": "Vorort (Terrassen)",
+      "suburb_branches": "Vorort (Zweige)"
     },
     "spacing": "Straßenabstand",
     "blockLength": "Blocklänge",

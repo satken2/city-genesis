@@ -9,7 +9,10 @@
       "sprawl_2": "Gaya sprawl 2",
       "sprawl_3": "Gaya sprawl 3",
       "planned_city_1": "Kota terencana 1",
-      "split_1": "Pembagian 1"
+      "split_1": "Pembagian 1",
+      "suburb_rings": "Pinggiran kota (lingkar)",
+      "suburb_terraces": "Pinggiran kota (teras)",
+      "suburb_branches": "Pinggiran kota (cabang)"
     },
     "spacing": "Jarak antarjalan",
     "blockLength": "Panjang blok",
