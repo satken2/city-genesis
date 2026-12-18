@@ -37,5 +37,5 @@ Highly skilled workers are normally developed through local higher education. Un
 
 ## 8.5. Highly skilled workers
 
-A highly skilled worker has reached a set level in a skill other than general education. Citizens reach this level by studying a specialty at university after basic education; work experience alone is insufficient. Some facilities, including medical facilities and advanced factories, can operate only to the extent that they employ highly skilled workers in the relevant field. Adding general workers cannot replace those specialists.
+A highly skilled worker has reached a set level in office work, sales, science and technology, or medicine, the skills offered as university majors. General education and physical labor have no highly skilled tier. Citizens reach this level by studying a specialty at university after basic education; work experience alone is insufficient. Some facilities, including medical facilities and advanced factories, can operate only to the extent that they employ highly skilled workers in the relevant field. Adding general workers cannot replace those specialists.
 

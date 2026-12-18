@@ -40,9 +40,8 @@ const SKILL_ORDER = [
   SKILL_MEDICAL,
 ];
 
-/** Skills available for higher education admission capacity (exclude SKILL_BASE, which is for basic education only). */
+/** Majors offered by universities, matching the core's list. Neither SKILL_BASE nor physical labor is a major. */
 const EDITABLE_SKILLS = [
-  SKILL_PHYSICAL,
   SKILL_OFFICE,
   SKILL_RETAIL,
   SKILL_TECHNOLOGY,
