@@ -35,6 +35,7 @@ FBX files live at `Assets/Models/Buildings/{prefix}/{number}/{part}.fbx`, with m
 | `road_access_{type}_{identifier}` | Empty model objects marking road-access frontages |
 | Names starting with `rotor` | Child meshes in a model that spin with the utilization of an operating building (wind turbine blades) |
 | Names starting with `smoke` | Empty model objects marking outlets that emit smoke with the utilization of an operating building |
+| Names starting with `lamp_` | Empty model objects marking the light sources of site lamps that light up at night |
 
 ## Appearance variants and fallback
 

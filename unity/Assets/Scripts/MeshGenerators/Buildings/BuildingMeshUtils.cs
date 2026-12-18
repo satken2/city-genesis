@@ -1230,6 +1230,7 @@ public static class BuildingMeshUtils
         Matrix4x4 placement = Matrix4x4.TRS(new Vector3(xzOffset.x, baseY, xzOffset.y), rot, new Vector3(plan.x, scaleY, plan.z))
             * Matrix4x4.Translate(new Vector3(0f, alignByOrigin ? 0f : -bounds.min.y, 0f));
         BuildingMotionParts.Collect(prefab, prefab.transform, placement, rot);
+        BuildingWindowLights.CollectLamps(prefab, placement);
 
         for (int subIndex = 0; subIndex < moduleMesh.subMeshCount; subIndex++)
         {

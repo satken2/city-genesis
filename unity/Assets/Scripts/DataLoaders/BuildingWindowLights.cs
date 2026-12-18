@@ -132,6 +132,30 @@ internal static class BuildingWindowLights
         mesh.SetUVs(4, windows);
     }
 
+    /// <summary>
+    /// 部品モデルの子の Empty `lamp_*` を敷地の街灯の光源として置く。部品の原点の高さを地面とみなし、真下へ光を落とす。
+    /// place は部品の頂点に掛ける配置で、表示中の建物を組み立てるとき(<see cref="InstancedPartRenderer.Sink"/> がある間)だけ集める。
+    /// </summary>
+    internal static void CollectLamps(GameObject prefab, Matrix4x4 place)
+    {
+        var sink = InstancedPartRenderer.Sink;
+        if (sink == null || prefab == null) return;
+        Transform frame = prefab.transform;
+        foreach (Transform node in prefab.GetComponentsInChildren<Transform>(true))
+        {
+            if (!node.name.StartsWith("lamp_", System.StringComparison.Ordinal) || node.GetComponent<MeshFilter>() != null) continue;
+            Vector3 local = frame.InverseTransformPoint(node.position);
+            Vector3 foot = place.MultiplyPoint3x4(new Vector3(local.x, 0f, local.z));
+            float height = place.MultiplyPoint3x4(local).y - foot.y;
+            if (height <= .1f) continue;
+            sink.Add(new InstancedPartRenderer.Instance
+            {
+                lamp = RoadLightBatch.Kind.SiteLamp,
+                local = RoadLightBatch.LampPose(RoadLightBatch.Kind.SiteLamp, foot, height),
+            });
+        }
+    }
+
     // 実際に組み上がった屋上を四方の斜めから見て最も外側の頂点を選ぶ。
     // 屋上設備で高さが増しても、凹形の建物や上層の後退部分でも、灯りを空中に置かない。
     private static void AddRooftopBeacons(BuildingMeshResult result, BuildingSummary building, float roofHeight)

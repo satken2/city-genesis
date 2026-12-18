@@ -69,10 +69,15 @@ public sealed class BuildingMotion : BuildingAnimation
         motion.Begin(record.agent_id);
     }
 
-    /// <summary>Latest epoch's utilization while active, otherwise 0. For shared buildings (tenant floors) it is the occupancy.</summary>
+    /// <summary>
+    /// Latest epoch's utilization while active, otherwise 0. For shared buildings (tenant floors) it is the occupancy.
+    /// The city government (TYPE_CITY) neither produces nor lets floors, so the core leaves its utilization at 0; it counts as fully operating.
+    /// </summary>
     internal static float OperationRate(BuildingSummary record)
     {
-        if (record.status != Constants.STATUS_ACTIVE || record.utilization == null || record.utilization.Count == 0) return 0f;
+        if (record.status != Constants.STATUS_ACTIVE) return 0f;
+        if (record.type == Constants.TYPE_CITY) return 1f;
+        if (record.utilization == null || record.utilization.Count == 0) return 0f;
         return Mathf.Clamp01(record.utilization[0]);
     }
 

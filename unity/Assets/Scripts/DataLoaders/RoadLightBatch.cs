@@ -3,12 +3,12 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 /// <summary>
-/// 街灯と投光器は光だまりと光点、スタジアム・車・クレーン・屋上の赤色灯は光点だけをまとめて描く。
+/// 街灯・建物の敷地の街灯・投光器は光だまりと光点、スタジアム・車・クレーン・屋上の赤色灯は光点だけをまとめて描く。
 /// 位置と寸法は配置行列に収め、灯りごとに Light や Renderer を作らない。
 /// </summary>
 internal sealed class RoadLightBatch : System.IDisposable
 {
-    internal enum Kind { None, Street, Park, Floodlight, Stadium, Headlights, WorkLight, Crane, Rooftop }
+    internal enum Kind { None, Street, Park, Floodlight, Stadium, Headlights, WorkLight, Crane, Rooftop, SiteLamp }
     private readonly Kind kind;
     private Mesh mesh;
     private Material material;
@@ -20,6 +20,7 @@ internal sealed class RoadLightBatch : System.IDisposable
         Vector4 glow = kind switch
         {
             Kind.Park => new Vector4(1f, .35f, .065f, 1.45f),
+            Kind.SiteLamp => new Vector4(.95f, .98f, 1.04f, 1.1f),
             Kind.Floodlight => new Vector4(.93f, .98f, 1.05f, .94f),
             Kind.WorkLight => new Vector4(1.25f, 1.31f, 1.38f, 1.15f),
             Kind.Crane or Kind.Rooftop => new Vector4(1.65f, .018f, .009f, 1.55f),
@@ -30,6 +31,7 @@ internal sealed class RoadLightBatch : System.IDisposable
         Vector3 pool = kind switch
         {
             Kind.Park => new Vector3(.23f, .095f, .019f),
+            Kind.SiteLamp => new Vector3(.1f, .104f, .112f),
             Kind.WorkLight => new Vector3(.27f, .17f, .105f),
             Kind.Floodlight => new Vector3(.115f, .128f, .145f),
             _ => new Vector3(.135f, .093f, .051f),
@@ -50,9 +52,15 @@ internal sealed class RoadLightBatch : System.IDisposable
         bool flood = kind is Kind.Floodlight or Kind.WorkLight;
         float height = Mathf.Max(.1f, model.max.y * (flood ? .953f : .912f));
         var origin = new Vector3(model.center.x, 0, flood ? model.center.z + model.extents.z * .56f : model.center.z);
+        return LampPose(kind, origin, height);
+    }
+
+    // foot は光源の真下の地面、height はそこから光源までの高さ。
+    internal static Matrix4x4 LampPose(Kind kind, Vector3 foot, float height)
+    {
         var scale = height * (kind == Kind.WorkLight ? new Vector3(2.65f, 1f, 3.4f)
-            : flood ? new Vector3(2.5f, 1f, 4.2f) : new Vector3(2f, 1f, 2f));
-        return Matrix4x4.TRS(origin, Quaternion.identity, scale);
+            : kind == Kind.Floodlight ? new Vector3(2.5f, 1f, 4.2f) : new Vector3(2f, 1f, 2f));
+        return Matrix4x4.TRS(foot, Quaternion.identity, scale);
     }
 
     internal static Bounds BoundsFor(Kind kind) =>
@@ -95,7 +103,7 @@ internal sealed class RoadLightBatch : System.IDisposable
             }
             triangles.AddRange(new[] { i, i+1, i+2, i, i+2, i+3 });
         }
-        if (kind is Kind.Street or Kind.Park or Kind.Floodlight or Kind.WorkLight)
+        if (kind is Kind.Street or Kind.Park or Kind.Floodlight or Kind.WorkLight or Kind.SiteLamp)
         {
             // 深度から路面を復元する範囲。内側の面を描き、運転席が範囲内に入っても光を残す。
             for (int i = 0; i < 8; i++)
