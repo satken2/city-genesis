@@ -107,9 +107,9 @@
         "label": "Equipment Depreciation Rate",
         "desc": "Rate at which the capital stock from equipment investment depreciates each turn."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Elementary Education Start Age",
-        "desc": "Age at which children begin elementary (primary) education."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Years of Basic Education",
+        "desc": "Years it takes for the basic skills of a child at school to reach their maximum."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Elementary Education End Age",

@@ -107,9 +107,9 @@
         "label": "Taxa de amortização dos equipamentos",
         "desc": "Taxa a que o capital acumulado com o investimento em equipamentos se deprecia em cada turno."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Idade de início do ensino básico",
-        "desc": "Idade em que as crianças começam o ensino básico (equivalente à escola primária)."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Anos de ensino básico",
+        "desc": "Anos necessários para que as competências básicas de uma criança na escola atinjam o máximo."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Idade de fim do ensino básico",

@@ -107,9 +107,9 @@
         "label": "Kadar susut nilai peralatan",
         "desc": "Kadar susut nilai stok modal daripada pelaburan peralatan bagi setiap giliran."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Umur mula pendidikan asas",
-        "desc": "Umur kanak-kanak mula menerima pendidikan asas (setara sekolah rendah)."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Tahun pendidikan asas",
+        "desc": "Bilangan tahun yang diperlukan supaya kemahiran asas murid sekolah mencapai tahap maksimum."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Umur tamat pendidikan asas",

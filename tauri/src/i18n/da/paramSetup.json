@@ -107,9 +107,9 @@
         "label": "Afskrivningsrate for udstyr",
         "desc": "Den rate, som kapitalbeholdningen fra investeringer i udstyr afskrives med hver runde."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Skolestartsalder",
-        "desc": "Den alder, hvor børn begynder i grundskolen."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "År med grunduddannelse",
+        "desc": "Antal år, før et skolebarns grundlæggende færdigheder når deres maksimum."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Alder ved afsluttet skolegang",

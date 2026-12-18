@@ -107,9 +107,9 @@
         "label": "设备折旧率",
         "desc": "设备投资资本存量每回合的折旧率。"
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "初等教育开始年龄",
-        "desc": "儿童开始接受初等教育（相当于小学）的年龄。"
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "基础教育年限",
+        "desc": "在校儿童的基础技能提升到上限所需的年数。"
       },
       "ELEMENTARY_END_AGE": {
         "label": "初等教育结束年龄",

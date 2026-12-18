@@ -107,9 +107,9 @@
         "label": "Taux d'amortissement des équipements",
         "desc": "Taux d'amortissement par tour du capital investi en équipements."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Âge d'entrée dans l'enseignement primaire",
-        "desc": "Âge auquel les enfants commencent l'enseignement primaire."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Années d'éducation de base",
+        "desc": "Nombre d'années nécessaires pour que les compétences de base d'un enfant scolarisé atteignent leur maximum."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Âge de fin de l'enseignement primaire",

@@ -107,9 +107,9 @@
         "label": "설비 감가상각률",
         "desc": "설비 투자 자본 스톡에 대한 턴별 감가상각률."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "초등 교육 시작 연령",
-        "desc": "아이가 초등 교육(초등학교 상당)을 시작하는 연령."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "기초 교육 연수",
+        "desc": "학교에 다니는 아이의 기초 능력이 최대치까지 오르는 데 걸리는 햇수."
       },
       "ELEMENTARY_END_AGE": {
         "label": "초등 교육 종료 연령",

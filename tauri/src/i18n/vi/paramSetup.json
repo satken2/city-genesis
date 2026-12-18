@@ -107,9 +107,9 @@
         "label": "Tỷ lệ khấu hao thiết bị",
         "desc": "Tỷ lệ khấu hao mỗi lượt của vốn tích lũy từ đầu tư thiết bị."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Tuổi bắt đầu giáo dục phổ thông",
-        "desc": "Độ tuổi trẻ em bắt đầu giáo dục phổ thông (tương đương tiểu học)."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Số năm giáo dục cơ bản",
+        "desc": "Số năm để kỹ năng cơ bản của một học sinh đạt mức tối đa."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Tuổi kết thúc giáo dục phổ thông",

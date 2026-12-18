@@ -107,9 +107,9 @@
         "label": "Taxa de depreciação de equipamentos",
         "desc": "Taxa de depreciação, a cada turno, do estoque de capital gerado pelo investimento em equipamentos."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Idade de início da educação básica",
-        "desc": "Idade em que as crianças começam a educação básica (equivalente ao ensino fundamental)."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Anos de educação básica",
+        "desc": "Anos necessários para que as habilidades básicas de uma criança na escola cheguem ao máximo."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Idade de término da educação básica",

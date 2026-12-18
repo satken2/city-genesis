@@ -107,9 +107,9 @@
         "label": "Ekipman amortisman oranı",
         "desc": "Ekipman yatırımından oluşan sermaye stokunun tur başına amortisman oranı."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "İlköğretime başlama yaşı",
-        "desc": "Çocukların ilköğretime (ilkokula denk) başladığı yaş."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Temel eğitim yılı",
+        "desc": "Okuldaki bir çocuğun temel becerilerinin en üst düzeye ulaşması için gereken yıl sayısı."
       },
       "ELEMENTARY_END_AGE": {
         "label": "İlköğretimin bitiş yaşı",

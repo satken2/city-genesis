@@ -107,9 +107,9 @@
         "label": "Tasa de depreciación del equipo",
         "desc": "Tasa de depreciación por turno sobre el stock de capital invertido en equipo."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Edad de inicio de la educación básica",
-        "desc": "Edad a la que los niños comienzan la educación básica (equivalente a la primaria)."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Años de educación básica",
+        "desc": "Años que tardan las habilidades básicas de un niño escolarizado en llegar a su máximo."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Edad de término de la educación básica",

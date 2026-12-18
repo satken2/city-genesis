@@ -107,9 +107,9 @@
         "label": "Avskrivningssats for utstyr",
         "desc": "Hvor mye kapitalbeholdningen fra utstyrsinvesteringer avskrives hver runde."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Skolestartalder",
-        "desc": "Alderen da barn begynner på grunnopplæringen (tilsvarer barneskolen)."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "År med grunnutdanning",
+        "desc": "Antall år før grunnferdighetene til et skolebarn når sitt maksimum."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Alder ved fullført grunnopplæring",

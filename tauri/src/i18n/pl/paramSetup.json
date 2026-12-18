@@ -107,9 +107,9 @@
         "label": "Stopa amortyzacji wyposażenia",
         "desc": "Stopa, w jakiej kapitał z inwestycji w wyposażenie amortyzuje się w każdej turze."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Wiek rozpoczęcia edukacji podstawowej",
-        "desc": "Wiek, w którym dzieci rozpoczynają edukację podstawową (odpowiednik szkoły podstawowej)."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Lata edukacji podstawowej",
+        "desc": "Liczba lat, po których podstawowe umiejętności dziecka w szkole osiągają maksimum."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Wiek zakończenia edukacji podstawowej",

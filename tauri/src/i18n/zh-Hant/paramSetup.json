@@ -107,9 +107,9 @@
         "label": "設備折舊率",
         "desc": "設備投資資本存量每回合的折舊率。"
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "初等教育開始年齡",
-        "desc": "兒童開始接受初等教育（相當於小學）的年齡。"
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "基礎教育年限",
+        "desc": "在校兒童的基礎技能提升到上限所需的年數。"
       },
       "ELEMENTARY_END_AGE": {
         "label": "初等教育結束年齡",

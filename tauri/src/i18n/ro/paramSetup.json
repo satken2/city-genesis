@@ -107,9 +107,9 @@
         "label": "Rata de amortizare a echipamentelor",
         "desc": "Rata cu care se amortizează în fiecare tură stocul de capital provenit din investițiile în echipamente."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Vârsta de începere a educației de bază",
-        "desc": "Vârsta la care copiii încep educația de bază (echivalentul școlii primare)."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Ani de educație de bază",
+        "desc": "Numărul de ani în care abilitățile de bază ale unui elev ajung la maximum."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Vârsta de încheiere a educației de bază",

@@ -107,9 +107,9 @@
         "label": "Abschreibungsrate für Anlagen",
         "desc": "Abschreibungsrate des Kapitalstocks aus Anlageinvestitionen pro Runde."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Alter bei Beginn der Grundbildung",
-        "desc": "Alter, in dem Kinder mit der Grundbildung (entspricht der Grundschule) beginnen."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Jahre der Grundbildung",
+        "desc": "Jahre, bis die Grundfertigkeiten eines Schulkinds ihr Maximum erreichen."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Alter bei Ende der Grundbildung",

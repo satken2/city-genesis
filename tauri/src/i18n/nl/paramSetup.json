@@ -107,9 +107,9 @@
         "label": "Afschrijving bedrijfsmiddelen",
         "desc": "Percentage waarmee de kapitaalvoorraad uit investeringen elke beurt wordt afgeschreven."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Beginleeftijd basisonderwijs",
-        "desc": "Leeftijd waarop kinderen met het basisonderwijs (lagere school) beginnen."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Jaren basisonderwijs",
+        "desc": "Aantal jaren voordat de basisvaardigheden van een schoolkind hun maximum bereiken."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Eindleeftijd basisonderwijs",

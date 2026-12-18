@@ -107,9 +107,9 @@
         "label": "Laitteiden poistoaste",
         "desc": "Kuinka paljon laiteinvestointien pääomakanta arvoaan menettää joka vuoro."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Perusopetuksen aloitusikä",
-        "desc": "Ikä, jolloin lapset aloittavat perusopetuksen (alakoulua vastaava)."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Perusopetuksen vuodet",
+        "desc": "Vuodet, joiden kuluessa koululaisen perustaidot kasvavat enimmäistasolle."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Perusopetuksen päättymisikä",

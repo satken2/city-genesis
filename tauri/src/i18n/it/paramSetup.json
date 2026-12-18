@@ -107,9 +107,9 @@
         "label": "Tasso di ammortamento degli impianti",
         "desc": "Tasso di ammortamento per turno dello stock di capitale derivante dagli investimenti in impianti."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Età di inizio dell'istruzione di base",
-        "desc": "Età in cui i bambini iniziano l'istruzione di base (equivalente alla scuola elementare)."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Anni di istruzione di base",
+        "desc": "Anni necessari perché le competenze di base di un bambino a scuola raggiungano il massimo."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Età di fine dell'istruzione di base",

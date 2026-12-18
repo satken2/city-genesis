@@ -107,9 +107,9 @@
         "label": "Avskrivningstakt för utrustning",
         "desc": "Hur stor del av kapitalet från utrustningsinvesteringar som skrivs av varje omgång."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Ålder vid skolstart",
-        "desc": "Ålder då barn börjar grundläggande utbildning (motsvarar grundskola)."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "År av grundutbildning",
+        "desc": "Antal år innan grundfärdigheterna hos ett skolbarn når sitt maximum."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Ålder när grundutbildningen slutar",

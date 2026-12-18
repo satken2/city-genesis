@@ -107,9 +107,9 @@
         "label": "設備減価償却率",
         "desc": "設備投資の資本ストックに対する毎ターンの減価償却率。"
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "初等教育開始年齢",
-        "desc": "子供が初等教育（小学校相当）を開始する年齢。"
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "基礎教育の年数",
+        "desc": "学校に通う子どもの基礎的なスキルが上限まで伸びるのにかかる年数。"
       },
       "ELEMENTARY_END_AGE": {
         "label": "初等教育終了年齢",

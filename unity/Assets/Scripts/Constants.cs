@@ -415,6 +415,8 @@ public static class Constants
     public const float WIND_SPEED_VARIATION = 1.0f;
     public const float CLIMATE_TEMPERATURE_FADE = 10.0f;
     public const string ASSET_PACK_STANDARD = "standard";
+    public const int SCHOOL_GRADUATION_AGE_MIN = 12;
+    public const int SCHOOL_GRADUATION_AGE_MAX = 18;
     public const string SKIP_CONSTRUCTION_BUILDING = "building";
     public const string SKIP_CONSTRUCTION_PATH = "path";
     public const string FREE_SUPPLY_ELECTRICITY = "electricity";

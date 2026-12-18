@@ -107,9 +107,9 @@
         "label": "Míra odpisů zařízení",
         "desc": "Míra, jakou se kapitál z investic do zařízení odepisuje každé kolo."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Věk zahájení základního vzdělávání",
-        "desc": "Věk, kdy děti nastupují do základního vzdělávání (obdoba základní školy)."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Roky základního vzdělávání",
+        "desc": "Počet let, za které základní dovednosti školáka dosáhnou maxima."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Věk ukončení základního vzdělávání",

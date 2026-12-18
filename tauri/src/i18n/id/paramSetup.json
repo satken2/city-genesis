@@ -107,9 +107,9 @@
         "label": "Tingkat penyusutan peralatan",
         "desc": "Tingkat penyusutan per giliran terhadap stok modal dari investasi peralatan."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Usia mulai pendidikan dasar",
-        "desc": "Usia anak mulai menempuh pendidikan dasar (setara sekolah dasar)."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Tahun pendidikan dasar",
+        "desc": "Jumlah tahun yang dibutuhkan agar keterampilan dasar anak sekolah mencapai batas maksimum."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Usia selesai pendidikan dasar",
